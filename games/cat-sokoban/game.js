@@ -51,7 +51,7 @@
   const isNew = i => !classic && source.original[i] !== source[i];
   let draft = template, brush = '#', draftUndo = [], editorMessage = '', guide = '', review, suspended, memoryOnly = false;
   const runs = {};
-  let rival=null, incoming='';
+  let rival=null, incoming='', published;
   const custom=E.custom;
   function daily(day) { return { ...source.daily(day), day }; }
   function extra(m) {
@@ -61,7 +61,7 @@
   }
   function readProgress() {
     let saved;
-    try { saved = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey)); }
+    try { published=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storageKey); saved=JSON.parse(published); }
     catch (e) { memoryOnly = !(e instanceof SyntaxError); return ''; }
     if (saved?.version !== 1) return '';
     if (typeof saved.draft === 'string' && pattern.test(saved.draft)) draft = saved.draft;
@@ -107,8 +107,25 @@
 
   function saveProgress() {
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify({ version: 1, level: current, classic, records, runs,
-        replay: E.serialize(state), draft, day:map().day, custom:map().text, target:rival?.id===map().id?rival.pushes:null, suspended }));
+      const storage=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage);
+      const id=map().id;
+      if (map().day!=null && map().day!==today()) {
+        const raw=storage.getItem(storageKey);
+        const remote=raw===published?null:JSON.parse(raw);
+        if (remote?.version===1 && remote.day===today()) {
+          // Only add a finished older route. Never rewind today's replay.
+          if (state.won && records[id] && (!remote.records?.[id] || records[id].bestPushes<remote.records[id].bestPushes)) {
+            remote.records={...remote.records,[id]:records[id]};
+            remote.runs={...remote.runs,[id]:runs[id]};
+            storage.setItem(storageKey,JSON.stringify(remote));
+          }
+          return;
+        }
+      }
+      const raw=JSON.stringify({ version: 1, level: current, classic, records, runs,
+        replay: E.serialize(state), draft, day:map().day, custom:map().text, target:rival?.id===map().id?rival.pushes:null, suspended });
+      storage.setItem(storageKey,raw);
+      published=raw;
       memoryOnly = false;
     } catch { memoryOnly = true; }
     $('offline').hidden = !memoryOnly;
@@ -550,6 +567,7 @@
     actions.append(back, action('test','test',true));
     sheet.append(grid,tray);
     const message=node('p','edit-note', t(editorMessage || 'editRule'));
+    if (!editorMessage && window.BooplandFeed) message.append(' ', window.BooplandFeed.saveNote);
     message.setAttribute('role','status');
     content.append(sheet,actions,message);
     shareRoom(draft,true);
@@ -631,7 +649,8 @@
       content.append(sketch, node('p', 'dialog-copy', t('helpGoal')));
       const list = node('ol', 'help-list');
       ['helpMove', 'helpPush', 'tunnelRule', 'bellHelp','fishHelp','iceRule','arrowRule','risk','reviewHelp','helpUndo','medalHelp'].forEach(key => list.append(node('li', '', t(key))));
-      content.append(list, node('p', 'dialog-copy', t('helpSave')));
+      const saveNote = window.BooplandFeed?.saveNote ?? t('helpSave');
+      content.append(list, node('p', 'dialog-copy', saveNote + ' ' + t('helpRestart')));
       const actions = node('div', 'dialog-actions'); actions.append(action('gotIt', 'close', true)); content.append(actions);
     } else if (dialogMode === 'hint') {
       hints();
@@ -795,6 +814,13 @@
   document.addEventListener('visibilitychange', () => { pointer = null; clearTimeout(winTimer); stopWalking(); });
   window.addEventListener('pagehide', () => { stopWalking(); pointer = null; });
   window.addEventListener('blur', () => { pointer = null; stopWalking(); });
+  window.BooplandDay?.onChange(()=>{
+    if(!dialog.open||dialogMode!=='daily')return;
+    const choices=()=>document.querySelectorAll('#dialog [data-day]');
+    const focus=[...choices()].indexOf(document.activeElement);
+    renderDialog();
+    if(focus>=0)choices()[focus]?.focus();
+  });
   window.addEventListener('boopland:languagechange', () => { update(); if (dialog.open) renderDialog(); });
 
   if (window.BooplandFeed) current = window.BooplandFeed.pick(total);

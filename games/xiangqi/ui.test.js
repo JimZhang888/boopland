@@ -20,7 +20,7 @@ for(const language of languages)test(`all ${keys.length} strings and interpolati
 });
 test('static entry loads its local assets, shared i18n and analytics exactly once',()=>{
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
-  const refs=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]);
+  const refs=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1].replace(/\?v=[\w.-]+$/, ''));
   for(const ref of refs){assert(!/^(https?:|\/)/.test(ref));assert(fs.existsSync(path.resolve(__dirname,ref.split(/[?#]/, 1)[0])),ref);}
   assert.equal(refs.filter(x=>x==='../../i18n.js').length,1);assert.equal(refs.filter(x=>x==='../../analytics.js').length,1);
   assert(html.indexOf('../../i18n.js')<html.indexOf('game.js'));

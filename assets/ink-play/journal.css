@@ -52,6 +52,9 @@ h2 {
   line-height: 1.12;
   font-weight: 600;
 }
+:is(h1, h2):is(:lang(ru), :lang(tr), :lang(fr), :lang(de), :lang(es), :lang(pt-BR)) {
+  font-family: Georgia, serif;
+}
 h1 {
   flex: 1;
 }
@@ -466,6 +469,11 @@ dialog::backdrop {
 #sheet .line {
   margin: 5px 0;
 }
+[data-page='result'] #sheet .line button {
+  flex-basis: min-content;
+  padding-inline: 4px;
+  overflow-wrap: break-word;
+}
 #sheet .chapter {
   margin-top: 12px;
   display: block;
@@ -550,7 +558,8 @@ dialog::backdrop {
 }
 @media (min-aspect-ratio: 13/10) and (max-height: 600px) {
   main {
-    padding: 3px max(6px, env(safe-area-inset-right)) 4px max(6px, env(safe-area-inset-left));
+    padding: max(3px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right))
+      max(4px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
     grid-template: 'field head' auto 'field rail' auto 'field panel' 1fr / minmax(0, 1fr) minmax(275px, 1fr);
     gap: 2px 6px;
   }
@@ -677,7 +686,6 @@ dialog::backdrop {
 }
 #code {
   font-family: monospace;
-  flex: 4;
 }
 #sheet small.danger {
   color: var(--mark);
@@ -689,4 +697,174 @@ dialog::backdrop {
 }
 #sheet .preview {
   pointer-events: none;
+}
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+#sheet .workbench,
+#sheet .history {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+}
+#sheet .history {
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  color: var(--leaf);
+}
+#sheet .history button,
+#sheet .tools .line button {
+  margin: 0;
+}
+#sheet .tools input {
+  margin: 6px 0;
+  text-align: center;
+  font-size: 16px;
+}
+#sheet .tools,
+.compiler label {
+  min-width: 0;
+}
+#sheet .tools button,
+#sheet .library button,
+#sheet .line button,
+.compiler label {
+  overflow-wrap: anywhere;
+}
+#sheet .compiler {
+  margin-top: 12px;
+}
+#sheet .compiler label {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+}
+#code[aria-invalid='true'] {
+  border-color: var(--mark);
+  background: #fff3e7;
+}
+:is(#code, .compiler select):focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 1px;
+}
+#sheet .workbench .sample {
+  width: min(100%, 224px);
+  height: auto;
+  max-height: 33dvh;
+}
+#sheet :is(button, a, select, input) {
+  scroll-margin-block: 54px 8px;
+}
+#levels {
+  flex-shrink: 0;
+}
+#rail {
+  min-width: 0;
+}
+#trail {
+  overflow-wrap: anywhere;
+}
+#sheet #codeTip {
+  font-size: 13px;
+  padding: 2px;
+}
+@media (min-aspect-ratio: 13/10) and (max-height: 600px) {
+  dialog[data-page='make'] {
+    width: min(96vw, 760px);
+    max-height: 96dvh;
+  }
+  #sheet .workbench {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 10px;
+  }
+  #sheet .workbench .sample {
+    max-height: 64dvh;
+  }
+  #sheet .tools .line {
+    margin: 3px 0;
+  }
+  #sheet .tools input {
+    margin-block: 3px;
+  }
+  #sheet .compiler {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+#sheet .workbench .history {
+  gap: 5px;
+}
+#sheet .history .primary {
+  font-size: 14px;
+  padding-inline: 5px;
+}
+#sheet .compiler .effect {
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+@media (max-height: 600px) and (min-aspect-ratio: 13/10) {
+  #sheet .workbench .tools {
+    font-size: 14px;
+  }
+}
+@media (max-height: 620px) and (max-width: 400px) {
+  #sheet .workbench .sample {
+    max-height: 30dvh;
+  }
+  #sheet .tools button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 350px) {
+  #sheet #code {
+    letter-spacing: -.65px;
+  }
+}
+.choiceField {
+  position: relative;
+  display: block;
+}
+.choiceValue {
+  position: absolute;
+  inset: 2px;
+  background: white;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 7px;
+  pointer-events: none;
+  font: 600 15px/1.25 system-ui, sans-serif;
+  color: var(--ink);
+}
+.choiceValue::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid var(--dim);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+select:disabled + .choiceValue {
+  color: var(--dim);
+  background: #f4efe2;
+}
+@media (forced-colors: active) {
+  .choiceValue { display: none; }
+}
+.choiceValue svg {
+  width: 38px;
+  height: 38px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+@media (max-width: 350px), (max-height: 400px) {
+  .choiceValue {
+    padding-inline: 4px 7px;
+    font-size: 14px;
+  }
+}
+
+@media (min-aspect-ratio: 13/10) and (max-height: 600px) {
+  #trail { padding-inline: 4px; gap: 3px; overflow-wrap: normal; }
+  #rail { gap: 4px; }
 }

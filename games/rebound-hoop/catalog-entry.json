@@ -40,15 +40,15 @@
     },
     "vi": {
       "title": "Tiếp sức rổ bóng",
-      "description": "Kéo vòng để điều khiển mỗi cú nảy. Đánh các ngôi sao theo thứ tự, rồi bắt một con cuối cùng."
+      "description": "Kéo rổ sang hai bên. Điểm bóng chạm rổ quyết định cú nảy tiếp theo. Thắp sáng các sao vàng theo thứ tự rồi đón bóng."
     },
     "tr": {
       "title": "Pota yarışı",
-      "description": "Her bir sıçramayı yönetmek için halkayı çek. Yıldızlara sırayla vur, sonra son bir kez daha yakala."
+      "description": "Potayı sağa sola sürükle. Topun düştüğü nokta bir sonraki sekmeyi belirler. Altın yıldızları sırayla yak, sonra topu tut."
     },
     "id": {
       "title": "Estafet Ring Basket",
-      "description": "Tarik hoop untuk memandu setiap tendangan. Hit bintang dalam urutan, lalu membuat satu tangkapan terakhir."
+      "description": "Seret keranjang ke kiri atau kanan. Titik jatuh bola menentukan pantulan berikutnya. Nyalakan bintang emas secara berurutan lalu tangkap bola."
     },
     "zh-TW": {
       "title": "籃筐接力",
@@ -56,11 +56,11 @@
     },
     "ru": {
       "title": "Эстафета корзин",
-      "description": "Перетащите обруч, чтобы направлять каждый прыжок. Попасть звезды в порядке, а затем сделать один последний лов."
+      "description": "Двигай корзину влево и вправо. От места падения мяча зависит следующий отскок. Зажги золотые звёзды по порядку и поймай мяч."
     },
     "it": {
       "title": "Staffetta a canestro",
-      "description": "Trascinare il cerchio per guidare ogni rimbalzo. Colpisci le stelle in ordine, poi fai un'ultima cattura."
+      "description": "Trascina il canestro a destra e a sinistra. Il punto di arrivo della palla determina il rimbalzo successivo. Accendi le stelle dorate in ordine e poi prendi la palla."
     }
   }
 }

@@ -1481,3 +1481,10 @@ dialog::backdrop {
 .editor .cell.current[aria-pressed=true]::before { background:#bf613a; }
 #songs .song[aria-current=true] { background:#e5edda; box-shadow:inset 3px 0 #687e56; }
 .track-illustration { padding:1px; }
+
+@media(max-height:420px) and (min-width:480px){
+  #padBody:has(.finishedArt){display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;gap:4px}
+  #padBody:has(.finishedArt) p{grid-column:1/-1;margin:4px 0}
+  #padBody .finishedArt{margin:5px 0}
+  #padBody:has(.finishedArt) .seal{margin:0}
+}

@@ -3,8 +3,10 @@
   const E = window.LadderRescue, levels = window.LadderLevels, I = window.BooplandI18n, Store = window.LadderStorage;
   const $ = id => document.getElementById(id), t = (k, v) => I.t('ladder.' + k, v);
   const canvas = $('board'); let ctx = canvas.getContext('2d');
-  const disabledStorage = { getItem() { throw new Error('unavailable'); }, setItem() { throw new Error('unavailable'); } };
-  let storage; try { storage = (window.BooplandFeed?.storage ?? window.localStorage); } catch { storage = disabledStorage; }
+  if (!window.BooplandProgress || !window.BooplandBook) return;
+  const storage = window.BooplandBook({
+    sets: ['completed', 'crystals'], records: { best: 'min' }
+  });
   const progress = Store.read(storage, levels);
   let state = progress.run || E.createState(levels[window.BooplandFeed?.pick(levels.length) ?? Math.min(progress.completed.length,levels.length-1)]);
   let modal = 'welcome', returnModal = 'pause', frameId = null, lastTime = 0, accumulator = 0, pixels = 20, dpr = 1;
@@ -556,7 +558,7 @@
     }
     if(event.ctrlKey||event.altKey||event.metaKey)return;
     if((k===' '||k==='escape')&&!event.repeat){
-      if(k===' '&&event.target.tagName==='BUTTON')return;
+      if(k===' '&&event.target.closest?.('button,a,select,input,textarea'))return;
       event.preventDefault();
       if(!modal)showModal('pause');
       else if(modal==='pause'||modal==='hint')resume();
@@ -569,7 +571,7 @@
     const a=keyActions[k];if(a){event.preventDefault();if(!event.repeat)press('k:'+k,a);}
   });
   window.addEventListener('keyup',event=>{
-    const k=event.key.toLowerCase();if(keyActions[k]){release('k:'+k);event.preventDefault();}
+    const k=event.key.toLowerCase();if(keyActions[k])release('k:'+k);
   });
   const buttons=[...document.querySelectorAll('[data-action]')];
   buttons.forEach(b=>{

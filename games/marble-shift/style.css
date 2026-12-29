@@ -14,7 +14,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #ac6737;outline-offset:-2
 button:active{transform:scale(.97)}
 nav{display:flex;gap:4px}
 #back{padding-left:0;font-size:15px}
-h1{font:700 clamp(19px,2.2vw,28px) var(--serif);margin:0;text-align:center;color:#544636;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;letter-spacing:.025em}
+h1{pointer-events:none;font:700 clamp(19px,2.2vw,28px) var(--serif);margin:0;text-align:center;color:#544636;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;letter-spacing:.025em}
 #hud{padding-top:clamp(8px,2.1dvh,23px);max-width:980px;font-variant-numeric:tabular-nums}
 #course,#clock{display:flex;gap:9px;align-items:center;flex:none}
 #number{font:italic bold 26px Georgia,serif;color:var(--brick)}
@@ -139,3 +139,4 @@ h2{font:700 23px var(--serif);margin:0}
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important}
 }
+:root:lang(vi) { --serif: "Palatino Linotype", "Times New Roman", serif; }

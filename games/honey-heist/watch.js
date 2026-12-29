@@ -6,12 +6,13 @@
   const dialog=document.querySelector('dialog'),map=$('map');
   let audio,save={stars:[],games:{},id:0,sound:false,speed:1};
   try{
-    const data=JSON.parse((feed?.storage??localStorage).getItem(key));
-    if(data&&Array.isArray(data.stars)&&data.games&&typeof data.games==='object'&&Number.isInteger(data.id)&&M.boards[data.id]){
-      save={...save,...data};
-      save.stars=save.stars.slice(0,M.boards.length).map(n=>[1,2,3].includes(n)?n:0);
-      save.sound=save.sound===true;
-      if(![1,2,3].includes(save.speed))save.speed=1;
+    const data=JSON.parse((feed?.storage??window.BooplandStorage??localStorage).getItem(key));
+    if(data&&typeof data==='object'){
+      if(Number.isInteger(data.id)&&M.boards[data.id])save.id=data.id;
+      if(data.games&&typeof data.games==='object'&&!Array.isArray(data.games))save.games=data.games;
+      if(Array.isArray(data.stars))save.stars=data.stars.slice(0,M.boards.length).map(n=>[1,2,3].includes(n)?n:0);
+      save.sound=data.sound===true;
+      if([1,2,3].includes(data.speed))save.speed=data.speed;
     }
   }catch{}
   const first=feed?.pick(M.boards.length)??save.id;
@@ -46,7 +47,7 @@
     const local=JSON.stringify(save);
     if(local===snapshot)return;
     try{
-      const store=feed?.storage??localStorage;
+      const store=feed?.storage??window.BooplandStorage??localStorage;
       let output=local;
       if(snapshot){
         const latest=store.getItem(key);
@@ -199,7 +200,7 @@
     $('paw').title=t('power');
     $('go').querySelector('span').textContent=t(running?'pause':'start');
     $('goIcon').setAttribute('d',running?'M6 5h3v14H6ZM15 5h3v14h-3Z':'M6 4v16l13-8Z');
-    deck();status();field.draw();
+    deck();status();field.draw();wake();
   }
   function changed(){
     notice='';sound(570);sync();persist();
@@ -268,7 +269,13 @@
     map.style.width=w+'px';map.style.height=h+'px';
     field.resize();field.draw();
   }
+  let scheduled=false;
+  function wake(){
+    if(scheduled||document.hidden)return;
+    scheduled=true;requestAnimationFrame(animate);
+  }
   function animate(time){
+    scheduled=false;
     const dt=last?Math.max(0,Math.min(.16,(time-last)/1000)):0;
     last=time;
     if(!mode&&!document.hidden){
@@ -287,11 +294,12 @@
         }
       }
       if(running||field.busy())field.draw(dt);
+      if(s.phase==='run'||field.busy())wake();
+      else last=0;
     }
-    requestAnimationFrame(animate);
   }
   function close(){
-    mode='';last=0;
+    mode='';last=0;wake();
     if(dialog.open)dialog.close();
   }
   function dismiss(){
@@ -376,6 +384,7 @@
   dialog.oncancel=e=>{e.preventDefault();dismiss()};
   dialog.onclick=e=>{if(e.target===dialog)dismiss()};
   window.addEventListener('keydown',e=>{
+    if(e.key===' '&&e.target.closest?.('a,button'))return;
     if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
     if(mode){
       if(mode==='pause'&&e.code==='Space'){e.preventDefault();dismiss()}
@@ -399,21 +408,21 @@
     if(e.code==='KeyU')command('upgrade');
     if(e.code==='KeyF')command('target');
     if(e.code==='KeyP')slap();
-    if(e.key==='Escape'){if(selected>=0||type)pick(-1);else show('menu')}
+    if(e.key==='Escape'){e.preventDefault();if(selected>=0||type)pick(-1);else show('menu')}
   });
   window.addEventListener('boopland:languagechange',()=>{sync();if(mode)show(mode);resize()});
   function leave(){
     if(s.phase==='run'&&!mode)show('pause');
     persist(true);last=0;
   }
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else last=0});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else {last=0;wake()}});
+  window.addEventListener('blur',leave);
   window.addEventListener('pagehide',leave);
-  window.addEventListener('pageshow',()=>{last=0;resize()});
+  window.addEventListener('pageshow',()=>{last=0;resize();wake()});
   for(const el of document.querySelectorAll('[data-art]')){
     const id=el.dataset.art;Sketch.icon(id==='carry'?'ant':id,el,id==='carry');el.setAttribute('aria-hidden','true');
   }
   enter(first);resize();
   new ResizeObserver(resize).observe($('play'));
-  requestAnimationFrame(animate);
 })();
 

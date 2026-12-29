@@ -8,11 +8,11 @@
     "de": { "description": "Noch eine Karte oder aufhören? Behalte den Stapel im Blick, nutze Laterne und Feder und fordere den Fuchs in fünf Runden heraus. Sechs Pfade warten." },
     "es": { "description": "¿Otra carta o te plantas? Estudia el mazo y usa el farol y la pluma. Compite con el zorro en cinco rondas o acepta seis retos." },
     "pt-BR": { "description": "Vira outra ou para por aqui? Observe o baralho, use a lanterna e a pena e dispute cinco rodadas com a raposa ou encare seis desafios." },
-    "vi": {"description":"Đặt hay cược? Đọc bản đồ, thắp sáng một cái đèn và dùng lông để tránh bẫy. Đối mặt Fox trong 5 vòng hoặc đi theo 6 đường mòn."},
-    "tr": {"description":"Çevir misin yoksa banka mı? Deck'i oku, fener yak ve tuzaklardan kaçmak için tüy kullan. Fox'la beş turda karşılaşırsın ya da altı iz bırakırsın."},
-    "id": {"description":"Draw atau bank? Baca dek, nyalakan lampu dan gunakan bulu untuk menghindari perangkap. Berhadapan dengan Fox selama lima putaran atau mengambil enam jejak."},
+    "vi": {"description":"Lật thêm một lá hay dừng lại? Xem bài còn lại, thắp đèn và dùng lông hộ mệnh. Đấu với Cáo qua 5 vòng hoặc thử 6 tuyến đường."},
+    "tr": {"description":"Bir kart daha mı açacaksın, yoksa duracak mısın? Kalan kartlara bak, feneri yak ve tüyü kullan. Tilki’yle beş tur oyna veya altı rotayı dene."},
+    "id": {"description":"Buka satu kartu lagi atau berhenti? Cek sisa kartu, nyalakan lentera dan gunakan bulu pelindung. Hadapi Rubah dalam 5 ronde atau coba 6 rute."},
     "zh-TW": {"description":"再翻一張，還是收手？看餘牌、點亮提燈、用護羽化險，和小狐比拼五輪尋寶，挑戰六條路線。"},
-    "ru": {"description":"Обменять или банк? Читайте колоду, зажигайте фонарь и используйте перо, чтобы уклоняться от ловушек. Стойте лицом к лицу с Фоксом в течение пяти раундов или возьмите на шесть следов."},
-    "it": {"description":"Draw o banca? Leggi il mazzo, accendi una lanterna e usa una piuma per schivare le trappole. Affronta Fox in cinque round o affronta sei trail."}
+    "ru": {"description":"Открыть ещё карту или забрать очки? Сверяйтесь с колодой, зажигайте фонарь и берегите перо. Сыграйте пять раундов с лисёнком или пройдите шесть маршрутов."},
+    "it": {"description":"Giri un’altra carta o ti fermi? Conta le carte rimaste, accendi la lanterna e usa la piuma. Sfida la volpe in cinque turni o prova sei percorsi."}
   }
 }

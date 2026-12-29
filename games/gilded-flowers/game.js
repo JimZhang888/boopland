@@ -7,9 +7,10 @@
     story = serial === 435;
   const extraCount = 18;
   const text = {
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripristina'],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     free: [
@@ -21,18 +22,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -59,12 +60,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -75,12 +76,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -123,12 +124,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -139,16 +140,16 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
     title: [
@@ -176,12 +177,28 @@
       'Drehe und tausche Scherben, um Gold vom Schalenboden bis zu den Knospen zu leiten.',
       'Gira o intercambia piezas para que el oro fluya del fondo del cuenco a los capullos.',
       'Gire ou troque cacos para levar o ouro do fundo da tigela até os botões de flores.',
-      "Quay hoặc đổi miếng sứ để mang vàng từ đáy của một cái bát đến những bông hoa đang chờ đợi.",
-      "Porselen parçalarını çevirin ya da değiştirin. Altınları bir kavanozun altından bekleyen tomurcuklara taşımak için.",
-      "Putar atau tukarkan porselin untuk membawa emas dari dasar mangkuk ke umbi yang menunggunya.",
+      "Xoay hoặc đổi chỗ các mảnh sứ để dẫn dòng vàng từ đáy bát tới nụ hoa. Hoa sẽ nở dọc theo những vết nứt cũ.",
+      "Porselen parçalarını döndür veya yerlerini değiştir. Altını kâsenin dibinden tomurcuklara ulaştır, eski çatlaklar boyunca çiçekler açsın.",
+      "Putar atau tukar pecahan porselen untuk mengalirkan emas dari dasar mangkuk ke kuncup. Bunga pun mekar di sepanjang retakan lama.",
       "轉動或交換瓷片，讓金線從碗底通向花苞，沿著舊裂紋開出一樹花。",
-      "Поворот или обмен фарфоровых кусков, чтобы перенести золото от основания чашки к его ожидающих побеги.",
-      "Gira o scambia i pezzi di porcellana per trasportare l'oro dalla base di una ciotola ai suoi germogli in attesa.",
+      "Поворачивайте осколки фарфора или меняйте их местами. Проведите золото от дна чаши к бутонам, чтобы вдоль трещин распустились цветы.",
+      "Ruota o scambia i pezzi di porcellana. Porta il filo d’oro dal fondo della ciotola ai boccioli per far fiorire le vecchie crepe.",
+    ],
+    keys: [
+      "方向键选瓷片，空格旋转。在两片上各按一次 X 可交换，H 提示，C 换色。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "Choose a tile with arrows. Space rotates it. Press X on two tiles to swap them. H gives a hint, C changes color. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "矢印で陶片を選び、スペースで回転。2枚に順番にXで交換。Hでヒント、Cで色替え。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "방향키로 조각을 고르고 스페이스로 돌려요. 두 조각에 차례로 X를 눌러 바꿔요. H는 힌트, C는 색이에요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "Flèches pour choisir un morceau, Espace pour le tourner. Appuyez sur X sur deux morceaux pour les échanger. H donne un indice et C change la couleur. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "Pfeile wählen eine Scherbe, Leertaste dreht sie. Drücke X auf zwei Scherben, um sie zu tauschen. H gibt einen Tipp, C wechselt die Farbe. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "Elige una pieza con las flechas y gírala con Espacio. Pulsa X en dos piezas para intercambiarlas. H da una pista y C cambia el color. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "Use as setas para escolher um caco e Espaço para girar. Pressione X em dois cacos para trocá-los. H dá uma dica e C muda a cor. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "Dùng phím mũi tên để chọn mảnh và phím cách để xoay. Nhấn X lần lượt trên hai mảnh để đổi chỗ. H xem gợi ý, C đổi màu. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "Oklarla parça seç, boşluk tuşuyla döndür. İki parçanın yerini değiştirmek için her birinde X’e bas. H ipucu verir, C rengi değiştirir. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "Pilih pecahan dengan panah, putar dengan Spasi. Tekan X pada dua pecahan untuk menukarnya. H untuk petunjuk, C untuk warna. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "方向鍵選瓷片，空白鍵旋轉。在兩片上各按一次 X 可交換，H 提示，C 換色。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "Выберите осколок стрелками и поворачивайте пробелом. Нажмите X на двух осколках, чтобы поменять их местами. H даёт подсказку, C меняет цвет. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "Scegli un pezzo con le frecce e ruotalo con la barra spaziatrice. Premi X su due pezzi per scambiarli. H dà un indizio, C cambia colore. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
     ],
     guide: [
       '点一块转四分之一圈，拖到另一块上交换。蓝绿色裂纹接到了碗底的金滴。连到花苞后点「点金」，花越多星星越多。',
@@ -192,12 +209,12 @@
       'Tippen dreht um 90°, Ziehen tauscht. Türkise Risse führen zum Goldtropfen. Vergolde sie, sobald sie Knospen erreichen.',
       'Toca para girar 90°, arrastra para cambiar. Las grietas verdes llegan al oro. Dora cuando lleguen a los capullos.',
       'Toque para girar 90°, arraste para trocar. As fendas verdes chegam à gota de ouro. Doure ao chegar aos botões.',
-      "Nhấn để quay một mảnh một phần tư vòng. Kéo để trao đổi. Những vết nứt màu xanh lá cây dẫn đến những giọt vàng. Đóng vàng khi chúng nở hoa. Nhiều hoa hơn, nhiều ngôi sao hơn.",
-      "Bir parçayı çeyrek döndürmek için dokun. Değiştirmek için çek. Teal çatlakları altın damlasına yol açar. Çiçek açtıklarında altınlayın. Daha çok çiçek, daha çok yıldız kazanır.",
-      "Tekan untuk memutar sebuah bagian seperempat putaran. Seret untuk swap. Teal retak mengarah ke drop emas. Menggiling mereka ketika mereka mencapai bunga. Lebih banyak bunga menghasilkan lebih banyak bintang.",
+      "Chạm để xoay một phần tư vòng, kéo lên mảnh khác để đổi chỗ. Các vết nứt xanh đã nối với giọt vàng dưới đáy bát. Khi nối tới nụ, nhấn Mạ vàng. Càng nhiều hoa nở, càng được nhiều sao.",
+      "Dokununca parça çeyrek tur döner. Yer değiştirmek için başka bir parçaya sürükle. Turkuaz çatlaklar alttaki altın damlasına bağlıdır. Tomurcuklara ulaşınca Yaldızla’ya dokun. Daha çok çiçek, daha çok yıldız demek.",
+      "Ketuk pecahan untuk memutarnya seperempat putaran. Seret ke pecahan lain untuk menukar posisi. Retakan hijau kebiruan terhubung ke tetes emas di dasar mangkuk. Saat mencapai kuncup, ketuk Sepuh. Makin banyak bunga, makin banyak bintang.",
       "點一塊轉四分之一圈，拖到另一塊上交換。藍綠色裂紋接到了碗底的金滴。連到花苞後點「點金」，花越多星星越多。",
-      "Нажмите, чтобы повернуть кусок четверть оборота. Перетащите, чтобы поменять. Трещины в теале ведут к золотой капле. Позолочьте их, когда они достигнут побегов. Больше цветения зарабатывает больше звезд.",
-      "Toccare per girare un pezzo di un quarto di giro. Trascinare per scambiare. Le crepe di Teal portano alla goccia d'oro. Dorateli quando raggiungono le gemme. Più fioriture guadagnano più stelle.",
+      "Коснитесь осколка, чтобы повернуть его на четверть оборота, или перетащите на другой для обмена. Бирюзовые трещины связаны с каплей золота внизу. Доведите их до бутонов и нажмите «Позолотить». Чем больше цветов, тем больше звёзд.",
+      "Tocca un pezzo per ruotarlo di un quarto di giro o trascinalo su un altro per scambiarli. Le crepe turchesi sono collegate alla goccia d’oro sul fondo. Raggiungi i boccioli e premi Dora. Più fiori sbocciano, più stelle ottieni.",
     ],
     extra: [
       '每块连通的瓷片耗一份金。后半程限量，断开多余的分枝。提示会复原一块参考拼法。',
@@ -208,12 +225,12 @@
       'Ein Tropfen pro Scherbe. Trenne später überzählige Äste ab. Ein Tipp setzt eine Scherbe richtig.',
       'Cada pieza conectada gasta una gota. Recorta ramas sobrantes. Una pista coloca una pieza.',
       'Cada peça ligada gasta uma gota. Corte ramos extras. A dica coloca uma peça.',
-      "Mỗi mảnh liên kết có giá một giọt. Cắt bỏ những nhánh không cần thiết trong những cái bát sau. Một gợi ý phục hồi một phần của một giải pháp có thể.",
-      "Her bağlanmış parça bir damla. Daha sonraki kaplarda istemediğiniz dalları kesin. Bir ipucu olası bir çözümün bir parçasını geri getirir.",
-      "Setiap bagian yang terhubung berharga satu drop. Potong cabang yang tidak diinginkan di wadah selanjutnya. Sebuah petunjuk mengembalikan satu bagian dari solusi yang mungkin.",
+      "Mỗi mảnh được nối tiêu tốn một phần vàng. Ở các màn sau vàng có hạn, hãy ngắt các nhánh thừa. Mỗi gợi ý đặt lại một mảnh theo lời giải mẫu.",
+      "Bağlı her parça bir ölçü altın harcar. İleride altın sınırlı, gereksiz dalları ayır. İpucu bir parçayı örnek çözümdeki yerine getirir.",
+      "Tiap pecahan yang terhubung memakai satu bagian emas. Di level lanjut jumlahnya terbatas, jadi putuskan cabang yang tak perlu. Petunjuk menempatkan satu pecahan sesuai contoh solusi.",
       "每塊連通的瓷片耗一份金。後半程限量，斷開多餘的分枝。提示會復原一塊參考拼法。",
-      "Каждая связанная часть стоит 1 каплю. Обрезать нежелательные ветви в более поздних чашки. Подсказка восстанавливает один кусок возможного решения.",
-      "Ogni pezzo collegato costa una goccia. Potare i rami indesiderati nelle ciotole successive. Un suggerimento ripristina un pezzo di una possibile soluzione.",
+      "На каждый подключённый осколок уходит порция золота. На поздних уровнях запас ограничен, поэтому отсоединяйте лишние ветви. Подсказка ставит один осколок на место по образцу.",
+      "Ogni pezzo collegato consuma una dose d’oro. Nei livelli avanzati la scorta è limitata, quindi scollega i rami superflui. Un indizio sistema un pezzo secondo una soluzione possibile.",
     ],
     turn: [
       '点瓷片旋转，拖动交换。让绿线从下往上接到花苞。',
@@ -224,14 +241,14 @@
       'Tippen dreht, Ziehen tauscht. Verbinde Tropfen und Knospen.',
       'Toca para girar y arrastra para cambiar. Une la gota y los capullos.',
       'Toque para girar e arraste para trocar. Ligue a gota e os botões.',
-      "Nhấn để quay, kéo để đổi. Liên kết hạt dưới với một hạt.",
-      "Dönmek için dokun, değiştirmek için çek. Alttaki damlayı bir tomurcukla bağla.",
-      "Tap untuk berputar, seret untuk swap. Hidupkan bagian bawahnya ke sebuah bunga.",
+      "Chạm để xoay, kéo để đổi chỗ. Nối đường xanh từ dưới lên nụ hoa.",
+      "Döndürmek için dokun, takas için sürükle. Yeşil yolu alttan tomurcuklara bağla.",
+      "Ketuk untuk memutar, seret untuk menukar. Sambungkan garis hijau dari bawah ke kuncup.",
       "點瓷片旋轉，拖曳交換。讓綠線從下往上接到花苞。",
-      "Нажмите, чтобы повернуть, перетащите, чтобы обменяться. Присоедините нижнюю каплю к побегу.",
-      "Toccare per girare, trascinare per scambiare. Collega la goccia inferiore a un germoglio.",
+      "Касание поворачивает, перетаскивание меняет местами. Соедините зелёную линию с бутонами.",
+      "Tocca per ruotare, trascina per scambiare. Collega la linea verde in basso ai boccioli.",
     ],
-    gild: ['点金', 'Gild', '金を流す', '금 잇기', 'Dorer', 'Vergolden', 'Dorar', 'Dourar', "Tương ứng", "Güvenli", "Berlaku", "點金", "Гильд", "Gilda"],
+    gild: ['点金', 'Gild', '金を流す', '금 잇기', 'Dorer', 'Vergolden', 'Dorar', 'Dourar', "Mạ vàng", "Yaldızla", "Sepuh", "點金", "Позолотить", "Dora"],
     ready: [
       '点金让花开放。还能拼出更多花吗？',
       'Gild to bloom. Can you reach every bud?',
@@ -241,12 +258,12 @@
       'Vergolde die Risse. Erreichst du jede Knospe?',
       'Dora para florecer. ¿Puedes llegar a todos?',
       'Doure para florescer. Consegue alcançar todos?',
-      "Đá vàng để nở hoa. Anh có thể chạm tới từng hạt không?",
-      "Altın çiçek açmak. Her bir tomurcuğa ulaşabilir misin?",
-      "Merah untuk berbunga. Bisakah kau mencapai setiap bunga?",
+      "Nhấn Mạ vàng để hoa nở. Bạn nối thêm được nụ nào không?",
+      "Çiçekleri açtırmak için yaldızla. Bir tomurcuğa daha ulaşabilir misin?",
+      "Sepuh agar bunga mekar. Bisakah kamu menyambung satu kuncup lagi?",
       "點金讓花開放。還能拼出更多花嗎？",
-      "Позолоченное цветение. Можете ли вы достичь каждого побега?",
-      "Dorato per fiorire. Riesci a raggiungere ogni gemma?",
+      "Позолотите трещины, чтобы цветы раскрылись. Удастся подключить ещё бутон?",
+      "Premi Dora per far sbocciare i fiori. Riesci a raggiungere un altro bocciolo?",
     ],
     short: [
       '金粉不够，断开多余分枝再点金。',
@@ -257,12 +274,12 @@
       'Zu wenig Gold. Trenne überzählige Äste ab.',
       'Falta oro. Desconecta las ramas sobrantes.',
       'Falta ouro. Desligue os ramos extras.',
-      "Không đủ vàng. Cắt dây dự trữ.",
-      "Çok az altın. Yedek dalları kes.",
-      "Terlalu sedikit emas. Lepaskan cabang cadangan.",
+      "Không đủ vàng. Ngắt bớt nhánh thừa rồi mạ lại.",
+      "Altın yetmiyor. Fazla dalları ayırıp yeniden yaldızla.",
+      "Emasnya kurang. Putuskan cabang yang berlebih, lalu sepuh lagi.",
       "金粉不夠，斷開多餘分枝再點金。",
-      "Слишком мало золота. Отсоедините запасные ветви.",
-      "Troppo poco oro. Scollegare i rami di ricambio.",
+      "Золота мало. Отсоедините лишние ветви и попробуйте снова.",
+      "L’oro non basta. Scollega i rami superflui e riprova.",
     ],
     little: [
       '再连一朵花，燕子就回来了。',
@@ -273,14 +290,14 @@
       'Noch eine Blüte lockt eine Schwalbe an.',
       'Otra flor atraerá a una golondrina.',
       'Mais uma flor atrairá uma andorinha.',
-      "Một bông hoa nữa sẽ mang một con nhện về nhà.",
-      "Bir çiçek daha açsa evde bir kurtçuklar olur.",
-      "Satu lagi bunga akan membawa seekor burung tengkulak pulang.",
+      "Nối thêm một nụ để chim én quay về.",
+      "Bir çiçek daha açtırırsan kırlangıç geri gelir.",
+      "Sambungkan satu bunga lagi agar walet kembali.",
       "再連一朵花，燕子就回來了。",
-      "Еще один цветок принесет ласточка домой.",
-      "Un altro fiore porterà una rondine a casa.",
+      "Соедините ещё один бутон, чтобы вернулась ласточка.",
+      "Collega un altro fiore per far tornare la rondine.",
     ],
-    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Chính", "Ana bölüm", "Utama", "主線", "Сюжет", "Storia"],
+    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Màn chính", "Ana oyun", "Utama", "主線", "Основные", "Principali"],
     revise: [
       '打开副本',
       'Edit a copy',
@@ -291,16 +308,16 @@
       'Editar copia',
       'Editar cópia',
       "Sửa bản sao",
-      "Bir kopyayı düzenleyin",
-      "Sunting salinan",
+      "Kopyayı düzenle",
+      "Edit salinan",
       "開啟副本",
-      "Редактирование копии",
-      "Modificare una copia",
+      "Изменить копию",
+      "Modifica una copia",
     ],
-    guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Hướng dẫn", "Kılavuz", "Panduan", "參考", "Правила", "Guida"],
+    guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Mẫu", "Örnek", "Contoh", "參考", "Образец", "Modello"],
     exit: ['返回', 'Back', '戻る', '뒤로', 'Retour', 'Zurück', 'Volver', 'Voltar', "Về", "Geri", "Kembali", "返回", "Назад", "Indietro"],
     test: ['试一试', 'Test', '試す', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Thử", "Dene", "Uji", "試一試", "Проверить", "Prova"],
-    branch: ['双色釉', 'Two glazes', '双色釉', '두 유약', 'Émaux', 'Glasur', 'Esmaltes', 'Esmaltes', "Hai lớp sơn", "İki katlı", "Dua glaze", "雙色釉", "Две глазури", "Due smalti di colore"],
+    branch: ['双色釉', 'Two glazes', '双色釉', '두 유약', 'Émaux', 'Glasur', 'Esmaltes', 'Esmaltes', "Men hai màu", "İki renkli sır", "Dua glasir", "雙色釉", "Два цвета", "Due smalti"],
     rules: [
       '分开两滴釉。金线穿过圆珠，蓝线穿过方珠，分别连向上方同色花苞。少用瓷片可得三星。提示会保留尽可能多的现有走法。',
       'Route gold through the round bead and blue through the square. Reach the matching buds without mixing. Use fewer tiles for three stars. Hints adapt to your layout.',
@@ -310,12 +327,12 @@
       'Gold durch die runde Perle, Blau durch die eckige zur passenden Knospe. Trenne beide. Kurze Wege geben drei Sterne. Tipps passen sich an.',
       'Oro por la cuenta redonda, azul por la cuadrada. Llega a las flores sin mezclar. Menos piezas dan tres estrellas. La pista sigue tu trazado.',
       'Ouro pela conta redonda, azul pela quadrada até os botões, sem misturar. Menos peças dão três estrelas. A dica segue sua montagem.',
-      "Đường vàng qua vòng tròn và đường xanh qua hình vuông. Đến những cây giống nhau mà không pha trộn. Dùng ít gạch hơn cho ba ngôi sao. Gợi ý thích nghi với bảng sắp xếp của bạn.",
-      "Altın yuvarlak bileşenin içine, mavi ise kareye doğru. Karıştırmadan eşleşen tomurcuklara ulaş. Üç yıldız için daha az taş kullan. İpuçların düzenine göre ayarlanıyor.",
-      "Rute emas melalui manik-manik bulat dan biru melalui persegi. Mencapai bunga yang cocok tanpa mencampur. Gunakan lebih sedikit ubin untuk tiga bintang. Petunjuk disesuaikan dengan tata letak Anda.",
+      "Tách riêng hai dòng men. Dẫn màu vàng qua hạt tròn, màu xanh qua hạt vuông rồi đến nụ cùng màu. Dùng ít mảnh để đạt ba sao. Gợi ý sẽ giữ lại phần lớn đường bạn đã nối.",
+      "İki sır birbirine karışmasın. Altın yolu yuvarlak boncuktan, mavi yolu kare boncuktan geçirip kendi rengindeki tomurcuğa bağla. Üç yıldız için az parça kullan. İpucu mümkün olduğunca çok parçayı yerinde bırakır.",
+      "Pisahkan kedua aliran glasir. Lewatkan emas melalui manik bulat dan biru melalui manik persegi, lalu hubungkan ke kuncup sewarna. Gunakan sedikit pecahan untuk tiga bintang. Petunjuk mempertahankan sebanyak mungkin jalurmu.",
       "分開兩滴釉。金線穿過圓珠，藍線穿過方珠，分別連向上方同色花苞。少用瓷片可得三星。提示會保留儘可能多的現有走法。",
-      "Маршрут золота через круглый шарик и синий через квадрат. Достичь соответствующих бутонов без смешивания. Используйте меньше плитки для трех звезд. Подсказки адаптируются к вашему макету.",
-      "Percorrere l'oro attraverso la perla rotonda e il blu attraverso il quadrato. Raggiungere le cime corrispondenti senza mescolare. Usa meno tessere per tre stelle. I suggerimenti si adattano al tuo layout.",
+      "Не смешивайте две глазури. Проведите золотую линию через круглую бусину, а синюю через квадратную. Доведите каждую до бутона своего цвета. Для трёх звёзд используйте меньше осколков. Подсказка постарается сохранить ваш путь.",
+      "Tieni separati i due smalti. Porta l’oro attraverso la perla rotonda e il blu attraverso quella quadrata, fino ai boccioli dello stesso colore. Usa pochi pezzi per tre stelle. L’indizio conserva il più possibile del tuo percorso.",
     ],
     twin: [
       '金线穿圆珠，蓝线穿方珠，接上同色花。',
@@ -326,12 +343,12 @@
       'Gold durch den Kreis, Blau durchs Quadrat zur Blüte.',
       'Oro por el círculo, azul por el cuadrado hasta la flor.',
       'Ouro no círculo, azul no quadrado até a flor.',
-      "Vàng qua vòng tròn, xanh qua hình vuông. Cả hai đều giống nhau.",
-      "Altın daire üzerinden, mavi kare üzerinden. İkisini de birleştir.",
-      "Emas melalui lingkaran, biru melalui persegi. Sesuai dengan keduanya.",
+      "Vàng qua hạt tròn, xanh qua hạt vuông. Nối tới nụ cùng màu.",
+      "Altın yuvarlak, mavi kare boncuktan geçsin. Tomurcukla renkleri eşleştir.",
+      "Emas lewat bulatan, biru lewat persegi. Sambungkan ke kuncup sewarna.",
       "金線穿圓珠，藍線穿方珠，接上同色花。",
-      "Золото через круг, синий через квадрат. Соответствуйте обе бутоны.",
-      "Oro tramite cerchio, blu tramite quadrato. Abbina entrambi i germogli.",
+      "Золото через круг, синий через квадрат. Доведите линии до бутонов того же цвета.",
+      "Oro nel cerchio, blu nel quadrato. Raggiungi i boccioli dello stesso colore.",
     ],
     mixed: [
       '两种釉混在一起了，转开红色裂缝。',
@@ -342,12 +359,12 @@
       'Glasur vermischt. Drehe rote Risse weg.',
       'Se mezclaron. Gira una grieta roja.',
       'Misturou. Gire uma fenda vermelha.',
-      "Đã pha trộn. Đi ra khỏi chỗ này.",
-      "Karışık bir karışımı. Kırmızı bir çatlağı uzaklaştır.",
-      "Glaze bercampur. Putar retakan merah jauh.",
+      "Hai màu men bị hòa lẫn. Xoay chỗ nứt màu đỏ để tách ra.",
+      "İki sır karıştı. Kırmızı çatlakları döndürerek ayır.",
+      "Kedua glasir bercampur. Putar retakan merah untuk memisahkannya.",
       "兩種釉混在一起了，轉開紅色裂縫。",
-      "Глазурь смешанная. Отверните красную трещину.",
-      "Gli smalti misti. Gira una crepa rossa lontano.",
+      "Глазури смешались. Поверните красные трещины, чтобы разделить их.",
+      "Gli smalti si sono mescolati. Ruota le crepe rosse per separarli.",
     ],
     shorter: [
       '两朵都开了。用更短的路争三星。',
@@ -358,12 +375,28 @@
       'Beide blühen. Kürzere Wege bringen drei Sterne.',
       'Ambas florecieron. Usa menos piezas para tres estrellas.',
       'As duas floresceram. Use menos peças para três estrelas.',
-      "Cả hai đều nở hoa. Thử một con đường ngắn hơn cho ba ngôi sao.",
-      "İkisi de çiçek açtı. Üç yıldız için daha kısa bir rota dene.",
-      "Keduanya berbunga. Cobalah rute yang lebih pendek untuk tiga bintang.",
+      "Cả hai hoa đã nở. Rút ngắn đường để đạt ba sao.",
+      "İki çiçek de açtı. Üç yıldız için yolu kısalt.",
+      "Kedua bunga mekar. Persingkat jalur untuk tiga bintang.",
       "兩朵都開了。用更短的路爭三星。",
-      "Оба цветут. Попробуйте кратчайший маршрут для трех звезд.",
-      "Entrambi fiorirono. Prova un percorso più breve per tre stelle.",
+      "Оба цветка раскрылись. Сократите путь для трёх звёзд.",
+      "Entrambi i fiori sono sbocciati. Accorcia il percorso per tre stelle.",
+    ],
+    refine: [
+      '两色已通。点金开花，或点提示缩短路线争三星。',
+      'Both paths work. Gild now, or use Hint for a shorter three-star route.',
+      '両方つながりました。金を流すか、ヒントで道を縮めて星3つを目指そう。',
+      '두 길이 이어졌어요. 금칠하거나 힌트로 길을 줄여 별 셋에 도전해요.',
+      'Deux chemins reliés. Dorez ou demandez un indice pour viser trois étoiles.',
+      'Beide Wege sind frei. Vergolde oder nutze den Tipp für drei Sterne.',
+      'Ya conectaste los dos. Dora o pide una pista para acortar la ruta.',
+      'As duas cores chegaram. Doure ou peça uma dica para encurtar o caminho.',
+      'Đã nối hai màu. Mạ vàng hoặc xem gợi ý để rút ngắn đường, lấy ba sao.',
+      'İki yol da hazır. Yaldızla veya ipucuyla yolu kısaltıp üç yıldız al.',
+      'Kedua jalur tersambung. Sepuh atau pakai petunjuk untuk rute tiga bintang.',
+      '兩色已通。點金開花，或點提示縮短路線爭三星。',
+      'Оба пути готовы. Позолотите или сократите путь по подсказке для трёх звёзд.',
+      'Percorsi uniti. Dora o usa un indizio per accorciarli e avere tre stelle.',
     ],
     twoReady: [
       '两色都接通了，点金让花开。',
@@ -374,12 +407,12 @@
       'Beide verbunden. Vergolde!',
       'Ambos unidos. ¡Dora!',
       'Cores ligadas. Doure!',
-      "Cả hai đều kết nối. Đá vàng để nở hoa.",
-      "İki cam da bağlandı. Altın çiçek açmak.",
-      "Kedua kaca terhubung. Merah untuk berbunga.",
+      "Hai màu đã nối xong. Nhấn Mạ vàng để hoa nở.",
+      "İki renk de ulaştı. Çiçekleri açtırmak için yaldızla.",
+      "Kedua warna tersambung. Ketuk Sepuh agar bunga mekar.",
       "兩色都接通了，點金讓花開。",
-      "Обе глазури соединены. Позолоченное цветение.",
-      "Entrambi gli smalti collegati. Dorato per fiorire.",
+      "Обе линии готовы. Нажмите «Позолотить», чтобы цветы распустились.",
+      "Entrambi i percorsi sono pronti. Premi Dora per far sbocciare i fiori.",
     ],
   };
   const I = window.BooplandI18n,
@@ -578,20 +611,21 @@
       scale,
     );
   }
-  const saveKey = 'boopland:' + slug + ':v1';
-  let book = { level: 0, stars: {}, list: [], draft: null },
-    blocked = false;
-  try {
-    let data = JSON.parse((F?.storage ?? localStorage).getItem(saveKey));
-    if (data && Array.isArray(data.list) && data.stars) Object.assign(book, data);
-  } catch {}
-  book.extra ??= {};
+  const session = window.BooplandAtelierSession({
+    slug, count, extraCount, colors: palette.length,
+    key: 'boopland:' + slug + ':v1',
+    storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+  });
+  const { book } = session;
+  let blocked = false;
   let special = !!book.draft?.special,
     level = F?.pick(count) ?? clamp(book.level | 0, 0, count - 1),
     free = false,
     S,
     U = {},
     history = [],
+    future = [],
+    beforeChange = null,
     active = null,
     stamp = 0,
     view = null,
@@ -604,28 +638,38 @@
     drawScale = 1,
     currentFrame = 0;
   const now = () => performance.now();
-  function persist() {
-    if (!S) return;
-    if (!free && !special) book.level = level;
-    book.draft = { level, free, special, S: clone(S), paletteIndex };
-    try {
-      (F?.storage ?? localStorage).setItem(saveKey, JSON.stringify(book));
-      blocked = false;
-    } catch {
-      blocked = true;
+  function persist(passive = false) {
+    if (!S || active !== null) return;
+    if (beforeChange) {
+      if ((free && beforeChange[2] !== level) ||
+          beforeChange[1] !== paletteIndex || JSON.stringify(beforeChange[0]) !== JSON.stringify(S)) {
+        history.push(beforeChange);
+        if (history.length > 48) history.shift();
+        future.length = 0;
+      }
+      beforeChange = null;
     }
+    const draft = { level, free, special, S: clone(S), paletteIndex };
+    blocked = !session.save(draft, history, future, passive);
+  }
+  // A free drawing can be based on a different board than a saved copy.
+  function checkpoint() {
+    return free ? [clone(S), paletteIndex, level] : [clone(S), paletteIndex];
   }
   function remember() {
-    history.push([clone(S), paletteIndex]);
-    if (history.length > 48) history.shift();
+    beforeChange ??= checkpoint();
   }
   function resume() {
     U = {};
+    keys.reset();
     if (app.resume) app.resume();
   }
-  function undo() {
-    if (!history.length) return;
-    [S, paletteIndex] = history.pop();
+  function travel(from, to) {
+    if (active !== null || !from.length || dialog.open || app.busy()) return;
+    to.push(checkpoint());
+    const entry = from.pop();
+    [S, paletteIndex] = entry;
+    if (free && entry.length === 3) level = entry[2];
     lastFlash = '';
     resume();
     commit();
@@ -639,20 +683,25 @@
         : (special ? '✧ ' : t('menu') + ' ') + (level + 1) + ' / ' + (special ? extraCount : count)) + ' ▾';
     $('branch').textContent = special ? t('regular') : '✦ ' + t('branch');
     $('points').textContent = free ? '✧' : stars((special ? book.extra : book.stars)[level] || 0);
-    $('session').textContent = F?.saveNote || '';
+    const note = F?.saveNote || (blocked ? window.BooplandI18n.t('common.sessionOnly') : '');
+    if ($('session').textContent !== note) $('session').textContent = note;
+    canvas.setAttribute('aria-description', t('keys'));
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = app.status?.() || '';
-    $('undo').disabled = !history.length;
+    const preview = app.busy();
+    $('undo').disabled = preview || !history.length;
+    $('redo').disabled = preview || !future.length;
+    $('reset').disabled = preview;
     $('main').textContent = t(app.button?.() || 'done');
     tools = app.tools?.() || [];
     const wrap = $('extras');
     if (wrap.children.length !== tools.length)
-      wrap.replaceChildren(...tools.map((_, i) => button('', () => tools[i]?.[1]())));
+      wrap.replaceChildren(...tools.map((_, i) => button('', () => { if (active === null) tools[i]?.[1](); })));
     tools.forEach(([key, _, on, disabled], i) => {
       let b = wrap.children[i];
       b.textContent = t(key);
       b.className = on ? 'on' : '';
-      b.disabled = !!disabled;
+      b.disabled = preview || !!disabled;
     });
   }
   function flash(key, ms = 2300) {
@@ -677,20 +726,33 @@
   function cycle() {
     mutate(() => (paletteIndex = (paletteIndex + 1) % palette.length));
   }
-  function start(i = level, blank = false, recover = false, variant = false) {
+  function start(i, blank, variant, item) {
+    session.sync();
+    const prior = session.page(i, variant, blank);
     special = variant && !blank;
-    if (recover) i = clamp(book.draft?.level ?? i, 0, (special ? extraCount : count) - 1);
-    active = null;
-    history = [];
-    lastFlash = '';
-    level = i;
     free = blank;
-    paletteIndex = i % 5;
-    S = app.init();
-    if (recover && book.draft && book.draft.level === i && book.draft.free === blank) {
-      S = book.draft.S;
-      paletteIndex = book.draft.paletteIndex | 0;
+    level = prior?.draft.level ?? i;
+    active = beforeChange = null;
+    history = prior ? clone(prior.trail) : [];
+    future = prior ? clone(prior.redo) : [];
+    lastFlash = '';
+    paletteIndex = prior?.draft.paletteIndex ?? level % palette.length;
+    S = prior ? clone(prior.draft.S) : app.init();
+    if (item) {
+      remember();
+      level = item.level;
+      S = clone(item.S);
+      paletteIndex = item.paletteIndex;
     }
+    resume();
+    commit();
+  }
+  function reset() {
+    if (active !== null || app.busy()) return;
+    remember();
+    lastFlash = '';
+    paletteIndex = level % palette.length;
+    S = app.init();
     resume();
     commit();
   }
@@ -748,6 +810,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      keys.draw(keyRing);
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -768,27 +835,48 @@
       y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
     };
   }
+  // Roll back only the unfinished gesture. The undo and redo stacks belong
+  // to earlier completed edits and must survive cancellation and tab changes.
+  function abortGesture() {
+    if (active === null) return false;
+    const id = active;
+    active = null;
+    if (beforeChange) [S, paletteIndex] = beforeChange;
+    beforeChange = null;
+    lastFlash = '';
+    if (id >= 0 && canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    resume();
+    refresh();
+    request();
+    return true;
+  }
   function handle(e) {
-    if (active !== null && active !== e.pointerId) return;
-    if (e.type !== 'pointerdown' && active === null) return;
-    let { x, y } = eventPoint(e);
     if (e.type === 'pointerdown') {
-      if (e.button !== 0 || active !== null) return;
+      if (e.button !== 0 || active !== null || dialog.open || app.busy?.()) return;
       canvas.setPointerCapture(e.pointerId);
       active = e.pointerId;
       lastFlash = '';
+      remember();
+      const { x, y } = eventPoint(e);
       app.down?.(x, y);
-    } else if (active !== null) {
+    } else if (active === e.pointerId) {
+      if (e.type === 'pointercancel' || e.type === 'lostpointercapture') return abortGesture();
+      const { x, y } = eventPoint(e);
       if (e.type === 'pointermove') app.move?.(x, y);
       else {
         active = null;
-        app.up?.(x, y, e.type === 'pointercancel');
+        app.up?.(x, y, false);
         persist();
       }
-    }
+    } else return;
     refresh();
     request();
   }
+  window.addEventListener('blur', abortGesture);
+  window.addEventListener('pagehide', abortGesture);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) abortGesture();
+  });
   for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
     canvas.addEventListener(name, handle);
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
@@ -819,6 +907,7 @@
   function panel(title, redraw) {
     view = redraw;
     sheet.replaceChildren();
+    dialog.classList.toggle('help', redraw === help);
     let x = button('×', close, 'x');
     x.setAttribute('aria-label', t('close'));
     sheet.append(row(element('h2', title), x));
@@ -836,24 +925,26 @@
     }
   });
   function help() {
+    const old = dialog.open && sheet.querySelector('.instructions');
+    const progress = old ? old.scrollTop / max(1, old.scrollHeight - old.clientHeight) : 0;
+    const reading = old === document.activeElement;
     panel(t('help'), help);
-    sheet.append(element('p', t('desc')), element('p', t('guide')));
-    if (text.extra) sheet.append(element('p', t('extra')));
-    sheet.append(element('h2', t('branch')), element('p', t('rules')));
-    sheet.append(button(t('resume'), close, 'prime'));
+    const body = element('div', '', 'instructions');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', t('help'));
+    body.append(element('p', t('desc')), element('p', t('guide')));
+    if (text.extra) body.append(element('p', t('extra')));
+    body.append(element('h2', t('branch')), element('p', t('rules')), element('p', t('keys'), 'keys'));
+    sheet.append(body, button(t('resume'), close, 'prime'));
+    if (reading) body.focus({ preventScroll: true });
+    body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
   }
   function visit(i, variant, blank = false) {
-    if (i === level && variant === special && blank === free) return;
-    const key = variant ? 'extra' : blank ? 'free' : 'main';
-    book.folders ??= {};
-    book.folders[special ? 'extra' : free ? 'free' : 'main'] = clone(book.draft);
-    const prior = book.folders[key];
-    if (prior && prior.level === i) {
-      book.draft = prior;
-      start(i, blank, true, variant);
-    } else start(i, blank, false, variant);
+    if (i !== level || variant !== special || blank !== free) start(i, blank, variant);
   }
   function menu(variant = special) {
+    session.sync();
     const refreshMenu = () => menu(variant);
     panel(t(variant ? 'branch' : 'menu'), refreshMenu);
     const toggle = button(variant ? t('regular') : '✦ ' + t('branch'), () => menu(!variant), 'on');
@@ -870,18 +961,27 @@
         },
         i === level && !free && special === variant ? 'on' : '',
       );
+      if (i === level && !free && special === variant) b.setAttribute('aria-current', 'true');
       if (story && !variant && i && !book.stars[i - 1]) b.disabled = true;
-      b.append(element('small', stars((variant ? book.extra : book.stars)[i] || 0)));
+      const score = (variant ? book.extra : book.stars)[i] || 0;
+      const page = session.page(i, variant, false);
+      if (!score && (page?.trail.length || page?.redo.length)) {
+        b.classList.add('draft');
+        b.title = t('resume');
+        b.setAttribute('aria-label', t('resume') + ' · ' + (i + 1));
+      }
+      b.append(element('small', stars(score)));
       grid.append(b);
     }
     sheet.append(grid);
+    grid.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
     if (!story)
       sheet.append(
         button(
           t('free'),
           () => {
             close();
-            visit(book.folders?.free?.level ?? level, false, true);
+            visit(level, false, true);
           },
           'free',
         ),
@@ -942,6 +1042,7 @@
     persist();
   }
   function album() {
+    session.sync();
     panel(t('album'), album);
     const list = element('div', '', 'gallery');
     book.list.forEach((item, j) => {
@@ -975,16 +1076,7 @@
       t('revise'),
       () => {
         close();
-        special = !!item.special;
-        free = item.free;
-        level = item.level;
-        paletteIndex = item.paletteIndex;
-        S = clone(item.S);
-        history = [];
-        active = null;
-        lastFlash = '';
-        resume();
-        commit();
+        start(item.level, item.free, !!item.special, item);
       },
       'on',
     );
@@ -1033,7 +1125,8 @@
       () => {
         if (!free && last && level === limit - 1) return menu();
         close();
-        start(free ? level : (level + 1) % limit, free, false, special);
+        if (free) reset();
+        else visit((level + 1) % limit, special);
       },
       'prime',
     );
@@ -1246,11 +1339,17 @@
       };
     }
     function dualHint() {
-      const { all } = bowl(),
+      const { all, par } = bowl(),
         a = S.tiles;
+      const current = dualFlow();
+      if (current.grade === 3) return flash('twoReady');
+      // Preserve the player's design until both flowers are lit. A further
+      // hint requests a three-star route, one joint at a time.
+      const shorten = U.shorten || current.hits === 2;
+      const options = shorten ? all.filter(s => s.cost === par) : all;
       const score = s =>
         s.goal.reduce((total, v, j) => total + (!v || v === a[j] ? 0 : bend(v) === bend(a[j]) ? 1 : 2), 0);
-      const win = all.reduce((best, t) => (score(t) < score(best) ? t : best));
+      const win = options.reduce((best, t) => (score(t) < score(best) ? t : best));
       let j = win.goal.findIndex((v, i) => v && v !== a[i]);
       if (j < 0) return flash('ready');
       mutate(() => {
@@ -1263,7 +1362,7 @@
         }
         a[j] = v;
         S.gilt = false;
-        U = { hint: j, time: 790 };
+        U = { hint: j, time: 790, shorten };
       });
     }
 
@@ -1330,6 +1429,7 @@
         0.9,
       );
     }
+    let tileIndex = 0;
     return {
       init: () => ({ tiles: [...bowl().start], gilt: false }),
       draw(ts) {
@@ -1505,6 +1605,38 @@
           at(x, y, () => line('M-25 -17A30 30 0 0 1 25 -17L23 -29M25 -17L13 -13', red, 3.4));
         }
       },
+      busy: () => !!(U.grow),
+      key(k) {
+        const { n, xy } = bowl();
+        const last = n * n - 1;
+        tileIndex = clamp(tileIndex, 0, last);
+        if (k === 'home') tileIndex = 0;
+        else if (k === 'end') tileIndex = last;
+        else if (k === 'arrowleft') tileIndex = max(0, tileIndex - 1);
+        else if (k === 'arrowright') tileIndex = min(last, tileIndex + 1);
+        else if (k === 'arrowup') tileIndex = tileIndex < n ? tileIndex : tileIndex - n;
+        else if (k === 'arrowdown') tileIndex = tileIndex > last - n ? tileIndex : tileIndex + n;
+        else if (k === ' ') keys.playAt(...xy(tileIndex));
+        else if (k === 'x') {
+          if (U.swapFrom == null) U.swapFrom = tileIndex;
+          else if (U.swapFrom === tileIndex) delete U.swapFrom;
+          else keys.playAt(...xy(U.swapFrom), ...xy(tileIndex));
+        } else if (k === 'escape' && U.swapFrom != null) delete U.swapFrom;
+        else if (k === 'h') useTool(0);
+        else if (k === 'c') useTool(1);
+        else return false;
+        return true;
+      },
+      keyArt() {
+        const { n, xy, width } = bowl();
+        tileIndex = min(n * n - 1, tileIndex);
+        for (const [i, selected] of [[U.swapFrom, true], [tileIndex, false]]) {
+          if (i == null) continue;
+          const [x, y] = xy(i), r = width / 2 - (selected ? 10 : 4);
+          box(x - r, y - r, r * 2, r * 2, 8, null, '#fff9e6', 6);
+          box(x - r, y - r, r * 2, r * 2, 8, null, selected ? red : ink, 2.6);
+        }
+      },
       down(x, y) {
         if (U.grow) return;
         U = { x, y, ox: x, oy: y, j: bowl().get(x, y) };
@@ -1551,8 +1683,12 @@
         return '✿ ' + hits + ' / 3' + (!free && level >= 18 ? '  ♦ ' + q.length + ' / ' + bowl().cost : '');
       },
       tip() {
-        const { short, hits, mixed } = flow();
-        if (special) return t(mixed ? 'mixed' : hits === 2 ? 'twoReady' : 'twin');
+        const { short, hits, mixed, grade } = flow();
+        if (special) {
+          if (mixed) return t('mixed');
+          if (hits === 2) return t(grade === 3 ? 'twoReady' : 'refine');
+          return t('twin');
+        }
         return t(short ? 'short' : hits ? 'ready' : 'turn');
       },
       tools: () => [
@@ -1572,20 +1708,40 @@
       },
     };
   })();
-  $('pick').onclick = () => menu();
-  $('branch').onclick = () => menu(!special);
-  $('help').onclick = help;
-  $('gallery').onclick = album;
-  $('undo').onclick = undo;
-  $('reset').onclick = () => {
-    if (active === null) {
-      let old = clone(S),
-        colour = paletteIndex;
-      start(level, free, false, special);
-      history.push([old, colour]);
+  $('pick').onclick = () => { if (active === null) menu(); };
+  $('branch').onclick = () => { if (active === null) menu(!special); };
+  $('help').onclick = () => { if (active === null) help(); };
+  $('gallery').onclick = () => { if (active === null) album(); };
+  $('undo').onclick = () => travel(history, future);
+  $('redo').onclick = () => travel(future, history);
+  $('reset').onclick = reset;
+  const useTool = i => $('extras').children[i]?.click();
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 12, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.8);
+    label(x, y + 0.5, String(key), 17, selected ? '#fff9e6' : ink);
+  }
+  function keyRing(x, y, pressed, r = 10) {
+    circle(x, y, r, null, '#fff9e6', 6);
+    circle(x, y, r, null, pressed ? red : ink, 2.6);
+    if (pressed) dot(x, y, 2.8, red);
+  }
+  const keys = window.BooplandDrawingKeys({
+    app, canvas, dialog, sheet, request, view: () => view?.(),
+    active: () => active, abort: abortGesture, main: $('main'),
+    begin(x, y) {
+      active = -1;
+      lastFlash = '';
+      remember();
+      app.down?.(x, y);
       refresh();
-    }
-  };
+      request();
+    },
+    finish(x, y) {
+      active = null;
+      app.up?.(x, y, false);
+      commit();
+    },
+  });
   $('main').onclick = () => {
     if (active === null) {
       lastFlash = '';
@@ -1596,12 +1752,12 @@
   };
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    keys.redrawDialog();
     request();
   });
-  window.addEventListener('pagehide', persist);
+  window.addEventListener('pagehide', () => persist(true));
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) persist();
+    if (document.hidden) persist(true);
     else {
       stamp = 0;
       request();
@@ -1612,6 +1768,6 @@
     request();
   });
   new ResizeObserver(fit).observe($('stage'));
-  start(level, !!book.draft?.free, true, special);
+  start(book.draft?.level ?? level, !!book.draft?.free, special);
   fit();
 })();

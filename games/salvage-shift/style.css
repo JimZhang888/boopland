@@ -153,7 +153,7 @@ summary{cursor:pointer;color:#526e53;padding:12px 0}
   .modal-heading .stamp{width:40px;height:40px}
 }
 @media(max-height:440px) and (min-width:430px){
-  .modal-layer{inset:49px 0 0;padding:4px 8px}
+  .modal-layer{inset:49px 0 0;padding:4px max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
   .modal-heading{padding:4px 12px}
   .modal-actions{padding:4px 9px}
   .modal-content{padding:6px 12px}
@@ -191,3 +191,11 @@ summary{cursor:pointer;color:#526e53;padding:12px 0}
  .pick-pair button:first-child{font-size:13px}
  .pick-pair button:first-child small{font-size:11px}
 }
+@media (max-width:430px) {
+  .topbar .back { width:42px; min-height:42px; font-size:0; justify-content:center; }
+  .topbar .back::before { margin:0; font-size:28px; }
+  .heading strong { font-size:clamp(14px,4.2vw,17px); letter-spacing:normal; }
+  .dashboard { grid-template-columns:1.5fr 1.15fr .86fr 1fr .94fr; }
+}
+:root:is(:lang(ru), :lang(tr), :lang(fr)) :is(.heading strong, h1) { font-family: Georgia, serif; }
+:root:lang(vi) :is(.heading strong, h1) { font-family: "Palatino Linotype", "Times New Roman", serif; }

@@ -61,7 +61,7 @@ function validate(d) {
 }
 for (const d of definitions) validate(d);
 assert.equal(definitions.length,13);
-const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];
 for(const lang of languages) {
   for(const scope of Object.keys(catalogues)) {
     assert.deepEqual(Object.keys(catalogues[scope][lang]).sort(),Object.keys(catalogues[scope].en).sort());
@@ -154,4 +154,4 @@ for(let i=0;i<4500;i++){
 }
 assert.ok(outcomes.every(x=>x.size===18));
 console.log({actorsAndOrdersPerFamily:outcomes.map(o=>o.size),combos,proofs,recon});
-console.log('PASS: 12 story cases, random slot, 4500 generated puzzles (450 exhaustive), storage, 8 languages, local resources, lobby entry.');
+console.log('PASS: 12 story cases, random slot, 4500 generated puzzles (450 exhaustive), storage, 14 languages, local resources, lobby entry.');

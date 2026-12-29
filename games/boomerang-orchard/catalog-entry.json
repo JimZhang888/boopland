@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Vườn cây boomerang",
-      "description": "Đưa con cáo đi lấy quả, rồi di chuyển con cáo để lấy một hàng khác trên đường về!"
+      "description": "Vuốt theo đường cong để hái quả. Kéo cáo nhỏ sang chỗ khác để boomerang hái thêm một hàng khi bay về!"
     },
     "tr": {
       "title": "Bumerang bahçesi",
-      "description": "Meyvelerin arasından bir atla, sonra tilkiyi geri dönerken bir sıra daha seçmek için hareket et!"
+      "description": "Meyveleri toplamak için yay çizerek fırlat. Sonra tilkiyi sürükle, bumerang dönüşte bir sıra daha toplasın!"
     },
     "id": {
       "title": "Kebun Bumerang",
-      "description": "Bentuk lempar melalui buah, lalu pindahkan rubah untuk memilih baris lain di jalan kembali!"
+      "description": "Usap melengkung untuk memetik buah. Geser rubah kecil agar bumerang memetik satu baris lagi saat kembali!"
     },
     "zh-TW": {
       "title": "迴旋鏢果園",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Сад бумерангов",
-      "description": "Кривая бросок через фрукты, а затем переместить лису, чтобы выбрать еще один ряд на обратном пути!"
+      "description": "Брось бумеранг по дуге, чтобы собрать фрукты. Перетащи лисёнка и захвати ещё ряд на обратном пути!"
     },
     "it": {
       "title": "Frutteto boomerang",
-      "description": "Lancia un tiro attraverso il frutto, poi sposta la volpe per raccogliere un'altra fila sulla via del ritorno!"
+      "description": "Lancia il boomerang in curva per raccogliere la frutta. Poi sposta la volpe per prenderne un’altra fila al ritorno!"
     }
   }
 }

@@ -8,17 +8,30 @@
   const key='boopland.cake-halves.1', max=Pastry.count;
   const normalInt=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
   const count=n=>normalInt(n,0,999999)?n:0;
-  let data={};
-  try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))||{}}catch{}
+  if(!window.BooplandProgress||!window.BooplandBook)return;
+  // A zero error is a perfect cut. Only null represents an unplayed cake.
+  const better=(a,b)=>normalInt(b,0,120)?Math.min(a??Infinity,b):a;
+  const book=window.BooplandBook({records:{scores:better},groups:[['current'],['run']],
+    merge(next,other){next.record=Math.max(next.record,count(other.record));}
+  });
+  function read(){try{return JSON.parse(book.getItem(key))||{}}catch{return {}}}
+  const data=read();
   const scores=Array.from({length:max},(_,i)=>normalInt(data.scores?.[i],0,120)?data.scores[i]:null);
   const unlocked=()=>{const i=scores.indexOf(null);return i<0?max-1:i};
   let current=window.BooplandFeed?.pick(max) ?? (normalInt(data.current,0,unlocked())?data.current:unlocked());
   let random=data.random===true, record=count(data.record), sound=data.sound!==false;
-  let run=data.run;
-  if(!run || !normalInt(run.index,0,max-1) || !Number.isFinite(run.spin) ||
-    ![25,30,35,40,50].includes(run.goal) || count(run.streak)!==run.streak)run=null;
-  function save(){
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({current,scores,random,run,record,sound}))}catch{}
+  const validRun=r=>r&&normalInt(r.index,0,max-1)&&Number.isFinite(r.spin)&&
+    [25,30,35,40,50].includes(r.goal)&&count(r.streak)===r.streak?r:null;
+  let run=validRun(data.run),unsaved=false;
+  function readScores(rejoin=false){
+    if(unsaved)return;
+    const other=read();
+    scores.forEach((n,i)=>{scores[i]=better(n,other.scores?.[i]);});
+    record=Math.max(record,count(other.record));
+    if(rejoin)run=validRun(other.run);
+  }
+  function save(setting){
+    try{book.setItem(key,JSON.stringify({current,scores,random,run,record,sound}),setting);unsaved=false}catch{unsaved=true}
   }
   function order(streak,last){
     const pool=streak<2?12:streak<4?24:max;
@@ -182,6 +195,7 @@
     const r=Pastry.cut(cake,line.n,line.d);
     if(r.share<1 || r.share>999)return flash();
     result=r;
+    readScores();
     if(random){
       if(r.stars){
         streak++;record=Math.max(record,streak);run=order(streak,cake.index);
@@ -252,6 +266,7 @@
     if(drag?.id===e.pointerId)cancel();
   });
   table.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
     if(result){
       if(!e.repeat && (e.key==='Enter'||e.key===' ')){
         e.preventDefault();
@@ -277,6 +292,7 @@
   });
   const thumbs=[];
   function album(){
+    readScores();
     const grid=$('#pages');grid.replaceChildren();
     $('#sum').innerHTML=svg('prize');$('#sum svg').classList.add('gold');
     $('#sum').append(scores.reduce((s,e)=>s+medal(e),0)+' / '+max*3);
@@ -298,15 +314,15 @@
     grid.children[current].scrollIntoView({block:'nearest'});
   }
   $('#book').onclick=album;
-  $('#mode').onclick=()=>{random=!random;load()};
+  $('#mode').onclick=()=>{random=!random;readScores(random);load()};
   $('#retry').onclick=()=>load(random?null:{n:result.n,d:result.d});
   $('#next').onclick=()=>{
     if(!random && current===max-1)return album();
     if(!random)current++;
     load();
   };
-  $('#audio').onclick=()=>{sound=!sound;tones([659,784]);save();update()};
-  $('#help').onclick=()=>{cancel();$('#guide').showModal()};
+  $('#audio').onclick=()=>{sound=!sound;tones([659,784]);save('sound');update()};
+  $('#help').onclick=()=>{cancel();$('#guide').showModal();$('#guide').scrollTop=0};
   for(const el of $$('dialog')){
     el.querySelector('.close').onclick=()=>el.close();
     el.addEventListener('click',e=>{

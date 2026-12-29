@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const game = window.Island, i18n = window.BooplandI18n;
   // A failed dependency is handled by the shared loader and its Retry button.
   if (!game || !i18n || !window.paintShore) return;
@@ -35,7 +36,7 @@
     return span;
   }
   const read = name => {
-    try {return JSON.parse(localStorage.getItem(name))} catch {return null}
+    try {return JSON.parse(pageStorage().getItem(name))} catch {return null}
   };
   const validRecord = r => r && outcomes.includes(r.result) && Number.isInteger(r.n) && r.n>=0 && r.n<=7;
   const saved = read(key), legacy = read(recordKey);
@@ -52,7 +53,7 @@
   if (last && !(last.result in achievements)) achievements[last.result] = last.n;
   function persist() {
     try {
-      localStorage.setItem(key,JSON.stringify({run:game.save(state),selected,last,achievements}));
+      pageStorage().setItem(key,JSON.stringify({run:game.save(state),selected,last,achievements}));
       stored = true;
     } catch {stored = false}
     $('pause').classList.toggle('volatile',!stored);
@@ -66,7 +67,7 @@
       const badge = [land,role,result].join('-');
       achievements[badge] = Math.min(n,achievements[badge]??8);
     }
-    try {localStorage.setItem(recordKey,JSON.stringify(last))} catch { /* memory only */ }
+    try {pageStorage().setItem(recordKey,JSON.stringify(last))} catch { /* memory only */ }
   }
   function weather(node,c,label) {
     if (!c) return node.replaceChildren(icon('night'),t('lastTide'));
@@ -278,6 +279,7 @@
     show('confirm');
   }
   function replace(next) {
+    announce();
     state=next;
     selected=0;
     history=[];
@@ -304,6 +306,11 @@
     history.push({index,plan:game.plan(state)});
     if (history.length>90) history.shift();
   }
+  let announcement;
+  function announce(describe) {
+    announcement=describe;
+    $('live').textContent=describe?describe():'';
+  }
   function assign(i,job) {
     if (state.result || dialog.open) return;
     if(job==='camp' && state.camp) {
@@ -315,7 +322,8 @@
       game.assign(state,i,job);
       selected = state.tasks.indexOf(null);
       if(selected<0) selected=i;
-      $('live').textContent=t('assigned',{die:game.hand(state)[i],job:t('a'+job)});
+      const die=game.hand(state)[i];
+      announce(()=>t('assigned',{die,job:t('a'+job)}));
     }
     saveAndRender();
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -328,7 +336,7 @@
     selected=0;
     if(state.result) record();
     saveAndRender();
-    $('live').textContent=state.result?$('outcome-detail').textContent:t('day',{n:state.day});
+    announce(()=>state.result?$('outcome-detail').textContent:t('day',{n:state.day}));
     (state.result?$(wins.includes(state.result)?'replay':'rewind'):dice[0]).focus({preventScroll:true});
   }
   $('commit').onclick=()=>{
@@ -343,25 +351,12 @@
     saveAndRender();
   };
   $('clear').onclick=()=>{
+    announce();
     const undo=history.pop();
     selected=undo?.index??0;
     Object.assign(state,undo?.plan??{tasks:[null,null,null],skill:null,supply:'water'});
     saveAndRender();
   };
-  // Chrome may suppress the compatibility click on the first tap after a fling.
-  // Consume only a single-finger tap that starts and ends on Undo.
-  let undoTap;
-  $('clear').addEventListener('touchstart',e=>{
-    undoTap=e.touches.length===1?e.touches[0]:null;
-  },{passive:true});
-  $('clear').addEventListener('touchend',e=>{
-    const point=e.changedTouches[0], start=undoTap;
-    undoTap=null;
-    if (!start || !e.cancelable || start.identifier!==point.identifier) return;
-    e.preventDefault();
-    if(Math.hypot(point.clientX-start.clientX,point.clientY-start.clientY)<12 &&
-       $('clear').contains(document.elementFromPoint(point.clientX,point.clientY))) $('clear').click();
-  },{passive:false});
   jobs.forEach(btn=>btn.onclick=()=>assign(selected,btn.dataset.job));
   dice.forEach((btn,i)=>{
     btn.onclick=()=>{selected=i; saveAndRender()};
@@ -370,6 +365,10 @@
       gesture={i,x:e.clientX,y:e.clientY,id:e.pointerId};
     };
   });
+  function dropTarget(e) {
+    const job=document.elementFromPoint(e.clientX,e.clientY)?.closest('.job');
+    return !job || job.disabled || (state.camp && job.dataset.job==='camp') ? null : job;
+  }
   function release(e) {
     if(!gesture || e.pointerId!==gesture.id) return;
     // Moving touch capture from the die to the body emits a loss on the die first.
@@ -379,7 +378,9 @@
     if(!ghost) return;
     ghost.remove();
     target?.classList.remove('drop');
-    if(e.type==='pointerup' && target) assign(i,target.dataset.job);
+    // The final pointer position may be newer than the last paint.
+    const drop=e.type==='pointerup' && dropTarget(e);
+    if(drop) assign(i,drop.dataset.job);
   }
   window.addEventListener('pointermove',e=>{
     if(!gesture || e.pointerId!==gesture.id) return;
@@ -394,8 +395,7 @@
     g.ghost.style.left=e.clientX+'px';
     g.ghost.style.top=e.clientY+'px';
     g.target?.classList.remove('drop');
-    g.target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.job');
-    if(g.target?.disabled || state.camp && g.target?.dataset.job==='camp') g.target=null;
+    g.target=dropTarget(e);
     g.target?.classList.add('drop');
   });
   for(const event of ['pointerup','pointercancel','lostpointercapture']) window.addEventListener(event,release);
@@ -428,6 +428,6 @@
     const b=dialog.getBoundingClientRect();
     if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom) dialog.close();
   };
-  window.addEventListener('boopland:languagechange',render);
+  window.addEventListener('boopland:languagechange',()=>{render();announce(announcement);});
   saveAndRender();
 })();

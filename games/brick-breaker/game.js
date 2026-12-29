@@ -10,42 +10,60 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
   "de": {"guide": "Pfeilstein trifft die ganze Reihe in Pfeilrichtung"},
   "es": {"guide": "Rompe la flecha para dañar toda la línea"},
   "pt-BR": {"guide": "Quebre a seta para atingir a linha inteira"},
-  "vi": {"guide": "Đập vỡ mũi tên để xóa một lớp dọc theo mũi tên"},
-  "tr": {"guide": "Okların bir katmanı çıkarmak için okları kır"},
-  "id": {"guide": "Pecah panah untuk melepaskan satu lapisan di sepanjang panah"},
+  "vi": {"guide": "Phá gạch mũi tên để gỡ một lớp theo hướng mũi tên"},
+  "tr": {"guide": "Oklu tuğlayı kır, ok yönünde bir kat sil"},
+  "id": {"guide": "Pecahkan bata panah untuk mengikis satu lapis searah panah"},
   "zh-TW": {"guide": "擊碎箭頭磚，沿箭頭整排減一層"},
-  "ru": {"guide": "Прервать стрелки, чтобы снять один слой вдоль стрелок"},
-  "it": {"guide": "Rompere le frecce per rimuovere uno strato lungo le frecce"}
+  "ru": {"guide": "Разбейте стрелку, чтобы снять слой вдоль неё"},
+  "it": {"guide": "Rompi la freccia per togliere uno strato lungo la sua direzione"}
 });
   GamePace.mount(document.getElementById('help-content'));
   const E = window.PencilBreaker, I = window.BooplandI18n, $ = id => document.getElementById(id);
   const t = (key, values) => I.t('brickBreaker.' + key, values), storeKey = 'boopland-brick-breaker-v1';
   const canvas = $('board'), ctx = canvas.getContext('2d'), stage = $('stage');
+  if (!window.BooplandProgress) return;
+  const storage = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    merge(next, other) {
+      const checkpoint = E.restore(JSON.stringify(other));
+      if (checkpoint) {
+        next.best = Math.max(next.best, checkpoint.best);
+        next.unlocked = Math.max(next.unlocked, checkpoint.unlocked);
+      }
+    }
+  });
   let saved = null, storageOK = true;
-  try { saved = E.restore((window.BooplandFeed?.storage ?? localStorage).getItem(storeKey)); } catch { storageOK = false; }
+  try { saved = E.restore(storage.getItem(storeKey)); } catch { storageOK = false; }
   let state = saved || E.create({ seed: (Date.now() ^ 718391) >>> 0, level: 1 + (window.BooplandFeed?.pick(E.LEVELS) ?? 0) });
-  let screen = 'intro', priorScreen = null, restoreFocus = null, toastKey = null, toastValues = {}, toastUntil = 0;
-  let keys = new Set(), hold = 0, dragging = false, previousFrame = null, particles = [], trails = new Map();
+  let screen = 'intro', priorScreen = null, restoreFocus = null, toastKey = null, toastValues = {}, toastTimer;
+  let keys = new Set(), holds = new Map(), dragging = false, previousFrame = null, particles = [], trails = new Map();
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const color = ['#b6c879', '#81b9cd', '#efa571', '#cca1ba', '#e8c074', '#80bb9e', '#a6afd2'];
   const fmtTime = n => `${Math.floor(n / 60).toString().padStart(2, '0')}:${Math.floor(n % 60).toString().padStart(2, '0')}`;
-  function persist() {
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storeKey, JSON.stringify(E.save(state))); } catch { storageOK = false; }
+  function persist(passive = false) {
+    try {
+      if (passive && !window.BooplandFeed && !storage.canCheckpoint(storeKey)) return;
+      storage.setItem(storeKey, JSON.stringify(E.save(state)));
+      storageOK = true;
+    } catch { storageOK = false; }
   }
   function toast(key, values = {}) {
-    toastKey = key; toastValues = values; toastUntil = performance.now() + 2300;
+    toastKey = key; toastValues = values; clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { $('toast').hidden = true; }, 2300);
     $('toast').textContent = t(key, values); $('toast').hidden = false;
     $('announcement').textContent = t(key, values);
   }
   function focusGame() { canvas.focus({ preventScroll: true }); }
   function show(mode, focus = true) {
     if (focus) restoreFocus = document.activeElement;
-    screen = mode; keys.clear(); hold = 0; dragging = false;
+    screen = mode; keys.clear(); holds.clear(); dragging = false;
     $('overlay').hidden = !mode;
     $('board').tabIndex = mode ? -1 : 0;
     renderUI();
-    if (mode && focus) $('primary').focus({ preventScroll: true });
-    if (!mode) { focusGame(); previousFrame = null; }
+    if (mode && focus) {
+      $('card').scrollTop = 0;
+      $('primary').focus({ preventScroll: true });
+    }
+    if (!mode) { focusGame(); previousFrame = null; schedule(); }
   }
   function resultText() { return t('results', { score: Math.floor(state.score).toLocaleString(I.language), time: fmtTime(state.elapsed) }); }
   let lastHud;
@@ -133,7 +151,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
     priorScreen = null;
   }
   function pauseGame() {
-    if (!screen && E.pause(state)) show('paused');
+    if (!screen && E.pause(state)) { persist(true); show('paused'); }
     else if (screen === 'paused') { E.resume(state); show(null); }
   }
   $('primary').addEventListener('click', primaryAction);
@@ -153,12 +171,14 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
   canvas.addEventListener('pointerup', () => { dragging = false; });
   canvas.addEventListener('pointercancel', () => { dragging = false; });
   for (const [id, direction] of [['left', -1], ['right', 1]]) {
-    $(id).addEventListener('pointerdown', event => { event.preventDefault(); if (!screen) { hold = direction; $(id).setPointerCapture(event.pointerId); E.setPaddle(state, state.paddle.x + direction * 18); } });
-    $(id).addEventListener('pointerup', () => { hold = 0; });
-    $(id).addEventListener('pointercancel', () => { hold = 0; });
+    $(id).addEventListener('pointerdown', event => { event.preventDefault(); if (!screen) { holds.set(event.pointerId, direction); $(id).setPointerCapture(event.pointerId); E.setPaddle(state, state.paddle.x + direction * 18); } });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      $(id).addEventListener(type, event => holds.delete(event.pointerId));
+    }
     $(id).addEventListener('click', event => { if (event.detail === 0) E.setPaddle(state, state.paddle.x + direction * 45); });
   }
   window.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
     const key = event.key.toLowerCase();
     if (key === 'tab' && screen) {
       // Keep the game controls out of a modal's tab sequence while retaining a route to the lobby.
@@ -168,7 +188,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
       event.preventDefault(); controls[(at + (event.shiftKey ? -1 : 1) + controls.length) % controls.length].focus(); return;
     }
     if (['arrowleft', 'arrowright', 'a', 'd', ' ', 'p', 'escape'].includes(key)) {
-      if (key === ' ' && document.activeElement.tagName === 'BUTTON') return;
+      if (event.target.closest?.('input,select,textarea') || (key === ' ' && event.target.closest?.('button,a'))) return;
       event.preventDefault();
       if (event.repeat && [' ', 'p', 'escape'].includes(key)) return;
       if (key === 'escape' && screen === 'help') closeHelp();
@@ -179,10 +199,10 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
     }
   });
   window.addEventListener('keyup', event => keys.delete(event.key.toLowerCase()));
-  function blurPause() { keys.clear(); hold = 0; dragging = false; previousFrame = null; if (!screen && E.pause(state)) show('paused', false); }
+  function blurPause() { keys.clear(); holds.clear(); dragging = false; previousFrame = null; if (!screen && E.pause(state)) { persist(true); show('paused', false); } }
   window.addEventListener('blur', blurPause);
   document.addEventListener('visibilitychange', () => { if (document.hidden) blurPause(); });
-  window.addEventListener('pagehide', persist);
+  window.addEventListener('pagehide', () => persist(true));
   window.addEventListener('boopland:languagechange', () => {
     renderUI(); if (toastKey) $('toast').textContent = t(toastKey, toastValues);
   });
@@ -375,18 +395,24 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
     }
     state.events = [];
   }
+  let scheduled = false;
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(frame);
+  }
   function frame(now) {
+    scheduled = false;
     const dt = previousFrame === null ? 0 : Math.min(0.05, (now - previousFrame) / 1000); previousFrame = now;
     if (!document.hidden && !screen) {
-      const direction = hold || (keys.has('arrowright') || keys.has('d') ? 1 : 0) - (keys.has('arrowleft') || keys.has('a') ? 1 : 0);
+      const direction = holds.size ? [...holds.values()].at(-1) : (keys.has('arrowright') || keys.has('d') ? 1 : 0) - (keys.has('arrowleft') || keys.has('a') ? 1 : 0);
       if (direction) E.setPaddle(state, state.paddle.x + direction * 670 * dt);
       E.tick(state, now, GamePace.rate); processEvents();
       particles.forEach(v => { v.x += v.vx * dt; v.y += v.vy * dt; v.life -= dt * 2.8; }); particles = particles.filter(v => v.life > 0);
       if (!screen) renderUI();
       draw();
     }
-    if (!$('toast').hidden && now > toastUntil) $('toast').hidden = true;
-    requestAnimationFrame(frame);
+    if (!screen) schedule();
   }
-  show('intro', false); resize(); requestAnimationFrame(frame);
+  show('intro', false); resize();
 })();

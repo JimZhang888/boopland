@@ -215,3 +215,4 @@ body:has(dialog[open]) .current{animation-play-state:paused}
 .turn.marked{background:radial-gradient(circle at 15% 16%,#ac6328 0 6%,#fff0bf 6.5% 9%,transparent 9.5%)}
 .chart-choice[data-fork]::before{content:attr(data-fork);position:absolute;left:2px;bottom:1px;color:#875425;font:700 13px/1 sans-serif}
 .chart-choice[aria-current][data-fork]::before{color:#ffdf8d}
+:root:lang(vi) { --display:"Palatino Linotype","Times New Roman",serif; }

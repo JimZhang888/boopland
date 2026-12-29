@@ -44,7 +44,9 @@ nav button svg:last-child:not(:first-child){width:16px}
 #sheet{background:var(--paper);display:flex;flex-direction:column;width:min(100%,412px);max-height:100%;min-height:0;border:1px solid #bfa988;border-radius:22px 19px 28px 19px;box-shadow:0 5px 0 #e5d8bf,0 10px 28px #71411d30;padding:9px 17px 15px}
 .top{gap:5px;justify-content:space-between;border-bottom:1px solid var(--rule);flex:none}
 h2{font:600 22px/1.14 var(--hand);margin:0 auto;color:var(--ink);text-align:center}
-#dismiss{margin-right:-8px}
+#dismiss{flex:none}
+.top h2{min-width:0;overflow-wrap:anywhere}
+.top:has(#dismiss:not([hidden]))::before{content:"";flex:0 0 44px}
 #content{overflow:auto;overscroll-behavior:contain;min-height:0;padding:10px 1px;scrollbar-width:thin}
 #content p{margin:5px 0 9px;font-size:14px;line-height:1.48;text-wrap:pretty}
 p.center{text-align:center}
@@ -67,7 +69,7 @@ p.center{text-align:center}
 .result i{width:21px;font-style:normal;text-align:center;font-weight:bold}
 .record b{color:var(--green)}
 .award{margin:auto;display:block;width:44px;height:44px;color:#865933}
-@media(hover:hover){button:hover:not(:disabled),a:hover{background-color:#eae3d1;color:#8b4932;transform:translateY(-1px)}}
+@media(hover:hover){button:hover:not(:disabled),a:hover{background-color:#eae3d1;color:#8b4932;}}
 @media(min-width:500px) and (min-height:700px){
   #bottom{height:clamp(120px,16dvh,170px)}
   .racer canvas{width:50px;height:43px}.racer i{top:20px}
@@ -150,4 +152,4 @@ p.center{text-align:center}
   #timerBox.urgent svg{animation:beat 1s ease-out infinite}
   @keyframes beat{0%,25%,100%{transform:scale(1)}10%{transform:scale(1.16) rotate(-9deg)}}
 }
-
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

@@ -8,20 +8,24 @@
   const key='boopland-snowball-return-v1';
   const panel=$('panel'), sheet=$('sheet'), targets=[$('bear'),$('fox')];
   const stars=Array(engine.total).fill(0);
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({ scores: { stars:'max' } });
   let s, parked=null, memoryOnly=false;
   try {
-    const data=JSON.parse((feed?.storage??localStorage).getItem(key));
+    const data=JSON.parse(tabSave.getItem(key));
     if(Array.isArray(data?.stars)) stars.forEach((_,i)=>{
       if([1,2,3].includes(data.stars[i])) stars[i]=data.stars[i];
     });
     if(engine.valid(data?.match)) s=data.match;
   } catch { /* No saved game or unavailable storage. */ }
   if(!s) s=engine.make(feed?.pick(engine.total)??0);
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
+  let frameId=0;
   let screen='', previous='', last=performance.now(), saved=-1, pending=0, now=0;
   function save() {
     if(parked) return;
     try {
-      (feed?.storage??localStorage).setItem(key,JSON.stringify({match:s,stars}));
+      tabSave.setItem(key,JSON.stringify({match:s,stars}));
+      memoryOnly=false;
       saved=s.time;
     } catch { memoryOnly=true; }
   }
@@ -93,7 +97,7 @@
     screen=''; previous='';
     if(panel.open) panel.close();
     if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
-    last=performance.now();
+    last=performance.now();wake();
   }
   function start(level) {
     if(parked) return;
@@ -270,6 +274,7 @@
       return;
     }
     const ok=engine.strike(s,i);
+    wake();
     targets[i].classList.add('pressed');
     setTimeout(()=>targets[i].classList.remove('pressed'),110);
     if(ok) save();
@@ -343,10 +348,12 @@
   function pads() {
     let list;
     try {list=navigator.getGamepads?.();} catch {return;}
-    if(!list) return;
+    if(!list) return false;
+    let connected=false;
     for(let i=0;i<list.length;i++) {
       const pad=list[i];
       if(!pad){held.delete(i);continue;}
+      connected=true;
       const down=id=>!!pad.buttons[id]?.pressed;
       const lastDown=held.get(i)||{};
       const axis=(id,sign,key)=>pad.axes[id]*sign>(lastDown[key]?.36:.62);
@@ -360,13 +367,17 @@
       held.set(i,state);
       if(edge) command(edge);
     }
+    return connected;
   }
   function suspend() {
     if(!screen&&!s.ready&&!s.result) menu('pause');
     save();
   }
   window.addEventListener('pagehide',suspend);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();last=performance.now();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else wake();last=performance.now();});
+  window.addEventListener('pageshow',wake);
+  window.addEventListener('gamepadconnected',wake);
+  still.addEventListener?.('change',()=>{render();wake()});
   window.addEventListener('blur',()=>{if(!s.ready&&!screen&&!s.result)suspend();});
   window.addEventListener('boopland:languagechange',()=>{
     document.title=t('title');
@@ -375,22 +386,25 @@
   });
   new ResizeObserver(()=>{view.resize();render();}).observe($('court'));
   let lastPaint=-Infinity;
+  function wake() {
+    if(!frameId&&!document.hidden) frameId=requestAnimationFrame(frame);
+  }
   function frame(stamp) {
-    if(!document.hidden) {
-      if(!screen && (!s.ready || stamp-lastPaint>=33)) {
-        lastPaint=stamp;
-        now=stamp/1000;
-        step(performance.now());
-        if(s.result && pending && stamp>=pending) {pending=0;menu(parked?'review':'result');}
-        render();
-      }
-      pads();
+    frameId=0;
+    if(document.hidden) return;
+    if(!screen && (!s.ready || (!still.matches && stamp-lastPaint>=33))) {
+      lastPaint=stamp;
+      now=stamp/1000;
+      step(performance.now());
+      if(s.result && pending && stamp>=pending) {pending=0;menu(parked?'review':'result');}
+      render();
     }
-    requestAnimationFrame(frame);
+    // A connected controller needs edge detection even with a menu open.
+    if(pads() || (!screen && (!s.ready || !still.matches))) wake();
   }
   document.title=t('title');
   view.resize();render();save();
   if(s.result)menu('result');
   else if(!s.ready)menu('pause');
-  requestAnimationFrame(frame);
+  wake();
 })();

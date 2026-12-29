@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title>Cloud Harbour</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="5"></script>
   <link rel="icon" href="./cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css">
-  <script src="../../i18n.js"></script>
+  <link rel="stylesheet" href="./style.css?v=c27c25517ed6">
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
   <script defer src="./engine.js"></script>
-  <script defer src="./locales.js"></script>
-  <script defer src="./game.js"></script>
+  <script defer src="./locales.js?v=bb0ce94d050b"></script>
+  <script defer src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script defer src="./game.js?v=3e6cc3f9a643"></script>
   <main class="shell">
     <header class="topbar">
       <a class="icon back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">↶</a>
@@ -31,7 +32,7 @@
     </section>
     <section class="workspace">
       <div class="map-wrap" id="map-wrap">
-        <canvas id="map" tabindex="0" data-i18n-label="sky.mapLabel"></canvas>
+        <canvas id="map" data-drag-input="pointer" tabindex="0" data-i18n-label="sky.mapLabel"></canvas>
         <div class="chart-note"><img src="pip.svg" alt=""><div><b id="chart-title"></b><span id="tip"></span></div></div>
         <div id="pause-tag" class="pause-tag" data-i18n="sky.paused"></div>
         <div class="map-key"><i id="elapsed"></i><span class="key-line"></span><span data-i18n="sky.planned"></span><span class="key-line old"></span><span data-i18n="sky.previous"></span><span class="key-line flown"></span><span data-i18n="sky.trail"></span></div>

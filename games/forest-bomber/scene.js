@@ -319,7 +319,11 @@
       c.restore();
     }
 
-    constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.base=document.createElement('canvas');this.base.width=W;this.base.height=H;this.cached='';this.particles=[];this.reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
+    constructor(canvas,onReady){
+      if(onReady)for(const image of [...Object.values(woods),foxArt,woodArt,pineArt]){
+        if(image&&!image.complete)image.addEventListener('load',onReady,{once:true});
+      }
+      this.canvas=canvas;this.ctx=canvas.getContext('2d');this.base=document.createElement('canvas');this.base.width=W;this.base.height=H;this.cached='';this.particles=[];this.reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
     resize(w,h){const ratio=Math.min(window.devicePixelRatio||1,2);this.canvas.width=Math.round(w*ratio);this.canvas.height=Math.round(h*ratio);}
     terrain(s){
       const signature=`${s.duel}:${s.seed}:${s.stage}:${s.boxes}:${pineArt?.naturalWidth}:${woodArt?.naturalWidth}:${woods.basalt?.naturalWidth}`;if(signature===this.cached)return;this.cached=signature;this.warnKey=null;

@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="pencil-bridges.title">Island Bridges</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="5" data-load-images="#board image"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="7" data-load-images="#board image"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=6f2eba9ad994">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="pilot" viewBox="0 0 150 106">
       <g stroke-linecap="round" stroke-linejoin="round" stroke="#625644" stroke-width="1.7">
@@ -53,7 +53,7 @@
       <section class="map-card" data-i18n-label="pencil-bridges.board">
         <div class="map-meta"><span id="level-number" class="level-number"></span><span id="chapter-name"></span><span id="island-count" class="island-count"></span><button id="pause-button" data-i18n-label="pencil-bridges.pause" data-i18n-title="pencil-bridges.pause"><span id="clock">0:00</span> Ⅱ</button></div>
         <div id="board-wrap" class="board-wrap">
-          <svg id="board" role="group" data-i18n-label="pencil-bridges.board" xmlns="http://www.w3.org/2000/svg"></svg>
+          <svg id="board" data-drag-input="pointer" role="group" data-i18n-label="pencil-bridges.board" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
         <div class="map-caption"><span data-i18n="pencil-bridges.caption">One archipelago, every island connected.</span><span aria-hidden="true">~ ~ ~</span></div>
       </section>
@@ -99,9 +99,11 @@
   </dialog>
   <dialog id="levels-dialog" aria-labelledby="levels-title">
     <div class="dialog-heading"><h2 id="levels-title" data-i18n="pencil-bridges.levels">Island charts</h2><button class="close-dialog icon-button" data-i18n-label="pencil-bridges.close">×</button></div>
+  <div class="reading">
     <p class="muted" data-i18n="pencil-bridges.levelsNote"></p>
     <div class="dialog-buttons"><button id="today" data-i18n="pencil-bridges.daily"></button><button id="design" data-i18n="pencil-bridges.design"></button></div><div id="level-list"></div>
-  </dialog>
+  </div>
+</dialog>
   <dialog id="restart-dialog" aria-labelledby="restart-title">
     <div class="dialog-heading"><h2 id="restart-title" data-i18n="pencil-bridges.restartTitle"></h2><button class="close-dialog icon-button" data-i18n-label="pencil-bridges.close">×</button></div>
     <p data-i18n="pencil-bridges.restartText"></p>
@@ -131,10 +133,12 @@
       <button id="try" class="primary" data-i18n="pencil-bridges.try" hidden></button>
     </div>
   </dialog>
-  <script src="../../i18n.js"></script>
-  <script src="locales.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="locales.js?v=286a51797782"></script>
   <script src="engine.js"></script>
   <script src="levels.js"></script>
-  <script src="game.js?v=42c957b9c663"></script>
+  <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="../../assets/game-book.js?v=ead58a2472f9"></script>
+  <script src="game.js?v=6d20f43a3924"></script>
 </body>
 </html>

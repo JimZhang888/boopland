@@ -4,22 +4,47 @@ const $=id=>document.getElementById(id), T=(key,values)=>BooplandI18n.t('little-
 const yard=$('yard'), dialog=document.querySelector('dialog'), names='ABCD';
 $('art').innerHTML=LineArt.defs;
 const key='little-rail-yard.v1';
+const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+  merge(next, other, before) {
+    if (next.id >= 72 && next.id !== day() && other.id === day()) next.id = other.id;
+    for (const [k,v] of Object.entries(other.best || {})) {
+      if (valid(+k) && Number.isSafeInteger(v) && v > 0)
+        next.best[k] = Math.min(next.best[k] || Infinity, v);
+    }
+    for (const [k,v] of Object.entries(other.runs || {})) {
+      if (valid(+k) && Array.isArray(v) &&
+          JSON.stringify(next.runs[k] || []) === JSON.stringify(before.runs?.[k] || [])) next.runs[k] = v;
+    }
+  }
+});
+const valid=id=>Number.isInteger(id)&&id>=0&&(id<72||id>=20260101&&id<=99991231);
 let data={best:{},runs:{},id:0};
 try{
-  const raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
-  if(raw && raw.runs && raw.best && typeof raw.runs==='object' && typeof raw.best==='object')data=raw;
+  const raw=JSON.parse(tabSave.getItem(key));
+  if(raw && typeof raw==='object'){
+    if(valid(raw.id))data.id=raw.id;
+    for(const [k,v] of Object.entries(raw.best||{}))if(valid(+k)&&Number.isSafeInteger(v)&&v>0)data.best[k]=v;
+    for(const [k,v] of Object.entries(raw.runs||{}))if(valid(+k)&&Array.isArray(v))data.runs[k]=v;
+  }
 }catch{}
 const day=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
-const valid=id=>Number.isInteger(id)&&id>=0&&(id<72||id>=20260101&&id<=99991231);
 let id,l,state,steps,track,n,advice,mode,chapter=0,anim=null,play=null,notice='',shape,paths,raf;
 const isDaily=()=>id>=72;
 const save=()=>{
   data.id=id;
   data.runs[id]=steps;
-  try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data))}catch{}
+  try{tabSave.setItem(key,JSON.stringify(data))}catch{}
 };
 function restore(i) {
   stopMotion();
+  if(i!==id&&i===day()){
+    try{
+      const latest=JSON.parse(tabSave.getItem(key));
+      if(Array.isArray(latest?.runs?.[i]))data.runs[i]=latest.runs[i];
+      const best=latest?.best?.[i];
+      if(Number.isSafeInteger(best)&&best>0)data.best[i]=Math.min(best,data.best[i]||Infinity);
+    }catch{}
+  }
   id=valid(i)?i:0;
   l=isDaily()?Rail.daily(id):TIMETABLE[id];
   state=Rail.initial(l);steps=[];
@@ -65,8 +90,18 @@ function hint(){
   [track,n]=Rail.solve(l,state)[0];
   notice='';advice=true;render();
 }
+function pauseMotion(){
+  cancelAnimationFrame(raf);raf=0;
+  if(anim)anim.stamp=0;
+}
+function resumeMotion(){
+  if(anim&&!raf&&!document.hidden&&document.hasFocus())raf=requestAnimationFrame(anim.frame);
+}
+window.addEventListener('blur',pauseMotion);
+window.addEventListener('focus',resumeMotion);
+document.addEventListener('visibilitychange',()=>document.hidden?pauseMotion():resumeMotion());
 function stopMotion(){
-  cancelAnimationFrame(raf);anim=null;play=null;
+  pauseMotion();anim=null;play=null;
 }
 function undo(){
   if(play)return;
@@ -88,7 +123,7 @@ function drive(before,i,d,after){
   render();
   const slow=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const duration=slow?(play?480:85):play?1050:805;
-  const frame=now=>{
+  const frame=anim.frame=now=>{
     if(!anim)return;
     if(anim.stamp&&!document.hidden)anim.elapsed+=Math.min(76,now-anim.stamp);
     anim.stamp=now;
@@ -278,7 +313,7 @@ function open(which){
 function sheet(){
   const heading=mode==='win'?steps.length===l.par?'perfect':'won':mode;
   const btn=(key,main=false)=>`<button data-do="${key}" class="${main?'primary':''}">${T(key)}</button>`;
-  let html=`<div class="row"><h2 id="sheetTitle">${T(heading)}</h2><button data-do="close" aria-label="${T('close')}">×</button></div>`;
+  let html=`<div class="row"><h2 id="sheetTitle">${T(heading)}</h2><button data-do="close" aria-label="${T('close')}">×</button></div><div class="reading">`;
   if(mode==='levels'){
     const start=chapter*12;
     html+=`<div class="switch"><button data-do="prev" aria-label="${T('prev')}">‹</button><b>${chapter+1} · ${T('ch'+chapter)}</b><button data-do="next" aria-label="${T('next')}">›</button></div>
@@ -301,7 +336,7 @@ function sheet(){
     <div class="result">${order(state)}</div><p class="center">${T('stats',{n:steps.length,m:l.par})}<br>${T('best')} ${Number(data.best[id])||steps.length}</p>
     <div class="buttons">${btn('replay')}${btn('reset')}${btn(id<71?'next':'levels',true)}</div>`;
   }
-  $('sheet').innerHTML=html;
+  $('sheet').innerHTML=html+'</div>';
 }
 $('sheet').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -320,6 +355,13 @@ $('actions').onclick=e=>{if(e.target.dataset.qty)select(track,+e.target.dataset.
 $('go').onclick=go;$('undo').onclick=undo;$('hint').onclick=hint;
 $('replay').onclick=replay;$('help').onclick=()=>open('help');
 $('reset').onclick=()=>steps.length?open('reset'):reset();
+window.BooplandDay?.onChange(()=>{
+  const entry=$('daily');
+  if(!entry)return;
+  const value=day();
+  entry.dataset.id=value;
+  entry.textContent=T('daily')+' · '+value+(data.best[value]?' ✓':'');
+});
 $('levels').onclick=()=>open('levels');
 document.addEventListener('keydown',e=>{
   if(dialog.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;

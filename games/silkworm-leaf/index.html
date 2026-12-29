@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#fcf7e9">
   <title data-i18n="silkworm-leaf.title">蚕宝啃树叶</title>
-  <script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="7" data-random-start></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=790049433de2">
   <svg aria-hidden="true" width="0" height="0" class="sprites" xmlns="http://www.w3.org/2000/svg">
     <symbol id="i-back" viewBox="0 0 32 32"><path d="M27 16Q19 14 5 16M14 6L4 16L14 25"/></symbol>
     <symbol id="i-levels" viewBox="0 0 32 32"><path fill="#b3ca82" d="M4 4L13 3L13 13L4 14ZM19 4L28 5L27 14L18 13ZM4 19L13 18L14 27L4 28ZM19 19L28 18L28 27L19 28Z"/></symbol>
@@ -39,7 +39,7 @@
       <div><svg aria-hidden="true"><use href="#i-bite"/></svg><span data-i18n="silkworm-leaf.bites">已咬</span><b id="bites"></b></div>
       <div><svg aria-hidden="true"><use href="#i-gold"/></svg><span data-i18n="silkworm-leaf.food">黄叶</span><b id="food"></b></div>
     </section>
-    <div class="scene">
+    <div class="scene" data-drag-input="pointer">
       <canvas id="board" aria-hidden="true"></canvas>
       <div id="pieces" role="group" data-i18n-label="silkworm-leaf.board"></div>
     </div>
@@ -75,11 +75,11 @@
       <small id="note"></small>
     </div>
   </dialog>
-  <script src="../../i18n.js"></script>
-  <script src="./strings.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="./strings.js?v=bb39624443d2"></script>
   <script src="./leaf.js"></script>
   <script src="./levels.js"></script>
   <script src="./art.js"></script>
-  <script src="./game.js"></script>
+  <script src="./game.js?v=932eb8e418f5"></script>
 </body>
 </html>

@@ -12,13 +12,26 @@
   };
   const KEY='boopland:tree-train:1';
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    levels:['drafts'],
+    merge(next,other,before){
+      par.forEach((p,i)=>{
+        const n=other.best?.[i];
+        if(Number.isInteger(n)&&n>=p)next.best[i]=Math.min(next.best[i]||Infinity,n);
+      });
+      if(next.level===before.level&&other.level===next.level&&
+          JSON.stringify(next.commands)===JSON.stringify(before.commands)&&Array.isArray(other.commands)&&
+          other.commands.length<=10000&&other.commands.every(Number.isInteger))next.commands=other.commands;
+    }
+  });
   let record={}, available=true;
-  function save(){
-    try{(window.BooplandFeed?.storage??localStorage).setItem(KEY,JSON.stringify(record));}
+  function save(setting){
+    try{(window.BooplandFeed?.storage??localProgress).setItem(KEY,JSON.stringify(record),setting);available=true;}
     catch {available=false;}
   }
   try{
-    record=JSON.parse((window.BooplandFeed?.storage??localStorage).getItem(KEY)||'{}')||{};
+    record=JSON.parse((window.BooplandFeed?.storage??localProgress).getItem(KEY)||'{}')||{};
     if(Array.isArray(record)||typeof record!=='object')record={};
   }catch{record={};}
   const par=levels.map(l=>R.solve(l,l.initial).length);
@@ -364,7 +377,7 @@
   $('left').onclick=()=>turn(-1);$('right').onclick=()=>turn(1);
   $('select').onclick=()=>open('levels');$('manual').onclick=()=>open('help');
   $('tip').onclick=hint;$('rewind').onclick=undo;
-  $('audio').onclick=()=>{record.sound=!record.sound;save();sound('tap');update();};
+  $('audio').onclick=()=>{record.sound=!record.sound;save('sound');sound('tap');update();};
   function orbit(dir){
     if(motion||dialog)return;
     if(!dir){view.eye=front();view.pitch=.267;manual=false;if(note?.k==='inspect'){note=null;update();}}
@@ -402,11 +415,21 @@
     else orbit(0);
   };
   game.onlostpointercapture=game.onpointercancel=()=>{drag=null;};
+  // After using a switch by touch or mouse, Space and Enter still dispatch the train.
+  // Tab navigation keeps the focused control's native activation.
+  let pointerControl=false;
+  window.addEventListener('pointerdown',e=>{
+    pointerControl=!!e.target.closest?.('.panel button,.orbit button');
+  },true);
   window.addEventListener('keydown',e=>{
+    if(e.key==='Tab')pointerControl=false;
     if(e.metaKey||e.ctrlKey||e.altKey||dialog)return;
     const k=e.key.toLowerCase();
-    if(k==='enter'&&e.target.closest('button,a'))return;
-    if(k===' '&&e.target.closest('a'))return;
+    if((k==='enter'||k===' ')&&e.target.closest?.('button,a')){
+      if(!pointerControl||!e.target.closest('.panel,.orbit'))return;
+      // Keep the release from also clicking the previously tapped control.
+      game.focus({preventScroll:true});
+    }
     const fn={arrowleft:()=>turn(-1),arrowright:()=>turn(1),
       arrowup:()=>choose(R.mod(selected-1,l.rings.length)),arrowdown:()=>choose((selected+1)%l.rings.length),
       ' ':()=>act(0),enter:()=>act(0),q:()=>orbit(-1),e:()=>orbit(1),

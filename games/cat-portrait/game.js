@@ -4,22 +4,31 @@
   const t=(key,v)=>BooplandI18n.t('cat-portrait.'+key,v);
   const canvas=$('canvas'), paint=illustrator(canvas), foot=$('footer'), content=$('#content');
   const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({scores:{best:'max'}});
   const key='boopland:cat-portrait:v1', albumKey=key+':prints', capacity=24;
   const fmt=i=>String(i+1).padStart(2,'0');
   const integer=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
   const exists=n=>integer(n,23);
-  let offline=false,damaged=false;
+  const unsaved=new Set();
+  let damaged=false;
   function read(k,fallback) {
     let raw;
-    try{raw=(window.BooplandFeed?.storage ?? localStorage).getItem(k)}catch{offline=true}
+    try{raw=(window.BooplandFeed?.storage ?? (k===key?localProgress:(window.BooplandStorage??localStorage))).getItem(k)}catch{unsaved.add(k)}
     if(raw!==null&&raw!==undefined){
       try{return JSON.parse(raw)}catch{damaged=true}
     }
     return fallback;
   }
   function store(k,value) {
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(k,JSON.stringify(value));return true}
-    catch{offline=true;return false}
+    try{
+      const text=JSON.stringify(value);
+      (window.BooplandFeed?.storage ?? (k===key?localProgress:(window.BooplandStorage??localStorage))).setItem(k,text);
+      unsaved.delete(k);
+      if(k===albumKey)lastPrints=text;
+      return true;
+    }
+    catch{unsaved.add(k);return false}
   }
   const data=read(key,{level:0,best:[]});
   if(!exists(data?.level)||!Array.isArray(data?.best))damaged=true;
@@ -35,16 +44,30 @@
     for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);
     return h>>>0;
   }
-  const raw=read(albumKey,[]), album=[];
-  if(Array.isArray(raw)) {
-    for(const p of raw) {
-      if(album.length<capacity&&exists(p?.level)&&integer(p.score,100)&&integer(p.stars,3)
-        &&Number.isSafeInteger(p.id)&&!album.some(a=>a.id===p.id)&&typeof p.src==='string'
-        &&p.src.length<800000&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(p.src)&&checksum(p)===p.hash)
-        album.push(p);
-      else damaged=true;
-    }
-  } else damaged=true;
+  // The album is separate from challenge progress. Refresh it before every
+  // edit so a stale tab can neither remove new prints nor restore old ones.
+  const album=[];
+  let lastPrints;
+  function syncAlbum() {
+    let text;
+    try{text=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(albumKey)}catch{unsaved.add(albumKey);return}
+    if(text===lastPrints)return;
+    lastPrints=text;
+    unsaved.delete(albumKey);
+    let raw;
+    try{raw=text===null?[]:JSON.parse(text)}catch{damaged=true;return}
+    album.length=0;
+    if(Array.isArray(raw)) {
+      for(const p of raw) {
+        if(album.length<capacity&&exists(p?.level)&&integer(p.score,100)&&integer(p.stars,3)
+          &&Number.isSafeInteger(p.id)&&!album.some(a=>a.id===p.id)&&typeof p.src==='string'
+          &&p.src.length<800000&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(p.src)&&checksum(p)===p.hash)
+          album.push(p);
+        else damaged=true;
+      }
+    } else damaged=true;
+  }
+  syncAlbum();
   let run,frame,tick=0,then=0,raf,dialog='',result=null,selected,originFocus,flash,tip='';
   function persist(){store(key,{level:run.job.level,best})}
   function begin(level,save=true) {
@@ -64,7 +87,7 @@
     $('#book span').textContent=t('job')+' '+fmt(run.job.level)+' / 24';
     $('#close').ariaLabel=t(dialog==='result'?'again':'close');
     tip='';
-    if(frame&&!dialog)hud();
+    if(frame)hud();
   }
   function guide(p,b){
     const {cat,status,progress}=p;
@@ -114,20 +137,27 @@
   function render(){
     frame=Studio.frame(run,tick);paint(frame);hud();
   }
+  let idle=0;
+  function wake(){
+    clearTimeout(idle);
+    if(!raf&&!dialog&&!document.hidden)raf=requestAnimationFrame(loop);
+  }
+  reduce.addEventListener('change',()=>{if(run){render();wake()}});
   function loop(now){
     raf=0;
     if(dialog||document.hidden)return;
-    const dt=then?Math.min(.1,(now-then)/1000):0;
+    const dt=then?Math.min(.1,Math.max(0,(now-then)/1000)):0;
     then=now;
     if(run.count)run.time=Math.min(run.time+dt,run.job.limit);
     tick+=dt;
     if(run.count||!reduce.matches)render();
     if(run.time>=run.job.limit){shoot(true);return}
-    raf=requestAnimationFrame(loop);
+    if(run.count)wake();else if(!reduce.matches)idle=setTimeout(wake,28);
   }
   function lure(n) {
     if(dialog||!Studio.use(run,n))return;
-    flash=n;
+    if(run.count===1)then=performance.now();
+    wake();flash=n;
     $('#prop').replaceChildren(tools[n].firstElementChild.cloneNode());
     render();
   }
@@ -143,16 +173,19 @@
     persist();show('result');
     if(!reduce.matches)$('article').animate([{opacity:.4,transform:'scale(.96)'},{}],{duration:180});
   }
-  const saved=()=>result&&album.some(p=>p.id===result.photo.id);
+  const saved=()=>result&&album.some(p=>p.id===result.photo.id&&p.hash===result.photo.hash);
   function savePhoto() {
-    if(saved()||album.length>=capacity)return;
+    syncAlbum();
+    if(saved()||album.length>=capacity){show('result');return}
+    while(album.some(p=>p.id===result.photo.id))result.photo.id++;
+    result.photo.hash=checksum(result.photo);
     album.unshift(result.photo);store(albumKey,album);show('result')
   }
   function hide(){
     dialog='';$('#veil').hidden=true;$('main').inert=false;
     if(overlayFocus())originFocus?.focus({preventScroll:true});
     then=0;
-    if(!raf)raf=requestAnimationFrame(loop)
+    wake()
   }
   function overlayFocus(){return $('#veil').contains(document.activeElement)}
   function add(parent,name,text,cls='') {
@@ -181,6 +214,7 @@
   function show(name) {
     cancelAnimationFrame(raf);raf=0;
     if(!dialog)originFocus=document.activeElement;
+    if(name==='album'||name==='result')syncAlbum();
     dialog=name;
     $('main').inert=true;$('#veil').hidden=false;
     content.replaceChildren();content.className='';foot.replaceChildren();
@@ -230,7 +264,8 @@
         para(t('confirm'));
         action('cancel',close,true);
         action('remove',()=>{
-          const i=album.indexOf(selected);
+          syncAlbum();
+          const i=album.findIndex(p=>p.id===selected.id&&p.hash===selected.hash);
           if(i>=0)album.splice(i,1);
           store(albumKey,album);show('album')
         });
@@ -243,8 +278,8 @@
       action('again',()=>begin(level))
     }
     if(!['result','delete'].includes(name))action(name==='pause'?'resume':'close',close,true);
-    if(offline||damaged){
-      const warn=add(foot,'small',t(offline?'offline':'damage'));
+    if(unsaved.size||damaged){
+      const warn=add(foot,'small',t(unsaved.size?'offline':'damage'));
       warn.style.cssText='text-align:center;width:100%;color:#9c492b';
     }
     $('#heading').textContent=title;
@@ -261,15 +296,18 @@
     if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
     if(e.key==='Escape'){if(dialog)close();else show('pause');return}
     if(dialog)return;
-    if(['1','2','3'].includes(e.key))lure(+e.key-1);
-    if(e.code==='Space'){e.preventDefault();shoot()}
+    if(['1','2','3'].includes(e.key)){
+      lure(+e.key-1);
+      if(e.target.closest?.('button,a'))$('#snap').focus({preventScroll:true});
+    }
+    if(e.code==='Space'&&!e.target.closest?.('button,a')){e.preventDefault();shoot()}
   });
   function pause(){if(!dialog&&run.count)show('pause');then=0}
   addEventListener('pagehide',pause);
   addEventListener('blur',pause);
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden)pause();
-    else if(!dialog){cancelAnimationFrame(raf);then=0;raf=requestAnimationFrame(loop)}
+    else if(!dialog){then=0;wake()}
   });
   addEventListener('boopland:languagechange',()=>{localize();if(dialog)show(dialog)});
   begin(window.BooplandFeed?.pick(24) ?? (exists(data?.level)?data.level:0),false);

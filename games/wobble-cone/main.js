@@ -8,11 +8,20 @@
   const game=$('game'), shade=$('shade');
   const key='boopland:wobble-cone:v1';
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    scores:{stars:'max'},
+    merge(next, other, before) {
+      if (Number.isSafeInteger(other.best)) next.best = Math.max(next.best, other.best);
+      const run = ['slow','endless','level','round'];
+      if (run.every(k => JSON.stringify(next[k]) === JSON.stringify(before[k])))
+        for (const k of run) next[k] = other[k];
+    }
+  });
   let storage,badStore=false;
   let data={level:0,stars:orders.map(()=>0),best:0,slow:false,endless:false,sound:true};
   let saved;
   try{
-    storage=window.BooplandFeed?.storage??localStorage;
+    storage=tabSave;
     const prev=JSON.parse(storage.getItem(key));
     if(prev&&typeof prev==='object'){
       if(Number.isInteger(prev.level)&&orders[prev.level])data.level=prev.level;

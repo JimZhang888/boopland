@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({scores:{best:'min'}});
   const $=s=>document.querySelector(s),canvas=$('canvas'),dialog=$('dialog'),body=$('#body'),
     actions=$('#actions'),lang=window.BooplandI18n,T=(k,v)=>lang.t('raindrop-trip.'+k,v),
     reduce=matchMedia('(prefers-reduced-motion:reduce)'),store='boopland:raindrop-trip:1';
@@ -10,12 +12,12 @@
   const badge=(n=3)=>[1,2,3].map(i=>'<svg aria-hidden="true" class="'+(n>=i?'on':'')+'"><use href="#star"/></svg>').join('');
   const number=n=>String(n).padStart(2,'0');
   function save(){
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(store,JSON.stringify({level,best,path:end?'':move?.result?path.slice(0,-1):path}))}
+    try{(window.BooplandFeed?.storage ?? localProgress).setItem(store,JSON.stringify({level,best,path:end?'':move?.result?path.slice(0,-1):path}));blocked=false}
     catch{blocked=true}
   }
   function restore(){
     let data;
-    try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(store))}catch{}
+    try{data=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(store))}catch{}
     if(Array.isArray(data?.best))best=best.map((_,i)=>{
       const n=data.best[i];return Number.isSafeInteger(n)&&n>=Windows[i].par&&n<=9999?n:0;
     });
@@ -47,7 +49,7 @@
     Glass.draw(l,s,demo?Rain.tilt(l,s,'R',true):plan,move,t,reduce.matches);dirty=false;lastDraw=t;
   }
   function update(){
-    dirty=true;
+    invalidate();
     const n=path.length,water=l.quota-Rain.sum(s.need),stats={n,par:l.par,water,goal:l.quota,i:level+1};
     $('#map b').textContent=number(level+1)+' / '+N;
     $('#goal b').textContent=water+' / '+l.quota;
@@ -76,22 +78,6 @@
     const b=add('button',T(key),actions,'paper'+(main?' main':''));
     b.onclick=fn;
   }
-  // After a fast flick Chrome can suppress the first synthesized click on
-  // the results sheet. Accept a single, stationary tap on the same button.
-  let press=null;
-  actions.addEventListener('touchstart',e=>{
-    const b=e.target.closest('button');
-    press=b&&e.touches.length===1?{b,t:e.touches[0]}:null;
-  },{passive:true});
-  actions.addEventListener('touchcancel',()=>{press=null});
-  actions.addEventListener('touchend',e=>{
-    const start=press,t=e.changedTouches[0];press=null;
-    if(!start||!e.cancelable||e.touches.length||t.identifier!==start.t.identifier)return;
-    if(Math.hypot(t.clientX-start.t.clientX,t.clientY-start.t.clientY)>12)return;
-    if(!start.b.contains(document.elementFromPoint(t.clientX,t.clientY)))return;
-    e.preventDefault();
-    start.b.click();
-  },{passive:false});
   function content(){
     const old=document.activeElement;
     const focusIndex=[...dialog.querySelectorAll('button')].indexOf(old);
@@ -192,11 +178,20 @@
     if(!answer){if(answer===''){end='stuck';show(end)}return}
     guide=answer[0];plan=Rain.tilt(l,s,guide,true);notice='';update();
   }
+  let raf=0,idle=0;
+  function wake(){
+    clearTimeout(idle);
+    if(loaded&&!raf&&!sheet&&!document.hidden)raf=requestAnimationFrame(frame);
+  }
+  function invalidate(){dirty=true;wake()}
+  reduce.addEventListener('change',invalidate);
   function frame(now){
-    requestAnimationFrame(frame);
+    raf=0;
     if(!loaded||sheet||document.hidden)return;
     if(move&&now>=move.start+move.duration)finish();
     if(dirty||move&&now-lastDraw>=12||!reduce.matches&&now-lastDraw>=100)render(now);
+    if(sheet)return;
+    if(move)wake();else if(!reduce.matches)idle=setTimeout(wake,100);
   }
   $('#pause').onclick=()=>show('pause');
   $('#info').onclick=()=>show('help');
@@ -219,15 +214,15 @@
     if(pointer?.id!==e.pointerId)return;
     const dir=direction(e);
     if(pointer.dir===dir)return;
-    pointer.dir=dir;plan=dir&&!move?Rain.tilt(l,s,dir,true):null;dirty=true;
+    pointer.dir=dir;plan=dir&&!move?Rain.tilt(l,s,dir,true):null;invalidate();
   });
   canvas.addEventListener('pointerup',e=>{
     if(pointer?.id!==e.pointerId)return;
-    const dir=direction(e);pointer=null;plan=null;dirty=true;
+    const dir=direction(e);pointer=null;plan=null;invalidate();
     if(dir)play(dir);
   });
   for(const name of ['pointercancel','lostpointercapture'])canvas.addEventListener(name,e=>{
-    if(pointer?.id===e.pointerId){pointer=null;plan=null;dirty=true}
+    if(pointer?.id===e.pointerId){pointer=null;plan=null;invalidate()}
   });
   window.addEventListener('keydown',e=>{
     if(sheet||e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;
@@ -241,11 +236,12 @@
     if(!sheet&&(path||pointer))show('pause');
     save();
   }
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)hidden()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)hidden();else wake()});
+  window.addEventListener('blur',()=>{if(move||pointer)hidden()});
   window.addEventListener('pagehide',hidden);
   window.addEventListener('boopland:languagechange',()=>{if(loaded)update()});
   const init=Glass.ready.then(()=>{
-    restore();loaded=true;resize();new ResizeObserver(resize).observe($('#stage'));requestAnimationFrame(frame);
+    restore();loaded=true;resize();new ResizeObserver(resize).observe($('#stage'));wake();
     if(path)show('pause');
   });
   window.BooplandLoader?.waitFor(init);

@@ -48,6 +48,7 @@
   mount({
     count: 12,
     live: true,
+    running: () => !!s.flight,
     init() {
       s.lives = 3;
       s.goal = 3 + floor(L / 3);
@@ -89,7 +90,7 @@
       if (willServe(f)) {
         s.served++;
         flash(210 + f.dx, 291);
-        next();
+        if (s.served < s.goal) next();
       } else {
         s.lives--;
         tell('miss', '', 0.65);
@@ -100,7 +101,7 @@
     draw() {
       for (let d of [-1, 1]) {
         let x = 210 + d * 151;
-        if (s.side === d) {
+        if (s.side === d && s.served < s.goal) {
           halo(x, 293, 50);
           star(x, 224, 17);
         }
@@ -109,7 +110,11 @@
       }
       pan(210, 307);
       let f = s.flight;
-      if (!f) food(210, 283, s.type, s.gold);
+      if (s.served === s.goal) {
+        const x = 210 + s.side * 151;
+        food(x, 295, s.type, true);
+        token(x, 238, 18, '✓', '#b8dc9a');
+      } else if (!f) food(210, 283, s.type, s.gold);
       else {
         let k = f.u,
           v = cos(k * f.spin * PI) * (s.gold ? 1 : -1);

@@ -203,7 +203,7 @@ const Auction = (() => {
     const s=create(data.day,data.code);
     s.contract=data.contract;
     for(const [i,m] of data.moves.entries()){
-      if(!Array.isArray(m)||m.length!==3||!integer(m[1],100)||!integer(m[2]+1,m[1])||s.phase!=='inspect')return null;
+      if(!Array.isArray(m)||m.length!==3||!integer(m[1],100)||!Number.isInteger(m[2])||!integer(m[2]+1,m[1])||s.phase!=='inspect')return null;
       const [estimate,count,passed]=m;
       if(estimate!==null&&!options(s).includes(estimate))return null;
       s.estimate=estimate;
@@ -218,6 +218,22 @@ const Auction = (() => {
     }
     return s.phase===data.phase && JSON.stringify(pack(s).moves)===JSON.stringify(data.moves)?s:null;
   }
-  return {lots,catalogue,days,initialFunds,step,valueOf,fresh,create,current,verified,options,start,nextPrice,
+  function restoreTour(data) {
+    if(data?.version!==1)return null;
+    const saved=Array.isArray(data.records)?data.records.slice(0,days.length):[];
+    // Replay every auction independently. A gap never moves a later ledger to another day.
+    let session=restore(data.current), latest=null;
+    if(session && session.day>saved.length)session=null;
+    const records=saved.slice(0,session?session.day+1:days.length).map((r,i)=>{
+      const s=restore(r);
+      if(s?.phase!=='summary'||s.day!==i)return null;
+      latest=s;
+      return pack(s);
+    });
+    while(records.length>(session?.day||0)&&!records.at(-1))records.pop();
+    if(!session)session=latest;
+    return session?{session,records}:null;
+  }
+  return {lots,catalogue,days,initialFunds,step,valueOf,fresh,create,current,verified,options,start,nextPrice,restoreTour,
     act,computer,next,ledger,interest,limit,range,winningBid,contract,pack,restore};
 })();

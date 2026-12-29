@@ -161,7 +161,7 @@
     defs,
   } = Ink;
   const tr = k => BooplandI18n.t(k);
-  const pad = (x, y, w, h, f = N) => q(x, y, w, h, f, 11, 'transparent', 0);
+  const pad = (x, y, w, h, f = 'transparent') => q(x, y, w, h, f, 11, N, 0);
   const band = (x, y, body, color = Y) => g(x, y, q(-25, -13, 50, 26, color, 12, K, 1.4) + body);
   const halo = (x, y, r = 32) => c(x, y, r + 4, '#fff3af99', '#e39936', 3) + c(x, y, r, N, '#fff4c9', 2);
   const num = (x, y, v, col = K) => c(x, y, 12, col, W) + t(x, y + 6, v, 16, W);
@@ -426,6 +426,12 @@
     return [4, 4, tiles, links];
   }
   view.creator = {
+    control(row, key, label) {
+      const i = +key, word = k => label('seal', k);
+      if (i < 16) return [word(0) + ' ' + (i + 1) + ' · ' + word(1 + row[2][i])];
+      return [word(i - 11) + ' · ' + row[3][i - 16].map(j => j + 1).join(' + ')];
+    },
+    metric: 'duel',
     height: 320,
     code: s => 'S' + s[2].join('') + s[3].map(pair => pair[0].toString(16)).join(''),
     decode: issue,

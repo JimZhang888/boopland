@@ -241,3 +241,5 @@ h2 { margin: 5px 0 9px; font: 650 clamp(23px, 3vw, 31px)/1.1 var(--serif); }
   @keyframes wave {from{transform:rotate(-5deg)}to{transform:translateY(-3px) rotate(8deg)}}
   @keyframes stamp {from{transform:scale(1.22);opacity:.1}to{transform:scale(1);opacity:1}}
 }
+:root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }
+@media(max-width:350px){h1:lang(de){font-size:16px;letter-spacing:-.04em}}

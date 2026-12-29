@@ -134,6 +134,7 @@ h1 {
 #gallery,
 #help,
 #undo,
+#redo,
 #reset {
   width: 46px;
   padding: 5px;
@@ -275,6 +276,19 @@ dialog::backdrop {
 #sheet .row > .x {
   flex: 0 0 44px;
   padding: 5px;
+}
+#sheet .modes {
+  display: grid;
+  gap: 7px;
+}
+#sheet .modes button {
+  padding: 6px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  align-self: stretch;
+}
+#sheet .modes button.on {
+  border-color: var(--green);
 }
 #sheet .grid {
   display: grid;
@@ -428,6 +442,9 @@ dialog::backdrop {
   #session {
     font-size: 10px;
   }
+  #actions > :not(#main) {
+    width: 44px;
+  }
   #extras,
   #actions {
     gap: 5px;
@@ -497,6 +514,23 @@ dialog::backdrop {
     max-width: 42%;
     overflow-wrap: anywhere;
   }
+}
+/* The route and its counter can both grow on the last level. */
+#bar #pick {
+  min-width: 0;
+  flex-shrink: 1;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#bar #progress,
+#bar #branch {
+  flex-shrink: 0;
+  max-width: 35%;
+  overflow-wrap: anywhere;
+}
+#bar #points:empty {
+  display: none;
 }
 #sheet .grid button.draft {
   position: relative;
@@ -581,3 +615,5 @@ dialog:has(.zoom) {
     font-size: 12px;
   }
 }
+:root:is(:lang(ru), :lang(tr), :lang(it), :lang(fr), :lang(de), :lang(es), :lang(pt-BR)){--face:Georgia,serif}
+:root:lang(vi) { --face: "Palatino Linotype", "Times New Roman", serif; }

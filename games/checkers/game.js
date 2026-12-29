@@ -5,6 +5,19 @@
   const $ = id => document.getElementById(id);
   const t = (key, values) => I.t('checkers.' + key, values);
   const SAVE_KEY = 'boopland-checkers-v1', BOOK = SAVE_KEY + '-book';
+  if (!window.BooplandBook || !window.BooplandProgress) return;
+  const saves = window.BooplandBook(key => key === SAVE_KEY ? {
+    merge(next, other) {
+      // A previous day's board can finish without replacing today's match.
+      if (next.mode === 'daily' && other.mode === 'daily' &&
+          next.day !== other.day && other.day === day()) {
+        delete next.assisted;
+        Object.assign(next, other);
+      }
+    }
+  } : {
+    merge(next, other, before, { records }) { records(next, other, 'max'); }
+  });
   const crown = '<svg viewBox="0 0 32 30" aria-hidden="true"><path d="M4 7l7 6 5-10 5 10 7-6-3 16H7Z M8 26h16"/><path d="M16 14l-2 3 2 2 2-2Z" fill="#90581f"/></svg>';
   const cells = [], dialogs = [$('setup-dialog'), $('rules-dialog'), $('restart-dialog')];
   let session, hasStarted = false, selected = null, focusSquare = 42;
@@ -22,12 +35,14 @@
   const notation = m => m.path.map(E.squareName).join(m.captures.length ? ' × ' : ' → ') + (m.promotes ? ' ♛' : '');
   const player = (s, side) => E.seat(s, side) === 1 ? 'A' : 'B';
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
+    const raw = saves.getItem(SAVE_KEY);
     session = raw ? E.restore(raw) : null;
     hasStarted = !!session;
     if (raw && !session) loadIssue = true;
     if (session) usedHelp = JSON.parse(raw).assisted === true;
-    const badges = localStorage.getItem(BOOK);
+  } catch { saveState = 'notSaved'; }
+  try {
+    const badges = saves.getItem(BOOK);
     if (badges && badges.length < 100000) {
       try {
         for (const [key,value] of Object.entries(JSON.parse(badges))) {
@@ -46,8 +61,8 @@
   function save() {
     try {
       const raw = E.serialize(session);
-      localStorage.setItem(SAVE_KEY, usedHelp && E.study(session) ? JSON.stringify({...JSON.parse(raw), assisted:true}) : raw);
-      if (E.study(session)) localStorage.setItem(BOOK,JSON.stringify(book));
+      saves.setItem(SAVE_KEY, usedHelp && E.study(session) ? JSON.stringify({...JSON.parse(raw), assisted:true}) : raw);
+      if (E.study(session)) saves.setItem(BOOK,JSON.stringify(book));
       saveState = 'saved';
     } catch { saveState = 'notSaved'; }
     loadIssue = false;
@@ -109,6 +124,7 @@
       cell.tabIndex = index === focusSquare ? 0 : -1;
       cell.addEventListener('click', () => { setFocus(index, false); selectSquare(index); });
       cell.addEventListener('keydown', event => {
+        if (event.ctrlKey || event.altKey || event.metaKey) return;
         const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -8, ArrowDown: 8 }[event.key];
         if (delta !== undefined) {
           event.preventDefault();
@@ -117,7 +133,7 @@
         } else if (event.key === 'Home' || event.key === 'End') {
           event.preventDefault(); setFocus(Math.floor(index / 8) * 8 + ((event.key === 'End') !== flipped ? 7 : 0));
         } else if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault(); selectSquare(index);
+          event.preventDefault(); if (!event.repeat) selectSquare(index);
         } else if (event.key === 'Escape') {
           selected = null; hintPath = []; notice = null; render();
         }
@@ -325,8 +341,9 @@
     $('mode').value = E.study(session) ? 'series' : session.mode;
     $('difficulty').value = session.difficulty;
     render(); settings(); $('setup-dialog').showModal();
-    if (hasStarted) $('continue').focus();
+    $(hasStarted ? 'continue' : 'start').focus({ preventScroll:true });
   }
+  window.BooplandDay?.onChange(() => { if ($('setup-dialog').open && tab === 'daily') settings(); });
   $('menu').onclick = openSetup;
   $('start').onclick = () => {
     const mode = tab==='matches' ? $('mode').value : tab==='daily' ? 'daily' : 'lesson';

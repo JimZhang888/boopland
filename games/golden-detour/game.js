@@ -145,7 +145,7 @@
     defs,
   } = Ink;
   const tr = k => BooplandI18n.t(k);
-  const pad = (x, y, w, h, f = N) => q(x, y, w, h, f, 11, 'transparent', 0);
+  const pad = (x, y, w, h, f = 'transparent') => q(x, y, w, h, f, 11, N, 0);
   const band = (x, y, body, color = Y) => g(x, y, q(-25, -13, 50, 26, color, 12, K, 1.4) + body);
   const halo = (x, y, r = 32) => c(x, y, r + 4, '#fff3af99', '#e39936', 3) + c(x, y, r, N, '#fff4c9', 2);
   const num = (x, y, v, col = K) => c(x, y, 12, col, W) + t(x, y + 6, v, 16, W);
@@ -370,6 +370,13 @@
     return v.length ? Math.min(...v.map(sum)) : 0;
   };
   view.creator = {
+    control(row, key, label) {
+      const i = +key, word = k => label('slide', k);
+      if (i >= 24) return [label('heart', 3) + ' ' + (i - 23), !!(row[1] & (1 << (i - 24)))];
+      const hero = Math.floor(i / 4), j = i % 4;
+      return [word(0) + ' ' + (hero + 1) + ' · ' + word(j + 1) + ' ' + (row[0][hero][j] + Number(j === 1))];
+    },
+    metric: 'price',
     height: 315,
     code: row => 'G' + row[0].map(a => a.join('')).join('') + row[1].toString(16),
     decode: code => {

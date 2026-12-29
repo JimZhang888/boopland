@@ -222,3 +222,33 @@ test('both commission paths are feasible and every sale day admits a three-seal 
   }
   console.log('Legal buy-or-pass routes:',paths);
 });
+test('damaged ledger rows leave other auction days and their active session readable', () => {
+  const complete = day => {
+    const session = A.create(day, 13);
+    for (let i=0;i<6;i++) {
+      A.start(session);
+      while(session.phase==='bid') {
+        if(session.turn)A.computer(session);
+        else A.act(session,0,'pass');
+      }
+      A.next(session);
+    }
+    assert.equal(session.phase,'summary');
+    return A.pack(session);
+  };
+  const saved = {version:1,current:A.pack(A.create(3,5)),records:[complete(0),complete(1),complete(2)]};
+  const broken = {...saved, records:[saved.records[0],null,saved.records[2]]};
+  const tour = A.restoreTour(broken);
+  assert.deepEqual(A.pack(tour.session),saved.current);
+  assert.deepEqual(tour.records[0],saved.records[0]);
+  assert.equal(tour.records[1],null);
+  assert.deepEqual(tour.records[2],saved.records[2]);
+  const gap = A.restoreTour({...saved,records:[...saved.records.slice(0,2),{wrong:true}]});
+  assert.equal(A.restoreTour({version:1,current:A.pack(gap.session),records:gap.records}).session.day,3);
+  const fallback = A.restoreTour({...broken,current:{...saved.current,code:-2}});
+  assert.equal(fallback.session.day,2);
+  assert.equal(fallback.session.phase,'summary');
+  assert.equal(A.restoreTour({...saved,current:null,records:[saved.records[2]]}),null);
+  assert.equal(A.restoreTour({...saved,current:null,records:[null]}),null);
+  assert.equal(A.restoreTour({...saved,version:2}),null);
+});

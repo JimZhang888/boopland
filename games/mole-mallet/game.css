@@ -3,7 +3,7 @@
 body{margin:0;background:radial-gradient(ellipse at 58% 38%,#fffbed,#faf2e2 84%);color:var(--ink);font:16px/1.42 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 body:after{content:"";position:fixed;inset:0;z-index:6;opacity:.54;background-image:var(--grain);pointer-events:none}
 [hidden]{display:none!important}
-.shell{width:min(100%,1100px);height:100vh;height:100dvh;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr);padding:max(9px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.shell{width:min(100%,1100px);height:100vh;height:100dvh;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr);padding:max(9px,env(safe-area-inset-top)) max(12px,5px + env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,4px + env(safe-area-inset-left))}
 header,nav,a,button,.row,#hud,#hud span,#foot{display:flex;align-items:center;justify-content:center}
 header{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;min-height:52px;position:relative;z-index:2}
 header a{justify-self:start;gap:7px;margin-left:-4px;font-size:14px}
@@ -76,7 +76,7 @@ h2{padding:0 23px;margin-bottom:16px;font-size:25px;text-wrap:balance}
 #sheet .text{color:var(--green);text-decoration:underline;text-underline-offset:4px}
 @media(hover:hover){
   button:enabled:not(.primary):hover,a:hover{background-color:#64774f13}
-  .primary:hover{background-color:#34634f;transform:translateY(-1px)}
+  .primary:hover{background-color:#34634f;}
 }
 @media(max-width:720px){
   header a span{display:none}header{min-height:44px;grid-template-columns:44px 1fr 88px}
@@ -143,3 +143,4 @@ h2{padding:0 23px;margin-bottom:16px;font-size:25px;text-wrap:balance}
   main{min-height:245px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}button:active:enabled{transform:none}}
+:root:lang(vi) { --font: "Palatino Linotype", "Times New Roman", serif; }

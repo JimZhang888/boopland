@@ -144,7 +144,7 @@ footer button { font-size: 14px; min-height: 44px; padding: 2px 4px; gap: 4px }
 footer .sprite { width: 26px }
 footer svg { width: 20px; color: #60744d }
 
-dialog { color: inherit; width: min(510px,100% - 20px); max-height: calc(100dvh - 24px); padding: 0 clamp(16px,3vw,30px) 18px; overscroll-behavior: contain }
+dialog {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px); color: inherit; width: min(510px,100% - 20px); max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px); padding: 0 clamp(16px,3vw,30px) 18px; overscroll-behavior: contain }
 dialog::backdrop { background: #46442861; backdrop-filter: blur(2px) }
 .dialog-head { position: sticky; top: 0; background: var(--paper-grain), #fff9e9; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 0 8px; border-bottom: var(--rule) }
 h2 { font-size: 25px }
@@ -326,3 +326,6 @@ h2 { font-size: 25px }
   #modal[data-kind="welcome"] .cover { float:left; width:32%; height:98px; margin-right:12px; }
   #modal[data-kind="welcome"] #modalBody p { margin:3px 0; line-height:1.45; }
 }
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }
+:root:lang(vi) #mapName { font-family: "Palatino Linotype", "Times New Roman", serif; }
+@media (max-height:600px) and (orientation:landscape){ :root:lang(ru) #toolbar button{padding-inline:0} }

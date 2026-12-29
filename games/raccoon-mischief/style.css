@@ -127,9 +127,9 @@ footer p { flex: 1; margin: 0 5px; font-size: 13px; color: #6d614d; }
 #action, #noise { min-width: 128px; font-weight: 600; }
 #action { min-width: 180px; }
 
-dialog { width: 548px; max-width: calc(100vw - 20px); max-height: calc(100dvh - 20px); padding: 0; overflow: hidden; color: var(--ink); }
+dialog {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); width: 548px; max-width: calc(100vw - 20px); max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding: 0; overflow: hidden; color: var(--ink); }
 #dialog-nav { display: flex; padding: 0 18px; border-bottom: 1px dashed #d6c6aa; }
-#panel { max-height: calc(100vh - 72px); max-height: calc(100dvh - 72px); overflow: auto; padding: 23px; overflow-wrap: anywhere; }
+#panel { max-height: calc(100vh - 72px); max-height: calc(100dvh - 72px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow: auto; padding: 23px; overflow-wrap: anywhere; }
 #panel h2 { font-size: 27px; }
 #panel p { line-height: 1.65; margin: 10px 0; }
 #panel:is([data-type=intro],[data-type=complete]) p { text-wrap: balance; }
@@ -282,3 +282,8 @@ dialog { width: 548px; max-width: calc(100vw - 20px); max-height: calc(100dvh - 
  .locations #notes img {display:none}
 }
 @media(max-width:420px) { .task {gap:3px;grid-template-columns:15px 1fr auto;} .task button:not(.task-name){max-width:82px;} }
+:root:lang(vi) :is(h1, h2, #help) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+@media (max-width:380px) and (min-height:421px){
+  .shell { grid-template-columns:.9fr .84fr 1.16fr .96fr 1.14fr; column-gap:3px; }
+  .locations [data-zone] { padding-inline:1px; font-size:11px; }
+}

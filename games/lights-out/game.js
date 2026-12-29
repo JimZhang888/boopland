@@ -10,6 +10,7 @@
   const panel = $('panel'), board = $('board'), content = $('content');
   const KEY = 'boopland:lights-out:v1';
   const slots = new Map();
+  let published;
   let stage = 0, difficulty = 3;
   let puzzle, game, grid, lamps, cursor, hint, shuffling;
   let dialog, chapter, review, preview = -1;
@@ -30,16 +31,32 @@
   function store() {
     try {
       const data = {current:puzzle.id,stage,difficulty,slots:Object.fromEntries(slots)};
-      (window.BooplandFeed?.storage ?? localStorage).setItem(KEY, JSON.stringify(data));
+      const storage=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage);
+      const current=storage.getItem(KEY), today='D'+S.today();
+      let other;
+      if(current && current!==published){
+        try { other=JSON.parse(current); } catch {}
+      }
+      const keep=other?.current===today && other.slots?.[today] && mode()==='D' && puzzle.id!==today;
+      if(keep){
+        data.current=today;
+        data.slots={...other.slots,[puzzle.id]:record(puzzle)};
+      }
+      const result=JSON.stringify(data);
+      if(result!==current)storage.setItem(KEY,result);
+      if(!keep)published=result;
       $('volatile').hidden = true;
     } catch { $('volatile').hidden = false; }
   }
-  function load() {
+  function load(only) {
     try {
-      const raw = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(KEY));
+      const text=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(KEY);
+      if(!only)published=text;
+      const raw=JSON.parse(text);
       if (!raw?.slots || typeof raw.slots !== 'object') return;
       const day = S.today();
       for (const [key, saved] of Object.entries(raw.slots)) {
+        if(only && only!==key)continue;
         const n = +key.slice(1);
         if (!saved || !Number.isInteger(saved.original)) continue;
         let p;
@@ -73,6 +90,7 @@
         }
         slots.set(key,slot);
       }
+      if(only)return;
       if (Number.isInteger(raw.stage) && raw.stage>=0 && raw.stage<40) stage = raw.stage;
       if ([3,4,5].includes(raw.difficulty)) difficulty=raw.difficulty;
       if (typeof raw.current==='string') {
@@ -96,6 +114,7 @@
     grid = p.grid;
     if (mode()==='L') stage = +p.id.slice(1);
     if (mode()==='C') difficulty = grid.size;
+    if (mode()==='D' && !record(p) && !fresh)load(p.id);
     if (!record(p) || fresh) slots.set(p.id,entry(p));
     game=record(p);
     lamps = grid.apply(p.original,path());
@@ -288,6 +307,7 @@
   board.onpointerover=board.onpointerdown=board.onfocusin=point;
   board.onpointerleave=board.onfocusout=board.onpointercancel=()=>{preview=-1;highlight();};
   board.onkeydown=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
     const dirs = {ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
     if (!Object.hasOwn(dirs,e.key)) {
       if (e.repeat && ['Enter',' '].includes(e.key)) e.preventDefault();
@@ -477,14 +497,22 @@
     if (e.target===panel && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)) panel.close();
   };
   window.addEventListener('keydown',e=>{
-    if (panel.open || e.repeat) return;
+    if (panel.open || e.repeat || e.altKey || (e.key==='Escape' && (e.ctrlKey||e.metaKey))) return;
+    if (e.key==='Escape') e.preventDefault();
     if (e.key==='Escape' && (drafting()||hint)) {
       game.plan=null; hint=null; render(); store();
     } else if (e.key==='Escape') show('pause');
-    else if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='z') {
+    else if ((e.ctrlKey||e.metaKey) && ['z','y'].includes(e.key.toLowerCase())) {
       e.preventDefault();
-      if (e.shiftKey) $('redo').click(); else undo();
+      if (e.shiftKey||e.key.toLowerCase()==='y') $('redo').click(); else undo();
     }
+  });
+  window.BooplandDay?.onChange(()=>{
+    if(dialog!=='week')return;
+    const choices=()=>document.querySelectorAll('button.day');
+    const focus=[...choices()].indexOf(document.activeElement);
+    paintDialog();
+    if(focus>=0)choices()[focus]?.focus();
   });
   window.addEventListener('boopland:languagechange',()=>{
     render();

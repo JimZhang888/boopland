@@ -17,7 +17,7 @@
   let drag=null,suppressClick=false,volatile=false,recovered=false,history=[];
   function load(){
     let raw;
-    try{raw=localStorage.getItem(storeKey);}catch{volatile=true;}
+    try{raw=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storeKey);}catch{volatile=true;}
     if(raw)try{
       const data=JSON.parse(raw);
       if(data?.slots){
@@ -36,7 +36,8 @@
     slots[state.mode]=state;
     try{
       const packed=Object.fromEntries(Object.entries(slots).map(([mode,s])=>[mode,inn.pack(s)]));
-      localStorage.setItem(storeKey,JSON.stringify({active:state.mode,slots:packed}));
+      (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storeKey,JSON.stringify({active:state.mode,slots:packed}));
+      volatile=false;
     }catch{volatile=true;}
   }
   function button(cls,html,fn,id){
@@ -256,7 +257,12 @@
     if (room) assign(id, Number(room.dataset.room));
     else if (under?.closest('.orders')) takeBack(id);
   });
-  document.addEventListener('pointercancel', stopDrag);
+  document.addEventListener('pointercancel', e => {
+    if (drag?.pointer === e.pointerId) stopDrag();
+  });
+  document.addEventListener('lostpointercapture', e => {
+    if (drag?.pointer === e.pointerId && (e.target === drag.node || e.target === document)) stopDrag();
+  });
   window.addEventListener('blur', stopDrag);
 
   function openSheet(kind, day = state.day) {
@@ -486,8 +492,8 @@
   };
   document.addEventListener('keydown',e=>{
     if(sheet)return;
-    if(e.key==='Escape'){if(selected){selected=message=null;render();}else openSheet('pause');}
-    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();}
+    if(e.key==='Escape'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.repeat){e.preventDefault();if(selected){selected=message=null;render();}else openSheet('pause');}
+    if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='z'){e.preventDefault();undo();}
   });
   window.addEventListener('boopland:languagechange',()=>{stopDrag();render();});
   window.addEventListener('pagehide',stopDrag);

@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Cao thủ phá dỡ",
-      "description": "Đánh đi khối và đẩy con gà vào trong rổ sao. Giữ cho những ngôi nhà nhỏ an toàn trong 30 câu đố."
+      "description": "Chạm bỏ khối màu để gà con lăn vào giỏ sao. Phá 30 tháp bìa mà không làm đổ nhà!"
     },
     "tr": {
       "title": "Yıkım ustası",
-      "description": "Blokları kaldır ve tavukları yıldız sepetlerine koy. 30 puzzle'da küçük evleri güvenli tutmak."
+      "description": "Renkli blokları kaldırıp civcivleri yıldızlı sepete yuvarla. 30 karton kulede de evi ayakta tut!"
     },
     "id": {
       "title": "Ahli Bongkar",
-      "description": "Ketuk blok dan masukkan ayam ke dalam keranjang bintang. Jaga rumah-rumah kecil aman dalam 30 teka-teki."
+      "description": "Ketuk blok warna agar anak ayam menggelinding ke keranjang bintang. Bongkar 30 menara karton tanpa merobohkan rumah!"
     },
     "zh-TW": {
       "title": "拆樓大師",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Мастер сноса",
-      "description": "Нажмите блоки и накладывайте цыплят в звездные корзины. Держите маленькие дома безопасными в 30 головоломках."
+      "description": "Убирай цветные блоки, чтобы цыплята скатились в корзины со звездой. Разбери 30 картонных башен и не задень домики!"
     },
     "it": {
       "title": "Maestro di demolizioni",
-      "description": "Toccare i blocchi e puntare i pulcini in cestini stella. Mantenere le piccole case al sicuro in 30 puzzle."
+      "description": "Tocca i blocchi colorati per far rotolare i pulcini nei cesti con la stella. Smonta 30 torri di cartone senza abbattere le casette!"
     }
   }
 }

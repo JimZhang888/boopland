@@ -318,8 +318,20 @@ h2 {font-size:clamp(21px,5vw,27px);margin:0 0 14px}
   #content p {margin:5px auto}
   .map {grid-template-columns:repeat(9,1fr)}
 }
+@media(max-height:625px) and (orientation:portrait){
+  .review article {padding-block:4px 12px}
+  .review #heading {font-size:20px;margin-bottom:7px}
+  .review .recaps {margin:8px 0;gap:6px}
+  .review .recaps button {min-height:53px}
+  .review #content small {margin-top:6px;font-size:13px;line-height:1.35}
+  .review #options {margin-top:10px;gap:7px}
+}
 @media(max-height:346px) and (min-aspect-ratio:5/4){
-  .review #heading {position:absolute;left:40%;right:5%;top:13px}
+  .review .topline {min-height:47px}
+  .review #heading {position:absolute;left:40%;right:3%;top:2px;height:47px;display:grid;place-items:center;font-size:17px;line-height:1.18;text-wrap:balance}
   .review .topline a {max-width:38%;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){button,a {transition:none}}
+@media(max-width:650px) and (orientation:landscape){
+  .tools:is(:lang(es),:lang(pt),:lang(id)) button{font-size:12px}
+}

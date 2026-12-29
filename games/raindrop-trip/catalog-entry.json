@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Hành trình giọt mưa",
-      "description": "Ngả ly, thu thập sương mù và chia giọt nước để cho mỗi bông hoa đủ nước."
+      "description": "Vuốt trên cửa kính để gom sương, rồi chia giọt nước cho mỗi chậu hoa vừa đủ."
     },
     "tr": {
       "title": "Yağmur damlası",
-      "description": "Bardağı çevir, duman topla ve damlaları her çiçek için yeterli su vermek için ayır."
+      "description": "Pencereyi kaydırıp çiy tanelerini topla. Damlaları bölerek her saksıya tam gerektiği kadar su ver."
     },
     "id": {
       "title": "Perjalanan Tetes Hujan",
-      "description": "Miringkan kaca, kumpulkan debu dan belah tetesan untuk memberikan setiap bunga air yang cukup."
+      "description": "Usap jendela untuk mengumpulkan embun. Bagi tetesan agar setiap pot mendapat air secukupnya."
     },
     "zh-TW": {
       "title": "雨滴旅行",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Путь капли",
-      "description": "Наклоните стекло, соберите росу и разделите капли, чтобы дать каждому цветку только достаточно воды."
+      "description": "Проводи по оконному стеклу, собирай росинки и дели капли так, чтобы каждому цветку досталось ровно столько воды, сколько нужно."
     },
     "it": {
       "title": "Viaggio di una goccia",
-      "description": "Inclina il bicchiere, raccogli la rugiada e dividi le gocce per dare a ogni fiore l'acqua giusta."
+      "description": "Scorri sul vetro della finestra, raccogli la rugiada e dividi le gocce per dare a ogni vaso la giusta quantità d’acqua."
     }
   }
 }

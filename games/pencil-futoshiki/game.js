@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const E = window.Futoshiki, puzzles = window.FutoshikiPuzzles, I = window.BooplandI18n;
-  const $ = id => document.getElementById(id), t = (key, values) => I.t(`futoshiki.${key}`, values);
+  const $ = id => document.getElementById(id), t = (key, values) => key === 'stored' && window.BooplandFeed ? window.BooplandFeed.saveNote : I.t(`futoshiki.${key}`, values);
   const SAVE_KEY = 'boopland-pencil-futoshiki-v1';
   const bank = Object.create(null), cleared = Object.create(null);
   const mistakes = Object.create(null);
@@ -11,25 +11,36 @@
   const log = () => mistakes[p.id] ||= [];
   const total = () => puzzles.filter(q=>cleared[q.id]).length;
   let hintStep, detail=false, reviewAt=0, quiz=0, phase=0;
-  let storageAvailable = true, saved = null, pencil = false, dialogKind = '', message = { key: 'ready', values: {} };
-  try { const raw = (window.BooplandFeed?.storage ?? localStorage).getItem(SAVE_KEY); if (raw) saved = JSON.parse(raw); } catch { saved = null; }
-  if (saved && saved.version === 1 && saved.states && typeof saved.states === 'object') {
-    for (const puzzle of puzzles.concat(dates())) {
-      const restored = E.restore(puzzle, saved.states[puzzle.id]);
-      if (restored) {
-        bank[puzzle.id] = restored;
-        const entries = saved.mistakes?.[puzzle.id];
-        if (Array.isArray(entries)) mistakes[puzzle.id] = entries.slice(-12).flatMap(entry=>{
-          if (!entry || !Number.isInteger(entry.index) || puzzle.givens[entry.index] !== 0 ||
-              !Number.isInteger(entry.value) || entry.value<1 || entry.value>puzzle.size) return [];
-          const frame = E.restore(puzzle,{...restored,history:[],values:entry.values,notes:entry.notes});
-          return frame ? [{index:entry.index,value:entry.value,values:frame.values,notes:frame.notes}] : [];
-        });
+  if (!window.BooplandBook || !window.BooplandProgress) return;
+  const saves = window.BooplandBook({
+    pages: ['states', 'mistakes'], groups: [['pencil']],
+    records: {
+      cleared(a, b) {
+        if (!Number.isInteger(b?.hints) || b.hints < 0 || !Number.isFinite(b.elapsedMs) || b.elapsedMs < 0) return a;
+        return !a || b.hints < a.hints || b.hints === a.hints && b.elapsedMs < a.elapsedMs ? b : a;
       }
-      const mark = saved.cleared?.[puzzle.id];
-      if (mark && Number.isInteger(mark.hints) && mark.hints >= 0 && mark.hints <= 1000000 && Number.isFinite(mark.elapsedMs) && mark.elapsedMs >= 0 && mark.elapsedMs <= 31536000000) cleared[puzzle.id] = { hints: mark.hints, elapsedMs: mark.elapsedMs };
     }
+  });
+  let storageAvailable = true, saved = null, pencil = false, dialogKind = '', message = { key: 'ready', values: {} };
+  try { const raw = saves.getItem(SAVE_KEY); if (raw) saved = JSON.parse(raw); } catch { saved = null; }
+  if (saved && saved.version === 1 && saved.states && typeof saved.states === 'object') {
+    for (const puzzle of puzzles.concat(dates())) restorePage(puzzle, saved);
     pencil = saved.pencil === true;
+  }
+  function restorePage(puzzle, saved) {
+    const restored = E.restore(puzzle, saved.states[puzzle.id]);
+    if (restored) {
+      bank[puzzle.id] = restored;
+      const entries = saved.mistakes?.[puzzle.id];
+      if (Array.isArray(entries)) mistakes[puzzle.id] = entries.slice(-12).flatMap(entry=>{
+        if (!entry || !Number.isInteger(entry.index) || puzzle.givens[entry.index] !== 0 ||
+            !Number.isInteger(entry.value) || entry.value<1 || entry.value>puzzle.size) return [];
+        const frame = E.restore(puzzle,{...restored,history:[],values:entry.values,notes:entry.notes});
+        return frame ? [{index:entry.index,value:entry.value,values:frame.values,notes:frame.notes}] : [];
+      });
+    }
+    const mark = saved.cleared?.[puzzle.id];
+    if (mark && Number.isInteger(mark.hints) && mark.hints >= 0 && mark.hints <= 1000000 && Number.isFinite(mark.elapsedMs) && mark.elapsedMs >= 0 && mark.elapsedMs <= 31536000000) cleared[puzzle.id] = { hints: mark.hints, elapsedMs: mark.elapsedMs };
   }
   let current = puzzles.findIndex(p => p.id === saved?.current && bank[p.id]);
   if (window.BooplandFeed) current = window.BooplandFeed.pick(puzzles.length);
@@ -45,7 +56,7 @@
   function save() {
     bank[p.id] = state;
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem(SAVE_KEY, JSON.stringify({ version: 1, current: p.id, states: bank, cleared, pencil, mistakes }));
+      saves.setItem(SAVE_KEY, JSON.stringify({ version: 1, current: p.id, states: bank, cleared, pencil, mistakes }));
       storageAvailable = true;
     } catch { storageAvailable = false; }
     refreshStorage();
@@ -207,7 +218,15 @@
       {row:Math.floor(selected/p.size)+1,col:selected%p.size+1,value:r.value});
   }
   function switchPage(index,daily) {
-    tick(); save(); closeDialog(); current=index; p=daily || puzzles[current]; state=bank[p.id] || E.createState(p);
+    tick(); save(); closeDialog(); current=index;
+    const target=daily || puzzles[current];
+    if (storageAvailable && target.id!==p.id) {
+      try {
+        const latest=JSON.parse(saves.getItem(SAVE_KEY));
+        if (latest?.version===1 && latest.states?.[target.id]) restorePage(target,latest);
+      } catch { /* Retain this tab's page if storage was blocked. */ }
+    }
+    p=target; state=bank[p.id] || E.createState(p);
     selected = state.values.indexOf(0); if (selected < 0) selected = 0;
     notify(completed() ? 'winStatus' : bank[p.id] ? 'resumed' : 'ready');
     buildBoard(); save(); render();
@@ -480,7 +499,7 @@
   document.addEventListener('keydown', event => {
     if ($('modal').open || event.altKey) return;
     const key = event.key.toLowerCase();
-    if ((event.ctrlKey || event.metaKey) && key === 'z') { event.preventDefault(); $('undo').click(); return; }
+    if ((event.ctrlKey || event.metaKey) && key === 'z' && !event.shiftKey) { event.preventDefault(); $('undo').click(); return; }
     if (event.ctrlKey || event.metaKey) return;
     if (/^[1-6]$/.test(key)) { event.preventDefault(); if (+key <= p.size) input(+key); }
     else if (['backspace','delete','0'].includes(key)) { event.preventDefault(); input(0); }
@@ -495,6 +514,12 @@
   });
   document.addEventListener('visibilitychange', () => { lastTick = performance.now(); save(); });
   window.addEventListener('pagehide', () => { tick(); save(); });
+  window.BooplandDay?.onChange(() => {
+    if (!$('modal').open || dialogKind!=='calendar') return;
+    const i=[...$('dialog-body').querySelectorAll('.days button')].indexOf(document.activeElement);
+    renderDialog();
+    if(i>=0)$('dialog-body').querySelectorAll('.days button')[i]?.focus({preventScroll:true});
+  });
   window.addEventListener('boopland:languagechange', () => { I.apply(); render(); if ($('modal').open) renderDialog(); });
   window.addEventListener('resize', fitBoard);
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitBoard).observe($('board-zone'));

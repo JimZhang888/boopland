@@ -5,7 +5,7 @@ h1,h2,h3,p{margin:0}h1,h2{font:700 clamp(20px,2.1vw,30px) Georgia,Kaiti,STKaiti,
 button,a{cursor:pointer;display:flex;justify-content:center;align-items:center;min-width:0;gap:5px;min-height:44px;font:inherit;font-weight:600;color:inherit;border:1px solid var(--edge);background:var(--paper);border-radius:14px 12px 15px 12px;box-shadow:0 3px 0 #43584318;padding:5px 10px;transition:transform .14s,background .15s;overflow-wrap:anywhere;text-decoration:none}
 button:disabled{opacity:.54;cursor:default}
 button:focus-visible,a:focus-visible{outline:3px solid #cd8039;outline-offset:1px}
-@media(hover:hover){button:enabled:hover,a:hover{transform:translateY(-2px);border-color:var(--sea);background-color:#f4f9eb}}
+@media(hover:hover){button:enabled:hover,a:hover{border-color:var(--sea);background-color:#f4f9eb}}
 button:active:enabled,a:active{transform:translateY(2px);box-shadow:none}
 [hidden]{display:none!important}
 svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.2;width:24px}
@@ -133,13 +133,13 @@ nav button{flex:1}
  #aim img{height:53px;width:32px}
  #forecast img{height:38px;width:37px}
  #stats{gap:0}
- #stats button{min-height:27px;gap:6px;padding:0}
+ #stats button{min-height:clamp(32px,10dvh,44px);height:100%;gap:6px;padding:0}
  #stats span{display:flex;gap:6px;align-items:center;flex:1;white-space:nowrap}
  #stats img{width:21px;height:22px}
  #tools button{flex-direction:row;font-size:12px;gap:3px;padding:2px}
  #tools img{height:31px;width:min(40%,34px)}
  footer button{height:44px}
- #glass button{top:5px;min-height:31px;font-size:12px;padding:2px 6px}
+ #glass button{top:5px;min-height:clamp(36px,10dvh,44px);font-size:12px;padding:2px 6px}
  #glass button img{width:21px;height:20px}
  dialog header,nav{padding:5px 10px}
 }
@@ -159,4 +159,6 @@ nav button{flex:1}
  #stats button{gap:2px}
  #stats em{font-size:13px}
 }
-
+@media(max-width:360px){
+ nav button{font-size:14px;padding-inline:4px}
+}

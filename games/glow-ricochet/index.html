@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="glow-ricochet.title">萤火弹弹队</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="6"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="7"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="paper.css?v=5e01140c6292">
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
  <defs>
   <symbol id="back" viewBox="0 0 32 32"><path d="M13 7 4 16l9 9M5 16c8-.6 15 .5 23 0"/></symbol>
@@ -32,7 +32,7 @@
   </nav>
  </header>
  <section id="play">
-  <div id="stage"><canvas id="board" tabindex="0" data-i18n-label="board"></canvas></div>
+  <div id="stage"><canvas id="board" tabindex="0" data-i18n-label="board" data-drag-input="pointer"></canvas></div>
   <div id="tools">
    <div class="score">
     <button id="map" data-i18n-label="map" data-i18n-title="map"><svg><use href="#grid"/></svg><span id="level"></span><span class="drop">⌄</span></button>
@@ -63,11 +63,12 @@
  <div id="inside"></div>
 </dialog>
 <img id="atlas" src="friends.webp" hidden alt="">
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="words.js?v=095c62543970"></script>
 <script src="physics.js"></script>
 <script src="levels.js"></script>
 <script src="paint.js"></script>
-<script src="play.js"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="play.js?v=eb7432426fc9"></script>
 </body>
 </html>

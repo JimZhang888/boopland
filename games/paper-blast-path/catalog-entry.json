@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Lối nhỏ bỏng ngô",
-      "description": "Đi trên ba loại bom, xé giấy và khám phá 24 phòng liên kết để mang mùa xuân đến một ngọn hải đăng."
+      "description": "Dùng ba kiểu lực đẩy để nhảy qua trang giấy, xé nếp gấp và băng qua 24 căn phòng nối nhau. Mang mùa xuân đến hải đăng."
     },
     "tr": {
       "title": "Patlamış mısır yolu",
-      "description": "Üç çeşit patlayıcıya bin, kağıt katlarını kır ve baharı bir deniz fenerine taşımak için 24 bağlantılı odayı keşfedin."
+      "description": "Üç farklı patlamayla sayfaları aş, kat izlerini yırt ve birbirine bağlı 24 kâğıt odayı geç. Baharı deniz fenerine ulaştır."
     },
     "id": {
       "title": "Jalur Berondong",
-      "description": "Berjalan tiga jenis ledakan, lipatan kertas terkoyak dan menjelajahi 24 kamar terhubung untuk membawa musim semi ke sebuah menara."
+      "description": "Gunakan tiga jenis ledakan untuk melompati halaman dan merobek lipatan. Lewati 24 ruang kertas yang terhubung untuk membawa musim semi ke mercusuar."
     },
     "zh-TW": {
       "title": "爆米花小徑",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Тропа попкорна",
-      "description": "Ездить три вида взрыва, разорвать бумажные складки и исследовать 24 связанных комнат, чтобы нести весну на маяк."
+      "description": "Тремя видами взрывов перепрыгивайте страницы и разрывайте сгибы. Пройдите 24 связанные бумажные комнаты и принесите весну на маяк."
     },
     "it": {
       "title": "Sentiero di popcorn",
-      "description": "Guida tre tipi di esplosioni, strappa pieghe di carta ed esplora 24 stanze collegate per portare la primavera a un faro."
+      "description": "Usa tre tipi di spinta per saltare tra le pagine e strappare le pieghe. Attraversa 24 stanze di carta collegate e porta la primavera al faro."
     }
   }
 }

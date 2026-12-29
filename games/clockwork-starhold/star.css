@@ -279,3 +279,8 @@ dialog::backdrop{background:#39352d60}
   #exit{min-height:34px}
   #foot{margin-top:2px}
 }
+:root:is(:lang(ru), :lang(it), :lang(fr), :lang(es)){--title:Georgia,serif}
+:root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }
+@media (max-width:370px){
+ #atlas{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

@@ -7,9 +7,10 @@
   const stage = $('stage'), dialog = $('dialog'), body = $('dialog-body');
   const J=WoodlandJournal;
   let memory=false;
-  const read=k=>{try{return localStorage.getItem(k)}catch{memory=true;return null}};
-  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{memory=true}};
-  let today=F.daily();
+  const pendingWrites=new Set();
+  const read=k=>{try{return (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(k)}catch{memory=true;return null}};
+  const save=(k,v)=>{try{(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(k,v);pendingWrites.delete(k)}catch{pendingWrites.add(k)}memory=pendingWrites.size>0};
+  let today=F.daily(), outingDay=today.day;
   const book=J.load(read,today),best=book.best;
   let state=book.state,view,ready=false;
   let sound=read(J.legacy+'.audio')==='on',audio=null;
@@ -18,7 +19,20 @@
   const held=new Set();
   let waiting=!state.shots.length&&!state.time;
   if(waiting)state.time=3.65;
-  const persist=()=>{if(ready&&!waiting)J.save(book,save)};
+  function persist(){
+    if(!ready||waiting)return;
+    if(outingDay!==today.day){
+      // A roll can span midnight. Merge its photos without replacing a newer outing.
+      let peer;
+      try { peer=JSON.parse(read(J.key)); } catch {}
+      if(peer?.daily?.day===today.day && peer.state?.route===today.route){
+        J.merge(book,J.load(read,today));
+        J.save({...book,state:peer.state},save);
+        return;
+      }
+    }
+    J.save(book,save);
+  }
   const put=(el,value)=>{if(el.textContent!==value)el.textContent=value};
   const label=(el,value)=>{el.title=value;el.setAttribute('aria-label',value)};
   const routeName=r=>t('site'+Math.floor(r/3))+' · '+t('time'+r%3);
@@ -234,6 +248,7 @@
   }
   function newOuting(r=state.route,target=null){
     checkDay();
+    outingDay=today.day;
     state=book.state=F.outing(Math.random,true,r,target??(r===today.route?today.target:null));
     latest=null;noteTimer=0;phaseKey='';locked=false;waiting=false;
     persist();journal();roll();refreshScene();closePanel();
@@ -436,6 +451,12 @@
     engage();F.next(state);noteTimer=0;refreshScene();
   };
   function translate(){audioButton();journal();roll();refreshScene();panelContents()}
+  window.BooplandDay?.onChange(()=>{
+    const choices=()=>document.querySelectorAll('#dialog-body button');
+    const focus=[...choices()].indexOf(document.activeElement);
+    checkDay();
+    if(focus>=0)choices()[focus]?.focus();
+  });
   window.addEventListener('boopland:languagechange',translate);
   window.addEventListener('storage',event=>{
     if(event.key!==J.key)return;

@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const {orders, initial, inspect, nearest, same, valid, daily, asFraction} = window.ClockBench;
   const art = window.ClockArt;
   const t = (key, values) => BooplandI18n.t('clockmakers-bench.' + key, values);
@@ -12,12 +13,12 @@
   const fresh=o=>({parts:initial(o),moves:0,helped:false,history:[]});
   let storage=true;
   function read(key) {
-    try {return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))} catch(e){if(!(e instanceof SyntaxError))storage=false;return null}
+    try {return JSON.parse(pageStorage().getItem(key))} catch(e){if(!(e instanceof SyntaxError))storage=false;return null}
   }
   const saved=read(storageKey), draft=read(draftKey);
-  function restore(o,i) {
+  function restore(o,i,source) {
     const j=fresh(o);
-    const row=(i!==N || draft?.date===o.date) && draft?.jobs?.[i];
+    const row=(i!==N || source?.date===o.date) && source?.jobs?.[i];
     for(const fit of [i<N && saved?.[i],row?.solution]) {
       if(valid(o,fit) && inspect(o,fit).result==='ok') {
         j.solution=fit; j.parts=fit.slice();
@@ -31,7 +32,7 @@
     } else j.tested=!!j.solution;
     return j;
   }
-  const jobs=pool.map(restore);
+  const jobs=pool.map((o,i)=>restore(o,i,draft));
   const last=Number.isInteger(draft?.last) && draft.last>=0 && (draft.last<N || (draft.last===N && pool[N].date===draft.date))?draft.last:0;
   let index=last, selected=1, turns=0, mode='ready', frame=0, stepTarget=null, previous=null, dialogMode='';
   let analysis, moving=[], needles=[], layout, speed=1, clue=0, par=0;
@@ -42,9 +43,14 @@
   const goal=id=>order().targets?.[id];
   const secondary=()=>order().nodes.findIndex(n=>n.id===extra());
   function save(success=false){
+    if(pool[N].date!==today()){
+      if(index!==N)checkDate();
+      else if(read(draftKey)?.date===today())return;
+    }
     try {
-      if(success && index<N)(window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify(jobs.slice(0,N).map(j=>j.solution||null)));
-      (window.BooplandFeed?.storage ?? localStorage).setItem(draftKey,JSON.stringify({date:pool[N].date,last:index,jobs:jobs.map(({history,...data})=>data)}));
+      if(success && index<N)pageStorage().setItem(storageKey,JSON.stringify(jobs.slice(0,N).map(j=>j.solution||null)));
+      pageStorage().setItem(draftKey,JSON.stringify({date:pool[N].date,last:index,jobs:jobs.map(({history,...data})=>data)}));
+      storage=true;
     } catch { storage=false }
   }
   const note=()=>index<6?t('note'+(index+1)):extra()?t(goal(extra())?'twin':'brake',{id:extra()}):t(index<12?'layers':'branch');
@@ -300,7 +306,7 @@
   function stopFrame(){cancelAnimationFrame(frame);frame=0;stepTarget=null;previous=null}
   function checkDate(){
     if(pool[N].date!==today()){
-      pool[N]=daily(today());jobs[N]=fresh(pool[N]);
+      pool[N]=daily(today());jobs[N]=restore(pool[N],N,read(draftKey));
     }
   }
   function loadOrder(i) {

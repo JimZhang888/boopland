@@ -78,17 +78,18 @@
     toSafety=stack.length-safe;
   }
   const won=()=>E.won(level,state);
-  let lastWrite='';
-  function save(){
+  let lastWrite='',temporary=false;
+  function save(setting){
     const sequence=stack.map(v=>v.k).join('');
     if(id===-1)bonusPath=sequence;else trails[id]=sequence;
     if(!storage)return;
     try {
       const serialized=JSON.stringify({id,best,trails,bonus,bonusPath,sound});
-      if(lastWrite!==serialized)storage.setItem(saveKey,serialized);
+      if(lastWrite!==serialized)storage.setItem(saveKey,serialized,setting);
       lastWrite=serialized;
+      temporary=false;
     }
-    catch{storage=null}
+    catch{temporary=true}
   }
   // A brief wood tap, driven by the action. No background loop.
   function tick(kind){
@@ -294,7 +295,7 @@
     bonus=surprise(level.tiles);bonusPath='';load(-1,true)
   }
   $('undo').onclick=undo;$('restart').onclick=again;$('hint').onclick=hint;
-  $('sound').onclick=()=>{sound=!sound;tick('click');save();update()};
+  $('sound').onclick=()=>{sound=!sound;tick('click');save('sound');update()};
   $('book').onclick=()=>openModal('book');
   $('help').onclick=()=>openModal('help');
   $('pause').onclick=()=>openModal('pause');
@@ -309,7 +310,7 @@
     el.onclick=()=>{tick('click');fn()};return el
   }
   function note(text,cls){node(content,'p',text,cls)}
-  const saveNote=()=>feed?.saveNote??t(storage?'save':'memory');
+  const saveNote=()=>feed?.saveNote??t(storage&&!temporary?'save':'memory');
   const record=()=>t('record',{n:best.filter(Boolean).length,p:best.filter((n,i)=>n&&minimum(i)===n).length});
   function illustration(happy){
     const canvas=node(content,'canvas',undefined,'picture');
@@ -388,8 +389,10 @@
     if(which==='book')page=id<0?0:id>>3;
     modal=which;press=null;look=null;draw();fillModal();
     if(!sheet.open)sheet.showModal();
+    if(which!=='book')content.scrollTop=0;
     const focus=which==='book'?(content.querySelector('.current')||$('close')):foot.querySelector('.primary');
-    focus?.focus({preventScroll:true})
+    focus?.focus({preventScroll:true});
+    if(which==='book')focus?.scrollIntoView({block:'nearest'});
   }
   function closeModal(){modal='';if(sheet.open)sheet.close();if(level)update()}
   $('close').onclick=closeModal;

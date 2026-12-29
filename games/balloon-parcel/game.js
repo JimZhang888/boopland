@@ -17,12 +17,12 @@ const key='boopland:balloon-parcel:1',dialog=$('dialog'), content=$('#content');
 let records=[],volatile=false;
 function read(){
   try{
-    const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)||'[]');
+    const data=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key)||'[]');
     if(!Array.isArray(data))return [];
     const arr=[];
-    for(const r of data.slice(0,24)){
-      if(!r||![1,2,3].includes(r.stars)||typeof r.letter!=='boolean')break;
-      arr.push({stars:r.stars,letter:r.letter});
+    for(const [i,r] of data.slice(0,24).entries()){
+      if(!r||![1,2,3].includes(r.stars)||typeof r.letter!=='boolean')continue;
+      arr[i]={stars:r.stars,letter:r.letter};
     }
     return arr;
   }catch(e){volatile=e.name!=='SyntaxError';return []}
@@ -38,7 +38,7 @@ function save(){
   const copy=records.slice();
   copy[s.l.index]={stars:s.stars,letter:s.letter};
   merge(copy);
-  try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(records));}catch{volatile=true;}
+  try{(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key,JSON.stringify(records));volatile=false;}catch{volatile=true;}
 }
 let s,live=false,ready=false,mode='',prevMode='',timer=0,clock=0,acc=0,last=0,raf=0;
 function stats(){

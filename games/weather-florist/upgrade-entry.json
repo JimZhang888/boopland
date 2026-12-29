@@ -8,11 +8,11 @@
     "de": {"description":"Kaufe nach Wetterlage ein und binde Wunschsträuße. Baue deinen Laden über vier Jahreszeiten aus."},
     "es": {"description":"Compra según el tiempo y prepara ramos al gusto de tus clientes. Haz crecer tu floristería en cuatro estaciones."},
     "pt-BR": {"description":"Compre de acordo com o tempo e monte buquês ao gosto dos clientes. Expanda sua floricultura ao longo das quatro estações."},
-    "vi": {"description":"Để sẵn sàng cho thời tiết và dệt hoa theo từng đơn hàng. Tăng trưởng cửa hàng của anh qua bốn mùa."},
-    "tr": {"description":"Havaya göre stok yapın ve her sipariş için buketler hazırlayın. Dört mevsim boyunca dükkanını büyüt."},
-    "id": {"description":"Stok untuk cuaca dan menyesuaikan buket untuk setiap pesanan. Perbanyak tokomu selama empat musim."},
+    "vi": {"description":"Xem dự báo để nhập hoa, bó theo sở thích từng khách. Giao đơn trước khi hoa héo và mở rộng tiệm hoa suốt bốn mùa."},
+    "tr": {"description":"Havaya göre çiçek al ve müşterilerin sevdiği buketleri hazırla. Çiçekler solmadan siparişleri tamamlayıp dört mevsim boyunca dükkânını büyüt."},
+    "id": {"description":"Siapkan stok bunga sesuai cuaca dan rangkai buket sesuai selera pelanggan. Penuhi pesanan sebelum bunga layu dan kembangkan tokomu selama empat musim."},
     "zh-TW": {"description":"看晴雨備花，按客人喜好扎束。趕在花謝前接好訂單，擴建你的四季花鋪。"},
-    "ru": {"description":"Запас для погоды и шить букеты для каждого заказа. Растите свой магазин через четыре сезона."},
-    "it": {"description":"Fai scorta per il tempo e personalizza i bouquet per ogni ordine. Fai crescere il tuo negozio attraverso quattro stagioni."}
+    "ru": {"description":"Закупайте цветы с оглядкой на погоду и собирайте букеты по вкусу клиентов. Выполняйте заказы, пока цветы не завяли, и расширяйте лавку все четыре сезона."},
+    "it": {"description":"Segui il meteo per le scorte e prepara i mazzi su misura. Evadi gli ordini prima che i fiori appassiscano e amplia la bottega in quattro stagioni."}
   }
 }

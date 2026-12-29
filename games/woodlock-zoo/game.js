@@ -10,6 +10,20 @@
   const now=()=>performance.now();
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const toy=$('toy'),ctx=toy.getContext('2d'),view=new Carver.View(), modal=$('modal');
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    scores:{bests:'min'},levels:['drafts'],
+    merge(next,other,before){
+      if(next.mute===before.mute&&typeof other.mute==='boolean')next.mute=other.mute;
+      if(next.index===before.index&&next.mode===before.mode&&other.index===next.index&&other.mode===next.mode&&
+          next.state===before.state&&next.steps===before.steps&&typeof other.state==='string'&&
+          Number.isSafeInteger(other.steps)&&Array.isArray(other.history)){
+        next.state=other.state;
+        next.steps=other.steps;
+        next.history=other.history.slice(-160);
+      }
+    }
+  });
   const key='boopland.woodlock-zoo.v1';
   let level,mesh,route,start,goal,state,selection,mode,steps,history,bests,mute,noSave=false;
   let gesture=null,hint=null,blocked=null,blockTimer,menu='',bookMode=0;
@@ -34,14 +48,14 @@
     }catch{/* The toy remains silent on browsers that block audio. */}
   }
   function store(){
-    try{return window.BooplandFeed?.storage??localStorage}catch{noSave=true;return null}
+    try{return window.BooplandFeed?.storage??localProgress}catch{noSave=true;return null}
   }
   // Assembly and disassembly of the same toy are independent puzzles.
   let drafts=[];
-  function save(){
+  function save(setting){
     const progress={state,steps,history:history.slice(-160)};
     drafts[bestIndex()]=steps&&!solved()?progress:null;
-    try{store()?.setItem(key,JSON.stringify({index:level.index,mode,...progress,bests,mute,drafts}))}
+    try{store().setItem(key,JSON.stringify({index:level.index,mode,...progress,bests,mute,drafts}),setting);noSave=false;}
     catch{noSave=true}
   }
   function load(){
@@ -510,7 +524,7 @@
     if(noSave||window.BooplandFeed)body+='<p class="fine">'+(window.BooplandFeed?.saveNote||tr('session'))+'</p>';
     $('heading').textContent=heading;$('body').innerHTML=body;
     if(!modal.open)modal.showModal();
-    modal.scrollTop=0;
+    modal.querySelector('.reading').scrollTop=0;
     if(name==='sample')playSample();
   }
   function playSample(){
@@ -571,7 +585,7 @@
     }else face(yaw,.278);
     sync();refresh();
   };
-  $('sound').onclick=()=>{mute=!mute;sync();tap();save()};
+  $('sound').onclick=()=>{mute=!mute;sync();tap();save('mute')};
   window.addEventListener('keydown',e=>{
     document.body.classList.remove('pointer-input');
     if(e.ctrlKey||e.altKey||e.metaKey||modal.open||gesture||winTime)return;

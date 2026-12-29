@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title data-i18n="title">河豚过圈</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="6"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="7"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="paper.css?v=a916c51daeee">
   <main>
     <header>
       <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
@@ -33,7 +33,7 @@
         <canvas id="star" width="54" height="54" aria-hidden="true"></canvas><span id="stars"></span>
       </div>
     </section>
-    <section id="field">
+    <section id="field" data-drag-input="pointer">
       <canvas id="sea" data-i18n-label="controls"></canvas>
       <div id="cue" role="status"></div>
       <div id="info"></div>
@@ -48,7 +48,7 @@
         </svg>
         <span data-i18n="practice"></span>
       </button>
-      <button id="hold" data-i18n-label="controls">
+      <button id="hold" data-drag-input="pointer" data-i18n-label="controls">
         <span id="rise"><svg viewBox="0 0 28 28"><path d="M5 19 14 9l9 10"/></svg><span data-i18n="rise"></span></span>
         <span id="sink"><svg viewBox="0 0 28 28"><path d="m5 9 9 10 9-10"/></svg><span data-i18n="sink"></span></span>
         <span id="special"></span>
@@ -63,11 +63,11 @@
       </section>
     </aside>
   </main>
-  <script src="../../i18n.js"></script>
-  <script src="words.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="words.js?v=1d0750d188eb"></script>
   <script src="tide.js"></script>
   <script src="ink.js"></script>
   <script src="sea.js"></script>
-  <script src="game.js"></script>
+  <script src="game.js?v=5bed6ac953ed"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 {
   "order": 65,
   "title": "纸上弹珠台",
-  "description": "拨动铅笔挡板，让弹珠敲响三枚星铃，点亮 LUNA，追逐十五秒双倍分。",
+  "description": "拨动铅笔挡板，接住三颗流星，穿越潮汐之门，点亮 LUNA 赚双倍分。",
   "category": "动作",
   "path": "./games/paper-pinball/index.html",
   "cover": "./games/paper-pinball/cover-art-v2.webp",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "纸上弹珠台",
-      "description": "拨动铅笔挡板，让弹珠敲响三枚星铃，点亮 LUNA，追逐十五秒双倍分。"
+      "description": "拨动铅笔挡板，接住三颗流星，穿越潮汐之门，点亮 LUNA 赚双倍分。"
     },
     "en": {
       "title": "Paper Pinball",
-      "description": "Flip a marble into three star bells and light up LUNA for fifteen seconds of double scoring."
+      "description": "Flip three meteors, warp through tide gates and light LUNA for double points."
     },
     "ja": {
       "title": "紙のピンボール",
-      "description": "鉛筆描きのフリッパーで3つの星のベルを鳴らそう。LUNAをそろえると15秒間スコアが2倍に。"
+      "description": "3球の流星を打ち返し、潮のゲートを抜けよう。LUNAをそろえると得点2倍。"
     },
     "ko": {
       "title": "종이 핀볼",
-      "description": "연필로 그린 플리퍼로 별 종 세 개를 울려 보세요. LUNA를 모두 밝히면 15초 동안 점수가 두 배가 됩니다."
+      "description": "유성 세 개를 받아치고 파도 관문을 통과하세요. LUNA를 밝히면 점수가 두 배예요."
     },
     "fr": {
       "title": "Flipper de papier",
-      "description": "Faites sonner les trois cloches étoilées et allumez LUNA pour doubler vos points pendant quinze secondes."
+      "description": "Renvoyez trois météores, franchissez les portes marines et allumez LUNA pour doubler vos points."
     },
     "de": {
       "title": "Papierflipper",
-      "description": "Triff die drei Sternenglocken und lass LUNA aufleuchten. Dann zählen deine Punkte 15 Sekunden lang doppelt."
+      "description": "Spiele drei Meteore, nutze Gezeitentore und erleuchte LUNA für doppelte Punkte."
     },
     "es": {
       "title": "Pinball de papel",
-      "description": "Haz sonar las tres campanas estelares y enciende LUNA para duplicar tus puntos durante quince segundos."
+      "description": "Devuelve tres meteoros, cruza portales de marea y enciende LUNA para duplicar puntos."
     },
     "pt-BR": {
       "title": "Pinball de papel",
-      "description": "Acerte os três sinos estelares e acenda LUNA para marcar o dobro de pontos por quinze segundos."
+      "description": "Rebata três meteoros, atravesse portais da maré e acenda LUNA para dobrar os pontos."
     },
     "vi": {
       "title": "Pinball trên giấy",
-      "description": "Lật ba thiên thạch, biến dạng qua cổng thủy triều và bắn LUNA để có điểm đôi."
+      "description": "Dùng hai cần bút chì đỡ ba viên bi sao băng. Đưa bi qua cổng thủy triều và thắp sáng LUNA để nhân đôi điểm."
     },
     "tr": {
-      "title": "Kâğıt langırtı",
-      "description": "Üç meteoru çevir, gelgit kapılarının içinden geç ve çift puan için LUNA'yı yak."
+      "title": "Kâğıt Pinball",
+      "description": "Kalem paletleriyle üç göktaşını oyunda tut. Gelgit kapılarından geç ve çift puan için LUNA’yı yak."
     },
     "id": {
       "title": "Pinball Kertas",
-      "description": "Flip tiga meteor, warp melalui gerbang pasang dan cahaya LUNA untuk poin ganda."
+      "description": "Gunakan pemukul berbentuk pensil untuk memantulkan tiga bola meteor. Lewati gerbang pasang surut dan nyalakan LUNA untuk poin ganda."
     },
     "zh-TW": {
       "title": "紙上彈珠檯",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Бумажный пинбол",
-      "description": "Перевернуть три метеора, кривизна через приливные ворота и свет LUNA для двойных очков."
+      "description": "Отбивайте три шарика-метеора карандашными лопатками. Пройдите через ворота прилива и зажгите LUNA, чтобы удвоить очки."
     },
     "it": {
       "title": "Flipper di carta",
-      "description": "Capovolgi tre meteore, attraversa i cancelli di marea e illumina LUNA per ottenere punti doppi."
+      "description": "Usa le palette a matita per tenere in gioco tre biglie meteora. Attraversa i portali delle maree e accendi LUNA per raddoppiare i punti."
     }
   }
 }

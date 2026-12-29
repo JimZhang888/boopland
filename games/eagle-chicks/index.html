@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title data-i18n="title">老鹰抓小鸡</title>
-  <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="5" data-random-start></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="paper.css?v=893a8a79aa87">
 <main id="book">
   <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
     <svg viewBox="0 0 24 24"><path d="M21 12Q12 11 3 12M10 5L3 12L10 19"/></svg>
@@ -32,7 +32,7 @@
     <div id="flock" role="img"><canvas width="114" height="94"></canvas><b></b></div>
   </aside>
   <div id="field">
-    <canvas id="page" data-i18n-label="board" tabindex="0"></canvas>
+    <canvas id="page" data-i18n-label="board" tabindex="0" data-drag-input="pointer"></canvas>
   </div>
   <div id="cue" role="status" aria-live="polite"></div>
   <nav id="modes">
@@ -52,10 +52,10 @@
     </section>
   </div>
 </main>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="words.js?v=9ef6f181f1d1"></script>
 <script src="flight.js"></script>
 <script src="birds.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=5caa58552dc6"></script>
 </body>
 </html>

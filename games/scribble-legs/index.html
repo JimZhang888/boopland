@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="scribble.title">画腿快跑</title>
-<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="5"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=7c8fcf60f15a">
 <svg xmlns="http://www.w3.org/2000/svg" class="library" aria-hidden="true">
   <symbol id="pencil" viewBox="0 0 32 32">
     <path d="m3 29 2-8L23 3Q25 1 28 4T29 9L11 27Z" fill="#ffd899" stroke="#865837"/>
@@ -65,7 +65,7 @@
     <div class="sheet">
       <div id="cue"><svg><use href="#pencil"/></svg><span></span></div>
       <button id="undo" data-i18n-label="scribble.undo" data-i18n-title="scribble.undo"><svg><path d="M4 11Q20 2 20 14Q20 19 13 19H10M4 5V12H11"/></svg></button>
-      <canvas id="pad" data-i18n-label="scribble.pad"></canvas>
+      <canvas id="pad" data-drag-input="pointer" data-i18n-label="scribble.pad"></canvas>
     </div>
     <div id="samples">
       <button><svg viewBox="0 0 60 48"><path d="M30 42 C7 42 5 7 29 6 C54 5 54 42 30 42Z"/></svg><span data-i18n="scribble.round">圆轮</span></button>
@@ -82,10 +82,10 @@
     </section>
   </div>
 </main>
-<script src="../../i18n.js"></script>
-<script src="locale.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="locale.js?v=b6af15b32e28"></script>
 <script src="stride.js"></script>
 <script src="art.js"></script>
-<script src="play.js"></script>
+<script src="play.js?v=f428b39e4767"></script>
 </body>
 </html>

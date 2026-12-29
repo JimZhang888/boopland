@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Kéo khăn trải bàn",
-      "description": "Đập vải đi. Giữ cốc và bánh thẳng đứng, để mèo ngủ và chỉ quét cái lọ mứt thôi!"
+      "description": "Giật khăn trải bàn mà vẫn giữ vững ly đĩa và bánh ba tầng. Đừng đánh thức mèo, thử chỉ hất lọ mứt khỏi bàn!"
     },
     "tr": {
       "title": "Masa örtüsünü çek",
-      "description": "Kağıdı kaldır. Bardakları ve kekleri dik tut, kedinin uyumasını bırak ve sadece reçel kavanozunu kaldır!"
+      "description": "Masa örtüsünü tek hamlede çek. Bardaklar, tabaklar ve üç katlı pasta yerinde kalsın. Kediyi uyandırmadan yalnız reçel kavanozunu düşürebilir misin?"
     },
     "id": {
       "title": "Tarik Taplak",
-      "description": "Buang kain itu. Jaga cangkir dan kue tegak, biarkan kucing tidur dan hanya menyentuh jar jahe!"
+      "description": "Sentak taplak tanpa menjatuhkan gelas, piring dan kue tiga tingkat. Jangan bangunkan kucing. Coba jatuhkan hanya stoples selai!"
     },
     "zh-TW": {
       "title": "抽桌布大師",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Трюк со скатертью",
-      "description": "Уберите тряпку. Держите чашки и торт вертикально, пусть кот спит и провести только джем банку!"
+      "description": "Выдерни скатерть, оставив на столе посуду и трёхъярусный торт. Не буди кота и попробуй сбросить только банку варенья!"
     },
     "it": {
       "title": "Trucco della tovaglia",
-      "description": "Sbattere via il panno. Mantenere le tazze e torta in posizione verticale, lasciare il gatto dormire e scorrere solo il barattolo di marmellata!"
+      "description": "Tira via la tovaglia senza rovesciare bicchieri, piatti e torta a tre piani. Non svegliare il gatto e prova a far cadere solo il vasetto di marmellata!"
     }
   },
   "searchAliases": [

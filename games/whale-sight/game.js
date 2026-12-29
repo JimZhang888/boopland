@@ -4,6 +4,54 @@
   const slug = 'whale-sight',
     count = 30;
   const text = {
+    recovered: [
+      "已从最近一次有效操作恢复。",
+      "Restored the last valid step.",
+      "直前の有効な操作まで復元しました。",
+      "마지막으로 저장된 정상 단계로 복원했어요.",
+      "Dernière étape valide restaurée.",
+      "Letzter gültiger Schritt wiederhergestellt.",
+      "Se recuperó el último paso válido.",
+      "Última etapa válida restaurada.",
+      "Đã khôi phục bước hợp lệ gần nhất.",
+      "Son geçerli adım geri yüklendi.",
+      "Langkah terakhir yang valid dipulihkan.",
+      "已從最近一次有效操作復原。",
+      "Восстановлен последний верный шаг.",
+      "Ripristinato l’ultimo passaggio valido.",
+    ],
+    damaged: [
+      "本页存档损坏，已重新开始。",
+      "This page could not be restored. It has restarted.",
+      "このページを復元できないため、最初から始めます。",
+      "이 페이지를 복원할 수 없어 처음부터 다시 시작했어요.",
+      "Sauvegarde illisible. Cette page redémarre.",
+      "Seite neu gestartet. Spielstand nicht lesbar.",
+      "No se pudo recuperar la partida. Se reinició esta página.",
+      "Não foi possível restaurar esta página. Ela foi reiniciada.",
+      "Không thể khôi phục trang này. Đã bắt đầu lại.",
+      "Kayıt okunamadı. Bu sayfa yeniden başlatıldı.",
+      "Data halaman ini rusak. Halaman dimulai ulang.",
+      "本頁存檔損壞，已重新開始。",
+      "Сохранение повреждено. Эта страница начата заново.",
+      "Salvataggio danneggiato. Pagina riavviata.",
+    ],
+    keys: [
+      "方向键移动，空格选浮标、船或相机位置。1、2 切换鲸鱼或连拍相机，Home 回到左上浮标，H 提示。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "Move with the arrows. Space chooses a buoy, boat or camera spot. 1 and 2 switch whales or cameras, Home returns to the top left buoy, H gives a hint. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "矢印で移動、スペースでブイ、船、カメラ位置を選択。1・2でクジラやカメラを切り替え、Homeで左上のブイ、Hでヒント。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "방향키로 움직이고 스페이스로 부표, 배, 카메라 자리를 골라요. 1과 2로 고래나 카메라를 바꿔요. Home은 왼쪽 위 부표, H는 힌트예요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "Déplacez-vous avec les flèches. Espace choisit une bouée, un bateau ou la position de l’appareil. 1 et 2 changent de baleine ou d’appareil. Début revient à la bouée en haut à gauche. H donne un indice. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "Pfeile bewegen den Zeiger, Leertaste wählt Boje, Boot oder Kameraposition. 1 und 2 wechseln Wal oder Kamera. Pos1 springt zur Boje oben links. H gibt einen Tipp. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "Mueve el cursor con las flechas. Espacio elige boya, barco o posición de la cámara. 1 y 2 cambian de ballena o cámara. Inicio vuelve a la boya superior izquierda. H da una pista. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "Use as setas para mover. Espaço escolhe boia, barco ou posição da câmera. 1 e 2 trocam a baleia ou câmera. Home volta à boia superior esquerda. H dá uma dica. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "Dùng mũi tên để di chuyển, phím cách để chọn phao, thuyền hoặc vị trí máy ảnh. 1 và 2 đổi cá voi hay máy ảnh. Home về phao trên cùng bên trái. H gợi ý. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "Oklarla ilerle, Boşlukla şamandıra, tekne veya kamera yeri seç. 1 ve 2 balinayı veya kamerayı değiştirir. Home sol üstteki şamandıraya döner, H ipucu verir. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "Gunakan panah untuk bergerak. Spasi memilih pelampung, perahu, atau posisi kamera. 1 dan 2 mengganti paus atau kamera. Home kembali ke pelampung kiri atas. H memberi petunjuk. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "方向鍵移動，空白鍵選浮標、船或相機位置。1、2 切換鯨魚或連拍相機，Home 回到左上浮標，H 提示。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "Двигайтесь стрелками. Пробел выбирает буй, лодку или место для камеры. 1 и 2 переключают китов или камеры. Home возвращает к верхнему левому буйку. H даёт подсказку. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "Muoviti con le frecce. Spazio sceglie una boa, una barca o la posizione della fotocamera. 1 e 2 cambiano balena o fotocamera. Home torna alla boa in alto a sinistra. H dà un indizio. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
+    ],
     title: [
       '雾海描鲸师',
       'Whales in the Mist',
@@ -13,9 +61,9 @@
       'Wale im Nebel',
       'Ballenas en la niebla',
       'Baleias na neblina',
-      "Vẽ cá voi trong sương",
-      "Siste balina çiz",
-      "Gambar Paus di Kabut",
+      "Tìm cá voi trong sương",
+      "Siste balina izi",
+      "Jejak Paus di Kabut",
       "霧海描鯨師",
       "Киты в тумане",
       "Balene nella nebbia",
@@ -29,16 +77,17 @@
       'Kreuze die Peillinien zweier Boote und beachte die Strömung, um den nächsten Sprung zu fotografieren.',
       'Cruza las líneas de dos barcos y calcula la corriente para fotografiar el próximo salto.',
       'Cruze as linhas de dois barcos e calcule a corrente para fotografar o próximo salto.',
-      "Băng qua hai con tàu, tính đến dòng nước và nhắm máy ảnh trước khi con cá voi xuất hiện.",
-      "İki teknenin görüş çizgilerini geç, akımı dikkate al ve balina tekrar yüzeye çıkmadan önce kameranı hedef al.",
-      "Melintasi garis pandang dua kapal, faktor arus dan mengarahkan kamera Anda sebelum paus muncul lagi.",
+      "Dùng hai chiếc thuyền để xác định chỗ cá voi phun nước. Tính cả dòng chảy và đặt máy ảnh trước lần cá voi nhảy lên tiếp theo.",
+      "İki tekneden bakıp su sütunlarının yerini bul. Akıntıyı da hesaba katıp balina yeniden sıçramadan kamerayı kur.",
+      "Gunakan dua perahu untuk menemukan semburan paus. Perhitungkan arus, lalu pasang kamera sebelum paus melompat lagi.",
       "用兩艘船交叉定位水柱，算上海流，在鯨下次躍起前架好相機。",
-      "Пересечь линии обзора двух лодок, учитывая течения и нацелить свой фотоаппарат, прежде чем кит снова поднимется на поверхность.",
-      "Attraversa le linee di vista di due barche, considera la corrente e mira la tua fotocamera prima che la balena riemerga.",
+      "По пеленгам с двух лодок найдите фонтаны кита. Учтите течение и поставьте камеру там, где кит выпрыгнет в следующий раз.",
+      "Trova gli spruzzi della balena incrociando le linee di vista di due barche. Tieni conto della corrente e prepara la foto prima del prossimo salto.",
     ],
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripeti'],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     free: [
@@ -50,18 +99,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -88,12 +137,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -104,12 +153,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -152,12 +201,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -168,19 +217,19 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
-    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Dự thảo", "Taslak", "Draf", "未完草稿", "Проект", "Bozza"],
+    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Bản nháp", "Taslak", "Draf", "未完草稿", "Черновик", "Bozza"],
     guided: [
       '使用提示的路线会标上「?」，最高两星。重来可独立挑战，已存的独立最佳会保留。',
       'A ? marks hints. These runs earn at most two stars. Restart to try unaided. Your best solo route is kept.',
@@ -190,12 +239,12 @@
       'Mit Tipp erscheint ein ? und es gibt höchstens zwei Sterne. Starte für einen eigenen Versuch neu. Dein bester Weg bleibt.',
       'Con pistas aparece ? y ganas dos estrellas como máximo. Reinicia para jugar sin ayuda. Tu mejor ruta se conserva.',
       'Com dicas aparece ? e o máximo é duas estrelas. Reinicie para jogar sem ajuda. Sua melhor rota fica salva.',
-      "A? marks hints. Những đường đua này có thể đạt được tối đa hai ngôi sao. Để thử lại mà không cần trợ giúp. Đường đi tốt nhất của anh vẫn được giữ.",
-      "A? işaretler ipucu. Bu yürüyüşler en fazla iki yıldız kazanır. Yardımsız denemek için yeniden başlat. En iyi solo rotanız korunmuş.",
-      "A? tanda petunjuk. Jalanan ini memperoleh paling banyak dua bintang. Mulai kembali untuk mencoba tanpa bantuan. Rute solo terbaikmu tetap terjaga.",
+      "Dấu «?» đánh dấu lượt có gợi ý, tối đa 2 sao. Chơi lại để tự giải. Kỷ lục không dùng gợi ý vẫn được giữ.",
+      "“?” ipucu kullandığın yolları gösterir. En fazla 2 yıldız alabilirsin. Yardımsız denemek için baştan başla. İpucusuz rekorun korunur.",
+      "Tanda “?” berarti ada petunjuk, jadi maksimal 2 bintang. Mulai lagi untuk mencoba sendiri. Rekor tanpa petunjuk tetap tersimpan.",
       "使用提示的路線會標上「?」，最高兩星。重來可獨立挑戰，已存的獨立最佳會保留。",
-      "A? обозначает подсказки. Эти прохождения получают максимум две звезды. Перезапустить, чтобы попробовать самостоятельно. Ваш лучший маршрут сохраняется.",
-      "A ? segna suggerimenti. Queste piste guadagnano al massimo due stelle. Riavvia per provare senza aiuto. Il tuo miglior percorso da solista viene mantenuto.",
+      "Знак «?» означает, что вы брали подсказку. Тогда можно получить до 2 звёзд. Начните заново, чтобы решить задачу без помощи. Лучший результат без подсказок сохранится.",
+      "Il «?» indica un percorso con aiuti, che vale al massimo 2 stelle. Ricomincia per provare senza aiuti. Il tuo miglior percorso senza aiuti rimane salvato.",
     ],
     best: [
       '本关独立最佳',
@@ -206,12 +255,12 @@
       'Bester eigener Weg',
       'Mejor sin ayuda',
       'Melhor sem ajuda',
-      "Đường đi đơn giản nhất",
-      "En iyi solo rota",
-      "Rute solo terbaik",
+      "Kỷ lục không gợi ý",
+      "İpucusuz rekor",
+      "Rekor tanpa petunjuk",
       "本關獨立最佳",
-      "Лучший одиночный маршрут",
-      "Miglior percorso solo",
+      "Лучшее без подсказок",
+      "Record senza aiuti",
     ],
     temporary: [
       '本次进度只在当前页面保留。',
@@ -222,24 +271,24 @@
       'Fortschritt bleibt nur auf dieser Seite.',
       'El progreso dura mientras esta página siga abierta.',
       'O progresso dura até você deixar esta página.',
-      "Tiến trình sẽ kéo dài cho đến khi bạn rời trang này.",
-      "İlerleme bu sayfadan ayrılana kadar devam eder.",
-      "Progres berlangsung sampai Anda meninggalkan halaman ini.",
+      "Tiến độ chỉ được giữ khi trang này còn mở.",
+      "İlerlemen yalnızca bu sayfa açıkken saklanır.",
+      "Progres hanya tersimpan selama halaman ini terbuka.",
       "本次進度只在當前頁面保留。",
-      "Прогресс продолжается до тех пор, пока вы не покинете эту страницу.",
-      "Il progresso dura fino a quando non si lascia questa pagina.",
+      "Прогресс сохранится, пока открыта эта страница.",
+      "I progressi durano finché questa pagina resta aperta.",
     ],
     play: ['放映', 'Play', '再生', '재생', 'Lire', 'Abspielen', 'Reproducir', 'Reproduzir', "Phát", "Oynat", "Putar", "放映", "Смотреть", "Riproduci"],
-    stop: ['停止', 'Stop', '停止', '정지', 'Arrêter', 'Stopp', 'Parar', 'Parar', "Dừng", "Dur", "Setop", "停止", "Стоп", "Ferma"],
+    stop: ['停止', 'Stop', '停止', '정지', 'Arrêter', 'Stopp', 'Parar', 'Parar', "Dừng", "Durdur", "Hentikan", "停止", "Стоп", "Ferma"],
     pause: ['暂停', 'Pause', '一時停止', '일시 정지', 'Pause', 'Pause', 'Pausa', 'Pausa', "Tạm dừng", "Duraklat", "Jeda", "暫停", "Пауза", "Pausa"],
-    slow: ['慢放', 'Slow', 'スロー', '느리게', 'Ralenti', 'Zeitlupe', 'Lento', 'Devagar', "Chậm", "Yavaş", "Lambat", "慢放", "Медленно", "Lento"],
+    slow: ['慢放', 'Slow', 'スロー', '느리게', 'Ralenti', 'Zeitlupe', 'Lento', 'Devagar', "Chậm", "Yavaş", "Lambat", "慢放", "Медленно", "Rallenta"],
     test: ['试一试', 'Test', '試す', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Thử", "Dene", "Uji", "試一試", "Проверить", "Prova"],
-    speed: ['常速', 'Normal', '通常', '보통', 'Normal', 'Normal', 'Normal', 'Normal', "Thường", "Normal", "Normal", "常速", "Обычно", "Normale"],
-    trail: ['轨迹', 'Trail', '軌跡', '자취', 'Trace', 'Spur', 'Rastro', 'Trilha', "Đường đi", "İz", "Jejak", "軌跡", "Трейл", "Sentiero"],
-    replay: ['回放', 'Replay', '再生', '다시 보기', 'Revoir', 'Ansehen', 'Repetición', 'Rever', "Xem lại", "İzle", "Putar", "回放", "Повтор", "Rivedi"],
-    clear: ['清空', 'Clear', '消す', '지우기', 'Effacer', 'Leeren', 'Borrar', 'Limpar', "Xóa", "Temizle", "Bersihkan", "清空", "Очистить", "Cancella"],
-    mode: ['模式', 'Mode', 'モード', '모드', 'Mode', 'Modus', 'Modo', 'Modo', "Chế độ", "Mod", "Gameplay", "模式", "Мод", "Modalità"],
-    step: ['单步', 'Step', '一歩', '한 단계', 'Un pas', 'Schritt', 'Un paso', 'Um passo', "Bước", "Adım", "Langkah", "單步", "Шаг", "Passo"],
+    speed: ['常速', 'Normal', '通常', '보통', 'Normal', 'Normal', 'Normal', 'Normal', "Bình thường", "Normal", "Normal", "常速", "Обычно", "Normale"],
+    trail: ['轨迹', 'Trail', '軌跡', '자취', 'Trace', 'Spur', 'Rastro', 'Trilha', "Đường đi", "İz", "Jejak", "軌跡", "След", "Traccia"],
+    replay: ['回放', 'Replay', '再生', '다시 보기', 'Revoir', 'Ansehen', 'Repetición', 'Rever', "Xem lại", "Tekrar izle", "Putar ulang", "回放", "Повтор", "Rivedi"],
+    clear: ['清空', 'Clear', '消す', '지우기', 'Effacer', 'Leeren', 'Borrar', 'Limpar', "Xóa hết", "Temizle", "Bersihkan", "清空", "Очистить", "Cancella"],
+    mode: ['模式', 'Mode', 'モード', '모드', 'Mode', 'Modus', 'Modo', 'Modo', "Chế độ", "Mod", "Mode", "模式", "Режим", "Modalità"],
+    step: ['单步', 'Step', '一歩', '한 단계', 'Un pas', 'Schritt', 'Un paso', 'Um passo', "Từng bước", "Tek adım", "Satu langkah", "單步", "По шагам", "Un passo"],
     revise: [
       '再调整一下',
       'Adjust it',
@@ -249,14 +298,14 @@
       'Anpassen',
       'Ajustar',
       'Ajustar',
-      "Điều chỉnh nó",
-      "Ayarla",
-      "Setellah",
+      "Chỉnh thêm",
+      "Biraz daha ayarla",
+      "Sesuaikan lagi",
       "再調整一下",
-      "Настроить",
-      "Regolalo",
+      "Ещё поправить",
+      "Ritocca ancora",
     ],
-    branch: ['双鲸', 'Whale pair', '二頭', '두 마리', 'Duo', 'Walduo', 'Dos ballenas', 'Duas baleias', "Cặp cá voi", "Balina çifti", "Pasangan paus", "雙鯨", "Китоподобная пара", "Coppia di balena"],
+    branch: ['双鲸', 'Whale pair', '二頭', '두 마리', 'Duo', 'Walduo', 'Dos ballenas', 'Duas baleias', "Cặp cá voi", "İki balina", "Dua paus", "雙鯨", "Два кита", "Due balene"],
     variant: [
       '两头鲸共享海流。切换鲸尾标记，各自测量，再一起拍。',
       'Two whales share the drift. Switch tails, measure each and shoot together.',
@@ -266,12 +315,12 @@
       'Gleiche Strömung. Flosse wechseln, beide messen und zusammen fotografieren.',
       'Misma corriente. Cambia de cola, mide ambas y toma la foto.',
       'Mesma corrente. Troque de cauda, meça as duas e fotografe.',
-      "Hai con cá voi cùng trôi. Đổi đuôi, đo mỗi người và bắn cùng nhau.",
-      "İki balina sürüklenmeyi paylaşıyor. Kuyruğu değiştirin, her birini ölçün ve birlikte ateş edin.",
-      "Dua paus berbagi drift. Bertukar ekor, mengukur masing-masing dan menembak bersama-sama.",
+      "Hai chú cá voi cùng chịu một dòng chảy. Chạm biểu tượng đuôi để đo từng con rồi chụp cả hai cùng lúc.",
+      "İki balina aynı akıntıda. Kuyruk simgeleriyle aralarında geçiş yap, konumlarını ayrı ayrı bul ve ikisini birlikte çek.",
+      "Kedua paus terbawa arus yang sama. Pilih ikon ekor untuk mengukur posisi tiap paus, lalu foto keduanya sekaligus.",
       "兩頭鯨共享海流。切換鯨尾標記，各自測量，再一起拍。",
-      "Два кита делят дрейф. Поменяйте хвосты, измерьте каждый и стреляйте вместе.",
-      "Due balene condividono la deriva. Scambia le code, misura ogni singolo e spara insieme.",
+      "У обоих китов одно течение. Переключайтесь между значками хвостов, измерьте путь каждого и снимите обоих сразу.",
+      "Le due balene seguono la stessa corrente. Cambia balena con le icone delle code, misura i due percorsi e fotografale insieme.",
     ],
     guide: [
       '点外圈两枚浮标派船，找出①②两次交点。',
@@ -282,12 +331,12 @@
       'Tippe zwei Randbojen an. Finde die Kreuzungen ①②.',
       'Toca dos boyas del borde para hallar los cruces ①②.',
       'Toque em duas boias da borda e encontre os cruzamentos ①②.',
-      "Nhấn hai buoy trên rìa để tìm kiếm các giao điểm ① và ②.",
-      "Çevredeki iki boyun, ① ve ② geçiş noktalarını bulmak için kenar üzerindeki iki boyun'a dokunur.",
-      "Tap dua buoy di rim untuk menemukan persimpangan ① dan ②.",
+      "Chạm hai phao ngoài rìa để đưa thuyền đến đó. Tìm hai giao điểm ① và ②.",
+      "Tekneleri göndermek için kenardaki iki şamandıraya dokun. ① ve ② kesişimlerini bul.",
+      "Ketuk dua pelampung di tepi untuk menempatkan perahu. Cari titik potong ① dan ②.",
       "點外圈兩枚浮標派船，找出①②兩次交點。",
-      "Нажмите на два буя на ободе, чтобы найти пересечения ① и ②.",
-      "Tocca due boe sul bordo per individuare gli incroci ① e ②.",
+      "Выберите два буйка по краям карты и отправьте к ним лодки. Найдите пересечения ① и ②.",
+      "Tocca due boe sul bordo per posizionare le barche. Trova le intersezioni ① e ②.",
     ],
     extra: [
       '从②再走一次①到②，最后加上海流箭头各一格。点海面架相机。',
@@ -298,12 +347,12 @@
       'Ab ② wiederhole ①→②. Pro Strömungspfeil ein Feld dazu. Zum Zielen tippen.',
       'Desde ② repite ①→② y suma una casilla por flecha. Toca el mar.',
       'De ② repita ①→② e some uma casa por seta. Toque no mar.',
-      "Từ ② lặp lại động tác ①→②. Thêm một ô cho mỗi mũi tên hiện tại. Nhấn để nhắm.",
-      "②'den hareketi ①→② tekrarlayın. Her mevcut ok için bir hücre ekle. Nişan almak için dokun.",
-      "Dari ② ulangi gerakan ①→②. Tambahkan satu sel per panah saat ini. Tekan untuk mengarahkan.",
+      "Từ ② đi tiếp một đoạn như từ ① đến ②. Cộng thêm một ô cho mỗi mũi tên dòng chảy, rồi chạm mặt biển để đặt máy ảnh.",
+      "②’den başlayıp ① ile ② arasındaki hareketi tekrarla. Her akıntı oku için bir kare ekle. Kamerayı kurmak için denize dokun.",
+      "Dari ② ulangi perpindahan ① ke ②. Tambah satu petak untuk tiap panah arus. Ketuk laut untuk menaruh kamera.",
       "從②再走一次①到②，最後加上海流箭頭各一格。點海面架相機。",
-      "Из ② повторить ход ①→②. Добавить одну ячейку на текущую стрелку. Нажмите, чтобы прицелиться.",
-      "Da ② ripetere la mossa ①→②. Aggiungere una cella per freccia corrente. Toccare per mirare.",
+      "Из ② повторите смещение от ① к ②. Прибавьте по клетке за каждую стрелку течения. Коснитесь моря, чтобы поставить камеру.",
+      "Da ② ripeti lo spostamento da ① a ②. Aggiungi una casella per ogni freccia della corrente. Tocca il mare per piazzare la fotocamera.",
     ],
     rules: [
       '岬角挡视线，两束线太平也看不清。点船再点浮标换位置。误差一格仍能入镜。',
@@ -314,12 +363,12 @@
       'Kaps und flache Winkel stören. Boot und dann Boje antippen. Ein Feld Abstand zählt auch.',
       'Evita cabos y ángulos pequeños. Toca un barco y otra boya. Margen de una casilla.',
       'Evite cabos e ângulos baixos. Toque no barco e na boia. Margem de uma casa.',
-      "Capes chặn tầm nhìn. Các đoạn băng ngang không rõ ràng. Đánh thuyền rồi đánh buồm để di chuyển, một viên đạn trượt vẫn đủ.",
-      "Pelerinler görüşü engelliyor. Sığ geçişler belirsiz. Bir tekneye ve sonra hareket etmek için bir boya dokun.",
-      "Capes menghalangi pandangan. Perlintasan dangkal tidak jelas. Tekan kapal lalu buoy untuk bergerak.",
+      "Mũi đất có thể che tầm nhìn. Hai tia quá gần song song cũng khó đo. Chạm thuyền rồi chạm phao khác để chuyển chỗ. Lệch một ô vẫn chụp được.",
+      "Burunlar görüşü kapatabilir. Çizgiler neredeyse paralelse ölçüm yapılamaz. Yer değiştirmek için önce tekneye, sonra başka şamandıraya dokun. Bir kare farkla da fotoğraf çekebilirsin.",
+      "Tanjung bisa menghalangi pandangan. Dua garis yang hampir sejajar juga sulit diukur. Ketuk perahu lalu pelampung lain untuk pindah. Meleset satu petak masih bisa masuk foto.",
       "岬角擋視線，兩束線太平也看不清。點船再點浮標換位置。誤差一格仍能入鏡。",
-      "Плащи блокируют видимость. Неясные мелководные переправы. Нажмите на лодку, а затем буя, чтобы переместить. Одна клетка промах все еще подходит.",
-      "Mantelli bloccano la vista. Gli attraversamenti poco profondi sono poco chiari. Toccare una barca poi una boa per spostare. Un miss di una cella ancora si adatta.",
+      "Мыс может закрыть обзор, а почти параллельные лучи не дадут точного пересечения. Нажмите на лодку и выберите другой буй. При ошибке в одну клетку кит ещё попадёт в кадр.",
+      "I promontori possono bloccare la visuale e le linee quasi parallele rendono difficile la misura. Tocca una barca e poi un’altra boa per spostarla. Hai un margine di una casella.",
     ],
     bad: [
       '视线受阻或夹角太小，换个浮标。',
@@ -330,12 +379,12 @@
       'Sicht blockiert oder zu flach. Boje wechseln.',
       'Bloqueo o ángulo pequeño. Cambia de boya.',
       'Bloqueio ou ângulo pequeno. Troque de boia.',
-      "Bị chặn hoặc quá song song. Đi tàu đi.",
-      "Bloklanmış veya çok paralel. Tekneyi hareket ettirin.",
-      "Terhalang atau terlalu paralel. Pergilah.",
+      "Tầm nhìn bị che hoặc góc quá hẹp. Thử phao khác.",
+      "Görüş kapalı veya açı çok dar. Başka bir şamandıra seç.",
+      "Pandangan terhalang atau sudut terlalu kecil. Coba pelampung lain.",
       "視線受阻或夾角太小，換個浮標。",
-      "Заблокировано или слишком параллельно. Передвигайте лодку.",
-      "Bloccato o troppo parallelo. Muovi una barca.",
+      "Обзор закрыт или угол слишком мал. Выберите другой буй.",
+      "Visuale bloccata o angolo troppo stretto. Prova un’altra boa.",
     ],
     miss: [
       '只拍到了水花。再算一次速度和海流。',
@@ -346,16 +395,16 @@
       'Nur Gischt. Prüfe Tempo und Strömung.',
       'Solo espuma. Revisa velocidad y corriente.',
       'Só espuma. Confira a velocidade e a corrente.',
-      "Chỉ phun thôi. Kiểm tra tốc độ và dòng điện.",
-      "Sadece sprey. Hız ve akım kontrol edin.",
-      "Hanya semprot. Periksa kecepatan dan arus.",
+      "Chỉ thấy nước bắn. Tính lại quãng bơi và dòng chảy nhé.",
+      "Fotoğrafta sadece su var. Hızı ve akıntıyı yeniden hesapla.",
+      "Hanya cipratan yang terpotret. Hitung ulang gerak paus dan arusnya.",
       "只拍到了水花。再算一次速度和海流。",
-      "Только распыление. Проверьте скорость и ток.",
-      "Solo spray. Controllare velocità e corrente.",
+      "В кадре только брызги. Проверьте скорость кита и течение.",
+      "Hai preso solo gli spruzzi. Ricontrolla il movimento della balena e la corrente.",
     ],
-    shoot: ['拍照', 'Shoot', '撮影', '촬영', 'Photo', 'Foto', 'Foto', 'Foto', "Bắn đi", "Vur", "Tembak", "拍照", "Стрелять", "Spara"],
-    current: ['海流', 'Drift', '潮流', '해류', 'Courant', 'Strom', 'Corriente', 'Corrente', "Trôi", "Kayma", "Hanyut", "海流", "Дрейф", "Deriva"],
-    camera: ['架相机', 'Aim', '狙う', '조준', 'Viser', 'Zielen', 'Apuntar', 'Mirar', "Đánh", "Nişan al", "Kamera", "架相機", "Цель", "Mirare"],
+    shoot: ['拍照', 'Shoot', '撮影', '촬영', 'Photo', 'Foto', 'Foto', 'Foto', "Chụp ảnh", "Fotoğraf çek", "Potret", "拍照", "Снять", "Scatta"],
+    current: ['海流', 'Drift', '潮流', '해류', 'Courant', 'Strom', 'Corriente', 'Corrente', "Dòng chảy", "Akıntı", "Arus", "海流", "Течение", "Corrente"],
+    camera: ['架相机', 'Aim', '狙う', '조준', 'Viser', 'Zielen', 'Apuntar', 'Mirar', "Đặt máy", "Kamera kur", "Pasang kamera", "架相機", "Камера", "Fotocamera"],
     near: [
       '差一点就能拍到正中！',
       'Nearly centered!',
@@ -365,12 +414,12 @@
       'Fast mittig!',
       '¡Casi en el centro!',
       'Quase no centro!',
-      "Gần trung tâm rồi!",
-      "Neredeyse ortada!",
-      "Hampir di tengah!",
+      "Suýt vào chính giữa rồi!",
+      "Neredeyse tam ortada!",
+      "Hampir tepat di tengah!",
       "差一點就能拍到正中！",
-      "Почти центрировано!",
-      "Quasi centrato!",
+      "Почти в центре кадра!",
+      "Quasi al centro!",
     ],
     photo: [
       '已拍下鲸尾与航迹，点相片重回海图。',
@@ -381,14 +430,14 @@
       'Flosse und Kurs fotografiert. Bild antippen für Karte.',
       'Cola y ruta capturadas. Toca la foto para volver.',
       'Cauda e rota registradas. Toque para voltar ao mar.',
-      "Đuôi và dấu chân đã được bắt. Nhấn vào dấu vân tay để quay lại biển.",
-      "Kuyruk ve izler ele geçirildi. Denize dönmek için parmak izini bas.",
-      "Ekor dan jejak ditangkap. Tekan cetakan untuk kembali ke laut.",
+      "Đã chụp được đuôi cá và đường bơi. Chạm ảnh để về hải đồ.",
+      "Kuyruk ve yüzme izi fotoğrafta. Haritaya dönmek için fotoğrafa dokun.",
+      "Ekor dan jejak paus tertangkap kamera. Ketuk foto untuk kembali ke peta.",
       "已拍下鯨尾與航跡，點相片重回海圖。",
-      "Хвост и следы захвачены. Нажмите печать, чтобы вернуться в море.",
-      "Coda e pista catturate. Toccare la stampa per tornare al mare.",
+      "Хвост и след кита на снимке. Коснитесь фото, чтобы вернуться на карту.",
+      "Hai fotografato la coda e la scia. Tocca la foto per tornare alla mappa.",
     ],
-    deep: ['双潮连拍', 'Two tides', '二潮', '두 조류', 'Marées', 'Gezeiten', 'Mareas', 'Marés', "Hai cơn thủy triều", "İki gelgit", "Dua pasang surut", "雙潮連拍", "Два прилива", "Due maree"],
+    deep: ['双潮连拍', 'Two tides', '二潮', '두 조류', 'Marées', 'Gezeiten', 'Mareas', 'Marés', "Chụp liên tiếp", "Seri çekim", "Foto beruntun", "雙潮連拍", "Серия кадров", "Raffica"],
     deepGuide: [
       '同一头鲸连拍两次。点上方 ③ 和 ④ 切换相机，再点海面分别架机。',
       'Photograph one whale twice. Select ③ or ④ above, then place each camera at sea.',
@@ -398,12 +447,12 @@
       'Einen Wal zweimal fotografieren. Oben ③ oder ④ wählen und Kamera aufstellen.',
       'Una ballena, dos fotos. Elige ③ o ④ y coloca las cámaras.',
       'Uma baleia, duas fotos. Escolha ③ ou ④ e posicione as câmeras.',
-      "Chụp ảnh một con cá voi hai lần. Chọn ③ hoặc ④ ở trên, sau đó đặt mỗi máy ảnh trên biển.",
-      "Bir balinanın fotoğrafını iki kez çek. Yukarıdaki ③ veya ④'yi seçin, sonra her kamerayı denizde yerleştirin.",
-      "Ambil foto paus dua kali. Pilih ③ atau ④ di atas, lalu letakkan setiap kamera di laut.",
+      "Chụp cùng một chú cá voi hai lần. Chọn ③ hoặc ④ ở trên rồi chạm mặt biển để đặt từng máy.",
+      "Aynı balinayı iki kez çek. Üstten ③ ve ④ kameralarını sırayla seçip denize dokunarak yerleştir.",
+      "Potret paus yang sama dua kali. Pilih kamera ③ atau ④ di atas lalu ketuk laut untuk menempatkannya.",
       "同一頭鯨連拍兩次。點上方 ③ 和 ④ 切換相機，再點海面分別架機。",
-      "Фотографировать одного кита дважды. Выберите ③ или ④ выше, затем разместите каждую камеру в море.",
-      "Fotografare una balena due volte. Seleziona ③ o ④ sopra, quindi posiziona ogni telecamera in mare.",
+      "Снимите одного кита дважды. Выберите сверху ③ или ④ и коснитесь моря, чтобы поставить каждую камеру.",
+      "Fotografa la stessa balena due volte. Seleziona ③ o ④ in alto e tocca il mare per posizionare ciascuna fotocamera.",
     ],
     deepRules: [
       '两段都重复 ① 到 ② 的游速。先加 ③ 的海流，从那里再游一次，只加 ④ 的海流。',
@@ -414,12 +463,12 @@
       'Zweimal ①→②. Dazu zuerst ③, dann von dort mit ursprünglichem Tempo und nur ④.',
       'Repite ①→② dos veces. Suma ③, luego desde ahí la velocidad original y solo ④.',
       'Repita ①→② duas vezes. Some ③, depois a velocidade original e só ④.',
-      "Lặp lại ①→② hai lần. Thêm current ③ trước. Từ đó, bơi với tốc độ ban đầu và chỉ thêm dòng ④.",
-      "İki kez tekrarlanır. Önce şu anki ③'yi ekle. Oradan, orijinal hızda yüzün ve sadece akım ④ ekleyin.",
-      "Ulangi ①→② dua kali. Tambahkan current ③ pertama. Dari sana, berenang pada kecepatan asli dan tambahkan hanya arus ④.",
+      "Mỗi lần đều bơi như từ ① đến ②. Lần đầu cộng dòng chảy ③. Từ điểm vừa tìm được, bơi tiếp một đoạn rồi chỉ cộng dòng chảy ④.",
+      "Her iki adımda da ①’den ②’ye giden hareketi tekrarla. Önce ③ akıntısını ekle. Bulduğun yerden bir adım daha yüzüp yalnız ④ akıntısını ekle.",
+      "Untuk tiap lompatan, ulangi gerak ① ke ②. Tambahkan arus ③ dahulu. Dari sana ulangi gerak paus dan tambahkan hanya arus ④.",
       "兩段都重複 ① 到 ② 的遊速。先加 ③ 的海流，從那裡再遊一次，只加 ④ 的海流。",
-      "Повторите ①→② дважды. Добавить текущий ③ первый. Оттуда, плавать на первоначальной скорости и добавить только текущий ④.",
-      "Ripetere ①→② due volte. Aggiungere corrente ③ prima. Da lì, nuotare alla velocità originale e aggiungere solo corrente ④.",
+      "На каждом участке кит повторяет движение от ① к ②. Сначала прибавьте течение ③. Оттуда повторите движение и прибавьте только течение ④.",
+      "Ripeti due volte il movimento da ① a ②. Prima aggiungi la corrente ③, poi riparti da lì e al secondo spostamento aggiungi solo la corrente ④.",
     ],
     missThird: [
       '③ 没跟上鲸。核对第一股海流。',
@@ -430,12 +479,12 @@
       '③ verfehlt. Erste Strömung prüfen.',
       'Falló ③. Revisa la primera corriente.',
       'Errou ③. Reveja a corrente.',
-      "③ trượt. Kiểm tra dòng đầu tiên.",
-      "③ kaçırdı. İlk akımı kontrol et.",
-      "③ terlewatkan. Periksa arus pertama.",
+      "Máy ③ hụt cá voi. Kiểm tra dòng chảy đầu tiên.",
+      "③ balinayı kaçırdı. İlk akıntıyı kontrol et.",
+      "Kamera ③ luput. Periksa arus pertama.",
       "③ 沒跟上鯨。核對第一股海流。",
-      "③ промахнулся. Проверьте первый ток.",
-      "③ mancato. Controllare la prima corrente.",
+      "Камера ③ не поймала кита. Проверьте первое течение.",
+      "La ③ ha mancato la balena. Controlla la prima corrente.",
     ],
     missFourth: [
       '③ 拍到了，④ 要换海流。',
@@ -446,12 +495,12 @@
       '③ im Bild. Bei ④ Strömung wechseln.',
       '③ captada. Cambia la corriente para ④.',
       '③ capturada. Mude a corrente para ④.',
-      "③ bắt được. Điều khiển chuyển động cho ④.",
-      "③ yakalandı. ④ için geçiş sürüklenmesi.",
-      "③ ditangkap. Switch drift untuk ④.",
+      "Máy ③ đã chụp được. Nhớ đổi dòng chảy cho máy ④.",
+      "③ tamam. ④ için diğer akıntıyı kullan.",
+      "Kamera ③ berhasil. Pakai arus yang berbeda untuk ④.",
       "③ 拍到了，④ 要換海流。",
-      "③ захвачен. Переключите дрейф для ④.",
-      "③ catturato. Commutare la deriva per ④.",
+      "Кадр ③ получился. Для ④ учтите другое течение.",
+      "La ③ è riuscita. Per la ④ cambia corrente.",
     ],
   };
   const I = window.BooplandI18n,
@@ -672,7 +721,7 @@
       z,
     );
   }
-  const validLevel = (s, i, m) => s.i === i && s.m === m;
+  const validLevel = (s, i, m) => index(i, count) && index(m, app.modes) && s.i === i && s.m === m;
   const base = (i, m) => ({ i, m });
   function linear(a, b, s) {
     return a + (b - a) * s;
@@ -759,8 +808,9 @@
     g.drawImage(canvas, 0, 0, 260, 226);
     return out.toDataURL('image/webp', 0.76);
   }
-  function keep(s = S) {
-    const item = { s: clone(s), image: still(), score: book.stars[pageKey()] || 0 };
+  function keep(s = S, score = 0) {
+    // A draft is not the level record. Only a judged run owns its stars.
+    const item = { s: clone(s), image: still(), score };
     const signature = JSON.stringify(item.s);
     const previous = Array.isArray(book.art) ? book.art : [];
     book.art = [item, ...previous.filter(v => v && JSON.stringify(v.s) !== signature)].slice(0, 12);
@@ -780,37 +830,41 @@
     commit();
   }
   function gallery() {
+    workshop.sync();
     panel(t('album'), gallery);
     const best = bestRoute();
     if (best) sheet.append(button('★ ' + t('best'), () => openEntry(best), 'prime'));
     if (app.galleryExtra) app.galleryExtra();
-    if (!book.art?.length) {
+    const entries = (book.art || []).filter(({ s }) => {
+      try {
+        return s && app.valid(s, s.i, s.m);
+      } catch {
+        return false;
+      }
+    });
+    if (!entries.length) {
       if (!app.galleryExtra) sheet.append(element('p', t('empty')));
       return;
     }
     const group = element('div', '', 'gallery');
     sheet.append(element('p', t('recent')), group);
-    if (Array.isArray(book.art))
-      for (let v of book.art) {
-        try {
-          const s = v.s;
-          if (!app.valid(s, s.i, s.m)) continue;
-          const b = button(
-            (s.m === deep ? t('deep') : s.m ? t('branch') : t('menu')) +
-              ' ' +
-              (s.i + 1) +
-              (v.score ? ' · ' + stars(v.score) : ''),
-            () => openEntry(s),
-          );
-          if (/^data:image\/(webp|png);base64,/.test(v.image)) {
-            const img = element('img');
-            img.alt = '';
-            img.src = v.image;
-            b.prepend(img);
-          }
-          group.append(b);
-        } catch {}
+    for (const v of entries) {
+      const s = v.s;
+      const b = button(
+        (s.m === deep ? t('deep') : s.m ? t('branch') : t('menu')) +
+          ' ' +
+          (s.i + 1) +
+          (index(v.score, 4) && v.score ? ' · ' + stars(v.score) : ''),
+        () => openEntry(s),
+      );
+      if (/^data:image\/(webp|png);base64,/.test(v.image)) {
+        const img = element('img');
+        img.alt = '';
+        img.src = v.image;
+        b.prepend(img);
       }
+      group.append(b);
+    }
   }
   function extraButton() {
     const solved = range(count, i => book.stars[pageKey(i, deep)] || 0);
@@ -825,6 +879,7 @@
     sheet.append(element('p', t('deepGuide')), element('p', t('deepRules')), grid(deep, count));
   }
   function branch() {
+    workshop.sync();
     if (app.branch) return app.branch();
     const m = mode ? 0 : 1;
     const show = () => {
@@ -843,7 +898,7 @@
         sheet.append(
           row(
             button(t('back'), close),
-            button(t('save'), () => keep(), 'prime'),
+            button(t('save'), () => keep(S, options.free ? 0 : tier(score)), 'prime'),
           ),
         );
     };
@@ -870,31 +925,16 @@
   }
   const now = () => performance.now();
   const key = 'boopland:' + slug + ':v1';
-  let book = { pages: {}, stars: {}, level: 0, mode: 0 },
-    blocked = false,
-    previous = '';
-  try {
-    let raw = (F?.storage ?? localStorage).getItem(key),
-      data = JSON.parse(raw);
-    if (
-      data &&
-      data.pages &&
-      data.stars &&
-      !Array.isArray(data.pages) &&
-      typeof data.pages === 'object' &&
-      typeof data.stars === 'object'
-    ) {
-      book = data;
-      previous = raw;
-    }
-  } catch {}
+  const workshop = window.BooplandWorkshop({
+    key, storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+  });
+  const { book, edits } = workshop;
+  let blocked = false;
   const index = (i, size) => Number.isInteger(i) && i >= 0 && i < size;
   let level = F?.pick(count) ?? (index(book.level, count) ? book.level : 0),
     mode = 0,
     S,
     U = {},
-    history = [],
-    active = null,
     stamp = 0,
     view = null,
     paintOnly = false;
@@ -903,85 +943,50 @@
     until = 0,
     pending = 0,
     drawScale = 1,
-    currentFrame = 0,
-    prior = null;
+    currentFrame = 0;
   const pageKey = (i = level, m = mode) => m + '-' + i;
-  book.stars = Object.fromEntries(
-    Object.entries(book.stars).filter(([k, v]) => /^[01234]-[0-9]+$/.test(k) && index(v, 4)),
-  );
-  if (!book.best || Array.isArray(book.best) || typeof book.best !== 'object') book.best = {};
   function persist(passive = false) {
-    if (!S || active !== null) return;
-    book.level = level;
-    book.mode = mode;
-    book.pages[pageKey()] = { s: clone(S), h: history.slice(-18) };
-    try {
-      const storage = F?.storage ?? localStorage;
-      const latest = storage.getItem(key);
-      if (previous && latest !== previous) {
-        if (passive) return;
-        try {
-          const remote = JSON.parse(latest);
-          if (remote?.stars && remote?.pages) {
-            for (let [k, v] of Object.entries(remote.stars))
-              if (index(v, 4)) book.stars[k] = max(book.stars[k] || 0, v);
-            for (let [k, v] of Object.entries(remote.pages)) if (k !== pageKey()) book.pages[k] = v;
-            if (remote.best && typeof remote.best === 'object') {
-              if (!book.best || typeof book.best !== 'object') book.best = {};
-              for (const [k, v] of Object.entries(remote.best))
-                if (v?.score > (book.best[k]?.score || 0)) book.best[k] = v;
-            }
-            app.merge?.(remote);
-          }
-        } catch {}
-      }
-      let value = JSON.stringify(book);
-      try {
-        storage.setItem(key, value);
-      } catch {
-        value = JSON.stringify(book, (k, v) => (k === 'h' && Array.isArray(v) ? undefined : v));
-        storage.setItem(key, value);
-      }
-      previous = value;
-      blocked = false;
-    } catch {
-      blocked = true;
-    }
+    if (S && !stroke.active) blocked = !workshop.save(level, mode, S, passive);
   }
   function remember() {
-    history.push(clone(S));
-    if (history.length > 48) history.shift();
+    edits.remember(S);
   }
   function restore() {
+    keys.reset();
     app.leave?.();
     U = {};
     app.restore?.();
   }
   function undo() {
-    if (active !== null || !history.length || app.noUndo?.()) return;
-    S = history.pop();
+    stepHistory(false);
+  }
+  function stepHistory(forward) {
+    if (stroke.active || app.noUndo?.()) return;
+    const next = edits.step(S, forward);
+    if (!next) return;
+    S = next;
     lastFlash = '';
     restore();
     commit();
   }
   function restart() {
-    if (active !== null) return;
+    if (stroke.active) return;
     remember();
     lastFlash = '';
     S = app.initial(level, mode);
-    if (app.noHistory?.()) history = [];
+    if (app.noHistory?.()) edits.load();
     restore();
     commit();
   }
   function visit(i, m = 0, restart = false) {
+    stroke.abort();
     if (S) persist();
-    active = null;
     level = i;
     mode = m;
-    history = [];
+    edits.load();
     lastFlash = '';
     paletteIndex = (i + m) % palette.length;
-    let old = book.pages[pageKey()];
+    const saved = book.pages[pageKey()];
     const valid = x => {
       try {
         return x && app.valid(x, i, m);
@@ -989,14 +994,18 @@
         return false;
       }
     };
-    if (!restart && valid(old?.s)) {
+    const resume = !restart;
+    const old = resume && workshop.restorePage(saved, valid);
+    if (old) {
       S = clone(old.s);
-      if (Array.isArray(old.h)) history = old.h.filter(valid).slice(-18);
+      if (!app.noHistory?.()) edits.load(old, valid);
     } else S = app.initial(i, m);
     restore();
     commit();
+    if (resume && saved && saved !== old) flash(old ? 'recovered' : 'damaged', 3500);
   }
   function refresh() {
+    if (canvas.getAttribute('aria-description') !== t('keys')) canvas.setAttribute('aria-description', t('keys'));
     if (!S) return;
     document.title = t('title');
     $('pick').textContent =
@@ -1009,7 +1018,8 @@
     $('session').textContent = F?.saveNote || (blocked ? t('temporary') : '');
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = (S.guided ? '? ' : '') + (app.status?.() || '');
-    $('undo').disabled = !history.length || !!app.noUndo?.();
+    $('undo').disabled = !edits.canUndo || !!app.noUndo?.();
+    $('redo').disabled = !edits.canRedo || !!app.noUndo?.();
     $('main').textContent = t(app.button?.() || 'done');
     $('main').disabled = !!app.disabled?.();
     tools = app.tools?.() || [];
@@ -1097,6 +1107,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      keys.draw(keyRing);
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -1110,51 +1125,6 @@
     if (app.step && app.step(dt, ts)) request();
     draw();
   }
-  function eventPoint(e) {
-    const b = canvas.getBoundingClientRect();
-    return {
-      x: clamp(((e.clientX - b.left) * W) / b.width, 0, W),
-      y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
-    };
-  }
-  function abort() {
-    if (active === null) return;
-    const id = active;
-    active = null;
-    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
-    if (prior) {
-      S = prior[0];
-      history = prior[1];
-      prior = null;
-      restore();
-    } else app.cancel?.();
-    refresh();
-    request();
-  }
-  function handle(e) {
-    const down = e.type === 'pointerdown';
-    if ((down && (active !== null || e.button !== 0 || dialog.open)) || (!down && active !== e.pointerId))
-      return;
-    const { x, y } = eventPoint(e);
-    if (down) {
-      if (app.busy?.()) return;
-      canvas.setPointerCapture(e.pointerId);
-      active = e.pointerId;
-      lastFlash = '';
-      prior = [clone(S), history.slice()];
-      app.down?.(x, y);
-    } else if (e.type === 'pointermove') app.move?.(x, y);
-    else if (e.type === 'pointerup') {
-      active = null;
-      prior = null;
-      app.up?.(x, y);
-      persist();
-    } else return abort();
-    if (e.type !== 'pointermove') refresh();
-    request();
-  }
-  for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
-    canvas.addEventListener(name, handle);
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   function element(tag, txt = '', cls = '') {
     let o = document.createElement(tag);
@@ -1165,7 +1135,7 @@
   function button(label, fn, cls = '') {
     let b = element('button', label, cls);
     b.onclick = () => {
-      if (active === null) fn();
+      if (!stroke.active) fn();
     };
     return b;
   }
@@ -1182,6 +1152,7 @@
   }
   function panel(title, redraw) {
     view = redraw;
+    dialog.classList.toggle('help', redraw === help);
     sheet.replaceChildren();
     let x = button('×', close, 'x');
     x.setAttribute('aria-label', t('close'));
@@ -1200,12 +1171,22 @@
     }
   });
   function help() {
+    const old = dialog.open && sheet.querySelector('.instructions');
+    const progress = old ? old.scrollTop / max(1, old.scrollHeight - old.clientHeight) : 0;
+    const reading = old === document.activeElement;
     panel(t('help'), help);
     for (let id of ['desc', 'guide', 'extra', 'rules', 'guided'])
       if (text[id] && (id !== 'guided' || app.hint)) sheet.append(element('p', t(id)));
     if (text.deep && mode === deep) sheet.append(element('p', t('deepGuide')), element('p', t('deepRules')));
     app.help?.();
-    sheet.append(button(t('resume'), close, 'prime'));
+    const body = element('div', '', 'instructions');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', t('help'));
+    body.append(...[...sheet.children].slice(1), element('p', t('keys'), 'keys'));
+    sheet.append(body, button(t('resume'), close, 'prime'));
+    if (reading) body.focus({ preventScroll: true });
+    body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
   }
   function grid(m = 0, n = count) {
     const grid = element('div', '', 'grid');
@@ -1219,33 +1200,34 @@
         i === level && m === mode ? 'on' : '',
       );
       const k = pageKey(i, m);
-      if (book.pages[k]?.h?.length && !book.stars[k]) b.classList.add('draft');
+      const page = book.pages[k];
+      if (i === level && m === mode) b.setAttribute('aria-current', 'true');
+      if ((page?.h?.length || page?.r?.length) && !book.stars[k]) {
+        b.classList.add('draft');
+        b.title = t('draft');
+      }
       b.append(element('small', stars(book.stars[k] || 0)));
       grid.append(b);
     }
     return grid;
   }
   function menu() {
+    workshop.sync();
     if (mode === deep) return extraLevels();
-    panel(t('menu'), menu);
+    panel(t(mode ? 'branch' : 'menu'), menu);
     if (text.deep) sheet.append(extraButton());
-    sheet.append(grid());
+    sheet.append(grid(mode));
     app.menu?.();
   }
   function assisted() {
     S.guided = true;
-    for (const h of history) if (!h.closed && !h.end && !(h.winner >= 0)) h.guided = true;
+    edits.assisted();
   }
   function tier(score, s = S) {
     return s.guided ? min(2, score) : score;
   }
   function bestRoute() {
-    const v = book.best?.[pageKey()];
-    try {
-      return v?.s && app.valid(v.s, level, mode) ? v.s : null;
-    } catch {
-      return null;
-    }
+    return workshop.best(pageKey());
   }
   function award(score, k = pageKey()) {
     score = tier(score);
@@ -1783,7 +1765,28 @@
         U.album = false;
       });
     }
+    let cx = 0, cy = -1;
     return {
+      resetCursor() { cx = 0; cy = -1; },
+      key(k) {
+        if (U.album && (k === ' ' || k === 'escape')) useTool(0);
+        else if (U.album || U.busy) return false;
+        else if (k === 'home') { cx = 0; cy = -1; }
+        else if (k === 'arrowleft') cx = max(-1, cx - 1);
+        else if (k === 'arrowright') cx = min(8, cx + 1);
+        else if (k === 'arrowup') cy = max(-1, cy - 1);
+        else if (k === 'arrowdown') cy = min(6, cy + 1);
+        else if (k === ' ') keys.playAt(114 + 56 * cx, 128 + 56 * cy);
+        else if (mode && (k === '1' || k === '2')) {
+          const i = Number(k) - 1;
+          keys.playAt(mode === 2 ? 207 + i * 163 : 402 + i * 124, 24);
+        } else if (k === 'h') useTool(0);
+        else return false;
+        return true;
+      },
+      keyArt() {
+        if (!U.album && !U.photo) keyRing(114 + 56 * cx, 128 + 56 * cy, false, 24);
+      },
       initial: (i, m) => ({
         ...base(i, m),
         w: 0,
@@ -1791,14 +1794,18 @@
         boats: range(m === 2 ? 1 : m + 1, () => [-1, -1]),
         aim: range(m ? 2 : 1, () => null),
       }),
-      valid: (s, i, m) =>
-        validLevel(s, i, m) &&
-        index(s.w, m === 2 ? 1 : m + 1) &&
-        s.boats.length === (m === 2 ? 1 : m + 1) &&
-        s.boats.every(p => p.length === 2 && p.every(x => index(x + 1, 29))) &&
-        s.aim.length === (m ? 2 : 1) &&
-        s.aim.every(v => v === null || M.inside(v)),
+      valid(s, i, m) {
+        const whales = m === 2 ? 1 : m + 1;
+        return validLevel(s, i, m) && index(s.w, whales) &&
+          (s.focus === undefined || index(s.focus, 2)) &&
+          Array.isArray(s.boats) && s.boats.length === whales &&
+          s.boats.every(p => Array.isArray(p) && p.length === 2 &&
+            p.every(x => x === -1 || index(x, M.ports.length)) && (p[0] === -1 || p[0] !== p[1])) &&
+          Array.isArray(s.aim) && s.aim.length === (m ? 2 : 1) &&
+          s.aim.every(v => v === null || (Array.isArray(v) && v.length === 2 && M.inside(v)));
+      },
       restore() {
+        S.focus ??= 0;
         D = M.plan(level, mode);
         U.next = 0;
       },
@@ -1842,14 +1849,27 @@
   })();
   const deep = text.deep ? app.modes || 2 : -1;
   if (deep > 0) app.modes = deep + 1;
+  const stroke = workshop.gestures({
+    app, canvas, dialog, width: W, height: H, commit, refresh, request,
+    readState() {
+      lastFlash = '';
+      return S;
+    },
+    rollback(state) {
+      S = state;
+      lastFlash = '';
+      restore();
+    },
+  });
   const safe = fn => () => {
-    if (active === null) fn();
+    if (!stroke.active) fn();
   };
   $('pick').onclick = safe(menu);
   $('help').onclick = safe(help);
   $('gallery').onclick = safe(gallery);
   $('branch').onclick = safe(branch);
   $('undo').onclick = undo;
+  $('redo').onclick = () => stepHistory(true);
   $('reset').onclick = restart;
   $('main').onclick = safe(() => {
     lastFlash = '';
@@ -1857,40 +1877,34 @@
     refresh();
     request();
   });
-  document.addEventListener('keydown', e => {
-    if (
-      dialog.open ||
-      active !== null ||
-      e.repeat ||
-      e.target instanceof HTMLButtonElement ||
-      e.target instanceof HTMLInputElement ||
-      e.target instanceof HTMLAnchorElement
-    )
-      return;
-    if ((e.key === 'Enter' || e.key === ' ') && !$('main').disabled) {
-      e.preventDefault();
-      $('main').click();
-    } else if (e.key.toLowerCase() === 'z' && !$('undo').disabled) {
-      e.preventDefault();
-      undo();
-    } else if (app.key?.(e.key)) {
-      e.preventDefault();
-      commit();
-    }
+  const useTool = index => $('extras').children[index]?.click();
+  function keyRing(x, y, pressed = false, radius = 17) {
+    circle(x, y, radius, null, '#fff9e6', 7);
+    circle(x, y, radius, null, pressed ? red : ink, 3);
+  }
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 13, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.7);
+    label(x, y, String(key), 18, selected ? '#fff9e6' : ink);
+  }
+  const keys = window.BooplandDrawingKeys({
+    app, canvas, dialog, sheet, request, width: W, height: H,
+    main: $('main'), view: () => view?.(), shortcut: workshop.shortcut,
+    active: () => stroke.pointer, abort: stroke.abort,
+    begin: stroke.begin, finish: stroke.finish, move: stroke.move,
+    dismiss: () => app.key('escape'),
   });
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    keys.redrawDialog();
     request();
   });
   window.addEventListener('pagehide', () => {
-    abort();
+    stroke.abort();
     persist(true);
   });
-  window.addEventListener('blur', abort);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      abort();
+      stroke.abort();
       persist(true);
     } else {
       stamp = 0;
@@ -1902,6 +1916,15 @@
     request();
   });
   new ResizeObserver(fit).observe($('stage'));
+  workshop.validate({
+    count, modes: app.modes || 2, limit: app.limit, valid: app.valid,
+    rate: s => {
+      const d = M.plan(s.i, s.m);
+      if (s.aim.some(p => !p) || !d.paths.every((_, j) => M.read(d, s.boats[j], j).every(x => x.ok))) return 0;
+      const error = max(...s.aim.map((p, j) => M.norm(M.diff(p, s.m === 2 ? d.paths[0][j + 2] : d.paths[j][2]))));
+      return !error ? 3 : error <= 1 ? 2 : 0;
+    },
+  });
   const resumeMode = !F && index(book.mode, app.modes || 2) ? book.mode : 0;
   visit(index(level, app.limit?.(resumeMode) || count) ? level : 0, resumeMode);
   fit();

@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#faf5e9">
   <title>Little Seat Wishes</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="7"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="8"></script>
   <script defer src="../../analytics.js"></script>
   <link rel="stylesheet" href="../../assets/paper-trial.css">
 </head>
 <body>
-  <link rel="stylesheet" href="../../assets/game-paper.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
+  <link rel="stylesheet" href="style.css?v=2f0faf71f0a0">
   <div class="game-shell">
     <header class="topbar">
       <a class="back icon-button" href="../../games.html" data-icon="back" data-i18n-label="common.back" data-i18n-title="common.back"></a>
@@ -30,7 +30,7 @@
       <section class="board-panel">
         <div id="board" class="board" role="group" data-i18n-label="seat-harmony.title">
           <div id="scenery" aria-hidden="true"></div>
-          <div id="seats"></div>
+          <div id="seats" data-drag-input="click"></div>
         </div>
         <div class="legend">
           <span data-icon="window"><span data-i18n="seat-harmony.window"></span></span>
@@ -41,7 +41,7 @@
       </section>
       <aside class="sidebar">
         <section id="inspector" class="inspector" aria-live="polite"></section>
-        <div id="roster" class="roster" role="group" data-i18n-label="seat-harmony.wishes"></div>
+        <div id="roster" data-drag-input="click" class="roster" role="group" data-i18n-label="seat-harmony.wishes"></div>
       </aside>
     </main>
     <footer class="actions">
@@ -61,12 +61,13 @@
     <div id="modal-body" class="dialog-body"></div>
     <div id="modal-actions" class="dialog-actions"></div>
   </dialog>
-  <script src="../../i18n.js"></script>
-  <script src="locales.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="locales.js?v=42654c4e519e"></script>
   <script src="levels.js"></script>
   <script src="engine.js?v=9546a157e6db"></script>
   <script src="art.js"></script>
-  <script src="../../assets/paper-trial.js"></script>
-  <script src="app.js?v=6ed575598730"></script>
+  <script src="../../assets/paper-trial.js?v=875f0c099681"></script>
+  <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="app.js?v=ed9fc3056232"></script>
 </body>
 </html>

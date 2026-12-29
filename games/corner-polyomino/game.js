@@ -3,6 +3,15 @@
   const E = window.CornerEngine, S = window.CornerSession, L = window.CornerLessons, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t(`corner.${key}`, values);
   const SAVE_KEY = 'boopland-corner-polyomino-v1', BOOK_KEY = SAVE_KEY + '-lessons';
+  if (!window.BooplandProgress || !window.BooplandBook) return;
+  const storage = window.BooplandBook(key => key === BOOK_KEY ? {
+    merge(next, other, before, { pages }) {
+      // A fresh tab has twelve empty move lists even before its first save.
+      const incoming = L.restore(JSON.stringify(other));
+      pages(next.lines, incoming.lines, before.lines || L.empty().lines);
+      next.best = next.best.map((line, i) => line.length ? line : incoming.best[i]);
+    }
+  } : {});
   const board = $('board'), ctx = board.getContext('2d'), pieceButtons = new Map();
   let match = S.create({seed:Date.now()}), session = match, book = L.empty(), chosenMap = 0;
   let selected = 'F5', orientation = 0, cursor = [4,4], pivot = 0, heat = false, review = null;
@@ -37,19 +46,21 @@
   const dialogs = [...document.querySelectorAll('dialog')];
   function load() {
     try {
-      const raw = localStorage.getItem(SAVE_KEY);
+      const raw = storage.getItem(SAVE_KEY);
       if (raw) {
         const saved = S.restore(raw);
         if (saved) { session = match = saved; restored = true; notice = {key:'restored'}; }
         else { corrupt = true; notice = {key:'damaged'}; }
       }
-      book = L.restore(localStorage.getItem(BOOK_KEY));
+    } catch { storageOK = false; notice = {key:'storageUnavailable'}; }
+    try {
+      book = L.restore(storage.getItem(BOOK_KEY));
       if (studying()) {
         session = L.start(book.current,book.lines[book.current]);
         restored = true;
       }
-      fresh = !restored;
     } catch { storageOK = false; notice = {key:'storageUnavailable'}; }
+    fresh = !restored;
   }
   function save(manual = false) {
     if (studying()) {
@@ -58,8 +69,8 @@
       if (session.game.status==='over' && gain()===lesson().target) book.best[i] = book.lines[i];
     } else match = session;
     try {
-      if (!studying()) localStorage.setItem(SAVE_KEY,S.serialize(match));
-      localStorage.setItem(BOOK_KEY,JSON.stringify(book));
+      if (!studying()) storage.setItem(SAVE_KEY,S.serialize(match));
+      storage.setItem(BOOK_KEY,JSON.stringify(book));
       storageOK = true;
       if (manual) notice = {key:'saved'};
     } catch { storageOK = false; notice = {key:'storageUnavailable'}; }
@@ -617,6 +628,7 @@
   board.addEventListener('pointermove',event=>{if(pointerDown===event.pointerId) aim(event);});
   board.addEventListener('lostpointercapture',()=>{pointerDown=null;});
   board.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
     if (isOpen() || review) return;
     const key = event.key.toLowerCase(), delta = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }[key];
     if (delta && canPlay()) {
@@ -624,6 +636,7 @@
       notice = null; renderText(); draw(); announceCursor();
     } else if (['r', 'f', 'h', 'u', 'enter', ' ', '[', ']'].includes(key)) {
       event.preventDefault();
+      if (event.repeat && (key === 'enter' || key === ' ' || key === 'u' || key === 'h')) return;
       if (key === 'r') transformSelected('rotate'); else if (key === 'f') transformSelected('flip');
       else if (key === 'h') hint(); else if (key === 'u') undo(); else if (key === 'enter' || key === ' ') place();
       else if (canPlay()) {

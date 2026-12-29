@@ -3,6 +3,18 @@ const Kitchen = (() => {
  const $=q=>document.querySelector(q),game=$('#game'),dialog=$('dialog'),card=$('#card');
  const {create,step,aim,drop,bowls,hz,top,stars,clamp}=Noodle;
  const T=(k,v)=>BooplandI18n.t('noodle.'+k,v);
+ if(!window.BooplandProgress)return;
+ const localProgress=window.BooplandProgress({
+   merge(next,other){
+     next.records.forEach((own,i)=>{
+       const v=other.records?.[i];
+       if(integer(v?.stars,1,3)&&integer(v.time,400,1e10)){
+         own.stars=Math.max(own.stars,v.stars);
+         own.time=Math.min(own.time||v.time,v.time);
+       }
+     });
+   }
+ });
  const storage='boopland:one-noodle:1';
  const validLevel=n=>Number.isInteger(n)&&!!bowls[n];
  const inRange=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
@@ -15,7 +27,7 @@ const Kitchen = (() => {
  const stat=n=>records[n].time?time(records[n].time):'—';
  function load(){
    let data;
-   try{data=(window.BooplandFeed?.storage ?? localStorage).getItem(storage)}catch{available=false;return}
+   try{data=(window.BooplandFeed?.storage ?? localProgress).getItem(storage)}catch{available=false;return}
    try{
      const v=JSON.parse(data);
      if(!v||typeof v!=='object')return;
@@ -47,7 +59,7 @@ const Kitchen = (() => {
  function save(){
    const {level,practice,x,h,draw,ticks,knot,snags,clean,items,lock}=s;
    const active=s.status==='play'?{x,h,draw,ticks,knot,snags,clean,lock,items:items.map(({cx,pass})=>({cx,pass}))}:null;
-   try{(window.BooplandFeed?.storage ?? localStorage).setItem(storage,JSON.stringify({level,practice,records,active}))}catch{available=false}
+   try{(window.BooplandFeed?.storage ?? localProgress).setItem(storage,JSON.stringify({level,practice,records,active}));available=true;}catch{available=false}
  }
  function release(){pointer=null;keys.clear();drop(s)}
  function hint(){
@@ -93,7 +105,7 @@ const Kitchen = (() => {
  }
  function close(){
    view='';last=debt=0;if(dialog.open)dialog.close();
-   if(loaded)Painter.draw(s,performance.now());hud()
+   if(loaded)Painter.draw(s,performance.now());hud();wake()
  }
  function element(tag,text,cls='',parent=card){
    const el=document.createElement(tag);el.className=cls;if(text)el.textContent=text;
@@ -185,7 +197,8 @@ const Kitchen = (() => {
    keys.clear();game.setPointerCapture(e.pointerId);
    const box=game.getBoundingClientRect();
    pointer={id:e.pointerId,x:e.clientX,y:e.clientY,l:s.x,v:s.h,scale:480/box.width};
-   aim(s,s.x,s.h)
+   if(s.status==='ready')last=performance.now();
+   aim(s,s.x,s.h);wake()
  };
  game.onpointermove=e=>{
    if(!pointer||e.pointerId!==pointer.id)return;
@@ -196,10 +209,11 @@ const Kitchen = (() => {
  };
  game.oncontextmenu=e=>e.preventDefault();
  window.addEventListener('keydown',e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey)return;
    if(e.key==='Escape'&&!view&&playable()){e.preventDefault();show('pause');return}
-   if(!playable()||pointer||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)||e.altKey||e.ctrlKey)return;
+   if(!playable()||pointer||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
    e.preventDefault();keys.add(e.key);
-   if(s.status==='ready')aim(s,s.x,s.h)
+   if(s.status==='ready'){last=performance.now();aim(s,s.x,s.h);wake()}
  });
  window.addEventListener('keyup',e=>{if(keys.delete(e.key)&&!keys.size)drop(s)});
  function tick(){
@@ -217,11 +231,18 @@ const Kitchen = (() => {
      release();save();endTime=performance.now();
    }else if(s.ticks%360===0)save()
  }
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let raf=0,idle=0;
+ function wake(){
+   clearTimeout(idle);
+   if(loaded&&!raf&&!view&&!document.hidden)raf=requestAnimationFrame(frame)
+ }
+ reduced.addEventListener('change',wake);
  function frame(ts){
-   requestAnimationFrame(frame);
+   raf=0;
    if(!loaded||view||document.hidden)return;
    const dt=last?Math.min(.12,(ts-last)/1000):0;
-   if(last&&dt<(s.status==='ready'?1/30:1/65))return;
+   if(last&&dt<1/65&&s.status!=='ready'){wake();return}
    last=ts;
    if(s.status==='play'){
      debt+=dt;
@@ -229,7 +250,9 @@ const Kitchen = (() => {
      hud();
    }
    Painter.draw(s,ts,endTime?(ts-endTime)/1000:0);
-   if(endTime&&ts-endTime>840)show(s.status)
+   if(endTime&&ts-endTime>840)show(s.status);
+   else if(s.status!=='ready')wake();
+   else if(!reduced.matches)idle=setTimeout(wake,32)
  }
  function resize(){
    const box=game.getBoundingClientRect(),dpr=clamp(devicePixelRatio,1.5,3);
@@ -245,14 +268,14 @@ const Kitchen = (() => {
  }
  window.addEventListener('blur',interrupt);
  window.addEventListener('pagehide',interrupt);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt();last=0});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt();else wake();last=0});
  window.addEventListener('boopland:languagechange',()=>{hud();if(view)show(view)});
  new ResizeObserver(resize).observe(game);
  load();hud();
  const init=Promise.all([$('#bowl').decode(),$('#food').decode()]).then(()=>{
    Painter.prepare();resize();loaded=true;Painter.draw(s,performance.now());
    if(s.status==='play')show('pause');
-   requestAnimationFrame(frame)
+   wake()
  });
  window.BooplandLoader?.waitFor(init);
  return {get state(){return s},get panel(){return view}};

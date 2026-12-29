@@ -5,15 +5,34 @@
   const dialog=$('dialog'), panel=$('#panel'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const key='boopland.puff-pops.v1';
   document.documentElement.style.setProperty('--grain','url('+A.paper()+')');
-  let data;
-  try { data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)); } catch {}
+  if(!window.BooplandProgress)return;
+  const book=window.BooplandFeed?.storage ?? window.BooplandProgress();
+  const read=()=>{try{return JSON.parse(book.getItem(key))}catch{return null}};
+  let data=read(),unsaved=false;
   if (!Array.isArray(data?.best)||!Array.isArray(data?.plays)||!Number.isInteger(data.id)||data.id<0||data.id>48) {
     data={best:[],plays:[],id:0,sound:true};
   }
-  function save(){
-    if(!Array.isArray(data.finished))data.finished=[];
+  if(!Array.isArray(data.finished))data.finished=[];
+  function readBoards(){
+    const other=read();
+    if(!other||!Array.isArray(other.best)||!Array.isArray(other.plays))return;
+    for(let i=0;i<=48;i++){
+      const score=other.best[i];
+      if(Number.isSafeInteger(score)&&score>0)data.best[i]=Math.max(data.best[i]||0,score);
+      // A random board and its moves must always come from the same session.
+      if(i===data.id||unsaved)continue;
+      if(Array.isArray(other.plays[i])){
+        data.plays[i]=other.plays[i];
+        data.finished[i]=other.finished?.[i]===true;
+        if(i===48)data.random=other.random;
+      }
+    }
+  }
+  function save(setting){
+    readBoards();
     data.finished[data.id]=finished;
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data));}catch{}}
+    try{book.setItem(key,JSON.stringify(data),setting);unsaved=false}catch{unsaved=true}
+  }
   let board,options,score,largest,level,cols,rows,undoStack;
   let hover,press,hint,focus,transition,errorCell,effect,finished,mode,page;
   let joined, note, noteTimer, size, width, height, clock=performance.now(), frame;
@@ -170,7 +189,7 @@
       if(next.length<4||next.length<=(joined?.cells.length||0))continue;
       if(next.some(id=>origin.get(id)!==origin.get(next[0])))joined={cells:next,at:transition.at+duration};
     }
-    effect={at:now(),cells,id,color};
+    effect={at:now(),cells,id,color};schedule();
     finished=!options.some(g=>g.length>1);
     if(!board.length)data.best[data.id]=Math.max(data.best[data.id]||0,score);
     tones([330,416,495,660,832].slice(0,Math.min(5,Math.ceil(cells.length/2))).map(f=>f*(1+color*.06)));
@@ -286,12 +305,16 @@
     }
     if(effect)fireworks(time);
   }
+  function schedule(){
+    if(!frame&&!document.hidden&&!dialog.open)frame=requestAnimationFrame(loop);
+  }
   function loop(time){
-    if(document.hidden)return;
-    if(!dialog.open&&(transition||effect||time-clock>42&&!reduce.matches)){
+    frame=0;
+    if(document.hidden||dialog.open)return;
+    if(transition||effect||time-clock>42&&!reduce.matches){
       clock=time;draw(time);
     }
-    frame=requestAnimationFrame(loop);
+    if(transition||effect||!reduce.matches)schedule();
   }
   function hit(e){
     const rect=game.getBoundingClientRect();
@@ -331,6 +354,7 @@
     cancel();if(cells.includes(hit(e)))pop(id);
   };
   game.onkeydown=e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
     if(transition||finished)return;
     let x=Math.floor((focus??0)/10),y=(focus??0)%10;
     switch(e.key){
@@ -338,7 +362,7 @@
       case 'ArrowRight':x++;break;
       case 'ArrowUp':y++;break;
       case 'ArrowDown':y--;break;
-      case ' ':case 'Enter':e.preventDefault();pop(focus??0);return;
+      case ' ':case 'Enter':e.preventDefault();if(!e.repeat)pop(focus??0);return;
       default:return;
     }
     e.preventDefault();
@@ -349,9 +373,9 @@
   game.onfocus=()=>{if(!press&&game.matches(':focus-visible')){focus=0;draw(now());}};
   game.onblur=()=>{focus=null;cancel();};
   document.addEventListener('visibilitychange',()=>{
-    cancelAnimationFrame(frame);cancel();
+    cancelAnimationFrame(frame);frame=0;cancel();
     if(document.hidden)audio?.suspend();
-    else{if(data.sound)audio?.resume();loop(now());}
+    else{if(data.sound)audio?.resume();schedule();}
   });
 
   function el(tag,text,cls=''){
@@ -369,12 +393,14 @@
     data.random=R.shuffle();load(48,true);
   }
   function openFree(){
+    readBoards();
     if(!free()&&!data.finished?.[48])load(48);
     else if(!free())randomBoard();
     else if(!finished&&current().length)show('replace');
     else randomBoard();
   }
   function menu(){
+    readBoards();
     panel.append(el('p',t('all',{n:cleared()})+'   ·   ★ '+PuffLevels.reduce((sum,l,i)=>sum+stars(data.best[i],l),0)+'/144'));
     const pages=el('div',null,'pages'),grid=el('div',null,'grid');
     for(let n=0;n<4;n++){
@@ -383,7 +409,7 @@
       pages.append(tab);
     }
     for(let i=page*12;i<page*12+12;i++){
-      const b=btn(i+1,()=>load(i,data.finished?.[i]));
+      const b=btn(i+1,()=>{readBoards();load(i,data.finished?.[i]);});
       const rating=stars(data.best[i],PuffLevels[i]);
       if(i===data.id)b.classList.add('current');
       if(!data.finished?.[i]&&current()!==data.plays[i]&&data.plays[i]?.length)b.classList.add('saved');
@@ -434,7 +460,7 @@
         actions.append(btn(t('retry'),()=>load(data.id,true)));
         if(free())actions.append(btn(t('new'),randomBoard,true));
         else if(data.id===47)actions.append(btn(t('levels'),()=>show('levels'),true));
-        else actions.append(btn(t('next'),()=>load(data.id+1,data.finished?.[data.id+1]),true));
+        else actions.append(btn(t('next'),()=>{readBoards();load(data.id+1,data.finished?.[data.id+1]);},true));
       }else{
         actions.append(btn(t('retry'),()=>load(data.id,true)),btn(t('undo'),undo,true));
       }
@@ -448,6 +474,8 @@
     if(name==='levels')page=free()?0:Math.floor(data.id/12);
     mode=name;renderPanel();if(!dialog.open)dialog.showModal();
   }
+  dialog.addEventListener('close',schedule);
+  reduce.addEventListener('change',()=>{draw(now());schedule()});
   dialog.oncancel=()=>{mode=null;};
   $('#close').onclick=hide;
   $('#help').onclick=()=>show('help');
@@ -459,7 +487,7 @@
   $('#sound').onclick=()=>{
     data.sound=!data.sound;
     if(data.sound)tones([392,523]);else audio?.suspend();
-    save();hud();
+    save('sound');hud();
   };
   game.onclick=()=>{if(finished&&!transition&&!dialog.open)show('result');};
   window.addEventListener('boopland:languagechange',()=>{hud();if(mode)renderPanel();});

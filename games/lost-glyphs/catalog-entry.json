@@ -13,11 +13,11 @@
     "de": { "title": "Das Buch der verlorenen Zeichen", "description": "Entschlüssle 24 eigene Zeichen anhand von Wandbildern und stummen Gesprächen in drei Gartenkapiteln und verbinde alles im Finale." },
     "es": { "title": "El cuaderno de los signos perdidos", "description": "Descifra 24 símbolos originales mediante murales y conversaciones silenciosas en tres capítulos de jardín y resuelve su final conectado." },
     "pt-BR": { "title": "O caderno dos sinais perdidos", "description": "Decifre 24 símbolos originais em murais e conversas silenciosas, percorra três capítulos de jardim e reúna as pistas no desafio final." },
-    "vi": {"title":"Sổ chữ thất lạc","description":"Đọc tranh tường và các cuộc trò chuyện im lặng, giải mã 24 biểu tượng gốc trên ba chương vườn, và giải quyết một kết thúc kết nối."},
-    "tr": {"title":"Kayıp yazılar","description":"Duvar resimleri ve sessiz konuşmaları okuyun, üç bahçe bölümü boyunca 24 orijinal sembolü çözün ve bağlantılı bir final çözün."},
-    "id": {"title":"Aksara Hilang","description":"Baca lukisan dinding dan percakapan diam, decipher 24 simbol asli di tiga bab taman, dan menyelesaikan akhir yang terhubung."},
+    "vi": {"title":"Sổ chữ thất lạc","description":"Quan sát bích họa và những cuộc trò chuyện không lời để giải 24 ký hiệu. Ghép manh mối từ ba chương và đánh thức khu vườn."},
+    "tr": {"title":"Kayıp yazılar","description":"Duvar resimlerini ve sessiz konuşmaları inceleyip 24 işareti çöz. Bahçenin üç bölümünden ipuçlarını finalde birleştir."},
+    "id": {"title":"Aksara Hilang","description":"Baca lukisan dinding dan percakapan tanpa suara untuk mengartikan 24 simbol. Gabungkan petunjuk tiga bab taman dalam teka-teki akhir."},
     "zh-TW": {"title":"失落文字簿","description":"讀懂壁畫與無聲對話，破譯24個原創符號，穿過三章花園並解開跨章終局。"},
-    "ru": {"title":"Забытые знаки","description":"Читайте фрески и беседы, расшифруйте 24 оригинальных символа в трех главах сада и решите связанный финал."},
-    "it": {"title":"Segni perduti","description":"Leggi murales e conversazioni silenziose, decifra 24 simboli originali in tre capitoli del giardino e risolvi un finale connesso."}
+    "ru": {"title":"Забытые знаки","description":"Изучайте фрески и безмолвные диалоги, чтобы расшифровать 24 знака. В финале объедините подсказки трёх глав и разбудите сад."},
+    "it": {"title":"Segni perduti","description":"Interpreta affreschi e dialoghi silenziosi per decifrare 24 segni. Riunisci gli indizi dei tre capitoli nel finale del giardino."}
   }
 }

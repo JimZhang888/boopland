@@ -35,27 +35,27 @@
       'Toque para subir!','Chegue à bandeira. Pegue todos os pacotes para ganhar três estrelas.','Toque ou aperte Espaço para inverter a gravidade e desviar das barreiras.','Vire nas setas verdes para passar pelo meio.','Vire nas setas verdes para pegar o pacote no ar.','Toque de novo para descer!','Vire um pouco antes.','Passe pela barreira antes de voltar.','Vire nas setas verdes para passar pelo meio.','Rota {n}','Tudo entregue!','Amendoeiras','Brisa do mar','Colina do Bordo','Pôr do Sol','Novo recorde!'
     ],
     "vi": [
-      "Bưu kiện lật nhào", "Đường", "Cách chơi", "Tạm dừng", "Đóng", "Bật âm", "Tắt âm", "Nhấn để lật", "Phím cách", "Luyện tập", "Vô tận", "Đường", "Thử lại", "Tiếp tục",
-      "Tiếp", "Đi", "Đã giao!", "Tất cả các gói hàng!", "Bị trúng rào chắn", "Luyện tập xong rồi", "Kỷ lục", "Hộp", "Đoạn tốt nhất", "Trúng", "Chậm hơn, không dừng lại khi bị đánh. Không có điểm ghi.",
-      "Nhấn để lật lên!", "Đến cờ đi. Lấy hết những gói đồ để có 3 sao.", "Nhấn hoặc nhấn Space để lật trọng lực và tránh những rào cản có dải.", "Lật mũi tên xanh để đi qua giữa.",
-      "Lật mũi tên xanh để nhận một gói hàng trên không.", "Nhấn lại để lật xuống!", "Cố gắng lật sớm hơn một chút.", "Dọn dẹp hàng rào trước khi quay lại.",
-      "Lật mũi tên xanh để đi qua giữa.", "Đường {n}", "Tất cả đã được giao!", "Đường Almond", "Gió biển", "Đồi Maple", "Đường Sunset", "Kỷ lục mới!"
+      "Bưu kiện lật nhào", "Sổ lộ trình", "Cách chơi", "Tạm dừng", "Đóng", "Bật âm thanh", "Tắt âm thanh", "Chạm để đảo chiều", "Phím cách", "Luyện tập", "Vô tận", "Giao hàng", "Thử lại", "Tiếp tục",
+      "Trạm sau", "Đi", "Đã giao!", "Đã nhặt đủ kiện hàng!", "Đâm vào rào chắn!", "Đã luyện tập xong", "Kỷ lục", "Kiện hàng", "Chuỗi dài nhất", "Va chạm", "Chạy chậm hơn, va chạm vẫn chạy tiếp. Không ghi điểm.",
+      "Chạm để lật lên trên!", "Chạm cờ để giao hàng. Nhặt đủ các kiện hàng để nhận ba sao.", "Chạm màn hình hoặc nhấn phím cách để đảo chiều trọng lực, tránh rào chắn sọc.", "Đảo chiều khi chạm mũi tên xanh để lách qua khe giữa.",
+      "Đảo chiều ngay mũi tên xanh để nhặt kiện hàng trên không.", "Chạm lần nữa để lật xuống!", "Lần tới, đảo chiều sớm hơn một chút.", "Vượt hẳn rào chắn rồi mới đảo chiều.",
+      "Đảo chiều ở mũi tên xanh để qua khe giữa.", "Lộ trình {n}", "Đã giao hết mọi tuyến!", "Ngõ Hạnh Nhân", "Phố Gió Biển", "Dốc Lá Phong", "Ngõ Hoàng Hôn", "Kỷ lục mới!"
     ],
     "tr": [
-      "Takla atan paket", "Rotalar", "Nasıl oynanır", "Duraklat", "Kapat", "Ses açık", "Ses kapalı", "Döndürmek için dokun", "Boşluk", "Alıştırma", "Sonsuz", "Rotalar",
-      "Tekrar dene", "Devam et", "İleri", "Başla", "Teslim edildi!", "Tüm paketler!", "Bariyer vurdu", "Pratik bitti", "Rekor", "Paketler", "En iyi seri", "İsabet",
-      "Yavaş bir tempo, vuruşlarda durma. Puan kaydedilmedi.", "Yükseğe dönmek için dokun!", "Bayrağa ulaş. Üç yıldız için her paketi topla.", "Yer çekimini tersine çevirmek için dokun veya Boşluk tuşuna bas. Çizgili engellerden kaç.",
-      "Ortadan geçmek için yeşil okları çevir.", "Yeşil okları çevirin. Havada bir paket var.", "Aşağıya dönmek için tekrar dokun!", "Biraz daha erken dönmeye çalış.",
-      "Geri dönmeden bariyeri temizle.", "Ortadan geçmek için yeşil okları çevir.", "Yol {n}", "Hepsi teslim edildi!", "Almond Lane", "Deniz rüzgarı", "Maple Leaf",
-      "Günbatımı", "Yeni rekor!"
+      "Takla atan paket", "Rota defteri", "Nasıl oynanır", "Duraklat", "Kapat", "Sesi aç", "Sesi kapat", "Dokun ve ters dön", "Boşluk", "Alıştırma", "Sonsuz", "Teslimat",
+      "Tekrar dene", "Devam et", "Sonraki durak", "Başla", "Teslim edildi!", "Tüm paketleri topladın!", "Engele çarptın!", "Alıştırma bitti", "Rekor", "Paket", "En uzun seri", "Çarpışma",
+      "Daha yavaş koşarsın. Çarpsan da devam edersin. Sonuç kaydedilmez.", "Yukarı geçmek için dokun!", "Teslimat için bayrağa ulaş. Üç yıldız için tüm paketleri topla.", "Yer çekimini tersine çevirmek ve çizgili engellerden kaçmak için dokun veya boşluk tuşuna bas.",
+      "Ortadaki boşluktan geçmek için yeşil oka basınca ters dön.", "Havadaki paketi almak için yeşil okta ters dön.", "Aşağı inmek için tekrar dokun!", "Bir dahaki sefer biraz daha erken ters dön.",
+      "Ters dönmeden önce engeli tamamen geç.", "Yeşil okta zıplayıp ortadan geç.", "Rota {n}", "Tüm teslimatlar tamam!", "Badem Sokağı", "Deniz Esintisi", "Akçaağaç Yokuşu",
+      "Günbatımı Sokağı", "Yeni rekor!"
     ],
     "id": [
-      "Paket Berguling", "Rute", "Cara bermain", "Jeda", "Tutup", "Suara aktif", "Suara mati", "Tap untuk melipat", "Spasi", "Latihan", "Tanpa batas", "Rute", "Coba lagi",
-      "Lanjutkan", "Lanjut", "Mulai", "Diantar!", "Semua paket!", "Barrier tertembak", "Latihan selesai", "Terbaik", "Paket", "Jalur terbaik", "Kena", "Perlahan, tidak berhenti pada hits. Tidak ada skor yang tersimpan.",
-      "Sentuh untuk melipat!", "Mencapai bendera. Kumpulkan setiap paket untuk tiga bintang.", "Tekan atau tekan Space untuk merubah gravitasi dan menghindari hambatan bergaris.",
-      "Flip pada panah hijau untuk melewati tengah.", "Lipat pada panah hijau untuk paket di udara.", "Tekan lagi untuk melipat ke bawah!", "Cobalah untuk melipat sedikit lebih cepat.",
-      "Bersihkan penghalang sebelum kembali.", "Flip pada panah hijau untuk pergi melalui tengah.", "Rute {n}", "Semuanya dikirim!", "Almond Lane", "Angin Laut",
-      "Maple Leaf", "Di malam hari", "Rekor baru!"
+      "Paket Berguling", "Daftar rute", "Cara bermain", "Jeda", "Tutup", "Nyalakan suara", "Matikan suara", "Ketuk untuk membalik", "Spasi", "Latihan", "Tanpa batas", "Antar paket", "Coba lagi",
+      "Lanjutkan", "Pos berikut", "Mulai", "Diantar!", "Semua paket terkumpul!", "Menabrak penghalang!", "Latihan selesai", "Terbaik", "Paket", "Rentetan terpanjang", "Tabrakan", "Lari lebih lambat dan terus maju meski menabrak. Skor tidak dicatat.",
+      "Ketuk untuk beralih ke atas!", "Capai bendera untuk mengantar paket. Kumpulkan semua paket untuk meraih tiga bintang.", "Ketuk layar atau tekan spasi untuk membalik gravitasi dan menghindari penghalang bergaris.",
+      "Balikkan gravitasi saat menginjak panah hijau agar lolos lewat celah tengah.", "Balik di panah hijau untuk mengambil paket di udara.", "Ketuk lagi untuk turun!", "Coba balik sedikit lebih awal.",
+      "Lewati seluruh penghalang sebelum berbalik.", "Lompat di panah hijau dan lewati celah tengah.", "Rute {n}", "Semua paket terkirim!", "Gang Almon", "Jalan Angin Laut",
+      "Bukit Mapel", "Gang Senja", "Rekor baru!"
     ],
     "zh-TW": [
       "翻轉小快遞", "路線簿", "怎麼玩", "暫停", "關閉", "開啟聲音", "關閉聲音", "點選翻轉", "空格", "練習", "無盡", "送件", "再來一次", "繼續", "下一站", "出發", "送達啦！", "全都收齊啦！", "撞到路障了", "練習結束", "最佳", "包裹", "最長連收",
@@ -63,22 +63,22 @@
       "在綠箭頭處起跳，穿過中間。", "路線 {n}", "全部送達！", "杏仁巷", "海風街", "楓葉坡", "晚霞裡", "新紀錄！"
     ],
     "ru": [
-      "Кувырком по почте", "Маршруты", "Как играть", "Пауза", "Закрыть", "Звук вкл.", "Звук выкл.", "Нажмите, чтобы перевернуть", "Пробел", "Тренировка", "Без конца",
-      "Маршруты", "Ещё раз", "Продолжить", "Далее", "Старт", "Доставлено!", "Все посылки!", "Барьерный удар", "Практика", "Рекорд", "Посылки", "Лучшая серия", "Попадания",
-      "Медленный темп, не останавливаться на ударах. Нет сохраненных результатов.", "Нажмите, чтобы перевернуть!", "Добиться флага. Соберите каждый пакет для трех звезд.",
-      "Нажмите или нажмите пробел, чтобы перевернуть гравитацию и уклоняться полосатых барьеров.", "Перевернуть на зеленые стрелки, чтобы пройти через середину.",
-      "Перевернуть на зеленые стрелки для пакета в воздухе.", "Нажмите еще раз, чтобы перевернуть вниз!", "Попробуй перевернуть немного раньше.", "Очистить барьер перед переворачиванием назад.",
-      "Перевернуть на зеленые стрелки, чтобы пройти через середину.", "Дорога {n}", "Все доставлено!", "Алмонд-лейн", "Морской бриз", "Мейпл-Хилл", "Сансет Роу",
+      "Кувырком по почте", "Карта маршрутов", "Как играть", "Пауза", "Закрыть", "Включить звук", "Выключить звук", "Нажмите для переворота", "Пробел", "Тренировка", "Без конца",
+      "Доставка", "Ещё раз", "Продолжить", "Дальше", "Старт", "Доставлено!", "Все посылки собраны!", "Столкновение с барьером!", "Тренировка окончена", "Рекорд", "Посылки", "Лучшая серия", "Столкновения",
+      "Темп ниже, столкновения не останавливают бег. Результат не записывается.", "Нажмите, чтобы перелететь наверх!", "Добегите до флага, чтобы завершить доставку. Соберите все посылки для трёх звёзд.",
+      "Нажмите на экран или пробел, чтобы перевернуть гравитацию и обойти полосатые барьеры.", "Перевернитесь на зелёной стрелке, чтобы пролететь через просвет в центре.",
+      "На зелёной стрелке перевернитесь, чтобы поймать посылку в воздухе.", "Нажмите ещё раз, чтобы спуститься!", "В следующий раз перевернитесь чуть раньше.", "Сначала полностью минуйте барьер, затем переворачивайтесь.",
+      "Прыгайте на зелёной стрелке и пролетайте по центру.", "Маршрут {n}", "Все заказы доставлены!", "Миндальный переулок", "Улица морского бриза", "Кленовый склон", "Закатный переулок",
       "Новый рекорд!"
     ],
     "it": [
-      "Pacchi acrobatici", "Rotte", "Come si gioca", "Pausa", "Chiudi", "Audio attivo", "Audio spento", "Toccare per capovolgere", "Spazio", "Allenamento", "Infinito",
-      "Rotte", "Riprova", "Riprendi", "Avanti", "Via", "Consegnato!", "Tutti i pacchi!", "Colpito dalla barriera", "Pratica su", "Record", "Pacchi", "La migliore striscia",
-      "Colpi", "Ritmo più lento, nessun arresto sui colpi. Nessun punteggio salvato.", "Toccare per capovolgere!", "Raggiungi la bandiera. Raccogliere ogni pacchetto per tre stelle.",
-      "Toccare o premere Spazio per capovolgere la gravità e schivare barriere a strisce.", "Girare le frecce verdi per passare attraverso il centro.",
-      "Girare le frecce verdi per un pacchetto in aria.", "Toccare di nuovo per capovolgere!", "Prova a girare un po' prima.", "Liberate la barriera prima di tornare indietro.",
-      "Girare le frecce verdi per passare attraverso il centro.", "La strada {n}", "Tutto consegnato!", "Almond Grove, NY", "Brezza di mare", "Hotel a Maple Leaf",
-      "Nel tramonto", "Nuovo record!"
+      "Pacchi acrobatici", "Mappa dei percorsi", "Come si gioca", "Pausa", "Chiudi", "Attiva audio", "Disattiva audio", "Tocca per capovolgerti", "Spazio", "Allenamento", "Infinito",
+      "Consegne", "Riprova", "Riprendi", "Prossima tappa", "Via", "Consegnato!", "Tutti i pacchi raccolti!", "Hai urtato una barriera!", "Fine allenamento", "Record", "Pacchi", "Serie più lunga",
+      "Urti", "Corri più piano e continui anche dopo un urto. Il risultato non viene registrato.", "Tocca per salire!", "Raggiungi la bandiera per completare la consegna. Raccogli tutti i pacchi per ottenere tre stelle.",
+      "Tocca lo schermo o premi la barra spaziatrice per invertire la gravità ed evitare le barriere a strisce.", "Capovolgiti sulla freccia verde per passare nel varco centrale.",
+      "Capovolgiti sulla freccia verde per prendere il pacco in aria.", "Tocca ancora per scendere!", "La prossima volta capovolgiti un po’ prima.", "Supera del tutto la barriera prima di capovolgerti.",
+      "Salta sulla freccia verde e passa al centro.", "Percorso {n}", "Tutte le consegne completate!", "Vicolo dei mandorli", "Via della brezza", "Salita degli aceri",
+      "Vicolo del tramonto", "Nuovo record!"
     ]
   };
   const messages={};

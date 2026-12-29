@@ -1,14 +1,36 @@
 (function(){'use strict';
 const $=s=>document.querySelector(s),E=TwinEngine,levels=TwinLevels,t=(k,v)=>BooplandI18n.t('twin.'+k,v),KEY='twin-portal-journey-v1';
 let progress={version:1,unlocked:0,current:0,best:{},snapshot:null},storageOK=true;
-try{const p=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(KEY));if(p&&p.version===1&&Number.isInteger(p.unlocked)&&p.unlocked>=0&&p.unlocked<18&&Number.isInteger(p.current)&&p.current>=0&&p.current<=p.unlocked&&p.best&&typeof p.best==='object'&&!Array.isArray(p.best)&&Object.entries(p.best).every(([k,v])=>/^([0-9]|1[0-7])$/.test(k)&&v&&Number.isFinite(v.time)&&v.time>=0&&Number.isFinite(v.placements)&&v.placements>=0))progress=p;}catch{}
+if(!window.BooplandProgress)return;
+const book=window.BooplandFeed?.storage ?? window.BooplandProgress({merge(next,other){
+ if(other.version!==1)return;
+ if(Number.isInteger(other.unlocked)&&other.unlocked>=0&&other.unlocked<levels.length)next.unlocked=Math.max(next.unlocked,other.unlocked);
+ for(let i=0;i<levels.length;i++){
+  const r=other.best?.[i];
+  if(r&&Number.isFinite(r.time)&&r.time>=0&&Number.isFinite(r.placements)&&r.placements>=0&&(!next.best[i]||r.time<next.best[i].time))next.best[i]=r;
+ }
+}});
+function readProgress(){
+try{const p=JSON.parse(book.getItem(KEY));if(p&&p.version===1&&Number.isInteger(p.unlocked)&&p.unlocked>=0&&p.unlocked<18&&Number.isInteger(p.current)&&p.current>=0&&p.current<=p.unlocked&&p.best&&typeof p.best==='object'&&!Array.isArray(p.best)&&Object.entries(p.best).every(([k,v])=>/^([0-9]|1[0-7])$/.test(k)&&v&&Number.isFinite(v.time)&&v.time>=0&&Number.isFinite(v.placements)&&v.placements>=0))progress=p;}catch{storageOK=false;}
+}
+readProgress();
 if (window.BooplandFeed) progress.current = progress.unlocked = window.BooplandFeed.pick(levels.length);
   let index=!progress.snapshot&&progress.best[progress.current]&&progress.current<17?Math.min(progress.unlocked,progress.current+1):progress.current,world=new E.World(levels[index]),selected=0,mode='intro',hintStep=0,showTrail=true,hover=null,aim={x:260,y:460},noticeUntil=0,noticeKey='',noticeArgs={},last=0,acc=0,frames=0,saveTicks=0,priorFocus=null;
 if(progress.snapshot&&!world.restore(progress.snapshot))progress.snapshot=null;
 const canvas=$('#canvas'),ctx=canvas.getContext('2d');let scale=1;
-function save(){progress.current=index;progress.snapshot=world.won?null:world.snapshot();try{(window.BooplandFeed?.storage ?? localStorage).setItem(KEY,JSON.stringify(progress));storageOK=true;}catch{storageOK=false;}}
+function save(passive=false){
+ if(passive){
+  if(mode!=='play')return;
+  try{if(!window.BooplandFeed&&!book.canCheckpoint(KEY))return;}catch{storageOK=false;return;}
+ }
+ progress.current=index;progress.snapshot=world.won?null:world.snapshot();try{book.setItem(KEY,JSON.stringify(progress));storageOK=true;}catch{storageOK=false;}}
 function notice(key,args={}){noticeKey=key;noticeArgs=args;$('#notice').textContent=t(key,args);noticeUntil=performance.now()+3800;}
-function release(){world.input.left=world.input.right=false;}
+const moving={left:new Set(),right:new Set()};
+function moveInput(dir,id,down){
+ if(down)moving[dir].add(id);else moving[dir].delete(id);
+ world.input[dir]=moving[dir].size>0;
+}
+function release(){moving.left.clear();moving.right.clear();world.input.left=world.input.right=false;}
 let lastRoom, lastStats, lastTip;
 function header(){
   const room=BooplandI18n.language+'/'+index;
@@ -26,13 +48,26 @@ function header(){
   if(tip!==lastTip){lastTip=tip;$('#tip').textContent=t(tip);}
 }
 function setDoor(n){selected=n;$('#doorA').setAttribute('aria-pressed',String(n===0));$('#doorB').setAttribute('aria-pressed',String(n===1));}
-function play(){if(world.won){modal(index===17?'final':'win');return;}mode='play';$('#pause').disabled=false;$('#overlay').hidden=true;release();last=performance.now();acc=0;canvas.focus({preventScroll:true});if(!storageOK)notice('storage');}
+function play(){
+ if(mode==='intro'&&!window.BooplandFeed&&storageOK)try{
+  if(!book.canCheckpoint(KEY)){
+   readProgress();index=!progress.snapshot&&progress.best[progress.current]?Math.min(progress.current+1,progress.unlocked):progress.current;
+   world=new E.World(levels[index]);if(progress.snapshot)world.restore(progress.snapshot);header();save();
+  }
+ }catch{storageOK=false;}
+ if(world.won){modal(index===17?'final':'win');return;}mode='play';schedule();$('#pause').disabled=false;overlay(false);release();last=performance.now();acc=0;canvas.focus({preventScroll:true});if(!storageOK)notice('storage');}
 function load(n){index=n;world=new E.World(levels[n]);hintStep=0;hover=null;$('#notice').textContent='';noticeUntil=0;noticeKey='';setDoor(0);header();save();play();}
-function modal(kind){release();acc=0;mode=kind;$('#pause').disabled=kind!=='pause';priorFocus=document.activeElement;$('#overlay').hidden=false;$('#introArt').hidden=kind!=='intro'&&kind!=='final';$('#rooms').replaceChildren();$('#detail').textContent='';$('#secondary').hidden=false;$('#primary').hidden=false;$('#eyebrow').textContent=t('subtitle');const a=$('#primary'),b=$('#secondary');
+// The header remains accessible while the covered controls are out of the tab order.
+function overlay(open){
+ $('#overlay').hidden=!open;
+ $('.notebook').inert=open;
+ $('footer').inert=open;
+}
+function modal(kind){release();acc=0;mode=kind;$('#pause').disabled=kind!=='pause';priorFocus=document.activeElement;overlay(true);$('#introArt').hidden=kind!=='intro'&&kind!=='final';$('#rooms').replaceChildren();$('#detail').textContent='';$('#secondary').hidden=false;$('#primary').hidden=false;$('#eyebrow').textContent=t('subtitle');const a=$('#primary'),b=$('#secondary');
  if(kind==='intro'){$('#modalTitle').textContent=t('title');$('#modalText').textContent=t('intro');$('#detail').textContent=t('controls')+'\n'+t('touchHelp');a.textContent=t(progress.snapshot?'resume':'start');a.onclick=play;b.textContent=t('book');b.onclick=()=>modal('book');}
  if(kind==='pause'){$('#modalTitle').textContent=t('paused');$('#modalText').textContent=t('pauseText');$('#detail').textContent=t('controls')+'\n'+t('rule');a.textContent=t('resume');a.onclick=play;b.textContent=t('retry');b.onclick=()=>load(index);}
  if(kind==='hint'){$('#modalTitle').textContent=t('hintTitle');$('#modalText').textContent=t('hints'+({link:'Link',fling:'Fling',relay:'Relay'}[levels[index].type])+hintStep);$('#detail').textContent=t('rule');a.textContent=t('close');a.onclick=play;b.textContent=t('hintMore');b.hidden=hintStep>=2;b.onclick=()=>{hintStep=Math.min(2,hintStep+1);modal('hint');};}
- if(kind==='book'){$('#modalTitle').textContent=t('book');$('#modalText').textContent=storageOK?t('saved'):t('storage');for(let n=0;n<18;n++){const bt=document.createElement('button');bt.textContent=String(n+1).padStart(2,'0')+(progress.best[n]?' ✓':'');bt.disabled=n>progress.unlocked;bt.className=(progress.best[n]?'done ':'')+(n===index?'current':'');bt.setAttribute('aria-label',t('room',{n:n+1})+' '+t('names'+n)+(bt.disabled?' · '+t('locked'):''));bt.title=t('names'+n);bt.onclick=()=>load(n);$('#rooms').append(bt);}a.textContent=t('back');a.onclick=play;b.hidden=true;}
+ if(kind==='book'){$('#modalTitle').textContent=t('book');$('#modalText').textContent=window.BooplandFeed?.saveNote ?? (storageOK?t('saved'):t('storage'));for(let n=0;n<18;n++){const bt=document.createElement('button');bt.textContent=String(n+1).padStart(2,'0')+(progress.best[n]?' ✓':'');bt.disabled=n>progress.unlocked;bt.className=(progress.best[n]?'done ':'')+(n===index?'current':'');bt.setAttribute('aria-label',t('room',{n:n+1})+' '+t('names'+n)+(bt.disabled?' · '+t('locked'):''));bt.title=t('names'+n);bt.onclick=()=>load(n);$('#rooms').append(bt);}a.textContent=t('back');a.onclick=play;b.hidden=true;}
  if(kind==='win'){$('#modalTitle').textContent=t('win');$('#modalText').textContent=t('winText');$('#detail').textContent=t('record',{time:world.time.toFixed(1),count:world.placements,warps:world.transfers});a.textContent=t(index===17?'revisit':'next');a.onclick=()=>index===17?modal('final'):load(index+1);b.textContent=t('retry');b.onclick=()=>load(index);}
  if(kind==='final'){$('#modalTitle').textContent=t('complete');$('#modalText').textContent=t('completeText');a.textContent=t('revisit');a.onclick=()=>modal('book');b.hidden=true;}
  if(kind==='pause'||kind==='intro')GamePace.mount($('#detail'));
@@ -181,13 +216,37 @@ function resize(){const r=$('#stage').getBoundingClientRect();scale=Math.min(r.w
 function point(ev){const r=canvas.getBoundingClientRect();return{x:(ev.clientX-r.x)/r.width*900,y:(ev.clientY-r.y)/r.height*500};}
 function lens(ev){if(ev.pointerType!=='touch')return;const r=$('#stage').getBoundingClientRect();const el=$('#aimLens');el.hidden=false;el.style.left=Math.max(2,Math.min(r.width-98,ev.clientX-r.x-48))+'px';el.style.top=Math.max(2,ev.clientY-r.y-110)+'px';}
 canvas.addEventListener('pointerdown',ev=>{if(mode!=='play')return;ev.preventDefault();canvas.setPointerCapture(ev.pointerId);hover=point(ev);lens(ev);});canvas.addEventListener('pointermove',ev=>{if(mode==='play'){hover=point(ev);if(ev.buttons)lens(ev);}});canvas.addEventListener('pointerup',ev=>{if(mode==='play'){const p=point(ev);world.place(selected,p.x,p.y);events();header();save();}hover=null;$('#aimLens').hidden=true;});canvas.addEventListener('pointercancel',()=>{hover=null;$('#aimLens').hidden=true;});canvas.addEventListener('pointerleave',ev=>{if(!ev.buttons)hover=null;});canvas.addEventListener('contextmenu',ev=>ev.preventDefault());
-for(const [id,dir]of [['left','left'],['right','right']]){const el=$('#'+id);el.addEventListener('pointerdown',ev=>{if(mode!=='play')return;ev.preventDefault();el.setPointerCapture(ev.pointerId);world.input[dir]=true;});for(const e of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(e,()=>world.input[dir]=false);}
+for(const dir of ['left','right']){
+ const el=$('#'+dir);
+ el.addEventListener('keydown',e=>{
+   if(mode!=='play'||e.ctrlKey||e.altKey||e.metaKey||!['Enter','Space'].includes(e.code))return;
+   e.preventDefault();
+   if(!e.repeat)moveInput(dir,e.code,true);
+ });
+ el.addEventListener('keyup',e=>{if(['Enter','Space'].includes(e.code))moveInput(dir,e.code,false);});
+ el.addEventListener('blur',()=>{for(const key of ['Enter','Space'])moveInput(dir,key,false);});
+ el.addEventListener('pointerdown',e=>{
+  if(mode!=='play')return;
+  e.preventDefault();el.setPointerCapture(e.pointerId);moveInput(dir,e.pointerId,true);
+ });
+ for(const type of ['pointerup','pointercancel','lostpointercapture']){
+  el.addEventListener(type,e=>moveInput(dir,e.pointerId,false));
+ }
+}
 $('#jump').onclick=()=>{if(mode==='play')world.jump();};$('#grab').onclick=()=>{if(mode==='play'){world.grab();events();header();}};$('#doorA').onclick=()=>setDoor(0);$('#doorB').onclick=()=>setDoor(1);$('#hint').onclick=()=>modal('hint');$('#pause').onclick=()=>mode==='play'?modal('pause'):play();$('#menu').onclick=()=>modal('book');$('#reset').onclick=()=>load(index);$('#trail').onclick=()=>{showTrail=!showTrail;$('#trail').setAttribute('aria-pressed',String(showTrail));};
-document.addEventListener('keydown',ev=>{if(ev.ctrlKey||ev.metaKey||ev.altKey)return;const k=ev.key.toLowerCase();if(k==='escape'){if(mode==='play')modal('pause');else if(mode!=='intro'&&mode!=='win'&&mode!=='final')play();return;}if(mode!=='play'){if(ev.key==='Tab'){const els=[...document.querySelectorAll('header a,header button,#overlay button:not([disabled]):not([hidden]),.game-pace select')].filter(x=>x.getClientRects().length);const a=els.indexOf(document.activeElement);if(ev.shiftKey&&a<=0){ev.preventDefault();els.at(-1)?.focus();}else if(!ev.shiftKey&&a===els.length-1){ev.preventDefault();els[0]?.focus();}}return;}
- if(['arrowleft','arrowright','arrowup',' ','a','d','w','e','1','2','r','i','j','k','l','enter'].includes(k))ev.preventDefault();if(k==='arrowleft'||k==='a')world.input.left=true;if(k==='arrowright'||k==='d')world.input.right=true;if(!ev.repeat&&(k===' '||k==='w'||k==='arrowup'))world.jump();if(!ev.repeat&&k==='e'){world.grab();events();}if(k==='1')setDoor(0);if(k==='2')setDoor(1);if(!ev.repeat&&k==='r')load(index);if('ijkl'.includes(k)&&k.length===1){aim.x=Math.max(0,Math.min(900,aim.x+(k==='l'?10:k==='j'?-10:0)));aim.y=Math.max(0,Math.min(500,aim.y+(k==='k'?10:k==='i'?-10:0)));hover={...aim};}if(k==='enter'){world.place(selected,aim.x,aim.y);events();}});
-document.addEventListener('keyup',ev=>{const k=ev.key.toLowerCase();if(k==='arrowleft'||k==='a')world.input.left=false;if(k==='arrowright'||k==='d')world.input.right=false;});
-window.addEventListener('blur',()=>{release();save();if(mode==='play')modal('pause');});document.addEventListener('visibilitychange',()=>{if(document.hidden){release();save();if(mode==='play')modal('pause');}last=performance.now();acc=0;});window.addEventListener('pagehide',save);window.addEventListener('boopland:languagechange',()=>{header();if(mode!=='play')modal(mode);if(noticeKey)$('#notice').textContent=t(noticeKey,noticeArgs);});
-function frame(now){const elapsed=last?Math.min(.08,(now-last)/1000):0;last=now;if(mode==='play'){acc+=elapsed * GamePace.rate;while(acc>=E.DT){world.step();acc-=E.DT;events();if(mode!=='play'){acc=0;break;}}if(++saveTicks>120){save();saveTicks=0;}}if(noticeUntil&&now>noticeUntil){$('#notice').textContent='';noticeUntil=0;}if(++frames%8===0)header();draw();requestAnimationFrame(frame);}header();modal('intro');requestAnimationFrame(frame);
+document.addEventListener('keydown',ev=>{if(ev.ctrlKey||ev.metaKey||ev.altKey)return;const k=ev.key.toLowerCase();if(k==='escape'){if(ev.repeat)return;if(mode==='play')modal('pause');else if(mode!=='intro'&&mode!=='win'&&mode!=='final')play();return;}if(mode!=='play'){if(ev.key==='Tab'){const els=[...document.querySelectorAll('header a,header button:not([disabled]),#overlay button:not([disabled]):not([hidden]),.game-pace select')].filter(x=>x.getClientRects().length);const a=els.indexOf(document.activeElement);if(ev.shiftKey&&a<=0){ev.preventDefault();els.at(-1)?.focus();}else if(!ev.shiftKey&&a===els.length-1){ev.preventDefault();els[0]?.focus();}}return;}
+ // Only the playfield owns jump and portal placement. Leave focused UI controls
+ // their native activation, especially the pause button and the speed selector.
+ if(ev.target.closest?.('select,input,textarea')||
+    ((k===' '||k==='enter')&&ev.target.closest?.('button,a')))return;
+ if(['arrowleft','arrowright','arrowup',' ','a','d','w','e','1','2','r','i','j','k','l','enter'].includes(k))ev.preventDefault();if(k==='arrowleft'||k==='a')moveInput('left',k,true);if(k==='arrowright'||k==='d')moveInput('right',k,true);if(!ev.repeat&&(k===' '||k==='w'||k==='arrowup'))world.jump();if(!ev.repeat&&k==='e'){world.grab();events();}if(k==='1')setDoor(0);if(k==='2')setDoor(1);if(!ev.repeat&&k==='r')load(index);if('ijkl'.includes(k)&&k.length===1){aim.x=Math.max(0,Math.min(900,aim.x+(k==='l'?10:k==='j'?-10:0)));aim.y=Math.max(0,Math.min(500,aim.y+(k==='k'?10:k==='i'?-10:0)));hover={...aim};}if(!ev.repeat&&k==='enter'){world.place(selected,aim.x,aim.y);events();}});
+document.addEventListener('keyup',ev=>{const k=ev.key.toLowerCase();if(k==='arrowleft'||k==='a')moveInput('left',k,false);if(k==='arrowright'||k==='d')moveInput('right',k,false);});
+window.addEventListener('blur',()=>{release();save(true);if(mode==='play')modal('pause');});document.addEventListener('visibilitychange',()=>{if(document.hidden){release();save(true);if(mode==='play')modal('pause');}last=performance.now();acc=0;});window.addEventListener('pagehide',()=>save(true));window.addEventListener('boopland:languagechange',()=>{header();if(mode!=='play')modal(mode);if(noticeUntil)$('#notice').textContent=t(noticeKey,noticeArgs);schedule();});
+let scheduled=false;
+function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(frame);}}
+for(const art of [cratePrint,mailbox,...courier,grainPrint])art?.addEventListener('load',schedule);
+function frame(now){scheduled=false;const elapsed=last?Math.min(.08,(now-last)/1000):0;last=now;if(mode==='play'){acc+=elapsed * GamePace.rate;while(acc>=E.DT){world.step();acc-=E.DT;events();if(mode!=='play'){acc=0;break;}}if(++saveTicks>120){save(true);saveTicks=0;}}if(noticeUntil&&now>noticeUntil){$('#notice').textContent='';noticeUntil=0;}if(++frames%8===0||mode!=='play')header();draw();if(mode==='play')schedule();}
+header();modal('intro');schedule();
 // Read-only state aids reproducible browser verification; no teleport/solve hooks.
 window.TwinGame=Object.freeze({inspect:()=>({mode,index,selected,unlocked:progress.unlocked,won:world.won,gateOpen:world.gateOpen,plates:[...world.plates],storageOK,...world.snapshot()}),worldPoint:(x,y)=>{const r=canvas.getBoundingClientRect();return{x:r.x+x/900*r.width,y:r.y+y/500*r.height};}});
 })();

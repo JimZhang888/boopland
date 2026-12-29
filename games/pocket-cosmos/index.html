@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="cosmos.title">口袋小宇宙</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="6"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="paper.css?v=9c98c2b85a51">
   <main>
     <header>
       <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
@@ -24,7 +24,7 @@
       </button>
     </header>
     <section id="sky">
-      <canvas id="space" tabindex="0" data-i18n-label="cosmos.play"></canvas>
+      <canvas id="space" data-drag-input="pointer" tabindex="0" data-i18n-label="cosmos.play"></canvas>
       <div class="hud">
         <button id="mode" data-i18n-title="cosmos.modes">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M5 11C-8 26 36 6 17 7M18 2V6M16 4H20"/></svg>
@@ -58,10 +58,10 @@
       <div id="content"></div>
     </div>
   </dialog>
-  <script src="../../i18n.js"></script>
-  <script src="words.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="words.js?v=fbf4e21c9347"></script>
   <script src="orbit.js"></script>
   <script src="art.js"></script>
-  <script src="game.js"></script>
+  <script src="game.js?v=6f8c2dfde058"></script>
 </body>
 </html>

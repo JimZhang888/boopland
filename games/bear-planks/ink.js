@@ -74,6 +74,12 @@ const Ink=(()=>{
     <path d="M-8-58Q5-63 14-56T31-52M-8-40Q3-46 15-38" fill="none" stroke="#fac690" stroke-width="1.8" stroke-dasharray="4 4"/>
     <path d="M-3-50l6 6 9-11" stroke="#fff6df" stroke-width="4" fill="none"/>
   </g>`;
-  return {defs,bear,stump,beam,flag};
+  // Move the badges on one-unit planks in the same rotational direction
+  // around the cub, leaving extra room for its head on the upper plank.
+  function liftOffset(width,px,py,x,y){
+    const side=px>width/2?-1:1;
+    return x===px?[(y<py?50:-28)*side,0]:[0,(x>px?28:-28)*side];
+  }
+  return {defs,bear,stump,beam,flag,liftOffset};
 })();
 if(typeof module!=='undefined') module.exports=Ink;

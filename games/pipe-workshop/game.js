@@ -1,8 +1,8 @@
 (function () {
   'use strict';
   const extraText = {
-    gear: ["齿轮联动","Geared pipes","連動ギア","연동 기어","Engrenages","Zahnräder","Engranajes","Engrenagens", "Đường ống", "Dişli borular", "Pipa geared", "齒輪聯動", "Звеньевые трубы", "Tubi a ingranaggi"],
-    rule: ["同字母的管件反向联动，一起锁定。两个模式进度分开。","Matching letters turn in opposite directions and lock together. Progress is separate.","同じ文字は逆回転し、一緒にロック。記録は別です。","같은 글자는 반대로 돌고 함께 잠깁니다. 진행은 별도 저장됩니다.","Les mêmes lettres tournent en sens inverse et se bloquent ensemble. Suivi séparé.","Gleiche Buchstaben drehen gegenläufig und rasten zusammen ein. Getrennte Spielstände.","Letras iguales giran al revés entre sí y se fijan juntas. Progreso separado.","Letras iguais giram em sentidos opostos e travam juntas. Progresso separado.", "Các chữ cái tương ứng quay theo hướng ngược lại và khóa lại với nhau. Tiến trình là riêng biệt.", "Uyumlu harfler karşıt yönlere döner ve bir araya kilitlenir. İlerleme ayrı bir şey.", "Huruf yang cocok berputar ke arah yang berlawanan dan terkunci bersama-sama. Progres adalah terpisah.", "同字母的管件反向聯動，一起鎖定。兩個模式進度分開。", "Соответствующие буквы поворачивают в противоположных направлениях и запираются вместе. Progress is separate.", "Le lettere corrispondenti girano in direzioni opposte e si bloccano insieme. Il progresso è separato."],
+    gear: ["齿轮联动","Geared pipes","連動ギア","연동 기어","Engrenages","Zahnräder","Engranajes","Engrenagens", "Bánh răng", "Dişliler", "Roda gigi", "齒輪聯動", "Шестерёнки", "Ingranaggi"],
+    rule: ["同字母的管件反向联动，一起锁定。两个模式进度分开。","Matching letters turn in opposite directions and lock together. Progress is separate.","同じ文字は逆回転し、一緒にロック。記録は別です。","같은 글자는 반대로 돌고 함께 잠깁니다. 진행은 별도 저장됩니다.","Les mêmes lettres tournent en sens inverse et se bloquent ensemble. Suivi séparé.","Gleiche Buchstaben drehen gegenläufig und rasten zusammen ein. Getrennte Spielstände.","Letras iguales giran al revés entre sí y se fijan juntas. Progreso separado.","Letras iguais giram em sentidos opostos e travam juntas. Progresso separado.", "Các ống cùng chữ xoay ngược chiều nhau và khóa cùng nhau. Hai chế độ lưu riêng.", "Aynı harfli borular ters yönlerde döner ve birlikte kilitlenir. Modlar ayrı kaydedilir.", "Pipa berhuruf sama berputar berlawanan arah dan terkunci bersama. Kedua mode disimpan terpisah.", "同字母的管件反向聯動，一起鎖定。兩個模式進度分開。", "Трубы с одной буквой вращаются в противоположных направлениях и закрепляются вместе. Режимы сохраняются отдельно.", "I tubi con la stessa lettera ruotano in versi opposti e si bloccano insieme. Le modalità si salvano separatamente."],
     classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico", "Quay lại cổ điển", "Klasik'e dön", "Kembali ke klasik", "返回經典模式", "Вернуться к классическому", "Torna al classico"]
   };
   BooplandI18n.register('pipe-workshopPlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
@@ -15,13 +15,24 @@
   // Use the same port masks and live gauges in the example and on the board.
   document.querySelector('.help-sketch').innerHTML = [2, 10, 8]
     .map((mask, i) => Art.tile(mask, i === 0, i === 2, false, '')).join('');
+  if (!window.BooplandBook || !window.BooplandProgress) return;
+  const saves = window.BooplandBook({
+    groups: [['state']],
+    records: {
+      completed(a, b) {
+        if (!b || ![b.hints, b.moves, b.elapsedMs].every(n => Number.isFinite(n) && n >= 0)) return a;
+        return !a || b.hints < a.hints || b.hints === a.hints &&
+          (b.moves < a.moves || b.moves === a.moves && b.elapsedMs < a.elapsedMs) ? b : a;
+      }
+    }
+  });
   const baseKey = 'boopland-pipe-workshop-v1', books = new Map();
   let geared = false;
-  try { geared = (window.BooplandFeed?.storage ?? localStorage).getItem(baseKey+'-mode') === 'gears'; } catch {}
+  try { geared = (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(baseKey+'-mode') === 'gears'; } catch {}
   const bookKey = () => baseKey + (geared ? '-gears' : '');
   const board = $('board'), stage = $('board-stage');
   let raw = null, storageAvailable = true, restored = null;
-  try { raw = (window.BooplandFeed?.storage ?? localStorage).getItem(bookKey()); restored = E.decode(raw);
+  try { raw = saves.getItem(bookKey()); restored = E.decode(raw);
     if (!!restored?.state.pairs !== geared) restored = null; } catch { storageAvailable = false; }
   let state = restored ? restored.state : E.create(window.BooplandFeed?.pick(E.LEVELS.length) ?? 0,geared);
   let completed = restored ? restored.completed : {};
@@ -36,7 +47,7 @@
     return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
   };
   function save() {
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(bookKey(), E.encode(state, completed)); storageAvailable = true; }
+    try { saves.setItem(bookKey(), E.encode(state, completed)); storageAvailable = true; }
     catch { storageAvailable = false; }
     $('save-note').textContent = (window.BooplandFeed?.saveNote ?? t(storageAvailable ? 'saved' : 'saveFailed'));
     $('save-note').classList.toggle('unsaved', !storageAvailable);
@@ -228,18 +239,20 @@
     }
   }
   $('gear-mode').onclick = () => {
-    save(); books.set(geared,{state,completed}); geared = !geared;
+    save(); books.set(geared,{state,completed,saved:storageAvailable}); geared = !geared;
     let book = books.get(geared);
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem(baseKey+'-mode',geared?'gears':'classic');
-      book ??= E.decode((window.BooplandFeed?.storage ?? localStorage).getItem(bookKey()));
+      (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(baseKey+'-mode',geared?'gears':'classic');
+    } catch {}
+    try {
+      if (!book || (book.saved && !window.BooplandFeed)) book=E.decode(saves.getItem(bookKey()));
     } catch {}
     if (!!book?.state.pairs !== geared) book = null;
     completed = book?.completed || {};
     state = book?.state || E.create(0,geared);
     selected = E.puzzle(state.level).source;
     pendingHint = highlighted = -1; showErrors = lockMode = reverseMode = false;
-    message = {key:'ready'}; closeDialogs(); render(); save();
+    message = {key:state.moves?'resumed':'ready'}; closeDialogs(); render(); save();
   };
   function previewPair(index) {
     index = Number(index);
@@ -271,13 +284,13 @@
     event.preventDefault(); setSelected(Number(tile.dataset.index)); perform({ type: 'lock', index: selected });
   });
   board.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
     const p = E.puzzle(state.level), row = Math.floor(selected / p.size), col = selected % p.size;
     const keys = { ArrowUp: [row - 1, col], ArrowRight: [row, col + 1], ArrowDown: [row + 1, col], ArrowLeft: [row, col - 1] };
     if (keys[event.key]) {
       event.preventDefault(); const [r, c] = keys[event.key];
       setSelected(Math.max(0, Math.min(p.size - 1, r)) * p.size + Math.max(0, Math.min(p.size - 1, c)), true); return;
     }
-    if (event.ctrlKey || event.altKey || event.metaKey) return;
     const key = event.key.toLowerCase();
     if (['enter',' ','q','f','u','z','h'].includes(key)) {
       event.preventDefault(); if (event.repeat) return;
@@ -297,7 +310,7 @@
   $('undo').addEventListener('click', () => perform({ type: 'undo' }));
   $('hint').addEventListener('click', () => perform({ type: 'hint' }));
   $('check').addEventListener('click', () => perform({ type: 'check' }));
-  $('help').addEventListener('click', () => openDialog('help-dialog'));
+  $('help').addEventListener('click', () => { openDialog('help-dialog'); $('help-dialog').scrollTop = 0; });
   $('levels').addEventListener('click', openLevels);
   $('chapter-select').addEventListener('change', () => {
     const chapter = Number($('chapter-select').value);

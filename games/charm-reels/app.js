@@ -3,25 +3,32 @@
  const E=window.CharmReels,I=window.BooplandI18n,A=window.CharmArt;
  const $=id=>document.getElementById(id),t=(key,values)=>I.t('charm.'+key,values),name=id=>t('name_'+id);
  const SAVE='boopland-charm-reels-v1';
+ if (!window.BooplandProgress) return;
+ const storage = window.BooplandProgress();
  let state=E.newGame('PAPER-012'),savedRun=false,damaged=false,storageOK=true,modalKind='',catalogTab='symbols',lastFocus=null;
- try {const raw=localStorage.getItem(SAVE);if(raw){const saved=E.restore(raw);if(saved){state=saved;savedRun=true;}else{damaged=true;localStorage.removeItem(SAVE);}}} catch {storageOK=false;}
+ try {const raw=storage.getItem(SAVE);if(raw){const saved=E.restore(raw);if(saved){state=saved;savedRun=true;}else{damaged=true;storage.removeItem(SAVE);}}} catch {storageOK=false;}
  const modal=$('modal');
  const RECORDS=SAVE+'-records';
  let records=[],chosen=state.route,draft=state.seed,tab='swap',first=-1,second=-1,review=-1;
  let from='',to='',returnTo='',pending=false;
- try{
-   const list=JSON.parse(localStorage.getItem(RECORDS));
-   if(Array.isArray(list))records=list.filter(r=>r&&typeof r.seed==='string'&&r.seed.length<=40&&typeof r.route==='string'&&Object.hasOwn(E.ROUTES,r.route)&&
+ function readRecords(){
+  try{
+   const list=JSON.parse((window.BooplandStorage ?? localStorage).getItem(RECORDS));
+   if(list===null)records=[];
+   else if(Array.isArray(list))records=list.filter(r=>r&&typeof r.seed==='string'&&r.seed.length<=40&&typeof r.route==='string'&&Object.hasOwn(E.ROUTES,r.route)&&
      ['chapters','stars','total'].every(k=>Number.isSafeInteger(r[k])&&r[k]>=0)&&r.chapters<=12&&r.stars<=12&&r.total<=1e9).slice(0,24);
- }catch{}
+  }catch{/* A damaged index never blocks a run. */}
+ }
+ readRecords();
  function best(seed,route){return records.find(r=>r.seed===seed&&r.route===route);}
  function remember(){
+   readRecords();
    const {seed,route,total,badges,history}=state;
    const r={seed,route,total,chapters:history.length,stars:badges.length};
    const old=best(seed,route);
    if(old&&(old.chapters>r.chapters || old.chapters===r.chapters&&(old.stars>r.stars||old.stars===r.stars&&old.total>=r.total)))return;
    records=[r,...records.filter(x=>x!==old)].slice(0,24);
-   try{localStorage.setItem(RECORDS,JSON.stringify(records));}catch{storageOK=false;}
+   try{(window.BooplandStorage ?? localStorage).setItem(RECORDS,JSON.stringify(records));}catch{storageOK=false;}
  }
  function bestText(r){
    return r?t('best')+' · '+r.chapters+'/12 · ★ '+r.stars+' · '+t('ink')+' '+r.total:'';
@@ -249,7 +256,7 @@
  $('collection').prepend(icon('book'));
  $('crank').innerHTML=A.crank;
  $('crank').onclick=()=>dispatch({type:state.phase==='select'?'reroll':'spin'});
- function save(){try{localStorage.setItem(SAVE,E.serialize(state));storageOK=true;savedRun=true;}catch{storageOK=false;}}
+ function save(){try{storage.setItem(SAVE,E.serialize(state));storageOK=true;savedRun=true;}catch{storageOK=false;}}
  function symbolDescription(id){
    const per=(id,n)=>t('per',{name:name(id),n});
    const both=(a,b,n)=>t('perEither',{a:name(a),b:name(b),n});

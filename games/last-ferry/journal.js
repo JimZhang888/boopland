@@ -11,7 +11,7 @@ const FerryJournal = (() => {
   let available = true;
   function read(k) {
     try {
-      const v=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(k));
+      const v=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(k));
       return v && typeof v==='object' && !Array.isArray(v) ? v : {};
     } catch(e) {
       if (!(e instanceof SyntaxError)) available=false;
@@ -21,7 +21,7 @@ const FerryJournal = (() => {
 
   const classic = read(legacy);
   const saved = read(key);
-  const pages = new Map();
+  const pages = new Map(), loadedDay=today();
   const dateKey = id => typeof id === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(id);
   const valid = id => Number.isInteger(id) && !!P.levels[id] || dateKey(id);
   let current = valid(saved.current) && (!dateKey(saved.current) || saved.current===today()) ? saved.current : 0;
@@ -32,7 +32,7 @@ const FerryJournal = (() => {
     const route = P.shortest(l);
     const par = route.length;
     const minimum = P.replay(l,route).spent;
-    const raw = saved.pages?.[id] || {};
+    const raw = (dateKey(id) ? read(key) : saved).pages?.[id] || {};
     const p = {id,l,par,minimum,best:0,oil:0,helped:raw.helped===true};
     const old = id<6 && classic[id];
     // Classic crossings are reversible, so any odd length >= par is possible.
@@ -73,8 +73,16 @@ const FerryJournal = (() => {
       };
     }
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data));
-      if (Object.keys(records).length) (window.BooplandFeed?.storage ?? localStorage).setItem(legacy,JSON.stringify(records));
+      const day=today();
+      if(day!==loadedDay && !data.pages[day]){
+        const peer=read(key);
+        if(peer.pages?.[day]){
+          data.pages[day]=peer.pages[day];
+          if(dateKey(id) && peer.current===day)data.current=day;
+        }
+      }
+      (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key,JSON.stringify(data));
+      if (Object.keys(records).length) (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(legacy,JSON.stringify(records));
       available=true;
     } catch { available=false; }
   }

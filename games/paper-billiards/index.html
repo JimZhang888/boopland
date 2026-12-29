@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f1e6">
   <title data-i18n="billiards.pageTitle">纸上台球 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="7"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="8"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
   <link rel="stylesheet" href="../../assets/paper-trial.css">
   <link rel="stylesheet" href="../../assets/game-pace.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=9afc2c1db301">
   <main class="game-shell">
     <header class="topbar">
       <a class="back" href="../../games.html" data-i18n-label="common.back" title="返回大厅"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h13"/></svg><span data-i18n="common.back">返回大厅</span></a>
@@ -30,13 +30,13 @@
       <div class="score-stats"><div><small data-i18n="billiards.pots">进球</small><strong><span id="pots">0</span><i>/15</i></strong></div><div><small data-i18n="billiards.shots">杆数</small><strong id="shots">0</strong></div><div class="best-stat"><small data-i18n="billiards.best">最佳杆数</small><strong id="best">—</strong></div></div>
     </section>
     <section class="stage" id="stage" data-i18n-label="billiards.table">
-      <canvas id="game" tabindex="0" data-i18n-label="billiards.canvas" data-i18n="billiards.canvas">点击瞄准，调整力度后击球。</canvas>
+      <canvas id="game" data-drag-input="pointer" tabindex="0" data-i18n-label="billiards.canvas" data-i18n="billiards.canvas">点击瞄准，调整力度后击球。</canvas>
       <div class="overlay" id="overlay" hidden><div class="result-card"><img class="result-mark" src="cover.svg" alt=""><p class="eyebrow" id="result-kicker"></p><h2 id="result-title"></h2><p id="result-description"></p><p id="result-run" hidden></p><button class="primary" id="result-action"></button></div></div>
     </section>
     <section class="shot-panel" data-i18n-label="billiards.controls">
       <div class="shot-info"><div class="status-line"><span id="status-dot"></span><p id="status" role="status" aria-live="polite"></p><strong id="run" hidden></strong></div><div class="ball-tray" id="ball-tray" role="group" data-i18n-label="billiards.pick"></div></div>
       <div class="shot-controls">
-        <div class="fine-aim"><button id="aim-left" class="icon-button" data-i18n-label="billiards.aimLeft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 17Q19 5 5 10m4-6-5 6 7 3"/></svg></button><span><small data-i18n="billiards.aim">微调</small><output id="angle-value">0.00°</output></span><button id="aim-right" class="icon-button" data-i18n-label="billiards.aimRight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17Q5 5 19 10m-4-6 5 6-7 3"/></svg></button></div>
+        <div class="fine-aim"><button id="aim-left" data-drag-input="pointer" class="icon-button" data-i18n-label="billiards.aimLeft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 17Q19 5 5 10m4-6-5 6 7 3"/></svg></button><span><small data-i18n="billiards.aim">微调</small><output id="angle-value">0.00°</output></span><button id="aim-right" data-drag-input="pointer" class="icon-button" data-i18n-label="billiards.aimRight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17Q5 5 19 10m-4-6 5 6-7 3"/></svg></button></div>
         <button class="tip-trigger" id="tip-open" type="button" aria-haspopup="dialog" aria-controls="dialog"><span class="tip-mini" aria-hidden="true"></span><span data-i18n="billiards.tip">击点</span></button>
         <label class="power-control" for="power"><span><small data-i18n="billiards.power">击球力度</small><output id="power-value">70%</output></span><input id="power" type="range" min="5" max="100" value="70"></label>
         <button class="primary strike" id="strike"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="m1 17 17-6 .7 2L2 20Z" fill="#e5b478"/><circle cx="26" cy="10" r="5" fill="#fff2ce"/><path d="m29 2 2-2m2 5 3-1m-3 6h3"/></svg><span id="strike-label" data-i18n="billiards.strike">击球</span></button>
@@ -50,7 +50,7 @@
       <div class="tip-map">
         <button class="tip-high" data-tip-high="1" data-i18n="billiards.follow">高杆</button>
         <button class="tip-left" data-tip-side="-1" data-i18n="billiards.leftSpin">左塞</button>
-        <div class="tip-pad" id="tip-pad" tabindex="0" role="group" data-i18n-label="billiards.tipTitle" aria-describedby="tip-help tip-readout"><i class="tip-ring" aria-hidden="true"></i></div>
+        <div class="tip-pad" id="tip-pad" data-drag-input="pointer" tabindex="0" role="group" data-i18n-label="billiards.tipTitle" aria-describedby="tip-help tip-readout"><i class="tip-ring" aria-hidden="true"></i></div>
         <button class="tip-right" data-tip-side="1" data-i18n="billiards.rightSpin">右塞</button>
         <button class="tip-low" data-tip-high="-1" data-i18n="billiards.draw">低杆</button>
       </div>
@@ -61,8 +61,9 @@
     <div id="help-content"><img class="aim-example" src="cover-play.webp" alt=""><h3 data-i18n="billiards.controls"></h3><p data-i18n="billiards.helpGuide"></p><p data-i18n="billiards.helpAim"></p><p data-i18n="billiards.helpTip"></p><p data-i18n="billiards.helpKeys"></p><h3 data-i18n="billiards.solo"></h3><p data-i18n="billiards.helpSolo"></p><h3 data-i18n="billiards.versus"></h3><p data-i18n="billiards.helpVersus"></p><p data-i18n="billiards.helpFoul"></p><p data-i18n="billiards.helpEight"></p></div>
     <div id="confirm-content" hidden><p data-i18n="billiards.confirmText"></p><div class="dialog-actions"><button class="secondary" id="cancel" data-i18n="billiards.cancel"></button><button class="primary" id="confirm" data-i18n="billiards.newGame"></button></div></div>
   </dialog>
-  <script src="../../i18n.js"></script><script src="translations.js"></script><script src="engine.js"></script><script src="scene.js"></script><script src="../../assets/game-pace.js" data-shot></script>
-  <script src="../../assets/paper-trial.js"></script>
-  <script src="game.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="translations.js?v=6f82757f66fe"></script><script src="engine.js"></script><script src="scene.js"></script><script src="../../assets/game-pace.js?v=d99ee3326310" data-shot="stroke"></script>
+  <script src="../../assets/paper-trial.js?v=875f0c099681"></script>
+  <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="game.js?v=cf2e367e80d9"></script>
 </body>
 </html>

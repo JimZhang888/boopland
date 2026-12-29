@@ -1,5 +1,12 @@
 Folio(
-  { art: 'bunny bull bell', icon: 'bull', h: 591, drag: true, onPress: ['dodge', 'now'] },
+  {
+    art: 'bunny bull bell', icon: 'bull', h: 591, drag: true, onPress: ['dodge', 'now'],
+    accepts({ state, target, run }, level, { list, point, index }) {
+      return point(state?.origin) && list(state.bells, point) && point(target) &&
+        index(state.left, level.left + 1) && index(state.hearts, level.hearts + 1) &&
+        (!run || (Number.isFinite(run.v) && Number.isFinite(run.wind) && Number.isFinite(run.jumpAt)));
+    },
+  },
   (F, l, index, data) => {
     const {
       c,
@@ -222,6 +229,22 @@ Folio(
       );
     }
     return {
+      keys: [
+        ['← ↑ ↓ →', 'aimKey'], ['Shift', 'adjustKey'],
+        ['Space', 'wave', 'dodge'], ['P', 'pause', 'resume'],
+      ],
+      key(code, { confirm, fine }) {
+        if (ended()) return;
+        if (confirm) act();
+        else if (code === 'Escape' && run && !paused) paused = true;
+        else if (code === 'KeyP') return F.activate('pause', 'resume');
+        else if (!run && F.direction(code)) {
+          const d = F.direction(code);
+          aim(target.map((v, i) => v + (fine ? 1 : 12) * d[i]));
+        } else return false;
+        return true;
+      },
+      inProgress: () => run || s.left !== l.left || F.dist(target, index === 0 ? [445, 151] : [320, 254]) > 0.01,
       save: () => ({ state: s, target, run, notice, lastMark }),
       down(p) {
         tappedRun = !!run;
@@ -243,12 +266,6 @@ Folio(
       ui,
       draw: paint,
       tick,
-      key: (k) => {
-        if (k === 'Space' && !ended()) {
-          act();
-          return true;
-        }
-      },
       pause: () => {
         if (run) paused = true;
       },

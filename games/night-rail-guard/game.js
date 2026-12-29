@@ -88,20 +88,21 @@
       (v.status!=='break'||!!R.nights[v.n].waves[v.w+1]);
   }
   try{
-    const saved=JSON.parse((feed?.storage??localStorage).getItem(key));
+    const saved=JSON.parse((feed?.storage??window.BooplandStorage??localStorage).getItem(key));
     const v=saved?.state;
+    marks=marks.map((_,i)=>[1,2,3].includes(saved?.marks?.[i])?saved.marks[i]:0);
+    muted=!!saved?.muted;
+    speed=[1,2,3].includes(saved?.speed)?saved.speed:1;
     if(valid(v)) {
       checkpoint=JSON.stringify(v);lastTick=v.time;
-      state=v; muted=!!saved.muted;
-      marks=marks.map((_,i)=>[1,2,3].includes(saved.marks?.[i])?saved.marks[i]:0);
-      speed=[1,2,3].includes(saved.speed)?saved.speed:1;
+      state=v;
     }
   }catch{}
   function save(reason='action'){
     // Passive checkpoints never take ownership back from a newer tab.
     if(reason==='auto' && lastTick===state.time)return;
     try{
-      const store=feed?.storage??localStorage;
+      const store=feed?.storage??window.BooplandStorage??localStorage;
       let latest;
       try{latest=JSON.parse(store.getItem(key));}catch{}
       const current=valid(latest?.state);
@@ -115,6 +116,7 @@
       const keep=other&&(reason==='audio'||reason==='speed');
       const data=keep?latest.state:state;
       store.setItem(key,JSON.stringify({state:data,marks,muted,speed}));
+      saving=true;
       if(!keep){checkpoint=JSON.stringify(state);lastTick=state.time;}
     }catch{saving=false;}
   }
@@ -194,7 +196,7 @@
   }
   function update(){
     const s=state;
-    dirty=true; queueKey='';
+    dirty=true; queueKey='';wake();
     txt($('night').querySelector('b'),t('night',{n:s.n+1}));
     txt($('wave'),t('wave',{w:(s.w+1)+'/'+R.nights[s.n].waves.length}));
     $('cars').replaceChildren(pic('w'+s.kit[2]),pic('w'+s.kit[1]),pic('e'+s.kit[0]));
@@ -344,6 +346,7 @@
     enableSound(); if(e.target.closest('button')&&!e.target.closest('#audio,#tracks'))sound('tap');
   });
   document.addEventListener('keydown',e=>{
+    if(e.key===' '&&e.target.closest?.('a,button'))return;
     if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
     enableSound();
     if(e.key==='Escape'){if(modal&&!stages.includes(modal))closeMenu();else if(!modal&&status()==='run')go();return;}
@@ -362,8 +365,9 @@
     last=0;update();
     if(audio?.state==='running')audio.suspend().catch(()=>{});
   }
+  window.addEventListener('blur',suspend);
   window.addEventListener('pagehide',suspend);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else last=0;});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else {last=0;wake();}});
   const board=$('board');
   function size(){
     const w=$('field').clientWidth,h=$('field').clientHeight;
@@ -377,7 +381,15 @@
   }
   function render(){if(board.width&&board.height)A.board(board,state,t,clock,reduced.matches,fx);dirty=false;}
   let painted=0;
+  let scheduled=false,idleTimer=0;
+  function wake(){
+    if(scheduled||document.hidden)return;
+    if(idleTimer){clearTimeout(idleTimer);idleTimer=0;}
+    scheduled=true;
+    requestAnimationFrame(frame);
+  }
   function frame(now){
+    scheduled=false;
     const delta=last?R.clamp(now-last,0,160):0;last=now;
     if(!document.hidden&&!modal&&!paused){
       clock+=delta;
@@ -399,10 +411,12 @@
       }else if(!reduced.matches&&now-painted>=70)dirty=true;
     }
     if(dirty){render();painted=now;}
-    requestAnimationFrame(frame);
+    if(document.hidden||modal||paused)return;
+    if(status()==='run')wake();
+    else if(!reduced.matches)idleTimer=setTimeout(wake,65);
   }
+  reduced.addEventListener('change',()=>{dirty=true;wake();});
   update();size();
   new ResizeObserver(size).observe($('field'));
   if(stages.includes(status()))open(status());
-  requestAnimationFrame(frame);
 })();

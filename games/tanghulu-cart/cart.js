@@ -2,11 +2,20 @@
 "use strict";
 const K=Kitchen, $=q=>document.querySelector(q), el=id=>document.getElementById(id);
 const t=(key,v)=>BooplandI18n.t("tanghulu."+key,v);
+if(!window.BooplandProgress)return;
+const localProgress=window.BooplandProgress({
+  merge(next,other,before){
+    const latest=K.restore(other);
+    next.best=Math.max(next.best,latest.best);
+    next.unlocked=Math.max(next.unlocked,latest.unlocked);
+    if(JSON.stringify(next.book)===JSON.stringify(before.book||[]))next.book=latest.book;
+  }
+});
 const key="boopland:tanghulu-cart:1";
 let s=K.fresh(),local=true;
-try{s=K.restore(JSON.parse(localStorage.getItem(key)))}catch(e){if(e.name!=="SyntaxError")local=false}
+try{s=K.restore(JSON.parse(localProgress.getItem(key)))}catch(e){if(e.name!=="SyntaxError")local=false}
 let w,o,selected=null,modal="",hold=null,raf=0,last=0,active=false,history=[],notice,focusBack;
-const save=()=>{try{localStorage.setItem(key,JSON.stringify(s))}catch{local=false}};
+const save=()=>{try{localProgress.setItem(key,JSON.stringify(s));local=true;}catch{local=false}};
 const icon=(name,alt="",cls="")=>'<img class="'+cls+'" draggable="false" alt="'+alt+'" src="'+name+'.webp">';
 const fruit=i=>icon("f"+i,t("f"+i),"fruit");
 const coin='<i class="coin" aria-hidden="true"></i>';
@@ -334,6 +343,7 @@ document.addEventListener("click",e=>{
   perform(a);
 });
 document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.key==="Escape"){panel(modal?"":"pause");return}
   if(!modal&&!hold&&e.target.id==="wheel"&&["ArrowLeft","ArrowRight"].includes(e.key)){
     e.preventDefault();K.rotate(w,(e.key==="ArrowLeft"?-1:1)/12);rollView();save()

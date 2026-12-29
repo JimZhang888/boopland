@@ -1,6 +1,6 @@
 {
   "title": "异样回廊",
-  "description": "穿过四座手绘回廊，记住寻常细节，辨认三十二种悄然变化。",
+  "description": "巡过六座手绘回廊，辨认晨昏里的一处或两处变化，也别错过平静无事的一轮。",
   "path": "./games/corridor-anomalies/index.html",
   "category": "解谜",
   "color": "#fdf1dc",
@@ -8,43 +8,43 @@
   "locales": {
     "en": {
       "title": "The Odd Passage",
-      "description": "Explore four hand-drawn corridors, remember ordinary details and spot thirty-two quiet changes."
+      "description": "Patrol six illustrated corridors. Spot one or two changes, or walk on when all is quiet."
     },
     "ja": {
       "title": "異変の回廊",
-      "description": "手描きの四つの回廊を巡り、いつもの景色に潜む三十二の変化を見つけよう。"
+      "description": "手描きの六つの回廊を巡り、1か所か2か所の変化を探そう。何もなければそのまま進もう。"
     },
     "ko": {
       "title": "이상한 회랑",
-      "description": "손으로 그린 네 회랑을 살피며 익숙한 풍경 속 서른두 가지 변화를 찾아보세요."
+      "description": "손으로 그린 회랑 여섯 곳에서 한두 곳의 변화를 찾고, 그대로라면 전진하세요."
     },
     "fr": {
       "title": "Le Passage insolite",
-      "description": "Explorez quatre couloirs dessinés à la main et repérez trente-deux changements dans leurs détails familiers."
+      "description": "Parcourez six galeries dessinées à la main. Repérez un ou deux écarts, ou avancez si rien n’a changé."
     },
     "de": {
       "title": "Der seltsame Gang",
-      "description": "Erkunde vier handgezeichnete Gänge und entdecke zweiunddreißig Veränderungen in vertrauten Details."
+      "description": "Erkunde sechs gezeichnete Gänge. Finde eine oder zwei Änderungen oder geh weiter, wenn alles gleich ist."
     },
     "es": {
       "title": "El pasaje extraño",
-      "description": "Explora cuatro pasillos dibujados a mano y descubre treinta y dos cambios en sus detalles cotidianos."
+      "description": "Recorre seis pasillos ilustrados. Detecta uno o dos cambios, o avanza si todo sigue igual."
     },
     "pt-BR": {
       "title": "O corredor estranho",
-      "description": "Explore quatro corredores desenhados à mão e perceba trinta e duas mudanças em detalhes familiares."
+      "description": "Patrulhe seis corredores ilustrados. Ache uma ou duas mudanças ou avance se tudo estiver igual."
     },
     "vi": {
       "title": "Hành lang kỳ lạ",
-      "description": "Tuần tra 6 hành lang được minh họa. Đi tìm một hay hai thay đổi, hoặc đi tiếp khi mọi thứ im lặng."
+      "description": "Tuần tra sáu hành lang vẽ tay, tìm một hoặc hai thay đổi giữa sáng và chiều. Có những lượt mọi thứ vẫn yên bình."
     },
     "tr": {
       "title": "Tuhaf koridor",
-      "description": "Altı koridorda devriye gez. Bir ya da iki değişiklik fark et, ya da her şey sessiz olduğunda yürü."
+      "description": "Elle çizilmiş altı koridorda devriye gez. Sabah ve akşam arasında bir veya iki değişiklik bul. Bazen her şey yolundadır."
     },
     "id": {
       "title": "Lorong Aneh",
-      "description": "Patroli enam koridor yang digambarkan. Perhatikan satu atau dua perubahan, atau berjalan ketika semuanya tenang."
+      "description": "Patroli enam lorong bergambar tangan. Temukan satu atau dua perubahan antara pagi dan senja. Kadang semuanya tetap sama."
     },
     "zh-TW": {
       "title": "異樣迴廊",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Странный коридор",
-      "description": "Патрулирование шести иллюстрированных коридоров. Отметьте одну или две изменения или продолжайте, когда все тихо."
+      "description": "Обойдите шесть рисованных галерей. Заметьте одно или два изменения между утром и вечером. Иногда всё остаётся на месте."
     },
     "it": {
       "title": "Strano corridoio",
-      "description": "Pattuglia sei corridoi illustrati. Individua uno o due cambiamenti, o prosegui quando tutto è tranquillo."
+      "description": "Percorri sei gallerie disegnate a mano. Trova una o due differenze tra alba e tramonto. A volte nulla è cambiato."
     }
   }
 }

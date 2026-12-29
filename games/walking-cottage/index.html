@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fbf6e9">
 <title data-i18n="title">推着小屋走</title>
-<script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="7" data-random-start></script>
 <script defer src="../../analytics.js"></script>
 <link rel="icon" href="../../favicon.png" type="image/png">
 </head>
 <body>
-<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="game.css?v=9ccdc95414a2">
 <svg id="palette" width="0" height="0" aria-hidden="true"></svg>
 <main>
   <header>
@@ -29,7 +29,7 @@
       <span id="best"></span>
     </div>
   </section>
-  <div id="stage">
+  <div id="stage" data-drag-input="pointer">
     <figure id="room">
       <figcaption><span data-i18n="inside"></span></figcaption>
       <svg id="inside" role="img" data-i18n-label="inside"><g></g><g></g></svg>
@@ -50,11 +50,12 @@
   <h2 id="heading"></h2>
   <div id="content"></div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="locales.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="locales.js?v=4a1e083ef689"></script>
 <script src="engine.js"></script>
 <script src="levels.js"></script>
 <script src="art.js"></script>
-<script src="game.js"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="game.js?v=93f109c72b17"></script>
 </body>
 </html>

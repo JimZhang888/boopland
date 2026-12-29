@@ -9,12 +9,19 @@
   const jar=()=>icon("jar",24,22), drop=()=>icon("drop",15,11);
   const flower=(k,w=35)=>icon("flower"+k,w);
   const portrait=(i,w=44)=>icon("bee"+i,w);
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    merge(next,other){
+      if(next.day===1&&next.total===0&&next.best===0&&next.yearBest===0)return;
+      for(const k of ['best','yearBest'])if(Number.isSafeInteger(other[k])&&other[k]<=1e9)next[k]=Math.max(next[k],other[k]);
+    }
+  });
   const storage="boopland:honeybee-garden:v1";
   const colors=["#99631b","#b95342","#287685"];
   const reduced=matchMedia("(prefers-reduced-motion:reduce)");
   let s;
-  try{s=G.load(localStorage.getItem(storage))}catch{s=G.fresh()}
-  function save(){try{localStorage.setItem(storage,JSON.stringify(s))}catch{}}
+  try{s=G.load(localProgress.getItem(storage))}catch{s=G.fresh()}
+  function save(){try{localProgress.setItem(storage,JSON.stringify(s))}catch{}}
   let active=0,seed=-1,drag=null,flight=null,forecast,report=null,modal="",note="",noteTimer;
   let speed=1,frame=0;
   const ui=$("dialog"),map=$("#map");
@@ -198,7 +205,7 @@
   map.addEventListener("pointercancel",cancelDrag);
   map.addEventListener("keydown",e=>{
     const k=e.target.dataset.bed;
-    if(k!==undefined&&["Enter"," "].includes(e.key)){
+    if(k!==undefined&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&["Enter"," "].includes(e.key)){
       e.preventDefault();chooseBed(+k);
       $('#plants [data-bed="'+k+'"]').focus();
     }
@@ -257,15 +264,17 @@
       html='<p>'+t("confirm")+'</p>'+full("cancel","data-dismiss")+'<button class="full" data-confirm>'+t("reset")+'</button>';
     }else if(modal==="report"){
       const p=report;
+      html='<div class="harvest">';
       if(s.win===p.day)html+='<div class="prize">★ '+t("earn")+' · '+t("day",{n:p.day})+'</div>';
       html+='<div class="shopline"><span>'+drop()+' '+p.nectar+'</span>→<span>'+jar()+' +'+p.jars+'</span><span>'+drop()+' '+s.wax+'/'+G.rate(s)+'</span></div>';
       for(const [id,n] of p.honey.entries())html+=line(portrait(id),t("job"+Number(s.bees[id].pollen)),drop()+' +'+n);
       if(p.pair)html+=line(flower(p.pair[0])+"→"+flower(p.pair[1]),t("order"),jar()+" +"+p.bonus);
+      html+='</div><div class="outlook">';
       if(p.unlocked.length)html+='<div class="flowers"><b>'+t("new")+'</b>'+p.unlocked.map(k=>'<span>'+flower(k)+name(k)+'</span>').join("")+'</div>';
       if(!s.win)html+=stamps;
       if(p.yearEnd)html+='<p class="prize">'+t("yearly")+' · '+p.yearTotal+' ★ '+s.yearBest+'</p>';
       html+='<p>'+t("total")+' '+s.total+'/'+G.target+' · '+t("book")+' '+G.count(s)+'/13</p>';
-      html+='<p>'+t("tomorrow")+' · '+season(G.season(s))+' · '+weather(s)+'</p>'+full("next","data-dismiss");
+      html+='<p>'+t("tomorrow")+' · '+season(G.season(s))+' · '+weather(s)+'</p>'+full("next","data-dismiss")+"</div>";
     }
     $("#page").innerHTML=html;
   }
@@ -343,6 +352,7 @@
     cancelDrag();if(flight&&!flight.paused)pause();save();
   }
   document.addEventListener("visibilitychange",()=>{if(document.hidden)suspend()});
+  window.addEventListener("blur",()=>{if(flight&&!flight.paused)suspend()});
   window.addEventListener("pagehide",suspend);
   window.addEventListener("boopland:languagechange",()=>{draw();if(ui.open)panel()});
   draw();

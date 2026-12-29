@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Ga điều phối tàu",
-      "description": "Lùi lại để thu thập xe ngựa, sử dụng đường ray dự phòng để phân loại chúng và giao mỗi đơn hàng cho cờ của nó. Thử 72 câu đố và chạy mỗi ngày."
+      "description": "Lùi tàu để móc toa, dùng đường ray trống đổi thứ tự rồi đưa các toa về đúng cờ. Thử 72 màn và đơn dồn toa hằng ngày."
     },
     "tr": {
       "title": "Tren istasyonu",
-      "description": "Vagonları toplamak için geri çekil, onları ayırmak için yedek rayları kullan ve her emri bayrağına teslim et. 72 puzzle ve günlük bir koşu dene."
+      "description": "Renkli vagonları geri giderek bağla. Boş hatlarda sıralamayı değiştir ve vagonları bayrağa teslim et. 72 bölüm ve günlük görev seni bekliyor."
     },
     "id": {
       "title": "Stasiun Langsir",
-      "description": "Back up untuk mengumpulkan kereta, gunakan rel cadangan untuk memisahkan mereka dan mengirimkan setiap pesanan ke benderanya. Coba 72 teka-teki dan lari sehari-hari."
+      "description": "Mundur untuk menggandeng gerbong. Ubah urutan lewat jalur kosong dan antar gerbong ke bendera. Coba 72 level dan tugas langsir harian."
     },
     "zh-TW": {
       "title": "小小編組站",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Сортировочная станция",
-      "description": "Задняя часть, чтобы собрать вагоны, использовать запасные треки, чтобы сортировать их и доставить каждый заказ к своему флагу. Попробуйте 72 головоломки и ежедневный запуск."
+      "description": "Сдай назад за цветными вагонами, поменяй порядок на свободном пути и доставь их к флагу. Пройди 72 уровня и ежедневное задание."
     },
     "it": {
       "title": "Scalo ferroviario",
-      "description": "Fai marcia indietro per raccogliere i carri, usa i binari di scorta per ordinarli e consegnare ogni ordine alla sua bandiera. Prova 72 puzzle e una corsa giornaliera."
+      "description": "Fai retromarcia per agganciare i vagoni. Usa i binari vuoti per riordinarli e portali alle bandiere. Prova 72 livelli e la manovra del giorno."
     }
   }
 }

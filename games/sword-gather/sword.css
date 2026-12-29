@@ -125,7 +125,7 @@ h2 { font-size:23px; }
 #list h3:first-child { margin-top:1px; }
 .levels { display:grid; grid-template-columns:repeat(8,1fr); gap:6px; }
 .levels.daily { grid-template-columns:repeat(5,1fr); }
-.levels button { position:relative; font-size:16px; padding:0; flex-direction:column; gap:1px; line-height:1; }
+.levels button { scroll-margin-block:7px; position:relative; font-size:16px; padding:0; flex-direction:column; gap:1px; line-height:1; }
 .levels small { font-size:12px; color:#a7661e; letter-spacing:-1px; }
 .options { display:flex; gap:8px; margin:9px 0; flex-wrap:wrap; }
 .options button { flex:1 1 auto; }

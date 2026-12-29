@@ -29,6 +29,27 @@ test('one collision consumes two cats and awards one larger cat exactly once', (
   advance(g, 3); assert.equal(g.score, 20);
 });
 
+test('the first level 5 grants one push, then two merges in one drop recharge it', () => {
+  const g = fresh();
+  Object.assign(g, { paws: true, charge: 0, unlockedPaw: false, dropMerges: 0 });
+  add(g, 3, 180, 450); add(g, 3, 245, 450);
+  advance(g, .2);
+  assert.equal(g.highest, 4); assert.equal(g.charge, 1);
+  assert.equal(E.nudge(g, E.RIGHT, 1), false);
+  assert.equal(g.charge, 1);
+  assert.equal(E.nudge(g, 210, 1), true);
+  assert.equal(E.nudge(g, 210, 1), false);
+
+  g.cats = []; g.dropMerges = 0;
+  add(g, 3, 180, 450); add(g, 3, 245, 450);
+  advance(g, .2);
+  assert.equal(g.charge, 0);
+  add(g, 0, 80, 400); add(g, 0, 108, 400);
+  advance(g, .2);
+  assert.equal(g.charge, 1);
+  assert.equal(g.dropMerges, 2);
+});
+
 test('three simultaneous matching contacts cannot reuse the same cat', () => {
   const g = fresh(); [200, 220, 240].forEach(x => add(g, 0, x, 515));
   E.advance(g, 1 / 120);

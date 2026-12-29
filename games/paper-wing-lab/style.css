@@ -119,3 +119,9 @@ dialog::backdrop{background:#36352466}
  #panel{gap:4px;padding:4px 10px 8px}
 }
 @media(max-width:349px){#mini{width:44px}#goal{font-size:14px}#rank{font-size:15px}#code{font-size:13px;padding:4px 7px}.row button{font-size:12px}.row>span{font-size:13px}}
+:root:is(:lang(ru), :lang(es)) :is(h1,h2){font-family:Georgia,serif}
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+@media(max-width:370px){
+ .slot .actions{gap:5px}
+ .slot .actions button{flex:1 1 auto;padding-inline:3px;font-size:14px}
+}

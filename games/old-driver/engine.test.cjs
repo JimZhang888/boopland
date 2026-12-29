@@ -137,6 +137,9 @@ test('fourteen languages cover every static and dynamic key', () => {
   Object.entries(messages).forEach(([language, dictionary]) => {
     assert.deepEqual(Object.keys(dictionary).sort(), keys, language);
     for (const key of keys) assert.equal(typeof dictionary[key], 'string');
+    const limit = E.levels.reduce((sum, level) => sum + 3 * level.lines.length, 0);
+    const total = dictionary.total.replace('{stars}', '24').replace('{limit}', String(limit));
+    assert(total.includes('24 / ' + limit), language + ' ' + total);
   });
   const html = fs.readFileSync(`${__dirname}/index.html`, 'utf8');
   for (const [, key] of html.matchAll(/data-i18n(?:-label)?="driver\.([^"]+)"/g)) assert(keys.includes(key), key);

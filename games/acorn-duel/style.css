@@ -211,3 +211,25 @@ h2 {font:700 24px/1.1 var(--hand)}
 @media(prefers-reduced-motion:reduce) {
  *,*::after,*::before {animation:none!important; transition:none!important}
 }
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }
+
+#sheet {
+  inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  max-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);
+  max-height: min(92dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
+}
+#sheet[open] {display:flex;flex-direction:column;overflow:hidden}
+#sheet .head {flex:none}
+#sheet #contents {min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 4px 4px;margin:0 -4px -4px}
+@media(min-width:520px) and (max-height:465px) {
+  #sheet:has(.tabs) {width:min(95vw,620px);padding-bottom:8px}
+  #sheet:has(.tabs) .head {padding-block:2px}
+  #contents .tabs {margin:0}
+  #contents:has(.tabs) p {margin:5px 0 6px}
+  #contents:has(.tabs) .small {margin:6px 0 0}
+  #levels {grid-template-columns:repeat(8,1fr);gap:5px}
+  #daily {margin-top:8px}
+}
+@media(min-width:690px) and (max-height:465px) {
+  #levels {grid-template-columns:repeat(12,1fr)}
+}

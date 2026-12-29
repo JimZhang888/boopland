@@ -11,12 +11,18 @@
   const bestKey = 'boopland-paper-snake-best-v1';
   let best = {}, selectedSpeed = 'normal', sound = false, audioContext;
   let frame = 0, previousTime = 0, size = 0, bestAtStart = 0, burst = null, pointer = null;
-  try {
-    const saved = JSON.parse(localStorage.getItem(bestKey));
-    for (const mode of ['slow', 'normal', 'fast', 'rush']) {
-      best[mode] = Number.isInteger(saved?.[mode]) && saved[mode] >= 0 && saved[mode] <= 3970 ? saved[mode] : 0;
-    }
-  } catch { /* A private or file:// session can still play with in-memory records. */ }
+  const scoreStorage = () => (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage);
+  let pendingBest = false;
+  function mergeBest() {
+    try {
+      const saved = JSON.parse(scoreStorage().getItem(bestKey));
+      for (const mode of ['slow', 'normal', 'fast', 'rush']) {
+        const value = saved?.[mode];
+        if (Number.isInteger(value) && value >= 0 && value <= 3970) best[mode] = Math.max(best[mode] || 0, value);
+      }
+    } catch { /* Keep the best for each speed in memory. */ }
+  }
+  mergeBest();
   if (!context) {
     $('overlay-title').textContent = t('unavailable');
     startButton.disabled = true;
@@ -26,9 +32,12 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const announce = message => { $('announcement').textContent = message; };
   function saveBest() {
-    if (game.score <= (best[game.speed] || 0)) return;
-    best[game.speed] = game.score;
-    try { localStorage.setItem(bestKey, JSON.stringify(best)); } catch { /* Best remains for this visit. */ }
+    const score = game.score || 0;
+    if (!pendingBest && score <= (best[game.speed] || 0)) return;
+    mergeBest();
+    if (score > (best[game.speed] || 0)) best[game.speed] = score;
+    try { scoreStorage().setItem(bestKey, JSON.stringify(best)); pendingBest = false; }
+    catch { pendingBest = true; }
   }
   function unlockAudio() {
     if (!sound) return;
@@ -83,7 +92,7 @@
     if (game.status === 'over') { title = 'over'; description = game.reason; action = 'again'; }
     if (game.status === 'won') { title = 'won'; description = 'wonDesc'; action = 'again'; }
     $('overlay-title').textContent = t(title);
-    $('overlay-description').textContent = t(description);
+    $('overlay-description').textContent = t(description) + (pendingBest ? ' · ' + BooplandI18n.t('common.sessionOnly') : '');
     $('overlay-kicker').hidden = game.score <= bestAtStart || $('result').hidden;
     art.sketch($('sketch'), game.status, game.reason);
     $('result').textContent = t('result', { score: game.score, apples: game.score / 10 });
@@ -143,6 +152,7 @@
     else { previousTime=0; if(document.activeElement===canvas)startButton.focus({preventScroll:true}); }
   }
   function begin() {
+    if (pendingBest) saveBest();
     unlockAudio();stopLoop();burst=null;announce('');
     if(game.status==='paused')game.resume();
     else {bestAtStart=best[selectedSpeed]||0;game.start(selectedSpeed);tone('start');}
@@ -186,7 +196,7 @@
     game.turn(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
     pointer.x=event.clientX;pointer.y=event.clientY;
   });
-  const releasePointer=()=>{pointer=null;};
+  const releasePointer=event=>{if(pointer?.id===event.pointerId)pointer=null;};
   canvas.addEventListener('pointerup',releasePointer);canvas.addEventListener('pointercancel',releasePointer);canvas.addEventListener('lostpointercapture',releasePointer);
   $('help').addEventListener('click',()=>{pause();dialog.showModal();});
   $('close-help').addEventListener('click',()=>dialog.close());$('help-done').addEventListener('click',()=>dialog.close());

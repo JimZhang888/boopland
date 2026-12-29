@@ -124,7 +124,7 @@ body button.primary:enabled:hover { background-color:#254b50; }
 #timeline button:disabled,#mark:disabled { opacity:.5; }
 #curtain { text-align:center;align-self:center;max-width:460px;padding:clamp(16px,4vh,40px);display:grid;gap:12px;justify-items:center; }
 #passArt { width:min(180px,26vh); }
-dialog { width:min(495px,calc(100% - 18px));max-height:calc(100dvh - 16px);padding:20px;border:1px solid #788c80;color:var(--ink); }
+dialog { width:min(495px,calc(100% - 18px));max-height:calc(100dvh - max(16px,env(safe-area-inset-top) + env(safe-area-inset-bottom)));padding:20px;border:1px solid #788c80;color:var(--ink); }
 dialog::backdrop { background:#263d4261; }
 dialog p { white-space:pre-line;font-size:15px;line-height:1.48;margin:12px 0; }
 .dialog-actions { justify-content:flex-end;align-items:center;position:sticky;bottom:-20px;background:url("../../assets/game-grain.svg"),var(--folio);padding-block:6px; }
@@ -310,3 +310,4 @@ dialog p { white-space:pre-line;font-size:15px;line-height:1.48;margin:12px 0; }
 @media(max-height:480px) and (orientation:landscape) {
   .choices.map button { min-height:44px; }
 }
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }

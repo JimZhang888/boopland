@@ -5,8 +5,9 @@
   const escape = str => String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   const SAVE = 'boopland-dice-jianghu-v1', BEST = 'boopland-dice-jianghu-best';
   let stored = true;
-  const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
-  const write = (key, value) => { try { localStorage.setItem(key, value); } catch { stored = false; } };
+  const pending = new Set();
+  const read = key => { try { return (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key); } catch { return null; } };
+  const write = (key, value) => { try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key, value); pending.delete(key); } catch { pending.add(key); } stored = !pending.size; };
   const seed = () => window.crypto?.getRandomValues ? crypto.getRandomValues(new Uint32Array(1))[0] : Date.now();
   const saved = E.restore(read(SAVE));
   let state = saved ? E.migrate(saved) : E.start(seed());

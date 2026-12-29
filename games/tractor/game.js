@@ -18,20 +18,21 @@
   const suitText = s => s==='t' ? t('trump') : symbols[s];
   const shortName = p => name(p).split(' · ')[0];
   const planName = p => t(p||'steady');
+  const storage = window.BooplandProgress({settings:{quick:[false,true], plan:['steady','draw','reserve']}});
   let quick = false;
   try {
-    state = E.restore(JSON.parse(localStorage.getItem(storageKey)));
+    state = E.restore(JSON.parse(storage.getItem(storageKey)));
     restored = !!state;
     quick = !!state?.quick;
   } catch { /* Fresh table. */ }
   try {
-    const data = JSON.parse(localStorage.getItem(medalsKey));
+    const data = JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(medalsKey));
     if (Array.isArray(data)) medals = L.names.map((_,i)=>data[i]===true);
   } catch { /* Lessons remain available. */ }
-  function save() {
+  function save(setting) {
     if (practice || !state) return;
     state.quick = quick;
-    try { localStorage.setItem(storageKey, JSON.stringify(state)); saved = true; } catch { saved = false; }
+    try { storage.setItem(storageKey, JSON.stringify(state), setting); saved = true; } catch { saved = false; }
   }
   function beginPractice(index, copy=null) {
     const home = practice?.home || {state,restored,selected,message,paused};
@@ -49,7 +50,7 @@
       practice.grade = L.grade(practice.index,state);
       if (practice.grade===true) {
         medals[practice.index] = true;
-        try { localStorage.setItem(medalsKey,JSON.stringify(medals)); } catch { saved = false; }
+        try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(medalsKey,JSON.stringify(medals)); } catch { saved = false; }
       }
     }
     if (practice?.grade!=null || state.phase==='result') openDialog(practice?'report':'result');
@@ -142,8 +143,9 @@
       drag = {id:e.pointerId,before:new Set(selected),on:!selected.has(c.id),last:c.id};
       toggle(c,drag.on);
     });
-    el.addEventListener('pointermove',e=>{
+    function sweepTo(e) {
       if (drag?.id!==e.pointerId) return;
+      drag.moved = true;
       const hit = document.elementFromPoint(e.clientX,e.clientY)?.closest('#hand [data-card]');
       if (!hit || hit.dataset.card===drag.last) return;
       const row = [...hit.parentElement.children];
@@ -154,6 +156,13 @@
         if (selected.has(id)!==drag.on) toggle(state.hands[0].find(x=>x.id===id),drag.on);
       }
       drag.last = hit.dataset.card;
+    }
+    el.addEventListener('pointermove',sweepTo);
+    el.addEventListener('pointerup',e=>{
+      if (drag?.id!==e.pointerId) return;
+      // Read the final strip if touchmove events were coalesced.
+      if (drag.moved) sweepTo(e);
+      drag=null;
     });
     el.addEventListener('pointercancel',e=>{
       if (drag?.id!==e.pointerId) return;
@@ -218,7 +227,7 @@
       const el = $('seat-' + p), active = state && state.turn === p && !['result', 'collect'].includes(state.phase);
       el.classList.toggle('active', !!active);
       el.classList.toggle('won',state?.phase==='collect'&&state.turn===p);
-      el.innerHTML = `<div class="avatar">${avatar(p)}<svg viewBox="0 0 60 32" aria-hidden="true"><g fill="#f6edcf" stroke="#705935" stroke-width="1"><rect x="6" y="4" width="19" height="26" rx="3" transform="rotate(-18 21 26)"/><rect x="20" y="2" width="19" height="27" rx="3"/><rect x="33" y="3" width="19" height="26" rx="3" transform="rotate(17 35 26)"/></g><path d="M23 5h13v20H23zM39 7l13 4-5 18-13-4zM5 12l12-5 6 18-12 4z" fill="#789174"/><path d="M29 8l4 7-4 7-4-7zM43 11l2 6-5 6-1-7z" fill="#eee3bd"/></svg></div><div class="seat-info"><strong></strong><small></small></div>`;
+      el.innerHTML = `<div class="avatar">${avatar(p)}<svg viewBox="0 0 60 35" aria-hidden="true"><g fill="#f6edcf" stroke="#705935" stroke-width="1"><rect x="6" y="4" width="19" height="26" rx="3" transform="rotate(-18 21 26)"/><rect x="20" y="2" width="19" height="27" rx="3"/><rect x="33" y="3" width="19" height="26" rx="3" transform="rotate(17 35 26)"/></g><path d="M23 5h13v20H23zM39 7l13 4-5 18-13-4zM5 12l12-5 6 18-12 4z" fill="#789174"/><path d="M29 8l4 7-4 7-4-7zM43 11l2 6-5 6-1-7z" fill="#eee3bd"/></svg></div><div class="seat-info"><strong></strong><small></small></div>`;
       el.querySelector('strong').textContent = name(p);
       el.querySelector('small').textContent = t('cards', { n: state ? state.hands[p].length : 25 });
       if (state && state.phase !== 'bid') {
@@ -351,7 +360,10 @@
   function paragraph(text, cls) { const p = document.createElement('p'); p.textContent = text; if (cls) p.className = cls; return p; }
   function button(label, fn, primary = false) { const b = document.createElement('button'); b.textContent = label; if (primary) b.className = 'primary'; b.onclick = fn; return b; }
   function openDialog(kind) {
-    cancelTimer(); dialogKind = kind; renderDialog(); if (!$('dialog').open) $('dialog').showModal();
+    cancelTimer(); dialogKind = kind; renderDialog(); if (!$('dialog').open) {
+      $('dialog').showModal();
+      $('dialog-body').scrollTop = 0;
+    }
   }
   function closeDialog() { $('dialog').close(); }
   function bidLabel(b) { return b.strength > 2 ? t(b.strength === 3 ? 'smallJoker' : 'bigJoker') + ' × 2' : t('bidChoice', { suit: symbols[b.suit], n: b.strength }); }
@@ -422,7 +434,7 @@
       body.append(heading(t('plans')),paragraph(t('planTip')));
       const row = document.createElement('div'); row.className='plans';
       for (const p of ['steady','draw','reserve']) {
-        const b = button(planName(p),()=>{state.plan=p;save();renderDialog();},state.plan===p);
+        const b = button(planName(p),()=>{state.plan=p;save('plan');renderDialog();},state.plan===p);
         b.setAttribute('aria-pressed',String(state.plan===p)); row.append(b);
       }
       body.append(row);
@@ -489,7 +501,7 @@
     } else actions.append(button(t('close'),closeDialog,true));
   }
   function pace() {
-    return button(t(quick?'fast':'normal'),()=>{quick=!quick;save();renderDialog();});
+    return button(t(quick?'fast':'normal'),()=>{quick=!quick;save('quick');renderDialog();});
   }
   function renderDialog() {
     const body = $('dialog-body'), actions = $('dialog-actions'); body.replaceChildren(); actions.replaceChildren();

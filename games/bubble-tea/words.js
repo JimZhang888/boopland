@@ -50,36 +50,36 @@
       'Açúcar','Morango','Matcha','Manga','Boba','Mel','Pêssego','Estrelas','Leite','Aveia','Coco','Cacau','Coelho','Urso','Gato','Sapo'
     ],
     "vi": [
-      "Lắc trà trân châu", "Công thức của tôi", "Đóng công thức", "Trước", "Tiếp", "Đóng cốc đầu tiên của anh lại để lưu công thức ở đây.", "Làm lại đi", "Một cốc nữa",
-      "Ngạc nhiên tôi đi", "Trà", "Thưởng thức", "Sữa", "Đánh dấu", "Chọn một nhãn dán", "Lưu vào công thức", "Nhấn vào cốc để thêm ngọc trai", "Cầm cốc để đổ sữa",
-      "Kéo từ bên này sang bên kia để trộn", "Nhấn để đóng và thêm một ống hút", "Cầm cốc uống", "Tất cả biến mất! Nhấn để xem thêm", "Sắt đen", "Đỏ dâu",
-      "Trà đen", "Mang", "Ngọc Trai Đen", "Cưng ơi", "Đường", "Sao", "Sữa", "Ô liu", "Đậu phụ", "Ca- kho- a", "Thỏ", "Gấu", "Mèo con", "Ếch"
+      "Trà sữa lắc", "Công thức", "Đóng sổ công thức", "Trang trước", "Trang sau", "Đậy nắp ly để lưu công thức vào đây.", "Pha lại", "Thêm một ly",
+      "Ngẫu nhiên", "Trà", "Topping", "Sữa", "Hình dán", "Chọn hình dán", "Đã lưu công thức", "Chạm vào ly để thêm trân châu", "Nhấn giữ ly để rót sữa",
+      "Kéo ly qua lại để lắc đều", "Chạm để đậy nắp và cắm ống hút", "Nhấn giữ ly để uống", "Hết rồi! Chạm để pha thêm", "Đường đen", "Dâu",
+      "Matcha", "Xoài", "Đen", "Hổ phách", "Đào", "Thạch sao", "Sữa", "Yến mạch", "Dừa", "Ca cao", "Thỏ", "Gấu", "Mèo con", "Ếch"
     ],
     "tr": [
-      "İnci çayı", "Tariflerim", "Reçeteleri kapa", "Önceki", "İleri", "İlk bardağın kapağını kapatın. Reçeteyi burada saklayın.", "Tekrar yap", "Bir bardak daha",
-      "Beni şaşırt", "Çay", "Toplama", "Süt", "Etiket", "Bir etiket seç", "Reçetelere kaydedildi", "İnci eklemek için bardağın üzerine dokun", "Süt dökmek için bardağı tut",
-      "Karıştırmak için yan yana çek", "Mühürlemek ve bir sopa eklemek için dokun", "Bardağı tut, iç", "Hepsi gitti! Daha fazlası için tıkla", "Şeker", "Çilek",
-      "Kakao çayı", "Mango", "Bob", "Tatlım", "Meşe", "Yıldızlar", "Süt", "Yulaf", "Kokos sütü", "Kakao", "Tavşan", "Ayı", "Kedicik", "Kurbağa"
+      "Boba çayı", "Tariflerim", "Tarif defterini kapat", "Önceki sayfa", "Sonraki sayfa", "Bardağı kapatınca tarifin buraya kaydedilir.", "Yine yap", "Bir tane daha",
+      "Rastgele", "Çay", "Tane", "Süt", "Etiket", "Bir etiket seç", "Tarif kaydedildi", "Boba eklemek için bardağa dokun", "Süt dökmek için bardağa basılı tut",
+      "Karıştırmak için sağa sola sürükle", "Kapatıp pipet takmak için dokun", "İçmek için bardağa basılı tut", "Bitti! Bir tane daha yapmak için dokun", "Şeker", "Çilek",
+      "Matcha", "Mango", "Siyah", "Kehribar", "Şeftali", "Yıldızlar", "Süt", "Yulaf", "H. cevizi", "Kakao", "Tavşan", "Ayı", "Kedicik", "Kurbağa"
     ],
     "id": [
-      "Kocok Teh Boba", "Resepku", "Tutup resep", "Kembali", "Lanjut", "Tutup cangkir pertamamu untuk menyimpan resep di sini.", "Buat lagi", "Cangkir lain",
-      "Kejutan saya", "Teh", "Topi", "Susu", "Stiker", "Pilih stiker", "Simpan ke resep", "Tap cangkir untuk menambahkan mutiara", "Pegang cangkir untuk menuangkan susu",
-      "Seret dari sisi ke sisi untuk mencampur", "Tap untuk menutup dan tambahkan sedotan", "Pegang cangkir untuk minum", "Semuanya hilang! Tap untuk lebih banyak",
-      "Gula", "Berry", "Teh", "Mango", "Black Pearl", "Sayang", "Honey", "Bintang", "Susu", "Oatmeal", "Kelapa", "Kakao", "Bunny", "Beruang", "Kucing", "Kadal"
+      "Kocok Teh Boba", "Resepku", "Tutup buku resep", "Halaman sebelumnya", "Halaman berikutnya", "Tutup gelas untuk menyimpan resepmu di sini.", "Buat lagi", "Segelas lagi",
+      "Acak", "Teh", "Isian", "Susu", "Stiker", "Pilih stiker", "Resep tersimpan", "Ketuk gelas untuk menambah boba", "Tekan lama gelas untuk menuang susu",
+      "Geser gelas ke kiri dan kanan agar rata", "Ketuk untuk menutup dan memasang sedotan", "Tekan lama gelas untuk minum", "Habis! Ketuk untuk membuat lagi",
+      "Gula aren", "Stroberi", "Matcha", "Mangga", "Hitam", "Ambar", "Persik", "Bintang", "Susu", "Oat", "Kelapa", "Cokelat", "Kelinci", "Beruang", "Kucing", "Katak"
     ],
     "zh-TW": ["珍珠搖搖茶","我的配方","合上配方冊","上一頁","下一頁","封好杯子，配方就會收在這裡。","照著做","再來一杯","隨心搭配","茶底","小料","奶","杯貼","挑個杯貼吧","已收進配方冊","輕點杯子，加珍珠","按住杯子倒奶","左右拖曳，搖勻奶茶","點一下，封口插吸管","按住杯子，慢慢喝","喝光啦！輕點續杯","黑糖","草莓","抹茶","芒果","黑珍珠","琥珀珠","蜜桃珠","星星凍","鮮奶","燕麥奶","椰奶","可可奶","小兔","小熊","小貓","青蛙"],
     "ru": [
-      "Чай с шариками", "Мои рецепты", "Закрыть рецепты", "Назад", "Далее", "Запечатайте первую чашку, чтобы сохранить рецепт здесь.", "Сделать еще раз", "Еще одна чашка",
-      "Удиви меня", "Чай", "Топпингс", "Молоко", "Стикер", "Выберите наклейки", "Сохранено в рецептах", "Нажмите на чашку, чтобы добавить жемчуга", "Держите чашку, чтобы налить молоко",
-      "Перетащите бок о бок, чтобы смешать", "Нажмите, чтобы запечатать и добавить соломку", "Держите чашку, чтобы попить", "Все исчезли! Нажмите для большего",
-      "Сахар", "Берри", "Матча", "Манго", "Боба", "Мед", "Персик", "Звёзды", "Молоко", "Овес", "Кокос", "Какао", "Кролик", "Медведь", "Котёнок", "Лягушка"
+      "Бабл-ти", "Мои рецепты", "Закрыть книгу рецептов", "Предыдущая страница", "Следующая страница", "Закрой стакан, и рецепт появится здесь.", "Повторить", "Ещё стакан",
+      "Наугад", "Чай", "Добавки", "Молоко", "Стикер", "Выбери наклейку", "Рецепт сохранён", "Коснись стакана, чтобы добавить шарики", "Удерживай стакан, чтобы налить молоко",
+      "Води стакан из стороны в сторону", "Нажми, чтобы закрыть и вставить трубочку", "Удерживай стакан, чтобы пить", "Всё выпито! Нажми, чтобы налить ещё",
+      "Сахар", "Клубника", "Матча", "Манго", "Чёрные", "Янтарь", "Персик", "Звёзды", "Молоко", "Овёс", "Кокос", "Какао", "Кролик", "Медведь", "Котёнок", "Лягушка"
     ],
     "it": [
-      "Tè con le perle", "Le mie ricette", "Chiudi le ricette", "Indietro", "Avanti", "Sigilla la tua prima tazza per salvare la ricetta qui.", "Fare di nuovo",
-      "Un'altra tazza", "Sorprendimi", "Tè", "Condimenti", "Latte", "Adesivo", "Scegli un adesivo", "Salvato alle ricette", "Toccare la tazza per aggiungere perle",
-      "Tenere la tazza per versare il latte", "Trascinare da un lato all'altro per mescolare", "Tocca per sigillare e aggiungere una cannuccia", "Tieni la tazza per sorseggiare",
-      "Tutto sparito! Tocca per saperne di più", "Zucchero", "Bacche", "Mascarpone", "Mango", "La perla nera", "Miele", "Pesca", "Stelle", "Latte", "Avena", "Noce di cocco",
-      "Cacao", "Bunny", "Orso", "Gattino", "Rana"
+      "Bubble tea", "Le mie ricette", "Chiudi il ricettario", "Pagina precedente", "Pagina successiva", "Sigilla il bicchiere per salvare qui la ricetta.", "Rifai",
+      "Un altro", "A caso", "Tè", "Extra", "Latte", "Adesivo", "Scegli un adesivo", "Ricetta salvata", "Tocca il bicchiere per aggiungere le perle",
+      "Tieni premuto il bicchiere per versare il latte", "Trascina a destra e a sinistra per mescolare", "Tocca per chiudere e inserire la cannuccia", "Tieni premuto il bicchiere per bere",
+      "Finito! Tocca per un altro bicchiere", "Zucchero", "Fragola", "Matcha", "Mango", "Nere", "Ambra", "Pesca", "Stelle", "Latte", "Avena", "Cocco",
+      "Cacao", "Coniglio", "Orso", "Gattino", "Rana"
     ]
   };
   const entries = Object.entries(messages).map(([lang, row]) => [lang, Object.fromEntries(keys.map((key,i) => [key,row[i]]))]);

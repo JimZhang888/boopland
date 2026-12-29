@@ -591,3 +591,13 @@ details[open] {background:#fcf4e4}
 @media (min-width:521px) and (max-width:640px) and (orientation:portrait) {
   #live {min-height:30px}
 }
+:root:lang(vi) :is(h1,h2,.day strong,.name,.roomNum,.roomGuest,.sheetHead) { font-family:"Palatino Linotype","Times New Roman",serif; }
+
+.historyBtn[id^="night-"] { white-space:nowrap; overflow-wrap:normal }
+.historyBtn[id^="night-"] strong { min-width:0; white-space:normal; overflow-wrap:anywhere }
+@media(max-width:400px){
+  .targets { flex-direction:column; gap:4px }
+  .targets span { display:flex; align-items:center; justify-content:space-between; gap:8px; line-height:1.2; text-align:left }
+  .targets b { white-space:nowrap }
+  .historyBtn[id^="night-"] { gap:5px }
+}

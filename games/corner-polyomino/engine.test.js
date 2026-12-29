@@ -295,8 +295,8 @@ test('fourteen dictionaries have every key, every placeholder and every static U
   }
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   for (const match of html.matchAll(/data-i18n(?:-label)?="corner\.([^"]+)"/g)) assert.ok(names.includes(match[1]), match[1]);
-  assert.equal((html.match(/src="\.\.\/\.\.\/analytics.js"/g) || []).length, 1);
-  assert.ok(html.includes('src="../../i18n.js"'));
+  assert.equal((html.match(/src="\.\.\/\.\.\/analytics\.js(?:\?v=[\w.-]+)?"/g) || []).length, 1);
+  assert.match(html, /src="\.\.\/\.\.\/i18n\.js(?:\?v=[\w.-]+)?"/);
 });
 
 const L = require('./lessons');

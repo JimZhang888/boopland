@@ -41,13 +41,13 @@ h1:lang(zh),h1:lang(ja){letter-spacing:.08em}
 #preview[aria-pressed=true] svg{stroke:#425537}
 #next{min-width:162px}
 @media(hover:hover){
-  button:enabled:hover,a:hover{transform:translateY(-2px);background-color:#e6ecd7}
+  button:enabled:hover,a:hover{background-color:#e6ecd7}
   button#preview[aria-pressed=true]:hover,button#undo.accent:hover{background-color:#465f38}
   #hint:hover{background-color:#ffedb9}
   #next:hover,.primary:hover{background-color:#48633c}
 }
 button:enabled:active,a:active{transform:translateY(2px) scale(.98);box-shadow:none}
-dialog{color:inherit;background:var(--paper);border:1.5px solid #aaa88b;border-radius:24px 18px 23px 17px/17px 23px 19px 25px;box-shadow:0 7px 30px #4a381424;padding:0;max-width:calc(100% - 18px);max-height:calc(100% - 20px);width:460px;overscroll-behavior:contain}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);color:inherit;background:var(--paper);border:1.5px solid #aaa88b;border-radius:24px 18px 23px 17px/17px 23px 19px 25px;box-shadow:0 7px 30px #4a381424;padding:0;max-width:min(calc(100% - 18px),100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px);width:460px;overscroll-behavior:contain}
 dialog::backdrop{background:#39382642}
 .sheet{padding:26px;position:relative;background-image:linear-gradient(#fffbeeaf,#fffbeeaf),var(--paper-grain)}
 .sheet h2{font-size:24px;padding:0 30px}
@@ -119,7 +119,7 @@ button.close:not(.primary){position:absolute;right:8px;top:9px}
   #next{min-width:0;max-width:none;grid-column:1/-1}
   h1{font-size:16px;padding:0!important;overflow-wrap:anywhere}
   h1:lang(zh){white-space:nowrap}
-  h1:lang(de){font-size:14px;overflow-wrap:normal}
+  h1:lang(de),h1:lang(tr){font-size:14px;overflow-wrap:normal}
   .sheet{padding:12px 22px}
   .sheet h2{font-size:21px;min-height:37px;display:grid;align-items:center}
   #progress{margin:6px 0}
@@ -130,3 +130,8 @@ button.close:not(.primary){position:absolute;right:8px;top:9px}
   .keys{margin:8px auto}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (orientation:landscape) and (max-height:545px) and (min-width:510px){
+  h1:lang(ru){font-size:14px;overflow-wrap:normal}
+  #levels{padding-inline:3px;gap:2px}
+}
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

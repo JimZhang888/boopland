@@ -40,15 +40,15 @@
     },
     "vi": {
       "title": "Nhanh tay chọn tiếp",
-      "description": "Chia trái cây với Fox. Thời gian ít hơn sẽ được chọn tiếp theo. Đánh điểm hay cứu đôi?"
+      "description": "Chia trái cây với Cáo. Ai có tổng thời gian ăn ít hơn được chọn trước. Lấy nhiều sao hay để dành ghép cặp?"
     },
     "tr": {
       "title": "Hızlı olan seçer",
-      "description": "Fox ile meyve paylaş. Daha az zaman harcayan bir sonraki seçimi alır. Puan mı alacaksın yoksa bir çift mi?"
+      "description": "Meyveleri tilkiyle paylaş. Toplam süresi az olan önce seçer. Yüksek puanı mı alırsın yoksa çift mi beklersin?"
     },
     "id": {
       "title": "Tercepat Memilih",
-      "description": "Bagikan buah dengan Fox. Kurang waktu yang dihabiskan mendapatkan pilihan berikutnya. Mendapatkan poin atau menyelamatkan pasangan?"
+      "description": "Bagi buah dengan Rubah. Yang total waktu makannya lebih singkat memilih dulu. Ambil banyak bintang atau tunggu pasangan?"
     },
     "zh-TW": {
       "title": "誰快誰再挑",
@@ -56,11 +56,11 @@
     },
     "ru": {
       "title": "Быстрый выбирает",
-      "description": "Поделитесь фруктами с Лисом. Меньше времени потрачено получает следующий выбор. Захватить очки или сохранить пару?"
+      "description": "Дели фрукты с лисой. Кто потратил меньше времени на еду, тот выбирает первым. Взять побольше звёзд или собрать пару?"
     },
     "it": {
       "title": "Sceglie il più veloce",
-      "description": "Condividi la frutta con Fox. Meno tempo trascorso ottiene la prossima scelta. Prendi punti o salva una coppia?"
+      "description": "Dividi la frutta con la volpe. Sceglie per primo chi ha impiegato meno tempo a mangiare. Prendi più stelle o aspetti una coppia?"
     }
   }
 }

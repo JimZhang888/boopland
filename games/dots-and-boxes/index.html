@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f3f1e9">
   <title data-i18n="dots-and-boxes.title">点格成方</title>
-  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="6"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="game.css">
-  <script src="../../i18n.js"></script>
-  <script defer src="words.js"></script>
+  <link rel="stylesheet" href="game.css?v=6d68bb4ba70a">
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script defer src="words.js?v=e67255041d0f"></script>
   <script defer src="opening.js"></script>
   <script defer src="rules.js"></script>
   <script defer src="practice.js"></script>
-  <script defer src="game.js"></script>
+  <script defer src="game.js?v=c303222d582e"></script>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <symbol id="buddy" viewBox="0 0 70 84">
@@ -85,7 +85,7 @@
         <div class="binding" aria-hidden="true"></div>
         <div class="sheet-head"><h2 id="sheet-name"></h2><span id="dimensions"></span></div>
         <div class="board-space">
-          <svg id="board" xmlns="http://www.w3.org/2000/svg" role="group" data-i18n-label="dots-and-boxes.board"></svg>
+          <svg id="board" data-drag-input="pointer" xmlns="http://www.w3.org/2000/svg" role="group" data-i18n-label="dots-and-boxes.board"></svg>
         </div>
         <div class="sheet-foot">
           <span class="ink-meter" aria-hidden="true"><i id="ink-fill"></i></span>

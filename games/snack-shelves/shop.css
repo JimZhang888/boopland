@@ -5,7 +5,7 @@ body:after,dialog:after { content:""; position:fixed; inset:0; pointer-events:no
 main { position:relative; display:grid; grid-template-rows:auto minmax(0,1fr) auto; height:100vh; height:100dvh; min-height:284px; padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)); max-width:1180px; margin:auto }
 button,a { cursor:pointer; color:inherit; font:inherit; background:var(--panel); border:1.3px solid #b79d7e; display:inline-flex; justify-content:center; align-items:center; gap:6px; border-radius:15px 18px 14px 16px; min-width:44px; min-height:44px; padding:6px 14px; text-decoration:none; box-shadow:0 3px 0 #a27a4e35; touch-action:manipulation; transition:background .16s, transform .14s }
 button:disabled { opacity:.51; cursor:default }
-@media(hover:hover){button:enabled:hover,a:hover { background-color:#fff1ce; transform:translateY(-1px) }}
+@media(hover:hover){button:enabled:hover,a:hover { background-color:#fff1ce;}}
 button:enabled:active,a:active { transform:translateY(2px); box-shadow:none }
 button:focus-visible,a:focus-visible { outline:3px solid #317673; outline-offset:1px; z-index:4 }
 h1,h2 { margin:0; font-family:Georgia,KaiTi,STKaiti,serif; text-align:center; line-height:1.12; font-weight:600 }
@@ -69,7 +69,7 @@ footer button { min-width:clamp(82px,20vw,128px); height:53px; font-weight:600 }
 .tray .slot { width:81% }
 .tray:before { background:repeating-linear-gradient(-42deg,transparent 0 7px,#be8a5338 8px 9px) }
 .ghost,.parcel { position:fixed; left:0; top:0; pointer-events:none; width:var(--u); height:var(--u); filter:drop-shadow(2px 5px 2px #61412d47); z-index:10 }
-#message { width:100%; min-height:2.7em; padding:0 4px; display:grid; align-items:center; text-align:center; color:#71573f; font-size:clamp(14px,2.3vh,18px); font-weight:500 }
+#message { flex:none; width:100%; min-height:2.7em; padding:0 4px; display:grid; align-items:center; text-align:center; color:#71573f; font-size:clamp(14px,2.3vh,18px); font-weight:500 }
 #message.notice { color:#934431; font-weight:600 }
 dialog { color:inherit; padding:26px 20px 22px; width:min(410px,94vw); max-height:94dvh; border-radius:23px 19px 27px 20px; border:1.5px solid; text-align:center }
 dialog:after { position:absolute }
@@ -132,4 +132,18 @@ button.rear:focus-visible { outline-offset:-2px }
 .peek i { border:1px dashed #bf986f; border-radius:10px }
 #content nav button { margin-top:0 }
 @media(max-width:355px){ #content nav button { padding:4px 9px; min-width:44px } }
-@media(max-height:500px) and (min-aspect-ratio:13/10) { #content .hero {width:72px} #content h2 {margin-bottom:6px} #content>p {margin:5px 0} dialog {padding:12px 18px} #content .new .art {width:35px} }
+@media(max-height:500px) and (min-aspect-ratio:13/10) { #content .hero {width:72px} dialog h2 {margin-bottom:6px} #content>p {margin:5px 0} dialog {padding:12px 18px} #content .new .art {width:35px} }
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+
+/* Keep the heading and close control reachable on short screens. */
+dialog[open] > h2{margin-inline:35px}
+dialog[open]{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+dialog[open] > h2{flex:none}
+dialog[open] > #content{min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:6px;margin:0 -4px -4px;padding-inline:4px;padding-bottom:4px}
+@media(max-height:375px) and (orientation:landscape){
+  dialog #content:has(>.stars){display:grid;grid-template-columns:24% minmax(0,1fr);grid-auto-rows:max-content;gap:4px 8px;align-items:center}
+  #content .stars{grid-area:1/2;margin:0}
+  #content .hero{grid-area:1/1/4/2;max-width:100%;margin:auto}
+  #content:has(>.stars)>p{grid-column:2;margin:0;line-height:1.25}
+  #content:has(>.stars)>nav,#content:has(>.stars)>.new{grid-column:1/-1;margin-top:6px}
+}

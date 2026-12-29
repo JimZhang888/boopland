@@ -3,11 +3,11 @@
   const E=TinyFactory,A=FactoryArt,$=id=>document.getElementById(id),t=(key,values)=>BooplandI18n.t('factory.'+key,values);
   const saveKey='boopland-tiny-factory-v1',tools=['belt','cutter','painter','rotator','erase'];
   let state=E.create(),storageOkay=true;
-  try{state=E.restore(localStorage.getItem(saveKey))||state;}catch{storageOkay=false;}
+  try{state=E.restore((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(saveKey))||state;}catch{storageOkay=false;}
   let running=false,speed=1,tool='belt',dir=0,color='red',hint=state.level===0,hover=null,cursor={x:1,y:1},drag=null,undo=[],effects=[],dialogMode='',messageKey=state.level===0?'firstHint':'ready',messageValues={};
-  const renderer=new A.Renderer($('board'),$('board-space'));
+  const renderer=new A.Renderer($('board'),$('board-space'),wake);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function save(){try{localStorage.setItem(saveKey,E.serialize(state));storageOkay=true;}catch{storageOkay=false;}$('save-label').textContent=t(storageOkay?'saved':'saveFailed');document.body.classList.toggle('save-failed',!storageOkay);}
+  function save(){try{(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(saveKey,E.serialize(state));storageOkay=true;}catch{storageOkay=false;}$('save-label').textContent=t(storageOkay?'saved':'saveFailed');document.body.classList.toggle('save-failed',!storageOkay);}
   function directionArrow(){return ['→','↓','←','↑'][renderer.direction(dir)];}
   function say(key,values={}){
     messageKey=key;messageValues=values;
@@ -50,6 +50,7 @@
     refreshTools();
   }
   function refreshTools(){
+    wake();
     document.querySelectorAll('[data-tool]').forEach(button=>{
       const value=button.dataset.tool;
       const locked=value!=='erase'&&!E.unlocked(value,state.level);
@@ -116,7 +117,8 @@
   }
   function choose(value){if(value!=='erase'&&!E.unlocked(value,state.level))return;tool=value;say(value==='erase'?'eraseText':'selectText');refreshTools();}
   function rotate(){if(tool==='erase')return;dir=(dir+1)%4;refreshTools();say('rotated');}
-  function checkpoint(){undo.push(E.clone(state.board));if(undo.length>35)undo.shift();}
+  function checkpoint(){undo.push(E.clone(state.board));}
+  function commitBuild(changed){if(!changed)undo.pop();else if(undo.length>35)undo.shift();}
   function undoBuild(){
     if(!undo.length || drag)return;
     const previous=undo.pop();
@@ -141,7 +143,7 @@
     refresh();
   }
   function move(event){
-    const p=renderer.cellAt(event.clientX,event.clientY);hover=p;if(p)cursor=p;if(!drag||!p||event.pointerId!==drag.pointer)return;
+    const p=renderer.cellAt(event.clientX,event.clientY);hover=p;wake();if(p)cursor=p;if(!drag||!p||event.pointerId!==drag.pointer)return;
     let previous=drag.last;
     // Fill skipped cells so fast mouse and touch strokes never leave gaps.
     const path=[];let x=previous.x,y=previous.y;
@@ -160,8 +162,8 @@
     }
     drag.last=p;renderer.invalidate();refreshTools();
   }
-  function end(event){if(!drag||event&&event.pointerId!==drag.pointer)return;if(!drag.changed)undo.pop();drag=null;if(event?.pointerType==='touch')hover=null;save();refresh();}
-  $('board').addEventListener('pointerdown',begin);$('board').addEventListener('pointermove',move);$('board').addEventListener('pointerup',end);$('board').addEventListener('pointercancel',end);$('board').addEventListener('lostpointercapture',end);$('board').addEventListener('pointerleave',()=>{if(!drag)hover=null;});$('board').addEventListener('contextmenu',e=>e.preventDefault());
+  function end(event){if(!drag||event&&event.pointerId!==drag.pointer)return;commitBuild(drag.changed);drag=null;if(event?.pointerType==='touch')hover=null;save();refresh();}
+  $('board').addEventListener('pointerdown',begin);$('board').addEventListener('pointermove',move);$('board').addEventListener('pointerup',end);$('board').addEventListener('pointercancel',end);$('board').addEventListener('lostpointercapture',end);$('board').addEventListener('pointerleave',()=>{if(!drag){hover=null;wake();}});$('board').addEventListener('contextmenu',e=>e.preventDefault());
   function toggle(){if(state.completed){openDialog('complete');return;}running=!running;say(running?'goal':'paused',{n:E.ORDERS[state.level].count});refresh();}
   $('play').onclick=toggle;$('rotate').onclick=rotate;$('speed').onclick=()=>{speed=speed===1?2:speed===2?3:1;refresh();};$('undo').onclick=undoBuild;
   $('hint').onclick=()=>{hint=!hint;say(hint?'blueprint':'ready');refresh();};$('help').onclick=()=>openDialog('help');$('restart').onclick=()=>openDialog('restart');$('orders').onclick=()=>openDialog('orders');
@@ -207,21 +209,29 @@
   $('close-dialog').onclick=closeDialog;$('dialog').addEventListener('close',()=>{dialogMode='';});$('dialog').addEventListener('click',e=>{if(e.target===$('dialog')){const r=$('dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();}});
   window.addEventListener('keydown',event=>{
     if($('dialog').open||event.altKey)return;
-    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z'){event.preventDefault();end();undoBuild();return;}
+    if((event.ctrlKey||event.metaKey)&&!event.shiftKey&&event.key.toLowerCase()==='z'){event.preventDefault();end();undoBuild();return;}
     if(event.ctrlKey||event.metaKey)return;
-    if(event.code==='Space'){event.preventDefault();toggle();}
-    if(event.key.toLowerCase()==='r'){event.preventDefault();rotate();}
+    if(event.code==='Space'){
+      if(event.target.closest('button,a,input,select'))return;
+      event.preventDefault();
+      if(!event.repeat)toggle();
+    }
+    if(event.key.toLowerCase()==='r'){event.preventDefault();if(!event.repeat)rotate();}
     if(/^[1-5]$/.test(event.key))choose(tools[+event.key-1]);
     if(event.target!==$('board'))return;
     const directions={ArrowRight:0,ArrowDown:1,ArrowLeft:2,ArrowUp:3};
-    if(event.key in directions){event.preventDefault();const physical=directions[event.key],logical=(physical+(renderer.vertical?3:0))%4,[dx,dy]=E.DIRS[logical];cursor={x:Math.max(0,Math.min(E.W-1,cursor.x+dx)),y:Math.max(0,Math.min(E.H-1,cursor.y+dy))};hover=cursor;say('cell',{x:cursor.x+1,y:cursor.y+1});}
-    if(event.key==='Enter'||event.key==='Delete'||event.key==='Backspace'){event.preventDefault();hover=cursor;checkpoint();if(!build(cursor,dir,event.key==='Enter'?tool:'erase'))undo.pop();say('cell',{x:cursor.x+1,y:cursor.y+1});save();refresh();}
+    if(event.key in directions){event.preventDefault();const physical=directions[event.key],logical=(physical+(renderer.vertical?3:0))%4,[dx,dy]=E.DIRS[logical];cursor={x:Math.max(0,Math.min(E.W-1,cursor.x+dx)),y:Math.max(0,Math.min(E.H-1,cursor.y+dy))};hover=cursor;wake();say('cell',{x:cursor.x+1,y:cursor.y+1});}
+    if(event.key==='Enter'||event.key==='Delete'||event.key==='Backspace'){event.preventDefault();hover=cursor;checkpoint();commitBuild(build(cursor,dir,event.key==='Enter'?tool:'erase'));say('cell',{x:cursor.x+1,y:cursor.y+1});save();refresh();}
   });
   window.addEventListener('boopland:languagechange',()=>{makeTools();refresh();if(dialogMode)openDialog(dialogMode);});
   new ResizeObserver(()=>{renderer.resize();refreshTools();}).observe($('board-space'));
-  let previous=performance.now(),frameId;
+  let previous=0,frameId=0;
+  function wake(){
+    if(!document.hidden&&!frameId)frameId=requestAnimationFrame(frame);
+  }
+  function stop(){cancelAnimationFrame(frameId);frameId=0;previous=0;}
   function frame(now){
-    const elapsed=Math.min((now-previous)/1000,.1);previous=now;
+    const elapsed=previous?Math.min((now-previous)/1000,.1):0;previous=now;
     if(running&&!document.hidden){
       for(let n=0;n<speed;n++)for(const event of E.step(state,elapsed)){
         if(event.type==='delivery'||event.type==='reject'){effects.push({life:1,good:event.type==='delivery'});if(event.type==='reject')say('misfit');
@@ -232,10 +242,11 @@
     }
     effects=effects.filter(effect=>(effect.life-=elapsed*1.8)>0);
     renderer.draw(state,{running,hint,hover:drag?null:hover,tool,dir,color,effects:reduced?[]:effects});
-    frameId=requestAnimationFrame(frame);
+    frameId=0;
+    if(running||effects.length)wake();else previous=0;
   }
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){running=false;end();save();refresh();cancelAnimationFrame(frameId);}else{previous=performance.now();frameId=requestAnimationFrame(frame);}});
-  window.addEventListener('pagehide',()=>{running=false;save();cancelAnimationFrame(frameId);});
-  window.addEventListener('pageshow',event=>{if(event.persisted){previous=performance.now();cancelAnimationFrame(frameId);frameId=requestAnimationFrame(frame);}});
-  makeTools();refresh();frameId=requestAnimationFrame(frame);if(state.completed)openDialog('complete');
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){running=false;end();if(!storageOkay)save();refresh();stop();}else wake();});
+  window.addEventListener('pagehide',()=>{running=false;end();if(!storageOkay)save();stop();});
+  window.addEventListener('pageshow',event=>{if(event.persisted)wake();});
+  makeTools();refresh();if(state.completed)openDialog('complete');
 })();

@@ -155,16 +155,45 @@
       sites:copy(l.sites),units:l.units.map(u=>({...u,hp:10,ammo:TYPES[u.type].ammo,moved:false,acted:false,reacted:false}))};
   }
   function random(seed) {const n=(Math.imul(seed,1664525)+1013904223)>>>0;return [n,n/4294967296];}
-  function pathDistance(s,u,goal) {
-    const q=[{x:u.x,y:u.y,c:0}],seen=new Set();
-    while(q.length){q.sort((a,b)=>a.c-b.c);const p=q.shift(),key=p.x+','+p.y;if(seen.has(key))continue;seen.add(key);
-      if(p.x===goal.x&&p.y===goal.y)return p.c;
-      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=p.x+dx,y=p.y+dy,c=p.c+cost(s,u,x,y);if(inside(s,x,y)&&Number.isFinite(c)&&!seen.has(x+','+y))q.push({x,y,c});}
-    }return 100;
+  // Movement cost depends on terrain and troop type. Occupancy, danger and
+  // line of sight are evaluated separately for each candidate move.
+  const routeCache=new WeakMap();
+  function routesFor(level){
+    const layout=level.rows.join('|');
+    let book=routeCache.get(level);
+    if(!book||book.layout!==layout){
+      book={layout,distances:new Map()};
+      routeCache.set(level,book);
+    }
+    return book.distances;
+  }
+  function pathDistance(s,u,goal,routes) {
+    const {width,height}=levelOf(s), to=goal.y*width+goal.x, key=u.type+to;
+    let dist=routes.get(key);
+    if(!dist){
+      dist=new Float64Array(width*height).fill(Infinity);dist[to]=0;
+      // Walk backwards from the goal. Each edge costs the price of entering
+      // its destination on the forward trip, including forest and hill costs.
+      const q=[to];
+      while(q.length){
+        q.sort((a,b)=>dist[b]-dist[a]);
+        const k=q.pop(),x=k%width,y=Math.floor(k/width),n=dist[k]+cost(s,u,x,y);
+        if(!Number.isFinite(n))continue;
+        for(const [a,b] of [[x+1,y],[x-1,y],[x,y+1],[x,y-1]]){
+          const i=b*width+a;
+          if(!inside(s,a,b)||n>=dist[i])continue;
+          dist[i]=n;q.push(i);
+        }
+      }
+      routes.set(key,dist);
+    }
+    const distance=dist[u.y*width+u.x];
+    return Number.isFinite(distance)?distance:100;
   }
   function chooseAI(s) {
     const legal=actions(s).filter(a=>a.type!=='undo'&&a.type!=='end');
     if(!legal.length)return {type:'end'};
+    const routes=routesFor(levelOf(s));
     const enemies=s.units.filter(u=>u.side!==s.turn),own=s.sites.filter(p=>p.owner===s.turn),l=levelOf(s),nextRandom=random(s.seed),noise=nextRandom[1];
     let best=null,bestScore=-Infinity;
     for(const a of legal) {
@@ -180,7 +209,7 @@
         let goals=u.type==='i'?s.sites.filter(p=>p.owner!==u.side):enemies;
         if(u.ammo===0||(u.hp<=4&&own.length))goals=own;
         if(!goals.length)goals=enemies;
-        const before=Math.min(...goals.map(g=>pathDistance(s,u,g))),after=Math.min(...goals.map(g=>pathDistance(s,v,g)));
+        const before=Math.min(...goals.map(g=>pathDistance(s,u,g,routes))),after=Math.min(...goals.map(g=>pathDistance(s,v,g,routes)));
         score=2+(before-after)*3;
         if(u.type==='i'&&siteAt(s,v.x,v.y)?.owner!==u.side&&siteAt(s,v.x,v.y))score+=40;
         const simulated={...s,units:s.units.map(t=>t.id===u.id?v:t)};

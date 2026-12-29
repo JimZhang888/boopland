@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="clay-studio.title">指尖陶坊</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="7"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="studio.css">
-  <script src="../../i18n.js"></script>
+  <link rel="stylesheet" href="studio.css?v=f7e55e4e9908">
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
   <main>
     <header>
       <a href="../../games.html" data-i18n-label="common.back" data-icon="left"><span data-i18n="common.back"></span></a>
@@ -25,7 +25,7 @@
       <label id="height" hidden><i data-icon="height"></i><input type="range" min="105" max="258" data-i18n-label="height"></label>
     </section>
     <div id="space">
-      <canvas id="stage" tabindex="0" data-i18n-label="trace"></canvas>
+      <canvas id="stage" tabindex="0" data-i18n-label="trace" data-drag-input="pointer"></canvas>
       <output id="notice" role="status"></output>
     </div>
     <footer>
@@ -42,9 +42,11 @@
     <div class="bar"><h2 id="heading"></h2><button id="close" data-icon="close" data-i18n-label="close"></button></div>
     <div id="pages"></div>
   </dialog>
-  <script src="words.js"></script>
-  <script src="model.js"></script>
+  <script src="words.js?v=07d442ed2eee"></script>
+  <script src="model.js?v=f62fed9f799f"></script>
   <script src="art.js"></script>
-  <script src="studio.js?v=9c2149a09d70"></script>
+  <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="../../assets/game-book.js?v=ead58a2472f9"></script>
+  <script src="studio.js?v=b1203ee3b4dd"></script>
 </body>
 </html>

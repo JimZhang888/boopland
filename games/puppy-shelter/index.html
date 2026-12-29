@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title data-i18n="puppy.title">画线救小狗</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="6"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="7"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="../../assets/game-paper.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
+<link rel="stylesheet" href="style.css?v=67eafca1b363">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
  <defs>
   <symbol id="paw" viewBox="0 0 32 32"><g fill="currentColor" stroke="none">
@@ -40,7 +40,7 @@
    </div>
    <div id="time"><svg><use href="#clock"/></svg><b id="seconds"></b></div>
   </div>
-  <div id="stage"><canvas tabindex="0" width="540" height="500" role="application" data-i18n-label="puppy.draw" aria-describedby="status"></canvas></div>
+  <div id="stage"><canvas data-drag-input="pointer" tabindex="0" width="540" height="500" role="application" data-i18n-label="puppy.draw" aria-describedby="status"></canvas></div>
   <div id="note"><svg hidden id="award"><use href="#medal"/></svg><div id="status" role="status" aria-live="polite"></div></div>
   <nav>
    <button id="hint"><svg aria-hidden="true"><use href="#lamp"/></svg><span></span></button>
@@ -52,6 +52,7 @@
 </main>
 <dialog id="book" aria-labelledby="heading">
  <div class="row"><h2 id="heading"></h2><button id="close" data-i18n-label="puppy.close"><svg aria-hidden="true"><path d="m8 8 16 16M8 24 24 8"/></svg></button></div>
+ <div class="reading">
  <div id="rules">
   <p><svg><use href="#paw"/></svg><span data-i18n="puppy.how"></span></p>
   <p><svg><use href="#pin"/></svg><span data-i18n="puppy.fix"></span></p>
@@ -60,12 +61,14 @@
  </div>
  <div id="map"><div id="total"></div><div id="cells"></div></div>
  <a href="../../games.html" data-i18n="common.back"></a>
+ </div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="words.js?v=3bdf6aadb9e8"></script>
 <script src="physics.js"></script>
 <script src="levels.js"></script>
 <script src="drawing.js"></script>
-<script src="game.js?v=a46bcc20c47f"></script>
+<script src="game.js?v=7e25e0542463"></script>
 </body>
 </html>

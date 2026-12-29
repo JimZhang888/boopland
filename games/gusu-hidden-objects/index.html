@@ -4,20 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title data-i18n="gusu.title">姑苏寻物记</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="7" data-load-images="#map image"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="8" data-load-images="#map image"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
 
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="game.css">
-  <script defer src="../../i18n.js"></script>
-  <script defer src="words.js"></script>
+  <link rel="stylesheet" href="game.css?v=382017545e45">
+  <script defer src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script defer src="words.js?v=b22d3f7c748c"></script>
   <script defer src="drawing.js"></script>
   <script defer src="journey.js"></script>
   <script defer src="atelier.js"></script>
-  <script defer src="ledger.js"></script>
-  <script defer src="game.js?v=30961ee7f8c3"></script>
+  <script defer src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script defer src="ledger.js?v=9e7ca26d52a4"></script>
+  <script defer src="game.js?v=c2609e17dbda"></script>
   <svg class="symbols" aria-hidden="true"><defs>
     <path id="i-back" d="M20 12H4m7-7-7 7 7 7"/>
     <path id="i-left" d="m14 6-6 6 6 6"/>
@@ -44,7 +45,7 @@
     </header>
     <div class="spread">
       <section class="map-panel" data-i18n-label="gusu.map">
-        <div class="viewport" id="viewport" tabindex="0" role="group" data-i18n-label="gusu.map">
+        <div class="viewport" id="viewport" tabindex="0" role="group" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Enter Space" data-i18n-label="gusu.map">
           <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
           <div id="pulse" hidden></div>
         </div>

@@ -9,17 +9,23 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("cardRead", {
   "de": {"slide": "Zum Lesen streichen, zum Wählen loslassen", "same": "Gleich"},
   "es": {"slide": "Desliza para ver y suelta para elegir", "same": "Iguales"},
   "pt-BR": {"slide": "Deslize para ver e solte para selecionar", "same": "Iguais"},
-  "vi": {"slide": "Chuyển để kiểm tra, thả để chọn", "same": "Trùng khớp"},
-  "tr": {"slide": "Gözlemlemek için sürükle, seçmek için bırak", "same": "Eşleşir"},
-  "id": {"slide": "Slide untuk memeriksa, lepaskan untuk memilih", "same": "Sesuai"},
+  "vi": {"slide": "Vuốt để xem, thả để chọn", "same": "Cùng lá"},
+  "tr": {"slide": "Kaydırıp incele, bırakıp seç", "same": "Aynı kart"},
+  "id": {"slide": "Geser untuk lihat, lepas untuk pilih", "same": "Sama"},
   "zh-TW": {"slide": "滑過手牌放大看，鬆手選中", "same": "同牌"},
-  "ru": {"slide": "Скольжение для проверки, отпустить, чтобы выбрать", "same": "Соответствие"},
-  "it": {"slide": "Scorrere per ispezionare, rilasciare per selezionare", "same": "Corrispondenza"}
+  "ru": {"slide": "Проведите и отпустите для выбора", "same": "Таких же"},
+  "it": {"slide": "Scorri per vedere, rilascia per scegliere", "same": "Uguali"}
 });
   const E = window.NantongEngine, A = window.NantongArt, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t('nantong.' + key, values);
   const esc = value => String(value).replace(/[&<>"']/g, x => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[x]));
   const storageKey = 'boopland-nantong-v1';
+  const storage = window.BooplandProgress({
+    settings:{fast:[false,true], tags:[false,true]},
+    merge(next,other) {
+      if (Array.isArray(other.completed)) next.completed=book.map((_,i)=>next.completed[i]===true || other.completed[i]===true);
+    }
+  });
   let state, started = false, selected = null, suggestion = false, timer = null, sound = true, audio = null, modalKind = 'intro';
   const name = i => t(['you','bot1','bot2'][i]);
   const plus = n => n > 0 ? '+' + n : String(n);
@@ -28,7 +34,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("cardRead", {
   // A missing dependency is retried by the shared loader.
   if (!S || !A || !I || !E || !window.NantongTranslations) return;
   const book = [...S.lessons,...S.problems];
-  let fast=false, tags=true, completed=[], records=[], match=null, journal=[], warning='', redraw=null;
+  let fast=false, tags=true, completed=book.map(()=>false), records=[], match=null, journal=[], warning='', redraw=null;
   const rowOK = a=>Array.isArray(a) && a.length===3 && a.every(x=>Number.isSafeInteger(x)&&Math.abs(x)<1000000) && a.reduce((s,n)=>s+n,0)===0;
   const validUid = u=>Number.isInteger(u)&&u>=0&&u<120;
   function readJournal(log) {
@@ -44,7 +50,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("cardRead", {
     });
   }
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
+    const saved = JSON.parse(storage.getItem(storageKey));
     if (saved) {
       sound=saved.sound!==false;
       fast=saved.fast===true;
@@ -64,8 +70,8 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("cardRead", {
   } catch (e) { warning=e instanceof SyntaxError?'recovered':'session'; }
   const resumed=!!state;
   if (!state) state=E.create();
-  function save() {
-    try { localStorage.setItem(storageKey,JSON.stringify({state,sound,fast,tags,completed,records,match,journal})); }
+  function save(setting) {
+    try { storage.setItem(storageKey,JSON.stringify({state,sound,fast,tags,completed,records,match,journal}),setting); if(warning==='session')warning=''; }
     catch { warning='session'; }
   }
   const currentPace=()=>S.pace(state.phase==='over'?records.slice(0,-1):records);
@@ -267,7 +273,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("cardRead", {
       (warning?'<p class="warning">'+txt(warning)+'</p>':''),pause);
     const section=$('settings');
     for(const [k,value,fn] of [['fast',fast,()=>fast=!fast],['tags',tags,()=>tags=!tags]]) {
-      const b=button(k,()=>{fn();save();render();pause();});
+      const b=button(k,()=>{fn();save(k);render();pause();});
       b.setAttribute('aria-pressed',String(value)); b.textContent=(value?'✓ ':'○ ')+t(k);section.append(b);
     }
     section.append(button('match',tournament),button('atlas',()=>atlas()),button('practice',()=>catalog(0)),button('puzzles',()=>catalog(1)),button('rules',showRules),button('history',showHistory));
@@ -478,7 +484,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("cardRead", {
     const el=document.createElement('div');el.id='hand-loupe';el.hidden=true;
     el.setAttribute('aria-hidden','true');document.body.append(el);return el;
   }
-  let reading=null,ignoreClick=0;
+  let reading=null,swipeId=null;
   function traceCard(e){
     if(reading?.id!==e.pointerId)return;
     const card=document.elementFromPoint(e.clientX,e.clientY)?.closest('#hand [data-uid]');
@@ -493,15 +499,18 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("cardRead", {
   }
   $('hand').onpointerdown=e=>{
     if(!e.isPrimary||e.button||!e.target.closest('[data-uid]'))return;
+    swipeId=null;
     reading={id:e.pointerId};$('hand').setPointerCapture(e.pointerId);traceCard(e);
   };
   $('hand').onpointermove=traceCard;
   function endRead(e){
-    if(reading?.id!==e.pointerId)return;
+    if(reading?.id!==e.pointerId || (e.type==='lostpointercapture' && e.target!==$('hand')))return;
+    // The touch release can land one card past the final pointermove.
+    if(e.type==='pointerup')traceCard(e);
     const {uid}=reading;reading=null;loupe.hidden=true;
     $('hand').querySelector('.reading')?.classList.remove('reading');
     if(e.type==='pointerup'){
-      ignoreClick=performance.now()+350;
+      swipeId=e.pointerId;
       if(uid!=null&&state.players[0].hand.includes(uid)){
         selected=selected===uid?null:uid;suggestion=false;unlockAudio();render();
       }
@@ -509,7 +518,12 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("cardRead", {
   }
   for(const event of ['pointerup','pointercancel','lostpointercapture'])$('hand').addEventListener(event,endRead);
   $('hand').addEventListener('click',event=>{
-    if(event.detail&&performance.now()<ignoreClick)return;
+    // Match the swipe, even when a busy browser delivers its click late.
+    if (event.detail && swipeId !== null && (!event.pointerId || event.pointerId === swipeId || event.sourceCapabilities?.firesTouchEvents)) {
+      swipeId = null;
+      event.preventDefault();
+      return;
+    }
     const card=event.target.closest('[data-uid]'); if(!card) return;
     const uid=Number(card.dataset.uid);
     selected=uid===selected?null:uid;
@@ -519,14 +533,14 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("cardRead", {
   $('atlas').onclick=()=>atlas();
   $('note').onclick=()=>state.current===0&&state.phase==='discard'?compare():atlas();
   $('rules').onclick=showRules; $('river').onclick=showHistory; $('pause').onclick=pause;
-  $('sound').onclick=()=>{sound=!sound; unlockAudio();save();render();};
+  $('sound').onclick=()=>{sound=!sound; unlockAudio();save('sound');render();};
   $('restart').onclick=restart;
   function dismiss() { if(!started) intro(); else close(); }
   $('modal-close').onclick=dismiss;
   $('modal').addEventListener('cancel',e=>{e.preventDefault(); dismiss();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').open&&started){e.preventDefault();pause();}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('modal').open&&started){e.preventDefault();pause();}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelTimer();if(audio?.state==='running')audio.suspend();}else{if(sound&&audio?.state==='suspended')audio.resume().catch(()=>{});pump();}});
-  window.addEventListener('pagehide',()=>{cancelTimer(); if(started) save(); if(audio)audio.suspend();});
+  window.addEventListener('pagehide',()=>{cancelTimer(); if(started && warning==='session') save(); if(audio)audio.suspend();});
   window.addEventListener('pageshow',()=>pump());
   window.addEventListener('boopland:languagechange',()=>{render();if($('modal').open)redraw?.();});
   render();intro();

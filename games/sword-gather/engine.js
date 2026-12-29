@@ -191,10 +191,13 @@
   function unpack(level,record) {
     const path=record?.path;
     if(!Array.isArray(path)||path.length<2 || path.some(p=>
-      !Array.isArray(p)||!Number.isFinite(p[0])||!Number.isFinite(p[1])))return null;
+      !Array.isArray(p)||!Number.isFinite(p[0])||!Number.isFinite(p[1])||
+      distance(p,bound(p))>1e-6)||distance(path[0],level.route[0])>1e-6)return null;
     let s;
     if(record.clock===1) {
-      if(path[0][2]!==0 || path.some((p,i)=>!Number.isFinite(p[2]) || (i&&p[2]<=path[i-1][2])))return null;
+      // Sampling can shorten the chord between points, never lengthen it.
+      if(path[0][2]!==0 || path.some((p,i)=>!Number.isFinite(p[2]) ||
+        (i&&(p[2]<=path[i-1][2]||distance(p,path[i-1])>p[2]-path[i-1][2]+1e-5))))return null;
       const d=path.at(-1)[2];
       if(d>1e10)return null;
       s=cursor({level,path,d,crash:-1},d);

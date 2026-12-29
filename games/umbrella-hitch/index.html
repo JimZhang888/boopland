@@ -4,26 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="title">借个伞影</title>
-<script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="7" data-random-start></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="./paper.css">
+<link rel="stylesheet" href="./paper.css?v=d015a99a2847">
 <main>
   <header>
     <a class="icon" id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
       <svg viewBox="0 0 32 32"><path d="M14 6Q9 11 4 15L14 25M5 15Q17 14 27 16"/></svg>
     </a>
     <h1 data-i18n="title">借个伞影</h1>
-    <button id="map" data-i18n-title="map" data-i18n-label="map">
-      <svg viewBox="0 0 32 32"><path d="M4 7L12 4L20 8L28 5L27 25L19 28L12 24L4 27ZM12 4L12 24M20 8L19 28" fill="#ede3bf"/></svg>
-      <span id="area"></span><span id="page"></span>
-    </button>
-    <div id="scores">
-      <canvas id="treat" width="72" height="72" aria-hidden="true"></canvas>
-      <span id="total"></span>
-      <svg viewBox="0 0 32 32"><path d="M16 6C1 5 0 28 16 28C31 28 31 6 16 6Z" fill="#fff4cf"/><path d="M16 10v7l5 2M13 3h6M16 3v3"/></svg>
-      <span id="time"></span>
+    <div class="trip-status">
+      <button id="map" data-i18n-title="map" data-i18n-label="map">
+        <svg viewBox="0 0 32 32"><path d="M4 7L12 4L20 8L28 5L27 25L19 28L12 24L4 27ZM12 4L12 24M20 8L19 28" fill="#ede3bf"/></svg>
+        <span id="area"></span><span id="page"></span>
+      </button>
+      <div id="scores">
+        <canvas id="treat" width="72" height="72" aria-hidden="true"></canvas>
+        <span id="total"></span>
+        <svg viewBox="0 0 32 32"><path d="M16 6C1 5 0 28 16 28C31 28 31 6 16 6Z" fill="#fff4cf"/><path d="M16 10v7l5 2M13 3h6M16 3v3"/></svg>
+        <span id="time"></span>
+      </div>
     </div>
     <nav>
       <button class="icon" id="help" data-i18n-label="help" data-i18n-title="help">
@@ -38,11 +40,11 @@
     </nav>
   </header>
   <section id="street">
-    <canvas id="board" tabindex="0" data-i18n-label="game"></canvas>
+    <canvas id="board" tabindex="0" data-i18n-label="game" data-drag-input="pointer"></canvas>
   </section>
   <footer>
     <p role="status" id="tip"></p>
-    <div id="actions">
+    <div id="actions" data-drag-input="pointer">
       <div id="rides"></div>
       <button id="go" class="green"><svg viewBox="0 0 32 32"><path d="M4 7l9 9L3 25M16 6l10 10-11 10" stroke-width="3.7"/></svg><span></span></button>
     </div>
@@ -57,11 +59,12 @@
     </section>
   </div>
 </main>
-<script src="../../i18n.js"></script>
-<script src="./words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="./words.js?v=4823491d42a6"></script>
 <script src="./streets.js"></script>
 <script src="./ink.js"></script>
 <script src="./scene.js"></script>
-<script src="./play.js"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="./play.js?v=546cb0e8dcc0"></script>
 </body>
 </html>

@@ -7,9 +7,10 @@
     story = serial === 435;
   const extraCount = 12;
   const text = {
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripristina'],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     free: [
@@ -21,18 +22,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -59,12 +60,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -75,12 +76,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -123,12 +124,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -139,16 +140,16 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
     title: [
@@ -176,12 +177,28 @@
       'Ziehe eine Locke lang, schneide quer und vergleiche den Pony des Alpakas mit dem Foto.',
       'Estira un rizo, corta de lado y compara el flequillo de tu alpaca con la foto.',
       'Estique um cacho, corte de lado e compare a franja da alpaca com a foto.',
-      "Style an alpaca's fringe. Kéo một vòng tròn, lướt qua để cắt, sau đó kết hợp với ảnh sau khi nó nhảy trở lại.",
-      "Alpaca saçını stilleştir. Bir kıvrımı uzat, kesmek için yukarı doğru kaydır, sonra geri döndükten sonra fotoğrafla eşle.",
-      "Gaya an alpaca's fringe. Rentangkan keriting, swipe untuk memotong, lalu sesuaikan foto setelah itu kembali.",
+      "Tỉa mái cho chú lạc đà alpaca. Kéo thử một lọn, vuốt ngang để cắt rồi chờ lông xoăn co lại trước khi so với ảnh mẫu.",
+      "Yavru alpakanın perçemini kes. Bukleleri çekip ne kadar uzadıklarına bak. Yana kaydırarak kes ve kıvrımlar geri gelince fotoğrafla karşılaştır.",
+      "Rapikan poni alpaka. Tarik seikat bulu untuk menguji ikalnya, sapu ke samping untuk memotong, lalu tunggu ikalnya kembali sebelum membandingkan dengan foto.",
       "給小羊駝修劉海。拉一拉看卷度，橫劃剪毛，等捲毛彈回去再比對客人的照片。",
-      "Стиль алпаки. Растянуть кудри, перетащить через стрижки, а затем соответствовать фотографии после того, как он поднимается обратно.",
-      "Fai una frangia di alpaca. Allunga un ricciolo, scorri per tagliare, poi abbina la foto dopo che si riprende.",
+      "Подстригите чёлку альпаке. Потяните за локон, проведите поперёк, чтобы подрезать его, и сравните с фото, когда он снова завьётся.",
+      "Spunta la frangia dell’alpaca. Tira un ricciolo, taglia in orizzontale e aspetta che torni su prima di confrontarlo con la foto.",
+    ],
+    keys: [
+      "1–7 选发束，方向键移动剪刀，Shift 微调，空格开剪。Q、W、E 对应下方工具。编发时用 1–4 选发股。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "1–7 choose a lock. Move the scissors with arrows, hold Shift for precision and press Space to cut. Q, W and E use the tools below. When braiding, 1–4 pick a strand. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "1〜7で毛束、矢印でハサミを移動。Shiftで微調整、スペースで切る。Q・W・Eで下の道具を使い、編むときは1〜4で毛束を選択。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "1–7로 머리카락을 고르고 방향키로 가위를 옮겨요. Shift로 미세 조정하고 스페이스로 잘라요. Q, W, E는 아래 도구예요. 땋을 때는 1–4로 가닥을 골라요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "1–7 pour les mèches. Déplacez les ciseaux avec les flèches, Maj pour affiner, Espace pour couper. Q, W et E pour les outils du bas. Pour les tresses, 1–4 choisissent un brin. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "1–7 wählen eine Locke. Pfeile bewegen die Schere, Umschalt verfeinert, die Leertaste schneidet. Q, W und E bedienen die Werkzeuge unten. Beim Flechten wählen 1–4 die Strähnen. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "Elige un mechón con 1–7 y mueve las tijeras con las flechas. Mayús afina y Espacio corta. Q, W y E usan las herramientas de abajo. Al trenzar, elige mechones con 1–4. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "Escolha a mecha com 1–7 e mova a tesoura com as setas. Shift ajusta e Espaço corta. Q, W e E usam as ferramentas abaixo. Na trança, escolha as mechas com 1–4. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "1–7 chọn lọn tóc. Phím mũi tên di chuyển kéo, Shift chỉnh nhẹ, phím cách để cắt. Q, W, E dùng các dụng cụ bên dưới. Khi tết tóc, dùng 1–4 chọn lọn. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "1–7 ile bukle seç, oklarla makası hareket ettir. Shift ince ayar yapar, boşluk tuşu keser. Q, W ve E alttaki araçları kullanır. Örerken 1–4 ile tutam seç. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "1–7 memilih ikal. Gerakkan gunting dengan panah, tahan Shift untuk langkah kecil, tekan Spasi untuk memotong. Q, W, E memakai alat di bawah. Saat mengepang, pilih helai dengan 1–4. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "1–7 選髮束，方向鍵移動剪刀，Shift 微調，空白鍵開剪。Q、W、E 對應下方工具。編髮時用 1–4 選髮股。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "1–7 выбирают локон. Двигайте ножницы стрелками, Shift уменьшает шаг, пробел стрижёт. Q, W и E включают инструменты внизу. При плетении цифры 1–4 выбирают прядь. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "1–7 scelgono il ricciolo. Muovi le forbici con le frecce, tieni premuto Maiusc per la precisione e taglia con la barra spaziatrice. Q, W ed E usano gli strumenti in basso. Per le trecce scegli la ciocca con 1–4. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
     ],
     guide: [
       '下拉一绺看它能伸多长。横划剪毛，松手后卷毛会缩短。绿虚线是吹干后的目标长度，浸湿会显示蓝色下剪线。',
@@ -192,28 +209,28 @@
       'Ziehe nach unten und schneide quer. Locken springen hoch. Grün zeigt das trockene Ziel, nass zeigt Blau die Schnittlinie.',
       'Tira hacia abajo y corta de lado. El rizo encoge. Verde indica el largo seco. Moja para ver la línea azul de corte.',
       'Puxe para baixo e corte de lado. O cacho encolhe. Verde é o alvo seco. Molhe para ver o corte em azul.',
-      "Kéo xuống để kiểm tra khóa. Nhấn để cắt. Tóc cong sẽ co lại khi thả ra. Điểm xanh lá cây cho thấy mục tiêu khô. Tóc ướt cho thấy những đường cắt màu xanh.",
-      "Kilidi test etmek için aşağı çek. Kestirmek için kaydır. Kıvrımlar serbest bırakıldığında küçülür. Yeşil çizgiler kuru golleri gösterir. Sıcak saç mavi kesici çizgileri ortaya çıkarıyor.",
-      "Tarik ke bawah untuk menguji kunci. Seret untuk memotong. Curls mengurangi pada rilis. Garis hijau menunjukkan gol kering. Rambut basah mengungkapkan garis pemotongan biru.",
+      "Kéo lọn lông xuống để xem nó duỗi dài đến đâu. Vuốt ngang để cắt. Khi thả tay, lông sẽ co lại. Nét đứt xanh lá là độ dài lúc khô. Làm ướt để thấy đường cắt xanh dương.",
+      "Bukleyi aşağı çekip ne kadar uzadığını gör. Yana kaydırıp kes. Bırakınca bukle kısalır. Yeşil kesikli çizgi kuru boyu gösterir. Kesim yerini mavi çizgiyle görmek için tüyü ıslat.",
+      "Tarik satu ikal ke bawah untuk melihat panjangnya saat lurus. Sapu menyamping untuk memotong. Saat dilepas, ikal memendek lagi. Garis hijau adalah target saat kering. Basahi untuk melihat garis potong biru.",
       "下拉一綹看它能伸多長。橫劃剪毛，鬆手後捲毛會縮短。綠虛線是吹乾後的目標長度，浸溼會顯示藍色下剪線。",
-      "Подтяните вниз, чтобы проверить замок. Перетащить, чтобы срезать. Завитки уменьшаются при освобождении. Зеленые тире показывают сухую цель. Влажные волосы показывают синие линии резки.",
-      "Tirare verso il basso per testare una serratura. Scorri per tagliare. I ricci si restringono al rilascio. I trattini verdi mostrano la porta asciutta. I capelli bagnati rivelano linee di taglio blu.",
+      "Потяните локон вниз, чтобы оценить длину. Проведите поперёк для стрижки. Когда отпустите, локон подпрыгнет. Зелёный пунктир показывает цель после сушки. Намочите шерсть, чтобы увидеть синюю линию среза.",
+      "Tira un ricciolo verso il basso e scorri in orizzontale per tagliare. Appena rilasci, si accorcia. La linea verde tratteggiata indica la lunghezza da asciutto. Bagna il pelo per vedere in blu dove tagliare.",
     ],
     extra: [
-      '没剪准可以撤销。至少五绺合适就能过关。收藏三张合照，留住原样、湿发和最后的造型。',
-      'Undo a bad cut. Match five locks to pass. Your keepsake shows the original, wet trim and final style.',
-      '切りすぎたら戻そう。5束合えば合格。保存すると元の髪、濡れ髪、仕上げが並びます。',
-      '잘못 자르면 되돌리세요. 다섯 가닥이면 통과. 원래 모습과 젖은 머리, 완성된 머리가 함께 저장돼요.',
-      'Annulez au besoin. Cinq mèches suffisent. La photo garde le début, la coupe mouillée et le résultat.',
-      'Korrigiere mit Zurück. Fünf Locken reichen. Das Bild zeigt vorher, nass und fertig.',
-      'Deshaz un mal corte. Acertar cinco rizos basta. Guarda el antes, el corte mojado y el peinado final.',
-      'Desfaça cortes ruins. Acerte cinco cachos. A foto guarda o antes, o corte molhado e o resultado.',
-      "Hủy một cắt sai. Đánh 5 khóa để qua. Kỷ vật của anh cho thấy hình dạng ban đầu, hình dạng ướt và hình dạng cuối cùng.",
-      "Kötü bir kesimi geri al. Geçmek için beş kilidi birleştir. Hatıratınız orijinal, ıslak trim ve son stili gösteriyor.",
-      "Ubah kembali potongan yang buruk. Match lima kunci untuk lulus. Kenanganmu menunjukkan asli, basah trim dan gaya akhir.",
-      "沒剪準可以復原。至少五綹合適就能過關。收藏三張合照，留住原樣、溼發和最後的造型。",
-      "Отмена неправильного выреза. Матч пять замков, чтобы пройти. Ваш сувенир показывает оригинальную, влажную отделку и окончательный стиль.",
-      "Annulla un taglio sbagliato. Abbina cinque serrature per passare. Il tuo ricordo mostra l'originale, bagnato trim e lo stile finale.",
+      '没剪准可以撤销。剪准五绺就能过关，七绺全对得三星。收藏的合照里有原样、湿发和最后的造型。',
+      'Undo a bad cut. Match five locks to pass or all seven for three stars. One photo shows the original, wet trim and finished style.',
+      '切りすぎたら戻せます。5束合えば合格、7束すべてで星3つ。元の髪、濡れ髪、仕上がりを1枚の写真に残せます。',
+      '잘못 자르면 되돌릴 수 있어요. 다섯 가닥을 맞추면 통과, 일곱 가닥을 다 맞추면 별 셋이에요. 처음 모습과 젖은 머리, 완성된 머리를 사진 한 장에 담아요.',
+      'Annulez une mauvaise coupe. Cinq mèches justes suffisent pour passer, sept pour trois étoiles. Une photo réunit la coiffure de départ, les mèches mouillées et le résultat.',
+      'Ein falscher Schnitt lässt sich rückgängig machen. Fünf richtige Locken reichen zum Bestehen, sieben für drei Sterne. Ein Foto zeigt den Anfang, das nasse Fell und die fertige Frisur.',
+      'Puedes deshacer un corte. Acierta cinco rizos para pasar o los siete para ganar tres estrellas. Una foto reúne el antes, el pelo mojado y el peinado final.',
+      'Você pode desfazer um corte. Acerte cinco cachos para passar ou os sete para ganhar três estrelas. Uma foto reúne o antes, o pelo molhado e o resultado.',
+      "Cắt hỏng có thể hoàn tác. Tỉa đúng năm lọn để qua màn, đủ bảy lọn để lấy ba sao. Ảnh lưu ghép ba kiểu tóc ban đầu, lúc ướt và khi hoàn tất.",
+      "Yanlış kesimi geri alabilirsin. Beş doğru bukleyle geçer, yediyle üç yıldız alırsın. İlk hâli, ıslak hâli ve son model tek fotoğrafta saklanır.",
+      "Potongan yang keliru bisa dibatalkan. Lima ikal sesuai untuk lulus, tujuh untuk tiga bintang. Simpan satu foto berisi tampilan awal, saat basah, dan hasil akhir.",
+      "沒剪準可以復原。剪準五綹就能過關，七綹全對得三星。收藏的合照裡有原樣、濕髮和最後的造型。",
+      "Ошибочный срез можно отменить. Для победы хватит пяти верных локонов, для трёх звёзд нужны все семь. На одном фото сохранятся исходный вид, мокрые пряди и готовая причёска.",
+      "Puoi annullare un taglio. Bastano cinque ricci giusti per passare, ne servono sette per tre stelle. Una sola foto riunisce il prima, il pelo bagnato e il risultato finale.",
     ],
     tip: [
       '下拉试卷度，横划剪毛。浸湿可看下剪线。',
@@ -224,12 +241,12 @@
       'Ziehe nach unten, schneide quer. Nässe zeigt die Schnittlinie.',
       'Tira y corta de lado. Moja para ver la línea de corte.',
       'Puxe e corte de lado. Molhe para ver o traço.',
-      "Kéo xuống để thử một vòng tròn. Nhấn để cắt. Ướt để thấy đường cắt.",
-      "Kıvrılmayı test etmek için aşağı çek. Kestirmek için kaydır. Kesim çizgilerini görmek için ıslak.",
-      "Tarik ke bawah untuk menguji keriting. Seret untuk memotong. Basah untuk melihat garis-garis potong.",
+      "Kéo xuống để thử độ xoăn, vuốt ngang để cắt. Làm ướt để thấy đường cắt.",
+      "Bukleyi aşağı çek, yana kaydırarak kes. Kesim çizgisini görmek için ıslat.",
+      "Tarik ikal ke bawah, sapu ke samping untuk memotong. Basahi agar garis potong terlihat.",
       "下拉試卷度，橫劃剪毛。浸溼可看下剪線。",
-      "Потяните вниз, чтобы проверить завитки. Перетащить, чтобы срезать. Влажная, чтобы увидеть линии резки.",
-      "Tirare verso il basso per testare un ricciolo. Scorri per tagliare. Bagnato per vedere le linee di taglio.",
+      "Потяните локон вниз, стригите поперёк. Намочите, чтобы увидеть линию среза.",
+      "Tira verso il basso, taglia di lato. Bagna i ricci per vedere la linea di taglio.",
     ],
     cut: [
       '沿蓝线横划，吹干后看看卷度。',
@@ -240,12 +257,12 @@
       'Schneide entlang der blauen Linien. Dann föhnen.',
       'Corta por las líneas azules y seca.',
       'Corte nas linhas azuis e seque.',
-      "Nhấn dọc theo đường màu xanh. Kiểm tra độ nảy.",
-      "Mavi çizgiler boyunca kaydır. Sırtını kontrol etmek için kuru.",
-      "Seret sepanjang garis biru. Kering untuk memeriksa lemparan.",
+      "Vuốt ngang theo nét xanh dương rồi sấy khô để kiểm tra.",
+      "Mavi çizgi boyunca kes, kurutup bukleyi kontrol et.",
+      "Potong melintang mengikuti garis biru, lalu keringkan untuk memeriksa hasilnya.",
       "沿藍線橫劃，吹乾後看看卷度。",
-      "Перетащите по синим линиям. Сухой для того чтобы проверить прыжок.",
-      "Scorri lungo le linee blu. Asciugare per controllare il rimbalzo.",
+      "Стригите по синей линии, затем высушите и проверьте длину.",
+      "Taglia lungo la linea blu e asciuga per controllare i ricci.",
     ],
     short: [
       '红色那绺剪短了。撤销，或试试别的造型。',
@@ -256,16 +273,16 @@
       'Rote Locken sind zu kurz. Zurück oder neu stylen.',
       'El rojo indica que quedó corto. Deshaz o cambia el estilo.',
       'Vermelho é curto demais. Desfaça ou mude o penteado.',
-      "Tóc đỏ quá ngắn. Hủy hoặc thử một kiểu dáng mới.",
-      "Kırmızı kilit çok kısa. Geri al veya yeni bir tarz dene.",
-      "Red lock terlalu pendek. Batalkan atau coba gaya baru.",
+      "Lọn màu đỏ quá ngắn. Hãy hoàn tác hoặc thử kiểu khác.",
+      "Kırmızı bukle çok kısa. Geri al veya başka bir model dene.",
+      "Ikal merah terlalu pendek. Urungkan atau coba gaya lain.",
       "紅色那綹剪短了。復原，或試試別的造型。",
-      "Красные замки слишком короткие. Отменить или попробовать новый стиль.",
-      "Le ciocche rosse sono troppo corte. Annulla o prova un nuovo stile.",
+      "Красный локон слишком короткий. Отмените срез или попробуйте другой стиль.",
+      "Il riccio rosso è troppo corto. Annulla il taglio o prova un altro stile.",
     ],
-    wet: ['浸湿', 'Wet', '濡らす', '적시기', 'Mouiller', 'Nässen', 'Mojar', 'Molhar', "Mưa", "Sıcak", "Kering", "浸溼", "Влажность", "Bagnato"],
-    dry: ['吹干', 'Dry', '乾かす', '말리기', 'Sécher', 'Föhnen', 'Secar', 'Secar', "Để khô", "Kuru", "Kering", "吹乾", "Сухие", "Secco"],
-    bow: ['发饰', 'Clip', '髪飾り', '머리핀', 'Barrette', 'Spange', 'Lazo', 'Laço', "Tóc", "Klip", "Klip", "髮飾", "Клип", "Acconciatura"],
+    wet: ['浸湿', 'Wet', '濡らす', '적시기', 'Mouiller', 'Nässen', 'Mojar', 'Molhar', "Làm ướt", "Islat", "Basahi", "浸溼", "Намочить", "Bagna"],
+    dry: ['吹干', 'Dry', '乾かす', '말리기', 'Sécher', 'Föhnen', 'Secar', 'Secar', "Sấy khô", "Kurut", "Keringkan", "吹乾", "Высушить", "Asciuga"],
+    bow: ['发饰', 'Clip', '髪飾り', '머리핀', 'Barrette', 'Spange', 'Lazo', 'Laço', "Nơ tóc", "Toka", "Jepit rambut", "髮飾", "Заколка", "Fermaglio"],
     good: [
       '像照片一样！试试发饰，再拍照留念。',
       'A match! Try a clip before the photo.',
@@ -275,14 +292,14 @@
       'Passt! Probiere noch eine Spange.',
       '¡Perfecto! Prueba un lazo.',
       'Perfeito! Tente um laço.',
-      "Đèn diêm! Thử một đoạn phim trước khi chụp ảnh.",
-      "Bir kıvılcım! Fotoğraftan önce klip dene.",
-      "Match! Coba klip sebelum foto.",
+      "Giống ảnh rồi! Thử thêm nơ trước khi chụp nhé.",
+      "Fotoğraftaki gibi oldu! Çekimden önce bir toka dene.",
+      "Sudah cocok dengan foto! Coba jepit rambut sebelum memotret.",
       "像照片一樣！試試髮飾，再拍照留念。",
-      "Спички! Попробуйте клип перед фото.",
-      "Una partita! Prova una clip prima della foto.",
+      "Как на фото! Добавьте заколку и сделайте снимок на память.",
+      "Proprio come in foto! Prova un fermaglio prima dello scatto.",
     ],
-    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Chính", "Ana bölüm", "Utama", "主線", "Сюжет", "Storia"],
+    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Màn chính", "Ana oyun", "Utama", "主線", "Основные", "Principali"],
     revise: [
       '打开副本',
       'Edit a copy',
@@ -293,16 +310,16 @@
       'Editar copia',
       'Editar cópia',
       "Sửa bản sao",
-      "Bir kopyayı düzenleyin",
-      "Sunting salinan",
+      "Kopyayı düzenle",
+      "Edit salinan",
       "開啟副本",
-      "Редактирование копии",
-      "Modificare una copia",
+      "Изменить копию",
+      "Modifica una copia",
     ],
-    guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Hướng dẫn", "Kılavuz", "Panduan", "參考", "Правила", "Guida"],
+    guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Mẫu", "Örnek", "Contoh", "參考", "Образец", "Modello"],
     exit: ['返回', 'Back', '戻る', '뒤로', 'Retour', 'Zurück', 'Volver', 'Voltar', "Về", "Geri", "Kembali", "返回", "Назад", "Indietro"],
     test: ['试一试', 'Test', '試す', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Thử", "Dene", "Uji", "試一試", "Проверить", "Prova"],
-    branch: ['编双辫', 'Braids', '三つ編み', '양 갈래', 'Tresses', 'Zöpfe', 'Trenzas', 'Tranças', "Đuôi tóc", "Çiçekler", "Bentuk rambutmu", "編雙辮", "Оплетки", "Trecce"],
+    branch: ['编双辫', 'Braids', '三つ編み', '양 갈래', 'Tresses', 'Zöpfe', 'Trenzas', 'Tranças', "Tết hai bím", "Çift örgü", "Dua kepang", "編雙辮", "Две косы", "Due trecce"],
     rules: [
       '修好刘海再点编辫。照小圆珠的颜色，把外侧发束拖过中间或直接点发梢，让它压到辫子上。两边各编一条。点错可以撤销。',
       'Trim the fringe, then tap Braids. Match each bead by crossing an outer strand over the center. Drag or tap its tip. Braid both sides. Undo a slip.',
@@ -312,15 +329,15 @@
       'Pony schneiden, dann Zöpfe öffnen. Lege außen die Strähne in Perlenfarbe über die Mitte. Ziehe oder tippe das Ende an. Flechte beide Seiten.',
       'Corta y abre Trenzas. Cruza sobre el centro el mechón exterior del color de la cuenta. Arrastra o toca la punta. Trenza ambos lados.',
       'Corte e abra Tranças. Cruze a mecha externa da cor da conta sobre o centro. Arraste ou toque a ponta. Faça os dois lados.',
-      "Cắt phần viền, sau đó nhấn vào Braids. Đặt mỗi hạt bằng cách vượt qua một sợi bên ngoài qua trung tâm. Kéo hoặc bấm đầu của nó. Đoăn cả hai bên. Hủy bỏ một lỗi.",
-      "Saçını kesin, sonra da \"Kesikler\"e dokunun. Her bir boncuğu dış iplik merkezinden geçerek eşleştirin. Sonunu çekin veya dokun. Her iki tarafı da ör. Bir hatayı düzelt.",
-      "Potong keritingnya, lalu tekan Braids. Sesuai setiap manik dengan menyeberangi untaian luar di atas pusat. Seret atau tap ujungnya. Balut kedua sisi. Undo slip.",
+      "Tỉa xong mái thì nhấn Tết tóc. Chọn lọn ngoài trùng màu hạt mẫu. Kéo qua lọn giữa hoặc chạm vào ngọn để bắt chéo. Tết đủ cả hai bên. Nếu chọn nhầm, hãy hoàn tác.",
+      "Perçemi kesince Ör’e dokun. Boncuğun rengine uyan dış tutamı ortadakinin üstünden geçir veya ucuna dokun. İki yanda da birer örgü yap. Yanlış adımı geri alabilirsin.",
+      "Rapikan poni lalu ketuk Kepang. Pilih helai luar yang sewarna dengan manik. Seret melewati helai tengah atau ketuk ujungnya untuk menyilang. Kepang kedua sisi. Langkah yang salah bisa dibatalkan.",
       "修好劉海再點編辮。照小圓珠的顏色，把外側髮束拖過中間或直接點發梢，讓它壓到辮子上。兩邊各編一條。點錯可以復原。",
-      "Обрезать бретельку, а затем нажмите плетеные косички. Соответствуйте каждой бусины, пересекая внешний нить через центр. Перетащите или нажмите на его конец. Оплетите обе стороны. Отменить слайд.",
-      "Taglia la frangia, quindi tocca Trecce. Abbina ogni perla incrociando un filo esterno sul centro. Trascinare o toccare la punta. Treccia entrambi i lati. Annullare uno slip.",
+      "Подровняйте чёлку и нажмите «Заплести». Выберите крайнюю прядь в цвет бусины. Перетащите поверх средней или коснитесь кончика. Заплетите обе косы. Ошибку можно отменить.",
+      "Spunta la frangia e premi Intreccia. Scegli la ciocca esterna del colore della perlina. Trascinala sopra quella centrale o toccane la punta. Completa entrambe le trecce. Se sbagli, annulla.",
     ],
-    loom: ['编辫', 'Braid', '編む', '땋기', 'Tresser', 'Flechten', 'Trenzar', 'Trançar', "Đuôi", "Çiçekli", "Braid", "編辮", "Оплетка", "Treccia"],
-    fringe: ['修剪', 'Trim', '切る', '자르기', 'Couper', 'Schneiden', 'Cortar', 'Cortar', "Cắt", "Kestir", "Potong", "修剪", "Трим", "Taglia"],
+    loom: ['编辫', 'Braid', '編む', '땋기', 'Tresser', 'Flechten', 'Trenzar', 'Trançar', "Tết tóc", "Ör", "Kepang", "編辮", "Заплести", "Intreccia"],
+    fringe: ['修剪', 'Trim', '切る', '자르기', 'Couper', 'Schneiden', 'Cortar', 'Cortar', "Tỉa mái", "Kes", "Pangkas", "修剪", "Стричь", "Taglia"],
     braidTip: [
       '对照圆珠，点同色外侧发梢交叉编辫。',
       'Tap the outer tip that matches the bead.',
@@ -330,12 +347,12 @@
       'Tippe das äußere Ende in Perlenfarbe an.',
       'Toca la punta exterior del color de la cuenta.',
       'Toque na ponta externa da cor da conta.',
-      "Nhấn vào đầu bên ngoài phù hợp với hạt.",
-      "Taşla uyumlu olan dış ucu vur.",
-      "Sentuh ujung luar yang cocok dengan manik.",
+      "Nhìn hạt mẫu rồi chạm lọn ngoài cùng màu để bắt chéo.",
+      "Boncuğa bak, aynı renkteki dış tutamın ucuna dokun.",
+      "Lihat warna manik lalu ketuk ujung helai luar yang sewarna.",
       "對照圓珠，點同色外側髮梢交叉編辮。",
-      "Нажмите на внешний конец, который соответствует шарик.",
-      "Tocca la punta esterna che corrisponde alla perla.",
+      "Коснитесь конца крайней пряди того же цвета, что и бусина.",
+      "Tocca la punta della ciocca esterna del colore della perlina.",
     ],
     wrong: [
       '这股颜色不对，撤销后试另一边。',
@@ -346,12 +363,12 @@
       'Falsche Farbe. Zurück und andere Seite wählen.',
       'Color distinto. Deshaz y prueba el otro lado.',
       'Cor diferente. Desfaça e tente o outro lado.',
-      "Sai màu. Hãy hủy và thử bên kia.",
-      "Yanlış renk. Geri al ve diğer tarafı dene.",
-      "Warna yang salah. Batalkan dan coba sisi lain.",
+      "Sai màu rồi. Hãy hoàn tác và thử lọn bên kia.",
+      "Bu renk uymadı. Geri alıp diğer tutamı dene.",
+      "Warnanya belum cocok. Urungkan dan coba helai satunya.",
       "這股顏色不對，復原後試另一邊。",
-      "Не тот цвет. Отменить и попробовать другую сторону.",
-      "Colore sbagliato. Annulla e prova l'altro lato.",
+      "Цвет не совпал. Отмените ход и возьмите другую прядь.",
+      "Il colore non corrisponde. Annulla e prova l’altra ciocca.",
     ],
     goto: [
       '刘海剪好了。点编辫，给两侧编花样。',
@@ -362,12 +379,12 @@
       'Pony fertig. Flechte die Seiten.',
       'Flequillo listo. Trenza los lados.',
       'Franja pronta. Faça as tranças.',
-      "Sẵn sàng. Nhấn Braid để khóa bên.",
-      "Fringe hazır. Yan kilitleri için Braid'i tıkla.",
-      "Fringe siap. Tap Braid untuk kunci sisi.",
+      "Tóc mái đã xong. Nhấn Tết tóc để tết cả hai bên.",
+      "Perçem hazır. Ör’e dokun ve iki yanı da ör.",
+      "Poni sudah rapi. Ketuk Kepang dan buat kepangan di kedua sisi.",
       "劉海剪好了。點編辮，給兩側編花樣。",
-      "Фриз готов. Нажмите плетеные для боковых замков.",
-      "Fringe pronto. Toccare Braid per le serrature laterali.",
+      "Чёлка готова. Нажмите «Заплести» и сделайте две косы.",
+      "La frangia è pronta. Premi Intreccia per fare le due trecce.",
     ],
   };
   const I = window.BooplandI18n,
@@ -566,20 +583,21 @@
       scale,
     );
   }
-  const saveKey = 'boopland:' + slug + ':v1';
-  let book = { level: 0, stars: {}, list: [], draft: null },
-    blocked = false;
-  try {
-    let data = JSON.parse((F?.storage ?? localStorage).getItem(saveKey));
-    if (data && Array.isArray(data.list) && data.stars) Object.assign(book, data);
-  } catch {}
-  book.extra ??= {};
+  const session = window.BooplandAtelierSession({
+    slug, count, extraCount, colors: palette.length,
+    key: 'boopland:' + slug + ':v1',
+    storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+  });
+  const { book } = session;
+  let blocked = false;
   let special = !!book.draft?.special,
     level = F?.pick(count) ?? clamp(book.level | 0, 0, count - 1),
     free = false,
     S,
     U = {},
     history = [],
+    future = [],
+    beforeChange = null,
     active = null,
     stamp = 0,
     view = null,
@@ -592,28 +610,38 @@
     drawScale = 1,
     currentFrame = 0;
   const now = () => performance.now();
-  function persist() {
-    if (!S) return;
-    if (!free && !special) book.level = level;
-    book.draft = { level, free, special, S: clone(S), paletteIndex };
-    try {
-      (F?.storage ?? localStorage).setItem(saveKey, JSON.stringify(book));
-      blocked = false;
-    } catch {
-      blocked = true;
+  function persist(passive = false) {
+    if (!S || active !== null) return;
+    if (beforeChange) {
+      if ((free && beforeChange[2] !== level) ||
+          beforeChange[1] !== paletteIndex || JSON.stringify(beforeChange[0]) !== JSON.stringify(S)) {
+        history.push(beforeChange);
+        if (history.length > 48) history.shift();
+        future.length = 0;
+      }
+      beforeChange = null;
     }
+    const draft = { level, free, special, S: clone(S), paletteIndex };
+    blocked = !session.save(draft, history, future, passive);
+  }
+  // A free drawing can be based on a different board than a saved copy.
+  function checkpoint() {
+    return free ? [clone(S), paletteIndex, level] : [clone(S), paletteIndex];
   }
   function remember() {
-    history.push([clone(S), paletteIndex]);
-    if (history.length > 48) history.shift();
+    beforeChange ??= checkpoint();
   }
   function resume() {
     U = {};
+    keys.reset();
     if (app.resume) app.resume();
   }
-  function undo() {
-    if (!history.length) return;
-    [S, paletteIndex] = history.pop();
+  function travel(from, to) {
+    if (active !== null || !from.length || dialog.open) return;
+    to.push(checkpoint());
+    const entry = from.pop();
+    [S, paletteIndex] = entry;
+    if (free && entry.length === 3) level = entry[2];
     lastFlash = '';
     resume();
     commit();
@@ -627,15 +655,18 @@
         : (special ? '✧ ' : t('menu') + ' ') + (level + 1) + ' / ' + (special ? extraCount : count)) + ' ▾';
     $('branch').textContent = special ? t('regular') : '✦ ' + t('branch');
     $('points').textContent = free ? '✧' : stars((special ? book.extra : book.stars)[level] || 0);
-    $('session').textContent = F?.saveNote || '';
+    const note = F?.saveNote || (blocked ? window.BooplandI18n.t('common.sessionOnly') : '');
+    if ($('session').textContent !== note) $('session').textContent = note;
+    canvas.setAttribute('aria-description', t('keys'));
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = app.status?.() || '';
     $('undo').disabled = !history.length;
+    $('redo').disabled = !future.length;
     $('main').textContent = t(app.button?.() || 'done');
     tools = app.tools?.() || [];
     const wrap = $('extras');
     if (wrap.children.length !== tools.length)
-      wrap.replaceChildren(...tools.map((_, i) => button('', () => tools[i]?.[1]())));
+      wrap.replaceChildren(...tools.map((_, i) => button('', () => { if (active === null) tools[i]?.[1](); })));
     tools.forEach(([key, _, on, disabled], i) => {
       let b = wrap.children[i];
       b.textContent = t(key);
@@ -665,20 +696,33 @@
   function cycle() {
     mutate(() => (paletteIndex = (paletteIndex + 1) % palette.length));
   }
-  function start(i = level, blank = false, recover = false, variant = false) {
+  function start(i, blank, variant, item) {
+    session.sync();
+    const prior = session.page(i, variant, blank);
     special = variant && !blank;
-    if (recover) i = clamp(book.draft?.level ?? i, 0, (special ? extraCount : count) - 1);
-    active = null;
-    history = [];
-    lastFlash = '';
-    level = i;
     free = blank;
-    paletteIndex = i % 5;
-    S = app.init();
-    if (recover && book.draft && book.draft.level === i && book.draft.free === blank) {
-      S = book.draft.S;
-      paletteIndex = book.draft.paletteIndex | 0;
+    level = prior?.draft.level ?? i;
+    active = beforeChange = null;
+    history = prior ? clone(prior.trail) : [];
+    future = prior ? clone(prior.redo) : [];
+    lastFlash = '';
+    paletteIndex = prior?.draft.paletteIndex ?? level % palette.length;
+    S = prior ? clone(prior.draft.S) : app.init();
+    if (item) {
+      remember();
+      level = item.level;
+      S = clone(item.S);
+      paletteIndex = item.paletteIndex;
     }
+    resume();
+    commit();
+  }
+  function reset() {
+    if (active !== null) return;
+    remember();
+    lastFlash = '';
+    paletteIndex = level % palette.length;
+    S = app.init();
     resume();
     commit();
   }
@@ -736,6 +780,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      keys.draw(keyRing);
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -756,27 +805,48 @@
       y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
     };
   }
+  // Roll back only the unfinished gesture. The undo and redo stacks belong
+  // to earlier completed edits and must survive cancellation and tab changes.
+  function abortGesture() {
+    if (active === null) return false;
+    const id = active;
+    active = null;
+    if (beforeChange) [S, paletteIndex] = beforeChange;
+    beforeChange = null;
+    lastFlash = '';
+    if (id >= 0 && canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    resume();
+    refresh();
+    request();
+    return true;
+  }
   function handle(e) {
-    if (active !== null && active !== e.pointerId) return;
-    if (e.type !== 'pointerdown' && active === null) return;
-    let { x, y } = eventPoint(e);
     if (e.type === 'pointerdown') {
-      if (e.button !== 0 || active !== null) return;
+      if (e.button !== 0 || active !== null || dialog.open || app.busy?.()) return;
       canvas.setPointerCapture(e.pointerId);
       active = e.pointerId;
       lastFlash = '';
+      remember();
+      const { x, y } = eventPoint(e);
       app.down?.(x, y);
-    } else if (active !== null) {
+    } else if (active === e.pointerId) {
+      if (e.type === 'pointercancel' || e.type === 'lostpointercapture') return abortGesture();
+      const { x, y } = eventPoint(e);
       if (e.type === 'pointermove') app.move?.(x, y);
       else {
         active = null;
-        app.up?.(x, y, e.type === 'pointercancel');
+        app.up?.(x, y, false);
         persist();
       }
-    }
+    } else return;
     refresh();
     request();
   }
+  window.addEventListener('blur', abortGesture);
+  window.addEventListener('pagehide', abortGesture);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) abortGesture();
+  });
   for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
     canvas.addEventListener(name, handle);
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
@@ -807,6 +877,7 @@
   function panel(title, redraw) {
     view = redraw;
     sheet.replaceChildren();
+    dialog.classList.toggle('help', redraw === help);
     let x = button('×', close, 'x');
     x.setAttribute('aria-label', t('close'));
     sheet.append(row(element('h2', title), x));
@@ -824,24 +895,26 @@
     }
   });
   function help() {
+    const old = dialog.open && sheet.querySelector('.instructions');
+    const progress = old ? old.scrollTop / max(1, old.scrollHeight - old.clientHeight) : 0;
+    const reading = old === document.activeElement;
     panel(t('help'), help);
-    sheet.append(element('p', t('desc')), element('p', t('guide')));
-    if (text.extra) sheet.append(element('p', t('extra')));
-    sheet.append(element('h2', t('branch')), element('p', t('rules')));
-    sheet.append(button(t('resume'), close, 'prime'));
+    const body = element('div', '', 'instructions');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', t('help'));
+    body.append(element('p', t('desc')), element('p', t('guide')));
+    if (text.extra) body.append(element('p', t('extra')));
+    body.append(element('h2', t('branch')), element('p', t('rules')), element('p', t('keys'), 'keys'));
+    sheet.append(body, button(t('resume'), close, 'prime'));
+    if (reading) body.focus({ preventScroll: true });
+    body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
   }
   function visit(i, variant, blank = false) {
-    if (i === level && variant === special && blank === free) return;
-    const key = variant ? 'extra' : blank ? 'free' : 'main';
-    book.folders ??= {};
-    book.folders[special ? 'extra' : free ? 'free' : 'main'] = clone(book.draft);
-    const prior = book.folders[key];
-    if (prior && prior.level === i) {
-      book.draft = prior;
-      start(i, blank, true, variant);
-    } else start(i, blank, false, variant);
+    if (i !== level || variant !== special || blank !== free) start(i, blank, variant);
   }
   function menu(variant = special) {
+    session.sync();
     const refreshMenu = () => menu(variant);
     panel(t(variant ? 'branch' : 'menu'), refreshMenu);
     const toggle = button(variant ? t('regular') : '✦ ' + t('branch'), () => menu(!variant), 'on');
@@ -858,18 +931,27 @@
         },
         i === level && !free && special === variant ? 'on' : '',
       );
+      if (i === level && !free && special === variant) b.setAttribute('aria-current', 'true');
       if (story && !variant && i && !book.stars[i - 1]) b.disabled = true;
-      b.append(element('small', stars((variant ? book.extra : book.stars)[i] || 0)));
+      const score = (variant ? book.extra : book.stars)[i] || 0;
+      const page = session.page(i, variant, false);
+      if (!score && (page?.trail.length || page?.redo.length)) {
+        b.classList.add('draft');
+        b.title = t('resume');
+        b.setAttribute('aria-label', t('resume') + ' · ' + (i + 1));
+      }
+      b.append(element('small', stars(score)));
       grid.append(b);
     }
     sheet.append(grid);
+    grid.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
     if (!story)
       sheet.append(
         button(
           t('free'),
           () => {
             close();
-            visit(book.folders?.free?.level ?? level, false, true);
+            visit(level, false, true);
           },
           'free',
         ),
@@ -930,6 +1012,7 @@
     persist();
   }
   function album() {
+    session.sync();
     panel(t('album'), album);
     const list = element('div', '', 'gallery');
     book.list.forEach((item, j) => {
@@ -963,16 +1046,7 @@
       t('revise'),
       () => {
         close();
-        special = !!item.special;
-        free = item.free;
-        level = item.level;
-        paletteIndex = item.paletteIndex;
-        S = clone(item.S);
-        history = [];
-        active = null;
-        lastFlash = '';
-        resume();
-        commit();
+        start(item.level, item.free, !!item.special, item);
       },
       'on',
     );
@@ -1021,7 +1095,8 @@
       () => {
         if (!free && last && level === limit - 1) return menu();
         close();
-        start(free ? level : (level + 1) % limit, free, false, special);
+        if (free) reset();
+        else visit((level + 1) % limit, special);
       },
       'prime',
     );
@@ -1360,13 +1435,14 @@
         }
       }
     }
+    let lockIndex = 0, cutHeight = 240;
     return {
       init: () => ({ locks: [...original], wet: false, acc: 0, plaits: [[], []], loom: false }),
       draw() {
         if (S.loom && !paintOnly) return drawPlaits();
         if (paintOnly) {
-          for (let j = 0; j < 2; j++) at(7, 13 + 216 * j, () => head(j ? S.locks : original, j, 0), 0, 0.44);
-          at(147, 54, () => head(S.locks, false, S.acc), 0, 0.74);
+          for (let j = 0; j < 2; j++) at(-6, 26 + 218 * j, () => head(j ? S.locks : original, j, 0), 0, 0.406);
+          at(153, 61, () => head(S.locks, false, S.acc), 0, 0.735);
           shine(288, 76, 1.1);
           shine(308, 55, 0.63);
           return;
@@ -1413,6 +1489,41 @@
               1 - f,
             );
           }
+      },
+      key(k, shift) {
+        const i = Number(k) - 1;
+        if (['q', 'w', 'e'].includes(k)) useTool(['q', 'w', 'e'].indexOf(k));
+        else if (S.loom) {
+          if (k === 'escape') useTool(0);
+          else if (i >= 0 && i < 4) {
+            const side = i < 2 ? 0 : 1;
+            keys.playAt(braidX(side) + (i % 2 ? 52 : -52), rowY(braidPlan(side).l) + 48);
+          } else return false;
+        } else if (i >= 0 && i < 7) lockIndex = i;
+        else if (k === 'home') cutHeight = 240;
+        else if (k === 'arrowleft') lockIndex = max(0, lockIndex - 1);
+        else if (k === 'arrowright') lockIndex = min(6, lockIndex + 1);
+        else if (k === 'arrowup' || k === 'arrowdown')
+          cutHeight = clamp(cutHeight + (k === 'arrowup' ? -1 : 1) * (shift ? 1 : 6), 80, 365);
+        else if (k === ' ') keys.playAt(X(lockIndex) - 18, cutHeight, X(lockIndex) + 18, cutHeight);
+        else return false;
+        return true;
+      },
+      keyArt() {
+        if (S.loom) {
+          for (let side = 0; side < 2; side++) {
+            const { l, total } = braidPlan(side);
+            if (l >= total) continue;
+            const x = braidX(side), y = rowY(l) + 82;
+            keyMark(x - 52, y, side * 2 + 1);
+            keyMark(x + 52, y, side * 2 + 2);
+          }
+        } else {
+          const x = X(lockIndex);
+          line('M' + (x - 20) + ' ' + cutHeight + 'h40', white, 6);
+          line('M' + (x - 20) + ' ' + cutHeight + 'h40', ink, 2.5);
+          scissors(x - 37, cutHeight, 0.56, pi / 2);
+        }
       },
       down(x, y) {
         if (S.loom) return plaitStart(x, y);
@@ -1524,20 +1635,40 @@
       },
     };
   })();
-  $('pick').onclick = () => menu();
-  $('branch').onclick = () => menu(!special);
-  $('help').onclick = help;
-  $('gallery').onclick = album;
-  $('undo').onclick = undo;
-  $('reset').onclick = () => {
-    if (active === null) {
-      let old = clone(S),
-        colour = paletteIndex;
-      start(level, free, false, special);
-      history.push([old, colour]);
+  $('pick').onclick = () => { if (active === null) menu(); };
+  $('branch').onclick = () => { if (active === null) menu(!special); };
+  $('help').onclick = () => { if (active === null) help(); };
+  $('gallery').onclick = () => { if (active === null) album(); };
+  $('undo').onclick = () => travel(history, future);
+  $('redo').onclick = () => travel(future, history);
+  $('reset').onclick = reset;
+  const useTool = i => $('extras').children[i]?.click();
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 12, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.8);
+    label(x, y + 0.5, String(key), 17, selected ? '#fff9e6' : ink);
+  }
+  function keyRing(x, y, pressed, r = 10) {
+    circle(x, y, r, null, '#fff9e6', 6);
+    circle(x, y, r, null, pressed ? red : ink, 2.6);
+    if (pressed) dot(x, y, 2.8, red);
+  }
+  const keys = window.BooplandDrawingKeys({
+    app, canvas, dialog, sheet, request, view: () => view?.(),
+    active: () => active, abort: abortGesture, main: $('main'),
+    begin(x, y) {
+      active = -1;
+      lastFlash = '';
+      remember();
+      app.down?.(x, y);
       refresh();
-    }
-  };
+      request();
+    },
+    finish(x, y) {
+      active = null;
+      app.up?.(x, y, false);
+      commit();
+    },
+  });
   $('main').onclick = () => {
     if (active === null) {
       lastFlash = '';
@@ -1548,12 +1679,12 @@
   };
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    keys.redrawDialog();
     request();
   });
-  window.addEventListener('pagehide', persist);
+  window.addEventListener('pagehide', () => persist(true));
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) persist();
+    if (document.hidden) persist(true);
     else {
       stamp = 0;
       request();
@@ -1564,6 +1695,6 @@
     request();
   });
   new ResizeObserver(fit).observe($('stage'));
-  start(level, !!book.draft?.free, true, special);
+  start(book.draft?.level ?? level, !!book.draft?.free, special);
   fit();
 })();

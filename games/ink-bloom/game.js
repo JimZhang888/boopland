@@ -5,17 +5,31 @@
   const dialog=$('dialog'), panel=$('#panel'), palette=$('#stamps');
   const key='boopland-ink-bloom-v1', count=bits=>bits.toString(2).replaceAll('0','').length;
   document.documentElement.style.setProperty('--paper','url('+Art.paper()+')');
-  let saved;
-  try {saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))} catch {}
+  if(!window.BooplandProgress)return;
+  const progress=window.BooplandFeed?.storage ?? window.BooplandProgress({merge(next,other,before){
+    next.records.forEach((entry,i)=>{
+      const theirs=other.records?.[i];
+      if(!theirs)return;
+      if(Number.isInteger(theirs.best)&&theirs.best>0&&theirs.best<70)entry.best=Math.min(entry.best??Infinity,theirs.best);
+      if(entry.path===(before.records?.[i]?.path??'')&&typeof theirs.path==='string'&&/^[0-4]{0,64}$/.test(theirs.path))entry.path=theirs.path;
+    });
+  }});
+  let saved,unsaved=false;
+  try {saved=JSON.parse(progress.getItem(key))} catch {unsaved=true}
   let index=Number.isInteger(saved?.index)&&gardens[saved.index]?saved.index:0;
   let muted=saved?.muted===true, audio;
-  const records=gardens.map((_,i)=>{
-    const data=saved?.records?.[i];
+  function parseRecords(source){return gardens.map((_,i)=>{
+    const data=source?.records?.[i];
     return {best:Number.isInteger(data?.best)&&data.best>0&&data.best<70?data.best:null,
       path:typeof data?.path==='string'&&/^[0-4]{0,64}$/.test(data.path)?data.path:''};
-  });
-  function save() {
-    try {(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({index,muted,records}))}catch{}
+  });}
+  let records=parseRecords(saved);
+  function readGardens(){
+    if(unsaved||window.BooplandFeed)return;
+    try{records=parseRecords(JSON.parse(progress.getItem(key)))}catch{unsaved=true}
+  }
+  function save(setting) {
+    try {progress.setItem(key,JSON.stringify({index,muted,records}),setting);unsaved=false}catch{unsaved=true}
   }
   const fields=new Map();
   function field(i) {
@@ -71,7 +85,7 @@
     $('#audio use').setAttribute('href',muted?'#mute':'#sound');
   }
   $('#audio').onclick=()=>{
-    muted=!muted;save();soundLabel();
+    muted=!muted;save('muted');soundLabel();
     if(muted&&audio){audio.close().catch(()=>{});audio=null}
     else chime(0);
   };
@@ -132,7 +146,7 @@
     });
     soundLabel();showMessage();
   }
-  function sync(old) {
+  function sync(old,initial=false) {
     clearTimeout(winTimer);
     preview=advice=-1;tutorial=false;
     state=history.at(-1);
@@ -145,7 +159,7 @@
       if(!entry.best||record)entry.best=steps();
       winTimer=setTimeout(()=>{if(!dialog.open)open('win')},old?850:0);
     }
-    save();update();painter.display(game,state,old);
+    if(!initial)save();update();painter.display(game,state,old);
   }
   function move(k) {
     if(dialog.open||cleared()||k<0||k>=game.colors)return;
@@ -158,7 +172,8 @@
     if(history.length-1<target(index))notice='added';
     sync(state);chime(k,cleared());
   }
-  function begin(i,reset=false,replayFinished=false) {
+  function begin(i,reset=false,replayFinished=false,initial=false) {
+    if(!initial&&!reset)readGardens();
     if(dialog.open)dialog.close();
     $('#field').style.cursor='default';
     index=i;game=field(i);notice='';
@@ -190,7 +205,7 @@
       b.onblur=()=>guide();
     }
     paintStamps();
-    sync();
+    sync(undefined,initial);
     if(!steps()&&index===0&&!records[0].best){tutorial=true;guide()}
   }
   function paintStamps() {
@@ -306,6 +321,7 @@
     if(mode==='win')results();
   }
   function open(type) {
+    if(type==='map')readGardens();
     clearTimeout(winTimer);mode=type;page=Math.floor(index/8);
     renderPanel();
     if(!dialog.open)dialog.showModal();
@@ -320,7 +336,7 @@
     update();guide(preview);
     if(dialog.open)renderPanel();
   });
-  begin(window.BooplandFeed?.pick(gardens.length) ?? index);
+  begin(window.BooplandFeed?.pick(gardens.length) ?? index,false,false,true);
   if(!$('#petals').complete)$('#petals').addEventListener('load',()=>{
     paintStamps();
     painter.resize();

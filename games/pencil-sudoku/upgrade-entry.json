@@ -8,11 +8,11 @@
     "de": { "description": "Von 4×4 bis 9×9 zeigen Skizzen, welche Zahlen wegfallen. Löse das Tagesrätsel und übe knifflige Felder erneut." },
     "es": { "description": "Del 4×4 al 9×9, aprende a descartar candidatos con diagramas. Resuelve el reto diario y repasa tus errores." },
     "pt-BR": { "description": "Do 4×4 ao 9×9, aprenda a eliminar candidatos com diagramas. Resolva o desafio diário e reveja seus erros." },
-    "vi": {"description":"Đi từ 4×4 đến 9×9 với các phép trừ minh họa, câu đố hàng ngày và cơ hội để thử lại những sai lầm của bạn."},
-    "tr": {"description":"4×4'ten 9×9'a geçin, resimli çıkarımlar, günlük puzzle ve hatalarınızı tekrar denemek için bir şans."},
-    "id": {"description":"Pergi dari 4×4 ke 9×9 dengan pengurangan yang diilustrasikan, teka-teki sehari-hari dan kesempatan untuk mencoba kembali kesalahan Anda."},
+    "vi": {"description":"Từ bảng 4×4 đến 9×9, học cách loại số qua hình minh họa. Giải một đề mỗi ngày và luyện lại những ô từng điền sai."},
+    "tr": {"description":"4×4’ten 9×9’a ilerle, görsel ipuçlarıyla olası sayıları ele. Her gün yeni bir bulmaca çöz ve yanlış doldurduğun karelerde tekrar alıştırma yap."},
+    "id": {"description":"Mulai dari 4×4 hingga 9×9 dan pelajari cara mencoret kandidat lewat ilustrasi. Pecahkan satu soal setiap hari dan latih lagi petak yang salah."},
     "zh-TW": {"description":"從四宮格練到九宮格，跟著圖解排除候選數。每天解一題，錯填的格子還能再練。"},
-    "ru": {"description":"Перейти от 4 × 4 до 9 × 9 с иллюстрированными вычетов, ежедневные головоломки и шанс повторить свои ошибки."},
-    "it": {"description":"Passa da 4×4 a 9×9 con deduzioni illustrate, puzzle giornalieri e la possibilità di riprovare i tuoi errori."}
+    "ru": {"description":"Начните с поля 4×4 и дойдите до 9×9. Учитесь исключать варианты по схемам, решайте задачу дня и возвращайтесь к клеткам, где ошиблись."},
+    "it": {"description":"Passa da 4×4 a 9×9 e impara a eliminare i candidati con esempi illustrati. Risolvi uno schema al giorno e riprova le caselle in cui hai sbagliato."}
   }
 }

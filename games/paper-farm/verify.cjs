@@ -79,9 +79,9 @@ test('save roundtrip, invalid saves, no offline catch-up, no aliasing', () => {
   }
   const old=JSON.stringify(s); E.tick(s,NaN); E.tick(s,-1); assert.equal(JSON.stringify(s),old);
 });
-test('eight complete translations, matching placeholders and all referenced UI keys', () => {
+test('fourteen complete translations, matching placeholders and all referenced UI keys', () => {
   let dictionary; vm.runInNewContext(fs.readFileSync(path.join(__dirname,'translations.js'),'utf8'),{ BooplandI18n:{register(scope,data){assert.equal(scope,'farm');dictionary=data;}} });
-  assert.equal(Object.keys(dictionary).length,8);
+  assert.equal(Object.keys(dictionary).length,14);
   for(const [locale,d] of Object.entries(dictionary)) {
     assert.deepEqual(Object.keys(d),Object.keys(dictionary.en));
     for(const [key,value] of Object.entries(d)) {
@@ -95,7 +95,7 @@ test('eight complete translations, matching placeholders and all referenced UI k
 test('lobby registration, local assets, no build or remote dependencies', () => {
   const root=path.resolve(__dirname,'../..'), context={window:{}};
   vm.runInNewContext(fs.readFileSync(path.join(root,'gamelist.js'),'utf8'),context);
-  const records=context.window.GAME_LIST.filter(g=>g.path==='./games/paper-farm/index.html'); assert.equal(records.length,1); assert.equal(Object.keys(records[0].locales).length,7);
+  const records=context.window.GAME_LIST.filter(g=>g.path==='./games/paper-farm/index.html'); assert.equal(records.length,1); assert.equal(Object.keys(records[0].locales).length,13);
   assert.ok(fs.existsSync(path.join(root,records[0].cover)));
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) { assert.ok(m[1].startsWith('.')); assert.ok(fs.existsSync(path.resolve(__dirname,m[1].split(/[?#]/)[0])),m[1]); }
@@ -214,4 +214,26 @@ test('eight-day challenge has a legal solution from the starting farm with no wa
   for(const id in E.PRICES)if(s.inventory[id])doWork('sellAll',id);
   assert.equal(s.coins,1008);assert.equal(doWork('sleep'),'won');assert.ok(E.win(E.restore(s)));
   assert.equal(E.act(s,'sleep'),'invalid');
+});
+test('one corrupt home entry can be isolated without weakening strict restore or changing trials',()=>{
+  const s=E.create();
+  E.act(s,'sell','wheat');
+  for(let i=0;i<3;i++) E.act(s,'sleep');
+  const old=JSON.stringify(s);
+  for(const [key,i] of [['history',1],['ribbons',3],['plots',6]]) {
+    const broken=JSON.parse(old);
+    broken[key][i]=null;
+    assert.equal(E.restore(broken),null);
+    assert.deepEqual(E.recoverHome(JSON.stringify(broken)),s);
+  }
+  assert.deepEqual(E.recoverHome(JSON.stringify({...s,history:[...s.history,null]})),s);
+  for(const damage of [
+    t=>{t.history[1]=null;t.trial=true;},
+    t=>{t.history[1]=null;t.ribbons[0]=null;},
+    t=>{t.coins=-1;},t=>{t.inventory.wheat=-1;},t=>{t.version=3;}
+  ]) {
+    const broken=JSON.parse(old);
+    damage(broken);
+    assert.equal(E.recoverHome(JSON.stringify(broken)),null);
+  }
 });

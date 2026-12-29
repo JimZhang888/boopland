@@ -5,6 +5,26 @@
   const {Shift,count,today,modes,marks,planFor}=ElevatorDispatch;
   const svgNS='http://www.w3.org/2000/svg';
   const storageKey='boopland:elevator-dispatch:v1';
+  const storage=window.BooplandFeed?.storage ?? window.BooplandProgress({
+    settings:{speed:[1,2],auto:[false,true],mode:modes},
+    levels:['sessions'],
+    merge(next,other,before) {
+      if(other.v!==1)return;
+      const day=today(), current=other.sessions?.[day];
+      if(current && JSON.stringify(next.sessions[day])===JSON.stringify(before.sessions?.[day])){
+        const active=Shift.restore(current);
+        if(active?.index===count && active.date===day)next.sessions[day]=current;
+      }
+      if(other.current===day && next.current.length===10 && next.current!==day)next.current=day;
+      for(const [id,record] of Object.entries(other.book||{})) {
+        if(!validRecord(id,record))continue;
+        const previous=next.book[id];
+        if(!previous||record.stars>previous.stars||record.stars===previous.stars&&record.score>previous.score)
+          next.book[id]=record;
+      }
+      trimDays(next.book);
+    }
+  });
   const people=new Map();
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const pad=n=>String(n).padStart(2,'0');
@@ -24,22 +44,26 @@
   let requestId=0,lastFrame=null,lastPaint=-Infinity,lastSave=0;
   let drawingWidth=1,routeSignature='',cabinSignature='',signalSignature='',paintedStops=0;
 
+  function validRecord(id,record) {
+    if(!/^(?:[0-9]|1[0-4]|\d{4}-\d{2}-\d{2})$/.test(id)) return false;
+    const plan=planFor(id.length===10?count:Number(id),id);
+    return record && ['stars','score','delivered','left','best'].every(k=>Number.isInteger(record[k])) &&
+      record.stars>=0 && record.stars<=3 && record.left>=0 && record.delivered>=0 &&
+      record.left+record.delivered===plan.total && record.best>=0 && record.best<=record.delivered &&
+      record.score<=20*record.delivered-5*record.left && record.score>=10*record.delivered-5*record.left;
+  }
+  function trimDays(log) {
+    const days=Object.keys(log).filter(k=>k.length===10).sort();
+    while(days.length>31) delete log[days.shift()];
+  }
   function load() {
     let saved;
-    try { saved=(window.BooplandFeed?.storage ?? localStorage).getItem(storageKey); } catch { volatile=true; }
+    try { saved=storage.getItem(storageKey); } catch { volatile=true; }
     if(!saved) return;
     try {
       const data=JSON.parse(saved);
       if(data?.v!==1) return;
-      for(const [id,record] of Object.entries(data.book||{})) {
-        if(!/^(?:[0-9]|1[0-4]|\d{4}-\d{2}-\d{2})$/.test(id)) continue;
-        const plan=planFor(id.length===10?count:Number(id),id);
-        if(!record||!['stars','score','delivered','left','best'].every(k=>Number.isInteger(record[k]))||
-          record.stars<0||record.stars>3||record.left<0||record.delivered<0||
-          record.left+record.delivered!==plan.total||record.best<0||record.best>record.delivered||
-          record.score>20*record.delivered-5*record.left||record.score<10*record.delivered-5*record.left) continue;
-        book[id]=record;
-      }
+      for(const [id,record] of Object.entries(data.book||{})) if(validRecord(id,record)) book[id]=record;
       for(const [id,dataSlot] of Object.entries(data.sessions||{})) {
         if(!/^(?:[0-9]|1[0-4])$/.test(id)&&id!==today()) continue;
         const s=Shift.restore(dataSlot);
@@ -51,16 +75,19 @@
       if(modes.includes(data.mode)) mode=data.mode;
     } catch { /* A malformed private save cannot affect shared preferences. */ }
   }
-  function save() {
+  function save(setting,checkpoint=false) {
     lastSave=shift.now;
     sessions[here()]=shift;
     const slots={};
     for(const [id,s] of Object.entries(sessions)) {
       if(s===shift||s.started&&!s.done) slots[id]=s.save();
     }
-    const days=Object.keys(book).filter(k=>k.length===10).sort();
-    while(days.length>31) delete book[days.shift()];
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify({v:1,current:here(),sessions:slots,book,speed,auto,mode})); }
+    trimDays(book);
+    try {
+      if(checkpoint&&storage.canCheckpoint?.(storageKey)===false)return;
+      storage.setItem(storageKey,JSON.stringify({v:1,current:here(),sessions:slots,book,speed,auto,mode}),setting);
+      volatile=false;
+    }
     catch { volatile=true; }
   }
   function finish() {
@@ -257,7 +284,7 @@
     else if(shift.notice.key==='ready'&&target) message=t('send',{n:target});
     else if(!target&&shift.riders.length&&shift.doorUntil<=shift.now) message=t('send',{n:shift.riders[0].to});
     if(shift.closed) message=t('closing');
-    if(flash&&flash.until>shift.now) message=flash.text;
+    if(flash&&flash.until>shift.now) message=t(flash.key,flash.values)+(flash.extra?' · '+t(flash.extra):'');
     write($('message'),message);
     for(const b of $('keys').children) {
       b.setAttribute('aria-label',t('send',{n:b.value})+' · '+t(mode));
@@ -280,18 +307,18 @@
     const arrived=shift.log.length!==stops;
     if(shift.done||arrived||now-lastPaint>=120) {refresh();lastPaint=now;}
     if(shift.done) return finish();
-    if(arrived||shift.now-lastSave>3) save();
+    if(arrived||shift.now-lastSave>3) save(null,true);
     if(arrived&&auto) return showModal('planner');
     requestId=requestAnimationFrame(tick);
   }
   function runClock() {
     if(shift.started&&!shift.done&&!modal&&!document.hidden&&!requestId) requestId=requestAnimationFrame(tick);
   }
-  function notify(text) { flash={text,until:shift.now+2.5}; }
+  function notify(key,values,extra) { flash={key,values,extra,until:shift.now+2.5}; }
   function dispatch(floor) {
     if(modal||shift.done) return;
     for(const b of $('keys').children) b.classList.remove('quality-hint');
-    if(!shift.request(floor,mode)) notify(t(shift.pending.length>=5?'full':'duplicate'));
+    if(!shift.request(floor,mode)) notify(shift.pending.length>=5?'full':'duplicate');
     else {flash=null;save();}
     refresh();runClock();
   }
@@ -307,8 +334,8 @@
   function setMode(m) {
     mode=m;
     for(const b of $('zones').children) b.setAttribute('aria-pressed',String(b.dataset.mode===m));
-    notify(t(m)+' · '+t('zoneInfo'));
-    refresh();save();
+    notify(m,{},'zoneInfo');
+    refresh();save('mode');
   }
   function metrics(data,fields=['delivered','left','score','best','wait','load','empty','quick']) {
     const list=html('dl',undefined,'report');
@@ -387,6 +414,10 @@
     const details=html('details');
     details.append(html('summary',t('log')),html('p',t('projection')));
     for(const stop of shift.log) details.append(stopLine(stop,0));
+    details.addEventListener('toggle',()=>{
+      // At the bottom of the report an expanded log would otherwise open below the fold.
+      if(details.open && details.isConnected) details.scrollIntoView({block:'start',behavior:'instant'});
+    });
     content.append(details);
     if(volatile) content.append(html('p',t('volatile'),'alert'));
   }
@@ -441,7 +472,7 @@
     const step=html('label',undefined,'step');
     const checkbox=html('input');
     checkbox.type='checkbox';checkbox.checked=auto;
-    checkbox.onchange=()=>{auto=checkbox.checked;save();};
+    checkbox.onchange=()=>{auto=checkbox.checked;save('auto');};
     step.append(checkbox,html('span',t('step')));
     const cabin=shift.riders.map(seatLabel).join(' · ')||'—';
     const tag=t('floor',{f:shift.floor})+(shift.trip?' → '+shift.trip.to:'')+'   '+t('cabin')+'  '+cabin;
@@ -503,7 +534,7 @@
       draft=shift.pending.map((f,i)=>[f,shift.zones[i]]);
       draftMode=mode;planError='';
     }
-    stopClock();save();
+    stopClock();save(null,true);
     drawModal();
     $('overlay').hidden=false;
     document.querySelector('.mast').inert=true;
@@ -524,6 +555,13 @@
   function switchTo(i,retry=false) {
     save();
     const date=retry?shift.date:today(), id=key(i,date);
+    if(i===count && !retry && !sessions[id]){
+      try{
+        const other=JSON.parse(storage.getItem(storageKey));
+        const s=Shift.restore(other?.sessions?.[id]);
+        if(s?.index===i && s.date===date)sessions[id]=s;
+      } catch {}
+    }
     const slot=sessions[id];
     shift=!retry&&slot&&!slot.done?slot:new Shift(i,date);
     flash=null;mode='all';paintedStops=shift.log.length;
@@ -571,15 +609,16 @@
     const f=shift.recommend(mode);
     for(const b of $('keys').children) b.classList.toggle('quality-hint',+b.value===f);
     if(f) $('keys').children[f-1].focus({preventScroll:true});
-    notify(f?t('send',{n:f}):shift.pending.length>=5?t('full'):t('check'));
+    notify(f?'send':shift.pending.length>=5?'full':'check',{n:f});
     refresh();
   },$('help'));
   $('action').onclick=act;
-  $('speed').onclick=()=>{speed=3-speed;refresh();save();};
+  $('speed').onclick=()=>{speed=3-speed;refresh();save('speed');};
   for(const id of ['help','planner','roster','forecast']) $(id).onclick=()=>showModal(id==='forecast'?'planner':id);
   $('dialog-action').onclick=closeModal;
   document.addEventListener('keydown',event=>{
     if(event.ctrlKey||event.metaKey||event.altKey||event.repeat) return;
+    if(event.code==='Space' && event.target.closest?.('button,a,input,select,textarea,summary')) return;
     if(modal) {
       if(event.key==='Tab') {
         const first=$('overlay').querySelector('button,input,summary,a'), last=document.querySelector('.dialog-back');
@@ -601,13 +640,29 @@
   });
   function background() {
     if(shift.started&&!shift.done&&!modal) showModal('pause');
-    save();
+    save(null,true);
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden) background();});
   window.addEventListener('pagehide',background);
+  window.BooplandDay?.onChange(()=>{
+    if(modal!=='roster')return;
+    const choices=()=>document.querySelectorAll('#dialog-content button');
+    const focus=[...choices()].indexOf(document.activeElement);
+    drawModal();
+    if(focus>=0)choices()[focus]?.focus();
+  });
   window.addEventListener('boopland:languagechange',()=>{
     setupZones();refresh();
-    if(modal) drawModal();
+    if(modal) {
+      const openLog=modal==='report' && $('dialog-content').querySelector('details[open]');
+      const focused=openLog && openLog.contains(document.activeElement);
+      drawModal();
+      if(openLog) {
+        const log=$('dialog-content').querySelector('details');
+        log.open=true;
+        if(focused) log.querySelector('summary').focus({preventScroll:true});
+      }
+    }
   });
   new ResizeObserver(fitDrawing).observe(document.querySelector('.blueprint'));
   fitDrawing();refresh();

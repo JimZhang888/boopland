@@ -31,6 +31,14 @@
     return el
   }
   document.querySelectorAll('[data-icon]').forEach(el=>el.prepend(icon(el.dataset.icon)));
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    merge(next,other,before,slots){
+      next.solved.forEach((v,i)=>next.solved[i]=v||other.solved?.[i]===true);
+      slots(next.boards,other.boards,before.boards||levels.map(()=>[]));
+      slots(next.designs,other.designs,before.designs||Array.from({length:3},()=>initial()));
+    }
+  });
   const key='boopland:domino-cascade:1';
   let storage=true;
   const range=(x,n)=>Number.isInteger(x)&&x>=0&&x<n;
@@ -48,7 +56,7 @@
     return sandbox&&result.filter(p=>p.k==='start').length!==1?fallback:result;
   }
   let saved;
-  try{saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))}catch{}
+  try{saved=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(key))}catch{}
   const data={
     level:window.BooplandFeed?.pick(levels.length) ?? (range(saved?.level,levels.length)?saved.level:0),
     slot:range(saved?.slot,3)?saved.slot:-1,
@@ -57,7 +65,7 @@
     designs:Array.from({length:3},(_,i)=>clean(saved?.designs?.[i],free))
   };
   function save(){
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data))}catch{storage=false}
+    try{(window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify(data));storage=true;}catch{storage=false}
   }
   let l,layout,dpr,sandbox,placed,selected,history,kind,notice='',hint,hover,pointer;
   let helpPage=0;
@@ -377,16 +385,18 @@
   };
   window.addEventListener('keydown',e=>{
     if(e.repeat||dialog.open)return;
-    if(e.key==='Escape'){e.preventDefault();return show('pause')}
-    if(e.target.matches('input'))return;
+    if(e.key==='Escape'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();return show('pause')}
+    if(e.target.matches('input')||e.altKey||((e.ctrlKey||e.metaKey)&&(e.shiftKey||e.key.toLowerCase()!=='z')))return;
     if(e.code==='Space'&&!e.target.matches('button,a')){e.preventDefault();run?toggle():start()}
     if(e.key==='ArrowLeft')turn(-1);
     if(e.key==='ArrowRight')turn(1);
     if(e.key==='Delete')remove();
-    if(e.key==='z'&&(e.ctrlKey||e.metaKey)){e.preventDefault();undo()}
+    if(e.key.toLowerCase()==='z'&&(e.ctrlKey||e.metaKey)){e.preventDefault();undo()}
   });
+  function suspend(){if(playing&&!modal)show('pause')}
+  window.addEventListener('blur',suspend);
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden&&playing&&!modal)show('pause');
+    if(document.hidden)suspend();
     last=0;schedule()
   });
   compactHelp.addEventListener('change',()=>{if(modal==='help'){helpPage=0;content()}});

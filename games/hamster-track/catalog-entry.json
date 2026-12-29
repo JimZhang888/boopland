@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Vẽ đường trượt",
-      "description": "Vẽ một đường dốc trong một cú đánh. Hãy giúp chú hamster nhảy qua khoảng trống, lấy ba ngôi sao và hạ cánh ở cờ."
+      "description": "Vẽ một nét làm đường trượt để xe của hamster bay qua hố, nhặt đủ ba sao và đáp cạnh cờ đích."
     },
     "tr": {
       "title": "Kaydırağı çiz",
-      "description": "Bir vuruşla bir rampa çizin. Hamster boşluklar atlayarak, üç yıldız yakalamak ve bayrağa inmek için yardım."
+      "description": "Tek çizgide pist çiz. Hamsterın arabası boşluğu aşsın, üç yıldızı toplasın ve bitiş bayrağının yanına insin."
     },
     "id": {
       "title": "Gambar Seluncuran",
-      "description": "Menggambar sebuah ramping dalam satu stroke. Bantu hamster melompat celah, mengambil tiga bintang dan mendarat oleh bendera."
+      "description": "Gambar jalur sekali tarik agar kereta hamster melompati celah, mengambil tiga bintang dan mendarat di dekat bendera."
     },
     "zh-TW": {
       "title": "一筆畫滑道",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Нарисуй спуск",
-      "description": "Нарисуйте рампу одним движением. Помощь хомяка прыгать пробелы, захватить три звезды и земли по флагу."
+      "description": "Нарисуй спуск одной линией. Пусть хомячок на тележке перелетит через провал, соберёт три звезды и приземлится у флага."
     },
     "it": {
       "title": "Disegna lo scivolo",
-      "description": "Disegna una rampa in un solo tratto. Aiuta il criceto a saltare le lacune, afferrare tre stelle e atterrare dalla bandiera."
+      "description": "Disegna la pista in un solo tratto. Fai volare il carrello del criceto oltre il vuoto, prendi tre stelle e atterra accanto alla bandiera."
     }
   }
 }

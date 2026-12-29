@@ -5,21 +5,30 @@
   const E = window.RopeGarden, i18n = window.BooplandI18n, $ = id => document.getElementById(id);
   if (PaperTrial.active) E.expertCourse();
   const t = (key, values) => i18n.t('ropeGarden.' + key, values), storageKey = 'boopland-cut-the-rope-v1' + PaperTrial.suffix;
+  const storage = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    merge(next,other) {
+      const saved = E.cleanSave(other);
+      next.best = next.best.map((n,i)=>Math.max(n,saved.best[i]));
+      next.unlocked = E.cleanSave(next).unlocked;
+    }
+  });
   let record, storageOK = true;
-  try { record = E.cleanSave(JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey) || 'null')); } catch { record = E.cleanSave(null); storageOK = false; }
+  try { record = E.cleanSave(JSON.parse(storage.getItem(storageKey) || 'null')); } catch { record = E.cleanSave(null); storageOK = false; }
   if (window.BooplandFeed) record.current = window.BooplandFeed.pick(E.LEVELS.length);
   let state = E.create(record.current), started = false, manuallyPaused = false, pointer = null;
   let frame = 0, lastTime = 0, clock = 0, audioContext = null, dialogKind = '', activeSounds = [];
   const scene = new window.RopeGardenScene($('game')), dialog = $('dialog');
   // These labels depend on saved/runtime state, so keep DOMContentLoaded's
   // static translation pass from replacing them with their initial wording.
+  const saveHelp = $('help-content').querySelector('[data-i18n="helpSave"]');
+  saveHelp.removeAttribute('data-i18n');
   $('save-note').removeAttribute('data-i18n');
   $('sound').removeAttribute('data-i18n-label');
   const starText = n => '★'.repeat(Math.max(0, n)) + '☆'.repeat(3 - Math.max(0, n));
   const totalStars = () => record.best.reduce((sum, stars) => sum + Math.max(0, stars), 0);
-  function save() {
+  function save(setting) {
     record.current = state.index;
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify(record)); storageOK = true; } catch { storageOK = false; }
+    try { storage.setItem(storageKey, JSON.stringify(record), setting); storageOK = true; } catch { storageOK = false; }
     $('save-note').textContent = (window.BooplandFeed?.saveNote ?? t(storageOK ? 'saved' : 'unsaved'));
   }
   function unlockSound() {
@@ -47,10 +56,18 @@
   function hint() {
     if (state.candy.bubble && state.ropes.every(r => r.cut)) return t('bubbleHint');
     if (!state.candy.bubble && state.ropes.every(r => r.cut)) return t('cutDone');
+    if (!state.level.bubble && state.cuts > 0 && state.cuts === state.ropes.length - 1) {
+      const last = state.ropes.find(rope => !rope.cut);
+      const start = state.level.candy[0];
+      if ((last.x - start) * (state.level.goal[0] - start) > 0) return t('hintLast');
+    }
     return t('hint_' + state.level.hint);
   }
   function sync() {
     state.paused = manuallyPaused || dialog.open;
+    if (state.paused) {
+      cancelAnimationFrame(frame); frame = 0; lastTime = 0;
+    } else schedule();
     document.title = t('pageTitle');
     $('level-name').textContent = levelName(state.index);
     $('page-number').textContent = String(state.index + 1).padStart(2, '0');
@@ -72,17 +89,20 @@
     const result = state.status !== 'playing' || manuallyPaused;
     $('overlay').hidden = !result;
     if (result) {
-      const win = state.status === 'won', loss = state.status === 'lost', complete = win && state.index === E.LEVELS.length - 1;
+      const win = state.status === 'won', loss = state.status === 'lost';
+      const final = win && state.index === E.LEVELS.length - 1;
+      const complete = final && record.best.every(stars => stars >= 0);
       $('result-title').textContent = t(complete ? 'complete' : win ? 'won' : loss ? 'lost' : 'paused');
       $('result-kicker').textContent = t(complete ? 'kickerComplete' : win ? 'kickerWin' : loss ? 'kickerLose' : 'kickerPause');
       $('result-message').textContent = t(complete ? 'completeNote' : win ? 'winNote' : loss ? 'loseNote' : 'pauseNote', { n: complete ? totalStars() : stars });
       $('result-stars').hidden = !win; $('result-stars').textContent = starText(stars);
       $('result-mark').classList.toggle('won', win);
       $('result-mark').textContent = win ? '' : loss ? '↻' : 'Ⅱ';
-      $('result-main').textContent = t(complete ? 'levels' : win ? 'next' : loss ? 'retry' : 'resume');
+      $('result-main').textContent = t(final ? 'levels' : win ? 'next' : loss ? 'retry' : 'resume');
       $('result-retry').hidden = loss;
     }
     if (dialog.open) {
+      saveHelp.textContent = window.BooplandFeed?.saveNote ?? t(storageOK ? 'helpSave' : 'unsaved');
       $('dialog-title').textContent = t(dialogKind === 'help' ? 'help' : 'levels');
       if (dialogKind === 'levels') renderLevels();
     }
@@ -106,14 +126,14 @@
     releasePointer(); quiet(); state = E.create(index); scene.reset(); started = false; manuallyPaused = false; clock = 0; lastTime = 0;
     $('rope-buttons').replaceChildren(...state.ropes.map(rope => {
       const button = document.createElement('button'); button.type = 'button'; button.textContent = String(rope.id + 1); button.dataset.rope = String(rope.id);
-      button.addEventListener('click', () => { if (beginInput()) { E.cut(state, rope.id); consumeEvents(); } }); return button;
+      button.addEventListener('click', () => cutRope(rope.id)); return button;
     }));
     save(); sync(); scene.draw(state, 0, started, clock);
   }
   function beginInput() {
     if (state.status !== 'playing' || manuallyPaused || dialog.open) return false;
     unlockSound();
-    if (!started) { started = true; lastTime = 0; }
+    if (!started) { started = true; lastTime = 0; schedule(); }
     return true;
   }
   function togglePlay() {
@@ -147,13 +167,18 @@
   function openDialog(kind) {
     releasePointer(); quiet(); dialogKind = kind;
     $('help-content').hidden = kind !== 'help'; $('levels-content').hidden = kind !== 'levels';
-    dialog.showModal(); sync(); $('close-dialog').focus({ preventScroll: true });
+    dialog.showModal(); sync(); dialog.scrollTop = 0; $('close-dialog').focus({ preventScroll: true });
   }
   function releasePointer() {
     if (pointer && $('game').hasPointerCapture(pointer.id)) $('game').releasePointerCapture(pointer.id);
     pointer = null;
   }
-  function popBubble() { if (beginInput()) { E.pop(state); consumeEvents(); sync(); } }
+  function cutRope(index) {
+    const rope = state.ropes[index];
+    if (!rope || rope.cut || !beginInput()) return;
+    E.cut(state, index); consumeEvents();
+  }
+  function popBubble() { if (state.candy.bubble && beginInput()) { E.pop(state); consumeEvents(); } }
   $('game').addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || !beginInput()) return;
     event.preventDefault(); const point = scene.point(event.clientX, event.clientY);
@@ -171,12 +196,18 @@
   $('game').addEventListener('pointerup', event => {
     if (!pointer || pointer.id !== event.pointerId) return;
     const point = scene.point(event.clientX, event.clientY);
-    if (!pointer.moved) E.swipe(state, point, point, Math.min(20, 10 / scene.scale));
+    // A very fast flick may arrive as a press and release with no move.
+    if (!pointer.moved && Math.hypot(point.x - pointer.start.x, point.y - pointer.start.y) <= 4) {
+      E.swipe(state, point, point, Math.min(20, 10 / scene.scale));
+    }
     else E.swipe(state, pointer.point, point, Math.min(15, 7 / scene.scale));
     releasePointer(); consumeEvents();
   });
-  $('game').addEventListener('pointercancel', releasePointer);
-  $('game').addEventListener('lostpointercapture', () => { pointer = null; });
+  function cancelStroke(event) {
+    if (event.pointerId === pointer?.id) releasePointer();
+  }
+  $('game').addEventListener('pointercancel', cancelStroke);
+  $('game').addEventListener('lostpointercapture', cancelStroke);
   $('play').addEventListener('click', togglePlay);
   $('restart').addEventListener('click', () => { unlockSound(); load(state.index); $('play').focus({ preventScroll: true }); });
   $('pop-bubble').addEventListener('click', popBubble);
@@ -186,7 +217,7 @@
     else if (state.status === 'lost') { load(state.index); $('play').focus({ preventScroll: true }); }
     else togglePlay();
   });
-  $('sound').addEventListener('click', () => { record.sound = !record.sound; if (record.sound) { unlockSound(); sound('star'); } else quiet(); save(); sync(); });
+  $('sound').addEventListener('click', () => { record.sound = !record.sound; if (record.sound) { unlockSound(); sound('star'); } else quiet(); save('sound'); sync(); });
   $('help').addEventListener('click', () => openDialog('help'));
   $('levels').addEventListener('click', () => openDialog('levels'));
   $('close-dialog').addEventListener('click', () => dialog.close());
@@ -196,7 +227,7 @@
     const key = event.key.toLowerCase();
     if (key === ' ' && event.target.closest('button,a')) return;
     if (['1', '2', '3', 'b', 'r', 'p', ' ', 'escape'].includes(key)) event.preventDefault();
-    if (/^[1-3]$/.test(key) && beginInput()) { E.cut(state, Number(key) - 1); consumeEvents(); sync(); }
+    if (/^[1-3]$/.test(key)) cutRope(Number(key) - 1);
     if (key === 'b') popBubble();
     if (key === 'r') { load(state.index); $('play').focus({ preventScroll: true }); }
     if (key === ' ' || key === 'p') togglePlay();
@@ -207,17 +238,24 @@
   window.addEventListener('resize', resize, { passive: true });
   window.addEventListener('boopland:languagechange', () => { sync(); resize(); });
   function animate(now) {
-    frame = 0; if (document.hidden) return;
+    frame = 0;
+    if (document.hidden || state.paused || dialog.open) return;
     const dt = lastTime ? Math.min(.05, (now - lastTime) / 1000) : 0; lastTime = now;
-    if (started && !state.paused && !dialog.open) { E.advance(state, dt * GamePace.rate); consumeEvents(); }
-    if (!state.paused) clock += dt;
-    scene.draw(state, state.paused ? 0 : dt, started, clock);
-    frame = requestAnimationFrame(animate);
+    if (started && state.status === 'playing') { E.advance(state, dt * GamePace.rate); consumeEvents(); }
+    clock += dt;
+    scene.draw(state, dt, started, clock);
+    if (state.status === 'playing' && (started || !scene.reduced.matches) ||
+        scene.trail.length || scene.particles.length) schedule();
   }
-  function schedule() { if (!frame && !document.hidden) { lastTime = 0; frame = requestAnimationFrame(animate); } }
+  function schedule() {
+    if (!frame && !document.hidden && !state.paused && !dialog.open) frame = requestAnimationFrame(animate);
+  }
+  // Initial sprites may arrive after a static first frame in reduced motion.
+  window.addEventListener('load', schedule, { once: true });
+  scene.reduced.addEventListener?.('change', schedule);
   document.addEventListener('visibilitychange', () => { if (document.hidden) { pauseForAway(); cancelAnimationFrame(frame); frame = 0; } else schedule(); });
   window.addEventListener('blur', pauseForAway);
-  window.addEventListener('pagehide', () => { pauseForAway(); save(); cancelAnimationFrame(frame); frame = 0; });
+  window.addEventListener('pagehide', () => { pauseForAway(); if (!storageOK) save(); cancelAnimationFrame(frame); frame = 0; });
   window.addEventListener('pageshow', schedule);
   load(record.current); resize(); schedule();
 })();

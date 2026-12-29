@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="slime-lab.title">史莱姆揉揉乐</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="4"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="5"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="../../assets/game-paper.css">
-  <link rel="stylesheet" href="slime.css">
+  <link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
+  <link rel="stylesheet" href="slime.css?v=5773b3ec62ed">
   <main>
     <header class="topbar">
       <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
@@ -25,7 +25,7 @@
     </header>
     <ol id="steps"></ol>
     <div id="stage">
-      <canvas id="play" tabindex="0" role="button" aria-describedby="hint" width="800" height="600"></canvas>
+      <canvas id="play" data-drag-input="pointer" tabindex="0" role="button" aria-describedby="hint" width="800" height="600"></canvas>
       <div id="notice" role="status" hidden></div>
     </div>
     <div id="info" aria-live="polite"><p id="hint"></p><span id="meter"></span></div>
@@ -48,9 +48,10 @@
     <p id="about"></p>
     <div id="gallery"></div>
   </dialog>
-  <script src="../../i18n.js"></script>
-  <script src="strings.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="strings.js?v=1e7f82aaba79"></script>
   <script src="paint.js"></script>
-  <script src="slime.js"></script>
+  <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="slime.js?v=a039df3169d4"></script>
 </body>
 </html>

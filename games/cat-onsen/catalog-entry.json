@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Suối nóng mèo",
-      "description": "Cặp phòng, bồn tắm và bữa ăn để chào đón khách hiếm hoi."
+      "description": "Chọn phòng, bồn suối nóng và món ăn hợp ý để đón khách hiếm."
     },
     "tr": {
       "title": "Kedi kaplıcası",
-      "description": "Nadir misafirleri karşılamak için çift odalar, banyolar ve yemek."
+      "description": "Nadir konukları ağırlamak için odaları, kaplıcaları ve yemekleri zevklerine göre seç."
     },
     "id": {
       "title": "Pemandian Kucing",
-      "description": "Pair kamar, mandi dan makanan untuk menyambut tamu langka."
+      "description": "Cocokkan kamar, pemandian air panas dan makanan dengan selera tamu untuk menyambut tamu langka."
     },
     "zh-TW": {
       "title": "貓咪溫泉旅館",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Кошачий курорт",
-      "description": "Пары комнат, ванных комнат и блюд, чтобы приветствовать редких гостей."
+      "description": "Подбери номера, горячие купели и блюда по вкусу гостей, чтобы привлечь редких посетителей."
     },
     "it": {
       "title": "Terme per gatti",
-      "description": "Accoppia camere, bagni e pasti per accogliere ospiti rari."
+      "description": "Abbina camere, bagni termali e pasti ai gusti degli ospiti per attirare i visitatori più rari."
     }
   }
 }

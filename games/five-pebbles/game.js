@@ -9,13 +9,24 @@
   const dots = Array.from(document.querySelectorAll('.stone'));
   const storeKey = 'boopland.five-pebbles.v1';
   const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-'+name+'"/></svg>';
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    scores: {records:'max'},
+    merge(next, other, before) {
+      const saved = R.restore(other);
+      next.medals |= saved.medals;
+      next.duelBest = Math.max(next.duelBest, saved.duelBest);
+      for (const mode of ['tour','slow','duo']) {
+        if (JSON.stringify(next[mode]) === JSON.stringify(before[mode])) next[mode] = saved[mode];
+      }
+    }
+  });
   let book = R.newBook(), transient = false;
-  const storage = () => window.BooplandFeed?.storage ?? localStorage;
+  const storage = () => tabSave;
   try {book = R.restore(JSON.parse(storage().getItem(storeKey)));} catch {transient = true;}
   const first = window.BooplandFeed?.pick(R.total) ?? book.tour.level;
   if (window.BooplandFeed) book = R.newBook(first);
-  function save() {
-    try { storage().setItem(storeKey,JSON.stringify(book)); } catch {transient = true;}
+  function save(setting) {
+    try { storage().setItem(storeKey,JSON.stringify(book),setting); transient = false; } catch {transient = true;}
   }
   const game = () => book[book.mode];
   const spec = () => R.spec(book.mode, game());
@@ -329,7 +340,7 @@
   $('levels').onclick=()=>openPanel(duel()?'duo':'map');
   panel.addEventListener('cancel',e=>{e.preventDefault();closePanel();});
   $('sound').onclick=()=>{
-    book.sound=!book.sound;soundIcon();save();
+    book.sound=!book.sound;soundIcon();save('sound');
     if(book.sound){unlockAudio();sound('pick');}else context?.suspend().catch(()=>{});
   };
   modes.forEach(el=>el.onclick=()=>{
@@ -365,6 +376,8 @@
     cancelAnimationFrame(frame);frame=0;
   }
   reduced.addEventListener('change',()=>{paint();schedule()});
+  window.addEventListener('blur',freeze);
+  window.addEventListener('focus',()=>{if(!panel.open&&!document.hidden)run()});
   window.addEventListener('pagehide',freeze);
   window.addEventListener('pageshow',e=>{if(e.persisted&&!panel.open)run();});
   document.addEventListener('visibilitychange',()=>{

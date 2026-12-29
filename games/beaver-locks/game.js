@@ -1448,9 +1448,9 @@ function makeRecord(old) {
   const fastest = old?.route,
     water = hasWaterRecord(old);
   const improveTime =
-    !fastest ||
-    fastest.length > moves.length ||
-    (fastest.length === moves.length && S.fuel > remaining(fastest));
+    (!fastest && moves.length <= (old?.best ?? Infinity)) ||
+    fastest?.length > moves.length ||
+    (fastest?.length === moves.length && S.fuel > remaining(fastest));
   const improveWater = S.fuel > reserve || (S.fuel === reserve && (!water || moves.length < water.length));
   return {
     ...old,
@@ -1482,13 +1482,14 @@ function payout() {
 }
 const recordPath = () => (reviewWater ? hasWaterRecord(records[index]) : records[index].route);
 function openLog(water) {
-  reviewWater = !!(water && hasWaterRecord(records[index]));
+  reviewWater = !!((water || !records[index]?.route) && hasWaterRecord(records[index]));
+  if (!recordPath()) return;
   frame = 0;
   show('record');
 }
 function switchRow() {
   const r = records[index];
-  return `<div class="lanes"><button data-watch="steps" aria-pressed="${!reviewWater}">${t('quick')} ${r.best}</button><button data-watch="water" aria-pressed="${reviewWater}" ${hasWaterRecord(r) ? '' : 'disabled'}>${t('savedWater')} ${r.reserve ?? '–'}</button></div>`;
+  return `<div class="lanes"><button data-watch="steps" ${r.route ? '' : 'disabled'} aria-pressed="${!reviewWater}">${t('quick')} ${r.best}</button><button data-watch="water" aria-pressed="${reviewWater}" ${hasWaterRecord(r) ? '' : 'disabled'}>${t('savedWater')} ${r.reserve ?? '–'}</button></div>`;
 }
 function trial(water, steps = []) {
   restartRun({ moves: steps, used: !!steps.length, tools: { saveWater: water } });
@@ -1564,9 +1565,17 @@ function recordEntry(l, raw) {
   for (const k of ['route', 'waterRoute', 'doubleRoute', 'profitRoute', 'blindRoute']) {
     if (k in row && !wonTape(l, row[k])) delete row[k];
   }
-  if (!row.route) return null;
-  row.stars = Number.isInteger(row.stars) && row.stars >= 1 && row.stars <= 3 ? row.stars : 1;
-  row.best = row.route.length;
+  const rated = [1, 2, 3].includes(row.stars);
+  if (row.route) {
+    if (!rated) row.stars = 1;
+    row.best = row.route.length;
+  } else if (!rated || !Number.isSafeInteger(row.best) || row.best < 1) return null;
+  if (!Number.isSafeInteger(row.reserve) || row.reserve < 0 || row.reserve > l.fuel) {
+    const water = remaining(row.waterRoute || row.route, l);
+    if (water == null) delete row.reserve;
+    else row.reserve = water;
+  }
+  if (row.waterRoute && remaining(row.waterRoute, l) !== row.reserve) delete row.waterRoute;
   return row;
 }
 function makeShelf(all, prev = {}, links = all.map((_, k) => k)) {
@@ -1590,9 +1599,9 @@ function makeShelf(all, prev = {}, links = all.map((_, k) => k)) {
     drafts,
     backups,
     index: Math.max(0, i),
-    moves: state.moves || [],
-    redo: state.redo || [],
-    used: !!state.used,
+    moves: state.moves,
+    redo: state.redo,
+    used: state.used,
     tools: state.tools,
   };
 }
@@ -1642,7 +1651,7 @@ function restoreScores() {
 // Never load unverified board data or a solver result from a pasted string.
 const tileCode = i => i.toString(36).toUpperCase();
 function editHit(id, x, y, w, h, content = '') {
-  const hot = id === chosen;
+  const hot = id === workshop?.selected;
   return group(
     x,
     y,
@@ -1680,160 +1689,30 @@ function applyRecipe(code) {
   }
   return board;
 }
-function newRecipe() {
-  if (mode === 2) return library[index].code;
-  return catalogId + '-' + (mode ? 'A' : 'C') + tileCode(index + 1).padStart(2, '0') + '-';
+function newRecipe(set = mode, number = index) {
+  if (set === 2) return library[number].code;
+  return catalogId + '-' + (set ? 'A' : 'C') + tileCode(number + 1).padStart(2, '0') + '-';
 }
-let tab = 0,
-  recipe = '',
-  chosen = -1,
-  verified = null,
-  lastInput = '',
-  studioNote = '';
+let tab = 0, workshop;
 function beginStudio() {
-  recipe = newRecipe();
-  chosen = -1;
-  verified = null;
-  lastInput = recipe;
-  studioNote = '';
+  workshop = window.BooplandPuzzleWorkshop({
+    initial: newRecipe(),
+    templates: [levels, extraLevels].map((list, set) => list.map((_, i) => newRecipe(set, i))),
+    t: (key, values) => BooplandI18n.t(scope + '.' + key, values),
+    applyRecipe, editorArt, tileCode, isPair,
+    solvePath: l => solve(l, boot(l), 70000),
+    describe: typeof editorResult === 'function' ? editorResult : null,
+    play({ code, par }) {
+      let v = library.findIndex(entry => entry.code === code);
+      if (v === -1) {
+        v = library.length;
+        library.push({ code, par });
+        shelves[2].levels.push({ ...applyRecipe(code), par });
+      }
+      enter(2, v);
+    },
+  });
   show('studio');
-}
-function changeEdit(a) {
-  if (isPair(a) && chosen < 0) {
-    chosen = a;
-    studioNote = '';
-    verified = null;
-    updateStudio();
-    return;
-  }
-  const b = isPair(a) ? chosen : a;
-  chosen = -1;
-  if (recipe.length >= 136) {
-    studioNote = 'limit';
-    updateStudio();
-    return;
-  }
-  const code = recipe + tileCode(b) + tileCode(a);
-  const l = applyRecipe(code);
-  if (l && JSON.stringify(l) !== JSON.stringify(applyRecipe(recipe))) {
-    recipe = code;
-    lastInput = code;
-    verified = null;
-    studioNote = '';
-  } else studioNote = 'keep';
-  updateStudio();
-}
-function testRecipe() {
-  const raw = el('code').value.trim().toUpperCase();
-  lastInput = raw;
-  chosen = -1;
-  const l = applyRecipe(raw);
-  if (!l || (l.path && l.path.at(-1) !== l.cup)) {
-    verified = null;
-    studioNote = l?.path ? 'incomplete' : 'invalid';
-    updateStudio();
-    return;
-  }
-  recipe = raw;
-  verified = null;
-  const route = solve(l, boot(l), 70000);
-  if (route?.length) {
-    verified = { code: raw, par: route.length };
-    studioNote = 'solved';
-  } else studioNote = route === undefined ? 'limit' : 'noPath';
-  updateStudio();
-}
-function playRecipe() {
-  if (!verified || verified.code !== recipe) return;
-  let v = library.findIndex(x => x.code === recipe);
-  if (v === -1) {
-    v = library.length;
-    library.push(verified);
-    shelves[2].levels.push({ ...applyRecipe(recipe), par: verified.par });
-  }
-  enter(2, v);
-}
-function updateStudio() {
-  const l = applyRecipe(recipe);
-  el('craft').innerHTML = editorArt(l);
-  el('code').value = lastInput;
-  el('verify').textContent = t('check');
-  el('make').disabled = !verified;
-  el('retract').disabled = recipe.endsWith('-');
-  el('clearEdits').disabled = recipe.endsWith('-') && recipe === lastInput;
-  el('copy').disabled = !verified;
-  el('caption').textContent = studioNote
-    ? t(studioNote) +
-      (verified && studioNote === 'solved'
-        ? ' · ' +
-          verified.par +
-          ' ' +
-          t('moves') +
-          (typeof editorResult === 'function' ? ' · ' + editorResult(l) : '')
-        : '')
-    : chosen < 0
-      ? t('recipe')
-      : t('second');
-  el('caption').className = verified ? 'good' : studioNote ? 'warn' : '';
-}
-function mountStudio(detail) {
-  detail.innerHTML = `<p id="caption" role="status"></p><svg id="craft" viewBox="0 0 420 380" aria-label="${t('studio')}" stroke-linecap="round" stroke-linejoin="round"></svg>
- <div class="codeRow"><button id="clearEdits" title="${t('clearEdits')}" aria-label="${t('clearEdits')}">↺</button><button id="retract" title="${t('undo')}" aria-label="${t('undo')}">↶</button><input id="code" aria-label="${t('code')}" maxlength="136" autocomplete="off" spellcheck="false"><button id="copy">${t('copy')}</button></div>
- <div class="tools"><button id="verify">${t('check')}</button><button id="make" class="primary">${t('play')}</button></div>
- <p class="muted">${t('share')}</p>`;
-  el('code').oninput = () => {
-    lastInput = el('code').value;
-    verified = null;
-    el('clearEdits').disabled = false;
-    el('make').disabled = true;
-    el('copy').disabled = true;
-    el('caption').textContent = t('check');
-  };
-  el('code').onfocus = e => e.target.select();
-  el('craft').onclick = e => {
-    const id = e.target.closest('[data-part]')?.dataset.part;
-    if (id !== undefined) changeEdit(Number(id));
-  };
-  el('craft').onkeydown = e => {
-    if (e.target.dataset.part !== undefined && ['Enter', ' '].includes(e.key)) {
-      e.preventDefault();
-      const id = e.target.dataset.part;
-      changeEdit(Number(id));
-      el('craft')
-        .querySelector('[data-part="' + id + '"]')
-        ?.focus();
-    }
-  };
-  el('clearEdits').onclick = () => {
-    recipe = recipe.slice(0, 8);
-    chosen = -1;
-    verified = null;
-    lastInput = recipe;
-    studioNote = '';
-    updateStudio();
-  };
-  el('retract').onclick = () => {
-    if (!recipe.endsWith('-')) recipe = recipe.slice(0, -2);
-    chosen = -1;
-    verified = null;
-    lastInput = recipe;
-    studioNote = '';
-    updateStudio();
-  };
-  el('copy').onclick = async () => {
-    const field = el('code');
-    field.focus();
-    field.select();
-    try {
-      await navigator.clipboard.writeText(recipe);
-      el('caption').textContent = t('copied');
-    } catch {
-      el('caption').textContent = t('manual');
-    }
-  };
-  el('verify').onclick = testRecipe;
-  el('make').onclick = playRecipe;
-  updateStudio();
 }
 let dualOnly = false;
 function openShelf(which = mode) {
@@ -1865,7 +1744,7 @@ function drawShelf(detail) {
     .map((l, i) =>
       dualOnly && !hasDual(l)
         ? ''
-        : `<button ${hasDual(l) ? 'data-goals="' + (reached(l, i) ? 'both' : 'one') + '"' : ''} data-i="${i}" aria-current="${mode === tab && index === i}">${i + 1}<small>${shelf.drafts[i] ? '↻ ' + shelf.drafts[i].moves.length : shelf.records[i] ? rating(shelf.records[i].stars) : '·'}</small></button>`,
+        : `<button ${hasDual(l) ? 'data-goals="' + (reached(l, i) ? 'both' : 'one') + '"' : ''} data-i="${i}" aria-current="${mode === tab && index === i}">${i + 1}<small>${shelf.drafts[i] ? (shelf.drafts[i].used && !shelf.drafts[i].moves.length ? '✧' : '↻ ' + shelf.drafts[i].moves.length) : shelf.records[i] ? rating(shelf.records[i].stars) : '·'}</small></button>`,
     )
     .join('');
   const tally = `<div class="tally">✓ <b>${count} / ${all.length}</b><i>★</i> <b>${total} / ${all.length * 3}</b></div>`;
@@ -1885,32 +1764,38 @@ const board = el('board'),
   dialog = document.querySelector('dialog'),
   scope = document.documentElement.dataset.i18nScope;
 const t = id => (typeof actionName === 'function' && actionName(id)) || BooplandI18n.t(scope + '.' + id);
+function restoreShelves(saved) {
+  const library = [],
+    positions = [];
+  for (const [k, entry] of (Array.isArray(saved.library) ? saved.library : []).entries()) {
+    if (!Number.isInteger(entry?.par) || entry.par < 1 || typeof entry?.code !== 'string') continue;
+    const l = applyRecipe(entry.code);
+    if (!l || (l.path && l.path.at(-1) !== l.cup)) continue;
+    positions.push(k);
+    library.push(entry);
+  }
+  const shelves = [
+    makeShelf(levels, saved),
+    makeShelf(extraLevels, saved.extra || {}),
+    makeShelf(
+      library.map(r => ({ ...applyRecipe(r.code), par: r.par })),
+      saved.custom || {},
+      positions,
+    ),
+  ];
+  for (const page of shelves) window.BooplandPuzzleSaves.resumePage(page, readTape, done);
+  return { library, shelves };
+}
+const storage = window.BooplandPuzzleSaves.shelves(restoreShelves, shelfSave);
 const saveKey = 'boopland:' + scope + ':1';
 let saved = {},
   persist = true;
 try {
-  saved = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(saveKey)) || {};
+  saved = JSON.parse(storage.getItem(saveKey)) || {};
 } catch {
   persist = false;
 }
-const library = [],
-  positions = [];
-for (const [k, entry] of (Array.isArray(saved.library) ? saved.library : []).entries()) {
-  if (!Number.isInteger(entry?.par) || entry.par < 1 || typeof entry?.code !== 'string') continue;
-  const l = applyRecipe(entry.code);
-  if (!l || (l.path && l.path.at(-1) !== l.cup)) continue;
-  positions.push(k);
-  library.push(entry);
-}
-const shelves = [
-  makeShelf(levels, saved),
-  makeShelf(extraLevels, saved.extra || {}),
-  makeShelf(
-    library.map(r => ({ ...applyRecipe(r.code), par: r.par })),
-    saved.custom || {},
-    positions,
-  ),
-];
+const { library, shelves } = restoreShelves(saved);
 let mode = 0,
   records,
   drafts,
@@ -1942,7 +1827,8 @@ function store() {
     library,
   };
   try {
-    (window.BooplandFeed?.storage ?? localStorage).setItem(saveKey, JSON.stringify(data));
+    storage.setItem(saveKey, JSON.stringify(data));
+    persist = true;
   } catch {
     persist = false;
   }
@@ -2057,7 +1943,7 @@ function draw(k, before) {
   el('moves').textContent = moves.length;
   el('par').textContent = L.par;
   drawLanes();
-  el('route').disabled = !records[index]?.route;
+  el('route').disabled = !records[index]?.route && !hasWaterRecord(records[index]);
   const cardBacks = {
     ...Object.fromEntries(
       Array.from(board.querySelectorAll('[data-flip]'), e => [e.dataset.flip, e.dataset.value]),
@@ -2156,11 +2042,12 @@ function show(kind) {
   const title = el('headline'),
     detail = el('detail');
   title.textContent = t(kind);
+  el('template')?.remove();
   const note = window.BooplandFeed?.saveNote || (!persist ? t('session') : '');
   if (kind === 'map') {
     drawShelf(detail);
   } else if (kind === 'studio') {
-    mountStudio(detail);
+    workshop.mount(detail);
   } else if (kind === 'record') {
     title.textContent = t('summary');
     detail.innerHTML = `${switchRow()}<svg id="mini" aria-hidden="true" viewBox="0 0 420 380" stroke-linecap="round" stroke-linejoin="round"></svg>

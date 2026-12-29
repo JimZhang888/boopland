@@ -58,8 +58,12 @@ async function main(){
   result.checks.push('Daily route completes; generated random route resumes with identical seed and positions');
   // Storage failure and invalid saves are exercised in isolated reloads.
   async function seedSave(raw){const script=await c.call('Page.addScriptToEvaluateOnNewDocument',{source:'localStorage.setItem('+JSON.stringify(KEY)+','+JSON.stringify(raw)+');'});await c.nav(url+'?lang=en');await c.call('Page.removeScriptToEvaluateOnNewDocument',{identifier:script.identifier});}
-  await seedSave('{broken');assert.equal((await save()).state.id,'c:0');assert.ok((await c.val('document.querySelector("#storage-note").textContent')).includes('could not'));
-  await c.click('#begin');const bad=await save();bad.state.positions=[999];await seedSave(JSON.stringify(bad));assert.equal((await save()).state.positions[0],20);await c.click('#begin');
+  // Opening the help page must not overwrite the original save. Starting play repairs it.
+  await seedSave('{broken');assert.equal(await c.val(k=>localStorage.getItem(k),KEY),'{broken');
+  assert.ok((await c.val('document.querySelector("#storage-note").textContent')).includes('could not'));
+  await c.click('#begin');assert.equal((await save()).state.id,'c:0');
+  const bad=await save();bad.state.positions=[999];await seedSave(JSON.stringify(bad));
+  assert.deepEqual((await save()).state.positions,[999]);await c.click('#begin');assert.equal((await save()).state.positions[0],20);
   const blocker=await c.call('Page.addScriptToEvaluateOnNewDocument',{source:"Storage.prototype.getItem=function(){throw new DOMException('blocked','SecurityError')};Storage.prototype.setItem=function(){throw new DOMException('blocked','SecurityError')};"});await c.nav(url+'?lang=en');await c.click('#begin');await c.key('ArrowRight','ArrowRight');assert.equal(await c.val('document.querySelector("#moves").textContent'),'1');assert.ok((await c.val('document.querySelector("#storage-note").textContent')).includes('cannot be saved'));await c.call('Page.removeScriptToEvaluateOnNewDocument',{identifier:blocker.identifier});
   result.checks.push('Malformed JSON, out-of-range save and denied localStorage recover safely without blocking gameplay');
   // Also run from a server under a subdirectory, preserving relative URLs.

@@ -241,6 +241,14 @@
 
   // Eight double-sided beads fit a compact editable strip. Codes contain only faces and locks.
   view.creator = {
+    control(a, key, label) {
+      const i = +key.slice(1), [front, back, lock] = a[i];
+      const face = key[0] === 'f', on = key[0] === 'l';
+      const word = j => label('pearl', j);
+      const side = word(on ? 2 : face ? 0 : 1) + ' ' + (i + 1);
+      const color = face ? front : back;
+      return on ? [side, lock] : [side + ' · ' + (color < 0 ? label('empty') : word(3 + color))];
+    },
     height: 268,
     open(code, strict = false) {
       const base = '11120310',

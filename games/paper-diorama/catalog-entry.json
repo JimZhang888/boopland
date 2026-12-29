@@ -13,11 +13,11 @@
     "de": { "title": "Papierlandschaften", "description": "Zeichne Häuser, Mauern und Wege auf einer Papierwiese. Gestalte Dächer und Gärten, speichere vier Landschaften und exportiere eigene Postkarten." },
     "es": { "title": "Paisajes de papel", "description": "Dibuja casas, muros y caminos en un prado de papel. Modela tejados y jardines, guarda cuatro paisajes y crea tus propias postales." },
     "pt-BR": { "title": "Paisagens de papel", "description": "Desenhe casas, muros e caminhos num campo de papel. Modele telhados e jardins, salve quatro paisagens e crie seus próprios cartões-postais." },
-    "vi": {"title":"Tạo cảnh giấy","description":"Vẽ nhà nghỉ, tường và đường đi trên một đồng cỏ giấy. Hình thành mái nhà, trồng vườn, cứu bốn cảnh quan và xuất bản bưu thiếp của riêng bạn."},
-    "tr": {"title":"Kâğıt manzaralar","description":"Kağıt bir çayırda evler, duvarlar ve yollar çizin. Çatılar şekillendirin, bahçeler yetiştirin, dört manzarayı koruyun ve kendi kartpostallarınızı ihraç edin."},
-    "id": {"title":"Diorama Kertas","description":"Gambar rumah, dinding dan jalan di padang rumput kertas. Bentuk atap, tumbuh kebun, selamatkan empat bentang alam dan ekspor kartu pos Anda sendiri."},
+    "vi": {"title":"Tạo cảnh giấy","description":"Kéo để dựng nhà và tường, lát đường và trồng cây. Cửa tự hiện theo bố cục. Lưu bốn cảnh giấy và xuất bưu thiếp của bạn."},
+    "tr": {"title":"Kâğıt manzaralar","description":"Sürükleyerek ev ve duvar kur, yol döşe ve ağaç dik. Kapılar ve pencereler kendiliğinden belirsin. Dört manzara biriktir, kartpostalını dışa aktar."},
+    "id": {"title":"Diorama Kertas","description":"Seret untuk membuat rumah dan tembok, bangun jalan dan tanam pohon. Pintu dan jendela muncul sendiri. Simpan empat diorama dan ekspor kartu pos."},
     "zh-TW": {"title":"紙境造景師","description":"拉出小屋與圍牆，鋪路種樹，讓門窗自然生長；收藏四片紙境，匯出自己的風景明信片。"},
-    "ru": {"title":"Бумажная диорама","description":"Нарисуйте коттеджи, стены и тропы в бумажном луге. Формируйте крыши, выращивайте сады, сохраняйте четыре пейзажа и экспортируйте свои собственные открытки."},
-    "it": {"title":"Diorama di carta","description":"Disegnare case, muri e sentieri in un prato di carta. Modella tetti, coltiva giardini, salva quattro paesaggi ed esporta le tue cartoline."}
+    "ru": {"title":"Бумажная диорама","description":"Рисуйте дома и стены, прокладывайте дороги и сажайте деревья. Окна и двери появятся сами. Соберите четыре пейзажа и сохраните открытку."},
+    "it": {"title":"Diorama di carta","description":"Trascina per creare case e muri, posa strade e pianta alberi. Porte e finestre compaiono da sole. Salva quattro paesaggi ed esporta la tua cartolina."}
   }
 }

@@ -133,6 +133,7 @@
     }
     function finish(e){
       if(!drag || e && e.pointerId!==drag.id)return;
+      if (e?.type === 'pointerup') move(e);
       drag=null; commit();
     }
     canvas.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault();},{passive:false});
@@ -147,14 +148,16 @@
     canvas.oncontextmenu=e=>e.preventDefault();
     canvas.onpointermove=move;
     canvas.onpointerup=canvas.onlostpointercapture=finish;
-    canvas.onpointercancel=()=>{ if(drag){drag=null;data=before;draw();} };
+    canvas.onpointercancel=e=>{ if(drag?.id===e.pointerId){drag=null;data=before;draw();} };
     canvas.onfocus=canvas.onblur=()=>draw();
     canvas.onkeydown=e=>{
-      if(drag)return;
-      const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-n,ArrowDown:n}[e.key];
-      if(delta) cursor=Math.max(0,Math.min(n*n-1,cursor+delta));
+      if(drag || e.altKey || e.ctrlKey || e.metaKey)return;
+      const x=cursor%n,y=Math.floor(cursor/n);
+      const next={ArrowLeft:x?cursor-1:cursor,ArrowRight:x<n-1?cursor+1:cursor,
+        ArrowUp:y?cursor-n:cursor,ArrowDown:y<n-1?cursor+n:cursor,Home:0,End:n*n-1};
+      if(Object.hasOwn(next,e.key))cursor=next[e.key];
       else if([' ','Enter','Delete'].includes(e.key)){
-        before=data.slice(); mark(cursor,e.key==='Delete'&&!target?'.':ink); commit();
+        before=data.slice(); mark(cursor,e.key==='Delete'?original[cursor]:ink); commit();
       } else return;
       e.preventDefault(); draw();
     };
@@ -182,8 +185,9 @@
     $('revisit').onclick=()=>{ $('art-dialog').close(); play(target); };
     $('art-dialog').addEventListener('close',()=>{finish();redraw();});
     $('art-dialog').addEventListener('keydown',e=>{
-      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){
-        e.preventDefault(); $(e.shiftKey?'forward-step':'back-step').click();
+      const key=e.key.toLowerCase();
+      if((e.ctrlKey||e.metaKey)&&!e.altKey&&(key==='z'||key==='y')){
+        e.preventDefault(); $(e.shiftKey||key==='y'?'forward-step':'back-step').click();
       }
     });
     $('studio').onclick=()=>start(null);

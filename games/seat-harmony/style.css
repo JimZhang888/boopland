@@ -63,7 +63,7 @@ button:focus-visible,a:focus-visible { outline: 3px solid #3e757f; outline-offse
   border-radius: 45% 50% 48% 46%;
 }
 .icon-button .icon { width: 23px; height: 23px }
-.back { margin-left: -5px }
+.back { margin-left: clamp(-5px, env(safe-area-inset-left) - var(--pad), 0px) }
 .chapter-bar { justify-content: space-between; font-variant-numeric: tabular-nums; padding-inline: 3px }
 .chapter { gap: 12px }
 #scene-icon { font-size: 21px }
@@ -516,3 +516,4 @@ dialog[data-mode="intro"] { width: min(490px, 100vw - 20px) }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important }
 }
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }

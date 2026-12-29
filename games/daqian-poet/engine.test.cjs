@@ -23,6 +23,21 @@ test('every story target exists and all fourteen languages cover every visible s
  const keys=Object.keys(L['zh-CN']);for(const lang of Object.keys(L)){assert.deepEqual(Object.keys(L[lang]).sort(),[...keys].sort());for(const value of Object.values(L[lang]))assert.ok(typeof value==='string'&&value.trim());}
  for(const n of E.story.nodes){for(const k of [n.next,n.fallback,...(n.cases||[]).map(c=>c.next),...(n.options||[]).map(o=>o.next)].filter(Boolean))assert.ok(E.story.byId[k],k);for(const key of [n.text,...(n.options||[]).map(o=>o.text)].filter(Boolean))for(const lang of Object.keys(L))assert.ok(L[lang][key],lang+key);}
 });
+test('the small-print choice and thirty-day ending use distinct text in every language',()=>{
+ const option=E.story.byId['lu-decision'].options[1],ending=E.story.byId.trial;
+ assert.notEqual(option.text,ending.text);
+ assert.equal(L['zh-CN'][option.text],'先印一小批，我陪你去卖。');
+ assert.match(L['zh-CN'][ending.text],/^只批了三十日/);
+ for(const [lang,d] of Object.entries(L))assert.notEqual(d[option.text],d[ending.text],lang);
+ const g=new E.Engine();
+ g.move('lu-decision');
+ const lu=g.state.stats.lu;
+ assert.ok(g.choose(1));
+ assert.equal(g.state.stats.lu,lu+2);
+ const restored=new E.Engine(g.snapshot());
+ assert.equal(restored.state.marks.at(-1).pick,1);
+ assert.equal(restored.state.node,g.state.node);
+});
 function route(which,poemFor){const game=new E.Engine();let turns=0;while(game.node.kind!=='ending'&&turns++<150){const n=game.node;if(game.state.phase==='result'){game.next();continue;}if(n.kind==='talk')game.next();else if(n.kind==='choice')game.choose(n.id==='route'?which:0);else if(n.kind==='poem'){game.present(poemFor?poemFor(n.round):E.byPoem[E.rounds[n.round].sample].body,true);}else throw Error(n.kind);}assert.equal(game.node.kind,'ending');return game;}
 test('both companion routes reach the empress examination and distinct endings',()=>{
  for(let r=0;r<2;r++){const game=route(r);assert.equal(game.state.route,r?'wan':'qinglan');assert.equal(game.state.results.imperial.score,98);assert.equal(game.ending().imperial,true);assert.ok(game.state.history.includes('silence'));assert.ok(game.state.history.includes('imperial-good'));assert.deepEqual(new E.Engine(game.snapshot()).snapshot(),game.snapshot());}

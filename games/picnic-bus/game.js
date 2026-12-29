@@ -7,8 +7,12 @@
   const names=['rabbit','bear','cat','frog','panda'];
   const main=$('main'), note=$('#note'), veil=$('#veil'), article=$('article');
   const store='boopland.picnic-bus.v1';
-  let data;
-  try {data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(store))} catch {}
+  if(!window.BooplandProgress)return;
+  const book=window.BooplandFeed?.storage ?? window.BooplandProgress({scores:{records:'max'},merge(next,other,before,slots){
+    slots(next.drafts,other.drafts,trips.map((_,i)=>before.drafts?.[i]??null));
+  }});
+  let data,unsaved=false;
+  try {data=JSON.parse(book.getItem(store))} catch {unsaved=true}
   if (!data || !Number.isInteger(data.idx) || !trips[data.idx] || !Array.isArray(data.records)) {
     data={idx:0,records:[],audio:true};
   }
@@ -17,15 +21,26 @@
   const drafts=trips.map((_,i)=>data.drafts?.[i]||null);
   let idx,level,solve,stack,actions,assisted,geom,view;
   let modal='',returnFocus,hover=-1,mark=-1,msg='',rewind=0,shake=-1,clearAt=0;
-  let events=[],began=0,lastTap=-1000,raf=0,lastDraw=0;
+  let events=[],began=0,lastTap=-1000,lastLane=-1,raf=0,lastDraw=0;
   const state=()=>stack[stack.length-1];
   const win=()=>state().at===level.line.length;
   const jam=()=>state().parked.length===level.bays;
   const gold=()=>!assisted&&state().best>=level.target;
   const first=()=>!idx&&!actions.length&&!records[0];
-  function save(){
+  function readTrips(){
+    if(unsaved||window.BooplandFeed)return;
+    try{
+      const current=JSON.parse(book.getItem(store));
+      if(!Array.isArray(current?.records))return;
+      trips.forEach((_,i)=>{
+        records[i]=[1,2].includes(current.records[i])?current.records[i]:0;
+        drafts[i]=current.drafts?.[i]||null;
+      });
+    }catch{unsaved=true;}
+  }
+  function save(setting){
     drafts[idx]={actions:actions.slice(),assisted};
-    try {(window.BooplandFeed?.storage ?? localStorage).setItem(store,JSON.stringify({idx,records,drafts,audio:data.audio}))}catch{}
+    try {book.setItem(store,JSON.stringify({idx,records,drafts,audio:data.audio}),setting);unsaved=false}catch{unsaved=true}
   }
 
   let audio;
@@ -97,7 +112,7 @@
       setTarget(btn,x-col*.49,sy+frontH-hh,col*.98,hh);
       const describe=bus=>t('lane',{i:i+1,name:t(names[bus.kind]),n:bus.cap});
       btn.setAttribute('aria-label',describe(b));
-      btn.onclick=()=>send(i);
+      btn.onclick=e=>send(i,e.detail>0);
       btn.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=i;request()}};
       btn.onpointerleave=()=>{hover=-1;request()};
       root.append(btn);
@@ -122,6 +137,7 @@
     request();
   }
   function load(i,resume=false){
+    if(resume)readTrips();
     idx=i;level=read(trips[i]);solve=planner(level);
     const draft=resume&&drafts[i];
     stack=[start(level)];actions=[];assisted=!!draft?.assisted;
@@ -142,15 +158,17 @@
   function settle(){
     events=[];view=state();status();request();
   }
-  function send(i){
+  function send(i,pointer=false){
     const now=performance.now();
-    if(modal||now-lastTap<125)return;
+    if(modal)return;
+    // Guard against a double tap on the next bus that just moved forward.
+    if(pointer&&i===lastLane&&now-lastTap<125)return;
     if(win()){settle();open('win');return}
     if(events.length)settle();
     if(jam()){tone(170);announce('stuck',i);return}
     const next=move(level,state(),i,events);
     if(!next)return;
-    lastTap=now;clearFeedback();hover=-1;
+    lastTap=now;lastLane=pointer?i:-1;clearFeedback();hover=-1;
     // Save only settled decisions. Animations can be interrupted by a new move.
     view=structuredClone(state());
     stack.push(next);actions.push(i);
@@ -238,6 +256,7 @@
     el.style.maxWidth='min(100%,285px)';
   }
   function open(key){
+    if(key==='routes')readTrips();
     if(!modal)returnFocus=document.activeElement;
     if(events.length){
       settle();paint(view,null,0,-1,-1,performance.now(),-1);
@@ -305,8 +324,11 @@
       },true);
     }
     article.scrollTop=0;
-    ($('#sheet .primary')||$('#grid [aria-current]')||$('#close')).focus({preventScroll:true});
-    if(key==='routes')$('#grid [aria-current]').scrollIntoView({block:'nearest'});
+    const route=$('#grid [aria-current]'), primary=$('#sheet .primary');
+    if(route)route.scrollIntoView({block:'nearest'});
+    // Keep the beginning of long instructions visible, with a usable first focus.
+    const visible=primary && primary.getBoundingClientRect().bottom<=article.getBoundingClientRect().bottom+1;
+    (route || (visible ? primary : $('#close'))).focus({preventScroll:true});
   }
   function close(){
     veil.hidden=true;main.inert=false;modal='';
@@ -325,7 +347,7 @@
     data.audio=!data.audio;
     if(!data.audio)audio?.suspend().catch(()=>{});
     else tone(660);
-    label();save();
+    label();save('audio');
   };
   document.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;

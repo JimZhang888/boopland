@@ -11,13 +11,25 @@ const snowGame=(()=>{
   for(let el of document.querySelectorAll('[data-icon]')){
     el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[el.dataset.icon]+'"/></svg>')
   }
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    scores:{best:'max'},
+    merge(next,other,before){
+      next.record.forEach((v,i)=>{
+        const t=other.record?.[i];
+        if(inRange(t,.1,55)&&int(other.best?.[i],1,3))next.record[i]=Math.min(v||t,t);
+      });
+      if(Array.isArray(other.gear)&&other.gear.length===3&&other.gear.every(n=>int(n,0,3))&&
+        JSON.stringify(next.gear)===JSON.stringify(before.gear||[0,0,0]))next.gear=other.gear;
+    }
+  });
   const key='boopland:snow-plow:1',buttons=['blade','tire','brush']
   let best=Array(24).fill(0),gear=[0,0,0],record=Array(24).fill(0),field,overlay='',previous='',target=null,pointer=null
   let initialized=false,last=0,acc=0,frame=0,storedAt=0,hintUntil=0,writing=true
   const held=new Set()
   const cost=[1,3,6]
   const stars=()=>best.reduce((a,b)=>a+b)-gear.reduce((a,b)=>a+cost.slice(0,b).reduce((n,c)=>n+c,0),0)
-  const unlocked=()=>best.indexOf(0)<0?23:best.indexOf(0)
+  const unlocked=()=>best.reduce((max,n,i)=>n?Math.min(23,i+1):max,0)
   const inRange=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b
   const int=(x,a,b)=>Number.isInteger(x)&&inRange(x,a,b)
   function hash(s){
@@ -34,15 +46,15 @@ const snowGame=(()=>{
       current={data,check:hash(level+data)}
     }
     if(result==='win')level=Math.min(23,level+1)
-    try{localStorage.setItem(key,JSON.stringify({best,record,gear,level,current}))}
+    try{localProgress.setItem(key,JSON.stringify({best,record,gear,level,current}));writing=true}
     catch{writing=false}
     storedAt=performance.now()
   }
   function read(){
     let s
-    try{s=JSON.parse(localStorage.getItem(key))}catch{}
+    try{s=JSON.parse(localProgress.getItem(key))}catch{}
     if(Array.isArray(s?.best)){
-      for(let i=0;i<24&&int(s.best[i],1,3);i++){
+      for(let i=0;i<24;i++)if(int(s.best[i],1,3)){
         best[i]=s.best[i]
         if(inRange(s.record?.[i],.1,55))record[i]=s.record[i]
       }
@@ -244,7 +256,7 @@ const snowGame=(()=>{
   canvas.onpointercancel=stop
   canvas.oncontextmenu=e=>e.preventDefault()
   document.addEventListener('keydown',e=>{
-    if(!initialized||overlay)return
+    if(!initialized||overlay||e.altKey||e.ctrlKey||e.metaKey)return
     if(e.key.startsWith('Arrow')){
       e.preventDefault();held.add(e.key);target=null;field.started=true;nextFrame()
     }else if(e.key==='Escape'){e.preventDefault();open('pause')}

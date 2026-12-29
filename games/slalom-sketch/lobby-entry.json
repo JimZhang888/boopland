@@ -1,6 +1,6 @@
 {
   "title": "山道速降",
-  "description": "在三条手绘雪道上左右压刃，依次穿过旗门，挑战自己的最快用时。",
+  "description": "在十二条雪道间压刃过门，抢穿金旗加速，和自己的影子竞逐巡回杯与每日赛。",
   "category": "动作",
   "path": "./games/slalom-sketch/index.html",
   "cover": "./games/slalom-sketch/cover-art-v2.webp",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "山道速降",
-      "description": "在三条手绘雪道上左右压刃，依次穿过旗门，挑战自己的最快用时。"
+      "description": "在十二条雪道间压刃过门，抢穿金旗加速，和自己的影子竞逐巡回杯与每日赛。"
     },
     "en": {
       "title": "Slalom Sketch",
-      "description": "Carve through three hand-drawn ski courses, thread the gates in order and race your personal best."
+      "description": "Carve through 12 pistes, take gold gates for speed and chase your ghost in cups and daily races."
     },
     "ja": {
       "title": "山道スラローム",
-      "description": "手描きの雪道をエッジで滑り、三つのコースで旗門を順に抜けて自己ベストを狙おう。"
+      "description": "12の雪道で旗門を抜け、金旗で加速。カップ戦や日替わりコースで自分のゴーストに挑もう。"
     },
     "ko": {
       "title": "산길 슬라럼",
-      "description": "손으로 그린 세 설원을 누비며 기문을 차례로 통과하고 개인 최고 기록을 경신하세요."
+      "description": "12개 코스에서 금색 기문으로 가속하고 컵 대회와 일일 경기에서 자신의 고스트를 앞질러 보세요."
     },
     "fr": {
       "title": "Slalom alpin",
-      "description": "Enchaînez les virages sur trois pistes dessinées à la main, passez les portes dans l’ordre et battez votre record."
+      "description": "Slalomez sur 12 pistes, accélérez aux portes dorées et défiez votre fantôme en coupe ou sur le tracé du jour."
     },
     "de": {
       "title": "Bergslalom",
-      "description": "Ziehe deine Spuren durch drei gezeichnete Pisten, durchfahre die Tore der Reihe nach und schlage deine Bestzeit."
+      "description": "Fahre auf 12 Pisten durch goldene Tore für mehr Tempo und jage deinen Geist im Pokal und im Tagesrennen."
     },
     "es": {
       "title": "Eslalon de montaña",
-      "description": "Traza curvas en tres pistas dibujadas a mano, pasa las puertas en orden y supera tu mejor tiempo."
+      "description": "Recorre 12 pistas, acelera en las puertas doradas y supera a tu fantasma en copas y carreras diarias."
     },
     "pt-BR": {
       "title": "Slalom na serra",
-      "description": "Faça curvas em três pistas desenhadas à mão, passe pelos portões em ordem e supere seu melhor tempo."
+      "description": "Desça 12 pistas, acelere nos portões dourados e desafie seu fantasma nas copas e na corrida diária."
     },
     "vi": {
       "title": "Trượt dốc núi",
-      "description": "Cắt qua 12 đường đua, lấy cổng vàng cho tốc độ và đuổi theo ma của bạn trong các cốc và cuộc đua hàng ngày."
+      "description": "Nghiêng ván lướt qua các cổng trên 12 đường trượt tuyết. Qua cờ vàng để tăng tốc và đua với bóng mình ở giải cúp và chặng hằng ngày."
     },
     "tr": {
       "title": "Dağda slalom",
-      "description": "12 pist boyunca kaydır, hız için altın kapılara ulaş ve kupalarda ve günlük yarışlarda hayaletinizi kovalayınız."
+      "description": "12 kayak pistinde kapılardan kıvrılarak geç. Altın bayraklarda hızlan, kupada ve günlük yarışta kendi gölgenle yarış."
     },
     "id": {
       "title": "Slalom Gunung",
-      "description": "Memotong melalui 12 jalur, mengambil gerbang emas untuk kecepatan dan mengejar hantu Anda dalam piala dan balapan harian."
+      "description": "Miringkan ski untuk melewati gerbang di 12 lintasan. Lewati bendera emas untuk melaju lebih cepat dan lawan bayanganmu di turnamen dan balapan harian."
     },
     "zh-TW": {
       "title": "山道速降",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Горный слалом",
-      "description": "Вырезать через 12 трасс, взять золотые ворота для скорости и преследовать свой призрак в чашки и ежедневные гонки."
+      "description": "Проходите ворота на 12 лыжных трассах. Ускоряйтесь у золотых флагов и обгоняйте свою тень в гонках за кубок и на трассе дня."
     },
     "it": {
       "title": "Slalom in discesa",
-      "description": "Carve attraverso 12 piste, prendere porte d'oro per la velocità e inseguire il tuo fantasma in coppe e gare giornaliere."
+      "description": "Affronta 12 piste sugli sci, piega per superare le porte e passa tra le bandiere d’oro per accelerare. Sfida la tua ombra in coppa e nella gara del giorno."
     }
   }
 }

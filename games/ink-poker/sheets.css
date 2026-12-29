@@ -240,7 +240,7 @@
   .work-controls{position:static}
   .deck-grid .playing-card{scroll-margin-top:0}
   .modal .summary{margin-bottom:6px}
-  [data-kind=welcome]{padding:4px 12px 16px}
+  [data-kind=welcome]{padding:max(4px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
   [data-kind=welcome] .modal{grid-template-columns:44% 56%;background:linear-gradient(90deg,transparent 40%,#a78a534a 43.9%,#bb9c67 44%,#86652a2e 44.25%,transparent 48%),#fff4d9 var(--grain)}
   [data-kind=welcome] .modal::before{inset:8px}
   [data-kind=welcome] .modal::after,.flourish,.art-caption{display:none}

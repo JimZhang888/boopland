@@ -304,7 +304,7 @@ button svg, a svg, .dialog-heading svg, .save-note svg, .versus {
 .warning svg { display: none; }
 @media (hover:hover) {
   #record:hover, .topbar a:hover, #help:hover, .text-button:hover, .close:hover { color: var(--red); }
-  .actions button:enabled:hover, .dialog-actions button:hover { transform: translateY(-2px); border-color: var(--green); }
+  .actions button:enabled:hover, .dialog-actions button:hover { border-color: var(--green); }
   button.primary:enabled:hover { background-color: #39594b; }
   .cell[data-piece^="r"]:not(.selected):hover .piece, .capture:hover .piece { translate: 0 -4%; }
   .legal:not(.capture):hover::before { transform: scale(1.2); }
@@ -519,3 +519,5 @@ dialog > p { margin: 12px 0; }
   outline: 2px dashed #a24127;
   outline-offset: -3px;
 }
+.river:is(:lang(tr), :lang(fr)) { font-family: Georgia, serif; }
+.river:lang(vi) { font-family: "Palatino Linotype", "Times New Roman", serif; }

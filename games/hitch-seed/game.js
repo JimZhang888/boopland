@@ -4,6 +4,54 @@
   const slug = 'hitch-seed',
     count = 30;
   const text = {
+    recovered: [
+      "已从最近一次有效操作恢复。",
+      "Restored the last valid step.",
+      "直前の有効な操作まで復元しました。",
+      "마지막으로 저장된 정상 단계로 복원했어요.",
+      "Dernière étape valide restaurée.",
+      "Letzter gültiger Schritt wiederhergestellt.",
+      "Se recuperó el último paso válido.",
+      "Última etapa válida restaurada.",
+      "Đã khôi phục bước hợp lệ gần nhất.",
+      "Son geçerli adım geri yüklendi.",
+      "Langkah terakhir yang valid dipulihkan.",
+      "已從最近一次有效操作復原。",
+      "Восстановлен последний верный шаг.",
+      "Ripristinato l’ultimo passaggio valido.",
+    ],
+    damaged: [
+      "本页存档损坏，已重新开始。",
+      "This page could not be restored. It has restarted.",
+      "このページを復元できないため、最初から始めます。",
+      "이 페이지를 복원할 수 없어 처음부터 다시 시작했어요.",
+      "Sauvegarde illisible. Cette page redémarre.",
+      "Seite neu gestartet. Spielstand nicht lesbar.",
+      "No se pudo recuperar la partida. Se reinició esta página.",
+      "Não foi possível restaurar esta página. Ela foi reiniciada.",
+      "Không thể khôi phục trang này. Đã bắt đầu lại.",
+      "Kayıt okunamadı. Bu sayfa yeniden başlatıldı.",
+      "Data halaman ini rusak. Halaman dimulai ulang.",
+      "本頁存檔損壞，已重新開始。",
+      "Сохранение повреждено. Эта страница начата заново.",
+      "Salvataggio danneggiato. Pagina riavviata.",
+    ],
+    keys: [
+      "方向键选栖息地，空格选定。1–3 选特征，再按一次加金环。F 看季节预报，H 提示。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "Move between habitats with the arrows and select with Space. Press 1–3 to pick a trait, then again to add a gold ring. F shows the seasonal forecast, H a hint. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "矢印キーで生息地を選び、スペースで決定。1～3で特徴を選び、もう一度押すと金の輪を付けます。Fで季節予報、Hでヒント。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "방향키로 서식지를 고르고 스페이스로 선택하세요. 1–3으로 특성을 고르고 한 번 더 누르면 금색 고리가 생겨요. F는 계절 예보, H는 힌트예요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "Choisissez un habitat avec les flèches et validez avec Espace. Les touches 1 à 3 sélectionnent un trait. Appuyez de nouveau pour ajouter un anneau doré. F affiche les prévisions de saison, H un indice. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "Mit den Pfeiltasten einen Lebensraum suchen und mit der Leertaste wählen. Mit 1–3 ein Merkmal wählen, erneut drücken für einen goldenen Ring. F zeigt die Saisonvorschau, H einen Tipp. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "Elige un hábitat con las flechas y pulsa Espacio para seleccionarlo. Pulsa 1–3 para elegir un rasgo y repite para añadir un aro dorado. F muestra la previsión estacional y H una pista. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "Use as setas para buscar um habitat e Espaço para selecioná-lo. Use 1–3 para escolher um traço e pressione de novo para adicionar um aro dourado. F mostra a previsão da estação e H uma dica. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "Dùng phím mũi tên để tìm môi trường sống rồi nhấn phím cách để chọn. Nhấn 1–3 để chọn đặc điểm, nhấn lại để thêm vòng vàng. F xem dự báo theo mùa, H xem gợi ý. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "Ok tuşlarıyla yaşam alanına gidip Boşluk ile seç. 1–3 ile özellik seç, altın halka eklemek için aynı tuşa tekrar bas. F mevsim tahminini, H ipucunu gösterir. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "Arahkan ke habitat dengan tombol panah lalu pilih dengan Spasi. Tekan 1–3 untuk memilih sifat, lalu tekan lagi untuk menambah cincin emas. F menampilkan prakiraan musim, H memberi petunjuk. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "方向鍵選棲地，空白鍵選定。1–3 選特徵，再按一次加金環。F 看季節預報，H 提示。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "Стрелками укажите среду обитания и выберите её пробелом. Клавишами 1–3 выберите признак, повторным нажатием добавьте золотое кольцо. F покажет сезонный прогноз, H даст подсказку. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "Spostati tra gli habitat con le frecce e scegli con Spazio. Con 1–3 scegli un tratto, poi premi di nuovo per aggiungere un anello dorato. F mostra le previsioni stagionali, H un indizio. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
+    ],
     title: [
       '种子去搭车',
       'Hitch a Seed',
@@ -29,16 +77,17 @@
       'Reise mit Hirsch, Wind oder Bach und vererbe dem nächsten Samen eine Eigenschaft.',
       'Viaja en ciervo, brisa o arroyo. Elige un rasgo para la siguiente generación de semillas.',
       'Viaje de carona em um cervo, no vento ou no riacho. Deixe uma característica para a próxima geração.',
-      "Du lịch bằng hươu, gió hay dòng suối. Chọn một đặc điểm cho thế hệ hạt giống tiếp theo.",
-      "Geyik, rüzgar veya akarsu ile seyahat edin. Bir sonraki tohum nesli için bir özellik seç.",
-      "Pergilah dengan rusa, angin atau aliran. Pilih satu sifat untuk generasi berikutnya dari benih.",
+      "Cho hạt giống đi nhờ bộ lông hươu, gió và dòng suối. Chọn một đặc điểm truyền cho thế hệ sau.",
+      "Tohumu geyiklerin tüyleriyle, rüzgârla ve akarsuyla taşı. Sonraki nesle aktaracağı bir özellik seç.",
+      "Bawa benih menumpang bulu rusa, angin, dan aliran sungai. Pilih satu sifat untuk diwariskan ke generasi berikutnya.",
       "讓種子借鹿毛、風和溪流遷徙，挑一件特徵傳給下一代。",
-      "Путешествие на олене, бриз или поток. Выберите один признак для следующего поколения семян.",
-      "Viaggiare da cervo, brezza o torrente. Scegli un tratto per la prossima generazione di semi.",
+      "Отправьте семечко в путь на оленьей шерсти, по ветру или по ручью. Выберите один признак, который унаследует следующее поколение.",
+      "Fai viaggiare il seme sul pelo dei cervi, con il vento o lungo il ruscello. Scegli un tratto da lasciare alla prossima generazione.",
     ],
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripeti'],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     free: [
@@ -50,18 +99,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -88,12 +137,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -104,12 +153,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -152,12 +201,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -168,19 +217,19 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
-    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Dự thảo", "Taslak", "Draf", "未完草稿", "Проект", "Bozza"],
+    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Bản nháp", "Taslak", "Draf", "未完草稿", "Черновик", "Bozza"],
     guided: [
       '使用提示的路线会标上「?」，最高两星。重来可独立挑战，已存的独立最佳会保留。',
       'A ? marks hints. These runs earn at most two stars. Restart to try unaided. Your best solo route is kept.',
@@ -190,12 +239,12 @@
       'Mit Tipp erscheint ein ? und es gibt höchstens zwei Sterne. Starte für einen eigenen Versuch neu. Dein bester Weg bleibt.',
       'Con pistas aparece ? y ganas dos estrellas como máximo. Reinicia para jugar sin ayuda. Tu mejor ruta se conserva.',
       'Com dicas aparece ? e o máximo é duas estrelas. Reinicie para jogar sem ajuda. Sua melhor rota fica salva.',
-      "A? marks hints. Những đường đua này có thể đạt được tối đa hai ngôi sao. Để thử lại mà không cần trợ giúp. Đường đi tốt nhất của anh vẫn được giữ.",
-      "A? işaretler ipucu. Bu yürüyüşler en fazla iki yıldız kazanır. Yardımsız denemek için yeniden başlat. En iyi solo rotanız korunmuş.",
-      "A? tanda petunjuk. Jalanan ini memperoleh paling banyak dua bintang. Mulai kembali untuk mencoba tanpa bantuan. Rute solo terbaikmu tetap terjaga.",
+      "Dấu «?» đánh dấu lượt có gợi ý, tối đa 2 sao. Chơi lại để tự giải. Kỷ lục không dùng gợi ý vẫn được giữ.",
+      "“?” ipucu kullandığın yolları gösterir. En fazla 2 yıldız alabilirsin. Yardımsız denemek için baştan başla. İpucusuz rekorun korunur.",
+      "Tanda “?” berarti ada petunjuk, jadi maksimal 2 bintang. Mulai lagi untuk mencoba sendiri. Rekor tanpa petunjuk tetap tersimpan.",
       "使用提示的路線會標上「?」，最高兩星。重來可獨立挑戰，已存的獨立最佳會保留。",
-      "A? обозначает подсказки. Эти прохождения получают максимум две звезды. Перезапустить, чтобы попробовать самостоятельно. Ваш лучший маршрут сохраняется.",
-      "A ? segna suggerimenti. Queste piste guadagnano al massimo due stelle. Riavvia per provare senza aiuto. Il tuo miglior percorso da solista viene mantenuto.",
+      "Знак «?» означает, что вы брали подсказку. Тогда можно получить до 2 звёзд. Начните заново, чтобы решить задачу без помощи. Лучший результат без подсказок сохранится.",
+      "Il «?» indica un percorso con aiuti, che vale al massimo 2 stelle. Ricomincia per provare senza aiuti. Il tuo miglior percorso senza aiuti rimane salvato.",
     ],
     best: [
       '本关独立最佳',
@@ -206,12 +255,12 @@
       'Bester eigener Weg',
       'Mejor sin ayuda',
       'Melhor sem ajuda',
-      "Đường đi đơn giản nhất",
-      "En iyi solo rota",
-      "Rute solo terbaik",
+      "Kỷ lục không gợi ý",
+      "İpucusuz rekor",
+      "Rekor tanpa petunjuk",
       "本關獨立最佳",
-      "Лучший одиночный маршрут",
-      "Miglior percorso solo",
+      "Лучшее без подсказок",
+      "Record senza aiuti",
     ],
     temporary: [
       '本次进度只在当前页面保留。',
@@ -222,24 +271,24 @@
       'Fortschritt bleibt nur auf dieser Seite.',
       'El progreso dura mientras esta página siga abierta.',
       'O progresso dura até você deixar esta página.',
-      "Tiến trình sẽ kéo dài cho đến khi bạn rời trang này.",
-      "İlerleme bu sayfadan ayrılana kadar devam eder.",
-      "Progres berlangsung sampai Anda meninggalkan halaman ini.",
+      "Tiến độ chỉ được giữ khi trang này còn mở.",
+      "İlerlemen yalnızca bu sayfa açıkken saklanır.",
+      "Progres hanya tersimpan selama halaman ini terbuka.",
       "本次進度只在當前頁面保留。",
-      "Прогресс продолжается до тех пор, пока вы не покинете эту страницу.",
-      "Il progresso dura fino a quando non si lascia questa pagina.",
+      "Прогресс сохранится, пока открыта эта страница.",
+      "I progressi durano finché questa pagina resta aperta.",
     ],
     play: ['放映', 'Play', '再生', '재생', 'Lire', 'Abspielen', 'Reproducir', 'Reproduzir', "Phát", "Oynat", "Putar", "放映", "Смотреть", "Riproduci"],
-    stop: ['停止', 'Stop', '停止', '정지', 'Arrêter', 'Stopp', 'Parar', 'Parar', "Dừng", "Dur", "Setop", "停止", "Стоп", "Ferma"],
+    stop: ['停止', 'Stop', '停止', '정지', 'Arrêter', 'Stopp', 'Parar', 'Parar', "Dừng", "Durdur", "Hentikan", "停止", "Стоп", "Ferma"],
     pause: ['暂停', 'Pause', '一時停止', '일시 정지', 'Pause', 'Pause', 'Pausa', 'Pausa', "Tạm dừng", "Duraklat", "Jeda", "暫停", "Пауза", "Pausa"],
-    slow: ['慢放', 'Slow', 'スロー', '느리게', 'Ralenti', 'Zeitlupe', 'Lento', 'Devagar', "Chậm", "Yavaş", "Lambat", "慢放", "Медленно", "Lento"],
+    slow: ['慢放', 'Slow', 'スロー', '느리게', 'Ralenti', 'Zeitlupe', 'Lento', 'Devagar', "Chậm", "Yavaş", "Lambat", "慢放", "Медленно", "Rallenta"],
     test: ['试一试', 'Test', '試す', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Thử", "Dene", "Uji", "試一試", "Проверить", "Prova"],
-    speed: ['常速', 'Normal', '通常', '보통', 'Normal', 'Normal', 'Normal', 'Normal', "Thường", "Normal", "Normal", "常速", "Обычно", "Normale"],
-    trail: ['轨迹', 'Trail', '軌跡', '자취', 'Trace', 'Spur', 'Rastro', 'Trilha', "Đường đi", "İz", "Jejak", "軌跡", "Трейл", "Sentiero"],
-    replay: ['回放', 'Replay', '再生', '다시 보기', 'Revoir', 'Ansehen', 'Repetición', 'Rever', "Xem lại", "İzle", "Putar", "回放", "Повтор", "Rivedi"],
-    clear: ['清空', 'Clear', '消す', '지우기', 'Effacer', 'Leeren', 'Borrar', 'Limpar', "Xóa", "Temizle", "Bersihkan", "清空", "Очистить", "Cancella"],
-    mode: ['模式', 'Mode', 'モード', '모드', 'Mode', 'Modus', 'Modo', 'Modo', "Chế độ", "Mod", "Gameplay", "模式", "Мод", "Modalità"],
-    step: ['单步', 'Step', '一歩', '한 단계', 'Un pas', 'Schritt', 'Un paso', 'Um passo', "Bước", "Adım", "Langkah", "單步", "Шаг", "Passo"],
+    speed: ['常速', 'Normal', '通常', '보통', 'Normal', 'Normal', 'Normal', 'Normal', "Bình thường", "Normal", "Normal", "常速", "Обычно", "Normale"],
+    trail: ['轨迹', 'Trail', '軌跡', '자취', 'Trace', 'Spur', 'Rastro', 'Trilha', "Đường đi", "İz", "Jejak", "軌跡", "След", "Traccia"],
+    replay: ['回放', 'Replay', '再生', '다시 보기', 'Revoir', 'Ansehen', 'Repetición', 'Rever', "Xem lại", "Tekrar izle", "Putar ulang", "回放", "Повтор", "Rivedi"],
+    clear: ['清空', 'Clear', '消す', '지우기', 'Effacer', 'Leeren', 'Borrar', 'Limpar', "Xóa hết", "Temizle", "Bersihkan", "清空", "Очистить", "Cancella"],
+    mode: ['模式', 'Mode', 'モード', '모드', 'Mode', 'Modus', 'Modo', 'Modo', "Chế độ", "Mod", "Mode", "模式", "Режим", "Modalità"],
+    step: ['单步', 'Step', '一歩', '한 단계', 'Un pas', 'Schritt', 'Un paso', 'Um passo', "Từng bước", "Tek adım", "Satu langkah", "單步", "По шагам", "Un passo"],
     revise: [
       '再调整一下',
       'Adjust it',
@@ -249,12 +298,12 @@
       'Anpassen',
       'Ajustar',
       'Ajustar',
-      "Điều chỉnh nó",
-      "Ayarla",
-      "Setellah",
+      "Chỉnh thêm",
+      "Biraz daha ayarla",
+      "Sesuaikan lagi",
       "再調整一下",
-      "Настроить",
-      "Regolalo",
+      "Ещё поправить",
+      "Ritocca ancora",
     ],
     branch: [
       '远行',
@@ -265,12 +314,12 @@
       'Fernreise',
       'Viaje largo',
       'Viagem longa',
-      "Đường dài",
-      "Uzun mesafe",
-      "Jarak jauh",
+      "Đi xa",
+      "Uzun yol",
+      "Jalur jauh",
       "遠行",
-      "Дальние перевозки",
-      "Lungo raggio",
+      "Вдаль",
+      "Viaggio",
     ],
     variant: [
       '途经两处有星星的栖地，最后去右上角插旗。',
@@ -281,12 +330,12 @@
       'Über beide Sterne zur Flagge oben rechts.',
       'Pasa por las dos estrellas antes de la bandera superior derecha.',
       'Passe nas duas estrelas antes da bandeira no alto à direita.',
-      "Dừng lại ở hai ngôi sao trước lá cờ ở góc trên bên phải.",
-      "Sağ üstteki bayrağın önündeki iki yıldızda dur.",
-      "Berhenti di kedua bintang sebelum bendera di kanan atas.",
+      "Ghé hai nơi có sao rồi đến cờ ở góc trên bên phải.",
+      "Önce yıldızlı iki durağa, sonra sağ üstteki bayrağa git.",
+      "Singgahi dua habitat berbintang lalu menuju bendera di kanan atas.",
       "途經兩處有星星的棲地，最後去右上角插旗。",
-      "Остановитесь на обе звезды перед флагом в правом верхнем углу.",
-      "Fermatevi ad entrambe le stelle prima della bandiera in alto a destra.",
+      "Посетите два места со звёздами, затем идите к флагу справа вверху.",
+      "Visita i due habitat con la stella e raggiungi la bandiera in alto a destra.",
     ],
     guide: [
       '点相邻栖地，再选两件特征，配齐路上与落点的图案。',
@@ -297,12 +346,12 @@
       'Nachbarn wählen. Zwei Merkmale für Weg und Ziel wählen.',
       'Toca un vecino. Elige dos rasgos para la ruta y la llegada.',
       'Toque no vizinho e combine duas características para caminho e destino.',
-      "Đánh vào hàng xóm. Chọn hai đặc điểm tương ứng với đường đi và biểu tượng hạ cánh.",
-      "Komşuya dokun. Yol ve iniş ikonlarına uygun iki özellik seçin.",
-      "Ketuk tetangga. Pilih dua ciri yang cocok dengan rute dan ikon pendaratan.",
+      "Chạm vào nơi liền kề rồi chọn hai đặc điểm khớp với hình trên đường và ở đích.",
+      "Komşu bir yere dokun. Yoldaki ve varıştaki simgeleri karşılayan iki özellik seç.",
+      "Ketuk habitat di sebelahmu. Pilih dua sifat yang cocok dengan ikon di jalur dan tujuan.",
       "點相鄰棲地，再選兩件特徵，配齊路上與落點的圖案。",
-      "Нажмите соседа. Выберите два признака, соответствующие маршруту и иконки посадки.",
-      "Tocca un vicino. Scegli due tratti corrispondenti alle icone di rotta e atterraggio.",
+      "Выберите соседнее место, затем подберите два признака по значкам на пути и в точке прибытия.",
+      "Tocca un habitat vicino e scegli due tratti che corrispondano ai simboli del percorso e dell’arrivo.",
     ],
     extra: [
       '鹿带钩刺，风带绒伞，溪流带浮囊。与落点相同时，空位留给下一步。',
@@ -313,12 +362,12 @@
       'Haken für Hirsche, Schirm für Wind, Blase für Wasser. Gleiches Symbol lässt Platz für die nächste Fahrt.',
       'Gancho para ciervo, penacho para viento, flotador para agua. Si coinciden, prepara el siguiente viaje.',
       'Gancho para cervo, pluma para vento, boia para rio. Se iguais, prepare o próximo trecho.',
-      "Cánh móc cưỡi hươu, cánh cành cưỡi gió, cánh bơi cưỡi dòng suối. Những đầu tương đồng để lại một chỗ dự trữ cho chuyến đi tiếp theo.",
-      "Kancalar geyiklere biniyor, tüyler rüzgara biniyor, yüzücüler akarsulara biniyor. Uyumlu sonlar bir sonraki yolculuk için yedek bırakır.",
-      "Kail mengendarai rusa, tufts mengendarai angin, kapal mengendarai aliran. Matching akhir meninggalkan cadangan untuk perjalanan berikutnya.",
+      "Gai móc bám lông hươu, dù tơ theo gió, túi nổi theo suối. Nếu đường và đích trùng nhau, dùng chỗ còn lại cho chặng tới.",
+      "Kanca geyiğe tutunur, tüy rüzgârla uçar, hava kesesi suda yüzer. Yol ve hedef aynıysa boş yeri sonraki adıma ayır.",
+      "Kait menempel pada rusa, bulu terbawa angin, dan pelampung mengikuti sungai. Jika ikon jalur dan tujuan sama, gunakan tempat tersisa untuk langkah berikutnya.",
       "鹿帶鉤刺，風帶絨傘，溪流帶浮囊。與落點相同時，空位留給下一步。",
-      "Крючки ездят на оленях, тучки ездят по ветру, поплавки ездят по рекам. Соответствующие концы оставляют запас для следующей поездки.",
-      "I ganci cavalcano i cervi, i ciuffi cavalcano il vento, i galleggianti cavalcano i torrenti. Le estremità corrispondenti lasciano un ricambio per il prossimo viaggio.",
+      "Крючок цепляется за оленя, пушинка летит по ветру, поплавок плывёт по ручью. Если символы пути и цели совпали, выберите второй признак для следующего шага.",
+      "L’uncino si aggrappa al cervo, il ciuffo vola nel vento, la sacca galleggia nel ruscello. Se i simboli del percorso e dell’arrivo coincidono, usa il posto libero per il passo successivo.",
     ],
     rules: [
       '出发前再点已选特征，金圈标出要传给后代的一件，下一代必须带着它。收集星星后去右上角，最少代数三星。',
@@ -329,12 +378,12 @@
       'Gewähltes Merkmal erneut antippen. Der Goldring wird vererbt und ist dann Pflicht. Sterne sammeln, oben rechts enden. Kürzester Weg bringt drei Sterne.',
       'Repite un rasgo elegido para heredarlo. El aro dorado es obligatorio después. Reúne estrellas y acaba arriba a la derecha. Mínimo de viajes da tres estrellas.',
       'Toque de novo no traço escolhido. O anel dourado passa à próxima geração e é obrigatório. Pegue estrelas e termine no alto à direita. Menor caminho vale três estrelas.',
-      "Nhấn lại một tính chất đã chọn để truyền nó. Lần sau thì phải mang nhẫn vàng. Lấy sao, kết thúc ở bên phải. Vài chuyến đi nhất được 3 sao.",
-      "Seçtiğiniz bir özelliği aktarmak için tekrar basınız. Bir dahaki sefere altın yüzük zorunlu. Yıldızları topla, sağ üstte bitirin. En az yolculuk üç yıldız kazanır.",
-      "Retap sifat yang dipilih untuk meneruskannya. Cincin emas itu wajib dipakai lain kali. Kumpulkan bintang, selesaikan di kanan atas. Kurang perjalanan mendapatkan tiga bintang.",
+      "Trước khi đi, chạm lại một đặc điểm đã chọn. Vòng vàng đánh dấu đặc điểm thế hệ sau bắt buộc phải mang. Nhặt đủ sao rồi đến góc trên bên phải. Ít thế hệ nhất được ba sao.",
+      "Yola çıkmadan seçtiğin bir özelliğe tekrar dokun. Altın halka sonraki nesle zorunlu olarak geçen özelliği gösterir. Yıldızları toplayıp sağ üste ulaş. En az nesille bitirirsen üç yıldız alırsın.",
+      "Sebelum berangkat, ketuk lagi salah satu sifat pilihan. Lingkaran emas menandai sifat yang wajib dibawa generasi berikutnya. Kumpulkan bintang lalu menuju kanan atas. Gunakan generasi sesedikit mungkin untuk tiga bintang.",
       "出發前再點已選特徵，金圈標出要傳給後代的一件，下一代必須帶著它。收集星星後去右上角，最少代數三星。",
-      "Повторно нажмите выбранное свойство, чтобы передать его. Золотое кольцо обязательно в следующий раз. Собирать звезды, закончить в правом верхнем углу. Наименьшее количество поездок даёт три звезды.",
-      "Tocca nuovamente un tratto scelto per trasmetterlo. L'anello d'oro è obbligatorio la prossima volta. Raccogliere le stelle, finire in alto a destra. Il minor numero di viaggi guadagna tre stelle.",
+      "Перед стартом ещё раз нажмите на выбранный признак. Золотое кольцо отмечает признак, обязательный для потомка. Соберите звёзды и доберитесь до правого верхнего угла за минимум поколений, чтобы получить три звезды.",
+      "Prima di partire tocca di nuovo uno dei tratti scelti. Il cerchio dorato indica quello che la prossima generazione dovrà conservare. Raccogli le stelle e vai in alto a destra. Ottieni tre stelle col minimo di generazioni.",
     ],
     keepOne: [
       '金圈传给下一代。再点选中的特征换金圈。',
@@ -345,12 +394,12 @@
       'Gold wird vererbt. Aktives Merkmal antippen zum Wechseln.',
       'Se hereda el aro dorado. Toca un rasgo activo para cambiarlo.',
       'O ouro é herdado. Toque em um traço ativo para mudar.',
-      "Vàng là di sản. Nhấn vào một đặc điểm hoạt động để di chuyển vòng tròn.",
-      "Altını miras olarak alırsın. Yüzük hareket etmek için aktif bir özelliğe dokun.",
-      "Emas diwariskan. Tekan sifat aktif untuk memindahkan cincin.",
+      "Vòng vàng đánh dấu đặc điểm truyền lại. Chạm đặc điểm đã chọn để chuyển vòng.",
+      "Altın halkadaki özellik aktarılır. Halkayı taşımak için seçili bir özelliğe dokun.",
+      "Sifat bercincin emas diwariskan. Ketuk sifat pilihan untuk memindahkan cincin.",
       "金圈傳給下一代。再點選中的特徵換金圈。",
-      "Золото наследуется. Нажмите на активную черту, чтобы переместить кольцо.",
-      "L'oro è ereditato. Toccare un tratto attivo per spostare l'anello.",
+      "Признак в золотом кольце перейдёт потомку. Нажмите на выбранный признак, чтобы передвинуть кольцо.",
+      "Il tratto con il cerchio dorato verrà ereditato. Tocca un tratto scelto per spostare il cerchio.",
     ],
     locked: [
       '这件是上一代留下的，必须带着。',
@@ -361,15 +410,15 @@
       'Geerbtes Merkmal ist Pflicht.',
       'Se requiere el rasgo heredado.',
       'O traço herdado é obrigatório.',
-      "Đặc điểm di truyền phải ở lại.",
-      "Kalıtsal özellik kalmalıdır.",
-      "Sifat yang diwariskan harus tetap ada.",
+      "Đây là đặc điểm được thừa hưởng, phải giữ lại.",
+      "Bu özellik önceki nesilden geldi, korunmalı.",
+      "Sifat warisan ini harus tetap dibawa.",
       "這件是上一代留下的，必須帶著。",
-      "Наследованная черта должна остаться.",
-      "Il tratto ereditato deve rimanere.",
+      "Этот признак унаследован. Оставьте его.",
+      "Questo tratto è ereditato e va mantenuto.",
     ],
     seed: ['出发', 'Travel', '出発', '출발', 'Partir', 'Abfahrt', 'Viajar', 'Partir', "Du lịch", "Seyahat", "Ayo pergi", "出發", "Путевые расходы", "Viaggi"],
-    gen: ['代', 'Trips', '世代', '세대', 'Trajets', 'Reisen', 'Viajes', 'Viagens', "Chuyến bay", "Yolculuk", "Penerbangan", "代", "Поездки", "Viaggi"],
+    gen: ['代', 'Trips', '世代', '세대', 'Trajets', 'Reisen', 'Viajes', 'Viagens', "Đời", "Nesil", "Generasi", "代", "Пок.", "Gen."],
     dead: [
       '绕路换特征，或撤销上一步。',
       'Take a detour or undo the last trip.',
@@ -379,16 +428,16 @@
       'Umweg nehmen oder zurück.',
       'Da un rodeo o deshaz.',
       'Faça um desvio ou desfaça.',
-      "Đi vòng qua hoặc hủy chuyến đi cuối cùng.",
-      "Bir yol değiştir veya son yolculuğu geri al.",
-      "Ambil jalan alternatif atau batalkan perjalanan terakhir.",
+      "Thử đi vòng để đổi đặc điểm hoặc hoàn tác bước vừa rồi.",
+      "Özellik değiştirmek için dolaş veya son adımı geri al.",
+      "Ambil jalan memutar untuk mengganti sifat atau batalkan langkah terakhir.",
       "繞路換特徵，或復原上一步。",
-      "Сделайте обход или отмените последнюю поездку.",
-      "Prendere una deviazione o annullare l'ultimo viaggio.",
+      "Выберите обходной путь, чтобы сменить признаки, или отмените последний шаг.",
+      "Fai una deviazione per cambiare tratti oppure annulla l’ultimo passo.",
     ],
-    hook: ['钩刺', 'Hook', '鉤', '갈고리', 'Crochet', 'Haken', 'Gancho', 'Gancho', "Mắc", "Kanca", "Kait", "鉤刺", "Крюк", "Gancio"],
-    puff: ['绒伞', 'Tuft', '綿毛', '솜털', 'Plume', 'Schirm', 'Copete', 'Pluma', "Đồ lót", "Tufts", "Payung", "絨傘", "Туфт", "Tuft"],
-    float: ['浮囊', 'Float', '浮袋', '부낭', 'Bouée', 'Blase', 'Flotador', 'Boia', "Tính phình", "Yüzen torba", "Floatbag", "浮囊", "Поплавок", "Float"],
+    hook: ['钩刺', 'Hook', '鉤', '갈고리', 'Crochet', 'Haken', 'Gancho', 'Gancho', "Gai móc", "Kanca", "Kait", "鉤刺", "Крючок", "Uncino"],
+    puff: ['绒伞', 'Tuft', '綿毛', '솜털', 'Plume', 'Schirm', 'Copete', 'Pluma', "Dù tơ", "Tüy", "Bulu", "絨傘", "Пушинка", "Ciuffo"],
+    float: ['浮囊', 'Float', '浮袋', '부낭', 'Bouée', 'Blase', 'Flotador', 'Boia', "Túi nổi", "Hava kesesi", "Pelampung", "浮囊", "Поплавок", "Sacca"],
     match: [
       '小星标出仍缺的特征。绿色勾是固定遗传位。',
       'Stars mark missing traits. The green tick is inherited.',
@@ -398,14 +447,14 @@
       'Sterne zeigen fehlende Merkmale, grüner Haken das Erbe.',
       'Las estrellas indican rasgos que faltan y la marca verde la herencia.',
       'Estrelas indicam traços ausentes, visto verde indica a herança.',
-      "Sao đánh dấu những đặc điểm thiếu. Đuôi xanh lá cây là di truyền.",
-      "Yıldızlar eksik özellikleri gösteriyor. Yeşil leke kalıtsaldır.",
-      "Bintang menandai sifat yang hilang. Kucing hijau itu diwariskan.",
+      "Sao nhỏ chỉ đặc điểm còn thiếu. Dấu kiểm xanh chỉ đặc điểm bắt buộc giữ.",
+      "Küçük yıldız eksik özelliği, yeşil tik miras alınan özelliği gösterir.",
+      "Bintang kecil menunjukkan sifat yang kurang. Centang hijau menandai sifat warisan yang wajib dibawa.",
       "小星標出仍缺的特徵。綠色勾是固定遺傳位。",
-      "Звездочками отмечены отсутствующие черты. Зеленый флажок наследуется.",
-      "Le stelle indicano i tratti mancanti. Il segno di spunta verde è ereditato.",
+      "Звёздочка показывает, какого признака не хватает. Зелёной галочкой отмечен обязательный признак.",
+      "La stellina indica il tratto mancante. Il segno verde indica il tratto ereditato da conservare.",
     ],
-    mode2: ['轮季', 'Seasons', '季節', '계절', 'Saisons', 'Saison', 'Estaciones', 'Estações', "Mùa", "Mevsimler", "Musim", "輪季", "Времена года", "Stagioni"],
+    mode2: ['轮季', 'Seasons', '季節', '계절', 'Saisons', 'Saison', 'Estaciones', 'Estações', "Bốn mùa", "Mevsimler", "Musim", "輪季", "Сезоны", "Stagioni"],
     seasonRule: [
       '经过三颗星后去旗帜。每换一季，路上图案按钩刺、绒伞、浮囊轮换。遗传落点的特征只过一季，遗传另一件就过两季。出发前可预看。',
       'Collect three stars. Roads cycle hook, tuft, float. Passing on the landing trait advances one season, the other skips two. Preview before travel.',
@@ -415,14 +464,14 @@
       'Drei Sterne. Haken, Schirm und Blase wechseln. Zielmerkmal vererben für eine Saison, das andere für zwei. Vorschau verfügbar.',
       'Tres estrellas. Los caminos rotan gancho, copete y flotador. Hereda el destino para pasar una estación, el otro para dos. Previsualiza.',
       'Três estrelas. Caminhos alternam gancho, pluma e boia. Herde o destino para passar uma estação, o outro para duas. Veja antes.',
-      "Lấy ba ngôi sao. Đường xe đạp, móc, đuôi, nổi. Đưa qua đặc điểm hạ cánh tiến lên một mùa, người khác bỏ qua hai. Xem trước khi đi.",
-      "Üç yıldız topla. Yol bisikleti kancası, tuft, yüzer. İnme özelliğinin geçmesi bir sezon ilerleme sağlar, diğeri iki sezon atlatır. Yolculuk öncesi önizleme.",
-      "Kumpulkan tiga bintang. Jalan sepeda hook, tuft, berenang. Mengirimkan pada sifat pendaratan maju satu musim, yang lain melewatkan dua. Pra-lihat sebelum perjalanan.",
+      "Ghé ba ngôi sao rồi đến cờ. Mỗi mùa, hình trên đường đổi lần lượt từ gai móc sang dù tơ rồi túi nổi. Truyền đặc điểm của đích thì qua một mùa, truyền đặc điểm kia thì qua hai mùa. Có thể xem trước khi đi.",
+      "Üç yıldızı da alıp bayrağa git. Her mevsim yol simgeleri kanca, tüy ve hava kesesi sırasıyla değişir. Varıştaki özelliği aktarırsan bir, diğerini aktarırsan iki mevsim geçer. Önceden bakabilirsin.",
+      "Kunjungi tiga bintang lalu capai bendera. Setiap musim, ikon jalur berganti dari kait ke bulu lalu pelampung. Wariskan sifat tujuan untuk maju satu musim atau sifat lainnya untuk dua musim. Lihat dulu sebelum berangkat.",
       "經過三顆星後去旗幟。每換一季，路上圖案按鉤刺、絨傘、浮囊輪換。遺傳落點的特徵只過一季，遺傳另一件就過兩季。出發前可預看。",
-      "Соберите три звезды. Дороги цикла крючок, пучок, поплавок. Передача на посадку черты продвигается один сезон, другой пропускает два. Предварительный просмотр перед поездкой.",
-      "Raccogliere tre stelle. Ciclo di strade gancio, ciuffo, galleggiante. Passando il tratto di atterraggio avanza una stagione, l'altro salta due. Anteprima prima del viaggio.",
+      "Соберите три звезды и доберитесь до флага. Каждый сезон значки на дорогах меняются по кругу от крючка к пушинке и поплавку. Если передать признак места прибытия, пройдёт один сезон, иначе два. Можно заглянуть вперёд.",
+      "Passa per tre stelle e raggiungi la bandiera. Ogni stagione i simboli dei sentieri cambiano a turno fra uncino, ciuffo e sacca. Se trasmetti il tratto dell’arrivo passa una stagione, altrimenti due. Puoi vedere l’anteprima.",
     ],
-    forecast: ['预看', 'Preview', '予見', '예측', 'Aperçu', 'Vorschau', 'Prever', 'Prever', "Xem trước", "Ön izleme", "Pratinjau", "預看", "Просмотр", "Anteprima"],
+    forecast: ['预看', 'Preview', '予見', '예측', 'Aperçu', 'Vorschau', 'Prever', 'Prever', "Xem trước", "Önizleme", "Pratinjau", "預看", "Прогноз", "Anteprima"],
     phase: [
       '金圈选落点特征过一季，另一件过两季。预看后再出发。',
       'Gold on landing trait advances one season, otherwise two. Preview first.',
@@ -432,12 +481,12 @@
       'Gold am Ziel für eine Saison, sonst zwei. Vorschau nutzen.',
       'Oro en el destino cambia una estación, si no dos. Prevé.',
       'Ouro no destino para uma estação, senão duas. Confira.',
-      "Vàng trên đặc điểm hạ cánh tiến lên một mùa, nếu không thì hai. Xem trước đi.",
-      "Altın düşme özelliği bir sezon ilerler, aksi takdirde iki. Önce önizleme.",
-      "Emas pada pendaratan sifat maju satu musim, jika tidak dua. Pralihat dulu.",
+      "Khoanh vàng đặc điểm của đích để qua một mùa, đặc điểm kia để qua hai mùa. Xem trước rồi đi.",
+      "Varıştaki özelliği işaretlersen bir, diğerini seçersen iki mevsim geçer. Gitmeden önce kontrol et.",
+      "Lingkari sifat tujuan untuk maju satu musim atau sifat lainnya untuk dua musim. Periksa pratinjau dulu.",
       "金圈選落點特徵過一季，另一件過兩季。預看後再出發。",
-      "Золото на высадке характера продвигает один сезон, в противном случае два. Сначала предварительный просмотр.",
-      "L'oro sul tratto di atterraggio avanza una stagione, altrimenti due. Anteprima prima.",
+      "Кольцо на признаке цели сдвинет время на сезон, на другом — на два. Проверьте прогноз.",
+      "Cerchia il tratto dell’arrivo per far passare una stagione, l’altro per due. Controlla l’anteprima.",
     ],
     look: [
       '这是下一代看到的路。点地图返回，可更换金圈。',
@@ -448,14 +497,14 @@
       'Nächste Wege. Karte antippen zum Zurückkehren.',
       'Siguientes rutas. Toca el mapa para volver.',
       'Próximas rotas. Toque no mapa para voltar.',
-      "Đường sắt thế hệ mới. Nhấn map để trở lại và thay đổi di sản.",
-      "Yeni nesil yolları. Geri dönmek ve miras değiştirmek için haritaya dokun.",
-      "Jalan-jalan generasi berikutnya. Tap peta untuk kembali dan mengubah pewarisan.",
+      "Đây là đường thế hệ sau sẽ thấy. Chạm bản đồ để quay lại và đổi vòng vàng.",
+      "Sonraki neslin yolları böyle olacak. Dönüp altın halkayı değiştirmek için haritaya dokun.",
+      "Ini jalur yang akan dilihat generasi berikutnya. Ketuk peta untuk kembali dan memindahkan cincin emas.",
       "這是下一代看到的路。點地圖返回，可更換金圈。",
-      "Дороги следующего поколения. Нажмите карту, чтобы вернуться и изменить наследование.",
-      "Strade di nuova generazione. Toccare la mappa per tornare e modificare l'ereditarietà.",
+      "Так увидит дорогу следующее поколение. Нажмите на карту, чтобы вернуться и сменить признак.",
+      "Questi sono i sentieri della prossima generazione. Tocca la mappa per tornare e spostare il cerchio.",
     ],
-    deep: ['传粉', 'Pollen', '受粉', '꽃가루', 'Pollen', 'Pollen', 'Polen', 'Pólen', "Phấn hoa", "Toz", "Serbuk sari", "傳粉", "Пыльца", "Polline"],
+    deep: ['传粉', 'Pollen', '受粉', '꽃가루', 'Pollen', 'Pollen', 'Polen', 'Pólen', "Thụ phấn", "Tozlaşma", "Penyerbukan", "傳粉", "Опыление", "Impollinazione"],
     deepGuide: [
       '先到花朵取粉，再送到同号码的方框。两个方框都开花后去旗帜。',
       'Visit a flower, then take its pollen to the matching square. Fill both before reaching the flag.',
@@ -465,12 +514,12 @@
       'Blüte besuchen, Pollen zum gleich nummerierten Quadrat bringen. Beide füllen, dann zur Fahne.',
       'Lleva polen de cada flor al cuadro del mismo número. Completa ambos y ve a la bandera.',
       'Leve o pólen da flor ao quadrado de mesmo número. Complete ambos e vá à bandeira.',
-      "Tới thăm một bông hoa, sau đó mang phấn hoa của nó đến hình vuông tương ứng. Đổ đầy cả hai trước khi đến cờ.",
-      "Bir çiçek ziyaret edin, sonra polenini eşleşen kareye götürün. Bayrağa ulaşmadan önce ikisini de doldur.",
-      "Kunjungi bunga, lalu bawa serbuk sarinya ke kotak yang sesuai. Isi keduanya sebelum mencapai bendera.",
+      "Lấy phấn ở hoa rồi chuyển đến ô cùng số. Khi cả hai ô đã nở hoa, hãy đến cờ.",
+      "Çiçekten polen alıp aynı numaralı kareye götür. İki karede de çiçek açınca bayrağa git.",
+      "Ambil serbuk sari di bunga lalu bawa ke kotak bernomor sama. Setelah kedua kotak berbunga, capai bendera.",
       "先到花朵取粉，再送到同號碼的方框。兩個方框都開花後去旗幟。",
-      "Посетите цветок, а затем принять его пыльцу на соответствующей площади. Заполните оба до достижения флага.",
-      "Visita un fiore, poi porta il suo polline al quadrato corrispondente. Riempire entrambi prima di raggiungere la bandiera.",
+      "Возьмите пыльцу у цветка и отнесите в квадрат с тем же номером. Когда оба квадрата зацветут, идите к флагу.",
+      "Raccogli il polline dal fiore e portalo al riquadro con lo stesso numero. Quando entrambi sono in fiore, raggiungi la bandiera.",
     ],
     deepRules: [
       '头上的号码是携带的花粉。每次只能带一份，再碰另一朵花会替换。',
@@ -481,12 +530,12 @@
       'Die Zahl oben zeigt die Pollen. Nur eine Sorte, andere Blüten ersetzen sie.',
       'El número encima indica el polen. Solo llevas uno y otra flor lo sustituye.',
       'O número indica o pólen. Só cabe um e outra flor o substitui.',
-      "Số trên bạn là phấn hoa của bạn. Anh chỉ có thể mang một cái. Một bông hoa khác thay thế nó.",
-      "Üstündeki sayı senin polenin. Sadece bir tane taşıyabilirsin. Yerini başka bir çiçek alır.",
-      "Angka di atasmu adalah serbuk sarimu. Kau hanya bisa membawa satu. Bunga lain menggantikan itu.",
+      "Số trên đầu chỉ phấn hoa đang mang. Chỉ mang được một loại. Chạm hoa khác sẽ đổi phấn.",
+      "Başındaki sayı taşıdığın poleni gösterir. Tek çeşit taşıyabilirsin. Başka çiçeğe uğrarsan polen değişir.",
+      "Angka di atas kepala menunjukkan serbuk sari yang dibawa. Hanya satu jenis yang muat. Bunga lain akan menggantinya.",
       "頭上的號碼是攜帶的花粉。每次只能帶一份，再碰另一朵花會替換。",
-      "Число над вами - это ваша пыльца. Вы можете носить только один. Его заменяет другой цветок.",
-      "Il numero sopra di te è il tuo polline. Puoi portarne solo uno. Un altro fiore lo sostituisce.",
+      "Номер над головой показывает, чью пыльцу вы несёте. Можно нести только одну порцию. Другой цветок заменит её.",
+      "Il numero sopra la testa indica il polline trasportato. Puoi portarne un solo tipo. Se tocchi un altro fiore, lo sostituisci.",
     ],
   };
   const I = window.BooplandI18n,
@@ -707,7 +756,7 @@
       z,
     );
   }
-  const validLevel = (s, i, m) => s.i === i && s.m === m;
+  const validLevel = (s, i, m) => index(i, count) && index(m, app.modes) && s.i === i && s.m === m;
   const base = (i, m) => ({ i, m });
   function linear(a, b, s) {
     return a + (b - a) * s;
@@ -794,8 +843,9 @@
     g.drawImage(canvas, 0, 0, 260, 226);
     return out.toDataURL('image/webp', 0.76);
   }
-  function keep(s = S) {
-    const item = { s: clone(s), image: still(), score: book.stars[pageKey()] || 0 };
+  function keep(s = S, score = 0) {
+    // A draft is not the level record. Only a judged run owns its stars.
+    const item = { s: clone(s), image: still(), score };
     const signature = JSON.stringify(item.s);
     const previous = Array.isArray(book.art) ? book.art : [];
     book.art = [item, ...previous.filter(v => v && JSON.stringify(v.s) !== signature)].slice(0, 12);
@@ -815,37 +865,41 @@
     commit();
   }
   function gallery() {
+    workshop.sync();
     panel(t('album'), gallery);
     const best = bestRoute();
     if (best) sheet.append(button('★ ' + t('best'), () => openEntry(best), 'prime'));
     if (app.galleryExtra) app.galleryExtra();
-    if (!book.art?.length) {
+    const entries = (book.art || []).filter(({ s }) => {
+      try {
+        return s && app.valid(s, s.i, s.m);
+      } catch {
+        return false;
+      }
+    });
+    if (!entries.length) {
       if (!app.galleryExtra) sheet.append(element('p', t('empty')));
       return;
     }
     const group = element('div', '', 'gallery');
     sheet.append(element('p', t('recent')), group);
-    if (Array.isArray(book.art))
-      for (let v of book.art) {
-        try {
-          const s = v.s;
-          if (!app.valid(s, s.i, s.m)) continue;
-          const b = button(
-            (s.m === deep ? t('deep') : s.m === 2 ? t('mode2') : s.m ? t('branch') : t('menu')) +
-              ' ' +
-              (s.i + 1) +
-              (v.score ? ' · ' + stars(v.score) : ''),
-            () => openEntry(s),
-          );
-          if (/^data:image\/(webp|png);base64,/.test(v.image)) {
-            const img = element('img');
-            img.alt = '';
-            img.src = v.image;
-            b.prepend(img);
-          }
-          group.append(b);
-        } catch {}
+    for (const v of entries) {
+      const s = v.s;
+      const b = button(
+        (s.m === deep ? t('deep') : s.m === 2 ? t('mode2') : s.m ? t('branch') : t('menu')) +
+          ' ' +
+          (s.i + 1) +
+          (index(v.score, 4) && v.score ? ' · ' + stars(v.score) : ''),
+        () => openEntry(s),
+      );
+      if (/^data:image\/(webp|png);base64,/.test(v.image)) {
+        const img = element('img');
+        img.alt = '';
+        img.src = v.image;
+        b.prepend(img);
       }
+      group.append(b);
+    }
   }
   function extraButton() {
     const solved = range(count, i => book.stars[pageKey(i, deep)] || 0);
@@ -860,6 +914,7 @@
     sheet.append(element('p', t('deepGuide')), element('p', t('deepRules')), grid(deep, count));
   }
   function branch() {
+    workshop.sync();
     if (app.branch) return app.branch();
     const m = mode ? 0 : 1;
     const show = () => {
@@ -878,7 +933,7 @@
         sheet.append(
           row(
             button(t('back'), close),
-            button(t('save'), () => keep(), 'prime'),
+            button(t('save'), () => keep(S, options.free ? 0 : tier(score)), 'prime'),
           ),
         );
     };
@@ -905,31 +960,16 @@
   }
   const now = () => performance.now();
   const key = 'boopland:' + slug + ':v1';
-  let book = { pages: {}, stars: {}, level: 0, mode: 0 },
-    blocked = false,
-    previous = '';
-  try {
-    let raw = (F?.storage ?? localStorage).getItem(key),
-      data = JSON.parse(raw);
-    if (
-      data &&
-      data.pages &&
-      data.stars &&
-      !Array.isArray(data.pages) &&
-      typeof data.pages === 'object' &&
-      typeof data.stars === 'object'
-    ) {
-      book = data;
-      previous = raw;
-    }
-  } catch {}
+  const workshop = window.BooplandWorkshop({
+    key, storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+  });
+  const { book, edits } = workshop;
+  let blocked = false;
   const index = (i, size) => Number.isInteger(i) && i >= 0 && i < size;
   let level = F?.pick(count) ?? (index(book.level, count) ? book.level : 0),
     mode = 0,
     S,
     U = {},
-    history = [],
-    active = null,
     stamp = 0,
     view = null,
     paintOnly = false;
@@ -938,85 +978,50 @@
     until = 0,
     pending = 0,
     drawScale = 1,
-    currentFrame = 0,
-    prior = null;
+    currentFrame = 0;
   const pageKey = (i = level, m = mode) => m + '-' + i;
-  book.stars = Object.fromEntries(
-    Object.entries(book.stars).filter(([k, v]) => /^[01234]-[0-9]+$/.test(k) && index(v, 4)),
-  );
-  if (!book.best || Array.isArray(book.best) || typeof book.best !== 'object') book.best = {};
   function persist(passive = false) {
-    if (!S || active !== null) return;
-    book.level = level;
-    book.mode = mode;
-    book.pages[pageKey()] = { s: clone(S), h: history.slice(-18) };
-    try {
-      const storage = F?.storage ?? localStorage;
-      const latest = storage.getItem(key);
-      if (previous && latest !== previous) {
-        if (passive) return;
-        try {
-          const remote = JSON.parse(latest);
-          if (remote?.stars && remote?.pages) {
-            for (let [k, v] of Object.entries(remote.stars))
-              if (index(v, 4)) book.stars[k] = max(book.stars[k] || 0, v);
-            for (let [k, v] of Object.entries(remote.pages)) if (k !== pageKey()) book.pages[k] = v;
-            if (remote.best && typeof remote.best === 'object') {
-              if (!book.best || typeof book.best !== 'object') book.best = {};
-              for (const [k, v] of Object.entries(remote.best))
-                if (v?.score > (book.best[k]?.score || 0)) book.best[k] = v;
-            }
-            app.merge?.(remote);
-          }
-        } catch {}
-      }
-      let value = JSON.stringify(book);
-      try {
-        storage.setItem(key, value);
-      } catch {
-        value = JSON.stringify(book, (k, v) => (k === 'h' && Array.isArray(v) ? undefined : v));
-        storage.setItem(key, value);
-      }
-      previous = value;
-      blocked = false;
-    } catch {
-      blocked = true;
-    }
+    if (S && !stroke.active) blocked = !workshop.save(level, mode, S, passive);
   }
   function remember() {
-    history.push(clone(S));
-    if (history.length > 48) history.shift();
+    edits.remember(S);
   }
   function restore() {
+    keys.reset();
     app.leave?.();
     U = {};
     app.restore?.();
   }
   function undo() {
-    if (active !== null || !history.length || app.noUndo?.()) return;
-    S = history.pop();
+    stepHistory(false);
+  }
+  function stepHistory(forward) {
+    if (stroke.active || app.noUndo?.()) return;
+    const next = edits.step(S, forward);
+    if (!next) return;
+    S = next;
     lastFlash = '';
     restore();
     commit();
   }
   function restart() {
-    if (active !== null) return;
+    if (stroke.active) return;
     remember();
     lastFlash = '';
     S = app.initial(level, mode);
-    if (app.noHistory?.()) history = [];
+    if (app.noHistory?.()) edits.load();
     restore();
     commit();
   }
   function visit(i, m = 0, restart = false) {
+    stroke.abort();
     if (S) persist();
-    active = null;
     level = i;
     mode = m;
-    history = [];
+    edits.load();
     lastFlash = '';
     paletteIndex = (i + m) % palette.length;
-    let old = book.pages[pageKey()];
+    const saved = book.pages[pageKey()];
     const valid = x => {
       try {
         return x && app.valid(x, i, m);
@@ -1024,14 +1029,18 @@
         return false;
       }
     };
-    if (!restart && valid(old?.s)) {
+    const resume = !restart;
+    const old = resume && workshop.restorePage(saved, valid);
+    if (old) {
       S = clone(old.s);
-      if (Array.isArray(old.h)) history = old.h.filter(valid).slice(-18);
+      if (!app.noHistory?.()) edits.load(old, valid);
     } else S = app.initial(i, m);
     restore();
     commit();
+    if (resume && saved && saved !== old) flash(old ? 'recovered' : 'damaged', 3500);
   }
   function refresh() {
+    if (canvas.getAttribute('aria-description') !== t('keys')) canvas.setAttribute('aria-description', t('keys'));
     if (!S) return;
     document.title = t('title');
     $('pick').textContent =
@@ -1044,7 +1053,8 @@
     $('session').textContent = F?.saveNote || (blocked ? t('temporary') : '');
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = (S.guided ? '? ' : '') + (app.status?.() || '');
-    $('undo').disabled = !history.length || !!app.noUndo?.();
+    $('undo').disabled = !edits.canUndo || !!app.noUndo?.();
+    $('redo').disabled = !edits.canRedo || !!app.noUndo?.();
     $('main').textContent = t(app.button?.() || 'done');
     $('main').disabled = !!app.disabled?.();
     tools = app.tools?.() || [];
@@ -1132,6 +1142,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      keys.draw(keyRing);
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -1145,51 +1160,6 @@
     if (app.step && app.step(dt, ts)) request();
     draw();
   }
-  function eventPoint(e) {
-    const b = canvas.getBoundingClientRect();
-    return {
-      x: clamp(((e.clientX - b.left) * W) / b.width, 0, W),
-      y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
-    };
-  }
-  function abort() {
-    if (active === null) return;
-    const id = active;
-    active = null;
-    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
-    if (prior) {
-      S = prior[0];
-      history = prior[1];
-      prior = null;
-      restore();
-    } else app.cancel?.();
-    refresh();
-    request();
-  }
-  function handle(e) {
-    const down = e.type === 'pointerdown';
-    if ((down && (active !== null || e.button !== 0 || dialog.open)) || (!down && active !== e.pointerId))
-      return;
-    const { x, y } = eventPoint(e);
-    if (down) {
-      if (app.busy?.()) return;
-      canvas.setPointerCapture(e.pointerId);
-      active = e.pointerId;
-      lastFlash = '';
-      prior = [clone(S), history.slice()];
-      app.down?.(x, y);
-    } else if (e.type === 'pointermove') app.move?.(x, y);
-    else if (e.type === 'pointerup') {
-      active = null;
-      prior = null;
-      app.up?.(x, y);
-      persist();
-    } else return abort();
-    if (e.type !== 'pointermove') refresh();
-    request();
-  }
-  for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
-    canvas.addEventListener(name, handle);
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   function element(tag, txt = '', cls = '') {
     let o = document.createElement(tag);
@@ -1200,7 +1170,7 @@
   function button(label, fn, cls = '') {
     let b = element('button', label, cls);
     b.onclick = () => {
-      if (active === null) fn();
+      if (!stroke.active) fn();
     };
     return b;
   }
@@ -1217,6 +1187,7 @@
   }
   function panel(title, redraw) {
     view = redraw;
+    dialog.classList.toggle('help', redraw === help);
     sheet.replaceChildren();
     let x = button('×', close, 'x');
     x.setAttribute('aria-label', t('close'));
@@ -1235,12 +1206,22 @@
     }
   });
   function help() {
+    const old = dialog.open && sheet.querySelector('.instructions');
+    const progress = old ? old.scrollTop / max(1, old.scrollHeight - old.clientHeight) : 0;
+    const reading = old === document.activeElement;
     panel(t('help'), help);
     for (let id of ['desc', 'guide', 'extra', 'rules', 'guided'])
       if (text[id] && (id !== 'guided' || app.hint)) sheet.append(element('p', t(id)));
     if (text.deep && mode === deep) sheet.append(element('p', t('deepGuide')), element('p', t('deepRules')));
     app.help?.();
-    sheet.append(button(t('resume'), close, 'prime'));
+    const body = element('div', '', 'instructions');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', t('help'));
+    body.append(...[...sheet.children].slice(1), element('p', t('keys'), 'keys'));
+    sheet.append(body, button(t('resume'), close, 'prime'));
+    if (reading) body.focus({ preventScroll: true });
+    body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
   }
   function grid(m = 0, n = count) {
     const grid = element('div', '', 'grid');
@@ -1254,33 +1235,35 @@
         i === level && m === mode ? 'on' : '',
       );
       const k = pageKey(i, m);
-      if (book.pages[k]?.h?.length && !book.stars[k]) b.classList.add('draft');
+      const page = book.pages[k];
+      if (i === level && m === mode) b.setAttribute('aria-current', 'true');
+      if ((page?.h?.length || page?.r?.length) && !book.stars[k]) {
+        b.classList.add('draft');
+        b.title = t('draft');
+      }
       b.append(element('small', stars(book.stars[k] || 0)));
       grid.append(b);
     }
     return grid;
   }
   function menu() {
+    workshop.sync();
     if (mode === deep) return extraLevels();
-    panel(t('menu'), menu);
+    if (mode === 2) return app.specialLevels();
+    panel(t(mode ? 'branch' : 'menu'), menu);
     if (text.deep) sheet.append(extraButton());
-    sheet.append(grid());
+    sheet.append(grid(mode));
     app.menu?.();
   }
   function assisted() {
     S.guided = true;
-    for (const h of history) if (!h.closed && !h.end && !(h.winner >= 0)) h.guided = true;
+    edits.assisted();
   }
   function tier(score, s = S) {
     return s.guided ? min(2, score) : score;
   }
   function bestRoute() {
-    const v = book.best?.[pageKey()];
-    try {
-      return v?.s && app.valid(v.s, level, mode) ? v.s : null;
-    } catch {
-      return null;
-    }
+    return workshop.best(pageKey());
   }
   function award(score, k = pageKey()) {
     score = tier(score);
@@ -1413,7 +1396,13 @@
       }
       return null;
     }
+    // Loading a draft also validates its undo and redo stacks against this same map.
+    let recent;
     function plan(i, m) {
+      if (recent?.i !== i || recent.m !== m) recent = { i, m, map: generate(i, m) };
+      return recent.map;
+    }
+    function generate(i, m) {
       const r = random(77 + 615133 * i + m * 991),
         n = k => Math.floor(r() * k);
       for (let trial = 0; trial < 64; trial++) {
@@ -1801,8 +1790,47 @@
       panel(t('mode2'), seasonal);
       sheet.append(element('p', t('seasonRule')), grid(2));
     }
+    let target;
+    const keyPlace = () => target ?? S.to ?? S.at;
     return {
+      resetCursor() { target = undefined; },
+      key(k) {
+        if (U.busy) {
+          if (k !== 'escape' || !U.demo) return false;
+          U = { done: done() };
+          refresh();
+          return true;
+        }
+        if (done()) {
+          if (k !== ' ') return false;
+          useTool(0);
+        } else if (U.future) {
+          if (k !== 'escape' && k !== ' ' && k !== 'f') return false;
+          forecast();
+        } else if (k === 'f' && mode === 2) forecast();
+        else if (k === 'home') target = S.at;
+        else if (k === 'h') {
+          useTool(2);
+          target = S.to;
+        } else if (k === ' ') keys.playAt(...M.places[keyPlace()]);
+        else if (/^[1-3]$/.test(k)) keys.playAt(110 + 200 * (Number(k) - 1), 474);
+        else {
+          const j = keyPlace(), x = j % 3, y = Math.floor(j / 3);
+          if (k === 'arrowleft') target = j - Number(x > 0);
+          else if (k === 'arrowright') target = j + Number(x < 2);
+          else if (k === 'arrowup') target = j + 3 * Number(y < 2);
+          else if (k === 'arrowdown') target = j - 3 * Number(y > 0);
+          else return false;
+        }
+        return true;
+      },
+      keyArt() {
+        if (U.future || done()) return;
+        keyRing(...M.places[keyPlace()], false, 43);
+        for (let i = 0; i < 3; i++) keyMark(41 + 200 * i, 444, i + 1, S.pair.includes(i));
+      },
       modes: 3,
+      specialLevels: seasonal,
       label: () => (mode === 2 ? t('mode2') + ' ' + (level + 1) + '/30' : null),
       menu() {
         sheet.append(button(t('mode2'), seasonal));
@@ -1823,19 +1851,36 @@
         pair: [],
         to: null,
       }),
-      valid: (s, i, m) =>
-        validLevel(s, i, m) &&
-        index(s.at, 9) &&
-        Array.isArray(s.path) &&
-        s.path.every((x, j) => index(x, 9) && M.adjacent(s.path[j - 1] ?? 0, x)) &&
-        s.pair.length <= 2 &&
-        s.pair.every(k => index(k, 3)) &&
-        index(s.inherit + 1, 4) &&
-        index(s.heir + 1, 4) &&
-        (s.to === null || index(s.to, 9)) &&
-        Number.isInteger(s.mask),
+      valid(s, i, m) {
+        if (!validLevel(s, i, m) || !index(s.at, 9) || !index(s.mask, 512) ||
+            !Array.isArray(s.path) || (s.path.at(-1) ?? 0) !== s.at ||
+            !Array.isArray(s.pair) || s.pair.length > 2 || !s.pair.every(k => index(k, 3)) ||
+            new Set(s.pair).size !== s.pair.length ||
+            !(s.inherit === -1 || index(s.inherit, 3)) ||
+            !(s.heir === -1 || index(s.heir, 3)) ||
+            (s.pair.length ? !s.pair.includes(s.heir) : s.heir !== -1) ||
+            (s.season !== undefined && !index(s.season, 3)) ||
+            (s.pollen !== undefined && ![-1, 0, 1].includes(s.pollen)) ||
+            (s.phases !== undefined && !(Array.isArray(s.phases) &&
+              s.phases.length <= s.path.length && s.phases.every(v => index(v, 3))))) return false;
+        // A pollination map can omit paths that exist in the other modes.
+        const d = M.plan(i, m);
+        if (s.to !== null && (!index(s.to, 9) || !M.edge(d, s.at, s.to))) return false;
+        let land = { mask: 0, pollen: -1 }, at = 0;
+        for (const next of s.path) {
+          if (!index(next, 9) || !M.edge(d, at, next)) return false;
+          land = M.visitLand(d, land, next);
+          at = next;
+        }
+        return s.mask === land.mask && (s.pollen === undefined || s.pollen === land.pollen);
+      },
       restore() {
         D = M.plan(level, mode);
+        S.season ??= 0;
+        S.phases ??= [];
+        if (S.pollen === undefined) {
+          S.pollen = S.path.reduce((v, k) => M.visitLand(D, v, k), { mask: 0, pollen: -1 }).pollen;
+        }
         U.done = done();
       },
       draw,
@@ -1892,14 +1937,27 @@
   })();
   const deep = text.deep ? app.modes || 2 : -1;
   if (deep > 0) app.modes = deep + 1;
+  const stroke = workshop.gestures({
+    app, canvas, dialog, width: W, height: H, commit, refresh, request,
+    readState() {
+      lastFlash = '';
+      return S;
+    },
+    rollback(state) {
+      S = state;
+      lastFlash = '';
+      restore();
+    },
+  });
   const safe = fn => () => {
-    if (active === null) fn();
+    if (!stroke.active) fn();
   };
   $('pick').onclick = safe(menu);
   $('help').onclick = safe(help);
   $('gallery').onclick = safe(gallery);
   $('branch').onclick = safe(branch);
   $('undo').onclick = undo;
+  $('redo').onclick = () => stepHistory(true);
   $('reset').onclick = restart;
   $('main').onclick = safe(() => {
     lastFlash = '';
@@ -1907,40 +1965,34 @@
     refresh();
     request();
   });
-  document.addEventListener('keydown', e => {
-    if (
-      dialog.open ||
-      active !== null ||
-      e.repeat ||
-      e.target instanceof HTMLButtonElement ||
-      e.target instanceof HTMLInputElement ||
-      e.target instanceof HTMLAnchorElement
-    )
-      return;
-    if ((e.key === 'Enter' || e.key === ' ') && !$('main').disabled) {
-      e.preventDefault();
-      $('main').click();
-    } else if (e.key.toLowerCase() === 'z' && !$('undo').disabled) {
-      e.preventDefault();
-      undo();
-    } else if (app.key?.(e.key)) {
-      e.preventDefault();
-      commit();
-    }
+  const useTool = index => $('extras').children[index]?.click();
+  function keyRing(x, y, pressed = false, radius = 17) {
+    circle(x, y, radius, null, '#fff9e6', 7);
+    circle(x, y, radius, null, pressed ? red : ink, 3);
+  }
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 13, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.7);
+    label(x, y, String(key), 18, selected ? '#fff9e6' : ink);
+  }
+  const keys = window.BooplandDrawingKeys({
+    app, canvas, dialog, sheet, request, width: W, height: H,
+    main: $('main'), view: () => view?.(), shortcut: workshop.shortcut,
+    active: () => stroke.pointer, abort: stroke.abort,
+    begin: stroke.begin, finish: stroke.finish, move: stroke.move,
+    dismiss: () => app.key('escape'),
   });
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    keys.redrawDialog();
     request();
   });
   window.addEventListener('pagehide', () => {
-    abort();
+    stroke.abort();
     persist(true);
   });
-  window.addEventListener('blur', abort);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      abort();
+      stroke.abort();
       persist(true);
     } else {
       stamp = 0;
@@ -1952,6 +2004,15 @@
     request();
   });
   new ResizeObserver(fit).observe($('stage'));
+  workshop.validate({
+    count, modes: app.modes || 2, limit: app.limit, valid: app.valid,
+    rate: s => {
+      if (s.at !== 8) return 0;
+      const d = M.plan(s.i, s.m);
+      if (s.mask !== d.mask) return 0;
+      return s.path.length <= d.par ? 3 : s.path.length <= d.par + 2 ? 2 : 1;
+    },
+  });
   const resumeMode = !F && index(book.mode, app.modes || 2) ? book.mode : 0;
   visit(index(level, app.limit?.(resumeMode) || count) ? level : 0, resumeMode);
   fit();

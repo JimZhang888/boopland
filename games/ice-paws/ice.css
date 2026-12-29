@@ -123,3 +123,4 @@ dialog::backdrop { background:#594c3e62 }
   #panel .numbers { font-size:28px }
 }
 @media(prefers-reduced-motion:reduce){ * {transition:none!important} }
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

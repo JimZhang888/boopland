@@ -6,9 +6,9 @@
   const desk=$('desk'), studio=$('studio'), concert=document.querySelector('.game-shell');
   const key='boopland-paper-beat-visual-v1';
   let profile=restore(), temporary=false;
-  try { profile=restore(JSON.parse(localStorage.getItem(key))); } catch { /* optional */ }
+  try { profile=restore(JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key))); } catch { /* optional */ }
   function save() {
-    try { localStorage.setItem(key,JSON.stringify(profile)); }
+    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key,JSON.stringify(profile)); temporary=false; }
     catch { temporary=true; }
   }
   let page='', session, log=[], focusCards=[], cursor=0, errorsOnly=false, mode='test';

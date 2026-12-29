@@ -1,24 +1,35 @@
 (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   // A failed dependency is handled by the shared loader.
   if (!window.PaperFarm || !window.FarmArt || !window.BooplandI18n) return;
   const E=PaperFarm, A=FarmArt, I=BooplandI18n;
   const $=id=>document.getElementById(id), t=(key,v)=>I.t('farm.'+key,v);
   const KEY='boopland-paper-farm-v1', TRIAL=KEY+'-trial', MODE=KEY+'-mode';
   const dlg=$('dialog'), tabs=['crops','animals','workshop','market'];
-  let storageOK=true, recovered=false;
+  let storageOK=true, recovery='';
+  const checkpoints = new Map();
   function read(key, trial) {
     try {
-      const raw=localStorage.getItem(key), s=E.restore(raw);
+      const raw=pageStorage().getItem(key), s=E.restore(raw);
+      checkpoints.set(key,raw);
       if (s && s.trial===trial) return s;
-      if (raw) recovered=true;
+      if (raw && !trial) {
+        const repaired=E.recoverHome(raw);
+        recovery=repaired?'partialRecovery':'recovered';
+        if (repaired) return repaired;
+      } else if (raw && !recovery) recovery='partialRecovery';
     } catch { storageOK=false; }
     return null;
   }
   let home=read(KEY,false)||E.create(), trial=read(TRIAL,true), s=home;
-  try { if (trial && localStorage.getItem(MODE)==='trial') s=trial; } catch { storageOK=false; }
+  try {
+    const mode=pageStorage().getItem(MODE);
+    checkpoints.set(MODE,mode);
+    if (trial && mode==='trial') s=trial;
+  } catch { storageOK=false; }
   let tab='crops', seed='wheat', paused=false, modal=null, lastTime=performance.now(), saveElapsed=0;
-  let message=recovered?'recovered':'welcome', values={}, gains={};
+  let message=(s.trial && recovery?'partialRecovery':recovery)||'welcome', values={}, gains={};
   const money=n=>n.toLocaleString(I.language);
   const signed=n=>n===0?"0":(n>0?'+':'')+money(n);
   const season=day=>t(E.SEASONS[E.season(day)]);
@@ -38,10 +49,18 @@
     const parts=Object.entries(gains).map(([id,n])=>signed(n)+' '+t(id));
     $('message').textContent=t(message,{...values,crop:values.cropId?t(values.cropId):''})+(parts.length?' · '+parts.join('  '):'');
   }
-  function save() {
+  function save(checkpoint=false) {
     try {
-      localStorage.setItem(s.trial?TRIAL:KEY,JSON.stringify(s));
-      localStorage.setItem(MODE,s.trial?'trial':'home');
+      const key=s.trial?TRIAL:KEY, mode=s.trial?'trial':'home';
+      // A timer or suspended tab cannot replace either farm or switch the active save.
+      if (checkpoint && pageStorage().getItem(key)!==checkpoints.get(key)) return;
+      const raw=JSON.stringify(s);
+      pageStorage().setItem(key,raw);
+      checkpoints.set(key,raw);
+      if (!checkpoint || pageStorage().getItem(MODE)===checkpoints.get(MODE)) {
+        pageStorage().setItem(MODE,mode);
+        checkpoints.set(MODE,mode);
+      }
       storageOK=true;
     } catch { storageOK=false; }
     $('save-label').textContent=t(storageOK?'saved':'noSave');
@@ -132,6 +151,22 @@
       ${control('sell',id,t('sell',{n:E.price(s,id)}),!n)}${control('sellAll',id,t('all'),n<2)}</div>`;
     }).join('')}</div>`;
   }
+  function refreshHint(req) {
+    let hint=t(paused?'paused':s.trial&&!s.labor?'tired':s.plots.some(p=>p.left&&!p.watered)?'hint3':!s.delivered?'hint1':s.delivered===1&&!s.inventory.egg?'hint2':'fieldHint');
+    if(!paused){
+      const ripe=s.plots.filter(p=>p.crop&&!p.left);
+      const missing=Object.entries(req.needs).find(([id,n])=>s.inventory[id]<n);
+      if(ripe.length)hint=t('harvest')+' ×'+ripe.length;
+      else if(!missing)hint=t('deliver',{n:req.coins});
+      else if(!s.plots.some(p=>p.left&&!p.watered)){
+        const [id,n]=missing;
+        const growing=s.plots.filter(p=>p.crop===id);
+        if(growing.length)hint=t(id)+' +'+growing.reduce((sum,p)=>sum+p.count,0)+' · '+duration(Math.max(...growing.map(p=>p.left)));
+        else if(E.CROPS[id]&&(!s.trial||s.labor))hint=t(id)+' '+s.inventory[id]+'/'+n+' → '+t('sow');
+      }
+    }
+    if ($('hint').textContent!==hint) $('hint').textContent=hint;
+  }
   function refresh() {
     const day=s.day, level=E.level(s), req=E.order(s);
     document.body.dataset.season=E.SEASONS[E.season(day)];
@@ -149,19 +184,7 @@
     $('visits').classList.toggle('urgent',fair||guest);
     $('night').textContent=finalDay()?t('settle'):'☾ '+t('sleep');
     $('night').disabled=limited();
-    $('hint').textContent=t(paused?'paused':s.trial&&!s.labor?'tired':s.plots.some(p=>p.left&&!p.watered)?'hint3':!s.delivered?'hint1':s.delivered===1&&!s.inventory.egg?'hint2':'fieldHint');
-    if(!paused){
-      const ripe=s.plots.filter(p=>p.crop&&!p.left);
-      const missing=Object.entries(req.needs).find(([id,n])=>s.inventory[id]<n);
-      if(ripe.length)$('hint').textContent=t('harvest')+' ×'+ripe.length;
-      else if(!missing)$('hint').textContent=t('deliver',{n:req.coins});
-      else if(!s.plots.some(p=>p.left&&!p.watered)){
-        const [id,n]=missing;
-        const growing=s.plots.filter(p=>p.crop===id);
-        if(growing.length)$('hint').textContent=t(id)+' +'+growing.reduce((sum,p)=>sum+p.count,0)+' · '+duration(Math.max(...growing.map(p=>p.left)));
-        else if(E.CROPS[id]&&(!s.trial||s.labor))$('hint').textContent=t(id)+' '+s.inventory[id]+'/'+n+' → '+t('sow');
-      }
-    }
+    refreshHint(req);
     $('pause').textContent=paused?'▷':'Ⅱ';
     $('pause').setAttribute('aria-label',t(paused?'resume':'pause'));
     $('pause').setAttribute('aria-pressed',String(paused));
@@ -233,7 +256,7 @@
   }
   function togglePause() {
     if (s.finished) return openDialog('result');
-    paused=!paused; lastTime=performance.now(); save(); refresh();
+    paused=!paused; lastTime=performance.now(); save(true); refresh();
   }
   function closeDialog() {
     dlg.close(); modal=null; lastTime=performance.now(); refresh();
@@ -259,10 +282,10 @@
     const title=k=>{ $('dialog-title').textContent=t(k); };
     const add=str=>body.insertAdjacentHTML('beforeend',str);
     const p=(k,v)=>add('<p>'+t(k,v)+'</p>');
-    function button(key,fn,primary=false,disabled=false,host=actions) {
+    function button(key,fn,primary=false,disabled=false,host=actions,values) {
       const b=document.createElement('button');
       b.className=primary?'primary':'secondary'; b.dataset.cmd=key;
-      b.textContent=t(key); b.onclick=fn; b.disabled=disabled; host.append(b);
+      b.textContent=t(key,values); b.onclick=fn; b.disabled=disabled; host.append(b);
       return b;
     }
     const submit=(action,x)=>{ closeDialog(); perform(action,x); };
@@ -271,8 +294,8 @@
       const person=action==='guest'?x:action==='deliver'?face():-1;
       add(`<section class="request"><div class="line">${person>=0?A.portrait(person):A.icon('basket')}<strong>${name}</strong></div>
         ${desc?'<p>'+desc+'</p>':''}<div class="list">${needs(req.needs,true)}</div></section>`);
-      const b=button('deliver',()=>submit(action,x),true,limited()||done||wait||!E.canPay(s,req.needs),body.lastChild);
-      b.textContent=done?(action==='guest'&&s.lastGuest!==x?'—':'✓'):t('deliver',{n:req.coins});
+      const b=button('deliver',()=>submit(action,x),true,limited()||done||wait||!E.canPay(s,req.needs),body.lastChild,{n:req.coins});
+      if(done) b.textContent=action==='guest'&&s.lastGuest!==x?'—':'✓';
       b.dataset.cmd=action; b.dataset.person=x;
     }
     const fairCard=()=>{
@@ -404,8 +427,8 @@
     $('save-label').textContent=t(storageOK?'saved':'noSave');
     refresh(); if (modal) openDialog(modal.kind,modal.id);
   });
-  document.addEventListener('visibilitychange',()=>{ lastTime=performance.now(); save(); refresh(); });
-  window.addEventListener('pagehide',save);
+  document.addEventListener('visibilitychange',()=>{ lastTime=performance.now(); save(true); refresh(); });
+  window.addEventListener('pagehide',()=>save(true));
   window.addEventListener('pageshow',()=>{ lastTime=performance.now(); });
   $('title-icon').innerHTML=A.icon('sprout');
   $('workshop-art').innerHTML=A.workshop;
@@ -426,10 +449,10 @@
       if (!jobs.length) return;
       const completed=jobs.some(u=>u.left<=delta);
       E.tick(s,delta); saveElapsed+=delta;
-      if (saveElapsed>=5 || completed) { saveElapsed=0; save(); }
+      if (saveElapsed>=5 || completed) { saveElapsed=0; save(true); }
       if (completed) { refresh(); return; }
       // A live clock must not replace a button between pointerdown and click.
-      if (s.plots.some(p=>p.left)) refreshPlots();
+      if (s.plots.some(p=>p.left)) { refreshPlots(); refreshHint(E.order(s)); }
       for (const node of $('panel').querySelectorAll('[data-clock]')) {
         const id=node.dataset.clock, u=s.animals[id]||s.machines[id];
         if (!u.left) continue;

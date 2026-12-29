@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Gấu con qua sông",
-      "description": "Nắm lấy cái ván phía sau và vượt qua khoảng cách tiếp theo. Đi trên những cột nổi và cầu xoay trong 100 câu đố."
+      "description": "Đi qua ván, nhấc lên rồi bắc tiếp về phía trước. Tận dụng cọc nổi và cầu xoay để qua 100 màn với số lần đặt ván ít nhất."
     },
     "tr": {
       "title": "Ayıcığın köprüsü",
-      "description": "Arkandaki tahtayı kaldır ve bir sonraki boşluğu doldur. 100 puzzle'da yüzen direklere bin ve köprüleri saldır."
+      "description": "Tahtadan geç, kaldırıp önüne yerleştir. Yüzen kazık ve döner köprülerle 100 bölümü en az hamlede bitirmeyi dene."
     },
     "id": {
       "title": "Beruang Menyeberang",
-      "description": "Ambil papan di belakangmu dan dorong ke celah berikutnya. Berjalan di pos terapung dan jembatan swing di 100 teka-teki."
+      "description": "Seberangi papan, angkat dan pasang lagi di depan. Gunakan tiang apung dan jembatan putar untuk menuntaskan 100 level dengan sesedikit mungkin perpindahan."
     },
     "zh-TW": {
       "title": "小熊借木過河",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Медвежонок у реки",
-      "description": "Поднять доску за вами и распространить следующий разрыв. Езда плавающих постов и качели мосты в 100 головоломок."
+      "description": "Перейди по доске, подними её и положи впереди. Используй поплавки и поворотные мосты, чтобы пройти 100 уровней с минимумом перекладок."
     },
     "it": {
       "title": "Orsetto sul fiume",
-      "description": "Prendi la tavola dietro di te e attraversa il prossimo spazio. Cavalca i pali galleggianti e i ponti oscillanti in 100 puzzle."
+      "description": "Attraversa un’asse, raccoglila e posala più avanti. Usa pali galleggianti e ponti girevoli per superare 100 livelli con il minimo di spostamenti."
     }
   }
 }

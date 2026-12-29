@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#faf6e9">
   <title data-i18n="pageTitle">五子棋 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="4"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2e65d20792b9">
   <div class="game-shell">
     <header class="topbar">
       <a class="back" href="../../games.html" data-i18n-label="common.back">
@@ -47,7 +47,7 @@
               </g>
               <path id="winning-line"/>
             </svg>
-            <div id="board" class="board" role="group" data-i18n-label="board" aria-describedby="keyboard-note"></div>
+            <div id="board" class="board" data-drag-input="pointer" role="group" data-i18n-label="board" aria-describedby="keyboard-note"></div>
           </div>
         </div>
         <span class="sr-only" id="keyboard-note" data-i18n="keyboard"></span>
@@ -124,9 +124,9 @@
     </div>
   </dialog>
   <noscript>请开启 JavaScript 以游玩五子棋。 / Please enable JavaScript to play Gomoku.</noscript>
-  <script src="../../i18n.js"></script>
-  <script src="./translations.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="./translations.js?v=ebde000ff745"></script>
   <script src="./engine.js"></script>
-  <script src="./game.js"></script>
+  <script src="./game.js?v=4f330ac94f07"></script>
 </body>
 </html>

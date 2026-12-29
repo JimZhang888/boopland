@@ -1,6 +1,6 @@
 {
   "title": "地底手记",
-  "description": "亲手凿通四层矿井，规划电量与返程，出售矿物升级装备，带回温室遗落的四件珍物。",
+  "description": "挖通四层经典矿井，或带上手记挑战随机远征。沿绳回访矿脉，集齐温室遗物和勘测章。",
   "path": "./games/deep-dig-notebook/index.html",
   "category": "休闲",
   "color": "#fdeed6",
@@ -8,43 +8,43 @@
   "locales": {
     "en": {
       "title": "Underfoot Notebook",
-      "description": "Carve connected tunnels through four layers, manage power and cargo, upgrade your gear and bring four forgotten greenhouse relics home."
+      "description": "Dig through four classic layers or try a seeded expedition. Retrace your rope routes to collect greenhouse relics and survey seals."
     },
     "ja": {
       "title": "地底の手帖",
-      "description": "4つの地層に道を掘り、電力と荷物を管理。鉱物を売って装備を強化し、忘れられた温室の4つの遺物を持ち帰ろう。"
+      "description": "定番の4層鉱山やシードで変わる遠征に挑戦。ロープを伝って鉱脈を再び訪れ、温室の遺物と測量印を集めよう。"
     },
     "ko": {
       "title": "땅속 수첩",
-      "description": "네 지층에 터널을 내고 전력과 짐을 관리하세요. 광물을 팔아 장비를 강화하고 잊힌 온실의 유물 네 개를 가져오세요."
+      "description": "네 층의 클래식 광산을 파거나 시드 탐사에 도전하세요. 로프를 타고 광맥으로 돌아가 온실 유물과 측량 도장을 모으세요."
     },
     "fr": {
       "title": "Carnet souterrain",
-      "description": "Creusez des galeries dans quatre couches, gérez énergie et minerais, améliorez votre équipement et rapportez quatre reliques d’une serre oubliée."
+      "description": "Creusez quatre couches classiques ou partez en expédition aléatoire. Revenez par les cordes pour réunir les reliques de la serre et les sceaux de relevé."
     },
     "de": {
       "title": "Unter Tage",
-      "description": "Grabe verbundene Tunnel durch vier Schichten, plane Energie und Gepäck, verbessere deine Ausrüstung und berge vier Relikte eines vergessenen Gewächshauses."
+      "description": "Erkunde vier klassische Schichten oder eine zufällige Mine. Kehre am Seil zu den Adern zurück und sammle Gewächshausrelikte und Messsiegel."
     },
     "es": {
       "title": "Cuaderno del subsuelo",
-      "description": "Abre túneles por cuatro capas, administra energía y carga, mejora tu equipo y recupera cuatro reliquias de un invernadero olvidado."
+      "description": "Excava cuatro capas clásicas o prueba una expedición con semilla. Vuelve por las cuerdas para reunir reliquias del invernadero y sellos de sondeo."
     },
     "pt-BR": {
       "title": "Caderno do subsolo",
-      "description": "Abra túneis por quatro camadas, planeje energia e carga, melhore o equipamento e traga quatro relíquias de uma estufa esquecida."
+      "description": "Escave quatro camadas clássicas ou explore uma mina gerada por semente. Volte pelas cordas e reúna relíquias da estufa e selos de pesquisa."
     },
     "vi": {
       "title": "Nhật ký lòng đất",
-      "description": "Đào qua bốn lớp cổ điển hoặc thử một cuộc thám hiểm hạt giống. Đi lại đường dây của anh để thu thập di vật nhà kính và khảo sát hải cẩu."
+      "description": "Đào xuyên bốn tầng mỏ cổ điển hoặc mang nhật ký vào chuyến thám hiểm ngẫu nhiên. Theo dây trở lại vỉa quặng, thu di vật nhà kính và huy hiệu khảo sát."
     },
     "tr": {
       "title": "Yeraltı günlüğü",
-      "description": "Dört klasik katmanı kaz veya bir keşif gezisi yap. Sera kalıntıları toplamak ve fokları incelemek için ip rotalarınızı tekrar takip edin."
+      "description": "Klasik madenin dört katını kaz veya günlükle rastgele bir sefere çık. İple cevher damarlarına dön, sera kalıntılarını ve keşif rozetlerini topla."
     },
     "id": {
       "title": "Jurnal Bawah Tanah",
-      "description": "Cari melalui empat lapisan klasik atau coba ekspedisi yang ditanam. Melacak kembali rute tali Anda untuk mengumpulkan relik rumah kaca dan menyelidiki anjing laut."
+      "description": "Gali empat lapisan tambang klasik atau bawa jurnal dalam ekspedisi acak. Gunakan tali untuk kembali ke urat bijih, kumpulkan relik rumah kaca dan lencana survei."
     },
     "zh-TW": {
       "title": "地底手記",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Подземный дневник",
-      "description": "Прокопайте четыре классических слоя или попробуйте экспедицию с семенами. Перепроверьте маршруты веревочки, чтобы собрать реликвии теплицы и обследовать тюлени."
+      "description": "Прокопайте четыре яруса шахты или отправьтесь с дневником в случайную экспедицию. По верёвке возвращайтесь к жилам руды, собирайте реликвии оранжереи и значки разведки."
     },
     "it": {
       "title": "Diario sotterraneo",
-      "description": "Scava attraverso quattro strati classici o prova una spedizione seminata. Ripercorri i percorsi di corda per raccogliere i resti della serra e osservare le foche."
+      "description": "Scava i quattro livelli della miniera classica o porta il diario in una spedizione casuale. Torna ai filoni usando le corde e trova le reliquie della serra e i distintivi di ricerca."
     }
   }
 }

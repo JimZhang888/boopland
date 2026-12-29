@@ -252,3 +252,19 @@ html body, body .modal, body button.primary:enabled:not(.paused) {background-ima
 @media (max-width: 480px) {
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(#stats .stat, #stats span) { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 }
+/* Give the daily event its own line, clear of the four changing totals. */
+@media (min-height:451px) {
+  .game-shell { grid-template-rows:44px 64px minmax(0,1fr) 58px; }
+  .stats { position:relative; padding-bottom:19px; }
+  .stats .stat.daystat span { position:absolute; inset-inline:2px; bottom:0; text-align:center; font-size:12px; line-height:17px; white-space:nowrap; }
+  .stats .stat { padding-block:0; }
+}
+@media (min-height:451px) and (max-width:750px) {
+  .game-shell { grid-template-rows:42px 56px minmax(0,1fr) 52px; }
+  .stats .stat.daystat span { font-size:11px; }
+}
+@media (min-height:451px) and (max-width:380px) {
+  .game-shell { grid-template-rows:40px 55px minmax(0,1fr) 49px; }
+}
+:root:is(:lang(ru), :lang(tr), :lang(fr), :lang(pt-BR), :lang(de), :lang(es), :lang(it)) :is(h1, h2, h3) { font-family: Georgia, serif; }
+:root:lang(vi) :is(h1, h2, h3) { font-family: "Palatino Linotype", "Times New Roman", serif; }

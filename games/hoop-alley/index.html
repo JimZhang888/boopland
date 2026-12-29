@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="hoop.title">巷口投篮</title>
-<script src="../../game-loader.js?v=2" data-random-start data-scripts="4"></script>
+<script src="../../game-loader.js?v=2.1" data-random-start data-scripts="5"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' stroke='%23574739' stroke-width='1.7'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ed8c43'/%3E%3Cpath fill='none' d='M2 21L30 11M10 2Q11 18 22 30M2 12Q15 11 17 1M12 30Q14 20 30 20'/%3E%3C/svg%3E">
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="alley.css">
-<script src="../../i18n.js"></script>
+<link rel="stylesheet" href="alley.css?v=26f31251b66d">
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
 <main>
   <div id="court">
-    <canvas id="view" tabindex="0" data-i18n-label="hoop.hint"></canvas>
+    <canvas id="view" tabindex="0" data-i18n-label="hoop.hint" data-drag-input="pointer"></canvas>
     <div id="hint"></div>
     <div id="feedback" aria-live="polite"></div>
   </div>
@@ -54,8 +54,9 @@
     <div id="actions"></div>
   </div>
 </dialog>
-<script src="words.js"></script>
+<script src="words.js?v=5dfaaf3cae9a"></script>
 <script src="drawing.js"></script>
-<script src="game.js?v=5a7a690df1a2"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="game.js?v=c6f0589d3d6f"></script>
 </body>
 </html>

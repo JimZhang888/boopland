@@ -23,22 +23,22 @@
       "description": "Ligue as casas com um só traço. Ache chaves e cruze pontes em 36 vilas, com entregas e um desafio diário."
     },
     "vi": {
-      "description": "Kết nối mọi nhà trong một cú đấm. Tìm chìa khóa, vượt cầu và giải quyết 36 ngôi làng, đường đi và một câu đố hàng ngày."
+      "description": "Vẽ một nét nối tất cả các nhà, nhặt chìa khóa và qua cầu gỗ. Thử sức ở 36 ngôi làng, tuyến giao hàng thêm và câu đố mỗi ngày."
     },
     "tr": {
-      "description": "Her evi tek bir vuruşla bağla. Anahtarları bul, köprüleri geç ve 36 köy, paket rotaları ve günlük bir puzzle ile başa çık."
+      "description": "Evleri tek çizgiyle birleştir, anahtarları al ve ahşap köprüleri geç. 36 köyü, ek teslimat rotalarını ve günün bulmacasını dene."
     },
     "id": {
-      "description": "Koneksikan setiap rumah dengan satu pukulan. Cari kunci, menyeberangi jembatan dan mengatasi 36 desa, rute paket dan teka-teki sehari-hari."
+      "description": "Hubungkan semua rumah dengan satu garis. Ambil kunci dan seberangi jembatan kayu di 36 desa, rute pengiriman tambahan dan teka-teki harian."
     },
     "zh-TW": {
       "description": "一筆串起家家戶戶，取鑰匙、過木橋。挑戰 36 座村莊、加送路線和每日題。"
     },
     "ru": {
-      "description": "Подключите каждый дом одним движением. Найдите ключи, пересечь мосты и решить 36 деревень, маршруты посылки и ежедневные головоломки."
+      "description": "Соедините дома одной линией, заберите ключи и пройдите по мостам. Вас ждут 36 деревень, дополнительные маршруты доставки и задача дня."
     },
     "it": {
-      "description": "Collega ogni casa in un colpo solo. Trova le chiavi, attraversa ponti e affronta 36 villaggi, percorsi di pacchi e un puzzle giornaliero."
+      "description": "Collega le case con un solo tratto, raccogli le chiavi e attraversa i ponti di legno. Esplora 36 villaggi, percorsi di consegna extra e il rompicapo del giorno."
     }
   }
 }

@@ -1,4 +1,12 @@
-Folio({ art: 'star', icon: 'star', h: 669, drag: true }, (F, l, index, data) => {
+Folio({
+  art: 'star', icon: 'star', h: 669, drag: true,
+  accepts(data, level, { list, index }) {
+    const size = level.f.length ** 2;
+    return list(data.heights, (v) => index(v, 5)) && data.heights.length === size &&
+      list(data.history, (p) => index(p?.[0], size) && index(p[1], 5)) &&
+      Number.isInteger(data.turn) && index(data.selected + 1, size + 1) && Math.abs(data.sign) === 1;
+  },
+}, (F, l, index, data) => {
   const {
     c,
     t,
@@ -67,6 +75,7 @@ Folio({ art: 'star', icon: 'star', h: 669, drag: true }, (F, l, index, data) => 
     notice = '',
     phase = 1,
     angle = (turn * Math.PI) / 2;
+  let cursor = Math.max(0, selected);
   const minimum = R.solve(l).best;
   const measure = () => R.measure(l, h);
   function profile(arr, actual, k) {
@@ -155,6 +164,11 @@ Folio({ art: 'star', icon: 'star', h: 669, drag: true }, (F, l, index, data) => 
       text(i + 1, r[0], r[1] + 9, 19, orange);
     }
   }
+  // Follow the front edge of the model as a horizontal drag turns it.
+  const rotationCue = new Path2D(
+    'M213 356 C218 388 174 387 178 359 M169 371 L178 359 L189 369 ' +
+    'M231 356 C226 388 270 387 266 359 M275 371 L266 359 L255 369',
+  );
   function paint() {
     let m = measure();
     profile(l.f, m.f, 0);
@@ -180,11 +194,11 @@ Folio({ art: 'star', icon: 'star', h: 669, drag: true }, (F, l, index, data) => 
       6,
     );
     text(zoom ? '−' : '+', 45, 368, 25, green);
-    text(sign > 0 ? '+1' : '−1', 152, 366, 28, sign > 0 ? green : rust);
+    text(sign > 0 ? '+1' : '−1', 129, 366, 28, sign > 0 ? green : rust);
     if (selected >= 0) {
       text(String.fromCharCode(65 + (selected % n)) + (1 + Math.floor(selected / n)), 225, 356, 23, ink);
       text(h[selected] + ' / ' + limit(selected), 225, 383, 23, h[selected] > limit(selected) ? rust : green);
-    } else text('↶  ↷', 222, 371, 27, ink);
+    } else F.path(rotationCue, null, ink, 4.5);
     c.save();
     if (zoom) {
       box(115, 183, 472, 479, '#fff8e9', green, 21, 3);
@@ -232,6 +246,7 @@ Folio({ art: 'star', icon: 'star', h: 669, drag: true }, (F, l, index, data) => 
       } else text(v || '·', x, y, 36, v > Math.min(l.f[i % n], l.s[Math.floor(i / n)]) ? rust : ink);
       if (tip === i) circle(x, y, b - 3, null, '#d68d18', 5);
     });
+    F.mark(xy(cursor), width * 0.86);
     c.restore();
   }
   function up(p) {
@@ -255,7 +270,7 @@ Folio({ art: 'star', icon: 'star', h: 669, drag: true }, (F, l, index, data) => 
       notice = 'blocked';
       return;
     }
-    selected = i;
+    selected = cursor = i;
     tip = -1;
     notice = '';
     if (sign > 0 && measure().total === l.limit) {
@@ -277,6 +292,7 @@ Folio({ art: 'star', icon: 'star', h: 669, drag: true }, (F, l, index, data) => 
     tip = h.findIndex((v, i) => v > answer[i]);
     sign = tip >= 0 ? -1 : 1;
     if (sign === 1) tip = h.findIndex((v, i) => v < answer[i]);
+    if (tip >= 0) cursor = tip;
     notice = sign > 0 ? 'more' : 'fix';
   }
   function ui() {
@@ -315,7 +331,7 @@ Folio({ art: 'star', icon: 'star', h: 669, drag: true }, (F, l, index, data) => 
           h[i] = v;
           review();
           tip = -1;
-          selected = i;
+          selected = cursor = i;
           notice = '';
         },
         '',
@@ -325,6 +341,27 @@ Folio({ art: 'star', icon: 'star', h: 669, drag: true }, (F, l, index, data) => 
     );
   }
   return {
+    keys: [
+      ['← ↑ ↓ →', 'chooseKey'], ['Enter', 'confirmKey'],
+      ['+ / −', 'add', 'minus'], ['R', 'turn'], ['M', 'zoomKey'],
+    ],
+    key(code, { confirm }) {
+      if (code === 'KeyR') rotate(1);
+      else if (code === 'KeyM') zoom = !zoom;
+      else if (code === 'Escape') zoom = false;
+      else if (ended()) return;
+      else if (F.direction(code)) cursor = F.choose(code, cursor, n, n);
+      else if (['NumpadAdd', 'Equal', 'NumpadSubtract', 'Minus'].includes(code)) {
+        sign = code === 'Equal' || code === 'NumpadAdd' ? 1 : -1;
+        notice = '';
+        tip = -1;
+      } else if (confirm) {
+        const p = xy(cursor);
+        up(zoom ? [p[0] * 1.48 - 292, p[1] * 1.42 - 282] : p);
+      } else return false;
+      return true;
+    },
+    inProgress: () => history.length || turn || sign !== 1 || selected >= 0,
     save: () => ({ heights: h, history, turn, sign, selected }),
     draw: paint,
     down(p) {

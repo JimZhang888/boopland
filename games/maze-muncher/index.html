@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ececcf">
   <title data-i18n="mazeMuncher.pageTitle">豆豆迷宫 · Boopland</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="6"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body data-view="ready">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=52caa03cb6b1">
   <main class="game-shell">
     <header class="topbar">
       <a class="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
@@ -31,7 +31,7 @@
           <div><canvas data-art="star" aria-hidden="true"></canvas><span data-i18n="mazeMuncher.score">得分</span><strong id="score"></strong></div>
         </div>
         <div class="stage" id="stage">
-          <canvas id="board" tabindex="0" role="img" data-i18n-label="mazeMuncher.canvas" data-i18n="mazeMuncher.canvas">豆豆迷宫棋盘</canvas>
+          <canvas id="board" data-drag-input="pointer" tabindex="0" role="img" data-i18n-label="mazeMuncher.canvas" data-i18n="mazeMuncher.canvas">豆豆迷宫棋盘</canvas>
         </div>
         <div class="caption">
           <div class="power-strip" id="power-strip" hidden><span id="power-text"></span><progress id="power-meter" max="8600" value="0" data-i18n-label="mazeMuncher.powerMeter"></progress></div>
@@ -68,7 +68,7 @@
     </footer>
   </main>
   <div id="overlay" class="overlay">
-    <section class="paper-card book" role="dialog" aria-modal="false" aria-labelledby="dialog-title" aria-describedby="dialog-body">
+    <section class="paper-card book" tabindex="-1" role="dialog" aria-modal="false" aria-labelledby="dialog-title" aria-describedby="dialog-body">
       <div class="frontispiece">
         <div class="cover-title" data-i18n="mazeMuncher.title"></div>
         <img src="chase.webp" width="1080" height="720" alt="">
@@ -85,10 +85,11 @@
     </section>
   </div>
   <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
-  <script src="../../i18n.js"></script>
-  <script src="translations.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="translations.js?v=dc84491e4bb2"></script>
   <script src="engine.js?v=8984c88c3c8d"></script>
   <script src="art.js"></script>
-  <script src="game.js?v=0baee40e7bcd"></script>
+  <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="game.js?v=b091fda20cce"></script>
 </body>
 </html>

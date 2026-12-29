@@ -3,10 +3,17 @@
 // temporary history so it can be dropped without destroying a pending redo.
 function fieldJournal() {
   const key = 'boopland:pencil-fences:v2', old = 'boopland:pencil-fences:v1';
-  const day = fieldDay(), maps = new Map();
+  const maps = new Map();
+  const storage = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    levels:['fields'],
+    merge(next,other) {
+      const today=fieldDay();
+      if(other.current===today && next.current>=36 && next.current!==today)next.current=today;
+    }
+  });
   let current = 0, available = true;
   const validNumber = n => Number.isSafeInteger(n) && n >= 0 && n < 1e10;
-  const validId = id => Number.isInteger(id) && id >= 0 && (id < 36 || (id >= day-90 && id <= day+1));
+  const validId = id => Number.isInteger(id) && id >= 0 && (id < 36 || (id >= fieldDay()-90 && id <= fieldDay()+1));
   function get(id = current) {
     if (!maps.has(id)) {
       const def = id < 36 ? FenceMaps[id] : dailyField(id);
@@ -33,14 +40,17 @@ function fieldJournal() {
     field.legacy = data.legacy === true;
     field.done = data.done === true || PencilFences.inspect(field.grid,field.marks).solved;
   }
-  function save() {
+  function save(checkpoint=false) {
     const fields = {};
     for (const [id, f] of maps) {
       if (!(f.done || f.trial || f.elapsed || f.aids || f.undo.length || f.redo.length || f.marks.some(Boolean))) continue;
       const {grid,theme,marks,...stats} = f;
       fields[id] = {...stats, marks:pack(marks)};
     }
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(key, JSON.stringify({current, fields})); available=true; }
+    try {
+      if (checkpoint && storage.canCheckpoint?.(key)===false) return;
+      storage.setItem(key, JSON.stringify({current, fields})); available=true;
+    }
     catch { available=false; }
   }
   function change(f, before) {
@@ -64,7 +74,7 @@ function fieldJournal() {
     else f.marks=unpack(base);
   }
   function read(storageKey) {
-    try { return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey)); }
+    try { return JSON.parse(storage.getItem(storageKey)); }
     catch (e) { if (!(e instanceof SyntaxError)) available=false; return null; }
   }
   const saved = read(key);
@@ -93,6 +103,9 @@ function fieldJournal() {
       save();
     }
   }
-  return {get, current, save, select(id){current=id;}, change, rewind, finishTrial, pack,
+  return {get, current, save, select(id){
+      if(id>=36 && !maps.has(id))load(id,read(key)?.fields?.[id]);
+      current=id;
+    }, change, rewind, finishTrial, pack,
     get available(){return available;}};
 }

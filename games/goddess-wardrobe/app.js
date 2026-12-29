@@ -23,24 +23,36 @@
   document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
   const key='boopland-goddess-wardrobe-v1', D=Studio;
   const quests=[['dress',2,'flowers'],['pants',1,'bag'],['skirt',6,'coat'],['dress',4,'neck'],['top',3,'hat'],['dress',5,'ear']];
-  let stored={};
-  try{stored=JSON.parse(localStorage.getItem(key))||{}}catch{}
+  if(!window.BooplandProgress)return;
+  const gallery=window.BooplandProgress();
+  let stored={},unsaved=false;
+  try{stored=JSON.parse(gallery.getItem(key))||{}}catch{unsaved=true;}
   let state=D.restore(stored.state),album=Array.isArray(stored.album)?stored.album.slice(0,24).map(D.restore):[];
   let done=new Set(Array.isArray(stored.done)?stored.done:[]),task=-1;
-  let group='fashion',slot='dress',zoom=0,modal='',undo=[],redo=[],timer,version=0,photoUrl='';
+  let group='fashion',slot='dress',zoom=0,modal='',undo=[],redo=[],timer,toastKeys=[],version=0,photoUrl='';
   const dialog=$('dialog'),box=$('#content'),rack=$('#rack'),stage=$('#model');
   let firstPaint;
   if(window.BooplandLoader){
     BooplandLoader.waitFor(new Promise((resolve,reject)=>{firstPaint={resolve,reject};}));
   }
-  function toast(message){
+  function toast(...keys){
+    toastKeys=keys;
     clearTimeout(timer);
-    const el=$('#toast');el.hidden=false;el.textContent=message;
+    const el=$('#toast');el.hidden=false;el.textContent=keys.map(key=>t(key)).join(' · ');
     timer=setTimeout(()=>el.hidden=true,2400);
   }
-  function persist(){
-    try{localStorage.setItem(key,JSON.stringify({state,album,done:[...done]}));return true;}
-    catch{toast(t('fail'));return false;}
+  function readGallery(){
+    if(unsaved)return;
+    try{
+      const current=JSON.parse(gallery.getItem(key));
+      album=Array.isArray(current?.album)?current.album.slice(0,24).map(D.restore):[];
+      done=new Set(Array.isArray(current?.done)?current.done:[]);
+    }catch{unsaved=true;}
+  }
+  function persist(fromGallery=false){
+    if(!fromGallery)readGallery();
+    try{gallery.setItem(key,JSON.stringify({state,album,done:[...done]}));unsaved=false;return true;}
+    catch{unsaved=true;toast('fail');return false;}
   }
   function score([k,scene,j]){return Number(state[k]>=0)+Number(state.scene===scene)+Number(state[j]>=0)}
   function check(){
@@ -48,7 +60,7 @@
     if(task>=0){
       const q=quests[task],n=score(q);
       btn.textContent=t('scene'+q[1])+' · '+n+'/3';
-      if(n===3&&!done.has(task)){done.add(task);persist();toast(t('done')+' · '+t('scene'+q[1]));}
+      if(n===3&&!done.has(task)){readGallery();done.add(task);persist(true);toast('done','scene'+q[1]);}
     }
   }
   function render(){
@@ -73,7 +85,7 @@
       if(ticket!==version)return;
       stage.setAttribute('aria-invalid','true');
       firstPaint?.reject(error);firstPaint=null;
-      toast(t('wardrobeLayers.failed'));
+      toast('wardrobeLayers.failed');
     }).finally(()=>{
       if(ticket===version)stage.removeAttribute('aria-busy');
     });
@@ -103,6 +115,7 @@
     }
   }
   function shelf(reset=true){
+    const active=document.activeElement?.dataset;
     $('#groups').innerHTML=tabs(Object.keys(D.groups),group,'group');
     $('#sub').innerHTML=tabs(D.groups[group],slot,'slot');
     const list=Array.from({length:D.counts[slot]},(_,i)=>i);
@@ -111,6 +124,10 @@
     if(slot==='scene')sceneCards($('#items'));
     refresh();
     if(reset)rack.scrollTop=0;
+    // Rebuilding the strips removes the focused button. Keep keyboard navigation in the chosen category.
+    if(active?.group)$('#groups [aria-pressed=true]').focus({preventScroll:true});
+    else if(active?.slot)$('#sub [aria-pressed=true]').focus({preventScroll:true});
+    else if(!reset&&active?.item!==undefined)$('#items [data-item="'+active.item+'"]')?.focus({preventScroll:true});
     for(const id of ['#groups','#sub']){
       const holder=$(id),el=holder.querySelector('[aria-pressed=true]');
       const delta=el.getBoundingClientRect().left-holder.getBoundingClientRect().left;
@@ -124,6 +141,7 @@
     shelf();
   }
   function open(name){
+    if(name==='album'||name==='task')readGallery();
     modal=name;dialog.querySelector('h2').textContent=t(name);box.replaceChildren();
     if(!dialog.open)dialog.showModal();
     if(name==='photo'){
@@ -165,9 +183,10 @@
       if(from.length){to.push(state);state=from.pop();persist();refresh();}
     }
     if(key==='save'){
-      if(album.some(s=>D.same(s,state)))return toast(t('saved'));
-      if(album.length===24)return toast(t('full'));
-      album.unshift(state);if(persist())toast(t('saved'));refresh();
+      readGallery();
+      if(album.some(s=>D.same(s,state)))return toast('saved');
+      if(album.length===24)return toast('full');
+      album.unshift(state);if(persist(true))toast('saved');refresh();
     }
     if(key==='scene')browse('studio');
     if(key==='prev'||key==='next')change(D.select(state,'scene',(state.scene+(key==='prev'?-1:1)+D.counts.scene)%D.counts.scene));
@@ -183,7 +202,13 @@
     }
     if(d.action)act(d.action);
     if(d.wear!==undefined){zoom=0;change(album[d.wear]);refresh();dialog.close();}
-    if(d.remove!==undefined){album.splice(Number(d.remove),1);persist();open('album');refresh();}
+    if(d.remove!==undefined){
+      const index=Number(d.remove),focus=btn===document.activeElement;
+      const outfit=album[index];
+      readGallery();
+      album=album.filter(item=>!D.same(item,outfit));persist(true);open('album');refresh();
+      if(focus)($('[data-wear="'+Math.min(index,album.length-1)+'"]')||$('dialog [data-action=close]')).focus();
+    }
     if(d.task!==undefined){
       task=Number(d.task);dialog.close();
       if(task>=0){browse('fashion',quests[task][0]);change(D.select(state,'scene',quests[task][1]));}
@@ -194,6 +219,7 @@
     if(strip.scrollWidth>strip.clientWidth&&ev.deltaY&&!ev.ctrlKey){strip.scrollLeft+=ev.deltaY;ev.preventDefault();}
   },{passive:false});
   function translate(){
+    if(!$('#toast').hidden)$('#toast').textContent=toastKeys.map(key=>t(key)).join(' · ');
     document.querySelectorAll('[data-action]').forEach(b=>{
       b.title=t(b.dataset.action);b.setAttribute('aria-label',b.title);
     });

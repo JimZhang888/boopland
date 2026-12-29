@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Bậc thầy domino",
-      "description": "Lấp đầy khoảng trống, quay các máy phân chia và đập cái domino đầu tiên để mọi chuông rung lên. Giải 24 câu đố hoặc xây dựng riêng của bạn."
+      "description": "Thêm quân domino, xoay chạc đôi rồi đẩy nhẹ quân đầu để mọi chuông đều reo. Thử 24 màn hoặc tự xây!"
     },
     "tr": {
       "title": "Domino ustası",
-      "description": "Boşlukları doldur, bölücüleri çevir ve her zilli çalmak için ilk dominoyu çevir. 24 puzzle çöz veya kendin yap."
+      "description": "Eksik domino taşlarını yerleştirip ayrımları çevir. İlk taşı iterek tüm çanları çaldır. 24 bölümü çöz veya kendi düzenini kur."
     },
     "id": {
       "title": "Ahli Domino",
-      "description": "Isi celah, putar splitter dan tiup domino pertama untuk berdering setiap bel. Selesai 24 teka-teki atau membangun sendiri."
+      "description": "Lengkapi domino dan putar pembagi. Dorong keping pertama agar semua lonceng berbunyi. Mainkan 24 level atau buat sendiri."
     },
     "zh-TW": {
       "title": "多米諾大師",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Мастер домино",
-      "description": "Заполните пробелы, поверните сплиттера и накладывайте первый домино, чтобы звонить все колокола. Решайте 24 головоломки или создайте свои собственные."
+      "description": "Расставь костяшки, поверни развилки и толкни первую, чтобы зазвенели все колокольчики. Пройди 24 уровня или собери свою цепочку."
     },
     "it": {
       "title": "Maestro di domino",
-      "description": "Riempire le lacune, girare gli splitter e puntare il primo domino per suonare ogni campana. Risolvi 24 puzzle o costruiscine uno nuovo."
+      "description": "Aggiungi le tessere e orienta i bivi. Spingi la prima per far suonare tutte le campanelle. Supera 24 livelli o crea un tuo percorso."
     }
   }
 }

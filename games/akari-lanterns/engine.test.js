@@ -192,7 +192,7 @@ test('eight full dictionaries have identical keys and interpolation variables',(
 test('static localization bindings, offline scripts and required shared scripts resolve',()=>{
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   for(const m of html.matchAll(/data-i18n(?:-label)?="akari\.([^"]+)"/g))assert.ok(dictionaries.en[m[1]],m[1]);
-  const scripts=[...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m=>m[1]);
+  const scripts=[...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m=>m[1].replace(/\?v=[\w.-]+$/, ''));
   assert.equal(scripts.filter(p=>p==='../../i18n.js').length,1);assert.equal(scripts.filter(p=>p==='../../analytics.js').length,1);
   for(const src of scripts){assert.ok(!/^https?:/.test(src));assert.ok(fs.existsSync(path.resolve(__dirname,src.split('?')[0])),src);}
   assert.ok(!/fetch\s*\(|type="module"/.test(html));

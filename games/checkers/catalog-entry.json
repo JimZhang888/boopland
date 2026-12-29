@@ -1,49 +1,49 @@
 {
   "title": "纸上西洋跳棋",
-  "description": "在铅笔棋盘上挑战三档 AI：强制跳吃、底线升王，用三局手记记下每一次进步。",
+  "description": "连跳升王，解每日残局。挑战三档电脑或双人换色杯赛，逐手复盘。",
   "category": "棋牌",
   "path": "./games/checkers/index.html",
   "color": "#fdefd9",
   "locales": {
     "en": {
       "title": "Paper Checkers",
-      "description": "Challenge three AI levels on a penciled board. Compulsory jumps, crowning and a three-game notebook to chart your progress."
+      "description": "Chain jumps and crown kings. Solve daily endings, play three AI levels or swap colors in a local cup. Review each move."
     },
     "ja": {
       "title": "紙のチェッカー",
-      "description": "鉛筆描きの盤で 3 段階の AI に挑戦。必須の連続取りとキング昇格を楽しみ、3 局の手帳で成長を記録。"
+      "description": "連続取りでキングへ。今日の終盤問題、3段階のAI、色を交替する二人杯と棋譜再生。"
     },
     "ko": {
       "title": "종이 체커",
-      "description": "연필 체커판에서 세 단계 AI에 도전하세요. 의무 잡기와 킹 승격을 익히고 세 판 수첩에 성장을 기록해요."
+      "description": "연속 잡기로 킹이 되세요. 오늘의 끝내기, 세 단계 AI와 색을 바꾸는 2인 대회, 한 수씩 복기를 즐기세요."
     },
     "fr": {
       "title": "Dames sur papier",
-      "description": "Défiez trois niveaux d’IA aux dames anglaises sur un damier crayonné : prises obligatoires, promotion et carnet de trois parties."
+      "description": "Enchaînez les prises. Finale du jour, trois niveaux d’IA, coupe à deux en alternant les couleurs et revue des coups."
     },
     "de": {
       "title": "Dame auf Papier",
-      "description": "Englische Dame gegen drei KI-Stufen auf einem gezeichneten Brett: Schlagpflicht, Umwandlung und drei Partien im Heft."
+      "description": "Springe zur Dame. Löse Tagesrätsel, spiele gegen drei KI-Stufen oder zu zweit mit Farbwechsel und prüfe jeden Zug."
     },
     "es": {
       "title": "Damas de papel",
-      "description": "Desafía tres niveles de IA a las damas inglesas: capturas obligatorias, coronación y tres partidas en un cuaderno dibujado a lápiz."
+      "description": "Encadena saltos y corona. Final diario, tres niveles de IA, copa a dos con cambio de color y repaso jugada a jugada."
     },
     "pt-BR": {
       "title": "Damas de papel",
-      "description": "Enfrente três níveis de IA nas damas inglesas: capturas obrigatórias, coroação e três partidas num caderno desenhado a lápis."
+      "description": "Emende saltos e faça damas. Final diário, três níveis de IA, copa a dois com troca de cores e revisão lance a lance."
     },
     "vi": {
       "title": "Cờ đam",
-      "description": "Chuỗi nhảy và vua vương miện. Giải quyết kết thúc hàng ngày, chơi ba cấp độ AI hoặc đổi màu trong một cốc địa phương. Kiểm tra mỗi bước đi."
+      "description": "Nhảy liên tiếp, phong vua và giải thế cờ hằng ngày. Đấu với máy ở ba mức khó hoặc tranh cúp hai người đổi màu, rồi xem lại từng nước."
     },
     "tr": {
       "title": "Kâğıt dama",
-      "description": "Zincir atlayışlar ve taç kralları. Günlük sonları çöz, üç AI seviyesi oyna veya yerel bir kupa renkleri değiştir. Her hareketi gözden geçir."
+      "description": "Art arda atla, dama ol ve günlük oyun sonunu çöz. Üç zorlukta bilgisayara veya renk değiştirilen iki kişilik kupada bir arkadaşına karşı oyna. Hamleleri yeniden izle."
     },
     "id": {
       "title": "Dam Kertas",
-      "description": "Lompatan rantai dan raja mahkota. Selesai akhir hari, bermain tiga tingkat AI atau menukar warna di cangkir lokal. Tinjau setiap gerakan."
+      "description": "Lompat beruntun, jadilah raja, dan pecahkan soal akhir harian. Lawan komputer di tiga tingkat atau berebut piala berdua dengan warna bergantian. Tinjau tiap langkah."
     },
     "zh-TW": {
       "title": "紙上西洋跳棋",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Шашки на бумаге",
-      "description": "Цепные прыжки и короли короны. Решайте ежедневные концовки, играйте в три уровня AI или сменяйте цвета в местной чашке. Проверьте каждый ход."
+      "description": "Берите несколько шашек за ход, проходите в дамки и решайте задачу дня. Три уровня игры с компьютером или кубок на двоих со сменой цвета и разбором ходов."
     },
     "it": {
       "title": "Dama di carta",
-      "description": "Salti a catena e re coronati. Risolvi i finali giornalieri, gioca tre livelli AI o scambia i colori in una coppa locale. Rivedi ogni mossa."
+      "description": "Combina più prese, diventa dama e risolvi il finale del giorno. Sfida il computer su tre livelli o disputa la coppa a due a colori alternati. Rivedi ogni mossa."
     }
   },
   "cover": "./games/checkers/cover-art-v2.webp"

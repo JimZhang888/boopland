@@ -2,9 +2,10 @@
   'use strict';
   const E = window.PaperBridge;
   const INK = '#59614e', GREEN = '#6c805d';
-  function create(canvas, translate) {
+  function create(canvas, translate, redraw) {
     const ctx = canvas.getContext('2d');
     const bankArt = new Image(), vanArt = new Image();
+    if (redraw) for (const image of [bankArt, vanArt]) image.addEventListener('load', redraw, { once: true });
     bankArt.src = 'riverbank.webp';
     vanArt.src = 'van.webp';
     window.BooplandLoader?.waitFor(Promise.all([bankArt,vanArt].map(img=>img.decode())));

@@ -28,6 +28,10 @@
     else {held.set(id,side);impulse[side]=s.time+.11;}
     $(side).classList.add('pressed');
   }
+  function stuntReady(){
+    return !s.trick && !s.cool && s.energy>=30 && s.distance>=4 && Math.abs(s.angle)<=12 &&
+      s.route.length-s.distance>=s.route.speed*1.6;
+  }
   function tip(wind){
     if(mode==='ready')return s.stage<3?t('ready'):t('tip'+Math.floor(s.stage/5));
     if(mode!=='walking')return t('stopped');
@@ -42,7 +46,7 @@
     if(wind.phase==='forecast')return t(wind.rain?'wet':wind.twin?'tip3':'counter',{arrow:wind.direction>0?'←':'→'});
     if(s.brace>.5)return t('low');
     if(wind.phase==='gust')return t('counter',{arrow:wind.direction>0?'←':'→'});
-    return t(s.tricks<s.route.goal&&s.energy>=30&&s.route.length-s.distance>4?'try':'steady');
+    return t(s.tricks<s.route.goal&&stuntReady()?'try':'steady');
   }
   function read(fall=0){
     const wind=W.weather(s), phase=wind.phase==='safe'?'sheltered':wind.phase;
@@ -71,7 +75,7 @@
     $('status').classList.toggle('good',!danger&&s.time<s.until&&s.gain>0);
     for(const side of ['left','right','brace'])$(side).classList.toggle('pressed',mode==='walking'&&has(side));
     $('stunt').classList.toggle('pressed',!!s.trick);
-    $('stunt').classList.toggle('locked',!s.trick&&(s.cool>0||s.energy<30||s.distance<4||Math.abs(s.angle)>12||s.route.length-s.distance<s.route.speed*1.6));
+    $('stunt').classList.toggle('locked',!s.trick&&!stuntReady());
     $('stunt').style.setProperty('--cool',100*(1-s.cool/1.6)+'%');
   }
   function unlocked(i){return !!window.BooplandFeed || !i||row(i-1).medals||row(i).medals;}
@@ -99,6 +103,7 @@
     const sky=Array.from(r.sky).map(c=>('<>()'.includes(c)?'☂':'')+('rR>])'.includes(c)?'→':'←')+('[]()'.includes(c)?'²':'')).join(' ');
     put('track',sky+(r.loads.length?'   |   '+r.loads.map(mark).join(' '):''));
     put('panel-copy',goal(r)+'\n'+t(unlocked(selected)?'practiceInfo':'locked'));
+    if(window.BooplandFeed)$('panel-copy').append(' · '+window.BooplandFeed.saveNote);
     action.disabled=!unlocked(selected);
     put('panel-action',t('start'));
   }
@@ -140,7 +145,7 @@
         }
       }else if(mode==='crossed'){
         const result=W.reward(s);
-        title=practice?GameQuality.t('practice'):t(lastStage?'finish':'crossed');
+        title=practice?GameQuality.t('practice'):t(lastStage&&R.book.rows.every(r=>r.medals)?'finish':'crossed');
         copy=goal(s.route,result)+'\n'+(practice?t('saves',{n:rescues}):lastStage?
           t('total',{score:R.book.rows.reduce((sum,v)=>sum+v.best,0)}):t('next')+' · '+place(s.stage+1)+' · '+length(W.routes[s.stage+1].length));
         if(!practice&&s.stage===2&&openingScores.filter(Boolean).length===3)
@@ -150,7 +155,8 @@
       }
       put('panel-title',title);put('panel-copy',copy);put('panel-action',t(cta));
     }
-    if(R.temporary&&mode!=='help')$('panel-copy').append(' · '+t('temporary'));
+    if(window.BooplandFeed&&mode!=='map')$('panel-copy').append(' · '+window.BooplandFeed.saveNote);
+    else if(R.temporary&&mode!=='help')$('panel-copy').append(' · '+t('temporary'));
     $('panel-body').tabIndex=mode==='help'?0:-1;
     if(focus){$('panel-body').scrollTop=0;panel.scrollTop=0;panel.focus({preventScroll:true});}
   }
@@ -247,7 +253,8 @@
   }
   function close(){
     const previous=mode==='help'?helpReturn:mapReturn;
-    change(previous);if(previous==='ready')$('start').focus({preventScroll:true});
+    const trigger=mode==='help'?'help':'map';
+    change(previous);if(previous==='ready')$(trigger).focus({preventScroll:true});
   }
   action.onclick=()=>{
     if(mode==='help')return close();
@@ -276,7 +283,9 @@
       if(e.button!==0||mode!=='walking')return;
       e.preventDefault();el.setPointerCapture(e.pointerId);push('p'+e.pointerId,side);
     };
-    for(const event of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(event,e=>held.delete('p'+e.pointerId));
+    for(const event of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(event,e=>{
+      if(event!=='lostpointercapture'||e.target===el)held.delete('p'+e.pointerId);
+    });
     el.oncontextmenu=e=>e.preventDefault();
     el.onclick=e=>{if(e.detail===0){push('tap',side);held.delete('tap');}};
   }

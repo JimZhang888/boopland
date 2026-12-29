@@ -206,3 +206,10 @@ h2:lang(zh-CN) { font-family:var(--paper-title); letter-spacing:.08em; }
  .hero {overflow-wrap:anywhere}
 }
 .hud.compact .stat:not(:has(#lives)) strong {font-size:clamp(12px,3vw,15px);letter-spacing:-.3px}
+:root:lang(ru) { --hand:Georgia,"Times New Roman",serif }
+@media (max-height:510px) and (min-width:480px) {
+  .topbar h1 { max-width:100%; overflow-wrap:anywhere; letter-spacing:0; font-size:clamp(16px,3vw,20px) }
+  .notebook:has(.overlay:not([hidden]), #panel:not([hidden])) :is(.hud,.controls) { visibility:hidden }
+}
+:root:is(:lang(tr),:lang(it),:lang(fr),:lang(de),:lang(es),:lang(pt-BR)) { --hand:"Palatino Linotype","Times New Roman",serif; }
+:root:lang(vi) { --hand:"Palatino Linotype","Times New Roman",serif; }

@@ -8,11 +8,11 @@
     "de": { "description": "Sortiere Pakete, stemple Weiterleitungen ab und liefere auf der täglichen Tour in der richtigen Reihenfolge." },
     "es": { "description": "Clasifica paquetes y sella las escalas. Prueba la ruta diaria o gana estrellas para ascender." },
     "pt-BR": { "description": "Separe os pacotes e carimbe as escalas. Encare a rota diária ou ganhe estrelas para subir de cargo." },
-    "vi": {"description":"Xếp hàng, chuyển tiền và nhận tiền thưởng. Thử đường đi hàng ngày hoặc kiếm được sao trong các chuyến đi."},
-    "tr": {"description":"Paketleri düzenle, pul transferleri ve banka bonusları. Günlük rotayı deneyin veya kariyer değişimlerinde yıldızlar kazanın."},
-    "id": {"description":"Mengurutkan paket, transfer stamp dan bonus bank. Cobalah rute harian atau mendapatkan bintang dalam shift karier."},
+    "vi": {"description":"Đọc nhãn, đóng dấu trung chuyển và giao đúng thứ tự từng gói hàng. Nhận ca hằng ngày, gom huy hiệu sao để lên chức cục trưởng vàng."},
+    "tr": {"description":"Etiketleri oku, aktarma damgası bas ve paketleri sırayla gönder. Günlük vardiyada yıldız toplayıp en yüksek müdürlük rütbesine ulaş."},
+    "id": {"description":"Baca label, beri cap transit dan kirim paket sesuai urutan. Coba sif harian dan kumpulkan lencana bintang untuk meraih jabatan tertinggi."},
     "zh-TW": {"description":"認面單、蓋中轉章，按順序連投包裹。挑戰每日班，集滿星章晉升金牌局長。"},
-    "ru": {"description":"Сортировка посылок, переводы марок и банковские бонусы. Попробуйте ежедневный маршрут или заработать звезды в карьере смены."},
-    "it": {"description":"Ordina i pacchi, i trasferimenti di francobolli e i bonus di striscia bancaria. Prova il percorso giornaliero o guadagna stelle nei turni di carriera."}
+    "ru": {"description":"Читайте накладные, ставьте транзитные штампы и отправляйте посылки по порядку. Пройдите смену дня и соберите звёзды для высшего звания."},
+    "it": {"description":"Leggi le etichette, timbra i pacchi in transito e inviali in ordine. Prova il turno del giorno e accumula stelle per raggiungere il grado più alto."}
   }
 }

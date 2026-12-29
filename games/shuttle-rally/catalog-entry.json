@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Cầu lông một chạm",
-      "description": "Đẩy đối thủ của bạn trở lại với một khoảng trống, ném nó ngắn hoặc nhảy để đánh bại."
+      "description": "Đánh cầu cao sâu để kéo đối thủ lùi lại, bỏ nhỏ sát lưới rồi đập cầu ở điểm cao nhất."
     },
     "tr": {
       "title": "Parmak badmintonu",
-      "description": "Rakiplerinizi temiz bir vuruşla geri it, kısa bir vuruşla düşürün ya da bir vuruş için atlayın."
+      "description": "Rakibini yüksek bir vuruşla geriye çek, file önüne kısa bırak ve en yüksek noktada smaç vur."
     },
     "id": {
       "title": "Bulu Tangkis Mini",
-      "description": "Tolak lawanmu kembali dengan jelas, jatuhkan pendek atau lompat untuk menghancurkan."
+      "description": "Pukul kok tinggi ke belakang, tipukan lawan dengan pukulan pendek di dekat net lalu lakukan smes di titik tertinggi."
     },
     "zh-TW": {
       "title": "指尖羽毛球",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Мини-бадминтон",
-      "description": "Оттолкните вашего соперника назад с ясным, падение его коротким или прыгать для разбивания."
+      "description": "Высоким ударом оттесни соперника назад, мягко укороти у сетки и пробей сверху в высшей точке."
     },
     "it": {
       "title": "Badminton in punta di dita",
-      "description": "Spingi indietro il tuo avversario con un clear, lascialo cadere o salta per uno smash."
+      "description": "Spingi indietro l’avversario con un colpo alto, alterna una smorzata a rete e chiudi con uno smash nel punto più alto."
     }
   }
 }

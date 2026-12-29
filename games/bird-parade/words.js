@@ -50,28 +50,28 @@
       'Todas voaram!','Pena de ouro!','60 fases concluídas!','Maior série {n} / {goal}','Recorde da fase {n}','Avançar','Linha {r}, coluna {c}, direção {d}','Novas direções! Toque e segure uma ave para ver a rota.','direita baixo-direita baixo baixo-esquerda esquerda cima-esquerda cima cima-direita','Missão · Ligue {n} aves'
     ],
     "vi": [
-      "Chim ơi nhường lối", "Cách chơi", "Tiếng chim hót", "Chọn màn", "Thử lại", "Gợi ý", "Đóng", "Đã hiểu", "Trang trước", "Trang kế tiếp", "Màn {n}", "Chim được thả ra",
-      "Chuỗi", "Mục tiêu lông vàng", "Nhấn vào một con chim để bay đến nơi mỏ của nó hướng tới.", "Nhấn vào một con chim lấp lánh để giữ chuỗi tiếp tục!",
-      "Tìm một con chim có đường đi rõ ràng.", "Bump! Để chim bay trước đi.", "Xong hết! Đánh chim này đi.", "Đánh một con chim để nó bay thẳng, mỏ trước. Dọn sạch mọi cành cây.",
-      "Ngay cả một con chim qua một khoảng trống cũng chặn đường. Chờ xem đường đi. Đẩy ra để hủy.", "Những con chim mà anh vừa giải phóng đang nở rộ. Nhấn vào một bên để xây dựng một chuỗi. Đến được mục tiêu và hoàn thành cấp độ để có được lông vũ vàng.",
-      "Xong hết!", "Bộ lông vàng!", "Tất cả 60 cấp độ đã hoàn tất!", "Chuỗi dài nhất {n} / {goal}", "Tốt nhất cấp {n}", "Tiếp", "Tập {r}, cột {c}, đối diện với {d}",
-      "Đường mới! Giữ một con chim để thấy đường đi của nó.", "Phải dưới phải Xuống trái dưới Trái trái trên Lên lên phải", "Công việc bên cạnh · Link {n} chim"
+      "Chim ơi nhường lối", "Cách chơi", "Tiếng chim", "Chọn màn", "Thử lại", "Gợi ý", "Đóng", "Đã hiểu", "Trang trước", "Trang kế tiếp", "Màn {n}", "Đã bay",
+      "Chuỗi", "Mục tiêu lông vàng", "Chạm chim để bay theo hướng mỏ.", "Chạm tiếp chim lấp lánh để nối chuỗi!",
+      "Chọn chim có lối bay thoáng.", "Va nhau rồi! Cho chim chắn đường bay trước.", "Chú chim này có lối trống, chạm thử nhé.", "Chạm một chú chim để nó bay thẳng theo hướng mỏ. Cho tất cả chim rời cành để qua màn.",
+      "Chim đứng phía trước vẫn chắn đường dù cách vài ô. Nhấn giữ để xem đường bay, kéo ngón tay ra xa để hủy.", "Chim vừa được mở lối sẽ lấp lánh. Chạm tiếp vào nó để nối chuỗi. Đạt mục tiêu chuỗi rồi qua màn để nhận lông vàng.",
+      "Chim bay hết rồi!", "Đã nhận lông vàng!", "Đã qua đủ 60 màn!", "Chuỗi dài nhất {n} / {goal}", "Kỷ lục màn này {n}", "Tiếp", "Hàng {r}, cột {c}, hướng {d}",
+      "Hướng mới! Nhấn giữ chim để xem đường bay.", "Phải Xuống phải Xuống Xuống trái Trái Lên trái Lên Lên phải", "Nhiệm vụ · Chuỗi {n} con"
     ],
     "tr": [
-      "Yol ver kuşum", "Nasıl oynanır", "Kuş Sesi", "Bölümler", "Tekrar dene", "İpucu", "Kapat", "Anladım", "Önceki sayfa", "Sonraki sayfa", "Bölüm {n}", "Kuşlar serbest bırakıldı",
-      "Zincir", "Altın tüylü hedef", "Kuşun gagasının gösterdiği yere uçmak için bir kuşa dokun.", "Zincir devam etmek için yanınızdaki parlak kuşa dokun!",
-      "Açık bir yol olan bir kuş bul.", "Bump! Yolda kalan kuş önce uçuyor olsun.", "Hepsi tamam! Bu kuşa dokun.", "Bir kuşa dokun, onu doğrudan öne gönder, ilk olarak gagasını. Tüm dalları temizle.",
-      "Bir boşluktan geçen bir kuş bile yolu tıkamış olur. Yolun ne olduğunu görmek için bekle. İptal etmek için kaydır.", "Özgürleştirdiğin kuşlar parlıyor. Bir zincir oluşturmak için bir sonrakisine dokun. Hedefe ulaş ve altın tüy için seviyeyi tamamla.",
-      "Hepsi tamam!", "Altın tüy!", "Tüm 60 seviye temiz!", "En uzun zincir {n} / {goal}", "En iyi {n}", "İleri", "{r}. satır, {c}. sütun, {d}. sahaya bakan",
-      "Yeni yönler! Bir kuşu tut, yolunu gör.", "Sağ aşağı-sağ Aşağı sol alt Sol sol üst Yukarı yukarı-sağ", "Yan görev · Link {n} kuş"
+      "Yol ver kuşum", "Nasıl oynanır", "Kuş sesi", "Bölümler", "Tekrar dene", "İpucu", "Kapat", "Anladım", "Önceki sayfa", "Sonraki sayfa", "Bölüm {n}", "Uçanlar",
+      "Seri", "Altın tüy hedefi", "Kuşa dokun, gagasının gösterdiği yöne uçsun.", "Seri için parlayan kuşa dokun!",
+      "Önü açık bir kuş seç.", "Çarpıştılar! Önce yolu kapatan kuşu uçur.", "Bu kuşun önü açık. Dokunmayı dene.", "Kuşa dokunduğunda gagasının gösterdiği yöne düz uçar. Bölümü bitirmek için daldaki tüm kuşları uçur.",
+      "Arada boşluk olsa da öndeki kuş yolu kapatır. Rotayı görmek için basılı tut. İptal etmek için parmağını uzaklaştır.", "Yolu yeni açılan kuş parlar. Sırada ona dokunursan seri devam eder. Seri hedefine ulaşıp bölümü bitirerek altın tüy kazan.",
+      "Hepsi uçtu!", "Altın tüy senin!", "60 bölümün hepsini geçtin!", "En uzun seri {n} / {goal}", "Bölüm rekoru {n}", "İleri", "{r}. satır, {c}. sütun, yön {d}",
+      "Yeni yönler! Yolu görmek için kuşa basılı tut.", "Sağ Sağ alt Aşağı Sol alt Sol Sol üst Yukarı Sağ üst", "Görev · {n} kuşluk seri"
     ],
     "id": [
-      "Burung, Beri Jalan", "Cara bermain", "Lagu burung", "Level", "Coba lagi", "Tips", "Tutup", "Paham", "Halaman sebelumnya", "Halaman berikutnya", "Level {n}",
-      "Burung-burung dilepaskan", "Rantai", "Target bulu emas", "Tekan burung untuk terbang ke mana paruhnya menunjuk.", "Ketuk burung berkilau di sebelahnya untuk menjaga rantai berjalan!",
-      "Cari burung dengan jalur yang jelas.", "Bump! Biarkan burung di jalan terbang pertama.", "Semua selesai! Ketuk burung ini.", "Tekan burung untuk mengirimnya ke depan, paruh pertama. Bersihkan semua cabang.",
-      "Bahkan burung di atas celah menghalangi jalan. Tahan untuk melihat jalannya. Slide off untuk membatalkan.", "Burung-burung yang kau bebaskan bersinar. Tekan satu di sebelahnya untuk membangun rantai. Mencapai target dan menyelesaikan level untuk bulu emas.",
-      "Semua selesai!", "Bulu emas!", "Semua 60 tingkatan bersih!", "Rantai terpanjang {n} / {goal}", "Level terbaik {n}", "Lanjut", "Baris {r}, kolom {c}, menghadap {d}",
-      "Arah baru! Pegang burung untuk melihat jalurnya.", "Kanan bawah-kanan Bawah bawah-kiri Kiri kiri atas Atas Tegak", "Tugas sampingan · Link {n} burung"
+      "Burung, Beri Jalan", "Cara bermain", "Kicau burung", "Level", "Coba lagi", "Petunjuk", "Tutup", "Paham", "Halaman sebelumnya", "Halaman berikutnya", "Level {n}",
+      "Terbang", "Rangkaian", "Target bulu emas", "Ketuk burung agar terbang searah paruhnya.", "Ketuk burung berkilau untuk melanjutkan rangkaian!",
+      "Pilih burung yang jalurnya bebas.", "Bertabrakan! Terbangkan dulu burung yang menghalangi.", "Jalur burung ini bebas. Coba ketuk.", "Ketuk burung agar terbang lurus mengikuti arah paruhnya. Terbangkan semua burung dari dahan untuk menyelesaikan level.",
+      "Burung di depan tetap menghalangi meski ada petak kosong di antaranya. Tahan untuk melihat jalur, geser jari menjauh untuk membatalkan.", "Burung yang jalurnya baru terbuka akan berkilau. Ketuk berikutnya untuk menyambung rangkaian. Capai target rangkaian dan tuntaskan level untuk mendapat bulu emas.",
+      "Semua sudah terbang!", "Bulu emas didapat!", "Semua 60 level selesai!", "Rangkaian terpanjang {n} / {goal}", "Rekor level {n}", "Lanjut", "Baris {r}, kolom {c}, arah {d}",
+      "Arah baru! Tahan burung untuk melihat jalurnya.", "Kanan Kanan bawah Bawah Kiri bawah Kiri Kiri atas Atas Kanan atas", "Misi · Rangkaian {n} burung"
     ],
     "zh-TW": [
       "小鳥讓一讓", "怎麼玩", "鳥鳴", "選關", "重來", "提示", "關閉", "知道了", "上一頁", "下一頁", "第 {n} 關", "已放飛", "連飛", "金羽毛目標", "點小鳥，沿著喙的方向飛出枝頭。", "接著點閃光的小鳥，連飛！", "先放飛前方沒有同伴的小鳥。", "碰頭啦！先讓擋路的同伴飛走。",
@@ -79,22 +79,22 @@
       "本局最長連飛 {n} / {goal}", "本關最佳連飛 {n}", "下一關", "第 {r} 行第 {c} 列，朝{d}", "有新方向了！按住小鳥，看看飛路。", "右 右下 下 左下 左 左上 上 右上", "小委託 · 連飛 {n} 只"
     ],
     "ru": [
-      "Птички, расступитесь", "Как играть", "Птичий пёс", "Уровни", "Ещё раз", "Совет", "Закрыть", "Понятно", "Предыдущая страница", "Следующая страница", "Уровень {n}",
-      "Выпущенное на волю птиц", "Цепочка", "Золотое перо", "Нажмите на птицу, чтобы летать, где его клюв указывает.", "Нажмите сверкающую птицу рядом, чтобы держать цепь идти!",
-      "Найдите птицу с ясным путем.", "Бум! Пусть птичка на пути летит первая.", "Всё пройдено! Потрогай эту птицу.", "Нажмите на птицу, чтобы отправить его прямо вперед, клюв первый. Очистить все ветки.",
-      "Даже птица, перелетевшая через пробел, блокирует путь. Подождите, чтобы увидеть путь. Скользите, чтобы отменить.", "Птицы, которых ты только что освободил, сверкают. Нажмите один рядом, чтобы построить цепь. Достичь цели и закончить уровень для золото перо.",
-      "Всё пройдено!", "Золотое перо!", "Все 60 уровней ясные!", "Длиннейшая цепь {n} / {goal}", "Уровень лучший {n}", "Далее", "Стр. {r}, колонка {c}, напротив {d}",
-      "Новые направления! Держите птицу, чтобы увидеть ее путь.", "Вправо вниз-вправо Вниз внизу-слева Влево вверх-слева Вверх вертикальный", "Побочная задача · Ссылка {n} птиц"
+      "Птички, расступитесь", "Как играть", "Щебет птиц", "Уровни", "Ещё раз", "Подсказка", "Закрыть", "Понятно", "Предыдущая страница", "Следующая страница", "Уровень {n}",
+      "Улетело", "Серия", "Цель для золотого пера", "Нажмите на птичку, и она полетит в сторону клюва.", "Нажмите на сияющую птичку, чтобы продолжить серию!",
+      "Сначала выберите птичку со свободным путём.", "Столкновение! Сначала выпустите птичку впереди.", "У этой птички путь свободен. Нажмите на неё.", "Коснитесь птички, и она полетит прямо в сторону клюва. Чтобы пройти уровень, освободите ветки от всех птиц.",
+      "Птичка впереди мешает лететь, даже если между ними есть пустые клетки. Удерживайте, чтобы увидеть путь. Отведите палец в сторону для отмены.", "Птичка, которой вы только что освободили путь, засияет. Нажмите на неё следующей, чтобы продолжить серию. Соберите нужную серию и завершите уровень, чтобы получить золотое перо.",
+      "Все улетели!", "Золотое перо ваше!", "Все 60 уровней пройдены!", "Лучшая серия {n} / {goal}", "Рекорд уровня {n}", "Далее", "Строка {r}, столбец {c}, направление {d}",
+      "Новые направления! Удерживайте птичку, чтобы увидеть путь.", "Вправо Вниз-вправо Вниз Вниз-влево Влево Вверх-влево Вверх Вверх-вправо", "Задание · Серия из {n} птиц"
     ],
     "it": [
-      "Largo agli uccellini", "Come si gioca", "Canto degli uccelli", "Livelli", "Riprova", "Aiuto", "Chiudi", "Capito", "Home page", "Pagina successiva", "Livello {n}",
-      "Gli uccelli rilasciati", "Catena", "Target piuma d'oro", "Toccare un uccello per volare dove il suo becco punta.", "Tocca un uccello scintillante accanto per mantenere la catena in corso!",
-      "Trova un uccello con un percorso chiaro.", "Bump! Lasciate che l'uccello sulla strada vola per primo.", "Tutto fatto! Toccare questo uccello.",
-      "Toccare un uccello per inviarlo dritto avanti, becco prima. Cancella tutti i rami.", "Anche un uccello attraverso un divario blocca la strada. Tenere premuto per vedere il percorso. Scorri per annullare.",
-      "Gli uccelli che hai appena liberato brillano. Toccare uno accanto per costruire una catena. Raggiungere l'obiettivo e finire il livello per una piuma d'oro.",
-      "Tutto fatto!", "Piuma d'oro!", "Tutti i 60 livelli chiaro!", "Catena più lunga {n} / {goal}", "Livello migliore {n}", "Avanti", "Fila {r}, colonna {c}, rivolto verso {d}",
-      "Nuove direzioni! Tenere un uccello per vedere il suo percorso.", "Destra in basso a destra Giù in basso a sinistra Sinistra in alto a sinistra Su In piedi",
-      "Un compito secondario · Link {n} uccelli"
+      "Largo agli uccellini", "Come si gioca", "Cinguettio", "Livelli", "Riprova", "Aiuto", "Chiudi", "Capito", "Pagina precedente", "Pagina successiva", "Livello {n}",
+      "In volo", "Serie", "Obiettivo piuma d’oro", "Tocca un uccellino per farlo volare dove punta il becco.", "Tocca l’uccellino che brilla per continuare la serie!",
+      "Scegli prima un uccellino con la via libera.", "Scontro! Fai volare prima chi blocca il passaggio.", "Questa ha la via libera. Prova a toccarla.",
+      "Tocca un uccellino per farlo volare in linea retta nella direzione del becco. Libera i rami da tutti gli uccellini per superare il livello.", "Un uccellino davanti blocca il volo anche a distanza. Tieni premuto per vedere il percorso e allontana il dito per annullare.",
+      "L’uccellino a cui hai appena liberato la via si illumina. Toccalo subito dopo per continuare la serie. Raggiungi la lunghezza richiesta e completa il livello per ottenere la piuma d’oro.",
+      "Tutti in volo!", "Piuma d’oro ottenuta!", "Hai superato tutti e 60 i livelli!", "Serie migliore {n} / {goal}", "Record del livello {n}", "Avanti", "Riga {r}, colonna {c}, direzione {d}",
+      "Nuove direzioni! Tieni premuto sull’uccellino per vedere il percorso.", "Destra Giù a destra Giù Giù a sinistra Sinistra Su a sinistra Su Su a destra",
+      "Obiettivo · Serie di {n} uccellini"
     ]
   };
   const dictionary={};

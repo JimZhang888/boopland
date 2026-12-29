@@ -19,7 +19,8 @@
   }
   const room = (x, y) =>
     min(x - 12, 408 - x, y - 13, 409 - y, ...s.pearls.map((q) => hypot(x - q.x, y - q.y) - q.r));
-  const score = () => floor((s.pearls.reduce((a, b) => a + PI * b.r * b.r, 0) / 396 ** 2) * 100);
+  const score = (extraRadius = 0) =>
+    floor((s.pearls.reduce((a, b) => a + PI * b.r * b.r, PI * extraRadius ** 2) / 396 ** 2) * 100);
   function stop(good) {
     let p = s.active;
     s.active = null;
@@ -36,6 +37,8 @@
   mount({
     count: 15,
     live: true,
+    running: () => !!s.active || s.left < 8,
+    animating: () => true,
     init() {
       s.pearls = [];
       s.goal = 26 + L * 2;
@@ -97,11 +100,16 @@
       if (s.active) {
         const { x, y, r } = s.active;
         bubble(x, y, r, false);
-        if (r > 21)
-          txt('+' + floor(((PI * r * r) / 396 ** 2) * 100) + '%', x, y, clamp(r * 0.5, 13, 22), pine);
+        const risk = s.fish.some((f) => near(x, y, f.x, f.y, r + 43));
+        if (risk) dash(() => dot(x, y, max(3, r - 3), null, red, 3));
+        if (r > 21) {
+          const gain = score(r) - score();
+          txt(gain ? '+' + gain + '%' : '<1%', x, y, clamp(r * 0.5, 15, 22), risk ? red : pine);
+        }
       }
       s.fish.forEach((f) => fish(f.x, f.y, atan2(f.vy, f.vx)));
       rect(15, 421, 390, 10, tan, null);
+      if (s.active) rect(15, 421, 390 * min(score(s.active.r) / s.goal, 1), 10, honey, null);
       rect(15, 421, 390 * min(score() / s.goal, 1), 10, pine, null);
     },
     cover() {

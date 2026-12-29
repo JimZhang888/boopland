@@ -9,12 +9,12 @@ JoyPlay.words(
     'Capybara-Bad|Gäste|Halte für die Vorschau, lass zum Baden los.|Trage Orangen mit Wellen auf die Köpfe. Jeder Treffer löst eine neue Welle aus. Mehrere Treffer pro Sprung bringen mehr Punkte.',
     'Baño de capibaras|Bañistas|Mantén para ver la ola y suelta para saltar.|Usa las olas para llevar naranjas a sus cabezas. Cada acierto crea otra ola. Encadena varias naranjas de un salto para ganar más puntos.',
     'Banho de capivaras|Banhistas|Segure para ver a onda e solte para pular.|Leve as laranjas até as cabeças com as ondas. Cada acerto faz outra onda. Acerte várias de uma vez para ganhar mais pontos.',
-    "Nhà tắm capybara|Khách|Nhấn để xem trước, thả để phun.|Đưa quả tới một con cá sấu. Mỗi người tắm vui vẻ tạo ra một làn sóng thứ hai. Đất nhiều cam trong một đụng để điểm thêm.",
-    "Kapibara banyosu|Konuk|Önizleme için tutarak, splash için bırakın.|Meyveyi bir kapıya gönder. Her mutlu yıkan kişi ikinci bir dalga oluşturur. Ek puanlar için tek bir dalgada birkaç portakal yere düşer.",
-    "Pemandian Kapibara|Tamu|Pegang untuk pralihat, lepaskan untuk splash.|Kirim buah ke Capybara. Setiap pemandian yang bahagia membuat gelombang kedua. Land beberapa jeruk dalam satu dip untuk poin tambahan.",
+    "Nhà tắm capybara|Đang chờ|Giữ để xem dòng nước, thả tay cho capybara đỡ quýt.|Đưa quýt theo sóng đến đầu capybara. Khi đỡ được quýt, capybara tạo thêm một vòng sóng. Đỡ càng nhiều trong một lượt, điểm càng cao.",
+    "Kapibara banyosu|Sırada|Akıntıyı görmek için basılı tut, kapibara mandalinayı yakalasın diye bırak.|Mandalinaları dalgayla kapibaraların başına taşı. Mandalina yakalayan kapibara yeni bir dalga oluşturur. Tek seferde ne kadar çok yakalarsan o kadar puan alırsın.",
+    "Pemandian Kapibara|Antrean|Tahan untuk melihat arus, lepas agar kapibara menangkap jeruk.|Bawa jeruk ke atas kepala kapibara dengan ombak. Setiap kapibara yang menangkap jeruk membuat gelombang baru. Makin banyak dalam sekali tangkap, makin tinggi skornya.",
     "水豚泡澡堂|待入浴|按住看水流，鬆手讓水豚頂橘子。|讓橘子順著水波漂到水豚頭頂。頂好橘子的水豚會再拍一圈水花。一次接得越多，分數越高。",
-    "Капибара в ванне|Гости|Удерживайте, чтобы просмотреть, освободить, чтобы всплеск.|Пошли фрукт к капибаре. Каждый счастливый купальщик делает вторую волну. Земля несколько апельсинов в одном погружении для дополнительных очков.",
-    "Bagno di capibara|Ospiti|Tenere premuto per visualizzare in anteprima, rilasciare per splash.|Invia il frutto verso un capibara. Ogni bagnatore felice fa una seconda onda. Atterrare diverse arance in un tuffo per punti extra."
+    "Капибара в ванне|В очереди|Зажми для прогноза. Отпусти и лови мандарин!|Волна несёт мандарины на головы капибар. Поймав мандарин, капибара пускает ещё одну волну. Чем больше мандаринов за один ход, тем выше счёт.",
+    "Bagno di capibara|In attesa|Tieni premuto per vedere la corrente, rilascia per far prendere il mandarino al capibara.|Porta i mandarini con le onde sulla testa dei capibara. Chi ne prende uno crea una nuova onda. Più mandarini raccogli in un turno, più punti ottieni."
   ],
   [
     '单次最多接橘|按住预览水流，亮圈提示可能接到橘子的水豚。带星的橘子会再掀一道金色水波，把附近的橘子送向其他水豚。',
@@ -25,11 +25,11 @@ JoyPlay.words(
     'Fänge pro Sprung|Halte gedrückt, um mögliche Treffer zu sehen. Sternorangen schicken Früchte auf einer goldenen Welle zu anderen Gästen.',
     'Capturas por salto|Mantén para ver los posibles aciertos. Las naranjas con estrella envían fruta hacia otros bañistas con una ola dorada.',
     'Frutas por salto|Segure para ver os alvos prováveis. Laranjas com estrela enviam frutas a outros banhistas numa onda dourada.',
-    "Cái này đẹp nhất|Chờ xem nước chảy ra và có thể bị bắt. Cam sao tạo ra một làn sóng vàng dẫn đường trái cây gần đó đến khách khác.",
-    "En iyi yakalama|Sıkışan ve yakalananları görmek için bekle. Yıldız portakalları, yakındaki meyveleri diğer misafirlere yönlendiren altın bir dalga oluşturuyor.",
-    "Pemancing terbaik|Tunggu untuk melihat splash dan kemungkinan menangkap. Bintang jeruk membuat gelombang emas yang memandu buah-buahan di dekatnya ke tamu lain.",
+    "Kỷ lục một lượt|Nhấn giữ để xem dòng nước. Vòng sáng đánh dấu capybara có thể đỡ quýt. Quýt có sao tạo sóng vàng đẩy quýt bên cạnh tới những chú khác.",
+    "Tek seferde rekor|Akıntı için basılı tut. Işıklı halkalar yakalayabilecek kapibaraları gösterir. Yıldızlı mandalina altın bir dalgayla yakındaki meyveleri diğer kapibaralara yollar.",
+    "Jeruk sekali tangkap|Tahan untuk melihat arus. Lingkaran terang menandai kapibara yang mungkin menangkap jeruk. Jeruk berbintang membuat gelombang emas yang mendorong jeruk lain ke kapibara di dekatnya.",
     "單次最多接橘|按住預覽水流，亮圈提示可能接到橘子的水豚。帶星的橘子會再掀一道金色水波，把附近的橘子送向其他水豚。",
-    "Лучший вылов|Держите, чтобы увидеть брызги и вероятные ловушки. Звездные апельсины создают золотую волну, которая направляет близлежащие фрукты к другим гостям.",
-    "Miglior cattura|Tenere premuto per vedere lo spruzzo e probabili catture. Le arance stellate creano un'onda dorata che guida i frutti vicini agli altri ospiti."
+    "За один ход|Удерживай для просмотра течения. Светлые круги отмечают возможных ловцов. Мандарин со звездой пускает золотую волну, которая несёт соседние мандарины к другим капибарам.",
+    "Record per turno|Tieni premuto per vedere la corrente. I cerchi luminosi indicano chi può prendere un mandarino. Il mandarino con la stella crea un’onda dorata che spinge quelli vicini verso altri capibara."
   ]
 );

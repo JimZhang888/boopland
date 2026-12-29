@@ -58,8 +58,8 @@ let canSave=true;
 const recovery=new Map();
 // Version 1 placed the sandbox in slot 20. Keep that slot reserved forever.
 const slot=n=>n===total?20:n<20?n:n+1;
-function load(k){if(recovery.has(k))return recovery.get(k);try{return JSON.parse((window.BooplandFeed?.storage??localStorage).getItem(key+k))}catch{return null}}
-function save(k,v){try{(window.BooplandFeed?.storage??localStorage).setItem(key+k,JSON.stringify(v))}catch{canSave=false;recovery.set(k,v);return}recovery.delete(k)}
+function load(k){if(recovery.has(k))return recovery.get(k);try{return JSON.parse((window.BooplandFeed?.storage??window.BooplandStorage??localStorage).getItem(key+k))}catch{return null}}
+function save(k,v){try{(window.BooplandFeed?.storage??window.BooplandStorage??localStorage).setItem(key+k,JSON.stringify(v))}catch{canSave=false;recovery.set(k,v);return}recovery.delete(k);canSave=recovery.size===0}
 let id,b,a,delay,history=[],future=[],picked,usesHint,angle=0,topView=false,page=0,high=0,mode='edit',
   hint,guide=-1,hover=-1,focus=-1,flash,drag,pop,paused=false,speed=1,trial,time=0,prev=0,raf=0,bookKind;
 let orbit=null,fault=-1,traceOn=false,routes=null,celebration=null,best=null;
@@ -308,9 +308,10 @@ function refresh(){
   label($('#free'),t(b.free?'levels':'free'));
   $('#free span').textContent=t(b.free?'levels':'free');icon($('#free'),b.free?'grid':'free');
   icon($('#sound'),muted?'mute':'sound');label($('#sound'),t(muted?'unmute':'sound'));
-  for(const k of ['levels','spin','view','trace','previousBeat','nextBeat','help','close','undo','redo','erase','reset','hint','edit','rerun','speed','clock','earlier','more','rise'])label($('#'+k),t(k));
+  for(const k of ['levels','spin','view','trace','previousBeat','nextBeat','help','close','undo','redo','erase','reset','edit','rerun','speed','earlier','more','rise'])label($('#'+k),t(k));
   $('#undo').disabled=!history.length;$('#redo').disabled=!future.length;
-  $('#hint').hidden=b.free;$('#hint span').textContent=t(hint?'apply':'hint');
+  const hintLabel=t(hint?'apply':'hint');
+  $('#hint').hidden=b.free;$('#hint span').textContent=hintLabel;label($('#hint'),hintLabel);
   pressed($('#hint'),!!hint);pressed($('#erase'),picked==='erase');pressed($('#view'),topView);
   $('#erase').disabled=!a.some(p=>p&&!p.f)&&picked!=='erase';
   $('#actions').hidden=$('#railbox').hidden=!editing;
@@ -324,6 +325,7 @@ function refresh(){
   $('#transport').hidden=editing;$('#earlier').hidden=$('#clock').hidden=!hasBlue;
   $('#earlier').disabled=!delay;
   $('#clock span').textContent='+'+delay+' / 5';
+  if(hasBlue)label($('#clock'),t('timed',{n:delay})+' '+t('clockHelp'));
   $('#rise').hidden=$('#more').hidden=!b.free;
   $('#rise b').textContent=high?'Ⅱ':'Ⅰ';pressed($('#rise'),high);
   $('#more b').textContent=(page+1)+'/2';
@@ -666,7 +668,7 @@ window.addEventListener('keydown',e=>{
   if(book.open||e.altKey||e.repeat)return;
   const key=e.key.toLowerCase();
   if(key==='escape'&&mode!=='edit'){edit(true);return}
-  if(key==='z'&&(e.metaKey||e.ctrlKey)){e.preventDefault();e.shiftKey?actions.redo():actions.undo();return}
+  if((key==='z'||key==='y')&&(e.metaKey||e.ctrlKey)){e.preventDefault();e.shiftKey||key==='y'?actions.redo():actions.undo();return}
   if(e.ctrlKey||e.metaKey)return;
   if(e.code==='Space'&&!e.target.closest('button,a')){
     e.preventDefault();mode==='run'?pause():actions.run();return;
@@ -685,13 +687,15 @@ window.addEventListener('keydown',e=>{
 });
 board.addEventListener('blur',()=>{if(focus!==-1){focus=-1;draw()}});
 window.addEventListener('boopland:languagechange',()=>{refresh();if(book.open)open(bookKind)});
-function visibility(){
+function visibility(e){
   cancelDrag();prev=0;
-  if(document.hidden){
+  if(document.hidden||e.type==='blur'){
     cancelAnimationFrame(raf);raf=0;audio?.suspend().catch(()=>{});
   }else{if(!muted&&audio)enableAudio();requestDraw()}
 }
 window.addEventListener('pagehide',()=>{audio?.suspend().catch(()=>{});prev=0});
+window.addEventListener('blur',visibility);
+window.addEventListener('focus',visibility);
 window.addEventListener('pageshow',visibility);
 document.addEventListener('visibilitychange',visibility);
 const last=load('last');

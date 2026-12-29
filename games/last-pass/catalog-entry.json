@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Đường chuyền cuối",
-      "description": "Đánh bóng, chuyền bóng qua những con cáo và bắn bóng vào lưới. Hãy giành 24 điểm và giành Cúp Meadow."
+      "description": "Kéo mèo con đánh lạc hướng hàng thủ, chọc khe rồi vuốt cong để ghi bàn. Giải 24 thử thách và giành cúp."
     },
     "tr": {
       "title": "Son pas",
-      "description": "Bir koşu yap, tilkilerin önünden bir pas geçir ve bir şut atıp ağlara gönder. 24 set parçasını başarıyla tamamla ve Meadow Cup'u kazan."
+      "description": "Kediyi sürükleyip savunmayı aç, ara pasını ver ve kavisli bir şutla gol at. 24 görevi çöz, takımına kupayı kazandır."
     },
     "id": {
       "title": "Operan Terakhir",
-      "description": "Menggambar lari, menyelipkan pas melewati Foxes dan melengkung tembakan ke dalam jaring. Menguasai 24 set dan memenangkan Piala Meadow."
+      "description": "Seret kucing untuk membuka pertahanan, beri umpan terobosan lalu usap melengkung untuk mencetak gol. Taklukkan 24 tantangan dan rebut piala."
     },
     "zh-TW": {
       "title": "最後一傳",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Последний пас",
-      "description": "Нарисуйте бег, промахнуться проход мимо лис и крутить удар в сети. Обучаетесь 24 установить части и выиграть Кубок луга."
+      "description": "Уведи защитника рывком котёнка, отдай пас на ход и закрути мяч в ворота. Реши 24 задачи и приведи команду к кубку."
     },
     "it": {
       "title": "Ultimo passaggio",
-      "description": "Disegna una corsa, passa un passaggio oltre le volpi e rigira un tiro in rete. Padroneggia 24 calci piazzati e vinci la Meadow Cup."
+      "description": "Sposta il gattino per distrarre la difesa, servi un passaggio filtrante e segna con un tiro a effetto. Supera 24 sfide e conquista la coppa."
     }
   }
 }

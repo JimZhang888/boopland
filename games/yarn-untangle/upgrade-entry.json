@@ -8,11 +8,11 @@
     "de": { "description": "Entwirre 48 Knäuel und ein Tagesrätsel mit festen Nadeln, Gleitschienen und gekoppelten Wollpaaren." },
     "es": { "description": "Rodea alfileres, desliza ovillos por carriles y mueve parejas en 48 rompecabezas y un enredo diario." },
     "pt-BR": { "description": "Contorne alfinetes, deslize pelos trilhos e mova novelos em dupla em 48 quebra-cabeças e um desafio diário." },
-    "vi": {"description":"Chuyển dọc đường ray, làm việc quanh các cây kim và di chuyển các quả bóng sợi cặp qua 48 câu đố và một mắc kẹt hàng ngày."},
-    "tr": {"description":"Rails boyunca kaydırın, pinlerin etrafında çalışın ve çiftleştirilmiş ip toplarını 48 puzzle ve günlük bir karmaşa içinde hareket ettiriniz."},
-    "id": {"description":"Slide sepanjang rel, bekerja di sekitar pin dan bergerak bola benang berpasangan melalui 48 teka-teki dan kebingungan sehari-hari."},
+    "vi": {"description":"Kéo len dọc rãnh, vòng qua ghim và di chuyển hai cuộn len đi cùng nhau để gỡ rối. Thử 48 màn và nút thắt mỗi ngày."},
+    "tr": {"description":"Yumağı ray boyunca sürükle, iğnelerin çevresinden dolaş ve eşleşen yumakları birlikte hareket ettir. 48 bölümü ve günün düğümünü çöz."},
+    "id": {"description":"Seret wol sepanjang alur, lewati jarum pentul dan gerakkan pasangan gulungan bersama-sama. Urai kusut di 48 level dan tantangan harian."},
     "zh-TW": {"description":"拖曳毛線，沿滑軌繞過珠針，帶著成對的線團一起解結。挑戰 48 關和每日線團。"},
-    "ru": {"description":"Скользите по рельсам, работайте вокруг штырей и перемещайте парные шарики пряжи через 48 головоломок и ежедневную запутанность."},
-    "it": {"description":"Scivola lungo le rotaie, aggira i perni e sposta le palline di filato accoppiate attraverso 48 puzzle e un groviglio giornaliero."}
+    "ru": {"description":"Тяните нити вдоль пазов, огибайте булавки и двигайте парные клубки вместе. Распутайте 48 головоломок и узел дня."},
+    "it": {"description":"Trascina i fili lungo le guide, aggira gli spilli e muovi insieme i gomitoli abbinati. Sciogli i nodi di 48 livelli e il groviglio del giorno."}
   }
 }

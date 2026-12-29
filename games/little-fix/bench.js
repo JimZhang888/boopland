@@ -32,7 +32,7 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const key='boopland.little-fix.v1';
   let storage,data={},volatile=false;
-  try{storage=window.BooplandFeed?.storage??localStorage;data=JSON.parse(storage.getItem(key))||{}}
+  try{storage=window.BooplandFeed?.storage??window.BooplandStorage??localStorage;data=JSON.parse(storage.getItem(key))||{}}
   catch{volatile=!storage}
   const states=orders.map((l,i)=>restore(l,data.jobs?.[i]));
   const records=orders.map((_,i)=>[1,2,3].includes(data.stars?.[i])?data.stars[i]:0);
@@ -52,6 +52,7 @@
     }catch{}
     try{
       storage.setItem(key,JSON.stringify({current:level.i,jobs:states,stars:records,muted}));
+      volatile=false;
       previous=JSON.stringify([level.i,s,muted,records]);
     }
     catch{volatile=true}
@@ -110,7 +111,13 @@
     const {width,height}=canvas.getBoundingClientRect(),dpr=Math.min(2.5,devicePixelRatio||1);
     if(width<1||height<1)return;
     Object.assign(v,{w:width,h:height,dpr});
-    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);request();
+    const w=Math.round(width*dpr),h=Math.round(height*dpr);
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+    if(dlg.open&&!document.hidden)paint();else request();
+  }
+  function paint(){
+    Object.assign(v,{selected,highlight,link,phase:step,error});
+    v.targets=Miniature.draw(canvas,level,s,v);
   }
   function frame(now){
     raf=0;
@@ -142,8 +149,7 @@
     }
     if(dirty||(pulse&&now-(v.last||0)>=64)){
       v.last=now;dirty=false;
-      Object.assign(v,{selected,highlight,link,phase:step,error});
-      v.targets=Miniature.draw(canvas,level,s,v);
+      paint();
     }
     if(v.fx||live||pulse||v.zoom!==v.focus)raf=requestAnimationFrame(frame);
   }

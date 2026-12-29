@@ -13,11 +13,11 @@
     "de": { "title": "Kleine Sitzplatzwünsche", "description": "Plane Nachbarn, Fensterplätze und Tischgruppen auf vier kleinen Reisen mit 32 durchdachten Sitzrätseln." },
     "es": { "title": "Pequeños deseos de asiento", "description": "Organiza vecinos, ventanas y mesas compartidas en cuatro pequeños viajes con 32 retos de asientos." },
     "pt-BR": { "title": "Pequenos desejos de lugar", "description": "Organize vizinhos, janelas e mesas compartilhadas em quatro pequenas jornadas com 32 desafios de lugares." },
-    "vi": {"title":"Chỗ ngồi mơ ước","description":"Tổ chức hàng xóm, chỗ ngồi cửa sổ và người cùng bàn qua bốn chuyến đi nhỏ và 32 câu đố ngồi suy nghĩ."},
-    "tr": {"title":"Hayalimdeki sıra","description":"Komşuları, pencere koltuklarını ve masa arkadaşlarını dört küçük yolculuk ve 32 düşünsel oturuş puzzlesi boyunca düzenle."},
-    "id": {"title":"Kursi Impian","description":"Atur tetangga, kursi jendela dan teman meja di empat perjalanan kecil dan 32 teka-teki duduk yang berpikiran."},
+    "vi": {"title":"Chỗ ngồi mơ ước","description":"Trong bốn chuyến đi, xếp chỗ cạnh nhau, bên cửa sổ hoặc chung bàn. Giải 32 sơ đồ chỗ ngồi theo nguyện vọng của từng người."},
+    "tr": {"title":"Hayalimdeki sıra","description":"Dört kısa gezide kimin yan yana, pencere kenarında veya aynı masada oturacağını belirle. Herkesin dileğini gözeterek 32 oturma düzenini çöz."},
+    "id": {"title":"Kursi Impian","description":"Atur siapa yang berdampingan, dekat jendela, atau semeja dalam empat perjalanan. Pecahkan 32 denah tempat duduk sesuai keinginan tiap orang."},
     "zh-TW": {"title":"鄰座小心願","description":"在四段小旅行中安排鄰座、窗邊與同桌關係，解開 32 張各有心願的座點陣圖。"},
-    "ru": {"title":"Место по душе","description":"Организуйте соседей, окна и столики в четыре маленьких путешествия и 32 тщательно продуманные головоломки сидя."},
-    "it": {"title":"Il posto dei sogni","description":"Disponi vicini, posti al finestrino e compagni di tavola in quattro piccoli viaggi e 32 puzzle di posti a sedere."}
+    "ru": {"title":"Место по душе","description":"В четырёх поездках решите, кто сядет рядом, у окна или за одним столом. Составьте 32 схемы рассадки с учётом пожеланий каждого."},
+    "it": {"title":"Il posto dei sogni","description":"In quattro viaggi organizza vicini di posto, finestrini e tavoli condivisi. Risolvi 32 schemi di posti rispettando i desideri di ciascuno."}
   }
 }

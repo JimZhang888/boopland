@@ -192,5 +192,17 @@ const GridFleet = (() => {
     }
     return {rows,cols};
   }
-  return Object.freeze({...boards[0],boards,puzzles,remaining});
+  // Medals are independent of the current fleet, shot transcript and pencil notes.
+  function records(raw) {
+    const valid = (n,max)=>Number.isInteger(n) && n>=0 && n<max;
+    const played=valid(raw?.played,1e8)?raw.played:0;
+    const wins=valid(raw?.wins,played+1)?raw.wins:0;
+    const stars=puzzles.map((_,i)=>valid(raw?.stars?.[i],3)?raw.stars[i]:0);
+    return {played,wins,stars};
+  }
+  function notes(raw,board) {
+    return [0,1].map(i=>Array.isArray(raw?.[i])
+      ? [...new Set(raw[i].slice(0,board.size**2).filter(c=>board.water.includes(c)))] : []);
+  }
+  return Object.freeze({...boards[0],boards,puzzles,remaining,records,notes});
 })();

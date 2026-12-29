@@ -23,22 +23,22 @@
       "description": "Decifre de três a cinco carimbos. Elimine cores e resolva o código diário ou 20 enigmas."
     },
     "vi": {
-      "description": "Đập 3 đến 5 con tem theo thứ tự. Đánh dấu màu và thử mã ngày hoặc 20 câu đố logic."
+      "description": "Dùng sáu con dấu màu để tìm đúng chuỗi từ ba đến năm màu. Gạch bỏ màu không thể có, giải mật thư hằng ngày và thử 20 câu đố suy luận."
     },
     "tr": {
-      "description": "Üç ila beş pul sırayla kır. Renkleri çiz ve günlük kodu veya 20 mantık bulmacasını dene."
+      "description": "Altı renkli damgayla üç ila beş haneli diziyi bul. Olası olmayan renkleri ele, her gün yeni bir mesaj çöz ve 20 mantık sorusunu dene."
     },
     "id": {
-      "description": "Merusak tiga sampai lima stamp dalam urutan. Memotong warna dan mencoba kode harian atau 20 teka-teki logika."
+      "description": "Gunakan enam stempel warna untuk menebak urutan tiga hingga lima warna. Coret warna yang mustahil, lalu coba pesan harian dan 20 teka-teki logika."
     },
     "zh-TW": {
       "description": "用六枚彩章破譯三至五位密碼，劃掉不可能的顏色，挑戰每日密信和二十道推理題。"
     },
     "ru": {
-      "description": "Разбить три-пять марок в порядке. Вычеркните цвета и попробуйте ежедневный код или 20 логических головоломок."
+      "description": "Составьте ряд из трёх, четырёх или пяти штампов, выбирая из шести цветов. Вычёркивайте лишние цвета, решайте задачу дня и 20 задач на логику."
     },
     "it": {
-      "description": "Rompi da tre a cinque francobolli in ordine. Sbarra i colori e prova il codice giornaliero o 20 puzzle logici."
+      "description": "Usa sei timbri colorati per indovinare una sequenza da tre a cinque colori. Scarta i colori impossibili e prova il messaggio del giorno e 20 sfide di logica."
     }
   }
 }

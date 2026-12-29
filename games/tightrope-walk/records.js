@@ -1,5 +1,6 @@
 const RopeRecords = (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const key='boopland-tightrope-tour-v2',old='boopland-tightrope-best-';
   const valid=(x,max=100000000)=>Number.isSafeInteger(x)&&x>=0&&x<=max?x:0;
   const book={rows:RopeWalk.routes.map(()=>({base:0,best:0,medals:0})),metres:0,show:0};
@@ -7,9 +8,9 @@ const RopeRecords = (() => {
   function read() {
     try {
       let data;
-      try {data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));}catch(e){if(!(e instanceof SyntaxError))throw e;}
+      try {data=JSON.parse(pageStorage().getItem(key));}catch(e){if(!(e instanceof SyntaxError))throw e;}
       book.rows.forEach((r,i)=>{
-        const prior=i<3?valid(Number((window.BooplandFeed?.storage ?? localStorage).getItem(old+i)),1000):0;
+        const prior=i<3?valid(Number(pageStorage().getItem(old+i)),1000):0;
         const row=Array.isArray(data?.rows)?data.rows[i]:null;
         r.base=Math.max(r.base,prior,valid(row?.base,1000));
         r.best=Math.max(r.best,r.base,valid(row?.best,6000));
@@ -21,8 +22,9 @@ const RopeRecords = (() => {
   }
   function save(){
     try{
-      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(book));
-      for(let i=0;i<3;i++) if(book.rows[i].base) (window.BooplandFeed?.storage ?? localStorage).setItem(old+i,String(book.rows[i].base));
+      pageStorage().setItem(key,JSON.stringify(book));
+      for(let i=0;i<3;i++) if(book.rows[i].base) pageStorage().setItem(old+i,String(book.rows[i].base));
+      temporary=false;
     }catch{temporary=true;}
   }
   function record(s,result){

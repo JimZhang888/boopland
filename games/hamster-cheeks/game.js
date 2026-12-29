@@ -49,10 +49,17 @@
     });
   }
   const book={index:0, runs:{}, awards:{}, paused:false, mix:false, basket:null};
-  let storage;
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    scores: { awards: 'max' },
+    levels: ['runs'],
+    merge(next, other, before) {
+      if (validBasket(other.basket) && JSON.stringify(next.basket) === JSON.stringify(before.basket))
+        next.basket = other.basket;
+    }
+  });
+  let sessionOnly=false;
   try {
-    storage=window.BooplandFeed?.storage ?? localStorage;
-    const data=JSON.parse(storage.getItem(padKey));
+    const data=JSON.parse(tabSave.getItem(padKey));
     if (validIndex(data?.index)) {
       book.index=data.index;
       book.paused=data.paused===true;
@@ -68,12 +75,12 @@
   } catch { /* A malformed entry can be replaced on the next move. */ }
   book.index=window.BooplandFeed?.pick(levels.length) ?? book.index;
   function save() {
-    try {storage?.setItem(padKey,JSON.stringify(book))}
-    catch {storage=null}
+    try {tabSave.setItem(padKey,JSON.stringify(book));sessionOnly=false;}
+    catch {sessionOnly=true}
   }
   let run, rows, round, row, s, outcome, anim=null, overlay='', returnPage='';
   let suggestion=null, notice='', tone='', prevFocus, padMode=false, receipt='';
-  let frame=0, blinkAt=performance.now()+2900;
+  let frame=0, blinkTimer=0, blinkAt=performance.now()+2900;
   const setNotice=(text='',style='notice') => {notice=text;tone=style;receipt=''};
   const drilling=()=>book.mix && run.trial>=0;
   const high=i=>run.records[i]?replay(rows[i],run.records[i]).best:0;
@@ -298,7 +305,7 @@
       queue(advance?rows[round-1]:row,after);
       for(const dir of directions)$(dir).classList.remove('suggest');
     } else paintUI();
-    if(reduced.matches)finish();
+    if(reduced.matches)finish();else wake();
   }
   function resetTransient(){
     anim=null;suggestion=null;
@@ -332,7 +339,7 @@
 
   // Dialog contents are rebuilt from the run on every language change.
   function shut() {
-    panel.close();overlay='';book.paused=false;save();
+    panel.close();overlay='';book.paused=false;save();wake();
     if(prevFocus?.isConnected && !prevFocus.disabled && padMode)prevFocus.focus({preventScroll:true});
   }
   function dismiss() {
@@ -346,6 +353,7 @@
     if (!overlay)prevFocus=document.activeElement;
     returnPage=from;
     overlay=type;
+    clearTimeout(blinkTimer);
     book.paused=type==='pause'||from==='pause';
     save();renderDialog();
   }
@@ -399,7 +407,7 @@
     } else if (type==='pause') {
       text((book.mix?t('mix'):txt('level',book.index+1))+' · '+txt('round',round+1),'strong');
       text(txt('pairs',stored)+'　'+txt('best',best));
-      text(window.BooplandFeed?.saveNote || t(storage?'saved':'memory'),'small');
+      text(window.BooplandFeed?.saveNote || t(sessionOnly?'memory':'saved'),'small');
       choice('resume',shut,true);
       choice('levels',()=>open('levels','pause'));
       choice('help',()=>open('help','pause'));
@@ -537,8 +545,10 @@
     let pads;
     try{pads=navigator.getGamepads?.()}catch{return}
     if(!pads)return;
+    let connected=false;
     for(const pad of pads){
       if (!pad || !pad.connected || pad.mapping && pad.mapping!=='standard')continue;
+      connected=true;
       const old=padEdges.get(pad.index)||{};
       const button=i=>!!pad.buttons[i]?.pressed;
       const axis=(n,dir,key)=>pad.axes[n]*dir>(old[key] ? .42 : .63);
@@ -569,25 +579,38 @@
       else if(key==='start'||key==='ok')openFromGame('pause');
       break;
     }
+    return connected;
   }
   window.addEventListener('gamepaddisconnected',e=>padEdges.delete(e.gamepad.index));
+  function wake() {
+    clearTimeout(blinkTimer);
+    if(!frame&&!document.hidden)frame=requestAnimationFrame(tick);
+  }
   function tick(now) {
-    if (!document.hidden) {
-      controller();
-      if(anim)animation(now);
-      else if(!overlay && !reduced.matches && now>blinkAt) {
-        const f=(now-blinkAt)/160;
-        still(f>=1?1:Math.max(.09,Math.abs(1-f*2)));
-        if(f>=1)blinkAt=now+3000+Math.random()*3400;
-      }
-      frame=requestAnimationFrame(tick);
+    frame=0;
+    if(document.hidden)return;
+    const polling=controller();
+    if(anim)animation(now);
+    else if(!overlay && !reduced.matches && now>=blinkAt) {
+      const f=(now-blinkAt)/160;
+      still(f>=1?1:Math.max(.09,Math.abs(1-f*2)));
+      if(f>=1)blinkAt=now+3000+Math.random()*3400;
+    }
+    if(polling||anim)wake();
+    else if(!frame&&!overlay&&!reduced.matches) {
+      // Only the blink itself needs animation frames.
+      if(now>=blinkAt)wake();
+      else blinkTimer=setTimeout(wake,blinkAt-now);
     }
   }
   function visible() {
-    cancelAnimationFrame(frame);
+    clearTimeout(blinkTimer);
+    cancelAnimationFrame(frame);frame=0;
     if(document.hidden){finish();save()}
-    else {still();frame=requestAnimationFrame(tick)}
+    else {still();wake()}
   }
+  window.addEventListener('gamepadconnected',wake);
+  reduced.addEventListener?.('change',visible);
   window.addEventListener('boopland:languagechange',()=>{
     setNotice();paintUI();
     if(overlay)renderDialog();

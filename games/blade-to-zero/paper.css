@@ -44,6 +44,7 @@ label{font-weight:600;color:var(--muted);font-size:15px}
 #note.warn{color:#9a4026}
 #note button{font-weight:650;color:white;background:var(--green);padding:9px 20px;min-height:44px}
 .tools{grid-area:tools;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+:root:lang(ru) .tools{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.2fr)}
 .tools button,.action,.tab,.pick{border:1px solid #cfc2a8;background:#fffdf5b8;box-shadow:0 2px 0 #ae966338;min-height:44px}
 .tools button{flex-direction:column;padding:7px 2px;gap:4px;font-size:13px;line-height:1.1;height:100%;min-height:59px;overflow-wrap:anywhere}
 #hint{background:#f7e3ad;border-color:#cbab69;color:#705227}
@@ -177,7 +178,9 @@ h2{font-size:23px}
   main{gap:1px 10px}
   .rack{padding:2px 6px}
   .reserves{flex-direction:row;align-items:center;justify-content:space-between}
-  #levels{font-size:13px;padding-inline:5px;white-space:nowrap}.row label{font-size:12px}
+  #levels{font-size:13px;padding-inline:5px;text-wrap:balance}.row label{font-size:12px}
+  .tally{gap:3px;font-size:14px}
+  .tally img{width:24px}
   .row:has(#swap:not([hidden])) label{display:none}
   #swap{font-size:12px;min-height:44px;padding:0 4px}
   #queue strong{width:26px;font-size:15px}
@@ -193,7 +196,7 @@ h2{font-size:23px}
 }
 #note.warn{background:#f5e3cf73;border-radius:11px}
 #hint.rescue{color:white;background:#9a4a35}
-:root:not(:lang(zh)) h1,:root:not(:lang(zh)) h2,:root:not(:lang(zh)) h3{font-family:Georgia,serif}
+:root:not(:lang(zh)) h1,:root:not(:lang(zh)) h2,:root:not(:lang(zh)) h3,:root:not(:lang(zh)) .score{font-family:Georgia,serif}
 :root:not(:lang(zh)) h1{letter-spacing:0}
 @media(min-width:761px) and (min-height:631px){#queue{gap:2%}#queue em{font-size:24px}}
 @media(max-width:359px),(max-height:375px){#queue{gap:2px}#queue em{font-size:14px}.row{gap:1px}}
@@ -216,3 +219,4 @@ h2{font-size:23px}
 }
 
 dialog[open]{max-height:min(94dvh,100dvh - 2 * max(env(safe-area-inset-top),env(safe-area-inset-bottom)) - 8px)}
+:root:lang(vi) :is(h1, h2, h3, .score) { font-family: "Palatino Linotype", "Times New Roman", serif; }

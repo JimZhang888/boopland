@@ -128,9 +128,9 @@ h1:lang(zh-CN) {letter-spacing:.12em}
 .sub-actions button {background:none;border:0;box-shadow:none;color:var(--leaf)}
 #save-note {font-size:12px;color:var(--muted);text-align:center;margin-top:14px}
 
-dialog {
+dialog {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);
   border:1px solid #bfc3ad;border-radius:12px 10px 14px 9px;
-  width:min(478px,calc(100vw - 24px));max-height:calc(100dvh - 24px);
+  width:min(478px,calc(100vw - 24px));max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
   padding:0;color:var(--ink);overflow:hidden;
 }
 dialog[open] {display:flex;flex-direction:column}
@@ -239,3 +239,4 @@ dialog[open] {display:flex;flex-direction:column}
 @media (prefers-reduced-motion:reduce) {
   *,*:before,*:after {animation:none!important;transition:none!important}
 }
+:root:lang(vi) :is(h1, h2, .piece-tag, .meters strong, .level-tile strong) { font-family: "Palatino Linotype", "Times New Roman", serif; }

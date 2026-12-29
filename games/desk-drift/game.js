@@ -13,10 +13,15 @@
   const prefix='boopland-desk-drift-';
   const storeKey = (index,slide) => !index&&!slide ? STORAGE_KEY : prefix+index+(slide?'-slide':'-time')+'-v1';
   function load(key) {
-    try { return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)); } catch { return null; }
+    try { return JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key)); } catch { return null; }
   }
+  const pending = new Set();
   function save(key,value) {
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(value)); return true; } catch { return false; }
+    try {
+      (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key,JSON.stringify(value));
+      pending.delete(key);
+    } catch { pending.add(key); }
+    return pending.size===0;
   }
   const records=E.tracks.map((_,i)=>[false,true].map(slide=>{
     const r=load(storeKey(i,slide));
@@ -40,7 +45,7 @@
 
   const number = n => n.toFixed(2);
   const time = n => n < 60 ? n.toFixed(2).padStart(5, '0') : `${Math.floor(n / 60)}:${(n % 60).toFixed(2).padStart(5, '0')}`;
-  const delta = n => `${n < -.005 ? '−' : '+'}${Math.abs(n).toFixed(2)}`;
+  const delta = n => Math.abs(n)<.005 ? '0.00' : `${n<0?'−':'+'}${number(Math.abs(n))}`;
   const sectorTime = (record, i) => record.splits[i] - (record.splits[i - 1] || 0);
   function text(id, value) { const el = $(id); if (el.textContent !== value) el.textContent = value; }
   function deltaText(el, value) { el.textContent = value === null ? '—' : delta(value); el.classList.toggle('ahead', value !== null && value < -.005); el.classList.toggle('behind', value !== null && value > .005); }
@@ -123,7 +128,7 @@
     text('objective',t(slide?'slideGoal':'timeGoal'));
     text('targets',goalText());
     text('tune',t('tune'+setup)+'  ·  '+(setup+1)+'/4');
-    text('spec',t('spec'+setup)); text('tip',t('tip'));
+    text('spec',t('spec'+setup)); text('tip',t(matchMedia('(pointer: coarse)').matches?'touchTip':'tip'));
     text('replay',t('replay')); $('replay').disabled=!best;
     text('lap-label',slide&&state!=='review'?t('points'):t('thisLap'));
     text('delta-label',state==='review'?t('hits'):slide?t('combo'):t('vsGhost'));
@@ -147,7 +152,7 @@
     if(cup.length===6){
       summary=cup;cup=[];high=Math.max(high,sum(summary));
     }
-    saved=save(prefix+'cup-v1',{stars:cup,high})&&saved;
+    saved=save(prefix+'cup-v1',{stars:cup,high});
     if(!cup.length)showDialog('summary');
     else {garage();if(!saved)showDialog('warning');}
   }
@@ -223,7 +228,10 @@
         const zones=run.zones.map((z,i)=>(i+1)+' · '+Math.floor(z)).join('    ');
         content.append(el('p','result-delta',t('zone')+'   '+zones+(previousBest?'   /   '+t('best')+' '+previousBest.score:'')));
       }else{
-        content.append(el('p','result-delta '+(improved?'ahead':'behind'),previousBest?t(improved?'improved':'slower',{value:number(Math.abs(run.time-previousBest.time))}):t('firstLap')));
+        const gap=previousBest?Math.abs(run.time-previousBest.time):null;
+        const tied=gap===0;
+        const detail=gap===null?t('firstLap'):tied?t('matched'):t(improved?'improved':'slower',{value:gap<.005?'<0.01':number(gap)});
+        content.append(el('p','result-delta'+(tied?'':improved?' ahead':' behind'),detail));
       }
       const rows=el('div','result-sectors');
       for(let i=0;i<3;i++){
@@ -236,22 +244,34 @@
       if(previousBest&&!slide){
         const diffs=run.splits.map((_,i)=>sectorTime(run,i)-sectorTime(previousBest,i));
         const index=diffs.indexOf(improved?Math.min(...diffs):Math.max(...diffs));
-        feedback=t(diffs[index]<=0?'sectorGain':'sectorLoss',{sector:sector(index),value:number(Math.abs(diffs[index]))});
+        if(Math.abs(diffs[index])>=.005)feedback=t(diffs[index]<0?'sectorGain':'sectorLoss',{sector:sector(index),value:number(Math.abs(diffs[index]))});
         if(run.hits<previousBest.hits)feedback+=' '+t('cleaner',{count:previousBest.hits-run.hits});
       }
       content.append(el('div','feedback',feedback));
     }
-    if(!saved&&['result','summary'].includes(mode))content.prepend(el('p','result-detail',t('storageFail')));
+    if(window.BooplandFeed&&['help','result','summary'].includes(mode))content.append(el('p','rule',window.BooplandFeed.saveNote));
+    else if(!saved&&['result','summary'].includes(mode))content.prepend(el('p','result-detail',t('storageFail')));
   }
   function finish(){
-    state='finished'; previousBest=raceGhost; earned=starCount(run);
+    state='finished'; earned=starCount(run);
     history.unshift(metric(run));history.splice(5);
-    if(!best||(slide?run.score>best.score||run.score===best.score&&run.time<best.time:run.time<best.time)){
-      best=E.recordOf(run);
-      records[track.index][+slide]=best;
-      saved=save(storeKey(track.index,slide),best);
+    const key=storeKey(track.index,slide);
+    const faster=(a,b)=>!b||(slide&&a.score!==b.score ? a.score>b.score : a.time<b.time);
+    const other=load(key);
+    if(E.validRecord(other,track.index) && (!slide||other.score!==undefined) && (!best||!faster(best,other))){
+      records[track.index][+slide]=best=other;
+      pending.delete(key);
+      saved=pending.size===0;
+    }
+    previousBest=best;
+    if(faster(run,best)){
+      records[track.index][+slide]=best=E.recordOf(run);
+      saved=save(key,best);
       tone(880,.28,.045);
-    }else tone(520,.2,.025);
+    }else{
+      if(pending.has(key))saved=save(key,best);
+      tone(520,.2,.025);
+    }
     clearInput();updateUI();showDialog('result');updateAudio();
   }
   function updateUI() {

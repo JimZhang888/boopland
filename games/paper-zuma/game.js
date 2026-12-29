@@ -1,12 +1,14 @@
 (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   GamePace.mount(document.getElementById('pace-slot'));
   const E = window.PaperZuma, I = window.BooplandI18n;
   const $ = id => document.getElementById(id);
   const t = (key, values) => I.t('paperZuma.' + key, values);
   const canvas = $('board'), ctx = canvas.getContext('2d'), space = $('board-space'), wrap = $('board-wrap');
   const game = new E.Game(), keys = new Set(), effects = [];
-  if (window.BooplandFeed) game.prepare(window.BooplandFeed.pick(E.LEVELS.length), 0);
+  let firstLevel = window.BooplandFeed?.pick(E.LEVELS.length) ?? 0;
+  if (firstLevel) game.prepare(firstLevel, 0);
   const art = window.PaperZumaArt(() => {
     background = null;
     artPending = true;
@@ -18,14 +20,19 @@
   let best = 0, soundEnabled = false, audio = null, lastPhase = '', cachedHud = '', lastAmmo = '';
   let background, pixelScale = 1, recoil = 0, artPending = false;
   try {
-    const stored = Number((window.BooplandFeed?.storage ?? localStorage).getItem('boopland-paper-zuma-best'));
+    const stored = Number(pageStorage().getItem('boopland-paper-zuma-best'));
     best = Number.isFinite(stored) && stored > 0 ? Math.floor(stored) : 0;
-    soundEnabled = (window.BooplandFeed?.storage ?? localStorage).getItem('boopland-paper-zuma-sound') === 'on';
+  } catch { /* Scores and sound have independent storage slots. */ }
+  try {
+    soundEnabled = pageStorage().getItem('boopland-paper-zuma-sound') === 'on';
   } catch { /* The entire game remains playable without browser storage. */ }
-  function save() {
+  function save(setting) {
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem('boopland-paper-zuma-best', String(best));
-      (window.BooplandFeed?.storage ?? localStorage).setItem('boopland-paper-zuma-sound', soundEnabled ? 'on' : 'off');
+      const storage = pageStorage();
+      if (setting === 'sound') return storage.setItem('boopland-paper-zuma-sound', soundEnabled ? 'on' : 'off');
+      const score = Number(storage.getItem('boopland-paper-zuma-best'));
+      if (Number.isSafeInteger(score)) best = Math.max(best, score);
+      storage.setItem('boopland-paper-zuma-best', String(best));
     } catch { /* Private browsing and file URLs may restrict storage. */ }
   }
   function unlockAudio() {
@@ -115,7 +122,7 @@
     $('overlay').hidden=phase==='playing';$('retry').hidden=phase!=='paused';
     $('result').hidden=!['cleared','won','lost'].includes(phase);
     $('start-hint').hidden=phase!=='ready';
-    const copy={ready:['name','intro','start'],paused:['paused','pausedInfo','resume'],lost:['lost','lostInfo','retry'],cleared:['cleared','clearInfo','nextLevel'],won:['won','wonInfo','playAgain']}[phase];
+    const copy={ready:['name','intro','start'],paused:['paused','pausedInfo','resume'],lost:['lost','lostInfo','retry'],cleared:['cleared','clearInfo','nextLevel'],won:[firstLevel ? 'cleared' : 'won','wonInfo','playAgain']}[phase];
     if(copy){setText('overlay-title',t(copy[0]));setText('overlay-description',t(copy[1]));setText('start',t(copy[2]));setText('result',t('result',{score:game.score,combo:game.maxCombo}));}
     $('pause').disabled=!['playing','paused'].includes(phase);
     $('pause').setAttribute('aria-label',t(phase==='paused'?'resume':'pause'));
@@ -201,7 +208,7 @@
     else if(game.phase==='paused')game.resume();
     else if(game.phase==='cleared')game.advance();
     else if(game.phase==='lost')game.retry();
-    else if(game.phase==='won'){game.prepare(0,0);game.start();}
+    else if(game.phase==='won'){firstLevel=0;game.prepare(0,0);game.start();}
     keys.clear();lastTime=0;background=null;syncUI(true);canvas.focus({preventScroll:true});requestFrame();
   }
   function point(event){const r=canvas.getBoundingClientRect();return{x:(event.clientX-r.left)*E.WIDTH/r.width,y:(event.clientY-r.top)*E.HEIGHT/r.height};}
@@ -221,7 +228,7 @@
     if(game.phase==='playing'){aim(event);game.fire(angle);requestFrame();}
     if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);
   });
-  const cancelPointer=()=>{activePointer=null;};
+  const cancelPointer=event=>{if(activePointer===event.pointerId)activePointer=null;};
   canvas.addEventListener('pointercancel',cancelPointer);canvas.addEventListener('lostpointercapture',cancelPointer);
   canvas.addEventListener('contextmenu',event=>event.preventDefault());
   document.addEventListener('keydown',event=>{
@@ -245,7 +252,7 @@
   $('pause').addEventListener('click',()=>game.phase==='playing'?pause():begin());
   $('swap').addEventListener('click',()=>{unlockAudio();game.swap();canvas.focus({preventScroll:true});requestFrame();});
   $('slow').addEventListener('click',()=>{unlockAudio();game.slow();canvas.focus({preventScroll:true});requestFrame();});
-  $('sound').addEventListener('click',()=>{soundEnabled=!soundEnabled;updateSound();save();if(soundEnabled){unlockAudio();tone(580,.1);}else if(audio?.state==='running')audio.suspend().catch(()=>{});});
+  $('sound').addEventListener('click',()=>{soundEnabled=!soundEnabled;updateSound();save('sound');if(soundEnabled){unlockAudio();tone(580,.1);}else if(audio?.state==='running')audio.suspend().catch(()=>{});});
   $('help').addEventListener('click',()=>{if(game.phase==='playing')pause();$('help-dialog').showModal();});
   $('close-help').addEventListener('click',()=>$('help-dialog').close());$('help-done').addEventListener('click',()=>$('help-dialog').close());
   $('help-dialog').addEventListener('close',()=>{$('help').focus({preventScroll:true});requestFrame();});

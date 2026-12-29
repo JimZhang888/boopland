@@ -38,7 +38,7 @@ footer{padding-top:clamp(9px,1.6dvh,18px);display:grid;align-items:center;gap:8p
 #tray button svg{position:absolute;right:1px;top:1px;width:19px;height:19px;color:#584432;background:#fff9e9;border-radius:50%;padding:2px}
 #tray button.locked img{opacity:.68}
 #next{padding-inline:18px;font-weight:600}
-dialog{max-width:min(94vw,500px);width:100%;padding:10px 15px 16px;max-height:94dvh;border:1px solid var(--edge);border-radius:25px 19px 24px 16px;color:inherit}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:min(min(94vw,500px),100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);width:100%;padding:10px 15px 16px;max-height:min(94dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);border:1px solid var(--edge);border-radius:25px 19px 24px 16px;color:inherit}
 dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 dialog header{justify-content:space-between}
 dialog header a{margin-right:0}
@@ -110,3 +110,4 @@ article .stone b{margin-right:auto}
 @media(max-width:380px) and (min-height:501px){
   #live{top:3px;font-size:13px}
 }
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }

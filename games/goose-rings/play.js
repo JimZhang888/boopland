@@ -26,6 +26,8 @@
   mount({
     count: 12,
     live: true,
+    running: () => s.used > 0,
+    animating: () => s.used > 0 || s.toys.some((q) => q.a && !q.got),
     init() {
       s.bar = L >= 4;
       s.roll = false;

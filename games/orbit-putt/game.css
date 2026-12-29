@@ -4,6 +4,7 @@
   --gap:clamp(10px,2.5vw,32px);
   color:var(--ink);font:16px/1.35 system-ui,"Microsoft YaHei",sans-serif;
 }
+:root:lang(vi){--serif:"Palatino Linotype","Times New Roman",serif}
 * {box-sizing:border-box}
 [hidden] {display:none!important}
 body {
@@ -25,7 +26,7 @@ button,a {
 }
 button:disabled{opacity:.45;cursor:default}
 @media (hover:hover) {
-  button:enabled:hover,a:hover {transform:translateY(-2px);background-color:#f1f4e6;border-color:#94a782}
+  button:enabled:hover,a:hover {background-color:#f1f4e6;border-color:#94a782}
 }
 button:enabled:active,a:active {transform:scale(.96)}
 :focus-visible{outline:3px solid #798f51;outline-offset:3px}

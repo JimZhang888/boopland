@@ -51,6 +51,11 @@
   function weather(s,offset=0){const n=hash(s.seed+(s.day+offset)*97)%10;return n<3?(season({...s,day:s.day+offset})===3?'snow':'rain'):n===9?'wind':'sun';}
   function level(s,id){return Math.min(10,Math.floor(Math.sqrt(s.skills[id]/12)));}
   function maxEnergy(s){return 100+s.tool*12+level(s,'farm')*2;}
+  // Mature crops can be picked immediately and do not benefit from irrigation.
+  function needsWater(s,i){
+    const p=s.plots[i];
+    return !!p?.crop && p.growth<byCrop[p.crop].days && !isWatered(s,i);
+  }
   function isWatered(s,i){return !!s.plots[i]?.water||weather(s)==='rain'||i>=36&&s.buildings.includes('greenhouse');}
   function fishWidth(s){return 24+s.rod*10+level(s,'fish');}
   function fishPosition(elapsed){return 50-Math.cos((Number.isFinite(elapsed)?Math.max(0,elapsed):0)/650)*44;}
@@ -84,7 +89,7 @@
         if(!isWatered(s,idx)){r=act(s,Math.max(1,3-s.tool),6);if(r)return r;p.water=true;return result(true,'watered');}return result(false,'growing',{n:Math.max(0,c.days-p.growth)});
       }
       case 'fertilize':{if(!plotOpen(s,idx)||!s.plots[idx].tilled||s.plots[idx].fertilized)return result(false,'invalid');if(qty(s,'compost')<1)return result(false,'materials');r=act(s,1,3);if(r)return r;add(s,'compost',-1);s.plots[idx].fertilized=true;return result(true,'fertilized');}
-      case 'waterAll':{if(!s.buildings.includes('well'))return result(false,'needWell');const ps=s.plots.filter((p,i)=>plotOpen(s,i)&&p.crop&&!isWatered(s,i));if(!ps.length)return result(false,'nothing');r=act(s,Math.ceil(ps.length*.7),Math.ceil(ps.length*2));if(r)return r;ps.forEach(p=>p.water=true);return result(true,'wateredAll',{n:ps.length});}
+      case 'waterAll':{if(!s.buildings.includes('well'))return result(false,'needWell');const ps=s.plots.filter((p,i)=>plotOpen(s,i)&&needsWater(s,i));if(!ps.length)return result(false,'nothing');r=act(s,Math.ceil(ps.length*.7),Math.ceil(ps.length*2));if(r)return r;ps.forEach(p=>p.water=true);return result(true,'wateredAll',{n:ps.length});}
       case 'buySeed':{const c=byCrop[a.id],n=a.n===5?5:1;if(!c||c.season!==season(s)&&!s.buildings.includes('greenhouse'))return result(false,'wrongSeason');if(s.money<c.cost*n)return result(false,'money');s.money-=c.cost*n;s.seeds[c.id]=(s.seeds[c.id]||0)+n;return result(true,'bought',{item:c.id,n});}
       case 'sell':{if(!prices[a.id])return result(false,'invalid');const n=a.all?qty(s,a.id):1;if(!n||qty(s,a.id)<n)return result(false,'nothing');add(s,a.id,-n);const value=sellPrice(s,a.id)*n;earn(s,value);return result(true,'sold',{n:value});}
       case 'forage':{if(!Number.isInteger(idx)||idx<0||idx>=12)return result(false,'invalid');if(s.forage.used.includes(idx))return result(false,'picked');r=act(s,Math.max(1,5-s.tool),14);if(r)return r;s.forage.used.push(idx);const items=['wood','berry','stone','herb','wood','mushroom','berry','stone','wood','herb','mushroom','wood'],id=items[idx];const n=id==='wood'||id==='stone'?5+s.tool:2+(level(s,'forage')>=4?1:0);add(s,id,n);xp(s,'forage',4);return result(true,'gathered',{item:id,n});}
@@ -149,5 +154,5 @@
     return true;
   }
   function decode(raw){try{if(typeof raw!=='string'||raw.length>200000)return null;const p=JSON.parse(raw);if(p.format!=='mosslight-valley'||p.version!==VERSION||typeof p.data!=='string'||checksum(p.data)!==p.checksum)return null;const s=JSON.parse(p.data);return validate(s)?s:null;}catch{return null;}}
-  return {VERSION,DAYS,crops,byCrop,prices,buildings,recipes,machines,animals,npc,favorites,milestones,create,season,seasonDay,year,weather,level,maxEnergy,isWatered,fishWidth,fishPosition,fishQuality,qty,enough,sellPrice,order,nextGoal,bundleCost,checkpoint,mineGate,buildReady,plotOpen,dispatch,encode,decode,validate,hash};
+  return {VERSION,DAYS,crops,byCrop,prices,buildings,recipes,machines,animals,npc,favorites,milestones,create,season,seasonDay,year,weather,level,maxEnergy,isWatered,needsWater,fishWidth,fishPosition,fishQuality,qty,enough,sellPrice,order,nextGoal,bundleCost,checkpoint,mineGate,buildReady,plotOpen,dispatch,encode,decode,validate,hash};
 });

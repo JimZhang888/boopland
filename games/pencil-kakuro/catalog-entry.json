@@ -35,15 +35,15 @@
     },
     "vi": {
       "title": "Kakuro bút chì",
-      "description": "Điền các tổng giao nhau với 1–9. Cấu trúc bộ lọc và theo dõi logic trong 90 câu đố và một thử thách hàng ngày."
+      "description": "Điền các số 1–9 để được tổng ngang và dọc. Lọc tổ hợp, tìm giao điểm và xem lại từng bước trong 90 câu đố cùng đề hằng ngày."
     },
     "tr": {
       "title": "Kalemle Kakuro",
-      "description": "1-9 ile çarpma toplamlarını doldurun. Filtre kombinasyonları ve 90 puzzle ve günlük bir zorlukta mantıkı takip edin."
+      "description": "Yatay ve dikey toplamları 1–9 rakamlarıyla tamamla. 90 bulmacada ve günlük soruda kombinasyonları ele, kesişimleri bul ve adımlarını incele."
     },
     "id": {
       "title": "Kakuro Pensil",
-      "description": "Isi jumlah persimpangan dengan 1-9. Kombinasi filter dan kembali logika dalam 90 teka-teki dan tantangan sehari-hari."
+      "description": "Isi angka 1–9 agar jumlah mendatar dan menurun sesuai. Saring kombinasi, cari persilangan, dan tinjau tiap langkah dalam 90 teka-teki serta soal harian."
     },
     "zh-TW": {
       "title": "鉛筆數和",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Какуро карандашом",
-      "description": "Заполните пересекающиеся суммы с 1-9. Фильтр комбинации и проследить логику в 90 головоломок и ежедневный вызов."
+      "description": "Наберите нужные суммы по горизонтали и вертикали цифрами 1–9. Подбирайте комбинации, ищите пересечения и разбирайте шаги в 90 задачах и задаче дня."
     },
     "it": {
       "title": "Kakuro a matita",
-      "description": "Compila le somme incrociate con 1-9. Filtra combinazioni e ripercorri la logica in 90 puzzle e una sfida giornaliera."
+      "description": "Completa le somme orizzontali e verticali con le cifre da 1 a 9. Filtra le combinazioni, cerca gli incroci e rivedi i passaggi in 90 schemi e nella sfida quotidiana."
     }
   },
   "cover": "./games/pencil-kakuro/cover-art-v2.webp"

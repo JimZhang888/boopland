@@ -18,8 +18,8 @@
   let book = {index:0, stamps:{}, notes:{}}, canSave = true;
   try {
     const data=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(saveKey));
-    if (valid(data?.index)) {
-      book.index=data.index;
+    if (data) {
+      if(valid(data.index))book.index=data.index;
       for(let i=0;i<total*2;i++){
         if ([1,2].includes(data.stamps?.[i])) book.stamps[i]=data.stamps[i];
         if (data.notes?.[i] && typeof data.notes[i]==='object') book.notes[i]=data.notes[i];
@@ -372,13 +372,16 @@
     const node=document.createElement(type);
     node.className=cls;node.textContent=text;parent.append(node);return node;
   }
+  function storageNote() {
+    if(window.BooplandFeed||!canSave)el('p',window.BooplandFeed?.saveNote??t('temporary'));
+  }
   function journal() {
     const count=total-unsolved().length;
     const stars=LastCases.filter((_,i)=>book.stamps[i+deck()]===2).length;
     const stats=el('div','','stats');
     stats.innerHTML=letter()+' '+icon('tick')+count+' / '+total+icon('paw')+stars+' / '+total;
     el('p',t('award'));
-    if(window.BooplandFeed||!canSave)el('p',window.BooplandFeed?.saveNote??t('temporary'));
+    storageNote();
   }
   function chapters() {
     journal();
@@ -440,7 +443,13 @@
     if(type==='help') {
       const symbols=el('div','','legend');
       for(const k of 'bstw')el('span',t(k),'',symbols).insertAdjacentHTML('afterbegin',ride(k));
-      for(const key of ['rules','trial','note','fast','duoHelp','dots','exchangeHelp','award'])el('p',t(key));
+      for(const key of ['rules','trial','note','fast','duoHelp','dots','exchangeHelp','award']) {
+        el('p',t(key));
+        if(key==='trial') {
+          if(window.BooplandFeed||!canSave)storageNote();
+          else el('p',t('autosave'));
+        }
+      }
     }
     if(type==='proof')evidence();
     $('close').focus({preventScroll:true});

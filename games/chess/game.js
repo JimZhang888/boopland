@@ -4,10 +4,10 @@
   const E=window.PaperChess,S=window.ChessSession,I=window.BooplandI18n;
   const $=id=>document.getElementById(id),t=(key,values)=>I.t('chess.'+key,values);
   const board=$('board'),modal=$('modal'),content=$('modal-content');
-  let storage;
-  try {storage=window.localStorage;}catch {storage={getItem(){throw new Error('Storage unavailable');},setItem(){throw new Error('Storage unavailable');}};}
+  if (!window.BooplandProgress) return;
+  const storage=window.BooplandProgress();
   const loaded=S.load(storage);let match=loaded.match,saveMessage=loaded.message;
-  let selected=-1,focusSquare=E.index(match.human==='w'?'e2':'e7'),flipped=match.human==='b',busy=false,aiTimer=null,worker=null,workerUrl=null,epoch=0,toastTimer=null,dialogKind=null,dialogData=null;
+  let selected=-1,focusSquare=E.index(match.human==='w'?'e2':'e7'),flipped=match.human==='b',busy=false,aiTimer=null,worker=null,workerUrl=null,epoch=0,toastTimer=null,toastKey=null,dialogKind=null,dialogData=null;
   const buttons=new Map();
   const shapes={
     p:'<circle cx="30" cy="15" r="7"/><path d="M25 23h10l-2 8 6 12H21l6-12Z"/><path d="M19 44h22l3 7H16Z"/><path class="detail" d="M25 26h10M22 46h16"/>',
@@ -21,7 +21,7 @@
   function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
   function button(key,fn,cls){const b=el('button',t(key),cls);b.type='button';b.addEventListener('click',fn);return b;}
   function paragraph(key,cls,values){content.append(el('p',t(key,values),cls));}
-  function notify(key){$('toast').textContent=t(key);$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('toast').hidden=true;},3200);}
+  function notify(key){toastKey=key;$('toast').textContent=t(key);$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('toast').hidden=true;},3200);}
   function persist(){saveMessage=S.save(storage,match)?'saved':'unavailable';$('save-state').textContent=t(saveMessage);}
   function stopAI(){epoch++;clearTimeout(aiTimer);aiTimer=null;if(worker)worker.terminate();worker=null;if(workerUrl)URL.revokeObjectURL(workerUrl);workerUrl=null;busy=false;}
   function fit(){const rect=$('board-space').getBoundingClientRect();$('board-frame').style.setProperty('--board-size',Math.floor(Math.min(rect.width,rect.height))+'px');}
@@ -34,11 +34,12 @@
     const b=el('button',undefined,'square');b.type='button';b.dataset.square=E.square(i);b.dataset.index=String(i);
     b.addEventListener('click',()=>{focusSquare=i;select(i);});
     b.addEventListener('keydown',event=>{
+      if (event.ctrlKey || event.altKey || event.metaKey) return;
       if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key)){
         event.preventDefault();const visual=flipped?63-i:i,r=visual>>3,f=visual&7;
         let y=r,x=f;if(event.key==='ArrowUp')y--;if(event.key==='ArrowDown')y++;if(event.key==='ArrowLeft')x--;if(event.key==='ArrowRight')x++;
         if(y>=0&&y<8&&x>=0&&x<8){focusSquare=flipped?63-(y*8+x):y*8+x;for(const [sq,node] of buttons)node.tabIndex=sq===focusSquare?0:-1;buttons.get(focusSquare).focus();}
-      }else if(event.key==='Enter'||event.key===' '){event.preventDefault();select(i);}
+      }else if(event.key==='Enter'||event.key===' '){event.preventDefault();if(!event.repeat)select(i);}
       else if(event.key==='Escape'){event.preventDefault();selected=-1;render();}
     });buttons.set(i,b);
   }
@@ -175,10 +176,14 @@
   window.addEventListener('boopland:languagechange',()=>{
     if(dialogKind==='new')dialogData={level:$('choose-level').value,side:$('choose-side').value};
     I.apply();render();if(modal.open)buildDialog();
+    if(toastKey&&!$('toast').hidden)$('toast').textContent=t(toastKey);
   });
   window.addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe($('board-space'));
   orient();render();
-  if(loaded.message==='ready'||loaded.message==='corrupt')openDialog('new');
+  if(loaded.message==='ready'||loaded.message==='corrupt'){
+    openDialog('new');
+    content.querySelector('.dialog-actions .primary').focus({preventScroll:true});
+  }
   else if(match.status().over)openDialog('result');else scheduleAI();
   fit();
   if(loaded.message==='corrupt')notify('corrupt');

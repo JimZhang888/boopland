@@ -1,0 +1,86 @@
+/* Reserve space for the code even when translated button labels are long. */
+#detail .codeRow {
+  container: code-bar / inline-size;
+  min-width: 0;
+  column-gap: clamp(3px, 1vw, 6px);
+}
+#detail .codeRow button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px;
+  flex: none;
+}
+#detail .codeRow #code {
+  min-width: 0;
+  font-size: 16px;
+  padding-inline: 7px;
+  font-variant-numeric: tabular-nums;
+}
+#code[aria-invalid='true'] {
+  border-color: var(--tea);
+}
+#detail .codeRow #copy {
+  gap: 5px;
+  color: var(--accent);
+}
+#detail .codeRow #copy:disabled {
+  color: #837865;
+}
+#copy span {
+  display: none;
+}
+@container code-bar (min-width: 344px) {
+  #copy span {
+    display: inline;
+  }
+}
+@media (max-width: 365px) {
+  dialog .modal:has(#craft) {
+    padding-inline: 10px;
+  }
+}
+@media (max-height: 365px) and (orientation: landscape) {
+  #detail:has(#craft) .muted {
+    font-size: 12px;
+    line-height: 1.26;
+  }
+}
+.modal:has(#craft) .title {
+  gap: 6px;
+}
+.modal:has(#craft) h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#template {
+  margin-inline-start: auto;
+  flex: none;
+  min-height: 44px;
+  width: 104px;
+  font: 600 14px/1.2 var(--body, sans-serif);
+  padding-inline: 7px 1px;
+  border-radius: 13px 10px 14px 11px;
+  border: 1.5px solid var(--border);
+  background: var(--paper);
+  color: var(--accent);
+  cursor: pointer;
+}
+#template:focus-visible {
+  outline: 3px solid #b36d26;
+  outline-offset: 2px;
+}
+@media (max-width: 365px) {
+  .modal:has(#craft) h2 {
+    font-size: 16px;
+  }
+  #template {
+    width: 92px;
+    font-size: 13px;
+    padding-inline: 4px 0;
+  }
+  .modal:has(#craft) .muted {
+    font-size: 13px;
+    line-height: 1.25;
+    margin-bottom: 2px;
+  }
+}

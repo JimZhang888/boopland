@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#f3efe3">
   <meta name="description" content="拼接森林、河流与村庄，慢慢长出一幅小风景。" data-i18n-content="description">
   <title data-i18n="pageTitle">六角小田园 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="6"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=8c134e939e42">
   <div class="paper-grain" aria-hidden="true"></div>
   <div class="game-shell">
     <header class="topbar">
@@ -23,7 +23,7 @@
         <div class="map-heading"><div class="map-title"><span data-i18n="landscape">田园地图</span></div><div class="map-stamps"><span id="chapter-badge"></span><span id="mode-badge" class="mode-badge"></span></div></div>
         <div class="stage" id="stage">
 
-          <svg id="board" tabindex="0" role="group" data-i18n-label="boardLabel"><defs id="board-defs"></defs><g id="world"><g id="slots"></g><g id="tiles"></g><g id="ghost" pointer-events="none"></g></g></svg>
+          <svg id="board" data-drag-input="pointer" tabindex="0" role="group" data-i18n-label="boardLabel"><defs id="board-defs"></defs><g id="world"><g id="slots"></g><g id="tiles"></g><g id="ghost" pointer-events="none"></g></g></svg>
           <div id="preview-card" class="preview-card" hidden aria-hidden="true"></div>
           <button id="postcard" class="postcard-button icon-button" data-i18n-label="postcard" data-i18n-title="postcard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v15H3ZM3 16l5-6 5 6 3-3 5 5"/><circle cx="16" cy="9" r="2"/></svg></button>
           <div class="zoom-tools"><button id="zoom-out" class="icon-button" data-i18n-label="zoomOut">−</button><button id="fit" class="icon-button" data-i18n-label="fit" data-i18n-title="fit">⌖</button><button id="zoom-in" class="icon-button" data-i18n-label="zoomIn">+</button></div>
@@ -50,6 +50,6 @@
   </div>
   <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><h2 id="dialog-title"></h2><button id="close-dialog" class="icon-button" data-i18n-label="close">×</button></div><div id="dialog-content"></div><div class="dialog-footer"><a href="../../games.html" data-i18n="common.back">返回大厅</a><span data-i18n="noRushShort">小世界，慢慢来。</span></div></dialog>
   <noscript>请开启 JavaScript 以游玩。 / Please enable JavaScript to play.</noscript>
-  <script src="../../i18n.js"></script><script src="./translations.js"></script><script src="./engine.js"></script><script src="./assets/landmarks.js"></script><script src="./art.js"></script><script src="./game.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="./translations.js?v=3024a03c6dc5"></script><script src="./engine.js"></script><script src="./assets/landmarks.js"></script><script src="./art.js"></script><script src="./game.js?v=cfce86951ec1"></script>
 </body>
 </html>

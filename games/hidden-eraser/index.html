@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="title">消失的橡皮擦</title>
-<script src="../../game-loader.js?v=2" data-random-start data-scripts="4"></script>
+<script src="../../game-loader.js?v=2.1" data-random-start data-scripts="5"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="../../assets/game-paper.css">
-<link rel="stylesheet" href="./paper.css">
+<link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
+<link rel="stylesheet" href="./paper.css?v=258e2cab3dff">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <symbol id="backIcon" viewBox="0 0 32 32"><path d="M13 6 3 16l10 10M4 16h25"/></symbol>
  <symbol id="undoIcon" viewBox="0 0 32 32"><path d="M11 5 3 13l9 7M4 13c16-2 23-1 23 13"/></symbol>
@@ -29,7 +29,7 @@
  <h2 id="goal"></h2>
 </section>
 <div id="pad"><div id="paper">
- <canvas id="drawing" role="application" tabindex="0" aria-describedby="keys"></canvas>
+ <canvas id="drawing" data-drag-input="pointer" role="application" tabindex="0" aria-describedby="keys"></canvas>
  <canvas id="effect" aria-hidden="true"></canvas>
 </div></div>
 <footer>
@@ -50,5 +50,6 @@
  <div id="stats"></div>
  <a class="exit" href="../../games.html" data-i18n="common.back"></a>
 </dialog>
-<script src="../../i18n.js"></script><script src="./words.js"></script><script src="./art.js"></script><script src="./play.js?v=cce5c5e7073e"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script><script src="./words.js?v=74d9c30b82b2"></script><script src="./art.js"></script><script src="./play.js?v=465bd9f59b6e"></script>
 </body></html>

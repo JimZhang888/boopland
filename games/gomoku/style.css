@@ -147,7 +147,7 @@ h1::after { transform: scaleX(-1); }
   display: grid;
   grid-template-columns: repeat(15, minmax(0, 1fr));
   grid-template-rows: repeat(15, minmax(0, 1fr));
-  touch-action: manipulation;
+  touch-action: none;
 }
 .intersection {
   position: relative;
@@ -156,7 +156,7 @@ h1::after { transform: scaleX(-1); }
   padding: 0;
   border: 0;
   background: none;
-  border-radius: 50%;
+  border-radius: 0;
   transition: none;
 }
 .intersection[aria-disabled="true"] { cursor: default; }
@@ -360,9 +360,10 @@ dialog {
   background: url("../../assets/game-grain.svg"), #fffaf0;
   padding: 16px 24px 22px;
   width: min(480px, 94vw);
-  max-height: 90dvh;
+  max-height: min(90dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
 }
 dialog::backdrop { background: #382c1e66; }
+.dialog-header { position: sticky; top: 0; z-index: 1; background: inherit; box-shadow: 0 -16px #fffaf0; }
 .dialog-header, .dialog-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 #close-dialog { min-width: 44px; justify-content: center; padding: 0; }
 #dialog-content { font-size: 14px; line-height: 1.7; }
@@ -472,7 +473,8 @@ dialog::backdrop { background: #382c1e66; }
   .portrait { width: min(94%, 11vh); }
   .name { font-size: 13px; }
   .player { gap: 2px; }
-  legend { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  legend { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; margin: 0; white-space: nowrap; line-height: 1px; }
+  legend::before, legend::after { display: none; }
   #status { font-size: 19px; }
   .segmented { padding: 2px; }
 }
@@ -547,3 +549,30 @@ dialog::backdrop { background: #382c1e66; }
 @media (max-width: 480px) {
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
 }
+.intersection.aimed { outline:2px solid #446941; outline-offset:-1px }
+.intersection.aimed.empty::before { content:""; opacity:.65 }
+.intersection.aimed:not(.empty) { outline-color:#aa462f }
+.aim-lens {
+  --edge:clamp(80px, 31cqmin, 110px);
+  position:absolute; z-index:4; pointer-events:none;
+  width:var(--edge); height:var(--edge);
+  left:clamp(0px, var(--x) - var(--edge) / 2, 100% - var(--edge));
+  top:max(0px, var(--y) - var(--edge) - 32px);
+  display:grid; grid-template-columns:repeat(3, 1fr); grid-template-rows:repeat(3, 1fr);
+  border-radius:12px; background:url("art/wood.webp") center / cover, #f1d5ac;
+  border:2px solid #735035; box-shadow:0 3px 10px #43291055; overflow:hidden;
+}
+.aim-lens[hidden] { display:none }
+.aim-lens.below { top:min(100% - var(--edge), var(--y) + 40px) }
+.aim-lens i { display:grid; background:linear-gradient(#90613b,#90613b) center / 1px 100% no-repeat, linear-gradient(#90613b,#90613b) center / 100% 1px no-repeat }
+.aim-lens .outside { background:#66422030 }
+.aim-lens :is(.black,.white)::before, .aim-lens i:nth-child(5)::before { content:""; margin:6%; background:var(--piece) center / contain no-repeat }
+.aim-lens i:nth-child(5) { outline:2px solid #3b6939; outline-offset:-1px; z-index:1 }
+.aim-lens:not(.occupied) i:nth-child(5)::before { opacity:.65 }
+.aim-lens.occupied i:nth-child(5) { outline-color:#aa462f }
+@media (min-width:681px) and (max-width:960px) {
+  h1 { font-size:clamp(28px,4.6vw,40px); letter-spacing:.03em }
+  h1::before,h1::after { width:3vw }
+}
+:root:lang(vi) { --hand:"Palatino Linotype","Times New Roman",serif; }
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }

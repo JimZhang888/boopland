@@ -21,7 +21,7 @@ test('all fourteen languages contain every message and matching interpolation fi
 });
 
 test('static entry uses existing relative files, shared i18n and analytics exactly once', () => {
-  const sources = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m => m[1]);
+  const sources = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m => m[1].replace(/\?v=[\w.-]+$/, ''));
   for (const source of sources) {
     assert.ok(!/^(?:https?:|\/)/.test(source), source);
     assert.ok(fs.existsSync(path.join(__dirname, source.split(/[?#]/)[0])), source);

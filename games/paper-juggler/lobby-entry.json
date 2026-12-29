@@ -1,7 +1,7 @@
 {
   "order": 79,
   "title": "纸偶杂耍",
-  "description": "在纸戏台上交替抛接三只花球，接得越连贯，每球得分越高。",
+  "description": "双手抛接花球、飞环和丝巾，练出高低连抛，挑战八幕演出。",
   "category": "动作",
   "path": "./games/paper-juggler/index.html",
   "cover": "./games/paper-juggler/cover-art-v2.webp",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "纸偶杂耍",
-      "description": "在纸戏台上交替抛接三只花球，接得越连贯，每球得分越高。"
+      "description": "双手抛接花球、飞环和丝巾，练出高低连抛，挑战八幕演出。"
     },
     "en": {
       "title": "Paper Juggler",
-      "description": "Toss three patterned balls between a paper puppet’s hands. Each catch in a streak is worth one more point."
+      "description": "Juggle balls, rings and scarves. Mix high and low tosses through eight acts."
     },
     "ja": {
       "title": "紙人形の玉芸",
-      "description": "紙人形の両手で三つの模様玉を投げ渡そう。連続で受けるほど一球の得点が上がる。"
+      "description": "玉、輪、布を両手で操り、高低の投げ分けで全8幕に挑戦。"
     },
     "ko": {
       "title": "종이 인형의 저글링",
-      "description": "종이 인형의 양손으로 무늬 공 세 개를 주고받으세요. 연속으로 받을수록 공 하나의 점수가 올라갑니다."
+      "description": "양손으로 공과 링, 스카프를 높고 낮게 던져 여덟 막에 도전하세요."
     },
     "fr": {
       "title": "Jongleur de papier",
-      "description": "Faites passer trois balles à motifs d’une main à l’autre. Chaque prise en série rapporte un point de plus."
+      "description": "Jonglez avec balles, anneaux et foulards. Variez les hauteurs au fil de huit actes."
     },
     "de": {
       "title": "Papierjongleur",
-      "description": "Wirf drei gemusterte Bälle von Hand zu Hand. Jeder Fang in einer Serie bringt einen Punkt mehr."
+      "description": "Jongliere mit Bällen, Ringen und Tüchern. Wechsle in acht Akten die Wurfhöhe."
     },
     "es": {
       "title": "Malabarista de papel",
-      "description": "Lanza tres pelotas estampadas de mano en mano. Cada acierto en una racha vale un punto más."
+      "description": "Alterna lanzamientos altos y bajos con pelotas, aros y pañuelos en ocho actos."
     },
     "pt-BR": {
       "title": "Malabarista de papel",
-      "description": "Passe três bolas estampadas de uma mão à outra. Cada acerto em sequência vale um ponto a mais."
+      "description": "Alterne lances altos e baixos com bolas, aros e lenços em oito atos."
     },
     "vi": {
       "title": "Tung hứng giấy",
-      "description": "Đánh bóng, nhẫn và khăn. Trộn lẫn những cú ném cao và thấp trong 8 màn."
+      "description": "Dùng cả hai tay tung hứng bóng, vòng và khăn lụa. Kết hợp những cú tung cao thấp liên tiếp để hoàn thành tám màn diễn."
     },
     "tr": {
       "title": "Kâğıt hokkabaz",
-      "description": "Toplar, yüzükler ve şallar. Sekiz bölüm boyunca yüksek ve düşük atışları karıştır."
+      "description": "İki elinle topları, halkaları ve ipek mendilleri atıp tut. Sekiz gösteride yüksek ve alçak atışları peş peşe yap."
     },
     "id": {
       "title": "Pesulap Kertas",
-      "description": "Juggle bola, cincin dan scarf. Campurkan lemparan tinggi dan rendah melalui delapan aksi."
+      "description": "Lempar dan tangkap bola, gelang serta selendang sutra dengan kedua tangan. Rangkai lemparan tinggi dan rendah dalam delapan babak pertunjukan."
     },
     "zh-TW": {
       "title": "紙偶雜耍",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Бумажный жонглёр",
-      "description": "Жунгли мячи, кольца и шарфы. Смешайте высокие и низкие броски через восемь актов."
+      "description": "Жонглируйте мячами, кольцами и шёлковыми платками обеими руками. Чередуйте высокие и низкие броски в восьми номерах."
     },
     "it": {
       "title": "Giocoliere di carta",
-      "description": "Giocoleria con palline, anelli e sciarpe. Mescolare alti e bassi lanci attraverso otto atti."
+      "description": "Usa entrambe le mani per far volteggiare palline, anelli e foulard di seta. Alterna lanci alti e bassi in otto numeri di giocoleria."
     }
   }
 }

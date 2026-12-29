@@ -241,6 +241,10 @@
   document.addEventListener('visibilitychange',()=>{ if (document.hidden) suspend(); render(); });
   window.addEventListener('pagehide',suspend);
   window.addEventListener('pageshow',()=>{ render(); run(); });
+  window.BooplandDay?.onChange(() => {
+    if(isDaily&&game.state==='ready'){game.reset(desk,E.dayKey());render();}
+    else if(album.open)OfficeBook.render(t);
+  });
   window.addEventListener('boopland:languagechange',()=>{ document.title=t('pageTitle'); render(); });
   document.title=t('pageTitle'); render();
 })();

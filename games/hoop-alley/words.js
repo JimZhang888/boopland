@@ -56,7 +56,7 @@ const rows={
     '← → distance, ↑ ↓ hauteur, espace pour tirer, Échap pour annuler ou faire une pause.'
   ],
   de:[
-    'Gassenbasketball|Etappen|30 Sek.|Training|Spielanleitung|Pause|Weiter|Ton an|Ton aus|Etappen',
+    'Gassenbasketball|Etappen|30 Sek.|Training|Anleitung|Pause|Weiter|Ton an|Ton aus|Etappen',
     'Körbe|Swishes|Mit Brett|Serie|Swish-Serie|Treffer!|Serie ×{n}|Swishes ×{n}|Spiel übers Brett|Ohne Ring und Brett|Zu kurz|Zu weit|Am Ring abgeprallt|Noch {n} Würfe',
     'Punkte|Rekord|Neuer Rekord|Geschafft!|Alle geschafft!|Zeit vorbei|Noch mal|Weiter|Neustart',
     'Nah|Mitte|Weit|Distanz ändern|Platz wechseln|Bewegter Korb|Baumgasse|Abendbrücke|Leuchtturmbucht',
@@ -89,25 +89,25 @@ const rows={
     '← → distância, ↑ ↓ altura, espaço para arremessar, Esc para cancelar ou pausar.'
   ],
   "vi": [
-    "Ném rổ đầu ngõ|Giai đoạn|30 giây|Luyện tập|Cách chơi|Tạm dừng|Tiếp tục|Bật âm|Tắt âm|Giai đoạn", "Bộ|Trống rỗng|Ngân hàng|Đường kẻ|Swish Stripe|Bố ơi!|Đường x{n}|{n} lõi rỗng liên tục|Đưa vào ngân hàng|Thử bắn thật đi|Quá ngắn|Quá xa|Răng ra|Còn {n} viên đạn",
-    "Điểm|Kỷ lục|Kỷ lục mới|Đi khỏi sân khấu!|Xong hết!|Thời gian đã hết|Chơi lại|Giai đoạn tiếp theo|Chơi lại", "Gần|Trung|Tháng Tư|Thay đổi khoảng cách|Thay sân|Đi vòng quay|Đường cây bông|Cầu Mặt Trời lặn|Vịnh Beacon",
-    "Vẽ lên vòng tròn và thả ra|Bắn đầu tiên bắt đầu đồng hồ|Đánh thẳng vào nó để nó rơi ra khỏi bàn|Đưa vòng quay đi", "Đưa nó tới vòng tròn. Giữ để xem trước. Một cú kéo dài sẽ cho độ cao cao hơn, một cú phẳng sẽ cho độ rộng hơn. Đẩy lại để hủy.",
-    "Swing không chạm vào bảng hoặc rìa. Để nó ở ngoài tấm bảng. Dọn sạch một sân khấu với hai phát còn lại để có ba ngôi sao.", "Tìm được 2 cho mỗi cái rổ, cộng thêm 1 cho mỗi cái swish hay bank. Những đường thẳng thêm 3, những đường thẳng liên tiếp thêm 1.",
-    "Dùng ← → cho tầm xa, ↑ ↓ cho cao độ, Space để bắn và Esc để hủy hoặc tạm dừng."
+    "Ném rổ đầu ngõ|Vượt màn|30 giây|Luyện tập|Cách chơi|Tạm dừng|Tiếp tục|Bật âm|Tắt âm|Chọn màn", "Vào rổ|Lọt lưới|Bật bảng|Liên tiếp|Lọt lưới liên tiếp|Vào rồi!|Liên tiếp ×{n}|Lọt lưới ×{n}|Phải bật bảng|Cần ném lọt lưới|Quá ngắn|Quá xa|Chạm vành bật ra|Còn {n} bóng",
+    "Điểm|Kỷ lục|Kỷ lục mới|Qua màn!|Đã qua mọi màn!|Thời gian đã hết|Chơi lại|Màn tiếp theo|Chơi lại", "Gần|Vừa|Xa|Đổi cự ly|Đổi sân|Rổ di động|Ngõ ngô đồng|Cầu hoàng hôn|Vịnh hải đăng",
+    "Vuốt về phía rổ rồi thả để ném|Lần ném đầu tiên bắt đầu tính giờ|Vuốt ngang hơn để bóng bật bảng|Nhắm đón trước hướng rổ đang đi", "Vuốt về phía rổ. Giữ để xem đường bóng. Vuốt dài thì bóng bay cao hơn, vuốt ngang hơn thì bóng đi xa hơn. Kéo về điểm đầu để hủy.",
+    "Ném lọt lưới là vào rổ mà không chạm bảng hay vành. Ném bật bảng phải chạm bảng trước khi vào. Qua màn khi còn ít nhất 2 bóng để nhận 3 sao.", "Mỗi lần vào rổ được 2 điểm. Lọt lưới hoặc bật bảng cộng 1. Ném trúng liên tiếp cộng tối đa 3. Lọt lưới liên tiếp cộng thêm 1.",
+    "Dùng ← → để chỉnh tầm xa, ↑ ↓ để chỉnh độ cao, phím cách để ném, Esc để hủy hoặc tạm dừng."
   ],
   "tr": [
-    "Sokak basketi|Sahneler|30 saniye|Alıştırma|Nasıl oynanır|Duraklatıldı|Devam et|Sesi aç|Sesi kapat|Sahneler", "Başlayın|Boş|Tablo|Çizgi|Swish çizgisi|Kova!|{n}'ye kadar|{n} kez döndü|Bankayı aç|Temiz bir atış dene|Çok kısa|Çok uzak|Çık|Geride {n} atış kaldı",
-    "Puan|Rekor|Yeni rekor|Sahne temiz!|Hepsi tamam!|Zaman doldu|Tekrar oyna|Bir sonraki aşama|Baştan", "Yakında|Orta|Baba|Mesafeyi değiştir|Mahkeme değiştir|Hareketli çubuk|Uçak ağaç şeridi|Günbatımı Köprüsü|Lighthouse Cove",
-    "Kolyeye doğru kaydırın ve bırakın|İlk atış saatin başlamasını sağlar|Daha düz nişan al, tahtı atmak için|Hareketli halkayı yönet", "Kolyeye doğru kaydır. Önizleme için tut. Daha uzun bir sürüş daha yüksek bir yükseklik verir, daha düz bir sürüş daha fazla bir mesafe verir. İptal etmek için geri kaydır.",
-    "Tahta veya çizgiye dokunmadan dön. Bankayı kapatın. Üç yıldız için iki atış kala bir sahneyi temizle.", "Sepete 2, banka veya swish'e 1 kazanırsın. Sıralar 3'e kadar ekleniyor, sıralı swish'ler 1'e kadar.",
-    "Kullan ← → menzilli, ↑ ↓ yükseklikli, Space ateş etmek için ve Esc iptal etmek veya durdurmak için."
+    "Sokak basketi|Bölümler|30 saniye|Alıştırma|Nasıl oynanır|Duraklatıldı|Devam et|Sesi aç|Sesi kapat|Bölüm seç", "İsabet|Temiz|Panyalı|Seri|Temiz seri|İsabet!|Seri ×{n}|Temiz seri ×{n}|Panyadan sektir|Temiz atış gerekli|Çok kısa|Çok uzak|Çemberden sekti|{n} top kaldı",
+    "Puan|Rekor|Yeni rekor|Bölüm geçildi!|Tüm bölümler tamam!|Zaman doldu|Tekrar oyna|Sonraki bölüm|Baştan", "Yakın|Orta|Uzak|Mesafeyi değiştir|Sahayı değiştir|Hareketli pota|Çınar Sokağı|Gün Batımı Köprüsü|Fener Koyu",
+    "Potaya doğru kaydırıp bırak|İlk atışta süre başlar|Panyaya çarptırmak için daha yatay kaydır|Potanın gideceği yere nişan al", "Potaya doğru kaydır. Yayı görmek için basılı tut. Uzun kaydırma daha yüksek, yatay kaydırma daha uzak atış sağlar. İptal etmek için başlangıca dön.",
+    "Temiz atışta top panyaya ve çembere değmeden girer. Panyalı atışta önce panyaya çarpar. Bölümü en az 2 top artırarak tamamlarsan 3 yıldız alırsın.", "İsabet 2 puan. Temiz veya panyalı atışa 1 puan eklenir. İsabet serisi en fazla 3, art arda temiz atışlar ayrıca 1 puan getirir.",
+    "← → ile menzili, ↑ ↓ ile yayı ayarla. Boşluk tuşuyla atış yap. Esc iptal eder veya duraklatır."
   ],
   "id": [
-    "Basket Gang|Tahap|30 detik|Latihan|Cara bermain|Dijeda|Lanjutkan|Aktifkan suara|Matikan suara|Tahap", "Basket|Kosong|Pembersih|Berturut-turut|Hollow Continuous|Gol!|Streak x{n}|Continuous Hollow Core x {n}|Bank itu dalam|Coba tembakan bersih|Terlalu pendek|Terlalu jauh|Rim keluar|{n} tembakan tersisa",
-    "Skor|Terbaik|Rekor baru|Lantai bebas!|Semua selesai!|Waktu habis|Main lagi|Tahap berikutnya|Ulang", "Dekat|Tengah|Ayah|Ubah jarak|Pengganti lapangan|Memindahkan hoop|Lane pohon pesawat|Jembatan Sunset|Lighthouse Bay",
-    "Seret ke arah lingkaran dan lepaskan|Tembak pertama memulai jam|Aim flatter untuk bank itu dari papan|Memimpin lingkaran bergerak", "Seret ke arah lingkaran. Pegang untuk pralihat. Semakin lama menyentuh akan lebih tinggi, lebih datar satu rentang lebih. Slide kembali untuk membatalkan.",
-    "Swish tanpa menyentuh papan atau rim. Bank itu di luar papan. Kosongkan panggung dengan dua tembakan tersisa untuk tiga bintang.", "Dapatkan 2 per keranjang, ditambah 1 untuk swish atau bank. Streaks menambahkan hingga 3 lagi, swishes berturut-turut 1 lagi.",
-    "Gunakan ← → untuk jarak, ↑ ↓ untuk tinggi, Space untuk menembak dan Esc untuk membatalkan atau menghentikan."
+    "Basket Gang|Level|30 detik|Latihan|Cara bermain|Dijeda|Lanjutkan|Aktifkan suara|Matikan suara|Pilih level", "Masuk|Bersih|Pantul papan|Beruntun|Bersih beruntun|Masuk!|Beruntun ×{n}|Bersih ×{n}|Harus kena papan|Harus masuk bersih|Terlalu pendek|Terlalu jauh|Memantul dari ring|Sisa {n} bola",
+    "Skor|Terbaik|Rekor baru|Level selesai!|Semua level selesai!|Waktu habis|Main lagi|Level berikutnya|Ulang", "Dekat|Sedang|Jauh|Ubah jarak|Ganti lapangan|Ring bergerak|Gang Platan|Jembatan Senja|Teluk Mercusuar",
+    "Usap ke arah ring lalu lepaskan|Waktu mulai saat lemparan pertama|Usap lebih datar agar bola menyentuh papan dulu|Bidik sedikit di depan arah gerak ring", "Usap ke arah ring dan tahan untuk melihat lintasan. Usapan lebih panjang menghasilkan busur lebih tinggi, sedangkan usapan lebih datar membuat bola melaju lebih jauh. Tarik kembali ke titik awal untuk batal.",
+    "Bola masuk bersih jika tidak menyentuh papan atau ring. Untuk pantul papan, bola harus mengenai papan sebelum masuk. Selesaikan level dengan setidaknya 2 bola tersisa untuk meraih 3 bintang.", "Tiap bola masuk bernilai 2 poin. Tambah 1 untuk tembakan bersih atau pantul papan, hingga 3 untuk tembakan masuk beruntun, dan 1 lagi untuk tembakan bersih beruntun.",
+    "Atur jarak dengan ← → dan lengkungan dengan ↑ ↓. Tekan spasi untuk melempar, Esc untuk membatalkan atau menjeda."
   ],
   "zh-TW": [
     "巷口投籃|闖關|30 秒|練習|玩法|暫停|繼續|開啟聲音|關閉聲音|選關", "投進|空心|擦板|連中|連續空心|進球！|連中 ×{n}|連續空心 ×{n}|需要擦板|要空心進網|短了|過了|碰圈彈出|還剩 {n} 球", "分數|最佳|新紀錄|過關啦！|全線通關！|時間到|再來一局|下一關|重新開始",
@@ -115,18 +115,18 @@ const rows={
     "投進得 2 分，空心或擦板加 1 分。連中最多再加 3 分，連續空心另加 1 分。", "鍵盤可用左右鍵調遠近，上下鍵調弧度，空格投球，Esc 取消或暫停。"
   ],
   "ru": [
-    "Баскетбол во дворе|Стажировки|30 сек|Тренировка|Как играть|Пауза|Продолжить|Включить звук|Выключить звук|Стажировки", "Баскетбол|Свиш|Банки|Стрик|Свиш-стрик|Ведро!|Стрик ×{n}|Свишет ×{n}|Банк в|Попробуйте чистый выстрел|Слишком короткий|Слишком далеко|Выброс кольца|Осталось {n} выстрела",
-    "Счёт|Рекорд|Новый рекорд|Сцена чиста!|Всё пройдено!|Время истекло|Ещё раз|Следующий этап|Заново", "Близко|Средний|Фар|Изменить расстояние|Изменение суда|Двигающийся обруч|Плейн-Три-Лэйн|Мост Сансет|Бикон-Бей",
-    "Смахните в сторону обруч и отпустите|Первый выстрел начинает часы|Цель плоский, чтобы банк его с доски|Ведите движущийся обруч", "Перетащить к обручу. Удерживайте, чтобы просмотреть. Длительное перемещение дает больше высоты, плоский один больше диапазон. Скользите назад, чтобы отменить.",
-    "Свиш без прикосновения к доске или ободу. Вкладывай деньги в банк. Очистить этап с двумя выстрелами осталось три звезды.", "Получаете 2 балла за корзину, плюс 1 балл за swish или банк. Стриты добавляют до 3 дополнительных очков, последовательные свиш-игры добавляют еще 1.",
-    "← → — дальность, ↑ ↓ — дуга броска, пробел — бросить, Esc — отменить или поставить на паузу."
+    "Баскетбол во дворе|Уровни|30 сек|Тренировка|Как играть|Пауза|Продолжить|Включить звук|Выключить звук|Выбор уровня", "Попадания|Чистые|От щита|Серия|Чистая серия|Попадание!|Серия ×{n}|Чистая серия ×{n}|Нужен отскок от щита|Бросьте без касания|Слишком короткий|Слишком далеко|Отскок от кольца|Осталось мячей — {n}",
+    "Счёт|Рекорд|Новый рекорд|Уровень пройден!|Все уровни пройдены!|Время истекло|Ещё раз|Дальше|Заново", "Близко|Средне|Далеко|Изменить дистанцию|Сменить площадку|Подвижное кольцо|Платановый переулок|Закатный мост|Бухта маяка",
+    "Проведите к кольцу и отпустите|Время пойдёт с первого броска|Снизьте дугу, чтобы попасть в щит|Цельтесь чуть впереди движущегося кольца", "Проведите в сторону кольца. Удерживайте, чтобы увидеть дугу. Чем длиннее жест, тем выше бросок. Чем положе дуга, тем дальше полетит мяч. Для отмены вернитесь в начальную точку.",
+    "Чистый бросок не касается щита и кольца. Для броска от щита мяч сначала должен удариться о щит. Завершите уровень с запасом хотя бы в 2 мяча и получите 3 звезды.", "Попадание даёт 2 очка. Чистый бросок или отскок от щита добавляет 1 очко. Серия попаданий приносит до 3 дополнительных очков, серия чистых бросков — ещё 1.",
+    "← → меняют дальность, ↑ ↓ — высоту дуги. Пробел — бросок, Esc — отмена или пауза."
   ],
   "it": [
-    "Canestri nel vicolo|Stage|30 secondi|Allenamento|Come si gioca|In pausa|Riprendi|Attiva audio|Disattiva audio|Stage", "Cestini|Vuoto|Banche|Striscia|Striscia di Swish|Gol!|Striscia ×{n}|Continuo vuoto × {n}|Banca in esso|Prova un colpo pulito|Troppo corto|Troppo lontano|E' uscito|{n} colpi lasciati",
-    "Punti|Record|Nuovo best|Libero il palco!|Tutto fatto!|Il tempo è scaduto|Rigioca|La prossima tappa|Riavvia", "Vicino|Metà|Lontano|Cambia distanza|Cambiare il campo|Canestro mobile|Albero di Piante|Ponte del tramonto|Guida di Lighthouse Bay",
-    "Scorrere verso il cerchio e rilasciare|Il primo colpo fa partire l'orologio|Mira più piatto per bancarlo fuori dalla tavola|Guida il cerchio in movimento",
-    "Scorri verso il cerchio. Un movimento più lungo dà più altezza, un movimento più piatto un'altra gamma. Scorri indietro per annullare.", "Un canestro pulito non tocca né il tabellone né il ferro. Per un tiro di sponda, colpisci prima il tabellone. Completa il livello con due tiri di riserva per ottenere tre stelle.",
-    "Guadagna 2 per ogni carrello, più 1 per uno swish o banca. Le strisce aggiungono fino a 3 più, swishes consecutivi un altro 1.", "Uso ← → per la portata, ↑ ↓ per l'altezza, Spazio per sparare e Esc per annullare o mettere in pausa."
+    "Canestri nel vicolo|Livelli|30 secondi|Allenamento|Come si gioca|In pausa|Riprendi|Attiva audio|Disattiva audio|Scegli livello", "Canestri|Puliti|Di tabella|Serie|Serie pulita|Canestro!|Serie ×{n}|Serie pulita ×{n}|Usa il tabellone|Serve un tiro pulito|Troppo corto|Troppo lontano|Rimbalzo sul ferro|Palloni rimasti — {n}",
+    "Punti|Record|Nuovo record|Livello superato!|Tutti i livelli superati!|Il tempo è scaduto|Rigioca|Prossimo livello|Riavvia", "Vicino|Medio|Lontano|Cambia distanza|Cambia campo|Canestro mobile|Vicolo dei platani|Ponte del tramonto|Baia del faro",
+    "Scorri verso il canestro e rilascia|Il tempo parte dal primo tiro|Abbassa la traiettoria per colpire il tabellone|Anticipa il movimento del canestro",
+    "Scorri verso il canestro. Tieni premuto per vedere la traiettoria. Un gesto più lungo alza la parabola, uno più orizzontale manda la palla più lontano. Torna al punto iniziale per annullare.", "Un canestro pulito non tocca né il tabellone né il ferro. Per segnare di tabella colpisci prima il tabellone. Supera il livello con almeno 2 palloni rimasti per ottenere 3 stelle.",
+    "Ogni canestro vale 2 punti. Un tiro pulito o di tabella ne aggiunge 1. I canestri consecutivi aggiungono fino a 3 punti e i tiri puliti consecutivi ne danno 1 in più.", "Regola la distanza con ← → e la parabola con ↑ ↓. Premi spazio per tirare ed Esc per annullare o mettere in pausa."
   ]
 };
 const keys='title play rush free help pause resume mute sound levels hit swish bank run pure in combo hot needBank needPure short long rim left score best record win finished over again next retry near mid far dist scene move s0 s1 s2 hint start bankTip lead guide skills points keys'.split(' ');
@@ -135,7 +135,7 @@ for(const [lang,lines] of Object.entries(rows)){
   const values=lines.join('|').split('|');
   dict[lang]=Object.fromEntries(keys.map((key,i)=>[key,values[i]]))
 }
-Object.entries({'zh-CN':'球用完了',en:'Out of shots',ja:'残り 0 球',ko:'공을 다 썼어요',fr:'Plus de tirs',de:'Keine Würfe mehr',es:'Sin tiros', 'pt-BR':'Acabaram os arremessos', "vi": "Không còn đạn nữa", "tr": "Atış yok", "id": "Kehabisan tembakan", "zh-TW": "球用完了", "ru": "Из-за снимков", "it": "Fuori di colpi"})
+Object.entries({'zh-CN':'球用完了',en:'Out of shots',ja:'残り 0 球',ko:'공을 다 썼어요',fr:'Plus de tirs',de:'Keine Würfe mehr',es:'Sin tiros', 'pt-BR':'Acabaram os arremessos', "vi": "Hết bóng rồi", "tr": "Toplar bitti", "id": "Bola habis", "zh-TW": "球用完了", "ru": "Мячи закончились", "it": "Palloni esauriti"})
   .forEach(([lang,text])=>dict[lang].lost=text);
 BooplandI18n.register('hoop',dict);
 })();

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="lastPass.title">最后一传</title>
-<script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+<script src="../../game-loader.js?v=2.1" data-random-start data-scripts="6"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="../../assets/game-paper.css">
-<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
+<link rel="stylesheet" href="game.css?v=9e73d2ba0014">
 <main>
 <header>
 <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 28 28"><path d="M11 5 3 14l8 8M4 14l20-1"/></svg></a>
@@ -18,7 +18,7 @@
 <button id="select" data-i18n-label="lastPass.levels" data-i18n-title="lastPass.levels"><svg viewBox="0 0 28 28"><path d="M3 3h8v8H3zM17 3h8v8h-8zM3 17h8v8H3zM17 17h8v8h-8z"/></svg></button>
 <button id="cup" data-i18n-label="lastPass.cup" data-i18n-title="lastPass.cup"><svg viewBox="0 0 30 30"><path fill="#f3ca79" d="M9 5H3q0 10 9 10M21 5h6q0 10-9 10M7 3h16q0 15-8 16Q7 18 7 3zM15 19v6M9 26h12"/></svg></button>
 </header>
-<div class="field"><canvas id="pitch" width="800" height="960" data-i18n-label="lastPass.help1"></canvas></div>
+<div class="field"><canvas id="pitch" data-drag-input="pointer" width="800" height="960" data-i18n-label="lastPass.help1"></canvas></div>
 <aside>
 <div id="score"><b id="round"></b><span id="best"></span><span id="team"></span></div>
 <div id="mission"></div>
@@ -35,10 +35,11 @@
 <div class="titlebar"><h2 id="heading"></h2><button id="close" data-i18n-label="lastPass.close">×</button></div>
 <div id="content"></div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="words.js?v=cee912626688"></script>
 <script src="engine.js"></script>
 <script src="art.js"></script>
-<script src="game.js?v=08b98fdc1176"></script>
+<script src="game.js?v=62d679cf1977"></script>
 </body>
 </html>

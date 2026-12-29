@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Mèo gắp thú",
-      "description": "Đặt móng vuốt vào vị trí và mang những người bạn bông đến cái hố bên trái. Tìm vương miện sao trên ba máy."
+      "description": "Giữ chắc càng gắp và đưa thú bông tới cửa bên trái. Sưu tầm các bạn đội vương miện sao ở cả ba máy."
     },
     "tr": {
       "title": "Kedi ve oyuncaklar",
-      "description": "Pençeyi sabitle ve yünlü arkadaşları sol paraşüte götür. Üç makinede yıldız taçlarını bul."
+      "description": "Pençeyi sabit tut ve pelüşleri soldaki çıkışa götür. Üç makinedeki yıldız taçlı oyuncakları topla."
     },
     "id": {
       "title": "Capit Boneka Kucing",
-      "description": "Tetapkan cakar dan bawa teman-teman pelukis ke landasan kiri. Cari mahkota bintang di tiga mesin."
+      "description": "Jaga capit tetap stabil dan bawa boneka ke lubang kiri. Kumpulkan boneka bermahkota bintang dari tiga mesin."
     },
     "zh-TW": {
       "title": "小貓抓娃娃",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Кот и автомат игрушек",
-      "description": "Устойчиво держать когти и нести плюшевые друзья к левой тропе. Найти звездные короны на трех машинах."
+      "description": "Держи клешню ровно и переноси игрушки к выходу слева. Собери зверят в звёздных коронах из трёх автоматов."
     },
     "it": {
       "title": "Il micio e la gru",
-      "description": "Stabilizza l'artiglio e porta gli amici di peluche alla discesa di sinistra. Trova corone stellari su tre macchine."
+      "description": "Tieni ferma la pinza e porta i peluche all’uscita a sinistra. Colleziona gli amici con la corona stellata nelle tre macchine."
     }
   }
 }

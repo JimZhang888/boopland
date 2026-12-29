@@ -31,16 +31,16 @@
     return goals.get(l.id);
   }
   const countOK = n => Number.isSafeInteger(n) && n >= 0 && n < 1e8;
+  function accept(l,s) {
+    if (!countOK(s?.moves) || !E.validNodes(l,s.nodes)) return;
+    if (!s.moves && s.nodes.some((p,i)=>E.distance(p,l.initial[i])>.001)) return;
+    drafts[l.id] = { nodes:E.clone(s.nodes), moves:s.moves, revealed:s.revealed === true };
+  }
   function readProgress() {
     let data;
-    try { data = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(STORAGE)); }
+    try { data = JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(STORAGE)); }
     catch (e) { storageOK = e.name === 'SyntaxError'; }
     if (!data || typeof data !== 'object') return;
-    function accept(l,s) {
-      if (!countOK(s?.moves) || !E.validNodes(l,s.nodes)) return;
-      if (!s.moves && s.nodes.some((p,i)=>E.distance(p,l.initial[i])>.001)) return;
-      drafts[l.id] = { nodes:E.clone(s.nodes), moves:s.moves, revealed:s.revealed === true };
-    }
     for (const l of E.levels) {
       const value = data.completed?.[l.id];
       if (countOK(value) && value) completed[l.id] = value;
@@ -58,10 +58,26 @@
     }
     saved = drafts[inDaily ? today.id : levelIndex+1];
   }
+  function refreshDay() {
+    const d=E.daily();
+    if (today.date===d.date) return;
+    let data;
+    try { data=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(STORAGE)); } catch {}
+    delete drafts[today.id]; dailyBest=undefined; today=d;
+    if(data?.date===today.date){
+      if (countOK(data.dailyBest) && data.dailyBest) dailyBest=data.dailyBest;
+      accept(today,data.drafts?.[today.id]);
+    }
+  }
+  window.BooplandDay?.onChange(()=>{ if(!inDaily){ refreshDay(); refresh(); } });
   function save() {
     drafts[level.id] = snapshot();
+    if(!inDaily)refreshDay();
+    else if(today.date!==E.daily().date){
+      try { if(JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(STORAGE))?.date===E.daily().date)return; } catch {}
+    }
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem(STORAGE,JSON.stringify({ level:levelIndex, ...(drafts[levelIndex+1] || {}),
+      (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(STORAGE,JSON.stringify({ level:levelIndex, ...(drafts[levelIndex+1] || {}),
         completed, drafts, solo, daily:inDaily, date:today.date, dailyBest }));
       storageOK = true;
     } catch { storageOK = false; }
@@ -320,7 +336,7 @@
   }
   function snapshot() { return { nodes: E.clone(nodes), moves, revealed }; }
   function finishMove(before) {
-    if (!nodes.some((p, id) => E.distance(p, before.nodes[id]) > .2)) { nodes = before.nodes; result = E.analyze(level,nodes); refresh(); render(); return; }
+    if (!nodes.some((p, id) => E.distance(p, before.nodes[id]) > E.MOVE_EPS)) { nodes = before.nodes; result = E.analyze(level,nodes); refresh(); render(); return; }
     history.push(before); if (history.length > 150) history.shift();
     moves++; clearSelection(); result = E.analyze(level, nodes);
     won = result.solved;
@@ -436,7 +452,7 @@
   });
   board.addEventListener('keydown',event=>{
     const group=event.target.closest('[data-node]');
-    if (won || drag || !group) return;
+    if (won || drag || !group || event.ctrlKey || event.metaKey || event.altKey) return;
     const id=+group.dataset.node, g=E.piece(level,id);
     const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
     if (!dir && event.key!=='Enter' && event.key!==' ') return;
@@ -453,12 +469,12 @@
     finishMove(before);
   });
   document.addEventListener('keydown',event=>{
-    if (dialog.open) return;
-    if (event.key==='Escape') {
+    if (dialog.open || event.altKey) return;
+    if (event.key==='Escape' && !event.ctrlKey && !event.metaKey) {
       if (drag) cancelDrag();
       clearSelection(); refresh();render();
     }
-    if ((event.ctrlKey || event.metaKey) && event.key==='z') {event.preventDefault();$('undo').click();}
+    if ((event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase()==='z') {event.preventDefault();$('undo').click();}
   });
   $('undo').onclick=()=>{
     if (!history.length || drag) return;
@@ -484,8 +500,7 @@
   }
   $('daily').onclick=()=>{
     if (inDaily) {loadLevel(levelIndex,drafts[levelIndex+1]);return;}
-    const d=E.daily();
-    if (today.date!==d.date) {delete drafts[today.id]; dailyBest=undefined; today=d;}
+    refreshDay();
     loadLevel(-1,drafts[today.id]);
   };
   $('next').onclick=()=>{
@@ -571,7 +586,7 @@
   function suspend() {
     cancelDrag();
     if(animation){stopAnimation();refresh();render();}
-    save();
+    if(!storageOK)save();
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});
   window.addEventListener('blur',cancelDrag);

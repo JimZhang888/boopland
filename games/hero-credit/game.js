@@ -39,7 +39,8 @@
     sea = '#afd6dd',
     cyan = '#417c8a',
     rose = '#c86950';
-  const T = (k) => BooplandI18n.t(k);
+  const T = (k, values) => BooplandI18n.t(k, values);
+  const dayLabel = n => T('date', { n });
   const soft = (x, y, w, h, color = ivory, stroke = stone, rx = 12, z = 1.4) =>
     q(x, y + 3, w, h, '#93663b26', rx, N) + q(x, y, w, h, color, rx, stroke, z);
   const pen = (x, y, v, size = 18, col = K) => t(x, y, v, size, col, 650);
@@ -195,7 +196,7 @@
           i < s.day ? 0.45 : 1,
         );
       }
-      return i >= s.day ? choice(40 + i, tile, T('day') + ' ' + (i + 1)) : tile;
+      return i >= s.day ? hit(40 + i, tile, dayLabel(i + 1), day === i) : tile;
     });
     art += loop(3, (i) => {
       let a = rules.plan(v, i),
@@ -211,7 +212,7 @@
           jobIcon(a.type, 0, -45, 1.31) +
           shield(-24, 8, 0.77) +
           pen(16, 15, a.cost, 21, J) +
-          pen(0, 49, T('day') + ' ' + a.due, 17, a.ok ? K : R) +
+          pen(0, 49, T('due', { n: a.due }), 17, a.ok ? K : R) +
           coin(-21, 71, 0.85) +
           pen(15, 77, plus(a.price), 18) +
           (on ? Ink.tick(38, -76, 1) : !a.ok ? Ink.cross(39, -76, 0.9) : can ? dot(39, -76, 5.5, G) : ''),
@@ -219,7 +220,12 @@
         0,
         !a.ok ? 0.62 : 1,
       );
-      return can ? choice(i, tile, T('day') + ' ' + a.due) : tile;
+      if (!can) return tile;
+      const label = T('contract', {
+        i: i + 1, who: T(['bear', 'rabbit', 'cat'][a.type]),
+        cost: a.cost, when: T('due', { n: a.due }), pay: a.price,
+      });
+      return hit(i, tile, label, !!on);
     });
     const need = s.market[day];
     if (browsing && need?.length) {
@@ -227,7 +233,7 @@
       const ok = rules.award(need, jobs);
       art += soft(16, 406, 368, 54, ok ? '#e2eeca' : ivory, L, 11);
       art +=
-        pen(48, 440, T('day') + ' ' + (day + 1), 16) +
+        pen(48, 440, dayLabel(day + 1), 16) +
         flat(need, (type, j) =>
           g(
             119 + j * 92,
@@ -240,7 +246,7 @@
         pen(336, 440, '+6', 20, ok ? J : stone);
     } else
       art += browsing
-        ? pageNote(T('preview') + '  ' + (day + 1), 200, 387 + dy)
+        ? pageNote(T('forecast', { n: day + 1 }), 200, 387 + dy)
         : shield(53, 379 + dy, 0.77) +
           pen(116, 385 + dy, s.supply + ' → ' + post.supply) +
           coin(211, 378 + dy, 0.86) +
@@ -248,7 +254,7 @@
     return {
       art,
       h: 410 + dy,
-      count: T('day') + ' ' + Math.min(s.day + 1, s.days.length) + '/' + s.days.length,
+      count: dayLabel(Math.min(s.day + 1, s.days.length)) + '/' + s.days.length,
       note: browsing
         ? T('preview')
         : mask
@@ -258,7 +264,7 @@
             : T(festival ? 'trialTip' : 'quick'),
       buttons: browsing
         ? tool('clear', T('resume'), 'strong')
-        : tool('clear', T('select')) +
+        : tool('clear', T('select'), '', !mask) +
           tool('ok', mask ? T('loan') + ' ×' + bill : T('wait'), mask ? 'strong' : ''),
     };
   };

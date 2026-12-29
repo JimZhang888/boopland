@@ -20,8 +20,9 @@
   const node=(tag,label='',cls='')=>{
     const el=document.createElement(tag);el.textContent=label;el.className=cls;return el;
   };
+  const storage=feed?.storage??window.BooplandProgress();
   function read(){
-    try{return JSON.parse((feed?.storage??localStorage).getItem(key))||{}}catch{return {}}
+    try{return JSON.parse(storage.getItem(key))||{}}catch{return {}}
   }
   const data=read(),start=feed?.pick(jobs.length);
   const valid=i=>Number.isInteger(i)&&!!jobs[i];
@@ -29,7 +30,7 @@
   const unlocked=i=>i===0||i===start||stars[i]>0||stars[i-1]>0;
   let m,muted=data.muted===true,mode='',warning='',until=0,previous=0,focusBefore;
   let audio;
-  function save(){
+  function save(setting){
     try{
       const other=read();
       for(let i=0;i<stars.length;i++)if([1,2,3].includes(other.stars?.[i]))stars[i]=Math.max(stars[i],other.stars[i]);
@@ -37,7 +38,7 @@
       if(complete)stars[m.index]=Math.max(stars[m.index],m.stars);
       const next=complete&&valid(m.index+1)?m.index+1:m.index;
       const snapshot=complete||m.misses>=3?null:m.snapshot();
-      (feed?.storage??localStorage).setItem(key,JSON.stringify({stars,muted,next,snapshot}));
+      storage.setItem(key,JSON.stringify({stars,muted,next,snapshot}),setting);
     }catch{/* Private mode may disable both stores. */}
   }
   function prime(){
@@ -134,7 +135,7 @@
   }
   function close(){
     if(dialog.open)dialog.close();
-    mode='';release();previous=0;
+    mode='';release();previous=0;wake();
     if(focusBefore?.isConnected)focusBefore.focus({preventScroll:true});
     focusBefore=null;
   }
@@ -197,6 +198,7 @@
     if(feed)content.append(node('p',feed.saveNote,'note'));
     if(!dialog.open){focusBefore=document.activeElement;dialog.showModal()}
     dialog.scrollTop=0;
+    if(next==='help')content.scrollTop=0;
     buttons.querySelector('.primary')?.focus({preventScroll:true});
   }
   function dismiss(){if(m.finished)show(m.phase);else close()}
@@ -209,7 +211,7 @@
   $('sound').onclick=()=>{
     muted=!muted;
     if(!muted){prime();fx('switch')}else audio?.suspend().catch(()=>{});
-    save();hud();
+    save('muted');hud();
   };
   let greenPress=null;
   act.onpointerdown=e=>{
@@ -222,9 +224,9 @@
     // Keep a brief on-green touch valid through release. A drag off the button cancels it.
     if(greenPress && greenPress.load===m.load && greenPress.target===m.target && m.clock-greenPress.at<.29)m.signal=m.clock;
     greenPress=null;
-    m.action();hud();
+    m.action();hud();wake();
   };
-  tool.onclick=()=>{prime();warning='';m.change();hud()};
+  tool.onclick=()=>{prime();warning='';m.change();hud();wake()};
   const local=e=>{
     const r=canvas.getBoundingClientRect();
     return {x:e.clientX-r.left,y:e.clientY-r.top};
@@ -241,6 +243,7 @@
     const {x,y}=local(e);
     if(Math.hypot(x-drag.x,y-drag.y)>7)drag.moved=true;
     if(!drag.moved)return;
+    wake();
     const v=scene.ground(x,y);
     m.aim({x:drag.target.x+v.x-drag.origin.x,z:drag.target.z+v.z-drag.origin.z});
   });
@@ -248,7 +251,7 @@
     if(drag?.id!==e.pointerId)return;
     if(!drag.moved){
       const p=scene.pick(drag.x,drag.y,m);
-      m.aim(p);fx('switch');
+      m.aim(p);fx('switch');wake();
     }
     drag=null;
   });
@@ -258,12 +261,13 @@
     if(thumb!==e.pointerId)return;
     const r=joystick.getBoundingClientRect(),x=e.clientX-r.left-r.width*.5,y=e.clientY-r.top-r.height*.5;
     const ratio=Math.max(1,Math.hypot(x,y)/(r.width*.29));
+    wake();
     stick.x=x/ratio/(r.width*.29);stick.z=y/ratio/(r.width*.29);
     $('knob').style.transform='translate('+(x/ratio*.75)+'px,'+(y/ratio*.75)+'px)';
   }
   joystick.onpointerdown=e=>{
     if(thumb!==null||e.button!==0)return;
-    prime();warning='';thumb=e.pointerId;joystick.setPointerCapture(thumb);steer(e);
+    prime();warning='';thumb=e.pointerId;joystick.setPointerCapture(thumb);steer(e);wake();
   };
   joystick.onpointermove=steer;
   joystick.onlostpointercapture=e=>{
@@ -274,7 +278,7 @@
     const b=$(id);
     b.onpointerdown=e=>{
       if(e.button!==0)return;
-      prime();hoists.set(e.pointerId,dir);b.setPointerCapture(e.pointerId);b.classList.add('pressed');
+      prime();hoists.set(e.pointerId,dir);wake();b.setPointerCapture(e.pointerId);b.classList.add('pressed');
     };
     b.onlostpointercapture=e=>{hoists.delete(e.pointerId);b.classList.remove('pressed')};
     b.onclick=e=>{if(e.detail===0&&m.waiting){m.start();m.y=CraneYard.clamp(m.y+dir*.48,m.clearance,top)}};
@@ -282,7 +286,7 @@
   const actions=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyS','KeyA','KeyD','KeyQ','KeyE','KeyM','Space'];
   window.addEventListener('keydown',e=>{
     if(mode||e.altKey||e.ctrlKey||e.metaKey)return;
-    if(e.key==='Escape'){show('help');return}
+    if(e.key==='Escape'){e.preventDefault();show('help');return}
     if(!actions.includes(e.code))return;
     if(e.code==='Space'&&e.target.matches('button:focus-visible,a:focus-visible')&&e.target!==act)return;
     e.preventDefault();
@@ -291,9 +295,11 @@
     if(e.code==='Space')m.action();
     else if(e.code==='KeyM')m.change();
     else held.add(e.code);
+    wake();
   });
   window.addEventListener('keyup',e=>held.delete(e.code));
-  window.addEventListener('blur',release);
+  window.addEventListener('blur',()=>{blurred=true;pause()});
+  window.addEventListener('focus',()=>{blurred=false;previous=0;wake()});
   window.addEventListener('boopland:languagechange',()=>{
     hud();if(mode)show(mode);resize();
   });
@@ -303,13 +309,20 @@
   }
   window.addEventListener('pagehide',pause);
   document.addEventListener('visibilitychange',()=>{
-    previous=0;if(document.hidden)pause();
+    previous=0;if(document.hidden)pause();else wake();
   });
   const pressed=(a,b)=>Number(held.has(a)||held.has(b));
   let paintAt=0;
-  function frame(now){
+  let scheduled=false,idleTimer=0,blurred=false;
+  function wake(){
+    if(blurred||document.hidden||scheduled)return;
+    if(idleTimer){clearTimeout(idleTimer);idleTimer=0;}
+    scheduled=true;
     requestAnimationFrame(frame);
-    if(mode||document.hidden)return;
+  }
+  function frame(now){
+    scheduled=false;
+    if(mode||blurred||document.hidden)return;
     const delta=previous?Math.min(.1,(now-previous)/1000):0;
     previous=now;
     let dx=stick.x+pressed('ArrowRight','KeyD')-pressed('ArrowLeft','KeyA');
@@ -320,13 +333,20 @@
     const lift=pressed('KeyQ')-pressed('KeyE')+[...hoists.values()].reduce((a,b)=>a+b,0);
     const steps=Math.ceil(delta*120);
     for(let j=0;j<steps;j++)m.step(delta/steps,X,Z,Math.sign(lift));
-    if(m.phase==='free' && !m.hasRail && !m.burst && !lift && !dx && !dz && !m.request &&
-      m.speed<.005 && m.idle>.5 && now-paintAt<(reduced.matches?230:50))return;
+    // A moving rail and the scoring clock still need real simulation time.
+    const settled=m.phase==='free'&&!m.hasRail&&!m.burst&&!lift&&!dx&&!dz&&!m.request&&m.speed<.005&&m.idle>.5;
+    if(settled&&!m.started){
+      if(reduced.matches)previous=0;
+      else idleTimer=setTimeout(wake,45);
+    }else{
+      wake();
+      if(settled&&now-paintAt<(reduced.matches?230:50))return;
+    }
     scene.draw(m,reduced.matches);
     hud();paintAt=now;
   }
   document.body.style.setProperty('--grain','url('+scene.grain.toDataURL()+')');
   load(start??(valid(data.next)&&unlocked(data.next)?data.next:0),data.snapshot);
   new ResizeObserver(resize).observe(canvas);
-  requestAnimationFrame(frame);
+  reduced.addEventListener('change',()=>{scene.draw(m,reduced.matches);wake();});
 })();

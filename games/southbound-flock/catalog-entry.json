@@ -13,11 +13,11 @@
     "de": {"title":"Zug nach Süden","description":"Wechsle die Spitze, nutze Aufwinde und wähle Rastplätze. Bring das Küken und den ganzen Schwarm sicher zum Wintersee."},
     "es": {"title":"Rumbo al sur","description":"Alterna el liderazgo, aprovecha el viento y elige dónde descansar. Guía al pequeño y a toda la bandada hacia el sur."},
     "pt-BR": {"title":"Rumo ao sul","description":"Alterne a liderança, aproveite o vento e escolha onde descansar. Leve o filhote e todo o bando em segurança até o sul."},
-    "vi": {"title":"Chim bay về nam","description":"Đổi chỗ dẫn đầu, cưỡi gió và chọn một nơi để nghỉ ngơi. Đưa con gà con và cả đàn an toàn về phía nam."},
-    "tr": {"title":"Güneye göç","description":"Öncülüğü değiştir, rüzgara bin ve dinlenmek için bir yer seç. Yavru kazık ve bütün sürüsünü güvenle güneye götür."},
-    "id": {"title":"Migrasi ke Selatan","description":"Pertukaran kepemimpinan, mengendarai angin dan memilih tempat untuk beristirahat. Bawa anak ayam dan seluruh kawanan dengan aman ke selatan."},
+    "vi": {"title":"Chim bay về nam","description":"Luân phiên dẫn đàn, tận dụng luồng khí vượt gió mưa. Chọn nơi dừng chân để đưa cả đàn và ngỗng con đến nơi trú đông."},
+    "tr": {"title":"Güneye göç","description":"Lideri değiştirerek hava akımlarından yararlan. Dinlenme yerlerini seç ve yavru kazla birlikte tüm sürüyü kışlağa götür."},
+    "id": {"title":"Migrasi ke Selatan","description":"Ganti pemimpin dan manfaatkan arus udara untuk melewati badai. Pilih tempat istirahat dan antar anak angsa bersama kawanan ke selatan."},
     "zh-TW": {"title":"候鳥南飛","description":"輪換領飛，借氣流穿過風雨。沿途選好棲地，護送小雁一起飛到越冬地。"},
-    "ru": {"title":"Перелёт на юг","description":"Торгуйте с ними, езжайте на ветру и выбирайте место для отдыха. Приведите гусеницы и всю стаю в безопасность на юг."},
-    "it": {"title":"In volo verso sud","description":"Scambia il comando, cavalca il vento e scegli un posto dove riposare. Portate l'agnello e tutto il gregge in salvo a sud."}
+    "ru": {"title":"Перелёт на юг","description":"Меняй ведущего, лови потоки воздуха и проходи через бури. Выбирай места отдыха, чтобы довести всю стаю с гусёнком до зимовки."},
+    "it": {"title":"In volo verso sud","description":"Alterna le oche alla guida e sfrutta le correnti per superare le tempeste. Scegli le soste e porta l’ochetta e lo stormo a svernare a sud."}
   }
 }

@@ -14,3 +14,22 @@ test('mine gates preserve progression and rescue preserves carried items',()=>{c
 test('versioned checksummed saves reject corrupt, malformed and non-finite payloads',()=>{const s=E.create(),raw=E.encode(s);assert.deepEqual(E.decode(raw),s);assert.equal(E.decode(raw.replace('320','321')),null);assert.equal(E.decode('{}'),null);assert.equal(E.decode('x'.repeat(200001)),null);for(const change of [x=>x.inv.wood=-1,x=>x.plots.pop(),x=>x.player.x=NaN,x=>x.day=-1,x=>x.buildings.push('fake'),x=>x.seeds.radish=Infinity,x=>x.animals.push({id:'fake',age:0,bond:0})]){const bad=E.create();change(bad);assert.equal(E.decode(E.encode(bad)),null);}});
 test('all fourteen complete dictionaries have equivalent placeholders',()=>{const ctx={window:{},BooplandI18n:{register(){}}};vm.runInNewContext(fs.readFileSync(require.resolve('../locales.js'),'utf8'),ctx);const d=ctx.window.MossLocales,base=Object.keys(d.en).sort();assert.equal(Object.keys(d).length,14);for(const [lang,dict] of Object.entries(d)){assert.deepEqual(Object.keys(dict).sort(),base,lang);for(const key of base)assert.deepEqual((dict[key].match(/\{\w+\}/g)||[]).sort(),(d.en[key].match(/\{\w+\}/g)||[]).sort(),lang+' '+key);}});
 test('two legal 84-day campaigns reach the ending, all seasons and every mine gate',()=>{for(const route of ['grower','artisan']){const {state:s,trace}=S.run(137,route);assert.equal(s.won,true);assert.equal(s.day,84);assert.equal(s.buildings.length,6);assert.equal(s.mine.best,40);assert.ok(s.bundles.every(Boolean));assert.ok(E.validate(s));assert.deepEqual(E.decode(E.encode(s)),s);assert.ok(trace.length>2000);const before=s.stats.slept;ok(s,{type:'sleep'});assert.equal(s.stats.slept,before+1);assert.equal(s.won,true);}});
+test('watering skips ripe crops, including in a mixed field', () => {
+  const s = E.create();
+  s.buildings = ['bridge', 'well'];
+  while (E.weather(s) === 'rain') s.day++;
+  Object.assign(s.plots[0], {tilled:true, crop:'radish', growth:E.byCrop.radish.days});
+  assert.equal(E.needsWater(s,0), false);
+  const energy = s.energy, time = s.time;
+  assert.equal(E.dispatch(s,{type:'waterAll'}).key, 'nothing');
+  assert.equal(s.energy, energy);
+  assert.equal(s.time, time);
+  Object.assign(s.plots[1], {tilled:true, crop:'radish', growth:1});
+  assert.equal(E.needsWater(s,1), true);
+  assert.equal(E.dispatch(s,{type:'waterAll'}).ok, true);
+  assert.equal(s.plots[0].water, false);
+  assert.equal(s.plots[1].water, true);
+  assert.equal(s.energy, energy-1);
+  assert.equal(s.time, time+2);
+  assert.equal(E.dispatch(s,{type:'plot',index:0}).key, 'harvested');
+});

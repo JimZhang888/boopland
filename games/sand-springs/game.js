@@ -13,18 +13,21 @@ let showing=false, active=null, tapped=false, cursor=null;
 let phase='dig', last=0, carry=0, winAt=0, clock=0, uiKey='', lastDig=0;
 function restore(){
   try{
-    const save=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey));
+    const save=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storageKey));
     if(!Array.isArray(save?.stars))return;
     solved=solved.map((_,i)=>[1,2].includes(save.stars[i])?save.stars[i]:0);
     if(dunes[save.page]&&Number.isInteger(save.page)&&(!save.page||solved[save.page-1]))page=save.page;
   }catch{}
 }
-function save(page){
+function readStars(){
   try{
-    const other=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey))?.stars;
+    const other=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storageKey))?.stars;
     if(Array.isArray(other))solved=solved.map((n,i)=>[1,2].includes(other[i])?Math.max(other[i],n):n);
   }catch{}
-  try{(window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify({stars:solved,page}));}catch{}
+}
+function save(page){
+  readStars();
+  try{(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storageKey,JSON.stringify({stars:solved,page}));}catch{}
 }
 function fit(){
   const b=stage.getBoundingClientRect();
@@ -138,10 +141,10 @@ function rewind(erase=false){
   sim.reset();phase='dig';winAt=lastDig=carry=0;
   sync();
 }
-function enter(i){
+function enter(i,initial=false){
   page=i;level=dunes[i];sim=new Spring(level);
   showing=false;background();rewind(true);
-  save(i);
+  if(!initial)save(i);
 }
 function report(){
   if(sim.won)return [page===dunes.length-1?'all':'bloom',page===dunes.length-1?'levels':'next','next'];
@@ -160,6 +163,7 @@ function report(){
   return [sim.blocked?'stuck':'feed','pause','pause'];
 }
 function sync(){
+  schedule();
   const [msg,label,icon]=report();
   const key=[BooplandI18n.language,page,msg,label,strokes.length,showing,sim.gold].join('|');
   const remaining=(!sim.won && (phase==='run'||phase==='pause'))?100*(1-sim.sent/level.volume):0;
@@ -197,6 +201,12 @@ function advance(){
   if(sim.gold===sim.time)burst(...level.bud,true);
   for(const pot of sim.pots)if(pot.bloom===sim.time)burst(pot.x,pot.y-34,true);
 }
+let scheduled=false;
+function schedule(){
+  if(scheduled||dialog.open||document.hidden)return;
+  scheduled=true;
+  requestAnimationFrame(frame);
+}
 function frame(now){
   const dt=last?Math.min((now-last)*.001,.06):0;
   last=now;
@@ -208,9 +218,11 @@ function frame(now){
       while(carry>=STEP && phase==='run'){advance();carry-=STEP;}
       sync();
     }
-    if(dirty || phase==='run' || motes.length || active!==null || cursor || Math.floor(before*30)!==Math.floor(clock*30))paint(dt);
+    if(quiet || dirty || phase==='run' || motes.length || active!==null || cursor || Math.floor(before*30)!==Math.floor(clock*30))paint(dt);
   }
-  requestAnimationFrame(frame);
+  scheduled=false;
+  if(!quiet||phase==='run')schedule();
+  if(!scheduled)last=0;
 }
 function switchWater(){
   if(sim.won){
@@ -224,6 +236,7 @@ function switchWater(){
 }
 function show(kind){
   const levels=kind==='levels';
+  if(levels)readStars();
   $('#manual').hidden=levels;map.hidden=!levels;
   $('#heading').textContent=t(kind)+(levels?'  ★ '+solved.filter(n=>n===2).length+'/'+dunes.length:'');
   if(levels){
@@ -243,11 +256,12 @@ function show(kind){
       map.append(b);
     });
   }
-  if(!dialog.open)dialog.showModal();
+  if(!dialog.open)dialog.showModal();if(!levels)dialog.scrollTop=0;
 }
 $('#help').onclick=()=>show('help');
 choose.onclick=()=>show('levels');
 $('#close').onclick=()=>dialog.close();
+dialog.addEventListener('close',schedule);
 hint.onclick=()=>{showing=!showing;sync();};
 $('#undo').onclick=()=>{strokes.pop();redraw();rewind();};
 $('#reset').onclick=()=>rewind(true);
@@ -274,7 +288,7 @@ canvas.onpointerdown=e=>{
   if(sim.won||e.button!==0||active!==null)return;
   active=e.pointerId;
   canvas.setPointerCapture(active);
-  cursor=point(e);
+  cursor=point(e);schedule();
   tapped=(e.clientY-canvas.getBoundingClientRect().top)>=canvas.clientHeight*.09 && cursor[1]<=86 && level.taps.some(x=>Math.abs(x-cursor[0])<26);
   if(!tapped)dig(cursor,true);
 };
@@ -290,17 +304,19 @@ canvas.onpointermove=e=>{
 };
 function release(e){
   if(e && active!==e.pointerId)return;
-  active=null;cursor=null;
+  active=null;cursor=null;schedule();
   if(tapped&&e?.type==='pointerup')switchWater();
   tapped=false;
 }
 canvas.onpointercancel=canvas.onpointerup=canvas.onlostpointercapture=release;
 canvas.onkeydown=e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
   if(sim.won||active!==null)return;
   const dir={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
   if(!dir&&e.key!==' '&&e.key!=='Enter')return;
   e.preventDefault();
   if(e.key==='Enter'){if(!e.repeat)switchWater();return;}
+  schedule();
   if(!cursor)cursor=[level.taps[0],83];
   if(dir)cursor=[Math.max(9,Math.min(411,cursor[0]+dir[0]*9)),Math.max(67,Math.min(536,cursor[1]+dir[1]*9))];
   if(e.key===' '||e.shiftKey)dig(cursor,!e.repeat||!strokes.length);
@@ -311,6 +327,5 @@ window.addEventListener('boopland:languagechange',()=>{
   if(dialog.open)show(map.hidden?'help':'levels');
   sync();
 });
-restore();enter(window.BooplandFeed?.pick(dunes.length) ?? page);fit();
+restore();enter(window.BooplandFeed?.pick(dunes.length) ?? page,true);fit();
 new ResizeObserver(fit).observe(stage);
-requestAnimationFrame(frame);

@@ -13,7 +13,7 @@
   let temporary=false;
   function read(){
     try{
-      const raw=JSON.parse((window.BooplandFeed?.storage??localStorage).getItem(storageKey)||'{}');
+      const raw=JSON.parse((window.BooplandFeed?.storage??window.BooplandStorage??localStorage).getItem(storageKey)||'{}');
       if(raw && typeof raw==='object')return raw;
     }catch{temporary=true}
     return {};
@@ -45,7 +45,8 @@
   function persist(){
     try{
       sync();
-      (window.BooplandFeed?.storage??localStorage).setItem(storageKey,JSON.stringify({index,best,runs,muted}));
+      (window.BooplandFeed?.storage??window.BooplandStorage??localStorage).setItem(storageKey,JSON.stringify({index,best,runs,muted}));
+      temporary=false;
     }catch{temporary=true}
   }
 
@@ -149,7 +150,10 @@
     $('under').classList.toggle('blue',!!state.ink);
     art.badge($('under').querySelector('canvas'),f[5],state.ink);
     label($('under'),tr('bottom')+' · '+faceLabel(f[5],state.ink));
-    const previews=f.slice(0,4).flatMap((face,d)=>roll(L,state,d)?[tr('d'+d)+' · '+faceLabel(face,state.ink)]:[]);
+    const previews=[0,1,2,3].flatMap(d=>{
+      const next=roll(L,state,d);
+      return next?[tr('d'+d)+' · '+faceLabel(faces[next.r][5],next.ink)]:[];
+    });
     $('scene').setAttribute('aria-label',[tr('board'),...previews].join(' · '));
     message();
   }

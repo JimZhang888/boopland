@@ -50,7 +50,7 @@ button:enabled:active { transform: translateY(2px) }
   font-weight: 600;
   font-size: 17px;
 }
-.primary:enabled:hover { color: white; background-color: #34513a; transform: translateY(-1px) }
+.primary:enabled:hover { color: white; background-color: #34513a;}
 .primary:disabled { background-color: #cdd5c3; color: #5a6552; border-color: #b9c2ac; box-shadow: none }
 .wide { width: 100%; min-height: 50px }
 .game-shell {
@@ -745,3 +745,17 @@ footer { display: flex; gap: 18px; align-items: center; font-size: 14px }
   .ingredient:not(.extract-button) .drawing { width: min(38%, 7dvh) }
   .ingredient:not(.extract-button) small { position: absolute; top: 3px; left: 3px; font-size: 10px }
 }
+/* Show the live target on the stop control, even while preparing another cup. */
+.extract-button.running.in-zone {
+  background-color:#dcebc9; border-color:#3b5d39; color:#264724;
+  box-shadow:inset 0 0 0 2px #fffced, inset 0 0 0 3px #527444;
+}
+.extract-button.running.in-zone small { color:inherit; }
+.extract-button.running.in-gold {
+  background-color:#ffe097; border-color:#905514; color:#653b12;
+  box-shadow:inset 0 0 0 2px #fffced, inset 0 0 0 4px #c38528;
+}
+@media (max-width:360px) {
+  .ledger span, .ingredient-copy small { font-size:10px; }
+}
+:root:lang(vi) { --hand:"Palatino Linotype","Times New Roman",serif; }

@@ -1,5 +1,30 @@
 (() => {
   'use strict';
+  const localProgress = window.BooplandProgress({
+    merge(next, other, before) {
+      T.levels.forEach((L,i) => {
+        const old=other.pages?.[i], page=next.pages[i];
+        if (!old || typeof old!=='object' || Array.isArray(old)) return;
+        if (!page || JSON.stringify(page)===JSON.stringify(before.pages?.[i])) {
+          next.pages[i]=old;
+          return;
+        }
+        // Measurements in the original and revised physics are independent.
+        const rank=p=>T.stars(L,p.h,p.w)*10000+score(p.h,p.w);
+        function combine(a,b) {
+          const plan=savedPlan(b?.best,L), local=savedPlan(a.best,L);
+          if (plan && (!local || rank(plan)>rank(local) ||
+              (rank(plan)===rank(local) && T.cost(plan.edges)<T.cost(local.edges)))) a.best=plan;
+          const strength=L.free && savedPlan(b?.strongest,L);
+          if (strength && strength.w>(savedPlan(a.strongest,L)?.w??0)) a.strongest=strength;
+        }
+        if (page.physics===2) {
+          if (old.physics===2) combine(page,old);
+          combine(page.legacy??={},old.physics===2?old.legacy:old);
+        } else combine(page,old.physics===2?old.legacy:old);
+      });
+    }
+  });
   const T=Tower, scene=TowerScene, $=id=>document.getElementById(id), board=$('board');
   const t=(key,params)=>BooplandI18n.t('tower.'+key,params);
   const key='boopland-paper-tower-v1', last=T.levels.length-1;
@@ -10,7 +35,7 @@
   let saved={},slot,idx,drag=null,guiding=false,tip=null,open=null,paused=false,speed=1,raf=0;
   let prior=0,remainder=0,keyboard=null,slowSave=false;
   const v={...nullInput(),sim:null,tool:0,guide:null,mark:null};
-  function storage(){return window.BooplandFeed?.storage??localStorage;}
+  function storage(){return window.BooplandFeed?.storage??localProgress;}
   try {
     const data=JSON.parse(storage().getItem(key));
     if(data?.pages && typeof data.pages==='object' && !Array.isArray(data.pages))saved=data;
@@ -18,16 +43,16 @@
   saved.pages??={};
   function persist(){
     saved.index=idx;
-    try{storage().setItem(key,JSON.stringify(saved));}catch{slowSave=true;}
+    try{storage().setItem(key,JSON.stringify(saved));slowSave=false;}catch{slowSave=true;}
   }
-  function validDesign(edges){
-    return Array.isArray(edges)&&edges.length<=T.limit&&edges.every(e=>T.valid(e,v.L))&&T.cost(edges)<=v.L.budget;
+  function validDesign(edges,L=v.L){
+    return Array.isArray(edges)&&edges.length<=T.limit&&edges.every(e=>T.valid(e,L))&&T.cost(edges)<=L.budget;
   }
-  function validLoad(w){
-    return Number.isFinite(w)&&w>0&&(v.L.free||w<=T.challengeLimit);
+  function validLoad(w,L=v.L){
+    return Number.isFinite(w)&&w>0&&(L.free||w<=T.challengeLimit);
   }
-  function savedPlan(plan){
-    return validLoad(plan?.w)&&validDesign(plan.edges)&&plan.h===T.deck(plan.edges)?.y*2?plan:null;
+  function savedPlan(plan,L=v.L){
+    return validLoad(plan?.w,L)&&validDesign(plan.edges,L)&&plan.h===T.deck(plan.edges)?.y*2?plan:null;
   }
   const award=(L,page)=>Math.max(0,...[page?.best,page?.legacy?.best]
     .filter(Boolean).map(p=>T.stars(L,p.h,p.w)));
@@ -40,7 +65,7 @@
     // achievements, but compare new runs only with the same physics.
     const archive=old.physics===2?old.legacy:old;
     const current=old.physics===2?old:{};
-    const history=a=>Array.isArray(a)?a.filter(validDesign).slice(-24):[];
+    const history=a=>Array.isArray(a)?a.filter(edges=>validDesign(edges)).slice(-24):[];
     slot=saved.pages[i]={
       physics:2,
       legacy:{best:savedPlan(archive?.best),strongest:v.L.free?savedPlan(archive?.strongest):null},
@@ -439,7 +464,9 @@
     if(v.sim)return;
     if(['1','2','3','4','x'].includes(k)){select(k==='x'?eraser:Number(k)-1);board.focus();return;}
     if(k.startsWith('arrow')||k==='enter'){
-      e.preventDefault();board.focus();
+      e.preventDefault();
+      if(k==='enter'&&e.repeat)return;
+      board.focus();
       const p=keyboard||[0,0];
       let x=p[0]+(k==='arrowright')-(k==='arrowleft'),y=p[1]+(k==='arrowup')-(k==='arrowdown');
       y=Math.max(0,Math.min(y,v.L.max));
@@ -449,8 +476,10 @@
       }
       keyboard=[Math.max(-5,Math.min(5,x)),y];
       if(k==='enter'){
+        const cursor=keyboard,before=v.edges;
         if(v.tool===eraser)remove(v.edges.findIndex(e=>same(e,keyboard)||same(e.slice(2),keyboard)));
         else point(keyboard);
+        if(before!==v.edges){keyboard=cursor;hover(cursor);}
       }else hover(keyboard);
     }
   });

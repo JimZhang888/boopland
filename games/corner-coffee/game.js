@@ -5,13 +5,20 @@
   const money = n => '¥' + (n / 10).toFixed(n % 10 ? 1 : 0);
   const write = (el, value) => { const text = String(value); if (el.textContent !== text) el.textContent = text; };
   const storageKey = 'boopland-corner-coffee-v1';
+  const storage = window.BooplandProgress();
   const shell = document.querySelector('.game-shell');
   const callLabel = $('call-guest').querySelector('span');
   const compact = window.matchMedia('(max-width: 900px), (max-height: 600px)');
   let game = new E.Game(), storageOK = true, savedAt = 0, message = { key: 'welcome', values: {} };
   let artSignature = '', overlaySignature = '', recipeSignature = '', renderedLanguage = '', lastFrame = 0, lastRender = 0;
-  try { game = E.Game.restore(JSON.parse(localStorage.getItem(storageKey))); } catch { storageOK = false; }
-  function save() { try { localStorage.setItem(storageKey, JSON.stringify(game.snapshot())); storageOK = true; } catch { storageOK = false; } }
+  try { game = E.Game.restore(JSON.parse(storage.getItem(storageKey))); } catch { storageOK = false; }
+  function save(checkpoint = false) {
+    try {
+      if (checkpoint && storage.canCheckpoint?.(storageKey) === false) return;
+      storage.setItem(storageKey, JSON.stringify(game.snapshot()));
+      storageOK = true;
+    } catch { storageOK = false; }
+  }
   function notify(key, values = {}, warning = false) { message = { key, values, warning }; }
   const routeOptions = E.ROUTES.map(route => {
     const button = document.createElement('button'), name = document.createElement('strong'), marks = document.createElement('small');
@@ -218,6 +225,10 @@
       disable(view.button, !game.active || (!running && (!selected || (view.item === 'cup' ? !!cup || game.cupsInUse >= 2 : !cup || cup.extracting || cup.parts.includes('lid') || cup.parts.includes(view.item)) || !s.stock[view.item])));
       view.button.classList.toggle('running', !!running); view.button.classList.toggle('taken', !!cup?.parts.includes(view.item));
       view.button.classList.toggle('next-item', !view.button.disabled && !running && view.item === nextItem);
+      if (view.item === 'espresso') {
+        view.button.classList.toggle('in-zone', !!running && extraction >= low && extraction <= high);
+        view.button.classList.toggle('in-gold', !!running && !!inBand);
+      }
       const action = t(running ? 'stopExtraction' : view.item === 'espresso' ? 'startExtraction' : 'action_' + view.item) + (running && machine ? ' #' + machine.id : '');
       const stock = running ? t('stopHint') : t('stock', { n: s?.stock[view.item] || 0 });
       write(view.label, compact.matches && view.item !== 'espresso' ? t(view.item) : action);
@@ -235,8 +246,9 @@
     write($('save-status'), t(storageOK ? 'saved' : 'memoryOnly')); write($('overlay-save'), t(storageOK ? 'saved' : 'memoryOnly'));
     $('overlay-save').classList.toggle('warning', !storageOK);
     renderOverlay(languageChanged);
+    wake();
   }
-  function pause(value = true) { game.pause(value); lastFrame = 0; save(); render(); }
+  function pause(value = true) { game.pause(value); lastFrame = 0; save(true); render(); }
   $('start').addEventListener('click', () => {
     if (game.state === 'closed') game.nextDay();
     else if (game.state === 'ready') game.start();
@@ -276,17 +288,22 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   window.addEventListener('blur', () => pause()); window.addEventListener('pagehide', () => pause());
   window.addEventListener('boopland:languagechange', render);
+  let framePending = false;
+  function wake() {
+    if (game.active && !framePending) { framePending = true; requestAnimationFrame(frame); }
+  }
   function frame(now) {
     const playing = game.active;
     if (lastFrame && playing) {
       const events = game.tick(Math.min(250, now - lastFrame));
       // Arrival messages never replace a useful recipe/error message.
       for (const event of events) if (event.event !== 'arrived') notify('msg_' + event.event, event, !event.ok || event.event === 'bitter');
-      if (game.state === 'closed' || now - savedAt > 1500) { save(); savedAt = now; }
+      if (game.state === 'closed' || now - savedAt > 1500) { save(true); savedAt = now; }
     }
     lastFrame = now;
     if (playing && (now - lastRender > 60 || !game.active)) { render(); lastRender = now; }
-    requestAnimationFrame(frame);
+    framePending = false;
+    wake();
   }
-  render(); requestAnimationFrame(frame);
+  render();
 })();

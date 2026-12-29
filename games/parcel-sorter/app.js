@@ -20,7 +20,7 @@
   if (window.BooplandFeed) { mode = 'route'; level = window.BooplandFeed.pick(LEVELS.length); }
   function read() {
     let data;
-    try { data = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(SAVE)); }
+    try { data = JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(SAVE)); }
     catch (error) { if (!(error instanceof SyntaxError)) temporary = true; }
     const list = (field, max) => LEVELS.map((_,i) => {
       const value = count(data?.[field]?.[i]);
@@ -58,7 +58,7 @@
       saved.scores[level] = n;
       promoted = rank() > before;
     }
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(SAVE,JSON.stringify(saved)); }
+    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(SAVE,JSON.stringify(saved)); temporary = false; }
     catch { temporary = true; }
   }
   function el(type, text='', cls='', parent) {
@@ -372,6 +372,11 @@
     layout();
     pause.focus({preventScroll:true});
     tone('start');
+    runBelt();
+  }
+  function runBelt() {
+    // Training has no clock or moving parcels. Inputs and resize repaint it directly.
+    if (game.training) return;
     prev = performance.now();
     frameId = requestAnimationFrame(frame);
   }
@@ -386,8 +391,7 @@
       setScreen();
       layout();
       pause.focus({preventScroll:true});
-      prev = performance.now();
-      frameId = requestAnimationFrame(frame);
+      runBelt();
     }
   }
   function flash(message,bad=false) {
@@ -568,6 +572,14 @@
   window.addEventListener('pagehide',leave);
   document.addEventListener('freeze',leave);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();});
+  window.BooplandDay?.onChange(() => {
+    if (game.status==='ready' && mode==='daily' && !card.classList.contains('career')) {
+      const focused=card.contains(document.activeElement)?document.activeElement.id:'';
+      date=dayKey();
+      menu();
+      if(focused)document.getElementById(focused)?.focus();
+    }
+  });
   window.addEventListener('boopland:languagechange',()=>{
     updateSound();
     if (game.status==='running') {flash('');render();}

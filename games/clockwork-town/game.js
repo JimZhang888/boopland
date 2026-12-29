@@ -13,13 +13,13 @@
   const dialog = $('dialog'), content = $('dialog-content');
   let state = E.fresh(), statusKey = 'arrive_yard', modal = '', returnFocus = null;
   let soundEnabled = false, audio = null, saved = true, robotX = 395, mapPage=0;
-  try { state = E.restore(localStorage.getItem(storageKey)); } catch { saved = false; }
+  try { state = E.restore((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storageKey)); } catch { saved = false; }
   statusKey = state.flags.journeyFinished ? 'journeyDone' : J.get(state.room)?'arrive_'+state.room:state.flags.finished?'chapterSixDone':state.room==='tower'&&state.flags.won ? 'lightContinues' : rooms.indexOf(state.room)>=3 ? continuationGoals[E.stage(state)] : 'arrive_' + state.room;
   robotX = roomStarts[state.room];
   const repairs = window.mountClockworkRepairs(()=>state.flags);
 
   function save() {
-    try { localStorage.setItem(storageKey, E.serialize(state)); saved = true; }
+    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storageKey, E.serialize(state)); saved = true; }
     catch { saved = false; }
     $('save-status').removeAttribute('data-i18n');
     $('save-status').textContent = t(saved ? 'saved' : 'saveFailed');
@@ -87,6 +87,7 @@
     });
     $('scene-frame').classList.toggle('using-item', !!state.selected);
     $('object-label').classList.remove('visible');
+    $('object-label').textContent = '';
     sizeScene();
   }
   function renderInventory() {
@@ -226,6 +227,7 @@
     if (!dialog.open) returnFocus = document.activeElement;
     modal = mode; renderDialog();
     if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
   }
   function perform(action) {
     const priorRoom = state.room, oldX = robotX;

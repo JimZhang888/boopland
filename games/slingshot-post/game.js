@@ -4,7 +4,7 @@
   if (window.BooplandFeed) delete $('save-note').dataset.i18n;
   const storageKey='boopland-slingshot-post-v1';
   let stored=null, persistent=true;
-  try { stored=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey)||'null'); } catch { persistent=false; }
+  try { stored=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storageKey)||'null'); } catch { persistent=false; }
   let save=E.cleanSave(stored), game=new E.Game(window.BooplandFeed?.pick(E.LEVELS.length) ?? save.current);
   const canvas=$('game'), scene=new SlingshotScene(canvas,$('stage'));
   let aim={angle:game.level.aim[0],power:game.level.aim[1]}, drag=null, hint='ready', hintValues={}, paused=false;
@@ -12,7 +12,7 @@
 
   function persist() {
     save.current=game.index;
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify(save)); persistent=true; } catch { persistent=false; }
+    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storageKey,JSON.stringify(save)); persistent=true; } catch { persistent=false; }
     $('save-note').textContent=window.BooplandFeed?.saveNote ?? t(persistent?'saved':'unsaved');
     if (!window.BooplandFeed) $('save-note').dataset.i18n=persistent?'saved':'unsaved';
   }
@@ -46,12 +46,12 @@
     const key=replay?'':paused?'pause':game.state==='won'?'won':game.state==='lost'?'lost':'';
     $('overlay').hidden=!key;$('overlay').classList.toggle('paused',key==='pause');
     if(!key){overlayKey='';return;}
-    const final=game.index===E.LEVELS.length-1, practice=game.practice;
+    const final=game.index===E.LEVELS.length-1, complete=final&&save.best.every(Boolean), practice=game.practice;
     $('result-kicker').textContent=t(practice?'practice':'stamp');
     $('result-stamp').textContent=key==='pause'?'Ⅱ':key==='won'?'✓':'↻';
-    $('result-title').textContent=t(key==='pause'?'pauseTitle':key==='lost'?'lostTitle':practice?'delivered':final?'finishTitle':game.shots===1?'perfect':'delivered');
-    $('result-note').textContent=t(key==='pause'?'pauseNote':key==='lost'?game.last.reason:practice?'training':final?'finishNote':'result',
-      {shots:game.shots,stars:final?total():game.stars})+(final&&!practice&&key==='won'?' · '+collection():'');
+    $('result-title').textContent=t(key==='pause'?'pauseTitle':key==='lost'?'lostTitle':practice?'delivered':complete?'finishTitle':game.shots===1?'perfect':'delivered');
+    $('result-note').textContent=t(key==='pause'?'pauseNote':key==='lost'?game.last.reason:practice?'training':complete?'finishNote':'result',
+      {shots:game.shots,stars:complete?total():game.stars})+(final&&!practice&&key==='won'?' · '+collection():'');
     $('result-stars').textContent=key==='won'&&!practice?stars(game.stars)+(game.picked?'  ✦':''):'';
     $('result-main').textContent=t(key==='pause'?'resume':key==='lost'?'retry':practice?'returnRun':final?'replayRoute':'next');
     $('result-retry').hidden=key!=='won';
@@ -157,7 +157,8 @@
     if(paused||$('dialog').open||document.hidden)return;
     if(!replay && !(game.practice&&game.state==='ready')){game.advance(dt);processEvents();}
     draw(dt);
-    if(replay?replay.playing:game.state==='ready'||game.state==='flying'||scene.particles.length)raf=requestAnimationFrame(frame);
+    const moving=game.state==='ready'&&!game.practice&&(!scene.reduced||E.cycle(game.level));
+    if(replay?replay.playing:moving||game.state==='flying'||scene.particles.length)raf=requestAnimationFrame(frame);
   }
   function startLoop() {if(!raf&&!document.hidden&&!paused&&!$('dialog').open){lastTime=performance.now();raf=requestAnimationFrame(frame);}}
   function stopLoop() {cancelAnimationFrame(raf);raf=0;draw();}
@@ -270,15 +271,15 @@
     if(!direct && p.x<230)return;
     event.preventDefault();canvas.focus({preventScroll:true});drag={id:event.pointerId,valid:false,initial:{...aim},x:event.clientX,y:event.clientY,
       scale:scene.scale,unit:direct ? .92 : Math.min(1.6/scene.scale,3.2)};
-    canvas.setPointerCapture(event.pointerId);canvas.classList.add('dragging');$('stage-note').hidden=true;
+    canvas.setPointerCapture(event.pointerId);canvas.classList.add('dragging');$('stage-note').hidden=true;startLoop();
   });
-  canvas.addEventListener('pointermove',event=>{if(drag?.id!==event.pointerId)return;event.preventDefault();updateDrag(event);});
+  canvas.addEventListener('pointermove',event=>{if(drag?.id!==event.pointerId)return;event.preventDefault();updateDrag(event);startLoop();});
   canvas.addEventListener('pointerup',event=>{
     if(drag?.id!==event.pointerId)return;event.preventDefault();updateDrag(event);const shouldLaunch=drag.valid,old=drag;
     drag=null;canvas.classList.remove('dragging');if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);
-    if(shouldLaunch)launch();else{aim=old.initial;setHint('cancelAim');updateUI();}
+    if(shouldLaunch)launch();else{aim=old.initial;setHint('cancelAim');updateUI();startLoop();}
   });
-  canvas.addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId)cancelDrag();});canvas.addEventListener('lostpointercapture',()=>{if(drag)cancelDrag();});
+  canvas.addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId)cancelDrag();});canvas.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)cancelDrag();});
   window.addEventListener('keydown',event=>{
     if($('dialog').open||event.ctrlKey||event.metaKey||event.altKey)return;
     if(replay){

@@ -112,3 +112,4 @@ dialog header {display:flex;align-items:center;justify-content:space-between;mar
   button {transition:none}
   button:hover,button:active {transform:none}
 }
+:root:lang(vi) :is(.topbar h1, h2, #result) { font-family: "Palatino Linotype", "Times New Roman", serif; }

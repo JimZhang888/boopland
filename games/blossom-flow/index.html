@@ -5,12 +5,12 @@
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
  <meta name="theme-color" content="#faf6eb">
  <title>Blossom Flow</title>
- <script src="../../game-loader.js?v=2" data-random-start data-scripts="6"></script>
+ <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="8"></script>
  <link rel="icon" type="image/svg+xml" href="./cover.svg">
  <script defer src="../../analytics.js"></script>
 </head>
 <body>
- <link rel="stylesheet" href="./style.css">
+ <link rel="stylesheet" href="./style.css?v=5a2b76e5d243">
 <main class="shell">
  <header class="topbar">
   <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
@@ -29,7 +29,7 @@
     <div><i data-icon="grid"></i><span id="dimensions"></span></div>
    </div>
    <div class="board-stage" id="board-stage">
-    <div id="board" role="application" tabindex="0" data-i18n-label="blossom.board">
+    <div id="board" role="application" tabindex="0" data-i18n-label="blossom.board" data-drag-input="pointer">
      <svg id="drawing" aria-hidden="true"></svg>
     </div>
    </div>
@@ -75,11 +75,13 @@
  </div>
  <div id="dialog-body"></div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="./locales.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="./locales.js?v=5b9c603871e4"></script>
 <script src="./engine.js"></script>
 <script src="./levels.js"></script>
 <script src="./art.js"></script>
-<script src="./game.js?v=a1b1e3af1702"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="../../assets/game-book.js?v=ead58a2472f9"></script>
+<script src="./game.js?v=955ee3132a74"></script>
 </body>
 </html>

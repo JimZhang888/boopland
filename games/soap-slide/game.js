@@ -13,7 +13,7 @@
   const key = 'boopland:soap-slide:v1';
   let storage, profile;
   try {
-    storage = window.BooplandFeed?.storage ?? localStorage;
+    storage = window.BooplandFeed?.storage ?? window.BooplandProgress();
     profile = JSON.parse(storage.getItem(key));
   } catch { /* A damaged save is treated as an empty one. */ }
   const minimums=[];
@@ -30,7 +30,7 @@
   let index=window.BooplandFeed?.pick(N) ?? (Number.isInteger(profile?.index)&&profile.index>=0&&profile.index<N?profile.index:0);
   let sound=profile?.sound!==false;
   let b, distance, state, par, history, path, page=0, modal='', hint=-1, hover=-1;
-  let pointer=null, slide=null, splash=null, impact=null, queued=-1, settleAt=0;
+  let pointer=null, slide=null, splash=null, impact=null, settleAt=0;
   let cell, padPx, base, width, height, frame=0;
   let context, noSave=!storage;
   const now=()=>performance.now();
@@ -61,12 +61,12 @@
       lastSnapshot=raw;
     } catch { /* Do not adopt corrupt progress. */ }
   }
-  function save(){
+  function save(setting){
     if (!storage) return;
     sync();
     try {
       const raw=JSON.stringify({index,best,traces,sound,finish:won()?path:''});
-      storage.setItem(key,raw);
+      storage.setItem(key,raw,setting);
       lastSnapshot=raw;
       noSave=false;
     } catch { noSave=true; }
@@ -116,7 +116,7 @@
   }
   function resetEffects(){
     pointer=slide=splash=impact=null;
-    hint=hover=queued=-1;
+    hint=hover=-1;
     settleAt=0;
   }
   function undo(){
@@ -136,7 +136,9 @@
   }
   function attempt(d){
     if(modal||document.hidden||won()||dead())return;
-    if(slide){queued=d;return;}
+    // The destination is already committed. Finish its animation before a new swipe
+    // so rapid turns, Undo and Help all see the same path as the player.
+    if(slide)land(now());
     const to=b.slide(state,d);
     if(to===state){
       impact={t:now(),d};pop(126,79,.055,.09);redraw();return;
@@ -147,7 +149,7 @@
     const duration=reduced.matches?0:115+cells*45;
     history.push(state);path+=d;state=to;
     slide={from,to,d,at,duration,cells,clean:b.remaining(from)>b.remaining(to)};
-    hint=hover=queued=-1;impact=splash=null;
+    hint=hover=-1;impact=splash=null;
     traces[index]=won()?'':path;
     if(won()){
       best[index]=Math.min(best[index]||Infinity,path.length);
@@ -169,9 +171,7 @@
     if(won()){
       pop(420,1200,.06,.22,.065);pop(770,1540,.045,.19,.155);
     }
-    const next=queued; queued=-1;
     update();redraw();
-    if(next>=0)attempt(next);
   }
   function symbol(name,className=''){
     const el=document.createElement('canvas');el.width=el.height=128;
@@ -242,7 +242,7 @@
     if(won() && !modal && type!=='result')return;
     if(!modal){
       sync();
-      queued=hover=-1; pointer=null;
+      hover=-1; pointer=null;
       if(slide)land(now());
       impact=splash=null;
       update();paint(now());
@@ -306,7 +306,7 @@
     }
     if(!popup.open)popup.showModal();
     popup.scrollTop=0;
-    const focus=content.querySelector('.primary,[aria-current]')||$('close');
+    const focus=type==='help'?$('close'):content.querySelector('.primary,[aria-current]')||$('close');
     focus.focus({preventScroll:true});
   }
   function close(){
@@ -555,7 +555,7 @@
     sound=!sound;
     if(sound){unlockAudio();pop(540,825,.07,.11);}
     else context?.suspend().catch(()=>{});
-    update();save();
+    update();save('sound');
   };
   $('help').onclick=()=>show('help');
   $('levels').onclick=()=>show('levels');

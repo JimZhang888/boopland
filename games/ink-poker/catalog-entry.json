@@ -13,11 +13,11 @@
     "de": { "title": "Karten & Tinte", "description": "Bilde Kartenkombinationen, kombiniere Stempel und verändere dein Deck für 24 Druckaufträge in acht Etappen." },
     "es": { "title": "Taller de tinta", "description": "Forma manos de póquer, combina sellos y transforma tu mazo en 24 encargos de impresión a lo largo de ocho etapas." },
     "pt-BR": { "title": "Ateliê de tinta", "description": "Monte mãos de pôquer, combine selos e transforme seu baralho em 24 encomendas de impressão por oito etapas." },
-    "vi": {"title":"Xưởng bài mực","description":"Chế tạo bàn poker, kết hợp tem và tái tạo bộ bài của bạn thông qua 24 ủy ban in trên tám giai đoạn."},
-    "tr": {"title":"Mürekkep ve kartlar","description":"Poker ellerini oluştur, damgaları birleştir ve sekiz aşamada 24 baskı komisyonu ile dekinizi yeniden biçimlendirin."},
-    "id": {"title":"Tinta dan Kartu","description":"Buat tangan poker, kombinasi stempel dan bentuk ulang dek Anda melalui 24 komisi cetak di delapan tahap."},
+    "vi": {"title":"Xưởng bài mực","description":"Chọn bộ bài đánh ra, kết hợp con dấu và chỉnh sửa bộ bài để hoàn thành 24 đơn in qua 8 giai đoạn."},
+    "tr": {"title":"Mürekkep ve kartlar","description":"Elini seç, mühür etkilerini birleştir ve desteni değiştir. 8 aşamada 24 baskı siparişini tamamla."},
+    "id": {"title":"Tinta dan Kartu","description":"Pilih kombinasi kartu, gabungkan efek stempel, dan ubah dek untuk memenuhi 24 pesanan cetak dalam 8 tahap."},
     "zh-TW": {"title":"墨牌工坊","description":"挑選牌型、疊加印章、改造牌組，完成八個階段的二十四份印製委託。"},
-    "ru": {"title":"Карты и тушь","description":"Создавайте покерные комбинации, комбинируйте карты и переделайте свою колоду, используя 24 печатных комиссии на восьми этапах."},
-    "it": {"title":"Inchiostro e carte","description":"Crea mani da poker, combina timbri e rimodella il tuo mazzo attraverso 24 commissioni di stampa in otto fasi."}
+    "ru": {"title":"Карты и тушь","description":"Выбирайте комбинации карт, сочетайте печати и меняйте колоду, чтобы выполнить 24 заказа на печать за 8 этапов."},
+    "it": {"title":"Inchiostro e carte","description":"Scegli le combinazioni, somma gli effetti dei timbri e modifica il mazzo per completare 24 commissioni di stampa in 8 fasi."}
   }
 }

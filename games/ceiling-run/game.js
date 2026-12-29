@@ -9,20 +9,25 @@
   const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
   const number=i=>String(i+1).padStart(2,'0');
   const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
+  if(!window.BooplandProgress)return;
+  const book=window.BooplandFeed?.storage ?? window.BooplandProgress();
   function read(){
     let data;
-    try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));}catch{}
+    try{data=JSON.parse(book.getItem(key));}catch{}
     const safe=x=>Number.isSafeInteger(x)&&x>=0?x:0;
     return {at:clamp(safe(data?.at),0,23),audio:data?.audio!==false,best:safe(data?.best),
       stars:Array.from({length:24},(_,i)=>clamp(safe(data?.stars?.[i]),0,3))};
   }
   const saved=read();
-  function save(){
+  function readScores(){
+    const old=read();
+    saved.stars=saved.stars.map((n,i)=>Math.max(n,old.stars[i]));
+    saved.best=Math.max(saved.best,old.best);
+  }
+  function save(setting){
     try{
-      const old=read();
-      saved.stars=saved.stars.map((n,i)=>Math.max(n,old.stars[i]));
-      saved.best=Math.max(saved.best,old.best);
-      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(saved));
+      readScores();
+      book.setItem(key,JSON.stringify(saved),setting);
     }catch{}
   }
   let sound;
@@ -105,7 +110,7 @@
   function flip(){
     if(modal||state==='over')return;
     unlock();
-    if(state==='ready'){state='running';ui();last=performance.now();}
+    if(state==='ready'){state='running';ui();last=performance.now();schedule();}
     run.flip();note(run.to?298:564,.128,run.to?647:281);
     sprinkle(px,py(run.y)+(run.to?1:-1)*38*S,'#fff6cc',6,'dust');
     landing=0;hud();
@@ -315,7 +320,14 @@
       ctx.strokeStyle='#ce5c42';ctx.lineWidth=8*stun;ctx.strokeRect(1,1,width-2,height-2);
     }
   }
+  let scheduled = false;
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(frame);
+  }
   function frame(now){
+    scheduled = false;
     const dt=clamp((now-last)/1000,0,.065);last=now;
     if(!document.hidden&&!modal){
       if(!motion.matches||state==='running')clock+=dt;
@@ -336,10 +348,10 @@
       }
       if(!motion.matches||state==='running'||run.done)draw();
     }
-    requestAnimationFrame(frame);
+    if (!modal && !document.hidden && (!motion.matches || state!=='ready')) schedule();
   }
   function hide(){
-    const was=modal;modal='';returnTo='';
+    const was=modal;modal='';returnTo='';schedule();
     $('veil').hidden=true;
     for(const n of main.children)if(n!==$('veil'))n.inert=false;
     if(was||document.activeElement.matches('button'))canvas.focus({preventScroll:true});
@@ -411,6 +423,7 @@
     const mapAction=()=>action('map','',()=>show('map'));
     let title=which;
     if(which==='map'){
+      readScores();
       title=mode==='practice'?'practice':'map';
       row(saved.stars.filter(Boolean).length+' / 24    ·    ★ '+saved.stars.reduce((a,b)=>a+b,0)+' / 72');
       atlas();
@@ -464,7 +477,7 @@
   $('mapBtn').onclick=()=>show('map');
   $('how').onclick=()=>show(state==='over'?'result':'help');
   $('close').onclick=close;
-  $('audio').onclick=()=>{saved.audio=!saved.audio;unlock();note(580);save();ui();};
+  $('audio').onclick=()=>{saved.audio=!saved.audio;unlock();note(580);save('audio');ui();};
   $('train').onclick=()=>start(level,mode==='practice'?'normal':'practice');
   $('infinite').onclick=()=>start(level,mode==='endless'?'normal':'endless');
   document.addEventListener('keydown',e=>{
@@ -483,10 +496,11 @@
   });
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){pause();sound?.suspend().catch(()=>{});}
-    else{last=performance.now();sound?.resume().catch(()=>{});}
+    else{last=performance.now();schedule();sound?.resume().catch(()=>{});}
   });
   window.addEventListener('pagehide',pause);
   window.addEventListener('boopland:languagechange',()=>{ui();if(modal)show(modal);});
+  motion.addEventListener('change',()=>{draw();schedule()});
   drawIcons();start();new ResizeObserver(resize).observe($('scene'));
-  requestAnimationFrame(frame);
+
 })();

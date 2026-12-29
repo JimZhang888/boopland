@@ -27,7 +27,7 @@
   const key='boopland:penguin-movers:1';
   let index=0,room,p,hist=[],best=rooms.map(()=>0),state='',hint=false,ready=false,drag=null,slide=null,mode='';
   let lastHit=-1e4,lastMove=-1e4,lockedUntil=0,flash='',until=0,step=0,frame=0;
-  const unlocked=()=>best.includes(0)?best.indexOf(0):rooms.length-1;
+  const unlocked=()=>best.reduce((max,n,i)=>n?Math.min(rooms.length-1,i+1):max,0);
   const score=()=>p.bumps===0?3:p.bumps<3?2:p.bumps<5?1:0;
   const now=()=>performance.now();
   const pose=({x,y,a,bumps=0,turned=false,lifted=false})=>({x,y,a,bumps,turned,lifted});
@@ -41,17 +41,17 @@
   function save(){
     if(!ready)return;
     try{
-      const old=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)||'null');
-      if(Array.isArray(old?.best))for(let i=0;i<rooms.length&&[1,2,3].includes(old.best[i]);i++)best[i]=Math.max(old.best[i],best[i]);
+      const old=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key)||'null');
+      if(Array.isArray(old?.best))for(let i=0;i<rooms.length;i++)if([1,2,3].includes(old.best[i]))best[i]=Math.max(old.best[i],best[i]);
     }catch{}
     const won=state==='win';
     const data={index:won?Math.min(index+1,rooms.length-1):index,best,p:won?null:p,hist:won?[]:hist};
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data))}catch{}
+    try{(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key,JSON.stringify(data))}catch{}
   }
   function restore(){
     let data;
-    try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))}catch{}
-    if(Array.isArray(data?.best))for(let i=0;i<rooms.length&&[1,2,3].includes(data.best[i]);i++)best[i]=data.best[i];
+    try{data=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key))}catch{}
+    if(Array.isArray(data?.best))for(let i=0;i<rooms.length;i++)if([1,2,3].includes(data.best[i]))best[i]=data.best[i];
     if(Number.isInteger(data?.index)&&data.index>=0&&data.index<=unlocked())index=data.index;
     if (window.BooplandFeed) index = window.BooplandFeed.pick(rooms.length);
     room=rooms[index];
@@ -306,7 +306,7 @@
     if(Object.hasOwn(controls,k)){
       e.preventDefault();slide=null;play(...controls[k],{});settle();
     }else if(!e.repeat){
-      if(k==='escape')modal('pause');
+      if(k==='escape'){e.preventDefault();modal('pause')}
       if(k==='z')undo();
       if(k==='h')$('#hint').click();
       if(k==='r')load(index);
@@ -325,7 +325,10 @@
   addEventListener('boopland:languagechange',()=>{if(ready){update();if(mode)modal(mode)}});
   const boot=Painter.ready.then(()=>{
     restore();ready=true;Painter.size();update();
-    new ResizeObserver(()=>{Painter.size();drag=null;draw()}).observe($('#floor'));
+    new ResizeObserver(()=>{
+      if(!$('#floor').clientWidth||!$('#floor').clientHeight)return;
+      drag=null;Painter.size();paint(now());draw()
+    }).observe($('#floor'));
   });
   window.BooplandLoader?.waitFor(boot);
 })();

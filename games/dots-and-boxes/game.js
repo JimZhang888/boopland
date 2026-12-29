@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const { newBoard, legal, draw, chooseEdge, outcome } = window.DotsAndBoxes;
   const $ = id => document.getElementById(id);
   const t = (key, values) => BooplandI18n.t(`dots-and-boxes.${key}`, values);
@@ -13,8 +14,10 @@
   const paper=['#dce8b8','#ffdaba'];
   let unlocked=false,stored=true,cleared=[],record={},saved;
   try {
-    unlocked=localStorage.getItem(unlockKey)==='1';
-    const raw=localStorage.getItem(saveKey);
+    unlocked=pageStorage().getItem(unlockKey)==='1';
+  } catch { stored=false; }
+  try {
+    const raw=pageStorage().getItem(saveKey);
     if (raw && raw.length<8192) {
       const data=JSON.parse(raw);
       if (Array.isArray(data?.cleared)) cleared=lessons.map((_,i)=>data.cleared[i]===true);
@@ -22,7 +25,7 @@
           data.record.best>=0 && data.record.best<=13) record={date:data.record.date,best:data.record.best,pass:data.record.pass===true};
       saved=restore(data,unlocked);
     }
-  } catch (error) { stored=error instanceof SyntaxError; }
+  } catch (error) { if (!(error instanceof SyntaxError)) stored=false; }
   let config=saved?.config || standard(),board=saved?.board || start(config),moves=saved?.moves || [];
   let match=config.mode==='match' ? config : standard();
   let pendingTimer,selectedDot=null,focusedEdge=0,invalidPick=false,dialogMode,draft;
@@ -38,8 +41,15 @@
 
   function save() {
     try {
-      if (unlocked) localStorage.setItem(unlockKey,'1');
-      localStorage.setItem(saveKey,JSON.stringify({config,moves,cleared,record}));
+      if (unlocked) pageStorage().setItem(unlockKey,'1');
+      const day=today();
+      let latest;
+      if(config.mode==='daily' && config.date!==day){
+        try {latest=JSON.parse(pageStorage().getItem(saveKey));} catch {}
+        if(latest?.config?.mode==='daily' && latest.config.date===day)return;
+      }
+      const stamp=latest?.record?.date===day ? latest.record : record;
+      pageStorage().setItem(saveKey,JSON.stringify({config,moves,cleared,record:stamp}));
       stored=true;
     } catch { stored=false; }
   }
@@ -449,8 +459,14 @@
     if (drag?.dot!==undefined) dotViews[drag.dot].ring.classList.toggle('selected',Number(drag.dot)===selectedDot);
     drag=null;
   }
-  svg.addEventListener('lostpointercapture',cancelDrag);
-  svg.addEventListener('pointercancel',cancelDrag);
+  // A secondary finger may lose implicit capture on a child without
+  // cancelling the stroke captured by the board.
+  svg.addEventListener('lostpointercapture',e=>{
+    if (e.target===svg && drag?.id===e.pointerId) cancelDrag();
+  });
+  svg.addEventListener('pointercancel',e=>{
+    if (drag?.id===e.pointerId) cancelDrag();
+  });
   svg.addEventListener('pointerup',e=>{
     if (!drag || drag.id!==e.pointerId || !hasHumanTurn() || dialog.open) return;
     const {dot,edge,x,y}=drag;
@@ -475,7 +491,7 @@
     return [edge.x + (edge.vertical ? 0 : .5), edge.y + (edge.vertical ? .5 : 0)];
   }
   svg.addEventListener('keydown', event => {
-    if (!hasHumanTurn() || event.target.dataset.edge === undefined) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || !hasHumanTurn() || event.target.dataset.edge === undefined) return;
     keyboardBoard = true;
     const from = Number(event.target.dataset.edge);
     if (['Enter', ' '].includes(event.key)) {
@@ -627,7 +643,7 @@
     if (['setup','lesson','daily'].includes(dialogMode)) fresh(draft);
   };
   document.addEventListener('keydown',e=>{
-    if (e.key==='Escape' && !dialog.open) {
+    if (e.key==='Escape'&&!e.altKey&&!e.ctrlKey&&!e.metaKey && !dialog.open) {
       e.preventDefault();
       if (cursor!==null) review(null);
       else if (selectedDot!==null || guide) {
@@ -641,6 +657,13 @@
   document.addEventListener('visibilitychange',queueComputer);
   window.addEventListener('pagehide',haltComputer);
   window.addEventListener('pageshow',queueComputer);
+  window.BooplandDay?.onChange(() => {
+    $('daily-mark').textContent=record.date===today() && record.pass?'✓':'';
+    if(dialog.open&&dialogMode==='daily'){
+      draft={mode:'daily',date:today()};
+      renderDialog();
+    }
+  });
   window.addEventListener('boopland:languagechange',()=>cursor!==null?review(cursor):render());
   buildBoard();
   render();

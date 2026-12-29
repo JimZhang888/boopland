@@ -43,7 +43,7 @@ button, .nav {
 }
 button:disabled { cursor: default; opacity: .45; box-shadow: none }
 @media (hover:hover) {
-  button:enabled:hover, .nav:hover { transform: translateY(-2px); border-color: #859d92; background-color: #edf2e8 }
+  button:enabled:hover, .nav:hover { border-color: #859d92; background-color: #edf2e8 }
 }
 button:enabled:active, .nav:active { transform: translateY(1px); box-shadow: none }
 :focus-visible { outline: 2px dashed #97602e; outline-offset: 2px }
@@ -180,10 +180,10 @@ h1 { font: 500 clamp(25px,3.8vh,36px)/1.2 Georgia, var(--display); text-align: c
 .save-note { color: #995233 }
 .save-note:empty { display: none }
 
-dialog {
+dialog {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);
   width: min(510px,calc(100% - 24px));
   padding: 18px 24px 22px;
-  max-height: calc(100dvh - 24px);
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
   overflow: auto;
   background-color: var(--paper);
   color: var(--ink);
@@ -343,4 +343,27 @@ button.primary:enabled:hover, .chapter-tabs .active:enabled:hover { background-c
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
+}
+:root:is(:lang(ru), :lang(fr), :lang(es)) { --display: Georgia, serif; }
+:root:lang(vi) { --display: "Palatino Linotype", "Times New Roman", serif; }
+:root:lang(vi) h1 { font-family: "Palatino Linotype", "Times New Roman", serif; }
+
+/* Keep the heading and close control reachable on short screens. */
+dialog[open]{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+dialog[open] > .dialog-head{flex:none}
+dialog[open] > .reading{min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:6px;margin:0 -4px -4px;padding:0 4px 4px}
+@media(max-height:450px){ :root:lang(ru) #hint{padding-inline:0} }
+@media(max-height:650px){
+  #dialog-body .win-copy p{margin:6px 0;line-height:1.35}
+  .reading:has(.win-copy) #dialog-actions{margin-top:6px;gap:6px}
+}
+@media(max-height:460px) and (min-width:480px){
+  .reading:has(.win-copy){display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,3fr);gap:4px 12px;align-items:center}
+  #dialog-body:has(>.win-copy){display:contents}
+  #dialog-body .win-art{grid-area:1/1;align-self:end}
+  #dialog-body .win-copy{grid-area:1/2/3/3;font-size:13px}
+  #dialog-body .win-number{font-size:18px}
+  #dialog-body .win-copy .quiet{font-size:12px}
+  .reading:has(.win-copy) #dialog-actions{grid-area:2/1;align-self:start;flex-direction:column;align-items:stretch;margin:0}
+  .reading:has(.win-copy) #dialog-actions button{font-size:13px;padding:4px 6px;min-width:0;overflow-wrap:anywhere}
 }

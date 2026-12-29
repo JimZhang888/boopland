@@ -3,7 +3,11 @@
   const E = window.SalvageEngine, I = window.BooplandI18n, $ = id => document.getElementById(id), t = (key, values) => I.t('salvage.' + key, values);
   if (!E || !I || !window.SalvageLocales) return; // Loader handles missing scripts.
   const canvas = $('world'), ctx = canvas.getContext('2d'), KEY = 'boopland-salvage-shift-v1';
-  const memory = new Map();
+  if (!window.BooplandProgress || !window.BooplandBook) return;
+  const storage = window.BooplandBook();
+  const memory = new Map(), pending = new Set();
+  let previousActive;
+  const local = () => window.BooplandStorage ?? localStorage;
   let state, storageFailed=false, corrupted=false;
   const slot=s=>s.mode==='classic'?KEY:KEY+'-'+(s.mode==='daily'?'daily':'job'+s.night);
   const activeKey=KEY+'-active';
@@ -11,12 +15,22 @@
   const label=s=>s.mode==='classic'?t('night',{n:s.night+1})+' · '+t('night'+s.night):
     (s.mode==='daily'?t('daily')+' · ':'')+t('job'+s.night);
   function get(key) {
-    if(memory.has(key)) return memory.get(key);
-    try {return localStorage.getItem(key);}catch{storageFailed=true;return null;}
+    if(pending.has(key)) return memory.get(key);
+    try {return key === activeKey ? local().getItem(key) : storage.getItem(key);}catch{storageFailed=true;return null;}
   }
   function put(key,value) {
     memory.set(key,value);
-    try {localStorage.setItem(key,value);}catch{if(!storageFailed&&state)notice('storageOff'); storageFailed=true;}
+    try {
+      if(key === activeKey) {
+        previousActive = local().getItem(key);
+        local().setItem(key,value);
+      } else storage.setItem(key,value);
+      pending.delete(key);
+      storageFailed = pending.size > 0;
+    } catch {
+      if(!storageFailed&&state) notice('storageOff');
+      pending.add(key); storageFailed=true;
+    }
   }
   function readSlot(key) {
     const raw=get(key);
@@ -39,8 +53,17 @@
   let draft=[], pendingWrap=-1, quiet=true, selection, mapMode=false, modalMode='', noticeUntil=0, lastEvent=state.eventId, lastStatus=state.status,lastSave=0;
   let pressed = new Set(), pad = { x: 0, y: 0 }, width = 0, height = 0, camera = { x: 0, y: 0, scale: 1 }, previousTime = 0;
   const formatTime = n => `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, '0')}`;
+  const pastDaily = () => state.mode==='daily' && state.seed!==today();
   function save() {
-    put(slot(state),E.serialize(state));put(activeKey,slot(state));
+    if(pastDaily())return;
+    const current=slot(state);
+    put(current,E.serialize(state));
+    // Retry a missed mode switch only if this run was saved and no other tab switched modes.
+    if(pending.has(activeKey) && !pending.has(current) && memory.get(activeKey)===current) {
+      try {
+        if(local().getItem(activeKey)===previousActive && local().getItem(current)===memory.get(current)) put(activeKey,current);
+      } catch { storageFailed=true; }
+    }
     if(state.mode!=='classic'&&state.status==='complete') {
       const prev=best(state), stars=E.results(state).stars, time=Math.round(state.elapsed);
       if(!prev||prev.stars<stars||prev.stars===stars&&time<prev.time)
@@ -48,13 +71,34 @@
     }
   }
   function notice(key) { $('notice').textContent = t(key); noticeUntil = performance.now() + 3600; $('notice').classList.add('visible'); }
-  function clearInput() { pressed.clear(); pad = { x: 0, y: 0 }; }
+  const padInputs = new Map();
+  function setPad(source, direction) {
+    if (direction) padInputs.set(source, direction);
+    else padInputs.delete(source);
+    const held = new Set(padInputs.values());
+    pad.x = Number(held.has('1,0')) - Number(held.has('-1,0'));
+    pad.y = Number(held.has('0,1')) - Number(held.has('0,-1'));
+  }
+  function clearInput() { pressed.clear(); padInputs.clear(); pad = { x: 0, y: 0 }; }
   function el(tag, text, className) { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (className) n.className = className; return n; }
   function button(key, action, primary = false) {
     const b = el('button', t(key), primary ? 'primary' : ''); b.addEventListener('click', action); return b;
   }
   function closeModal() { $('modal-layer').hidden = true; modalMode = ''; clearInput(); canvas.focus({ preventScroll: true }); }
-  function resume() { previousTime=0; E.start(state); closeModal(); save(); updateHUD(); }
+  let firstResume = state.status==='paused';
+  function resume() {
+    if(firstResume){
+      firstResume=false;
+      const latest=readSlot(slot(state));
+      if(!storageFailed){
+        state=latest || (state.mode==='classic'?E.create(state.seed):E.restart(state));
+        lastEvent=state.eventId;lastStatus=state.status;
+        if(!['paused','ready'].includes(state.status)){updateHUD();mainModal();return;}
+      }
+    }
+    if(!pastDaily())put(activeKey,slot(state));
+    previousTime=0; E.start(state); closeModal(); save(); updateHUD(); schedule();
+  }
   const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
   const itemName=i=>t(E.TYPES[i.type].key);
   function art(key) {
@@ -94,12 +138,13 @@
     if(state.warnings>=2) body.append(el('p',t('guide4'),'small'));
   }
   function enter(s,play=false) {
-    if(slot(s)!==slot(state)) save();
+    firstResume=false;
     state=s; mapMode=false; lastEvent=s.eventId; lastStatus=s.status;
     noticeUntil=0; $('notice').classList.remove('visible');
     facing='idle'; left=false;flash=null;
+    schedule();
     if(play) resume();
-    else {save(); updateHUD(); showModal(s.status==='ready'?'welcome':s.status);}
+    else {if(!pastDaily())put(activeKey,slot(state)); save(); updateHUD(); showModal(s.status==='ready'?'welcome':s.status);}
   }
   function mainModal() {showModal(state.status==='ready'?'welcome':state.status);}
   function board(body,actions) {
@@ -277,7 +322,8 @@
         const list=el('div',undefined,'guide-list');
         ['wagon','vase','crate','rover','clock'].forEach((icon,i)=>list.append(art(icon),el('p',t('guide'+(i+1)))));
         body.append(list,el('hr'));
-        for(const key of ['routeHint','wrapHint','terrain','brief','keyHint','saveInfo'])paragraph(key,'small');
+        for(const key of ['routeHint','wrapHint','terrain','brief','keyHint'])paragraph(key,'small');
+        if(!pastDaily())paragraph('saveInfo','small');
         actions.append(button('close',()=>state.status==='paused'?resume():mainModal(),true));
       }
       if(corrupted)body.prepend(el('p',t('corrupt'),'warning'));
@@ -327,6 +373,9 @@
       } else actions.append(button('new', () => enter(E.create((Date.now() ^ state.seed) >>> 0)), true));
       }
     }
+    if(pastDaily() && ['help','paused','complete','lost'].includes(mode)) {
+      body.prepend(el('p',state.seed+' · '+I.t('common.sessionOnly'),'small'));
+    }
     body.scrollTop = 0;
     $('pause').disabled=mode!=='paused';
     requestAnimationFrame(() => actions.querySelector('button')?.focus({ preventScroll: true }));
@@ -357,8 +406,21 @@
   $('brake').addEventListener('click', () => { if (state.status === 'active') { state.cautious = !state.cautious; save(); updateHUD(); } });
   $('map').addEventListener('click', () => { mapMode = !mapMode; updateHUD(); });
   document.querySelectorAll('[data-move]').forEach(b => {
-    b.addEventListener('pointerdown', e => { if (state.status !== 'active') return; e.preventDefault(); b.setPointerCapture(e.pointerId); const [x, y] = b.dataset.move.split(',').map(Number); pad = { x, y }; });
-    for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(name, () => { pad = { x: 0, y: 0 }; });
+    b.addEventListener('pointerdown', e => {
+      if (state.status !== 'active') return;
+      e.preventDefault(); b.setPointerCapture(e.pointerId);
+      setPad(e.pointerId, b.dataset.move);
+    });
+    for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      b.addEventListener(name, e => setPad(e.pointerId));
+    }
+    b.addEventListener('keydown',e=>{
+      if(state.status!=='active'||e.ctrlKey||e.altKey||e.metaKey||!['Enter','Space'].includes(e.code))return;
+      e.preventDefault();
+      if(!e.repeat)setPad(e.code,b.dataset.move);
+    });
+    b.addEventListener('keyup',e=>{if(['Enter','Space'].includes(e.code))setPad(e.code);});
+    b.addEventListener('blur',()=>{for(const key of ['Enter','Space'])setPad(key);});
   });
   canvas.addEventListener('pointerdown', e => {
     if (state.status !== 'active') return;
@@ -371,13 +433,15 @@
     canvas.focus({ preventScroll: true });
   });
   document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'Tab' && !$('modal-layer').hidden) {
       const nodes = [$('modal-actions').querySelector('button'), ...$('modal-content').querySelectorAll('button:not(:disabled)'), ...$('modal-actions').querySelectorAll('button'), document.querySelector('.back')].filter(Boolean);
       const unique = [...new Set(nodes)], index = unique.indexOf(document.activeElement);
       e.preventDefault(); unique[(index + (e.shiftKey ? -1 : 1) + unique.length) % unique.length].focus(); return;
     }
-    if (e.code === 'Escape') { e.preventDefault(); if(modalMode==='brief')showModal('board');else if(modalMode==='board'||modalMode==='restart'||modalMode==='helpLost'||modalMode==='help'&&state.status!=='paused')mainModal();else if(['paused','active'].includes(state.status))pauseGame(); return; }
-    if (state.status !== 'active' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.code === 'Escape') { e.preventDefault(); if (e.repeat) return; if(modalMode==='brief')showModal('board');else if(modalMode==='board'||modalMode==='restart'||modalMode==='helpLost'||modalMode==='help'&&state.status!=='paused')mainModal();else if(['paused','active'].includes(state.status))pauseGame(); return; }
+    if (state.status !== 'active' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) ||
+        (e.code === 'Space' && e.target.closest?.('button,a'))) return;
     if (['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD'].includes(e.code)) { e.preventDefault(); pressed.add(e.code); }
     if (!e.repeat) {
       if (e.code === 'KeyR') openPlan();
@@ -457,7 +521,7 @@
   for (const key of [...collectibles, 'floor', 'rover', 'crate', 'idle', 'walk', 'north', 'south', 'wagon', 'drawer', 'trunk', 'grate']) {
     const image = new Image();
     stock[key] = image;
-    image.onload = () => { floorGrid = null; };
+    image.onload = () => { floorGrid = null; schedule(); };
     image.src = key === 'floor' ? './floor.webp' : './salvage-' + key + '.webp';
   }
 
@@ -748,7 +812,14 @@
     ctx.fillStyle='#596b4910';for(let y=7;y<height;y+=13)for(let x=(y%19);x<width;x+=21)ctx.fillRect(x,y,1,1);
   }
   let hudTime=0;
+  let scheduled = false;
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(frame);
+  }
   function frame(now){
+    scheduled = false;
     const dt=previousTime?Math.min((now-previousTime)/1000,.05):0;previousTime=now;
     const x=pad.x+Number(pressed.has('KeyD')||pressed.has('ArrowRight'))-Number(pressed.has('KeyA')||pressed.has('ArrowLeft'));
     const y=pad.y+Number(pressed.has('KeyS')||pressed.has('ArrowDown'))-Number(pressed.has('KeyW')||pressed.has('ArrowUp'));
@@ -757,11 +828,21 @@
     if(now-lastSave>3000&&state.status==='active'){save();lastSave=now;}
     if(noticeUntil && now>noticeUntil){noticeUntil=0;$('notice').classList.remove('visible');}
     if(state.status==='active'||floorGrid!==state.grid||Math.round(width)!==canvas.clientWidth||Math.round(height)!==canvas.clientHeight)draw();
-    requestAnimationFrame(frame);
+    if (state.status === 'active') schedule();
   }
+  window.BooplandDay?.onChange(()=>{
+    if(modalMode==='board')showModal('board');
+    else if(pastDaily() && ['paused','help'].includes(modalMode))showModal(modalMode);
+    else if(modalMode==='brief' && selection?.mode==='daily') {
+      const date=today();
+      selection=E.dispatch(date%5,selection.gear,date);
+      showModal('brief');
+    }
+  });
   window.addEventListener('boopland:languagechange',()=>{I.apply();updateHUD();if(modalMode)showModal(modalMode);document.querySelector('.move-pad').setAttribute('aria-label',t('move'));});
+  new ResizeObserver(schedule).observe(canvas);
   document.querySelector('.move-pad').setAttribute('aria-label',t('move'));
-  updateHUD();showModal(state.status==='ready'?'welcome':state.status==='paused'?'paused':state.status);requestAnimationFrame(frame);
+  updateHUD();showModal(state.status==='ready'?'welcome':state.status==='paused'?'paused':state.status);schedule();
   // Read-only diagnostic snapshots allow tests to verify the UI without changing rules.
   window.SalvageGame=Object.freeze({ snapshot:()=>JSON.parse(E.serialize(state)), worldToScreen:(x,y)=>({x:(x-camera.x)*camera.scale,y:(y-camera.y)*camera.scale}), storageKey:KEY });
 })();

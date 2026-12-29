@@ -81,10 +81,14 @@
   }
   mount({
     count: 10,
+    animating: () => (!data.two && s.field.m.length % 2 === 1) || T - s.at < 0.35,
     init() {
+      // These two layouts need a small rotation so a three-star margin
+      // is attainable against the same opponent. Socket positions stay fixed.
+      const offset = L === 4 ? -0.005 : L === 9 ? 0.02 : 0;
       s.field = {
         stars: seq(7, (i) => {
-          let a = (i * tau) / 7 + L * 0.23,
+          let a = (i * tau) / 7 + L * 0.23 + offset,
             r = (i % 2 === 0 ? 49 : 134) + R() * 5;
           return { x: 210 + r * sin(a), y: 220 - r * cos(a) };
         }),

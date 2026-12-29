@@ -168,6 +168,20 @@
     [-24, -24, 90],
     [0, 0, 0],
   ];
+  function matchArea(b, targets) {
+    // One move can use the whole digit. Two alternatives are always on
+    // opposite sides. Only 8 offers three, including the middle crossbar.
+    if (targets.length === 1) return q(-56, -60, 112, 120, 'transparent', 2, N);
+    if (!targets.includes(6)) return q(b === 1 ? 0 : -56, -60, 56, 120, 'transparent', 1, N);
+    // Split along the diagonals between the lit sticks. The three regions
+    // share boundaries without one rectangle swallowing another's corners.
+    const regions = {
+      1: 'M-3 -60H56V-2H22L-3 -27Z',
+      4: 'M3 60H-56V2H-22L3 27Z',
+      6: 'M-56 -60H-3V-27L22 -2H56V60H3V27L-22 2H-56Z',
+    };
+    return d(regions[b], 'transparent', N);
+  }
   function stick(active = false) {
     return (
       q(-19, -4, 38, 8, '#733f281a', 4, N) +
@@ -316,18 +330,10 @@
         choice || !targets.length
           ? ''
           : targets
-              .map((b, k) => {
-                const split = targets.length === 1 ? [-56, -60, 112, 120] : bars[b];
-                let [x, y, w, h] = split;
-                if (h == null) {
-                  w = b === 6 ? 28 : 42;
-                  h = 42;
-                  x -= w / 2;
-                  y -= h / 2;
-                }
+              .map((b) => {
                 return token(
                   b + col * 7,
-                  q(x, y, w, h, 'transparent', 1, N),
+                  matchArea(b, targets),
                   tr(cols[col]) +
                     ' ' +
                     initial[col] +
@@ -392,13 +398,16 @@
       const v = r.masks.indexOf(r.masks[initial[col]] ^ (1 << (k % 7)));
       return [
         'key' + (i + 1),
-        '<span class="change"><svg viewBox="-30 -30 60 60">' +
+        '<span class="change"><svg viewBox="-37 -33 70 66">' +
           symbol(col, 0, 0, 0.95) +
           '</svg><span>' +
           initial[col] +
           '→' +
           v +
           '</span></span>',
+        false,
+        false,
+        tr(cols[col]) + ' ' + initial[col] + ' → ' + v,
       ];
     });
     const note =

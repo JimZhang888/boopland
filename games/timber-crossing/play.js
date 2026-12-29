@@ -10,9 +10,9 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const board=$('game'),ctx=board.getContext('2d'),dialog=$('sheet');
   const valid=i=>Number.isInteger(i)&&i>=0&&i<count;
-  const storage=()=>window.BooplandFeed?.storage??localStorage;
+  const storage=window.BooplandFeed?.storage??window.BooplandProgress({ scores:{best:'min'}, levels:['pages'] });
   let saved=null;
-  try {saved=JSON.parse(storage().getItem(storageKey));} catch {}
+  try {saved=JSON.parse(storage.getItem(storageKey));} catch {}
   let index=window.BooplandFeed?.pick(count)??(valid(saved?.index)?saved.index:0);
   const pars=book.map((l,i)=>saved?.best?.[i]?T.guide(l)(l.start).length:null);
   const best=book.map((l,i)=>{
@@ -39,12 +39,12 @@
   let lv,solve,state,info,history,motion,geo,stack,focus=null,hint=null,notice=null;
   let raf,then,clock=0,lastDraw=-100,dirty=true,dialogType='',scaleX=1,scaleY=1;
   let pendingSave=false;
-  const save=(changed=false)=>{
+  const save=(changed=false,setting)=>{
     pendingSave=pendingSave||changed;
     // A stale tab must not overwrite a newer run just because it was hidden.
     if(!pendingSave)return;
     try{
-      storage().setItem(storageKey,JSON.stringify({index,best,pages,sound:enabled}));
+      storage.setItem(storageKey,JSON.stringify({index,best,pages,sound:enabled}),setting);
       pendingSave=false;
     }catch{}
   };
@@ -250,7 +250,10 @@
     $('tip').hidden=win||!!fail;$('tip').disabled=!!motion;
     $('watch').hidden=!fail;
     $('onward').hidden=!win;
-    const title=word(index===count-1?'shuffle':'next');
+    const target=index===count-1?nextLevel()+1:0;
+    const title=target?'↻ '+word('level',{n:target}):word('next');
+    if(target)$('onward').dataset.loop=String(target);
+    else delete $('onward').dataset.loop;
     $('onward').querySelector('span').textContent=title;
     $('onward').setAttribute('aria-label',title);
     $('onward').title=title;
@@ -326,9 +329,9 @@
     if(!raf&&(motion||!reduced.matches))raf=requestAnimationFrame(loop);
     if(!raf)then=null;
   }
-  function lifecycle(){
+  function lifecycle(e){
     cancelAnimationFrame(raf);raf=0;then=null;
-    if(document.hidden||dialog.open){
+    if(document.hidden||e?.type==='blur'||dialog.open){
       if(audio?.state==='running')audio.suspend().catch(()=>{});
       save();
     }else{
@@ -374,7 +377,7 @@
     }
   }
   function show(type){
-    dialogType=type;fillSheet();dialog.showModal();dialog.scrollTop=0;lifecycle();
+    dialogType=type;fillSheet();dialog.showModal();dialog.querySelectorAll('section').forEach(page=>page.scrollTop=0);lifecycle();
   }
   function arrow(key){
     if(!idle())return;
@@ -411,7 +414,7 @@
     enabled=!enabled;
     if(enabled){enableAudio();knock();}
     else if(audio)audio.suspend().catch(()=>{});
-    audioLabel();save(true);
+    audioLabel();save(true,'sound');
   };
   window.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey)return;
@@ -419,7 +422,7 @@
     if(dialog.open){if(k==='p')dialog.close();return;}
     if(e.repeat&&!e.key.startsWith('Arrow'))return;
     if(e.key.startsWith('Arrow')){e.preventDefault();arrow(e.key);return;}
-    if(k==='p'||k==='?'||k==='escape')show('help');
+    if(k==='p'||k==='?'||k==='escape'){e.preventDefault();show('help')}
     else if(k==='z')undo();
     else if(k==='r')enter(index,true);
     else if(k==='h')suggest();
@@ -437,6 +440,8 @@
     save();cancelAnimationFrame(raf);
     if(audio?.state==='running')audio.suspend().catch(()=>{});
   });
+  window.addEventListener('blur',lifecycle);
+  window.addEventListener('focus',lifecycle);
   document.addEventListener('visibilitychange',lifecycle);
   reduced.addEventListener?.('change',redraw);
   window.addEventListener('pageshow',lifecycle);

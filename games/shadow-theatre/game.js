@@ -35,7 +35,7 @@
   }
   function read(){
     let raw;
-    try{raw=(window.BooplandFeed?.storage ?? localStorage).getItem(idKey);}catch{memoryOnly=true;return;}
+    try{raw=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(idKey);}catch{memoryOnly=true;return;}
     try{
       const saved=JSON.parse(raw);
       if(!saved||typeof saved!=='object')return;
@@ -68,7 +68,7 @@
   function save(){
     db.drafts[key()]={frame:(edit?.before||actors).map(pack),moves,history:history.slice(-24),sel:selected,assisted};
     db.index=index;
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(idKey,JSON.stringify(db));}catch{memoryOnly=true;}
+    try{(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(idKey,JSON.stringify(db));memoryOnly=false;}catch{memoryOnly=true;}
   }
   // Two identical butterflies can exchange roles without changing the result.
   function assigned(team,targets){
@@ -266,7 +266,7 @@
   // gestures so a fast drag cannot consume the following button tap.
   screen.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
   screen.addEventListener('pointerdown',e=>{
-    if(edit||!free()||e.button!==0)return;
+    if(edit||!free()||e.button!==0||!e.isPrimary)return;
     const p=world(e),g=S.grip(actors[selected]),touch=e.pointerType==='touch';
     const rotate=!point&&g&&gap(p,g)*mapping.k<=(touch?16:11)&&gap(p,g)<gap(p,actors[selected]);
     if(!rotate&&!point){
@@ -297,7 +297,7 @@
     const [dx,dy]=dirs[key],a=actors[selected];shift(a.x+dx*step,a.y+dy*step);dirty=true;redraw();
   }
   screen.addEventListener('keydown',e=>{
-    if(!dirs[e.key]||!free()||edit&&edit.type!=='keys')return;
+    if(e.ctrlKey||e.metaKey||e.altKey||!dirs[e.key]||!free()||edit&&edit.type!=='keys')return;
     e.preventDefault();if(!edit)begin('keys');nudge(e.key,e.shiftKey?1:5);
   });
   screen.addEventListener('keyup',e=>{if(dirs[e.key]&&edit?.type==='keys')finish();});
@@ -309,16 +309,31 @@
   for(const field of ['distance','angle']){
     const input=$(field);
     input.addEventListener('pointerdown',e=>{
-      if(!begin(field,e)){e.preventDefault();return;}
+      if(!e.isPrimary||!begin(field,e)){e.preventDefault();return;}
+      if(e.pointerType==='touch')edit.startX=e.clientX;
       input.setPointerCapture(e.pointerId);
     });
-    input.addEventListener('input',()=>{
+    function updateField(){
       if((!edit&&!begin(field))||edit?.type!==field){values();return;}
       const a=actors[selected],src=edit.before[selected];
       a[field]=Number(input.value);a.x=src.x;a.y=src.y;confine(a);values();dirty=true;redraw();
-    });
+    }
+    input.addEventListener('input',updateField);
     input.addEventListener('change',()=>{if(edit?.type===field&&edit.id==null)finish();});
-    input.addEventListener('pointerup',e=>{if(edit?.type===field&&edit.id===e.pointerId)finish();});
+    input.addEventListener('pointerup',e=>{
+      if(edit?.type!==field||edit.id!==e.pointerId)return;
+      // Some touch browsers send pointer moves below their range drag
+      // threshold but leave the value unchanged. Honour that fine adjustment.
+      if(edit.startX!=null && actors[selected][field]===edit.before[selected][field]){
+        const dx=e.clientX-edit.startX;
+        if(Math.abs(dx)>=3){
+          const travel=Math.max(1,input.getBoundingClientRect().width-16);
+          input.valueAsNumber+=Math.round(dx*(input.max-input.min)/travel);
+          updateField();
+        }
+      }
+      finish();
+    });
   }
   for(const el of [screen,$('angle'),$('distance')])for(const event of ['pointercancel','lostpointercapture'])
     el.addEventListener(event,e=>{if(edit?.id===e.pointerId)cancel();});
@@ -522,10 +537,12 @@
   $('close').onclick=dismiss;
   $('veil').onclick=e=>{if(e.target===$('veil'))dismiss();};
   window.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){
+    if(e.key==='Escape'&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
       if(modal)dismiss();else if(edit)cancel();else if(reel)stop();else panel('pause');
     }
-    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();}
+    if(!modal&&!reel&&!e.altKey&&!e.shiftKey&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){
+      e.preventDefault();undo();
+    }
   });
   function localize(){
     for(const b of document.querySelectorAll('[data-key]')){

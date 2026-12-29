@@ -1,49 +1,49 @@
 {
   "title": "林间帐篷",
-  "description": "一棵树，一顶帐篷。用行列线索走过 24 片林地，享受安静的逻辑露营。",
+  "description": "一棵树，一顶帐篷。圈出候选，沿行列线索解开 60 片林地，每天还有新营地。",
   "path": "./games/tent-camp/index.html",
   "category": "益智",
   "color": "#fdeed8",
   "locales": {
     "en": {
       "title": "Woodland Tents",
-      "description": "One tree, one tent. Follow row and column clues through 24 clearings of quiet logic."
+      "description": "Pair tents with trees in 60 clearings and a daily puzzle. Tap a clue to explore your options."
     },
     "ja": {
       "title": "森のテント",
-      "description": "木にひとつ、テントをひとつ。行と列のヒントを頼りに、24 の広場で静かな論理パズルを。"
+      "description": "木とテントを一つずつペアに。数字で候補を絞って、60の広場と日替わりの問題に挑戦。"
     },
     "ko": {
       "title": "숲속 텐트",
-      "description": "나무 하나에 텐트 하나. 행과 열의 단서로 24개 공터를 완성하는 고요한 논리 퍼즐."
+      "description": "나무마다 텐트를 하나씩. 숫자로 후보를 좁히며 공터 60곳과 오늘의 퍼즐을 풀어 보세요."
     },
     "fr": {
       "title": "Tentes en forêt",
-      "description": "Un arbre, une tente. Suivez les indices des lignes et colonnes dans 24 clairières paisibles."
+      "description": "Une tente par arbre. Explorez les cases possibles dans 60 clairières et un défi quotidien."
     },
     "de": {
       "title": "Waldzelte",
-      "description": "Ein Baum, ein Zelt. Löse mit Reihen- und Spaltenhinweisen 24 ruhige Waldlichtungen."
+      "description": "Ein Zelt pro Baum. Prüfe mögliche Plätze auf 60 Lichtungen und im Tagesrätsel."
     },
     "es": {
       "title": "Tiendas del bosque",
-      "description": "Un árbol, una tienda. Sigue las pistas de filas y columnas por 24 claros de lógica tranquila."
+      "description": "Una tienda por árbol. Sigue los números en 60 claros y en el reto diario."
     },
     "pt-BR": {
       "title": "Barracas na floresta",
-      "description": "Uma árvore, uma barraca. Siga as pistas de linhas e colunas por 24 clareiras de lógica tranquila."
+      "description": "Uma barraca por árvore. Siga as pistas em 60 clareiras e no desafio diário."
     },
     "vi": {
       "title": "Cắm trại trong rừng",
-      "description": "Cặp lều với cây cối trong 60 khu rừng và một câu đố hàng ngày. Nhấn vào một gợi ý để khám phá các lựa chọn của bạn."
+      "description": "Mỗi cây một lều. Khoanh các ô có thể đặt lều, dựa vào gợi ý hàng cột để giải 60 khu rừng và một trại mới mỗi ngày."
     },
     "tr": {
       "title": "Orman çadırları",
-      "description": "Çadırları 60 açıklıkta ağaçlarla eşleştir ve günlük bir puzzle yap. Seçeneklerinizi incelemek için bir ipucuna dokun."
+      "description": "Her ağaca bir çadır kur. Aday kareleri işaretle, satır ve sütun ipuçlarıyla 60 ormanı ve her gün yeni bir kampı çöz."
     },
     "id": {
       "title": "Tenda Hutan",
-      "description": "Pair tenda dengan pohon di 60 clearings dan teka-teki sehari-hari. Tekan petunjuk untuk menjelajahi pilihan Anda."
+      "description": "Satu pohon, satu tenda. Tandai petak calon tenda dan ikuti petunjuk baris serta kolom di 60 hutan dan satu perkemahan baru tiap hari."
     },
     "zh-TW": {
       "title": "林間帳篷",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Палатки в лесу",
-      "description": "Пары палаток с деревьями в 60 полянах и ежедневной головоломке. Нажмите на подсказку, чтобы изучить свои варианты."
+      "description": "Каждому дереву нужна палатка. Отмечайте возможные места и сверяйтесь с числами в рядах и столбцах. 60 лесных полян и новый лагерь каждый день."
     },
     "it": {
       "title": "Tende nel bosco",
-      "description": "Abbina le tende con gli alberi in 60 radure e un puzzle giornaliero. Tocca un indizio per esplorare le opzioni."
+      "description": "Una tenda per ogni albero. Cerchia le possibili caselle e usa gli indizi di righe e colonne in 60 boschi e in un nuovo campeggio ogni giorno."
     }
   },
   "cover": "./games/tent-camp/cover-art-v2.webp"

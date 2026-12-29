@@ -51,7 +51,12 @@
   }
   function apply(s, m) {
     const a = swap(s, m);
-    if (a.used === s.limit) a.end = battle(a).won ? 1 : -1;
+    if (a.used === s.limit) {
+      const result = battle(a);
+      a.end = result.won ? 1 : -1;
+      // The last frame also belongs to a restored game or a review.
+      a.final = result.frames.at(-1);
+    }
     return a;
   }
   function hint(s) {
@@ -195,7 +200,6 @@
     animate(s, a) {
       if (!a.end) return [];
       let { frames } = rules.battle(a);
-      a.final = frames.at(-1);
       return frames.map(f => ({ ...f, ms: 510, order: a.order }));
     },
     tutorial: s => unit(s, 0, 86, 65, 0.8) + unit(s, 1, 200, 65, 0.8) + unit(s, 2, 314, 65, 0.8),

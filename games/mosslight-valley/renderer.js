@@ -80,7 +80,16 @@
       const short=this.h<300;const zoom=short?Math.min(1.6,Math.max(1,this.w/512)):this.w<520?2:Math.min(3,Math.max(1.6,Math.max(this.w/512,this.h/352))); 
       const {x:oldX,y:oldY,zoom:oldZoom}=this.camera;
       this.camera.zoom=zoom;const vw=this.w/zoom,vh=this.h/zoom;
-      this.camera.x=vw>=512?(512-vw)/2:Math.max(0,Math.min(512-vw,s.player.x-vw/2));this.camera.y=vh>=352?(352-vh)/2:Math.max(0,Math.min(352-vh,s.player.y-vh*.62));
+      this.camera.x=vw>=512?(512-vw)/2:Math.max(0,Math.min(512-vw,s.player.x-vw/2));
+      // Frame the first row and the farmer together after waking up, even
+      // on a short phone. Follow freely again as the farmer walks away.
+      let top=s.player.y-vh*.62;
+      if(s.zone==='farm'&&vh<300){
+        const first=this.plotPoint(0).y-(short?8:62)/zoom;
+        const bottom=s.player.y-vh+(short?40:42)/zoom;
+        top=Math.min(top,Math.max(first,bottom));
+      }
+      this.camera.y=vh>=352?(352-vh)/2:Math.max(0,Math.min(352-vh,top));
       const c=this.ctx;c.setTransform(this.dpr,0,0,this.dpr,0,0);c.fillStyle=p.grass;c.fillRect(0,0,this.w,this.h);c.imageSmoothingEnabled=false;c.drawImage(this.buffer,-this.camera.x*zoom,-this.camera.y*zoom,512*zoom,352*zoom);
       if(oldX!==this.camera.x||oldY!==this.camera.y||oldZoom!==zoom||this.viewW!==this.w||this.viewH!==this.h){
         this.viewW=this.w;this.viewH=this.h;this.onHotspot?.();

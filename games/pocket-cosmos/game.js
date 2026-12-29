@@ -10,12 +10,34 @@
   const slots={}, undo={}, particles=[];
   let aim=null, popup='', inspected, message='', tone='', until=0, emotion='', emotionEnd=0;
   let fit=0,w=0,h=0,dpr=1,scale=1,cx=0,cy=0,sky,clock=0,then=0,acc=0,frameId=0,dirty=true,saveTime=0;
-  let paintLayer=null, inkCount=0, inkHead=null;
+  let paintLayer=null, inkCount=0, inkHead=null, idleTimer=0, away=false;
+  function wake() {
+    clearTimeout(idleTimer);
+    if(!frameId && !away && !document.hidden && !dialog.open) frameId=requestAnimationFrame(tick);
+  }
+  function invalidate() { dirty=true;wake(); }
+  reduced.addEventListener('change',invalidate);
   const write=(el,v)=>{ if (el.textContent!==v) el.textContent=v; };
   const label=(el,key,values)=>{ el.title=t(key,values); el.setAttribute('aria-label',el.title); };
+  const tabSave = window.BooplandProgress({
+    merge(next, other, before) {
+      if (other.version !== 1) return;
+      // Starting the next tier outranks finishing the previous one. A deliberate
+      // undo or restart is still allowed when the other page only changed speed.
+      const progressOf = v => v ? v.level * 2 + Number(!!v.done) : -1;
+      for (const mode of MODES) {
+        const a = next.slots[mode], b = other.slots?.[mode];
+        if (!b || !restore(b, mode)) continue;
+        // Keep the entire orbit and its trails together, including completed tiers.
+        const earned = progressOf(b) > Math.max(progressOf(a), progressOf(before.slots?.[mode]));
+        if (earned || JSON.stringify(a) === JSON.stringify(before.slots?.[mode])) next.slots[mode] = b;
+      }
+      if (next.speed === before.speed && speeds.includes(other.speed)) next.speed = other.speed;
+    }
+  });
   function load() {
     let raw;
-    try { raw=JSON.parse(localStorage.getItem(KEY)); } catch { noStorage=true; }
+    try { raw=JSON.parse(tabSave.getItem(KEY)); } catch { noStorage=true; }
     if(raw?.version===1) {
       for(const mode of MODES) {
         const state=restore(raw.slots?.[mode],mode);
@@ -31,13 +53,13 @@
     if(!force && !changed) return;
     const out={version:1,mode:s.mode,paused,speed,slots:{}};
     for(const mode of Object.keys(slots)) out.slots[mode]=pack(slots[mode]);
-    try { localStorage.setItem(KEY, JSON.stringify(out)); noStorage=false; }
+    try { tabSave.setItem(KEY, JSON.stringify(out)); noStorage=false; }
     catch { noStorage=true; }
     changed=false;
   }
   function cancel() {
     if (aim && canvas.hasPointerCapture(aim.id)) canvas.releasePointerCapture(aim.id);
-    aim=null; dirty=true;
+    aim=null; invalidate();
   }
   function checkpoint() {
     const history=undo[s.mode] ||= [];
@@ -49,7 +71,7 @@
     paintLayer=null; acc=0; scale=fit/frameRadius(); sync(); save(true);
   }
   function sync() {
-    dirty=true;
+    invalidate();
     write($('mode').querySelector('span'),t(s.mode));
     $('mode').setAttribute('aria-label',t('modes')+' · '+t(s.mode));
     $('undo').disabled=!undo[s.mode]?.length;
@@ -67,7 +89,7 @@
     status();
   }
   function notify(key,mood='',duration=2.3) {
-    message=key; tone=mood; until=performance.now()+duration*1000; dirty=true;
+    message=key; tone=mood; until=performance.now()+duration*1000; invalidate();
   }
   function status() {
     let goal='',hint='',color='';
@@ -164,7 +186,7 @@
     }
     const length=Math.min(unit/v,Math.min(w,h)*.43/(Math.hypot(vel.vx,vel.vy)||1))/scale;
     a.arrow={x:vel.vx*length,y:vel.vy*length};
-    status();dirty=true;
+    status();invalidate();
   }
   function release(e) {
     if(!aim || aim.id!==e.pointerId) return;
@@ -179,7 +201,7 @@
     } else {
       s.bodies.push(shot); s.color=(s.color+1)%colors.length;
     }
-    s.inkBreak=true;s.help=false;
+    s.inkBreak=true;s.help=false;then=performance.now();
     burst(shot,shot.color,'born');
     if(s.mode==='life' && guess.result==='orbit' && !inBelt(shot)) notify('belt','gold');
     else notify(guess.result==='orbit'?'success':guess.result,guess.result==='orbit'?'good':'gold',1.4);
@@ -229,13 +251,28 @@
     if(emotion && clock>emotionEnd) emotion='';
     if(message && now>=until) { message=''; dirty=true; }
     if(dirty) { status();draw();dirty=false; }
-    frameId=requestAnimationFrame(tick);
+    frameId=0;
+    if(dialog.open || away || document.hidden) return;
+    if(paused || aim) {
+      if(message) idleTimer=setTimeout(wake,Math.max(0,until-now));
+      return;
+    }
+    // Keep the introductory orbit in real time with the same fixed steps.
+    if(!s.bodies.length && s.mode!=='twin' && !particles.length && !emotion && Math.abs(scale-fit/frameRadius())<=.0005) {
+      save();
+      if(!reduced.matches) idleTimer=setTimeout(wake,38);
+      else if(message) idleTimer=setTimeout(wake,Math.max(0,until-now));
+    } else if(s.help && speed===1 && !particles.length) idleTimer=setTimeout(wake,reduced.matches?35:21);
+    else wake();
+  }
+  function suspend() {
+    away=true;
+    cancelAnimationFrame(frameId);frameId=0;
+    cancel();save(true);
   }
   function visibility() {
-    cancelAnimationFrame(frameId);
-    cancel();acc=0;then=performance.now();
-    if(document.hidden) save(true);
-    else frameId=requestAnimationFrame(tick);
+    if(document.hidden){suspend();return}
+    away=false;cancel();acc=0;then=performance.now();
   }
   function curve(ctx,points,from,to,stroke,width,alpha=1) {
     if(to-from<2) return;
@@ -378,7 +415,7 @@
     return img;
   }
   function close() {
-    dialog.close(); popup='';then=performance.now();dirty=true;
+    dialog.close(); popup='';then=performance.now();invalidate();
   }
   function show(which) {
     cancel();popup=which;
@@ -453,10 +490,10 @@
       action(t('modes'),()=>show('modes'),'');
     }
     if(!dialog.open) dialog.showModal();
-    dialog.scrollTop=0;
+    $('content').scrollTop=0;
   }
   function pause() {
-    cancel(); paused=!paused; message=''; sync(); save(true);
+    cancel(); paused=!paused; then=performance.now();message=''; sync(); save(true);
   }
   function rewind() {
     if(!undo[s.mode]?.length) return;
@@ -507,9 +544,10 @@
   });
   window.addEventListener('boopland:languagechange',()=>{sync(); if(popup) show(popup);});
   document.addEventListener('visibilitychange',visibility);
-  window.addEventListener('pagehide',()=>{ cancelAnimationFrame(frameId); cancel();save(true); });
+  window.addEventListener('pagehide',suspend);
   window.addEventListener('pageshow',visibility);
-  window.addEventListener('blur',cancel);
+  window.addEventListener('blur',suspend);
+  window.addEventListener('focus',visibility);
   window.addEventListener('resize',resize);
   new ResizeObserver(resize).observe(canvas);
   resize();sync();visibility();

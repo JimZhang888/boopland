@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="title">拉我一把！</title>
-<script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+<script src="../../game-loader.js?v=2.1" data-random-start data-scripts="6"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=374045135f94">
 <svg aria-hidden="true" style="position:absolute;width:0;height:0">
 <defs>
 <symbol id="back" viewBox="0 0 24 24"><path d="M10 4 2 12l8 7M3 12q11 -1 19 1"/></symbol>
@@ -47,11 +47,11 @@
       <div class="clock"><svg><use href="#timer"/></svg><b id="time"></b></div>
     </div>
     <div id="field">
-      <canvas id="stage" data-i18n-label="guide1"></canvas>
+      <canvas id="stage" data-i18n-label="guide1" data-drag-input="pointer"></canvas>
       <div id="praise" aria-live="polite"></div>
     </div>
     <div id="hint" role="status"></div>
-    <div class="pads">
+    <div class="pads" data-drag-input="pointer">
       <button id="red" class="pad" aria-keyshortcuts="A"><canvas width="168" height="168"></canvas><span></span><kbd>A</kbd></button>
       <button id="blue" class="pad" aria-keyshortcuts="L"><canvas width="168" height="168"></canvas><span></span><kbd>L</kbd></button>
     </div>
@@ -64,10 +64,11 @@
     </section>
   </div>
 </main>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="words.js?v=390836b021cf"></script>
 <script src="swing.js"></script>
 <script src="paint.js"></script>
-<script src="game.js"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="game.js?v=2159436dd16a"></script>
 </body>
 </html>

@@ -1,5 +1,14 @@
 (() => {
  'use strict';
+  const localProgress = window.BooplandProgress({
+    merge(next, other, before) {
+      for (let i=0; i<2*N; i++) {
+        const path=other.paths?.[i], best=other.best?.[i];
+        if (path!=null && next.paths[i]===before.paths?.[i] && replay(make(i),path)) next.paths[i]=path;
+        if (best && (!next.best[i] || best.length<next.best[i].length) && replay(make(i),best)?.at(-1)?.won) next.best[i]=best;
+      }
+    }
+  });
  const E=window.Cottage, A=window.CottageArt, I=window.BooplandI18n, t=I.t;
  const $=id=>document.getElementById(id), sheet=$('sheet'), N=E.levels.length;
  const icon=(name,d=1)=>'<i>'+A.svg(A.turn(d,A.icons[name]))+'</i>';
@@ -12,7 +21,9 @@
    if(typeof path!=='string' || path.length>50000) return null;
    const states=[l.start];
    for(const c of path){
-     const s=l.move(states.at(-1),E.arrows.indexOf(c));
+     const d=E.arrows.indexOf(c);
+     if(d<0)return null;
+     const s=l.move(states.at(-1),d);
      if(s.error) return null;
      states.push(s);
    }
@@ -20,7 +31,7 @@
  }
  const make=n=>E.level(E.levels[n%N],n>=N);
  try {
-   storage=window.BooplandFeed?.storage ?? localStorage;
+   storage=window.BooplandFeed?.storage ?? localProgress;
    const raw=JSON.parse(storage.getItem(storeKey));
    if(raw){
      if(Number.isInteger(raw.cur)&&raw.cur>=0&&raw.cur<2*N) save.cur=raw.cur;
@@ -282,7 +293,8 @@
      }
      c.append(box);
      c.insertAdjacentHTML('beforeend','<p>'+t('cleared',{n:total(tab),m:N})+'</p><small>'+icon('star')+t('starHelp')+'</small>');
-     if(window.BooplandFeed)c.insertAdjacentHTML('beforeend','<small>'+window.BooplandFeed.saveNote+'</small>');
+     const notice=(window.BooplandFeed??window.BooplandStorage)?.saveNote;
+    if(notice)c.insertAdjacentHTML('beforeend','<small>'+notice+'</small>');
    }else if(type==='help'){
      const lines=[['mouse','control'],['house','rule'],['flag','exit'],['star','starHelp']];
      if(L.items.some(i=>i.c==='K'))lines.push(['key','keyTip']);
@@ -306,7 +318,7 @@
      buttons([...(all?[]:[[page?'base':'picnic',()=>switchTo(level()+(1-page)*N),'',page?'house':'cheese']]),['levels',openLevels,'','grid']]);
    }
    if(!sheet.open)sheet.showModal();
-   sheet.scrollTop=0;
+   sheet.querySelector('#content').scrollTop=0;
  }
  function openLevels(){tab=+L.picnic;show('levels');}
  $('close').onclick=()=>sheet.close();

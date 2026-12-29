@@ -2,7 +2,9 @@
 :root{
   --ink:#293f35; --muted:#647161; --line:#d7c9ac; --paper:#fcf6e6; --rust:#a23e26;
   --green:#315b49; --leaf:#436953; --milk:#fffaed; --gold:#efc47e;
-  --grain:url("./paper.svg"); --display:Georgia,"KaiTi","STKaiti","Kaiti SC","Yu Mincho",serif;
+  /* Keep the repeated paper texture local to the stylesheet, including on file://. */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3Cg stroke='%23979b88' opacity='.09' stroke-width='.6'%3E%3Cpath d='m16 14 11-1m57 22 8 1m57 49 13-1M23 114l7 1m53 40 10-1m72 17 5-1'/%3E%3C/g%3E%3C/svg%3E");
+  --display:Georgia,"KaiTi","STKaiti","Kaiti SC","Yu Mincho",serif;
   --num:Georgia,"Times New Roman",serif;
   color:var(--ink); background:#f6efde var(--grain);
   font:16px/1.42 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
@@ -383,3 +385,4 @@ button:enabled:active{transform:translateY(1px)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+:root:lang(vi) { --display: "Palatino Linotype", "Times New Roman", serif; }

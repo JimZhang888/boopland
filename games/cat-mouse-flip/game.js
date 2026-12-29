@@ -1,6 +1,6 @@
 (() => {
   'use strict'
-  const R = window.FlipRules, {levels,calendar,duel} = window.FlipLevels
+  const R = window.FlipRules, {levels,calendar,duel,legacyDuel} = window.FlipLevels
   const $ = id => document.getElementById(id)
   const t = (key,vars) => BooplandI18n.t('cat-mouse-flip.'+key,vars)
   const icon = id => '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#'+id+'"/></svg>'
@@ -22,20 +22,54 @@
     const d = new Date()
     return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000
   }
+  const validLine = v => Array.isArray(v) && v.length<=R.cap &&
+    v.every(x=>Number.isInteger(x)&&x>=0&&x<225)
+  const isMatch = k=>/^(a[012]|local)$/.test(k)
+  // A saved move needs its own starting position, including after undo.
+  function opening(data,k) {
+    const v=data?.openings?.[k]
+    if (v===1 || v===2) return v
+    return data?.lines?.[k]?.length ? 1 : 2
+  }
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    merge(next, other, before) {
+      const solved = Array.isArray(other.done) ?
+        other.done.filter(i => Number.isInteger(i) && i >= 0 && i < levels.length) : []
+      next.done = [...new Set([...solved, ...next.done])]
+      const newDaily = other.day !== next.day && other.day === dayNumber()
+      if (newDaily) {
+        next.day = other.day
+        next.dailyDone = other.dailyDone === true
+        if (validLine(other.lines?.daily)) next.lines.daily = other.lines.daily
+        else delete next.lines.daily
+      } else if (other.day === next.day && other.dailyDone === true) next.dailyDone = true
+      for (const [k,v] of Object.entries(other.lines || {})) {
+        if (!/^(p\d{1,2}|a[012]|daily|local)$/.test(k) || k === 'daily' && (newDaily || next.day !== other.day)) continue
+        if (!validLine(v) || !next.lines) continue
+        if (isMatch(k) && opening(next,k)!==opening(before,k)) continue
+        if (JSON.stringify(next.lines[k] || []) === JSON.stringify(before.lines?.[k] || [])) {
+          next.lines[k] = v
+          if (isMatch(k)) next.openings[k]=opening(other,k)
+        }
+      }
+    }
+  });
   function read() {
     let raw
-    try {raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey))}
+    try {raw=JSON.parse(tabSave.getItem(storageKey))}
     catch {raw=null}
     const valid = n=>Number.isInteger(n)&&n>=0&&n<levels.length
     const index = window.BooplandFeed?.pick(levels.length) ?? (valid(raw?.level)?raw.level:0)
-    const lines = {}
+    const lines = {}, openings = {}
     for (const [k,v] of Object.entries(raw?.lines||{})) {
-      if (/^(p\d{1,2}|a[012]|daily|local)$/.test(k) && Array.isArray(v) && v.length<=R.cap &&
-        v.every(x=>Number.isInteger(x)&&x>=0&&x<225)) lines[k]=v
+      if (/^(p\d{1,2}|a[012]|daily|local)$/.test(k) && validLine(v)) {
+        lines[k]=v
+        if (isMatch(k)) openings[k]=opening(raw,k)
+      }
     }
     const day=dayNumber()
     if (raw?.day!==day) delete lines.daily
-    return {level:index,day,lines,mode:modes.includes(raw?.mode)?raw.mode:'puzzle',
+    return {level:index,day,lines,openings,mode:modes.includes(raw?.mode)?raw.mode:'puzzle',
       skill:[0,1,2].includes(raw?.skill)?raw.skill:1,sound:raw?.sound!==false,
       done:Array.isArray(raw?.done)?[...new Set(raw.done.filter(valid))]:[],
       dailyDone:raw?.dailyDone===true&&raw?.day===day}
@@ -57,14 +91,14 @@
   const machine=()=>!watching()&&save.mode!=='local'&&position().side===(trial?-trial.player:-1)&&!position().end
   const history=()=>currentLine().map(f=>f.key)
   const depth=()=>2*limit-currentLine().length
-  function store() {
+  function store(setting) {
     save.lines[key]=line.slice(1).map(f=>f.m.i*15+f.m.j)
     // All moves are persisted at commit time. A late pagehide must not
     // overwrite a newer save from a second tab with our unchanged snapshot.
     const data=JSON.stringify(save)
     if (data===persisted) return
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,data)
+      tabSave.setItem(storageKey,data,setting)
       persisted=data
       temporary=false
     } catch {temporary=true}
@@ -74,7 +108,7 @@
   }
   function clearSelection(){selected=-1;hint=null;note=''}
   function stopReview(){review=null;trial=null;auto=false;clearSelection()}
-  function start(mode=save.mode) {
+  function start(mode=save.mode,retry=false) {
     clearTimeout(timer)
     stopReview()
     pendingEnd=false
@@ -84,17 +118,20 @@
       key='p'+save.level
       ;[limit,a]=levels[save.level]
     } else if (mode==='daily') {
-      if (save.day!==dayNumber()) {
-        save.day=dayNumber()
-        save.dailyDone=false
-        delete save.lines.daily
+      if (!retry && save.day!==dayNumber()) {
+        const latest=read()
+        save.day=latest.day
+        save.dailyDone=latest.dailyDone
+        if(latest.lines.daily)save.lines.daily=latest.lines.daily
+        else delete save.lines.daily
       }
       key='daily'
       ;[limit,a]=calendar[save.day%calendar.length]
       if (Math.floor(save.day/calendar.length)%2) a=a.slice().reverse()
     } else {
       key=mode==='ai'?'a'+save.skill:'local'
-      a=duel
+      save.openings[key]=retry?2:opening(save,key)
+      a=save.openings[key]===1?legacyDuel:duel
       limit=0
     }
     // Reconstruct only legal prefixes. No arbitrary board or result is trusted.
@@ -428,7 +465,7 @@
     $('heading').textContent=title
     $('content').innerHTML=html
     if (!panel.open) panel.showModal()
-    panel.scrollTop=0
+    panel.querySelector('#content').scrollTop=0
   }
   function closePanel(){
     if (panel.open) panel.close()
@@ -438,7 +475,7 @@
   }
   function restart(){
     delete save.lines[key]
-    start()
+    start(save.mode,true)
   }
   $('close').onclick=closePanel
   panel.addEventListener('cancel',e=>{e.preventDefault();closePanel()})
@@ -471,7 +508,7 @@
   $('sound').onclick=()=>{
     save.sound=!save.sound
     if (save.sound) {unlock();tap()}
-    store()
+    store('sound')
     if (!busy) paint()
   }
   for (const b of document.querySelectorAll('[data-mode]')) b.onclick=()=>{

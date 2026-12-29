@@ -73,7 +73,7 @@ h1{position:absolute;left:50%;transform:translateX(-50%);width:48%}
 #tip{min-height:68px;padding:0 3px}
 }
 @media(max-height:460px) and (orientation:landscape) {
-main{padding-top:2px;padding-bottom:4px;gap:2px;grid-template-columns:minmax(0,1fr) clamp(232px,41vw,315px)}
+main{padding-top:max(2px,env(safe-area-inset-top));padding-bottom:max(4px,env(safe-area-inset-bottom));gap:2px;grid-template-columns:minmax(0,1fr) clamp(232px,41vw,315px)}
 header a span{display:none}
 h1{font-size:19px;width:70%}
 aside {gap:6px}
@@ -108,4 +108,27 @@ dialog[open]{animation:open .15s ease-out}
   #flies:not(.airborne) g:nth-of-type(2) use {animation-delay:-1.4s}
   #flies:not(.airborne) g:nth-of-type(3) use {animation-delay:-.7s}
   @keyframes bob {to{translate:0 -6px}}
+}
+:root:is(:lang(ru), :lang(tr), :lang(de), :lang(es)) :is(h1,h2,dialog .prize){font-family:Georgia,serif}
+@media (min-width:500px) and (max-height:500px){
+ dialog:has(.harvest){max-height:94dvh;width:min(94vw,620px);padding-bottom:9px}
+ dialog:has(.harvest) header{padding-block:3px}
+ #page:has(.harvest){display:grid;grid-template-columns:1fr 1.1fr;gap:14px;align-items:start;padding-top:6px;font-size:14px}
+ .harvest .shopline{font-size:17px}
+ .harvest .row{gap:5px;padding-block:4px}
+ .harvest .row>svg{max-height:33px;max-width:33px}
+ .outlook p{margin:4px 0;line-height:1.3}
+ .outlook .prize,.harvest .prize{padding:6px 2px;margin:3px 0;font-size:17px;line-height:1.15}
+ .outlook .flowers{gap:4px;margin:3px 0}
+ .outlook .full{margin-top:6px}
+}
+@media(max-width:499px) and (max-height:650px){
+ dialog:has(.harvest){max-height:94dvh;padding-bottom:10px}
+ dialog:has(.harvest) header{padding-block:6px}
+ .harvest .row{padding-block:5px}
+ .outlook p{margin-block:5px}
+ .outlook .prize,.harvest .prize{padding:8px 5px;margin-block:6px;font-size:19px}
+}
+@media(max-height:550px) and (orientation:landscape){
+  #book:lang(tr){flex-basis:18px}
 }

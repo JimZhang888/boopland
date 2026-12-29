@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#e4e9de">
   <title>Salvage Shift</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="6"></script>
   <link rel="icon" type="image/svg+xml" href="cover.svg">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=e3154c994b46">
 <main class="shell">
   <header class="topbar">
     <a class="back" href="../../games.html" data-i18n="common.back">Back to the lobby</a>
@@ -26,7 +26,7 @@
     <div><span data-i18n="salvage.time">Time</span><strong id="time-value"></strong></div>
   </section>
   <section class="stage" id="stage">
-    <canvas id="world" tabindex="0" data-i18n-label="salvage.canvasLabel"></canvas>
+    <canvas id="world" data-drag-input="pointer" tabindex="0" data-i18n-label="salvage.canvasLabel"></canvas>
     <div class="map-caption">
       <button id="plan" data-i18n="salvage.plan">Route</button>
       <span id="location-label"></span>
@@ -60,9 +60,11 @@
     <div class="modal-actions" id="modal-actions"></div>
   </section>
 </div>
-<script src="../../i18n.js"></script>
-<script src="locales.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="locales.js?v=6ae934b8d17c"></script>
 <script src="engine.js"></script>
-<script src="game.js"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="../../assets/game-book.js?v=ead58a2472f9"></script>
+<script src="game.js?v=a2746a1d2b4b"></script>
 </body>
 </html>

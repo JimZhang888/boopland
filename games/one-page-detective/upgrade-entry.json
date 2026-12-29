@@ -8,11 +8,11 @@
     "de": {"description": "Sechs Beweise, zwei Widersprüche. Löse zwölf Rätsel und ziehe danach einen Zufallsfall."},
     "es": {"description": "Seis pistas, dos contradicciones. Resuelve doce misterios y prueba un caso al azar."},
     "pt-BR": {"description": "Seis pistas, duas contradições. Resolva doze mistérios e sorteie outro caso."},
-    "vi": {"description":"Sáu manh mối, hai mâu thuẫn. Theo dấu bằng chứng qua 12 bí ẩn, sau đó vẽ một trường hợp ngẫu nhiên."},
-    "tr": {"description":"Altı ipucu, iki çelişki. 12 gizemle kanıtları takip edin, sonra rastgele bir dava çıkarın."},
+    "vi": {"description":"Xem sáu vật chứng, tìm hai điểm mâu thuẫn. Xâu chuỗi suy luận để phá 12 vụ án rồi rút một hồ sơ ngẫu nhiên."},
+    "tr": {"description":"Altı delili incele, iki çelişki bul. İpuçlarını birleştirerek 12 olayı çöz, sonra rastgele bir dosya çek."},
     "id": {"description":"Enam petunjuk, dua kontradiksi. Ikuti bukti melalui 12 misteri, lalu ambil kasus acak."},
     "zh-TW": {"description":"查六件物證，找兩處矛盾。沿著推理鏈解開十二宗小案，再抽一份隨機案卷。"},
-    "ru": {"description":"Шесть ключей, два противоречия. Следуйте за доказательствами через двенадцать загадок, а затем выберите случайное дело."},
-    "it": {"description":"Sei indizi, due contraddizioni. Segui le prove attraverso dodici misteri, poi disegna un caso casuale."}
+    "ru": {"description":"Изучите шесть улик и найдите два противоречия. Свяжите факты, раскройте 12 дел и возьмите случайное досье."},
+    "it": {"description":"Esamina sei reperti e trova due contraddizioni. Collega gli indizi per risolvere 12 casi, poi estrai un fascicolo a caso."}
   }
 }

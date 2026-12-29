@@ -88,10 +88,17 @@ for(const game of games) {
     for(const file of ['analytics.js','i18n.js']){
       assert.equal(files.filter(([,url])=>url.split('?')[0]==='../../'+file).length,1);
     }
+    const progress=path.resolve(root,'assets/game-progress.js');
+    const source=src=>path.resolve(root,folder,src.split('?')[0]);
+    const shared=files.filter(([,src])=>source(src)===progress);
+    assert.equal(shared.length,1,'共用存档模块只加载一次');
+    assert.equal(shared[0],files.at(-2),'存档模块紧邻游戏主脚本之前');
+    assert.doesNotMatch(shared[0][0],/\b(?:async|defer)\b/i);
+    assert.equal(path.dirname(source(files.at(-1)[1])),path.resolve(root,folder));
     for(const [,src] of files){
       assert.doesNotMatch(src,/^(?:[a-z]+:|\/)/i);
-      const file=path.resolve(root,folder,src.split('?')[0]);
-      assert(path.dirname(file)===root||file.startsWith(path.resolve(root,folder)+path.sep));
+      const file=source(src);
+      assert(file===progress||path.dirname(file)===root||file.startsWith(path.resolve(root,folder)+path.sep));
       new vm.Script(read(file),{filename:src});
     }
     assert.match(html,/href=["']\.\.\/\.\.\/games\.html/);

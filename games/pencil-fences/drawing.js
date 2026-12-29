@@ -211,7 +211,7 @@ function fieldDrawing(board, callbacks) {
     }
   }
   board.addEventListener('pointerdown',e=>{
-    if (drag || !e.isPrimary) { cancel(); return; }
+    if (drag || !e.isPrimary) return;
     if (callbacks.locked() || ![0,2].includes(e.button)) return;
     const start=point(e), {id,post}=hit(start);
     if (id==null && !post) return;
@@ -245,7 +245,9 @@ function fieldDrawing(board, callbacks) {
     write(before);
   });
   board.addEventListener('pointerleave',()=>{ if(!drag) light(); });
-  for (const event of ['pointercancel','lostpointercapture']) board.addEventListener(event,()=>{if(drag)cancel();});
+  for (const event of ['pointercancel','lostpointercapture']) board.addEventListener(event,e=>{
+    if (drag?.pointer===e.pointerId && (event==='pointercancel'||e.target===board)) cancel();
+  });
   board.addEventListener('contextmenu',e=>e.preventDefault());
   board.addEventListener('focusin',e=>{
     const group=e.target.closest('[data-edge]');

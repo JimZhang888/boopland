@@ -11,20 +11,31 @@
   document.documentElement.style.setProperty("--grain","url("+A.paper.toDataURL()+")");
 
   const int=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
-  let data={active:1,best:0,stars:Array(36).fill(0),runs:{}};
+  if(!window.BooplandProgress||!window.BooplandBook)return;
+  const book=window.BooplandBook({pages:['runs'],merge(next,other){
+    if(int(other.best,1e9))next.best=Math.max(next.best,other.best);
+    next.stars=next.stars.map((v,i)=>int(other.stars?.[i],3)?Math.max(v,other.stars[i]):v);
+  }});
+  const freshData=()=>({active:1,best:0,stars:Array(36).fill(0),runs:{}});
+  let data=freshData(),unsaved=false;
+  function readBook(){
+  if(unsaved)return;
   try {
-    const raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
+    const raw=JSON.parse(book.getItem(key));
     if(raw && int(raw.active,36) && int(raw.best,1e9) && Array.isArray(raw.stars) && raw.stars.length===36 &&
        raw.stars.every(v=>int(v,3)) && raw.runs && typeof raw.runs==="object" && !Array.isArray(raw.runs)) data=raw;
-  }catch{}
+    else if(!raw)data=freshData();
+  }catch{unsaved=true}
+  }
+  readBook();
   function restore(level) {
     const r=data.runs[level], s=O.create(level);
     if(r && r.level===level && Array.isArray(r.board) && r.board.length===s.n**2 && r.board.every(i=>int(i,s.k-1)) &&
        Array.isArray(r.counts) && r.counts.length===7 && r.counts.every(v=>int(v,1e6)) && r.moves>0 && int(r.moves,s.steps) &&
        int(r.water,1) && int(r.score,1e9) && int(r.seed,2**32-1) &&
-       Array.isArray(r.flowers) && r.flowers.every(i=>s.flowers.includes(i)) && O.possible(s)) {
+       Array.isArray(r.flowers) && r.flowers.every(i=>s.flowers.includes(i))) {
       const run={...r,n:s.n,k:s.k,steps:s.steps,target:s.target};
-      if(!O.over(run))return run;
+      if(!O.over(run)&&O.possible(run))return run;
     }
     return s;
   }
@@ -41,7 +52,7 @@
       }
       if(!s.level && s.score>data.best){s.record=true;data.best=s.score;}
     }
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data));}catch{}
+    try{book.setItem(key,JSON.stringify(data));unsaved=false}catch{unsaved=true}
   }
   const stars=()=>Math.min(s.moves+1,3);
   let path=[],pointer=null,tipEnd=null,keyboard=-1,frame=0,nextHint=0,hint=[],idleTimer;
@@ -79,9 +90,12 @@
     $("moves").classList.toggle("low",s.moves<=2);
     $("water").disabled=!s.water||!!anim||O.over(s);
     $("water").querySelector("b").textContent="×"+s.water;
-    $("restart").disabled=!!anim;
-    $("levels").disabled=!!anim;
-    $("help").disabled=!!anim;
+    // A harvest is already committed and saved before the berries fall.
+    // Keep navigation available unless the result sheet is about to open.
+    const finishing=!!anim&&O.over(s);
+    $("restart").disabled=finishing;
+    $("levels").disabled=finishing;
+    $("help").disabled=finishing;
     if(!anim) order($("goals"));
     label();
   }
@@ -122,6 +136,7 @@
     else suggest(null,6500);
   }
   function reset(level,fresh=false){
+    if(!fresh)readBook();
     cancel();anim=null;pulse=null;keyboard=-1;
     s=fresh?O.create(level):restore(level);
     save();dismiss();hud();tell("");idle();
@@ -386,6 +401,7 @@
   board.onfocus=()=>{if(keyboard<0){keyboard=0;wake();}};
   board.onblur=()=>{keyboard=-1;if(pointer===null&&path.length)cancel();wake();};
   board.onkeydown=e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
     if(pointer!==null||anim||O.over(s))return;
     const step={ArrowLeft:-1,ArrowRight:1,ArrowDown:s.n,ArrowUp:-s.n}[e.key];
     if(!step&&!["Enter"," ","Escape"].includes(e.key))return;
@@ -422,6 +438,7 @@
     }else dismiss();
   }
   function open(which) {
+    if(which==="levels")readBook();
     if(path.length)cancel();
     mode=which;
     $("close").hidden=mode==="result";
@@ -498,7 +515,7 @@
     hud();
     if(dialog.open)open(mode);
   });
-  save();hud();resize();idle();
+  hud();resize();idle();
 })();
 
 

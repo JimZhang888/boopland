@@ -7,7 +7,7 @@
   const esc = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const storageKey = 'boopland-one-page-detective-v1';
   let stored = null, storageOK = true;
-  try { stored = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey)); } catch { storageOK = false; }
+  try { stored = JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storageKey)); } catch { storageOK = false; }
   const randomSeed = () => Math.floor(Math.random()*4294967295);
   const validSeed = Number.isInteger(stored?.seed) && stored.seed>=0 && stored.seed<=4294967295;
   let seed = validSeed ? stored.seed : randomSeed();
@@ -30,7 +30,7 @@
   const pairText = s => s.witness === null ? t('pairEmpty') : s.evidence === null ? t('pairWitness',{name:story('n'+s.witness)}) : t('pairReady',{name:story('n'+s.witness),clue:story('e'+s.evidence)});
   const witnessOrder = [[0,1,2],[2,0,1],[1,2,0]];
   function save() {
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify({version:2,current,cases:states,seed,draws,counted})); storageOK = true; }
+    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storageKey, JSON.stringify({version:2,current,cases:states,seed,draws,counted})); storageOK = true; }
     catch { storageOK = false; }
   }
   function status(key, values = {}, error = false) { message = {key,values,error}; renderStatus(); }
@@ -76,7 +76,8 @@
         return `<button class="witness ${s.witness === id ? 'selected' : ''} ${linked ? 'linked' : ''}" data-witness="${id}" aria-pressed="${s.witness === id}"><span class="witness-head">${face(id)}<span><span class="witness-name">${esc(story('n'+id))}</span><span class="witness-role">${esc(story('r'+id))}</span></span></span><span class="quote">“${esc(story('w'+id))}”</span></button>`;
       }).join('');
     } else if (s.tab === 'evidence') {
-      content.innerHTML = (s.witness===null?`<p class="panel-tip">${esc(t('selectEvidence'))}</p>`:`<div class="quoted">${face(s.witness)}<span><b>${esc(story('n'+s.witness))}</b> · ${esc(story('w'+s.witness))}</span></div>`)+`<div class="evidence-grid">` + Array.from({length:6},(_,id) => `<button class="evidence-item ${s.evidence === id ? 'selected' : ''}" data-evidence="${id}" aria-pressed="${s.evidence === id}" ${s.found.includes(id) ? '' : 'disabled'}><b>${id+1}</b><span>${esc(s.found.includes(id) ? story('e'+id) : t('unknown'))}</span></button>`).join('') + '</div>' + (s.evidence === null ? `<p class="empty">${esc(t(s.found.length ? 'selectEvidence' : 'noEvidence'))}</p>` : `<article class="evidence-detail"><span class="evidence-tag">${esc(t('evidenceTag',{n:s.evidence+1}))}</span><h3>${esc(story('e'+s.evidence))}</h3><p>${esc(story('d'+s.evidence))}</p></article>`);
+      const linked = new Set(s.links.map(i => definition().pairs[i].e));
+      content.innerHTML = (s.witness===null?`<p class="panel-tip">${esc(t('selectEvidence'))}</p>`:`<div class="quoted">${face(s.witness)}<span><b>${esc(story('n'+s.witness))}</b> · ${esc(story('w'+s.witness))}</span></div>`)+`<div class="evidence-grid">` + Array.from({length:6},(_,id) => `<button class="evidence-item ${s.evidence === id ? 'selected' : ''} ${linked.has(id) ? 'linked' : ''}" data-evidence="${id}" aria-pressed="${s.evidence === id}" ${s.found.includes(id) ? '' : 'disabled'}><b>${id+1}</b><span>${esc(s.found.includes(id) ? story('e'+id) : t('unknown'))}${linked.has(id) ? ' ✓' : ''}</span></button>`).join('') + '</div>' + (s.evidence === null ? `<p class="empty">${esc(t(s.found.length ? 'selectEvidence' : 'noEvidence'))}</p>` : `<article class="evidence-detail" tabindex="-1"><span class="evidence-tag">${esc(t('evidenceTag',{n:s.evidence+1}))}</span><h3>${esc(story('e'+s.evidence))}</h3><p>${esc(story('d'+s.evidence))}</p></article>`);
       const detail=content.querySelector('.evidence-detail');
       if(detail) content.insertBefore(detail,content.querySelector('.evidence-grid'));
     } else {
@@ -124,9 +125,9 @@
     dialogType = type;
     solveFeedback = '';
     renderDialog();
-    $('dialog').scrollTop=0;
     if (!$('dialog').open) $('dialog').showModal();
-    $('dialog-close').focus();
+    $('dialog').scrollTop=0;
+    $('dialog-close').focus({preventScroll:true});
   }
   function closeDialog() { $('dialog').close(); }
   function contentChain() {
@@ -189,12 +190,12 @@
         `<p class="solve-label">${esc(t(d.proof?'who':'chooseActor'))}</p><div class="suspects">${witnessOrder[venue()].map(id=>`<button data-actor="${id}" aria-pressed="${s.actor === id}">${face(id)}${esc(story('n'+id))}</button>`).join('')}</div><p class="solve-label">${esc(t('orderEvents'))}</p><div class="timeline">${s.order.map((event,index)=>`<div class="timeline-card"><b>${index+1}</b><p>${esc(story('s'+event))}${d.proof?`<small class="time-record">${esc(story('d'+d.facts.slots.indexOf(d.facts.order[event])))}</small>`:''}</p><div class="timeline-controls"><button data-move="${index}" data-direction="-1" ${index===0?'disabled':''} aria-label="${esc(t('moveUp'))}: ${esc(story('s'+event))}">↑</button><button data-move="${index}" data-direction="1" ${index===2?'disabled':''} aria-label="${esc(t('moveDown'))}: ${esc(story('s'+event))}">↓</button></div></div>`).join('')}</div><p class="solve-feedback" role="status">${solveFeedback ? esc(t(solveFeedback)) : ''}</p><div class="dialog-actions"><button data-action="reset-order">${esc(t('resetOrder'))}</button><button class="primary" data-action="submit">${esc(t('submit'))} →</button></div>`;
     } else if (dialogType === 'result') {
       const next=current===random?'newDeal':current<11?'nextCase':'allCases';
-      body.innerHTML = `<div class="result-mark" aria-hidden="true">${face(d.actor)}<b>✓</b></div><p class="result-label">${esc(story('n'+d.actor))} · ${esc(t('outcome'))}</p>
+      body.innerHTML = `<div class="result-profile"><div class="result-mark" aria-hidden="true">${face(d.actor)}<b>✓</b></div><p class="result-label">${esc(story('n'+d.actor))} · ${esc(t('outcome'))}</p>
         ${s.star?`<p class="award">★ ${esc(t('perfect'))}</p>`:''}
-        ${d.proof?`<div class="proof-recap"><p>${esc(story('rule'))}</p><b>${esc(story('detail'))}</b></div>`:''}
+        </div><div class="result-story">${d.proof?`<div class="proof-recap"><p>${esc(story('rule'))}</p><b>${esc(story('detail'))}</b></div>`:''}
         <p class="dialog-copy">${esc(story('ending'))}</p>
         <div class="timeline">${d.order.map((id,i)=>`<div class="timeline-card"><b>${d.proof?esc(story('time'+id)):i+1}</b><p>${esc(story('s'+id))}</p></div>`).join('')}</div>
-        <p class="mini-progress">${esc(progress())} · ${esc(t('random'))} ✓ ${draws}</p><div class="dialog-actions"><button data-action="replay">${esc(t('replay'))}</button><button class="primary" data-action="next">${esc(t(next))} →</button></div>`;
+        </div><p class="mini-progress">${esc(progress())} · ${esc(t('random'))} ✓ ${draws}</p><div class="dialog-actions"><button data-action="replay">${esc(t('replay'))}</button><button class="primary" data-action="next">${esc(t(next))} →</button></div>`;
     }
   }
   function deal() {
@@ -226,11 +227,11 @@
     state().tab = button.dataset.tab; commit(); $('notes-content').scrollTop = 0;
   });
   document.querySelector('.tabs').addEventListener('keydown',event => {
-    if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    if (event.ctrlKey || event.altKey || event.metaKey || !['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
     event.preventDefault();
     const names = ['witnesses','evidence','links'];
     const next = event.key === 'Home' ? 0 : event.key === 'End' ? 2 : (names.indexOf(state().tab)+(event.key==='ArrowRight'?1:2))%3;
-    state().tab = names[next]; commit(); $('tab-'+state().tab).focus();
+    state().tab = names[next]; commit(); $('notes-content').scrollTop = 0; $('tab-'+state().tab).focus();
   });
   $('notes-content').addEventListener('click',event => {
     const witness = event.target.closest('[data-witness]'), evidence = event.target.closest('[data-evidence]');
@@ -240,8 +241,17 @@
       message = null; commit(); $('tab-evidence').focus(); $('notes-content').scrollTop = 0;
     } else if (evidence && !evidence.disabled) {
       E.collect(state(),Number(evidence.dataset.evidence)); message = null; commit();
-      $('notes-content').querySelector(`[data-evidence="${state().evidence}"]`).focus({preventScroll:true});
-      $('notes-content').scrollTop=0;
+      // Keep the selected clue and keyboard focus in the same scrollport.
+      const notes = $('notes-content');
+      notes.scrollTop = 0;
+      const chosen = notes.querySelector('[data-evidence][aria-pressed=true]');
+      const detail = notes.querySelector('.evidence-detail');
+      const rect = notes.getBoundingClientRect();
+      const offscreen = chosen.getBoundingClientRect().bottom > rect.bottom;
+      const focus = offscreen ? detail : chosen;
+      focus.focus({preventScroll:true});
+      if (detail.getBoundingClientRect().top >= rect.bottom)
+        detail.scrollIntoView({block:'start'});
     }
   });
   $('challenge').addEventListener('click',() => {
@@ -264,7 +274,8 @@
   $('pause').addEventListener('click',()=>openDialog('pause'));
   $('clear').addEventListener('click',()=>{state().witness=null; state().tab='witnesses'; message=null; commit(); $('tab-witnesses').focus();});
   function suspend(){
-    save();
+    // Every case edit is committed at the action. Do not replay it on an old tab.
+    if(!storageOK) save();
     if(!$('dialog').open && !state().solved && state().found.length) openDialog('pause');
   }
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) suspend(); });
@@ -328,7 +339,7 @@
     else if (button.dataset.action === 'next') { if(current===random) deal(); else if (current<11) switchCase(current+1); else openDialog('archive'); }
   });
   window.addEventListener('boopland:languagechange',()=> { message=null;render(); if (dialogType) renderDialog(); resizeScene(); });
-  window.addEventListener('pagehide',save);
+  window.addEventListener('pagehide',()=>{ if(!storageOK) save(); });
   new ResizeObserver(resizeScene).observe($('scene-space'));
   buildScene(); render(); save();
 })();

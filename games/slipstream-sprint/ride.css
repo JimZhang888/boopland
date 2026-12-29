@@ -8,7 +8,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #4784a1;outline-offset:1p
 button:active{transform:translateY(2px)}
 button:disabled{cursor:default;opacity:.48}
 svg{height:24px;width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#paper{--pad:clamp(10px,3vw,42px);width:min(100%,1200px);height:100vh;height:100dvh;max-height:1100px;margin:auto;padding:max(6px,env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left));display:grid;grid-template-rows:auto minmax(0,1fr);position:relative;user-select:none;-webkit-user-select:none}
+#paper{--pad:clamp(10px,3vw,42px);width:min(100%,1200px);height:100vh;height:100dvh;max-height:1100px;margin:auto;padding:max(6px,env(safe-area-inset-top)) max(var(--pad),7px + env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(var(--pad),5px + env(safe-area-inset-left));display:grid;grid-template-rows:auto minmax(0,1fr);position:relative;user-select:none;-webkit-user-select:none}
 header,nav,.course,.metrics,.stat,.conditions,.comparison,.comparison span,.coach,.buttons,#energy{display:flex;align-items:center}
 header,.course,.metrics{justify-content:space-between}
 header{position:relative;min-height:clamp(46px,7vh,70px);border-bottom:1.5px dashed var(--rim)}

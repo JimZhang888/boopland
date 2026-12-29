@@ -1,0 +1,300 @@
+/* Keep the level picker and both readings distinct. A compact landscape
+   header keeps the captions accessible without displacing the play area. */
+#status {
+  gap: clamp(12px, 4vw, 26px);
+  max-width: min(100%, 444px);
+  width: 100%;
+  justify-self: center;
+  justify-content: space-between;
+}
+#levels {
+  flex: none;
+  max-width: 38%;
+  overflow-wrap: anywhere;
+  border-color: #b7bba0;
+  color: #3d6047;
+  background: #f7f8ec;
+  font-size: clamp(14px, 3.9vw, 16px);
+}
+.readout {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  gap: .16em;
+  font-size: clamp(16px, 4.5vw, 19px);
+  line-height: 1.16;
+  text-align: center;
+}
+.readout + .readout {
+  padding-inline-start: clamp(10px, 3vw, 20px);
+  border-inline-start: 1px solid var(--line);
+}
+.readout-label {
+  font-size: clamp(12px, 3.3vw, 14px);
+  color: #71573d;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.readout #dots { letter-spacing: .015em; }
+/* Keep help and results inside the usable area, with scroll on the article. */
+#shade {
+  --sheet-inset: 12px;
+  grid-template-rows: minmax(0, 1fr);
+  padding: max(var(--sheet-inset), env(safe-area-inset-top))
+    max(var(--sheet-inset), env(safe-area-inset-right))
+    max(var(--sheet-inset), env(safe-area-inset-bottom))
+    max(var(--sheet-inset), env(safe-area-inset-left));
+}
+@media (max-height: 435px) {
+  #shade { --sheet-inset: 5px; }
+}
+#status :is(#stat,#dots) { font-weight: 700; }
+#liveScore {
+  font-variant-numeric: tabular-nums;
+  color: #3c6046;
+}
+#liveScore:not(:empty)::after {
+  content: '·';
+  color: #907658;
+  margin-inline: .65em;
+}
+#act[data-cue] {
+  background: #305936;
+  box-shadow: inset 0 0 0 2px #305936, inset 0 0 0 4px #f1cc79;
+}
+@media (max-width: 359px) {
+  #levels { padding-inline: 8px; }
+  #status { gap: 9px; }
+  .readout { font-size: 15px; }
+}
+@media (min-height: 650px) and (max-width: 700px) and (orientation: portrait) {
+  #status {
+    align-self: center;
+    align-self: safe center;
+    margin-block: 0;
+  }
+}
+@media (min-height: 700px) and (max-width: 450px) and (orientation: portrait) {
+  #tip { font-size: clamp(15px, 4.1vw, 16px); }
+  #record { font-size: 13px; }
+  #actions button { font-size: clamp(15px, 4.1vw, 16px); min-height: 52px; }
+}
+@media (min-height: 650px) and (max-width: 700px) and (orientation: portrait) and (min-aspect-ratio: 1/2) {
+  #levels { padding: 5px 8px; }
+  section { gap: 7px; padding-top: 6px; }
+  #actions button { padding: 6px 8px; min-height: 47px; }
+  #tip { font-size: clamp(14px, 3.7vw, 16px); }
+}
+@media (min-aspect-ratio: 13/10) and (max-height: 660px),
+       (min-aspect-ratio: 17/10) and (max-height: 800px) {
+  .readout { display: contents; font-size: inherit; }
+  .readout-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  #status { width: auto; justify-self: start; max-width: 34vw; gap: 8px; }
+  #levels { font-size: .94em; flex: 0 1 auto; max-width: none; }
+}
+@media (max-height: 400px) and (orientation: landscape) {
+  #status { max-width: 35vw; }
+}
+
+/* Keep the controls in reach while longer instructions scroll. */
+#shade.reading article {
+  display: flex;
+  flex-direction: column;
+  width: min(492px, 100%);
+}
+.reading #inside {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  padding: 3px 5px;
+  margin-inline: 0;
+  line-height: 1.58;
+  text-align: start;
+}
+.reading #inside:focus-visible {
+  outline: 2px solid #8b643e;
+  outline-offset: -2px;
+}
+.reading #options {
+  flex: none;
+  border-top: 1px solid #ddcfb7;
+  padding-top: 9px;
+  gap: 6px;
+}
+@media (max-height: 400px) {
+  .reading #inside { font-size: 15px; line-height: 1.45; }
+  .reading #options { padding-top: 5px; }
+}
+
+/* End-of-round scorecard. The action row stays put even with large text. */
+#shade.finished article {
+  display: flex;
+  flex-direction: column;
+  width: min(448px, 100%);
+}
+.finished #inside {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  margin: 8px 0 15px;
+  padding: 1px 4px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.finished #inside:focus-visible {
+  outline: 2px solid #8b643e;
+  outline-offset: -2px;
+}
+.finished #inside .rank { line-height: 1.2; color: #b87817; }
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 12px 0;
+  padding-block: 10px;
+  border-block: 1px dashed #cdbb9d;
+}
+.result-value {
+  align-self: stretch;
+  padding-inline: 5px;
+  color: #73583f;
+  font-size: 14px;
+  line-height: 1.27;
+  text-wrap: balance;
+}
+.result-value + .result-value { border-inline-start: 1px solid #d9ccb4; }
+.result-value b { display: block; color: var(--pine); font-size: 23px; }
+.result-value:first-child b { color: var(--rust); }
+.result-value span { font-weight: 600; color: #426641; }
+.result-summary { text-wrap: balance; }
+.result-progress { margin-top: 5px; font-size: 14px; color: #6f5a42; }
+.star-goal {
+  margin-top: 12px;
+  padding: .55em .8em;
+  border-radius: 12px 9px 13px 8px;
+  background: #f6ecd4;
+  color: #654727;
+  font-size: .94em;
+  text-wrap: balance;
+}
+.star-goal span { white-space: nowrap; margin-inline-end: .25em; color: #885207; }
+.finished #options {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.finished #options > * { overflow-wrap: anywhere; text-wrap: balance; height: 100%; }
+.finished #options > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 359px), (max-height: 605px) {
+  .finished #inside { font-size: 15px; margin: 6px 0 10px; }
+  .finished .results { margin: 7px 0; padding-block: 6px; }
+  .finished .result-value b { font-size: 21px; }
+  .finished .star-goal { margin-top: 8px; padding: .45em .65em; }
+  .finished #options { gap: 6px; }
+}
+@media (max-height: 435px) and (orientation: landscape) {
+  #shade.finished article { width: min(630px, 100%); padding: 9px 12px; }
+  .finished #inside { font-size: 14px; line-height: 1.35; padding: 1px 5px; margin: 3px 0 8px; }
+  .finished #inside .rank { font-size: 24px; }
+  .finished .results { margin: 4px 0 6px; padding-block: 6px; }
+  .finished .result-value b { display: inline; margin-inline-start: .25em; font-size: 18px; }
+  .finished .result-progress { margin-top: 3px; font-size: 13px; }
+  .finished .star-goal { margin-top: 5px; padding: .35em .7em; }
+  .finished #options { display: flex; gap: 6px; }
+  .finished #options > * { flex: auto; height: auto; padding: 6px 8px; font-size: 14px; }
+}
+
+/* Scores can add a second line to every tile. Keep the heading and
+   navigation in place while the level list itself scrolls. */
+#shade article.picker {
+  display: flex;
+  flex-direction: column;
+  width: min(476px, 100%);
+  padding: clamp(10px, 3vw, 20px);
+}
+.picker #caption { flex: none; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.picker #inside {
+  min-height: 0;
+  margin: 10px 0;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  line-height: 1.4;
+}
+.picker #inside:focus-visible {
+  outline: 2px solid #8b643e;
+  outline-offset: -2px;
+}
+.picker .levelGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.picker .levelGrid button { padding: 6px 3px; font-variant-numeric: tabular-nums; }
+.picker .levelGrid button:focus-visible { outline-offset: 1px; }
+.picker #options {
+  flex: none;
+  border-top: 1px solid #ddcfb7;
+  padding-top: 9px;
+  gap: 6px;
+}
+.picker #options > * { flex: 1 0 auto; padding: 8px 10px; }
+@media (max-width: 359px), (max-height: 600px) {
+  .picker #caption { font-size: 20px; }
+  .picker #inside { margin: 5px 0; font-size: 15px; }
+  .picker #options { padding-top: 6px; }
+  .picker #options > * { font-size: 14px; padding: 6px 8px; }
+}
+@media (max-height: 435px) and (orientation: landscape) {
+  #shade article.picker { width: min(670px, 100%); padding: 8px 12px; }
+  .picker #inside { font-size: 14px; }
+  .picker #inside p { margin-bottom: 6px; }
+  .picker .levelGrid button { padding-block: 4px; gap: 2px; }
+  .picker #options { padding-top: 5px; gap: 5px; }
+  .picker #options > * { padding: 5px 7px; }
+}
+/* Split large chapters into complete rows of six or eight. */
+@media (max-height: 690px) {
+  .picker .levelGrid:has(> button:nth-of-type(24)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .picker .levelGrid:has(> button:nth-of-type(24)) button {
+    padding: 4px 2px;
+    font-size: 14px;
+    gap: 2px;
+  }
+}
+@media (min-width: 512px) and (max-height: 435px) {
+  .picker .levelGrid:has(> button:nth-of-type(24)) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 5px;
+  }
+}
+
+/* Let a long mode name use the space beside a shorter one. */
+#actions:has(#go:not([hidden])) {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#actions:has(#go:not([hidden])) button {
+  min-width: min-content;
+  flex-basis: auto;
+  overflow-wrap: normal;
+  text-wrap: balance;
+  padding-inline: clamp(5px, 1.4vw, 9px);
+}
+@media (max-width: 379px) {
+  #actions:has(#go:not([hidden])) button { padding-inline: 4px; }
+}
+@media (min-aspect-ratio: 13/10) and (max-height: 660px),
+       (min-aspect-ratio: 17/10) and (max-height: 800px) {
+  #actions:has(#go:not([hidden])) button { padding: 5px 6px; }
+  #actions:has(#go:not([hidden])) { gap: 5px; }
+}

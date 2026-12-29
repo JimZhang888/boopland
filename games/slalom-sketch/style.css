@@ -201,3 +201,4 @@ button.primary{color:#fffaf2;font-weight:700;font-size:16px}
 @media(max-width:740px),(max-height:520px){
   .nav.daily #prev,.nav.daily #next{display:none}
 }
+:root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }

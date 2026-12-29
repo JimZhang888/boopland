@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="pocketTraffic.pageTitle">口袋停车场 · Boopland</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="7" data-load-images=".car-drawing"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="9" data-load-images=".car-drawing"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css?v=4d09064f18b9">
-  <link rel="stylesheet" href="../../assets/game-paper.css">
+  <link rel="stylesheet" href="style.css?v=880580b36d8c">
+  <link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="book-icon" viewBox="0 0 24 24"><path d="m5 4 13-1 1 16-13 1q-2 0-2-2V6q0-2 2-2Zm2 0 1 16m3-11 4-.3m-4 3.5 4-.3"/></symbol>
@@ -55,7 +55,7 @@
               <div class="exit-lane" aria-hidden="true"></div>
               <div id="ghost" class="ghost" hidden aria-hidden="true"></div>
               <div id="destinations" class="destinations"></div>
-              <div id="vehicles" class="vehicles"></div>
+              <div id="vehicles" class="vehicles" data-drag-input="pointer"></div>
             </div>
             <button id="exit" class="exit-button" data-i18n-label="pocketTraffic.exitLabel" data-i18n-title="pocketTraffic.exitLabel" disabled><span aria-hidden="true"><svg viewBox="0 0 30 24" width="26" height="22"><path d="M2 10 17 9.4 15 3 28 12 15 21 17 14 2 14.5Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/><path d="m4 11.3 15-.6-1.4-4 6 4.1" fill="none" stroke="#fff3cc" opacity=".56" stroke-linecap="round"/></svg></span></button>
           </div>
@@ -88,12 +88,14 @@
     <div id="dialog-content" class="dialog-content"></div>
     <footer class="dialog-footer"><a href="../../games.html" data-i18n="common.back">返回大厅</a><button id="dialog-done" data-i18n="pocketTraffic.continue">继续解题</button></footer>
   </dialog>
-  <script src="../../i18n.js"></script>
-  <script src="translations.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="translations.js?v=a08bd5311d9e"></script>
   <script src="engine.js?v=a22b758e7e57"></script>
   <script src="levels.js"></script>
   <script src="persistence.js"></script>
   <script src="cars.js?v=painted-court-20261212"></script>
-  <script src="game.js?v=ca1adacc92ee"></script>
+  <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="../../assets/game-book.js?v=ead58a2472f9"></script>
+  <script src="game.js?v=57da990030de"></script>
 </body>
 </html>

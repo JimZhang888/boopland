@@ -1,18 +1,19 @@
 (() => {
   'use strict';
+  const localStore = () => window.BooplandStorage ?? localStorage;
   const E=window.Frontier,A=window.FrontierArt,I=window.BooplandI18n,KEY='boopland-backpack-frontier-v1';
   I.register('backpack-frontier',window.FrontierTexts);
   const $=id=>document.getElementById(id),t=(key,values)=>I.t('backpack-frontier.'+key,values),name=type=>t('item_'+type);
   const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt=n=>Number(n.toFixed(2)).toString();
   let raw=null,storageOK=true;
-  try {raw=localStorage.getItem(KEY);}catch{storageOK=false;}
+  try {raw=localStore().getItem(KEY);}catch{storageOK=false;}
   const requestedSeed=new URL(location.href).searchParams.get('seed');
   const loaded=E.restore(raw,requestedSeed||Date.now());
   let state=loaded.state,selected=null,rotation=0,noticeKey=loaded.recovered?'recovered':storageOK?'saved':'saveUnavailable',noticeValues={},noticeError=loaded.recovered;
   let modalKind=null,modalData=null,lastFocus=null,replay=null,frameRequest=0,lastFrame=0,pointerCell=null;
   const colors={weapon:'#f4d5b8',armor:'#dbe6c5',food:'#f7e5ad',tool:'#cfe1db'};
-  const mutateSave=()=>{try{localStorage.setItem(KEY,E.serialize(state));}catch{storageOK=false;noticeKey='saveUnavailable';noticeError=true;}};
+  const mutateSave=()=>{try{localStore().setItem(KEY,E.serialize(state));}catch{storageOK=false;noticeKey='saveUnavailable';noticeError=true;}};
   function notify(key,values={},error=false){noticeKey=key;noticeValues=values;noticeError=error;renderNotice();}
   function renderNotice(){$('notice').textContent=t(noticeKey,noticeValues);$('notice').classList.toggle('error',noticeError);$('notice').title=t(noticeKey,noticeValues);}
   function effectText(effect,amount){return t('effect_'+effect,{n:fmt(effect==='haste'||effect==='crit'?amount*100:amount)});}
@@ -145,7 +146,17 @@
       '<section class="instructions"><p class="lead">'+esc(t('quickStart'))+'</p>'+chapters+
       '<p class="fine">'+esc(t('designTime'))+'</p></section></div>'+
       '<p class="route-note fine">'+esc(t('seed',{n:state.seed}))+' · '+esc(t(storageOK?'saved':'saveUnavailable'))+'</p>';
-    openModal('guide',t('title'),body,[{text:t(initial?(raw&&!loaded.recovered?'resume':'start'):'close'),primary:true,id:'startButton',run:()=>{closeModal();mutateSave();if(state.phase==='report')showResult();else if(state.phase==='finished')showFinal();}}],{initial});
+    openModal('guide',t('title'),body,[{text:t(initial?(raw&&!loaded.recovered?'resume':'start'):'close'),primary:true,id:'startButton',run:()=>{
+      closeModal();
+      if(initial){
+        try{
+          const latest=localStore().getItem(KEY);
+          if(latest!==raw){state=E.restore(latest,requestedSeed||Date.now()).state;render();}
+          if(!latest||loaded.recovered)mutateSave();
+        }catch{storageOK=false;}
+      }
+      if(state.phase==='report')showResult();else if(state.phase==='finished')showFinal();
+    }}],{initial});
   }
   function showItem(type,options={}){
     const d=E.ITEMS[type],item=options.uid?state.items.find(i=>i.uid===options.uid):null,p=E.profile(state.items,state.round),effective=item?p.weapons.find(w=>w.uid===item.uid):null;
@@ -233,7 +244,7 @@
   $('details').onclick=()=>{const item=state.items.find(i=>i.uid===selected);if(item)showItem(item.type,{uid:item.uid});else showStats();};
   $('guideButton').onclick=()=>showGuide();$('restartButton').onclick=confirmRestart;$('recipes').onclick=showRecipes;$('scout').onclick=showEnemy;$('modalClose').onclick=closeModal;
   $('modal').addEventListener('cancel',e=>{if(modalKind==='battle'){e.preventDefault();showResult();}else{stopReplay();modalKind=null;}});
-  document.addEventListener('keydown',e=>{if($('modal').open)return;if(e.key.toLowerCase()==='r'&&!$('rotate').disabled)$('rotate').click();if(e.key==='Escape'){selected=null;render();}});
+  document.addEventListener('keydown',e=>{if($('modal').open||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;if(e.key.toLowerCase()==='r'&&!$('rotate').disabled)$('rotate').click();if(e.key==='Escape'){selected=null;render();}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&replay){replay.running=false;lastFrame=0;if($('pauseButton'))$('pauseButton').textContent=t('play');}});
   window.addEventListener('boopland:languagechange',()=>{render();if(!$('modal').open)return;const data=modalData;switch(modalKind){case'guide':showGuide(data?.initial);break;case'item':showItem(data.type,data.options);break;case'recipes':showRecipes();break;case'enemy':showEnemy();break;case'result':showResult();break;case'final':showFinal();break;case'restart':confirmRestart();break;case'stats':showStats();break;case'battle':showResult();break;}});
   window.FrontierApp=Object.freeze({snapshot:()=>JSON.parse(JSON.stringify(state)),storageKey:KEY});

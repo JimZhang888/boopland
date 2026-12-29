@@ -173,3 +173,5 @@ h2{font:700 clamp(22px,2.2vw,30px)/1.2 var(--hand)}
   @keyframes finish-in{0%,22%{opacity:0}100%{opacity:1}}
   @keyframes pop-in{0%{transform:translateY(11px) scale(.98)}85%{transform:translateY(-1px)}100%{transform:none}}
 }
+:root:is(:lang(ru), :lang(tr), :lang(fr), :lang(es), :lang(pt-BR)){--hand:Georgia,serif}
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }

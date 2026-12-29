@@ -123,7 +123,7 @@ dt { font-size: 13px; color: var(--muted); }
 .ticket:disabled { border-color: var(--line); background-color: #f5f1e7; box-shadow: none; }
 .ticket:disabled .tick { display: none; }
 @media (hover:hover) {
-  .ticket:enabled:hover { border-color: var(--green); transform: translateY(-2px); }
+  .ticket:enabled:hover { border-color: var(--green); }
 }
 .ticket[aria-pressed="true"] { border-color: var(--green); background-color: #e2ebd9; box-shadow: inset 0 0 0 1px var(--green),0 2px #58704e22; }
 .ticket[aria-pressed="true"] .tick { color: #fff; background: var(--green); border-color: var(--green); }
@@ -233,7 +233,8 @@ dialog { color: var(--ink); border: 1px solid var(--paper-edge); border-radius: 
   .back,.help { width: 44px; }
   .back span,.help span { display: none; }
   .spread { display: flex; flex-direction: column; gap: 8px; }
-  .chart { flex: 0 1 auto; height: calc(56vw + 82px); grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(65px,1fr) auto; min-height: min-content; }
+  /* WebKit counts a fixed height toward min-content. Let the river shrink as extra ticket rows appear. */
+  .chart { flex: 0 1 calc(56vw + 82px); grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(65px,1fr) auto; min-height: 0; }
   .manifest { flex: 1 0 auto; }
   .map-mat { height: 100%; max-height: calc((100vw - 20px) * .562); aspect-ratio: auto; }
   .banks { --face: clamp(46px,7.8vh,86px); }
@@ -523,6 +524,7 @@ summary { cursor:pointer; padding:12px 0; }
   .dock { padding-block:0; }
   .trip-counter strong { font-size:13px; }
   .manifest-head { top:2px; }
+  .bank:first-child .bank-head { min-height: 22px; }
 }
 
 #arrival[hidden] { display:none; }
@@ -584,4 +586,10 @@ summary { cursor:pointer; padding:12px 0; }
   .bank-head h3,.chart-title h2,.manifest-head h2 { font-size:20px; }
   .person-name,.feedback,.actions button,.actions button:not(.primary) { font-size:15px; }
   .person-weight,.trip-counter { font-size:13px; }
+}
+:root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }
+
+@media(max-height:420px) and (min-width:480px){
+  [data-panel=win] #dialog-body { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  [data-panel=win] #dialog-body .dialog-action { grid-column:auto; padding-inline:5px; white-space:normal; overflow-wrap:anywhere; }
 }

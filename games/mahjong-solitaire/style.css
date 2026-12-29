@@ -60,7 +60,7 @@ progress::-webkit-progress-bar{background:#e4e7dc}progress::-webkit-progress-val
 .controls button{display:flex;justify-content:center;align-items:center;gap:8px;min-width:0;font-size:14px}
 .controls button>span:first-child{font:24px/1 Georgia,serif;color:var(--green)}
 .controls button[aria-pressed=true]{background:var(--sage)}
-dialog{color:var(--ink);border:1px solid #aeb8a2;border-radius:18px 13px 17px 12px;background:var(--sheet);max-width:calc(100vw - 24px);width:490px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:0;box-shadow:6px 9px 0 #66735e1f,0 14px 60px #3b443c24;overflow:auto}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);color:var(--ink);border:1px solid #aeb8a2;border-radius:18px 13px 17px 12px;background:var(--sheet);max-width:min(calc(100vw - 24px),100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);width:490px;max-height:calc(100vh - 24px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);padding:0;box-shadow:6px 9px 0 #66735e1f,0 14px 60px #3b443c24;overflow:auto}
 dialog::backdrop{background:#eef0e5c2;backdrop-filter:blur(2px)}
 .dialog-paper{padding:25px 30px 20px;background-image:repeating-linear-gradient(0deg,transparent 0 24px,#79856905 24px 25px)}
 .intro-art{width:162px;height:94px;margin:0 auto 4px;transform:rotate(-2deg)}
@@ -90,13 +90,13 @@ h2{font:600 25px/1.4 KaiTi,STKaiti,"Segoe UI",serif;margin:0 0 12px;text-wrap:ba
 .result-paper{text-align:center}.result-mark{font:68px/1.2 Georgia,serif;color:#859b71;margin-bottom:8px}.result-actions{flex-direction:column;align-items:stretch}.result-actions>button{flex:auto}.result-back{display:inline-flex;align-items:center;min-height:44px;font-size:13px;margin-top:12px}
 @media(max-width:600px){.game-shell{padding:8px;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom));padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right));gap:6px}.topbar{gap:5px}.topbar h1{font-size:20px;letter-spacing:0}.back-link{font-size:11px;gap:3px}.back-link>span:first-child{font-size:21px}.quiet-button{font-size:12px;padding:6px}.hud{padding:10px;gap:6px;grid-template-columns:minmax(0,1fr) repeat(3,53px)}.chapter-mark{display:none}.chapter{display:block}.chapter strong{display:block;font-size:12px}.chapter>span:last-child{font-size:9px}.stat>strong{font-size:19px}.time-stat>strong{font-size:16px}.stat>span{font-size:10px}.controls{padding:7px 8px 9px;gap:6px}.controls button{font-size:12px;padding:7px 3px;gap:4px}.controls button>span:first-child{font-size:21px}.message-row{padding:4px 11px;gap:6px;min-height:49px}.message-row p{font-size:12px}.small-leaf{font-size:20px}.corner-a{left:10px;top:11px}.corner-b{right:10px;bottom:11px}.dialog-paper{padding:20px 21px 16px}.dialog-paper h2{font-size:23px}.intro-art{height:78px;width:140px}.intro-copy{font-size:13px}.dialog-actions{gap:7px}.dialog-actions button{font-size:13px}}
 @media(max-width:360px){.topbar h1{font-size:17px}.back-link{font-size:10px;max-width:104px}.hud{gap:4px;padding:8px;grid-template-columns:minmax(0,1fr) repeat(3,47px)}.chapter>span:last-child{display:none}.controls button{gap:2px;font-size:11px}.controls button>span:first-child{font-size:19px}.intro-art{height:65px}.intro-copy{margin-bottom:12px}.mode-field{margin-top:12px}.dialog-paper{padding:16px}.dialog-paper h2{font-size:21px}}
-@media(max-height:480px) and (min-width:481px){.game-shell{padding-top:4px;padding-bottom:5px;gap:3px}.topbar{min-height:40px}.back-link,.quiet-button{min-height:40px}.topbar h1{font-size:20px}.hud{padding:4px 16px;grid-template-columns:minmax(0,1fr) repeat(3,76px)}.chapter>span:last-child{display:none}.chapter-mark{grid-row:auto;font-size:23px}.stat{grid-template-columns:auto auto;align-items:center;gap:5px;padding-left:8px}.stat>strong{font-size:18px}.time-stat>strong{font-size:16px}.stat>span{font-size:10px}.chapter strong{font-size:13px}.message-row{min-height:28px;padding:2px 16px}.message-row p{font-size:11px}.small-leaf{font-size:18px}.controls{padding:3px 12px 5px;gap:8px}.controls button{min-height:44px;font-size:12px}.dialog-paper{padding:16px 24px}.intro-art{float:left;width:90px;height:70px;margin:4px 14px 5px 0}.eyebrow{text-align:left}.dialog-paper>h2{text-align:left;font-size:22px}.intro-copy{font-size:12px;margin-bottom:8px}.mode-field{margin-top:10px}.mode-description{margin:6px 0 10px}.result-mark{font-size:42px;float:left;margin:0 15px}.result-actions{display:grid;grid-template-columns:1fr 1fr}.result-actions .primary{grid-column:1/-1}.result-back{margin-top:2px}}
+@media(max-height:480px) and (min-width:481px){.game-shell{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:max(5px,env(safe-area-inset-bottom));gap:3px}.topbar{min-height:40px}.back-link,.quiet-button{min-height:40px}.topbar h1{font-size:20px}.hud{padding:4px 16px;grid-template-columns:minmax(0,1fr) repeat(3,76px)}.chapter>span:last-child{display:none}.chapter-mark{grid-row:auto;font-size:23px}.stat{grid-template-columns:auto auto;align-items:center;gap:5px;padding-left:8px}.stat>strong{font-size:18px}.time-stat>strong{font-size:16px}.stat>span{font-size:10px}.chapter strong{font-size:13px}.message-row{min-height:28px;padding:2px 16px}.message-row p{font-size:11px}.small-leaf{font-size:18px}.controls{padding:3px 12px 5px;gap:8px}.controls button{min-height:44px;font-size:12px}.dialog-paper{padding:16px 24px}.intro-art{float:left;width:90px;height:70px;margin:4px 14px 5px 0}.eyebrow{text-align:left}.dialog-paper>h2{text-align:left;font-size:22px}.intro-copy{font-size:12px;margin-bottom:8px}.mode-field{margin-top:10px}.mode-description{margin:6px 0 10px}.result-mark{font-size:42px;float:left;margin:0 15px}.result-actions{display:grid;grid-template-columns:1fr 1fr}.result-actions .primary{grid-column:1/-1}.result-back{margin-top:2px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:600px){.controls button>span:first-child{display:none}.controls button>span:last-child{min-width:0;overflow-wrap:anywhere}}
 
 /* The menu exit/title and game actions stay visible after rotation. */
 #menu-dialog{overflow:hidden}
-#menu-dialog .dialog-paper{display:flex;flex-direction:column;max-height:calc(100dvh - 26px)}
+#menu-dialog .dialog-paper{display:flex;flex-direction:column;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 26px)}
 #menu-dialog .dialog-nav,#menu-dialog h2,#menu-dialog #resume,#menu-dialog .dialog-actions{flex-shrink:0}
 #menu-dialog .dialog-nav{position:static}
 #menu-dialog .dialog-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
@@ -185,7 +185,7 @@ h2{font:600 25px/1.4 KaiTi,STKaiti,"Segoe UI",serif;margin:0 0 12px;text-wrap:ba
 #continue button{font-size:14px}
 #resume{flex:1}
 #atlas{width:610px}
-#atlas .dialog-paper{display:flex;flex-direction:column;max-height:calc(100dvh - 28px)}
+#atlas .dialog-paper{display:flex;flex-direction:column;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px)}
 #plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;overflow:auto;padding:4px}
 #plates button{padding:10px 4px;background:url("../../assets/game-grain.svg"),#fffdf5;border-color:#c9ba9a}
 #plates button:hover{background-color:#ecf2dd}
@@ -268,7 +268,7 @@ h2{font:600 25px/1.4 KaiTi,STKaiti,"Segoe UI",serif;margin:0 0 12px;text-wrap:ba
  #atlas-title{font-size:18px;margin-bottom:5px}
 }
 @media(max-height:480px) and (min-width:481px){
- .game-shell{padding:3px 6px}
+ .game-shell{padding:max(3px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(3px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
  .notebook{grid-template-columns:minmax(0,1fr) 90px;grid-template-rows:auto 3px minmax(0,1fr) auto}
  .controls,#review-bar{grid-column:2;grid-row:1/5;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:3px 5px}
  .controls button{min-height:44px;padding:3px 2px}
@@ -330,3 +330,5 @@ h2{font:600 25px/1.4 KaiTi,STKaiti,"Segoe UI",serif;margin:0 0 12px;text-wrap:ba
  .lens #timeline{grid-column:2}
  .lens #leave{grid-column:1/-1}
 }
+:root:is(:lang(ru), :lang(fr)) :is(.topbar h1, h2) { font-family: Georgia, serif; }
+:root:lang(vi) :is(.topbar h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

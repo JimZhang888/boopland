@@ -7,7 +7,7 @@ button,a{font:inherit;font-weight:600;display:inline-flex;align-items:center;jus
 button:disabled{cursor:default;opacity:.58;box-shadow:none}
 button:focus-visible,a:focus-visible{outline:3px solid #3777a1;outline-offset:1px}
 button:active:enabled,a:active{transform:translateY(2px) scale(.97)}
-@media(hover:hover){button:hover:enabled,a:hover{background-color:#efe8d2}button.primary:hover:enabled{background:#415f42}button.tube:hover:enabled{transform:translateY(-4px);background-color:transparent}}
+@media(hover:hover){button:hover:enabled,a:hover{background-color:#efe8d2}button.primary:hover:enabled{background:#415f42}button.tube:hover:enabled{filter:brightness(.96) saturate(1.12);background-color:transparent}}
 svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
 h1,h2{font-family:Georgia,"KaiTi","STKaiti","Kaiti SC",serif;line-height:1.14;margin:0;text-align:center}
 h1{font-size:clamp(21px,2.25vw,31px);letter-spacing:.025em;flex:1}
@@ -117,7 +117,7 @@ dialog::backdrop{background:#54443255}
 }
 @media(orientation:portrait){
  .shell{max-width:660px;min-height:540px;padding: max(5px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
- main{grid-template-columns:100%;grid-template-rows:minmax(170px,1fr) minmax(316px,1fr);padding:16px 0 0;gap:clamp(10px,2.4vh,26px)}
+ main{grid-template-columns:100%;grid-template-rows:minmax(170px,1fr) minmax(326px,1fr);padding:16px 0 0;gap:clamp(10px,2.4vh,26px)}
  header{padding:0 0 4px;gap:2px}
  #paper{padding:9px 5px 3px;max-height:100%}
  #strip{height:47px;gap:3px;padding:0}
@@ -198,4 +198,9 @@ dialog::backdrop{background:#54443255}
 }
 @media(max-height:480px) and (orientation:landscape){
  #recents button{min-height:36px}
+}
+/* In landscape keep free drawing in the same place before and after a painting. */
+@media (orientation:landscape) and (max-height:480px) {
+  #result { position:relative; }
+  #remix { position:absolute; right:0; bottom:calc(100% + 11px); font-size:14px; max-width:56%; }
 }

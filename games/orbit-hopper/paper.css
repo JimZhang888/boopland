@@ -70,3 +70,6 @@ section{position:relative;text-align:center;padding:20px;max-height:100%;width:m
   section:has(#levels) #close{top:-2px;right:1px}
   #levels{grid-column:1/-1;grid-template-columns:repeat(10,1fr);margin:0;gap:5px 4px}
 }
+/* Keep the active touch on the button when the launch label changes. */
+#launch *{pointer-events:none}
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

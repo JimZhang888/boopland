@@ -1,9 +1,12 @@
 (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const E = HexMeadow, A = HexArt, I = BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t(`hex.${key}`, values);
   const SAVE = 'boopland-hex-meadow-v1', BEST = 'boopland-hex-meadow-best';
-  let state, rotation = 0, selected = null, hovered = null, sound = false, audio = null, best = 0, saveOK = true;
+  let state, rotation = 0, selected = null, hovered = null, sound = false, audio = null, saveOK = true;
+  const best = { classic: 0, free: 0 };
+  const recordKey = mode => mode === 'free' ? BEST + '-free' : BEST;
   let statusKey = 'select', statusValues = {}, dialogKind = null, lastFocus = null, endTimer = 0, scoreTimer = 0;
   let cam = { x: 0, y: 0, zoom: 1 }, width = 1, height = 1, autoFit = true;
   const board = $('board'), stage = $('stage'), pointers = new Map();
@@ -12,10 +15,16 @@
   const tileNodes = new Map(), chapters = [0, 8, 20, 40, 70];
   const chapterFor = placed => chapters.reduce((level, count, i) => placed >= count ? i : level, 0);
   try {
-    const saved = JSON.parse(localStorage.getItem(SAVE) || 'null');
+    const saved = JSON.parse(pageStorage().getItem(SAVE) || 'null');
     state = saved && E.restore(saved.game);
     if (state && Number.isInteger(saved.rotation) && saved.rotation >= 0 && saved.rotation < 6) rotation = saved.rotation;
-    best = Math.max(0, Number(localStorage.getItem(BEST)) || 0);
+  } catch { saveOK = false; }
+  function readBest(mode) {
+    const score = Number(pageStorage().getItem(recordKey(mode)));
+    return Number.isSafeInteger(score) && score > 0 ? score : 0;
+  }
+  try {
+    for (const mode of Object.keys(best)) best[mode] = readBest(mode);
   } catch { saveOK = false; }
   if (!state) state = E.create();
   $('board-defs').innerHTML = A.defs;
@@ -27,8 +36,10 @@
   function setStatus(key, values = {}) { statusKey = key; statusValues = values; $('status').textContent = t(key, values); }
   function save() {
     try {
-      localStorage.setItem(SAVE, JSON.stringify({ game: E.serialize(state), rotation }));
-      best = Math.max(best, state.score); localStorage.setItem(BEST, String(best)); saveOK = true;
+      pageStorage().setItem(SAVE, JSON.stringify({ game: E.serialize(state), rotation }));
+      const mode = state.mode;
+      best[mode] = Math.max(best[mode], state.score, readBest(mode));
+      pageStorage().setItem(recordKey(mode), String(best[mode])); saveOK = true;
     } catch { saveOK = false; }
     $('save-status').textContent = t(saveOK ? 'saved' : 'unsaved');
   }
@@ -195,14 +206,18 @@
     chime(result.finished.length > 0 || result.perfect);
     if (state.ended) { setStatus(state.remaining <= 0 ? 'endStatus' : 'limitStatus'); clearTimeout(endTimer); endTimer = setTimeout(() => { if (state.ended) openDialog('end'); }, 550); }
   }
+  function clearScore() {
+    clearTimeout(scoreTimer);
+    $('floating-score').classList.remove('show');
+  }
   function undo() {
     if (!state.actions.length) return;
-    clearTimeout(endTimer); state = E.undo(state); rotation = 0; selected = hovered = null;
+    clearScore(); clearTimeout(endTimer); state = E.undo(state); rotation = 0; selected = hovered = null;
     renderBoard(); renderUI(); save(); setStatus('undone');
     if (autoFit) fit();
   }
   function newGame(mode) {
-    clearTimeout(endTimer); state = E.create(Date.now() >>> 0, mode); selected = hovered = null; rotation = 0;
+    clearScore(); clearTimeout(endTimer); state = E.create(Date.now() >>> 0, mode); selected = hovered = null; rotation = 0;
     closeDialog(); renderBoard(); renderUI(); fit(); save(); setStatus('select');
   }
   function addButton(parent, label, handler, primary = false) {
@@ -211,7 +226,6 @@
   }
   function renderDialog() {
     const content = $('dialog-content'); content.replaceChildren();
-    $('dialog').scrollTop = 0;
     $('dialog-title').textContent = t(dialogKind === 'help' ? 'helpTitle' : dialogKind === 'end' ? 'endTitle' : 'newTitle');
     const paragraph = (text, cls) => { const p = document.createElement('p'); p.textContent = text; if (cls) p.className = cls; content.append(p); };
     if (dialogKind === 'help') {
@@ -235,7 +249,7 @@
           const tile = state.board[E.key(last.q, last.r)];
           content.innerHTML = `<div class="last-tile">${A.preview(tile)}</div>`;
         }
-        paragraph(String(state.score), 'result-score'); paragraph(t('endText', { n: state.placed, goals: state.completed })); paragraph(t('best', { n: best }), 'help-key');
+        paragraph(String(state.score), 'result-score'); paragraph(t('endText', { n: state.placed, goals: state.completed })); paragraph(t('best', { n: best[state.mode] }), 'help-key');
       } else paragraph(t('newText'));
       const actions = document.createElement('div'); actions.className = 'dialog-actions'; content.append(actions);
       if (dialogKind === 'end') {
@@ -252,6 +266,7 @@
   function openDialog(kind) {
     dialogKind = kind; if (!$('dialog').open) lastFocus = document.activeElement;
     renderDialog(); if (!$('dialog').open) $('dialog').showModal();
+    $('dialog').scrollTop = 0;
   }
   function closeDialog() { $('dialog').close(); }
   $('dialog').addEventListener('close', () => { dialogKind = null; lastFocus?.focus?.(); });
@@ -345,8 +360,8 @@
     }
   });
   window.addEventListener('boopland:languagechange', () => { renderUI(); renderBoard(); if (dialogKind) renderDialog(); });
-  document.addEventListener('visibilitychange', () => { document.documentElement.classList.toggle('background-paused', document.hidden); if (document.hidden) { if (audio) audio.suspend().catch(() => {}); pointers.clear(); gesture = null; pinching = false; board.classList.remove('dragging'); save(); } });
-  window.addEventListener('pagehide', save);
+  document.addEventListener('visibilitychange', () => { document.documentElement.classList.toggle('background-paused', document.hidden); if (document.hidden) { if (audio) audio.suspend().catch(() => {}); pointers.clear(); gesture = null; pinching = false; board.classList.remove('dragging'); if (!saveOK) save(); } });
+  window.addEventListener('pagehide', () => { if (!saveOK) save(); });
   new ResizeObserver(resize).observe(stage);
   renderUI(); renderBoard(); resize(); save();
   if (state.ended) setStatus(state.remaining <= 0 ? 'endStatus' : 'limitStatus');

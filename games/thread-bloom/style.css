@@ -126,13 +126,13 @@ h3{font-size:18px;margin:14px 0 4px}
 #content .example{width:min(150px,32%);float:right;margin:0 0 8px 10px}
 #content .example canvas{width:100%;display:block}
 @media(hover:hover){
-  button:enabled:hover,a:hover{color:var(--green);background-color:#e8e4cf80;transform:translateY(-2px)}
+  button:enabled:hover,a:hover{color:var(--green);background-color:#e8e4cf80;}
   button.primary:hover:enabled{background-color:#425d42;color:#fffefa}
-  #palette button:hover:enabled{background:none;transform:translateY(-4px)}
+  #palette button:hover:enabled{background:none;filter:brightness(.96) saturate(1.12)}
 }
 @media(max-width:1080px){
   #back span{display:none}h1{font-size:20px;padding-left:10px}.left{gap:2px}
-  #page{padding-inline:max(2.5vw,env(safe-area-inset-left)) max(2.5vw,env(safe-area-inset-right))}
+  #page{padding-inline:max(2.5vw,env(safe-area-inset-left)) max(2.5vw,4px + env(safe-area-inset-right))}
 }
 @media(max-width:899px),(max-height:560px){
   :root{--click:44px;--gap:clamp(6px,2vh,20px)}
@@ -216,3 +216,9 @@ h3{font-size:18px;margin:14px 0 4px}
 @media (max-width:520px) and (orientation:portrait) and (max-height:504px){
   #page{min-height:502px}
 }
+@media (max-width:760px) and (orientation:landscape){
+  #select{padding-inline:0;gap:2px;font-size:14px}
+  #select canvas{width:28px;height:28px}
+  #select span{overflow-wrap:anywhere}
+}
+:root:lang(vi) { --pen: "Palatino Linotype", "Times New Roman", serif; }

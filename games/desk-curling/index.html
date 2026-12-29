@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="deskCurling.title">课桌冰壶</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="4" data-load-images=".crest"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="4" data-load-images=".crest"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="../../i18n.js"></script>
-  <script defer src="translations.js"></script>
+  <link rel="stylesheet" href="style.css?v=30f0739a2135">
+  <script defer src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script defer src="translations.js?v=614a6907d130"></script>
   <script defer src="engine.js"></script>
-  <script defer src="game.js?v=3690c42d98f2"></script>
+  <script defer src="game.js?v=f872f5081cc9"></script>
   <main class="game">
     <header>
       <a class="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><span aria-hidden="true">←</span><span class="back-text" data-i18n="common.back">返回大厅</span></a>
@@ -29,7 +29,7 @@
         <div class="team moon" id="moon-team"><img class="crest" src="moon.webp" alt=""><div><span data-i18n="deskCurling.moon">月亮队</span><small class="pips" aria-hidden="true">● ● ●</small></div><b class="points">0</b></div>
       </div>
       <div class="tabletop" id="tabletop">
-        <svg id="rink" viewBox="0 0 860 404" xmlns="http://www.w3.org/2000/svg" role="img" data-i18n-label="deskCurling.board">
+        <svg id="rink" data-drag-input="pointer" viewBox="0 0 860 404" xmlns="http://www.w3.org/2000/svg" role="img" data-i18n-label="deskCurling.board">
           <defs>
             <radialGradient id="blue" cx=".35" cy=".3" r=".72"><stop stop-color="#cde3db"/><stop offset=".86" stop-color="#93bfc1"/><stop offset="1" stop-color="#85acac"/></radialGradient>
             <linearGradient id="red" x2=".4" y2="1"><stop stop-color="#ee9b6f"/><stop offset=".78" stop-color="#f6b18c"/><stop offset="1" stop-color="#e89468"/></linearGradient>

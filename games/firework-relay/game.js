@@ -3,10 +3,25 @@
  const R=Relay,A=Brush,$=id=>document.getElementById(id),T=BooplandI18n.t;
  const canvas=$('board'),c=canvas.getContext('2d'),sheet=$('sheet'),content=$('content');
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ if(!window.BooplandProgress)return;
+ const localProgress=window.BooplandProgress({
+   merge(next,other,before,slots){
+     slots(next.slots,other.slots,before.slots||[null,null,null]);
+     const strongest=(current,old)=>{
+       const b=record(old);
+       return b.stars>current.stars||b.stars===current.stars&&b.shot&&(!current.shot||b.depth>current.depth)?b:current;
+     };
+     next.cards=next.cards.map((r,i)=>strongest(r,other.cards?.[i]));
+     if(other.day?.date===next.day.date)Object.assign(next.day,strongest(next.day,other.day));
+     else if(other.day?.date===today())next.day={date:other.day.date,...record(other.day)};
+     if(JSON.stringify(next.draft)===JSON.stringify(before.draft||{seeds:[],shot:null}))
+       next.draft=draft(other.draft)||next.draft;
+   }
+ });
  const key='boopland.firework-relay.1';
  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
- const date=new Date(),today=date.getFullYear()*10000+(date.getMonth()+1)*100+date.getDate();
+ const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
  const validPoint=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=R.W&&p.y>=0&&p.y<=R.H;
  const shot=p=>validPoint(p)&&Number.isFinite(p.t)&&p.t>=0&&p.t<=10?{x:p.x,y:p.y,t:p.t,edition:[2,3].includes(p.edition)?p.edition:1,guided:p.guided===true}:null;
  const record=p=>({stars:Number.isInteger(p?.stars)?clamp(p.stars,0,3):0,depth:Number.isInteger(p?.depth)?clamp(p.depth,0,32):0,shot:shot(p?.shot)});
@@ -14,17 +29,18 @@
    seeds:p.seeds.filter(q=>validPoint(q)&&R.kinds.includes(q.kind)&&Number.isFinite(q.dir)).map(q=>({kind:q.kind,x:q.x,y:q.y,dir:q.dir,ax:0,ay:0,phase:0})),shot:shot(p.shot)
  }:null;
  let raw={},storage=true;
- try{raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))||{};}catch{raw={};}
+ try{raw=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(key))||{};}catch{raw={};}
+ const dailyCard=(card,date=today())=>({date,...record(card?.date===date?card:null)});
  const data={
    cards:Array.from({length:36},(_,i)=>record(raw.cards?.[i])),
-   day:raw.day?.date===today?{date:today,...record(raw.day)}:{date:today,...record()},
+   day:dailyCard(raw.day),
    index:0,slots:Array.from({length:3},(_,i)=>draft(raw.slots?.[i])),
    draft:draft(raw.draft)||{seeds:[],shot:null}
  };
  const unlocked=()=>{if(window.BooplandFeed) return data.cards.length-1;const n=data.cards.findIndex(r=>!r.stars);return n<0?35:n;};
  data.index=Number.isInteger(raw.index)?clamp(raw.index,0,unlocked()):0;
  function save(){
-   try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data));storage=true;}
+   try{(window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify(data));storage=true;}
    catch{storage=false;}
  }
  const front=document.createElement('canvas');
@@ -90,7 +106,7 @@
    return data.index<9&&mode==='stage'?T('aim'):T(R.kinds[mode==='day'?3:Math.floor(data.index/9)]+'Tip');
  }
  function render(){
-   metrics();
+   metrics();wake();
    const bar=$('buttons'),tools=$('tools');
    bar.replaceChildren();tools.replaceChildren();tools.hidden=phase!=='edit';
    const act=(name,fn,cls='',disabled=false,icon='')=>btn(bar,name,fn,cls,disabled,icon);
@@ -131,12 +147,20 @@
  function restart(edit=false){
    run=null;last=null;cursor=null;finger=null;hint=0;tick=tail=elapsed=0;notice='';
    phase=show()&&edit?'edit':'ready';speed=1;replay=false;stars=0;
-   if(!show())page=mode==='day'?R.make(27+today%9,today):R.make(data.index);
+   if(!show())page=mode==='day'?R.make(27+data.day.date%9,data.day.date):R.make(data.index);
    render();draw();
  }
  function load(index){
    close();
-   if(index===-1)mode='day';
+   if(index===-1){
+     mode='day';
+     if(data.day.date!==today()){
+       // A running sky keeps its seed. Only this explicit choice starts a new sky.
+       let saved;
+       try{saved=JSON.parse((window.BooplandFeed?.storage??localProgress).getItem(key))}catch{}
+       data.day=dailyCard(saved?.day);
+     }
+   }
    else {mode='stage';data.index=clamp(index,0,unlocked());save();}
    restart();
  }
@@ -177,7 +201,7 @@
  }
  function close(){
    if(sheet.open)sheet.close();
-   modal='';finger=null;cursor=null;notice='';metrics();
+   modal='';finger=null;cursor=null;notice='';previous=performance.now();metrics();wake();
  }
  function open(type,slot=-1){
    finger=null;cursor=null;modal=type;replace=slot;notice='';
@@ -203,7 +227,7 @@
        make(cell,'small','',card.stars?starText(card.stars):cell.disabled?'—':'···');
      });
      const row=make(content,'div','row');
-     btn(row,'day',()=>load(-1),'gold').append(' '+starText(data.day.stars));
+     btn(row,'day',()=>load(-1),'gold').append(' '+starText(dailyCard(data.day).stars));
      btn(row,'studio',studio);
      if(current().shot)add('best',()=>fire(current().shot,true));
    }else if(type==='book'){
@@ -235,8 +259,15 @@
  sheet.addEventListener('cancel',e=>{e.preventDefault();close();});
  $('levels').onclick=()=>show()?load(data.index):open('levels');
  $('pause').onclick=()=>open('pause');$('help').onclick=()=>open('help');
+ window.BooplandDay?.onChange(()=>{
+   if(modal!=='levels')return;
+   const entry=content.querySelector('button.gold');
+   if(entry)entry.textContent=T('day')+' '+starText(dailyCard(data.day).stars);
+ });
  window.addEventListener('boopland:languagechange',()=>{notice='';render();if(modal)open(modal,replace);});
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&!sheet.open&&phase==='running')open('pause');});
+ function suspend(){if(!sheet.open&&phase==='running')open('pause')}
+ window.addEventListener('blur',suspend);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else{previous=performance.now();wake()}});
  function point(e){
    const box=canvas.getBoundingClientRect();
    return {x:(e.clientX-box.left)*360/box.width,y:(e.clientY-box.top)*420/box.height};
@@ -257,18 +288,18 @@
  canvas.onpointerdown=e=>{
    if(sheet.open||!['ready','edit'].includes(phase)||finger||e.button!==0)return;
    canvas.setPointerCapture(e.pointerId);
-   const p=point(e);cursor=null;notice='';finger={id:e.pointerId,start:p,p};metrics();draw();
+   const p=point(e);cursor=null;notice='';finger={id:e.pointerId,start:p,p};metrics();draw();wake();
  };
- canvas.onpointermove=e=>{if(finger?.id===e.pointerId)finger.p=point(e);};
+ canvas.onpointermove=e=>{if(finger?.id===e.pointerId){finger.p=point(e);wake();}};
  canvas.onpointerup=e=>{
    if(finger?.id!==e.pointerId)return;
    const start=finger.start;finger=null;press(point(e),start);metrics();draw();
  };
  canvas.onpointercancel=canvas.onlostpointercapture=e=>{
-   if(finger?.id===e.pointerId){finger=null;metrics();}
+   if(finger?.id===e.pointerId){finger=null;metrics();draw();}
  };
  canvas.onkeydown=e=>{
-   if(!['ready','edit'].includes(phase)||sheet.open)return;
+   if(!['ready','edit'].includes(phase)||sheet.open||e.altKey||e.ctrlKey||e.metaKey||(e.repeat&&(e.key==='Enter'||e.key===' ')))return;
    const p=cursor||{x:180,y:210};
    const arrows={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
    if(arrows[e.key]){
@@ -348,7 +379,12 @@
      c.closePath();c.stroke();c.restore();
    }
  }
- let previous=0;
+ let previous=0,raf=0,timer=0;
+ function wake(){
+   clearTimeout(timer);
+   if(!raf&&!sheet.open&&!document.hidden)raf=requestAnimationFrame(loop);
+ }
+ reduced.addEventListener('change',wake);
  function loop(now){
    const dt=Math.min(.08,Math.max(0,(now-previous)/1000));previous=now;
    if(!sheet.open&&!document.hidden){
@@ -361,13 +397,19 @@
        if(count!==run.count)metrics();
        if(run.done){tail+=dt*speed;if(tail>.49)finish();}
      }
-     if(phase!=='done'&&(phase!=='edit'||finger||cursor))draw();
+     if(phase!=='done')draw();
    }
-   requestAnimationFrame(loop);
+   raf=0;
+   if(sheet.open||document.hidden)return;
+   if(phase==='running')wake();
+   // Seed positions are part of the launch, even with reduced motion.
+   else if(phase==='ready'&&hint!==2&&!show()){
+     if(finger)wake();
+     else timer=setTimeout(wake,reduced.matches?37:23);
+   }
  }
  mode='stage';
   if (window.BooplandFeed) data.index = window.BooplandFeed.pick(data.cards.length);
   restart();rebuild();
  new ResizeObserver(rebuild).observe(canvas);
- requestAnimationFrame(loop);
 })();

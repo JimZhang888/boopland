@@ -3,9 +3,22 @@
   const E = window.TentCampEngine, levels = window.TentCampLevels, I = window.BooplandI18n;
   if(!E || !levels || !window.TentCampBank || !I || !window.TentCampMessages)return; // A failed script is handled by the shared loader.
   const $ = id => document.getElementById(id), t = (key, values) => key === 'saved' && window.BooplandFeed ? window.BooplandFeed.saveNote : I.t('camp.' + key, values);
+  if (!window.BooplandBook || !window.BooplandProgress) return;
+  const saves = window.BooplandBook({
+    pages: ['sessions'],
+    merge(next,other) {
+      if(next.current?.startsWith('day-') && other.current===E.daily(window.TentCampBank,new Date()).id)next.current=other.current;
+    },
+    records: {
+      completed(a, b) {
+        if (!b || ![b.hints, b.moves, b.elapsed].every(n => Number.isInteger(n) && n >= 0)) return a;
+        return !a || b.hints < a.hints || b.hints === a.hints && b.moves < a.moves ? b : a;
+      }
+    }
+  });
   const SAVE_KEY = 'boopland-tent-camp-v1';
   let storageWorks = true, rawSave = null;
-  try { rawSave = (window.BooplandFeed?.storage ?? localStorage).getItem(SAVE_KEY); } catch { storageWorks = false; }
+  try { rawSave = saves.getItem(SAVE_KEY); } catch { storageWorks = false; }
   let today = E.daily(window.TentCampBank,new Date());
   let campaign = E.restoreCampaign([...levels,today], rawSave);
   let lastLevel=0;
@@ -40,7 +53,7 @@
     campaign = E.record(puzzle, campaign, state);
     if(levelIndex>=0)lastLevel=levelIndex;
     campaign.lastLevel=levels[lastLevel].id;
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(SAVE_KEY, JSON.stringify(campaign)); storageWorks = true; } catch { storageWorks = false; }
+    try { saves.setItem(SAVE_KEY, JSON.stringify(campaign)); storageWorks = true; } catch { storageWorks = false; }
     $('save-note').textContent = t(storageWorks ? 'saved' : 'memory');
   }
   function fitBoard() {
@@ -121,7 +134,7 @@
     $('pair-button').textContent=t('switchPair',{n:variant+1,k:pairs.length});
     $('chapter-name').textContent = levelIndex<0?t('daily'):t('chapter' + puzzle.chapter);
     $('level-number').textContent = levelIndex<0?puzzle.id.slice(4):t('level',{n:levelIndex+1});
-    $('daily-button').textContent=t(levelIndex<0?'resume':'daily')+(levelIndex>=0&&campaign.completed[today.id]?' ✓':'');
+    $('daily-button').textContent=t(levelIndex<0?'resume':'daily')+(levelIndex>=0&&campaign.completed[today.id]&&today.id===E.daily(window.TentCampBank,new Date()).id?' ✓':'');
     const completed=completedCount();
     $('progress-text').textContent = t('progress', { n: completed }); $('footer-progress').textContent = t('progress', { n: completed });
     $('progress-fill').style.width = (completed / levels.length * 100) + '%';
@@ -232,14 +245,22 @@
         today=fresh;
       }
     }
-    puzzle=levels[levelIndex]||today;
+    const next=levels[levelIndex]||today;
+    if(storageWorks && next.id!==puzzle.id){
+      try {
+        const other=E.restoreCampaign([next],saves.getItem(SAVE_KEY));
+        if(other.sessions[next.id])campaign.sessions[next.id]=other.sessions[next.id];
+        if(other.completed[next.id])campaign.completed[next.id]=other.completed[next.id];
+      } catch { /* The local campsite remains playable. */ }
+    }
+    resetClock();puzzle=next;
     state=campaign.sessions[puzzle.id]||E.createState(puzzle);
     resetStudy();mode=E.TENT;
     if(state.won)victoryNote();
     else setMessage(state.moves?'resumed':'start');
     persist(); if(dialog.open)closeDialog();render();
   }
-  function restartLevel() {state=E.createState(puzzle);resetStudy();mode=E.TENT;persist();setMessage('restarted');closeDialog();render();}
+  function restartLevel() {resetClock();state=E.createState(puzzle);resetStudy();mode=E.TENT;persist();setMessage('restarted');closeDialog();render();}
   function undoMove(){if(!film)afterChange(E.undo(puzzle,state),{key:'undone'});}
   function useHint(){
     if(state.won||film)return;
@@ -446,6 +467,7 @@
     if(consumeClick&&event.detail){consumeClick=false;return;} const cell = event.target.closest('.cell'); if (cell) { focused = Number(cell.dataset.index); focusCell(focused); draw(focused); } });
   board.addEventListener('contextmenu', event => { const cell = event.target.closest('.cell'); if (cell) { event.preventDefault(); focusCell(Number(cell.dataset.index)); draw(Number(cell.dataset.index), E.GRASS,true); } });
   board.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
     const delta = { ArrowUp: -puzzle.size, ArrowDown: puzzle.size, ArrowLeft: -1, ArrowRight: 1 }[event.key];
     if (delta !== undefined) { event.preventDefault(); if((event.key==='ArrowLeft'&&focused%puzzle.size===0)||(event.key==='ArrowRight'&&focused%puzzle.size===puzzle.size-1))return;
       if(focused+delta>=0&&focused+delta<state.cells.length)focusCell(focused+delta); }
@@ -462,6 +484,9 @@
   $('undo-button').addEventListener('click', undoMove); $('hint-button').addEventListener('click', useHint); $('check-button').addEventListener('click', check);
   $('restart-button').addEventListener('click', () => openDialog('restart')); $('levels-button').addEventListener('click', () => openDialog('levels')); $('rules-button').addEventListener('click', () => openDialog('rules'));
   $('next-button').onclick=advance;
+  window.BooplandDay?.onChange(()=>{
+    if(levelIndex>=0)$('daily-button').textContent=t('daily');
+  });
   $('daily-button').onclick=()=>changeLevel(levelIndex<0?lastLevel:-1);
   $('pause-button').onclick=()=>openDialog('pause');
   $('review-button').onclick=review;
@@ -471,12 +496,30 @@
   dialog.addEventListener('cancel', event => { event.preventDefault(); closeDialog(); });
   window.addEventListener('resize', fitBoard); if ('ResizeObserver' in window) new ResizeObserver(fitBoard).observe($('board-space'));
   window.addEventListener('boopland:languagechange', () => { render(); if (dialog.open) renderDialog(); });
-  window.addEventListener('pagehide', persist); document.addEventListener('visibilitychange', () => { if (document.hidden) {finishBrush();persist();} });
-  setInterval(() => {
-    if (document.hidden || window.BooplandLoader || dialog.open || film || state.won) return;
-    state = { ...state, elapsed: Math.min(31536000, state.elapsed + 1) }; $('time').textContent = formatTime(state.elapsed);
-    if (state.elapsed % 5 === 0) persist();
-  }, 1000);
+  window.addEventListener('pagehide', persist); document.addEventListener('visibilitychange', () => { tickClock(); if (document.hidden) {finishBrush();persist();} });
+  // A timer may fire immediately after a cached page resumes. Count only
+  // foreground time, carrying fractions so short pauses do not round up.
+  let clockMark = document.hidden ? null : performance.now(), carryMs = 0;
+  function resetClock() {
+    clockMark = document.hidden ? null : performance.now();
+    carryMs = 0;
+  }
+  function tickClock() {
+    const now = performance.now(), delta = clockMark === null ? 0 : Math.max(0, now - clockMark);
+    clockMark = document.hidden ? null : now;
+    if (!delta || window.BooplandLoader || dialog.open || film || state.won) return;
+    carryMs += delta;
+    const seconds = Math.floor(carryMs / 1000);
+    if (!seconds) return;
+    carryMs -= seconds * 1000;
+    state = { ...state, elapsed: Math.min(31536000, state.elapsed + seconds) };
+    $('time').textContent = formatTime(state.elapsed);
+    if (state.elapsed % 5 < seconds) persist();
+  }
+  document.addEventListener('close', e => {
+    if (e.target.tagName === 'DIALOG') clockMark = document.hidden ? null : performance.now();
+  }, true);
+  setInterval(tickClock, 250);
   if(state.won)victoryNote();
   persist(); render();
   if (!window.BooplandFeed && (!rawSave || !Object.keys(campaign.sessions).some(id => campaign.sessions[id].moves || campaign.completed[id]))) {

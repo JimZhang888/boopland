@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#f7f3e8">
   <meta name="description" content="六只可爱的手绘小动物，一场不赶时间的消消乐。" data-i18n-content="description">
   <title>一个消消乐 · Boopland</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="5" data-load-images="#board img"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="5" data-load-images="#board img"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css?v=b8997412f2b8">
-  <link rel="stylesheet" href="../../assets/game-paper.css">
+  <link rel="stylesheet" href="./style.css?v=20bbc0cf82d3">
+  <link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
   <div class="paper-texture" aria-hidden="true"></div>
   <div class="game-shell">
     <header class="topbar">
@@ -33,7 +33,7 @@
       </aside>
       <section class="board-column" data-i18n-label="gameArea">
         <div class="board-heading"><span class="level-tag"><i aria-hidden="true"></i><span id="level">第 01 关</span></span><button id="picnic" class="level-tag" type="button"></button></div>
-        <div class="board-slot" id="board-slot"><div class="board-frame" id="board-frame"><div id="board" class="board" role="group" data-i18n-label="board"></div><div id="effects" class="effects" aria-hidden="true"></div></div></div>
+        <div class="board-slot" id="board-slot"><div class="board-frame" id="board-frame"><div id="board" data-drag-input="click" class="board" role="group" data-i18n-label="board"></div><div id="effects" class="effects" aria-hidden="true"></div></div></div>
         <div class="status-line"><span class="status-dot" aria-hidden="true"></span><p id="status" role="status" aria-live="polite"></p></div>
         <div class="tools">
           <button id="hint" class="tool-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16c0-3-3-3-3-7a7 7 0 0 1 14 0c0 4-3 4-3 7Zm1 4h6m-5-4v-5m4 5v-5"/></svg><span data-i18n="hint">找个灵感</span></button>
@@ -43,7 +43,7 @@
       </section>
     </main>
   </div>
-  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-paper"><button id="dialog-close" class="icon-button dialog-close" data-i18n-label="close">×</button><div id="dialog-art" aria-hidden="true"></div><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="friend-list" id="friend-list" hidden></div><ol id="rules" hidden><li data-i18n="ruleSwap"></li><li data-i18n="ruleScore"></li><li id="mission-help"></li><li id="special-help"></li><li data-i18n="ruleTools"></li><li data-i18n="ruleKeys"></li></ol><div id="result-stars" class="result-stars" aria-hidden="true" hidden></div><div id="chapter-picks" hidden></div><div class="dialog-buttons"><button id="dialog-primary" class="primary-button"></button><button id="dialog-secondary" class="secondary-button" hidden></button></div><a href="../../games.html" class="dialog-back" data-i18n="common.back">返回大厅</a></div></dialog>
-  <script src="../../i18n.js"></script><script src="./translations.js"></script><script src="./engine.js?v=b80cd35f52cb"></script><script src="./art.js"></script><script src="./game.js?v=febba58eb3d7"></script>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-paper"><button id="dialog-close" class="icon-button dialog-close" data-i18n-label="close">×</button><div id="dialog-art" aria-hidden="true"></div><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="friend-list" id="friend-list" hidden></div><ol id="rules" hidden><li data-i18n="ruleSwap"></li><li data-i18n="ruleScore"></li><li data-i18n="ruleGoal"></li><li id="mission-help"></li><li id="special-help"></li><li data-i18n="ruleTools"></li><li data-i18n="ruleKeys"></li></ol><div id="result-stars" class="result-stars" aria-hidden="true" hidden></div><div id="chapter-picks" hidden></div><div class="dialog-buttons"><button id="dialog-primary" class="primary-button"></button><button id="dialog-secondary" class="secondary-button" hidden></button></div><a href="../../games.html" class="dialog-back" data-i18n="common.back">返回大厅</a></div></dialog>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="./translations.js?v=b0dc6132d082"></script><script src="./engine.js?v=b80cd35f52cb"></script><script src="./art.js"></script><script src="./game.js?v=6b75c0afdd8d"></script>
 </body>
 </html>

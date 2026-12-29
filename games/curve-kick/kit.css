@@ -80,7 +80,7 @@ input{accent-color:var(--moss);touch-action:pan-y;cursor:pointer}
 .stars i{font-style:normal;color:#b2b19c}
 .current .stars i{color:#9daf94}
 .current .stars{color:#ffe28d}
-#layer{position:fixed;inset:0;padding:10px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left));
+#layer{position:fixed;inset:0;grid-template-rows:minmax(0,1fr);padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
  z-index:4;background:#3b453768;display:grid;place-items:center}
 #sheet{position:relative;border:1.6px solid #8b8065;width:min(470px,100%);max-height:100%;min-height:0;display:flex;flex-direction:column;
   background:#fff9e9;border-radius:21px 17px 20px 16px;padding:12px 18px 18px;
@@ -136,6 +136,10 @@ label input[type=checkbox]{width:19px;height:19px}
   #actions button:not(.small) svg{display:none}
   #status{font-size:14px}
   #info{min-height:52px}
+  #stage{flex:none;font-size:13px;letter-spacing:0;padding-inline:6px}
+  #info:has(.marks){gap:4px}
+  #info:has(.marks) #stage{max-width:33%;white-space:normal;text-wrap:balance;overflow-wrap:anywhere}
+  .marks{margin-right:0}
   #sheetActions{gap:6px}
   #sheetActions button{padding:7px 5px}
   nav{gap:0}
@@ -190,3 +194,4 @@ canvas:focus-visible{outline:1px dashed #927a4177;outline-offset:-1px}
 :lang(zh-CN) #mission{word-break:normal;text-wrap:pretty}
 #status .stars{animation:stamp .24s ease-out}
 @keyframes stamp{from{transform:scale(1.28) rotate(-6deg);opacity:.7}to{opacity:1}}
+#sheetActions:has([data-act="practice"]) button{flex-basis:min-content;min-width:26%;overflow-wrap:break-word}

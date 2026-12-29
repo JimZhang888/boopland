@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const localProgress = window.BooplandProgress({collection:{field:'recipes', limit:256, id:n=>n, valid:n=>valid(n)}});
   const $=id=>document.getElementById(id);
   const cup=$('cup'), ctx=cup.getContext('2d'), stage=$('stage'), tray=$('tray');
   const book=$('gallery'), steps=[...$('steps').children];
@@ -54,12 +55,12 @@
   function save() {
     try {
       const draft={id:encode(s.r),phase:s.dropping?1:s.phase,pour:s.pour,mixed:s.mixed,drank:s.drank};
-      (feed?.storage??localStorage).setItem(key,JSON.stringify({recipes,draft}));
+      (feed?.storage??localProgress).setItem(key,JSON.stringify({recipes,draft}));
     } catch { /* Session play remains available. */ }
   }
   function restore() {
     let saved;
-    try {saved=JSON.parse((feed?.storage??localStorage).getItem(key))}catch{}
+    try {saved=JSON.parse((feed?.storage??localProgress).getItem(key))}catch{}
     if(Array.isArray(saved?.recipes))recipes=Array.from(new Set(saved.recipes.filter(valid))).slice(0,256);
     const d=saved?.draft;
     if(!d||!valid(d.id)||!Number.isInteger(d.phase)||d.phase<0||d.phase>5) {
@@ -169,7 +170,7 @@
     $('total').textContent=recipes.length+' / 256';
     if(!recipes.length||feed) {
       const el=document.createElement('p');
-      el.textContent=[feed?.saveNote,recipes.length?'':t('empty')].filter(Boolean).join(' · ');
+      el.textContent=[(feed??window.BooplandStorage)?.saveNote,recipes.length?'':t('empty')].filter(Boolean).join(' · ');
       list.append(el);
     }
     const max=Math.ceil(recipes.length/pageSize);
@@ -278,10 +279,11 @@
     node.addEventListener('lostpointercapture',e=>stop(e.pointerId));
     node.addEventListener('contextmenu',e=>e.preventDefault());
     node.addEventListener('keydown',e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey)return;
       if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)act('key',0)}
       if(s.phase===2&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();shake(130,e.key==='ArrowLeft'?-1:1)}
     });
-    node.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();stop('key',false)}});
+    node.addEventListener('keyup',e=>{if(drag?.id==='key'&&(e.key===' '||e.key==='Enter')){e.preventDefault();stop('key',false)}});
     node.addEventListener('blur',()=>stop('key'));
     node.addEventListener('click',e=>{if(e.detail===0&&!drag){act('click',0);stop('click',false)}});
   }
@@ -425,7 +427,8 @@
     if(!raf&&!book.open&&!document.hidden)raf=requestAnimationFrame(tick);
   }
   function pause() {stop();save();cancelAnimationFrame(raf);raf=last=0}
-  window.addEventListener('blur',()=>stop());
+  window.addEventListener('blur',pause);
+  window.addEventListener('focus',wake);
   document.addEventListener('visibilitychange',()=>document.hidden?pause():wake());
   window.addEventListener('pagehide',pause);
   window.addEventListener('pageshow',wake);

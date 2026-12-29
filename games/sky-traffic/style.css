@@ -140,7 +140,7 @@ details summary{min-height:44px;line-height:44px;color:#395f4a;font-weight:600;c
  .dialog-body{padding:12px 14px}
  .dialog-actions{gap:5px;padding:8px}
  .dialog-actions button{font-size:13px;padding:4px}
- .overlay{inset:54px 5px 5px}
+ .overlay{inset:54px max(5px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left))}
  .pause-tag{font-size:10px;padding:3px}
 }
 @media(max-width:600px),(max-height:530px){
@@ -243,3 +243,4 @@ body .flight.active{box-shadow:inset 3px 0 #b87236,0 2px 0 #906d452b}
 @media(max-width:900px) and (min-width:481px) and (min-height:531px){
  .selection{gap:2px}
 }
+:root:lang(vi) .dialog h2 { font-family: "Palatino Linotype", "Times New Roman", serif; }

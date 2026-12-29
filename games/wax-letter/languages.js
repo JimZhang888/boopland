@@ -90,25 +90,25 @@
       'Mel|Sálvia|Névoa|Rosa|Lilás|Linho'
     ],
     "vi": [
-      "Tiệm dấu sáp|Bộ sưu tập|Đóng|Bước trước|Hoàn tác|Để sạch|Bỏ qua|Lưu ảnh|Thư {n}", "Trộn sáp|Chọn một tem|Đóng dấu vàng|Chọn một phong bì|Đóng kín",
-      "Nhấn vào một màu hoặc kéo lên phong bì để thêm các hạt.|Chọn một thiết kế. Nhấn sáp và nâng lên để lộ ra.|Cọ lên những đường cong. Thử lớp màu.|Đổi giấy và kéo để bắt ánh sáng.|Kéo để bắt ánh sáng hoặc lưu ảnh.",
-      "Đổi màu|Đáy|Phong bì|Giữ|Thư mới", "Đổi màu sáp...|Nâng lên để lộ ra|18 chữ cái cuối cùng của anh vẫn còn trong thiết bị này.|Lá thư đầu tiên của anh sẽ xuất hiện ở đây.|Chỉ phiên này|Quay lại làm việc đi",
-      "Đỏ dâu|Đậu phộng|Kem|Thông|Đại dương|Cá hồi", "Thỏ Mặt Trăng|Trà núi|Bướm|Mèo ngủ|Sao Thổ|Cành Olive", "Vàng|Bạc|Vàng hồng|Đồng|Ngọc trai|Đổi tên",
-      "Cưng ơi|Cỏ đuôi chuột|Sương mù|Hoa hồng|Xanh lá cây|Linh tinh"
+      "Tiệm dấu sáp|Bộ sưu tập|Đóng|Bước trước|Hoàn tác|Bỏ hết sáp|Phủ toàn bộ|Lưu ảnh|Thư {n}", "Trộn sáp|Chọn con dấu|Quét nhũ vàng|Chọn phong bì|Đã niêm phong",
+      "Chạm vào màu để thêm hạt sáp hoặc kéo trên phong bì.|Chọn mẫu, nhấn giữ mặt sáp rồi thả để xem dấu.|Quét nhẹ lên nét nổi. Có thể đổi màu và phủ nhiều lớp.|Đổi phong bì và kéo trên dấu để xem ánh phản chiếu.|Kéo để ngắm ánh phản chiếu hoặc lưu ảnh.",
+      "Đun chảy|Đóng dấu|Phong bì|Lưu|Thư mới", "Sáp đang tan…|Thả để xem dấu|18 lá thư gần nhất được lưu trên thiết bị này.|Niêm phong lá thư đầu tiên để thấy nó ở đây.|Chỉ lần này|Về xưởng",
+      "Đỏ dâu|Vàng mơ|Kem|Xanh thông|Đại dương|Tím tử đằng", "Thỏ Mặt Trăng|Hoa trà|Bướm|Mèo ngủ|Sao Thổ|Cành ô liu", "Vàng|Bạc|Vàng hồng|Đồng thiếc|Ngọc trai|Xóa nhũ",
+      "Mật ong|Xô thơm|Xanh sương|Hoa hồng|Tử đinh hương|Vải lanh"
     ],
     "tr": [
-      "Mum mühürleri|Albüm|Kapat|Önceki adım|Geri al|Temiz taşlar|Hepsini ör|Resim Kaydet|Mektup {n}", "Balmumu karıştır|Bir damga seçin|Mühür altınla kapla|Bir zarf seçin|Mühürlenmiş",
-      "Bir renk seçin veya zarf üzerinde çekip taş ekleyin.|Bir tasarım seç. Balmumu bastır ve ortaya çıkarmak için kaldır.|Yüksek çizgileri fırçala. Renkleri katlayarak dene.|Kağıtları değiştir ve ışığı yakalamak için çek.|Işıkları yakalamak veya bir fotoğrafı kaydetmek için çek.",
-      "Erit|Damga|Zarf|Sakla|Yeni mektup", "Balmumu eritiyor...|Açıklamak için kaldırın|Son 18 harfin bu cihazda kalıyor.|İlk mühürlü mektubunuzun burada görüneceğini sanıyordum.|Bu oturumda|İşe dön",
-      "Çilek|Kayısı|Krema|Pine Green|Okyanus|Moğollar", "Ay tavşanı|Çay|Kelebek|Uyku kedisi|Satürn|Zeytin dalları", "Altın|Gümüş|Gül altın|Bronz|İnci|Silme",
-      "Tatlım|Ağaç kabuğu|Sis|Gül|Ginger|Yatak"
+      "Mühür atölyesi|Albüm|Kapat|Önceki adım|Geri al|Boncukları sil|Tümünü boya|Resmi kaydet|Mektup {n}", "Mumu karıştır|Mühür seç|Altın tozu sür|Zarf seç|Mühürlendi",
+      "Boncuk eklemek için bir renge dokun veya zarf üzerinde sürükle.|Bir desen seç, muma basılı tut ve izi görmek için bırak.|Kabartmayı hafifçe fırçala. Renkleri değiştirip üst üste sürebilirsin.|Zarfı değiştir, yansımaları görmek için mührü sürükle.|Yansımaları görmek için sürükle veya resmi kaydet.",
+      "Erit|Mühürle|Zarf|Kaydet|Yeni mektup", "Mum eriyor…|İzi görmek için bırak|Son 18 mektup bu cihazda saklanır.|İlk mektubunu mühürleyince burada göreceksin.|Bu oturumda|Atölyeye dön",
+      "Meyve kırmızısı|Kayısı|Krema|Çam yeşili|Okyanus|Mor salkım", "Ay tavşanı|Kamelya|Kelebek|Uyuyan kedi|Satürn|Zeytin dalı", "Altın|Gümüş|Pembe altın|Bronz|İnci|Tozu sil",
+      "Bal|Adaçayı|Sis mavisi|Gül|Leylak|Keten"
     ],
     "id": [
-      "Segel Lilin|Album|Tutup|Langkah sebelumnya|Urung|Manik-manik jelas|Coklat semua|Simpan gambar|Surat {n}", "Campur lilin|Pilih stempel|Menggiling segel|Pilih amplop|Disegel",
-      "Tap warna atau seret amplop untuk menambahkan manik-manik.|Pilih desain. Tekan lilin dan angkat untuk mengungkapkannya.|Sikat garis-garis yang ditinggikan. Coba warna berlapis.|Ganti kertas dan tarik untuk menangkap cahaya.|Seret untuk menangkap cahaya atau menyimpan gambar.",
-      "Leleh|Cetak|Amplop|Simpan|Surat baru", "Mencairkan lilin...|Angkat untuk mengungkapkan|18 huruf terakhirmu tetap ada di perangkat ini.|Surat pertamamu yang tertutup akan muncul di sini.|Hanya sesi ini|Kembali bekerja",
-      "Berry|Aprikot|Susu putih|Pinus hijau|Lautan|Kerang ungu", "Kelinci Bulan|Teh gunung|Kupu-kupu|Kucing tidur|Cincin bintang|Daun zaitun", "Emas|Perak|Emas merah|Perunggu|Pearl|Penghapus",
-      "Sayang|Ekor tikus|Kabut|Rose|Ginger|Linen"
+      "Segel Lilin|Album|Tutup|Sebelumnya|Urung|Buang semua lilin|Warnai semua|Simpan gambar|Surat {n}", "Campur lilin|Pilih stempel|Sapukan bubuk emas|Pilih amplop|Disegel",
+      "Ketuk warna untuk menambah butiran lilin atau seret di atas amplop.|Pilih motif, tekan lama permukaan lilin, lalu lepas untuk melihat capnya.|Usap bagian yang timbul. Ganti warna untuk menambah lapisan.|Ganti amplop dan seret segel untuk melihat kilauannya.|Geser untuk melihat kilauannya atau simpan sebagai gambar.",
+      "Lelehkan|Cap|Amplop|Simpan|Surat baru", "Lilin meleleh…|Lepas untuk melihat cap|18 surat terbaru tersimpan di perangkat ini.|Segel surat pertamamu agar muncul di sini.|Hanya sesi ini|Kembali ke studio",
+      "Merah beri|Aprikot|Susu putih|Hijau pinus|Lautan|Ungu wisteria", "Kelinci Bulan|Kamelia|Kupu-kupu|Kucing tidur|Saturnus|Ranting zaitun", "Emas|Perak|Emas mawar|Perunggu|Mutiara|Hapus bubuk",
+      "Madu|Sage|Biru kabut|Mawar|Lilak|Linen"
     ],
     "zh-TW": [
       "火漆印章鋪|收藏冊|關閉|上一步|復原|清空蠟粒|整面上色|儲存圖片|第 {n} 封信", "配蠟|選印章|掃金粉|挑信封|封好了", "點顏色加蠟粒，也可以在信封上拖曳。|選個圖案，按住蠟面，再鬆手揭印。|在凸紋上輕掃，可以換色疊塗。|換一張信封，拖曳印面看反光。|拖一拖看反光，也可以存成圖片。",
@@ -116,18 +116,18 @@
       "蜂蜜|鼠尾草|霧藍|玫瑰|丁香|亞麻"
     ],
     "ru": [
-      "Сургучная печать|Альбом|Закрыть|Предыдущий шаг|Отмена|Прозрачные бусины|Покрыть все|Сохранить изображение|Письмо {n}", "Смесь воск|Выберите печать|Позолотить печать|Выберите конверт|Запечатанный",
-      "Нажмите на цвет или перетащите на конверте, чтобы добавить бусины.|Выберите дизайн. Нажмите на воск и поднимите, чтобы обнаружить его.|Нанесите на поднятые линии. Попробуйте слоистый цвета.|Переключите бумаги и перетащите, чтобы поймать свет.|Перетащите, чтобы поймать свет или сохранить изображение.",
-      "Плавка|Печать|Конверт|Оставить|Новое письмо", "Расплавляя воск…|Лифт, чтобы раскрыть|Ваши последние 18 букв остаются на этом устройстве.|Ваше первое запечатанное письмо появится здесь.|Только сейчас|Возвращение к работе",
-      "Берри|Абрикос|Крем|Сосна|Океан|Вистра", "Лунный кролик|Камелия|Бабочка|Спящий кот|Сатурн|Оливковая ветвь", "Золото|Серебро|Розовое золото|Бронзовая|Перламутр|Гумка",
-      "Мед|Шавл|Туман|Розовый|Лила|Лень"
+      "Сургучная печать|Альбом|Закрыть|Назад|Отменить ход|Убрать воск|Покрыть всё|Сохранить фото|Письмо {n}", "Смешай воск|Выбери печать|Добавь позолоту|Выбери конверт|Запечатано",
+      "Нажми на цвет, чтобы добавить гранулы воска, или веди по конверту.|Выбери узор, прижми печать к воску и отпусти, чтобы увидеть оттиск.|Проведи кистью по рельефу. Можно менять цвета и наносить их слоями.|Смени конверт и проведи по печати, чтобы увидеть блики.|Проведи по печати, чтобы увидеть блики, или сохрани картинку.",
+      "Расплавить|Прижать|Конверт|Сохранить|Новое письмо", "Воск плавится…|Отпусти, чтобы увидеть оттиск|На устройстве хранятся последние 18 писем.|Запечатай первое письмо, и оно появится здесь.|На время сеанса|В мастерскую",
+      "Ягодный|Абрикос|Крем|Хвойный|Океан|Глициния", "Лунный кролик|Камелия|Бабочка|Спящий кот|Сатурн|Оливковая ветвь", "Золото|Серебро|Розовое золото|Бронза|Перламутр|Стереть пудру",
+      "Мёд|Шалфей|Дымчато-голубой|Роза|Сирень|Лён"
     ],
     "it": [
-      "Sigilli di cera|Album|Chiudi|Fase precedente|Annulla|Perline trasparenti|Copri tutto|Salvare l'immagine|Lettera {n}", "Mix cera di cera|Scegli un timbro|Dorare il sigillo|Scegli una busta|Sigillato",
-      "Toccare un colore o trascinare sulla busta per aggiungere perline.|Scegli un disegno. Premere la cera e sollevare per rivelarlo.|Spazzolare le linee in rilievo. Prova a stratificare i colori.|Cambiare le carte e trascinare per catturare la luce.|Trascinare per catturare la luce o salvare una foto.",
-      "Fusione|Timbro|Busta|Tieni|Nuova lettera", "Fondere la cera…|Sollevare per rivelare|Le ultime 18 lettere rimangono su questo dispositivo.|La tua prima lettera sigillata apparirà qui.|Solo per questa sessione|Torna al lavoro",
-      "Bacche|Albicocche|Crema|Pino|Blu marino|Glicine", "Coniglio della luna|Camelia|Farfalla|Gatto addormentato|Anelli stellari|Ramo di ulivo", "Oro|Argento|Oro rosa|Bronzo|Perla|Gomma",
-      "Miele|Salvia|Nebbia|Rosa|Lilla|Lino"
+      "Sigilli di cera|Album|Chiudi|Indietro|Annulla mossa|Togli la cera|Colora tutto|Salva immagine|Lettera {n}", "Mescola la cera|Scegli il sigillo|Applica la polvere d’oro|Scegli una busta|Lettera sigillata",
+      "Tocca un colore per aggiungere granuli di cera o trascina sulla busta.|Scegli un motivo, tieni premuto sulla cera e rilascia per vedere l’impronta.|Passa il pennello sul rilievo. Puoi cambiare colore e sovrapporre gli strati.|Cambia busta e trascina sul sigillo per vedere i riflessi.|Trascina per vedere i riflessi o salva l’immagine.",
+      "Sciogli|Imprimi|Busta|Salva|Nuova lettera", "La cera si scioglie…|Rilascia per vedere il sigillo|Le ultime 18 lettere restano su questo dispositivo.|Sigilla la prima lettera per vederla qui.|Solo per la sessione|Torna al laboratorio",
+      "Rosso bacca|Albicocca|Crema|Verde pino|Blu marino|Glicine", "Coniglio della luna|Camelia|Farfalla|Gatto addormentato|Saturno|Ramo di ulivo", "Oro|Argento|Oro rosa|Bronzo|Perla|Rimuovi polvere",
+      "Miele|Salvia|Azzurro nebbia|Rosa|Lillà|Lino"
     ]
   };
   const keys = [

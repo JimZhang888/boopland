@@ -10,7 +10,7 @@
   let temporary=false,modal='',tab=0,pending,suspended,notice='observe',fresh=[];
   function read(key) {
     let value;
-    try {value=localStorage.getItem(key);} catch {temporary=true;}
+    try {value=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key);} catch {temporary=true;}
     if(value) try {return JSON.parse(value)||{};} catch {}
     return {};
   }
@@ -43,7 +43,8 @@
     if (t.practice) return;
     const run=t.result?Tidepool.snapshot(start(t.season,t.job)):Tidepool.snapshot(t);
     try {
-      localStorage.setItem(storage,JSON.stringify({book,seals,run,pin:pinned}));
+      (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storage,JSON.stringify({book,seals,run,pin:pinned}));
+      temporary=false;
     } catch {temporary=true;}
   }
   function record() {
@@ -524,7 +525,7 @@
     if(document.hidden && !modal && (trip.left<limit||trip.practice)) show('pause');
   });
   document.addEventListener('keydown',e=>{
-    if(!modal && e.key==='Escape') {e.preventDefault();show('pause');}
+    if(!modal && e.key==='Escape'&&!e.altKey&&!e.ctrlKey&&!e.metaKey) {e.preventDefault();show('pause');}
   });
   save();
   paint();

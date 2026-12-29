@@ -1,4 +1,9 @@
-Folio({ art: 'shell probe spade', icon: 'shell', h: 730 }, (F, l, index, data) => {
+Folio({
+  art: 'shell probe spade', icon: 'shell', h: 730,
+  accepts(history, level, { list, index }) {
+    return list(history, (i) => index(i, level.w * level.h) && !level.rocks.includes(i));
+  },
+}, (F, l, index, data) => {
   const {
     c,
     t,
@@ -31,6 +36,7 @@ Folio({ art: 'shell probe spade', icon: 'shell', h: 730 }, (F, l, index, data) =
     bins = [],
     tip = -1,
     tiles = Array.from({ length: l.w * l.h }, (_, i) => i);
+  let cursor = 0;
   let size = 574 / l.w,
     xy = (i) => [
       300 + ((i % l.w) - (l.w - 1) / 2) * size,
@@ -40,6 +46,7 @@ Folio({ art: 'shell probe spade', icon: 'shell', h: 730 }, (F, l, index, data) =
     if (ended()) return;
     let i = tiles.find((j) => xy(j).every((a, k) => Math.abs(a - p[k]) <= size * 0.49));
     if (i == null || l.rocks.includes(i)) return;
+    cursor = i;
     if (lens) {
       if (s.found.includes(i) && !s.probes.includes(i)) return;
       focus = i;
@@ -61,6 +68,7 @@ Folio({ art: 'shell probe spade', icon: 'shell', h: 730 }, (F, l, index, data) =
     lens = false;
     focus = -1;
     tip = R.advise({ w: l.w, h: l.h, rocks: l.rocks }, s.choices, s.probes, s.found);
+    if (tip >= 0) cursor = tip;
   }
   function paint() {
     box(4, 7, 592, 622, '#f9ebce', '#d3bc8e', 28);
@@ -144,6 +152,7 @@ Folio({ art: 'shell probe spade', icon: 'shell', h: 730 }, (F, l, index, data) =
         }
       }
       if (bins.length) {
+        F.mark(xy(cursor), size * 0.88);
         const w = Math.min(90, 574 / bins.length),
           worst = Math.max(...bins);
         bins.forEach((n, j) => {
@@ -173,6 +182,7 @@ Folio({ art: 'shell probe spade', icon: 'shell', h: 730 }, (F, l, index, data) =
       pic('shell', 543 - i * 53, 680, 49);
     }
     c.globalAlpha = 1;
+    F.mark(xy(cursor), size * 0.88);
   }
   function ui() {
     stats(
@@ -226,6 +236,19 @@ Folio({ art: 'shell probe spade', icon: 'shell', h: 730 }, (F, l, index, data) =
     draw: paint,
     up,
     ui,
+    keys: [['← ↑ ↓ →', 'chooseKey'], ['Enter', 'confirmKey'], ['L', 'lens']],
+    key(code, { confirm }) {
+      if (ended()) return;
+      if (F.direction(code)) cursor = F.choose(code, cursor, l.w, l.h);
+      else if (code === 'KeyL') return F.activate('lens', 'closeLens');
+      else if (confirm) up(xy(cursor));
+      else if (code === 'Escape') {
+        lens = false;
+        focus = tip = -1;
+      } else return false;
+      return true;
+    },
+    inProgress: () => history.length,
     save: () => history,
     result: () => t('probes') + ' ' + s.probes.length + ' / ' + l.limit,
   };

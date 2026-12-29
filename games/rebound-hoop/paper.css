@@ -12,6 +12,7 @@ svg{display:block;width:23px;height:23px;flex:none;fill:none;stroke:currentColor
 header{grid-area:head;display:flex;align-items:center;gap:8px;padding:clamp(1px,1.1vh,12px) 0}
 #home{color:var(--green);font-size:15px;font-weight:600}
 h1,h2{font-family:"KaiTi","Kaiti SC","STKaiti",Georgia,serif;line-height:1.16;margin:0;color:#385040;text-align:center;text-wrap:balance}
+:root:is(:lang(ru), :lang(vi), :lang(tr), :lang(es)) :is(h1,h2){font-family:Georgia,"Times New Roman",serif}
 h1{flex:1;font-size:clamp(18px,3.3vh,32px);letter-spacing:.035em}
 :lang(zh-CN) h1{letter-spacing:.12em;font-size:clamp(22px,3.65vh,34px)}
 nav{display:flex;gap:2px}
@@ -62,7 +63,7 @@ h2{font-size:clamp(22px,3vh,30px)}
 #content .scheme{width:100%;max-width:220px;height:auto}
 #content ul{padding-inline-start:1.15em;margin:0;text-align:left}
 #content li{margin-bottom:6px}
-@media(hover:hover){a:hover,button:enabled:hover{background-color:#e5dfc9;transform:translateY(-1px)}button.primary:hover{background-color:#377962}}
+@media(hover:hover){a:hover,button:enabled:hover{background-color:#e5dfc9;}button.primary:hover{background-color:#377962}}
 button:enabled:active,a:active{transform:translateY(1px) scale(.97)}
 @media(max-width:730px){
   #home span{display:none}
@@ -91,7 +92,7 @@ button:enabled:active,a:active{transform:translateY(1px) scale(.97)}
   header{position:relative;flex-wrap:wrap;justify-content:center;gap:0;padding:0}
   #home{position:absolute;top:0;left:1px}
   #home span{display:none}
-  h1{flex:1 1 100%;text-align:center;font-size:17px!important;margin-left:45px;min-height:44px;display:grid;place-items:center}
+  h1{flex:1 1 100%;text-align:center;font-size:17px!important;padding-left:45px;min-width:0;min-height:44px;overflow-wrap:anywhere;display:grid;place-items:center}
   nav{justify-content:space-evenly}
   #hud{flex-direction:column;justify-content:space-evenly;padding:0;font-size:15px;gap:2px}
   #bar{flex-flow:column;gap:4px;font-size:14px;min-height:0;padding:2px 0}
@@ -134,3 +135,4 @@ button:enabled:active,a:active{transform:translateY(1px) scale(.97)}
 @media (max-width: 480px) {
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
 }
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

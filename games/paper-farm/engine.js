@@ -276,7 +276,35 @@
       return clean;
     } catch { return null; }
   }
-  const api={CROPS,ANIMALS,MACHINES,PRICES,ORDERS,SEASONS,FAIRS,NIGHT,LABOR,DAYS,GOAL,
+  // A single broken entry in an ordinary farm should not discard unrelated work.
+  // Never reconstruct a trial, financial totals, inventory, or production timers.
+  function recoverHome(raw) {
+    let s;
+    try { s=JSON.parse(raw); } catch { return null; }
+    if (s?.version!==2 || s.trial!==false || !Number.isSafeInteger(s.day) || s.day<1) return null;
+    const intact=restore(s);
+    if (intact) return intact;
+    const defaults=create(), count=Math.min(16,s.day-1);
+    const fields=[['history',count,book],['ribbons',4,()=>0],['plots',9,i=>defaults.plots[i]]];
+    for (const [name,n,empty] of fields) {
+      const entries=s[name];
+      if (!Array.isArray(entries)) continue;
+      if (name==='history' && entries.length===n+1) {
+        const keys=Object.keys(book());
+        const i=entries.findIndex(row=>!row || !keys.every(k=>Number.isSafeInteger(row[k]) && row[k]>=0 && row[k]<=1e9));
+        if (i!==-1) return restore({...s,history:entries.filter((_,j)=>j!==i)});
+      }
+      if (entries.length!==n) continue;
+      for (let i=0;i<n;i++) {
+        const repaired=entries.slice();
+        repaired[i]=empty(i);
+        const result=restore({...s,[name]:repaired});
+        if (result) return result;
+      }
+    }
+    return null;
+  }
+  const api={CROPS,ANIMALS,MACHINES,PRICES,ORDERS,SEASONS,FAIRS,NIGHT,LABOR,DAYS,GOAL,recoverHome,
     create,level,order,canPay,landCost,act,tick,restore,net,season,weather,special,fair,customers,
     win,price,planting,batch,ready,full};
   if (typeof module!=='undefined' && module.exports) module.exports=api;

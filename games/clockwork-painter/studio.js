@@ -8,10 +8,26 @@
   let albumWorld=0,detail=0;
   const $=id=>document.getElementById(id), I=BooplandI18n;
   const t=(k,v)=>I.t('clockwork-painter.'+k,v);
-  if(!t('loop').includes('{n}'))return; // Do not initialize before the local catalog has loaded.
+  // The count is a separate live element. Split the translation at its position.
+  const countSlot='\uFFFC';
+  const loopParts=i=>t(i?'loopLive':'loop',{i,n:countSlot}).split(countSlot);
+  if(loopParts(0).length!==2)return;
   const storage='boopland-clockwork-book-v1';
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    merge(next, other, before) {
+      if (!Array.isArray(other.sheets)) return;
+      if (before.speed === next.speed && [1,2,4].includes(other.speed)) next.speed = other.speed;
+      next.sheets.forEach((page, i) => {
+        const incoming = other.sheets[i], level = levels[i], best = incoming?.best;
+        if (good(level, best) && (!page.best || best.code.length < page.best.code.length) &&
+            run(level, best.code, best.n).ok) page.best = best;
+        if (good(level, incoming?.draft) &&
+            JSON.stringify(page.draft) === JSON.stringify(before.sheets?.[i]?.draft)) page.draft = incoming.draft;
+      });
+    }
+  });
   let store;
-  try{store=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storage));}catch{}
+  try{store=JSON.parse(tabSave.getItem(storage));}catch{}
   if(!store||typeof store!=='object'||Array.isArray(store))store={};
   if(!Array.isArray(store.sheets))store.sheets=[];
   function good(l,s){
@@ -26,18 +42,18 @@
   const chapterDone=i=>records.slice(i*chapterSize,(i+1)*chapterSize).every(r=>r.best);
   let id,level,code,n,sel,history,trial,step,done,running=false,timer,modal='',hint=0,volatile=false;
   let speed=[1,2,4].includes(store.speed)?store.speed:1,sound=store.sound!==false,audio;
-  function save(){
+  function save(setting){
     records[id].draft={code,n};
     try{
-      (window.BooplandFeed?.storage ?? localStorage).setItem(storage,JSON.stringify({id,sheets:records,speed,sound}));
+      tabSave.setItem(storage,JSON.stringify({id,sheets:records,speed,sound}),setting);
       volatile=false;
     }catch{volatile=true;}
   }
-  function unlock(){
+  async function unlock(){
     if(!sound||!window.AudioContext)return;
     try{
       audio??=new AudioContext();
-      if(audio.state==='suspended')audio.resume().catch(()=>{});
+      if(audio.state==='suspended')await audio.resume();
     }catch{}
   }
   function note(midi,length=.09,after=0){
@@ -194,7 +210,7 @@
   }
   function loopDisplay(){
     const i=step&&step<trial.last?Math.ceil(step/code.length):0;
-    const [before,after]=t(i?'loopLive':'loop',{i}).split('{n}');
+    const [before,after]=loopParts(i);
     // Update the live region only when a round changes.
     for(const [id,value] of [['loopBefore',before.trim()],['count',String(n)],['loopAfter',after.trim()]]){
       if($(id).textContent!==value)$(id).textContent=value;
@@ -416,7 +432,10 @@
     show('zoom');
   };
   $('hint').onclick=()=>show('hint');
-  $('sound').onclick=()=>{sound=!sound;unlock();note(70);save();controls();};
+  $('sound').onclick=()=>{
+    sound=!sound;save('sound');controls();
+    if(sound)unlock().then(()=>note(70));
+  };
   $('less').onclick=()=>edit(code,n-1);
   $('more').onclick=()=>edit(code,n+1);
   $('undo').onclick=undo;
@@ -448,6 +467,7 @@
   });
   const suspend=()=>{pause();controls();if(audio?.state==='running')audio.suspend().catch(()=>{});};
   document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});
+  window.addEventListener('blur',()=>{if(running)suspend()});
   window.addEventListener('pagehide',suspend);
   new ResizeObserver(([entry])=>{
     const rect=entry.contentRect;

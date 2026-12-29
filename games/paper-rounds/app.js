@@ -2,12 +2,42 @@
 (()=>{'use strict';
 const E=PaperRounds,I=BooplandI18n,$=id=>document.getElementById(id),t=(key,values)=>I.t('paperRounds.'+key,values);
 const KEY='boopland-paper-rounds-v1' + PaperTrial.suffix,names=['robin','turtle','fox'];
+if(!window.BooplandProgress)return;
+const storage=window.BooplandFeed?.storage ?? window.BooplandProgress({merge(next,other){
+ if(other.version!==1)return;
+ for(const [key,max] of [['cleared',9],['best',99999]])if(Number.isInteger(other[key])&&other[key]<=max)next[key]=Math.max(next[key],other[key]);
+}});
 let state,progress={cleared:0,best:0},paused=true,timer=null,modalKind='',storageOk=true,recovered=false,hadSave=false;
-try{const raw=(window.BooplandFeed?.storage ?? localStorage).getItem(KEY);if(raw){const saved=JSON.parse(raw);if(saved.version!==1||!Number.isInteger(saved.cleared)||saved.cleared<0||saved.cleared>9||!Number.isInteger(saved.best)||saved.best<0||saved.best>99999)throw Error('Invalid progress');progress={cleared:saved.cleared,best:saved.best};state=E.restore(saved.current);if(!state)throw Error('Invalid match');hadSave=true;}}
-catch{recovered=true;}
+let raw;
+try{raw=storage.getItem(KEY);}catch{storageOk=false;}
+if(raw){
+ try{
+  const saved=JSON.parse(raw);
+  if(saved.version!==1||!Number.isInteger(saved.cleared)||saved.cleared<0||saved.cleared>9||
+     !Number.isInteger(saved.best)||saved.best<0||saved.best>99999)throw Error('Invalid progress');
+  progress={cleared:saved.cleared,best:saved.best};
+  state=E.restore(saved.current);
+  if(!state)throw Error('Invalid match');
+  hadSave=true;
+ }catch{recovered=true;}
+}
 const clearedHere = new Set();
 if(!state)state=E.create(1 + (window.BooplandFeed?.pick(9) ?? 0),"campaign",Math.random,PaperTrial.active);
-function save(){try{(window.BooplandFeed?.storage ?? localStorage).setItem(KEY,JSON.stringify({version:1,...progress,current:state}));storageOk=true;}catch{storageOk=false;}}
+function save(){try{storage.setItem(KEY,JSON.stringify({version:1,...progress,current:state}));storageOk=true;}catch{storageOk=false;}}
+function continueMatch(){
+ if(!window.BooplandFeed&&storageOk){
+  try{
+   const current=JSON.parse(storage.getItem(KEY));
+   const match=current?.version===1&&E.restore(current.current);
+   if(match){
+    state=match;
+    if(Number.isInteger(current.cleared)&&current.cleared>=0&&current.cleared<=9)progress.cleared=current.cleared;
+    if(Number.isInteger(current.best)&&current.best>=0&&current.best<=99999)progress.best=current.best;
+   }else if(hadSave){state=E.create(1,'campaign',Math.random,PaperTrial.active);progress={cleared:0,best:0};}
+  }catch{storageOk=false;}
+ }
+ save();if(state.status==='playing')hideModal();else openModal('result');
+}
 function opponent(){return t(names[E.config(state.level,state.mode).style]);}
 function who(actor){return actor===0?t('you'):opponent();}
 function eventText(e){const v=e.values;return t(e.key,{...v,who:who(v.actor),target:who(v.target),kind:t(v.round?'confetti':'blank')});}
@@ -85,18 +115,22 @@ function node(tag,text,className){const el=document.createElement(tag);if(text)e
 function paragraph(key,values,className){$('modal-body').append(node('p',key==='saveOk' && window.BooplandFeed ? window.BooplandFeed.saveNote : t(key,values),className));}
 function action(label,fn,primary=false,id){const b=node('button',t(label),primary?'primary':'');if(id)b.id=id;b.addEventListener('click',fn);$('modal-actions').append(b);return b;}
 function start(level,mode){state=E.create(level,mode,Math.random,PaperTrial.active);save();hideModal();}
-function hideModal(){if($('modal').open)$('modal').close();modalKind='';paused=false;render();schedule();}
+function hideModal(){if($('modal').open)$('modal').close();modalKind='';paused=false;render();schedule();
+}
+$('modal').addEventListener('close',()=>{
+  if(!$('modal').open&&(document.activeElement===document.body||$('modal').contains(document.activeElement)))$('journey').focus({preventScroll:true});
+});
 function openModal(kind){stopTimer();paused=true;modalKind=kind;render();drawModal();if(!$('modal').open)$('modal').showModal();$('modal-body').scrollTop=0;}
 function drawModal(){
   const kind=modalKind;$('modal-body').replaceChildren();$('modal-actions').replaceChildren();$('close').hidden=kind==='welcome'||kind==='result';
   const titles={welcome:'welcome',help:'rulesTitle',pause:'paused',restart:'restartTitle',menu:'menu',history:'historyTitle',result:state.status==='won'?(state.mode==='campaign'&&state.level===9?'complete':'win'):'loss'};
   $('modal-title').textContent=t(titles[kind]);
-  if(kind==='welcome'){$('modal-body').append(node('div','', 'intro-art'));paragraph('intro');paragraph('guide1');paragraph('guide2');paragraph(!storageOk?'saveFail':recovered?'recovered':'saveOk',{},!storageOk||recovered?'notice':'');action(hadSave?'resume':'start',()=>state.status==='playing'?hideModal():openModal('result'),true,'begin');action('menu',()=>openModal('menu'));}
+  if(kind==='welcome'){$('modal-body').append(node('div','', 'intro-art'));paragraph('intro');paragraph('guide1');paragraph('guide2');if(state.combo)$('modal-body').append(node('p',PaperTrial.t('combo')));paragraph(!storageOk?'saveFail':recovered?'recovered':'saveOk',{},!storageOk||recovered?'notice':'');action(hadSave?'resume':'start',continueMatch,true,'begin');action('menu',()=>openModal('menu'));}
   if(kind==='help'){PaperTrial.mount($('modal-body'),'combo');for(let i=1;i<=7;i++)if(i!==5||!state.combo)paragraph('guide'+i);for(let i=0;i<3;i++){$('modal-body').append(node('h2',t(names[i])));paragraph(names[i]+'Desc');}action('resume',hideModal,true,'resume');}
   if(kind==='pause'){paragraph('pauseText');paragraph(!storageOk?'saveFail':'saveOk');action('resume',hideModal,true,'resume');action('menu',()=>openModal('menu'));}
   if(kind==='restart'){paragraph('restartText');action('restart',()=>start(state.level,state.mode),true,'confirm-restart');action('cancel',hideModal);}
   if(kind==='menu'){
-    paragraph('progress',{n:progress.cleared});paragraph('stageHint');const grid=node('div','', 'stage-grid');
+    paragraph('progress',{n:progress.cleared});if(state.combo)$('modal-body').append(node('p',PaperTrial.t('combo')));else paragraph('stageHint');const grid=node('div','', 'stage-grid');
     for(let n=1;n<=9;n++){
       const b=node('button',t('level',{n}),n===state.level&&state.mode==='campaign'?'current':'');
       const cleared=window.BooplandFeed ? clearedHere.has(n) : n<=progress.cleared;
@@ -123,9 +157,9 @@ for(const type of E.TOOLS)$(type).onclick=()=>player({type});$('self').onclick=(
 $('help').onclick=()=>openModal('help');$('pause').onclick=()=>openModal(state.status==='playing'?'pause':'result');$('journey').onclick=()=>openModal('menu');$('restart').onclick=()=>openModal('restart');$('history').onclick=()=>openModal('history');$('close').onclick=()=>state.status==='playing'?hideModal():openModal('result');
 $('modal').addEventListener('cancel',e=>{e.preventDefault();if(modalKind!=='welcome'&&modalKind!=='result')state.status==='playing'?hideModal():openModal('result');});
 document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='p'){e.preventDefault();if(modalKind==='pause')hideModal();else if(!modalKind)openModal('pause');return;}if(modalKind||['BUTTON','A'].includes(e.target.tagName)&&[' ','enter'].includes(k))return;const actions={'1':{type:'fire',target:0},'2':{type:'fire',target:1},q:{type:'peek'},w:{type:'rotate'},e:{type:'skip'}};if(actions[k]){e.preventDefault();player(actions[k]);}});
-function backgroundPause(){if(!paused&&state.status==='playing'){save();openModal('pause');}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)backgroundPause();});window.addEventListener('blur',backgroundPause);window.addEventListener('pagehide',save);
+function backgroundPause(){if(!paused&&state.status==='playing')openModal('pause');}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)backgroundPause();});window.addEventListener('blur',backgroundPause);
 window.addEventListener('boopland:languagechange',()=>{render();if(modalKind)drawModal();});
 window.PaperRoundsApp=Object.freeze({snapshot:()=>({view:E.view(state,0),progress:{...progress},status:state.status,level:state.level,mode:state.mode,batch:state.batch,paused,modal:modalKind})});
-award();save();render();openModal('welcome');
+award();render();openModal('welcome');
 })();

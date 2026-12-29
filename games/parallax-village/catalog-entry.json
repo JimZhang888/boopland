@@ -13,11 +13,11 @@
     "de": {"title":"Blickwinkel-Dorf","description":"Drehe das Papierdorf und verbinde ferne Dächer zum Heimweg für die kleine Maus."},
     "es": {"title":"Villa en perspectiva","description":"Gira la villa de papel para unir techos lejanos y guiar al ratoncito a casa."},
     "pt-BR": {"title":"Vila em Perspectiva","description":"Gire a vila de papel para unir telhados distantes e guiar o ratinho até casa."},
-    "vi": {"title":"Thị trấn phối cảnh","description":"Đổi ngôi làng giấy thành hàng mái nhà xa xôi và dẫn một chú chuột về nhà."},
-    "tr": {"title":"Bakış açısı kasabası","description":"Kağıt köyü uzak çatıları sıralamak için çevir ve küçük bir fareyi eve yönlendir."},
-    "id": {"title":"Kota Perspektif","description":"Putar desa kertas untuk berbaris di atap yang jauh dan mengarahkan tikus kecil pulang."},
+    "vi": {"title":"Thị trấn phối cảnh","description":"Xoay thị trấn giấy để nối các mái nhà xa gần thành đường đưa chuột nhỏ về nhà."},
+    "tr": {"title":"Bakış açısı kasabası","description":"Kâğıt kasabayı döndürüp uzak ve yakın çatıları birleştir. Minik fareyi evine götür."},
+    "id": {"title":"Kota Perspektif","description":"Putar kota kertas hingga atap yang dekat dan jauh tersambung menjadi jalan pulang si tikus kecil."},
     "zh-TW": {"title":"透視小鎮","description":"轉動紙藝小鎮，讓遠近的屋頂接成小路，陪小鼠回家。"},
-    "ru": {"title":"Город перспектив","description":"Поверните бумажную деревню, чтобы выстроить дальние крыши и направлять маленькую мышь домой."},
+    "ru": {"title":"Город перспектив","description":"Поворачивай бумажный городок, соединяй ближние и дальние крыши в дорожку и доведи мышонка до дома."},
     "it": {"title":"Città in prospettiva","description":"Gira il villaggio di carta per allineare i tetti lontani e guidare un piccolo topo a casa."}
   }
 }

@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Rút chốt cứu hộ",
-      "description": "Kéo các cái gai, làm lạnh dung nham và đưa con gấu trúc đỏ về nhà với một ngôi sao."
+      "description": "Rút chốt màu, xả nước làm đông dung nham rồi nâng gấu trúc đỏ lên lấy sao trước khi về nhà."
     },
     "tr": {
       "title": "Pimi çek",
-      "description": "İğneleri çek, lavları soğut ve kırmızı pandayı yıldızla birlikte eve götür."
+      "description": "Renkli pimleri çek, suyla lavı katılaştır. Kırmızı pandayı suyla yükselt, yıldızı al ve eve dön."
     },
     "id": {
       "title": "Cabut Pin",
-      "description": "Tarik pin, dinginkan lava dan apungkan panda merah ke rumah dengan bintang."
+      "description": "Cabut pin warna, alirkan air untuk membekukan lava dan apungkan panda merah. Ambil bintang sebelum pulang."
     },
     "zh-TW": {
       "title": "拔針救援",
@@ -52,7 +52,7 @@
     },
     "ru": {
       "title": "Вытащи штифт",
-      "description": "Вытяните штифты, охлаждать лавы и плавать красную панду домой со звездой."
+      "description": "Вытягивай цветные штифты. Вода остудит лаву и поднимет красную панду к звезде. А потом пора домой!"
     },
     "it": {
       "title": "Togli lo spillo",

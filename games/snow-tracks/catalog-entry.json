@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Dấu chân trên tuyết",
-      "description": "Nghiên cứu dấu vết trùng lặp và bằng chứng để suy ra ai đã đi trước. Giải quyết 72 vụ án và một đường dây hàng ngày."
+      "description": "Ai đi trước trên tuyết? Đối chiếu dấu chân chồng lên nhau và lời nhân chứng để xếp thứ tự xuất phát. Giải 72 vụ và thử thách hằng ngày."
     },
     "tr": {
       "title": "Karda izler",
-      "description": "İlk kimin gittiğini anlamak için örtüşen izleri ve şahit ipuçlarını incele. 72 davayı çöz ve günlük bir iz bul."
+      "description": "Karda ilk kim yola çıktı? Üst üste binen izler ve tanık ifadeleriyle çıkış sırasını bul. 72 olayı ve günlük bilmeceyi çöz."
     },
     "id": {
       "title": "Jejak di Salju",
-      "description": "Pelajari jejak tumpang tindih dan petunjuk saksi untuk menyimpulkan siapa yang pergi pertama. Selesai 72 kasus dan jejak sehari-hari."
+      "description": "Siapa berangkat duluan di salju? Susun urutan hewan dari jejak bertumpuk dan keterangan saksi. Pecahkan 72 kasus dan teka-teki harian."
     },
     "zh-TW": {
       "title": "雪地尋蹤",
@@ -52,7 +52,7 @@
     },
     "ru": {
       "title": "Следы на снегу",
-      "description": "Изучите перекрывающиеся следы и свидетельские улики, чтобы выяснить, кто покинул первым. Разрешите 72 дела и ежедневный след."
+      "description": "Кто первым вышел на снег? По следам и показаниям свидетелей восстанови порядок выхода зверят. Реши 72 дела и загадку дня."
     },
     "it": {
       "title": "Tracce sulla neve",

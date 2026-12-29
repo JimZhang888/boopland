@@ -5,6 +5,7 @@ dialog.review-sheet {
   max-height:96dvh; overflow:auto; font:15px/1.35 system-ui,sans-serif;
 }
 dialog.review-sheet::backdrop { background:#38291780; }
+.review-sheet .review-head strong {overflow-wrap:anywhere;min-width:0}
 .review-sheet .review-head,.review-controls { display:flex; gap:8px; justify-content:space-between; align-items:center; }
 .review-sheet button { box-sizing:border-box; padding:3px 9px; border:1px solid #967751; border-radius:8px; background:#fff6dd; color:#45372d; min-height:32px; font:inherit; }
 .review-sheet button:disabled {opacity:.45}
@@ -22,8 +23,9 @@ dialog.review-sheet::backdrop { background:#38291780; }
 .review-grid span.piece.red {color:#a5372f}
 .review-grid svg.piece {stroke:#392e26;stroke-width:2;fill:#fff9e5}
 .review-grid svg.piece.black {fill:#38564c}
-.review-sheet input {width:100%;accent-color:#427361;min-height:27px;padding:0}
-.review-controls button { min-width:42px; }
+.review-sheet .review-grid button:focus-visible {outline:3px solid #204e45;outline-offset:-3px;z-index:1}
+.review-sheet input {display:block;box-sizing:border-box;margin:0;width:100%;accent-color:#427361;min-height:27px;padding:0}
+.review-controls button { min-width:42px; min-height:36px; overflow-wrap:anywhere; }
 .review-sheet output,.review-sheet small {text-align:center;display:block;margin-top:5px}
 @media (max-height:485px) and (orientation:landscape) {
  dialog.review-sheet[open] {width:min(97vw,680px); display:grid; grid-template-columns:1fr minmax(170px,40%); column-gap:12px; align-items:center}

@@ -9,7 +9,22 @@
   const key='boopland.animal-ferry.v1';
   const count=routes.length;
   let memoryOnly=false;
-  function storage(){return window.BooplandFeed?.storage ?? localStorage;}
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    levels:['drafts'],
+    merge(next,other,before){
+      next.stars.forEach((v,i)=>{
+        const n=other.stars?.[i];
+        if([1,2,3].includes(n))next.stars[i]=Math.max(v,n);
+      });
+      if(next.number===before.number&&other.number===next.number&&next.assisted===before.assisted&&
+          JSON.stringify(next.log)===JSON.stringify(before.log)&&Array.isArray(other.log)&&other.log.length<=10000){
+        next.log=other.log;
+        next.assisted=other.assisted===true;
+      }
+    }
+  });
+  function storage(){return window.BooplandFeed?.storage ?? localProgress;}
   function read() {
     try {return JSON.parse(storage().getItem(key))||{};} catch {memoryOnly=true;return {};}
   }
@@ -24,9 +39,9 @@
     const d=saved.drafts?.[i];
     return Array.isArray(d?.log)&&d.log.length<=10000?{log:d.log,assisted:d.assisted===true}:null;
   });
-  function save() {
+  function save(setting) {
     drafts[number]=!completed()&&(log.length||assisted)?{log,assisted}:null;
-    try{storage().setItem(key,JSON.stringify({number,log,stars:score,sound,assisted,drafts}));}
+    try{storage().setItem(key,JSON.stringify({number,log,stars:score,sound,assisted,drafts}),setting);memoryOnly=false;}
     catch{memoryOnly=true;}
   }
   function restore(source) {
@@ -279,7 +294,7 @@
   for(const [id,k] of [['manual','help'],['plan','plan'],['levels','levels'],['restart','restart']]){
     $(id).onclick=()=>open(k);
   }
-  $('audio').onclick=()=>{sound=!sound;save();updateHeader();if(sound)tick();};
+  $('audio').onclick=()=>{sound=!sound;save('sound');updateHeader();if(sound)tick();};
   $('undoOp').onclick=undo;$('sail').onclick=go;$('hint').onclick=advise;
   const locate=(e,drop=false)=>{
     const r=canvas.getBoundingClientRect();
@@ -336,7 +351,14 @@
   }
   window.addEventListener('keydown',e=>{
     if(modal||e.metaKey||e.ctrlKey||e.altKey)return;
-    if(e.key==='Escape'){if(trip)open('paused');else pick('');return;}
+    if(e.key==='Escape'){
+      if(trip){
+        // Keep this press from immediately cancelling the new pause dialog.
+        e.preventDefault();
+        open('paused');
+      }else pick('');
+      return;
+    }
     if(trip)return;
     if(e.key.toLowerCase()==='z'){undo();return;}
     if(e.key.startsWith('Arrow')){

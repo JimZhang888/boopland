@@ -6,7 +6,7 @@
   const key='fossil-find-v1', total=A.total*3;
   const ids=Array.from({length:total},(_,i)=>i);
   let book={}, memoryOnly=false;
-  function database() {return window.BooplandFeed?.storage ?? localStorage;}
+  function database() {return window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;}
   function read() {
     try {
       const data=JSON.parse(database().getItem(key))||{};
@@ -57,6 +57,7 @@
         const {id,marks,strokes,tool,wood}=game;
         database().setItem(key+'-dig',JSON.stringify({id,marks,strokes,tool,wood}));
       }
+      memoryOnly=!!window.BooplandStorage?.saveNote;
     } catch { memoryOnly=true; }
   }
   // Replay only strokes that uncovered new ground. No canvas snapshots are saved.
@@ -362,6 +363,11 @@
   }
   $('#museum').onclick=()=>gallery?back():showGallery();
   $('#resume').onclick=back;
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape'||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+    if(display)showGallery();else if(gallery)back();else return;
+    $('#museum').focus({preventScroll:true});
+  });
   $('#again').onclick=()=>display?showGallery():reset(pick((game.rock+1)%3,game.species));
   $('#photo').onclick=()=>{
     const item=display||game;
@@ -403,8 +409,11 @@
   });
   board.addEventListener('pointerleave',()=>{if(pointer===null){cursor=null;drawSoon();}});
   board.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
     if(!['Enter',' '].includes(e.key))return;
     e.preventDefault();
+    // Holding the key may clear soil. Framing needs a separate confirmation.
+    if(e.repeat&&(display||game.phase>=2))return;
     if(display||game.phase===3){cursor=cursor?null:{x:0,y:0};drawSoon();}
     else if(game.phase===0)hit({x:(game.hits-1)*85,y:12-game.hits*10});
     else if(game.phase===1) {

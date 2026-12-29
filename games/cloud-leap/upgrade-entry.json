@@ -8,11 +8,11 @@
     "de": { "description": "Halten und loslassen zum Springen. Bring Briefe zu drei Stationen und wähle zwischen Windschutz und fernen Briefmarken." },
     "es": { "description": "Mantén y suelta para saltar. Reparte cartas en tres paradas y elige entre el refugio cercano o el sello lejano." },
     "pt-BR": { "description": "Segure e solte para pular. Entregue cartas em três paradas e escolha entre o abrigo próximo e o selo distante." },
-    "vi": {"description":"Giữ, sau đó thả để nhảy. Mang thư trên gió, tìm chỗ trú ẩn hay thu thập tem xa xôi trong một chuyến đi ba điểm."},
-    "tr": {"description":"Tutun, sonra atlama için bırakın. Rüzgarda mektup taşıyın, sığınak edin veya üç durakta yapılan bir gezide uzak pullar toplayın."},
-    "id": {"description":"Pegang, lalu lepaskan untuk melompat. Bawa surat di angin, mengambil tempat berlindung atau mengumpulkan stamp jauh di tiga-stop tur."},
+    "vi": {"description":"Giữ để lấy đà, thả để nhảy vào tâm hoa. Trên ba chặng đưa thư, chọn đám mây gần để tránh gió hoặc đảo xa để đóng dấu."},
+    "tr": {"description":"Güç toplamak için basılı tut, çiçeğin ortasına atlamak için bırak. Üç duraklı posta turunda yakındaki buluta sığın veya damga için uzak adaya git."},
+    "id": {"description":"Tahan untuk mengisi tenaga, lepas untuk melompat ke tengah bunga. Antarkan surat ke tiga perhentian. Berlindung di awan dekat atau cari cap di pulau jauh."},
     "zh-TW": {"description":"按住蓄力，鬆手跳向花心。和小夏借風送信，選近雲避風或去遠島蓋戳，挑戰三站郵路巡迴賽。"},
-    "ru": {"description":"Удерживайте, затем отпустите, чтобы прыгать. Переносить письма на ветру, взять убежище или собирать далекие марки в трех остановках туре."},
-    "it": {"description":"Tenere premuto, quindi rilasciare per saltare. Porta lettere al vento, prendi riparo o raccogli francobolli lontani in un tour a tre fermate."}
+    "ru": {"description":"Зажмите для разгона и отпустите, чтобы прыгнуть в центр цветка. На трёх этапах почтового тура укройтесь от ветра на облаке или летите за штампом на остров."},
+    "it": {"description":"Tieni premuto per caricare il salto e rilascia per atterrare al centro del fiore. In tre tappe postali riparati su una nuvola o cerca il timbro sull’isola lontana."}
   }
 }

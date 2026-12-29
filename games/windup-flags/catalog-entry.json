@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Cướp cờ dây cót",
-      "description": "Cho ba đồ chơi năm cơn gió. Đọc đường đi của đối thủ, lấy cờ và chạy trở lại đường xanh."
+      "description": "Chia 5 vòng dây cót cho 3 đồ chơi. Đoán đường đối thủ, cướp cờ giữa sân và mang về vạch xanh."
     },
     "tr": {
       "title": "Kurmalı bayrak yarışı",
-      "description": "Üç oyuncağa beş rüzgar ver. Rakiplerinizin rotalarını okuyun, bayrağı kaçırın ve mavi çizgiye doğru yarış yapın."
+      "description": "5 kurma hakkını 3 oyuncağa bölüştür. Rakibin rotasını kestir, ortadaki bayrağı kap ve mavi çizgiye getir."
     },
     "id": {
       "title": "Rebut Bendera Pegas",
-      "description": "Berikan tiga mainan lima angin. Baca rute pesaingmu, ambil bendera dan berlomba kembali ke garis biru."
+      "description": "Bagikan 5 putaran kunci ke 3 mainan. Perkirakan rute lawan, rebut bendera di tengah dan bawa ke garis biru."
     },
     "zh-TW": {
       "title": "發條奪旗賽",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Заводной захват флага",
-      "description": "Дайте трем игрушкам пять ветров. Читайте маршруты своих соперников, захватите флаг и гоняться обратно к синей линии."
+      "description": "Раздели 5 оборотов завода между тремя игрушками. Предугадай путь соперника, захвати флаг в центре и верни его к синей линии."
     },
     "it": {
       "title": "Bandiera a molla",
-      "description": "Dai a tre giocattoli cinque venti. Leggi i percorsi dei tuoi avversari, prendi la bandiera e torna alla linea blu."
+      "description": "Distribuisci 5 giri di carica fra 3 giocattoli. Prevedi le mosse avversarie, prendi la bandiera al centro e riportala alla linea blu."
     }
   }
 }

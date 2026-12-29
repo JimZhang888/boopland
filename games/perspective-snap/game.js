@@ -19,10 +19,28 @@
     for (const k of ['x', 'y', 'mm', 'u', 'v']) if (Number.isFinite(c[k])) safe[k] = c[k];
     return constrain(safe);
   }
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    merge(next, other, before) {
+      for (let i = 0; i < 12; i++) {
+        const saved = other.best?.[i];
+        if (saved?.id === i && saved.cam?.scene === Math.floor(i / 2) &&
+            valid(saved.stars, 4) && saved.stars && valid(saved.quality, 101) &&
+            (!next.best[i] || saved.quality > next.best[i].quality)) next.best[i] = saved;
+      }
+      // Reapply only local additions and removals, preserving edits from other tabs.
+      const key = v => JSON.stringify(v);
+      const saved = Array.isArray(other.extra) ? other.extra.filter(v => camera(v?.cam)) : [];
+      const original = new Set((Array.isArray(before.extra) ? before.extra : []).map(key));
+      const current = new Set(next.extra.map(key));
+      const added = next.extra.filter(v => !original.has(key(v)));
+      const kept = saved.filter(v => original.has(key(v)) ? current.has(key(v)) : !current.has(key(v)));
+      next.extra = added.concat(kept);
+    }
+  });
   function restore() {
     let data;
     try {
-      data = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
+      data = JSON.parse(tabSave.getItem(key));
     } catch {}
     const state = {
       cam: camera(data?.cam) || fresh(window.BooplandFeed?.pick(6) ?? 0),
@@ -73,7 +91,7 @@
     state.cam = cam;
     state.mode = mode;
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem(key, JSON.stringify(state));
+      tabSave.setItem(key, JSON.stringify(state));
       dirty = false;
       volatile = false;
     } catch {
@@ -473,16 +491,12 @@
           )
         );
         if (preview.stars) {
-          tools.append(
-            button(
-              'next',
-              () => {
-                close();
-                select(cam.scene + 1);
-              },
-              true
-            )
-          );
+          const next = button('next', () => {
+            close();
+            select(cam.scene + 1);
+          }, true);
+          if (cam.scene === reels.length - 1) text(next, '↻ ' + t('main') + ' 1');
+          tools.append(next);
         }
       }
       info.append(tools);

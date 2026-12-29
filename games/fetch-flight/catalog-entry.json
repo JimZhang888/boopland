@@ -41,15 +41,15 @@
     },
     "vi": {
       "title": "Đĩa bay chờ tôi",
-      "description": "Kéo một cung qua các ngôi sao. Bỏ đĩa ra và đo thời gian nhảy của con chó!"
+      "description": "Kéo để vạch một đường cong qua các ngôi sao, thả tay để ném đĩa. Canh cho cún nhảy lên bắt!"
     },
     "tr": {
       "title": "Bekle frizbi",
-      "description": "Yıldızların arasından bir yayı çek. Diski bırak ve yavruların atlamasını zamanla!"
+      "description": "Yıldızlardan geçen bir yay çiz, bırakıp frizbiyi fırlat. Yavru köpeğin yakalaması için doğru anda zıplat!"
     },
     "id": {
       "title": "Tunggu Aku, Frisbi",
-      "description": "Seret busur melewati bintang. Lepaskan cakram dan waktu lompatan anak anjingmu!"
+      "description": "Seret untuk membuat lintasan melengkung melewati bintang. Lepaskan untuk melempar frisbi, lalu buat anak anjing melompat tepat waktu!"
     },
     "zh-TW": {
       "title": "飛盤等我",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Догони диск",
-      "description": "Перетащить дугу через звезды. Отпустите диск и отсчитай время прыжка вашего щеночка!"
+      "description": "Проведи дугу через звёзды и отпусти диск. Вовремя отправь щенка в прыжок, чтобы поймать диск!"
     },
     "it": {
       "title": "Aspetta, frisbee",
-      "description": "Trascinare un arco attraverso le stelle. Rilascia il disco e cronometra il salto del tuo cucciolo!"
+      "description": "Traccia un arco fra le stelle e lascia andare il disco. Fai saltare il cucciolo al momento giusto per prenderlo!"
     }
   }
 }

@@ -2,14 +2,18 @@
 const E=LampEngine,I=BooplandI18n,$=id=>document.getElementById(id),t=(k,v)=>I.t('lamp.'+k,v),canvas=$('world'),KEY='deep-lamp-keeper-v3';
 let s=null,selected=0,view='menu',previousView='menu',saved=null,completed=[],storageOK=true,last=0,saveClock=0,noticeTime=0,noticeKey='',noticeData={},geometry={};
 const keys=new Set(),touchDirs=new Map(),firePointers=new Set();let skyPointer=null;
-try{const raw=localStorage.getItem(KEY);let data=null;try{data=JSON.parse(raw||'null');}catch{/* A malformed save is discarded; storage may still work. */}if(data&&data.version===3){saved=E.restore(data.run);completed=Array.isArray(data.completed)?[...new Set(data.completed.filter(n=>Number.isInteger(n)&&n>=0&&n<3))]:[];if(saved?.mode!=='playing')saved=null;}}catch{storageOK=false;}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({version:3,run:s&&s.mode==='playing'?E.snapshot(s):null,completed}));storageOK=true;}catch{storageOK=false;}}
+if(!window.BooplandProgress)return;
+const storage=window.BooplandProgress({merge(next,other){
+ if(other.version===3&&Array.isArray(other.completed))next.completed=[...new Set([...other.completed.filter(n=>Number.isInteger(n)&&n>=0&&n<3),...next.completed])];
+}});
+try{const raw=storage.getItem(KEY);let data=null;try{data=JSON.parse(raw||'null');}catch{/* A malformed save is discarded; storage may still work. */}if(data&&data.version===3){saved=E.restore(data.run);completed=Array.isArray(data.completed)?[...new Set(data.completed.filter(n=>Number.isInteger(n)&&n>=0&&n<3))]:[];if(saved?.mode!=='playing')saved=null;}}catch{storageOK=false;}
+function save(passive=false){try{if(passive&&!storage.canCheckpoint(KEY))return;storage.setItem(KEY,JSON.stringify({version:3,run:s&&s.mode==='playing'?E.snapshot(s):null,completed}));storageOK=true;}catch{storageOK=false;}}
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
 function button(text,fn,cls,id){const b=el('button',text,cls);b.type='button';if(id)b.id=id;b.addEventListener('click',fn);return b;}
 function clearInput(){if(s){s.route=[];s.returning=false;}keys.clear();touchDirs.clear();firePointers.clear();skyPointer=null;document.querySelectorAll('.held').forEach(n=>n.classList.remove('held'));}
 function notice(k,data={},duration=3){noticeKey=k;noticeData=data;noticeTime=duration;$('notice').textContent=t(k,data);}
-function show(kind){view=kind;clearInput();if(s){s.paused=true;save();}document.body.dataset.view=kind;overlay.querySelector('.paper').scrollTop=0;$('overlay').hidden=false;renderDialog();}
-function hide(){view='game';document.body.classList.remove('at-menu');document.body.dataset.view=view;$('overlay').hidden=true;clearInput();if(s)s.paused=false;updateHUD();draw(s);last=performance.now();canvas.focus({preventScroll:true});save();}
+function show(kind){view=kind;clearInput();if(s){s.paused=true;save(true);}document.body.dataset.view=kind;overlay.querySelector('.paper').scrollTop=0;$('overlay').hidden=false;renderDialog();}
+function hide(){view='game';schedule();document.body.classList.remove('at-menu');document.body.dataset.view=view;$('overlay').hidden=true;clearInput();if(s)s.paused=false;updateHUD();draw(s);last=performance.now();canvas.focus({preventScroll:true});save();}
 function start(){s=E.create(selected,crypto.getRandomValues(new Uint32Array(1))[0]);saved=null;hide();notice('surfaceHint',{},6);updateHUD();}
 const draw=createLampArt(canvas,geometry);
 function icon(id) {
@@ -42,6 +46,15 @@ function menu(host,title,actions) {
   }
   const ongoing=saved||s?.mode==='playing';
   if(ongoing) actions.append(button(t('resume'),()=>{
+    if(storageOK){
+      try{
+        if(!storage.canCheckpoint(KEY)){
+          const current=JSON.parse(storage.getItem(KEY));
+          saved=current?.version===3&&E.restore(current.run);
+          if(saved?.mode!=='playing'){s=saved=null;renderDialog();return;}
+        }
+      }catch{storageOK=false;}
+    }
     if(saved){s=saved;saved=null;selected=s.scene;}
     hide();
   },'primary','resume'));
@@ -147,9 +160,41 @@ function updateHUD(){
 }
 
 function input(){let dir=[...touchDirs.values()].at(-1);if(!dir)for(const [key,value] of [['ArrowUp','up'],['w','up'],['ArrowDown','down'],['s','down'],['ArrowLeft','left'],['a','left'],['ArrowRight','right'],['d','right']])if(keys.has(key))dir=value;return {dir,fire:keys.has(' ')||firePointers.size>0||skyPointer!==null};}
-function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(s&&view==='game'){E.tick(s,dt,input());for(const event of s.events.splice(0))notice(event.key,event);if(s.mode!=='playing'){if(s.mode==='won'&&!completed.includes(s.scene))completed.push(s.scene);updateHUD();draw(s);save();show('result');}saveClock+=dt;if(saveClock>1){save();saveClock=0;}}
-if(noticeTime>0&&view==='game'){if(noticeKey==='surfaceHint'&&s.y>0)noticeTime=0;noticeTime-=dt;if(noticeTime<=0){noticeKey='';$('notice').textContent='';}}if(view==='game'){updateHUD();draw(s);}requestAnimationFrame(frame);}
-function pointerHold(b,kind,value){b.addEventListener('pointerdown',ev=>{if(view!=='game')return;ev.preventDefault();b.setPointerCapture(ev.pointerId);b.classList.add('held');if(kind==='dir')touchDirs.set(ev.pointerId,value);else firePointers.add(ev.pointerId);});const end=ev=>{touchDirs.delete(ev.pointerId);firePointers.delete(ev.pointerId);b.classList.remove('held');};b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);b.addEventListener('lostpointercapture',end);}
+let scheduled = false;
+function schedule() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(frame);
+}
+function frame(now){
+  scheduled = false;
+  const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(s&&view==='game'){E.tick(s,dt,input());for(const event of s.events.splice(0))notice(event.key,event);if(s.mode!=='playing'){if(s.mode==='won'&&!completed.includes(s.scene))completed.push(s.scene);updateHUD();draw(s);save();show('result');}saveClock+=dt;if(saveClock>1){save(true);saveClock=0;}}
+if(noticeTime>0&&view==='game'){if(noticeKey==='surfaceHint'&&s.y>0)noticeTime=0;noticeTime-=dt;if(noticeTime<=0){noticeKey='';$('notice').textContent='';}}if(view==='game'){updateHUD();draw(s);}if (view==='game') schedule();}
+function pointerHold(b,kind,value){
+  const start=id=>{
+    if(kind==='dir')touchDirs.set(id,value);else firePointers.add(id);
+    b.classList.add('held');
+  };
+  const end=id=>{
+    touchDirs.delete(id);firePointers.delete(id);
+    const held=kind==='dir'?[...touchDirs.values()].includes(value):firePointers.size>0;
+    b.classList.toggle('held',held);
+  };
+  b.addEventListener('pointerdown',ev=>{
+    if(view!=='game')return;
+    ev.preventDefault();b.setPointerCapture(ev.pointerId);start(ev.pointerId);
+  });
+  for(const type of ['pointerup','pointercancel','lostpointercapture']){
+    b.addEventListener(type,e=>end(e.pointerId));
+  }
+  b.addEventListener('keydown',e=>{
+    if(view!=='game'||e.ctrlKey||e.altKey||e.metaKey||!['Enter','Space'].includes(e.code))return;
+    e.preventDefault();
+    if(!e.repeat)start(e.code);
+  });
+  b.addEventListener('keyup',e=>{if(['Enter','Space'].includes(e.code))end(e.code);});
+  b.addEventListener('blur',()=>{for(const key of ['Enter','Space'])end(key);});
+}
 document.querySelectorAll('[data-dir]').forEach(b=>pointerHold(b,'dir',b.dataset.dir));pointerHold($('tool'),'fire');
 function aimAt(ev){const r=canvas.getBoundingClientRect(),x=(ev.clientX-r.left)/geometry.w*1000,y=(ev.clientY-r.top)/geometry.sky*200;if(s&&s.y===0)E.aim(s,Math.atan2(y-174,x-500));}
 canvas.addEventListener('pointerdown',ev=>{
@@ -165,12 +210,14 @@ canvas.addEventListener('pointerdown',ev=>{
   }
 });
 canvas.addEventListener('pointermove',ev=>{if(skyPointer===ev.pointerId)aimAt(ev);});for(const k of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(k,ev=>{if(skyPointer===ev.pointerId)skyPointer=null;});
-window.addEventListener('keydown',ev=>{if(ev.key==='Escape'||ev.key.toLowerCase()==='p'){ev.preventDefault();if(view==='game'&&s)show('pause');else if(view==='pause'||view==='shop')hide();else if(view==='help')previousView==='game'?hide():show(previousView);return;}if(view!=='game'){if(ev.key==='Tab'){const bs=[...$('dialogBody').querySelectorAll('button:not(:disabled),a')],first=bs[0],end=bs.at(-1);if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();end.focus();}else if(!ev.shiftKey&&document.activeElement===end){ev.preventDefault();first.focus();}}return;}const key=ev.key.length===1?ev.key.toLowerCase():ev.key;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d',' '].includes(key)){ev.preventDefault();keys.add(key);}if(key==='r')E.returnHome(s);if(key==='e'&&s.y===0&&s.phase==='calm')show('shop');});
+window.addEventListener('keydown',ev=>{
+  if(ev.ctrlKey||ev.altKey||ev.metaKey||ev.target.closest?.('input,select,textarea')||(ev.code==='Space'&&ev.target.closest?.('button,a')))return;
+  if(ev.key==='Escape'||ev.key.toLowerCase()==='p'){ev.preventDefault();if(ev.repeat)return;if(view==='game'&&s)show('pause');else if(view==='pause'||view==='shop')hide();else if(view==='help')previousView==='game'?hide():show(previousView);return;}if(view!=='game'){if(ev.key==='Tab'){const bs=[...$('dialogBody').querySelectorAll('button:not(:disabled),a')],first=bs[0],end=bs.at(-1);if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();end.focus();}else if(!ev.shiftKey&&document.activeElement===end){ev.preventDefault();first.focus();}}return;}const key=ev.key.length===1?ev.key.toLowerCase():ev.key;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d',' '].includes(key)){ev.preventDefault();keys.add(key);}if(key==='r')E.returnHome(s);if(key==='e'&&s.y===0&&s.phase==='calm')show('shop');});
 window.addEventListener('keyup',ev=>keys.delete(ev.key.length===1?ev.key.toLowerCase():ev.key));
 $('return').onclick=()=>{if(view!=='game')return;if(s.y>0)E.returnHome(s);else E.startWave(s);save();};$('workshop').onclick=()=>{if(view!=='game')return;if(s.phase==='raid')E.pulse(s);else show('shop');};$('pause').onclick=()=>{if(!s||s.mode!=='playing')return;if(view==='game')show('pause');else if(view==='pause')hide();};$('help').onclick=()=>{if(view==='help'){previousView==='game'?hide():show(previousView);return;}previousView=view;show('help');};
-function background(){clearInput();if(s&&view==='game'&&s.mode==='playing')show('pause');else if(s)save();}window.addEventListener('blur',background);document.addEventListener('visibilitychange',()=>{if(document.hidden)background();});window.addEventListener('pagehide',background);
+function background(){clearInput();if(s&&view==='game'&&s.mode==='playing')show('pause');else if(s)save(true);}window.addEventListener('blur',background);document.addEventListener('visibilitychange',()=>{if(document.hidden)background();});window.addEventListener('pagehide',background);
 window.addEventListener('boopland:languagechange',()=>{I.apply();updateHUD();if(view!=='game')renderDialog();if(noticeKey)$('notice').textContent=t(noticeKey,noticeData);});
 // Read-only observation for repeatable browser QA; all play actions use normal inputs.
 Object.defineProperty(window,'LampGame',{value:Object.freeze({inspect:()=>JSON.parse(JSON.stringify({state:s,view,geometry,completed,storageOK}))})});
-show('menu');requestAnimationFrame(frame);
+show('menu');
 })();

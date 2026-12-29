@@ -34,10 +34,28 @@
       run.seed<1||run.seed>999999||!Array.isArray(run.moves)||run.moves.length>20000)return false;
     try {return !!G.replay(n,run.moves,run.seed)} catch {return false}
   }
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    levels:['runs'],
+    merge(next, other, before) {
+      for (let i=0; i<=free; i++) {
+        const b = other.best?.[i];
+        if (Number.isInteger(b?.score) && [1,2,3].includes(b.stars) &&
+            b.score > (next.best[i]?.score ?? -1)) next.best[i] = b;
+      }
+      // Reapply only local additions and removals, preserving edits from other tabs.
+      const key = v => JSON.stringify(v);
+      const saved = Array.isArray(other.album) ? other.album.filter(a => validRun(a?.n,a) && Number.isFinite(a.angle)) : [];
+      const original = new Set((Array.isArray(before.album) ? before.album : []).map(key));
+      const current = new Set(next.album.map(key));
+      const added = next.album.filter(v => !original.has(key(v)));
+      const kept = saved.filter(v => original.has(key(v)) ? current.has(key(v)) : !current.has(key(v)));
+      next.album = added.concat(kept).slice(0, 12);
+    }
+  });
   function load(){
     memory=blank();
     let data;
-    try {storage=window.BooplandFeed?.storage??localStorage;data=JSON.parse(storage.getItem(key))}catch {temporary=true}
+    try {storage=tabSave;data=JSON.parse(storage.getItem(key))}catch {temporary=true}
     if(!data||typeof data!=='object')return;
     for(let i=0;i<=free;i++){
       if(validRun(i,data.runs?.[i]))memory.runs[i]=data.runs[i];
@@ -49,12 +67,15 @@
     memory.sound=data.sound!==false;
   }
   let toastTimer;
+  function hideToast(){
+    clearTimeout(toastTimer);$('toast').hidden=true;
+  }
   function toast(txt){
     $('toast').textContent=txt;$('toast').hidden=false;
     clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2150);
   }
-  function save(){
-    try {storage.setItem(key,JSON.stringify(memory))}
+  function save(setting){
+    try {storage.setItem(key,JSON.stringify(memory),setting);temporary=false;}
     catch {if(!temporary)toast(t('temp'));temporary=true}
   }
   load();
@@ -122,7 +143,7 @@
     save();refresh();
   }
   function enter(i,seed) {
-    clearTimeout(postTimer);close();
+    clearTimeout(postTimer);close();hideToast();
     n=memory.last=i;
     if(seed || !run())memory.runs[i]={seed:seed??G.seedOf(i),moves:[]};
     inspect=null;flat=false;spin=drag=grow=null;choice=0;yaw=.32;floatUntil=0;
@@ -398,6 +419,7 @@
 
   const btn=(id,k,primary=false)=>'<button class="btn '+(primary?'primary':'')+'" id="'+id+'">'+t(k)+'</button>';
   function show(kind){
+    if(dialog&&dialog.kind!==kind)hideToast();
     clearTimeout(postTimer);
     drag=null;
     const pages=$('pages');
@@ -491,7 +513,7 @@
   $('level').onclick=()=>show('levels');
   $('guide').onclick=$('goals').onclick=()=>show('guide');
   $('album').onclick=()=>show('album');
-  $('sound').onclick=()=>{memory.sound=!memory.sound;save();refresh();tap()};
+  $('sound').onclick=()=>{memory.sound=!memory.sound;save('sound');refresh();tap()};
   $('photo').onclick=()=>openPhoto();
   $('exitPhoto').onclick=exitPhoto;
   $('export').onclick=download;

@@ -26,9 +26,19 @@
     return {list,w:rows[0].length,h:rows.length,goal:flocks[level][1],task:level>=30?Math.ceil(flocks[level][1]*.6):0}
   }
   const boards=flocks.map((_,i)=>flock(i));
+  if(!window.BooplandProgress||!window.BooplandBook)return;
+  const progress=window.BooplandBook({pages:['moves'],merge(next,other){
+    for(let i=0;i<boards.length;i++){
+      const best=other.best?.[i];
+      if(!Number.isInteger(best)||best<1||best>boards[i].goal)break;
+      next.best[i]=Math.max(next.best[i]||0,best);
+      next.open=Math.max(next.open,Math.min(i+1,boards.length-1));
+    }
+  }});
+  let unsaved=false;
   function read(){
     let raw;
-    try{raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storage))}catch{}
+    try{raw=JSON.parse(progress.getItem(storage))}catch{unsaved=true}
     const data={level:0,open:0,best:[],moves:{},sound:raw?.sound!==false};
     if(!raw)return data;
     for(let i=0;i<boards.length;i++){
@@ -44,8 +54,8 @@
     return data
   }
   const data=read();
-  function save(){
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(storage,JSON.stringify(data))}catch{}
+  function save(setting){
+    try{progress.setItem(storage,JSON.stringify(data),setting);unsaved=false}catch{unsaved=true}
   }
   // A second tab may have unlocked more levels while this one was hidden.
   if (!window.BooplandFeed) window.addEventListener('storage',event=>{
@@ -156,7 +166,11 @@
     $('hint').disabled=$('reset').disabled=!remaining.size;
     updateTip()
   }
-  function enter(index,retry=false){
+  function enter(index,retry=false,initial=false){
+    if(!initial&&!unsaved&&!window.BooplandFeed){
+      const latest=read();
+      if(!unsaved){Object.assign(data,latest);soundIcon();}
+    }
     if(sheet.open)sheet.close();
     panel='';level=data.level=index;board=boards[level];relay=[];combo=longest=0;
     history=[];remaining=new Set(board.list.map(b=>b.id));
@@ -177,13 +191,13 @@
     say(hint?'start':'');
     refresh();resize();
     if(!remaining.size){recordClear();finish(false)}
-    save()
+    if(!initial)save()
   }
   function choose(b,keyboard=false){
     if(sheet.open||!remaining.has(b.id)||bumps.some(a=>a.b===b))return;
     const now=performance.now();
     const stop=b.path.find(i=>remaining.has(i));
-    hint=hover=null;dirty=true;
+    hint=hover=null;invalidate();
     if(stop!==undefined){
       const target=board.list[stop], dist=Math.hypot(target.x-b.x,target.y-b.y);
       bumps.push({b,target,dist,time:now,duration:reduced.matches?210:340+dist*55});
@@ -216,21 +230,22 @@
   targets.addEventListener('pointerdown',e=>{
     const b=pick(e);
     if(e.button!==0||!b||press)return;
-    press={b,pointer:e.pointerId};dirty=true;
+    press={b,pointer:e.pointerId};invalidate();
     e.target.setPointerCapture(e.pointerId)
   });
   targets.addEventListener('pointerup',e=>{
     if(press?.pointer!==e.pointerId)return;
-    const b=press.b;press=null;dirty=true;
+    const b=press.b;press=null;invalidate();
     if(document.elementFromPoint(e.clientX,e.clientY)===e.target)choose(b)
   });
-  targets.addEventListener('lostpointercapture',e=>{if(press?.pointer===e.pointerId){press=null;dirty=true}});
-  targets.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'){hover=pick(e);dirty=true}});
-  targets.addEventListener('pointerout',()=>{hover=null;dirty=true});
+  targets.addEventListener('lostpointercapture',e=>{if(press?.pointer===e.pointerId){press=null;invalidate()}});
+  targets.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'){hover=pick(e);invalidate()}});
+  targets.addEventListener('pointerout',()=>{hover=null;invalidate()});
   targets.addEventListener('click',e=>{if(e.detail===0&&pick(e))choose(pick(e),true)});
-  targets.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hover=pick(e);dirty=true});
-  targets.addEventListener('focusout',()=>{hover=null;dirty=true});
+  targets.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hover=pick(e);invalidate()});
+  targets.addEventListener('focusout',()=>{hover=null;invalidate()});
   targets.addEventListener('keydown',e=>{
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
     const b=pick(e),d=['ArrowRight','','ArrowDown','','ArrowLeft','','ArrowUp'].indexOf(e.key);
     if(!b||d<0)return;
     e.preventDefault();
@@ -251,7 +266,7 @@
       const b=board.list[+el.dataset.id];
       Object.assign(el.style,{width:cell+'px',height:cell+'px',left:(ox+cell*b.x-stage.x)+'px',top:(oy+stepY*b.y-stage.y)+'px'})
     }
-    sprites.clear();dirty=true
+    sprites.clear();invalidate()
   }
   function perch(b,blink){
     const key=b.d+':'+b.color+':'+blink;
@@ -384,11 +399,23 @@
     }
     for(const a of flights)flight(a,now)
   }
+  let scheduled=false;
+  function schedule(){
+    if(scheduled||document.hidden)return;
+    scheduled=true;requestAnimationFrame(loop)
+  }
+  function invalidate(){dirty=true;schedule()}
   function loop(now){
-    requestAnimationFrame(loop);
-    if(document.hidden||sheet.open)return;
+    scheduled=false;
+    if(document.hidden)return;
+    if(sheet.open){
+      // Resizing clears the bird layer. Repaint it once behind the sheet.
+      if(dirty){draw(now);lastFrame=now;dirty=false}
+      return
+    }
     if(finishAt&&now>=finishAt){finish();return}
     if(until&&now>=until)say();
+    if(!reduced.matches||flights.length||bumps.length||finishAt||until)schedule();
     if(!dirty&&!flights.length&&!bumps.length&&(reduced.matches||now-lastFrame<48))return;
     flights=flights.filter(a=>now-a.time<(reduced.matches?180:610));
     bumps=bumps.filter(a=>now-a.time<a.duration);
@@ -463,13 +490,13 @@
   $('next').onclick=()=>level+1===boards.length?show('book'):enter(level+1,data.moves[level+1]?.length===boards[level+1].list.length);
   $('exit').onclick=$('okay').onclick=()=>sheet.close();
   sheet.onclose=()=>{
-    panel='';dirty=true;
+    panel='';invalidate();
     if(!remaining.size)enter(level,true)
   };
-  $('audio').onclick=()=>{data.sound=!data.sound;soundIcon();save();chirp('hint')};
+  $('audio').onclick=()=>{data.sound=!data.sound;soundIcon();save('sound');chirp('hint')};
   $('hint').onclick=()=>{
     if(!remaining.size)return;
-    hint=suggest();hover=null;dirty=true;say();chirp('hint')
+    hint=suggest();hover=null;invalidate();say();chirp('hint')
   };
   window.addEventListener('boopland:languagechange',()=>{
     refresh();translatePanel();
@@ -478,9 +505,10 @@
   window.addEventListener('resize',resize);
   new ResizeObserver(resize).observe($('stage'));
   document.addEventListener('visibilitychange',()=>{
-    press=hover=null;dirty=true;
+    press=hover=null;invalidate();
     if(document.hidden)audio?.suspend().catch(()=>{})
   });
   if (window.BooplandFeed) data.level = data.open = window.BooplandFeed.pick(boards.length);
-  soundIcon();enter(data.level);requestAnimationFrame(loop)
+  reduced.addEventListener('change',invalidate);
+  soundIcon();enter(data.level,false,true)
 })();

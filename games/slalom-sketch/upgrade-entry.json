@@ -8,11 +8,11 @@
     "de": { "description": "Fahre auf 12 Pisten durch goldene Tore für mehr Tempo und jage deinen Geist im Pokal und im Tagesrennen." },
     "es": { "description": "Recorre 12 pistas, acelera en las puertas doradas y supera a tu fantasma en copas y carreras diarias." },
     "pt-BR": { "description": "Desça 12 pistas, acelere nos portões dourados e desafie seu fantasma nas copas e na corrida diária." },
-    "vi": {"description":"Cắt qua 12 đường đua, lấy cổng vàng cho tốc độ và đuổi theo ma của bạn trong các cốc và cuộc đua hàng ngày."},
-    "tr": {"description":"12 pist boyunca kaydır, hız için altın kapılara ulaş ve kupalarda ve günlük yarışlarda hayaletinizi kovalayınız."},
-    "id": {"description":"Memotong melalui 12 jalur, mengambil gerbang emas untuk kecepatan dan mengejar hantu Anda dalam piala dan balapan harian."},
+    "vi": {"description":"Nghiêng ván lướt qua các cổng trên 12 đường trượt tuyết. Qua cờ vàng để tăng tốc và đua với bóng mình ở giải cúp và chặng hằng ngày."},
+    "tr": {"description":"12 kayak pistinde kapılardan kıvrılarak geç. Altın bayraklarda hızlan, kupada ve günlük yarışta kendi gölgenle yarış."},
+    "id": {"description":"Miringkan ski untuk melewati gerbang di 12 lintasan. Lewati bendera emas untuk melaju lebih cepat dan lawan bayanganmu di turnamen dan balapan harian."},
     "zh-TW": {"description":"在十二條雪道間壓刃過門，搶穿金旗加速，和自己的影子競逐巡迴杯與每日賽。"},
-    "ru": {"description":"Вырезать через 12 трасс, взять золотые ворота для скорости и преследовать свой призрак в чашки и ежедневные гонки."},
-    "it": {"description":"Carve attraverso 12 piste, prendere porte d'oro per la velocità e inseguire il tuo fantasma in coppe e gare giornaliere."}
+    "ru": {"description":"Проходите ворота на 12 лыжных трассах. Ускоряйтесь у золотых флагов и обгоняйте свою тень в гонках за кубок и на трассе дня."},
+    "it": {"description":"Affronta 12 piste sugli sci, piega per superare le porte e passa tra le bandiere d’oro per accelerare. Sfida la tua ombra in coppa e nella gara del giorno."}
   }
 }

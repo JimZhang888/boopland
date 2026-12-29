@@ -150,6 +150,6 @@ test('loader, assets, descriptions and per-visit locale metadata',()=>{
   for(const file of ['skillet','wrap','egg','crisp','lettuce','sausage','onion','cover-art-v2'])
     assert.ok(fs.statSync(path.join(__dirname,file+'.webp')).size>0);
   const entry=JSON.parse(read('upgrade-entry.json'));
-  assert.deepEqual(Object.keys(entry.locales).sort(),['de','en','es','fr','ja','ko','pt-BR']);
+  assert.deepEqual(Object.keys(entry.locales).sort(),['de','en','es','fr','id','it','ja','ko','pt-BR','ru','tr','vi','zh-TW']);
   for(const lang of [entry,...Object.values(entry.locales)]) assert.ok(lang.description.length>10);
 });

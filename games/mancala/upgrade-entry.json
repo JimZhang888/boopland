@@ -8,11 +8,11 @@
     "de": { "description": "Kombiniere Extrazüge und Fänge. Fordere den Meister heraus, löse das Tagesrätsel oder spiele sechs Runden zu zweit." },
     "es": { "description": "Encadena turnos y capturas. Desafía al maestro, resuelve el final diario o juega seis rondas en pareja." },
     "pt-BR": { "description": "Combine turnos extras e capturas. Desafie o mestre, resolva o final do dia ou jogue seis rodadas com um amigo." },
-    "vi": {"description":"Chain quay lại và bắt được. Đánh bại Master, giải quyết một trò chơi cuối mỗi ngày hoặc chơi sáu vòng với bạn bè."},
-    "tr": {"description":"Chain döner ve yakalar. Master'a karşı mücadele edin, günlük bir son oyunu çözün veya bir arkadaşınızla altı tur oynayın."},
-    "id": {"description":"Rantai berputar dan menangkap. Bertarung dengan Master, selesaikan endgame sehari-hari atau mainkan enam putaran dengan teman."},
+    "vi": {"description":"Rải từng hạt để ăn hạt và giành thêm lượt. Đấu với Cao thủ, giải cờ tàn hằng ngày hoặc chơi sáu ván với bạn trên cùng thiết bị."},
+    "tr": {"description":"Taşları tek tek dağıt, rakibin taşlarını al ve ek hamle kazan. Usta’ya meydan oku, günlük oyun sonunu çöz veya aynı cihazda bir arkadaşınla altı oyun oyna."},
+    "id": {"description":"Tebar biji satu per satu, rebut biji lawan, dan raih giliran tambahan. Tantang Master, pecahkan soal harian, atau main enam gim berdua di satu perangkat."},
     "zh-TW": {"description":"逐顆播種，連走捕獲。挑戰棋師和每日殘局，或與朋友同屏賽六局。"},
-    "ru": {"description":"Цепочка поворачивается и захватывает. Сражайтесь с мастером, решайте ежедневные концовки или играйте в шесть раундов с другом."},
-    "it": {"description":"Catena gira e cattura. Affronta il Maestro, risolvi un endgame giornaliero o gioca sei round con un amico."}
+    "ru": {"description":"Раскладывайте семена, захватывайте их и получайте дополнительные ходы. Играйте с мастером, решайте задачу дня или проведите шесть партий вдвоём на одном устройстве."},
+    "it": {"description":"Distribuisci i semi per catturarne altri e ottenere turni extra. Sfida il Maestro, risolvi il finale del giorno o gioca sei partite in due sullo stesso dispositivo."}
   }
 }

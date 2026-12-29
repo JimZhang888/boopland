@@ -87,16 +87,116 @@ const Journal=(()=>{
   function open(game){
     const key='boopland:'+document.documentElement.dataset.i18nScope+':v1';
     const feed=window.BooplandFeed;
-    const count=48, d=new Date(),stamp=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
-    const daily=count+(stamp*37)%(game.levels.length-count);
-    let store,data,ctx;
-    try{store=feed?.storage??localStorage;data=JSON.parse(store.getItem(key))}catch{}
-    if(!data||!Number.isInteger(data.i)||data.i<0||data.i>=count||!Array.isArray(data.best)||!data.pages||typeof data.pages!=='object'||Array.isArray(data.pages))
-      data={i:feed?.pick(count)??0,best:[],pages:{},audio:true};
-    data.best=Array.from({length:count},(_,i)=>[1,2,3].includes(data.best[i])?data.best[i]:0);
-    if(data.stamp!==stamp){data.stamp=stamp;data.day=null;data.today=false}
+    const count=48,dayNumber=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
+    let store,ctx,seen,d=new Date(),stamp=dayNumber(d);
+    try{store=feed?.storage??window.BooplandStorage??localStorage}catch{}
     let storageFailed=!store;
-    const save=()=>{try{store?.setItem(key,JSON.stringify(data))}catch{storageFailed=true}};
+    const starsFor=(level,n,used)=>used?1:n<=level.par?3:2;
+    // Recover each page separately. A bad future turn cannot invalidate a
+    // playable position, and an interrupted restart can still be taken back.
+    function restorePage(level,page,allowPrevious=true){
+      if(!level||!page||typeof page!=='object')return;
+      const previous=allowPrevious&&restorePage(level,page.previous,false);
+      if(!Array.isArray(page.history)||!page.history.length)return previous;
+      const history=[],future=[],used=page.used===true;
+      // Older saves have no offset. A full undo buffer can begin on a
+      // later visit to the starting position, even after several undos.
+      const full=page.history.length+(Array.isArray(page.future)?page.future.length:0)===180;
+      function frame(entry,prev,done){
+        if(!game.valid(level,entry?.state)||prev?.finished)return;
+        const {state}=entry;
+        let n=entry.n;
+        if(prev){
+          const cost=game.cost(level,prev.state,state);
+          if(cost==null)return;
+          n=prev.n+cost;
+        }else if(JSON.stringify(state)===JSON.stringify(game.initial(level))){
+          if(!(full||page.offset===n)||!Number.isSafeInteger(n)||n<0)n=0;
+        }else if(!Number.isSafeInteger(n)||n<=0)return;
+        if(!Number.isSafeInteger(n))return;
+        const step={state,n};
+        if((done||entry.finished)&&game.solved(level,state))step.finished=starsFor(level,n,used);
+        return step;
+      }
+      for(let i=0;i<page.history.length;i++){
+        const next=frame(page.history[i],history.at(-1),page.done===true&&i===page.history.length-1);
+        if(!next)break;
+        history.push(next);
+      }
+      if(!history.length)return previous;
+      const last=history.at(-1);
+      if(history.length===page.history.length&&Array.isArray(page.future)){
+        for(let i=page.future.length-1;i>=0;i--){
+          const next=frame(page.future[i],future.at(-1)||last,false);
+          if(!next)break;
+          future.push(next);
+        }
+        future.reverse();
+      }
+      const p={history,future,done:!!last.finished,used};
+      if(history[0].n)p.offset=history[0].n;
+      if(p.done)p.stars=last.finished;
+      if(previous&&history.length===1&&!p.done)p.previous=previous;
+      return p;
+    }
+    function read(){
+      try{
+        const raw=store?.getItem(key);
+        if(raw===seen)return;
+        const v=JSON.parse(raw);
+        if(!v||typeof v!=='object'||Array.isArray(v))return;
+        if(!Number.isInteger(v.i)||v.i<0||v.i>=count)v.i=0;
+        const pages={};
+        for(let i=0;i<count;i++){
+          const p=restorePage(game.levels[i],v.pages?.[i]);
+          if(p)pages[i]=p;
+        }
+        v.pages=pages;
+        v.best=Array.from({length:count},(_,i)=>Math.max([1,2,3].includes(v.best?.[i])?v.best[i]:0,pages[i]?.stars||0));
+        v.audio=v.audio!==false;
+        v.today=v.today===true;
+        if(!Number.isSafeInteger(v.stamp)||v.stamp<0||v.stamp>1e8){
+          v.stamp=stamp;v.day=null;v.today=false;
+        }
+        v.day=restorePage(game.levels[count+(v.stamp*37)%(game.levels.length-count)],v.day)||null;
+        seen=raw;
+        return v;
+      }catch{}
+    }
+    const data=read()||{i:feed?.pick(count)??0,best:Array(count).fill(0),pages:{},audio:true};
+    if(data.stamp!==stamp){data.stamp=stamp;data.day=null;data.today=false}
+    // The open page is a live drawing. Keep it in a.p until the player edits or
+    // changes pages, even when another window has saved a newer copy.
+    let cursor={i:data.i,today:data.today};
+    function sync(){
+      const other=read();
+      if(!other)return;
+      cursor={i:other.i,today:other.today};
+      for(let i=0;i<count;i++){
+        data.best[i]=Math.max(data.best[i],other.best[i]);
+        if(other.pages[i])data.pages[i]=other.pages[i];
+      }
+      data.audio=other.audio!==false;
+      if(Number.isInteger(other.stamp)&&other.stamp>=data.stamp){
+        data.stamp=other.stamp;data.day=other.day;
+      }
+    }
+    function save(soundOnly=false){
+      if(!store)return;
+      const audio=data.audio;
+      sync();
+      if(soundOnly)data.audio=audio;
+      else{
+        if(data.today&&stamp!==data.stamp)return;
+        if(data.today)data.day=a.p;else data.pages[data.i]=a.p;
+        cursor={i:data.i,today:data.today};
+      }
+      try{
+        const raw=JSON.stringify({...data,...cursor});
+        if(raw!==seen)store.setItem(key,raw);
+        seen=raw;storageFailed=false;
+      }catch{storageFailed=true}
+    }
     const a={get reduced(){return motion.matches},board:$('board'),strip:$('strip'),t,$,button,point,icon,tween,ease,save,
       get state(){return this.p.history.at(-1).state},get done(){return this.p.done},
       get steps(){return this.p.history.at(-1).n},get locked(){return this.done||this.busy},
@@ -117,7 +217,9 @@ const Journal=(()=>{
         const p=this.p;
         if(replace&&p.history.length>1)p.history.pop();
         if(!replace||JSON.stringify(state)!==JSON.stringify(this.state))p.history.push({state,n:this.steps+cost});
-        if(p.history.length>180)p.history.shift();
+        if(p.history.length>180){
+          p.history.shift();p.offset=p.history[0].n;
+        }
         p.future=[];delete p.previous;this.mark=null;save();draw();
       },
       rewind(count){history(false,count)},
@@ -127,7 +229,7 @@ const Journal=(()=>{
         try{
           const end=await game.animate(this);
           if(end===true&&!this.done){
-            this.p.done=true;this.p.stars=this.p.used?1:this.steps<=this.level.par?3:2;
+            this.p.done=true;this.p.stars=starsFor(this.level,this.steps,this.p.used);
             this.p.history.at(-1).finished=this.p.stars;
             if(!data.today)data.best[data.i]=Math.max(this.p.stars,data.best[data.i]||0);
             this.fx(680,.28,.045,'sine',1120);save();
@@ -136,6 +238,13 @@ const Journal=(()=>{
       }
     };
     const modal=$('modal');
+    if(!feed)window.addEventListener('storage',e=>{
+      if(e.key!==key)return;
+      const before=data.best.join('');
+      sync();
+      button('sound',data.audio?'sound':'mute',t(data.audio?'mute':'sound'));
+      if(modal.open&&modal.dataset.view==='sheets'&&before!==data.best.join(''))dialog('sheets');
+    });
     function draw(){
       const {p,done,busy,steps}=a;
       button('back','back',t('common.back'),t('common.back'));
@@ -158,8 +267,12 @@ const Journal=(()=>{
       const badge=stars?`<span class="badge${done?'':' previous'}" role="img" aria-label="${done?'':t('pastBest')+' '}${t('score',{n:stars})}">${done?'':t('pastBest')}${Ink.many(3,i=>icon('star',i<stars))}</span>`:'';
       const stats=`<b>${t('moves',{n:steps})}</b>·<span>${t('goal',{n:a.level.par})}</span>`+badge;
       if($('moves').rendered!==stats){$('moves').innerHTML=stats;$('moves').rendered=stats}
+      const focus=document.activeElement;
+      const buttonIndex=Array.from(a.strip.querySelectorAll('button')).indexOf(focus);
       game.draw(a);
       for(const el of a.strip.querySelectorAll('button'))el.disabled=busy||(done&&!game.review);
+      if(!focus?.isConnected&&buttonIndex>=0&&!busy)
+        a.strip.querySelectorAll('button')[buttonIndex]?.focus({preventScroll:true});
       if(done){
         const next=data.today?'returnPage':data.i===count-1?'sheets':'next';
         button('start',next==='sheets'?'sheets':'next',t(next),t(next));
@@ -167,39 +280,44 @@ const Journal=(()=>{
       }
     }
     a.draw=draw;
-    function load(index,today=false,restart=false){
+    function load(index,today=false,restart=false,recover=null){
+      sync();
+      if(!restart&&!recover){
+        d=new Date();stamp=dayNumber(d);
+        if(data.stamp!==stamp){data.stamp=stamp;data.day=null}
+      }
+      const daily=count+(stamp*37)%(game.levels.length-count);
       data.i=index;data.today=today;a.i=today?daily:index;a.level=game.levels[a.i];
-      let p=today?data.day:data.pages[index];
-      const valid=v=>Array.isArray(v?.history)&&v.history.length&&Array.isArray(v.future)&&
-        v.history.concat(v.future).every(x=>x&&Number.isInteger(x.n)&&x.n>=0&&game.valid(a.level,x.state));
-      if(restart||!valid(p)){
+      let p=recover||(restart?a.p:today?data.day:data.pages[index]);
+      if(restart||!p){
         const old=p;
         p={history:[{state:game.initial(a.level),n:0}],future:[],done:false,used:false};
         // Keep just one attempt until the first new move so a stray tap is reversible.
-        if(restart&&valid(old)){
-          if(old.previous&&valid(old.previous))p.previous=old.previous;
+        if(restart&&old){
+          if(old.previous)p.previous=old.previous;
           else if(old.history.length>1||old.future.length||old.used||old.done)p.previous=old;
         }
-        if(today)data.day=p;else data.pages[index]=p;
       }
-      if(p.previous&&!valid(p.previous))delete p.previous;
+      if(today){if(data.stamp===stamp)data.day=p}else data.pages[index]=p;
       a.p=p;a.mark=null;game.reset(a);draw();save();
     }
     function history(redo,count=1){
       if(a.busy||$(redo?'redo':'undo').disabled)return;
       if(!redo&&a.p.previous&&a.p.history.length===1){
-        if(data.today)data.day=a.p.previous;else data.pages[data.i]=a.p.previous;
-        load(data.i,data.today);a.fx(310);return;
+        load(data.i,data.today,false,a.p.previous);a.fx(310);return;
       }
       const {history,future}=a.p;
       if(redo)history.push(future.pop());
       else for(let n=0;n<count&&history.length>1;n++)future.push(history.pop());
-      const finished=history.at(-1).finished;
-      a.p.done=!!finished;
-      if(finished)a.p.stars=finished;
+      const latest=history.at(-1);
+      a.p.done=!!latest.finished;
+      if(a.p.done)a.p.stars=latest.finished=starsFor(a.level,latest.n,a.p.used);
+      else delete a.p.stars;
       a.mark=null;a.fx(280);game.reset(a,true);save();draw();
     }
     function dialog(view){
+      sync();
+      const selected=modal.open?document.activeElement?.dataset.level:null,scroll=modal.scrollTop;
       modal.dataset.view=view;$('d-title').textContent=t(view);
       const feedNote=feed||storageFailed?`<p class="small">${feed?.saveNote||t('offline')}</p>`:'';
       $('content').innerHTML=view==='help'?game.help(a)+`<p class="small">${t('stars')}</p>`+feedNote:
@@ -211,6 +329,9 @@ const Journal=(()=>{
       if(!modal.open){
         modal.showModal();modal.scrollTop=0;
         if(view==='sheets')$('content').querySelector('[aria-current="true"]')?.scrollIntoView({block:'nearest'});
+      }else{
+        modal.scrollTop=scroll;
+        if(selected!=null)$('content').querySelectorAll('[data-level]')[+selected]?.focus({preventScroll:true});
       }
     }
     // Two fingers should not switch pages or spend a hint mid-drag.
@@ -220,7 +341,7 @@ const Journal=(()=>{
     $('content').onclick=e=>{const el=e.target.closest('[data-level]');if(el){modal.close();load(+el.dataset.level)}};
     $('close').onclick=()=>modal.close();
     $('sheets').onclick=()=>dialog('sheets');$('help').onclick=()=>dialog('help');
-    $('sound').onclick=()=>{data.audio=!data.audio;save();a.fx();button('sound',data.audio?'sound':'mute',t(data.audio?'mute':'sound'))};
+    $('sound').onclick=()=>{data.audio=!data.audio;save(true);a.fx();button('sound',data.audio?'sound':'mute',t(data.audio?'mute':'sound'))};
     $('restart').onclick=()=>load(data.i,data.today,true);
     $('undo').onclick=()=>history(false);$('redo').onclick=()=>history(true);
     $('daily').onclick=()=>load(data.i,!data.today);
@@ -228,13 +349,23 @@ const Journal=(()=>{
     $('start').onclick=()=>{if(!a.done)game.start(a);else if(data.today)load(data.i);else if(data.i<count-1)load(data.i+1);else dialog('sheets')};
     $('watch').onclick=()=>a.run();
     window.addEventListener('keydown',e=>{
-      if(modal.open||a.busy||e.altKey||e.isComposing||game.dragging())return;
+      if(modal.open||a.busy||e.altKey||e.isComposing||e.keyCode===229)return;
+      if(game.dragging()){
+        if(e.key==='Escape'){e.preventDefault();a.cancelDrag()}
+        return;
+      }
       let k=e.key.toLowerCase();
-      if(e.ctrlKey||e.metaKey){if(k!=='z')return;k=e.shiftKey?'y':'z'}
+      if(/^[а-яё]$/i.test(k)&&/^Key[ZYHR]$/.test(e.code))k=e.code[3].toLowerCase();
+      if(e.ctrlKey||e.metaKey){if(k!=='z'&&k!=='y')return;if(e.shiftKey)k='y'}
+      if(e.repeat&&['enter',' ','h','r','?','z','y'].includes(k)){e.preventDefault();return}
       if((k==='enter'||k===' ')&&e.target.closest('button,a'))return;
       const cmd={z:'undo',y:'redo',h:'hint',enter:'start','?':'help'}[k];
       if(cmd){e.preventDefault();$(cmd).click()}
-      else if((!a.done||game.review)&&game.key(a,k))e.preventDefault();
+      else if((!a.done||game.review)&&game.key(a,k)){
+        e.preventDefault();
+        // After adjusting the map, Enter should test it, not press Hint again.
+        if(document.activeElement!==a.board)a.board.focus({preventScroll:true});
+      }
     });
     window.addEventListener('boopland:languagechange',()=>{if(!a.busy)draw();if(modal.open)dialog(modal.dataset.view)});
     game.bind(a);load(data.i,data.today);

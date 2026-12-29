@@ -188,8 +188,8 @@ test('fourteen complete dictionaries have matching interpolation fields and all 
 });
 test('entrypoint stays static and includes shared language/analytics once', () => {
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  assert.equal((html.match(/src="\.\.\/\.\.\/i18n.js"/g)||[]).length,1);
-  assert.equal((html.match(/src="\.\.\/\.\.\/analytics.js"/g)||[]).length,1);
+  assert.equal((html.match(/src="\.\.\/\.\.\/i18n\.js(?:\?v=[\w.-]+)?"/g)||[]).length,1);
+  assert.equal((html.match(/src="\.\.\/\.\.\/analytics\.js(?:\?v=[\w.-]+)?"/g)||[]).length,1);
   assert.ok(html.includes('href="../../games.html"')); assert.ok(!html.includes('type="module"'));
   for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,'..',match[1].split('?')[0])),match[1]);
   assert.ok(!fs.readFileSync(path.join(__dirname,'../game.js'),'utf8').includes('fetch('));

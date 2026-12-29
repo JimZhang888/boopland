@@ -73,7 +73,7 @@ class PinballBook {
     this.local=true;
     let data;
     try {
-      const raw=localStorage.getItem(this.key);
+      const raw=(globalThis.BooplandFeed?.storage ?? globalThis.BooplandStorage ?? localStorage).getItem(this.key);
       if (raw && raw.length<2000000) data=JSON.parse(raw);
     } catch (e) { this.local=e instanceof SyntaxError; }
     if (data?.version!==1) data={};
@@ -91,7 +91,7 @@ class PinballBook {
   save() {
     const {cards,current,mode}=this;
     try {
-      localStorage.setItem(this.key,JSON.stringify({version:1,cards,current,mode}));
+      (globalThis.BooplandFeed?.storage ?? globalThis.BooplandStorage ?? localStorage).setItem(this.key,JSON.stringify({version:1,cards,current,mode}));
       this.local=true;
     } catch { this.local=false; }
   }

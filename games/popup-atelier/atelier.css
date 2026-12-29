@@ -80,6 +80,10 @@ h3{font-size:15px;margin-block:14px 6px;color:#78512e}
 .row button.here{outline:2px solid #b8773a}
 .palette{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tile{display:grid;justify-items:center;grid-template-rows:minmax(0,1fr) auto;gap:2px;line-height:1.2;font-size:12px;aspect-ratio:auto;height:100px}
+@media(max-width:440px){
+  :root:not(:lang(zh),:lang(ja),:lang(ko)) .palette{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .tile{text-wrap:balance;padding-inline:1px}
+}
 .tile:hover{border-color:var(--cloth)}
 .album{grid-template-columns:1fr 1fr}
 .album button{display:flex;min-width:0;flex-direction:column;border:1px solid var(--edge);padding:6px;font-size:14px}
@@ -227,4 +231,19 @@ h3{font-size:15px;margin-block:14px 6px;color:#78512e}
 
 
 #book.pointerFocus:focus-visible{outline:none}
-
+/* The action row stays reachable while browsing the book or reading the guide. */
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#content{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0}
+.pages{overflow:auto;overscroll-behavior:contain;min-width:0;padding:4px;scroll-padding-block:5px}
+.pages>*:first-child{margin-top:0}
+.pages .album{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pages .album button,.actions button{overflow-wrap:anywhere}
+@media(max-height:510px) and (orientation:landscape){
+  dialog{max-height:94vh;max-height:94dvh;padding-bottom:9px}
+  #modalHead{padding:4px 0;margin-bottom:4px}
+  .actions{margin-top:6px}
+  .pages .album{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pages:has(>.preview){display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center;column-gap:12px}
+  .pages>.preview{grid-row:1/4;align-self:center;max-height:34vh}
+  #content .pages:has(>.preview) p{line-height:1.4;margin:4px 0}
+}

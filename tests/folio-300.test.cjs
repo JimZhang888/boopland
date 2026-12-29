@@ -31,6 +31,7 @@ function boot(num) {
   let dir = 'games/' + slugs[num - 281] + '/';
   const fake = new Proxy(function () {}, {
     get(a, k) {
+      if (k === 'clientHeight' || k === 'scrollHeight') return 200;
       return k === 'width' ? 840 : k === 'globalAlpha' ? 1 : fake;
     },
     apply() {
@@ -67,6 +68,17 @@ test('Folio draws new steps and input at 144 Hz, then sleeps on pause or page hi
     tick = () => steps++;
     draw = () => paints++;
     const advance = time => pending.splice(0).forEach(fn => fn(time));
+    queueFrame();
+    advance(500);
+  `);
+  assert.equal(run('pending.length'), 0, 'a stationary edit screen has no pending frames');
+  run('invalidate(); invalidate(); advance(800)');
+  assert.equal(run('paints'), 1, 'editing wakes the board once');
+  assert.equal(run('steps'), 0, 'idle time is not a simulation step');
+  assert.equal(run('pending.length'), 0);
+  run(`
+    paints = 0;
+    G.act('play');
     queueFrame();
     queueFrame();
     for (let i = 0; i <= 144; ++i) advance(1000 + i * 1000 / 144);
@@ -675,6 +687,32 @@ test('297 star-magnets — all stages', () => {
   );
   assert.equal(passed.length, counts[16]);
 });
+test('297 every solo stage admits a three-star win with off-centre taps', () =>
+  exercise(297, () => {
+    const sockets = [
+      [19, 13, 17], [17, 19], [14, 19], [17, 14], [15, 12],
+      [18, 12], [15, 13], [13, 15], [19, 7, 12], [16, 19],
+    ];
+    const jitter = random(2471);
+    for (let i = 0; i < G.count; i++) {
+      for (let attempt = 0; attempt < 4; attempt++) {
+        reset(i);
+        for (const j of sockets[i]) {
+          const a = j < 12 ? (j * tau) / 12 : ((j + 0.5) * PI) / 4;
+          const radius = j < 12 ? 176 : 95;
+          const x = 210 + radius * sin(a), y = 220 - radius * cos(a);
+          const angle = jitter() * tau, distance = attempt * 7;
+          const dx = distance * cos(angle), dy = distance * sin(angle);
+          press(x + dx, y + dy);
+          need(s.sel === j, 'preview');
+          press(x - dx, y - dy);
+          go(50);
+        }
+        need(finished?.ok && finished.stars === 3, 'gold');
+      }
+    }
+  }));
+
 test('297 star-magnets — counterexample / invariant', () =>
   exercise(297, () => {
     action('two');

@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const { lines, points } = FiveDiceScorebook;
   const t = (key, values) => BooplandI18n.t('fiveDice.' + key, values);
   const get = id => document.getElementById(id);
@@ -102,18 +103,18 @@
   const saveKey = 'boopland-five-dice-scorebook-v2';
   const dialog = get('dialog'), body = get('body');
   let game, book, best = null, record = false, stored = true, archive = [], stars = [], personal = [];
-  let dialogMode, pending, review, reviewIndex, codeDraft, zeroChoice;
+  let dialogMode, pending, review, reviewIndex, codeDraft, defaultDay, zeroChoice;
   const isScore = n => Number.isInteger(n) && n >= 0 && n <= 250;
   function readBest() {
     try {
-      const raw = localStorage.getItem(recordKey);
+      const raw = pageStorage().getItem(recordKey);
       return /^\d+$/.test(raw) && isScore(+raw) ? +raw : null;
     } catch { stored = false; return null; }
   }
   function load() {
     best = readBest();
     let data;
-    try { data = JSON.parse(localStorage.getItem(saveKey)); } catch {}
+    try { data = JSON.parse(pageStorage().getItem(saveKey)); } catch {}
     if (data?.v === 2) {
       if (Array.isArray(data.stars)) stars = puzzles.map((_,i) => [1,2].includes(data.stars[i]) ? data.stars[i] : 0);
       if (Array.isArray(data.personal)) personal = data.personal.slice(0,24).filter(r => validSeed(r?.code) && isScore(r.n));
@@ -125,9 +126,31 @@
     game ??= new DiceSession();
     book = game.book;
   }
+  let sessionOnly=false;
   function save() {
     try {
-      localStorage.setItem(saveKey,JSON.stringify({v:2,game:game.pack(),archive:archive.map(g=>g.pack()),stars,personal}));
+      const day=today();
+      sessionOnly=false;
+      if(game.mode==='seed' && game.code===openedOn && day!==openedOn){
+        let peer;
+        try { peer=JSON.parse(pageStorage().getItem(saveKey)); } catch {}
+        if(peer?.v===2 && peer.game?.mode==='seed' && peer.game.code===day){
+          // A dated score can join the book without replacing the newer live dice.
+          sessionOnly=true;
+          if(book.done){
+            const others=Array.isArray(peer.personal)?peer.personal:[];
+            const previous=others.find(p=>p?.code===game.code)?.n;
+            const n=Math.max(book.total,isScore(previous)?previous:0);
+            peer.personal=[{code:game.code,n},...others.filter(p=>p?.code!==game.code)].slice(0,24);
+            const history=Array.isArray(peer.archive)?peer.archive:[];
+            const packed=game.pack();
+            peer.archive=[packed,...history.filter(g=>JSON.stringify(g)!==JSON.stringify(packed))].slice(0,6);
+            pageStorage().setItem(saveKey,JSON.stringify(peer));
+          }
+          return;
+        }
+      }
+      pageStorage().setItem(saveKey,JSON.stringify({v:2,game:game.pack(),archive:archive.map(g=>g.pack()),stars,personal}));
       stored = true;
     } catch { stored = false; }
   }
@@ -141,7 +164,7 @@
       record = best === null || best < book.total;
       if (record) {
         best = book.total;
-        try { localStorage.setItem(recordKey,String(best)); } catch { stored = false; }
+        try { pageStorage().setItem(recordKey,String(best)); } catch { stored = false; }
       }
     }
     if (game.cleared) stars[game.code] = Math.max(stars[game.code] || 0,book.total === game.task.max ? 2 : 1);
@@ -241,7 +264,10 @@
   function showDialog(mode) {
     zeroChoice = false;
     dialogMode = mode;
-    if (mode === 'modes') codeDraft = game.mode==='seed' ? game.code : today();
+    if (mode === 'modes') {
+      defaultDay = game.mode==='seed' ? null : today();
+      codeDraft = defaultDay ?? game.code;
+    }
     renderDialog();
     if (!dialog.open) dialog.showModal();
     get('dismiss').focus({preventScroll:true});
@@ -280,6 +306,7 @@
     const play = btn(row,'seed',t('start'),()=>{if (validSeed(codeDraft)) request('seed',codeDraft);},'primary');
     input.oninput = () => {
       codeDraft = input.value.trim().toUpperCase();
+      if (codeDraft !== defaultDay) defaultDay = null;
       play.disabled = !validSeed(codeDraft);
     };
     input.onkeydown = e => { if (e.key==='Enter') play.click(); };
@@ -468,7 +495,7 @@
       btn(row,'replace',t('start'),()=>start(pending.mode,pending.code),'primary');
     } else if (m==='pause') {
       para(title(game)+' · '+t('total')+' '+book.total);
-      para(t(stored?'saved':'offline'),'note');
+      para(sessionOnly?BooplandI18n.t('common.sessionOnly'):t(stored?'saved':'offline'),'note');
       const row = node(body,'div',undefined,'choices');
       btn(row,'resume',t('resume'),close,'primary');
       btn(row,'restart',t('restart'),()=>request(game.mode,game.code));
@@ -531,10 +558,17 @@
   document.addEventListener('visibilitychange',()=>{
     if (document.hidden && !dialog.open && !book.done && (book.rolls || game.history.length)) showDialog('pause');
   });
+  window.BooplandDay?.onChange(() => {
+    if (!dialog.open || dialogMode !== 'modes') return;
+    const day=today();
+    get('today').textContent=t('today')+' · '+day;
+    if (defaultDay) codeDraft=get('code').value=defaultDay=day;
+  });
   window.addEventListener('boopland:languagechange',render);
   window.addEventListener('storage',event=>{
     if (event.key===recordKey || event.key===null) { best=readBest(); render(); }
   });
+  const openedOn=today();
   load();
   makeControls();
   render();

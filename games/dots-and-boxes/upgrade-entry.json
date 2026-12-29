@@ -23,22 +23,22 @@
       "description": "Feche um quadrado e jogue de novo. Enfrente um amigo ou o computador e domine as cadeias nas lições e nos desafios diários."
     },
     "vi": {
-      "description": "Đóng một hộp để vẽ lại. Đối mặt với một người bạn hoặc máy tính, sau đó học cách chơi chuỗi trong các bài học và câu đố hàng ngày."
+      "description": "Nối chấm khép ô để được đi tiếp. Đấu máy hoặc bạn bè, học cách chừa hai ô và giành chuỗi dài qua bài học tàn cuộc và câu đố hằng ngày."
     },
     "tr": {
-      "description": "Tekrar çizmek için kutuyu kapatın. Bir arkadaşla ya da bilgisayarla yüzleş, sonra derslerde zincirleri ve günlük puzzleları öğren."
+      "description": "Kareyi kapatıp bir hamle daha yap. Bilgisayara veya arkadaşına karşı oyna. Derslerde ve günlük sorularda iki kare bırakıp uzun zinciri almayı öğren."
     },
     "id": {
-      "description": "Tutup kotak untuk menggambar lagi. Berhadapan dengan teman atau komputer, lalu menguasainya dalam pelajaran dan teka-teki sehari-hari."
+      "description": "Tutup kotak agar bisa main lagi. Lawan teman atau komputer. Pelajari cara menyisakan dua kotak dan merebut rantai panjang di latihan dan soal harian."
     },
     "zh-TW": {
       "description": "點線封格再走一筆。跟電腦或好友較量，在殘局課和每日挑戰裡學會留兩格、搶長鏈。"
     },
     "ru": {
-      "description": "Закрыть коробку, чтобы нарисовать снова. Стойте лицом к лицу с другом или компьютером, а затем освоите цепи в уроках и ежедневных головоломках."
+      "description": "Замкните квадрат, чтобы провести ещё одну черту. Играйте с другом или компьютером. На уроках и в задачах дня учитесь оставлять две клетки и забирать длинную цепочку."
     },
     "it": {
-      "description": "Chiudere una casella per disegnare di nuovo. Affronta un amico o il computer, poi padroneggia le catene nelle lezioni e nei puzzle quotidiani."
+      "description": "Chiudi un quadrato per giocare ancora. Sfida un amico o il computer e impara a lasciare due caselle e prendere le catene lunghe nei finali e nella sfida di oggi."
     }
   }
 }

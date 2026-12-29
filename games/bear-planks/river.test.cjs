@@ -17,6 +17,28 @@ function minimum(b){
   }
   return Infinity;
 }
+const Ink=require('./ink.js');
+function checkButtons(b,s,legal,index) {
+  for(const wide of [false,true]){
+    const pos=n=>wide?[68+100*(6-R.y(n)),90+100*R.x(n)]:[56+100*R.x(n),90+100*R.y(n)];
+    const [width,height]=wide?[754,552]:[512,752];
+    const [px,py]=pos(s.p),marks=[];
+    for(const a of legal){
+      let [x,y]=pos(a.to);
+      if(a.kind==='take'){
+        x=(px+x)/2;y=(py+y)/2;
+        if(R.length(a.to,s.p)===1){
+          const [dx,dy]=Ink.liftOffset(width,px,py,x,y);
+          x+=dx;y+=dy;
+        }
+      }
+      const at='level '+(index+1)+' '+(wide?'wide ':'tall ')+R.id(a);
+      assert.ok(x>=22&&y>=22&&x<=width-22&&y<=height-22,at);
+      for(const other of marks)assert.ok(Math.hypot(x-other.x,y-other.y)>44,at+' overlaps '+other.name);
+      marks.push({name:R.id(a),x,y});
+    }
+  }
+}
 let max=0;
 const totals={};
 for(const [index,l] of levels.entries()){
@@ -29,6 +51,7 @@ for(const [index,l] of levels.entries()){
   for(const a of sol.path){
     const legal=R.actions(b,s);assert.ok(legal.some(k=>R.id(k)===R.id(a)));
     assert.equal(s.wood.length+Number(!!s.hand),l.planks.length);
+    checkButtons(b,s,legal,index);
     const used=R.occupied(b,s);
     for(const id of used){
       assert.ok(b.edges[id]);

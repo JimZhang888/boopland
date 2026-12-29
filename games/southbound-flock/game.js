@@ -2,19 +2,37 @@
 'use strict';
 const F=Flight, {icon,goose}=Sketch, t=BooplandI18n.t;
 const $=id=>document.getElementById(id), dialog=document.querySelector('dialog[aria-labelledby=heading]');
-const key='boopland.southbound.1', today=()=>Number(new Date().toISOString().slice(0,10).replaceAll('-',''));
+const key='boopland.southbound.1', today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 const random=()=>Math.floor(Math.random()*4294967296);
+const tabSave = window.BooplandProgress({
+  merge(next, other, before) {
+    // Keep today's journey resumable while an older flight finishes in another tab.
+    if (next.s.daily && next.s.seed !== today() && other.s?.daily && other.s.seed === today() && F.valid(other.s))
+      next.s = other.s;
+    const a = next.stats, b = other.stats;
+    if (!b || !Object.keys(a).every(k => Number.isSafeInteger(b[k]) && b[k] >= 0)) return;
+    for (const k of ['wins','miles']) a[k] = b[k] + Math.max(0, a[k] - (before.stats?.[k] || 0));
+    a.record = Math.max(a.record, b.record);
+    if (b.daily > a.daily || (b.daily === a.daily && b.best > a.best)) {
+      a.daily = b.daily;
+      a.best = b.best;
+    }
+  }
+});
 let stats={miles:0,record:0,wins:0,daily:0,best:0};
 let s, selected=-1, feeding=false, note='', modal='', pending='', lock=0, noSave=false;
 let drag=null, ignoreClick=false;
 try{
-  const old=JSON.parse(localStorage.getItem(key));
-  if(old&&Object.keys(stats).every(k=>Number.isSafeInteger(old.stats[k])&&old.stats[k]>=0))stats=old.stats;
+  const old=JSON.parse(tabSave.getItem(key));
+  for(const k of Object.keys(stats)){
+    const v=old?.stats?.[k];
+    if(Number.isSafeInteger(v)&&v>=0)stats[k]=v;
+  }
   if(F.valid(old?.s))s=old.s;
 }catch{}
 s??=F.fresh(random());
 function save(){
-  try {localStorage.setItem(key,JSON.stringify({s,stats}));noSave=false}
+  try {tabSave.setItem(key,JSON.stringify({s,stats}));noSave=false}
   catch{noSave=true}
 }
 function clear(){selected=-1;feeding=false;note=''}
@@ -36,8 +54,10 @@ const birds=F.max.map((_,i)=>{
     render();
   });
   b.onpointerdown=e=>{
-    if(e.button!==0||feeding||drag||s.phase!=='plan')return;
+    if(e.button!==0||drag||s.phase!=='plan')return;
+    // A fresh press ends the previous drag, including a press to feed a bird.
     ignoreClick=false;
+    if(feeding)return;
     const box=b.getBoundingClientRect();
     drag={id:i,p:e.pointerId,x:e.clientX,y:e.clientY,box,active:false,over:-1};
     b.setPointerCapture(e.pointerId);
@@ -154,7 +174,7 @@ function badges(){
   return '<div class="badges">'+F.badges(s).map((yes,i)=>`<span class="${yes?'earned':''}">${yes?'✓':'○'} ${t('b'+i)}</span>`).join('')+'</div>';
 }
 function records(){
-  return `<p>${t('miles')} · ${stats.miles} km<br>${t('record')} · ${stats.record} km<br>${t('wins')} · ${stats.wins}<br>${t('daily')} · ${stats.daily===today()?stats.best:0} km</p>${noSave?'<b>'+t('nosave')+'</b>':''}`;
+  return `<p class="distances"><span>${t('miles')} · ${stats.miles} km</span><span>${t('record')} · ${stats.record} km</span><span>${t('wins')} · ${stats.wins}</span><span>${t('daily')} · <span id="dailyScore">${stats.daily===today()?stats.best:0}</span> km</span></p>${noSave?'<b>'+t('nosave')+'</b>':''}`;
 }
 function show(type){
   const scroll=modal===type&&dialog.open?dialog.scrollTop:0;
@@ -188,8 +208,8 @@ function show(type){
     const end=type==='won'||type==='lost';
     if(end)html=`<div class="hero">${goose(type==='won'?4:s.failed[0])}</div>`;
     if(type==='lost')html+=`<p>${t('cause',{names:names(s.failed)})} ${t('teach')}</p>`;
-    html+=`<div class="summary">${s.daily?t('daily')+' ':''}#${s.seed} · ${s.leg}/12 · ${s.km} km<br>${s.roads.map(i=>t('road'+i)).join(' → ')}</div>
-    ${type==='lost'?'':badges()}${records()}${btn('retry','retry',end)}${btn('daily','daily',!end)}${btn('random','random')}`;
+    html=`<div class="flight-report">${html}<div class="summary">${s.daily?t('daily')+' ':''}#${s.seed} · ${s.leg}/12 · ${s.km} km<br>${s.roads.map(i=>t('road'+i)).join(' → ')}</div>
+    ${type==='lost'?'':badges()}${records()}</div><div class="flight-options">${btn('retry','retry',end)}${btn('daily','daily',!end)}${btn('random','random')}</div>`;
   }
   $('heading').textContent=title;
   $('page').innerHTML=html;
@@ -255,6 +275,10 @@ $('meal').onclick=()=>{
 $('up').onclick=()=>{clear();F.lift(s);render()};
 $('aid').onclick=()=>show('rescue');
 $('guide').onclick=()=>show('guide');
+window.BooplandDay?.onChange(()=>{
+  const number=$('dailyScore');
+  if(number)number.textContent=stats.daily===today()?stats.best:0;
+});
 $('log').onclick=()=>show('log');
 $('close').onclick=close;
 dialog.oncancel=e=>{e.preventDefault();close()};

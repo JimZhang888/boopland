@@ -116,6 +116,7 @@
     count: 18,
     undo: true,
     revise: true,
+    animating: () => !!s.from && T - s.fire < 0.6,
     init() {
       s.m = 0;
       s.hold = -1;

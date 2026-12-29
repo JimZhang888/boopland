@@ -4,6 +4,54 @@
   const slug = 'borrow-a-hop',
     count = 36;
   const text = {
+    recovered: [
+      "已从最近一次有效操作恢复。",
+      "Restored the last valid step.",
+      "直前の有効な操作まで復元しました。",
+      "마지막으로 저장된 정상 단계로 복원했어요.",
+      "Dernière étape valide restaurée.",
+      "Letzter gültiger Schritt wiederhergestellt.",
+      "Se recuperó el último paso válido.",
+      "Última etapa válida restaurada.",
+      "Đã khôi phục bước hợp lệ gần nhất.",
+      "Son geçerli adım geri yüklendi.",
+      "Langkah terakhir yang valid dipulihkan.",
+      "已從最近一次有效操作復原。",
+      "Восстановлен последний верный шаг.",
+      "Ripristinato l’ultimo passaggio valido.",
+    ],
+    damaged: [
+      "本页存档损坏，已重新开始。",
+      "This page could not be restored. It has restarted.",
+      "このページを復元できないため、最初から始めます。",
+      "이 페이지를 복원할 수 없어 처음부터 다시 시작했어요.",
+      "Sauvegarde illisible. Cette page redémarre.",
+      "Seite neu gestartet. Spielstand nicht lesbar.",
+      "No se pudo recuperar la partida. Se reinició esta página.",
+      "Não foi possível restaurar esta página. Ela foi reiniciada.",
+      "Không thể khôi phục trang này. Đã bắt đầu lại.",
+      "Kayıt okunamadı. Bu sayfa yeniden başlatıldı.",
+      "Data halaman ini rusak. Halaman dimulai ulang.",
+      "本頁存檔損壞，已重新開始。",
+      "Сохранение повреждено. Эта страница начата заново.",
+      "Salvataggio danneggiato. Pagina riavviata.",
+    ],
+    keys: [
+      "1–3 借动作，左右键调起点或接力篮，上下键调出发时间或抛出高度。按住 Shift 微调，空格起跳或空中换乘。远航用 R 加注，其他模式按 H 提示。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "Borrow a move with 1–3. Left and right shift the start or basket. Up and down adjust timing or toss height. Hold Shift for precision. Space launches or switches in midair. R raises the stakes on a voyage. H gives a hint elsewhere. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "1〜3で動きを借り、左右で出発点やかご、上下で時刻や投げる高さを調整。Shiftで微調整、スペースで出発・空中交代。航海はRで賭けを上げ、他はHでヒント。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "1–3으로 동작을 빌려요. 좌우로 출발점이나 바구니를, 위아래로 출발 시간이나 던지는 높이를 조절해요. Shift는 미세 조정, 스페이스는 출발과 공중 교대예요. 항해에서는 R로 판돈을 올리고 다른 모드에서는 H로 힌트를 봐요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "1–3 pour emprunter un mouvement. Gauche et droite règlent le départ ou le panier, haut et bas le moment ou la hauteur. Maj affine le réglage. Espace lance ou change en vol. R augmente la mise en voyage, H donne un indice ailleurs. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "1–3 leihen eine Bewegung. Links und rechts verschieben Start oder Korb. Oben und unten ändern Zeit oder Wurfhöhe. Umschalt für Feinarbeit, Leertaste zum Starten oder Wechseln in der Luft. R erhöht auf Reisen den Einsatz, sonst gibt H Tipps. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "Usa 1–3 para tomar un movimiento. Izquierda y derecha mueven la salida o cesta, arriba y abajo ajustan el momento o la altura. Mayús afina el ajuste. Espacio lanza o cambia en el aire. R sube la apuesta en la travesía, H da pistas en los demás modos. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "1–3 pegam um movimento emprestado. Esquerda e direita movem a partida ou a cesta. Cima e baixo ajustam a hora ou altura. Shift dá precisão. Espaço lança ou troca no ar. R aumenta a aposta na viagem e H dá dicas nos demais modos. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "Nhấn 1–3 để mượn động tác. Trái phải chỉnh điểm xuất phát hoặc giỏ, lên xuống chỉnh giờ hay độ cao. Giữ Shift để chỉnh nhỏ. Phím cách để nhảy hoặc đổi giữa không trung. R tăng cược khi đi xa, H gợi ý ở chế độ khác. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "1–3 ile hareket al. Sağ ve sol başlangıcı veya sepeti, yukarı ve aşağı zamanı ya da atış yüksekliğini ayarlar. Shift ile ince ayar yap. Boşlukla fırlat veya havada değiştir. Yolculukta R ile bahsi artır, diğerlerinde H ile ipucu al. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "Pilih gerak dengan 1–3. Kiri dan kanan menggeser awal atau keranjang. Atas dan bawah mengatur waktu atau tinggi lemparan. Shift untuk penyesuaian kecil, Spasi untuk melompat atau berganti di udara. R menaikkan taruhan dalam pelayaran, H memberi petunjuk di mode lain. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "1–3 借動作，左右鍵調起點或接力籃，上下鍵調出發時間或拋出高度。按住 Shift 微調，空白鍵起跳或空中換乘。遠航用 R 加注，其他模式按 H 提示。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "1–3 выбирают движение. Влево и вправо сдвигают старт или корзину, вверх и вниз меняют время или высоту броска. Shift для точности. Пробел запускает или меняет движение в воздухе. В плавании R повышает ставку, в других режимах H даёт подсказку. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "Prendi una mossa con 1–3. Destra e sinistra spostano la partenza o il cesto. Su e giù regolano il tempo o l’altezza. Maiusc per la precisione, spazio per partire o cambiare in volo. R alza la posta in viaggio, H dà indizi altrove. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
+    ],
     title: [
       '跟青蛙借一跳',
       'Borrow a Hop',
@@ -29,16 +77,17 @@
       'Leihe dir den Sprung des Froschs. Lass ein Floß den Hasen übersetzen oder einen Stein die Glocke läuten.',
       'Presta el salto de la rana a una balsa para cruzar con Conejo o a una piedra para tocar la campana.',
       'Empreste o salto do sapo à jangada para levar o coelho ao outro lado ou a uma pedra para tocar o sino.',
-      "Lột vỏ nhảy của ếch và đưa nó cho một con bè để mang Bunny qua, hoặc gửi một viên sỏi lên để rung chuông.",
-      "Kurbağanın atlamasını çıkarıp Tavşan'ı taşımak için salına ver, ya da bir çubuk gönder de bir çan çalsın.",
-      "Kulit off lompatan katak dan memberikannya ke rakit untuk membawa Bunny sepanjang, atau mengirim batu untuk berdering lonceng.",
+      "Mượn cú nhảy của ếch để đưa thỏ qua sông trên bè, hay cho viên sỏi bật lên gõ chuông.",
+      "Kurbağanın sıçrayışını sala verip tavşanı karşıya geçir ya da taşı zıplatıp zili çal.",
+      "Pinjam lompatan katak agar rakit membawa kelinci menyeberang, atau pantulkan kerikil hingga membunyikan lonceng.",
       "揭下青蛙的跳躍軌跡，貼給木筏載小兔過河，也能讓石子躍起敲鈴。",
-      "Отделите прыжок лягушки и дайте его плоту, чтобы перенести Кролика через, или отправить галька, чтобы звонить в колокол.",
-      "Stacca il salto di una rana e dallo a una zattera per trasportare Bunny, oppure invia un ciottolo per far suonare una campana.",
+      "Одолжите прыжок у лягушки. Перенесите его на плот, чтобы переправить зайчонка через реку, или подбросьте камешек к колокольчику.",
+      "Prendi in prestito il salto della rana. Usalo per far attraversare il fiume al coniglietto sulla zattera o per far suonare la campana con un sasso.",
     ],
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripeti'],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     free: [
@@ -50,18 +99,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -88,12 +137,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -104,12 +153,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -152,12 +201,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -168,19 +217,19 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
-    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Dự thảo", "Taslak", "Draf", "未完草稿", "Проект", "Bozza"],
+    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Bản nháp", "Taslak", "Draf", "未完草稿", "Черновик", "Bozza"],
     guided: [
       '使用提示的路线会标上「?」，最高两星。重来可独立挑战，已存的独立最佳会保留。',
       'A ? marks hints. These runs earn at most two stars. Restart to try unaided. Your best solo route is kept.',
@@ -190,12 +239,12 @@
       'Mit Tipp erscheint ein ? und es gibt höchstens zwei Sterne. Starte für einen eigenen Versuch neu. Dein bester Weg bleibt.',
       'Con pistas aparece ? y ganas dos estrellas como máximo. Reinicia para jugar sin ayuda. Tu mejor ruta se conserva.',
       'Com dicas aparece ? e o máximo é duas estrelas. Reinicie para jogar sem ajuda. Sua melhor rota fica salva.',
-      "A? marks hints. Những đường đua này có thể đạt được tối đa hai ngôi sao. Để thử lại mà không cần trợ giúp. Đường đi tốt nhất của anh vẫn được giữ.",
-      "A? işaretler ipucu. Bu yürüyüşler en fazla iki yıldız kazanır. Yardımsız denemek için yeniden başlat. En iyi solo rotanız korunmuş.",
-      "A? tanda petunjuk. Jalanan ini memperoleh paling banyak dua bintang. Mulai kembali untuk mencoba tanpa bantuan. Rute solo terbaikmu tetap terjaga.",
+      "Dấu «?» đánh dấu lượt có gợi ý, tối đa 2 sao. Chơi lại để tự giải. Kỷ lục không dùng gợi ý vẫn được giữ.",
+      "“?” ipucu kullandığın yolları gösterir. En fazla 2 yıldız alabilirsin. Yardımsız denemek için baştan başla. İpucusuz rekorun korunur.",
+      "Tanda “?” berarti ada petunjuk, jadi maksimal 2 bintang. Mulai lagi untuk mencoba sendiri. Rekor tanpa petunjuk tetap tersimpan.",
       "使用提示的路線會標上「?」，最高兩星。重來可獨立挑戰，已存的獨立最佳會保留。",
-      "A? обозначает подсказки. Эти прохождения получают максимум две звезды. Перезапустить, чтобы попробовать самостоятельно. Ваш лучший маршрут сохраняется.",
-      "A ? segna suggerimenti. Queste piste guadagnano al massimo due stelle. Riavvia per provare senza aiuto. Il tuo miglior percorso da solista viene mantenuto.",
+      "Знак «?» означает, что вы брали подсказку. Тогда можно получить до 2 звёзд. Начните заново, чтобы решить задачу без помощи. Лучший результат без подсказок сохранится.",
+      "Il «?» indica un percorso con aiuti, che vale al massimo 2 stelle. Ricomincia per provare senza aiuti. Il tuo miglior percorso senza aiuti rimane salvato.",
     ],
     best: [
       '本关独立最佳',
@@ -206,12 +255,12 @@
       'Bester eigener Weg',
       'Mejor sin ayuda',
       'Melhor sem ajuda',
-      "Đường đi đơn giản nhất",
-      "En iyi solo rota",
-      "Rute solo terbaik",
+      "Kỷ lục không gợi ý",
+      "İpucusuz rekor",
+      "Rekor tanpa petunjuk",
       "本關獨立最佳",
-      "Лучший одиночный маршрут",
-      "Miglior percorso solo",
+      "Лучшее без подсказок",
+      "Record senza aiuti",
     ],
     temporary: [
       '本次进度只在当前页面保留。',
@@ -222,12 +271,12 @@
       'Fortschritt bleibt nur auf dieser Seite.',
       'El progreso dura mientras esta página siga abierta.',
       'O progresso dura até você deixar esta página.',
-      "Tiến trình sẽ kéo dài cho đến khi bạn rời trang này.",
-      "İlerleme bu sayfadan ayrılana kadar devam eder.",
-      "Progres berlangsung sampai Anda meninggalkan halaman ini.",
+      "Tiến độ chỉ được giữ khi trang này còn mở.",
+      "İlerlemen yalnızca bu sayfa açıkken saklanır.",
+      "Progres hanya tersimpan selama halaman ini terbuka.",
       "本次進度只在當前頁面保留。",
-      "Прогресс продолжается до тех пор, пока вы не покинете эту страницу.",
-      "Il progresso dura fino a quando non si lascia questa pagina.",
+      "Прогресс сохранится, пока открыта эта страница.",
+      "I progressi durano finché questa pagina resta aperta.",
     ],
     guide: [
       '点青蛙、蜗牛或弹簧，借走整条动作。也可以把轨迹直接拖给乘客。拖动下方滑块平移起点，虚线在首次碰撞处停下。',
@@ -238,12 +287,12 @@
       'Tippe auf Frosch, Schnecke oder Feder oder ziehe sie zur Fracht. Der Regler verschiebt den Start. Die Spur endet beim ersten Kontakt.',
       'Toca o arrastra la rana, el caracol o el muelle a la carga. Desliza el control de salida. La línea llega al primer contacto.',
       'Toque ou arraste o sapo, o caracol ou a mola até a carga. Mova o controle de partida. A linha vai até o primeiro contato.',
-      "Nhấn vào một con ếch, ốc sên hoặc lốp xe, hoặc kéo chuyển động của nó lên hàng hóa của bạn. Đẩy nút để chuyển sang khởi động. Đường dây dừng lại khi tiếp xúc đầu tiên.",
-      "Kurbağa, salyangoz veya yaylayı dokun, ya da hareketini yükünüze çek. Başlama zamanına göre düğmeyi kaydır. İlk temasta hat durur.",
-      "Sentuh katak, siput atau musim semi, atau seret gerakannya ke kargo Anda. Seret tombol untuk memindahkan awal. Jalur berhenti pada kontak pertama.",
+      "Chạm vào ếch, ốc sên hoặc lò xo để mượn cả quỹ đạo. Cũng có thể kéo nó lên vật cần di chuyển. Kéo thanh dưới để dời điểm xuất phát. Nét đứt dừng ở lần va chạm đầu tiên.",
+      "Kurbağaya, salyangoza veya yaya dokunarak hareketini ödünç al. Yolu doğrudan yolcuya da sürükleyebilirsin. Alttaki sürgüyle başlangıcı kaydır. Kesik çizgi ilk çarpmada biter.",
+      "Ketuk katak, siput, atau pegas untuk meminjam lintasannya. Kamu juga bisa menyeretnya ke penumpang. Geser pengatur di bawah untuk memindahkan titik awal. Garis putus-putus berhenti di benturan pertama.",
       "點青蛙、蝸牛或彈簧，借走整條動作。也可以把軌跡直接拖給乘客。拖曳下方滑塊平移起點，虛線在首次碰撞處停下。",
-      "Нажмите лягушку, улитку или весну, или перетащите его движение на груз. Сдвиньте ручку, чтобы сменить начало. Линия останавливается при первом контакте.",
-      "Tocca una rana, una lumaca o una molla, o trascina il suo movimento sul tuo carico. Far scorrere la manopola per spostare l'inizio. La linea si ferma al primo contatto.",
+      "Нажмите на лягушку, улитку или пружину, чтобы взять траекторию целиком. Её можно перетащить на пассажира. Нижний ползунок сдвигает точку старта. Пунктир обрывается при первом столкновении.",
+      "Tocca la rana, la lumaca o la molla per prenderne la traiettoria. Puoi anche trascinarla sul passeggero. Sposta il cursore in basso per cambiare il punto di partenza. Il tratteggio si ferma al primo urto.",
     ],
     extra: [
       '目标会滑动时，点时钟切换出发时刻。虚线圆圈是抵达时的位置。先碰到接力篮，再借下一条轨迹。',
@@ -254,12 +303,12 @@
       'Bei bewegten Zielen ändert die Uhr die Startzeit. Der gestrichelte Ring zeigt die Endposition. Am Korb erneut ausleihen.',
       'Para metas móviles, cambia la hora con el reloj. El aro punteado señala la posición al llegar. En la cesta toma otro impulso.',
       'Para alvos móveis, mude a hora no relógio. O aro pontilhado indica a posição na chegada. Pegue outro impulso na cesta.',
-      "Đối với mục tiêu di chuyển, nhấn đồng hồ để thay đổi điểm khởi hành. Vòng chấm biểu thị vị trí đến. Bắt cái rổ, rồi mượn lại.",
-      "Hareketli hedefler için, saatin çıkış noktasını değiştirmek için dokun. Noktalı halka, ulaşım konumunu gösterir. Seti yakala, sonra tekrar ödünç al.",
-      "Untuk target bergerak, tekan jam untuk mengubah keberangkatan. Cincin bertitik menunjukkan posisi kedatangan. Tangkap keranjang, lalu pinjam lagi.",
+      "Khi đích di chuyển, chạm đồng hồ để chọn lúc xuất phát. Vòng nét đứt chỉ vị trí đích khi hạ cánh. Hãy vào giỏ trước rồi mượn quỹ đạo tiếp theo.",
+      "Hareketli hedeflerde kalkış anını saatle ayarla. Kesik çember, indiğinde hedefin nerede olacağını gösterir. Önce sepete in, sonra yeni bir yol seç.",
+      "Jika sasaran bergerak, ketuk jam untuk memilih waktu berangkat. Lingkaran putus-putus menunjukkan posisi sasaran saat kamu mendarat. Capai keranjang dulu, lalu pinjam lintasan baru.",
       "目標會滑動時，點時鐘切換出發時刻。虛線圓圈是抵達時的位置。先碰到接力籃，再借下一條軌跡。",
-      "Для движущихся целей, нажмите на часы, чтобы изменить отправление. Пунктирное кольцо показывает место прибытия. Поймай корзину, а потом снова займи.",
-      "Per gli obiettivi in movimento, toccare l'orologio per cambiare la partenza. L'anello tratteggiato indica la posizione di arrivo. Prendi il cestino, poi prendilo di nuovo in prestito.",
+      "Если цель движется, нажимайте на часы, чтобы выбрать момент старта. Пунктирный круг показывает, где будет цель при посадке. Сначала попадите в корзину, затем выберите следующий прыжок.",
+      "Per un bersaglio mobile, tocca l’orologio e scegli quando partire. Il cerchio tratteggiato indica dove si troverà all’arrivo. Raggiungi il cesto e scegli un altro salto.",
     ],
     rules: [
       '过关、全程不失手、每次都落在中心，各得一星。提示会直接摆好一步。',
@@ -270,18 +319,18 @@
       'Je ein Stern für den Abschluss, keine Fehler und alle Treffer in die Mitte. Der Tipp bereitet einen Zug vor.',
       'Una estrella por terminar, otra por no fallar y otra por acertar todos los centros. La pista prepara un paso.',
       'Uma estrela por concluir, outra por não errar e outra por acertar todos os centros. A dica prepara um passo.',
-      "Tạo ra một ngôi sao cho mỗi lần hoàn thành, tránh nhầm và hạ cánh trên mỗi trung tâm. Hint sắp xếp một bước.",
-      "Her bitiş, kaçırma ve her merkeze iniş için bir yıldız kazanın. İpucu bir hareketi başlatıyor.",
-      "Dapatkan bintang untuk menyelesaikan, menghindari kegagalan dan mendarat di setiap pusat. Hint membuat satu gerakan.",
+      "Mỗi mục được một sao. Về đích, không trượt lần nào và luôn đáp đúng tâm. Gợi ý sẽ chỉnh sẵn một cú nhảy.",
+      "Bölümü bitir, hiç ıskalama ve her seferinde merkeze in. Her biri bir yıldız getirir. İpucu bir sıçrayışı ayarlar.",
+      "Raih satu bintang untuk tiap syarat. Selesaikan level, jangan pernah meleset, dan selalu mendarat di tengah. Petunjuk menyiapkan satu lompatan.",
       "過關、全程不失手、每次都落在中心，各得一星。提示會直接擺好一步。",
-      "Заработать звезду каждый для завершения, избегая промахов и посадки на каждом центре. Подсказка устанавливает один ход.",
-      "Guadagna una stella per finire, evitare errori e atterrare su ogni centro. Il suggerimento imposta una mossa.",
+      "По звезде за прохождение, маршрут без промахов и каждое приземление в центр. Подсказка настраивает один прыжок.",
+      "Una stella per aver finito, una se non sbagli mai e una se atterri sempre al centro. L’aiuto prepara un salto.",
     ],
-    frog: ['青蛙', 'Frog', 'カエル', '개구리', 'Grenouille', 'Frosch', 'Rana', 'Sapo', "Ếch", "Kurbağa", "Kadal", "青蛙", "Лягушка", "Rana"],
-    snail: ['蜗牛', 'Snail', 'カタツムリ', '달팽이', 'Escargot', 'Schnecke', 'Caracol', 'Caracol', "Ốc", "Salyangoz", "Siput", "蝸牛", "Улитка", "Lumaca"],
-    spring: ['弹簧', 'Spring', 'バネ', '용수철', 'Ressort', 'Feder', 'Muelle', 'Mola', "Nhảy", "Yavaş", "Jump", "彈簧", "Весна", "Primavera"],
-    branch: ['潮汐版', 'Tides', '潮の変化', '밀물', 'Marées', 'Gezeiten', 'Mareas', 'Marés', "Thủy triều", "Geçit", "Air pasang", "潮汐版", "Приливы", "Maree"],
-    plain: ['原路线', 'Classic', '基本', '기본', 'Classique', 'Klassisch', 'Clásico', 'Clássico', "Cổ điển", "Klasik", "Klasik", "原路線", "Классика", "Classico"],
+    frog: ['青蛙', 'Frog', 'カエル', '개구리', 'Grenouille', 'Frosch', 'Rana', 'Sapo', "Ếch", "Kurbağa", "Katak", "青蛙", "Лягушка", "Rana"],
+    snail: ['蜗牛', 'Snail', 'カタツムリ', '달팽이', 'Escargot', 'Schnecke', 'Caracol', 'Caracol', "Ốc sên", "Salyangoz", "Siput", "蝸牛", "Улитка", "Lumaca"],
+    spring: ['弹簧', 'Spring', 'バネ', '용수철', 'Ressort', 'Feder', 'Muelle', 'Mola', "Lò xo", "Yay", "Pegas", "彈簧", "Пружина", "Molla"],
+    branch: ['潮汐版', 'Tides', '潮の変化', '밀물', 'Marées', 'Gezeiten', 'Mareas', 'Marés', "Thủy triều", "Gelgit", "Pasang surut", "潮汐版", "Прилив", "Maree"],
+    plain: ['原路线', 'Classic', '基本', '기본', 'Classique', 'Klassisch', 'Clásico', 'Clássico', "Lộ trình gốc", "Klasik", "Rute awal", "原路線", "Классика", "Classico"],
     launch: ['出发', 'Go!', '出発', '출발', 'Partir', 'Los!', '¡Vamos!', 'Ir!', "Đi!", "Başla!", "Mulai!", "出發", "Старт!", "Via!"],
     raft: [
       '点青蛙借一跳，让小兔越过木桩，落在旗子处。',
@@ -292,12 +341,12 @@
       'Tippe auf Frosch, um über den Pfahl zur Fahne zu springen.',
       'Toca la rana para saltar el poste y llegar a la bandera.',
       'Toque no sapo para pular o poste até a bandeira.',
-      "Nhấn Frog để nhảy qua cột và hạ cánh Bunny tại cờ.",
-      "Kurbağa'yı vurun, postanın üzerine zıplayın ve Bayrak'a Tavşan'ı indiriniz.",
-      "Tap Frog untuk melompat di atas pos dan landas Bunny di bendera.",
+      "Chạm ếch để mượn cú nhảy. Giúp thỏ vượt cọc gỗ và đáp xuống cờ.",
+      "Kurbağaya dokun. Tavşanı kazığın üzerinden bayrağa sıçrat.",
+      "Ketuk katak. Bantu kelinci melompati tiang dan mendarat di bendera.",
       "點青蛙借一跳，讓小兔越過木樁，落在旗子處。",
-      "Нажмите лягушка прыгать через пост и земли Bunny на флаге.",
-      "Tocca Rana per saltare sopra il palo e atterrare Bunny alla bandiera.",
+      "Нажмите на лягушку. Помогите зайчонку перепрыгнуть столбик и приземлиться у флага.",
+      "Tocca la rana. Fai saltare il coniglietto oltre il palo fino alla bandiera.",
     ],
     ferry: [
       '借一条轨迹，把小兔送到旗子处。',
@@ -308,12 +357,12 @@
       'Leih dir einen Weg zum Fähnchen.',
       'Lleva al conejo a la bandera.',
       'Leve o coelho até a bandeira.',
-      "Mượn một bước để mang Bunny đến cờ.",
-      "Bunny'yi bayrağa taşımak için bir hareket ödünç al.",
-      "Meminjamkan gerakan untuk membawa Bunny ke bendera.",
+      "Mượn quỹ đạo để đưa thỏ đến cờ.",
+      "Bir hareket seçip tavşanı bayrağa ulaştır.",
+      "Pinjam lintasan untuk mengantar kelinci ke bendera.",
       "借一條軌跡，把小兔送到旗子處。",
-      "Одолжите ход, чтобы нести Bunny к флагу.",
-      "Prendere in prestito una mossa per portare Bunny alla bandiera.",
+      "Выберите прыжок и доставьте зайчонка к флагу.",
+      "Scegli una traiettoria per portare il coniglietto alla bandiera.",
     ],
     bell: [
       '石子先撞铃，再落到红色踏板。',
@@ -324,12 +373,12 @@
       'Läute die Glocke und lande auf der roten Platte.',
       'Haz sonar la campana y cae en el botón rojo.',
       'Toque o sino com a pedra e caia no botão vermelho.',
-      "Đóng chuông với sỏi, rồi hạ cánh xuống mặt đất.",
-      "Taşla zini çal ve sonra kırmızı yere in.",
-      "Berderingkan bel dengan batu, lalu mendarat di pad merah.",
+      "Cho sỏi chạm chuông rồi đáp xuống bàn đạp đỏ.",
+      "Taş önce zile çarpsın, sonra kırmızı pedala insin.",
+      "Bunyikan lonceng dengan kerikil lalu daratkan di pedal merah.",
       "石子先撞鈴，再落到紅色踏板。",
-      "Позвоните в колокол с галечной, а затем приземлиться на красной подушке.",
-      "Suona la campana con il ciottolo, poi atterra sul pad rosso.",
+      "Камешек должен ударить в колокольчик, а затем упасть на красную педаль.",
+      "Colpisci la campana col sasso, poi fallo atterrare sul pedale rosso.",
     ],
     gear: [
       '让齿轮从挡板下滚进齿槽。',
@@ -340,12 +389,12 @@
       'Rolle das Rad unter der Sperre in die Fassung.',
       'Rueda el engranaje bajo la barrera hasta el hueco.',
       'Role a engrenagem por baixo da barreira até o encaixe.',
-      "Đưa thiết bị dưới hàng rào vào chỗ gắn.",
-      "Bariyer altındaki ekipmanı soketlerine doğru döndür.",
-      "Gulungkan alat di bawah penghalang ke dalam soketnya.",
+      "Lăn bánh răng dưới tấm chắn vào đúng rãnh.",
+      "Dişliyi engelin altından yuvarlayıp oluğa oturt.",
+      "Gelindingkan roda gigi ke celah lewat bawah penghalang.",
       "讓齒輪從擋板下滾進齒槽。",
-      "Закрутите цепь под барьером в ее гнездо.",
-      "Avvolgi l'attrezzo sotto la barriera nella sua presa.",
+      "Прокатите шестерёнку под преградой прямо в паз.",
+      "Fai rotolare l’ingranaggio sotto l’ostacolo fino all’incastro.",
     ],
     relay: [
       '接住啦！从篮子里再借一次。',
@@ -356,12 +405,12 @@
       'Erwischt! Vom Korb aus neu starten.',
       '¡Lo tienes! Toma otro impulso desde la cesta.',
       'Pegou! Outro impulso a partir da cesta.',
-      "Bắt được rồi! Mượn một động tác mới từ rổ.",
-      "Yakalandın! Senden yeni bir hareket ödünç al.",
-      "Ditangkap! Meminjamkan gerakan baru dari keranjang.",
+      "Vào giỏ rồi! Mượn thêm một cú nhảy.",
+      "Sepete indin! Yeni bir sıçrayış seç.",
+      "Masuk keranjang! Pinjam satu lompatan lagi.",
       "接住啦！從籃子裡再借一次。",
-      "Попался! Заимствовать новый ход из корзины.",
-      "Preso! Prendi in prestito una nuova mossa dal cestino.",
+      "В корзине! Возьмите ещё один прыжок.",
+      "Nel cesto! Scegli un altro salto.",
     ],
     pass: [
       '先把乘客传给篮子，再从那里出发。',
@@ -372,12 +421,12 @@
       'Erst zum Korb, dann weiter.',
       'Primero ve a la cesta y vuelve a salir.',
       'Alcance a cesta e saia de lá.',
-      "Đến rổ trước đi. Bắn lại từ đó.",
-      "Önce sepete ulaş. Oradan tekrar fırlat.",
-      "Mencapai keranjang pertama. Meluncurkan lagi dari sana.",
+      "Đưa hành khách vào giỏ rồi xuất phát từ đó.",
+      "Önce yolcuyu sepete indir, sonra oradan devam et.",
+      "Antar penumpang ke keranjang, lalu berangkat dari sana.",
       "先把乘客傳給籃子，再從那裡出發。",
-      "Достичь корзины первым. Запустите снова оттуда.",
-      "Raggiungere il cesto prima. Avvia di nuovo da lì.",
+      "Сначала отправьте пассажира в корзину. Оттуда он прыгнет ещё раз.",
+      "Porta il passeggero nel cesto e riparti da lì.",
     ],
     blocked: [
       '碰到挡板了，试试换轨迹或挪动滑块。',
@@ -388,12 +437,12 @@
       'Blockiert. Andere Bewegung oder Startposition versuchen.',
       'Obstáculo. Cambia el movimiento o el inicio.',
       'Bloqueio. Mude o movimento ou a partida.',
-      "Bị chặn. Thử chuyển động khác hoặc di chuyển thanh trượt.",
-      "Engellendi. Başka bir hareket deneyin ya da kaydırıcıyı hareket ettirin.",
-      "Terblokir. Coba gerakan lain atau pindahkan slider.",
+      "Vướng tấm chắn. Đổi quỹ đạo hoặc kéo thanh trượt.",
+      "Engele çarptın. Yolu değiştir veya sürgüyü kaydır.",
+      "Terhalang. Coba lintasan lain atau geser titik awal.",
       "碰到擋板了，試試換軌跡或挪動滑塊。",
-      "Заблокировано. Попробуйте другое движение или переместить ползунок.",
-      "Bloccato. Prova un altro movimento o sposta il cursore.",
+      "На пути преграда. Смените траекторию или сдвиньте ползунок.",
+      "Hai urtato un ostacolo. Cambia traiettoria o sposta il cursore.",
     ],
     short: [
       '落点偏了，看看虚线终点和目标的距离。',
@@ -404,12 +453,12 @@
       'Verfehlt. Vergleiche das Ende der Linie mit dem Ziel.',
       'Fallaste. Compara el final de la línea y la meta.',
       'Errou. Compare o fim da linha com o alvo.',
-      "Không đúng mục tiêu. So sánh điểm cuối chấm với đường băng hạ cánh.",
-      "Hedef dışı. Noktalı son noktayı iniş alanıyla karşılaştır.",
-      "Luar target. Bandingkan titik akhir yang bertitik dengan landasan pendaratan.",
+      "Đáp lệch. So điểm cuối nét đứt với đích.",
+      "Hedefi kaçırdın. Kesik çizginin sonuna bak.",
+      "Meleset. Periksa jarak ujung garis putus-putus ke sasaran.",
       "落點偏了，看看虛線終點和目標的距離。",
-      "Нет цели. Сравните пунктирную конечную точку с посадочным полем.",
-      "Fuori bersaglio. Confronta l'endpoint tratteggiato con il pad di atterraggio.",
+      "Мимо. Сравните конец пунктира с положением цели.",
+      "Fuori bersaglio. Guarda dove finisce il tratteggio.",
     ],
     catchMiss: [
       '错过了接力篮，调整起点再试。',
@@ -420,12 +469,12 @@
       'Korb verfehlt. Verschiebe den Start.',
       'Cesta perdida. Ajusta la salida.',
       'Perdeu a cesta. Ajuste o início.',
-      "Bóng trượt. Điều chỉnh thời gian bắt đầu và thử lại.",
-      "Sepet kaçtı. Başlangıç zamanına göre ayarla ve tekrar dene.",
-      "Basket terlewat. Atur awal dan coba lagi.",
+      "Trượt giỏ. Dời điểm xuất phát rồi thử lại.",
+      "Sepeti kaçırdın. Kalkış noktasını değiştirip tekrar dene.",
+      "Keranjang terlewat. Geser titik awal dan coba lagi.",
       "錯過了接力籃，調整起點再試。",
-      "Корзина промахнулась. Настройте начало и попробуйте еще раз.",
-      "Basket mancato. Regolare l'inizio e riprovare.",
+      "Мимо корзины. Сдвиньте точку старта и попробуйте ещё раз.",
+      "Hai mancato il cesto. Sposta il punto di partenza e riprova.",
     ],
     silent: [
       '落地了，可是铃还没响。',
@@ -436,12 +485,12 @@
       'Gelandet, doch die Glocke blieb still.',
       'Aterrizaste, pero la campana no sonó.',
       'Pousou, mas o sino não tocou.',
-      "Anh đã hạ cánh, nhưng chuông vẫn im lặng.",
-      "İndirildiniz ama çan sessiz.",
-      "Kau mendarat, tapi belnya diam.",
+      "Đã đáp nhưng chuông chưa reo.",
+      "İndin ama zil çalmadı.",
+      "Sudah mendarat, tetapi lonceng belum berbunyi.",
       "落地了，可是鈴還沒響。",
-      "Вы приземлились, но колокол молчит.",
-      "Sei atterrato, ma la campana è silenziosa.",
+      "Приземлились, но колокольчик не прозвенел.",
+      "Sei a terra, ma la campana non ha suonato.",
     ],
     landed: [
       '稳稳落地！',
@@ -452,12 +501,12 @@
       'Sicher gelandet!',
       '¡Buen aterrizaje!',
       'Bom pouso!',
-      "Hạ cánh an toàn!",
-      "Güvenli iniş!",
-      "Pendaratan aman!",
+      "Đáp an toàn!",
+      "Güzel iniş!",
+      "Mendarat dengan mulus!",
       "穩穩落地！",
-      "Безопасная посадка!",
-      "Atterraggio sicuro!",
+      "Мягкая посадка!",
+      "Atterraggio riuscito!",
     ],
     timing: [
       '点下方时钟改变出发时刻，让落点对准滑动的目标。',
@@ -468,12 +517,12 @@
       'Tippe unten auf die Uhr, um das Ziel abzupassen.',
       'Toca el reloj para acertar en la meta móvil.',
       'Toque no relógio para acertar o alvo móvel.',
-      "Nhấn vào đồng hồ bên dưới để tính thời gian hạ cánh trên mục tiêu trượt.",
-      "Aşağıdaki saatin üzerine dokunarak, kaydırma hedefine inişinizin zamanına ulaşın.",
-      "Tekan jam di bawah untuk waktu pendaratan Anda pada target slide.",
+      "Chạm đồng hồ bên dưới để canh lúc đáp vào đích di động.",
+      "Hareketli hedefe inmek için alttaki saatle kalkış anını ayarla.",
+      "Ketuk jam di bawah untuk menyesuaikan waktu agar mendarat di sasaran bergerak.",
       "點下方時鐘改變出發時刻，讓落點對準滑動的目標。",
-      "Нажмите на часы ниже, чтобы время посадки на раздвижной цели.",
-      "Toccare l'orologio qui sotto per il tempo di atterraggio sulla porta scorrevole.",
+      "Нажимайте на часы внизу, чтобы подгадать момент прыжка к движущейся цели.",
+      "Tocca l’orologio in basso per sincronizzare il salto col bersaglio mobile.",
     ],
     shift: [
       '拖下方滑块，平移整条轨迹，对准目标中心。',
@@ -484,12 +533,12 @@
       'Verschiebe die Bahn mit dem Regler zur Zielmitte.',
       'Mueve el control inferior para apuntar al centro.',
       'Use o controle para mirar no centro.',
-      "Đưa thanh trượt xuống để sắp xếp đường đi với trung tâm mục tiêu.",
-      "İzleri hedef merkeze doğrulamak için alttaki kaydırıcıyı hareket ettirin.",
-      "Pindah slider bawah untuk menyatukan jejak dengan pusat target.",
+      "Kéo thanh trượt để dời cả quỹ đạo cho trúng tâm.",
+      "Alttaki sürgüyle yolu kaydırıp hedefin merkezine hizala.",
+      "Geser pengatur di bawah agar lintasan berakhir di pusat sasaran.",
       "拖下方滑塊，平移整條軌跡，對準目標中心。",
-      "Переместите нижний ползунок, чтобы выравнить след с центром цели.",
-      "Spostare il cursore inferiore per allineare il percorso con il centro del target.",
+      "Сдвиньте всю траекторию нижним ползунком и нацельтесь в центр.",
+      "Usa il cursore per spostare la traiettoria e mirare al centro.",
     ],
     exit: [
       '结束回放',
@@ -500,12 +549,12 @@
       'Film beenden',
       'Salir del vídeo',
       'Sair do vídeo',
-      "Hủy",
-      "Çıkar",
-      "Akhir pemutaran ulang",
+      "Dừng phát lại",
+      "Tekrarı bitir",
+      "Tutup tayangan",
       "結束回放",
-      "Конец повтора",
-      "Fine della riproduzione",
+      "Выйти из повтора",
+      "Chiudi replay",
     ],
     records: [
       '过关后，最多保留最近六段成功路线。',
@@ -516,15 +565,15 @@
       'Deine letzten sechs erfolgreichen Wege.',
       'Se guardan tus seis últimas rutas ganadoras.',
       'Suas seis últimas rotas vencedoras ficam aqui.',
-      "Sáu đường thắng gần đây nhất của bạn xuất hiện ở đây.",
-      "En son kazandığınız altı rota burada görüntülenir.",
-      "Enam rute kemenangan terbaru Anda muncul di sini.",
+      "Lưu tối đa 6 lộ trình thành công gần nhất.",
+      "Son 6 başarılı rota saklanır.",
+      "Enam rute sukses terakhir disimpan.",
       "過關後，最多保留最近六段成功路線。",
-      "Здесь отображаются шесть последних выигрышных маршрутов.",
-      "Qui vengono visualizzati i sei percorsi vincenti più recenti.",
+      "Здесь хранятся последние шесть успешных маршрутов.",
+      "Qui trovi gli ultimi sei percorsi completati.",
     ],
-    nudgeL: ['左移', 'Left', '左へ', '왼쪽', 'Gauche', 'Links', 'Izquierda', 'Esquerda', "Trái", "Sol", "Kiri", "左移", "Влево", "Sinistra"],
-    nudgeR: ['右移', 'Right', '右へ', '오른쪽', 'Droite', 'Rechts', 'Derecha', 'Direita', "Phải", "Sağ", "Kanan", "右移", "Вправо", "Destra"],
+    nudgeL: ['左移', 'Left', '左へ', '왼쪽', 'Gauche', 'Links', 'Izquierda', 'Esquerda', "Qua trái", "Sola", "Ke kiri", "左移", "Влево", "A sinistra"],
+    nudgeR: ['右移', 'Right', '右へ', '오른쪽', 'Droite', 'Rechts', 'Derecha', 'Direita', "Qua phải", "Sağa", "Ke kanan", "右移", "Вправо", "A destra"],
     normal: [
       '正常速度',
       'Normal speed',
@@ -534,11 +583,11 @@
       'Normaltempo',
       'Velocidad normal',
       'Velocidade normal',
-      "Tốc độ bình thường",
+      "Tốc độ thường",
       "Normal hız",
-      "Kecepatan Normal",
+      "Kecepatan biasa",
       "正常速度",
-      "Нормальная скорость",
+      "Как обычно",
       "Velocità normale",
     ],
     slow: [
@@ -550,12 +599,12 @@
       'Zeitlupe',
       'Cámara lenta',
       'Câmera lenta',
-      "Chậm",
-      "Yavaş hareketli",
-      "Slow motion",
+      "Quay chậm",
+      "Ağır çekim",
+      "Gerak lambat",
       "慢動作",
-      "Замедленное движение",
-      "Al rallentatore",
+      "Замедлить",
+      "Rallenta",
     ],
     socket: [
       '借下一条轨迹，让齿轮落进齿槽。',
@@ -566,14 +615,14 @@
       'Leihe einen neuen Weg in die Fassung.',
       'Usa otro impulso para llegar al hueco del engranaje.',
       'Pegue outro impulso até o encaixe da engrenagem.',
-      "Mượn một cách mới để đến được chỗ gắn máy.",
-      "Yeni bir hareket ödünç alarak, vites kutusuna ulaş.",
-      "Meminjamkan gerakan baru untuk mencapai soket gear.",
+      "Chọn quỹ đạo tiếp theo để đưa bánh răng vào rãnh.",
+      "Dişliyi oluğa oturtacak ikinci yolu seç.",
+      "Pilih lintasan berikut agar roda gigi masuk ke celah.",
       "借下一條軌跡，讓齒輪落進齒槽。",
-      "Заимствуйте новый ход, чтобы добраться до гнезда зубчатой передачи.",
-      "Prendere in prestito una nuova mossa per raggiungere la presa di marcia.",
+      "Выберите следующий прыжок, чтобы шестерёнка попала в паз.",
+      "Scegli un altro salto per far cadere l’ingranaggio nell’incastro.",
     ],
-    voyage: ['远航', 'Voyage', '航海', '항해', 'Voyage', 'Reise', 'Travesía', 'Travessia', "Du lịch", "Seyahat", "Perjalanan", "遠航", "Путевые расходы", "Viaggi"],
+    voyage: ['远航', 'Voyage', '航海', '항해', 'Voyage', 'Reise', 'Travesía', 'Travessia', "Hải trình", "Yolculuk", "Pelayaran", "遠航", "Плавание", "Viaggio"],
     depart: [
       '新航线',
       'New route',
@@ -583,11 +632,11 @@
       'Neue Route',
       'Nueva ruta',
       'Nova rota',
-      "Đường mới",
+      "Tuyến mới",
       "Yeni rota",
       "Rute baru",
       "新航線",
-      "Новый маршрут",
+      "Новый путь",
       "Nuova rotta",
     ],
     stake: [
@@ -599,12 +648,12 @@
       'Verdoppeln',
       'Doble reto',
       'Dobrar',
-      "Đặt cược gấp đôi",
-      "İki katlı bahis",
-      "Tantangan ganda",
+      "Nhân đôi",
+      "İki kat",
+      "Ganda",
       "雙倍挑戰",
-      "Двойные ставки",
-      "Doppie puntate",
+      "Удвоить",
+      "Raddoppia",
     ],
     tripRules: [
       '六站九跳，共用三颗心，不设提示和撤销。连续落在中心会加分。出发前可选双倍，若偏离中心就失去一颗心且本跳不得分。',
@@ -615,12 +664,12 @@
       'Sechs Etappen, neun Starts, drei Herzen. Keine Tipps oder Rückzüge. Mittentreffer in Folge geben Boni. Verdoppeln zählt nur in der Mitte, sonst verlierst du ein Herz und bekommst keine Punkte.',
       'Seis paradas, nueve salidas, tres vidas. Sin pistas ni deshacer. Encadena centros para sumar. El doble reto duplica el centro, pero si fallas pierdes una vida y no puntúas.',
       'Seis paradas, nove partidas e três vidas. Sem dicas ou desfazer. Acertos seguidos no centro dão bônus. Dobrar vale só no centro, senão perde uma vida e não pontua.',
-      "Sáu điểm dừng, chín lần phóng, ba trái tim. Không có gợi ý hay hủy bỏ. Đánh trung tâm để nhận thêm tiền thưởng. Đánh đôi thì đánh đôi. Nếu không thì mất một trái tim và không kiếm được gì trong cuộc nhảy đó.",
-      "Altı duraklama, dokuz fırlatma, üç kalp. İpucu yok, geri alma yok. Zincir merkeze vurur, bonuslar alır. İkili bahisler, merkeze vuruşu iki katına çıkarıyor. Aksi takdirde bir kalp kaybedersin ve atlamada hiçbir şey kazanmazsın.",
-      "Enam halte, sembilan peluncuran, tiga jantung. Tidak ada petunjuk atau membatalkan. Rantai pusat hits untuk bonus. Double stakes doubles center hit. Jika tidak, kehilangan satu hati dan tidak mendapatkan apa-apa pada lompatan itu.",
+      "6 trạm, 9 cú nhảy, 3 tim. Không có gợi ý hay hoàn tác. Đáp trúng tâm liên tiếp được cộng điểm. Chọn nhân đôi trước khi nhảy để gấp đôi điểm trúng tâm. Lệch tâm sẽ mất một tim và không được điểm.",
+      "6 durak, 9 sıçrayış ve 3 can. İpucu ve geri alma yok. Art arda merkeze inmek ek puan verir. Başlamadan önce iki katı seçersen merkez iki kat puan kazandırır. Merkezden saparsan bir can gider ve o atlayıştan puan alamazsın.",
+      "6 perhentian, 9 lompatan, 3 nyawa. Tanpa petunjuk atau pembatalan. Dapatkan bonus dengan mendarat di tengah berturut-turut. Pilih Ganda sebelum melompat untuk meraih poin dua kali lipat. Jika meleset dari tengah, kehilangan satu nyawa dan tak dapat poin.",
       "六站九跳，共用三顆心，不設提示和復原。連續落在中心會加分。出發前可選雙倍，若偏離中心就失去一顆心且本跳不得分。",
-      "Шесть остановок, девять стартов, три сердца. Нет подсказок или отменить. Цепь центр ударов для бонусов. Двойные ставки удвоят центральный удар. В противном случае потеряете одно сердце и не заработаете ничего на этом прыжке.",
-      "Sei fermate, nove lanci, tre cuori. Nessun suggerimento o annullare. Catena centro colpisce per i bonus. Double stakes raddoppia un colpo centrale. Altrimenti perdere un cuore e guadagnare nulla su quel salto.",
+      "6 остановок, 9 прыжков и 3 сердца. Без подсказок и отмены. Серия попаданий в центр даёт бонус. Включите удвоение перед стартом, чтобы получить вдвое больше очков за центр. Промах стоит сердца и не приносит очков.",
+      "6 tappe, 9 salti e 3 cuori. Niente aiuti né annullamenti. I centri consecutivi danno punti extra. Scegli Raddoppia prima del salto per raddoppiare i punti se fai centro. Altrimenti perdi un cuore e non guadagni punti.",
     ],
     riskTip: [
       '双倍已开！只奖中心，偏离就掉一颗心。',
@@ -631,12 +680,12 @@
       'Doppelt! Mitte treffen oder ein Herz verlieren.',
       '¡Doble! Acierta el centro o pierdes una vida.',
       'Dobro! Acerte o centro ou perca uma vida.',
-      "Đi đi! Bắn vào trung tâm hoặc mất trái tim.",
-      "İki katına çık! Merkezi vur ya da kalbini kaybet.",
-      "Double on! Hit pusat atau kehilangan hati.",
+      "Đã nhân đôi! Phải đáp trúng tâm, lệch là mất một tim.",
+      "İki kat açık! Yalnız merkez puan verir. Iskalarsan bir can gider.",
+      "Ganda aktif! Hanya bagian tengah yang memberi poin. Meleset berarti kehilangan satu nyawa.",
       "雙倍已開！只獎中心，偏離就掉一顆心。",
-      "Двойной удар! Попасть в центр или потерять сердце.",
-      "Raddoppia! Colpire il centro o perdere un cuore.",
+      "Удвоение включено! Очки только за центр, иначе теряете сердце.",
+      "Raddoppio attivo! Fai centro o perdi un cuore.",
     ],
     tripWin: [
       '六站抵达',
@@ -647,12 +696,12 @@
       'Reise geschafft',
       'Travesía completa',
       'Travessia completa',
-      "Chuyến đi hoàn tất",
-      "Yolculuk tamamlandı",
-      "Perjalanan selesai",
+      "Đã đến đủ 6 trạm",
+      "6 durağa da ulaştın",
+      "Tiba di 6 perhentian",
       "六站抵達",
-      "Полное плавание",
-      "Il viaggio completo",
+      "Все 6 остановок пройдены",
+      "Tutte e 6 le tappe raggiunte",
     ],
     tripLoss: [
       '爱心用完了',
@@ -663,12 +712,12 @@
       'Keine Herzen mehr',
       'Sin vidas',
       'Sem vidas',
-      "Không còn cơm",
-      "Kalp yok",
-      "Keluar dari hati",
+      "Đã hết tim",
+      "Can kalmadı",
+      "Nyawa habis",
       "愛心用完了",
-      "Сердца",
-      "Fuori dei cuori",
+      "Сердца закончились",
+      "Cuori esauriti",
     ],
     record: [
       '最佳总分',
@@ -679,12 +728,12 @@
       'Bestwert',
       'Récord',
       'Recorde',
-      "Điểm cao",
-      "Yüksek puan",
-      "Skor tinggi",
+      "Tổng điểm cao nhất",
+      "En yüksek toplam",
+      "Total terbaik",
       "最佳總分",
-      "Высокий балл",
-      "Punteggio alto",
+      "Рекорд",
+      "Miglior totale",
     ],
     points: ['得分', 'Score', '得点', '점수', 'Score', 'Punkte', 'Puntos', 'Pontos', "Điểm", "Puan", "Skor", "得分", "Счёт", "Punti"],
     offCenter: [
@@ -696,12 +745,12 @@
       'Mitte verfehlt. Ein Herz verloren.',
       'Fuera del centro. Pierdes una vida.',
       'Fora do centro. Perdeu uma vida.',
-      "Tránh trung tâm. Đánh đôi thì phải trả một trái tim.",
-      "Merkezin dışında. İkili bahisler bir kalbe mal oluyor.",
-      "Luar pusat. Double stakes cost a heart.",
+      "Lệch tâm khi nhân đôi. Mất một tim.",
+      "İki kat açıkken merkezi kaçırdın. Bir can gitti.",
+      "Meleset saat Ganda aktif. Satu nyawa hilang.",
       "落點偏離中心，雙倍失手，失去一顆心。",
-      "Не в центре. Двойные ставки стоят червя.",
-      "Fuori dal centro. Le puntate doppie costano un cuore.",
+      "Не попали в центр с удвоением. Потеряли сердце.",
+      "Hai mancato il centro col raddoppio. Perdi un cuore.",
     ],
     air: [
       '空中换乘',
@@ -712,12 +761,12 @@
       'Luftstaffel',
       'Relevo aéreo',
       'Revezamento',
-      "Kiểm soát không khí",
-      "Hava releleri",
-      "Relay udara",
+      "Đổi trên không",
+      "Havada geçiş",
+      "Alih di udara",
       "空中換乘",
-      "Воздушное реле",
-      "Relè dell'aria",
+      "Перехват",
+      "Cambio in volo",
     ],
     airGuide: [
       '选第一条轨迹，拖右下方的风筝设定截取时刻。也能在飞行时点「现在接」。让篮子与旗子、踏板或齿槽同高，再平移篮子，借第二条完整轨迹。',
@@ -728,12 +777,12 @@
       'Ziehe den Drachen zum Übergabezeitpunkt oder tippe im Flug auf Fangen. Bringe den Korb auf Zielhöhe. Verschiebe ihn und leihe die zweite Bahn.',
       'Arrastra la cometa para elegir el momento o pulsa Atrapar en vuelo. Iguala la altura de la meta, mueve la cesta y toma otro impulso completo.',
       'Arraste a pipa para marcar a hora ou toque em Pegar durante o voo. Alinhe a altura do cesto ao alvo, deslize e pegue outro impulso completo.',
-      "Chọn một con đường. Kéo diều để đặt thời gian bắt hoặc nhấn bắt ngay khi bay. Đặt cao của chiếc xe lên cao hơn sàn đáp. Đẩy cái rổ và mượn một con đường thứ hai.",
-      "Bir yol seç. Yakalama zamanını ayarlamak için uçurumu çekin veya uçuşta Şimdi Yakala'ya dokunun. Seti iniş platformuna uygun hale getir. Seti kaydır ve ikinci bir yol ödünç al.",
-      "Pilihlah jalan. Seret layang-layang untuk mengatur waktu menangkap atau tekan Tangkap sekarang saat terbang. Sesuaikan tinggi keranjang dengan landasan pendaratan. Seret keranjang dan pinjamkan jalur kedua yang penuh.",
+      "Chọn quỹ đạo đầu tiên. Kéo diều ở góc dưới phải để đặt lúc đón hoặc chạm «Đón ngay» khi đang bay. Đưa giỏ ngang với cờ, bàn đạp hay rãnh, dịch giỏ rồi chọn quỹ đạo thứ hai.",
+      "İlk yolu seç. Sağ alttaki uçurtmayı sürükleyip yakalama anını ayarla veya uçarken «Şimdi yakala»ya dokun. Sepeti bayrak, pedal ya da olukla aynı yüksekliğe getir. Sonra sepeti kaydırıp ikinci yolu seç.",
+      "Pilih lintasan pertama. Seret layang-layang di kanan bawah untuk menentukan waktu tangkap, atau ketuk Tangkap sekarang saat melayang. Sejajarkan tinggi keranjang dengan bendera, pedal, atau celah. Geser keranjang lalu pilih lintasan kedua.",
       "選第一條軌跡，拖右下方的風箏設定擷取時刻。也能在飛行時點「現在接」。讓籃子與旗子、踏板或齒槽同高，再平移籃子，借第二條完整軌跡。",
-      "Выберите путь. Перетащите воздушного змея, чтобы установить время ловли или нажмите кнопку Поймать сейчас в полет. Соответствие высоты корзины к посадочной площадке. Сдвиньте корзину и займите полный второй путь.",
-      "Scegli un percorso. Trascinare l'aquilone per impostare il tempo di cattura o toccare Cattura ora in volo. Abbina l'altezza del cestello al pad di atterraggio. Fai scorrere il cestello e prendi in prestito un secondo percorso completo.",
+      "Выберите первый прыжок. Перетяните змея внизу справа, чтобы задать момент перехвата, или нажмите «Поймать» в полёте. Установите корзину на высоте флага, педали или паза. Сдвиньте её и выберите второй прыжок целиком.",
+      "Scegli il primo salto. Trascina l’aquilone in basso a destra per fissare l’istante di presa o tocca «Prendi ora» in volo. Porta il cesto all’altezza della bandiera, del pedale o dell’incastro. Sposta il cesto e scegli un secondo salto completo.",
     ],
     airTip: [
       '拖动右下角风筝选时刻，让篮子与终点同高。',
@@ -744,14 +793,14 @@
       'Ziehe den Drachen bis zur Zielhöhe.',
       'Arrastra la cometa para igualar la altura de la meta.',
       'Arraste a pipa para igualar a altura do alvo.',
-      "Kéo diều để bắt ở độ cao hạ cánh.",
-      "Uçağı inme yüksekliğine kadar çek.",
-      "Seret layang-layang untuk menangkap di ketinggian pendaratan.",
+      "Kéo diều dưới bên phải để giỏ ngang đích.",
+      "Sağ alttaki uçurtmayla sepeti hedef yüksekliğine ayarla.",
+      "Seret layang-layang di kanan bawah agar keranjang setinggi sasaran.",
       "拖曳右下角風箏選時刻，讓籃子與終點同高。",
-      "Перетащите воздушного змея, чтобы поймать на высоте посадки.",
-      "Trascinare il kite per prendere all'altezza di atterraggio.",
+      "Тяните змея внизу справа, чтобы корзина оказалась на высоте цели.",
+      "Trascina l’aquilone in basso a destra per allineare il cesto all’arrivo.",
     ],
-    catchNow: ['现在接', 'Catch now', '今受ける', '지금 받기', 'Attraper', 'Fangen', 'Atrapar', 'Pegar', "Bắt ngay đi", "Şimdi yakala", "Tangkap sekarang", "現在接", "Поймать сейчас", "Prendi adesso"],
+    catchNow: ['现在接', 'Catch now', '今受ける', '지금 받기', 'Attraper', 'Fangen', 'Atrapar', 'Pegar', "Đón ngay", "Şimdi yakala", "Tangkap sekarang", "現在接", "Поймать", "Prendi ora"],
     wrongHeight: [
       '篮子高度不对。撤销上次接力，调整风筝时刻。',
       'Wrong height. Undo the catch and adjust the kite.',
@@ -761,12 +810,12 @@
       'Falsche Höhe. Übergabe zurücknehmen und Drachen einstellen.',
       'Altura incorrecta. Deshaz y ajusta la cometa.',
       'Altura errada. Desfaça e ajuste a pipa.',
-      "Không đúng chiều cao. Hãy hủy bỏ và điều chỉnh diều.",
-      "Yanlış yükseklik. Yakalamayı kaldır ve uçurumun düzenini değiştir.",
-      "Tinggi yang salah. Batalkan tangkapan dan atur layang-layang.",
+      "Giỏ sai độ cao. Hoàn tác rồi chỉnh diều.",
+      "Sepet yanlış yükseklikte. Geri alıp uçurtmayı ayarla.",
+      "Tinggi keranjang keliru. Urungkan tangkapan lalu atur layang-layang.",
       "籃子高度不對。復原上次接力，調整風箏時刻。",
-      "Неправильная высота. Отменить ловушку и настроить воздушный змей.",
-      "Altezza sbagliata. Annullare la cattura e regolare il kite.",
+      "Высота не подходит. Отмените перехват и подстройте змея.",
+      "Altezza sbagliata. Annulla la presa e regola l’aquilone.",
     ],
     shiftCatch: [
       '拖下方滑块或篮子，微调下一跳的起点。',
@@ -777,12 +826,12 @@
       'Passe den Start mit dem Regler oder Korb an.',
       'Mueve el control o la cesta para ajustar el inicio.',
       'Mova o controle ou o cesto para ajustar a saída.',
-      "Đẩy nút hay cái rổ để điều chỉnh cất cánh tiếp theo.",
-      "Bir sonraki kalkış için düğmeyi veya sepeti hareket ettirin.",
-      "Seret tombol atau keranjang untuk menyetel lepas landas berikutnya.",
+      "Kéo giỏ hoặc thanh dưới để chỉnh điểm xuất phát tiếp theo.",
+      "Sonraki kalkış için alttaki sürgüyü ya da sepeti kaydır.",
+      "Seret keranjang atau pengatur di bawah untuk mengatur titik awal berikutnya.",
       "拖下方滑塊或籃子，微調下一跳的起點。",
-      "Сдвиньте ручку или корзину, чтобы точно настроить следующий взлет.",
-      "Fai scorrere la manopola o il cestello per regolare il decollo successivo.",
+      "Сдвиньте корзину или ползунок, чтобы уточнить место старта.",
+      "Trascina il cesto o il cursore per regolare il prossimo punto di partenza.",
     ],
     fineClock: [
       '点时钟换一格，横拖微调。虚线圈是抵达时的位置。',
@@ -793,12 +842,12 @@
       'Uhr antippen oder zum Feinjustieren ziehen. Kreis zeigt Ankunft.',
       'Toca el reloj o arrastra para afinar. El aro indica la llegada.',
       'Toque no relógio ou arraste para ajustar. O aro mostra a chegada.',
-      "Nhấn đồng hồ một bước hoặc kéo để điều chỉnh. Nhẫn đánh dấu sự đến nơi.",
-      "Saati bir adım için dokun veya iyileştirmek için çek. Yüzük geleceği gösteriyor.",
-      "Tap jam untuk satu langkah atau seret untuk menyetel ulang. Cincin itu menandakan kedatangan.",
+      "Chạm đồng hồ để đổi một nấc, kéo ngang để chỉnh nhỏ. Vòng nét đứt chỉ nơi đích đến khi bạn đáp.",
+      "Saate dokunarak bir adım ilerle. İnce ayar için yatay sürükle. Kesik çember iniş anındaki konumu gösterir.",
+      "Ketuk jam untuk maju satu langkah, geser mendatar untuk menyetel lebih halus. Lingkaran putus-putus menandai posisi saat mendarat.",
       "點時鐘換一格，橫拖微調。虛線圈是抵達時的位置。",
-      "Нажмите на часы для одного шага или перетащите, чтобы точно настроить. Кольцо означает прибытие.",
-      "Tocca l'orologio per un passo o trascina per regolare la regolazione. L'anello segna l'arrivo.",
+      "Нажмите на часы для сдвига на шаг или потяните вбок для точной настройки. Пунктирный круг показывает положение цели при посадке.",
+      "Tocca l’orologio per avanzare di uno scatto, trascinalo in orizzontale per la regolazione fine. Il cerchio segna la posizione all’arrivo.",
     ],
   };
   const I = window.BooplandI18n,
@@ -1024,31 +1073,16 @@
   }
   const now = () => performance.now();
   const key = 'boopland:' + slug + ':v1';
-  let book = { pages: {}, stars: {}, level: 0, mode: 0 },
-    blocked = false,
-    previous = '';
-  try {
-    let raw = (F?.storage ?? localStorage).getItem(key),
-      data = JSON.parse(raw);
-    if (
-      data &&
-      data.pages &&
-      data.stars &&
-      !Array.isArray(data.pages) &&
-      typeof data.pages === 'object' &&
-      typeof data.stars === 'object'
-    ) {
-      book = data;
-      previous = raw;
-    }
-  } catch {}
+  const workshop = window.BooplandWorkshop({
+    key, storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+  });
+  const { book, edits } = workshop;
+  let blocked = false;
   const index = (i, size) => Number.isInteger(i) && i >= 0 && i < size;
   let level = F?.pick(count) ?? (index(book.level, count) ? book.level : 0),
     mode = 0,
     S,
     U = {},
-    history = [],
-    active = null,
     stamp = 0,
     view = null,
     paintOnly = false;
@@ -1057,84 +1091,49 @@
     until = 0,
     pending = 0,
     drawScale = 1,
-    currentFrame = 0,
-    prior = null;
+    currentFrame = 0;
   const pageKey = (i = level, m = mode) => m + '-' + i;
-  book.stars = Object.fromEntries(
-    Object.entries(book.stars).filter(([k, v]) => /^[01234]-[0-9]+$/.test(k) && index(v, 4)),
-  );
-  if (!book.best || Array.isArray(book.best) || typeof book.best !== 'object') book.best = {};
   function persist(passive = false) {
-    if (!S || active !== null) return;
-    book.level = level;
-    book.mode = mode;
-    book.pages[pageKey()] = { s: clone(S), h: history.slice(-18) };
-    try {
-      const storage = F?.storage ?? localStorage;
-      const latest = storage.getItem(key);
-      if (previous && latest !== previous) {
-        if (passive) return;
-        try {
-          const remote = JSON.parse(latest);
-          if (remote?.stars && remote?.pages) {
-            for (let [k, v] of Object.entries(remote.stars))
-              if (index(v, 4)) book.stars[k] = max(book.stars[k] || 0, v);
-            for (let [k, v] of Object.entries(remote.pages)) if (k !== pageKey()) book.pages[k] = v;
-            if (remote.best && typeof remote.best === 'object') {
-              if (!book.best || typeof book.best !== 'object') book.best = {};
-              for (const [k, v] of Object.entries(remote.best))
-                if (v?.score > (book.best[k]?.score || 0)) book.best[k] = v;
-            }
-            app.merge?.(remote);
-          }
-        } catch {}
-      }
-      let value = JSON.stringify(book);
-      try {
-        storage.setItem(key, value);
-      } catch {
-        value = JSON.stringify(book, (k, v) => (k === 'h' && Array.isArray(v) ? undefined : v));
-        storage.setItem(key, value);
-      }
-      previous = value;
-      blocked = false;
-    } catch {
-      blocked = true;
-    }
+    if (S && !stroke.active) blocked = !workshop.save(level, mode, S, passive);
   }
   function remember() {
-    history.push(clone(S));
-    if (history.length > 48) history.shift();
+    edits.remember(S);
   }
   function restore() {
+    keys.reset();
     U = {};
     app.restore?.();
   }
   function undo() {
-    if (active !== null || !history.length) return;
-    S = history.pop();
+    stepHistory(false);
+  }
+  function stepHistory(forward) {
+    if (stroke.active || app.noUndo?.()) return;
+    const next = edits.step(S, forward);
+    if (!next) return;
+    S = next;
     lastFlash = '';
     restore();
     commit();
   }
   function restart() {
-    if (active !== null) return;
+    if (stroke.active) return;
     remember();
     lastFlash = '';
     S = app.initial(level, mode);
-    if (app.noHistory?.()) history = [];
+    if (app.noHistory?.()) edits.load();
     restore();
     commit();
   }
   function visit(i, m = 0, restart = false) {
+    stroke.abort();
     if (S) persist();
-    active = null;
     level = i;
     mode = m;
-    history = [];
+    edits.load();
     lastFlash = '';
     paletteIndex = (i + m) % palette.length;
-    let old = book.pages[pageKey()];
+    const saved = book.pages[pageKey()];
     const valid = x => {
       try {
         return x && app.valid(x, i, m);
@@ -1142,14 +1141,18 @@
         return false;
       }
     };
-    if (!restart && valid(old?.s)) {
+    const resume = !restart;
+    const old = resume && workshop.restorePage(saved, valid);
+    if (old) {
       S = clone(old.s);
-      if (Array.isArray(old.h)) history = old.h.filter(valid).slice(-18);
+      if (!app.noHistory?.()) edits.load(old, valid);
     } else S = app.initial(i, m);
     restore();
     commit();
+    if (resume && saved && saved !== old) flash(old ? 'recovered' : 'damaged', 3500);
   }
   function refresh() {
+    if (canvas.getAttribute('aria-description') !== t('keys')) canvas.setAttribute('aria-description', t('keys'));
     if (!S) return;
     document.title = t('title');
     $('pick').textContent = (app.label?.() || t('menu') + ' ' + (level + 1) + ' / ' + count) + ' ▾';
@@ -1158,7 +1161,8 @@
     $('session').textContent = F?.saveNote || (blocked ? t('temporary') : '');
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = (S.guided ? '? ' : '') + (app.status?.() || '');
-    $('undo').disabled = !history.length || !!app.noUndo?.();
+    $('undo').disabled = !edits.canUndo || !!app.noUndo?.();
+    $('redo').disabled = !edits.canRedo || !!app.noUndo?.();
     $('main').textContent = t(app.button?.() || 'done');
     $('main').disabled = !!app.disabled?.();
     tools = app.tools?.() || [];
@@ -1246,6 +1250,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      keys.draw(keyRing);
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -1259,51 +1268,6 @@
     if (app.step && app.step(dt, ts)) request();
     draw();
   }
-  function eventPoint(e) {
-    const b = canvas.getBoundingClientRect();
-    return {
-      x: clamp(((e.clientX - b.left) * W) / b.width, 0, W),
-      y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
-    };
-  }
-  function abort() {
-    if (active === null) return;
-    const id = active;
-    active = null;
-    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
-    if (prior) {
-      S = prior[0];
-      history = prior[1];
-      prior = null;
-      restore();
-    } else app.cancel?.();
-    refresh();
-    request();
-  }
-  function handle(e) {
-    const down = e.type === 'pointerdown';
-    if ((down && (active !== null || e.button !== 0 || dialog.open)) || (!down && active !== e.pointerId))
-      return;
-    const { x, y } = eventPoint(e);
-    if (down) {
-      if (app.busy?.()) return;
-      canvas.setPointerCapture(e.pointerId);
-      active = e.pointerId;
-      lastFlash = '';
-      prior = [clone(S), history.slice()];
-      app.down?.(x, y);
-    } else if (e.type === 'pointermove') app.move?.(x, y);
-    else if (e.type === 'pointerup') {
-      active = null;
-      prior = null;
-      app.up?.(x, y);
-      persist();
-    } else return abort();
-    if (e.type !== 'pointermove') refresh();
-    request();
-  }
-  for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
-    canvas.addEventListener(name, handle);
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   function element(tag, txt = '', cls = '') {
     let o = document.createElement(tag);
@@ -1314,7 +1278,7 @@
   function button(label, fn, cls = '') {
     let b = element('button', label, cls);
     b.onclick = () => {
-      if (active === null) fn();
+      if (!stroke.active) fn();
     };
     return b;
   }
@@ -1331,6 +1295,7 @@
   }
   function panel(title, redraw) {
     view = redraw;
+    dialog.classList.toggle('help', redraw === help);
     sheet.replaceChildren();
     let x = button('×', close, 'x');
     x.setAttribute('aria-label', t('close'));
@@ -1349,11 +1314,21 @@
     }
   });
   function help() {
+    const old = dialog.open && sheet.querySelector('.instructions');
+    const progress = old ? old.scrollTop / max(1, old.scrollHeight - old.clientHeight) : 0;
+    const reading = old === document.activeElement;
     panel(t('help'), help);
     for (let id of ['desc', 'guide', 'extra', 'rules', 'guided'])
       if (text[id]) sheet.append(element('p', t(id)));
     app.help?.();
-    sheet.append(button(t('resume'), close, 'prime'));
+    const body = element('div', '', 'instructions');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', t('help'));
+    body.append(...[...sheet.children].slice(1), element('p', t('keys'), 'keys'));
+    sheet.append(body, button(t('resume'), close, 'prime'));
+    if (reading) body.focus({ preventScroll: true });
+    body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
   }
   function grid(m = 0, n = count) {
     const grid = element('div', '', 'grid');
@@ -1367,31 +1342,34 @@
         i === level && m === mode ? 'on' : '',
       );
       const k = pageKey(i, m);
-      if (book.pages[k]?.h?.length && !book.stars[k]) b.classList.add('draft');
+      const page = book.pages[k];
+      if (i === level && m === mode) b.setAttribute('aria-current', 'true');
+      if ((page?.h?.length || page?.r?.length) && !book.stars[k]) {
+        b.classList.add('draft');
+        b.title = t('draft');
+      }
       b.append(element('small', stars(book.stars[k] || 0)));
       grid.append(b);
     }
     return grid;
   }
   function menu() {
-    panel(t('menu'), menu);
-    sheet.append(grid());
-    app.menu?.();
+    workshop.sync();
+    if (mode === 2) return app.tripPanel();
+    if (mode === 3) return app.airPanel();
+    panel(t(mode ? 'branch' : 'menu'), menu);
+    sheet.append(grid(mode));
+    app.menu();
   }
   function assisted() {
     S.guided = true;
-    for (const h of history) if (!h.closed && !h.end && !(h.winner >= 0)) h.guided = true;
+    edits.assisted();
   }
   function tier(score, s = S) {
     return s.guided ? min(2, score) : score;
   }
   function bestRoute() {
-    const v = book.best?.[pageKey()];
-    try {
-      return v?.s && app.valid(v.s, level, mode) ? v.s : null;
-    } catch {
-      return null;
-    }
+    return workshop.best(pageKey());
   }
   function award(score, k = pageKey()) {
     score = tier(score);
@@ -1868,7 +1846,7 @@
       }
     }
 
-    const keys = ['frog', 'snail', 'spring'];
+    const sourceNames = ['frog', 'snail', 'spring'];
     const replaying = () => !!U.record;
     const tripEnded = () => !!S.trip && (S.end || !S.trip.lives);
     const newSeed = () => 1 + Math.floor(Math.random() * 999999);
@@ -1881,7 +1859,7 @@
         next: () => {
           close();
           S = M.voyage(newSeed());
-          history = [];
+          edits.load();
           restore();
           commit();
         },
@@ -2226,7 +2204,7 @@
             0,
             z,
           );
-          fitText(0, 43, t(keys[k]), 20, 154, on ? green : ink);
+          fitText(0, 43, t(sourceNames[k]), 20, 154, on ? green : ink);
           if (on) mark(75, -43);
         },
         0,
@@ -2376,6 +2354,7 @@
         );
     }
     function gallery() {
+      workshop.sync();
       panel(t('album'), gallery);
       const best = bestRoute();
       if (best) sheet.append(button('★ ' + t('best'), () => watch(best), 'prime'));
@@ -2469,6 +2448,7 @@
       commit();
     }
     function branch() {
+      workshop.sync();
       panel(t(mode ? 'plain' : 'branch'), branch);
       sheet.append(
         button(t('voyage'), tripPanel, 'prime'),
@@ -2478,12 +2458,46 @@
       );
     }
     return {
+      key(k, fine) {
+        if (replaying() || busy()) {
+          if (k !== 'escape' || !replaying()) return false;
+          $('main').click();
+        } else if (k === ' ') $('main').click();
+        else if (S.end || tripEnded()) return false;
+        else if (/^[1-3]$/.test(k)) keys.playAt(105 + 205 * (Number(k) - 1), 70);
+        else if ((k === 'h' && mode !== 2) || (k === 'r' && mode === 2)) useTool(2);
+        else if (k === 'arrowleft' || k === 'arrowright') {
+          const dir = k === 'arrowright' ? 1 : -1;
+          if (fine) {
+            if (S.p) shiftCatch((S.shift || 0) + dir);
+            else S.x = clamp(S.x + dir, 67, 237);
+            commit();
+          } else nudge(dir);
+        } else if (k === 'arrowup' || k === 'arrowdown') {
+          const dir = k === 'arrowup' ? 1 : -1;
+          if (mode === 3 && !S.p) S.toss = clamp(S.toss + dir * (fine ? 1 : 4), 24, 76);
+          else if (timing(S, M.setup(S))) S.wait = (round(S.wait * 10) + (fine ? 1 : 10) * dir + 60) % 60 / 10;
+          else return false;
+          commit();
+        } else return false;
+        return true;
+      },
+      previewKey(k) {
+        if (k !== ' ') return false;
+        $('main').click();
+        return true;
+      },
+      keyArt() {
+        if (!S.end) for (let i = 0; i < 3; i++) keyMark(26 + 206 * i, 26, i + 1, S.k === i);
+      },
       initial: (i, m) => (m === 2 ? M.voyage(S?.trip?.seed || newSeed()) : M.initial(i, m)),
       valid,
       busy,
       step,
       gallery,
       branch,
+      airPanel,
+      tripPanel,
       noHistory: () => mode === 2,
       limit: m => (m === 3 ? 12 : m === 2 ? 1 : count),
       menu() {
@@ -2649,14 +2663,27 @@
       },
     };
   })();
+  const stroke = workshop.gestures({
+    app, canvas, dialog, width: W, height: H, commit, refresh, request,
+    readState() {
+      lastFlash = '';
+      return S;
+    },
+    rollback(state) {
+      S = state;
+      lastFlash = '';
+      restore();
+    },
+  });
   const safe = fn => () => {
-    if (active === null) fn();
+    if (!stroke.active) fn();
   };
   $('pick').onclick = safe(menu);
   $('help').onclick = safe(help);
   $('gallery').onclick = safe(() => app.gallery());
   $('branch').onclick = safe(() => app.branch());
   $('undo').onclick = undo;
+  $('redo').onclick = () => stepHistory(true);
   $('reset').onclick = restart;
   $('main').onclick = safe(() => {
     lastFlash = '';
@@ -2664,40 +2691,34 @@
     refresh();
     request();
   });
-  document.addEventListener('keydown', e => {
-    if (
-      dialog.open ||
-      active !== null ||
-      e.repeat ||
-      e.target instanceof HTMLButtonElement ||
-      e.target instanceof HTMLInputElement ||
-      e.target instanceof HTMLAnchorElement
-    )
-      return;
-    if ((e.key === 'Enter' || e.key === ' ') && !$('main').disabled) {
-      e.preventDefault();
-      $('main').click();
-    } else if (e.key.toLowerCase() === 'z' && !$('undo').disabled) {
-      e.preventDefault();
-      undo();
-    } else if (app.key?.(e.key)) {
-      e.preventDefault();
-      commit();
-    }
+  const useTool = index => $('extras').children[index]?.click();
+  function keyRing(x, y, pressed = false, radius = 17) {
+    circle(x, y, radius, null, '#fff9e6', 7);
+    circle(x, y, radius, null, pressed ? red : ink, 3);
+  }
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 13, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.7);
+    label(x, y, String(key), 18, selected ? '#fff9e6' : ink);
+  }
+  const keys = window.BooplandDrawingKeys({
+    app, canvas, dialog, sheet, request, width: W, height: H,
+    main: $('main'), view: () => view?.(), shortcut: workshop.shortcut,
+    active: () => stroke.pointer, abort: stroke.abort,
+    begin: stroke.begin, finish: stroke.finish, move: stroke.move,
+    dismiss: () => app.key('escape'),
   });
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    keys.redrawDialog();
     request();
   });
   window.addEventListener('pagehide', () => {
-    abort();
+    stroke.abort();
     persist(true);
   });
-  window.addEventListener('blur', abort);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      abort();
+      stroke.abort();
       persist(true);
     } else {
       stamp = 0;
@@ -2709,6 +2730,12 @@
     request();
   });
   new ResizeObserver(fit).observe($('stage'));
+  workshop.validate({
+    count, modes: app.modes || 4, limit: app.limit, valid: app.valid,
+    rate: s => s.end ? 1 + Number(!s.miss) + Number(!s.off) : 0,
+    finished: s => s.end === true,
+    film: r => [0, 1, 3].includes(r.m) && M.film(r.i, r.m, r.steps)?.s.end,
+  });
   const resumeMode = !F && index(book.mode, app.modes || 4) ? book.mode : 0;
   visit(index(level, app.limit?.(resumeMode) || count) ? level : 0, resumeMode);
   fit();

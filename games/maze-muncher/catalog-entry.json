@@ -35,15 +35,15 @@
     },
     "vi": {
       "title": "Mê cung hạt đậu",
-      "description": "Thu thập đậu, đuổi theo những kẻ thù vẽ, và khám phá mười hai trang mê cung bút chì."
+      "description": "Băng qua mê cung vẽ bút chì, nhặt hạt đậu và quay lại đuổi hình vẽ qua 12 trang phiêu lưu."
     },
     "tr": {
       "title": "Fasulye labirenti",
-      "description": "Fasulye topla, karalama rakiplerini kovalay ve on iki sayfalık kalem labirentlerini keşfedin."
+      "description": "Kalemle çizilmiş labirentte fasulyeleri topla, karalamaların peşine düş ve 12 sayfalık macerayı tamamla."
     },
     "id": {
       "title": "Labirin Kacang",
-      "description": "Kumpulkan kacang, berbalik mengejar pada rival doodle, dan menjelajahi dua belas halaman labirin pensil."
+      "description": "Susuri labirin pensil, kumpulkan kacang, dan balik mengejar coretan dalam petualangan 12 halaman."
     },
     "zh-TW": {
       "title": "豆豆迷宮",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Бобовый лабиринт",
-      "description": "Собирайте бобы, поворачивайте погоню на соперников, и исследуйте двенадцать страниц карандашных лабиринт."
+      "description": "Собирайте бобы в карандашном лабиринте и сами пускайтесь в погоню за каракулями на 12 страницах приключения."
     },
     "it": {
       "title": "Labirinto di fagioli",
-      "description": "Raccogli i fagioli, inseguisci i rivali e esplora dodici pagine di labirinti a matita."
+      "description": "Attraversa il labirinto a matita, raccogli i fagioli e insegui a tua volta gli scarabocchi in 12 pagine di avventura."
     }
   },
   "cover": "./games/maze-muncher/cover-art-v2.webp"

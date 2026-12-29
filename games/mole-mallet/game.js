@@ -27,16 +27,20 @@
     const {chain,goal,route}=course();
     return t('target',{n:route.length,g:goal})+(chain?' · '+t('combo')+' '+chain:'');
   }
-  function validArray(a,n,max) {
-    return Array.isArray(a)&&a.length===n&&a.every(v=>Number.isInteger(v)&&v>=0&&v<=max);
+  function mergeScores(saved) {
+    const merge=(rows,a,max)=>rows.map((v,i)=>{
+      const n=Array.isArray(a)?a[i]:null;
+      return Number.isInteger(n)&&n>=0&&n<=max?Math.max(v,n):v;
+    });
+    stars=merge(stars,saved?.stars,3);
+    records=merge(records,saved?.records,9999999);
   }
   function load() {
     try {
-      const saved=JSON.parse((feed?.storage??localStorage).getItem(storageKey));
+      const saved=JSON.parse((feed?.storage??window.BooplandStorage??localStorage).getItem(storageKey));
+      mergeScores(saved);
       if (run.validConfig(saved?.cfg)) {
         for(const k in cfg) cfg[k]=saved.cfg[k];
-        if(validArray(saved.stars,stars.length,3)) stars=saved.stars;
-        if(validArray(saved.records,9,9999999)) records=saved.records;
         if(saved.live&&Object.keys(cfg).every(k=>saved.live[k]===cfg[k])) s=run.restore(saved.live);
       }
     } catch { /* storage is optional */ }
@@ -45,13 +49,12 @@
   }
   function save() {
     try {
-      const store=window.BooplandFeed?.storage??localStorage;
+      const store=window.BooplandFeed?.storage??window.BooplandStorage??localStorage;
       const old=JSON.parse(store.getItem(storageKey)||'null');
-      if (validArray(old?.stars,stars.length,3)) stars=stars.map((x,i)=>Math.max(x,old.stars[i]));
-      if (validArray(old?.records,9,9999999)) records=records.map((x,i)=>Math.max(x,old.records[i]));
+      mergeScores(old);
       store.setItem(storageKey,JSON.stringify({cfg,stars,records,live:run.active(s)?s:null}));
     } catch {
-      try { (feed?.storage??localStorage).setItem(storageKey,JSON.stringify({cfg,stars,records,live:run.active(s)?s:null})); }
+      try { (feed?.storage??window.BooplandStorage??localStorage).setItem(storageKey,JSON.stringify({cfg,stars,records,live:run.active(s)?s:null})); }
       catch { /* keep playing in memory */ }
     }
   }
@@ -339,6 +342,8 @@
     last=0;
     if(raf)cancelAnimationFrame(raf);raf=0;
   }
+  window.addEventListener('blur',leave);
+  window.addEventListener('focus',awake);
   window.addEventListener('pagehide',leave);
   window.addEventListener('pageshow',awake);
   document.addEventListener('visibilitychange',()=>document.hidden?leave():awake());

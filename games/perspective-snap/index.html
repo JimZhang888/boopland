@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title data-i18n="psnap.title">错位摄影师</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="6"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="7"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="./camera.css">
+<link rel="stylesheet" href="./camera.css?v=f1ba07b33fe1">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a3 3 0 1 1 4.6 2.4q-2 1.1-1.8 2.8M12 17v.1"/></symbol>
@@ -45,7 +45,7 @@
  <section id="studio">
   <div class="viewport">
    <div class="finder">
-    <canvas id="stage" tabindex="0" data-i18n-label="psnap.drag"></canvas>
+    <canvas id="stage" data-drag-input="pointer" tabindex="0" data-i18n-label="psnap.drag"></canvas>
     <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div id="compass" hidden></div>
    </div>
@@ -90,11 +90,11 @@
  <div id="inside"></div>
 </dialog>
 <div id="toast" hidden role="status"></div>
-<script src="../../i18n.js"></script>
-<script src="./words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="./words.js?v=a40f4bf63a65"></script>
 <script src="./sprites.js"></script>
 <script src="./optics.js"></script>
 <script src="./paint.js"></script>
-<script src="./game.js?v=9683bae8e3e2"></script>
+<script src="./game.js?v=1bd0067c8185"></script>
 </body>
 </html>

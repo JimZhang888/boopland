@@ -380,7 +380,12 @@ softPlay((ui) => {
   return {
     height: 515,
     init,
-    valid: (s) => Array.isArray(s.cats) && s.cats.length > 0,
+    valid: (s) => Array.isArray(s.cats) && s.cats.length > 0 &&
+      s.cats.every(b => b && Number.isInteger(b.k) && radius[b.k] &&
+        [b.x,b.y,b.vx,b.vy,b.a,b.spin,b.sq,b.age].every(Number.isFinite)) &&
+      [0,1,2].includes(s.cur) && [0,1,2].includes(s.next) && Number.isFinite(s.live) &&
+      (!s.beforeStretch || (Array.isArray(s.beforeStretch) &&
+        s.beforeStretch.every(p => Number.isFinite(p?.x) && Number.isFinite(p.y)))),
     draw,
     step,
     active: (s) => s.live > 0,

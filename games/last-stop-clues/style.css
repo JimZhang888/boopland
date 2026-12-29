@@ -236,7 +236,7 @@ footer button{padding:4px 16px;line-height:1.12}
 @container (max-width:330px){
   .ticketLine:has(.ticket:nth-child(7)){gap:2px;padding-inline:2px}
   .ticketLine:has(.ticket:nth-child(7)) .stub{flex-direction:column;width:32px;gap:0;padding:0 2px 0 0}
-  .ticketLine:has(.ticket:nth-child(7)) .stub img{width:20px}
+  .ticketLine:has(.ticket:nth-child(7)) .stub img{width:20px;max-width:100%}
   .ticketLine:has(.ticket:nth-child(7)) .stub b{font-size:13px}
   .ticketLine:has(.ticket:nth-child(7)) .fastA{margin-right:-2px}
 }
@@ -246,3 +246,5 @@ footer button{padding:4px 16px;line-height:1.12}
 }
 
 dialog[open]{max-height:min(92dvh,100dvh - 2 * max(env(safe-area-inset-top),env(safe-area-inset-bottom)) - 8px)}
+:root:is(:lang(ru), :lang(tr), :lang(it), :lang(fr), :lang(es), :lang(pt-BR)){--hand:Georgia,serif}
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }

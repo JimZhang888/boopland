@@ -319,7 +319,7 @@
           (!s.rock ? li('M-28 25L29 -26', R, 3) : ''),
         1,
         0,
-        s.rock ? 1 : 0.44,
+        available.includes(r.ROCK) ? 1 : 0.44,
       ),
       tr('rock'),
     );
@@ -561,12 +561,18 @@
       pieces.push({
         name: k + 1 + ' · ' + tr('use'),
         list: effects.map((v, j) => v + ' · ' + tr('f' + j)),
+        symbol: effects,
+        describe: effects.map((v, j) => tr('f' + j)),
         at: r.front(id),
         set: (a, j) => (a[2][k] = j * 10 + r.back(a[2][k])),
       });
       pieces.push({
         name: k + 1 + ' · ' + tr('owed'),
         list: r.life.map((hp, j) => hp + ' ♥ · ' + tr('b' + j)),
+        symbol: r.life.map((hp, j) =>
+          '<svg viewBox="0 0 48 48">' + beast(24, 24, r.spawn(j), 0.64) + '</svg>' + hp + ' ♥'
+        ),
+        describe: r.life.map((hp, j) => tr('b' + j)),
         at: r.back(id),
         set: (a, j) => (a[2][k] = 10 * r.front(a[2][k]) + j),
       });

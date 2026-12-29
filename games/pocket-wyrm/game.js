@@ -42,7 +42,7 @@
     const path = [],
       target = ahead(next, path),
       cell = board[target];
-    const error = target === -1 || cell === 'o' ? 'empty' : cell === '$' ? 'crown' : cell === '#' ? 'pack' : '';
+    const error = target === -1 ? 'empty' : cell === 'o' ? 'self' : cell === '$' ? 'crown' : cell === '#' ? 'pack' : '';
     if (error) return { ...next, error, end: -1, target, path };
     board[target] = '.';
     const head = cell === '+' ? s.head : path.find(v => board[v] !== '@');
@@ -234,6 +234,7 @@
         y(s.head),
         animal(0, 0, 4, 0.87, h.fx ? 1 : 0, dir === 3 ? -7 : 6) +
           g(0, 0, arr(32, 0, 0, pr?.error ? R : J, 0.92), 1, (dir - 1) * 90),
+        1, 0, 1, 'pointer-events="none"',
       );
       const by = (n / 5) * w + 89;
       art += loop(4, j =>
@@ -252,7 +253,8 @@
         art,
         h: by + 35,
         count: h.T('eat') + ' ' + s.eaten + ' / ' + s.par,
-        note: pr?.error ? h.T(pr.error) : '',
+        note: pr ? h.T(pr.error === 'crown' ? 'crownRisk' : pr.error || (pr.meal === '+' ? 'berry' : 'grow')) : '',
+        warning: !!pr?.error,
         buttons:
           sel == null ? '<button disabled>' + h.T('eat') + '</button>' : h.tool('ok', h.T('eat'), 'strong'),
       };

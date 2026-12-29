@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Đội dọn tuyết",
-      "description": "Cắt tuyết trên đường phố, quét sạch những đường mòn và đến lối ra trước khi hết thời gian."
+      "description": "Lái xe vàng đẩy tuyết, dùng chổi lăn dọn các đống tuyết và mở đường ra trước khi hết giờ."
     },
     "tr": {
       "title": "Kar küreme ekibi",
-      "description": "Karlı sokakları sür, sürüklenmeyi süpür ve zaman tükenmeden çıkışa ulaş."
+      "description": "Sarı araçla karı it, döner fırçayla yığınları temizle ve süre dolmadan çıkışı aç."
     },
     "id": {
       "title": "Tim Penyapu Salju",
-      "description": "Berburu jalan-jalan salju, menyedot drifts dan mencapai keluaran sebelum waktu habis."
+      "description": "Dorong salju dengan mobil kuning, bersihkan tumpukan memakai sikat rol dan buka jalan keluar sebelum waktu habis."
     },
     "zh-TW": {
       "title": "剷雪小隊",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Уборка снега",
-      "description": "Плуг снежные улицы, заметные дрейфы и достичь выхода, прежде чем закончится время."
+      "description": "Сдвигай снег жёлтой машинкой, убирай сугробы вращающейся щёткой и успей расчистить выезд до конца отсчёта."
     },
     "it": {
       "title": "Squadra spazzaneve",
-      "description": "Arare strade innevate, spazzare via le derivazioni e raggiungere l'uscita prima che scada il tempo."
+      "description": "Spingi la neve col mezzo giallo, rimuovi i cumuli con la spazzola e libera l’uscita prima dello scadere del tempo."
     }
   }
 }

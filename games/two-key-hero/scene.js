@@ -21,7 +21,7 @@
   const grip = {idle: [30, -58], punch: [51, -60], kick: [38, -76], low: [48, -35]};
 
   class Scene {
-    constructor(canvas) {
+    constructor(canvas, redraw) {
       this.canvas = canvas;
       this.ctx = canvas.getContext('2d');
       this.paper = document.createElement('canvas');
@@ -31,11 +31,13 @@
       this.places = ['lane', 'bridge', 'roofs', 'portrait'].map(load);
       this.branches = ['peach', 'bamboo', 'maple'].map(load);
       this.light = load('light');
-      this.branches.forEach(img => img.onload = () => { this.backdrop = null; });
+      for (const img of [this.cast, ...this.places, ...this.branches, this.light]) {
+        img.onload = () => { this.backdrop = null; redraw(); };
+      }
       this.fx = [];
       this.pose = {t: -10, side: 1};
       this.motion = matchMedia('(prefers-reduced-motion: reduce)');
-      new ResizeObserver(() => this.resize()).observe(canvas);
+      new ResizeObserver(() => { this.resize(); redraw(); }).observe(canvas);
       this.resize();
     }
 

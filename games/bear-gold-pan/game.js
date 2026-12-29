@@ -12,9 +12,30 @@
     foot = $('.foot');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const key = 'boopland:bear-gold-pan:1';
+  const tabSave = window.BooplandProgress({
+    merge(next, other, before) {
+      const latest = restore(other);
+      const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+      const change = (a,b,c) => b + Math.max(0, a - (c || 0));
+      const keptZone = next.zone === before.zone && same(next.pans, before.pans) && same(next.visits, before.visits);
+      next.grams = change(next.grams, latest.grams, before.grams);
+      next.best = Math.max(next.best, latest.best);
+      next.count = next.count.map((n,i) => change(n, latest.count[i], before.count?.[i]));
+      next.stars = next.stars.map((n,i) => Math.max(n, latest.stars[i]));
+      next.visits = next.visits.map((n,i) => change(n, latest.visits[i], before.visits?.[i]));
+      if (same(next.shelf,before.shelf)) next.shelf = latest.shelf;
+      next.count.forEach((n,i) => {
+        if (n && !next.shelf.includes(i)) next.shelf[next.shelf.indexOf(null)] = i;
+      });
+      next.pans.forEach((pan,i) => {
+        if (same(pan,before.pans?.[i])) next.pans[i] = latest.pans[i];
+      });
+      if (keptZone) next.zone = latest.zone;
+    }
+  });
   function load() {
     try {
-      return restore(JSON.parse(localStorage.getItem(key)));
+      return restore(JSON.parse(tabSave.getItem(key)));
     } catch {
       return restore();
     }
@@ -39,7 +60,7 @@
   function save() {
     clearTimeout(timer);
     try {
-      localStorage.setItem(key, JSON.stringify(state));
+      tabSave.setItem(key, JSON.stringify(state));
       $('#offline').hidden = true;
     } catch {
       $('#offline').hidden = false;
@@ -54,7 +75,7 @@
   // Non-musical effects: short filtered noise bursts for gravel, splashes and clinks.
   let audio,
     buffer,
-    lastWash = 0;
+    lastWash = -Infinity;
   function fx(kind) {
     if (!state.sound || document.hidden || !window.AudioContext) return;
     try {
@@ -498,8 +519,11 @@
   };
   $('#sound').onclick = () => {
     state.sound = !state.sound;
-    if (state.sound) fx('water');
-    else audio?.suspend().catch(() => {});
+    if (state.sound) {
+      // A fresh or just resumed audio clock can still be at zero.
+      lastWash = -Infinity;
+      fx('water');
+    } else audio?.suspend().catch(() => {});
     save();
     refresh();
   };

@@ -9,12 +9,12 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("metroPlan", {
   "de": {"gap": "Ohne Weg", "change": "Umstieg", "full": "Warten"},
   "es": {"gap": "Sin ruta", "change": "Cambio", "full": "Espera"},
   "pt-BR": {"gap": "Sem rota", "change": "Baldeação", "full": "Espera"},
-  "vi": {"gap": "Không được", "change": "Chuyển", "full": "Đang chờ"},
-  "tr": {"gap": "Yolu yok", "change": "Değiş", "full": "Bekliyor"},
-  "id": {"gap": "Tidak ada path", "change": "Ubah", "full": "Menanti"},
+  "vi": {"gap": "Chưa nối", "change": "Đổi tàu", "full": "Chờ tàu"},
+  "tr": {"gap": "Hat yok", "change": "Aktarma", "full": "Bekleyen"},
+  "id": {"gap": "Terputus", "change": "Transit", "full": "Menunggu"},
   "zh-TW": {"gap": "未通", "change": "換乘", "full": "等車"},
-  "ru": {"gap": "Путь отсутствует", "change": "Передача", "full": "Ожидание"},
-  "it": {"gap": "Nessun percorso", "change": "Trasferimento", "full": "Aspettando"}
+  "ru": {"gap": "Нет пути", "change": "Пересадка", "full": "Ждут"},
+  "it": {"gap": "Senza linea", "change": "Cambio", "full": "In attesa"}
 });
   const $=id=>document.getElementById(id), I=window.BooplandI18n;
   const t=(key,values)=>I.t('metro.'+key,values);
@@ -27,16 +27,47 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("metroPlan", {
   let best=0, savedBest=0;
   const nodeMap=new Map();
   function bestKey(){return 'boopland-paper-metro-best-v1'+(game.calm?'-calm':'');}
-  function readBest(){try{const n=Number(localStorage.getItem(bestKey()));best=Number.isFinite(n)&&n>0?Math.floor(n):0;}catch{best=0;}savedBest=best;}
-  function saveBest(){if(game.score>best)best=game.score;if(best!==savedBest){try{localStorage.setItem(bestKey(),String(best));}catch{/* Scores still work for this session. */}savedBest=best;}}
-  function say(key,values={},seconds=6){message={key,values,until:performance.now()+seconds*1000};refreshUI();}
+  const pendingScores=new Map();
+  const scoreStorage=()=>(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage);
+  function currentBest(){
+    try{
+      const n=Number(scoreStorage().getItem(bestKey()));
+      return Number.isFinite(n)&&n>0?Math.floor(n):0;
+    }catch{return 0;}
+  }
+  function readBest(){
+    savedBest=currentBest();
+    best=Math.max(savedBest,pendingScores.get(bestKey())||0);
+  }
+  function saveBest(retry=false){
+    const key=bestKey();
+    best=Math.max(best,game.score);
+    if(best===savedBest || (!retry&&pendingScores.get(key)===best))return;
+    best=Math.max(best,currentBest());
+    try{
+      scoreStorage().setItem(key,String(best));
+      savedBest=best;pendingScores.delete(key);
+    }catch{pendingScores.set(key,best);}
+  }
+  let messageTimer=0,frameId=0;
+  function say(key,values={},seconds=6){
+    message={key,values,until:performance.now()+seconds*1000};
+    clearTimeout(messageTimer);
+    // Notices still expire while a draft or pause has stopped the trains.
+    messageTimer=setTimeout(()=>{message.until=0;refreshUI();},seconds*1000);
+    refreshUI();
+  }
   function setText(id,value){const el=$(id);if(el.textContent!==String(value))el.textContent=value;}
   function point(id){
     const key=width+':'+height+':'+game.stations.length;
     if(positionKey!==key){
-      positionKey=key;compactMap=(width<600||height<420)&&game.stations.length>9;
-      radius=compactMap?10:width>650&&height>350?18:13;
+      positionKey=key;
       positions=game.stations.map(s=>({x:24+s.x*(width-48),y:16+s.y*(height-40)}));
+      // A newly opened stop can sit beneath a neighbouring queue even in week two.
+      const crowded=positions.some((p,i)=>positions.some((q,j)=>j<i&&
+        (Math.hypot(p.x-q.x,p.y-q.y)<44 || (Math.abs(p.x-q.x)<28&&Math.abs(p.y-q.y)<56))));
+      compactMap=(width<600||height<420)&&(game.stations.length>9||crowded);
+      radius=compactMap?10:width>650&&height>350?18:13;
       if(compactMap){
         // Keep late-game touch targets apart on short maps, anchored near their geography.
         positions=game.stations.map(s=>({x:24+(s.x-.08)/.82*(width-48),y:24+(s.y-.08)/.84*(height-52)}));
@@ -150,6 +181,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("metroPlan", {
     }
   }
   function refreshUI(){
+    wake();
     saveBest(); const line=game.lines[selected];
     setText('score',game.score);setText('waiting',game.stations.reduce((n,s)=>n+s.queue.length,0));setText('best',best);
     setText('week',t('week',{n:game.week}));$('week-progress').style.width=((game.time%60)/60*100)+'%';
@@ -219,34 +251,49 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("metroPlan", {
   function coordinates(e){const r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)*width/r.width,y:(e.clientY-r.top)*height/r.height};}
   function hit(p){let nearest=null,dist=26;for(const s of game.stations){const q=point(s.id),d=Math.hypot(p.x-q.x,p.y-q.y);if(d<dist){nearest=s.id;dist=d;}}return nearest;}
   function segmentHit(a,b){const dx=b.x-a.x,dy=b.y-a.y,length=dx*dx+dy*dy;return game.stations.map(s=>{const p=point(s.id),u=length?Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/length)):0;return{id:s.id,u,d:Math.hypot(p.x-a.x-u*dx,p.y-a.y-u*dy)};}).filter(s=>s.d<radius+6).sort((a,b)=>a.u-b.u);}
-  svg.addEventListener('pointerdown',e=>{if(e.button!==0||pointer||dialogType||!started||game.gameOver)return;const p=coordinates(e),id=hit(p);if(id===null)return;
+  svg.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary||pointer||dialogType||!started||game.gameOver)return;const p=coordinates(e),id=hit(p);if(id===null)return;
     e.preventDefault();const before=draft?[...draft]:null;
     if(!visitStation(id))return;
     pointer={id:e.pointerId,start:p,last:p,dragged:false,before};svg.setPointerCapture(e.pointerId);
   });
-  svg.addEventListener('pointermove',e=>{if(!pointer||pointer.id!==e.pointerId)return;const p=coordinates(e);
+  function extendPointer(e){
+    if(!pointer||pointer.id!==e.pointerId)return;
+    const p=coordinates(e);
+    if(p.x===pointer.last.x&&p.y===pointer.last.y)return;
     if(Math.hypot(p.x-pointer.start.x,p.y-pointer.start.y)>8)pointer.dragged=true;
     if(pointer.dragged){for(const s of segmentHit(pointer.last,p))if(s.id!==draft?.[draft.length-1]&&Math.hypot(point(s.id).x-pointer.last.x,point(s.id).y-pointer.last.y)>radius+3)visitStation(s.id);const id=hit(p);if(id!==null&&id!==draft?.[draft.length-1])visitStation(id);pointerAt=p;renderMap();}
     pointer.last=p;
-  });
-  svg.addEventListener('pointerup',e=>{if(!pointer||pointer.id!==e.pointerId)return;const didDrag=pointer.dragged;pointer=null;pointerAt=null;mapVersion='';if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);if(didDrag&&draft?.length>=2)applyDraft();else renderMap();});
+  }
+  svg.addEventListener('pointermove',extendPointer);
+  svg.addEventListener('pointerup',e=>{if(!pointer||pointer.id!==e.pointerId)return;
+    extendPointer(e);
+    const didDrag=pointer.dragged;pointer=null;pointerAt=null;mapVersion='';if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);if(didDrag&&draft?.length>=2)applyDraft();else renderMap();});
   function abortPointer(){if(!pointer)return;draft=pointer.before;pointer=null;pointerAt=null;mapVersion='';refreshUI();renderMap();}
-  svg.addEventListener('pointercancel',abortPointer);svg.addEventListener('lostpointercapture',abortPointer);
-  $('stations').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.station!==undefined){e.preventDefault();e.stopPropagation();visitStation(Number(e.target.dataset.station));}});
+  function abortActive(e){if(e.pointerId===pointer?.id)abortPointer();}
+  svg.addEventListener('pointercancel',abortActive);svg.addEventListener('lostpointercapture',abortActive);
+  $('stations').addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.target.dataset.station===undefined||!['Enter',' '].includes(e.key))return;
+    e.preventDefault(); e.stopPropagation();
+    if(e.repeat||pointer)return;
+    const id=Number(e.target.dataset.station);
+    if(e.key==='Enter'&&draft?.length>=2&&draft[draft.length-1]===id)applyDraft();
+    else visitStation(id);
+  });
   $('redraw').onclick=()=>{draft=[];refreshUI();renderMap();};$('apply').onclick=applyDraft;$('cancel-draw').onclick=cancelDraft;
   $('undo').onclick=()=>{if(draft){draft.pop();refreshUI();renderMap();}};
   $('clear').onclick=()=>{game.clearRoute(selected);say('cleared');renderMap();};
   $('add-train').onclick=()=>{game.assignTrain(selected,1);refreshUI();renderMap();};$('remove-train').onclick=()=>{game.assignTrain(selected,-1);refreshUI();renderMap();};
-  function togglePause(){if(!started||game.gameOver)return;paused=!paused;refreshUI();}
+  function togglePause(){if(!started||game.gameOver)return;paused=!paused;saveBest(true);refreshUI();}
   $('pause').onclick=togglePause;$('speed').onclick=()=>{speed=speed===1?2:1;refreshUI();};
   $('help').onclick=()=>openDialog('help');$('restart').onclick=()=>openDialog(started?'restart':'intro');
   document.addEventListener('keydown',e=>{
-    if(dialogType)return;
+    if(dialogType||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
     if(e.key==='Escape'&&draft){e.preventDefault();cancelDraft();return;}
     if(e.key==='Backspace'&&draft){e.preventDefault();$('undo').click();return;}
+    if(e.target.closest('input,textarea,select,[contenteditable]'))return;
+    if(/^[1-5]$/.test(e.key)){selectLine(Number(e.key)-1);return;}
     if(e.target.closest('button,a,[role="button"]'))return;
     if(e.key===' '){e.preventDefault();togglePause();}
-    else if(/^[1-5]$/.test(e.key))selectLine(Number(e.key)-1);
     else if(e.key==='Enter'&&draft)applyDraft();
   });
   function illustration(kind){
@@ -287,7 +334,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("metroPlan", {
       setText('dialog-title',t('supplyTitle'));$('dialog-body').innerHTML=paragraph('supplyText');
       for(const choice of ['train','line','carriage'])if(choice!=='line'||game.unlocked<5)action(t(choice+'Gift'),()=>{game.chooseSupply(choice);closeDialog();say('ready');},false,t(choice+'GiftText'),choice);
     }else if(type==='over'){
-      saveBest();setText('dialog-title',t('overTitle'));
+      saveBest(true);setText('dialog-title',t('overTitle'));
       const failed=game.stations[game.failedStation];
       const sign=`<svg class="result-station" viewBox="-32 -32 64 64" aria-hidden="true">
         <circle r="28" fill="none" stroke="#bd6047" stroke-width="3.5"/>
@@ -295,27 +342,34 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("metroPlan", {
         <text y="6" font-size="15" text-anchor="middle" fill="#495341">${failed.id+1}</text></svg>`;
       $('dialog-body').innerHTML=`<div class="result-score">${sign}${game.score}</div><p>${esc(t('overText',{n:game.failedStation+1}))}</p><p>${esc(t('result',{week:game.week,best}))}</p>`;action(t('again'),()=>start(game.calm),true);action(t('calmStart'),()=>start(true));
     }
+    if(type==='over'&&pendingScores.has(bestKey())){
+      const note=document.createElement('p');
+      note.textContent=BooplandI18n.t('common.sessionOnly');
+      $('dialog-body').append(note);
+    }
     $('dialog-body').scrollTop=0;
     if(!$('dialog').open)$('dialog').showModal();
   }
   $('dialog').addEventListener('cancel',e=>{e.preventDefault();if(dialogType==='help'&&started||dialogType==='restart')closeDialog();});
-  function start(calm){saveBest();game=new PaperMetro({calm});readBest();started=true;paused=false;speed=1;selected=0;draft=null;pointer=null;pointerAt=null;positionKey='';mapVersion='';stationVersion='';nodeMap.clear();$('stations').replaceChildren();closeDialog();say('ready',{},12);renderMap();}
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!game.gameOver){abortPointer();paused=true;refreshUI();}lastFrame=performance.now();});
+  function start(calm){saveBest(true);game=new PaperMetro({calm});readBest();started=true;paused=false;speed=1;selected=0;draft=null;pointer=null;pointerAt=null;positionKey='';mapVersion='';stationVersion='';nodeMap.clear();$('stations').replaceChildren();closeDialog();say('ready',{},12);renderMap();}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!game.gameOver){abortPointer();paused=true;refreshUI();}lastFrame=performance.now();wake();});
   window.addEventListener('pagehide',saveBest);
   window.addEventListener('boopland:languagechange',()=>{I.apply();refreshUI();stationVersion='';renderMap();if(dialogType)openDialog(dialogType);});
+  function wake(){
+    if(frameId||document.hidden||!started||paused||draft||dialogType||game.gameOver)return;
+    frameId=requestAnimationFrame(frame);
+  }
   function frame(now){
-    const dt=Math.min(.1,(now-(lastFrame||now))/1000);lastFrame=now;
+    const dt=Math.max(0,Math.min(.1,(now-(lastFrame||now))/1000));lastFrame=now;
     if(!document.hidden){
       const running=started&&!paused&&!draft&&!dialogType;
       if(running){game.tick(dt*speed);for(const event of game.events.splice(0)){if(event.type==='station')say('newStation',{n:event.id+1},10);}if(game.gameOver)openDialog('over');else if(game.supply)openDialog('supply');}
-      // Edits and pause controls refresh immediately. Timed notices can expire while paused.
-      const expired=message.until>0 && now>=message.until;
-      if(expired)message.until=0;
-      if(expired || (running && (now-uiTime>150 || dialogType))){refreshUI();uiTime=now;}
+      if(running && (now-uiTime>150 || dialogType)){refreshUI();uiTime=now;}
       // Redraw motion only while running; edit actions render their own changes.
       if(running||mapVersion===''||stationVersion==='')renderMap();
     }
-    requestAnimationFrame(frame);
+    frameId=0;wake();
+    if(!frameId)lastFrame=0;
   }
-  readBest();buildLines();new ResizeObserver(resize).observe(stage);resize();refreshUI();openDialog('intro');requestAnimationFrame(frame);
+  readBest();buildLines();new ResizeObserver(resize).observe(stage);resize();refreshUI();openDialog('intro');
 })();

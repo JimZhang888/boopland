@@ -17,6 +17,9 @@ html {
     'Microsoft YaHei',
     sans-serif;
 }
+:root:is(:lang(ru), :lang(tr), :lang(it), :lang(fr), :lang(de), :lang(es), :lang(pt-BR)) {
+  --serif: Georgia, serif;
+}
 body {
   margin: 0;
   height: 100%;
@@ -177,6 +180,7 @@ html[data-i18n-scope='wind-duel'] #buttons button {
   transform-origin: center;
 }
 #stage g:focus-visible,
+#drawboard g:focus-visible,
 #stage g.glow {
   filter: drop-shadow(0 0 4px #f48633) drop-shadow(0 0 2px #da4f16);
 }
@@ -187,6 +191,8 @@ footer {
   margin: auto;
   width: min(100%, 605px);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  container-type: inline-size;
   gap: 10px;
 }
 #note {
@@ -225,14 +231,15 @@ footer {
   outline: 3px solid #dd8b38;
 }
 dialog {
+  inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   color: var(--ink);
   border: 1px solid #cab899;
-  max-width: min(94%, 510px);
+  max-width: min(min(94%, 510px),100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);
   width: 95%;
   border-radius: 23px 19px 26px 19px;
   background: #fff9ea url('../game-grain.svg');
   padding: 0;
-  max-height: 92dvh;
+  max-height: min(92dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
   overscroll-behavior: contain;
   box-shadow: 3px 9px 50px #50331326;
 }
@@ -435,7 +442,8 @@ dialog::backdrop {
     grid-template-areas: 'play head' 'play bar' 'play controls';
     gap: 5px 12px;
     width: min(100%, 1120px);
-    padding: 6px max(10px, env(safe-area-inset-right)) 7px max(9px, env(safe-area-inset-left));
+    padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+      max(7px, env(safe-area-inset-bottom)) max(9px, env(safe-area-inset-left));
   }
   header {
     grid-area: head;
@@ -585,7 +593,6 @@ dialog::backdrop {
   min-width: 0;
 }
 #content .still svg {
-  max-height: 48dvh;
   width: 100%;
   pointer-events: none;
 }
@@ -611,14 +618,170 @@ dialog::backdrop {
 #scrub {
   width: 100%;
   margin: 0;
+  border-radius: 12px;
 }
-#content .import input {
+#scrub:focus-visible {
+  outline: 2px solid #b4632b;
+  outline-offset: 1px;
+}
+#content:has(#drawboard) {
+  gap: 10px;
+  padding: 10px 14px 14px;
+}
+dialog:has(#drawboard) {
+  scroll-padding-block: 66px 12px;
+}
+#drawboard[aria-disabled='true'] {
+  opacity: .65;
+}
+#drawboard [data-choice][aria-disabled='true'] {
+  cursor: default;
+  opacity: .44;
+}
+#drawboard[aria-disabled='true'] [data-choice] {
+  cursor: default;
+}
+.editControls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+}
+.editHistory {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  gap: 8px;
+  align-items: center;
+}
+.editHistory button {
+  padding: 8px;
+}
+.editHistory svg {
+  width: 23px;
+  height: 23px;
+}
+#content .editHistory .status {
+  font-size: 15px;
+  line-height: 1.35;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#content .editHistory .solved {
+  color: var(--green);
+  font-size: 17px;
+}
+#content .editControls .row button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 6px 7px;
+  line-height: 1.2;
+  font-size: 15px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+#content .editControls .recipe {
+  line-height: 1.5;
+  padding: 7px 10px;
+  font-size: 14px;
+}
+#content #codeTip {
+  color: #695b47;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: pretty;
+}
+#content #codeTip.warning {
+  color: var(--warm);
+}
+#content #share {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  font: 16px/22px Consolas, Menlo, monospace;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  resize: none;
+  text-align: center;
   background: #fffdf2;
-  border: 1px dashed var(--line);
+  border: 1px dashed #b5a684;
   color: var(--ink);
-  flex: 3;
-  border-radius: 8px;
+  border-radius: 9px;
+  padding: 9px 6px;
+}
+#content #share[aria-invalid='true'] {
+  border-color: var(--warm);
+  border-style: solid;
+}
+#content #share:focus-visible {
+  outline: 2px solid var(--green);
+}
+.editControls .shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
+  gap: 7px;
+}
+.editControls .shelf button {
   padding: 6px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 380px), (max-height: 520px) {
+  dialog:has(#drawboard) .boxhead {
+    padding: 4px 10px;
+  }
+  #content:has(#drawboard) {
+    padding: 8px 9px 12px;
+    gap: 7px;
+  }
+  .editControls {
+    gap: 7px;
+  }
+  #content .editHistory .solved {
+    font-size: 15px;
+  }
+  #content .editControls .row button {
+    font-size: 14px;
+  }
+}
+@media (min-width: 540px) and (max-height: 570px), (min-width: 930px) and (max-height: 810px) {
+  dialog:has(#drawboard) {
+    max-width: min(min(96%, 940px),100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);
+    overflow: hidden;
+  }
+  dialog[open]:has(#drawboard) {
+    display: flex;
+    flex-direction: column;
+  }
+  #content:has(#drawboard) {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 0;
+    gap: 0;
+  }
+  #drawboard {
+    padding: 6px 8px;
+    align-self: center;
+    max-height: 100%;
+    min-height: 0;
+  }
+  #drawboard svg {
+    max-height: calc(92dvh - 84px);
+  }
+  .editControls {
+    padding: 9px 10px 12px;
+    border-left: 1px solid var(--line);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    align-content: start;
+    scroll-padding-block: 6px;
+  }
+}
+@media (min-width: 540px) and (max-height: 520px) {
+  #drawboard svg {
+    max-height: calc(92dvh - 70px);
+  }
 }
 #content {
   grid-template-columns: minmax(0, 1fr);
@@ -653,6 +816,16 @@ dialog::backdrop {
 /* Keep the four turn actions on one row even with long translations. */
 #tools:has(#redo) { flex-wrap: nowrap; }
 #tools:has(#redo) button { min-width:44px; padding-inline:4px; }
+/* A landscape sidebar can be narrower than a portrait phone. Use its actual
+   width so the controls never push the instructions past the right edge. */
+@container (max-width: 455px) {
+  #tools:has(#redo) button { gap: 3px; font-size: 13px; }
+  #tools:has(#redo) button svg { width: 18px; }
+  #tools:has(#redo) button .long { display: none; }
+}
+@container (max-width: 345px) {
+  #tools:has(#redo) button:not(:lang(zh),:lang(ja),:lang(ko)) span { display: none; }
+}
 @media(max-width:480px), (max-height:520px) {
   #tools:has(#redo) button { gap:3px; font-size:13px; }
   #tools:has(#redo) button .long { display:none; }
@@ -660,3 +833,178 @@ dialog::backdrop {
 @media(max-width:354px) {
   #tools:has(#redo) button:not(:lang(zh-CN),:lang(ja),:lang(ko)) span { display:none; }
 }
+
+/* Keep chapter navigation visible when a long level list opens at the current game. */
+dialog[open]:has(.booknav) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+dialog:has(.booknav) .boxhead {
+  flex: none;
+}
+#content:has(.booknav) {
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+}
+#content .booknav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  gap: 6px;
+}
+#content .booknav:has(:nth-child(3):last-child) {
+  grid-template-columns: minmax(min-content, .75fr) minmax(min-content, 1.15fr) minmax(min-content, 1.1fr);
+}
+#content .booknav:has(:nth-child(3):last-child) button,
+#content .row:has([data-to='next']) button,
+#content .bookpane .row button {
+  flex-basis: min-content;
+  overflow-wrap: break-word;
+}
+#content .booknav button {
+  min-width: 0;
+  padding-inline: 5px;
+  text-wrap: balance;
+  hyphens: manual;
+  line-height: 1.18;
+  font-size: 15px;
+}
+.bookpane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  gap: 12px;
+  scroll-padding-block: 8px;
+}
+@media (min-width: 500px) {
+  #content .booknav:has(:nth-child(4)) {
+    grid-template-columns: 0.72fr 1.12fr 1.08fr 1.08fr;
+  }
+}
+@media (max-width: 380px), (max-height: 520px) {
+  dialog:has(.booknav) .boxhead {
+    padding-block: 4px;
+  }
+  #content .booknav {
+    padding: 6px 9px;
+    gap: 5px;
+  }
+  #content .booknav button {
+    font-size: 13px;
+    padding-inline: 3px;
+  }
+  .bookpane {
+    padding: 10px;
+    gap: 9px;
+  }
+}
+#content .bookpane .map {
+  grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+}
+.bookpane .map button {
+  padding: 4px;
+  line-height: 1.15;
+}
+:root:lang(vi) { --serif: "Palatino Linotype", "Times New Roman", serif; }
+
+/* Keep the replay, timeline and both ways to resume in sight together. */
+#content:has(#scrub) {
+  gap: 8px;
+  padding: 10px 14px 14px;
+}
+#content:has(#scrub) .row {
+  gap: 6px;
+}
+#content:has(#scrub) button {
+  min-width: 44px;
+  line-height: 1.22;
+  padding-inline: 7px;
+}
+#content:has(#scrub) output {
+  min-width: 5em;
+}
+#content .still svg {
+  max-height: min(51dvh, 100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 282px);
+}
+#content .still .match-rule {
+  display: grid;
+  align-content: center;
+  min-height: 2.7em;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--green);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+#content .match-view {
+  display: contents;
+}
+#content .match-view svg {
+  max-height: min(47dvh, 100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 318px);
+}
+@media (max-width: 380px), (max-height: 650px) {
+  dialog:has(#scrub) .boxhead {
+    padding: 4px 10px;
+  }
+  #content:has(#scrub) {
+    gap: 5px;
+    padding: 5px 9px 10px;
+  }
+  #content:has(#scrub) button {
+    font-size: 14px;
+  }
+}
+@media (min-width: 500px) and (max-height: 550px), (min-width: 860px) and (max-height: 780px) {
+  dialog[open]:has(#scrub) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(44px, 1fr) auto auto;
+    align-items: center;
+    gap: 6px 14px;
+    width: min(95vw, 930px);
+    max-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);
+    padding: 8px 14px 12px 8px;
+  }
+  dialog:has(#scrub) .boxhead {
+    position: static;
+    grid-column: 2;
+    padding: 0 0 5px;
+    gap: 5px;
+  }
+  #content:has(#scrub) {
+    display: contents;
+  }
+  #content .still {
+    grid-area: 1 / 1 / 5 / 2;
+    min-height: 0;
+    gap: 5px;
+  }
+  #content .still svg {
+    max-height: min(92dvh - 22px, 100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 34px);
+  }
+  #content .match-view svg {
+    max-height: min(92dvh - 70px, 100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 82px);
+  }
+  #content:has(#scrub) .row:last-child {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #content:has(#scrub) .row:last-child button {
+    flex: auto;
+  }
+}
+
+@media (max-height: 520px) and (min-aspect-ratio: 6/5) {
+  main { grid-template-columns: minmax(0, 1fr) minmax(264px, 39%); }
+  header h1 { text-wrap: balance; }
+  #bar #counter { min-width: min-content; overflow-wrap: normal; }
+}
+#tools #redo:lang(de) { flex-grow: 1.12; }

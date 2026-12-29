@@ -30,18 +30,21 @@
   const shortcuts = ['wall', ...attackTypes, ...supportTypes];
   const STORAGE_KEY = 'boopland-maxtd-records-v1';
   const SAVE_KEY = 'boopland-maxtd-battle-v1';
+  const storage = window.BooplandProgress({ settings:{ speed:[1,2,3,5,10], showPath:[false,true] } });
   let saveAvailable = true, lastSaved = 0, restoredNotice = null;
   const undoHistory = [];
   let storageAvailable = true, records = [], best = 0;
   try {
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    records = Array.isArray(stored.records) ? stored.records.filter(r => Number.isFinite(r.wave) && r.wave >= 0 && Number.isFinite(r.kills)).slice(0, 8) : [];
-    best = Number.isFinite(stored.best) ? Math.max(0, stored.best) : 0;
+    const raw = (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(STORAGE_KEY);
+    let stored;
+    try { stored = JSON.parse(raw); } catch { /* A broken report is not a storage permission error. */ }
+    records = Array.isArray(stored?.records) ? stored.records.filter(r => Number.isSafeInteger(r?.wave) && r.wave >= 0 && Number.isSafeInteger(r.kills) && r.kills >= 0).slice(0, 8) : [];
+    best = Math.max(0, Number.isSafeInteger(stored?.best) ? stored.best : 0, ...records.map(r=>r.wave));
   } catch { storageAvailable = false; }
   let game = new Game(), selectedType = null, selectedId = null, hover = null, hoverCheck = null, keyboardCell = null;
   let paused = false, speed = 1, showPath = true, pointerDown = false, lastDragCell = null, dragRecorded = false, runRecorded = false;
   let lastFrame = performance.now(), lastUI = 0, lastHover = 0, uiSignature = '', noteSignature = '';
-  let artTime = 0;
+  let artTime = 0, raf = 0;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let toastTimer, bannerTimer, soundEnabled = false, audioContext = null, lastShotSound = 0;
   let toastState = null, detailType = null, gameOverWasBest = false;
@@ -51,10 +54,11 @@
   const percent = n => `${Math.round(n * 100)}%`;
   const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   function makeRunId() { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9); }
-  function saveBattle() {
+  function saveBattle(setting, checkpoint = false) {
     try {
-      if (game.status === 'over') localStorage.removeItem(SAVE_KEY);
-      else localStorage.setItem(SAVE_KEY, JSON.stringify({ version: 1, battle: game.save(), runId, speed, showPath }));
+      if (checkpoint && storage.canCheckpoint?.(SAVE_KEY) === false) { lastSaved = performance.now(); return; }
+      if (game.status === 'over') { if (!setting) storage.removeItem(SAVE_KEY); }
+      else storage.setItem(SAVE_KEY, JSON.stringify({ version: 1, battle: game.save(), runId, speed, showPath }), setting);
       saveAvailable = true;
     } catch { saveAvailable = false; }
     lastSaved = performance.now();
@@ -62,12 +66,12 @@
   }
   function restoreBattle() {
     let raw;
-    try { raw = localStorage.getItem(SAVE_KEY); } catch { saveAvailable = false; return; }
+    try { raw = storage.getItem(SAVE_KEY); } catch { saveAvailable = false; return; }
     try {
       if (!raw) return;
       const saved = JSON.parse(raw), restored = saved.version === 1 && Game.restore(saved.battle);
       if (!restored || typeof saved.runId !== 'string' || saved.runId.length > 80) throw new Error('Invalid save');
-      game = restored; runId = saved.runId; paused = game.status === 'wave';
+      game = restored; best = Math.max(best, game.cleared); runId = saved.runId; paused = game.status === 'wave';
       speed = [1, 2, 3, 5, 10].includes(saved.speed) ? saved.speed : 1;
       showPath = saved.showPath !== false;
       document.querySelectorAll('.speed').forEach(b => { const active = Number(b.dataset.speed) === speed; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active)); });
@@ -124,19 +128,25 @@
     if (detailType) renderUnitDetails(detailType);
     $('wave-banner-text').textContent = tr('waveNumber', { wave: pad(game.wave) });
     $('final-message').textContent = game.status === 'over' ? tr(gameOverWasBest ? 'newBest' : 'defeated', { wave: game.wave }) : tr('finalDefault');
-    if (toastState) $('toast').textContent = tr(toastState.key, toastState.params);
+    $('toast').textContent = toastState ? tr(toastState.key, toastState.params) : '';
     noteSignature = ''; uiSignature = '';
     updateUI(true); makeBackground();
   }
 
   function saveRecords() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ best, records })); } catch { storageAvailable = false; }
+    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(STORAGE_KEY, JSON.stringify({ best, records })); storageAvailable = true; } catch { storageAvailable = false; }
   }
   function recordRun(final = false) {
-    if (!game.wave || (runRecorded && final)) return;
+    if (!game.wave || runRecorded) return;
     best = Math.max(best, game.cleared);
     const existing = records.findIndex(r => r.id === runId);
     const entry = { id: runId, tactical:game.tactical, wave: game.cleared, kills: game.kills, reached: game.wave, date: new Date().toISOString(), final };
+    const prior = records[existing];
+    // Merely reviewing a report or leaving the page must not redate it.
+    if (prior && prior.wave === entry.wave && prior.kills === entry.kills && prior.reached === entry.reached &&
+        prior.final === entry.final && typeof prior.date === 'string' && Number.isFinite(Date.parse(prior.date))) {
+      entry.date = prior.date;
+    }
     if (existing >= 0) records[existing] = entry; else records.push(entry);
     records.sort((a, b) => b.wave - a.wave || b.kills - a.kills); records = records.slice(0, 8);
     if (final) runRecorded = true;
@@ -171,14 +181,14 @@
   }
   $('sound-btn').addEventListener('click', () => { soundEnabled = !soundEnabled; updateSoundButton(); if (soundEnabled) sound('build'); });
 
-  function openDialog(id) { $(id).showModal(); pointerDown = false; updateUI(true); }
+  function openDialog(id) { $(id).showModal(); $(id).scrollTop = 0; pointerDown = false; updateUI(true); }
   document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => btn.closest('dialog').close()));
   for (const dialog of dialogs) {
     dialog.addEventListener('click', e => { if (e.target === dialog && dialog.id !== 'gameover-dialog') { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close(); } });
     dialog.addEventListener('close', () => { lastFrame = performance.now(); updateUI(true); });
   }
   $('help-btn').addEventListener('click', () => openDialog('help-dialog'));
-  $('tools-btn').addEventListener('click', () => { saveBattle(); openDialog('tools-dialog'); });
+  $('tools-btn').addEventListener('click', () => { saveBattle(null, true); openDialog('tools-dialog'); });
   $('tactical').onchange=()=>{
     if(!game.wave){
       game.tactical=$('tactical').checked;
@@ -203,7 +213,11 @@
   }
   function restart() {
     recordRun(true); dialogs.forEach(d => d.close());
-    game = new Game(); runId = makeRunId(); runRecorded = false;
+    const { tactical, autoWaves } = game;
+    game = new Game();
+    game.tactical = tactical;
+    game.autoWaves = autoWaves;
+    runId = makeRunId(); runRecorded = false;
     selectedType = null; selectedId = null; hoverCheck = null; paused = false; pointerDown = false; lastDragCell = null; undoHistory.length = 0;
     clearTimeout(bannerTimer); $('wave-banner').hidden = true; noteSignature = ''; uiSignature = '';
     saveBattle(); updateUI(true); toast('newRun');
@@ -221,6 +235,7 @@
   function runWaveControl() {
     if (game.status === 'over') { restart(); return; }
     if (game.status === 'prep') {
+      clearTimeout(toastTimer); toastState = null; $('toast').classList.remove('show');
       paused = false; game.startWave();
     } else paused = !paused;
     if (!paused && game.status === 'wave') undoHistory.length = 0;
@@ -230,9 +245,9 @@
   document.querySelectorAll('.speed').forEach(btn => btn.addEventListener('click', () => {
     speed = Number(btn.dataset.speed);
     document.querySelectorAll('.speed').forEach(b => { b.classList.toggle('active', Number(b.dataset.speed) === speed); b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === speed)); });
-    saveBattle();
+    saveBattle('speed');
   }));
-  function togglePath() { showPath = !showPath; $('path-btn').classList.toggle('active', showPath); $('path-btn').setAttribute('aria-pressed', String(showPath)); saveBattle(); }
+  function togglePath() { requestFrame(); showPath = !showPath; $('path-btn').classList.toggle('active', showPath); $('path-btn').setAttribute('aria-pressed', String(showPath)); saveBattle('showPath'); }
   $('path-btn').addEventListener('click', togglePath);
   function upgradeSelected() {
     if (selectedId === null) return;
@@ -302,6 +317,7 @@
     openDialog('detail-dialog');
   }
   function updateUI(force = false) {
+    if (force) { hoverCheck = null; requestFrame(); }
     const signature = [game.money, game.wave, game.cleared, game.lives, game.status, game.enemies.length, game.queue.length, paused, selectedType, selectedId, game.revision, best].join('|');
     if (!force && signature === uiSignature) return; uiSignature = signature;
     $('tactical').checked=game.tactical;
@@ -367,16 +383,19 @@
       return result.ok;
     } else { selectedId = null; noteSignature = ''; updateUI(true); }
   }
+  let buildPointer = null;
   canvas.addEventListener('pointerdown', e => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || e.isPrimary === false || pointerDown) return;
+    buildPointer = e.pointerId;
     // CSS touch-action handles touch scrolling; only mouse input needs default selection suppressed.
     if (e.pointerType !== 'touch') e.preventDefault();
     canvas.focus({ preventScroll: true }); keyboardCell = null;
-    hover = pointerCell(e); pointerDown = true; lastDragCell = hover; dragRecorded = false;
+    requestFrame(); hover = pointerCell(e); pointerDown = true; lastDragCell = hover; dragRecorded = false;
     canvas.setPointerCapture(e.pointerId); actOnCell(hover);
   });
-  canvas.addEventListener('pointermove', e => {
-    hover = pointerCell(e); hoverCheck = null;
+  function traceBuild(e) {
+    if (e.isPrimary === false || (pointerDown && e.pointerId !== buildPointer)) return;
+    requestFrame(); hover = pointerCell(e); hoverCheck = null;
     if (pointerDown && selectedType === 'wall' && hover) {
       for (const cell of gridLine(lastDragCell || hover, hover).slice(lastDragCell ? 1 : 0)) {
         if (game.buildingAt(cell.x, cell.y)) continue;
@@ -384,10 +403,18 @@
       }
       lastDragCell = hover;
     } else if (!hover) lastDragCell = null;
-  });
-  canvas.addEventListener('pointerup', e => { pointerDown = false; lastDragCell = null; saveBattle(); if (e.pointerType === 'touch') { hover = null; hoverCheck = null; } });
-  canvas.addEventListener('pointercancel', () => { pointerDown = false; lastDragCell = null; hover = null; saveBattle(); });
-  canvas.addEventListener('pointerleave', () => { if (!pointerDown) { hover = null; hoverCheck = null; } });
+  }
+  function finishBuild(e) {
+    if (!pointerDown || e.pointerId !== buildPointer) return;
+    // A fast swipe may end beyond the last coalesced pointermove event.
+    if (e.type === 'pointerup' && lastDragCell) traceBuild(e);
+    pointerDown = false; buildPointer = null; lastDragCell = null;
+    if (e.pointerType === 'touch' || e.type !== 'pointerup') { requestFrame(); hover = null; hoverCheck = null; }
+    saveBattle();
+  }
+  canvas.addEventListener('pointermove', traceBuild);
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(type, finishBuild);
+  canvas.addEventListener('pointerleave', () => { if (!pointerDown) { requestFrame(); hover = null; hoverCheck = null; } });
   canvas.addEventListener('contextmenu', e => { e.preventDefault(); clearSelection(); });
   document.addEventListener('keydown', e => {
     if (dialogs.some(d => d.open) || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -406,11 +433,19 @@
       if (e.key === 'ArrowRight') keyboardCell.x = Math.min(COLS - 1, keyboardCell.x + 1);
       if (e.key === 'ArrowUp') keyboardCell.y = Math.max(0, keyboardCell.y - 1);
       if (e.key === 'ArrowDown') keyboardCell.y = Math.min(ROWS - 1, keyboardCell.y + 1);
-      hover = { ...keyboardCell }; hoverCheck = null;
+      requestFrame(); hover = { ...keyboardCell }; hoverCheck = null;
     } else if (e.key === 'Enter' && document.activeElement === canvas) { e.preventDefault(); keyboardCell ||= { x: 4, y: 6 }; actOnCell(keyboardCell); }
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { pointerDown = false; if (game.status === 'wave') paused = true; saveBattle(); updateUI(true); } lastFrame = performance.now(); });
-  window.addEventListener('pagehide', () => { recordRun(false); saveBattle(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { pointerDown = false; if (game.status === 'wave') paused = true; saveBattle(null, true); updateUI(true); } lastFrame = performance.now(); requestFrame(); });
+  window.addEventListener('pageshow', requestFrame);
+  reducedMotion.addEventListener?.('change', requestFrame);
+  window.addEventListener('pagehide', () => {
+    try {
+      if (storage.canCheckpoint?.(SAVE_KEY) === false) return;
+    } catch { saveAvailable = false; return; }
+    recordRun(false);
+    saveBattle();
+  });
 
   const background = document.createElement('canvas'); background.width = W; background.height = H;
   const bg = background.getContext('2d');
@@ -577,21 +612,31 @@
       }
     }
   }
+  // Static plans and paused battles repaint only on input or resize.
+  function requestFrame() {
+    if (!raf && !document.hidden && !dialogs.some(d => d.open)) raf = requestAnimationFrame(frame);
+  }
   function frame(now) {
-    const dt = Math.min((now - lastFrame) / 1000, .12); lastFrame = now;
-    if (!paused && !dialogs.some(d => d.open) && !document.hidden && game.status !== 'over') artTime += dt * speed;
-    if (!paused && !dialogs.some(d => d.open) && game.status === 'wave' && !document.hidden) {
+    raf = 0;
+    if (document.hidden || dialogs.some(d => d.open)) return;
+    const dt = Math.min(Math.max(0, now - lastFrame) / 1000, .12); lastFrame = now;
+    const phase = game.status;
+    if (!paused && phase !== 'over') artTime += dt * speed;
+    if (!paused && phase === 'wave') {
       undoHistory.length = 0;
       let remaining = dt * speed;
       while (remaining > 0.00001 && game.status === 'wave') { const step = Math.min(1 / 60, remaining); game.update(step); remaining -= step; }
     }
     processEvents();
-    if (game.status === 'wave' && !paused && now - lastSaved > 2000) saveBattle();
-    if (now - lastUI > 80) { updateUI(); lastUI = now; }
-    if (!document.hidden) draw(now);
-    requestAnimationFrame(frame);
+    if (game.status === 'wave' && !paused && now - lastSaved > 2000) saveBattle(null, true);
+    if (phase !== game.status || now - lastUI > 80) { updateUI(); lastUI = now; }
+    draw(now);
+    const movingPlan = game.status === 'prep' && !reducedMotion.matches && game.buildings.some(b => supportTypes.includes(b.type));
+    if (!paused && (game.status === 'wave' || movingPlan)) requestFrame();
   }
-  restoreBattle(); applyLanguage(); fitBoard();
+  restoreBattle();
+  if (game.cleared && !records.some(r => r.id === runId)) recordRun(false);
+  applyLanguage(); fitBoard();
   if (restoredNotice) toast(restoredNotice, {}, restoredNotice === 'saveInvalid');
-  requestAnimationFrame(frame);
+  requestFrame();
 })();

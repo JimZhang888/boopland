@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7efdc">
 <title data-i18n="odd-buddies.title">谁不一样</title>
-<script src="../../game-loader.js?v=2" data-random-start data-scripts="4"></script>
+<script src="../../game-loader.js?v=2.1" data-random-start data-scripts="6"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css">
-<script src="../../i18n.js"></script>
-<script defer src="words.js"></script>
+<link rel="stylesheet" href="style.css?v=7875a39728bb">
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script defer src="words.js?v=8de73056b584"></script>
 <script defer src="art.js"></script>
-<script defer src="game.js?v=05324f76963e"></script>
+<script defer src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script defer src="../../assets/game-book.js?v=ead58a2472f9"></script>
+<script defer src="game.js?v=4de5530fc1cf"></script>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <symbol id="leaf" viewBox="0 0 32 32"><path d="M7 23Q1 7 28 4Q27 30 9 24" fill="#a4b985"/><path d="M4 29Q10 20 21 12M13 18L14 12M11 21L19 20"/></symbol>
@@ -48,7 +50,7 @@
     <button id="pause" class="round" hidden data-i18n-label="odd-buddies.pause" data-i18n-title="odd-buddies.pause"><svg viewBox="0 0 32 32"><path d="M11 8v16M21 8v16" stroke-width="5"/></svg></button>
   </div>
   <div id="prompt" role="status"></div>
-  <div id="field"><div id="board"></div></div>
+  <div id="field"><div id="board" data-drag-input="click"></div></div>
 </section>
 <nav>
   <button id="calm"><svg><use href="#leaf"/></svg><span data-i18n="odd-buddies.calm"></span></button>

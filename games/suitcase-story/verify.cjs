@@ -33,7 +33,7 @@ for(const [index,level] of E.levels.entries()) {
 }
 let dictionaries;
 vm.runInNewContext(fs.readFileSync(path.join(__dirname,'translations.js'),'utf8'),{BooplandI18n:{register:(_scope,value)=>{dictionaries=value;}}});
-assert.equal(Object.keys(dictionaries).length,8);
+assert.equal(Object.keys(dictionaries).length,14);
 const keys=Object.keys(dictionaries.en).sort();
 for(const [lang,dict] of Object.entries(dictionaries)) {
   assert.deepEqual(Object.keys(dict).sort(),keys,lang+' key coverage');
@@ -42,9 +42,9 @@ for(const [lang,dict] of Object.entries(dictionaries)) {
 const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
 for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g))assert(fs.existsSync(path.resolve(__dirname,match[1].split(/[?#]/)[0])),'Missing '+match[1]);
 const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'gamelist.js'),'utf8'),context);
-const matches=context.window.GAME_LIST.filter(g=>g.path==='./games/suitcase-story/index.html');assert.equal(matches.length,1);assert.equal(Object.keys(matches[0].locales).length,7);
+const matches=context.window.GAME_LIST.filter(g=>g.path==='./games/suitcase-story/index.html');assert.equal(matches.length,1);assert.equal(Object.keys(matches[0].locales).length,13);
 assert(fs.existsSync(path.resolve(root,matches[0].cover)));
-console.log('Eight complete dictionaries, local resources, lobby registration: passed.');
+console.log('Fourteen complete dictionaries, local resources, lobby registration: passed.');
 
 
 // Regression probes for constraint failures and reversible corrections.
@@ -115,8 +115,8 @@ for(const level of E.levels){
   }
 }
 const entry=JSON.parse(fs.readFileSync(path.join(__dirname,'upgrade-entry.json'),'utf8'));
-assert(entry.description&&Object.keys(entry.locales).length===7);
+assert(entry.description&&Object.keys(entry.locales).length===13);
 for(const lang of Object.keys(dictionaries).filter(lang=>lang!=='zh-CN'))assert(entry.locales[lang]?.description);
 assert.equal(matches[0].color,'#fdf2df');
 assert.equal(matches[0].cover,'./games/suitcase-story/cover-art-v2.webp');
-console.log('Auto-turn, pocket repair and all 285 soluble prefixes, eight proposed descriptions, original cover and color passed.');
+console.log('Auto-turn, pocket repair and all 285 soluble prefixes, fourteen proposed descriptions, original cover and color passed.');

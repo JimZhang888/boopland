@@ -6,6 +6,16 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const name=id=>(id>8?'★ ':'')+t('a'+id%9);
   const num=(v,cap)=>Number.isInteger(v)&&v>=0&&v<=cap;
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    scores:{best:'min'},
+    merge(next,other,before){
+      next.book.forEach((v,i)=>{
+        const count=other.book?.[i],old=before.book?.[i];
+        if(num(count,99999))next.book[i]=Math.min(99999,count+Math.max(0,v-(num(old,99999)?old:0)));
+      });
+    }
+  });
   const key='boopland:kitten-crane:1';
   let book=Array(18).fill(0),best=Array(12).fill(0),record=null,offline=false;
   let game=C.make(),dialog='',tab=0,details=0,lastId='',lastWin=-1,fresh=false;
@@ -13,7 +23,7 @@
   const playable=()=>['aim','carry'].includes(game.phase);
   function read() {
     try {
-      const data=JSON.parse(localStorage.getItem(key));
+      const data=JSON.parse(localProgress.getItem(key));
       if(!data)return;
       book=book.map((_,i)=>num(data.book?.[i],99999)?data.book[i]:0);
       best=best.map((_,i)=>num(data.best?.[i],C.limits[i%4]) && data.best[i]>=C.orders[Math.floor(i/4)][i%4].length?data.best[i]:0);
@@ -47,7 +57,7 @@
     const {machine,order,rack,moves,won,toys,time,x,phase}=game;
     if(phase==='aim'||phase==='reward')record={machine,order,rack,moves,won:[...won],toys:toys.map(({id,x,y})=>({id,x,y})),time,x};
     if(phase==='end')record=null;
-    try {localStorage.setItem(key,JSON.stringify({book,best,record}));offline=false;}
+    try {localProgress.setItem(key,JSON.stringify({book,best,record}));offline=false;}
     catch {offline=true;}
   }
   function el(tag,text='',cls='') {
@@ -68,7 +78,7 @@
   function again() {start(game.machine,game.order,game.rack);}
   function close() {
     if(game.result && dialog!=='result') {open('result');return;}
-    dialog='';sheet.close();stop();last=0;rendered=false;
+    dialog='';sheet.close();stop();last=0;wake();
   }
   function open(kind) {
     stop();dialog=kind;sheet.dataset.page=kind;body.replaceChildren();
@@ -127,7 +137,7 @@
       if(s.result==='win') add(el('p',stars(i)+'  '+t('best',{n:best[i]})),el('small',t('medal')));
       const next=(i+1)%12;
       if(s.result==='clear') add(button(t('next'),()=>start(m,-1,(s.rack+1)%4),'primary'));
-      if(s.result==='win') add(button(t('next'),()=>start(Math.floor(next/4),next%4),'primary'));
+      if(s.result==='win') add(button(next?t('next'):'↻ '+t('challenge')+' 1',()=>start(Math.floor(next/4),next%4),'primary'));
       const row=el('div','','row');
       row.append(button(t('again'),again,s.result==='lost'?'primary':''),button(t('choose'),()=>{tab=m;open('choose')}));
       add(row);
@@ -135,7 +145,7 @@
     if(offline)add(el('small',t('offline')));
     if(!sheet.open)sheet.showModal();
     sheet.scrollTop=0;
-    (body.querySelector('.primary')||body.querySelector('button'))?.focus({preventScroll:true});
+    (kind==='help'?$('close'):body.querySelector('.primary')||body.querySelector('button'))?.focus({preventScroll:true});
   }
   function tabsFocus(i){body.querySelectorAll('.tabs button')[i]?.focus({preventScroll:true});}
   function choose(){tab=game.machine;open('choose');}
@@ -188,11 +198,11 @@
   function action() {
     if(dialog||!loaded||!playable())return;
     stop();if(game.phase==='aim')save();
-    C.action(game);update();rendered=false;
+    C.action(game);update();wake();
   }
   function point(e) {
     const b=glass.getBoundingClientRect();C.move(game,(e.clientX-b.left)*600/b.width);
-    rendered=false;
+    wake();
   }
   function stop() {
     dir=0;held=0;pointer=drag=null;
@@ -200,7 +210,7 @@
   }
   function press(d) {
     if(!playable()||dialog)return;
-    dir=d;held=0;C.move(game,game.goal+dir*6);rendered=false;
+    dir=d;held=0;C.move(game,game.goal+dir*6);wake();
     $(d<0?'left':'right').classList.add('pressed');
   }
   glass.onpointerdown=e=>{
@@ -236,24 +246,32 @@
       e.preventDefault();if(!e.repeat){glass.focus({preventScroll:true});stop();press(k==='ArrowRight'?1:-1);}
     } else if((k===' '||k==='Enter')&&!e.target.closest('button,a')){
       e.preventDefault();if(!e.repeat)action();
-    } else if(k==='Escape'||k==='?')open('help');
-    else if((k==='Home'||k==='End')&&e.target===glass){e.preventDefault();C.move(game,k==='Home'?80:523);rendered=false;}
+    } else if(k==='Escape'||k==='?'){e.preventDefault();open('help')}
+    else if((k==='Home'||k==='End')&&e.target===glass){e.preventDefault();C.move(game,k==='Home'?80:523);wake();}
   });
   window.addEventListener('keyup',e=>{if(e.key.startsWith('Arrow'))stop()});
-  window.addEventListener('blur',stop);
+  let away=false;
+  window.addEventListener('blur',()=>{away=true;stop()});
+  window.addEventListener('focus',()=>{away=false;last=0;wake()});
   window.addEventListener('boopland:languagechange',()=>{lastId='';update();if(dialog)open(dialog);});
   window.addEventListener('pagehide',save);
   document.addEventListener('visibilitychange',()=>{
-    stop();last=0;if(document.hidden)save();
+    stop();last=0;if(document.hidden)save();else wake();
   });
   let last=0,lag=0,loaded=false;
+  let raf=0;
+  function wake(){
+    rendered=false;
+    if(loaded&&!raf&&!away&&!dialog&&!document.hidden)raf=requestAnimationFrame(frame);
+  }
+  reduced.addEventListener('change',wake);
   function frame(now) {
-    requestAnimationFrame(frame);
-    if(dialog||document.hidden){last=0;return;}
+    raf=0;
+    if(away||dialog||document.hidden){last=0;return;}
     const s=game;
     lag+=Math.min((now-(last||now))/1000,.09);last=now;
     if(rendered && !s.machine && !dir && s.phase==='aim' && s.resting && s.t>1 &&
-      Math.abs(s.x-s.goal)+Math.abs(s.v)+Math.abs(s.sv)+Math.abs(s.sway)<.01){lag=0;return;}
+      Math.abs(s.x-s.goal)+Math.abs(s.v)+Math.abs(s.sv)+Math.abs(s.sway)<.01){last=lag=0;return;}
     while(lag>=C.dt){
       lag-=C.dt;
       if(dir && (held+=C.dt)>.14)C.move(s,s.goal+dir*C.dt*(held>.4?315:160));
@@ -274,11 +292,12 @@
       }
     }
     update();Atelier.draw(glass,s,reduced.matches);rendered=true;
+    if(!dialog)raf=requestAnimationFrame(frame);
   }
   const boot=Atelier.ready.then(()=>{
     read();save();loaded=true;update();resize();
     new ResizeObserver(resize).observe($('stage'));window.addEventListener('resize',resize);
-    requestAnimationFrame(frame);
+    wake();
   });
   window.BooplandLoader?.waitFor(boot);
 })();

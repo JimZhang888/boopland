@@ -136,10 +136,12 @@
       const points=[];for(let i=0;i<100;i++){copy.step();if(i%6===0)points.push({x:copy.ball.x,y:copy.ball.y});if(copy.state!=='moving')break;}return points;
     }
   }
-  function cleanSave(raw){
+  function cleanSave(raw, { openCourse = false } = {}){
     const source=raw&&typeof raw==='object'?raw:{};
     const best=LEVELS.map((_,i)=>Number.isInteger(source.best?.[i])&&source.best[i]>0&&source.best[i]<10000?source.best[i]:null);
-    let unlocked=1;while(unlocked<LEVELS.length&&best[unlocked-1]!==null)unlocked++;
+    // In an open session every hole is available, so valid scores may have gaps.
+    let unlocked=openCourse ? LEVELS.length : 1;
+    while(unlocked<LEVELS.length&&best[unlocked-1]!==null)unlocked++;
     // Corrupt or edited saves cannot unlock holes with gaps in the scorecard.
     for(let i=unlocked;i<best.length;i++)best[i]=null;
     const current=clamp(Number.isInteger(source.current)?source.current:0,0,unlocked-1);

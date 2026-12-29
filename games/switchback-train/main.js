@@ -17,22 +17,23 @@
   let transient, clue=0, modal='', page=0, tab=0, finishTimer, lastFocus;
   let sound=true, audio, saved=true, records={}, trips={}, lastWrite='';
 
-  function save() {
+  function save(setting) {
     // The loader can cancel before the artwork decodes and before load().
     if(!s) return;
     trips[index]=path;
     try {
       const data=JSON.stringify({index,trips,records,sound});
       if(data===lastWrite) return;
-      (window.BooplandFeed?.storage??localProgress).setItem(key,data);
+      (window.BooplandFeed?.storage??localProgress).setItem(key,data,setting);
       lastWrite=data;saved=true;
     } catch {saved=false}
   }
   function load() {
     try {
       const data=JSON.parse((window.BooplandFeed?.storage??localProgress).getItem(key));
-      if(valid(data?.index)) {
-        index=data.index;sound=data.sound!==false;
+      if(data) {
+        if(valid(data.index))index=data.index;
+        sound=data.sound!==false;
         routes.forEach((b,i)=>{
           const rec=data.records?.[i], trail=data.trips?.[i];
           if(Number.isInteger(rec)&&rec>=b.par&&rec<=b.limit) records[i]=rec;
@@ -221,7 +222,7 @@
       out+='<button data-index="'+i+'" class="'+(index===i?'selected ':'')+(best?'cleared':'')+'" aria-label="'+run(i)+' · '+t('par')+' '+routes[i].par+(best?' · '+t('best')+' '+best:'')+'">'+
         num(i%half+1)+'<small>'+(best?(medal?icon('star'):'✓')+best:progress?'↳ '+progress:'·')+'</small></button>';
     }
-    return out+'</div><p>'+t('total',{n:count.length,m:half,g:gold})+'</p><p class="note">'+t(tab?'newRoute':'choose')+'</p>';
+    return out+'</div><p>'+t('total',{n:count.length,m:half,g:gold})+'</p><p class="note">'+t(tab?'newRoute':'choose')+'</p>'+(window.BooplandFeed||!saved?note():'');
   }
   function dialogView() {
     let content='';
@@ -280,7 +281,7 @@
   });
   for(const [id,fn] of Object.entries({
     map:()=>show('map'),pause:()=>show('pause'),help:()=>show('guide'),undo:()=>undo(),
-    restart:retry,hint,audio:()=>{sound=!sound;audioLabel();save();effect('tick')}
+    restart:retry,hint,audio:()=>{sound=!sound;audioLabel();save('sound');effect('tick')}
   }))$(id).addEventListener('click',fn);
 
   let press,skipClick=false;

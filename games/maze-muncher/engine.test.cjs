@@ -276,5 +276,5 @@ test('all fourteen dictionaries have identical nonempty keys, interpolation slot
   }
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   for(const match of html.matchAll(/data-i18n(?:-label|-title)?="mazeMuncher\.([^"]+)"/g))assert.ok(keys.includes(match[1]),match[1]);
-  assert.match(html,/src="\.\.\/\.\.\/i18n\.js"/);assert.match(html,/src="\.\.\/\.\.\/analytics\.js"/);
+  assert.match(html,/src="\.\.\/\.\.\/i18n\.js(?:\?v=[\w.-]+)?"/);assert.match(html,/src="\.\.\/\.\.\/analytics\.js(?:\?v=[\w.-]+)?"/);
 });

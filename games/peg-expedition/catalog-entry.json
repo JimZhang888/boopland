@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Hành trình qua đinh",
-      "description": "Nhắm vào một bảng đèn sao, biến mỗi viên đá trúng vào hư hại chiến đấu, và xây dựng túi của bạn trên ba vùng hoang dã."
+      "description": "Ngắm vào bảng đinh ánh sao. Mỗi cú nảy của bi góp sức vào trận đấu. Tùy chỉnh túi thư để vượt ba hồi giữa núi rừng."
     },
     "tr": {
       "title": "Çivili yolculuk",
-      "description": "Yıldızlı bir çubuk tahtayı hedef alın, her mermi vuruşunu savaş hasarına çevirin ve çantanızla üç vahşi bölgeyi keşfedin."
+      "description": "Yıldızlı çivilere nişan al. Bilyenin her çarpışı savaşta etkili. Posta çantanı düzenle ve üç perdede dağları aş."
     },
     "id": {
       "title": "Ekspedisi Pasak",
-      "description": "Arahkan ke papan peg yang berbintang, mengubah setiap batu yang dihantam menjadi kerusakan pertempuran, dan bangun tasmu di tiga wilayah liar."
+      "description": "Bidik papan pasak berbintang. Setiap benturan kelereng memengaruhi pertempuran. Atur isi tas pos dan lintasi pegunungan dalam tiga bab."
     },
     "zh-TW": {
       "title": "釘陣旅人",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Путь среди колышков",
-      "description": "Нацеливайтесь на звездообразную доску, превращайте каждый удар в боевой урон и собирайте свой мешок в трех диких регионах."
+      "description": "Цельтесь в звёздные колышки. Каждый отскок шарика влияет на бой. Соберите почтовую сумку и пройдите три горных края."
     },
     "it": {
       "title": "Viaggio tra i pioli",
-      "description": "Mira a una tavola di peg stellata, trasforma ogni marmo colpito in danni da battaglia e costruisci il tuo sacco in tre regioni selvagge."
+      "description": "Mira ai pioli stellati. Ogni urto della biglia conta in battaglia. Prepara la borsa della posta e attraversa le montagne in tre atti."
     }
   }
 }

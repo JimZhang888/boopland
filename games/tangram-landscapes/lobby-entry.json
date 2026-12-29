@@ -41,15 +41,15 @@
     },
     "vi": {
       "title": "Tranh ghép tangram",
-      "description": "Đặt 24 cảnh lại với nhau hoặc lưu hình dáng của bạn để giải quyết lại."
+      "description": "Ghép bảy mảnh thành 24 bức tranh hoặc tự tạo hình bóng rồi lưu lại để ghép lần sau."
     },
     "tr": {
       "title": "Tangram manzaraları",
-      "description": "24 sahneyi bir araya getirin veya tekrar çözmek için kendi siluetlerinizi kaydedin."
+      "description": "Yedi parçayla 24 manzara oluştur. Kendi silüetlerini de tasarlayıp kaydet ve daha sonra yeniden çöz."
     },
     "id": {
       "title": "Panorama Tangram",
-      "description": "Bergabunglah 24 adegan atau simpan siluetmu sendiri untuk menyelesaikan lagi."
+      "description": "Susun tujuh keping menjadi 24 pemandangan. Buat dan simpan siluetmu sendiri untuk disusun lagi nanti."
     },
     "zh-TW": {
       "title": "七巧山河",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Пейзажи танграма",
-      "description": "Соберите вместе 24 сцены или сохраните свои собственные силуэты, чтобы решить снова."
+      "description": "Сложите 24 пейзажа из семи деталей или придумайте собственные силуэты и сохраните их, чтобы собрать ещё раз."
     },
     "it": {
       "title": "Paesaggi tangram",
-      "description": "Mettere insieme 24 scene o salvare le proprie sagome per risolvere di nuovo."
+      "description": "Componi 24 paesaggi con sette pezzi o crea nuove sagome e salvale per ricomporle quando vuoi."
     }
   }
 }

@@ -1,5 +1,6 @@
 (() => {
  'use strict';
+  const localProgress = window.BooplandProgress({collection:{field:'pieces', limit:24, valid:p=>isPiece(p)}});
  const $=id=>document.getElementById(id), {t}=window.BooplandI18n, feed=window.BooplandFeed;
  const board=$('glass'), ctx=board.getContext('2d'), paint=ChimePaint;
  const limit=(n,min,max)=>Math.max(min,Math.min(max,n)), reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -15,15 +16,20 @@
  let piece=fresh(feed?.pick(8)??0), phase=0, stamp=piece.glass, pieces=[], sound=true, temporary=false;
  let power=0, swing=0, clapper=0, velocity=0, clapperV=0, ringAge=10, ghost=null, drag=null;
  let audio, raf, transform, last=0, clock=0, hits=0, autoBlow=false, pen=false, beforeMix=null;
- function save(){
-  try{(feed?.storage??localStorage).setItem(storeKey,JSON.stringify({piece,pieces,stamp,phase,sound}))}
+ function save(setting){
+  try{(feed?.storage??localProgress).setItem(storeKey,JSON.stringify({piece,pieces,stamp,phase,sound}),setting);temporary=false;}
   catch{temporary=true}
  }
  try{
-  const v=JSON.parse((feed?.storage??localStorage).getItem(storeKey));
-  if(v&&isPiece(v.piece)&&[0,1,2,3].includes(v.phase)&&isIndex(v.stamp)){
-   piece=v.piece;phase=v.phase;power=piece.size;stamp=v.stamp;sound=v.sound!==false;
+  const v=JSON.parse((feed?.storage??localProgress).getItem(storeKey));
+  if(v){
+   sound=v.sound!==false;
    if(Array.isArray(v.pieces))pieces=v.pieces.filter(isPiece).slice(0,24);
+   if(isPiece(v.piece)){
+    piece=v.piece;power=piece.size;
+    stamp=isIndex(v.stamp)?v.stamp:piece.glass;
+    if([0,1,2,3].includes(v.phase))phase=v.phase;
+   }
   }
  }catch{temporary=true}
  function prime(){
@@ -248,6 +254,7 @@
  }
  board.onpointerup=e=>release(e);board.onlostpointercapture=board.onpointercancel=e=>release(e,true);
  board.onkeydown=e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
   if(![' ','Enter'].includes(e.key))return;
   e.preventDefault();if(e.repeat)return;prime();
   if(!phase)autoBlow=true;
@@ -286,12 +293,15 @@
  $('close').onclick=()=>$('book').close();
  $('book').onclose=wake;
  $('undo').onclick=undo;$('next').onclick=next;$('mix').onclick=mix;
- $('sound').onclick=()=>{sound=!sound;if(!sound)audio?.suspend();else{prime();ring(.47);wake()}badge();save()};
- document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){
+ $('sound').onclick=()=>{sound=!sound;if(!sound)audio?.suspend();else{prime();ring(.47);wake()}badge();save('sound')};
+ function visibility(e){
+  if(document.hidden||e.type==='blur'){
    drag=null;ghost=null;autoBlow=false;audio?.suspend();cancelAnimationFrame(raf);raf=null;save()
   }else{if(sound&&audio)prime();wake()}
- });
+ }
+ window.addEventListener('blur',visibility);
+ window.addEventListener('focus',visibility);
+ document.addEventListener('visibilitychange',visibility);
  window.addEventListener('pagehide',save);
  window.addEventListener('boopland:languagechange',()=>{render();if($('book').open)album()});
  new ResizeObserver(resize).observe(board);

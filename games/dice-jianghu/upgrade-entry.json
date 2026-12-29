@@ -23,22 +23,22 @@
       "description": "Quatro dados, seis duelos. Escolha escola e caminho, combine valores baixos e repita desafios com a mesma semente."
     },
     "vi": {
-      "description": "Bốn con số, sáu trận đấu. Chọn một trường và một con đường, biến những cú ném thấp thành combo và chơi lại những thử thách."
+      "description": "Dùng bốn viên xúc xắc vượt sáu ải. Chọn môn phái và lối rẽ, nối chiêu từ điểm thấp rồi thử lại cùng một thế trận."
     },
     "tr": {
-      "description": "Dört zarlar, altı düello. Bir okul ve yol seçin, düşük ruloları kombinasyonlara çevirin ve dağıtılmış denemeleri tekrarlayın."
+      "description": "Dört zarla altı düelloyu geç. Ekolünü ve yolunu seç, düşük zarlarla seri vuruşlar yap. Aynı koşullarda tekrar dene."
     },
     "id": {
-      "description": "Empat dadu, enam duel. Pilih sekolah dan jalur, mengubah gulungan rendah menjadi combo dan bermain ulang percobaan yang ditanam."
+      "description": "Hadapi enam duel dengan empat dadu. Pilih aliran dan rute, rangkai kombo dari angka kecil, lalu coba lagi dengan kondisi yang sama."
     },
     "zh-TW": {
       "description": "四骰闖六關。選流派、走岔路，借小點數打出連招，再用同局試煉挑戰自己。"
     },
     "ru": {
-      "description": "Четыре кости, шесть дуэлей. Выберите школу и путь, превратить низкие броски в комбинации и переиграть сеянные испытания."
+      "description": "Четыре кубика и шесть поединков. Выберите школу и путь, собирайте серии приёмов из малых чисел и повторите испытание в тех же условиях."
     },
     "it": {
-      "description": "Quattro dadi, sei duelli. Scegli una scuola e un percorso, trasforma i lanci bassi in combo e rigioca le prove con i seed."
+      "description": "Quattro dadi, sei duelli. Scegli scuola e percorso, crea combo con i tiri bassi e ripeti la sfida nelle stesse condizioni."
     }
   }
 }

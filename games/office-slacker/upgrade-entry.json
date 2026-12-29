@@ -23,22 +23,22 @@
       "description": "Segure para enrolar e solte no vermelho. Cumpra tarefas e encadeie esquivas no desafio diário."
     },
     "vi": {
-      "description": "Giữ cho tới khi mềm, thả khi đỏ. Thử làm việc văn phòng, tránh kiểm tra liên tục và đánh bại ngày."
+      "description": "Giữ để trốn việc, thả khi đèn đỏ. Đổi bàn, làm nhiệm vụ nhỏ và né các đợt kiểm tra liên tiếp để đạt mục tiêu ngày."
     },
     "tr": {
-      "description": "Gevşemeye kadar tut, kırmızıda bırak. Masa görevleri dene, sırayla kontrollerden kaç ve günlükleri geç."
+      "description": "Kaytarmak için basılı tut, kırmızı ışıkta bırak. Masa değiştir, küçük görevleri tamamla ve denetimlere yakalanmadan günlük hedefe ulaş."
     },
     "id": {
-      "description": "Tahan untuk melepas, lepaskan pada merah. Cobalah tugas meja, menghindari cek berturut-turut dan mengalahkan harian."
+      "description": "Tahan untuk bermalas-malasan, lepas saat lampu merah. Pindah meja, selesaikan tugas kecil dan hindari inspeksi beruntun untuk meraih target harian."
     },
     "zh-TW": {
       "description": "按住摸魚，紅燈鬆手。換工位做小任務，連躲巡查，挑戰每日目標。"
     },
     "ru": {
-      "description": "Держите, пока не расслабитесь, отпустите на красном. Попробуйте стол задачи, уклоняться от проверок в ряд и победить ежедневно."
+      "description": "Зажмите, чтобы отлынивать, и отпустите на красный свет. Меняйте рабочие места, выполняйте задания и избегайте проверок, чтобы достичь цели дня."
     },
     "it": {
-      "description": "Tenere per allentare, rilasciare sul rosso. Prova compiti da scrivania, schivare i controlli in fila e battere il quotidiano."
+      "description": "Tieni premuto per battere la fiacca e rilascia al rosso. Cambia scrivania, svolgi piccoli incarichi e sfuggi ai controlli per centrare l’obiettivo del giorno."
     }
   }
 }

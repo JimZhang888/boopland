@@ -1,12 +1,13 @@
 (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const extraText = {
-    trip: ["旅行衣箱","Travel trunk","旅のトランク","여행 가방","Valise de voyage","Reisekoffer","Maleta de viaje","Mala de viagem", "Đồ đạc du lịch", "Seyahat bagajı", "Bagasi perjalanan", "旅行衣箱", "Дорожный багаж", "Tronco da viaggio"],
-    pack: ["点单品取出，再从列表补齐 8 件。带鞋和连衣裙或上下装。出发后只能重复搭配箱内衣物。","Tap to remove, then pack 8 items including shoes and a dress or separates. Reuse only these pieces on the road.","タップで外し、靴とワンピースか上下を含む8点を選択。旅行中はこの8点を着回します。","눌러 빼고 신발과 원피스 또는 상하의를 포함해 8개를 담으세요. 여행 중에는 이 옷만 입습니다.","Retirez au toucher. Prenez 8 pièces dont chaussures et robe ou haut et bas. Réutilisez-les en voyage.","Antippen zum Entfernen. Packe 8 Teile mit Schuhen und Kleid oder Ober- und Unterteil. Nur diese sind unterwegs verfügbar.","Toca para quitar. Lleva 8 prendas con zapatos y vestido o conjunto. Reutiliza solo esas prendas.","Toque para tirar. Leve 8 peças com sapatos e vestido ou conjunto. Use apenas essas peças na viagem.", "Nhấn để loại bỏ, sau đó gói 8 món đồ bao gồm giày và một chiếc váy hoặc tách biệt. Chỉ dùng lại những mảnh này trên đường.", "Çıkarmak için dokun, sonra ayakkabı ve elbise veya ayrı parçalar dahil 8 parçayı paketle. Yolda sadece bu parçaları tekrar kullan.", "Tap untuk menghilangkan, lalu kemasan 8 item termasuk sepatu dan gaun atau terpisah. Gunakan kembali hanya bagian-bagian ini di jalan.", "點單品取出，再從列表補齊 8 件。帶鞋和連衣裙或上下裝。出發後只能重複搭配箱內衣物。", "Нажмите, чтобы удалить, а затем упаковывать 8 предметов, включая обувь и платье или отдельно. Повторно использовать только эти части на дороге.", "Tocca per rimuovere, poi imballare 8 articoli tra cui scarpe e un vestito o separati. Riutilizzare solo questi pezzi sulla strada."],
-    depart: ["出发","Depart","出発","출발","Partir","Los","Salir","Partir", "Đi thôi", "Git", "Keluar", "出發", "Отъезд", "Partenza"],
-    repack: ["重新装箱","Repack","詰め直す","다시 싸기","Refaire","Neu packen","Rehacer","Refazer", "Đóng gói lại", "Yeniden paketle", "Diterima kembali", "重新裝箱", "Перепаковка", "Riconfezionare"],
-    confirm: ["重新装箱会清空本次三套搭配，保留最高分。继续吗？","Clear these three looks and keep your best score?","最高点を残して3コーデを消しますか？","최고점을 남기고 세 코디를 지울까요?","Effacer les trois tenues en gardant le record ?","Drei Looks löschen und Bestwert behalten?","¿Borrar los tres conjuntos y guardar el récord?","Apagar os três looks e manter o recorde?", "Để xong 3 cái này và giữ điểm số tốt nhất của mình?", "Bu üç bakışı temizleyip en iyi puanını tutabilir misin?", "Menghapus tiga penampilan ini dan menjaga skor terbaikmu?", "重新裝箱會清空本次三套搭配，保留最高分。繼續嗎？", "Очистить эти три вида и сохранить свой лучший результат?", "Cancellare questi tre look e mantenere il vostro punteggio migliore?"],
-    print: ["三联明信片","Triptych","三連ポストカード","세 장 엽서","Carte triptyque","Dreierkarte","Tríptico","Tríptico", "Ba phần", "Triptik", "Kartu pos tripleks", "三聯明信片", "Триптих", "Trittico"]
+    trip: ["旅行衣箱","Travel trunk","旅のトランク","여행 가방","Valise de voyage","Reisekoffer","Maleta de viaje","Mala de viagem", "Vali du lịch", "Seyahat valizi", "Koper perjalanan", "旅行衣箱", "Чемодан", "Valigia da viaggio"],
+    pack: ["点单品取出，再从列表补齐 8 件。带鞋和连衣裙或上下装。出发后只能重复搭配箱内衣物。","Tap to remove, then pack 8 items including shoes and a dress or separates. Reuse only these pieces on the road.","タップで外し、靴とワンピースか上下を含む8点を選択。旅行中はこの8点を着回します。","눌러 빼고 신발과 원피스 또는 상하의를 포함해 8개를 담으세요. 여행 중에는 이 옷만 입습니다.","Retirez au toucher. Prenez 8 pièces dont chaussures et robe ou haut et bas. Réutilisez-les en voyage.","Antippen zum Entfernen. Packe 8 Teile mit Schuhen und Kleid oder Ober- und Unterteil. Nur diese sind unterwegs verfügbar.","Toca para quitar. Lleva 8 prendas con zapatos y vestido o conjunto. Reutiliza solo esas prendas.","Toque para tirar. Leve 8 peças com sapatos e vestido ou conjunto. Use apenas essas peças na viagem.", "Chạm để lấy món đồ ra, rồi chọn từ danh sách cho đủ 8 món. Nhớ mang giày và váy liền hoặc cả áo lẫn quần hay chân váy. Trên đường chỉ dùng đồ trong vali.", "Çıkarmak için dokun, sonra listeden seçerek 8 parçayı tamamla. Ayakkabı ve elbise ya da ayakkabıyla birlikte bir üst ve bir alt gerekli. Yolculukta yalnızca valizdekileri kullanabilirsin.", "Ketuk untuk mengeluarkan barang, lalu pilih dari daftar hingga ada 8 barang. Bawa sepatu serta gaun atau sepasang atasan dan bawahan. Selama perjalanan, hanya isi koper yang bisa dipakai.", "點單品取出，再從列表補齊 8 件。帶鞋和連衣裙或上下裝。出發後只能重複搭配箱內衣物。", "Нажми на вещь, чтобы убрать её, и выбери из списка ровно 8 вещей. Нужны обувь и платье либо обувь, верх и низ. В поездке можно носить только вещи из чемодана.", "Tocca un capo per toglierlo, poi scegline altri fino ad averne 8. Porta scarpe e un vestito oppure scarpe, un top e una gonna o un paio di pantaloni. Potrai usare solo questi capi."],
+    depart: ["出发","Depart","出発","출발","Partir","Los","Salir","Partir", "Lên đường", "Yola çık", "Berangkat", "出發", "В путь", "Parti"],
+    repack: ["重新装箱","Repack","詰め直す","다시 싸기","Refaire","Neu packen","Rehacer","Refazer", "Xếp lại vali", "Valizi yeniden hazırla", "Kemas ulang", "重新裝箱", "Собрать заново", "Rifai la valigia"],
+    confirm: ["重新装箱会清空本次三套搭配，保留最高分。继续吗？","Clear these three looks and keep your best score?","最高点を残して3コーデを消しますか？","최고점을 남기고 세 코디를 지울까요?","Effacer les trois tenues en gardant le record ?","Drei Looks löschen und Bestwert behalten?","¿Borrar los tres conjuntos y guardar el récord?","Apagar os três looks e manter o recorde?", "Xếp lại vali sẽ xóa 3 bộ đồ vừa phối nhưng vẫn giữ điểm cao nhất. Tiếp tục?", "Valizi yeniden hazırlarsan bu üç kombin silinir. En iyi puanın korunur. Devam edilsin mi?", "Mengemas ulang akan menghapus ketiga paduan ini. Skor tertinggi tetap tersimpan. Lanjutkan?", "重新裝箱會清空本次三套搭配，保留最高分。繼續嗎？", "Если собрать чемодан заново, все три образа будут удалены. Рекорд сохранится. Продолжить?", "Rifacendo la valigia perderai i tre abbinamenti. Il record rimarrà salvato. Vuoi continuare?"],
+    print: ["三联明信片","Triptych","三連ポストカード","세 장 엽서","Carte triptyque","Dreierkarte","Tríptico","Tríptico", "Bưu thiếp ba ảnh", "Üçlü kartpostal", "Kartu pos tiga foto", "三聯明信片", "Открытка из трёх фото", "Cartolina con tre foto"]
   };
   BooplandI18n.register('paper-wardrobePlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
     [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
@@ -26,7 +27,7 @@
   const preview=()=>inSeries()?E.seriesResult(state.series,state.outfit,currentTask()):E.evaluate(state.outfit,currentTask());
   const escape=A.escape;
   try {
-    state=E.sanitize(JSON.parse(localStorage.getItem(storageKey)));
+    state=E.sanitize(JSON.parse(pageStorage().getItem(storageKey)));
   }catch{
     state=E.freshState();
     storageOK=false;
@@ -42,7 +43,18 @@
     statusTimer=setTimeout(()=>$('status').classList.remove('shown'),delay);
   }
   function persist(){
-    try{localStorage.setItem(storageKey,JSON.stringify(state));storageOK=true;}
+    try{
+      let current=state;
+      if(state.series.day!==E.localDay()){
+        const other=JSON.parse(pageStorage().getItem(storageKey));
+        if(other?.series?.day===E.localDay()){
+          if(inSeries())return;
+          current={...state,series:other.series};
+        }
+      }
+      pageStorage().setItem(storageKey,JSON.stringify(current));
+      storageOK=true;
+    }
     catch{storageOK=false;status('storageError');}
   }
   function remember(){
@@ -255,7 +267,12 @@
   }
   function todaySeries(){
     const day=E.localDay();
-    return day===state.series.day?state.series:{day,looks:{}};
+    if(day===state.series.day)return state.series;
+    try{
+      const other=JSON.parse(pageStorage().getItem(storageKey));
+      if(other?.series?.day===day)return E.sanitize(other).series;
+    }catch{}
+    return {day,looks:{}};
   }
   function seriesCard(){
     const series=todaySeries(),top=E.seriesPlan(series.day).top;
@@ -283,10 +300,10 @@
   }
   const tripKey=storageKey+'-trip';
   let trip,stop=0,tripURL;
-  try{trip=E.suitcase(state,JSON.parse(localStorage.getItem(tripKey)));}
+  try{trip=E.suitcase(state,JSON.parse(pageStorage().getItem(tripKey)));}
   catch{trip=E.suitcase(state);}
   function saveTrip(){
-    try{localStorage.setItem(tripKey,JSON.stringify(trip));}catch{storageOK=false;}
+    try{pageStorage().setItem(tripKey,JSON.stringify(trip));}catch{storageOK=false;}
   }
   function showTrip(){
     const {ids,started,looks,best}=trip, task=E.tripTasks[stop];
@@ -596,6 +613,14 @@
     if(event.target.closest('[data-next]')){const list=E.tasks.filter(x=>x.type===state.mode),i=list.findIndex(x=>x.id===state.task);selectTask(list[(i+1)%list.length].id);}
   });
 
+  window.BooplandDay?.onChange(()=>{
+    if(modal?.type!=='series'&&!(modal?.type==='tasks'&&modal.mode==='challenge'))return;
+    const choices=()=>document.querySelectorAll('#dialog-content button');
+    const focus=[...choices()].indexOf(document.activeElement);
+    if(modal.type==='series')showSeries();
+    else showTasks('challenge');
+    if(focus>=0)choices()[focus]?.focus();
+  });
   window.addEventListener('boopland:languagechange',()=>{
     $('status').classList.remove('shown');
     renderCategories();renderItems();render();

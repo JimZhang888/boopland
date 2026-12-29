@@ -1,5 +1,20 @@
 (() => {
   'use strict';
+  const localProgress = window.BooplandProgress({
+    merge(next, other, before) {
+      if (other.v!==1) return;
+      rooms.forEach((room,i) => {
+        const old=other.games?.[i], current=next.games[i];
+        if (!old) return;
+        if (JSON.stringify(current)===JSON.stringify(before.games?.[i]) && trace(room,old.trail)) {
+          current.trail=old.trail;
+          current.side=old.side===1?1:0;
+        }
+        if (old.best && (!current.best || old.best.length<current.best.length) &&
+            trace(room,old.best)?.at(-1)?.charCodeAt(0)===0) current.best=old.best;
+      });
+    }
+  });
   const $=id=>document.getElementById(id), ui=window.BooplandI18n, t=ui.t;
   const {room,head,step,solve,legal}=TwinPuzzle, art=TwinArt;
   const rooms=TwinRooms.map(room), total=rooms.length;
@@ -9,7 +24,7 @@
   const storageKey='boopland:twin-snack:v1';
   let storage,store,saveOK=true;
   try {
-    storage=window.BooplandFeed?.storage??localStorage;
+    storage=window.BooplandFeed?.storage??localProgress;
     store=JSON.parse(storage.getItem(storageKey));
   } catch {store=null}
   if(!store || store.v!==1 || !Array.isArray(store.games)) store={v:1,i:0,games:[]};
@@ -42,7 +57,7 @@
   const targets=[7,6,7,5,8,10,10,12,15,15,17,20,9,9,14,15,17,18,16,19,18,18,11,21,13,15,20,23,22,28,16,19,22,24,30,41];
   function save() {
     store.i=index;g.side=side;
-    try{storage.setItem(storageKey,JSON.stringify(store))}
+    try{storage.setItem(storageKey,JSON.stringify(store));saveOK=true;}
     catch{saveOK=false}
   }
   function clear() {

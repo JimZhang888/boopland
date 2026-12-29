@@ -81,7 +81,7 @@ h1 { font:600 clamp(17px,2.3vw,25px)/1.2 "KaiTi","STKaiti",serif; flex:1; margin
 .status { font-size:13px; min-height:3.1em; padding:6px 9px; border-left:2px solid #b29569; margin:0; color:var(--ink); background:linear-gradient(100deg,#ebdfc5a8,#ebdfc520); line-height:1.5; }
 .save-status { font-size:11px; color:var(--soft); margin:0; }
 .save-status::before { content:""; display:inline-block; width:6px; height:6px; margin-right:6px; border:1px solid currentColor; border-radius:50%; vertical-align:1px; }
-dialog { color:var(--ink); width:min(580px,calc(100vw - 28px)); max-height:calc(100dvh - 28px); background:var(--card); border:1px solid #7f8a72; border-radius:16px 10px 14px 9px; box-shadow:5px 7px 0 #48563f26; padding:18px; }
+dialog {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px); color:var(--ink); width:min(580px,calc(100vw - 28px)); max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px); background:var(--card); border:1px solid #7f8a72; border-radius:16px 10px 14px 9px; box-shadow:5px 7px 0 #48563f26; padding:18px; }
 dialog::backdrop { background:#3f4a3559; }
 dialog[open] { display:flex; flex-direction:column; }
 .dialog-header,.dialog-footer { flex-shrink:0; }
@@ -104,7 +104,7 @@ dialog[open] { display:flex; flex-direction:column; }
 .win-card h3 { font-size:19px; margin:6px 0; }.win-card p { font-size:14px; }
 .win-buttons { display:grid; gap:8px; margin:16px auto 4px; max-width:280px; }
 @media (max-width:640px) and (orientation:portrait) {
-  .game-shell { gap:6px; padding:8px 10px; padding-top:max(6px,env(safe-area-inset-top)); padding-bottom:max(8px,env(safe-area-inset-bottom)); }
+  .game-shell { gap:6px; padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)); padding-top:max(6px,env(safe-area-inset-top)); padding-bottom:max(8px,env(safe-area-inset-bottom)); }
   .topbar { gap:6px; }.topbar .back { font-size:12px; max-width:27%; }.top-actions { gap:4px; }h1 { font-size:19px; }
   .workspace { grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) auto; gap:6px; }
   .stats { padding:2px 3px 7px; }.stats span { font-size:11px; }.stats strong { font-size:22px; }
@@ -114,8 +114,8 @@ dialog[open] { display:flex; flex-direction:column; }
   .status { min-height:2.8em; font-size:12px; line-height:1.4; }.save-status { font-size:10px; }
   .actions button { font-size:13px; }
 }
-@media (orientation:landscape) and (max-height:520px) {
-  .game-shell { gap:5px; padding:6px 10px; }.topbar { gap:8px; }h1 { font-size:19px; }.topbar .back { padding:5px 0; }
+@media (orientation:landscape) and (max-height:620px) {
+  .game-shell { gap:5px; padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)); }.topbar { gap:8px; }h1 { font-size:19px; }.topbar .back { padding:5px 0; }
   .workspace { grid-template-columns:minmax(0,1fr) minmax(220px,40%); gap:12px; }
   .side-note { display:none; }.stats { padding:0 3px 5px; }.stats strong { font-size:20px; }.stats span { font-size:10px; }
   .arena { --pad-top:10px; --pad-right:36px; --pad-bottom:10px; --pad-left:10px; }.control-panel { gap:6px; }.status { font-size:12px; min-height:2.8em; }.save-status { font-size:10px; }
@@ -129,7 +129,18 @@ dialog[open] { display:flex; flex-direction:column; }
   .note-copy p { margin:0; }
   #progress-note { margin:0; }
 }
-@media (max-height:520px) { .win-card::before { display:none; } }
+@media (max-height:520px) {
+  .win-card::before { display:none; }
+  dialog:has(.win-card) { padding:10px 14px; max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px); }
+  dialog:has(.win-card) .dialog-header { padding-bottom:4px; }
+  dialog:has(.win-card) .dialog-footer { padding-top:4px; }
+  .dialog-content:has(.win-card) { padding:2px 0 6px; }
+  .win-card { padding:0 6px; }
+  .win-card .win-stars { font-size:30px; margin:0; }
+  .win-card h3 { font-size:17px; margin:2px 0; }
+  .win-card p { margin:4px 0; }
+  .win-card .win-buttons { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:420px; margin:6px auto 0; }
+}
 @media (min-width:641px) and (max-width:899px) and (orientation:portrait) {
   .workspace { grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) auto; }
   .control-panel { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); column-gap:20px; }
@@ -168,3 +179,26 @@ dialog[open] { display:flex; flex-direction:column; }
   .brand h1 { min-width:0; overflow-wrap:anywhere; }
 }
 @media (max-width:365px) { .brand:not(:lang(zh)) svg { display:none; } }
+.dialog-header h2 { min-width: 0; overflow-wrap: anywhere; }
+:root:is(:lang(ru), :lang(tr), :lang(fr)) :is(h1, .side-note h2, .dialog-header h2) { font-family: Georgia, serif; }
+:root:lang(vi) :is(h1, .side-note h2, .dialog-header h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+@media (max-width:480px) and (min-height:521px) and (max-height:690px) {
+  dialog:has(.win-card) { padding:12px; }
+  dialog:has(.win-card) .dialog-header h2 { font-size:20px; line-height:1.12; }
+  .dialog-content:has(.win-card) { padding-block:3px 6px; }
+  .win-card { padding:5px 0 0; }
+  .win-card::before { width:min(100%,32dvh,214px); }
+  .win-card .win-stars { font-size:34px; line-height:1.2; margin:6px 0 2px; }
+  .win-card h3 { margin:3px auto 5px; font-size:17px; }
+  .win-card p { margin:6px 0; }
+  .win-card .win-buttons { grid-template-columns:repeat(2,minmax(0,1fr)); margin:10px auto 0; }
+  .win-card .win-buttons button { padding-inline:5px; overflow-wrap:anywhere; }
+}
+@media (max-width:360px) and (orientation:portrait){
+  .actions { gap:5px; }
+  .actions button { padding-inline:2px; }
+}
+@media (orientation:landscape) and (max-height:620px) and (max-width:760px){
+  .actions { grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
+  .actions button { flex-direction:row; gap:5px; min-height:44px; padding:3px; }
+}

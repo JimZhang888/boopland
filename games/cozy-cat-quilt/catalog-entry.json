@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Đắp chăn cho mèo",
-      "description": "Kéo cái chăn lên trên bụng và chân nhỏ bé. Anh có thể nhốt tám con mèo con và thu thập những bức ảnh lúc ngủ của chúng không?"
+      "description": "Kéo góc chăn lên che bụng và chân mèo. Thử ru cả tám chú trên một giường rồi sưu tầm ảnh mèo ngủ."
     },
     "tr": {
       "title": "Kediyi ört",
-      "description": "Küçük karnını ve pençelerini örtün. Sekiz kedi yavrusunu alıp yatak fotoğraflarını toplayabiliyor musun?"
+      "description": "Battaniyenin ucunu çekip karınları ve patileri ört. Tek yatakta sekiz kediyi uyut ve uyku fotoğraflarını topla."
     },
     "id": {
       "title": "Selimuti Kucing",
-      "description": "Tarik selimut di atas perut dan kaki kecil. Bisakah kau memasukkan delapan kucing dan mengumpulkan foto waktu tidur mereka?"
+      "description": "Tarik sudut selimut untuk menutupi perut dan kaki. Coba tidurkan delapan kucing di satu kasur dan kumpulkan foto mereka saat tidur."
     },
     "zh-TW": {
       "title": "給貓蓋被子",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Укрой котёнка",
-      "description": "Положите одеяло на маленькие животики и лапки. Можете ли вы засунуть в восемь котят и собрать их фото перед сном?"
+      "description": "Подтяни край одеяла, укрой животики и лапки. Уложи спать восемь котят в одной постели и собери их сонные фотографии."
     },
     "it": {
       "title": "Copri i gattini",
-      "description": "Tirare la trapunta sopra piccole pance e zampe. Riesci a mettere otto gattini e a raccogliere le loro foto prima di andare a letto?"
+      "description": "Tira l’angolo della coperta per coprire pance e zampette. Fai addormentare otto gattini nello stesso letto e raccogli le loro foto."
     }
   }
 }

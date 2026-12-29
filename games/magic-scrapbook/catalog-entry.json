@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Sổ dán diệu kỳ",
-      "description": "Đổi một quả chuối thành một chiếc thuyền hay di chuyển một đám mây để cho ánh nắng chiếu vào. Tìm ra cách mới để giải 12 câu đố cắt."
+      "description": "Cắt chuối làm thuyền cho hamster, dời mây cho hoa đón nắng. Thử nhiều lời giải cho 12 trang câu đố."
     },
     "tr": {
       "title": "Sihirli albüm",
-      "description": "Bir muzdan bir tekne yap ya da güneşin ışığının girmesine izin vermek için bir bulutu hareket ettir. 12 kesit bulmacasını çözmek için yeni yolları bul."
+      "description": "Muzu kesip hamstera tekne yap, çiçeğe güneş gelsin diye bulutu çek. 12 bulmaca sayfasında farklı çözümler dene."
     },
     "id": {
       "title": "Album Tempel Ajaib",
-      "description": "Mengubah pisang menjadi perahu atau memindahkan awan untuk membiarkan sinar matahari masuk. Cari cara baru untuk menyelesaikan 12 teka-teki potongan."
+      "description": "Gunting pisang jadi perahu hamster, geser awan agar bunga mendapat sinar matahari. Cari beberapa cara menyelesaikan 12 halaman teka-teki."
     },
     "zh-TW": {
       "title": "萬能剪貼簿",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Волшебный альбом",
-      "description": "Поверните банан в лодку или переместить облако, чтобы солнце в. Найти новые способы решения 12 головоломок вырез."
+      "description": "Вырежи банан для лодки хомяка и сдвинь тучу, чтобы осветить цветок. Найди разные решения на 12 страницах головоломок."
     },
     "it": {
       "title": "Album magico",
-      "description": "Trasforma una banana in una barca o sposta una nuvola per far entrare il sole. Trova nuovi modi per risolvere 12 puzzle di ritaglio."
+      "description": "Ritaglia la banana per farne una barca per il criceto e sposta la nuvola per dare luce al fiore. Cerca soluzioni diverse per 12 pagine di enigmi."
     }
   }
 }

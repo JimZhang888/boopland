@@ -8,11 +8,11 @@
     "de": { "description": "Wische für Folgen und lege zuerst alle Karten ab. Übe 12 Endspiele, spiele drei Pokalrunden oder wechsle beim Nachspielen den Platz." },
     "es": { "description": "Desliza para formar escaleras y termina primero. Prueba 12 finales, una copa de tres rondas y repite desde otro asiento." },
     "pt-BR": { "description": "Deslize para montar sequências e termine primeiro. Treine 12 finais, dispute uma copa de três rodadas e rejogue de outro lugar." },
-    "vi": {"description":"Nhấn để xây dựng và hoàn thành trước. Thử 12 trò cuối cùng, một cốc 3 người và chơi lại từ bất kỳ chỗ nào."},
-    "tr": {"description":"Koşuları inşa etmek ve birinci olmak için kaydır. 12 final oyunu, üçlü kupa ve her yerden tekrarlar deneyin."},
-    "id": {"description":"Swipe untuk membangun run dan selesai pertama. Coba 12 akhir permainan, tiga-deal cangkir dan replays dari kursi mana pun."},
+    "vi": {"description":"Vuốt để chọn dãy bài và tranh hết bài trước hai đối thủ. Luyện 12 thế bài tàn, thi ba ván tính điểm rồi đổi chỗ để thử lại nước quyết định."},
+    "tr": {"description":"Serileri kaydırarak seç, iki rakibinden önce elini bitir. 12 oyun sonunu çöz, üç ellik puan maçına gir ve başka bir koltuktan kritik hamleyi tekrarla."},
+    "id": {"description":"Usap untuk memilih kartu berurutan dan habiskan kartu sebelum dua lawanmu. Latih 12 posisi akhir, adu poin tiga ronde dan ulangi langkah kunci dari kursi lain."},
     "zh-TW": {"description":"滑選連牌，和兩位牌友爭上游。練十二道殘局，打三局積分賽，換座重走關鍵一手。"},
-    "ru": {"description":"Перетащить, чтобы построить запускает и закончить первым. Попробуйте 12 эндшпилей, кубки с тремя раздачами и повторы с любого места."},
-    "it": {"description":"Swipe per costruire corse e finire primo. Prova 12 endgame, una coppa a tre mani e replay da qualsiasi posto."}
+    "ru": {"description":"Проведите по картам, чтобы выбрать ряд, и избавьтесь от руки раньше двух соперников. Решите 12 концовок и сыграйте три раздачи. При разборе смените место."},
+    "it": {"description":"Scorri sulle carte per scegliere una scala e finisci prima dei due rivali. Prova 12 finali, una gara a punti di tre mani e rigioca le mosse da un altro posto."}
   }
 }

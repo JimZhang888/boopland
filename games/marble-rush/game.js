@@ -16,9 +16,25 @@
   const $=id=>document.getElementById(id),canvas=$('game'),art=MarbleArt;
   const t=(key,v)=>BooplandI18n.t('marbleRush.'+key,v);
   const root='boopland-marble-rush-',speeds=[1,2,4,.5];
-  let volatile=false;
-  function read(k){try{return (window.BooplandFeed?.storage ?? localStorage).getItem(root+k);}catch{volatile=true;return null;}}
-  function write(k,v){try{(window.BooplandFeed?.storage ?? localStorage).setItem(root+k,v);}catch{volatile=true;}}
+  const tables=window.BooplandFeed?.storage ?? window.BooplandProgress({
+    settings:{speed:speeds},
+    merge(next,other,before){
+      if(other.version!==1)return;
+      const today='daily-'+dateKey();
+      if(other.active===today&&next.active.startsWith('daily-')&&next.active!==today){
+        Object.assign(next,other);
+        return;
+      }
+      for(const key of Object.keys(next.best)){
+        next.best[key]=Math.max(next.best[key],score(other.best?.[key]));
+        if(other.won?.[key]===true)next.won[key]=true;
+        if(JSON.stringify(next.slots[key])===JSON.stringify(before.slots?.[key]))next.slots[key]=other.slots?.[key];
+      }
+    }
+  });
+  let volatile=false,changingPause=false;
+  function read(k){try{return (k==='tables'?tables:(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage)).getItem(root+k);}catch{volatile=true;return null;}}
+  function write(k,v){try{(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(root+k,v);}catch{volatile=true;}}
   function score(n){return Number.isSafeInteger(n)&&n>0&&n<=1e9?n:0;}
   function load(){
     const out={best:{classic:score(Number(read('best')))},won:{},slots:{},active:'classic',speed:1};
@@ -38,6 +54,16 @@
   }
   let sound=read('sound')!=='off',book=load(),game,modal='',backModal='',replay=null,record=null,playing=false;
   let pointer=null,cancel=false,hold=null,oldTime=0,notice='',noticeUntil=0,bestBefore=0,dirty=true,small=false;
+  let framePending=false;
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  function wake(){
+    if(framePending||document.hidden)return;
+    framePending=true;
+    requestAnimationFrame(frame);
+  }
+  function invalidate(){dirty=true;wake();}
+  motion.addEventListener?.('change',invalidate);
+  art.onReady(invalidate);
   const idFor=(mode,level=0,day=dateKey())=>mode==='goals'?'goals-'+level:mode==='daily'?'daily-'+day:mode;
   const slot=()=>idFor(game.mode,game.level,game.day);
   const title=g=>t(g.mode)+(g.mode==='goals'?' '+(g.level+1):'');
@@ -49,14 +75,23 @@
     if(g.wave>1)return g.wave===2?'hint':'precision';
     return ['pearl','bombHelp','relay','relay','spring','spring','relay','gate','gate','gate','spring','relay'][g.level];
   }
-  function persist(){
+  function pauseTable(){
+    changingPause=true;
+    try{game.pause();}finally{changingPause=false;}
+  }
+  function persist(setting,checkpoint=false){
+    try{
+      if((checkpoint||changingPause) && tables.canCheckpoint?.(root+'tables')===false)return;
+    }catch{volatile=true;return;}
+    volatile=false;
     const key=slot();book.active=key;book.speed=game.speed;
     book.best[key]=Math.max(book.best[key]||0,game.score);
     if(game.mode==='classic')write('best',String(Math.max(book.best[key],score(Number(read('best'))))));
     if(game.state==='over'){
       delete book.slots[key];if(game.reason==='won')book.won[key]=true;
     }else book.slots[key]=game.checkpoint();
-    write('tables',JSON.stringify({...book,version:1}));
+    try{tables.setItem(root+'tables',JSON.stringify({...book,version:1}),setting);}catch{volatile=true;}
+    if(!volatile && notice==='local'){notice='';$('live').textContent='';}
   }
   function switchTo(mode,level=0,fresh=false,day=dateKey()){
     if(game)persist();
@@ -71,9 +106,9 @@
     persist();display();sync();
     if(volatile)toast('local');
   }
-  function toast(key,duration=1.6){notice=key;noticeUntil=performance.now()+duration*1000;$('live').textContent=t(key);dirty=true;}
+  function toast(key,duration=1.6){notice=key;noticeUntil=performance.now()+duration*1000;$('live').textContent=t(key);invalidate();}
   function event(kind,data){
-    art.event(kind,data);dirty=true;
+    art.event(kind,data);invalidate();
     if(kind==='hit')note('hit',Math.floor(game.combo/2)+Math.floor(game.time*3)%3);
     if(kind==='bomb')note('bomb');
     if(kind==='pickup')note('pickup');
@@ -102,10 +137,13 @@
     const node=$(id);
     if(node.hidden!==value)node.hidden=value;
   }
+  function updateScore(g){
+    label('score',g.score);label('best',Math.max(book.best[slot()]||0,game.score));
+  }
   function sync(){
     const g=replay||game,shot=g.state==='volley',aim=!modal&&!replay&&g.state==='aim';
-    const key=slot(),active=!!replay;
-    label('score',g.score);label('best',Math.max(book.best[key]||0,game.score));
+    const active=!!replay;
+    updateScore(g);
     label('wave',g.wave+(g.limit?'/'+g.limit:''));label('balls',g.count);
     label('mode',active?t('review'):title(g));
     label('energy-number',g.energy+'%');attr('energy-track','aria-valuenow',g.energy);
@@ -134,7 +172,7 @@
       $('seek').value=g.tick;
       hide('review',true);
     }
-    $('controls').classList.toggle('viewing',active);dirty=true;
+    $('controls').classList.toggle('viewing',active);invalidate();
   }
   function el(tag,text,cls){
     const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;
@@ -155,21 +193,23 @@
     $('start').textContent=t(next?'nextLevel':over?'retry':modal==='paused'?'resume':'close');
     $('start').onclick=()=>{
       unlock();
-      if(next)switchTo('goals',game.level+1,true);
+      if(next)switchTo('goals',game.level+1);
       else if(over)restart();else close();
     };
     if(tables){
       const choices=el('div','','choices');
       for(const m of modes){
-        const key=idFor(m);
+        // The pearl table opens the first unfinished board. Its badge describes all boards.
+        const openLevel=m==='goals'?levels.findIndex((_,i)=>!book.won[idFor(m,i)]):0;
+        const key=idFor(m,Math.max(0,openLevel));
+        const complete=m==='goals'?openLevel<0:book.won[key];
         const b=button(t(m),()=>{
-          if(m==='goals'){const i=levels.findIndex((_,n)=>!book.won[idFor('goals',n)]);switchTo('goals',Math.max(0,i));return;}
-          if(key===slot()&&game.state!=='over')resume();else switchTo(m);
+          if(key===slot()&&game.state!=='over')resume();else switchTo(m,Math.max(0,openLevel));
         });
         b.dataset.mode=m;b.setAttribute('aria-current',String(m===game.mode));
         const detail=m==='classic'?t('safe'):m==='goals'?levels.filter((_,i)=>book.won[idFor(m,i)]).length+' / '+levels.length:
           (m==='daily'?dateKey().slice(5)+' · ':'')+t('turns',{n:m==='daily'?6:8})+' · '+(m==='daily'?5500:7500);
-        b.append(el('span',detail+(book.slots[key]&&key!==slot()?' · '+t('saved'):'')+(book.won[key]?' ✓':'')));choices.append(b);
+        b.append(el('span',detail+(book.slots[key]&&key!==slot()?' · '+t('saved'):'')+(complete?' ✓':'')));choices.append(b);
       }
       body.append(choices);add(t('choose')+' · '+t('target'));
       const grid=el('div','','levels');
@@ -209,7 +249,7 @@
     if(replay||modal===which)return;
     cancelInput();backModal=game.state==='over'?'over':game.state==='paused'?'paused':'';
     modal=which;
-    if(!['paused','over'].includes(game.state))game.pause();
+    if(!['paused','over'].includes(game.state))pauseTable();
     display();sync();
   }
   function close(){
@@ -219,7 +259,7 @@
   }
   function resume(){
     modal='';backModal='';display();unlock();
-    if(game.state==='paused')game.pause();
+    if(game.state==='paused')pauseTable();
     canvas.focus({preventScroll:true});sync();
   }
   function restart(){switchTo(game.mode,game.level,true,game.day);}
@@ -256,7 +296,7 @@
   };
   $('speed').onclick=()=>{
     const g=replay||game;g.speed=speeds[(speeds.indexOf(g.speed)+1)%speeds.length];
-    if(!replay)persist();sync();
+    if(!replay)persist('speed');sync();
   };
   $('recall').onclick=()=>game.recall();
   $('fury').onclick=()=>{unlock();if(game.toggleFury()){notice='';persist();sync();canvas.focus({preventScroll:true});}};
@@ -265,7 +305,7 @@
     cancelInput();unlock();canvas.focus({preventScroll:true});game.fire();
   }
   $('fire').onclick=launch;
-  function cancelInput(){pointer=null;hold=null;cancel=false;dirty=true;}
+  function cancelInput(){pointer=null;hold=null;cancel=false;invalidate();}
   function aim(e){
     const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
     cancel=y>=FLOOR||x<0||x>W||y<0;
@@ -337,10 +377,17 @@
     cancelInput();
     if(replay){playing=false;sync();}
     else if(!modal)open('paused');
-    audio?.suspend().catch(()=>{});oldTime=0;persist();
+    audio?.suspend().catch(()=>{});oldTime=0;persist(null,true);
   }
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)autoPause();else oldTime=0;});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)autoPause();else {oldTime=0;invalidate();}});
   window.addEventListener('blur',autoPause);window.addEventListener('pagehide',autoPause);
+  window.BooplandDay?.onChange(()=>{
+    if(modal!=='tables')return;
+    const choices=()=>document.querySelectorAll('#overlay button');
+    const focus=[...choices()].indexOf(document.activeElement);
+    display(false);
+    if(focus>=0)choices()[focus]?.focus();
+  });
   window.addEventListener('boopland:languagechange',()=>{sync();if(modal)display(false);});
   function resize(){
     const r=$('stage').getBoundingClientRect(),s=Math.min(r.width/W,r.height/H);
@@ -353,6 +400,7 @@
   new ResizeObserver(resize).observe($('stage'));resize();
   let lastUI=0,lastRender=0;
   function frame(now){
+    framePending=false;
     const dt=oldTime?Math.min((now-oldTime)/1000,.08):0;oldTime=now;
     if(!document.hidden){
       const g=replay||game;
@@ -368,7 +416,10 @@
       }
       const live=!modal&&(replay?playing:g.state==='volley'||g.state==='settle');
       if(live&&now-lastUI>=55){sync();lastUI=now;}
-      if(dirty||live||!modal&&now-lastRender>80){
+      else if(live)updateScore(g); // Keep the score in step with the on-board combo.
+      if(notice&&now>=noticeUntil){notice='';dirty=true;}
+      const ambient=!motion.matches||art.hasEffects();
+      if(dirty||live||!modal&&ambient&&now-lastRender>80){
         const elapsed=Math.min(.1,(now-lastRender)/1000);dirty=false;lastRender=now;
         const alert=danger(g),wide=$('tips').offsetWidth>0;
         const head=replay?t('review')+' · '+(g.tick*STEP).toFixed(2)+' s · +'+(g.score-record.before.score):
@@ -379,11 +430,12 @@
           alert?t('dangerHint'):g.mode==='classic'?t('safe'):wide?t('aim'):t('brief'+hint(g));
         art.draw(g,modal?0:elapsed,{head,foot,small,alert,review:!!replay,buddy:$('buddy').offsetWidth>0,now:now/1000});
       }
+      if(!modal&&(live||ambient||hold||notice))wake();
+      else oldTime=0;
     }
-    requestAnimationFrame(frame);
   }
   if (window.BooplandFeed) book.active = "goals-" + window.BooplandFeed.pick(levels.length);
   const [mode,index]=book.active.split('-');
   switchTo(mode,mode==='goals'?Number(index):0);
-  requestAnimationFrame(frame);
+  wake();
 })();

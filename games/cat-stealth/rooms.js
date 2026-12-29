@@ -1,15 +1,17 @@
 (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const P=PawRooms, rooms=P.rooms, $=id=>document.getElementById(id);
   const t=(key,args)=>BooplandI18n.t('catStealth.'+key,args);
   const key='boopland-cat-rooms-v2', grid=$('grid'), sheet=$('sheet');
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-  let save,canSave=true;
-  try {
-    const raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
-    save=P.clean(raw);
-    if(!raw)save.classic=CatStealth.cleanSave(JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem('boopland-cat-stealth-v1'))).unlocked>0;
-  } catch {save=P.clean()}
+  let raw,canSave=true;
+  try { raw=JSON.parse(pageStorage().getItem(key)); }
+  catch { /* A truncated room book must not hide a valid classic save. */ }
+  const {save,pack}=P.notebook(raw);
+  if(!raw)try {
+    save.classic=CatStealth.cleanSave(JSON.parse(pageStorage().getItem('boopland-cat-stealth-v1'))).unlocked>0;
+  } catch { /* Classic progress is independent. */ }
   if (window.BooplandFeed) save.index = save.unlocked = window.BooplandFeed.pick(rooms.length);
   let index=save.index, level=rooms[index], path=save.path, frames=P.replay(level,path);
   let aim=false, showRoutes=true, hint='', notice='', frame=0, kind='', recording=null, timer=0;
@@ -31,7 +33,7 @@
       save.unlocked=Math.max(save.unlocked,Math.min(index+1,rooms.length-1));
       save.index=Math.min(index+1,rooms.length-1);save.path='';
     }
-    try {(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(save));canSave=true}catch{canSave=false}
+    try {pageStorage().setItem(key,JSON.stringify(pack()));canSave=true}catch{canSave=false}
   }
   function draw(t=1,from=null,action='') {
     if(!grid.width||$('rooms').hidden)return;
@@ -219,7 +221,7 @@
       const won=type==='won', stars=P.stars(level,s);
       const image=document.createElement('img');image.src=won?'./cat.webp':'./keeper.webp';image.alt='';page.append(image);
       if(won)para('★'.repeat(stars)+'☆'.repeat(3-stars),'medals');
-      para(won?index===23?t('allDone',{stars:total()}):t('wonNote'):t('miss'),'lead');
+      para(won?index===23&&save.best.every(Boolean)?t('allDone',{stars:total()}):t('wonNote'):t('miss'),'lead');
       if(won){
         para((s.yarn?'✓ ':'○ ')+t('wool')+'   ·   '+(s.turn<=level.par?'✓ ':'○ ')+t('steps')+' '+s.turn+'/'+level.par);
         para((window.BooplandFeed?.saveNote ?? t(canSave?'saved':'noSave')));

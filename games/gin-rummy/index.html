@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#f5f3eb">
   <meta name="description" data-i18n-content="description" content="在纸间收集顺子与同点数组，和电脑玩一局轻松的金拉米。">
   <title data-i18n="title">金拉米 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="4"></script>
   <link rel="icon" href="./cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
   <link rel="stylesheet" href="../../assets/pencil-suits.css">
-  <link rel="stylesheet" href="./style.css?v=4">
+  <link rel="stylesheet" href="./style.css?v=afad514dc473">
   <div class="game-shell">
     <header class="topbar">
       <a class="back-link" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">←</span><span data-i18n="common.back"></span></a>
@@ -72,7 +72,7 @@
       </section>
       <section class="hand-area" data-i18n-label="yourHand">
         <div class="hand-heading"><div><strong data-i18n="yourHand"></strong><span id="hand-guide" class="meld-key"></span></div><div class="deadwood-badge"><span id="deadwood-label" data-i18n="deadwood"></span><strong id="deadwood">0</strong></div></div>
-        <div id="hand" class="hand"></div>
+        <div id="hand" data-drag-input="click" class="hand"></div>
       </section>
       <div class="status-line"><span class="status-dot" aria-hidden="true"></span><p id="status" role="status" aria-live="polite"></p></div>
       <nav class="actions" data-i18n-label="actions">
@@ -85,9 +85,9 @@
   <dialog id="dialog" aria-labelledby="dialog-title">
     <div class="dialog-sheet"><header class="dialog-header"><h2 id="dialog-title"></h2><button id="close-dialog" class="icon-button" data-i18n-label="close">×</button></header><div id="dialog-content"></div><div id="dialog-actions"></div><a class="dialog-back" href="../../games.html" data-i18n="common.back"></a></div>
   </dialog>
-  <script src="../../i18n.js"></script>
-  <script src="./translations.js?v=4"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="./translations.js?v=9ec3467c3458"></script>
   <script src="./engine.js?v=4"></script>
-  <script src="./game.js?v=4"></script>
+  <script src="./game.js?v=54efc5422796"></script>
 </body>
 </html>

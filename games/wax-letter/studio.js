@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const localProgress = window.BooplandProgress({collection:{field:'album', limit:18, id:s=>s.seed, valid:s=>valid(s)}});
   const $=id=>document.getElementById(id);
   const game=$('desk'),ctx=game.getContext('2d'),dialog=document.querySelector('dialog');
   const A=WaxArt, t=(key,args)=>BooplandI18n.t('wax-letter.'+key,args);
@@ -24,14 +25,14 @@
   let s=fresh(window.BooplandFeed?.pick(themes.length)??0),album=[],viewing=null;
   let temporary=false;
   try{
-    const storage=window.BooplandFeed?.storage??localStorage;
+    const storage=window.BooplandFeed?.storage??localProgress;
     const data=JSON.parse(storage.getItem(key));
     if(valid(data?.draft))s=data.draft;
     if(Array.isArray(data?.album))album=data.album.filter(valid).slice(0,18);
   }catch{temporary=true;}
   function save(){
     try{
-      const storage=window.BooplandFeed?.storage??localStorage;
+      const storage=window.BooplandFeed?.storage??localProgress;
       storage.setItem(key,JSON.stringify({album,draft:s}));
       temporary=false;
     }catch{temporary=true;}
@@ -228,6 +229,7 @@
   }
   game.onpointerup=game.onpointercancel=game.onlostpointercapture=end;
   game.onkeydown=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
     if(e.repeat||!['Enter',' '].includes(e.key)||locked()||gesture)return;
     e.preventDefault();
     if(board().step===0)place();
@@ -285,7 +287,7 @@
   function renderBook(){
     const id=++renderId,pending=[];
     $('pages').replaceChildren();
-    $('note').textContent=!album.length?t('empty'):feed?.saveNote||(temporary?t('temporary'):t('stored'));
+    $('note').textContent=!album.length?[t('empty'),(feed??window.BooplandStorage)?.saveNote].filter(Boolean).join(' · '):feed?.saveNote||(temporary?t('temporary'):t('stored'));
     for(const [i,letter] of album.entries()){
       const b=document.createElement('button'),canvas=thumbnails.get(letter)||A.surface(350,221);
       if(!thumbnails.has(letter))pending.push(()=>{

@@ -170,7 +170,7 @@ h2{font-size:clamp(21px,4vmin,28px);padding:0 43px;overflow-wrap:anywhere}
 .duet img{width:30%;height:min(17vh,128px)}
 .duet img:nth-child(2){height:min(10vh,75px)}
 @media(hover:hover){
-  button:not(:disabled):not(:active):hover,a:hover{transform:translateY(-2px)}
+  button:not(:disabled):not(:active):hover,a:hover{filter:brightness(.96) saturate(1.12)}
   .plate:not(:disabled):hover{outline:2px solid var(--tint);outline-offset:-2px;background-color:#fff9e3}
   .tools button:hover,.home:hover{background:#e3e6d6}
 }
@@ -334,3 +334,4 @@ h2{font-size:clamp(21px,4vmin,28px);padding:0 43px;overflow-wrap:anywhere}
   .step .icon{width:15px}
   .mistake{font-size:14px}
 }
+:root:lang(vi) { --sketch: "Palatino Linotype", "Times New Roman", serif; }

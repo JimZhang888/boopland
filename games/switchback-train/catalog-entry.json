@@ -45,16 +45,16 @@
       "description": "A cada pintinho, o trem cresce e a cauda vira a frente. Leve todos à estação amarela pelo caminho mais curto."
     },
     "vi": {
-      "title": "Đuôi xe dẫn đầu",
-      "description": "Mỗi cô gái thêm một chiếc xe và đặt đuôi trước. Tìm đường ngắn nhất trở lại trạm vàng."
+      "title": "Đuôi tàu dẫn đầu",
+      "description": "Mỗi gà con lên tàu sẽ thêm một toa và đuôi tàu trở thành đầu tàu. Đón đủ gà rồi về ga vàng theo đường ngắn nhất."
     },
     "tr": {
-      "title": "Arka taraf önde",
-      "description": "Her kız bir araba ekleyip kuyruğunu öne koyar. Sarı istasyona en kısa yolu bul."
+      "title": "Son vagon önde",
+      "description": "Her civciv trene bir vagon ekler ve son vagon başa geçer. Tüm civcivleri alıp en kısa yoldan sarı istasyona dön."
     },
     "id": {
-      "title": "Ekor Jadi Depan",
-      "description": "Setiap gadis menambahkan mobil dan meletakkan ekor di depan. Cari jalan terpendek kembali ke stasiun kuning."
+      "title": "Gerbong Jadi Lokomotif",
+      "description": "Setiap anak ayam yang naik menambah satu gerbong. Gerbong paling belakang menjadi lokomotif. Jemput semua lalu kembali ke stasiun kuning lewat rute terpendek."
     },
     "zh-TW": {
       "title": "車尾變車頭",
@@ -62,11 +62,11 @@
     },
     "ru": {
       "title": "Хвост впереди",
-      "description": "Каждая телка добавляет машину и ставит хвост вперед. Найти кратчайший путь обратно к желтой станции."
+      "description": "Подбери цыплёнка, и поезд станет на вагон длиннее, а хвост поедет первым. Собери всех и вернись на жёлтую станцию кратчайшим путём."
     },
     "it": {
-      "title": "La coda guida",
-      "description": "Ogni pulcino aggiunge una macchina e mette la coda davanti. Trova il modo più breve per tornare alla stazione gialla."
+      "title": "L’ultimo vagone in testa",
+      "description": "Ogni pulcino aggiunge un vagone e la coda diventa la testa del treno. Raccoglili tutti e torna alla stazione gialla per la via più breve."
     }
   }
 }

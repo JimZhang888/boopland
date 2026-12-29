@@ -5,26 +5,46 @@
   document.querySelectorAll('svg:not([xmlns])').forEach(svg=>{
     svg.setAttribute('viewBox','0 0 32 32');svg.setAttribute('aria-hidden','true');
   });
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    merge(next,other){
+      Trails.forEach(({cap},i)=>{
+        const ink=other.best?.[i];
+        if(Number.isInteger(ink)&&ink>=12&&ink<=cap&&(!next.best[i]||ink<next.best[i])){
+          next.best[i]=ink;
+          next.routes[i]=Array.isArray(other.routes?.[i])?other.routes[i]:null;
+        }
+      });
+    }
+  });
   const key='boopland:puppy-shelter:1';
   let best=Array(Trails.length).fill(null),index=0,furthest=0;
   const records=Array(Trails.length).fill(null);
   try {
-    const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
-    if(Array.isArray(data?.best)) {
-      data.best.slice(0,Trails.length).forEach((v,i)=>{
-        if(i===furthest&&Number.isInteger(v)&&v>=12&&v<=Trails[i].cap) {
-          const route=data.routes?.[i];
-          if(Array.isArray(route)&&route.length>=2&&route.length<=512&&route.every(p=>
-            Number.isFinite(p?.x)&&Number.isFinite(p?.y)&&p.x>=5&&p.x<=535&&p.y>=5&&p.y<=495)&&
-              Math.abs(Shelter.length(route)-v)<=1.01)records[i]=route;
-          best[i]=v;furthest=Math.min(i+1,Trails.length-1);
+    const data=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(key));
+    if(Array.isArray(data?.best)||Array.isArray(data?.routes)) {
+      Trails.forEach((l,i)=>{
+        let value=data.best?.[i];
+        const route=data.routes?.[i];
+        const points=Array.isArray(route)&&route.length>=2&&route.length<=512&&route.every(p=>
+          Number.isFinite(p?.x)&&Number.isFinite(p?.y)&&p.x>=5&&p.x<=535&&p.y>=5&&p.y<=495);
+        const length=points?Shelter.length(route):0;
+        if(!Number.isInteger(value)||value<12||value>l.cap) {
+          // A surviving stroke can prove its own score. Replay only orphaned strokes.
+          if(length<12||length>l.cap+.01||route.some(p=>Shelter.blocked(p,l)))return;
+          const world=Shelter.world(l,route);
+          while(!world.result)Shelter.tick(world);
+          if(world.result.kind!=='safe')return;
+          value=Math.min(l.cap,Math.ceil(length-1e-6));
         }
+        if(points&&Math.abs(length-value)<=1.01)records[i]=route;
+        best[i]=value;furthest=Math.min(i+1,Trails.length-1);
       });
       index=Number.isInteger(data.at)?clamp(data.at,0,furthest):furthest;
     }
   } catch { /* Continue in memory if browser storage is blocked or damaged. */ }
   function save(at=index) {
-    try {(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({best,at,routes:records}));} catch {}
+    try {(window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify({best,at,routes:records}));} catch {}
   }
   const state={level:Trails[index],pts:[],world:null,preview:null,cursor:null,block:''};
   let active=null,used=0,hint=0,speed=1,prevTime=0,carry=0,book='',message='',expires=0,newBest=false;
@@ -60,7 +80,7 @@
     if(hint)return t(l.tip);
     return t(({0:'draw',5:'both',6:'roll',9:'pin2',10:'pin1',12:'rain',13:'jet',23:'both'})[index]||'draw');
   }
-  function say(key) {message=key;expires=performance.now()+1850;refresh()}
+  function say(key) {message=key;expires=performance.now()+1850;refresh();wake()}
   function write(sel,s) {if($(sel).textContent!==String(s))$(sel).textContent=s}
   function clock() {
     const left=Shelter.duration-(state.world?.step||0)*Shelter.dt;
@@ -112,6 +132,7 @@
   function openBook(mode) {
     if(active!==null)reset(index,true);
     book=mode;fillBook();dialog.showModal();
+    if(mode==='help')dialog.querySelector('.reading').scrollTop=0;
   }
   $('#close').onclick=()=>dialog.close();
   dialog.onclose=()=>{prevTime=0;render()};
@@ -166,7 +187,7 @@
       pts.push({x:a.x+(p.x-a.x)*portion,y:a.y+(p.y-a.y)*portion});
     }
     if(used>=level.cap-.001)state.block='empty';
-    refresh();
+    refresh();wake();
   }
   function finish() {
     active=null;state.cursor=null;
@@ -196,7 +217,7 @@
     if(active===e.pointerId)reset(index,true);
   });
   canvas.oncontextmenu=e=>e.preventDefault();
-  canvas.onblur=()=>{if(active==='key')reset(index,true);state.cursor=null};
+  canvas.onblur=()=>{if(active==='key')reset(index,true);state.cursor=null;wake()};
   window.addEventListener('keydown',e=>{
     if(dialog.open||e.altKey||e.metaKey||e.ctrlKey)return;
     if(e.key==='Escape'||e.key.toLowerCase()==='r'){reset(index,true);return}
@@ -216,9 +237,17 @@
     }
     render();
   });
-  function render() {Paper.draw(state,performance.now())}
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let away=false,raf=0,timer=0;
+  function wake(){
+    clearTimeout(timer);
+    if(!raf&&!away&&!document.hidden&&!dialog.open)raf=requestAnimationFrame(frame);
+  }
+  function render() {Paper.draw(state,performance.now());wake()}
+  reduced.addEventListener('change',wake);
   function frame(time) {
-    if(!document.hidden&&!dialog.open) {
+    raf=0;
+    if(!away&&!document.hidden&&!dialog.open) {
       if(message&&time>expires){message='';refresh()}
       if(state.world&&!result()) {
         carry+=prevTime?Math.min(90,time-prevTime)*speed/1000:0;
@@ -238,17 +267,21 @@
       }
       Paper.draw(state,time);
       prevTime=time;
+      if(state.world&&!result())wake();
+      else if(!reduced.matches)timer=setTimeout(wake,28);
+      else if(message)timer=setTimeout(wake,Math.max(0,expires-time));
     }
-    requestAnimationFrame(frame);
   }
-  function suspend() {prevTime=0;if(active!==null)reset(index,true)}
+  function suspend() {prevTime=0;if(active!==null)reset(index,true);wake()}
   document.addEventListener('visibilitychange',suspend);
+  window.addEventListener('blur',()=>{away=true;suspend()});
+  window.addEventListener('focus',()=>{away=false;prevTime=0;wake()});
   window.addEventListener('pagehide',suspend);
   window.addEventListener('boopland:languagechange',refresh);
   new ResizeObserver(()=>{Paper.resize();render()}).observe($('#stage'));
   const start=Paper.ready.then(()=>{
     if (window.BooplandFeed) index = furthest = window.BooplandFeed.pick(Trails.length);
-  Paper.resize();reset();requestAnimationFrame(frame);
+    Paper.resize();reset();
   });
   window.BooplandLoader?.waitFor(start);
 })();

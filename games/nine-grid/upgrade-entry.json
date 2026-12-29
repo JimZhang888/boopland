@@ -8,11 +8,11 @@
     "de": { "description": "Wähle deine Figur, rette Wesen mit Tau und baue dein Lager aus. Fünf Waldkarten führen zu drei Enden." },
     "es": { "description": "Elige viajero, rescata criaturas con rocío y mejora el campamento. Cinco tableros y tres finales." },
     "pt-BR": { "description": "Escolha seu viajante, salve criaturas com orvalho e amplie o acampamento. Cinco tabuleiros e três finais." },
-    "vi": {"description":"Chọn một người du lịch, cứu sinh vật với sương mù và xây trại trên năm mạng lưới nhánh với ba kết thúc."},
-    "tr": {"description":"Bir yolcu seç, dumanla yaratıkları kurtar ve üç sonlu beş dallı çizgi üzerinde kamp kur."},
-    "id": {"description":"Pilih seorang penjelajah, penyelamatan makhluk dengan debu dan membangun kamp di lima grid bercabang dengan tiga akhir."},
+    "vi": {"description":"Chọn bạn đồng hành qua năm tầng ô vuông 3×3. Hứng sương cứu sinh vật, dựng trại và khám phá các lối rẽ dẫn đến ba kết thúc."},
+    "tr": {"description":"Yol arkadaşını seç ve 3×3 kareli beş katı keşfet. Çiy toplayarak canlıları kurtar, kamp kur ve farklı yollardan üç sona ulaş."},
+    "id": {"description":"Pilih teman perjalanan untuk menjelajahi lima lantai berpola 3×3. Kumpulkan embun, selamatkan makhluk dan dirikan kemah. Cari tiga akhir di jalur bercabang."},
     "zh-TW": {"description":"選旅伴走五層九宮格，採露解救生靈，建營地、走岔路，探尋三種結局。"},
-    "ru": {"description":"Выберите путешественника, спасайте существа росой и постройте лагерь на пяти разветвленных сетях с тремя концовками."},
+    "ru": {"description":"Выберите спутника и пройдите пять этажей с полями 3×3. Собирайте росу, спасайте существ, стройте лагерь и ищите пути к трём концовкам."},
     "it": {"description":"Scegli un viaggiatore, salva le creature con la rugiada e costruisci un campo su cinque griglie ramificate con tre finali."}
   }
 }

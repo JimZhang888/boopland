@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="road-scroll.title">卷走一条路</title>
-<script src="../../game-loader.js?v=2" data-scripts="3" data-random-start></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="6" data-random-start></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="paper.css?v=8c7e28013230">
+<link rel="stylesheet" href="../../assets/puzzle-workshop.css?v=ae7dbc62a192">
 <div class="shell">
 <header><a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><path d="M4 13L15 3L26 13M7 10V24H12V17H18V24H23V10" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/></svg></a><h1 data-i18n="road-scroll.title">卷走一条路</h1><button id="packs" data-i18n-title="road-scroll.advanced"></button><button id="help" data-i18n-label="road-scroll.help" data-i18n-title="road-scroll.help">?</button></header>
 <div class="table">
@@ -16,12 +17,12 @@
 <span class="steps"><small data-i18n="road-scroll.moves"></small> <b id="moves"></b></span>
 <span data-i18n-title="road-scroll.target" class="steps"><i>★</i> <b id="par"></b></span>
 <button id="route" class="steps" data-i18n-title="road-scroll.record"><small data-i18n="road-scroll.best"></small> <b id="best"></b></button></div>
-<main><svg id="board" viewBox="0 0 420 380" data-i18n-label="road-scroll.title" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"></svg></main>
+<main><svg id="board" viewBox="0 0 420 380" data-i18n-label="road-scroll.title" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round" data-drag-input="pointer"></svg></main>
 <aside><div id="message" role="status"></div><div id="actions"></div>
 <div class="tools"><button id="undo"><span>↶</span><em data-i18n="road-scroll.undo"></em></button><button id="redo"><span>↷</span><em data-i18n="road-scroll.redo"></em></button><button id="hint"><span>✧</span><em data-i18n="road-scroll.hint"></em></button><button id="reset"><span>↻</span><em data-i18n="road-scroll.again"></em></button></div>
 </aside></div>
 </div>
 <dialog aria-labelledby="headline"><div class="modal"><div class="title"><h2 id="headline"></h2><button id="close" data-i18n-label="road-scroll.close">×</button></div><div id="detail"></div></div></dialog>
-<script src="../../i18n.js"></script><script src="words.js"></script><script src="game.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="words.js?v=ad92bf4603a2"></script><script src="../../assets/game-progress.js?v=0e5e654076b3"></script><script src="../../assets/puzzle-shelves.js?v=f1b391c1a971"></script><script src="../../assets/puzzle-workshop.js?v=4858c71088ba"></script><script src="game.js?v=6ce37fc0a87c"></script>
 </body>
 </html>

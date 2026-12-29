@@ -7,9 +7,10 @@
     story = serial === 435;
   const extraCount = 15;
   const text = {
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripristina'],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     free: [
@@ -21,18 +22,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -59,12 +60,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -75,12 +76,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -123,12 +124,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -139,16 +140,16 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
     title: [
@@ -176,12 +177,124 @@
       'Zeichne zwei Flossen. Links größer lenkt nach rechts, näher am Schwanz wird die Kurve enger. Schwimme durch Reifen und sammle deine Fische.',
       'Dibuja aletas. Una izquierda mayor gira a la derecha. Cerca de la cola giran más. Atraviesa los aros y colecciona peces.',
       'Desenhe nadadeiras. Uma esquerda maior vira à direita. Perto da cauda, vira mais. Passe pelos aros e colecione peixes.',
-      "Vẽ một cái vây ở mỗi bên. Một cái vây lớn hơn ở bên trái sẽ quay về bên phải. Vây gần đuôi quay nhanh hơn. Bơi qua vòng và thu thập cá của bạn.",
-      "Her iki tarafa birer yüzgeç çizin. Daha büyük sol yüzgeç sağa döner. Kuyruğa yakın yüzgeçler daha hızlı döner. Koltukların arasından yüz ve balıklarını topla.",
-      "Gambarkan sirip di setiap sisi. Sirip kiri yang lebih besar berputar ke kanan. Sirip dekat ekor berputar lebih cepat. Berenang melalui lingkaran dan mengumpulkan ikan Anda.",
+      "Vẽ một chiếc vây mỗi bên thân cá. Vây trái càng lớn, cá càng rẽ phải. Vây gần đuôi giúp cá ngoặt gấp hơn. Cho cá bơi qua vòng rồi lưu vào bộ sưu tập.",
+      "İki yüzgeç çiz. Büyük sol yüzgeç balığı sağa döndürür. Kuyruğa yakın yüzgeçle daha keskin dön. Halkalardan geçip balığını kaydet.",
+      "Gambar dua sirip ikan. Sirip kiri yang besar membuatnya belok kanan. Dekat ekor, belokannya makin tajam. Lewati lingkaran dan simpan ikanmu.",
       "在魚身兩側各畫一片鰭。左鰭越大越往右拐，靠尾巴轉得更急。試遊穿環，收藏自己的小魚。",
-      "Нарисуйте по плавнику с каждой стороны. Большой левый плавник поворачивает направо. Плавники у хвоста поворачиваются быстрее. Плыть через обруч и собирать рыбу.",
-      "Disegna una pinna su ogni lato. Una pinna sinistra più grande gira a destra. Le pinne vicino alla coda girano più velocemente. Nuotare attraverso cerchi e raccogliere il pesce.",
+      "Нарисуйте рыбке два плавника. Чем больше левый, тем сильнее она поворачивает вправо. Ближе к хвосту поворот круче. Проплывите сквозь кольца и сохраните рыбку.",
+      "Disegna due pinne. Una sinistra più grande fa virare a destra. Più vicina alla coda, più stretta la curva. Attraversa i cerchi e salva il pesce.",
+    ],
+    tankGuide: [
+      "点一条鱼单独看，点水面回到鱼群。",
+      "Tap a fish to watch it alone. Tap the water to see the whole school.",
+      "魚をタップして1匹だけ観察。水面をタップすると全員に戻ります。",
+      "물고기를 누르면 한 마리만 보여요. 물을 누르면 모두 돌아와요.",
+      "Touchez un poisson pour l’isoler. Touchez l’eau pour revoir le banc.",
+      "Tippe einen Fisch an, um ihn einzeln zu sehen. Tippe ins Wasser für den Schwarm.",
+      "Toca un pez para verlo solo. Toca el agua para ver el grupo.",
+      "Toque num peixe para vê-lo sozinho e na água para rever o cardume.",
+      "Chạm vào một chú cá để ngắm riêng. Chạm mặt nước để xem cả đàn.",
+      "Bir balığa dokunup onu tek başına izle. Tüm balıklar için suya dokun.",
+      "Ketuk ikan untuk melihatnya sendiri. Ketuk air untuk melihat semua ikan.",
+      "點一條魚單獨看，點水面回到魚群。",
+      "Коснитесь рыбки, чтобы рассмотреть её, и воды, чтобы увидеть всю стаю.",
+      "Tocca un pesce per vederlo da solo e l’acqua per rivedere il banco.",
+    ],
+    tankKeys: [
+      "空格暂停或继续，左右键换鱼，A 看全部。按 Esc 回到画布。",
+      "Space pauses or resumes. Left and right switch fish, A shows all and Esc returns to your drawing.",
+      "スペースで一時停止と再開、左右で魚を切り替え、Aで全員。Escでお絵描きに戻ります。",
+      "스페이스로 멈추거나 다시 시작해요. 좌우 키로 물고기를 바꾸고 A로 모두 봐요. Esc로 그림에 돌아가요.",
+      "Espace met en pause ou reprend. Gauche et droite changent de poisson, A montre le banc, Échap revient au dessin.",
+      "Leertaste pausiert oder setzt fort. Links und rechts wechseln den Fisch. A zeigt alle, Esc führt zurück zum Bild.",
+      "Espacio pausa o reanuda. Izquierda y derecha cambian de pez, A muestra todos y Esc vuelve al dibujo.",
+      "Espaço pausa ou retoma. Esquerda e direita trocam de peixe. A mostra todos e Esc volta ao desenho.",
+      "Phím cách để tạm dừng hoặc tiếp tục. Trái phải để đổi cá. A xem cả đàn, Esc quay lại tranh.",
+      "Boşluk tuşu duraklatır veya sürdürür. Sol ve sağ okla balık değiştir. A tümünü gösterir, Esc çizime döner.",
+      "Spasi untuk jeda atau lanjut. Kiri dan kanan mengganti ikan, A menampilkan semua, Esc kembali ke gambar.",
+      "空白鍵暫停或繼續，左右鍵換魚，A 看全部。按 Esc 回到畫布。",
+      "Пробел ставит на паузу и продолжает. Стрелки влево и вправо меняют рыбку, A показывает всех, Esc возвращает к рисунку.",
+      "La barra spaziatrice ferma o riprende. Sinistra e destra cambiano pesce, A li mostra tutti ed Esc torna al disegno.",
+    ],
+    pauseTank: [
+      "暂停",
+      "Pause",
+      "一時停止",
+      "일시 정지",
+      "Pause",
+      "Pause",
+      "Pausa",
+      "Pausar",
+      "Tạm dừng",
+      "Duraklat",
+      "Jeda",
+      "暫停",
+      "Пауза",
+      "Pausa",
+    ],
+    nextFish: [
+      "下一条",
+      "Next fish",
+      "次の魚",
+      "다음 물고기",
+      "Poisson suivant",
+      "Nächster Fisch",
+      "Otro pez",
+      "Próximo peixe",
+      "Cá tiếp theo",
+      "Sonraki balık",
+      "Ikan berikut",
+      "下一條",
+      "Другая рыбка",
+      "Altro pesce",
+    ],
+    allFish: [
+      "看全部",
+      "All fish",
+      "みんな",
+      "모두 보기",
+      "Le banc",
+      "Alle Fische",
+      "Ver todos",
+      "Ver todos",
+      "Cả đàn",
+      "Tümü",
+      "Semua",
+      "看全部",
+      "Вся стая",
+      "Vedi tutti",
+    ],
+    oneFish: [
+      "收藏更多小鱼，就能看它们一起游。",
+      "Save more fish to watch them swim together.",
+      "魚を増やすと一緒に泳ぐ姿が見られます。",
+      "물고기를 더 저장하면 함께 헤엄쳐요.",
+      "Gardez d’autres poissons pour les voir nager ensemble.",
+      "Speichere mehr Fische, um sie zusammen schwimmen zu sehen.",
+      "Guarda más peces para verlos nadar juntos.",
+      "Salve mais peixes para vê-los nadando juntos.",
+      "Lưu thêm cá để xem chúng bơi cùng nhau.",
+      "Daha çok balık kaydedip onları birlikte izle.",
+      "Simpan ikan lain untuk melihat mereka berenang bersama.",
+      "收藏更多小魚，就能看牠們一起游。",
+      "Сохраните ещё рыбок, чтобы они плавали вместе.",
+      "Salva altri pesci per vederli nuotare insieme.",
+    ],
+    keys: [
+      "1、2 选左右鳍根，3、4 选已有的鳍柄。按住空格用方向键画或拖，Shift 微调。M 镜像，C 换色。水道上用数字转向，B 返回。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "1 and 2 aim at the fin roots, 3 and 4 at their handles. Hold Space and use arrows to draw or drag. Shift for precision, M to mirror, C for color. In the course, numbers turn and B goes back. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "1・2でひれの根元、3・4で取っ手へ。スペースと矢印で描く・引く。Shiftで微調整、Mで反転、Cで色。コースでは数字で方向転換、Bで戻る。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "1·2는 지느러미 시작점, 3·4는 손잡이예요. 스페이스를 누른 채 방향키로 그리거나 끌어요. Shift는 미세 조정, M은 대칭, C는 색이에요. 물길에서는 숫자로 돌고 B로 돌아와요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "1 et 2 visent la base des nageoires, 3 et 4 les poignées. Maintenez Espace avec les flèches pour dessiner ou glisser. Maj affine, M reflète et C colore. Dans le parcours, chiffres pour tourner, B pour revenir. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "1 und 2 wählen die Flossenansätze, 3 und 4 die Griffe. Mit Leertaste und Pfeilen zeichnen oder ziehen. Umschalt für Feinarbeit, M spiegelt, C färbt. Im Parcours lenken die Zahlen, B geht zurück. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "1 y 2 apuntan a la base de las aletas, 3 y 4 a las asas. Mantén Espacio y usa flechas para dibujar o arrastrar. Mayús afina, M refleja y C cambia el color. En el circuito gira con números y vuelve con B. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "1 e 2 vão à base das barbatanas, 3 e 4 às alças. Segure Espaço e use as setas para desenhar ou arrastar. Shift ajusta, M espelha e C muda a cor. No percurso, vire com os números e volte com B. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "1 và 2 đến gốc vây, 3 và 4 đến tay nắm. Giữ phím cách và dùng phím mũi tên để vẽ hoặc kéo. Shift chỉnh nhẹ, M lật đối xứng, C đổi màu. Trên đường bơi, phím số đổi hướng, B quay lại. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "1 ve 2 yüzgeç köklerine, 3 ve 4 tutamaçlara gider. Boşluk tuşunu basılı tutup oklarla çiz veya sürükle. Shift ince ayar yapar, M yansıtır, C rengi değiştirir. Parkurda sayılarla dön, B ile geri gel. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "1 dan 2 menuju pangkal sirip, 3 dan 4 ke pegangan. Tahan Spasi dan gunakan panah untuk menggambar atau menyeret. Shift untuk langkah kecil, M untuk mencerminkan, C untuk warna. Di lintasan, belok dengan angka dan kembali dengan B. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "1、2 選左右鰭根，3、4 選已有的鰭柄。按住空白鍵用方向鍵畫或拖曳，Shift 微調。M 鏡像，C 換色。水道上用數字轉向，B 返回。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "1 и 2 выбирают основания плавников, 3 и 4 — ручки. Зажмите пробел и рисуйте или тяните стрелками. Shift уменьшает шаг, M отражает, C меняет цвет. На трассе цифры задают поворот, B возвращает назад. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "1 e 2 puntano alla base delle pinne, 3 e 4 alle maniglie. Tieni premuta la barra spaziatrice e usa le frecce per disegnare o trascinare. Maiusc per la precisione, M per riflettere, C per il colore. Sul percorso usa i numeri per girare e B per tornare. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
     ],
     guide: [
       '从鱼身向外划出弧线，松手会封口。左右都画好后看左上角的虚线预报。两鳍越大游得越远，尽量穿过每个环的中心。',
@@ -192,12 +305,12 @@
       'Ziehe Bögen vom Körper weg. Beim Loslassen schließen sich die Flossen. Die Vorschau oben links zeigt die Route. Große Flossen kommen weiter. Ziele in die Mitte.',
       'Traza un arco desde el cuerpo y suelta. Mira la ruta arriba a la izquierda. Las aletas grandes llegan más lejos. Apunta al centro.',
       'Trace um arco saindo do corpo e solte. Veja a trajetória no alto à esquerda. Nadadeiras grandes vão mais longe. Mire no centro.',
-      "Vây lưng hơi cong ra khỏi cơ thể và thả ra để đóng mỗi vây. Theo dõi bản xem trước chấm ở trên bên trái. Vây lớn đi xa hơn. Đánh vào trung tâm.",
-      "Vücudun dışından bir yayı çek ve her yüzgeci kapatmak için bırak. Sol üstteki noktalı önizlemeyi izleyin. Daha büyük yüzgeçler daha uzaklara gider. Merkezleri hedef al.",
-      "Busur keluar dari tubuh dan lepaskan untuk menutup setiap sirip. Ikuti pratinjau bertitik di kiri atas. Sirip yang lebih besar bergerak lebih jauh. Arahkan ke pusat.",
+      "Vẽ một đường cong từ thân cá ra ngoài. Khi thả tay, nét vẽ tự khép lại. Vẽ đủ hai vây rồi xem đường bơi dự kiến ở góc trên trái. Vây càng lớn, cá bơi càng xa. Hãy đi qua tâm từng vòng.",
+      "Gövdenin dışına doğru bir yay çiz. Bırakınca şekil kapanır. İki yüzgeci de çizince sol üstteki kesikli rotaya bak. Yüzgeçler büyüdükçe balık daha uzağa gider. Her halkanın merkezini hedefle.",
+      "Buat garis lengkung dari badan ke luar. Bentuknya menutup saat dilepas. Setelah kedua sirip selesai, periksa perkiraan jalur di kiri atas. Makin besar sirip, makin jauh ikan berenang. Bidik pusat setiap lingkaran.",
       "從魚身向外劃出弧線，鬆手會封口。左右都畫好後看左上角的虛線預報。兩鰭越大遊得越遠，儘量穿過每個環的中心。",
-      "Сдвинуть плавники в сторону от тела и отпустить, чтобы закрыть каждый плавник. Следуйте пунктирному предварительному просмотру в верхнем левом углу. Большие плавники путешествуют дальше. Цель в центре.",
-      "Arco fuori dal corpo e rilasciare per chiudere ogni pinna. Segui l'anteprima tratteggiata in alto a sinistra. Le pinne più grandi viaggiano più lontano. Mirare per i centri.",
+      "Проведите дугу от туловища наружу. Когда отпустите, контур замкнётся. Нарисуйте оба плавника и посмотрите на пунктир слева вверху. Чем крупнее плавники, тем дальше плывёт рыбка. Цельтесь в центр каждого кольца.",
+      "Traccia un arco dal corpo verso l’esterno. La pinna si chiude quando rilasci. Disegnale entrambe e guarda la traiettoria tratteggiata in alto a sinistra. Pinne grandi fanno andare più lontano. Punta al centro di ogni cerchio.",
     ],
     fin: [
       '从鱼身往外画一道弧线，当作鱼鳍。',
@@ -208,12 +321,12 @@
       'Zeichne einen Flossenbogen vom Körper weg.',
       'Dibuja un arco desde el cuerpo para la aleta.',
       'Desenhe uma nadadeira em arco a partir do corpo.',
-      "Vẽ một cái vây cong ra khỏi cơ thể.",
-      "Vücudundan eğri bir yüzgeç çıkar.",
-      "Gambarkan sirip melengkung keluar dari tubuh.",
+      "Vẽ một nét cong từ thân cá ra ngoài để tạo vây.",
+      "Bir yüzgeç için gövdeden dışarı doğru yay çiz.",
+      "Gambar lengkungan dari badan ke luar untuk membuat sirip.",
       "從魚身往外畫一道弧線，當作魚鰭。",
-      "Нарисуйте изогнутый плавник, выходящий из тела.",
-      "Disegna una pinna curva fuori dal corpo.",
+      "Проведите дугу от туловища наружу, чтобы получился плавник.",
+      "Traccia un arco dal corpo verso l’esterno per creare una pinna.",
     ],
     one: [
       '再画另一边，或点镜像补齐。',
@@ -224,12 +337,12 @@
       'Zeichne die andere Seite oder spiegle sie.',
       'Dibuja el otro lado o usa Espejo.',
       'Desenhe o outro lado ou toque em Espelhar.',
-      "Vẽ bên kia hoặc nhấn Gương.",
-      "Diğer tarafı çiz veya Ayna'ya dokunun.",
-      "Gambar sisi lain atau tekan Cermin.",
+      "Vẽ vây bên kia hoặc nhấn Đối xứng.",
+      "Diğer yüzgeci çiz veya Aynala’ya dokun.",
+      "Gambar sirip satunya atau ketuk Cerminkan.",
       "再畫另一邊，或點映象補齊。",
-      "Нарисуйте другую сторону или нажмите зеркало.",
-      "Disegna l'altro lato o tocca Specchio.",
+      "Нарисуйте второй плавник или нажмите «Отразить».",
+      "Disegna l’altra pinna o premi Specchia.",
     ],
     two: [
       '看左上角的泳迹。想右转就画大左鳍。',
@@ -240,12 +353,12 @@
       'Sieh die Vorschau. Links größer für eine Rechtskurve.',
       'Mira la ruta. Agranda la izquierda para girar a la derecha.',
       'Veja a rota. Aumente a esquerda para virar à direita.',
-      "Xem đoạn phim. Mở rộng vây trái để quay phải.",
-      "Önizlemeyi izle. Sağ dönmek için sol yüzgeci büyüt.",
-      "Lihatlah previewnya. Memperbesar sirip kiri untuk belok kanan.",
+      "Xem đường bơi ở góc trên trái. Muốn rẽ phải, hãy vẽ vây trái lớn hơn.",
+      "Sol üstteki rotaya bak. Sağa dönmek için sol yüzgeci büyüt.",
+      "Lihat jalur di kiri atas. Perbesar sirip kiri untuk belok kanan.",
       "看左上角的泳跡。想右轉就畫大左鰭。",
-      "Смотрите предварительный просмотр. Увеличьте левый плавник для правого поворота.",
-      "Guarda l'anteprima. Ingrandisci la pinna sinistra per una svolta a destra.",
+      "Путь виден слева вверху. Чтобы повернуть вправо, увеличьте левый плавник.",
+      "Guarda il percorso in alto a sinistra. Ingrandisci la pinna sinistra per virare a destra.",
     ],
     shift: [
       '拖双箭头挪动鱼鳍，越靠尾巴转弯越急。',
@@ -256,12 +369,12 @@
       'Ziehe die Pfeile. Nahe am Schwanz wird die Kurve enger.',
       'Arrastra las flechas. Cerca de la cola, el giro se cierra.',
       'Arraste as setas. Perto da cauda, a curva fica mais fechada.',
-      "Kéo mũi tên đôi. Vây gần đuôi quay nhanh hơn.",
-      "İkili okları çek. Kuyruğa yakın yüzgeçler daha hızlı döner.",
-      "Seret panah ganda. Sirip dekat ekor berputar lebih cepat.",
+      "Kéo mũi tên hai đầu để dịch vây. Càng gần đuôi, cá càng ngoặt gấp.",
+      "Çift oku sürükleyerek yüzgeci taşı. Kuyruğa yaklaştıkça dönüş keskinleşir.",
+      "Geser sirip lewat panah ganda. Makin dekat ke ekor, makin tajam belokannya.",
       "拖雙箭頭挪動魚鰭，越靠尾巴轉彎越急。",
-      "Перетащите двойные стрелки. Плавники у хвоста поворачиваются быстрее.",
-      "Trascinare le doppie frecce. Le pinne vicino alla coda girano più velocemente.",
+      "Потяните за двойную стрелку. Чем ближе плавник к хвосту, тем круче поворот.",
+      "Trascina la doppia freccia per spostare la pinna. Più è vicina alla coda, più stretta è la curva.",
     ],
     extra: [
       '上下拖鱼鳍上的双箭头可调整位置。收藏后，从作品册打开鱼缸就能一起游。',
@@ -272,17 +385,17 @@
       'Verschiebe Flossen mit den Pfeilen. Sichere deine Fische und öffne das Aquarium in der Galerie.',
       'Mueve las aletas con las flechas. Guarda tus peces y abre la pecera en la galería.',
       'Mova as nadadeiras pelas setas. Salve os peixes e abra o aquário na galeria.',
-      "Kéo mũi tên trên vây để di chuyển chúng. Giữ cá của anh, sau đó mở cái bể từ hành lang.",
-      "Yönlerini hareket ettirmek için okları çek. Balıklarınızı saklayın, sonra galeriden tankınızı açın.",
-      "Seret panah pada sirip untuk memindahkan mereka. Simpan ikanmu, lalu buka tangki dari galeri.",
+      "Kéo mũi tên trên vây lên xuống để đổi vị trí. Lưu cá rồi mở bể cá trong bộ sưu tập để xem chúng cùng bơi.",
+      "Yüzgeçteki çift oku yukarı veya aşağı sürükle. Balıklarını kaydet, sonra birlikte yüzmelerini izlemek için albümden akvaryumu aç.",
+      "Seret panah ganda ke atas atau bawah untuk menggeser sirip. Simpan ikan lalu buka akuarium di galeri untuk melihat mereka berenang bersama.",
       "上下拖魚鰭上的雙箭頭可調整位置。收藏後，從作品冊開啟魚缸就能一起遊。",
-      "Перетащите стрелки на ласты, чтобы переместить их. Держите рыбу, а затем откройте аквариум из галереи.",
-      "Trascinare le frecce sulle pinne per spostarli. Tenere il pesce, quindi aprire il serbatoio dalla galleria.",
+      "Перемещайте плавники вверх и вниз за двойную стрелку. Сохраните рыбок и откройте аквариум в альбоме, чтобы посмотреть, как они плавают вместе.",
+      "Trascina su o giù la doppia freccia per spostare la pinna. Salva i pesci e apri l’acquario nell’album per vederli nuotare insieme.",
     ],
-    mirror: ['镜像', 'Mirror', '反転', '대칭', 'Miroir', 'Spiegeln', 'Espejo', 'Espelhar', "Gương", "Ayna", "Cermin", "映象", "Зеркало", "Specchio"],
-    swim: ['试游', 'Swim', '泳ぐ', '헤엄', 'Nager', 'Schwimmen', 'Nadar', 'Nadar', "Bơi đi", "Yüzme", "Berenang", "試遊", "Плавание", "Nuotare"],
-    exhibit: ['鱼缸', 'Fish tank', '水槽', '어항', 'Aquarium', 'Aquarium', 'Pecera', 'Aquário', "Hồ cá", "Balık tank", "Akuarium ikan", "魚缸", "Аквариум", "Serbatoio di pesci"],
-    redo: [
+    mirror: ['镜像', 'Mirror', '反転', '대칭', 'Miroir', 'Spiegeln', 'Espejo', 'Espelhar', "Đối xứng", "Aynala", "Cerminkan", "映象", "Отразить", "Specchia"],
+    swim: ['试游', 'Swim', '泳ぐ', '헤엄', 'Nager', 'Schwimmen', 'Nadar', 'Nadar', "Bơi thử", "Yüzdür", "Coba berenang", "試遊", "Пробный заплыв", "Prova di nuoto"],
+    exhibit: ['鱼缸', 'Fish tank', '水槽', '어항', 'Aquarium', 'Aquarium', 'Pecera', 'Aquário', "Bể cá", "Akvaryum", "Akuarium", "魚缸", "Аквариум", "Acquario"],
+    redrawHint: [
       '重画一侧就能改变路线，左右一样大能游直。',
       'Redraw one side to turn. Equal fins swim straight.',
       '片側を描き直そう。同じ大きさなら直進。',
@@ -291,12 +404,12 @@
       'Ändere eine Seite. Gleiche Flossen schwimmen geradeaus.',
       'Cambia un lado. Aletas iguales nadan recto.',
       'Mude um lado. Nadadeiras iguais seguem reto.',
-      "Vẽ lại một bên để quay. Vây ngang bơi thẳng.",
-      "Dönmek için bir tarafı yeniden çiz. Eşit yüzgeçler doğru yüzer.",
-      "Gambar ulang satu sisi untuk berputar. Sirip yang sama berenang lurus.",
+      "Vẽ lại một vây để đổi hướng. Hai vây bằng nhau giúp cá bơi thẳng.",
+      "Rotayı değiştirmek için bir yüzgeci yeniden çiz. Eş yüzgeçler düz götürür.",
+      "Gambar ulang satu sirip untuk mengubah arah. Sirip simetris membuat ikan lurus.",
       "重畫一側就能改變路線，左右一樣大能遊直。",
-      "Перерисуйте одну сторону, чтобы повернуть. Равные плавники плавают прямо.",
-      "Ridisegna un lato per girare. Le pinne uguali nuotano dritte.",
+      "Перерисуйте один плавник, чтобы изменить путь. Симметричные плавники ведут прямо.",
+      "Ridisegna una pinna per cambiare rotta. Con pinne simmetriche il pesce va dritto.",
     ],
     far: [
       '差一点够到最远的环。试试把两边画大些。',
@@ -307,14 +420,14 @@
       'Fast! Vergrößere beide für mehr Reichweite.',
       'Casi. Agranda las dos para llegar más lejos.',
       'Quase! Aumente as duas para ir mais longe.',
-      "Gần xong rồi. Mở rộng cả hai vây để đi xa hơn.",
-      "Neredeyse geldik. Daha fazla ulaşmak için iki yüzgeci de genişlet.",
-      "Hampir sampai. Memperbesar kedua sirip untuk mencapai lebih jauh.",
+      "Cá chưa chạm tới vòng cuối. Thử vẽ cả hai vây to hơn.",
+      "Son halkaya yetişemedin. İki yüzgeci de büyütmeyi dene.",
+      "Lingkaran terakhir belum terjangkau. Coba perbesar kedua sirip.",
       "差一點夠到最遠的環。試試把兩邊畫大些。",
-      "Почти готово. Увеличьте оба плавника, чтобы добраться дальше.",
-      "Ci siamo quasi. Allarga entrambe le pinne per raggiungere più lontano.",
+      "До дальнего кольца чуть не хватило. Увеличьте оба плавника.",
+      "Manca poco all’ultimo cerchio. Prova a ingrandire entrambe le pinne.",
     ],
-    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Chính", "Ana bölüm", "Utama", "主線", "Сюжет", "Storia"],
+    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Màn chính", "Ana oyun", "Utama", "主線", "Основные", "Principali"],
     revise: [
       '打开副本',
       'Edit a copy',
@@ -325,16 +438,16 @@
       'Editar copia',
       'Editar cópia',
       "Sửa bản sao",
-      "Bir kopyayı düzenleyin",
-      "Sunting salinan",
+      "Kopyayı düzenle",
+      "Edit salinan",
       "開啟副本",
-      "Редактирование копии",
-      "Modificare una copia",
+      "Изменить копию",
+      "Modifica una copia",
     ],
-    guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Hướng dẫn", "Kılavuz", "Panduan", "參考", "Правила", "Guida"],
+    guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Mẫu", "Örnek", "Contoh", "參考", "Образец", "Modello"],
     exit: ['返回', 'Back', '戻る', '뒤로', 'Retour', 'Zurück', 'Volver', 'Voltar', "Về", "Geri", "Kembali", "返回", "Назад", "Indietro"],
     test: ['试一试', 'Test', '試す', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Thử", "Dene", "Uji", "試一試", "Проверить", "Prova"],
-    branch: ['回旋水道', 'Slalom', '回遊', '회전', 'Slalom', 'Slalom', 'Eslalon', 'Slalom', "Chọc kim", "Slam", "Jarum", "迴旋水道", "Слалом", "Agugliatura"],
+    branch: ['回旋水道', 'Slalom', '回遊', '회전', 'Slalom', 'Slalom', 'Eslalon', 'Slalom', "Đường lượn", "Slalom", "Jalur berliku", "迴旋水道", "Слалом", "Slalom"],
     rules: [
       '画好双鳍后点航线。每段点一次切换左转、直游、右转。鱼鳍面积差决定每次能转多急。虚线穿过每个环后试游。',
       'Draw both fins. Open the course and tap each segment to steer left, straight or right. Fin imbalance sets turn strength. Guide the dots through every hoop.',
@@ -344,14 +457,14 @@
       'Zeichne Flossen. Tippe auf die Abschnitte für links, gerade oder rechts. Ungleiche Flossen machen engere Kurven. Triff alle Reifen.',
       'Dibuja aletas. En la ruta toca cada tramo para girar o seguir recto. La diferencia de tamaño ajusta el giro. Pasa todos los aros.',
       'Desenhe nadadeiras. Na rota toque nos trechos para virar ou seguir reto. A diferença de tamanho ajusta a curva. Passe pelos aros.',
-      "Kéo cả hai vây. Mở đường và nhấn vào mỗi phần để lái trái, thẳng hay phải. Không cân bằng vây tạo ra lực quay. Đưa chấm qua từng vòng.",
-      "İki yüzgeci de çek. Kursu açın ve sol, doğru veya sağa dönmek için her bölüme dokunun. Fin dengesizliği dönme gücünü belirler. Noktaları her halkanın içine yönlendir.",
-      "Tarik kedua siripnya. Buka jalur dan tekan setiap segmen untuk mengemudi kiri, lurus atau kanan. Fin ketidakseimbangan menetapkan kekuatan putar. Panduan titik-titik melalui setiap hoop.",
+      "Vẽ hai vây rồi nhấn Lộ trình. Chạm vào từng đoạn để đổi giữa rẽ trái, bơi thẳng và rẽ phải. Hai vây càng chênh lệch, cá càng ngoặt gấp. Khi nét đứt qua đủ các vòng, hãy bơi thử.",
+      "İki yüzgeci de çiz ve Rota’ya dokun. Her bölümde düz, sol veya sağ yönü seç. Yüzgeçler arasındaki fark arttıkça dönüş keskinleşir. Kesikli çizgi bütün halkalardan geçince balığı yüzdür.",
+      "Gambar kedua sirip lalu ketuk Rute. Ketuk tiap segmen untuk memilih kiri, lurus atau kanan. Selisih ukuran sirip menentukan tajamnya belokan. Coba berenang setelah garis putus-putus melewati semua lingkaran.",
       "畫好雙鰭後點航線。每段點一次切換左轉、直遊、右轉。魚鰭面積差決定每次能轉多急。虛線穿過每個環後試遊。",
-      "Нарисуйте обе плавники. Откройте курс и нажмите каждый сегмент, чтобы управлять влево, прямо или вправо. Дисбаланс плавника устанавливает прочность поворота. Руководство точек через каждый обруч.",
-      "Disegna entrambe le pinne. Apri il percorso e tocca ogni segmento per sterzare a sinistra, dritto o destra. Lo squilibrio delle pinne imposta la forza di svolta. Guida i punti attraverso ogni cerchio.",
+      "Нарисуйте оба плавника и нажмите «Маршрут». Нажимайте на участки, чтобы выбрать поворот влево, вправо или движение прямо. Чем больше разница между плавниками, тем круче поворот. Когда пунктир пройдёт через все кольца, запускайте заплыв.",
+      "Disegna le due pinne e premi Rotta. Tocca ogni tratto per andare a sinistra, dritto o a destra. Più le pinne sono diverse, più strette saranno le curve. Prova a nuotare quando il tratteggio attraversa ogni cerchio.",
     ],
-    course: ['航线', 'Course', 'コース', '코스', 'Parcours', 'Kurs', 'Ruta', 'Rota', "Đường", "Kurs", "Kursus", "航線", "Курс", "Corso"],
+    course: ['航线', 'Course', 'コース', '코스', 'Parcours', 'Kurs', 'Ruta', 'Rota', "Lộ trình", "Rota", "Rute", "航線", "Маршрут", "Rotta"],
     steer: [
       '点下方箭头改变每段方向，虚线要穿过圆环。',
       'Tap the arrows to steer the dots through the hoops.',
@@ -361,12 +474,12 @@
       'Lenke die Punkte mit den Pfeilen durch die Reifen.',
       'Usa las flechas para pasar por los aros.',
       'Use as setas para passar pelos aros.',
-      "Nhấn vào mũi tên để điều khiển các chấm qua vòng tròn.",
-      "Noktaları halkalardan geçirmek için oklara dokun.",
-      "Tekan panah untuk memandu titik-titik melalui lingkaran.",
+      "Chạm các mũi tên phía dưới để đường nét đứt đi qua từng vòng.",
+      "Alttaki oklarla yön ver. Kesikli çizgi her halkadan geçsin.",
+      "Ketuk panah di bawah agar jalur putus-putus melewati tiap lingkaran.",
       "點下方箭頭改變每段方向，虛線要穿過圓環。",
-      "Нажмите на стрелки, чтобы направить точки через обруч.",
-      "Toccare le frecce per guidare i punti attraverso i cerchi.",
+      "Стрелками внизу проведите пунктир через каждое кольцо.",
+      "Usa le frecce in basso per far passare la linea tratteggiata in ogni cerchio.",
     ],
     curve: [
       '左右鳍要一大一小。拉开大小差，可以转得更急。',
@@ -377,12 +490,12 @@
       'Für engere Kurven eine Flosse vergrößern.',
       'Agranda una aleta para girar más.',
       'Aumente uma nadadeira para virar mais.',
-      "Làm một cái vây lớn hơn cho những vòng xoay chặt hơn.",
-      "Daha sıkı dönmeler için bir yüzgeci daha büyük yap.",
-      "Buat satu sirip lebih besar untuk putaran yang lebih ketat.",
+      "Vẽ một vây lớn, một vây nhỏ. Chênh lệch càng lớn, cá càng ngoặt gấp.",
+      "Bir yüzgeci büyük, diğerini küçük çiz. Fark arttıkça dönüş keskinleşir.",
+      "Buat satu sirip lebih besar. Makin besar selisihnya, makin tajam belokannya.",
       "左右鰭要一大一小。拉開大小差，可以轉得更急。",
-      "Сделайте один плавник больше для более жестких поворотов.",
-      "Fai una pinna più grande per curve più strette.",
+      "Сделайте один плавник крупнее другого. Чем больше разница, тем круче поворот.",
+      "Disegna una pinna più grande dell’altra. Maggiore è la differenza, più strette sono le curve.",
     ],
     testAgain: [
       '淡线是上次的路线。调整箭头或回去改鱼鳍。',
@@ -393,12 +506,12 @@
       'Die blasse Linie zeigt die letzte Fahrt. Passe Pfeile oder Flossen an.',
       'La línea tenue es la ruta anterior. Ajusta las flechas o las aletas.',
       'A linha clara é a rota anterior. Ajuste setas ou nadadeiras.',
-      "Đường mờ biểu thị bơi cuối cùng. Điều chỉnh mũi tên hay vây.",
-      "Soluk çizgi son yüzüşü gösteriyor. Okları veya yüzgeçleri düzelt.",
-      "Garis pucat menunjukkan berenang terakhir. Setel panah atau sirip.",
+      "Nét mờ là đường bơi trước. Chỉnh mũi tên hoặc quay lại sửa vây.",
+      "Soluk çizgi önceki rotan. Okları değiştir veya yüzgeçleri düzelt.",
+      "Garis pudar menunjukkan rute sebelumnya. Ubah arah panah atau perbaiki sirip.",
       "淡線是上次的路線。調整箭頭或回去改魚鰭。",
-      "Слабая линия показывает последний заплыв. Регулировка стрелок или плавников.",
-      "La linea debole mostra l'ultimo nuoto. Regolare frecce o pinne.",
+      "Бледная линия показывает прошлый путь. Измените стрелки или поправьте плавники.",
+      "La linea chiara mostra l’ultimo percorso. Cambia le frecce o torna a ritoccare le pinne.",
     ],
   };
   const I = window.BooplandI18n,
@@ -597,20 +710,21 @@
       scale,
     );
   }
-  const saveKey = 'boopland:' + slug + ':v1';
-  let book = { level: 0, stars: {}, list: [], draft: null },
-    blocked = false;
-  try {
-    let data = JSON.parse((F?.storage ?? localStorage).getItem(saveKey));
-    if (data && Array.isArray(data.list) && data.stars) Object.assign(book, data);
-  } catch {}
-  book.extra ??= {};
+  const session = window.BooplandAtelierSession({
+    slug, count, extraCount, colors: palette.length,
+    key: 'boopland:' + slug + ':v1',
+    storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+  });
+  const { book } = session;
+  let blocked = false;
   let special = !!book.draft?.special,
     level = F?.pick(count) ?? clamp(book.level | 0, 0, count - 1),
     free = false,
     S,
     U = {},
     history = [],
+    future = [],
+    beforeChange = null,
     active = null,
     stamp = 0,
     view = null,
@@ -623,28 +737,38 @@
     drawScale = 1,
     currentFrame = 0;
   const now = () => performance.now();
-  function persist() {
-    if (!S) return;
-    if (!free && !special) book.level = level;
-    book.draft = { level, free, special, S: clone(S), paletteIndex };
-    try {
-      (F?.storage ?? localStorage).setItem(saveKey, JSON.stringify(book));
-      blocked = false;
-    } catch {
-      blocked = true;
+  function persist(passive = false) {
+    if (!S || active !== null) return;
+    if (beforeChange) {
+      if ((free && beforeChange[2] !== level) ||
+          beforeChange[1] !== paletteIndex || JSON.stringify(beforeChange[0]) !== JSON.stringify(S)) {
+        history.push(beforeChange);
+        if (history.length > 48) history.shift();
+        future.length = 0;
+      }
+      beforeChange = null;
     }
+    const draft = { level, free, special, S: clone(S), paletteIndex };
+    blocked = !session.save(draft, history, future, passive);
+  }
+  // A free drawing can be based on a different board than a saved copy.
+  function checkpoint() {
+    return free ? [clone(S), paletteIndex, level] : [clone(S), paletteIndex];
   }
   function remember() {
-    history.push([clone(S), paletteIndex]);
-    if (history.length > 48) history.shift();
+    beforeChange ??= checkpoint();
   }
   function resume() {
     U = {};
+    keys.reset();
     if (app.resume) app.resume();
   }
-  function undo() {
-    if (!history.length) return;
-    [S, paletteIndex] = history.pop();
+  function travel(from, to) {
+    if (active !== null || !from.length || dialog.open || app.busy()) return;
+    to.push(checkpoint());
+    const entry = from.pop();
+    [S, paletteIndex] = entry;
+    if (free && entry.length === 3) level = entry[2];
     lastFlash = '';
     resume();
     commit();
@@ -658,15 +782,20 @@
         : (special ? '✧ ' : t('menu') + ' ') + (level + 1) + ' / ' + (special ? extraCount : count)) + ' ▾';
     $('branch').textContent = special ? t('regular') : '✦ ' + t('branch');
     $('points').textContent = free ? '✧' : stars((special ? book.extra : book.stars)[level] || 0);
-    $('session').textContent = F?.saveNote || '';
+    const note = F?.saveNote || (blocked ? window.BooplandI18n.t('common.sessionOnly') : '');
+    if ($('session').textContent !== note) $('session').textContent = note;
+    canvas.setAttribute('aria-description', t(U.exhibit ? 'tankKeys' : 'keys'));
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = app.status?.() || '';
-    $('undo').disabled = !history.length;
+    const preview = app.busy();
+    $('undo').disabled = preview || !history.length;
+    $('redo').disabled = preview || !future.length;
+    $('reset').disabled = preview;
     $('main').textContent = t(app.button?.() || 'done');
     tools = app.tools?.() || [];
     const wrap = $('extras');
     if (wrap.children.length !== tools.length)
-      wrap.replaceChildren(...tools.map((_, i) => button('', () => tools[i]?.[1]())));
+      wrap.replaceChildren(...tools.map((_, i) => button('', () => { if (active === null) tools[i]?.[1](); })));
     tools.forEach(([key, _, on, disabled], i) => {
       let b = wrap.children[i];
       b.textContent = t(key);
@@ -696,20 +825,33 @@
   function cycle() {
     mutate(() => (paletteIndex = (paletteIndex + 1) % palette.length));
   }
-  function start(i = level, blank = false, recover = false, variant = false) {
+  function start(i, blank, variant, item) {
+    session.sync();
+    const prior = session.page(i, variant, blank);
     special = variant && !blank;
-    if (recover) i = clamp(book.draft?.level ?? i, 0, (special ? extraCount : count) - 1);
-    active = null;
-    history = [];
-    lastFlash = '';
-    level = i;
     free = blank;
-    paletteIndex = i % 5;
-    S = app.init();
-    if (recover && book.draft && book.draft.level === i && book.draft.free === blank) {
-      S = book.draft.S;
-      paletteIndex = book.draft.paletteIndex | 0;
+    level = prior?.draft.level ?? i;
+    active = beforeChange = null;
+    history = prior ? clone(prior.trail) : [];
+    future = prior ? clone(prior.redo) : [];
+    lastFlash = '';
+    paletteIndex = prior?.draft.paletteIndex ?? level % palette.length;
+    S = prior ? clone(prior.draft.S) : app.init();
+    if (item) {
+      remember();
+      level = item.level;
+      S = clone(item.S);
+      paletteIndex = item.paletteIndex;
     }
+    resume();
+    commit();
+  }
+  function reset() {
+    if (active !== null || app.busy()) return;
+    remember();
+    lastFlash = '';
+    paletteIndex = level % palette.length;
+    S = app.init();
     resume();
     commit();
   }
@@ -767,6 +909,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      keys.draw(keyRing);
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -787,27 +934,53 @@
       y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
     };
   }
+  // Roll back only the unfinished gesture. The undo and redo stacks belong
+  // to earlier completed edits and must survive cancellation and tab changes.
+  function abortGesture() {
+    if (active === null) return false;
+    const id = active;
+    active = null;
+    if (beforeChange) [S, paletteIndex] = beforeChange;
+    beforeChange = null;
+    lastFlash = '';
+    if (id >= 0 && canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    resume();
+    refresh();
+    request();
+    return true;
+  }
   function handle(e) {
-    if (active !== null && active !== e.pointerId) return;
-    if (e.type !== 'pointerdown' && active === null) return;
-    let { x, y } = eventPoint(e);
     if (e.type === 'pointerdown') {
-      if (e.button !== 0 || active !== null) return;
+      if (e.button !== 0 || active !== null || dialog.open) return;
+      if (U.exhibit && e.isPrimary) {
+        const { x, y } = eventPoint(e);
+        return app.inspectFish(x, y);
+      }
+      if (app.busy()) return;
       canvas.setPointerCapture(e.pointerId);
       active = e.pointerId;
       lastFlash = '';
+      remember();
+      const { x, y } = eventPoint(e);
       app.down?.(x, y);
-    } else if (active !== null) {
+    } else if (active === e.pointerId) {
+      if (e.type === 'pointercancel' || e.type === 'lostpointercapture') return abortGesture();
+      const { x, y } = eventPoint(e);
       if (e.type === 'pointermove') app.move?.(x, y);
       else {
         active = null;
-        app.up?.(x, y, e.type === 'pointercancel');
+        app.up?.(x, y, false);
         persist();
       }
-    }
+    } else return;
     refresh();
     request();
   }
+  window.addEventListener('blur', abortGesture);
+  window.addEventListener('pagehide', abortGesture);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) abortGesture();
+  });
   for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
     canvas.addEventListener(name, handle);
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
@@ -838,6 +1011,7 @@
   function panel(title, redraw) {
     view = redraw;
     sheet.replaceChildren();
+    dialog.classList.toggle('help', redraw === help && !U.exhibit);
     let x = button('×', close, 'x');
     x.setAttribute('aria-label', t('close'));
     sheet.append(row(element('h2', title), x));
@@ -855,24 +1029,35 @@
     }
   });
   function help() {
+    const old = dialog.open && sheet.querySelector('.instructions');
+    const progress = old ? old.scrollTop / max(1, old.scrollHeight - old.clientHeight) : 0;
+    const reading = old === document.activeElement;
+    if (U.exhibit) {
+      panel(t('exhibit'), help);
+      sheet.append(
+        element('p', app.tip()),
+        element('p', t('tankKeys'), 'keys'),
+        button(t('resume'), close, 'prime'),
+      );
+      return;
+    }
     panel(t('help'), help);
-    sheet.append(element('p', t('desc')), element('p', t('guide')));
-    if (text.extra) sheet.append(element('p', t('extra')));
-    sheet.append(element('h2', t('branch')), element('p', t('rules')));
-    sheet.append(button(t('resume'), close, 'prime'));
+    const body = element('div', '', 'instructions');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', t('help'));
+    body.append(element('p', t('desc')), element('p', t('guide')));
+    if (text.extra) body.append(element('p', t('extra')));
+    body.append(element('h2', t('branch')), element('p', t('rules')), element('p', t('keys'), 'keys'));
+    sheet.append(body, button(t('resume'), close, 'prime'));
+    if (reading) body.focus({ preventScroll: true });
+    body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
   }
   function visit(i, variant, blank = false) {
-    if (i === level && variant === special && blank === free) return;
-    const key = variant ? 'extra' : blank ? 'free' : 'main';
-    book.folders ??= {};
-    book.folders[special ? 'extra' : free ? 'free' : 'main'] = clone(book.draft);
-    const prior = book.folders[key];
-    if (prior && prior.level === i) {
-      book.draft = prior;
-      start(i, blank, true, variant);
-    } else start(i, blank, false, variant);
+    if (i !== level || variant !== special || blank !== free) start(i, blank, variant);
   }
   function menu(variant = special) {
+    session.sync();
     const refreshMenu = () => menu(variant);
     panel(t(variant ? 'branch' : 'menu'), refreshMenu);
     const toggle = button(variant ? t('regular') : '✦ ' + t('branch'), () => menu(!variant), 'on');
@@ -889,18 +1074,27 @@
         },
         i === level && !free && special === variant ? 'on' : '',
       );
+      if (i === level && !free && special === variant) b.setAttribute('aria-current', 'true');
       if (story && !variant && i && !book.stars[i - 1]) b.disabled = true;
-      b.append(element('small', stars((variant ? book.extra : book.stars)[i] || 0)));
+      const score = (variant ? book.extra : book.stars)[i] || 0;
+      const page = session.page(i, variant, false);
+      if (!score && (page?.trail.length || page?.redo.length)) {
+        b.classList.add('draft');
+        b.title = t('resume');
+        b.setAttribute('aria-label', t('resume') + ' · ' + (i + 1));
+      }
+      b.append(element('small', stars(score)));
       grid.append(b);
     }
     sheet.append(grid);
+    grid.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
     if (!story)
       sheet.append(
         button(
           t('free'),
           () => {
             close();
-            visit(book.folders?.free?.level ?? level, false, true);
+            visit(level, false, true);
           },
           'free',
         ),
@@ -961,6 +1155,7 @@
     persist();
   }
   function album() {
+    session.sync();
     panel(t('album'), album);
     const list = element('div', '', 'gallery');
     book.list.forEach((item, j) => {
@@ -979,6 +1174,7 @@
           t('exhibit'),
           () => {
             close();
+            lastFlash = '';
             app.exhibit();
             request();
             refresh();
@@ -994,16 +1190,7 @@
       t('revise'),
       () => {
         close();
-        special = !!item.special;
-        free = item.free;
-        level = item.level;
-        paletteIndex = item.paletteIndex;
-        S = clone(item.S);
-        history = [];
-        active = null;
-        lastFlash = '';
-        resume();
-        commit();
+        start(item.level, item.free, !!item.special, item);
       },
       'on',
     );
@@ -1052,7 +1239,8 @@
       () => {
         if (!free && last && level === limit - 1) return menu();
         close();
-        start(free ? level : (level + 1) % limit, free, false, special);
+        if (free) reset();
+        else visit((level + 1) % limit, special);
       },
       'prime',
     );
@@ -1291,6 +1479,111 @@
     }
 
     const grip = i => [i ? 316 : 164, S.fins[i][0][1] + 16];
+    // Measure each drawing around the middle of the fish, including long
+    // fins. The tail swings behind this point when the fish turns.
+    function shoal(items) {
+      const count = items.length;
+      const cols = Math.ceil(Math.sqrt(count)), rows = Math.ceil(count / cols);
+      const size = count === 1 ? 105 : min(45 + (12 - count) * 2.7, 188 / cols, 181 / rows);
+      return items.map(({ S: data, paletteIndex }, i) => {
+        const col = i % cols, row = Math.floor(i / cols);
+        const across = min(cols, count - row * cols);
+        const [curve, length] = model(data.fins);
+        let reach = 208;
+        for (const fin of data.fins) {
+          if (!fin) continue;
+          const [x0, y0] = fin[0];
+          for (const [x, y] of fin) {
+            const swing = 0.18 * min(dist(x0, y0, 240, 244), dist(x, y, x0, y0));
+            reach = max(reach, dist(x, y, 240, 244) + swing + 4);
+          }
+        }
+        const radius = size * (0.9 + 0.1 * length / 342);
+        const angle = i * 2.4 + 0.4;
+        const speed = 22 + length * 0.082;
+        return {
+          data, colors: palette[paletteIndex], radius, scale: radius / reach,
+          curve, speed, angle, turn: 0, phase: i * 1.87,
+          x: 240 + (col - (across - 1) / 2) * 431 / cols,
+          y: 229 + (row - (rows - 1) / 2) * 418 / rows,
+        };
+      });
+    }
+    function swimTogether(group, dt, time) {
+      const seconds = min(dt, 42) / 1000;
+      // Look ahead before turning. Fin area controls speed and the balance
+      // between left and right fins gives each fish its own preferred arc.
+      for (const a of group) {
+        const dx = cos(a.angle), dy = sin(a.angle);
+        const x = a.x + dx * a.speed * 0.65, y = a.y + dy * a.speed * 0.65;
+        const margin = a.radius + 58;
+        let ax = (max(0, 20 + margin - x) - max(0, x + margin - 460)) * 0.049;
+        let ay = (max(0, 17 + margin - y) - max(0, y + margin - 441)) * 0.049;
+        for (const b of group) {
+          if (b === a) continue;
+          const sx = x - b.x - cos(b.angle) * b.speed * 0.42;
+          const sy = y - b.y - sin(b.angle) * b.speed * 0.42;
+          const d = max(1, Math.hypot(sx, sy));
+          const avoid = max(0, a.radius + b.radius + 27 - d) * 0.032 / d;
+          ax += sx * avoid;
+          ay += sy * avoid;
+        }
+        const away = dx * ay - dy * ax;
+        const direct = dx * ax + dy * ay;
+        const drift = 0.43 * a.curve + 0.26 * sin(time * 0.0014 + a.phase);
+        const steer = Math.atan2(away + drift * 0.4, 1 + direct);
+        const turn = clamp(drift + steer * 1.68, -3.2, 3.2);
+        a.turn += (turn - a.turn) * min(1, seconds * 7);
+        a.advance = seconds * a.speed / (1 + 0.29 * abs(a.turn) + 0.48 * max(0, -direct));
+      }
+      for (const a of group) {
+        a.angle += a.turn * seconds;
+        a.x += cos(a.angle) * a.advance;
+        a.y += sin(a.angle) * a.advance;
+      }
+      for (let pass = 0; pass < 4; pass++) {
+        for (let i = 0; i < group.length; i++) {
+          const a = group[i];
+          for (let j = 0; j < i; j++) {
+            const b = group[j], dx = a.x - b.x, dy = a.y - b.y;
+            const d = Math.hypot(dx, dy);
+            const space = a.radius + b.radius + 3;
+            if (d >= space || !d) continue;
+            const push = (space - d) / (2 * d);
+            a.x += push * dx;
+            a.y += push * dy;
+            b.x -= push * dx;
+            b.y -= push * dy;
+          }
+        }
+        for (const a of group) {
+          a.x = clamp(a.x, 19 + a.radius, 461 - a.radius);
+          a.y = clamp(a.y, 16 + a.radius, 442 - a.radius);
+        }
+      }
+    }
+    function aquarium() {
+      for (const f of U.solo || U.group) {
+        const x = f.x + 36 * f.scale * cos(f.angle);
+        const y = f.y + 36 * f.scale * sin(f.angle);
+        fish(x, y, f.scale, f.angle + pi / 2, sin(U.t / 124 + f.phase), f.data, f.colors);
+      }
+    }
+    function watch(index) {
+      U.index = index;
+      U.solo = index < 0 ? null : shoal([U.art[index]]);
+      refresh();
+      request();
+    }
+    function nextFish(step) {
+      const n = U.group.length;
+      watch((U.index < 0 ? (step > 0 ? 0 : n - 1) : (U.index + step + n) % n));
+    }
+    function pauseTank() {
+      U.paused = !U.paused;
+      refresh();
+      request();
+    }
     function run() {
       if (S.fins.some(x => !x)) return flash('one');
       U.run = 1;
@@ -1312,22 +1605,8 @@
           let k = tank();
           C.save();
           C.clip(k);
-          if (U.exhibit) {
-            book.list.slice(0, 7).forEach(({ S: data, paletteIndex: pii }, i) => {
-              let [curve, len] = model(data.fins),
-                a = (U.t || 0) * 0.00024 * (1 + abs(curve)) * (curve > 0 ? 1 : -1) + i * 2.3;
-              const r = clamp(len * 0.41 - abs(curve) * 38, 48, 138);
-              fish(
-                235 + sin(i * 3) * 58 + r * cos(a),
-                233 + cos(i * 7) * 48 + r * sin(a),
-                0.31,
-                a + (curve > 0 ? pi : 0),
-                sin(ts / 120 + i),
-                data,
-                palette[pii],
-              );
-            });
-          } else {
+          if (U.exhibit) aquarium();
+          else {
             const { curve, length } = route(),
               s = min(1, U.t / 2200);
             rings(false, s);
@@ -1363,6 +1642,25 @@
                 circle(0, 0, 14, '#fff7d9dc', green, 1.8);
                 line('M-5 -4L0 -10L5 -4M0 -9V9M-5 4L0 10L5 4', green, 2.4);
               });
+      },
+      busy: () => !!(U.exhibit || U.run),
+      cursor: () => special && S.plan ? null : { point: [191, 213] },
+      key(k) {
+        const i = Number(k) - 1;
+        if (special && S.plan) {
+          if (i >= 0 && i < S.turns.length) keys.playAt(sx(i, S.turns.length), 420);
+          else if (k === 'escape' || k === 'b') useTool(0);
+          else return false;
+        } else if (i === 0 || i === 1) keys.aim(i ? 289 : 191, 213);
+        else if ((i === 2 || i === 3) && S.fins[i - 2]) keys.aim(...grip(i - 2));
+        else if (k === 'm') useTool(0);
+        else if (k === 'c') useTool(1);
+        else return false;
+        return true;
+      },
+      keyArt() {
+        if (special && S.plan)
+          S.turns.forEach((_, i) => keyMark(sx(i, S.turns.length) - 24, 390, i + 1));
       },
       down(x, y) {
         if (U.exhibit || U.run) return;
@@ -1427,9 +1725,15 @@
         }
       },
       step(dt) {
-        if (U.run || U.exhibit) {
+        if (U.exhibit) {
+          if (U.paused) return false;
           U.t += dt;
-          if (U.run && U.t > 2640) {
+          swimTogether(U.solo || U.group, dt, U.t);
+          return true;
+        }
+        if (U.run) {
+          U.t += dt;
+          if (U.t > 2640) {
             U.run = 0;
             if (special) {
               const { points, hit, n, distances, tol, length } = slalom();
@@ -1446,7 +1750,7 @@
               won = miss <= r.tol;
             finished(
               !won ? 0 : miss < r.tol * 0.48 ? 3 : miss < r.tol * 0.75 ? 2 : 1,
-              won ? '' : r.length < 244 ? 'far' : 'redo',
+              won ? '' : r.length < 244 ? 'far' : 'redrawHint',
             );
             return false;
           }
@@ -1456,7 +1760,7 @@
       tip: () =>
         t(
           U.exhibit
-            ? 'exhibit'
+            ? U.group.length > 1 ? 'tankGuide' : 'oneFish'
             : U.run
               ? 'swim'
               : special && S.plan
@@ -1475,15 +1779,23 @@
         ),
       status: () =>
         U.exhibit
-          ? ''
+          ? (U.solo ? (U.index + 1) + ' / ' : '') + U.group.length
           : special && S.plan
             ? slalom().hit + ' / ' + S.turns.length
             : S.fins.filter(Boolean).length + ' / 2',
       button: () => (U.exhibit ? 'back' : U.run ? 'back' : special && !S.plan ? 'course' : 'swim'),
       tools: () =>
-        U.run || U.exhibit
-          ? []
-          : special && S.plan
+        U.exhibit
+          ? [
+              [U.paused ? 'resume' : 'pauseTank', pauseTank],
+              ...(U.group.length === 1 ? [] : [
+                ['nextFish', () => nextFish(1)],
+                ['allFish', () => watch(-1), !U.solo, !U.solo],
+              ]),
+            ]
+          : U.run
+            ? []
+            : special && S.plan
             ? [['back', () => mutate(() => (S.plan = false))]]
             : [
                 [
@@ -1499,7 +1811,24 @@
                 ['style', cycle],
               ],
       exhibit() {
-        U = { exhibit: true, t: 0 };
+        const art = book.list.slice();
+        if (!art.length) return;
+        U = { exhibit: true, t: 0, paused: reduce.matches, art, group: shoal(art), index: -1 };
+      },
+      inspectFish(x, y) {
+        if (!U.exhibit || U.group.length < 2 || x < 12 || y < 9 || x > 468 || y > 449) return;
+        if (U.solo) return watch(-1);
+        const i = U.group.findIndex(a => dist(x, y, a.x, a.y) <= a.radius + 5);
+        if (i >= 0) watch(i);
+      },
+      previewKey(k) {
+        if (!U.exhibit) return false;
+        if (k === ' ') pauseTank();
+        else if (U.group.length > 1 && k === 'arrowright') nextFish(1);
+        else if (U.group.length > 1 && k === 'arrowleft') nextFish(-1);
+        else if (k === 'a') watch(-1);
+        else return false;
+        return true;
       },
       go() {
         if (U.exhibit || U.run) {
@@ -1515,20 +1844,40 @@
       },
     };
   })();
-  $('pick').onclick = () => menu();
-  $('branch').onclick = () => menu(!special);
-  $('help').onclick = help;
-  $('gallery').onclick = album;
-  $('undo').onclick = undo;
-  $('reset').onclick = () => {
-    if (active === null) {
-      let old = clone(S),
-        colour = paletteIndex;
-      start(level, free, false, special);
-      history.push([old, colour]);
+  $('pick').onclick = () => { if (active === null) menu(); };
+  $('branch').onclick = () => { if (active === null) menu(!special); };
+  $('help').onclick = () => { if (active === null) help(); };
+  $('gallery').onclick = () => { if (active === null) album(); };
+  $('undo').onclick = () => travel(history, future);
+  $('redo').onclick = () => travel(future, history);
+  $('reset').onclick = reset;
+  const useTool = i => $('extras').children[i]?.click();
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 12, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.8);
+    label(x, y + 0.5, String(key), 17, selected ? '#fff9e6' : ink);
+  }
+  function keyRing(x, y, pressed, r = 10) {
+    circle(x, y, r, null, '#fff9e6', 6);
+    circle(x, y, r, null, pressed ? red : ink, 2.6);
+    if (pressed) dot(x, y, 2.8, red);
+  }
+  const keys = window.BooplandDrawingKeys({
+    app, canvas, dialog, sheet, request, view: () => view?.(),
+    active: () => active, abort: abortGesture, main: $('main'),
+    begin(x, y) {
+      active = -1;
+      lastFlash = '';
+      remember();
+      app.down?.(x, y);
       refresh();
-    }
-  };
+      request();
+    },
+    finish(x, y) {
+      active = null;
+      app.up?.(x, y, false);
+      commit();
+    },
+  });
   $('main').onclick = () => {
     if (active === null) {
       lastFlash = '';
@@ -1539,12 +1888,12 @@
   };
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    keys.redrawDialog();
     request();
   });
-  window.addEventListener('pagehide', persist);
+  window.addEventListener('pagehide', () => persist(true));
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) persist();
+    if (document.hidden) persist(true);
     else {
       stamp = 0;
       request();
@@ -1555,6 +1904,6 @@
     request();
   });
   new ResizeObserver(fit).observe($('stage'));
-  start(level, !!book.draft?.free, true, special);
+  start(book.draft?.level ?? level, !!book.draft?.free, special);
   fit();
 })();

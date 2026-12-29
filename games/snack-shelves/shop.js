@@ -51,8 +51,15 @@
   }
 
   const storageKey = 'boopland.snack-shelves.1';
-  let data;
-  try { data = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey)); } catch {}
+  if(!window.BooplandProgress||!window.BooplandBook)return;
+  const book=window.BooplandBook({pages:['runs'],merge(next,other){
+    for(let i=0;i<Levels.length;i++){
+      const n=other.best?.[i];
+      if(Number.isSafeInteger(n)&&n>0)next.best[i]=Math.min(n,next.best[i]||Infinity);
+    }
+  }});
+  let data,unsaved=false;
+  try { data=JSON.parse(book.getItem(storageKey)); } catch {unsaved=true}
   if (!data || !Array.isArray(data.best) || !Number.isInteger(data.level) ||
       !Levels[data.level] || !Array.isArray(data.log)) data={level:0,best:[],log:[],sound:true};
   let state, history, par, route, picked, hint, pointer, page, modal, winTimer, messageTimer, preview, audio;
@@ -65,7 +72,21 @@
     if (!pars.has(i)) pars.set(i,Sort.solve(Sort.start(Levels[i])).length);
     return pars.get(i);
   }
-  const save=()=>{ try {(window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify(data));}catch{} };
+  function readShelves(){
+    if(unsaved)return;
+    try{
+      const current=JSON.parse(book.getItem(storageKey));
+      if(!current||!Array.isArray(current.best))return;
+      data.best=current.best;
+      data.runs=current.runs&&typeof current.runs==='object'?current.runs:{};
+      // Older editions kept the shelf being played only in log.
+      if(!data.runs[current.level]&&Levels[current.level]&&Array.isArray(current.log))data.runs[current.level]=current.log;
+    }catch{unsaved=true;}
+  }
+  function save(setting){
+    data.runs[data.level]=data.log.length&&!done()?data.log:[];
+    try {book.setItem(storageKey,JSON.stringify(data),setting);unsaved=false;}catch{unsaved=true;}
+  }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   function sound(notes) {
     if (!data.sound || document.hidden) return;
@@ -94,7 +115,7 @@
     dialog.close(); modal=null;
     if (!data.runs || typeof data.runs!=='object') data.runs={};
     if (!restore) {
-      data.runs[data.level]=data.log.length && !done() ? data.log : [];
+      readShelves();
       data.log=i!==data.level && Array.isArray(data.runs[i]) ? data.runs[i] : [];
     }
     data.level=i;
@@ -356,6 +377,7 @@
     }
   };
   board.onkeydown=e=>{
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
     if(!e.key.startsWith('Arrow')) return;
     e.preventDefault();
     const rect=e.target.getBoundingClientRect(), dx=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0,dy=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;
@@ -369,10 +391,13 @@
     best?.focus();
   };
   function closePanel() {
+    // Help or the level picker can open while the last package is in flight.
+    if(done() && modal!=='win') return open('win');
     dialog.close();modal=null;
     if(done()) load(data.level);
   }
   function open(which) {
+    if(which==='levels')readShelves();
     clearPointer();
     modal=which;
     const title=key=>'<h2 id="heading">'+t(key)+'</h2>';
@@ -411,10 +436,14 @@
         '<div class="hero">'+Art('box')+'</div><p><b>'+t('steps',{n})+'</b> · '+t('target',{n:par})+'</p><p>'+t('best',{n:data.best[data.level]})+'</p>'+extra+
         '<nav><button id="again">'+t('retry')+'</button>'+action(last?'choose':'next',last?'levels':'next')+'</nav>';
     }
-    $('#content').innerHTML=html;
+    const pages=$('#content');
+    dialog.querySelector(':scope > h2')?.remove();
+    pages.innerHTML=html;
+    const heading=pages.querySelector('h2');
+    if(heading)pages.before(heading);
     if(!dialog.open) dialog.showModal();
-    dialog.scrollTop=0;
-    if(which==='win' && dialog.scrollHeight<=dialog.clientHeight) dialog.querySelector('.go').focus({preventScroll:true});
+    $('#content').scrollTop=0;
+    if(which==='win' && pages.scrollHeight<=pages.clientHeight) dialog.querySelector('.go').focus({preventScroll:true});
   }
   function levels() {page=Math.floor(data.level/12);open('levels');}
   dialog.onclick=e=>{
@@ -434,7 +463,7 @@
     }
   };
   dialog.oncancel=e=>{e.preventDefault();closePanel();};
-  $('#sound').onclick=()=>{data.sound=!data.sound;save();soundButton();sound([440,660]);};
+  $('#sound').onclick=()=>{data.sound=!data.sound;save('sound');soundButton();sound([440,660]);};
   $('#help').onclick=()=>open('help');
   $('#levels').onclick=levels;
   $('#undo').onclick=()=>{clearPointer();undo();};
@@ -454,7 +483,7 @@
   window.addEventListener('keydown',e=>{
     if(dialog.open)return;
     if(e.key==='Escape'){clearPointer();picked=null;hint=null;mark();message();}
-    if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();undo();}
+    if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){e.preventDefault();undo();}
   });
   load(window.BooplandFeed?.pick(Levels.length) ?? data.level,true);
   new ResizeObserver(()=>{clearPointer();resize();}).observe(stage);

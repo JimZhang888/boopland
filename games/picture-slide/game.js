@@ -9,27 +9,38 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("slideRace", {
   "de": {"best": "Minimum", "race": "Drei Runden"},
   "es": {"best": "Mínimo", "race": "Tres rondas"},
   "pt-BR": {"best": "Mínimo", "race": "Três rodadas"},
-  "vi": {"best": "Tốt nhất", "race": "Ba vòng"},
-  "tr": {"best": "Kısa", "race": "Üç tur"},
+  "vi": {"best": "Ít nhất", "race": "Ba vòng"},
+  "tr": {"best": "En az", "race": "Üç tur"},
   "id": {"best": "Terpendek", "race": "Tiga putaran"},
   "zh-TW": {"best": "最短", "race": "三局挑戰"},
   "ru": {"best": "Оптимальное", "race": "Три раунда"},
-  "it": {"best": "Ottimo", "race": "Tre turni di gara"}
+  "it": {"best": "Minimo", "race": "Sfida in tre round"}
 });
   const E = window.PictureSlide, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t('pictureSlide.' + key, values);
   const board = $('board'), dialog = $('dialog'), storageKey = 'boopland-picture-slide-v1' + PaperTrial.suffix;
   const levels = document.querySelectorAll('input[name="size"]');
   const pictures = { cottage: './assets/cottage-boop.webp', coast: './assets/coast-boop.webp', garden: './assets/garden-boop.webp' };
+  const validRecord = r => Number.isSafeInteger(r?.moves) && r.moves > 0 && Number.isFinite(r.time) && r.time >= 0;
+  const storage = window.BooplandProgress({
+    settings:{numbers:[false,true]},
+    merge(next, other) {
+      for (const n of E.SIZES) {
+        const a = next.records[n], b = other.records?.[n];
+        if (validRecord(b) && (!a || b.moves < a.moves || (b.moves === a.moves && b.time < a.time)))
+          next.records[n] = {moves:b.moves, time:b.time};
+      }
+    }
+  });
   let records = {}, showNumbers = true, size = 3;
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
+    const saved = JSON.parse(storage.getItem(storageKey));
     if (saved && typeof saved === 'object') {
       showNumbers = saved.numbers !== false;
       if (E.SIZES.includes(saved.size)) size = saved.size;
       E.SIZES.forEach(n => {
         const record = saved.records?.[n];
-        if (record && Number.isInteger(record.moves) && record.moves > 0 && Number.isFinite(record.time) && record.time >= 0) {
+        if (validRecord(record)) {
           records[n] = { moves: record.moves, time: record.time };
         }
       });
@@ -56,10 +67,10 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("slideRace", {
   let state = deal(size), imageId = 'cottage', imageUrl = pictures.cottage;
   let elapsed = 0, runningSince = null, started = false, statusKey = 'ready';
   let dialogKind = '', pendingAction = null, tileNodes = [], blankNode;
-  let winTimer = null, pointer = null, suppressClickUntil = 0, uploadVersion = 0, newBest = false;
+  let winTimer = null, pointer = null, swipeId = null, uploadVersion = 0, newBest = false;
 
-  function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify({ records, size: state.size, numbers: showNumbers })); }
+  function save(setting) {
+    try { storage.setItem(storageKey, JSON.stringify({ records, size: state.size, numbers: showNumbers }), setting); }
     catch { /* Playing never depends on storage. */ }
   }
   function timeValue() { return elapsed + (runningSince === null ? 0 : performance.now() - runningSince); }
@@ -254,13 +265,19 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("slideRace", {
   });
 
   board.addEventListener('click', event => {
-    if (performance.now() < suppressClickUntil) { event.preventDefault(); return; }
+    // Match the swipe, even when a busy browser delivers its click late.
+    if (event.detail && swipeId !== null && (!event.pointerId || event.pointerId === swipeId || event.sourceCapabilities?.firesTouchEvents)) {
+      swipeId = null;
+      event.preventDefault();
+      return;
+    }
     const tile = event.target.closest('.tile');
     if (tile) slide(state.tiles.indexOf(Number(tile.dataset.value)));
   });
   board.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || dialog.open || state.won) return;
     const tile = event.target.closest('.tile');
+    swipeId = null;
     pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, value: tile ? Number(tile.dataset.value) : 0 };
     // Capture on the tile to preserve the normal click target for taps.
     event.target.setPointerCapture?.(event.pointerId);
@@ -270,15 +287,16 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("slideRace", {
     const gesture = pointer; pointer = null;
     const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
-    suppressClickUntil = performance.now() + 350;
+    swipeId = event.pointerId;
     const direction = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
     const index = E.directionalIndex(state, direction);
     const from = gesture.value ? state.tiles.indexOf(gesture.value) : index;
     if (index !== -1 && E.lineStep(state, from) === index - state.blank) slide(from);
     else { statusKey = 'blocked'; render(); }
   });
-  board.addEventListener('pointercancel', () => { pointer = null; });
-  board.addEventListener('lostpointercapture', () => { pointer = null; });
+  for (const type of ['pointercancel', 'lostpointercapture']) {
+    board.addEventListener(type, event => { if (pointer?.id === event.pointerId) pointer = null; });
+  }
   document.addEventListener('keydown', event => {
     if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing || /^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)) return;
     if (dialog.open) return;
@@ -297,7 +315,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("slideRace", {
     levels.forEach(input => { input.checked = Number(input.value) === state.size; });
     confirmAction(() => newGame(nextSize));
   });
-  $('numbers').addEventListener('change', event => { showNumbers = event.target.checked; render(); save(); });
+  $('numbers').addEventListener('change', event => { showNumbers = event.target.checked; render(); save('numbers'); });
   $('help').addEventListener('click', () => openDialog('help'));
   $('pause').addEventListener('click', () => openDialog('pause'));
   $('reference').addEventListener('click', () => openDialog('reference'));

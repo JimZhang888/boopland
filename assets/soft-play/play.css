@@ -101,6 +101,9 @@ strong {
   margin: 0;
   color: var(--ink);
 }
+:is(h1, h2, strong):is(:lang(ru), :lang(tr), :lang(fr), :lang(es), :lang(pt-BR)) {
+  font-family: Georgia, serif;
+}
 h1 {
   flex: 1;
   text-align: center;
@@ -361,3 +364,4 @@ nav {
     inset: 0;
   }
 }
+:root:lang(vi) :is(h1, h2, strong) { font-family: "Palatino Linotype", "Times New Roman", serif; }

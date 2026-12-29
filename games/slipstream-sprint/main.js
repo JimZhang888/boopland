@@ -1,5 +1,21 @@
 (() => {
   'use strict';
+  const localProgress = window.BooplandProgress({
+    merge(next, other) {
+      R.tracks.forEach((c,i) => {
+        const old=raceRecord(c,other.records?.[i]), now=next.records[i];
+        if (!old) return;
+        if (!now) next.records[i]=old;
+        else {
+          now.place=Math.min(now.place,old.place);
+          if (old.time<now.time) {
+            now.time=old.time;
+            now.splits=old.splits;
+          }
+        }
+      });
+    }
+  });
   if(!window.RoadRace || !window.RoadView || !window.BooplandI18n)return;
   const R=RoadRace,V=RoadView,I=BooplandI18n,$=id=>document.getElementById(id);
   const t=(key,values)=>I.t('slipstream-sprint.'+key,values);
@@ -13,25 +29,29 @@
   let s,c,state='ready',sheet='',before,raf=0,last=0,lag=0,prev,stamp=0,ticks=0,actions=[];
   let touch=null,space=false,holding=false,saveOK=true;
   const count=R.tracks.length,valid=i=>Number.isInteger(i)&&i>=0&&i<count;
+  function raceRecord(c,r){
+    const trace=r?.splits;
+    const splits=Array.isArray(trace)&&trace.length===1+Math.ceil(c.m/5)&&trace[0]===0&&
+      trace.every((v,j)=>Number.isInteger(v)&&v>=0&&v<80000&&(!j||v>trace[j-1]))?trace:undefined;
+    return Number.isFinite(r?.time)&&r.time>4&&r.time<80&&Number.isInteger(r.place)&&r.place>0&&r.place<=c.pack.length+1?{place:r.place,time:r.time,splits}:null;
+  }
   function load(){
     try{
-      const a=JSON.parse((window.BooplandFeed?.storage??localStorage).getItem(STORE));
-      if(valid(a?.id)&&Array.isArray(a.records)){
-        return {id:a.id,ride:a.ride,records:R.tracks.map((c,i)=>{
-          const r=a.records[i];
-          const trace=r?.splits;
-          const splits=Array.isArray(trace)&&trace.length===1+Math.ceil(c.m/5)&&trace[0]===0&&
-            trace.every((v,j)=>Number.isInteger(v)&&v>=0&&v<80000&&(!j||v>trace[j-1]))?trace:undefined;
-          return Number.isFinite(r?.time)&&r.time>4&&r.time<80&&Number.isInteger(r.place)&&r.place>0&&r.place<=c.pack.length+1?{place:r.place,time:r.time,splits}:null;
-        })};
+      const a=JSON.parse((window.BooplandFeed?.storage??localProgress).getItem(STORE));
+      if(a && typeof a==='object'){
+        const resume=valid(a.id);
+        return {id:resume?a.id:0,ride:resume?a.ride:null,
+          records:R.tracks.map((c,i)=>raceRecord(c,a.records?.[i]))};
       }
     }catch{ /* Fresh ride on invalid data. */ }
     return {id:0,records:Array(count).fill(null)};
   }
   const data=load();
-  function save(){
+  function save(passive=false){
     const ride=state==='race'&&actions.length<700?{ticks,actions}:null;
-    try{(window.BooplandFeed?.storage??localStorage).setItem(STORE,JSON.stringify({id:s.id,records:data.records,ride}))}
+    try{const store=window.BooplandFeed?.storage??localProgress;
+      if(passive && store.canCheckpoint?.(STORE)===false)return;
+      store.setItem(STORE,JSON.stringify({id:s.id,records:data.records,ride}));saveOK=true;}
     catch{saveOK=false}
   }
   function event(code){
@@ -160,7 +180,8 @@
     }
   }
   function buildMenu(){
-    $('menu').replaceChildren();
+    const menu=$('menu'),focus=[...menu.querySelectorAll('button')].indexOf(document.activeElement);
+    menu.replaceChildren();
     R.tracks.forEach((track,i)=>{
       const pb=data.records[i];
       if(i===0||i===2){
@@ -173,8 +194,11 @@
       button.querySelector('b').textContent=(i>1?(i-1)+'. ':'')+t('name'+i);
       button.querySelector('small').textContent=track.m+' m'+(pb?' · '+time(pb.time):'');
       button.setAttribute('aria-current',String(s.id===i));
-      button.onclick=()=>reset(i);$('menu').append(button);
+      button.onclick=()=>reset(i);menu.append(button);
     });
+    const target=focus>=0?menu.querySelectorAll('button')[focus]:menu.querySelector('[aria-current=true]');
+    if(focus>=0)target?.focus({preventScroll:true});
+    target?.scrollIntoView({block:'nearest'});
   }
   function stopInput(){
     space=holding=false;touch=null;
@@ -182,8 +206,8 @@
   }
   function open(name){
     if(!sheet)before=document.activeElement;
-    stopInput();sheet=name;cancelAnimationFrame(raf);save();show();
-    if(name==='menu')$('menu').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
+    stopInput();sheet=name;cancelAnimationFrame(raf);save(true);show();
+    if(name==='guide')$('guide').scrollTop=0;
     $('close').focus({preventScroll:true});
   }
   function close(){
@@ -284,7 +308,7 @@
   function suspend(){
     if(state==='race'&&!sheet)open('paused');
     else stopInput();
-    save();
+    save(true);
   }
   addEventListener('blur',suspend);addEventListener('pagehide',suspend);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else loop()});

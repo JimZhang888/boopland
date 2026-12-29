@@ -281,8 +281,8 @@ test('all fourteen locales have complete keys, matching variables and no empty s
   }
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   for (const binding of html.matchAll(/data-i18n(?:-label)?="mancala\.([^"]+)"/g)) assert.ok(keys.includes(binding[1]), binding[1]);
-  assert.equal((html.match(/src="\.\.\/\.\.\/analytics\.js"/g) || []).length, 1);
-  assert.equal((html.match(/src="\.\.\/\.\.\/i18n\.js"/g) || []).length, 1);
+  assert.equal((html.match(/src="\.\.\/\.\.\/analytics\.js(?:\?v=[\w.-]+)?"/g) || []).length, 1);
+  assert.equal((html.match(/src="\.\.\/\.\.\/i18n\.js(?:\?v=[\w.-]+)?"/g) || []).length, 1);
 });
 
 test('all 16 studies and all 365 daily puzzles have a unique best opening and exact attainable goal', () => {

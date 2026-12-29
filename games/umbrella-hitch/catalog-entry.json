@@ -39,15 +39,15 @@
     },
     "vi": {
       "title": "Mượn bóng ô",
-      "description": "Nhảy giữa những bóng tối và bắt được một cái dù nhanh để đẩy con chuột nhỏ đến pho mát."
+      "description": "Nhảy khi bóng ô chạm nhau. Giúp chuột đón ô nhanh và đi đường tắt để lấy phô mai!"
     },
     "tr": {
       "title": "Şemsiye gölgesi",
-      "description": "Dokunma gölgeleri arasında atla ve küçük fareyi peynire götürmek için hızlı bir şemsiye yakala."
+      "description": "Gölgeler birleşince atla. Fareyi hızlı şemsiyeye geçir, kestirmeden peynire ulaş!"
     },
     "id": {
       "title": "Bayang Payung",
-      "description": "Hop antara menyentuh bayangan dan menangkap payung cepat untuk menggosok tikus kecil ke keju."
+      "description": "Lompat saat bayangan payung bersentuhan. Bantu tikus naik payung cepat dan ambil jalan pintas menuju keju!"
     },
     "zh-TW": {
       "title": "借個傘影",
@@ -55,11 +55,11 @@
     },
     "ru": {
       "title": "В тени зонта",
-      "description": "Хоп между трогательных теней и поймать быстрый зонтик, чтобы взбить маленькую мышь к сыру."
+      "description": "Прыгай, когда тени зонтов соприкасаются. Помоги мышонку пересесть под быстрый зонт и добраться до сыра коротким путём!"
     },
     "it": {
       "title": "All’ombra dell’ombrello",
-      "description": "Salta tra le ombre e prendi un ombrello veloce per far arrivare il topolino al formaggio."
+      "description": "Salta quando le ombre si toccano. Aiuta il topolino a prendere l’ombrello veloce e raggiungere il formaggio con una scorciatoia!"
     }
   }
 }

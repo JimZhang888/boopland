@@ -114,12 +114,12 @@
     const validLevel = n=>Number.isInteger(n) && n>=0 && n<=999999;
     const data = raw && (raw.v===1 || raw.v===2) ? raw : {};
     const book = [];
-    if (Array.isArray(data.book)) for (const entry of data.book.slice(0,30)) {
+    if (Array.isArray(data.book)) for (const [i,entry] of data.book.slice(0,30).entries()) {
       const yarn = typeof entry==='string' ? entry : entry?.yarn;
-      const board=puzzle(book.length);
+      const board=puzzle(i);
       if (typeof yarn!=='string'||yarn.length!==board.total ||
-          [...yarn+yarn].sort().join('')!==board.pieces.map(p=>p.color).sort().join('')) break;
-      book.push({yarn,gold:entry.gold===true});
+          [...yarn+yarn].sort().join('')!==board.pieces.map(p=>p.color).sort().join('')) continue;
+      book[i]={yarn,gold:entry.gold===true};
     }
     const furthest = book.length===30 && validLevel(data.furthest) ? Math.max(30,data.furthest) : book.length;
     const level = validLevel(data.level) && data.level<=furthest ? data.level : furthest;

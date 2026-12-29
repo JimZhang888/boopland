@@ -1,6 +1,7 @@
 (function(root) {
   'use strict';
-  root.RelicShiftUI=function({$,t,T,icon,value,escaped:esc,show,closeModal,save,render,actionButton,storage}) {
+  const localStore = () => root.BooplandStorage ?? localStorage;
+  root.RelicShiftUI=function({$,t,T,icon,value,escaped:esc,show,closeModal,save,render,actionButton,refreshStory,storage}) {
     const N=NightShift, A=RelicArt, D=RelicData, KEY='boopland-relic-night-v1';
     const letter=n=>String.fromCharCode(65+n), letters=list=>list.map(letter).join(' · ');
     const tool=k=>D.tools[k], trait=k=>D.property[tool(k)], val=(k,v)=>esc(value(trait(k),v));
@@ -9,26 +10,32 @@
     const action=(label,fn,primary=false)=>actionButton(label,fn,primary,true);
     let active=false,state=null,damaged=false;
     try {
-      const raw=localStorage.getItem(KEY);
+      const raw=localStore().getItem(KEY);
       state=N.restore(raw); damaged=!!raw&&!state;
-      active=!!state && localStorage.getItem(KEY+'-active')==='1';
     } catch {}
-    function persist(){
-      if(state) {
-        localStorage.setItem(KEY,JSON.stringify(state));
-        localStorage.setItem(KEY+'-active',active?'1':'0');
-      }
+    try {
+      active=localStore().getItem(KEY+'-active')==='1' && !!state;
+    } catch {}
+    function persist(storeRun=true){
+      if(storeRun && active && state)localStore().setItem(KEY,JSON.stringify(state));
+      localStore().setItem(KEY+'-active',active?'1':'0');
     }
     function current(){return N.make(state.seed,state.history.length,state.current.attempt);}
-    function update(a){state=N.act(state,a);save();render();}
+    function update(a){state=N.act(state,a);save('night');render();}
     function enter(){
+      if(storage()){
+        try {
+          const latest=localStore().getItem(KEY);
+          state=N.restore(latest);damaged=!!latest&&!state;
+        }catch{/* Continue with the in-memory case. */}
+      }
       const first=!state;
       if(first)state=N.create(seed());
-      closeModal();active=true;save();render();
+      closeModal();active=true;save('night');render();
       if(first)show('shift-help');
       else resume();
     }
-    function leave(){closeModal();active=false;save();render();}
+    function leave(){closeModal();active=false;refreshStory();save('night');render();}
     function resume(){if(state.current.status!=='open') show('shift-result');}
     function label(k,v) {
       return `<span class="tag-value">${icon(tool(k))}${val(k,v)}</span>`;
@@ -164,7 +171,7 @@
         action(T('story'),leave);
         action(T(done?'fresh':ok?'next':'again'),()=>{
           closeModal();
-          if(done){state=N.create(seed());save();render();}
+          if(done){state=N.create(seed());save('night');render();}
           else update({type:ok?'next':'again'});
         },true);
       }

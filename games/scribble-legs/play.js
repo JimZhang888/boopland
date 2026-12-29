@@ -19,7 +19,7 @@
   const validLog=(a,n)=>Array.isArray(a) && a.length>0 && a.length<=50000 && a.every((p,i)=>
     Array.isArray(p) && Number.isInteger(p[0]) && p[0]<=n && (!i?p[0]===0:p[0]>=a[i-1][0]) && E.validInk(p[1]));
   function read(k) {
-    try {const data=JSON.parse(localStorage.getItem(k));return data?.v===1?data:null;} catch {return null;}
+    try {const data=JSON.parse((window.BooplandStorage??localStorage).getItem(k));return data?.v===1?data:null;} catch {return null;}
   }
   function records() {
     const d=read(key);
@@ -30,12 +30,19 @@
     }
   }
   function store() {
-    try {records();localStorage.setItem(key,JSON.stringify(saved));}catch{/* Storage is optional. */}
+    try {records();(window.BooplandStorage??localStorage).setItem(key,JSON.stringify(saved));}catch{/* Storage is optional. */}
   }
+  // Resume data and race records are independent. A page losing focus must
+  // not clear the legs or replay saved by the page the player just used.
+  let lastResume;
   function keep() {
     if(!mode && run.x>saved.free){saved.free=run.x;store();}
     try {
-      if(!run.leg||locked) localStorage.removeItem(resumeKey);
+      if ((window.BooplandStorage??localStorage).getItem(resumeKey) !== lastResume) return;
+      if(!run.leg||locked) {
+        (window.BooplandStorage??localStorage).removeItem(resumeKey);
+        lastResume = null;
+      }
       else {
         const snap={...run,leg:run.leg.data,contact:null};
         const obj={v:1,mode,snap,prev:prev?.data,log};
@@ -43,7 +50,9 @@
           obj.opponent={...ghost,leg:ghost.leg.data,contact:null};
           obj.opponentTime=guide.ticks;
         }
-        localStorage.setItem(resumeKey,JSON.stringify(obj));
+        const text = JSON.stringify(obj);
+        (window.BooplandStorage??localStorage).setItem(resumeKey,text);
+        lastResume = text;
       }
     } catch {/* Private browsing still supports the current run. */}
   }
@@ -69,6 +78,7 @@
   }
   function restore() {
     records();
+    try { lastResume = (window.BooplandStorage??localStorage).getItem(resumeKey); } catch {}
     const d=read(resumeKey), s=d?.snap;
     if(!validSnapshot(s)||![0,1,2].includes(d.mode)) return;
     if(d.mode===1 && s.t>=LIMIT || d.mode===2 && (!validLog(d.log,s.t)||s.x>=FINISH)) return;
@@ -98,7 +108,9 @@
   const score=(k,n)=>k===2?seconds(n):metres(n);
   function change(leg) {
     if(dialog||drag||locked) return;
-    if(!run.leg) {records();if(mode===2)initGhost();}
+    if(!run.leg) {last=performance.now();records();if(mode===2)initGhost();}
+    // Drawing or choosing new legs is an explicit change of the active run.
+    try { lastResume = (window.BooplandStorage??localStorage).getItem(resumeKey); } catch {}
     prev=run.leg;
     E.equip(run,leg);effect='';
     if(mode===2) {
@@ -118,16 +130,20 @@
     }
     keep();open('result');
   }
+  let trigger;
   function open(state) {
+    if(!dialog)trigger=document.activeElement;
     drag=null;dialog=state;debt=0;
     shade.hidden=false;
     for(const el of [$('#modes'),$('#tools'),$('nav')]) el.inert=true;
     refresh();$('#primary').focus({preventScroll:true});
+    if(state==='help')$('#details').scrollTop=0;
   }
   function close() {
     dialog='';shade.hidden=true;last=0;
     for(const el of [$('#modes'),$('#tools'),$('nav')]) el.inert=false;
     refresh();
+    trigger?.focus({preventScroll:true});trigger=null;
   }
   function panel() {
     let title=dialog, confirm='resume', other='restart', lines=[];
@@ -177,11 +193,12 @@
     } else if(!dialog && /^[1-4]$/.test(e.key)) change(E.legs[+e.key-1]);
   });
   function interrupt() {
-    drag=null;if(!dialog&&run.leg&&!locked)open('pause');keep();last=0;
+    if(drag){drag=null;drawPad();wake()}
+    if(!dialog&&run.leg&&!locked)open('pause');keep();last=0;
   }
   window.addEventListener('pagehide',interrupt);
   window.addEventListener('blur',interrupt);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt();last=0;});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt();else wake();last=0;});
   $('header a').addEventListener('click',keep);
   window.addEventListener('boopland:languagechange',refresh);
   function refresh() {
@@ -195,7 +212,7 @@
     $('#world').classList.toggle('busy',mode>0);
     text($('#cue span'),t(run.leg?'redraw':'draw'));
     if(dialog) panel();
-    hud();drawPad();
+    hud();drawPad();wake();
   }
   let hudKey='';
   function hud() {
@@ -245,14 +262,14 @@
     if(drag||dialog||e.button!==0||!e.isPrimary)return;
     pad.setPointerCapture(e.pointerId);
     drag={id:e.pointerId,p:[point(e)]};
-    drawPad();
+    drawPad();wake();
   };
   pad.onpointermove=e=>{
     if(drag?.id!==e.pointerId)return;
     const p=drag.p,q=point(e),v=p[p.length-1];
     if(Math.hypot(q[0]-v[0],q[1]-v[1])>=1.6)p.push(q);
     if(p.length>1600)drag.p=E.sample(p,1,800);
-    drawPad();
+    drawPad();wake();
   };
   function penLeg(p) {
     const scale=clamp(130/(padSize.h-35),.54,1.65);
@@ -264,7 +281,7 @@
     change(penLeg(p));
   };
   pad.onlostpointercapture=pad.onpointercancel=e=>{
-    if(drag?.id===e.pointerId){drag=null;drawPad();}
+    if(drag?.id===e.pointerId){drag=null;drawPad();wake();}
   };
   function drawPad() {
     const {w,h,ctx:g}=padSize;if(!g)return;
@@ -373,6 +390,12 @@
     if(!drag&&run.contact)A.oval(run.contact.x,run.contact.y,4,1.6,'#584c304d');
     g.restore();
   }
+  let raf=0,timer=0;
+  function wake() {
+    clearTimeout(timer);
+    if(!raf&&!dialog&&!document.hidden)raf=requestAnimationFrame(frame);
+  }
+  reduce.addEventListener('change',()=>{drawPad();wake()});
   function frame(now) {
     const dt=last?clamp((now-last)/1000,0,.1):0;last=now;
     if(!dialog&&!document.hidden) {
@@ -387,11 +410,13 @@
       } else if(!drag && !reduce.matches)drawPad();
       paint();
     }
-    requestAnimationFrame(frame);
+    raf=0;
+    if(dialog||document.hidden)return;
+    if(run.leg)wake();
+    else if(!reduce.matches)timer=setTimeout(wake,30);
   }
   $$('svg:not([viewBox])').forEach(el=>el.setAttribute('viewBox','0 0 24 24'));
   document.body.style.setProperty('--grain','url('+A.grain()+')');
   restore();resize();refresh();
   const observer=new ResizeObserver(resize);observer.observe(pad);observer.observe(scene);
-  requestAnimationFrame(frame);
 })();

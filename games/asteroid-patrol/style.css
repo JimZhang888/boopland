@@ -173,3 +173,13 @@ canvas{width:100%;height:100%;display:block;touch-action:none;user-select:none;-
  .card[data-panel=review] .folio-main{display:contents}
  .card[data-panel=review] #module-list{grid-column:2;grid-row:1/3;max-height:calc(100dvh - 104px);margin:0}
 }
+
+.card[data-panel=help] .folio-main {
+  position:sticky;
+  bottom:0;
+  z-index:1;
+  padding-block-start:7px;
+  background:url(../../assets/game-grain.svg),#fffaf0;
+  box-shadow:0 24px #fffaf0;
+}
+:root:lang(vi) :is(.topbar h1, .card h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

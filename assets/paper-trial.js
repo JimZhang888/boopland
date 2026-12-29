@@ -33,21 +33,21 @@
     "switchMode": "Separate saves. Switching reloads the game.",
     "pool": "Clear six balls in as few shots as possible.",
     "fall": "Tiles fall after each match.",
-    "slide": "Meet the move target to earn a star on today’s puzzle.",
-    "logic": "Start in the center. No guessing needed.",
-    "cards": "Beat today’s best set count in fewer moves per suit mode.",
+    "slide": "One puzzle per size each day. Finish within the move limit to earn a star.",
+    "logic": "Start in the center. The numbers are enough to solve the whole board.",
+    "cards": "Daily records are kept by suit count. Complete more sets, then try to do it in fewer moves.",
     "terrain": "Forests and hills shift daily. Rethink your route.",
-    "manor": "Today's room draws. Start each chapter with 40 steps.",
+    "manor": "The same rooms appear all day. Each chapter starts with just 40 steps.",
     "seats": "New wishes every day. Make everyone happy.",
-    "town": "A new town every day. Start with four swaps.",
-    "wind": "Today's terrain and winds, with fewer special shots.",
+    "town": "Buildings move each day. You start with four swaps.",
+    "wind": "The terrain and wind sequence stay the same all day. You get fewer special shots.",
     "extra": "Expert challenge",
     "rope": "12 new rope puzzles with gusts and moving spikes.",
-    "hook": "12 new routes. Time releases for varying gaps.",
-    "golf": "Nine new holes. Try to finish under par.",
-    "jump": "Place once in midair per jump. Get the stamp to exit.",
+    "hook": "12 new routes. The anchors are spaced unevenly, so time each release.",
+    "golf": "Nine new holes on the second course. Try to finish under par.",
+    "jump": "Place one seed in midair per jump. Collect every stamp in the room to exit.",
     "counter": "Start with one shot. Parries restore one, up to three.",
-    "combo": "All tools from round one. Both sides may use two per shot.",
+    "combo": "Both sides have all items from round one. You can use two in a row before each shot.",
     "target": "Target",
     "best": "Best today"
   },
@@ -196,75 +196,75 @@
     "best": "Recorde de hoje"
   },
   "vi": {
-      "daily": "Thách thức hàng ngày",
-      "normal": "Trở lại cổ điển",
-      "switchMode": "Để riêng. Thay đổi sẽ tải lại trò chơi.",
-      "pool": "Dọn sạch sáu quả bóng trong ít đòn nhất có thể.",
-      "fall": "Gạch rơi sau mỗi trận đấu.",
-      "slide": "Hãy đáp ứng mục tiêu di chuyển để kiếm được một ngôi sao trong câu đố hôm nay.",
-      "logic": "Bắt đầu từ trung tâm. Không cần đoán đâu.",
-      "cards": "Đánh bại số set tốt nhất ngày hôm nay trong ít nước đi hơn mỗi chế độ trang phục.",
-      "terrain": "Rừng và đồi thay đổi hàng ngày. Nghĩ lại đường đi của mình đi.",
-      "manor": "Phòng hôm nay có người thắng. Bắt đầu mỗi chương với 40 bước.",
-      "seats": "Mỗi ngày đều có những ước muốn mới. Làm mọi người vui vẻ.",
-      "town": "Mỗi ngày một thị trấn mới. Bắt đầu với 4 lần đổi.",
-      "wind": "Địa hình và gió ngày hôm nay, ít bắn đặc biệt hơn.",
-      "extra": "Thách thức chuyên gia",
-      "rope": "12 câu đố dây mới với gió và những cái gai di chuyển.",
-      "hook": "12 tuyến mới. Thời gian giải phóng cho các khoảng trống khác nhau.",
-      "golf": "Chín lỗ mới. Cố gắng kết thúc dưới par.",
-      "jump": "Đặt một lần trong không trung mỗi lần nhảy. Đặt dấu để ra ngoài.",
-      "counter": "Bắt đầu với một viên. Parries phục hồi một, lên đến ba.",
-      "combo": "Tất cả công cụ từ vòng. Cả hai bên đều có thể sử dụng hai viên đạn mỗi phát.",
+      "daily": "Thử thách mỗi ngày",
+      "normal": "Về chế độ thường",
+      "switchMode": "Mỗi chế độ lưu riêng. Đổi chế độ sẽ tải lại trò chơi.",
+      "pool": "Đưa cả sáu bi vào lỗ với ít cú đánh nhất có thể.",
+      "fall": "Sau mỗi lần ghép đôi, các hình phía trên sẽ rơi xuống.",
+      "slide": "Mỗi cỡ có một câu đố mới mỗi ngày. Không vượt quá số bước mục tiêu để nhận sao.",
+      "logic": "Bắt đầu từ ô giữa. Dựa vào các con số, bạn có thể giải cả bàn mà không cần đoán.",
+      "cards": "Kỷ lục hôm nay tính riêng theo số chất. Ưu tiên số bộ đã gom, nếu bằng nhau thì ai ít bước hơn sẽ thắng.",
+      "terrain": "Rừng và cao nguyên đổi chỗ mỗi ngày. Hãy chọn lại đường tiến công.",
+      "manor": "Các phòng giữ nguyên trong ngày. Mỗi chương chỉ có 40 bước lúc bắt đầu.",
+      "seats": "Mỗi ngày có những mong muốn mới. Xếp chỗ sao cho ai cũng hài lòng.",
+      "town": "Các tòa nhà đổi chỗ mỗi ngày. Bạn có bốn lượt đổi chỗ lúc bắt đầu.",
+      "wind": "Địa hình và thứ tự gió cố định trong ngày. Bạn có ít đạn đặc biệt hơn.",
+      "extra": "Thử thách nâng cao",
+      "rope": "12 câu đố dây mới. Coi chừng luồng gió và gai di động.",
+      "hook": "12 tuyến mới. Các điểm móc cách nhau không đều, hãy chọn đúng lúc buông tay.",
+      "golf": "Sân thứ hai có 9 lỗ mới. Thử hoàn thành dưới par.",
+      "jump": "Mỗi lần rời đất, bạn được đặt một hạt trên không. Thu đủ tem trong phòng để mở cửa.",
+      "counter": "Bắt đầu với một phát mực. Đỡ đòn phản công để hồi một phát, tối đa ba phát.",
+      "combo": "Hai bên đều có đủ vật phẩm từ ván đầu. Trước mỗi lần bắn có thể dùng liền hai món.",
       "target": "Mục tiêu",
       "best": "Tốt nhất hôm nay"
     },
   "tr": {
-      "daily": "Günlük zorluk",
-      "normal": "Klasiğe dön",
-      "switchMode": "Farklı kaydetme. Değiştirme oyunu yeniden yükler.",
-      "pool": "Altı topu mümkün olduğunca az atışla temizle.",
-      "fall": "Her maçtan sonra taşlar düşer.",
-      "slide": "Günümüz bulmacasında yıldız kazanmak için hareket hedefini karşıla.",
-      "logic": "Merkezden başla. Tahmin etmeye gerek yok.",
-      "cards": "Günümüzün en iyi set sayısını, renk modunda daha az hamle ile yen.",
-      "terrain": "Ormanlar ve tepeler her gün değişiyor. Yolunuzu yeniden düşünün.",
-      "manor": "Bugün oda çekimi. Her bölüme 40 adımla başla.",
-      "seats": "Her gün yeni dileğim. Herkesi mutlu et.",
-      "town": "Her gün yeni bir şehir. Dört değişimle başla.",
-      "wind": "Günümüzde arazi ve rüzgarlar daha az özel atışa izin veriyor.",
-      "extra": "Uzmanlar meydan okudu",
-      "rope": "12 yeni ip puzzle'ı fırtına ve hareketli dikenlerle.",
-      "hook": "12 yeni rota. Değişik boşluklar için zaman serbest bırakılır.",
-      "golf": "Dokuz yeni delik. Par altında bitirmek için çalışın.",
-      "jump": "Atlamada havada bir kez yerleştirilir. Çıkma damgasını al.",
-      "counter": "Bir atışla başla. Parries bir, üçe kadar geri döner.",
-      "combo": "İlk turdan bütün araçlar. Her iki taraf da bir vuruşta iki tane kullanabilir.",
+      "daily": "Günlük görev",
+      "normal": "Normal moda dön",
+      "switchMode": "Her mod ayrı kaydedilir. Modu değiştirince oyun yeniden yüklenir.",
+      "pool": "Altı topu en az vuruşla ceplere sok.",
+      "fall": "Her eşleştirmeden sonra üstteki taşlar aşağı düşer.",
+      "slide": "Her boyuta her gün yeni bir bulmaca gelir. Yıldız için hamle sınırını aşma.",
+      "logic": "Ortadan başla. Tüm alanı sayılardan yola çıkarak tahmin etmeden çözebilirsin.",
+      "cards": "Günün rekoru her renk sayısı için ayrı tutulur. En çok seriyi tamamla. Eşitlikte az hamle kazanır.",
+      "terrain": "Ormanların ve tepelerin yeri her gün değişir. Hücum rotanı yeniden planla.",
+      "manor": "Odalar gün boyunca aynı kalır. Her bölüme sadece 40 adımla başlarsın.",
+      "seats": "Her gün yeni istekler var. Herkesi memnun edecek bir oturma düzeni bul.",
+      "town": "Binalar her gün yeniden dizilir. Başlangıçta dört kez yer değiştirebilirsin.",
+      "wind": "Arazi ve rüzgâr sırası gün boyu aynı kalır. Özel mühimmatın daha az.",
+      "extra": "İleri seviye",
+      "rope": "12 yeni ip bulmacası. Hava akımlarına ve hareketli dikenlere dikkat et.",
+      "hook": "12 yeni rota. Kancalar arasındaki mesafe değişir. Doğru anda bırak.",
+      "golf": "İkinci sahada 9 yeni delik var. Parın altında bitirmeyi dene.",
+      "jump": "Her sıçrayışta havaya bir tohum bırakabilirsin. Kapıdan geçmek için odadaki tüm pulları topla.",
+      "counter": "Bir mürekkep atışıyla başlarsın. Savunup karşılık verdiğinde bir atış yenilenir. En fazla üç atış birikir.",
+      "combo": "İki taraf da ilk turdan itibaren tüm eşyaları alır. Her atıştan önce iki eşyayı art arda kullanabilirsin.",
       "target": "Hedef",
-      "best": "Bugün en iyi"
+      "best": "Günün rekoru"
     },
   "id": {
       "daily": "Tantangan harian",
-      "normal": "Kembali ke klasik",
-      "switchMode": "Memisahkan simpanan. Menggantinya akan memuat ulang permainan.",
-      "pool": "Hapus enam bola dalam setidaknya tembakan yang mungkin.",
-      "fall": "Ubin jatuh setelah setiap pertandingan.",
-      "slide": "Temukan target untuk mendapatkan bintang pada teka-teki hari ini.",
-      "logic": "Mulai dari pusat. Tidak perlu menebak.",
-      "cards": "Mengalahkan jumlah set terbaik hari ini dalam lebih sedikit gerakan per mode suit.",
-      "terrain": "Hutan dan bukit berpindah setiap hari. Pikirkan ulang rutemu.",
-      "manor": "Ruangan hari ini draw. Mulai setiap bab dengan 40 langkah.",
-      "seats": "Harapan baru setiap hari. Buat semua orang bahagia.",
-      "town": "Kota baru setiap hari. Mulai dengan empat swap.",
-      "wind": "Terowongan dan angin hari ini, dengan sedikit tembakan khusus.",
-      "extra": "Tantangan ahli",
-      "rope": "12 teka-teki tali baru dengan guncangan dan tumpukan bergerak.",
-      "hook": "12 rute baru. Waktu rilis untuk beragam celah.",
-      "golf": "Sembilan lubang baru. Cobalah untuk menyelesaikan di bawah par.",
-      "jump": "Tempatkan sekali di udara per lompatan. Dapatkan stempel untuk keluar.",
-      "counter": "Mulai dengan satu tembakan. Parries memulihkan satu, sampai tiga.",
-      "combo": "Semua alat dari putaran pertama. Kedua pihak dapat menggunakan dua per tembakan.",
-      "target": "Tantangan",
+      "normal": "Kembali ke mode biasa",
+      "switchMode": "Progres tiap mode disimpan terpisah. Gim dimuat ulang saat berganti mode.",
+      "pool": "Masukkan enam bola dengan sesedikit mungkin pukulan.",
+      "fall": "Setiap kali kamu memasangkan dua ubin, ubin di atasnya turun.",
+      "slide": "Setiap ukuran punya satu teka-teki baru per hari. Raih bintang dengan menyelesaikannya dalam batas langkah.",
+      "logic": "Mulai dari tengah. Semua petak bisa dipecahkan dari angka yang ada, tanpa menebak.",
+      "cards": "Rekor harian dicatat per jumlah jenis kartu. Kumpulkan set terbanyak. Jika seri, langkah paling sedikit menang.",
+      "terrain": "Hutan dan dataran tinggi berpindah setiap hari. Susun kembali rute seranganmu.",
+      "manor": "Susunan kamar sama sepanjang hari. Kamu hanya punya 40 langkah di awal tiap bab.",
+      "seats": "Keinginan berganti tiap hari. Atur tempat duduk agar semua senang.",
+      "town": "Letak bangunan berubah setiap hari. Kamu punya empat kesempatan bertukar posisi di awal.",
+      "wind": "Medan dan urutan angin tetap sepanjang hari. Amunisi khusus lebih sedikit.",
+      "extra": "Tantangan lanjutan",
+      "rope": "12 teka-teki tali baru. Waspadai hembusan angin dan duri yang bergerak.",
+      "hook": "12 rute baru. Jarak antarkait berubah, jadi pilih saat yang tepat untuk melepas.",
+      "golf": "Ada 9 lubang baru di lapangan kedua. Cobalah finis di bawah par.",
+      "jump": "Setiap kali melompat, kamu bisa menaruh satu benih di udara. Kumpulkan semua prangko di ruangan untuk melewati pintu.",
+      "counter": "Mulai dengan satu tembakan tinta. Tangkis dan balas serangan untuk memulihkan satu tembakan, maksimal tiga.",
+      "combo": "Kedua pihak punya semua alat sejak ronde pertama. Gunakan hingga dua alat berturut-turut sebelum menembak.",
+      "target": "Target",
       "best": "Terbaik hari ini"
     },
   "zh-TW": {
@@ -292,63 +292,67 @@
       "best": "今日最佳"
     },
   "ru": {
-      "daily": "Ежедневный вызов",
-      "normal": "Возвращение к классическому",
-      "switchMode": "Раздельные сохранения. Переключение перезагружает игру.",
-      "pool": "Очистить шесть шариков в как можно меньше выстрелов, как возможно.",
-      "fall": "Плитки падают после каждой игры.",
-      "slide": "Встреча с целью перемещения, чтобы заработать звезду на сегодняшний головоломки.",
-      "logic": "Начните в центре. Не нужно гадать.",
-      "cards": "Побеждайте сегодняшний лучший счет сета за меньшее количество ходов в режиме цвета.",
-      "terrain": "Леса и холмы меняются каждый день. Пересмотрите свой маршрут.",
-      "manor": "Сегодня в комнате ждёт нас ждёт. Начните каждую главу с 40 шагов.",
-      "seats": "Новые желания каждый день. Сделайте всех счастливыми.",
-      "town": "Каждый день новый город. Начните с четырех свопов.",
-      "wind": "Сегодняшний рельеф и ветры, с меньшим количеством специальных ударов.",
-      "extra": "Экспертный вызов",
-      "rope": "12 новых веревочных головоломок с порывами ветра и движущимися шпилями.",
-      "hook": "12 новых маршрутов. Время выпуска для различных пробелов.",
-      "golf": "Девять новых лунок. Попробуйте закончить под пар.",
-      "jump": "Место один раз в воздухе за прыжок. Получите печать для выхода.",
-      "counter": "Начните с одного выстрела. Парри восстанавливает один, до трех.",
-      "combo": "Все инструменты с первого раунда. Обе стороны могут использовать по два за один выстрел.",
-      "target": "Проблемы",
-      "best": "Лучшее сегодня"
+      "daily": "Задание дня",
+      "normal": "В обычный режим",
+      "switchMode": "У каждого режима своё сохранение. При смене режима игра перезагрузится.",
+      "pool": "Забейте шесть шаров за как можно меньшее число ударов.",
+      "fall": "Когда вы убираете пару, фишки над ней падают вниз.",
+      "slide": "Каждый день по задаче для каждого размера поля. Уложитесь в лимит ходов, чтобы получить звезду.",
+      "logic": "Начните с центра. Всё поле можно открыть по числам, без догадок.",
+      "cards": "Рекорды дня считаются отдельно для каждого числа мастей. Соберите больше серий. При равенстве выигрывает тот, кто сделал меньше ходов.",
+      "terrain": "Леса и возвышенности каждый день меняют места. Наметьте новый путь наступления.",
+      "manor": "Набор комнат одинаков весь день. В начале каждой главы у вас лишь 40 шагов.",
+      "seats": "Каждый день новые пожелания. Рассадите всех так, чтобы каждый был доволен.",
+      "town": "Каждый день новая планировка. В начале можно четыре раза поменять здания местами.",
+      "wind": "Рельеф и порядок ветров заданы на весь день. Особых снарядов меньше.",
+      "extra": "Сложный режим",
+      "rope": "12 новых головоломок с верёвками. Следите за потоками воздуха и подвижными шипами.",
+      "hook": "12 новых маршрутов. Расстояния между зацепами меняются. Вовремя отпускайте крюк.",
+      "golf": "На втором поле 9 новых лунок. Попробуйте закончить с результатом ниже пара.",
+      "jump": "За прыжок можно один раз поместить семечко в воздухе. Соберите все марки в комнате, чтобы пройти через дверь.",
+      "counter": "В начале у вас один заряд чернил. Отразите удар и контратакуйте, чтобы вернуть один заряд. Запас — до трёх.",
+      "combo": "С первого раунда у обоих есть все предметы. Перед выстрелом можно использовать два предмета подряд.",
+      "target": "Цель",
+      "best": "Рекорд дня"
     },
   "it": {
-      "daily": "La sfida quotidiana",
-      "normal": "Ritorno al classico",
-      "switchMode": "Salvataggi separati. Il cambio ricarica il gioco.",
-      "pool": "Cancellare sei palle in meno colpi possibile.",
-      "fall": "Piastrelle cadono dopo ogni partita.",
-      "slide": "Incontra il bersaglio di movimento per guadagnare una stella sul puzzle di oggi.",
-      "logic": "Inizia dal centro. Non c'è bisogno di indovinare.",
-      "cards": "Battere il miglior set count di oggi in meno mosse per modalità di seme.",
-      "terrain": "Foreste e colline si spostano quotidianamente. Ripensa il tuo percorso.",
-      "manor": "La stanza di oggi disegna. Inizia ogni capitolo con 40 passi.",
-      "seats": "Nuovi desideri ogni giorno. Rendi tutti felici.",
-      "town": "Una nuova città ogni giorno. Inizia con quattro swap.",
-      "wind": "Terreno e venti di oggi, con meno colpi speciali.",
-      "extra": "La sfida degli esperti",
-      "rope": "12 nuovi puzzle di corda con raffiche e picchi mobili.",
-      "hook": "12 nuove rotte. Rilascio di tempo per vari gap.",
-      "golf": "Nove nuove buche. Cercare di finire sotto il par.",
-      "jump": "Posizionare una volta in aria per salto. Prendi il timbro per uscire.",
-      "counter": "Inizia con un colpo. Le parate ne ripristinano uno, fino a tre.",
-      "combo": "Tutti gli strumenti dal primo round. Entrambi i lati possono usare due per colpo.",
-      "target": "Le sfide",
-      "best": "Il migliore oggi"
+      "daily": "Sfida del giorno",
+      "normal": "Torna alla modalità normale",
+      "switchMode": "Ogni modalità ha il suo salvataggio. Il gioco si ricarica al cambio di modalità.",
+      "pool": "Manda in buca le sei palle con il minor numero di tiri possibile.",
+      "fall": "Quando togli una coppia, le tessere sopra scendono.",
+      "slide": "Ogni formato ha un nuovo rompicapo al giorno. Resta entro il limite di mosse per ottenere una stella.",
+      "logic": "Parti dal centro. I numeri bastano per risolvere tutto il campo senza tirare a indovinare.",
+      "cards": "Record giornaliero per numero di semi. Completa più scale possibile. A parità di scale vince chi fa meno mosse.",
+      "terrain": "Boschi e alture cambiano posto ogni giorno. Ripensa il tuo percorso di attacco.",
+      "manor": "Oggi le stanze restano le stesse. All’inizio di ogni capitolo hai solo 40 passi.",
+      "seats": "I desideri cambiano ogni giorno. Assegna i posti in modo da accontentare tutti.",
+      "town": "Gli edifici cambiano posizione ogni giorno. All’inizio puoi fare quattro scambi.",
+      "wind": "Terreno e sequenza dei venti restano fissi per oggi. Hai meno munizioni speciali.",
+      "extra": "Sfida avanzata",
+      "rope": "12 nuovi rompicapi con le corde. Occhio alle correnti d’aria e alle punte mobili.",
+      "hook": "12 nuovi percorsi. La distanza tra gli appigli cambia. Sganciati al momento giusto.",
+      "golf": "Il secondo campo ha 9 buche nuove. Prova a chiudere sotto il par.",
+      "jump": "Puoi piazzare un seme in aria a ogni salto. Per aprire la porta raccogli tutti i francobolli della stanza.",
+      "counter": "Parti con un colpo d’inchiostro. Para e contrattacca per recuperarne uno, fino a un massimo di tre.",
+      "combo": "Entrambi avete tutti gli oggetti fin dal primo round. Prima di ogni tiro potete usarne due di fila.",
+      "target": "Obiettivo",
+      "best": "Record di oggi"
     }
 });
   const t = key => I.t('paperTrial.' + key);
   const mode = document.currentScript.dataset.mode || 'daily';
   const url = new URL(location.href), active = url.searchParams.get('trial') === mode;
-  const now = new Date(), date = now.getFullYear()*10000 + (now.getMonth()+1)*100 + now.getDate();
+  const calendarDay = d => d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate();
+  const started = new Date(), date = calendarDay(started);
   const slug = url.pathname.split('/').at(-2);
   const suffix = active ? (mode === 'extra' ? '-extra-v1' : '-daily-' + date) : '';
   const stamp = 'boopland-trial-' + slug;
-  let done = false;
-  try { done = localStorage.getItem(stamp) === String(date); } catch {}
+  let earned = false;
+  function completed(day) {
+    if (active && earned) return true;
+    try { return localStorage.getItem(stamp) === String(day); } catch { return false; }
+  }
   function seed(stream = 0) {
     let h = date;
     for (const c of slug + '/' + stream) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
@@ -374,10 +378,9 @@
   if (active) url.searchParams.delete('trial');
   else url.searchParams.set('trial',mode);
   function updateLink() {
-    if (url.searchParams.has('lang')) url.searchParams.set('lang',I.language);
+    url.searchParams.set('lang',I.language);
     link.href = url.href;
   }
-  updateLink();
   link.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -386,6 +389,11 @@
   });
   let rule;
   function refresh() {
+    updateLink();
+    // A live run keeps its puzzle, seed and date. In the ordinary game this
+    // card links to a fresh run, so its date follows the local calendar.
+    const now = active ? started : new Date();
+    const done = completed(calendarDay(now));
     mark.textContent = done ? '✓' : '★';
     mark.classList.toggle('active',active);
     if (!mark.isConnected) help.append(mark);
@@ -393,7 +401,7 @@
     if (!rule) return;
     link.textContent = active ? '← ' + t('normal') : t(mode) + ' →';
     note.textContent = (done ? '✓ ' : '') + (active ? t(mode)+' · ' : '') +
-      (mode==='daily' ? (now.getMonth()+1)+'/'+now.getDate()+' · ' : '') + t(rule)+' '+t('switchMode');
+      (mode==='daily' ? now.toLocaleDateString(I.language, {month:'numeric',day:'numeric'})+' · ' : '') + t(rule)+' '+t('switchMode');
   }
   function mount(parent, key) {
     rule = key;
@@ -402,12 +410,20 @@
     else parent.append(card);
   }
   function win() {
-    if (!active || done) return;
-    done = true;
-    try { localStorage.setItem(stamp, String(date)); } catch {}
+    if (!active) return;
+    earned = true;
+    // Scores already have per-day keys. A win from a tab left open
+    // overnight must not roll the shared completion mark back to yesterday.
+    if (mode !== 'daily' || date === calendarDay(new Date())) {
+      try { localStorage.setItem(stamp, String(date)); } catch {}
+    }
     refresh();
   }
   refresh();
+  if (!active && mode === 'daily') window.BooplandDay?.onChange(refresh);
+  window.addEventListener('storage', e => {
+    if (e.key === stamp || e.key === null) refresh();
+  });
   window.addEventListener('boopland:languagechange',refresh);
   window.PaperTrial = Object.freeze({active,suffix,seed,random,mount,win,t});
 })();

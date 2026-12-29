@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="title">指尖羽毛球</title>
-<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="6"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=660d2a6cd8b9">
 <main>
 <header>
 <a href="../../games.html" data-i18n-label="common.back"><svg viewBox="0 0 30 30"><path d="M12 6 3 15l9 9M4 15q14 -1 23 0"/></svg><span data-i18n="common.back"></span></a>
@@ -31,19 +31,20 @@
 <div id="status" aria-live="polite"></div>
 <div id="meter"><div></div><i></i></div>
 <div id="shots">
-<button class="shot" data-shot="0"><canvas width="200" height="100"></canvas><b></b></button>
-<button class="shot" data-shot="1"><canvas width="200" height="100"></canvas><b></b></button>
-<button class="shot" data-shot="2"><canvas width="200" height="100"></canvas><b></b></button>
+<button class="shot" data-shot="0" data-drag-input="pointer"><canvas width="200" height="100"></canvas><b></b></button>
+<button class="shot" data-shot="1" data-drag-input="pointer"><canvas width="200" height="100"></canvas><b></b></button>
+<button class="shot" data-shot="2" data-drag-input="pointer"><canvas width="200" height="100"></canvas><b></b></button>
 </div>
 <div id="hint"></div>
 </div>
 </section>
 </main>
 <dialog aria-labelledby="head"><div id="panel"></div></dialog>
-<script src="../../i18n.js"></script>
-<script src="./words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="./words.js?v=cb3191e4362b"></script>
 <script src="./match.js"></script>
 <script src="./art.js"></script>
-<script src="./game.js"></script>
+<script src="./game.js?v=e7fae181a1c8"></script>
 </body>
 </html>

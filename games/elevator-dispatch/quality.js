@@ -29,7 +29,7 @@
       "assisted": "Yardımcı",
       "best": "Rekor",
       "next": "Bir sonraki adım",
-      "retry": "Sahneyi tekrar dene",
+      "retry": "Yeniden dene",
       "tomorrow": "Yarınki rezervasyonlar",
       "challenge": "{n} Çalışması",
       "hold": "Bakmak için tutun, devam etmek için bırakın"
@@ -67,7 +67,7 @@
       "hold": "按住觀察，鬆手繼續"
     },
   "ru": {
-      "hint": "Один подсказ",
+      "hint": "Подсказка",
       "undo": "Отмена",
       "preview": "Просмотр",
       "new": "Новая задача",
@@ -77,13 +77,13 @@
       "assisted": "Помощь",
       "best": "Рекорд",
       "next": "Следующий шаг",
-      "retry": "Этап повторных попыток",
+      "retry": "Заново",
       "tomorrow": "Завтрашние бронирования",
       "challenge": "Вызов {n}",
       "hold": "Удерживайте, чтобы посмотреть; отпустите, чтобы продолжить"
     },
   "it": {
-      "hint": "Un suggerimento",
+      "hint": "Indizio",
       "undo": "Annulla",
       "preview": "Anteprima",
       "new": "Una nuova sfida",
@@ -93,7 +93,7 @@
       "assisted": "Assistito",
       "best": "Record",
       "next": "Il prossimo passo",
-      "retry": "Riprovare la fase",
+      "retry": "Riprova",
       "tomorrow": "Le prenotazioni di domani",
       "challenge": "Sfida {n}",
       "hold": "Tenere premuto per guardare; rilasciare per continuare"

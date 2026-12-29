@@ -3,8 +3,10 @@
   const E = window.Xiangqi, S = window.XiangqiSession, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t('xiangqi.' + key, values);
   const SAVE_KEY = 'boopland-xiangqi-v1';
-  let storage = null, saved = false, raw = null;
-  try { storage = window.localStorage; raw = storage.getItem(SAVE_KEY); } catch { /* Play without persistence. */ }
+  if (!window.BooplandProgress) return;
+  const storage = window.BooplandProgress();
+  let saved = false, raw = null;
+  try { raw = storage.getItem(SAVE_KEY); } catch { /* Play without persistence. */ }
   const restored = S.restore(raw);
   let session = restored || S.create();
   let selected = -1, cursor = E.index(4, 6), hintSquare = -1, timer = null, generation = 0;
@@ -101,12 +103,13 @@
         cell.addEventListener('click',()=>playSquare(n));
         cell.addEventListener('focus',()=>{cursor=n;cells.forEach((c,k)=>{c.tabIndex=k===cursor?0:-1;});});
         cell.addEventListener('keydown',e=>{
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
           const shifts={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
           if (shifts[e.key]) {
             e.preventDefault(); const [dx,dy]=shifts[e.key];
             const nx=Math.max(0,Math.min(8,cursor%9+dx)),ny=Math.max(0,Math.min(9,Math.floor(cursor/9)+dy));
             cursor=E.index(nx,ny);cells[cursor].focus();
-          } else if (e.key==='Enter'||e.key===' ') { e.preventDefault();playSquare(n); }
+          } else if (e.key==='Enter'||e.key===' ') { e.preventDefault();if(!e.repeat)playSquare(n); }
           else if (e.key==='Escape') { selected=-1;hintSquare=-1;notice=null;render(); }
         });
         cells.push(cell);row.appendChild(cell);
@@ -207,7 +210,7 @@
   $('new-game').addEventListener('click',()=>{
     cancelAI();$('mode').value=session.mode;$('difficulty').value=session.difficulty;updateDescriptions();$('settings').showModal();
   });
-  $('help').addEventListener('click',()=>{cancelAI();$('rules').showModal();});
+  $('help').addEventListener('click',()=>{cancelAI();$('rules').showModal();$('rules').scrollTop=0;});
   $('record').addEventListener('click',()=>{
     cancelAI();
     renderHistory();
@@ -221,8 +224,7 @@
   $('restart').addEventListener('click',()=>{session=S.restart(session);$('settings').close();resetUI();});
   $('next-round').addEventListener('click',()=>{const next=S.nextRound(session);if(next){session=next;resetUI();}});
   $('hint').addEventListener('click',()=>{
-    if(state().turn!=='r'||E.status(state()).over)return;
-    const m=E.chooseMove(state(),'strong',71+state().ply);
+    const m=S.hint(session);
     if(m){selected=m.from;hintSquare=m.to;notice={key:'hintMove',values:{from:coord(m.from),to:coord(m.to)}};render();}
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAI();else scheduleAI();});

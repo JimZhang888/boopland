@@ -6,14 +6,14 @@
   const KEY='boopland-one-cast-v1', scene=new FishingArt.Scene($('lake-art'));
   let book, canSave=true, sound=false,audio=null,raf=0,lastTime=0,lastPaint=-Infinity;
   let dialogKind='',beforeDialog=false,device='',tip='',selected=0,stamps=[],next=false;
-  try {book=cleanBook(JSON.parse(localStorage.getItem(KEY)));}
+  try {book=cleanBook(JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(KEY)));}
   catch {book=cleanBook(null);}
   const free=new Expedition();
   free.choose(book.area,book.weather,book.spot);free.rig=book.rig;
   let game=book.run?Waters.enter(book.run):free;
   const traditional=new OneCast.Game();
   function persist(){
-    try{localStorage.setItem(KEY,JSON.stringify(book));canSave=true;}catch{canSave=false;}
+    try{(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(KEY,JSON.stringify(book));canSave=true;}catch{canSave=false;}
   }
   const classic=()=>!(game instanceof Expedition);
   const ready=()=>['idle','result'].includes(game.state);
@@ -123,9 +123,9 @@
     $('flash').hidden=!banner||g.paused;$('flash').textContent=banner;
     $('save-state').textContent=t(canSave?'saved':'memoryOnly');
     $('new-trip').lastElementChild.textContent=t(run?'retry':'newTrip');
-    syncSound();meter();scene.draw(g);
+    syncSound();meter();scene.draw(g);startLoop();
   }
-  let landedAt=-Infinity,backdrop=false;
+  let landedAt=-Infinity,dialogPress=null;
   function handle(result){
     if(!result)return;
     if(result==='catch'||result==='miss'){
@@ -244,13 +244,13 @@
     if(!canJump)$('dialog-body').querySelectorAll('.destination,.race').forEach(b=>b.disabled=true);
   }
   function page(kind){
-    backdrop=false;dialogKind=kind;renderDialog();$('dialog-body').scrollTop=0;
+    dialogPress=null;dialogKind=kind;renderDialog();$('dialog-body').scrollTop=0;
     if($('dialog').open)$('close-dialog').focus();
   }
   function openDialog(kind){
     if(dialogKind)return;
     beforeDialog=game.paused;setPaused(true);
-    page(kind);$('dialog').showModal();
+    page(kind);$('dialog').showModal();$('dialog-body').scrollTop=0;
   }
   function closeDialog(){$('dialog').close();resumeDialog();}
   // Native close events arrive on a later task. Accept a key as soon as the panel is gone.
@@ -260,10 +260,17 @@
     if(!game.paused)hot.focus({preventScroll:true});
   }
   $('dialog').addEventListener('close',resumeDialog);
-  $('dialog').addEventListener('pointerdown',e=>{backdrop=e.target===$('dialog');});
+  // The final reel can end under the results panel. Require a new press on
+  // the intended control, even if the browser delivers the old click late.
+  const dialogTarget=e=>e.target.closest('button')||e.target;
+  $('dialog').addEventListener('pointerdown',e=>{dialogPress=dialogTarget(e);});
+  $('dialog').addEventListener('pointercancel',()=>{dialogPress=null;});
   $('dialog').addEventListener('click',e=>{
-    if(dialogKind==='summary'&&performance.now()-landedAt<260)return;
-    if(backdrop&&e.target===$('dialog')){
+    const origin=dialogPress,target=dialogTarget(e);
+    dialogPress=null;
+    if(dialogKind==='summary'&&e.detail&&origin!==target)return;
+    if(target===$('close-dialog'))return closeDialog();
+    if(origin===$('dialog')&&e.target===$('dialog')){
       const r=$('dialog').getBoundingClientRect();
       if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();
     }
@@ -285,7 +292,6 @@
       default:page(key);
     }
   });
-  $('close-dialog').onclick=closeDialog;
   $('help').onclick=()=>openDialog('help');
   $('journal').onclick=()=>openDialog('album');
   $('fish-grid').onclick=e=>{
@@ -344,13 +350,18 @@
     handle(game.tick(dt));
     if(!game.paused&&!document.hidden){
       const active=!ready();
-      if(now-lastPaint>=(active?15:scene.motion.matches?500:32)){
+      if(now-lastPaint>=(active?15:32)){
         scene.draw(game);if(active)meter();lastPaint=now;
       }
       startLoop();
     }
   }
-  function startLoop(){if(!raf&&!game.paused&&!document.hidden)raf=requestAnimationFrame(frame);}
+  function startLoop(){
+    if(raf||game.paused||document.hidden||!scene.loaded)return;
+    if(ready()&&scene.motion.matches){lastTime=0;return;}
+    raf=requestAnimationFrame(frame);
+  }
+  scene.motion.addEventListener?.('change',()=>{scene.draw(game);startLoop();});
   new ResizeObserver(()=>{scene.resize();scene.draw(game);}).observe($('scene'));
   persist();collection();update();
   FishingArt.ready.then(()=>{

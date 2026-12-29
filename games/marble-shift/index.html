@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="marble.title">弹珠变身赛</title>
-  <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="5" data-random-start></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6f551bea6cba">
 <main>
   <header>
     <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
@@ -30,7 +30,7 @@
     <canvas id="map" data-i18n-label="marble.map" role="img"></canvas>
     <div id="clock"><b id="time">0.00</b><span id="split"></span></div>
   </section>
-  <section id="play">
+  <section id="play" data-drag-input="click">
     <div id="hint" aria-live="polite"><span id="mark"></span><span id="tip"></span></div>
     <canvas id="stage" role="img" data-i18n-label="marble.goal"></canvas>
     <div id="controls" role="group" data-i18n-label="marble.help">
@@ -65,10 +65,10 @@
     </footer>
   </section>
 </div>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="words.js?v=cfb79a047cdc"></script>
 <script src="race.js"></script>
 <script src="art.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=21cab48e5c9d"></script>
 </body>
 </html>

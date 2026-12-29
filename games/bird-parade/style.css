@@ -19,7 +19,7 @@ a.round{justify-self:start;width:auto;padding:0 16px;border-radius:28px;font-siz
 .yellow{background:#ffdb7b;border-color:#a7763a;color:#694522}
 button:disabled{opacity:.55;cursor:default;box-shadow:none}
 @media(hover:hover){
-button:not(.bird):enabled:hover,a:hover{transform:translateY(-2px);filter:brightness(1.04);border-color:#64573e}
+button:not(.bird):enabled:hover,a:hover{filter:brightness(1.04);border-color:#64573e}
 }
 button:not(.bird):enabled:active,a:active{transform:translateY(2px);box-shadow:none}
 :focus-visible{outline:3px solid #357c87;outline-offset:2px}
@@ -130,3 +130,4 @@ h2{font-size:1.18rem;margin:5px 35px 10px}
 #album{margin:5px auto 0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

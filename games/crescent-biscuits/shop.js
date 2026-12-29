@@ -16,14 +16,52 @@
   const validPiece=e=>e&&Array.isArray(e.holes)&&e.holes.length<90&&e.holes.every(p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y))&&A.flavors[e.f];
   const emptyBoard=()=>({cuts:[],aim:null,hinted:false});
   let state={level:0,free:false,order:emptyBoard(),studio:emptyBoard(),best:{},flavor:0,box:[]};
-  let storage;
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    scores: { best:'max', records:'max' },
+    levels: ['drafts'],
+    merge(next, other, before) {
+      // Keep the free tray separate from the order currently being played.
+      if (JSON.stringify(next.studio) === JSON.stringify(before.studio) && Array.isArray(other.studio?.cuts))
+        next.studio = other.studio;
+      // Reapply only local additions and removals, preserving edits from other tabs.
+      const key = v => JSON.stringify(v);
+      const saved = Array.isArray(other.box) ? other.box.filter(validPiece) : [];
+      const original = new Set((Array.isArray(before.box) ? before.box : []).map(key));
+      const current = new Set(next.box.map(key));
+      const added = next.box.filter(v => !original.has(key(v)));
+      const kept = saved.filter(v => original.has(key(v)) ? current.has(key(v)) : !current.has(key(v)));
+      next.box = added.concat(kept).slice(0, 36);
+    }
+  });
+  let sessionOnly=false;
   try{
-    storage=window.BooplandFeed?.storage??localStorage;
-    const s=JSON.parse(storage.getItem(key));
-    if(s && Number.isInteger(s.level)&&Recipes[s.level]&&
-       [s.order,s.studio].every(g=>g && Array.isArray(g.cuts) && g.cuts.length<=80 &&
-         g.cuts.every(c=>safePoint(c)&&A.flavors[c.f])&&(!g.aim||safePoint(g.aim))) &&
-       Array.isArray(s.box)&&s.box.every(validPiece)&&s.best&&typeof s.best==='object'&&A.flavors[s.flavor])state=s;
+    const s=JSON.parse(tabSave.getItem(key));
+    if(s && typeof s==='object'){
+      const validLevel=i=>Number.isInteger(i)&&!!Recipes[i];
+      const tray=(v,n)=>{
+        if(!Array.isArray(v?.cuts))return emptyBoard();
+        const cuts=[];
+        for(const c of v.cuts.slice(0,n)){
+          if(!safePoint(c)||!Number.isInteger(c.f)||!A.flavors[c.f])break;
+          cuts.push(c);
+        }
+        return {...v,cuts,aim:safePoint(v.aim)?v.aim:null};
+      };
+      if(validLevel(s.level)){
+        state.level=s.level;
+        state.order=tray(s.order,Recipes[s.level].budget);
+      }
+      state.studio=tray(s.studio,80);
+      state.free=s.free===true;
+      if(Number.isInteger(s.flavor)&&A.flavors[s.flavor])state.flavor=s.flavor;
+      if(Array.isArray(s.box))state.box=s.box.filter(validPiece).slice(0,36);
+      state.drafts=s.drafts;
+      state.records={};
+      for(const [k,n] of Object.entries(s.best||{}))
+        if(validLevel(+k)&&[1,2,3].includes(n))state.best[k]=n;
+      for(const [k,n] of Object.entries(s.records||{}))
+        if(validLevel(+k)&&Number.isInteger(n)&&n>=0&&n<=16)state.records[k]=n;
+    }
   }catch{}
   // Keep an unfinished tray when the player checks another order. Old saves
   // without this optional map continue to use order, studio and best as before.
@@ -37,7 +75,7 @@
   const record=()=>Number(state.records[state.level])||0;
   state.level=window.BooplandFeed?.pick(Recipes.length)??state.level;
   function save(){
-    try{storage.setItem(key,JSON.stringify(state));}catch{storage=null;}
+    try{tabSave.setItem(key,JSON.stringify(state));sessionOnly=false;}catch{sessionOnly=true;}
   }
   let run,recipe,targets,sheet,served,slots,match,cursor,raw,art,guide=null,helpKey='',message='',msgTimer;
   const board=$('board'),ctx=board.getContext('2d'),panel=$('panel');
@@ -418,7 +456,7 @@
     };
     const leave=()=>{const result=outcome();if(result)show(result);else close();};
     title.textContent=T(type);
-    body.replaceChildren();actions.replaceChildren();body.scrollTop=0;
+    body.replaceChildren();actions.replaceChildren();
     let focus;
     $('dismiss').hidden=false;
     $('dismiss').onclick=leave;
@@ -519,8 +557,9 @@
       act('album',()=>show('album'),true);
       $('dismiss').onclick=()=>show('album');
     }
-    if(window.BooplandFeed||!storage)line(window.BooplandFeed?.saveNote||T('session'),'','small');
+    if(window.BooplandFeed||sessionOnly)line(window.BooplandFeed?.saveNote||T('session'),'','small');
     if(!panel.open)panel.showModal();
+    body.scrollTop=0;
     focus=focus||actions.querySelector('.primary');
     focus.focus({preventScroll:true});
     if(type==='orders')focus.scrollIntoView({block:'nearest'});
@@ -629,10 +668,10 @@
   let prior=[],lastTime=0,lastDir='',repeatAt=0,frame=0;
   function poll(now){
     if(document.hidden)return;
-    frame=requestAnimationFrame(poll);
     let pad;
     try{pad=Array.from(navigator.getGamepads?.()||[]).find(g=>g?.connected!==false&&g?.mapping==='standard');}catch{return;}
     if(!pad){if(padLens){padLens=false;updateLens();}prior=[];lastDir='';return;}
+    frame=requestAnimationFrame(poll);
     const down=pad.buttons.map(b=>b.pressed||b.value>.52);
     if(pointer!==null){prior=down;lastTime=now;return;}
     const hit=i=>down[i]&&!prior[i];
@@ -680,6 +719,7 @@
   document.addEventListener('visibilitychange',()=>{save();watch();});
   window.addEventListener('pagehide',()=>{save();cancelAnimationFrame(frame);});
   window.addEventListener('pageshow',watch);
+  window.addEventListener('gamepadconnected',watch);
   window.addEventListener('boopland:languagechange',()=>{ui();if(screen)show(screen);});
   refresh();watch();
 })();

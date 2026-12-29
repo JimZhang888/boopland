@@ -35,15 +35,15 @@
     },
     "vi": {
       "title": "Phá gạch bút chì",
-      "description": "Bắt quả bóng với một cái đập bút chì, thu thập nhiều quả bóng và phần thưởng rộng, và làm sạch 24 trang ngày càng khó khăn."
+      "description": "Di chuyển thanh bút chì đỡ bóng, nhặt vật phẩm thêm bóng và kéo dài thanh để phá 24 trang gạch ngày càng khó."
     },
     "tr": {
       "title": "Kalemle tuğla kır",
-      "description": "Topu kalem kürekle yakalayın, multiball ve geniş kürek bonusları toplayın ve 24 giderek zorlaşan sayfayı temizleyin."
+      "description": "Kalemle topu karşıla, çoklu top ve uzatma güçlerini topla. Giderek zorlaşan 24 sayfadaki tuğlaları kır."
     },
     "id": {
       "title": "Pecah Bata",
-      "description": "Tangkap bola dengan dayung pensil, kumpulkan bonus multiball dan dayung lebar, dan bersihkan 24 halaman yang semakin sulit."
+      "description": "Gerakkan pensil untuk memantulkan bola. Ambil bonus bola tambahan dan pemanjang pensil di 24 halaman susunan bata yang makin sulit."
     },
     "zh-TW": {
       "title": "鉛筆打磚塊",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Разбей кирпичи",
-      "description": "Отбивай мяч карандашом, лови бонусы для дополнительных мячей и удлиняй платформу. Разбей кирпичи на 24 страницах с растущей сложностью."
+      "description": "Отбивайте мяч карандашом, ловите бонусы удлинения и дополнительных мячей. Разбейте кирпичи на 24 страницах с растущей сложностью."
     },
     "it": {
       "title": "Rompi i mattoni",
-      "description": "Prendi la palla con una pagaia a matita, raccogli bonus multiball e wide-paddle e cancella 24 pagine sempre più difficili."
+      "description": "Muovi la matita per respingere la palla. Raccogli i bonus per aggiungere palle o allungare la matita in 24 pagine sempre più difficili."
     }
   },
   "cover": "./games/brick-breaker/cover-play.webp"

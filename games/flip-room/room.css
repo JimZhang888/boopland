@@ -80,7 +80,7 @@ main {
 .tools button:last-child {color:#945222}
 .tools button.rescue {color:var(--rust);background:#fce6c8;border:1px solid #d9a363}
 .tools button svg {width:24px;height:24px}
-dialog {background:#fffaf0;border:1px solid #b7a37f;color:inherit;border-radius:24px 20px 27px 21px;width:min(480px,94vw);max-width:96vw;max-height:94vh;max-height:94dvh;margin:auto;box-shadow:2px 7px 24px #3b291e24;padding:14px 22px 8px;text-align:center;overscroll-behavior:contain}
+dialog {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#fffaf0;border:1px solid #b7a37f;color:inherit;border-radius:24px 20px 27px 21px;width:min(480px,94vw);max-width:min(96vw,100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);max-height:94vh;max-height:min(94dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);margin:auto;box-shadow:2px 7px 24px #3b291e24;padding:14px 22px 8px;text-align:center;overscroll-behavior:contain}
 dialog[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:stretch}
 dialog::backdrop {background:rgba(63,50,34,.32)}
 .head {display:flex;justify-content:space-between;align-items:center;padding-left:10px;gap:6px;text-align:left}
@@ -188,7 +188,7 @@ dialog .nav {margin-top:8px;font-size:14px;justify-self:center}
 }
 
 @media(min-width:551px) and (max-height:349px) {
-  dialog {padding:0 12px;max-height:98dvh}
+  dialog {padding:0 12px;max-height:min(98dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px)}
   #sheet {padding-block:0}
   #sheet p {margin:0 auto 1px}
   .levels {gap:3px}
@@ -198,3 +198,9 @@ dialog .nav {margin-top:8px;font-size:14px;justify-self:center}
 
 button[data-resume]{position:relative}
 button[data-resume]::before{content:"";position:absolute;top:0;left:6px;width:7px;height:11px;background:#aa592b;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);pointer-events:none}
+:root:is(:lang(ru), :lang(fr), :lang(es)){--script:Georgia,serif}
+@media (max-width:390px),(max-height:600px) and (min-width:551px){
+  :root:lang(ru) .tools button {flex-direction:column;gap:2px}
+  :root:lang(ru) .tools button svg {height:17px}
+}
+:root:lang(vi) { --script: "Palatino Linotype", "Times New Roman", serif; }

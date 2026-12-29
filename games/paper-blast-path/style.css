@@ -304,7 +304,7 @@ h1:after { transform:scaleX(-1) }
 }
 /* In a shallow window reserve two side strips instead of shrinking the playfield vertically. */
 @media (max-height:470px) and (min-width:451px) {
-  .shell { --pad:8px; padding-block:4px 7px; gap:4px; max-width:900px }
+  .shell { --pad:8px; padding-block:max(4px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-bottom)); gap:4px; max-width:900px }
   .topbar { display:flex; gap:12px; border:0; padding:0 }
   .topbar h1 { font-size:18px }
   .toolbar { margin-left:auto }
@@ -353,3 +353,23 @@ h1:after { transform:scaleX(-1) }
 @media (max-width: 500px) {
   .topbar h1:lang(ja) { white-space: normal; text-wrap: balance; font-size: 15px; }
 }
+
+@media (max-width:460px) {
+  .topbar h1:is(:lang(tr),:lang(id),:lang(vi),:lang(ru),:lang(it)) { white-space:normal; text-wrap:balance; font-size:15px; }
+}
+@media (max-height:410px) and (min-width:451px) {
+  [data-kind=intro] .dialog-scroll { padding-bottom:4px; line-height:1.35; }
+  .hero { grid-template-columns:1fr minmax(105px,30%); gap:3px 14px; }
+  .hero .dialog-head { display:flex; align-items:baseline; gap:10px; }
+  .hero .eyebrow { order:2; font-size:12px; letter-spacing:0; }
+  .hero h2 { margin:0; font-size:21px; }
+  .howto { padding-block:6px; }
+  .howto div { gap:2px; }
+  .howto .icon { width:32px; }
+  .shortcuts { margin-top:4px; line-height:1.3; }
+}
+
+@media (min-width:461px) and (max-width:660px) and (min-height:471px) {
+  .topbar h1 { white-space:normal; overflow-wrap:anywhere; text-wrap:balance; font-size:18px; line-height:1.15; }
+}
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }

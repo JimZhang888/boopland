@@ -131,3 +131,5 @@ dialog::backdrop{background:#5b523c44}
 .prize{width:1.55em;height:1.55em;vertical-align:middle;stroke:#805329;margin-right:.24em}
 html:not(:lang(zh-CN)) #head,html:not(:lang(zh-CN)) #call{font-family:Georgia,"Segoe UI",sans-serif}
 @media(max-width:360px){#head:has(.prize){font-size:19px}}
+:root:lang(es) { --title: Georgia, serif; }
+:root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }

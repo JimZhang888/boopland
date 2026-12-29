@@ -31,15 +31,16 @@
       'Vergrößere Spiegelungen und Schatten. Finde zwei Spuren zur Person hinter der Kamera.',
       'Amplía reflejos y sombras en las fotos familiares y descubre con dos pistas quién las tomó.',
       'Amplie reflexos e sombras nas fotos da família e descubra por duas pistas quem as tirou.',
-      "Phóng to ảnh phản chiếu và bóng trong ảnh gia đình. Tìm hai manh mối xác định người chụp ảnh.",
-      "Aile fotoğraflarında yansımaları ve gölgeleri büyütün. Fotoğrafçıyı tanımlayan iki ipucu bul.",
-      "Memperbesar refleksi dan bayangan di foto keluarga. Cari dua petunjuk yang mengidentifikasi fotografer.",
+      "Phóng to bóng và ảnh phản chiếu trong ảnh gia đình. Tìm hai manh mối để đoán xem ai đã chụp ảnh.",
+      "Aile fotoğrafındaki yansımaları ve gölgeleri büyüt. İki ipucundan fotoğrafı kimin çektiğini bul.",
+      "Perbesar bayangan dan pantulan di foto keluarga. Temukan dua petunjuk untuk menebak siapa yang memotret.",
       "放大全家福裡的反光和影子，用兩條線索認出拍照的人。",
-      "Увеличение отражений и теней в семейных фотографиях. Найдите две улики, которые идентифицируют фотографа.",
-      "Ingrandisci riflessi e ombre nelle foto di famiglia. Trova due indizi che identificano il fotografo.",
+      "Увеличьте отражения и тени на семейном фото. Две улики подскажут, кто держал камеру.",
+      "Ingrandisci i riflessi e le ombre nella foto di famiglia. Con due indizi scopri chi l’ha scattata.",
     ],
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripristina'],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
@@ -52,18 +53,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -90,12 +91,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -106,12 +107,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -154,12 +155,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -170,20 +171,20 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
-    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Dự thảo", "Taslak", "Draf", "未完草稿", "Проект", "Bozza"],
-    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Chính", "Ana bölüm", "Utama", "主線", "Сюжет", "Storia"],
+    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Bản nháp", "Taslak", "Draf", "未完草稿", "Черновик", "Bozza"],
+    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Màn chính", "Ana oyun", "Utama", "主線", "Основные", "Principali"],
     revise: [
       '打开副本',
       'Edit a copy',
@@ -194,11 +195,11 @@
       'Editar copia',
       'Editar cópia',
       "Sửa bản sao",
-      "Bir kopyayı düzenleyin",
-      "Sunting salinan",
+      "Kopyayı düzenle",
+      "Edit salinan",
       "開啟副本",
-      "Редактирование копии",
-      "Modificare una copia",
+      "Изменить копию",
+      "Modifica una copia",
     ],
     guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Hướng dẫn", "Kılavuz", "Panduan", "參考", "Правила", "Guida"],
     exit: ['返回', 'Back', '戻る', '뒤로', 'Retour', 'Zurück', 'Volver', 'Voltar', "Về", "Geri", "Kembali", "返回", "Назад", "Indietro"],
@@ -212,12 +213,44 @@
       'Neuaufnahme',
       'Otra toma',
       'Nova foto',
-      "Lặp lại",
-      "Yeniden Yap",
-      "Ulangi",
+      "Đổi phim",
+      "Yeni film",
+      "Ganti film",
       "新底片",
-      "Повторение",
-      "Riprendi",
+      "Новый кадр",
+      "Altra foto",
+    ],
+    hintCost: [
+      '用提示后，这次最多得两星。想拿三星，点重来或换一张新底片。',
+      'Using a hint caps this attempt at two stars. Restart or change the negative to try for three.',
+      'ヒントを使うと今回は星2つまで。星3つを目指すには、やり直すか別のネガに替えよう。',
+      '힌트를 쓰면 이번에는 별 2개까지 받아요. 별 3개에 도전하려면 다시 시작하거나 필름을 바꿔요.',
+      'Un indice limite cet essai à deux étoiles. Recommence ou change de négatif pour viser les trois.',
+      'Mit Tipp gibt es für diesen Versuch höchstens zwei Sterne. Starte neu oder wechsle das Negativ für drei Sterne.',
+      'Con pista puedes ganar dos estrellas como máximo. Reinicia o cambia de negativo para optar a tres.',
+      'Com uma dica, você pode ganhar até duas estrelas. Recomece ou troque o negativo para tentar ganhar três.',
+      'Dùng gợi ý thì lượt này được tối đa hai sao. Chơi lại hoặc đổi phim để thử lấy ba sao.',
+      'İpucu kullanırsan bu denemede en fazla iki yıldız alırsın. Üç yıldız için yeniden başla veya negatifi değiştir.',
+      'Setelah memakai petunjuk, kamu bisa mendapat paling banyak dua bintang. Mulai lagi atau ganti film untuk meraih tiga.',
+      '用提示後，這次最多得兩星。想拿三星，點重來或換一張新底片。',
+      'С подсказкой можно получить не больше двух звёзд. Начните заново или смените негатив, чтобы получить три.',
+      'Con un aiuto puoi ottenere al massimo due stelle. Ricomincia o cambia negativo per puntare a tre.',
+    ],
+    keys: [
+      "键盘 · 1–4 圈线索，按住 Shift 再按数字放大。5–8 选家人，Enter 递相机。",
+      "Keyboard · Mark clues with 1–4. Add Shift to zoom in. Pick a relative with 5–8 and press Enter to pass the camera.",
+      "キーボード · 1〜4で手がかりを囲み、Shiftと一緒に押すと拡大。5〜8で家族を選び、Enterでカメラを渡す。",
+      "키보드 · 1–4로 단서를 표시하고 Shift와 함께 눌러 확대해요. 5–8로 가족을 고르고 Enter로 카메라를 건네요.",
+      "Clavier · 1 à 4 pour entourer les indices, avec Maj pour zoomer. Choisissez un proche avec 5 à 8 et passez l’appareil avec Entrée.",
+      "Tastatur · Mit 1–4 Hinweise markieren, mit Umschalt vergrößern. Mit 5–8 ein Familienmitglied wählen und mit Enter die Kamera übergeben.",
+      "Teclado · Marca las pistas con 1–4. Añade Mayús para ampliar. Elige a un familiar con 5–8 y pulsa Intro para darle la cámara.",
+      "Teclado · Marque pistas com 1–4. Segure Shift junto para ampliar. Escolha um familiar com 5–8 e passe a câmera com Enter.",
+      "Bàn phím · Dùng 1–4 để khoanh manh mối, giữ thêm Shift để phóng to. Chọn người thân bằng 5–8 rồi nhấn Enter để đưa máy ảnh.",
+      "Klavye · İpuçlarını 1–4 ile işaretle, büyütmek için Shift ile birlikte bas. 5–8 ile aileden birini seç, Enter ile kamerayı ver.",
+      "Papan ketik · Tandai petunjuk dengan 1–4. Tahan Shift juga untuk memperbesar. Pilih anggota keluarga dengan 5–8 lalu tekan Enter untuk menyerahkan kamera.",
+      "鍵盤 · 1–4 圈線索，按住 Shift 再按數字放大。5–8 選家人，Enter 遞相機。",
+      "Клавиатура · 1–4 отмечают улики, с Shift увеличивают их. Выберите родственника клавишами 5–8 и нажмите Enter, чтобы передать камеру.",
+      "Tastiera · Cerchia gli indizi con 1–4. Aggiungi Maiusc per ingrandire. Scegli un familiare con 5–8 e passa la fotocamera con Invio.",
     ],
     guide: [
       '先找方相机旁的耳朵和袖章，再找圆钟旁的。按住照片放大，点两处圈起来，选下方同时符合的家人。',
@@ -228,12 +261,12 @@
       'Suche Ohren und Ärmelzeichen bei Kameras, dann bei Uhren. Halten zum Zoomen. Wähle zwei Spuren und die passende Person.',
       'Busca orejas y distintivo junto a cámaras y luego relojes. Mantén para ampliar. Elige dos pistas y el retrato correcto.',
       'Ache orelhas e broche junto às câmeras e depois aos relógios. Segure para ampliar. Marque duas pistas e um retrato.',
-      "Trước tiên tìm tai và dây buộc bên cạnh camera hình vuông, sau đó bên cạnh đồng hồ. Giữ để phóng to. Nhấn vào hai gợi ý và chọn người tương ứng.",
-      "Önce kulakları bul ve kare kameraların yanındaki kelepçeyi, sonra saatlerin yanındakileri. Zoom için tut. İki ipucuna dokun ve eşleşen akrabayı seç.",
-      "Pertama cari telinga dan manset di samping kamera persegi, kemudian di samping jam. Tahan untuk memperbesar. Tekan dua petunjuk dan pilih kerabat yang cocok.",
+      "Tìm đôi tai và huy hiệu trên tay áo cạnh máy ảnh vuông, rồi tìm hai chi tiết ấy cạnh đồng hồ tròn. Nhấn giữ để phóng to, chạm để khoanh hai chỗ rồi chọn người thân khớp cả hai.",
+      "Önce kare kameraların, sonra yuvarlak saatlerin yanındaki kulakları ve kol rozetini bul. Büyütmek için basılı tut. İki ipucunu işaretle, sonra aşağıdan ikisine de uyan kişiyi seç.",
+      "Cari telinga dan lencana di lengan baju dekat kamera kotak, lalu di dekat jam bulat. Tahan untuk memperbesar, ketuk dua petunjuk untuk melingkarinya, lalu pilih anggota keluarga yang cocok dengan keduanya.",
       "先找方相機旁的耳朵和袖章，再找圓鍾旁的。按住照片放大，點兩處圈起來，選下方同時符合的家人。",
-      "Сначала найдите уши и манжету рядом с квадратными камерами, затем рядом с часами. Удерживайте, чтобы увеличить. Нажмите на две подсказки и выберите соответствующий родственник.",
-      "Prima trovate le orecchie e il bracciale accanto alle telecamere quadrate, poi accanto agli orologi. Tieni premuto per ingrandire. Toccare due indizi e scegliere il parente corrispondente.",
+      "Сначала найдите уши и нашивку рядом с фотоаппаратами, затем рядом с круглыми часами. Удерживайте фото для увеличения. Отметьте обе улики и выберите внизу того, кому они подходят.",
+      "Cerca le orecchie e lo stemma sulla manica prima accanto alle fotocamere quadrate, poi vicino agli orologi rotondi. Tieni premuto per ingrandire. Tocca i due indizi per cerchiarli e scegli il familiare a cui corrispondono.",
     ],
     rules: [
       '每一张相片背后都有两个故事。换一张底片，看看这次谁负责试拍、谁设了定时又跑回镜头。',
@@ -244,12 +277,12 @@
       'Zwei Geschichten pro Foto. Bei einer neuen Aufnahme wechseln Testfoto und Selbstauslöser die Hände.',
       'Cada foto tiene dos historias. Repite para cambiar quién hizo la prueba y quién puso el temporizador y volvió.',
       'Cada foto tem duas histórias. Repita para mudar quem fez o teste e quem ativou o temporizador e voltou.',
-      "Mỗi bức ảnh có hai câu chuyện. Lấy lại và xem ai đã bắn thử và ai đã đặt thời gian trước khi chạy về.",
-      "Her fotoğraf iki hikaye anlatıyor. Geri çek ve test atışının kimin yaptığını ve geri dönmeden önce saatin kimin ayarlandığını gör.",
-      "Setiap foto memiliki dua cerita. Ambil lagi dan lihat siapa yang melakukan tes tembakan dan siapa yang menetapkan waktu sebelum lari kembali.",
+      "Mỗi tấm ảnh có hai câu chuyện. Đổi phim xem ai chụp thử, ai hẹn giờ rồi chạy về đứng cùng cả nhà.",
+      "Her fotoğrafın iki öyküsü var. Filmi değiştir. Deneme fotoğrafını kim çekti, zamanlayıcıyı kurup aileye kim koştu?",
+      "Setiap foto punya dua cerita. Ganti film untuk mencari tahu siapa yang mencoba kamera dan siapa yang memasang pewaktu lalu berlari kembali.",
       "每一張相片背後都有兩個故事。換一張底片，看看這次誰負責試拍、誰設了定時又跑回鏡頭。",
-      "Каждая фотография содержит две истории. Повторите его и посмотрите, кто сделал тестовый выстрел и кто установил таймер перед запуском обратно.",
-      "Ogni foto contiene due storie. Riprendilo e vedi chi ha fatto il colpo di prova e chi ha impostato il timer prima di tornare indietro.",
+      "У каждого фото две истории. Смените кадр и узнайте, кто сделал пробный снимок, а кто включил таймер и побежал в кадр.",
+      "Ogni foto ha due storie. Cambia foto e scopri chi ha fatto lo scatto di prova e chi ha impostato l’autoscatto prima di tornare di corsa.",
     ],
     first: [
       '谁试拍的？圈出方相机旁的耳朵和袖章',
@@ -260,12 +293,12 @@
       'Testfoto? Ohren und Abzeichen bei den Kameras markieren.',
       '¿Prueba? Marca orejas e insignia junto a las cámaras.',
       'Teste? Marque orelhas e broche junto às câmeras.',
-      "Thử bắn? Vòng tai và cầm tay bằng máy quay.",
-      "Test atış mı? Kulakları ve kameraları kelepçeleyin.",
-      "Tes tembakan? Telinga lingkaran dan borgol oleh kamera.",
+      "Ai chụp thử? Khoanh tai và huy hiệu cạnh máy ảnh.",
+      "Deneme fotoğrafını kim çekti? Kameralara bak.",
+      "Siapa yang mencoba kamera? Tandai telinga dan lencananya.",
       "誰試拍的？圈出方相機旁的耳朵和袖章",
-      "Тестовый выстрел? Круг уши и манжета камерами.",
-      "Colpo di prova? Orecchie e polsino del cerchio dalle macchine fotografiche.",
+      "Кто сделал пробный снимок? Найдите уши и нашивку у камер.",
+      "Chi ha fatto la prova? Cerchia orecchie e stemma vicino alle fotocamere.",
     ],
     second: [
       '谁按定时又跑了回来？看圆钟旁的两处',
@@ -276,14 +309,14 @@
       'Wer kam zurück? Zwei Spuren bei den Uhren suchen.',
       '¿Quién volvió? Busca dos pistas junto a los relojes.',
       'Quem voltou? Procure duas pistas perto dos relógios.',
-      "Ai chạy lại? Tìm cả hai đầu mối bằng đồng hồ.",
-      "Kim geri döndü? Her iki ipucunu da saatlerle bul.",
-      "Siapa yang lari kembali? Cari kedua petunjuk dengan jam.",
+      "Ai hẹn giờ rồi chạy về? Tìm hai dấu cạnh đồng hồ.",
+      "Zamanlayıcıyı kim kurdu? Saatlere bak.",
+      "Siapa yang memasang pewaktu? Cari dua petunjuk di dekat jam.",
       "誰按定時又跑了回來？看圓鍾旁的兩處",
-      "Кто вернулся? Найдите обе улики по часам.",
-      "Chi è scappato? Trova entrambi gli indizi da orologi.",
+      "Кто включил таймер? Найдите обе улики у часов.",
+      "Chi ha usato l’autoscatto? Cerca i due indizi vicino agli orologi.",
     ],
-    give: ['递相机', 'Hand over', '渡す', '건네기', 'Confier', 'Übergeben', 'Entregar', 'Entregar', "Đưa đây", "Ver şunu bana", "Serahkan", "遞相機", "Передача", "Passami la mano"],
+    give: ['递相机', 'Hand over', '渡す', '건네기', 'Confier', 'Übergeben', 'Entregar', 'Entregar', "Đưa máy ảnh", "Kamerayı ver", "Beri kamera", "遞相機", "Передать камеру", "Passa la fotocamera"],
     proof: [
       '按住放大，点两处证据和一张肖像',
       'Hold to zoom. Tap two clues and a face.',
@@ -293,12 +326,12 @@
       'Halten zum Zoomen. Zwei Spuren und ein Gesicht wählen.',
       'Mantén para ampliar. Elige dos pistas y una cara.',
       'Segure para ampliar. Escolha duas pistas e um rosto.',
-      "Giữ để phóng to. Nhấn vào hai đầu mối và một gương mặt.",
-      "Zoom için tut. İki ipucu ve bir yüz.",
-      "Tahan untuk memperbesar. Tekan dua petunjuk dan wajah.",
+      "Giữ để phóng to. Chạm hai dấu rồi chọn một người.",
+      "Büyütmek için basılı tut. İki ipucu ve bir yüz seç.",
+      "Tahan untuk memperbesar. Pilih dua petunjuk dan satu wajah.",
       "按住放大，點兩處證據和一張肖像",
-      "Удерживайте, чтобы увеличить. Нажмите два улики и лицо.",
-      "Tieni premuto per ingrandire. Toccare due indizi e una faccia.",
+      "Удерживайте для увеличения. Выберите две улики и портрет.",
+      "Tieni premuto per ingrandire. Scegli due indizi e un volto.",
     ],
     mismatch: [
       '对照耳朵和袖章，两样都要相符',
@@ -309,12 +342,12 @@
       'Ohren und Ärmelzeichen müssen beide passen.',
       'Compara las orejas y la insignia.',
       'Confira as orelhas e o broche.',
-      "Cả tai và huy hiệu tay áo đều giống nhau.",
-      "Kulaklar ve bilek iğnesi aynı.",
-      "Telinga dan lencana mansetnya sama.",
+      "Cả tai và huy hiệu đều phải khớp.",
+      "Kulaklar da kol rozeti de uymalı.",
+      "Telinga dan lencana harus sama-sama cocok.",
       "對照耳朵和袖章，兩樣都要相符",
-      "Соответствуйте как уши, так и значок на манжете.",
-      "Abbina le orecchie e il badge del polsino.",
+      "Должны совпасть и уши, и нашивка.",
+      "Devono coincidere sia le orecchie che lo stemma.",
     ],
     select: [
       '对照两处线索，点选下方的家人',
@@ -325,12 +358,12 @@
       'Wähle das Gesicht zu beiden Spuren.',
       'Elige el retrato que encaje con las dos pistas.',
       'Escolha o retrato que combina com ambas as pistas.',
-      "Chọn một bức chân dung phù hợp với cả hai manh mối.",
-      "Her iki ipucuna da uygun bir portre seçin.",
-      "Pilih potret yang cocok dengan kedua petunjuk.",
+      "Chọn người khớp cả hai dấu.",
+      "Aşağıdan iki ipucuna da uyan kişiyi seç.",
+      "Pilih orang yang cocok dengan kedua petunjuk.",
       "對照兩處線索，點選下方的家人",
-      "Выберите портрет, соответствующий обеим подсказкам.",
-      "Scegli un ritratto che corrisponde a entrambi gli indizi.",
+      "Выберите портрет по обеим уликам.",
+      "Scegli la persona che corrisponde a entrambi gli indizi.",
     ],
     mem0: [
       '抱你回家的那天，你一直望着镜头。',
@@ -341,12 +374,12 @@
       'Zu Hause sahst du gleich in die Kamera.',
       'Al llegar a casa mirabas el objetivo.',
       'Ao chegar em casa você olhava a lente.',
-      "Ngày anh về nhà, anh nhìn chằm chằm vào ống kính.",
-      "Eve geldiğin gün lense baktın.",
-      "Hari kau pulang, kau menatap lensa.",
+      "Hôm đón con về, con cứ nhìn vào ống kính.",
+      "Eve geldiğin gün gözün hep objektifteydi.",
+      "Saat kami membawamu pulang, matamu terus menatap lensa.",
       "抱你回家的那天，你一直望著鏡頭。",
-      "В тот день, когда ты пришла домой, ты смотрела в объектив.",
-      "Il giorno in cui sei tornato a casa, hai fissato l'obiettivo.",
+      "В первый день дома твой взгляд был прикован к объективу.",
+      "Il giorno in cui ti portammo a casa fissavi l’obiettivo.",
     ],
     mem1: [
       '一岁那年，第一颗牙咬的是相机带。',
@@ -357,12 +390,12 @@
       'Mit einem Jahr hast du auf dem Kameragurt gekaut.',
       'Al año mordías la correa de la cámara.',
       'Com um ano você mordia a alça da câmera.',
-      "Lúc 1, cậu cắt răng đầu tiên trên dây máy ảnh.",
-      "Birde, kamera bandındaki ilk dişini kestirin.",
-      "Pada satu, Anda memotong gigi pertama Anda pada strap kamera.",
+      "Tròn một tuổi, con cắn dây máy ảnh bằng chiếc răng đầu tiên.",
+      "Bir yaşında ilk dişinle kamera askısını ısırdın.",
+      "Saat usiamu setahun, gigi pertamamu menggigit tali kamera.",
       "一歲那年，第一顆牙咬的是相機帶。",
-      "В одном, вы отрезаете свой первый зуб на ремешке камеры.",
-      "A uno, tagli il tuo primo dente sulla tracolla della fotocamera.",
+      "В год на ремешке камеры остался след твоего первого зуба.",
+      "A un anno mordesti la tracolla con il primo dentino.",
     ],
     mem2: [
       '你走了三步，扑向抱相机的人。',
@@ -373,12 +406,12 @@
       'Drei Schritte direkt in die Arme hinter der Kamera.',
       'Tres pasos hacia los brazos del fotógrafo.',
       'Três passos até os braços de quem fotografava.',
-      "Ba bước, thẳng vào tay nhiếp ảnh gia.",
-      "Üç adım, doğrudan fotoğrafçının kollarına.",
-      "Tiga langkah, langsung ke tangan fotografer.",
+      "Ba bước là con sà vào lòng người cầm máy.",
+      "Üç adımda fotoğrafçının kollarına atıldın.",
+      "Tiga langkah, lalu kau memeluk si pemotret.",
       "你走了三步，撲向抱相機的人。",
-      "Три шага, прямо в руки фотографа.",
-      "Tre passi, dritto tra le braccia del fotografo.",
+      "Три шага — и ты в объятиях фотографа.",
+      "Tre passi e un tuffo fra le braccia di chi scattava.",
     ],
     mem3: [
       '第一次野餐，大家都戴了你做的花。',
@@ -389,12 +422,12 @@
       'Beim Picknick trugen wir deine Papierblumen.',
       'Al pícnic llevamos tus flores de papel.',
       'No piquenique usamos suas flores de papel.',
-      "Trong bữa ăn đầu tiên, chúng tôi mặc hoa giấy của anh.",
-      "İlk pikniğimizde, senin kağıt çiçeklerini giymiştik.",
-      "Untuk piknik pertama kami, kami memakai bunga kertasmu.",
+      "Buổi dã ngoại đầu tiên, ai cũng cài hoa con làm.",
+      "İlk piknikte hepimiz yaptığın çiçekleri taktık.",
+      "Saat piknik pertama, kami semua memakai bunga buatanmu.",
       "第一次野餐，大家都戴了你做的花。",
-      "На наш первый пикник мы надеваем твои бумажные цветы.",
-      "Per il nostro primo picnic, abbiamo indossato i tuoi fiori di carta.",
+      "На первом пикнике мы все украсили себя твоими цветами.",
+      "Al primo picnic portavamo tutti i tuoi fiori di carta.",
     ],
     mem4: [
       '上学第一天，你让我们也背上书包。',
@@ -405,12 +438,12 @@
       'Am ersten Schultag trugen wir alle Ranzen.',
       'Tu primer día de clase todos llevamos mochila.',
       'No primeiro dia de aula todos usamos mochila.',
-      "Ngày đầu tiên của con ở trường. Chúng tôi cũng đều mang túi xách.",
-      "Okuldaki ilk günün. Hepimiz de çantalıydık.",
-      "Hari pertamamu di sekolah. Kami semua memakai tas juga.",
+      "Ngày đầu con đi học, cả nhà cũng đeo cặp.",
+      "Okulun ilk günü hepimize çanta taktırdın.",
+      "Di hari pertama sekolahmu, kami semua ikut pakai tas.",
       "上學第一天，你讓我們也背上書包。",
-      "Твой первый день в школе. Мы все носили сумки тоже.",
-      "Il tuo primo giorno di scuola. Tutti indossavamo anche borse.",
+      "В твой первый школьный день мы все надели ранцы.",
+      "Il tuo primo giorno di scuola, tutti con lo zaino.",
     ],
     mem5: [
       '你第一次自己吹灭了蜡烛。',
@@ -421,12 +454,12 @@
       'Das erste Mal hast du die Kerzen selbst ausgepustet.',
       'Por primera vez apagaste las velas sin ayuda.',
       'Você apagou as velas sem ajuda pela primeira vez.',
-      "Lần đầu tiên anh tự thổi nến.",
-      "İlk kez kendi başına mumları üflediğin zaman.",
-      "Pertama kali kau menembak lilin sendirian.",
+      "Lần đầu con tự thổi tắt nến.",
+      "Mumları ilk kez tek başına söndürdün.",
+      "Untuk pertama kalinya kau meniup lilin sendiri.",
       "你第一次自己吹滅了蠟燭。",
-      "В первый раз, когда ты сама потушала свечи.",
-      "La prima volta che hai soffiato le candele da solo.",
+      "Впервые тебе удалось задуть свечи без помощи.",
+      "Per la prima volta spegnesti le candeline senza aiuto.",
     ],
     mem6: [
       '搬家前，你把花盆里的土也装进了行李。',
@@ -437,12 +470,12 @@
       'Beim Umzug hast du sogar die Blumenerde eingepackt.',
       'En la mudanza hasta guardaste la tierra de la maceta.',
       'Na mudança você guardou até a terra do vaso.',
-      "Khi chúng tôi chuyển đi, anh cũng gói đất vào.",
-      "Taşınırken, toprak da paketlemişsin.",
-      "Saat kita pindah, kau juga membawa tanah untuk menanam.",
+      "Hôm chuyển nhà, con mang theo cả đất trong chậu.",
+      "Taşınırken saksının toprağını bile paketledin.",
+      "Saat pindah, tanah dari pot pun kau bawa.",
       "搬家前，你把花盆裡的土也裝進了行李。",
-      "Когда мы переезжали, ты тоже упаковал почву.",
-      "Quando ci siamo trasferiti, hai imballato anche il terriccio.",
+      "При переезде в твоём багаже была даже земля из горшка.",
+      "Nel trasloco portasti anche la terra del vaso.",
     ],
     mem7: [
       '新家窗台上，老家的花开了。',
@@ -453,12 +486,12 @@
       'Am neuen Fenster blühten die alten Blumen.',
       'Las flores de antes brotaron en la nueva ventana.',
       'As flores antigas abriram na janela nova.',
-      "Hoa từ ngôi nhà cũ của chúng ta nở rộ ở cửa sổ mới.",
-      "Eski evimizden çiçekler yeni penceremizden çiçek açtı.",
-      "Bunga dari rumah lama kita berbunga di jendela baru.",
+      "Hoa nhà cũ nở bên cửa sổ nhà mới.",
+      "Eski evin çiçekleri yeni evin penceresinde açtı.",
+      "Di jendela baru, bunga dari rumah lama bermekaran.",
       "新家窗臺上，老家的花開了。",
-      "Цветы из нашего старого дома расцвели в новом окне.",
-      "Fiori dalla nostra vecchia casa fiorirono alla nuova finestra.",
+      "На новом окне зацвели цветы из старого дома.",
+      "Alla finestra nuova sbocciarono i fiori di casa.",
     ],
     mem8: [
       '离家前，你向大家借走了相机。',
@@ -469,12 +502,12 @@
       'Vor dem Auszug hast du die Kamera geliehen.',
       'Antes de irte pediste la cámara prestada.',
       'Antes de partir você pediu a câmera emprestada.',
-      "Anh mượn máy ảnh của chúng tôi trước khi rời nhà.",
+      "Trước khi đi xa, con mượn máy ảnh của cả nhà.",
       "Evden ayrılmadan önce kameramızı ödünç aldın.",
-      "Kau meminjam kamera kami sebelum pergi dari rumah.",
+      "Sebelum pergi, kau meminjam kamera keluarga.",
       "離家前，你向大家借走了相機。",
-      "Ты одолжил нашу камеру, прежде чем покинуть дом.",
-      "Hai preso in prestito la nostra macchina fotografica prima di lasciare casa.",
+      "Перед отъездом мы одолжили тебе фотоаппарат.",
+      "Prima di partire ci chiedesti in prestito la fotocamera.",
     ],
     mem9: [
       '整整一年，信封里都是沿途的花。',
@@ -485,12 +518,12 @@
       'Ein Jahr lang kamen Briefe mit Blumen vom Weg.',
       'Un año de cartas con flores del camino.',
       'Um ano de cartas com flores do caminho.',
-      "Trong một năm, thư của anh mang hoa từ đường phố.",
-      "Bir yıl boyunca, mektupların yoldan çiçekler getirmişti.",
-      "Selama setahun, surat-suratmu membawa bunga dari jalan.",
+      "Suốt một năm, thư con gửi về đầy hoa dọc đường.",
+      "Bir yıl boyunca her mektubundan yol çiçekleri çıktı.",
+      "Setahun penuh, suratmu membawa bunga dari perjalanan.",
       "整整一年，信封裡都是沿途的花。",
-      "В течение года твои письма приносили цветы с дороги.",
-      "Per un anno le tue lettere hanno portato fiori dalla strada.",
+      "Целый год в твоих письмах мы находили цветы с обочин.",
+      "Per un anno le tue lettere portarono fiori raccolti in viaggio.",
     ],
     mem10: [
       '你回来了，怀里还多了一个小家伙。',
@@ -501,12 +534,12 @@
       'Zurück zu Hause mit einem Baby auf dem Arm.',
       'Volviste con un bebé en brazos.',
       'Você voltou com um bebê nos braços.',
-      "Anh về nhà với một đứa bé trong tay.",
-      "Kollarında küçük bir çocuğuyla eve geldin.",
-      "Kau pulang dengan seorang bayi di pelukanmu.",
+      "Con về nhà, trên tay còn bế một em bé.",
+      "Kucağında bir minikle eve döndün.",
+      "Kau pulang sambil menggendong si kecil.",
       "你回來了，懷裡還多了一個小傢伙。",
-      "Ты пришла домой с маленьким ребенком на руках.",
-      "Sei tornato a casa con un piccolo tra le braccia.",
+      "И вот ты дома, с малышом на руках.",
+      "Al ritorno stringevi fra le braccia un piccolino.",
     ],
     mem11: [
       '瞧，这孩子也一直望着镜头。',
@@ -517,12 +550,12 @@
       'Schau, auch dieses Kind blickt ins Objektiv.',
       'Mira, también se queda mirando el objetivo.',
       'Olhe, esse bebê também fica olhando para a lente.',
-      "Nhìn kìa. Con bé này cũng nhìn chằm chằm vào ống kính.",
-      "Bak. Bu küçük de lense bakıyor.",
-      "Lihat. Anak kecil ini juga menatap lensa kamera.",
+      "Nhìn kìa, bé cũng cứ nhìn vào ống kính.",
+      "Bak, bu ufaklığın da gözü objektifte.",
+      "Lihat, si kecil pun terus menatap lensa.",
       "瞧，這孩子也一直望著鏡頭。",
-      "Послушай. Этот маленький тоже смотрит в объектив.",
-      "Guarda. Anche questo piccolo fissa l'obiettivo.",
+      "Смотри, малыш тоже не отрывает глаз от объектива.",
+      "Guarda, anche il piccolo fissa l’obiettivo.",
     ],
     timeline: [
       '年轮相册',
@@ -533,12 +566,12 @@
       'Familienchronik',
       'A través de los años',
       'Ao longo dos anos',
-      "Qua nhiều năm",
+      "Qua năm tháng",
       "Yıllar içinde",
-      "Melalui tahun-tahun",
+      "Dari masa ke masa",
       "年輪相簿",
-      "На протяжении лет",
-      "Attraverso gli anni",
+      "Год за годом",
+      "Negli anni",
     ],
     hand: [
       '把下方的相机拖给另一位家人也可以',
@@ -549,11 +582,11 @@
       'Ziehe die Kamera auch zu einem anderen Gesicht.',
       'También puedes arrastrar la cámara a otra cara.',
       'Também pode arrastar a câmera até outro rosto.',
-      "Bạn cũng có thể kéo camera đến một khuôn mặt khác.",
-      "Kamerayı başka bir yüze de çekebilirsin.",
-      "Anda juga dapat menyeret kamera ke wajah lain.",
+      "Cũng có thể kéo máy ảnh đến người khác.",
+      "Kamerayı başka birine de sürükleyebilirsin.",
+      "Kamera juga bisa diseret ke anggota keluarga lain.",
       "把下方的相機拖給另一位家人也可以",
-      "Вы также можете перетащить камеру на другое лицо.",
+      "Камеру можно перетащить к другому родственнику.",
       "Puoi anche trascinare la fotocamera su un altro volto.",
     ],
     loupe: [
@@ -565,12 +598,12 @@
       'Halten zum Vergrößern, loslassen zum Fixieren. Spur antippen.',
       'Mantén para ampliar, suelta para fijar. Toca una pista.',
       'Segure para ampliar e solte para fixar. Toque numa pista.',
-      "Giữ để kiểm tra và thả để bấm. Nhấn vào một manh mối để đánh dấu nó.",
-      "Kontrol için tut ve ip için bırak. İpucu işaretlemek için bir ipucuna dokun.",
-      "Tahan untuk memeriksa dan lepaskan untuk pin. Tekan petunjuk untuk menandainya.",
+      "Giữ để phóng to, thả để cố định. Chạm để khoanh.",
+      "Basılı tutup büyüt, bırakıp sabitle. İpucuna dokun.",
+      "Tahan untuk memperbesar, lepas untuk mengunci. Ketuk petunjuknya.",
       "按住放大，鬆手停住。輕點線索再圈選。",
-      "Держите, чтобы проверить и освободить, чтобы зафиксировать. Нажмите на подсказку, чтобы отметить его.",
-      "Tenere premuto per ispezionare e rilasciare per pin. Toccare un indizio per contrassegnarlo.",
+      "Зажмите для увеличения, отпустите для фиксации. Коснитесь улики.",
+      "Tieni premuto per ingrandire, rilascia per fissare. Tocca l’indizio.",
     ],
   };
   const I = window.BooplandI18n,
@@ -792,13 +825,8 @@
     );
   }
   const saveKey = 'boopland:' + slug + ':v1';
-  let book = { level: 0, stars: {}, list: [], draft: null },
-    blocked = false;
-  try {
-    let data = JSON.parse((F?.storage ?? localStorage).getItem(saveKey));
-    if (data && Array.isArray(data.list) && data.stars) Object.assign(book, data);
-  } catch {}
-  let level = F?.pick(count) ?? clamp(book.level | 0, 0, count - 1),
+  let book, blocked = false;
+  let level = 0,
     free = false,
     S,
     U = {},
@@ -815,159 +843,55 @@
     drawScale = 1,
     currentFrame = 0;
   const now = () => performance.now();
-  // Only archived drafts carry their own undo tail. Keep the original v1
-  // document shape for the open work and skip a broken entry in isolation.
-  const isIndex = (x, n) => Number.isInteger(x) && x >= 0 && x < n;
-  const draftKey = (n, blank) => (blank ? 'free' : 'main-' + n);
-  function usable(d) {
-    return (
-      !!d &&
-      isIndex(d.level, count) &&
-      typeof d.free === 'boolean' &&
-      !(story && d.free) &&
-      d.S &&
-      typeof d.S === 'object' &&
-      isIndex(d.paletteIndex, 5) &&
-      app.valid(d.S, d.level, d.free)
-    );
-  }
-  function cleanTail(t, d) {
-    if (!Array.isArray(t) || !usable(d)) return [];
-    return t
-      .slice(-48)
-      .filter(x => Array.isArray(x) && x.length === 2 && usable({ ...d, S: x[0], paletteIndex: x[1] }));
-  }
-  function shortTail() {
-    let budget = serial === 455 ? 70000 : 24000,
-      from = history.length;
-    while (from > 0) {
-      const size = JSON.stringify(history[from - 1]).length;
-      if (size > budget && from < history.length) break;
-      from--;
-      budget -= size;
-    }
-    return history.slice(from);
-  }
-  function restoreBook() {
-    const object = o => !!o && typeof o === 'object' && !Array.isArray(o);
-    const prior = object(book.folders) ? book.folders : {};
-    if (!object(book.stars)) book.stars = {};
-    book.stars = Object.fromEntries(
-      Object.entries(book.stars).filter(
-        ([k, v]) => isIndex(+k, count) && Number.isInteger(v) && v > 0 && v <= 3,
-      ),
-    );
-    if (!isIndex(book.level, count)) book.level = 0;
-    if (!isIndex(level, count)) level = book.level;
-    if (!usable(book.draft)) book.draft = null;
-    book.trail = cleanTail(book.trail, book.draft);
-    book.list = book.list.filter(usable).slice(0, 12);
-    if (book.plates)
-      book.plates = Object.fromEntries(
-        Object.entries(book.plates).filter(([k, d]) => usable(d) && d.level === +k),
-      );
-    if (book.traces && !object(book.traces)) book.traces = {};
-    const saved = {};
-    for (let d of [prior.main, prior.free])
-      if (usable(d)) saved[draftKey(d.level, d.free)] = { draft: d, trail: [] };
-    for (let entry of Object.values(book.pages || {})) {
-      const d = entry?.draft;
-      if (usable(d)) saved[draftKey(d.level, d.free)] = { draft: d, trail: cleanTail(entry.trail, d) };
-    }
-    if (book.draft) delete saved[draftKey(book.draft.level, book.draft.free)];
-    book.pages = saved;
-    delete book.folders;
-  }
-  // A tab that navigates away must never publish its stale copy over a newer
-  // session. For an explicit edit, the latest edit owns this one canvas only.
-  let lastPublished = null;
-  function blendDisk(other) {
-    if (!other || !Array.isArray(other.list) || !other.stars) return;
-    for (let [i, score] of Object.entries(other.stars))
-      if (isIndex(+i, count) && [1, 2, 3].includes(score)) book.stars[i] = max(score, book.stars[i] || 0);
-    const unique = new Set();
-    book.list = [...book.list.slice(0, 1), ...other.list.filter(usable), ...book.list.slice(1)]
-      .filter(item => {
-        const str = JSON.stringify(item);
-        if (unique.has(str)) return false;
-        unique.add(str);
-        return true;
-      })
-      .slice(0, 12);
-    if (serial === 442 && other.plates) {
-      book.plates ??= {};
-      for (const [i, d] of Object.entries(other.plates))
-        if (usable(d) && d.level === +i && (free || +i !== level || !book.plates[i])) book.plates[i] = d;
-    }
-    if (serial === 466 && other.traces) book.traces = { ...other.traces, ...book.traces };
-    if (serial === 463 && Array.isArray(other.codes))
-      book.codes = Array.from(
-        new Set([...(Array.isArray(book.codes) ? book.codes : []), ...other.codes]),
-      ).slice(0, 6);
-    for (const entry of [...Object.values(other.pages || {}), other]) {
-      const d = entry?.draft;
-      if (!usable(d) || draftKey(level, free) === draftKey(d.level, d.free)) continue;
-      book.pages[draftKey(d.level, d.free)] = { draft: d, trail: cleanTail(entry.trail, d) };
-    }
-    if (free && isIndex(other.level, count)) book.level = other.level;
-  }
-  function publishWithoutConflict(passive) {
-    if (F || !lastPublished) return true;
-    try {
-      const disk = localStorage.getItem(saveKey);
-      if (disk === lastPublished) return true;
-      if (passive) return false;
-      if (disk) blendDisk(JSON.parse(disk));
-    } catch {}
-    return true;
-  }
-  function publish(text) {
-    (F?.storage ?? localStorage).setItem(saveKey, text);
-    lastPublished = text;
-    blocked = false;
-  }
-
-  function writeBook() {
-    // On a very small quota retry without *serialized* undo stacks only.
-    // The open session keeps its history even when persistence is unavailable.
-    try {
-      publish(JSON.stringify(book));
-    } catch {
-      try {
-        publish(JSON.stringify(book, (k, v) => (k === 'trail' ? undefined : v)));
-      } catch {
-        blocked = true;
-      }
-    }
+  let journal, future = [], beforeChange = null;
+  function restoreBook(seed) {
+    journal = window.BooplandWorkshopBook({
+      storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+      key: saveKey, serial, count, story, valid: app.valid,
+    }, seed);
+    book = journal.book;
+    level = F?.pick(count) ?? book.level;
   }
   function persist(passive = false) {
-    if (!S || active !== null || !publishWithoutConflict(passive)) return;
-    if (!free) book.level = level;
-    book.draft = { level, free, S: clone(S), paletteIndex };
-    book.trail = shortTail();
-    writeBook();
-  }
-  function park() {
-    if (!S) return;
-    persist();
-    book.pages[draftKey(level, free)] = { draft: book.draft, trail: book.trail };
+    if (!S || active !== null || app.immediate?.() || app.review?.()) return;
+    if (beforeChange) {
+      if (beforeChange[1] !== paletteIndex || JSON.stringify(beforeChange[0]) !== JSON.stringify(S)) {
+        history.push(beforeChange);
+        if (history.length > 48) history.shift();
+        future.length = 0;
+      }
+      beforeChange = null;
+    }
+    const draft = { level, free, S: clone(S), paletteIndex };
+    blocked = !journal.save(draft, history, future, passive);
   }
   function remember() {
-    history.push([clone(S), paletteIndex]);
-    if (history.length > 48) history.shift();
+    beforeChange ??= [clone(S), paletteIndex];
   }
   function resume() {
     U = {};
     if (app.resume) app.resume();
   }
-  function undo() {
-    if (active !== null) return;
-    if (app.review?.()) return app.reviewUndo?.();
-    if (!history.length) return;
-    [S, paletteIndex] = history.pop();
+  function travel(from, to) {
+    if (active !== null || !from.length) return;
+    to.push([clone(S), paletteIndex]);
+    if (to.length > 48) to.shift();
+    [S, paletteIndex] = from.pop();
     lastFlash = '';
     resume();
     commit();
+  }
+  function undo() {
+    if (active !== null) return;
+    if (app.review?.()) return app.reviewUndo?.();
+    if (app.deskUndo?.()) return;
+    travel(history, future);
+  }
+  function redo() {
+    if (active !== null) return;
+    if (app.review?.()) return app.reviewRedo?.();
+    if (app.deskRedo?.()) return;
+    travel(future, history);
   }
   function refresh() {
     if (!S) return;
@@ -975,11 +899,14 @@
     $('pick').textContent = (free ? t('free') : t('menu') + ' ' + (level + 1) + ' / ' + count) + ' ▾';
     $('branch').textContent = t(!story && free ? 'regular' : 'branch');
     $('points').textContent = free ? '✧' : stars(book.stars[level] || 0);
-    $('session').textContent = F?.saveNote || '';
+    const note = F?.saveNote || (blocked ? window.BooplandI18n.t('common.sessionOnly') : '');
+    if ($('session').textContent !== note) $('session').textContent = note;
+    canvas.setAttribute('aria-description', t('keys'));
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = app.status?.() || '';
     const review = app.review?.();
     $('undo').disabled = review ? !app.reviewCanUndo?.() : !history.length;
+    $('redo').disabled = review ? !app.reviewCanRedo?.() : !future.length;
     $('reset').disabled = !!review;
     $('pick').disabled = !!review;
     $('branch').disabled = !!review;
@@ -991,7 +918,8 @@
       wrap.replaceChildren(...tools.map((_, i) => button('', () => tools[i]?.[1]())));
     tools.forEach(([key, _, on, disabled], i) => {
       let b = wrap.children[i];
-      b.textContent = t(key);
+      b.textContent = t(key) + (key === 'hint' ? ' · 2★' : '');
+      if (key === 'hint') b.title = t('hintCost');
       b.className = on ? 'on' : '';
       b.disabled = !!disabled;
     });
@@ -1019,20 +947,17 @@
     mutate(() => (paletteIndex = (paletteIndex + 1) % palette.length));
   }
   function start(i = level, blank = false, recover = false) {
-    if (recover) i = clamp(book.draft?.level ?? i, 0, count - 1);
-    active = null;
-    history = [];
+    journal.sync();
+    if (recover && book.draft) i = book.draft.level;
+    const page = journal.page(i, blank);
+    active = beforeChange = null;
+    history = page ? clone(page.trail) : [];
+    future = page ? clone(page.redo) : [];
     lastFlash = '';
-    level = i;
+    level = page?.draft.level ?? i;
     free = blank;
-    paletteIndex = i % 5;
-    S = app.init();
-    delete book.pages[draftKey(i, blank)];
-    if (recover && book.draft && book.draft.level === i && book.draft.free === blank) {
-      S = clone(book.draft.S);
-      paletteIndex = book.draft.paletteIndex | 0;
-      history = (book.trail || []).slice();
-    }
+    paletteIndex = page?.draft.paletteIndex ?? level % 5;
+    S = page ? clone(page.draft.S) : app.init();
     resume();
     commit();
   }
@@ -1090,6 +1015,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      app.keyArt();
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -1117,7 +1047,8 @@
     active = null;
     if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
     if (gesture && !app.committed?.()) {
-      [S, paletteIndex, history] = gesture;
+      [S, paletteIndex] = gesture;
+      beforeChange = null;
       gesture = null;
       app.abort?.();
       resume();
@@ -1136,15 +1067,15 @@
       canvas.setPointerCapture(e.pointerId);
       active = e.pointerId;
       lastFlash = '';
-      gesture = app.review?.() || app.immediate?.() ? null : [clone(S), paletteIndex, history.slice()];
-      app.down?.(x, y);
+      gesture = app.review?.() || app.immediate?.() ? null : [clone(S), paletteIndex];
+      app.down?.(x, y, e.timeStamp);
     } else if (active !== null) {
       if (e.type === 'pointermove') app.move?.(x, y);
       else if (e.type !== 'pointerup') return abortGesture();
       else {
         active = null;
         gesture = null;
-        app.up?.(x, y, false);
+        app.up?.(x, y, false, e.timeStamp);
         persist();
       }
     }
@@ -1200,19 +1131,12 @@
   function help() {
     panel(t('help'), help);
     sheet.append(element('p', t('desc')), element('p', t('guide')));
-    if (text.extra) sheet.append(element('p', t('extra')));
+    sheet.append(element('p', t('hintCost')));
     if (text.rules) sheet.append(element('h2', t('branch')), element('p', t('rules')));
-    sheet.append(button(t('resume'), close, 'prime'));
+    sheet.append(element('p', t('keys'), 'keys'), button(t('resume'), close, 'prime'));
   }
   function visit(i, blank = false) {
-    if (i === level && blank === free) return;
-    park();
-    const entry = book.pages[draftKey(i, blank)];
-    if (entry && entry.draft.level === i) {
-      book.draft = entry.draft;
-      book.trail = entry.trail;
-      start(i, blank, true);
-    } else start(i, blank);
+    if (i !== level || blank !== free) start(i, blank);
   }
   function openCopy(item) {
     visit(item.level, item.free);
@@ -1225,6 +1149,7 @@
     commit();
   }
   function menu() {
+    journal.sync();
     panel(t('menu'), menu);
     const grid = element('div', '', 'grid');
     for (let i = 0; i < count; i++) {
@@ -1237,14 +1162,18 @@
         i === level && !free ? 'on' : '',
       );
       if (story && i && !book.stars[i - 1]) b.disabled = true;
-      if (book.pages[draftKey(i, false)]?.trail.length) {
+      if (i === level && !free) b.setAttribute('aria-current', 'true');
+      const saved = journal.page(i, false);
+      if (saved?.trail.length || saved?.redo.length) {
         b.classList.add('draft');
         b.title = t('draft');
+        b.setAttribute('aria-label', t('draft') + ' · ' + (i + 1) + ' · ' + stars(book.stars[i] || 0));
       }
       b.append(element('small', stars(book.stars[i] || 0)));
       grid.append(b);
     }
     sheet.append(grid);
+    grid.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
     if (!story)
       sheet.append(
         button(
@@ -1311,6 +1240,7 @@
     persist();
   }
   function album() {
+    journal.sync();
     panel(t('album'), album);
     const list = element('div', '', 'gallery');
     book.list.forEach((item, j) => {
@@ -1655,6 +1585,36 @@
         else camera(X, Y, 0.59);
       });
     }
+    let caption = '', captionLines;
+    function drawCaption(text) {
+      if (text !== caption) {
+        caption = text;
+        captionLines = [text];
+        C.save();
+        C.font = '600 18px "Segoe UI","Microsoft YaHei",sans-serif';
+        if (C.measureText(text).width > 427) {
+          // Keep both lines balanced inside the white strip below the photo.
+          const words = text.includes(' ') ? text.split(/\s+/) : Array.from(text);
+          const gap = text.includes(' ') ? ' ' : '';
+          let best = Infinity;
+          for (let i = 1; i < words.length; i++) {
+            const a = words.slice(0, i).join(gap), b = words.slice(i).join(gap);
+            if (/^[,.;:!?。，、！？]/.test(b)) continue;
+            const width = max(C.measureText(a).width, C.measureText(b).width);
+            if (width < best) {
+              captionLines = [a, b];
+              best = width;
+            }
+          }
+        }
+        C.restore();
+      }
+      if (captionLines.length === 1) fitText(240, 299, text, 18, 427);
+      else {
+        fitText(240, 289.5, captionLines[0], 16, 427);
+        fitText(240, 308.5, captionLines[1], 16, 427);
+      }
+    }
     function moment() {
       const [a, b, c] = hues(),
         z = min(0.87, 0.5 + level * 0.04);
@@ -1716,7 +1676,7 @@
         );
       }
       C.restore();
-      fitText(240, 299, t('mem' + level), 18, 427);
+      drawCaption(t('mem' + level));
     }
     function lens(x, y) {
       const X = x > 240 ? 134 : 345,
@@ -1804,7 +1764,9 @@
           element('p', t('mem' + i)),
           button(t('revise'), () => {
             close();
+            const attempt = (S.attempt || 0) + 1;
             openCopy(it);
+            S.attempt = attempt;
             S.phase = 0;
             S.marks = [];
             S.pick = -1;
@@ -1815,10 +1777,38 @@
       }
       if (!book.plates) sheet.append(element('p', t('first')));
     }
+    const corners = [0, 2, 3, 1];
     return {
       init: () => ({ turn: 0, marks: [], phase: 0, pick: -1, used: false }),
+      restart() {
+        return { ...this.init(), attempt: (S.attempt || 0) + 1 };
+      },
+      key(k, shift) {
+        const i = Number(k) - 1;
+        if (i >= 0 && i < 4) {
+          const point = locations[corners[i]];
+          if (shift) {
+            U.locked = point;
+            refresh();
+          } else playAt(...point);
+        } else if (i >= 4 && i < 8) playAt(faceX(i - 4), 391);
+        else if (k === 'h') useTool(1);
+        else if (k === 'l') useTool(0);
+        else if (k === 'escape' && U.locked) {
+          delete U.locked;
+          refresh();
+        } else return false;
+        return true;
+      },
+      keyArt() {
+        if (!U.locked) corners.forEach((corner, i) => {
+          const [x, y] = locations[corner];
+          keyMark(x - 43, y - 39, i + 1, S.marks.includes(corner));
+        });
+        for (let i = 0; i < 4; i++) keyMark(faceX(i) - 34, 348, i + 5, S.pick === i);
+      },
       draw,
-      down(x, y) {
+      down(x, y, time) {
         delete U.locked;
         if (y >= 325) {
           let i = clamp(round((x - 66) / 116), 0, 3);
@@ -1827,6 +1817,7 @@
           return;
         }
         U.lens = [x, y];
+        U.started = time;
         U.duration = 0;
       },
       step(dt) {
@@ -1839,7 +1830,7 @@
         if (U.hand) U.hand = [x, y];
         if (U.lens) U.lens = [x, y];
       },
-      up(x, y, cancel) {
+      up(x, y, cancel, time) {
         if (U.hand) {
           if (!cancel && y >= 325) S.pick = clamp(round((x - 66) / 116), 0, 3);
           delete U.hand;
@@ -1848,7 +1839,9 @@
         if (!U.lens) return;
         delete U.lens;
         if (cancel) return;
-        if (U.duration >= 440) {
+        // A slow drawing frame must not shorten a physical long press.
+        const held = time >= U.started ? time - U.started : U.duration;
+        if (held >= 440) {
           U.locked = [x, y];
           return;
         }
@@ -1861,7 +1854,7 @@
       },
       tip: () =>
         t(U.locked ? 'loupe' : S.marks.length === 2 && S.pick < 0 ? 'select' : S.phase ? 'second' : 'first'),
-      status: () => [S.phase + 1, '/ 2 ·', S.marks.length, '/ 2'].join(' '),
+      status: () => [S.phase + 1, '/ 2 ·', S.marks.length, '/ 2'].join(' ') + (S.used ? ' · 2★' : ''),
       button: () => 'give',
       go: grade,
       tools: () => [
@@ -1870,7 +1863,13 @@
           'hint',
           () => {
             U.hint = !U.hint;
-            S.used = true;
+            // Finding the clues again is a new attempt. Undoing a mark isn't.
+            if (!S.used) {
+              S.used = true;
+              for (const [frame] of [...history, ...future]) {
+                if (frame.turn === S.turn && frame.attempt === S.attempt) frame.used = true;
+              }
+            }
             commit();
           },
           U.hint,
@@ -1878,7 +1877,7 @@
       ],
       branch() {
         mutate(() => {
-          S = { ...this.init(), turn: (S.turn + 1) % 12 };
+          S = { ...this.restart(), turn: (S.turn + 1) % 12 };
           U = {};
         });
       },
@@ -1889,6 +1888,8 @@
       tag: item => [element('p', t('mem' + item.level))],
       valid(s) {
         return (
+          (s.attempt === undefined || (Number.isSafeInteger(s.attempt) && s.attempt >= 0)) &&
+          (s.used === undefined || typeof s.used === 'boolean') &&
           Number.isInteger(s.turn) &&
           s.turn >= 0 &&
           s.turn < 12 &&
@@ -1918,13 +1919,48 @@
     if (active === null) album();
   };
   $('undo').onclick = undo;
+  $('redo').onclick = redo;
+  const useTool = index => $('extras').children[index]?.click();
+  function playAt(x, y, toX = x, toY = y) {
+    active = -1;
+    lastFlash = '';
+    app.down?.(x, y);
+    if (toX !== x || toY !== y) app.move?.(toX, toY);
+    active = null;
+    app.up?.(toX, toY, false);
+    commit();
+  }
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 13, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.8);
+    label(x, y + 0.5, String(key), 18, selected ? '#fff9e6' : ink);
+  }
+  const redrawDialog = window.BooplandWorkshopKeys({
+    dialog, sheet, canvas, request, view: () => view?.(),
+    press(key, shift) {
+      if (active !== null) return false;
+      if (key === 'enter') {
+        $('main').click();
+        return true;
+      }
+      return app.key(key, shift);
+    },
+    cancel() {
+      if (active === null) {
+        if (!app.key('escape')) return false;
+        request();
+        return true;
+      }
+      abortGesture();
+      return true;
+    },
+  });
   $('reset').onclick = () => {
     if (active === null) {
       if (app.review?.()) return;
       remember();
       lastFlash = '';
       paletteIndex = level % 5;
-      S = app.init();
+      S = app.restart();
       resume();
       commit();
     }
@@ -1939,7 +1975,7 @@
   };
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    redrawDialog();
     request();
   });
   window.addEventListener('pagehide', () => {

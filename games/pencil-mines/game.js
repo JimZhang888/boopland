@@ -11,12 +11,24 @@
   let touch = null, holdTimer = null, suppressedClick = null;
   let hint = null, clue = -1;
 
+  const pendingTimes = new Map();
+  const bestKey = () => 'boopland-pencil-mines-best-v1-' + PaperTrial.suffix + game.level;
+  const timeStorage = () => (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage);
   function readBest() {
+    const key = bestKey(), pending = pendingTimes.get(key);
     try {
-      const raw = localStorage.getItem('boopland-pencil-mines-best-v1-' + PaperTrial.suffix + game.level);
-      const value = Number(raw);
-      return raw !== null && Number.isFinite(value) && value >= 0 ? value : null;
-    } catch { return null; }
+      const raw = timeStorage().getItem(key), value = Number(raw);
+      if (raw !== null && Number.isFinite(value) && value >= 0 && (pending == null || value <= pending)) {
+        pendingTimes.delete(key);
+        return value;
+      }
+    } catch { /* Still show the fastest time in this tab. */ }
+    return pending ?? null;
+  }
+  function saveBest(ms) {
+    const key = bestKey();
+    try { timeStorage().setItem(key, String(ms)); pendingTimes.delete(key); }
+    catch { pendingTimes.set(key, ms); }
   }
   function timeNow() { return elapsed + (clockStart === null ? 0 : performance.now() - clockStart); }
   function formatTime(ms) {
@@ -38,7 +50,11 @@
     updateTime();
   }
   function interactive() { return !game.finished && !paused && !dialogs.some(dialog => dialog.open) && !document.hidden; }
-  function announce(message) { $('announcement').textContent = message; }
+  let announcement;
+  function announce(describe) {
+    announcement = describe;
+    $('announcement').textContent = describe ? describe() : '';
+  }
   function cellLabel(index) {
     const cell = game.cells[index];
     let state = cell.flag ? 'marked' : 'closed';
@@ -67,7 +83,9 @@
     $('result-kicker').textContent = t(won ? 'winKicker' : 'loseKicker');
     $('result-title').textContent = t(won ? 'wonTitle' : 'lostTitle');
     $('result-copy').textContent = t(won ? 'wonCopy' : 'lostCopy', { count: game.opened, time: formatTime(elapsed) });
-    $('result-record').hidden = !newBest;
+    const local = pendingTimes.has(bestKey());
+    $('result-record').hidden = !newBest && !(won && local);
+    $('result-record').textContent = [newBest && t('newBest'), local && BooplandI18n.t('common.sessionOnly')].filter(Boolean).join(' · ');
   }
   function render() {
     board.classList.toggle('is-ended', game.finished);
@@ -132,13 +150,11 @@
       PaperTrial.win();
       const best = readBest();
       newBest = best === null || elapsed < best;
-      if (newBest) {
-        try { localStorage.setItem('boopland-pencil-mines-best-v1-' + PaperTrial.suffix + game.level, String(Math.round(elapsed))); }
-        catch { /* Storage is optional; the finished game remains playable. */ }
-      }
+      if (newBest) saveBest(Math.round(elapsed));
+      else if (pendingTimes.has(bestKey())) saveBest(best);
     }
     render();
-    announce(t(game.status));
+    announce(() => t(game.status));
     openDialog($('result-dialog'));
   }
   function act(index, action = mode) {
@@ -156,15 +172,20 @@
     syncClock();
     if (game.finished) { finish(); return; }
     render();
-    if (changed) announce(action === 'flag' ? cellLabel(index) : t('opened', { opened: game.opened, total: game.totalSafe }));
+    if (changed) announce(() => action === 'flag' ? cellLabel(index) : t('opened', { opened: game.opened, total: game.totalSafe }));
   }
   function clearHold() { clearTimeout(holdTimer); holdTimer = null; touch = null; }
   function cancelInput() { clearHold(); suppressedClick = null; }
   function reset(level = game.level) {
+    if (pendingTimes.has(bestKey())) {
+      const best = readBest();
+      if (pendingTimes.has(bestKey())) saveBest(best);
+    }
     cancelInput();
     dialogs.forEach(dialog => { if (dialog.open) dialog.close(); });
     paused = false;
     // Stop the previous timer before clearing the elapsed value.
+    announce();
     game.reset(level);
     syncClock();
     if (PaperTrial.active) {
@@ -217,7 +238,7 @@
     const button = event.target.closest('.cell');
     if (!button) return;
     const index = Number(button.dataset.index);
-    if (event.detail !== 0 && suppressedClick && performance.now() < suppressedClick.until && suppressedClick.index === index) {
+    if (event.detail !== 0 && suppressedClick === index) {
       suppressedClick = null;
       return;
     }
@@ -230,12 +251,16 @@
     if (!button) return;
     const index = Number(button.dataset.index);
     // Touch long presses can also generate a contextmenu; do not toggle twice.
-    if (touch || (suppressedClick && suppressedClick.index === index && performance.now() < suppressedClick.until)) return;
+    if (touch || (suppressedClick === index && event.pointerId !== -1)) return;
     setFocus(index);
     act(index, 'flag');
   });
   board.addEventListener('pointerdown', event => {
-    if (event.pointerType === 'mouse' || event.button !== 0 || !event.isPrimary || !interactive()) return;
+    if (!event.isPrimary || !interactive()) return;
+    // A swipe may not generate a click. Every new press, including right click,
+    // ends suppression for the previous gesture regardless of elapsed time.
+    suppressedClick = null;
+    if (event.button !== 0 || event.pointerType === 'mouse') return;
     const button = event.target.closest('.cell');
     if (!button) return;
     clearHold();
@@ -243,7 +268,7 @@
     touch = { id: event.pointerId, index, x: event.clientX, y: event.clientY };
     holdTimer = setTimeout(() => {
       if (!touch) return;
-      suppressedClick = { index, until: performance.now() + 1200 };
+      suppressedClick = index;
       setFocus(index);
       act(index, 'flag');
       holdTimer = null;
@@ -252,16 +277,15 @@
   window.addEventListener('pointermove', event => {
     if (!touch || event.pointerId !== touch.id) return;
     if (Math.hypot(event.clientX - touch.x, event.clientY - touch.y) > 12) {
-      suppressedClick = { index: touch.index, until: performance.now() + 1200 };
+      suppressedClick = touch.index;
       clearHold();
     }
   }, { passive: true });
   window.addEventListener('pointerup', event => {
     if (!touch || event.pointerId !== touch.id) return;
-    if (holdTimer === null && suppressedClick) suppressedClick.until = performance.now() + 1200;
     clearHold();
   });
-  window.addEventListener('pointercancel', event => { if (touch && event.pointerId === touch.id) cancelInput(); });
+  window.addEventListener('pointercancel', event => { if (touch && event.pointerId === touch.id) clearHold(); });
   board.addEventListener('keydown', event => {
     if (event.ctrlKey || event.metaKey || event.altKey || paused) return;
     const row = Math.floor(focusIndex / game.size), col = focusIndex % game.size;
@@ -301,7 +325,7 @@
     syncClock();
   });
   window.addEventListener('pagehide', () => { setPaused(true, false); cancelInput(); });
-  window.addEventListener('boopland:languagechange', () => { render(); requestAnimationFrame(resizeBoard); });
+  window.addEventListener('boopland:languagechange', () => { render(); announce(announcement); requestAnimationFrame(resizeBoard); });
   window.addEventListener('storage', event => { if (event.key?.startsWith('boopland-pencil-mines-best-v1-' + PaperTrial.suffix)) render(); });
   new ResizeObserver(resizeBoard).observe($('board-space'));
   window.addEventListener('resize', resizeBoard);

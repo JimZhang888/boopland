@@ -80,7 +80,7 @@
         list(step.results,128) && step.results.every(a => list(a,4) && a.length === 4 && integer(a[0],9) &&
           integer(a[1]) && integer(a[2],10) && integer(a[3],6)))) return;
       g.mode = 'playing';
-      return { game:g, history:h };
+      return { game:g, history:h, aim:engine.aimX(g, data.aim ?? h.at(-1).x) };
     } catch { return; }
   }
 

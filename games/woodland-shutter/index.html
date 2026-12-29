@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f3f0e5">
   <title data-i18n="woodland-shutter.title">林间快门</title>
-  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="6"></script>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="../../i18n.js"></script>
-  <script defer src="words.js"></script>
+  <link rel="stylesheet" href="style.css?v=0f2589a9f771">
+  <script defer src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script defer src="words.js?v=979df031e2ca"></script>
   <script defer src="field.js"></script>
   <script defer src="journal.js"></script>
   <script defer src="illustration.js"></script>
-  <script defer src="game.js"></script>
+  <script defer src="game.js?v=41c64b3f1b83"></script>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true"><defs>
   <symbol id="ic-back" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
   <symbol id="ic-shutter" viewBox="0 0 24 24"><path d="M3 7.5h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.6"/></symbol>
@@ -53,7 +53,7 @@
         <button id="route"><svg><use href="#ic-hide"/></svg><span></span> ▾</button>
         <button id="mission"></button>
       </div>
-      <div id="stage" class="stage" tabindex="0" role="group" data-i18n-label="woodland-shutter.stage">
+      <div id="stage" data-drag-input="pointer" class="stage" tabindex="0" role="group" data-i18n-label="woodland-shutter.stage">
         <svg id="land" class="land" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <g id="land-use"></g><g id="creature"></g><g id="leaves"></g><g id="signal"></g>
           <g id="finder"><path id="gridlines" d="M-25.67 -54V54M25.67 -54V54M-77 -18H77M-77 18H77"/><circle id="lead" r="4"/><path class="bracket-shadow" d="M-77 -34v-20h20m114 0h20v20m0 68v20h-20m-114 0h-20v-20"/><path class="bracket" d="M-77 -34v-20h20m114 0h20v20m0 68v20h-20m-114 0h-20v-20"/><path class="cross" d="M-8 0h5m6 0h5M0 -8v5m0 6v5"/><circle r="2" class="dot"/></g>

@@ -31,15 +31,16 @@
       'Klebe Figuren auf zwei Papierrollen. Drehe die Laterne, bis der Hase den Mond einholt.',
       'Pon siluetas en dos cilindros de papel y gira el farol hasta que el conejo alcance la luna.',
       'Ponha silhuetas em dois cilindros de papel e gire a lanterna até o coelho alcançar a lua.',
-      "Đặt các hình dáng trên hai trống giấy và quay đèn cho đến khi con thỏ bắt được mặt trăng.",
-      "İki kâğıt davul üzerine siluetler yerleştirin ve tavşan ay'ı yakalayana kadar feneri döndürün.",
-      "Letakkan siluet pada dua drum kertas dan putar lantern sampai kelinci menangkap bulan.",
+      "Dán bóng lên hai ống giấy rồi xoay chân đèn để thỏ đuổi kịp trăng bên cửa sổ.",
+      "İki kâğıt silindire gölgeleri yapıştır. Feneri çevir, tavşan pencerede aya yetişsin.",
+      "Tempelkan siluet pada dua tabung kertas. Putar lentera sampai kelinci menyusul bulan di jendela.",
       "把剪影貼上兩層紙筒，撥動燈座，讓小兔在窗前追上月亮。",
-      "Положите силуэты на два бумажных барабана и поворачивайте фонарь, пока кролик не поймет луну.",
-      "Posiziona le sagome su due tamburi di carta e gira la lanterna finché il coniglio non cattura la luna.",
+      "Наклейте силуэты на два бумажных цилиндра и поворачивайте фонарь, пока зайчик не догонит луну в окошке.",
+      "Incolla le sagome sui due cilindri di carta e gira la lanterna finché il coniglio raggiunge la luna alla finestra.",
     ],
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripristina'],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
@@ -52,18 +53,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -90,12 +91,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -106,12 +107,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -154,12 +155,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -170,20 +171,20 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
-    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Dự thảo", "Taslak", "Draf", "未完草稿", "Проект", "Bozza"],
-    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Chính", "Ana bölüm", "Utama", "主線", "Сюжет", "Storia"],
+    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Bản nháp", "Taslak", "Draf", "未完草稿", "Черновик", "Bozza"],
+    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Màn chính", "Ana oyun", "Utama", "主線", "Основные", "Principali"],
     revise: [
       '打开副本',
       'Edit a copy',
@@ -194,15 +195,63 @@
       'Editar copia',
       'Editar cópia',
       "Sửa bản sao",
-      "Bir kopyayı düzenleyin",
-      "Sunting salinan",
+      "Kopyayı düzenle",
+      "Edit salinan",
       "開啟副本",
-      "Редактирование копии",
-      "Modificare una copia",
+      "Изменить копию",
+      "Modifica una copia",
     ],
     guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Hướng dẫn", "Kılavuz", "Panduan", "參考", "Правила", "Guida"],
     exit: ['返回', 'Back', '戻る', '뒤로', 'Retour', 'Zurück', 'Volver', 'Voltar', "Về", "Geri", "Kembali", "返回", "Назад", "Indietro"],
     test: ['试一试', 'Test', '試す', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Thử", "Dene", "Uji", "試一試", "Проверить", "Prova"],
+    nextWork: [
+      "换一盏",
+      "Next lamp",
+      "次の灯り",
+      "다음 등불",
+      "Suivante",
+      "Nächste Laterne",
+      "Otro farol",
+      "Outra lanterna",
+      "Đổi đèn",
+      "Sonraki fener",
+      "Lentera lain",
+      "換一盞",
+      "Другой фонарь",
+      "Altra lanterna",
+    ],
+    reviewKeys: [
+      "空格或 P 定格和播放，→ 换一盏，Esc 返回。",
+      "Space or P pauses and plays. Use → for the next lantern and Esc to return.",
+      "スペースか P で一時停止と再生。→ で次の灯り、Esc で戻る。",
+      "스페이스나 P로 멈추고 재생해요. →로 다음 등불을 보고 Esc로 돌아가요.",
+      "Espace ou P pour mettre en pause et reprendre. → pour la lanterne suivante, Échap pour revenir.",
+      "Leertaste oder P zum Anhalten und Abspielen. → für die nächste Laterne, Esc zum Zurückkehren.",
+      "Espacio o P para pausar y seguir. → para el siguiente farol y Esc para volver.",
+      "Espaço ou P para pausar e continuar. → para a próxima lanterna e Esc para voltar.",
+      "Phím cách hoặc P để dừng và phát. Nhấn → để đổi đèn, Esc để trở về.",
+      "Boşluk veya P ile durdur ve oynat. Sonraki fener için →, geri dönmek için Esc.",
+      "Spasi atau P untuk jeda dan putar. Tekan → untuk ganti lentera, Esc untuk kembali.",
+      "空格或 P 定格和播放，→ 換一盞，Esc 返回。",
+      "Пробел или P ставит показ на паузу и продолжает его. → меняет фонарь, Esc возвращает к работе.",
+      "Spazio o P per fermare e riprendere. → per la prossima lanterna, Esc per tornare.",
+    ],
+    keys: [
+      "键盘 · 数字键选小画，T 换剪影，G 调转速。左右选刻度，空格贴上。上下拨时间，P 播放，Enter 完成。",
+      "Keyboard · Numbers select a scene, T changes the figure and G the speed. Aim with ← → and place with Space. Scrub with ↑ ↓, play with P and finish with Enter.",
+      "キーボード · 数字で場面、Tで影、Gで速さを変更。左右で目盛りを選び、スペースで貼る。上下で時間調整、Pで再生、Enterで完成。",
+      "키보드 · 숫자로 장면을 고르고 T로 그림자, G로 속도를 바꿔요. 좌우로 눈금을 골라 스페이스로 붙여요. 위아래로 시간 조절, P로 재생, Enter로 완성해요.",
+      "Clavier · Chiffres pour la scène, T pour la silhouette, G pour la vitesse. Visez avec ← → et collez avec Espace. Réglez le temps avec ↑ ↓, lancez avec P et terminez avec Entrée.",
+      "Tastatur · Zahlen wählen die Szene, T die Figur, G das Tempo. Mit ← → ausrichten und mit der Leertaste aufkleben. Mit ↑ ↓ spulen, mit P abspielen und mit Enter abschließen.",
+      "Teclado · Números para la escena, T para la silueta y G para la velocidad. Apunta con ← → y pega con Espacio. Ajusta el tiempo con ↑ ↓, reproduce con P y termina con Intro.",
+      "Teclado · Números para a cena, T para a silhueta e G para a velocidade. Mire com ← → e cole com Espaço. Ajuste o tempo com ↑ ↓, reproduza com P e termine com Enter.",
+      "Bàn phím · Phím số chọn cảnh, T đổi hình bóng, G đổi tốc độ. Dùng ← → để chọn vạch rồi nhấn phím cách để dán. ↑ ↓ tua thời gian, P phát, Enter hoàn tất.",
+      "Klavye · Rakamlarla sahneyi, T ile silueti, G ile hızı seç. ← → ile hizala, boşlukla yapıştır. ↑ ↓ ile zamanı ayarla, P ile oynat, Enter ile bitir.",
+      "Papan ketik · Angka memilih adegan, T mengganti siluet, G mengatur kecepatan. Pilih posisi dengan ← → lalu tekan Spasi untuk menempel. Atur waktu dengan ↑ ↓, putar dengan P, selesaikan dengan Enter.",
+      "鍵盤 · 數字鍵選小畫，T 換剪影，G 調轉速。左右選刻度，空白鍵貼上。上下撥時間，P 播放，Enter 完成。",
+      "Клавиатура · Цифры выбирают сцену, T меняет силуэт, G — скорость. Выберите деление с помощью ← → и наклейте пробелом. ↑ ↓ двигают время, P запускает показ, Enter завершает.",
+      "Tastiera · I numeri scelgono la scena, T cambia sagoma e G velocità. Scegli la tacca con ← → e incolla con Spazio. Scorri il tempo con ↑ ↓, avvia con P e termina con Invio.",
+    ],
     guide: [
       '上方小画是指定时刻的演出。点小画定格到那一刻，按窗号，把下排的剪影拖到对应刻度。点兔子切换月亮、云朵。',
       'The cards show scenes at given times. Tap a card to freeze that moment. Drag the cutout on the lower strip to the matching window number. Tap Rabbit to switch pieces.',
@@ -212,12 +261,12 @@
       'Tippe eine Szene zum Anhalten an. Ziehe die Figur unten zur Fensternummer. Mit Hase wechselst du die Figuren.',
       'Toca una escena para detenerte en ese instante. Lleva la figura inferior al número de ventana. Toca Conejo para cambiar de figura.',
       'Toque numa cena para parar naquele instante. Leve a figura ao número da janela. Toque em Coelho para trocar a figura.',
-      "Các lá bài cho thấy các cảnh trong thời gian nhất định. Nhấn vào một thẻ để đóng băng khoảnh khắc đó. Kéo phần cắt trên dải dưới tới số cửa sổ tương ứng. Nhấn Thỏ để đổi mảnh.",
-      "Kartlar belli zamanlarda sahneler gösterir. O anı dondurmak için bir kart vurun. Alttaki şeritteki kesimi, pencere numarasına uygun bir yere çek. Parçaları değiştirmek için Rabbit'e dokun.",
-      "Kartu-kartu menunjukkan adegan pada waktu tertentu. Tekan kartu untuk membekukan momen itu. Seret potongan pada strip bawah ke nomor jendela yang sesuai. Tap Rabbit untuk menukarkan potongan.",
+      "Mỗi hình nhỏ phía trên là một cảnh vào giờ đã định. Chạm hình để dừng ở thời điểm ấy. Kéo bóng trên dải dưới đến vạch cùng số cửa sổ. Chạm nút Thỏ để đổi sang trăng hoặc mây.",
+      "Üstteki resimler belirli anları gösterir. O anda durmak için resme dokun. Alttaki silueti pencereyle aynı numaralı çizgiye sürükle. Tavşan düğmesiyle aya veya buluta geç.",
+      "Gambar di atas menunjukkan adegan pada waktu tertentu. Ketuk untuk berhenti di saat itu. Seret siluet di bawah ke tanda dengan nomor jendela yang sama. Ketuk tombol Kelinci untuk beralih ke bulan atau awan.",
       "上方小畫是指定時刻的演出。點小畫定格到那一刻，按窗號，把下排的剪影拖到對應刻度。點兔子切換月亮、雲朵。",
-      "Карты показывают сцены в определенное время. Нажмите на карту, чтобы заморозить этот момент. Перетащите вырез на нижней полосе на соответствующий номер окна. Нажмите Кролик, чтобы переключить части.",
-      "Le carte mostrano scene in determinati momenti. Tocca una carta per congelare quel momento. Trascinare il ritaglio sulla striscia inferiore al numero di finestra corrispondente. Toccare Coniglio per scambiare pezzi.",
+      "Картинки вверху показывают сцену в заданный момент. Коснитесь картинки, чтобы остановить фонарь. Перетащите силуэт внизу к делению с номером окна. Кнопка «Зайчик» переключает силуэты.",
+      "Le figure in alto mostrano le scene in momenti precisi. Toccane una per fermarti a quell’istante. Trascina la sagoma in basso sulla tacca col numero della finestra. Tocca il pulsante Coniglio per passare alla luna o alla nuvola.",
     ],
     extra: [
       '拖动灯座慢拨。月亮和云在外筒，兔子在内筒。改变倍速能让兔子第二圈走到不同的窗。云会挡住后面的剪影。',
@@ -228,17 +277,17 @@
       'Ziehe den Sockel. Mond und Wolke sind außen, Hase innen. Ändere das Tempo für die nächste Runde. Wolken verdecken Figuren.',
       'Gira la base. Luna y nube van fuera, conejo dentro. Cambia su velocidad para otra vuelta. Las nubes tapan las figuras.',
       'Gire a base. Lua e nuvem ficam fora, coelho dentro. Mude a velocidade na próxima volta. Nuvens escondem figuras.',
-      "Cọ nền chậm rãi. Mặt trăng và mây đạp trống bên ngoài. Thỏ đậu trong. Thay đổi tốc độ để đến một cửa sổ khác trong vòng tiếp theo. Mây che giấu những gì đằng sau chúng.",
-      "Yavaşça yüzeyi temizle. Ay ve bulut dış davulda yürür. Tavşan içeride. Bir sonraki turda farklı bir pencereye ulaşmak için hızını değiştir. Bulutlar arkalarındaki şeyleri örtüyor.",
-      "Gosokkan dasarnya perlahan. Bulan dan awan menaiki drum luar. Kelinci mengendarai di dalam. Ubah kecepatannya untuk mencapai jendela lain di putaran berikutnya. Awan menutupi apa yang ada di belakang mereka.",
+      "Kéo chân đèn để xoay chậm. Trăng và mây ở ống ngoài, thỏ ở ống trong. Đổi tốc độ để thỏ đến ô cửa khác ở vòng sau. Mây che những hình phía sau.",
+      "Fenerin tabanını sürükleyerek yavaşça çevir. Ay ve bulut dışta, tavşan içte döner. Hızı değiştirirsen tavşan ikinci turda başka pencereye gelir. Bulut arkasındaki gölgeleri örter.",
+      "Seret alas untuk memutar pelan. Bulan dan awan ada di tabung luar, kelinci di tabung dalam. Ubah kecepatan agar kelinci muncul di jendela lain pada putaran kedua. Awan menutupi siluet di belakangnya.",
       "拖曳燈座慢撥。月亮和雲在外筒，兔子在內筒。改變倍速能讓兔子第二圈走到不同的窗。雲會擋住後面的剪影。",
-      "Медленно очистите основание. Луна и облако ездят на внешнем барабане. Кролик ездит внутрь. Изменить его скорость, чтобы достичь другого окна следующего круга. Облака скрывают то, что за ними.",
-      "Strofina lentamente la base. Luna e nuvola cavalcano il tamburo esterno. Coniglio cavalca dentro. Cambiare la sua velocità per raggiungere una finestra diversa giro successivo. Le nuvole nascondono ciò che c’è dietro di loro.",
+      "Медленно поворачивайте основание. Луна и тучка на внешнем цилиндре, зайчик на внутреннем. Измените скорость, чтобы на втором круге зайчик попал в другое окно. Тучка скрывает силуэты за ней.",
+      "Trascina la base per girare lentamente. Luna e nuvola sono sul cilindro esterno, il coniglio su quello interno. Cambia velocità per farlo arrivare a un’altra finestra al secondo giro. La nuvola copre le sagome dietro di sé.",
     ],
-    branch: ['编灯景', 'Create', '創作', '꾸미기', 'Créer', 'Gestalten', 'Crear', 'Criar', "Tạo", "Yarat", "Buat", "編燈景", "Создать", "Crea"],
-    rabbit: ['兔子', 'Rabbit', 'うさぎ', '토끼', 'Lapin', 'Hase', 'Conejo', 'Coelho', "Thỏ", "Tavşan", "Kelinci", "兔子", "Кролик", "Coniglio"],
-    moon: ['月亮', 'Moon', '月', '달', 'Lune', 'Mond', 'Luna', 'Lua', "Mặt Trăng", "Ay", "Bulan", "月亮", "Луна", "Luna"],
-    cloud: ['云朵', 'Cloud', '雲', '구름', 'Nuage', 'Wolke', 'Nube', 'Nuvem', "Mây", "Bulut", "Awan", "雲朵", "Облака", "Nuvola"],
+    branch: ['编灯景', 'Create', '創作', '꾸미기', 'Créer', 'Gestalten', 'Crear', 'Criar', "Tạo cảnh", "Sahne kur", "Buat adegan", "編燈景", "Своя сцена", "Crea scena"],
+    rabbit: ['兔子', 'Rabbit', 'うさぎ', '토끼', 'Lapin', 'Hase', 'Conejo', 'Coelho', "Thỏ", "Tavşan", "Kelinci", "兔子", "Зайчик", "Coniglio"],
+    moon: ['月亮', 'Moon', '月', '달', 'Lune', 'Mond', 'Luna', 'Lua', "Trăng", "Ay", "Bulan", "月亮", "Луна", "Luna"],
+    cloud: ['云朵', 'Cloud', '雲', '구름', 'Nuage', 'Wolke', 'Nube', 'Nuvem', "Mây", "Bulut", "Awan", "雲朵", "Тучка", "Nuvola"],
     dial: [
       '点上方小画，再拖下方剪影到相同窗号。',
       'Tap a scene, then drag the lower cutout to its window number.',
@@ -248,12 +297,12 @@
       'Tippe die Szene an, ziehe die Figur zur Fensternummer.',
       'Toca la escena y lleva la figura al número de ventana.',
       'Toque na cena e leve a figura ao número da janela.',
-      "Nhấn vào một cảnh, sau đó kéo phần cắt xuống dưới đến số cửa sổ của nó.",
-      "Bir sahneye dokun, sonra alt kesimi pencere numarasına doğru çek.",
-      "Tap sebuah adegan, lalu seret potongan bawah ke nomor jendelanya.",
+      "Chạm một cảnh, kéo bóng dưới đến vạch cùng số cửa.",
+      "Bir sahne seç, silueti aynı pencere numarasına sürükle.",
+      "Ketuk adegan, lalu seret siluet ke nomor jendelanya.",
       "點上方小畫，再拖下方剪影到相同窗號。",
-      "Нажмите на сцену, а затем перетащите нижнюю вырезку на номер окна.",
-      "Tocca una scena, quindi trascina il ritaglio inferiore sul numero della finestra.",
+      "Выберите сцену и перетащите силуэт к номеру окна.",
+      "Scegli la scena e trascina la sagoma al numero della finestra.",
     ],
     gear: [
       '试着变速，让每一幕都对上。',
@@ -264,12 +313,12 @@
       'Ändere das Tempo für alle Szenen.',
       'Cambia la velocidad para alinear las escenas.',
       'Mude a velocidade para alinhar as cenas.',
-      "Thay đổi tốc độ để sắp xếp mọi cảnh.",
-      "Tüm sahneleri doğrulamak için hızı değiştir.",
-      "Ubah kecepatan untuk menyatukan semua adegan.",
+      "Đổi tốc độ để khớp mọi cảnh.",
+      "Tüm sahneleri tutturmak için hızı değiştir.",
+      "Ubah kecepatan agar semua adegan cocok.",
       "試著變速，讓每一幕都對上。",
-      "Изменение скорости, чтобы выравнить все сцены.",
-      "Modificare la velocità per allineare tutte le scene.",
+      "Измените скорость, чтобы совпали все сцены.",
+      "Cambia velocità per far combaciare tutte le scene.",
     ],
     turn: [
       '拨动底座看一圈，或点播放连续看。',
@@ -280,15 +329,15 @@
       'Drehe den Sockel oder starte die Schleife.',
       'Gira la base o reproduce en bucle.',
       'Gire a base ou reproduza em laço.',
-      "Đổi cơ sở hoặc nhấn Play để quay lại.",
-      "Tabanını yıkayın ya da döngü için Play'e basın.",
-      "Gosokkan dasar atau tekan Play untuk loop.",
+      "Kéo chân đèn để xoay, hoặc nhấn Phát để xem liên tục.",
+      "Tabanı çevir veya sürekli izlemek için Oynat’a bas.",
+      "Putar alas atau tekan Putar untuk memutar berulang.",
       "撥動底座看一圈，或點播放連續看。",
-      "Протрите основу или нажмите кнопку Play, чтобы повторить.",
-      "Strofinare la base o premere Play per ripetizioni.",
+      "Поверните основание или запустите показ по кругу.",
+      "Gira la base o premi Avvia per vedere la scena in ciclo.",
     ],
-    play: ['播放', 'Play', '再生', '재생', 'Lire', 'Start', 'Ver', 'Ver', "Phát", "Oynat", "Putar", "播放", "Смотреть", "Riproduci"],
-    pause: ['定格', 'Freeze', '停止', '정지', 'Pause', 'Stopp', 'Pausa', 'Pausa', "Đóng", "Donma", "Beku", "定格", "Заморозить", "Congela"],
+    play: ['播放', 'Play', '再生', '재생', 'Lire', 'Start', 'Ver', 'Ver', "Phát", "Oynat", "Putar", "播放", "Пуск", "Avvia"],
+    pause: ['定格', 'Freeze', '停止', '정지', 'Pause', 'Stopp', 'Pausa', 'Pausa', "Dừng hình", "Durdur", "Jeda", "定格", "Стоп", "Ferma"],
     v0: ['1×', '1×', '1×', '1×', '1×', '1×', '1×', '1×', "1×", "1×", "1×", "1×", "1×", "1×"],
     v1: ['½×', '½×', '½×', '½×', '½×', '½×', '½×', '½×', "½×", "½×", "½×", "½×", "½×", "½×"],
     v2: ['1½×', '1½×', '1½×', '1½×', '1½×', '1½×', '1½×', '1½×', "1½×", "1½×", "1½×", "1½×", "1½×", "1½×"],
@@ -302,12 +351,12 @@
       'Laternenschau',
       'Pase de lámparas',
       'Mostra de luzes',
-      "Chương trình đèn",
-      "Lamba gösterisi",
-      "Pertunjukan lampu",
+      "Xem đèn lần lượt",
+      "Fener gösterisi",
+      "Pertunjukan lentera",
       "輪播藏燈",
-      "Ламповое шоу",
-      "Lampada a sospensione",
+      "Показ фонарей",
+      "Mostra le lanterne",
     ],
     loopTip: [
       '点灯切换下一盏。点定格留下这一幕。',
@@ -318,12 +367,12 @@
       'Tippe für die nächste Lampe. Halte die Szene an.',
       'Toca para pasar de lámpara o congela la escena.',
       'Toque para passar à próxima luz ou pause a cena.',
-      "Nhấn một cái đèn để tiếp theo. Đóng băng khoảnh khắc.",
-      "Bir sonraki için bir lambayı tıkla. Anı dondur.",
-      "Ketuk lampu untuk yang berikutnya. Tetapkan momen.",
+      "Chạm đèn để đổi sang chiếc tiếp theo. Nhấn Dừng hình để giữ cảnh.",
+      "Sonraki fener için dokun. Sahneyi tutmak için Durdur’a bas.",
+      "Ketuk untuk ganti lentera. Tekan Jeda untuk menahan adegan.",
       "點燈切換下一盞。點定格留下這一幕。",
-      "Нажмите на лампу для следующего. Заморозить момент.",
-      "Toccare una lampada per la prossima. Congela il momento.",
+      "Коснитесь фонаря для смены. «Стоп» остановит показ.",
+      "Tocca la lanterna per passare alla prossima. Ferma blocca la scena.",
     ],
     aligned: [
       '兔子在半格，贴纸已对齐最近整拍。',
@@ -334,12 +383,12 @@
       'Der Hase stand dazwischen. Auf vollen Takt gesetzt.',
       'Conejo entre dos marcas. Ajustado al pulso entero.',
       'Coelho entre marcas. Ajustado à batida inteira.',
-      "Rabbit đã ở giữa hai chỗ. Được rút ra một cách đầy đủ.",
-      "Tavşan, slotlar arasındaydı. Tam bir vuruşla.",
-      "Kelinci berada di antara slot. Terjatuh ke dalam beat penuh.",
+      "Thỏ ở giữa hai vạch. Đã chỉnh về nhịp tròn gần nhất.",
+      "Tavşan iki çizgi arasındaydı. Tam vuruşa hizalandı.",
+      "Kelinci di antara dua tanda. Kini pas di ketukan terdekat.",
       "兔子在半格，貼紙已對齊最近整拍。",
-      "Кролик был между слотами. Схватил полный ритм.",
-      "Rabbit era tra gli slot. Snapped a un battito pieno.",
+      "Зайчик был между делениями. Сдвиг до целого такта.",
+      "Il coniglio era tra due tacche. Ora è sul battito intero più vicino.",
     ],
   };
   const I = window.BooplandI18n,
@@ -561,13 +610,8 @@
     );
   }
   const saveKey = 'boopland:' + slug + ':v1';
-  let book = { level: 0, stars: {}, list: [], draft: null },
-    blocked = false;
-  try {
-    let data = JSON.parse((F?.storage ?? localStorage).getItem(saveKey));
-    if (data && Array.isArray(data.list) && data.stars) Object.assign(book, data);
-  } catch {}
-  let level = F?.pick(count) ?? clamp(book.level | 0, 0, count - 1),
+  let book, blocked = false;
+  let level = 0,
     free = false,
     S,
     U = {},
@@ -584,159 +628,55 @@
     drawScale = 1,
     currentFrame = 0;
   const now = () => performance.now();
-  // Only archived drafts carry their own undo tail. Keep the original v1
-  // document shape for the open work and skip a broken entry in isolation.
-  const isIndex = (x, n) => Number.isInteger(x) && x >= 0 && x < n;
-  const draftKey = (n, blank) => (blank ? 'free' : 'main-' + n);
-  function usable(d) {
-    return (
-      !!d &&
-      isIndex(d.level, count) &&
-      typeof d.free === 'boolean' &&
-      !(story && d.free) &&
-      d.S &&
-      typeof d.S === 'object' &&
-      isIndex(d.paletteIndex, 5) &&
-      app.valid(d.S, d.level, d.free)
-    );
-  }
-  function cleanTail(t, d) {
-    if (!Array.isArray(t) || !usable(d)) return [];
-    return t
-      .slice(-48)
-      .filter(x => Array.isArray(x) && x.length === 2 && usable({ ...d, S: x[0], paletteIndex: x[1] }));
-  }
-  function shortTail() {
-    let budget = serial === 455 ? 70000 : 24000,
-      from = history.length;
-    while (from > 0) {
-      const size = JSON.stringify(history[from - 1]).length;
-      if (size > budget && from < history.length) break;
-      from--;
-      budget -= size;
-    }
-    return history.slice(from);
-  }
-  function restoreBook() {
-    const object = o => !!o && typeof o === 'object' && !Array.isArray(o);
-    const prior = object(book.folders) ? book.folders : {};
-    if (!object(book.stars)) book.stars = {};
-    book.stars = Object.fromEntries(
-      Object.entries(book.stars).filter(
-        ([k, v]) => isIndex(+k, count) && Number.isInteger(v) && v > 0 && v <= 3,
-      ),
-    );
-    if (!isIndex(book.level, count)) book.level = 0;
-    if (!isIndex(level, count)) level = book.level;
-    if (!usable(book.draft)) book.draft = null;
-    book.trail = cleanTail(book.trail, book.draft);
-    book.list = book.list.filter(usable).slice(0, 12);
-    if (book.plates)
-      book.plates = Object.fromEntries(
-        Object.entries(book.plates).filter(([k, d]) => usable(d) && d.level === +k),
-      );
-    if (book.traces && !object(book.traces)) book.traces = {};
-    const saved = {};
-    for (let d of [prior.main, prior.free])
-      if (usable(d)) saved[draftKey(d.level, d.free)] = { draft: d, trail: [] };
-    for (let entry of Object.values(book.pages || {})) {
-      const d = entry?.draft;
-      if (usable(d)) saved[draftKey(d.level, d.free)] = { draft: d, trail: cleanTail(entry.trail, d) };
-    }
-    if (book.draft) delete saved[draftKey(book.draft.level, book.draft.free)];
-    book.pages = saved;
-    delete book.folders;
-  }
-  // A tab that navigates away must never publish its stale copy over a newer
-  // session. For an explicit edit, the latest edit owns this one canvas only.
-  let lastPublished = null;
-  function blendDisk(other) {
-    if (!other || !Array.isArray(other.list) || !other.stars) return;
-    for (let [i, score] of Object.entries(other.stars))
-      if (isIndex(+i, count) && [1, 2, 3].includes(score)) book.stars[i] = max(score, book.stars[i] || 0);
-    const unique = new Set();
-    book.list = [...book.list.slice(0, 1), ...other.list.filter(usable), ...book.list.slice(1)]
-      .filter(item => {
-        const str = JSON.stringify(item);
-        if (unique.has(str)) return false;
-        unique.add(str);
-        return true;
-      })
-      .slice(0, 12);
-    if (serial === 442 && other.plates) {
-      book.plates ??= {};
-      for (const [i, d] of Object.entries(other.plates))
-        if (usable(d) && d.level === +i && (free || +i !== level || !book.plates[i])) book.plates[i] = d;
-    }
-    if (serial === 466 && other.traces) book.traces = { ...other.traces, ...book.traces };
-    if (serial === 463 && Array.isArray(other.codes))
-      book.codes = Array.from(
-        new Set([...(Array.isArray(book.codes) ? book.codes : []), ...other.codes]),
-      ).slice(0, 6);
-    for (const entry of [...Object.values(other.pages || {}), other]) {
-      const d = entry?.draft;
-      if (!usable(d) || draftKey(level, free) === draftKey(d.level, d.free)) continue;
-      book.pages[draftKey(d.level, d.free)] = { draft: d, trail: cleanTail(entry.trail, d) };
-    }
-    if (free && isIndex(other.level, count)) book.level = other.level;
-  }
-  function publishWithoutConflict(passive) {
-    if (F || !lastPublished) return true;
-    try {
-      const disk = localStorage.getItem(saveKey);
-      if (disk === lastPublished) return true;
-      if (passive) return false;
-      if (disk) blendDisk(JSON.parse(disk));
-    } catch {}
-    return true;
-  }
-  function publish(text) {
-    (F?.storage ?? localStorage).setItem(saveKey, text);
-    lastPublished = text;
-    blocked = false;
-  }
-
-  function writeBook() {
-    // On a very small quota retry without *serialized* undo stacks only.
-    // The open session keeps its history even when persistence is unavailable.
-    try {
-      publish(JSON.stringify(book));
-    } catch {
-      try {
-        publish(JSON.stringify(book, (k, v) => (k === 'trail' ? undefined : v)));
-      } catch {
-        blocked = true;
-      }
-    }
+  let journal, future = [], beforeChange = null;
+  function restoreBook(seed) {
+    journal = window.BooplandWorkshopBook({
+      storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+      key: saveKey, serial, count, story, valid: app.valid,
+    }, seed);
+    book = journal.book;
+    level = F?.pick(count) ?? book.level;
   }
   function persist(passive = false) {
-    if (!S || active !== null || !publishWithoutConflict(passive)) return;
-    if (!free) book.level = level;
-    book.draft = { level, free, S: clone(S), paletteIndex };
-    book.trail = shortTail();
-    writeBook();
-  }
-  function park() {
-    if (!S) return;
-    persist();
-    book.pages[draftKey(level, free)] = { draft: book.draft, trail: book.trail };
+    if (!S || active !== null || app.immediate?.() || app.review?.()) return;
+    if (beforeChange) {
+      if (beforeChange[1] !== paletteIndex || JSON.stringify(beforeChange[0]) !== JSON.stringify(S)) {
+        history.push(beforeChange);
+        if (history.length > 48) history.shift();
+        future.length = 0;
+      }
+      beforeChange = null;
+    }
+    const draft = { level, free, S: clone(S), paletteIndex };
+    blocked = !journal.save(draft, history, future, passive);
   }
   function remember() {
-    history.push([clone(S), paletteIndex]);
-    if (history.length > 48) history.shift();
+    beforeChange ??= [clone(S), paletteIndex];
   }
   function resume() {
     U = {};
     if (app.resume) app.resume();
   }
-  function undo() {
-    if (active !== null) return;
-    if (app.review?.()) return app.reviewUndo?.();
-    if (!history.length) return;
-    [S, paletteIndex] = history.pop();
+  function travel(from, to) {
+    if (active !== null || !from.length) return;
+    to.push([clone(S), paletteIndex]);
+    if (to.length > 48) to.shift();
+    [S, paletteIndex] = from.pop();
     lastFlash = '';
     resume();
     commit();
+  }
+  function undo() {
+    if (active !== null) return;
+    if (app.review?.()) return app.reviewUndo?.();
+    if (app.deskUndo?.()) return;
+    travel(history, future);
+  }
+  function redo() {
+    if (active !== null) return;
+    if (app.review?.()) return app.reviewRedo?.();
+    if (app.deskRedo?.()) return;
+    travel(future, history);
   }
   function refresh() {
     if (!S) return;
@@ -744,11 +684,14 @@
     $('pick').textContent = (free ? t('free') : t('menu') + ' ' + (level + 1) + ' / ' + count) + ' ▾';
     $('branch').textContent = t(!story && free ? 'regular' : 'branch');
     $('points').textContent = free ? '✧' : stars(book.stars[level] || 0);
-    $('session').textContent = F?.saveNote || '';
+    const note = F?.saveNote || (blocked ? window.BooplandI18n.t('common.sessionOnly') : '');
+    if ($('session').textContent !== note) $('session').textContent = note;
+    canvas.setAttribute('aria-description', t(app.review?.() ? 'reviewKeys' : 'keys'));
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = app.status?.() || '';
     const review = app.review?.();
     $('undo').disabled = review ? !app.reviewCanUndo?.() : !history.length;
+    $('redo').disabled = review ? !app.reviewCanRedo?.() : !future.length;
     $('reset').disabled = !!review;
     $('pick').disabled = !!review;
     $('branch').disabled = !!review;
@@ -788,20 +731,17 @@
     mutate(() => (paletteIndex = (paletteIndex + 1) % palette.length));
   }
   function start(i = level, blank = false, recover = false) {
-    if (recover) i = clamp(book.draft?.level ?? i, 0, count - 1);
-    active = null;
-    history = [];
+    journal.sync();
+    if (recover && book.draft) i = book.draft.level;
+    const page = journal.page(i, blank);
+    active = beforeChange = null;
+    history = page ? clone(page.trail) : [];
+    future = page ? clone(page.redo) : [];
     lastFlash = '';
-    level = i;
+    level = page?.draft.level ?? i;
     free = blank;
-    paletteIndex = i % 5;
-    S = app.init();
-    delete book.pages[draftKey(i, blank)];
-    if (recover && book.draft && book.draft.level === i && book.draft.free === blank) {
-      S = clone(book.draft.S);
-      paletteIndex = book.draft.paletteIndex | 0;
-      history = (book.trail || []).slice();
-    }
+    paletteIndex = page?.draft.paletteIndex ?? level % 5;
+    S = page ? clone(page.draft.S) : app.init();
     resume();
     commit();
   }
@@ -859,6 +799,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      app.keyArt();
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -886,7 +831,8 @@
     active = null;
     if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
     if (gesture && !app.committed?.()) {
-      [S, paletteIndex, history] = gesture;
+      [S, paletteIndex] = gesture;
+      beforeChange = null;
       gesture = null;
       app.abort?.();
       resume();
@@ -905,7 +851,7 @@
       canvas.setPointerCapture(e.pointerId);
       active = e.pointerId;
       lastFlash = '';
-      gesture = app.review?.() || app.immediate?.() ? null : [clone(S), paletteIndex, history.slice()];
+      gesture = app.review?.() || app.immediate?.() ? null : [clone(S), paletteIndex];
       app.down?.(x, y);
     } else if (active !== null) {
       if (e.type === 'pointermove') app.move?.(x, y);
@@ -967,21 +913,23 @@
     }
   });
   function help() {
+    if (app.review?.()) {
+      panel(t('exhibit'), help);
+      sheet.append(
+        element('p', t('loopTip')),
+        element('p', t('reviewKeys'), 'keys'),
+        button(t('resume'), close, 'prime'),
+      );
+      return;
+    }
     panel(t('help'), help);
     sheet.append(element('p', t('desc')), element('p', t('guide')));
     if (text.extra) sheet.append(element('p', t('extra')));
     if (text.rules) sheet.append(element('h2', t('branch')), element('p', t('rules')));
-    sheet.append(button(t('resume'), close, 'prime'));
+    sheet.append(element('p', t('keys'), 'keys'), button(t('resume'), close, 'prime'));
   }
   function visit(i, blank = false) {
-    if (i === level && blank === free) return;
-    park();
-    const entry = book.pages[draftKey(i, blank)];
-    if (entry && entry.draft.level === i) {
-      book.draft = entry.draft;
-      book.trail = entry.trail;
-      start(i, blank, true);
-    } else start(i, blank);
+    if (i !== level || blank !== free) start(i, blank);
   }
   function openCopy(item) {
     visit(item.level, item.free);
@@ -994,6 +942,7 @@
     commit();
   }
   function menu() {
+    journal.sync();
     panel(t('menu'), menu);
     const grid = element('div', '', 'grid');
     for (let i = 0; i < count; i++) {
@@ -1006,14 +955,18 @@
         i === level && !free ? 'on' : '',
       );
       if (story && i && !book.stars[i - 1]) b.disabled = true;
-      if (book.pages[draftKey(i, false)]?.trail.length) {
+      if (i === level && !free) b.setAttribute('aria-current', 'true');
+      const saved = journal.page(i, false);
+      if (saved?.trail.length || saved?.redo.length) {
         b.classList.add('draft');
         b.title = t('draft');
+        b.setAttribute('aria-label', t('draft') + ' · ' + (i + 1) + ' · ' + stars(book.stars[i] || 0));
       }
       b.append(element('small', stars(book.stars[i] || 0)));
       grid.append(b);
     }
     sheet.append(grid);
+    grid.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
     if (!story)
       sheet.append(
         button(
@@ -1080,6 +1033,7 @@
     persist();
   }
   function album() {
+    journal.sync();
     panel(t('album'), album);
     const list = element('div', '', 'gallery');
     book.list.forEach((item, j) => {
@@ -1098,6 +1052,7 @@
           t('exhibit'),
           () => {
             close();
+            lastFlash = '';
             app.exhibit();
             request();
             refresh();
@@ -1402,6 +1357,7 @@
       if (U.play) S.tick = round(U.t) % 24;
       U.play = false;
     }
+    let notch = 0;
     return {
       init: () => ({
         gear: 0,
@@ -1409,6 +1365,36 @@
         tick: free ? 0 : acts()[0].t,
         stickers: free ? [5, 7, 1] : level === 0 ? [2, 6, 9] : [1, 10, 3],
       }),
+      key(k) {
+        const i = Number(k) - 1;
+        if (U.show != null) {
+          if (k === 'p' || k === ' ') useTool(0);
+          else if (k === 'arrowright') useTool(1);
+          else return false;
+        } else if (k === 'arrowleft' || k === 'arrowright') {
+          freeze();
+          notch = (notch + (k === 'arrowright' ? 1 : 11)) % 12;
+          refresh();
+        } else if (k === 'arrowup' || k === 'arrowdown') {
+          freeze();
+          const tick = (S.tick + (k === 'arrowup' ? 1 : 23)) % 24;
+          playAt(66 + (348 * tick) / 23, 330);
+        } else if (k === ' ') playAt(42 + notch * 36, 417);
+        else if (!free && i >= 0 && i < acts().length) playAt(sceneX(i, acts().length), 39);
+        else if (k === 't') useTool(0);
+        else if (k === 'g') useTool(1);
+        else if (k === 'p') useTool(2);
+        else return false;
+        return true;
+      },
+      keyArt() {
+        if (U.show != null) return;
+        if (!free) acts().forEach((a, i) => keyMark(sceneX(i, acts().length) - 51, 68, i + 1, a.t === tick()));
+        const x = 42 + 36 * notch;
+        circle(x, 415, 20, null, '#fff9e6', 6);
+        circle(x, 415, 20, null, ink, 3);
+        line('M' + (x - 6) + ' 444l6 -5l6 5', ink, 3);
+      },
       draw() {
         if (U.show != null && !paintOnly) return programme(U.show);
         if (!paintOnly) acts().forEach(sceneCard);
@@ -1480,7 +1466,7 @@
                 },
                 U.play,
               ],
-              ['next', forward],
+              ['nextWork', forward],
             ]
           : [
               [
@@ -1570,6 +1556,42 @@
     if (active === null) album();
   };
   $('undo').onclick = undo;
+  $('redo').onclick = redo;
+  const useTool = index => $('extras').children[index]?.click();
+  function playAt(x, y, toX = x, toY = y) {
+    active = -1;
+    lastFlash = '';
+    app.down?.(x, y);
+    if (toX !== x || toY !== y) app.move?.(toX, toY);
+    active = null;
+    app.up?.(toX, toY, false);
+    commit();
+  }
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 13, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.8);
+    label(x, y + 0.5, String(key), 18, selected ? '#fff9e6' : ink);
+  }
+  const redrawDialog = window.BooplandWorkshopKeys({
+    dialog, sheet, canvas, request, view: () => view?.(),
+    press(key, shift) {
+      if (active !== null) return false;
+      if (key === 'enter') {
+        $('main').click();
+        return true;
+      }
+      return app.key(key, shift);
+    },
+    cancel() {
+      if (active === null && app.review?.()) {
+        $('main').click();
+        canvas.focus({ preventScroll: true });
+        return true;
+      }
+      if (active === null) return false;
+      abortGesture();
+      return true;
+    },
+  });
   $('reset').onclick = () => {
     if (active === null) {
       if (app.review?.()) return;
@@ -1591,7 +1613,7 @@
   };
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    redrawDialog();
     request();
   });
   window.addEventListener('pagehide', () => {

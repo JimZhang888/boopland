@@ -157,9 +157,18 @@
       return this.hits.filter(s => task === 'boost' ? s.boost === 1 : task === 'moving' ? this.items[s.id].motion :
         task === 'pair' ? s.bonus : this.items[s.id].kind === task).length;
     }
+    get starTime() { return Math.ceil(this.config.seconds / 3); }
+    get clockSeconds() {
+      // Do not round 15.96 up to a 16-second star in the HUD or the review.
+      const nearGoal = Math.abs(this.remaining - this.starTime) < 1;
+      if (!this.classic && (nearGoal || this.phase === 'shop' || this.phase === 'won')) {
+        return Math.floor((this.remaining + 1e-8) * 10) / 10;
+      }
+      return Math.ceil(this.remaining);
+    }
     get stars() {
       if (this.classic || this.practice || this.score < this.target) return 0;
-      return 1 + Number(this.taskProgress >= this.config.count) + Number(this.remaining >= Math.ceil(this.config.seconds / 3));
+      return 1 + Number(this.taskProgress >= this.config.count) + Number(this.remaining + 1e-8 >= this.starTime);
     }
     start() { if (this.phase !== 'ready') return false; this.phase = 'playing'; return true; }
     fire() {

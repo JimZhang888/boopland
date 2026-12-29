@@ -11,11 +11,20 @@ const goal=i=>i<2?3:i<6?4:i<12?5:6;
 const zoomScale=1.9;
 let state={index:0,rounds:{}}, round, spots, zoom=false, center, pointer, cursor, feedback='', timer;
 let paperWidth=480, paperHeight=360;
-function read(){
+if(!window.BooplandProgress||!window.BooplandBook)return;
+let unsaved=false;
+const book=window.BooplandBook({pages:['rounds'],merge(next,other){
+ for(let i=0;i<size;i++){
+  const r=next.rounds[i],n=other.rounds?.[i]?.best;
+  if(r&&(n===1||n===2))r.best=Math.max(r.best||0,n);
+ }
+}});
+function read(initial=false){
+ if(unsaved)return;
  try{
-  const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
+  const data=JSON.parse(book.getItem(key));
   if(!Number.isInteger(data?.index)||data.index<0||data.index>=size)return;
-  state.index=data.index;
+  if(initial)state.index=data.index;
   for(let i=0;i<size;i++){
    const r=data.rounds[i],count=Sketch.make(i).spots.length;
    const valid=(a,n)=>Array.isArray(a)&&a.length===new Set(a).size&&a.every(x=>Number.isInteger(x)&&x>=0&&x<n);
@@ -27,9 +36,12 @@ function read(){
    if(r.misses!==3||!r.targets.includes(r.pending?.id)||r.hits.includes(r.pending.id)||![0,1].includes(r.pending.side))r.pending=null;
    state.rounds[i]=r;
   }
- }catch{}
+ }catch{unsaved=true}
 }
-function save(){try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(state))}catch{}}
+function save(){
+ state.rounds[state.index]=round;
+ try{book.setItem(key,JSON.stringify(state));unsaved=false}catch{unsaved=true}
+}
 function shuffle(a){
  for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  return a;
@@ -48,6 +60,7 @@ function startRound(i,old){
 }
 const src=body=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Sketch.svg(body));
 function load(i,remix=false){
+ read();
  const previous=state.rounds[i];
  spots=Sketch.make(i).spots;
  state.index=i;
@@ -199,6 +212,7 @@ for(const sheet of sheets){
  sheet.addEventListener('pointerleave',()=>showCursor(cursor));
  sheet.addEventListener('blur',()=>{cursor=null;showCursor()});
  sheet.addEventListener('keydown',e=>{
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
   if(complete(round)||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(e.key))return;
   e.preventDefault();
   if(!cursor){cursor={...center};showCursor(cursor);if(e.key==='Enter'||e.key===' ')return}
@@ -244,6 +258,7 @@ function fillBook(){
  });
 }
 function openBook(){
+ read();
  if(!$('#pages').children.length){
   for(let i=0;i<size;i++){
    const b=document.createElement('button');
@@ -297,7 +312,7 @@ for(const scale of [48,16,4,1]){
  ctx.drawImage(noise,0,0,tile.width,tile.height);
 }
 tile.toBlob(blob=>{if(blob)document.documentElement.style.setProperty('--wash','url('+URL.createObjectURL(blob)+')')});
-read();load(window.BooplandFeed?.pick(size) ?? state.index);
+read(true);load(window.BooplandFeed?.pick(size) ?? state.index);
 })();
 
 

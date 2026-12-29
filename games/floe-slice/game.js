@@ -1,4 +1,11 @@
-Folio({ art: 'penguin seal', icon: 'penguin', h: 587, drag: true, max: true }, (F, l, index, data) => {
+Folio({
+  art: 'penguin seal', icon: 'penguin', h: 587, drag: true, max: true,
+  accepts(data, level, { list, point, index }) {
+    const floe = (s) => list(s?.ice, point) && s.ice.length >= 3 && index(s.left, level.cuts + 1) &&
+      list(s.animals, (a) => point(a) && a.length === 5) && (!s.rings || list(s.rings, point));
+    return floe(data.s) && list(data.history, floe);
+  },
+}, (F, l, index, data) => {
   const {
     c,
     green,
@@ -32,10 +39,11 @@ Folio({ art: 'penguin seal', icon: 'penguin', h: 587, drag: true, max: true }, (
     chip,
     // Earlier saves kept positions but no explicit paused flag before the first cut.
     notice =
-      history.length || s.animals.some(([x, y], i) => x !== l.animals[i][0] || y !== l.animals[i][1])
+      data?.paused || history.length || s.animals.some(([x, y], i) => x !== l.animals[i][0] || y !== l.animals[i][1])
         ? 'pause'
         : '',
     acc = 0;
+  let cursor = [300, 245];
   const count = () => s.animals.filter((p) => !p[4]).length,
     ratio = () => Math.round((1000 * R.area(s.ice)) / R.area(R.levels[index].poly)) / 10;
   function cancel() {
@@ -122,6 +130,7 @@ Folio({ art: 'penguin seal', icon: 'penguin', h: 587, drag: true, max: true }, (
         circle(0, 0, R.ringRadius - 4, null, '#d9593e', 8, [10, Math.PI * 7.5 - 10]);
       });
     }
+    if (a) circle(...a, 8, green);
     if (a && b && dist(a, b) > 5) {
       let r = R.cut(s, a, b),
         u = a.map((x, i) => ((x - b[i]) * 950) / dist(a, b));
@@ -134,7 +143,6 @@ Folio({ art: 'penguin seal', icon: 'penguin', h: 587, drag: true, max: true }, (
       c.clip(d);
       stroke([a.map((x, i) => x + u[i]), b.map((x, i) => x - u[i])], r.error ? rust : green, 5, [12, 8]);
       c.restore();
-      circle(...a, 8, green);
       circle(...b, 9, r.error ? rust : green);
     }
     animals(s.animals);
@@ -172,6 +180,7 @@ Folio({ art: 'penguin seal', icon: 'penguin', h: 587, drag: true, max: true }, (
         }
       }
     }
+    F.mark(cursor, 28);
   }
   function ui() {
     stats(['cuts', s.left], ['area', ratio() + '%'], ['seals', count()]);
@@ -218,7 +227,26 @@ Folio({ art: 'penguin seal', icon: 'penguin', h: 587, drag: true, max: true }, (
     pause: () => {
       if (on) toggle();
     },
-    save: () => ({ s, history }),
+    keys: [
+      ['Space', 'start', 'pause'], ['← ↑ ↓ →', 'aimKey'],
+      ['Shift', 'adjustKey'], ['Enter', 'iceKey'],
+    ],
+    key(code, { confirm, fine }) {
+      if (ended()) return;
+      if (code === 'Space') toggle();
+      else if (F.direction(code)) {
+        const d = F.direction(code);
+        cursor = cursor.map((v, i) => F.clamp(v + d[i] * (fine ? 1 : 16), 5, i ? 490 : 595));
+        if (a) b = cursor;
+      } else if (confirm && on) {
+        if (!a) a = b = cursor;
+        else up(cursor);
+      } else if (code === 'Escape') cancel();
+      else return false;
+      return true;
+    },
+    inProgress: () => history.length || notice === 'pause' || on,
+    save: () => ({ s, history, paused: on || notice === 'pause' }),
     result: () => ratio() + '%',
   };
 });

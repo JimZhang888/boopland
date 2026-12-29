@@ -11,7 +11,7 @@
   $('restart').innerHTML = icon('reset');
   document.querySelector('h1').insertAdjacentHTML('afterbegin', icon('sprig'));
   let saved = null, badSave = false, storageOK = true;
-  try { const raw = localStorage.getItem(SAVE_KEY); if (raw) { saved = E.restore(raw); badSave = !saved; } } catch { storageOK = false; }
+  try { const raw = (window.BooplandStorage ?? localStorage).getItem(SAVE_KEY); if (raw) { saved = E.restore(raw); badSave = !saved; } } catch { storageOK = false; }
   let state = saved || E.newGame(20261201), selected = state.roster[0], mode = 'move', chosenSkill = '', rewardChoice = '', pairing = 1;
   let modalKind = '', modalData = null, modalCallback = null, notice = badSave ? t('corrupt') : '';
   const name = b => b ? t('job_' + (b.job || b.kind)) + (b.id > 0 ? ' · ' + String(b.id).padStart(2, '0') : '') : '';
@@ -19,7 +19,7 @@
   const activeBeasts = () => state.roster.map(id => E.beastById(state, id));
   const terrainName = k => t(({ '.': 'terrainPlain', '#': 'terrainWall', 'i': 'terrainInk', 'c': 'terrainCover', 'n': 'terrainNest' })[k]);
   function persist() {
-    try { localStorage.setItem(SAVE_KEY, E.serialize(state)); storageOK = true; } catch { storageOK = false; }
+    try { (window.BooplandStorage ?? localStorage).setItem(SAVE_KEY, E.serialize(state)); storageOK = true; } catch { storageOK = false; }
   }
   function description(k, beast, compact = false) {
     const sk = E.SKILLS[k], st = beast.maxAp ? beast : { ...beast, ...E.stats(beast) };
@@ -296,6 +296,7 @@
   window.addEventListener('resize', sizeBoard); new ResizeObserver(sizeBoard).observe($('stage'));
   window.addEventListener('boopland:languagechange', () => { notice = ''; render(); if ($('modal').open) openModal(modalKind, modalData); });
   window.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
     if ($('modal').open || /INPUT|SELECT|TEXTAREA/.test(event.target.tagName)) return;
     if (/^[1-4]$/.test(event.key)) { const id = state.roster[Number(event.key) - 1]; if (state.phase !== 'battle' || E.unitById(state, id)?.hp) { selected = id; mode = 'move'; render(); } }
     if (event.key.toLowerCase() === 'm' && state.phase === 'battle') { mode = 'move'; render(); }

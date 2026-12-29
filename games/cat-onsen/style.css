@@ -12,6 +12,7 @@ svg.coin,svg.love,svg.star{width:1.22em;height:1.22em;margin:-.15em .14em 0 0;st
 #shell{height:100vh;height:100dvh;width:min(100%,1140px);margin:auto;padding:max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:flex;flex-direction:column}
 header,nav,.bar,footer,#actions,.row,.options,.peek,.results,#event,#stats button,.pay,.wishes,.entry,.help>div{display:flex;align-items:center;justify-content:space-between}
 header{border-bottom:1px solid;flex:none}
+header h1:lang(ru),h2:lang(ru){font-family:Georgia,serif}
 header h1{font:600 clamp(18px,3vmin,28px) var(--paper-title);margin:0;text-align:center}
 header a,header button,#close,.bar a{min-height:44px;min-width:44px;display:flex;gap:5px;align-items:center;justify-content:center}
 header a,.bar a{font-size:.9em}
@@ -63,7 +64,7 @@ button.on,.ticket.on{border-color:#62805a;background-color:#e7edcc;box-shadow:in
 .vapor:after{left:61%;animation-delay:-1.3s}
 @keyframes drift{0%{transform:translate(0,30%)}48%{opacity:.86}100%{transform:translate(5px,-72%)}}
 #ledger{display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,1vh,12px);min-height:0;min-width:0}
-#event{gap:4px;justify-content:center;min-height:32px;border:1px dashed #ceb899;border-radius:9px;background-color:#eee4cf69;font-size:.92em}
+#event{gap:4px;justify-content:center;min-height:clamp(36px,6.5dvh,44px);border:1px dashed #ceb899;border-radius:9px;background-color:#eee4cf69;font-size:.92em}
 #event .notice{flex:1}
 #event .go,#stats .go{width:1.1em}
 #tickets{display:flex;gap:clamp(3px,1vw,9px);justify-content:center;height:clamp(102px,17dvh,179px);min-height:0}
@@ -82,14 +83,19 @@ button.on,.ticket.on{border-color:#62805a;background-color:#e7edcc;box-shadow:in
 footer{gap:clamp(4px,1vw,10px)}
 footer button,.plain,.primary{min-height:44px;padding:6px 9px;border-radius:13px;flex:auto}
 footer button{flex:1;min-width:43px;padding:0}
-footer .primary{flex:2.65;align-self:stretch}
+footer .primary{flex:2.65;align-self:stretch;overflow-wrap:anywhere}
+@media(min-aspect-ratio:6/5) and (min-width:600px) and (max-width:860px) and (min-height:521px){
+ #ledger footer{gap:3px}
+ #ledger footer button{min-width:39px;font-size:13px}
+ main:has(#ledger){grid-template-columns:minmax(0,1.4fr) minmax(285px,1fr)}
+}
 footer .count{font-size:12px}
 button.primary{background:#537554;color:white;border:1px solid #496447;box-shadow:0 2px #385033}
 button.primary.risk:enabled{background:#a54d32}
 button.primary:disabled{color:#625b47;background:#e0d9c6;box-shadow:none;border-color:var(--edge)}
 #meter{flex:4;height:10px;background:#e4d4b9;border-radius:18px}
 #meter i{display:block;height:100%;background:#769669;border-radius:18px}
-dialog{width:min(94vw,450px);max-width:calc(100vw - 14px);max-height:94vh;max-height:94dvh;padding:0 14px 12px;border:1px solid;border-radius:19px;color:inherit;overflow:hidden}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);width:min(94vw,450px);max-width:min(calc(100vw - 14px),100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);max-height:94vh;max-height:min(94dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);padding:0 14px 12px;border:1px solid;border-radius:19px;color:inherit;overflow:hidden}
 dialog[open],#page{display:flex;flex-direction:column;min-height:0}
 .bar{height:44px;flex:none}
 .bar a{color:#516b50}
@@ -141,19 +147,19 @@ h3{font-size:1em}
  header a,header button{min-height:36px}
  #stats button{min-height:32px;font-size:14px}
  #ledger{max-height:100%;gap:4px;background:none;box-shadow:none;border:none;padding:0}
- #event{min-height:26px;font-size:12px}
+ #event{min-height:clamp(36px,11dvh,44px);font-size:12px;line-height:1.15}
  #hint{font-size:12px;min-height:2.4em}
  #tickets,#tickets:not(:has(:nth-child(3))){height:min(40dvh,165px);display:flex;gap:3px}
  .ticket{max-width:45%}
  .ticket .pay{font-size:11px;gap:0}
  .seat,.ticket .chef{font-size:11px}
  footer button{min-width:38px;min-height:40px;font-size:13px}
- .tool{width:31px;height:31px}
+ .tool{width:36px;height:36px}
  .add{width:30px;height:30px}
  .wing .cost{top:17%}
  .guest{height:43%}
  .wish .star,.wish .ok{width:11px;height:11px}
- dialog{width:min(94vw,550px);padding-bottom:6px;max-height:98dvh}
+ dialog{width:min(94vw,550px);padding-bottom:6px;max-height:min(98dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px)}
  .bar{height:36px}
  #actions{padding-top:4px}
  #heading{font-size:18px;margin:-29px 80px 10px;pointer-events:none}

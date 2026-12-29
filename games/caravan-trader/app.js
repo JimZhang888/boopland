@@ -49,7 +49,7 @@
   }
   function save() {
     if (!started) return;
-    try { localStorage.setItem(KEY, E.serialize(state)); saveKey = 'saved'; }
+    try { (window.BooplandStorage ?? localStorage).setItem(KEY, E.serialize(state)); saveKey = 'saved'; }
     catch { saveKey = 'storageOff'; }
     renderMessage();
   }
@@ -405,7 +405,7 @@
     else if (state.relay && !state.relay.accepted && (!previous || previous.accepted)) showModal('relay');
   }
   function closeModal() { if (!started) return; modal = null; dialog.close(); }
-  function showModal(kind) { modal = kind; renderModal(); if (!dialog.open) dialog.showModal(); }
+  function showModal(kind) { modal = kind; renderModal(); if (!dialog.open) dialog.showModal(); if (kind === 'help') $('dialog-body').scrollTop = 0; }
   function start(mode, seed) {
     state = E.create({ mode, seed }); started = true; view = 'market'; service = 'orders'; selectedGood = 2; qty = 5; destination = 1; style = 'normal';
     suggest();
@@ -573,7 +573,7 @@
   });
   document.addEventListener('visibilitychange', () => document.body.classList.toggle('page-hidden', document.hidden));
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = (window.BooplandStorage ?? localStorage).getItem(KEY);
     if (raw) { state = E.deserialize(raw); if (state) { started = true; messageKey = 'resumed'; } else messageKey = 'corruptStart'; }
   } catch { saveKey = 'storageOff'; }
   if (!state) {

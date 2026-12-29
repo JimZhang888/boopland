@@ -4,17 +4,26 @@
   const $ = id => document.getElementById(id), t = (key, values) => I.t('bubble-orchard.' + key, values);
   const canvas = $('board'), ctx = canvas.getContext('2d'), overlay = $('overlay');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let local = null; try { local = (window.BooplandFeed?.storage ?? window.localStorage); } catch { /* Play remains available. */ }
+  if (!window.BooplandProgress) return;
+  const local = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    merge(next, other) {
+      const { data } = S.parse(JSON.stringify(other));
+      next.best = Math.max(next.best, data.best);
+      next.stars = next.stars.map((value, i) => Math.max(value, data.stars[i]));
+    }
+  });
   const store = S.open(local);
   let progress = store.data, storageIssue = store.issue, hasGame = !!progress.game;
   let state = progress.game || E.createGame(), angle = 0, flight = null, particles = [];
-  let dialogType = null, helpReturn = 'home', lastTime = 0, frameId = 0, toastTimer = 0, aimHold = 0, pointerId = null;
+  let dialogType = null, helpReturn = 'home', lastTime = 0, frameId = 0, toastTimer = 0, pointerId = null;
+  const aimHolds = new Map();
   let toastKey = null, toastValues = {}, scale = 1, pixelRatio = 1;
   const { outlines } = OrchardArt;
   function save() {
     if (!hasGame) return;
     progress = S.record(progress, state);
     if (!store.save(progress)) { storageIssue = 'storageOff'; $('hint').textContent = t('storageOff'); }
+    else if (storageIssue === 'storageOff') { storageIssue = null; $('hint').textContent = t('aimHint'); }
   }
   function say(key, values = {}) {
     clearTimeout(toastTimer); toastKey = key; toastValues = values;
@@ -46,7 +55,7 @@
   }
   function openPause(type = 'pause') {
     if (!hasGame) { showDialog('home'); return; }
-    state = E.pause(state, true); aimHold = 0; save(); showDialog(type);
+    state = E.pause(state, true); aimHolds.clear(); save(); showDialog(type);
   }
   function node(tag, text, className) {
     const el = document.createElement(tag); if (text != null) el.textContent = text;
@@ -61,7 +70,7 @@
     $('board').focus({ preventScroll: true });
   }
   function showDialog(type, keepFocus = false) {
-    dialogType = type; overlay.hidden = false; aimHold = 0;
+    dialogType = type; overlay.hidden = false; aimHolds.clear();
     const body = $('dialog-body'), actions = $('dialog-actions'); body.replaceChildren(); actions.replaceChildren();
     let title = '';
     if (type === 'home') {
@@ -71,8 +80,8 @@
       artwork.alt = '';
       body.append(artwork, node('p', t('intro')));
       body.append(node('p', t('progress', { count: progress.stars.filter(Boolean).length, stars: progress.stars.reduce((a, b) => a + b, 0) }), 'dialog-body-summary'));
-      body.append(node('p', t('timeNote'), 'small'));
-      body.append(node('p', t(storageIssue || 'saveReady'), storageIssue ? 'save-warning' : 'small'));
+      if (!window.BooplandFeed) body.append(node('p', t('timeNote'), 'small'));
+      body.append(node('p', window.BooplandFeed?.saveNote ?? t(storageIssue || 'saveReady'), storageIssue ? 'save-warning' : 'small'));
       if (progress.best) body.append(node('p', t('best', { score: progress.best }), 'small'));
       if (hasGame) action(t('continue'), resume, true);
       action(t('campaign'), () => showDialog('map'), !hasGame);
@@ -143,7 +152,7 @@
     if (!trace?.cell) { say('noShot'); return; }
     const distances = trace.points.slice(1).map((p, i) => Math.hypot(p.x - trace.points[i].x, p.y - trace.points[i].y));
     flight = { angle, trace, distances, length: distances.reduce((a, b) => a + b, 0), distance: 0, color: state.current };
-    aimHold = 0; update();
+    aimHolds.clear(); update();
   }
   function resolveFlight() {
     const result = E.shoot(state, flight.angle); flight = null;
@@ -236,12 +245,15 @@
   function tick(now) {
     frameId = 0; const dt = lastTime ? Math.min(.04, (now - lastTime) / 1000) : .016; lastTime = now;
     if (!dialogType && state.status === 'playing') {
-      if (aimHold && !flight) angle = Math.max(-E.MAX_ANGLE, Math.min(E.MAX_ANGLE, angle + aimHold * dt * .8));
+      if (aimHolds.size && !flight) {
+      const direction = [...aimHolds.values()].at(-1);
+      angle = Math.max(-E.MAX_ANGLE, Math.min(E.MAX_ANGLE, angle + direction * dt * .8));
+    }
       if (flight) { flight.distance += dt * (reducedMotion.matches ? 12000 : 1050); if (flight.distance >= flight.length) resolveFlight(); }
       particles.forEach(p => { p.age += dt; }); particles = particles.filter(p => p.age < .58);
     }
     draw();
-    if (!dialogType && state.status === 'playing' && (flight || aimHold || particles.length)) requestFrame();
+    if (!dialogType && state.status === 'playing' && (flight || aimHolds.size || particles.length)) requestFrame();
     else lastTime = 0;
   }
   function pointerAim(e) {
@@ -258,8 +270,8 @@
   canvas.addEventListener('lostpointercapture', () => { pointerId = null; });
   function aimButton(id, direction) {
     const b = $(id);
-    b.addEventListener('pointerdown', e => { if (b.disabled) return; aimHold = direction; b.setPointerCapture(e.pointerId); angle = Math.max(-E.MAX_ANGLE, Math.min(E.MAX_ANGLE, angle + direction * .035)); requestFrame(); });
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(name => b.addEventListener(name, () => { aimHold = 0; }));
+    b.addEventListener('pointerdown', e => { if (b.disabled) return; aimHolds.set(e.pointerId, direction); b.setPointerCapture(e.pointerId); angle = Math.max(-E.MAX_ANGLE, Math.min(E.MAX_ANGLE, angle + direction * .035)); requestFrame(); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(name => b.addEventListener(name, e => aimHolds.delete(e.pointerId)));
     b.addEventListener('click', e => { if (!e.detail) { angle = Math.max(-E.MAX_ANGLE, Math.min(E.MAX_ANGLE, angle + direction * .04)); requestFrame(); } });
   }
   aimButton('left-button', -1); aimButton('right-button', 1);
@@ -267,8 +279,9 @@
   $('pause-button').addEventListener('click', () => openPause());
   $('menu-button').addEventListener('click', () => { if (dialogType) showDialog('home'); else openPause('home'); });
   document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
     if (dialogType) {
-      if (e.key === 'Escape' && hasGame) { e.preventDefault(); resume(); }
+      if (e.key === 'Escape' && !e.repeat && hasGame) { e.preventDefault(); resume(); }
       if (e.key === 'Tab') {
         const items = [...$('dialog').querySelectorAll('button:not(:disabled), a[href]')], first = items[0], last = items[items.length - 1];
         if (e.shiftKey && (document.activeElement === first || document.activeElement === $('dialog'))) { e.preventDefault(); last?.focus(); }
@@ -276,13 +289,13 @@
       }
       return;
     }
-    if (['ArrowLeft', 'ArrowRight'].includes(e.key)) { e.preventDefault(); if (!flight) { aimHold = e.key === 'ArrowLeft' ? -1 : 1; requestFrame(); } }
+    if (['ArrowLeft', 'ArrowRight'].includes(e.key)) { e.preventDefault(); if (!flight) { aimHolds.set(e.key, e.key === 'ArrowLeft' ? -1 : 1); requestFrame(); } }
     else if ((e.key === ' ' || e.key === 'Enter') && !e.repeat && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') { e.preventDefault(); fire(); }
     else if (e.key.toLowerCase() === 'x' && !e.repeat) { e.preventDefault(); swap(); }
     else if (['p', 'P', 'Escape'].includes(e.key) && !e.repeat) { e.preventDefault(); openPause(); }
   });
-  document.addEventListener('keyup', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') aimHold = 0; });
-  window.addEventListener('blur', () => { pointerId = null; aimHold = 0; if (!dialogType && state.status === 'playing' && hasGame) openPause(); });
+  document.addEventListener('keyup', e => { aimHolds.delete(e.key); });
+  window.addEventListener('blur', () => { pointerId = null; aimHolds.clear(); if (!dialogType && state.status === 'playing' && hasGame) openPause(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (!dialogType && hasGame) openPause(); if (frameId) cancelAnimationFrame(frameId); frameId = 0; } else { lastTime = 0; requestFrame(); } });
   window.addEventListener('pagehide', save);
   window.addEventListener('boopland:languagechange', () => { update(); if (dialogType) showDialog(dialogType, true); if (toastKey) $('toast').textContent = t(toastKey, toastValues); });

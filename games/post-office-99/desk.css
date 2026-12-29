@@ -44,7 +44,7 @@ nav a,nav button{font-size:13px}nav .back{padding:0 10px}nav .back span:first-ch
 .inkpad{display:grid;grid-template-columns:1fr auto;grid-template-rows:30px auto;align-items:center;border-left:1px dashed #bcbda7;padding-left:22px;column-gap:13px}.ink-label{grid-column:1/-1}.tools{gap:5px}.dir{min-width:0;width:clamp(37px,3.7vw,54px);height:45px;background:#f1efdf;border:1px solid #a8b19c;border-bottom:3px solid #929e85;border-radius:5px 4px 6px 4px;color:#435e50;display:grid;place-items:center}.dir svg,.slot .arrow{width:27px;height:27px;display:block;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
 .send{min-height:46px;border:1px solid #3a594e;border-bottom:3px solid #314c41;border-radius:3px 6px 3px 4px;display:flex;align-items:center;justify-content:center;gap:7px;min-width:95px;padding:5px 13px;font-weight:650;font-size:14px;line-height:1.2;color:#fbf7e8;background:var(--green)}
 .dir:active,.send:active{transform:translateY(1px)}.send:disabled,.dir:disabled{opacity:.65}.status{grid-column:1/-1;padding:7px 0 0;border-top:1px dashed #cbcbb6;color:#536454;font-size:13px;line-height:1.35}.status.error{color:#8b493e}.status.success{color:#3d6956;font-weight:600}
-.dialog-card{padding:18px 21px;max-height:calc(100dvh - 24px);overflow:auto}.dialog-card>header{justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);margin-bottom:12px}.dialog-card h2{font:600 24px var(--serif)}
+.dialog-card{padding:18px 21px;max-height:calc(100dvh - max(24px,env(safe-area-inset-top) + env(safe-area-inset-bottom)));overflow:auto}.dialog-card>header{justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);margin-bottom:12px}.dialog-card h2{font:600 24px var(--serif)}
 dialog{border:0;background:transparent;color:inherit;padding:0;width:min(500px,calc(100% - 24px));max-width:none;max-height:none;box-shadow:0 14px 50px #283d3490;border-radius:5px}dialog::backdrop{background:#34473c66}.dialog-close{font:26px var(--serif);width:44px;height:44px}.dialog-back{display:inline-block;color:var(--green);margin-top:12px;font-size:13px}
 .guide{display:grid;gap:11px;font-size:15px;line-height:1.5;padding-left:22px}.legend-grid,.album-grid{display:grid;gap:6px}.legend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.legend-item,.album-item{border:1px solid #c5c8b4;background:#f2f2e4;color:var(--ink);border-radius:2px 4px;display:flex;align-items:center;text-align:start;gap:6px;padding:4px}.legend-item>svg{width:38px;height:38px;flex:none}.album-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}.album-item{flex-direction:column;background:#f5f1e3;align-items:center;text-align:center;padding:6px;font-size:12px;line-height:1.2;min-height:96px}.album-item .stamp-art{width:62px;max-width:80%}.album-item:disabled{opacity:.6}.book-open .album-item{animation:unfold .4s backwards;animation-delay:calc(var(--n)*50ms)}@keyframes unfold{from{transform:perspective(350px) rotateY(-28deg);opacity:.2}to{transform:none;opacity:1}}
 [hidden]{display:none!important}
@@ -157,7 +157,7 @@ dialog{border:0;background:transparent;color:inherit;padding:0;width:min(500px,c
 .send.pause::before{content:"Ⅱ"}
 .inkpad {grid-template-rows:1fr auto}
 .dir:hover:enabled,.action:hover:enabled,.legend-item:hover:enabled,.album-item:hover:enabled,.chapters button:hover{background:#f5e5c4}
-.dir:hover:enabled,.album-item:hover:enabled{transform:translateY(-1px)}
+.dir:hover:enabled,.album-item:hover:enabled{filter:brightness(.96) saturate(1.12)}
 .dir,.album-item,.send{transition:background .16s,transform .16s}
 .send:hover:enabled{background:#365849}
 .status{min-height:27px}
@@ -223,7 +223,7 @@ dialog{border:0;background:transparent;color:inherit;padding:0;width:min(500px,c
   .dir{flex:1;width:auto;max-width:48px}
   .send{max-width:121px}
   .send svg{flex-shrink:0}
-  .route-head #erase,#reset{width:30px;flex-shrink:0}
+  .route-head #erase,#reset{width:clamp(33px,11vw,44px);flex-shrink:0}
 }
 @media(max-width:360px) {
   #reset{min-height:31px}
@@ -253,7 +253,7 @@ dialog{border:0;background:transparent;color:inherit;padding:0;width:min(500px,c
 @media(max-width:680px) and (orientation:landscape){
   .slots{gap:2px}
   .route-head h2{font-size:12px}
-  .route-head #erase,#reset{width:27px}
+  .route-head #erase,#reset{width:31px}
   .mast nav{gap:3px}
   .map-foot{gap:4px}
   .map-foot span{gap:2px}
@@ -311,3 +311,5 @@ dialog{border:0;background:transparent;color:inherit;padding:0;width:min(500px,c
 }
 
 .mast nav .back { min-width:36px; min-height:34px; }
+:root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }

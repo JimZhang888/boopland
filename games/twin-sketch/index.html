@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="twin.title">Spot the Difference</title>
-<script src="../../game-loader.js?v=2" data-random-start data-scripts="4"></script>
+<script src="../../game-loader.js?v=2.1" data-random-start data-scripts="6"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="paper.css">
-<script src="../../i18n.js"></script>
+<link rel="stylesheet" href="paper.css?v=c56ea21e51f7">
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
 <main>
   <header>
     <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M4 12h11q6 0 6 6"/></svg><span data-i18n="common.back"></span></a>
@@ -22,14 +22,14 @@
   </section>
   <div id="stage">
     <div id="pair">
-      <div class="sheet" tabindex="0" role="group" data-i18n-label="twin.a"><div class="paper"><div class="view"><img draggable="false" alt=""><svg class="ink" viewBox="0 0 480 360"></svg></div></div></div>
-      <div class="sheet" tabindex="0" role="group" data-i18n-label="twin.b"><div class="paper"><div class="view"><img draggable="false" alt=""><svg class="ink" viewBox="0 0 480 360"></svg></div></div></div>
+      <div class="sheet" data-drag-input="pointer" tabindex="0" role="group" data-i18n-label="twin.a"><div class="paper"><div class="view"><img draggable="false" alt=""><svg class="ink" viewBox="0 0 480 360"></svg></div></div></div>
+      <div class="sheet" data-drag-input="pointer" tabindex="0" role="group" data-i18n-label="twin.b"><div class="paper"><div class="view"><img draggable="false" alt=""><svg class="ink" viewBox="0 0 480 360"></svg></div></div></div>
     </div>
   </div>
   <footer>
     <div id="message" aria-live="polite"></div>
     <div class="row" id="tools">
-      <button id="zoom" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.2" fill="#cce0d9"/><path d="m15 15 7 7M6.5 10h7M10 6.5v7"/></svg><span data-i18n="twin.zoom"></span></button>
+      <button id="zoom" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.2" fill="#cce0d9"/><path d="m15 15 7 7M6.5 10h7"/><path class="plus" d="M10 6.5v7"/></svg><span data-i18n="twin.zoom"></span></button>
       <button id="hint"><svg viewBox="0 0 24 24"><path fill="#f6c764" d="M9 16C9 13 5 13 5 8a7 7 0 0 1 14 0c0 4-4 6-4 8z"/><path d="M9 19h6m-5 3h4M12 16v-5l-2-2m2 2 2-2"/></svg><span data-i18n="twin.hint"></span></button>
     </div>
     <div class="row" id="done" hidden>
@@ -43,8 +43,10 @@
   <div id="pages"></div>
   <div id="legend" data-i18n="twin.gold"></div>
 </dialog>
-<script src="words.js"></script>
+<script src="words.js?v=e10839caefc6"></script>
 <script src="sketch.js"></script>
-<script src="game.js?v=a2f814d76c68"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="../../assets/game-book.js?v=ead58a2472f9"></script>
+<script src="game.js?v=b3f2f8d71529"></script>
 </body>
 </html>

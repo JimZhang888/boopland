@@ -11,7 +11,7 @@ button{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;paddin
 button.go,#speeds button.on{color:#562a1d;background:linear-gradient(#ffc49a,#f39b70);border-color:#a7603c;box-shadow:inset 0 2px #fff5,0 3px #b86842,0 6px 9px #8445201c}
 button.flat{background:none;border:none;box-shadow:none;color:#50674f;padding:0}
 button:focus-visible,a:focus-visible{outline:3px dashed #518375;outline-offset:2px}
-@media(hover:hover){button:hover{transform:translateY(-2px);filter:brightness(1.025)}}
+@media(hover:hover){button:hover{filter:brightness(1.025)}}
 button:active{transform:translateY(2px) scale(.98)}
 canvas{display:block;max-width:100%;min-height:0;object-fit:contain}
 canvas[data-art]{width:31px;aspect-ratio:1}

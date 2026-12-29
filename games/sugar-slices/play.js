@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const localProgress = window.BooplandProgress({collection:{field:'book', limit:72, id:n=>n, valid:n=>valid(n)}});
   const $=selector=>document.querySelector(selector);
   const game=$('main'), board=$('#board'), ctx=board.getContext('2d'), dialog=$('dialog');
   // A quick tap after swiping a row of sweets can arrive without a click.
@@ -27,14 +28,14 @@
   const index=window.BooplandFeed?.pick(TOTAL) ?? 0;
   const collected=new Set();
   let state=batch(index),sound=true,canStore=true;
-  function save() {
+  function save(setting) {
     try {
-      const storage=window.BooplandFeed?.storage ?? localStorage;
-      storage.setItem(KEY,JSON.stringify({state,sound,book:[...collected]}));
+      const storage=window.BooplandFeed?.storage ?? localProgress;
+      storage.setItem(KEY,JSON.stringify({state,sound,book:[...collected]}),setting);canStore=true;
     } catch {canStore=false}
   }
   try {
-    const storage=window.BooplandFeed?.storage ?? localStorage;
+    const storage=window.BooplandFeed?.storage ?? localProgress;
     const data=JSON.parse(storage.getItem(KEY));
     if(Array.isArray(data?.book))data.book.filter(valid).forEach(id=>collected.add(id));
     const s=data?.state;
@@ -165,7 +166,7 @@
   $('#sound').onclick=()=>{
     sound=!sound;
     if(sound){enableAudio();pop()}else audio?.suspend().catch(()=>{});
-    render();save();
+    render();save('sound');
   };
   $('#choose').onclick=$('#album').onclick=openBook;
   $('#close').onclick=()=>dialog.close();
@@ -229,6 +230,7 @@
   ['pointerup','pointercancel','lostpointercapture'].forEach(name=>board.addEventListener(name,release));
   board.addEventListener('contextmenu',e=>e.preventDefault());
   board.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
     if(![' ','Enter','ArrowLeft','ArrowRight'].includes(e.key)||dialog.open)return;
     e.preventDefault();
     if(step()===1 && e.key.startsWith('Arrow')){enableAudio();roll(e.key==='ArrowLeft'?-86:86);wake();return}

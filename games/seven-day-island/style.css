@@ -93,7 +93,7 @@ h1:lang(zh-CN){letter-spacing:.1em}
 .end button:not(.link){width:100%}
 #stamp{color:var(--rust);border:2px solid;border-radius:50%;outline:1px dashed;outline-offset:-6px;width:82px;height:82px;display:grid;place-items:center;transform:rotate(-8deg)}
 #stamp .ico{width:48px;height:48px}
-dialog{width:min(480px,96vw);max-width:none;max-height:92vh;max-height:92dvh;overscroll-behavior:contain;padding:0;border:1px solid var(--rule);color:#444637}
+dialog{width:min(480px,96vw);max-width:none;max-height:92vh;max-height:min(92dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));overscroll-behavior:contain;padding:0;border:1px solid var(--rule);color:#444637}
 .dialog-head{background:#f2edda;padding:3px 12px 3px 18px;position:sticky;z-index:1;top:0;border-bottom:1px solid var(--rule)}
 .dialog-body{padding:16px}
 .dialog-body section:not([hidden]){display:grid;gap:11px}
@@ -112,7 +112,7 @@ select,input{width:100%;border:1px solid #baa981;border-radius:5px;padding:8px;b
 #week button,#paused a{min-height:44px;text-decoration:underline;color:#49694c}
 #badges b{flex:1}
 #collection>div{color:#8b552e;font-weight:bold}
-@media(hover:hover){button:not(.primary,.die,#view):hover:enabled,a:hover{background-color:#dde9d7}.job:hover:enabled{transform:translateY(-1px)}}
+@media(hover:hover){button:not(.primary,.die,#view):hover:enabled,a:hover{background-color:#dde9d7}.job:hover:enabled{filter:brightness(.96) saturate(1.12)}}
 @media(prefers-reduced-motion:no-preference){
  button,.face,.plank{transition:transform .14s,background-color .14s,opacity .23s}
  .eyes{transform-origin:center;transform-box:fill-box;animation:blink 5s infinite}
@@ -198,6 +198,7 @@ select,input{width:100%;border:1px solid #baa981;border-radius:5px;padding:8px;b
  .shell{max-width:960px;padding-bottom:max(2px,env(safe-area-inset-bottom))}
  nav button,nav a,#pause{min-height:34px}h1{font-size:20px}
  .board{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+  #planner{grid-template-rows:auto auto minmax(max(120px,calc(137px - env(safe-area-inset-bottom))),1fr) auto auto}
  .chart{grid-template-rows:auto minmax(46px,1fr) auto}
  .weather small{font-size:10.5px}.weather b{font-size:13px;gap:4px}.weather .ico{width:14px;height:14px}
  .weather span{gap:1px}
@@ -213,6 +214,7 @@ select,input{width:100%;border:1px solid #baa981;border-radius:5px;padding:8px;b
  .dice-row{padding:1px 3px}.die{min-height:38px}
  .job strong{font-size:13px}.job small{font-size:11px}
  .tools button,.commit-row button,#clear{min-height:33px;font-size:13px}
+  .tools button{padding-inline:5px;gap:3px}
  #hint{font-size:11.5px}
  #stamp{display:none}.end{gap:5px}.end p{font-size:12px}
 }
@@ -268,3 +270,7 @@ nav .back { min-width:36px; }
 @media (max-width: 480px) {
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(.die-job, .job strong, .stock small) { font-size: 11px; line-height: 1.05; }
 }
+:root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.day-line{pointer-events:none}
+.day-line #mode-name{pointer-events:auto}

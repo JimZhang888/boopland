@@ -179,3 +179,4 @@ main:has(#sheet:not([hidden])) #back {background:var(--paper)}
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(#hold, #sink) { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 }
+:root:lang(vi) :is(h1, h2, #name) { font-family: "Palatino Linotype", "Times New Roman", serif; }

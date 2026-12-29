@@ -7,13 +7,15 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const storage = 'boopland-fold-cat-', records = 'folds-v2', album = 'friends-v3', bookmark = 'bookmark-v3';
   let volatile = false;
+  const pendingWrites = new Set();
   function read(key) {
-    try { return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storage+key)); }
+    try { return JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storage+key)); }
     catch (e) { if (!(e instanceof SyntaxError)) volatile = true; return null; }
   }
   function save(key,value) {
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storage+key,JSON.stringify(value)); }
-    catch { volatile = true; }
+    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storage+key,JSON.stringify(value)); pendingWrites.delete(key); }
+    catch { pendingWrites.add(key); }
+    volatile = pendingWrites.size > 0;
   }
   const par = pages.map(p => [false,true].map(goal=>P.solve(p,P.enter(p).at(-1),goal).length));
   function scores(raw,mode) {
@@ -168,12 +170,11 @@
   function bindPreview(button,id) {
     let suppress=false;
     button.oncontextmenu=e=>e.preventDefault();
-    button.onpointerdown=e=>{
-      if(e.button!==0 || !e.isPrimary || modal || phase!=='idle')return;
+    const begin=pointer=>{
+      if(modal || phase!=='idle')return;
       stopPreview();
       suppress=false;
       if(P.onStrip(page.folds[id],state.pos))return;
-      const pointer=e.pointerId;
       const timer=setTimeout(()=>{
         const frames=P.turn(page,state,id);
         if(!frames || modal || phase!=='idle')return;
@@ -185,6 +186,28 @@
       },390);
       hold={timer,button,pointer};
     };
+    button.onpointerdown=e=>{
+      if(e.button===0 && e.isPrimary)begin(e.pointerId);
+    };
+    // Let focused keys preview the same route as a finger. Holding Enter
+    // should never refold a strip when the next animation finishes.
+    button.onkeydown=e=>{
+      if(e.repeat && (e.key==='Enter' || e.code==='Space'))e.preventDefault();
+      if(e.repeat || e.code!=='Space' || e.ctrlKey || e.metaKey || e.altKey || hold)return;
+      if(P.onStrip(page.folds[id],state.pos))return;
+      e.preventDefault();
+      begin('keyboard');
+    };
+    button.onkeyup=e=>{
+      if(e.code!=='Space' || hold?.button!==button || hold.pointer!=='keyboard')return;
+      e.preventDefault();
+      const shown=hold.shown;
+      stopPreview();
+      if(!shown)toggle(id);
+    };
+    button.addEventListener('blur',()=>{
+      if(hold?.button===button && hold.pointer==='keyboard')stopPreview();
+    });
     button.onclick=e=>{
       if(e.detail && suppress){suppress=false;return;}
       toggle(id);
@@ -331,7 +354,7 @@
       action('close',()=>returnTo==='win'?openDialog('win'):closeDialog());
     } else {
       const final=index===pages.length-1;
-      $('modalTitle').textContent=tr(final?'final':'won');
+      $('modalTitle').textContent=tr(final && best.every(n=>n!=null)?'final':'won');
       if(state.cat) {
         body.innerHTML=cats.scene(index);
         paragraph(tr('together',{name:cats.names[index]}),'earned');

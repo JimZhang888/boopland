@@ -69,7 +69,7 @@ footer button{height:100%;flex:1.55;font-size:1.1em}
 footer #sluice{flex:1;color:#2c6766;font-size:1em}
 #sluice:disabled{color:#68766d}
 #sluice:disabled svg{opacity:.65}
-dialog{padding:16px 19px 8px;width:min(92%,456px);max-height:91dvh;max-width:95%;margin:auto;border:1px solid #827858;color:inherit;background:#fdf9ed;box-shadow:0 6px 18px #233b3233;border-radius:21px 17px 23px 18px}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);padding:16px 19px 8px;width:min(92%,456px);max-height:min(91dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);max-width:min(95%,100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);margin:auto;border:1px solid #827858;color:inherit;background:#fdf9ed;box-shadow:0 6px 18px #233b3233;border-radius:21px 17px 23px 18px}
 dialog[open]{display:flex;flex-direction:column;gap:9px}
 dialog::backdrop{background:#243c375e}
 #sheetTop{justify-content:space-between}
@@ -126,7 +126,7 @@ dialog a{font-size:.9em;text-decoration:underline;min-height:36px}
   #hud #speed,#hud #stop{min-width:39px;width:42px}
 }
 @media (orientation:landscape) and (max-height:550px), (orientation:landscape) and (max-width:810px){
-  main{--gap:5px;padding:4px max(7px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));grid-template-columns:minmax(0,1fr) clamp(265px,42vw,331px);grid-template-rows:39px 39px minmax(0,1fr);column-gap:9px;font-size:14px}
+  main{--gap:5px;padding:4px max(7px,5px + env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));grid-template-columns:minmax(0,1fr) clamp(265px,42vw,331px);grid-template-rows:39px 39px minmax(0,1fr);column-gap:9px;font-size:14px}
   header a{width:auto}header a span{display:inline}
   h1{position:absolute;transform:translateX(-50%);font-size:20px}
   #hud{gap:5px;font-size:1em}#hud #level{font-size:.96em}#hud button{padding:2px}
@@ -138,7 +138,7 @@ dialog a{font-size:.9em;text-decoration:underline;min-height:36px}
   #guns canvas{width:3.4em;max-height:48%}
   #options button{gap:1px}
   #types button{font-size:.91em}
-  dialog{width:min(90%,540px);padding:6px 14px;max-height:96dvh;gap:4px}
+  dialog{width:min(90%,540px);padding:6px 14px;max-height:min(96dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);gap:4px}
   dialog[open]{gap:4px}
   .result canvas{height:3em;width:3em}
   .chapters{grid-template-columns:repeat(3,1fr)}
@@ -229,3 +229,5 @@ h1{justify-content:center}
 @media (max-width: 480px) {
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
 }
+#guns span{max-width:100%;flex-wrap:wrap;row-gap:0}
+:root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }

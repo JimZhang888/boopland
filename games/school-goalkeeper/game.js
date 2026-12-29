@@ -7,10 +7,10 @@
   const marks={save:'✓',miss:'×',tip:'≈'};
   const storage='boopland:school-goalkeeper:v1';
   let local=true, raw;
-  try {raw=localStorage.getItem(storage);} catch {local=false;}
+  try {raw=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storage);} catch {local=false;}
   const book=E.restore(raw);
   function persist() {
-    try {localStorage.setItem(storage,JSON.stringify(book));} catch {local=false;}
+    try {(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storage,JSON.stringify(book));local=true;} catch {local=false;}
   }
   let game,kicks,stats,state,tickId,stamp,time,move,index,paused,vertical,modal,lastCopy;
   const shot=()=>kicks[index];
@@ -144,7 +144,7 @@
     const dive=move.dive&&time>=move.dive.delta?move.dive:null;
     if(state==='ready')return ['№'+E.profiles[k.player].number,isDrill()?t(game.mode):cup()?t('round'+game.level):t('ready'),
       isDrill()?tip(k):cup()?t('rival'+game.level):t('intro')];
-    if(paused&&state==='live')return ['Ⅱ',t('pause'),t('pick')];
+    if(paused&&state==='live')return ['Ⅱ',t('pause'),t(k.kind)];
     if(time>=k.flight && result) {
       const label=stats.done&&state==='review'?(isDrill()?t('trained'):
         cup()&&game.level===2&&stats.result==='win'?t('champion'):t(stats.result)):t(result.type);
@@ -153,11 +153,12 @@
     }
     if(dive)return [arrows[dive.zone],t('diving'),t('z'+dive.zone)];
     if(state==='live'&&time>=k.flight)return [marks.miss,t('miss'),t('stood')];
-    const cue=E.cue(k,time);
-    if(cue==null)return [move.lean==null?'···':['←','•','→'][move.lean%3],t(k.kind),move.lean==null?tip(k):t('leaned')];
+    const cue=E.cue(k,time), replaying=state==='replay';
+    const stepped=move.lean!=null&&time>=move.step;
+    if(cue==null)return [stepped?['←','•','→'][move.lean%3]:'···',t(k.kind),stepped?t(replaying?'set':'leaned'):tip(k)];
     if(time<k.reveal)return [arrows[cue],t('fake'),t('wait')];
     const spin=k.spin>0?' ↷':k.spin<0?' ↶':'';
-    return [arrows[cue],t('z'+cue)+spin,k.spin?t(k.spin>0?'curveR':'curveL'):t('pick')];
+    return [arrows[cue],t('z'+cue)+spin,k.spin?t(k.spin>0?'curveR':'curveL'):t(replaying?'replay':'pick')];
   }
   function nextLabel() {
     if(!stats.done)return state==='ready'?'start':'next';
@@ -230,9 +231,9 @@
     for(const id of ['prev','next','play']) $(id).setAttribute('aria-label',t(id==='play'?(paused?'resume':'pause'):id));
     $('restart').hidden=replaying;
     let badge=stats.done?t('bestRun',{n:stats.best,p:stats.perfect}):isDrill()?t('guide'):cup()?t('six'):t('target');
-    if(live)badge=stepped?t('leaned'):t('target');
-    if(reviewing&&stepped&&!stats.done)badge=t('interval')+' '+offset(open)+' … '+offset(close);
-    if(replaying)badge=t('interval')+' '+offset(open)+' … '+offset(close);
+    if(live&&stepped)badge=t('leaned');
+    if(replaying || (reviewing&&stepped&&!stats.done) || (live&&(actual||time>=k.flight)))
+      badge=t('interval')+' '+offset(open)+' … '+offset(close);
     if(!local)badge=t('offline');
     else if(game.assisted&&!replaying)badge=t('assisted');
     $('badge').textContent=badge;
@@ -280,8 +281,11 @@
     freeze();
     modal=type;
     populate();
+    const reading=type==='rules'||type==='records';
+    $('dialogTitle').tabIndex=-1;
+    $('dialogTitle').autofocus=reading;
     $('dialog').showModal();
-    $('close').focus({preventScroll:true});
+    $(reading?'dialogTitle':'close').focus({preventScroll:true});
     $('dialog').scrollTop=0;
   }
   P.zones.forEach((z,i)=>{

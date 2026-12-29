@@ -8,9 +8,17 @@
   const pads = [$('pad-left'), $('pad-right')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const storageKey = 'boopland-paper-beat-v1';
+  const score = value => (typeof value === 'number' || typeof value === 'string') &&
+    Number.isSafeInteger(+value) && +value >= 0 ? +value : 0;
+  const storage = window.BooplandProgress({
+    settings:{track:TRACKS.map(t=>t.id)},
+    merge(next,other) {
+      for (const track of TRACKS) next.best[track.id] = Math.max(next.best[track.id], score(other.best?.[track.id]));
+    }
+  });
   let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch { /* Storage is optional. */ }
-  let best = Object.fromEntries(TRACKS.map(track => [track.id, Math.max(0, Number(saved?.best?.[track.id]) || 0)]));
+  try { saved = JSON.parse(storage.getItem(storageKey)) || {}; } catch { /* Storage is optional. */ }
+  let best = Object.fromEntries(TRACKS.map(track => [track.id, score(saved?.best?.[track.id])]));
   let sound = saved?.sound !== false;
   let selected = TRACKS.findIndex(track => track.id === saved?.track);
   if (selected < 0) selected = 0;
@@ -20,7 +28,7 @@
   let particles = [], rings = [], flashes = [0, 0], activeInputs = [new Set(), new Set()];
   const now = () => performance.now() / 1000;
   const elapsed = () => mode === 'playing' ? now() - clockStart : round?.time || 0;
-  const save = () => { try { localStorage.setItem(storageKey, JSON.stringify({ best, sound, track: TRACKS[selected].id })); } catch { /* Keep playing without storage. */ } };
+  const save = setting => { try { storage.setItem(storageKey, JSON.stringify({ best, sound, track: TRACKS[selected].id }), setting); } catch { /* Keep playing without storage. */ } };
   const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text != null) node.textContent = text; return node; };
   const setText = (id, value) => { const node = $(id), text = String(value); if (node.textContent !== text) node.textContent = text; };
   const button = (key, className, action) => { const node = el('button', className, t(key)); node.addEventListener('click', action); return node; };
@@ -100,7 +108,7 @@
       node.setAttribute('aria-pressed', String(index === selected));
       const text = el('span'); text.append(el('strong', '', t(track.id)), el('small', '', `${t('mood' + index)} · ${track.bpm} BPM`));
       node.append(el('span', 'track-number', '0' + (index + 1)), text, el('span', '', index === selected ? '♪' : '·'));
-      node.addEventListener('click', () => { selected = index; reset(); save(); });
+      node.addEventListener('click', () => { selected = index; reset(); save('track'); });
       return node;
     }));
     $('track-title').textContent = t(TRACKS[selected].id);
@@ -123,6 +131,7 @@
     $('sound-path').setAttribute('d', sound ? 'M16 8q5 4 0 8m3-11q8 7 0 14' : 'm16 9 5 6m0-6-5 6');
   }
   function renderOverlay() {
+    updateHoldCues();
     $('overlay').dataset.mode = mode;
     $('overlay').hidden = ['playing', 'countdown'].includes(mode);
     $('pause').disabled = !['playing', 'countdown'].includes(mode);
@@ -148,6 +157,14 @@
     }
     card.append(actions);
     if (mode !== 'results') card.append(el('p', 'overlay-tip', t(mode === 'paused' ? 'resumeTip' : 'introTip')));
+  }
+  // A pause clears active pointers. Identify unfinished holds before play
+  // resumes, even when the player has switched input devices.
+  function updateHoldCues() {
+    pads.forEach((pad, lane) => {
+      const needed = mode === 'countdown' && round.notes.some(note => note.lane === lane && note.state === 'holding');
+      pad.classList.toggle('needs-hold', needed);
+    });
   }
   function clearInputs() { activeInputs.forEach(set => set.clear()); pads.forEach(p => p.classList.remove('pressed')); }
   function reset() {
@@ -220,7 +237,11 @@
     $('judgement').classList.toggle('show', !!feedback && feedback.until > time);
     const kind = feedback?.key || '';
     if ($('judgement').dataset.kind !== kind) $('judgement').dataset.kind = kind;
-    const message = milestone && milestone.until > time ? t(milestone.key, milestone.values) : '';
+    let message = milestone && milestone.until > time ? t(milestone.key, milestone.values) : '';
+    if (mode === 'countdown') {
+      const cues = pads.map((pad, lane) => pad.classList.contains('needs-hold') ? t(lane ? 'clap' : 'tap') : '').filter(Boolean);
+      if (cues.length) message = cues.join(' + ') + ' · ' + t('hold');
+    }
     if ($('milestone').textContent !== message) $('milestone').textContent = message;
   }
   function schedule(time) {
@@ -238,7 +259,7 @@
       const remaining = resumeAt - now();
       $('countdown').toggleAttribute('hidden', false);
       setText('countdown', Math.max(1, Math.ceil(remaining / round.beat)));
-      if (remaining <= 0) { clockStart = now() - round.time; nextStep = Math.ceil(round.time / (round.beat / 2)); mode = 'playing'; }
+      if (remaining <= 0) { clockStart = now() - round.time; nextStep = Math.ceil(round.time / (round.beat / 2)); mode = 'playing'; updateHoldCues(); }
     }
     if (mode === 'playing') {
       const time = elapsed(); round.update(time); schedule(time); processEvents();
@@ -336,7 +357,7 @@
       }
       ctx.restore();
       if (flash > 0) { ctx.globalAlpha = flash * 0.3; ellipse(xs[lane], hitY, radius + 12, radius + 11, lane ? '#8aa1a8' : '#92a180', lane ? '#8aa1a8' : '#92a180'); ctx.globalAlpha = 1; }
-      if (height > 210) {
+      if (height > 210 && (height > 460 || !$('milestone').textContent)) {
         ctx.fillStyle = '#55644d';
         ctx.font = `11px ${getComputedStyle(document.body).fontFamily}`;
         ctx.textAlign = 'center';
@@ -396,7 +417,7 @@
   });
   document.addEventListener('keyup', event => { for (let lane = 0; lane < 2; lane++) release(lane, event.code); });
   $('pause').addEventListener('click', pause);
-  $('sound').addEventListener('click', async () => { sound = !sound; await audio.ready(); audio.mute(); save(); renderSound(); });
+  $('sound').addEventListener('click', async () => { sound = !sound; await audio.ready(); audio.mute(); save('sound'); renderSound(); });
   $('help').addEventListener('click', () => { pause(); $('help-dialog').showModal(); });
   $('close-help').addEventListener('click', () => $('help-dialog').close()); $('got-it').addEventListener('click', () => $('help-dialog').close());
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });

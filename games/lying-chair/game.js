@@ -938,27 +938,23 @@ function extraGuide(l) {
     '</p>'
   );
 }
-const hearings = Object.fromEntries(
-  Object.entries(savedCases()).filter(
-    ([k, v]) => /^v\.\d+$/.test(k) && v && Number.isInteger(v.secret) && Number.isInteger(v.closed),
-  ),
-);
+let caseStorage;
+const hearings = savedCases();
 function savedCases() {
   try {
-    return (
-      JSON.parse(
-        (window.BooplandFeed?.storage ?? localStorage).getItem('boopland-' + scope + '-hearings') || '{}',
-      ) || {}
-    );
+    caseStorage = window.BooplandPuzzleSaves.hearings();
+    const data = JSON.parse(caseStorage.getItem('boopland-' + scope + '-hearings') || '{}');
+    return window.BooplandPuzzleSaves.readHearings(data);
   } catch {
     return {};
   }
 }
 function archiveCase() {
   try {
-    storage.setItem('boopland-' + scope + '-hearings', JSON.stringify(hearings));
+    caseStorage.setItem('boopland-' + scope + '-hearings', JSON.stringify(hearings));
+    caseStored = true;
   } catch {
-    local = false;
+    caseStored = false;
   }
 }
 function replayCase() {
@@ -973,8 +969,8 @@ function replayCase() {
   archiveCase();
   enter(code, index, true);
 }
-function caseLevel(puzzle) {
-  const active = hearings[id]?.secret;
+function caseLevel(puzzle, key = id) {
+  const active = hearings[key]?.secret;
   return options(puzzle)[active] ? { ...puzzle, secret: active } : puzzle;
 }
 function caseWin() {
@@ -992,11 +988,12 @@ const board = el('board'),
   dialog = document.querySelector('dialog');
 const key = 'boopland-' + scope + '-1',
   feed = window.BooplandFeed;
+let caseStored = true;
 let storage,
   saved = {},
   local = true;
 try {
-  storage = feed?.storage ?? localStorage;
+  storage = window.BooplandPuzzleSaves.series(160);
   saved = JSON.parse(storage.getItem(key) || '{}') ?? {};
 } catch {
   local = false;
@@ -1057,6 +1054,7 @@ function save() {
   while (Object.keys(progress).length > 160) delete progress[Object.keys(progress)[0]];
   try {
     storage.setItem(key, JSON.stringify({ index, code, stars, progress, lastBase, lastFolio }));
+    local = true;
   } catch {
     local = false;
   }
@@ -1078,6 +1076,10 @@ function enter(c, i, reset = false) {
   cue = '';
   view = -1;
   earned = complete() ? score() : 0;
+  window.BooplandPuzzleSaves.restoreStars(id, earned, record.cursor, progress[id], stars);
+  if (code === -2 && earned && record.cursor === progress[id]?.actions.length && !(hearings[id]?.closed & (1 << l.secret))) {
+    caseWin();
+  }
   save();
   draw();
 }
@@ -1229,7 +1231,8 @@ function mapView() {
     loop(length, k => {
       const i = k + chapter * length,
         u = uid(code, i);
-      return `<button data-index="${i}" aria-current="${index === i}" data-resume="${!!progress[u]?.cursor && !stars[u]}">${i + 1}<small>${stars[u] ? filled(stars[u]) : '·'}</small></button>`;
+      const resume = !stars[u] && window.BooplandPuzzleSaves.canResume(code === -2 ? caseLevel(deck[i], u) : deck[i], progress[u], restore);
+      return `<button data-index="${i}" aria-current="${index === i}" data-resume="${resume}">${i + 1}<small>${stars[u] ? filled(stars[u]) : '·'}</small></button>`;
     }) +
     '</div><div class="tally"><strong>' +
     tally() +
@@ -1275,10 +1278,21 @@ function bookIntro() {
     '</div>'
   );
 }
+// Only a suggested code follows the calendar. Keep typed codes and active packs.
+let suggestToday = false;
+window.BooplandDay?.onChange(() => {
+  if (!dialog.open || popup !== 'series' || !suggestToday) return;
+  padCode = today();
+  el('code').value = packCode(padCode);
+  el('packStars').textContent = tally(padCode);
+});
 function openPanel(which, refresh = false) {
   if (motion) finish();
   if (!refresh && which === 'map') bookPage = Math.floor(index / pageSize());
-  if (!refresh && which === 'series') padCode = code < 0 ? today() : code;
+  if (!refresh && which === 'series') {
+    suggestToday = code < 0;
+    padCode = suggestToday ? today() : code;
+  }
   popup = which;
   el('headline').textContent = t(which === 'inspect' ? 'review' : which);
   el('detail').innerHTML =
@@ -1295,7 +1309,7 @@ function openPanel(which, refresh = false) {
               t('stars') +
               '</p>'
             : inspect(l, state)) +
-    (feed || !local ? '<p class="muted">' + (feed?.saveNote || t('session')) + '</p>' : '');
+    (feed || !local || !caseStored ? '<p class="muted">' + (feed?.saveNote || t('session')) + '</p>' : '');
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -1320,7 +1334,8 @@ function act(a) {
     );
   }
   if (a === 'today' || a === 'shuffle') {
-    padCode = a === 'today' ? today() : (Math.floor(Math.random() * 999) + (padCode || 0) + 1) % 1000;
+    suggestToday = a === 'today';
+    padCode = suggestToday ? today() : (Math.floor(Math.random() * 999) + (padCode || 0) + 1) % 1000;
     openPanel('series', true);
     return;
   }
@@ -1340,6 +1355,7 @@ function act(a) {
 }
 el('detail').addEventListener('input', e => {
   if (e.target.id !== 'code') return;
+  suggestToday = false;
   const raw = e.target.value.trim();
   padCode = /^\d{1,3}$/.test(raw) ? +raw : null;
   el('packStars').textContent = padCode === null ? '—' : tally(padCode);

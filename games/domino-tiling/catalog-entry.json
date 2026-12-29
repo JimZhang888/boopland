@@ -35,15 +35,15 @@
     },
     "vi": {
       "title": "Ô số domino",
-      "description": "Hãy cùng hàng xóm và dùng mỗi viên domino một lần. Giải quyết 60 lưới giải pháp độc đáo, thử một câu đố hàng ngày và lặp lại các suy luận."
+      "description": "Nối hai ô ngang hoặc dọc. Dùng mỗi quân domino đúng một lần. Tra bảng tổ hợp, giải 60 đề có lời giải duy nhất và đề hằng ngày rồi xem lại cách suy luận."
     },
     "tr": {
       "title": "Domino defteri",
-      "description": "Komşulara katıl ve her dominoyu bir kez kullan. 60 eşsiz çözümlü ağ çöz, günlük bir puzzle dene ve çıkarımları tekrarla."
+      "description": "Yatay veya dikey iki kareyi birleştir. Her domino taşını tam bir kez kullan. Listeye bakarak tek çözümlü 60 bulmacayı ve günlük soruyu çöz, adımlarını incele."
     },
     "id": {
       "title": "Buku Domino",
-      "description": "Bergabunglah dengan tetangga dan gunakan setiap domino sekali. Selesaikan 60 grid solusi unik, coba teka-teki sehari-hari dan ulangi pengurangan."
+      "description": "Pasangkan dua petak mendatar atau tegak. Pakai tiap domino tepat sekali. Cek daftar pasangan dan tinjau langkahmu dalam 60 teka-teki bersolusi tunggal serta soal harian."
     },
     "zh-TW": {
       "title": "多米諾數陣",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Домино в клетку",
-      "description": "Присоединяйтесь к соседям и использовать каждый домино один раз. Решайте 60 сеток с уникальными решениями, попробуйте ежедневную головоломку и повторите вычитания."
+      "description": "Объединяйте клетки попарно по горизонтали и вертикали. Используйте каждую костяшку ровно один раз. Сверяйтесь со списком и разбирайте решения 60 однозначных задач и задачи дня."
     },
     "it": {
       "title": "Quaderno di domino",
-      "description": "Unisciti ai vicini e usa ogni domino una volta. Risolvi 60 griglie con soluzioni uniche, prova un puzzle giornaliero e rigioca le deduzioni."
+      "description": "Unisci due caselle in orizzontale o verticale. Usa ogni tessera una sola volta. Consulta le coppie e rivedi i passaggi in 60 schemi a soluzione unica e nella sfida quotidiana."
     }
   },
   "cover": "./games/domino-tiling/cover-art-v2.webp"

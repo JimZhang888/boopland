@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Người que nhảy cầu",
-      "description": "Giữ để xoay và xoay. Thả ra ngay lúc thích hợp để có một cái đổ nhỏ."
+      "description": "Nhấn giữ để co người xoay vòng, thả tay để duỗi thẳng. Bạn lộn được mấy vòng mà nước vẫn không bắn tung tóe?"
     },
     "tr": {
       "title": "Çöp adam dalışı",
-      "description": "Tutarak döndür. Küçük bir sıçrama için doğru anda bırakın."
+      "description": "Basılı tutup kıvrılarak dön, bırakıp doğrul. Suyu sıçratmadan kaç takla atabilirsin?"
     },
     "id": {
       "title": "Terjun Si Garis",
-      "description": "Pegang untuk tuck dan spin. Lepaskan di saat yang tepat untuk splash kecil."
+      "description": "Tahan untuk menekuk badan dan berputar, lepas untuk meluruskan. Berapa kali kamu bisa berputar tanpa banyak cipratan?"
     },
     "zh-TW": {
       "title": "火柴人跳水",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Прыжки в воду",
-      "description": "Держите, чтобы свернуться и вернуться. Отпусти в нужный момент, чтобы взмахнуть."
+      "description": "Зажми для вращения в группировке и отпусти, чтобы выпрямиться. Сколько оборотов получится сделать и войти в воду без брызг?"
     },
     "it": {
       "title": "Tuffi stilizzati",
-      "description": "Tenere per piegare e girare. Lascia andare al momento giusto per un piccolo spruzzo."
+      "description": "Tieni premuto per raccoglierti e ruotare, poi rilascia per distenderti. Quanti giri riesci a fare senza sollevare spruzzi?"
     }
   }
 }

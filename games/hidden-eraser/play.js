@@ -10,20 +10,20 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("eraserMix", {
   "es": {"red": "Busca el rábano rojo", "white": "Busca el rábano blanco", "ring": "Borra solo la campana que suena", "sound": "Busca las ondas de sonido"},
   "pt-BR": {"red": "Ache o rabanete vermelho", "white": "Ache o rabanete branco", "ring": "Apague só o sino que toca", "sound": "Procure as ondas de som"},
   "vi": {
-    "red": "Tìm cây rau đỏ",
-    "white": "Tìm cây rau cải trắng",
+    "red": "Tìm củ cải đỏ",
+    "white": "Tìm củ cải trắng",
     "ring": "Chỉ xóa chuông đang reo",
     "sound": "Tìm kiếm dấu hiệu âm thanh"
   },
   "tr": {
-    "red": "Kırmızı rezeneyi bul",
-    "white": "Beyaz rezeneyi bul",
-    "ring": "Sadece çalan zilli sil",
+    "red": "Kırmızı turpu bul",
+    "white": "Beyaz turpu bul",
+    "ring": "Sadece çalan zili sil",
     "sound": "Ses işaretlerine bak"
   },
   "id": {
-    "red": "Cari radish merah",
-    "white": "Cari radish putih",
+    "red": "Cari lobak merah",
+    "white": "Cari lobak putih",
     "ring": "Hapus hanya lonceng yang berdering",
     "sound": "Cari tanda suara"
   },
@@ -36,8 +36,8 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("eraserMix", {
   "ru": {
     "red": "Найти красный редис",
     "white": "Найти белый редис",
-    "ring": "Удалить только звонок",
-    "sound": "Поиск звуковой маркировки"
+    "ring": "Сотри только звенящий колокольчик",
+    "sound": "Найди линии звука"
   },
   "it": {
     "red": "Trova il ravanello rosso",
@@ -49,6 +49,16 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("eraserMix", {
 const $=id=>document.getElementById(id), art=window.Sketch, lang=window.BooplandI18n;
 const drawing=$('drawing'), effect=$('effect'), base=document.createElement('canvas'), panel=$('panel');
 drawing.before(base);base.setAttribute('aria-hidden','true');
+if(!window.BooplandProgress)return;
+const localProgress=window.BooplandProgress({
+  scores:{best:'max'},
+  merge(next,other,before){
+    next.visits.forEach((count,i)=>{
+      const old=num(before.visits?.[i],99999),latest=num(other.visits?.[i],99999);
+      next.visits[i]=(latest+count-old+100000)%100000;
+    });
+  }
+});
 const W=600,H=460,D=2,N=W*H/4,R=30,storeKey='boopland.hidden-eraser.v1';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 function canvas(w=W*D,h=H*D){const el=document.createElement('canvas');el.width=w;el.height=h;return el}
@@ -73,7 +83,7 @@ const pct=()=>Math.max(0,Math.round((1-wear/budget)*100));
 
 function load(){
  try{
-  const file=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storeKey)||'{}');
+  const file=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(storeKey)||'{}');
   if(!file||typeof file!=='object')return;
   best=best.map((_,i)=>num(file.best?.[i],2));
   visits=visits.map((_,i)=>num(file.visits?.[i],99999));
@@ -85,7 +95,7 @@ function load(){
 function save(){
  try{
   const paths=trail.length<=240?trail:[];
-  (window.BooplandFeed?.storage ?? localStorage).setItem(storeKey,JSON.stringify({n,v,hint,used,best,visits,paths}))
+  (window.BooplandFeed?.storage ?? localProgress).setItem(storeKey,JSON.stringify({n,v,hint,used,best,visits,paths}));storage=true
  }catch{storage=false}
 }
 function layout(){
@@ -276,7 +286,7 @@ drawing.addEventListener('pointerup',ev=>{
 for(const name of ['pointercancel','lostpointercapture'])drawing.addEventListener(name,ev=>{if(ev.pointerId===pointer){cursor=null;end(true)}});
 drawing.oncontextmenu=ev=>ev.preventDefault();
 drawing.onkeydown=ev=>{
- if(state!=='play'||active&&pointer!=='kbd')return;
+ if(ev.altKey||ev.ctrlKey||ev.metaKey||state!=='play'||active&&pointer!=='kbd')return;
  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(ev.key))return;
  ev.preventDefault();keys=true;cursor=cursor||[300,230];
  if(ev.key===' '){if(!ev.repeat)start('kbd',...cursor);return}
@@ -287,20 +297,23 @@ drawing.onkeydown=ev=>{
 };
 drawing.onkeyup=ev=>{if(ev.key===' '&&pointer==='kbd')end()};
 drawing.onblur=()=>{if(keys){cursor=null;keys=false;if(pointer==='kbd')end(true);animate()}};
-document.addEventListener('keydown',e=>{if(!panel.open&&e.key.toLowerCase()==='z'&&state!=='won'){e.preventDefault();undo()}});
+document.addEventListener('keydown',e=>{if(!panel.open&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='z'&&state!=='won'){e.preventDefault();undo()}});
 
 function meter(){
  const value=pct();
- $('meter').setAttribute('aria-valuenow',value);
- $('meter').firstElementChild.style.width=(28+.72*value)+'%';
- $('meter').classList.toggle('empty',!value)
+ const el=$('meter'),gold=!used&&value>=80;
+ el.classList.toggle('gold',gold);
+ if(el.getAttribute('aria-valuenow')===String(value))return;
+ el.setAttribute('aria-valuenow',value);
+ el.firstElementChild.style.width=(28+.72*value)+'%';
+ el.classList.toggle('empty',!value)
 }
 function update(){
  const goal=T('q'+n);
  $('goal').textContent=goal;
  $('album').querySelector('strong').textContent=String(n+1).padStart(2,'0');
  $('album').setAttribute('aria-label',T('album')+' · '+T('level',{n:n+1}));
- drawing.setAttribute('aria-label',T('canvas',{goal}));
+ drawing.setAttribute('aria-label',T('canvas',{goal}).replace(/([?？!！])。/g,'$1'));
  drawing.style.cursor=state==='play'?'none':'default';
  $('undo').disabled=!trail.length;$('undo').hidden=state==='won';
  $('next').hidden=state!=='won';$('next').querySelector('span').textContent=T(n===23?'book':'next');

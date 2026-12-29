@@ -4,8 +4,8 @@
   const $ = id => document.getElementById(id);
   const t = (key, values) => I.t(`animalLink.${key}`, values);
   const modes = { easy: { rows: 6, cols: 6, types: 6 }, normal: { rows: 8, cols: 6, types: 8 }, hard: { rows: 8, cols: 8, types: 8 } };
-  const read = (key, fallback) => { try { return localStorage.getItem(`boopland-animal-link-${key}${PaperTrial.suffix}`) ?? fallback; } catch { return fallback; } };
-  const save = (key, value) => { try { localStorage.setItem(`boopland-animal-link-${key}${PaperTrial.suffix}`, String(value)); } catch { /* Storage is optional. */ } };
+  const read = (key, fallback) => { try { return (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(`boopland-animal-link-${key}${PaperTrial.suffix}`) ?? fallback; } catch { return fallback; } };
+  const save = (key, value) => { try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(`boopland-animal-link-${key}${PaperTrial.suffix}`, String(value)); } catch { /* Storage is optional. */ } };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const formatTime = ms => { const seconds = Math.floor(ms / 1000); return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`; };
   let mode = Object.hasOwn(modes, read('mode', 'easy')) ? read('mode', 'easy') : 'easy';
@@ -86,7 +86,18 @@
       });
       $('board').replaceChildren(fragment);
     }
-    if (board[focused] == null) focused = board.findIndex(Boolean);
+    if (board[focused] == null) {
+      // Continue near the last matched tile instead of jumping to the first row.
+      const [r, c] = viewCell(focused);
+      let nearest = -1, distance = Infinity;
+      board.forEach((icon, index) => {
+        if (icon == null) return;
+        const [row, col] = viewCell(index);
+        const steps = Math.abs(row - r) + Math.abs(col - c);
+        if (steps < distance) { nearest = index; distance = steps; }
+      });
+      focused = nearest;
+    }
     [...$('board').children].forEach((node, index) => {
       const type = board[index], icon = palette.get(type), empty = type == null;
       const [row, col] = viewCell(index);
@@ -243,7 +254,7 @@
 
   $('board').addEventListener('click', event => { const tile = event.target.closest('.tile'); if (tile) choose(Number(tile.dataset.index)); });
   $('board').addEventListener('keydown', event => {
-    if (busy || ended || dialogMode) return;
+    if (busy || ended || dialogMode || event.ctrlKey || event.metaKey || event.altKey) return;
     const node = event.target.closest('.tile'); if (!node) return;
     const index = Number(node.dataset.index), directions = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] };
     if (directions[event.key]) {

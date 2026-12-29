@@ -14,6 +14,7 @@
   let previousHits = 0, lastStatus = 'ready', lastTip = '', trails = [], lastTrail = null;
   let viewScale = 1, toastKey = '';
   const modes = ['classic','drills','routes'];
+  const starLimit = E.levels.reduce((total, level) => total + 3 * level.lines.length, 0);
   const group = mode => E.levels.filter(l => l.mode === mode);
   const courseNo = level => group(level.mode).indexOf(level)+1;
   const routeKey = (level,i) => level.id + (level.gates ? 'AB'[Math.max(0,i)] : '');
@@ -25,7 +26,7 @@
   function readRecords(){
     const out={};
     try {
-      const saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey));
+      const saved=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storageKey));
       for(const level of E.levels) level.lines.forEach((_,i)=>{
         const key=routeKey(level,i), r=saved?.[key];
         if(!r || !validNumber(r.score,1500) || !Number.isInteger(r.stars) || r.stars<1 || r.stars>3)return;
@@ -48,7 +49,14 @@
   const locked=i=>!window.BooplandFeed && i<8 && i>=unlocked() && !records[E.levels[i].id];
   function saveResult() {
     const key=currentKey(), r=game.result;
-    if(!sessionOnly)records={...records,...readRecords()};
+    for(const [id,peer] of Object.entries(readRecords())) {
+      const mine=records[id];
+      if(!mine){records[id]=peer;continue;}
+      const merged={...(peer.score>mine.score?peer:mine),stars:Math.max(peer.stars,mine.stars)};
+      if(peer.fast||mine.fast)merged.fast=Math.min(peer.fast||Infinity,mine.fast||Infinity);
+      if(peer.precision!=null||mine.precision!=null)merged.precision=Math.max(peer.precision||0,mine.precision||0);
+      records[id]=merged;
+    }
     const old=previousBest=records[key];
     recordChanged=!old || old.score<r.score;
     const trace=history.filter((p,i)=>i%Math.ceil(history.length/590)===0 || i===history.length-1)
@@ -56,7 +64,7 @@
     records[key]={score:Math.max(old?.score||0,r.score),stars:Math.max(old?.stars||0,r.stars),
       fast:Math.min(old?.fast||Infinity,r.time),precision:Math.max(old?.precision||0,r.accuracy),
       trace:recordChanged || (!old?.trace&&old.score===r.score)?trace:old.trace};
-    try {(window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify(records));} catch {sessionOnly=true;}
+    try {(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storageKey,JSON.stringify(records));sessionOnly=false;} catch {sessionOnly=true;}
   }
   function clearInput() {
     keys.clear(); pointers.clear(); lock=0; drag=0;
@@ -164,7 +172,7 @@
     tab=game.level.mode;activeIndex=index;
     previewBranch=0;lines=game.level.lines.map((_,i)=>E.routeLine(game.level,i));
     if(guide===2)guide=1;
-    $('toast').hidden=true;updateLabels();draw();canvas.focus({preventScroll:true});
+    $('toast').hidden=true;updateLabels();draw();wake();canvas.focus({preventScroll:true});
     if(sound && audioContext)audioContext.resume().catch(()=>{});
   }
   let activeIndex=0;
@@ -201,8 +209,8 @@
     $('par-note').textContent=t('par',{seconds:game.level.par});
     $('task').textContent=t(game.level.gates?'routeTask':game.level.target.reverse?'needReverse':'check1');
     const stars=Object.values(records).reduce((sum,record)=>sum+record.stars,0);
-    $('total-stars').textContent=stars+' / 60 ★';
-    $('total-stars').setAttribute('aria-label',t('total',{stars}).replace('24','60'));
+    $('total-stars').textContent=stars+' / '+starLimit+' ★';
+    $('total-stars').setAttribute('aria-label',t('total',{stars,limit:starLimit}));
     $('personal').textContent=personal(records[currentKey()])||t('noteFoot');
     makeLevelButtons($('level-list'));updateSound();lastTip='';updateUI();
     if(dialog)renderDialog();
@@ -220,8 +228,9 @@
     dialog = ''; $('overlay').hidden = true;
     if (beforeDialog === 'playing' || beforeDialog === 'ready') game.start();
     if (sound && audioContext) audioContext.resume().catch(() => {});
-    (previousFocus?.isConnected ? previousFocus : canvas).focus({ preventScroll: true });
-    lastTime = performance.now(); updateUI();
+    lastTime = performance.now(); updateUI(); wake();
+    const target = previousFocus?.isConnected && previousFocus !== document.body && !previousFocus.disabled ? previousFocus : canvas;
+    target.focus({ preventScroll: true });
   }
   function addHelp(content,full) {
     const lines=element('div','help-lines');
@@ -249,6 +258,7 @@
       title.textContent=t(intro?'name':'help');
       desc.textContent=intro?[t('classic')+' 8',t('drills')+' 4',t('routes')+' 4 × 2'].join('  ·  '):t(game.level.id+'Hint');
       addHelp(content,!intro);
+      if(window.BooplandFeed)content.append(element('p','',window.BooplandFeed.saveNote));
       if(intro){primary.textContent=t('start');extra('allCourses',courses);}
       else content.append(element('p','',t('par',{seconds:game.level.par})+' · '+t('timeLeft',{seconds:game.level.limit})));
     }else if(dialog==='paused'||dialog==='restart'){
@@ -286,9 +296,9 @@
         const delta=previousBest?game.result.score-previousBest.score:null;
         content.append(element('p','best-row',(recordChanged?'★ ':'')+personal(records[currentKey()])+
           (delta===null?'':'  ('+(delta>0?'+':'')+delta+')')));
-        if(sessionOnly)content.append(element('p','',t('session')));
+        if(sessionOnly||window.BooplandFeed)content.append(element('p','',window.BooplandFeed?.saveNote ?? t('session')));
         if(game.result.stars<3)content.append(element('p','',t('par',{seconds:game.level.par})));
-        else if(game.index===7)content.append(element('p','',t('masterText')));
+        else if(game.index===7 && E.levels.slice(0,8).every(level=>records[level.id]))content.append(element('p','',t('masterText')));
         primary.textContent=t(last?'allCourses':'next');primary.onclick=last?courses:()=>startLevel(game.index+1);
         extra('again',retry);
       }else{
@@ -359,13 +369,30 @@
     if (event.code === 'Escape') { event.preventDefault(); if (dialog && dialog !== 'won' && dialog !== 'failed') closeDialog(); else pause(); return; }
     if (event.code === 'KeyP' && !event.repeat) { event.preventDefault(); pause(); return; }
     if (event.code === 'KeyR' && !event.repeat && !dialog) { event.preventDefault(); showDialog('restart'); return; }
+    if (event.code === 'Space' || event.code === 'Enter') {
+      const control = event.target.closest?.('button,a,input,select,textarea');
+      if (control) {
+        const name = control.dataset.control;
+        if (!name || dialog || game.status !== 'playing') return;
+        event.preventDefault();
+        if (!event.repeat) {
+          if (slow && (name === 'left' || name === 'right')) steeringTap(name === 'left' ? -1 : 1);
+          pointers.set('key:' + event.code, {name});
+          updateUI();
+        }
+        return;
+      }
+    }
     if (drivingKeys.includes(event.code) && !dialog && game.status === 'playing') { event.preventDefault(); if(!event.repeat&&slow){
       if(['KeyA','ArrowLeft'].includes(event.code))steeringTap(-1);
       if(['KeyD','ArrowRight'].includes(event.code))steeringTap(1);
     }
     keys.add(event.code); }
   });
-  window.addEventListener('keyup', event => keys.delete(event.code));
+  window.addEventListener('keyup', event => {
+    keys.delete(event.code);
+    if (pointers.delete('key:' + event.code)) updateUI();
+  });
   window.addEventListener('blur', () => { clearInput(); if (!dialog && game.status === 'playing') showDialog('paused'); });
   document.addEventListener('visibilitychange', () => {
     clearInput();
@@ -761,6 +788,9 @@
       ctx.beginPath();ctx.arc(car.x,car.y,44,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,game.hold/1.2));ctx.stroke();ctx.restore();
     }
   }
+  function wake() {
+    if (!frameId && !dialog && !replay && !document.hidden) frameId = requestAnimationFrame(frame);
+  }
   function frame(now) {
     frameId = 0;
     const dt = Math.max(0, Math.min((now - (lastTime || now)) / 1000, 0.05)); lastTime = now;
@@ -788,9 +818,9 @@
     }
     uiTime += dt; if (!dialog && !replay && uiTime > 0.065) { updateUI(); uiTime = 0; }
     if(!dialog&&!replay)draw();
-    if (!document.hidden) frameId = requestAnimationFrame(frame);
+    wake();
   }
   lines=[E.routeLine(game.level)];sample(true);
   window.BooplandLoader?.waitFor(Promise.all([paintCar,parkedCar,cone].map(img=>img.decode().catch(()=>{}))).then(draw));
-  updateLabels(); resize(); showDialog('intro'); frameId = requestAnimationFrame(frame);
+  updateLabels(); resize(); showDialog('intro');
 })();

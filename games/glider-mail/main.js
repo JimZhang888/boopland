@@ -3,24 +3,48 @@
   const $=id=>document.getElementById(id), tr=BooplandI18n.t, F=MailFlight, view=MailView($('world'));
   const key='boopland:glider-mail:v1', reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const feed=window.BooplandFeed, number=n=>String(n+1).padStart(2,'0');
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    merge(next,other,before){
+      if(typeof other.silent==='boolean'&&before.silent===next.silent)next.silent=other.silent;
+      for(const {id} of F.levels){
+        const prior=readRecord(other.records?.[id]);
+        if(!prior)continue;
+        const here=next.records[id]??={stars:0};
+        here.stars=Math.max(here.stars,prior.stars);
+        // Keep the ghost with its own flight time, independently of stars.
+        if(prior.best&&(!here.best||prior.best<here.best)){
+          here.best=prior.best;
+          if(prior.trace)here.trace=prior.trace;
+          else delete here.trace;
+        }else if(prior.trace&&prior.best===here.best&&!here.trace)here.trace=prior.trace;
+      }
+    }
+  });
+  function readRecord(r){
+    if(!r||typeof r!=='object'||Array.isArray(r))return;
+    const item={stars:Number.isInteger(r.stars)?F.clamp(r.stars,0,3):0};
+    if(Number.isFinite(r.best)&&r.best>0&&r.best<100){
+      item.best=r.best;
+      if(Array.isArray(r.trace)&&r.trace.length<2500&&r.trace.length%4===0&&r.trace.every(n=>Number.isSafeInteger(n)&&Math.abs(n)<10000))item.trace=r.trace;
+    }
+    return item;
+  }
   let store,temporary=false;
   const save={id:0,race:false,silent:false,records:{}};
   try {
-    store=feed?.storage??localStorage;
+    store=feed?.storage??localProgress;
     const data=JSON.parse(store.getItem(key));
     if(data&&typeof data==='object'){
       if(Number.isInteger(data.id)&&F.levels[data.id])save.id=data.id;
       save.race=data.race===true;save.silent=data.silent===true;
       for(const level of F.levels){
-        const r=data.records?.[level.id];
-        if(!r)continue;
-        const item=save.records[level.id]={stars:Number.isInteger(r.stars)?F.clamp(r.stars,0,3):0};
-        if(Number.isFinite(r.best)&&r.best>0&&r.best<100)item.best=r.best;
-        if(Array.isArray(r.trace)&&r.trace.length<2500&&r.trace.length%4===0&&r.trace.every(n=>Number.isSafeInteger(n)&&Math.abs(n)<10000))item.trace=r.trace;
+        const item=readRecord(data.records?.[level.id]);
+        if(item)save.records[level.id]=item;
       }
     }
   }catch{temporary=true}
-  function persist(){try{store.setItem(key,JSON.stringify(save));temporary=false}catch{temporary=true}}
+  function persist(setting){try{store.setItem(key,JSON.stringify(save),setting);temporary=false}catch{temporary=true}}
   let scene='ready',dialog='',level,p,cp,trace,t=.29,finish=0,elapsed=0,firstFrame=0,raf=0,flash='',flashUntil=0,ac;
   let checkpoints=[],pickup=-5;
   let intent=null,drag=null,pointers=new Map(),keys=new Set(),previousFocus;
@@ -113,6 +137,9 @@
     schedule()
   }
   function show(type,focus=true){
+    const panel=$('panel'),old=focus?-1:Array.from(panel.querySelectorAll('button')).indexOf(document.activeElement);
+    const scroll=focus?0:panel.scrollTop;
+    const draftRace=!focus&&type==='routes'&&panel.querySelector('.switch button:last-child')?.getAttribute('aria-pressed');
     if(!dialog)previousFocus=document.activeElement;
     resetInput();dialog=type;display();
     const head=type==='won'?'success':type==='fail'?'failed':type;
@@ -132,7 +159,7 @@
     if(type==='routes'){
       const total=Object.values(save.records).reduce((sum,r)=>sum+r.stars,0);
       const switches=add('div','','switch');
-      let race=save.race;
+      let race=draftRace?draftRace==='true':save.race;
       const practice=add('button',tr('practice'),'',switches),timed=add('button',tr('race'),'',switches);
       const hint=add('p'),grid=add('div','','grid');
       function rebuild(next){
@@ -190,9 +217,13 @@
       }
     }
     if((feed||temporary)&&type!=='help')add('p',feed?.saveNote??tr('temporary'));
-    if(focus){
-      const target=actions.querySelector('.accent')||$('close');
+    panel.scrollTop=scroll;
+    if(focus||old>=0){
+      let target=panel.querySelectorAll('button')[old]||actions.querySelector('.accent')||$('close');
+      const b=target.getBoundingClientRect(),frame=panel.getBoundingClientRect();
+      if(focus&&!$('close').hidden&&(b.bottom>frame.bottom||b.top<frame.top))target=$('close');
       target.focus({preventScroll:true});
+      target.scrollIntoView({block:'nearest',behavior:'instant'});
     }
     paint()
   }
@@ -302,7 +333,7 @@
   $('mode').onclick=()=>{if(scene==='ready')load(level.id,!save.race)};
   $('audio').onclick=()=>{
     if(scene==='fly')$('audio').blur();
-    save.silent=!save.silent;persist();
+    save.silent=!save.silent;persist('silent');
     if(!save.silent){audioOn();chirp()}
     label($('audio'),tr(save.silent?'sound':'mute'));
     document.querySelector('#audio use').setAttribute('href',save.silent?'#i-silent':'#i-sound');

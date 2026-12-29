@@ -38,28 +38,28 @@
       "description": "Divida os passos entre três amigos. Leve Gato de carona até o topo da pilha da frente."
     },
     "vi": {
-      "title": "Chạy tháp người",
-      "description": "Đặt mỗi bước cho một người chạy. Đưa Cat lên trên đỉnh của hàng đầu tiên."
+      "title": "Đua cõng nhau",
+      "description": "Lần lượt chia bước cho ba bạn. Cho mèo cam đi nhờ để về đích trên cùng ở nhóm dẫn đầu."
     },
     "tr": {
-      "title": "İnsan kulesi yarışı",
-      "description": "Her hareketi bir koşucuya ver. Cat'i öndeki yığının tepesine götür."
+      "title": "Sırtta yarış",
+      "description": "Adımları üç hayvana sırayla dağıt. Sarman kedi öndeki grubun en üstünde bitirsin."
     },
     "id": {
-      "title": "Balap Menara Manusia",
-      "description": "Tunjukkan setiap gerakan pada pelari. Berikan Cat lift ke atas tumpukan yang memimpin."
+      "title": "Balap Gendong",
+      "description": "Bagikan langkah kepada tiga hewan secara bergiliran. Bantu kucing jingga menumpang dan menang di puncak tumpukan terdepan."
     },
     "zh-TW": {
       "title": "疊羅漢賽跑",
       "description": "輪流給三隻動物分步數，讓橘貓搭上順風車，在最前一摞的頂上奪冠。"
     },
     "ru": {
-      "title": "Гонка пирамид",
-      "description": "Назначить каждый ход бегуна. Давайте поднимем Кэт на вершину первого столба."
+      "title": "Гонки верхом",
+      "description": "По очереди раздавай шаги трём зверятам. Пусть друзья подвезут рыжего кота на спине, чтобы он финишировал на вершине первой пирамиды."
     },
     "it": {
-      "title": "Corsa in piramide",
-      "description": "Assegna ogni mossa a un corridore. Dai a Cat un sollevamento in cima alla pila principale."
+      "title": "Corsa in spalla",
+      "description": "Distribuisci i passi fra i tre animali. Fai salire il gatto rosso in spalla agli amici per finire in cima al gruppo in testa."
     }
   }
 }

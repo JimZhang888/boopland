@@ -109,6 +109,7 @@
   mount({
     count: 18,
     live: true,
+    running: () => s.mode === 1,
     init() {
       s.belts = [];
       s.start = -1;
@@ -128,6 +129,7 @@
         s.items.forEach((q) => Object.assign(q, { dx: 0, dy: 0, v: 0, w: 0, angle: 0, spin: 0 }));
       }
       if (id === 'edit') {
+        noticeTime = 0;
         rate = 1;
         s.mode = s.time = 0;
       }
@@ -156,7 +158,10 @@
     },
     up(x, y) {
       let i = hooks.findIndex((p) => near(...p, x, y, 23));
-      if (s.start >= 0 && i >= 0 && i !== s.start) attach(i);
+      if (s.start < 0) return;
+      // Releasing on the first hook arms a second tap. A missed drag ends here.
+      if (i < 0) s.start = -1;
+      else if (i !== s.start) attach(i);
     },
     step(d) {
       if (s.mode !== 1) return;

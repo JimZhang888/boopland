@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f1e7">
   <title data-i18n="streetStandin.title">整条街都是我演的</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="5"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="../../assets/game-paper.css">
+  <link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
   <link rel="stylesheet" href="titles.css?v=7ff7061c2d3c">
-  <link rel="stylesheet" href="stage.css">
+  <link rel="stylesheet" href="stage.css?v=19ca6b80917c">
   <svg aria-hidden="true" style="position:absolute;width:0;height:0">
     <symbol id="i-back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M4 12h17"/></symbol>
     <symbol id="i-scenes" viewBox="0 0 24 24"><path d="M4 10v10h17V9H4L2 5l17-3 1 4-16 3M7 5l3 2m3-3 3 2M7 12h11M7 16h5"/></symbol>
     <symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 16c0-3-4-3-4-8a7 7 0 0 1 14 0c0 5-4 5-4 8ZM10 19h4M11 22h2M12 15V9m0 2-2-2m2 2 2-2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10c4 0 6.5 2.5 6.5 7"/></symbol>
     <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 1 8M3 3v6h6"/></symbol>
     <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 1 8M3 3v6h6M10 8l6 4-6 4Z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
@@ -57,8 +58,10 @@
         <div id="budget">
           <canvas id="cart" aria-hidden="true"></canvas>
           <strong></strong>
-          <button id="hint" data-i18n-label="streetStandin.hint" data-i18n-title="streetStandin.hint"><svg><use href="#i-hint"/></svg></button>
-          <button id="reset" data-i18n-label="streetStandin.reset" data-i18n-title="streetStandin.reset"><svg><use href="#i-reset"/></svg></button>
+          <button id="undo" aria-keyshortcuts="Z Control+Z Meta+Z" data-i18n-label="streetStandin.undo" data-i18n-title="streetStandin.undo" disabled><svg><use href="#i-edit"/></svg></button>
+          <button id="redo" aria-keyshortcuts="Y Control+Y Meta+Y Control+Shift+Z Meta+Shift+Z" data-i18n-label="streetStandin.redo" data-i18n-title="streetStandin.redo" disabled><svg><use href="#i-edit"/></svg></button>
+          <button id="hint" aria-keyshortcuts="H" data-i18n-label="streetStandin.hint" data-i18n-title="streetStandin.hint"><svg><use href="#i-hint"/></svg></button>
+          <button id="reset" aria-keyshortcuts="R" data-i18n-label="streetStandin.reset" data-i18n-title="streetStandin.reset"><svg><use href="#i-reset"/></svg></button>
         </div>
         <div class="labels line">
           <span data-i18n="streetStandin.role"></span>
@@ -68,7 +71,7 @@
         </div>
         <div id="plan"></div>
         <p id="note" role="status" aria-live="polite"></p>
-        <button class="primary" id="go"></button>
+        <button class="primary" id="go" aria-keyshortcuts="Space"></button>
       </section>
     </main>
   </div>
@@ -88,10 +91,10 @@
     <div id="reels"></div>
     <p id="saved"></p>
   </dialog>
-  <script src="../../i18n.js"></script>
-  <script src="words.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="words.js?v=284895859d9e"></script>
   <script src="script.js"></script>
   <script src="art.js"></script>
-  <script src="game.js"></script>
+  <script src="game.js?v=1c27f7acad16"></script>
 </body>
 </html>

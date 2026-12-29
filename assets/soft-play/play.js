@@ -8,11 +8,11 @@ function softPlay(factory) {
     storage = 'boopland.' + scope + '.v1';
   const common = {
     pause:
-      '暂停与玩法|Pause & tips|一時停止と遊び方|일시 정지 및 방법|Pause et règles|Pause und Hilfe|Pausa y ayuda|Pausa e ajuda|Dừng & gợi ý|Durdur & ipuçları|Jeda & tip|暫停與玩法|Пауза и советы|Pausa & consigli',
-    restart: '再来一局|Restart|やり直す|다시 시작|Rejouer|Neustart|Reiniciar|Recomeçar|Chơi lại|Baştan|Ulang|再來一局|Заново|Riavvia',
+      '暂停与玩法|Pause & tips|一時停止と遊び方|일시 정지 및 방법|Pause et règles|Pause und Hilfe|Pausa y ayuda|Pausa e ajuda|Tạm dừng và cách chơi|Duraklat ve yardım|Jeda dan panduan|暫停與玩法|Пауза и правила|Pausa e regole',
+    restart: '再来一局|Restart|やり直す|다시 시작|Rejouer|Neustart|Reiniciar|Recomeçar|Chơi lại|Baştan|Main lagi|再來一局|Заново|Rigioca',
     resume: '继续|Continue|つづける|계속|Continuer|Weiter|Continuar|Continuar|Tiếp tục|Devam|Lanjut|繼續|Продолжить|Continua',
     score: '得分|Score|スコア|점수|Score|Punkte|Puntos|Pontos|Điểm|Puan|Skor|得分|Счёт|Punti',
-    best: '最高分|Best|最高記録|최고 점수|Record|Rekord|Récord|Recorde|Kỷ lục|Rekor|Terbaik|最高分|Рекорд|Record'
+    best: '最高分|Best|最高記録|최고 점수|Record|Rekord|Récord|Recorde|Kỷ lục|Rekor|Rekor|最高分|Рекорд|Record'
   };
   const messages = {};
   for (const [k, row] of Object.entries({ ...common, ...playWords })) {
@@ -33,7 +33,8 @@ function softPlay(factory) {
     move = null,
     fx = [],
     note = null;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let reduced = motion.matches;
   function local(x, y, scale, angle, fn, sy = scale) {
     ctx.save();
     ctx.translate(x, y);
@@ -190,23 +191,33 @@ function softPlay(factory) {
     get pen() {
       return ctx;
     },
-    reduced
+    get reduced() {
+      return reduced;
+    }
   };
   const game = factory(api),
     H = game.height;
+  function mergeCollection(next, other) {
+    // Only the active run can be restarted. Keep discoveries and high scores.
+    if (Number.isSafeInteger(other.record)) next.record = Math.max(next.record, other.record);
+    if (Number.isSafeInteger(other.collection) && other.collection >= 0) next.collection |= other.collection;
+  }
+  const progress = globalThis.BooplandFeed?.storage ?? globalThis.BooplandProgress?.({ merge: mergeCollection });
   function save() {
     if (!dirty) return;
     try {
-      localStorage.setItem(storage, JSON.stringify({ state, record, collection }));
+      (progress ?? localStorage).setItem(storage, JSON.stringify({ state, record, collection }));
     } catch {}
     dirty = false;
   }
   try {
-    const data = JSON.parse(localStorage.getItem(storage));
-    if (data && Number.isFinite(data.state?.score) && game.valid(data.state)) {
+    const data = JSON.parse((progress ?? localStorage).getItem(storage));
+    // Malformed animation frames must not erase achievements from earlier games.
+    if (Number.isSafeInteger(data?.record) && data.record > 0) record = data.record;
+    if (Number.isSafeInteger(data?.collection) && data.collection > 0) collection = data.collection;
+    if (Number.isFinite(data?.state?.score) && data.state.score >= 0 && game.valid(data.state)) {
       state = data.state;
-      record = data.record || 0;
-      collection = data.collection || 0;
+      record = Math.max(record, state.score);
     }
   } catch {}
   state ??= game.init();
@@ -274,12 +285,16 @@ function softPlay(factory) {
     canvas.style.cursor = state.end ? 'default' : 'pointer';
   }
   function panel(show) {
+    const sheet = $('sheet');
+    const opening = show && sheet.hidden;
+    const restore = !show && !sheet.hidden && sheet.contains(document.activeElement);
     move = null;
     paused = show;
     last = 0;
-    if (!paused) run();
-    $('sheet').hidden = !show;
-    $('sheet').classList.toggle('result', !!state.end);
+    if (paused) stopFrames();
+    else run();
+    sheet.hidden = !show;
+    sheet.classList.toggle('result', !!state.end);
     $('act').hidden = !!state.end;
     $('hint').hidden = !!state.end;
     $('resume').hidden = !!state.end;
@@ -289,8 +304,15 @@ function softPlay(factory) {
       change('info', t('score') + '  ' + state.score + '   ·   ' + t('best') + '  ' + record);
       change('help', t('help'));
       withCanvas($('guide'), 340, game.guideH || 70, 2.5, () => game.guide(state));
-      $('sheet').querySelector('aside').scrollTop = 0;
+      const card = sheet.querySelector('aside');
+      if (opening) {
+        card.tabIndex = -1;
+        card.scrollTop = 0;
+        card.focus({ preventScroll: true });
+      }
       save();
+    } else if (restore) {
+      $('pause').focus({ preventScroll: true });
     }
     render();
   }
@@ -314,6 +336,7 @@ function softPlay(factory) {
       dirty = true;
       render();
       save();
+      run();
     }
   };
   function pos(e) {
@@ -329,6 +352,7 @@ function softPlay(factory) {
       canvas.setPointerCapture(e.pointerId);
       move = pos(e);
       render();
+      run();
     }
   };
   canvas.onpointermove = (e) => {
@@ -342,15 +366,20 @@ function softPlay(factory) {
       note = null;
       game.tap(state, x, y);
       dirty = true;
-      render();
       save();
     }
+    render();
+    run();
   };
   canvas.onpointercancel = canvas.onlostpointercapture = (e) => {
-    if (move?.id === e.pointerId) move = null;
+    if (move?.id === e.pointerId) {
+      move = null;
+      render();
+    }
   };
   canvas.oncontextmenu = (e) => e.preventDefault();
   addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
     if (e.key === 'Escape' && !state.end) panel(!paused);
   });
   addEventListener('boopland:languagechange', () => panel(paused));
@@ -361,13 +390,14 @@ function softPlay(factory) {
   let last = 0,
     acc = 0,
     raf = 0,
-    wasActive = false,
-    drawAt = 0;
+    idleTimer = 0,
+    blurred = false,
+    wasActive = false;
   function tick(now) {
     raf = 0;
     const dt = last ? Math.min(0.066, (now - last) / 1000) : 0;
     last = now;
-    if (!paused) {
+    if (!paused && !blurred && !document.hidden) {
       time += dt;
       acc += dt;
       let active = game.active(state);
@@ -379,34 +409,56 @@ function softPlay(factory) {
       }
       if (!active) acc = 0;
       if (wasActive && !active) save();
+      const hadEffects = fx.length || (note && note.secs <= dt);
       if (note && (note.secs -= dt) <= 0) note = null;
       for (const f of fx) f.p += dt / f.dur;
       if (fx.length) fx = fx.filter((f) => f.p < 1);
       if (state.end && !fx.length) panel(true);
-      else if (active || wasActive || move || fx.length || now - drawAt >= (reduced && !note ? 300 : 55)) {
-        render();
-        drawAt = now;
-      }
+      else if (active || wasActive || move || hadEffects || !reduced) render();
       wasActive = active;
+      if (paused) return;
+      if (active || move || fx.length || note) run();
+      // Decorative motion is the only work left on a settled board.
+      else if (!reduced) idleTimer = setTimeout(run, 46);
+      else last = 0;
     }
-    run();
   }
-  function suspend() {
-    move = null;
-    save();
+  function stopFrames() {
+    clearTimeout(idleTimer);
+    idleTimer = 0;
     cancelAnimationFrame(raf);
     raf = 0;
     last = 0;
   }
-  function run() {
-    if (!paused && !document.hidden && !raf) raf = requestAnimationFrame(tick);
+  function suspend() {
+    if (move) {
+      move = null;
+      render();
+    }
+    save();
+    stopFrames();
   }
+  function run() {
+    if (idleTimer && game.active(state)) last = 0;
+    clearTimeout(idleTimer);
+    idleTimer = 0;
+    if (!blurred && !paused && !document.hidden && !raf) raf = requestAnimationFrame(tick);
+  }
+  motion.addEventListener?.('change', () => {
+    reduced = motion.matches;
+    render();
+    run();
+  });
   document.addEventListener('visibilitychange', () => (document.hidden ? suspend() : run()));
   addEventListener('pagehide', suspend);
   addEventListener('pageshow', run);
   addEventListener('blur', () => {
-    move = null;
-    save();
+    blurred = true;
+    suspend();
+  });
+  addEventListener('focus', () => {
+    blurred = false;
+    run();
   });
   resize();
   if (state.end) panel(true);

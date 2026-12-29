@@ -14,11 +14,11 @@
     "de": { "title": "Gib mir die Tatze!", "description": "Zwei Bären schwingen abwechselnd von Ring zu Ring. Spielt zu zweit an einem Bildschirm und zieht das Seil für die Glocken ein." },
     "es": { "title": "¡Dame la pata!", "description": "Dos ositos se turnan para llegar a la bandera. Comparte la pantalla con un amigo y tira de la cuerda para recoger campanas." },
     "pt-BR": { "title": "Me dá a pata!", "description": "Dois ursinhos se revezam nos aros até a bandeira. Jogue em dupla na mesma tela e puxe a corda para pegar os sinos." },
-    "vi": {"title":"Kéo tôi với!","description":"Đưa hai con gấu tới cờ, từng vòng một. Chia sẻ màn hình với một người bạn và kéo dây thừng để thu thập chuông."},
-    "tr": {"title":"Beni çek!","description":"Bayrağa iki ayı salla, bir kerede bir halka. Ekranı bir arkadaşla paylaşın ve çanları toplamak için ipleri çekin."},
-    "id": {"title":"Tarik Aku!","description":"Swing dua beruang ke bendera, satu cincin di waktu. Bagikan layar dengan teman dan tarik tali untuk mengumpulkan bel."},
+    "vi": {"title":"Kéo tôi với!","description":"Hai chú gấu thay phiên bám vòng để đu đến lá cờ. Chơi cùng bạn, mỗi người một gấu, và kéo dây để lấy chuông."},
+    "tr": {"title":"Beni çek!","description":"İki ayı sırayla halkaları yakalayıp bayrağa sallansın. Arkadaşınla birer ayı yönetin, ipi kısaltıp zilleri toplayın."},
+    "id": {"title":"Tarik Aku!","description":"Dua beruang bergantian meraih cincin untuk mengayun ke bendera. Main bersama teman, satu beruang per pemain. Tarik tali untuk mengambil lonceng."},
     "zh-TW": {"title":"拉我一把！","description":"兩隻小熊輪流抓環，盪到旗子下。和朋友一人管一隻，收緊繩子摘鈴鐺。"},
-    "ru": {"title":"Подтяни меня!","description":"Покачивайте двух медведей к флагу, по одному кольцу в один момент. Поделитесь экраном с другом и потяните веревку, чтобы собрать колокола."},
-    "it": {"title":"Tirami su!","description":"Swing due orsi alla bandiera, un anello alla volta. Condividi lo schermo con un amico e tirare la corda per raccogliere le campane."}
+    "ru": {"title":"Подтяни меня!","description":"Два мишки по очереди хватаются за кольца и качаются к флагу. Играйте вдвоём, каждый за своего мишку. Подтягивайте верёвку, чтобы собрать колокольчики."},
+    "it": {"title":"Tirami su!","description":"Due orsi si alternano sugli anelli per raggiungere la bandiera. Giocate in due, un orso a testa, e tirate la corda per raccogliere le campanelle."}
   }
 }

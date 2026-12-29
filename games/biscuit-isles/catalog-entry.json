@@ -37,15 +37,15 @@
     },
     "vi": {
       "title": "Tranh đảo bánh quy",
-      "description": "Mỗi lần nhảy là một cái bánh. Cắt con cáo và giữ sô-cô-la trên đảo của anh."
+      "description": "Mỗi khi thỏ trắng nhảy đi, chiếc bánh phía sau sẽ vỡ. Cắt cầu trước cáo để giữ sô-cô-la trên đảo của mình."
     },
     "tr": {
       "title": "Kurabiye adaları",
-      "description": "Her atlamada bir kurabiye kırılır. Tilkiyi öldür ve çikolatayı adanda tut."
+      "description": "Beyaz tavşan sıçrayınca geride kalan kurabiye kırılır. Tilkiden önce köprüyü kes ve çikolatayı kendi adanda tut."
     },
     "id": {
       "title": "Rebut Pulau Biskuit",
-      "description": "Setiap hop mematahkan biskuit. Potong rubah dan simpan coklat di pulaumu."
+      "description": "Setiap kali kelinci putih melompat, biskuit yang ditinggalkannya hancur. Putuskan jembatan sebelum rubah dan pertahankan cokelat di pulaumu."
     },
     "zh-TW": {
       "title": "餅乾島爭奪戰",
@@ -53,11 +53,11 @@
     },
     "ru": {
       "title": "Бисквитные острова",
-      "description": "Каждый скачок разрушает печенье. Отрезать лису и держать шоколад на вашем острове."
+      "description": "Каждый прыжок белого кролика крошит печенье позади. Разрушь мост раньше лисы и оставь шоколад на своём острове."
     },
     "it": {
       "title": "Isole di biscotti",
-      "description": "Ogni hop rompe un biscotto. Tagliare la volpe e tenere il cioccolato sulla vostra isola."
+      "description": "A ogni salto del coniglio bianco si rompe il biscotto che lascia. Spezza il ponte prima della volpe per tenere il cioccolato sulla tua isola."
     }
   }
 }

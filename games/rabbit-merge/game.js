@@ -11,11 +11,31 @@
   function readJSON(key) {
     try { return JSON.parse(read(key)); } catch { return null; }
   }
+  if (!window.BooplandProgress) return;
+  const runKey = 'boopland-rabbit-merge-run';
+  const runStore = window.BooplandProgress();
+  const albumStore = window.BooplandProgress({merge(next, other, before) {
+    const latest = journal.profile(other), prior = journal.profile(before);
+    // Count only the new drops and merges from this tab.
+    next.counts = next.counts.map((n, i) => Math.min(999999999, latest.counts[i] + Math.max(0, n - prior.counts[i])));
+    for (const field of ['best', 'daily']) {
+      for (const [id, score] of Object.entries(latest[field])) next[field][id] = Math.max(next[field][id] || 0, score);
+    }
+    for (const [id, drops] of Object.entries(latest.clears)) next.clears[id] = Math.min(next.clears[id] || Infinity, drops);
+    next.daily = journal.profile(next).daily;
+  }});
+  function storageFor(key) {
+    return window.BooplandFeed?.storage ?? (key === 'run' ? runStore : key === 'journal' ? albumStore : window.BooplandStorage ?? localStorage);
+  }
   const stats = journal.profile(readJSON('journal'), Number(read('best')));
   const recovered = journal.restore(readJSON('run'));
-  function checkpoint() {
+  const pastDaily = () => game.route.id === 'daily' && game.route.day !== routes.dateKey();
+  function checkpoint(passive = false) {
+    if (passive && (!game.drops || game.mode === 'over')) return;
+    try { if ((passive || pastDaily()) && !window.BooplandFeed && !runStore.canCheckpoint(runKey)) return; }
+    catch { memory = true; return; }
     if (!game.drops || game.mode === 'over') save('run', 'null');
-    else save('run', JSON.stringify(journal.snapshot(game, history)));
+    else save('run', JSON.stringify({ ...journal.snapshot(game, history), aim }));
   }
   function personalBest(route) {
     return (route.id === 'daily' ? stats.daily[route.day] : stats.best[route.id]) || 0;
@@ -25,7 +45,7 @@
     if (game.score > personalBest(game.route)) {
       if (id === 'daily') stats.daily[day] = game.score;
       else stats.best[id] = game.score;
-      if (id === 'free0') save('best', game.score);
+      if (id === 'free0' && Number(read('best')) < game.score) save('best', game.score);
     }
     if (game.end === 'won') stats.clears[id] = Math.min(game.drops, stats.clears[id] || Infinity);
     save('journal', JSON.stringify(stats));
@@ -54,11 +74,16 @@
   let view = '', message = null, sparks = [], audio;
 
   function read(key) {
-    try { return (window.BooplandFeed?.storage ?? localStorage).getItem(`boopland-rabbit-merge-${key}`); } catch { memory = true; return null; }
+    try { return storageFor(key).getItem(`boopland-rabbit-merge-${key}`); } catch { memory = true; return null; }
   }
 
+  const pendingWrites = new Set();
   function save(key, value) {
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(`boopland-rabbit-merge-${key}`, String(value)); } catch { memory = true; }
+    try {
+      storageFor(key).setItem('boopland-rabbit-merge-' + key, String(value));
+      pendingWrites.delete(key);
+    } catch { pendingWrites.add(key); }
+    memory = pendingWrites.size > 0;
   }
 
 
@@ -203,8 +228,17 @@
     schedule();
   }
 
+  // Only a flat row at absolute rest can sleep. Stacks, timed merges and the final countdown keep ticking.
+  function settled() {
+    return !game.cooldown && !game.finalAt && !game.danger && !sparks.length &&
+      !(message && message.until > game.time) && game.time - game.lastMerge > 1.65 &&
+      game.rabbits.every(r => r.age > 1.65 && Math.abs(r.vx) < 1e-6 && !r.vy &&
+        !r.loadImpulse && r.load < 1e-6 && Math.abs(r.y + r.ry - engine.FLOOR) < 1e-6);
+  }
+
   function schedule() {
     if (!pendingFrame && game.mode === 'playing' && game.drops && !document.hidden) {
+      if (settled()) { lastFrame = 0; return; }
       pendingFrame = requestAnimationFrame(frame);
     }
   }
@@ -375,7 +409,8 @@
     if (!view) return;
     const over = view === 'over', help = view === 'help', pause = view === 'pause';
     panel.dataset.view = view;
-    get('panel-title').textContent = t(over ? game.end : ({pause:'paused',album:'growth'})[view] || view);
+    const heading = over && game.end === 'finished' && pastDaily() ? 'scoreboard' : game.end;
+    get('panel-title').textContent = t(over ? heading : ({pause:'paused',album:'growth'})[view] || view);
     get('help-copy').hidden = !help;
     get('panel-summary').hidden = !over;
     get('memory').hidden = !memory;
@@ -422,7 +457,7 @@
     (view === 'modes' ? get('dismiss') : action).focus({preventScroll:true});
     refreshStatus();
     draw();
-    checkpoint();
+    checkpoint(true);
   }
   function back() {
     if (from) {
@@ -435,14 +470,32 @@
     panel.close();
     view = from = '';
     if (route) newGame(route);
-    else engine.resume(game);
+    else {
+      // A different tab may have continued or finished this basket while paused.
+      try {
+        // Keep a previous day's paused basket playable without replacing today's run.
+        if (!pastDaily() && !memory && !window.BooplandFeed && !runStore.canCheckpoint(runKey)) {
+          const recent = journal.restore(JSON.parse(runStore.getItem(runKey)));
+          if (recent) {
+            Object.assign(game, recent.game);
+            history = recent.history;
+            aim = recent.aim;
+            sparks = [];
+            recipe.hidden = true;
+            refreshScore(); refreshPreview();
+            checkpoint();
+          } else newGame(game.route, false);
+        }
+      } catch { memory = true; }
+      engine.resume(game);
+    }
     lastFrame = 0;
     refreshStatus();
     draw();
     field.focus({preventScroll:true});
     schedule();
   }
-  function newGame(route) {
+  function newGame(route, store = true) {
     engine.start(game, route);
     aim = engine.WIDTH / 2;
     message = null;
@@ -450,7 +503,7 @@
     recipe.hidden = !!route.deck.length;
     refreshScore();
     refreshPreview();
-    checkpoint();
+    if (store) checkpoint();
   }
 
   field.addEventListener('pointerdown', event => {
@@ -534,6 +587,11 @@
       if (game.drops) openPanel('pause');
     }
   });
+  window.BooplandDay?.onChange(() => {
+    if (!panel.open || view !== 'modes' || selection.id !== 'daily') return;
+    selection = routes.route('daily');
+    refreshPanel();
+  });
   window.addEventListener('boopland:languagechange', () => {
     numberFormat = new Intl.NumberFormat(i18n.language);
     refreshScore(); refreshPreview(); refreshStatus(); refreshPanel();
@@ -546,14 +604,15 @@
     draw();
   }
 
-  window.addEventListener('pagehide', checkpoint);
+  window.addEventListener('pagehide', () => checkpoint(true));
   if (recovered) {
     Object.assign(game, recovered.game);
     history = recovered.history;
+    aim = engine.aimX(game, recovered.aim);
     recipe.hidden = true;
     refreshScore();
     openPanel('pause');
-  } else newGame(window.BooplandFeed ? routes.route('q' + window.BooplandFeed.pick(routes.count)) : game.route);
+  } else newGame(window.BooplandFeed ? routes.route('q' + window.BooplandFeed.pick(routes.count)) : game.route, false);
   if (art.atlas.decode) window.BooplandLoader?.waitFor(art.atlas.decode().catch(() => {}));
   if (!CSS.supports('width', '1cqh')) {
     new ResizeObserver(([entry]) => {

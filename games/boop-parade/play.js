@@ -94,6 +94,7 @@
     count: 12,
     undo: true,
     live: true,
+    running: () => s.play,
     revise: true,
     init() {
       s.balls = !!(L % 2);

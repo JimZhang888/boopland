@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const E = window.MidnightPancake, art = window.PancakeArt;
   const $ = id => document.getElementById(id);
   const t = (key, values) => BooplandI18n.t('pancake.' + key, values);
@@ -14,7 +15,7 @@
   const goal = config => t('goal', {q:config.quota, p:config.target});
   function store() {
     const data = {v:1, turns:current ? history.concat(current.snapshot()) : history};
-    try { localStorage.setItem(nightKey, JSON.stringify(data)); }
+    try { pageStorage().setItem(nightKey, JSON.stringify(data)); storageOK = true; }
     catch { storageOK = false; }
   }
   const shell = $('shell'), overlay = $('overlay'), help = $('help-dialog');
@@ -25,9 +26,11 @@
   let overlayState = '', renderedLanguage = '', orderSignatures = ['', '', ''];
   const write = (node, value) => { const next = String(value); if (node.textContent !== next) node.textContent = next; };
   try {
-    const score = localStorage.getItem(storageKey);
-    const ledger = localStorage.getItem(nightKey);
+    const score = pageStorage().getItem(storageKey);
     if (score) try { best = E.cleanBest(JSON.parse(score)); } catch { best = 0; }
+  } catch { storageOK = false; }
+  try {
+    const ledger = pageStorage().getItem(nightKey);
     if (ledger) try { ({profile,history,current} = N.restore(JSON.parse(ledger))); }
     catch { profile = N.fresh(); history = []; current = null; }
   } catch { storageOK = false; }
@@ -356,7 +359,7 @@
     newBest = game.coins > best;
     if (newBest) {
       best = game.coins;
-      try { localStorage.setItem(storageKey, JSON.stringify(best)); } catch { storageOK = false; }
+      try { pageStorage().setItem(storageKey, JSON.stringify(best)); storageOK = true; } catch { storageOK = false; }
     }
   }
   function settle() {
@@ -453,7 +456,7 @@
   });
   $('pause').addEventListener('click', () => pause(!game.paused));
   $('sound').addEventListener('click', () => { sound = !sound; if (sound) beep('toggle'); else stopSound(); render(); });
-  $('help').addEventListener('click', () => { pause(true, false); stopSound(); help.showModal(); });
+  $('help').addEventListener('click', () => { pause(true, false); stopSound(); help.showModal(); help.scrollTop = 0; });
   $('close-help').addEventListener('click', () => help.close());
   $('help-done').addEventListener('click', () => help.close());
   help.addEventListener('close', () => { render(); if (game.paused) $('start').focus({ preventScroll: true }); });

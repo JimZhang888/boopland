@@ -7,9 +7,29 @@
   const c=$('game').getContext('2d'), mini=$('mini').getContext('2d');
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   const key='boopland-sweater-unravel';
+  const tabSave = window.BooplandProgress({
+    merge(next, other, before) {
+      const latest = restore(other);
+      const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+      latest.book.forEach((entry,i) => {
+        if (!next.book[i] || entry.gold && !next.book[i].gold) next.book[i] = entry;
+      });
+      next.furthest = Math.max(next.furthest, latest.furthest);
+      // On a sound toggle leave the active puzzle and its return point alone.
+      if (next.level === (before.level || 0) && same(next.log, before.log || []) &&
+          next.helped === !!before.helped) {
+        next.level = latest.level;
+        next.log = latest.log;
+        next.helped = latest.helped;
+        next.resume = other.resume || null;
+      } else if (latest.level === next.furthest && next.level < latest.level) {
+        next.resume = {level:latest.level, log:latest.log, helped:latest.helped};
+      }
+    }
+  });
   let writable=true, data, resume;
   function read() {
-    try {return JSON.parse(localStorage.getItem(key))} catch{return null}
+    try {return JSON.parse(tabSave.getItem(key))} catch{return null}
   }
   function load(raw) {
     data=restore(raw);
@@ -20,7 +40,7 @@
     }
   }
   function persist() {
-    try {localStorage.setItem(key,JSON.stringify({...data,resume}))}
+    try {tabSave.setItem(key,JSON.stringify({...data,resume}));writable=true;}
     catch{writable=false}
   }
   load(read());
@@ -376,7 +396,7 @@
       action(buttons,t('next'),()=>go(data.furthest),true);
     }else if(mode==='album'){
       title.textContent=t('album');
-      info(t('collection',{n:data.book.length}));
+      info(t('collection',{n:data.book.filter(Boolean).length}));
       const grid=document.createElement('div');grid.className='book';content.append(grid);
       for(let j=0;j<5;j++){
         const i=bookPage*5+j,entry=data.book[i];
@@ -385,7 +405,7 @@
         const count=entry?.yarn.length||4;
         WoolGifts.show(ctx,WoolGifts.picture(j,entry?.yarn||'',count),entry?1:0,240,186);
         if(entry?.gold)local(ctx,184,0,0,()=>pawPrint(ctx),.6);
-        btn.prepend(pic);btn.disabled=!entry;
+        btn.prepend(pic);btn.disabled=!entry&&i>=data.furthest;
         if(entry)label(btn,t('again')+' · '+btn.textContent+(entry.gold?' · '+t('gold'):''));
       }
       const pages=document.createElement('div');pages.className='pages';content.append(pages);

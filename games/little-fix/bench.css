@@ -64,7 +64,7 @@ article>*{flex:none}
 #buttons button,.reset button{border:1px solid #cebaa0;background:#f9eedb;padding:6px 13px;font-size:16px;font-weight:600;min-height:50px;line-height:1.2}
 #buttons #go,.reset button:last-child{flex:auto;color:#fffdf3;background:var(--leaf);border-color:#486249;box-shadow:0 3px 0 #405947}
 #buttons #go:disabled{background:#d6d9c9;color:#687063;border-color:#c8c7b8;box-shadow:none}
-dialog{padding:0;overflow:hidden;background:var(--page);border:1px solid #cbb492;border-radius:18px;box-shadow:0 16px 42px #6c4b3236;color:inherit;width:min(92vw,590px);max-height:90dvh}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);padding:0;overflow:hidden;background:var(--page);border:1px solid #cbb492;border-radius:18px;box-shadow:0 16px 42px #6c4b3236;color:inherit;width:min(92vw,590px);max-height:min(90dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px)}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:#57452c5e}
 dialog:has(.book){width:min(94vw,960px)}
@@ -76,7 +76,7 @@ dialog:has(.book){width:min(94vw,960px)}
 #inside p svg{color:var(--olive);width:28px;height:28px}
 .reset button{margin:0 5px}
 .book{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.book button{display:flex;flex-direction:column;min-width:0;border:1px solid #dac6a8;padding:5px;background:#fff6e6;line-height:1.15;font-size:14px;font-weight:600}
+.book button{display:flex;flex-direction:column;overflow-wrap:anywhere;hyphens:auto;min-width:0;border:1px solid #dac6a8;padding:5px;background:#fff6e6;line-height:1.15;font-size:14px;font-weight:600}
 .book canvas{width:100%}
 .book b{color:#907859;font:14px Georgia}
 .book .awarded{color:#bd7022;font-size:17px}
@@ -160,7 +160,7 @@ dialog:has(.book){width:min(94vw,960px)}
  #choices svg{width:26px}
  #plan{margin:0 0 2px}
  #plan span{width:32px;height:32px}
- .book{grid-template-columns:repeat(5,1fr)}
+ .book{grid-template-columns:repeat(auto-fit,minmax(111px,1fr))}
  [data-step=fit] #fault,[data-step=sync] #fault{display:none}
 }
 @media(max-height:410px) and (orientation:landscape){

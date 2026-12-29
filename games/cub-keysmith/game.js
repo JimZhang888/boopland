@@ -31,15 +31,16 @@
       'Schlage Eisen zum nächsten Zahn und öffne zwei Schlösser mit einem doppelseitigen Schlüssel.',
       'Golpea el hierro hacia el diente vecino y abre dos cerraduras con una llave de dos caras.',
       'Martele o ferro para o dente vizinho e abra duas fechaduras com uma chave dupla.',
-      "Đập búa sắt vào răng liền kề, sắp xếp các cây kim và mở hai khóa với một chìa khóa hai mặt.",
-      "Demiri komşu dişlere çarp, dişleri doğrul ve iki kilidi tek bir çift taraflı anahtarla aç.",
-      "Hammer besi ke gigi tetangga, menyatukan pin dan membuka dua kunci dengan satu kunci dua sisi.",
+      "Gõ búa để dồn sắt sang răng bên cạnh. Khớp các chốt và mở hai ổ khóa bằng một chìa hai mặt.",
+      "Çekiçle demiri yan dişe aktar. Pimleri hizala ve çift taraflı tek anahtarla iki kilidi aç.",
+      "Ketuk dengan palu untuk memindahkan besi ke gigi sebelah. Sejajarkan pin dan buka dua gembok dengan satu kunci dua sisi.",
       "一錘把鐵擠向隔壁，對準鎖銷，試著用一把雙面鑰匙開兩把鎖。",
-      "Ужесточить молотком в соседние зубы, выравнить штифты и открыть два замка с одним двусторонним ключом.",
-      "Martello ferro nei denti vicini, allineare i perni e aprire due serrature con una chiave a doppia faccia.",
+      "Ударами молотка сдвигайте металл на соседние зубцы. Совместите их со штифтами и откройте два замка одним двусторонним ключом.",
+      "Sposta il ferro su un dente vicino a colpi di martello. Allinea i perni e apri due serrature con una sola chiave a due facce.",
     ],
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripristina'],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
@@ -52,18 +53,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -90,12 +91,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -106,12 +107,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -154,12 +155,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -170,20 +171,20 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
-    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Dự thảo", "Taslak", "Draf", "未完草稿", "Проект", "Bozza"],
-    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Chính", "Ana bölüm", "Utama", "主線", "Сюжет", "Storia"],
+    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Bản nháp", "Taslak", "Draf", "未完草稿", "Черновик", "Bozza"],
+    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Màn chính", "Ana oyun", "Utama", "主線", "Основные", "Principali"],
     revise: [
       '打开副本',
       'Edit a copy',
@@ -194,15 +195,31 @@
       'Editar copia',
       'Editar cópia',
       "Sửa bản sao",
-      "Bir kopyayı düzenleyin",
-      "Sunting salinan",
+      "Kopyayı düzenle",
+      "Edit salinan",
       "開啟副本",
-      "Редактирование копии",
-      "Modificare una copia",
+      "Изменить копию",
+      "Modifica una copia",
     ],
     guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Hướng dẫn", "Kılavuz", "Panduan", "參考", "Правила", "Guida"],
     exit: ['返回', 'Back', '戻る', '뒤로', 'Retour', 'Zurück', 'Volver', 'Voltar', "Về", "Geri", "Kembali", "返回", "Назад", "Indietro"],
     test: ['试一试', 'Test', '試す', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Thử", "Dene", "Uji", "試一試", "Проверить", "Prova"],
+    keys: [
+      "键盘 · 用数字或左右键选齿，按 Shift 加左右键把铁敲向邻齿。F 翻面，Enter 试锁。制锁时用 B 打开图纸。",
+      "Keyboard · Select a tooth with the numbers or ← →. Hold Shift with ← → to move metal to the next tooth. F flips the key. Enter tests it. In the workshop, B opens the blueprint.",
+      "キーボード · 数字か左右で歯を選び、Shiftと左右で隣に鉄を移す。Fで裏返し、Enterで試す。制作時はBで図面を開く。",
+      "키보드 · 숫자나 좌우로 톱니를 고르고 Shift와 좌우를 함께 눌러 쇠를 옆으로 옮겨요. F로 뒤집고 Enter로 확인해요. 제작 중에는 B로 도면을 열어요.",
+      "Clavier · Choisissez une dent avec les chiffres ou ← →. Maj avec ← → déplace le métal vers la dent voisine. F retourne la clé, Entrée la teste. En création, B ouvre le plan.",
+      "Tastatur · Zahn mit Zahlen oder ← → wählen. Mit Umschalt und ← → Metall zum Nachbarzahn schlagen. F wendet den Schlüssel, Enter testet ihn. Beim Entwerfen öffnet B den Plan.",
+      "Teclado · Elige un diente con los números o ← →. Usa Mayús con ← → para pasar metal al diente vecino. F da la vuelta a la llave e Intro la prueba. Al diseñar, B abre el plano.",
+      "Teclado · Escolha um dente com os números ou ← →. Use Shift com ← → para mover metal para o dente ao lado. F vira a chave e Enter testa. Na criação, B abre o projeto.",
+      "Bàn phím · Dùng phím số hoặc ← → chọn răng chìa. Giữ Shift cùng ← → để gõ sắt sang răng bên cạnh. F lật chìa, Enter thử khóa. Khi chế tạo, B mở bản vẽ.",
+      "Klavye · Rakamlarla veya ← → ile diş seç. Shift ile ← → tuşlarına basıp demiri yan dişe aktar. F ile çevir, Enter ile dene. Tasarımda B ile planı aç.",
+      "Papan ketik · Pilih gigi dengan angka atau ← →. Tahan Shift sambil menekan ← → untuk memindahkan besi ke gigi sebelah. F membalik kunci, Enter mengujinya. Saat merancang, B membuka cetak biru.",
+      "鍵盤 · 用數字或左右鍵選齒，按 Shift 加左右鍵把鐵敲向鄰齒。F 翻面，Enter 試鎖。製鎖時用 B 開啟圖紙。",
+      "Клавиатура · Выберите зубец цифрой или стрелками ← →. Удерживая Shift, перенесите металл стрелкой на соседний зубец. F переворачивает ключ, Enter проверяет. При создании замка B открывает чертёж.",
+      "Tastiera · Scegli un dente con i numeri o ← →. Premi Maiusc con ← → per spostare il ferro sul dente vicino. F gira la chiave, Invio la prova. In fase di creazione B apre il progetto.",
+    ],
     guide: [
       '横划钥匙齿，一锤移走一格铁，让它落到相邻的一齿。也可点齿下方的箭头。齿尖对齐小圆点后试锁。',
       'Swipe a tooth sideways to move one unit of iron to its neighbor, or tap an arrow. Match the dots, then test the lock.',
@@ -212,30 +229,30 @@
       'Wische über einen Zahn oder tippe einen Pfeil, um Eisen zum Nachbarn zu schlagen. Richte die Zähne an den Punkten aus.',
       'Desliza un diente o toca una flecha para pasar una unidad de hierro al vecino. Alinea los puntos y prueba.',
       'Deslize um dente ou toque na seta para mover uma unidade de ferro. Alinhe as pontas aos pontos e teste.',
-      "Nhấn một răng sang bên để di chuyển một đơn vị sắt đến cạnh của nó, hoặc nhấn một mũi tên. Đặt chấm, rồi kiểm tra khóa.",
-      "Bir dişi yanlara doğru sürükleyerek bir demir birimini komşusuna taşıyın veya bir ok tuşuna basın. Noktaları eşleştir, sonra kilidi test et.",
-      "Seret gigi ke samping untuk memindahkan satu unit besi ke tetangganya, atau tekan panah. Sesuai dengan titik, kemudian uji kunci.",
+      "Vuốt ngang một răng để chuyển một ô sắt sang răng kế bên, hoặc chạm mũi tên phía dưới. Khi đầu răng trùng với các chấm, hãy thử chìa.",
+      "Bir birim demiri yan dişe aktarmak için dişi yana kaydır veya altındaki oka dokun. Uçlar noktalarla hizalanınca anahtarı dene.",
+      "Usap satu gigi ke samping untuk memindahkan satu kotak besi ke gigi sebelah. Bisa juga ketuk panah di bawahnya. Sejajarkan ujung gigi dengan titik, lalu coba kunci.",
       "橫劃鑰匙齒，一錘移走一格鐵，讓它落到相鄰的一齒。也可點齒下方的箭頭。齒尖對齊小圓點後試鎖。",
-      "Проведите зубы в сторону, чтобы переместить одну единицу железа к соседям, или нажмите на стрелку. Сопоставьте точки, затем проверьте замок.",
-      "Scorri un dente lateralmente per spostare un'unità di ferro al suo vicino, o toccare una freccia. Abbina i puntini, poi prova la serratura.",
+      "Проведите по зубцу вбок или нажмите стрелку под ним. Один удар сдвинет одну клетку металла на соседний зубец. Совместите кончики с точками и проверьте ключ.",
+      "Scorri su un dente verso destra o sinistra per spostare un quadretto di ferro sul dente accanto. Puoi anche toccare le frecce sotto i denti. Allinea le punte ai pallini e prova la chiave.",
     ],
     extra: [
-      '双面锁只露出部分锁销。翻面后，正面升高的一齿在背面会降低。左右也会对调。锤数接近目标可得三星。',
-      'Two locks show different pins. Flip the key. Raising a tooth lowers the back and reverses left and right. Match the hammer goal for three stars.',
-      '二つの錠には別々のピンが見えます。裏返すと左右と高低が逆に。目標の回数で星3つ。',
-      '두 자물쇠는 핀이 달라요. 뒤집으면 좌우와 높낮이가 바뀌어요. 목표 횟수로 별 셋을 받으세요.',
-      'Les serrures montrent des goupilles différentes. Retournez la clé pour inverser côtés et hauteurs. Visez le nombre de coups indiqué.',
-      'Zwei Schlösser zeigen verschiedene Stifte. Wenden kehrt links und rechts sowie Höhen um. Triff das Schlagziel für drei Sterne.',
-      'Cada cerradura muestra otros pasadores. Al girar se invierten lados y alturas. Iguala el objetivo de golpes.',
-      'Cada fechadura mostra pinos diferentes. Virar inverte lados e alturas. Acerte a meta de golpes.',
-      "Hai khóa có các đầu khác nhau. Đổi chìa khóa. Đưa răng lên sẽ hạ lưng xuống và quay lại bên trái và bên phải. Đánh nhau với mục tiêu búa cho ba ngôi sao.",
-      "İki kilit farklı pinler gösteriyor. Anahtarı çevir. Dişi kaldırmak sırtı aşağıya indirmeye ve sola ve sağa dönmeye neden olur. Üç yıldız için çekiç hedefine uyumlu.",
-      "Dua kunci menunjukkan pin yang berbeda. Balikkan kuncinya. Mengangkat gigi menurunkan punggung dan berbalik kiri dan kanan. Sesuai dengan target palu untuk tiga bintang.",
-      "雙面鎖只露出部分鎖銷。翻面後，正面升高的一齒在背面會降低。左右也會對調。錘數接近目標可得三星。",
-      "Два замка показывают разные выводы. Переверните ключ. Поднятие зубов опускает спину и переворачивает направо и налево. Соответствие молот цель для трех звезд.",
-      "Due serrature mostrano diversi perni. Gira la chiave. Sollevare un dente abbassa la schiena e inverte a sinistra ea destra. Abbina il martello per tre stelle.",
+      '双面锁只露出部分锁销。翻面后，正面升高的一齿在背面会降低。左右也会对调。刚好用目标锤数开锁得三星，多用两锤得两星。',
+      'Each lock reveals different pins. Flip the key to reverse the order and height of the teeth. Match the target for three stars. Two extra strikes earn two stars.',
+      '二つの錠には別々のピンが見えます。裏返すと左右と高低が逆に。目標の回数で星3つ。2回多いと星2つ。',
+      '두 자물쇠는 핀이 달라요. 뒤집으면 좌우와 높낮이가 바뀌어요. 목표 횟수에 맞추면 별 세 개, 두 번 더 두드리면 별 두 개예요.',
+      'Les serrures montrent des goupilles différentes. Retournez la clé pour inverser côtés et hauteurs. Le nombre exact de coups vaut trois étoiles. Deux coups de plus donnent deux étoiles.',
+      'Zwei Schlösser zeigen verschiedene Stifte. Wenden kehrt links und rechts sowie Höhen um. Genau am Ziel gibt es drei Sterne, bei zwei Schlägen mehr noch zwei.',
+      'Cada cerradura muestra otros pasadores. Al girar se invierten lados y alturas. Si igualas el objetivo ganas tres estrellas. Con dos golpes de más ganas dos.',
+      'Cada fechadura mostra pinos diferentes. Virar inverte lados e alturas. Acerte a meta de golpes para ganhar três estrelas. Com dois golpes a mais, ganha duas.',
+      "Mỗi ổ khóa chỉ lộ vài chốt. Lật chìa thì trái phải đổi chỗ, răng cao thành thấp. Dùng đúng số nhát mục tiêu được ba sao. Thêm hai nhát còn hai sao.",
+      "Her kilitte farklı pimler görünür. Anahtarı çevirince sağ ve sol yer değiştirir, yüksek diş alçalır. Hedefi tutturursan üç yıldız, iki vuruş fazla yaparsan iki yıldız alırsın.",
+      "Tiap gembok memperlihatkan pin berbeda. Saat kunci dibalik, kiri dan kanan bertukar, gigi tinggi menjadi rendah. Pas sesuai target mendapat tiga bintang, dua pukulan ekstra mendapat dua.",
+      "雙面鎖只露出部分鎖銷。翻面後，正面升高的一齒在背面會降低。左右也會對調。剛好用目標錘數開鎖得三星，多用兩錘得兩星。",
+      "В каждом замке видна только часть штифтов. Переверните ключ. Стороны поменяются местами, высокий зубец станет низким. Уложитесь в цель для трёх звёзд. Два лишних удара дадут две.",
+      "Ogni serratura mostra solo alcuni perni. Capovolgendo la chiave si invertono destra e sinistra e i denti alti diventano bassi. Con il numero esatto di colpi ottieni tre stelle. Con due colpi in più ne ottieni due.",
     ],
-    branch: ['制锁', 'Design', '鍵作り', '제작', 'Créer', 'Bauen', 'Crear', 'Criar', "Thiết kế", "Tasarım", "Desain", "制鎖", "Дизайн", "Progettazione"],
+    branch: ['制锁', 'Design', '鍵作り', '제작', 'Créer', 'Bauen', 'Crear', 'Criar', "Tạo khóa", "Kilit yap", "Buat gembok", "制鎖", "Свой замок", "Crea serratura"],
     rules: [
       '锤出六齿钥匙，点制锁交给朋友。也可输入朋友的六位图纸号重建同一把锁。',
       'Forge six teeth, then choose Design and pass it on. Enter a friend’s six digits to rebuild their lock.',
@@ -245,12 +262,12 @@
       'Schmiede sechs Zähne und gib das Spiel weiter. Sechs Ziffern stellen ein Schloss wieder her.',
       'Crea seis dientes y pasa la llave. Seis cifras recrean la cerradura.',
       'Crie seis dentes e passe adiante. Seis dígitos recriam uma fechadura.',
-      "Đào sáu răng, sau đó chọn thiết kế và truyền nó đi. Nhập sáu số của bạn để tái tạo khóa của họ.",
-      "Altı diş yap, sonra Tasarım'ı seç ve onu aktar. Arkadaşınızın kilidini yeniden oluşturmak için altı rakamını girin.",
-      "Buat enam gigi, lalu pilih Desain dan serahkan. Masukkan enam digit teman untuk membangun kembali kunci mereka.",
+      "Rèn chìa sáu răng rồi nhấn Tạo khóa để đố bạn. Nhập mã sáu chữ số của bạn mình để dựng lại cùng ổ khóa.",
+      "Altı dişi şekillendir. Kilit yap’a basıp arkadaşına ver. Arkadaşının kilidini kurmak için altı haneli kodunu gir.",
+      "Tempa enam gigi kunci, lalu ketuk Buat gembok untuk menantang teman. Masukkan kode enam digit temanmu untuk membuat gembok yang sama.",
       "錘出六齒鑰匙，點制鎖交給朋友。也可輸入朋友的六點陣圖紙號重建同一把鎖。",
-      "Выковывайте шесть зубов, затем выбирайте Дизайн и передайте его. Введите шестизначный код друга, чтобы восстановить его замок.",
-      "Forgia sei denti, poi scegli Design e passalo a qualcun altro. Inserisci le sei cifre di un amico per ricostruire il suo blocco.",
+      "Выкуйте шесть зубцов, нажмите «Свой замок» и передайте задачу другу. Введите шестизначный код друга, чтобы повторить его замок.",
+      "Forgia sei denti e tocca Crea serratura per sfidare un amico. Inserisci il suo codice di sei cifre per ricreare la stessa serratura.",
     ],
     tap: [
       '横划一齿，把一格铁敲到隔壁。让齿顶对准圆点。',
@@ -261,14 +278,14 @@
       'Schiebe Eisen zum Nachbarn und triff die Punkte.',
       'Pasa hierro al lado y alinea las puntas.',
       'Passe ferro ao lado e alinhe as pontas.',
-      "Đưa sắt cho hàng xóm. Đặt các đầu vào các chấm.",
-      "Komşuya demir at. Sonları noktalarla doğrula.",
-      "Bersihkan besi ke tetangga. Jajarkan ujungnya dengan titik-titiknya.",
+      "Vuốt ngang để dồn sắt sang răng bên. Khớp đầu răng với chấm.",
+      "Demiri yan dişe kaydır. Uçları noktalarla hizala.",
+      "Geser besi ke gigi sebelah. Cocokkan ujungnya dengan titik.",
       "橫劃一齒，把一格鐵敲到隔壁。讓齒頂對準圓點。",
-      "Перетащить железо к соседу. Выравнивайте кончики с точками.",
-      "Swipe ferro a un vicino. Allineare le punte con i punti.",
+      "Сдвиньте металл на соседний зубец. Совместите кончики с точками.",
+      "Sposta il ferro su un dente vicino. Allinea le punte ai pallini.",
     ],
-    flip: ['翻面', 'Flip', '裏返す', '뒤집기', 'Retourner', 'Wenden', 'Girar', 'Virar', "Lật", "Dönüştür", "Ke dinding", "翻面", "Флип", "Capovolgi"],
+    flip: ['翻面', 'Flip', '裏返す', '뒤집기', 'Retourner', 'Wenden', 'Girar', 'Virar', "Lật", "Çevir", "Balik", "翻面", "Перевернуть", "Capovolgi"],
     dual: [
       '翻面检查另一组锁销。两面都要对齐。',
       'Flip to check the other pins. Align both faces.',
@@ -278,12 +295,12 @@
       'Wende den Schlüssel. Beide Seiten müssen passen.',
       'Gira la llave. Alinea ambas caras.',
       'Vire e alinhe os dois lados.',
-      "Lật để kiểm tra các đầu nối khác. Đặt hai mặt thẳng hàng.",
-      "Diğer pinleri kontrol etmek için çevir. İki yüzünü de doğrultun.",
-      "Flip untuk memeriksa pin lainnya. Jaga kedua wajah.",
+      "Lật xem các chốt còn lại. Cả hai mặt đều phải khớp.",
+      "Diğer pimler için anahtarı çevir. İki yüzü de hizala.",
+      "Balik kunci untuk melihat pin lain. Kedua sisi harus pas.",
       "翻面檢查另一組鎖銷。兩面都要對齊。",
-      "Перевернуть, чтобы проверить другие выводы. Выравнить обе стороны.",
-      "Capovolgi per controllare gli altri pin. Allineare entrambe le facce.",
+      "Переверните ключ. Штифты должны совпасть с обеих сторон.",
+      "Capovolgi la chiave e controlla i perni su entrambe le facce.",
     ],
     stuck: [
       '红点卡住了，按箭头改齿高。',
@@ -294,14 +311,14 @@
       'Rot klemmt. Passe die Zähne an.',
       'Los rojos se atascan. Ajusta los dientes.',
       'Os vermelhos emperram. Ajuste os dentes.',
-      "Đầu đạn đỏ bị kẹt. Điều chỉnh răng.",
-      "Kırmızı iğneler sıkışıp kaldı. Dişlerini düzelt.",
-      "Pin merah terkunci. Setel gigi.",
+      "Chốt đỏ bị kẹt. Dùng mũi tên chỉnh độ cao răng.",
+      "Kırmızı pimler takıldı. Oklarla dişleri ayarla.",
+      "Pin merah tersangkut. Atur tinggi gigi dengan panah.",
       "紅點卡住了，按箭頭改齒高。",
-      "Красные штифты застряли. Настроить зубы.",
-      "Perni rossi bloccati. Regolare i denti.",
+      "Красные штифты застряли. Измените высоту зубцов стрелками.",
+      "I perni rossi sono bloccati. Regola i denti con le frecce.",
     ],
-    open: ['试锁', 'Test key', '開ける', '열기', 'Essayer', 'Testen', 'Probar', 'Testar', "Khóa thử", "Test anahtarı", "Kunci Uji", "試鎖", "Тестовый ключ", "Chiave di prova"],
+    open: ['试锁', 'Test key', '開ける', '열기', 'Essayer', 'Testen', 'Probar', 'Testar', "Thử chìa", "Dene", "Coba kunci", "試鎖", "Проверить", "Prova"],
     blueprint: ['图纸号', 'Code', '設計番号', '설계 번호', 'Code', 'Code', 'Código', 'Código', "Mã", "Kod", "Kode", "圖紙號", "Код", "Codice"],
     ready: [
       '都对齐了，试着转动钥匙。',
@@ -312,12 +329,12 @@
       'Alles passt. Teste den Schlüssel.',
       'Todo listo. Prueba la llave.',
       'Tudo certo. Teste a chave.',
-      "Tất cả đều xếp hàng. Thử chìa khóa xem.",
-      "Hepsi sıralanmış. Anahtarı dene.",
-      "Semua berbaris. Coba kuncinya.",
+      "Đã khớp rồi. Thử xoay chìa nhé.",
+      "Pimler hizalandı. Anahtarı dene.",
+      "Semua sudah pas. Coba putar kunci.",
       "都對齊了，試著轉動鑰匙。",
-      "Все в порядке. Попробуй ключ.",
-      "Tutti allineati. Prova la chiave.",
+      "Всё совпало. Попробуйте повернуть ключ.",
+      "Tutto allineato. Prova a girare la chiave.",
     ],
     invalid: [
       '填六位 1 到 5 的数字，总和为 18，不能全是 3。',
@@ -328,12 +345,12 @@
       'Sechs Ziffern von 1 bis 5 mit Summe 18. Nicht nur Dreien.',
       'Seis dígitos de 1 a 5 que sumen 18, sin repetir solo el 3.',
       'Seis dígitos de 1 a 5 que somem 18, sem usar só 3.',
-      "Nhập sáu con số từ 1 đến 5, tổng cộng là 18. Ít nhất một phải khác với 3.",
-      "Altı rakamı girin 1 iki 5 toplama 18. En azından bir tanesinin 3'ten farklı olması gerekir.",
-      "Masukkan enam digit dari 1 sampai 5 total 18. Setidaknya satu harus berbeda dari 3.",
+      "Nhập sáu chữ số từ 1 đến 5 có tổng là 18. Không dùng sáu số 3.",
+      "1 ile 5 arasında altı rakam gir. Toplam 18 olsun. Hepsi 3 olamaz.",
+      "Masukkan enam digit dari 1 hingga 5 dengan jumlah 18. Tidak boleh semuanya 3.",
       "填六位 1 到 5 的數字，總和為 18，不能全是 3。",
-      "Введите шесть цифр от 1 до 5, в общей сложности 18. По крайней мере, одно из них должно отличаться от 3.",
-      "Inserisci sei cifre da 1 a 5 per un totale di 18. Almeno uno deve essere diverso da 3.",
+      "Введите шесть цифр от 1 до 5 с суммой 18. Шесть троек не подходят.",
+      "Inserisci sei cifre da 1 a 5 per una somma di 18. Non possono essere tutte 3.",
     ],
     forge: [
       '先敲出你喜欢的齿形，制成新锁。',
@@ -344,12 +361,12 @@
       'Schmiede dein Muster und baue ein Schloss.',
       'Forja tu diseño y crea una cerradura.',
       'Forje o desenho e crie a fechadura.',
-      "Đập búa vào hình vẽ rồi làm khóa.",
-      "Modelini vur, sonra kilidi yap.",
-      "Hammer pola Anda, kemudian membuat kunci.",
+      "Rèn các răng theo ý bạn, rồi tạo ổ khóa mới.",
+      "Dişleri istediğin gibi şekillendir, sonra kilidi yap.",
+      "Tempa pola gigi sesukamu, lalu buat gembok baru.",
       "先敲出你喜歡的齒形，製成新鎖。",
-      "Выбить свой рисунок, а затем сделать замок.",
-      "Martella il tuo modello, quindi fai la serratura.",
+      "Задайте форму зубцов и создайте свой замок.",
+      "Forgia i denti come vuoi e crea una nuova serratura.",
     ],
     blocked: [
       '每齿最少一格，最多五格。',
@@ -360,13 +377,15 @@
       'Ein bis fünf Einheiten je Zahn.',
       'Cada diente tiene entre una y cinco unidades.',
       'Cada dente tem de uma a cinco unidades.',
-      "Mỗi răng chứa từ một đến năm đơn vị.",
-      "Her diş bir ila beş birim tutar.",
-      "Setiap gigi memiliki satu hingga lima unit.",
+      "Mỗi răng cao từ một đến năm ô.",
+      "Her diş bir ila beş kare yüksekliğinde olmalı.",
+      "Tinggi tiap gigi harus satu hingga lima kotak.",
       "每齒最少一格，最多五格。",
-      "Каждый зуб содержит от одной до пяти единиц.",
-      "Ogni dente contiene da una a cinque unità.",
+      "Высота зубца от одной до пяти клеток.",
+      "Ogni dente deve essere alto da uno a cinque quadretti.",
     ],
+    hammerCount: ['锤数', 'Strikes', '打数', '두드린 횟수', 'Coups', 'Schläge', 'Golpes', 'Golpes', 'Số nhát', 'Vuruş', 'Pukulan', '錘數', 'Число ударов', 'Colpi'],
+    minimum: ['最少', 'Minimum', '最短', '최소', 'Minimum', 'Minimum', 'Mínimo', 'Mínimo', 'Ít nhất', 'En az', 'Minimal', '最少', 'Минимум', 'Minimo'],
     remaining: [
       '最少还需',
       'Moves left',
@@ -376,12 +395,12 @@
       'Noch nötig',
       'Mínimo restante',
       'Mínimo restante',
-      "Đi sang trái",
-      "Sola hareket et",
-      "Pindah ke kiri",
+      "Còn ít nhất",
+      "Kalan en az",
+      "Minimal tersisa",
       "最少還需",
-      "Движение влево",
-      "Si sposta a sinistra",
+      "Осталось минимум",
+      "Minimo rimasto",
     ],
     historyKeys: [
       '最近的图纸',
@@ -393,10 +412,10 @@
       'Códigos recientes',
       'Códigos recentes',
       "Mã gần đây",
-      "Son Kodlar",
+      "Son kodlar",
       "Kode terbaru",
       "最近的圖紙",
-      "Последние коды",
+      "Недавние коды",
       "Codici recenti",
     ],
   };
@@ -619,13 +638,8 @@
     );
   }
   const saveKey = 'boopland:' + slug + ':v1';
-  let book = { level: 0, stars: {}, list: [], draft: null },
-    blocked = false;
-  try {
-    let data = JSON.parse((F?.storage ?? localStorage).getItem(saveKey));
-    if (data && Array.isArray(data.list) && data.stars) Object.assign(book, data);
-  } catch {}
-  let level = F?.pick(count) ?? clamp(book.level | 0, 0, count - 1),
+  let book, blocked = false;
+  let level = 0,
     free = false,
     S,
     U = {},
@@ -642,159 +656,55 @@
     drawScale = 1,
     currentFrame = 0;
   const now = () => performance.now();
-  // Only archived drafts carry their own undo tail. Keep the original v1
-  // document shape for the open work and skip a broken entry in isolation.
-  const isIndex = (x, n) => Number.isInteger(x) && x >= 0 && x < n;
-  const draftKey = (n, blank) => (blank ? 'free' : 'main-' + n);
-  function usable(d) {
-    return (
-      !!d &&
-      isIndex(d.level, count) &&
-      typeof d.free === 'boolean' &&
-      !(story && d.free) &&
-      d.S &&
-      typeof d.S === 'object' &&
-      isIndex(d.paletteIndex, 5) &&
-      app.valid(d.S, d.level, d.free)
-    );
-  }
-  function cleanTail(t, d) {
-    if (!Array.isArray(t) || !usable(d)) return [];
-    return t
-      .slice(-48)
-      .filter(x => Array.isArray(x) && x.length === 2 && usable({ ...d, S: x[0], paletteIndex: x[1] }));
-  }
-  function shortTail() {
-    let budget = serial === 455 ? 70000 : 24000,
-      from = history.length;
-    while (from > 0) {
-      const size = JSON.stringify(history[from - 1]).length;
-      if (size > budget && from < history.length) break;
-      from--;
-      budget -= size;
-    }
-    return history.slice(from);
-  }
-  function restoreBook() {
-    const object = o => !!o && typeof o === 'object' && !Array.isArray(o);
-    const prior = object(book.folders) ? book.folders : {};
-    if (!object(book.stars)) book.stars = {};
-    book.stars = Object.fromEntries(
-      Object.entries(book.stars).filter(
-        ([k, v]) => isIndex(+k, count) && Number.isInteger(v) && v > 0 && v <= 3,
-      ),
-    );
-    if (!isIndex(book.level, count)) book.level = 0;
-    if (!isIndex(level, count)) level = book.level;
-    if (!usable(book.draft)) book.draft = null;
-    book.trail = cleanTail(book.trail, book.draft);
-    book.list = book.list.filter(usable).slice(0, 12);
-    if (book.plates)
-      book.plates = Object.fromEntries(
-        Object.entries(book.plates).filter(([k, d]) => usable(d) && d.level === +k),
-      );
-    if (book.traces && !object(book.traces)) book.traces = {};
-    const saved = {};
-    for (let d of [prior.main, prior.free])
-      if (usable(d)) saved[draftKey(d.level, d.free)] = { draft: d, trail: [] };
-    for (let entry of Object.values(book.pages || {})) {
-      const d = entry?.draft;
-      if (usable(d)) saved[draftKey(d.level, d.free)] = { draft: d, trail: cleanTail(entry.trail, d) };
-    }
-    if (book.draft) delete saved[draftKey(book.draft.level, book.draft.free)];
-    book.pages = saved;
-    delete book.folders;
-  }
-  // A tab that navigates away must never publish its stale copy over a newer
-  // session. For an explicit edit, the latest edit owns this one canvas only.
-  let lastPublished = null;
-  function blendDisk(other) {
-    if (!other || !Array.isArray(other.list) || !other.stars) return;
-    for (let [i, score] of Object.entries(other.stars))
-      if (isIndex(+i, count) && [1, 2, 3].includes(score)) book.stars[i] = max(score, book.stars[i] || 0);
-    const unique = new Set();
-    book.list = [...book.list.slice(0, 1), ...other.list.filter(usable), ...book.list.slice(1)]
-      .filter(item => {
-        const str = JSON.stringify(item);
-        if (unique.has(str)) return false;
-        unique.add(str);
-        return true;
-      })
-      .slice(0, 12);
-    if (serial === 442 && other.plates) {
-      book.plates ??= {};
-      for (const [i, d] of Object.entries(other.plates))
-        if (usable(d) && d.level === +i && (free || +i !== level || !book.plates[i])) book.plates[i] = d;
-    }
-    if (serial === 466 && other.traces) book.traces = { ...other.traces, ...book.traces };
-    if (serial === 463 && Array.isArray(other.codes))
-      book.codes = Array.from(
-        new Set([...(Array.isArray(book.codes) ? book.codes : []), ...other.codes]),
-      ).slice(0, 6);
-    for (const entry of [...Object.values(other.pages || {}), other]) {
-      const d = entry?.draft;
-      if (!usable(d) || draftKey(level, free) === draftKey(d.level, d.free)) continue;
-      book.pages[draftKey(d.level, d.free)] = { draft: d, trail: cleanTail(entry.trail, d) };
-    }
-    if (free && isIndex(other.level, count)) book.level = other.level;
-  }
-  function publishWithoutConflict(passive) {
-    if (F || !lastPublished) return true;
-    try {
-      const disk = localStorage.getItem(saveKey);
-      if (disk === lastPublished) return true;
-      if (passive) return false;
-      if (disk) blendDisk(JSON.parse(disk));
-    } catch {}
-    return true;
-  }
-  function publish(text) {
-    (F?.storage ?? localStorage).setItem(saveKey, text);
-    lastPublished = text;
-    blocked = false;
-  }
-
-  function writeBook() {
-    // On a very small quota retry without *serialized* undo stacks only.
-    // The open session keeps its history even when persistence is unavailable.
-    try {
-      publish(JSON.stringify(book));
-    } catch {
-      try {
-        publish(JSON.stringify(book, (k, v) => (k === 'trail' ? undefined : v)));
-      } catch {
-        blocked = true;
-      }
-    }
+  let journal, future = [], beforeChange = null;
+  function restoreBook(seed) {
+    journal = window.BooplandWorkshopBook({
+      storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+      key: saveKey, serial, count, story, valid: app.valid,
+    }, seed);
+    book = journal.book;
+    level = F?.pick(count) ?? book.level;
   }
   function persist(passive = false) {
-    if (!S || active !== null || !publishWithoutConflict(passive)) return;
-    if (!free) book.level = level;
-    book.draft = { level, free, S: clone(S), paletteIndex };
-    book.trail = shortTail();
-    writeBook();
-  }
-  function park() {
-    if (!S) return;
-    persist();
-    book.pages[draftKey(level, free)] = { draft: book.draft, trail: book.trail };
+    if (!S || active !== null || app.immediate?.() || app.review?.()) return;
+    if (beforeChange) {
+      if (beforeChange[1] !== paletteIndex || JSON.stringify(beforeChange[0]) !== JSON.stringify(S)) {
+        history.push(beforeChange);
+        if (history.length > 48) history.shift();
+        future.length = 0;
+      }
+      beforeChange = null;
+    }
+    const draft = { level, free, S: clone(S), paletteIndex };
+    blocked = !journal.save(draft, history, future, passive);
   }
   function remember() {
-    history.push([clone(S), paletteIndex]);
-    if (history.length > 48) history.shift();
+    beforeChange ??= [clone(S), paletteIndex];
   }
   function resume() {
     U = {};
     if (app.resume) app.resume();
   }
-  function undo() {
-    if (active !== null) return;
-    if (app.review?.()) return app.reviewUndo?.();
-    if (!history.length) return;
-    [S, paletteIndex] = history.pop();
+  function travel(from, to) {
+    if (active !== null || !from.length) return;
+    to.push([clone(S), paletteIndex]);
+    if (to.length > 48) to.shift();
+    [S, paletteIndex] = from.pop();
     lastFlash = '';
     resume();
     commit();
+  }
+  function undo() {
+    if (active !== null) return;
+    if (app.review?.()) return app.reviewUndo?.();
+    if (app.deskUndo?.()) return;
+    travel(history, future);
+  }
+  function redo() {
+    if (active !== null) return;
+    if (app.review?.()) return app.reviewRedo?.();
+    if (app.deskRedo?.()) return;
+    travel(future, history);
   }
   function refresh() {
     if (!S) return;
@@ -802,11 +712,14 @@
     $('pick').textContent = (free ? t('free') : t('menu') + ' ' + (level + 1) + ' / ' + count) + ' ▾';
     $('branch').textContent = t(!story && free ? 'regular' : 'branch');
     $('points').textContent = free ? '✧' : stars(book.stars[level] || 0);
-    $('session').textContent = F?.saveNote || '';
+    const note = F?.saveNote || (blocked ? window.BooplandI18n.t('common.sessionOnly') : '');
+    if ($('session').textContent !== note) $('session').textContent = note;
+    canvas.setAttribute('aria-description', t('keys'));
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = app.status?.() || '';
     const review = app.review?.();
     $('undo').disabled = review ? !app.reviewCanUndo?.() : !history.length;
+    $('redo').disabled = review ? !app.reviewCanRedo?.() : !future.length;
     $('reset').disabled = !!review;
     $('pick').disabled = !!review;
     $('branch').disabled = !!review;
@@ -846,20 +759,17 @@
     mutate(() => (paletteIndex = (paletteIndex + 1) % palette.length));
   }
   function start(i = level, blank = false, recover = false) {
-    if (recover) i = clamp(book.draft?.level ?? i, 0, count - 1);
-    active = null;
-    history = [];
+    journal.sync();
+    if (recover && book.draft) i = book.draft.level;
+    const page = journal.page(i, blank);
+    active = beforeChange = null;
+    history = page ? clone(page.trail) : [];
+    future = page ? clone(page.redo) : [];
     lastFlash = '';
-    level = i;
+    level = page?.draft.level ?? i;
     free = blank;
-    paletteIndex = i % 5;
-    S = app.init();
-    delete book.pages[draftKey(i, blank)];
-    if (recover && book.draft && book.draft.level === i && book.draft.free === blank) {
-      S = clone(book.draft.S);
-      paletteIndex = book.draft.paletteIndex | 0;
-      history = (book.trail || []).slice();
-    }
+    paletteIndex = page?.draft.paletteIndex ?? level % 5;
+    S = page ? clone(page.draft.S) : app.init();
     resume();
     commit();
   }
@@ -917,6 +827,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      app.keyArt();
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -944,7 +859,8 @@
     active = null;
     if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
     if (gesture && !app.committed?.()) {
-      [S, paletteIndex, history] = gesture;
+      [S, paletteIndex] = gesture;
+      beforeChange = null;
       gesture = null;
       app.abort?.();
       resume();
@@ -963,7 +879,7 @@
       canvas.setPointerCapture(e.pointerId);
       active = e.pointerId;
       lastFlash = '';
-      gesture = app.review?.() || app.immediate?.() ? null : [clone(S), paletteIndex, history.slice()];
+      gesture = app.review?.() || app.immediate?.() ? null : [clone(S), paletteIndex];
       app.down?.(x, y);
     } else if (active !== null) {
       if (e.type === 'pointermove') app.move?.(x, y);
@@ -1029,17 +945,10 @@
     sheet.append(element('p', t('desc')), element('p', t('guide')));
     if (text.extra) sheet.append(element('p', t('extra')));
     if (text.rules) sheet.append(element('h2', t('branch')), element('p', t('rules')));
-    sheet.append(button(t('resume'), close, 'prime'));
+    sheet.append(element('p', t('keys'), 'keys'), button(t('resume'), close, 'prime'));
   }
   function visit(i, blank = false) {
-    if (i === level && blank === free) return;
-    park();
-    const entry = book.pages[draftKey(i, blank)];
-    if (entry && entry.draft.level === i) {
-      book.draft = entry.draft;
-      book.trail = entry.trail;
-      start(i, blank, true);
-    } else start(i, blank);
+    if (i !== level || blank !== free) start(i, blank);
   }
   function openCopy(item) {
     visit(item.level, item.free);
@@ -1052,6 +961,7 @@
     commit();
   }
   function menu() {
+    journal.sync();
     panel(t('menu'), menu);
     const grid = element('div', '', 'grid');
     for (let i = 0; i < count; i++) {
@@ -1064,14 +974,18 @@
         i === level && !free ? 'on' : '',
       );
       if (story && i && !book.stars[i - 1]) b.disabled = true;
-      if (book.pages[draftKey(i, false)]?.trail.length) {
+      if (i === level && !free) b.setAttribute('aria-current', 'true');
+      const saved = journal.page(i, false);
+      if (saved?.trail.length || saved?.redo.length) {
         b.classList.add('draft');
         b.title = t('draft');
+        b.setAttribute('aria-label', t('draft') + ' · ' + (i + 1) + ' · ' + stars(book.stars[i] || 0));
       }
       b.append(element('small', stars(book.stars[i] || 0)));
       grid.append(b);
     }
     sheet.append(grid);
+    grid.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
     if (!story)
       sheet.append(
         button(
@@ -1138,6 +1052,7 @@
     persist();
   }
   function album() {
+    journal.sync();
     panel(t('album'), album);
     const list = element('div', '', 'gallery');
     book.list.forEach((item, j) => {
@@ -1292,6 +1207,16 @@
         face: a.every((x, i) => x === g[i] || !pin(i)),
         correct: a.filter((x, i) => x === g[i]).length,
       };
+    }
+    function validMode(s, i, blank) {
+      if (!blank) return !s.edit && (i >= 12 || !s.flip);
+      if (s.edit) return !s.flip && s.target.every(x => x === 3);
+      return s.target.some(x => x !== 3);
+    }
+    function reachable(s) {
+      // A strike changes the minimum distance to a flat key by exactly one.
+      const extra = s.moves - distance(s.a, s.a.map(() => 3));
+      return extra >= 0 && extra % 2 === 0;
     }
     function possible(a, i, j) {
       return i >= 0 && j >= 0 && i < a.length && j < a.length && a[i] > 1 && a[j] < 5;
@@ -1524,7 +1449,13 @@
       let field = element('input'),
         p = element('p', t('invalid'));
       field.type = 'text';
-      field.maxLength = 6;
+      // Validate the complete paste. A longer value must not open another lock.
+      field.autocomplete = 'off';
+      field.spellcheck = false;
+      field.addEventListener('input', () => {
+        p.style.color = '';
+        field.removeAttribute('aria-invalid');
+      });
       field.inputMode = 'numeric';
       field.value = (S.edit ? S.a : S.target).join('');
       field.style.cssText =
@@ -1539,6 +1470,7 @@
             const x = readCode(field.value);
             if (!x) {
               p.style.color = red;
+              field.setAttribute('aria-invalid', 'true');
               field.select();
               return;
             }
@@ -1549,7 +1481,10 @@
         ),
       );
       field.addEventListener('keydown', e => {
-        if (e.key === 'Enter') sheet.querySelector('.prime').click();
+        if (e.key === 'Enter' && !e.repeat && !e.isComposing && e.keyCode !== 229) {
+          e.preventDefault();
+          sheet.querySelector('.prime').click();
+        }
       });
       if (Array.isArray(book.codes) && book.codes.length) {
         sheet.append(element('small', t('historyKeys')));
@@ -1563,11 +1498,36 @@
             );
       }
     }
+    let selectedTooth = 0;
     return {
       init: () => {
         const target = free ? range(6, () => 3) : patterns[level],
           a = target.map(() => 3);
         return { target: [...target], a, moves: 0, par: distance(a, target), flip: false, edit: free };
+      },
+      key(k, shift) {
+        if (U.win) return false;
+        const i = Number(k) - 1;
+        selectedTooth = min(selectedTooth, S.a.length - 1);
+        if (i >= 0 && i < S.a.length) selectedTooth = i;
+        else if (k === 'arrowleft' || k === 'arrowright') {
+          const dir = k === 'arrowleft' ? -1 : 1;
+          if (shift) playAt(tx(selectedTooth) + dir * pitch() * 0.24, 388);
+          else selectedTooth = clamp(selectedTooth + dir, 0, S.a.length - 1);
+        } else if (k === 'f' && dual()) useTool(0);
+        else if (k === 'h' && !S.edit) useTool(dual() ? 1 : 0);
+        else if (k === 'b' && free) {
+          useTool(dual() ? 2 : 1);
+          const field = sheet.querySelector('input');
+          field.focus({ preventScroll: true });
+          field.select();
+        }
+        else return false;
+        return true;
+      },
+      keyArt() {
+        if (U.win) return;
+        S.a.forEach((_, i) => keyMark(tx(i), 344, i + 1, i === min(selectedTooth, S.a.length - 1)));
       },
       draw: render,
       down(x, y) {
@@ -1606,6 +1566,7 @@
       },
       tip: () =>
         t(S.edit ? 'forge' : match().ready ? 'ready' : U.test ? 'stuck' : match().face ? 'dual' : 'tap'),
+      feedback: () => t('hammerCount') + ' ' + S.moves + ' · ' + t('minimum') + ' ' + S.par,
       status: () => (S.edit ? S.a.join(' ') : '⚒ ' + S.moves + ' / ' + S.par),
       tools: () => [
         [
@@ -1620,9 +1581,10 @@
               ? cycle
               : clue,
           S.flip,
+          !!U.win,
         ],
-        ...(dual() ? [['hint', clue]] : []),
-        ...(free ? [['blueprint', code]] : []),
+        ...(dual() ? [['hint', clue, false, !!U.win]] : []),
+        ...(free ? [['blueprint', code, false, !!U.win]] : []),
       ],
       button: () => (S.edit ? 'branch' : 'open'),
       go() {
@@ -1645,8 +1607,10 @@
               a.every(x => Number.isInteger(x) && x >= 1 && x <= 5) &&
               a.reduce((x, y) => x + y) === 3 * n,
           ) &&
-          Number.isInteger(s.moves) &&
-          s.moves >= 0 &&
+          typeof s.flip === 'boolean' && typeof s.edit === 'boolean' &&
+          validMode(s, i, blank) &&
+          Number.isSafeInteger(s.moves) &&
+          reachable(s) &&
           Number.isInteger(s.par) &&
           s.par >= 0 &&
           s.par ===
@@ -1675,6 +1639,37 @@
     if (active === null) album();
   };
   $('undo').onclick = undo;
+  $('redo').onclick = redo;
+  const useTool = index => $('extras').children[index]?.click();
+  function playAt(x, y, toX = x, toY = y) {
+    active = -1;
+    lastFlash = '';
+    app.down?.(x, y);
+    if (toX !== x || toY !== y) app.move?.(toX, toY);
+    active = null;
+    app.up?.(toX, toY, false);
+    commit();
+  }
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 13, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.8);
+    label(x, y + 0.5, String(key), 18, selected ? '#fff9e6' : ink);
+  }
+  const redrawDialog = window.BooplandWorkshopKeys({
+    dialog, sheet, canvas, request, view: () => view?.(),
+    press(key, shift) {
+      if (active !== null) return false;
+      if (key === 'enter') {
+        $('main').click();
+        return true;
+      }
+      return app.key(key, shift);
+    },
+    cancel() {
+      if (active === null) return false;
+      abortGesture();
+      return true;
+    },
+  });
   $('reset').onclick = () => {
     if (active === null) {
       if (app.review?.()) return;
@@ -1696,7 +1691,7 @@
   };
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    redrawDialog();
     request();
   });
   window.addEventListener('pagehide', () => {

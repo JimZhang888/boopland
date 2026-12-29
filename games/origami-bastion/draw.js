@@ -183,5 +183,5 @@ const Stage=(()=>{
       }
     });
   }
-  return {paint,preview,fx,fold:i=>{if(!calm.matches)folds.set(i,0);},clear:()=>{events.length=0;folds.clear();}};
+  return {paint,preview,fx,calm,busy:()=>events.length>0,fold:i=>{if(!calm.matches)folds.set(i,0);},clear:()=>{events.length=0;folds.clear();}};
 })();

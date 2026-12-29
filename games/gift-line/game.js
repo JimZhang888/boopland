@@ -275,6 +275,16 @@
     +code[20] - 1,
   ];
   view.creator = {
+    control(row, key, label) {
+      const i = +key, name = j => label('pet', j);
+      const describe = v => v < 0 ? label('empty') : name(v % 3) + ' · ' + name(3 + Math.floor(v / 3));
+      if (i === 19) return [name(6) + ' · ' + (row[4] < 0 ? label('empty') : row[4] + 1)];
+      if (i < 9) return [label('tile') + ' ' + (i + 1) + ' · ' + describe(row[0][i]) + (i === row[4] ? ' · ' + name(6) : '')];
+      if (i === 9) return [name(7) + ' · ' + describe(row[1])];
+      const gift = i < 13, j = gift ? i - 10 : i - 13;
+      return [name(gift ? 8 : 9) + ' ' + (j + 1) + ' · ' + describe(row[gift ? 2 : 3][j])];
+    },
+    metric: 'duel',
     height: 379,
     code: row =>
       'P' + row[0].map(v => v + 1).join('') + row[1] + row[2].join('') + row[3].join('') + (row[4] + 1),

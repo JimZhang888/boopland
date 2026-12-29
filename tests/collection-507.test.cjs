@@ -439,6 +439,24 @@ for (let { slug, n } of [484, 493, 495, 496, 502, 505, 506, 507].map((n) => ({
         }
         assert.equal(m.printGrade(a, d, ops).score, 3);
         assert.ok(m.printGrade(b, d, ops).score < 3);
+        // A narrow brush along the indicated route must reach both tips.
+        // Wet paper printed around the wrong fold must still miss the targets.
+        const render = (path) => {
+          const paper = m.paper();
+          for (const op of path) m.apply(paper, op);
+          return m.printGrade(paper, d, path);
+        };
+        assert.equal(render(ops.map(([tool, size, points]) => [tool, tool === 0 ? 3 : size, points])).score, 3);
+        const tilted = ops.map(([tool, size, p]) => [tool, size, tool === -2 ? (p === 1 ? -1 : 1) : p]);
+        assert.ok(render(tilted).score < 3);
+        if (i === 12) {
+          // Coordinates recorded in a 568 × 320 browser. Rounding between
+          // vertices should not turn an accurate two-print solution into one star.
+          const trace = ops.slice();
+          trace[3] = [0, 5, [[52,65],[48,71],[43,76],[39,82],[32,83],[25,83],[19,84],
+            [19,78],[21,72],[22,66],[28,64],[34,63],[40,62]]];
+          assert.equal(render(trace).score, 3);
+        }
       } else if (n === 506) {
         assert.equal(m.noSwitchRoute(d), false);
         for (const b of d.boards) {

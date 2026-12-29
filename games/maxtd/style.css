@@ -53,7 +53,7 @@ button.secondary-button { min-height: 44px; border-color: var(--line); backgroun
 .tiny-label { color: var(--muted); font-size: 12px; font-weight: 600; }
 @media (hover:hover) {
   button:enabled:hover, a:hover { background-color: #e9e5d5; }
-  .unit-card:enabled:hover { transform: translateY(-2px); background-color: #fff5d9; border-color: #b6a579; }
+  .unit-card:enabled:hover { background-color: #fff5d9; border-color: #b6a579; }
   button.primary-button.paused:hover { background-color: #885338; }
 }
 
@@ -196,7 +196,7 @@ html[lang="zh-CN"] .masthead .brand-title { font: 400 32px/1 var(--hand); }
 
 /* Journal pages keep the exit and close action together even while scrolling. */
 dialog.modal {
-  width: min(440px, 94vw); max-width: none; max-height: 92vh; max-height: 92dvh;
+  width: min(440px, 94vw); max-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right)); max-height: 92vh; max-height: min(92dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   color: var(--ink); background-color: var(--ivory); border: 1px solid #c9b795; border-radius: 13px 18px 12px 17px;
   padding: 0 clamp(16px, 3vw, 30px) 24px; box-shadow: 0 9px 36px #473e2840;
   overscroll-behavior: contain; scrollbar-width: thin; text-align: center;
@@ -270,4 +270,34 @@ dialog.manual-modal { width: min(720px, 95vw); }
 
 @media (max-width: 480px) {
   :root:lang(vi) .masthead .brand-title { font: bold 15px/1.1 Georgia, serif; letter-spacing: normal; }
+}
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+
+@media (max-height: 690px) {
+  #gameover-dialog { padding-bottom: 10px; }
+  #gameover-dialog .dialog-head { padding-block: 0; margin-bottom: 5px; }
+  .gameover-modal .last-stand { height: 76px; padding-bottom: 12px; margin-block: 5px 10px; }
+  .gameover-modal h2 { font-size: 18px; margin: 5px 0; }
+  .gameover-stats { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 4px; align-items: start; margin-block: 8px; padding: 7px 3px; }
+  .gameover-stats strong { font-size: 21px; }
+  .gameover-stats div { line-height: 1.25; }
+  #final-message { margin: 0; line-height: 1.35; }
+  #play-again-btn { margin-top: 10px; }
+  #inspect-btn { margin-top: 3px; }
+}
+@media (max-height: 450px) and (min-width: 480px) {
+  #gameover-dialog[open] {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 4px 10px;
+    align-items: center;
+    width: min(540px,95vw);
+    padding: 0 12px 7px;
+  }
+  #gameover-dialog .dialog-head, .gameover-stats, #final-message { grid-column: 1/-1; margin: 0; }
+  #gameover-dialog .tiny-label { grid-column: 2; grid-row: 2; }
+  .gameover-modal .last-stand { grid-column: 1; grid-row: 2/4; height: 62px; width: 100%; padding-bottom: 8px; margin: 0; }
+  .gameover-modal h2 { margin: 0; line-height: 1.18; font-size: 16px; }
+  .gameover-stats { padding-block: 4px; }
+  #play-again-btn, #inspect-btn { margin: 0; padding: 4px 6px; line-height: 1.2; }
 }

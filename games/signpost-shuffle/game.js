@@ -336,6 +336,7 @@
   canvas.addEventListener('lostpointercapture',interrupt);
   canvas.addEventListener('pointercancel',interrupt);
   canvas.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
     if(!editable())return;
     const d=['','ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].indexOf(e.key);
     if(d>0){
@@ -384,6 +385,7 @@
   function show(which) {
     if(!ready)return;
     const change=mode!==which,scroll=$('inside').scrollTop;
+    const focus=which==='maps'&&!change?[...$('inside').querySelectorAll('.maps button')].indexOf(document.activeElement):-1;
     mode=which;cancelDrag();drop=null;lastTime=0;
     cancelAnimationFrame(frame);frame=0;update();
     const content=$('inside');content.replaceChildren();$('bottom').replaceChildren();
@@ -393,7 +395,7 @@
     const art=()=>add('<div class="stamp">'+l.starts.map((_,i)=>sprite(i)).join('')+'</div>');
     if(which==='maps'){
       add(totals());
-      add('<p class="status">'+(window.BooplandFeed?.saveNote??t('mapNote'))+'</p>');
+      add('<p class="status">'+[t('mapNote'),(window.BooplandFeed??window.BooplandStorage)?.saveNote].filter(Boolean).join(' · ')+'</p>');
       for(let chapter=0;chapter<all.length/10;chapter++){
         add('<h3>'+t('ch'+chapter)+'</h3>');
         const grid=document.createElement('div');grid.className='maps';
@@ -440,7 +442,8 @@
     }else{
       art();add(totals());
       add('<p>'+t('par',{n:l.par})+'</p>');
-      if(window.BooplandFeed)add('<p class="status">'+window.BooplandFeed.saveNote+'</p>');
+      const notice=(window.BooplandFeed??window.BooplandStorage)?.saveNote;
+      if(notice)add('<p class="status">'+notice+'</p>');
       link('maps',maps);
       link('reset',()=>play(index));
       link('resume',here,true);
@@ -449,6 +452,10 @@
     if(change&&which==='maps'){
       const target=content.querySelector('[aria-current=true]');
       content.scrollTop=Math.max(0,target.offsetTop-content.offsetTop-content.clientHeight*.45);
+    }else if(focus>=0){
+      const target=content.querySelectorAll('.maps button')[focus];
+      target?.focus({preventScroll:true});
+      target?.scrollIntoView({block:'nearest'});
     }else content.scrollTop=change?0:scroll;
   }
   modal.addEventListener('cancel',e=>{e.preventDefault();leave()});
@@ -467,7 +474,7 @@
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});
   window.addEventListener('pagehide',suspend);
-  window.addEventListener('blur',interrupt);
+  window.addEventListener('blur',suspend);
   window.addEventListener('boopland:languagechange',()=>{
     if(!ready)return;
     if(mode)show(mode);else update();
@@ -475,6 +482,10 @@
   function fit(){
     if(!ready)return;
     cancelDrag();view.resize(l);update();
+    if(mode==='maps'){
+      const target=$('inside').querySelector('.maps button:focus')||$('inside').querySelector('[aria-current=true]');
+      target?.scrollIntoView({block:'nearest'});
+    }
   }
   new ResizeObserver(fit).observe(canvas.parentElement);
   window.addEventListener('resize',fit);

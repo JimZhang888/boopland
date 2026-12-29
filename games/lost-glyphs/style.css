@@ -320,14 +320,15 @@ dialog {
   box-shadow: inset 0 0 0 4px #fff2d6,inset 0 0 0 5px #d4b37d, 0 5px 0 #ab7243,0 10px 30px #4a31154d;
 }
 dialog::backdrop { background: #39332373; backdrop-filter: blur(3px) }
-#modalBody { margin: 18px 0; line-height: 1.75; white-space: pre-line }
+dialog[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto }
+#modalBody { overflow-y: auto; overscroll-behavior: contain; margin: 18px 0; line-height: 1.75; white-space: pre-line }
 #modalActions button { flex: 1 }
 dialog[data-kind="hint"] #modalTitle::before { background-image: url("art/bird.webp"); transform: none }
 dialog[data-kind="reset"] .primary { background-color: #994c32; border-color: #843a2c }
 
 @media (hover:hover) {
   button:enabled:not(.primary):not(.active):hover, a:hover { color: #435739; background-color: #e7edce; border-color: #93a676 }
-  .glyph-btn:hover,.pager button:enabled:hover { transform: translateY(-2px) }
+  .glyph-btn:hover,.pager button:enabled:hover { filter: brightness(.96) saturate(1.12) }
 }
 @media (prefers-reduced-motion:no-preference) {
   button { transition: background-color .15s,transform .16s }
@@ -545,6 +546,7 @@ dialog[data-kind="reset"] .primary { background-color: #994c32; border-color: #8
   .wordrow { flex-direction: row; border-top: none }
   .wordrow select,.control select { flex: 1; width: auto; font-size: 12px; padding: 2px; min-height: 36px }
   .control select { flex: 0 0 50% }
+  .controls:has(#choice-4):is(:lang(ru),:lang(pt)) select { flex-basis: 64% }
   .control label,.sign p { font-size: 11px; margin: 0 }
   .sign + .sign { border-left: 0; padding-left: 0 }
   .signs { flex-direction: column; flex-wrap: nowrap; padding: 2px; gap: 3px }
@@ -582,3 +584,5 @@ nav .active .icon { filter:drop-shadow(0 0 2px #fff1ba) }
 }
 
 .wordrow.duplicate select { border: 2px dashed #a0472b; background-color: #ffeddb; }
+:root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }
+:root:lang(vi) :is(h1, .caption) { font-family: "Palatino Linotype", "Times New Roman", serif; }

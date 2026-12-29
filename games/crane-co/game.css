@@ -26,7 +26,7 @@ a,button{
 }
 button:disabled{cursor:default;opacity:.63}
 button:focus-visible,a:focus-visible{outline:3px solid #477f78;outline-offset:3px}
-@media(hover:hover){button:enabled:hover,a:hover{filter:brightness(.975);transform:translateY(-1px)}}
+@media(hover:hover){button:enabled:hover,a:hover{filter:brightness(.975);}}
 button:enabled:active,a:active,button.pressed{transform:translateY(2px);box-shadow:none}
 .icon{border:none;background:transparent;box-shadow:none;padding:6px;font-size:14px;border-radius:50px}
 .icon:hover{background:#efe1c3}
@@ -171,8 +171,10 @@ svg.earned,.total svg{color:#ae6c21;fill:#ffcd58}
   #stick{width:78px;height:78px}
   #liftPanel{gap:7px}
   #controls.magnet #stick{width:74px;height:74px}
+  #controls.magnet{gap:7px;padding-inline:6px}
+  #controls.magnet #liftPanel{gap:5px}
   #act{min-width:65px;font-size:14px}
-  #tool{min-width:55px;font-size:12px}
+  #tool{min-width:61px;font-size:12px}
   #select span{font-size:12px}
   .stats{font-size:15px}
   #lives svg{width:17px}
@@ -217,7 +219,7 @@ svg.earned,.total svg{color:#ae6c21;fill:#ffcd58}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-:root:not(:lang(zh-CN)):not(:lang(ja)):not(:lang(ko)) :is(h1,h2){font-family:Georgia,serif;letter-spacing:0}
+:root:not(:lang(zh-CN), :lang(ja), :lang(ko)) :is(h1,h2){font-family:Georgia,serif;letter-spacing:0}
 .sheet{display:flex;flex-direction:column;max-height:calc(100dvh - 30px)}
 #content{min-height:0;overflow:auto;overscroll-behavior:contain}
 #buttons,h2{flex:none}
@@ -225,3 +227,4 @@ svg.earned,.total svg{color:#ae6c21;fill:#ffcd58}
   #buttons{flex-wrap:nowrap;gap:6px}
   #buttons button{padding-inline:9px;font-size:14px}
 }
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

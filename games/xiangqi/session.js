@@ -15,6 +15,18 @@
     const next = E.play(current(session), m);
     return { ...session, moves: session.moves.concat({ from: m.from, to: m.to }), states: session.states.concat(next) };
   }
+  function hint(session) {
+    const state = current(session);
+    if (state.turn !== 'r' || E.status(state).over) return null;
+    // A stalemate also wins, but a one-move lesson asks for mate with a specific piece.
+    const piece = { rook: 'rR', cannon: 'rC', pawns: 'rP' }[session.mode];
+    if (piece && !session.moves.length) {
+      const mate = E.legalMoves(state).find(m => state.board[m.from] === piece &&
+        E.status(E.play(state, m)).reason === 'mate');
+      if (mate) return mate;
+    }
+    return E.chooseMove(state, 'strong', 71 + state.ply);
+  }
   function undo(session) {
     if (!session.moves.length) return session;
     let count = session.moves.length;
@@ -50,5 +62,5 @@
   }
   function load(storage, key) { try { return restore(storage.getItem(key)); } catch { return null; } }
   function save(storage, key, session) { try { storage.setItem(key, serialize(session)); return true; } catch { return false; } }
-  return Object.freeze({ MODES, create, current, move, undo, restart, nextRound, score, serialize, restore, load, save });
+  return Object.freeze({ MODES, create, current, move, hint, undo, restart, nextRound, score, serialize, restore, load, save });
 });

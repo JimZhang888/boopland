@@ -7,9 +7,20 @@
   const slot='boopland.chalk-hopscotch.v1';
   let run=round(0),duel=false,first=null,sound=true,saving=true;
   const records={};
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    merge(next, other, before) {
+      for (const c of courses) for (const n of c.bags) {
+        const key = c.id+'-'+n, ms = other.records?.[key];
+        if (Number.isSafeInteger(ms) && ms > 0)
+          next.records[key] = Math.min(ms,next.records[key] || Infinity);
+      }
+      if (valid(other.run) && JSON.stringify(next.run) === JSON.stringify(before.run))
+        for (const k of ['run','duel','first']) next[k] = other[k];
+    }
+  });
   function load() {
     try {
-      const saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(slot));
+      const saved=JSON.parse(tabSave.getItem(slot));
       if(!saved) return;
       sound=saved.sound!==false;
       for(const c of courses) for(const n of c.bags) {
@@ -28,7 +39,8 @@
   }
   function save() {
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem(slot,JSON.stringify({run,duel,first,sound,records}));
+      tabSave.setItem(slot,JSON.stringify({run,duel,first,sound,records}));
+      saving=true;
     } catch { saving=false; }
   }
   load();
@@ -365,7 +377,9 @@
     $('pause').disabled=name!=='pause';
     document.querySelector('main').inert=true;
     refreshOverlay();
-    $('close').focus({preventScroll:true});
+    // Keep the handoff deliberate. Enter acts on the focused button.
+    const primary=page.querySelector('[data-action=throwBtn]');
+    (primary||$('close')).focus({preventScroll:true});
   }
   $('routes').onclick=()=>showOverlay('routes');
   $('help').onclick=()=>overlay==='guide'?hideOverlay():showOverlay('guide');
@@ -385,12 +399,7 @@
     if(k==='escape'||k==='p') {
       e.preventDefault();if(overlay)hideOverlay();else showOverlay('pause');return;
     }
-    if(overlay) {
-      if(k==='enter'&&e.target===$('close')&&['pause','restore','pass'].includes(overlay)) {
-        e.preventDefault();page.querySelector('.primary')?.click();
-      }
-      return;
-    }
+    if(overlay)return;
     if(k==='?'){e.preventDefault();showOverlay('guide');return}
     if(k==='m'){e.preventDefault();$('sound').click();return}
     if(run.phase==='toss') {
@@ -433,6 +442,7 @@
     if(document.hidden)away();
     else if(!overlay)board.stop(false);
   });
+  window.addEventListener('blur',()=>{if(run.phase==='play'&&!overlay)away();});
   window.addEventListener('pagehide',away);
   window.addEventListener('pageshow',e=>{if(e.persisted&&!overlay)board.stop(false)});
   window.addEventListener('boopland:languagechange',()=>{

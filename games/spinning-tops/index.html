@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="tops.title">陀螺大赛</title>
-<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="6"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=fa713ec5b5ab">
 <main>
 <header>
 <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="M10 4 2 12l8 8M3 12q11-2 18 1"/></svg><span data-i18n="common.back">返回大厅</span></a>
@@ -25,7 +25,7 @@
 <div id="time"></div>
 <div class="meter rival"><div><b id="opponent"></b><strong id="vb"></strong></div><div class="track"><i id="barB"></i></div></div>
 </div>
-<div id="bowl"><canvas id="board" tabindex="0" data-i18n-label="tops.control"></canvas></div>
+<div id="bowl"><canvas id="board" data-drag-input="pointer" tabindex="0" data-i18n-label="tops.control"></canvas></div>
 </section>
 <aside>
 <div id="setup">
@@ -44,9 +44,9 @@
 </aside>
 </main>
 <dialog aria-labelledby="heading"><header><h2 id="heading"></h2><button id="close" data-i18n-label="tops.close">×</button></header><div id="content"></div></dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="words.js?v=45ed3afe148f"></script>
 <script src="arena.js"></script>
 <script src="paint.js"></script>
-<script src="play.js"></script>
+<script src="play.js?v=25224e62e948"></script>
 </body></html>

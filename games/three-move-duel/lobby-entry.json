@@ -41,15 +41,15 @@
     },
     "vi": {
       "title": "Đấu ba chiêu",
-      "description": "Đọc bài mở đầu, lên kế hoạch 3 nước đi và dùng các viên sao để ghi điểm từ xa. Đối mặt với bốn đối thủ giấy và lặp lại các lựa chọn của bạn."
+      "description": "Nhìn đòn mở màn rồi xếp ba chiêu. Bước lên ô sao để ghi điểm từ xa, đấu với bốn người giấy rồi đổi chiêu và xem lại."
     },
     "tr": {
       "title": "Üç hamlede düello",
-      "description": "Açılış oyununu oku, üç hamle planla ve uzaktan skor almak için yıldız taşları kullan. Dört kâğıt rakipleriyle yüzleş ve seçimlerinizi tekrarlayın."
+      "description": "Rakibin ilk hamlesini görüp üç hamleni sırala. Yıldızlı kareden uzaktan puan al. Dört kâğıt rakiple savaş, hamlelerini değiştirip sonucu izle."
     },
     "id": {
       "title": "Duel Tiga Jurus",
-      "description": "Baca pembuka, rencanakan tiga gerakan dan gunakan ubin bintang untuk mencetak poin dari jauh. Berhadapan dengan empat lawan kertas dan ulangi pilihanmu."
+      "description": "Amati jurus pembuka lalu susun tiga jurus. Injak petak bintang untuk meraih poin dari jauh. Lawan empat boneka kertas dan coba susunan lain."
     },
     "zh-TW": {
       "title": "三招定勝負",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Дуэль в три хода",
-      "description": "Прочитайте открывающий, план три хода и использовать звезды плитки, чтобы набрать очки с расстояния. Сторона четыре бумаги соперников и переиграть свой выбор."
+      "description": "Подсмотрите первый приём и составьте серию из трёх. Со звезды можно бить через клетку. Сразитесь с четырьмя куклами и попробуйте другие комбинации."
     },
     "it": {
       "title": "Duello in tre mosse",
-      "description": "Leggi l'apertura, pianificare tre mosse e utilizzare le tessere stella per segnare da lontano. Affronta quattro rivali di carta e rigioca le tue scelte."
+      "description": "Osserva la prima mossa e prepara una sequenza di tre. Sali sulla stella per colpire a distanza. Affronta quattro pupazzi e riprova cambiando le mosse."
     }
   }
 }

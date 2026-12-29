@@ -9,7 +9,7 @@
   --sheet:#fffcf3;
   --card:#fffcf3;
   --shadow:0 2px 0 #82643e27,0 5px 10px #83562d09;
-  --title: "KaiTi","Kaiti SC","STKaiti","Yu Mincho",Georgia,serif;
+  --title: Georgia,"KaiTi","Kaiti SC","STKaiti","Yu Mincho",serif;
   --space:clamp(10px,2.2vmin,22px);
   color:var(--ink);
   font:16px/1.35 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
@@ -131,7 +131,7 @@ kbd { position:absolute; z-index:1; bottom:6px; left:7px; font:14px Georgia,seri
 #options .twins .trait { width:min(24cqw,63cqh,56px) }
 #options .twins .tag { font-size:.77em }
 
-dialog.modal { border:1px solid #bda889; color:var(--ink); padding:0; border-radius:19px 13px 20px 12px; width:min(440px,94vw); max-width:96vw; max-height:94vh; max-height:94dvh; overflow:hidden; font-size:16px; text-align:center }
+dialog.modal {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); border:1px solid #bda889; color:var(--ink); padding:0; border-radius:19px 13px 20px 12px; width:min(440px,94vw); max-width:min(96vw,100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px); max-height:94vh; max-height:min(94dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px); overflow:hidden; font-size:16px; text-align:center }
 dialog.modal[open] { display:flex; flex-direction:column; animation:appear .22s ease-out }
 dialog header { display:flex; align-items:center; justify-content:space-between; padding:10px 12px 6px 22px; border-bottom:1px dashed var(--line); gap:6px }
 dialog header button { font-size:14px }
@@ -187,7 +187,7 @@ dialog footer button { flex:1; background:#fcf3e0; border:1px solid var(--line);
   button:enabled:hover,a:hover { background-color:#f2e3c6 }
   button.sample:enabled:hover { background-color:#ffecc290 }
   button.sample:enabled:hover .food { transform:translateY(-8%) rotate(-3deg) }
-  #options button:enabled:hover { background-color:#ffefca; transform:translateY(-2px); border-color:#9e804f }
+  #options button:enabled:hover { background-color:#ffefca; border-color:#9e804f }
   #options button:enabled:active { transform:translateY(2px) }
 }
 @media(max-width:1000px),(max-height:700px) {
@@ -353,3 +353,4 @@ dialog footer button { flex:1; background:#fcf3e0; border:1px solid var(--line);
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(#options button, .food) { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 }
+:root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }

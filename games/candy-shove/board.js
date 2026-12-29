@@ -247,6 +247,9 @@ window.CandyBoard = function (actions) {
       $('rows').replaceChildren(...rows);
       resize();
     }
+    // The row buttons stay mounted throughout a push. Keep the next
+    // preview, arrow navigation and confirmation on the focused row.
+    key=rows.indexOf(document.activeElement);
     rack();draw();
   }
   function hit(e) {
@@ -262,7 +265,9 @@ window.CandyBoard = function (actions) {
   const target=$('rows');
   target.addEventListener('pointerdown',e=>{
     if(e.button!==0||scene||pointer!==null||!actions.canPlay())return;
-    e.preventDefault();pointer=e.pointerId;target.setPointerCapture(pointer);aim(hit(e));
+    e.preventDefault();
+    if(target.contains(document.activeElement))document.activeElement.blur();
+    pointer=e.pointerId;target.setPointerCapture(pointer);aim(hit(e));
   });
   target.addEventListener('pointermove',e=>{
     if(!scene&&(pointer===e.pointerId||pointer===null&&e.pointerType==='mouse'))aim(hit(e));

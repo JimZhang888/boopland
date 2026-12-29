@@ -8,11 +8,11 @@
     "de": { "description": "Prüfe die Sicht von allen Seiten und bestimme die Turmhöhen in 72 Gärten und im Tagesrätsel." },
     "es": { "description": "Prueba alturas y cuenta las torres visibles en 72 jardines y el reto diario." },
     "pt-BR": { "description": "Teste alturas e conte as torres visíveis em 72 jardins e no desafio diário." },
-    "vi": {"description":"Xem từ mỗi cạnh và thử độ cao tháp trong 72 câu đố đường chân trời và một vườn hàng ngày."},
-    "tr": {"description":"Her bir kenardan bakın ve 72 gökyüzü puzzlesi ve günlük bir bahçede kule yüksekliklerini test edin."},
-    "id": {"description":"Lihat dari setiap tepi dan uji ketinggian menara di 72 teka-teki skyline dan kebun harian."},
+    "vi": {"description":"Nhìn cao ốc từ bốn phía, thử xếp chiều cao và tìm tòa bị che khuất. Giải 72 khu vườn và đề hằng ngày."},
+    "tr": {"description":"Gökdelenlere dört yandan bak, yükseklikleri dene ve hangi binaların gizlendiğini bul. 72 bahçe ve her gün yeni bir soru."},
+    "id": {"description":"Amati gedung dari empat sisi, susun ketinggian, dan cari gedung yang tertutup. Pecahkan teka-teki di 72 taman dan tantangan harian."},
     "zh-TW": {"description":"從四面看高樓，試排樓高、推理遮擋，解開 72 座花園和每日一題。"},
-    "ru": {"description":"Посмотрите с каждого края и проверьте высоту башни в 72 головоломках с изображением горизонта и ежедневном саду."},
-    "it": {"description":"Guarda da ogni angolo e testa le altezze delle torri in 72 puzzle sullo skyline e un giardino quotidiano."}
+    "ru": {"description":"Смотрите на башни с четырёх сторон и подбирайте высоту с учётом того, какие здания закрывают друг друга. 72 сада и задача дня."},
+    "it": {"description":"Osserva i grattacieli dai quattro lati e deduci le altezze in base agli edifici nascosti. Risolvi 72 giardini e la sfida quotidiana."}
   }
 }

@@ -1,7 +1,8 @@
 /* Field guide, game setup and choice sheets */
+dialog:not([data-view=intro]){inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);}
 dialog{
-  margin:auto;padding:0;color:var(--ink);width:min(735px,calc(100vw - 24px));max-width:none;
-  max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:var(--round);
+  margin:auto;padding:0;color:var(--ink);width:min(735px,calc(100vw - 24px));max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);
+  max-height:calc(100vh - 24px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);border-radius:var(--round);
   border:1px solid var(--paper-edge);overflow:hidden;--panel:calc(100dvh - 26px)
 }
 dialog[open]{display:flex;flex-direction:column;animation:appear .18s ease-out}
@@ -135,7 +136,7 @@ dialog[data-view=intro]::backdrop{background:var(--page)}
   .intro-body .slogan{margin:12px auto 24px;font-size:14px}
   .intro-actions{width:min(90%,284px)}
   .intro-actions button{font-size:16px;min-height:48px}
-  [data-view=intro] .dialog-head{padding:6px 0 0}
+  [data-view=intro] .dialog-head{padding:max(6px,env(safe-area-inset-top)) 0 0}
   #setup:has(.preferences[open]) .welcome-scene,#setup:has(.preferences[open]) .slogan{display:none}
 }
 @media(max-height:650px) and (max-width:760px) and (min-height:501px){
@@ -144,7 +145,7 @@ dialog[data-view=intro]::backdrop{background:var(--page)}
   .intro-body{padding:0 0 9px}
 }
 @media(max-height:500px){
-  [data-view=intro] .dialog-head{padding:1px 0 0}
+  [data-view=intro] .dialog-head{padding:max(1px,env(safe-area-inset-top)) 0 0}
   .intro-body{padding:0 0 15px}
   #setup{grid-template-columns:1.2fr 1fr;gap:12px;padding:0 8px 0 0;max-width:900px}
   .crest{display:none}
@@ -156,4 +157,10 @@ dialog[data-view=intro]::backdrop{background:var(--page)}
   .intro-body:has(#continue-game) .book-title{margin-bottom:12px}
   #setup:has(.preferences[open]){grid-template-columns:1fr}
   #setup:has(.preferences[open]) .welcome-scene,#setup:has(.preferences[open]) .slogan{display:none}
+}
+@media (max-width:760px) and (min-height:501px){
+  .book-title:lang(de){font-size:clamp(24px,8.5vw,44px)}
+}
+@media (max-height:500px){
+  .book-title:lang(de){font-size:clamp(20px,4.2vw,36px)}
 }

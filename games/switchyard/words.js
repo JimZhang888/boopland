@@ -67,28 +67,28 @@
       'Escolher turno','{n} estrelas','flor','gota','estrela','folha'
     ],
     "vi": [
-      "Gác ghi thị trấn", "Lịch trình", "Cách chơi", "Tạm dừng", "Đóng", "Thay đổi tốc độ", "Đi thôi", "Tiếp tục", "Thử lại", "Tàu tiếp theo", "Thử lại", "Đường đi hoàn hảo!",
-      "Shift hoàn tất", "Một vòng nữa?", "Mọi đường mở!", "Đã giao năm {n}/{total}", "Chuyển đổi {n}/{par}", "Thứ tự tàu", "Chuyển từ {n} sang {station}",
-      "Nhấn mũi tên để kết hợp các ký hiệu", "Đổi trước khi động cơ đến", "Hoặc là kết hợp dừng lại", "Đưa {n} cho người đi qua", "Đi sai chỗ. Coi chừng động cơ",
-      "Trùng khớp tất cả trong {n} bộ chuyển đổi hoặc ít hơn", "Nhấn vào mũi tên vàng để chuyển đường trước khi động cơ đến.", "Các chuyến tàu đến theo thứ tự được thể hiện dưới đây. Vàng đánh dấu đường đi. Chậm lại đi.",
-      "Đưa {n} cho một ngôi sao. Chọn tất cả cho hai, hoặc chọn tất cả trong tối đa {par} phím cho ba.", "Chọn một ca", "{n} ngôi sao", "hoa", "rơi", "sao",
-      "lá"
+      "Gác ghi thị trấn", "Lịch chạy tàu", "Cách chơi", "Tạm dừng", "Đóng", "Đổi tốc độ", "Khởi hành", "Tiếp tục", "Thử lại", "Ca sau", "Chơi lại", "Điều phối hoàn hảo!",
+      "Xong ca!", "Thử chuyến nữa nhé", "Đã thông toàn tuyến!", "Đến ga {n}/{total}", "Bẻ ghi {n}/{par}", "Thứ tự tàu đến", "Ghi {n} dẫn đến ga {station}",
+      "Chạm mũi tên vàng để đưa tàu về ga cùng hình", "Bẻ ghi trước khi đầu tàu đến mũi tên vàng", "Chọn một trong hai ga cùng hình", "Đưa đúng {n} tàu để qua màn", "Nhầm ga. Quan sát đầu tàu",
+      "Đưa đúng mọi tàu, bẻ ghi tối đa {n} lần", "Chạm mũi tên vàng để bẻ ghi trước khi đầu tàu đến. Đường đi được chốt khi đầu tàu qua ghi.", "Tàu đến theo thứ tự bên dưới. Đường vàng là lộ trình hiện tại. Bạn có thể giảm tốc bất cứ lúc nào.",
+      "Đưa đúng {n} tàu được một sao. Đúng tất cả được hai sao. Đúng tất cả với tối đa {par} lần bẻ ghi được ba sao.", "Chọn ca", "{n} ngôi sao", "bông hoa", "giọt nước", "ngôi sao",
+      "chiếc lá"
     ],
     "tr": [
-      "Tren makasları", "Takvim", "Nasıl oynanır", "Duraklat", "Kapat", "Hız değiştir", "Git", "Devam et", "Tekrar dene", "Bir sonraki tren", "Tekrar dene", "Mükemmel yol!",
-      "Değişim tamamlandı", "Bir daha mı?", "Tüm hatlar açık!", "{n}/{total}'te teslim edildi", "{n}/{par}'i değiştir", "Trenin düzeni", "{n}'den {station}'e geçiş",
-      "Semboller eşleştirmek için ok'a dokun", "Motor gelmeden önce değiştir", "Ya eşleşen durma işe yarar", "{n}'yi gönderin", "Yanlış durakta. Motora dikkat et",
-      "{n} veya daha az anahtarla bütün eşleşenleri bul", "Motor ona ulaşmadan önce, istasyonları değiştirmek için sarı bir ok tuşuna basın.", "Trenler aşağıda gösterildiği gibi sırayla gelir. Altın yol gösteriyor. Yavaşla.",
-      "Bir yıldız için {n}'yi teslim et. İki için bütün eşleyicileri, ya da üç için en fazla {par} anahtar için tüm eşleyicileri.", "Bir vardiya seçin",
-      "{n} yıldız", "çiçek", "bırak", "yıldız", "yaprak"
+      "Tren makasları", "Seferler", "Nasıl oynanır", "Duraklat", "Kapat", "Hızı değiştir", "Hareket et", "Devam", "Tekrar", "Sonraki", "Yeniden dene", "Kusursuz yönlendirme!",
+      "Vardiya bitti!", "Bir sefer daha?", "Tüm hatlar açık!", "Varan {n}/{total}", "Makas {n}/{par}", "Tren sırası", "Makas {n} · {station} istasyonu",
+      "Sarı oka dokun, treni aynı işaretli istasyona gönder", "Lokomotif sarı oka gelmeden makası değiştir", "Aynı simgeli iki istasyondan biri olur", "Geçmek için {n} treni doğru yönlendir", "Yanlış durak. Lokomotife bak",
+      "En çok {n} makas değişikliğiyle hepsini eşleştir", "Lokomotif ulaşmadan sarı oka dokunarak makası değiştir. Lokomotif geçince yön sabitlenir.", "Trenler aşağıdaki sırayla gelir. Altın çizgi rotayı gösterir. İstediğin an yavaşlatabilirsin.",
+      "{n} doğru trenle bir yıldız alırsın. Hepsi doğruysa iki, ayrıca en çok {par} makas değişikliği yaptıysan üç yıldız alırsın.", "Vardiya seç",
+      "{n} yıldız", "çiçek", "su damlası", "yıldız", "yaprak"
     ],
     "id": [
-      "Wesel Kota", "Jadwal", "Cara bermain", "Jeda", "Tutup", "Ubah kecepatan", "Keluar", "Lanjutkan", "Coba lagi", "Kereta berikutnya", "Coba lagi", "Rute yang sempurna!",
-      "Shift selesai", "Satu lagi?", "Semua jalur terbuka!", "Diberikan {n}/{total}", "Dial {n}/{par}", "Perintah kereta", "Ganti {n} menjadi {station}", "Tekan panah untuk cocokkan simbol",
-      "Switch sebelum mesin tiba", "Apakah cocok menghentikan kerja", "Berikan {n} untuk lulus", "Salah berhenti. Perhatikan mesinnya", "Sesuai semua dalam {n} switch atau kurang",
-      "Tekan panah kuning untuk mengganti jalur sebelum mesin mencapainya.", "Kereta datang dalam urutan yang ditunjukkan di bawah ini. Emas menandai rute. Perlahan-lahan kapanpun.",
-      "Berikan {n} untuk satu bintang. Match semua untuk dua, atau match semua dalam paling banyak {par} switch untuk tiga.", "Pilih shift", "{n} bintang",
-      "bunga", "jatuh", "bintang", "daun"
+      "Wesel Kota", "Jadwal", "Cara bermain", "Jeda", "Tutup", "Ubah kecepatan", "Berangkat", "Lanjut", "Coba lagi", "Giliran berikut", "Ulangi", "Pengaturan sempurna!",
+      "Tugas selesai!", "Coba sekali lagi?", "Semua jalur terbuka!", "Tiba {n}/{total}", "Wesel {n}/{par}", "Urutan kereta", "Wesel {n} menuju stasiun {station}", "Ketuk panah kuning, arahkan kereta ke simbol yang sama",
+      "Alihkan wesel sebelum kereta tiba di panah kuning", "Pilih salah satu stasiun bersimbol sama", "Arahkan {n} kereta dengan benar", "Salah stasiun. Perhatikan arah lokomotif", "Semua tepat, maksimal {n} kali alih wesel",
+      "Ketuk panah kuning untuk mengalihkan wesel sebelum lokomotif tiba. Arah terkunci saat lokomotif melewatinya.", "Kereta datang sesuai urutan di bawah. Jalur emas menandai rute saat ini. Kamu bisa memperlambat kapan saja.",
+      "Dapatkan satu bintang untuk {n} kereta yang tepat. Dua jika semua tepat, tiga jika semua tepat dengan paling banyak {par} kali alih wesel.", "Pilih giliran", "{n} bintang",
+      "bunga", "tetes air", "bintang", "daun"
     ],
     "zh-TW": [
       "小鎮道岔", "班次表", "怎麼玩", "暫停", "關閉", "切換車速", "發車", "繼續", "重試", "下一班", "再試一次", "完美排程！", "順利收班", "再來一趟吧", "全線通車！", "送達 {n}/{total}", "撥岔 {n}/{par}", "來車順序", "道岔 {n}，通往{station}",
@@ -96,24 +96,24 @@
       "選班次", "{n} 星", "花朵", "水滴", "星星", "葉子"
     ],
     "ru": [
-      "Стрелки городка", "Расписание", "Как играть", "Пауза", "Закрыть", "Изменение скорости", "Отъезд", "Продолжить", "Ещё раз", "Следующий поезд", "Ещё раз",
-      "Идеальное маршрутизация!", "Смена завершена", "Еще один пробег?", "Все линии открыты!", "Поставлено {n}/{total}", "Коммутаторы {n}/{par}", "Поездный порядок",
-      "Переключить с {n} на {station}", "Нажмите на стрелку, чтобы соответствовать символы", "Переключатель перед прибытием двигателя", "Либо соответствующие работы остановка",
-      "Доставьте {n}, чтобы пройти", "Неправильная остановка. Смотрите на двигатель", "Соответствие всех в {n} коммутаторах или меньше", "Нажмите желтую стрелку, чтобы переключить треки, прежде чем двигатель достигает его.",
-      "Поезда следуют в порядке, указанном ниже. Золото отмечает маршрут. Замедли в любое время.", "Доставьте {n} за одну звезду. Согласовать все для двух или сопоставить все в максимуме {par} переключателей для трех.",
-      "Выберите смену", "Звёзды созвездия {n}", "цветок", "капля", "звезда", "лист"
+      "Стрелки городка", "Расписание", "Как играть", "Пауза", "Закрыть", "Изменить скорость", "В путь", "Продолжить", "Повторить", "Дальше", "Ещё раз",
+      "Идеальный маршрут!", "Смена окончена!", "Ещё один рейс?", "Все линии открыты!", "Прибыло {n}/{total}", "Стрелки {n}/{par}", "Порядок поездов",
+      "Стрелка {n} ведёт к станции «{station}»", "Нажмите жёлтую стрелку. Совместите знаки", "Смените путь до наезда на жёлтую стрелку", "Подойдёт любая станция с таким знаком",
+      "Доставьте поезда на нужные станции. Цель — {n}", "Не та станция. Следите за локомотивом", "Все на своих станциях за {n} ходов или меньше", "Нажмите на жёлтую стрелку, чтобы перевести её до подхода локомотива. В момент проезда направление фиксируется.",
+      "Поезда приходят в указанном внизу порядке. Золотая линия отмечает путь. Скорость можно снизить в любой момент.", "За {n} верно направленных поездов даётся звезда. За все — две. Если все прибыли верно и стрелки переведены не более {par} раз, получите три.",
+      "Выберите смену", "Звёзды · {n}", "Цветок", "Капля", "Звезда", "Лист"
     ],
     "it": [
-      "Scambi in città", "Orari", "Come si gioca", "Pausa", "Chiudi", "Cambiare la velocità", "Partenza", "Riprendi", "Riprova", "Il prossimo treno", "Riprova",
-      "Perfetto il routing!", "Shift completato", "Un'altra corsa?", "Tutte le linee aperte!", "Consegnato nel {n}/{total}", "Interruttori di corrente {n}/{par}",
-      "Ordine del treno", "Passare da {n} a {station}", "Toccare la freccia per abbinare i simboli", "Interruttore prima che arrivi il motore", "Sia la corrispondenza di arresto funziona",
-      "Consegna {n} per passare", "Fermata sbagliata. Guarda il motore", "Corrispondenza di tutti in {n} switch o meno", "Toccare una freccia gialla per cambiare binari prima che il motore lo raggiunga.",
-      "I treni arrivano nell'ordine indicato di seguito. L’oro segna il percorso. Rallenta in qualsiasi momento.", "Consegna {n} per una stella. Abbina tutto per due, o abbina tutto in un massimo di {par} switch per tre.",
-      "Scegli un turno", "{n} stelle", "fiore", "goccia", "stella", "foglia"
+      "Scambi in città", "Orari", "Come si gioca", "Pausa", "Chiudi", "Cambia velocità", "Partenza", "Riprendi", "Riprova", "Prossimo turno", "Ancora",
+      "Smistamento perfetto!", "Turno completato!", "Un’altra corsa?", "Tutte le linee aperte!", "Arrivi {n}/{total}", "Scambi {n}/{par}",
+      "Ordine dei treni", "Scambio {n} verso {station}", "Tocca la freccia gialla e abbina i simboli", "Cambia binario prima della freccia gialla", "Va bene ogni stazione con lo stesso simbolo",
+      "Porta a destinazione {n} treni", "Stazione errata. Guarda la locomotiva", "Porta tutti a destinazione con al massimo {n} scambi", "Tocca la freccia gialla per cambiare binario prima dell’arrivo della locomotiva. Al suo passaggio la direzione è fissata.",
+      "I treni arrivano nell’ordine indicato sotto. La linea dorata mostra il percorso. Puoi rallentare in qualsiasi momento.", "Una stella per {n} treni arrivati correttamente. Due se arrivano tutti, tre se ci riesci con al massimo {par} cambi.",
+      "Scegli turno", "{n} stelle", "fiore", "goccia", "stella", "foglia"
     ]
   };
   for(const lang in text)text[lang]=Object.fromEntries(keys.map((k,i)=>[k,text[lang][i]]));
-  const mix={'zh-CN':'本班换序',en:'Remix shift',ja:'順番を変える',ko:'순서 섞기',fr:'Mélanger',de:'Neu mischen',es:'Mezclar', 'pt-BR':'Misturar', "vi": "Chuyển đổi Remix", "tr": "Remix değişimi", "id": "Penggantian kelas", "zh-TW": "本班換序", "ru": "Ремикс-схема", "it": "Aggiungi alla lista"};
+  const mix={'zh-CN':'本班换序',en:'Remix shift',ja:'順番を変える',ko:'순서 섞기',fr:'Mélanger',de:'Neu mischen',es:'Mezclar', 'pt-BR':'Misturar', "vi": "Đổi thứ tự", "tr": "Sırayı değiştir", "id": "Acak urutan", "zh-TW": "本班換序", "ru": "Перемешать", "it": "Mescola treni"};
   for(const lang in text)text[lang].mix=mix[lang];
   BooplandI18n.register('switchyard',text);
 }

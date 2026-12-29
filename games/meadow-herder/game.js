@@ -3,6 +3,8 @@ const herder=(()=>{
  const {Field,levels,W,H,D,R,inside,dt}=Pasture;
  const $=sel=>document.querySelector(sel);
  const t=BooplandI18n.t, scene=new Paint.Scene($('#field')),dialog=$('dialog');
+ if(!window.BooplandProgress)return;
+ const localProgress=window.BooplandProgress({scores:{best:'min'}});
  const key='boopland:meadow-herder:1';
  let field,active=false,pointer=null,view='',last=0,lag=0,best=[],stored=true,newBest=false;
  let hint='',alertUntil=0,finishAt=0,raf=0,keys=new Set();
@@ -16,13 +18,13 @@ const herder=(()=>{
    const {flock,dog,level,frames,practice,result}=field;
    const run=active&&!result?{frames,animals:[dog,...flock].map(({x,y,vx,vy,face,phase,home,fear})=>
     ({x,y,vx,vy,face,phase,home,fear}))}:null;
-   try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({best,practice,id:level.id,run}));}
+   try{(window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify({best,practice,id:level.id,run}));stored=true;}
    catch{stored=false}
    $('#warning').hidden=stored;
  }
  function restore(){
    let data;
-   try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))}catch{}
+   try{data=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(key))}catch{}
    best=levels.map((l,i)=>{
      const v=data?.best?.[i];return Number.isInteger(v)&&v>0&&v<=l.limit*60?v:0;
    });
@@ -144,20 +146,23 @@ const herder=(()=>{
    }
    pictures();
    if(!dialog.open)dialog.showModal();
-   (dialog.querySelector('.primary')||dialog.querySelector('[aria-current]'))?.focus({preventScroll:true});
+   (name==='help'?$('#close'):dialog.querySelector('.primary')||dialog.querySelector('[aria-current]'))?.focus({preventScroll:true});
    dialog.scrollTop=0;
  }
  function back(){
    if(!field.result)dismiss();
    else if(view==='fields')show(field.result);
  }
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let idle=0;
  function request(){
+   clearTimeout(idle);
    if(!raf&&!view&&!document.hidden)raf=requestAnimationFrame(loop);
  }
  function loop(now){
    raf=0;
    if(view||document.hidden)return;
-   if(now-last<(active?12:32)){request();return}
+   if(active&&now-last<12){request();return}
    if(active&&!field.result){
      lag+=Math.min(.2,Math.max(0,(now-last)/1000));
      while(lag>=dt&&!field.result){
@@ -180,7 +185,9 @@ const herder=(()=>{
    }
    last=now;
    scene.render(field,now/1000,!active);
-   if(field.result&&now>=finishAt)show(field.result);else request();
+   if(field.result&&now>=finishAt)show(field.result);
+   else if(active)request();
+   else if(!reduced.matches)idle=setTimeout(request,29);
  }
  function init(){
    restore();label();Paint.portrait($('#count canvas'),4);
@@ -188,7 +195,8 @@ const herder=(()=>{
    resize();new ResizeObserver(resize).observe($('#board'));
    if(active)show('pause');else request();
    const aim=e=>field.aim(...scene.point(e.clientX,e.clientY));
-   const begin=()=>{if(!active)last=performance.now();active=true};
+   reduced.addEventListener('change',request);
+   const begin=()=>{if(!active)last=performance.now();active=true;request()};
    const cv=scene.canvas;
    cv.onpointerdown=e=>{
      if(view||field.result||pointer!==null||!e.isPrimary||e.button!==0)return;
@@ -201,14 +209,14 @@ const herder=(()=>{
    cv.oncontextmenu=e=>e.preventDefault();
    window.addEventListener('keydown',()=>cv.classList.add('keyboard'));
    cv.onkeydown=e=>{
-     if(!view&&!field.result&&e.key.startsWith('Arrow')){
+     if(!view&&!field.result&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.key.startsWith('Arrow')){
        e.preventDefault();keys.add(e.key);begin();
      }
    };
    cv.onblur=()=>keys.clear();
-   window.onkeyup=e=>keys.delete(e.key);
+   window.addEventListener('keyup',e=>keys.delete(e.key));
    window.addEventListener('keydown',e=>{
-     if(!view&&!field.result&&e.key==='Escape'){e.preventDefault();show('pause')}
+     if(!view&&!field.result&&e.key==='Escape'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();show('pause')}
    });
    $('#select').onclick=()=>show('fields');
    $('#pause').onclick=()=>show('pause');
@@ -225,6 +233,7 @@ const herder=(()=>{
      if(active&&!view)show(field.result||'pause');
      else save();
    };
+   window.addEventListener('blur',()=>{if(active&&!view)pause()});
    window.addEventListener('pagehide',pause);
    window.addEventListener('pageshow',()=>{last=performance.now();request()});
    document.addEventListener('visibilitychange',()=>{

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="bonsai.title">一树四季</title>
-<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="6"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="../../assets/game-paper.css">
-<link rel="stylesheet" href="garden.css">
+<link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
+<link rel="stylesheet" href="garden.css?v=2c4cf0e6cd60">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
   <symbol id="i-back" viewBox="0 0 28 28"><path d="M25 14 Q14 13 4 14 M12 5L3 14 12 23"/></symbol>
   <symbol id="i-book" viewBox="0 0 28 28">
@@ -53,7 +53,7 @@
   <button id="save" data-i18n-label="bonsai.save" data-i18n-title="bonsai.save"><svg><use href="#i-save"/></svg><span data-i18n="bonsai.save"></span></button>
 </div>
 <section id="stage">
-  <canvas id="tree" tabindex="0" data-i18n-label="bonsai.helpTree"></canvas>
+  <canvas id="tree" data-drag-input="pointer" tabindex="0" data-i18n-label="bonsai.helpTree"></canvas>
   <canvas id="effects" aria-hidden="true"></canvas>
   <output id="toast" aria-live="polite" hidden></output>
 </section>
@@ -73,10 +73,10 @@
 <div class="heading"><h2 id="headline"></h2><button id="close" data-i18n-label="bonsai.close">×</button></div>
 <section id="pages"></section>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="words.js?v=4ceeaaaab3c7"></script>
 <script src="tree.js"></script>
 <script src="ink.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=0dcff79d21ec"></script>
 </body>
 </html>

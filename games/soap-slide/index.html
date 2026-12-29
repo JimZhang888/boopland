@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="soap.title">肥皂溜冰场</title>
-<script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="7" data-random-start></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="./soap.css">
+<link rel="stylesheet" href="./soap.css?v=d7141b3345f9">
 <svg width="0" height="0" aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
   <symbol id="back" viewBox="0 0 24 24"><path d="M11 4 3 12l8 8M3 12q8-1 18 0"/></symbol>
   <symbol id="retry" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1 7"/></symbol>
@@ -38,7 +38,7 @@
       <span id="goal"><span id="stars"></span><b></b></span>
       <button id="restart" data-i18n-title="soap.restart" data-i18n-label="soap.restart"><svg><use href="#retry"/></svg></button>
     </div>
-    <div id="stage"><canvas id="board" tabindex="0" role="img"></canvas></div>
+    <div id="stage"><canvas id="board" tabindex="0" role="img" data-drag-input="pointer"></canvas></div>
     <div id="message" role="status" aria-live="polite"></div>
     <div id="actions">
       <button id="undo" data-i18n-title="soap.undo" data-i18n-label="soap.undo"><svg><use href="#undoMark"/></svg><span data-i18n="soap.undo"></span></button>
@@ -56,11 +56,11 @@
     <div id="content"></div>
   </div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="./text.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="./text.js?v=24efd3270f4d"></script>
 <script src="./levels.js"></script>
 <script src="./rules.js"></script>
 <script src="./art.js"></script>
-<script src="./game.js"></script>
+<script src="./game.js?v=3dcfc12fb57d"></script>
 </body>
 </html>

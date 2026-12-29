@@ -1,11 +1,12 @@
 (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const E=window.ForestBomber, I=window.BooplandI18n, $=id=>document.getElementById(id), t=(key,values)=>I.t(`forest.${key}`,values);
-  const canvas=$('forest-canvas'), scene=new window.ForestScene.Scene(canvas);
+  const canvas=$('forest-canvas'), scene=new window.ForestScene.Scene(canvas,invalidate);
   let state=E.create(), last=0, best=0, sound=false, audio=null, bombPending=false, bombUntil=0, toastUntil=0, toastKey='', toastValues={}, lastMode='', frame=0, rafId=0;
   const keys=new Map(), pointers=new Map();
-  try{best=Number((window.BooplandFeed?.storage ?? localStorage).getItem('boopland-forest-bomber-best'));if(!Number.isSafeInteger(best)||best<0)best=0;}catch{}
-  function saveBest(){if(state.score>best){best=state.score;try{(window.BooplandFeed?.storage ?? localStorage).setItem('boopland-forest-bomber-best',String(best));}catch{}}}
+  try{best=Number(pageStorage().getItem('boopland-forest-bomber-best'));if(!Number.isSafeInteger(best)||best<0)best=0;}catch{}
+  function saveBest(){if(state.score>best){best=state.score;try{pageStorage().setItem('boopland-forest-bomber-best',String(best));}catch{}}}
   let walk=[],nextStep=0;
   function clearInput(){walk=[];keys.clear();pointers.clear();bombPending=false;document.querySelectorAll('.pressed').forEach(el=>el.classList.remove('pressed'));}
   function direction(){const values=[...keys.values(),...pointers.values()];return values.length?values[values.length-1]:undefined;}
@@ -29,7 +30,7 @@
   let clue='',notice='',noticeUntil=0,ticks=0,dirty=true;
   function readBook(){
     try{
-      const v=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey));
+      const v=JSON.parse(pageStorage().getItem(storageKey));
       if(!v||typeof v!=='object')return;
       T.maps.forEach((_,id)=>{
         if(T.play(id,v.best?.[id])?.at(-1).mode==='won')book.best[id]=v.best[id];
@@ -46,7 +47,7 @@
       if(!book.best[trail.id]||code.length<book.best[trail.id].length)book.best[trail.id]=code;
       book.id=nextIsland();book.path='';
     }
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify(book));}catch{volatile=true;}
+    try{pageStorage().setItem(storageKey,JSON.stringify(book));volatile=false;}catch{volatile=true;}
   }
   function nextIsland(){
     for(let i=1;i<=T.maps.length;i++){
@@ -130,14 +131,14 @@
     if(trail){
       const prev=film[cursor-1],s=film[cursor],delta=prev?s.fox-prev.fox:0;
       const action=delta===0?(prev?.left?'wait':'plant'):delta===1?'right':delta===-1?'left':delta<0?'up':'down';
-      $('frame-note').textContent=!cursor?t('trailGoal'):t(action)+(s.wave?' · '+t('chain',{count:s.wave.depth.size}):'');
+      $('frame-note').textContent=!cursor?t('trailGoal'):t(action)+(s.wave?.depth.size>1?' · '+t('chain',{count:s.wave.depth.size}):'');
     }else{
       const s=film[cursor];
       $('frame-note').textContent=t('replay')+' · '+t('score')+' '+s.score+' · '+t('rivals')+' '+s.actors.filter(a=>a.alive&&a.id).length;
     }
     $('at').textContent=trail?cursor+' / '+(film.length-1):film[cursor].time.toFixed(1)+'s';
     $('playback').textContent=t(playing?'pause':'play');
-    refreshHUD();dirty=true;
+    refreshHUD();invalidate();
   }
   function caption(){
     const s=film?film[cursor]:trail;
@@ -222,7 +223,7 @@
     if(paused){title='pausedTitle';text='pausedText';action='resume';kicker='pausedKicker';}
     if(mode==='won'){title='wonTitle';text='wonText';action='next';kicker='wonKicker';}
     if(mode==='lost'){title='lostTitle';text=state.remaining<=0?'timeoutText':'lostText';action='retry';kicker='lostKicker';}
-    if(mode==='complete'){title=state.duel?'duelWin':'completeTitle';text=state.duel?'duelGoal':'completeText';action='retry';kicker='wonKicker';}
+    if(mode==='complete'){title=state.duel?'duelWin':'completeTitle';text=state.duel?'duelResult':'completeText';action='retry';kicker='wonKicker';}
     if(trail&&mode==='won'){
       title=Object.keys(book.best).length===T.maps.length?'allBloom':'bloomed';
       text='trailGoal';action='nextIsland';
@@ -231,7 +232,7 @@
     $('overlay-title').textContent=t(title);
     const gold=trail&&trail.steps<=trail.par;
     $('overlay-text').textContent=trail&&mode==='won'?
-      (gold?'★ ':'✓ ')+t('best')+' · '+book.best[trail.id].length+'  /  '+t('buds')+' '+Object.keys(book.best).length+' / 12':t(text);
+      (gold?'★ ':'✓ ')+t('best')+' · '+book.best[trail.id].length+'  /  '+t('buds')+' '+Object.keys(book.best).length+' / 12':t(text,{seconds:Math.ceil(state.remaining),bonus:state.clearBonus});
     $('overlay-kicker').textContent=volatile?t('memory'):t(kicker);$('primary-text').textContent=t(action);
     $('adventure').hidden=$('duel').hidden=!ready;
     $('adventure').textContent=book.path||book.id?t('trail')+' · '+(book.id+1)+' ▶':t('trailStart');
@@ -240,13 +241,15 @@
     $('retry-turn').hidden=!trail||mode!=='lost';
     $('intro-controls').hidden=!ready;document.querySelector('.intro-illustration').hidden=!ready;
     $('result-stats').hidden=ready||paused;
-    $('result-stats').textContent=trail?t('steps')+' '+trail.steps+' · '+t('par')+' '+trail.par+' · '+t('chain',{count:trail.chain}):t('results',{score:state.score,best})+' · '+t('chain',{count:state.maxChain});
+    const count=trail?trail.chain:state.playerChain;
+    const stats=trail?t('steps')+' '+trail.steps+' · '+t('par')+' '+trail.par:t('results',{score:state.score,best});
+    $('result-stats').textContent=stats+(count>1?' · '+t('chain',{count}):'');
     if(focus)$('primary').focus({preventScroll:true});
   }
   let atlasStamp='';
   function sync(focus=false){
     lastStats='';if(!trail)saveBest();refreshOverlay(focus);refreshHUD();refreshFilm();refreshSound();
-    document.title=t('title')+' · Boopland';dirty=true;
+    document.title=t('title')+' · Boopland';invalidate();
     if(trail){
       $('atlas').inert=!!film; $('best-play').inert=!!film;
       const stamp=[trail.id,I.language,JSON.stringify(book.best)].join();
@@ -337,7 +340,7 @@
   $('pause').addEventListener('click',()=>state.mode==='running'?setPaused():resume());
   $('sound').addEventListener('click',()=>{sound=!sound;refreshSound();if(sound)tone('pickup');else if(audio)audio.suspend().catch(()=>{});});
   const help=$('help-dialog');let helpReturn=null;
-  $('help').addEventListener('click',()=>{helpReturn=document.activeElement;setPaused();clearInput();help.showModal();});
+  $('help').addEventListener('click',()=>{helpReturn=document.activeElement;setPaused();clearInput();help.showModal();help.scrollTop=0;});
   $('close-help').addEventListener('click',()=>help.close());
   help.addEventListener('click',e=>{if(e.target===help){const r=help.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)help.close();}});
   help.addEventListener('close',()=>{clearInput();helpReturn?.focus({preventScroll:true});});
@@ -373,6 +376,10 @@
     if(trail)scene.drawTrail(s,dt,!!film,walk);
     else scene.draw(s,dt,walk);
     dirty=false;
+  }
+  function invalidate(){
+    dirty=true;
+    if(!rafId&&!document.hidden)rafId=requestAnimationFrame(animate);
   }
   function animate(now){
     const dt=last?Math.max(0,Math.min(.05,(now-last)/1000)):0;last=now;
@@ -415,8 +422,11 @@
     }
     if(state.mode!==lastMode){lastMode=state.mode;sync();}
     if(!document.hidden&&(dirty||(!film&&state.mode==='running')||scene.moving))draw(state.mode==='running'||film?dt:0);
-    frame++;rafId=document.hidden?0:requestAnimationFrame(animate);
+    frame++;
+    const live=film?playing||scene.moving:state.mode==='running';
+    rafId=!document.hidden&&live?requestAnimationFrame(animate):0;
+    if(!rafId)last=0;
   }
   if (window.BooplandFeed) choose(window.BooplandFeed.pick(T.maps.length));
-  sync();resize();rafId=requestAnimationFrame(animate);
+  sync();resize();
 })();

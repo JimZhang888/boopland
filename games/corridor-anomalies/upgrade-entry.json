@@ -23,22 +23,22 @@
       "description": "Patrulhe seis corredores ilustrados. Ache uma ou duas mudanças ou avance se tudo estiver igual."
     },
     "vi": {
-      "description": "Tuần tra 6 hành lang được minh họa. Đi tìm một hay hai thay đổi, hoặc đi tiếp khi mọi thứ im lặng."
+      "description": "Tuần tra sáu hành lang vẽ tay, tìm một hoặc hai thay đổi giữa sáng và chiều. Có những lượt mọi thứ vẫn yên bình."
     },
     "tr": {
-      "description": "Altı koridorda devriye gez. Bir ya da iki değişiklik fark et, ya da her şey sessiz olduğunda yürü."
+      "description": "Elle çizilmiş altı koridorda devriye gez. Sabah ve akşam arasında bir veya iki değişiklik bul. Bazen her şey yolundadır."
     },
     "id": {
-      "description": "Patroli enam koridor yang digambarkan. Perhatikan satu atau dua perubahan, atau berjalan ketika semuanya tenang."
+      "description": "Patroli enam lorong bergambar tangan. Temukan satu atau dua perubahan antara pagi dan senja. Kadang semuanya tetap sama."
     },
     "zh-TW": {
       "description": "巡過六座手繪迴廊，辨認晨昏裡的一處或兩處變化，也別錯過平靜無事的一輪。"
     },
     "ru": {
-      "description": "Патрулирование шести иллюстрированных коридоров. Отметьте одну или две изменения или продолжайте, когда все тихо."
+      "description": "Обойдите шесть рисованных галерей. Заметьте одно или два изменения между утром и вечером. Иногда всё остаётся на месте."
     },
     "it": {
-      "description": "Pattuglia sei corridoi illustrati. Individua uno o due cambiamenti, o prosegui quando tutto è tranquillo."
+      "description": "Percorri sei gallerie disegnate a mano. Trova una o due differenze tra alba e tramonto. A volte nulla è cambiato."
     }
   }
 }

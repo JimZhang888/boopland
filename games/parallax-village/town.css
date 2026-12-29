@@ -33,7 +33,7 @@ nav .turn{width:80px;height:56px;background:linear-gradient(#89ae92,#58846c);col
 #right svg{transform:scaleX(-1)}
 #compass svg{width:38px;height:38px;vertical-align:middle;stroke-width:1.75}
 .guide{outline:3px dashed #c36834;outline-offset:3px}
-@media(hover:hover){a:hover,button:enabled:hover{background-color:#dcc09130;transform:translateY(-1px);filter:brightness(1.035)}}
+@media(hover:hover){a:hover,button:enabled:hover{background-color:#dcc09130;filter:brightness(1.035)}}
 button:enabled:active{transform:translateY(2px)}
 :focus-visible{outline:3px solid #a36432;outline-offset:1px}
 dialog{width:min(420px,95vw);max-width:96vw;padding:8px 15px 16px;border:1px solid;border-radius:19px 16px 22px 17px;color:var(--ink);max-height:94vh;max-height:94dvh;overscroll-behavior:contain}
@@ -96,4 +96,4 @@ dialog[open]{display:flex;flex-direction:column}
  #panel.help p:nth-child(n+3):before{content:"· ";color:#a46335}
 }
 @media(max-width:360px){#panel.help p{margin:5px 0;line-height:1.42}}
-
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

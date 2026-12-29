@@ -26,10 +26,10 @@
   let level,s,phase='ready',modal='',options={},turns=[],countdown=0,settle=0;
   let duo=false,connected=false,lastFrame=0,handle=0,dirty=true;
   let pointer=null,held='',keyTime=0,priorHint='',priorState='',lastPreview=null;
-  function save(){
+  function save(setting){
     const data={id:level.id,mirror:level.mirror,lap:level.lap,duo,sound,best,awards,
       used:s.used,turns,hoop:s.hoop,time:s.t,phase:phase==='over'||s.outcome?'over':phase};
-    try{(feed?.storage??localProgress).setItem(key,JSON.stringify(data))}catch{}
+    try{(feed?.storage??localProgress).setItem(key,JSON.stringify(data),setting)}catch{}
   }
   // Reconstruct from legal catches. A stored arbitrary trajectory is never trusted.
   function restore(list,time,hoop,used){
@@ -237,14 +237,16 @@
       }
       para(t('hard'),'mini');
       if(best)para(t('streak',{n:Math.max(0,level.lap-1),p:best}),'mini');
-      if(feed)para(feed.saveNote,'mini');
+      const notice=(feed??window.BooplandStorage)?.saveNote;
+      if(notice)para(notice,'mini');
       back();
       btn('challenge',()=>{duo=options.duo;run(1)},'primary');
     }else if(which==='pause'){
       title('pause');
       para(t('level',{n:level.id+1})+'　·　'+$('count').textContent);
       if(level.lap)para(t('streak',{n:level.lap-1,p:best}));
-      if(feed)para(feed.saveNote,'mini');
+      const notice=(feed??window.BooplandStorage)?.saveNote;
+      if(notice)para(notice,'mini');
       btn('resume',dismiss,'primary wide');
       if(!level.lap&&!s.used&&turns.length)btn('rewind',rewind);
       btn('retry',retry);levelButton();
@@ -303,7 +305,7 @@
   $('help').onclick=()=>open('how');
   $('select').onclick=()=>open('select');
   $('pause').onclick=()=>open('pause');
-  $('sound').onclick=()=>{sound=!sound;if(sound){unlock();fx('tap')}else audio?.suspend().catch(()=>{});hud();save()};
+  $('sound').onclick=()=>{sound=!sound;if(sound){unlock();fx('tap')}else audio?.suspend().catch(()=>{});hud();save('sound')};
   function sign(key){return key==='ArrowLeft'||key==='KeyA'?-1:1}
   window.addEventListener('keydown',e=>{
     if(e.metaKey||e.altKey||e.ctrlKey||e.isComposing)return;

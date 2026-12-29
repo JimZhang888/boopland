@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title data-i18n="shadow-gallery.title">光影博物馆</title>
-  <script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="6" data-random-start></script>
   <script defer src="../../analytics.js"></script>
   <link rel="icon" href="data:,">
 </head>
 <body>
-<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="gallery.css?v=fa97b84a9032">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="back" viewBox="0 0 24 24"><path d="M11 5 4 12l7 7M4 12H21"/></symbol>
@@ -44,7 +44,7 @@
     <button id="book" data-i18n-title="shadow-gallery.book"><svg><use href="#album"/></svg><span data-i18n="shadow-gallery.book"></span><b></b></button>
   </section>
   <div class="room">
-    <canvas tabindex="0" id="scene" data-i18n-label="shadow-gallery.drag" aria-describedby="prompt meter"></canvas>
+    <canvas tabindex="0" id="scene" data-i18n-label="shadow-gallery.drag" aria-describedby="prompt meter" data-drag-input="pointer"></canvas>
     <output id="meter" class="sr"></output>
   </div>
   <footer>
@@ -55,7 +55,7 @@
       <p id="prompt"></p>
       <div id="bar">
         <button id="reset" data-i18n-label="shadow-gallery.reset" data-i18n-title="shadow-gallery.reset"><svg><use href="#undo"/></svg><span data-i18n="shadow-gallery.reset"></span></button>
-        <div id="arrows">
+        <div id="arrows" data-drag-input="pointer">
           <button data-dir="0" data-i18n-label="shadow-gallery.left"><svg><use href="#back"/></svg></button>
           <button data-dir="2" data-i18n-label="shadow-gallery.up"><svg class="up"><use href="#back"/></svg></button>
           <button data-dir="3" data-i18n-label="shadow-gallery.down"><svg class="down"><use href="#back"/></svg></button>
@@ -95,11 +95,11 @@
     <div id="plates"></div>
   </section>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="words.js?v=81f560e8f425"></script>
 <script src="studio.js"></script>
 <script src="works.js"></script>
 <script src="hall.js"></script>
-<script src="visit.js"></script>
+<script src="visit.js?v=9d2fdcf1e7f7"></script>
 </body>
 </html>

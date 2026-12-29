@@ -336,5 +336,24 @@
     const path=index===raw?.index&&replay(rooms[index],raw?.path)?.at(-1).status==='playing'?raw.path:'';
     return {best,unlocked,index,path,classic:raw?.classic===true};
   }
-  return {clean,W,H,maxSteps,adjacent,rooms,move,danger,initial,replay,solve,stars,delta,slides};
+  // Keep independently replayable wins behind a gap out of both the star
+  // total and room picker until every preceding route has been won.
+  function notebook(raw) {
+    const save=clean(raw);
+    const pending=rooms.map((room,i)=>{
+      const route=raw?.best?.[i];
+      return i>save.unlocked && replay(room,route)?.at(-1).status==='won' ? route : '';
+    });
+    function pack() {
+      const best=save.best.map((route,i)=>route||pending[i]);
+      if(pending[save.unlocked]) {
+        const repaired=clean({best});
+        save.best=repaired.best;
+        save.unlocked=repaired.unlocked;
+      }
+      return {...save,best};
+    }
+    return {save,pack};
+  }
+  return {clean,notebook,W,H,maxSteps,adjacent,rooms,move,danger,initial,replay,solve,stars,delta,slides};
 });

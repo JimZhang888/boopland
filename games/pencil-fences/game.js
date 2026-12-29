@@ -307,7 +307,7 @@
     if (dialog.open) return;
     drawing.cancel();
     wasRunning=since!==null;
-    stop(); book.save();
+    stop(); book.save(true);
     panel=which;renderPanel();dialog.showModal();
     dialog.scrollTop=0;
     if (which==='maps' && current>=12 && current<maps) {
@@ -371,7 +371,7 @@
     if (document.hidden && since!==null) open('rest');
     else if (document.hidden) drawing.cancel();
   });
-  window.addEventListener('pagehide',()=>{drawing.cancel();stop();book.save();});
+  window.addEventListener('pagehide',()=>{drawing.cancel();stop();book.save(true);});
   window.addEventListener('pageshow',e=>{
     if (e.persisted && !dialog.open && get().elapsed && !solved) { start();open('rest'); }
   });

@@ -23,10 +23,10 @@
       "description": "Decifre as pistas em pares e leve luz e relíquias por cinco andares para descobrir três finais."
     },
     "vi": {
-      "description": "Đọc những manh mối trong sương mù. Mang ánh sáng và di vật qua 5 tầng để tìm ra 3 kết thúc."
+      "description": "Giải mã từng cặp manh mối trong sương. Mang đèn và di vật qua năm tầng để tìm ba kết thúc."
     },
     "tr": {
-      "description": "Sis içinde çift işaretleri oku. Işık ve kalıntıları beş kat boyunca taşıyın ve üç son bulunuz."
+      "description": "Sisteki ipuçlarını ikili olarak çöz. Fenerini ve yadigârları al, beş katı geç ve üç farklı sonu keşfet."
     },
     "id": {
       "description": "Baca petunjuk yang berpasangan di kabut. Bawa cahaya dan relik melalui lima lantai untuk menemukan tiga akhir."
@@ -38,7 +38,7 @@
       "description": "Читайте парные подсказки в тумане. Переносите свет и реликвии через пять этажей, чтобы найти три концовки."
     },
     "it": {
-      "description": "Leggere gli indizi accoppiati nella nebbia. Porta luce e reliquie attraverso cinque piani per trovare tre finali."
+      "description": "Decifra le coppie di indizi nella nebbia. Porta la luce e le reliquie attraverso cinque piani per scoprire tre finali."
     }
   }
 }

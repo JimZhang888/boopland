@@ -130,6 +130,36 @@ test('touch long press flags once, suppresses contextmenu and synthetic click, a
   assert.equal(h.nodes.flags.textContent, '10');
 });
 
+test('a new tap on the same cell works after a swipe with no compatibility click', () => {
+  const h = harness();
+  h.nodes['flag-mode'].emit('click');
+  h.pointer(0);
+  h.win.emit('pointermove', { pointerId: 1, clientX: 90, clientY: 50 });
+  h.win.emit('pointercancel', { pointerId: 1 });
+  h.pointer(0); h.win.emit('pointerup', { pointerId: 1 }); h.click(0);
+  assert.equal(h.nodes.flags.textContent, '09');
+});
+
+test('a right click after a cancelled swipe is a fresh flag action', () => {
+  const h = harness();
+  h.pointer(0);
+  h.win.emit('pointermove', { pointerId: 1, clientX: 90, clientY: 50 });
+  h.win.emit('pointercancel', { pointerId: 1 });
+  h.pointer(0, { pointerType: 'mouse', button: 2 });
+  h.nodes.board.emit('contextmenu', { target: h.cell(0), pointerType: 'mouse', button: 2 });
+  assert.equal(h.nodes.flags.textContent, '09');
+});
+
+test('a delayed compatibility click after a long press cannot remove its flag', () => {
+  const h = harness();
+  h.nodes['flag-mode'].emit('click');
+  h.pointer(0); h.advance(421); h.win.emit('pointerup', { pointerId: 1 });
+  h.advance(1800); h.click(0);
+  assert.equal(h.nodes.flags.textContent, '09');
+  h.pointer(0); h.win.emit('pointerup', { pointerId: 1 }); h.click(0);
+  assert.equal(h.nodes.flags.textContent, '10');
+});
+
 test('moving or cancelling a touch prevents long-press flags and stale actions after a restart', () => {
   const h = harness();
   h.pointer(0); h.advance(100);

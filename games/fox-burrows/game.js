@@ -7,10 +7,23 @@
   const number = i => String(i+1).padStart(2,'0');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const key = 'boopland:fox-burrows:v1';
-  let saved, storage;
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    merge(next, other, before) {
+      next.rounds.forEach((round,i) => {
+        const b = loadRound(levels[i],other.rounds?.[i]);
+        if (JSON.stringify(round) === JSON.stringify(before.rounds?.[i]) || !round.checks.length && !before.rounds?.[i])
+          next.rounds[i] = b;
+        next.rounds[i].grade = Math.max(round.grade,b.grade);
+      });
+      if (JSON.stringify(next.series) === JSON.stringify(before.series ?? null) && other.series)
+        next.series = other.series;
+      for (const k of ['wins','perfect']) if (Number.isSafeInteger(other[k]) && other[k] >= 0)
+        next[k] = other[k] + Math.max(0, next[k] - (before[k] || 0));
+    }
+  });
+  let saved, sessionOnly=false;
   try {
-    storage = window.BooplandFeed?.storage ?? localStorage;
-    saved = JSON.parse(storage.getItem(key));
+    saved = JSON.parse(tabSave.getItem(key));
   } catch { /* A blocked or damaged save never prevents play. */ }
 
   function loadRound(g, data) {
@@ -34,8 +47,9 @@
   let perfect = Number.isSafeInteger(saved?.perfect) && saved.perfect > 0 && saved.perfect <= wins ? saved.perfect : 0;
   function save() {
     try {
-      storage.setItem(key,JSON.stringify({current,rounds,series,inSeries,wins,perfect}));
-    } catch { storage = null; }
+      tabSave.setItem(key,JSON.stringify({current,rounds,series,inSeries,wins,perfect}));
+      sessionOnly=false;
+    } catch { sessionOnly=true; }
   }
 
   let g, round, mask, mode, advice, escape, pos = 0, playing = false, timer;
@@ -443,7 +457,7 @@
               number(idx)+(r.grade?icon(r.grade===2?'paw':'tick'):'')+'</button>';
           }).join('')+'</div>').join('')+
           '<button id="challenge">'+icon('flag')+t(live?'resume':'run')+'</button><small>'+t('runLine',{n:wins,p:perfect})+'</small>'+
-          (window.BooplandFeed||!storage?'<small>'+ (window.BooplandFeed?.saveNote ?? t('temporary'))+'</small>':'');
+          (window.BooplandFeed||sessionOnly?'<small>'+ (window.BooplandFeed?.saveNote ?? t('temporary'))+'</small>':'');
       $('content').querySelectorAll('[data-level]').forEach(btn=>{
         btn.onclick=()=>{
           current=Number(btn.dataset.level)-1;

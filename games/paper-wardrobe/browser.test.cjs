@@ -29,7 +29,7 @@ const capture=async(p,id)=>{
 };
 async function check(browser){
   const home='http://127.0.0.1:'+server.address().port+'/preview/';
-  const context=await browser.newContext({viewport:{width:1280,height:800},hasTouch:true,locale:'it-IT',reducedMotion:'reduce'});
+  const context=await browser.newContext({viewport:{width:1280,height:800},hasTouch:true,locale:'nl-NL',reducedMotion:'reduce'});
   context.on('page',tab=>{
     tab.on('pageerror',err=>errors.push(err.message));
     tab.on('response',res=>{if(res.status()>=400)errors.push(res.url());});

@@ -5,12 +5,13 @@
   const t = (key, values) => I.t(`spider.${key}`, values);
   const storageKey = 'boopland-spider-solitaire-v1' + PaperTrial.suffix;
   const ranks = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  const storage = window.BooplandProgress();
   let restored;
-  try { restored = E.restore(JSON.parse(localStorage.getItem(storageKey))); } catch { /* Storage is optional. */ }
+  try { restored = E.restore(JSON.parse(storage.getItem(storageKey))); } catch { /* Storage is optional. */ }
   let state = restored?.state || E.newGame(1, freshSeed());
   let history = restored?.history || [], actions = restored?.actions || [], elapsed = restored?.elapsed || 0;
   let started = elapsed > 0 || actions.length > 0, lastTick = performance.now(), saveTick = 0;
-  let selected = null, hintTarget = -1, hintIndex = 0, drag = null, suppressClickUntil = 0;
+  let selected = null, hintTarget = -1, hintIndex = 0, drag = null, skipClick = false;
   let statusKey = restored ? 'resumed' : 'ready', statusValues = {}, statusError = false;
   let dialogMode = '', dialogColumn = -1, pendingDifficulty = state.difficulty, returnFocus = null;
 
@@ -19,8 +20,10 @@
     try { return crypto.getRandomValues(new Uint32Array(1))[0]; } catch { return (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0; }
   }
 
-  function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify({ version: 1, seed: state.seed, difficulty: state.difficulty, actions, elapsed })); }
+  function save(checkpoint = false) {
+    try {
+      if (checkpoint && storage.canCheckpoint?.(storageKey) === false) return;
+      storage.setItem(storageKey, JSON.stringify({ version: 1, seed: state.seed, difficulty: state.difficulty, actions, elapsed })); }
     catch { /* A full or unavailable storage must not stop the current game. */ }
   }
 
@@ -105,7 +108,7 @@
   }
 
   function render() {
-    const focus = document.activeElement?.closest('[data-card], .column-heading');
+    const focus = document.activeElement?.closest('[data-card], .column-heading, .pile[role=button]');
     const focusCard = focus?.dataset.card, focusColumn = focus?.closest('.column')?.dataset.column;
     const scrolls = [...$('tableau').querySelectorAll('.pile')].map(pile => pile.scrollTop);
     $('tableau').replaceChildren(...state.columns.map((cards, index) => {
@@ -147,22 +150,33 @@
     }
     message(statusKey, statusValues, statusError);
     fitCards(); decorateSelection();
-    $('tableau').querySelectorAll('.pile').forEach((pile, index) => { pile.scrollTop = scrolls[index] || 0; });
-    if (focusCard !== undefined) $('tableau').querySelector(`[data-card="${focusCard}"]`)?.focus({ preventScroll: true });
-    else if (focusColumn !== undefined) $('tableau').querySelector(`[data-column="${focusColumn}"] .column-heading`)?.focus({ preventScroll: true });
+    $('tableau').querySelectorAll('.pile').forEach((pile, index) => { if (scrolls[index]) pile.scrollTop = scrolls[index]; });
+    if (focusColumn !== undefined) {
+      const column = $('tableau').children[focusColumn];
+      const card = focusCard !== undefined && $('tableau').querySelector(`button[data-card="${focusCard}"]`);
+      // Collecting a run removes the focused card. Keep arrow-key navigation on the same column.
+      const next = card || (!focus.classList.contains('column-heading') && column.querySelector('button.card:last-child'));
+      (next || column.querySelector('.column-heading')).focus({ preventScroll: true });
+    }
   }
 
   function fitCards() {
-    $('tableau').querySelectorAll('.column').forEach((column, col) => {
-      const pile = column.querySelector('.pile'), cards = state.columns[col];
-      const atBottom = pile.scrollTop > 0 && pile.scrollHeight - pile.scrollTop <= pile.clientHeight + 1;
-      const width = pile.clientWidth;
-      const cardHeight = Math.max(40, Math.min(180, width * 1.4, pile.clientHeight * .72));
+    // Measure the whole board before changing any column. Interleaving
+    // style and scroll reads makes WebKit lay out every card for each pile.
+    const columns = [...$('tableau').querySelectorAll('.column')].map(column => {
+      const pile = column.querySelector('.pile'), height = pile.clientHeight;
+      const top = pile.scrollTop;
+      return { column, pile, height, width: pile.clientWidth,
+        atBottom: top > 0 && pile.scrollHeight - top <= height + 1 };
+    });
+    columns.forEach(({ column, pile, height, width }, col) => {
+      const cards = state.columns[col];
+      const cardHeight = Math.max(40, Math.min(180, width * 1.4, height * .72));
       column.style.setProperty('--card-height', `${cardHeight}px`);
       const overlapCards = cards.slice(0, -1);
       const hidden = overlapCards.filter(card => !card.faceUp).length;
       const visible = overlapCards.length - hidden;
-      const available = Math.max(0, pile.clientHeight - cardHeight - 3);
+      const available = Math.max(0, height - cardHeight - 3);
       const minimumStep = width < 50 ? 18 : width < 75 ? 22 : 28;
       // Collapse the backs first, keeping the visible indices readable.
       const hiddenStep = Math.max(3, Math.min(width * .18, 20,
@@ -173,9 +187,9 @@
         element.style.setProperty('--top', `${top}px`);
         if (index < cards.length - 1) top += cards[index].faceUp ? visibleStep : hiddenStep;
       });
-      pile.querySelector('.pile-content').style.height = `${Math.max(pile.clientHeight, top + cardHeight + 3)}px`;
-      if (atBottom) pile.scrollTop = pile.scrollHeight;
+      pile.querySelector('.pile-content').style.height = `${Math.max(height, top + cardHeight + 3)}px`;
     });
+    for (const { pile, atBottom } of columns) if (atBottom) pile.scrollTop = pile.scrollHeight;
   }
 
   function decorateSelection() {
@@ -199,13 +213,13 @@
   function dailyRecord() {
     const key = storageKey + '-best-' + state.difficulty;
     let best = null;
-    try { best = JSON.parse(localStorage.getItem(key)); } catch {}
+    try { best = JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key)); } catch {}
     if (!Number.isInteger(best?.sets) || best.sets<1 || best.sets>8 ||
         !Number.isInteger(best.moves) || best.moves<1) best = null;
     const sets = state.completed.length;
     if (sets && (!best || sets>best.sets || (sets===best.sets && state.moves<best.moves))) {
       best = {sets, moves:state.moves};
-      try { localStorage.setItem(key, JSON.stringify(best)); } catch {}
+      try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key, JSON.stringify(best)); } catch {}
     }
     return best;
   }
@@ -352,7 +366,7 @@
 
   function openDialog(mode, column = -1) {
     cancelDrag(); accountTime(); returnFocus = document.activeElement; dialogMode = mode; dialogColumn = column;
-    pendingDifficulty = state.difficulty; renderDialog(); $('dialog').showModal(); save();
+    pendingDifficulty = state.difficulty; renderDialog(); $('dialog').showModal(); $('dialog').scrollTop = 0; save(true);
   }
 
   function closeDialog() {
@@ -370,8 +384,18 @@
     $('tableau').querySelectorAll('.drag-source, .drop-target').forEach(element => element.classList.remove('drag-source', 'drop-target'));
   }
 
+  // A long press can open the card picker under the finger. Releasing it
+  // must not activate the newly exposed button, even after a very long hold.
+  document.addEventListener('pointerdown', event => {
+    if (event.isPrimary) skipClick = false;
+  }, true);
+  document.addEventListener('click', event => {
+    if (!event.detail || !skipClick) return;
+    skipClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
   $('tableau').addEventListener('click', event => {
-    if (event.detail && performance.now() < suppressClickUntil) return;
     const column = event.target.closest('.column'); if (!column) return;
     const from = Number(column.dataset.column);
     if (event.target.closest('.column-heading') && !selected) { openDialog('inspect', from); return; }
@@ -386,7 +410,7 @@
     // Keep a long press separate from the drag threshold and normal taps.
     clearTimeout(inspectTimer);
     inspectTimer=setTimeout(()=>{
-      inspectTimer=null;suppressClickUntil=performance.now()+700;
+      inspectTimer = null; skipClick = true;
       openDialog('inspect',from);
       $('dialog-options').querySelectorAll('.inspect-card')[state.columns[from].slice(0,start).filter(c=>c.faceUp).length]?.scrollIntoView({block:'nearest'});
     },380);
@@ -395,6 +419,11 @@
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, dx: event.clientX - rect.left, dy: event.clientY - rect.top, from, start, width: rect.width, height: rect.height, active: false };
   });
 
+  // Keep the next tap responsive after a quick swipe. Only cards drag.
+  // The gaps between cards still allow scrolling tall piles.
+  $('tableau').addEventListener('touchmove', event => {
+    if (event.cancelable && event.touches.length === 1 && event.target.closest('button.card')) event.preventDefault();
+  }, { passive: false });
   $('tableau').addEventListener('pointermove', event => {
     if(!drag){clearTimeout(inspectTimer);return;}
     if(event.pointerId!==drag.id)return;
@@ -421,19 +450,31 @@
     $('tableau').querySelectorAll('.column').forEach(column => column.classList.toggle('drop-target', column === target && E.canMove(state, drag.from, drag.start, Number(column.dataset.column))));
   });
 
-  for(const name of ['pointerup','pointercancel','blur'])window.addEventListener(name,()=>clearTimeout(inspectTimer),true);
+  // Window blur is handled below. Capturing element blur here would
+  // cancel a long press whenever a different card receives focus.
+  for (const name of ['pointerup', 'pointercancel']) window.addEventListener(name, event => {
+    if (event.isPrimary) clearTimeout(inspectTimer);
+  }, true);
   $('tableau').addEventListener('pointerup', event => {
     if (!drag || drag.id !== event.pointerId) return;
     const finished = drag;
     if (!finished.active) { drag = null; return; }
-    suppressClickUntil = performance.now() + 500;
+    skipClick = true;
     const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('.column');
     cancelDrag();
     if (!target || !perform({ type: 'move', from: finished.from, start: finished.start, to: Number(target.dataset.column) })) { message('invalidMove', {}, true); decorateSelection(); }
   });
-  $('tableau').addEventListener('pointercancel', cancelDrag);
-  $('tableau').addEventListener('lostpointercapture', () => { if (drag?.active) cancelDrag(); });
-  window.addEventListener('pointerup', () => { if (drag && !drag.active) drag = null; });
+  $('tableau').addEventListener('pointercancel', event => {
+    if (event.pointerId === drag?.id) cancelDrag();
+  });
+  $('tableau').addEventListener('lostpointercapture', event => {
+    // Touch starts with implicit capture on a child card. Its loss bubbles
+    // when the tableau takes over the drag, which must keep going.
+    if (event.target === event.currentTarget && event.pointerId === drag?.id) cancelDrag();
+  });
+  window.addEventListener('pointerup', event => {
+    if (event.pointerId === drag?.id && !drag.active) drag = null;
+  });
   window.addEventListener('blur', cancelDrag);
 
   $('undo').addEventListener('click', undo);
@@ -452,7 +493,7 @@
     const key = event.key.toLowerCase();
     if (key === 'escape') { cancelDrag(); clearSelection(); message('ready'); event.preventDefault(); return; }
     const commands = { u: undo, h: hint, d: dealCards, p: () => openDialog('pause') };
-    if (commands[key]) { event.preventDefault(); cancelDrag(); commands[key](); return; }
+    if (commands[key]) { event.preventDefault(); if (!event.repeat) { cancelDrag(); commands[key](); } return; }
     const column = event.target.closest('.column'); if (!column) return;
     if (event.target.classList.contains('pile') && (key === 'enter' || key === ' ')) { event.preventDefault(); choose(Number(column.dataset.column), -1); return; }
     if (!['arrowleft', 'arrowright', 'arrowup', 'arrowdown'].includes(key)) return;
@@ -472,10 +513,10 @@
   window.addEventListener('boopland:languagechange', () => { cancelDrag(); render(); if ($('dialog').open) renderDialog(); });
   const observer = new ResizeObserver(() => { cancelDrag(); fitCards(); });
   observer.observe($('tableau'));
-  document.addEventListener('visibilitychange', () => { cancelDrag(); lastTick = performance.now(); save(); });
-  window.addEventListener('pagehide', () => { accountTime(); save(); });
+  document.addEventListener('visibilitychange', () => { cancelDrag(); lastTick = performance.now(); save(true); });
+  window.addEventListener('pagehide', () => { accountTime(); save(true); });
   window.addEventListener('pageshow', () => { lastTick = performance.now(); });
   window.addEventListener('resize', cancelDrag);
-  setInterval(() => { accountTime(); if (++saveTick % 15 === 0 && started) save(); }, 1000);
+  setInterval(() => { accountTime(); if (++saveTick % 15 === 0 && started) save(true); }, 1000);
   render(); $('time').textContent = formatTime(elapsed);
 })();

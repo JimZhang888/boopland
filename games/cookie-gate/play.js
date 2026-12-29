@@ -48,19 +48,16 @@
     }
     let n = top();
     if (!n || n === s.p.length || s.time <= 0) {
-      let win = n > s.p.length / 2,
-        winner = win ? '1' : '2';
+      const win = n > s.p.length / 2;
       end(
         data.two ? n !== s.p.length / 2 : win,
         abs(n - s.p.length / 2),
-        () =>
-          n === s.p.length / 2
-            ? t('draw')
-            : (data.two ? t('player') + ' ' + winner : win ? t('player') : t('cpu')) +
-              '   ·   ' +
-              (s.p.length - n) +
-              ' : ' +
-              n,
+        () => {
+          const bottom = data.two ? t('player') + ' 1' : t('player'),
+            upper = data.two ? t('player') + ' 2' : t('cpu'),
+            result = n === s.p.length / 2 ? t('draw') : '★ ' + (win ? bottom : upper);
+          return result + ' · ' + t('remaining') + ' · ' + bottom + ' ' + (s.p.length - n) + ' / ' + upper + ' ' + n;
+        },
         n === s.p.length / 2 ? 'draw' : '',
       );
       return;
@@ -99,6 +96,7 @@
     count: 8,
     multi: true,
     live: true,
+    running: () => s.play,
     init() {
       s.p = seq(8, (i) => ({ x: 69 + (i % 4) * 94, y: i < 4 ? 100 : 340, v: 0, w: 0 }));
       s.time = 45;

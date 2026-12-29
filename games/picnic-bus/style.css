@@ -38,8 +38,8 @@ nav button{flex:1;padding:0 5px;gap:5px;font-size:clamp(14px,2.1vh,18px);min-hei
 #hint{background:#fce9b4}
 #undo.ready{background:#ffdbc3;border-color:#aa6a54}
 [hidden]{display:none!important}
-#veil{position:fixed;inset:0;padding:12px;display:grid;place-items:center;z-index:2;background:#493d2f50}
-#sheet{background:#fff9e9;max-width:min(94vw,450px);width:100%;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border:1.6px solid #83745e;box-shadow:0 5px #694f3330;border-radius:26px 21px 28px 22px;display:flex;flex-direction:column;overflow:hidden}
+#veil{grid-template-rows:minmax(0,1fr);position:fixed;inset:0;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:grid;place-items:center;z-index:2;background:#493d2f50}
+#sheet{background:#fff9e9;max-width:min(94vw,450px);width:100%;max-height:calc(100vh - 24px);max-height:100%;border:1.6px solid #83745e;box-shadow:0 5px #694f3330;border-radius:26px 21px 28px 22px;display:flex;flex-direction:column;overflow:hidden}
 .bar{justify-content:space-between;padding:9px 9px 0 22px;gap:8px}
 h2{font-size:clamp(20px,5vw,26px)}
 article{overflow:auto;overscroll-behavior:contain;padding:4px 6% 22px;text-align:center}

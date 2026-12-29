@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Chó chăn cừu",
-      "description": "Vòng quanh sau đàn và dẫn những con cừu qua cầu đến chỗ nuôi."
+      "description": "Vòng ra sau đàn cừu, dẫn qua cầu rồi lùa từng nhóm vào đúng chuồng."
     },
     "tr": {
       "title": "Çoban köpeği",
-      "description": "Sürülerin arkasındaki çemberde kuşları köprüden geçerek kovanlarına götür."
+      "description": "Sürünün arkasına geç. Koyunları köprüden geçirip kendi ağıllarına götür."
     },
     "id": {
       "title": "Anjing Gembala",
-      "description": "Lingkaran di belakang kawanan dan memandu domba menyeberangi jembatan ke kandang mereka."
+      "description": "Berputarlah ke belakang kawanan, giring domba melewati jembatan dan masuk ke kandang masing-masing."
     },
     "zh-TW": {
       "title": "牧羊犬出動",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Овчарка за работой",
-      "description": "Круг за стадо и направлять ягнят через мост к их коровники."
+      "description": "Обойди стадо сзади, проведи овец по мосту и загони каждую в нужный загон."
     },
     "it": {
       "title": "Cane pastore",
-      "description": "Cerchiati dietro il gregge e guida gli agnelli attraverso il ponte fino ai loro recinti."
+      "description": "Gira dietro il gregge, guida le pecore sul ponte e accompagnale nei rispettivi recinti."
     }
   }
 }

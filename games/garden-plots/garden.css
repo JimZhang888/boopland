@@ -55,7 +55,7 @@ header button,header a,#close {
 }
 .green {background:#587448;color:#fffdf0;border-color:#455e3d;box-shadow:0 3px #415832}
 @media (hover:hover) {
-  button:enabled:hover,a:hover {transform:translateY(-2px);background:#f1eccf}
+  button:enabled:hover,a:hover {background:#f1eccf}
   button.green:hover {background:#648553}
 }
 button:enabled:active,a:active {transform:translateY(2px);box-shadow:none}
@@ -173,3 +173,4 @@ footer canvas {width:28px;margin-left:16px}
   #book:has(#manual:not([hidden])) {width:min(94vw,620px);font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

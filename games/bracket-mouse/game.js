@@ -103,8 +103,7 @@
     gear,
     defs,
   } = Ink;
-  const tr = k => BooplandI18n.t(k);
-  const pad = (x, y, w, h, f = N) => q(x, y, w, h, f, 11, 'transparent', 0);
+  const pad = (x, y, w, h, f = 'transparent') => q(x, y, w, h, f, 11, N, 0);
   const band = (x, y, body, color = Y) => g(x, y, q(-25, -13, 50, 26, color, 12, K, 1.4) + body);
   const halo = (x, y, r = 32) => c(x, y, r + 4, '#fff3af99', '#e39936', 3) + c(x, y, r, N, '#fff4c9', 2);
   const num = (x, y, v, col = K) => c(x, y, 12, col, W) + t(x, y + 6, v, 16, W);
@@ -164,12 +163,11 @@
       crown(130, 31, 0.76) +
       hit(81, face(s.goal, 166, 30, 0.7) + pad(145, 5, 46, 46)) +
       t(204, 34, '›', 25) +
-      hit(82, face(s.other || 8, 262, 29, 0.7) + pad(237, 4, 49, 47)) +
+      hit(82, face(s.other || 8, 262, 29, 0.7) + (!s.other ? cross(261, 30) : '') + pad(237, 4, 49, 47)) +
       c(230, 29, 11, '#c2d0cf') +
       t(230, 34, 2, 14);
     if (!s.other && !editing)
       art = q(143, 3, 114, 51, '#ffefc6', 21, L) + crown(175, 31, 0.85) + face(s.goal, 219, 31, 0.78);
-    if (!s.other && editing) art += hit(82, cross(261, 30));
     if (!editing) art = art.replaceAll(/ role="button".*? data-choice="8[12]"/g, '');
     for (let i = 0; i < 8; i++) {
       const y = 98 + 81 * (i % 4),
@@ -191,7 +189,7 @@
         ),
         String(v),
       );
-      if (editing) art += hit(i + 10, pad(x, y + 7, 37, 31, '#e59a5322'));
+      if (editing) art += hit(i + 10, pad(x - 1, y + 3, 38, 35, '#e59a5322'));
     }
     for (let i = 0; i < 4; i++) {
       let x = i < 2 ? 116 : 284,
@@ -226,41 +224,42 @@
           before = p.find(v => v[0] === id)[1];
         const mouse = id === 4 && loser === 8,
           tie = p[0][1] === p[1][1];
-        const rule = mouse
-          ? face(4, 145, 177, 0.79) + t(200, 184, '>', 26) + face(8, 255, 177, 0.79)
-          : t(200, 183, tr(tie ? 'tied' : 'drain'), 14, J);
-        let art =
-          loop(3, k =>
-            g(
-              125 + k * 75,
-              28,
-              loop(4 >> k, u =>
-                c((u - ((4 >> k) - 1) / 2) * 14, 0, 5, k === r && u === i ? O : W, k === r ? J : L),
-              ),
-            ),
-          ) + crown(319, 28, 0.69);
-        art += p
-          .map(([who, power], u) =>
-            g(
-              102 + u * 196,
-              99,
-              q(-83, -43, 166, 86, who === id ? '#ffeab0' : W, 16, who === id ? O : L) +
-                face(who, -34, 0, 1.08) +
-                num(25, -10, power) +
-                t(25, 23, '−' + s.cost[who], 19, R),
-            ),
-          )
-          .join('');
-        art +=
-          t(200, 107, '×', 24) +
-          rule +
-          q(30, 216, 340, 94, '#e3ecd6', 17, J) +
-          face(id, 85, 263, 1.17, 1) +
-          t(239, 271, before + ' − ' + tax + ' ' + (before - tax < hp ? '→' : '=') + ' ' + hp, 27, J);
-        if (r === 2) art += crown(86, 217, 1.04);
-        return { ...s, detail: art };
+        return { ...s, detail: { r, i, id, hp, tax, p, before, mouse, tie } };
       }),
     );
+  }
+
+  function matchCard(s, T) {
+    const { r, i, id, hp, tax, p, before, mouse, tie } = s.detail;
+    let art =
+      loop(3, k =>
+        g(
+          125 + k * 75,
+          28,
+          loop(4 >> k, u =>
+            c((u - ((4 >> k) - 1) / 2) * 14, 0, 5, k === r && u === i ? O : W, k === r ? J : L),
+          ),
+        ),
+      ) + crown(319, 28, 0.69);
+    art += p
+      .map(([who, power], u) =>
+        g(
+          102 + u * 196,
+          99,
+          q(-83, -43, 166, 86, who === id ? '#ffeab0' : W, 16, who === id ? O : L) +
+            face(who, -34, 0, 1.08) +
+            num(25, -10, power) +
+            t(25, 23, '−' + s.cost[who], 19, R),
+        ),
+      )
+      .join('');
+    art += t(200, 107, '×', 24);
+    art +=
+      q(30, 172, 340, 94, '#e3ecd6', 17, J) +
+      face(id, 85, 219, 1.17, 1) +
+      t(239, 227, before + ' − ' + tax + ' ' + (before - tax < hp ? '→' : '=') + ' ' + hp, 27, J);
+    if (r === 2) art += crown(86, 173, 1.04);
+    return { art, h: 286, caption: T(mouse ? 'mouseWins' : tie ? 'tied' : 'drain') };
   }
 
   const view = {
@@ -273,7 +272,7 @@
     guide: m => [Math.floor(m / 10), m % 10],
     animate: (s, b) => [1, 2, 3].map(round => ({ ms: 210, round, b })),
     draw(s, { T, fx, tool, selected: j }) {
-      if (s.detail) return { art: s.detail, h: 330 };
+      if (s.detail) return matchCard(s, T);
       return {
         art: bracket(fx?.b || s, j, false, fx?.round),
         count: T('swap') + ' ' + s.left,
@@ -317,6 +316,14 @@
     3,
   ];
   view.creator = {
+    control(s, key, label) {
+      const i = +key, name = k => label('match', k);
+      if (i === 81 || i === 82)
+        return [name(i - 81) + ' · ' + (i === 81 ? s.goal : s.other || label('any'))];
+      const id = s.a[i % 10], player = name(2) + ' ' + id;
+      return i < 10 ? [player, s.sel === i] : [player + ' · ' + name(3) + ' ' + s.cost[id]];
+    },
+    pending: s => s.sel != null,
     height: 390,
     code: encode,
     decode,

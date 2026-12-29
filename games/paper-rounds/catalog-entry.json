@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Đấu đạn giấy",
-      "description": "Một ít giấy, ít huy hiệu hơn. Đếm những gì còn lại và tìm ra thời điểm của mình trong một thứ tự ẩn."
+      "description": "Đấu trí với ba con rối giấy khi chỉ biết một phần thông tin. Xem trước, đổi thứ tự và bỏ lượt để thắng chín trận hoặc lập chuỗi thắng vô tận."
     },
     "tr": {
       "title": "Kâğıt mermi düellosu",
-      "description": "Kağıt parçası, bir plaket daha az. Geride ne olduğunu say ve gizli bir düzende anını bul."
+      "description": "Üç kâğıt kuklaya karşı olasılıkları tart. Gizlice bak, sırayı değiştir ve tur atla. Dokuz düelloyu kazan veya sonsuz seride rekor kır."
     },
     "id": {
       "title": "Duel Peluru Kertas",
-      "description": "Sedikit ledakan kertas, satu lencana kurang. Hitung apa yang tersisa dan temukan momenmu dalam urutan tersembunyi."
+      "description": "Perhitungkan peluang melawan tiga boneka kertas. Intip, ubah urutan dan lewati giliran untuk menuntaskan sembilan duel atau mengejar rekor kemenangan beruntun."
     },
     "zh-TW": {
       "title": "紙彈對決",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Бумажная дуэль",
-      "description": "Небольшой взрыв бумаги, на один значок меньше. Считай, что осталось, и найди свой момент в скрытом порядке."
+      "description": "Оцените шансы в дуэлях с тремя бумажными куклами. Подглядывайте, меняйте порядок и пропускайте ход. Пройдите девять дуэлей или начните бесконечную серию."
     },
     "it": {
       "title": "Duello di carta",
-      "description": "Un piccolo scatto di carta, un badge in meno. Conta quello che rimane e trova il tuo momento in un ordine nascosto."
+      "description": "Valuta le probabilità contro tre pupazzi di carta. Sbircia, cambia l’ordine e salta il turno per vincere nove duelli o prolungare la serie infinita."
     }
   }
 }

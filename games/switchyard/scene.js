@@ -288,5 +288,5 @@ function makeView(canvas,controls){
       c.restore();c.restore();
     }
   }
-  return {resize,draw};
+  return {resize,draw,still};
 }

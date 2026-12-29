@@ -181,6 +181,7 @@
       run.input(action);
       attr(controls[action],'aria-pressed',true);
     } else if (!run.source) run.input(2);
+    requestFrame();
   }
 
   function releaseAll() {
@@ -206,7 +207,7 @@
     }
     el.addEventListener('pointerup',e=>end(e,false));
     el.addEventListener('pointercancel',e=>end(e,true));
-    el.addEventListener('lostpointercapture',e=>end(e,true));
+    el.addEventListener('lostpointercapture',e=>{ if (e.target===el) end(e,true); });
     el.addEventListener('contextmenu',e=>e.preventDefault());
   }
   controls.forEach((el,i)=>pointerControls(el,()=>i));
@@ -227,13 +228,14 @@
     return keys[e.code] ?? -1;
   }
   document.addEventListener('keydown',e=>{
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
     if ((e.key==='Escape' || e.code==='KeyP') && !e.repeat) {
       e.preventDefault();
       if (dialog) closeSheet();
       else showDialog('pause');
       return;
     }
-    if (dialog || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (dialog) return;
     const i=keyAction(e);
     if (i<0) return;
     e.preventDefault();
@@ -270,6 +272,7 @@
     const title=over ? run.source?(breaking?'invalid':'end'):table.complete?'success':table.training?'miss':'over':dialog;
     setText($('note-title'),tr(title));
     $('close').hidden=over;
+    $('tables').hidden=!over || !!run.source;
     final.hidden=!over;
     setText(final,String(table.score));
     list.replaceChildren();
@@ -326,7 +329,9 @@
     if (!book.local) row('p','',list,tr('volatile'));
   }
 
+  let returnFocus=null;
   function showDialog(name) {
+    if (name && !dialog) returnFocus=document.activeElement;
     releaseAll();
     dialog=name;
     if (name==='menu') selected=table.mode;
@@ -338,8 +343,11 @@
     if (dialog) {
       $('sheet').scrollTop=0;
       (dialog==='over'?$('note-action'):document.querySelector('.note')).focus({preventScroll:true});
+    } else if (returnFocus?.isConnected && returnFocus!==document.body && !returnFocus.disabled) {
+      returnFocus.focus({preventScroll:true});
     } else document.activeElement?.blur();
     render(true);
+    requestFrame();
   }
   function closeSheet() {
     if (dialog==='over') return;
@@ -373,7 +381,7 @@
     if (table.phase==='playing') showDialog('pause');
   }
   function changeSpeed() { speed=speed===1?2:speed===2 ? .5 : 1; }
-  $('menu').onclick=()=>showDialog('menu');
+  $('menu').onclick=$('tables').onclick=()=>showDialog('menu');
   $('mission').onclick=()=>showDialog('goals');
   $('help').onclick=()=>dialog==='help'?closeSheet():showDialog('help');
   $('pause').onclick=()=>dialog?closeSheet():showDialog('pause');
@@ -532,13 +540,21 @@
     book.current=active.record();
     book.save();
   }
+  function idle() {
+    return !run.source && table.phase==='ready' && !table.charging && !table.held.some(Boolean)
+      && !table.stroke.some(Boolean) && table.angles[0]===.43 && table.angles[1]===Math.PI-.43;
+  }
+  function requestFrame() {
+    if (!animation && !dialog && !document.hidden && !idle()) {
+      if (!last) last=performance.now();
+      animation=requestAnimationFrame(frame);
+    }
+  }
   function frame(now) {
     if (!dialog && !document.hidden) {
       const drill=table.layout.side!==undefined;
       const rate=run.source ? speed : drill ? .5 : table.mode===5 ? .7 : 1;
       if (last) bank+=Math.min((now-last)/1000,.09)*rate;
-      const idle=()=>!run.source && table.phase==='ready' && !table.charging && !table.held.some(Boolean)
-        && !table.stroke.some(Boolean) && table.angles[0]===.43 && table.angles[1]===Math.PI-.43;
       const before=table.number;
       const active=!idle();
       while (bank>=f.fixedStep && active) {
@@ -556,8 +572,10 @@
       if (!dialog && (active || shownPhase!==table.phase)) render();
       shownPhase=table.phase;
     }
+    animation=0;
+    if (dialog || document.hidden || idle()) { last=bank=0; return; }
     last=now;
-    animation=requestAnimationFrame(frame);
+    requestFrame();
   }
   function suspend() {
     releaseAll();
@@ -570,14 +588,15 @@
   document.addEventListener('visibilitychange',()=>{
     last=bank=0;
     cancelAnimationFrame(animation);
+    animation=0;
     if (document.hidden) {
       suspend();
       audioContext?.suspend().catch(()=>{});
-    } else animation=requestAnimationFrame(frame);
+    } else requestFrame();
   });
   window.addEventListener('boopland:languagechange',()=>{refreshDialog();updateSoundButton();render(true)});
   updateSoundButton();
   if (table.phase==='playing') showDialog('pause');
   else render(true);
-  animation=requestAnimationFrame(frame);
+  requestFrame();
 })();

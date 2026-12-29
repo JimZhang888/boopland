@@ -81,10 +81,10 @@ test('Saved progress resumes, invalid saves safely fall back', () => {
   const invalid = JSON.parse(E.serialize(state)); invalid.board[1] = { type: 'invalid', dir: 0 }; assert.equal(E.restore(JSON.stringify(invalid)), null);
   invalid.board[1] = null; invalid.level = 50; assert.equal(E.restore(JSON.stringify(invalid)), null);
 });
-test('Every static and dynamic translation exists in all eight languages', () => {
+test('Every static and dynamic translation exists in all fourteen languages', () => {
   let messages;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), { BooplandI18n: { register: (_, m) => { messages = m; } } });
-  assert.equal(Object.keys(messages).length, 8);
+  assert.equal(Object.keys(messages).length,14);
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const required = [...html.matchAll(/data-i18n(?:-label|-title|-content)?="([^"]+)"/g)].map(m => m[1]).filter(k => !k.startsWith('common.'));
   for (const [language, dictionary] of Object.entries(messages)) {
@@ -99,7 +99,7 @@ test('Every static and dynamic translation exists in all eight languages', () =>
 test('Lobby entry is unique, localized and all local resources exist', () => {
   const context = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(root, 'gamelist.js'), 'utf8'), context);
   const entries = context.window.GAME_LIST.filter(g => g.path === './games/tiny-factory/index.html');
-  assert.equal(entries.length, 1); assert.equal(Object.keys(entries[0].locales).length, 7);
+  assert.equal(entries.length, 1); assert.equal(Object.keys(entries[0].locales).length,13);
   assert.ok(fs.existsSync(path.resolve(root, entries[0].cover)));
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   for (const [, resource] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, resource.split(/[?#]/, 1)[0])), resource);

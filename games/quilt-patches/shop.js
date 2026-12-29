@@ -10,10 +10,15 @@
       s.tray.some(Boolean)&&s.tray.every(p=>!p||Number.isInteger(p.id)&&L.shapes[p.id]&&Number.isInteger(p.c)&&p.c>0&&p.c<=6)&&
       ['score','moves','chain','peak','lines','cross','swaps','charge','seed'].every(k=>Number.isSafeInteger(s[k])&&s[k]>=0);
   }
+  if(!window.BooplandProgress||!window.BooplandBook)return;
+  const archive=window.BooplandBook({pages:['games'],records:{orders:'min'},merge(next,other){
+    if(Number.isSafeInteger(other.best)&&other.best>0)next.best=Math.max(next.best,other.best);
+  }});
+  let unsaved=false;
   function load(){
     const book={mode:0,best:0,orders:Array(24).fill(0),games:{}};
     try{
-      const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
+      const data=JSON.parse(archive.getItem(key));
       if(Number.isSafeInteger(data?.best)&&data.best>0)book.best=data.best;
       if(Array.isArray(data?.orders)&&data.orders.length===24&&data.orders.every(n=>Number.isInteger(n)&&n>=0))book.orders=data.orders;
       for(let i=0;i<=24;i++){
@@ -21,11 +26,19 @@
         if(valid(g?.now,i))book.games[i]={now:g.now,last:valid(g.last,i)?g.last:null,record:!!g.record};
       }
       if(Number.isInteger(data?.mode)&&book.games[data.mode])book.mode=data.mode;
-    }catch{}
+    }catch{unsaved=true}
     return book;
   }
   const book=load();
-  const save=()=>{try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(book))}catch{}};
+  function readOrders(){
+    if(unsaved)return;
+    const latest=load();
+    if(!unsaved){book.games=latest.games;book.orders=latest.orders;book.best=latest.best;}
+  }
+  const save=()=>{
+    book.games[book.mode]=game;
+    try{archive.setItem(key,JSON.stringify(book));unsaved=false}catch{unsaved=true}
+  };
   let game,s,phase,selected=-1,target=null,drag=null,modal='',statusTimer,winTimer,raf,base;
   function canvas(a,w,h=w,ratio=Math.min(devicePixelRatio,2.5)){
     const ww=Math.round(w*ratio),hh=Math.round(h*ratio);
@@ -200,6 +213,7 @@
     if(!['play','stuck'].includes(phase))winTimer=setTimeout(()=>{if(!modal)show('result')},reduced.matches?120:630);
   }
   function open(id,fresh=false){
+    readOrders();
     close();stopEffect();
     if(fresh||!book.games[id])book.games[id]={now:L.start(id,undefined,fresh),last:null,record:false};
     game=book.games[id];book.mode=id;refresh();
@@ -340,6 +354,7 @@
     modal='';dialog.close();
   }
   function show(type){
+    if(type==='orders')readOrders();
     abort();modal=type;
     const body=$('#content'),footer=$('#buttons');
     body.replaceChildren();footer.replaceChildren();

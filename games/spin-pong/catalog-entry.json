@@ -38,16 +38,16 @@
       "description": "Deslize para o lado para a bola fazer uma curva depois do quique. Tire o adversário do centro e mire no espaço livre."
     },
     "vi": {
-      "title": "Bóng bàn cong",
-      "description": "Nhấn vào bên phải để bẻ cong quả bóng sau khi nảy. Kéo đối thủ của anh ra xa, rồi đổi bên."
+      "title": "Bóng bàn xoáy",
+      "description": "Vuốt ngang để bóng xoáy và đổi hướng sau khi nảy. Đỡ cú đánh nhanh của đối thủ rồi trả bóng vào chỗ trống."
     },
     "tr": {
       "title": "Falsolu masa tenisi",
-      "description": "Topu sıçramadan sonra bükmek için yanlara doğru kaydırın. Rakiplerinizi genişçe çekin, sonra taraf değiştirin."
+      "description": "Yana kaydırıp topa falso ver. Rakibinin hızlı topunu karşıla ve sektiğinde yön değiştirip boşluğa gidecek şekilde gönder."
     },
     "id": {
-      "title": "Pingpong Melengkung",
-      "description": "Seret ke samping untuk membengkokkan bola setelah tendangan. Tarik lawanmu ke depan, lalu ganti sisi."
+      "title": "Pingpong Putar",
+      "description": "Geser ke samping agar bola berbelok setelah memantul. Tangkis pukulan cepat lawan, lalu arahkan bola ke sisi yang kosong."
     },
     "zh-TW": {
       "title": "拐彎乒乓球",
@@ -55,11 +55,11 @@
     },
     "ru": {
       "title": "Кручёный пинг-понг",
-      "description": "Перетащить в сторону, чтобы сгибать мяч после прыжка. Вытяните вашего соперника широко, а затем переключитесь стороны."
+      "description": "Проведи вбок, чтобы подкрутить мяч. Прими быструю подачу и ответь так, чтобы после отскока мяч ушёл в свободный угол."
     },
     "it": {
       "title": "Ping pong a effetto",
-      "description": "Scorrere lateralmente per piegare la palla dopo il rimbalzo. Tirare il tuo rivale ampio, poi cambiare lato."
+      "description": "Scorri di lato per dare effetto alla palla e farla deviare dopo il rimbalzo. Rispondi a un colpo veloce mirando all’angolo libero."
     }
   }
 }

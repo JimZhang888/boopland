@@ -100,7 +100,7 @@ aside{display:flex;flex-direction:column;gap:clamp(10px,2vh,24px)}
 #new-trip span:first-child{font-size:23px}
 footer{border-top:1px solid var(--line);padding-top:8px;font-size:12px}
 .brand{font:20px Georgia;color:#63785b}
-dialog{width:min(530px,94vw);max-width:96vw;max-height:92vh;max-height:92dvh;padding:0;color:var(--ink);overscroll-behavior:contain}
+dialog{width:min(530px,94vw);max-width:96vw;max-height:92vh;max-height:min(92dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:0;color:var(--ink);overscroll-behavior:contain}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:#40392864}
 .dialog-heading{padding:5px 10px 5px 18px;border-bottom:1px solid var(--line)}
@@ -233,3 +233,6 @@ small{display:block;font-size:12px}
 @media (max-width: 480px) {
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
 }
+:root:is(:lang(ru),:lang(tr),:lang(fr),:lang(es),:lang(pt-BR)) { --serif:Georgia,"Times New Roman",serif; }
+:root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }

@@ -54,12 +54,23 @@
     }
     return positions;
   }
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    merge(next, other, before) {
+      const won = Array.isArray(other.solved) ? other.solved.filter(i => Number.isInteger(i) && Endgames[i]) : [];
+      next.solved = [...new Set([...won,...next.solved])];
+      for (const m of modes) {
+        const incoming = other.slots?.[m];
+        if (incoming?.mode === m && JSON.stringify(next.slots[m]) === JSON.stringify(before.slots?.[m] ?? blank(m,0)))
+          next.slots[m] = incoming;
+      }
+    }
+  });
   function load() {
     const feedIndex = window.BooplandFeed?.pick(Endgames.length);
     const data = {mode:feedIndex == null ? 'ai' : 'puzzle', solved:[], slots:{}};
     for (const m of modes) data.slots[m] = blank(m,feedIndex ?? 0);
     try {
-      const raw = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storeKey));
+      const raw = JSON.parse(tabSave.getItem(storeKey));
       if (!raw) return data;
       if (modes.includes(raw.mode)) data.mode = raw.mode;
       if (Array.isArray(raw.solved)) data.solved = [...new Set(raw.solved.filter(i=>Number.isInteger(i) && Endgames[i]))];
@@ -91,7 +102,7 @@
   const portrait = i => t(skins[i]);
   function save() {
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem(storeKey,JSON.stringify(data));
+      tabSave.setItem(storeKey,JSON.stringify(data));
       saved = true;
     } catch {saved=false}
   }
@@ -587,7 +598,7 @@
       for (const el of content.slice(content.indexOf(primary),-2)) options.append(el);
     }
     if (!sheet.open) sheet.showModal();
-    (primary||x).focus({preventScroll:true});
+    (kind==='help'?x:primary||x).focus({preventScroll:true});
     panel.parentNode.scrollTop=0;
   }
   function open(kind) {

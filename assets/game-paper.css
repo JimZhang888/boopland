@@ -105,6 +105,9 @@
   --shared-paper-grain: url("game-grain.svg");
   --paper-title: "Boopland Titles", "KaiTi", "STKaiti", "Kaiti SC", serif;
 }
+:root:is(:lang(ru), :lang(tr), :lang(it), :lang(fr), :lang(de), :lang(es), :lang(pt-BR)) {
+  --paper-title: Georgia, serif;
+}
 body {
   background: var(--shared-paper-grain), radial-gradient(ellipse at 35% 10%, #fffaf0, transparent 80%) var(--paper);
   color: var(--ink);
@@ -134,3 +137,4 @@ button:is(.primary, .primary-button):enabled:not(.paused) {
 }
 button:is(.primary, .primary-button):enabled:not(.paused):hover { background-color: #405c45; }
 button:is(.primary, .primary-button):enabled:not(.paused):active { box-shadow: inset 0 2px #263e3029; }
+:root:lang(vi) { --paper-title: "Palatino Linotype", "Times New Roman", serif; }

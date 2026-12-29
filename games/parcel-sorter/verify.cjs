@@ -14,7 +14,7 @@ game.spawn(1.119);game.tick(.1);assert.equal(game.lives,3);
 for(let i=0;i<3;i++){game.spawn();game.sort(2);}assert.equal(game.status,'ended');assert.equal(game.lives,0);
 game.reset('rush');game.start();game.parcels=[];game.remaining=.01;game.tick(.02);assert.equal(game.status,'ended');assert.equal(game.remaining,0);
 game.reset('easy');game.start();for(let i=0;i<901;i++){game.tick(.1);for(const p of [...game.parcels])game.sort(p.destination,p.id);}assert.equal(game.status,'ended');assert.equal(game.lives,5);assert.ok(game.delivered>30);
-const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];
 const keys=Object.keys(context.messages.en).sort();
 for(const language of languages){assert.deepEqual(Object.keys(context.messages[language]).sort(),keys);for(const key of keys)assert.ok(context.messages[language][key],language+':'+key);}
 const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
@@ -24,7 +24,7 @@ assert.ok(!/type="module"|https?:\/\//.test(html));
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../../gamelist.js'),'utf8'),context);
 const entries=context.window.GAME_LIST.filter(g=>g.path==='./games/parcel-sorter/index.html');assert.equal(entries.length,1);
 for(const lang of languages.slice(1))assert.ok(entries[0].locales[lang]?.title);
-console.log('PASS: game rules, full shift, eight complete dictionaries, local assets, classic scripts and lobby registration.');
+console.log('PASS: game rules, full shift, fourteen complete dictionaries, local assets, classic scripts and lobby registration.');
 
 
 const {LEVELS,TAGS,target,daily,dayKey,deck}=context.window.ParcelGame;
@@ -73,6 +73,8 @@ const solve = (mode,options,bank=false)=>{
       for(let i=0;i<3;i++)g.tick(.1);
       assert.ok(g.sort(d,byTarget.get(d).id));
     }
+    const chain = g.takeEvents().find(e => e.type === 'chain');
+    assert.equal(chain?.points, (bank ? 1 : g.chains) * 30);
     if(bank)g.cash();
     assert.equal(g.errors,0);
   }

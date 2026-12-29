@@ -102,6 +102,10 @@ h2{margin:0 22px 14px;font:600 25px var(--pen)}
  #tools:has(.stamp:nth-child(5)){gap:3px}
  #stamps:has(.stamp:nth-child(5)){gap:0}
 }
+@media(max-width:600px){
+ h1:lang(id){font-size:clamp(14px,4.55vw,23px);left:calc(50% - 22px);letter-spacing:0}
+ h1:lang(id) i{display:none}
+}
 @media(max-width:409px){
  h1:not(:lang(zh-CN)) i{display:none}
  #score span:first-child{display:none}
@@ -147,3 +151,4 @@ h2{margin:0 22px 14px;font:600 25px var(--pen)}
  #stamps:has(.stamp:nth-child(5)) .stamp{width:13.8vw}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
+:root:lang(vi) { --pen: "Palatino Linotype", "Times New Roman", serif; }

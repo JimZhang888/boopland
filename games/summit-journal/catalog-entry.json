@@ -1,6 +1,6 @@
 {
   "title": "攀峰手记",
-  "description": "选好手脚支点，安排体力、补给和绳索保护，翻过四片山景，把云海写进手记。",
+  "description": "选手脚支点，配好行囊，沿三条峰线挑战六十路段，收集拓片，回看自己的登顶路线。",
   "path": "./games/summit-journal/index.html",
   "category": "动作",
   "color": "#fcf0d9",
@@ -8,43 +8,43 @@
   "locales": {
     "en": {
       "title": "Summit Journal",
-      "description": "Choose handholds and footholds, manage stamina, supplies and rope protection, and climb through four mountain regions."
+      "description": "Choose holds and gear for 60 pitches on three trails. Collect sketches and replay your climbs."
     },
     "ja": {
       "title": "山頂の手帳",
-      "description": "手がかりと足場を選び、体力・補給・ロープを管理。4つの山域を越え、雲海を手帳に記そう。"
+      "description": "装備と手足の支点を選び、3つの道の全60区間に挑もう。スケッチを集めて自分の登りを再生。"
     },
     "ko": {
       "title": "정상 일지",
-      "description": "손잡이와 발판을 고르고 체력, 보급품, 로프를 관리하며 네 산악 지대를 넘어 구름바다를 기록하세요."
+      "description": "장비와 손발 디딜 곳을 골라 세 코스의 60구간에 도전하세요. 스케치를 모으고 내 등반을 다시 볼 수 있어요."
     },
     "fr": {
       "title": "Carnet des cimes",
-      "description": "Choisissez prises et appuis, gérez énergie, réserves et assurage, puis traversez quatre massifs jusqu’aux nuages."
+      "description": "Choisissez prises et matériel sur 60 longueurs et trois voies. Collectionnez les croquis et revivez vos ascensions."
     },
     "de": {
       "title": "Gipfeltagebuch",
-      "description": "Wähle Handgriffe und Tritte, plane Ausdauer, Vorräte und Seilsicherung und durchquere vier Berggebiete."
+      "description": "Wähle Griffe, Tritte und Ausrüstung für 60 Seillängen auf drei Routen. Sammle Skizzen und schau dir deine Aufstiege an."
     },
     "es": {
       "title": "Diario de cumbres",
-      "description": "Elige presas y apoyos, administra energía, suministros y cuerda, y atraviesa cuatro regiones de montaña."
+      "description": "Elige presas, apoyos y equipo para 60 largos en tres rutas. Reúne bocetos y revive tus ascensos."
     },
     "pt-BR": {
       "title": "Diário do cume",
-      "description": "Escolha agarras e apoios, cuide da energia, dos suprimentos e da corda e atravesse quatro regiões de montanha."
+      "description": "Escolha agarras, apoios e equipamento para 60 trechos em três rotas. Colecione esboços e reveja suas escaladas."
     },
     "vi": {
       "title": "Nhật ký leo núi",
-      "description": "Chọn vị trí và trang bị cho 60 đường băng trên 3 đường đi. Lấy bản vẽ và lặp lại những lần leo núi của anh."
+      "description": "Chọn điểm bám và chỗ đặt chân, chuẩn bị ba lô và leo 60 chặng trên ba tuyến. Sưu tầm bản dập và xem lại đường mình lên đỉnh."
     },
     "tr": {
       "title": "Zirve günlüğü",
-      "description": "Üç yol üzerinde 60 pist için tutma ve ekipman seç. Skiceler topla ve tırmanışlarını tekrarla."
+      "description": "Tutamakları ve basamakları seç, çantanı hazırla ve üç rotada 60 etabı aş. Dağ baskılarını topla ve zirveye çıkışını izle."
     },
     "id": {
       "title": "Jurnal Pendakian",
-      "description": "Pilih pegangan dan peralatan untuk 60 lapangan di tiga jalur. Kumpulkan sketsa dan ulangi pendakianmu."
+      "description": "Pilih pegangan dan pijakan, siapkan ransel, lalu taklukkan 60 tahap dalam tiga jalur. Kumpulkan cetakan dan putar ulang pendakianmu."
     },
     "zh-TW": {
       "title": "攀峰手記",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Дневник восхождения",
-      "description": "Выберите хвата и снаряжение для 60 мест на трех тропах. Собирать эскизы и воспроизвести ваши подъемы."
+      "description": "Выберите зацепы и упоры, соберите рюкзак и преодолейте 60 участков на трёх маршрутах. Собирайте оттиски и пересматривайте свой путь к вершине."
     },
     "it": {
       "title": "Diario di vetta",
-      "description": "Scegliete le prese e l'attrezzatura per 60 piazzole su tre sentieri. Raccogliere schizzi e rigiocare le tue salite."
+      "description": "Scegli prese e appoggi, prepara lo zaino e affronta 60 tappe su tre vie. Raccogli calchi e rivedi il tuo percorso fino in vetta."
     }
   }
 }

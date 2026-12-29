@@ -13,11 +13,11 @@
     "de": {"title":"Papierpfad zum Himmel","description":"Baue deinen Kartensatz in drei Büchertürmen über den Wolken. Lies gegnerische Absichten, wähle verzweigte Pfade und teile deine Energie ein."},
     "es": {"title":"La Torre de papel","description":"Construye tu mazo en tres torres de libros sobre las nubes. Lee las intenciones enemigas, elige rutas y administra tu energía."},
     "pt-BR": {"title":"A Torre de Papel","description":"Monte seu baralho em três torres de livros acima das nuvens. Leia as intenções dos inimigos, escolha caminhos e use bem sua energia."},
-    "vi": {"title":"Tháp bài giấy","description":"Xây dựng một bệ trên ba tòa tháp sách mây. Đọc được ý định của kẻ thù, chọn đường đi, và sử dụng năng lượng của mình một cách khôn ngoan."},
-    "tr": {"title":"Kart kulesi","description":"Üç bulut taşıyıcı kitap kulesinin üzerine bir depo inşa et. Düşmanların niyetini oku, dalgalı yolları seç ve enerjini akıllıca harca."},
-    "id": {"title":"Menara Kartu","description":"Bangun dek di atas tiga menara buku awan. Baca niat musuh, pilih jalur yang bercabang, dan gunakan energimu dengan bijak."},
+    "vi": {"title":"Tháp bài giấy","description":"Leo tháp sách trên mây qua 3 hồi. Chọn đường, xây bộ bài và đọc ý định địch. Dùng năng lượng và nghệ thuật giấy để thắp sáng bầu trời."},
+    "tr": {"title":"Kart kulesi","description":"Bulutların üstündeki kitap kulesine 3 perdede tırman. Yolunu seç, desteni kur ve düşmanın niyetini oku. Enerji ve kâğıt sanatıyla göğü aydınlat."},
+    "id": {"title":"Menara Kartu","description":"Daki menara buku di atas awan dalam 3 babak. Pilih jalur, susun dek, dan baca niat musuh. Terangi langit dengan energi dan seni kertas."},
     "zh-TW": {"title":"紙塔牌途","description":"踏上三幕雲上書塔，在分岔路線中構築牌組、預讀敵意，用能量與紙藝點亮天穹。"},
-    "ru": {"title":"Карточный шпиль","description":"Постройте колоду из трех облачных башен-книг. Читайте намерения врага, выбирайте разветвлённые пути и мудро тратьте свою энергию."},
-    "it": {"title":"Guglia di carte","description":"Costruisci un mazzo su tre torri di libri nuvolose. Leggi le intenzioni del nemico, scegli percorsi di diramazione e spendi le tue energie con saggezza."}
+    "ru": {"title":"Карточный шпиль","description":"Поднимитесь по книжной башне за облаками за 3 акта. Выбирайте путь, собирайте колоду и предугадывайте действия врагов. Зажгите небосвод с помощью энергии и бумажного искусства."},
+    "it": {"title":"Guglia di carte","description":"Scala in 3 atti la torre di libri sopra le nuvole. Scegli il percorso, costruisci il mazzo e prevedi le mosse nemiche. Illumina il cielo con l’energia e l’arte della carta."}
   }
 }

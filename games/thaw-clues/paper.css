@@ -286,8 +286,29 @@ dialog {
   width: min(480px, 94vw);
   max-height: 90dvh;
 }
+dialog:has(#detail :is(#tabs, .pages, .fold, [data-i], [data-index])) {
+  scroll-padding-block: min(76px, 28dvh) 8px;
+}
 dialog::backdrop {
   background: #32241045;
+}
+.modal:has(#detail :is(article, #tabs, .pages, .fold, [data-i], [data-index])) {
+  padding-top: 0;
+}
+.modal:has(#detail :is(article, #tabs, .pages, .fold, [data-i], [data-index])) > .title {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-top: clamp(5px, 1.5vh, 14px);
+  background: #fffaed;
+}
+@media (max-width: 380px) {
+  #detail article {
+    gap: 8px;
+    line-height: 1.48;
+  }
+  #detail article b { min-width: 22px; }
+  #detail article svg { width: 48px; }
 }
 .modal {
   padding: 16px;
@@ -301,6 +322,8 @@ h2 {
   font-size: 22px;
 }
 #detail {
+  overflow-wrap: anywhere;
+  hyphens: auto;
   padding-top: 12px;
   text-align: center;
 }
@@ -471,7 +494,7 @@ article b {
 @media (orientation: landscape) and (max-height: 520px) {
   .shell {
     gap: 2px;
-    padding-block: 4px;
+    padding-block: max(4px, env(safe-area-inset-top)) max(4px, env(safe-area-inset-bottom));
     padding-inline: max(9px, env(safe-area-inset-left)) max(9px, env(safe-area-inset-right));
   }
   h1 {
@@ -867,5 +890,15 @@ article svg {
   }
   #headline {
     font-size: 18px;
+  }
+}
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }
+:root:lang(vi) #detail strong { font-family: var(--hand); }
+
+@media (max-width: 450px), (orientation: landscape) and (max-height: 520px) {
+  aside .tools #hint:lang(ru),
+  aside .tools #undo:lang(id) {
+    flex: 1.25;
+    padding-inline: 1px;
   }
 }

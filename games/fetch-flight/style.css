@@ -51,7 +51,7 @@ footer button{height:clamp(54px,8vh,74px);font-size:clamp(16px,1.95vw,21px)}
 #pad.aim{color:#275570;border-color:#8ba9ac;background-color:#dae9e6;cursor:grab;outline:1px dashed #80a5a9;outline-offset:-6px}
 #pad.now{background-color:#457543;box-shadow:0 0 0 4px #adbf7c6e}
 #undo{width:clamp(52px,9vw,76px)}
-#field.done+footer #undo{width:auto;flex:0 1 32%;max-width:220px}
+#field.done+footer #undo{width:auto;min-width:min-content;flex:0 1 32%;max-width:220px}
 dialog{border:1px solid;border-radius:20px 16px 18px 15px;padding:0;width:min(480px,94vw);max-width:none;max-height:none;color:var(--ink)}
 #sheet{padding:13px 19px 19px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;max-height:calc(94dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 .heading{justify-content:space-between;gap:4px}

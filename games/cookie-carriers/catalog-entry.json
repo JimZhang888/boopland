@@ -14,11 +14,11 @@
     "de": {"title": "Keksameisen", "description": "Eine Ameise steht, die andere dreht sich um 90 Grad. Weiche Steinen aus, sammle Erdbeeren und bring den Keks heim."},
     "es": {"title": "Hormigas y galletas", "description": "Fija una hormiga y gira la otra 90 grados. Evita las piedras, recoge las fresas y lleva la galleta a casa."},
     "pt-BR": {"title": "Formigas e biscoitos", "description": "Fixe uma formiga e gire a outra 90 graus. Desvie das pedras, colha os morangos e leve o biscoito para casa."},
-    "vi": {"title":"Kiến tha bánh","description":"Giữ một con kiến yên lặng và xoay con kia một vòng tròn. Đi vòng qua đá, thu thập hạt và mang bánh về nhà."},
-    "tr": {"title":"Kurabiye taşıyan karıncalar","description":"Bir karıncayı durdur ve diğerini çeyrek döngüde döndür. Kayalardan kaç, meyveleri topla ve kurabiyeyi eve götür."},
-    "id": {"title":"Semut Angkut Biskuit","description":"Pegang satu semut tetap dan swing yang lain seperempat putaran. Menjauh dari batu, mengumpulkan berry dan membawa kue pulang."},
+    "vi": {"title":"Kiến tha bánh","description":"Giữ một chú kiến làm trụ để đầu kia quay 90°. Tránh đá, nhặt đủ dâu tây rồi khiêng bánh về nhà."},
+    "tr": {"title":"Kurabiye taşıyan karıncalar","description":"Bir karıncayı sabit tutup diğerini 90° döndür. Kayalardan kaç, çilekleri topla ve kurabiyeyi eve taşı."},
+    "id": {"title":"Semut Angkut Biskuit","description":"Jadikan satu semut sebagai poros dan putar ujung lain 90°. Hindari batu, petik semua stroberi, lalu bawa biskuit pulang."},
     "zh-TW": {"title":"螞蟻搬餅乾","description":"固定一隻螞蟻，讓另一端轉個直角。繞開石頭，摘齊草莓，把餅乾抬回家。"},
-    "ru": {"title":"Муравьи и печенье","description":"Закрепи одного муравья и поверни другого на четверть оборота. Обойди камни, собери всю клубнику и донеси печенье домой."},
-    "it": {"title":"Formiche e biscotti","description":"Mantieni ferma una formica e fai oscillare l'altra di un quarto di giro. Schivare le rocce, raccogliere le bacche e portare il biscotto a casa."}
+    "ru": {"title":"Муравьи и печенье","description":"Зафиксируй одного муравья, а второго поверни на 90°. Обойди камни, собери всю клубнику и донеси печенье домой."},
+    "it": {"title":"Formiche e biscotti","description":"Tieni ferma una formica e ruota l’altra estremità di 90°. Evita le rocce, raccogli tutte le fragole e porta a casa il biscotto."}
   }
 }

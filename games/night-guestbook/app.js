@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  const localStore = () => window.BooplandStorage ?? localStorage;
   const E = window.NightGuestbook, A = window.NightGuestbookArt, I = window.BooplandI18n;
   if (!E || !A || !I || !window.NightGuestbookLocales) return; // The shared loader owns retry.
   const SAVE_KEY = 'boopland-night-guestbook-v1';
@@ -20,13 +21,13 @@
   const requestedSeed = new URL(location.href).searchParams.get('seed');
   const initialSeed = requestedSeed !== null && /^\d{1,10}$/.test(requestedSeed) && Number(requestedSeed) <= 0xffffffff ? Number(requestedSeed) : freshSeed();
   let raw = null, storageWorking = true;
-  try { raw = localStorage.getItem(SAVE_KEY); } catch { storageWorking = false; }
+  try { raw = localStore().getItem(SAVE_KEY); } catch { storageWorking = false; }
   const restored = raw ? E.deserialize(raw) : null;
   let state = restored || E.create(initialSeed), modal = null, pendingPlan = 'balanced', noticeKey = raw && !restored ? 'saveCorrupt' : 'decisionNote';
   let errorNotice = false, lastFocus = null, retry, retryMarks, retryAnswer, seedInput;
   const modern=()=>state.version===2;
   function save() {
-    try { localStorage.setItem(SAVE_KEY, E.serialize(state)); storageWorking = true; } catch { storageWorking = false; }
+    try { localStore().setItem(SAVE_KEY, E.serialize(state)); storageWorking = true; } catch { storageWorking = false; }
   }
   function commit(command) {
     const result = E.act(state, command);
@@ -322,6 +323,19 @@
     report.records.forEach(record=>$('dialog-body').append(recordRow(record)));
     $('dialog-body').append(button(t('journal')+' ↗',()=>openModal('journal'),'text-button','review-journal'));
   }
+  function enterBook() {
+    // Opening the cover is read-only. Continue on the latest saved night.
+    try {
+      const current = localStore().getItem(SAVE_KEY);
+      if (current !== raw) {
+        state = (current && E.deserialize(current)) || E.create(initialSeed);
+        render();
+      }
+    } catch { storageWorking = false; }
+    closeModal();
+    if (state.phase === 'prepare') openModal('prepare');
+    else if (['review','ended'].includes(state.phase)) openModal('report');
+  }
   function startNight() { closeModal(); if(commit({type:'start',plan:pendingPlan})) $('guest-0').focus({preventScroll:true}); }
   function restart(same,seed) {
     closeModal(); state=E.create(seed??(same?state.seed:freshSeed()),same?state.version:E.VERSION); pendingPlan='balanced';noticeKey='decisionNote';errorNotice=false;save();render();openModal('prepare');
@@ -377,12 +391,12 @@
       const cover=node('img',null,{src:'cover-art-v2.webp',alt:'',class:'intro-cover'});
       $('dialog-body').append(cover);
       paragraph('intro');paragraph('rule1');paragraph('rule2');paragraph('rule3');paragraph('pageRule',{},'story');seedButton();
-      modalButton('start',()=>{closeModal();openModal('prepare');},true,'modal-primary');
+      modalButton('start',enterBook,true,'modal-primary');
     } else if(modal==='resume') {
       $('dialog-title').textContent=t('resumeTitle'); paragraph('resumeText',{n:state.night,saved:state.saved});
       paragraph('seedLabel',{seed:state.seed},'seed');
       if(!modern())paragraph('classic');
-      modalButton('continue',()=>{closeModal();if(state.phase==='prepare')openModal('prepare');else if(['review','ended'].includes(state.phase))openModal('report');},true,'modal-primary');
+      modalButton('continue',enterBook,true,'modal-primary');
       modalButton('restart',()=>openModal('restart'));
     } else if(modal==='guide') {
       $('dialog-title').textContent=t('ruleTitle'); addReference(); addRules();
@@ -424,6 +438,7 @@
   $('letter').addEventListener('click',()=>openModal('journal'));
   $('journal').addEventListener('click',()=>openModal('journal'));
   document.addEventListener('keydown',event=>{
+    if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
     if(event.key==='Escape' && !modal && state.phase==='receiving'){event.preventDefault();openModal('pause');}
   });
   $('help').addEventListener('click',()=>openModal('guide'));
@@ -439,7 +454,7 @@
     else openModal('report');
   });
   window.addEventListener('boopland:languagechange',()=>{render();if(modal)renderModal();});
-  window.addEventListener('pagehide',save);
+  // Each decision saves immediately. Leaving an old tab must not replay it.
   window.NightGuestbookUI=Object.freeze({snapshot:()=>JSON.parse(JSON.stringify(state)),saveKey:SAVE_KEY});
-  save(); render(); openModal(restored?'resume':'intro');
+  render(); openModal(restored?'resume':'intro');
 })();

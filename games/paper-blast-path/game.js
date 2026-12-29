@@ -3,16 +3,24 @@
   const E=window.PaperBlast, I=window.BooplandI18n, $=id=>document.getElementById(id), t=(k,v)=>I.t('paperBlast.'+k,v);
   const canvas=$('scene'),SAVE='boopland-paper-blast-path-v1' + PaperTrial.suffix;
   const paint=window.createPaperBlastArt(canvas,$('sketch'),draw);
+  if(!window.BooplandProgress)return;
+  const storage=window.BooplandProgress();
   let raw=null,storageWorks=true;
-  try{raw=localStorage.getItem(SAVE);}catch{storageWorks=false;}
+  try{raw=storage.getItem(SAVE);}catch{storageWorks=false;}
   if (PaperTrial.active) E.ROOMS.forEach(room=>{room.expert=true;});
   const loaded=raw?E.load(raw):{state:E.create(),recovered:false};
   let state=loaded.state,hasSave=!!raw&&!loaded.recovered,started=false,modal='intro',last=0,acc=0,saveAt=0;
-  let pending={},held=new Set(),noticeKey=loaded.recovered?'recovered':!storageWorks?'storageOff':'readyBomb',noticeUntil=0,drawTime=0,focusBefore=null;
+  let pending={},held={left:new Set(),right:new Set()},noticeKey=loaded.recovered?'recovered':!storageWorks?'storageOff':'readyBomb',noticeUntil=0,drawTime=0,focusBefore=null;
   state.active=false;
-  function save(){try{localStorage.setItem(SAVE,E.save(state));hasSave=true;storageWorks=true;}catch{if(storageWorks)notify('storageOff',8);storageWorks=false;}}
+  function save(passive=false){
+    try{
+      if(passive&&!storage.canCheckpoint(SAVE))return;
+      storage.setItem(SAVE,E.save(state));hasSave=true;storageWorks=true;
+      if(noticeKey==='storageOff'){noticeKey='readyBomb';noticeUntil=0;updateHud();}
+    }catch{if(storageWorks)notify('storageOff',8);storageWorks=false;}
+  }
   function notify(key,seconds=3){noticeKey=key;noticeUntil=state.frames+seconds/E.DT;updateHud();}
-  function clearInput(){held.clear();pending={};document.querySelectorAll('.pressed').forEach(b=>b.classList.remove('pressed'));}
+  function clearInput(){held.left.clear();held.right.clear();pending={};document.querySelectorAll('.pressed').forEach(b=>b.classList.remove('pressed'));}
   function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
   function paragraph(body,key,cls){body.append(node('p',t(key),cls));}
   function icon(type) {
@@ -57,7 +65,8 @@
       GamePace.mount(body);
       $('dialogTitle').textContent=t('paused');paragraph(body,'pausedText','intro-copy');paragraph(body,'shortkeys');
       const status=node('p',t('journey',{n:E.stats(state).cleared})+' · '+t('stamps',{n:E.stats(state).stamps}),'saved-note');body.append(status);
-      if(!storageWorks)paragraph(body,'storageOff','warning');setPrimary('resume',resume);setSecondary('new',()=>setModal('restart'));save();
+      save(true);
+      if(!storageWorks)paragraph(body,'storageOff','warning');setPrimary('resume',resume);setSecondary('new',()=>setModal('restart'));
     } else if(kind==='restart'){
       $('dialogTitle').textContent=t('restartTitle');paragraph(body,'restartText','intro-copy');
       setPrimary('restartConfirm',()=>{state=E.create(state.seed);hasSave=false;saveAt=0;noticeKey='readyBomb';noticeUntil=0;save();resume();});setSecondary('cancel',()=>setModal(started?'pause':'intro'));
@@ -90,13 +99,24 @@
       const st=E.stats(state);body.append(node('p',t(st.stamps===24?'winAll':'winSome',{n:st.stamps})));
       const stats=node('div',undefined,'ending-stats');const sec=Math.floor(state.frames*E.DT),time=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
       [[t('time'),time],[t('flowers'),st.seals+'/'+st.total],[t('postcards'),st.stamps+'/24']].forEach(([label,value])=>{const d=node('div');d.append(node('strong',value),node('span',label));stats.append(d);});body.append(stats);
-      setPrimary('explore',()=>setModal('map'));setSecondary('new',()=>setModal('restart'));save();
+      setPrimary('explore',()=>setModal('map'));setSecondary('new',()=>setModal('restart'));save(true);
     }
     I.apply($('overlay'));updateHud();queueMicrotask(()=>$('primaryButton').focus());
   }
   function resume(){
+    if(!started&&modal==='intro'){
+      try{
+        const current=storage.getItem(SAVE);
+        if(current!==raw){
+          const latest=current?E.load(current):null;
+          state=latest?latest.state:E.create();hasSave=!!latest&&!latest.recovered;
+          if(hasSave)save();
+        }
+      }catch{storageWorks=false;}
+      saveAt=state.frames;
+    }
     if(state.won){setModal('win');return;}
-    started=true;modal=null;$('overlay').hidden=true;state.active=true;acc=0;last=0;clearInput();
+    started=true;modal=null;$('overlay').hidden=true;state.active=true;acc=0;last=0;clearInput();schedule();
     (focusBefore&&focusBefore.isConnected?focusBefore:canvas).focus({preventScroll:true});updateHud();
   }
   function command(name){if(modal||state.won)return;if(name==='place'&&(!E.canPlace(state)||state.bomb)){notify(state.bomb?'bombPlaced':'needGround');return;}if(name==='blast'&&!state.bomb){notify('noBomb');return;}pending[name]=true;}
@@ -106,27 +126,45 @@
   $('hintButton').onclick=$('smallHint').onclick=()=>setModal('hint');
   $('placeButton').onclick=()=>command('place');$('blastButton').onclick=()=>command('blast');$('resetButton').onclick=()=>command('reset');
   document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>changeType(b.dataset.type));
-  for(const [id,direction]of [['left','left'],['right','right']]){
-    const button=$(id);
-    button.addEventListener('pointerdown',e=>{if(modal)return;e.preventDefault();button.setPointerCapture(e.pointerId);held.add(direction);button.classList.add('pressed');});
-    const release=()=>{held.delete(direction);button.classList.remove('pressed');};
-    button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',release);
+  const directions={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
+  function moveInput(dir,id,down){
+    if(down)held[dir].add(id);else held[dir].delete(id);
+    $(dir).classList.toggle('pressed',held[dir].size>0);
+  }
+  for(const dir of ['left','right']){
+    const b=$(dir);
+    b.addEventListener('pointerdown',e=>{
+      if(modal)return;
+      e.preventDefault();b.setPointerCapture(e.pointerId);moveInput(dir,e.pointerId,true);
+    });
+    for(const type of ['pointerup','pointercancel','lostpointercapture']){
+      b.addEventListener(type,e=>moveInput(dir,e.pointerId,false));
+    }
+    b.addEventListener('keydown',e=>{
+      if(modal||e.ctrlKey||e.altKey||e.metaKey||!['Enter','Space'].includes(e.code))return;
+      e.preventDefault();
+      if(!e.repeat)moveInput(dir,e.code,true);
+    });
+    b.addEventListener('keyup',e=>{if(['Enter','Space'].includes(e.code))moveInput(dir,e.code,false);});
+    b.addEventListener('blur',()=>{for(const key of ['Enter','Space'])moveInput(dir,key,false);});
   }
   window.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.altKey||e.metaKey)return;
     if(e.key==='Tab'&&modal){const nodes=[...$('overlay').querySelectorAll('button:not(:disabled):not([hidden]),a[href],.game-pace select')].filter(n=>n.getClientRects().length);if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0].focus();}return;}
     if(e.code==='Escape'){e.preventDefault();if(e.repeat)return;modal?(started?resume():setModal('intro')):setModal('pause');return;}
     if(modal)return;
-    const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
-    if(map[e.code]){e.preventDefault();held.add(map[e.code]);return;}
+    if(e.target.closest?.('input,select,textarea')||(e.code==='Space'&&e.target.closest?.('button,a')))return;
+    const dir=directions[e.code];
+    if(dir){e.preventDefault();moveInput(dir,e.code,true);return;}
     if(['Space','KeyX','KeyB','KeyQ','KeyC','KeyR','KeyM','KeyH','ArrowDown','KeyS'].includes(e.code))e.preventDefault();
     if(e.repeat)return;
     if(e.code==='Space')command('blast');else if(e.code==='KeyX'||e.code==='KeyB')command('place');else if(e.code==='KeyQ'||e.code==='KeyC')cycle();
     else if(e.code==='KeyR')command('reset');else if(e.code==='KeyM')setModal('map');else if(e.code==='KeyH')setModal('hint');else if(e.code==='ArrowDown'||e.code==='KeyS')command('back');
   });
-  window.addEventListener('keyup',e=>{if(e.code==='ArrowLeft'||e.code==='KeyA')held.delete('left');if(e.code==='ArrowRight'||e.code==='KeyD')held.delete('right');});
+  window.addEventListener('keyup',e=>{const dir=directions[e.code];if(dir)moveInput(dir,e.code,false);});
   window.addEventListener('blur',clearInput);
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!modal&&!state.won)setModal('pause');last=0;clearInput();});
-  window.addEventListener('pagehide',save);
+  window.addEventListener('pagehide',()=>{if(started)save(true);});
   window.addEventListener('boopland:languagechange',()=>{document.title=t('title');if(modal)setModal(modal);updateHud();});
   // Updating text every physics step would repeatedly rebuild the paper layout.
   let lastHud='';
@@ -162,13 +200,20 @@
   function size(){const box=canvas.parentElement,cs=getComputedStyle(box);const w=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),h=box.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),scale=Math.max(.05,Math.min(w/E.W,h/E.H)),dpr=Math.min(2,Math.max(1.5,window.devicePixelRatio||1));canvas.style.width=Math.floor(E.W*scale)+'px';canvas.style.height=Math.floor(E.H*scale)+'px';canvas.width=Math.round(E.W*scale*dpr);canvas.height=Math.round(E.H*scale*dpr);draw();}
   new ResizeObserver(size).observe(canvas.parentElement);window.addEventListener('resize',size);
   function draw(){paint(state,drawTime);}
+  let scheduled = false;
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(frame);
+  }
   function frame(now){
+    scheduled = false;
     if(!last)last=now;const elapsed=Math.min(.05,(now-last)/1000);last=now;
-    if(state.active&&!modal&&!state.won){acc+=elapsed * GamePace.rate;let steps=0;while(acc>=E.DT&&steps<7){const before=state.room;const input={move:(held.has('right')?1:0)-(held.has('left')?1:0),...pending};pending={};E.step(state,input);acc-=E.DT;steps++;if(state.events.length)handleEvents([...state.events],before);if(modal)break;}if(state.frames-saveAt>240){saveAt=state.frames;save();}
+    if(state.active&&!modal&&!state.won){acc+=elapsed * GamePace.rate;let steps=0;while(acc>=E.DT&&steps<7){const before=state.room;const input={move:(held.right.size?1:0)-(held.left.size?1:0),...pending};pending={};E.step(state,input);acc-=E.DT;steps++;if(state.events.length)handleEvents([...state.events],before);if(modal)break;}if(state.frames-saveAt>240){saveAt=state.frames;save(true);}
       if(steps) updateHud();}
-    if(!document.hidden&&!modal){drawTime=now;draw();}requestAnimationFrame(frame);
+    if(!document.hidden&&!modal){drawTime=now;draw();}if (!modal) schedule();
   }
   // Read-only snapshot for reproducible browser QA, never a gameplay shortcut.
   window.PaperBlastGame=Object.freeze({snapshot:()=>({room:state.room,player:{...state.player},type:state.type,bomb:state.bomb?{...state.bomb}:null,stats:E.stats(state),checkpoint:{...state.checkpoint},frames:state.frames,won:state.won,paused:!!modal,modal,visited:[...state.visited],save:E.save(state)})});
-  document.title=t('title');I.apply();updateHud();setModal(state.won?'win':'intro');size();requestAnimationFrame(frame);
+  document.title=t('title');I.apply();updateHud();setModal(state.won?'win':'intro');size();
 })();

@@ -177,7 +177,8 @@
   }
 
   class Art {
-    constructor(canvas,world,t) {
+    constructor(canvas,world,t,redraw) {
+      this.redraw=redraw;
       this.canvas=canvas;
       this.ctx=canvas.getContext('2d');
       this.world=world;
@@ -185,7 +186,7 @@
       this.camera={x:0,y:0,scale:1};
       this.reduced=matchMedia('(prefers-reduced-motion: reduce)');
       this.resize();
-      for (const image of [actors,props,grass,scenery,...plants.slice(2)]) image.addEventListener('load',()=>{this.base=null});
+      for (const image of [actors,props,grass,scenery,...plants.slice(2)]) image.addEventListener('load',()=>{this.base=null;this.redraw()});
     }
 
     resize() {
@@ -195,6 +196,7 @@
       this.canvas.width=Math.round(r.width*this.dpr);
       this.canvas.height=Math.round(r.height*this.dpr);
       this.base=null;
+      this.redraw();
     }
 
     picnic() {

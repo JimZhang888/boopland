@@ -25,12 +25,12 @@
   const playing=()=>phase==='play'||phase==='preview';
 
   function save() {
-    try { localStorage.setItem(storage,JSON.stringify({stats,match:state.match})); saving=true; }
+    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storage,JSON.stringify({stats,match:state.match})); saving=true; }
     catch { saving=false; }
   }
   function load() {
     try {
-      const raw=JSON.parse(localStorage.getItem(storage));
+      const raw=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storage));
       if(raw) {
         stats=M.stats(raw.stats);
         return M.restore(raw.match);
@@ -61,6 +61,7 @@
     pending={mode,index};
     if(state.match.mode!=='practice'&&!state.outcome&&state.history.length) {
       sheet='warning'; fillSheet();
+      body.scrollTop=0; $('close').focus({preventScroll:true});
     } else launch();
   }
   function nextSeries() {
@@ -247,8 +248,14 @@
     $('slots').replaceChildren(...[0,1,2].map(i=>{
       const m=queue[i];
       const active=playing()?i===which-1:replace===i;
-      const el=button('slot'+(m?' filled':'')+(active?' active':''),undefined,()=>{
+      const el=button('slot'+(m?' filled':'')+(active?' active':''),undefined,event=>{
         replace=replace===i?-1:i; render();
+        // Rendering replaces the three slot buttons. Keep keyboard users
+        // on the corresponding move rather than dropping focus on the body.
+        if(!event.detail) {
+          const target=replace===i?$('moves').children[E.MOVES.indexOf(m)]:$('slots').children[i];
+          target?.focus({preventScroll:true});
+        }
       });
       el.disabled=phase!=='plan'||!m;
       el.setAttribute('aria-label',t(m?'slotQueued':'slotEmpty',{n:i+1,move:m?t(m):''}));
@@ -330,6 +337,7 @@
       for(let i=0;i<count;i++) {
         const b=button(i===round?'chosen':'',i===state.history.length?t('study'):i+1,()=>{
           showStudy(i); fillSheet();
+          body.querySelector('.tabs .chosen').focus({preventScroll:true});
         });
         strip.append(b);
       }
@@ -349,6 +357,7 @@
         const b=button('extreme',label,()=>{
           study.rival=item.moves.slice();
           fillSheet();
+          body.querySelector('[data-variant="'+key+'"]').focus({preventScroll:true});
         });
         b.dataset.variant=key;bar.append(b);
       }
@@ -396,7 +405,10 @@
       else if(E.verdict(end,log.length)) label.textContent+=' · '+t(E.verdict(end,log.length));
       body.append(label);
     }
-    body.append(button('reset',t('reset'),()=>{showStudy(round);fillSheet();}));
+    body.append(button('reset',t('reset'),()=>{
+      showStudy(round);fillSheet();
+      body.querySelector('.reset').focus({preventScroll:true});
+    }));
   }
   function fillSheet() {
     body.replaceChildren();
@@ -454,7 +466,10 @@
   }
   for(const id of ['player-hp','rival-hp']) for(let i=0;i<3;i++) $(id).append(node('i'));
   E.MOVES.forEach((move,i)=>{
-    const btn=button('move-card',undefined,()=>edit(move));
+    const btn=button('move-card',undefined,event=>{
+      edit(move);
+      if(!event.detail&&queue.length===3)$('primary').focus({preventScroll:true});
+    });
     btn.dataset.move=move;
     btn.innerHTML='<kbd aria-hidden="true">'+(i+1)+'</kbd>'+icon(move,'move-icon');
     btn.append(node('span','move-label'));
@@ -478,6 +493,7 @@
   };
   $('close').onclick=()=>dialog.close();
   dialog.addEventListener('close',()=>{
+    if(dialog.open)return;
     sheet=null; document.body.classList.toggle('paused',paused); schedule();
   });
   dialog.addEventListener('click',event=>{
@@ -486,7 +502,11 @@
     if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom) dialog.close();
   });
   document.addEventListener('keydown',event=>{
-    if(dialog.open||event.altKey||event.ctrlKey||event.metaKey||event.repeat) return;
+    if(dialog.open||event.altKey||event.ctrlKey||event.metaKey) return;
+    if(event.repeat) {
+      if((event.key==='Enter'||event.key===' ')&&event.target.closest?.('button'))event.preventDefault();
+      return;
+    }
     if(/^[1-4]$/.test(event.key)) {
       event.preventDefault(); edit(E.MOVES[Number(event.key)-1]);
       if(phase==='plan'&&queue.length===3) $('primary').focus({preventScroll:true});

@@ -117,3 +117,7 @@ h2{font-size:22px}
  #levels small{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:365px){
+ #levels:lang(id){gap:5px}
+ #levels:lang(id) button{font-size:12px;padding-inline:2px}
+}

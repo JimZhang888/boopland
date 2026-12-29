@@ -23,22 +23,22 @@
       "description": "Encaixe engrenagens em dois níveis e ajuste o sentido e as voltas dos ponteiros em 30 reparos e um desafio diário."
     },
     "vi": {
-      "description": "Đặt bánh răng trên hai lớp và phù hợp với cả hai hướng của tay và chuyển trong 30 sửa chữa và một lệnh hàng ngày."
+      "description": "Chọn bánh răng và truyền động giữa hai tầng để chỉnh chiều và số vòng quay của cả hai kim. Hoàn thành 30 đơn sửa đồng hồ và đơn mỗi ngày."
     },
     "tr": {
-      "description": "İki katmanlı dişlileri tak ve her iki elin yönünü ve dönüşünü 30 tamir ve günlük bir emre göre eşleştir."
+      "description": "Dişlileri seç, hareketi iki katman arasında aktar ve iki ibrenin de yönünü ve tur sayısını ayarla. 30 tamiratı ve günün işini bitir."
     },
     "id": {
-      "description": "Menyesuaikan roda gigi di dua lapisan dan sesuaikan arah kedua tangan dan putaran dalam 30 perbaikan dan perintah sehari-hari."
+      "description": "Pilih roda gigi dan teruskan putaran antar lapisan. Atur arah dan jumlah putaran kedua jarum jam dalam 30 pesanan perbaikan dan tugas harian."
     },
     "zh-TW": {
       "description": "挑齒輪、換層傳動，校準雙針的轉向和圈數。完成 30 張維修單，再試每日單。"
     },
     "ru": {
-      "description": "Настройте колеса на двух слоях и соответствуйте направлениям и поворотам обеих рук в 30 ремонтах и ежедневном заказе."
+      "description": "Подберите шестерёнки на двух уровнях, чтобы настроить направление и число оборотов обеих стрелок. Выполните 30 заказов на ремонт и заказ дня."
     },
     "it": {
-      "description": "Montare gli ingranaggi su due strati e abbinare le direzioni e le rotazioni di entrambe le mani in 30 riparazioni e un ordine giornaliero."
+      "description": "Scegli gli ingranaggi su due livelli e regola il verso e il numero di giri di entrambe le lancette. Completa 30 riparazioni e l’incarico del giorno."
     }
   }
 }

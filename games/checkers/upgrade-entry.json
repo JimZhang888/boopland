@@ -23,22 +23,22 @@
       "description": "Emende saltos e faça damas. Final diário, três níveis de IA, copa a dois com troca de cores e revisão lance a lance."
     },
     "vi": {
-      "description": "Chuỗi nhảy và vua vương miện. Giải quyết kết thúc hàng ngày, chơi ba cấp độ AI hoặc đổi màu trong một cốc địa phương. Kiểm tra mỗi bước đi."
+      "description": "Nhảy liên tiếp, phong vua và giải thế cờ hằng ngày. Đấu với máy ở ba mức khó hoặc tranh cúp hai người đổi màu, rồi xem lại từng nước."
     },
     "tr": {
-      "description": "Zincir atlayışlar ve taç kralları. Günlük sonları çöz, üç AI seviyesi oyna veya yerel bir kupa renkleri değiştir. Her hareketi gözden geçir."
+      "description": "Art arda atla, dama ol ve günlük oyun sonunu çöz. Üç zorlukta bilgisayara veya renk değiştirilen iki kişilik kupada bir arkadaşına karşı oyna. Hamleleri yeniden izle."
     },
     "id": {
-      "description": "Lompatan rantai dan raja mahkota. Selesai akhir hari, bermain tiga tingkat AI atau menukar warna di cangkir lokal. Tinjau setiap gerakan."
+      "description": "Lompat beruntun, jadilah raja, dan pecahkan soal akhir harian. Lawan komputer di tiga tingkat atau berebut piala berdua dengan warna bergantian. Tinjau tiap langkah."
     },
     "zh-TW": {
       "description": "連跳升王，解每日殘局。挑戰三檔電腦或雙人換色盃賽，逐手覆盤。"
     },
     "ru": {
-      "description": "Цепные прыжки и короли короны. Решайте ежедневные концовки, играйте в три уровня AI или сменяйте цвета в местной чашке. Проверьте каждый ход."
+      "description": "Берите несколько шашек за ход, проходите в дамки и решайте задачу дня. Три уровня игры с компьютером или кубок на двоих со сменой цвета и разбором ходов."
     },
     "it": {
-      "description": "Salti a catena e re coronati. Risolvi i finali giornalieri, gioca tre livelli AI o scambia i colori in una coppa locale. Rivedi ogni mossa."
+      "description": "Combina più prese, diventa dama e risolvi il finale del giorno. Sfida il computer su tre livelli o disputa la coppa a due a colori alternati. Rivedi ogni mossa."
     }
   }
 }

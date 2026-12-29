@@ -35,7 +35,7 @@ const key='boopland.mountain-spirit-pass.v1';
 const feed=window.BooplandFeed;
 let mem={},storage,saveOK=true;
 try{
-  storage=feed?.storage??localStorage;
+  storage=feed?.storage??window.BooplandStorage??localStorage;
   const data=JSON.parse(storage.getItem(key));
   if(data&&typeof data==='object'&&!Array.isArray(data))mem=data;
 }catch{saveOK=!!storage;}
@@ -59,7 +59,7 @@ function restore(){
   return new Battle(start);
 }
 let b=restore(),s=b.s,paused=s.phase==='active',view='',mode=+s.hard,pending=null;
-let dirty=true,selection='',lastHint='',lastScout='',lastWave='',lastDisplay='',lastNotice='',noteUntil=0;
+let dirty=true,selection='',lastHint='',lastScout='',lastWave='',lastDisplay='',lastNotice='',noticeTimer=0;
 const ui={site:-1,card:-1,mode:'',aim:null};
 // A dormant tab must never roll back another tab's run or sound setting.
 // Compare with this tab's own checkpoint first. Merge independent settings
@@ -116,16 +116,18 @@ function fit(){
     canvas.width=width;canvas.height=height;
     scene.paint(b,ui,0);
   }
-  dirty=true;
+  invalidate();
 }
 new ResizeObserver(fit).observe($('#field'));window.addEventListener('resize',fit);
-function resetSelection(){Object.assign(ui,{site:-1,card:-1,mode:'',aim:null});dirty=true;}
+function resetSelection(){Object.assign(ui,{site:-1,card:-1,mode:'',aim:null});invalidate();}
 function note(k){
-  lastNotice=k;noteUntil=performance.now()+1800;
+  lastNotice=k;
+  clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(()=>{$('#notice').hidden=true},1800);
   $('#notice').hidden=false;$('#notice').textContent=t(k);
 }
 function change(){
-  dirty=true;render();save();
+  invalidate();render();save();
 }
 function selectCard(i){
   if(ended())return show('result');
@@ -178,15 +180,15 @@ function tap(p){
   else {resetSelection();change();}
 }
 canvas.addEventListener('click',e=>tap(coords(e)));
-canvas.addEventListener('pointermove',e=>{if(ui.mode){ui.aim=coords(e);dirty=true;}});
-canvas.addEventListener('pointerleave',()=>{ui.aim=null;dirty=true;});
+canvas.addEventListener('pointermove',e=>{if(ui.mode){ui.aim=coords(e);invalidate();}});
+canvas.addEventListener('pointerleave',()=>{ui.aim=null;invalidate();});
 function ended(){return ['won','lost'].includes(s.phase);}
 function go(){
   if(ended())return show('result');
   if(s.phase==='ready'){
     b.launch();resetSelection();paused=false;
   }else paused=!paused;
-  ping('tap');change();
+  last=0;ping('tap');change();
 }
 function getHint(){
   const u=s.towers[ui.site];
@@ -196,8 +198,12 @@ function getHint(){
   if(ui.site>=0)return t('place');
   if(ended())return t(s.phase);
   if(s.enemies.some(e=>e.warn))return t('change');
-  if(s.fog)return t('mist');
-  if(s.phase==='active')return t('active');
+  if(s.fog&&!s.storm)return t('mist');
+  if(s.phase==='active'){
+    if(!s.hero.cool)return t('active');
+    if(!s.storm)return t('cast')+' → '+t('thunder');
+    return t('kills')+' '+s.kills+'  ·  '+t('health')+' '+s.hp+'/10';
+  }
   if(s.wave)return t('clear');
   if(!s.id&&s.towers.filter(Boolean).length<3)return t('intro');
   if(s.id>0&&s.gold===b.map.gold)return t('note'+['f','r','w','m','b','h','k','w','k','k'][s.id]);
@@ -290,7 +296,7 @@ function render(){
 }
 function close(){
   if(dialog.open)dialog.close();
-  view='';dirty=true;
+  view='';invalidate();
 }
 function restart(id,hard){
   close();b=new Battle(id,!!hard);s=b.s;
@@ -409,6 +415,10 @@ function show(name){
   }
   const back=node('a',t('common.back'));back.href=BooplandI18n.withLanguage('../../games.html');sheet.append(back);
   if(!dialog.open)dialog.showModal();
+  if(view==='guide'){
+    $('#close').focus({preventScroll:true});
+    sheet.scrollTop=0;
+  }
 }
 function award(){return s.hp===10?3:s.hp>=7?2:1;}
 function settle(){
@@ -431,6 +441,7 @@ $('#move').onclick=()=>action('move');
 $('#cast').onclick=()=>action('cast');
 SpiritInk.portrait($('#move canvas'),4);SpiritInk.portrait($('#cast canvas'),5);
 window.addEventListener('keydown',e=>{
+    if(e.key===' '&&e.target.closest?.('a,button'))return;
   if(view||e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;
   const k=e.key.toLowerCase();
   unlockAudio();
@@ -439,7 +450,9 @@ window.addEventListener('keydown',e=>{
   else if(k==='q'||k==='e')action(k==='q'?'move':'cast');
   else if(['1','2','3','4'].includes(k))selectCard(Number(k)-1);
   else if(k.startsWith('arrow')){
-    ui.site=(ui.site+(k==='arrowleft'||k==='arrowup'?-1:1)+s.towers.length)%s.towers.length;
+    const step=k==='arrowleft'||k==='arrowup'?-1:1;
+    const origin=ui.site<0&&step<0?0:ui.site;
+    ui.site=(origin+step+s.towers.length)%s.towers.length;
     ui.mode='';canvas.focus();change();
   }else if(k==='enter'&&e.target===canvas&&ui.site>=0)selectSite(ui.site);
   else return;
@@ -454,18 +467,26 @@ window.addEventListener('boopland:languagechange',()=>{
 let last=0,acc=0,lastSave=0,painted=0;
 function leave(){
   if(s.phase==='active')paused=true;
-  save(true);last=0;render();dirty=true;
+  save(true);last=0;render();invalidate();
 }
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden)leave();else{last=0;dirty=true;}
+  if(document.hidden)leave();else{last=0;invalidate();}
 });
+window.addEventListener('blur',leave);
 window.addEventListener('pagehide',leave);
-window.addEventListener('pageshow',()=>{last=0;dirty=true;});
-function frame(now){
+window.addEventListener('pageshow',()=>{last=0;invalidate();});
+let scheduled=false,idleTimer=0;
+function wake(){
+  if(scheduled||document.hidden)return;
+  if(idleTimer){clearTimeout(idleTimer);idleTimer=0;}
+  scheduled=true;
   requestAnimationFrame(frame);
+}
+function invalidate(){dirty=true;wake();}
+function frame(now){
+  scheduled=false;
   if(document.hidden)return;
   const delta=last?Math.min(.15,(now-last)/1000):0;last=now;
-  if(now>noteUntil&&!$('#notice').hidden)$('#notice').hidden=true;
   const running=!view&&!paused&&s.phase==='active';
   if(running){
     acc+=delta*speed;
@@ -481,7 +502,10 @@ function frame(now){
     scene.paint(b,ui,paused||view?0:Math.min(.11,(now-painted)/1000));
     dirty=false;painted=now;
   }
+  if(view||paused)return;
+  if(s.phase==='active'||scene.fx.length)wake();
+  else if(!scene.reduced.matches)idleTimer=setTimeout(wake,60);
 }
+scene.reduced.addEventListener('change',invalidate);
 fit();render();if(ended())show('result');
-requestAnimationFrame(frame);
 })();

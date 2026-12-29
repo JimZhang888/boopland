@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="desk-sneak.title">Desk Sneak</title>
-<script src="../../game-loader.js?v=2" data-random-start data-scripts="6"></script>
+<script src="../../game-loader.js?v=2.1" data-random-start data-scripts="6"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="./desk.css">
+<link rel="stylesheet" href="./desk.css?v=58bcd840bd42">
 <div id="paper" aria-hidden="true"></div>
 <div class="shell">
 <header>
@@ -22,7 +22,7 @@
     <div class="goal"><i data-icon="star"></i><b id="count"></b><i data-icon="next"></i><i data-icon="home"></i></div>
     <div class="steps"><span id="steps"></span><div id="target"><i data-icon="medal"></i><b id="par"></b></div></div>
   </section>
-  <div id="stage"><canvas id="desk" data-i18n-label="desk-sneak.board" tabindex="0"></canvas></div>
+  <div id="stage"><canvas id="desk" data-i18n-label="desk-sneak.board" tabindex="0" data-drag-input="pointer"></canvas></div>
   <section id="guide" aria-live="polite">
     <div id="note"></div>
     <span id="legend"><i></i><span data-i18n="desk-sneak.nextLight"></span></span>
@@ -43,11 +43,11 @@
     <div id="actions"></div>
   </section>
 </div>
-<script src="../../i18n.js"></script>
-<script src="./words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="./words.js?v=6182b305d812"></script>
 <script src="./board.js"></script>
 <script src="./toys.js"></script>
 <script src="./stage.js"></script>
-<script src="./game.js"></script>
+<script src="./game.js?v=f8338be00df8"></script>
 </body>
 </html>

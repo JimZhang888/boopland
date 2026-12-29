@@ -1,4 +1,10 @@
-Folio({ art: 'auto pencil', icon: 'auto', h: 734, drag: true }, (F, l, index, data) => {
+Folio({
+  art: 'auto pencil', icon: 'auto', h: 734, drag: true,
+  accepts(route, level, { list, point }) {
+    return list(route, (p) => point(p) && p.length >= 4) &&
+      route.length > 0 && route[0][1] === level[0];
+  },
+}, (F, l, index, data) => {
   const {
     c,
     t,
@@ -77,6 +83,7 @@ Folio({ art: 'auto pencil', icon: 'auto', h: 734, drag: true }, (F, l, index, da
     if (m[0] === 11) finish(true, route.length - 1, route);
   }
   function hint() {
+    probe = null;
     let v = R.solve(l, last());
     tip = v?.[0] || false;
   }
@@ -85,6 +92,8 @@ Folio({ art: 'auto pencil', icon: 'auto', h: 734, drag: true }, (F, l, index, da
       opts = options();
     stats(['steps', route.length - 1], ['goal', par], ['best', best()?.value ?? '–']);
     if (ended()) say('won', 'good');
+    else if (probe?.hit) say('blockedPath', 'warn');
+    else if (probe?.move) say(probe.move[0] < 11 && !probe.after.length ? 'trap' : 'nextDots');
     else if (tip === false || !opts.length) say('stuck', 'warn');
     else
       say(
@@ -102,7 +111,7 @@ Folio({ art: 'auto pencil', icon: 'auto', h: 734, drag: true }, (F, l, index, da
         () => {
           route.pop();
           review();
-          tip = null;
+          probe = tip = null;
           elapsed = 1;
         },
         '',
@@ -145,7 +154,7 @@ Folio({ art: 'auto pencil', icon: 'auto', h: 734, drag: true }, (F, l, index, da
           circle(X, Y + (lo === b ? h : 0), 6, '#e99a50', ink);
         }
     }
-    if (best()) stroke(best().extra.map(xy), '#5591b7', 4, [8, 7]);
+    if (best()?.extra) stroke(best().extra.map(xy), '#5591b7', 4, [8, 7]);
     let trailer = route.map(xy),
       pos = a;
     if (elapsed < 1) {
@@ -208,8 +217,25 @@ Folio({ art: 'auto pencil', icon: 'auto', h: 734, drag: true }, (F, l, index, da
       );
       text('↖↑↗←●→↙↓↘'[j], ...pt, 35, go ? green : '#b9b09f');
     }
+    F.mark(pad(probe?.i ?? tip?.[4] ?? 4), 65);
   }
   return {
+    keys: [['← ↑ ↓ →', 'chooseKey'], ['Enter', 'confirmKey'], ['789 / 456 / 123', 'speed']],
+    key(code, { confirm, digit }) {
+      if (ended()) return;
+      if (digit) {
+        pick([6, 7, 8, 3, 4, 5, 0, 1, 2][digit - 1]);
+      } else if (F.direction(code)) {
+        preview(pad(F.choose(code, probe?.i ?? 4, 3, 3)));
+      } else if (confirm) {
+        const i = probe?.i ?? tip?.[4];
+        if (i == null) preview(pad(4));
+        else pick(i);
+      } else if (code === 'Escape') probe = null;
+      else return false;
+      return true;
+    },
+    inProgress: () => route.length > 1,
     save: () => route,
     ui,
     draw: drawBoard,
@@ -220,23 +246,6 @@ Folio({ art: 'auto pencil', icon: 'auto', h: 734, drag: true }, (F, l, index, da
     },
     up(p) {
       pick(candidate(p));
-    },
-    key(code) {
-      const i = [
-        'Numpad7',
-        'Numpad8',
-        'Numpad9',
-        'Numpad4',
-        'Numpad5',
-        'Numpad6',
-        'Numpad1',
-        'Numpad2',
-        'Numpad3',
-      ].indexOf(code);
-      if (i >= 0) {
-        pick(i);
-        return true;
-      }
     },
     moving: () => elapsed < 1,
     tick: (dt) => (elapsed = Math.min(1, elapsed + dt * 5)),

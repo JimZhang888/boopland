@@ -219,3 +219,14 @@
 }
 .overlay-card h2{text-wrap:balance}
 @media(max-width:359px){.overlay-card:not([data-kind=intro]) h2{font-size:20px}}
+:root:lang(ru) { --pencil:Georgia,"Times New Roman",serif; }
+:root:is(:lang(tr),:lang(fr),:lang(es),:lang(pt-BR)) { --pencil:Georgia,"Times New Roman",serif; }
+:root:lang(vi) { --pencil:"Palatino Linotype","Times New Roman",serif; }
+
+.reviewing .notebook { grid-template-columns:minmax(0,1fr); }
+.reviewing #scrub { width:0; }
+@media (max-width:370px) {
+  #replay { gap:5px; padding-inline:6px; }
+  #readout { flex:none; width:88px; }
+}
+#overlay-art { pointer-events:none; }

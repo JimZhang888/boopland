@@ -13,7 +13,7 @@ nav button{padding:0;font:700 25px Georgia}
 nav a{margin-right:auto;font-size:14px;padding:0 15px}
 svg{width:1.26em;height:1.26em;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 nav svg{width:22px;height:22px}
-@media(hover:hover){button:enabled:hover,a:hover{transform:translateY(-2px);filter:brightness(1.04)}}
+@media(hover:hover){button:enabled:hover,a:hover{filter:brightness(1.04)}}
 button:enabled:active,a:active,.pressed{transform:translateY(2px) scale(.97);box-shadow:inset 0 2px 3px #60352232}
 button:disabled{opacity:.57;cursor:default;box-shadow:none}
 button:focus-visible,a:focus-visible{outline:3px solid var(--jade);outline-offset:4px}
@@ -151,4 +151,11 @@ p{margin:.6em 0}
   .acts .stars{font-size:15px}
   #shade[data-panel=program] #actions{gap:6px;margin-top:9px}
   #shade[data-panel=program] button{font-size:14px}
+}
+:root:lang(vi) { --face: "Palatino Linotype", "Times New Roman", serif; }
+@media(max-height:365px){
+  #shade[data-panel=program] .acts{gap:4px;margin-top:0}
+  #shade[data-panel=program] .acts button{padding:1px 2px;line-height:1.1;min-height:44px}
+  #shade[data-panel=program] #sheet>small{margin-top:5px;line-height:1.18}
+  #shade[data-panel=program] #actions{margin-top:6px}
 }

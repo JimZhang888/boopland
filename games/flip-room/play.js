@@ -15,7 +15,19 @@
   function checkRoute(){
     route=ended()?null:room.solve(state);
   }
-  const storage=()=>window.BooplandFeed?.storage ?? localStorage;
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    levels:['drafts'],
+    merge(next,other,before){
+      for(const [i,l] of levels.entries()){
+        const n=other.best?.[i];
+        if(Number.isSafeInteger(n)&&n>=l.par)next.best[i]=Math.min(n,next.best[i]||Infinity);
+      }
+      if(next.index===before.index&&next.path===before.path&&other.index===next.index&&
+          typeof other.path==='string'&&other.path.length<=10000&&/^[RLUDG]*$/.test(other.path))next.path=other.path;
+    }
+  });
+  const storage=()=>window.BooplandFeed?.storage ?? localProgress;
   try{saved=JSON.parse(storage().getItem(storageKey))||{}}catch{}
   sound=saved.sound!==false;
   for(const [i,l] of levels.entries()){
@@ -26,9 +38,9 @@
     const p=saved.drafts?.[i];
     return typeof p==='string'&&p.length<=10000&&/^[RLUDG]+$/.test(p)?p:null;
   });
-  function store() {
+  function store(setting) {
     drafts[index]=path&&!ended()?path:null;
-    try{storage().setItem(storageKey,JSON.stringify({index,sound,best,path,drafts}))}catch{}
+    try{storage().setItem(storageKey,JSON.stringify({index,sound,best,path,drafts}),setting)}catch{}
   }
   // Only short, interaction-triggered foley. Never start a sound loop.
   function fx(name) {
@@ -253,6 +265,7 @@
     populate();
     if(!modal.open)modal.showModal();
     modal.scrollTop=0;
+    $('#sheet').scrollTop=0;
   }
   function populate(){
     const sheet=$('#sheet');
@@ -303,7 +316,8 @@
         }
         b.onclick=()=>i===index&&!ended()?close():start(i,drafts[i]);
       });
-      para(t('best')+' / '+t('par')+(window.BooplandFeed?' · '+BooplandFeed.saveNote:''));
+      const notice=(window.BooplandFeed??window.BooplandStorage)?.saveNote;
+    para(t('best')+' / '+t('par')+(notice?' · '+notice:''));
     } else if(modalMode==='win'){
       const n=FlipRoom.flips(path);
       if(n===levels[index].par){header('perfect');icon(sheet,'star')}
@@ -330,7 +344,7 @@
   $('#audio').onclick=()=>{
     sound=!sound;
     if(sound)fx('tap');else audio?.suspend().catch(()=>{});
-    store();refresh();
+    store('sound');refresh();
   };
   $('#look').onclick=look;
   $('#reset').onclick=reset;

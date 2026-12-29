@@ -6,11 +6,19 @@
 .inspect-list button{display:flex;align-items:center;gap:10px;min-width:0;min-height:48px;text-align:left;padding:8px 12px;border:1px solid #c3cbae;border-radius:5px 9px 6px 5px;background:#f1f0df;color:var(--ink);font:13px var(--sans);overflow-wrap:anywhere}
 .inspect-list button span{font-size:11px;color:#6a765d;flex:0 0 2ch;white-space:nowrap}
 .inspect-goal{font:12px/1.5 var(--sans);color:var(--green);padding:8px 10px;background:#e9efdf;border-left:3px solid #a7b79b}
-.mix-entry{display:flex;margin-top:8px}.mix-entry button{min-height:44px;width:100%;border:1px dashed #93a480;border-radius:6px;background:#e7edda;color:#425e42;font:13px var(--sans)}
+.repair-lock:empty+.repair-list{margin-top:6px}
+.mix-entry{display:grid;gap:8px;margin-top:8px}.mix-entry button{min-height:44px;width:100%;border:1px dashed #93a480;border-radius:6px;background:#e7edda;color:#425e42;font:13px var(--sans)}
 .mix-list{display:grid;gap:8px}.mix-list button{display:grid;gap:5px;min-height:64px;text-align:left;padding:10px 12px;border:1px solid #b9c7a7;border-radius:5px 10px 6px 8px;background:#f1efdf;color:var(--ink);font:13px var(--sans)}
 .mix-list button span{font-size:12px;color:#66735c}.mix-list button:disabled{opacity:.6}
-@media(max-width:499px) and (max-height:700px){
-  #repairs-dialog[data-view=list] .repair-list button{min-height:65px;gap:3px;padding:7px 9px}
+@media(min-width:500px){.mix-entry{grid-template-columns:1.2fr 1fr}}
+@media(min-width:500px) and (min-height:481px) and (max-height:700px){
+  #repairs-dialog[data-view=list]{padding-block:10px}
+  #repairs-dialog[data-view=list] .repair-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-height:481px) and (max-height:700px),(max-width:499px) and (max-height:700px){
+  #repairs-dialog[data-view=list] .repair-list button{min-height:65px;grid-template-columns:auto minmax(0,1fr);gap:3px;padding:7px 9px}
+  #repairs-dialog[data-view=list] .repair-list strong{justify-self:end}
+  #repairs-dialog[data-view=list] .repair-list small{grid-column:1/-1}
   #repairs-dialog[data-view=list] .repair-collection{margin-block:4px 7px;padding-bottom:6px}
   #repairs-dialog[data-view=list] .repair-list{gap:6px}
 }
@@ -27,10 +35,11 @@
   #repairs-dialog[data-view=list] .repair-list button{min-height:48px;grid-template-columns:24px minmax(0,1fr);gap:2px 5px;padding:4px 7px}
   #repairs-dialog[data-view=list] .repair-list button>span{grid-row:1 / span 2;align-self:center}
   #repairs-dialog[data-view=list] .repair-list small{font-size:9px;line-height:1.2}
-  .mix-entry{margin-top:5px}
+  .mix-entry{gap:6px;margin-top:5px}
   #repairs-dialog[data-view=mixes] .repair-content{display:grid;grid-template-columns:.85fr 1.5fr;gap:6px 12px}
   #repairs-dialog[data-view=mixes] .dialog-copy{font-size:11px;margin:0;line-height:1.5}
   .mix-list{grid-column:2;grid-row:1 / span 2;gap:5px}
   .mix-list button{min-height:44px;padding:5px 8px;gap:2px;font-size:11px}.mix-list button span{font-size:10px}
   #repairs-dialog[data-view=mixes] .repair-actions{grid-column:1}
 }
+@media(max-width:365px){.inspect-button{right:3px;padding-inline:5px}}

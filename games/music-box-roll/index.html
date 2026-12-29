@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="music-box-roll.title">手摇八音盒</title>
-<script src="../../game-loader.js?v=2" data-random-start data-scripts="6"></script>
+<script src="../../game-loader.js?v=2.1" data-random-start data-scripts="6"></script>
 <link rel="icon" href="cover.svg" type="image/svg+xml"><script defer src="../../analytics.js"></script>
 </head><body>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="paper.css">
-<script src="../../i18n.js"></script>
-<script defer src="words.js"></script>
-<script defer src="game.js?v=edf3f1fea591"></script>
-<script defer src="paper-words.js"></script>
+<link rel="stylesheet" href="style.css?v=77c549011187">
+<link rel="stylesheet" href="paper.css?v=aca720e2d372">
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script defer src="words.js?v=b35e785030b3"></script>
+<script defer src="game.js?v=bd9dbedd3c06"></script>
+<script defer src="paper-words.js?v=73171dffe786"></script>
 <script defer src="paper-engine.js"></script>
-<script defer src="paper.js?v=1edb6c84ffde"></script>
+<script defer src="paper.js?v=a03a0ada8127"></script>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><symbol id="i-roll" viewBox="0 0 24 24"><path d="M4 6h14c3 0 3.2 5 .3 5H16M4 6c-2.2 0-2.5 4.5 0 4.5h1V18c0 1.2.8 2 2 2h14c-3 0-3-3-3-4V8"/><path d="M8 10h5m-5 4h7"/><circle cx="10" cy="10" r=".9"/><circle cx="13" cy="14" r=".9"/></symbol>
 <symbol id="i-bird" viewBox="0 0 24 24"><image href="./bird.webp" width="24" height="24"/></symbol>
 <symbol id="i-rain" viewBox="0 0 24 24"><image href="./rain.webp" width="24" height="24"/></symbol>
@@ -43,7 +43,7 @@
 <nav class="tools"><button id="pause" class="tool" hidden data-i18n-label="paperRoll.pause" data-i18n-title="paperRoll.pause"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button><button id="sound" class="tool" data-i18n-label="music-box-roll.mute" data-i18n-title="music-box-roll.mute"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></button><button id="help" class="tool" data-i18n-label="music-box-roll.help" data-i18n-title="music-box-roll.help"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button><a class="home" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span data-i18n="common.back">返回大厅</span></a></nav></header>
 <main class="bench">
 <aside class="side">
-<button id="instrument" class="instrument" data-i18n-label="music-box-roll.crankHelp" data-i18n-title="music-box-roll.crankHelp">
+<button id="instrument" data-drag-input="click" class="instrument" data-i18n-label="music-box-roll.crankHelp" data-i18n-title="music-box-roll.crankHelp">
 <span class="mechanism"><svg aria-hidden="true" class="handle" viewBox="0 0 400 250">
   <image href="cylinder.webp" x="98" y="2" width="214" height="246"/>
   <circle id="axle" cx="290" cy="152" r="9" fill="#9e6535" stroke="#674a31" stroke-width="2"/>
@@ -72,7 +72,7 @@
   </header>
   <div class="field">
     <div id="frame">
-      <div id="cuts" role="group" data-i18n-label="paperRoll.design"></div>
+      <div id="cuts" data-drag-input="pointer" role="group" data-i18n-label="paperRoll.design"></div>
     </div>
   </div>
   <div class="keyline"><span id="goal"></span><strong id="tally"></strong></div>

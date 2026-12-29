@@ -6,8 +6,17 @@
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const key='boopland-dolphin-bay-v1';
   const num=n=>Number.isSafeInteger(n)&&n>0?n:0;
+  if(!window.BooplandProgress)return;
+  function merge(next,other){
+    next.best=Math.max(next.best,num(other.best));
+    next.records.forEach((r,i)=>{
+      r.stars=Math.max(r.stars,Math.min(3,num(other.records?.[i]?.stars)));
+      r.best=Math.max(r.best,num(other.records?.[i]?.best));
+    });
+  }
+  const book=window.BooplandFeed?.storage ?? window.BooplandProgress({merge});
   let saved;
-  try{saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))}catch{}
+  try{saved=JSON.parse(book.getItem(key))}catch{}
   const records=Array.from({length:18},(_,i)=>({
     stars:Math.min(3,num(saved?.records?.[i]?.stars)), best:num(saved?.records?.[i]?.best)
   }));
@@ -16,8 +25,8 @@
     return next<0?records.length-1:next;
   };
   let best=num(saved?.best), muted=!!saved?.muted;
-  function save(){
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({records,best,muted}))}catch{}
+  function save(setting){
+    try{book.setItem(key,JSON.stringify({records,best,muted}),setting)}catch{}
   }
   let audio;
   function enableAudio(){
@@ -141,6 +150,7 @@
     }
   }
   function open(which){
+    try{const next={records,best};merge(next,JSON.parse(book.getItem(key))||{});best=next.best}catch{}
     if(state==='ending')return;
     if(!panel)prevFocus=document.activeElement;
     panel=which;
@@ -154,14 +164,14 @@
     if(state==='result'){if(panel!=='report')open('report');return}
     panel=null;
     if(s.held)course.release(s);
-    refresh();dtLast=0;
+    refresh();dtLast=0;schedule();
     if(state==='playing')canvas.focus({preventScroll:true});
     else prevFocus?.focus({preventScroll:true});
   }
   function start(i){
     source=null;
     panel=null;
-    s=course.create(i); state='ready'; record=false;
+    s=course.create(i); state='ready'; record=false;schedule();
     fx=[];trail=[];tilt=0;fade=0;dtLast=0;
     const next=i<0?Math.floor(Math.random()*3):Math.floor(i/6);
     if(theme!==next){theme=next;resize()}
@@ -195,7 +205,7 @@
   }
   function down(id){
     if(source!==null||panel||s.finished)return;
-    if(state==='ready'){state='playing';refresh()}
+    if(state==='ready'){state='playing';dtLast=0;refresh();schedule()}
     enableAudio();
     source=id;
     course.press(s);
@@ -230,13 +240,13 @@
     dtLast=0;
   }
   window.addEventListener('blur',suspend);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else schedule()});
   $('select').onclick=()=>panel==='chart'?close():open('chart');
   $('info').onclick=()=>panel==='help'?close():open('help');
   $('pause').onclick=()=>panel?close():open('pause');
   $('infinite').onclick=()=>start(-1);
   $('audio').onclick=()=>{
-    muted=!muted;save();
+    muted=!muted;save('muted');
     if(!muted){enableAudio();chime(660)}
     else if(audio)audio.suspend().catch(()=>{});
     refresh();$('audio').blur();
@@ -418,7 +428,13 @@
     effects();
     if(s.chain>=2)text('×'+s.chain,anchor-68,sea+69,19,'#a85726');
   }
+  let scheduled=false;
+  function schedule(){
+    if(scheduled||panel||document.hidden)return;
+    scheduled=true;requestAnimationFrame(frame);
+  }
   function frame(ms){
+    scheduled=false;
     const dt=dtLast?Math.min(.065,(ms-dtLast)/1000):0;
     dtLast=ms;
     if(!panel&&!document.hidden){
@@ -450,10 +466,10 @@
       fx=fx.filter(e=>e.age<.73);
       draw();
     }
-    requestAnimationFrame(frame);
+    if(state!=='ready'||!reduce.matches)schedule();
   }
   demo();
   start(window.BooplandFeed?.pick(records.length) ?? unlock());
   new ResizeObserver(resize).observe(canvas);
-  requestAnimationFrame(frame);
+  reduce.addEventListener('change',schedule);
 })();

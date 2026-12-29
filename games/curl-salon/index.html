@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="curl-salon.title">卷毛理发店</title>
-<script src="../../game-loader.js?v=2" data-scripts="2" data-random-start></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="4" data-random-start></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=0b79c40cb1bc">
+<link rel="stylesheet" href="../../assets/workshop-panels.css?v=98aaea26342a">
+<link rel="stylesheet" href="../../assets/workshop-help.css?v=e0a6befb7bb1">
 <main>
 <header>
 <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 32 32"><path d="M14 6L4 16 14 26M5 16Q20 15 27 16"/></svg></a>
@@ -20,18 +22,21 @@
 <button id="pick" data-i18n-label="curl-salon.menu"></button>
 <span id="progress"></span><button id="branch" data-i18n-label="curl-salon.branch"></button><span id="points"></span>
 </div>
-<div id="stage"><canvas id="canvas" data-i18n-label="curl-salon.desc" width="960" height="920"></canvas></div>
-<section id="note"><p id="tip" role="status"></p><small id="session"></small></section>
+<div id="stage"><canvas id="canvas" tabindex="0" aria-describedby="tip" data-i18n-label="curl-salon.desc" width="960" height="920" data-drag-input="pointer"></canvas></div>
+<section id="note"><p id="tip" role="status"></p><small id="session" role="status"></small></section>
 <nav>
 <div id="extras"></div>
 <div id="actions">
 <button id="undo" data-i18n-label="curl-salon.undo" data-i18n-title="curl-salon.undo"><svg viewBox="0 0 32 32"><path d="M12 5L4 13 12 21M5 13Q28 8 27 20Q27 28 17 27"/></svg></button>
+<button id="redo" data-i18n-label="curl-salon.redo" data-i18n-title="curl-salon.redo"><svg viewBox="0 0 32 32"><path transform="translate(32 0) scale(-1 1)" d="M12 5L4 13 12 21M5 13Q28 8 27 20Q27 28 17 27"/></svg></button>
 <button id="reset" data-i18n-label="curl-salon.reset" data-i18n-title="curl-salon.reset"><svg viewBox="0 0 32 32"><path d="M7 5L6 14 14 13M6 14A11 11 0 1 1 8 24"/></svg></button>
 <button id="main" class="prime"></button>
 </div>
 </nav>
 </main>
 <dialog id="dialog"><div id="sheet"></div></dialog>
-<script src="../../i18n.js"></script>
-<script src="./game.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/atelier-book.js?v=0f76cdb3602a"></script>
+<script src="../../assets/workshop-keys.js?v=694d6386f86e"></script>
+<script src="./game.js?v=d81c89e922ff"></script>
 </body></html>

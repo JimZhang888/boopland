@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Điều phối khu phố",
-      "description": "Kế hoạch ca, huấn luyện tình nguyện viên và so sánh thời gian trở lại. Kết thúc cuộc tiếp sức tám ngày, sau đó chạy thêm hai tuần hoặc thử thách mỗi ngày."
+      "description": "Lập nhóm tình nguyện, tính giờ về, xếp ca và bồi dưỡng thành viên. Hoàn thành tám ngày tiếp sức rồi tiếp nối bằng kế hoạch khu phố hai tuần hoặc thử thách hằng ngày."
     },
     "tr": {
       "title": "Mahalle merkezi",
-      "description": "Vardiya planla, gönüllüleri eğit ve dönüş saatlerini karşılaştır. Sekiz günlük relay'i bitir, sonra iki hafta daha koş ya da günlük bir zorluk dene."
+      "description": "Gönüllü ekipleri kur, dönüş saatlerini hesapla, vardiya planla ve ekibini eğit. Sekiz günlük görevden sonra iki haftalık mahalle planına veya günlük mücadeleye geç."
     },
     "id": {
       "title": "Pusat Koordinasi",
-      "description": "Merencanakan shift, melatih relawan dan membandingkan waktu kembali. Selesaikan relay delapan hari, lalu jalankan dua minggu lagi atau coba tantangan sehari-hari."
+      "description": "Susun tim relawan, perkirakan waktu pulang, atur sif, dan latih anggota. Selesaikan delapan hari tugas bergilir, lalu jalankan program dua minggu atau tantangan harian."
     },
     "zh-TW": {
       "title": "街區排程局",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Диспетчер квартала",
-      "description": "Планируйте смены, обучайте добровольцев и сравняйте время возвращения. Завершите восьмидневную эстафету, затем пробегите еще две недели или попробуйте ежедневный вызов."
+      "description": "Собирайте команды добровольцев, рассчитывайте время возвращения, планируйте смены и обучайте людей. После восьмидневной эстафеты продолжите двухнедельную программу района или примите вызов дня."
     },
     "it": {
       "title": "Centrale di quartiere",
-      "description": "Pianifica i turni, forma i volontari e confronta i tempi di ritorno. Completa la staffetta di otto giorni, poi corri altre due settimane o prova una sfida giornaliera."
+      "description": "Forma squadre di volontari, prevedi i rientri, organizza turni e forma i nuovi arrivati. Dopo otto giorni di staffetta prosegui con il piano di quartiere di due settimane o prova la sfida giornaliera."
     }
   }
 }

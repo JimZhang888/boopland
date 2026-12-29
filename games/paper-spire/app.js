@@ -5,12 +5,12 @@
   const h=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const $=id=>document.getElementById(id);
   let state=null,broken=false,storageOK=true,selected=null,target=0,rewardChoice=null,modalKind=null,modalChoice=null,toastTimer=null,lastFocus=null;
-  try {const raw=localStorage.getItem(KEY);if(raw){state=E.restore(raw);broken=!state;}}catch{storageOK=false;}
+  try {const raw=(window.BooplandStorage ?? localStorage).getItem(KEY);if(raw){state=E.restore(raw);broken=!state;}}catch{storageOK=false;}
   const hadSave=!!state;
   if(!state)state=E.createGame('PAPER-'+(Date.now()%1000000));
   function name(c){return t('card_'+c.id)+(c.up?' +':'');}
   function effects(c,live=false){const d=E.getCard(c.id),values=live?E.previewCard(state,c,target):d.effects.map(e=>[e[0],E.cardValue(c,e)]);return values.map(e=>t('effect_'+e[0],{n:e[1]})).concat(d.target==='all'?[t('effect_all')]:[]).concat(d.exhaust?[t('effect_exhaust')]:[]).join(' ');}
-  function save(){try{localStorage.setItem(KEY,E.serialize(state));storageOK=true;}catch{storageOK=false;}$('save-status').textContent=t(storageOK?'saved':'noSave');}
+  function save(){try{(window.BooplandStorage ?? localStorage).setItem(KEY,E.serialize(state));storageOK=true;}catch{storageOK=false;}$('save-status').textContent=t(storageOK?'saved':'noSave');}
   function toast(text){clearTimeout(toastTimer);$('toast').textContent=text;$('save-status').textContent=text;$('save-status').classList.add('feedback');toastTimer=setTimeout(()=>{$('save-status').textContent=t(storageOK?'saved':'noSave');$('save-status').classList.remove('feedback');},2400);}
   function act(action){
     const prev=state.phase,card=action.type==='play'?state.deck.find(c=>c.uid===action.uid):null;

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="regatta.title">借风帆船赛</title>
-<script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+<script src="../../game-loader.js?v=2.1" data-random-start data-scripts="6"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="../../assets/game-paper.css">
-<link rel="stylesheet" href="logbook.css">
+<link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
+<link rel="stylesheet" href="logbook.css?v=0d376eab7df6">
 <main>
   <header class="topbar">
     <a href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">‹</span><small data-i18n="common.back"></small></a>
@@ -33,22 +33,23 @@
     </div>
   </section>
   <section id="chart" class="paper-panel">
-    <canvas id="water" data-i18n-label="regatta.how"></canvas>
+    <canvas id="water" data-drag-input="pointer" data-i18n-label="regatta.how"></canvas>
     <div id="note" aria-live="polite"></div>
   </section>
   <section id="helm">
     <p id="tip"></p>
     <div id="controls">
-      <button id="port" data-i18n-label="regatta.port">↖</button>
-      <button id="tack" class="primary"></button>
-      <button id="starboard" data-i18n-label="regatta.starboard">↗</button>
+      <button id="port" data-drag-input="pointer" data-i18n-label="regatta.port">↖</button>
+      <button id="tack" data-drag-input="click" class="primary"></button>
+      <button id="starboard" data-drag-input="pointer" data-i18n-label="regatta.starboard">↗</button>
     </div>
   </section>
 </main>
 <dialog id="panel" aria-labelledby="panelTitle"><div id="content"></div></dialog>
-<script src="../../i18n.js"></script>
-<script src="locales.js"></script>
-<script src="sea.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="locales.js?v=2b052b49d9cf"></script>
+<script src="sea.js?v=f1df431b1a8d"></script>
 <script src="art.js"></script>
-<script src="race.js?v=4007320fab46"></script>
+<script src="race.js?v=a3b27d31c081"></script>
 </body></html>

@@ -11,7 +11,7 @@ h2{font-size:clamp(21px,5vw,28px)}
 button,a,#time{display:inline-flex;justify-content:center;align-items:center;gap:7px;font:inherit;font-weight:600;color:#4d5946;text-decoration:none}
 button,a{border:1.4px solid #aa9978;border-radius:17px 14px 18px 15px;background:url('../../assets/game-grain.svg'),#fffaf0;box-shadow:0 2px 0 #957f573d;min-height:44px;padding:5px 14px;cursor:pointer;transition:transform .13s,background-color .13s;touch-action:manipulation}
 button:disabled{cursor:default;box-shadow:none;color:#958d7a;background:#eee7d9;border-color:#d6cdb9}
-@media(hover:hover){button:enabled:hover,a:hover{background-color:#f5e9d0;transform:translateY(-1px)}}
+@media(hover:hover){button:enabled:hover,a:hover{background-color:#f5e9d0;}}
 button:active,a:active{transform:translateY(1.5px);box-shadow:none}
 :focus-visible{outline:3px solid #3b876e;outline-offset:2px}
 .round{border-radius:48% 51% 47% 53%;width:44px;height:44px;padding:0;flex-shrink:0}

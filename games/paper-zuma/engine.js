@@ -108,7 +108,10 @@
     }
     availableColors() {
       const visible = this.chain.filter(ball => ball.s >= 0);
-      return [...new Set((visible.length ? visible : this.chain).map(ball => ball.color))];
+      // When a gap empties the track, preload the first colour to emerge.
+      // The other hidden colours may take several seconds to reach the entrance.
+      if (!visible.length) return this.chain.length ? [this.chain[0].color] : [];
+      return [...new Set(visible.map(ball => ball.color))];
     }
     pickColor() {
       const colors = this.availableColors();

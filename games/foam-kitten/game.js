@@ -7,9 +7,10 @@
     story = serial === 435;
   const extraCount = 12;
   const text = {
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripristina'],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     free: [
@@ -21,18 +22,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -59,12 +60,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -75,12 +76,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -123,12 +124,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -139,16 +140,16 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
     title: [
@@ -176,12 +177,28 @@
       'Halte für Schaum, wische für spitze Ohren. Zwölf Vorlagen oder eigene Motive.',
       'Mantén para hacer espuma y desliza rápido para las orejas. Doce modelos o diseño libre.',
       'Segure para criar espuma e deslize rápido para as orelhas. Faça 12 modelos ou crie o seu.',
-      "Cầm lấy bọt, xoay lấy tai mũi. Tái tạo 12 thiết kế hoặc đổ riêng của bạn.",
-      "Köpük için tut, keskin kulaklar için hareket et. 12 tasarımı yeniden yaratın ya da kendinizi dökün.",
-      "Tahan untuk busa, flick untuk telinga yang tajam. Buat ulang 12 desain atau tuangkan sendiri.",
+      "Giữ tay để đổ một đốm bọt sữa, vuốt nhanh để tạo tai nhọn. Thử 12 mẫu trang trí cà phê hoặc tự vẽ mẫu riêng.",
+      "Süt köpüğünü yaymak için basılı tut, sivri kulaklar için hızla kaydır. On iki deseni dene ya da kendi özel fincanını süsle.",
+      "Tahan untuk menuang busa susu lalu sapu cepat untuk membentuk telinga runcing. Ikuti 12 contoh hiasan kopi atau buat motif khasmu.",
       "停住鋪一團奶泡，快劃拉出尖耳朵。對照小樣做十二杯拉花，或畫自己的招牌。",
-      "Держите для пены, взмах для заостренных ушей. Воссоздать двенадцать дизайнов или вылить свой собственный.",
-      "Tenere premuto per schiuma, flick per orecchie appuntite. Ricrea dodici disegni o versa il tuo.",
+      "Задержите руку, чтобы налить молочную пенку, и резко проведите в сторону для острых ушек. Повторите 12 рисунков на кофе или придумайте свой.",
+      "Tieni premuto per versare la schiuma e scorri in fretta per disegnare le orecchie a punta. Riproduci i dodici modelli o inventa la tua decorazione.",
+    ],
+    keys: [
+      "方向键移动，按住空格落笔，Shift 慢移。Home 回杯心，1–3 切换下方工具。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "Move with arrows and hold Space to pour or draw. Shift takes smaller steps. Home centers the pen. 1–3 choose the tools below. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "矢印で移動、スペースを押しながら注ぐ・描く。Shiftで微調整、Homeで中央へ。1〜3で下の道具を選択。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "방향키로 옮기고 스페이스를 누른 채 그려요. Shift로 조금씩 움직여요. Home은 컵 중앙, 1–3은 아래 도구예요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "Déplacez le curseur avec les flèches et maintenez Espace pour verser. Maj affine le geste. Début recentre et 1–3 choisissent les outils du bas. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "Pfeile bewegen die Spitze, Leertaste zum Zeichnen halten. Umschalt für kleine Schritte. Pos1 zentriert, 1–3 wählen die Werkzeuge unten. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "Muévete con las flechas y mantén Espacio para dibujar. Mayús afina el trazo, Inicio vuelve al centro y 1–3 eligen las herramientas de abajo. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "Use as setas e segure Espaço para desenhar. Shift ajusta o passo. Home volta ao centro e 1–3 escolhem as ferramentas abaixo. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "Dùng phím mũi tên để di chuyển, giữ phím cách để vẽ và Shift để đi chậm. Home trở về giữa tách. 1–3 chọn dụng cụ bên dưới. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "Oklarla ilerle ve çizmek için boşluk tuşunu basılı tut. Shift adımı küçültür. Home fincanın ortasına döner. 1–3 alttaki araçları seçer. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "Gerakkan dengan panah dan tahan Spasi untuk menggambar. Shift memperkecil langkah. Home kembali ke tengah cangkir. 1–3 memilih alat di bawah. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "方向鍵移動，按住空白鍵落筆，Shift 慢移。Home 回杯心，1–3 切換下方工具。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "Перемещайте перо стрелками и удерживайте пробел для рисования. Shift уменьшает шаг. Home возвращает в центр чашки. 1–3 выбирают инструменты внизу. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "Usa le frecce e tieni premuta la barra spaziatrice per disegnare. Maiusc riduce il passo. Home torna al centro, 1–3 scelgono gli strumenti in basso. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
     ],
     guide: [
       '照小样填白，切换咖啡笔点眼睛。慢移或停留会加粗，快划会收尖。虚线可随时开关。',
@@ -192,12 +209,12 @@
       'Fülle die weißen Flächen, tupfe mit Kaffee die Augen. Langsam wird breit, schnell wird spitz. Hilfslinien lassen sich umschalten.',
       'Rellena en blanco y usa el café para los ojos. Los trazos lentos se ensanchan y los rápidos se afinan. Activa las guías si quieres.',
       'Preencha de branco e use café para os olhos. Traços lentos alargam a espuma, rápidos afinam. Alterne as guias quando quiser.',
-      "Lấy màu trắng, sau đó dùng cà phê để làm chi tiết. Những cú đánh chậm lan rộng, những cú nhanh hẹp lại. Bật/tắt hướng dẫn bất cứ lúc nào.",
-      "Beyaz şekilleri doldur, sonra detaylar için kahve kullan. Yavaş vuruşlar yayılır, hızlı vuruşlar daralır. Her zaman yönergeleri değiştir.",
-      "Isilah bentuk putih, lalu gunakan kopi untuk rincian. Stroke lambat menyebar, stroke cepat mengecil. Togol panduan kapanpun.",
+      "Phủ bọt sữa lên phần trắng theo mẫu rồi dùng cà phê chấm mắt. Vẽ chậm hoặc dừng tay để nét to hơn, vuốt nhanh để nét thu nhọn. Bật tắt đường viền nét đứt bất cứ lúc nào.",
+      "Örnekteki beyaz alanı köpükle doldur, kahveyle gözleri çiz. Yavaş hareket edersen ya da beklersen çizgi kalınlaşır. Hızla kaydırırsan ucu sivrilir. Kesikli çizgileri açıp kapatabilirsin.",
+      "Isi bagian putih sesuai contoh lalu gunakan kopi untuk membuat mata. Gerakan pelan atau jeda mempertebal garis. Sapuan cepat membuat ujungnya runcing. Garis bantu bisa dinyalakan atau dimatikan kapan saja.",
       "照小樣填白，切換咖啡筆點眼睛。慢移或停留會加粗，快劃會收尖。虛線可隨時開關。",
-      "Заполните белые формы, а затем использовать кофе для деталей. Медленные движения расширяются, быстрые - сужаются. Переключитесь на руководства в любое время.",
-      "Riempire le forme bianche, quindi utilizzare il caffè per i dettagli. I colpi lenti si diffondono, quelli veloci si assottigliano. Attivare o disattivare le guide in qualsiasi momento.",
+      "Заполните пенкой белую часть образца и нарисуйте глаза кофе. Медленное движение или остановка утолщает линию, быстрый взмах заостряет её. Пунктир можно включать и выключать.",
+      "Riempi di schiuma le zone bianche del modello e usa il caffè per gli occhi. Rallenta o fermati per allargare il tratto, scorri in fretta per assottigliarlo. Puoi mostrare o nascondere il tratteggio.",
     ],
     tip: [
       '按住铺奶泡，快划收尖。对照左上角的小样。',
@@ -208,12 +225,12 @@
       'Halte für Schaum, wische für Spitzen. Vorlage oben links.',
       'Mantén para verter y desliza rápido para afinar. Mira arriba a la izquierda.',
       'Segure para a espuma. Deslize para afinar. Modelo no alto à esquerda.',
-      "Chờ bọt. Chỉ cần một lời khuyên. Trùng với mẫu bên trái trên.",
-      "Köpük için bekle. İpucu için tıkla. Sol üstteki örnekle eşleşiyor.",
-      "Tunggu untuk buih. Flick untuk tip. Sesuai dengan sampel kiri atas.",
+      "Giữ để đổ bọt, vuốt nhanh để tạo chóp. Nhìn mẫu ở góc trên trái.",
+      "Köpük için basılı tut, sivri uç için hızla kaydır. Örnek sol üstte.",
+      "Tahan untuk menuang busa, sapu cepat untuk meruncingkan. Lihat contoh di kiri atas.",
       "按住鋪奶泡，快劃收尖。對照左上角的小樣。",
-      "Задержка на пену. Попробуй получить чаевые. Соответствует левой верхней выборке.",
-      "Tenere premuto per schiuma. Sfiorare per una mancia. Corrisponde al campione in alto a sinistra.",
+      "Задержитесь для пенки, проведите быстро для острого кончика. Образец слева вверху.",
+      "Tieni premuto per versare la schiuma, scorri in fretta per la punta. Guarda in alto a sinistra.",
     ],
     four: [
       '今日四杯',
@@ -224,12 +241,12 @@
       'Vier von heute',
       'Las cuatro de hoy',
       'As quatro de hoje',
-      "Bốn ngày nay",
-      "Bugün dört",
-      "Empat hari ini",
+      "Bốn tách hôm nay",
+      "Günün dört fincanı",
+      "Empat cangkir hari ini",
       "今日四杯",
-      "Сегодняшние четыре",
-      "I quattro di oggi",
+      "Четыре чашки дня",
+      "Le quattro di oggi",
     ],
     extra: [
       '收藏后在作品册点开一杯，用星星选出今日四杯。选满后再加一杯会替换最早的一杯。',
@@ -240,16 +257,16 @@
       'Öffne die Tassen in der Galerie. Markiere vier Favoriten für heute. Die fünfte ersetzt die älteste.',
       'Abre tus tazas guardadas y marca cuatro favoritas hoy. La quinta reemplaza a la primera.',
       'Abra suas xícaras salvas e marque as quatro favoritas de hoje. A quinta substitui a primeira.',
-      "Cậu giữ cốc của mình và mở nó ra ở phòng trưng bày. Star your four favorites today. A fifth replaces the oldest.",
-      "Bardağın yanında kalsın ve galeride açsın. Bugün favori dört oyuncunuzu yıldızlaştırın.",
-      "Simpan cangkirmu dan buka di galeri. Bintang empat favorit Anda hari ini. satu kelima menggantikan yang tertua.",
+      "Sau khi lưu, mở một tách trong bộ sưu tập. Chạm vào ngôi sao để chọn bốn tách yêu thích hôm nay. Tách thứ năm sẽ thay tách chọn đầu tiên.",
+      "Kaydettiğin fincanı albümde aç. Yıldıza dokunarak bugün için dört fincan seç. Beşinci fincan ilk seçtiğinin yerini alır.",
+      "Buka cangkir yang sudah disimpan di galeri. Ketuk bintang untuk memilih empat favorit hari ini. Cangkir kelima menggantikan yang dipilih pertama.",
       "收藏後在作品冊點開一杯，用星星選出今日四杯。選滿後再加一杯會替換最早的一杯。",
-      "Держи чашку и открывай её в галерее. Звезды четыре ваших любимых сегодня. Пятый заменяет старейший.",
-      "Tenete la tazza e apritela nella galleria. Oggi, un quinto sostituisce il più vecchio.",
+      "Откройте сохранённую чашку в альбоме. Звёздочкой отметьте четыре любимые чашки на сегодня. Пятая заменит ту, что вы выбрали первой.",
+      "Apri una tazza salvata nell’album e tocca la stella per inserirla tra le quattro preferite di oggi. Una quinta tazza sostituirà la prima scelta.",
     ],
     coffee: ['咖啡笔', 'Coffee', 'コーヒー', '커피', 'Café', 'Kaffee', 'Café', 'Café', "Cà phê", "Kahve", "Kopi", "咖啡筆", "Кофе", "Caffè"],
-    milk: ['奶泡', 'Foam', '泡', '거품', 'Mousse', 'Schaum', 'Espuma', 'Espuma', "Bột", "Köpük", "Bubbles", "奶泡", "Пена", "Schiuma"],
-    guideBtn: ['虚线', 'Guides', '点線', '가이드', 'Guides', 'Linien', 'Guías', 'Guias', "Đường dẫn", "Rehberler", "Panduan", "虛線", "Гиды", "Guide"],
+    milk: ['奶泡', 'Foam', '泡', '거품', 'Mousse', 'Schaum', 'Espuma', 'Espuma', "Bọt sữa", "Süt köpüğü", "Busa susu", "奶泡", "Пенка", "Schiuma"],
+    guideBtn: ['虚线', 'Guides', '点線', '가이드', 'Guides', 'Linien', 'Guías', 'Guias', "Nét đứt", "Kılavuz", "Garis bantu", "虛線", "Пунктир", "Tratteggio"],
     details: [
       '在奶泡上点眼睛，或划一划添个笑脸。',
       'Dot eyes on the foam or draw a smile.',
@@ -259,12 +276,12 @@
       'Tupfe Augen oder zeichne ein Lächeln auf den Schaum.',
       'Dibuja ojos o una sonrisa en la espuma.',
       'Faça os olhos ou um sorriso na espuma.',
-      "Đánh dấu mắt trên bọt hoặc vẽ nụ cười.",
-      "Köpük üzerine gözlerinizi yerleştirin ya da gülümseyin.",
-      "Titik mata di busa atau menggambar senyum.",
+      "Chấm mắt hoặc vẽ nụ cười trên bọt sữa.",
+      "Köpüğe gözler için iki nokta koy veya bir gülümseme çiz.",
+      "Beri dua titik mata atau gambar senyuman di atas busa.",
       "在奶泡上點眼睛，或劃一劃添個笑臉。",
-      "Дот глаза на пену или нарисовать улыбку.",
-      "Punto occhi sulla schiuma o disegnare un sorriso.",
+      "Поставьте две точки для глаз или нарисуйте на пенке улыбку.",
+      "Fai due puntini per gli occhi o disegna un sorriso sulla schiuma.",
     ],
     short: [
       '奶泡用完了，可以撤销一笔或点完成。',
@@ -275,12 +292,12 @@
       'Schaum verbraucht. Mache einen Strich rückgängig oder schließe ab.',
       'No queda espuma. Deshaz un trazo o termina.',
       'Sem espuma. Desfaça um traço ou conclua.',
-      "Không còn bọt nữa. Hủy một cú đánh hoặc kết thúc.",
-      "Köpükten. Bir vuruşu geri al veya bitir.",
-      "Keluar dari busa. Batalkan gerakan atau selesai.",
+      "Hết bọt sữa. Hoàn tác một nét hoặc nhấn Hoàn tất.",
+      "Köpük bitti. Son çizgiyi geri al veya Bitir’e bas.",
+      "Busa habis. Urungkan satu goresan atau tekan Selesai.",
       "奶泡用完了，可以復原一筆或點完成。",
-      "Из пенопласта. Отмена хода или финиш.",
-      "Fuori di schiuma. Annullare un tratto o finire.",
+      "Пенка закончилась. Отмените штрих или завершите работу.",
+      "La schiuma è finita. Annulla un tratto o premi Fine.",
     ],
     score: [
       '白色部分越贴近小样，得星越多。用咖啡清理多余奶泡。',
@@ -291,12 +308,12 @@
       'Treffe die weiße Silhouette für mehr Sterne. Korrigiere mit Kaffee.',
       'Imita la silueta blanca para más estrellas. Retoca con café.',
       'Imite a silhueta branca para ganhar estrelas. Apare com café.',
-      "Chọn hình dáng trắng để có thêm ngôi sao. Cắt bọt ra bằng cà phê.",
-      "Daha fazla yıldız için beyaz silueti eşleştir. Köpükleri kahve ile temizle.",
-      "Sesuai siluet putih untuk bintang lebih banyak. Memotong busa yang tersesat dengan kopi.",
+      "Phần trắng càng giống mẫu, bạn càng được nhiều sao. Dùng cà phê xóa bọt thừa.",
+      "Beyaz alan örneğe yaklaştıkça daha çok yıldız kazanırsın. Fazla köpüğü kahveyle ört.",
+      "Semakin mirip bagian putih dengan contoh, semakin banyak bintangmu. Tutupi busa berlebih dengan kopi.",
       "白色部分越貼近小樣，得星越多。用咖啡清理多餘奶泡。",
-      "Соответствуют белый силуэт для большего числа звезд. Обрезать бродячих пену с кофе.",
-      "Abbina la silhouette bianca per più stelle. Ritagliare la schiuma dispersa con il caffè.",
+      "Чем точнее белый силуэт повторяет образец, тем больше звёзд. Закрасьте лишнюю пенку кофе.",
+      "Più la sagoma bianca somiglia al modello, più stelle ottieni. Copri la schiuma in eccesso con il caffè.",
     ],
     freeTip: [
       '慢慢倒出一团奶泡，再轻轻拉出形状。',
@@ -307,14 +324,14 @@
       'Gieße Schaum ein und ziehe ihn in Form.',
       'Vierte espuma y dale forma.',
       'Despeje a espuma e dê forma a ela.',
-      "Đổ một bể bọt vào, sau đó vẽ một hình dạng.",
-      "Köpükle bir havuz doldur, sonra bir şekil çiz.",
-      "Tuangkan air ke dalam kolam busa, lalu tarik bentuknya.",
+      "Từ từ đổ bọt sữa rồi nhẹ tay kéo thành hình.",
+      "Köpüğü yavaşça dök, sonra hafifçe çekerek şekil ver.",
+      "Tuang busa perlahan lalu tarik lembut untuk membentuk pola.",
       "慢慢倒出一團奶泡，再輕輕拉出形狀。",
-      "Залейте бассейн пены, а затем вытянуть форму.",
-      "Versare una pozza di schiuma, poi tirare una forma.",
+      "Медленно налейте пенку и плавно вытяните её в нужную форму.",
+      "Versa piano la schiuma e trascinala delicatamente per darle forma.",
     ],
-    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Chính", "Ana bölüm", "Utama", "主線", "Сюжет", "Storia"],
+    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Màn chính", "Ana oyun", "Utama", "主線", "Основные", "Principali"],
     revise: [
       '打开副本',
       'Edit a copy',
@@ -325,16 +342,16 @@
       'Editar copia',
       'Editar cópia',
       "Sửa bản sao",
-      "Bir kopyayı düzenleyin",
-      "Sunting salinan",
+      "Kopyayı düzenle",
+      "Edit salinan",
       "開啟副本",
-      "Редактирование копии",
-      "Modificare una copia",
+      "Изменить копию",
+      "Modifica una copia",
     ],
-    guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Hướng dẫn", "Kılavuz", "Panduan", "參考", "Правила", "Guida"],
+    guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Mẫu", "Örnek", "Contoh", "參考", "Образец", "Modello"],
     exit: ['返回', 'Back', '戻る', '뒤로', 'Retour', 'Zurück', 'Volver', 'Voltar', "Về", "Geri", "Kembali", "返回", "Назад", "Indietro"],
     test: ['试一试', 'Test', '試す', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Thử", "Dene", "Uji", "試一試", "Проверить", "Prova"],
-    branch: ['点睛杯', 'Details', '仕上げ', '꾸미기', 'Détails', 'Details', 'Detalles', 'Detalhes', "Chi tiết", "Ayrıntılar", "Rincian", "點睛杯", "Детали", "Dettagli"],
+    branch: ['点睛杯', 'Details', '仕上げ', '꾸미기', 'Détails', 'Details', 'Detalles', 'Detalhes', "Tô điểm", "Süsleme", "Hiasan", "點睛杯", "Детали", "Dettagli"],
     rules: [
       '先铺满奶泡，再用咖啡描深色线、焦糖画金色点。三种颜色分别计分。按住咖啡或焦糖笔的起点可加粗。',
       'Fill with foam. Trace dark lines in coffee and gold dots in caramel. All three colors count. Hold either pen still to thicken it.',
@@ -344,14 +361,14 @@
       'Fülle mit Schaum. Dunkle Linien mit Kaffee, goldene Punkte mit Karamell. Jede Farbe zählt. Halten macht dicker.',
       'Rellena con espuma. Traza líneas con café y puntos dorados con caramelo. Cada color puntúa. Mantén para engrosar.',
       'Complete com espuma. Faça linhas com café e pontos com caramelo. Cada cor conta. Segure para engrossar.',
-      "Đổ bọt vào. Điền những đường đen trên cà phê và những chấm vàng trên caramel. Cả ba màu đều được tính. Giữ bất kỳ bút nào để làm dày nó.",
-      "Köpükle doldur. Kahveye koyu çizgiler, karamel'e altın noktalar çiziyor. Üç renk de sayılır. Kalınlaştırmak için her iki kalem de sabit tutulur.",
-      "Isi dengan busa. Melacak garis gelap di kopi dan titik emas di karamel. Semua tiga warna dihitung. Pegang kedua pena tetap untuk menebalkannya.",
+      "Phủ bọt sữa, dùng cà phê tô nét nâu và caramen chấm đốm vàng. Từng màu được chấm điểm riêng. Giữ tay ở đầu nét cà phê hoặc caramen để làm nét đậm hơn.",
+      "Önce köpüğü yay. Koyu çizgileri kahveyle, altın noktaları karamelle çiz. Üç renk ayrı puanlanır. Kahve veya karamel çizgisinin başında beklersen uç kalınlaşır.",
+      "Tuang busa dulu. Gambar garis cokelat dengan kopi dan titik keemasan dengan karamel. Tiap warna dinilai terpisah. Tahan ujung pena kopi atau karamel di awal goresan untuk mempertebalnya.",
       "先鋪滿奶泡，再用咖啡描深色線、焦糖畫金色點。三種顏色分別計分。按住咖啡或焦糖筆的起點可加粗。",
-      "Заполнить пеной. Отследить темные линии в кофе и золотые точки в карамеле. Все три цвета считаются. Держите любой ручку еще, чтобы утолщить его.",
-      "Riempire con schiuma. Tracciare linee scure nel caffè e punti dorati nel caramello. Tutti e tre i colori contano. Tieni ferma una penna per addensarla.",
+      "Сначала налейте пенку, затем проведите тёмные линии кофе и поставьте золотистые точки карамелью. Каждый цвет оценивается отдельно. Задержите перо с кофе или карамелью в начале штриха, чтобы сделать его толще.",
+      "Versa la schiuma, traccia le linee scure con il caffè e i punti dorati con il caramello. Ogni colore ha un punteggio. Tieni premuto all’inizio di un tratto di caffè o caramello per renderlo più spesso.",
     ],
-    syrup: ['焦糖笔', 'Caramel', 'キャラメル', '캐러멜', 'Caramel', 'Karamell', 'Caramelo', 'Caramelo', "Điên rồ", "Karamel", "Jade", "焦糖筆", "Карамель", "Cioccolato"],
+    syrup: ['焦糖笔', 'Caramel', 'キャラメル', '캐러멜', 'Caramel', 'Karamell', 'Caramelo', 'Caramelo', "Caramen", "Karamel", "Karamel", "焦糖筆", "Карамель", "Caramello"],
     trace: [
       '照虚线铺奶泡，咖啡描棕线，焦糖点金斑。',
       'Fill with foam. Trace brown in coffee, gold in caramel.',
@@ -361,12 +378,12 @@
       'Erst Schaum, dann Kaffee für Braun und Karamell für Gold.',
       'Espuma, café para el marrón y caramelo para el dorado.',
       'Espuma, café no marrom e caramelo no dourado.',
-      "Đổ bọt vào. Vết nâu trong cà phê, vàng trong caramel.",
-      "Köpükle doldur. Kahveye kahverengi, karamel'e altın.",
-      "Isi dengan busa. Jejak coklat di kopi, emas di karamel.",
+      "Đổ bọt theo nét đứt. Tô nét nâu bằng cà phê, chấm vàng bằng caramen.",
+      "Köpüğü çizgilere göre yay. Kahverengi çizgiler kahve, altın noktalar karamel.",
+      "Isi pola dengan busa. Gunakan kopi untuk garis cokelat dan karamel untuk titik emas.",
       "照虛線鋪奶泡，咖啡描棕線，焦糖點金斑。",
-      "Заполнить пеной. Следы коричневого в кофе, золота в карамеле.",
-      "Riempire con schiuma. Tracce marroni nel caffè, oro nel caramello.",
+      "Пенка по пунктиру, кофе по тёмным линиям, карамель на золотые точки.",
+      "Versa la schiuma entro i bordi. Caffè per le linee scure, caramello per i punti dorati.",
     ],
     refine: [
       '看各色分数，补一补最少的那种。',
@@ -377,14 +394,14 @@
       'Bessere die schwächste Farbe nach.',
       'Retoca el color con menos puntos.',
       'Retoque a cor com menos pontos.',
-      "Đánh dấu điểm màu thấp nhất.",
-      "En düşük renk puanını düzelt.",
-      "Sentuh skor warna terendah.",
+      "Xem điểm từng màu và sửa màu có điểm thấp nhất.",
+      "Renk puanlarına bak ve en düşük olanı düzelt.",
+      "Lihat nilai tiap warna. Perbaiki warna dengan nilai terendah.",
       "看各色分數，補一補最少的那種。",
-      "Отделка наименьшего количества цветов.",
-      "Ritoccare il punteggio di colore più basso.",
+      "Сравните баллы за цвета и поправьте тот, где баллов меньше всего.",
+      "Controlla i punteggi e ritocca il colore con il valore più basso.",
     ],
-    playback: ['回放', 'Replay', '再生', '재생', 'Revoir', 'Abspielen', 'Repetir', 'Rever', "Xem lại", "İzle", "Putar", "回放", "Повтор", "Rivedi"],
+    playback: ['回放', 'Replay', '再生', '재생', 'Revoir', 'Abspielen', 'Repetir', 'Rever', "Xem lại", "Tekrar izle", "Putar ulang", "回放", "Повтор", "Rivedi"],
   };
   const I = window.BooplandI18n,
     F = window.BooplandFeed,
@@ -582,20 +599,21 @@
       scale,
     );
   }
-  const saveKey = 'boopland:' + slug + ':v1';
-  let book = { level: 0, stars: {}, list: [], draft: null },
-    blocked = false;
-  try {
-    let data = JSON.parse((F?.storage ?? localStorage).getItem(saveKey));
-    if (data && Array.isArray(data.list) && data.stars) Object.assign(book, data);
-  } catch {}
-  book.extra ??= {};
+  const session = window.BooplandAtelierSession({
+    slug, count, extraCount, colors: palette.length,
+    key: 'boopland:' + slug + ':v1',
+    storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+  });
+  const { book } = session;
+  let blocked = false;
   let special = !!book.draft?.special,
     level = F?.pick(count) ?? clamp(book.level | 0, 0, count - 1),
     free = false,
     S,
     U = {},
     history = [],
+    future = [],
+    beforeChange = null,
     active = null,
     stamp = 0,
     view = null,
@@ -608,28 +626,38 @@
     drawScale = 1,
     currentFrame = 0;
   const now = () => performance.now();
-  function persist() {
-    if (!S) return;
-    if (!free && !special) book.level = level;
-    book.draft = { level, free, special, S: clone(S), paletteIndex };
-    try {
-      (F?.storage ?? localStorage).setItem(saveKey, JSON.stringify(book));
-      blocked = false;
-    } catch {
-      blocked = true;
+  function persist(passive = false) {
+    if (!S || active !== null) return;
+    if (beforeChange) {
+      if ((free && beforeChange[2] !== level) ||
+          beforeChange[1] !== paletteIndex || JSON.stringify(beforeChange[0]) !== JSON.stringify(S)) {
+        history.push(beforeChange);
+        if (history.length > 48) history.shift();
+        future.length = 0;
+      }
+      beforeChange = null;
     }
+    const draft = { level, free, special, S: clone(S), paletteIndex };
+    blocked = !session.save(draft, history, future, passive);
+  }
+  // A free drawing can be based on a different board than a saved copy.
+  function checkpoint() {
+    return free ? [clone(S), paletteIndex, level] : [clone(S), paletteIndex];
   }
   function remember() {
-    history.push([clone(S), paletteIndex]);
-    if (history.length > 48) history.shift();
+    beforeChange ??= checkpoint();
   }
   function resume() {
     U = {};
+    keys.reset();
     if (app.resume) app.resume();
   }
-  function undo() {
-    if (!history.length) return;
-    [S, paletteIndex] = history.pop();
+  function travel(from, to) {
+    if (active !== null || !from.length || dialog.open || app.busy()) return;
+    to.push(checkpoint());
+    const entry = from.pop();
+    [S, paletteIndex] = entry;
+    if (free && entry.length === 3) level = entry[2];
     lastFlash = '';
     resume();
     commit();
@@ -643,15 +671,20 @@
         : (special ? '✧ ' : t('menu') + ' ') + (level + 1) + ' / ' + (special ? extraCount : count)) + ' ▾';
     $('branch').textContent = special ? t('regular') : '✦ ' + t('branch');
     $('points').textContent = free ? '✧' : stars((special ? book.extra : book.stars)[level] || 0);
-    $('session').textContent = F?.saveNote || '';
+    const note = F?.saveNote || (blocked ? window.BooplandI18n.t('common.sessionOnly') : '');
+    if ($('session').textContent !== note) $('session').textContent = note;
+    canvas.setAttribute('aria-description', t('keys'));
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = app.status?.() || '';
-    $('undo').disabled = !history.length;
+    const preview = app.busy();
+    $('undo').disabled = preview || !history.length;
+    $('redo').disabled = preview || !future.length;
+    $('reset').disabled = preview;
     $('main').textContent = t(app.button?.() || 'done');
     tools = app.tools?.() || [];
     const wrap = $('extras');
     if (wrap.children.length !== tools.length)
-      wrap.replaceChildren(...tools.map((_, i) => button('', () => tools[i]?.[1]())));
+      wrap.replaceChildren(...tools.map((_, i) => button('', () => { if (active === null) tools[i]?.[1](); })));
     tools.forEach(([key, _, on, disabled], i) => {
       let b = wrap.children[i];
       b.textContent = t(key);
@@ -681,20 +714,33 @@
   function cycle() {
     mutate(() => (paletteIndex = (paletteIndex + 1) % palette.length));
   }
-  function start(i = level, blank = false, recover = false, variant = false) {
+  function start(i, blank, variant, item) {
+    session.sync();
+    const prior = session.page(i, variant, blank);
     special = variant && !blank;
-    if (recover) i = clamp(book.draft?.level ?? i, 0, (special ? extraCount : count) - 1);
-    active = null;
-    history = [];
-    lastFlash = '';
-    level = i;
     free = blank;
-    paletteIndex = i % 5;
-    S = app.init();
-    if (recover && book.draft && book.draft.level === i && book.draft.free === blank) {
-      S = book.draft.S;
-      paletteIndex = book.draft.paletteIndex | 0;
+    level = prior?.draft.level ?? i;
+    active = beforeChange = null;
+    history = prior ? clone(prior.trail) : [];
+    future = prior ? clone(prior.redo) : [];
+    lastFlash = '';
+    paletteIndex = prior?.draft.paletteIndex ?? level % palette.length;
+    S = prior ? clone(prior.draft.S) : app.init();
+    if (item) {
+      remember();
+      level = item.level;
+      S = clone(item.S);
+      paletteIndex = item.paletteIndex;
     }
+    resume();
+    commit();
+  }
+  function reset() {
+    if (active !== null || app.busy()) return;
+    remember();
+    lastFlash = '';
+    paletteIndex = level % palette.length;
+    S = app.init();
     resume();
     commit();
   }
@@ -752,6 +798,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      keys.draw(keyRing);
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -772,27 +823,48 @@
       y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
     };
   }
+  // Roll back only the unfinished gesture. The undo and redo stacks belong
+  // to earlier completed edits and must survive cancellation and tab changes.
+  function abortGesture() {
+    if (active === null) return false;
+    const id = active;
+    active = null;
+    if (beforeChange) [S, paletteIndex] = beforeChange;
+    beforeChange = null;
+    lastFlash = '';
+    if (id >= 0 && canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    resume();
+    refresh();
+    request();
+    return true;
+  }
   function handle(e) {
-    if (active !== null && active !== e.pointerId) return;
-    if (e.type !== 'pointerdown' && active === null) return;
-    let { x, y } = eventPoint(e);
     if (e.type === 'pointerdown') {
-      if (e.button !== 0 || active !== null) return;
+      if (e.button !== 0 || active !== null || dialog.open || app.busy?.()) return;
       canvas.setPointerCapture(e.pointerId);
       active = e.pointerId;
       lastFlash = '';
+      remember();
+      const { x, y } = eventPoint(e);
       app.down?.(x, y);
-    } else if (active !== null) {
+    } else if (active === e.pointerId) {
+      if (e.type === 'pointercancel' || e.type === 'lostpointercapture') return abortGesture();
+      const { x, y } = eventPoint(e);
       if (e.type === 'pointermove') app.move?.(x, y);
       else {
         active = null;
-        app.up?.(x, y, e.type === 'pointercancel');
+        app.up?.(x, y, false);
         persist();
       }
-    }
+    } else return;
     refresh();
     request();
   }
+  window.addEventListener('blur', abortGesture);
+  window.addEventListener('pagehide', abortGesture);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) abortGesture();
+  });
   for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
     canvas.addEventListener(name, handle);
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
@@ -823,6 +895,7 @@
   function panel(title, redraw) {
     view = redraw;
     sheet.replaceChildren();
+    dialog.classList.toggle('help', redraw === help);
     let x = button('×', close, 'x');
     x.setAttribute('aria-label', t('close'));
     sheet.append(row(element('h2', title), x));
@@ -840,24 +913,26 @@
     }
   });
   function help() {
+    const old = dialog.open && sheet.querySelector('.instructions');
+    const progress = old ? old.scrollTop / max(1, old.scrollHeight - old.clientHeight) : 0;
+    const reading = old === document.activeElement;
     panel(t('help'), help);
-    sheet.append(element('p', t('desc')), element('p', t('guide')));
-    if (text.extra) sheet.append(element('p', t('extra')));
-    sheet.append(element('h2', t('branch')), element('p', t('rules')));
-    sheet.append(button(t('resume'), close, 'prime'));
+    const body = element('div', '', 'instructions');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', t('help'));
+    body.append(element('p', t('desc')), element('p', t('guide')));
+    if (text.extra) body.append(element('p', t('extra')));
+    body.append(element('h2', t('branch')), element('p', t('rules')), element('p', t('keys'), 'keys'));
+    sheet.append(body, button(t('resume'), close, 'prime'));
+    if (reading) body.focus({ preventScroll: true });
+    body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
   }
   function visit(i, variant, blank = false) {
-    if (i === level && variant === special && blank === free) return;
-    const key = variant ? 'extra' : blank ? 'free' : 'main';
-    book.folders ??= {};
-    book.folders[special ? 'extra' : free ? 'free' : 'main'] = clone(book.draft);
-    const prior = book.folders[key];
-    if (prior && prior.level === i) {
-      book.draft = prior;
-      start(i, blank, true, variant);
-    } else start(i, blank, false, variant);
+    if (i !== level || variant !== special || blank !== free) start(i, blank, variant);
   }
   function menu(variant = special) {
+    session.sync();
     const refreshMenu = () => menu(variant);
     panel(t(variant ? 'branch' : 'menu'), refreshMenu);
     const toggle = button(variant ? t('regular') : '✦ ' + t('branch'), () => menu(!variant), 'on');
@@ -874,18 +949,27 @@
         },
         i === level && !free && special === variant ? 'on' : '',
       );
+      if (i === level && !free && special === variant) b.setAttribute('aria-current', 'true');
       if (story && !variant && i && !book.stars[i - 1]) b.disabled = true;
-      b.append(element('small', stars((variant ? book.extra : book.stars)[i] || 0)));
+      const score = (variant ? book.extra : book.stars)[i] || 0;
+      const page = session.page(i, variant, false);
+      if (!score && (page?.trail.length || page?.redo.length)) {
+        b.classList.add('draft');
+        b.title = t('resume');
+        b.setAttribute('aria-label', t('resume') + ' · ' + (i + 1));
+      }
+      b.append(element('small', stars(score)));
       grid.append(b);
     }
     sheet.append(grid);
+    grid.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
     if (!story)
       sheet.append(
         button(
           t('free'),
           () => {
             close();
-            visit(book.folders?.free?.level ?? level, false, true);
+            visit(level, false, true);
           },
           'free',
         ),
@@ -946,6 +1030,7 @@
     persist();
   }
   function album() {
+    session.sync();
     panel(t('album'), album);
     const list = element('div', '', 'gallery');
     book.list.forEach((item, j) => {
@@ -972,23 +1057,13 @@
         ),
       );
   }
-  function inspect(j) {
-    const item = book.list[j];
-    panel(t('album'), () => inspect(j));
+  function inspect(j, item = book.list[j]) {
+    panel(t('album'), () => inspect(j, item));
     const reopen = button(
       t('revise'),
       () => {
         close();
-        special = !!item.special;
-        free = item.free;
-        level = item.level;
-        paletteIndex = item.paletteIndex;
-        S = clone(item.S);
-        history = [];
-        active = null;
-        lastFlash = '';
-        resume();
-        commit();
+        start(item.level, item.free, !!item.special, item);
       },
       'on',
     );
@@ -1037,7 +1112,8 @@
       () => {
         if (!free && last && level === limit - 1) return menu();
         close();
-        start(free ? level : (level + 1) % limit, free, false, special);
+        if (free) reset();
+        else visit((level + 1) % limit, special);
       },
       'prime',
     );
@@ -1625,17 +1701,16 @@
         const b = button(
           (at >= 0 ? '★ ' : '☆ ') + t('four') + ' ' + picks.length + ' / 4',
           () => {
-            if (at >= 0) picks.splice(at, 1);
-            else {
-              picks.unshift(item);
-              if (picks.length > 4) picks.pop();
-            }
-            persist();
-            inspect(j);
+            blocked = !session.choose(item, at < 0, new Date().toDateString());
+            inspect(j, item);
           },
           at >= 0 ? 'on' : '',
         );
-        return [b, button(t('playback'), () => review(item))];
+        return [
+          b,
+          ...(blocked || F ? [element('small', t('local'))] : []),
+          button(t('playback'), () => review(item)),
+        ];
       },
       draw,
       step(dt) {
@@ -1647,6 +1722,14 @@
         const p = S.lines.at(-1)[1].at(-1);
         if (!p || p[2] >= (S.pen ? 13 : 51)) return false;
         add(cx + p[0], cy + p[1]);
+        return true;
+      },
+      busy: () => !!(U.replay),
+      cursor: () => ({ point: [cx, cy] }),
+      key(k) {
+        const i = Number(k) - 1;
+        if (i < 0 || i > 2 || !Number.isInteger(i)) return false;
+        useTool(i);
         return true;
       },
       down(x, y) {
@@ -1760,20 +1843,40 @@
       },
     };
   })();
-  $('pick').onclick = () => menu();
-  $('branch').onclick = () => menu(!special);
-  $('help').onclick = help;
-  $('gallery').onclick = album;
-  $('undo').onclick = undo;
-  $('reset').onclick = () => {
-    if (active === null) {
-      let old = clone(S),
-        colour = paletteIndex;
-      start(level, free, false, special);
-      history.push([old, colour]);
+  $('pick').onclick = () => { if (active === null) menu(); };
+  $('branch').onclick = () => { if (active === null) menu(!special); };
+  $('help').onclick = () => { if (active === null) help(); };
+  $('gallery').onclick = () => { if (active === null) album(); };
+  $('undo').onclick = () => travel(history, future);
+  $('redo').onclick = () => travel(future, history);
+  $('reset').onclick = reset;
+  const useTool = i => $('extras').children[i]?.click();
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 12, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.8);
+    label(x, y + 0.5, String(key), 17, selected ? '#fff9e6' : ink);
+  }
+  function keyRing(x, y, pressed, r = 10) {
+    circle(x, y, r, null, '#fff9e6', 6);
+    circle(x, y, r, null, pressed ? red : ink, 2.6);
+    if (pressed) dot(x, y, 2.8, red);
+  }
+  const keys = window.BooplandDrawingKeys({
+    app, canvas, dialog, sheet, request, view: () => view?.(),
+    active: () => active, abort: abortGesture, main: $('main'),
+    begin(x, y) {
+      active = -1;
+      lastFlash = '';
+      remember();
+      app.down?.(x, y);
       refresh();
-    }
-  };
+      request();
+    },
+    finish(x, y) {
+      active = null;
+      app.up?.(x, y, false);
+      commit();
+    },
+  });
   $('main').onclick = () => {
     if (active === null) {
       lastFlash = '';
@@ -1784,12 +1887,12 @@
   };
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    keys.redrawDialog();
     request();
   });
-  window.addEventListener('pagehide', persist);
+  window.addEventListener('pagehide', () => persist(true));
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) persist();
+    if (document.hidden) persist(true);
     else {
       stamp = 0;
       request();
@@ -1800,6 +1903,6 @@
     request();
   });
   new ResizeObserver(fit).observe($('stage'));
-  start(level, !!book.draft?.free, true, special);
+  start(book.draft?.level ?? level, !!book.draft?.free, special);
   fit();
 })();

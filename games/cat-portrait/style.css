@@ -1,12 +1,13 @@
 *{box-sizing:border-box}
 :root{--ink:#4b4338;--green:#486444;--line:#d0bfa1;--paper:#fffdf5;--hand:KaiTi,STKaiti,"Kaiti SC",Georgia,serif}
+:root:is(:lang(ru), :lang(tr), :lang(fr), :lang(es), :lang(pt-BR)){--hand:Georgia,serif}
 body{margin:0;background:#f5f1e7;color:var(--ink);font:16px/1.4 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;user-select:none}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.68' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.08' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
 [hidden]{display:none!important}
 button,a{display:inline-flex;align-items:center;justify-content:center;color:var(--green);text-decoration:none;font:inherit;font-weight:600;min-height:44px;min-width:44px;background:none;border:0;border-radius:16px;padding:0;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,transform .13s}
 button:focus-visible,a:focus-visible{outline:3px solid #c5723a;outline-offset:1px}
 button:disabled{cursor:default;opacity:.68}
-@media(hover:hover){button:not(:disabled):hover,a:hover{background-color:#e3e3d3;transform:translateY(-2px)}}
+@media(hover:hover){button:not(:disabled):hover,a:hover{background-color:#e3e3d3;}}
 button:not(:disabled):active,a:active{transform:scale(.94)}
 svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
 main,#veil{--pad:clamp(8px,1.8vmin,24px);padding:max(var(--pad),env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) max(var(--pad),env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left))}
@@ -117,6 +118,7 @@ main{height:min(100dvh,730px);grid-template-rows:auto auto minmax(0,1fr);grid-te
 @media(max-height:600px) and (min-aspect-ratio:11/10){
 .deck{gap:5px}
 }
+:lang(ru) #book{padding-inline:6px;font-size:15px;gap:4px}
 .timer,#book span{white-space:nowrap}
 :lang(de) h1{hyphens:auto}
 @media(max-width:360px),(max-height:530px) and (max-width:840px){
@@ -128,3 +130,4 @@ main{height:min(100dvh,730px);grid-template-rows:auto auto minmax(0,1fr);grid-te
 :lang(de) h1{font-size:13px;letter-spacing:-.4px}
 main{grid-template-columns:minmax(0,1fr) 278px}
 }
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }

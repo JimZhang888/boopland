@@ -5,10 +5,14 @@
   const t = (key, values) => I.t('backgammon.' + key, values);
   const $ = id => document.getElementById(id);
   const SAVE_KEY = 'boopland-backgammon-v1';
+  if (!window.BooplandBook || !window.BooplandProgress) return;
+  const saves = window.BooplandBook(key => key === SAVE_KEY + '-book' ? {
+    sets: ['solved'], groups: [['level'], ['records', 'active', 'id', 'state']]
+  } : {});
   let match = E.createMatch(), selected = null, hinted = null, timer = null, modalMode = null;
   let saveNote = '', action = null, pathKey = '', pathCache = [], pathMatch=null, pathsNow=[], movesNow=[];
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
+    const raw = saves.getItem(SAVE_KEY);
     if (raw) {
       const restored = E.restore(raw);
       if (restored) { match = restored; saveNote = 'saveRestored'; }
@@ -31,7 +35,7 @@
           (m.to==='off'||Number.isInteger(m.to)) && (m.from==='bar'||Number.isInteger(m.from))));
   }
   try {
-    const data=localStorage.getItem(BOOK);
+    const data=saves.getItem(BOOK);
     const book=data && data.length<1800000 && JSON.parse(data);
     if(book){
       if([0,1,2].includes(book.level)) level=book.level;
@@ -43,9 +47,13 @@
       } else if(records.length) matchId++;
     }
   } catch { /* Notebook damage cannot invalidate a match. */ }
+  function wroteSlot() {
+    if (saveNote === 'saveUnavailable' && !window.BooplandStorage?.saveNote) saveNote = '';
+  }
   function saveBook(){
     try {
-      localStorage.setItem(BOOK,JSON.stringify({level,records,solved,active,id:matchId,state:signature(suspended?.match||match)}));
+      saves.setItem(BOOK,JSON.stringify({level,records,solved,active,id:matchId,state:signature(suspended?.match||match)}));
+      wroteSlot();
     } catch {saveNote='saveUnavailable';}
   }
   function record(m,score){
@@ -63,7 +71,7 @@
   const moveText = move => t('moveLabel', { from: pointName(move.from), to: pointName(move.to), die: move.die });
   function save() {
     if(drill!==null) return;
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify(match)); }
+    try { saves.setItem(SAVE_KEY, JSON.stringify(match)); wroteSlot(); }
     catch { saveNote = 'saveUnavailable'; }
   }
   function paths() {
@@ -453,6 +461,7 @@
       bar.title = bar.getAttribute('aria-label');
       bar.classList.toggle('selectable', p === 0 && human && moves.some(m => m.from === 'bar'));
       bar.disabled = p === 1 || !human || !moves.some(m => m.from === 'bar');
+      if (p === 0) bar.setAttribute('aria-pressed', String(selected === 'bar'));
       off.textContent = t('offLabel', { player: playerName(p), n: match.position.off[p] });
       const canOff = p === 0 && human && selected !== null && moves.some(m => m.from === selected && m.to === 'off');
       off.classList.toggle('destination', canOff);

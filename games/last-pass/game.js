@@ -2,12 +2,37 @@
 'use strict';
 const L=LastPass, $=id=>document.getElementById(id), tr=k=>BooplandI18n.t('lastPass.'+k);
 const canvas=$('pitch'),ctx=canvas.getContext('2d'),paper=document.createElement('canvas');
+if(!window.BooplandProgress)return;
+const localProgress=window.BooplandProgress({
+  merge(next,other,before){
+    for(let i=0;i<L.boards.length;i++){
+      const a=next.best[i],b=other.best?.[i];
+      if(!validResult(b,i))continue;
+      if(a&&(a.stars>b.stars||a.stars===b.stars&&a.game.moves.length<=b.game.moves.length))continue;
+      next.best[i]=b;
+    }
+    if(Number.isSafeInteger(other.cups))next.cups=other.cups+Math.max(0,next.cups-(before.cups||0));
+    if(!next.game?.cup&&JSON.stringify(next.cup)===JSON.stringify(before.cup??null)&&validCup(other.cup)){
+      next.cup=other.cup;
+      next.season=other.season;
+    }
+  }
+});
 const ink=PitchInk(ctx), key='boopland-last-pass-v1', dialog=document.querySelector('dialog');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let db={best:{},cur:0,cups:0,season:0,cup:null,game:null};
 try{
-  const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
-  if(data?.best&&Number.isInteger(data.cur)&&L.boards[data.cur])db={...db,...data};
+  const data=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(key));
+  if(data&&typeof data==='object'){
+    if(Number.isInteger(data.cur)&&L.boards[data.cur])db.cur=data.cur;
+    for(const k of ['cups','season'])if(Number.isSafeInteger(data[k])&&data[k]>=0)db[k]=data[k];
+    for(let i=0;i<L.boards.length;i++){
+      const row=data.best?.[i];
+      if(validResult(row,i))db.best[i]=row;
+    }
+    if(validCup(data.cup))db.cup=data.cup;
+    if(validGame(data.game)&&(!data.game.cup||data.game.index===db.cup?.order[db.cup.leg]))db.game=data.game;
+  }
 }catch{}
 const cleared=()=>Object.keys(db.best).length;
 const rank=()=>[3,9,16].filter(n=>cleared()>=n).length;
@@ -18,10 +43,33 @@ let state,game,history=[],paths={},lob=false,drag=null,mode='',movie=null,notice
 function save(){
   db.game=game;
   if(game.cup&&db.cup&&!db.cup.done)db.cup.game=game;
-  try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(db))}catch{}
+  try{(window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify(db))}catch{}
 }
 function fresh(index,cup=false){
   return {index,cup,rank:rank(),mirror:cup&&(db.cup.leg+db.season)%2===1,moves:[]};
+}
+function validResult(row,i){
+  return row?.game?.index===i&&!row.game.cup&&[1,2,3].includes(row.stars)&&validGame(row.game,row.stars);
+}
+function validGame(record,stars){
+  if(!Number.isInteger(record?.index)||!L.boards[record.index]||![0,1,2,3].includes(record.rank??0)||
+    !Array.isArray(record.moves)||record.moves.length>5)return false;
+  for(const m of record.moves){
+    if(!Number.isInteger(m?.to)||m.to< -1)return false;
+    if(m.to===-1&&(!Number.isFinite(m.x)||m.x<0||m.x>400||!Number.isFinite(m.bend??0)))return false;
+    if(!Object.values(m.paths||{}).every(a=>Array.isArray(a)&&a.length<=110&&
+      a.every(p=>Number.isFinite(p?.x)&&Number.isFinite(p?.y))))return false;
+  }
+  try{
+    const replay=rebuild(record);
+    return stars==null||replay.current.result==='goal'&&replay.log.at(-1)?.stars===stars;
+  }catch{return false}
+}
+function validCup(cup){
+  return !!cup&&[0,1,2,3].includes(cup.leg)&&[0,1,2].includes(cup.retries)&&
+    ['','lost','win'].includes(cup.done)&&Array.isArray(cup.order)&&cup.order.length===4&&
+    cup.order.every(i=>Number.isInteger(i)&&L.boards[i])&&cup.game?.cup===true&&
+    cup.game.index===cup.order[cup.leg]&&validGame(cup.game);
 }
 function rebuild(record){
   let current=L.level(record.index,record.rank,record.mirror);
@@ -267,24 +315,31 @@ canvas.onpointerup=e=>{
   notify('run')
 };
 canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null;request()};
-document.addEventListener('visibilitychange',()=>{
+function suspend(){
   drag=null;last=0;
-  if(document.hidden&&movie)movie.paused=true;
-  if(!document.hidden)refresh();
-});
+  if(movie)movie.paused=true;
+}
+window.addEventListener('blur',suspend);
+window.addEventListener('focus',refresh);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else refresh()});
 window.addEventListener('pagehide',save);
 function fit(){
   const b=canvas.getBoundingClientRect(),ratio=Math.min(2.5,window.devicePixelRatio||1);
-  canvas.width=paper.width=Math.round(b.width*ratio);
-  canvas.height=paper.height=Math.round(b.height*ratio);
+  const w=Math.round(b.width*ratio),h=Math.round(b.height*ratio);
+  if(!w||!h||canvas.width===w&&canvas.height===h&&paper.width===w&&paper.height===h)return;
+  canvas.width=paper.width=w;canvas.height=paper.height=h;
   const pc=paper.getContext('2d');pc.setTransform(paper.width/400,0,0,paper.height/480,0,0);PitchInk(pc).pitch();
-  drag=null;request()
+  drag=null;paint(performance.now(),0,true)
 }
 function request(){if(!raf)raf=requestAnimationFrame(draw)}
 function draw(now){
   raf=0;
   if(document.hidden||dialog.open)return;
   const dt=last?Math.min(now-last,60):0;last=now;
+  paint(now,dt)
+}
+// Resize can run with a sheet open. Repaint the same instant without advancing play.
+function paint(now,dt,resizing=false){
   ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(paper,0,0);ctx.setTransform(canvas.width/400,0,0,canvas.height/480,0,0);
   if(movie){
     const {t,n}=movie.clips[0];
@@ -294,7 +349,7 @@ function draw(now){
       active:st.us.map((p,i)=>L.dist(t.frames[0].us[i],p)>2),kicker:t.frames[0].owner,
       kick:Math.max(0,1-Math.abs(fi-t.pre)/9)*1.45,dive:fi>t.pre+12&&t.frames.at(-1).result!=='plan'&&st.ball.y<135,
       tail:t.frames.slice(Math.max(t.pre,fi-8),fi).map(k=>k.ball)});
-    if(movie.paused)return;
+    if(movie.paused||resizing)return;
     if(movie.clock>n+(t.state.result==='goal'?15:4)){
       movie.clips.shift();movie.clock=0;
       if(!movie.clips.length)finish()
@@ -313,7 +368,7 @@ function draw(now){
   }else if(!game.cup&&state.result==='plan'&&!game.moves.length&&!Object.keys(paths).length&&!db.best[game.index]&&game.index<2){
     fx.hint=game.index===0?{x:263,y:54}:{x:299,y:210};
     fx.pulse=Math.sin(now/340);
-    if(!reduced.matches)request()
+    if(!resizing&&!reduced.matches)request()
   }
   ink.paint(state,{paths:projected},fx)
 }

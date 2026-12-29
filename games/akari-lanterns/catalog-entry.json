@@ -35,15 +35,15 @@
     },
     "vi": {
       "title": "Ô đèn lồng",
-      "description": "Đèn sáng mọi góc xung quanh tường. Thử ý tưởng, theo dõi suy luận và lặp lại các bước trong 60 câu đố cộng với một thử thách hàng ngày."
+      "description": "Đặt đèn giấy để chiếu sáng mọi ô theo hàng và cột, tránh các bức tường. Thử vị trí, suy luận và xem lại từng bước qua 60 màn và đề hằng ngày."
     },
     "tr": {
       "title": "Fener kareleri",
-      "description": "Duvarların etrafındaki her kareyi aydınlatın. 60 puzzle ve günlük bir zorlukta fikirler deneyin, çıkarımlar yapın ve hareketleri tekrarlayın."
+      "description": "Duvarları hesaba katarak kâğıt fenerlerle her satır ve sütunu aydınlat. 60 bölümde ve günlük soruda denemeler yap, adım adım düşün ve çözümünü incele."
     },
     "id": {
       "title": "Petak Lentera",
-      "description": "Nyalakan setiap kotak di sekitar dinding. Coba ide, ikuti deduksi dan replay gerakan dalam 60 teka-teki plus tantangan sehari-hari."
+      "description": "Letakkan lentera agar cahaya mendatar dan tegak menerangi tiap petak tanpa menembus dinding. Uji dugaan dan tinjau langkahmu di 60 level serta tantangan harian."
     },
     "zh-TW": {
       "title": "燈影方格",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Клетки с фонарями",
-      "description": "Освещайте каждый квадрат вокруг стен. Попробуйте свои идеи, следуйте выводам и повторяйте ход в 60 головоломках плюс ежедневный вызов."
+      "description": "Расставьте фонари, чтобы осветить все клетки по горизонтали и вертикали с учётом стен. Пробуйте варианты и проверяйте рассуждения на 60 уровнях и в задаче дня."
     },
     "it": {
       "title": "Griglia di lanterne",
-      "description": "Illumina ogni quadrato intorno alle pareti. Prova idee, segui deduzioni e rigioca mosse in 60 puzzle più una sfida giornaliera."
+      "description": "Posiziona le lanterne per illuminare ogni casella in orizzontale e verticale tenendo conto dei muri. Prova le ipotesi e rivedi i passaggi in 60 livelli e nella sfida del giorno."
     }
   },
   "cover": "./games/akari-lanterns/cover-art-v2.webp"

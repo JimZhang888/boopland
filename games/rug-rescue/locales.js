@@ -10,36 +10,36 @@
     'es': ["Alfombras suaves","Álbum de alfombras","Arrastra para extender la espuma","Frota hasta que la espuma quede blanca","Retira el agua sucia con la rasqueta","Desliza para ver el antes y el después","Espuma","Cepillo","Rasqueta","¡Como nueva!","Repetir","Siguiente","Cerrar","Sin lavar","Lavados · {n}","Osito y miel","Jardín de fresas","Margarita feliz","Ballena y burbujas","Zorro de otoño","Conejo lunar","Antes","Después","¡Una abeja!","¡Un caracol hambriento!","¡Una mariquita!","¡Un pececito!","¡Una bellota escondida!","¡Despertó una estrella!","¡Las seis están limpias!"],
     'pt-BR': ["Tapetes fofinhos","Álbum de tapetes","Arraste para espalhar a espuma","Esfregue até a espuma ficar branca","Passe o rodo para tirar a água suja","Deslize para ver o antes e o depois","Espuma","Escova","Rodo","Tudo limpinho!","Lavar de novo","Próximo","Fechar","Por lavar","Lavagens · {n}","Urso e mel","Jardim de morangos","Margarida feliz","Baleia e bolhas","Raposa de outono","Coelho lunar","Antes","Depois","Uma abelhinha!","Um caracol faminto!","Uma joaninha!","Um peixinho!","Uma bolota escondida!","Uma estrela acordou!","Os seis tapetes estão limpos!"],
     "vi": [
-      "Giặt thảm thơm", "Album Rug", "Kéo để phủ lên thảm bằng bọt", "Cọ cho đến khi nước bọt trở nên trắng", "Chóa nước bẩn đi", "Chuyển để xem trước và sau",
-      "Bột", "Chổi", "Đồ rác", "Tất cả đều sạch!", "Rửa lại đi", "Đồ tiếp theo", "Đóng", "Không rửa sạch", "Rửa · {n}", "Gấu mật ong", "Vườn Berry", "Cười lên",
-      "Cá voi bong bóng", "Fox mùa thu", "Thỏ Mặt Trăng", "Trước", "Sau", "Một con ong nhỏ!", "Một con ốc đói!", "Một con bọ cánh cứng trên cánh hoa!", "Một con cá nhỏ!",
-      "Một cây đậu ẩn chứa!", "Một ngôi sao ngủ quên!", "Tất cả sáu cái thảm đều sạch!"
+      "Giặt thảm", "Sổ mẫu thảm", "Nhấn giữ và kéo để phun bọt lên khắp thảm", "Chải qua lại đến khi bọt trắng hẳn", "Đẩy cây gạt để gạt hết nước bẩn", "Kéo qua lại để xem trước và sau khi giặt",
+      "Phun bọt", "Chải", "Gạt nước", "Sạch rồi!", "Giặt lại", "Thảm khác", "Đóng", "Chưa giặt", "Đã giặt {n} lần", "Gấu mật ong", "Vườn dâu", "Cúc cười",
+      "Cá voi thổi bóng", "Cáo mùa thu", "Thỏ ngủ trên trăng", "Trước", "Sau", "Tìm thấy ong rồi!", "Ốc sên đến ăn vụng!", "Bọ rùa trên cánh hoa!", "Cá con bơi ra rồi!",
+      "Có một quả sồi ẩn ở đây!", "Ngôi sao thức dậy rồi!", "Cả 6 tấm thảm đều sạch rồi!"
     ],
     "tr": [
-      "Halı yıkama", "Albüm", "Halı köpükle kaplamak için çek", "Köpük beyaz olana kadar sürtün", "Kirli suyu süpür", "Önce ve sonra görmek için kaydır",
-      "Köpük", "Broşür", "Atık su yıkama", "Her şey temiz!", "Tekrar yıka", "Bir sonraki halı", "Kapat", "Yıkanmamış", "Yıkar · {n}", "Bal Ayı", "Çilek bahçesi",
-      "Gülümse", "Balon balinası", "Sonbahar Tilki", "Ay Tavşanı", "Önce", "Sonra", "Küçük bir arı!", "Aç bir salyangoz!", "Yaprak üzerinde bir kızılcık!", "Küçük bir balık!",
-      "Gizli bir maden!", "Uyuyan bir yıldız!", "Altı halı temiz!"
+      "Halı yıkama", "Halı albümü", "Basılı tutup sürükleyerek halıyı köpükle kapla", "Köpük beyazlaşana kadar ileri geri fırçala", "Çekçekle kirli suyu sıyır", "Öncesi ve sonrası için sağa sola sürükle",
+      "Köpük", "Fırça", "Çekçek", "Her şey temiz!", "Tekrar yıka", "Sıradaki", "Kapat", "Yıkanacak", "Yıkama · {n}", "Bal ayısı", "Çilek bahçesi",
+      "Gülen papatya", "Baloncuklu balina", "Sonbahar tilkisi", "Aydaki tavşan", "Önce", "Sonra", "Arıyı buldun!", "Aç bir salyangoz!", "Taç yaprakta uğur böceği!", "Minik balık çıktı!",
+      "Bir meşe palamudu saklı!", "Yıldız uyandı!", "Altı halı da tertemiz!"
     ],
     "id": [
-      "Cuci Karpet", "Album Rug", "Seret untuk menutupi karpet dengan busa", "Gosok sampai air menjadi putih", "Sapu air kotor", "Slide untuk melihat sebelum dan setelah",
-      "Bubbles", "Berus", "Sikat", "Semua bersih!", "Cuci lagi", "Karpet berikutnya", "Tutup", "Tidak dicuci", "Washes · {n}", "Beruang madu", "Strawberry Fields",
-      "Tersenyum", "Paus Gelembung", "Fox musim gugur", "Kelinci bulan", "Sebelum", "Setelah", "Sebuah lebah kecil!", "Siput lapar!", "Sebuah kupu-kupu di sebuah kelopak!",
-      "Ikan kecil!", "Sebuah acorn tersembunyi!", "Bintang yang tertidur!", "Enam karpet bersih!"
+      "Cuci Karpet", "Album karpet", "Tekan dan geser untuk menyemprotkan busa ke seluruh karpet", "Sikat bolak-balik hingga busa memutih", "Dorong penyeka untuk membuang air kotor", "Geser ke kiri dan kanan untuk melihat perbedaannya",
+      "Busa", "Sikat", "Penyeka", "Semua bersih!", "Cuci lagi", "Karpet berikutnya", "Tutup", "Belum dicuci", "Dicuci {n} kali", "Beruang madu", "Kebun stroberi",
+      "Daisy tersenyum", "Paus dan gelembung", "Rubah musim gugur", "Kelinci di bulan", "Sebelum", "Setelah", "Ketemu lebah kecil!", "Siput lapar datang!", "Kumbang koksi di mahkota bunga!",
+      "Ikan kecil muncul!", "Ada biji ek tersembunyi!", "Bintangnya bangun!", "Keenam karpet sudah bersih!"
     ],
     "zh-TW": ["地毯洗香香","絨毯圖冊","按住拖曳，噴滿泡沫","來回刷，把泡沫刷白","推著刮板，颳走汙水","左右拖曳，看看清洗前後","噴泡沫","刷一刷","刮汙水","洗乾淨啦","再洗一次","下一張","關閉","待清洗","洗過 {n} 次","蜂蜜小熊","草莓花園","雛菊笑臉","吹泡泡的鯨","秋日小狐","月亮睡兔","洗前","洗後","找到小蜜蜂了","蝸牛來偷吃啦","花瓣上有瓢蟲","小魚游出來了","藏著一顆橡果","星星醒了","六張都洗好啦"],
     "ru": [
-      "Стирка ковров", "Альбом Rug", "Перетащите, чтобы покрыть ковровый покрытие в пену", "Скраб до тех пор, пока пена не станет белой", "Убираем грязную воду",
-      "Слайд, чтобы увидеть до и после", "Пена", "Кисть", "Ракетка", "Все чисто!", "Смочить снова", "Следующий ковер", "Закрыть", "Немытые", "Умывания · {n}",
-      "Медведь медовый", "Берри-Гарден", "Солнечная Дейзи", "Пузырьковые киты", "Осенняя лисица", "Лунный зайчик", "До", "После", "Маленькая пчела!", "Голодная улитка!",
-      "Бородавка на лепестке!", "Рыбачка!", "Скрытый желудок!", "Сонная звезда!", "Все шесть ковров чисты!"
+      "Чистим ковры", "Альбом ковров", "Зажми и веди, чтобы покрыть ковёр пеной", "Три щёткой, пока пена не побелеет", "Сгони грязную воду скребком",
+      "Води влево и вправо, чтобы сравнить до и после", "Пена", "Щётка", "Скребок", "Всё чисто!", "Ещё раз", "Следующий", "Закрыть", "Не вычищен", "Чисток · {n}",
+      "Мишка и мёд", "Клубничный сад", "Улыбка ромашки", "Кит и пузыри", "Осенняя лисица", "Лунный зайчик", "До", "После", "Вот и пчёлка!", "Голодная улитка!",
+      "На лепестке божья коровка!", "Выплыла рыбка!", "Здесь спрятан жёлудь!", "Звёздочка проснулась!", "Все шесть ковров чистые!"
     ],
     "it": [
-      "Lava i tappeti", "Album di Rug", "Trascinare per coprire il tappeto in schiuma", "Scrub fino a quando le schiume diventano bianche", "Spazza via l'acqua sporca",
-      "Fai scorrere per vedere prima e dopo", "Schiuma", "Pennello", "Raschiatutto", "Tutto pulito!", "Lavare di nuovo", "Il prossimo tappeto", "Chiudi", "Non lavato",
-      "Lavaggi · {n}", "Orso del miele", "Berry giardino", "Foto di Sunny Daisy", "Balena che soffia bolle", "Volpe d'autunno", "Coniglio sulla Luna", "Prima",
-      "Dopo", "Una piccola ape!", "Una lumaca affamata!", "Una coccinella su un petalo!", "Un pesce piccolo!", "Una ghianda nascosta!", "Una stella addormentata!",
-      "Tutti i sei tappeti sono puliti!"
+      "Lava i tappeti", "Album dei tappeti", "Tieni premuto e trascina per coprire il tappeto di schiuma", "Strofina finché la schiuma non diventa bianca", "Spingi via l’acqua sporca con il tiracqua",
+      "Trascina a destra e a sinistra per vedere il prima e il dopo", "Schiuma", "Spazzola", "Tiracqua", "Tutto pulito!", "Lava di nuovo", "Altro tappeto", "Chiudi", "Da lavare",
+      "Lavaggi · {n}", "Orso del miele", "Giardino di fragole", "Margherita sorridente", "Balena e bolle", "Volpe d’autunno", "Coniglio sulla Luna", "Prima",
+      "Dopo", "Ecco un’ape!", "Una lumaca affamata!", "Una coccinella sul petalo!", "Ecco un pesciolino!", "C’è una ghianda nascosta!", "La stella si è svegliata!",
+      "Tutti e sei i tappeti sono puliti!"
     ]
   };
   const dictionary = {};

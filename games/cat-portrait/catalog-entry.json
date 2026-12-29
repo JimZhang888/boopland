@@ -13,11 +13,11 @@
     "de": {"title":"Katzenfotostudio","description":"Wackle mit der Feder oder läute das Glöckchen. Drück ab, wenn alle Katzen in die Kamera schauen."},
     "es": {"title":"Estudio felino","description":"Agita una pluma o un cascabel y haz la foto cuando todos los gatos miren a cámara."},
     "pt-BR": {"title":"Estúdio felino","description":"Balance a pena ou o guizo e tire a foto quando todos os gatos olharem para a câmera."},
-    "vi": {"title":"Tiệm ảnh mèo","description":"Đánh lông hay đánh chuông. Bắt được khoảnh khắc mỗi con mèo nhìn về phía anh."},
-    "tr": {"title":"Kedi fotoğrafçısı","description":"Tüy sallıyor ya da çan çalıyor. Her kedi yavrusunun sana baktığı anları yakala."},
-    "id": {"title":"Studio Foto Kucing","description":"Bergetar bulu atau menggerakkan lonceng. Tangkap saat setiap kucing melihat ke arahmu."},
+    "vi": {"title":"Tiệm ảnh mèo","description":"Vẫy lông vũ, rung chuông nhỏ rồi chụp ảnh cả nhà khi mọi chú mèo đều nhìn vào máy."},
+    "tr": {"title":"Kedi fotoğrafçısı","description":"Tüyü salla, zili çal ve tüm kediler objektife bakarken aile fotoğrafını çek."},
+    "id": {"title":"Studio Foto Kucing","description":"Goyangkan bulu, bunyikan lonceng dan ambil foto keluarga saat semua kucing menatap kamera."},
     "zh-TW": {"title":"貓咪照相館","description":"晃晃羽毛，搖響小鈴，趁貓咪們都看鏡頭拍張全家福。"},
-    "ru": {"title":"Кошачья фотостудия","description":"Размахивай пером или тряси колокольчиком. Поймать момент каждый котенок смотрит ваш путь."},
-    "it": {"title":"Fotografo di gatti","description":"Agitare una piuma o scuotere una campana. Cattura il momento in cui ogni gattino guarda verso di te."}
+    "ru": {"title":"Кошачья фотостудия","description":"Помаши пером, позвони в колокольчик и сними всю кошачью семью, когда все посмотрят в объектив."},
+    "it": {"title":"Fotografo di gatti","description":"Agita la piuma, suona il campanello e scatta un ritratto di famiglia quando tutti i gatti guardano l’obiettivo."}
   }
 }

@@ -6,9 +6,22 @@
   const $ = id => document.getElementById(id);
   const t = (key, values) => I.t('mancala.' + key, values);
   const SAVE_KEY = 'boopland-mancala-v1';
+  if (!window.BooplandBook || !window.BooplandProgress) return;
+  const saves = window.BooplandBook(key => key === SAVE_KEY ? {
+    merge(next, other) {
+      // A previous day's board can finish without replacing today's match.
+      if (next.mode === 'daily' && other.mode === 'daily' &&
+          next.index !== other.index && other.index === dailyIndex()) {
+        delete next.assisted;
+        Object.assign(next, other);
+      }
+    }
+  } : {
+    merge(next, other, before, { records }) { records(next, other, 'max'); }
+  });
   let storageOK = true, badSave = false, saved = null;
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
+    const raw = saves.getItem(SAVE_KEY);
     if (raw !== null) { saved = E.restore(raw); badSave = !saved; }
   } catch { storageOK = false; }
   let match = saved || E.createMatch();
@@ -72,7 +85,7 @@
   let fromMenu = false, fromBook = false, confirmation;
   let cue = () => t('movePrompt');
   try {
-    const data = JSON.parse(localStorage.getItem(MARKS) || '{}');
+    const data = JSON.parse(saves.getItem(MARKS) || '{}');
     marks = Object.fromEntries(Object.entries(data).filter(([k,v]) => /^(study|daily)\d+$/.test(k) && [1,2].includes(v)));
   } catch { marks = {}; }
   function save() {
@@ -82,8 +95,8 @@
       marks[key] = Math.max(marks[key] || 0, match.assisted ? 1 : 2);
     }
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify(match));
-      if (E.study(match)) localStorage.setItem(MARKS, JSON.stringify(marks));
+      saves.setItem(SAVE_KEY, JSON.stringify(match));
+      if (E.study(match)) saves.setItem(MARKS, JSON.stringify(marks));
       storageOK = true; badSave = false;
     } catch { storageOK = false; }
   }
@@ -271,7 +284,7 @@
     const scores = E.standings(match), done = E.complete(match);
     const verdict = winner => winner===2 ? t('tie') : t('winner',{side:owner(winner)});
     $('result-title').textContent = study ? solved() ? medal(match.assisted?1:2)+' '+t('met') : t('miss',{n:match.target-game.board[6]}) :
-      season() ? verdict(game.winner) : t(['win','lose','tie'][game.winner]);
+      season() ? verdict(game.winner)+' · '+t('roundLabel',{round:match.round,total:E.totalRounds(match)}) : t(['win','lose','tie'][game.winner]);
     $('result-score').textContent = game.board[6]+' : '+game.board[13];
     $('result-caption').textContent = lastEvent ? describe(lastEvent)+' '+sweep(lastEvent) : t('endCaption');
     $('round-results').replaceChildren(...scores.results.map((r,i) => {
@@ -487,6 +500,7 @@
     else { cue = match.game.moves ? () => t('resumed') : initialCue; closeDialogs(); }
   }
   $('resume').onclick = resume;
+  window.BooplandDay?.onChange(() => { if ($('menu-dialog').open) renderMenu(); });
   $('menu').onclick = $('result-menu').onclick = () => { review = null; openDialog('menu-dialog'); };
   $('help').onclick = $('menu-help').onclick = () => { fromMenu = $('menu-dialog').open; openDialog('help-dialog'); };
   $('level').onchange = $('mode').onchange = renderMenu;

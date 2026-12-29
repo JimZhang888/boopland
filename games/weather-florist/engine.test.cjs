@@ -163,3 +163,22 @@ test('opening week with all favorites advances with stock and can be retried exa
   assert.deepEqual(F.rewind(s,true),initial)
   assert.deepEqual(F.replay(s.journal),s)
 })
+test('invalid cart, pencil note and ticket never replay or erase a confirmed sale',()=>{
+  const s=F.start(), cart=[4,3,0,0,0];
+  const broken=F.restoreDraft(s,{cart:[0,null,0,0,0],plan:[['booked',1],null]});
+  assert.equal(broken.repaired,true);
+  assert.deepEqual(broken.cart,F.empty());
+  assert.deepEqual(broken.plan,[['booked',1]]);
+  assert.equal(F.open(s,cart),null);
+  assert.equal(F.serve(s,'1-1'),null);
+  const good={ticket:s.orders[0].id,accent:s.orders[0].accent,plan:[]};
+  const before=structuredClone(s);
+  assert.equal(F.restoreDraft(s,good).repaired,false);
+  for(const bad of [{ticket:'none'},{accent:8},{accent:(good.accent+1)%5}]) {
+    const draft=F.restoreDraft(s,{...good,...bad});
+    assert.equal(draft.repaired,true);
+    assert.equal(draft.ticket,null);
+    assert.deepEqual(s,before);
+  }
+  assert.deepEqual(s,F.replay(s.journal));
+});

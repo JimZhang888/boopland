@@ -33,7 +33,7 @@ function elem(tag,content,cls){
 const saveKey='boopland.switchyard.v1';
 function read(){
   let value;
-  try{value=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(saveKey))}catch{}
+  try{value=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(saveKey))}catch{}
   return shifts.map((_,i)=>[1,2,3].includes(value?.[i])?value[i]:0);
 }
 let scores=read();
@@ -115,7 +115,7 @@ function toggle(node){
 }
 function depart(){
   if(mode==='ready'){
-    mode='run';refresh();
+    mode='run';refresh();startClock();
   }else if(mode==='run')show('pause');
   else show('result');
 }
@@ -139,7 +139,8 @@ function tick(clock){
     if(errorUntil && now>errorUntil){errorUntil=0;hint()}
     if(now>=finishTime){finish();return}
   }
-  draw();frame=requestAnimationFrame(tick);
+  draw();
+  if(mode==='run'||!view.still.matches)frame=requestAnimationFrame(tick);
 }
 function result(){
   return yard.bad===0?(yard.taps<=yard.par?3:2):yard.good>=yard.need?1:0;
@@ -148,7 +149,7 @@ function finish(){
   mode='over';
   const recent=read();
   scores=scores.map((v,i)=>Math.max(v,recent[i],i===yard.index?result():0));
-  try{(window.BooplandFeed?.storage ?? localStorage).setItem(saveKey,JSON.stringify(scores))}catch{}
+  try{(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(saveKey,JSON.stringify(scores))}catch{}
   draw();show('result');
 }
 function dismiss(){
@@ -163,7 +164,13 @@ function dismiss(){
   if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});
   previousFocus=null;
   if(mode==='over'){show('result');return}
-  last=performance.now();cancelAnimationFrame(frame);frame=requestAnimationFrame(tick);
+  startClock();
+}
+function startClock(){
+  if(panel||document.hidden)return;
+  last=performance.now();
+  cancelAnimationFrame(frame);
+  frame=requestAnimationFrame(tick);
 }
 function stars(n,large=false){
   const span=elem('span',null,large?'stars large':'stars');
@@ -198,6 +205,8 @@ function show(name){
     body.append(line);
   };
   if(name==='shifts'){
+    const recent=read();
+    scores=scores.map((value,i)=>Math.max(value,recent[i]));
     const grid=elem('div',null,'list');
     scores.forEach((score,i)=>{
       const b=elem('button',i+1,i===yard.index?'current':'');
@@ -274,3 +283,4 @@ window.addEventListener('boopland:languagechange',()=>{
 });
 loadShift(window.BooplandFeed?.pick(scores.length) ?? unlocked());
 new ResizeObserver(resize).observe($('stage'));
+view.still.addEventListener('change',startClock);

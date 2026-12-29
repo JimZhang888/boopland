@@ -40,7 +40,7 @@
         q.target,q.top,q.score,q.last,q.cold,q.from,q.combo].every(Number.isFinite);
   }
   if(savedMatch(db.match)){s=db.match;mode='hold'}
-  function save(){
+  function save(setting){
     db.match=mode==='hold'||mode==='play'?s:null;
     db.id=s.result==='win'&&s.id<endless-1?s.id+1:s.id;
     db.tool=s.tool;
@@ -54,7 +54,7 @@
       }
       if(Number.isSafeInteger(other?.record))db.record=Math.max(db.record,other.record);
     }catch{}
-    try{store?.setItem(key,JSON.stringify(db))}catch{}
+    try{store?.setItem(key,JSON.stringify(db),setting)}catch{}
   }
   let wide=false,paper,last=0,carry=0,raf=0,stamp=0,dirty=true;
   let grab=null,aim=null,flip=false,fx=[],trail=[],film=[],frame=0,filmAt=0;
@@ -354,7 +354,8 @@
       detail.append(grid,action(t('infinite')+'  ·  '+t('record',db.record),()=>start(endless),'feature'+(inf?' active':'')));
       text('bonus',null,'muted');
       if(mode==='hold')text('changes',null,'muted');
-      if(window.BooplandFeed)detail.append(el('p','muted',BooplandFeed.saveNote));
+      const notice=(window.BooplandFeed??window.BooplandStorage)?.saveNote;
+      if(notice)detail.append(el('p','muted',notice));
       add(t('close'),back,'primary');
     }else if(name==='tools'){
       for(let i=0;i<3;i++){
@@ -375,7 +376,8 @@
       detail.append(el('p','badge',label+'  ·  '+t('wave',s.round+1)));
       summary();
       text(inf?'bonus':'rating',s.target);
-      if(window.BooplandFeed)detail.append(el('p','muted',BooplandFeed.saveNote));
+      const notice=(window.BooplandFeed??window.BooplandStorage)?.saveNote;
+      if(notice)detail.append(el('p','muted',notice));
       detail.append(action(t('tools')+'  ·  '+t('tool'+s.tool),open('tools'),'feature'));
       add(t('levels'),open('levels'));add(t('retry'),()=>start());
       add(t('resume'),dismiss,'primary');
@@ -411,8 +413,9 @@
   $('#help').onclick=()=>show('help');
   levelBtn.onclick=()=>show('levels');
   toolBtn.onclick=()=>show('tools');
-  $('#sound').onclick=()=>{db.sound=!db.sound;prime();pop('tap');hud(true);save()};
+  $('#sound').onclick=()=>{db.sound=!db.sound;prime();pop('tap');hud(true);save('sound')};
   window.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
     if(e.repeat)return;
     if(e.key==='Escape'){
       if(panel)back();else if(mode!=='done')show('pause');

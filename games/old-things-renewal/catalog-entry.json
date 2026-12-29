@@ -1,6 +1,6 @@
 {
   "title": "旧物焕新所",
-  "description": "用水枪、软刷和擦布焕新九件纸绘旧物，收集纹样与小故事。",
+  "description": "洗净、拼合、补色、压印，接下顾客委托，收集 27 件旧物的故事。",
   "path": "./games/old-things-renewal/index.html",
   "category": "休闲",
   "color": "#fdedd2",
@@ -8,43 +8,43 @@
   "locales": {
     "en": {
       "title": "Old Things, New Light",
-      "description": "Spray, brush and polish nine illustrated old treasures to uncover patterns and little stories."
+      "description": "Clean, fit pieces, repaint and emboss 27 keepsakes for customers. Collect their stories."
     },
     "ja": {
       "title": "古道具の小さな再生屋",
-      "description": "水、ブラシ、布で九つの手描き古道具を磨き、模様と小さな物語を見つけましょう。"
+      "description": "洗浄、組み立て、色直し、型押し。依頼を受けて27点の古道具の物語を集めよう。"
     },
     "ko": {
       "title": "오래된 물건 새빛 공방",
-      "description": "물과 솔, 천으로 손그림 옛 물건 아홉 개를 손질하며 무늬와 작은 이야기를 찾아보세요."
+      "description": "손님을 위해 닦고 조립하고 색을 칠하고 도장을 찍어 27개의 이야기를 모아요."
     },
     "fr": {
       "title": "L'atelier du renouveau",
-      "description": "Rincez, brossez et essuyez neuf trésors illustrés pour retrouver leurs motifs et petites histoires."
+      "description": "Nettoyez, assemblez, recolorez et marquez 27 objets sur commande. Gardez leurs histoires."
     },
     "de": {
       "title": "Die kleine Auffrischerei",
-      "description": "Spüle, bürste und poliere neun gezeichnete alte Schätze und entdecke Muster und kleine Geschichten."
+      "description": "Reinige, flicke, bemale und präge 27 Schätze im Auftrag deiner Kunden. Sammle ihre Geschichten."
     },
     "es": {
       "title": "El taller de los recuerdos",
-      "description": "Lava, cepilla y pule nueve tesoros dibujados para descubrir sus motivos y pequeñas historias."
+      "description": "Limpia, encaja piezas, pinta y estampa 27 objetos por encargo. Colecciona sus historias."
     },
     "pt-BR": {
       "title": "Oficina de novos brilhos",
-      "description": "Lave, escove e dê brilho a nove tesouros ilustrados para revelar desenhos e pequenas histórias."
+      "description": "Limpe, encaixe, pinte e carimbe 27 objetos por encomenda. Colecione suas histórias."
     },
     "vi": {
       "title": "Tân trang đồ cũ",
-      "description": "Dọn dẹp, sắp xếp, sơn lại và đúc 27 món quà lưu niệm cho khách hàng. Lấy những câu chuyện của họ."
+      "description": "Rửa sạch, ghép mảnh, tô màu và đóng dấu theo yêu cầu của khách. Sưu tập câu chuyện của 27 món đồ cũ."
     },
     "tr": {
       "title": "Eskiyi yenile",
-      "description": "Temizle, parçaları yerleştir, yeniden boya ve müşteriler için 27 hatırası bas. Hikayelerini topla."
+      "description": "Müşterilerin isteklerine göre yıka, parçaları birleştir, boya ve damgala. 27 eski eşyanın öyküsünü topla."
     },
     "id": {
       "title": "Benda Lama Bersemi",
-      "description": "Bersihkan, sesuaikan bagian, cat ulang dan cetak 27 kenang-kenangan untuk pelanggan. Kumpulkan cerita mereka."
+      "description": "Cuci, satukan kepingan, pulihkan warna dan bubuhkan cap sesuai pesanan. Kumpulkan kisah 27 barang lama."
     },
     "zh-TW": {
       "title": "舊物煥新所",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Вторая жизнь вещей",
-      "description": "Чистые, подходят части, перекрасить и тиснением 27 сувениров для клиентов. Собирать их истории."
+      "description": "Берите заказы, мойте вещи, соединяйте осколки, возвращайте краски и ставьте печати. Соберите истории 27 старых вещей."
     },
     "it": {
       "title": "Oggetti ritrovati",
-      "description": "Pulire, adattare i pezzi, ridipingere e goffrare 27 souvenir per i clienti. Raccogliete le loro storie."
+      "description": "Accetta gli ordini, lava, ricomponi, ritocca i colori e applica i timbri. Raccogli le storie di 27 vecchi oggetti."
     }
   }
 }

@@ -71,7 +71,7 @@ h2{font-size:23px;margin:0 20px 14px;line-height:1.15}
 #content .gold canvas{width:31px;height:30px;margin:0}
 @media(hover:hover){
   header :is(button,a):hover,#close:hover,.pages button:enabled:hover{background:#eaddc15c}
-  #project:hover,.actions button:enabled:hover,#choices button:hover,.book button:enabled:hover{transform:translateY(-2px)}
+  #project:hover,.actions button:enabled:hover,#choices button:hover,.book button:enabled:hover{filter:brightness(.96) saturate(1.12)}
   #ends button:hover{outline:2px dashed #b9814d99}
 }
 @media(max-width:720px) and (orientation:portrait),(max-width:540px){

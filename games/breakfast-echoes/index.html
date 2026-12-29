@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="echoes.title">分身早餐车</title>
-<script src="../../game-loader.js?v=2" data-random-start data-scripts="4" data-load-images="#atlas,#van"></script>
+<script src="../../game-loader.js?v=2.1" data-random-start data-scripts="5" data-load-images="#atlas,#van"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=d378863ce59a">
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
 <defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M4 12l17-.2"/></symbol>
@@ -33,7 +33,7 @@
  </header>
  <main>
   <section id="stage" data-i18n-label="echoes.title">
-   <div id="board">
+   <div id="board" data-drag-input="pointer">
     <img id="van" alt="" draggable="false" src="./van.svg">
     <svg id="routes" viewBox="0 0 620 588" aria-hidden="true"></svg>
     <div id="stations"></div>
@@ -64,13 +64,13 @@
  <div class="bar">
   <a href="../../games.html" class="back" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#arrow"/></svg></a>
   <h2 id="heading"></h2>
-  <button id="closeSheet" data-i18n-label="echoes.close"><svg><use href="#close"/></svg></button>
+  <button autofocus id="closeSheet" data-i18n-label="echoes.close"><svg><use href="#close"/></svg></button>
  </div>
  <div id="content"></div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="./words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="./words.js?v=24cbc4256823"></script>
 <script src="./shift.js"></script>
-<script src="./game.js?v=491b5bdfeabd"></script>
+<script src="./game.js?v=6e597a907b45"></script>
 </body>
 </html>

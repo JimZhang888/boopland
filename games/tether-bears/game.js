@@ -1,5 +1,19 @@
 (() => {
   'use strict';
+  const localProgress = window.BooplandProgress({
+    merge(next, other, before) {
+      for (const m of ['solo','duo']) courses.forEach((_,i) => {
+        const old=other[m]?.[i], current=next[m][i];
+        if (Number.isFinite(old?.time) && old.time>0 && old.time<1e6 && [1,2,3].includes(old.stars)) {
+          next[m][i]={time:Math.min(current?.time??Infinity,old.time),stars:Math.max(current?.stars??0,old.stars)};
+        }
+        const slot=m+i;
+        if (slot===saveId() || JSON.stringify(next.saves[slot])!==JSON.stringify(before.saves?.[slot])) return;
+        if (other.saves?.[slot]) next.saves[slot]=other.saves[slot];
+        else delete next.saves[slot];
+      });
+    }
+  });
   if(typeof Swing==='undefined'||typeof Paint==='undefined'||!Paint||!window.BooplandI18n)return;
   const {Round,courses,trial,LIMIT}=Swing;
   const $=id=>document.getElementById(id);
@@ -9,7 +23,7 @@
   const feed=window.BooplandFeed;
   const target=i=>i?'blue':'red';
   let data={},memory=false;
-  try{data=JSON.parse((feed?.storage??localStorage).getItem(key))||{}}catch{}
+  try{data=JSON.parse((feed?.storage??localProgress).getItem(key))||{}}catch{}
   if(!data||typeof data!=='object'||Array.isArray(data))data={};
   let duo=data.twoPlayers===true;
   let n=feed?.pick(trial)??(Number.isInteger(data.n)&&courses[data.n]?data.n:0);
@@ -36,13 +50,15 @@
   const stars=()=>1+Number(!r.s.faults&&r.s.best===r.course.length)+Number(r.s.perfect>=Math.ceil(.6*r.course.length)&&r.s.bells===needed(n));
   const stamp=i=>String(i+1).padStart(2,'0');
   const seconds=x=>x.toFixed(1)+' s';
-  function save(){
+  function save(setting){
     data.twoPlayers=duo;data.n=n;
     if(n!==trial){
       if(r.end)delete data.saves[saveId()];
       else data.saves[saveId()]={...r.s};
     }
-    try{(feed?.storage??localStorage).setItem(key,JSON.stringify(data))}catch{memory=true}
+    try{const store=feed?.storage??localProgress;
+      if(setting==='passive' && store.canCheckpoint?.(key)===false)return;
+      store.setItem(key,JSON.stringify(data),setting);memory=false;}catch{memory=true}
   }
   let ac;
   function unlock(){
@@ -168,7 +184,7 @@
   }
   function press(id,which){
     if(panel||r.end||inputs.has(id)||document.hidden)return;
-    unlock();
+    unlock();schedule();
     inputs.set(id,which);
     pads[which].classList.add('down');
     if(launch){launch=false;last=0;refresh();schedule();return}
@@ -188,7 +204,7 @@
       pads[index].classList.remove('down');
       if(index===r.anchor&&(duo||cancel)&&!r.end)r.hold(false);
     }
-    lastStamp='';refresh()
+    lastStamp='';refresh();schedule()
   }
   function bindPad(el,which){
     el.addEventListener('pointerdown',ev=>{
@@ -212,6 +228,9 @@
   function schedule(){
     if(!raf&&!document.hidden&&!panel)raf=requestAnimationFrame(frame)
   }
+  // The first grip waits for the player. No physics advances while it is held.
+  const tutorialHold=()=>n===0&&!r.s.step&&!taught&&!records()[0]&&r.near&&r.near.d<12;
+  stage.reduced.addEventListener?.('change',schedule);
   function frame(now){
     raf=0;
     if(document.hidden||panel)return;
@@ -227,13 +246,18 @@
       while(acc>=1/120){
         acc-=1/120;
         // Hold the first bright grip until the player tries it.
-        if(n===0&&!r.s.step&&!taught&&!records()[0]&&r.near&&r.near.d<12)continue;
+        if(tutorialHold())continue;
         const e=r.tick(1/120);
         if(e)result(e);
         if(r.end)break;
       }
     }
-    refresh();stage.draw(r,ui,dt);schedule()
+    refresh();stage.draw(r,ui,dt);
+    if(stage.reduced.matches&&(launch||tutorialHold())&&!finished&&!praise&&!ui.ouch&&!ui.flash){
+      last=0;
+      return;
+    }
+    schedule()
   }
   function closeSheet(){
     $('veil').hidden=true;
@@ -247,7 +271,7 @@
   }
   function show(name){
     if(!panel)priorFocus=document.activeElement;
-    panel=name;clearInputs();save();
+    panel=name;clearInputs();save('passive');
     $('game').inert=true;document.querySelector('header').inert=true;$('veil').hidden=false;
     fillSheet();$('sheet').focus({preventScroll:true});$('sheet').scrollTop=0;
   }
@@ -314,7 +338,7 @@
     $('audio').innerHTML=svg(data.mute?'mute':'sound');
     $('audio').append(txt(data.mute?'muted':'sound'))
   }
-  $('audio').onclick=()=>{data.mute=!data.mute;unlock();pop(450);save();fillSheet()};
+  $('audio').onclick=()=>{data.mute=!data.mute;unlock();pop(450);save('mute');fillSheet()};
   $('dismiss').onclick=()=>r.end?show('result'):resume();
   $('info').onclick=()=>show(r.end?'result':'guide');
   $('choose').onclick=()=>show('routes');
@@ -337,7 +361,7 @@
       }
       return;
     }
-    if(key==='Space'&&duo)return;
+    if(key==='Space'&&(duo||ev.target.closest?.('a,button')))return;
     if(!['KeyR','KeyP','Escape','KeyA','KeyL','Space'].includes(key))return;
     ev.preventDefault();
     if(ev.repeat)return;
@@ -350,7 +374,7 @@
   window.addEventListener('keyup',ev=>release(ev.code));
   function hide(){
     if(!panel&&!r.end&&!launch)show('pause');
-    clearInputs();save();last=0;
+    clearInputs();save('passive');last=0;
     cancelAnimationFrame(raf);raf=0;
   }
   document.addEventListener('visibilitychange',()=>document.hidden?hide():schedule());

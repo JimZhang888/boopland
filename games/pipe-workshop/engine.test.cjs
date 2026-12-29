@@ -220,9 +220,9 @@ test('fourteen languages have full matching keys and placeholder sets',()=>{
 });
 test('static entry uses local resources and includes shared language and analytics exactly once',()=>{
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
-  assert.equal((html.match(/src="\.\.\/\.\.\/i18n\.js"/g)||[]).length,1);
-  assert.equal((html.match(/src="\.\.\/\.\.\/analytics\.js"/g)||[]).length,1);
-  for(const [,file] of html.matchAll(/(?:src|href)="([^"#?]+)"/g)){assert.ok(!/^https?:/.test(file));assert.ok(fs.existsSync(path.resolve(__dirname,file)),file);}
+  assert.equal((html.match(/src="\.\.\/\.\.\/i18n\.js(?:\?v=[\w.-]+)?"/g)||[]).length,1);
+  assert.equal((html.match(/src="\.\.\/\.\.\/analytics\.js(?:\?v=[\w.-]+)?"/g)||[]).length,1);
+  for(const [,file] of html.matchAll(/(?:src|href)="([^"#?]+)(?:\?v=[\w.-]+)?"/g)){assert.ok(!/^https?:/.test(file));assert.ok(fs.existsSync(path.resolve(__dirname,file)),file);}
   assert.ok(html.indexOf('../../i18n.js')<html.indexOf('translations.js'));
 });
 

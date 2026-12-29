@@ -2,10 +2,22 @@
   'use strict';
   const P=Pastry,$=q=>document.querySelector(q),field=$('#field'),dialog=$('dialog');
   const text=(key,n)=>BooplandI18n.t('stretch.'+key,{n});
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    merge(next,other){
+      next.best.forEach((own,i)=>{
+        const a=other.best?.[i],level=P.levels[i];
+        if(!Array.isArray(a)||![1,2,3].includes(a[0])||!Number.isInteger(a[1])||
+          a[1]<Math.floor(P.gap(level.goal,P.home)-24)||a[1]>level.limit)return;
+        own[0]=Math.max(own[0],a[0]);
+        own[1]=Math.min(own[1]||a[1],a[1]);
+      });
+    }
+  });
   const key='boopland:stretch-hand:1',count=P.levels.length;
   let saveData={},s,show=false,pointer=null,grip=false,grace=0,ready=false,page='',hold=false;
   let last=0,lastPaint=0,lastHint=-1,clear=false,turns=[],dirty=false,previous='';
-  try{saveData=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))||{}}catch{}
+  try{saveData=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(key))||{}}catch{}
   const best=P.levels.map((l,i)=>{
     const a=saveData.best?.[i];
     return Array.isArray(a)&&Number.isInteger(a[0])&&a[0]>=1&&a[0]<=3&&Number.isInteger(a[1])&&
@@ -15,7 +27,7 @@
   function save(){
     if(!s)return;
     const path=s.mode==='draw'&&s.path.length<2000?s.path.slice(1):[];
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({best,index:s.index,path}))}
+    try{(window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify({best,index:s.index,path}));$('#storage').hidden=true;}
     catch{$('#storage').hidden=false}
   }
   function start(index,keepHint=false,restore=null){
@@ -49,7 +61,7 @@
     return s.index===0||!s.used&&s.index===1?'start':'room'
   }
   function update(){
-    dirty=true;
+    dirty=true;wake();
     const l=s.level,fail=s.mode==='lost',retry=s.reason==='roll',carrying=s.mode==='carry';
     const n=s.reason==='long'?l.limit:Math.ceil(s.used),msg=message();
     const signature=[s.index,n,msg,show,s.star,s.mode,BooplandI18n.language].join();
@@ -141,7 +153,7 @@
     $('#go').focus({preventScroll:true});dialog.scrollTop=0;
   }
   function close(){
-    page='';dialog.close();last=performance.now();update();
+    page='';dialog.close();last=performance.now();update();wake();
     if(s.mode==='won')start(s.index)
   }
   $('#go').onclick=()=>{
@@ -202,13 +214,14 @@
   };
   const keys=new Set();
   window.addEventListener('keydown',e=>{
-    if(!ready||page)return;
+    if(!ready||page||e.altKey||e.ctrlKey||e.metaKey)return;
     if(e.key==='Escape'){e.preventDefault();if(!e.repeat)panel('pause');return}
     if(document.activeElement!==field)return;
     if(['ArrowLeft','ArrowUp','ArrowRight','ArrowDown',' '].includes(e.key)){
       e.preventDefault();
       if(!keys.size&&s.mode==='draw')turns.push(s.path.length);
-      keys.add(e.key);
+      if(!keys.size&&s.mode==='draw')last=performance.now();
+      keys.add(e.key);wake();
       if(s.mode==='carry'&&e.key===' '&&s.level.wheels.length){hold=true;grace=0;update()}
     }
   });
@@ -224,7 +237,18 @@
       extend(s.head.map((v,i)=>Math.max(12,Math.min(i?468:388,v+step*(wide?i?-dx:-dy:i?dy:dx)))))
     }
   }
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let raf=0,idle=0;
+  function wake(){
+    clearTimeout(idle);
+    if(ready&&!raf&&!page&&!document.hidden)raf=requestAnimationFrame(tick)
+  }
+  reduced.addEventListener('change',()=>{dirty=true;wake()});
+  function paint(now){
+    Bakery.render(field,s,show,now/1000,hold);lastPaint=now;dirty=false
+  }
   function tick(now){
+    raf=0;
     let dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;
     if(!page&&!document.hidden){
       if(keys.size&&s.mode==='draw')walk(dt);
@@ -249,10 +273,12 @@
         dirty=true;
       }
     }
-    if(dirty||(!page&&now-lastPaint>42&&s.mode==='draw'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)){
-      Bakery.render(field,s,show,now/1000,hold);lastPaint=now;dirty=false
+    if(dirty||(!page&&now-lastPaint>42&&s.mode==='draw'&&!reduced.matches)){
+      paint(now)
     }
-    requestAnimationFrame(tick)
+    if(page||document.hidden)return;
+    if((keys.size&&s.mode==='draw')||(s.mode==='carry'&&!grip))wake();
+    else if(s.mode==='draw'&&!reduced.matches)idle=setTimeout(wake,42);
   }
   function leave(){
     if(!ready)return;
@@ -260,8 +286,13 @@
     save()
   }
   window.addEventListener('pagehide',leave);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()});
-  window.addEventListener('blur',()=>{if(ready)stopInput()});
+  document.addEventListener('visibilitychange',()=>document.hidden?leave():wake());
+  window.addEventListener('pageshow',wake);
+  window.addEventListener('blur',()=>{
+    if(!ready)return;
+    stopInput();
+    if(!page&&s.mode==='carry')panel('pause');
+  });
   window.addEventListener('boopland:languagechange',()=>{
     if(!ready)return;
     if(page)panel(page);else update()
@@ -273,7 +304,8 @@
     const layout=()=>{
       const wide=matchMedia('(min-aspect-ratio:6/5) and (min-width:530px)').matches;
       if(wide!==orientation)stopInput();
-      orientation=wide;Bakery.resize(field,$('#stage'));dirty=true
+      const stage=$('#stage');if(!stage.clientWidth||!stage.clientHeight)return;
+      orientation=wide;Bakery.resize(field,stage);paint(performance.now())
     };
     layout();new ResizeObserver(layout).observe($('#stage'));
     ready=true;tick(performance.now())

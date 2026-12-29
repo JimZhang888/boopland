@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title data-i18n="signpost.title">路牌搬家</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="7"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="7"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=9b25c7fbfd62">
 <main>
   <header>
     <a class="tool back" href="../../games.html" data-icon="back" data-i18n-label="common.back" data-i18n-title="common.back"><span data-i18n="common.back"></span></a>
@@ -22,7 +22,7 @@
     <button id="book" data-icon="book" data-i18n-title="maps"><b id="number"></b><span id="chapter"></span></button>
     <div id="budget"><span data-i18n="left"></span><b id="remaining"></b></div>
   </section>
-  <section class="stage"><canvas id="board" tabindex="0" data-i18n-label="board" role="application" aria-describedby="notice"></canvas></section>
+  <section class="stage"><canvas id="board" tabindex="0" data-i18n-label="board" role="application" aria-describedby="notice" data-drag-input="pointer"></canvas></section>
   <section id="tickets" data-i18n-label="paths"></section>
   <div class="advice"><span id="notice" role="status" aria-live="polite"></span></div>
   <section class="controls">
@@ -44,12 +44,12 @@
   <div id="inside"></div>
   <div id="bottom"></div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="../../assets/game-progress.js?v=1"></script>
-<script src="./words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="./words.js?v=4e2197d343dd"></script>
 <script src="./levels.js"></script>
 <script src="./routes.js"></script>
 <script src="./paint.js"></script>
-<script src="./game.js"></script>
+<script src="./game.js?v=49ea25f5bd15"></script>
 </body>
 </html>

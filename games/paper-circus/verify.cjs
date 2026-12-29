@@ -100,7 +100,9 @@ let translations;
 vm.runInNewContext(read('words.js'),{
   BooplandI18n:{register:(_,catalog)=>{translations=catalog}}
 });
-assert.equal(Object.keys(translations).length,8);
+assert.deepEqual(Object.keys(translations).sort(), [
+  'zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'
+].sort());
 for(const dict of Object.values(translations)){
   for(const key of Object.keys(translations.en))assert(dict[key]?.length,key);
 }

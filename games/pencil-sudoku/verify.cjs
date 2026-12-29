@@ -101,6 +101,13 @@ module.exports = { solve };
 // Independent MRV search above checks the exact-cover implementation too.
 function library() {
   const S=require('./sudoku.js');
+  const sample=S.puzzles[0], values=solve(sample.givens)[0];
+  const draft={values, started:true, completed:true, elapsed:1007};
+  assert.equal(S.completedTime(sample,draft),1007);
+  for (const change of [
+    {elapsed:0},{elapsed:-1},{elapsed:NaN},{elapsed:'1007'},{started:false},{completed:false},
+    {values:values.map(n=>5-n)},{values:values.slice(1)},{values:values.map((n,i)=>i===1?0:n)}
+  ]) assert.equal(S.completedTime(sample,{...draft,...change}),null);
   const codes=new Set(), totals={}, proofs={};
   const rows=[...puzzles,...S.days.map((_,i)=>S.daily(i))];
   for(const [kind,examples] of Object.entries(S.drills)) {

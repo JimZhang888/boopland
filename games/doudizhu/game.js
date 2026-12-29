@@ -3,6 +3,12 @@
   const E = window.Doudizhu, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t(`ddz.${key}`, values);
   const storageKey = 'boopland-doudizhu-v1';
+  const storage = window.BooplandProgress({
+    settings:{fast:[false,true], level:[0,1,2]},
+    merge(next,other) {
+      if (Array.isArray(other.solved)) next.solved = S.lessons.map((_,i)=>next.solved[i]===true || other.solved[i]===true);
+    }
+  });
   const splitHand = matchMedia('(max-width: 639px) and (min-height: 531px), (max-width: 499px), (min-height: 850px) and (max-aspect-ratio: 9/10)');
   const suits = ['♠', '♥', '♣', '♦'], suitKeys = ['spades', 'hearts', 'clubs', 'diamonds'];
   let state = null, total = 0, credited = false, selected = new Set(), timer = null, dialogKind = null;
@@ -35,11 +41,12 @@
   const pack = s => s ? S.record(s) : null;
   const validLevel = n => [0,1,2].includes(n);
   const matchTotals = list => [0,1,2].map(i => list.reduce((n,r) => n + r.scores[i],0));
-  function save() {
+  function save(setting) {
     try {
       const extra = practice && { ...practice, history:state.history.slice(practice.prefix) };
-      localStorage.setItem(storageKey, JSON.stringify({total, credited, game:pack(practice ? suspended : state),
-        level, fast, solved, rounds:rounds.map(pack), previous:previous.map(pack), practice:extra }));
+      storage.setItem(storageKey, JSON.stringify({total, credited, game:pack(practice ? suspended : state),
+        level, fast, solved, rounds:rounds.map(pack), previous:previous.map(pack), practice:extra }), setting);
+      storageIssue = false;
     } catch { storageIssue = true; }
   }
   function readRounds(list) {
@@ -64,7 +71,7 @@
   }
   function load() {
     let raw;
-    try { raw = localStorage.getItem(storageKey); } catch { storageIssue = true; return; }
+    try { raw = storage.getItem(storageKey); } catch { storageIssue = true; return; }
     try { raw = JSON.parse(raw); } catch { return; }
     if (!raw) return;
     state = E.restore(raw.game);
@@ -188,7 +195,7 @@
     notice = null; advised = ''; renderSelection();
   });
   handNode.addEventListener('pointermove',dragTo);
-  handNode.addEventListener('pointerup',e => { if (gesture?.pointer === e.pointerId) gesture = null; });
+  handNode.addEventListener('pointerup',e => { if (gesture?.pointer === e.pointerId) { dragTo(e); gesture = null; } });
   handNode.addEventListener('lostpointercapture',cancelGesture);
   handNode.addEventListener('pointercancel',cancelGesture);
   window.addEventListener('resize',cancelGesture);
@@ -522,12 +529,12 @@
       if (!inLesson()) {
         const group = paragraph('','div'); group.className='choices'; copy.append(group);
         levelKeys.forEach((key,i) => {
-          const b = button(t(key),()=>{level=i; save(); render(); fillDialog();},group,i===level);
+          const b = button(t(key),()=>{level=i; save('level'); render(); fillDialog();},group,i===level);
           b.setAttribute('aria-pressed',String(level===i));
         });
         copy.append(paragraph(t('level'+level)));
       }
-      const pace = button((fast?'✓ ':'')+t('fast'),()=>{fast=!fast; save(); fillDialog();});
+      const pace = button((fast?'✓ ':'')+t('fast'),()=>{fast=!fast; save('fast'); fillDialog();});
       pace.setAttribute('aria-pressed',String(fast));
       copy.append(paragraph(t('fair')));
       progress(rounds);
@@ -556,7 +563,10 @@
   }
   function openDialog(kind) {
     cancelGesture(); dialogKind = kind; clearTimeout(timer); fillDialog();
-    if (!$('dialog').open) $('dialog').showModal();
+    if (!$('dialog').open) {
+      $('dialog').showModal();
+      copy.scrollTop = 0;
+    }
   }
   $('book').onclick = $('level').onclick = () => openDialog('book');
   $('lessons').onclick = () => openDialog('lessons');
@@ -591,7 +601,7 @@
     if (event.key === 'Enter' && !event.target.closest('button,a')) { event.preventDefault(); humanPlay(); }
   });
   document.addEventListener('visibilitychange',() => { cancelGesture(); schedule(); });
-  window.addEventListener('pagehide',() => { clearTimeout(timer); save(); });
+  window.addEventListener('pagehide',() => { clearTimeout(timer); if (storageIssue) save(); });
   window.addEventListener('pageshow',schedule);
   splitHand.addEventListener('change', renderHand);
   window.addEventListener('boopland:languagechange',() => { render(); if ($('dialog').open) fillDialog(); });

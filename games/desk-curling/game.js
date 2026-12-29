@@ -37,7 +37,7 @@
   function read() {
     const clean=blank();
     try {
-      const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
+      const data=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key));
       if (!data) return clean;
       if (slots.includes(data.slot)) clean.slot=data.slot;
       if (integer(data.cups,1e7)) clean.cups=data.cups;
@@ -61,7 +61,7 @@
   }
   const data=read();
   function save() {
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data)); }
+    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key,JSON.stringify(data)); storageOK=true; }
     catch { storageOK=false; }
   }
 
@@ -311,7 +311,7 @@
         if(result.advance) title=t('advance');
         if(result.lost) title=t('lost');
         $('summary').textContent=t('tally',{a:result.tally[0],b:result.tally[1]});
-        action=t(result.advance?'next':result.champion?'cup':result.lost?'retry':'again');
+        action=t(result.advance?'next':result.champion?'newCup':result.lost?'retry':'again');
       }
       $('readout').textContent=(level?feedback(prev):t('gap')+' '+num(Math.min(...stones.map(s=>distance(s)))));
     } else {
@@ -417,7 +417,7 @@
     drawGuide();
   }
   court.addEventListener('pointerdown', event => {
-    if (!ready() || event.button !== 0 || gesture) return;
+    if (!ready() || !event.isPrimary || event.button !== 0 || gesture) return;
     const start = boardPoint(event), origin=launchPoint(stones);
     const matrix = world.getScreenCTM();
     const scale = Math.hypot(matrix.a, matrix.b);
@@ -447,10 +447,11 @@
   // compatibility click. Consume a primary in-bounds release once, even then.
   let tap=null, consumed=-Infinity;
   flick.addEventListener('pointerdown',e=>{
+    if(e.isPrimary && e.pointerType==='mouse') consumed=-Infinity;
     if(e.pointerType==='touch' && e.isPrimary && !flick.disabled)
       tap={id:e.pointerId,x:e.clientX,y:e.clientY};
   });
-  flick.addEventListener('pointercancel',()=>{tap=null;});
+  flick.addEventListener('pointercancel',e=>{if(e.pointerId===tap?.id)tap=null;});
   flick.addEventListener('pointerup',e=>{
     if(tap?.id!==e.pointerId) return;
     const start=tap;
@@ -581,7 +582,7 @@
   function show(id) {
     stop(); panel=id;
     fill();
-    if(!dialog.open)dialog.showModal();
+    if(!dialog.open){dialog.showModal();sheet.scrollTop=0;}
     $('dismiss').focus();
   }
   $('confirm').onclick=()=>{
@@ -601,8 +602,8 @@
   $('help').onclick=$('surface').onclick=()=>show('rules');
   $('ledger').onclick=()=>show('ledger');
   window.addEventListener('keydown',e=>{
-    if(dialog.open || e.repeat)return;
-    if(e.key==='Escape') show('pause');
+    if(dialog.open || e.repeat || e.altKey || e.ctrlKey || e.metaKey)return;
+    if(e.key==='Escape') {e.preventDefault();show('pause');}
     if(e.key==='Enter' && e.target.tagName==='INPUT')launch();
   });
   window.addEventListener('pagehide',stop);

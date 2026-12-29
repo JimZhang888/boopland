@@ -1,10 +1,12 @@
 (() => {
   'use strict';
+  const localStore = () => window.BooplandStorage ?? localStorage;
   const E=window.ManorEngine, I=window.BooplandI18n, $=id=>document.getElementById(id);
   const t=(k,v)=>I.t('manor.'+k,v), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const RUN='boopland-room-drafts-run-v1' + PaperTrial.suffix, NOTES='boopland-room-drafts-notes-v1' + PaperTrial.suffix;
   let saved=null,notebook=[],saveBlocked=false,recovered=false;
-  try{saved=localStorage.getItem(RUN);notebook=E.restoreNotes(localStorage.getItem(NOTES));}catch{saveBlocked=true;}
+  try{saved=localStore().getItem(RUN);}catch{saveBlocked=true;}
+  try{notebook=E.restoreNotes(localStore().getItem(NOTES));}catch{saveBlocked=true;}
   let state=E.restore(saved),modalType=null,lastMessage='',puzzleMessage='',lastFocus=null,selectedDraft=0;
   const resumed=!!state;
   function dailyRun(chapter,notes,attempt) {
@@ -18,7 +20,16 @@
   const {roomSvg, glyph, picture, plan, gate, opening}=window.ManorArt;
   for(const el of document.querySelectorAll('[data-glyph]'))el.innerHTML=glyph(el.dataset.glyph);
   function roomName(type){return t(type==='foyer'?'foyer':type==='exit'?'gate':'room_'+type);}
-  function save(){try{localStorage.setItem(RUN,E.serialize(state));localStorage.setItem(NOTES,JSON.stringify({version:1,notes:state.notes}));saveBlocked=false;}catch{saveBlocked=true;}}
+  function save(){
+    try{
+      // The notebook spans all three wings. Keep clues found in another tab.
+      const found=E.restoreNotes(localStore().getItem(NOTES));
+      state.notes=[...new Set([...state.notes,...found])];
+      localStore().setItem(RUN,E.serialize(state));
+      localStore().setItem(NOTES,JSON.stringify({version:1,notes:state.notes}));
+      saveBlocked=false;
+    }catch{saveBlocked=true;}
+  }
   function progress(){
     const chapter=E.CHAPTERS[state.chapter],found=chapter.clues.filter(id=>state.notes.includes(id));
     $('chapter-stat').textContent=t('chapter',{n:state.chapter+1});
@@ -100,7 +111,7 @@
     dispatch({type:'door',dir:f.dir});
   }
   $('board').addEventListener('click',e=>{const g=e.target.closest('[data-cell]');if(g)tapCell(g.dataset.cell);});
-  $('board').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-cell]');if(g){e.preventDefault();tapCell(g.dataset.cell);}}});
+  $('board').addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-cell]');if(g){e.preventDefault();tapCell(g.dataset.cell);}}});
   $('book').onclick=()=>show('notebook');$('help').onclick=()=>show('help');$('restart').onclick=()=>show('restart');$('resume-draft').onclick=()=>show('draft');
   function noteHtml(id){const found=state.notes.includes(id);return `<div class="note ${found?'':'missing'}">${picture(id)}<b>${esc(roomName(id))}</b><p>${esc(t(found?'note_'+id:'missingNote'))}</p></div>`;}
   function close(){if($('modal').open)$('modal').close();modalType=null;lastFocus?.focus?.();}
@@ -191,9 +202,9 @@
         const key=RUN+'-moves-'+state.chapter;
         let best=state.moves;
         try {
-          const prior=Number(localStorage.getItem(key));
+          const prior=Number(localStore().getItem(key));
           if (Number.isSafeInteger(prior) && prior>0) best=Math.min(prior,best);
-          localStorage.setItem(key,String(best));
+          localStore().setItem(key,String(best));
         } catch { /* The result remains visible without storage. */ }
         body+='<p class="seed-line">'+esc(t('steps'))+' '+state.moves+' · '+esc(PaperTrial.t('best'))+' '+best+'</p>';
       }
@@ -221,7 +232,7 @@
     if(!wasOpen){$('modal').showModal();(actionLabel&&!$('modal-action').disabled?$('modal-action'):$('modal-close')).focus({preventScroll:true});}$('modal-body').scrollTop=oldScroll;
   }
   window.addEventListener('boopland:languagechange',()=>{lastMessage='';puzzleMessage='';render();if(modalType)show(modalType);});
-  window.addEventListener('keydown',e=>{if($('modal').open)return;const d={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3}[e.key];if(d!==undefined){e.preventDefault();dispatch({type:'door',dir:d});}});
+  window.addEventListener('keydown',e=>{if($('modal').open||e.ctrlKey||e.altKey||e.metaKey)return;const d={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3}[e.key];if(d!==undefined){e.preventDefault();dispatch({type:'door',dir:d});}});
   window.ManorGame=Object.freeze({get state(){return E.restore(E.serialize(state));},dispatch,show,roomSvg});
   save();render();show('intro');
 })();

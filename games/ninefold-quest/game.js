@@ -3,8 +3,9 @@
   const E = NineGrid, I = BooplandI18n, $ = id => document.getElementById(id);
   const SAVE = 'boopland-ninefold-quest-v1', BEST = 'boopland-ninefold-quest-best';
   let writable = true;
-  const read = key => { try { return localStorage.getItem(key); } catch { writable = false; return null; } };
-  const write = (key, value) => { try { localStorage.setItem(key, value); } catch { writable = false; } };
+  const pendingWrites = new Set();
+  const read = key => { try { return (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key); } catch { writable = false; return null; } };
+  const write = (key, value) => { try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key, value); pendingWrites.delete(key); } catch { pendingWrites.add(key); } writable = !pendingWrites.size; };
   const seed = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0]; } catch { return Date.now() >>> 0; } };
   let s = E.restore(read(SAVE)) || E.start(seed());
   let best = Math.max(0, Math.min(100000, Number(read(BEST)) || 0));

@@ -360,7 +360,7 @@
   };
   byId('daily').onclick=()=>openChart(current===dailyId&&log.date===log.today()?log.last:dailyId);
   byId('atlas').onclick=()=>{ atlas(); byId('book').showModal(); };
-  byId('help').onclick=()=>byId('guide').showModal();
+  byId('help').onclick=()=>{ const guide=byId('guide'); guide.showModal(); guide.scrollTop=0; };
   byId('pause').onclick=()=>byId('rest').showModal();
   for (const id of ['close','close-book','resume']) {
     const button=byId(id), dialog=button.closest('dialog');
@@ -372,13 +372,16 @@
     };
   }
   document.addEventListener('keydown',event=>{
-    if (document.querySelector('dialog[open]') || event.repeat) return;
+    if (document.querySelector('dialog[open]') || event.repeat || event.altKey) return;
+    if (event.ctrlKey || event.metaKey) {
+      if (!event.shiftKey && event.key.toLowerCase()==='z' && !byId('undo').disabled) {
+        event.preventDefault();
+        byId('undo').click();
+      }
+      return;
+    }
     if (event.key==='Escape' && (planning||tier)) { clearTip(); drawRoute(); renderText(); }
     else if (event.key.toLowerCase()==='p') byId('pause').click();
-    else if ((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z') {
-      event.preventDefault();
-      byId('undo').click();
-    }
   });
   document.addEventListener('visibilitychange',()=>{
     if (document.hidden && !document.querySelector('dialog[open]') && !result.complete && slot.turns.length) byId('pause').click();

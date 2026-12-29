@@ -12,7 +12,7 @@ const stageOK=i=>Number.isInteger(i)&&i>=0&&i<levels.length;
 const countOK=n=>Number.isSafeInteger(n)&&n>=0&&n<1e8;
 const pointOK=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&abs(p.x)<2000&&abs(p.y)<2000;
 const read=()=>{
-  try{return JSON.parse((window.BooplandFeed?.storage??localStorage).getItem(saveKey))||{}}
+  try{return JSON.parse((window.BooplandFeed?.storage??window.BooplandStorage??localStorage).getItem(saveKey))||{}}
   catch{return {}}
 };
 const records=data=>levels.map((_,i)=>data?.[i]===2?2:data?.[i]===1?1:0);
@@ -55,7 +55,7 @@ function restore(d){
 }
 function save(){
   try{
-    const storage=window.BooplandFeed?.storage??localStorage;
+    const storage=window.BooplandFeed?.storage??window.BooplandStorage??localStorage;
     // A second tab may have earned a star while this one was suspended.
     const latest=read();
     for(const k of ['hen','eagle']){

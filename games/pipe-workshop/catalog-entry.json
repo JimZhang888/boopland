@@ -35,15 +35,15 @@
     },
     "vi": {
       "title": "Xưởng ống nước",
-      "description": "Xoay các đoạn ống để nối tâm với mọi đầu ra. Thử sức với 99 bản vẽ thuộc năm kích thước khác nhau."
+      "description": "Xoay các đoạn ống để nối tâm với mọi đầu cuối. Sửa 99 sơ đồ với năm kích thước khác nhau."
     },
     "tr": {
       "title": "Boru atölyesi",
-      "description": "Boruları çevirip merkezi tüm uçlara bağla. Beş farklı boyutta 99 çizim seni bekliyor."
+      "description": "Boru parçalarını döndürerek merkezi tüm uçlara bağla. Beş boyutta 99 planı onar."
     },
     "id": {
       "title": "Bengkel Pipa",
-      "description": "Putar potongan pipa untuk menghubungkan pusat dengan semua ujung. Selesaikan 99 denah dalam lima ukuran."
+      "description": "Putar potongan pipa untuk menghubungkan pusat ke setiap ujung. Perbaiki 99 rancangan dalam lima ukuran."
     },
     "zh-TW": {
       "title": "管線工坊",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Мастерская труб",
-      "description": "Поворачивай трубы, чтобы соединить центр со всеми выходами. Почини сеть на 99 чертежах пяти разных размеров."
+      "description": "Поворачивайте трубы, чтобы соединить центр со всеми выходами. Почините 99 схем пяти размеров."
     },
     "it": {
       "title": "Officina dei tubi",
-      "description": "Ruota i tubi per collegare il centro a tutte le uscite. Completa 99 schemi in cinque formati diversi."
+      "description": "Ruota i tubi per collegare il centro a ogni terminale. Ripara 99 schemi di cinque dimensioni."
     }
   },
   "cover": "./games/pipe-workshop/assets/valve-bench.webp"

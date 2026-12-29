@@ -9,9 +9,16 @@
   const validIndex=i=>Number.isInteger(i)&&i>=0&&i<stages.length;
   const boundedIndex=(value,list)=>Number.isInteger(value)&&value>=0&&value<list.length?value:0;
   let storageOK=true;
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    levels:['drafts'],
+    merge(next, other) {
+      const solved = Array.isArray(other.done) ? other.done.filter(validIndex) : [];
+      next.done = [...new Set([...solved, ...next.done])];
+    }
+  });
   function read() {
     try {
-      const storage=window.BooplandFeed?.storage ?? localStorage;
+      const storage=tabSave;
       const data=JSON.parse(storage.getItem(key));
       return data&&typeof data==='object'?data:{};
     } catch {return {};}
@@ -32,7 +39,7 @@
   function save() {
     drafts[index]={...snapshot(),history,won:state.phase==='won'};
     try {
-      const storage=window.BooplandFeed?.storage ?? localStorage;
+      const storage=tabSave;
       storage.setItem(key,JSON.stringify({index,done:[...done],drafts}));
       storageOK=true;
     } catch {storageOK=false;}

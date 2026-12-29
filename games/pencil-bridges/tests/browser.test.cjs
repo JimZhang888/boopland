@@ -218,7 +218,7 @@ test('isolated headless Chrome: local file, real inputs, save boundaries and res
     });
     await t.test('plain static HTTP hosting under a subdirectory keeps assets and language links working', async () => {
       const repo = path.resolve(root, '../..');
-      const allowed = new Set(['i18n.js', 'analytics.js', 'game-loader.js', 'loading-notes.js','assets/fonts/huiwen-loading.woff2', 'assets/illustrated-play.css','assets/game-paper.css','assets/game-grain.svg',...fs.readdirSync(path.join(repo,'assets/fonts')).filter(f=>/^huiwen-game-titles-\d+\.woff2$/.test(f)).map(f=>'assets/fonts/'+f), ...['grass.webp','sand.webp','index.html','style.css','game.js','engine.js','levels.js','locales.js'].map(f=>'games/pencil-bridges/'+f)]);
+      const allowed = new Set(['i18n.js', 'analytics.js', 'game-loader.js', 'loading-notes.js','assets/game-progress.js','assets/game-book.js','assets/fonts/huiwen-loading.woff2', 'assets/illustrated-play.css','assets/game-paper.css','assets/game-grain.svg',...fs.readdirSync(path.join(repo,'assets/fonts')).filter(f=>/^huiwen-game-titles-\d+\.woff2$/.test(f)).map(f=>'assets/fonts/'+f), ...['grass.webp','sand.webp','index.html','style.css','game.js','engine.js','levels.js','locales.js'].map(f=>'games/pencil-bridges/'+f)]);
       const server = http.createServer((req, res) => {
         const route = new URL(req.url, 'http://localhost').pathname.replace(/^\/sandbox\//, '');
         if (!allowed.has(route)) { res.writeHead(404); res.end(); return; }

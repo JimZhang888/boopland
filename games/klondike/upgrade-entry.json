@@ -8,11 +8,11 @@
     "de": {"description":"Ziehe eine oder drei Karten und sammle jede Farbe vom Ass bis zum König. Löse Aufgaben und Tagesspiele und gehe zurück, um andere Züge zu testen."},
     "es": {"description":"Roba una o tres cartas y ordena cada palo del as al rey. Prueba los retos con solución y la partida diaria. Retrocede para explorar otra ruta."},
     "pt-BR": {"description":"Compre uma ou três cartas e monte cada naipe do ás ao rei. Experimente jogos com solução e desafios diários. Volte para testar outro caminho."},
-    "vi": {"description":"Chọn một hoặc ba và xây dựng mỗi bộ từ A đến K. Thử các giao dịch có thể giải quyết và thách thức hàng ngày, hoặc quay lại để khám phá một dòng khác."},
-    "tr": {"description":"Bir veya üç çek ve as'tan kralına kadar her renk için bir kart oluştur. Çözülür anlaşmalar ve günlük zorlukları deneyin veya başka bir çizgiyi keşfetmek için geri dönün."},
-    "id": {"description":"Draw satu atau tiga dan membangun setiap suit dari as ke raja. Cobalah kesepakatan yang dapat diselesaikan dan tantangan sehari-hari, atau kembali untuk menjelajahi garis lain."},
+    "vi": {"description":"Xếp xen kẽ đỏ đen, gom từng chất từ A đến K. Lật một hoặc ba lá, thử các ván có lời giải và ván mỗi ngày. Quay lại thử nước khác khi xem lại."},
+    "tr": {"description":"Kırmızı ve siyahı dönüşümlü diz, her türü astan papaza topla. Bir ya da üç kart aç, çözülebilir dağıtımları ve günün oyununu dene. Geri dönüp başka bir hamle seç."},
+    "id": {"description":"Susun merah dan hitam bergantian, tiap jenis dari As ke Raja. Buka satu atau tiga kartu, coba susunan yang bisa selesai dan gim harian, lalu coba langkah lain."},
     "zh-TW": {"description":"紅黑相間，按花色從 A 收到 K。翻一張或三張，挑戰有解題庫和每日牌局，覆盤時換條路再試。"},
-    "ru": {"description":"Нарисуйте одну или три карты и построите каждую масть от туза до короля. Попробуйте решаемые сделки и ежедневные вызовы, или перемотайте, чтобы исследовать другую линию."},
-    "it": {"description":"Disegnane uno o tre e costruisci ogni seme dall'asso al re. Prova le offerte risolvibili e le sfide giornaliere, o torna indietro per esplorare un'altra linea."}
+    "ru": {"description":"Чередуйте красные и чёрные карты, собирайте масти от туза до короля. Открывайте по одной или по три карты, пробуйте решаемые расклады и расклад дня, меняйте ходы."},
+    "it": {"description":"Alterna rosso e nero, raccogli i semi dall’asso al re. Scopri una o tre carte, prova partite risolvibili e la sfida del giorno o torna indietro per cambiare mossa."}
   }
 }

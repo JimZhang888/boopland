@@ -225,3 +225,5 @@ dialog::backdrop {background:#42352266}
 
 #parcels {z-index:2}
 .scene .flight {z-index:1}
+:root:is(:lang(ru),:lang(fr),:lang(es)) { --hand:Georgia,"Times New Roman",serif; }
+:root:lang(vi) { --hand:"Palatino Linotype","Times New Roman",serif; }

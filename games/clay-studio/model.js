@@ -80,8 +80,11 @@ const Clay = (() => {
       }
       // Blend high-frequency ridges where the finger meets the surface.
       const copy=p.r.slice();
-      for(let k=Math.max(1,centre-7);k<=Math.min(N-1,centre+7);k++)
-        p.r[k]+=(copy[k-1]+copy[k+1]-2*copy[k])*.24;
+      // A fine pass should preserve sharp shoulders it has already traced.
+      for(let k=Math.max(1,centre-7);k<=Math.min(N-1,centre+7);k++){
+        const blend=fine && k>=low && k<=high ? .024 : .24;
+        p.r[k]+=(copy[k-1]+copy[k+1]-2*copy[k])*blend;
+      }
     }
   }
   return {clamp,N,min,max,orders,fresh,match,stars,sculpt,curve};

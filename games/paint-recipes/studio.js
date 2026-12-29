@@ -12,12 +12,32 @@
   const template=()=>({now:0,guided:Array(4).fill(false),earned:Array(4).fill(false),done:['','','',''],mix:['','','',''],best:['','','','']});
   const fresh=()=>({book:0,free:false,sheet:0,dye:'',pages:recipes.map(template),art:Array.from({length:size+1},()=>[]),brush:false,width:1,recent:[]});
   const valid=x=>typeof x==='string'&&/^[0-4]{0,12}$/.test(x);
-  function restore(){
+  if(!window.BooplandProgress||!window.BooplandBook)return;
+  function collect(page,other,id){
+    if(!page||!Array.isArray(other?.best))return;
+    page.best.forEach((seq,i)=>{
+      const newer=other.best[i],goal=recipes[id][i];
+      if(!newer||!valid(newer))return;
+      const score=Paint.match(newer,goal);
+      if(score>Paint.match(seq,goal))page.best[i]=newer;
+      if(score===100&&(other.earned==null||other.earned[i]===true))page.earned[i]=true;
+    });
+  }
+  const album=window.BooplandBook({
+    settings:{brush:[true,false],width:[0,1,2]},
+    merge(next,other,before,{pages}){
+      const latest=validated(other);
+      if(!latest)return;
+      pages(next.pages,latest.pages,before.pages);
+      pages(next.art,latest.art,before.art);
+      next.pages.forEach((p,i)=>collect(p,latest.pages[i],i));
+    }
+  });
+  function validated(data){
     try {
-      const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
-      if(!data || !recipes[data.book] || !Array.isArray(data.art[data.sheet]) || data.art.length!==size+1 || !valid(data.dye)) return fresh();
-      if(data.pages.length!==size||!data.pages.every(p=>Number.isInteger(p.now)&&p.now>=0&&p.now<4&&[p.mix,p.best,p.done].every(a=>a.length===4&&a.every(valid))))return fresh();
-      if(!data.art.every(a=>Array.isArray(a)&&a.every(v=>valid(v.col)&&(Array.isArray(v.points)||Number.isInteger(v.id)))))return fresh();
+      if(!data || !recipes[data.book] || !Array.isArray(data.art[data.sheet]) || data.art.length!==size+1 || !valid(data.dye)) return null;
+      if(data.pages.length!==size||!data.pages.every(p=>Number.isInteger(p.now)&&p.now>=0&&p.now<4&&[p.mix,p.best,p.done].every(a=>a.length===4&&a.every(valid))))return null;
+      if(!data.art.every(a=>Array.isArray(a)&&a.every(v=>valid(v.col)&&(Array.isArray(v.points)||Number.isInteger(v.id)))))return null;
       if(!Array.isArray(data.recent)||!data.recent.every(valid))data.recent=[];
       if(![0,1,2].includes(data.width))data.width=1;
       // Older albums did not track hints. Keep all stars already awarded.
@@ -27,9 +47,10 @@
           (p.earned==null||p.earned[i]===true));
       });
       return data;
-    } catch {return fresh();}
+    } catch {return null;}
   }
-  const state=restore();
+  function restore(){try{return validated(JSON.parse(album.getItem(key)))}catch{return null}}
+  const state=restore()||fresh();
   if (window.BooplandFeed) state.book = window.BooplandFeed.pick(size);
   const page=()=>state.pages[state.book];
   const index=()=>state.free?state.sheet:state.book;
@@ -41,15 +62,26 @@
   const stars=p=>p.earned.filter(Boolean).length;
   const brushMode=()=>state.free && (state.brush||state.sheet===size);
   const widths=[3,9,22];
-  let guiding=false, hits=[], drawing=null, toastTimer, panel='', failed=false;
-  function toast(msg){
-    $('#toast').textContent=msg;
+  let guiding=false, hits=[], drawing=null, toastKey, toastTimer, panel='', failed=false;
+  function toast(key){
+    toastKey=key;
+    $('#toast').textContent=t(key);
     clearTimeout(toastTimer);
     toastTimer=setTimeout(()=>$('#toast').textContent='',1700);
   }
-  function store(){
-    try {(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(state));}
-    catch {if(!failed)toast(t('error'));failed=true;}
+  function readGallery(){
+    if(failed)return;
+    const latest=restore();
+    if(!latest)return;
+    state.pages.forEach((p,i)=>{
+      if(!state.free&&state.book===i)collect(p,latest.pages[i],i);
+      else state.pages[i]=latest.pages[i];
+    });
+    latest.art.forEach((strokes,i)=>{if(!state.free||state.sheet!==i)state.art[i]=strokes;});
+  }
+  function store(setting){
+    try {album.setItem(key,JSON.stringify(state),setting);failed=false;}
+    catch {if(!failed)toast('error');failed=true;}
   }
   function surface(w,h) {
     const el=document.createElement('canvas');el.width=w;el.height=h;return el;
@@ -148,7 +180,7 @@
     }
   }
   function fill(id){
-    if(!mix())return toast(t('color'));
+    if(!mix())return toast('color');
     sweep(id,mix());remember(mix());actions().push({id,col:mix()});refresh();
     pulse(pic);
   }
@@ -170,7 +202,7 @@
     return b;
   });
   function change(seq,b){
-    if(seq.length>12) {toast(t('full'));pulse($('#undo'));return;}
+    if(seq.length>12) {toast('full');pulse($('#undo'));return;}
     if(state.free)state.dye=seq;
     else {
       const p=page();
@@ -195,12 +227,12 @@
     meter.replaceChildren();
     if(index()!==size) {
       for(const [on,id,name] of [[false,'fill','paint'],[true,'pen','draw']]){
-        const b=button(t(name),()=>{state.brush=on;refresh();},icon(id),state.brush===on?'selected':'');
+        const b=button(t(name),()=>{state.brush=on;refresh('brush');},icon(id),state.brush===on?'selected':'');
         b.setAttribute('aria-pressed',state.brush===on);
         meter.append(b);
       }
     }
-    if(brushMode())meter.append(button(t('size'),()=>{state.width=(state.width+1)%3;refresh();},'<i style="border-radius:50%;background:#55493d;width:'+widths[state.width]+'px;height:'+widths[state.width]+'px"></i>'));
+    if(brushMode())meter.append(button(t('size'),()=>{state.width=(state.width+1)%3;refresh('width');},'<i style="border-radius:50%;background:#55493d;width:'+widths[state.width]+'px;height:'+widths[state.width]+'px"></i>'));
   }
   function desk(){
     const seq=mix(), n=Paint.count(seq), s=score(),ready=s>=94;
@@ -296,16 +328,17 @@
     $('#save').innerHTML=download+t('save');
     $('#remix').innerHTML=pen+t('free');
   }
-  function refresh(){
+  function refresh(setting){
     drawing=null;
     $('#result').hidden=!finished();
     $('#desk').hidden=finished();
     picture();strip();
     if(finished())result();
     else { if(state.free)tools();recalls();desk(); }
-    store();
+    store(setting);
   }
   function toggleMode(){
+    readGallery();
     if(!state.free)state.sheet=state.book;
     state.free=!state.free;refresh();
   }
@@ -319,6 +352,7 @@
     state.pages[state.book]={...template(),best:page().best,earned:page().earned};refresh();
   };
   $('#next').onclick=()=>{
+    readGallery();
     const start=state.book;
     for(let j=1;j<=size;j++){
       const k=(start+j)%size;
@@ -332,7 +366,7 @@
     c.globalCompositeOperation='destination-over';c.fillStyle='#fffdf4';c.fillRect(0,0,out.width,out.height);
     c.globalCompositeOperation='multiply';c.globalAlpha=.045;c.fillStyle=c.createPattern(grain,'repeat');c.fillRect(0,0,out.width,out.height);
     out.toBlob(blob=>{
-      if(!blob)return toast(t('error'));
+      if(!blob)return toast('error');
       const a=document.createElement('a');
       a.download='paint-'+(index()+1)+'.png';a.href=URL.createObjectURL(blob);
       a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
@@ -344,7 +378,7 @@
   }
   pic.onpointerdown=e=>{
     if(!brushMode()||drawing||e.button!==0)return;
-    if(!mix())return toast(t('color'));
+    if(!mix())return toast('color');
     pic.setPointerCapture(e.pointerId);
     drawing={points:point(e),width:state.width,col:mix(),pointer:e.pointerId};
     drawPart(0);
@@ -377,6 +411,7 @@
     if(hit)fill(hit.id);else pulse($('#strip'));
   };
   function gallery(artMode){
+    readGallery();
     const el=$('#inside');
     el.innerHTML='<div class="row"></div><div id="gallery"></div>';
     for(const on of [false,true])el.querySelector('.row').append(button(t(on?'free':'task'),()=>gallery(on),t(on?'free':'task'),on===artMode?'selected':''));
@@ -386,6 +421,7 @@
       const p=state.pages[id],best=p?.best.every(Boolean);
       const description=id===size?t('blank'):artMode?String(id+1):(id+1)+' · '+p.best.filter(Boolean).length+'/4 ★'+stars(p);
       const item=button(description,()=>{
+        readGallery();
         state.free=artMode;
         if(artMode)state.sheet=id;
         else state.book=id;
@@ -412,7 +448,9 @@
     el.replaceChildren();
     if(name==='album')gallery(state.free);
     if(name==='help')for(const msg of ['info','tips','create']){
-      const p=document.createElement('p');p.textContent=t(msg);el.append(p);
+      const p=document.createElement('p');p.textContent=t(msg);
+      if(msg==='create'&&window.BooplandFeed)p.textContent+=' '+window.BooplandFeed.saveNote;
+      el.append(p);
     }
     if(name==='review'){
       viewing=id;
@@ -428,6 +466,7 @@
   $('#close').onclick=()=>modal.close();
   modal.onclick=e=>{if(e.target===modal)modal.close();};
   window.addEventListener('boopland:languagechange',()=>{
+    if($('#toast').textContent)$('#toast').textContent=t(toastKey);
     refresh();if(modal.open)openPanel(panel);
   });
   window.addEventListener('keydown',e=>{
@@ -435,7 +474,7 @@
     if(finished())return;
     if(/^[1-5]$/.test(e.key))tubes[e.key-1].click();
     if(e.key==='Backspace'){e.preventDefault();$('#undo').click();}
-    if(e.key==='?'||e.key.toLowerCase()==='h')$('#hint').click();
+    if(!state.free&&(e.key==='?'||e.key.toLowerCase()==='h'))$('#hint').click();
     if(e.key==='Enter'&&document.activeElement===document.body&&!state.free)apply();
   });
   refresh();

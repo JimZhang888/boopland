@@ -15,10 +15,26 @@
      x.edit>=0 && x.edit<B.MAX && x.edit<=x.tracks.length && B.validTracks([x.draft]) &&
      Number.isInteger(x.tick) && x.tick>=0 && x.tick<=B.END && x.draft.every(([k])=>k<=x.tick);
  }
+ const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+   merge(next, other, before) {
+     if (other.version !== 1) return;
+     if (Number.isInteger(other.record) && other.record < 100)
+       next.record = Math.max(next.record, other.record);
+     for (let i=-1; i<B.menu.length; i++) {
+       const b=other.best?.[i], a=next.best[i];
+       if (Number.isInteger(b?.time) && b.time>0 && b.time<=B.END &&
+           Number.isInteger(b.count) && b.count>0 && b.count<=B.MAX) {
+         next.best[i] = {count:Math.min(a?.count ?? Infinity,b.count), time:Math.min(a?.time ?? Infinity,b.time)};
+       }
+       if (valid(other.saves?.[i]) && JSON.stringify(next.saves[i] || blank()) === JSON.stringify(before.saves?.[i] || blank()))
+         next.saves[i] = other.saves[i];
+     }
+   }
+ });
  function read() {
    const data={version:1,level:0,free:{items:'012',layout:0},speed:1,saves:{},best:{},record:0};
    try {
-     const d=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
+     const d=JSON.parse(tabSave.getItem(key));
      if(d?.version===1) {
        if(validLevel(d.level)) data.level=d.level;
        if([.5,1,2].includes(d.speed)) data.speed=d.speed;
@@ -45,10 +61,12 @@
    if(watching) return;
    s.tick=w.done?Math.max(w.tick,s.draft.at(-1)?.[0]??0):w.tick;
    data.saves[data.level]=s;
-   try {(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data))} catch {}
+   try {tabSave.setItem(key,JSON.stringify(data))} catch {}
  }
+ let raf=0;
  function play(run) {
    playing=run;
+   if(run&&!raf)raf=requestAnimationFrame(frame);
    last=performance.now();
    if(!run) {fast=false;save()}
    draw();
@@ -188,7 +206,7 @@
        if(w.tick%25===0) save();
      }
    }
-   requestAnimationFrame(frame);
+   raf=playing?requestAnimationFrame(frame):0;
  }
  function effect(e) {
    if(errors.includes(e.key)) {
@@ -333,7 +351,7 @@
  }
  function panel() {
    const {type,id}=choice;
-   let title=t(type), html='';
+   let title='', html='';
    if(type==='help') {
      html=row(art(0)+icon('next')+art(4)+icon('next')+art(7))+paragraph('tip1')+
        row(art(1)+art(1)+icon('next')+art(11)+icon('next')+art(3))+
@@ -382,7 +400,7 @@
        (w.done?btn(next,t(next)+icon('next'),'primary'):btn('add',t(crew()>=B.MAX?'edit':'relay'),'primary'))+
        row(btn('watch',icon('repeat')+t('watch'))+btn('restart',t('again')));
    }
-   $('heading').textContent=title;
+   $('heading').textContent=title||t(type);
    $('content').innerHTML=html;
  }
  $('content').addEventListener('click',e=>{
@@ -480,7 +498,7 @@
    if(b && e.detail===0) command(+b.dataset.id);
  });
  document.addEventListener('keydown',e=>{
-   if(e.code==='Space' && !choice && !e.repeat && !e.target.closest('a,button')) {
+   if(e.code==='Space' && !choice && !e.repeat && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target.closest('a,button')) {
      e.preventDefault();$('toggle').click();
    }
  });
@@ -493,8 +511,8 @@
    if(playing) play(false);
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden) suspend()});
+ window.addEventListener('blur',()=>{if(playing||drag)suspend()});
  window.addEventListener('pagehide',suspend);
  openOrder(window.BooplandFeed?.pick(B.menu.length) ?? data.level);
- requestAnimationFrame(frame);
 })();
 

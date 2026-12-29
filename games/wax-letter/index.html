@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="wax-letter.title">Wax Seal Studio</title>
-<script src="../../game-loader.js?v=2" data-scripts="4" data-random-start></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="5" data-random-start></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=11e46ac79bf7">
 <header>
   <a id="home" href="../../games.html" data-i18n-label="common.back">
     <svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
@@ -21,7 +21,7 @@
   </button>
 </header>
 <main>
-  <section id="work"><canvas id="desk" role="button" tabindex="0"></canvas></section>
+  <section id="work"><canvas id="desk" data-drag-input="pointer" role="button" tabindex="0"></canvas></section>
   <section id="tools">
     <div id="step"><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><strong id="label"></strong></div>
     <div id="hint" role="status"></div>
@@ -54,9 +54,10 @@
   <p id="note"></p>
   <div id="pages"></div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="languages.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="languages.js?v=71a527aee9dd"></script>
 <script src="art.js"></script>
-<script src="studio.js"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="studio.js?v=5ecd805aec2f"></script>
 </body>
 </html>

@@ -128,7 +128,8 @@ button:active{translate:0 1px}
  .sheet header strong{font-size:14px}
  #task h2{font-size:20px}
  .prompt{font-size:15px}
- .menu-grid button{padding:8px}
+ .menu-grid button{padding:8px;overflow-wrap:anywhere}
+ .menu-grid button:lang(de){padding-inline:3px;font-size:13px}
  .result-view h2{font-size:30px}
  .review{overflow:auto;min-height:50px}
  .ending-actions{display:grid;grid-template-columns:1fr 1fr}

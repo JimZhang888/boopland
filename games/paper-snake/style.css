@@ -18,7 +18,7 @@
   --board: min(740px, var(--height) - var(--bar) - var(--rim), var(--width) - var(--side) - 2.5 * var(--rim));
   --key: clamp(44px, 7.55dvh, 64px);
 }
-:root:not(:lang(zh-CN)):not(:lang(ko)):not(:lang(ja)) { --hand: Georgia, serif; }
+:root:not(:lang(zh-CN)):not(:lang(ko)):not(:lang(ja)):not(:lang(vi)) { --hand: Georgia, serif; }
 * { box-sizing: border-box; }
 html, body { margin: 0; width: 100%; }
 body {
@@ -348,7 +348,7 @@ dialog .primary { display: block; margin: 22px auto 0; }
 @media (hover: hover) {
   .back-link:hover { color: var(--green); text-decoration: underline; }
   .icon-button:enabled:hover, .speed-options button:enabled:hover, .dpad button:hover { background-color: #e4e7c7; }
-  button:enabled:hover:not(:active) { transform: translateY(-1px); }
+  button:enabled:hover:not(:active) { filter: brightness(.96) saturate(1.12); }
 }
 @media (max-height: 620px), (max-width: 900px) {
   :root {
@@ -394,7 +394,7 @@ dialog .primary { display: block; margin: 22px auto 0; }
   .score-item strong { font-size: 18px; }
   .score-item svg, .score-item .apple-icon { width: 19px; }
 }
-@media (max-height: 350px), (max-width: 540px) {
+@media (max-height: 380px), (max-width: 540px) {
   .label { display: none; }
   .side-panel { padding-block: 0; }
   .speed-options { margin: 0; }
@@ -524,4 +524,9 @@ dialog .primary { display: block; margin: 22px auto 0; }
   .speed-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
   .speed-options button { min-height: 44px; font-size: 12px; }
   .speed-options svg, #speed-hint { display: none; }
+}
+:root:lang(vi) { --hand:"Palatino Linotype","Times New Roman",serif; }
+@media (max-width: 365px) and (orientation: portrait) {
+  .speed-options:lang(ru) { grid-template-columns: 1.13fr .87fr; gap: 4px; }
+  .speed-options:lang(ru) button { padding-inline: 1px; }
 }

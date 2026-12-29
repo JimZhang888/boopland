@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="woodlock.title">榫卯动物园</title>
-<script src="../../game-loader.js?v=2" data-random-start data-scripts="6"></script>
+<script src="../../game-loader.js?v=2.1" data-random-start data-scripts="7"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="paper.css?v=affaf126d14a">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
  <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -51,8 +51,8 @@
     </div>
     <div id="studio">
       <div id="picture">
-        <canvas id="toy" tabindex="0" data-i18n-label="woodlock.view"></canvas>
-        <div id="direction" aria-hidden="true"><svg viewBox="0 0 64 34"><path d="M5 17h49M42 5l15 12-15 12" stroke-width="9" stroke="#fffbec"/><path d="M5 17h49M42 5l15 12-15 12" stroke-width="5"/></svg></div>
+        <canvas id="toy" tabindex="0" data-i18n-label="woodlock.view" data-drag-input="pointer"></canvas>
+        <div id="direction" data-drag-input="pointer" aria-hidden="true"><svg viewBox="0 0 64 34"><path d="M5 17h49M42 5l15 12-15 12" stroke-width="9" stroke="#fffbec"/><path d="M5 17h49M42 5l15 12-15 12" stroke-width="5"/></svg></div>
         <div id="burst"></div>
       </div>
       <div class="view-tools">
@@ -63,7 +63,7 @@
     </div>
     <section id="controls">
       <div class="note"><svg><use href="#i-pin"/></svg><span id="tip" role="status"></span></div>
-      <div id="tracks"></div>
+      <div id="tracks" data-drag-input="pointer"></div>
       <div id="actions">
         <button id="restart"><svg><use href="#i-restart"/></svg><span data-i18n="woodlock.restart"></span></button>
         <button id="undo"><svg><use href="#i-undo"/></svg><span data-i18n="woodlock.undo"></span></button>
@@ -74,14 +74,17 @@
 </main>
 <dialog id="modal" aria-labelledby="heading">
  <div class="dialogTop"><h2 id="heading"></h2><button id="close" data-i18n-label="woodlock.close" data-i18n-title="woodlock.close"><svg><use href="#i-close"/></svg></button></div>
- <div id="body"></div>
- <a class="exit" data-i18n="common.back" href="../../games.html"></a>
+  <div class="reading">
+    <div id="body"></div>
+    <a class="exit" data-i18n="common.back" href="../../games.html"></a>
+  </div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="words.js?v=4d21fe11c15d"></script>
 <script src="locks.js"></script>
 <script src="carver.js"></script>
 <script src="toys.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=b0446815172b"></script>
 </body>
 </html>

@@ -43,7 +43,21 @@ for(const bad of [null,{},[],{version:2},{version:1,level:-4,completed:[-1,18,'1
 }
 global.window={};global.BooplandI18n={register(){}};require('./words.js');
 const dictionaries=window.StoryDictionaries,keys=Object.keys(dictionaries.en).sort();
-for(const [lang,dict] of Object.entries(dictionaries)){assert.deepEqual(Object.keys(dict).sort(),keys);tests++;ok(Object.values(dict).every(v=>typeof v==='string'&&v.length>0),'Complete language '+lang);}
-const evidence={suite:'causal-rules',assertions:tests,levels:18,languages:8,report};
+const languages=Object.keys(dictionaries).length;
+assert.deepEqual(Object.keys(dictionaries).sort(),['zh-CN','zh-TW','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','ru','it'].sort());tests++;
+const placeholders=text=>(text.match(/\{\w+\}/g)||[]).sort();
+for(const [lang,dict] of Object.entries(dictionaries)){
+ assert.deepEqual(Object.keys(dict).sort(),keys);tests++;
+ ok(Object.values(dict).every(v=>typeof v==='string'&&v.trim()),'Complete language '+lang);
+ ok(dict.wet!==dict.dry,'Wet and dry states must be distinct in '+lang);
+ for(const prefix of ['name_','scene_','title_','goal_']){
+  const values=keys.filter(k=>k.startsWith(prefix)).map(k=>dict[k]);
+  ok(new Set(values).size===values.length,'Distinct '+prefix+' labels in '+lang);
+ }
+ for(const key of keys){
+  assert.deepEqual(placeholders(dict[key]),placeholders(dictionaries.en[key]),lang+' '+key);tests++;
+ }
+}
+const evidence={suite:'causal-rules',assertions:tests,levels:18,languages,report};
 fs.mkdirSync(path.join(__dirname,'evidence'),{recursive:true});fs.writeFileSync(path.join(__dirname,'evidence','rules-results.json'),JSON.stringify(evidence,null,2));
-console.log(JSON.stringify({passed:true,assertions:tests,levels:18,equivalentStories:18,counterexamples:18,languages:8}));
+console.log(JSON.stringify({passed:true,assertions:tests,levels:18,equivalentStories:18,counterexamples:18,languages}));

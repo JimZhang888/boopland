@@ -15,7 +15,8 @@ main{
   gap:clamp(5px,1.65vh,21px);user-select:none;-webkit-user-select:none
 }
 header,.heading{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-header{grid-area:top;padding:0 clamp(0px,2vw,18px)}
+header{grid-area:top;padding:0 clamp(0px,2vw,18px);grid-template-columns:auto minmax(0,1fr) auto;column-gap:6px}
+header h1{text-wrap:balance;overflow-wrap:anywhere}
 button,a{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
   padding:5px 13px;border:1px solid var(--edge);border-radius:22px 25px 21px 24px;
@@ -91,6 +92,9 @@ dialog::backdrop{background:#4b362853}
   #steps li{font-size:14px}
   #pups canvas{width:clamp(42px,13vw,56px)}
 }
+@media (max-width:360px){
+  header h1:lang(tr){font-size:clamp(16px,5vw,18px)}
+}
 @media (max-height:650px) and (orientation:portrait){
   main{gap:4px;padding-bottom:max(9px,env(safe-area-inset-bottom))}
   #steps canvas{width:37px}
@@ -124,3 +128,4 @@ dialog::backdrop{background:#4b362853}
   *{transition:none!important}
   button:hover,a:hover,button:active,a:active{transform:none}
 }
+:root:lang(vi) :is(h1, h2, #hint, #steps) { font-family: "Palatino Linotype", "Times New Roman", serif; }

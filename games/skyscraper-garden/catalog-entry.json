@@ -1,49 +1,49 @@
 {
   "title": "楼影花园",
-  "description": "沿四面线索种下高楼，在 24 座光影花园里解开摩天楼数谜。",
+  "description": "从四面看高楼，试排楼高、推理遮挡，解开 72 座花园和每日一题。",
   "category": "益智",
   "path": "./games/skyscraper-garden/index.html",
   "color": "#fcf0dd",
   "locales": {
     "en": {
       "title": "Skyscraper Garden",
-      "description": "Follow the skyline clues and grow towers through 24 Skyscrapers puzzles."
+      "description": "Look from each edge and test tower heights in 72 skyline puzzles and a daily garden."
     },
     "ja": {
       "title": "ビル影の庭",
-      "description": "四方の手がかりからビルを並べ、24 の光と影の庭を完成させよう。"
+      "description": "四方からビルの見え方を確かめ、高さを推理。72 の庭と毎日の一問に挑戦。"
     },
     "ko": {
       "title": "빌딩 그림자 정원",
-      "description": "사방의 단서에 맞춰 빌딩을 심고 24개의 스카이스크레이퍼 퍼즐을 완성하세요."
+      "description": "사방에서 보이는 빌딩 수로 높이를 추리해요. 정원 72개와 오늘의 문제에 도전하세요."
     },
     "fr": {
       "title": "Jardin des tours",
-      "description": "Suivez les indices des quatre côtés et cultivez 24 jardins de gratte-ciel."
+      "description": "Testez les hauteurs et comptez les tours visibles dans 72 jardins et le défi du jour."
     },
     "de": {
       "title": "Turmgarten",
-      "description": "Folge den Randhinweisen und gestalte 24 Gärten voller Wolkenkratzer-Rätsel."
+      "description": "Prüfe die Sicht von allen Seiten und bestimme die Turmhöhen in 72 Gärten und im Tagesrätsel."
     },
     "es": {
       "title": "Jardín de torres",
-      "description": "Sigue las pistas de los bordes y cultiva 24 jardines de puzles de rascacielos."
+      "description": "Prueba alturas y cuenta las torres visibles en 72 jardines y el reto diario."
     },
     "pt-BR": {
       "title": "Jardim de torres",
-      "description": "Siga as pistas das bordas e cultive 24 jardins de quebra-cabeças de arranha-céus."
+      "description": "Teste alturas e conte as torres visíveis em 72 jardins e no desafio diário."
     },
     "vi": {
       "title": "Vườn cao ốc",
-      "description": "Xem từ mỗi cạnh và thử độ cao tháp trong 72 câu đố đường chân trời và một vườn hàng ngày."
+      "description": "Nhìn cao ốc từ bốn phía, thử xếp chiều cao và tìm tòa bị che khuất. Giải 72 khu vườn và đề hằng ngày."
     },
     "tr": {
       "title": "Gökdelen bahçesi",
-      "description": "Her bir kenardan bakın ve 72 gökyüzü puzzlesi ve günlük bir bahçede kule yüksekliklerini test edin."
+      "description": "Gökdelenlere dört yandan bak, yükseklikleri dene ve hangi binaların gizlendiğini bul. 72 bahçe ve her gün yeni bir soru."
     },
     "id": {
       "title": "Taman Pencakar Langit",
-      "description": "Lihat dari setiap tepi dan uji ketinggian menara di 72 teka-teki skyline dan kebun harian."
+      "description": "Amati gedung dari empat sisi, susun ketinggian, dan cari gedung yang tertutup. Pecahkan teka-teki di 72 taman dan tantangan harian."
     },
     "zh-TW": {
       "title": "樓影花園",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Сад небоскрёбов",
-      "description": "Посмотрите с каждого края и проверьте высоту башни в 72 головоломках с изображением горизонта и ежедневном саду."
+      "description": "Смотрите на башни с четырёх сторон и подбирайте высоту с учётом того, какие здания закрывают друг друга. 72 сада и задача дня."
     },
     "it": {
       "title": "Giardino di grattacieli",
-      "description": "Guarda da ogni angolo e testa le altezze delle torri in 72 puzzle sullo skyline e un giardino quotidiano."
+      "description": "Osserva i grattacieli dai quattro lati e deduci le altezze in base agli edifici nascosti. Risolvi 72 giardini e la sfida quotidiana."
     }
   },
   "cover": "./games/skyscraper-garden/cover-art-v2.webp"

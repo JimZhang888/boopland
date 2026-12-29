@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f2e8">
   <title data-i18n="seven-day-island.title">荒岛七日</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5" data-load-images=".job img"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="5" data-load-images=".job img"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="../../i18n.js"></script>
-  <script defer src="strings.js"></script>
+  <link rel="stylesheet" href="style.css?v=f37951207ef9">
+  <script defer src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script defer src="strings.js?v=79802a7ae5b3"></script>
   <script defer src="island.js"></script>
   <script defer src="shore.js"></script>
-  <script defer src="play.js"></script>
+  <script defer src="play.js?v=4402ec51f9c1"></script>
 <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4q5-1 8 2 4-3 8-2v14q-4-1-8 2-4-3-8-2zM12 6v14"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="m5 21 1-18m0 1q4-2 7 1t6 0l-1 9q-3 1-6-1t-6 0"/></symbol>
@@ -68,7 +68,7 @@
 <section class="workpad">
 <div id="planner">
 <div class="section-heading"><h2 data-i18n="seven-day-island.allocation"></h2><span id="counter"></span></div>
-<div class="dice-row"><button class="die" data-die="0"><span class="face" aria-hidden="true"></span><span class="die-job"></span></button><button class="die" data-die="1"><span class="face" aria-hidden="true"></span><span class="die-job"></span></button><button class="die" data-die="2"><span class="face" aria-hidden="true"></span><span class="die-job"></span></button></div>
+<div class="dice-row" data-drag-input="click"><button class="die" data-die="0"><span class="face" aria-hidden="true"></span><span class="die-job"></span></button><button class="die" data-die="1"><span class="face" aria-hidden="true"></span><span class="die-job"></span></button><button class="die" data-die="2"><span class="face" aria-hidden="true"></span><span class="die-job"></span></button></div>
 <div class="tools"><button id="skill"></button><button id="role"></button></div>
 <div class="job-grid"><button class="job" data-job="water"><img src="./water.webp" alt=""><span><strong></strong><small class="gain"></small></span></button><button class="job" data-job="food"><img src="./food.webp" alt=""><span><strong></strong><small class="gain"></small></span></button><button class="job" data-job="wood"><img src="./wood.webp" alt=""><span><strong></strong><small class="gain"></small></span></button><button class="job" data-job="build"><img src="./build.webp" alt=""><span><strong></strong><small class="gain"></small></span></button><button class="job" data-job="camp"><svg class="ico" aria-hidden="true"><use href="#i-camp"/></svg><span><strong></strong><small class="gain"></small></span></button><button class="job" data-job="signal"><svg class="ico" aria-hidden="true"><use href="#i-signal"/></svg><span><strong></strong><small class="gain"></small></span></button></div>
 <p id="hint" role="status"></p>

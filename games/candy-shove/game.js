@@ -31,9 +31,18 @@
        r.moves.length>=10000||/[^0-4]/.test(r.moves))return null;
     return {moves:r.moves,seed:r.seed,helped:false};
   }
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    scores: { medals:'max' },
+    levels: ['records'],
+    merge(next, other, before) {
+      if (validInt(other.best,10000000)) next.best = Math.max(next.best,other.best);
+      if (JSON.stringify(next.run) === JSON.stringify(before.run)) next.run = arcadeRecord(other.run) ?? next.run;
+      if (next.audio === before.audio && typeof other.audio === 'boolean') next.audio = other.audio;
+    }
+  });
   function restore() {
     let data={};
-    try {data=JSON.parse((window.BooplandFeed?.storage??localStorage).getItem(storageKey))||{};}catch{}
+    try {data=JSON.parse(tabSave.getItem(storageKey))||{};}catch{}
     const records=levels.map((_,i)=>puzzleRecord(data.records?.[i],i));
     const medals=levels.map((_,i)=>validInt(data.medals?.[i],3)?data.medals[i]:0);
     const run=arcadeRecord(data.run)??newRun();
@@ -46,7 +55,7 @@
   // The active board owns its undo stack. Import only other boards and scores.
   function syncOtherGames() {
     try {
-      const store=window.BooplandFeed?.storage??localStorage;
+      const store=tabSave;
       const old=JSON.parse(store.getItem(storageKey)||'null');
       if(validInt(old?.best,10000000))data.best=Math.max(old.best,data.best);
       data.medals=data.medals.map((m,i)=>validInt(old?.medals?.[i],3)?Math.max(m,old.medals[i]):m);
@@ -58,9 +67,9 @@
       });
     }catch{}
   }
-  function save() {
+  function save(setting) {
     syncOtherGames();
-    try {(window.BooplandFeed?.storage??localStorage).setItem(storageKey,JSON.stringify(data));sessionOnly=false;}
+    try {tabSave.setItem(storageKey,JSON.stringify(data),setting);sessionOnly=false;}
     catch {sessionOnly=true;}
   }
   let audio;
@@ -334,11 +343,11 @@
     }
     if(window.BooplandFeed||sessionOnly)para(window.BooplandFeed?.saveNote??t('session'),true);
     if(first)dialog.showModal();
-    const focus=kind==='levels'?dialog.querySelector('[aria-current]'):dialog.querySelector('.primary');
+    const focus=kind==='help'?$('dismiss'):kind==='levels'?dialog.querySelector('[aria-current]'):dialog.querySelector('.primary');
     focus?.focus({preventScroll:true});dialog.scrollTop=0;
     if(kind==='levels')focus?.scrollIntoView({block:'nearest'});
   }
-  $('audio').onclick=()=>{data.audio=!data.audio;syncSound();save();sound('tap');};
+  $('audio').onclick=()=>{data.audio=!data.audio;syncSound();save('audio');sound('tap');};
   $('levels').onclick=()=>open('levels');
   $('help').onclick=()=>open('help');
   $('mode').onclick=switchMode;
@@ -358,7 +367,7 @@
     if(k==='z'&&(!dialog.open||popup==='result')){undo();return;}
     if(dialog.open)return;
     if(k==='r'){open('confirm');return;}
-    if(k==='?'||k==='escape'){open('help');return;}
+    if(k==='?'||k==='escape'){e.preventDefault();open('help');return;}
     if(k==='h'){showHint();return;}
     if(animating||E.ended(state))return;
     if(k>='1'&&k<='5'&&k.length===1)move(Number(k)-1);

@@ -125,10 +125,11 @@ h2{padding-inline:24px;line-height:1.25}
   #details .how canvas{width:42px}
   #details canvas{width:145px}
   #grid{gap:5px}
-  #grid+small{display:none}
+  #grid+small{display:block;margin-top:5px;text-wrap:balance}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #page:focus{outline:none}
 #page.focus-ring:focus-visible{outline:1px dashed #62755780;outline-offset:-2px}
 body:after{opacity:.42}
 h1:not(:lang(zh)),h2:not(:lang(zh)){font-family:Georgia,"Segoe UI","PingFang SC",serif}
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

@@ -99,3 +99,4 @@ dialog::backdrop{background:#625b4c55;backdrop-filter:blur(3px)}
  #content p{margin:5px 0}
 }
 @media(prefers-reduced-motion:reduce){button:active:not(:disabled),a:active{transform:none}}
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

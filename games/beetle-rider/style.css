@@ -536,3 +536,5 @@ small {
     gap: 15px;
   }
 }
+:is(h1,h2):is(:lang(ru), :lang(tr), :lang(it), :lang(fr), :lang(de), :lang(es), :lang(pt-BR)){font-family:Georgia,serif}
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

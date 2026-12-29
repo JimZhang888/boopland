@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title data-i18n="title">鼯鼠送信</title>
-  <script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="7" data-random-start></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=32c6ff5b8131">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H3M10 5l-7 7 7 7"/></symbol>
   <symbol id="i-map" viewBox="0 0 24 24"><path d="M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2ZM9 3v15m6-12v15"/></symbol>
@@ -37,7 +37,7 @@
     <button class="nav" id="pause" data-i18n-label="pause" data-i18n-title="pause"><svg><use href="#i-pause"/></svg></button>
   </header>
   <section id="stage">
-    <canvas id="world" role="img" data-i18n-label="objective"></canvas>
+    <canvas id="world" role="img" data-i18n-label="objective" data-drag-input="pointer"></canvas>
     <div id="hud">
       <div class="bag"><svg><use href="#i-letter"/></svg><span id="cargo"></span></div>
       <div id="track"><div id="bar"></div><div id="posts"></div></div>
@@ -74,11 +74,12 @@
     </div>
   </section>
 </main>
-<script src="../../i18n.js"></script>
-<script src="./words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="./words.js?v=b0254cda9d15"></script>
 <script src="./flight.js"></script>
 <script src="./art.js"></script>
 <script src="./view.js"></script>
-<script src="./main.js"></script>
+<script src="./main.js?v=f691fcebf5bc"></script>
 </body>
 </html>

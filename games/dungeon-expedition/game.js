@@ -6,13 +6,30 @@
   const mapRenderer=art.createRenderer(board);
   let animationFrame=0;
   let storageOK=true,badSave=false,record={wins:0,floor:0},state=null,started=false,overview=false,aim=null,view=null,dialogView=null,lastFocus=null;
-  function read(key){try{return localStorage.getItem(key);}catch{storageOK=false;return null;}}
-  function write(key,value){try{localStorage.setItem(key,value);return true;}catch{storageOK=false;return false;}}
+  if (!window.BooplandProgress || !window.BooplandBook) return;
+  const storage = window.BooplandBook();
+  function read(key){try{return storage.getItem(key);}catch{storageOK=false;return null;}}
+  function write(key,value){try{storage.setItem(key,value);return true;}catch{storageOK=false;return false;}}
   const raw=read(SAVE);if(raw){state=E.deserialize(raw);badSave=!state;started=!!state;}
-  try{const r=JSON.parse(read(RECORD));if(r&&Number.isSafeInteger(r.wins)&&r.wins>=0&&r.wins<100000&&Number.isInteger(r.floor)&&r.floor>=0&&r.floor<=15)record=r;}catch{/* A damaged record never blocks a run. */}
+  let recordPending=false;
+  function refreshRecord(){
+    try{
+      const r=JSON.parse(read(RECORD));
+      if(r&&Number.isSafeInteger(r.wins)&&r.wins>=0&&r.wins<100000&&Number.isInteger(r.floor)&&r.floor>=0&&r.floor<=15){
+        record=recordPending ? {wins:Math.max(r.wins,record.wins),floor:Math.max(r.floor,record.floor)} : r;
+      }
+    }catch{/* A damaged record never blocks a run. */}
+  }
+  refreshRecord();
   if(!state)state=E.newGame({seed:'paper-lantern'});
   function freshSeed(){try{return 'P-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase();}catch{return 'P-'+Date.now().toString(36).toUpperCase();}}
-  function persist(){write(SAVE,E.serialize(state));}
+  function persist(){
+    if(recordPending){
+      refreshRecord();
+      recordPending=!write(RECORD,JSON.stringify(record));
+    }
+    storageOK=write(SAVE,E.serialize(state))&&!recordPending;
+  }
   function message(entry){if(!entry)return '';const aliases={level:'levelLog',guard:'guardLog',bomb:'bombLog',sweep:'sweepLog',rest:'restLog',forge:'forgeLog'};const v={...entry.values};if(v.enemy)v.name=t(v.enemy);if(v.item)v.name=t(v.item,{n:v.value});return t(aliases[entry.key]||entry.key,v);}
   function visibleEnemies(){const vis=E.visible(state);return state.enemies.filter(e=>vis[E.index(e.x,e.y)]).sort((a,b)=>E.distance(a,state.player)-E.distance(b,state.player));}
   function selectedEnemy(list=visibleEnemies()){return list.find(e=>e.id===aim)||list[0]||null;}
@@ -51,9 +68,14 @@
     if(!result.accepted){announce(t(result.reason));return;}
     mapRenderer.transition(state,result.state,action);
     const beforeLog=state.log.map(message).join('|');state=result.state;aim=state.enemies.some(e=>e.id===aim)?aim:null;
-    record.floor=Math.max(record.floor,state.floor);
-    if(state.status==='won'&&oldStatus!=='won')record.wins++;
-    write(RECORD,JSON.stringify(record));persist();render();
+    const won=state.status==='won'&&oldStatus!=='won';
+    if(state.floor>record.floor||won){
+      refreshRecord();
+      record.floor=Math.max(record.floor,state.floor);
+      if(won)record.wins=Math.min(99999,record.wins+1);
+      recordPending=true;
+    }
+    persist();render();
     const afterLog=state.log.map(message).join('|');announce((beforeLog!==afterLog?message(state.log.at(-1)):t('turnPosition',{turn:state.turn,x:state.player.x+1,y:state.player.y+1,hp:state.player.hp}))+(!storageOK?' '+t('saveOff'):''));
     if(state.status!=='playing')showResult();
   }
@@ -186,7 +208,8 @@
       badSave=false;
       overview=false;
       aim=null;
-      record.floor=Math.max(record.floor,1);
+      refreshRecord();
+      if(record.floor<1){record.floor=1;recordPending=true;}
       persist();
       closeDialog();
       render();
@@ -257,7 +280,7 @@
     }
     board.focus({preventScroll:true});
   });
-  document.addEventListener('keydown',event=>{if(dialog.open||event.ctrlKey||event.metaKey||event.altKey||event.target.matches('input,select,textarea'))return;const k=event.key.toLowerCase(),dirs={arrowup:[0,-1],w:[0,-1],arrowright:[1,0],d:[1,0],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0]};if(dirs[k]||['g',' ','h','b','x','e','m','?'].includes(k)){event.preventDefault();if(event.repeat)return;if(dirs[k]){const[dx,dy]=dirs[k];act({type:'move',dx,dy});}else if(k==='g'||k===' ')act({type:'guard'});else if(k==='h')act({type:'potion'});else if(k==='b')useBomb();else if(k==='x')act({type:'sweep'});else if(k==='e')interact();else if(k==='m'){stopWalk();overview=!overview;render();}else showHelp();}});
+  document.addEventListener('keydown',event=>{if(dialog.open||event.ctrlKey||event.metaKey||event.altKey||event.target.matches('input,select,textarea')||(event.key===' '&&event.target.closest?.('button,a')))return;const k=event.key.toLowerCase(),dirs={arrowup:[0,-1],w:[0,-1],arrowright:[1,0],d:[1,0],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0]};if(dirs[k]||['g',' ','h','b','x','e','m','?'].includes(k)){event.preventDefault();if(event.repeat)return;if(dirs[k]){const[dx,dy]=dirs[k];act({type:'move',dx,dy});}else if(k==='g'||k===' ')act({type:'guard'});else if(k==='h')act({type:'potion'});else if(k==='b')useBomb();else if(k==='x')act({type:'sweep'});else if(k==='e')interact();else if(k==='m'){stopWalk();overview=!overview;render();}else showHelp();}});
   window.addEventListener('boopland:languagechange',()=>{const active=dialogView;render();announce(message(state.log.at(-1)));if(active)({setup:showSetup,menu:showMenu,help:showHelp,camp:showCamp,result:showResult})[active]();});
   new ResizeObserver(draw).observe(board.parentElement);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopWalk();draw();});

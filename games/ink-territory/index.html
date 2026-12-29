@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="ink.title">圈地小画家</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="4" data-load-images="#mini-art image"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="6" data-load-images="#mini-art image"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=e5366c4696d2">
   <main class="game-shell">
     <header class="topbar">
       <a class="back" href="../../games.html" data-i18n="common.back">返回大厅</a>
@@ -28,7 +28,7 @@
 
     <section class="play-area">
       <div class="paper-stage" id="stage">
-        <canvas id="board" width="960" height="800" tabindex="0" role="img" data-i18n-label="ink.boardLabel" aria-describedby="live-status"></canvas>
+        <canvas id="board" data-drag-input="pointer" width="960" height="800" tabindex="0" role="img" data-i18n-label="ink.boardLabel" aria-describedby="live-status"></canvas>
         <div class="board-caption" aria-hidden="true"><span id="board-page">01 / 30</span><b id="features"></b><span id="tally"></span><span id="clock">00:00</span></div>
       </div>
       <aside class="controls" data-i18n-label="ink.controlsLabel">
@@ -88,9 +88,11 @@
       <a class="modal-back" href="../../games.html" data-i18n="common.back">返回大厅</a>
     </div>
   </dialog>
-  <script src="../../i18n.js"></script>
-  <script src="translations.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="translations.js?v=1469ef29cda0"></script>
   <script src="engine.js"></script>
-  <script src="game.js?v=b3cd969bcaed"></script>
+  <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="../../assets/game-book.js?v=ead58a2472f9"></script>
+  <script src="game.js?v=1999868a0066"></script>
 </body>
 </html>

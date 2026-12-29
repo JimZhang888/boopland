@@ -3,6 +3,20 @@
   const $=q=>document.querySelector(q), ui=BooplandI18n, t=(key,args)=>ui.t('pv.'+key,args);
   const stage=$('#stage'), dialog=$('dialog'), panel=$('#panel'), score=$('#score');
   const scene=PaperTown($('canvas'),$('#sheet')), G=Village;
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    merge(next,other){
+      if(!Array.isArray(other.best))return;
+      for(let i=0;i<levels;i++){
+        const path=other.best[i],board=Streets[i];
+        if(!Array.isArray(path))continue;
+        if(next.best[i]&&next.best[i].length<=path.length)continue;
+        const states=restore(board,path);
+        if(!G.won(board,states.at(-1)))continue;
+        next.best[i]=path.slice(0,states.length-1);
+      }
+    }
+  });
   const saveKey='boopland:parallax-village:1', motion=matchMedia('(prefers-reduced-motion: reduce)');
   const par=Streets.map(b=>G.route(b,G.start()).length);
   const best=[], levels=Streets.length;
@@ -18,17 +32,16 @@
     return states
   }
   function save(){
-    try{ (window.BooplandFeed?.storage ?? localStorage).setItem(saveKey,JSON.stringify({level,best,route})) }
+    try{ (window.BooplandFeed?.storage ?? localProgress).setItem(saveKey,JSON.stringify({level,best,route})); saved=true }
     catch{ saved=false }
   }
   function load(){
     let data;
-    try {data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(saveKey))}catch{}
+    try {data=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(saveKey))}catch{}
     if(Array.isArray(data?.best)){
       for(let i=0;i<levels;i++){
         const path=data.best[i],b=Streets[i],r=restore(b,path);
-        if(!G.won(b,r.at(-1)))break;
-        best.push(path.slice(0,r.length-1))
+        if(G.won(b,r.at(-1)))best[i]=path.slice(0,r.length-1)
       }
     }
     const valid=Number.isInteger(data?.level)&&data.level>=0&&data.level<levels&&data.level<=best.length;
@@ -252,17 +265,24 @@
   // Handle primary touch on release, and keep native clicks for the mouse and keyboard.
   for(const dir of ['left','right']){
     const button=$('#'+dir);
-    let pointer,handled=-Infinity;
-    button.onpointerdown=e=>{if(e.isPrimary&&e.pointerType==='touch')pointer=e.pointerId};
-    button.onpointercancel=()=>{pointer=null};
+    let pointer=null,handled=null;
+    button.onpointerdown=e=>{
+      handled=null;
+      if(e.isPrimary&&e.pointerType==='touch')pointer=e.pointerId
+    };
+    button.onpointercancel=e=>{if(e.pointerId===pointer)pointer=null};
     button.onpointerup=e=>{
       if(e.pointerId!==pointer)return;
-      pointer=null;handled=performance.now();
+      pointer=null;handled=e.pointerId;
       const r=button.getBoundingClientRect();
       if(e.clientX>=r.x&&e.clientX<=r.right&&e.clientY>=r.y&&e.clientY<=r.bottom)act(dir)
     };
     button.onclick=e=>{
-      if(e.detail&&e.pointerType!=='mouse'&&performance.now()-handled<650)return;
+      // The compatibility click can arrive late, or as a mouse click in WebKit.
+      // A real press, including a pen, always starts a fresh action above.
+      if(e.detail&&handled!==null&&(!e.pointerType||e.pointerType==='mouse'||e.pointerId===handled)){
+        handled=null;return
+      }
       act(dir)
     }
   }

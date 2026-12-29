@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="title">牧羊犬出动</title>
-<script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+<script src="../../game-loader.js?v=2.1" data-random-start data-scripts="6"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="../../assets/game-paper.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
+<link rel="stylesheet" href="style.css?v=408050ad4dc4">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
  <symbol id="back" viewBox="0 0 32 32"><path d="M13 6Q6 12 3 16L13 26M4 16Q13 15 29 16"/></symbol>
  <symbol id="star" viewBox="0 0 32 32"><path d="M15 3Q16 1 17 3L21 11 30 12Q32 12 30 14L24 20 25 29 16 25 7 29 8 20 2 14Q0 12 2 12L11 11Z"/></symbol>
@@ -29,7 +29,7 @@
   <div id="count" role="status"><canvas width="90" height="80"></canvas><b></b></div>
   <div id="timer"><svg><use href="#clock"/></svg><b></b></div>
  </section>
- <div id="board"><canvas id="field" tabindex="0" data-i18n-label="lead"></canvas></div>
+ <div id="board"><canvas id="field" data-drag-input="pointer" tabindex="0" data-i18n-label="lead"></canvas></div>
  <div class="notes"><div id="hint" role="status"></div><div id="goal"></div></div>
  <footer>
   <div class="mode"><button id="timed"><svg><use href="#clock"/></svg><span data-i18n="timed"></span></button><button id="practice"><svg><use href="#leaf"/></svg><span data-i18n="practice"></span></button></div>
@@ -42,9 +42,10 @@
  <div id="warning" data-i18n="storage" hidden></div>
  <section id="buttons"></section>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="words.js?v=b5b7a1c059f9"></script>
 <script src="pasture.js"></script>
 <script src="paint.js"></script>
-<script src="game.js?v=b4a1af883050"></script>
+<script src="game.js?v=a0bc213053ed"></script>
 </body></html>

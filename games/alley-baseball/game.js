@@ -129,6 +129,16 @@ $('pitch').innerHTML=`
 
 // Only save the inputs. Rebuild both the score and every replay through the same rules.
 const key='boopland:alley-baseball:1';
+const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+  merge(next, other, before) {
+    const a = next.book, b = other.book;
+    if (!b || !Array.isArray(b.best) || b.best.length !== 6) return;
+    a.best = a.best.map((v,i) => valid(b.best[i],36) ? Math.max(v,b.best[i]) : v);
+    for (const k of ['long','practice','streak']) if (valid(b[k])) a[k] = Math.max(a[k],b[k]);
+    for (const k of ['hr','safe']) if (valid(b[k]))
+      a[k] = Math.min(1e6, b[k] + Math.max(0, a[k] - (before.book?.[k] || 0)));
+  }
+});
 let book={best:[0,0,0,0,0,0],hr:0,long:0,safe:0,practice:0,streak:0},stored=true;
 let s=B.start(window.BooplandFeed?.pick(6) ?? 0),history=[],last=null,phase='ready',panel='',paused=false,clock=0,prev=0,raf=0;
 let p=B.pitch(s),aim=null,replay=null,reviewFrom='',hitPhase='',inputLock=0;
@@ -137,8 +147,9 @@ const won=()=>!practice()&&s.runs>=goal(), complete=()=>s.over||won();
 const valid=(v,cap=1e6)=>Number.isSafeInteger(v)&&v>=0&&v<=cap;
 function save(){
  try{
-  (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({book,level:s.level,mode:s.mode,seed:s.seed,
+  tabSave.setItem(key,JSON.stringify({book,level:s.level,mode:s.mode,seed:s.seed,
    inputs:history.map(e=>[e.swing,e.go])}));
+  stored=true;
  }catch{stored=false}
 }
 function shot(swing){
@@ -153,11 +164,11 @@ function run(go){
 }
 function load(){
  try{
-  const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
+  const data=JSON.parse(tabSave.getItem(key));
   if(!data)return;
   const b=data.book;
-  if(Array.isArray(b.best)&&b.best.length===6&&b.best.every(v=>valid(v,36))&&
-    ['hr','long','safe','practice','streak'].every(k=>valid(b[k])))book=b;
+  if(Array.isArray(b?.best))book.best=book.best.map((n,i)=>valid(b.best[i],36)?b.best[i]:n);
+  for(const k of ['hr','long','safe','practice','streak'])if(valid(b?.[k]))book[k]=b[k];
   if(!valid(data.level,5)||!valid(data.seed,4294967295)||!['match','practice'].includes(data.mode)||
    !Array.isArray(data.inputs)||data.inputs.length>36)return;
   s=B.start(data.level,data.seed,data.mode);
@@ -445,7 +456,7 @@ $('pitch').addEventListener('pointerdown',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(panel||paused||e.altKey||e.ctrlKey||e.metaKey)return;
- if(e.key==='Escape'||e.code==='KeyP'){if(!e.repeat)phase==='replay'?endReplay():open('pause');return}
+ if(e.key==='Escape'||e.code==='KeyP'){e.preventDefault();if(!e.repeat)phase==='replay'?endReplay():open('pause');return}
  if(phase==='flight'&&e.key.startsWith('Arrow')){
   e.preventDefault();
   aim=aim||{x:0,y:0};
@@ -515,7 +526,9 @@ function renderPanel(){
   sheet.append(row(el('b',practice()?t('hits'):t('runs')),el('strong',practice()?s.hits+' / 10':s.runs+' / '+goal())),
     row(t('hits')+' '+s.hits,t('homer')+' '+s.homers,t('streak')+' '+s.best),
     row(t('safe')+' '+history.filter(a=>a.run==='safe').length,t('foul')+' '+s.fouls,'#'+s.pitches));
-  add(sheet,el('p',eventName(last)+' · '+detail(last)),el('small',hint(last)));
+  const summary=el('div','','box-score');
+  summary.append(sheet,el('p',eventName(last)+' · '+detail(last)),el('small',hint(last)));
+  add(summary);
   if(won()&&s.level<5)add(button(t('advance'),()=>fresh(s.level+1),'primary','advance'));
   else if(practice())add(button(t('clubs'),()=>open('clubs'),'primary'));
   else if(won())add(button(t('clubs'),()=>open('clubs'),'primary'));
@@ -553,6 +566,7 @@ function suspend(){
  save();
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});
+window.addEventListener('blur',()=>{if(!panel&&phase==='flight')suspend()});
 window.addEventListener('pagehide',suspend);
 window.addEventListener('boopland:languagechange',()=>{ui();if(panel)renderPanel()});
 load();

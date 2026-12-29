@@ -1,49 +1,49 @@
 {
   "title": "叠牌寻对",
-  "description": "从层层纸牌间寻找自由的对子，走过三套144张布局，慢慢解开叠放的时光。",
+  "description": "在 24 种叠牌布局里找出自由对子，每天解一局，复盘看看哪一步打开了新牌。",
   "path": "./games/mahjong-solitaire/index.html",
   "category": "棋牌",
   "color": "#fcf1de",
   "locales": {
     "en": {
       "title": "Paper Tile Pairs",
-      "description": "Find free pairs in a layered paper stack. Three full 144-tile layouts, with hints, undo and saved progress."
+      "description": "Match free tiles in 24 layouts, try the daily deal and replay moves to see what opened up."
     },
     "ja": {
       "title": "重ね牌あわせ",
-      "description": "重なる紙の牌から取れる組を探そう。各144枚の三つの配置を、ヒント・手戻し・続きからの再開で楽しめます。"
+      "description": "24種の配置で取れるペアを探そう。毎日の一局や手順の振り返りも楽しめます。"
     },
     "ko": {
       "title": "겹겹이 짝 찾기",
-      "description": "겹친 종이 패에서 열린 짝을 찾으세요. 각 144장인 세 가지 배치와 힌트, 되돌리기, 이어하기를 제공합니다."
+      "description": "24가지 배치에서 열린 짝을 찾고 매일 새 판에 도전하세요. 복기로 어떤 패가 열렸는지 살펴보세요."
     },
     "fr": {
       "title": "Paires de papier",
-      "description": "Trouvez les paires libres dans une pile de papier. Trois plateaux de 144 tuiles, avec indices, annulation et sauvegarde."
+      "description": "Associez les tuiles libres de 24 plateaux, relevez le défi du jour et revoyez vos coups."
     },
     "de": {
       "title": "Papierpaare",
-      "description": "Finde freie Paare im Papierstapel. Drei Muster mit je 144 Steinen, Tipps, Rückgängig-Funktion und gespeichertem Fortschritt."
+      "description": "Finde freie Paare in 24 Mustern, löse das Tagesrätsel und sieh dir deine Züge noch einmal an."
     },
     "es": {
       "title": "Parejas de papel",
-      "description": "Encuentra parejas libres entre capas de papel. Tres diseños de 144 fichas, con pistas, deshacer y progreso guardado."
+      "description": "Busca parejas libres en 24 diseños, resuelve el reto diario y repasa tus jugadas."
     },
     "pt-BR": {
       "title": "Pares de papel",
-      "description": "Encontre pares livres entre camadas de papel. Três formatos de 144 peças, com dicas, desfazer e progresso salvo."
+      "description": "Encontre pares livres em 24 formatos, jogue o desafio diário e reveja suas jogadas."
     },
     "vi": {
       "title": "Ghép đôi quân bài",
-      "description": "Đặt gạch miễn phí trong 24 bảng, thử giao dịch hàng ngày và chơi lại các bước để xem những gì mở ra."
+      "description": "Ghép các quân tự do trong 24 bố cục. Thử đề hằng ngày và xem lại từng bước để biết quân nào được mở."
     },
     "tr": {
       "title": "Eşli taşlar",
-      "description": "24 farklı düzenlemede ücretsiz taşlarla eşleşin, günlük anlaşmayı deneyin ve neyin açıldığını görmek için hareketleri tekrarlayın."
+      "description": "24 düzende açık taşları eşleştir. Günlük bulmacayı çöz, hamleleri izleyip hangi taşların açıldığını gör."
     },
     "id": {
       "title": "Pasangan Ubin",
-      "description": "Match ubin gratis di 24 tata letak, coba kesepakatan harian dan replay gerakan untuk melihat apa yang dibuka."
+      "description": "Pasangkan ubin bebas dalam 24 susunan. Coba tantangan harian dan tinjau langkah yang membuka ubin baru."
     },
     "zh-TW": {
       "title": "疊牌尋對",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Пары плиток",
-      "description": "Сопоставьте бесплатные плитки в 24 макетах, попробуйте ежедневную сделку и повторите ход, чтобы увидеть, что открылось."
+      "description": "Находите пары свободных плиток в 24 раскладках. Решайте задачу дня и смотрите, какие ходы открыли новые плитки."
     },
     "it": {
       "title": "Coppie di tessere",
-      "description": "Abbina piastrelle libere in 24 layout, prova l'affare giornaliero e rigioca le mosse per vedere cosa si è aperto."
+      "description": "Abbina le tessere libere in 24 disposizioni. Prova la sfida del giorno e rivedi le mosse che hanno liberato nuove tessere."
     }
   },
   "cover": "./games/mahjong-solitaire/cover-art-v2.webp"

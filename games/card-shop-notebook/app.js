@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  const localStore = () => window.BooplandStorage ?? localStorage;
   const E = window.CardShop, A = window.ShopArt, I = window.BooplandI18n;
   const KEY = 'boopland-card-shop-notebook-v1';
   const $ = id => document.getElementById(id);
@@ -9,7 +10,7 @@
   const series = id => t('set' + id);
   const cardName = id => t('card' + id);
   let oldSave = null, storageAvailable = true, badSave = false;
-  try { const raw = localStorage.getItem(KEY); oldSave = raw ? E.load(raw) : null; badSave = !!raw && !oldSave; } catch { storageAvailable = false; }
+  try { const raw = localStore().getItem(KEY); oldSave = raw ? E.load(raw) : null; badSave = !!raw && !oldSave; } catch { storageAvailable = false; }
   let state = oldSave || E.create((Date.now() ^ 0xace17) >>> 0);
   let selected = E.currentGuest(state)?.set ?? E.trend(state), tab = 'shop', albumSet = 0, draftGoal = state.goal;
   let modalKind = '', modalData = null, previousFocus = null, toastTimer;
@@ -17,7 +18,7 @@
   const disabled = yes => yes ? ' disabled' : '';
   const btn = (label, action, attrs = '', dis = false, cls = '') => '<button class="' + cls + '" data-action="' + action + '" ' + attrs + disabled(dis) + '>' + label + '</button>';
   function persist() {
-    try { localStorage.setItem(KEY, E.save(state)); storageAvailable = true; }
+    try { localStore().setItem(KEY, E.save(state)); storageAvailable = true; }
     catch { storageAvailable = false; toast(t('cannotSave')); }
   }
   function toast(message) {
@@ -254,7 +255,18 @@
     else if (action === 'filter') { albumSet = Number(button.dataset.set); render(); }
     else if (action === 'help') showModal('help');
     else if (action === 'dismiss') hideModal();
-    else if (action === 'begin') { if (!oldSave) state = E.create(state.seed, draftGoal); oldSave = state; persist(); hideModal(); render(); if (state.phase === 'ended') showModal('ending'); }
+    else if (action === 'begin') {
+      // Re-read once at the welcome screen so Continue never rolls another shop back.
+      const resume = !!oldSave;
+      try { oldSave = E.load(localStore().getItem(KEY)); } catch { storageAvailable = false; }
+      if (oldSave) {
+        state = oldSave; selected = E.currentGuest(state)?.set ?? E.trend(state);
+        if (!resume && draftGoal !== state.goal) { render(); showModal('welcome'); return; }
+      } else {
+        state = E.create(state.seed, draftGoal); selected = E.trend(state); oldSave = state; persist();
+      }
+      hideModal(); render(); if (state.phase === 'ended') showModal('ending');
+    }
     else if (action === 'goal') { draftGoal = button.dataset.goal; const scroll = $('modal-body').scrollTop; drawModal(); $('modal-body').scrollTop = scroll; $('modal-body').querySelector('.goal-option.selected')?.focus({preventScroll:true}); }
     else if (action === 'restartAsk') { draftGoal = state.goal; showModal('restart'); }
     else if (action === 'restartConfirm') { state = E.create(state.seed, draftGoal); oldSave = state; badSave = false; selected = E.trend(state); tab = 'shop'; albumSet = 0; persist(); hideModal(); render(); }
@@ -269,6 +281,7 @@
     else execute(action);
   });
   document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
     if ($('modal-wrap').hidden) { if(event.key==='Escape') showModal('pause'); return; }
     if (event.key === 'Escape' && modalKind !== 'welcome') { event.preventDefault(); hideModal(); }
     if (event.key === 'Tab') {

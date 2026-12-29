@@ -1,6 +1,6 @@
 {
   "title": "皮影戏班",
-  "description": "拨动影偶、灯距与关节，在一方小戏台上拼出六幕皮影短戏。",
+  "description": "拖影偶、调灯距，双杆合演狐兔闹灯、梁祝化蝶等二十四幕纸影戏。",
   "order": 68,
   "category": "解谜",
   "path": "./games/shadow-theatre/index.html",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "皮影戏班",
-      "description": "拨动影偶、灯距与关节，在一方小戏台上拼出六幕皮影短戏。"
+      "description": "拖影偶、调灯距，双杆合演狐兔闹灯、梁祝化蝶等二十四幕纸影戏。"
     },
     "en": {
       "title": "Shadow Theatre",
-      "description": "Move, layer and light paper puppets to bring six shadow plays to life."
+      "description": "Move puppets, adjust the light and pair the rods in 24 shadow scenes."
     },
     "ja": {
       "title": "影絵一座",
-      "description": "人形を重ね、灯りとの距離や関節を調節して、六幕の影絵を上演しよう。"
+      "description": "人形と灯りを操り、二本の棒で全24幕の影絵を演じよう。"
     },
     "ko": {
       "title": "그림자 극단",
-      "description": "인형을 겹치고 등불 거리와 관절을 조절해 여섯 막의 그림자극을 완성하세요."
+      "description": "인형과 등불 거리를 조절하고 두 막대로 24막의 그림자극을 펼쳐 보세요."
     },
     "fr": {
       "title": "Théâtre d’ombres",
-      "description": "Déplacez et articulez les figurines à la lumière d’une lampe pour jouer six scènes d’ombres."
+      "description": "Maniez les figurines, la lumière et les deux tiges dans 24 scènes d’ombres."
     },
     "de": {
       "title": "Schattentheater",
-      "description": "Bewege und drehe die Figuren im Lampenlicht und spiele sechs kleine Schattenstücke."
+      "description": "Führe Figuren mit zwei Stäben und spiele mit Licht in 24 Schattenszenen."
     },
     "es": {
       "title": "Teatro de sombras",
-      "description": "Mueve y articula figuras a la luz de una lámpara para representar seis pequeñas obras de sombras."
+      "description": "Mueve las figuras, ajusta la luz y usa dos varillas en 24 escenas de sombras."
     },
     "pt-BR": {
       "title": "Teatro de sombras",
-      "description": "Mova e articule os bonecos à luz de uma lâmpada para encenar seis peças de teatro de sombras."
+      "description": "Mova os bonecos, ajuste a luz e use duas hastes em 24 cenas de sombras."
     },
     "vi": {
       "title": "Rạp bóng múa",
-      "description": "Di chuyển con rối, điều chỉnh ánh sáng và cặp thanh trong 24 cảnh bóng tối."
+      "description": "Di chuyển con rối, chỉnh khoảng cách đèn và phối hợp hai cần điều khiển để diễn 24 màn múa rối bóng."
     },
     "tr": {
       "title": "Gölge tiyatrosu",
-      "description": "Kuklaları hareket ettirin, ışığı ayarlayın ve 24 gölge sahnesinde çubukları çiftleştirin."
+      "description": "Kuklaları sürükle, lambanın uzaklığını ayarla ve iki çubuğu birlikte kullanarak 24 gölge oyunu sahnele."
     },
     "id": {
       "title": "Teater Bayangan",
-      "description": "Memindahkan boneka, mengatur cahaya dan pasangan batang di 24 adegan bayangan."
+      "description": "Geser boneka, atur jarak lampu dan gerakkan dua tangkai sekaligus untuk mementaskan 24 adegan teater bayangan."
     },
     "zh-TW": {
       "title": "皮影戲班",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Театр теней",
-      "description": "Перемещайте куклы, регулируйте свет и соединяйте стержни в 24 сценах теней."
+      "description": "Передвигайте кукол, меняйте расстояние до лампы и управляйте двумя тростями, чтобы разыграть 24 сцены театра теней."
     },
     "it": {
       "title": "Teatro d’ombre",
-      "description": "Muovi i burattini, regola la luce e accoppi le aste in 24 scene di ombre."
+      "description": "Sposta le marionette, regola la distanza della lampada e coordina le due aste per portare in scena 24 quadri del teatro delle ombre."
     }
   }
 }

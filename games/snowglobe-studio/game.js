@@ -31,15 +31,16 @@
       'Setze Äste und neige das Dach. Schüttle die Kugel und lass einen Weg im Schnee frei.',
       'Coloca ramas, gira el tejado y agita la bola para dejar un camino entre la nieve.',
       'Coloque galhos, gire o telhado e sacuda o globo para deixar um caminho na neve.',
-      "Đặt cành cây và quay mái nhà. Lắc trái đất và để lại một con đường qua tuyết.",
-      "Dalları yerleştir ve çatıyı çevir. Küreyi salla ve karın içinde bir yol bırak.",
-      "Tetapkan cabang dan putar atap. Goncangkan bola dunia dan tinggalkan jalur melalui salju.",
+      "Xếp cành cây, nghiêng mái nhà rồi lắc quả cầu tuyết. Xem tuyết rơi vào đâu và chừa lối cho các bạn nhỏ.",
+      "Dalları yerleştir, çatıyı eğ ve kar küresini salla. Kar tanelerini izle, minik hayvanlara yol bırak.",
+      "Atur dahan, miringkan atap lalu goyang bola salju. Amati jatuhnya salju dan sisakan jalan bagi hewan kecil.",
       "擺樹枝、轉屋簷，撥動玻璃球，看雪花落在哪兒，給小動物留條路。",
-      "Установите ветки и поверните крышу. Встряхните земной шар и оставить путь через снег.",
-      "Impostare i rami e girare il tetto. Scuotere il globo e lasciare un percorso attraverso la neve.",
+      "Расставьте ветки, наклоните крышу и встряхните снежный шар. Проследите за снежинками и оставьте зверятам дорожку.",
+      "Sistema i rami, inclina il tetto e scuoti la palla di neve. Guarda dove cadono i fiocchi e lascia un passaggio agli animaletti.",
     ],
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripristina'],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
@@ -52,18 +53,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -90,12 +91,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -106,12 +107,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -154,12 +155,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -170,20 +171,20 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
-    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Dự thảo", "Taslak", "Draf", "未完草稿", "Проект", "Bozza"],
-    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Chính", "Ana bölüm", "Utama", "主線", "Сюжет", "Storia"],
+    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Bản nháp", "Taslak", "Draf", "未完草稿", "Черновик", "Bozza"],
+    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Màn chính", "Ana oyun", "Utama", "主線", "Основные", "Principali"],
     revise: [
       '打开副本',
       'Edit a copy',
@@ -194,11 +195,11 @@
       'Editar copia',
       'Editar cópia',
       "Sửa bản sao",
-      "Bir kopyayı düzenleyin",
-      "Sunting salinan",
+      "Kopyayı düzenle",
+      "Edit salinan",
       "開啟副本",
-      "Редактирование копии",
-      "Modificare una copia",
+      "Изменить копию",
+      "Modifica una copia",
     ],
     guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Hướng dẫn", "Kılavuz", "Panduan", "參考", "Правила", "Guida"],
     exit: ['返回', 'Back', '戻る', '뒤로', 'Retour', 'Zurück', 'Volver', 'Voltar', "Về", "Geri", "Kembali", "返回", "Назад", "Indietro"],
@@ -212,12 +213,28 @@
       'Schneekugel',
       'Taller',
       'Oficina',
-      "Thung lũng tuyết",
-      "Kar stüdyosu",
-      "Studio salju",
+      "Tự tạo cảnh",
+      "Kar atölyesi",
+      "Kreasi salju",
       "自由搖雪",
-      "Студия снега",
-      "Studio di neve",
+      "Свой пейзаж",
+      "Neve libera",
+    ],
+    keys: [
+      "键盘 · 1–3 选屋檐或树枝，左右移动，空格转向。W 换风向，T 看雪路，Enter 摇雪或完成。",
+      "Keyboard · Choose a roof or branch with 1–3. Move with ← → and tilt with Space. W changes the wind and T shows the paths. Press Enter to shake or finish.",
+      "キーボード · 1〜3で屋根や枝を選び、左右で移動、スペースで傾ける。Wで風向き、Tで雪の道筋を表示。Enterで振るか完成。",
+      "키보드 · 1–3으로 지붕이나 가지를 골라 좌우로 옮기고 스페이스로 기울여요. W로 바람을 바꾸고 T로 눈길을 봐요. Enter로 흔들거나 완성해요.",
+      "Clavier · Choisissez un toit ou une branche avec 1 à 3. Déplacez avec ← → et inclinez avec Espace. W change le vent, T montre les trajectoires. Entrée pour secouer ou finir.",
+      "Tastatur · Mit 1–3 Dach oder Ast wählen, mit ← → bewegen und mit der Leertaste neigen. W ändert den Wind, T zeigt die Flugbahnen. Enter zum Schütteln oder Abschließen.",
+      "Teclado · Elige un tejado o rama con 1–3. Mueve con ← → e inclina con Espacio. W cambia el viento y T muestra las trayectorias. Intro para agitar o terminar.",
+      "Teclado · Escolha um telhado ou galho com 1–3. Mova com ← → e incline com Espaço. W muda o vento e T mostra os trajetos. Enter para sacudir ou concluir.",
+      "Bàn phím · 1–3 chọn mái nhà hoặc cành cây, ← → di chuyển, phím cách đổi độ nghiêng. W đổi hướng gió, T xem đường tuyết rơi, Enter lắc hoặc hoàn tất.",
+      "Klavye · 1–3 ile çatı ya da dal seç, ← → ile taşı, boşlukla eğ. W rüzgârı değiştirir, T karın izlediği yolu gösterir. Sallamak veya bitirmek için Enter’a bas.",
+      "Papan ketik · Pilih atap atau dahan dengan 1–3, geser dengan ← → dan miringkan dengan Spasi. W mengubah arah angin, T menampilkan lintasan salju. Tekan Enter untuk mengguncang atau menyelesaikan.",
+      "鍵盤 · 1–3 選屋簷或樹枝，左右移動，空白鍵轉向。W 換風向，T 看雪路，Enter 搖雪或完成。",
+      "Клавиатура · 1–3 выбирают крышу или ветку, ← → двигают, пробел наклоняет. W меняет ветер, T показывает путь снега. Enter — встряхнуть или завершить.",
+      "Tastiera · Scegli un tetto o un ramo con 1–3. Sposta con ← → e inclina con Spazio. W cambia il vento e T mostra le traiettorie. Premi Invio per scuotere o finire.",
     ],
     guide: [
       '点屋檐让积雪滑向另一边，拖圆钮平移屋檐或树枝。在空处左右划决定风向，或按摇雪沿用上次的风。',
@@ -228,12 +245,12 @@
       'Dach oder Ast antippen zum Kippen, den Knopf zum Verschieben ziehen. Wische über den Himmel für Wind oder schüttle erneut.',
       'Toca tejado o rama para inclinar. Arrastra el botón. Desliza sobre el cielo para dirigir el viento o vuelve a agitar.',
       'Toque no telhado ou galho para inclinar. Arraste o pino. Deslize no céu para mudar o vento ou agite de novo.',
-      "Đánh vào mái nhà hay cây để nghiêng nó. Kéo nó ra bên cạnh. Nhấn vào kính trống để thổi tuyết sang trái hoặc phải, hoặc rung lên với gió cuối cùng.",
-      "Çatıyı veya ağacı eğip eğmek için vur. Pin'ini yanlara çek. Kar fırlatmak için boş camları sola veya sağa kaydırın, ya da son rüzgarla sallanın.",
-      "Ketuk atap atau pohon untuk memijatnya. Tarik pinnya ke samping. Seret kaca kosong untuk meniup salju ke kiri atau kanan, atau goncang dengan angin terakhir.",
+      "Chạm mái nhà hoặc cành cây để đổi độ nghiêng. Kéo nút tròn để di chuyển ngang. Vuốt chỗ trống sang trái hoặc phải để chọn hướng gió. Chạm Lắc để dùng hướng gió cũ.",
+      "Çatıyı veya dalı eğmek için dokun. Yuvarlak düğmeden tutup yana sürükle. Rüzgâr için camın boş yerinde sağa veya sola kaydır. Önceki rüzgârı kullanmak için Salla’ya dokun.",
+      "Ketuk atap atau dahan agar miring. Seret tombol bulat ke samping untuk memindahkannya. Usap bagian kaca yang kosong ke kiri atau kanan untuk menentukan arah angin. Ketuk Goyang untuk memakai arah terakhir.",
       "點屋簷讓積雪滑向另一邊，拖圓鈕平移屋簷或樹枝。在空處左右劃決定風向，或按搖雪沿用上次的風。",
-      "Нажмите крышу или боух, чтобы наклонить его. Перетащите его в сторону. Перетащить пустой стекло, чтобы дуть снег налево или направо, или трясти с последним ветром.",
-      "Toccare un tetto o bough per inclinarlo. Trascinare il suo pin lateralmente. Scorri il vetro vuoto per soffiare neve a sinistra oa destra, o scuotere con l'ultimo vento.",
+      "Коснитесь крыши или ветки, чтобы изменить наклон. Потяните круглый рычажок вбок. Проведите по пустому месту влево или вправо, чтобы задать ветер. Кнопка «Встряхнуть» сохранит прежнее направление.",
+      "Tocca il tetto o un ramo per inclinarlo. Trascina il perno tondo di lato. Scorri sul vetro libero a destra o a sinistra per scegliere il vento, oppure tocca Scuoti per mantenere la direzione precedente.",
     ],
     extra: [
       '花盆至少接到标出的雪量，别让门口超过红线。每局雪量固定。目标会随关卡改变，数字是雪片数，门口越空星越多。',
@@ -244,14 +261,14 @@
       'Sammle genug Flocken in beiden Töpfen. Die Tür darf höchstens die angezeigte Menge haben. Weniger Schnee an der Tür gibt mehr Sterne.',
       'Llena las macetas al menos hasta la marca sin superar el límite de la puerta. La cantidad es fija. Menos nieve en la puerta da más estrellas.',
       'Alcance o mínimo dos vasos sem passar do limite da porta. A neve é fixa. Menos neve na porta rende mais estrelas.',
-      "Thỏa mãn tối thiểu cho cả hai bình và ở dưới giới hạn cửa. Mỗi cảnh có một số lượng vỏ cố định.",
-      "Her iki pot için minimumu karşıla ve kapının altında kal. Her sahne için belli bir sayıda pul var. Daha temiz bir kapı daha fazla yıldız kazanır.",
-      "Menemukan minimum untuk kedua pot dan tetap di bawah batas pintu. Setiap adegan memiliki jumlah serpihan yang tetap pintu yang lebih bersih mendapatkan lebih banyak bintang.",
+      "Mỗi chậu phải nhận ít nhất số bông tuyết ghi bên dưới. Đừng để tuyết trước cửa vượt vạch đỏ. Lượng tuyết mỗi màn cố định. Cửa càng thoáng, càng nhiều sao.",
+      "İki saksının da en az gösterilen sayıda kar tanesi toplaması gerek. Kapıdaki kırmızı çizgiyi geçme. Her bölümde kar miktarı sabit. Kapıda ne kadar az kar varsa o kadar çok yıldız alırsın.",
+      "Setiap pot harus menampung setidaknya sejumlah angka yang tertera. Salju di pintu tak boleh melewati garis merah. Jumlah salju tiap babak tetap. Makin sedikit salju di pintu, makin banyak bintang.",
       "花盆至少接到標出的雪量，別讓門口超過紅線。每局雪量固定。目標會隨關卡改變，數字是雪片數，門口越空星越多。",
-      "Соответствуйте минимальным требованиям для обоих банков и остаться ниже лимита двери. Каждая сцена имеет фиксированное количество хлопьев. Чистая дверь зарабатывает больше звезд.",
-      "Soddisfare il minimo per entrambi i piatti e rimanere sotto il limite della porta. Ogni scena ha un numero fisso di fiocchi. Una porta più chiara guadagna più stelle.",
+      "В каждый горшок должно упасть не меньше снежинок, чем указано. У двери нельзя превысить красную черту. Число снежинок на уровне постоянно. Чем свободнее вход, тем больше звёзд.",
+      "In ogni vaso devono cadere almeno i fiocchi indicati. Davanti alla porta non superare la linea rossa. La quantità di neve è fissa per ogni livello. Meno neve all’ingresso dà più stelle.",
     ],
-    shake: ['摇雪', 'Shake', '振る', '흔들기', 'Secouer', 'Schütteln', 'Agitar', 'Agitar', "Lắc", "Salla", "Goyang", "搖雪", "Встряхни", "Agitare"],
+    shake: ['摇雪', 'Shake', '振る', '흔들기', 'Secouer', 'Schütteln', 'Agitar', 'Agitar', "Lắc", "Salla", "Goyang", "搖雪", "Встряхнуть", "Scuoti"],
     arrange: [
       '轻点转向，横拖平移，再摇雪',
       'Tap to tilt, drag to slide, then shake',
@@ -261,12 +278,12 @@
       'Kippen, verschieben, schütteln',
       'Inclina, mueve y agita',
       'Incline, mova e agite',
-      "Nhấn để nghiêng, kéo để trượt, sau đó lắc",
-      "Eğmek için dokun, kaymak için çek, sonra salla",
-      "Tap untuk miring, seret untuk bergeser, lalu goyang",
+      "Chạm để nghiêng, kéo ngang rồi lắc.",
+      "Dokunarak eğ, yana sürükle, sonra salla.",
+      "Ketuk untuk memiringkan, geser lalu goyang.",
       "輕點轉向，橫拖平移，再搖雪",
-      "Нажмите, чтобы наклонить, перетащите, чтобы скользить, а затем встряхните",
-      "Tocca per inclinare, trascina per scorrere, poi scuoti",
+      "Коснитесь для наклона, сдвиньте и встряхните.",
+      "Tocca per inclinare, sposta di lato e scuoti.",
     ],
     redirect: [
       '把雪引向缺雪的花盆，留出门口',
@@ -277,14 +294,14 @@
       'Schnee in die Töpfe, Tür frei halten',
       'Nieve en las macetas, puerta libre',
       'Neve nos vasos e porta livre',
-      "Đưa tuyết vào cả hai cái bình. Giữ cửa sổ đó.",
-      "Karları her iki kapta da yönlendir. Kapıyı açık tut.",
-      "Panduan salju ke kedua pot. Jaga pintunya terbuka.",
+      "Dẫn tuyết vào chậu còn thiếu và chừa lối ra cửa.",
+      "Karı eksik saksıya yönlendir, kapıyı açık tut.",
+      "Arahkan salju ke pot yang kurang. Sisakan jalan di pintu.",
       "把雪引向缺雪的花盆，留出門口",
-      "Руководство снег в обе горшки. Не закрывайте дверь.",
-      "Guida neve a entrambi i vasi. Tenere la porta libera.",
+      "Направьте снег в пустой горшок и освободите вход.",
+      "Guida la neve nel vaso meno pieno e lascia libero l’ingresso.",
     ],
-    direction: ['风向', 'Wind', '風向き', '바람', 'Vent', 'Wind', 'Viento', 'Vento', "Gió", "Rüzgar", "Angin", "風向", "Ветер", "Vento"],
+    direction: ['风向', 'Wind', '風向き', '바람', 'Vent', 'Wind', 'Viento', 'Vento', "Gió", "Rüzgâr", "Angin", "風向", "Ветер", "Vento"],
     drift: [
       '飘雪中…',
       'Snowing…',
@@ -294,14 +311,14 @@
       'Es schneit…',
       'Nevando…',
       'Nevando…',
-      "Tuyết rơi...",
-      "Kar yağıyor.",
-      "Salju...",
+      "Tuyết đang rơi…",
+      "Kar yağıyor…",
+      "Salju turun…",
       "飄雪中…",
-      "Снег…",
+      "Идёт снег…",
       "Nevica…",
     ],
-    skip: ['落定', 'Settle', '着地', '쌓기', 'Déposer', 'Absetzen', 'Posar', 'Pousar', "Đặt", "Anlaşıldı", "Tetap tenang", "落定", "Сетл", "Silenzio"],
+    skip: ['落定', 'Settle', '着地', '쌓기', 'Déposer', 'Absetzen', 'Posar', 'Pousar', "Cho rơi hết", "Hemen indir", "Jatuhkan", "落定", "Осадить", "Fai cadere"],
     keep: [
       '留住这场雪',
       'Keep the snow',
@@ -311,12 +328,12 @@
       'Schnee sichern',
       'Guardar nieve',
       'Guardar neve',
-      "Giữ tuyết lại",
-      "Karları tut",
+      "Lưu cảnh tuyết",
+      "Karı kaydet",
       "Simpan salju",
       "留住這場雪",
-      "Держите снег",
-      "Mantenere la neve",
+      "Сохранить снег",
+      "Salva la neve",
     ],
     rules: [
       '收藏后从作品册打开副本，向另一边划，看看同一片屋檐下的另一场雪。',
@@ -327,14 +344,14 @@
       'Öffne eine Kopie und wische andersherum für neuen Schnee.',
       'Abre una copia y desliza al otro lado para ver otra nevada.',
       'Abra uma cópia e deslize para o outro lado para ver outra nevasca.',
-      "Mở lại một bản sao trong phòng trưng bày và lướt theo hướng khác cho một tuyết rơi khác dưới cùng một mái nhà.",
-      "Galeride bir kopyayı yeniden açın ve aynı çatının altında farklı bir kar yağışı için diğer yöne kaydırın.",
-      "Buka lagi salinan di galeri dan selipkan ke arah lain untuk hujan salju yang berbeda di bawah atap yang sama.",
+      "Lưu rồi mở bản sao trong bộ sưu tập. Vuốt sang bên kia xem tuyết rơi khác đi dưới cùng mái nhà.",
+      "Kaydet, albümden bir kopya aç ve ters yöne kaydır. Aynı çatının altında bu kez nasıl kar yağacak?",
+      "Simpan lalu buka salinan di galeri. Usap ke arah sebaliknya untuk melihat salju yang berbeda di bawah atap yang sama.",
       "收藏後從作品冊開啟副本，向另一邊劃，看看同一片屋簷下的另一場雪。",
-      "Переоткройте копию в галерее и перетащите в другую сторону для другого снегопада под той же крышей.",
-      "Riapri una copia nella galleria e scorri verso l'altro per una diversa nevicata sotto lo stesso tetto.",
+      "Сохраните пейзаж и откройте его копию в альбоме. Проведите в другую сторону и посмотрите, как ляжет снег под той же крышей.",
+      "Salva la scena e aprine una copia nell’album. Scorri nell’altro senso per vedere una nevicata diversa sotto lo stesso tetto.",
     ],
-    trace: ['看雪路', 'Snow paths', '雪の軌跡', '눈길 보기', 'Trajets', 'Schneespur', 'Rutas', 'Trajetos', "Đường tuyết", "Kar yollar", "Jalur salju", "看雪路", "Снежные тропы", "Percorsi di neve"],
+    trace: ['看雪路', 'Snow paths', '雪の軌跡', '눈길 보기', 'Trajets', 'Schneespur', 'Rutas', 'Trajetos', "Xem đường rơi", "Karın yolu", "Jejak salju", "看雪路", "Путь снега", "Traiettorie"],
     traceTip: [
       '虚线预演几片雪的落点，改屋檐看看。',
       'Dashes trace sample flakes. Shift the eaves.',
@@ -344,12 +361,12 @@
       'Linien zeigen Flockenbahnen. Schiebe das Dach.',
       'Las líneas indican copos. Mueve el tejado.',
       'As linhas mostram flocos. Mova o telhado.',
-      "Điểm đen là mẫu mẫu. Đổi chỗ cửa sổ.",
-      "Dashes örnek parçacık izleri. Çatıya doğru hareket et.",
-      "Dashes melacak sampel serpihan. Pindahkan atapnya.",
+      "Nét đứt chỉ đường rơi của vài bông tuyết. Thử dịch mái nhà.",
+      "Kesik çizgiler birkaç tanenin yolunu gösterir. Çatıyı kaydır.",
+      "Garis putus menunjukkan jalur beberapa keping salju. Geser atap.",
       "虛線預演幾片雪的落點，改屋簷看看。",
-      "Трековые пробы чешуйчатые. Сдвините крышу.",
-      "Tratteggi i fiocchi di campione di traccia. Sposta la grondaia.",
+      "Пунктир показывает путь снежинок. Сдвиньте крышу.",
+      "I tratteggi mostrano il percorso di alcuni fiocchi. Sposta il tetto.",
     ],
     compare: [
       '对比上次',
@@ -360,7 +377,7 @@
       'Vergleich',
       'Comparar',
       'Comparar',
-      "So sánh",
+      "So lần trước",
       "Karşılaştır",
       "Bandingkan",
       "對比上次",
@@ -376,12 +393,12 @@
       'Schneefall gewechselt. Vergleiche die drei Mengen.',
       'Nevada cambiada. Compara los tres totales.',
       'Neve trocada. Compare os três totais.',
-      "Tuyết rơi. So sánh ba tổng số.",
-      "Kar yağışı değişti. Üç toplamı karşılaştır.",
-      "Tukar salju. Bandingkan tiga total.",
+      "Đã đổi cảnh. So lượng tuyết ở hai chậu và trước cửa.",
+      "Diğer kar manzarası. Saksılardaki ve kapıdaki sayıları karşılaştır.",
+      "Salju berganti. Bandingkan jumlah di kedua pot dan di pintu.",
       "切換了兩次雪景。看三個雪量的變化。",
-      "Обмен снегопадами. Сравните три общих показателя.",
-      "Scambiato nevicate. Confronta i tre totali.",
+      "Другой снегопад. Сравните числа у горшков и у двери.",
+      "È cambiata la nevicata. Confronta i numeri dei vasi e della porta.",
     ],
   };
   const I = window.BooplandI18n,
@@ -603,13 +620,8 @@
     );
   }
   const saveKey = 'boopland:' + slug + ':v1';
-  let book = { level: 0, stars: {}, list: [], draft: null },
-    blocked = false;
-  try {
-    let data = JSON.parse((F?.storage ?? localStorage).getItem(saveKey));
-    if (data && Array.isArray(data.list) && data.stars) Object.assign(book, data);
-  } catch {}
-  let level = F?.pick(count) ?? clamp(book.level | 0, 0, count - 1),
+  let book, blocked = false;
+  let level = 0,
     free = false,
     S,
     U = {},
@@ -626,159 +638,55 @@
     drawScale = 1,
     currentFrame = 0;
   const now = () => performance.now();
-  // Only archived drafts carry their own undo tail. Keep the original v1
-  // document shape for the open work and skip a broken entry in isolation.
-  const isIndex = (x, n) => Number.isInteger(x) && x >= 0 && x < n;
-  const draftKey = (n, blank) => (blank ? 'free' : 'main-' + n);
-  function usable(d) {
-    return (
-      !!d &&
-      isIndex(d.level, count) &&
-      typeof d.free === 'boolean' &&
-      !(story && d.free) &&
-      d.S &&
-      typeof d.S === 'object' &&
-      isIndex(d.paletteIndex, 5) &&
-      app.valid(d.S, d.level, d.free)
-    );
-  }
-  function cleanTail(t, d) {
-    if (!Array.isArray(t) || !usable(d)) return [];
-    return t
-      .slice(-48)
-      .filter(x => Array.isArray(x) && x.length === 2 && usable({ ...d, S: x[0], paletteIndex: x[1] }));
-  }
-  function shortTail() {
-    let budget = serial === 455 ? 70000 : 24000,
-      from = history.length;
-    while (from > 0) {
-      const size = JSON.stringify(history[from - 1]).length;
-      if (size > budget && from < history.length) break;
-      from--;
-      budget -= size;
-    }
-    return history.slice(from);
-  }
-  function restoreBook() {
-    const object = o => !!o && typeof o === 'object' && !Array.isArray(o);
-    const prior = object(book.folders) ? book.folders : {};
-    if (!object(book.stars)) book.stars = {};
-    book.stars = Object.fromEntries(
-      Object.entries(book.stars).filter(
-        ([k, v]) => isIndex(+k, count) && Number.isInteger(v) && v > 0 && v <= 3,
-      ),
-    );
-    if (!isIndex(book.level, count)) book.level = 0;
-    if (!isIndex(level, count)) level = book.level;
-    if (!usable(book.draft)) book.draft = null;
-    book.trail = cleanTail(book.trail, book.draft);
-    book.list = book.list.filter(usable).slice(0, 12);
-    if (book.plates)
-      book.plates = Object.fromEntries(
-        Object.entries(book.plates).filter(([k, d]) => usable(d) && d.level === +k),
-      );
-    if (book.traces && !object(book.traces)) book.traces = {};
-    const saved = {};
-    for (let d of [prior.main, prior.free])
-      if (usable(d)) saved[draftKey(d.level, d.free)] = { draft: d, trail: [] };
-    for (let entry of Object.values(book.pages || {})) {
-      const d = entry?.draft;
-      if (usable(d)) saved[draftKey(d.level, d.free)] = { draft: d, trail: cleanTail(entry.trail, d) };
-    }
-    if (book.draft) delete saved[draftKey(book.draft.level, book.draft.free)];
-    book.pages = saved;
-    delete book.folders;
-  }
-  // A tab that navigates away must never publish its stale copy over a newer
-  // session. For an explicit edit, the latest edit owns this one canvas only.
-  let lastPublished = null;
-  function blendDisk(other) {
-    if (!other || !Array.isArray(other.list) || !other.stars) return;
-    for (let [i, score] of Object.entries(other.stars))
-      if (isIndex(+i, count) && [1, 2, 3].includes(score)) book.stars[i] = max(score, book.stars[i] || 0);
-    const unique = new Set();
-    book.list = [...book.list.slice(0, 1), ...other.list.filter(usable), ...book.list.slice(1)]
-      .filter(item => {
-        const str = JSON.stringify(item);
-        if (unique.has(str)) return false;
-        unique.add(str);
-        return true;
-      })
-      .slice(0, 12);
-    if (serial === 442 && other.plates) {
-      book.plates ??= {};
-      for (const [i, d] of Object.entries(other.plates))
-        if (usable(d) && d.level === +i && (free || +i !== level || !book.plates[i])) book.plates[i] = d;
-    }
-    if (serial === 466 && other.traces) book.traces = { ...other.traces, ...book.traces };
-    if (serial === 463 && Array.isArray(other.codes))
-      book.codes = Array.from(
-        new Set([...(Array.isArray(book.codes) ? book.codes : []), ...other.codes]),
-      ).slice(0, 6);
-    for (const entry of [...Object.values(other.pages || {}), other]) {
-      const d = entry?.draft;
-      if (!usable(d) || draftKey(level, free) === draftKey(d.level, d.free)) continue;
-      book.pages[draftKey(d.level, d.free)] = { draft: d, trail: cleanTail(entry.trail, d) };
-    }
-    if (free && isIndex(other.level, count)) book.level = other.level;
-  }
-  function publishWithoutConflict(passive) {
-    if (F || !lastPublished) return true;
-    try {
-      const disk = localStorage.getItem(saveKey);
-      if (disk === lastPublished) return true;
-      if (passive) return false;
-      if (disk) blendDisk(JSON.parse(disk));
-    } catch {}
-    return true;
-  }
-  function publish(text) {
-    (F?.storage ?? localStorage).setItem(saveKey, text);
-    lastPublished = text;
-    blocked = false;
-  }
-
-  function writeBook() {
-    // On a very small quota retry without *serialized* undo stacks only.
-    // The open session keeps its history even when persistence is unavailable.
-    try {
-      publish(JSON.stringify(book));
-    } catch {
-      try {
-        publish(JSON.stringify(book, (k, v) => (k === 'trail' ? undefined : v)));
-      } catch {
-        blocked = true;
-      }
-    }
+  let journal, future = [], beforeChange = null;
+  function restoreBook(seed) {
+    journal = window.BooplandWorkshopBook({
+      storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+      key: saveKey, serial, count, story, valid: app.valid,
+    }, seed);
+    book = journal.book;
+    level = F?.pick(count) ?? book.level;
   }
   function persist(passive = false) {
-    if (!S || active !== null || !publishWithoutConflict(passive)) return;
-    if (!free) book.level = level;
-    book.draft = { level, free, S: clone(S), paletteIndex };
-    book.trail = shortTail();
-    writeBook();
-  }
-  function park() {
-    if (!S) return;
-    persist();
-    book.pages[draftKey(level, free)] = { draft: book.draft, trail: book.trail };
+    if (!S || active !== null || app.immediate?.() || app.review?.()) return;
+    if (beforeChange) {
+      if (beforeChange[1] !== paletteIndex || JSON.stringify(beforeChange[0]) !== JSON.stringify(S)) {
+        history.push(beforeChange);
+        if (history.length > 48) history.shift();
+        future.length = 0;
+      }
+      beforeChange = null;
+    }
+    const draft = { level, free, S: clone(S), paletteIndex };
+    blocked = !journal.save(draft, history, future, passive);
   }
   function remember() {
-    history.push([clone(S), paletteIndex]);
-    if (history.length > 48) history.shift();
+    beforeChange ??= [clone(S), paletteIndex];
   }
   function resume() {
     U = {};
     if (app.resume) app.resume();
   }
-  function undo() {
-    if (active !== null) return;
-    if (app.review?.()) return app.reviewUndo?.();
-    if (!history.length) return;
-    [S, paletteIndex] = history.pop();
+  function travel(from, to) {
+    if (active !== null || !from.length) return;
+    to.push([clone(S), paletteIndex]);
+    if (to.length > 48) to.shift();
+    [S, paletteIndex] = from.pop();
     lastFlash = '';
     resume();
     commit();
+  }
+  function undo() {
+    if (active !== null) return;
+    if (app.review?.()) return app.reviewUndo?.();
+    if (app.deskUndo?.()) return;
+    travel(history, future);
+  }
+  function redo() {
+    if (active !== null) return;
+    if (app.review?.()) return app.reviewRedo?.();
+    if (app.deskRedo?.()) return;
+    travel(future, history);
   }
   function refresh() {
     if (!S) return;
@@ -786,11 +694,14 @@
     $('pick').textContent = (free ? t('free') : t('menu') + ' ' + (level + 1) + ' / ' + count) + ' ▾';
     $('branch').textContent = t(!story && free ? 'regular' : 'branch');
     $('points').textContent = free ? '✧' : stars(book.stars[level] || 0);
-    $('session').textContent = F?.saveNote || '';
+    const note = F?.saveNote || (blocked ? window.BooplandI18n.t('common.sessionOnly') : '');
+    if ($('session').textContent !== note) $('session').textContent = note;
+    canvas.setAttribute('aria-description', t('keys'));
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = app.status?.() || '';
     const review = app.review?.();
     $('undo').disabled = review ? !app.reviewCanUndo?.() : !history.length;
+    $('redo').disabled = review ? !app.reviewCanRedo?.() : !future.length;
     $('reset').disabled = !!review;
     $('pick').disabled = !!review;
     $('branch').disabled = !!review;
@@ -830,20 +741,17 @@
     mutate(() => (paletteIndex = (paletteIndex + 1) % palette.length));
   }
   function start(i = level, blank = false, recover = false) {
-    if (recover) i = clamp(book.draft?.level ?? i, 0, count - 1);
-    active = null;
-    history = [];
+    journal.sync();
+    if (recover && book.draft) i = book.draft.level;
+    const page = journal.page(i, blank);
+    active = beforeChange = null;
+    history = page ? clone(page.trail) : [];
+    future = page ? clone(page.redo) : [];
     lastFlash = '';
-    level = i;
+    level = page?.draft.level ?? i;
     free = blank;
-    paletteIndex = i % 5;
-    S = app.init();
-    delete book.pages[draftKey(i, blank)];
-    if (recover && book.draft && book.draft.level === i && book.draft.free === blank) {
-      S = clone(book.draft.S);
-      paletteIndex = book.draft.paletteIndex | 0;
-      history = (book.trail || []).slice();
-    }
+    paletteIndex = page?.draft.paletteIndex ?? level % 5;
+    S = page ? clone(page.draft.S) : app.init();
     resume();
     commit();
   }
@@ -901,6 +809,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      app.keyArt();
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -928,7 +841,8 @@
     active = null;
     if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
     if (gesture && !app.committed?.()) {
-      [S, paletteIndex, history] = gesture;
+      [S, paletteIndex] = gesture;
+      beforeChange = null;
       gesture = null;
       app.abort?.();
       resume();
@@ -947,7 +861,7 @@
       canvas.setPointerCapture(e.pointerId);
       active = e.pointerId;
       lastFlash = '';
-      gesture = app.review?.() || app.immediate?.() ? null : [clone(S), paletteIndex, history.slice()];
+      gesture = app.review?.() || app.immediate?.() ? null : [clone(S), paletteIndex];
       app.down?.(x, y);
     } else if (active !== null) {
       if (e.type === 'pointermove') app.move?.(x, y);
@@ -1013,17 +927,10 @@
     sheet.append(element('p', t('desc')), element('p', t('guide')));
     if (text.extra) sheet.append(element('p', t('extra')));
     if (text.rules) sheet.append(element('h2', t('branch')), element('p', t('rules')));
-    sheet.append(button(t('resume'), close, 'prime'));
+    sheet.append(element('p', t('keys'), 'keys'), button(t('resume'), close, 'prime'));
   }
   function visit(i, blank = false) {
-    if (i === level && blank === free) return;
-    park();
-    const entry = book.pages[draftKey(i, blank)];
-    if (entry && entry.draft.level === i) {
-      book.draft = entry.draft;
-      book.trail = entry.trail;
-      start(i, blank, true);
-    } else start(i, blank);
+    if (i !== level || blank !== free) start(i, blank);
   }
   function openCopy(item) {
     visit(item.level, item.free);
@@ -1036,6 +943,7 @@
     commit();
   }
   function menu() {
+    journal.sync();
     panel(t('menu'), menu);
     const grid = element('div', '', 'grid');
     for (let i = 0; i < count; i++) {
@@ -1048,14 +956,18 @@
         i === level && !free ? 'on' : '',
       );
       if (story && i && !book.stars[i - 1]) b.disabled = true;
-      if (book.pages[draftKey(i, false)]?.trail.length) {
+      if (i === level && !free) b.setAttribute('aria-current', 'true');
+      const saved = journal.page(i, false);
+      if (saved?.trail.length || saved?.redo.length) {
         b.classList.add('draft');
         b.title = t('draft');
+        b.setAttribute('aria-label', t('draft') + ' · ' + (i + 1) + ' · ' + stars(book.stars[i] || 0));
       }
       b.append(element('small', stars(book.stars[i] || 0)));
       grid.append(b);
     }
     sheet.append(grid);
+    grid.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
     if (!story)
       sheet.append(
         button(
@@ -1122,6 +1034,7 @@
     persist();
   }
   function album() {
+    journal.sync();
     panel(t('album'), album);
     const list = element('div', '', 'gallery');
     book.list.forEach((item, j) => {
@@ -1639,10 +1552,30 @@
     function find(x, y) {
       return parts(S).find(p => abs(p.ox - x) < p.r + 7 && abs(p.at(x) - y) < 32);
     }
+    let roof = 0;
     return {
       init: () => base(),
       resume() {
         if (S.shaken) settle();
+      },
+      key(k) {
+        if (U.storm) return false;
+        const i = Number(k) - 1;
+        if (roof >= S.pos.length) roof = 0;
+        const { ox, y } = parts(S).find(p => p.i === roof);
+        if (i >= 0 && i < S.pos.length) roof = i;
+        else if (k === 'arrowleft' || k === 'arrowright')
+          playAt(ox, y, ox + (k === 'arrowright' ? 23 : -23), y);
+        else if (k === ' ') playAt(ox, y);
+        else if (k === 'w') useTool(0);
+        else if (k === 't') useTool(1);
+        else if (k === 'c') useTool(2);
+        else return false;
+        return true;
+      },
+      keyArt() {
+        if (U.storm) return;
+        for (const { ox, y, i } of parts(S)) keyMark(ox, y - 32, i + 1, i === (roof < S.pos.length ? roof : 0));
       },
       draw: globe,
       down(x, y) {
@@ -1655,6 +1588,7 @@
       },
       move(x) {
         if (U.hold == null) return;
+        if (abs(x - U.start) >= 11.5) U.dragged = true;
         let i = U.hold,
           d = clamp(U.orig + round((x - U.start) / 23), left[i], width[i]);
         if (S.pos[i] === d) return;
@@ -1665,8 +1599,9 @@
       },
       up(x, y, cancel) {
         if (U.storm || U.start == null) return;
+        if (!cancel) this.move(x);
         const i = U.hold;
-        if (!cancel && i != null && !U.moved) {
+        if (!cancel && i != null && !U.moved && !U.dragged) {
           remember();
           beforeEdit();
           S.dir[i] = S.dir[i] === 1 ? -1 : S.dir[i] + 1;
@@ -1740,6 +1675,37 @@
     if (active === null) album();
   };
   $('undo').onclick = undo;
+  $('redo').onclick = redo;
+  const useTool = index => $('extras').children[index]?.click();
+  function playAt(x, y, toX = x, toY = y) {
+    active = -1;
+    lastFlash = '';
+    app.down?.(x, y);
+    if (toX !== x || toY !== y) app.move?.(toX, toY);
+    active = null;
+    app.up?.(toX, toY, false);
+    commit();
+  }
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 13, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.8);
+    label(x, y + 0.5, String(key), 18, selected ? '#fff9e6' : ink);
+  }
+  const redrawDialog = window.BooplandWorkshopKeys({
+    dialog, sheet, canvas, request, view: () => view?.(),
+    press(key, shift) {
+      if (active !== null) return false;
+      if (key === 'enter') {
+        $('main').click();
+        return true;
+      }
+      return app.key(key, shift);
+    },
+    cancel() {
+      if (active === null) return false;
+      abortGesture();
+      return true;
+    },
+  });
   $('reset').onclick = () => {
     if (active === null) {
       if (app.review?.()) return;
@@ -1761,7 +1727,7 @@
   };
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    redrawDialog();
     request();
   });
   window.addEventListener('pagehide', () => {

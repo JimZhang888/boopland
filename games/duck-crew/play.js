@@ -50,6 +50,7 @@
   mount({
     count: 18,
     undo: true,
+    animating: () => !!s.trip && T - s.at < 0.24,
     init() {
       islands.splice(
         0,

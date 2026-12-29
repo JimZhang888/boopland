@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="title">翻屋找鱼干</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="7"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="8"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="room.css">
+  <link rel="stylesheet" href="room.css?v=b09ac00112bc">
   <svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <symbol id="back" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M4 12h17"/></symbol>
@@ -44,7 +44,7 @@
         <div><small data-i18n="par"></small><strong id="par"></strong></div>
       </div>
       <div class="stage">
-        <canvas id="box" role="img" data-i18n-label="board"></canvas>
+        <canvas id="box" role="img" data-i18n-label="board" data-drag-input="pointer"></canvas>
         <button id="look" data-i18n-label="look" data-i18n-title="look"><svg><use href="#eye"/></svg></button>
         <div id="collected" hidden><canvas id="mini" width="180" height="128"></canvas><span></span></div>
       </div>
@@ -70,12 +70,13 @@
     <div id="sheet"></div>
     <a class="nav" href="../../games.html" data-i18n-label="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a>
   </dialog>
-  <script src="../../i18n.js"></script>
-  <script src="words.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="words.js?v=fcc459a746fe"></script>
   <script src="room.js"></script>
   <script src="levels.js"></script>
   <script src="paint.js"></script>
   <script src="view.js"></script>
-  <script src="play.js"></script>
+  <script src="play.js?v=733bc3d11af4"></script>
 </body>
 </html>

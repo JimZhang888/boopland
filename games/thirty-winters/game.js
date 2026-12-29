@@ -7,9 +7,10 @@
     story = serial === 435;
   const extraCount = 8;
   const text = {
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripristina'],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     free: [
@@ -21,18 +22,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -59,12 +60,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -75,12 +76,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -123,12 +124,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -139,16 +140,16 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
     title: [
@@ -176,12 +177,28 @@
       'Tausche vier Fotos. Ein Baum, eine Klingel und eine Blüte verbinden acht Geschichten ohne Worte.',
       'Ordena cuatro fotos. Un árbol, un timbre y una flor unen ocho historias sin palabras.',
       'Ordene quatro fotos. Uma árvore, uma campainha e uma flor ligam oito histórias sem palavras.',
-      "Thay đổi bốn bức ảnh cũ để phục hồi câu chuyện gia đình một cây, một chuông và một bông hoa liên kết tám album không lời.",
-      "Ailenin hikayesini yeniden yaratmak için dört eski fotoğrafı değiştirin. bir ağaç, bir çan ve bir çiçek sekiz sözsüz albümü birleştirir.",
-      "Tukar empat foto lama untuk mengembalikan kisah keluarga. pohon, lonceng dan bunga menghubungkan delapan album tanpa kata.",
+      "Đổi chỗ bốn bức ảnh cũ để ghép lại câu chuyện ba mươi năm bên cửa sổ. Một cái cây, một chiếc chuông và một bông hoa cài tóc kết nối tám cuốn album không lời.",
+      "Dört eski fotoğrafın yerini değiştirip pencere önünde geçen otuz yılı sıraya koy. Bir ağaç, bir çan ve çiçekli bir toka sekiz sözsüz albümü birbirine bağlar.",
+      "Tukar empat foto lama untuk menyusun kisah 30 tahun di dekat jendela. Pohon, lonceng, dan bunga rambut menghubungkan delapan album tanpa kata.",
       "交換四張舊照片，拼回三十年的窗邊故事。一棵樹、一枚鈴鐺和一朵發花把八本無字相簿串了起來。",
-      "Обменяйте четыре старые фотографии, чтобы восстановить семейную историю. Дерево, колокол и цветок связывают восемь альбомов без слов.",
-      "Un albero, una campana e un fiore collegano otto album senza parole, che si alternano in un’atmosfera di grande bellezza.",
+      "Расставьте четыре старых фото и вспомните тридцать лет у окна. Дерево, колокольчик и цветок в волосах связывают восемь альбомов без слов.",
+      "Scambia quattro vecchie foto per ricostruire trent’anni alla finestra. Un albero, un campanello e un fiore tra i capelli uniscono otto album senza parole.",
+    ],
+    keys: [
+      "1–4 选照片，L 放大，H 提示。看底片时用左右键选边，Shift 加 1–8 放大细看，单按数字选细节，B 回上一帧。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "1–4 select photos, L toggles the lens and H gives a hint. On negatives use left or right to choose a side. Shift plus 1–8 magnifies a detail. Press its number to keep it, B to go back a frame. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "1〜4で写真、Lで拡大鏡、Hでヒント。ネガでは左右キーで片側を選び、Shiftと1〜8で拡大。数字だけで細部を選択し、Bで前のコマへ。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "1–4로 사진을 골라요. L은 확대경, H는 힌트예요. 필름에서는 좌우 키로 쪽을 고르고 Shift와 1–8로 확대해요. 숫자만 누르면 해당 부분을 선택해요. B는 이전 장면이에요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "1–4 pour les photos, L pour la loupe, H pour un indice. Sur les négatifs, choisissez le côté avec les flèches gauche et droite. Maj et 1–8 agrandissent un détail, le chiffre seul le retient. B revient à la vue précédente. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "1–4 wählen Fotos, L die Lupe und H einen Tipp. Auf Negativen mit Links und Rechts die Seite wählen. Umschalt und 1–8 vergrößern ein Detail, die Zahl allein wählt es. B geht ein Bild zurück. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "1–4 eligen fotos, L activa la lupa y H da una pista. En los negativos elige un lado con izquierda o derecha. Mayús y 1–8 amplían un detalle. Pulsa el número para elegirlo y B para retroceder un fotograma. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "1–4 escolhem fotos, L ativa a lupa e H dá uma dica. Nos negativos, escolha o lado com esquerda ou direita. Shift e 1–8 ampliam um detalhe. Aperte o número para escolhê-lo e B para voltar um quadro. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "1–4 chọn ảnh, L bật kính lúp, H xem gợi ý. Với phim âm bản, dùng mũi tên trái hoặc phải để chọn bên. Shift và 1–8 phóng to chi tiết. Nhấn số để chọn, B để lùi một khung. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "1–4 fotoğraf seçer, L büyüteci açar, H ipucu verir. Negatiflerde sol ve sağ okla taraf seç. Shift ve 1–8 ayrıntıyı büyütür, sayı tek başına seçer. B bir kare geri gider. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "1–4 memilih foto, L untuk kaca pembesar, H untuk petunjuk. Pada negatif, pilih sisi dengan panah kiri atau kanan. Shift dan 1–8 memperbesar detail. Tekan angkanya saja untuk memilih, B untuk mundur satu bingkai. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "1–4 選照片，L 放大，H 提示。看底片時用左右鍵選邊，Shift 加 1–8 放大細看，單按數字選細節，B 回上一格。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "1–4 выбирают снимок, L включает лупу, H даёт подсказку. На негативах выберите сторону стрелками влево и вправо. Shift и 1–8 увеличивают деталь, одна цифра выбирает её. B возвращает на кадр назад. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "1–4 scelgono le foto, L attiva la lente e H dà un indizio. Sui negativi scegli il lato con le frecce sinistra e destra. Maiusc e 1–8 ingrandiscono un dettaglio, il solo numero lo sceglie. B torna al fotogramma precedente. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
     ],
     guide: [
       '从左上角开始，每排从左到右。拖动或依次点两张照片来交换。连续两张接上时，连线会亮，物件轻轻动起来。',
@@ -192,12 +209,12 @@
       'Beginne oben links und lies jede Reihe nach rechts. Tausche durch Ziehen oder zweimaliges Tippen. Passende Nachbarn leuchten auf und bewegen sich.',
       'Empieza arriba a la izquierda y sigue cada fila a la derecha. Arrastra o toca dos fotos para cambiarlas. Dos momentos seguidos se iluminan y se mueven.',
       'Comece no alto à esquerda, da esquerda para a direita por linha. Arraste ou toque duas fotos para trocar. Momentos seguidos se iluminam e se movem.',
-      "Bắt đầu từ phía trên bên trái. Đọc từng dòng từ trái sang phải. Kéo hay bấm hai bức ảnh để thay thế chúng. Một liên kết sáng và một chuyển động nhỏ đánh dấu những khoảnh khắc liên tiếp.",
-      "Sol üstte başla. Her satırı soldan sağa oku. İki fotoğrafı değiştirmek için onları çekin veya dokun. Arka arkaya gelen anları ışıklandırılmış bir bağlantı ve küçük bir hareket işaretler.",
-      "Mulai dari kiri atas. Baca setiap baris dari kiri ke kanan. Seret atau tap dua foto untuk menukarnya. Link yang menyala dan sedikit gerakan menandai momen yang berturut-turut.",
+      "Bắt đầu từ góc trên trái và đọc từng hàng từ trái sang phải. Kéo ảnh này lên ảnh khác hoặc chạm lần lượt hai ảnh để đổi chỗ. Khi hai ảnh nối tiếp đúng thứ tự, dấu nối sáng lên và đồ vật khẽ chuyển động.",
+      "Sol üstten başla, her sırayı soldan sağa diz. İki fotoğrafı sürükleyerek veya sırayla dokunarak yer değiştir. Doğru iki kare yan yana gelince bağlantı aydınlanır ve eşyalar hafifçe kıpırdar.",
+      "Mulai di kiri atas, susun setiap baris dari kiri ke kanan. Seret satu foto ke foto lain atau ketuk keduanya secara bergantian untuk bertukar tempat. Saat urutannya benar, penghubung menyala dan benda bergerak perlahan.",
       "從左上角開始，每排從左到右。拖曳或依次點兩張照片來交換。連續兩張接上時，連線會亮，物件輕輕動起來。",
-      "Начните с верхнего левого угла. Читайте каждую строку слева направо. Перетащите или нажмите две фотографии, чтобы поменять их. Зажигающаяся ссылка и небольшое движение отмечают последовательные моменты.",
-      "Inizia in alto a sinistra. Leggi ogni riga da sinistra a destra. Un link acceso e un piccolo movimento indicano i momenti successivi, mentre un link spento indica i momenti successivi.",
+      "Начните слева вверху. Расставляйте снимки по рядам слева направо. Перетащите одно фото на другое или коснитесь двух по очереди, чтобы поменять их местами. Верная пара подсветится, а предметы слегка оживут.",
+      "Parti in alto a sinistra e procedi per righe da sinistra a destra. Trascina una foto sull’altra o toccale in successione per scambiarle. Quando due foto sono in sequenza, il collegamento si illumina e gli oggetti si muovono appena.",
     ],
     extra: [
       '点放大镜查看照片，再点收起。找出比以前多出的东西。排好后放映，解锁下一本。',
@@ -208,12 +225,12 @@
       'Vergrößere ein Foto und tippe zum Schließen. Was kommt hinzu? Abspielen öffnet das nächste Album.',
       'Amplía una foto y vuelve a tocarla para volver. Busca novedades. Reproduce la secuencia para abrir el siguiente álbum.',
       'Amplie uma foto e toque de novo para voltar. Procure algo novo. Exiba a sequência para abrir o próximo álbum.',
-      "Dùng ống kính để kiểm tra một bức ảnh. Nhấn lại để quay lại. Tìm một chi tiết mới. Bật trình tự để mở khóa album tiếp theo.",
-      "Fotoğrafı incelemek için lensi kullan. Geri dönmek için tekrar dokun. Yeni bir detay ara. Bir sonraki albümün kilidini açmak için sırayı oynat.",
-      "Gunakan lensa untuk memeriksa foto. Tekan lagi untuk kembali. Cari detail baru. Mainkan urutan untuk membuka album berikutnya.",
+      "Nhấn Phóng to rồi chọn ảnh để xem gần. Chạm lại để thu nhỏ. Tìm chi tiết mới xuất hiện. Khi xếp xong, chiếu ảnh để mở album kế tiếp.",
+      "Büyüteci seçip fotoğrafa dokun, kapatmak için tekrar dokun. Zamanla nelerin eklendiğine bak. Sırayı tamamlayıp gösteriyi başlatarak sonraki albümü aç.",
+      "Pilih kaca pembesar lalu ketuk foto untuk melihatnya lebih dekat. Ketuk lagi untuk menutup. Cari benda yang baru muncul. Putar urutan yang benar untuk membuka album berikutnya.",
       "點放大鏡檢視照片，再點收起。找出比以前多出的東西。排好後放映，解鎖下一本。",
-      "Используйте объектив для осмотра фотографии. Нажмите еще раз, чтобы вернуться. Поиск новой детали. Играть последовательность, чтобы разблокировать следующий альбом.",
-      "Utilizzare l'obiettivo per ispezionare una foto. Toccare nuovamente per tornare indietro. Cerca un nuovo dettaglio. Riprodurre la sequenza per sbloccare l'album successivo.",
+      "Включите лупу и коснитесь фото. Коснитесь снова, чтобы свернуть. Ищите новые предметы. Запустите показ готовой серии, чтобы открыть следующий альбом.",
+      "Attiva la lente e tocca una foto per ingrandirla. Toccala di nuovo per tornare indietro. Cerca ciò che è comparso nel tempo. Avvia la proiezione in ordine per sbloccare l’album seguente.",
     ],
     tip: [
       '从左上开始，按时间先后拖动照片。',
@@ -224,14 +241,14 @@
       'Ziehe die Fotos in Zeitfolge, oben links beginnend.',
       'Ordena las fotos por fecha, desde arriba a la izquierda.',
       'Ordene as fotos por data, do alto à esquerda.',
-      "Kéo ảnh theo thứ tự thời gian, bắt đầu từ trên bên trái.",
-      "Fotoğrafları sol üstten başlayarak zaman sırasına göre çekin.",
-      "Seret foto ke urutan waktu, dimulai dari kiri atas.",
+      "Bắt đầu ở góc trên trái và xếp ảnh theo thứ tự thời gian.",
+      "Sol üstten başlayarak fotoğrafları eskiden yeniye sırala.",
+      "Susun foto dari yang terlama, mulai dari kiri atas.",
       "從左上開始，按時間先後拖曳照片。",
-      "Перетащите фотографии во временном порядке, начиная с верхнего левого.",
-      "Trascina le foto in ordine cronologico, a partire dall'alto a sinistra.",
+      "Расставьте снимки от старых к новым, начиная слева вверху.",
+      "Metti le foto in ordine di tempo partendo dall’alto a sinistra.",
     ],
-    lens: ['放大', 'Zoom', '拡大', '확대', 'Agrandir', 'Lupe', 'Ampliar', 'Ampliar', "Phóng to", "Yakınlaştır", "Perbesar", "放大", "Увеличить", "Ingrandisci"],
+    lens: ['放大', 'Zoom', '拡大', '확대', 'Agrandir', 'Lupe', 'Ampliar', 'Ampliar', "Phóng to", "Büyüteç", "Perbesar", "放大", "Лупа", "Lente"],
     see: [
       '点一张照片放大，再点收起。',
       'Tap a photo to enlarge. Tap again to close.',
@@ -241,12 +258,12 @@
       'Tippen zum Vergrößern und erneut zum Schließen.',
       'Toca para ampliar y de nuevo para cerrar.',
       'Toque para ampliar e de novo para fechar.',
-      "Nhấn vào một bức ảnh để phóng to. Nhấn lại để đóng.",
-      "Büyükleştirmek için fotoğrafa dokun. Kapatmak için tekrar dokun.",
-      "Tap foto untuk memperbesar. Tekan lagi untuk menutup.",
+      "Chạm vào ảnh để phóng to. Chạm lần nữa để thu nhỏ.",
+      "Büyütmek için fotoğrafa dokun. Küçültmek için tekrar dokun.",
+      "Ketuk foto untuk memperbesar, ketuk lagi untuk menutup.",
       "點一張照片放大，再點收起。",
-      "Нажмите на фотографию, чтобы увеличить. Нажмите еще раз, чтобы закрыть.",
-      "Tocca una foto per ingrandirla. Toccare di nuovo per chiudere.",
+      "Коснитесь снимка, чтобы увеличить. Ещё раз, чтобы свернуть.",
+      "Tocca una foto per ingrandirla e toccala ancora per richiuderla.",
     ],
     ready: [
       '照片接起来了，点放映看看。',
@@ -257,15 +274,15 @@
       'Alles passt. Spiele die Geschichte ab.',
       'Ya encajan. Reproduce la historia.',
       'Tudo certo. Veja a história.',
-      "Những bức ảnh hợp nhau. Đưa câu chuyện của anh.",
-      "Fotoğraflar birbirine uyuyor. Hikayeni anlat.",
-      "Foto-fotonya cocok. Mainkan ceritamu.",
+      "Các ảnh đã nối đúng. Nhấn Chiếu ảnh để xem.",
+      "Fotoğraflar sırada. Gösteriyi başlat.",
+      "Foto sudah berurutan. Putar untuk melihat ceritanya.",
       "照片接起來了，點放映看看。",
-      "Фотографии совпадают. Сыграй свою историю.",
-      "Le foto si adattano insieme. Riproduci la tua storia.",
+      "Снимки сложились в историю. Запустите показ.",
+      "Le foto sono in ordine. Avvia la proiezione.",
     ],
-    play: ['放映', 'Play', '再生', '재생', 'Voir', 'Abspielen', 'Ver', 'Ver', "Phát", "Oynat", "Putar", "放映", "Смотреть", "Riproduci"],
-    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Chính", "Ana bölüm", "Utama", "主線", "Сюжет", "Storia"],
+    play: ['放映', 'Play', '再生', '재생', 'Voir', 'Abspielen', 'Ver', 'Ver', "Chiếu ảnh", "Göster", "Putar", "放映", "Показ", "Proietta"],
+    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Màn chính", "Ana oyun", "Utama", "主線", "Основные", "Principali"],
     revise: [
       '打开副本',
       'Edit a copy',
@@ -276,18 +293,18 @@
       'Editar copia',
       'Editar cópia',
       "Sửa bản sao",
-      "Bir kopyayı düzenleyin",
-      "Sunting salinan",
+      "Kopyayı düzenle",
+      "Edit salinan",
       "開啟副本",
-      "Редактирование копии",
-      "Modificare una copia",
+      "Изменить копию",
+      "Modifica una copia",
     ],
-    guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Hướng dẫn", "Kılavuz", "Panduan", "參考", "Правила", "Guida"],
+    guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Mẫu", "Örnek", "Contoh", "參考", "Образец", "Modello"],
     exit: ['返回', 'Back', '戻る', '뒤로', 'Retour', 'Zurück', 'Volver', 'Voltar', "Về", "Geri", "Kembali", "返回", "Назад", "Indietro"],
     test: ['试一试', 'Test', '試す', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Thử", "Dene", "Uji", "試一試", "Проверить", "Prova"],
-    branch: ['暗房', 'Darkroom', '暗室', '암실', 'Labo', 'Labor', 'Revelado', 'Revelar', "Phòng tối", "Karanlık oda", "Kamar gelap", "暗房", "Темная комната", "Camera oscura"],
+    branch: ['暗房', 'Darkroom', '暗室', '암실', 'Labo', 'Labor', 'Revelado', 'Revelar', "Phòng tối", "Karanlık oda", "Kamar gelap", "暗房", "Фотолаборатория", "Camera oscura"],
     rules: [
-      '同一瞬间有两张底片，找出三处不同。拖动查看同步放大镜，松手选择想留下的一侧。四次选择后放映你的版本。重玩会换一批细节。',
+      '每一帧都有两张底片，找出三处不同。拖动放大镜同步查看，松手保留喜欢的一侧。选完四帧的细节后，放映你的版本。重玩会换一批细节。',
       'Find three differences between two negatives. Drag to compare in the lenses, release on the version you want to keep. Play four frames as your own story. Replay for fresh details.',
       '2枚の違いを3つ見つけよう。ドラッグで拡大し、残したい方で離します。4枚で自分の物語に。遊ぶたびに違いが変わります。',
       '두 필름의 다른 점 세 곳을 찾아요. 끌어 비교하고 남길 쪽에서 놓으세요. 네 장을 재생해요. 다시 할 때마다 세부가 바뀌어요.',
@@ -295,12 +312,12 @@
       'Finde drei Unterschiede. Ziehe zum Vergleichen. Lasse auf der gewünschten Seite los. Spiele deine vier Bilder ab. Beim Neustart ändern sich Details.',
       'Busca tres diferencias. Arrastra para comparar y suelta en la versión que prefieras. Proyecta tus cuatro fotos. Los detalles cambian al repetir.',
       'Ache três diferenças. Arraste para comparar e solte na versão que preferir. Exiba suas quatro fotos. Os detalhes mudam a cada partida.',
-      "Tìm ba điểm khác nhau giữa hai âm. Kéo để so sánh trong các ống kính, thả vào phiên bản bạn muốn giữ. Bắt đầu chơi bốn khung hình như câu chuyện của chính anh. Đọc lại để biết chi tiết.",
-      "İki negatif arasında üç farklılık bul. Lensleri karşılaştırmak için çek, tutmak istediğiniz versiyonu bırak. Kendi hikayenize göre dört kare oynat. Yeni detaylar için tekrarla.",
-      "Cari tiga perbedaan antara dua negatif. Seret untuk membandingkan lensa, lepaskan pada versi yang ingin kamu simpan. Mainkan empat frame sebagai ceritamu sendiri. Ulangi untuk detail baru.",
-      "同一瞬間有兩張底片，找出三處不同。拖曳檢視同步放大鏡，鬆手選擇想留下的一側。四次選擇後放映你的版本。重玩會換一批細節。",
-      "Найдите три различия между двумя отрицаниями. Перетащите, чтобы сравнить в линзы, освободить на версии, которую вы хотите сохранить. Играть четыре кадра как свою собственную историю. Повторите для свежих деталей.",
-      "Trova tre differenze tra due negativi. Trascina per confrontare le lenti, rilascia sulla versione che vuoi mantenere. Gioca quattro fotogrammi come la tua storia. Riproduci per nuovi dettagli.",
+      "So sánh hai âm bản của cùng một khoảnh khắc và tìm ba điểm khác nhau. Kéo để di chuyển hai kính lúp cùng lúc. Thả tay ở phía có chi tiết bạn muốn giữ. Xong bốn khung, hãy chiếu câu chuyện của bạn. Khi chơi lại, chi tiết sẽ thay đổi.",
+      "Aynı ana ait iki negatifte üç fark bul. Sürükleyince iki büyüteç birlikte hareket eder. Saklamak istediğin ayrıntının olduğu tarafta bırak. Dört kareyi tamamlayıp kendi hikâyeni göster. Yeniden başladığında ayrıntılar değişir.",
+      "Cari tiga perbedaan pada dua negatif dari momen yang sama. Seret untuk menggerakkan kedua kaca pembesar bersamaan. Lepaskan di sisi dengan detail yang ingin disimpan. Putar versimu setelah empat bingkai selesai. Detail berubah saat bermain ulang.",
+      "每一格都有兩張底片，找出三處不同。拖曳放大鏡同步檢視，放開保留喜歡的一側。選完四格的細節後，放映你的版本。重玩會換一批細節。",
+      "Найдите три отличия на двух негативах одного кадра. Ведите пальцем, чтобы двигать обе лупы. Отпустите на той стороне, где хотите оставить деталь. Соберите четыре кадра и покажите свою версию. При повторе детали изменятся.",
+      "Trova tre differenze tra due negativi dello stesso istante. Trascina per muovere insieme le lenti. Rilascia sul lato con il dettaglio da conservare. Dopo quattro fotogrammi proietta la tua versione. Rigiocando cambiano i dettagli.",
     ],
     spot: [
       '找三处不同。拖动放大，松手保留喜欢的一侧。',
@@ -311,12 +328,12 @@
       'Drei Unterschiede. Ziehe die Lupe und wähle deine Seite.',
       'Busca tres cambios. Arrastra y suelta en tu favorita.',
       'Ache três mudanças. Arraste e solte no lado preferido.',
-      "Tìm ba thay đổi. Kéo để phóng to. Bắn vào thứ thích nhất của anh.",
-      "Üç değişiklik bul. Büyükleştirmek için çek. En sevdiğin şarkıyı çal.",
-      "Cari tiga perubahan. Seret untuk memperbesar. Lepaskan pada favoritmu.",
+      "Tìm ba điểm khác nhau. Kéo để soi và thả tay ở phía muốn giữ.",
+      "Üç farkı bul. Büyüteci sürükle, istediğin tarafta bırak.",
+      "Cari tiga perbedaan. Seret untuk melihat lebih dekat, lepas di sisi pilihanmu.",
       "找三處不同。拖曳放大，鬆手保留喜歡的一側。",
-      "Найдите три изменения. Перетащите для увеличения. Выпустить на вашем любимом.",
-      "Trova tre cambiamenti. Trascinare per ingrandire. Rilasciare sul vostro preferito.",
+      "Найдите три отличия. Ведите лупы и отпускайте на нужной стороне.",
+      "Trova tre differenze. Trascina per ingrandire e rilascia dal lato che preferisci.",
     ],
     found: [
       '三处都找到了。保存这一帧，接着比较下一张。',
@@ -327,12 +344,12 @@
       'Alle drei! Weiter zum nächsten Bild.',
       '¡Las tres! Sigue con la otra foto.',
       'As três! Vá para a próxima foto.',
-      "Cả ba! Giữ khung hình này và so sánh với khung hình kế tiếp.",
-      "Üçünü de! Bu kareyi tut ve bir sonrakini karşılaştır.",
-      "Semuanya! Simpan frame ini dan bandingkan dengan yang berikutnya.",
+      "Đã tìm đủ ba điểm. Sang khung sau để so sánh tiếp.",
+      "Üç fark da bulundu. Sonraki kareyle devam et.",
+      "Tiga perbedaan ditemukan. Lanjutkan ke bingkai berikutnya.",
       "三處都找到了。儲存這一幀，接著比較下一張。",
-      "Все трое! Сохраните этот кадр и сравните следующий.",
-      "Tutti e tre! Mantieni questo fotogramma e confronta il prossimo.",
+      "Все три отличия найдены. Переходите к следующему кадру.",
+      "Hai trovato tutte e tre le differenze. Passa al fotogramma successivo.",
     ],
     frame: [
       '下一帧',
@@ -343,12 +360,12 @@
       'Nächstes Foto',
       'Otra foto',
       'Próxima foto',
-      "Ảnh tiếp theo",
-      "Sonraki fotoğraf",
-      "Foto berikutnya",
+      "Khung sau",
+      "Sonraki kare",
+      "Berikutnya",
       "下一幀",
-      "Следующее фото",
-      "Prossima foto",
+      "Дальше",
+      "Avanti",
     ],
     ending: [
       '四张照片有了自己的结局。点放映。',
@@ -359,14 +376,14 @@
       'Deine Bilder sind bereit zum Abspielen.',
       'Tus fotos están listas. Reproduce la historia.',
       'Suas fotos estão prontas. Veja a história.',
-      "Bốn bức ảnh của anh đã sẵn sàng. Đưa câu chuyện của anh.",
-      "Dört fotoğrafınız hazır. Hikayeni anlat.",
-      "Empat fotomu sudah siap. Mainkan ceritamu.",
+      "Bốn bức ảnh đã có kết thúc riêng. Nhấn Chiếu ảnh.",
+      "Dört kareye kendi sonunu verdin. Gösteriyi başlat.",
+      "Keempat foto sudah punya akhir ceritamu. Ketuk Putar.",
       "四張照片有了自己的結局。點放映。",
-      "Ваши четыре фотографии готовы. Сыграй свою историю.",
-      "Le tue quattro foto sono pronte. Riproduci la tua storia.",
+      "У четырёх снимков теперь ваш финал. Запускайте показ.",
+      "Hai scelto il finale delle quattro foto. Premi Proietta.",
     ],
-    prev: ['上一帧', 'Previous', '前の写真', '이전 사진', 'Précédente', 'Zurück', 'Anterior', 'Anterior', "Trước", "Önceki", "Kembali", "上一幀", "Назад", "Indietro"],
+    prev: ['上一帧', 'Previous', '前の写真', '이전 사진', 'Précédente', 'Zurück', 'Anterior', 'Anterior', "Khung trước", "Önceki kare", "Sebelumnya", "上一幀", "Назад", "Indietro"],
   };
   const I = window.BooplandI18n,
     F = window.BooplandFeed,
@@ -564,20 +581,21 @@
       scale,
     );
   }
-  const saveKey = 'boopland:' + slug + ':v1';
-  let book = { level: 0, stars: {}, list: [], draft: null },
-    blocked = false;
-  try {
-    let data = JSON.parse((F?.storage ?? localStorage).getItem(saveKey));
-    if (data && Array.isArray(data.list) && data.stars) Object.assign(book, data);
-  } catch {}
-  book.extra ??= {};
+  const session = window.BooplandAtelierSession({
+    slug, count, extraCount, colors: palette.length,
+    key: 'boopland:' + slug + ':v1',
+    storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+  });
+  const { book } = session;
+  let blocked = false;
   let special = !!book.draft?.special,
     level = F?.pick(count) ?? clamp(book.level | 0, 0, count - 1),
     free = false,
     S,
     U = {},
     history = [],
+    future = [],
+    beforeChange = null,
     active = null,
     stamp = 0,
     view = null,
@@ -590,28 +608,42 @@
     drawScale = 1,
     currentFrame = 0;
   const now = () => performance.now();
-  function persist() {
-    if (!S) return;
-    if (!free && !special) book.level = level;
-    book.draft = { level, free, special, S: clone(S), paletteIndex };
-    try {
-      (F?.storage ?? localStorage).setItem(saveKey, JSON.stringify(book));
-      blocked = false;
-    } catch {
-      blocked = true;
+  function persist(passive = false) {
+    if (!S || active !== null) return;
+    if (beforeChange) {
+      if ((free && beforeChange[2] !== level) ||
+          beforeChange[1] !== paletteIndex || JSON.stringify(beforeChange[0]) !== JSON.stringify(S)) {
+        history.push(beforeChange);
+        if (history.length > 48) history.shift();
+        future.length = 0;
+      }
+      beforeChange = null;
     }
+    const draft = { level, free, special, S: clone(S), paletteIndex };
+    blocked = !session.save(draft, history, future, passive);
+  }
+  // A free drawing can be based on a different board than a saved copy.
+  function checkpoint() {
+    return free ? [clone(S), paletteIndex, level] : [clone(S), paletteIndex];
   }
   function remember() {
-    history.push([clone(S), paletteIndex]);
-    if (history.length > 48) history.shift();
+    beforeChange ??= checkpoint();
   }
   function resume() {
     U = {};
+    keys.reset();
     if (app.resume) app.resume();
   }
-  function undo() {
-    if (!history.length) return;
-    [S, paletteIndex] = history.pop();
+  function travel(from, to) {
+    if (active !== null || !from.length || dialog.open || app.busy() || U.zoom !== undefined) return;
+    to.push(checkpoint());
+    const previous = S;
+    const entry = from.pop();
+    [S, paletteIndex] = entry;
+    if ((S.attempt ?? 0) === (previous.attempt ?? 0)) {
+      S.tips = max(S.tips || 0, previous.tips || 0);
+      S.revealed = [...new Set([...(S.revealed || []), ...(previous.revealed || [])])];
+    }
     lastFlash = '';
     resume();
     commit();
@@ -625,18 +657,23 @@
         : (special ? '✧ ' : t('menu') + ' ') + (level + 1) + ' / ' + (special ? extraCount : count)) + ' ▾';
     $('branch').textContent = special ? t('regular') : '✦ ' + t('branch');
     $('points').textContent = free ? '✧' : stars((special ? book.extra : book.stars)[level] || 0);
-    $('session').textContent = F?.saveNote || '';
+    const note = F?.saveNote || (blocked ? window.BooplandI18n.t('common.sessionOnly') : '');
+    if ($('session').textContent !== note) $('session').textContent = note;
+    canvas.setAttribute('aria-description', t('keys'));
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = app.status?.() || '';
-    $('undo').disabled = !history.length;
+    const preview = app.busy() || U.zoom !== undefined;
+    $('undo').disabled = preview || !history.length;
+    $('redo').disabled = preview || !future.length;
+    $('reset').disabled = preview;
     $('main').textContent = t(app.button?.() || 'done');
     tools = app.tools?.() || [];
     const wrap = $('extras');
     if (wrap.children.length !== tools.length)
-      wrap.replaceChildren(...tools.map((_, i) => button('', () => tools[i]?.[1]())));
+      wrap.replaceChildren(...tools.map((_, i) => button('', () => { if (active === null) tools[i]?.[1](); })));
     tools.forEach(([key, _, on, disabled], i) => {
       let b = wrap.children[i];
-      b.textContent = t(key);
+      b.textContent = t(key) + (key === 'hint' && !disabled ? ' · ' + app.hintStars() + '★' : '');
       b.className = on ? 'on' : '';
       b.disabled = !!disabled;
     });
@@ -663,20 +700,35 @@
   function cycle() {
     mutate(() => (paletteIndex = (paletteIndex + 1) % palette.length));
   }
-  function start(i = level, blank = false, recover = false, variant = false) {
+  function start(i, blank, variant, item) {
+    session.sync();
+    const prior = session.page(i, variant, blank);
     special = variant && !blank;
-    if (recover) i = clamp(book.draft?.level ?? i, 0, (special ? extraCount : count) - 1);
-    active = null;
-    history = [];
-    lastFlash = '';
-    level = i;
     free = blank;
-    paletteIndex = i % 5;
-    S = app.init();
-    if (recover && book.draft && book.draft.level === i && book.draft.free === blank) {
-      S = book.draft.S;
-      paletteIndex = book.draft.paletteIndex | 0;
+    level = prior?.draft.level ?? i;
+    active = beforeChange = null;
+    history = prior ? clone(prior.trail) : [];
+    future = prior ? clone(prior.redo) : [];
+    lastFlash = '';
+    paletteIndex = prior?.draft.paletteIndex ?? level % palette.length;
+    S = prior ? clone(prior.draft.S) : app.init();
+    if (item) {
+      remember();
+      level = item.level;
+      S = clone(item.S);
+      paletteIndex = item.paletteIndex;
     }
+    resume();
+    commit();
+  }
+  function reset() {
+    if (active !== null || app.busy() || U.zoom !== undefined) return;
+    remember();
+    lastFlash = '';
+    paletteIndex = level % palette.length;
+    const attempt = (S.attempt || 0) + 1;
+    S = app.init();
+    S.attempt = attempt;
     resume();
     commit();
   }
@@ -734,6 +786,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      keys.draw(keyRing);
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -754,27 +811,48 @@
       y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
     };
   }
+  // Roll back only the unfinished gesture. The undo and redo stacks belong
+  // to earlier completed edits and must survive cancellation and tab changes.
+  function abortGesture() {
+    if (active === null) return false;
+    const id = active;
+    active = null;
+    if (beforeChange) [S, paletteIndex] = beforeChange;
+    beforeChange = null;
+    lastFlash = '';
+    if (id >= 0 && canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    resume();
+    refresh();
+    request();
+    return true;
+  }
   function handle(e) {
-    if (active !== null && active !== e.pointerId) return;
-    if (e.type !== 'pointerdown' && active === null) return;
-    let { x, y } = eventPoint(e);
     if (e.type === 'pointerdown') {
-      if (e.button !== 0 || active !== null) return;
+      if (e.button !== 0 || active !== null || dialog.open || app.busy?.()) return;
       canvas.setPointerCapture(e.pointerId);
       active = e.pointerId;
       lastFlash = '';
+      remember();
+      const { x, y } = eventPoint(e);
       app.down?.(x, y);
-    } else if (active !== null) {
+    } else if (active === e.pointerId) {
+      if (e.type === 'pointercancel' || e.type === 'lostpointercapture') return abortGesture();
+      const { x, y } = eventPoint(e);
       if (e.type === 'pointermove') app.move?.(x, y);
       else {
         active = null;
-        app.up?.(x, y, e.type === 'pointercancel');
+        app.up?.(x, y, false);
         persist();
       }
-    }
+    } else return;
     refresh();
     request();
   }
+  window.addEventListener('blur', abortGesture);
+  window.addEventListener('pagehide', abortGesture);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) abortGesture();
+  });
   for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
     canvas.addEventListener(name, handle);
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
@@ -805,6 +883,7 @@
   function panel(title, redraw) {
     view = redraw;
     sheet.replaceChildren();
+    dialog.classList.toggle('help', redraw === help);
     let x = button('×', close, 'x');
     x.setAttribute('aria-label', t('close'));
     sheet.append(row(element('h2', title), x));
@@ -822,24 +901,26 @@
     }
   });
   function help() {
+    const old = dialog.open && sheet.querySelector('.instructions');
+    const progress = old ? old.scrollTop / max(1, old.scrollHeight - old.clientHeight) : 0;
+    const reading = old === document.activeElement;
     panel(t('help'), help);
-    sheet.append(element('p', t('desc')), element('p', t('guide')));
-    if (text.extra) sheet.append(element('p', t('extra')));
-    sheet.append(element('h2', t('branch')), element('p', t('rules')));
-    sheet.append(button(t('resume'), close, 'prime'));
+    const body = element('div', '', 'instructions');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', t('help'));
+    body.append(element('p', t('desc')), element('p', t('guide')));
+    if (text.extra) body.append(element('p', t('extra')));
+    body.append(element('h2', t('branch')), element('p', t('rules')), element('p', t('keys'), 'keys'));
+    sheet.append(body, button(t('resume'), close, 'prime'));
+    if (reading) body.focus({ preventScroll: true });
+    body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
   }
   function visit(i, variant, blank = false) {
-    if (i === level && variant === special && blank === free) return;
-    const key = variant ? 'extra' : blank ? 'free' : 'main';
-    book.folders ??= {};
-    book.folders[special ? 'extra' : free ? 'free' : 'main'] = clone(book.draft);
-    const prior = book.folders[key];
-    if (prior && prior.level === i) {
-      book.draft = prior;
-      start(i, blank, true, variant);
-    } else start(i, blank, false, variant);
+    if (i !== level || variant !== special || blank !== free) start(i, blank, variant);
   }
   function menu(variant = special) {
+    session.sync();
     const refreshMenu = () => menu(variant);
     panel(t(variant ? 'branch' : 'menu'), refreshMenu);
     const toggle = button(variant ? t('regular') : '✦ ' + t('branch'), () => menu(!variant), 'on');
@@ -856,18 +937,27 @@
         },
         i === level && !free && special === variant ? 'on' : '',
       );
+      if (i === level && !free && special === variant) b.setAttribute('aria-current', 'true');
       if (story && !variant && i && !book.stars[i - 1]) b.disabled = true;
-      b.append(element('small', stars((variant ? book.extra : book.stars)[i] || 0)));
+      const score = (variant ? book.extra : book.stars)[i] || 0;
+      const page = session.page(i, variant, false);
+      if (!score && (page?.trail.length || page?.redo.length)) {
+        b.classList.add('draft');
+        b.title = t('resume');
+        b.setAttribute('aria-label', t('resume') + ' · ' + (i + 1));
+      }
+      b.append(element('small', stars(score)));
       grid.append(b);
     }
     sheet.append(grid);
+    grid.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
     if (!story)
       sheet.append(
         button(
           t('free'),
           () => {
             close();
-            visit(book.folders?.free?.level ?? level, false, true);
+            visit(level, false, true);
           },
           'free',
         ),
@@ -928,6 +1018,7 @@
     persist();
   }
   function album() {
+    session.sync();
     panel(t('album'), album);
     const list = element('div', '', 'gallery');
     book.list.forEach((item, j) => {
@@ -961,16 +1052,7 @@
       t('revise'),
       () => {
         close();
-        special = !!item.special;
-        free = item.free;
-        level = item.level;
-        paletteIndex = item.paletteIndex;
-        S = clone(item.S);
-        history = [];
-        active = null;
-        lastFlash = '';
-        resume();
-        commit();
+        start(item.level, item.free, !!item.special, item);
       },
       'on',
     );
@@ -1019,7 +1101,8 @@
       () => {
         if (!free && last && level === limit - 1) return menu();
         close();
-        start(free ? level : (level + 1) % limit, free, false, special);
+        if (free) reset();
+        else visit((level + 1) % limit, special);
       },
       'prime',
     );
@@ -1592,17 +1675,34 @@
         z,
       );
     }
+    function nextHint() {
+      if (!special) return S.photos.findIndex((n, j) => n !== j);
+      const spot = negative().keys.find(j => !(j in negative().pick));
+      return spot === undefined ? -1 : S.frame * 8 + spot;
+    }
+    function recordHint(id) {
+      S.revealed ??= [];
+      if (S.revealed.includes(id)) return;
+      S.revealed.push(id);
+      S.tips = (S.tips || 0) + 1;
+    }
+    function hintStars() {
+      const id = nextHint();
+      const cost = id < 0 || S.revealed?.includes(id) ? 0 : 1;
+      return max(1, 3 - (S.tips || 0) - cost);
+    }
     function swap(a, b) {
       remember();
       [S.photos[a], S.photos[b]] = [S.photos[b], S.photos[a]];
       U = { t: reduce.matches ? 0 : 1320 };
       commit();
     }
+    let side = 0;
     return {
       init: () =>
         special
-          ? { photos: [0, 1, 2, 3], frame: 0, film: negatives(), tips: 0 }
-          : { photos: [...folds[level]], tips: 0 },
+          ? { photos: [0, 1, 2, 3], frame: 0, film: negatives(), tips: 0, attempt: 0, revealed: [] }
+          : { photos: [...folds[level]], tips: 0, attempt: 0, revealed: [] },
       draw() {
         if (!paintOnly && special && !U.movie) return compare();
         if (!paintOnly && U.zoom !== undefined) {
@@ -1630,6 +1730,51 @@
             });
           if (U.drag) photo(U.sel, U.x - 96, U.y - 98, 0.92);
         }
+      },
+      busy: () => !!(U.movie),
+      preview: () => U.zoom !== undefined,
+      key(k, shift) {
+        const i = Number(k) - 1;
+        if (U.zoom !== undefined) {
+          if (k !== ' ') return false;
+          $('main').click();
+        } else if (k === 'h') useTool(1);
+        else if (!special) {
+          if (i >= 0 && i < 4) {
+            const [x, y] = coords(i);
+            keys.playAt(x + 100, y + 100);
+          } else if (k === 'l') useTool(0);
+          else if (k === 'escape' && (U.sel != null || U.lens)) {
+            U = {};
+            refresh();
+          } else return false;
+        } else if (k === 'arrowleft' || k === 'arrowright') {
+          side = k === 'arrowleft' ? 0 : 1;
+        } else if (i >= 0 && i < 8) {
+          const [x, y] = anchors[i];
+          if (shift) point(sideX(side) + x, y + 48);
+          else keys.playAt(sideX(side) + x, y + 48);
+        } else if (k === 'b') useTool(0);
+        else return false;
+        return true;
+      },
+      keyArt() {
+        if (U.zoom !== undefined) return;
+        if (!special) {
+          for (let j = 0; j < 4; j++) {
+            const [x, y] = coords(j);
+            keyMark(x + 16, y + 18, j + 1, U.sel === j);
+          }
+          return;
+        }
+        // All eight positions stay numbered, including the unchanged details.
+        const ox = sideX(side);
+        box(ox - 8, 41, 224, 210, 7, null, ink, 3);
+        anchors.forEach(([x, y], i) => {
+          const tx = ox + x + (x < 60 ? -19 : x > 155 ? 19 : 0);
+          const ty = 48 + y + (x < 60 || x > 155 ? 0 : y < 80 ? -20 : 20);
+          keyMark(tx, ty, i + 1);
+        });
       },
       down(x, y) {
         if (U.movie) return;
@@ -1685,6 +1830,7 @@
           choose(x, y);
           return;
         }
+        this.move(x, y);
         if (U.drag && slot(x, y) !== U.sel) swap(U.sel, slot(x, y));
         else if (U.tap) U = {};
         else {
@@ -1692,12 +1838,15 @@
           U.press = false;
         }
       },
+      finishMovie() {
+        U = {};
+        finished(max(1, 3 - (S.tips || 0)));
+      },
       step(dt) {
         if (U.movie) {
           U.time += dt;
           if (U.time >= 5280) {
-            U = {};
-            finished(S.tips ? max(1, 3 - S.tips) : 3);
+            this.finishMovie();
             return false;
           }
           return true;
@@ -1707,7 +1856,8 @@
           return true;
         }
       },
-      status: () => (special ? spotted() + ' / 3' : matches() + ' / 3'),
+      hintStars,
+      status: () => (special ? spotted() : matches()) + ' / 3' + (S.tips ? ' · ' + max(1, 3 - S.tips) + '★' : ''),
       tip: () =>
         U.movie
           ? ''
@@ -1748,7 +1898,7 @@
                     mutate(() => {
                       U.hint = j;
                       U.spot = anchors[j];
-                      S.tips++;
+                      recordHint(S.frame * 8 + j);
                     });
                   },
                   false,
@@ -1770,16 +1920,17 @@
                   () => {
                     const i = S.photos.findIndex((n, j) => n !== j);
                     if (i < 0) return;
+                    remember();
+                    recordHint(i);
                     swap(i, S.photos.indexOf(i));
-                    S.tips++;
-                    commit();
                   },
                   false,
                   matches() === 3,
                 ],
               ],
       go() {
-        if (U.movie || U.zoom !== undefined) {
+        if (U.movie) return this.finishMovie();
+        if (U.zoom !== undefined) {
           U = {};
           return;
         }
@@ -1794,26 +1945,46 @@
           }
         }
         if (matches() === 3) {
-          if (reduce.matches) return finished(max(1, 3 - S.tips));
+          if (reduce.matches) return this.finishMovie();
           U = { movie: true, time: 0 };
         } else flash('tip');
       },
     };
   })();
-  $('pick').onclick = () => menu();
-  $('branch').onclick = () => menu(!special);
-  $('help').onclick = help;
-  $('gallery').onclick = album;
-  $('undo').onclick = undo;
-  $('reset').onclick = () => {
-    if (active === null) {
-      let old = clone(S),
-        colour = paletteIndex;
-      start(level, free, false, special);
-      history.push([old, colour]);
+  $('pick').onclick = () => { if (active === null) menu(); };
+  $('branch').onclick = () => { if (active === null) menu(!special); };
+  $('help').onclick = () => { if (active === null) help(); };
+  $('gallery').onclick = () => { if (active === null) album(); };
+  $('undo').onclick = () => travel(history, future);
+  $('redo').onclick = () => travel(future, history);
+  $('reset').onclick = reset;
+  const useTool = i => $('extras').children[i]?.click();
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 12, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.8);
+    label(x, y + 0.5, String(key), 17, selected ? '#fff9e6' : ink);
+  }
+  function keyRing(x, y, pressed, r = 10) {
+    circle(x, y, r, null, '#fff9e6', 6);
+    circle(x, y, r, null, pressed ? red : ink, 2.6);
+    if (pressed) dot(x, y, 2.8, red);
+  }
+  const keys = window.BooplandDrawingKeys({
+    app, canvas, dialog, sheet, request, view: () => view?.(),
+    active: () => active, abort: abortGesture, main: $('main'),
+    begin(x, y) {
+      active = -1;
+      lastFlash = '';
+      remember();
+      app.down?.(x, y);
       refresh();
-    }
-  };
+      request();
+    },
+    finish(x, y) {
+      active = null;
+      app.up?.(x, y, false);
+      commit();
+    },
+  });
   $('main').onclick = () => {
     if (active === null) {
       lastFlash = '';
@@ -1824,12 +1995,12 @@
   };
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    keys.redrawDialog();
     request();
   });
-  window.addEventListener('pagehide', persist);
+  window.addEventListener('pagehide', () => persist(true));
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) persist();
+    if (document.hidden) persist(true);
     else {
       stamp = 0;
       request();
@@ -1840,6 +2011,6 @@
     request();
   });
   new ResizeObserver(fit).observe($('stage'));
-  start(level, !!book.draft?.free, true, special);
+  start(book.draft?.level ?? level, !!book.draft?.free, special);
   fit();
 })();

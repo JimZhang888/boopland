@@ -42,6 +42,7 @@
   mount({
     count: 16,
     undo: true,
+    animating: () => s.test === 1,
     init() {
       s.n = L === 0 ? 2 : L < 5 ? 4 : 6;
       s.edges = [];

@@ -215,8 +215,8 @@ test('fourteen complete dictionaries preserve every interpolation and static bin
   }
   const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
   for (const match of html.matchAll(/data-i18n(?:-label|-title)?="pencil-bridges\.([\w]+)"/g)) assert.ok(locales.en[match[1]], match[1]);
-  assert.match(html, /src="\.\.\/\.\.\/i18n\.js"/);
-  assert.match(html, /src="\.\.\/\.\.\/analytics\.js"/);
+  assert.match(html, /src="\.\.\/\.\.\/i18n\.js(?:\?v=[\w.-]+)?"/);
+  assert.match(html, /src="\.\.\/\.\.\/analytics\.js(?:\?v=[\w.-]+)?"/);
 });
 
 test('84 charts and 42 daily puzzles: two independent searches, exact teaching steps, low-link check', () => {

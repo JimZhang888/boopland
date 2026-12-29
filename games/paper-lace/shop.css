@@ -39,7 +39,7 @@ aside:before,dialog:before{content:"";height:26px;width:94px;background-color:#a
 #palette button[aria-pressed=true]::after{content:"";border:solid #fff9e4;border-width:0 0 3px 3px;width:15px;height:8px;position:absolute;transform:rotate(-48deg) translateY(-2px)}
 #stage{position:relative;grid-column:1;grid-row:1;min-height:0;min-width:0}
 #paper{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;position:absolute}
-#assist{position:absolute;left:1%;top:0;background:#fffbec9e;border-color:#d7c7a7;box-shadow:none}
+#assist{position:absolute;left:1%;bottom:0;background:#fffbec9e;border-color:#d7c7a7;box-shadow:none}
 #hint{font:600 clamp(16px,1.7vw,22px) var(--hand);min-height:44px;gap:12px;text-align:center;padding:3px 1%;color:#68452e}
 #hint:before,#hint:after{content:"";width:21px;height:1px;background:#b5875b;transform:rotate(-4deg);flex-shrink:0}
 #hint.ready{color:var(--green)}
@@ -65,6 +65,7 @@ dialog header{border-bottom:1px dashed var(--line);padding-bottom:6px}
 #content{overflow:auto;overscroll-behavior:contain;text-align:center;padding:12px 3px 6px}
 .grid{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .grid button{flex-direction:column;font:600 14px var(--hand);padding:5px 2px;gap:2px;position:relative}
+.grid button span,#patterns span{min-width:0;max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
 .grid button.selected{background:#f7e8ce;border-color:#bb7946}
 .grid em{color:var(--green);position:absolute;top:3px;right:6px;font:600 13px "Segoe UI",sans-serif;background:#fffdf4e3;border-radius:9px}
 .grid canvas{width:90%;aspect-ratio:1}
@@ -72,11 +73,11 @@ dialog header{border-bottom:1px dashed var(--line);padding-bottom:6px}
 #content p{line-height:1.6;margin:10px auto;max-width:420px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20%;background:#413e32f0;color:#fffdf3;padding:10px 18px;border-radius:14px;font-size:16px;max-width:90%;width:max-content;text-align:center;pointer-events:none}
 :focus-visible{outline:3px solid #327ba0;outline-offset:2px}
-@media(hover:hover){button:enabled:hover,a:hover{transform:translateY(-2px);background-color:#f5e6ca}button.primary:enabled:hover{background-color:#427c69}}
+@media(hover:hover){button:enabled:hover,a:hover{background-color:#f5e6ca}button.primary:enabled:hover{background-color:#427c69}}
 button:enabled:active,a:active{transform:translateY(2px)}
 @media(min-width:760px) and (min-height:850px){#shop{padding-block:4vh}aside{gap:26px}.tabs button{font-size:18px}#patterns{font-size:20px}}
 @media(max-width:910px){#shop{padding-inline:0;column-gap:1%}#back span,nav span{display:none}footer{gap:7px}footer button{padding:6px 10px}}
-@media(max-aspect-ratio: 1/1),(max-width:680px) and (min-height:510px){
+@media(max-aspect-ratio:1/1){
   main{padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
   #shop:not(.reveal){grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto auto;gap:5px;padding-top:16px}
   aside{grid-column:1;grid-row:1;padding:7px 12px;max-width:565px;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px}
@@ -93,7 +94,7 @@ button:enabled:active,a:active{transform:translateY(2px)}
   #stage{grid-row:2}
   #hint{min-height:31px}
   footer{padding-top:3px}
-  #assist{top:6px}
+  #assist{bottom:6px}
   #finish span{display:none}
   h1{font-size:clamp(16px,4.9vw,24px);gap:4px;left:47%}
   h1 i svg{width:26px;height:26px}
@@ -106,6 +107,7 @@ button:enabled:active,a:active{transform:translateY(2px)}
   #patterns{font-size:15px}
   h1{left:44%;white-space:normal;text-align:center;max-width:49%;width:max-content;line-height:1}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  :root:not(:lang(zh),:lang(ko),:lang(ja)) .grid.designs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .row:not(:has(.primary)) span{display:none}
   #hint:after,#hint:before{display:none}
   .tabs button svg{width:18px}
@@ -158,3 +160,4 @@ button:enabled:active,a:active{transform:translateY(2px)}
   h1 i svg{width:26px;height:26px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }

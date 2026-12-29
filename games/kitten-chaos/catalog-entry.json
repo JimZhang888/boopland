@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Mèo quậy phá",
-      "description": "Nhảy lên kệ và bắt đầu phản ứng chuỗi. Đánh đổ nó trước khi chúng về nhà!"
+      "description": "Nhảy lên bàn, vung chân để đồ đạc đổ dây chuyền. Hất hết mọi thứ xuống trước khi chủ về!"
     },
     "tr": {
       "title": "Yaramaz kediler",
-      "description": "Raflara atla ve zincirleme bir reaksiyon başlat. Eve gelmeden önce her şeyi yık!"
+      "description": "Masaya zıpla, patinle zincirleme bir devrilme başlat. Sahibin dönmeden tüm eşyaları yere düşür!"
     },
     "id": {
       "title": "Kucing Berulah",
-      "description": "Lompat ke rak dan mulai reaksi berantai. Bunuh semuanya sebelum mereka pulang!"
+      "description": "Lompat ke meja dan ayunkan kaki kucing untuk menjatuhkan benda secara berantai. Dorong semuanya ke lantai sebelum pemilik pulang!"
     },
     "zh-TW": {
       "title": "貓咪拆家",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Кошачий погром",
-      "description": "Прыжок на полках и начать цепную реакцию. Всё разрушить, прежде чем они придут домой!"
+      "description": "Запрыгивай на стол и одним взмахом лапы запускай цепную реакцию. Сбрось все предметы до возвращения хозяина!"
     },
     "it": {
       "title": "Gatti scatenati",
-      "description": "Salta sugli scaffali e inizia una reazione a catena. Abbattere tutto prima che arrivino a casa!"
+      "description": "Salta sul tavolo e scatena una reazione a catena con una zampata. Fai cadere tutti gli oggetti prima che torni il padrone!"
     }
   }
 }

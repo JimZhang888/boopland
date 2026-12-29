@@ -13,11 +13,11 @@
     "de": {"title":"Kleiner Jahrmarkt","description":"Baue Wege und ein Riesenrad. Halte die Gäste mit fairen Preisen und kurzen Schlangen bei Laune."},
     "es": {"title":"Mini feria","description":"Traza caminos, instala una noria y ajusta precios y colas para que todos sonrían."},
     "pt-BR": {"title":"Mini Parque","description":"Abra caminhos, monte a roda-gigante e ajuste preços e filas para ver os visitantes sorrirem."},
-    "vi": {"title":"Công viên tí hon","description":"Đặt đường đi, xây một chiếc bánh xe và cân bằng giá vé và hàng đợi để giữ khách cười."},
-    "tr": {"title":"Minik lunapark","description":"Yolları aç, bir Ferris Wheel yap ve misafirlerin gülümsemesini sağlamak için bilet ve kuyrukları dengele."},
-    "id": {"title":"Taman Hiburan Mini","description":"Lay jalan, membangun Ferris wheel dan keseimbangan tarif dan baris untuk menjaga tamu tersenyum."},
+    "vi": {"title":"Công viên tí hon","description":"Lát đường và dựng vòng quay lớn. Điều chỉnh giá vé, giảm hàng chờ và thu thập nụ cười của khách."},
+    "tr": {"title":"Minik lunapark","description":"Yollar döşe, dönme dolap kur. Bilet fiyatlarını ayarla, kuyrukları kısalt ve ziyaretçileri gülümset."},
+    "id": {"title":"Taman Hiburan Mini","description":"Bangun jalan dan bianglala. Atur harga tiket dan kurangi antrean untuk mengumpulkan senyum pengunjung."},
     "zh-TW": {"title":"小小遊樂園","description":"鋪路搭起摩天輪，調票價、疏長隊，收集遊客的笑臉。"},
-    "ru": {"title":"Парк аттракционов","description":"Прокладывайте дороги, строите колесо обозрения и балансируйте тарифы и очереди, чтобы гости улыбались."},
-    "it": {"title":"Piccolo luna park","description":"Pianta sentieri, costruisci una ruota panoramica e bilancia tariffe e code per mantenere gli ospiti sorridenti."}
+    "ru": {"title":"Парк аттракционов","description":"Прокладывай дорожки, строй колесо обозрения, меняй цены на билеты и сокращай очереди ради улыбок гостей."},
+    "it": {"title":"Piccolo luna park","description":"Crea sentieri e costruisci una ruota panoramica. Regola i prezzi e riduci le code per raccogliere i sorrisi dei visitatori."}
   }
 }

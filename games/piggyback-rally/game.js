@@ -3,10 +3,13 @@
   if (!window.BooplandProgress) return;
   const localProgress = window.BooplandProgress({
     levels:['saved'],
+    settings:{speed:[1,1.5,2]},
     merge(next, other) {
-      courses.forEach((r, i) => {
+      courses.forEach((cfg, i) => {
         const path = other.medals?.[i], mine = next.medals[i];
-        if (Array.isArray(path) && Rally.valid(r, path) && isWin(r, path) &&
+        if (!Array.isArray(path)) return;
+        const r = Rally.decode(cfg);
+        if (Rally.valid(r, path) && isWin(r, path) &&
             (!mine || score(r, path) > score(r, mine))) next.medals[i] = path;
       });
     }
@@ -76,11 +79,11 @@
       if(Rally.valid(r,record)&&isWin(r,record))medals[i]=record;
     });
   } catch { noStorage=true; }
-  function save() {
+  function save(setting) {
     saved[index]=route;
     try {
       const db=window.BooplandFeed?.storage ?? localProgress;
-      db.setItem(key,JSON.stringify({index,medals,saved,bag,speed,sound}));
+      db.setItem(key,JSON.stringify({index,medals,saved,bag,speed,sound}),setting);
       noStorage=false;
     } catch { noStorage=true; }
   }
@@ -394,8 +397,8 @@
       content.append(ui('div','stat',cup(index)+' '+num(index)+' · '+t('turn',{n:Math.min(path().length+1,race.steps.length)})+' / '+race.steps.length));
       content.append(block('resume',close,true));
       const settings=ui('div','choiceRow');
-      settings.append(block(sound?'on':'off',()=>{sound=!sound;pop('take');save();fillPanel();}),
-        button(t('pace')+' ×'+speed,()=>{speed=speed===2?1:speed+.5;save();fillPanel();},'block'));
+      settings.append(block(sound?'on':'off',()=>{sound=!sound;pop('take');save('sound');fillPanel();}),
+        button(t('pace')+' ×'+speed,()=>{speed=speed===2?1:speed+.5;save('speed');fillPanel();},'block'));
       content.append(settings);
       if(medals[index]) content.append(block('best',()=>review(medals[index],0,true)));
       content.append(block('reset',retry),block('tour',()=>dialog('tour')));

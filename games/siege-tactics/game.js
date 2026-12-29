@@ -2,7 +2,14 @@
 (()=>{
   'use strict';
   const E=window.SiegeEngine,I=window.BooplandI18n,$=id=>document.getElementById(id),t=(k,v)=>I.t('siege.'+k,v),sideName=side=>t(side==='p'?'player':side==='a'?'enemy':'neutral');
-  let backend;try{backend=(window.BooplandFeed?.storage ?? localStorage);}catch{backend={getItem(){throw Error('unavailable');},setItem(){throw Error('unavailable');}};}
+  if (!window.BooplandProgress) return;
+  const backend=window.BooplandFeed?.storage ?? window.BooplandProgress({
+    merge(next,other){
+      const record=SiegeStorage.parse(JSON.stringify(other));
+      next.unlocked=Math.max(next.unlocked,record.unlocked);
+      next.medals=next.medals.map((value,i)=>Math.max(value,record.medals[i]));
+    }
+  });
   if (PaperTrial.active) {
     // Preserve the road network, starts and capture sites.
     for (const map of E.LEVELS) {
@@ -75,6 +82,7 @@
     close();persist();render();
   }
   function campaigns(){
+    const opening=!dialog.open||dialogKind!=='campaigns';
     const content=show('campaigns',t('selectCampaign'));
     const hero=make('div',undefined,'hero'), title=make('div',undefined,'masthead');
     title.append(make('strong',t('title')),make('small',t('subtitle')));
@@ -105,6 +113,7 @@
       grid.append(b);
     });
     content.append(hero,summary,grid);
+    if(opening){heading.tabIndex=-1;heading.focus({preventScroll:true});}
     if(progress.state){
       const resume=btn('continue',()=>{close();render();},'primary');
       resume.append(make('span',number(state.levelId)+' · '+t('level'+state.levelId)),illustration(A.icon('next'),'arrow'));
@@ -295,8 +304,8 @@
   function resultDialogSoon(){result();}
   function pauseAI(){if(aiTimer!==null)clearTimeout(aiTimer);aiTimer=null;}
   function scheduleAI(){pauseAI();if(state.status!=='active'||state.turn!=='a'||$('dialog').open||document.hidden)return;aiTimer=setTimeout(()=>{aiTimer=null;const action=E.chooseAI(state);commit(action);},fast?0:180);}
-  $('board').addEventListener('keydown',event=>{const offsets={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1};if(Object.hasOwn(offsets,event.key)){event.preventDefault();focusCell=Math.max(0,Math.min(62,focusCell+offsets[event.key]));Array.from($('board').children).forEach((c,i)=>c.tabIndex=i===focusCell?0:-1);$('board').children[focusCell].focus();}});
-  document.addEventListener('keydown',event=>{if($('dialog').open||['SELECT','INPUT'].includes(event.target.tagName)||event.ctrlKey||event.altKey||event.metaKey)return;if(event.key.toLowerCase()==='u'){event.preventDefault();$('undoButton').click();}if(event.key.toLowerCase()==='e'){event.preventDefault();$('endButton').click();}});
+  $('board').addEventListener('keydown',event=>{if(event.ctrlKey||event.metaKey||event.altKey)return;const offsets={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1};if(Object.hasOwn(offsets,event.key)){event.preventDefault();focusCell=Math.max(0,Math.min(62,focusCell+offsets[event.key]));Array.from($('board').children).forEach((c,i)=>c.tabIndex=i===focusCell?0:-1);$('board').children[focusCell].focus();}});
+  document.addEventListener('keydown',event=>{if($('dialog').open||event.repeat||['SELECT','INPUT'].includes(event.target.tagName)||event.ctrlKey||event.altKey||event.metaKey)return;if(event.key.toLowerCase()==='u'){event.preventDefault();$('undoButton').click();}if(event.key.toLowerCase()==='e'){event.preventDefault();$('endButton').click();}});
   $('campaignButton').addEventListener('click',campaigns);$('helpButton').addEventListener('click',help);$('objectiveButton').addEventListener('click',objective);$('restartButton').addEventListener('click',restart);$('closeDialog').addEventListener('click',close);
   $('dialog').addEventListener('cancel',()=>{dialogKind=null;pendingAttack=null;setTimeout(scheduleAI,0);});$('dialog').addEventListener('close',()=>scheduleAI());
   $('undoButton').addEventListener('click',()=>commit({type:'undo'}));['capture','supply','wait'].forEach(k=>$(k+'Button').addEventListener('click',()=>commit({type:k,id:selected})));

@@ -25,19 +25,12 @@
   const positions=()=>pinPositions[A.catalogue.findIndex(x=>x.id===lot().id)];
   function load(){
     try {
-      const raw=localStorage.getItem(key);
+      const raw=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key);
       if(!raw||raw.length>8000)return;
       const data=JSON.parse(raw);
-      if(data.version!==1||!Array.isArray(data.records)||data.records.length>5)return;
-      const state=A.restore(data.current);
-      if(!state||data.records.length<state.day)return;
-      const previous=data.records.map((r,i)=>{
-        const s=A.restore(r);
-        if(s?.phase!=='summary'||s.day!==i)throw new Error('Invalid transcript');
-        return A.pack(s);
-      });
-      if(previous.length>state.day+1)return;
-      session=state; records=previous;
+      const tour=A.restoreTour(data);
+      if(!tour)return;
+      ({session,records}=tour);
       if(data.tab==='archive')tab=data.tab;
     } catch { /* A malformed transcript cannot override a fresh auction. */ }
   }
@@ -47,7 +40,7 @@
       const score=A.ledger(session).score;
       if(!best||score>=best.score)records[session.day]=A.pack(session);
     }
-    try{ localStorage.setItem(key,JSON.stringify({version:1,current:A.pack(session),records,tab})); saved=true; }
+    try{ (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key,JSON.stringify({version:1,current:A.pack(session),records,tab})); saved=true; }
     catch{ saved=false; }
   }
   load();save();
@@ -93,14 +86,19 @@
   function notes(item,interactive=false){
     const list=node('ol','notes');
     labels.forEach((label,i)=>{
-      const li=node('li','note');
-      const n=interactive?button(i+1,'pin-'+i,'no'):node('span','no',i+1);
-      if(interactive)n.setAttribute('aria-label',t(label)+' · '+t(item.id+'_'+i));
-      const body=node('div');
-      body.append(node('b','',t(label)),node('p','',t(item.id+'_'+i)));
-      li.append(n,body,node('strong','delta '+(item.changes[i]<0?'negative':'positive'),i?signed(item.changes[i]):''));
+      const li=node('li');
+      const note=interactive?node('button','note'):li;
+      if(interactive){
+        note.type='button';
+        note.dataset.action='pin-'+i;
+        note.setAttribute('aria-haspopup','dialog');
+        li.append(note);
+      } else li.className='note';
+      const n=node('span','no',i+1);
       if(item.seals) n.replaceChildren(stamp(item.seals[i]));
-      if(interactive)li.onclick=()=>openDialog('pin-'+i);
+      const body=node('span','description');
+      body.append(node('b','',t(label)),node('span','note-copy',t(item.id+'_'+i)));
+      note.append(n,body,node('strong','delta '+(item.changes[i]<0?'negative':'positive'),i?signed(item.changes[i]):''));
       list.append(li);
     });
     return list;
@@ -211,7 +209,7 @@
     ['goal','contract','exact'].forEach((k,i)=>marks.append(node('span',badges[i]?'earned':'',(badges[i]?'✓ ':'○ ')+t(k))));
     box.append(marks,row(t('profit')+' · '+value+' − '+spent,signed(profit)),row(t('contract'),signed(bonus)),
       row(t('exact')+' · '+correct+'/6',signed(correct*4)));
-    if(session.day===4)box.append(row(t('bestTotal'),records.reduce((n,r)=>n+A.ledger(A.restore(r)).score,0)));
+    if(session.day===4)box.append(row(t('bestTotal'),records.reduce((n,r)=>r?n+A.ledger(A.restore(r)).score:n,0)));
     box.append(infoLinks([['tour','tour','bookIcon'],['collection','ledger','listIcon']]));
     return box;
   }

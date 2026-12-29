@@ -5,9 +5,15 @@
   const t = (key, values) => I.t(`waterSort.${key}`, values);
   const storageKey = 'boopland-water-sort-v1';
   const { colors, bottleArt } = window.WaterArt;
+  const storage = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    settings:{marks:[false,true]}, scores:{best:'min'},
+    merge(next, other) {
+      next.unlocked = Math.max(next.unlocked, E.restoreProgress(other, levels).unlocked);
+    }
+  });
   let saved;
   try {
-    saved = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey));
+    saved = JSON.parse(storage.getItem(storageKey));
   } catch { /* Private browsing and invalid saved data never prevent play. */ }
   const progress = E.restoreProgress(saved, levels);
   let { level, unlocked, best, history, board } = progress;
@@ -16,8 +22,8 @@
   let statusKey = 'ready', statusValues = {}, isError = false, hintToken = 0, columns = 5;
   let plannedSolution = [];
 
-  function save() {
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify({ version: 2, level, unlocked, best, history, marks: showMarks })); }
+  function save(setting) {
+    try { storage.setItem(storageKey, JSON.stringify({ version: 2, level, unlocked, best, history, marks: showMarks }), setting); }
     catch { /* The current game remains playable without storage. */ }
   }
 
@@ -215,13 +221,15 @@
       $('dialog-title').textContent = t('help');
       const list = document.createElement('ol');
       for (const key of ['rule1', 'rule2', 'rule3']) { const item = document.createElement('li'); item.textContent = t(key); list.append(item); }
-      copy.append(list); paragraph('keys'); action('cancel', closeDialog, true);
+      copy.append(list); paragraph('keys');
+      copy.lastElementChild.append(' ', window.BooplandFeed?.saveNote ?? t('saveInfo'));
+      action('cancel', closeDialog, true);
     } else if (mode === 'restart') {
       $('dialog-title').textContent = t('restartTitle'); paragraph('restartCopy');
       action('cancel', closeDialog); action('restart', () => loadLevel(level), true);
     } else if (mode === 'win') {
       $('dialog-title').textContent = t('winTitle'); paragraph('winCopy', { moves: history.length, colors: levels[level].colors });
-      if (level === levels.length - 1) paragraph('allDone');
+      if (level === levels.length - 1 && levels.every((_, i) => best[i] > 0)) paragraph('allDone');
       action('keep', closeDialog);
       action(level < levels.length - 1 ? 'next' : 'levels', () => level < levels.length - 1 ? loadLevel(level + 1) : showDialog('levels'), true);
     } else if (mode === 'levels') {
@@ -247,17 +255,25 @@
   $('restart').addEventListener('click', () => history.length ? showDialog('restart') : loadLevel(level));
   $('levels').addEventListener('click', () => showDialog('levels'));
   $('help').addEventListener('click', () => { if (!busy) showDialog('help'); });
-  $('marks').addEventListener('click', () => { showMarks = !showMarks; document.body.classList.toggle('marks-off', !showMarks); $('marks').setAttribute('aria-pressed', String(showMarks)); save(); });
+  $('marks').addEventListener('click', () => { showMarks = !showMarks; document.body.classList.toggle('marks-off', !showMarks); $('marks').setAttribute('aria-pressed', String(showMarks)); save('marks'); });
   $('close-dialog').addEventListener('click', closeDialog);
   $('dialog').addEventListener('close', () => { dialogMode = ''; });
   document.addEventListener('keydown', event => {
     if ($('dialog').open || busy || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.key === 'Escape') { cancelHint(); selected = -1; setStatus(E.won(board) ? 'winTitle' : 'ready'); render(); }
-    if (event.key.toLowerCase() === 'u') { event.preventDefault(); undo(); }
+    if (event.key.toLowerCase() === 'u') { event.preventDefault(); if (!event.repeat) undo(); }
     const index = Number(document.activeElement?.dataset?.bottle);
-    const offsets = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns };
-    if (Number.isInteger(index) && offsets[event.key] !== undefined) {
-      event.preventDefault(); const next = (index + offsets[event.key] + board.length) % board.length;
+    if (Number.isInteger(index) && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) {
+      event.preventDefault();
+      const delta = event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? -1 : 1;
+      let next = (index + delta + board.length) % board.length;
+      if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        // The last row is centred and may contain fewer bottles than the first.
+        const rows = Math.ceil(board.length / columns), row = Math.floor(index / columns);
+        const target = (row + delta + rows) % rows;
+        const width = r => Math.min(columns, board.length - r * columns);
+        next = target * columns + Math.floor((index % columns + .5) * width(target) / width(row));
+      }
       $('board').querySelector(`[data-bottle="${next}"]`)?.focus();
     }
   });

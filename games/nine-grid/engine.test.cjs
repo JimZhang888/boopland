@@ -45,6 +45,22 @@ test('retreat preserves enemy damage and cannot bypass starvation death', () => 
   s.food = 0; s.hp = 5; E.retreat(s); assert.equal(s.phase, 'lost'); assert.equal(s.hp, 0);
   assert.equal(E.move(s, 5), false); assert.equal(E.fight(s), false);
 });
+test('the retreat journal reports full HP lost when there is no food, including after reload', () => {
+  const commands = ['keeper', 8, 'blade', 7, 8, 7, 8, 7, 8, 7, 4];
+  const state = E.create(1);
+  for (const step of commands) assert(E.applyCommand(state, step));
+  assert.equal(state.food, 0);
+  assert.equal(state.hp, 29);
+  assert(E.retreat(state));
+  assert.equal(state.hp, 23);
+  assert.deepEqual(state.message, { key: 'hungryRetreat', values: { hit: 6 } });
+  const restored = E.restore({ version: 2, seed: 1, commands: [...commands, 'retreat'] });
+  assert.deepEqual(restored.message, state.message);
+  const fed = E.create(1);
+  for (const step of ['keeper', 4, 'retreat']) assert(E.applyCommand(fed, step));
+  assert.deepEqual(fed.message, { key: 'retreatMessage', values: { hit: 3 } });
+  assert.equal(fed.food, 6);
+});
 test('starvation happens before arrival; unreachable supplies do not resurrect', () => {
   const s = fresh(6); s.pos = 8; s.food = 0; s.hp = 3; E.move(s, 5);
   assert.equal(s.phase, 'lost'); assert.equal(s.hp, 0); assert.equal(s.tiles[5].cleared, false);

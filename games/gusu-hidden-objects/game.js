@@ -13,7 +13,7 @@
   const integer=(v,low,high,fallback=low)=>Number.isInteger(v)&&v>=low&&v<=high?v:fallback;
   const subset=(v,ids)=>new Set(Array.isArray(v)?v.filter(i=>ids.includes(i)):[]);
   let retryPage=()=>{},page=0, plan, ids, state, selected, sheetType='', sailTimer, sailLock=false, toastTimer, pending=0;
-  let gesture=null,pinch=null, touches=new Map();
+  let gesture=null,pinch=null, touches=new Map(), aim=null;
   let journal={runs:{},best:{},free:0};
   const complete=()=>state.found.size===ids.length;
   const failed=()=>page<0&&state.wrong.size>=3;
@@ -37,17 +37,22 @@
     const o=lookup(id);
     return {...o,rx:o.cover==='u'?32:26,ry:24,action:action(o)||id};
   }
-  function saveProgress(){
+  const storage=window.BooplandFeed?.storage ?? window.BooplandProgress({levels:['runs'],scores:{best:'max'}});
+  function saveProgress(checkpoint=false){
     const {x,y,zoom}=camera;
     const run={...state,selected,camera:{x,y,zoom}};
     for(const k of ['found','wrong','opened'])run[k]=[...state[k]];
     journal.runs[page]=run;
     if(complete())journal.best[page]=Math.max(stamp(),journal.best[page]||0);
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({...journal,page}));}catch{}
+    try{
+      if(checkpoint && storage.canCheckpoint?.(key)===false)return;
+      storage.setItem(key,JSON.stringify({...journal,page}));
+    }catch{}
   }
   function restore(){
+    let raw;
+    try{raw=JSON.parse(storage.getItem(key));}catch{/* Try the previous notebook below. */}
     try{
-      const raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
       if(raw&&typeof raw.runs==='object'&&raw.runs){
         page=goodPage(raw.page);
         for(let n=-3;n<=24;n++){
@@ -62,7 +67,7 @@
     }catch{}
   }
   function enter(n,fresh=false){
-    cancelGesture();closeSheet();clearTimeout(sailTimer);sailLock=false;hideNotice();
+    clearAim();cancelGesture();closeSheet();clearTimeout(sailTimer);sailLock=false;hideNotice();
     page=n;
     const saved=fresh?(fresh==='same'?{seed:state.seed}:{}):journal.runs[n]||{};
     const seed=n>=0?0:integer(saved.seed,1,4294967295,Math.floor(Math.random()*4294967294)+1);
@@ -132,6 +137,15 @@
     camera.x=clamp(camera.x,camera.w/2,drawing.W-camera.w/2);
     camera.y=clamp(camera.y,camera.h/2,drawing.H-camera.h/2);
     map.setAttribute('viewBox',[camera.x-camera.w/2,camera.y-camera.h/2,camera.w,camera.h].join(' '));
+    if(aim){
+      const x=(aim.x-camera.x+camera.w/2)*camera.scale;
+      const y=(aim.y-camera.y+camera.h/2)*camera.scale;
+      if(x<0||x>width||y<0||y>height)clearAim();
+      else {
+        viewport.style.setProperty('--aim-x',x+'px');
+        viewport.style.setProperty('--aim-y',y+'px');
+      }
+    }
     const run=drawing.W-camera.w;
     range.value=run>1?Math.round(1000*(camera.x-camera.w/2)/run):500;
     range.disabled=run<1;
@@ -212,7 +226,7 @@
     $('page').textContent=page===0?'':page<0?'✦':pageLabel(page);
     $('marks').innerHTML=ids.map(id=>'<i class="'+(state.found.has(id)?'on':'')+'"></i>').join('');
     $('location').textContent=l('s'+plan.scene);
-    viewport.setAttribute('aria-label',l('s'+plan.scene)+' · '+t('gesture'));
+    viewport.setAttribute('aria-label',l('s'+plan.scene)+' · '+t('gesture')+' · '+t('keyboard'));
     viewport.parentElement.setAttribute('aria-label',l('s'+plan.scene));
     $('time').textContent=timeLabel(state.night);
     $('time').className=state.night?'night':'';
@@ -312,7 +326,7 @@
   viewport.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
   viewport.addEventListener('pointerdown',e=>{
     if(e.button!==0||dialog.open)return;
-    e.preventDefault();viewport.focus({preventScroll:true});viewport.setPointerCapture(e.pointerId);
+    clearAim();e.preventDefault();viewport.focus({preventScroll:true});viewport.setPointerCapture(e.pointerId);
     touches.set(e.pointerId,[e.clientX,e.clientY]);
     if(touches.size>1){pinch=measure();gesture=null;return}
     gesture={id:e.pointerId,x:e.clientX,y:e.clientY,cx:camera.x,cy:camera.y,drag:false};
@@ -351,18 +365,35 @@
     if(!touches.size){cancelGesture();saveProgress()}
   }
   viewport.addEventListener('pointerup',e=>finish(e,false));
-  for(const event of ['pointercancel','lostpointercapture'])viewport.addEventListener(event,e=>finish(e,true));
+  viewport.addEventListener('pointercancel',e=>finish(e,true));
+  viewport.addEventListener('lostpointercapture',e=>{if(e.target===viewport)finish(e,true)});
   viewport.addEventListener('wheel',e=>{
-    if(e.ctrlKey)return;
-    e.preventDefault();
+    if(e.ctrlKey||e.metaKey)return;
+    clearAim();e.preventDefault();
     zoom(Math.exp(-clamp(e.deltaY,-120,120)*.002),[e.clientX,e.clientY]);
   },{passive:false});
   window.addEventListener('blur',cancelGesture);
+  function clearAim(){aim=null;viewport.classList.remove('aiming')}
+  viewport.addEventListener('blur',clearAim);
   viewport.addEventListener('keydown',e=>{
-    const keys={ArrowLeft:[-.18*camera.w,0],ArrowRight:[.18*camera.w,0],ArrowUp:[0,-.18*camera.h],ArrowDown:[0,.18*camera.h]};
-    if(Object.hasOwn(keys,e.key)){e.preventDefault();pan(...keys[e.key])}
-    if(e.key==='+'||e.key==='='){e.preventDefault();zoom(1.25)}
-    if(e.key==='-'){e.preventDefault();zoom(.8)}
+    if(e.ctrlKey||e.metaKey||e.altKey||touches.size||dialog.open)return;
+    const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(dir){
+      e.preventDefault();
+      // Follow a world-space point so even the edges of a fully visible
+      // illustration can be inspected with the keyboard.
+      const step=(e.shiftKey?8:44)/camera.scale;
+      aim={x:clamp((aim?.x??camera.x)+dir[0]*step,0,drawing.W),
+           y:clamp((aim?.y??camera.y)+dir[1]*step,0,drawing.H)};
+      viewport.classList.add('aiming');
+      camera.x=aim.x;camera.y=aim.y;frame();
+    }else if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();
+      if(e.repeat)return;
+      const {x,y}=aim||camera,target=hit(x,y);
+      if(target)activate(target.id,target.step);else pulse(x,y);
+    }else if(e.key==='+'||e.key==='='){e.preventDefault();zoom(1.25)}
+    else if(e.key==='-'){e.preventDefault();zoom(.8)}
   });
   $('west').onclick=()=>pan(-camera.w*.55);$('east').onclick=()=>pan(camera.w*.55);
   range.oninput=()=>{camera.x=camera.w/2+Number(range.value)/1000*(drawing.W-camera.w);frame()};
@@ -443,6 +474,7 @@
       if(!pause){
         line(page?t('gesture'):t('how'));line(l('how'));line(l('rules'));line(l('fails')+' · '+l('free'));
         if(!page)line(t('how2'));
+        line(t('keyboard'));
       }else{
         line(t('found')+' '+$('total').textContent+' · '+l('aid')+' '+state.hint);
         add(l('over'),()=>openSheet('restart'),'secondary');
@@ -497,7 +529,7 @@
     if(type==='nudge'||type==='fine'){
       state.hint=Math.max(state.hint,type==='fine'?2:1);saveProgress();
     }
-    renderSheet();if(!dialog.open)dialog.showModal();
+    renderSheet();if(!dialog.open){dialog.showModal();$('sheet-body').scrollTop=0;}
     $('dismiss').focus({preventScroll:true});
   }
   dialog.addEventListener('close',()=>{if(!dialog.open){sheetType='';pending++}});
@@ -514,6 +546,6 @@
   new ResizeObserver(()=>{cancelGesture();frame()}).observe(viewport);
   window.addEventListener('boopland:languagechange',()=>{hideNotice();refresh()});
   restore();enter(window.BooplandFeed ? window.BooplandFeed.pick(24) + 1 : page);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelGesture();saveProgress()}});
-  window.addEventListener('pagehide',saveProgress);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelGesture();saveProgress(true)}});
+  window.addEventListener('pagehide',()=>saveProgress(true));
 })();

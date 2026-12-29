@@ -1,7 +1,7 @@
 {
   "order": 96,
   "title": "旧物拍卖会",
-  "description": "翻看旧相机的落款与补痕，查一查同款成交价。在六场竞拍中，决定何时举牌、何时收手。",
+  "description": "核对落款与来源印记，揣摩两位藏家的出价上限。在五天的拍卖中，用有限筹码凑齐委托藏品。",
   "category": "策略",
   "path": "./games/attic-auction/index.html",
   "cover": "./games/attic-auction/cover-art-v2.webp",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "旧物拍卖会",
-      "description": "翻看旧相机的落款与补痕，查一查同款成交价。在六场竞拍中，决定何时举牌、何时收手。"
+      "description": "核对落款与来源印记，揣摩两位藏家的出价上限。在五天的拍卖中，用有限筹码凑齐委托藏品。"
     },
     "en": {
       "title": "Attic Auction",
-      "description": "Inspect maker’s marks and old repairs, then check past sales. Choose when to raise your paddle across six lots."
+      "description": "Check seals and read your rivals across five days of auctions. Stretch your chips to fill a collector’s order."
     },
     "ja": {
       "title": "屋根裏の競売会",
-      "description": "古いカメラの銘や修理跡を確かめ、過去の落札例を手がかりに、六つの品に値を付けよう。"
+      "description": "銘と来歴印を照らし合わせ、二人の上限を読む。5日間の競売で依頼の品をそろえよう。"
     },
     "ko": {
       "title": "다락방 경매",
-      "description": "오래된 카메라의 각인과 수리 흔적을 살피고 낙찰 기록을 비교하세요. 여섯 번의 경매에서 언제 팻말을 들지 정해 보세요."
+      "description": "각인과 출처 인장을 대조하고 두 라이벌의 한도를 읽으세요. 닷새간의 경매에서 의뢰받은 물품을 모아 보세요."
     },
     "fr": {
       "title": "Les enchères du grenier",
-      "description": "Examinez les signatures et les réparations, puis comparez les ventes passées. À vous de choisir quand enchérir sur les six lots."
+      "description": "Vérifiez les sceaux et devinez les limites de vos rivaux. Cinq jours pour réunir les objets commandés."
     },
     "de": {
       "title": "Die Dachbodenauktion",
-      "description": "Prüfe Signaturen und alte Reparaturen, vergleiche frühere Verkaufspreise und entscheide bei sechs Losen, wann du mitbietest."
+      "description": "Prüfe die Siegel und schätze die Gebote deiner Rivalen. Erfülle in fünf Auktionstagen deine Sammelaufträge."
     },
     "es": {
       "title": "Subasta en el desván",
-      "description": "Examina las firmas y los arreglos, y compara ventas anteriores. Decide cuándo levantar la paleta en seis subastas."
+      "description": "Comprueba sellos y calcula hasta dónde pujarán tus rivales. Completa encargos en cinco días de subastas."
     },
     "pt-BR": {
       "title": "Leilão no sótão",
-      "description": "Examine marcas e reparos, compare vendas anteriores e decida quando levantar a placa ao longo de seis lotes."
+      "description": "Confira os selos e descubra até onde seus rivais vão. Complete encomendas em cinco dias de leilões."
     },
     "vi": {
       "title": "Đấu giá gác mái",
-      "description": "Kiểm tra các con dấu và đọc các đối thủ của anh trong 5 ngày đấu giá. Đưa tiền của anh để hoàn thành một đơn hàng."
+      "description": "Xem chữ ký và dấu xuất xứ, đoán mức giá tối đa của hai nhà sưu tầm. Dùng số thẻ có hạn để mua đủ món được đặt trong năm ngày đấu giá."
     },
     "tr": {
       "title": "Tavan arası mezadı",
-      "description": "Mühürleri kontrol et ve beş gün boyunca rakiplerinizi oku. Toptancıların siparişini doldurmak için çiplerinizi uzatın."
+      "description": "İmzaları ve köken damgalarını incele, iki koleksiyoncunun teklif sınırını sez. Beş günlük açık artırmada sınırlı fişlerle istenen parçaları topla."
     },
     "id": {
       "title": "Lelang Loteng",
-      "description": "Periksa segel dan baca lawanmu selama lima hari lelang. Rentang chip Anda untuk mengisi pesanan kolektor."
+      "description": "Periksa tanda tangan dan cap asal, lalu tebak batas tawaran dua kolektor. Selama lima hari lelang, gunakan keping terbatas untuk mengumpulkan barang pesanan."
     },
     "zh-TW": {
       "title": "舊物拍賣會",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Аукцион на чердаке",
-      "description": "Проверьте печати и прочитать своих соперников в течение пяти дней аукционов. Растяните свои фишки, чтобы заполнить заказ коллекционера."
+      "description": "Проверьте подписи и клейма, прикиньте предел ставок двух коллекционеров. За пять дней торгов соберите заказанные вещи, уложившись в запас фишек."
     },
     "it": {
       "title": "Asta in soffitta",
-      "description": "Controlla i sigilli e leggi i tuoi rivali in cinque giorni di aste. Allungare le tue chips per riempire un ordine del collezionista."
+      "description": "Verifica firme e marchi di provenienza e stima il limite di offerta di due collezionisti. Hai cinque giorni d’asta e pochi gettoni per acquistare i pezzi richiesti."
     }
   }
 }

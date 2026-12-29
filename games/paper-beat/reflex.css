@@ -256,3 +256,11 @@
 #trail {min-width:0;}
 @media(max-width:360px) { #trail i {width:18px;height:18px;font-size:14px;line-height:16px;} }
 
+@media(min-height:461px) and (max-height:660px) and (max-width:660px) {
+  .notebook:has(.overlay[data-mode=results]) .hud { display:none; }
+  .notebook:has(.overlay[data-mode=results]) { grid-template-rows:auto 3px minmax(0,1fr) auto; }
+}
+@media(max-height:460px) {
+  .overlay[data-mode=results] .result-grid span, .overlay-card .result-detail { font-size:11px; }
+  .overlay[data-mode=results] #overlay-title { margin-inline:25px; }
+}

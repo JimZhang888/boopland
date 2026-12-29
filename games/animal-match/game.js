@@ -1,13 +1,13 @@
 (() => {
   'use strict';
   const extraText = {
-    mat: ["翻野餐垫","Mats","マット","돗자리","Nappes","Decken","Manteles","Toalhas", "Đáy", "Mats", "Matt", "翻野餐墊", "Матс", "Mats"],
+    mat: ["翻野餐垫","Mats","マット","돗자리","Nappes","Decken","Manteles","Toalhas","Thảm","Örtüler","Tikar","翻野餐墊","Коврики","Teli"],
     ice: ["碎冰","Ice","氷","얼음","Glace","Eis","Hielo","Gelo", "Băng", "Buz", "Es", "碎冰", "Лед", "Ghiaccio"],
-    crate: ["开木箱","Crates","木箱","나무 상자","Caisses","Kisten","Cajas","Caixas", "Hộp", "Sandıklar", "Karung", "開木箱", "Крат", "Casse"],
-    spare: ["留两步得三星","Save 2 moves for ★★★","2手残して★★★","2회 남기면 ★★★","Gardez 2 coups pour ★★★","2 Züge übrig für ★★★","Guarda 2 pasos para ★★★","Poupe 2 jogadas para ★★★", "Giữ 2 bước cho ★★★", "2 hamle kaydet ★★★ için", "Simpan 2 gerakan untuk ★★★", "留兩步得三星", "Сохраните 2 хода за ★★★", "Salva 2 mosse per ★★★"],
+    crate: ["开木箱","Crates","木箱","나무 상자","Caisses","Kisten","Cajas","Caixas","Thùng gỗ","Sandıklar","Peti kayu","開木箱","Ящики","Casse"],
+    spare: ["留两步得三星","Save 2 moves for ★★★","2手残して★★★","2회 남기면 ★★★","Gardez 2 coups pour ★★★","2 Züge übrig für ★★★","Guarda 2 pasos para ★★★","Poupe 2 jogadas para ★★★","Chừa 2 lượt để được ★★★","★★★ için 2 hamle bırak","Sisakan 2 langkah untuk ★★★","留兩步得三星","Для ★★★ оставьте 2 хода","Tieni 2 mosse per ★★★"],
     finish: ["结算","Finish","終了","결산","Finir","Ziel","Fin","Fim", "Hoàn tất", "Bitir", "Selesai", "結算", "Завершить", "Fine"],
-    missions: ["首关按分数评星。之后达标得一星，完成任务得两星，再留两步得三星。消除垫上动物、敲冰两次、消木箱或邻格，或收集指定动物。点下方关号重开。","Level 1 uses score. Then hit the score, finish the task and save two moves for ★★★. Clear mats, hit ice twice, clear crates or neighbors, or collect one species. Pick a level to restart.","初回は点数。以降は目標点・任務・残り2手で各★。敷物を消す、氷に2回、箱か隣を消す、動物を集める。番号で再開。","첫 판은 점수제. 이후 목표 점수, 임무, 2회 남기기마다 별 하나. 돗자리 제거, 얼음 두 번, 상자나 옆칸 제거, 동물 모으기. 번호로 재시작.","Niveau 1 au score. Puis score, mission et 2 coups restants pour ★★★. Visez nappes, glace deux fois, caisses ou voisins, ou un animal. Numéro pour recommencer.","Erst Punkte. Danach Ziel, Aufgabe und 2 Restzüge für ★★★. Decken treffen, Eis zweimal, Kisten oder Nachbarn, Tiere sammeln. Nummer startet neu.","Primero puntos. Luego meta, misión y 2 turnos libres para ★★★. Limpia manteles, hielo dos veces, cajas o vecinos, o reúne animales. El número reinicia.","Primeiro pontos. Depois meta, missão e 2 jogadas sobrando para ★★★. Acerte toalhas, gelo duas vezes, caixas ou vizinhos, ou colete animais. O número reinicia.", "Tầng 1 sử dụng điểm số. Sau đó đánh số điểm, hoàn thành nhiệm vụ và lưu hai bước cho ★★★. Dọn dẹp thảm, đập băng hai lần, dọn dẹp hộp hay hàng xóm, hay thu thập một loài. Chọn một cấp độ để bắt đầu lại.", "1. seviye skor kullanır. Sonra puanı vurun, görevi tamamlayın ve ★★★ için iki hamle kaydedin. Halı temizleme, buzları iki kez vurma, sandıkları veya komşuları temizleme, ya da bir tür topla. Yeniden başlatmak için bir seviye seçin.", "Tingkat 1 menggunakan skor. Kemudian pukul skor, selesaikan tugas dan simpan dua gerakan untuk ★★★. Kosongkan karpet, pukul es dua kali, bersihkan kotak atau tetangga, atau kumpulkan satu spesies. Pilih tingkat untuk dimulai kembali.", "首關按分數評星。之後達標得一星，完成任務得兩星，再留兩步得三星。消除墊上動物、敲冰兩次、消木箱或鄰格，或收集指定動物。點下方關號重開。", "Уровень 1 использует балл. Затем ударить счет, закончить задачу и сохранить два хода для ★★★. Очистите мат, ударите лед дважды, очистите ящики или соседей или соберите один вид. Выберите уровень, чтобы перезагрузить.", "Livello 1 utilizza punteggio. Poi ha colpito il punteggio, finire il compito e salvare due mosse per ★★★. Cancella i tappeti, colpisci il ghiaccio due volte, cancella le casse o i vicini, o raccogli una specie. Scegli un livello per riavviare."],
-    specials: ["第 3 关起，四连留下 ↔ 或 ↕，再次消除清整线。T/L 形留下 ✹ 炸九格。五连留下彩虹 ★，交换消同类。","From level 3, match 4 for a line, T/L for a 3×3 blast. Match again to fire. Swap a five-match ★ to clear a species.","第3面から、4個で一列、T/Lで周囲を消す印。再度そろえて発動。5個の★は交換した種類を消します。","3단계부터 4개는 줄, T/L은 3×3. 다시 맞춰 발동. 5개 ★와 바꾼 동물은 모두 제거.","Dès le niveau 3, 4 en ligne, T/L pour 3×3. Réalignez pour activer. Échangez l’étoile de 5 pour effacer une espèce.","Ab Level 3, 4 für eine Linie, T/L für 3×3. Erneut kombinieren zum Auslösen. 5 gibt ★ zum Tauschen für eine Tierart.","Desde el nivel 3, 4 da línea, T/L área 3×3. Combina de nuevo. Con 5, cambia ★ para borrar una especie.","A partir da fase 3, 4 dá uma linha, T/L área 3×3. Combine de novo. Com 5, troque ★ para eliminar uma espécie.", "Từ cấp độ 3, kết hợp 4 cho một đường, T/L cho một vụ nổ 3×3. Đánh lại để bắn. Thay đổi một 5-match ★ để loại bỏ một loài.", "3. seviyeden, çizgi için 4'e eşle, 3x3 patlaması için T/L. Ateş etmeye devam et. Bir tür temizlemek için beş maçlık bir ★ değiştirin.", "Dari level 3, match 4 untuk garis, T/L untuk ledakan 3×3. Match lagi untuk menembak. Swap lima-match ★ untuk menghilangkan spesies.", "第 3 關起，四連留下 ↔ 或 ↕，再次消除清整線。T/L 形留下 ✹ 炸九格。五連留下彩虹 ★，交換消同類。", "С уровня 3, матч 4 для линии, T/L для 3 × 3 взрыва. Снова зажигайте. Обменяйте пяти-матч ★, чтобы очистить вид.", "Dal livello 3, match 4 per una linea, T / L per un 3 × 3 esplosione. Partita di nuovo al fuoco. Scambia un ★ a cinque partite per cancellare una specie."]
+    missions: ["从第 2 关起，达标得一星。再完成任务得两星，此时若还剩至少两步就得三星。消除垫上动物、敲冰两次、消木箱或邻格，或收集指定动物。点下方关号重开。","From level 2, reach the score for ★, also finish the task for ★★, and have at least 2 moves left then for ★★★. Match on mats, hit ice twice, clear crates or adjacent cells, or collect one species. Pick a level below to restart.","第2面以降は目標点で★。さらに任務達成で★★、その時点で残り2手以上なら★★★。マット上、氷に2回、木箱か隣を消す、動物を集める。下の番号で再開。","2단계부터 목표 점수로 별 하나, 임무까지 마치면 둘, 그때 2회 이상 남으면 셋이에요. 돗자리 위 동물, 얼음 두 번, 상자나 옆 칸을 지우거나 지정 동물을 모으세요. 아래 번호로 다시 시작해요.","Dès le niveau 2, le score donne ★, la mission en plus ★★, avec au moins 2 coups restants ★★★. Visez les nappes, la glace deux fois, les caisses ou leurs voisines, ou rassemblez un animal. Touchez un numéro pour recommencer.","Ab Runde 2 bringt das Punkteziel ★, mit Aufgabe ★★, mit mindestens 2 Zügen übrig ★★★. Triff Decken, Eis zweimal, Kisten oder Nachbarfelder oder sammle eine Tierart. Nummer unten startet neu.","Desde el nivel 2, alcanza la meta para ★, cumple además la misión para ★★ y deja al menos 2 movimientos para ★★★. Limpia manteles, golpea hielo dos veces, despeja cajas o casillas vecinas o reúne animales. Toca un número para reiniciar.","A partir da fase 2, atinja a meta para ★, cumpra também a missão para ★★ e deixe ao menos 2 jogadas para ★★★. Acerte toalhas, gelo duas vezes, caixas ou casas vizinhas ou reúna animais. Toque num número para reiniciar.","Từ màn 2, đạt mục tiêu được 1 sao, làm xong cả nhiệm vụ được 2 sao, nếu lúc đó còn ít nhất 2 lượt thì được 3 sao. Xóa thú trên thảm, đập băng hai lần, xóa ô có thùng hoặc ô kề, hay thu thập thú. Chọn số màn bên dưới để chơi lại.","2. bölümden itibaren hedef puan için 1, görev de tamamlanınca 2, o anda en az 2 hamle kalmışsa 3 yıldız alırsın. Örtüdeki hayvanları eşleştir, buza iki kez vur, sandık veya komşu kareyi temizle ya da bir türü topla. Yeniden başlamak için alttan bölüm seç.","Mulai level 2, capai target skor untuk 1 bintang. Selesaikan juga misi untuk 2 bintang, atau 3 jika masih tersisa minimal 2 langkah. Hapus hewan di tikar, pecahkan es dua kali, hapus petak peti atau petak di sebelahnya, atau kumpulkan satu jenis hewan. Pilih nomor di bawah untuk mengulang.","從第 2 關起，達標得一星。再完成任務得兩星，此時若還剩至少兩步就得三星。消除墊上動物、敲冰兩次、消木箱或鄰格，或收集指定動物。點下方關號重開。","Со второго уровня цель даёт ★, вместе с заданием ★★, а если в этот момент осталось хотя бы 2 хода, то ★★★. Убирайте зверят на ковриках, разбивайте лёд за два удара, убирайте ящики или соседние клетки либо собирайте один вид зверят. Нажмите номер внизу для перезапуска.","Dal livello 2, raggiungi l’obiettivo per ★, completa anche la missione per ★★ e conserva almeno 2 mosse per ★★★. Elimina animali sui teli, colpisci il ghiaccio due volte, libera casse o caselle vicine oppure raccogli una specie. Tocca un numero per ricominciare."],
+    specials: ["第 3 关起，四连留下 ↔ 或 ↕，再次消除清整线。T/L 形留下 ✹ 炸九格。五连留下彩虹 ★，交换消同类。","From level 3, match 4 for a line, T/L for a 3×3 blast. Match again to fire. Swap a five-match ★ to clear a species.","第3面から、4個で一列、T/Lで周囲を消す印。再度そろえて発動。5個の★は交換した種類を消します。","3단계부터 4개는 줄, T/L은 3×3. 다시 맞춰 발동. 5개 ★와 바꾼 동물은 모두 제거.","Dès le niveau 3, 4 en ligne, T/L pour 3×3. Réalignez pour activer. Échangez l’étoile de 5 pour effacer une espèce.","Ab Level 3, 4 für eine Linie, T/L für 3×3. Erneut kombinieren zum Auslösen. 5 gibt ★ zum Tauschen für eine Tierart.","Desde el nivel 3, 4 da línea, T/L área 3×3. Combina de nuevo. Con 5, cambia ★ para borrar una especie.","A partir da fase 3, 4 dá uma linha, T/L área 3×3. Combine de novo. Com 5, troque ★ para eliminar uma espécie.","Từ màn 3, ghép 4 bạn để tạo ↔ hoặc ↕, ghép hình T/L để tạo ✹. Ghép lại để xóa cả hàng, cột hoặc vùng 3×3. Ghép 5 bạn tạo ★, đổi chỗ với một bạn để xóa cả loài đó.","3. bölümden itibaren dörtlü eşleşme ↔ veya ↕, T/L şekli ✹ verir. Tekrar eşleştirerek bir satır, sütun veya 3×3 alanı temizle. Beşli eşleşmeden gelen ★ ile takas ettiğin hayvanın türü silinir.","Mulai level 3, deret 4 menghasilkan ↔ atau ↕, bentuk T/L menghasilkan ✹. Cocokkan lagi untuk menghapus sebaris, sekolom, atau area 3×3. Deret 5 memberi ★. Tukar ★ dengan hewan untuk menghapus semua hewan sejenis.","第 3 關起，四連留下 ↔ 或 ↕，再次消除清整線。T/L 形留下 ✹ 炸九格。五連留下彩虹 ★，交換消同類。","С уровня 3 ряд из четырёх даёт ↔ или ↕, фигура Т или Г даёт ✹. Соберите их снова, чтобы убрать строку, столбец или квадрат 3×3. Пять в ряд дают ★. Поменяйте её со зверьком, чтобы убрать весь его вид.","Dal livello 3, una fila di 4 crea ↔ o ↕, una T o L crea ✹. Abbinali di nuovo per liberare una riga, colonna o area 3×3. Una fila di 5 crea ★. Scambiala con un animale per eliminarne tutta la specie."]
   };
   BooplandI18n.register('animal-matchPlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
     [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
@@ -19,8 +19,8 @@
   const t = (key, values) => I.t(`animalMatch.${key}`, values);
   const format = value => value.toLocaleString(I.language);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const read = (key, fallback) => { try { return (window.BooplandFeed?.storage ?? localStorage).getItem(key) ?? fallback; } catch { return fallback; } };
-  const save = (key, value) => { try { (window.BooplandFeed?.storage ?? localStorage).setItem(key, String(value)); } catch { /* Play without persistence. */ } };
+  const read = (key, fallback) => { try { return (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key) ?? fallback; } catch { return fallback; } };
+  const save = (key, value) => { try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key, String(value)); } catch { /* Play without persistence. */ } };
   let board = [], score = 0, remaining = 26, shuffles = 2, level = 1;
   let mission=E.picnic(1), secured=0;
   const badges={row:'↔',column:'↕',blast:'✹',rainbow:'★'};
@@ -42,7 +42,7 @@
   let selected = null, focused = 0, busy = false, ended = false, serial = 0, round = 0;
   let best = Math.max(0, Number(read('boopland-animal-match-best', 0)) || 0);
   let sound = read('boopland-animal-match-sound', 'false') === 'true';
-  let audio = null, pointer = null, suppressClick = 0, dialogMode = '', returnFocus = null;
+  let audio = null, pointer = null, swipeId = null, dialogMode = '', returnFocus = null;
   let statusKey = 'ready', statusValues = {}, hintTimer = null;
   const nodes = new Map();
   const makeTile = (type = Math.floor(Math.random() * E.TYPES)) => ({ id: ++serial, type });
@@ -68,6 +68,8 @@
     $('picnic').textContent=(earned?'✓ '+plus('finish')+' · ':'')+missionLabel();
     $('picnic').classList.toggle('ready',!!earned);
     $('picnic').disabled=busy;
+    $('score').classList.toggle('long', score >= 10000);
+    $('score').classList.toggle('very-long', score >= 100000);
     $('score').textContent = format(score); $('best').textContent = format(best);
     $('moves').textContent = remaining; $('target').textContent = format(goal);
     $('level').textContent = t('level', { level: String(level).padStart(2, '0') });
@@ -154,6 +156,8 @@
     });
     const label = document.createElement('div'); label.className = 'floating-score';
     label.textContent = chain > 1 ? `${t('chain', { chain })}  +${format(points)}` : `+${format(points)}`;
+    // Keep a single running score for the whole cascade, matching the final status.
+    $('effects').querySelector('.floating-score')?.remove();
     fragment.append(label); $('effects').append(fragment); setTimeout(() => label.remove(), 900);
   }
   async function attemptSwap(a, b) {
@@ -179,7 +183,7 @@
       chain++; count += found.length;
       const points = E.points(found.length, chain); total += points;
       found.forEach(index => nodes.get(board[index].id).classList.add('removing'));
-      celebrate(found, points, chain); tone(chain);
+      celebrate(found, total, chain); tone(chain);
       score += points;remember();
       if (score > best) { best = score; save('boopland-animal-match-best', best); }
       updateStats();
@@ -266,7 +270,11 @@
   }
   function showDialog(mode) {
     returnFocus = document.activeElement;
-    dialogMode = mode; renderDialog(); $('dialog').showModal(); $('dialog-primary').focus();
+    dialogMode = mode; renderDialog();
+    const dialog = $('dialog');
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    $(mode === 'help' ? 'dialog-close' : 'dialog-primary').focus({ preventScroll: true });
   }
   function closeDialog() {
     const previous = dialogMode; $('dialog').close();
@@ -287,12 +295,18 @@
   }
 
   $('board').addEventListener('click', event => {
-    if (performance.now() < suppressClick) return;
+    // Match the swipe, even when a busy browser delivers its click late.
+    if (event.detail && swipeId !== null && (!event.pointerId || event.pointerId === swipeId || event.sourceCapabilities?.firesTouchEvents)) {
+      swipeId = null;
+      event.preventDefault();
+      return;
+    }
     const node = event.target.closest('.tile'); if (node) choose(Number(node.dataset.index));
   });
   $('board').addEventListener('pointerdown', event => {
     if (busy || ended || !event.isPrimary || event.button !== 0) return;
     const node = event.target.closest('.tile'); if (!node) return;
+    swipeId = null;
     pointer = { id: event.pointerId, index: Number(node.dataset.index), x: event.clientX, y: event.clientY };
     // Capture to the pressed button so taps still synthesize a button click.
     node.setPointerCapture?.(event.pointerId);
@@ -303,11 +317,11 @@
     const dx = event.clientX - x, dy = event.clientY - y;
     const threshold = Math.max(10, $('board').clientWidth / 8 * .27);
     if (Math.max(Math.abs(dx), Math.abs(dy)) < threshold) return;
-    suppressClick = performance.now() + 350;
+    swipeId = event.pointerId;
     const next = index + (Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : Math.sign(dy) * 8);
     if (E.adjacent(index, next)) attemptSwap(index, next);
   });
-  $('board').addEventListener('pointercancel', () => { pointer = null; });
+  $('board').addEventListener('pointercancel', event => { if (pointer?.id === event.pointerId) pointer = null; });
   $('board').addEventListener('keydown', event => {
     const node = event.target.closest('.tile'); if (!node || busy || ended) return;
     const index = Number(node.dataset.index), row = Math.floor(index / 8), col = index % 8;

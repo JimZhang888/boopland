@@ -50,7 +50,7 @@ strong{display:block;font:bold clamp(24px,3.8vh,39px)/1.2 Georgia,serif;color:va
 #trade i{position:absolute;bottom:2px;background:#dc8860;left:10%;height:3px;border-radius:2px}
 #trade.alert{outline:3px solid #bd5c44}
 #sewing{height:auto;width:min(100%,40vh);justify-self:center;align-self:center}
-dialog{max-width:min(440px,94vw);width:100%;max-height:93vh;max-height:93dvh;padding:20px;color:inherit;border:1.5px solid #af9c7e;border-radius:17px 21px 15px 22px;box-shadow:0 8px 25px #55402435;background:var(--white);text-align:center;overscroll-behavior:contain}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:min(min(440px,94vw),100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);width:100%;max-height:93vh;max-height:min(93dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);padding:20px;color:inherit;border:1.5px solid #af9c7e;border-radius:17px 21px 15px 22px;box-shadow:0 8px 25px #55402435;background:var(--white);text-align:center;overscroll-behavior:contain}
 dialog::backdrop{background:#55443255}
 #dismiss{position:absolute;right:4px;top:5px;border:0;background:none;box-shadow:none}
 h2{padding:0 27px;font-size:24px;line-height:1.4}
@@ -123,4 +123,7 @@ h2{padding:0 27px;font-size:24px;line-height:1.4}
 @media(max-height:580px) and (max-aspect-ratio:11/10){
   .shell{padding-block:max(4px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-bottom))}
   main{row-gap:3px}
+}
+@media(max-width:370px), (max-height:370px){
+  dialog #heading{padding-inline:43px;line-height:1.24;overflow-wrap:anywhere}
 }

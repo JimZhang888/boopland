@@ -165,10 +165,11 @@
   }
   function retreat(s) {
     if (s.phase !== 'combat') return false;
-    const hit = Math.max(1, s.enemy.atk - s.armor);
+    const hit = Math.max(1, s.enemy.atk - s.armor), hungry = !s.food, before = s.hp;
     damage(s, hit, 'retreatLoss'); if (s.phase === 'lost') return true;
     travelCost(s); if (s.phase === 'lost') return true;
-    s.pos = s.previous; s.enemy = null; s.phase = 'explore'; note(s, 'retreatMessage', { hit }); return true;
+    s.pos = s.previous; s.enemy = null; s.phase = 'explore';
+    note(s, hungry ? 'hungryRetreat' : 'retreatMessage', { hit: before - s.hp }); return true;
   }
   function loot(s, choice) {
     if (s.phase !== 'treasure' || !['blade', 'shield', 'flask'].includes(choice)) return false;

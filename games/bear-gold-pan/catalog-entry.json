@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Gấu con đãi vàng",
-      "description": "Đổ cát vào, đảo nồi và xem cái gì nằm dưới lớp cuối cùng."
+      "description": "Vẽ vòng tròn cho cát tơi ra, nhẹ nhàng nghiêng đĩa đãi vàng và khám phá thứ ẩn dưới lớp cát cuối."
     },
     "tr": {
       "title": "Altın arayan ayıcık",
-      "description": "Kumu döndür, tavayı çevir ve son katmanın altında ne olduğunu gör."
+      "description": "Daire çizerek kumu gevşet. Altın tavasını hafifçe eğ ve son kum tabakasının altında ne saklandığını keşfet."
     },
     "id": {
       "title": "Beruang Mendulang Emas",
-      "description": "Lilin pasir, tiup pan dan lihat apa yang ada di bawah lapisan terakhir."
+      "description": "Gerakkan dulang melingkar untuk menggemburkan pasir. Miringkan perlahan dan temukan harta di bawah lapisan terakhir."
     },
     "zh-TW": {
       "title": "小熊淘金記",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Мишка моет золото",
-      "description": "Поворачивайте песок, наклоняйте кастрюлю и посмотрите, что лежит под последним слоем."
+      "description": "Круговыми движениями разрыхли песок. Слегка наклони лоток и узнай, что скрыто под последним слоем."
     },
     "it": {
       "title": "L’orsetto cerca l’oro",
-      "description": "Spingi la sabbia, capovolgi la pentola e guarda cosa c'è sotto l'ultimo strato."
+      "description": "Muovi il piatto in cerchio per smuovere la sabbia. Inclinalo piano e scopri cosa si nasconde sotto l’ultimo strato."
     }
   }
 }

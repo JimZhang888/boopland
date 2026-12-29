@@ -4,6 +4,54 @@
   const slug = 'puff-stitch',
     count = 24;
   const text = {
+    recovered: [
+      "已从最近一次有效操作恢复。",
+      "Restored the last valid step.",
+      "直前の有効な操作まで復元しました。",
+      "마지막으로 저장된 정상 단계로 복원했어요.",
+      "Dernière étape valide restaurée.",
+      "Letzter gültiger Schritt wiederhergestellt.",
+      "Se recuperó el último paso válido.",
+      "Última etapa válida restaurada.",
+      "Đã khôi phục bước hợp lệ gần nhất.",
+      "Son geçerli adım geri yüklendi.",
+      "Langkah terakhir yang valid dipulihkan.",
+      "已從最近一次有效操作復原。",
+      "Восстановлен последний верный шаг.",
+      "Ripristinato l’ultimo passaggio valido.",
+    ],
+    damaged: [
+      "本页存档损坏，已重新开始。",
+      "This page could not be restored. It has restarted.",
+      "このページを復元できないため、最初から始めます。",
+      "이 페이지를 복원할 수 없어 처음부터 다시 시작했어요.",
+      "Sauvegarde illisible. Cette page redémarre.",
+      "Seite neu gestartet. Spielstand nicht lesbar.",
+      "No se pudo recuperar la partida. Se reinició esta página.",
+      "Não foi possível restaurar esta página. Ela foi reiniciada.",
+      "Không thể khôi phục trang này. Đã bắt đầu lại.",
+      "Kayıt okunamadı. Bu sayfa yeniden başlatıldı.",
+      "Data halaman ini rusak. Halaman dimulai ulang.",
+      "本頁存檔損壞，已重新開始。",
+      "Сохранение повреждено. Эта страница начата заново.",
+      "Salvataggio danneggiato. Pagina riavviata.",
+    ],
+    keys: [
+      "1、2 选后腿或前腿的缝线，3、4 换气管。5 选配重，6 选气量，7 选喷气时机。方向键调整，B 切换两跳。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "1 and 2 select the rear and front seams. 3 and 4 change the pipes. Select the weight with 5, air with 6 and boost timing with 7. Adjust with the arrows. B switches jumps. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "1・2で後ろ足、前足の縫い目を選び、3・4で管を変更。5はおもり、6は空気量、7は噴射時刻。矢印で調整、Bで二つのジャンプを切り替え。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "1과 2로 뒷발과 앞발의 솔기를 고르고 3과 4로 관을 바꿔요. 5는 무게추, 6은 공기량, 7은 분사 시점이에요. 방향키로 조절하고 B로 두 점프를 바꿔요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "1 et 2 choisissent les coutures arrière et avant. 3 et 4 changent les tuyaux. 5 pour le poids, 6 pour l’air et 7 pour le moment de la poussée. Réglez avec les flèches. B change de saut. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "1 und 2 wählen die hintere und vordere Naht. 3 und 4 wechseln die Schläuche. 5 wählt das Gewicht, 6 die Luftmenge und 7 den Zeitpunkt des Schubs. Pfeile zum Einstellen. B wechselt den Sprung. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "1 y 2 eligen las costuras trasera y delantera. 3 y 4 cambian los tubos. 5 elige el peso, 6 el aire y 7 el momento del impulso. Ajusta con las flechas. B cambia de salto. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "1 e 2 escolhem as costuras traseira e dianteira. 3 e 4 trocam os tubos. 5 escolhe o peso, 6 o ar e 7 o momento do impulso. Ajuste com as setas. B alterna entre os saltos. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "1 và 2 chọn đường may chân sau và trước. 3 và 4 đổi ống. 5 chọn quả cân, 6 chọn lượng khí, 7 chọn lúc phun. Dùng mũi tên để chỉnh. B đổi lần nhảy. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "1 ve 2 arka ve ön dikişi seçer. 3 ve 4 hortumları değiştirir. 5 ile ağırlığı, 6 ile havayı, 7 ile itiş anını seç. Oklarla ayarla. B ile sıçramayı değiştir. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "1 dan 2 memilih jahitan kaki belakang dan depan. 3 dan 4 mengganti selang. 5 memilih beban, 6 udara, 7 waktu dorongan. Atur dengan panah. B mengganti lompatan. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "1、2 選後腿或前腿的縫線，3、4 換氣管。5 選配重，6 選氣量，7 選噴氣時機。方向鍵調整，B 切換兩跳。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "1 и 2 выбирают швы задней и передней лапок, 3 и 4 меняют трубки. 5 выбирает груз, 6 — воздух, 7 — момент толчка. Регулируйте стрелками. B меняет прыжок. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "1 e 2 scelgono le cuciture posteriori e anteriori. 3 e 4 cambiano i tubi. 5 seleziona il peso, 6 l’aria, 7 il momento della spinta. Regola con le frecce. B cambia salto. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
+    ],
     title: [
       '缝一只会跳的气球',
       'Stitch & Bounce',
@@ -15,10 +63,10 @@
       'Costure um balão saltitante',
       "Khâu bóng biết nhảy",
       "Zıplayan balon dik",
-      "Jahit Balon Melompat",
+      "Balon yang Melompat",
       "縫一隻會跳的氣球",
       "Сшей прыгучий шарик",
-      "Cuci un palloncino",
+      "Il palloncino che salta",
     ],
     desc: [
       '在布偶腿上缝出气室，接好粗细气管，捏动气囊试试能跳多远。',
@@ -29,16 +77,17 @@
       'Nähe Luftkammern in die Beine, schließe Schläuche an und drücke den Blasebalg für einen weiten Sprung.',
       'Cose bolsas de aire en las patas, conecta tubos de distinto grosor y aprieta la pera para saltar.',
       'Costure bolsas de ar nas patas, ligue tubos de espessuras diferentes e aperte a bomba para pular.',
-      "Xăm túi khí vào chân của đồ chơi, gắn ống có độ rộng khác nhau và ép bóng đèn để xem nó nhảy xa bao nhiêu.",
-      "Oyuncak bacakları içine hava cepleri dik, farklı genişlikte tüpler tak ve ne kadar uzakta zıpladığını görmek için ampulü sık.",
-      "Jahit kantong udara di kaki mainan, pasang tabung dengan lebar yang berbeda dan tekan bola lampu untuk melihat seberapa jauh ia melompat.",
+      "Khâu túi khí vào chân thú bông, nối các ống to nhỏ rồi bóp bóng bơm xem bạn ấy nhảy được bao xa.",
+      "Oyuncağın bacaklarına hava odacıkları dik, ince ve kalın hortumları bağla. Pompayı sıkıp ne kadar uzağa zıpladığına bak.",
+      "Jahit ruang udara di kaki boneka, pasang selang kecil dan besar, lalu remas pompa untuk menguji seberapa jauh ia melompat.",
       "在布偶腿上縫出氣室，接好粗細氣管，捏動氣囊試試能跳多遠。",
-      "Сшить воздушные карманы в ножки игрушки, прикрепить трубки разной ширины и сжать лампу, чтобы посмотреть, как далеко она прыгает.",
-      "Cuci delle sacche d’aria nelle gambe di un giocattolo, attacca tubi di larghezze diverse e schiaccia la lampadina per vedere quanto salterà.",
+      "Прошейте воздушные камеры в лапках игрушки. Подберите трубки разной толщины и сожмите грушу. Далеко ли прыгнет зверёк?",
+      "Cuci camere d’aria nelle zampe del pupazzo, collega tubicini di vario spessore e premi la pompetta. Quanto lontano salterà?",
     ],
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripeti'],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     free: [
@@ -50,18 +99,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -88,12 +137,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -104,12 +153,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -152,12 +201,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -168,19 +217,19 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
-    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Dự thảo", "Taslak", "Draf", "未完草稿", "Проект", "Bozza"],
+    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Bản nháp", "Taslak", "Draf", "未完草稿", "Черновик", "Bozza"],
     guided: [
       '使用提示的路线会标上「?」，最高两星。重来可独立挑战，已存的独立最佳会保留。',
       'A ? marks hints. These runs earn at most two stars. Restart to try unaided. Your best solo route is kept.',
@@ -190,12 +239,12 @@
       'Mit Tipp erscheint ein ? und es gibt höchstens zwei Sterne. Starte für einen eigenen Versuch neu. Dein bester Weg bleibt.',
       'Con pistas aparece ? y ganas dos estrellas como máximo. Reinicia para jugar sin ayuda. Tu mejor ruta se conserva.',
       'Com dicas aparece ? e o máximo é duas estrelas. Reinicie para jogar sem ajuda. Sua melhor rota fica salva.',
-      "A? marks hints. Những đường đua này có thể đạt được tối đa hai ngôi sao. Để thử lại mà không cần trợ giúp. Đường đi tốt nhất của anh vẫn được giữ.",
-      "A? işaretler ipucu. Bu yürüyüşler en fazla iki yıldız kazanır. Yardımsız denemek için yeniden başlat. En iyi solo rotanız korunmuş.",
-      "A? tanda petunjuk. Jalanan ini memperoleh paling banyak dua bintang. Mulai kembali untuk mencoba tanpa bantuan. Rute solo terbaikmu tetap terjaga.",
+      "Dấu «?» đánh dấu lượt có gợi ý, tối đa 2 sao. Chơi lại để tự giải. Kỷ lục không dùng gợi ý vẫn được giữ.",
+      "“?” ipucu kullandığın yolları gösterir. En fazla 2 yıldız alabilirsin. Yardımsız denemek için baştan başla. İpucusuz rekorun korunur.",
+      "Tanda “?” berarti ada petunjuk, jadi maksimal 2 bintang. Mulai lagi untuk mencoba sendiri. Rekor tanpa petunjuk tetap tersimpan.",
       "使用提示的路線會標上「?」，最高兩星。重來可獨立挑戰，已存的獨立最佳會保留。",
-      "A? обозначает подсказки. Эти прохождения получают максимум две звезды. Перезапустить, чтобы попробовать самостоятельно. Ваш лучший маршрут сохраняется.",
-      "A ? segna suggerimenti. Queste piste guadagnano al massimo due stelle. Riavvia per provare senza aiuto. Il tuo miglior percorso da solista viene mantenuto.",
+      "Знак «?» означает, что вы брали подсказку. Тогда можно получить до 2 звёзд. Начните заново, чтобы решить задачу без помощи. Лучший результат без подсказок сохранится.",
+      "Il «?» indica un percorso con aiuti, che vale al massimo 2 stelle. Ricomincia per provare senza aiuti. Il tuo miglior percorso senza aiuti rimane salvato.",
     ],
     best: [
       '本关独立最佳',
@@ -206,12 +255,12 @@
       'Bester eigener Weg',
       'Mejor sin ayuda',
       'Melhor sem ajuda',
-      "Đường đi đơn giản nhất",
-      "En iyi solo rota",
-      "Rute solo terbaik",
+      "Kỷ lục không gợi ý",
+      "İpucusuz rekor",
+      "Rekor tanpa petunjuk",
       "本關獨立最佳",
-      "Лучший одиночный маршрут",
-      "Miglior percorso solo",
+      "Лучшее без подсказок",
+      "Record senza aiuti",
     ],
     temporary: [
       '本次进度只在当前页面保留。',
@@ -222,24 +271,24 @@
       'Fortschritt bleibt nur auf dieser Seite.',
       'El progreso dura mientras esta página siga abierta.',
       'O progresso dura até você deixar esta página.',
-      "Tiến trình sẽ kéo dài cho đến khi bạn rời trang này.",
-      "İlerleme bu sayfadan ayrılana kadar devam eder.",
-      "Progres berlangsung sampai Anda meninggalkan halaman ini.",
+      "Tiến độ chỉ được giữ khi trang này còn mở.",
+      "İlerlemen yalnızca bu sayfa açıkken saklanır.",
+      "Progres hanya tersimpan selama halaman ini terbuka.",
       "本次進度只在當前頁面保留。",
-      "Прогресс продолжается до тех пор, пока вы не покинете эту страницу.",
-      "Il progresso dura fino a quando non si lascia questa pagina.",
+      "Прогресс сохранится, пока открыта эта страница.",
+      "I progressi durano finché questa pagina resta aperta.",
     ],
     play: ['放映', 'Play', '再生', '재생', 'Lire', 'Abspielen', 'Reproducir', 'Reproduzir', "Phát", "Oynat", "Putar", "放映", "Смотреть", "Riproduci"],
-    stop: ['停止', 'Stop', '停止', '정지', 'Arrêter', 'Stopp', 'Parar', 'Parar', "Dừng", "Dur", "Setop", "停止", "Стоп", "Ferma"],
+    stop: ['停止', 'Stop', '停止', '정지', 'Arrêter', 'Stopp', 'Parar', 'Parar', "Dừng", "Durdur", "Hentikan", "停止", "Стоп", "Ferma"],
     pause: ['暂停', 'Pause', '一時停止', '일시 정지', 'Pause', 'Pause', 'Pausa', 'Pausa', "Tạm dừng", "Duraklat", "Jeda", "暫停", "Пауза", "Pausa"],
-    slow: ['慢放', 'Slow', 'スロー', '느리게', 'Ralenti', 'Zeitlupe', 'Lento', 'Devagar', "Chậm", "Yavaş", "Lambat", "慢放", "Медленно", "Lento"],
+    slow: ['慢放', 'Slow', 'スロー', '느리게', 'Ralenti', 'Zeitlupe', 'Lento', 'Devagar', "Chậm", "Yavaş", "Lambat", "慢放", "Медленно", "Rallenta"],
     test: ['试一试', 'Test', '試す', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Thử", "Dene", "Uji", "試一試", "Проверить", "Prova"],
-    speed: ['常速', 'Normal', '通常', '보통', 'Normal', 'Normal', 'Normal', 'Normal', "Thường", "Normal", "Normal", "常速", "Обычно", "Normale"],
-    trail: ['轨迹', 'Trail', '軌跡', '자취', 'Trace', 'Spur', 'Rastro', 'Trilha', "Đường đi", "İz", "Jejak", "軌跡", "Трейл", "Sentiero"],
-    replay: ['回放', 'Replay', '再生', '다시 보기', 'Revoir', 'Ansehen', 'Repetición', 'Rever', "Xem lại", "İzle", "Putar", "回放", "Повтор", "Rivedi"],
-    clear: ['清空', 'Clear', '消す', '지우기', 'Effacer', 'Leeren', 'Borrar', 'Limpar', "Xóa", "Temizle", "Bersihkan", "清空", "Очистить", "Cancella"],
-    mode: ['模式', 'Mode', 'モード', '모드', 'Mode', 'Modus', 'Modo', 'Modo', "Chế độ", "Mod", "Gameplay", "模式", "Мод", "Modalità"],
-    step: ['单步', 'Step', '一歩', '한 단계', 'Un pas', 'Schritt', 'Un paso', 'Um passo', "Bước", "Adım", "Langkah", "單步", "Шаг", "Passo"],
+    speed: ['常速', 'Normal', '通常', '보통', 'Normal', 'Normal', 'Normal', 'Normal', "Bình thường", "Normal", "Normal", "常速", "Обычно", "Normale"],
+    trail: ['轨迹', 'Trail', '軌跡', '자취', 'Trace', 'Spur', 'Rastro', 'Trilha', "Đường đi", "İz", "Jejak", "軌跡", "След", "Traccia"],
+    replay: ['回放', 'Replay', '再生', '다시 보기', 'Revoir', 'Ansehen', 'Repetición', 'Rever', "Xem lại", "Tekrar izle", "Putar ulang", "回放", "Повтор", "Rivedi"],
+    clear: ['清空', 'Clear', '消す', '지우기', 'Effacer', 'Leeren', 'Borrar', 'Limpar', "Xóa hết", "Temizle", "Bersihkan", "清空", "Очистить", "Cancella"],
+    mode: ['模式', 'Mode', 'モード', '모드', 'Mode', 'Modus', 'Modo', 'Modo', "Chế độ", "Mod", "Mode", "模式", "Режим", "Modalità"],
+    step: ['单步', 'Step', '一歩', '한 단계', 'Un pas', 'Schritt', 'Un paso', 'Um passo', "Từng bước", "Tek adım", "Satu langkah", "單步", "По шагам", "Un passo"],
     revise: [
       '再调整一下',
       'Adjust it',
@@ -249,14 +298,14 @@
       'Anpassen',
       'Ajustar',
       'Ajustar',
-      "Điều chỉnh nó",
-      "Ayarla",
-      "Setellah",
+      "Chỉnh thêm",
+      "Biraz daha ayarla",
+      "Sesuaikan lagi",
       "再調整一下",
-      "Настроить",
-      "Regolalo",
+      "Ещё поправить",
+      "Ritocca ancora",
     ],
-    branch: ['裁缝铺', 'Workshop', '仕立て屋', '공방', 'Atelier', 'Werkstatt', 'Taller', 'Ateliê', "Xưởng", "Atölye", "Workshop kecil", "裁縫鋪", "Семинар", "Laboratorio"],
+    branch: ['裁缝铺', 'Workshop', '仕立て屋', '공방', 'Atelier', 'Werkstatt', 'Taller', 'Ateliê', "Tiệm may", "Terzi", "Penjahit", "裁縫鋪", "Ателье", "Sartoria"],
     variant: [
       '自由调节针脚，试跳后保存会动的玩偶。',
       'Tune the seams and keep a moving toy after testing.',
@@ -266,12 +315,12 @@
       'Nähe frei und sichere dein bewegliches Tier.',
       'Cose a tu gusto y guarda el juguete móvil.',
       'Costure à vontade e salve o boneco animado.',
-      "Điều chỉnh các khớp nối và giữ một đồ chơi di chuyển sau khi thử nghiệm.",
-      "Dikişlere dikkat et ve testten sonra hareketli bir oyuncak tut.",
-      "Tuning seam dan menjaga mainan bergerak setelah pengujian.",
+      "Tự chỉnh đường may rồi cho thú bông nhảy thử. Lưu lại để xem bạn ấy nhảy bất cứ lúc nào.",
+      "Dikişleri dilediğin gibi ayarla. Oyuncağı zıplatıp hareketli hâliyle kaydet.",
+      "Atur jahitan sesukamu. Uji lompatan lalu simpan boneka yang bisa bergerak.",
       "自由調節針腳，試跳後儲存會動的玩偶。",
-      "Настроить швы и держать движущуюся игрушку после тестирования.",
-      "Sintonizzare le cuciture e mantenere un giocattolo in movimento dopo il test.",
+      "Подберите швы по своему вкусу. Испытайте прыжок и сохраните игрушку в движении.",
+      "Regola le cuciture come vuoi, prova il salto e salva il pupazzo in movimento.",
     ],
     guide: [
       '拖布缝调气室，点弯管变粗细，拉气囊刻度试跳。',
@@ -282,12 +331,12 @@
       'Naht ziehen, Rohre antippen und Pumpe einstellen.',
       'Arrastra costuras, toca tubos y ajusta la bomba.',
       'Arraste as costuras, toque nos tubos e ajuste a bomba.',
-      "Kéo các đường nối, bấm các ống để thay đổi độ rộng, sau đó đặt công suất bơm.",
-      "Dikişleri çek, tüpleri genişlik değiştirmek için bas, sonra pompa gücünü ayarla.",
-      "Seret jahitannya, tekan tabung untuk mengubah lebarnya, lalu atur daya pompanya.",
+      "Kéo đường may để chỉnh túi khí. Chạm ống cong để đổi độ rộng. Kéo vạch bơm rồi thử nhảy.",
+      "Odayı ayarlamak için dikişi sürükle. Kalınlığı değiştirmek için kıvrık hortuma dokun. Hava miktarını ayarlayıp zıplat.",
+      "Geser jahitan untuk mengatur ruang udara. Ketuk selang melengkung untuk mengubah diameternya. Geser pengatur udara lalu coba melompat.",
       "拖布縫調氣室，點彎管變粗細，拉氣囊刻度試跳。",
-      "Перетащите швы, нажмите трубы, чтобы изменить ширину, а затем установить мощность насоса.",
-      "Trascinare le cuciture, toccare i tubi per variare la larghezza, quindi impostare la potenza della pompa.",
+      "Перетащите шов, чтобы изменить камеру. Нажмите на изогнутую трубку, чтобы сменить толщину. Выберите объём воздуха и испытайте прыжок.",
+      "Trascina la cucitura per regolare la camera e tocca il tubo curvo per cambiarne lo spessore. Regola l’aria e prova il salto.",
     ],
     extra: [
       '气室越高蓄力越大。细管充得慢，后腿先蹬就向前。移动配重防前倾。',
@@ -298,12 +347,12 @@
       'Große Tasche gibt Kraft, dünnes Rohr verzögert. Für Weite hinten zuerst. Gewicht hält aufrecht.',
       'Bolsa grande da impulso, tubo fino retrasa. Primero atrás para avanzar. Equilibra con el peso.',
       'Bolsa grande impulsiona, tubo fino atrasa. Atrás primeiro para avançar. Equilibre com o peso.',
-      "Túi cao hơn đẩy mạnh hơn. Các ống hẹp làm chậm quá trình thổi phồng. Để người sau đá trước để có khoảng cách. Đổi đạn để giữ thẳng.",
-      "Daha uzun cepler daha fazla baskı yapıyor. Dar tüpler ısınmayı geciktirir. Arkadaki oyuncu mesafe için önce vuruş yapsın. Balastları doğrultmak için hareket et.",
-      "Saku yang lebih tinggi mendorong lebih keras. Tabung sempit menunda inflasi. Biarkan belakang menendang pertama untuk jarak. Ganti balast untuk tetap tegak.",
+      "Túi khí càng cao càng mạnh. Ống nhỏ bơm chậm hơn. Chân sau đạp trước sẽ đẩy bạn ấy tới trước. Dời quả cân để tránh chúi đầu.",
+      "Yüksek oda daha güçlü iter. İnce hortum yavaş dolar. Arka bacak önce iterse oyuncak ileri gider. Öne devrilmesin diye ağırlığı kaydır.",
+      "Makin tinggi ruang udara, makin kuat dorongannya. Selang kecil lebih lambat terisi. Agar maju, kaki belakang harus menolak dulu. Geser pemberat supaya tidak menukik.",
       "氣室越高蓄力越大。細管充得慢，後腿先蹬就向前。移動配重防前傾。",
-      "Высокие карманы толкают сильнее. Узкие трубки задерживают инфляцию. Пусть задний удар первым для расстояния. Сдвиг балласт, чтобы оставаться вертикальным.",
-      "Le tasche più alte spingono più forte. Tubi stretti ritardano l'inflazione. Lascia che il calcio posteriore sia il primo per la distanza. Shift zavorra per rimanere in posizione verticale.",
+      "Чем выше камера, тем сильнее толчок. Через узкую трубку воздух идёт медленнее. Для прыжка вперёд сначала должна оттолкнуться задняя лапа. Сдвиньте грузик, чтобы игрушка не клюнула носом.",
+      "Una camera più alta dà più spinta. I tubi stretti si riempiono lentamente. Se spinge prima la zampa posteriore, il pupazzo avanza. Sposta il peso per non farlo inclinare in avanti.",
     ],
     rules: [
       '摸铃、越水、钻门、跨栏，最后落在绿垫中央。虚线预估心口轨迹。',
@@ -314,12 +363,12 @@
       'Glocke, Wasser, Bogen oder Hürde. Lande auf der grünen Matte. Punkte zeigen die Brustbahn.',
       'Campana, agua, arco o valla. Aterriza en el tapete verde. Los puntos siguen el pecho.',
       'Sino, água, arco ou cerca. Pouse no tapete verde. Pontos indicam o peito.',
-      "Đụng vào chuông, nước sạch, đi qua dưới vòm hay qua một đường ray. Đổ bộ lên thảm xanh. Chấm theo trái tim.",
-      "Çan'a dokun, suyu temizle, kemerin altından geç ya da bir raydan geç. Yeşil halıya in. Noktalar kalbi takip eder.",
-      "Sentuh lonceng, air bersih, lewat di bawah lengkungan atau di atas rel. Mendarat di karpet hijau. Titik mengikuti hati.",
+      "Chạm chuông, vượt nước, chui cổng hay nhảy rào rồi đáp giữa đệm xanh. Nét đứt dự báo đường đi của ngực.",
+      "Zile dokun, suyu geç, kapının altından veya engelin üstünden geçip yeşil minderin ortasına in. Kesik çizgi göğsün izleyeceği yolu gösterir.",
+      "Sentuh lonceng, lewati air, masuk ke bawah gerbang atau lompati rintangan, lalu mendarat di tengah matras hijau. Garis putus-putus menunjukkan perkiraan lintasan dada.",
       "摸鈴、越水、鑽門、跨欄，最後落在綠墊中央。虛線預估心口軌跡。",
-      "Прикоснитесь к колоколу, прочистите воду, пройдите под аркой или через рельс. Приземление на зеленом ковре. Точки следуют за сердцем.",
-      "Toccare la campana, acqua pulita, passare sotto l'arco o sopra una rotaia. Atterra sul tappeto verde. I punti seguono il cuore.",
+      "Коснитесь колокольчика, перепрыгните воду или барьер либо проскочите под воротами. Приземлитесь в центре зелёного мата. Пунктир показывает путь груди игрушки.",
+      "Tocca il campanello, supera l’acqua, passa sotto la porta o salta l’ostacolo. Atterra al centro del tappetino verde. La linea tratteggiata anticipa il percorso del petto.",
     ],
     tipOver: [
       '重心太偏，往另一侧移动配重。',
@@ -330,12 +379,12 @@
       'Zu schief. Gewicht verschieben.',
       'Inclinado. Mueve el peso.',
       'Inclinou. Mova o peso.',
-      "Quá nghiêng. Đưa trọng lượng về phía sau.",
-      "Çok eğik. Ağırlığı geri al.",
-      "Terlalu banyak miring. Pindah berat kembali.",
+      "Mất thăng bằng rồi. Dời quả cân sang bên kia.",
+      "Denge bozuldu. Ağırlığı öbür tarafa kaydır.",
+      "Hampir terbalik. Geser pemberat ke sisi lain.",
       "重心太偏，往另一側移動配重。",
-      "Слишком много наклона. Перенесите вес назад.",
-      "Troppo inclinato. Sposta il peso indietro.",
+      "Игрушка заваливается. Сдвиньте грузик в другую сторону.",
+      "Il pupazzo si sbilancia. Sposta il peso dall’altra parte.",
     ],
     higher: [
       '再跳高些，试试加大气量。',
@@ -346,12 +395,12 @@
       'Höher mit mehr Luft.',
       'Añade aire para saltar más.',
       'Ponha mais ar para subir.',
-      "Nhảy cao hơn. Thêm không khí.",
-      "Daha yüksek atla. Hava ekle.",
-      "Lompat lebih tinggi. Tambahkan udara.",
+      "Cần nhảy cao hơn. Thử bơm thêm khí.",
+      "Biraz daha yükseğe çıkmak için havayı artır.",
+      "Perlu lebih tinggi. Coba tambah udara.",
       "再跳高些，試試加大氣量。",
-      "Прыгай выше. Добавить воздух.",
-      "Salta più in alto. Aggiungi aria.",
+      "Нужно выше. Добавьте воздуха.",
+      "Serve un salto più alto. Aggiungi aria.",
     ],
     lower: [
       '碰到门了，少充点气。',
@@ -362,12 +411,12 @@
       'Bogen berührt. Weniger Luft.',
       'Tocaste el arco. Usa menos aire.',
       'Bateu no arco. Use menos ar.',
-      "Đánh vào cái vòm. Dùng ít không khí hơn.",
-      "Kemere vur. Daha az hava kullan.",
-      "Tembak busurnya. Gunakan udara yang lebih sedikit.",
+      "Chạm cổng rồi. Bớt khí một chút.",
+      "Kapıya çarptı. Biraz hava azalt.",
+      "Terbentur gerbang. Kurangi sedikit udara.",
       "碰到門了，少充點氣。",
-      "Удар по арке. Используйте меньше воздуха.",
-      "Colpisci l'arco. Usa meno aria.",
+      "Задели ворота. Убавьте воздух.",
+      "Hai urtato la porta. Riduci un po’ l’aria.",
     ],
     land: [
       '落点偏了，改变前后腿的充气时差。',
@@ -378,18 +427,18 @@
       'Verzögerung der Rohre ändern.',
       'Cambia el desfase de los tubos.',
       'Mude o atraso dos tubos.',
-      "Lỡ cái thảm. Thay đổi thời gian đợi của ống.",
-      "Matı kaçırdım. Tüp gecikmesini değiştir.",
-      "Terlepas dari mat. Bervariasi penundaan tabung.",
+      "Lệch đệm rồi. Chỉnh độ trễ giữa hai chân.",
+      "İniş noktası kaydı. İki bacağın dolma süreleri arasındaki farkı değiştir.",
+      "Pendaratan meleset. Ubah selisih waktu pengisian kedua kaki.",
       "落點偏了，改變前後腿的充氣時差。",
-      "Пропустил мат. Изменить задержку трубки.",
-      "Ho perso il tappetino. Variare il ritardo del tubo.",
+      "Промах. Измените разницу во времени наполнения лапок.",
+      "Atterraggio fuori centro. Cambia il ritardo tra le zampe.",
     ],
-    jump: ['捏气囊', 'Squeeze', '押す', '누르기', 'Presser', 'Drücken', 'Apretar', 'Apertar', "Đóng", "Sıkıştır", "Airbag", "捏氣囊", "Стиснуть", "Apri l'airbag"],
-    rear: ['后腿', 'Rear', '後ろ', '뒤', 'Arrière', 'Hinten', 'Atrás', 'Trás', "Phía sau", "Arka", "Belakang", "後腿", "Задняя", "Posteriore"],
-    front: ['前腿', 'Front', '前', '앞', 'Avant', 'Vorn', 'Frente', 'Frente', "Phía trước", "Ön", "Depan", "前腿", "Фронт", "Fronte"],
-    mass: ['配重', 'Ballast', '重り', '추', 'Poids', 'Last', 'Peso', 'Peso', "Động cơ", "Balast", "Balast", "配重", "Баллас", "Zavorra"],
-    air: ['气量', 'Air', '空気', '공기', 'Air', 'Luft', 'Aire', 'Ar', "Nước", "Su", "Volume", "氣量", "Воздух", "Aria"],
+    jump: ['捏气囊', 'Squeeze', '押す', '누르기', 'Presser', 'Drücken', 'Apretar', 'Apertar', "Bóp bóng bơm", "Pompayı sık", "Remas pompa", "捏氣囊", "Сжать грушу", "Premi la pompetta"],
+    rear: ['后腿', 'Rear', '後ろ', '뒤', 'Arrière', 'Hinten', 'Atrás', 'Trás', "Chân sau", "Arka", "Belakang", "後腿", "Задняя", "Dietro"],
+    front: ['前腿', 'Front', '前', '앞', 'Avant', 'Vorn', 'Frente', 'Frente', "Chân trước", "Ön", "Depan", "前腿", "Передняя", "Davanti"],
+    mass: ['配重', 'Ballast', '重り', '추', 'Poids', 'Last', 'Peso', 'Peso', "Quả cân", "Ağırlık", "Beban", "配重", "Груз", "Peso"],
+    air: ['气量', 'Air', '空気', '공기', 'Air', 'Luft', 'Aire', 'Ar', "Khí", "Hava", "Udara", "氣量", "Воздух", "Aria"],
     gate: [
       '从门下钻过，脚落绿垫。减气量可以压低弧线。',
       'Clear the arch and land on green. Less air lowers the arc.',
@@ -399,12 +448,12 @@
       'Unter dem Tor hindurch ins Grüne. Weniger Luft senkt die Kurve.',
       'Pasa bajo el arco y cae en verde. Menos aire baja la curva.',
       'Passe por baixo do arco e pouse no verde. Menos ar baixa a curva.',
-      "Dọn dẹp cung và hạ cánh trên đường xanh. Không khí ít sẽ làm giảm cung.",
-      "Arkası temizlensin ve yeşil alana insin. Daha az hava, yayı düşürür.",
-      "Bersihkan busur dan mendarat di hijau. Kurang udara menurunkan busur.",
+      "Chui qua cổng rồi đáp lên đệm xanh. Bớt khí để bay thấp hơn.",
+      "Kapının altından geçip yeşil mindere in. Yayı alçaltmak için havayı azalt.",
+      "Lewati bawah gerbang dan mendarat di matras hijau. Kurangi udara agar lompatan lebih rendah.",
       "從門下鑽過，腳落綠墊。減氣量可以壓低弧線。",
-      "Очистить арку и посадку на зеленый. Меньше воздуха понижает дугу.",
-      "Cancellare l'arco e atterrare sul verde. Meno aria abbassa l'arco.",
+      "Пройдите под воротами и приземлитесь на зелёный мат. Убавьте воздух, чтобы прыгнуть ниже.",
+      "Passa sotto la porta e atterra sul tappetino verde. Con meno aria la traiettoria si abbassa.",
     ],
     advance: [
       '落在绿垫上。点前腿下方的管子，让后腿先发力。',
@@ -415,12 +464,12 @@
       'Auf Grün landen. Vorderes Rohr antippen, damit hinten zuerst schiebt.',
       'Cae en verde. Toca el tubo delantero para impulsar primero atrás.',
       'Pouse no verde. Toque no tubo da frente para impulsionar atrás primeiro.',
-      "Đổ bộ vào vùng xanh. Đánh vào ống trước để cho bóng đát sau đá trước.",
-      "Yeşil alana in. Ön tüpünü vur, arkadaki tekme ilk atılmasına izin ver.",
-      "Mendarat di hijau. Tekan tabung depan untuk membiarkan tendangan belakang pertama.",
+      "Đáp lên đệm xanh. Chạm ống dưới chân trước để chân sau đạp trước.",
+      "Yeşil mindere in. Arka bacağın önce itmesi için ön bacağın altındaki hortuma dokun.",
+      "Mendaratlah di matras hijau. Ketuk selang di bawah kaki depan agar kaki belakang menolak dulu.",
       "落在綠墊上。點前腿下方的管子，讓後腿先發力。",
-      "Земля на зеленом. Нажмите на переднюю трубку, чтобы позволить задний удар первым.",
-      "Atterrare sul verde. Toccare il tubo anteriore per lasciare il calcio posteriore prima.",
+      "Цель — зелёный мат. Нажмите на трубку под передней лапкой, чтобы задняя оттолкнулась первой.",
+      "Atterra sul tappetino verde. Tocca il tubo sotto la zampa anteriore per far spingere prima quella posteriore.",
     ],
     double: [
       '两跳共用针脚、管子和配重。切换 Ⅰ Ⅱ 分别调气量，一次试跳要连过两关。',
@@ -431,12 +480,12 @@
       'Beide Sprünge teilen Naht, Rohr und Gewicht. Stelle die Luft für I und II getrennt ein und schaffe beide.',
       'Mismas costuras, tubos y peso. Ajusta el aire de I y II por separado y supera ambos saltos.',
       'Mesmas costuras, tubos e peso. Ajuste o ar de I e II em separado e vença os dois saltos.',
-      "Cả hai nhảy đều có cùng các đường nối, ống và đỡ. Điều khiển I/II để thiết lập các cấp độ không khí riêng biệt. Tất cả đều được trong một lần thử nghiệm.",
-      "Her iki atlama da dikişler, tüpler ve balast paylaşıyor. I/II anahtarı ayrı hava seviyelerini ayarlamak için. İkisini de tek bir testle temizle.",
-      "Kedua lompatan berbagi jahitannya, tabung dan balast. Switch I / II untuk menetapkan tingkat udara terpisah. Menghapus keduanya dalam satu tes.",
+      "Hai cú nhảy dùng chung đường may, ống và quả cân. Đổi Ⅰ và Ⅱ để chỉnh khí riêng. Một lượt thử phải vượt cả hai.",
+      "İki sıçramada da dikişler, hortumlar ve ağırlık aynı. Ⅰ ve Ⅱ ile havayı ayrı ayrı ayarla. Tek denemede iki engeli de geç.",
+      "Kedua lompatan memakai jahitan, selang, dan pemberat yang sama. Pilih Ⅰ dan Ⅱ untuk mengatur udara masing-masing. Lewati keduanya dalam satu percobaan.",
       "兩跳共用針腳、管子和配重。切換 Ⅰ Ⅱ 分別調氣量，一次試跳要連過兩關。",
-      "Оба прыжка имеют общие швы, трубы и балласт. Переключатель I / II для установки отдельных уровней воздуха. Проверьте оба в одном тесте.",
-      "Entrambi i salti condividono cuciture, tubi e zavorra. Interruttore I / II per impostare livelli di aria separati. Cancella entrambi in un solo test.",
+      "В двух прыжках швы, трубки и грузик одинаковы. Переключайте Ⅰ и Ⅱ, чтобы задать воздух отдельно. Пройдите оба испытания за одну попытку.",
+      "I due salti condividono cuciture, tubi e peso. Passa da Ⅰ a Ⅱ per regolare l’aria di ciascuno. Superali entrambi in un solo tentativo.",
     ],
     swapLeg: [
       '切换 Ⅰ Ⅱ',
@@ -447,14 +496,14 @@
       'I / II wechseln',
       'Cambiar I / II',
       'Trocar I / II',
-      "Trao đổi I / II",
-      "I/II değişimi",
-      "Beralih",
+      "Đổi I / II",
+      "I / II seç",
+      "Ganti I / II",
       "切換 Ⅰ Ⅱ",
-      "Своп I/II",
-      "Scambio I / II",
+      "Смена I / II",
+      "Cambia I / II",
     ],
-    deep: ['二次喷气', 'Air jet', '噴射', '분사', 'Jet', 'Luftstoß', 'Impulso', 'Impulso', "Không khí", "Hava jetleri", "Jet kedua", "二次噴氣", "Воздушная струя", "Getto d'aria"],
+    deep: ['二次喷气', 'Air jet', '噴射', '분사', 'Jet', 'Luftstoß', 'Impulso', 'Impulso', "Phun lần hai", "İkinci itiş", "Dorong lagi", "二次噴氣", "Два импульса", "Secondo getto"],
     deepGuide: [
       '胸口蓝袋喷气，再加一次速。用中间滑杆定时，穿过金环后落绿垫。',
       'Time a second push with the middle slider. Guide the blue chest pouch through the hoop and land on green.',
@@ -464,12 +513,12 @@
       'Mittlerer Regler bestimmt den Schub. Blauen Brustbeutel durch den Ring führen, auf Grün landen.',
       'Ajusta el segundo impulso en el centro. Pasa la bolsa azul por el aro y cae en verde.',
       'Ajuste o impulso central. Passe a bolsa azul pelo aro e pouse no verde.',
-      "Thời gian đẩy lần thứ hai với thanh trượt giữa. Đưa túi ngực màu xanh qua vòng và hạ cánh trên mặt đất xanh.",
-      "Ortadaki slider ile ikinci bir baskı yap. Mavi göğüs torbasını halkadan geçir ve yeşil yere indir.",
-      "Waktu untuk mendorong kedua dengan slider tengah. Panduan tas dada biru melalui hoop dan mendarat di hijau.",
+      "Túi xanh trước ngực phun khí để tăng tốc. Kéo thanh giữa để chọn lúc phun, bay qua vòng vàng rồi đáp lên đệm xanh.",
+      "Göğüsteki mavi torba ikinci kez itiş sağlar. Zamanını ortadaki sürgüyle ayarla, altın halkadan geçip yeşil mindere in.",
+      "Kantung biru di dada memberi dorongan kedua. Atur waktunya dengan penggeser tengah, lewati cincin emas, lalu mendarat di matras hijau.",
       "胸口藍袋噴氣，再加一次速。用中間滑桿定時，穿過金環後落綠墊。",
-      "Время второго нажатия с помощью среднего ползунок. Руководство синий сумка груди через обруч и земли на зеленый.",
-      "Tempo una seconda spinta con il cursore centrale. Guida il sacchetto blu attraverso il cerchio e atterrare sul verde.",
+      "Синий мешочек на груди даёт второй толчок. Средним ползунком выберите момент, пролетите сквозь золотое кольцо и сядьте на зелёный мат.",
+      "La sacca blu sul petto dà una seconda spinta. Scegli quando con il cursore centrale. Passa nell’anello dorato e atterra sul tappetino verde.",
     ],
     deepRules: [
       '越早喷越远，越晚喷越前倾。蓝点标出喷气时刻，淡线是上次轨迹。',
@@ -480,14 +529,14 @@
       'Früher trägt weiter, später kippt. Blau zeigt den Stoß, blass den letzten Sprung.',
       'Antes llega más lejos, tarde cambia la inclinación. Azul marca el impulso, tenue el salto previo.',
       'Cedo vai mais longe, tarde inclina. Azul marca o jato, linha clara o último salto.',
-      "Máy bay trước đi xa hơn. Late jets change tilt. Màu xanh cho thấy đã được thả, dấu chân nhạt của cậu nhảy cuối cùng.",
-      "Daha önceki jetler daha uzaklara gidiyor. Geç jetler eğim değiştirir. Mavi, serbest bırakma, soluk renkli iz son atlayışı gösteriyor.",
-      "Jet yang lebih awal pergi lebih jauh. Jet terlambat berubah kecepatan. Biru menunjukkan peluncuran, jejak pucat lompatan terakhir Anda.",
+      "Phun sớm thì bay xa hơn. Phun muộn dễ chúi đầu. Chấm xanh là lúc phun, nét mờ là đường bay trước.",
+      "Erken itiş daha uzağa taşır, geç itiş öne eğebilir. Mavi nokta itiş anını, soluk çizgi önceki yolu gösterir.",
+      "Dorongan awal membuat lompatan lebih jauh. Terlambat mendorong membuat boneka menukik. Titik biru menandai waktu dorongan, garis samar adalah lintasan sebelumnya.",
       "越早噴越遠，越晚噴越前傾。藍點標出噴氣時刻，淡線是上次軌跡。",
-      "Ранние реактивные самолеты летали дальше. Поздние реактивные изменяют наклон. Синий показывает освобождение, бледный след вашего последнего прыжка.",
-      "I primi jet andavano più lontano. I getti tardi cambiano inclinazione. Il blu mostra il rilascio, la pallida traccia del tuo ultimo salto.",
+      "Чем раньше толчок, тем дальше полёт. При позднем толчке игрушка наклоняется вперёд. Синяя точка отмечает момент толчка, бледная линия — прошлый прыжок.",
+      "Una spinta anticipata porta più lontano. Una tardiva inclina in avanti. Il punto blu indica l’istante della spinta, la linea chiara il salto precedente.",
     ],
-    valve: ['喷气', 'Jet', '噴射', '분사', 'Jet', 'Stoß', 'Chorro', 'Jato', "Máy bay", "Jet", "Jet", "噴氣", "Джет", "Jet"],
+    valve: ['喷气', 'Jet', '噴射', '분사', 'Jet', 'Stoß', 'Chorro', 'Jato', "Phun khí", "İtiş", "Semburan", "噴氣", "Толчок", "Getto"],
     rise: [
       '蓝袋从环下经过，试试加气。',
       'Below the hoop. Add air.',
@@ -497,12 +546,12 @@
       'Zu tief. Mehr Luft.',
       'Muy bajo. Añade aire.',
       'Baixo. Ponha ar.',
-      "Dưới vòng tròn. Thêm không khí.",
-      "Aşağıda. Hava ekle.",
-      "Di bawah lingkaran. Tambahkan udara.",
+      "Túi xanh đi dưới vòng. Thử bơm thêm khí.",
+      "Mavi torba halkanın altında kaldı. Hava ekle.",
+      "Kantung biru lewat di bawah cincin. Tambah udara.",
       "藍袋從環下經過，試試加氣。",
-      "Под обручем. Добавить воздух.",
-      "Sotto il cerchio. Aggiungi aria.",
+      "Мешочек прошёл ниже кольца. Добавьте воздуха.",
+      "La sacca è passata sotto l’anello. Aggiungi aria.",
     ],
     sink: [
       '蓝袋高过环了，试试减气。',
@@ -513,12 +562,12 @@
       'Zu hoch. Weniger Luft.',
       'Muy alto. Reduce aire.',
       'Alto. Reduza o ar.',
-      "Trên vòng tròn. Giảm không khí.",
-      "Çekici. Havayı azalt.",
-      "Di atas lingkaran. Kurangi udara.",
+      "Túi xanh cao hơn vòng. Thử bớt khí.",
+      "Mavi torba halkanın üstünde. Havayı azalt.",
+      "Kantung biru lewat di atas cincin. Kurangi udara.",
       "藍袋高過環了，試試減氣。",
-      "Над обручем. Уменьшить воздух.",
-      "Sopra il cerchio. Ridurre l'aria.",
+      "Мешочек выше кольца. Убавьте воздух.",
+      "La sacca è passata sopra l’anello. Riduci l’aria.",
     ],
     short: [
       '差一点够到绿垫。把喷气时间提前。',
@@ -529,12 +578,12 @@
       'Zu kurz. Früher zünden.',
       'Corto. Impulso antes.',
       'Curto. Antecipe.',
-      "Hạ cánh ngắn. Bắn sớm hơn.",
-      "Kısa iniş. Ateş et.",
-      "Pendaratan pendek. Tembak duluan.",
+      "Sắp tới đệm rồi. Phun khí sớm hơn một chút.",
+      "Mindere az kaldı. İtişi erkene al.",
+      "Hampir sampai matras. Majukan waktu dorongan.",
       "差一點夠到綠墊。把噴氣時間提前。",
-      "Короткая посадка. Огонь раньше.",
-      "Atterraggio corto. Spara prima.",
+      "Чуть не долетели до мата. Сделайте второй толчок раньше.",
+      "Manca poco al tappetino. Anticipa il getto.",
     ],
     long: [
       '越过绿垫了。试着晚一点喷气。',
@@ -545,12 +594,12 @@
       'Zu weit. Später zünden.',
       'Muy lejos. Impulso después.',
       'Longe. Atrase o jato.',
-      "Qua cái thảm. Bắn sau.",
-      "Halıdan geçtim. Ateş et sonra.",
-      "Melewati karpet. Tembak nanti.",
+      "Bay quá đệm rồi. Thử phun khí muộn hơn.",
+      "Minderi geçti. İtişi geciktir.",
+      "Melewati matras. Mundurkan waktu dorongan.",
       "越過綠墊了。試著晚一點噴氣。",
-      "Прошло. Огонь позже.",
-      "Oltre il tappetino. Spara più tardi.",
+      "Перелетели через мат. Сделайте толчок позже.",
+      "Hai superato il tappetino. Ritarda il getto.",
     ],
   };
   const I = window.BooplandI18n,
@@ -771,7 +820,7 @@
       z,
     );
   }
-  const validLevel = (s, i, m) => s.i === i && s.m === m;
+  const validLevel = (s, i, m) => index(i, count) && index(m, app.modes) && s.i === i && s.m === m;
   const base = (i, m) => ({ i, m });
   function linear(a, b, s) {
     return a + (b - a) * s;
@@ -858,8 +907,9 @@
     g.drawImage(canvas, 0, 0, 260, 226);
     return out.toDataURL('image/webp', 0.76);
   }
-  function keep(s = S) {
-    const item = { s: clone(s), image: still(), score: book.stars[pageKey()] || 0 };
+  function keep(s = S, score = 0) {
+    // A draft is not the level record. Only a judged run owns its stars.
+    const item = { s: clone(s), image: still(), score };
     const signature = JSON.stringify(item.s);
     const previous = Array.isArray(book.art) ? book.art : [];
     book.art = [item, ...previous.filter(v => v && JSON.stringify(v.s) !== signature)].slice(0, 12);
@@ -879,37 +929,41 @@
     commit();
   }
   function gallery() {
+    workshop.sync();
     panel(t('album'), gallery);
     const best = bestRoute();
     if (best) sheet.append(button('★ ' + t('best'), () => openEntry(best), 'prime'));
     if (app.galleryExtra) app.galleryExtra();
-    if (!book.art?.length) {
+    const entries = (book.art || []).filter(({ s }) => {
+      try {
+        return s && app.valid(s, s.i, s.m);
+      } catch {
+        return false;
+      }
+    });
+    if (!entries.length) {
       if (!app.galleryExtra) sheet.append(element('p', t('empty')));
       return;
     }
     const group = element('div', '', 'gallery');
     sheet.append(element('p', t('recent')), group);
-    if (Array.isArray(book.art))
-      for (let v of book.art) {
-        try {
-          const s = v.s;
-          if (!app.valid(s, s.i, s.m)) continue;
-          const b = button(
-            (s.m === deep ? t('deep') : s.m ? t('branch') : t('menu')) +
-              ' ' +
-              (s.i + 1) +
-              (v.score ? ' · ' + stars(v.score) : ''),
-            () => openEntry(s),
-          );
-          if (/^data:image\/(webp|png);base64,/.test(v.image)) {
-            const img = element('img');
-            img.alt = '';
-            img.src = v.image;
-            b.prepend(img);
-          }
-          group.append(b);
-        } catch {}
+    for (const v of entries) {
+      const s = v.s;
+      const b = button(
+        (s.m === deep ? t('deep') : s.m ? t('branch') : t('menu')) +
+          ' ' +
+          (s.i + 1) +
+          (index(v.score, 4) && v.score ? ' · ' + stars(v.score) : ''),
+        () => openEntry(s),
+      );
+      if (/^data:image\/(webp|png);base64,/.test(v.image)) {
+        const img = element('img');
+        img.alt = '';
+        img.src = v.image;
+        b.prepend(img);
       }
+      group.append(b);
+    }
   }
   function extraButton() {
     const solved = range(count, i => book.stars[pageKey(i, deep)] || 0);
@@ -924,6 +978,7 @@
     sheet.append(element('p', t('deepGuide')), element('p', t('deepRules')), grid(deep, count));
   }
   function branch() {
+    workshop.sync();
     if (app.branch) return app.branch();
     const m = mode ? 0 : 1;
     const show = () => {
@@ -942,7 +997,7 @@
         sheet.append(
           row(
             button(t('back'), close),
-            button(t('save'), () => keep(), 'prime'),
+            button(t('save'), () => keep(S, options.free ? 0 : tier(score)), 'prime'),
           ),
         );
     };
@@ -1035,31 +1090,16 @@
   }
   const now = () => performance.now();
   const key = 'boopland:' + slug + ':v1';
-  let book = { pages: {}, stars: {}, level: 0, mode: 0 },
-    blocked = false,
-    previous = '';
-  try {
-    let raw = (F?.storage ?? localStorage).getItem(key),
-      data = JSON.parse(raw);
-    if (
-      data &&
-      data.pages &&
-      data.stars &&
-      !Array.isArray(data.pages) &&
-      typeof data.pages === 'object' &&
-      typeof data.stars === 'object'
-    ) {
-      book = data;
-      previous = raw;
-    }
-  } catch {}
+  const workshop = window.BooplandWorkshop({
+    key, storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+  });
+  const { book, edits } = workshop;
+  let blocked = false;
   const index = (i, size) => Number.isInteger(i) && i >= 0 && i < size;
   let level = F?.pick(count) ?? (index(book.level, count) ? book.level : 0),
     mode = 0,
     S,
     U = {},
-    history = [],
-    active = null,
     stamp = 0,
     view = null,
     paintOnly = false;
@@ -1068,85 +1108,50 @@
     until = 0,
     pending = 0,
     drawScale = 1,
-    currentFrame = 0,
-    prior = null;
+    currentFrame = 0;
   const pageKey = (i = level, m = mode) => m + '-' + i;
-  book.stars = Object.fromEntries(
-    Object.entries(book.stars).filter(([k, v]) => /^[01234]-[0-9]+$/.test(k) && index(v, 4)),
-  );
-  if (!book.best || Array.isArray(book.best) || typeof book.best !== 'object') book.best = {};
   function persist(passive = false) {
-    if (!S || active !== null) return;
-    book.level = level;
-    book.mode = mode;
-    book.pages[pageKey()] = { s: clone(S), h: history.slice(-18) };
-    try {
-      const storage = F?.storage ?? localStorage;
-      const latest = storage.getItem(key);
-      if (previous && latest !== previous) {
-        if (passive) return;
-        try {
-          const remote = JSON.parse(latest);
-          if (remote?.stars && remote?.pages) {
-            for (let [k, v] of Object.entries(remote.stars))
-              if (index(v, 4)) book.stars[k] = max(book.stars[k] || 0, v);
-            for (let [k, v] of Object.entries(remote.pages)) if (k !== pageKey()) book.pages[k] = v;
-            if (remote.best && typeof remote.best === 'object') {
-              if (!book.best || typeof book.best !== 'object') book.best = {};
-              for (const [k, v] of Object.entries(remote.best))
-                if (v?.score > (book.best[k]?.score || 0)) book.best[k] = v;
-            }
-            app.merge?.(remote);
-          }
-        } catch {}
-      }
-      let value = JSON.stringify(book);
-      try {
-        storage.setItem(key, value);
-      } catch {
-        value = JSON.stringify(book, (k, v) => (k === 'h' && Array.isArray(v) ? undefined : v));
-        storage.setItem(key, value);
-      }
-      previous = value;
-      blocked = false;
-    } catch {
-      blocked = true;
-    }
+    if (S && !stroke.active) blocked = !workshop.save(level, mode, S, passive);
   }
   function remember() {
-    history.push(clone(S));
-    if (history.length > 48) history.shift();
+    edits.remember(S);
   }
   function restore() {
+    keys.reset();
     app.leave?.();
     U = {};
     app.restore?.();
   }
   function undo() {
-    if (active !== null || !history.length || app.noUndo?.()) return;
-    S = history.pop();
+    stepHistory(false);
+  }
+  function stepHistory(forward) {
+    if (stroke.active || app.noUndo?.()) return;
+    const next = edits.step(S, forward);
+    if (!next) return;
+    S = next;
     lastFlash = '';
     restore();
     commit();
   }
   function restart() {
-    if (active !== null) return;
+    if (stroke.active) return;
     remember();
     lastFlash = '';
     S = app.initial(level, mode);
-    if (app.noHistory?.()) history = [];
+    if (app.noHistory?.()) edits.load();
     restore();
     commit();
   }
   function visit(i, m = 0, restart = false) {
+    stroke.abort();
     if (S) persist();
-    active = null;
     level = i;
     mode = m;
-    history = [];
+    edits.load();
     lastFlash = '';
     paletteIndex = (i + m) % palette.length;
-    let old = book.pages[pageKey()];
+    const saved = book.pages[pageKey()];
     const valid = x => {
       try {
         return x && app.valid(x, i, m);
@@ -1154,14 +1159,18 @@
         return false;
       }
     };
-    if (!restart && valid(old?.s)) {
+    const resume = !restart;
+    const old = resume && workshop.restorePage(saved, valid);
+    if (old) {
       S = clone(old.s);
-      if (Array.isArray(old.h)) history = old.h.filter(valid).slice(-18);
+      if (!app.noHistory?.()) edits.load(old, valid);
     } else S = app.initial(i, m);
     restore();
     commit();
+    if (resume && saved && saved !== old) flash(old ? 'recovered' : 'damaged', 3500);
   }
   function refresh() {
+    if (canvas.getAttribute('aria-description') !== t('keys')) canvas.setAttribute('aria-description', t('keys'));
     if (!S) return;
     document.title = t('title');
     $('pick').textContent =
@@ -1170,11 +1179,12 @@
         : app.label?.() || (mode ? t('branch') : t('menu')) + ' ' + (level + 1) + ' / ' + count) + ' ▾';
     $('branch').textContent =
       t(app.branchKey?.() || (mode ? 'menu' : 'branch')) + (!mode && text.deep ? ' ＋' : '');
-    $('points').textContent = app.secondary?.() ?? stars(book.stars[pageKey()] || 0);
+    $('points').textContent = mode === 1 ? '' : stars(book.stars[pageKey()] || 0);
     $('session').textContent = F?.saveNote || (blocked ? t('temporary') : '');
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = (S.guided ? '? ' : '') + (app.status?.() || '');
-    $('undo').disabled = !history.length || !!app.noUndo?.();
+    $('undo').disabled = !edits.canUndo || !!app.noUndo?.();
+    $('redo').disabled = !edits.canRedo || !!app.noUndo?.();
     $('main').textContent = t(app.button?.() || 'done');
     $('main').disabled = !!app.disabled?.();
     tools = app.tools?.() || [];
@@ -1262,6 +1272,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      keys.draw(keyRing);
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -1275,51 +1290,6 @@
     if (app.step && app.step(dt, ts)) request();
     draw();
   }
-  function eventPoint(e) {
-    const b = canvas.getBoundingClientRect();
-    return {
-      x: clamp(((e.clientX - b.left) * W) / b.width, 0, W),
-      y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
-    };
-  }
-  function abort() {
-    if (active === null) return;
-    const id = active;
-    active = null;
-    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
-    if (prior) {
-      S = prior[0];
-      history = prior[1];
-      prior = null;
-      restore();
-    } else app.cancel?.();
-    refresh();
-    request();
-  }
-  function handle(e) {
-    const down = e.type === 'pointerdown';
-    if ((down && (active !== null || e.button !== 0 || dialog.open)) || (!down && active !== e.pointerId))
-      return;
-    const { x, y } = eventPoint(e);
-    if (down) {
-      if (app.busy?.()) return;
-      canvas.setPointerCapture(e.pointerId);
-      active = e.pointerId;
-      lastFlash = '';
-      prior = [clone(S), history.slice()];
-      app.down?.(x, y);
-    } else if (e.type === 'pointermove') app.move?.(x, y);
-    else if (e.type === 'pointerup') {
-      active = null;
-      prior = null;
-      app.up?.(x, y);
-      persist();
-    } else return abort();
-    if (e.type !== 'pointermove') refresh();
-    request();
-  }
-  for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
-    canvas.addEventListener(name, handle);
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   function element(tag, txt = '', cls = '') {
     let o = document.createElement(tag);
@@ -1330,7 +1300,7 @@
   function button(label, fn, cls = '') {
     let b = element('button', label, cls);
     b.onclick = () => {
-      if (active === null) fn();
+      if (!stroke.active) fn();
     };
     return b;
   }
@@ -1347,6 +1317,7 @@
   }
   function panel(title, redraw) {
     view = redraw;
+    dialog.classList.toggle('help', redraw === help);
     sheet.replaceChildren();
     let x = button('×', close, 'x');
     x.setAttribute('aria-label', t('close'));
@@ -1365,12 +1336,22 @@
     }
   });
   function help() {
+    const old = dialog.open && sheet.querySelector('.instructions');
+    const progress = old ? old.scrollTop / max(1, old.scrollHeight - old.clientHeight) : 0;
+    const reading = old === document.activeElement;
     panel(t('help'), help);
     for (let id of ['desc', 'guide', 'extra', 'rules', 'guided'])
       if (text[id] && (id !== 'guided' || app.hint)) sheet.append(element('p', t(id)));
     if (text.deep && mode === deep) sheet.append(element('p', t('deepGuide')), element('p', t('deepRules')));
     app.help?.();
-    sheet.append(button(t('resume'), close, 'prime'));
+    const body = element('div', '', 'instructions');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', t('help'));
+    body.append(...[...sheet.children].slice(1), element('p', t('keys'), 'keys'));
+    sheet.append(body, button(t('resume'), close, 'prime'));
+    if (reading) body.focus({ preventScroll: true });
+    body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
   }
   function grid(m = 0, n = count) {
     const grid = element('div', '', 'grid');
@@ -1384,33 +1365,34 @@
         i === level && m === mode ? 'on' : '',
       );
       const k = pageKey(i, m);
-      if (book.pages[k]?.h?.length && !book.stars[k]) b.classList.add('draft');
-      b.append(element('small', stars(book.stars[k] || 0)));
+      const page = book.pages[k];
+      if (i === level && m === mode) b.setAttribute('aria-current', 'true');
+      if ((page?.h?.length || page?.r?.length) && !book.stars[k]) {
+        b.classList.add('draft');
+        b.title = t('draft');
+      }
+      if (m !== 1) b.append(element('small', stars(book.stars[k] || 0)));
       grid.append(b);
     }
     return grid;
   }
   function menu() {
+    workshop.sync();
     if (mode === deep) return extraLevels();
-    panel(t('menu'), menu);
+    panel(t(mode ? 'branch' : 'menu'), menu);
     if (text.deep) sheet.append(extraButton());
-    sheet.append(grid());
+    sheet.append(grid(mode));
     app.menu?.();
   }
   function assisted() {
     S.guided = true;
-    for (const h of history) if (!h.closed && !h.end && !(h.winner >= 0)) h.guided = true;
+    edits.assisted();
   }
   function tier(score, s = S) {
     return s.guided ? min(2, score) : score;
   }
   function bestRoute() {
-    const v = book.best?.[pageKey()];
-    try {
-      return v?.s && app.valid(v.s, level, mode) ? v.s : null;
-    } catch {
-      return null;
-    }
+    return workshop.best(pageKey());
   }
   function award(score, k = pageKey()) {
     score = tier(score);
@@ -1955,7 +1937,46 @@
         Object.assign(S, clone(Course.witness));
       });
     }
+    let control = 5;
+    function controls() {
+      return [S.seams[0], S.seams[1], S.pipes[0], S.pipes[1], S.balance, leg() ? S.reserve : S.power, S.valve];
+    }
+    function handlePoint(i, v) {
+      if (i < 2) return [67 + i * 140, 423 - 26 * v];
+      if (i < 4) return [67 + (i - 2) * 140, 505];
+      return [398 + 175 * v / (i === 4 ? 2 : 3), i === 4 ? 356 : i === 5 ? 503 : 431];
+    }
     return {
+      resetCursor() { control = 5; },
+      key(k) {
+        if (U.busy) return false;
+        if (k === 'b' && linked()) switchLeg();
+        else if (k === 'h' && mode !== 1) useTool(tools.length - 1);
+        else if (/^[1-7]$/.test(k)) {
+          if (k === '7' && mode !== 2) return false;
+          control = Number(k) - 1;
+          if (control === 2 || control === 3) keys.playAt(...handlePoint(control, 0));
+        } else {
+          if (control === 6 && mode !== 2) control = 5;
+          const v = controls()[control], limit = control <= 4 ? 2 : 3;
+          const step = k === 'arrowleft' || k === 'arrowdown' ? -1 : k === 'arrowright' || k === 'arrowup' ? 1 : 0;
+          if (!step && k !== ' ') return false;
+          if (control === 2 || control === 3) {
+            for (let j = 0; j < (step < 0 ? 2 : 1); j++) keys.playAt(...handlePoint(control, 0));
+          } else {
+            const next = step ? clamp(v + step, 0, limit) : (v + 1) % (limit + 1);
+            if (v !== next) keys.playAt(...handlePoint(control, next));
+          }
+        }
+        return true;
+      },
+      keyArt() {
+        const i = control === 6 && mode !== 2 ? 5 : control;
+        keyRing(...handlePoint(i, controls()[i]), false, 18);
+        const tags = [[128, 357], [267, 357], [128, 481], [267, 481], [598, 355], [598, 503]];
+        if (mode === 2) tags.push([598, 431]);
+        tags.forEach(([x, y], j) => keyMark(x, y, j + 1, i === j));
+      },
       initial: (i, m) => ({
         ...base(i, m),
         seams: [1, 1],
@@ -1967,9 +1988,10 @@
       }),
       valid: (s, i, m) =>
         validLevel(s, i, m) &&
-        [s.pipes, s.seams].every(v => v.length === 2 && v.every(k => index(k, 3))) &&
+        [s.pipes, s.seams].every(v => Array.isArray(v) && v.length === 2 && v.every(k => index(k, 3))) &&
         index(s.power, 4) &&
         (s.reserve === undefined || index(s.reserve, 4)) &&
+        (s.valve === undefined || index(s.valve, 4)) &&
         index(s.balance, 3),
       restore() {
         Course = M.plan(level, mode);
@@ -2026,14 +2048,27 @@
   })();
   const deep = text.deep ? app.modes || 2 : -1;
   if (deep > 0) app.modes = deep + 1;
+  const stroke = workshop.gestures({
+    app, canvas, dialog, width: W, height: H, commit, refresh, request,
+    readState() {
+      lastFlash = '';
+      return S;
+    },
+    rollback(state) {
+      S = state;
+      lastFlash = '';
+      restore();
+    },
+  });
   const safe = fn => () => {
-    if (active === null) fn();
+    if (!stroke.active) fn();
   };
   $('pick').onclick = safe(menu);
   $('help').onclick = safe(help);
   $('gallery').onclick = safe(gallery);
   $('branch').onclick = safe(branch);
   $('undo').onclick = undo;
+  $('redo').onclick = () => stepHistory(true);
   $('reset').onclick = restart;
   $('main').onclick = safe(() => {
     lastFlash = '';
@@ -2041,40 +2076,34 @@
     refresh();
     request();
   });
-  document.addEventListener('keydown', e => {
-    if (
-      dialog.open ||
-      active !== null ||
-      e.repeat ||
-      e.target instanceof HTMLButtonElement ||
-      e.target instanceof HTMLInputElement ||
-      e.target instanceof HTMLAnchorElement
-    )
-      return;
-    if ((e.key === 'Enter' || e.key === ' ') && !$('main').disabled) {
-      e.preventDefault();
-      $('main').click();
-    } else if (e.key.toLowerCase() === 'z' && !$('undo').disabled) {
-      e.preventDefault();
-      undo();
-    } else if (app.key?.(e.key)) {
-      e.preventDefault();
-      commit();
-    }
+  const useTool = index => $('extras').children[index]?.click();
+  function keyRing(x, y, pressed = false, radius = 17) {
+    circle(x, y, radius, null, '#fff9e6', 7);
+    circle(x, y, radius, null, pressed ? red : ink, 3);
+  }
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 13, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.7);
+    label(x, y, String(key), 18, selected ? '#fff9e6' : ink);
+  }
+  const keys = window.BooplandDrawingKeys({
+    app, canvas, dialog, sheet, request, width: W, height: H,
+    main: $('main'), view: () => view?.(), shortcut: workshop.shortcut,
+    active: () => stroke.pointer, abort: stroke.abort,
+    begin: stroke.begin, finish: stroke.finish, move: stroke.move,
+    dismiss: () => app.key('escape'),
   });
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    keys.redrawDialog();
     request();
   });
   window.addEventListener('pagehide', () => {
-    abort();
+    stroke.abort();
     persist(true);
   });
-  window.addEventListener('blur', abort);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      abort();
+      stroke.abort();
       persist(true);
     } else {
       stamp = 0;
@@ -2086,6 +2115,14 @@
     request();
   });
   new ResizeObserver(fit).observe($('stage'));
+  workshop.validate({
+    count, modes: app.modes || 2, limit: app.limit, valid: app.valid,
+    rate: s => {
+      if (s.m === 1) return 0;
+      const first = M.rate(s).score;
+      return !s.m && M.plan(s.i, s.m).second ? min(first, M.rate(s, 1).score) : first;
+    },
+  });
   const resumeMode = !F && index(book.mode, app.modes || 2) ? book.mode : 0;
   visit(index(level, app.limit?.(resumeMode) || count) ? level : 0, resumeMode);
   fit();

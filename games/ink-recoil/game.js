@@ -8,10 +8,12 @@
   const canvas = $('board'), ctx = canvas.getContext('2d'), atlas = $('atlas');
   const marks = ['↑','→','↓','←'];
   const reduce = matchMedia('(prefers-reduced-motion:reduce)');
-  let storage,sessionOnly=false;
-  try { storage=window.BooplandFeed?.storage ?? localStorage; }
-  catch { sessionOnly=true; }
+  const unsavedBooks=new Set();
   function book(levels,id) {
+    // The classic and homecoming books use separate keys and action histories.
+    const storage = window.BooplandFeed?.storage ?? window.BooplandProgress({
+      scores: {best:'min'}, levels:['trails']
+    });
     let saved;
     try { saved=JSON.parse(storage?.getItem(id) ?? 'null'); }
     catch { /* Recover a damaged book without losing the other one. */ }
@@ -21,7 +23,7 @@
       return Number.isInteger(n) && n>=par && n<=ink+8 ? n : 0;
     });
     const trails=levels.map((_,i)=>/^[0-3]{1,24}$/.test(String(saved?.trails?.[i])) ? String(saved.trails[i]) : '');
-    return {id,levels,lvl,best,trails,active:saved?.active===true};
+    return {id,levels,lvl,best,trails,storage,active:saved?.active===true};
   }
   const classic=book(InkLevels,key), voyages=book(InkVoyages,key+'-shell');
   classic.lvl=window.BooplandFeed?.pick(InkLevels.length) ?? classic.lvl;
@@ -48,8 +50,8 @@
     const {lvl,best,trails}=book;
     const data={lvl,best,trails};
     if(book===voyages)data.active=book===active;
-    try { storage?.setItem(book.id, JSON.stringify(data)); }
-    catch { sessionOnly=true; }
+    try { book.storage.setItem(book.id, JSON.stringify(data)); unsavedBooks.delete(book.id); }
+    catch { unsavedBooks.add(book.id); }
   }
   function persist() {
     active.trails[lvl] = path;
@@ -76,12 +78,14 @@
     press = null; hover = null; hint = null; warning = 0;
   }
   function undo() {
-    if (!path.length || anim) return;
+    if (!path.length) return;
+    anim = null;
     clearAim(); dismiss(); states.pop(); path = path.slice(0,-1); s = states.at(-1);
     checkRoute(); persist(); update();
   }
   function feedback() {
-    if (menu || anim) return;
+    if (menu || press || result()) return;
+    anim = null;
     clearAim();
     checkRoute();
     if (!warning) hint = +routeFor(s)[0];
@@ -94,7 +98,7 @@
     anim = {...step, from:s, dir:d, start:performance.now(), duration:reduce.matches?95:385};
     s = step.next; path+=d; states.push(s);
     if (result()==='win') active.best[lvl] = Math.min(active.best[lvl]||Infinity,path.length);
-    persist(); update(); draw(anim.start);
+    persist(); update(); draw(anim.start);wake();
   }
   function settle() {
     if (!anim) return;
@@ -360,7 +364,7 @@
     const swap='<button id="swap">'+(active===voyages?icon('map')+t('classic'):art('shell')+t('challenge'))+'</button>';
     const levels=button('levels','levels');
     if (kind==='pause'){
-      const memo = window.BooplandFeed?.saveNote || t(sessionOnly?'temporary':'saved');
+      const memo = window.BooplandFeed?.saveNote || t(unsavedBooks.size?'temporary':'saved');
       html = close()+heading(t('pause'))+
         '<p>'+titleFor(active,lvl)+' · '+t(active===voyages?'par':'goal',{n:map.par})+'</p>'+
         (active===voyages?'<p>'+t('dockRule')+'</p>':'')+
@@ -419,7 +423,7 @@
     if(kind==='help' && !target)dialog.scrollTop=0;
   }
   function dismiss() {
-    menu='';previousMenu='';
+    menu='';previousMenu='';wake();
     if (dialog.open) dialog.close();
     if (map) update();
   }
@@ -500,7 +504,9 @@
   $('choose').onclick=()=>{settle();if(!menu)show('levels')};
   $('undo').onclick=undo; $('hint').onclick=feedback;
   function begin(source,d,extra={}) {
-    if (!ready || menu || anim || press || result()) return false;
+    if (!ready || menu || press || result()) return false;
+    // A shot is committed on release. Let the next deliberate input finish its visual trail.
+    if (anim) settle();
     hover=null;press={source,d,...extra};update();return true;
   }
   function end(source,commit) {
@@ -604,26 +610,33 @@
     else if(d==null && lastDir!=null)end('pad',true);
     if(d==null)blocked=false;
     lastButtons=buttons;lastDir=d;
+    return true;
   }
   let lastPaint=0;
+  function wake() {
+    if(ready&&!frameId&&!document.hidden)frameId=requestAnimationFrame(frame);
+  }
   function frame(now) {
+    frameId=0;
     if(document.hidden)return;
-    pollPad();
+    const polling=pollPad();
     if(anim && now-anim.start>=anim.duration)settle();
     if(anim || (!menu && !reduce.matches && now-lastPaint>42)){
       draw(now);lastPaint=now;
     }
-    frameId=requestAnimationFrame(frame);
+    if(polling||anim||(!menu&&!reduce.matches))wake();
   }
   function suspend() {
-    cancelAnimationFrame(frameId);
+    cancelAnimationFrame(frameId);frameId=0;
     press=null;hover=null;blocked=true;
     if(ready){settle();persist();update()}
   }
   function resume() {
     if(!ready||document.hidden)return;
-    cancelAnimationFrame(frameId);resize();frameId=requestAnimationFrame(frame);
+    resize();wake();
   }
+  window.addEventListener('gamepadconnected',wake);
+  reduce.addEventListener?.('change',resume);
   window.addEventListener('blur',()=>{if(press)end(press.source,false);blocked=true});
   window.addEventListener('pagehide',suspend);window.addEventListener('pageshow',resume);
   document.addEventListener('visibilitychange',()=>document.hidden?suspend():resume());

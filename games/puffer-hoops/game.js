@@ -7,9 +7,20 @@
   const key='boopland-puffer-hoops-v1';
   const {charts,tides,hz}=Tide;
   const number=n=>String(n+1).padStart(2,'0');
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    merge(next, other, before) {
+      for (const key of ['best','raceBest']) next[key].forEach((n,i) => {
+        const v = other[key]?.[i];
+        if ([1,2,3,-1].includes(v)) next[key][i] = n ? Math.max(n,v) : v;
+      });
+      if (other.race && JSON.stringify(next.race) === JSON.stringify(before.race)) next.race = other.race;
+      if (other.s && JSON.stringify(next.s) === JSON.stringify(before.s) && next.index === before.index)
+        for (const k of ['s','index','slow','practiced']) next[k] = other[k];
+    }
+  });
   let saved={},noStorage=false;
   try {
-    const storage=window.BooplandFeed?.storage??localStorage;
+    const storage=tabSave;
     saved=JSON.parse(storage.getItem(key))||{};
   } catch { noStorage=true; }
   // Keep the v1 fields for the main campaign. Its exact position survives a
@@ -43,16 +54,19 @@
   }
   if(valid(initial.s)) s=initial.s;
   function save() {
+    const failed=noStorage;
     const state={index,slow:activeSlow,practiced,s};
     if(racing)race=state;
     else main=state;
     try {
-      const store=window.BooplandFeed?.storage??localStorage;
+      const store=tabSave;
       store.setItem(key,JSON.stringify({...main,best:mainBest,racing,race,raceBest}));
       noStorage=false;
     } catch { noStorage=true; }
+    if(failed!==noStorage)hud();
   }
   let panel=null,burst=null,cursor=null,manualFocus=false;
+  let frameId=0, lastPaint=0;
   let last=performance.now(),acc=0,clock=0,source=null,dirty=true;
   let lastCue='',lastKind='',motion=matchMedia('(prefers-reduced-motion:reduce)');
   function element(tag,cls,label) {
@@ -97,7 +111,7 @@
     if(s.phase==='miss') tip=t('retry');
     if(activeSlow&&s.phase==='swim'&&!s.ghost)tip=t('practice')+'  ×0.65';
     text($('info'),tip);
-    dirty=true;
+    redraw();
   }
   function cue(key,kind='') {
     if(key!==lastCue) { lastCue=key; text($('cue'),key?t(key):''); }
@@ -226,7 +240,7 @@
     $('actions').firstElementChild.textContent=t(resume?'resume':'startRace');
   }
   function openPanel(name) {
-    clearInput(); clearFocus(); panel=name;dirty=true;
+    clearInput(); clearFocus(); panel=name;redraw();
     save();
     $('sheet').hidden=false;
     for(const el of [$('hold'),$('slow'),$('routes'),$('help'),$('pause')])el.inert=true;
@@ -300,6 +314,7 @@
       if(racing) {
         note(t('race')+'  '+raceBest.filter(v=>v>0).length+' / '+tides.length);
         add('nextRace',()=>change((index+1)%tides.length));
+        if(index===tides.length-1)actions.lastElementChild.textContent='↻ '+t('race')+' 1';
       }
       else if(index<charts.length-1)add('next',()=>change(index+1));
       else add('routes',()=>openPanel('routes'));
@@ -317,7 +332,7 @@
     clearFocus();
     panel=null; $('sheet').hidden=true;
     for(const el of [$('hold'),$('slow'),$('routes'),$('help'),$('pause')])el.inert=false;
-    last=performance.now();dirty=true;
+    last=performance.now();redraw();
   }
   function closePanel() {
     if(panel==='race'){openPanel('routes');return}
@@ -398,6 +413,7 @@
     if(e.ctrlKey||e.altKey||e.metaKey)return;
     const k=e.code;
     if(k==='Tab') { cursor?.classList.remove('chosen'); cursor=null;manualFocus=true;return; }
+    if((k==='Enter'||k==='Space')&&!manualFocus&&!panel&&e.target!==$('hold')&&e.target.closest?.('a,button'))return;
     if(!controls.includes(k)&&!['KeyP','Escape','KeyR','KeyH','ArrowDown','ArrowLeft','ArrowRight'].includes(k))return;
     e.preventDefault();
     if(e.repeat)return;
@@ -431,6 +447,7 @@
     else for(const b of [12,13,14,15])if(hit(b)) {navigate(['up','down','left','right'][b-12]);break;}
     if(!v[0]&&padPrev[0])release('pad');
     padPrev=v;
+    return true;
   }
   function suspend() {
     if(s.phase==='swim'&&!panel)openPanel('pause');
@@ -438,8 +455,14 @@
   }
   window.addEventListener('blur',suspend);
   window.addEventListener('pagehide',suspend);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else last=performance.now()});
-  $('sea').addEventListener('resized',()=>{dirty=true;if(racing)progress()});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)suspend();
+    else {last=performance.now();redraw()}
+  });
+  window.addEventListener('pageshow',redraw);
+  window.addEventListener('gamepadconnected',wake);
+  motion.addEventListener?.('change',redraw);
+  $('sea').addEventListener('resized',()=>{redraw();if(racing)progress()});
   window.addEventListener('boopland:languagechange',()=>{
     lastCue=' ';hud();
     if(panel)openPanel(panel);
@@ -456,19 +479,25 @@
     acc+=dt*hz*(activeSlow?.65:1);
     while(acc>=1&&s.phase==='swim'){acc-=1;advance()}
   }
+  function wake() {
+    if(!frameId&&!document.hidden)frameId=requestAnimationFrame(frame);
+  }
+  function redraw() {dirty=true;wake()}
   function frame(ms) {
-    if(!document.hidden) {
-      pad();
-      sync(ms);
-      if(dirty||s.phase==='swim'&&!panel||!motion.matches&&!panel&&s.phase==='ready'){
-        advise(Sea.draw(s,route,clock,!!source,burst));
-        dirty=false;
-      }
-    }else last=ms;
-    requestAnimationFrame(frame);
+    frameId=0;
+    if(document.hidden)return;
+    const polling=pad();
+    sync(ms);
+    const swimming=!panel&&s.phase==='swim';
+    const floating=!panel&&!motion.matches&&s.phase==='ready';
+    if(dirty||swimming||(floating&&ms-lastPaint>=32)){
+      advise(Sea.draw(s,route,clock,!!source,burst));
+      dirty=false;lastPaint=ms;
+    }
+    if(polling||swimming||floating)wake();
   }
   hud();
   if(s.phase==='win')openPanel('win');
   if(s.phase==='swim')openPanel('pause');
-  requestAnimationFrame(frame);
+  wake();
 })();

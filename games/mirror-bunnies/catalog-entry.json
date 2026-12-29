@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Đôi thỏ hồ gương",
-      "description": "Nhấn để dẫn hai con thỏ về nhà. Dùng đá để phá vỡ sự đối xứng của chúng, trượt trên băng và thử 100 câu đố hoặc tạo ra riêng của bạn."
+      "description": "Vuốt để đưa cả hai thỏ về nhà. Dùng đá để lệch bước, trượt trên băng và thử 100 màn hoặc tự tạo câu đố."
     },
     "tr": {
       "title": "Aynalı gölde tavşanlar",
-      "description": "İki tavşanı eve götürmek için kaydır. Simetrilerini bozmak için kayaları kullanın, buz üzerinde kayın ve 100 puzzle deneyelim ya da kendimizi yapalım."
+      "description": "İki tavşanı birlikte eve götürmek için kaydır. Kayalarla adımlarını ayır, buzda kay ve 100 bulmacayı çöz ya da kendi bulmacanı tasarla."
     },
     "id": {
       "title": "Dua Kelinci Danau Cermin",
-      "description": "Swipe untuk memandu dua kelinci pulang. Gunakan batu untuk merusak simetri mereka, slide di es dan coba 100 teka-teki atau membuat sendiri."
+      "description": "Usap untuk membawa pulang dua kelinci sekaligus. Gunakan batu untuk mengatur langkah, meluncur di es dan coba 100 teka-teki atau buat sendiri."
     },
     "zh-TW": {
       "title": "鏡湖雙兔",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Зайцы у зеркального озера",
-      "description": "Перетащить, чтобы направлять два кролика дома. Используйте камни, чтобы нарушить их симметрию, скользите по льду и попробуйте 100 головоломок или создайте свои собственные."
+      "description": "Одним движением веди домой двоих зайчат. Меняй их шаг камнями, скользи по льду и решай 100 головоломок или создавай свои."
     },
     "it": {
       "title": "Conigli sul lago",
-      "description": "Swipe per guidare due coniglietti a casa. Usa le rocce per rompere la loro simmetria, scivola sul ghiaccio e prova 100 puzzle o creane di tuoi."
+      "description": "Scorri per guidare a casa i due conigli. Usa i sassi per sfalsare i passi, scivola sul ghiaccio e prova 100 enigmi o creane di tuoi."
     }
   }
 }

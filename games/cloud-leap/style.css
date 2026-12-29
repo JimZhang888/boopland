@@ -48,6 +48,7 @@ html body, body .modal, body button.primary:enabled:not(.paused) {
 .overlay{inset:max(64px,env(safe-area-inset-top) + 50px) 0 0;background:#eee6d8c9;padding:8px 12px max(10px,env(safe-area-inset-bottom))}
 .modal{width:440px;padding:20px 24px;overscroll-behavior:contain;scrollbar-width:thin;scroll-padding:12px}
 .modal h2{margin:5px 0 8px;text-wrap:balance}
+.modal:focus-visible{outline:2px dashed var(--green);outline-offset:-5px}
 .modal p{font-size:14px;line-height:1.5;color:#505847;margin:10px 0}
 .modal .modal-foot,.help-steps p,.eyebrow,.result-label{font-size:13px}
 .modal .modal-foot{color:#725b40}
@@ -133,7 +134,8 @@ html body, body .modal, body button.primary:enabled:not(.paused) {
 @media(max-height:570px) and (max-width:525px){
   .controls{grid-template-columns:auto minmax(0,1fr)}
   #tip{display:none}
-  .first-hint{display:block;font-size:12px;bottom:8%}
+  .first-hint{display:block;font-size:12px;bottom:max(8%,42px)}
+  #weather{top:60px;width:58%}
 }
 .ticket{position:relative;padding-left:52px}
 .ticket:before{content:"";position:absolute;left:6px;top:50%;transform:translateY(-50%) rotate(-5deg);width:42px;height:42px;background:url("stamps.svg") 0 0 / 600% 100%}
@@ -160,4 +162,25 @@ html body, body .modal, body button.primary:enabled:not(.paused) {
 }
 @media(max-height:470px), (max-width:525px){
   #post-status{max-width:95%;left:2.5%;right:2.5%;text-align:center}
+}
+@media(max-width:525px) and (min-height:571px){
+  .first-hint{bottom:max(8%,56px)}
+}
+:root:lang(ru) :is(h1,.toast,.modal h2){font-family:Georgia,serif;letter-spacing:normal}
+:root:lang(vi) :is(h1,.toast,.modal h2,.modal .letter,.modal .reply,.ticket strong){font-family:"Palatino Linotype","Times New Roman",serif;letter-spacing:normal}
+:root:is(:lang(de),:lang(fr),:lang(es),:lang(pt),:lang(tr),:lang(it)) :is(h1,.toast,.modal h2){font-family:Georgia,serif}
+@media(max-width:370px){
+  .controls:has(#review-controls:not([hidden])) #book{padding-inline:5px}
+  .controls:has(#review-controls:not([hidden])) #book svg{display:none}
+  #train{min-width:0;overflow-wrap:anywhere}
+}
+
+@media(max-height:420px) and (min-width:480px){
+  .modal :is(.result-number,.result-label){display:inline-block;vertical-align:middle}
+  .modal .result-number{margin-right:10px}
+  #modal-content:has(.result-number) .options{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #modal-content:has(.result-number) .options button{grid-column:auto;white-space:normal;overflow-wrap:anywhere;font-size:13px;padding-inline:4px}
+  #modal-content:has(.result-number) p{margin:2px 0}
+  .modal:has(.result-number) #modal-action{margin-top:2px}
+  .modal:has(.result-number) #modal-foot{margin-top:4px}
 }

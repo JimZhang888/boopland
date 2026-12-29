@@ -121,7 +121,7 @@ dialog::backdrop{background:#4e412f63}
 @media(hover:hover){
   button:enabled:hover,a:hover{background-color:#dccfa947}
   .cell.legal:hover .target{transform:translateY(-4%) scale(1.1)}
-  .card:enabled:hover{transform:translateY(-3px)}
+  .card:enabled:hover{filter:brightness(.96) saturate(1.12)}
   .scroll button:enabled:hover{filter:brightness(.96)}
 }
 @media(max-width:990px),(max-height:640px){
@@ -302,3 +302,5 @@ h1:after{bottom:1px;height:2px;transform:none}
 dialog[open]{max-height:min(94dvh,100dvh - 2 * max(env(safe-area-inset-top),env(safe-area-inset-bottom)) - 8px)}
 dialog[data-screen=help] .scroll{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px}
 dialog[data-screen=help] .row{margin:0}
+:root:is(:lang(ru), :lang(it), :lang(fr), :lang(es), :lang(pt-BR)){--pen:Georgia,serif}
+:root:lang(vi) { --pen: "Palatino Linotype", "Times New Roman", serif; }

@@ -84,7 +84,7 @@ const Bakery = (() => {
     return w.step<6||!miss(o,p,5,w.heat);
   }
   // Replay purchases before each sale to validate affordability and timing windows.
-  function restore(data) {
+  function readLedger(data) {
     const p=start();
     if(data?.v!==1||!Array.isArray(data.sales))return p;
     const active=!data.closed&&(data.work?.step>0||data.work?.count>0);
@@ -107,6 +107,43 @@ const Bakery = (() => {
     }
     return p;
   }
-  return {breads,flavors,guests,tools,prices,order,count,path,band,miss,bill,ledger,album,restore,start,fresh};
+  // Receipts after a gap depend on the missing sale. Hold them outside the
+  // balance until the player fills that order, then replay prices and bonuses.
+  function reserve(data,after,until){
+    const tail=data.sales.slice(after+1).map(s=>s&&int(s.fill,0,2)&&int(s.rise,0,100)&&int(s.heat,0,100)?
+      {fill:s.fill,rise:s.rise,heat:s.heat}:null);
+    const bought=prices.map((_,i)=>int(data.bought?.[i],after+1,data.sales.length)?data.bought[i]:-1);
+    const w=data.work;
+    const work=w?{step:w.step,count:w.count,fill:w.fill,rise:w.rise,heat:w.heat}:fresh();
+    return {after,tail,bought,until,work,failed:data.failed===true,closed:data.closed===true};
+  }
+  function restore(data) {
+    let p=readLedger(data);
+    if(data?.v!==1||!Array.isArray(data.sales))return p;
+    if(p.sales.length<data.sales.length&&!int(data.classicUntil,0,data.sales.length+1)){
+      const modern=readLedger({...data,classicUntil:0});
+      if(modern.sales.length>p.sales.length)p=modern;
+    }
+    const n=p.sales.length,held=data.held;
+    if(n+1<data.sales.length){
+      p.held=reserve(data,n,p.classicUntil);
+    }else if(n===data.sales.length&&held?.after===n&&Array.isArray(held.tail)&&held.tail.length){
+      const sales=p.sales.concat(null,held.tail);
+      const until=int(held.until,0,sales.length+1)?held.until:p.classicUntil;
+      p.held=reserve({...held,sales},n,until);
+    }
+    if(p.held)p.classicUntil=Math.min(n+1,p.held.until);
+    return p;
+  }
+  function sell(p,sale) {
+    p.sales.push(sale);p.work=fresh();
+    p.closed=p.sales.length%2===0;
+    const h=p.held;
+    if(!h||h.after!==p.sales.length-1)return p;
+    const bought=p.bought.map((at,i)=>at<0?h.bought[i]:at);
+    return restore({v:1,classicUntil:h.until,sales:p.sales.concat(h.tail),bought,
+      closed:h.closed,failed:h.failed,work:h.work});
+  }
+  return {breads,flavors,guests,tools,prices,order,count,path,band,miss,bill,ledger,album,restore,sell,start,fresh};
 })();
 

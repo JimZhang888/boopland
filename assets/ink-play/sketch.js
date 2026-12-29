@@ -28,8 +28,11 @@ window.Ink = (() => {
   const t = (x, y, v, size = 19, k = K, b = 700) =>
     `<text x="${x}" y="${y}" font-family="system-ui, sans-serif" font-weight="${b}" font-size="${size}" text-anchor="middle" fill="${k}">${v}</text>`;
   const stroke = (x, y, v, z = 1, rot = 0) => g(x, y, v, z, rot, 1, 'class="stroke"');
-  const hit = (m, body, label = '') =>
-    `<g role="button" aria-label="${label || m}" tabindex="0" data-choice="${m}">${body}</g>`;
+  const hit = (m, body, label = '', pressed) => {
+    const name = String(label || m).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+    const state = typeof pressed === 'boolean' ? ` aria-pressed="${pressed}"` : '';
+    return `<g role="button" aria-label="${name}"${state} tabindex="0" data-choice="${m}">${body}</g>`;
+  };
   const shade = (x, y, w = 26) =>
     e(x, y, w, w * 0.16, '#80512925', N) + e(x + 2, y - 1, w * 0.72, w * 0.092, '#85512c1a', N);
   const glint = (x, y, z = 1) =>

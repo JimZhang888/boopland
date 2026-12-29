@@ -2,13 +2,18 @@
   'use strict';
   const E = window.MahjongSolitaire, I = window.BooplandI18n;
   // The shared loader owns the retry UI if a startup dependency fails.
-  if (!E || !I) return;
+  if (!E || !I || !window.BooplandBook || !window.BooplandProgress) return;
   const t = (key, values) => I.t(`stackPairs.${key}`, values);
   const $ = id => document.getElementById(id);
   const SAVE_KEY = 'boopland-mahjong-solitaire-v1';
   const dialogs = [$('atlas'), $('menu-dialog'), $('help-dialog'), $('result-dialog')];
-  let storage;
-  try { storage = (window.BooplandFeed?.storage ?? window.localStorage); } catch { storage = null; }
+  const storage = window.BooplandBook({
+    merge(next, other, before, { unchanged }) {
+      const older = next.day && other.day === dayStamp() && next.day !== other.day;
+      if (older || unchanged(next, before)) Object.assign(next, other);
+    }
+  });
+  const settings = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const loaded = E.readSave(storage, SAVE_KEY);
   let savedSession = loaded.session, session = null;
   let saveState = loaded.reason, selected = null, focused = null, hinted = [];
@@ -69,10 +74,11 @@
     if (!session) return;
     slots[session.day ? 'daily' : 'main'] = session;
     saveState = E.writeSave(storage, session.day ? DAILY_KEY : SAVE_KEY, session) ? 'ok' : 'unavailable';
-    if (saveState === 'ok') {
-      try { storage.setItem(SAVE_KEY + '-active',session.day ? 'daily' : 'main'); } catch {}
-    }
     updateSaveNote();
+  }
+  function rememberSlot() {
+    if (saveState !== 'ok') return;
+    try { settings().setItem(SAVE_KEY + '-active', session.day ? 'daily' : 'main'); } catch {}
   }
   function newSeed() {
     try { return window.crypto.getRandomValues(new Uint32Array(1))[0]; }
@@ -82,34 +88,40 @@
   const slots = { daily: E.readSave(storage, DAILY_KEY).session, main: savedSession };
   if (!slots.daily?.day) slots.daily = null;
   let bests = {};
-  try {
-    const raw = storage.getItem(RECORD_KEY);
-    if (raw && raw.length < 100000) {
-      for (const [key, rec] of Object.entries(JSON.parse(raw))) {
-        if (/^[a-z0-9-]+:[a-z]+$/.test(key) && [1,2,3].includes(rec?.stars) &&
-            Number.isInteger(rec.seconds) && rec.seconds >= 0 && rec.seconds <= 315360000) bests[key] = rec;
+  function readBests() {
+    try {
+      const raw = settings().getItem(RECORD_KEY);
+      if (!raw) { bests = {}; return; }
+      if (raw.length < 100000) {
+        const fresh = {};
+        for (const [key, rec] of Object.entries(JSON.parse(raw))) {
+          if (/^[a-z0-9-]+:[a-z]+$/.test(key) && [1,2,3].includes(rec?.stars) &&
+              Number.isInteger(rec.seconds) && rec.seconds >= 0 && rec.seconds <= 315360000) fresh[key] = rec;
+        }
+        bests = fresh;
       }
-    }
-  } catch { /* Continue with the in-memory book. */ }
+    } catch { /* Continue with the in-memory book. */ }
+  }
   const dayStamp = () => {
     const date = new Date();
     return [date.getFullYear(), date.getMonth()+1, date.getDate()].map(n => String(n).padStart(2, '0')).join('-');
   };
   let today = E.daily(dayStamp()), level = 'classic', page = 0, review = null, rescue = null;
   let confirm = false, lastSlot = 'main';
-  try { lastSlot = storage.getItem(SAVE_KEY + '-active'); } catch {}
+  try { lastSlot = settings().getItem(SAVE_KEY + '-active'); } catch {}
   const slot = () => $('mode').value === 'daily' ? 'daily' : 'main';
   const medal = s => s.hints ? 1 : s.undos ? 2 : 3;
   const stars = n => '★'.repeat(n) + '☆'.repeat(3-n);
   function scoreKey(s) { return (s.day || s.mode) + ':' + s.game.level; }
   function record(s) {
+    readBests();
     const key = scoreKey(s), value = { stars: medal(s), seconds: s.seconds };
     const old = bests[key];
     if (old && (old.stars > value.stars || (old.stars === value.stars && old.seconds <= value.seconds))) return;
     bests[key] = value;
     const dates = Object.keys(bests).filter(k => /^\d/.test(k)).sort();
     for (const k of dates.slice(0,-90)) delete bests[k];
-    try { storage.setItem(RECORD_KEY, JSON.stringify(bests)); }
+    try { settings().setItem(RECORD_KEY, JSON.stringify(bests)); }
     catch { saveState = 'unavailable'; }
   }
   function recordText(key) {
@@ -160,7 +172,13 @@
       level = b.dataset.level; changeMode();
     };
   }
-  function changeMode() { confirm = false; updateMode(); }
+  function changeMode() {
+    if (slot() === 'daily' && slots.daily?.day !== today.day) {
+      const recent = E.readSave(storage, DAILY_KEY).session;
+      if (recent?.day === today.day) slots.daily = recent;
+    }
+    confirm = false; updateMode();
+  }
   function updateMode() {
     const mode = $('mode').value, journey = mode === 'journey', daily = mode === 'daily';
     const layout = journey ? 'garden' : daily ? today.mode : mode;
@@ -203,7 +221,10 @@
       const suit = tile.face.split('-')[0];
       button.dataset.family = ['leaf', 'stone', 'star', 'flower', 'season'].includes(suit) ? suit : 'journal';
       button.innerHTML = faceArt(tile.face);
-      button.addEventListener('click', () => { if (performance.now() >= suppressClickUntil) choose(tile.id); });
+      button.addEventListener('click', event => {
+        if (event.detail && panPointer !== null && (!event.pointerId || event.pointerId === panPointer || event.pointerType === 'mouse' || event.sourceCapabilities?.firesTouchEvents)) { panPointer = null; return; }
+        choose(tile.id);
+      });
       button.addEventListener('focus', () => { focused = tile.id; });
       fragment.append(button);
       return button;
@@ -449,6 +470,7 @@
     if (from === 'menu') openMenu(); else checkEnd();
   }
   function openMenu() {
+    readBests();
     closeDialogs();
     if (today.day !== dayStamp()) today = E.daily(dayStamp());
     if (session) {
@@ -457,6 +479,7 @@
       save();
     }
     render(); changeMode(); $('menu-dialog').showModal();
+    ($('resume').hidden ? $('start') : $('resume')).focus({preventScroll:true});
   }
   function begin() {
     if (slot() === 'daily' && today.day !== dayStamp()) { today = E.daily(dayStamp()); changeMode(); }
@@ -466,7 +489,7 @@
     }
     session = slot() === 'daily' ? E.daily(today.day) : E.createSession($('mode').value, newSeed(),level);
     savedSession = null; selected = null; focused = null; hinted = []; zoomed = false; fraction = 0;
-    closeDialogs(); announce('welcome'); save(); render();
+    closeDialogs(); announce('welcome'); save(); rememberSlot(); render();
     $('viewport').scrollTo(0, 0);
   }
   function activate() {
@@ -479,7 +502,7 @@
   function resume() {
     activate();
     if (!session) return;
-    closeDialogs(); save(); if (!selected && !hinted.length) announce('welcome'); render(); checkEnd();
+    closeDialogs(); save(); rememberSlot(); if (!selected && !hinted.length) announce('welcome'); render(); checkEnd();
   }
   function restart() {
     if (!session) return;
@@ -510,7 +533,7 @@
     helpReturn = origin; closeDialogs();
     $('close-help').textContent = t(origin === 'menu' ? 'menu' : 'close');
     $('close-help').removeAttribute('data-i18n');
-    $('help-dialog').showModal();
+    $('help-dialog').showModal(); $('help-dialog').scrollTop = 0;
   }
   function closeHelp() {
     closeDialogs();
@@ -549,6 +572,7 @@
   $('result-dialog').addEventListener('cancel', event => { event.preventDefault(); });
 
   $('board').addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
     if (review || !event.key.startsWith('Arrow') || !session || anyDialog()) return;
     event.preventDefault();
     const candidates = E.freeTiles(session.game);
@@ -585,19 +609,24 @@
   });
 
   // Mouse dragging pans only the enlarged board. Touch uses native scrolling.
-  let drag = null, suppressClickUntil = 0;
+  let drag = null, panPointer = null;
   $('viewport').addEventListener('pointerdown', event => {
+    panPointer = null;
     if (!zoomed || event.pointerType !== 'mouse' || event.button !== 0) return;
     drag = { x: event.clientX, y: event.clientY, left: $('viewport').scrollLeft, top: $('viewport').scrollTop, moved: false, pointer: event.pointerId };
   });
   window.addEventListener('pointermove', event => {
-    if (!drag) return;
+    if (!drag || event.pointerId !== drag.pointer) return;
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
     if (!drag.moved && Math.hypot(dx, dy) < 6) return;
-    drag.moved = true; suppressClickUntil = performance.now() + 250;
+    drag.moved = true;
     $('viewport').scrollLeft = drag.left - dx; $('viewport').scrollTop = drag.top - dy;
   });
-  const stopDrag = () => { if (drag?.moved) suppressClickUntil = performance.now() + 250; drag = null; };
+  const stopDrag = event => {
+    if (event.pointerId !== drag?.pointer) return;
+    if (drag.moved && event.type === 'pointerup') panPointer = event.pointerId;
+    drag = null;
+  };
   window.addEventListener('pointerup', stopDrag); window.addEventListener('pointercancel', stopDrag);
 
   // The compact-tile hint can change the available height. Measure after layout.
@@ -608,6 +637,10 @@
       layoutBoard();
     });
   }).observe($('viewport'));
+  window.BooplandDay?.onChange(() => {
+    today = E.daily(dayStamp());
+    if ($('menu-dialog').open && slot() === 'daily') changeMode();
+  });
   window.addEventListener('boopland:languagechange', () => {
     render(); updateMode(); if ($('result-dialog').open) refreshResult(); $('close-help').textContent = t(helpReturn === 'menu' ? 'menu' : 'close');
   });

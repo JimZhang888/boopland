@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="cotton.title">云朵棉花糖</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="4"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="5"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="cloud.css">
+  <link rel="stylesheet" href="cloud.css?v=e4b4cbed130e">
   <header>
     <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
       <svg viewBox="0 0 32 32"><path d="M13 7 4 16l9 9M4 16q13 1 24-1"/></svg>
@@ -27,7 +27,7 @@
   </header>
   <main>
     <div id="stage">
-      <canvas id="art" tabindex="0" role="button" aria-describedby="hint"></canvas>
+      <canvas id="art" data-drag-input="pointer" tabindex="0" role="button" aria-describedby="hint"></canvas>
     </div>
     <section id="info">
       <div id="steps"></div>
@@ -57,9 +57,10 @@
     <div id="photos"></div>
     <button id="new" data-i18n="cotton.new" class="primary"></button>
   </dialog>
-  <script src="../../i18n.js"></script>
-  <script src="words.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="words.js?v=0a5a1f226c9d"></script>
   <script src="paint.js"></script>
-  <script src="cloud.js"></script>
+  <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="cloud.js?v=4fa49d312cbc"></script>
 </body>
 </html>

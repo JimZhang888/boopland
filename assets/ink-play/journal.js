@@ -17,9 +17,7 @@ window.openJournal = function (r, view) {
   // Preserve old save indices (including the editor) and daily seeds.
   book.push(null, ...window.DuelBook);
   const isSide = (i) => isIndex(i) && i >= side;
-  let draft,
-    design,
-    warning = false;
+  let draft, design;
   const codeOf = (model) =>
     tag + [model.base, ...model.picks].map((n) => n.toString(36).padStart(2, '0')).join('');
   function puzzle(base) {
@@ -58,66 +56,107 @@ window.openJournal = function (r, view) {
     book[custom] = [row, best.score];
     return true;
   }
-  function inStudio() {
+  // A pasted code stays separate from the playable model until it passes parsing.
+  // Never interpolate the editable string into the preview or the sheet's markup.
+  let draftCode = '', origin, notice = '', revision = 0;
+  const past = [], future = [];
+  const pendingCode = () => draftCode.trim().toLowerCase() !== codeOf(draft);
+  const inStudio = () => {
     const fields = view.fields(book[draft.base][0], t);
     const preview = view.paint(r.begin(rowOf(draft)), null, t, draft.base).body;
+    const arrows = ['undo', 'redo'].map(k => button('edit-' + k, icon(k)));
     return (
+      '<div class="workbench">' +
       art(preview, undefined, 'sample') +
+      '<div class="tools">' +
+      '<div class="history">' + arrows[0] + button('launch', t('launch'), true) + arrows[1] + '</div>' +
+      '<input id="code" maxlength="48" autocomplete="off" autocapitalize="off" autocorrect="off" ' +
+        'spellcheck="false" enterkeyhint="done" aria-describedby="codeTip" dir="ltr">' +
+      wrap(button('load') + button('copy', BooplandCodes.label('copy'))) +
+      '<small id="codeTip" role="status"></small>' +
+      '</div></div>' +
       '<div class="compiler">' +
-      fields
-        .map(
-          (f, j) =>
-            '<label>' +
-            f.name +
-            '<select data-field="' +
-            j +
-            '">' +
-            f.list
-              .map(
-                (s, i) =>
-                  '<option value="' +
-                  i +
-                  '" ' +
-                  (draft.picks[j] === i ? 'selected' : '') +
-                  '>' +
-                  s +
-                  '</option>',
-              )
-              .join('') +
-            '</select></label>',
-        )
-        .join('') +
-      '</div>' +
-      '<small role="status" class="' +
-      (warning ? 'danger' : '') +
-      '">' +
-      t(warning ? 'invalid' : 'makeRule') +
-      '</small>' +
-      wrap(
-        '<input aria-label="' +
-          t('designCode') +
-          '" id="code" maxlength="48" spellcheck="false" value="' +
-          codeOf(draft) +
-          '">' +
-          button('load'),
-      ) +
-      wrap(button('launch', t('launch'), true)) +
-      shelf()
+      fields.map((f, j) =>
+        '<label>' + f.name + '<span class="choiceField"><select data-field="' + j + '">' +
+        f.list.map((s, i) =>
+          '<option value="' + i + '" ' + (draft.picks[j] === i ? 'selected' : '') + '>' +
+          s + '</option>',
+        ).join('') +
+        '</select>' + (f.symbol ? '<span class="choiceValue" aria-hidden="true">' +
+          f.symbol[draft.picks[j]] + '</span>' : '') + '</span>' +
+        (f.describe ? '<span class="effect">' + f.describe[draft.picks[j]] + '</span>' : '') +
+        '</label>',
+      ).join('') +
+      '</div>' + shelf()
     );
+  };
+  function refreshCode() {
+    revision++;
+    const field = $('code'), pending = pendingCode();
+    if (field.value !== draftCode) field.value = draftCode;
+    field.setAttribute('aria-label', t('designCode'));
+    field.setAttribute('aria-invalid', String(notice === 'bad'));
+    const status = $('codeTip');
+    status.textContent = notice === 'invalid' ? t('invalid')
+      : notice ? BooplandCodes.label(notice)
+      : pending ? BooplandCodes.label('draft') : t('makeRule');
+    status.classList.toggle('danger', pending || notice === 'invalid');
+    for (const el of panel.querySelectorAll('select')) el.disabled = pending;
+    const control = name => panel.querySelector('[data-act="' + name + '"]');
+    control('launch').disabled = control('copy').disabled = pending || notice === 'invalid';
+    control('load').classList.toggle('primary', pending);
+    control('edit-undo').disabled = !pending && !past.length;
+    control('edit-redo').disabled = pending || !future.length;
+  }
+  function showDraft(model) {
+    draft = model;
+    draftCode = codeOf(model);
+    notice = '';
+    sheet('make');
+  }
+  function edit(model) {
+    if (codeOf(model) !== codeOf(draft)) {
+      past.push(draft);
+      if (past.length > 64) past.shift();
+      future.length = 0;
+    }
+    showDraft(model);
+  }
+  function editHistory(redo) {
+    if (pendingCode()) {
+      if (!redo) showDraft(draft);
+      return;
+    }
+    const from = redo ? future : past;
+    if (!from.length) return;
+    (redo ? past : future).push(draft);
+    showDraft(from.pop());
+  }
+  async function copyCode() {
+    if (pendingCode()) return;
+    const input = $('code'), requested = ++revision;
+    const result = await BooplandCodes.copy(codeOf(draft), input,
+      () => requested === revision && dialog === 'make' && input.isConnected);
+    if (result) {
+      notice = result;
+      refreshCode();
+    }
   }
   panel.addEventListener('change', (e) => {
     const i = e.target.dataset.field;
-    if (i == null || dialog !== 'make') return;
-    draft.picks[+i] = +e.target.value;
-    warning = false;
-    sheet('make');
+    if (i == null || dialog !== 'make' || pendingCode()) return;
+    const picks = draft.picks.slice();
+    picks[+i] = +e.target.value;
+    edit({ base: draft.base, picks });
   });
   panel.addEventListener('focusin', (e) => {
     if (e.target.id === 'code') e.target.select();
   });
   panel.addEventListener('input', (e) => {
-    if (e.target.id === 'code')
-      panel.querySelector('[data-act=launch]').disabled = e.target.value !== codeOf(draft);
+    if (e.target.id !== 'code') return;
+    draftCode = e.target.value;
+    notice = '';
+    refreshCode();
   });
 
   const limit = 72,
@@ -128,22 +167,56 @@ window.openJournal = function (r, view) {
     };
   const isIndex = (n, max = book.length) => Number.isInteger(n) && n >= 0 && n < max;
   const pending = new Map();
+  const storage = () => feed?.storage ?? window.BooplandStorage ?? localStorage;
   function read(k) {
-    if (pending.has(k)) return JSON.parse(pending.get(k));
+    if (pending.has(k)) return JSON.parse(pending.get(k).raw);
     try {
-      return JSON.parse((feed?.storage ?? localStorage).getItem(slot + k));
+      return JSON.parse(storage().getItem(slot + k));
     } catch {
       return null;
     }
   }
   function write(k, v) {
     const raw = JSON.stringify(v);
+    let previous;
     try {
-      (feed?.storage ?? localStorage).setItem(slot + k, raw);
+      const store = storage();
+      previous = store.getItem(slot + k);
+      if (raw !== previous) store.setItem(slot + k, raw);
       pending.delete(k);
     } catch {
-      pending.set(k, raw);
+      if (pending.has(k)) previous = pending.get(k).previous;
+      pending.set(k, { raw, previous });
     }
+  }
+  // A single win updates a checkpoint and a replay in separate slots. When
+  // space returns, changing levels must retry both, not only the new chapter.
+  function retryPending() {
+    for (const [k, { raw, previous }] of pending) {
+      try {
+        const store = storage();
+        const current = store.getItem(slot + k);
+        if (current !== raw) {
+          if (current === previous || current === null) store.setItem(slot + k, raw);
+          else if (previous === undefined) continue; // An unseen slot still belongs to the original game.
+          else if (betterRecord(k, raw, current)) {
+            if (store.replaceItem) store.replaceItem(slot + k, current, raw);
+            else store.setItem(slot + k, raw);
+          }
+        }
+        // Keep the newer checkpoint of another tab separate from our best replay.
+        pending.delete(k);
+      } catch { /* Keep this entry available in memory. */ }
+    }
+  }
+  function betterRecord(k, raw, current) {
+    if (k === 'longest' || /^daily\d+$/.test(k)) return Number(raw) > Number(current);
+    if (!/^win\d+$/.test(k)) return false;
+    const i = Number(k.slice(3));
+    const ours = JSON.parse(raw), theirs = JSON.parse(current);
+    if (i === custom && (ours?.code !== theirs?.code || ours?.code !== codeOf(design))) return false;
+    const a = verifiedWin(i, ours), b = verifiedWin(i, theirs);
+    return a && (!b || compareWins(a, b) < 0);
   }
   const shapes = {
     levels: 'M4 4h9v9H4z M19 4h9v9h-9z M4 19h9v9H4z M19 19h9v9h-9z',
@@ -171,8 +244,10 @@ window.openJournal = function (r, view) {
     if (!Array.isArray(list)) return [];
     return list.slice(0, 8).filter((x) => parseCode(x?.file?.code));
   }
+  let shelfCodes = [];
   function shelf() {
     const list = library();
+    shelfCodes = list.map(x => x.file.code);
     if (!list.length) return '';
     return (
       '<strong class="chapter">' +
@@ -207,11 +282,21 @@ window.openJournal = function (r, view) {
     return steps;
   }
   const quality = (i, s, h) => (s.end === 1 ? (h ? 1 : r.value(s) >= book[i][1] ? 3 : 2) : 0);
-  function bookmark(i) {
-    const rec = read('win' + i);
-    if (i === custom && rec?.code !== codeOf(design)) return null;
-    const s = frames(i, rec?.log)?.at(-1);
+  function verifiedWin(i, rec) {
+    if (!rec) return null;
+    const s = frames(i, rec.log)?.at(-1);
     return s?.end === 1 ? { ...rec, stars: quality(i, s, rec.help), score: r.value(s) } : null;
+  }
+  const compareWins = (a, b) => b.stars - a.stars || b.score - a.score || a.log.length - b.log.length;
+  function bookmark(i) {
+    const record = read('win' + i);
+    if (i !== custom) return verifiedWin(i, record);
+    const code = codeOf(design);
+    // Another tab can be playing a different design in the shared custom slot.
+    // Its best replay belongs to its own code, even if this tab was left open.
+    const saved = library().find(x => x.file.code === code)?.win;
+    return [record, saved].filter(rec => rec?.code === code).map(rec => verifiedWin(i, rec)).filter(Boolean)
+      .sort(compareWins)[0] || null;
   }
   let index = 0,
     steps,
@@ -227,6 +312,15 @@ window.openJournal = function (r, view) {
     cursor,
     drag = null;
   let beforeReset = null;
+  window.BooplandDay?.onChange(() => {
+    if (dialog === 'trail') sheet('trail');
+  });
+  if (!feed) window.addEventListener('storage', e => {
+    if (!dialog || !e.key?.startsWith(slot)) return;
+    const k = e.key.slice(slot.length);
+    if (dialog === 'trail' && (k === 'road' || k === 'longest' || k === 'daily' + day())) sheet(dialog);
+    if ((dialog === 'levels' || dialog === 'side') && /^win\d+$/.test(k)) sheet(dialog);
+  });
   const soundOn = () => read('sound') !== false;
   let ac;
   function ping(win) {
@@ -266,7 +360,7 @@ window.openJournal = function (r, view) {
       isIndex(v.seed, 100000000) &&
       Array.isArray(v.results) &&
       v.results.length < 6 &&
-      v.results.every((x) => isIndex(x - 1, 4)) &&
+      v.results.every((x) => Number.isInteger(x) && x >= 1 && x <= 4) &&
       isIndex(v.path, 2) &&
       typeof v.daily === 'boolean'
     );
@@ -278,9 +372,16 @@ window.openJournal = function (r, view) {
     if (route) route = { ...route, retried: true };
   }
   function save() {
+    retryPending();
     const file = { index, branch, pos, helped, route, code: index === custom ? codeOf(design) : undefined };
-    write('current', file);
-    write(route ? 'road' : 'story' + index, file);
+    // Yesterday's remaining battles still count towards yesterday's score.
+    // Do not redirect Resume if another window has since started a new trip.
+    const previousDay = route?.daily && route.seed !== day();
+    const active = previousDay && read('road')?.route;
+    if (!active || !validRoute(active) || (active.daily && active.seed === route.seed)) {
+      write('current', file);
+      write(route ? 'road' : 'story' + index, file);
+    }
     if (index < limit) write('last', index);
     if (isSide(index)) write('sideLast', index);
     const s = state();
@@ -299,7 +400,11 @@ window.openJournal = function (r, view) {
         write(key, Math.max(points() + stars + bonus(), read(key) || 0));
       }
     }
-    if (index === custom) storeDesign(file, bookmark(index));
+    if (index === custom) {
+      const win = bookmark(index);
+      if (read('win' + index)?.code !== file.code) write('win' + index, win);
+      storeDesign(file, win);
+    }
   }
   function cancel() {
     clearTimeout(timer);
@@ -310,7 +415,11 @@ window.openJournal = function (r, view) {
   }
   function close() {
     dialog = '';
-    if (panel.open) panel.close();
+    if (panel.open) {
+      const keyboard = panel.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
+      panel.close();
+      if (keyboard && document.activeElement === document.body) restoreFocus({});
+    }
   }
   function enter(i, v = null, trail = null) {
     beforeReset = null;
@@ -335,8 +444,6 @@ window.openJournal = function (r, view) {
   }
   function restore(file) {
     if (file?.index === custom && install(parseCode(file.code))) {
-      const saved = library().find((x) => x.file.code === file.code);
-      if (saved?.win?.code === file.code) write('win' + custom, saved.win);
       enter(custom, file);
     } else if (isSide(file?.index)) enter(file.index, file);
     else if (validRoute(file?.route)) {
@@ -351,7 +458,82 @@ window.openJournal = function (r, view) {
     el.setAttribute('aria-label', t(k));
     if (body !== null) el.innerHTML = body;
   }
+  // A turn can replace both the SVG pieces and their buttons several times.
+  // Carry a keyboard position through the animation until the player moves away.
+  let focusAfterTurn = null;
+  const dropFocus = () => { focusAfterTurn = null; };
+  document.addEventListener('focusin', dropFocus, true);
+  document.addEventListener('pointerdown', dropFocus, true);
+  function boardFocus(activated = false) {
+    const el = document.activeElement;
+    if (!el || !(activated || el.matches(':focus-visible'))) return null;
+    if (board.contains(el) && el.dataset.pick != null) return { pick: el.dataset.pick };
+    if ($('actions').contains(el)) return { act: el.dataset.act };
+    if (el.closest('nav')) return { id: el.id };
+    return null;
+  }
+  function restoreFocus(saved) {
+    if (!saved || dialog) return;
+    const choices = [...board.querySelectorAll('[data-pick][tabindex="0"]')];
+    const buttons = [...$('actions').querySelectorAll('button:enabled')];
+    const primary = buttons.find(b => b.classList.contains('primary'));
+    let target;
+    if (saved.id) {
+      target = $(saved.id);
+      if (target.disabled) target = saved.id === 'undo' ? $('redo') : $('undo');
+    }
+    if (saved.pick != null) target = choices.find(el => el.dataset.pick === saved.pick);
+    if (saved.act) target = buttons.find(el => el.dataset.act === saved.act);
+    if (!target || target.disabled) target = primary || choices[0] || buttons[0] || $('levels');
+    target.focus({ preventScroll: true, focusVisible: true });
+  }
+  function rememberPanel() {
+    const el = document.activeElement;
+    if (!panel.contains(el)) return null;
+    if (el.id === 'code') return { id: el.id, start: el.selectionStart, end: el.selectionEnd };
+    return { act: el.dataset.act, field: el.dataset.field, back: el.matches('a') };
+  }
+  function preparePanel(k, focus, scroll) {
+    // A preview is a picture. Its internal tokens must not become extra Tab stops.
+    for (const piece of panel.querySelectorAll('svg [data-pick]')) {
+      piece.removeAttribute('tabindex');
+      piece.removeAttribute('role');
+    }
+    const names = { close: 'close', prevF: 'prevF', nextF: 'nextF', 'edit-undo': 'undo', 'edit-redo': 'redo' };
+    for (const el of panel.querySelectorAll('button')) {
+      const key = names[el.dataset.act];
+      if (key && (el.dataset.act !== 'close' || el.closest('.top'))) {
+        el.setAttribute('aria-label', t(key));
+        el.title = t(key);
+      }
+    }
+    if (k === 'make') refreshCode();
+    const back = panel.querySelector('.top a'), closeButton = panel.querySelector('.top button');
+    back.href = BooplandI18n.withLanguage('../../games.html');
+    closeButton.autofocus = true;
+    if (!panel.open) panel.showModal();
+    const control = key => panel.querySelector('[data-act="' + key + '"]:enabled');
+    const reverse = { prevF: 'nextF', nextF: 'prevF', 'edit-undo': 'edit-redo', 'edit-redo': 'edit-undo' };
+    let next = closeButton;
+    if (focus?.field != null) next = panel.querySelector('[data-field="' + focus.field + '"]:enabled');
+    else if (focus?.id) next = $('code');
+    else if (focus?.back) next = back;
+    else if (focus?.act) next = control(focus.act) || control(reverse[focus.act]);
+    if (!next) next = k === 'make' ? $('code') : closeButton;
+    panel.scrollTop = scroll;
+    if (next !== document.activeElement) next.focus({ preventScroll: true });
+    if (focus?.id === 'code') next.setSelectionRange(focus.start, focus.end);
+    if (focus && next !== closeButton && next !== back) {
+      const bounds = next.getBoundingClientRect();
+      if (bounds.top < closeButton.getBoundingClientRect().bottom ||
+          bounds.bottom > panel.getBoundingClientRect().bottom) {
+        next.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+    }
+  }
   function render() {
+    const saved = boardFocus() || focusAfterTurn;
+    dropFocus();
     const s = state(),
       best = bookmark(index),
       pick = chosen;
@@ -388,6 +570,12 @@ window.openJournal = function (r, view) {
     $('review').disabled = !pos && !best;
     const model = view.paint(s, pick, t, index);
     board.innerHTML = model.body;
+    for (const piece of board.querySelectorAll('[data-pick]')) {
+      if (s.end || (piece.dataset.pick === 'rock' && !r.moves(s).includes(r.ROCK))) {
+        piece.setAttribute('aria-disabled', 'true');
+        piece.setAttribute('tabindex', '-1');
+      }
+    }
     $('cue').textContent = s.end ? t(s.end > 0 ? 'won' : s.error) : model.cue;
     $('cue').className = s.end < 0 || model.warn ? 'warn' : '';
     $('message').textContent = tip
@@ -397,12 +585,19 @@ window.openJournal = function (r, view) {
           ? medals(quality(index, s, helped))
           : t('tryUndo')
         : model.note;
-    $('actions').classList.toggle('many', model.actions.length >= 5);
+    $('actions').classList.toggle('many', model.actions.length >= 4);
     $('actions').innerHTML = s.end
       ? button('result', t(s.end > 0 ? 'won' : 'again'), true) +
         (s.end < 0 ? button('undo') : button('next', nextLabel(), true))
       : model.actions.map((a) => button(...a)).join('');
+    if (!s.end) {
+      model.actions.forEach((item, i) => {
+        if (item[4]) $('actions').children[i].setAttribute('aria-label', item[4]);
+      });
+    }
+    for (const el of $('actions').querySelectorAll('[data-act="clear"]')) el.setAttribute('aria-label', t('clear'));
     if (dialog) sheet(dialog);
+    else restoreFocus(saved);
   }
   function nextLabel() {
     return t(
@@ -422,6 +617,7 @@ window.openJournal = function (r, view) {
   }
   function sheet(k) {
     const scroll = dialog === k ? panel.scrollTop : 0;
+    const focus = dialog === k ? rememberPanel() : null;
     dialog = k;
     const win = state().end === 1;
     let body = '',
@@ -583,12 +779,15 @@ window.openJournal = function (r, view) {
       if (!film.steps[cursor].end) body += wrap(button('take', t('take'), true));
       body += '<small>' + t('assisted') + '</small></div>';
     }
+    if (['help', 'levels', 'result', 'side', 'trail'].includes(k)) {
+      const note = feed?.saveNote || (pending.size && t('common.sessionOnly'));
+      if (note) body = '<small>' + note + '</small>' + body;
+    }
     panel.dataset.page = k;
     $('sheet').innerHTML =
       `<div class="top"><a href="../../games.html" aria-label="${t('common.back')}">${icon('back')}</a><h2 id="heading">${title}</h2>${button('close', '×')}</div>` +
       body;
-    if (!panel.open) panel.showModal();
-    panel.scrollTop = scroll;
+    preparePanel(k, focus, scroll);
   }
   function rewind(best = false) {
     const line = best ? bookmark(index)?.log : branch.slice(0, pos);
@@ -602,6 +801,7 @@ window.openJournal = function (r, view) {
     const s = state();
     if (!r.moves(s).includes(m)) return;
     cancel();
+    focusAfterTurn = boardFocus() || focusAfterTurn;
     const after = r.play(s, m);
     beforeReset = null;
     steps = steps.slice(0, pos + 1).concat(after);
@@ -661,12 +861,15 @@ window.openJournal = function (r, view) {
       return;
     }
     if (k === 'make' || (k === 'next' && index === custom)) {
-      draft =
-        index === custom
-          ? parseCode(codeOf(design))
-          : puzzle(isSide(index) ? (isIndex(read('last'), limit) ? read('last') : 0) : index);
-      warning = false;
-      sheet('make');
+      const base = isSide(index) ? (isIndex(read('last'), limit) ? read('last') : 0) : index;
+      const source = index === custom ? design : puzzle(base);
+      const token = (index === custom ? 'edit:' : 'stage:') + codeOf(source);
+      if (origin === token) sheet('make');
+      else {
+        origin = token;
+        past.length = future.length = 0;
+        showDraft(source);
+      }
       return;
     }
     if (k === 'mine') {
@@ -674,28 +877,36 @@ window.openJournal = function (r, view) {
       return;
     }
     if (k.startsWith('open')) {
-      const item = library()[Number(k.slice(4))];
-      if (item) restore({ ...item.file, index: custom });
+      const code = shelfCodes[Number(k.slice(4))];
+      const item = library().find(x => x.file.code === code);
+      if (code) restore({ ...item?.file, code, index: custom });
+      return;
+    }
+    if (k === 'edit-undo' || k === 'edit-redo') {
+      editHistory(k === 'edit-redo');
+      return;
+    }
+    if (k === 'copy') {
+      copyCode();
       return;
     }
     if (k === 'load') {
-      const model = parseCode($('code').value.trim().toLowerCase());
-      if (model) draft = model;
-      warning = !model;
-      sheet('make');
+      const model = parseCode(draftCode.trim().toLowerCase());
+      if (model) edit(model);
+      else {
+        notice = 'bad';
+        refreshCode();
+      }
       return;
     }
     if (k === 'launch') {
-      const prev = read('story' + custom),
-        record = read('win' + custom);
-      if (parseCode(prev?.code)) storeDesign(prev, record?.code === prev.code ? record : null);
+      if (pendingCode()) return;
       if (!install(draft)) {
-        warning = true;
-        sheet('make');
+        notice = 'invalid';
+        refreshCode();
         return;
       }
-      const old = library().find((x) => x.file.code === codeOf(draft));
-      write('win' + custom, old?.win || null);
+      origin = 'edit:' + codeOf(draft);
       enter(custom);
       return;
     }
@@ -808,7 +1019,9 @@ window.openJournal = function (r, view) {
   }
   document.addEventListener('click', (e) => {
     const el = e.target.closest('button');
-    if (el && !el.disabled) action(el.dataset.act || el.id);
+    if (!el || el.disabled) return;
+    if (!e.detail && el === document.activeElement && !dialog) focusAfterTurn = boardFocus(true);
+    action(el.dataset.act || el.id);
   });
   panel.addEventListener('cancel', () => {
     dialog = '';
@@ -855,17 +1068,48 @@ window.openJournal = function (r, view) {
   });
   for (const k of ['pointercancel', 'lostpointercapture']) board.addEventListener(k, cancelDrag);
   document.addEventListener('keydown', (e) => {
-    if (dialog || e.altKey || e.metaKey || e.ctrlKey || e.repeat) return;
-    const piece = e.target.closest('[data-pick]');
+    if (e.isComposing || e.keyCode === 229 || e.altKey || e.repeat) return;
+    const ctrl = e.ctrlKey || e.metaKey;
+    if (dialog === 'make') {
+      if (e.target.id === 'code') {
+        if (!ctrl && e.key === 'Enter') {
+          e.preventDefault();
+          action('load');
+        }
+      } else if (ctrl && ['z', 'y'].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+        editHistory(e.key.toLowerCase() === 'y' || e.shiftKey);
+      }
+      return;
+    }
+    if (ctrl) {
+      if (!dialog && timer === null && ['z', 'y'].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+        const name = e.shiftKey || e.key.toLowerCase() === 'y' ? 'redo' : 'undo';
+        if (!$(name).disabled) action(name);
+      }
+      return;
+    }
+    if (dialog === 'review' && ['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+      e.preventDefault();
+      const step = e.key === 'ArrowLeft' ? 'prevF' : 'nextF';
+      if (panel.querySelector('[data-act="' + step + '"]:enabled')) action(step);
+      return;
+    }
+    if (dialog || timer !== null) return;
+    const piece = e.target.closest('#board [data-pick]');
     if (piece && ['Enter', ' '].includes(e.key)) {
       e.preventDefault();
+      focusAfterTurn = boardFocus(true);
       select(piece.dataset.pick);
     } else if (e.key === 'Escape') {
       cancelPick();
-    } else if (e.key === 'z' || e.key === 'y') action(e.key === 'z' ? 'undo' : 'redo');
-    else if (e.key === 'Enter' && !e.target.closest('button,a'))
+    } else if (e.key === 'z' || e.key === 'y') {
+      const name = e.key === 'z' ? 'undo' : 'redo';
+      if (!$(name).disabled) action(name);
+    } else if (e.key === 'Enter' && !e.target.closest('button,a')) {
       $('actions').querySelector('.primary:enabled')?.click();
-    else if (/^[1-9]$/.test(e.key)) select('key' + e.key);
+    } else if (/^[1-9]$/.test(e.key)) select('key' + e.key);
   });
   function cancelPick() {
     if (!timer) {

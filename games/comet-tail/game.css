@@ -25,7 +25,7 @@ button,a{
   transition:background-color .15s,transform .15s;touch-action:manipulation;
 }
 button:active,a:active{transform:translateY(1px) scale(.97)}
-@media(hover:hover){button:hover,a:hover{background-color:#f6ebd2;transform:translateY(-1px)}}
+@media(hover:hover){button:hover,a:hover{background-color:#f6ebd2;}}
 button:focus-visible,a:focus-visible,#board:focus-visible{outline:3px solid #b07632;outline-offset:2px}
 .green{background:#50745e;border-color:#41604c;color:#fffef5;box-shadow:inset 0 0 0 2px #ffffff0a,0 2px #354d3b}
 @media(hover:hover){.green:hover{background:#446853}}
@@ -194,3 +194,15 @@ h2{font-size:25px;text-align:left}
 #paper:has(.manual) .top{flex:none}
 #contents:has(.manual){display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
 #contents:has(.manual) .green{justify-self:center}
+
+#paper:has(.picks){overflow:hidden}
+#paper:has(.picks) .top{flex:none}
+#contents:has(.picks){min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 4px 4px;margin-inline:-4px}
+@media(max-height:465px){
+ #contents:has(.picks){container-type:inline-size}
+ @container(min-width:385px){
+  #paper .picks{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-block:6px}
+  #paper .legend{margin-block:4px}
+  #paper .newGame{margin-block:2px}
+ }
+}

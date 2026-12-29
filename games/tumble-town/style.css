@@ -9,7 +9,7 @@ svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 button,a{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;color:inherit;text-decoration:none;font:inherit;font-weight:550;min-width:44px;min-height:44px;border:1px solid transparent;border-radius:14px;cursor:pointer;padding:4px 8px;touch-action:manipulation;transition:background .12s,transform .12s}
 button:disabled{opacity:.43;cursor:default}
 button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-@media(hover:hover){button:enabled:hover,a:hover{background-color:#ede9d9;transform:translateY(-2px)}}
+@media(hover:hover){button:enabled:hover,a:hover{background-color:#ede9d9;}}
 button:enabled:active,a:active{transform:scale(.96)}
 header{display:flex;align-items:center;gap:6px;position:relative;border-bottom:1px solid #d7c6a480;padding-bottom:8px}
 h1,h2{font:600 26px KaiTi,"Kaiti SC",Georgia,serif;margin:0}
@@ -37,7 +37,7 @@ h1{position:absolute;left:50%;transform:translateX(-50%);letter-spacing:.04em;wh
 nav{gap:clamp(6px,1.6vw,18px);padding-bottom:1.4vh}
 nav button{min-height:52px;min-width:110px;padding:7px 16px}
 nav .primary:enabled:hover{background:#4d6746}
-dialog{color:inherit;width:min(520px,94vw);max-height:93vh;max-height:93dvh;padding:12px 20px 18px;border:1px solid var(--line);border-radius:22px 18px 23px 15px;background:var(--card);box-shadow:0 8px 40px #583b1833}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);color:inherit;width:min(520px,94vw);max-height:93vh;max-height:min(93dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);padding:12px 20px 18px;border:1px solid var(--line);border-radius:22px 18px 23px 15px;background:var(--card);box-shadow:0 8px 40px #583b1833}
 dialog::backdrop{background:#48392147}
 .dialogHead,.bottom{justify-content:space-between;gap:8px}
 .dialogHead{margin-bottom:14px;position:sticky;top:-12px;background:var(--card);z-index:1}

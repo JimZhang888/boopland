@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title data-i18n="title">弧线任意球</title>
-  <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="6" data-random-start></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="kit.css">
+  <link rel="stylesheet" href="kit.css?v=2052ab150bda">
   <div class="page">
     <header>
       <a class="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
@@ -28,7 +28,7 @@
         <span id="conditions"></span>
       </section>
       <div id="field">
-        <canvas id="pitch" tabindex="0" data-i18n-label="field" aria-describedby="mission status"></canvas>
+        <canvas id="pitch" tabindex="0" data-i18n-label="field" aria-describedby="mission status" data-drag-input="pointer"></canvas>
         <button id="boost" data-act="boost" aria-pressed="false" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>
           <span data-i18n="boost"></span>
@@ -50,10 +50,11 @@
       </section>
     </aside>
   </div>
-  <script src="../../i18n.js"></script>
-  <script src="words.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="words.js?v=fcd02e632fe2"></script>
   <script src="pitch.js"></script>
   <script src="scene.js"></script>
-  <script src="game.js"></script>
+  <script src="game.js?v=2a57e86dcc7e"></script>
 </body>
 </html>

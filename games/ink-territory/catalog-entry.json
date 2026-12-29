@@ -35,15 +35,15 @@
     },
     "vi": {
       "title": "Tô màu lãnh thổ",
-      "description": "Cắt dây để nhận điểm thưởng hoặc đóng băng những vết bẩn. Hãy vẽ 30 trang, thử thách mỗi ngày và lặp lại đường đi của mình."
+      "description": "Né các vết mực để khoanh màu khu vườn. Dùng chuỗi để ghi điểm hoặc đóng băng chúng. Vượt 30 trang và thử thách hằng ngày rồi xem lại đường vẽ."
     },
     "tr": {
       "title": "Alan boyama",
-      "description": "Bonus puanlar için zincir kesme ya da lekeleri dondurun. 30 sayfa boya, günlük zorlukları dene ve rotalarını tekrarla."
+      "description": "Mürekkep lekelerinden kaçıp bahçeyi çevrele. Zincirle puan kazan veya lekeleri dondur. 30 sayfayı ve günün sayfasını oyna, çizgilerini yeniden izle."
     },
     "id": {
       "title": "Pelukis Wilayah",
-      "description": "Rantai potong untuk poin bonus atau membekukan blots. Warna 30 halaman, coba tantangan harian dan ulangi rute Anda."
+      "description": "Hindari noda tinta sambil mewarnai taman. Rangkai area untuk bonus atau bekukan noda. Mainkan 30 halaman dan tantangan harian, lalu lihat kembali jalurmu."
     },
     "zh-TW": {
       "title": "圈地小畫家",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Закрась территорию",
-      "description": "Цепь сокращения для бонусных очков или заморозить пятна. Раскраска 30 страниц, попробуйте ежедневный вызов и переиграть свои маршруты."
+      "description": "Обводите участки сада, избегая клякс. Получайте бонус за серию или замораживайте кляксы. Пройдите 30 страниц и задачу дня, пересмотрите свои маршруты."
     },
     "it": {
       "title": "Dipingi il territorio",
-      "description": "Tagli a catena per punti bonus o congelare le macchie. Dipingi 30 pagine, prova la sfida giornaliera e rigioca i tuoi percorsi."
+      "description": "Colora il giardino evitando le macchie. Concatena le aree per fare punti o bloccare le macchie. Prova le 30 pagine e la sfida del giorno, poi rivedi i tuoi percorsi."
     }
   },
   "cover": "./games/ink-territory/cover-art-v2.webp"

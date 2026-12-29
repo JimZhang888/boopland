@@ -3,11 +3,31 @@
   const L=window.MirrorLake, A=window.LakeArt, $=id=>document.getElementById(id);
   const t=(key,values)=>window.BooplandI18n.t('lake.'+key,values);
   const board=$('board'), sheet=$('sheet'), inside=$('inside');
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    levels:['paths'],
+    merge(next,other,before){
+      const current=idFor(0);
+      if(next.day!==current&&other.day===current){
+        next.day=current;
+        const path=other.paths?.[current];
+        if(typeof path==='string'&&/^[0123]*$/.test(path))next.paths[current]=path;
+        else delete next.paths[current];
+      }
+      if(!next.own&&!before.own&&other.own&&L.valid(other.own))next.own=other.own;
+      for(const [id,r] of Object.entries(other.best||{})){
+        const custom=id==='-1'&&next.own&&JSON.stringify(next.own)===JSON.stringify(other.own);
+        if(!custom&&!validIndex(Number(id))&&id!==idFor(0))continue;
+        if(!Number.isSafeInteger(r?.moves)||r.moves<1||![1,2,3].includes(r.stars))continue;
+        if(!next.best[id]||r.moves<next.best[id].moves)next.best[id]=r;
+      }
+    }
+  });
   const key='mirror-bunnies-v1', symbols=['↑','→','↓','←'], chapterNames=['wall','I','P','G','M'];
   const keyName=tile=>tile==='#'?'wall':tile==='.'?'eraser':tile;
   const color=['#b45034','#286960'], reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   let keep=true, saveData={};
-  try {saveData=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)||'{}')||{}} catch {}
+  try {saveData=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(key)||'{}')||{}} catch {}
   if(typeof saveData!=='object' || Array.isArray(saveData))saveData={};
   if(!saveData.best || typeof saveData.best!=='object')saveData.best={};
   if(!saveData.paths || typeof saveData.paths!=='object')saveData.paths={};
@@ -17,8 +37,11 @@
   let mode,level,par,stageID,history,route,dialogType='',chapter=0,tool='#',draft=null,action=null,preview=null;
   let timer=0,playTimer=0,replaying=false;
   function persist(){
-    if(!keep)return;
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(saveData))}
+    try{
+      (window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify(saveData));
+      if(!keep && $('message').textContent===t('temp'))$('message').textContent='';
+      keep=true;
+    }
     catch{ keep=false; $('message').textContent=t('temp') }
   }
   function record() {
@@ -28,7 +51,9 @@
     if(mode>0)saveData.lastMain=mode;
     if(mode===0) {
       saveData.day=stageID;
-      for(const k of Object.keys(saveData.paths)) if(k.startsWith('d')&&k!==stageID)delete saveData.paths[k];
+      if(stageID===idFor(0)){
+        for(const k of Object.keys(saveData.paths)) if(k.startsWith('d')&&k!==stageID)delete saveData.paths[k];
+      }
     }
     persist();
   }
@@ -37,11 +62,19 @@
     cancelTimers();closeSheet();draft=null;action=null;
     if(k===-1 && !L.valid(saveData.own))k=1;
     if(k!==-1 && k!==0 && !validIndex(k))k=1;
-    mode=k;stageID=idFor(k);
-    level=k===0?L.daily(dateKey()):k===-1?saveData.own:L.campaign(k);
+    mode=k;
+    // Retry keeps the current board even when its calendar date has passed.
+    if(k!==0||resume)stageID=idFor(k);
+    level=k===0?L.daily(Number(stageID.slice(1))):k===-1?saveData.own:L.campaign(k);
     par=L.search(level)?.length;
     if(!par && k===-1){delete saveData.own;openLevel(1);return}
     route='';history=[L.start(level)];
+    if(k===0&&resume&&stageID!==saveData.day&&!window.BooplandFeed){
+      try{
+        const latest=JSON.parse(localProgress.getItem(key));
+        if(latest?.day===stageID)saveData.paths[stageID]=latest.paths?.[stageID];
+      }catch{}
+    }
     const saved=saveData.paths[stageID];
     if(resume && typeof saved==='string' && /^[0123]+$/.test(saved)) {
       for(const ch of saved) {
@@ -258,7 +291,7 @@
       }
     }
     const row=group();
-    button(t('today')+(saveData.best[idFor(0)]?' ★':''),()=>openLevel(0),row);
+    button(dailyLabel(),()=>openLevel(0),row).id='dailyEntry';
     if(L.valid(saveData.own))button(t('custom'),()=>openLevel(-1),row);
     button(t('edit'),()=>{closeSheet();enterEditor()},row);
   }
@@ -356,6 +389,11 @@
     else if(k==='z')undo();
     else if(k==='r')openLevel(mode,false);
     else if(k==='h')hint();
+  });
+  const dailyLabel=()=>t('today')+(saveData.best[idFor(0)]?' ★':'');
+  window.BooplandDay?.onChange(()=>{
+    const entry=$('dailyEntry');
+    if(entry)entry.textContent=dailyLabel();
   });
   window.addEventListener('boopland:languagechange',()=>{paint();if(sheet.open)openSheet(dialogType)});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){action=null;aim(null)}});

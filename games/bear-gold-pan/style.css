@@ -843,3 +843,4 @@ dialog::backdrop {
     transition: none !important;
   }
 }
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }

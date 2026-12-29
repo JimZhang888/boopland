@@ -306,6 +306,8 @@ softPlay((ui) => {
         bread(b.x, b.y - b.p * 88, b.k, b.h, b.r * (1 + 0.29 * Math.sin(b.p * Math.PI)), b.a + b.p * 0.5)
       );
   }
+  const pastryState = b => b && Number.isInteger(b.k) && radii[b.k] &&
+    Number.isInteger(b.h) && b.h >= 0 && [b.x,b.y,b.r,b.a,b.squash,b.jump].every(Number.isFinite);
   const target = (s, x, y) => s.food.find((b) => Math.hypot(b.x - x, b.y - y) < b.r * 0.91);
   return {
     height: 530,
@@ -313,7 +315,9 @@ softPlay((ui) => {
     step,
     draw,
     active: (s) => s.live > 0,
-    valid: (s) => Array.isArray(s.food) && Array.isArray(s.out),
+    valid: (s) => Array.isArray(s.food) && s.food.every(pastryState) &&
+      Array.isArray(s.out) && s.out.every(b => pastryState(b) && Number.isFinite(b.p)) &&
+      [0,1,2,3].includes(s.cur) && Number.isFinite(s.live),
     tap(s, x, y) {
       if (s.live || x < 14 || x > 386 || y < 31 || y > 493) return;
       let b = target(s, x, y);

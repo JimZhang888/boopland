@@ -8,11 +8,11 @@
     "de": { "description": "Meide Punkte oder wage den Durchmarsch. Spiele sechs Saisonblätter, löse Endspiele und vergleiche Karten Stich für Stich." },
     "es": { "description": "Evita puntos o alcanza la luna. Juega seis repartos de temporada, resuelve finales y prueba otras cartas al repasar las bazas." },
     "pt-BR": { "description": "Evite pontos ou acerte a lua. Jogue seis rodadas da temporada, resolva finais e teste outras cartas ao rever as vazas." },
-    "vi": {"description":"Đi trốn hoặc bắn mặt trăng. Thử sáu mùa giải, giải quyết các trò chơi cuối cùng và chơi lại các trò với một lá bài khác."},
-    "tr": {"description":"Ya noktalardan kaç ya da aya ateş et. Altı sezonluk anlaşmalar deneyin, son oyunları çözün ve farklı bir kartla hileleri tekrarlayın."},
-    "id": {"description":"Menghindari poin atau menembak bulan. Coba enam musim kesepakatan, menyelesaikan akhir permainan dan bermain kembali trik dengan kartu yang berbeda."},
+    "vi": {"description":"Tránh điểm phạt hoặc gom hết bài cơ và Q bích. Luyện bài tàn, chơi mùa giải sáu ván và thử đổi lá trong từng lượt."},
+    "tr": {"description":"Ceza puanlarından kaç veya tüm kupaları ve maça kızını topla. Altı ellik sezonda yarış, oyun sonlarını çöz ve farklı bir kartın etkisini gör."},
+    "id": {"description":"Hindari poin penalti atau ambil semua kartu hati dan ratu sekop. Coba musim enam ronde, latih akhir permainan dan uji kartu lain di tiap trik."},
     "zh-TW": {"description":"和三位牌友避分、射月。練殘局，挑戰六副賽季牌，逐墩試算換張牌的結果。"},
     "ru": {"description":"Избегай штрафных очков или собери все червы и пиковую даму. Решай задачи, сыграй сезон из шести раздач и проверь, как другая карта изменила бы ход игры."},
-    "it": {"description":"Schivare punti o sparare la luna. Prova sei offerte stagionali, risolvi i finali e rigioca le prese con una carta diversa."}
+    "it": {"description":"Evita le penalità o prendi tutti i cuori e la donna di picche. Affronta una stagione di sei mani, risolvi i finali e riprova ogni presa con una carta diversa."}
   }
 }

@@ -8,11 +8,11 @@
     "de": { "description": "Erkunde vier klassische Schichten oder eine zufällige Mine. Kehre am Seil zu den Adern zurück und sammle Gewächshausrelikte und Messsiegel." },
     "es": { "description": "Excava cuatro capas clásicas o prueba una expedición con semilla. Vuelve por las cuerdas para reunir reliquias del invernadero y sellos de sondeo." },
     "pt-BR": { "description": "Escave quatro camadas clássicas ou explore uma mina gerada por semente. Volte pelas cordas e reúna relíquias da estufa e selos de pesquisa." },
-    "vi": {"description":"Đào qua bốn lớp cổ điển hoặc thử một cuộc thám hiểm hạt giống. Đi lại đường dây của anh để thu thập di vật nhà kính và khảo sát hải cẩu."},
-    "tr": {"description":"Dört klasik katmanı kaz veya bir keşif gezisi yap. Sera kalıntıları toplamak ve fokları incelemek için ip rotalarınızı tekrar takip edin."},
-    "id": {"description":"Cari melalui empat lapisan klasik atau coba ekspedisi yang ditanam. Melacak kembali rute tali Anda untuk mengumpulkan relik rumah kaca dan menyelidiki anjing laut."},
+    "vi": {"description":"Đào xuyên bốn tầng mỏ cổ điển hoặc mang nhật ký vào chuyến thám hiểm ngẫu nhiên. Theo dây trở lại vỉa quặng, thu di vật nhà kính và huy hiệu khảo sát."},
+    "tr": {"description":"Klasik madenin dört katını kaz veya günlükle rastgele bir sefere çık. İple cevher damarlarına dön, sera kalıntılarını ve keşif rozetlerini topla."},
+    "id": {"description":"Gali empat lapisan tambang klasik atau bawa jurnal dalam ekspedisi acak. Gunakan tali untuk kembali ke urat bijih, kumpulkan relik rumah kaca dan lencana survei."},
     "zh-TW": {"description":"挖通四層經典礦井，或帶上手記挑戰隨機遠征。沿繩回訪礦脈，集齊溫室遺物和勘測章。"},
-    "ru": {"description":"Прокопайте четыре классических слоя или попробуйте экспедицию с семенами. Перепроверьте маршруты веревочки, чтобы собрать реликвии теплицы и обследовать тюлени."},
-    "it": {"description":"Scava attraverso quattro strati classici o prova una spedizione seminata. Ripercorri i percorsi di corda per raccogliere i resti della serra e osservare le foche."}
+    "ru": {"description":"Прокопайте четыре яруса шахты или отправьтесь с дневником в случайную экспедицию. По верёвке возвращайтесь к жилам руды, собирайте реликвии оранжереи и значки разведки."},
+    "it": {"description":"Scava i quattro livelli della miniera classica o porta il diario in una spedizione casuale. Torna ai filoni usando le corde e trova le reliquie della serra e i distintivi di ricerca."}
   }
 }

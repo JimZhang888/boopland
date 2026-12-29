@@ -54,7 +54,7 @@ nav svg{color:#5a7050}
 #mode{margin-left:10px;background:#fff1d1;border-color:#ddbd85;color:#835a32}
 #mode svg{color:#97602f}
 #undo.prompt{border-color:#b66633;background:#fff0cb}
-dialog{background-color:#fffdf5;background-image:var(--grain);border:1.4px solid var(--edge);color:var(--ink);padding:0 20px 22px;border-radius:22px 17px 21px 18px;box-shadow:0 7px 20px #63422123;width:min(448px,94vw);max-width:calc(100vw - max(14px,env(safe-area-inset-left)) - max(14px,env(safe-area-inset-right)));max-height:90vh;max-height:calc(100dvh - max(14px,env(safe-area-inset-top)) - max(14px,env(safe-area-inset-bottom)));overscroll-behavior:contain}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background-color:#fffdf5;background-image:var(--grain);border:1.4px solid var(--edge);color:var(--ink);padding:0 20px 22px;border-radius:22px 17px 21px 18px;box-shadow:0 7px 20px #63422123;width:min(448px,94vw);max-width:min(calc(100vw - max(14px,env(safe-area-inset-left)) - max(14px,env(safe-area-inset-right))),100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);max-height:90vh;max-height:calc(100dvh - max(14px,env(safe-area-inset-top)) - max(14px,env(safe-area-inset-bottom)));overscroll-behavior:contain}
 dialog::backdrop{background:#49412e40}
 .dialogTop{padding-top:8px;position:sticky;top:0;z-index:1;background-color:#fbf8ee;background-image:var(--grain);margin:0 -8px 7px}
 h2{font-size:clamp(20px,3vw,25px)}
@@ -77,7 +77,7 @@ h2{font-size:clamp(20px,3vw,25px)}
 .demo{gap:12px;text-align:left;font-size:15px;line-height:1.52;padding:9px 0;border-top:1px dashed #dacdb5}
 .demo canvas{width:29%;height:auto}
 @media (hover:hover){
- button:not(:disabled):not(#rows button):hover,a:hover{transform:translateY(-2px);color:#975435}
+ button:not(:disabled):not(#rows button):hover,a:hover{color:#975435}
  button.primary:hover{color:white!important;background:#547247}
 }
 button:not(:disabled):active,a:active{transform:scale(.96)}

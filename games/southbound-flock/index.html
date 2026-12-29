@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="southbound.title">候鸟南飞</title>
-<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="6"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="../../assets/game-paper.css">
-<link rel="stylesheet" href="flock.css">
+<link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
+<link rel="stylesheet" href="flock.css?v=04f26ddcc563">
 <svg id="colors" width="0" height="0" aria-hidden="true"></svg>
 <main>
 <header class="topbar">
@@ -20,7 +20,7 @@
 </header>
 <section id="field">
 <div id="breeze"></div>
-<div id="formation"></div>
+<div id="formation" data-drag-input="click"></div>
 </section>
 <aside>
 <div id="progress"><div id="status"></div><div id="track"></div></div>
@@ -38,10 +38,10 @@
 <div id="bar"><h2 id="heading"></h2><button id="close" data-i18n-label="southbound.close"></button></div>
 <div id="page"></div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="words.js?v=22b36c159214"></script>
 <script src="flight.js"></script>
 <script src="art.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=7851b171de1b"></script>
 </body>
 </html>

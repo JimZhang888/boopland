@@ -9,14 +9,27 @@
     const d=new Date();
     return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
   }
+  if(!window.BooplandProgress||!window.BooplandBook)return;
+  let unsaved=false;
+  const archive=window.BooplandBook({pages:['runs'],records:{stamps:'max'},merge:trimDaily});
+  function trimDaily(data,other){
+    const today=currentDaily();
+    if(typeof data.last==='string'&&data.last.startsWith('d')&&other?.last===today)data.last=today;
+    for(const k of Object.keys(data.runs))if(k.startsWith('d')&&k!==today&&k!==data.last)delete data.runs[k];
+  }
   function read(){
     try{
-      const a=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storeKey));
+      const a=JSON.parse(archive.getItem(storeKey));
       if(a && a.runs && typeof a.runs==='object' && a.stamps && typeof a.stamps==='object')return a;
-    }catch{}
+    }catch{unsaved=true}
     return {last:1,stamps:{},runs:{}};
   }
   const save=read();
+  function readPages(){
+    if(unsaved)return;
+    const latest=read();
+    if(!unsaved){save.runs=latest.runs;save.stamps=latest.stamps;}
+  }
   const currentDaily=()=>'d'+day();
   let id, puzzle, plots, undo, hinted, won, page, panel, hint, hover, burst, flash, timer, frame;
   let drag,anchor,focus,keyboard=false,selected=0,started;
@@ -35,8 +48,8 @@
     save.last=id;
     save.runs[id]={ids:plots.map(r=>r.id),undo,hinted};
     if(won)save.stamps[id]=Math.max(save.stamps[id]||0,hinted?1:2);
-    for(const k of Object.keys(save.runs))if(k.startsWith('d')&&k!==currentDaily()&&k!==id)delete save.runs[k];
-    try {(window.BooplandFeed?.storage ?? localStorage).setItem(storeKey,JSON.stringify(save))}catch{}
+    trimDaily(save);
+    try {archive.setItem(storeKey,JSON.stringify(save));unsaved=false}catch{unsaved=true}
   }
   function restore(ids){
     const used=new Set(),list=[];
@@ -49,6 +62,7 @@
     return list;
   }
   function start(k,reset=false){
+    if(!reset)readPages();
     cancelInput();clearFlash();
     id=k;started=performance.now();hint=null;burst=null;focus=null;selected=0;
     const seed=normal(id)?id-1:Number(k.slice(1));
@@ -106,7 +120,8 @@
   }
   function refresh(){
     $('main').classList.toggle('won',won);
-    $('#level').textContent=normal(id)?t('level',{n:id}):t('daily');
+    $('#level').textContent=normal(id)?t('level',{n:id}):id===currentDaily()?t('daily'):
+      new Date(Number(id.slice(1))*86400000).toLocaleDateString(BooplandI18n.language,{timeZone:'UTC',month:'numeric',day:'numeric'});
     $('#number').textContent=plots.length+' / '+puzzle.clues.length;
     $('#bar i').style.width=100*puzzle.filled(plots).size/puzzle.n**2+'%';
     $('#undo').disabled=!undo.length&&anchor==null&&!hint;
@@ -218,6 +233,7 @@
   board.addEventListener('focus',()=>{if(!won){keyboard=true;focus=selected;render()}});
   board.addEventListener('blur',()=>{focus=null;keyboard=false;render()});
   board.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
     if(won||drag)return;
     const n=puzzle.n;
     let x=selected%n,y=Math.floor(selected/n);
@@ -237,7 +253,7 @@
   document.addEventListener('keydown',e=>{
     if(dialog.open||won||e.altKey)return;
     if(e.key==='Escape'){cancelInput();hint=null;clearFlash();refresh()}
-    if(e.key.toLowerCase()==='z'){e.preventDefault();takeBack()}
+    if(!e.shiftKey&&e.key.toLowerCase()==='z'){e.preventDefault();takeBack()}
   });
 
   function fillBook(){
@@ -271,6 +287,7 @@
     $('footer span:last-child').textContent=gardenLevels.filter((_,i)=>save.stamps[i+1]===2).length+' / 72';
   }
   function openBook(which){
+    if(which==='picker')readPages();
     panel=which;cancelInput();clearFlash();
     page=normal(id)?Math.floor((id-1)/12):0;
     fillBook();dialog.showModal();dialog.scrollTop=0;
@@ -318,6 +335,10 @@
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden)interrupt({});
     else{if(dialog.open)fillBook();refresh()}
+  });
+  window.BooplandDay?.onChange(()=>{
+    if(dialog.open&&panel==='picker'){readPages();fillBook();}
+    refresh();
   });
   window.addEventListener('boopland:languagechange',()=>{
     if(dialog.open)fillBook();refresh();

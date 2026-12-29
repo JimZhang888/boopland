@@ -22,22 +22,22 @@
       "description": "Suba escadas e cave para despistar guardas em 40 ruínas. Cristais azuis mantêm as saídas abertas por mais tempo."
     },
     "vi": {
-      "description": "Lên, đào và tránh lính gác trong 40 tàn tích. Đường đi cho tinh thể xanh để giữ các lối ra mở lâu hơn."
+      "description": "Leo thang, đào hố và lách qua lính gác trong 40 phế tích. Đi đường vòng nhặt pha lê xanh để có thêm vài giây tới cổng ra."
     },
     "tr": {
-      "description": "40 harabe içinde tırman, kaz ve bekçilerden kaç. Mavi kristaller için bir yol. Zamanlı çıkışları daha uzun süre açık tutmak için."
+      "description": "40 harabede merdivenlere tırman, çukur kaz ve muhafızları atlat. Çıkış süresini uzatmak için yolunu değiştirip mavi kristalleri topla."
     },
     "id": {
-      "description": "Mendaki, menggali dan menghindari penjaga di 40 reruntuhan. Penggantian kristal biru untuk menjaga keluaran terjadwal terbuka lebih lama."
+      "description": "Naiki tangga, gali lubang, dan hindari penjaga di 40 reruntuhan. Putar jalan untuk mengambil kristal biru dan menambah waktu menuju pintu keluar."
     },
     "zh-TW": {
       "description": "攀梯挖洞，繞過守衛。闖過四十座遺蹟，繞路取藍晶，為限時出口多爭幾秒。"
     },
     "ru": {
-      "description": "Поднимайтесь, копайте и уклоняйтесь от охранников в 40 руинах. Обход для синих кристаллов, чтобы держать таймер выходов открытыми дольше."
+      "description": "В 40 руинах лазайте по лестницам, копайте ямы и обходите стражу. Сворачивайте за синими кристаллами, чтобы получить ещё несколько секунд до закрытия выхода."
     },
     "it": {
-      "description": "Arrampicati, scava e schiva le guardie in 40 rovine. Deviazione per cristalli blu per mantenere le uscite cronometrate aperte più a lungo."
+      "description": "Sali le scale, scava buche ed evita le guardie in 40 rovine. Fai una deviazione per i cristalli blu e guadagna qualche secondo per raggiungere l’uscita."
     }
   },
   "description": "攀梯挖洞，绕过守卫。闯过四十座遗迹，绕路取蓝晶，为限时出口多争几秒。"

@@ -35,15 +35,15 @@
     },
     "vi": {
       "title": "Hầm ngục thành giấy",
-      "description": "Khám phá mười lăm tầng giấy, đọc các cuộc tấn công của kẻ thù, và sử dụng thiết bị, thuốc và lửa trại để đánh bại Origami King."
+      "description": "Mang đèn xuống 15 tầng thành giấy, tránh các ô sắp bị đánh. Dùng trang bị, thuốc và lửa trại để hạ Vua giấy gấp."
     },
     "tr": {
       "title": "Kâğıt zindan",
-      "description": "On beş kâğıt katını keşfedin, düşman saldırılarını okuyun ve Origami Kralı'nı yenmek için ekipman, içkiler ve kamp ateşlerini kullanın."
+      "description": "Fenerinle kâğıt şehrin 15 katına in. İşaretlenen saldırılardan kaç, donanım, iksir ve kamp ateşleriyle Origami kralını yen."
     },
     "id": {
       "title": "Penjara Kota Kertas",
-      "description": "Menjelajahi lima belas lantai kertas, membaca serangan musuh, dan menggunakan peralatan, ramuan dan api unggun untuk mengalahkan Origami King."
+      "description": "Bawa lentera menjelajahi 15 lantai kota kertas. Hindari serangan yang ditandai, manfaatkan perlengkapan, ramuan, dan api unggun untuk menaklukkan Raja origami."
     },
     "zh-TW": {
       "title": "紙城地牢",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Бумажное подземелье",
-      "description": "Исследуйте пятнадцать бумажных этажей, прочитайте атаки врагов и используйте снаряжение, зелья и костры, чтобы победить Короля Оригами."
+      "description": "Спуститесь с фонарём на 15 этажей бумажного города. Уходите из отмеченных зон удара, используйте снаряжение, зелья и костры, чтобы одолеть короля оригами."
     },
     "it": {
       "title": "Segrete di carta",
-      "description": "Esplora quindici pavimenti di carta, leggi gli attacchi nemici e usa attrezzi, pozioni e fuochi da campo per sconfiggere il Re Origami."
+      "description": "Scendi con la lanterna per 15 piani nella città di carta. Schiva gli attacchi segnalati e usa equipaggiamento, pozioni e falò per battere il re degli origami."
     }
   },
   "cover": "./games/dungeon-expedition/cover-play.webp"

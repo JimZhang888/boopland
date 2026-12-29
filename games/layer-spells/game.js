@@ -124,6 +124,15 @@
   const finish = (view) => Ink.mount(rules, { describe: (n) => (n === -99 ? '×' : String(n)), ...view });
   // A recipe code is an inventory, not executable data. Validate all counts, then solve it.
   const recipe = {
+    control(v, key, label) {
+      const i = +key, word = k => label('spell', k);
+      if (i < 8) return [word(3) + ' ' + (i + 1) + ' · ' + word(v.layers[i])];
+      if (i < 14) return [word(4) + ' ' + (i - 9) + ' · ' + label('heart', 0) + ' ' + v.crew[i - 10][0]];
+      if (i < 24) return [word(4) + ' ' + (i - 19) + ' · ' + word(5), !!v.crew[i - 20][1]];
+      if (i === 34) return [word(6), !!v.wind];
+      const full = [v.layers.length <= 4, v.layers.length >= 8, v.crew.length <= 2, v.crew.length >= 4];
+      return [word(i % 2 ? 7 : 8) + ' · ' + word(i < 32 ? 3 : 4), undefined, full[i - 30]];
+    },
     height: 296,
     open(code, strict) {
       if (/^B[012]{4,8}:[1-8]{2,4}:[01]{2,4}:[01]$/.test(code)) {
@@ -219,6 +228,18 @@
         pen(0, 36, after != null ? hp + ' → ' + after : hp, 18, after != null && after < hp ? R : J),
       z,
     );
+  const castNote = (s, post) => {
+    const spell = post.act;
+    // The front after rotation need not be the enemy we just hit.
+    if (!spell.includes('0')) {
+      const hits = s.crew.filter(([hp, , id]) => post.crew.find(e => e[2] === id)?.[0] !== hp);
+      if (!hits.length) return T('shielded');
+      if ((spell === '11' || spell === '12') && s.crew.slice(0, 2).some(e => e[1]))
+        return T('partlyShielded');
+    }
+    const chain = s.wet && (spell === '1' || spell === '11');
+    return T('spell' + spell + (chain ? 'Wet' : ''));
+  };
   const draw = (s, { selected, tool, fx }) => {
     const m = fx?.m ?? selected,
       post = m != null ? rules.apply(s, m) : null;
@@ -312,9 +333,10 @@
       art,
       h: 420,
       count: T('step') + ' ' + v.steps + '/' + v.turns,
-      buttons: tool('clear', T('select')) + tool('ok', T('confirm'), post ? 'strong' : ''),
-      note:
-        m == null ? T(s.ember ? 'rekindle' : dual ? 'trialTip' : 'quick') : T('spell' + rules.spell(s, m)),
+      buttons:
+        tool('clear', T('select'), '', selected == null) +
+        tool('ok', T('confirm'), 'strong', !post),
+      note: post ? castNote(s, post) : T(s.ember ? 'rekindle' : dual ? 'trialTip' : 'quick'),
     };
   };
   finish({
@@ -324,7 +346,7 @@
     select(s, m, a) {
       return m === 'ok' && a != null ? { move: a } : { selected: typeof m === 'number' ? m : null };
     },
-    animate: (s, u, m) => [{ m, ms: 265, text: T('spell' + u.act) }],
+    animate: (s, u, m) => [{ m, ms: 265, text: castNote(s, u) }],
     value: (s) => -s.steps,
     tutorial: () =>
       flask(68, 73, '012', 0.64) +

@@ -9,12 +9,12 @@ JoyPlay.words(
     'Hamsterkirmes|Münzen|Triff den Stern dreimal für einen Preisschauer.|Ziele hinter einen Preis, wenn die Platte zurückfährt. Münze 10 Punkte, Plüschtier 50. Ein Kern bringt 25 und wirft zwei Münzen ein, falls du noch welche hast.',
     'Fichas del hámster|Fichas|Apunta a la estrella. ¡Tres aciertos traen premios!|Apunta detrás del premio al retroceder la pala. Cada moneda vale 10, cada juguete 50. La semilla vale 25 y suelta dos monedas si te quedan fichas.',
     'Fichas do hamster|Fichas|Mire na estrela. Três acertos trazem prêmios!|Mire atrás do prêmio quando a placa recuar. Cada moeda vale 10, cada brinquedo 50. A semente vale 25 e solta duas moedas se ainda tiver fichas.',
-    "Máy đẩy xu hamster|Mã|Đưa nó xuống. Ba lần đánh sẽ có giải thưởng.|Nhắm sau một giải thưởng khi giá đỡ trượt về phía sau. Các đồng xu chân kiếm được 10, đồ chơi 50. một hạt giống kiếm được 25 và rơi hai đồng xu nếu bạn vẫn còn token.",
-    "Hamsterin jetonları|Tokenler|Yıldız hareketi. Üç isabet ödül getirir.|Raf geri çekilirken ödülün arkasını hedefle. Pençeler 10, oyuncaklar 50, tohum 25 ve hala jeton varsa iki tane para bırakır.",
-    "Mesin Koin Hamster|Token|Drop pada bintang bergerak. Tiga hits membawa hadiah.|Arahkan di belakang hadiah sebagai rak menyentuh kembali. Koin kaki mendapatkan 10, mainan 50, benih mendapatkan 25 dan jatuh dua koin jika Anda masih memiliki token.",
+    "Máy đẩy xu hamster|Xu còn lại|Thả xu trúng sao ba lần để nhận thú bông!|Khi bàn đẩy lùi lại, thả xu ngay sau quà. Xu dấu chân rơi được 10 điểm, thú bông 50. Hạt hướng dương được 25 điểm và thả thêm hai xu nếu bạn còn lượt.",
+    "Hamsterin jetonları|Kalan jeton|Yıldızı üç kez jetonla vur, oyuncak kazan!|İtici geri çekilince ödülün arkasına nişan al. Düşen patili jeton 10, oyuncak 50 puan verir. Çekirdek 25 puan kazandırır ve jetonun kaldıysa iki jeton daha düşürür.",
+    "Mesin Koin Hamster|Sisa koin|Bidik bintang dengan koin. Tiga kali kena dapat boneka!|Saat pendorong mundur, bidik tepat di belakang hadiah. Koin jejak kaki bernilai 10 poin, boneka 50. Kuaci bernilai 25 dan menjatuhkan dua koin lagi jika koinmu masih tersisa.",
     "倉鼠推幣機|剩餘投幣|瞄準星星投幣，集滿三顆送玩偶！|趁推板退回時，瞄準獎品後方。推下爪印幣得 10 分，玩偶得 50 分。瓜子值 25 分，還有餘幣時會再撒兩枚。",
-    "Монетки хомяка|Токены|Падение на движущуюся звезду. Три попадания приносят призы.|Прицелитесь за призом, когда полка скользит назад. Монеты лапок дают 10, игрушек 50. Семена дают 25 и падают две монеты, если у вас еще есть жетоны.",
-    "Monete del criceto|Token|Goccia sulla stella mobile. Tre colpi portano premi.|Mira dietro un premio mentre lo scaffale scivola indietro. Le monete di zampa guadagnano 10, giocattoli 50. un seme guadagna 25 e lascia cadere due monete se hai ancora gettoni."
+    "Монетки хомяка|Жетоны|Попади монеткой в звезду трижды и получи игрушку!|Когда платформа отходит, бросай за приз. За монету с лапкой получишь 10 очков, за игрушку 50. Семечко даёт 25 очков и роняет ещё две монеты, если остались жетоны.",
+    "Monete del criceto|Gettoni|Mira alla stella con la moneta. Tre centri e vinci un peluche!|Mira dietro al premio quando la piastra arretra. Una moneta con la zampa vale 10 punti, un peluche 50. Un seme vale 25 punti e fa cadere altre due monete se hai ancora gettoni."
   ],
   [
     '奖励雨|对准移动的星星投币，集齐三颗就会落下三枚币和一只玩偶。',
@@ -25,11 +25,11 @@ JoyPlay.words(
     'Preisschauer|Triff den beweglichen Stern dreimal für drei Münzen und ein Kuscheltier.',
     'Lluvias de premios|Acierta tres veces en la estrella móvil para soltar tres monedas y un juguete.',
     'Chuvas de prêmios|Acerte a estrela móvel três vezes para soltar três moedas e um brinquedo.',
-    "Mưa quà|Nhắm vào ngôi sao đang di chuyển. Bắn trúng ba lần để nhận ba xu và một món đồ chơi.",
-    "Ödüller yağıyor|Hareket eden yıldızı hedef al. Üç vuruşla üç para ve bir oyuncak düşer.",
-    "Hujan hadiah|Bidik bintang yang bergerak. Tiga kali kena, tiga koin dan satu mainan akan jatuh.",
+    "Mưa quà|Nhắm vào ngôi sao đang di chuyển. Trúng 3 lần sẽ rơi 3 xu và một thú bông.",
+    "Ödüller yağıyor|Hareketli yıldızı hedefle. Üç isabette üç jeton ve bir oyuncak düşer.",
+    "Hujan hadiah|Bidik bintang bergerak. Setelah tiga kali kena, tiga koin dan satu boneka jatuh.",
     "獎勵雨|對準移動的星星投幣，集齊三顆就會落下三枚幣和一隻玩偶。",
     "Дождь призов|Целься в движущуюся звезду. За три попадания выпадут три монеты и игрушка.",
-    "Pioggia di premi|Mira alla stella in movimento. Colpiscila tre volte per far cadere tre monete e un giocattolo."
+    "Pioggia di premi|Mira alla stella in movimento. Colpiscila tre volte per far cadere tre monete e un peluche."
   ]
 );

@@ -6,7 +6,7 @@ button,a{position:relative;display:inline-flex;align-items:center;justify-conten
 svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 :focus-visible{outline:3px dashed #547f73;outline-offset:1px}
 button:disabled{opacity:.44;cursor:default}
-@media(hover:hover){button:enabled:hover,a:hover{background-color:#8b754519;transform:translateY(-2px)}}
+@media(hover:hover){button:enabled:hover,a:hover{background-color:#8b754519;}}
 button:enabled:active,a:active{transform:scale(.96)}
 header,.row{display:flex;justify-content:space-between;align-items:center}
 header{font-size:15px;color:#66624e;border-bottom:1px solid #91724933}
@@ -41,8 +41,9 @@ footer{text-align:center;margin-bottom:clamp(2px,3vh,32px)}
 #meter{position:relative;width:clamp(78px,22vw,127px);height:25px;background:#ded9ca;border:1.7px solid #8e7057;border-radius:6px;transform:rotate(-2deg);box-shadow:inset 0 -3px #70442717}
 #meter i{display:block;background:#ec977f;height:100%;width:100%;border-radius:4px;box-shadow:inset 0 3px #ffffff49,inset 0 -4px #b9583c4d}
 #meter:before{content:"";position:absolute;inset:-3px auto -3px -1px;width:28%;border:1.7px solid #766446;border-radius:4px 2px 2px 4px;background:linear-gradient(90deg,#639b93 10%,#f4d7a6 11% 14%,#639b93 15% 85%,#f4d7a6 86% 89%,#639b93 90%);box-shadow:inset 0 -4px #37646266}
-#meter:after{content:"✦";position:absolute;top:50%;left:14%;transform:translate(-50%,-50%);font:16px Georgia;color:#ffedae}
-dialog{width:min(435px,96vw);max-height:93dvh;border:1.5px solid;border-radius:20px 18px;padding:14px 20px;color:inherit;overscroll-behavior:contain}
+#meter:after{content:attr(aria-valuenow) "%";position:absolute;inset:0 0 0 28%;display:grid;place-items:center;font:700 13px/1 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:#49352c;text-shadow:0 1px #fff9e97a}
+#meter.gold:before{content:"★";display:grid;place-items:center;font:14px/1 Georgia;color:#fff4b5;text-shadow:0 1px #544939}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);width:min(435px,96vw);max-height:min(93dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);border:1.5px solid;border-radius:20px 18px;padding:14px 20px;color:inherit;overscroll-behavior:contain}
 dialog h2{font-size:24px}
 #close{font-size:30px}
 #pages{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:12px 0}
@@ -72,7 +73,7 @@ dialog h2{font-size:24px}
 
 #paper:after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--grain);background-size:182px;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 51% 50%,#000 62%,transparent 99%);opacity:.67}
 #hint[aria-pressed=true]{outline:2px solid #adc097}
-#meter.empty{opacity:.55}
+#meter.empty{border-color:#9b452c;background:#f8d2be}
 
 
 
@@ -82,4 +83,4 @@ dialog h2{font-size:24px}
 #pages canvas{pointer-events:none;position:absolute;top:6%;height:94%;object-fit:contain;z-index:-1}
 @media(max-height:510px){#pages button{min-height:44px}#pages .filled{font-size:12px}}
 @media(max-width:360px){#pages .filled{font-size:11px}}
-
+:root:lang(vi) :is(h1, h2, #note) { font-family: "Palatino Linotype", "Times New Roman", serif; }

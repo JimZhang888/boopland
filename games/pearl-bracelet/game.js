@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const localProgress = window.BooplandProgress({collection:{field:'works', limit:48, id:w=>w.charm+'/'+w.pearls.join('.'), valid:w=>valid(w)}});
   const $ = id => document.getElementById(id);
   const canvas=$('scene'), ctx=canvas.getContext('2d'), album=$('album');
   const A=Nacre, feed=window.BooplandFeed, i18n=window.BooplandI18n;
@@ -35,16 +36,16 @@
   }
   let storage, saved, permanent=!feed;
   try {
-    storage=feed?.storage??localStorage;
+    storage=feed?.storage??localProgress;
     saved=JSON.parse(storage.getItem(key));
   }catch {if(!storage) permanent=false}
   const works=Array.isArray(saved?.works)?saved.works.filter(valid).slice(0,capacity):[];
   let s=validDraft(saved?.draft)?saved.draft:fresh(feed?.pick(palettes.length)??0);
   let sound=saved?.sound!==false, view=null, page=0;
   let saveTimer;
-  function save() {
+  function save(setting) {
     clearTimeout(saveTimer);
-    try {storage.setItem(key,JSON.stringify({works,draft:s,sound}))}
+    try {storage.setItem(key,JSON.stringify({works,draft:s,sound}),setting);permanent=!feed;}
     catch {permanent=false}
   }
   function later() {clearTimeout(saveTimer); saveTimer=setTimeout(save,160)}
@@ -96,7 +97,7 @@
     $('sound').setAttribute('aria-label',name); $('sound').title=name;
     $('sound').setAttribute('aria-pressed',String(sound));
   }
-  $('sound').onclick=()=>{sound=!sound; audioLabel(); activate(); tap(); save()};
+  $('sound').onclick=()=>{sound=!sound; audioLabel(); activate(); tap(); save('sound')};
 
   // All pointer coordinates, including fast strokes, are mapped into the same 520 x 490 drawing.
   let width,height,ratio,scale,cx,top;
@@ -301,7 +302,7 @@
         view=works[i]; album.close(); resetArt(); sync(); canvas.focus({preventScroll:true});
       };
     }
-    $('note').textContent=!works.length?t('empty'):permanent?t('recent',{n:capacity}):feed?.saveNote||t('temporary');
+    $('note').textContent=!works.length?[t('empty'),(feed??window.BooplandStorage)?.saveNote].filter(Boolean).join(' · '):permanent?t('recent',{n:capacity}):feed?.saveNote||t('temporary');
     $('page').textContent=(page+1)+' / '+pages;
     $('prev').disabled=!page; $('next').disabled=page>=pages-1;
     $('pager').hidden=pages<2;
@@ -553,6 +554,7 @@
   }
   for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,release);
   canvas.addEventListener('keydown',ev=>{
+    if(ev.altKey||ev.ctrlKey||ev.metaKey)return;
     const dir=['ArrowRight','ArrowDown'].includes(ev.key)?1:['ArrowLeft','ArrowUp'].includes(ev.key)?-1:0;
     if(!dir&&!['Enter',' '].includes(ev.key))return;
     ev.preventDefault(); activate();
@@ -570,7 +572,7 @@
       else {const b=position(focus>=0?focus:i); collect(b,b)}
     } else if(p===3) {
       if(dir)$('options').children[(s.charm+dir+6)%6].click();
-      else finish();
+      else if(!ev.repeat)finish();
     } else {
       angle+=(dir||1)*tau/count; swingSpeed=4; tap(930);
     }

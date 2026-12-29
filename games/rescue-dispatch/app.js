@@ -22,7 +22,7 @@
     corrupted = false;
     state = E.createGame(daily ? dateSeed() : undefined, daily);
     try {
-      const raw = memory.get(key) || localStorage.getItem(key);
+      const raw = !saveAvailable && memory.has(key) ? memory.get(key) : (window.BooplandStorage ?? localStorage).getItem(key);
       if (raw) {
         const restored = E.restore(raw);
         if (!restored || restored.daily !== daily) corrupted = true;
@@ -70,8 +70,9 @@
     if (state.phase === 'ready') openModal('welcome');
     else if (state.phase !== 'playing') openModal(state.phase);
   }
+  const pastDaily = () => state.daily && state.seed !== dateSeed();
   function modeSwitch() {
-    return `<button class="switch" data-mode>${icon(state.daily?'book':'sun',38)}<span><b>${esc(t(state.daily?'campaign':'daily'))} ›</b><small>${esc(t('separate'))}</small></span></button>`;
+    return `<button class="switch" data-mode>${icon(state.daily?'book':'sun',38)}<span><b>${esc(t(state.daily?'campaign':'daily'))} ›</b><small>${esc(pastDaily() ? state.seed+' · '+I.t('common.sessionOnly') : t('separate'))}</small></span></button>`;
   }
   const portrait = id => {
     const i = E.HEROES.findIndex(h => h.id === id);
@@ -79,9 +80,10 @@
     return '<span class="portrait" aria-hidden="true" style="background-position:' + position + '"></span>';
   };
   function persist() {
+    if (pastDaily()) return;
     try {
       const key = state.daily ? dailyKey : STORE, raw = E.serialize(state);
-      memory.set(key,raw); localStorage.setItem(key,raw); saveAvailable = true; }
+      memory.set(key,raw); (window.BooplandStorage ?? localStorage).setItem(key,raw); saveAvailable = true; }
     catch { saveAvailable = false; }
   }
   function act(action) {
@@ -353,7 +355,7 @@
     const b = event.target.closest('button');
     if (!b || b.disabled) return;
     const d = b.dataset;
-    if ('mode' in d) { persist(); load(!state.daily); startView(); }
+    if ('mode' in d) { load(!state.daily); startView(); }
     if ('retry' in d) openModal('retry');
     if ('help' in d) openModal('help');
     if ('extend' in d) openModal('extend');
@@ -392,9 +394,10 @@
   });
   $('help').addEventListener('click', () => openModal('help')); $('details').addEventListener('click', () => openModal('details'));
   $('mission-info').addEventListener('click', () => openModal('details'));
-  $('mission-info').addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openModal('details'); } });
+  $('mission-info').addEventListener('keydown', event => { if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return; if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openModal('details'); } });
   $('restart').addEventListener('click', () => openModal('restart')); $('modal-close').addEventListener('click', closeModal);
   document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
     if (event.key === 'Escape' && modal) { event.preventDefault(); closeModal(); }
     else if (event.key === 'Escape' && !modal) openModal('pause');
     if (event.key === 'Tab' && modal) {
@@ -404,8 +407,14 @@
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
   });
+  window.BooplandDay?.onChange(() => {
+    if (state.daily && state.phase === 'ready') {
+      load(true);
+      if (modal === 'welcome') startView(); else render();
+    } else if (state.daily && modal === 'pause') openModal('pause');
+  });
   window.addEventListener('boopland:languagechange', () => { render(); if (modal) openModal(modal); });
-  window.addEventListener('pagehide', persist);
+  // Successful commands already saved their revision. Never replace a newer tab on exit.
   Object.defineProperty(window, 'DispatchGame', { value: Object.freeze({ getState: () => JSON.parse(JSON.stringify(state)), get storageKey() { return state.daily ? dailyKey : STORE; } }) });
   render();
   if (state.phase === 'ready') openModal('welcome');

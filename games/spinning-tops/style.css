@@ -93,3 +93,14 @@ aside,#setup,#outcome,#battle{gap:4px}
 #models canvas,.medals canvas{object-fit:contain}
 @media(max-height:390px),(max-height:630px) and (max-width:760px){#plot{display:none}}
 @media(prefers-reduced-motion:reduce){button,a{transition:none}}
+:root:is(:lang(ru), :lang(fr), :lang(es)){--brush:Georgia,serif}
+:root:lang(vi) { --brush: "Palatino Linotype", "Times New Roman", serif; }
+
+/* Keep the heading and close control reachable on short screens. */
+#content{grid-auto-rows:max-content}
+dialog[open]{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+dialog[open] > header{flex:none}
+dialog[open] > #content{min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:6px;margin:0 -4px -4px;padding-inline:4px;padding-bottom:4px}
+@media(max-height:560px) and (orientation:landscape){
+  #models:lang(it){grid-template-columns:repeat(3,minmax(0,1fr)) minmax(5.25em,1fr)}
+}

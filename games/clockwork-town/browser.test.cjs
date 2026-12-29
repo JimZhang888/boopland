@@ -170,8 +170,12 @@ async function main(){
     await c.size(1280,720);
     const expected=await c.val(()=>window.GAME_LIST.map((g,i)=>({...g,i})).sort((a,b)=>(Number.isFinite(b.compositeScore)?b.compositeScore:-Infinity)-(Number.isFinite(a.compositeScore)?a.compositeScore:-Infinity)||a.i-b.i).map(g=>g.path));
     const townRank=expected.indexOf('./games/clockwork-town/index.html')+1,pages=Math.ceil(expected.length/12);
+    // Page zero is a curated view, not part of the ranked catalogue.
+    const pageIndex=()=>c.val(()=>Number(document.querySelector('.pagination-top .page-select').value));
+    if(await pageIndex()===0)await c.click('.pagination-top .page-next');
     const listed=[];
     for(let page=1;page<=pages;page++){
+      assert.equal(await pageIndex(),page);
       listed.push(...await c.val(()=>[...document.querySelectorAll('.game-card')].map(a=>new URL(a.href).pathname.replace('/preview/','./'))));
       if(page===Math.ceil(townRank/12)){assert.equal(listed.indexOf('./games/clockwork-town/index.html')+1,townRank);await c.val(()=>document.querySelector('a[href*="clockwork-town/index.html"]').scrollIntoView({block:'center'}));await shot('lobby-rank-'+townRank);}
       if(page<pages)await c.click('.pagination-top .page-next');
@@ -192,7 +196,7 @@ async function main(){
   }catch(error){result.failure=error.stack;try{const data=await c.call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(output,'failure.png'),Buffer.from(data.data,'base64'));}catch{}throw error;}
   finally{
     fs.writeFileSync(path.join(output,'browser-results.json'),JSON.stringify(result,null,2));
-    if(server)await new Promise(resolve=>server.close(resolve));
+    if(server){server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
     try{await c.call('Browser.close');}catch{}if(child.exitCode===null)await Promise.race([new Promise(resolve=>child.once('exit',resolve)),sleep(3000)]);if(child.exitCode===null)child.kill();
     // Remove only the disposable profile created by this test inside its own directory.
     if(path.dirname(path.resolve(profile))===path.resolve(__dirname)&&path.basename(profile).startsWith('.browser-profile-'))fs.rmSync(profile,{recursive:true,force:true,maxRetries:8,retryDelay:200});

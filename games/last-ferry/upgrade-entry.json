@@ -8,11 +8,11 @@
     "de": { "description": "Achte auf die Gezeiten, wähle die Ruderer und spare Öl für die Rückfahrt. Finde den kürzesten Weg an 30 Fährstellen und im Tagesrätsel." },
     "es": { "description": "Calcula la marea, elige quién rema y guarda aceite para la vuelta. Busca la ruta más corta en 30 pasos y un reto diario." },
     "pt-BR": { "description": "Observe a maré, escolha quem rema e guarde óleo para a volta. Ache a rota mais curta em 30 travessias e no desafio diário." },
-    "vi": {"description":"Đọc thủy triều, chọn một người chèo thuyền và tiết kiệm dầu cho chuyến trở về. Tìm đường ngắn nhất ở 30 ngã tư và trong một câu đố hàng ngày."},
-    "tr": {"description":"Gelgitleri oku, kürekçi seç ve dönüş için yakıt biriktir. Günlük bir puzzle'da 30 geçişte en kısa yolu bul."},
-    "id": {"description":"Baca pasang surut, pilih dayung dan simpan minyak untuk pulang. Cari rute terpendek di 30 persimpangan dan dalam teka-teki sehari-hari."},
+    "vi": {"description":"Xem thủy triều, chọn người chèo đò và chừa dầu đèn cho lượt về. Tìm đường ngắn nhất tại 30 bến đò và trong chuyến đò mỗi ngày."},
+    "tr": {"description":"Gelgitlere bak, kürekçiyi seç ve dönüşe lamba yağı ayır. 30 iskelede ve günün seferinde en kısa rotayı bul."},
+    "id": {"description":"Amati pasang surut, pilih pendayung dan sisakan minyak lampu untuk perjalanan pulang. Cari rute terpendek di 30 penyeberangan dan misi harian."},
     "zh-TW": {"description":"看潮汐，選掌舵人，給回程留點燈油。三十處渡口和每日一渡，等你找出最短航線。"},
-    "ru": {"description":"Читайте прилив, выбирайте гребца и сохраняйте масло для возвращения. Найти кратчайший маршрут на 30 пересечениях и в ежедневной головоломке."},
-    "it": {"description":"Leggere la marea, scegliere un vogatore e risparmiare l'olio per il ritorno. Trova il percorso più breve a 30 incroci e in un puzzle giornaliero."}
+    "ru": {"description":"Следите за приливом, выбирайте гребца и оставляйте масло в фонаре на обратный путь. Найдите кратчайший маршрут на 30 переправах и в задаче дня."},
+    "it": {"description":"Controlla la marea, scegli chi rema e conserva un po’ d’olio per la lampada al ritorno. Trova la via più breve in 30 traversate e nella sfida del giorno."}
   }
 }

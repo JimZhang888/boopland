@@ -40,10 +40,11 @@
   const coord=i=>String.fromCharCode(65+i%game.n)+(game.n-Math.floor(i/game.n));
   const cardText=m=>suit(m.c)+' · '+coord(m.to);
   const saveLabel=()=>feed?.saveNote||t(saved?'saved':'volatile');
-  function save(){
+  function save(setting){
+    if(!setting&&mode==='daily'&&day!==pickDay())return;
     const current={mode,index,day,moves:moves.map(m=>m.to),assisted};
     try {
-      (feed?.storage??localProgress).setItem(storageKey,JSON.stringify({...memory,current}));
+      (feed?.storage??localProgress).setItem(storageKey,JSON.stringify({...memory,current}),setting);
       saved=true;
     } catch { saved=false; }
   }
@@ -69,8 +70,8 @@
     try {
       const data=JSON.parse((feed?.storage??localProgress).getItem(storageKey));
       if(data) {
-        if(Array.isArray(data.progress)&&data.progress.length===count)
-          memory.progress=data.progress.map(x=>[1,2].includes(x)?x:0);
+        if(Array.isArray(data.progress))
+          memory.progress=Array.from({length:count},(_,i)=>[1,2].includes(data.progress[i])?data.progress[i]:0);
         if(Number.isInteger(data.daily)) memory.daily=data.daily;
         if([0,1,2].includes(data.level)) memory.level=data.level;
         memory.sound=data.sound!==false;
@@ -156,7 +157,7 @@
     push(m);
     if(end?.win===0) {
       if(mode==='levels')memory.progress[index]=Math.max(assisted?1:2,memory.progress[index]);
-      if(mode==='daily')memory.daily=day;
+      if(mode==='daily')memory.daily=Math.max(memory.daily,day);
     }
     if(end)fx(end.win<0?'tap':end.win===0||mode==='pair'?'win':'lose');
     else fx(side?'fox':'move');
@@ -324,19 +325,46 @@
   const row=(...items)=>'<div class="row">'+items.join('')+'</div>';
   const goBack=()=>button('resume',t('resume'),'main');
   let nextStrength;
+  function dailyLabel() {
+    const date=new Date().toLocaleDateString(BooplandI18n.language);
+    return date+(memory.daily===pickDay()?' · '+t('done'):'');
+  }
+  function refreshDaily(){
+    const date=$('#dailyDate');
+    if(date)date.textContent=dailyLabel();
+  }
+  window.BooplandDay?.onChange(refreshDaily);
+  if(!feed)window.addEventListener('storage',event=>{
+    if(event.key!==storageKey||!event.newValue)return;
+    let other;
+    try{other=JSON.parse(event.newValue)}catch{return}
+    if(other?.daily===pickDay()){memory.daily=other.daily;refreshDaily()}
+    if(!Array.isArray(other?.progress))return;
+    memory.progress.forEach((mark,i)=>{
+      const value=other.progress[i];
+      if(![1,2].includes(value)||value<=mark)return;
+      memory.progress[i]=value;
+      const button=$('.levels [data-index="'+i+'"]');
+      if(button){
+        button.classList.add('done');
+        button.innerHTML=(i+1)+'<i>'+icon(value===2?'star':'check')+'</i>';
+      }
+    });
+    const score=$('#chapterProgress');
+    if(score)score.textContent=chapterProgress();
+  });
+  const chapterProgress=()=>t('done')+' '+memory.progress.filter(Boolean).length+'/'+count+' · '+t('medal');
   function menu() {
     let html='<div class="modes">'+modes.map((m,i)=>button('tab',icon(['map','sun','crown','swap'][i])+t(m),menuTab===m?'chosen':'',`data-tab="${m}"`)).join('')+'</div>';
     if(menuTab==='levels'){
-      const wins=memory.progress.filter(Boolean).length;
-      html+=`<p>${t('done')} ${wins}/${count} · ${t('medal')}</p><div class="levels">`;
+      html+=`<p id="chapterProgress">${chapterProgress()}</p><div class="levels">`;
       memory.progress.forEach((mark,i)=>{
         html+=button('level',(i+1)+(mark?'<i>'+icon(mark===2?'star':'check')+'</i>':''),
           (mark?'done ':'')+(mode==='levels'&&index===i?'chosen':''),`data-index="${i}"`);
       });
       html+='</div>';
     }else if(menuTab==='daily'){
-      const today=pickDay(),date=new Date().toLocaleDateString(BooplandI18n.language);
-      html+=`<p>${date} ${memory.daily===today?' · '+t('done'):''}</p><p>${t('rules1')}</p>`+row(button('start',t('start'),'main'));
+      html+=`<p id="dailyDate">${dailyLabel()}</p><p>${t('rules1')}</p>`+row(button('start',t('start'),'main'));
     }else{
       html+='<p>'+t(menuTab+'Info')+'</p>';
       if(menuTab==='ai')html+=row(...strengths.map((x,i)=>button('strength',t(x),i===nextStrength?'chosen':'',`data-skill="${i}"`)));
@@ -364,7 +392,7 @@
   }
   function popup(){
     dialog.dataset.screen=screen==='menu'?'menu-'+menuTab:screen;
-    let title=t(screen),html='';
+    let title='',html='';
     if(screen==='menu'){title=t('modes');html=menu();}
     else if(screen==='help'){
       html=`<p>${t('rules1')}</p><p>${t('rules2')} ${t('holdHelp')}</p><div class="helpgrid">`;
@@ -382,7 +410,7 @@
       if(mode==='ai'||mode==='pair')html+=row(button('new',t('new')));
     }
     if(feed&&['result','menu'].includes(screen))html+='<div class="feed">'+feed.saveNote+'</div>';
-    $('#heading').textContent=title;
+    $('#heading').textContent=title||t(screen);
     $('.scroll').innerHTML=html;
     $('.scroll').scrollTop=0;
     if(!dialog.open)dialog.showModal();
@@ -475,7 +503,7 @@
     if(el.id==='sound'){
       memory.sound=!memory.sound;
       if(memory.sound)fx('tap');
-      save();paint();
+      save('sound');paint();
     }else if(el.dataset.cell!=null&&active()){
       const m=game.legal(state()).find(m=>m.to===Number(el.dataset.cell));
       if(m)play(m);

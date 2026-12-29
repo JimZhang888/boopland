@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="pageTitle">猫咪潜行 · Boopland</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="8"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="8"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css?v=d3c4f9bf7791">
+  <link rel="stylesheet" href="./style.css?v=57a62628fa67">
   <section id="rooms">
     <header class="topbar">
       <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back"></span></a>
@@ -31,7 +31,7 @@
         <span id="wool"><i class="ball"></i><b id="yarn"></b></span>
         <span><i id="key">⚿</i><span data-i18n="steps"></span> <b id="turn"></b></span>
       </div>
-      <div class="floor"><canvas id="grid" tabindex="0" data-i18n-label="grid" aria-describedby="cue"></canvas></div>
+      <div class="floor"><canvas id="grid" data-drag-input="click" tabindex="0" data-i18n-label="grid" aria-describedby="cue"></canvas></div>
       <div class="cue"><span aria-hidden="true"></span><p id="cue" role="status"></p><button id="results" hidden data-i18n="replay"></button></div>
       <aside class="journal">
         <div class="small-title"><span data-i18n="mission"></span><b id="total"></b></div>
@@ -69,7 +69,7 @@
     <main class="desk">
       <section class="play-sheet">
         <div class="board-heading"><div><span class="eyebrow" id="chapter"></span><h2 id="level-name"></h2></div><div class="heading-actions"><button id="routes" class="quiet" aria-pressed="true" data-i18n="routes">巡逻路线</button><button id="pause" class="icon" data-i18n-label="pause">Ⅱ</button></div></div>
-        <div class="board-wrap" id="board-wrap"><canvas id="board" tabindex="0" data-i18n-label="board" aria-describedby="control-hint"></canvas></div>
+        <div class="board-wrap" id="board-wrap"><canvas id="board" data-drag-input="pointer" tabindex="0" data-i18n-label="board" aria-describedby="control-hint"></canvas></div>
         <div class="board-caption"><span id="status-dot" class="status-dot"></span><p id="status" role="status" aria-live="polite"></p><span id="clock">00:00</span></div>
       </section>
       <aside class="notebook">
@@ -95,7 +95,7 @@
   </div>
   <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-top"><button class="switch" data-i18n="puzzle"></button><span class="eyebrow" id="dialog-kicker"></span><button id="close-dialog" class="icon" data-i18n-label="close">×</button></div><div class="dialog-mark" id="dialog-mark" aria-hidden="true">✧</div><h2 id="dialog-title"></h2><div class="dialog-scroll"><p id="dialog-note"></p><div id="dialog-body"></div></div><div class="dialog-actions"><button id="dialog-action" class="primary"></button><button id="dialog-secondary" class="quiet" hidden></button></div></dialog>
   <noscript>请开启 JavaScript 以游玩。 / Please enable JavaScript to play.</noscript>
-  <script src="../../i18n.js"></script><script src="./translations.js?v=2"></script><script src="./engine.js"></script><script src="./art.js"></script><script src="./game.js?v=d8ef00cb31f8"></script>
-  <script src="./puzzles.js"></script><script src="./sketch.js"></script><script src="./rooms.js?v=dd9ef8af17c3"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="./translations.js?v=72dfc4840659"></script><script src="./engine.js"></script><script src="./art.js"></script><script src="./game.js?v=c943c0fc85df"></script>
+  <script src="./puzzles.js?v=32fc9ac927ce"></script><script src="./sketch.js"></script><script src="./rooms.js?v=e11cad7a1a0d"></script>
 </body>
 </html>

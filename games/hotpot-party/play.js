@@ -3,14 +3,17 @@ const $=s=>document.querySelector(s);
 const dialog=$('dialog'),article=$('article'),pointers=new Map(),keys=new Set();
 const bestKey='boopland:hotpot-party:1';
 let records={},storage=true;
-try{
-  const value=JSON.parse(localStorage.getItem(bestKey));
-  if(value&&typeof value==='object'&&!Array.isArray(value)){
-    for(const [k,v] of Object.entries(value))if(/^[12][ST]$/.test(k)&&Number.isSafeInteger(v)&&v>=0&&v<=5000)records[k]=v;
-  }
-}catch(e){storage=e instanceof SyntaxError}
+function refreshRecords(){
+  try{
+    const value=JSON.parse((window.BooplandStorage??localStorage).getItem(bestKey));
+    if(value&&typeof value==='object'&&!Array.isArray(value)){
+      for(const [k,v] of Object.entries(value))if(/^[12][ST]$/.test(k)&&Number.isSafeInteger(v)&&v>=0&&v<=5000)records[k]=Math.max(records[k]||0,v);
+    }
+  }catch(e){storage=e instanceof SyntaxError}
+}
+refreshRecords();
 let players=1,series=false,preview=true,kitchen=new Kitchen(1,0,false,1),panel='',loaded=false,
-  rounds=[],sum=[],newBest=false,previous=0,carry=0,lastLabel='',lastPaint=0;
+  rounds=[],sum=[],newBest=false,previous=0,carry=0,lastLabel='';
 const recordKey=()=>players+(series?'S':'T');
 const playing=()=>loaded&&!preview&&!panel;
 const nameOf=i=>i<players?'P'+(i+1):t('a'+i);
@@ -47,7 +50,7 @@ function go(next){
   stopControls();
   if(dialog.open)dialog.close();
   panel=next;
-  previous=performance.now();
+  previous=performance.now();wake();
   if(!preview)canvas.focus({preventScroll:true});
   else $('#start').focus({preventScroll:true});
 }
@@ -69,11 +72,12 @@ function finish(){
   rounds.push(scores);
   sum=sum.map((v,i)=>v+scores[i]);
   if(!series||rounds.length===3){
+    refreshRecords();
     const top=Math.max(...sum.slice(0,players));
     if(top>0&&top>(records[recordKey()]??0)){
       records[recordKey()]=top;
       newBest=true;
-      try{localStorage.setItem(bestKey,JSON.stringify(records))}catch{storage=false}
+      try{(window.BooplandStorage??localStorage).setItem(bestKey,JSON.stringify(records));storage=true;}catch{storage=false}
     }
   }
   hud();render();present('result');
@@ -115,7 +119,7 @@ function present(which){
   }
   $('#heading').textContent=heading;
   $('#close').hidden=panel==='result';
-  article.innerHTML=content;article.scrollTop=0;
+  article.innerHTML=content;
   $('#actions').replaceChildren(...buttons.map(([key,fn],idx)=>{
     const el=document.createElement('button');
     el.id=key==='close'?'done':key;el.textContent=t(key);el.onclick=fn;
@@ -123,6 +127,7 @@ function present(which){
     return el;
   }));
   if(!dialog.open)dialog.showModal();
+  article.scrollTop=0;
   $('#actions button').focus({preventScroll:true});
 }
 $('#solo').onclick=()=>{players=kitchen.humans=1;refresh()};
@@ -187,11 +192,17 @@ function steer(dt){
 function render(){
   if(loaded&&R>0)draw(kitchen,preview,preview?performance.now()/1000:kitchen.time);
 }
+let raf=0,timer=0;
+function wake(){
+  clearTimeout(timer);
+  if(loaded&&!raf&&!panel&&!document.hidden)raf=requestAnimationFrame(frame);
+}
+reduced.addEventListener('change',()=>{render();wake()});
 function frame(now){
-  requestAnimationFrame(frame);
+  raf=0;
   if(document.hidden||panel)return;
   if(preview){
-    if(!reduced.matches&&now-lastPaint>42){render();lastPaint=now}
+    if(!reduced.matches){render();timer=setTimeout(wake,40)}
     return;
   }
   carry+=Math.max(0,Math.min(.25,(now-previous)/1000));
@@ -200,15 +211,15 @@ function frame(now){
     steer(1/60);kitchen.step(1/60);carry-=1/60;
     if(!kitchen.left){finish();return}
   }
-  hud();render();
+  hud();render();wake();
 }
 const pauseOnLeave=()=>{if(playing())present('pause')};
 window.addEventListener('blur',pauseOnLeave);
 window.addEventListener('pagehide',pauseOnLeave);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOnLeave()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOnLeave();else wake()});
 window.addEventListener('boopland:languagechange',refresh);
 new ResizeObserver(()=>{stopControls();layout();render()}).observe(canvas);
 const initialized=ready.then(()=>{
-  loaded=true;layout();refresh();requestAnimationFrame(frame);
+  loaded=true;layout();refresh();wake();
 });
 window.BooplandLoader?.waitFor(initialized);

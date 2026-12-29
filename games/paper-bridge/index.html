@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="paperBridge.pageTitle">纸桥工程师 · Boopland</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="5"></script>
   <link rel="icon" type="image/webp" href="van.webp">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css?v=8490af31e0e0">
-  <link rel="stylesheet" href="../../assets/game-paper.css">
+  <link rel="stylesheet" href="style.css?v=f9a6a1a961e2">
+  <link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
   <svg class="svg-defs" aria-hidden="true"><defs>
     <symbol id="i-road" viewBox="0 0 40 36" stroke="#705d46" stroke-width="1.25">
       <path fill="#bf9668" d="m3 18 25-10 9 4-.5 8L12 30l-9-4Z"/><path fill="#edd5a5" d="m3 18 24.5-10 9.5 4-25 10Z"/>
@@ -53,7 +53,7 @@
           <p id="mission" class="mission"></p>
         </div>
         <div id="stage" class="stage">
-          <canvas id="game" tabindex="0" role="application" data-i18n-label="paperBridge.canvas" data-i18n="paperBridge.canvas">点选离散网格连接桥梁，长线自动分段，再放小车过桥。</canvas>
+          <canvas id="game" data-drag-input="pointer" tabindex="0" role="application" data-i18n-label="paperBridge.canvas" data-i18n="paperBridge.canvas">点选离散网格连接桥梁，长线自动分段，再放小车过桥。</canvas>
           <div class="coach" id="coach">
             <button id="guide" data-i18n-label="paperBridge.guide"><svg viewBox="0 0 24 24"><path fill="#f0b595" d="m2 21 2-6L16 3l5 5L9 20Z"/><path d="m4 15 5 5M14 5l5 5M2 21l2-1"/></svg><span></span></button>
             <button id="apply" hidden></button>
@@ -89,10 +89,10 @@
     <footer class="page-footer"><span data-i18n="paperBridge.shortcuts">点两下连线 · 右键取消 · 空格试车</span></footer>
   </main>
   <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><a class="dialog-back" href="../../games.html" data-i18n-label="common.back">↶</a><span class="dialog-kicker" data-i18n="paperBridge.notebook">工程师的笔记本</span><button id="close-dialog" class="close-button" data-i18n-label="paperBridge.close">×</button></div><div id="dialog-content"></div></dialog>
-  <script src="../../i18n.js"></script>
-  <script src="translations.js?v=43877128ac92"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="translations.js?v=8bdcc52db4ea"></script>
   <script src="engine.js?v=148e0c7c68e7"></script>
-  <script src="scene.js?v=fc62a709e7d0"></script>
-  <script src="game.js?v=1daa0d144bbd"></script>
+  <script src="scene.js?v=9c7df83a977e"></script>
+  <script src="game.js?v=3010d6ba00aa"></script>
 </body>
 </html>

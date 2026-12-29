@@ -144,6 +144,24 @@ test('lobby registers one translated entry, and every local HTML resource exists
 });
 const { ROUTE, position, routeItems } = require('./engine.js');
 const { restore, snapshot, journal } = require('./journal.js');
+test('the expedition clock and time star agree on both sides of the cutoff', () => {
+  const g = new Game(1, 'route');
+  g.start();
+  g.score = g.target;
+  assert.equal(g.starTime, 16);
+  for (const phase of ['playing', 'shop', 'won']) {
+    g.phase = phase;
+    for (const [left, shown, stars] of [[16.08,16,2], [16-1e-12,16,2], [15.966,15.9,1], [15.01,15,1]]) {
+      g.remaining = left;
+      assert.equal(g.clockSeconds, shown);
+      assert.equal(g.stars, stars);
+    }
+  }
+  g.reset(1, 'classic');
+  g.remaining = 15.966;
+  assert.equal(g.clockSeconds, 16);
+});
+
 test('24 intentional layouts keep clear lanes even while moving', () => {
   assert.equal(new Set(ROUTE.map(c=>c.map)).size,24);
   const seen = new Set();

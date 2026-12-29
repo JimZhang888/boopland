@@ -141,7 +141,7 @@ main:before{content:"";grid-column:1;grid-row:1/-1;background:url("../../assets/
 @keyframes wag{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(13deg)}}
 @keyframes nod{50%{transform:translateY(-6px) rotate(6deg)}}
 @keyframes pop{0%{transform:scale(.3)}72%{transform:scale(1.14)}100%{transform:none}}
-dialog{width:min(490px,94vw);max-height:90vh;max-height:92dvh;padding:0 21px 10px;color:var(--ink);border:1px solid var(--rule);font-size:14px;overscroll-behavior:contain}
+dialog{width:min(490px,94vw);max-height:90vh;max-height:min(92dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:0 21px 10px;color:var(--ink);border:1px solid var(--rule);font-size:14px;overscroll-behavior:contain}
 .dialog-heading{position:sticky;top:0;z-index:1;justify-content:space-between;gap:4px;border-bottom:1px solid var(--rule);background:url("../../assets/game-grain.svg"),#fffaf0;padding-block:5px}
 dialog p{margin:12px 0;line-height:1.6}
 dialog h3{font-size:18px;margin:12px 0 5px}
@@ -288,3 +288,9 @@ dialog button{font-size:14px}
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(.edit-tools button, .edit-tools span) { min-width: 0; white-space: normal; overflow-wrap: anywhere; padding-inline: 2px; }
 }
+:root:is(:lang(ru),:lang(tr),:lang(fr),:lang(pt-BR),:lang(it),:lang(es)) { --serif:Georgia,"Times New Roman",serif }
+@media(max-width:760px) {
+  h1:lang(ru) { min-width:0; font-size:clamp(16px,3.6vw,24px); white-space:normal; text-wrap:balance }
+}
+:root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }

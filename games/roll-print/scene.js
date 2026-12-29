@@ -228,15 +228,16 @@ const PrintScene = (() => {
       // Show the face that will land on each reachable tile, next to its target.
       if(!rolling&&!spinning&&!ghost){
         t.adj.forEach((to,d)=>{
-          if(!to || (to.bridge&s.lost))return;
-          const [x,y]=placed(to), a=arrows[d], face=Press.faces[s.r][d];
+          const next=Press.roll(L,s,d);
+          if(!next)return;
+          const [x,y]=placed(to), a=arrows[d], face=Press.faces[next.r][5];
           g.save();
           g.translate(x+.33*Math.cos(a)-.17*Math.sin(a),y+.33*Math.sin(a)+.17*Math.cos(a));
           oval(g,0,0,.185,.185,'#fffaf0',hint===d?'#c67a1f':'#947653',.018);
           g.scale(.0039,.0039);
-          PrintArt.glyph(g,face,PrintArt.ink[s.ink],'#fff9e9');
+          PrintArt.glyph(g,face,PrintArt.ink[next.ink],'#fff9e9');
           g.restore();
-          if(hint<0 && to.flag && !(s.done&to.flag) && to.ink===s.ink && to.face===face){
+          if(hint<0 && next.done!==s.done){
             pointer(g,to,d,true);
           }
         });

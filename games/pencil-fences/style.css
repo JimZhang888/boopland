@@ -21,7 +21,7 @@ button,a {
 button:disabled { cursor:default;color:#848778 }
 button:focus-visible,a:focus-visible { outline:3px solid #ac653c;outline-offset:1px }
 @media(hover:hover) {
-  button:hover:not(:disabled),a:hover { background-color:#e5e8cf;transform:translateY(-1px) }
+  button:hover:not(:disabled),a:hover { background-color:#e5e8cf;}
 }
 button:active:not(:disabled),a:active { transform:scale(.97) }
 button[aria-pressed=true],button.primary { background:var(--green)!important; color:#fffcef; border-color:#405d3b }
@@ -269,3 +269,4 @@ dialog.maps { width:min(610px,96vw);padding-inline:12px }
     .focus footer { width:267px }
   }
 }
+:root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }

@@ -59,11 +59,14 @@ h1 { margin: 0; font: 600 clamp(23px, 3vw, 36px)/1.18 var(--serif); letter-spaci
 }
 .picnic-print { mask-image: linear-gradient(#000 65%, transparent); }
 .picnic-print img { display: block; width: 100%; height: auto; }
-.stats { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px 0; padding: 4px 20px 19px; }
+.stats { --stat-size: clamp(34px, 3vw, 46px); display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px 0; padding: 4px 20px 19px; }
 .score-card, .moves-card { min-width: 0; }
+.score-card { container-type: inline-size; }
+#score.long { min-block-size: var(--stat-size); font-size: min(var(--stat-size), 30cqi); }
+#score.very-long { font-size: min(var(--stat-size), 25cqi); }
 .moves-card { padding-left: 18px; border-left: 1px dashed var(--line); }
 .stat-label { font-size: 13px; font-weight: 600; }
-.stats strong { display: block; margin: 5px 0 2px; font: 400 clamp(34px, 3vw, 46px)/1 Georgia, serif; color: #4a624b; font-variant-numeric: tabular-nums; }
+.stats strong { display: block; margin: 5px 0 2px; font: 400 var(--stat-size)/1 Georgia, serif; color: #4a624b; font-variant-numeric: tabular-nums; }
 .low strong { color: #a3543e; }
 .best-line { display: flex; align-items: baseline; gap: 7px; font-size: 11px; color: var(--muted); }
 .goal-card { grid-column: 1 / -1; padding-top: 13px; border-top: 1px dashed #c8c1ac; }
@@ -117,7 +120,7 @@ h1 { margin: 0; font: 600 clamp(23px, 3vw, 36px)/1.18 var(--serif); letter-spaci
 #hint, .primary-button { border-color: #485f46; background: var(--green); color: white; }
 #hint:hover:enabled, .primary-button:hover { background: #435d42; }
 .tool-count { min-width: 18px; padding: 2px 4px; border-radius: 6px; background: #e5e8d8; color: #42583e; font-size: 10px; }
-dialog { max-width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 20px); padding: 0; overflow: auto; background: var(--sheet); color: var(--ink); border: 1px solid #ada48f; border-radius: 9px 15px 8px 12px; box-shadow: 3px 4px 0 #6a70463a; }
+dialog { max-width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - max(20px,env(safe-area-inset-top) + env(safe-area-inset-bottom))); padding: 0; overflow: auto; background: var(--sheet); color: var(--ink); border: 1px solid #ada48f; border-radius: 9px 15px 8px 12px; box-shadow: 3px 4px 0 #6a70463a; }
 dialog::backdrop { background: #48493a66; }
 .dialog-paper { position: relative; padding: 24px; text-align: center; }
 .dialog-close { position: absolute; right: 7px; top: 7px; border: 0; background: transparent; }
@@ -147,8 +150,7 @@ dialog::backdrop { background: #48493a66; }
   .left-panel { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); align-items: stretch; }
   .picnic-print { min-height: 0; padding: 0; mask-image: linear-gradient(90deg, #000 72%, transparent); }
   .picnic-print img { height: 100%; min-height: 0; object-fit: contain; background: #fbedda; }
-  .stats { padding: 10px; gap: 8px 0; }
-  .stats strong { font-size: 28px; }
+  .stats { --stat-size: 28px; padding: 10px; gap: 8px 0; }
   .moves-card { padding-left: 8px; }
   .goal-card { padding-top: 6px; }
   .goal-note { display: none; }
@@ -178,19 +180,20 @@ dialog::backdrop { background: #48493a66; }
   .picnic-print, .goal-note { display: none; }
   .left-panel { display: block; }
   .stats { grid-template-columns: 1fr 1fr 1.25fr; align-items: center; }
+  .best-line { gap: 3px; }
   .goal-card { grid-column: auto; padding: 0 0 0 8px; border-top: 0; border-left: 1px dashed var(--line); }
   .goal-heading { align-items: start; flex-direction: column; }
   .board-column { gap: 4px; }
 }
-@media (max-height: 590px) and (orientation:landscape) {
+@media (max-height: 590px) and (orientation:landscape), (max-width:840px) and (orientation:landscape) {
   .game-shell { padding: 0 max(12px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); }
   .topbar { padding: 0; }
   h1 { font-size: 24px; }
   .play-layout { grid-template: minmax(0,1fr) / minmax(145px,210px) minmax(0,min(390px,calc(100dvh - 65px))); gap: clamp(8px,2vw,22px); padding: 7px 0 0; }
   .left-panel { align-self: center; }
   .picnic-print img { height: clamp(60px, calc(100dvh - 220px), 145px); object-fit: cover; }
-  .stats { gap: 5px 0; padding: 7px 9px; }
-  .stats strong { font-size: 25px; margin: 3px 0; }
+  .stats { --stat-size: 25px; gap: 5px 0; padding: 7px 9px; }
+  .stats strong { margin: 3px 0; }
   .stat-label, .best-line { font-size: 10px; }
   .moves-card { padding-left: 7px; }
   .goal-card { padding-top: 5px; }
@@ -244,3 +247,20 @@ dialog::backdrop { background: #48493a66; }
 #board .tile[data-power="★"] .animal{background:conic-gradient(#ed9993,#f7d891,#a0cb93,#8bbecf,#d1a2d7,#ed9993)}
 #chapter-picks:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:10px auto}
 #chapter-picks button{padding:6px;min-height:44px;border:1px solid #c6b89c;border-radius:7px;background:#fff5da;color:#65442e}
+:root:lang(ru) :is(h1,h2) { font-family:Georgia,"Times New Roman",serif;letter-spacing:0; }
+@media (max-width:840px) and (min-height:591px) and (orientation:landscape) {
+ .board-column, .left-panel, .tools, .tool-button { min-width:0; }
+ .tool-button { overflow-wrap:anywhere; }
+}
+:root:is(:lang(de),:lang(es)) { --serif:Georgia,"Times New Roman",serif; }
+:root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+
+@media (max-height: 450px) and (min-width: 480px) {
+  .dialog-paper:has(#result-stars:not([hidden])) { padding: 10px 16px 3px; }
+  .dialog-paper:has(#result-stars:not([hidden])) h2 { font-size: 21px; margin-block: 4px; }
+  .dialog-paper:has(#result-stars:not([hidden])) p { margin-block: 5px; line-height: 1.3; }
+  .dialog-paper:has(#result-stars:not([hidden])) #dialog-art img { height: 47px; width: 49px; }
+  .dialog-paper:has(#result-stars:not([hidden])) .dialog-buttons { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .result-stars { margin-bottom: 5px; font-size: 25px; }
+}

@@ -1,12 +1,13 @@
 (function () {
   'use strict';
+  const localStore = () => window.BooplandStorage ?? localStorage;
   // The shared loader owns retry if a prerequisite fails to download.
   if (!window.SkyTraffic || !window.BooplandI18n || !window.SkyLocales) return;
   const airport = Object.create(null);
   if (typeof Image === 'function') {
     for (const key of 'windsock tower airfield'.split(' ')) {
       const image = new Image();
-      image.onload = () => { dirty = true; };
+      image.onload = () => { invalidate(); };
       image.src = './' + key + '.webp';
       airport[key] = image;
     }
@@ -22,27 +23,36 @@
   const canvas = $('map'), ctx = canvas.getContext('2d');
   const SIDE = SAVE_KEY+'-sortie', BOOK = SAVE_KEY+'-book';
   let main, side, forecast, oldTap, returnTo, undo = [], track = [], review = [], labels = [];
+  if (!window.BooplandProgress) return;
+  const store = () => window.BooplandProgress({ settings: { rate: [1, 2, 4] } });
+  const journals = { [SAVE_KEY]: store(), [SIDE]: store() };
   const records = {};
   function today() {
     const d = new Date();
     return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
   }
   function read(key) {
-    const raw = localStorage.getItem(key);
+    const raw = journals[key].getItem(key);
     const journal = raw && E.deserialize(raw);
     if (raw && (!journal || !!journal.sortie !== (key === SIDE))) { storageNote = 'saveBroken'; return null; }
     return journal;
   }
-  try {
-    main = read(SAVE_KEY);
-    side = read(SIDE);
-    state = localStorage.getItem(BOOK+'-active') === SIDE && side || main;
-    restored = !!state;
-    const data = JSON.parse(localStorage.getItem(BOOK) || '{}');
+  function restoreSlot(readValue) {
+    try { return readValue(); }
+    catch (e) { storageNote = e instanceof SyntaxError ? 'saveBroken' : 'saveUnavailable'; }
+  }
+  main = restoreSlot(() => read(SAVE_KEY));
+  side = restoreSlot(() => read(SIDE));
+  state = restoreSlot(() => localStore().getItem(BOOK+'-active')) === SIDE && side || main;
+  restored = !!state;
+  restoreSlot(refreshRecords);
+  function refreshRecords() {
+    const data = JSON.parse(localStore().getItem(BOOK) || '{}');
+    for (const key of Object.keys(records)) delete records[key];
     for (const [key,value] of Object.entries(data || {})) {
       if (/^(theme[012]|daily\d{1,8})$/.test(key) && Number.isInteger(value) && value > 0 && value < 1000) records[key] = value;
     }
-  } catch (e) { storageNote = e instanceof SyntaxError ? 'saveBroken' : 'saveUnavailable'; }
+  }
   main ||= E.newCampaign(Date.now() >>> 0);
   state ||= main;
   const recordKey = t => t.mode + t.index;
@@ -52,31 +62,51 @@
   const goalLine = s => E.score(s)?.goals.map(([k,done]) => (done ? '✓ ' : '○ ')+t(k)).join('  ·  ');
   const time = n => Math.floor(Math.max(0, n) / 60).toString().padStart(2, '0') + ':' + Math.floor(Math.max(0, n) % 60).toString().padStart(2, '0');
   const chosen = () => E.aircraft(state, selected);
-  function save() {
+  const pendingScores = new Map();
+  function save(activate = false, setting) {
     if (state.sortie) side = state; else main = state;
     try {
       const key = state.sortie ? SIDE : SAVE_KEY;
-      localStorage.setItem(key, E.serialize(state));
-      localStorage.setItem(BOOK+'-active',key);
+      const pastDaily = state.sortie?.mode === 'daily' && state.sortie.index !== today();
+      if ((pastDaily || !activate && !setting) && !journals[key].canCheckpoint(key)) return;
+      journals[key].setItem(key, E.serialize(state), setting);
+      if (activate) localStore().setItem(BOOK+'-active', key);
+      if (pendingScores.size) writeRecords();
+      if (storageNote === 'saveUnavailable' && !pendingScores.size) storageNote = '';
     } catch { storageNote = 'saveUnavailable'; }
   }
   function saveBest() {
     const score = E.score(state);
     if (!score || state.status !== 'won') return;
+    try { refreshRecords(); } catch { /* Retain the in-memory score table. */ }
     const key = recordKey(state.sortie);
     records[key] = Math.max(score.total, records[key] || 0);
-    for (const k of Object.keys(records)) if (k.startsWith('daily') && +k.slice(5) < today() - 30) delete records[k];
-    try { localStorage.setItem(BOOK,JSON.stringify(records)); } catch { storageNote = 'saveUnavailable'; }
+    pendingScores.set(key, Math.max(score.total, pendingScores.get(key) || 0));
+    writeRecords();
   }
-  function message(key) { notice = key; noticeUntil = performance.now() + 3200; }
+  function writeRecords() {
+    try {
+      try { refreshRecords(); } catch (error) { if (!(error instanceof SyntaxError)) throw error; }
+      for (const [key,score] of pendingScores) records[key] = Math.max(score, records[key] || 0);
+      for (const k of Object.keys(records)) if (k.startsWith('daily') && +k.slice(5) < today() - 30) delete records[k];
+      localStore().setItem(BOOK,JSON.stringify(records));
+      pendingScores.clear();
+    } catch { storageNote = 'saveUnavailable'; }
+  }
+  let noticeTimer;
+  function message(key) {
+    notice = key; noticeUntil = performance.now() + 3200;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => { notice = ''; updateUI(); }, 3200);
+  }
   function select(id) {
     notice = '';
     selected = id;
     const p = chosen();
     editing = p?.route.length && p.route.every(q => q.role === 'manual') ? id : null;
-    dirty = true; updateUI();
+    invalidate(); updateUI();
   }
-  function commit() { dirty = true; save(); updateUI(); }
+  function commit(activate = true, setting) { invalidate(); save(activate, setting); updateUI(); }
   function remember() {
     notice = '';
     if (state.paused) {
@@ -121,7 +151,7 @@
   function finish() {
     resetTools(); saveBest(); save(); showDialog('result');
   }
-  $('scrub').oninput = () => { dirty = true; updateUI(); };
+  $('scrub').oninput = () => { invalidate(); updateUI(); };
   $('forecast').onclick = () => {
     state.paused = true;
     if (forecast) forecast = null; else project();
@@ -146,11 +176,11 @@
     changed();
   };
   $('pause').onclick = togglePause;
-  $('tempo').onclick = () => { state.rate = state.rate === 1 ? 2 : state.rate === 2 ? 4 : 1; commit(); };
+  $('tempo').onclick = () => { state.rate = state.rate === 1 ? 2 : state.rate === 2 ? 4 : 1; commit(false, 'rate'); };
   function openPanel(name) {
     if (!modal) {
       previousPause = state.paused; state.paused = true; returnTo = '';
-      showDialog(name); commit();
+      showDialog(name); commit(false);
     }
   }
   $('menu').onclick = () => openPanel('menu');
@@ -269,11 +299,12 @@
     body.append(row);
   }
   function closeDialog(resume = false) {
+    const starting = modal === 'intro' || modal === 'result' || modal === 'restart' || modal === 'review';
     modal = ''; $('overlay').hidden = true;
     document.querySelector('.shell').inert = false;
     if (state.status === 'playing') state.paused = !resume;
     if (resume) resetTools();
-    canvas.focus({ preventScroll: true }); commit();
+    canvas.focus({ preventScroll: true }); commit(starting);
   }
   function beginShift(retry = false, pause = false) {
     if (retry) E.restart(state);
@@ -281,12 +312,27 @@
     capture(state);
     closeDialog(!pause);
   }
+  // An intro or mission list can stay open while another tab flies this shift.
+  function latest(journal) {
+    const key = journal.sortie ? SIDE : SAVE_KEY;
+    try {
+      if (!journals[key].canCheckpoint(key)) {
+        return read(key) || (journal.sortie ? E.newSortie(journal.sortie.mode, journal.sortie.index) : E.newCampaign(Date.now() >>> 0));
+      }
+    } catch { storageNote = 'saveUnavailable'; }
+    return journal;
+  }
   function switchTo(journal) {
     save(); state = journal; restored = state.time > 0; state.paused = true;
-    selected = editing = null; track = []; review = []; resetTools(); save();
+    selected = editing = null; track = []; review = []; resetTools(); save(true);
     showDialog(state.status === 'playing' ? 'intro' : 'result');
   }
   function menu(body) {
+    try {
+      if (state.sortie) main = read(SAVE_KEY) || E.newCampaign(Date.now() >>> 0);
+      else side = read(SIDE);
+      refreshRecords();
+    } catch { storageNote = 'saveUnavailable'; }
     const list = element('div','','missions');
     function entry(name,detail,id,action) {
       const btn = element('button');
@@ -294,8 +340,8 @@
       btn.append(element('b',name),element('span',detail));
       btn.onclick = action; list.append(btn);
     }
-    entry(t('campaign'),shiftName(main)+' · '+main.handled+'/'+E.quota(main),'campaign',()=>switchTo(main));
-    if (side && side !== state) entry(t('continue'),shiftName(side),'resume-side',()=>switchTo(side));
+    entry(t('campaign'),shiftName(main)+' · '+main.handled+'/'+E.quota(main),'campaign',()=>switchTo(latest(main)));
+    if (side && side !== state) entry(t('continue'),shiftName(side),'resume-side',()=>switchTo(latest(side)));
     function challenge(mode,index) {
       const s = E.newSortie(mode,index);
       const best = records[recordKey(s.sortie)];
@@ -400,6 +446,7 @@
         restart.onclick = () => showDialog('restart'); body.append(restart);
       }
       button(primary, intro ? restored ? 'continue' : 'start' : 'close', () => {
+        if (intro) state = latest(state);
         if (state.status !== 'playing') { showDialog('result'); return; }
         if (intro) { capture(state); closeDialog(!state.sortie); }
         else closeDialog(!previousPause);
@@ -446,7 +493,7 @@
       }
       if (review.length>1) button(other,'review',()=>showDialog('review'));
     }
-    primary.focus({ preventScroll: true }); dirty = true; updateUI();
+    primary.focus({ preventScroll: true }); invalidate(); updateUI();
   }
   function resize() {
     const r = $('map-wrap').getBoundingClientRect();
@@ -459,9 +506,11 @@
     $('map-wrap').classList.toggle('flush',r.height-height<55 && r.width-width<260);
     canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
     canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-    ctx.setTransform(canvas.width / E.W, 0, 0, canvas.height / E.H, 0, 0); dirty = true;
+    ctx.setTransform(canvas.width / E.W, 0, 0, canvas.height / E.H, 0, 0); invalidate();
   }
-  new ResizeObserver(resize).observe($('map-wrap'));
+  // The canvas affects grid sizing in WebKit. Apply its new size in the next paint.
+  let resizePending = false;
+  new ResizeObserver(() => { resizePending = true; schedule(); }).observe($('map-wrap'));
   function line(points, color, width = 1.5, dash = []) {
     if (points.length < 2) return;
     ctx.beginPath(); points.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
@@ -667,7 +716,7 @@
     const point = world(event);
     if (E.distance(point, pointer.start) * scale > 7) pointer.dragged = true;
     if (pointer.dragged && (!pointer.points.length || E.distance(point, pointer.points.at(-1)) * scale > 10)) {
-      pointer.points.push(point); if (pointer.points.length > 72) pointer.points.splice(1, 1); preview = pointer.points; dirty = true;
+      pointer.points.push(point); if (pointer.points.length > 72) pointer.points.splice(1, 1); preview = pointer.points; invalidate();
     }
   });
   function simplify(points, epsilon = 17) {
@@ -695,8 +744,9 @@
     }
     pointer = null; preview = []; changed();
   });
-  canvas.addEventListener('pointercancel', () => { pointer = null; preview = []; dirty = true; });
+  canvas.addEventListener('pointercancel', () => { pointer = null; preview = []; invalidate(); });
   document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || (event.repeat && event.key === 'Escape')) return;
     if (modal) {
       if(event.key==='Escape' && ['menu','review'].includes(modal)) { $('primary').click(); return; }
       if (event.key === 'Tab') {
@@ -712,15 +762,28 @@
     if(event.key.toLowerCase()==='z'&&!event.ctrlKey&&!event.metaKey) $('undo').click();
     if(event.key.toLowerCase()==='p') $('forecast').click();
     if(event.key.toLowerCase()==='a' || event.key.toLowerCase()==='b') $('runway-'+event.key.toLowerCase()).click();
-    if (event.code === 'Space' && !event.target.closest('input')) { event.preventDefault(); togglePause(); }
+    if (event.code === 'Space' && !event.target.closest?.('input,select,textarea,button,a')) { event.preventDefault(); togglePause(); }
     if (['1', '2', '3'].includes(event.key) && selected) changeSpeed(Number(event.key) - 1);
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { previousPause = true; pointer = null; preview = []; state.paused = true; save(); dirty = true; updateUI(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { previousPause = true; pointer = null; preview = []; state.paused = true; save(); invalidate(); updateUI(); } });
   window.addEventListener('pagehide', () => { state.paused = true; save(); });
-  window.addEventListener('boopland:languagechange', () => { I.apply(); resize(); updateUI(); if (modal) showDialog(modal); dirty = true; });
-  let last = performance.now(), lastUI = 0, lastSave = 0;
+  window.BooplandDay?.onChange(() => {
+    if (modal === 'menu') showDialog('menu');
+  });
+  window.addEventListener('boopland:languagechange', () => { I.apply(); resize(); updateUI(); if (modal) showDialog(modal); invalidate(); });
+  let last = 0, lastUI = 0, lastSave = 0;
+  function invalidate() { dirty = true; schedule(); }
+  let scheduled = false;
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(frame);
+  }
   function frame(now) {
-    const dt = Math.min(Math.max((now - last) / 1000, 0), .12); last = now;
+    if (resizePending) { resizePending = false; resize(); }
+    scheduled = false;
+    const dt = last ? Math.min(Math.max((now - last) / 1000, 0), .12) : 0;
+    last = !modal && !state.paused ? now : 0;
     if (!document.hidden && !modal && !state.paused && state.status === 'playing') {
       E.step(state, dt * state.rate); capture(state); dirty = true;
       if (state.status !== 'playing') finish();
@@ -728,11 +791,11 @@
     if (dirty) draw();
     if (!modal && now - lastUI > 180) { updateUI(); lastUI = now; }
     if (!modal && !state.paused && now - lastSave > 1500) { save(); lastSave = now; }
-    requestAnimationFrame(frame);
+    if (!modal && !state.paused && state.status === 'playing') schedule();
   }
   // A read-only snapshot supports diagnostics without a hidden win or level-skip path.
   window.SkyTrafficGame = Object.freeze({ snapshot: () => JSON.parse(E.serialize(state)), saveKey: SAVE_KEY });
   I.apply(); resize(); updateUI();
   showDialog(state.status === 'playing' ? 'intro' : 'result');
-  requestAnimationFrame(frame);
+
 })();

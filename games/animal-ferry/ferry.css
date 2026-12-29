@@ -11,7 +11,7 @@ button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padd
 button,a,#speech{transition:background-color .16s,box-shadow .16s,transform .16s}
 :focus-visible{outline:3px solid #368f90;outline-offset:2px}
 button:disabled{cursor:default;opacity:.43}
-@media (hover:hover){button:enabled:hover,a:hover{background-color:#7b724712;transform:translateY(-2px)}}
+@media (hover:hover){button:enabled:hover,a:hover{background-color:#7b724712;}}
 button:enabled:active,a:active{transform:translateY(1px)}
 svg{flex:none;width:22px;height:22px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85;fill:none}
 .symbols{position:absolute;height:0;width:0}
@@ -58,6 +58,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(328px,34%,410px);fle
 #tools{gap:6px}
 #tools button:not(.primary){flex-direction:column;flex:1;gap:3px;font-size:13px;color:var(--soft);font-weight:600}
 #tools button span{line-height:1.2}
+@media(min-width:981px) and (min-height:541px){
+  :root:lang(ru) #hint{min-width:72px}
+}
 .primary,#sheetFoot button{font-weight:650;border-radius:16px 19px 14px 18px;padding:6px 12px}
 .primary,#sheetFoot .primary{color:#fffdf1;background:var(--green);box-shadow:0 3px 0 #224d44}
 .primary:enabled:hover,#sheetFoot .primary:hover{background:#3f806f}
@@ -68,6 +71,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(328px,34%,410px);fle
 dialog{color:inherit;position:fixed;max-height:90vh;max-height:90dvh;max-width:min(440px,94vw);width:100%;overflow:auto;padding:16px 22px 22px}
 dialog::backdrop{background:#42312054}
 .sheetTop,#sheetFoot{gap:12px;justify-content:space-between}
+.sheetTop{position:sticky;top:0;z-index:1;background:var(--card);box-shadow:0 -16px var(--card)}
+dialog{scroll-padding-top:50px}
 #sheetBody{padding:12px 0}
 #sheetFoot button{flex:1;border:1px solid var(--line)}
 #sheetBody p{margin:0 0 12px}
@@ -89,6 +94,13 @@ dialog::backdrop{background:#42312054}
 .summary .portrait{width:54px;height:54px}
 .result{display:flex;justify-content:space-between;gap:8px;margin:6px 0}
 .result b{color:var(--green)}
+@media(max-height:380px){
+  dialog:has(.summary){padding:4px 16px 10px;max-height:96dvh}
+  dialog:has(.summary) .summary{margin:2px auto 5px}
+  dialog:has(.summary) .summary .portrait{width:35px}
+  dialog:has(.summary) #sheetBody{padding:0 0 4px}
+  dialog:has(.summary) .result{font-size:14px;margin:2px 0}
+}
 @media (max-width:980px){
   #tools button:not(.primary) span{display:none}
   #tools button:not(.primary){border:1px solid var(--line);border-radius:50%;flex:none}
@@ -185,3 +197,4 @@ dialog::backdrop{background:#42312054}
 
 button[data-resume]{position:relative}
 button[data-resume]::before{content:"";position:absolute;top:0;left:6px;width:7px;height:11px;background:#aa592b;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);pointer-events:none}
+:root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }

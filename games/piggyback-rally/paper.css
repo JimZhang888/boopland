@@ -122,7 +122,7 @@ h2 {font:700 23px/1.2 var(--title); margin:0; text-align:center; color:var(--gre
 .cupName {margin:9px 0 0;font:700 17px var(--title);color:var(--green)}
 .choiceRow {gap:8px}
 @media (hover:hover) {
-  .runner:hover:not(:disabled),.raised:hover:not(:disabled),.block:hover,#tourBtn:hover {transform:translateY(-2px);filter:brightness(1.035)}
+  .runner:hover:not(:disabled),.raised:hover:not(:disabled),.block:hover,#tourBtn:hover {filter:brightness(1.035)}
   .tools button:hover:not(:disabled), .icon:hover, .back:hover, .step.past:hover,.grid button:hover,#target:hover {background:#e9ebd9}
 }
 @media (max-width:780px) {
@@ -176,7 +176,7 @@ h2 {font:700 23px/1.2 var(--title); margin:0; text-align:center; color:var(--gre
 @media (orientation:landscape) and (max-height:540px){
   main {grid-template-columns:minmax(0,1fr) minmax(206px,34%); grid-template-rows:44px minmax(0,1fr); min-height:300px; max-width:1050px; padding:max(3px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:4px 12px}
   header {grid-area:1/1/2/2; border:none; padding:0}
-  #bar {grid-area:1/2/2/3;gap:2px;justify-content:flex-end}
+  #bar {grid-area:1/2/2/3;container:tours / inline-size;gap:2px;justify-content:flex-end}
   .back span,h1 svg,.tools span {display:none}
   .tools button,.back {padding:0}
   .tools {gap:0}
@@ -254,3 +254,8 @@ dialog{max-height:none}
 .sheet{max-height:calc(100dvh - max(16px,2 * env(safe-area-inset-bottom),2 * env(safe-area-inset-top)))}
 #content:has(.manual){display:grid;grid-template-rows:minmax(0,1fr) auto;gap:5px}
 #content:has(.manual) .block{margin:0 auto}
+:root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }
+@container tours (max-width: 275px) {
+  #tourBtn span { font-size:0; }
+  #tourBtn b { font-size:14px; }
+}

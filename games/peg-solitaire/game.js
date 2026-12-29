@@ -144,7 +144,7 @@
   function load(key,reset=false){
     clear();
     id=key;board=book.boardFor(id);
-    const page=book.page(id);
+    const page=reset?book.page(id):book.resume(id);
     path=reset?[]:book.decode(board,page.line);
     cursor=reset?0:page.cursor;
     assisted=reset?false:page.help;
@@ -328,7 +328,13 @@
     }
     say('cancel');render();
   });
-  for(const event of ['pointercancel','lostpointercapture'])stage.addEventListener(event,cancel);
+  // A secondary finger can lose capture on a hole during a jump.
+  stage.addEventListener('lostpointercapture',e=>{
+    if(e.target===stage&&gesture?.pointer===e.pointerId)cancel();
+  });
+  stage.addEventListener('pointercancel',e=>{
+    if(gesture?.pointer===e.pointerId)cancel();
+  });
   window.addEventListener('resize',cancel);
   holes.addEventListener('click',e=>{
     const node=e.target.closest('[data-cell]');
@@ -336,7 +342,7 @@
   });
   holes.addEventListener('keydown',e=>{
     const hole=e.target.closest('[data-cell]');
-    if(!hole||gesture)return;
+    if(!hole||gesture||e.altKey||e.metaKey||e.ctrlKey)return;
     if(e.key==='Enter'||e.key===' '){
       e.preventDefault();if(!e.repeat)choose(hole.dataset.cell);return;
     }
@@ -353,8 +359,8 @@
   });
   document.addEventListener('keydown',e=>{
     if(document.querySelector('dialog[open]')||gesture)return;
-    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){
-      e.preventDefault();seek(cursor+(e.shiftKey?1:-1));
+    if((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){
+      e.preventDefault();seek(cursor+(e.shiftKey||e.key.toLowerCase()==='y'?1:-1));
     }else if(e.key==='Escape'){clear();say('ready');render();}
   });
 
@@ -425,6 +431,16 @@
   $('redo').onclick=()=>seek(cursor+1);
   $('restart').onclick=()=>load(id,true);
   $('help').onclick=()=>$('rules').showModal();
+  if (window.BooplandFeed) {
+    const notes=[...document.querySelectorAll('[data-i18n="peg.medals"]')].map(item=>{
+      const note=document.createElement('p');
+      item.after(note);
+      return note;
+    });
+    const labelSession=()=>notes.forEach(note=>{note.textContent=window.BooplandFeed.saveNote;});
+    labelSession();
+    window.addEventListener('boopland:languagechange',labelSession);
+  }
   function pause(){
     cancel();
     if(timer){clear();say('resume');render();}
@@ -436,7 +452,7 @@
     if(document.hidden){if(cursor&&!won(board,state))pause();else cancel();}
     else render();
   });
-  window.addEventListener('pagehide',()=>{cancel();save();});
+  window.addEventListener('pagehide',()=>{cancel();if(!book.available)save();});
   window.addEventListener('boopland:languagechange',()=>{
     cancel();render();
     if($('picker').open)picker();

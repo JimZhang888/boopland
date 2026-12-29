@@ -159,7 +159,7 @@ button.entry {justify-content:space-between;gap:4px}
   #status,#original,#tally {font-size:.83rem}
   .play-area {gap:6px}
 }
-@media(max-width:800px) and (min-height:501px){
+@media(max-width:800px) and (min-height:501px) and ((min-height:561px) or (max-width:559px)){
   .game-shell {max-height:1024px;--gap:clamp(6px,1.35dvh,18px);--x:clamp(9px,3vw,24px);--y:clamp(6px,1.5dvh,18px)}
   main {grid-template-columns:1fr;grid-template-rows:minmax(min-content,1.7fr) minmax(min-content,1fr);gap:var(--gap)}
   .play-area {grid-template-rows:auto minmax(94px,1fr) auto auto}
@@ -208,7 +208,7 @@ button.entry {justify-content:space-between;gap:4px}
   .operators button,footer button {min-height:44px}
   .selection-row {margin-top:1px}
 }
-@media(max-height:500px){
+@media(max-height:500px), (min-width:560px) and (max-height:560px){
   .game-shell {--gap:4px;--y:4px;--x:8px;min-height:310px;grid-template-columns:auto 1fr;grid-template-rows:auto minmax(min-content,1fr) auto}
   header {grid-template-columns:auto auto auto;border:none;gap:5px;padding:0}
   .back span,h1,nav svg,footer svg {display:none}
@@ -242,7 +242,8 @@ button.entry {justify-content:space-between;gap:4px}
 @media(max-height:346px) and (min-width:501px){
   .game-shell {--y:2px;--gap:3px}
   #pip {height:42px}
-  #chapter {font-size:.96rem}
+  #chapter {font-size:.9rem}
+  #chapter:after {font-size:14px}
   .play-area {grid-template-rows:auto minmax(73px,1fr) auto auto}
 }
 @media(max-height:500px) and (max-width:500px){
@@ -251,11 +252,11 @@ button.entry {justify-content:space-between;gap:4px}
   .play-area {grid-template-rows:auto 102px auto auto}
 }
 /* Reserve the rest of a short page for the felt, after measuring the notebook. */
-@media(max-width:800px) and (min-height:501px) {
+@media(max-width:800px) and (min-height:501px) and ((min-height:561px) or (max-width:559px)) {
   main {grid-template-rows:minmax(min-content,1fr) auto}
   .notebook {min-height:clamp(156px,28dvh,266px)}
 }
-@media(max-width:800px) and (min-height:501px) and (max-height:600px) {
+@media(max-width:800px) and (min-height:501px) and ((min-height:561px) or (max-width:559px)) and (max-height:600px) {
   .notebook {min-height:155px;grid-template-rows:auto 1fr auto}
   #tally {display:none}
   #status {grid-column:1/3}
@@ -288,4 +289,12 @@ body[data-timed=true] dialog::backdrop {background:#394b3bfa}
 @media (max-width: 480px) {
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) #chapter { font-size: 13px; line-height: 1.1; }
+}
+:root:is(:lang(ru),:lang(tr),:lang(vi)) { --hand:Georgia,"Times New Roman",serif }
+:root:is(:lang(es),:lang(fr)) { --hand:Georgia,"Times New Roman",serif; }
+
+@media(max-height:420px) and (min-width:480px) {
+  #dialog[data-panel=result] #dialog-content { grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px 10px; padding-block:5px 8px; }
+  #dialog[data-panel=result] .formula { padding:4px 5px; font-size:1.07rem; grid-column:1/-1; }
+  #dialog[data-panel=result] .record { padding:2px 5px; line-height:1.15; grid-column:1/-1; font-size:14px; }
 }

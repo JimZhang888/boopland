@@ -8,6 +8,15 @@
   const t=(key,values)=>BooplandI18n.t("tumble."+key,values);
   const P=ToyPhysics, L=ToyLevels, mode=matchMedia("(prefers-reduced-motion: reduce)");
   const table=$("#table"),ctx=table.getContext("2d"),dialog=$("dialog");
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    merge(next,other){
+      L.forEach(({routes},i)=>{
+        const path=other.best?.[i];
+        if(routes.includes(path)&&(!next.best[i]||path.length<next.best[i].length))next.best[i]=path;
+      });
+    }
+  });
   const saveKey="boopland:tumble-town:v1";
   const pieces=s=>s.filter(p=>p.kind==="tile");
   let index=0,level,state,history=[],best=Array(L.length).fill(""),phase="",note="",hint="",hover="",press;
@@ -21,12 +30,12 @@
   const watching=()=>!!motion?.replay;
   function save(){
     try{
-      (window.BooplandFeed?.storage ?? localStorage).setItem(saveKey,JSON.stringify({index,best,path:route()}));
+      (window.BooplandFeed?.storage ?? localProgress).setItem(saveKey,JSON.stringify({index,best,path:route()}));
     }catch{ /* In private browsing the in-memory game still works. */ }
   }
   function restore(){
     let data;
-    try{ data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(saveKey)) }catch{}
+    try{ data=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(saveKey)) }catch{}
     if (window.BooplandFeed) index = window.BooplandFeed.pick(L.length);
     if(Number.isInteger(data?.index) && L[data.index])index=data.index;
     if(Array.isArray(data?.best)){
@@ -87,9 +96,12 @@
     motion={steps,replay,i:0,elapsed:0,last:0};
     refresh();
   }
+  let away=false;
+  window.addEventListener("blur",()=>{away=true;press=null});
+  window.addEventListener("focus",()=>{away=false;if(motion)motion.last=0;schedule()});
   function tick(time){
     frame=0;
-    if(!motion || document.hidden || dialog.open)return;
+    if(!motion || away || document.hidden || dialog.open)return;
     const m=motion,step=m.steps[m.i],{turn,from,id}=step;
     const dt=m.last?Math.min((time-m.last)/1000,.05):0;
     m.last=time;m.elapsed+=dt;

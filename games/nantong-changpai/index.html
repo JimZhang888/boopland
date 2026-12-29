@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#eef0e4">
   <title data-i18n="nantong.title">南通长牌</title>
-  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="7"></script>
   <link rel="icon" href="./cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=dffe0114bcf5">
   <main class="shell">
     <header class="topbar">
       <a class="back icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">←</a>
@@ -41,17 +41,18 @@
     <section class="hand-panel">
       <div class="hand-caption"><strong id="you"></strong><span id="status" role="status" aria-live="polite"></span><span id="score"></span></div>
       <div class="own-melds" id="own-melds"></div>
-      <div class="hand-grid" id="hand" role="group" data-i18n-label="nantong.yourHand"></div>
+      <div class="hand-grid" id="hand" data-drag-input="pointer" role="group" data-i18n-label="nantong.yourHand"></div>
       <button class="hand-note" id="note"><span id="selection"></span><span id="waits"></span><b aria-hidden="true">↗</b></button>
     </section>
     <footer class="action-bar" id="actions"></footer>
   </main>
   <dialog id="modal"><div class="modal-inner"><div class="modal-nav"><a class="icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">←</a><button id="modal-close" class="icon-button close" data-i18n-label="nantong.close">×</button></div><div id="modal-content"></div><div id="modal-foot"></div></div></dialog>
-  <script src="../../i18n.js"></script>
-  <script src="./translations.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="./translations.js?v=2d8e102eba48"></script>
   <script src="./engine.js"></script>
   <script src="./study.js"></script>
   <script src="./art.js"></script>
-  <script src="./game.js"></script>
+  <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="./game.js?v=ba3600ad3ae2"></script>
 </body>
 </html>

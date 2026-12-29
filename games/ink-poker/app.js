@@ -6,8 +6,8 @@
   const {$, t, number, multiplier, short, red, label, level, base, el, div, span, para, button,
     describe, icon, stamp, card, mini, tabs, deckGrid, dialogs} = window.InkUI;
   const session = InkSession.open({
-    getItem: key => localStorage.getItem(key),
-    setItem: (key,value) => localStorage.setItem(key,value)
+    getItem: key => (window.BooplandStorage ?? localStorage).getItem(key),
+    setItem: (key,value) => (window.BooplandStorage ?? localStorage).setItem(key,value)
   });
   const sheets = dialogs();
   const store = InkShop(session, sheets, render, details);

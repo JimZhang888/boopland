@@ -1,6 +1,9 @@
 (function (root) {
   'use strict';
   const SIZE = 1000, MARGIN = 65, GAP = 36, EPS = 0.00001;
+  // A hint must clear the same movement threshold as a committed drag.
+  // SVG-to-board conversion can leave tiny remainders at a home position.
+  const MOVE_EPS = .2;
   const clone = nodes => nodes.map(p => ({ x: p.x, y: p.y }));
   const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   const cross = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
@@ -253,12 +256,14 @@
     [716083,716297,718388,717078,714920,718364,716675,717690,717301]];
 
   seeds.forEach(([seed],i) => levels.push(sampler(i,seed)));
+  // Local civil day, independent of daylight-saving changes.
+  const dayIndex = d => Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()) / 86400000;
+  const dayKey = (day=dayIndex(new Date())) => new Date(day * 86400000).toISOString().slice(0,10);
   function daily(date = new Date()) {
-    // Convert the local civil date once. No elapsed-time/DST dependency.
-    const day = Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()) / 86400000;
+    const day = dayIndex(date);
     const slot = ((day * 53) % 288 + 288) % 288;
     const i = slot % 36, l = sampler(i, seeds[i][1 + Math.floor(slot / 36)]);
-    l.date = new Date(day * 86400000).toISOString().slice(0,10);
+    l.date = dayKey(day);
     l.id = l.date;
     l.pattern = i;
     return l;
@@ -277,7 +282,7 @@
       let best, space = 0;
       for (let x = 95; x <= 905; x += 135) for (let y = 95; y <= 905; y += 135) {
         const next = move(level,nodes,id,{x,y});
-        if (!analyze(level,next).solved) continue;
+        if (distance(next[id],p) <= MOVE_EPS || !analyze(level,next).solved) continue;
         const gap = Math.min(...g.ids.flatMap(i=>next.map((q,j)=>i===j?Infinity:distance(q,next[i]))));
 
         let clearance = 120;
@@ -297,9 +302,10 @@
       if (best) return best;
     }
     if (!level.pieces) return classicHint(level,nodes);
-    const candidates = [], pending = groups.filter(g=>!g.fixed && distance(nodes[g.ids[0]],level.solution[g.ids[0]])>EPS);
+    const candidates = [], pending = groups.filter(g=>!g.fixed && distance(nodes[g.ids[0]],level.solution[g.ids[0]])>MOVE_EPS);
     function consider(g,point,parking) {
       const id = g.ids[0], next = move(level,nodes,id,point);
+      if (distance(nodes[id],next[id]) <= MOVE_EPS) return;
       if (g.ids.some(i=>next.some((q,j)=>i!==j && distance(q,next[i])<GAP+12))) return;
       if (parking && g.ids.some(i=>level.solution.some(q=>distance(q,next[i])<GAP+12))) return;
       const r = analyze(level,next);
@@ -319,7 +325,7 @@
     return {id, point:level.solution[id]};
   }
   const api = { levels, analyze, contact, clone, distance, hint, spread, clamp, validNodes, inBounds,
-    SIZE, GAP, piece, move, railEnds, daily };
+    SIZE, GAP, MOVE_EPS, piece, move, railEnds, daily, dayKey };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.YarnUntangle = Object.freeze(api);
 })(typeof window !== 'undefined' ? window : globalThis);

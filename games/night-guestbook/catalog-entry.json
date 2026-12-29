@@ -1,23 +1,23 @@
 {
   "title": "夜访登记簿",
-  "description": "守候十夜，核对五十位雨客的路章、口令与票号，在有限炉火和床位之间作出取舍。",
+  "description": "守十夜，翻旧页核对五十位雨客的证词。标出矛盾、分配床位，拼回渡口的地图。",
   "path": "./games/night-guestbook/index.html",
   "category": "解谜",
   "color": "#fdeed8",
   "cover": "./games/night-guestbook/cover-art-v2.webp",
   "locales": {
-    "en": {"title": "The Night Guestbook", "description": "Keep watch for ten nights. Check fifty visitors’ seals, passwords and tickets while balancing beds and hearth warmth."},
-    "ja": {"title": "夜の来客帳", "description": "十夜の宿守になり、五十人の印・合言葉・券番号を照合。限られた炉火と寝床を配ろう。"},
-    "ko": {"title": "밤손님 방명록", "description": "열 밤 동안 손님 쉰 명의 도장, 암호, 표를 대조하며 한정된 온기와 침대를 나누세요."},
-    "fr": {"title": "Le registre des nuits", "description": "Veillez dix nuits et vérifiez les sceaux, mots de passe et billets de cinquante visiteurs en ménageant lits et chaleur."},
-    "de": {"title": "Das Nachtgästebuch", "description": "Hüte die Herberge zehn Nächte. Prüfe Siegel, Kennwörter und Scheine von fünfzig Gästen und teile Betten und Wärme ein."},
-    "es": {"title": "El registro nocturno", "description": "Vigila diez noches, comprueba sellos, contraseñas y billetes de cincuenta visitantes y administra camas y calor."},
-    "pt-BR": {"title": "O livro dos visitantes", "description": "Cuide da pousada por dez noites, confira selos, senhas e bilhetes de cinquenta visitantes e distribua camas e calor."},
-    "vi": {"title":"Sổ khách đêm","description":"Kiểm tra 50 khách với các ghi chép cũ trong 10 đêm. Đánh dấu xung đột, phân bổ giường và sắp xếp bản đồ phà."},
-    "tr": {"title":"Gece konuk defteri","description":"On gece boyunca elli ziyaretçiyi eski girişlerle karşılaştır. Çatışmaları işaretle, yatakları ayır ve feribot haritasını bir araya getir."},
-    "id": {"title":"Buku Tamu Malam","description":"Periksa 50 pengunjung dengan catatan lama selama 10 malam. Tandai konflik, berikan tempat tidur dan buat peta feri."},
+    "en": {"title": "The Night Guestbook", "description": "Check fifty visitors against old entries over ten nights. Mark conflicts, assign beds and piece together a ferry map."},
+    "ja": {"title": "夜の来客帳", "description": "十夜に訪れる五十人の証言を過去の帳面と照合。矛盾に印をつけ、寝床を分けて渡し場の地図を復元しよう。"},
+    "ko": {"title": "밤손님 방명록", "description": "열 밤 동안 손님 쉰 명의 증언을 지난 기록과 대조하고 모순을 표시하세요. 침대를 나누고 나루 지도를 복원해 보세요."},
+    "fr": {"title": "Le registre des nuits", "description": "En dix nuits, comparez cinquante témoignages aux archives. Marquez les écarts, répartissez les lits et reconstituez le plan du bac."},
+    "de": {"title": "Das Nachtgästebuch", "description": "Prüfe in zehn Nächten fünfzig Gäste anhand alter Einträge. Markiere Widersprüche, verteile Betten und ergänze die Fährkarte."},
+    "es": {"title": "El registro nocturno", "description": "Contrasta cincuenta testimonios con el registro en diez noches. Marca contradicciones, reparte camas y reconstruye el mapa del embarcadero."},
+    "pt-BR": {"title": "O livro dos visitantes", "description": "Confira cinquenta relatos no livro em dez noites. Marque contradições, distribua camas e reconstrua o mapa do cais."},
+    "vi": {"title":"Sổ khách đêm","description":"Trực mười đêm, lật trang cũ để kiểm tra lời kể của 50 vị khách dưới mưa. Đánh dấu mâu thuẫn, phân giường và ghép lại bản đồ bến phà."},
+    "tr": {"title":"Gece konuk defteri","description":"On gece nöbet tut. Yağmurdan gelen 50 konuğun anlatımını eski kayıtlarla karşılaştır. Çelişkileri işaretle, yatakları dağıt ve iskele haritasını tamamla."},
+    "id": {"title":"Buku Tamu Malam","description":"Berjaga selama sepuluh malam. Cocokkan cerita 50 tamu yang datang saat hujan dengan catatan lama. Tandai kejanggalan, atur tempat tidur, dan susun peta dermaga."},
     "zh-TW": {"title":"夜訪登記簿","description":"守十夜，翻舊頁核對五十位雨客的證詞。標出矛盾、分配床位，拼回渡口的地圖。"},
-    "ru": {"title":"Ночные гости","description":"Проверьте пятьдесят посетителей по старым записям за десять ночей. Отметьте конфликты, назначите кровати и составьте карту парома."},
-    "it": {"title":"Ospiti notturni","description":"Controlla cinquanta visitatori contro vecchie voci in dieci notti. Segna i conflitti, assegna letti e metti insieme una mappa dei traghetti."}
+    "ru": {"title":"Ночные гости","description":"За десять ночей сверьте рассказы 50 гостей, пришедших под дождём, со старыми записями. Отметьте противоречия, распределите кровати и соберите карту переправы."},
+    "it": {"title":"Ospiti notturni","description":"Fai la guardia per dieci notti. Confronta i racconti di 50 ospiti arrivati sotto la pioggia con le vecchie pagine. Segna le contraddizioni, assegna i letti e ricostruisci la mappa del molo."}
   }
 }

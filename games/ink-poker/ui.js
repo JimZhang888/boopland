@@ -160,6 +160,7 @@ window.InkUI = (() => {
     $('modalClose').onclick = close;
     layer.addEventListener('click', e => { if (e.target === layer) close(); });
     layer.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
       if (e.key !== 'Tab') return;
       const controls = [...layer.querySelectorAll('button:enabled,a[href],input,select:enabled,summary')]

@@ -109,9 +109,15 @@ body dialog, body button.primary:enabled:not(.paused){background-image:url("../.
 .smile,.spark,.happy .eyes{display:none}
 .happy .smile,.happy .spark{display:block}
 .worried .mascot{transform:rotate(-9deg)}
-.mascot .pencil{transform-origin:84px 84px}
+.mascot .pencil{transform-origin:84px 84px;transform:rotate(-15deg)}
 .result-seal{padding:4px 0 12px}
 .result-seal .mascot{width:138px;margin:auto}
+@media(max-height:480px) and (min-width:421px){
+  #dialog[data-view=result] .result-seal{float:left;padding:2px 14px 4px 4px}
+  #dialog[data-view=result] .mascot{width:92px}
+  #dialog[data-view=result] .dialog-content p{margin-bottom:5px}
+  #dialog[data-view=result] .review-button{width:auto;min-width:120px;padding:4px 12px}
+}
 @media(prefers-reduced-motion:no-preference){
   .margin-doodle .eyes{transform-origin:74px 40px;animation:blink 6s infinite}
   .happy .spark{transform-origin:129px 14px;animation:shine 1.6s ease-in-out infinite}
@@ -282,4 +288,17 @@ details small{display:block;color:#66634c}
 @media (max-width: 480px) {
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header :is(.heading, .brand) { min-width: 0; }
+}
+:root:is(:lang(ru), :lang(tr), :lang(fr), :lang(de), :lang(es), :lang(pt-BR)) :is(h1, h2, .margin-doodle span) { font-family: Georgia, serif; }
+:root:lang(vi) :is(h1, h2, .margin-doodle span) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+@media (max-height:455px) and (min-width:501px){
+  #dialog[open][data-view=library]{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr) auto;gap:6px 14px;width:min(660px,calc(100% - 20px));padding:8px 12px}
+  #dialog[data-view=library] :is(.dialog-top,.dialog-content){grid-column:1/-1}
+  #dialog[data-view=library] .dialog-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:5px 8px}
+  #dialog[data-view=library] .dialog-content>p{margin:0;line-height:1.25}
+  #dialog[data-view=library] :is(.difficulty-tabs,.puzzle-list,.route-card){grid-column:1/-1;margin:0}
+  #dialog[data-view=library] .day-card{font-size:13px;padding:3px}
+  #dialog[data-view=library] .puzzle-list{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #dialog[data-view=library] .puzzle-card{min-height:48px}
+  #dialog[data-view=library] .dialog-back{margin:0;max-width:180px}
 }

@@ -9,9 +9,9 @@
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const painter=paint.createPainter($('board'),$('stage'));
   const storageKey='boopland.jelly-cling.v1';
-  let storage, saved;
-  try { storage=window.BooplandFeed?.storage ?? localStorage; } catch {}
-  try { saved=JSON.parse(storage?.getItem(storageKey)); } catch {}
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({ scores:{best:'min'}, levels:['runs'] });
+  let saved, sessionOnly=false;
+  try { saved=JSON.parse(tabSave.getItem(storageKey)); } catch {}
   const data={
     current: Number.isInteger(saved?.current) && levels[saved.current] ? saved.current:0,
     best:levels.map(({target},i)=>{
@@ -32,10 +32,10 @@
   const won=()=>board.groups(current()).length===board.colors.length;
   const exhausted=()=>idx===5 && path.length>=6 && !won();
   const playable=()=>!hidden&&!sheet.open&&!replay&&!won()&&!exhausted();
-  function save() {
+  function save(setting) {
     data.current=idx;
     data.runs[idx]=path;
-    try {storage?.setItem(storageKey,JSON.stringify(data))} catch {storage=null}
+    try {tabSave.setItem(storageKey,JSON.stringify(data),setting);sessionOnly=false;} catch {sessionOnly=true}
   }
   function listen() {
     if(!data.sound || hidden) return;
@@ -282,7 +282,7 @@
   function sheetText() {
     const pages=!$('pages').hidden;
     $('heading').textContent=t(pages?'levels':'help');
-    $('saveNote').textContent=window.BooplandFeed?.saveNote||(!storage?t('session'):t('progress',{n:data.best.filter(Boolean).length}));
+    $('saveNote').textContent=window.BooplandFeed?.saveNote||(sessionOnly?t('session'):t('progress',{n:data.best.filter(Boolean).length}));
     if(pages)drawPages();else paint.example($('demo'),'b');
   }
   function openSheet(pages) {
@@ -312,7 +312,7 @@
     data.sound=!data.sound;
     if(data.sound){listen();pop('tap')}
     else audio?.suspend().catch(()=>{});
-    save();refresh();
+    save('sound');refresh();
   };
   $('replay').onclick=()=>{watch(0,true);$('pause').focus({preventScroll:true})};
   $('seek').oninput=()=>watch(+$('seek').value);
@@ -367,7 +367,8 @@
     // Pointerup already moves the board. A synthesized click would hit the
     // new Next button after a win, or consume the next tap after a swipe.
     target.addEventListener('touchstart',e=>{
-      if(gesture&&gesture.button===btn&&e.cancelable)e.preventDefault();
+      // Even after the last move, a swipe must not consume the next tap.
+      if(e.cancelable&&e.touches.length===1)e.preventDefault();
     },{passive:false});
     target.addEventListener('pointermove',pointerMove);
     target.addEventListener('pointerup',pointerUp);
@@ -378,13 +379,14 @@
     if(btn)btn.addEventListener('click',e=>{if(!e.detail)move(+btn.dataset.dir)});
   }
   window.addEventListener('pointerup',listen,true);
-  window.addEventListener('blur',cancelGesture);
+  window.addEventListener('blur',()=>visibility(true));
+  window.addEventListener('focus',()=>visibility(document.hidden));
   window.addEventListener('keydown',e=>{
     if(e.repeat&&e.key==='Enter'){e.preventDefault();return}
-    if(hidden||sheet.open||e.altKey||e.metaKey)return;
+    if(hidden||sheet.open||e.altKey)return;
     listen();
     const key=e.key.toLowerCase();
-    if(e.ctrlKey&&key!=='z')return;
+    if((e.ctrlKey||e.metaKey)&&(e.shiftKey||key!=='z'))return;
     if(e.repeat)return;
     if(replay) {
       if(key==='escape') exitWatch();
@@ -447,5 +449,9 @@
   });
   load(window.BooplandFeed?.pick(levels.length) ?? data.current);
   motion.addEventListener('change',invalidate);
-  new ResizeObserver(()=>{painter.resize(board);invalidate()}).observe($('stage'));
+  new ResizeObserver(()=>{
+    painter.resize(board);
+    // Resizing clears the backing store, including the still frame under Help.
+    if(sheet.open&&!hidden)redraw();else invalidate();
+  }).observe($('stage'));
 })();

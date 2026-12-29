@@ -27,7 +27,7 @@ svg, button canvas { pointer-events:none }
 .symbols { position:absolute; width:0; height:0 }
 .shell {
   max-width:1030px; margin:auto; height:100vh; height:100dvh;
-  min-height:500px; padding:var(--margin); padding-top:max(env(safe-area-inset-top),var(--margin)); padding-bottom:max(env(safe-area-inset-bottom),var(--margin));
+  min-height:500px; padding:var(--margin); padding-top:max(env(safe-area-inset-top) + 3px,var(--margin)); padding-bottom:max(env(safe-area-inset-bottom),var(--margin));
   padding-inline:max(env(safe-area-inset-left),var(--margin)) max(env(safe-area-inset-right),var(--margin));
   display:grid; grid-template-rows:var(--nav) minmax(0,1fr); gap:clamp(8px,2.6vh,30px);
 }

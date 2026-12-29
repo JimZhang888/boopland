@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Mèo giành cá khô",
-      "description": "Giữ để ăn cắp cá, thả để tránh. Thách thức một người bạn trên một màn hình hoặc đối mặt với chín con mèo."
+      "description": "Giữ để lấy cá, thả tay dụ đối thủ vỗ hụt. Đấu với bạn trên cùng màn hình hoặc thử sức với chín chú mèo."
     },
     "tr": {
       "title": "Pati ve balık",
-      "description": "Balığı çalmak için tut, kaçmak için bırak. Bir ekranda bir arkadaşa meydan okuyun veya dokuz kediyle yüzleşin."
+      "description": "Balığı çalmak için basılı tut, rakibin boşa vurması için bırak. Aynı ekranda arkadaşınla oyna veya dokuz kediye meydan oku."
     },
     "id": {
       "title": "Cakar Berebut Ikan",
-      "description": "Pegang untuk mencuri ikan, lepaskan untuk menghindari. Tantang teman di satu layar atau menghadapi sembilan kucing."
+      "description": "Tahan untuk mencuri ikan, lepas agar lawan menepuk angin. Tantang teman di satu layar atau hadapi sembilan kucing."
     },
     "zh-TW": {
       "title": "貓爪搶魚乾",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Лапки и рыбки",
-      "description": "Держите, чтобы украсть рыбу, отпустите, чтобы уклониться. Вызов другу на одном экране или лицо девять кошек."
+      "description": "Зажми кнопку, чтобы стащить рыбу. Отпусти, чтобы соперник промахнулся. Сыграй с другом на одном экране или сразись с девятью котами."
     },
     "it": {
       "title": "Zampe e pesciolini",
-      "description": "Tenere premuto per rubare il pesce, lasciare andare a schivare. Sfida un amico su uno schermo o affronta nove gatti."
+      "description": "Tieni premuto per rubare il pesce e rilascia per far mancare il colpo al rivale. Sfida un amico sullo stesso schermo oppure affronta nove gatti."
     }
   },
   "searchAliases": [

@@ -4,6 +4,54 @@
   const slug = 'castle-sling',
     count = 24;
   const text = {
+    recovered: [
+      "已从最近一次有效操作恢复。",
+      "Restored the last valid step.",
+      "直前の有効な操作まで復元しました。",
+      "마지막으로 저장된 정상 단계로 복원했어요.",
+      "Dernière étape valide restaurée.",
+      "Letzter gültiger Schritt wiederhergestellt.",
+      "Se recuperó el último paso válido.",
+      "Última etapa válida restaurada.",
+      "Đã khôi phục bước hợp lệ gần nhất.",
+      "Son geçerli adım geri yüklendi.",
+      "Langkah terakhir yang valid dipulihkan.",
+      "已從最近一次有效操作復原。",
+      "Восстановлен последний верный шаг.",
+      "Ripristinato l’ultimo passaggio valido.",
+    ],
+    damaged: [
+      "本页存档损坏，已重新开始。",
+      "This page could not be restored. It has restarted.",
+      "このページを復元できないため、最初から始めます。",
+      "이 페이지를 복원할 수 없어 처음부터 다시 시작했어요.",
+      "Sauvegarde illisible. Cette page redémarre.",
+      "Seite neu gestartet. Spielstand nicht lesbar.",
+      "No se pudo recuperar la partida. Se reinició esta página.",
+      "Não foi possível restaurar esta página. Ela foi reiniciada.",
+      "Không thể khôi phục trang này. Đã bắt đầu lại.",
+      "Kayıt okunamadı. Bu sayfa yeniden başlatıldı.",
+      "Data halaman ini rusak. Halaman dimulai ulang.",
+      "本頁存檔損壞，已重新開始。",
+      "Сохранение повреждено. Эта страница начата заново.",
+      "Salvataggio danneggiato. Pagina riavviata.",
+    ],
+    keys: [
+      "Q、E 选上一块或下一块砖，1–3 取回收砖，R 轮选修补位。方向键瞄准，Shift 微调。A 换弧线，L 查看承重，V 放大。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "Q and E cycle through bricks. Use 1–3 for salvaged bricks and R to cycle through repair sites. Aim with the arrows, hold Shift for precision. A changes the arc, L shows loads and V zooms in. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "Q・Eでれんがを選択。1〜3で回収したれんが、Rで補修場所を選びます。矢印で狙い、Shiftで微調整。Aで弧を変更、Lで荷重を表示、Vで拡大。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "Q와 E로 벽돌을 골라요. 1–3은 회수한 벽돌, R은 수리 위치예요. 방향키로 조준하고 Shift로 미세 조정해요. A로 궤적을 바꾸고 L로 하중을 보고 V로 확대해요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "Q et E choisissent la brique, 1–3 les briques récupérées et R les emplacements à réparer. Visez avec les flèches et affinez avec Maj. A change la courbe, L affiche les charges et V agrandit. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "Q und E wechseln den Stein, 1–3 wählen geborgene Steine, R wechselt die Reparaturstelle. Mit Pfeilen zielen, Umschalt für Feinarbeit. A wechselt die Flugbahn, L zeigt die Last und V vergrößert. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "Q y E cambian de ladrillo. Usa 1–3 para los recuperados y R para elegir dónde reparar. Apunta con las flechas y afina con Mayús. A cambia el arco, L muestra las cargas y V amplía. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "Q e E mudam de tijolo. Use 1–3 para os recuperados e R para escolher onde reparar. Mire com as setas, Shift dá precisão. A muda o arco, L mostra as cargas e V amplia. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "Q và E đổi gạch, 1–3 chọn gạch thu hồi, R đổi chỗ vá. Dùng mũi tên để ngắm, Shift để chỉnh nhỏ. A đổi đường bắn, L xem tải, V phóng to. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "Q ve E ile tuğla seç. 1–3 ile toplanan tuğlaları, R ile onarım yerini seç. Oklarla nişan al, Shift ile ince ayar yap. A yayı değiştirir, L yükleri gösterir, V büyütür. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "Q dan E untuk memilih bata, 1–3 untuk bata bekas, R untuk lokasi perbaikan. Bidik dengan panah, tahan Shift untuk membidik tepat. A mengubah lengkung, L menampilkan beban, V memperbesar. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "Q、E 選上一塊或下一塊磚，1–3 取回收磚，R 輪選修補位。方向鍵瞄準，Shift 微調。A 換弧線，L 查看承重，V 放大。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "Q и E перебирают кирпичи. 1–3 выбирают собранные блоки, R меняет место ремонта. Цельтесь стрелками, с Shift — точнее. A меняет дугу, L показывает нагрузку, V приближает. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "Q ed E cambiano mattone. Usa 1–3 per quelli recuperati e R per scegliere la riparazione. Mira con le frecce, con Maiusc per la precisione. A cambia arco, L mostra i carichi, V ingrandisce. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
+    ],
     title: [
       '拆我家，砸你家',
       'Castle Sling',
@@ -29,12 +77,12 @@
       'Zieh einen Stein aus deiner Burg und wirf ihn gegen die andere Krone. Prüfe vorher die eigenen Stützen.',
       'Saca un ladrillo de tu castillo para derribar la corona rival. Comprueba antes tus propios pilares.',
       'Tire um bloco do seu castelo e derrube a coroa rival. Confira seus pilares antes de lançar.',
-      "Kéo một viên gạch từ lâu đài của mình và ném nó vào vương miện kia. Kiểm tra các thiết bị trước khi ném.",
-      "Kendi şatosundan bir tuğla çıkar ve onu diğer taç'a fırlat. Atmadan önce desteklerini kontrol et.",
-      "Tarik batu bata dari kastilmu sendiri dan lemparkan ke mahkota yang lain. Periksa dukunganmu sebelum kau melempar.",
+      "Rút gạch từ thành của mình rồi bắn sang đối diện. Trước khi hạ vương miện đối thủ, xem thành mình còn bao nhiêu trụ đỡ.",
+      "Kendi kalenden bir tuğla çekip karşıya fırlat. Rakibin tacını düşürmeden önce kalenin kaç desteği kaldığına bak.",
+      "Cabut batu bata dari kastelmu dan lontarkan ke seberang. Sebelum menjatuhkan mahkota lawan, periksa berapa tiang penopangmu yang tersisa.",
       "從自己的城堡抽磚投向對面。打落王冠前，先看腳下還剩幾根支柱。",
-      "Вытащить кирпич из своего замка и бросить его в другую корону. Проверьте свои поддержки, прежде чем вы бросите.",
-      "Tirare un mattone dal proprio castello e lanciarlo alla corona dell'altro. Controlla i tuoi supporti prima di lanciare.",
+      "Вынимайте блоки из своего замка и стреляйте ими по чужому. Прежде чем сбить чужую корону, проверьте, на чём держится ваша.",
+      "Togli un blocco dal tuo castello e lancialo contro quello avversario. Prima di far cadere la sua corona, conta i sostegni rimasti sotto la tua.",
     ],
     album: [
       '对局回放',
@@ -45,15 +93,16 @@
       'Wiederholung',
       'Repeticiones',
       'Reprises',
-      "Lặp lại",
-      "Yeniden oynat",
-      "Ulangi",
+      "Xem lại trận",
+      "Maç tekrarları",
+      "Tayangan ulang",
       "對局回放",
-      "Повторения",
-      "Ripetizioni",
+      "Записи игр",
+      "Replay",
     ],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripeti'],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     free: [
@@ -65,18 +114,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -103,12 +152,12 @@
       'Hier erscheinen die letzten sechs Partien.',
       'Aquí puedes repetir las seis últimas partidas.',
       'Veja aqui as últimas seis partidas concluídas.',
-      "Kết thúc một trận đấu để chơi lại 6 trận trước đây.",
-      "Son altı maçı tekrar oynamak için bir maçı bitir.",
-      "Selesai pertandingan untuk memainkan kembali enam terakhir di sini.",
+      "Xem lại tối đa 6 trận gần nhất đã chơi xong.",
+      "Biten son 6 maçı burada izleyebilirsin.",
+      "Tonton kembali 6 pertandingan terakhir yang selesai.",
       "對局結束後可以在這裡回看最近六場。",
-      "Завершите игру, чтобы переиграть последние шесть здесь.",
-      "Termina una partita per rigiocare le ultime sei partite qui.",
+      "Здесь можно пересмотреть последние шесть завершённых партий.",
+      "Qui puoi rivedere le ultime sei partite concluse.",
     ],
     complete: [
       '完成啦！',
@@ -119,12 +168,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -167,12 +216,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -183,19 +232,19 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
-    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Dự thảo", "Taslak", "Draf", "未完草稿", "Проект", "Bozza"],
+    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Bản nháp", "Taslak", "Draf", "未完草稿", "Черновик", "Bozza"],
     guided: [
       '使用提示的路线会标上「?」，最高两星。重来可独立挑战，已存的独立最佳会保留。',
       'A ? marks hints. These runs earn at most two stars. Restart to try unaided. Your best solo route is kept.',
@@ -205,12 +254,12 @@
       'Mit Tipp erscheint ein ? und es gibt höchstens zwei Sterne. Starte für einen eigenen Versuch neu. Dein bester Weg bleibt.',
       'Con pistas aparece ? y ganas dos estrellas como máximo. Reinicia para jugar sin ayuda. Tu mejor ruta se conserva.',
       'Com dicas aparece ? e o máximo é duas estrelas. Reinicie para jogar sem ajuda. Sua melhor rota fica salva.',
-      "A? marks hints. Những đường đua này có thể đạt được tối đa hai ngôi sao. Để thử lại mà không cần trợ giúp. Đường đi tốt nhất của anh vẫn được giữ.",
-      "A? işaretler ipucu. Bu yürüyüşler en fazla iki yıldız kazanır. Yardımsız denemek için yeniden başlat. En iyi solo rotanız korunmuş.",
-      "A? tanda petunjuk. Jalanan ini memperoleh paling banyak dua bintang. Mulai kembali untuk mencoba tanpa bantuan. Rute solo terbaikmu tetap terjaga.",
+      "Dấu «?» đánh dấu lượt có gợi ý, tối đa 2 sao. Chơi lại để tự giải. Kỷ lục không dùng gợi ý vẫn được giữ.",
+      "“?” ipucu kullandığın yolları gösterir. En fazla 2 yıldız alabilirsin. Yardımsız denemek için baştan başla. İpucusuz rekorun korunur.",
+      "Tanda “?” berarti ada petunjuk, jadi maksimal 2 bintang. Mulai lagi untuk mencoba sendiri. Rekor tanpa petunjuk tetap tersimpan.",
       "使用提示的路線會標上「?」，最高兩星。重來可獨立挑戰，已存的獨立最佳會保留。",
-      "A? обозначает подсказки. Эти прохождения получают максимум две звезды. Перезапустить, чтобы попробовать самостоятельно. Ваш лучший маршрут сохраняется.",
-      "A ? segna suggerimenti. Queste piste guadagnano al massimo due stelle. Riavvia per provare senza aiuto. Il tuo miglior percorso da solista viene mantenuto.",
+      "Знак «?» означает, что вы брали подсказку. Тогда можно получить до 2 звёзд. Начните заново, чтобы решить задачу без помощи. Лучший результат без подсказок сохранится.",
+      "Il «?» indica un percorso con aiuti, che vale al massimo 2 stelle. Ricomincia per provare senza aiuti. Il tuo miglior percorso senza aiuti rimane salvato.",
     ],
     best: [
       '本关独立最佳',
@@ -221,12 +270,12 @@
       'Bester eigener Weg',
       'Mejor sin ayuda',
       'Melhor sem ajuda',
-      "Đường đi đơn giản nhất",
-      "En iyi solo rota",
-      "Rute solo terbaik",
+      "Kỷ lục không gợi ý",
+      "İpucusuz rekor",
+      "Rekor tanpa petunjuk",
       "本關獨立最佳",
-      "Лучший одиночный маршрут",
-      "Miglior percorso solo",
+      "Лучшее без подсказок",
+      "Record senza aiuti",
     ],
     temporary: [
       '本次进度只在当前页面保留。',
@@ -237,14 +286,14 @@
       'Fortschritt bleibt nur auf dieser Seite.',
       'El progreso dura mientras esta página siga abierta.',
       'O progresso dura até você deixar esta página.',
-      "Tiến trình sẽ kéo dài cho đến khi bạn rời trang này.",
-      "İlerleme bu sayfadan ayrılana kadar devam eder.",
-      "Progres berlangsung sampai Anda meninggalkan halaman ini.",
+      "Tiến độ chỉ được giữ khi trang này còn mở.",
+      "İlerlemen yalnızca bu sayfa açıkken saklanır.",
+      "Progres hanya tersimpan selama halaman ini terbuka.",
       "本次進度只在當前頁面保留。",
-      "Прогресс продолжается до тех пор, пока вы не покинете эту страницу.",
-      "Il progresso dura fino a quando non si lascia questa pagina.",
+      "Прогресс сохранится, пока открыта эта страница.",
+      "I progressi durano finché questa pagina resta aperta.",
     ],
-    branch: ['换玩法', 'Modes', 'モード', '모드', 'Modes', 'Modus', 'Modos', 'Modos', "Chế độ", "Modlar", "Mode", "換玩法", "Режимы", "Modalità"],
+    branch: ['换玩法', 'Modes', 'モード', '모드', 'Modes', 'Modus', 'Modos', 'Modos', "Đổi chế độ", "Mod seç", "Mode", "換玩法", "Режимы", "Modalità"],
     guide: [
       '点自己的砖，再点对方的支柱瞄准。也可以直接拖过去。虚线停在首次撞击，按发射才会拆砖。点高抛可以绕过前排。',
       'Pick your brick, then tap an enemy pillar to aim, or drag between them. The line ends at first impact. Only Fire pulls the brick. Try a high arc over the front row.',
@@ -254,12 +303,12 @@
       'Tippe auf deinen Stein und dann auf eine gegnerische Säule oder ziehe direkt. Die Linie endet am ersten Treffer. Erst beim Schuss löst sich der Stein. Ein hoher Bogen überwindet die Front.',
       'Toca tu bloque y luego una columna rival o arrastra entre ambos. La línea termina al chocar. Solo al disparar se saca el bloque. Usa el tiro alto para superar la primera fila.',
       'Toque no seu bloco e depois num pilar rival ou arraste entre eles. A linha termina no primeiro impacto. Só ao lançar o bloco sai. Tente um arco alto sobre a frente.',
-      "Chọn gạch của bạn, sau đó nhấn vào một cột địch để nhắm, hoặc kéo giữa chúng. Đường tròn kết thúc khi va chạm đầu tiên. Chỉ có Lửa mới kéo gạch. Thử một cú bắn cao qua hàng đầu tiên.",
-      "Tuğlayı seçin, sonra hedeflemek için düşman sütununa dokunun veya aralarında sürükleyin. İlk çarpışmada çizgi biter. Sadece Ateş tuğlayı çekiyor. Ön sıranın üstünden yüksek bir yayı dene.",
-      "Pilih bata Anda, kemudian tekan pilar musuh untuk bertujuan, atau seret di antara mereka. Garis berakhir pada dampak pertama. Hanya api yang menarik batu bata. Cobalah busur tinggi di atas baris depan.",
+      "Chạm viên gạch của mình rồi chạm trụ đối thủ để ngắm, hoặc kéo gạch sang đó. Nét đứt dừng ở va chạm đầu tiên. Chỉ rút gạch khi nhấn Bắn. Chọn Bắn cao để vượt hàng trước.",
+      "Kendi tuğlana, ardından karşıdaki desteğe dokun veya tuğlayı oraya sürükle. Kesik çizgi ilk çarpmada biter. Tuğla ancak ateş edince çıkar. Ön sırayı aşmak için yüksek atış seç.",
+      "Ketuk bata sendiri lalu tiang lawan untuk membidik, atau seret ke sana. Garis putus-putus berhenti di benturan pertama. Bata baru dicabut saat ditembakkan. Gunakan tembakan tinggi untuk melewati baris depan.",
       "點自己的磚，再點對方的支柱瞄準。也可以直接拖過去。虛線停在首次撞擊，按發射才會拆磚。點高拋可以繞過前排。",
-      "Выберите свой кирпич, а затем нажмите на столб врага, чтобы прицелиться, или перетащите между ними. Линия заканчивается при первом ударе. Только Огонь тянет кирпич. Попробуйте сделать высокую дугу над первым рядом.",
-      "Scegli il tuo mattone, quindi toccare un pilastro nemico per mirare, o trascinare tra di loro. La linea termina al primo impatto. Solo il Fuoco tira il mattone. Prova un arco alto sopra la prima fila.",
+      "Нажмите на свой блок, затем на чужую опору или перетащите блок к цели. Пунктир ведёт до первого удара. Блок вынимается только при выстреле. Навесной бросок перелетает через передний ряд.",
+      "Tocca un tuo blocco, poi un sostegno avversario, oppure trascina il blocco sul bersaglio. Il tratteggio si ferma al primo urto. Il blocco si stacca solo al lancio. Usa il tiro alto per superare la prima fila.",
     ],
     extra: [
       '木砖、陶砖、石砖分别打 1、2、3 点。砖上数字是耐久。拆除后先结算自己的重心，再看能否发射。黄色表示松动，红色表示王冠会掉。',
@@ -270,12 +319,12 @@
       'Holz, Ton und Stein machen 1, 2 und 3 Schaden. Zahlen zeigen Haltbarkeit. Die Burg muss nach dem Ziehen stehen. Gelb warnt vor Wackeln, Rot vor Kronensturz.',
       'Madera, arcilla y piedra hacen 1, 2 y 3 de daño. Los números indican resistencia. Tu castillo debe aguantar tras sacar el bloque. Amarillo avisa de inestabilidad y rojo de caída.',
       'Madeira, argila e pedra causam 1, 2 e 3 de dano. Os números indicam resistência. Seu castelo precisa aguentar a retirada. Amarelo indica oscilação, vermelho indica queda.',
-      "Gỗ, đất sét và đá gây ra 1, 2 và 3 sát thương. Số liệu cho thấy độ bền. Lâu đài của anh phải đứng vững sau khi bị phá hủy. Amber cảnh báo về sự chuyển đổi trọng lượng. Đỏ nghĩa là vương miện của anh rơi xuống.",
-      "Tahta, çamur ve taş 1, 2 ve 3 zarar verir. Sayılar dayanıklılık gösteriyor. Kaleniz ateşe götürüldüğünde ayakta durmalı. Amber ağırlık değişimi konusunda uyarıyor. Kırmızı, taçınızın düştüğü anlamına geliyor.",
-      "Kayu, tanah liat dan batu menyebabkan 1, 2 dan 3 kerusakan. Angka menunjukkan ketahanan. Kastilmu harus berdiri setelah dipindah ke api. Amber memperingatkan berat badan yang bergeser. Merah berarti mahkotamu jatuh.",
+      "Gỗ, gốm và đá gây 1, 2 và 3 điểm sát thương. Số trên gạch là độ bền. Sau khi rút gạch, thành mình phải đứng vững mới bắn được. Vàng báo lung lay, đỏ báo rơi vương miện.",
+      "Ahşap, seramik ve taş sırasıyla 1, 2 ve 3 hasar verir. Sayılar dayanıklılığı gösterir. Tuğla çıktığında önce kalenin dengesi kontrol edilir. Sarı sallantı, kırmızı tacın düşeceği anlamına gelir.",
+      "Kayu, keramik, dan batu memberi 1, 2, dan 3 kerusakan. Angka menunjukkan daya tahan. Setelah bata dicabut, keseimbangan kastelmu diperiksa sebelum tembakan. Kuning berarti goyah, merah berarti mahkotamu akan jatuh.",
       "木磚、陶磚、石磚分別打 1、2、3 點。磚上數字是耐久。拆除後先結算自己的重心，再看能否發射。黃色表示鬆動，紅色表示王冠會掉。",
-      "Дерево, глина и камень наносят 1, 2 и 3 ед. урона. Числа показывают долговечность. Ваш замок должен стоять после удаления на огонь. Амбер предупреждает о смещении веса. Красный означает, что твоя корона падает.",
-      "Legno, argilla e pietra infliggono 1, 2 e 3 danni. I numeri mostrano la durevolezza. Il tuo castello deve stare dopo la rimozione al fuoco. Ambra avverte di spostare il peso. Rosso significa che la tua corona cade.",
+      "Дерево, керамика и камень наносят 1, 2 и 3 единицы урона. Число на блоке показывает прочность. После снятия блока сначала проверяется равновесие своего замка. Жёлтый цвет означает шаткость, красный — падение короны.",
+      "Legno, ceramica e pietra causano 1, 2 e 3 danni. Il numero sul blocco indica la resistenza. Dopo averlo tolto, prima del tiro si verifica l’equilibrio del tuo castello. Giallo significa instabilità, rosso indica che cadrà la corona.",
     ],
     rules: [
       '残局在限弹内取胜。对战时先掉王冠的一方输，24 投平局。飞过中线留下的整砖可在城下捡起，最多存 3 块。陶砖必碎，木砖碰石头会碎。',
@@ -286,14 +335,14 @@
       'Belagerungen haben ein Schusslimit. Im Duell verliert die erste gefallene Krone. Nach 24 Würfen gibt es ein Remis. Bis zu drei ganze Geschosse bleiben unter der Burg. Ton zerspringt immer, Holz an Stein.',
       'Los asedios tienen tiros limitados. En duelo pierde la primera corona que caiga. Empate tras 24 tiros. Recoge hasta tres bloques intactos bajo tu castillo. La arcilla se rompe siempre, la madera contra piedra.',
       'Cercos têm tiros limitados. No duelo perde quem deixar cair a coroa primeiro. Empate após 24 tiros. Pegue até três blocos inteiros sob o castelo. Argila sempre quebra, madeira quebra contra pedra.',
-      "Chiến thắng trong những cuộc bao vây hạn chế. Trong trận đấu, vương miện đầu tiên rơi xuống sẽ thua, với một trận hòa sau 24 ném. Tới 3 viên đạn còn nguyên vẹn ở giữa có thể được lấy ra từ dưới lâu đài. Đất sét vỡ, gỗ vỡ trên đá.",
-      "Sınırlı sayıda atışla kuşatmaları kazan. Düellolarda ilk düşen taç kaybeder, 24 atışlar sonrasında beraberlikle sonuçlanır. Merkezin üzerindeki üç tane sağlam atış şatonun altından alınabilir. Çamur kırılır, ahşap taştan kırılır.",
-      "Menang pengepungan dalam tembakan terbatas. Dalam duel, mahkota yang jatuh pertama kalah, dengan hasil imbang setelah 24 lemparan. Hingga tiga tembakan yang utuh di sepanjang pusat dapat diambil di bawah kastil. Tanah liat hancur, kayu pecah di batu.",
+      "Thắng câu đố trong số lần bắn cho phép. Khi đấu, ai rơi vương miện trước thì thua. Sau 24 lượt bắn là hòa. Nhặt tối đa 3 viên còn nguyên đã bay qua vạch giữa. Gốm luôn vỡ, gỗ vỡ khi chạm đá.",
+      "Bulmacayı atış sınırı içinde çöz. Düelloda tacı önce düşen kaybeder. 24 atışta beraberlik olur. Orta çizgiyi geçen sağlam tuğlalardan kalenin altında en fazla 3 tane birikir. Seramik her zaman, ahşap ise taşa çarptığında kırılır.",
+      "Menangi teka-teki dalam batas tembakan. Dalam duel, mahkota yang jatuh duluan kalah. Seri setelah 24 tembakan. Simpan hingga 3 bata utuh yang melewati garis tengah di bawah kastel. Keramik selalu pecah, kayu pecah jika mengenai batu.",
       "殘局在限彈內取勝。對戰時先掉王冠的一方輸，24 投平局。飛過中線留下的整磚可在城下撿起，最多存 3 塊。陶磚必碎，木磚碰石頭會碎。",
-      "Выиграйте осады в ограниченном количестве выстрелов. В дуэли первая падающая корона проигрывает, при ничьей после 24 бросков. До трех неповрежденных выстрелов по центру можно поднять ниже замка. Глина разрушается, дерево разбивает камень.",
-      "Vinci gli assedi in colpi limitati. Nei duelli perde la prima corona caduta, con pareggio dopo 24 lanci. Fino a tre colpi intatti attraverso il centro possono essere raccolti sotto il castello. L'argilla si frantuma, il legno si rompe sulla pietra.",
+      "Решите задачу за отведённое число бросков. В поединке проигрывает тот, чья корона упадёт первой. После 24 бросков — ничья. Под замком остаётся до трёх целых блоков, перелетевших середину поля. Керамика всегда бьётся, дерево — при ударе о камень.",
+      "Risolvi la sfida entro il limite di tiri. Nei duelli perde chi fa cadere per primo la propria corona. Dopo 24 tiri è pareggio. Sotto il castello restano fino a 3 blocchi intatti che hanno superato la metà campo. La ceramica si rompe sempre, il legno se colpisce la pietra.",
     ],
-    practice: ['限弹残局', 'Siege', '詰め城', '공성', 'Siège', 'Belagerung', 'Asedio', 'Cerco', "Vây hãm", "Kuşatma", "Pengepungan", "限彈殘局", "Осада", "Assedio"],
+    practice: ['限弹残局', 'Siege', '詰め城', '공성', 'Siège', 'Belagerung', 'Asedio', 'Cerco', "Ít đạn", "Sınırlı atış", "Tembakan terbatas", "限彈殘局", "Лимит бросков", "Tiri limitati"],
     ai: [
       '人机对战',
       'Vs CPU',
@@ -303,12 +352,12 @@
       'Gegen CPU',
       'Vs. máquina',
       'Vs. máquina',
-      "CPU",
-      "CPU karşısında",
-      "Manusia melawan robot",
+      "Đấu máy",
+      "Bilgisayar",
+      "Lawan bot",
       "人機對戰",
-      "Против ЦП",
-      "Uomo contro robot",
+      "Против ИИ",
+      "Contro il PC",
     ],
     hotseat: [
       '同屏双人',
@@ -320,11 +369,11 @@
       'Dos jugadores',
       'Dois jogadores',
       "Hai người",
-      "İki kişilik",
+      "İki kişi",
       "Dua pemain",
       "同屏雙人",
       "Вдвоём",
-      "Due giocatori",
+      "In due",
     ],
     pass: [
       '轮到另一方。交给下一位再继续。',
@@ -335,17 +384,17 @@
       'Gib den Bildschirm weiter.',
       'Pasa la pantalla al rival.',
       'Passe a tela ao rival.',
-      "Đưa màn hình cho người chơi tiếp theo.",
-      "Ekranı bir sonraki oyuncuya ver.",
-      "Serahkan layar ke pemain berikutnya.",
+      "Đến lượt đối thủ. Chuyển máy cho người tiếp theo rồi chơi tiếp.",
+      "Sıra rakibinde. Devam etmeden cihazı diğer oyuncuya ver.",
+      "Giliran lawan. Berikan perangkat kepada pemain berikutnya sebelum lanjut.",
       "輪到另一方。交給下一位再繼續。",
-      "Передавать экран следующему игроку.",
-      "Passare lo schermo al giocatore successivo.",
+      "Ход соперника. Передайте ему устройство, затем продолжите.",
+      "Tocca all’altra persona. Passale il dispositivo prima di continuare.",
     ],
-    low: ['平射', 'Low shot', '低く', '낮게', 'Tir bas', 'Flach', 'Tiro bajo', 'Tiro baixo', "Bắn thấp", "Düşük atış", "Tembakan rendah", "平射", "Низкий удар", "Colpo basso"],
-    high: ['高抛', 'High arc', '高く', '높게', 'Cloche', 'Hoch', 'Tiro alto', 'Tiro alto', "Góc cao", "Yüksek arc", "Busur tinggi", "高拋", "Высокая дуга", "Alto arco"],
-    power: ['受力', 'Loads', '荷重', '하중', 'Appuis', 'Last', 'Apoyos', 'Apoios', "Tải", "Yükler", "Muat", "受力", "Грузы", "Caricamento"],
-    fire: ['发射', 'Fire', '発射', '발사', 'Tirer', 'Feuer', 'Disparar', 'Lançar', "Bắn", "Ateş", "Tembak", "發射", "Огонь", "Spara"],
+    low: ['平射', 'Low shot', '低く', '낮게', 'Tir bas', 'Flach', 'Tiro bajo', 'Tiro baixo', "Bắn thẳng", "Düz atış", "Tembak datar", "平射", "Прямой", "Tiro diretto"],
+    high: ['高抛', 'High arc', '高く', '높게', 'Cloche', 'Hoch', 'Tiro alto', 'Tiro alto', "Bắn cao", "Yüksek atış", "Tembak tinggi", "高拋", "Навесом", "Tiro alto"],
+    power: ['受力', 'Loads', '荷重', '하중', 'Appuis', 'Last', 'Apoyos', 'Apoios', "Điểm tựa", "Destek", "Tumpuan", "受力", "Опоры", "Sostegni"],
+    fire: ['发射', 'Fire', '発射', '발사', 'Tirer', 'Feuer', 'Disparar', 'Lançar', "Bắn", "Ateş", "Tembak", "發射", "Огонь", "Lancia"],
     unsafe: [
       '仍要拆',
       'Pull anyway',
@@ -355,12 +404,12 @@
       'Trotzdem',
       'Sacar igual',
       'Tirar assim',
-      "Dù sao cũng kéo đi",
+      "Vẫn rút",
       "Yine de çek",
-      "Tarik saja",
+      "Tetap cabut",
       "仍要拆",
-      "Все равно вытащить",
-      "Tira comunque",
+      "Всё же снять",
+      "Togli lo stesso",
     ],
     pickBrick: [
       '点自己的砖，再瞄准对面的支柱。',
@@ -371,12 +420,12 @@
       'Wähle einen Stein und ziele auf eine Säule.',
       'Elige tu bloque y apunta al pilar rival.',
       'Escolha seu bloco e mire no pilar rival.',
-      "Chọn gạch của mình, sau đó nhắm vào cột đối thủ.",
-      "Tuğlanı seç, sonra rakip bir sütun hedefle.",
-      "Pilih batu bata Anda, kemudian bertujuan pada pilar pesaing.",
+      "Chọn gạch của bạn rồi ngắm trụ đối thủ.",
+      "Kendi tuğlanı seç, sonra karşıdaki desteği hedefle.",
+      "Pilih batamu, lalu bidik tiang lawan.",
       "點自己的磚，再瞄準對面的支柱。",
-      "Выберите свой кирпич, а затем нацеливаться на столб соперника.",
-      "Scegli il tuo mattone, poi mira a un pilastro rivale.",
+      "Выберите свой блок и прицельтесь в чужую опору.",
+      "Scegli un tuo blocco e mira a un sostegno avversario.",
     ],
     aim: [
       '点对面瞄准。看虚线最先碰到哪块砖。',
@@ -387,12 +436,12 @@
       'Ziele gegenüber. Prüfe den ersten Treffer.',
       'Apunta al otro lado. Mira el primer choque.',
       'Mire do outro lado. Veja o primeiro impacto.',
-      "Nhấn để nhắm. Kiểm tra chỗ va chạm đầu tiên.",
-      "Nişan almak için dokun. İlk çarpışmayı kontrol et.",
-      "Tekan untuk mengarahkan. Periksa dampak pertama.",
+      "Chạm bên kia để ngắm. Xem nét đứt chạm viên nào trước.",
+      "Karşıya dokunup nişan al. Kesik çizginin ilk değdiği tuğlaya bak.",
+      "Ketuk seberang untuk membidik. Lihat bata pertama yang disentuh garis.",
       "點對面瞄準。看虛線最先碰到哪塊磚。",
-      "Нажмите на цель. Проверьте первый удар.",
-      "Toccare attraverso per mirare. Controlla il primo impatto.",
+      "Нажмите на другую сторону. Какая опора первой окажется на пути пунктира?",
+      "Tocca il lato opposto per mirare. Guarda quale blocco incontra prima il tratteggio.",
     ],
     risk: [
       '先拆会掉冠！换一块，或再按确认。',
@@ -403,12 +452,12 @@
       'Deine Krone fällt! Neu wählen oder bestätigen.',
       '¡Caerá tu corona! Cambia o confirma.',
       'Sua coroa vai cair! Troque ou confirme.',
-      "Vương miện của ngươi sẽ rơi xuống! Chọn lại hoặc xác nhận.",
-      "Taçınız düşecek! Tekrar seç veya doğrula.",
-      "Mahkotamu akan jatuh! Pilih lagi atau konfirmasi.",
+      "Rút viên này sẽ rơi vương miện! Đổi viên khác hoặc nhấn lần nữa.",
+      "Bu tuğla çıkarsa tacın düşer! Başkasını seç veya tekrar bas.",
+      "Mahkotamu akan jatuh! Pilih bata lain atau tekan lagi untuk melanjutkan.",
       "先拆會掉冠！換一塊，或再按確認。",
-      "Твоя корона падет! Выберите еще раз или подтвердите.",
-      "La tua corona cadrà! Scegliere nuovamente o confermare.",
+      "Корона упадёт ещё до броска! Смените блок или нажмите снова.",
+      "La tua corona cadrà prima del tiro! Cambia blocco o premi di nuovo.",
     ],
     shaky: [
       '城会晃，王冠仍有支撑。',
@@ -419,12 +468,12 @@
       'Wacklig, die Krone bleibt oben.',
       'Se tambalea, pero la corona aguanta.',
       'Balança, mas a coroa se mantém.',
-      "Lắc lư, nhưng vương miện của anh vẫn còn.",
-      "Sallanıyor ama taç yükseliyor.",
-      "Goyang, tapi mahkotamu tetap berdiri.",
+      "Thành sẽ rung, nhưng vương miện vẫn có điểm tựa.",
+      "Kale sallanır ama tacın altında destek kalır.",
+      "Kastel akan goyah, tetapi mahkotanya masih tertopang.",
       "城會晃，王冠仍有支撐。",
-      "Дрожащие, но твоя корона остается вверху.",
-      "Tremolante, ma la tua corona rimane in piedi.",
+      "Замок пошатнётся, но под короной останется опора.",
+      "Il castello tremerà, ma la corona avrà ancora un sostegno.",
     ],
     safe: [
       '支撑稳当，可以发射。',
@@ -435,12 +484,12 @@
       'Stützen stehen. Feuer frei.',
       'Apoyos estables. Puedes disparar.',
       'Apoios firmes. Pode lançar.',
-      "Các lực lượng hỗ trợ trông ổn định. Bắn khi sẵn sàng.",
-      "Destekler sabit görünüyor. Hazır olduğunda ateş et.",
-      "Dukungan terlihat stabil. Tembak saat siap.",
+      "Điểm tựa vững. Có thể bắn.",
+      "Destek sağlam. Ateş edebilirsin.",
+      "Tumpuan kokoh. Siap menembak.",
       "支撐穩當，可以發射。",
-      "Поддержки выглядят стабильными. Огонь, когда готов.",
-      "Supporta look costante. Spara quando sei pronto.",
+      "Опоры надёжны. Можно стрелять.",
+      "Sostegni stabili. Puoi tirare.",
     ],
     loadHint: [
       '绿点能拆，黄点会晃，红叉会掉冠。',
@@ -451,12 +500,12 @@
       'Grün sicher, Gelb wacklig, Rot stürzt.',
       'Verde seguro, amarillo tiembla, rojo cae.',
       'Verde seguro, amarelo balança, vermelho cai.',
-      "Xanh lá cây an toàn, hồng lắc lư, đỏ rơi vương miện.",
-      "Yeşil güvenli, amber sallanıyor, kırmızı taç düşürüyor.",
-      "Hijau aman, amber goncang, merah jatuh mahkota.",
+      "Xanh có thể rút, vàng làm rung thành, dấu × đỏ làm rơi vương miện.",
+      "Yeşili çekebilirsin. Sarı sallar, kırmızı çarpı tacı düşürür.",
+      "Hijau aman dicabut, kuning membuat goyah, silang merah menjatuhkan mahkota.",
       "綠點能拆，黃點會晃，紅叉會掉冠。",
-      "Зеленый безопасен, янтарный колеблется, красный падает корону.",
-      "Verde è sicuro, ambra oscilla, rosso cade la corona.",
+      "Зелёная точка — можно снимать, жёлтая — замок зашатается. Красный крест — корона упадёт.",
+      "Verde indica un blocco sicuro, giallo un cedimento. Con la croce rossa cade la corona.",
     ],
     own: [
       '自家王冠先落地，没能开炮。',
@@ -467,12 +516,12 @@
       'Die eigene Krone fiel vor dem Schuss.',
       'Tu corona cayó antes de disparar.',
       'Sua coroa caiu antes do disparo.',
-      "Vương miện của anh rơi trước khi anh bắn được.",
-      "Ateş edemeden taçınız düştü.",
-      "Mahkotamu jatuh sebelum kau bisa menembak.",
+      "Vương miện của bạn rơi trước khi kịp bắn.",
+      "Atıştan önce kendi tacın düştü.",
+      "Mahkotamu jatuh sebelum sempat menembak.",
       "自家王冠先落地，沒能開炮。",
-      "Твоя корона упала, прежде чем ты смог стрелять.",
-      "La tua corona è caduta prima che tu potesse sparare.",
+      "Ваша корона упала до выстрела.",
+      "La tua corona è caduta prima del tiro.",
     ],
     dropped: [
       '王冠着地！支点倒下了。',
@@ -483,12 +532,12 @@
       'Stützen weg, Krone am Boden!',
       '¡Cedió el apoyo y cayó la corona!',
       'O apoio cedeu e a coroa caiu!',
-      "Bỏ vương miện xuống! Các lực lượng hỗ trợ đã rút lui.",
-      "Taçını indir! Destekler yol verdi.",
-      "Mahkota turun! Dukungan melepaskan diri.",
+      "Trụ đổ, vương miện rơi rồi!",
+      "Destek çöktü, taç düştü!",
+      "Tiang runtuh, mahkota jatuh!",
       "王冠著地！支點倒下了。",
-      "Корону опусти! Поддержка уступила место.",
-      "Corona giù! I supporti cedettero.",
+      "Опора рухнула, корона упала!",
+      "Il sostegno ha ceduto e la corona è caduta!",
     ],
     out: [
       '这次用完了砖。撤销后换个支点试试。',
@@ -499,12 +548,12 @@
       'Keine Schüsse. Zurück und andere Stütze wählen.',
       'Sin tiros. Deshaz y prueba otro apoyo.',
       'Sem tiros. Desfaça e tente outro apoio.',
-      "Không còn đạn nữa. Hủy và thử hỗ trợ khác.",
-      "Atış yok. Geri al ve başka bir destekle deneyelim.",
-      "Kehabisan tembakan. Batalkan dan coba dukungan lain.",
+      "Hết lượt bắn. Hoàn tác rồi thử ngắm trụ khác.",
+      "Atışın kalmadı. Geri alıp başka bir desteği dene.",
+      "Tembakan habis. Urungkan dan coba tiang lain.",
       "這次用完了磚。復原後換個支點試試。",
-      "Нет выстрелов. Отмените и попробуйте другую поддержку.",
-      "Senza colpi. Annulla e prova un altro supporto.",
+      "Броски закончились. Отмените ход и выберите другую опору.",
+      "Tiri esauriti. Annulla e prova a colpire un altro sostegno.",
     ],
     miss: [
       '没打中。改瞄准点或抛射高度。',
@@ -515,12 +564,12 @@
       'Daneben. Ziel oder Bogen ändern.',
       'Fallaste. Cambia la mira o el arco.',
       'Errou. Mude a mira ou o arco.',
-      "Thiếu. Thay đổi mục tiêu hay cung.",
-      "Kaçırdım. Nişan veya yayı değiştir.",
-      "Terlepas. Ubah sasaran atau busur.",
+      "Bắn trượt. Đổi điểm ngắm hoặc độ cao.",
+      "Iskaladın. Nişanı veya atış yüksekliğini değiştir.",
+      "Meleset. Ubah sasaran atau tinggi tembakan.",
       "沒打中。改瞄準點或拋射高度。",
-      "Промахнулся. Изменить цель или дуги.",
-      "Mancato. Cambiare mira o arco.",
+      "Мимо. Измените прицел или высоту броска.",
+      "Mancato. Cambia mira o altezza del tiro.",
     ],
     crash: [
       '砖碎了，再找一个支点。',
@@ -531,12 +580,12 @@
       'Stein gebrochen. Nächste Stütze suchen.',
       'Bloque roto. Busca otro apoyo.',
       'Bloco quebrado. Busque outro apoio.',
-      "Gạch vỡ. Tìm người hỗ trợ khác.",
+      "Gạch đã vỡ. Tìm trụ tiếp theo.",
       "Tuğla kırıldı. Başka bir destek bul.",
-      "Brick pecah. Cari dukungan lain.",
+      "Bata pecah. Cari tiang berikutnya.",
       "磚碎了，再找一個支點。",
-      "Кирпич сломан. Найдите другую поддержку.",
-      "Mattone rotto. Trova un altro supporto.",
+      "Блок разбит. Выберите следующую опору.",
+      "Blocco rotto. Cerca un altro sostegno.",
     ],
     dent: [
       '裂开了。再打同一块能继续削弱它。',
@@ -547,12 +596,12 @@
       'Ein Riss! Noch einmal treffen.',
       'Se agrietó. Dale otra vez.',
       'Rachou. Acerte de novo.',
-      "Đã bị vỡ. Đánh nó lại để làm yếu nó.",
-      "Çökmüş. Zayıflatmak için tekrar vur.",
-      "Terpecah. Pukul lagi untuk melemahkan.",
+      "Gạch đã nứt. Bắn tiếp vào đó để làm yếu thêm.",
+      "Tuğla çatladı. Zayıflatmak için yine oraya at.",
+      "Bata retak. Tembak lagi di situ untuk melemahkannya.",
       "裂開了。再打同一塊能繼續削弱它。",
-      "Раскололся. Ударьте его снова, чтобы ослабить его.",
-      "Crepato. Colpiscilo di nuovo per indebolirlo.",
+      "Появилась трещина. Ещё один удар ослабит этот блок.",
+      "Una crepa! Colpisci di nuovo lo stesso blocco per indebolirlo.",
     ],
     thinking: [
       '对手正在挑砖…',
@@ -563,12 +612,12 @@
       'Gegner zielt…',
       'Rival apuntando…',
       'Rival mirando…',
-      "Đối thủ đang nhắm...",
-      "Rakip hedef alıyor...",
-      "Musuh mengarahkan...",
+      "Đối thủ đang chọn gạch…",
+      "Rakip tuğla seçiyor…",
+      "Lawan sedang memilih bata…",
       "對手正在挑磚…",
-      "Противник нацеливается...",
-      "Avversario che mira...",
+      "Соперник выбирает блок…",
+      "L’avversario sceglie il blocco…",
     ],
     drawn: ['平局', 'Draw', '引き分け', '무승부', 'Égalité', 'Remis', 'Empate', 'Empate', "Hòa", "Berabere", "Seri", "平局", "Ничья", "Pareggio"],
     redWon: [
@@ -581,11 +630,11 @@
       'Gana rojo',
       'Vermelho vence',
       "Đỏ thắng",
-      "Kırmızı kazanıyor",
+      "Kırmızı kazandı",
       "Merah menang",
       "紅方勝",
-      "Красные выигрывают",
-      "Il rosso vince",
+      "Победа красных",
+      "Vince il rosso",
     ],
     blueWon: [
       '蓝方胜',
@@ -597,11 +646,11 @@
       'Gana azul',
       'Azul vence',
       "Xanh thắng",
-      "Mavi kazanıyor",
+      "Mavi kazandı",
       "Biru menang",
       "藍方勝",
-      "Синий выигрывает",
-      "Il blu vince",
+      "Победа синих",
+      "Vince il blu",
     ],
     reclaim: [
       '城下有整砖，点它就能还击。',
@@ -612,12 +661,12 @@
       'Ganzen Stein unter der Burg aufnehmen.',
       'Recoge un bloque entero bajo tu castillo.',
       'Pegue um bloco inteiro sob o castelo.',
-      "Lấy một viên gạch còn nguyên dưới lâu đài của anh.",
-      "Kalenin altından bir tuğla al.",
-      "Ambil batu bata yang masih utuh di bawah kastilmu.",
+      "Có gạch nguyên dưới thành. Chạm để bắn trả.",
+      "Kalenin altında sağlam tuğla var. Dokunup karşılık ver.",
+      "Ada bata utuh di bawah kastel. Ketuk untuk membalas.",
       "城下有整磚，點它就能還擊。",
-      "Подберите неповрежденный кирпич под вашим замком.",
-      "Prendi un mattone intatto sotto il tuo castello.",
+      "Под замком есть целый блок. Нажмите на него для ответного броска.",
+      "Hai un blocco intatto sotto il castello. Toccalo per rispondere al fuoco.",
     ],
     redTurn: [
       '红方回合',
@@ -628,12 +677,12 @@
       'Rot am Zug',
       'Turno rojo',
       'Vez vermelha',
-      "Đường đỏ",
-      "Kırmızı dön",
-      "Belok merah",
+      "Lượt đỏ",
+      "Sıra kırmızıda",
+      "Giliran merah",
       "紅方回合",
-      "Красный поворот",
-      "Girare in rosso",
+      "Ход красных",
+      "Tocca al rosso",
     ],
     blueTurn: [
       '蓝方回合',
@@ -644,12 +693,12 @@
       'Blau am Zug',
       'Turno azul',
       'Vez azul',
-      "Đi vòng xanh",
-      "Mavi dön",
-      "Berbalik biru",
+      "Lượt xanh",
+      "Sıra mavide",
+      "Giliran biru",
       "藍方回合",
-      "Синий поворот",
-      "La svolta blu",
+      "Ход синих",
+      "Tocca al blu",
     ],
     tutorial: [
       '点箭头下的木砖，照虚线发射，打掉蓝方支柱。',
@@ -660,14 +709,14 @@
       'Holz unter dem Pfeil wählen und auf die blaue Stütze feuern.',
       'Elige la madera bajo la flecha y dispara al pilar azul.',
       'Escolha a madeira sob a seta e atire no pilar azul.',
-      "Chọn gỗ dưới mũi tên. Bắn dọc theo cung chấm ở cột xanh.",
-      "Okların altındaki ağacı seç. Mavi sütundaki noktalı yayı takip edin.",
-      "Pilih kayu di bawah panah. Tembak di sepanjang busur bertitik di pilar biru.",
+      "Chọn gạch gỗ dưới mũi tên. Bắn theo nét đứt để hạ trụ xanh.",
+      "Okun altındaki ahşap tuğlayı seç. Kesik çizgi boyunca atıp mavi desteği düşür.",
+      "Ketuk bata kayu di bawah panah. Ikuti garis untuk merobohkan tiang biru.",
       "點箭頭下的木磚，照虛線發射，打掉藍方支柱。",
-      "Выберите дерево под стрелкой. Огонь вдоль пунктирной дуги у синего столба.",
-      "Scegli il legno sotto la freccia. Sparate lungo l'arco tratteggiato al pilastro blu.",
+      "Выберите деревянный блок под стрелкой. Бросьте его по пунктиру, чтобы выбить синюю опору.",
+      "Scegli il blocco di legno sotto la freccia e segui il tratteggio per abbattere il sostegno blu.",
     ],
-    scope: ['放大', 'Zoom', '拡大', '확대', 'Loupe', 'Lupe', 'Lupa', 'Lupa', "Phóng to", "Yakınlaştır", "Perbesar", "放大", "Увеличить", "Ingrandisci"],
+    scope: ['放大', 'Zoom', '拡大', '확대', 'Loupe', 'Lupe', 'Lupa', 'Lupa', "Phóng to", "Büyüt", "Perbesar", "放大", "Лупа", "Zoom"],
     ownTower: [
       '自家城',
       'My castle',
@@ -677,14 +726,14 @@
       'Meine Burg',
       'Mi castillo',
       'Meu castelo',
-      "Lâu đài của tôi",
-      "Kalem",
-      "Kastilku",
+      "Thành mình",
+      "Kendi kalen",
+      "Kastelmu",
       "自家城",
-      "Мой замок",
-      "Il mio castello",
+      "Свой замок",
+      "Il tuo castello",
     ],
-    targetTower: ['对方城', 'Rival castle', '相手の城', '상대 성', 'Adversaire', 'Gegner', 'Rival', 'Rival', "Lâu đài đối thủ", "Rakip kale", "Kastil saingan", "對方城", "Замок-конкурент", "Castello di Rival"],
+    targetTower: ['对方城', 'Rival castle', '相手の城', '상대 성', 'Adversaire', 'Gegner', 'Rival', 'Rival', "Thành đối thủ", "Rakip kale", "Kastel lawan", "對方城", "Замок соперника", "Castello avversario"],
     readyAim: [
       '红色十字是瞄准点，绿框是首撞砖。',
       'Red cross marks aim. Green outlines first impact.',
@@ -694,12 +743,12 @@
       'Rot zeigt das Ziel, Grün den ersten Treffer.',
       'Rojo apunta. Verde marca el primer impacto.',
       'Vermelho mira. Verde indica o primeiro impacto.',
-      "Chữ thập đỏ đánh dấu mục tiêu. Đường màu xanh dương là điểm va chạm đầu tiên.",
-      "Kırmızı haç işaretleri hedefe. Yeşil ilk çarpışmayı gösteriyor.",
-      "Salib merah menandakan tujuan. Hijau menunjukkan tabrakan pertama.",
+      "Dấu chữ thập đỏ là điểm ngắm. Khung xanh đánh dấu viên bị trúng trước.",
+      "Kırmızı artı nişan noktasıdır. Yeşil çerçeve ilk çarpacağın tuğlayı gösterir.",
+      "Bidik dengan tanda silang merah. Bingkai hijau menandai bata pertama yang terkena.",
       "紅色十字是瞄準點，綠框是首撞磚。",
-      "Красный крест на цели. Зеленый контур указывает на первое столкновение.",
-      "Le croci rosse mirano. Verde delinea primo impatto.",
+      "Красный крест — точка прицела. В зелёной рамке блок, в который вы попадёте первым.",
+      "Il mirino rosso è il punto di mira. La cornice verde segna il primo blocco colpito.",
     ],
     forgeAI: [
       '修城对机',
@@ -710,12 +759,12 @@
       'Reparatur · KI',
       'Reparar · IA',
       'Reparo · IA',
-      "Sửa chữa CPU",
-      "Tamir vs CPU",
-      "Perbaiki vs CPU",
+      "Sửa thành đấu máy",
+      "Onarım ve bot",
+      "Perbaikan vs bot",
       "修城對機",
-      "Ремонт против CPU",
-      "Riparazione vs CPU",
+      "Ремонт с ИИ",
+      "Ripara contro il PC",
     ],
     forgePair: [
       '双人修城',
@@ -726,12 +775,12 @@
       'Reparaturduell',
       'Duelo de reparación',
       'Duelo de reparo',
-      "Sửa chữa trận đấu",
-      "Tamir düellosu",
-      "Perbaiki duel",
+      "Hai người sửa thành",
+      "İki kişilik onarım",
+      "Perbaikan berdua",
       "雙人修城",
-      "Ремонтная дуэль",
-      "Riparazione del duello",
+      "Ремонт вдвоём",
+      "Ripara in due",
     ],
     forgeRules: [
       '修城对战中，先点城下捡来的砖，再点自家带加号的受损位置，按修补可消耗本回合补墙。也可以瞄准敌城反击。12 座城的风向与支撑各异。',
@@ -742,14 +791,14 @@
       'Wähle im Reparaturduell einen aufgefangenen Stein. Tippe auf ein Plus und auf Reparieren, um den Zug zum Ausbessern zu nutzen, oder schieß zurück. Zwölf Burgen mit wechselndem Wind.',
       'En un duelo de reparación, elige un bloque recogido. Toca un + propio y Reparar para gastar el turno en arreglarlo o apunta al rival. Doce castillos con vientos variables.',
       'No duelo de reparo, escolha um bloco recolhido. Toque em um + e em Reparar para usar o turno reconstruindo ou atire de volta. Doze castelos com ventos variados.',
-      "Trong một trận đấu sửa chữa, chọn một khối đã được khôi phục. Nhấn vào một dấu cộng trên lâu đài của bạn và nhấn Repair để dành thời gian xây dựng lại, hoặc nhắm vào để bắn trả. Thử 12 lần với gió thay đổi.",
-      "Tamir düellosunda, geri kazanılmış bir blok seç. Kalenizde bir artı işaretleyin ve tur yeniden inşa etmek için Tamir'e basın veya ateş etmeye devam etmek için hedefe doğru ilerleyin. Değişen rüzgarlarla 12 tane deney yap.",
-      "Dalam duel perbaikan, pilih blok yang dipulihkan. Tap plus pada kastil Anda dan tekan Repair untuk menghabiskan putaran membangun kembali, atau bertujuan untuk kembali menembak. Cobalah 12 kali dengan angin yang bervariasi.",
+      "Trong trận sửa thành, chạm viên nhặt dưới thành rồi chạm dấu cộng trên tường hỏng. Nhấn Sửa để dành lượt này vá thành, hoặc ngắm đối thủ để phản công. Mỗi thành trong 12 thành có gió và trụ đỡ riêng.",
+      "Onarım maçında kalenin altındaki tuğlayı seç, sonra kendi duvarındaki artıya dokun. Bu turu onarıma ayırmak için Onar’a bas veya karşı kaleye nişan al. 12 kalenin de rüzgârı ve destekleri farklı.",
+      "Dalam duel perbaikan, ketuk bata di bawah kastel lalu tanda tambah di dinding yang rusak. Tekan Perbaiki untuk memakai giliran ini, atau bidik lawan dan serang balik. Setiap dari 12 kastel punya angin dan tumpuan berbeda.",
       "修城對戰中，先點城下撿來的磚，再點自家帶加號的受損位置，按修補可消耗本回合補牆。也可以瞄準敵城反擊。12 座城的風向與支撐各異。",
-      "В дуэли по ремонту выберите восстановленный блок. Нажмите плюс на вашем замке и нажмите Ремонт, чтобы провести поворот восстановления, или цель через, чтобы вернуть огонь. Попробуйте двенадцать держать с изменяющимися ветрами.",
-      "In un duello di riparazione, seleziona un blocco recuperato. Toccare un plus sul tuo castello e premere Riparazione per trascorrere il turno di ricostruzione, o mirare attraverso per rispondere al fuoco. Prova dodici torri con venti mutevoli.",
+      "В режиме ремонта выберите блок под замком и нажмите на плюс на своей стене. Кнопка «Чинить» потратит ход на ремонт. Можно и выстрелить по сопернику. На каждой из 12 арен свои ветер и опоры.",
+      "Nei duelli con riparazioni tocca un blocco recuperato e poi un segno più sul muro danneggiato. Premi Ripara per usare il turno o mira all’altro castello per contrattaccare. Vento e sostegni cambiano in ciascuna delle 12 arene.",
     ],
-    mend: ['修补', 'Repair', '補修', '수리', 'Réparer', 'Reparieren', 'Reparar', 'Reparar', "Sửa chữa", "Tamir et", "Perbaiki", "修補", "Ремонт", "Riparazione"],
+    mend: ['修补', 'Repair', '補修', '수리', 'Réparer', 'Reparieren', 'Reparar', 'Reparar', "Sửa", "Onar", "Perbaiki", "修補", "Чинить", "Ripara"],
     mended: [
       '这块砖补进了墙里。',
       'Block fitted back into the wall.',
@@ -759,12 +808,12 @@
       'Mauer ausgebessert.',
       'Muro reparado.',
       'Muro reparado.',
-      "Khối sắt được gắn vào tường.",
-      "Blok duvara yerleşti.",
-      "Blok yang dipasang kembali ke dinding.",
+      "Đã vá tường bằng viên gạch này.",
+      "Tuğla duvara yerleştirildi.",
+      "Bata terpasang di dinding.",
       "這塊磚補進了牆裡。",
-      "Блок вставляется в стену.",
-      "Blocco montato di nuovo nel muro.",
+      "Блок вставлен в стену.",
+      "Blocco reinserito nel muro.",
     ],
     mendTip: [
       '点自家加号补墙，或瞄准对面反击。',
@@ -775,12 +824,12 @@
       'Mit + reparieren oder zurückschießen.',
       'Pulsa + para reparar o apunta al rival.',
       'Toque em + para reparar ou mire no rival.',
-      "Nhấn vào một dấu cộng để sửa chữa hoặc nhắm vào để bắn lại.",
-      "Tamir etmek için artı işaretine basın veya ateş etmek için hedefe doğru basın.",
-      "Tekan plus untuk memperbaiki atau bertujuan untuk menembak kembali.",
+      "Chạm dấu cộng để vá thành hoặc ngắm đối thủ để bắn trả.",
+      "Duvarındaki artıya dokunup onar veya karşı kaleyi hedefle.",
+      "Ketuk tanda tambah untuk memperbaiki atau bidik lawan untuk membalas.",
       "點自家加號補牆，或瞄準對面反擊。",
-      "Нажмите плюс, чтобы ремонт или цель через огонь обратно.",
-      "Toccare un plus per riparare o mirare attraverso per sparare indietro.",
+      "Нажмите на плюс для ремонта или прицельтесь в чужой замок.",
+      "Tocca un segno più per riparare o mira al nemico per contrattaccare.",
     ],
   };
   const I = window.BooplandI18n,
@@ -1006,31 +1055,16 @@
   }
   const now = () => performance.now();
   const key = 'boopland:' + slug + ':v1';
-  let book = { pages: {}, stars: {}, level: 0, mode: 0 },
-    blocked = false,
-    previous = '';
-  try {
-    let raw = (F?.storage ?? localStorage).getItem(key),
-      data = JSON.parse(raw);
-    if (
-      data &&
-      data.pages &&
-      data.stars &&
-      !Array.isArray(data.pages) &&
-      typeof data.pages === 'object' &&
-      typeof data.stars === 'object'
-    ) {
-      book = data;
-      previous = raw;
-    }
-  } catch {}
+  const workshop = window.BooplandWorkshop({
+    key, storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+  });
+  const { book, edits } = workshop;
+  let blocked = false;
   const index = (i, size) => Number.isInteger(i) && i >= 0 && i < size;
   let level = F?.pick(count) ?? (index(book.level, count) ? book.level : 0),
     mode = 0,
     S,
     U = {},
-    history = [],
-    active = null,
     stamp = 0,
     view = null,
     paintOnly = false;
@@ -1039,84 +1073,49 @@
     until = 0,
     pending = 0,
     drawScale = 1,
-    currentFrame = 0,
-    prior = null;
+    currentFrame = 0;
   const pageKey = (i = level, m = mode) => m + '-' + i;
-  book.stars = Object.fromEntries(
-    Object.entries(book.stars).filter(([k, v]) => /^[01234]-[0-9]+$/.test(k) && index(v, 4)),
-  );
-  if (!book.best || Array.isArray(book.best) || typeof book.best !== 'object') book.best = {};
   function persist(passive = false) {
-    if (!S || active !== null) return;
-    book.level = level;
-    book.mode = mode;
-    book.pages[pageKey()] = { s: clone(S), h: history.slice(-18) };
-    try {
-      const storage = F?.storage ?? localStorage;
-      const latest = storage.getItem(key);
-      if (previous && latest !== previous) {
-        if (passive) return;
-        try {
-          const remote = JSON.parse(latest);
-          if (remote?.stars && remote?.pages) {
-            for (let [k, v] of Object.entries(remote.stars))
-              if (index(v, 4)) book.stars[k] = max(book.stars[k] || 0, v);
-            for (let [k, v] of Object.entries(remote.pages)) if (k !== pageKey()) book.pages[k] = v;
-            if (remote.best && typeof remote.best === 'object') {
-              if (!book.best || typeof book.best !== 'object') book.best = {};
-              for (const [k, v] of Object.entries(remote.best))
-                if (v?.score > (book.best[k]?.score || 0)) book.best[k] = v;
-            }
-            app.merge?.(remote);
-          }
-        } catch {}
-      }
-      let value = JSON.stringify(book);
-      try {
-        storage.setItem(key, value);
-      } catch {
-        value = JSON.stringify(book, (k, v) => (k === 'h' && Array.isArray(v) ? undefined : v));
-        storage.setItem(key, value);
-      }
-      previous = value;
-      blocked = false;
-    } catch {
-      blocked = true;
-    }
+    if (S && !stroke.active) blocked = !workshop.save(level, mode, S, passive);
   }
   function remember() {
-    history.push(clone(S));
-    if (history.length > 48) history.shift();
+    edits.remember(S);
   }
   function restore() {
+    keys.reset();
     U = {};
     app.restore?.();
   }
   function undo() {
-    if (active !== null || !history.length) return;
-    S = history.pop();
+    stepHistory(false);
+  }
+  function stepHistory(forward) {
+    if (stroke.active || app.noUndo?.()) return;
+    const next = edits.step(S, forward);
+    if (!next) return;
+    S = next;
     lastFlash = '';
     restore();
     commit();
   }
   function restart() {
-    if (active !== null) return;
+    if (stroke.active) return;
     remember();
     lastFlash = '';
     S = app.initial(level, mode);
-    if (app.noHistory?.()) history = [];
+    if (app.noHistory?.()) edits.load();
     restore();
     commit();
   }
   function visit(i, m = 0, restart = false) {
+    stroke.abort();
     if (S) persist();
-    active = null;
     level = i;
     mode = m;
-    history = [];
+    edits.load();
     lastFlash = '';
     paletteIndex = (i + m) % palette.length;
-    let old = book.pages[pageKey()];
+    const saved = book.pages[pageKey()];
     const valid = x => {
       try {
         return x && app.valid(x, i, m);
@@ -1124,14 +1123,18 @@
         return false;
       }
     };
-    if (!restart && valid(old?.s)) {
+    const resume = !restart;
+    const old = resume && workshop.restorePage(saved, valid);
+    if (old) {
       S = clone(old.s);
-      if (Array.isArray(old.h)) history = old.h.filter(valid).slice(-18);
+      if (!app.noHistory?.()) edits.load(old, valid);
     } else S = app.initial(i, m);
     restore();
     commit();
+    if (resume && saved && saved !== old) flash(old ? 'recovered' : 'damaged', 3500);
   }
   function refresh() {
+    if (canvas.getAttribute('aria-description') !== t('keys')) canvas.setAttribute('aria-description', t('keys'));
     if (!S) return;
     document.title = t('title');
     $('pick').textContent = (app.label?.() || t('menu') + ' ' + (level + 1) + ' / ' + count) + ' ▾';
@@ -1140,7 +1143,8 @@
     $('session').textContent = F?.saveNote || (blocked ? t('temporary') : '');
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = (S.guided ? '? ' : '') + (app.status?.() || '');
-    $('undo').disabled = !history.length || !!app.noUndo?.();
+    $('undo').disabled = !edits.canUndo || !!app.noUndo?.();
+    $('redo').disabled = !edits.canRedo || !!app.noUndo?.();
     $('main').textContent = t(app.button?.() || 'done');
     $('main').disabled = !!app.disabled?.();
     tools = app.tools?.() || [];
@@ -1228,6 +1232,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      keys.draw(keyRing);
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -1241,51 +1250,6 @@
     if (app.step && app.step(dt, ts)) request();
     draw();
   }
-  function eventPoint(e) {
-    const b = canvas.getBoundingClientRect();
-    return {
-      x: clamp(((e.clientX - b.left) * W) / b.width, 0, W),
-      y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
-    };
-  }
-  function abort() {
-    if (active === null) return;
-    const id = active;
-    active = null;
-    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
-    if (prior) {
-      S = prior[0];
-      history = prior[1];
-      prior = null;
-      restore();
-    } else app.cancel?.();
-    refresh();
-    request();
-  }
-  function handle(e) {
-    const down = e.type === 'pointerdown';
-    if ((down && (active !== null || e.button !== 0 || dialog.open)) || (!down && active !== e.pointerId))
-      return;
-    const { x, y } = eventPoint(e);
-    if (down) {
-      if (app.busy?.()) return;
-      canvas.setPointerCapture(e.pointerId);
-      active = e.pointerId;
-      lastFlash = '';
-      prior = [clone(S), history.slice()];
-      app.down?.(x, y);
-    } else if (e.type === 'pointermove') app.move?.(x, y);
-    else if (e.type === 'pointerup') {
-      active = null;
-      prior = null;
-      app.up?.(x, y);
-      persist();
-    } else return abort();
-    if (e.type !== 'pointermove') refresh();
-    request();
-  }
-  for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
-    canvas.addEventListener(name, handle);
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   function element(tag, txt = '', cls = '') {
     let o = document.createElement(tag);
@@ -1296,7 +1260,7 @@
   function button(label, fn, cls = '') {
     let b = element('button', label, cls);
     b.onclick = () => {
-      if (active === null) fn();
+      if (!stroke.active) fn();
     };
     return b;
   }
@@ -1313,6 +1277,7 @@
   }
   function panel(title, redraw) {
     view = redraw;
+    dialog.classList.toggle('help', redraw === help);
     sheet.replaceChildren();
     let x = button('×', close, 'x');
     x.setAttribute('aria-label', t('close'));
@@ -1331,11 +1296,21 @@
     }
   });
   function help() {
+    const old = dialog.open && sheet.querySelector('.instructions');
+    const progress = old ? old.scrollTop / max(1, old.scrollHeight - old.clientHeight) : 0;
+    const reading = old === document.activeElement;
     panel(t('help'), help);
     for (let id of ['desc', 'guide', 'extra', 'rules', 'guided'])
       if (text[id]) sheet.append(element('p', t(id)));
     app.help?.();
-    sheet.append(button(t('resume'), close, 'prime'));
+    const body = element('div', '', 'instructions');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', t('help'));
+    body.append(...[...sheet.children].slice(1), element('p', t('keys'), 'keys'));
+    sheet.append(body, button(t('resume'), close, 'prime'));
+    if (reading) body.focus({ preventScroll: true });
+    body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
   }
   function grid(m = 0, n = count) {
     const grid = element('div', '', 'grid');
@@ -1349,31 +1324,30 @@
         i === level && m === mode ? 'on' : '',
       );
       const k = pageKey(i, m);
-      if (book.pages[k]?.h?.length && !book.stars[k]) b.classList.add('draft');
-      b.append(element('small', stars(book.stars[k] || 0)));
+      const page = book.pages[k];
+      if (i === level && m === mode) b.setAttribute('aria-current', 'true');
+      if ((page?.h?.length || page?.r?.length) && !book.stars[k] && !(page.s.winner >= 0)) {
+        b.classList.add('draft');
+        b.title = t('draft');
+      }
+      if (m !== 2 && m !== 4) b.append(element('small', stars(book.stars[k] || 0)));
       grid.append(b);
     }
     return grid;
   }
   function menu() {
-    panel(t('menu'), menu);
-    sheet.append(grid());
-    app.menu?.();
+    workshop.sync();
+    app.menu();
   }
   function assisted() {
     S.guided = true;
-    for (const h of history) if (!h.closed && !h.end && !(h.winner >= 0)) h.guided = true;
+    edits.assisted();
   }
   function tier(score, s = S) {
     return s.guided ? min(2, score) : score;
   }
   function bestRoute() {
-    const v = book.best?.[pageKey()];
-    try {
-      return v?.s && app.valid(v.s, level, mode) ? v.s : null;
-    } catch {
-      return null;
-    }
+    return workshop.best(pageKey());
   }
   function award(score, k = pageKey()) {
     score = tier(score);
@@ -1877,6 +1851,7 @@
       replay,
     };
   })();
+  const shotGoal = [1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 3, 3];
   const app = (() => {
     const teams = ['#b6563d', '#487786'];
     const versusBot = m => m === 1 || m === 3;
@@ -2063,7 +2038,7 @@
         JSON.stringify(s.castles) === JSON.stringify(expected.castles) &&
         JSON.stringify(s.bins) === JSON.stringify(expected.bins) &&
         (s.pick === null || !!M.source(s, s.pick)) &&
-        (!s.aim || (Array.isArray(s.aim) && s.aim.length === 2 && s.aim.every(Number.isFinite)))
+        (!s.aim || (s.pick !== null && Array.isArray(s.aim) && s.aim.length === 2 && s.aim.every(Number.isFinite)))
       );
     }
     function crown(x, y, p, a = 0, z = 1) {
@@ -2400,6 +2375,7 @@
       request();
     }
     function gallery() {
+      workshop.sync();
       panel(t('album'), gallery);
       const best = bestRoute();
       if (best) sheet.append(button('★ ' + t('best'), () => watch(best), 'prime'));
@@ -2450,7 +2426,7 @@
       const score =
         S.winner === 0
           ? !mode &&
-            S.shots.length > [1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 3, 3][level]
+            S.shots.length > shotGoal[level]
             ? 2
             : 3
           : 0;
@@ -2608,7 +2584,71 @@
       }
       return !reduce.matches && !S.i && !S.mode && !S.shots.length && S.pick === null;
     }
+    function chooseBrick(id) {
+      if (!M.source(S, id)) return;
+      S.pick = id;
+      S.aim = null;
+      U.confirm = U.loads = false;
+      lastFlash = '';
+      commit();
+    }
     return {
+      key(k, fine) {
+        if (film()) {
+          if (k !== 'escape') return false;
+          $('main').click();
+          return true;
+        }
+        if (busy() || S.winner !== -1) return false;
+        const pieces = S.castles[S.turn], n = pieces.length;
+        if (k === 'escape' && S.pick !== null) {
+          S.aim = S.pick = null;
+          lastFlash = '';
+          U.confirm = false;
+          commit();
+        } else if (k === 'h' && !mode) useTool(3);
+        else if (k === 'a') useTool(0);
+        else if (k === 'l') useTool(1);
+        else if (k === 'v') useTool(2);
+        else if (/^[1-3]$/.test(k) && mode) chooseBrick(-Number(k));
+        else if (k === 'r' && S.pick < 0 && mode >= 3) {
+          const sites = M.repairSites(S, S.pick);
+          if (sites.length) {
+            const last = M.patchAt(S, S.pick, S.aim);
+            const pos = sites.findIndex(v => v.piece.id === last?.piece.id);
+            const { x, y } = sites[(pos + 1) % sites.length].piece;
+            keys.playAt(x, y);
+          } else flash('mendTip');
+        } else if (n && (k === 'home' || k === 'end' || k === 'q' || k === 'e')) {
+          const i = pieces.findIndex(b => b.id === S.pick);
+          const j = k === 'home' ? 0 : k === 'end' ? n - 1
+            : k === 'e' ? (i + 1) % n : i < 0 ? n - 1 : (i + n - 1) % n;
+          chooseBrick(pieces[j].id);
+        } else if (k.startsWith('arrow')) {
+          if (S.pick === null) {
+            flash('pickBrick');
+            return true;
+          }
+          const step = fine ? 1 : 12;
+          const [x, y] = S.aim && !mending(S) ? S.aim : [M.cx[1 - S.turn], 335];
+          const dx = k === 'arrowleft' ? -step : k === 'arrowright' ? step : 0;
+          const dy = k === 'arrowup' ? -step : k === 'arrowdown' ? step : 0;
+          keys.playAt(...M.target(S, x + dx, y + dy));
+        } else if (k === ' ') {
+          if (S.pick === null && n) chooseBrick(pieces[0].id);
+          else if (!S.aim) keys.playAt(M.cx[1 - S.turn], 335);
+          else $('main').click();
+        } else return false;
+        return true;
+      },
+      keyArt() {
+        if (S.winner !== -1) return;
+        const b = S.pick === null ? S.castles[S.turn][0] : M.source(S, S.pick);
+        if (!b) return;
+        if (S.pick < 0) keyRing(M.cx[S.turn] - (S.pick + 2) * 61, 495, false, 27);
+        else keyRing(b.x, b.y, false, 21);
+        if (S.pick !== null && !S.aim) keyRing(M.cx[1 - S.turn], 335, true);
+      },
       initial: M.initial,
       valid,
       modes: 5,
@@ -2648,6 +2688,7 @@
       gallery,
       branch: modesPanel,
       noUndo: () => film() || localPair(mode),
+      secondary: () => localPair(mode) ? '' : null,
       button: () =>
         film() ? 'exit' : S.winner >= 0 ? 'view' : U.confirm ? 'unsafe' : mending(S) ? 'mend' : 'fire',
       disabled: () => busy() && !film(),
@@ -2710,25 +2751,43 @@
               ['scope', () => magnify(), false, busy() || S.winner !== -1],
               ...(!mode ? [['hint', hint, false, busy() || S.winner !== -1]] : []),
             ],
-      menu() {
-        sheet.children[0].after(
-          row(
-            button(t('forgeAI'), () => arenas(3)),
-            button(t('forgePair'), () => arenas(4)),
-          ),
-        );
-        for (let m of [1, 2]) sheet.append(element('h2', t(modes[m])), grid(m));
+      menu(m = mode, refocus = false) {
+        panel(t('menu'), () => app.menu(m));
+        const buttons = modes.map((name, i) => {
+          const control = button(t(name), () => app.menu(i, true), i === m ? 'on' : '');
+          control.setAttribute('aria-pressed', String(i === m));
+          return control;
+        });
+        const chooser = element('div', '', 'modes');
+        chooser.setAttribute('role', 'group');
+        chooser.setAttribute('aria-label', t('branch'));
+        chooser.append(row(...buttons.slice(0, 3)), row(...buttons.slice(3)));
+        sheet.append(chooser, grid(m, app.limit(m)));
+        if (refocus) buttons[m].focus({ preventScroll: true });
       },
     };
   })();
+  const stroke = workshop.gestures({
+    app, canvas, dialog, width: W, height: H, commit, refresh, request,
+    readState() {
+      lastFlash = '';
+      return S;
+    },
+    rollback(state) {
+      S = state;
+      lastFlash = '';
+      restore();
+    },
+  });
   const safe = fn => () => {
-    if (active === null) fn();
+    if (!stroke.active) fn();
   };
   $('pick').onclick = safe(menu);
   $('help').onclick = safe(help);
   $('gallery').onclick = safe(() => app.gallery());
   $('branch').onclick = safe(() => app.branch());
   $('undo').onclick = undo;
+  $('redo').onclick = () => stepHistory(true);
   $('reset').onclick = restart;
   $('main').onclick = safe(() => {
     lastFlash = '';
@@ -2736,40 +2795,34 @@
     refresh();
     request();
   });
-  document.addEventListener('keydown', e => {
-    if (
-      dialog.open ||
-      active !== null ||
-      e.repeat ||
-      e.target instanceof HTMLButtonElement ||
-      e.target instanceof HTMLInputElement ||
-      e.target instanceof HTMLAnchorElement
-    )
-      return;
-    if ((e.key === 'Enter' || e.key === ' ') && !$('main').disabled) {
-      e.preventDefault();
-      $('main').click();
-    } else if (e.key.toLowerCase() === 'z' && !$('undo').disabled) {
-      e.preventDefault();
-      undo();
-    } else if (app.key?.(e.key)) {
-      e.preventDefault();
-      commit();
-    }
+  const useTool = index => $('extras').children[index]?.click();
+  function keyRing(x, y, pressed = false, radius = 17) {
+    circle(x, y, radius, null, '#fff9e6', 7);
+    circle(x, y, radius, null, pressed ? red : ink, 3);
+  }
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 13, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.7);
+    label(x, y, String(key), 18, selected ? '#fff9e6' : ink);
+  }
+  const keys = window.BooplandDrawingKeys({
+    app, canvas, dialog, sheet, request, width: W, height: H,
+    main: $('main'), view: () => view?.(), shortcut: workshop.shortcut,
+    active: () => stroke.pointer, abort: stroke.abort,
+    begin: stroke.begin, finish: stroke.finish, move: stroke.move,
+    dismiss: () => app.key('escape'),
   });
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    keys.redrawDialog();
     request();
   });
   window.addEventListener('pagehide', () => {
-    abort();
+    stroke.abort();
     persist(true);
   });
-  window.addEventListener('blur', abort);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      abort();
+      stroke.abort();
       persist(true);
     } else {
       stamp = 0;
@@ -2781,6 +2834,13 @@
     request();
   });
   new ResizeObserver(fit).observe($('stage'));
+  workshop.validate({
+    count, modes: app.modes || 4, limit: app.limit, valid: app.valid,
+    rate: s => s.mode === 2 || s.mode === 4 || s.winner !== 0 ? 0 :
+      !s.mode && s.shots.length > shotGoal[s.i] ? 2 : 3,
+    finished: s => s.winner === 0,
+    film: r => index(r.mode, 5) && M.replay(r.i, r.mode, r.shots)?.winner >= 0,
+  });
   const resumeMode = !F && index(book.mode, app.modes || 4) ? book.mode : 0;
   visit(index(level, app.limit?.(resumeMode) || count) ? level : 0, resumeMode);
   fit();

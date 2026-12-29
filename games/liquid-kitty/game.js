@@ -3,6 +3,19 @@
   const K=Kitty,P=Paint,$=id=>document.getElementById(id),I=BooplandI18n,t=I.t;
   const canvas=$('game'),stage=$('stage'),ctx=canvas.getContext('2d'),dialog=document.querySelector('dialog');
   const paper=document.createElement('canvas'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    scores:{best:'max'},
+    merge(next,other){
+      if(!Array.isArray(other.routes))return;
+      next.routes.forEach((own,i)=>{
+        const path=other.routes[i];
+        if(typeof path!=='string'||!path||(own&&own.length<=path.length))return;
+        const level=K.build(i);
+        if(K.valid(level,path)&&path.endsWith(level.goal)&&K.count(level.fish,path)===2)next.routes[i]=path;
+      });
+    }
+  });
   const storage='boopland:liquid-kitty:1';
   const shortest=[],bestRoute=Array(18).fill('');
   let index=0,record=Array(18).fill(0),g,b,route,shown,segment,drop,wide;
@@ -10,7 +23,7 @@
   let preview=null,result='',lastTime=0,raf=0,focusBefore=null;
   function restore(){
     try{
-      const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storage));
+      const data=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(storage));
       if(!data||typeof data!=='object')return;
       if(Array.isArray(data.best))record=record.map((_,j)=>[1,2,3].includes(data.best[j])?data.best[j]:0);
       if(Array.isArray(data.routes))bestRoute.forEach((_,i)=>{
@@ -26,7 +39,8 @@
   }
   function persist(){
     try{
-      (window.BooplandFeed?.storage ?? localStorage).setItem(storage,JSON.stringify({index,best:record,routes:bestRoute,path:route}));
+      (window.BooplandFeed?.storage ?? localProgress).setItem(storage,JSON.stringify({index,best:record,routes:bestRoute,path:route}));
+      $('memory').hidden=true;
     }catch{$('memory').hidden=false}
   }
   function reset(n=index,path){
@@ -147,17 +161,17 @@
     }
   }
 
+  let idle=0;
+  reduced.addEventListener('change',start);
   function start(){
+    clearTimeout(idle);
     if(!raf&&!document.hidden&&!view)raf=requestAnimationFrame(tick)
   }
   function tick(time){
     raf=0;if(view||document.hidden)return;
     const dt=Math.min(.05,Math.max(0,(time-(lastTime||time))/1000));
     lastTime=time;
-    const busy=segment||shown!==route||result||preview;
-    if(!busy&&time-(tick.idle||0)<42){start();return}
-    const delta=busy?dt:Math.min(.09,(time-(tick.idle||time))/1000);
-    tick.idle=time;clock+=delta;
+    clock+=dt;
     if(warning&&clock>warnTime){warning='';status()}
     if(preview&&pointer===null){
       preview.p-=dt*4;
@@ -193,16 +207,19 @@
         if(arrival>(result==='win'?1.16:.48)){draw();open(result);return}
       }
     }
-    draw();start();
+    draw();
+    if(segment||shown!==route||result||preview)start();
+    else if(!reduced.matches||warning)idle=setTimeout(start,39);
+    else lastTime=0;
   }
   function warn(key){
-    warning=key;warnTime=clock+2.8;tip='';status()
+    warning=key;warnTime=clock+2.8;tip='';status();start()
   }
   function add(id){
     if(!id||result||view||route.endsWith(g.goal))return false;
     const why=K.block(g,route,id);
     if(why){warn(why);return false}
-    route+=id;tip=warning='';status();persist();return true
+    route+=id;tip=warning='';status();persist();start();return true
   }
   function undo(){
     cancelPointer();hide();
@@ -216,7 +233,7 @@
     const s=K.solve(g,route);
     if(s.stars!==2){warn('backtrack');return}
     const n=route.length-1;
-    tip=tip?'':s.best.slice(n,n+3);warning='';status()
+    tip=tip?'':s.best.slice(n,n+3);warning='';status();start()
   }
   function pos(e){
     const r=canvas.getBoundingClientRect();
@@ -235,7 +252,7 @@
         if(!tap&&!segment&&shown===route){
           preview=id&&far>12&&off<31&&!K.block(g,route,id)
             ?{path:route+id,p:far/108}:null;
-          drop=null
+          drop=null;start()
         }
         break
       }
@@ -256,6 +273,7 @@
   canvas.onpointerup=e=>{if(e.pointerId===pointer){steer(pos(e),false);cancelPointer()}};
   canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(e.pointerId===pointer)pointer=null};
   canvas.onkeydown=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
     const d=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(e.key);
     if(d>=0){
       e.preventDefault();if(e.repeat||result)return;
@@ -340,7 +358,7 @@
     }
     if(!dialog.open)dialog.showModal();
     dialog.scrollTop=0;
-    (actions.lastElementChild||content.querySelector('[aria-current]')||$('close')).focus({preventScroll:true})
+    (key==='help'?$('close'):actions.lastElementChild||content.querySelector('[aria-current]')||$('close')).focus({preventScroll:true})
   }
   // Chrome can swallow the first compatibility click right after a fast
   // canvas drag. Claim only a stationary single touch on a toolbar button.
@@ -365,11 +383,16 @@
   for(const key of ['select','help','pause'])$(key).onclick=()=>{if(!result)open(key)};
   $('close').onclick=dismiss;
   dialog.oncancel=e=>{e.preventDefault();if(!result||result!==view)dismiss()};
-  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!view&&!result){e.preventDefault();open('pause')}});
+  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!view&&!result){e.preventDefault();open('pause')}});
   window.addEventListener('boopland:languagechange',()=>{status();if(view)open(view)});
   window.addEventListener('pagehide',()=>{cancelPointer();persist()});
+  function suspend(){
+    cancelPointer();persist();
+    if(!view&&!result&&route.length>1)open('pause');
+  }
+  window.addEventListener('blur',()=>{if(pointer!==null||segment||shown!==route)suspend()});
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){cancelPointer();persist();if(!view&&!result&&route.length>1)open('pause')}
+    if(document.hidden)suspend();
     else{lastTime=0;start()}
   });
   const path=restore();reset(window.BooplandFeed?.pick(record.length) ?? index,path);

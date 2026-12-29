@@ -425,7 +425,15 @@
     const givens = Array.from(code, d => +d ? (+d+shift-1)%9+1 : 0);
     return {group, day, id:'day-'+day, number:day, size:9, givens};
   }
-  const api = { puzzles, days, drills, daily, units, newGame, inspect, edit, undo, solve, candidates, digits, step, explain, writeNotes };
+  const validTime = v => Number.isFinite(v) && v >= 0 && v < 864000000;
+  function completedTime(puzzle, draft) {
+    if (draft?.completed !== true || draft.started !== true || !validTime(draft.elapsed) || draft.elapsed <= 0 ||
+      !Array.isArray(draft.values) || draft.values.length !== puzzle.givens.length ||
+      !draft.values.every((n,i)=>Number.isInteger(n) && n>0 && n<=puzzle.size && (!puzzle.givens[i] || puzzle.givens[i]===n)) ||
+      !inspect({puzzle,values:draft.values}).solved) return null;
+    return draft.elapsed;
+  }
+  const api = { validTime, completedTime, puzzles, days, drills, daily, units, newGame, inspect, edit, undo, solve, candidates, digits, step, explain, writeNotes };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.PencilSudoku = api;

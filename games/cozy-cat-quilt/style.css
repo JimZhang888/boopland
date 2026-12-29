@@ -70,7 +70,7 @@ button:disabled{opacity:.42;cursor:default}
   border-color:#3c614f;box-shadow:0 3px 0 #2c513e,inset 0 2px #ffffff1a;
 }
 @media(hover:hover){
-  button:enabled:hover,a:hover{transform:translateY(-2px);filter:brightness(1.04)}
+  button:enabled:hover,a:hover{filter:brightness(1.04)}
 }
 a:active,button:enabled:active{transform:translateY(2px);box-shadow:none}
 .won #album{width:46px;height:46px;min-height:0;background:var(--paper);color:var(--leaf);border-color:var(--hair);box-shadow:0 3px 0 #97714324;}
@@ -186,3 +186,4 @@ dialog::backdrop{background:#47362155}
 }
 #content button.resume{margin-bottom:16px}
 #photos .rating{color:#ae6817;letter-spacing:.08em}
+:root:lang(vi) { --script: "Palatino Linotype", "Times New Roman", serif; }

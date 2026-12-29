@@ -6,9 +6,9 @@
   const {world,step,pull,cut,result,clamp,dt}=WreckPhysics,plans=WreckPlans;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const key='tiny-wreck-v1';
-  const storage=()=>window.BooplandFeed?.storage??localStorage;
+  const storage=window.BooplandFeed?.storage??window.BooplandProgress();
   function load() {
-    try{return JSON.parse(storage().getItem(key))||{}}catch{return {}}
+    try{return JSON.parse(storage.getItem(key))||{}}catch{return {}}
   }
   const saved=load();
   let index=window.BooplandFeed?.pick(plans.length)??(Number.isInteger(saved.index)&&plans[saved.index]?saved.index:0);
@@ -16,23 +16,26 @@
   const best=plans.map((p,i)=>0);
   const medals=plans.map(()=>false),perPage=18;
   let chapter=0,assisted=false;
+  // A medal certifies a clear even if the exact pull count is unavailable.
+  const cleared=i=>!!best[i]||medals[i];
   const marked=cam.selected;
   const name=i=>i<perPage?t('stage'+i):t('chapter'+Math.floor(i/perPage))+' · '+t('stage'+i);
   function merge(s) {
     plans.forEach((p,i)=>{
       const n=s.best?.[i];
+      if(s.medals?.[i]===true)medals[i]=true;
       if(Number.isInteger(n)&&n>0&&n<=p.moves){
         if(!best[i]||n<best[i])best[i]=n;
         // Preserve earned medals in legacy saves, which only held a pull count.
-        if(n<=p.path.length&&(s.medals?.[i]===true||(!s.medals&&i<perPage)))medals[i]=true;
+        if(n<=p.path.length&&!s.medals&&i<perPage)medals[i]=true;
       }
     });
   }
   merge(saved);
-  function save() {
+  function save(setting) {
     try{
       merge(load());
-      storage().setItem(key,JSON.stringify({index,best,medals,muted}));
+      storage.setItem(key,JSON.stringify({index,best,medals,muted}),setting);
     }catch{}
   }
   let audio,noise;
@@ -131,7 +134,7 @@
     $('overhead').setAttribute('aria-pressed',String(cam.overhead));
     $('overhead').querySelector('span').textContent=cam.overhead?'3D':t('planView');
     icon($('overhead'),cam.overhead?'3D':t('planView'));
-    $('levels').classList.toggle('cleared',!!best[index]);
+    $('levels').classList.toggle('cleared',cleared(index));
     $('name').textContent=t('stage'+index);
     const target=plan.order?(plan.pads?'sequenceMat':'sequence'):plan.pads?(plan.clocks>1?'match':'bullseye'):plan.mat?'mat':plan.clocks===1?'groundOne':'ground';
     $('goalText').textContent=t(target);
@@ -182,7 +185,7 @@
     $('book').hidden=modal!=='levels';
     if(modal!=='levels')return;
     merge(load());
-    $('summary').textContent=t('record',{n:best.filter(Boolean).length,m:medals.filter(Boolean).length,total:plans.length});
+    $('summary').textContent=t('record',{n:plans.filter((_,i)=>cleared(i)).length,m:medals.filter(Boolean).length,total:plans.length});
     $('tabs').replaceChildren(...Array.from({length:plans.length/perPage},(_,page)=>{
       const b=document.createElement('button'),range=document.createElement('small');
       b.textContent=t('chapter'+page);range.textContent=(page*perPage+1)+'–'+(page+1)*perPage;
@@ -197,7 +200,7 @@
       const b=document.createElement('button');
       b.textContent=String(i+1).padStart(2,'0');
       if(i===index)b.setAttribute('aria-current','true');
-      b.classList.toggle('done',!!best[i]);
+      b.classList.toggle('done',cleared(i));
       const gold=medals[i];
       if(gold)b.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#medal"/></svg>');
       icon(b,[i+1,t('stage'+i),t('par',{n:p.path.length}),best[i]?t('used',{n:best[i]}):''].filter(Boolean).join(' · '));
@@ -388,7 +391,7 @@
     muted=!muted;
     if(muted)audio?.suspend().catch(()=>{});
     else {wake();fx('tick')}
-    save();refresh();
+    save('muted');refresh();
   };
   $('speed').onclick=()=>{slow=!slow;refresh()};
   $('ccw').onclick=()=>rotate(-45);
@@ -416,7 +419,7 @@
       focus=ids[(ids.indexOf(focus)+1)%ids.length];
       reveal(focus);
     }
-    if(e.key==='Enter'){
+    if(e.key==='Enter'&&!e.repeat){
       wake();
       if(cam.hint>=0)choose(cam.hint);
       else if(plan.batch&&marked.size===plan.moves)extract([...marked]);
@@ -428,6 +431,8 @@
     audio?.suspend().catch(()=>{});
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else schedule()});
+  window.addEventListener('blur',pause);
+  window.addEventListener('focus',schedule);
   window.addEventListener('pagehide',pause);
   window.addEventListener('pageshow',()=>{resize();schedule()});
   window.addEventListener('boopland:languagechange',refresh);

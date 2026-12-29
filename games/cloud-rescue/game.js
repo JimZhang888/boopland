@@ -5,8 +5,10 @@ const field=$('field'),ctx=field.getContext('2d'),main=document.querySelector('m
 const t=(key,n)=>BooplandI18n.t('cloud-rescue.'+key,{n})
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const key='boopland.cloud-rescue.v1'
+if(!window.BooplandProgress)return
+const storage=window.BooplandFeed?.storage ?? window.BooplandProgress()
 let data
-try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))}catch{}
+try{data=JSON.parse(storage.getItem(key))}catch{}
 const scores=levels.map(()=>null)
 if(data?.scores)mergeProgress(JSON.stringify(data))
 function unlocked(){
@@ -27,10 +29,10 @@ function mergeProgress(value){
 if (!window.BooplandFeed) window.addEventListener('storage',e=>{
   if(e.key===key){mergeProgress(e.newValue);if(panel==='levels')modal()}
 })
-function save(){
+function save(setting){
   try{
-    mergeProgress((window.BooplandFeed?.storage ?? localStorage).getItem(key))
-    (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({scores,sound,last:level.i}))
+    mergeProgress(storage.getItem(key))
+    storage.setItem(key,JSON.stringify({scores,sound,last:level.i}),setting)
   }catch{}
 }
 function wake(){
@@ -58,7 +60,7 @@ function begin(index){
   coins=Flight.gold(level)
   effects=[];clouds=[];draw=null;mode='ready';panel=null
   done=misses=bounces=elapsed=0;won=false;notice='';endWait=0
-  refresh();background();save()
+  refresh();background();save();schedule()
 }
 const collected=()=>coins.filter(c=>c.got).length
 function announce(message,time=1.5){
@@ -89,6 +91,7 @@ function show(name){
 }
 function close(){
   panel=panel==='levels'?previousPanel:null
+  lastFrame=performance.now();schedule()
   modal()
 }
 function node(tag,content,cls,parent=$('content')){
@@ -169,7 +172,7 @@ function toggleSound(){
   sound=!sound
   if(sound){wake();ping(523,659)}
   else audio?.suspend().catch(()=>{})
-  save();refresh()
+  save('sound');refresh()
 }
 $('sound').onclick=toggleSound
 $('map').onclick=()=>show('levels')
@@ -182,10 +185,11 @@ function pause(){
 }
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){pause();audio?.suspend().catch(()=>{})}
-  else lastFrame=performance.now()
+  else {lastFrame=performance.now();schedule()}
 })
 window.addEventListener('pagehide',pause)
 window.addEventListener('keydown',e=>{
+  if (e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
   if(e.key==='Escape'){
     if(!panel)show('pause')
     else if(panel==='pause'||panel==='levels')close()
@@ -202,7 +206,7 @@ field.onpointerdown=e=>{
   if(draw||panel||mode==='end'||e.button!==0)return
   wake();field.setPointerCapture(e.pointerId)
   const start=pointer(e)
-  draw={id:e.pointerId,start,end:start}
+  draw={id:e.pointerId,start,end:start};schedule()
   notice='';hint()
 }
 field.onpointermove=e=>{
@@ -590,8 +594,14 @@ function render(){
     Art(c,'hand',X(example.x+d),Y(example.y+d*example.slope)+4*u,1.18*u,-.14)
   }
 }
+let scheduled=false
+function schedule(){
+  if(scheduled||panel||document.hidden)return
+  scheduled=true;requestAnimationFrame(frame)
+}
 function frame(now){
-  const dt=clamp((now-lastFrame)*.001,0,.06)
+  scheduled=false
+  const dt=lastFrame?clamp((now-lastFrame)*.001,0,.06):0
   lastFrame=now
   if(!panel&&!document.hidden){
     clock+=dt
@@ -609,10 +619,10 @@ function frame(now){
     effects=effects.filter(e=>(e.age+=dt)<.65)
     render()
   }
-  requestAnimationFrame(frame)
+  if(mode!=='ready'||!reduced||draw||notice)schedule()
+  if(!scheduled)lastFrame=0
 }
 size()
 begin(window.BooplandFeed?.pick(levels.length) ?? (Number.isInteger(data?.last)?clamp(data.last,0,unlocked()):unlocked()))
 new ResizeObserver(()=>{size();render()}).observe(main)
-requestAnimationFrame(frame)
 })()

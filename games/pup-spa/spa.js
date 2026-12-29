@@ -1,5 +1,9 @@
 (() => {
   'use strict';
+  const localProgress = window.BooplandProgress({
+    levels:['dogs'],
+    collection:{field:'photos', limit:80, id:p=>p.id+'/'+p.scarf+'/'+p.clip, valid:p=>recordOK(p)}
+  });
   const el=id=>document.getElementById(id), play=el('play'), album=document.querySelector('dialog');
   const i18n=window.BooplandI18n, t=k=>i18n.t('pup-spa.'+k);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,7 +16,7 @@
   }
   let store, saved;
   try{
-    store=feed?.storage??localStorage;
+    store=feed?.storage??localProgress;
     saved=JSON.parse(store.getItem(key));
   }catch{saved=null}
   const dogs=Array.from({length:4},(_,id)=>{
@@ -61,6 +65,7 @@
     }
   }
   function refresh(){
+    wake();
     const phase=Math.min(s.step,3);
     for(const [type,id] of Object.entries(groups)){
       [...el(id).children].forEach((b,i)=>{
@@ -120,6 +125,7 @@
       life:1,dx:(Math.random()-.5)*(splash?334:90),dy:-(45+Math.random()*(splash?166:68))});
   }
   function hearts(x,y){
+    wake();
     for(let i=0;i<5;i++)bit(i%2?'star':'heart',x+(Math.random()-.5)*89,y+Math.random()*24)
   }
   // Integrate travelled distance in short segments so a fast swipe still leaves a continuous trail.
@@ -162,13 +168,13 @@
       const n=clamp(Math.ceil(len/12),1,100);
       for(let i=1;i<=n;i++)work(s.tx+dx*i/n,s.ty+dy*i/n,len/n/[174,130,148][Math.min(2,s.step)]);
     }
-    s.tx=x;s.ty=y;
+    s.tx=x;s.ty=y;wake();
   }
   function end(e){
     if(e&&e.pointerId!==pointer)return;
     const held=pointer;pointer=null;
     if(held!==null&&play.hasPointerCapture(held))play.releasePointerCapture(held);
-    s.down=false;idle=time;s.cue=null;save()
+    s.down=false;idle=time;s.cue=null;save();wake()
   }
   play.addEventListener('pointerdown',e=>{
     if(pointer!==null||e.button!==0)return;
@@ -182,14 +188,20 @@
   for(const type of ['pointerup','pointercancel','lostpointercapture'])play.addEventListener(type,end);
   play.addEventListener('contextmenu',e=>e.preventDefault());
   play.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
     if(!['Enter',' '].includes(e.key)||pointer!==null)return;
     e.preventDefault();
     if(e.repeat)return;
     const [x,y]=s.step<3?s.spots[s.q.indexOf(Math.min(...s.q))]:[0,-77];
     s.tx=300+x;s.ty=220+y;work(s.tx,s.ty,.96);
-    s.cue=[s.tx,s.ty];idle=time;save();
+    s.cue=[s.tx,s.ty];idle=time;save();wake();
   });
+  let lastPaint=0;
+  function wake(){
+    if(!frame&&!document.hidden&&!album.open)frame=requestAnimationFrame(tick);
+  }
   function tick(now){
+    frame=0;
     if(document.hidden||album.open)return;
     const dt=last?clamp(now-last,0,48):0;last=now;time+=dt;
     if(transition&&time>=transition)advance();
@@ -216,14 +228,23 @@
       }
       return p.life>0
     });
-    PupArt.draw(play,s,reduced.matches?0:time);
-    frame=requestAnimationFrame(tick)
+    // Finish drying, hints, and eye tracking even when decorative motion is off.
+    const tracking=Math.abs(clamp((focus[0]-300)/155,-1,1)-s.ux)>.002 ||
+      Math.abs(clamp((focus[1]-220)/141,-1,1)-s.uy)>.002;
+    const active=s.down||transition||s.stroke||s.shake||s.pet||s.bits.length||tracking;
+    if(active||reduced.matches||now-lastPaint>=40){
+      PupArt.draw(play,s,reduced.matches?0:time);
+      lastPaint=now;
+    }
+    if(active||!reduced.matches||s.step<3&&!s.cue||s.step>=3&&s.cue)wake();
+    else last=0;
   }
   function resume(){
-    cancelAnimationFrame(frame);last=0;
-    if(!document.hidden&&!album.open)frame=requestAnimationFrame(tick);
+    cancelAnimationFrame(frame);frame=last=lastPaint=0;
+    wake();
   }
-  function pause(){cancelAnimationFrame(frame);end()}
+  function pause(){end();cancelAnimationFrame(frame);frame=last=0}
+  reduced.addEventListener?.('change',resume);
   el('snap').onclick=()=>{
     if(s.step!==3)return;
     const pose=s.pet>0?(s.ty>340?3:Math.hypot(s.tx-300,s.ty-227)<43?2:1):0;
@@ -244,7 +265,8 @@
   function show(i=-1){
     view=i;
     const grid=el('photos'), note=el('note'), preview=el('preview');
-    note.textContent=photos.length?(feed||!stored?(feed?.saveNote||t('session')):t('note')):t('empty');
+    note.textContent=photos.length?(feed||!stored?(feed?.saveNote||t('session')):t('note')):
+      [t('empty'),(feed??window.BooplandStorage)?.saveNote].filter(Boolean).join(' · ');
     grid.hidden=i>=0;preview.hidden=i<0;
     grid.replaceChildren();
     if(i>=0){
@@ -271,6 +293,7 @@
   document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
   window.addEventListener('pagehide',pause);
   window.addEventListener('pageshow',resume);
-  window.addEventListener('blur',()=>end());
+  window.addEventListener('blur',pause);
+  window.addEventListener('focus',resume);
   select(active);resume();
 })();

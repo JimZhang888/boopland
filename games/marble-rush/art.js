@@ -225,7 +225,10 @@
     const pic=document.createElement('canvas');pic.width=320;pic.height=204;
     pic.className='badge';pic.setAttribute('aria-hidden','true');otter(g,1,pic);return pic;
   }
-  window.MarbleArt={draw,event,guide,badge,reset(){cache=null;labels=[];particles=[];pull=[];ripples=[];pop=0;}};
+  window.MarbleArt={draw,event,guide,badge,
+    hasEffects:()=>!!(particles.length||labels.length||ripples.length||pull.length||pop),
+    onReady(fn){if(!glass.complete)glass.addEventListener('load',fn,{once:true});},
+    reset(){cache=null;labels=[];particles=[];pull=[];ripples=[];pop=0;}};
 })();
 
 

@@ -61,7 +61,7 @@ h1 { margin:0 0 0 auto; font-family:"KaiTi","STKaiti",Georgia,serif; font-size:2
 .status.error { color:var(--red); }
 .save-status { font-size:11px; color:var(--muted); margin:0; }
 .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-dialog { --dialog-pad:20px; width:min(540px,calc(100% - 28px)); max-height:calc(100dvh - 28px); padding:var(--dialog-pad); border:1px solid #a7b099; border-radius:9px 5px 12px 6px; background:var(--card); color:var(--ink); box-shadow:5px 7px 0 #4b58411f; overflow:auto; }
+dialog {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); --dialog-pad:20px; width:min(540px,calc(100% - 28px)); max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding:var(--dialog-pad); border:1px solid #a7b099; border-radius:9px 5px 12px 6px; background:var(--card); color:var(--ink); box-shadow:5px 7px 0 #4b58411f; overflow:auto; }
 dialog::backdrop { background:#414a3c66; }
 .dialog-header { display:flex; align-items:center; gap:12px; margin-bottom:12px; position:sticky; top:calc(-1 * var(--dialog-pad)); background:var(--card); z-index:2; }
 h2 { margin:0; font:500 24px "KaiTi","STKaiti",Georgia,serif; }
@@ -239,7 +239,7 @@ h2 { margin:0; font:500 24px "KaiTi","STKaiti",Georgia,serif; }
 .rule-art b.gold,.mini-board b.gold { background: url("honey.webp") center/100% 100%; color:#904522; }
 .aux { display:block; padding:5px 12px; font-size:14px; margin:6px auto; background:#faf1db; border-color:#cdb48f; }
 button[data-action=lesson] { width:100%; }
-dialog { --dialog-pad:18px; max-height:calc(100dvh - 20px); }
+dialog { --dialog-pad:18px; max-height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
 h2 { font-family:var(--paper-title),Georgia,serif; color:#654a31; }
 #modal .dialog-actions { flex:2; gap:6px; }
 #modal .dialog-actions button { padding:5px; font-size:14px; }
@@ -425,3 +425,6 @@ h2 { font-family:var(--paper-title),Georgia,serif; color:#654a31; }
 @media (max-width: 480px) {
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
 }
+:root:lang(ru) :is(h1, h2) { font-family: Georgia, serif; }
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+@media(max-width:345px){ :root:lang(it) .topbar h1 { font-size:14px; } }

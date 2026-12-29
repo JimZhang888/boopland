@@ -1,9 +1,10 @@
 (function () {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const extraText = {
-    repair: ["危桥抢修","Bridge rescue","橋の応急修理","다리 긴급 수리","Dépannage","Brückenrettung","Reparaciones","Reparos", "Cầu cứu hộ", "Köprü kurtarma", "Penyelamatan Jembatan", "危橋搶修", "Спасение моста", "Ponte di soccorso"],
-    rule: ["仅可补一根{item}，换位置先撤销。","Add one {item}. Undo to reposition.","{item}を1本だけ追加。戻して再配置。","{item} 하나만 추가. 취소 후 재배치.","Ajoutez 1 {item}. Annulez pour déplacer.","Nur 1 × {item}. Zum Versetzen rückgängig machen.","Añade 1 {item}. Deshaz para mover.","Adicione 1 {item}. Desfaça para mover.", "Thêm 1 chiếc {item}. Hủy để thay đổi vị trí.", "Bir {item} ekle. Geri al, yeniden konumlandır.", "Tambahkan satu {item}. Undo untuk reposition.", "僅可補一根{item}，換位置先復原。", "Добавить один {item}. Отмена для перемещения.", "Aggiungi un {item}. Annulla per riposizionare."],
-    heavy: ["极限试载","Load test","限界試験","한계 시험","Surcharge","Lasttest","Sobrecarga","Sobrecarga", "Thử tải", "Yükleme testi", "Uji muatan", "極限試載", "Испытание на нагрузку", "Prova di carico"]
+    repair: ["危桥抢修","Bridge rescue","橋の応急修理","다리 긴급 수리","Dépannage","Brückenrettung","Reparaciones","Reparos", "Sửa cầu khẩn", "Köprü onarımı", "Perbaikan darurat", "危橋搶修", "Срочный ремонт", "Riparazione urgente"],
+    rule: ["仅可补一根{item}，换位置先撤销。","Add one {item}. Undo to reposition.","{item}を1本だけ追加。戻して再配置。","{item} 하나만 추가. 취소 후 재배치.","Ajoutez 1 {item}. Annulez pour déplacer.","Nur 1 × {item}. Zum Versetzen rückgängig machen.","Añade 1 {item}. Deshaz para mover.","Adicione 1 {item}. Desfaça para mover.", "Chỉ thêm 1 phần ({item}). Hoàn tác trước khi đổi chỗ.", "Tek parça ekle ({item}). Yerini değiştirmeden önce geri al.", "Pasang satu bagian ({item}). Urungkan untuk memindahkannya.", "僅可補一根{item}，換位置先復原。", "Добавьте одну деталь «{item}». Чтобы перенести её, отмените шаг.", "Aggiungi un solo pezzo ({item}). Per spostarlo, annulla il passo."],
+    heavy: ["极限试载","Load test","限界試験","한계 시험","Surcharge","Lasttest","Sobrecarga","Sobrecarga", "Thử tải", "Yük testi", "Uji beban", "極限試載", "Перегрузка", "Prova di carico"]
   };
   BooplandI18n.register('paper-bridgePlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
     [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
@@ -11,7 +12,7 @@
 
   const E = window.PaperBridge, I = window.BooplandI18n, $ = id => document.getElementById(id);
   const t = (key, values) => key==='onePatch'?plus('rule',values):I.t(`paperBridge.${key}`, values);
-  const canvas = $('game'), scene = window.PaperBridgeScene.create(canvas, t), dialog = $('dialog');
+  const canvas = $('game'), scene = window.PaperBridgeScene.create(canvas, t, () => draw(performance.now())), dialog = $('dialog');
   const storageKey = 'boopland-paper-bridge-v1';
   const today = () => {
     const date = new Date();
@@ -46,12 +47,14 @@
   const histories=pages(), futures=pages(), books=pages();
   const saveData = { level:0, designs:{}, freeDesigns:{}, stars:{}, best:{}, cleared:{}, mode:'free', day:levels[dailyIndex].day, books, history:histories, redo:futures };
   let storageAvailable=true, recovered=false, saved;
-  try { saved=(window.BooplandFeed?.storage ?? localStorage).getItem(storageKey); } catch { storageAvailable=false; }
+  try { saved=pageStorage().getItem(storageKey); } catch { storageAvailable=false; }
   try { saved=JSON.parse(saved); } catch { saved=null; recovered=true; }
   if(saved && typeof saved==='object') {
     saveData.level=Number.isInteger(saved.level)&&levels[saved.level]?saved.level:0;
     saveData.mode=saved.mode==='challenge'?'challenge':'free';
-    levels.forEach((rules,i)=>{
+    levels.forEach((rules,i)=>restoreLevel(rules,i,saved));
+  }
+  function restoreLevel(rules,i,saved){
       if(rules.day && rules.day!==saved.day)return;
       for(const mode of ['free','challenge']){
         const policy=!rules.parts&&mode==='free'?E.freeLevel(rules):rules;
@@ -77,7 +80,6 @@
       const stars=saved.stars?.[i], best=saved.best?.[i];
       saveData.stars[i]=Number.isInteger(stars)&&stars>=1&&stars<=3?stars:0;
       if(Number.isInteger(best)&&best>=(rules.right-rules.left)*1.5&&best<=rules.budget)saveData.best[i]=best;
-    });
   }
   saved=null;
   let coaching=false, hint=null, diagnosis=null, search=null;
@@ -91,16 +93,37 @@
   let lastTime = 0, animation = 0, resultShown = false, uiTime = 0, keyboard = false;
   const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = motionQuery.matches;
-  motionQuery.addEventListener?.('change', e => { reduced = e.matches; });
+  motionQuery.addEventListener?.('change', e => { reduced = e.matches; wake(); });
 
+  function currentSave(day){
+    try {
+      const data=JSON.parse(pageStorage().getItem(storageKey));
+      return data?.day===day ? data : null;
+    } catch { return null; }
+  }
+  function resetDaily(day,data){
+    levels[dailyIndex]=E.daily(day);saveData.day=day;
+    for(const store of [histories,futures,books]) for(const mode of ['free','challenge'])store[mode][dailyIndex]=[];
+    for(const store of ['designs','freeDesigns','stars','best','cleared'])delete saveData[store][dailyIndex];
+    if(data)restoreLevel(levels[dailyIndex],dailyIndex,data);
+  }
   function persist() {
+    const day=today();
+    if(saveData.day!==day){
+      const newer=currentSave(day);
+      if(newer){
+        // Keep yesterday's loaded bridge playable without replacing the new blueprint.
+        if(levelIndex===dailyIndex)return;
+        resetDaily(day,newer);
+      }
+    }
     saveData.level = levelIndex; designStore()[levelIndex] = clone(design); saveData.mode = buildMode; saveData.history = histories;
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify(saveData)); storageAvailable=true; }
+    try { pageStorage().setItem(storageKey, JSON.stringify(saveData)); storageAvailable=true; }
     catch {
       // In a full store retain current work, plans and scores ahead of history.
       try {
         const trim=store=>Object.fromEntries(Object.entries(store).map(([mode,list])=>[mode,list.map((arr,i)=>arr.slice(i===levelIndex?-20:-2))]));
-        (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify({...saveData, history:trim(histories),redo:trim(futures)}));
+        pageStorage().setItem(storageKey,JSON.stringify({...saveData, history:trim(histories),redo:trim(futures)}));
       } catch { if(storageAvailable)toast('noStorage'); storageAvailable=false; }
     }
   }
@@ -116,6 +139,7 @@
     toastTimer = setTimeout(() => { $('toast').hidden = true; toastMessage = null; }, 2600);
   }
   function setInstruction() {
+    wake();
     $('instruction').textContent = t(simulation ? 'testHint' : tool === 'move' ? selected ? 'moveEnd' : 'moveHint' : tool === 'erase' ? 'eraseHint' : selected ? 'drawEnd' : 'drawStart');
     if(!simulation&&!selected&&tool==='road'&&!design.length)$('instruction').textContent=t('firstStroke');
     if(!simulation&&!selected&&design.length&&tool==='road'&&level.zones)$('instruction').textContent=t('rules'+level.district);
@@ -203,7 +227,7 @@
     $('pause').setAttribute('aria-label', t(testing && simulation.paused ? 'resume' : 'pause'));
     $('pause').querySelector('use').setAttribute('href', testing && simulation.paused ? '#i-play' : '#i-pause');
     $('speed').textContent = `${speed}×`; $('speed').setAttribute('aria-pressed', String(speed > 1));
-    setInstruction(); updateTestHud();
+    setInstruction(); updateTestHud(); wake();
   }
   function updateTestHud() {
     if (!simulation) return;
@@ -349,14 +373,10 @@
   }
   function enterDaily(){
     if(simulation)return;
+    persist();
     const day=today();
-    if(day!==levels[dailyIndex].day){
-      persist();levels[dailyIndex]=E.daily(day);saveData.day=day;
-      for(const store of [histories,futures,books]) for(const mode of ['free','challenge'])store[mode][dailyIndex]=[];
-      for(const store of ['designs','freeDesigns','stars','best','cleared'])delete saveData[store][dailyIndex];
-      if(levelIndex===dailyIndex)design=[];
-    }
-    persist();buildMode='challenge';
+    if(day!==levels[dailyIndex].day)resetDaily(day,currentSave(day));
+    buildMode='challenge';
     loadLevel(dailyIndex,false);
     toast('dailyNote');
   }
@@ -385,24 +405,28 @@
     return button;
   }
   function bindRecovery(button, callback) {
-    let gesture = null, handledTouch = -Infinity;
+    let gesture = null, handledTouch = false;
     button.addEventListener('pointerdown', event => {
-      if (!button.disabled && event.isPrimary && event.pointerType !== 'mouse') gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+      if (!event.isPrimary || button.disabled) return;
+      handledTouch = false;
+      if (event.pointerType !== 'mouse') gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
     });
     button.addEventListener('pointermove', event => {
       if (gesture?.id === event.pointerId && Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) > 10) gesture.moved = true;
     });
-    button.addEventListener('pointercancel', () => { gesture = null; });
+    button.addEventListener('pointercancel', event => { if (event.pointerId === gesture?.id) gesture = null; });
     button.addEventListener('pointerup', event => {
       if (gesture?.id !== event.pointerId) return;
-      const tap = gesture, r = button.getBoundingClientRect(); gesture = null; handledTouch = performance.now();
+      const tap = gesture, r = button.getBoundingClientRect(); gesture = null; handledTouch = true;
       if (button.disabled || tap.moved || event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) return;
       // Touch browsers can omit the synthesized click after a canvas drag.
       // Handle a deliberate tap once, while retaining native keyboard clicks.
       event.preventDefault(); callback();
     });
     button.addEventListener('click', event => {
-      if (event.detail && event.pointerType !== 'mouse' && performance.now() - handledTouch < 700) return;
+      // WebKit may report a touch-generated click as a mouse event.
+      // A real mouse press starts a new pointer sequence above.
+      if (event.detail && handledTouch) { handledTouch = false; return; }
       callback();
     });
   }
@@ -542,6 +566,7 @@
         row.append(create('span','',`0${i+1}`),copy);steps.append(row);
       });
       content.append(steps,create('p','',t('features')),create('p','',t('guideNote')),create('p','',t('campaignHelp',{total:E.LEVELS.length,chapters:Math.ceil(E.LEVELS.length/6),stars:E.LEVELS.length*3})),create('p','help-foot',t('helpKeys')),create('p','star-rules',t(level.sandbox?'freeModeNote':'starRules')));
+      if(window.BooplandFeed)content.append(create('p','help-foot',window.BooplandFeed.saveNote));
       const actions=create('div','dialog-actions');actions.append(action(t('gotIt'),closeDialog,true));content.append(actions);
     } else if (dialogMode === 'levels') {
       const cleared = E.LEVELS.filter((_, i) => level.sandbox ? saveData.cleared[i] : saveData.stars[i] > 0).length;
@@ -622,11 +647,11 @@
     if(event.button!==0||simulation||press||!event.isPrimary)return;
     event.preventDefault();canvas.focus({preventScroll:true});keyboard=false;
     cursor=pointAt(event);press={touch:event.pointerType==='touch',id:event.pointerId,p:{...cursor},x:event.clientX,y:event.clientY,dragged:false,hadSelection:!!selected};
-    canvas.setPointerCapture(event.pointerId);
+    canvas.setPointerCapture(event.pointerId);wake();
   });
   canvas.addEventListener('pointermove',event=>{
     if(simulation||(press&&press.id!==event.pointerId)||!event.isPrimary)return;
-    cursor=pointAt(event);keyboard=false;
+    cursor=pointAt(event);keyboard=false;wake();
     if(tool==='erase')hoverEdge=edgeAt(scene.toWorld(event.clientX,event.clientY));
     if(press&&press.id===event.pointerId&&Math.hypot(event.clientX-press.x,event.clientY-press.y)>7){
       press.dragged=true;
@@ -640,19 +665,24 @@
   });
   canvas.addEventListener('pointerup',event=>{
     if(!press||press.id!==event.pointerId)return;
-    const gesture=press;press=null;
+    const gesture=press;press=null;wake();
     if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);
     if(simulation)return;
     cursor=pointAt(event);
+    if(!gesture.dragged && Math.hypot(event.clientX-gesture.x,event.clientY-gesture.y)>7){
+      gesture.dragged=true;
+      if(tool==='move'&&!gesture.hadSelection&&allowedPoint(gesture.p))selected=movablePoint(gesture.p);
+    }
     if(tool==='erase')removeAt(scene.toWorld(event.clientX,event.clientY));
     else if(tool==='move') { if(gesture.dragged&&!gesture.hadSelection){if(selected)finishMove(cursor);}else selectPoint(cursor); }
     else if(gesture.dragged&&!gesture.hadSelection){if(allowedPoint(gesture.p))join(gesture.p,cursor);else toast('bounds');}
     else selectPoint(cursor);
   });
-  function cancelPointer(){if(press){const id=press.id;press=null;selected=null;movePreview=null;if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);setInstruction();}}
-  canvas.addEventListener('pointercancel',cancelPointer);
-  canvas.addEventListener('lostpointercapture',cancelPointer);
-  canvas.addEventListener('pointerleave',()=>{if(!press){cursor=null;movePreview=null;hoverEdge=-1;}});
+  function cancelPointer(){if(press){wake();const id=press.id;press=null;selected=null;movePreview=null;if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);setInstruction();}}
+  function cancelActive(event){if(event.pointerId===press?.id)cancelPointer();}
+  canvas.addEventListener('pointercancel',cancelActive);
+  canvas.addEventListener('lostpointercapture',cancelActive);
+  canvas.addEventListener('pointerleave',()=>{if(!press){cursor=null;movePreview=null;hoverEdge=-1;wake();}});
   canvas.addEventListener('contextmenu',event=>{event.preventDefault();cancelPointer();selected=null;movePreview=null;setInstruction();});
   document.querySelectorAll('[data-tool]').forEach(button=>button.addEventListener('click',()=>chooseTool(button.dataset.tool)));
   $('erase').addEventListener('click',()=>chooseTool(tool==='erase'?'road':'erase'));
@@ -670,12 +700,12 @@
   $('levels').addEventListener('click',()=>openDialog('levels'));
   $('help').addEventListener('click',()=>openDialog('help'));
   $('close-dialog').addEventListener('click',closeDialog);
-  dialog.addEventListener('close',()=>{if(!dialog.open){dialogMode=null;search=null;}});
+  dialog.addEventListener('close',()=>{if(!dialog.open){dialogMode=null;search=null;wake();}});
   dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeDialog();}});
   window.addEventListener('keydown',event=>{
     if(dialog.open||event.altKey||event.repeat)return;
     const interactive=event.target.closest('button,a,input,select,textarea');
-    if(event.key==='Escape') {event.preventDefault();if(selected||press){cancelPointer();selected=null;movePreview=null;setInstruction();}else if(simulation)pause();return;}
+    if(event.key==='Escape'&&!event.ctrlKey&&!event.metaKey) {event.preventDefault();if(selected||press){cancelPointer();selected=null;movePreview=null;setInstruction();}else if(simulation)pause();return;}
     if((event.ctrlKey||event.metaKey)&&['y','z'].includes(event.key.toLowerCase())){event.preventDefault();if(event.shiftKey||event.key.toLowerCase()==='y')redo();else undo();return;}
     if(event.ctrlKey||event.metaKey)return;
     if(event.code==='Space'&&!interactive){event.preventDefault();if(simulation?.status==='running')pause();else if(simulation)returnToBuild();else startTest();return;}
@@ -698,12 +728,19 @@
   });
   window.addEventListener('blur',()=>{cancelPointer();pause(true);});
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){cancelPointer();pause(true);cancelAnimationFrame(animation);animation=0;persist();}
+    if(document.hidden){cancelPointer();pause(true);cancelAnimationFrame(animation);animation=0;if(!storageAvailable)persist();}
     else {lastTime=0;if(!animation)animation=requestAnimationFrame(frame);}
   });
-  window.addEventListener('pagehide',()=>{persist();cancelAnimationFrame(animation);animation=0;});
+  window.addEventListener('pagehide',()=>{if(!storageAvailable)persist();cancelAnimationFrame(animation);animation=0;});
   window.addEventListener('pageshow',()=>{lastTime=0;if(!animation&&!document.hidden)animation=requestAnimationFrame(frame);});
+  window.BooplandDay?.onChange(()=>{
+    const entry=dialog.querySelector('button.daily-card');
+    if(dialog.open && dialogMode==='levels' && entry)entry.textContent=t('daily')+' · '+today();
+  });
   window.addEventListener('boopland:languagechange',()=>{sync();if(dialogMode)renderDialog();if(toastMessage)$('toast').textContent=t(toastMessage.key,toastMessage.values);});
+  function wake(){
+    if(!animation&&!document.hidden&&!dialog.open&&!simulation?.paused){lastTime=0;animation=requestAnimationFrame(frame);}
+  }
   function frame(now){
     const dt=lastTime?Math.min((now-lastTime)/1000,.05):0;lastTime=now;
     if(simulation?.status==='running'&&!simulation.paused){
@@ -711,8 +748,13 @@
       if(uiTime>.08){updateTestHud();uiTime=0;}
       if(simulation.status!=='running')complete();
     }
-    scene.draw({level,hint,diagnosis,touch:press?.touch,design:movePreview?.design||design,simulation,selected,cursor,tool,hoverEdge,moveError:movePreview?.error,time:now/1000,reduced,keyboard});
-    animation=document.hidden?0:requestAnimationFrame(frame);
+    draw(now);
+    const live=simulation?.status==='running'&&!simulation.paused;
+    animation=!document.hidden&&!dialog.open&&(live||(!simulation&&!reduced)) ? requestAnimationFrame(frame) : 0;
   }
-  sync();if(!storageAvailable||recovered)toast(storageAvailable?'recovered':'noStorage');animation=requestAnimationFrame(frame);
+  function draw(now){
+    scene.draw({level,hint,diagnosis,touch:press?.touch,design:movePreview?.design||design,simulation,selected,cursor,tool,hoverEdge,moveError:movePreview?.error,time:now/1000,reduced,keyboard});
+  }
+  new ResizeObserver(()=>draw(performance.now())).observe(canvas);
+  sync();if(!storageAvailable||recovered)toast(storageAvailable?'recovered':'noStorage');
 })();

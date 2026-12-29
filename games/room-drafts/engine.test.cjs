@@ -17,6 +17,24 @@ test('all fourteen languages have every key, without Chinese fallbacks',()=>{
     if(!['zh-CN','zh-TW','ja'].includes(code))assert.ok(Object.values(dict).every(t=>!/[\u4e00-\u9fff]/.test(t)),code);
   }
 });
+test('room names and device solutions agree with the labels in every language',()=>{
+  const [order,water,window]=solveClues().map(set=>set[0]);
+  const pattern=window.map(n=>n?'■':'□').join('');
+  for(const [code,d] of Object.entries(L)){
+    assert.equal(new Set(E.ROOMS.map(r=>d['room_'+r.id])).size,E.ROOMS.length,code);
+    const symbols=['leaf','drop','sun','moon'].map(k=>d[k]);
+    const channels=['reed','lily','moss'].map(k=>d[k]);
+    assert.equal(new Set([...symbols,...channels]).size,7,code);
+    let remaining=d.hint2;
+    for(const n of order){
+      const start=remaining.indexOf(symbols[n]);
+      assert.notEqual(start,-1,code+' '+symbols[n]);
+      remaining=remaining.slice(start+symbols[n].length);
+    }
+    channels.forEach((label,i)=>assert.ok(d.hint5.replace(/\s/g,'').includes(label.replace(/\s/g,'')+water[i]),code+' '+label));
+    assert.equal(d.hint8.replace(/[^■□]/g,''),pattern,code);
+  }
+});
 test('rotation cycles and cardinal opposites are correct',()=>{
   assert.equal(E.rotate(1),2);assert.equal(E.rotate(8),1);assert.equal(E.rotate(5),10);
   for(let mask=1;mask<16;mask++){assert.equal(E.rotate(mask,4),mask);assert.equal(E.rotate(E.rotate(mask,3)),mask);assert.equal(E.rotate(mask,-1),E.rotate(mask,3));}

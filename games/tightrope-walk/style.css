@@ -494,3 +494,5 @@ h1:lang(zh-CN) {letter-spacing:.1em}
 .journey{position:relative}
 .journey b{position:absolute;top:-1px;width:6px;height:6px;border:1px solid #6c4a2e;background:#f6ab6a;transform:translateX(-50%);border-radius:50%}
 .journey .streamer{background:#88c1af;transform:translateX(-50%) rotate(45deg);border-radius:1px}
+:root:is(:lang(ru),:lang(tr),:lang(pt-BR)) { --title:Georgia,"Times New Roman",serif; }
+:root:lang(vi) { --title:"Palatino Linotype","Times New Roman",serif; }

@@ -39,15 +39,15 @@
     },
     "vi": {
       "title": "Tìm chuyến xe cuối",
-      "description": "Đi theo vé của con cáo mà không quay lại. Điểm dừng nào là điểm đến duy nhất?"
+      "description": "Theo dấu cáo qua các cuống vé. Không được quay lại ngay trạm vừa rời. Đâu là điểm đến duy nhất có thể?"
     },
     "tr": {
       "title": "Son otobüsün izi",
-      "description": "Tilki'nin biletlerini doğrudan geri dönmeden takip et. Hangi durakta gidebiliriz?"
+      "description": "Bilet koçanlarından tilkinin izini sür. Geldiği durağa hemen geri dönemez. Yolculuğu nerede bitmiş olabilir?"
     },
     "id": {
       "title": "Lacak Bus Terakhir",
-      "description": "Ikuti tiket rubah tanpa berbalik ke belakang. Perhentian mana satu-satunya tujuan yang mungkin?"
+      "description": "Lacak rubah lewat sobekan tiket. Ia tak boleh langsung kembali ke halte sebelumnya. Di halte mana perjalanannya pasti berakhir?"
     },
     "zh-TW": {
       "title": "末班車追蹤令",
@@ -55,11 +55,11 @@
     },
     "ru": {
       "title": "За последним рейсом",
-      "description": "Следуйте за билетами лисицы, не поворачиваясь прямо назад. Какая остановка является единственным возможным пунктом назначения?"
+      "description": "Проследи путь лисы по билетам. Сразу возвращаться на предыдущую остановку нельзя. Где лиса могла закончить путь?"
     },
     "it": {
       "title": "L’ultimo autobus",
-      "description": "Seguire i biglietti della volpe senza tornare indietro. Quale fermata è l'unica destinazione possibile?"
+      "description": "Segui la volpe usando le matrici dei biglietti. Non può tornare subito alla fermata precedente. Qual è l’unico capolinea possibile?"
     }
   }
 }

@@ -37,15 +37,15 @@
     },
     "vi": {
       "title": "Đua xe đạp đuổi gió",
-      "description": "Tự tiết kiệm năng lượng trong dòng chảy của đối thủ, sau đó rút ra và chạy tới đường đua."
+      "description": "Bám vệt xanh sau xe trước để hồi sức. Đợi đúng lúc rồi vượt lên bứt tốc về đích!"
     },
     "tr": {
       "title": "Bisiklet yarışı",
-      "description": "Rakiplerin sızıntısında enerji tasarruf et, sonra da çizgiye doğru sprint yap."
+      "description": "Öndeki bisikletin yeşil izinde güç topla. Son anda öne çıkıp bitişe sprint at!"
     },
     "id": {
       "title": "Balap Sepeda",
-      "description": "Menabung energi di aliran slip rival, kemudian menarik dan sprint untuk garis."
+      "description": "Ikuti jejak hijau di belakang sepeda lain untuk memulihkan tenaga. Menyalip dan sprint menuju garis finis di saat terakhir!"
     },
     "zh-TW": {
       "title": "追風單車賽",
@@ -53,11 +53,11 @@
     },
     "ru": {
       "title": "Велогонка",
-      "description": "Сохраняйте энергию в скользящем потоке соперника, а затем вытащитесь и спринтуйте к линии."
+      "description": "Держись зелёной полосы за соперником, чтобы накопить силы. В последний момент выйди на обгон и рванись к финишу!"
     },
     "it": {
       "title": "Corsa in bici",
-      "description": "Risparmia energia nel flusso di un rivale, poi tira fuori e sprint per la linea."
+      "description": "Recupera energie nella scia verde di chi ti precede. Esci all’ultimo momento e scatta verso il traguardo!"
     }
   }
 }

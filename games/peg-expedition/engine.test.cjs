@@ -51,6 +51,19 @@ test('critical damage applies retroactively and needle/lens have real multiplier
   s.relics.push('bell'); E.hitPeg(s, s.pegs.find(x => x.type === 'refresh')); assert.equal(E.shotDamage(s), 40);
 });
 
+test('a peg is still hittable after crossing its separation margin', () => {
+  const s = battle('approach'); E.launch(s, 0);
+  const p = s.pegs.find(peg => peg.type === 'normal');
+  // First frame ends 14px away. The ball enters the 13px hit radius next frame.
+  Object.assign(s.shot, { x: p.x, y: p.y - 16, vx: 0, vy: 240 });
+  E.advance(s, E.DT);
+  assert.equal(s.shot.hits, 0);
+  assert.equal(s.shot.contacts.includes(p.id), false);
+  E.advance(s, E.DT);
+  assert.equal(s.shot.hits, 1);
+  assert.equal(p.active, false);
+  assert.ok(s.shot.vy < 0, 'incoming marble must bounce off the peg');
+});
 test('physics cannot repeatedly score a stationary contact', () => {
   const s = battle('contact'); E.launch(s, 0); const peg = s.pegs.find(p => p.type === 'normal');
   s.shot.x = peg.x; s.shot.y = peg.y - 12; s.shot.vx = 0; s.shot.vy = 5;

@@ -60,10 +60,11 @@ dialog::backdrop{background:#293f3b4f}
 [data-target]{cursor:pointer;outline:none}
 [data-target]:focus-visible .hit{stroke:#8b4c31;stroke-width:4;stroke-dasharray:6 6}
 @media(hover:hover){
-  button:hover:enabled,a:hover{transform:translateY(-1px);filter:brightness(.96)}
+  button:hover:enabled,a:hover{filter:brightness(.96)}
   [data-target]:hover .hit{stroke:#867138;stroke-width:3.5}
 }
 @media(max-width:700px){#back span{display:none}header{grid-template-columns:44px auto 44px}}
+@media(max-width:350px){dialog{padding-inline:10px;max-width:94vw}}
 @media(max-width:350px),(max-height:650px){#layout{gap:4px}#controls{gap:5px}#controls button{font-size:12px;padding:4px 1px}#extras button,#tools button{font-size:13px;padding:3px}#status{font-size:14px;min-height:38px}small{font-size:12px}#map{padding:3px 6px}#stats b{font-size:18px}header{padding-bottom:2px}}
 @media(min-width:780px) and (min-aspect-ratio:11/10),(min-aspect-ratio:13/10) and (max-height:620px){
   #layout{grid-template-columns:minmax(0,1fr) min(40%,375px);grid-template-rows:minmax(0,1fr);gap:clamp(12px,2.8vw,34px)}
@@ -88,5 +89,10 @@ dialog::backdrop{background:#293f3b4f}
 }
 @media(max-height:490px) and (max-aspect-ratio:13/10){main{min-height:500px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+@media (orientation:landscape) and (max-height:430px) and (min-width:500px){
+ #body:has(>.result){display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center;gap:8px}
+ #body:has(>.result)>div:first-child{grid-row:1/4}
+ #body:has(>.result)>:is(.result,.group){margin:0}
+ #body:has(>.result) .group button{min-width:0;padding-inline:5px}
+}

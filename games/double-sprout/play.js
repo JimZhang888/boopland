@@ -8,49 +8,110 @@
     const d = new Date();
     return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
   };
-  const fresh = () => ({mode:0,id:0,paths:{},records:{},bestTwins:{},guides:{},recent:[],peak:0,harvests:0,doubles:0,day:dateID(),round:0,maxRound:0,unseen:false});
-  let data = fresh(), temporary = false;
-  try {
-    const prior = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
-    if (prior && typeof prior==='object') {
-      for(const name of ['mode','id','peak','harvests','doubles','day','round','maxRound']) {
-        const value=prior[name];
-        if(Number.isSafeInteger(value) && value>=0 && value<=100000000) data[name]=value;
-      }
-      data.unseen = !!prior.unseen;
-      if(Array.isArray(prior.recent))data.recent=[...new Set(prior.recent.filter(i=>Number.isInteger(i)&&i>=0&&i<8))];
-      if(data.mode>2 || data.id >= [rows,pairCount,Infinity][data.mode]) { data.id=0; data.mode=0; }
-      for(const [code,path] of Object.entries(prior.paths || {})) {
-        if(/^(0|1|2)-\d{1,8}$/.test(code) && typeof path==='string' && /^[1-4]{0,7}$/.test(path)) data.paths[code]=path;
-      }
-      for(const [code,kind] of Object.entries(prior.guides || {})) {
-        if(Object.hasOwn(data.paths,code)&&(kind==='finish'||kind==='stars'))data.guides[code]=kind;
-      }
-      for(const [code,n] of Object.entries(prior.records || {})) {
-        if(/^(0|1|2)-\d{1,8}$/.test(code) && [1,2,3].includes(n)) data.records[code]=n;
-      }
-      // V1 kept only the latest attempt. Carry over any finished twin runs
-      // without ever promoting a partial or damaged path to a personal best.
-      for(let i=0;i<pairCount;i++) {
-        const code='1-'+i;
-        const twin=twinLevel(i);
-        const best=Sprout.replay(twin,prior.bestTwins?.[code]);
-        const current=Sprout.replay(twin,data.paths[code]);
-        if(best&&!best.seed)data.bestTwins[code]=best.path;
-        if(current&&!current.seed&&(!best||best.seed||current.score>best.score)) data.bestTwins[code]=current.path;
+  const fresh = () => ({mode:0,id:0,paths:{},future:{},records:{},bestTwins:{},guides:{},recent:[],peak:0,harvests:0,doubles:0,day:dateID(),round:0,maxRound:0,unseen:false});
+  let storage, seen, temporary=false;
+  try { storage=window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage; } catch { temporary=true; }
+  // A bad last planting should cost only the invalid suffix. Each prefix
+  // must fit at both ends of the same field, including after an undo.
+  function prefix(board,path) {
+    if(typeof path!=='string')return null;
+    let part=path.slice(0,board.seeds.length);
+    while(part&&!Sprout.replay(board,part))part=part.slice(0,-1);
+    return Sprout.replay(board,part);
+  }
+  function restoreField(data,src,code,board) {
+    const run=prefix(board,src.paths?.[code]);
+    if(!run)return;
+    data.paths[code]=run.path;
+    const next=prefix(board,src.future?.[code]);
+    if(next&&next.path.length>run.path.length&&next.path.startsWith(run.path))data.future[code]=next.path;
+    else delete data.future[code];
+    const kind=src.guides?.[code];
+    if(run.seed&&(kind==='finish'||kind==='stars'))data.guides[code]=kind;
+    return run;
+  }
+  const goals=new Map();
+  function read() {
+    let prior;
+    try {
+      const raw=storage?.getItem(key);
+      if(!raw || raw===seen)return;
+      seen=raw;
+      prior=JSON.parse(raw);
+    } catch { return; }
+    if(!prior || typeof prior!=='object' || Array.isArray(prior))return;
+    const data=fresh();
+    for(const name of ['mode','id','peak','harvests','doubles','day','round','maxRound']) {
+      const value=prior[name];
+      if(Number.isSafeInteger(value) && value>=0 && value<=100000000) data[name]=value;
+    }
+    data.unseen = prior.unseen===true;
+    if(Array.isArray(prior.recent))data.recent=[...new Set(prior.recent.filter(i=>Number.isInteger(i)&&i>=0&&i<8))];
+    if(data.mode>2 || data.id >= [rows,pairCount,Infinity][data.mode]) { data.id=0; data.mode=0; }
+    // V1 kept only the latest attempt. A verified finish can also restore
+    // a missing rating. Keep the best twin independent of a replay in progress.
+    for(let mode=0;mode<2;mode++)for(let i=0;i<(mode?pairCount:rows);i++) {
+      const code=mode+'-'+i, n=prior.records?.[code];
+      if([1,2,3].includes(n))data.records[code]=n;
+      if(prior.paths?.[code]===undefined&&(!mode||prior.bestTwins?.[code]===undefined))continue;
+      const board=mode?twinLevel(i):Sprout.parse(Gardens.campaign[i]);
+      const run=restoreField(data,prior,code,board);
+      const best=mode&&Sprout.replay(board,prior.bestTwins?.[code]);
+      let win=best&&!best.seed?best:null;
+      if(run&&!run.seed&&(!win||run.score>win.score))win=run;
+      if(!win)continue;
+      if(mode)data.bestTwins[code]=win.path;
+      if(data.records[code]!==3) {
+        if(!goals.has(code))goals.set(code,Sprout.solve(board).best);
+        data.records[code]=Math.max(data.records[code]||0,Sprout.stars(win.score,goals.get(code)));
       }
     }
-  } catch { /* Fresh paper after an unreadable save. */ }
-  function save() {
+    // Daily fields are generated on demand. Check the path when the player
+    // enters its round, without generating every old field at startup.
+    for(const [code,path] of Object.entries(prior.paths || {})) {
+      if(!/^2-(0|[1-9]\d{0,7})$/.test(code)||typeof path!=='string')continue;
+      data.paths[code]=path.slice(0,7);
+      if(typeof prior.future?.[code]==='string')data.future[code]=prior.future[code].slice(0,7);
+      const kind=prior.guides?.[code];
+      if(kind==='finish'||kind==='stars')data.guides[code]=kind;
+    }
+    return data;
+  }
+  let data=read() || fresh(), cursor={mode:data.mode,id:data.id};
+  // A second tab may have advanced a different field. Only a new move
+  // replaces a route. Viewing a journal never selects the old tab's board.
+  function sync() {
+    const current=read();
+    if(!current)return;
+    cursor={mode:current.mode,id:current.id};
+    for(const stat of ['peak','harvests','doubles','maxRound'])
+      current[stat]=Math.max(data[stat],current[stat]);
+    for(const [id,n] of Object.entries(data.records))
+      current.records[id]=Math.max(n,current.records[id]||0);
+    for(const [id,path] of Object.entries(data.bestTwins)) {
+      const board=twinLevel(Number(id.slice(2)));
+      const best=Sprout.replay(board,current.bestTwins[id]);
+      if(!best || best.seed || best.score<Sprout.replay(board,path).score)current.bestTwins[id]=path;
+    }
+    if(current.day===data.day)current.round=Math.max(current.round,data.round);
+    current.mode=data.mode;
+    current.id=data.id;
+    data=current;
+  }
+  function save(select=true) {
+    if(select)cursor={mode:data.mode,id:data.id};
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data)); temporary=false;
+      const raw=JSON.stringify({...data,...cursor});
+      if(raw!==seen)storage.setItem(key,raw);
+      seen=raw;
+      temporary=false;
     } catch { temporary=true; }
   }
   function newDate() {
     if (data.day === dateID()) return;
     data.day=dateID(); data.round=0;
     for (const key of Object.keys(data.paths)) if(key.startsWith('2-')){
-      delete data.paths[key];delete data.guides[key];
+      delete data.paths[key];delete data.guides[key];delete data.future[key];
     }
     if (data.mode===2) data.id=0;
   }
@@ -63,7 +124,7 @@
     if(data.day!==dateID())return 0;
     const last=data.round-1, previous=data.paths['2-'+last];
     if(last>=0 && previous!==undefined && data.paths['2-'+data.round]===undefined) {
-      const restored=Sprout.replay(Sprout.daily(data.day+last*218525),previous);
+      const restored=prefix(Sprout.daily(data.day+last*218525),previous);
       if(restored?.seed)return last;
     }
     return data.round;
@@ -79,6 +140,7 @@
   const laneText=ends=>t('pairLabel',{up:join(ends[0].map(v=>cropName(0,v))), down:join(ends[1].map(v=>cropName(1,v)))});
   const modeNames=['fields','pairs','daily'];
   let level,state,goal,code,change,dialog,modeTab,result,callout,accent,recovery;
+  let future='', activeDay;
   let dragging=null, held=-1, freshInBook=[];
   const fieldLabel=(mode,id)=>mode===0?t('bed',{n:id+1}):mode===1?t('twin',{n:Math.floor(id/2)+1,letter:id%2?'B':'A'}):t('day',{n:id+1});
   const counters=()=>{
@@ -91,6 +153,7 @@
   function stamps() {return counters().map((n,i)=>n>=medals[i]);}
 
   function setLevel(mode,id) {
+    sync();
     if(mode===2) {
       const was=data.day;
       newDate();
@@ -104,7 +167,9 @@
     }
     if(mode===2) level=Sprout.daily(data.day + id*218525);
     goal=Sprout.solve(level).best;
-    state=Sprout.replay(level,data.paths[code]) || Sprout.replay(level);
+    activeDay=data.day;
+    state=restoreField(data,data,code,level)||Sprout.replay(level);
+    future=data.future[code] || '';
     callout=null; accent=-1;
     recovery=state.stuck?Sprout.branch(level,state):null;
     if(state.seed&&!state.stuck&&data.guides[code]){
@@ -115,8 +180,26 @@
     }
     render(); save();
   }
-  function enter(path,action=null,guidance=null) {
+  function rollover() {
+    if(data.mode!==2 || activeDay===dateID())return false;
+    // Finish the gesture on yesterday's field without planting it on today's.
+    sync();
+    newDate();
+    setLevel(2,dailyIndex());
+    if(state.seed && !recovery && !state.path){
+      callout={key:'today',type:'good'};
+      notice();
+    }
+    return true;
+  }
+  function enter(path,action=null,guidance=null,replaying=false) {
+    sync();
     const before=stamps();
+    if(state.path.length>path.length && state.path.startsWith(path)) {
+      if(!future)future=state.path;
+    } else if(!replaying || path===future)future='';
+    if(future)data.future[code]=future;
+    else delete data.future[code];
     state=Sprout.replay(level,path);
     data.paths[code]=path;
     data.peak=Math.max(data.peak,state.peak);
@@ -161,6 +244,7 @@
     return plots.length?t('room'+move.blocked,{plots:plots.join(' · ')}):t('rescue',{n:recovery.rewind});
   }
   function plant(plot) {
+    if(rollover())return;
     if(sheet.open || !state.seed || plot<0 || plot>3) return;
     const move=state.moves[plot], action={move,plot,from:state};
     if(move.blocked) {
@@ -168,27 +252,39 @@
     } else enter(state.path+(plot+1),action);
   }
   function undo() {
-    if(state.path) enter(state.path.slice(0,-1),null,recovery);
+    if(!rollover() && state.path)enter(state.path.slice(0,-1),null,recovery);
+  }
+  function redo() {
+    if(!rollover() && future)enter(future.slice(0,state.path.length+1),null,null,true);
+  }
+  function restart() {
+    if(!rollover() && state.path)enter('');
   }
   function recommend(route){
     accent=route.plot;
     callout={key:route.best===goal?'advice':'safe',type:'good',vars:{n:accent+1}};
   }
   function hint() {
-    if(!state.seed)return;
+    if(rollover() || !state.seed)return;
+    sync();
     if(recovery){enter(recovery.prefix,null,recovery);return;}
     const plan=Sprout.branch(level,state,goal);
-    if(plan.rewind){recovery={...plan,stars:true};accent=-1;data.guides[code]='stars';save();}
+    if(plan.rewind){
+      recovery={...plan,stars:true};accent=-1;
+      data.paths[code]=state.path;data.guides[code]='stars';save();
+    }
     else recommend(plan);
     render();
   }
   function advance() {
-    if(state.seed)return;
+    if(rollover() || state.seed)return;
+    sync();
     let {mode,id}=data;
     if(mode===0 && id+1===rows) setLevel(1,0);
     else if(mode===1 && id+1===pairCount) setLevel(2,dailyIndex());
     else if(mode===2) {
-      delete data.paths[code]; setLevel(mode,id+1);
+      delete data.paths[code];delete data.guides[code];delete data.future[code];
+      setLevel(mode,id+1);
     } else setLevel(mode,id+1);
   }
   function notice() {
@@ -244,6 +340,7 @@
     $('stars').hidden=!result;
     if(result) FieldArt.stars($('stars'),Sprout.stars(state.score,goal));
     $('undo').disabled=!state.path;
+    $('redo').disabled=!future;
     $('reset').disabled=!state.path;
     $('hint').hidden=result;
     $('hint').classList.toggle('rescue',!!recovery);
@@ -261,6 +358,8 @@
       target.tabIndex=result?-1:0;
     });
     notice(); diagrams(); board.show(state,accent,action);
+    if(result && targets.includes(document.activeElement) && document.activeElement.matches(':focus-visible'))
+      $('next').focus({preventScroll:true});
   }
   const content=$('contents'), sheet=$('sheet');
   function append(tag,text,className='',parent=content) {
@@ -276,15 +375,24 @@
       tab.onclick=()=>{modeTab=index;fillSheet();content.querySelectorAll('.tabs button')[modeTab].focus({preventScroll:true});};
     });
   }
+  const fieldSize=(m,i)=>(m===0?Sprout.parse(Gardens.campaign[i]):twinLevel(i)).seeds.length;
+  function refreshDailyEntry() {
+    const start=content.querySelector('button.primary');
+    if(!start || dialog!=='choose' || modeTab!==2)return;
+    content.querySelector('h3').textContent=new Date().toLocaleDateString(BooplandI18n.language,{year:'numeric',month:'long',day:'numeric'});
+    content.querySelector('p').textContent=t('calendar',{n:dateID()===data.day?data.round:0});
+    start.textContent=fieldLabel(2,dailyIndex());
+  }
+  window.BooplandDay?.onChange(refreshDailyEntry);
   function grid() {
     labels();
     const selected=data.mode===modeTab;
     if(modeTab===2) {
-      const number=dailyIndex();
-      append('h3',new Date().toLocaleDateString(BooplandI18n.language,{year:'numeric',month:'long',day:'numeric'}));
-      append('p',t('calendar',{n:dateID()===data.day?data.round:0}));
-      const start=append('button',fieldLabel(2,number),'primary');
-      start.onclick=()=>{sheet.close(); setLevel(2,number);};
+      append('h3');
+      append('p');
+      const start=append('button',null,'primary');
+      refreshDailyEntry();
+      start.onclick=()=>{sheet.close(); sync(); setLevel(2,dailyIndex());};
     } else {
       append('p',t(modeTab===0?'fieldNote':'twinNote'));
       const group=append('div',null,'level-grid'+(modeTab===1?' twins':''));
@@ -295,11 +403,12 @@
         const button=append('button',label,'',group);
         const rating=data.records[modeTab+'-'+i]||0, resume=data.paths[modeTab+'-'+i];
         button.setAttribute('aria-current',String(selected&&data.id===i));
-        button.setAttribute('aria-label',fieldLabel(modeTab,i)+' · '+rating+' / 3 ★');
+        const started=resume && (!rating || resume.length<fieldSize(modeTab,i));
+        button.setAttribute('aria-label',fieldLabel(modeTab,i)+' · '+rating+' / 3 ★'+(started?' · '+t('resumePlot'):''));
         const stars=append('canvas',null,'',button);
         stars.width=168; stars.height=56;
         FieldArt.stars(stars,rating);
-        if(resume && !rating) button.classList.add('started');
+        if(started) button.classList.add('started');
         button.onclick=()=>{sheet.close();setLevel(modeTab,i);};
       }
     }
@@ -340,9 +449,10 @@
   function open(name) {
     if(sheet.open)return;
     releasePreview();board.stop();
+    sync();rollover();
     if(name==='journal'){
       freshInBook=data.recent; data.recent=[]; data.unseen=false;
-      $('journal').classList.remove('fresh'); $('journal').setAttribute('aria-label',t('journal'));save();
+      $('journal').classList.remove('fresh'); $('journal').setAttribute('aria-label',t('journal'));save(false);
     }
     modeTab=data.mode; dialog=name;
     sheet.showModal(); fillSheet();
@@ -365,7 +475,8 @@
   $('twin').onclick=()=>setLevel(1,data.id^1);
   $('undo').onclick=undo;
   $('hint').onclick=hint;
-  $('reset').onclick=()=>enter('');
+  $('reset').onclick=restart;
+  $('redo').onclick=redo;
   $('next').onclick=advance;
 
   const spots=$('spots');
@@ -398,7 +509,7 @@
     showPreview(-1);
   }
   spots.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary || e.button!==0 || result || sheet.open)return;
+    if(!e.isPrimary || e.button!==0 || sheet.open || dragging || rollover() || result)return;
     releasePreview();
     const plot=hit(e);
     const press=dragging={id:e.pointerId,plot};
@@ -438,25 +549,96 @@
   targets.forEach((target,i)=>target.onclick=e=>{
     if(!e.detail || !window.PointerEvent) plant(i);
   });
+  function focusEntry(el) {
+    if(!el)return;
+    el.focus({preventScroll:true});
+    el.scrollIntoView({block:'nearest'});
+  }
+  function navigate(e) {
+    const button=e.target.closest?.('button');
+    if(!button || !['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+    const tabs=Array.from(content.querySelectorAll('.tabs button'));
+    const grid=content.querySelector('.level-grid');
+    const entries=grid ? Array.from(grid.querySelectorAll('button')) : [];
+    const i=entries.indexOf(button), tab=tabs.indexOf(button);
+    if(i<0 && tab<0)return;
+    e.preventDefault();
+    const {key}=e;
+    if(tab>=0) {
+      if(key==='ArrowDown') {
+        focusEntry(grid?.querySelector('[aria-current=true]') || entries[0] || content.querySelector('.primary'));
+      } else if(key!=='ArrowUp') {
+        const j=key==='Home'?0:key==='End'?tabs.length-1:(tab+(key==='ArrowLeft'?-1:1)+tabs.length)%tabs.length;
+        tabs[j].click();
+      }
+      return;
+    }
+    const cols=getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length;
+    if(key==='ArrowUp' && i<cols) return focusEntry(tabs[modeTab]);
+    const next=key==='Home'?0:key==='End'?entries.length-1:
+      i+({ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols})[key];
+    focusEntry(entries[next]);
+  }
   document.addEventListener('keydown',e=>{
-    if(sheet.open || e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
-    const k=e.key.toLowerCase();
+    if(e.defaultPrevented || e.altKey || e.isComposing || e.keyCode===229)return;
+    if(e.target.closest?.('input,select,textarea,[contenteditable]'))return;
+    const modified=e.ctrlKey||e.metaKey;
+    const k=modified && /^[\u0400-\u04ff]$/.test(e.key) && /^Key[ZY]$/.test(e.code)
+      ? e.code[3].toLowerCase() : e.key.toLowerCase();
+    if(modified && k!=='z' && k!=='y')return;
+    if(e.repeat && !k.startsWith('arrow')){
+      if(['enter',' ','z','y','h','r'].includes(k))e.preventDefault();
+      return;
+    }
+    if(sheet.open){if(!modified)navigate(e);return;}
+    if(dragging && k!=='escape'){
+      if(['enter',' '].includes(k))e.preventDefault();
+      return;
+    }
     if(k==='escape'){releasePreview();board.point(-1);}
     else if(/^[1234]$/.test(k)) plant(Number(k)-1);
+    else if(k==='y'||(k==='z'&&e.shiftKey)) redo();
     else if(k==='z') undo();
     else if(k==='h') hint();
-    else if(k==='r') enter('');
+    else if(k==='r') restart();
     else if(k==='arrowleft'||k==='arrowright'){
       if(!state.seed)return;
       const i=targets.indexOf(document.activeElement);
-      targets[i<0?0:(i+(k==='arrowright'?1:3))%4].focus();
+      targets[i<0?0:(i+(k==='arrowright'?1:3))%4].focus({preventScroll:true});
     } else return;
     e.preventDefault();
   });
-  window.addEventListener('boopland:languagechange',()=>{render();if(sheet.open)fillSheet();});
+  window.addEventListener('boopland:languagechange',()=>{
+    const preview=!dragging && held>=0 && targets[held]===document.activeElement ? held : -1;
+    render();
+    if(preview>=0 && !result && !sheet.open)showPreview(preview,true);
+    refreshSheet();
+  });
+  function refreshSheet() {
+    if(!sheet.open)return;
+    const buttons=[...content.querySelectorAll('button')];
+    const index=buttons.indexOf(document.activeElement);
+    const top=sheet.scrollTop;
+    fillSheet();
+    sheet.scrollTop=top;
+    if(index>=0)focusEntry(content.querySelectorAll('button')[index]);
+  }
+  if(!window.BooplandFeed)window.addEventListener('storage',event=>{
+    if(event.key!==key || !sheet.open || event.newValue===seen)return;
+    sync();
+    if(dialog==='choose' && modeTab===2)refreshDailyEntry();
+    else if(dialog!=='help')refreshSheet();
+  });
   window.addEventListener('blur',()=>{releasePreview();board.point(-1);});
-  window.addEventListener('pagehide',()=>{releasePreview();save();});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){releasePreview();board.stop();save();}});
+  window.addEventListener('pagehide',releasePreview);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){releasePreview();board.stop();}
+    else {
+      sync();
+      rollover();
+      if(sheet.open && dialog==='choose' && modeTab===2)refreshDailyEntry();
+    }
+  });
   const observer=new ResizeObserver(items=>{
     for(const {target} of items) {
       if(target===$('queue')) diagrams();

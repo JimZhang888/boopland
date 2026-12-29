@@ -99,6 +99,7 @@ test('secondary touch spends energy on press, synthetic touch click cannot spend
   b.$('ability').fire('pointerdown',{pointerId:2,pointerType:'touch'});
   assert.equal(b.engine.energy,70);b.frames(55);const after=b.engine.energy;
   b.$('ability').fire('click',{pointerType:'touch'});assert.equal(b.engine.energy,after);
+  b.$('ability').fire('click',{detail:1});assert.equal(b.engine.energy,after);
   assert.ok(b.engine.player.vx>190);assert.equal(b.$('joystick').hidden,false);
 });
 test('migration from v1 retains stage and score and repairs malformed collection fields',()=>{

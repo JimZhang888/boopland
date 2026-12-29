@@ -23,22 +23,22 @@
       "description": "Uma barraca por árvore. Siga as pistas em 60 clareiras e no desafio diário."
     },
     "vi": {
-      "description": "Cặp lều với cây cối trong 60 khu rừng và một câu đố hàng ngày. Nhấn vào một gợi ý để khám phá các lựa chọn của bạn."
+      "description": "Mỗi cây một lều. Khoanh các ô có thể đặt lều, dựa vào gợi ý hàng cột để giải 60 khu rừng và một trại mới mỗi ngày."
     },
     "tr": {
-      "description": "Çadırları 60 açıklıkta ağaçlarla eşleştir ve günlük bir puzzle yap. Seçeneklerinizi incelemek için bir ipucuna dokun."
+      "description": "Her ağaca bir çadır kur. Aday kareleri işaretle, satır ve sütun ipuçlarıyla 60 ormanı ve her gün yeni bir kampı çöz."
     },
     "id": {
-      "description": "Pair tenda dengan pohon di 60 clearings dan teka-teki sehari-hari. Tekan petunjuk untuk menjelajahi pilihan Anda."
+      "description": "Satu pohon, satu tenda. Tandai petak calon tenda dan ikuti petunjuk baris serta kolom di 60 hutan dan satu perkemahan baru tiap hari."
     },
     "zh-TW": {
       "description": "一棵樹，一頂帳篷。圈出候選，沿行列線索解開 60 片林地，每天還有新營地。"
     },
     "ru": {
-      "description": "Пары палаток с деревьями в 60 полянах и ежедневной головоломке. Нажмите на подсказку, чтобы изучить свои варианты."
+      "description": "Каждому дереву нужна палатка. Отмечайте возможные места и сверяйтесь с числами в рядах и столбцах. 60 лесных полян и новый лагерь каждый день."
     },
     "it": {
-      "description": "Abbina le tende con gli alberi in 60 radure e un puzzle giornaliero. Tocca un indizio per esplorare le opzioni."
+      "description": "Una tenda per ogni albero. Cerchia le possibili caselle e usa gli indizi di righe e colonne in 60 boschi e in un nuovo campeggio ogni giorno."
     }
   }
 }

@@ -66,14 +66,29 @@ function render(){
 
 let game,encore=0,record=0,records={},muted=false,sound,last=0,fx=[],label=null,headline='',lastGame=0;
 const storageKey='boopland-paper-circus-v1';
-try {
-  const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey));
-  if(data?.records&&typeof data.records==='object')records=data.records;
-  muted=!!data?.muted;
-  if(Number.isSafeInteger(data?.record))record=data.record;
-}catch{}
-function save(){
-  try{(window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify({records,muted,record}))}catch{}
+if(!window.BooplandProgress)return;
+function mergeScores(next,other){
+  if(Number.isSafeInteger(other.record))next.record=Math.max(next.record,other.record);
+  for(const id of Show.order){
+    const r=other.records?.[id];
+    if(!Number.isSafeInteger(r?.score)||r.score<0||!Number.isInteger(r.stars)||r.stars<1||r.stars>3)continue;
+    next.records[id]={score:Math.max(next.records[id]?.score||0,r.score),stars:Math.max(next.records[id]?.stars||0,r.stars)};
+  }
+}
+const storage=window.BooplandFeed?.storage ?? window.BooplandProgress({merge:mergeScores});
+function readScores(initial=false){
+  if(window.BooplandFeed&&!initial)return;
+  try{
+    const data=JSON.parse(storage.getItem(storageKey));
+    if(!data)return;
+    if(initial)muted=!!data.muted;
+    const next={records,record};
+    mergeScores(next,data);record=next.record;
+  }catch{}
+}
+readScores(true);
+function save(setting){
+  try{storage.setItem(storageKey,JSON.stringify({records,muted,record}),setting)}catch{}
 }
 function unlock(){
   if(muted)return;
@@ -326,11 +341,13 @@ function start(n,round=0){
 function openLevel(i){const pos=Show.order.indexOf(i);return !!window.BooplandFeed || pos<4||!!records[Show.order[pos-4]]}
 const feedLevel = window.BooplandFeed?.pick(Show.order.length);
 function nextLevel(){
+  readScores();
   if (feedLevel !== undefined && !Object.keys(records).length) return Show.order[feedLevel];
   for(const i of Show.order)if(!records[i]&&openLevel(i))return i;
   return 0;
 }
 function switchTo(next){
+    const previous=mode;
   mode=next;releaseAll();
   $('home').hidden=mode!=='home';
   $('hud').hidden=!['play','settle'].includes(mode);
@@ -341,7 +358,9 @@ function switchTo(next){
   if(mode==='play'||mode==='settle')updateHUD();
   if(!$('shade').hidden)panel();
   layout();
-  last=performance.now();
+    if(mode==='play')canvas.focus({preventScroll:true});
+    else if(mode==='home'&&previous&&previous!=='home')$('start').focus({preventScroll:true});
+  last=performance.now();schedule();
 }
 function node(tag,content,owner=$('sheet'),cls=''){
   const el=document.createElement(tag);
@@ -371,6 +390,7 @@ function panel(){
     }
     node('small',t('goals'));action('ok',closePanel,true);
   }else if(mode==='program'){
+    readScores();
     const total=Show.order.reduce((sum,id)=>sum+(records[id]?.stars||0),0);
     if(total)$('heading').textContent+='  ★ '+total+'/36';
     const grid=node('div','',$('sheet'),'acts');
@@ -418,7 +438,9 @@ function panel(){
     }
     action('retry',replay,!win);action('program',program);action('home',home);
   }
-  $('sheet').parentElement.scrollTop=0;
+  $('sheet').parentElement.scrollTop=0;$('sheet').scrollTop=0;
+    const focus=mode==='help'||mode==='program'?$('sheet').parentElement:$('actions').querySelector('.main,button');
+    focus?.focus({preventScroll:true});
 }
 function soundUI(){
   const word=t(muted?'on':'off');
@@ -457,7 +479,7 @@ $('program').onclick=()=>switchTo('program');
 $('help').onclick=()=>switchTo('help');
 $('pause').onclick=()=>switchTo('pause');
 $('audio').onclick=()=>{
-  muted=!muted;save();soundUI();
+  muted=!muted;save('muted');soundUI();
   if(muted)sound?.suspend().catch(()=>{});
   else{unlock();chime([523,659])}
 };
@@ -468,15 +490,25 @@ window.addEventListener('keydown',e=>{
     else if(!['home','settle'].includes(mode))closePanel();
     return;
   }
-  if(e.code==='Space'||e.code==='ArrowUp'||e.code==='ArrowDown'||e.code==='KeyW'||e.code==='KeyS'){
-    if(e.code==='Space'&&e.target.closest('button,a')&&mode!=='play')return;
+  if(e.code==='Space'||e.code==='Enter'){
+      if(mode==='play'&&(e.target===$('up')||e.target===$('down'))){
+        e.preventDefault();press('control-'+e.code,e.target===$('down'));return;
+      }
+      if(e.target.closest?.('button,a,select,input,textarea'))return;
+    }
+    if(mode!=='play'&&mode!=='home')return;
+    if(e.code==='Space'||e.code==='ArrowUp'||e.code==='ArrowDown'||e.code==='KeyW'||e.code==='KeyS'){
+
     e.preventDefault();
     if(mode==='home'&&e.code==='Space')start(nextLevel());
     else if(mode==='play')press(e.code,act()===1&&['ArrowDown','KeyS'].includes(e.code));
-    else if(e.code==='Space'&&mode!=='settle')$('actions').querySelector('.main')?.click();
+
   }
 });
-window.addEventListener('keyup',e=>release(e.code));
+window.addEventListener('keyup',e=>{release(e.code);release('control-'+e.code)});
+for(const control of [$('up'),$('down')])control.addEventListener('blur',()=>{
+  release('control-Enter');release('control-Space');
+});
 function pause(){
   if(mode==='play')switchTo('pause');
   releaseAll();last=0;
@@ -484,7 +516,7 @@ function pause(){
 window.addEventListener('blur',pause);
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){pause();sound?.suspend().catch(()=>{})}
-  else last=0;
+  else {last=0;schedule()}
 });
 window.addEventListener('resize',layout);
 window.addEventListener('boopland:languagechange',()=>{
@@ -492,8 +524,15 @@ window.addEventListener('boopland:languagechange',()=>{
   if(mode==='play'||mode==='settle')updateHUD();
   if(!$('shade').hidden)panel();
 });
-function frame(now){
+let scheduled = false;
+function schedule() {
+  if (scheduled) return;
+  scheduled = true;
   requestAnimationFrame(frame);
+}
+function frame(now){
+  scheduled = false;
+  if (mode==='play'||mode==='settle'||(mode==='home'&&!reduced.matches)) schedule();
   if(document.hidden||!['play','settle','home'].includes(mode))return;
   if(mode==='home'&&(reduced.matches||now-last<32))return;
   const dt=last?Math.max(0,Math.min(.065,(now-last)/1000)):0;
@@ -524,5 +563,6 @@ function frame(now){
 }
 grain();soundUI();switchTo('home');
 document.fonts.ready.then(layout);
-requestAnimationFrame(frame);
+reduced.addEventListener('change',schedule);
+
 })();

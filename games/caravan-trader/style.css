@@ -123,7 +123,7 @@ svg:not(.route-overlay) { width: 22px; height: 22px; stroke: currentColor; strok
 .log li span:first-child { color:var(--rust); }
 
 /* Dialogs keep the close and lobby actions outside the scroll region. */
-dialog { width:min(92vw,600px); max-width:calc(100% - 14px); max-height:calc(100dvh - 28px); border:1px solid var(--paper-edge); border-radius:18px; color:var(--ink); padding:0; }
+dialog { width:min(92vw,600px); max-width:min(calc(100% - 14px),100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px); max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px); border:1px solid var(--paper-edge); border-radius:18px; color:var(--ink); padding:0; }
 dialog[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
 .modal-head,.modal-footer { justify-content:space-between; gap:12px; padding:10px 22px; }
 .modal-head { border-bottom:1px solid var(--line); }
@@ -162,3 +162,5 @@ dialog[data-kind=atlas] { width:min(96vw,920px); }
 .atlas-table .cheap { background:#71845c12; }
 .best-buy,.best-sell { font-weight:700; text-decoration:underline; text-underline-offset:3px; color:var(--leaf); }
 .best-sell { color:var(--rust); }
+:root:is(:lang(ru), :lang(tr), :lang(fr), :lang(es), :lang(pt-BR)) { --script: Georgia, serif; }
+:root:lang(vi) { --script: "Palatino Linotype", "Times New Roman", serif; }

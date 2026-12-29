@@ -52,7 +52,7 @@ article .instructions{display:grid;grid-template-columns:auto 1fr;align-items:ce
 #jobs .stars svg{width:12px;height:12px}
 footer button:last-child{color:white;background:var(--green);border-color:var(--green)}
 :is(h1,h2,#item):not(:lang(zh),:lang(ja),:lang(ko)){font-family:Georgia,serif}
-@media(hover:hover){button:enabled:hover,a:hover{background-color:#e7ebd9;transform:translateY(-1px)}#levels:hover,footer button:last-child:hover{background-color:#385b43}}
+@media(hover:hover){button:enabled:hover,a:hover{background-color:#e7ebd9;}#levels:hover,footer button:last-child:hover{background-color:#385b43}}
 button:enabled:active,a:active{transform:translateY(1px) scale(.975)}
 @media(max-height:660px) and (orientation:landscape){
   main{gap:5px 20px;grid-template-areas:"floor head" "floor side";grid-template-columns:min(49vw,calc(80dvh - 20px)) min(44vw,300px);grid-template-rows:auto auto}
@@ -108,3 +108,4 @@ button:enabled:active,a:active{transform:translateY(1px) scale(.975)}
   #job{gap:4px 8px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root:lang(vi) :is(h1, h2, #item) { font-family: "Palatino Linotype", "Times New Roman", serif; }

@@ -10,11 +10,39 @@ const day=()=>{
   const d=new Date();
   return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
 };
-const stamp=()=>new Date(day()*86400000).toISOString().slice(0,10);
+const stamp=()=>new Date(Number(tag.slice(1))*86400000).toISOString().slice(0,10);
+const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+  merge(next, other, before) {
+    const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+    // A custom solution only belongs to the exact board it was played on.
+    if (same(next.custom, before.custom) && !same(next.custom, other.custom) && other.custom &&
+        same(next.sessions.user, before.sessions?.user)) {
+      next.custom = other.custom;
+      delete next.best.user;
+      delete next.sessions.user;
+    }
+    if (same(next.draft, before.draft) && other.draft) next.draft = other.draft;
+    const known = k => /^(s\d{1,2}|d\d{1,6})$/.test(k) ||
+      (k === 'user' && same(next.custom, other.custom));
+    for (const [k,v] of Object.entries(other.best || {})) {
+      if (known(k) && Number.isSafeInteger(v) && v >= 0) next.best[k] = Math.min(next.best[k] ?? Infinity, v);
+    }
+    for (const [k,v] of Object.entries(other.sessions || {})) {
+      if (known(k) && Array.isArray(v) && same(next.sessions[k] || [], before.sessions?.[k] || []))
+        next.sessions[k] = v;
+    }
+  }
+});
 let db={};
 try{
-  const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storeKey));
-  if(data?.sessions && data?.best && typeof data.sessions==='object' && typeof data.best==='object') db=data;
+  const data=JSON.parse(tabSave.getItem(storeKey));
+  if(data && typeof data==='object' && !Array.isArray(data)){
+    db=data;
+    const records=(items,valid)=>Object.fromEntries(Object.entries(items||{}).filter(([k,v])=>
+      /^(s[0-9]{1,2}|d[0-9]{1,6}|user)$/.test(k)&&valid(v)));
+    db.sessions=records(data.sessions,Array.isArray);
+    db.best=records(data.best,n=>Number.isSafeInteger(n)&&n>=0);
+  }
 }catch{}
 db.sessions??={};db.best??={};
 let b,s,mode,tag,log=[],editing=false,draft,edits=[],tool='posts',points=[],hint=null,note='',timer,winTimer;
@@ -31,7 +59,7 @@ const save=()=>{
   db.level=stageNumber;
   if(!editing && !movie) db.sessions[tag]=log.slice();
   if(editing) db.draft=draft;
-  try{(window.BooplandFeed?.storage ?? localStorage).setItem(storeKey,JSON.stringify(db));}catch{}
+  try{tabSave.setItem(storeKey,JSON.stringify(db));}catch{}
 };
 function message(key){
   note=key;clearTimeout(timer);status();
@@ -73,7 +101,7 @@ function present(){
   $('undo').disabled=!log.length;
   $('replay').disabled=!log.length;
   $('hint').disabled=!editing && s.p===b.goal;
-  $('daily').textContent=mode==='daily'?t('story'):t('daily')+(db.best['d'+day()]!=null?' ✓':'');
+  dailyEntry();
   $('editor').textContent=mode==='custom'?t('modify'):t('editor');
   if(editing){
     const list=['posts','wood','weak','raft','pivot'].map(k=>makeBtn(k,()=>{tool=k;points=[];message('');render()},k===tool?'active':''));
@@ -91,10 +119,19 @@ function resetUI(){
   clearTimeout(winTimer);clearTimeout(timer);clearTimeout(movieTimer);
   movie=null;hint=null;note='';modal='';sheet.close();
 }
-function load(which='story',index=stageNumber,fresh=false){
+function load(which='story',index=stageNumber,fresh=false,previous=''){
   resetUI(); editing=false;mode=which;stageNumber=index;
-  tag=which==='story'?'s'+index:which==='daily'?'d'+day():'user';
-  const level=which==='story'?Crossings[index]:which==='daily'?Crossings[100+(day()%96)]:db.custom;
+  const target=which==='story'?'s'+index:which==='daily'?(previous||'d'+day()):'user';
+  if(which==='daily'&&!fresh&&target!==tag){
+    try{
+      const latest=JSON.parse(tabSave.getItem(storeKey));
+      if(Array.isArray(latest?.sessions?.[target]))db.sessions[target]=latest.sessions[target];
+      const best=latest?.best?.[target];
+      if(Number.isSafeInteger(best)&&best>=0)db.best[target]=Math.min(best,db.best[target]??Infinity);
+    }catch{}
+  }
+  tag=target;
+  const level=which==='story'?Crossings[index]:which==='daily'?Crossings[100+(Number(tag.slice(1))%96)]:db.custom;
   b=R.build(level);s=b.initial;log=[];
   if(!fresh && Array.isArray(db.sessions[tag])) {
     for(const id of db.sessions[tag]){
@@ -124,7 +161,7 @@ function move(a){
 }
 function undo(){
   if(!log.length||movie)return;
-  db.sessions[tag]=log.slice(0,-1);load(mode);
+  db.sessions[tag]=log.slice(0,-1);load(mode,stageNumber,false,tag);
 }
 function giveHint(){
   if(!solution){message('dead');return}
@@ -146,7 +183,7 @@ function schedule(){
 }
 function stopMovie(finished){
   log=movie.moves;movie=null;clearTimeout(movieTimer);
-  load(mode);
+  load(mode,stageNumber,false,tag);
   if(finished && !sheet.open) message('done');
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(movieTimer);else schedule()});
@@ -252,7 +289,7 @@ function show(key){
     if(mode==='story'&&stageNumber<99)group(makeBtn('next',()=>load('story',stageNumber+1),'primary'));
     else if(mode==='custom')group(makeBtn('modify',startEditor,'primary'));
     else group(makeBtn('levels',openLevels,'primary'));
-    group(makeBtn('replay',replay),makeBtn('reset',()=>load(mode,stageNumber,true)));
+    group(makeBtn('replay',replay),makeBtn('reset',()=>load(mode,stageNumber,true,tag)));
   }else if(key==='clear'){
     group(makeBtn('clear',()=>{edits.push(draft);draft={posts:[2,32],planks:[]};points=[];close();refreshEdit()},'primary'),makeBtn('close',close));
   }
@@ -264,10 +301,14 @@ function close(){sheet.close();modal='';schedule()}
 sheet.oncancel=e=>{e.preventDefault();close()};
 $('close').onclick=close;
 $('undo').onclick=undo;
-$('reset').onclick=()=>load(mode,stageNumber,true);
+$('reset').onclick=()=>load(mode,stageNumber,true,tag);
 $('hint').onclick=giveHint;
 $('map').onclick=openLevels;
 $('help').onclick=()=>show('help');
+function dailyEntry(){
+  $('daily').textContent=mode==='daily'?t('story'):t('daily')+(db.best['d'+day()]!=null?' ✓':'');
+}
+window.BooplandDay?.onChange(dailyEntry);
 $('daily').onclick=()=>load(mode==='daily'?'story':'daily');
 $('editor').onclick=startEditor;
 $('replay').onclick=replay;
@@ -345,12 +386,8 @@ function render(motion){
       shape=`<g><animateTransform attributeName="transform" type="rotate" from="${angle} ${px} ${py}" to="0 ${px} ${py}" dur=".28s"/>${shape}</g>`;
     }
     planks+=shape;
-    if(!editing&&x1===x2&&x1===pos(s.p)[0]&&y<pos(s.p)[1]&&e.len===1&&near){
-      const dx=x>w/2?-34:34;
-      gems+=`<path d="M${x} ${y}h${dx}" stroke="#89653f" stroke-width="3"/>`;x+=dx;
-    }else if(a&&e.len===1){
-      // Keep the walk marker and the lift marker separated on short boards.
-      const dx=x1===x2?(x>w/2?-28:28):0,dy=dx?0:(y>h-65?-28:28);
+    if(!editing&&near&&e.len===1){
+      const [dx,dy]=I.liftOffset(w,...pos(s.p),x,y);
       gems+=`<path d="M${x} ${y}l${dx} ${dy}" stroke="#89653f" stroke-width="3"/>`;
       x+=dx;y+=dy;
     }

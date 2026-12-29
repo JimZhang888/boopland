@@ -162,3 +162,10 @@ h2 { font-size:23px; }
 @media (prefers-reduced-motion:reduce) {
   * { transition:none; }
 }
+
+/* Keep the heading and close control reachable on short screens. */
+dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+#content{grid-auto-rows:max-content}
+dialog[open] .sheet{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+dialog[open] .sheet > .top{flex:none}
+dialog[open] .sheet > #content{min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:6px;margin:0 -4px -4px;padding:0 4px 4px}

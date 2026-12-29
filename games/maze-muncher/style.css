@@ -46,7 +46,7 @@ button, .back {
 }
 svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round }
 @media (hover:hover) {
-  button:hover, .back:hover { background-color: #fff4cd; transform: translateY(-1px) }
+  button:hover, .back:hover { background-color: #fff4cd;}
 }
 button:active, .back:active { transform: translateY(2px); box-shadow: none }
 :focus-visible { outline: 3px solid #687d51; outline-offset: 2px }
@@ -202,6 +202,7 @@ progress { width: 80px; height: 9px; accent-color: #467b98 }
   background: linear-gradient(270deg,#947e4912,transparent 10%);
 }
 .cover-title { font-size: clamp(35px,4vw,55px); font-weight: 600; color: #43563b; letter-spacing: .08em; transform: rotate(-2deg) }
+.cover-title:lang(de) { letter-spacing: .015em }
 .cover-title::after {
   content: "";
   display: block;
@@ -387,3 +388,4 @@ progress { width: 80px; height: 9px; accent-color: #467b98 }
 @media (prefers-reduced-motion:reduce) {
   * { transition: none !important }
 }
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }

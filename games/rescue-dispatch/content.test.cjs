@@ -19,7 +19,7 @@ test('all fourteen languages cover every message and preserve interpolation plac
 });
 test('all static scripts, stylesheet and illustrations are local and exist', () => {
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  const refs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m => m[1]);
+  const refs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m => m[1].replace(/\?v=[\w.-]+$/, ''));
   assert.ok(refs.includes('../../i18n.js')); assert.ok(refs.includes('../../analytics.js'));
   assert.equal(refs.filter(r => r.endsWith('analytics.js')).length, 1);
   assert.ok(refs.includes('../../games.html'));

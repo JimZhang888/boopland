@@ -102,7 +102,10 @@ let report={status:'running',browser:'',passed:0,failed:0,viewports:[],languages
     await tapBoard(21,1);await sleep(100);await screenshot('tap-route');
     await tapBoard(1,1,'touchCancel');await press('p');after=await state();
     check(after.destination?.x===21&&after.destination.y===1,'high-DPI tap targets the star and canceled touch leaves it alone');
-    await click('#primary');
+    // Capturing the high-DPI image can take longer than the walk past the junction.
+    // Repeat the two taps from spawn, so the four-bean route has a fixed starting point.
+    await loadFixture(engine.serialize(tapGame));await click('#primary');
+    await tapBoard(21,1);
     await tapBoard(13,18.35); // Just above the turn at (13,19), on its wall.
     await until(()=>evaluate('Number(document.getElementById("beans").textContent)<='+ (tapGame.remaining-4)));
     await sleep(350);await press('p');after=await state();

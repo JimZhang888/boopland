@@ -3,14 +3,43 @@
   const E=window.SuitcaseEngine, Art=window.SuitcaseArt, I=window.BooplandI18n;
   const $=id=>document.getElementById(id), t=(key,values)=>I.t('suitcase.'+key,values);
   const storageKey='boopland-suitcase-story-v1';
+  const storage=window.BooplandFeed?.storage ?? window.BooplandProgress({
+    levels:['drafts','history','runs'],
+    merge(next,other){
+      if(other.version!==1)return;
+      // Today's suitcase and an older journey can be open in different tabs.
+      const remote=emptySave();
+      restore(other,remote);
+      for(const d of Object.keys(remote.days)){
+        if(d===next.level)continue;
+        next.days[d]=true;
+        for(const field of ['drafts','runs','history','records']){
+          if(remote[field][d])next[field][d]=remote[field][d];
+        }
+      }
+      if(typeof next.level==='string'&&next.level!==today()&&remote.level===today())next.level=remote.level;
+      if(Array.isArray(other.completed))for(const i of other.completed.filter(validIndex)){
+        if(!next.completed.includes(i))next.completed.push(i);
+      }
+      E.levels.forEach((l,i)=>{
+        const a=next.records[i], b=other.records?.[i];
+        if(!E.complete(l,b?.layout))return;
+        const moves=Math.max(counter(b.moves),l.pieces.length);
+        const star=b.star===true||a?.star===true;
+        if(!a||!a.moves||moves<a.moves)next.records[i]={layout:b.layout,moves,star};
+        else a.star=star;
+      });
+    }
+  });
   const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
   const validIndex=i=>Number.isInteger(i)&&i>=0&&i<E.levels.length;
   const counter=n=>Number.isSafeInteger(n)&&n>=0&&n<10000000?n:0;
-  const saved={version:1,level:0,drafts:{},completed:[],sound:false,records:{},runs:{},history:{},days:{}};
+  const emptySave=()=>({version:1,level:0,drafts:{},completed:[],sound:false,records:{},runs:{},history:{},days:{}});
+  const saved=emptySave();
   const cache=new Map();
   const levelAt=i=>validIndex(i)?E.levels[i]:cache.get(i)||cache.set(i,E.daily(i)).get(i);
   let volatile=false;
-  function restore(value){
+  function restore(value,saved){
     if(!value||value.version!==1)return;
     saved.sound=value.sound===true;
     saved.completed=Array.isArray(value.completed)?[...new Set(value.completed.filter(validIndex))]:[];
@@ -31,7 +60,7 @@
     }
     if(validIndex(value.level)||value.level===today()&&dates.includes(value.level))saved.level=value.level;
   }
-  try{restore(JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey)));}catch{/* Malformed JSON or blocked storage. */}
+  try{restore(JSON.parse(storage.getItem(storageKey)),saved);}catch{/* Malformed JSON or blocked storage. */}
   let index=window.BooplandFeed?.pick(E.levels.length) ?? saved.level,game,run;
   function openCase(){
     if(!validIndex(index))saved.days[index]=true;
@@ -45,9 +74,9 @@
   const themeColors=['#95b99e','#aeb988','#c5a4ab','#94b3c2','#d2a779','#dfb0a1'];
   const item=id=>game.level.pieces.find(p=>p.id===id);
   const itemName=id=>t('item_'+item(id).kind);
-  function save(){
+  function save(setting){
     saved.level=index;saved.drafts[index]=game.placements;saved.history[index]=game.history;saved.runs[index]=run;
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify(saved));volatile=false;}
+    try{storage.setItem(storageKey,JSON.stringify(saved),setting);volatile=false;}
     catch{volatile=true;}
     $('pause').classList.toggle('volatile',volatile);
   }
@@ -133,6 +162,15 @@
     if(l.wrap)parts.push('◇ + ♥ ×'+l.wrap.need+(l.wrap.hard?'　◇ ≠ ■':''));
     return parts.join('　·　');
   }
+  function updateToday(){
+    const date=today();
+    $('daily').setAttribute('aria-label',t('daily')+' '+date);
+    $('today').textContent=(saved.records[date]?'✓ ':'')+date.slice(5).replace('-',' / ');
+  }
+  window.BooplandDay?.onChange(()=>{
+    updateToday();
+    if($('dialog').open&&['trips','album'].includes(dialogMode))renderDialog();
+  });
   function render(){
     const level=game.level,count=Object.keys(game.placements).length,total=level.pieces.length;
     const area=level.pieces.filter(p=>game.placements[p.id]).reduce((sum,p)=>sum+p.cells.length,0);
@@ -143,9 +181,8 @@
     $('chapter').textContent=level.day||t(level.chapter?'stage'+level.chapter:'eyebrow');
     $('trip-title').textContent=t('theme_'+theme);
     $('trip-story').textContent=level.day?t('daily')+' · '+level.day:t('story_'+theme);
-    $('daily').setAttribute('aria-label',t('daily')+' '+today());
+    updateToday();
     $('trips').setAttribute('aria-label',t('trips')+' '+saved.completed.length+'/30');
-    $('today').textContent=(saved.records[today()]?'✓ ':'')+today().slice(5).replace('-',' / ');
     $('stamp-count').textContent=saved.completed.length+' / '+E.levels.length;
     $('board-size').textContent=t('dimension',{w:level.width,h:level.height});
     $('rules').textContent=(ruleLine(level)||t('carryOn'))+'  ⓘ';
@@ -306,12 +343,16 @@
   $('board').addEventListener('pointerleave',()=>{if(!pointer&&!hintTarget){preview=null;drawPreview();}});
   $('rotate').addEventListener('click',rotate);$('remove').addEventListener('click',remove);$('undo').addEventListener('click',undo);$('reset').addEventListener('click',reset);
   $('mobile-rotate').addEventListener('click',rotate);$('mobile-remove').addEventListener('click',remove);
-  $('sound').addEventListener('click',()=>{saved.sound=!saved.sound;save();render();if(saved.sound)sound();else audio?.suspend().catch(()=>{});});
+  $('sound').addEventListener('click',()=>{saved.sound=!saved.sound;save('sound');render();if(saved.sound)sound();else audio?.suspend().catch(()=>{});});
   document.addEventListener('keydown',event=>{
     if($('dialog').open||closing||event.target.matches('input,textarea,select'))return;
+    if(event.altKey)return;
+    if(event.ctrlKey||event.metaKey){
+      if(!event.shiftKey&&event.key.toLowerCase()==='z'){event.preventDefault();undo();}
+      return;
+    }
     const focusedItem=event.target.closest('[data-item]');
     if(focusedItem&&(event.key==='Enter'||event.key===' ')){event.preventDefault();choose(focusedItem.dataset.item);$('board').focus({preventScroll:true});return;}
-    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z'){event.preventDefault();undo();return;}
     if(event.key==='Escape'){cancelSelection();return;}
     if(!selected)return;
     if(event.key.toLowerCase()==='r'){event.preventDefault();rotate();}
@@ -444,10 +485,10 @@
     closeTimer=setTimeout(()=>{closing=false;$('suitcase').classList.remove('closing');render();showDialog('win');},450);
   };
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){cancelPointer();audio?.suspend().catch(()=>{});save();if(!$('dialog').open)showDialog('pause');}
+    if(document.hidden){cancelPointer();audio?.suspend().catch(()=>{});if(volatile)save();if(!$('dialog').open)showDialog('pause');}
     else render();
   });
-  window.addEventListener('pagehide',save);
+  window.addEventListener('pagehide',()=>{if(volatile)save();});
   window.addEventListener('blur',cancelPointer);
   window.addEventListener('boopland:languagechange',()=>{render();setStatus(statusKey,statusValues);if($('dialog').open)renderDialog();fit();});
   let resizeFrame=0;

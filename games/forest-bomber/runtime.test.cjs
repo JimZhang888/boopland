@@ -61,6 +61,27 @@ test('all terminal screens, the next grove and replay are wired to the actual st
   h.nodes.primary.emit('click');assert.equal(h.model.stage,2);assert.equal(h.model.mode,'running');h.model.remaining=.001;h.pump(2);assert.equal(h.model.mode,'lost');assert.equal(h.nodes['primary-text'].textContent,'Play again');
   h.nodes.primary.emit('click');assert.equal(h.model.stage,1);h.model.stage=5;h.model.actors.slice(1).forEach(a=>a.alive=false);h.pump(2);assert.equal(h.model.mode,'complete');assert.equal(h.nodes['overlay-title'].textContent,'A true forest explorer!');
 });
+test('duel summary shows the actual bonus and only player chains, also after switching languages',()=>{
+ const h=harness();
+ h.nodes.duel.emit('click');
+ h.model.remaining=23.5;
+ h.model.maxChain=3;
+ h.model.actors.slice(1).forEach(a=>a.alive=false);
+ h.pump(2);
+ assert.equal(h.model.mode,'complete');
+ assert.equal(h.model.clearBonus,620);
+ assert.equal(h.model.score,620);
+ assert.doesNotMatch(h.nodes['result-stats'].textContent,/×/);
+ for(const language of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']){
+   h.I.language=language;
+   h.window.emit('boopland:languagechange');
+   assert.match(h.nodes['overlay-text'].textContent,/24.*620/);
+ }
+ h.model.playerChain=2;
+ h.window.emit('boopland:languagechange');
+ assert.match(h.nodes['result-stats'].textContent,/×2/);
+});
+
 test('language changes and restored pages refresh dynamic text without resetting progress',()=>{
   const h=harness();h.nodes.primary.emit('click');h.pump(15);h.model.score=777;const time=h.model.time;h.I.language='de';h.window.emit('boopland:languagechange');assert.equal(h.model.time,time);assert.equal(h.model.score,777);assert.equal(h.document.title,'Waldbomber · Boopland');
   h.window.emit('pagehide');assert.equal(h.callbacks.size,0);h.nodes['primary-text'].textContent='stale';h.window.emit('pageshow');assert.equal(h.nodes['primary-text'].textContent,'Weiter erkunden');assert.equal(h.model.mode,'paused');assert.equal(h.callbacks.size,1);

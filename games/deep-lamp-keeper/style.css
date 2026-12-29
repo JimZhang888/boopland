@@ -202,7 +202,7 @@ p {font-size:15px;line-height:1.65;margin:10px 0}
   .paper,[data-view=menu] .paper {padding:16px}
   .intro {min-height:clamp(106px,18dvh,165px)}
   .intro>div {max-width:60%}
-  .intro::after {inset:0 -4% 0 54%;aspect-ratio:auto;background-size:111% auto;mask-image:radial-gradient(ellipse,#000 55%,transparent 72%)}
+  .intro::after {inset:0 0 0 56%;aspect-ratio:auto;background-size:118% auto;mask-image:radial-gradient(ellipse,#000 55%,transparent 72%)}
   .intro h2,.intro h2:lang(zh-CN) {font-size:clamp(23px,7vw,35px);letter-spacing:0}
   .intro p {font-size:13px;line-height:1.45;margin-top:6px}
   .eyebrow {font-size:11px;letter-spacing:.08em}
@@ -298,3 +298,13 @@ p {font-size:15px;line-height:1.65;margin:10px 0}
   #guide::before,#start::before { content:""; width:1.65em; height:1.65em; display:inline-block; margin-right:.45em; vertical-align:middle; background:url(lantern.webp) center/contain no-repeat }
   #guide::before { background-image:url(beacon.svg) }
 }
+
+[data-view=help] .paper .actions {
+  position:sticky;
+  bottom:0;
+  z-index:1;
+  padding-block-start:7px;
+  background:var(--paper-grain),var(--card);
+  box-shadow:0 26px var(--card);
+}
+:root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }

@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Trốn tìm bóng",
-      "description": "Đưa đèn lên để cùng với bóng tối và dẫn một linh hồn nhỏ đến cửa mặt trăng."
+      "description": "Xoay đèn lồng để bóng cây nối liền nhau rồi dẫn tinh linh nhỏ qua cửa mặt trăng."
     },
     "tr": {
       "title": "Gölge saklambacı",
-      "description": "Feneri hareket ettir, gölgelere katıl ve küçük bir ruhu ay kapısına götür."
+      "description": "Feneri çevirip ağaçların gölgelerini birleştir. Minik periyi ay kapısından geçir."
     },
     "id": {
       "title": "Petak Umpet Bayangan",
-      "description": "Pergikan lampu untuk bergabung dengan bayangan dan mengarahkan roh kecil ke pintu bulan."
+      "description": "Putar lentera agar bayangan pohon tersambung, lalu pandu peri kecil melewati pintu bulan."
     },
     "zh-TW": {
       "title": "影子捉迷藏",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Прятки с тенями",
-      "description": "Переместите фонарь, чтобы присоединиться к тени и направлять небольшой дух к двери луны."
+      "description": "Вращай фонарь, соединяй тени деревьев и проведи маленького духа через лунную дверь."
     },
     "it": {
       "title": "Nascondino d’ombre",
-      "description": "Spostare la lanterna per unirsi alle ombre e guidare un piccolo spirito alla porta della luna."
+      "description": "Ruota la lanterna per unire le ombre degli alberi e accompagna il piccolo spirito oltre la porta lunare."
     }
   }
 }

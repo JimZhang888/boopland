@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="noodle.title">一根面条</title>
-<script src="../../game-loader.js?v=2" data-random-start data-scripts="5" data-load-images="#sprites img"></script>
+<script src="../../game-loader.js?v=2.1" data-random-start data-scripts="6" data-load-images="#sprites img"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
 <link rel="stylesheet" href="style.css">
 <div hidden id="sprites"><img id="bowl" src="bowl.webp" alt=""><img id="food" src="food.webp" alt=""></div>
 <svg hidden width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -34,7 +34,7 @@
     <div class="readout" id="record"><svg><use href="#cup"/></svg><span></span></div>
     <div class="readout" id="time"><svg><use href="#clock"/></svg><span></span></div>
   </div>
-  <div class="stage"><canvas id="game" width="480" height="536" tabindex="0" data-i18n-label="noodle.control" aria-describedby="hint"></canvas></div>
+  <div class="stage"><canvas id="game" data-drag-input="pointer" width="480" height="536" tabindex="0" data-i18n-label="noodle.control" aria-describedby="hint"></canvas></div>
   <section>
     <div class="gauges">
       <label for="force" data-i18n="noodle.force"></label>
@@ -50,9 +50,10 @@
   </footer>
 </main>
 <dialog aria-labelledby="heading"><div id="card"></div></dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="words.js?v=7adf511602ba"></script>
 <script src="engine.js"></script>
 <script src="draw.js"></script>
-<script src="play.js?v=76cf0fb71af7"></script>
+<script src="play.js?v=a8f7e4aaf95f"></script>
 </body></html>

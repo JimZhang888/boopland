@@ -35,15 +35,15 @@
     },
     "vi": {
       "title": "Đố dấu lớn bé",
-      "description": "Theo dấu hiệu để thu hẹp mỗi phòng. Giải quyết 72 câu đố giải pháp độc đáo, chơi thử thách hàng ngày và xem lại lỗi với gợi ý từng bước."
+      "description": "Dùng các dấu lớn bé để loại dần số có thể điền. Giải 72 câu đố có lời giải duy nhất cùng đề hằng ngày, xem gợi ý từng bước và tìm lại chỗ sai."
     },
     "tr": {
       "title": "Eşitsizlik bulmacası",
-      "description": "Her hücreyi daraltmak için işaretlere uy. 72 eşsiz çözümlü puzzle çöz, günlük zorlukları oynayın ve hataları adım adım ipuçları ile gözden geçirin."
+      "description": "Eşitsizlikleri izleyip adayları ele. Tek çözümlü 72 bulmaca, günlük soru, adım adım ipuçları ve yanlış hamleleri inceleme fırsatı seni bekliyor."
     },
     "id": {
       "title": "Puzzle Ketaksamaan",
-      "description": "Ikuti tanda-tanda untuk menyempitkan setiap sel. Selesai 72 teka-teki solusi unik, bermain tantangan sehari-hari dan menilai kesalahan dengan petunjuk langkah demi langkah."
+      "description": "Saring calon angka dengan tanda pertidaksamaan. Selesaikan 72 teka-teki bersolusi tunggal dan soal harian dengan petunjuk bertahap dan tinjauan kesalahan."
     },
     "zh-TW": {
       "title": "不等號謎題",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Неравенства",
-      "description": "Следуйте знакам, чтобы сузить каждую клетку. Решайте 72 головоломки с уникальными решениями, играйте в ежедневные задания и проверяйте ошибки с помощью пошаговых подсказок."
+      "description": "Сужайте выбор цифр по знакам неравенства. Вас ждут 72 задачи с единственным решением, задача дня, пошаговые подсказки и разбор ошибок."
     },
     "it": {
       "title": "Disuguaglianze",
-      "description": "Seguire i segnali per restringere ogni cella. Risolvi 72 rompicapi con soluzioni uniche, affronta sfide giornaliere e rivedi gli errori con suggerimenti passo-passo."
+      "description": "Usa le disuguaglianze per eliminare i candidati. Affronta 72 schemi a soluzione unica e la sfida quotidiana con suggerimenti graduali e analisi degli errori."
     }
   },
   "cover": "./games/pencil-futoshiki/cover-art-v2.webp"

@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  const localStore = () => window.BooplandStorage ?? localStorage;
   // A failed dependency already belongs to the shared loader's retry screen.
   if (!window.RelicShiftUI || !window.BooplandI18n || !window.RelicEngine ||
       !window.RelicData || !window.RelicArt || !window.NightShift || !window.RelicLocales) return;
@@ -8,7 +9,7 @@
   const T = (key,values) => I.t('shift.'+key,values);
   const KEY = 'boopland-relic-cabinet-v1';
   let raw = null, storageOK = true;
-  try { raw = localStorage.getItem(KEY); } catch { storageOK = false; }
+  try { raw = localStore().getItem(KEY); } catch { storageOK = false; }
   const loaded = E.restore(raw);
   let state = loaded.state, chapter = D.cases[state.index]?.family ?? 0, pane = 'desk', modalType = '', modalData = null;
   const escaped = text => String(text).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -27,11 +28,42 @@
     }
     return t('eq', { label, value: value(req.key, result) });
   }
-  function save() {
-    try { localStorage.setItem(KEY, E.serialize(state)); shift.save(); storageOK = true; } catch { storageOK = false; }
+  // A new day or note can have been recorded while this tab was in the night shift.
+  function refreshStory(notesOnly = false) {
+    if (!storageOK) return;
+    try {
+      const saved = localStore().getItem(KEY);
+      if (saved === raw) return;
+      const latest = saved ? E.restore(saved) : {state:E.create()};
+      if (latest.recovered) return;
+      if (notesOnly) { state.notes = latest.state.notes; return; }
+      raw = saved; state = latest.state; chapter = D.cases[state.index]?.family ?? 0;
+      render();
+    } catch { storageOK = false; }
+  }
+  function save(source) {
+    try {
+      // Inspecting a night delivery must not replay an older day case, or vice versa.
+      if (source === 'night') shift.save();
+      else {
+        const text = E.serialize(state);
+        localStore().setItem(KEY, text); raw = text;
+        if (localStore().getItem('boopland-relic-night-v1-active') === '1') shift.save(false);
+      }
+      storageOK = true;
+    } catch { storageOK = false; }
     $('save-status').textContent = t(storageOK ? 'autoSave' : 'saveUnavailable');
   }
-  function dispatch(action) { state = E.act(state, action); save(); render(); }
+  function dispatch(action) {
+    if (action.type !== 'restart') refreshStory(true);
+    state = E.act(state, action);
+    if (action.type === 'retry') {
+      chapter = D.cases[state.index].family;
+      $('entries').scrollTop = 0;
+      document.querySelector('.request-scroll').scrollTop = 0;
+    }
+    save(); render();
+  }
   function setPane(next) {
     pane = next; document.querySelector('.workspace').dataset.active = next;
     document.querySelectorAll('[data-pane]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.pane === next)));
@@ -107,7 +139,7 @@
         }).join('')}</button>`;
       }).join('')+'</div>';
   }
-  const shift=RelicShiftUI({$,t,T,icon,value,escaped,show,closeModal,save,render,actionButton,storage:()=>storageOK});
+  const shift=RelicShiftUI({$,t,T,icon,value,escaped,show,closeModal,save,render,actionButton,refreshStory,storage:()=>storageOK});
   function render() {
     document.title = t('title');
     $('mode').textContent=shift.active?T('story'):T('night');
@@ -162,7 +194,7 @@
         actionButton(T('night'),()=>{setPane('request');shift.enter();},false,true).id='welcome-night';
       }
       if (loaded.recovered && type === 'welcome') body = `<p>${text('recovered')}</p>` + body;
-      actionButton(type === 'welcome' ? 'begin' : 'resume', () => { save(); closeModal(); if (type === 'welcome') { setPane('request'); show('day'); } }, true);
+      actionButton(type === 'welcome' ? 'begin' : 'resume', () => { closeModal(); if (type === 'welcome') { refreshStory(); if (!raw) save(); setPane('request'); show(state.status === 'playing' ? 'day' : state.status); } }, true);
     } else if (type === 'day') {
       const n = Math.min(6, Math.floor(state.index/4)+1); title = t('day',{n});
       body = `<img class="welcome-art" src="./curio-${n === 6 ? 26 : (n-1)*5}.webp" alt=""><p>${text('story'+(n-1))}</p>`;
@@ -210,7 +242,7 @@
     $('modal-title').textContent = title; $('modal-content').innerHTML = body; $('modal-content').scrollTop=0;
     if(type==='notes') {
       $('note-input').value=state.notes; $('note-count').textContent=t('noteCount',{n:state.notes.length});
-      $('note-input').addEventListener('input',event=>{state=E.act(state,{type:'notes',text:event.target.value});save();$('note-count').textContent=t('noteCount',{n:state.notes.length});});
+      $('note-input').addEventListener('input',event=>{refreshStory();state=E.act(state,{type:'notes',text:event.target.value});save();$('note-count').textContent=t('noteCount',{n:state.notes.length});});
     }
     if(!$('modal').open) $('modal').showModal();
     // Keep the fixed action visible and focused; long instructions scroll internally.
@@ -240,11 +272,14 @@
     show(state.status==='receipt'?'receipt':state.status==='lost'?'lost':'error');
   });
   $('hint').addEventListener('click',()=>{dispatch({type:'hint'});show('hint');});
-  $('archive').addEventListener('click',()=>show('archive')); $('notes').addEventListener('click',()=>show('notes'));
+  $('archive').addEventListener('click',()=>show('archive')); $('notes').addEventListener('click',()=>{refreshStory();show('notes');});
   $('help').addEventListener('click',()=>show(shift.active?'shift-help':'help'));
-  $('mode').addEventListener('click',()=>shift.active?shift.leave():shift.enter());
+  $('mode').addEventListener('click',()=>{
+    if(!shift.active) { shift.enter(); return; }
+    shift.leave();
+  });
   $('pause').addEventListener('click',()=>show('pause'));
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(!$('modal').open)show('pause');}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!$('modal').open)show('pause');}});
   $('book').addEventListener('click',()=>show('book'));
   $('modal-content').addEventListener('click',e=>{
     const pick=e.target.closest('[data-pick]');
@@ -252,7 +287,6 @@
   });
   $('restart').addEventListener('click',()=>show('restart'));
   addEventListener('boopland:languagechange',()=>{render();if(modalType)show(modalType,modalData);});
-  addEventListener('pagehide',save);
   render();
   if(shift.active)shift.resume();
   else if(!raw||loaded.recovered) show('welcome');

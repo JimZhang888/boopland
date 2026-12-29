@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Đua thuyền buồm",
-      "description": "Đưa thuyền giấy qua cổng. Đi theo gió và đua xe tốt nhất của bạn trên 12 đường đua."
+      "description": "Lái thuyền giấy qua cổng phao, tận dụng gió và đổi mạn. Đua với thành tích tốt nhất của mình qua 12 chặng."
     },
     "tr": {
       "title": "Yelken yarışı",
-      "description": "Kağıt bir gemi kapıdan geçir. Rüzgara doğru dön ve 12 koşuda en iyi koşunuzu yaparak yarışa katılın."
+      "description": "Kâğıt yelkenliyi rüzgâr şeritlerinden geçir, tramolayla kapıları aş. 12 etapta kendi rekorunla yarış."
     },
     "id": {
       "title": "Lomba Layar",
-      "description": "Memandu kapal kertas melalui gerbang. Tack ke angin dan balapan berjalan terbaik Anda di 12 jalur."
+      "description": "Kemudikan perahu kertas di jalur angin. Berbeloklah melewati gerbang pelampung dan kejar rekor pribadimu di 12 etape."
     },
     "zh-TW": {
       "title": "借風帆船賽",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Парусная регата",
-      "description": "Руководство бумажной лодки через ворота. Наклониться на ветер и гонки ваш лучший запуск на двенадцати курсах."
+      "description": "Проведи бумажный парусник между буйками, меняя галс и ловя ветер. Соревнуйся со своим лучшим временем на 12 этапах."
     },
     "it": {
       "title": "Regata a vela",
-      "description": "Guida una barca di carta attraverso i cancelli. Spingiti contro il vento e gareggia per il tuo miglior tempo su dodici piste."
+      "description": "Guida una barca di carta, sfrutta le raffiche e vira fra le boe. Sfida il tuo tempo migliore in 12 tappe."
     }
   }
 }

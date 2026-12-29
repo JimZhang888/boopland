@@ -53,7 +53,7 @@ body{font-family:var(--sans);font-size:var(--body-size);line-height:1.5}
 .bottom-line>span:last-child{display:none}
 
 /* Modal reading uses the same scale, including every commission. */
-:is(#dialog,#repairs-dialog){font-family:var(--sans);font-size:var(--body-size);padding:20px 22px;width:min(620px,calc(100vw - 28px));max-height:calc(100dvh - 24px)}
+:is(#dialog,#repairs-dialog){font-family:var(--sans);font-size:var(--body-size);padding:20px 22px;width:min(620px,calc(100vw - 28px));max-height:calc(100dvh - max(24px,env(safe-area-inset-top) + env(safe-area-inset-bottom)))}
 :is(#dialog,#repairs-dialog) .dialog-heading{align-items:center;gap:12px;margin-bottom:14px}
 :is(#dialog,#repairs-dialog) .dialog-heading h2{font:400 var(--section-size)/1.4 var(--serif);margin:3px 0 0;overflow-wrap:anywhere}
 :is(#dialog,#repairs-dialog) .dialog-copy,.help-steps li,.repair-intro,.repair-instructions>p{font:var(--body-size)/1.65 var(--sans)}
@@ -93,7 +93,7 @@ body{font-family:var(--sans);font-size:var(--body-size);line-height:1.5}
 }
 @media(max-width:760px){
   :root{--body-size:13px;--label-size:12px;--heading-size:20px;--section-size:21px}
-  .game-shell{grid-template-rows:52px minmax(0,1fr) 102px 18px;gap:8px;padding-inline:12px}
+  .game-shell{grid-template-rows:52px minmax(0,1fr) 102px 18px;gap:8px;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
   .topbar{gap:6px}.topbar h1{gap:5px}.topbar h1>svg{width:19px;height:19px}
   .back{min-width:44px}.tools .icon-button{width:44px;min-height:44px}
   .room-heading{padding:10px 14px 5px}.room-heading .eyebrow{font-size:11px;letter-spacing:.5px}
@@ -109,7 +109,7 @@ body{font-family:var(--sans);font-size:var(--body-size);line-height:1.5}
   .item-slot>svg{width:28px;height:28px}
   .inventory-bar[data-selected=true] .inventory-heading>span:last-child{font-size:11px;line-height:1.25;max-width:65%}
   .bottom-line{font-size:10px}.mobile-hint{bottom:13px}
-  :is(#dialog,#repairs-dialog){padding:15px;width:calc(100vw - 24px);max-height:calc(100dvh - 20px)}
+  :is(#dialog,#repairs-dialog){padding:15px;width:calc(100vw - 24px);max-height:calc(100dvh - max(20px,env(safe-area-inset-top) + env(safe-area-inset-bottom)))}
   :is(#dialog,#repairs-dialog) .dialog-heading{gap:8px;margin-bottom:10px}
   :is(#dialog,#repairs-dialog) .dialog-heading h2{font-size:21px}
   :is(#dialog,#repairs-dialog) .dialog-actions>button,.repair-actions button,.repair-tabs button{padding:8px;font-size:13px}
@@ -153,7 +153,7 @@ body{font-family:var(--sans);font-size:var(--body-size);line-height:1.5}
 }
 @media(max-height:480px) and (min-width:500px){
   :root{--body-size:12px;--label-size:12px;--heading-size:20px;--section-size:20px}
-  .game-shell{grid-template-rows:44px minmax(0,1fr) 66px;gap:5px;padding-inline:12px}
+  .game-shell{grid-template-rows:44px minmax(0,1fr) 66px;gap:5px;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
   .topbar h1{font-size:20px}.topbar h1 small{display:none}.back{font-size:12px}
   .room-heading{left:auto;right:10px;top:6px;width:158px;padding:0;gap:0}
   .room-heading h2{font-size:18px;line-height:1.3}.room-heading .eyebrow{display:none}
@@ -167,7 +167,7 @@ body{font-family:var(--sans);font-size:var(--body-size);line-height:1.5}
   .inventory{height:62px;gap:7px;max-width:600px}.item-slot>svg{width:24px;height:24px}
   .item-slot>span:not(.slot-number){font-size:11px}.mobile-hint{bottom:9px}
   .bottom-line{display:none}
-  :is(#dialog,#repairs-dialog){padding:8px 12px;max-height:calc(100dvh - 14px);width:min(740px,calc(100vw - 20px))}
+  :is(#dialog,#repairs-dialog){padding:8px 12px;max-height:calc(100dvh - max(14px,env(safe-area-inset-top) + env(safe-area-inset-bottom)));width:min(740px,calc(100vw - 20px))}
   :is(#dialog,#repairs-dialog) .dialog-heading{margin-bottom:5px;gap:8px}
   :is(#dialog,#repairs-dialog) .dialog-heading h2{font-size:20px;line-height:1.3;margin:0}
   :is(#dialog,#repairs-dialog) .dialog-heading .eyebrow{display:none}
@@ -197,4 +197,28 @@ body{font-family:var(--sans);font-size:var(--body-size);line-height:1.5}
   .adventure .field-notes > :not(.objective) {display: none}
   .adventure .field-notes .objective {margin: 0; padding: 0; border: 0}
   .adventure .field-notes .objective p {margin: 2px 0 0; font: 13px/1.45 var(--sans)}
+}
+:root:lang(ru) { --serif: Georgia, "Times New Roman", serif; }
+:root:lang(ru) :is(.topbar h1,.room-heading h2,.note-title,.dialog-heading h2) { letter-spacing:normal; }
+@media (max-width:480px) {
+  .topbar h1 > span:not(:lang(zh)) {
+    font-size:clamp(13px,3.8vw,18px); line-height:1.16; white-space:normal; overflow-wrap:anywhere;
+  }
+}
+@media (max-height:480px) and (min-width:500px) {
+  /* Give the caption its own row under the chapter name, even when it wraps. */
+  .play-sheet {
+    grid-template-columns:minmax(0,1fr) clamp(158px,24vw,220px);
+    grid-template-rows:auto minmax(0,1fr) auto;
+  }
+  .stage { grid-column:1; grid-row:1 / 3; margin:0 8px 0 4px; }
+  .room-heading, .scene-caption {
+    grid-column:2; position:static; width:auto; min-width:0; margin-right:9px;
+  }
+  .room-heading { grid-row:1; padding:6px 0 3px; }
+  .room-heading > div, .room-heading h2 { min-width:0; white-space:normal; overflow-wrap:anywhere; }
+  .room-heading h2 { font-size:16px; line-height:1.2; margin:0; }
+  .scene-caption { grid-row:2; max-height:none; align-items:flex-start; padding:0 0 4px; }
+  .scene-caption p { margin:0; }
+  .scene-nav { grid-column:1 / -1; grid-row:3; }
 }

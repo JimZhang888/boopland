@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f7efdd">
   <title>Deep Lamp Keeper</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="6"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
 <body data-view="menu">
-  <link rel="stylesheet" href="style.css?v=20261213-art2">
+  <link rel="stylesheet" href="style.css?v=cb6a97bd730d">
 <main class="shell">
   <header>
     <a href="../../games.html" data-i18n="common.back"></a>
@@ -24,7 +24,7 @@
   </section>
   <section class="stage">
     <div class="world-frame">
-      <canvas id="world" tabindex="0" data-i18n-label="lamp.canvas"></canvas>
+      <canvas id="world" data-drag-input="pointer" tabindex="0" data-i18n-label="lamp.canvas"></canvas>
       <div id="notice" role="status" aria-live="polite"></div>
     </div>
     <div id="mapInfo"><span id="depth"></span><span id="mine"></span><span id="relic"></span></div>
@@ -44,9 +44,10 @@
 <div id="overlay" class="overlay" hidden>
   <section class="paper" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div id="dialogBody"></div></section>
 </div>
-<script src="../../i18n.js"></script>
-<script src="locales.js?v=78e0221485c6"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="locales.js?v=816de775e181"></script>
 <script src="engine.js?v=1e42d6985dae"></script>
 <script src="art.js?v=d7eb9257a770"></script>
-<script src="game.js?v=9a494d486958"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="game.js?v=d5eca8ad3e2f"></script>
 </body></html>

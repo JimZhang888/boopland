@@ -1,7 +1,7 @@
 * {box-sizing:border-box}
 :root {--teal:#26675e;--rust:#a53522;--pad:clamp(10px,2vw,30px);--gap:clamp(12px,2.6vw,40px);--side:clamp(240px,24vw,310px)}
 body {
-  margin:0; min-height:100vh; min-height:100dvh; display:grid;place-items:center;
+  margin:0; height:100vh; height:100dvh; display:grid;place-items:center;
   padding:max(var(--pad),env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right))
           max(var(--pad),env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left));
   font:16px/1.45 "Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
@@ -107,7 +107,7 @@ dialog#sheet {
 dialog[open]{display:flex;flex-direction:column;gap:13px}
 dialog::backdrop{background:#293e3661}
 .bar{justify-content:space-between;gap:5px;flex:none}
-h2{font-size:26px}
+h2{font-size:clamp(19px,6vw,26px);min-width:0;overflow-wrap:anywhere}
 #content{min-height:0; overflow:auto; overscroll-behavior:contain; text-align:center;padding:4px}
 #content p{margin:8px auto;line-height:1.5;text-wrap:balance}
 #content .illustration {display:block;width:132px;margin:0 auto 12px}
@@ -182,3 +182,4 @@ footer button:last-child {color:white;background:#316b5e;border-color:#255749}
 @media (max-width: 480px) {
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) #tip { line-height: 1.15; font-size: 12px; }
 }
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

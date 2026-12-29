@@ -1,6 +1,30 @@
 'use strict';
 (() => {
-  let origin;
+  let origin, lift;
+  const impulse = (rise) => 350 + clamp(rise, 20, 255) * 1.25;
+  function contact(q, u, h, prev, flipping) {
+    if (u < 101 || u > (q.rail ? 254 : 202) || h >= q.y) return 0;
+    return q.rail && prev >= q.y - 0.01 && !flipping ? 1 : -1;
+  }
+  // Project only the jump. Players still have to time the flip and catch.
+  function aim(q) {
+    let v = impulse(lift), h = 0, u = 0, hit = 0;
+    const points = [];
+    for (let i = 1; i <= 90; i++) {
+      const prev = h;
+      u += q.v / 60;
+      v -= 930 / 60;
+      h += v / 60;
+      hit = contact(q, u, h, prev, false);
+      if (hit || u > 264 || h <= 0) break;
+      if (i % 3 === 0) points.push([114 + u, 320 - h]);
+    }
+    const over = q.rail && !hit && u > 254;
+    const clear = q.rail ? hit > 0 : u > 202;
+    const color = clear ? pine : red;
+    for (const p of points) dot(...p, 3.5, color, paper, 1);
+    token(351, 57, 22, clear ? '✓' : over ? '↓' : '↑', clear ? '#c5de91' : '#ffb9a6');
+  }
   function deck(x, y, a) {
     at(x, y, 1, 0, () => {
       c.scale(1, cos(a));
@@ -32,6 +56,7 @@
     s.start = false;
     origin = null;
   }
+  const canCatch = () => s.a >= 5.33 && cos(s.a) >= 0.58;
   function miss() {
     s.falls++;
     tell('miss', '', 0.8);
@@ -41,6 +66,7 @@
   mount({
     count: 10,
     live: true,
+    running: () => s.start,
     init() {
       s.i = s.pts = s.falls = 0;
       s.list = seq(4 + floor(L / 2), (i) => ({
@@ -50,13 +76,16 @@
       }));
       obstacle();
     },
+    help: () => t('aim'),
     tip: () => (s.list[s.i].rail ? t('grind') : L >= 4 ? t('trick') : t('tip')),
     hud: () => s.i + 1 + ' / ' + s.list.length + '    ·    ★ ' + s.pts + '   ·   × ' + s.falls,
     down(x, y) {
-      if (!s.start) origin = y;
-      else if (s.fly) {
+      if (!s.start) {
+        origin = y;
+        lift = 0;
+      } else if (s.fly) {
         if (s.flipping) {
-          if (cos(s.a) < 0.58 || s.a < 5.33) {
+          if (!canCatch()) {
             miss();
             return;
           }
@@ -66,13 +95,16 @@
         } else s.flipping = true;
       }
     },
+    move(x, y) {
+      if (origin != null) lift = origin - y;
+    },
     cancel() {
       origin = null;
     },
     up(x, y) {
       if (origin != null && origin - y > 20) {
         s.start = s.fly = true;
-        s.v = 350 + clamp(origin - y, 20, 255) * 1.25;
+        s.v = impulse(origin - y);
       }
       origin = null;
     },
@@ -94,8 +126,9 @@
           s.h = 0;
         }
       }
-      if (s.u >= 101 && s.u <= (q.rail ? 254 : 202) && s.h < q.y) {
-        if (q.rail && prev >= q.y - 0.01 && !s.flipping) {
+      const hit = contact(q, s.u, s.h, prev, s.flipping);
+      if (hit) {
+        if (hit > 0) {
           s.h = q.y;
           s.fly = false;
           s.grind = true;
@@ -119,7 +152,7 @@
           end(
             true,
             s.pts >= s.list.length * 2 ? 3 : s.pts > s.list.length ? 2 : 1,
-            '★ ' + s.pts + '    × ' + s.falls,
+            () => t('score') + ' ' + s.pts + ' · ' + t('falls') + ' ' + s.falls,
           );
           return;
         }
@@ -143,14 +176,17 @@
       if (q.rail) {
         star(x + 58, 310 - q.y, 13);
       } else if (L >= 4) txt('↻ × 1', 260, 55, 23, red);
-      if (!s.start) {
+      if (origin != null && lift > 20) aim(q);
+      else if (!s.start) {
         dash(() => arrow(116, 270, 116, 108, oak, 4));
         star(116, 86, 20);
       }
       if (s.flipping) {
         arc(335, 63, 33, 0, tau, oak, 4);
-        arc(335, 63, 33, -0.95, 0.95, pine, 6);
-        dot(335 + 33 * cos(s.a), 63 + 33 * sin(s.a), 7, honey);
+        const ready = canCatch();
+        arc(335, 63, 33, -0.95, 0.95, s.a >= PI ? pine : tan, 6);
+        token(335, 63, 19, ready ? '✓' : '↻', ready ? '#b8dc9a' : paper);
+        dot(335 + 33 * cos(s.a), 63 + 33 * sin(s.a), 7, ready ? leaf : honey);
       }
       txt('★ ' + (s.spin + (s.grind ? 1 : 0)), 60, 47, 22, pine);
     },

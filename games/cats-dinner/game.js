@@ -14,11 +14,13 @@
   const piece = p => $('#p' + p);
   const xy = p => [p % board.side, Math.floor(p / board.side)];
   const pause = ms => new Promise(resolve => setTimeout(resolve, motion.matches ? Math.min(ms,58) : ms));
-  let store;
-  try { store = feed?.storage ?? localStorage; } catch { /* Session only. */ }
+  const books = [SAVE,BONUS].map(() => feed?.storage ?? window.BooplandProgress({
+    scores: {scores:'max'}, levels:['runs']
+  }));
+  const storage = key => books[Number(key === BONUS)];
   function read(key) {
     try {
-      const value=JSON.parse(store?.getItem(key));
+      const value=JSON.parse(storage(key).getItem(key));
       return value && typeof value==='object' && !Array.isArray(value) ? value : {};
     } catch {return {};}
   }
@@ -43,21 +45,22 @@
   let {set:levels,scores,runs,level}=paired?pairs:main;
   const puzzle=()=>paired ? (run.first?levels[level].changed:levels[level].original) : levels[level];
   const intermission=()=>paired && !run.first && won();
+  const afterWin=()=>intermission()?'second':nDone()===levels.length?'levelMap':'next';
   const completed=i=>runs[i] && (!paired || runs[i].first) && runs[i].route.length===(paired?levels[i].changed:levels[i])[1].length;
   let run, board, sound = data.sound !== false, audio;
   let generation = 0, busy = false, panel = '', page = 0, focusMode = false, cursor = -1;
   let selection = null, note = null, pressing = null, canceledClick = false;
   const written=new Map();
-  function write(key,state) {
+  function write(key,state,setting) {
     const json=JSON.stringify(state);
     if (json===written.get(key)) return;
-    try { store?.setItem(key,json); written.set(key,json); } catch { /* Session only. */ }
+    try { storage(key).setItem(key,json,setting); written.set(key,json); } catch { /* Session only. */ }
   }
-  function save() {
+  function save(setting) {
     runs[level] = run;
     (paired?pairs:main).level=level;
     if(!paired || sound!==(data.sound!==false)) {
-      write(SAVE,{level:main.level,runs:main.runs,scores:main.scores,sound});
+      write(SAVE,{level:main.level,runs:main.runs,scores:main.scores,sound},setting);
       data.sound=sound;
     }
     if(paired || bonus.active) {
@@ -137,10 +140,17 @@
     $('#tally strong').textContent=n+' / '+all;
     $('#tally').setAttribute('aria-label',t('fed',{n,all}));
     $('#undo').disabled=n===0 || won();
-    const action = intermission()?'second':won()?'next':'hint';
-    $('#tip').innerHTML=icon(won()?'next':'tip')+'<span>'+t(action)+'</span>';
+    const action = won()?afterWin():'hint';
+    $('#tip').innerHTML=icon(action==='levelMap'?'menu':won()?'next':'tip')+'<span>'+t(action)+'</span>';
     $('#tip').title=t(action);
     soundLabel();
+  }
+  function pieceText(p,food,asleep) {
+    const [x,y]=xy(p);
+    const special=paired && p===(run.first?levels[level].to:levels[level].from);
+    const label=special?'★':!paired && level===0 && food?t('labels')[levels[0][2].indexOf(p)]:'';
+    const alt=t(food?'tin':asleep?'nap':'cat',{r:y+1,c:x+1})+(label?' '+label:'');
+    return {special,label,alt};
   }
   function draw() {
     const side=board.side;
@@ -155,11 +165,9 @@
     $('#pieces').innerHTML=[...board.cats,...board.tins].sort((a,b)=>a-b).map(p=>{
       const [x,y]=xy(p), id=board.cats.indexOf(p);
       const asleep=board.route.includes(p), food=id<0;
-      const special=paired && p===(run.first?levels[level].to:levels[level].from);
-      const label=!paired && level===0 && food?t('labels')[levels[0][2].indexOf(p)]:'';
-      const alt=t(food?'tin':asleep?'nap':'cat',{r:y+1,c:x+1});
+      const {special,label,alt}=pieceText(p,food,asleep);
       const badge=special?'<b class="star">★</b>':label?'<b>'+label+'</b>':'';
-      return `<button id="p${p}" class="piece ${food?'tin':asleep?'sleep':'kitty'}" data-pos="${p}" style="--x:${x};--y:${y};--lag:-${(id+1)*.73}s" aria-label="${alt} ${special?'★':label}">${food?tin():cat(id,asleep)}${badge}</button>`;
+      return `<button id="p${p}" class="piece ${food?'tin':asleep?'sleep':'kitty'}" data-pos="${p}" style="--x:${x};--y:${y};--lag:-${(id+1)*.73}s" aria-label="${alt}">${food?tin():cat(id,asleep)}${badge}</button>`;
     }).join('');
     hud();status();
     if (focusMode && !sheet.open && !won()) focusTile(cursor);
@@ -371,6 +379,7 @@
       change(level);
       return;
     }
+    if (nDone()===levels.length) return modal('map');
     let i=(level+1)%levels.length;
     if (level===levels.length-1 && nDone()<levels.length) i=scores.findIndex(n=>!n);
     change(i,completed(i));
@@ -421,14 +430,14 @@
       content=`<p>${t(more?'swapRule':'orders')}</p>${recap()}
         ${more?'':`<div class="scores">${Array.from({length:3},(_,i)=>'<i class="'+(i<rating()?'won':'')+'">'+icon('fish')+'</i>').join('')}</div>`}
         <small>${more?t('newOrder'):t('pair',{n:level+1})+' · '+done}</small>
-        <div class="actions">${act('restart','again')}${act('next',more?'second':'next',true)}</div>`;
+        <div class="actions">${act('restart','again')}${act('next',afterWin(),true)}</div>`;
     } else if(kind==='win') {
       const earned=rating();
       content=`<div class="illustration">${cat(1,true)}${cat(0,true)}<i class="heart">${icon('heart')}</i>${cat(2,true)}</div>
         <div class="scores">${Array.from({length:3},(_,i)=>'<i class="'+(i<earned?'won':'')+'">'+icon('fish')+'</i>').join('')}</div>
         <p>${t(['','helped','fair','clean'][earned])}</p>
         <small>${t('level',{n:level+1})} · ${t('count',{n:board.cats.length})} · ${done}</small>
-        <div class="actions">${act('restart','again')}${act('next','next',true)}</div>`;
+        <div class="actions">${act('restart','again')}${act('next',afterWin(),true)}</div>`;
     } else {
       // A sleeping cat cannot move again. A cat without any aligned tin ahead is stranded.
       const lonely=board.cats.findIndex(p=>!board.route.includes(p) &&
@@ -442,7 +451,7 @@
     $('#card').innerHTML=`<button class="close" data-act="close" aria-label="${t('close')}">${icon('close')}</button><h2 id="dialog-title">${t(title)}</h2>${content}${goBack}`;
     if(!sheet.open)sheet.showModal();
     sheet.scrollTop=0;
-    const initial=$('#card .primary') || $('#card .current') || $('#card [data-index]');
+    const initial=kind==='help'?$('#card .close'):$('#card .primary') || $('#card .current') || $('#card [data-index]');
     if(initial) highlight(initial);
   }
 
@@ -469,7 +478,7 @@
   sheet.oncancel=e=>{e.preventDefault();closePanel();};
   $('#levels').onclick=()=>modal('map');
   $('#help').onclick=()=>modal('help');
-  $('#sound').onclick=()=>{sound=!sound;save();soundLabel();if(sound){arm();tone(545,790,.13);}};
+  $('#sound').onclick=()=>{sound=!sound;save('sound');soundLabel();if(sound){arm();tone(545,790,.13);}};
   $('#tip').onclick=hint;
   $('#undo').onclick=()=>undo();
   $('#mode').onclick=switchMode;
@@ -570,8 +579,10 @@
     let pads;
     try {pads=navigator.getGamepads?.();} catch {return;}
     if(!pads)return;
+    let connected=false;
     for(const pad of pads) {
-      if(!pad || pad.mapping!=='standard')continue;
+      if(!pad || pad.mapping!=='standard'||pad.connected===false)continue;
+      connected=true;
       const last=held.get(pad.index) || new Set(), down=new Set();
       const keys=['Enter','Escape','z','h','?','r','c',null,'m','?',null,null,'ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
       keys.forEach((key,i)=>{if(key && pad.buttons[i]?.pressed)down.add(key);});
@@ -583,27 +594,31 @@
       held.set(pad.index,down);
       if(edge && !window.BooplandLoader && !$('#boopland-loader:not([inert])'))control(edge);
     }
+    if(connected)poller=setTimeout(poll,40);
   }
   function resume() {
-    clearInterval(poller);
-    if(!document.hidden && navigator.getGamepads)poller=setInterval(poll,40);
+    clearTimeout(poller);
+    if(!document.hidden && navigator.getGamepads)poller=setTimeout(poll,40);
   }
+  window.addEventListener('gamepadconnected',resume);
   window.addEventListener('gamepaddisconnected',e=>held.delete(e.gamepad.index));
   document.addEventListener('visibilitychange',()=>{
     resume();
     if(document.hidden){save();audio?.suspend().catch(()=>{});}
   });
-  window.addEventListener('pagehide',()=>{save();clearInterval(poller);});
+  window.addEventListener('pagehide',()=>{save();clearTimeout(poller);});
   window.addEventListener('pageshow',resume);
   window.addEventListener('boopland:languagechange',()=>{
     hud();
-    if (!paired && !level) levels[0][2].forEach((p,i)=>{
-      const tag=piece(p)?.querySelector('b');if(tag)tag.textContent=t('labels')[i];
+    // Keep the current sightlines and any feeding animation in place.
+    $$('.piece').forEach(el=>{
+      const {label,alt}=pieceText(+el.dataset.pos,el.classList.contains('tin'),el.classList.contains('sleep'));
+      el.setAttribute('aria-label',alt);
+      const tag=el.querySelector('b');
+      if(tag&&label)tag.textContent=label;
     });
-    if(!busy){
-      const old=note;selection=null;draw();tell(...old);
-      if(panel)modal(panel,true);
-    } else tell(...note);
+    tell(...note);
+    if(panel)modal(panel,true);
   });
   resize();change(level);resume();
 })();

@@ -13,11 +13,11 @@
     "de": { "title": "Sushirolle", "description": "Belege die Matte, rolle das Sushi und schneide es passend zur Vorlage auf." },
     "es": { "title": "Sushi en rollo", "description": "Coloca el relleno, enrolla y corta para reproducir el dibujo." },
     "pt-BR": { "title": "Rolo de sushi", "description": "Distribua o recheio, enrole e corte para formar o desenho." },
-    "vi": {"title":"Cuộn sushi","description":"Lớp các lớp bột, cuộn miếng và cắt để phù hợp với hình dạng."},
-    "tr": {"title":"Suşi sar","description":"Dolguları katlayın, halıyı döndürün ve desenle uyumlu şekilde dilimleyin."},
-    "id": {"title":"Gulung Sushi","description":"Lapisan isian, gulung mat dan potong untuk cocok dengan pola."},
+    "vi": {"title":"Cuộn sushi","description":"Xếp nguyên liệu nhiều màu, cuộn mành tre rồi cắt ra đúng hoa văn trong công thức."},
+    "tr": {"title":"Suşi sar","description":"Renkli malzemeleri diz, bambu hasırla sar ve tarife uyan deseni görmek için dilimle."},
+    "id": {"title":"Gulung Sushi","description":"Tata isian warna-warni, gulung dengan tikar bambu lalu iris agar polanya sesuai resep."},
     "zh-TW": {"title":"卷卷壽司","description":"鋪上彩色食材，捲起竹簾，切出食譜裡的花樣。"},
-    "ru": {"title":"Крутим суши","description":"Слои начинки, завернуть мат и ломтик, чтобы соответствовать рисунку."},
+    "ru": {"title":"Крутим суши","description":"Разложи цветную начинку, сверни ролл бамбуковой циновкой и разрежь, чтобы получить узор из рецепта."},
     "it": {"title":"Arrotola il sushi","description":"Stendere i ripieni, arrotolare il tappetino e tagliare a formare il motivo."}
   }
 }

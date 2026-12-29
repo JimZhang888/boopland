@@ -9,16 +9,26 @@
   const ease=k=>k*k*(3-2*k)
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const storage='boopland.orbit-hopper.v1'
-  let save={}
-  try{save=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storage))||{}}catch{}
+  if(!window.BooplandProgress||!window.BooplandBook)return
+  const book=window.BooplandBook({groups:[['home','history']],merge(next,other){
+    next.best=next.best.map((v,i)=>valid(other.best?.[i],routes[i].length)?max(v,other.best[i]):v)
+    if(valid(other.record,1e8))next.record=max(next.record,other.record)
+  }})
+  function read(){try{return JSON.parse(book.getItem(storage))||{}}catch{return {}}}
+  const save=read()
   const valid=(i,m)=>Number.isInteger(i)&&i>=0&&i<=m
   const best=routes.map((r,i)=>valid(save.best?.[i],r.length)?save.best[i]:-1)
   const unlocked=()=>{const i=best.indexOf(-1);return i<0?routes.length-1:i}
   let record=valid(save.record,1e8)?save.record:0, sound=save.sound!==false
   let home=window.BooplandFeed?.pick(routes.length) ?? (valid(save.home,unlocked())?save.home:unlocked())
   let history=typeof save.history==='string'&&/^[01]*$/.test(save.history)&&save.history.length<routes[home].length?save.history:''
-  function store(){
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(storage,JSON.stringify({best,record,home,history,sound}))}catch{}
+  function readStars(){
+    const other=read()
+    best.forEach((v,i)=>{if(valid(other.best?.[i],routes[i].length))best[i]=max(v,other.best[i])})
+    if(valid(other.record,1e8))record=max(record,other.record)
+  }
+  function store(setting){
+    try{book.setItem(storage,JSON.stringify({best,record,home,history,sound}),setting)}catch{}
   }
   let audio
   function enableAudio(){
@@ -110,9 +120,11 @@
     updateMeter();burst(pt,true,17)
     phase='travel';note(587);note(880,.1,.26)
     if(level<0){
+      if(n>record)readStars()
       if(n>record){record=n;newRecord=true;store()}
     }else{
       if(n===routes[level].length){
+        readStars()
         phase='win';best[level]=max(score,best[level]);history=''
         home=min(routes.length-1,level+1)
         store()
@@ -326,7 +338,7 @@
   function hidePanel(){
     overlay='';prior='';$('shade').hidden=true;$('launch').inert=false
     if(originFocus?.matches("a,button"))$("launch").focus({preventScroll:true})
-    originFocus=null;lastFrame=performance.now()
+    originFocus=null;lastFrame=performance.now();schedule()
   }
   function close(){
     if(overlay==='result')return
@@ -353,6 +365,7 @@
     }
     const atlas=()=>{prior=view;panel('atlas')}
     if(map){
+      readStars()
       line('★ '+best.reduce((a,b)=>a+max(0,b),0)+' / '+routes.join('').length+'　 ∞ '+t('best')+' '+record)
       const grid=document.createElement('div');grid.id='levels'
       routes.forEach((r,i)=>{
@@ -394,7 +407,7 @@
       button('retry',()=>start(level))
       button('atlas',atlas)
       button(sound?'mute':'sound',()=>{
-        sound=!sound;store();enableAudio();note(660);panel('pause')
+        sound=!sound;store('sound');enableAudio();note(660);panel('pause')
       })
       if(endless)button('backRoute',()=>start(home,true))
     }
@@ -420,6 +433,7 @@
   }
   $('launch').onclick=e=>{if(!e.detail)launch()}
   window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
     if(e.repeat)return
     if(e.code==='Escape'||e.code==='KeyP'){
       if(overlay)close()
@@ -435,15 +449,20 @@
     if(document.hidden){
       if(!overlay)panel('pause')
       audio?.suspend().catch(()=>{})
-    }else{lastFrame=performance.now();audio?.resume().catch(()=>{})}
+    }else{lastFrame=performance.now();schedule();audio?.resume().catch(()=>{})}
   })
-  function loop(now){
+  let scheduled=false
+function schedule(){
+  if(scheduled||overlay||document.hidden)return
+  scheduled=true;requestAnimationFrame(loop)
+}
+function loop(now){
+  scheduled=false
     const dt=min(.05,max(0,(now-lastFrame)/1000))
     lastFrame=now
     if(!overlay&&!document.hidden){step(dt);draw()}
-    requestAnimationFrame(loop)
-  }
-  start(home,true)
+    schedule()
+}
+start(home,true)
   new ResizeObserver(()=>{resize();updateMeter()}).observe(canvas)
-  requestAnimationFrame(loop)
 })()

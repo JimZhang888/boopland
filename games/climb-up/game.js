@@ -38,9 +38,20 @@
   const validLesson = n => Number.isInteger(n) && n>=0 && n<W.lessons.length;
   const modes = ['quick','cup','lesson','replay'];
   let record = {games:0,wins:0,active:'quick',slots:{},done:[],fast:false}, offline=false;
+  const storage = window.BooplandProgress({
+    settings:{fast:[false,true]},
+    merge(next,other,before) {
+      if (other.version!==2) return;
+      if (Array.isArray(other.done)) next.done = [...new Set([...next.done,...other.done.filter(validLesson)])];
+      for (const mode of modes) {
+        if (other.slots?.[mode] && JSON.stringify(next.slots[mode])===JSON.stringify(before.slots?.[mode]))
+          next.slots[mode]=other.slots[mode];
+      }
+    }
+  });
   function restore() {
     try {
-      const data = JSON.parse(localStorage.getItem(key));
+      const data = JSON.parse(storage.getItem(key));
       if (!data) return;
       if ([data.games,data.wins].every(n=>Number.isSafeInteger(n)&&n>=0) && data.wins<=data.games) {
         record.games=data.games; record.wins=data.wins;
@@ -69,8 +80,8 @@
       if (modes.includes(data.active) && record.slots[data.active]) record.active=data.active;
     } catch (e) { offline=!(e instanceof SyntaxError); }
   }
-  function save() {
-    try { localStorage.setItem(key,JSON.stringify({...record,version:2})); offline=false; }
+  function save(setting) {
+    try { storage.setItem(key,JSON.stringify({...record,version:2}),setting); offline=false; }
     catch { offline=true; }
   }
   restore();
@@ -424,7 +435,7 @@
     } else {
       heading('paused');paragraphs('pausedCopy');
       const check=el('input','');check.type='checkbox';check.checked=record.fast;
-      check.addEventListener('change',()=>{record.fast=check.checked;save();});
+      check.addEventListener('change',()=>{record.fast=check.checked;save('fast');});
       const label=el('label',t('fast'));label.prepend(check);content.append(label);
       paragraphs('fair');resume();
     }
@@ -492,14 +503,16 @@
     const next=selected;
     selected=gesture.base;gesture=null;select(next);
   });
-  hand.addEventListener('pointercancel',cancelGesture);
-  hand.addEventListener('lostpointercapture',cancelGesture);
+  function cancelActive(e) { if (e.pointerId===gesture?.id) cancelGesture(); }
+  hand.addEventListener('pointercancel',cancelActive);
+  hand.addEventListener('lostpointercapture',cancelActive);
   hand.addEventListener('click',e=>{
     if(e.detail!==0 || !canSelect())return;
     const i=[...hand.children].indexOf(e.target.closest('button'));
     if(i>=0)select(range(i,i,selected));
   });
   hand.addEventListener('keydown',e=>{
+    if(e.ctrlKey || e.altKey || e.metaKey)return;
     const i=[...hand.children].indexOf(e.target);
     if (!canSelect() || i<0) return;
     const cols=getComputedStyle(hand).gridTemplateColumns.split(' ').length;
@@ -514,27 +527,8 @@
     hand.children[j].focus();
   });
   document.addEventListener('keyup',e=>{if(e.key==='Shift')anchor=null;});
-  // A rapid tap immediately after a captured drag can get pointerup but no
-  // compatibility click in Chrome. Commit it once, only if released on target.
-  for (const id of ['play','pass','hint','undo','clear']) {
-    const b=$(id);
-    let start,handled=-Infinity;
-    b.addEventListener('pointerdown',e=>{
-      if(e.isPrimary && e.pointerType==='touch' && !b.disabled)
-        start={x:e.clientX,y:e.clientY,id:e.pointerId};
-    });
-    b.addEventListener('pointercancel',()=>{start=null;});
-    b.addEventListener('pointerup',e=>{
-      if(e.pointerId!==start?.id)return;
-      const {x,y}=start;start=null;
-      if (Math.hypot(x-e.clientX,y-e.clientY)>14 || !b.contains(document.elementFromPoint(e.clientX,e.clientY)))return;
-      handled=e.timeStamp;
-      b.click();
-    });
-    b.addEventListener('click',e=>{
-      if(e.isTrusted && e.detail && e.pointerType==='touch' && e.timeStamp-handled<450) e.stopImmediatePropagation();
-    },true);
-  }
+  // The hand owns touch gestures. Keep native button activation for the
+  // controls so a compatibility mouse click never submits an action twice.
   $('play').onclick=()=>submit();
   $('pass').onclick=()=>submit(true);
   $('hint').onclick=hint;

@@ -39,15 +39,15 @@
     },
     "vi": {
       "title": "Quái thú nếm thử",
-      "description": "Cho ăn và xem ai liếm môi hay lắc đầu. Anh có thể tìm ra sở thích của mỗi con quái vật không?"
+      "description": "Chọn bánh cho quái thú nếm thử. Nhìn xem nó liếm môi hay lắc đầu để đoán đúng khẩu vị."
     },
     "tr": {
       "title": "Tadımcı canavarlar",
-      "description": "Bir tatlı ver ve dudak yalama ya da baş sallayacak birini gözetle. Her canavarın zevkine göre bir şeyler yapabilir misin?"
+      "description": "Canavara bir tatlı ver. Dudaklarını mı yalıyor, başını mı sallıyor? Ne sevdiğini bul!"
     },
     "id": {
       "title": "Monster Pencicip",
-      "description": "Berikan hadiah dan perhatikan bibirnya atau kepalanya. Bisakah kau menemukan rasa setiap monster?"
+      "description": "Pilih camilan untuk monster. Amati apakah ia menjilat bibir atau menggeleng, lalu tebak seleranya."
     },
     "zh-TW": {
       "title": "怪獸試吃會",
@@ -55,11 +55,11 @@
     },
     "ru": {
       "title": "Монстры-дегустаторы",
-      "description": "Предложите угощение и следите за тем, чтобы он лизнул губы или потрясал головой. Можете ли вы выяснить вкус каждого монстра?"
+      "description": "Дай монстру угощение. Облизывается или качает головой? Выясни, что ему нравится!"
     },
     "it": {
       "title": "Mostri golosi",
-      "description": "Offri una ricompensa e osserva se il cane lecca le labbra o scuote la testa. Riesci a capire il gusto di ogni mostro?"
+      "description": "Scegli un dolcetto per il mostro. Osserva se si lecca i baffi o scuote la testa e scopri i suoi gusti."
     }
   }
 }

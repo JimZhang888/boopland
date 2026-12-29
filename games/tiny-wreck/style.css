@@ -5,7 +5,7 @@ button,a{display:inline-flex;align-items:center;justify-content:center;gap:6px;c
 [hidden]{display:none!important}
 button:disabled{opacity:.46;cursor:default}
 button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px dashed #a9672d;outline-offset:-2px}
-@media(hover:hover){button:enabled:hover,a:hover{background-color:#ecdfc6;transform:translateY(-1px)}}
+@media(hover:hover){button:enabled:hover,a:hover{background-color:#ecdfc6;}}
 button:enabled:active,a:active{transform:translateY(1px) scale(.96)}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
 main{height:100vh;height:100dvh;width:min(1100px,100%);margin:auto;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:max(env(safe-area-inset-top),8px) max(env(safe-area-inset-right),22px) max(env(safe-area-inset-bottom),20px) max(env(safe-area-inset-left),22px);min-height:410px;user-select:none;-webkit-user-select:none}
@@ -201,4 +201,5 @@ h2{font-size:24px}
 #overhead[aria-pressed=true]{background:#e1ebd2;border:1px solid #99ae81}
 @media(max-width:480px){#overhead{top:0;left:0;font-size:13px}}
 @media(max-height:500px) and (min-width:501px){#overhead{top:0;left:auto;right:0;font-size:12px}}
-
+:root:is(:lang(ru), :lang(fr), :lang(es)){--hand:Georgia,serif}
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }

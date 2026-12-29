@@ -23,6 +23,21 @@
   }
   const S = window.HeartsStrategy, P = window.HeartsPractice;
   const bookKey = 'boopland-hearts-club-v1';
+  const classicStorage = window.BooplandProgress({settings:{moon:[false,true]}});
+  const clubStorage = window.BooplandProgress({
+    settings:{quick:[false,true]},
+    merge(next,other,before) {
+      for (const field of ['gold','seals','learned']) {
+        const list = field==='learned' ? P.lessons : P.season;
+        if (Array.isArray(other[field])) for (const i of other[field]) {
+          if (Number.isInteger(i) && list[i] && !next[field].includes(i)) next[field].push(i);
+        }
+      }
+      if (Array.isArray(other.hands)) P.season.forEach((_,i)=>{
+        if (other.hands[i] && JSON.stringify(next.hands[i])===JSON.stringify(before.hands?.[i])) next.hands[i]=other.hands[i];
+      });
+    }
+  });
   if (!E || !I || !S || !P) return; // The shared loader handles failed script downloads.
   let assisted = false, book, quest = -1, level = 1, moon = false, reviewRound, reviewIndex, compare, lesson = 0, moves = [], suggested;
   const activeQuest = () => P.season[quest];
@@ -30,20 +45,22 @@
   const levelName = n => t('level' + n);
   const countWins = () => state.completed.filter(t => !t.winner).length;
   const moonAlive = () => state.roundPoints.slice(1).every(n => !n);
-  function persist() {
+  function persist(setting) {
     const snapshot = { version: 1, seed: state.seed, actions, selected, level, moon, assisted };
     if (activeQuest()) book.hands[quest] = snapshot;
     else book.classic = snapshot;
     book.current = quest;
     try {
-      if (!activeQuest()) localStorage.setItem(saveKey,JSON.stringify(snapshot));
+      if (!activeQuest() && setting!=='quick') classicStorage.setItem(saveKey,JSON.stringify(snapshot),setting);
+      if (setting==='moon' && !activeQuest()) return;
       const {classic, ...progress} = book;
-      localStorage.setItem(bookKey, JSON.stringify(progress));
+      clubStorage.setItem(bookKey, JSON.stringify(progress), setting);
+      if (!setting) storageFailed = false;
     } catch { storageFailed = true; }
   }
   function read(key) {
     try {
-      const raw = localStorage.getItem(key);
+      const raw = (key===saveKey ? classicStorage : clubStorage).getItem(key);
       if (raw && raw.length <= 1800000) return JSON.parse(raw);
     } catch { /* Bad data and private browsing have an in-memory fallback. */ }
     return null;
@@ -132,7 +149,7 @@
     const group = node('div','pair');
     for (const chase of [false,true]) {
       const b = button(t(chase ? 'shoot' : 'duck'), () => {
-        moon = chase; notice = null; persist(); render(); renderDialog();
+        moon = chase; notice = null; persist('moon'); render(); renderDialog();
       });
       b.disabled = chase && !moonAlive();
       b.setAttribute('aria-pressed',String(chase === moon));
@@ -167,7 +184,7 @@
     if (!$('hint').disabled) dialogButton('hint',()=>{ closeDialog(); hint(true); },true);
   }
 
-  function cardElement(card, interactive = false) {
+  function cardElement(card, interactive = false, legal = null) {
     const el = node(interactive ? 'button' : 'div', 'card' + (['H', 'D'].includes(E.suit(card)) ? ' red' : '') + (E.points(card) ? ' penalty' : ''));
     const corner = node('span', 'corner');
     corner.append(node('span', '', rankText(card)), node('span', '', symbols[E.suit(card)]));
@@ -186,7 +203,8 @@
       el.title = cardName(card);
       el.classList.toggle('selected', selected.includes(card));
       el.classList.toggle('received', received);
-      el.disabled = state.phase !== 'pass' && !E.legalCards(state, 0).includes(card);
+      el.disabled = legal !== null && !legal.includes(card);
+      el.classList.toggle('only-play', !el.disabled && legal?.length === 1);
       el.addEventListener('click', () => select(card));
     } else {
       el.setAttribute('role', 'img');
@@ -263,7 +281,8 @@
     $('trick-label').textContent = t('trick', { n: Math.min(13, state.completed.length + 1) });
     $('hearts-state').textContent = t(state.broken ? 'heartsOpen' : 'heartsLocked');
     renderSeats();
-    $('hand').replaceChildren(...state.hands[0].map(card => cardElement(card, true)));
+    const legal = state.phase === 'pass' ? null : E.legalCards(state, 0);
+    $('hand').replaceChildren(...state.hands[0].map(card => cardElement(card, true, legal)));
     $('hand-note').textContent = activeQuest() && state.phase !== 'pass' ? goal(quest) : state.phase === 'pass' ? t('selectPass', { target: passTarget(), n: selected.length }) : t(state.received.length ? 'received' : 'handNote');
     const trick = $('trick-cards');
     // Keep already dealt cards still while the player changes their choice.
@@ -394,7 +413,7 @@
   }
   function speedButton() {
     const b = button('»  ' + t('quick'), () => {
-      book.quick = !book.quick; persist(); b.setAttribute('aria-pressed', String(book.quick));
+      book.quick = !book.quick; persist('quick'); b.setAttribute('aria-pressed', String(book.quick));
     },'speed');
     b.setAttribute('aria-pressed',String(book.quick));
     return b;
@@ -629,7 +648,10 @@
     dialogKind = kind;
     clearTimeout(timer);
     renderDialog();
-    if (!$('dialog').open) $('dialog').showModal();
+    if (!$('dialog').open) {
+      $('dialog').showModal();
+      $('dialog-content').scrollTop = 0;
+    }
     $('close-dialog').focus({ preventScroll: true });
   }
   $('plan').addEventListener('click',()=>{
@@ -649,7 +671,7 @@
     if (!$('dialog').open && dialogKind) { dialogKind = null; schedule(); }
   });
   document.addEventListener('visibilitychange', schedule);
-  window.addEventListener('pagehide', () => { clearTimeout(timer); persist(); });
+  window.addEventListener('pagehide', () => { clearTimeout(timer); if (storageFailed) persist(); });
   window.addEventListener('pageshow', schedule);
   window.addEventListener('boopland:languagechange', () => {
     render();

@@ -184,3 +184,5 @@ main{width:min(100%, max(650px, 116vh),880px);justify-self:center;display:grid;g
 @media (max-width: 480px) {
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
 }
+:root:is(:lang(ru),:lang(vi),:lang(tr),:lang(id),:lang(it)){--brush:Georgia,"Times New Roman",serif}
+:root:lang(vi) { --brush: "Palatino Linotype", "Times New Roman", serif; }

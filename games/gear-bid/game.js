@@ -250,7 +250,9 @@
       });
     }
     let ready = (first || side) && (last || !cap || sel.price != null);
-    buttons = tool('clear', T('select')) + tool('ok', T('confirm'), ready ? 'strong' : '');
+    buttons =
+      tool('clear', T('select'), '', selected == null) +
+      tool('ok', T('confirm'), 'strong', !ready);
     let note = first
       ? T(s.pairs.length ? 'trialTip' : 'quick')
       : !side

@@ -3,15 +3,25 @@
   'use strict';
   if (!root.SummitEngine) return;
   const E=root.SummitEngine, key='boopland-summit-journal-v1';
-  const memory=new Map();
+  const storage=root.BooplandBook?.();
+  const memory=new Map(),pending=new Set(),active=key+'-active';
+  const local=()=>root.BooplandStorage ?? localStorage;
+  let previousActive;
   let durable=true;
   function read(k){
-    if(memory.has(k)) return memory.get(k);
-    try{return localStorage.getItem(k)}catch{durable=false;return null}
+    if(pending.has(k)) return memory.get(k);
+    try{return storage && k!==active ? storage.getItem(k) : local().getItem(k)}catch{durable=false;return null}
   }
   function write(k,value){
     memory.set(k,value);
-    try{localStorage.setItem(k,value)}catch{durable=false}
+    try{
+      if(storage && k!==active)storage.setItem(k,value);
+      else {
+        if(k===active)previousActive=local().getItem(k);
+        local().setItem(k,value);
+      }
+      pending.delete(k);durable=pending.size===0;
+    }catch{pending.add(k);durable=false}
   }
   function json(k){
     const raw=read(k);
@@ -51,10 +61,18 @@
       drawing.clock===s.weatherClock&&valid(s,drawing.frames);
     return {state:s,saved,corrupt,frames:same?drawing.frames:[mark(s,saved?'loaded':'ready')]};
   }
-  function save(s,frames){
+  const pastDaily=s=>s.line==='daily'&&s.seed!==today();
+  function save(s,frames,activate=true){
+    if(pastDaily(s))return;
     write(slot(s.line),E.serialize(s));
     write(slot(s.line)+'-drawing',JSON.stringify({seed:s.seed,pitch:s.pitch,moves:s.moves,clock:s.weatherClock,frames}));
-    if(read(key+'-active')!==s.line)write(key+'-active',s.line);
+    if(activate && read(active)!==s.line)write(active,s.line);
+    else if(pending.has(active)&&!pending.has(slot(s.line))&&memory.get(active)===s.line){
+      // Never replace another tab's route selection when storage recovers.
+      try{
+        if(local().getItem(active)===previousActive && local().getItem(slot(s.line))===memory.get(slot(s.line)))write(active,s.line);
+      }catch{durable=false}
+    }
   }
   function record(s,frames,event){
     frames.push(mark(s,event));
@@ -68,8 +86,9 @@
       full && !count(frames,'caught') && count(frames,'rest')<=5,
       full && count(frames,'step')<=E.par(s)];
   }
+  let pastPage;
   function page(s){
-    const data=json(pageKey(s));
+    const data=pastDaily(s)&&pastPage?.seed===s.seed ? pastPage : json(pageKey(s));
     if(!data||!Number.isInteger(data.seed)||data.seed<1||data.seed>4294967295||
       (s.line==='daily'&&data.seed!==s.seed)||!E.KITS.includes(data.kit)||
       !valid({...s,seed:data.seed},data.frames)||data.frames.at(-1)[0]!=='h'+E.ROWS)return null;
@@ -83,7 +102,9 @@
     // A slower sketch detour still counts, independently of the best replay.
     const stamps=medals(frames,s).reduce((mask,won,i)=>mask | (won||previous?.medals[i] ? 1<<i : 0),0);
     const best=!previous||score(frames)>=score(previous.frames) ? {seed:s.seed,kit:s.kit,frames} : previous;
-    write(pageKey(s),JSON.stringify({seed:best.seed,kit:best.kit,frames:best.frames,stamps}));
+    const entry={seed:best.seed,kit:best.kit,frames:best.frames,stamps};
+    if(pastDaily(s))pastPage=entry;
+    else write(pageKey(s),JSON.stringify(entry));
   }
   root.SummitBook={slot,open,current,save,today,record,page,finish,medals,count,get durable(){return durable}};
 })(window);

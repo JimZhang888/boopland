@@ -2,13 +2,13 @@
 'use strict';
 const colors={ink:'#4d574b',green:'#6c8c78',red:'#a36559',blue:'#789ba4'};
 class Renderer{
- constructor(canvas){
-  canvas.addEventListener('contextrestored',()=>{this.dirty=true;});
+ constructor(canvas,redraw){
+  canvas.addEventListener('contextrestored',()=>{this.dirty=true;redraw();});
   this.hand=document.getElementById('second');
   this.prints={};
   for(const name of ['jade','cinnabar','fan','pencil','ledger','aloe']){
     const image=new Image();
-    image.onload=()=>{this.dirty=true;};
+    image.onload=()=>{this.dirty=true;redraw();};
     image.src='./'+name+'.webp';
     this.prints[name]=image;
   }

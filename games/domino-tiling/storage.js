@@ -24,8 +24,8 @@
     let available = !!storage;
     return {
       get available() { return available; },
-      load() {
-        try { return parse(storage.getItem(KEY), levels, days); }
+      load(page) {
+        try { return parse(storage.getItem(KEY), page ? [page] : levels, page ? [] : days); }
         catch { available = false; return blank(); }
       },
       save(archive) {

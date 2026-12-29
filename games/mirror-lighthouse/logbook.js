@@ -37,7 +37,7 @@ const LightLog = (() => {
   }
   slots[maps.length] = fresh();
   try {
-    const raw = (window.BooplandFeed?.storage ?? localStorage).getItem(key);
+    const raw = (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key);
     const data = raw?.length < 3000000 ? JSON.parse(raw) : null;
     if (Array.isArray(data?.slots)) {
       maps.forEach((map,i) => { slots[i] = restore(map,data.slots[i]); });
@@ -49,18 +49,29 @@ const LightLog = (() => {
       }
     }
   } catch (error) { writable = error instanceof SyntaxError; }
-  function save() {
+  function latestDaily() {
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem(key, JSON.stringify({current,last,slots,date}));
+      const data=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key));
+      return data?.date===today() && Array.isArray(data.slots) ? data : null;
+    } catch { return null; }
+  }
+  function updateDay() {
+    date=today();
+    tide=daily(date);
+    slots[maps.length]=restore(tide,latestDaily()?.slots[maps.length]);
+  }
+  function save() {
+    if(date!==today()){
+      if(current!==maps.length)updateDay();
+      else if(latestDaily())return;
+    }
+    try {
+      (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key, JSON.stringify({current,last,slots,date}));
       writable = true;
     } catch { writable = false; }
   }
   function select(i) {
-    if (i === maps.length && date !== today()) {
-      date = today();
-      tide = daily(date);
-      slots[i] = fresh();
-    }
+    if (i === maps.length && date !== today()) updateDay();
     if (validId(i)) last = i;
     current = i;
     save();

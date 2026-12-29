@@ -2,6 +2,17 @@
 const Goldfish=(()=>{
   const $=s=>document.querySelector(s), t=(k,v)=>BooplandI18n.t('goldfish.'+k,v);
   const canvas=$('#pond'),modal=$('dialog'),icon=Paint.icon;
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    scores:{stars:'max'},
+    merge(next,other,before){
+      next.counts.forEach((count,i)=>{
+        const old=before.counts?.[i],latest=other.counts?.[i];
+        if(valid(latest,1000000))next.counts[i]=Math.min(999999,latest+Math.max(0,count-(valid(old,1000000)?old:0)));
+      });
+      if(Array.isArray(other.items)&&JSON.stringify(next.items)===JSON.stringify(before.items||[]))next.items=other.items;
+    }
+  });
   const key='boopland:goldfish-scoop:1',valid=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
   const data={counts:Array(12).fill(0),stars:Array(9).fill(0),items:[]};
   let g=Scoop.make(window.BooplandFeed?.pick(Scoop.orders.length)),tank=null,food=null,drag=null,pointer=null,panel='',page=0,storage=true,started=false;
@@ -17,12 +28,13 @@ const Goldfish=(()=>{
   function save(){
     const {level,pool,haul,wet,wear,spare,start,time,result,notice}=g;
     try{
-      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({...data,tank:!!tank,round:{level,pool,haul,wet,wear,spare,start,time,result,notice}}));
+      (window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify({...data,tank:!!tank,round:{level,pool,haul,wet,wear,spare,start,time,result,notice}}));
+      storage=true;
     }catch{storage=false}
   }
   function read(){
     let v;
-    try{v=(window.BooplandFeed?.storage ?? localStorage).getItem(key)}catch{storage=false}
+    try{v=(window.BooplandFeed?.storage ?? localProgress).getItem(key)}catch{storage=false}
     try{v=JSON.parse(v)}catch{return}
     if(!v||typeof v!=='object')return;
     data.counts=data.counts.map((_,i)=>valid(v.counts?.[i],1000000)?v.counts[i]:0);
@@ -127,7 +139,7 @@ const Goldfish=(()=>{
   const rating=()=>Math.max(1,3-Scoop.orders[g.level][1]+g.spare);
   function show(view,id=0){
     cancel();panel=view;page=id;
-    let title=t(view),body='',actions=button('close',t('resume'),'','primary');
+    let title='',body='',actions=button('close',t('resume'),'','primary');
     const retry=button('restart',t('retry'));
     if(view==='help'){
       body='<div class="help">'+[['net','guide'],['drop','dry'],['kick','risk'],['lantern','rule'],['star','stars'],['tank','feed']].map(([pic,k])=>'<div><i>'+icon(pic)+'</i>'+t(k)+'</div>').join('')+'</div>';
@@ -148,7 +160,7 @@ const Goldfish=(()=>{
       body='<p>'+t('choose')+'</p><div class="grid pools">'+Scoop.pools.map((ids,i)=>
         button('pool','<b>'+t('pool',{n:i+1})+'</b>'+line(ids),i,!tank&&g.pool===i&&g.level<0?'on':'')).join('')+'</div>';
     }else if(view==='book'){
-      title+=' · '+num()+'/12';
+      title=t('book')+' · '+num()+'/12';
       body='<div class="grid book">'+data.counts.map((n,i)=>button('detail',sprite(i)+'<b>'+name(i)+'</b><small>'+(n?'× '+n:'—')+'</small>',i,(n?'':'locked ')+(i>=8?'rare':''))).join('')+'</div>';
       if(!tank)actions=button('tank',t('tank'))+actions;
     }else if(view==='detail'){
@@ -164,14 +176,14 @@ const Goldfish=(()=>{
       if(!win)body+=(g.result==='lost'?'<p class="warn">'+t(g.notice)+'</p>':'')+'<p>'+t('order')+'</p>';
       actions=button('tank',t('tank'))+(win?retry+button(g.level===8?'levels':'next',g.level===8?t('challenge'):t('next'),'','primary'):button('restart',t('retry'),'','primary'));
     }
-    $('#caption').textContent=title;
+    $('#caption').textContent=title||t(view);
     $('article').innerHTML=body+(storage?'':'<p class="warn">'+t('volatile')+'</p>');
     $('#actions').innerHTML=actions;
-    $('article').scrollTop=0;
     if(!modal.open)modal.showModal();
+    $('article').scrollTop=0;
     redraw()
   }
-  function close(){modal.close();last=0;panel=''}
+  function close(){modal.close();last=0;panel='';wake()}
   function begin(level,pool=0){
     close();tank=null;g=Scoop.make(level,pool);hud();layout();save()
   }
@@ -212,6 +224,7 @@ const Goldfish=(()=>{
       Scoop.dip(g,x,y);if(!g.net)return
     }
     pointer=e.pointerId;canvas.setPointerCapture(pointer);
+    if(timer){last=performance.now();wake()}
     feedback();redraw()
   }
   function move(e){
@@ -244,13 +257,22 @@ const Goldfish=(()=>{
       if(g.result&&!g.effect)show('result')
     }
   }
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let raf=0,timer=0;
+  function wake(){
+    clearTimeout(timer);timer=0;
+    if(!raf&&!modal.open&&!document.hidden)raf=requestAnimationFrame(frame);
+  }
   function frame(now){
+    raf=0;
     if(!modal.open&&!document.hidden){
-      accum+=last?Math.min(.1,(now-last)/1000):0;
+      accum+=last?Math.min(.1,Math.max(0,(now-last)/1000)):0;
       while(accum>=Scoop.dt&&!modal.open){accum-=Scoop.dt;tick()}
-      feedback();redraw();
+      feedback();redraw();last=now;
+      if(modal.open)return;
+      if(pointer!==null||(!tank&&(g.effect||g.result||g.level>=0&&g.start)))wake();
+      else timer=setTimeout(wake,reduced.matches?48:25);
     }
-    last=now;requestAnimationFrame(frame);
   }
   function suspend(){
     if(!started)return;
@@ -265,21 +287,21 @@ const Goldfish=(()=>{
       if(b)action(b.dataset.act,Number(b.dataset.i||0))
     });
     modal.addEventListener('cancel',e=>{e.preventDefault();action('close')});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.repeat&&!modal.open){e.preventDefault();show('pause')}});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.repeat&&!modal.open){e.preventDefault();show('pause')}});
     canvas.addEventListener('pointerdown',down);
     canvas.addEventListener('pointermove',move);
     canvas.addEventListener('pointerup',up);
     for(const event of ['pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{if(e.pointerId===pointer){cancel();save()}});
     canvas.addEventListener('contextmenu',e=>e.preventDefault());
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else wake()});
     window.addEventListener('pagehide',suspend);
-    window.addEventListener('blur',()=>{if(pointer!==null)suspend()});
+    window.addEventListener('blur',()=>{if(pointer!==null||(!tank&&g.level>=0&&g.start&&!g.result))suspend()});
     window.addEventListener('boopland:languagechange',()=>{hud();if(panel)show(panel,page)});
     started=true;hud();layout();
     if(!tank&&g.result)show('result');
     else if(!tank&&g.level>=0&&g.start)show('pause');
     new ResizeObserver(layout).observe($('#stage'));
-    requestAnimationFrame(frame);
+    wake();
   }
   const boot=Paint.ready.then(init);
   window.BooplandLoader?.waitFor(boot);

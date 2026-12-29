@@ -1,5 +1,18 @@
 (() => {
   'use strict';
+  const localProgress = window.BooplandProgress({
+    merge(next, other, before) {
+      boards.forEach((_,i) => {
+        const best=other.best?.[i];
+        if ([1,2].includes(best)) next.best[i]=Math.max(next.best[i],best);
+        for (const field of ['shots','angles']) {
+          const value=other[field]?.[i];
+          if (valid(value) && next[field][i]===before[field]?.[i]) next[field][i]=value;
+        }
+      });
+      if (Number.isInteger(other.record) && other.record<=12) next.record=Math.max(next.record,other.record);
+    }
+  });
   const $=id=>document.getElementById(id),app=$('app'),board=$('board');
   const {trace,prepare,rad,clamp}=GlowPhysics;
   const {paint,logicalPos,resize}=GlowPaint;
@@ -11,7 +24,7 @@
   const valid=a=>Number.isFinite(a)&&Math.abs(a)<=80;
   let store,unavailable=false;
   try {
-    store=window.BooplandFeed?.storage??localStorage;
+    store=window.BooplandFeed?.storage??localProgress;
     const data=JSON.parse(store.getItem(storageKey));
     if(data&&typeof data==='object'){
       if(Number.isInteger(data.index)&&boards[data.index])saved.index=data.index;
@@ -32,9 +45,10 @@
   } catch {unavailable=!store}
   const state={mode:'ready',drag:null,reduced:motion.matches};
   let context,portrait,tight,clock=0,dirty=true,prevTime=0,lastDraw=-10,dialogName='',hold,repeatPointer=null;
-  function save(){
+  function save(setting){
     if(state.level&&!state.run)saved.angles[saved.index]=state.degree;
-    try {store.setItem(storageKey,JSON.stringify(saved))}catch{unavailable=true}
+    try {if(setting==='passive' && store.canCheckpoint?.(storageKey)===false)return;
+      store.setItem(storageKey,JSON.stringify(saved),setting);unavailable=false;}catch{unavailable=true}
   }
   function soundOn(){
     if(!saved.sound)return;
@@ -84,6 +98,7 @@
     app.style.setProperty('--shell',sw+'px');
     app.style.setProperty('--bw',bw+'px');app.style.setProperty('--bh',bh+'px');
     resize(portrait);refresh();
+    if($('panel').open&&!document.hidden)paint(state,clock);
   }
   function setNote(key,args){
     state.note=key;state.noteArgs=args;
@@ -134,7 +149,7 @@
     if($('chain').dataset.mode!==state.mode){
       $('chain').dataset.mode=state.mode;chain();
     }
-    dirty=true;
+    invalidate();
   }
   function initialNote(){
     if(state.hint)setNote('hint',{a:state.hintDeg});
@@ -153,7 +168,7 @@
     state.preview=trace(state.level,state.degree);
     $('degree').textContent=(state.degree>0?'+':'')+state.degree+'°';
     $('aim').value=state.degree;
-    dirty=true;
+    invalidate();
   }
   function restart(remember=true){
     cancelInput();
@@ -281,16 +296,21 @@
     if(e&&state.distance>=e.dist){respond(e);state.event++}
     if(state.distance>=z.dist&&state.event===z.events.length)state.after=0;
   }
+  let frame=0,blurred=false;
+  function schedule(){
+    if(!blurred&&!frame&&!$('panel').open&&!document.hidden)frame=requestAnimationFrame(loop);
+  }
+  function invalidate(){dirty=true;schedule()}
   function loop(ms){
-    const dt=Math.max(0,Math.min((ms-prevTime)/1000,.05));prevTime=ms;
-    if(!$('panel').open&&!document.hidden){
-      clock+=dt;update(dt);
-      const moving=state.shot&&(state.mode==='flying'||state.after<state.shot.duration+1.8);
-      if(dirty||moving||(!state.reduced&&clock-lastDraw>.047)){
-        paint(state,clock);lastDraw=clock;dirty=false;
-      }
+    frame=0;
+    if(blurred||$('panel').open||document.hidden){prevTime=0;return}
+    const dt=prevTime?Math.max(0,Math.min((ms-prevTime)/1000,.05)):0;prevTime=ms;
+    clock+=dt;update(dt);
+    const moving=state.shot&&(state.mode==='flying'||state.after<state.shot.duration+1.8);
+    if(dirty||moving||(!state.reduced&&clock-lastDraw>.047)){
+      paint(state,clock);lastDraw=clock;dirty=false;
     }
-    requestAnimationFrame(loop);
+    if(moving||!state.reduced)schedule();else prevTime=0;
   }
   function openPanel(name){
     cancelInput();dialogName=name;
@@ -351,7 +371,7 @@
     const pos=logicalPos(e),start=state.level.start,dx=pos.x-start.x,dy=pos.y-start.y;
     state.drag.cancel=dx<0||Math.hypot(dx,dy)<39;
     if(!state.drag.cancel)aim(Math.atan2(dy,dx)/rad,true);
-    setNote(state.drag.cancel?'cancel':'release');dirty=true;
+    setNote(state.drag.cancel?'cancel':'release');invalidate();
   }
   board.onpointerdown=e=>{
     if(e.button!==0||!e.isPrimary||state.drag||(state.run&&state.mode==='miss')||['win','flying'].includes(state.mode))return;
@@ -399,7 +419,7 @@
     saved.sound=!saved.sound;
     if(saved.sound){soundOn();tick(465,625)}
     else context?.suspend().catch(()=>{});
-    save();refresh();
+    save('sound');refresh();
   };
   window.addEventListener('keydown',e=>{
     if($('panel').open||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -417,17 +437,22 @@
   });
   window.addEventListener('boopland:languagechange',()=>{refresh();if($('panel').open)openPanel(dialogName);layout()});
   window.addEventListener('resize',()=>{cancelInput();layout()});
-  motion.onchange=()=>{state.reduced=motion.matches;dirty=true};
-  window.addEventListener('blur',cancelInput);
-  window.addEventListener('pagehide',save);
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){cancelInput();save();context?.suspend().catch(()=>{})}
-    else{prevTime=performance.now();if(context&&saved.sound)soundOn()}
-  });
+  new ResizeObserver(layout).observe(app);
+  $('panel').addEventListener('close',()=>{prevTime=0;invalidate()});
+  motion.onchange=()=>{state.reduced=motion.matches;invalidate()};
+  function visibility(e){
+    if(e.type==='blur'||e.type==='focus')blurred=e.type==='blur';
+    if(blurred||document.hidden){cancelInput();save('passive');context?.suspend().catch(()=>{})}
+    else{prevTime=0;invalidate();if(context&&saved.sound)soundOn()}
+  }
+  window.addEventListener('blur',visibility);
+  window.addEventListener('focus',visibility);
+  window.addEventListener('pagehide',()=>save('passive'));
+  document.addEventListener('visibilitychange',visibility);
   if(saved.inRun&&saved.run?.shots.length<6)nextLeg();
   else start(window.BooplandFeed?.pick(boards.length)??saved.index);
   layout();
   const ready=$('atlas').decode().then(()=>{dirty=true;paint(state,0)});
   window.BooplandLoader?.waitFor(ready);
-  requestAnimationFrame(loop);
+  schedule();
 })();

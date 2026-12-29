@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="sword-gather.title">松手，收剑！</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="7"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="7"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="../../assets/game-paper.css">
+  <link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
   <link rel="stylesheet" href="titles.css?v=e126080b8fab">
-  <link rel="stylesheet" href="./sword.css">
+  <link rel="stylesheet" href="./sword.css?v=7d7e94d115d1">
   <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="left" viewBox="0 0 24 24"><path d="M19 12H5m6-7-7 7 7 7"/></symbol>
     <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z M17 8Q20 12 17 16M20 5Q25 12 20 19"/></symbol>
@@ -50,28 +50,28 @@
       </div>
     </section>
     <section id="arena">
-      <canvas id="board" tabindex="0" role="application" data-i18n-label="board" aria-describedby="status"></canvas>
+      <canvas id="board" tabindex="0" role="application" data-i18n-label="board" aria-describedby="status" data-drag-input="pointer"></canvas>
     </section>
     <section id="status" role="status">
       <b id="hits"></b><span id="message"></span>
     </section>
     <nav id="controls">
-      <button id="redraw"><svg><use href="#reset"/></svg><span></span></button>
-      <button id="guide"><svg><use href="#trail"/></svg><span>提示</span></button>
+      <button id="redraw" aria-keyshortcuts="R"><svg><use href="#reset"/></svg><span></span></button>
+      <button id="guide" aria-keyshortcuts="H"><svg><use href="#trail"/></svg><span>提示</span></button>
       <button id="mode"><svg><use href="#plan"/></svg><span></span></button>
-      <button id="action" class="primary"></button>
+      <button id="action" aria-keyshortcuts="Space Enter" class="primary"></button>
     </nav>
   </main>
   <dialog id="book" aria-labelledby="heading">
     <header><h2 id="heading"></h2><button id="close" class="round" data-i18n-label="close"><svg><use href="#cross"/></svg></button></header>
     <article id="list"></article>
   </dialog>
-  <script src="../../i18n.js"></script>
-  <script src="./words.js"></script>
-  <script src="./engine.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="./words.js?v=dae3f6bf1134"></script>
+  <script src="./engine.js?v=7a2f29cbc030"></script>
   <script src="./levels.js"></script>
   <script src="./art.js"></script>
-  <script src="./view.js"></script>
-  <script src="./game.js"></script>
+  <script src="./view.js?v=bc5a4d38ac31"></script>
+  <script src="./game.js?v=4217eac7281e"></script>
 </body>
 </html>

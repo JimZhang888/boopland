@@ -13,11 +13,11 @@
     "de": { "title": "Rucksack-Expedition", "description": "Drehe Ausrüstung, verbinde Sternboni und stelle Wegschätze für sechzehn Offlinekämpfe her." },
     "es": { "title": "Expedición de mochila", "description": "Gira equipo, conecta estrellas y crea tesoros del sendero en dieciséis combates sin conexión." },
     "pt-BR": { "title": "Expedição de mochila", "description": "Gire equipamentos, conecte estrelas e crie tesouros da trilha em dezesseis batalhas offline." },
-    "vi": {"title":"Viễn chinh ba lô","description":"Quay đồ chơi, kết nối các phần thưởng sao và làm kho báu trên đường đi qua mười sáu trận offline."},
-    "tr": {"title":"Çantalı sefer","description":"On altı offline savaşta ekipmanları döndürün, yıldız bonuslarını bağlayın ve yol hazinelerini yapın."},
-    "id": {"title":"Ekspedisi Ransel","description":"Putar gear, koneksi bonus bintang dan kerajinan jejak harta di sepanjang enam belas offline pertempuran."},
+    "vi": {"title":"Viễn chinh ba lô","description":"Xoay trang bị, nối ô sao và kết hợp vật phẩm miền núi để hoàn thành chuyến viễn chinh ba lô 16 chặng một mình."},
+    "tr": {"title":"Çantalı sefer","description":"Donanımı döndür, yıldızlı kareleri bağla ve dağlarda bulduğun eşyaları birleştir. Tek kişilik sırt çantası seferinde 16 durağı tamamla."},
+    "id": {"title":"Ekspedisi Ransel","description":"Putar perlengkapan, hubungkan petak bintang, dan gabungkan temuan pegunungan. Selesaikan 16 perhentian dalam ekspedisi ransel seorang diri."},
     "zh-TW": {"title":"揹包遠征","description":"旋轉裝備、連線星格、合成山野奇物，走完十六站單機揹包遠征。"},
-    "ru": {"title":"Поход с рюкзаком","description":"Вращайте снаряжение, соединяйте звездные бонусы и создавайте сокровища в шестнадцати офлайн-сражениях."},
-    "it": {"title":"Spedizione con zaino","description":"Ruota l'equipaggiamento, collega i bonus stellari e crea tesori in sedici battaglie offline."}
+    "ru": {"title":"Поход с рюкзаком","description":"Поворачивайте снаряжение, соединяйте клетки со звёздами и объединяйте горные находки. Пройдите 16 стоянок одиночной экспедиции с рюкзаком."},
+    "it": {"title":"Spedizione con zaino","description":"Ruota l’equipaggiamento, collega le caselle stellate e combina le curiosità di montagna. Completa le 16 tappe della spedizione in solitaria con lo zaino."}
   }
 }

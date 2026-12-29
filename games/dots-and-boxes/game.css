@@ -84,7 +84,7 @@ button, a, #board { touch-action: manipulation; }
 .mark { fill: none; stroke-width: 3.1; stroke-linecap: round; }
 .just-closed { animation: stamp-in .22s ease-out; transform-box: fill-box; transform-origin: center; }
 @keyframes stamp-in { from { opacity: .3; transform: scale(.83); } to { opacity: 1; transform: scale(1); } }
-dialog { max-width: min(400px,calc(100vw - 28px)); max-height: calc(100dvh - 24px); color: var(--ink); border: 1px solid #8e9d88; border-radius: 5px 7px 4px 8px; background: var(--paper); box-shadow: 3px 5px 0 #bcc5b5; padding: 17px 21px 19px; }
+dialog { max-width: min(400px,calc(100vw - 28px)); max-height: calc(100dvh - max(24px,env(safe-area-inset-top) + env(safe-area-inset-bottom))); color: var(--ink); border: 1px solid #8e9d88; border-radius: 5px 7px 4px 8px; background: var(--paper); box-shadow: 3px 5px 0 #bcc5b5; padding: 17px 21px 19px; }
 dialog::backdrop { background: #34433754; }
 .dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .dialog-top h2 { font-size: 23px; }
@@ -337,3 +337,5 @@ dialog { width:445px; max-width:calc(100vw - 22px); padding:15px 19px; overscrol
 #normal .controls #setup { line-height:1.15; }
 .settings .scrub button { font:25px/1 Georgia,serif; }
 #mistake:enabled { background-color:#fff0ce; border-color:#c49258; }
+:root:lang(vi) :is(h1,h2) { font-family:"Palatino Linotype","Times New Roman",serif; }
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }

@@ -1,7 +1,7 @@
 {
   "order": 88,
   "title": "方格舰队",
-  "description": "在方格海图上藏好三艘舰船，循着命中的坐标，抢先找出并击沉对方舰队。",
+  "description": "在礁石间藏好异形小船，轮流翻格找齐船队。可与好友同屏对局，或解开 12 道残局。",
   "category": "策略",
   "path": "./games/grid-fleet/index.html",
   "cover": "./games/grid-fleet/cover-art-v2.webp",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "方格舰队",
-      "description": "在方格海图上藏好三艘舰船，循着命中的坐标，抢先找出并击沉对方舰队。"
+      "description": "在礁石间藏好异形小船，轮流翻格找齐船队。可与好友同屏对局，或解开 12 道残局。"
     },
     "en": {
       "title": "Grid Fleet",
-      "description": "Hide three ships on your chart. Follow the trail of hits and sink the opposing fleet before it finds yours."
+      "description": "Hide shaped boats among reefs. Play the computer, pass the device to a friend or solve 12 puzzles."
     },
     "ja": {
       "title": "方眼艦隊",
-      "description": "海図に3隻の艦を隠そう。命中したマスを手がかりに、相手より先に敵艦隊を沈めよう。"
+      "description": "岩をよけて船を隠し、交互にマスを開こう。ひとりでもふたりでも遊べる対戦と12の詰め問題。"
     },
     "ko": {
       "title": "격자 함대",
-      "description": "해도에 함선 세 척을 숨기세요. 명중한 좌표를 단서로 상대 함대를 먼저 찾아 격침하세요."
+      "description": "암초 사이에 다양한 모양의 배를 숨겨요. 컴퓨터나 친구와 번갈아 찾고 퍼즐 12개도 풀어 보세요."
     },
     "fr": {
       "title": "Bataille sur quadrillage",
-      "description": "Cachez trois navires sur la carte. Suivez la piste de vos tirs au but et coulez la flotte adverse avant qu’elle ne trouve la vôtre."
+      "description": "Cachez vos bateaux entre les récifs. Jouez en solo, à deux sur le même écran ou relevez 12 défis."
     },
     "de": {
       "title": "Flotte im Raster",
-      "description": "Verstecke drei Schiffe auf deiner Seekarte. Folge den Treffern und versenke die gegnerische Flotte, bevor sie deine findet."
+      "description": "Verstecke Schiffe zwischen Riffen. Spiele gegen den Computer, zu zweit am selben Gerät oder löse 12 Rätsel."
     },
     "es": {
       "title": "Flota en cuadrícula",
-      "description": "Esconde tres barcos en la carta náutica. Sigue el rastro de tus aciertos y hunde la flota rival antes de que encuentre la tuya."
+      "description": "Esconde barcos de distintas formas entre arrecifes. Juega a solas, por turnos en pareja o resuelve 12 retos."
     },
     "pt-BR": {
       "title": "Frota na grade",
-      "description": "Esconda três navios na carta náutica. Siga as pistas de cada acerto e afunde a frota adversária antes que ela encontre a sua."
+      "description": "Esconda barcos entre recifes. Jogue contra o computador, reveze com um amigo ou resolva 12 desafios."
     },
     "vi": {
       "title": "Hạm đội ô vuông",
-      "description": "Giấu những con thuyền hình giữa những rạn san hô. Chơi máy tính, chuyển thiết bị cho bạn bè hoặc giải 12 câu đố."
+      "description": "Giấu những con tàu đủ hình dạng giữa rạn đá, thay nhau lật ô tìm đội tàu đối thủ. Chơi với máy, cùng bạn trên một màn hình hoặc giải 12 thế cờ."
     },
     "tr": {
       "title": "Kareli filo",
-      "description": "Resiflerin arasından tekneler sakla. Bilgisayarla oynayın, cihazı bir arkadaşa verin veya 12 puzzle çözün."
+      "description": "Farklı şekillerdeki tekneleri resiflere gizle ve rakip filoyu bulmak için sırayla kare aç. Bilgisayarla ya da aynı ekranda bir arkadaşınla oyna veya 12 bulmaca çöz."
     },
     "id": {
       "title": "Armada Petak",
-      "description": "Sembunyikan perahu berbentuk di antara terumbu karang. Bermain dengan komputer, menyerahkan perangkat ke teman atau menyelesaikan 12 teka-teki."
+      "description": "Sembunyikan aneka bentuk kapal di sela karang dan buka petak bergiliran. Lawan komputer, main bersama teman di satu layar atau pecahkan 12 teka-teki."
     },
     "zh-TW": {
       "title": "方格艦隊",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Морской бой",
-      "description": "Скрыть формы лодок среди рифов. Играйте на компьютере, передайте устройство другу или решите 12 головоломок."
+      "description": "Спрячьте кораблики разных форм среди рифов и по очереди открывайте клетки. Играйте с компьютером или другом на одном экране либо решите 12 задач."
     },
     "it": {
       "title": "Flotta a quadretti",
-      "description": "Nascondi barche a forma di barca tra le barriere coralline. Gioca al computer, passa il dispositivo a un amico o risolvi 12 puzzle."
+      "description": "Nascondi navi di varie forme tra gli scogli e scopri le caselle a turno. Sfida il computer o un amico sullo stesso schermo oppure risolvi 12 finali."
     }
   }
 }

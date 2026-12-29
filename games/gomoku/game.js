@@ -51,6 +51,64 @@
     cells.push(button);
   }
 
+  // Touch targets share every pixel of the grid. Keep a magnified preview clear of the finger.
+  const lens = document.createElement('div');
+  lens.className = 'aim-lens';
+  lens.setAttribute('aria-hidden', 'true');
+  lens.hidden = true;
+  for (let n = 0; n < 9; n++) lens.append(document.createElement('i'));
+  boardElement.append(lens);
+  let pointer = null, target = -1;
+  function clearAim() {
+    cells[target]?.classList.remove('aimed');
+    lens.hidden = true;
+    target = -1;
+    pointer = null;
+  }
+  function aim(event) {
+    const rect = boardElement.getBoundingClientRect();
+    const x = Math.floor((event.clientX - rect.left) * E.SIZE / rect.width);
+    const y = Math.floor((event.clientY - rect.top) * E.SIZE / rect.height);
+    const inside = (x, y) => x >= 0 && x < E.SIZE && y >= 0 && y < E.SIZE;
+    const index = inside(x, y) ? y * E.SIZE + x : -1;
+    if (target === index) return;
+    cells[target]?.classList.remove('aimed');
+    target = index;
+    lens.hidden = index < 0;
+    if (lens.hidden) return;
+    cells[index].classList.add('aimed');
+    lens.style.setProperty('--x', (x + .5) / E.SIZE * 100 + '%');
+    lens.style.setProperty('--y', (y + .5) / E.SIZE * 100 + '%');
+    lens.classList.toggle('below', y < Math.floor(E.SIZE / 2));
+    lens.classList.toggle('occupied', !!game.board[index]);
+    Array.from(lens.children).forEach((piece, i) => {
+      const col = x - 1 + i % 3, row = y - 1 + Math.floor(i / 3);
+      piece.className = inside(col, row) ? ['', 'black', 'white'][game.board[row * E.SIZE + col]] : 'outside';
+    });
+  }
+  boardElement.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' || event.button !== 0) return;
+    if (!event.isPrimary) { clearAim(); return; }
+    if (thinking || game.over || game.turn !== config.human || dialog.open) return;
+    event.preventDefault();
+    pointer = event.pointerId;
+    boardElement.setPointerCapture(pointer);
+    aim(event);
+  });
+  boardElement.addEventListener('pointermove', event => { if (pointer === event.pointerId) aim(event); });
+  boardElement.addEventListener('pointerup', event => {
+    if (pointer !== event.pointerId) return;
+    aim(event);
+    const index = target;
+    clearAim();
+    if (index >= 0) humanMove(index);
+  });
+  for (const type of ['pointercancel', 'lostpointercapture']) boardElement.addEventListener(type, event => {
+    if (pointer === event.pointerId) clearAim();
+  });
+  window.addEventListener('blur', clearAim);
+  window.addEventListener('resize', clearAim);
+
   let tabStop = focusIndex;
   const appearances = [];
   function setFocus(index, moveFocus = false) {
@@ -63,6 +121,7 @@
     if (moveFocus) cells[index].focus({ preventScroll: true });
   }
   function render() {
+    clearAim();
     const latest = game.moves.at(-1)?.index;
     const locked = thinking || game.over || game.turn !== config.human;
     boardElement.setAttribute('aria-disabled', String(locked));
@@ -170,6 +229,7 @@
     }));
   }
   function openDialog(kind) {
+    clearAim();
     dialogKind = kind;
     renderDialog();
     dialog.showModal();

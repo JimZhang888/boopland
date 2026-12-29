@@ -134,6 +134,7 @@ h1 {
 #gallery,
 #help,
 #undo,
+#redo,
 #reset {
   width: 46px;
   padding: 5px;
@@ -284,6 +285,18 @@ dialog::backdrop {
 .grid button {
   flex-direction: column;
   padding: 5px;
+}
+.grid button.draft {
+  position: relative;
+}
+.grid button.draft::after {
+  content: '';
+  position: absolute;
+  inset: -1px 7px auto auto;
+  width: 7px;
+  height: 12px;
+  background: var(--green);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
 }
 .grid small {
   font-size: 11px;
@@ -498,3 +511,5 @@ dialog::backdrop {
     overflow-wrap: anywhere;
   }
 }
+:root:is(:lang(ru), :lang(tr), :lang(it), :lang(fr), :lang(de), :lang(es), :lang(pt-BR)){--face:Georgia,serif}
+:root:lang(vi) { --face: "Palatino Linotype", "Times New Roman", serif; }

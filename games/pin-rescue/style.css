@@ -82,3 +82,4 @@ h2{font-size:1.3rem}
 /* Keep action labels legible on hover and on the first frame after a loss. */
 .controls button.primary,.controls #next{transition:transform .16s}
 .controls button.primary:enabled:hover,.controls #next:enabled:hover{background-color:#405b44}
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

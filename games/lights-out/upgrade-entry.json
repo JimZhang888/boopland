@@ -8,11 +8,11 @@
     "de": {"description": "Verwandle Sterne mit möglichst wenigen Zügen in Mondsicheln. 40 Schilder, fünf Schaltregeln und ein tägliches Rätsel."},
     "es": {"description": "Convierte estrellas en lunas con el mínimo de jugadas. Prueba cinco reglas en 40 letreros y un reto diario."},
     "pt-BR": {"description": "Transforme estrelas em luas com o mínimo de jogadas. Experimente cinco regras em 40 letreiros e um desafio diário."},
-    "vi": {"description":"Đổi sao thành trăng. Kế hoạch ít chuyển động nhất trên 40 dấu hiệu, 5 quy tắc chuyển đổi và một câu đố hàng ngày."},
-    "tr": {"description":"Yıldızları hilal haline getir. 40 işaret, 5 değişim kuralı ve günlük bir puzzle üzerinde en az hareketi planlayın."},
-    "id": {"description":"Berubah bintang menjadi bulan sabit. Merencanakan gerakan yang paling sedikit di 40 tanda, lima peraturan switching dan teka-teki sehari-hari."},
+    "vi": {"description":"Lật đèn sao thành trăng khuyết. Thử năm cách bật tắt đèn liên hoàn để giải 40 biển hiệu và đề mỗi ngày với ít bước nhất."},
+    "tr": {"description":"Yıldızlı ışıkları hilale çevir. Beş farklı bağlantı düzenini kullanarak 40 tabelayı ve günün bulmacasını en az hamlede çöz."},
+    "id": {"description":"Ubah lampu bintang menjadi bulan sabit. Pelajari lima pola sakelar untuk menuntaskan 40 papan dan teka-teki harian dengan langkah sesedikit mungkin."},
     "zh-TW": {"description":"把星燈翻成彎月。試走五種聯動燈陣，用最少步解開四十塊招牌和每日新題。"},
-    "ru": {"description":"Превратите звезды в полумесяцы. Планируйте наименьшее количество ходов по 40 знакам, пяти правилам переключения и ежедневной головоломке."},
-    "it": {"description":"Trasforma le stelle in mezzaluna. Pianifica il minor numero di mosse attraverso 40 segni, cinque regole di commutazione e un puzzle giornaliero."}
+    "ru": {"description":"Превратите звёзды в полумесяцы. Разберитесь, как связаны лампы в пяти схемах, и решите 40 задач на вывесках и задачу дня за минимум ходов."},
+    "it": {"description":"Trasforma le stelle in spicchi di luna. Prova cinque schemi di luci collegate e risolvi 40 insegne e la sfida del giorno nel minor numero di mosse."}
   }
 }

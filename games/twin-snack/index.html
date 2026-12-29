@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="title">两头都馋</title>
-<script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="7" data-random-start></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=198eb4fa94b5">
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <symbol id="i-back" viewBox="0 0 32 32"><path d="M13 6 3 16l10 10M4 16q13-1 24 0"/></symbol>
@@ -40,7 +40,7 @@
         </div>
       </div>
       <div class="slot">
-        <canvas id="board" tabindex="0" role="img" aria-describedby="line"></canvas>
+        <canvas id="board" tabindex="0" role="img" aria-describedby="line" data-drag-input="pointer"></canvas>
       </div>
       <div class="notice" aria-live="polite">
         <span id="line"></span>
@@ -98,11 +98,12 @@
     <div class="totals"><svg><use href="#i-check"/></svg><b></b><canvas data-art="gold"></canvas><b></b><span id="note"></span></div>
   </section>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="words.js?v=8bef3e7a2ba4"></script>
 <script src="engine.js"></script>
 <script src="rooms.js"></script>
 <script src="art.js"></script>
-<script src="game.js"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="game.js?v=045ed199f326"></script>
 </body>
 </html>

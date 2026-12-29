@@ -7,14 +7,18 @@
   const key='boopland:shadow-gallery:v1';
   const data={index:0,moon:false,day:0,night:0,sound:true,pose:null,finished:false};
   let unavailable=false;
-  const store=()=>window.BooplandFeed?.storage??localStorage;
+  const store=()=>window.BooplandFeed?.storage??window.BooplandStorage??localStorage;
   // Keep the original numeric stamps. Number bitwise operators would wrap exhibit 33 to 1.
   const stamped=(value,i)=>Math.floor(value/2**i)%2===1;
   function mergeStamps(saved){
     if(!saved)return;
+    // A night stamp requires its day stamp. If the day mask was lost, the
+    // night mask is still proof of those individual daytime clears.
+    const mask=n=>Number.isSafeInteger(n)&&n>=0&&n<2**count;
+    if(!mask(saved.day)&&mask(saved.night))saved={...saved,day:saved.night};
     for(const field of ['day','night']){
       const n=saved[field];
-      if(!Number.isSafeInteger(n)||n<0||n>=2**count)continue;
+      if(!mask(n))continue;
       for(let i=0;i<count;i++){
         if(stamped(n,i)&&!stamped(data[field],i)&&(field==='day'||stamped(data.day,i)))
           data[field]+=2**i;
@@ -39,7 +43,7 @@
   const arrows=[...document.querySelectorAll('[data-dir]')];
   const bulb=$('#hint'),slider=$('#tilt'),dialog=$('#info');
   let p,pose,targets,current,scores,win=false,newly=false,assist=false,nightTab=false;
-  let drag=null,hold=null,timer,frame,dirty=false,guide=-1,audio=null,seating=null;
+  let drag=null,hold=null,timer,frame,lampChanged=false,dirty=false,guide=-1,audio=null,seating=null;
   function save(){
     if(!p)return;
     data.pose=pose.slice();
@@ -73,7 +77,7 @@
     }catch{/* Effects are optional on browsers without Web Audio. */}
   }
   function stop(){
-    drag=null;hold=null;clearTimeout(timer);
+    drag=null;hold=null;lampChanged=false;clearTimeout(timer);
   }
   function load(i,moon=false,saved,restore=false){
     stop();win=false;assist=false;newly=false;seating=null;guide=-1;
@@ -261,9 +265,17 @@
   });
   slider.addEventListener('input',()=>{
     if(win||p.axes!==3)return;
-    pose[2]=+slider.value;moved();
+    pose[2]=+slider.value;lampChanged=true;moved();
   });
-  slider.addEventListener('change',settle);
+  function releaseLamp(){
+    if(!lampChanged)return;
+    lampChanged=false;settle();
+  }
+  slider.addEventListener('change',releaseLamp);
+  // WebKit can fire input without change when the range track is tapped.
+  for(const event of ['touchend','touchcancel'])slider.addEventListener(event,e=>{
+    if(!e.targetTouches.length)releaseLamp();
+  },{passive:true});
   $('#reset').onclick=$('#again').onclick=()=>{load(p.index,p.moon);sound('page');};
   bulb.onclick=()=>{assist=!assist;updateGuidance();request();sound();};
   $('#prev').onclick=()=>{advance(-1);sound('page');};
@@ -338,7 +350,7 @@
     if(frame){cancelAnimationFrame(frame);frame=0;}
   }
   window.addEventListener('pagehide',suspend);
-  window.addEventListener('blur',()=>{if(drag||hold){stop();settle();}});
+  window.addEventListener('blur',()=>{if(drag||hold||lampChanged){stop();settle();}});
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden)suspend();else {resize();if(!win)settle();}
   });

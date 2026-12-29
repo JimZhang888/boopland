@@ -10,6 +10,10 @@
   --script: 'Kaiti SC', KaiTi, STKaiti, Georgia, serif;
   --top: max(8px, env(safe-area-inset-top));
 }
+/* KaiTi renders Cyrillic at full character width on some devices. */
+:root:is(:lang(ru), :lang(tr), :lang(fr), :lang(de), :lang(es), :lang(pt-BR)) {
+  --script: Georgia, serif;
+}
 body {
   margin: auto;
   height: 100vh;
@@ -111,6 +115,8 @@ svg {
 h1,
 h2 {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font: 700 clamp(21px, 2.1vw, 29px) / 1.17 var(--script);
   text-align: center;
   letter-spacing: 0.025em;
@@ -650,5 +656,6 @@ footer {
 
 @media (max-width: 480px) {
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(#stock small, #stats > *) { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
-  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { font-size: 15px; letter-spacing: normal; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+  :root:is(:lang(de), :lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { font-size: 15px; letter-spacing: normal; white-space: normal; }
 }
+:root:lang(vi) { --script: "Palatino Linotype", "Times New Roman", serif; }

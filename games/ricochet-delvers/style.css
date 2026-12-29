@@ -179,7 +179,7 @@ h1,h2,h3 {font-family:var(--hand);line-height:1.2;text-wrap:balance}
   [data-mode=welcome] .overlay {padding-bottom:max(14dvh,env(safe-area-inset-bottom))}
   [data-mode=welcome] .sheet h2 {order:0;font-size:clamp(15px,2.3dvh,20px)}
   .game-name,:lang(zh-CN) .game-name {order:1;font-size:clamp(31px,min(11vw,6.7dvh),65px);margin:10px 0 0}
-  .welcome-cover {position:static;transform:none;order:2;width:min(110%,49dvh);height:auto;min-height:46px}
+  .welcome-cover {position:static;transform:none;order:2;width:min(100%,49dvh);height:auto;min-height:46px}
   .sheet:has(.notice) .tagline {display:none}
   .sheet-body .tagline {order:3;font-size:clamp(15px,2.2dvh,20px)}
   .notice {order:4;font-size:13px}
@@ -386,3 +386,4 @@ h1,h2,h3 {font-family:var(--hand);line-height:1.2;text-wrap:balance}
   .result-art {height:70px;margin-bottom:9px}
   [data-mode=victory] .result-art .emblem {max-width:48px}
 }
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }

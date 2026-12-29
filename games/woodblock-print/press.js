@@ -137,5 +137,31 @@ const Press=(()=>{
     data.books[data.active]??=fresh(0);
     return data;
   }
-  return {names,keys,limit,clone,freeId,maxLayers,maxCuts,blocks,recipe,target,freePlate,fresh,draft,used,stamp,undo,inkMatch,weights,assess,validBook,slot,read};
+  // Merge previously unreadable scores, album entries and untouched books.
+  // A hidden draft sharing the current slot must survive a later retry.
+  function recover(data,prior){
+    for(const field of ['best','records']){
+      prior[field].forEach((n,i)=>{
+        if(n!=null && (data[field][i]==null || n>data[field][i]))data[field][i]=n;
+      });
+    }
+    let safe=true;
+    const known=new Set(data.album.map(book=>JSON.stringify(book)));
+    for(const item of prior.album){
+      const signature=JSON.stringify(item);
+      if(known.has(signature))continue;
+      if(data.album.length>=48){safe=false;continue;}
+      known.add(signature);
+      data.album.push(item);
+    }
+    for(const [id,book] of Object.entries(prior.books)){
+      if(!data.books[id]){data.books[id]=book;continue;}
+      const original=JSON.stringify(book);
+      if(original===JSON.stringify(data.books[id])||known.has(original))continue;
+      if(!book.layers.length&&book.mode!=='trial'&&original===JSON.stringify(fresh(book.index,book.mode)))continue;
+      safe=false;
+    }
+    return safe;
+  }
+  return {recover,names,keys,limit,clone,freeId,maxLayers,maxCuts,blocks,recipe,target,freePlate,fresh,draft,used,stamp,undo,inkMatch,weights,assess,validBook,slot,read};
 })();

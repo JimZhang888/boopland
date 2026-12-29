@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const localProgress = window.BooplandProgress({collection:{field:'photos', valid:s=>valid(s)}});
   const P=CottonPaint, $=id=>document.getElementById(id), canvas=$('art'),ctx=canvas.getContext('2d');
   const album=document.querySelector('dialog'), feed=window.BooplandFeed;
   const t=(key,values)=>BooplandI18n.t('cotton.'+key,values);
@@ -22,7 +23,7 @@
     tool:0,sweets:[],bites:[]
   });
   let storage,limited=false;
-  try{storage=feed?.storage??localStorage}catch{limited=true}
+  try{storage=feed?.storage??localProgress}catch{limited=true}
   let state=fresh(feed?.pick(animals)??0), photos=[],undo=[],drag=null;
   function valid(s){
     const int=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
@@ -39,7 +40,7 @@
     if(Array.isArray(data?.photos))photos=data.photos.filter(valid);
   }catch{ /* A broken draft can be replaced by the next gesture. */ }
   function save(){
-    if(storage)try{storage.setItem(key,JSON.stringify({state,photos}))}catch{limited=true}
+    if(storage)try{storage.setItem(key,JSON.stringify({state,photos}));limited=false;}catch{limited=true}
   }
   const cache=new Map();
   const palette=Array.from({length:4},(_,n)=>Array.from({length:6},(_,i)=>P.icon(n,i)));
@@ -161,7 +162,7 @@
       // Only draw cards that enter the visible portion of a long album.
       observer.observe(item);
     });
-    albumLabels();album.showModal();album.scrollTop=0;
+    albumLabels();album.showModal();album.scrollTop=0;$('photos').scrollTop=0;
   }
   const observer=new IntersectionObserver(entries=>{
     for(const ent of entries)if(ent.isIntersecting){
@@ -176,7 +177,7 @@
       item.firstChild.getContext('2d').drawImage(cache.get(id),0,0);
       observer.unobserve(item)
     }
-  },{root:album,rootMargin:'100px'});
+  },{root:$('photos'),rootMargin:'100px'});
   album.addEventListener('close',()=>{observer.disconnect();wake()});
   // After a swipe mobile browsers can suppress the next synthetic click.
   // Handle the actual touch release and ignore its duplicate backdrop click.
@@ -382,6 +383,7 @@
   canvas.addEventListener('pointermove',move);
   for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,up);
   canvas.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
     if(![' ','Enter'].includes(e.key)||e.repeat||drag)return;
     e.preventDefault();
     const rect=canvas.getBoundingClientRect(),idx=upcoming();

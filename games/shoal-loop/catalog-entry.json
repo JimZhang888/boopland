@@ -39,15 +39,15 @@
     },
     "vi": {
       "title": "Một lưới bắt hết",
-      "description": "Đoạt dây quanh một đám cá, tránh con cua và thả ra để kéo nó vào."
+      "description": "Kéo dây lưới bao quanh đàn cá, tránh cua đỏ rồi thả tay để thu lưới."
     },
     "tr": {
       "title": "Tek ağda hepsi",
-      "description": "İpi bir balık kümesinin etrafında döndür, yengeçlerden kaç ve onu çekmek için bırak."
+      "description": "Ağı balık sürüsünün çevresinde sürükle. Kırmızı yengeçleri dışarıda bırakıp ağı toplamak için parmağını kaldır."
     },
     "id": {
       "title": "Satu Jala",
-      "description": "Lipat tali di sekitar kolam, menghindari kepiting dan lepaskan untuk menariknya."
+      "description": "Seret tali jala mengelilingi kawanan ikan. Hindari kepiting merah, lalu lepas untuk menarik jala."
     },
     "zh-TW": {
       "title": "一網打盡",
@@ -55,11 +55,11 @@
     },
     "ru": {
       "title": "Всех в одну сеть",
-      "description": "Оберните веревку вокруг дна, уклоняйтесь от крабов и отпустите, чтобы затащить ее."
+      "description": "Обведи сетью стаю рыб, оставив красных крабов снаружи. Отпусти, чтобы вытянуть сеть."
     },
     "it": {
       "title": "Tutti nella rete",
-      "description": "Avvolgi la corda intorno a uno scoglio, schiva i granchi e rilasciala per riportarla in acqua."
+      "description": "Trascina la corda intorno al banco di pesci evitando i granchi rossi. Rilascia per tirare la rete."
     }
   }
 }

@@ -271,7 +271,9 @@
   function closeSheet() {view='';sheet.close();pauseIfNeeded();}
   function dismiss() {
     if(ended() && !review) return openSheet(game.won?'win':'loss');
-    closeSheet();focusMap();
+    closeSheet();
+    // Keep native dialog focus restoration when a toolbar button opened the sheet.
+    if(!document.activeElement?.matches("button, a, input, canvas")) focusMap();
   }
   function restart(level,resume=false) {
     stopWalk();stopPlay();review=solution=null;comparing=false;
@@ -377,10 +379,10 @@
   $('restart').onclick=()=>restart(game.level);
   $('mark').onclick=()=>{mark();focusMap();};
   $('audio').onclick=()=>{
-    prefs.muted=muted=!muted;if(muted) silence();book.save(game,solution);sync();paint();focusMap();
+    prefs.muted=muted=!muted;if(muted) silence();book.save(game,solution,'muted');sync();paint();focusMap();
   };
   $('aid').onclick=()=>{
-    prefs.aid=!prefs.aid;message=prefs.aid?'aidOn':'ready';book.save(game,solution);sync();paint();focusMap();
+    prefs.aid=!prefs.aid;message=prefs.aid?'aidOn':'ready';book.save(game,solution,'aid');sync();paint();focusMap();
   };
   $('ping').onclick=()=>{ping();if(!sheet.open) focusMap();};
 
@@ -389,7 +391,9 @@
     if(e.button || !e.isPrimary || blocked()) return;
     stopWalk();pointer=e;$('map').setPointerCapture(e.pointerId);
   };
-  $('map').onpointercancel=()=>pointer=null;
+  $('map').onpointercancel=$('map').onlostpointercapture=e=>{
+    if(pointer?.pointerId===e.pointerId) pointer=null;
+  };
   $('map').onpointerup=e=>{
     if(pointer?.pointerId!==e.pointerId) return;
     const dx=e.clientX-pointer.clientX,dy=e.clientY-pointer.clientY;
@@ -414,6 +418,7 @@
       if(!e.repeat && key==='p' && view==='pause') dismiss();
       return;
     }
+    if(key==='Escape') e.preventDefault();
     if(!e.repeat && (key==='t' || (key==='Escape' && review))) return enterReview();
     if(!e.repeat && (key==='p' || key==='Escape')) return openSheet('pause');
     if(review) return;
@@ -432,6 +437,13 @@
   window.addEventListener('blur',stopWalk);
   window.addEventListener('pagehide',()=>{stopWalk();stopPlay();silence();stopDrawing();});
   window.addEventListener('pageshow',()=>{pauseIfNeeded();paint();});
+  window.BooplandDay?.onChange(()=>{
+    if(!sheet.open||view!=='atlas'||tab!==2)return;
+    const choices=()=>document.querySelectorAll('#sheet button');
+    const focus=[...choices()].indexOf(document.activeElement);
+    updateSheet();
+    if(focus>=0)choices()[focus]?.focus();
+  });
   window.addEventListener('boopland:languagechange',()=>{sync();paint();});
   reduced.addEventListener('change',paint);
   new ResizeObserver(paint).observe($('map'));

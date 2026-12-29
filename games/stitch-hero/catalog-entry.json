@@ -39,15 +39,15 @@
     },
     "vi": {
       "title": "Hiệp sĩ ghép chiêu",
-      "description": "Đọc những cú đấm của mỗi con rối. Stitch kích hoạt các chuyển động để một khối bắn một cây kim và một cú đánh sửa lại khiên của anh."
+      "description": "Đỡ đòn thì phóng kim, kim trúng thì bù khiên. Xem trước các cú đấm của con rối và ghép hai nửa thẻ thành chiêu phản đòn."
     },
     "tr": {
       "title": "Hamle ustası",
-      "description": "Her kuklanın vuruşlarını oku. Stitch hareketleri tetikler böylece bir blok iğneyi ateşler ve bir vuruş kalkanı tamir eder."
+      "description": "Blokta iğne fırlat, isabette kalkan al. Kuklanın yumruklarını incele ve kartların iki yarısını birleştirerek karşılık ver."
     },
     "id": {
       "title": "Rangkai Jurus",
-      "description": "Bacalah pukulan masing-masing boneka. Stitch memicu gerakan jadi blok menembak jarum dan pukulan memperbaiki perisai Anda."
+      "description": "Tangkis untuk melempar jarum, lalu isi perisai jika kena. Amati urutan pukulan boneka dan gabungkan potongan kartu untuk menyusun serangan balik."
     },
     "zh-TW": {
       "title": "拼招小俠",
@@ -55,11 +55,11 @@
     },
     "ru": {
       "title": "Мастер приёмов",
-      "description": "Читайте удары каждой куклы. Стич запускает движения, так что блок стреляет иглой и удар исправляет ваш щит."
+      "description": "Блок выпускает иглу, попадание возвращает щит. Изучи удары куклы и подбери к каждому условию подходящий приём на второй половине карты."
     },
     "it": {
       "title": "Combina le mosse",
-      "description": "Leggi i pugni di ogni burattino. Stitch innesca mosse in modo che un blocco spara un ago e un colpo ripara il tuo scudo."
+      "description": "Para per lanciare un ago e recupera uno scudo se colpisci. Studia i pugni del fantoccio e unisci le metà delle carte per creare i contrattacchi."
     }
   }
 }

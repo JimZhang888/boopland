@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title data-i18n="pack.title">立体装箱大师</title>
-  <script src="../../game-loader.js?v=2" data-scripts="7" data-random-start></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="7" data-random-start></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="paper.css?v=21a0bce1522b">
 <div id="desk">
   <header>
     <a class="tool" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><i data-icon="back"></i><span data-i18n="common.back"></span></a>
@@ -26,7 +26,7 @@
         <span class="size"><i data-icon="cube"></i><b id="caseSize"></b></span>
       </div>
       <div id="stage">
-        <canvas id="scene" tabindex="0" data-i18n-label="pack.canvas"></canvas>
+        <canvas id="scene" tabindex="0" data-i18n-label="pack.canvas" data-drag-input="pointer"></canvas>
         <div id="confetti" aria-hidden="true"></div>
       </div>
       <div id="status" role="status"><span id="height"></span><span id="message"></span></div>
@@ -41,7 +41,7 @@
     </section>
     <section id="list">
       <div id="count"><i data-icon="list"></i><h2 data-i18n="pack.list"></h2><strong></strong></div>
-      <div id="tray"></div>
+      <div id="tray" data-drag-input="pointer"></div>
       <div id="selected"><b></b><span></span><small></small></div>
       <div id="axes">
         <button data-axis="x" data-i18n-label="pack.rx" data-i18n-title="pack.rx"><i data-icon="x"></i>X</button>
@@ -60,12 +60,12 @@
     <div id="actions"></div>
   </div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="words.js?v=40e9270b4431"></script>
 <script src="puzzle.js"></script>
 <script src="paper3d.js"></script>
 <script src="atelier.js"></script>
 <script src="scene.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=75fde3a2d012"></script>
 </body>
 </html>

@@ -244,7 +244,8 @@
         pieces[i] +
         warning +
         label +
-        q(x - 33, y - 32, 66, 64, 'transparent', 12, N) +
+        // Leave the lower edge of the wing above the core's touch target.
+        q(x - 33, y - (i === 1 ? 40 : 32), 66, 64, 'transparent', 12, N) +
         (i === 0 ? q(105, 207, 57, 48, 'transparent', 10, N) : '');
       return hit(i, art, partName(i) + ' ' + n);
     };
@@ -527,7 +528,19 @@
     return { hp: parseInt(code[1], 16), blocks: +code[2], route };
   }
   view.creator = {
-    height: 295,
+    control(s, key, label) {
+      const i = +key, word = k => label('heart', k);
+      if (i >= 90) return [word(i - 90) + ' · ' + (i === 90 ? s.hp : s.blocks)];
+      const index = Math.floor(i / 10), row = s.route[index], j = i % 10;
+      const part = n => n === 1 ? tr('wing') : n === 2 ? tr('tail') : tr('safe');
+      const name = j === 0 ? tr('core') + ' ' + row[0]
+        : j === 1 ? word(row[1] + 1)
+        : j < 7 ? word(4) + ' ' + (j - 1) + ' · ' + part(+row[2][j - 2])
+        : part(j - 6) + ' · ' + word(5) + ' ' + row[j - 4];
+      return [(index + 1) + ' · ' + name];
+    },
+    metric: 'hp',
+    height: 303,
     code: s => 'D' + s.hp.toString(16) + s.blocks + s.route.map(a => a.join('')).join(''),
     decode(code) {
       const row = forgeRow(makeRoute(code)),
@@ -539,7 +552,8 @@
       if (/^D[4-9a-c][0-2](?:[3-5][12][0-2]{5}[2-4]{2}[12]{2}[2-6]){2}$/.test(code)) return makeRoute(code);
     },
     check(s) {
-      return plan(start(forgeRow(s))).path?.length || 0;
+      const result = plan(start(forgeRow(s)));
+      return result.path ? Math.floor((result.value + 99) / 1000) : 0;
     },
     toggle(s, k) {
       k = +k;

@@ -5,6 +5,8 @@
  const {defs,colors,icon}=Tin;
  const T=(key,args)=>BooplandI18n.t('windup.'+key,args);
  const dialog=document.querySelector('dialog'),sets=['duck','crab','frog','bear','fox'],locks=[0,0,1,3,5];
+ if(!window.BooplandProgress)return;
+ const localProgress=window.BooplandProgress({scores:{best:'min'}});
  const key='boopland-windup-v1';
  const xy=p=>[p%7*100+50,Math.floor(p/7)*100+50];
  const path=(a,b)=>'M'+xy(a)+' L'+xy(b);
@@ -18,13 +20,13 @@
  const wins=()=>best.filter(Boolean).length;
  const unlocked=k=>sets.includes(k)&&wins()>=locks[sets.indexOf(k)];
  function save(){
-   try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({best,level:s.level,team:s.types.slice(0,3),log:log.map(r=>r.order),blue,focus}));}catch{}
+   try{(window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify({best,level:s.level,team:s.types.slice(0,3),log:log.map(r=>r.order),blue,focus}));}catch{}
  }
  function restore(){
    try{
-     const d=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
-     if(!d||!Array.isArray(d.best)||d.best.length!==8||!d.best.every(n=>OK(n,8)))return;
-     best=d.best;
+     const d=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(key));
+     if(!Array.isArray(d?.best))return;
+     best=best.map((v,i)=>OK(d.best[i],8)?d.best[i]:v);
      if(!OK(d.level,7)||!Array.isArray(d.team)||d.team.length!==3||!d.team.every(unlocked)||!Array.isArray(d.log)||d.log.length>8)return;
      let game=start(d.level,d.team),rows=[];
      for(const order of d.log){
@@ -185,6 +187,9 @@
    if(f.pick!==-1)return f.pick<3?'gotBlue':'gotRed';
    return f.hit.length?'hit':'';
  }
+ let away=false;
+ window.addEventListener('blur',()=>{away=true});
+ window.addEventListener('focus',()=>{away=false});
  function animate(row,replay=false){
    const id=++movie;
    busy=true;playing=row;hud();
@@ -209,7 +214,7 @@
    pending=finish;
    function tick(now){
      if(id!==movie||!busy)return;
-     if(document.hidden){prevTime=null;requestAnimationFrame(tick);return;}
+     if(away||document.hidden){prevTime=null;requestAnimationFrame(tick);return;}
      if(prevTime)elapsed+=Math.min(now-prevTime,55);
      prevTime=now;
      const frame=frames[index],prev=frames[index-1]||row.state;

@@ -1,7 +1,7 @@
 {
   "order": 94,
   "title": "晴雨花铺",
-  "description": "经营街角花铺的七天。看晴雨备花，按订单扎束，赶在花谢前把生意做好。",
+  "description": "看晴雨备花，按客人喜好扎束。赶在花谢前接好订单，扩建你的四季花铺。",
   "category": "策略",
   "path": "./games/weather-florist/index.html",
   "cover": "./games/weather-florist/cover-art-v2.webp",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "晴雨花铺",
-      "description": "经营街角花铺的七天。看晴雨备花，按订单扎束，赶在花谢前把生意做好。"
+      "description": "看晴雨备花，按客人喜好扎束。赶在花谢前接好订单，扩建你的四季花铺。"
     },
     "en": {
       "title": "Rain or Shine Florist",
-      "description": "Run a corner flower shop for seven days. Read the weather, stock fresh stems and fill orders before the flowers wilt."
+      "description": "Stock up for the weather and tailor bouquets to each order. Grow your shop through four seasons."
     },
     "ja": {
       "title": "晴雨の花屋",
-      "description": "街角の花屋を営む7日間。空模様を読み、花を仕入れ、しおれる前に注文の花束を届けよう。"
+      "description": "空模様を読んで花を仕入れ、好みに合わせて花束を。四季を通して花屋を育てよう。"
     },
     "ko": {
       "title": "맑음비 꽃집",
-      "description": "일주일 동안 골목 꽃집을 운영하세요. 날씨에 맞춰 꽃을 들이고 시들기 전에 주문받은 꽃다발을 만드세요."
+      "description": "날씨에 맞춰 꽃을 들이고 손님 취향에 따라 꽃다발을 묶어 사계절 꽃집을 키워 보세요."
     },
     "fr": {
       "title": "Fleurs de saison",
-      "description": "Tenez une boutique de fleurs pendant sept jours. Suivez la météo et composez vos bouquets avant que les fleurs ne fanent."
+      "description": "Adaptez vos achats à la météo et vos bouquets aux goûts des clients. Faites grandir votre boutique au fil des saisons."
     },
     "de": {
       "title": "Blumen bei jedem Wetter",
-      "description": "Führe sieben Tage lang einen Blumenladen. Plane deinen Einkauf nach dem Wetter und binde die Sträuße, bevor die Blumen verwelken."
+      "description": "Kaufe nach Wetterlage ein und binde Wunschsträuße. Baue deinen Laden über vier Jahreszeiten aus."
     },
     "es": {
       "title": "Flores entre sol y lluvia",
-      "description": "Lleva una floristería de barrio durante siete días. Compra según el tiempo y prepara los ramos antes de que se marchiten."
+      "description": "Compra según el tiempo y prepara ramos al gusto de tus clientes. Haz crecer tu floristería en cuatro estaciones."
     },
     "pt-BR": {
       "title": "Floricultura Sol e Chuva",
-      "description": "Cuide de uma floricultura de bairro por sete dias. Compre conforme o clima e monte os buquês antes que as flores murchem."
+      "description": "Compre de acordo com o tempo e monte buquês ao gosto dos clientes. Expanda sua floricultura ao longo das quatro estações."
     },
     "vi": {
       "title": "Tiệm hoa nắng mưa",
-      "description": "Để sẵn sàng cho thời tiết và dệt hoa theo từng đơn hàng. Tăng trưởng cửa hàng của anh qua bốn mùa."
+      "description": "Xem dự báo để nhập hoa, bó theo sở thích từng khách. Giao đơn trước khi hoa héo và mở rộng tiệm hoa suốt bốn mùa."
     },
     "tr": {
       "title": "Dört mevsim çiçekçi",
-      "description": "Havaya göre stok yapın ve her sipariş için buketler hazırlayın. Dört mevsim boyunca dükkanını büyüt."
+      "description": "Havaya göre çiçek al ve müşterilerin sevdiği buketleri hazırla. Çiçekler solmadan siparişleri tamamlayıp dört mevsim boyunca dükkânını büyüt."
     },
     "id": {
       "title": "Toko Bunga Segala Cuaca",
-      "description": "Stok untuk cuaca dan menyesuaikan buket untuk setiap pesanan. Perbanyak tokomu selama empat musim."
+      "description": "Siapkan stok bunga sesuai cuaca dan rangkai buket sesuai selera pelanggan. Penuhi pesanan sebelum bunga layu dan kembangkan tokomu selama empat musim."
     },
     "zh-TW": {
       "title": "晴雨花鋪",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Цветы в любую погоду",
-      "description": "Запас для погоды и шить букеты для каждого заказа. Растите свой магазин через четыре сезона."
+      "description": "Закупайте цветы с оглядкой на погоду и собирайте букеты по вкусу клиентов. Выполняйте заказы, пока цветы не завяли, и расширяйте лавку все четыре сезона."
     },
     "it": {
       "title": "Fiori con sole e pioggia",
-      "description": "Fai scorta per il tempo e personalizza i bouquet per ogni ordine. Fai crescere il tuo negozio attraverso quattro stagioni."
+      "description": "Segui il meteo per le scorte e prepara i mazzi su misura. Evadi gli ordini prima che i fiori appassiscano e amplia la bottega in quattro stagioni."
     }
   }
 }

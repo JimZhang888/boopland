@@ -26,8 +26,8 @@ test('static translated text and all local entry resources exist without modules
     assert.ok(!/^https?:|^\//.test(match[1]), match[1]);
     assert.ok(fs.existsSync(path.resolve(__dirname, match[1].split('?')[0])), match[1]);
   }
-  assert.equal((html.match(/src="\.\.\/\.\.\/analytics\.js"/g) || []).length, 1);
-  assert.equal((html.match(/src="\.\.\/\.\.\/i18n\.js"/g) || []).length, 1);
+  assert.equal((html.match(/src="\.\.\/\.\.\/analytics\.js(?:\?v=[\w.-]+)?"/g) || []).length, 1);
+  assert.equal((html.match(/src="\.\.\/\.\.\/i18n\.js(?:\?v=[\w.-]+)?"/g) || []).length, 1);
   assert.ok(html.includes('data-i18n="common.back"'));
   for (const name of ['engine.js', 'game.js', 'translations.js', 'strategy.js', 'deals.js']) {
     const js = fs.readFileSync(path.join(__dirname, name), 'utf8');

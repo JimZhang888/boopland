@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const $ = id => document.getElementById(id);
   const G = Tangram, I = BooplandI18n, t = (key, params) => I.t('tangram.'+key,params);
   const svgNS='http://www.w3.org/2000/svg';
@@ -67,7 +68,7 @@
   const freeScene={key:'free',tiles:[],outline:[],bounds:{l:0,t:0,w:6,h:6}};
   let volatile=false;
   function read(key){
-    try{return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))}
+    try{return JSON.parse(pageStorage().getItem(key))}
     catch(e){if(!(e instanceof SyntaxError))volatile=true;return null}
   }
   function valid(arr){
@@ -106,9 +107,10 @@
   function save(){
     storeDraft();
     try{
-      (window.BooplandFeed?.storage ?? localStorage).setItem(book,JSON.stringify([...done]));
+      pageStorage().setItem(book,JSON.stringify([...done]));
       const run=challenge()&&!ended&&!celebrating?{moves,pieces}:null;
-      (window.BooplandFeed?.storage ?? localStorage).setItem(saveKey,JSON.stringify({drafts,best,archive,works,current,mode,run}));
+      pageStorage().setItem(saveKey,JSON.stringify({drafts,best,archive,works,current,mode,run}));
+      volatile=false;
     }catch{volatile=true}
     $('collection').classList.toggle('offline',volatile);
   }
@@ -280,8 +282,9 @@
     $('hint').hidden=free();$('save').hidden=!free();
     $('hint').disabled=ended;
     $('hint').querySelector('span').textContent=celebrating?t('win'):challenge()?moves+' / 9':t('hint')+(hint?' '+hint.level+'/3':'');
+    $('hint').querySelector('use').setAttribute('href',celebrating||challenge()?'#i-challenge':'#i-hint');
     $('hint').title=celebrating?t('win'):challenge()?t('challenge'):t('hint');
-    $('hint').setAttribute('aria-label',$('hint').title);
+    $('hint').setAttribute('aria-label',$('hint').title+(challenge()&&!celebrating?' · '+moves+' / 9':''));
     let msg=p?t('selected',{piece:t(kind[selected])}):t('drag'),warn=false;
     if(free())msg=t('draw',{n:pieces.filter(inFrame).length});
     if(challenge())msg=t('budget',{n:9-moves});
@@ -398,6 +401,17 @@
     }
     renderOverlay();updateStatus();
   }
+  function finishMove(p,original,repeat=false){
+    // Dropping back on the same magnet shouldn't consume a move or an undo.
+    if(p.space===original.space && Math.hypot(p.x-original.x,p.y-original.y)<1e-7){
+      Object.assign(p,original);drawPiece(p);updateScore();return;
+    }
+    if(!repeat){
+      const now={...p};
+      Object.assign(p,original);remember();Object.assign(p,now);
+    }
+    drawPiece(p);commit(original.space==='target'||p.space==='target');
+  }
   function rotateOrFlip(command){
     if(selected<0||busy()||gesture||ended||celebrating)return;
     const p=pieces[selected];
@@ -464,9 +478,7 @@
     finishGesture();
     if(moved<4&&!empty)return;
     if(moved<4){setPos(p,x,y);limit(p);snap(p,.32);drawPiece(p)}
-    const now={...p};
-    Object.assign(p,original);remember();Object.assign(p,now);
-    commit(original.space==='target'||now.space==='target');
+    finishMove(p,original);
   });
   for(const type of ['pointercancel','lostpointercapture'])board.addEventListener(type,e=>{
     if(gesture?.pointer===e.pointerId)cancelGesture();
@@ -491,17 +503,22 @@
   const arrows=['ArrowLeft','ArrowUp','ArrowDown','ArrowRight','Enter','Escape'];
   const shifts=[[-1,0],[0,-1],[0,1],[1,0]];
   function nudge(i,step=1,repeat=false){
-    if(i===5){$('pad').hidden=true;return}
+    if(i===5){
+      if(!$('pad').hidden){
+        $('pad').hidden=true;$('adjust').setAttribute('aria-expanded','false');
+        $('adjust').focus({preventScroll:true});
+      }
+      return;
+    }
     if(selected<0||gesture||busy()||celebrating||ended)return;
-    if(!repeat)remember();
-    const p=pieces[selected],[x,y]=pos(p),cost=p.space==='target';
+    const p=pieces[selected],[x,y]=pos(p),original={...p};
     snapped=false;
     if(i===4)snap(p,.45);
     else{
       const [dx,dy]=shifts[i];setPos(p,x+step*dx,y+step*dy);limit(p);
       if(!free())snap(p,.49/layout.unit);
     }
-    drawPiece(p);commit(cost||p.space==='target');
+    finishMove(p,original,repeat);
   }
   $('adjust').onclick=()=>{
     if(gesture)return;
@@ -520,12 +537,14 @@
     if(e.key==='Escape'&&gesture){cancelGesture();return}
     if(gesture)return;
     const key=e.key.toLowerCase();
-    if(key==='z')$('quality-undo').click();
+    if(key==='z'&&!e.repeat)$('quality-undo').click();
     if(selected<0)return;
     if(arrows.includes(e.key)&&(e.key!=='Enter'||e.target.closest('.tan'))){
-      e.preventDefault();nudge(arrows.indexOf(e.key),e.shiftKey?5:1,e.repeat);
+      e.preventDefault();
+      if(!e.repeat||!challenge())nudge(arrows.indexOf(e.key),e.shiftKey?5:1,e.repeat);
     }else if(['q','e','f'].includes(key)){
-      e.preventDefault();rotateOrFlip({q:'left',e:'right',f:'flip'}[key]);
+      e.preventDefault();
+      if(!e.repeat||!challenge())rotateOrFlip({q:'left',e:'right',f:'flip'}[key]);
     }
   });
   const compact=matchMedia('(max-width:920px),(max-height:525px)');
@@ -555,7 +574,9 @@
     const content=$('dialog-content');
     $('dialog-actions').replaceChildren();
     const heading=key=>'<h2 id="dialog-title">'+t(key)+'</h2>';
-    const para=k=>'<p>'+t(k)+'</p>';
+    const para=k=>k==='ruleFree' && window.BooplandFeed
+      ? '<p>'+t('sessionFree')+'</p><p>'+window.BooplandFeed.saveNote+'</p>'
+      : '<p>'+t(k)+'</p>';
     const replay=()=>start(current,mode,true);
     const back=()=>start(current);
     const collection=()=>openDialog('collection');
@@ -647,7 +668,7 @@
   }
   function openDialog(type){
     cancelGesture();$('pad').hidden=true;
-    dialogType=type;renderDialog();if(!dialog.open)dialog.showModal();
+    dialogType=type;renderDialog();if(!dialog.open){dialog.showModal();dialog.scrollTop=0;}
   }
   $('help').onclick=()=>openDialog('help');$('reset').onclick=()=>openDialog('reset');
   $('pause').onclick=()=>openDialog('pause');$('hint').onclick=nextHint;
@@ -656,7 +677,12 @@
   $('collection').onclick=()=>openDialog('collection');
   $('save').onclick=()=>{
     if(gesture||!free())return;
-    if(!validWork(pieces)||works.length>=24)return openDialog('invalid');
+    if(!validWork(pieces))return openDialog('invalid');
+    // Keep colours in the comparison. Swapping equal triangles is a new drawing.
+    const shapes=pieces.map(p=>G.signature(G.polygon(p)));
+    const existing=works.findIndex(arr=>arr.every((p,i)=>G.signature(G.polygon(p))===shapes[i]));
+    if(existing>=0){galleryIndex=existing;return openDialog('work')}
+    if(works.length>=24)return openDialog('invalid');
     works.unshift(clone(pieces));galleryIndex=0;save();openDialog('work');
   };
   dialog.querySelector('.dialog-x').onclick=close;

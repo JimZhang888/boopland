@@ -122,7 +122,7 @@ softPlay((ui) => {
     }
     return flight;
   }
-  function harvest(s, i) {
+  function harvestGroup(s, i) {
     let group = new Set([i]),
       k = s.a[i];
     if (!s.a.includes(-1))
@@ -130,13 +130,17 @@ softPlay((ui) => {
         if (v === k) group.add(j);
       });
     else for (let j of group) for (let n of neighbors(j)) if (s.a[n] === k) group.add(n);
+    return { group, k, points: group.size ** 2 * 5 * (1 + Math.floor(k / 3)) };
+  }
+  function harvest(s, i) {
+    const { group, k, points } = harvestGroup(s, i);
     for (let j of group) {
       s.harvest.push({ j, k });
       s.a[j] = -1;
       burst(X(j), Y(j), caps[k], 4);
     }
     s.p = 0;
-    gain(group.size ** 2 * 5 * (1 + Math.floor(k / 3)), X(i), Y(i));
+    gain(points, X(i), Y(i));
     tell('harvest', { n: group.size });
   }
   function step(s, dt) {
@@ -161,7 +165,7 @@ softPlay((ui) => {
     }
     for (let j of touched) {
       let k = s.a[j],
-        newKind = ui.collect(k);
+        newKind = ui.collect(k) && k >= 3;
       if (newKind) tell('fresh', { n: count() }, 2);
       gain(4 + Math.floor(k / 3) * 10, newKind ? X(j) : null, Y(j) - 14);
       burst(X(j), Y(j), caps[k], k >= 3 ? 10 : 4);
@@ -224,6 +228,11 @@ softPlay((ui) => {
           line(X(i), Y(i), X(j), Y(j), '#745637', 2, [4, 5]);
           oval(X(j), Y(j), 31, 30, null, caps[s.seed], 2.7);
         }
+      } else if (i >= 0) {
+        for (const j of harvestGroup(s, i).group) {
+          oval(X(j), Y(j) + 2, 32, 33, null, '#fff9d5', 6);
+          oval(X(j), Y(j) + 2, 32, 33, null, '#407354', 3);
+        }
       }
     }
     for (let { i, j, k } of s.flight) {
@@ -264,6 +273,8 @@ softPlay((ui) => {
     }
     return best;
   }
+  const cell = i => Number.isInteger(i) && i >= 0 && i < 30;
+  const crop = p => p && cell(p.j) && Number.isInteger(p.k) && p.k >= 0 && p.k <= 9;
   const active = (s) => !!(s.flight.length || s.growing.length || s.harvest.length);
   return {
     height: 530,
@@ -271,7 +282,17 @@ softPlay((ui) => {
     active,
     step,
     draw,
-    valid: (s) => s.a?.length === 30 && Array.isArray(s.flight),
+    valid: (s) => Array.isArray(s.a) && s.a.length === 30 && s.a.every(k => Number.isInteger(k) && k >= -1 && k <= 9) &&
+      Array.isArray(s.flight) && s.flight.every(b => crop(b) && cell(b.i)) &&
+      Array.isArray(s.growing) && s.growing.every(cell) && Array.isArray(s.harvest) && s.harvest.every(crop) &&
+      [0,1,2].includes(s.seed) && Number.isFinite(s.p),
+    preview(s, { x, y }) {
+      if (active(s)) return '';
+      const i = target(x, y);
+      if (i < 0 || s.a[i] < 0) return '';
+      const { group, points } = harvestGroup(s, i);
+      return t('pickValue', { n: group.size, v: points });
+    },
     tap(s, x, y) {
       if (active(s)) return;
       let i = target(x, y);

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="title">口袋水族馆</title>
-<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="6"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=14c66e90c2a1">
 <main>
 <header>
   <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="M11 5 4 12l7 7M5 12q7 -1 15 0"/></svg></a>
@@ -19,7 +19,7 @@
   <button data-do="help" data-i18n-label="help" data-i18n-title="help">?</button>
 </header>
 <section id="glass">
-  <canvas id="tank" data-i18n-label="touch" role="img"></canvas>
+  <canvas id="tank" data-drag-input="pointer" data-i18n-label="touch" role="img"></canvas>
   <button id="label" data-do="build"></button>
   <button id="count" data-do="fish"></button>
   <button id="cancel" data-do="cancel" hidden data-i18n="cancel"></button>
@@ -41,14 +41,15 @@
   <header>
     <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="M11 5 4 12l7 7M5 12q7 -1 15 0"/></svg></a>
     <h2 id="heading"></h2>
-    <button data-do="close" data-i18n-label="close">×</button>
+    <button autofocus data-do="close" data-i18n-label="close">×</button>
   </header>
   <article></article><div id="note" role="status"></div><nav></nav>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="words.js?v=922ffb0e9abf"></script>
 <script src="model.js"></script>
 <script src="tank.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=6a61c18a20fb"></script>
 </body>
 </html>

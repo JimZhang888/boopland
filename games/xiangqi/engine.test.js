@@ -129,6 +129,9 @@ test('check must be answered; unrelated moves are rejected without mutating stat
 test('rook, cannon and pawn lessons each have a real one-move mate',()=>{
   for(const [id,from,to] of [['rook',i(0,1),i(0,0)],['cannon',i(0,3),i(4,3)],['pawns',i(4,2),i(4,1)]]) {
     const s=E.scenario(id);assert(!E.inCheck(s.board,'b'));assert(!E.status(s).over);
+    const lesson=S.create(id);
+    assert.deepEqual(S.hint(lesson),{from,to});
+    assert.equal(lesson.moves.length,0);
     assert.deepEqual(E.status(E.play(s,{from,to})),{over:true,winner:'r',reason:'mate'});
   }
 });

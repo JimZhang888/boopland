@@ -198,13 +198,13 @@ h1::after, .result-banner::after { transform: scaleX(-1) }
 .notice { text-align: center; color: var(--muted); border-top: 1px dashed var(--line); font-size: 13px; line-height: 1.5; padding-top: var(--gap) }
 
 /* Field guide, equipment sheets and the expedition log */
-dialog {
+dialog {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   width: min(680px, 96vw); max-width: none; padding: 0; color: var(--ink);
-  max-height: calc(100dvh - 16px); box-shadow: 1px 5px 0 #775d3824, 0 17px 70px #3929102e;
+  max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); box-shadow: 1px 5px 0 #775d3824, 0 17px 70px #3929102e;
 }
 dialog[data-kind="guide"] { width: min(800px,96vw) }
 dialog::backdrop { background: #38423061; backdrop-filter: blur(5px) }
-.modal-shell { display: flex; flex-direction: column; max-height: calc(100dvh - 20px); padding: 0 22px }
+.modal-shell { display: flex; flex-direction: column; max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding: 0 22px }
 .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 15px 0 12px; border-bottom: 1px dashed var(--line); flex: none }
 #modalTitle { font-size: 26px; overflow-wrap: anywhere }
 [data-kind="guide"] #modalTitle { font-size: 32px; letter-spacing: .04em }
@@ -530,3 +530,7 @@ dialog::backdrop { background: #38423061; backdrop-filter: blur(5px) }
 }
 
 .modal-shell .modal-back { display:flex; align-items:center; min-height:36px; padding-block:3px; }
+:root:lang(vi) { --serif: "Palatino Linotype", "Times New Roman", serif; }
+
+dialog[open] { max-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px); }
+@media(min-width:540px) and (max-height:520px){ :root:lang(ru) .selection-tools #rotate {padding-inline:0} }

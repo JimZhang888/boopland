@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const localProgress = window.BooplandProgress({collection:{field:'library', limit:12, valid:r=>valid(r)}});
   const $ = s => document.querySelector(s);
   const T = (key,values) => window.BooplandI18n.t('slime-lab.'+key,values);
   const art = SlimeArt;
@@ -23,7 +24,7 @@
       r.bits.every(b=>b && ['x','y','tx','ty','a','r','type'].every(k=>Number.isFinite(b[k])&&Math.abs(b[k])<200) && b.r>0 && b.r<15);
   }
   try {
-    store = window.BooplandFeed?.storage ?? localStorage;
+    store = window.BooplandFeed?.storage ?? localProgress;
     const data = JSON.parse(store.getItem(key));
     if(data){
       if(Array.isArray(data.library))library=data.library.filter(valid).slice(0,12);
@@ -37,9 +38,9 @@
       }
     }
   } catch { quiet=true; }
-  function persist(){
+  function persist(setting){
     try {
-      store.setItem(key,JSON.stringify({recipe,library,stage,drops,charm,sound,popped}));
+      store.setItem(key,JSON.stringify({recipe,library,stage,drops,charm,sound,popped}),setting);quiet=false;
     } catch { quiet=true; }
   }
   const note=()=>window.BooplandFeed?.saveNote || (quiet?T('temporary'):'');
@@ -105,7 +106,7 @@
     b.title=text; b.setAttribute('aria-label',text);
   }
   function refresh(){
-    idleSince=performance.now();
+    idleSince=performance.now();wake();
     $('main').dataset.step=stage;
     $('main').classList.toggle('free',stage===4);
     $('#actions').hidden=stage!==4;
@@ -147,7 +148,7 @@
   }
   $('#collection').onclick=()=>{cancel();gallery();dialog.showModal();};
   $('#close').onclick=()=>dialog.close();
-  $('#sound').onclick=()=>{ sound=!sound; if(sound)ping('pop'); else audio?.suspend().catch(()=>{}); refresh();persist(); };
+  $('#sound').onclick=()=>{ sound=!sound; if(sound)ping('pop'); else audio?.suspend().catch(()=>{}); refresh();persist('sound'); };
   $('#save').onclick=()=>{ save();ping('sprinkle'); };
   $('#blow').onclick=()=>{ inflate();ping('stretch');persist(); };
   $('#again').onclick=()=>{ reset(fresh((recipe.color+1)%art.count),0);ping('spring'); };
@@ -225,7 +226,7 @@
     if(drag||hypot(p.x/158,p.y/119)>1.02)return;
     idleSince=performance.now();
     const {x,y}=p;
-    drag={id,x,y,sx:x,sy:y,reach:0,travel:0,dist:0,step:stage};
+    drag={id,x,y,sx:x,sy:y,reach:0,travel:0,dist:0,step:stage};wake();
     fx.gx=x;fx.gy=y;fx.squeeze=true;vw=-1.7;
     if(stage===0){
       scatter(x,y);
@@ -299,6 +300,7 @@
   canvas.onpointerup=e=>{if(drag?.id===e.pointerId){move(pos(e));up();}};
   canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(drag?.id===e.pointerId){cancel();meter();persist();}};
   canvas.onkeydown=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
     if(!['Enter',' '].includes(e.key)||e.repeat||drag)return;
     e.preventDefault();
     const target=fx.bubbles.find(b=>!b.pop);
@@ -328,12 +330,21 @@
       if(b)fx.guide=[b.x+pulse*11,b.y-pulse*15,alpha];
     }
   }
-  function animate(now){
+  let idleTimer=0;
+  function wake(){
+    if(raf||document.hidden||dialog.open)return;
+    if(idleTimer){clearTimeout(idleTimer);idleTimer=0;}
     raf=requestAnimationFrame(animate);
-    if(dialog.open)return;
+  }
+  function animate(now){
+    raf=0;
+    if(dialog.open||document.hidden)return;
     const running=drag||fx.dents.length||fx.flecks.length||Math.abs(vx)+Math.abs(vy)+Math.abs(vw)>.03||fx.bubbles.some(b=>b.age<.5);
-    if(!running && now-last<65)return;
-    if(!running && reduced.matches && loading===0)return;
+    if(!running&&reduced.matches&&loading===0)return;
+    if(!running&&!reduced.matches&&now-last<65){
+      idleTimer=setTimeout(wake,Math.max(1,65-(now-last)));
+      return;
+    }
     const dt=limit((now-last)/1000,.001,.05);last=now;loading=0;
     if(!reduced.matches)fx.t+=dt;
     const n=Math.ceil(dt*120),t=dt/n;
@@ -354,12 +365,18 @@
       b.size=1-Math.exp(-age*10)*cos(age*15)+.024*sin(fx.t*3+b.x);
     }
     guide(now); render();
+    if(running)wake();
+    else if(!reduced.matches)idleTimer=setTimeout(wake,60);
   }
   function suspend(){
-    cancel();persist();audio?.suspend().catch(()=>{});cancelAnimationFrame(raf);
+    cancel();persist();audio?.suspend().catch(()=>{});cancelAnimationFrame(raf);raf=0;clearTimeout(idleTimer);
   }
-  function resume(){ cancelAnimationFrame(raf);last=performance.now();loading=1;raf=requestAnimationFrame(animate); }
+  function resume(){last=performance.now();loading=1;wake();}
+  dialog.addEventListener('close',resume);
+  reduced.addEventListener('change',resume);
   document.addEventListener('visibilitychange',()=>document.hidden?suspend():resume());
+  window.addEventListener('blur',suspend);
+  window.addEventListener('focus',resume);
   window.addEventListener('pagehide',suspend);
   window.addEventListener('pageshow',resume);
   window.addEventListener('boopland:languagechange',()=>{refresh(); if(dialog.open)gallery(); if(noticeKey)flash(noticeKey);});

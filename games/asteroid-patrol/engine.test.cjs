@@ -346,8 +346,8 @@ test('entry is static, resource paths exist, shared scripts appear exactly once'
   for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     assert.ok(!/^https?:|^\//.test(m[1]), m[1]); assert.ok(fs.existsSync(path.resolve(__dirname,m[1].split(/[?#]/)[0])),m[1]);
   }
-  assert.equal((html.match(/src="\.\.\/\.\.\/i18n.js"/g)||[]).length,1);
-  assert.equal((html.match(/src="\.\.\/\.\.\/analytics.js"/g)||[]).length,1);
+  assert.equal((html.match(/src="\.\.\/\.\.\/i18n\.js(?:\?v=[\w.-]+)?"/g)||[]).length,1);
+  assert.equal((html.match(/src="\.\.\/\.\.\/analytics\.js(?:\?v=[\w.-]+)?"/g)||[]).length,1);
   assert.ok(!/fetch\s*\(|type="module"/.test(html+fs.readFileSync(path.join(__dirname,'game.js'),'utf8')));
 });
 test('assisted flight brakes on hold, accelerates on drag, coasts on release, and respects range', () => {

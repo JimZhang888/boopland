@@ -160,7 +160,7 @@ kbd { color:#877b67; font:12px/1.2 "Segoe UI",sans-serif }
 .is-running #play i { clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%) }
 footer { grid-area:foot; color:var(--muted); font-size:12px; padding:1px 5px }
 .save-failed #save-label { color:#9c3f25 }
-dialog { width:min(92vw,480px); max-height:90dvh; border:1px solid var(--edge); border-radius:18px; padding:18px 22px 10px; color:var(--ink); box-shadow:0 12px 40px #3a2a1c3b }
+dialog { width:min(92vw,480px); max-height:min(90dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)); border:1px solid var(--edge); border-radius:18px; padding:18px 22px 10px; color:var(--ink); box-shadow:0 12px 40px #3a2a1c3b }
 dialog[open] { display:flex; flex-direction:column; gap:12px }
 .dialog-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px dashed var(--line); padding-bottom:8px }
 .dialog-heading h2 { font-size:22px }
@@ -349,7 +349,13 @@ dialog[open] { display:flex; flex-direction:column; gap:12px }
   #palette { gap:3px }
   .swatch { min-height:21px; min-width:21px }
   #play { width:86px }
-  dialog[open] { padding:6px 14px; gap:5px; max-height:96dvh }
+  dialog[open] { padding:6px 14px; gap:5px; max-height:min(96dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) }
+  dialog[data-mode="complete"] #dialog-body {
+    display:grid; grid-template-columns:82px minmax(0,1fr); gap:26px; align-items:center;
+    padding:8px 10px;
+  }
+  .completion-art { width:80px; font-size:80px; margin:0 }
+  .completion-art .sample { right:-10px }
   .dialog-heading { padding:0 }
 }
 @media (max-height:550px) and (max-width:700px) and (min-width:480px) {
@@ -385,3 +391,4 @@ dialog[open] { display:flex; flex-direction:column; gap:12px }
   * { transition:none!important }
   button:enabled:hover,button:enabled:active { transform:none }
 }
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }

@@ -123,6 +123,10 @@
     if (!el || e.button || !e.isPrimary || board.getAttribute('aria-busy') === 'true') return;
     sliding = {
       id: e.pointerId,
+      button: el,
+      x: e.clientX,
+      y: e.clientY,
+      moved: false,
       last: +el.dataset.choice,
       matrix: el.ownerSVGElement.getScreenCTM().inverse(),
     };
@@ -135,6 +139,7 @@
       m = y * 5 + x;
     if (x < 0 || x > 4 || y < 0 || y > 2 || m === sliding.last) return;
     board.setPointerCapture(e.pointerId);
+    sliding.moved = true;
     sliding.last = m;
     board
       .querySelector('[data-choice="' + m + '"]')
@@ -144,7 +149,15 @@
     window.addEventListener(
       t,
       (e) => {
-        if (e.pointerId === sliding?.id) sliding = null;
+        if (e.pointerId !== sliding?.id) return;
+        const press = sliding;
+        sliding = null;
+        // Previewing a new square replaces the SVG during the gesture. The
+        // board owns touch taps too, so a fast swipe cannot swallow Confirm.
+        if (t === 'pointerup' && e.pointerType === 'touch' && !press.moved &&
+            board.contains(press.button) && Math.hypot(e.clientX - press.x, e.clientY - press.y) < 12) {
+          press.button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        }
       },
       true,
     );
@@ -234,7 +247,9 @@
           ? T(s.twin ? 'trialTip' : 'preview')
           : T('blocked')
         : T(s.stops?.length ? 'via' : s.locks.length ? 'newRule' : 'aim'),
-      buttons: tool('clear', T('select')) + tool('apply', T('confirm'), p?.legal ? 'strong' : ''),
+      buttons:
+        tool('clear', T('select'), '', selected == null) +
+        tool('apply', T('confirm'), 'strong', selected == null || !p?.legal),
     };
   }
   // The original L codes remain valid. Bit 1 marks a pinned tile, the prefix selects a second lens.
@@ -246,6 +261,12 @@
     return [k, locks, rules.solve(k, locks, 5, [], twin)?.length || 0, [], twin];
   }
   const creator = {
+    control(v, key, label) {
+      const i = +key, word = k => label('lens', k);
+      if (i >= 35) return [word(i - 33), i === 35 ? !!v.pin : v[4] === i - 36];
+      const name = label('tile') + ' ' + (i + 1) + ' · ' + word(v[0][i] === '1' ? 0 : 1);
+      return [name + (v[1].includes(i) ? ' · ' + word(2) : '')];
+    },
     height: 407,
     open(code, strict) {
       if (/^[LRM]1[0-3]{5}1[0-3]{21}0[0-3]{5}0$/.test(code)) return parse(code);

@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#f5f3eb">
   <meta name="description" data-i18n-content="description" content="和两位纸上牌友一起争上游，先出完手牌的人获胜。">
   <title data-i18n="title">争上游 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="6"></script>
   <link rel="icon" href="./cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
   <link rel="stylesheet" href="../../assets/pencil-suits.css">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=94b403fe3ca4">
   <div class="game-shell">
     <header class="topbar">
       <a href="../../games.html" class="back" data-i18n-label="common.back"><span aria-hidden="true">←</span><span data-i18n="common.back">返回大厅</span></a>
@@ -35,7 +35,7 @@
       </section>
       <section class="hand-area" data-i18n-label="yourHand">
         <div class="hand-heading"><strong id="your-label"></strong><span id="selection-label" role="status"></span><button id="undo" class="clear-button" data-i18n-label="undo" data-i18n-title="undo">↶</button><button id="clear" class="clear-button" data-i18n="clear">清空</button></div>
-        <div id="hand" class="hand" role="group" data-i18n-label="yourHand"></div>
+        <div id="hand" data-drag-input="pointer" class="hand" role="group" data-i18n-label="yourHand"></div>
       </section>
       <div class="status-line"><span aria-hidden="true">✎</span><p id="status" role="status" aria-live="polite"></p></div>
       <nav class="tools" data-i18n-label="tools"><button id="restart">重开</button><button id="hint"><span aria-hidden="true">✧ </span><span data-i18n="hint">提示</span></button><button id="pass" data-i18n="pass">不要</button><button id="play" class="primary" data-i18n="play">出牌</button></nav>
@@ -43,10 +43,11 @@
     <footer id="foot"></footer>
   </div>
   <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-sheet"><div class="dialog-heading"><h2 id="dialog-title"></h2><button id="close-dialog" class="icon-button" data-i18n-label="close">×</button></div><div id="dialog-content"></div><div id="dialog-actions"></div><a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a></div></dialog>
-  <script src="../../i18n.js"></script>
-  <script src="./translations.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="./translations.js?v=923afde92751"></script>
   <script src="./engine.js"></script>
   <script src="./workshop.js"></script>
-  <script src="./game.js"></script>
+  <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="./game.js?v=d336b37ddeec"></script>
 </body>
 </html>

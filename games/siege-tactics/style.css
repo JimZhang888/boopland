@@ -314,11 +314,15 @@ footer::before, footer::after { content: ''; height: 1px; flex: 1; background: v
 #eventLog { text-align: center; }
 
 /* Field guide, briefings and results */
+dialog:not([data-kind="campaigns"]) {
+  inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  max-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);
+}
 dialog {
   color: var(--ink);
   width: min(470px,calc(100vw - 24px));
   max-width: 100%;
-  max-height: calc(100dvh - 28px);
+  max-height: calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   padding: 0;
   background: var(--sheet) var(--grain);
   border: 1px solid #b6a780;
@@ -743,3 +747,20 @@ dialog[open][data-kind="campaigns"] { display: flex; flex-direction: column; }
 }
 
 .tile.in-range { outline: 2px dashed #aa512b; outline-offset: -4px; background-color: #efc7af; }
+/* Long titles share a 1050px header with two marching trails. */
+@media (min-width: 1201px) and (min-height: 541px) {
+  .hero:not(:lang(zh), :lang(ja), :lang(ko)) { gap: 40px; }
+  .hero:not(:lang(zh), :lang(ja), :lang(ko)) .march { height: min(17dvh, 128px); }
+  .hero:not(:lang(zh), :lang(ja), :lang(ko)) .masthead strong { font-size: 44px; }
+}
+:root:lang(vi) { --display: "Palatino Linotype", "Times New Roman", serif; }
+@media (max-width:410px){
+  .campaign-card:not(:lang(zh),:lang(ko),:lang(ja)) { grid-template-columns:32px 1fr; gap:1px 4px; }
+  .campaign-card:not(:lang(zh),:lang(ko),:lang(ja)) strong { grid-column:1/-1; text-align:center; }
+  .campaign-card:not(:lang(zh),:lang(ko),:lang(ja)) .illustration { grid-row:1; margin-left:32px; width:28px; transform:none; }
+  .campaign-card:not(:lang(zh),:lang(ko),:lang(ja)) .chapter { padding-left:30px; }
+}
+@media (min-width:520px) and (max-width:730px) and (max-height:540px){
+  .campaign-grid:not(:lang(zh),:lang(ko),:lang(ja)) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .campaign-card:not(:lang(zh),:lang(ko),:lang(ja)) { grid-template-columns: min(29%,48px) minmax(0,1fr); }
+}

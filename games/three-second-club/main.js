@@ -8,27 +8,36 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("clubDemo", {
   "de": {"skip": "Demo überspringen ›","wait":"Lade Requisiten…","failed":"Fehler. Erneut tippen."},
   "es": {"skip": "Omitir demo ›","wait":"Cargando objetos…","failed":"Error. Vuelve a tocar."},
   "pt-BR": {"skip": "Pular exemplo ›","wait":"Carregando itens…","failed":"Falha. Toque de novo."},
-  "vi": {"skip": "Bỏ qua trình chiếu", "wait": "Đang tải...", "failed": "Tải lỗi. Đập lại."},
-  "tr": {"skip": "Demonu atla", "wait": "Resimler yükleniyor...", "failed": "Yükleme başarısız oldu. Tekrar vur."},
-  "id": {"skip": "Langsung demo", "wait": "Memuat props...", "failed": "Muat gagal. Ketuk lagi."},
+  "vi": {"skip": "Bỏ qua mẫu ›", "wait": "Đang chuẩn bị…", "failed": "Lỗi tải. Chạm lại."},
+  "tr": {"skip": "Örneği geç ›", "wait": "Hazırlanıyor…", "failed": "Yüklenemedi. Tekrar dokun."},
+  "id": {"skip": "Lewati contoh ›", "wait": "Menyiapkan alat…", "failed": "Muat gagal. Ketuk lagi."},
   "zh-TW": {"skip": "跳過示範 ›", "wait": "正在準備道具…", "failed": "載入失敗，請再點一次"},
-  "ru": {"skip": "Пропустить демо ›", "wait": "Загрузить реквизит…", "failed": "Загрузить не удалось. Нажмите еще раз."},
-  "it": {"skip": "Salta la demo ›", "wait": "Caricamento in corso...", "failed": "Caricamento non riuscito. Toccare di nuovo."}
+  "ru": {"skip": "Пропустить демо ›", "wait": "Готовим предметы…", "failed": "Загрузить не удалось. Нажмите еще раз."},
+  "it": {"skip": "Salta la demo ›", "wait": "Preparazione…", "failed": "Caricamento non riuscito. Toccare di nuovo."}
 });
 const $=id=>document.getElementById(id);
 const text=(k,values)=>BooplandI18n.t('club.'+k,values);
+const localProgress=window.BooplandProgress?.({
+  scores:{stamps:'max'},
+  merge(next,other){
+    for(const k of ['best','chain'])if(Number.isSafeInteger(other[k])&&other[k]<1e7)next[k]=Math.max(next[k],other[k]);
+    if(Array.isArray(other.seen))for(const action of other.seen){
+      if(actions.includes(action)&&!next.seen.includes(action))next.seen.push(action);
+    }
+  }
+});
 const saveKey='boopland:three-second-club:1';
 const actions=['drag','tap','swipe','drag','tap','drag','drag','tap','tap','swipe','tap','hold','drag','tap','swipe','tap','rapid','swipe','hold','tap'];
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let data,screenName='home',helpFrom,run,state,practice=false,album=false;
 let pointer=null,frame=0,stamp=0,after=0,lead=0,lastMessage='',gain=0;
 function store(){
-  try{localStorage.setItem(saveKey,JSON.stringify(data))}
+  try{localProgress.setItem(saveKey,JSON.stringify(data));$('offline').hidden=true;}
   catch{$('offline').hidden=false}
 }
 function read(){
   let raw;
-  try{raw=JSON.parse(localStorage.getItem(saveKey))}
+  try{raw=JSON.parse(localProgress.getItem(saveKey))}
   catch(e){if(e.name!=='SyntaxError')$('offline').hidden=false}
   const number=v=>Number.isSafeInteger(v)&&v>=0&&v<10000000?v:0;
   const best=number(raw?.best);
@@ -76,6 +85,8 @@ function show(name){
   document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==name);
   $('help').hidden=name==='rules';$('pause').hidden=name!=='stage';
   refresh();
+  if(name==='rules')$('close').focus({preventScroll:true});
+  else if(name==='rest')$('resume').focus({preventScroll:true});
 }
 function book(){
   $('bookTitle').textContent=text(album?'album':'choose');
@@ -282,14 +293,15 @@ function init(){
   document.querySelectorAll('[data-menu]').forEach(b=>b.onclick=()=>show('home'));
   $('pause').onclick=pause;$('resume').onclick=resume;
   $('help').onclick=()=>{pause();helpFrom=screenName;show('rules')};
-  $('close').onclick=()=>show(helpFrom);
+  function closeHelp(){show(helpFrom);$('help').focus({preventScroll:true})}
+  $('close').onclick=closeHelp;
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
   window.addEventListener('blur',pause);
   window.addEventListener('pagehide',pause);
   window.addEventListener('boopland:languagechange',refresh);
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape'||e.repeat)return;
-    if(screenName==='rules')show(helpFrom);
+    if(screenName==='rules')closeHelp();
     else if(screenName==='rest')resume();
     else if(screenName==='stage')pause();
     else show('home');

@@ -350,3 +350,14 @@ body {font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif}
   .plan .keys {gap:0}
   .plan .floor-key {width:42px}
 }
+:root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }
+
+#dialog-content .report dd { white-space:nowrap; }
+#dialog-content .report dt { min-width:0; }
+@media(max-height:420px) and (min-width:480px){
+  #dialog-content:has(.report) .stamp {font-size:20px}
+  #dialog-content:has(.report) .stamp img {height:43px}
+  #dialog-content:has(.report) .tip {margin-block:5px;padding:5px 8px}
+  #dialog-content .report {margin-block:5px}
+  #dialog-content .report div {padding-block:3px}
+}

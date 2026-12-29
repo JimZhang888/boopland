@@ -97,7 +97,18 @@ test('fourteen dictionaries cover static and dynamic copy with matching placehol
   const html = fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   for (const [,key] of html.matchAll(/data-i18n(?:-label)?="([^"]+)"/g)) if (!key.includes('.')) assert.ok(keys.includes(key), key);
 });
-test('lobby has exactly one entry with valid assets and all seven other locales', () => {
+test('hint routes progress even if a touch ends just short of a target', () => {
+  for (const level of E.levels.filter(l => l.pieces)) {
+    let nodes = E.clone(level.initial);
+    for (let step = 0; step <= nodes.length + 2 && !E.analyze(level,nodes).solved; step++) {
+      const { id, point } = E.hint(level,nodes);
+      assert.ok(E.distance(nodes[id],point) > E.MOVE_EPS, 'ignored hint on level ' + level.id);
+      nodes = E.move(level,nodes,id,{ x:point.x + 0.00004, y:point.y + 0.00001 });
+    }
+    assert.ok(E.analyze(level,nodes).solved, 'incomplete touch route on level ' + level.id);
+  }
+});
+test('lobby has exactly one entry with valid assets and all thirteen other locales', () => {
   const root = path.resolve(__dirname,'../..'), context = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(root,'gamelist.js'),'utf8'), context);
   const entries = context.window.GAME_LIST.filter(item => item.path === './games/yarn-untangle/index.html');

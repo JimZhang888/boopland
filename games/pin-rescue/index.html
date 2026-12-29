@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="rescue.title">Pin Rescue</title>
-<script src="../../game-loader.js?v=2" data-random-start data-scripts="6" data-load-images="#art"></script>
+<script src="../../game-loader.js?v=2.1" data-random-start data-scripts="6" data-load-images="#art"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2d876982ff24">
 <img hidden id="art" src="art.webp" alt="">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
  <symbol id="arr" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M4 12Q12 11.5 21 12"/></symbol>
@@ -30,7 +30,7 @@
   <div id="par"></div><div id="badge" role="img"></div>
  </div>
  <section id="stage">
-  <div id="board"><canvas id="drawing" role="img"></canvas><div id="pins"></div></div>
+  <div id="board" data-drag-input="pointer"><canvas id="drawing" role="img"></canvas><div id="pins"></div></div>
  </section>
  <footer>
   <div id="message" role="status" aria-live="polite"></div>
@@ -46,10 +46,10 @@
  <div class="top"><h2 id="heading"></h2><button id="close" data-i18n-label="rescue.close"><svg><use href="#cross"/></svg></button></div>
  <div id="content"></div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="text.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="text.js?v=34d3fda53f9c"></script>
 <script src="engine.js"></script>
 <script src="levels.js"></script>
 <script src="paint.js"></script>
-<script src="play.js?v=30e88b56214b"></script>
+<script src="play.js?v=b86627a64072"></script>
 </body></html>

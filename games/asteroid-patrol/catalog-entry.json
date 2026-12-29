@@ -1,49 +1,49 @@
 {
   "title": "星屑巡航",
-  "description": "驾驶惯性飞船穿越纸上星海，击碎分裂陨石、躲避飞碟，完成十二波战役或挑战无尽巡航。",
+  "description": "单指驾驶纸飞船，击碎陨石、连收蓝晶，改装后挑战十二波战役、每日航程或无尽巡航。",
   "path": "./games/asteroid-patrol/index.html",
   "category": "动作",
   "color": "#fdf1dc",
   "locales": {
     "en": {
       "title": "Stardust Patrol",
-      "description": "Pilot an inertial ship through a paper galaxy. Split asteroids, evade saucers, and clear a twelve-wave campaign or patrol endlessly."
+      "description": "Fly a paper glider with one finger. Split rocks, chain crystals and refit for 12 waves, daily routes or endless patrols."
     },
     "ja": {
       "title": "星くずパトロール",
-      "description": "慣性で動く宇宙船で紙の銀河へ。分裂する小惑星を砕き、円盤を避け、全12ウェーブの旅やエンドレス巡航に挑戦。"
+      "description": "指一本で紙の宇宙船を操ろう。岩を砕いて結晶を集め、機体を改造して全12波、毎日の航路、無限巡航へ。"
     },
     "ko": {
       "title": "별가루 순찰",
-      "description": "관성 우주선으로 종이 은하를 항해하세요. 갈라지는 소행성과 비행접시를 상대하며 12웨이브 캠페인이나 무한 순찰에 도전하세요."
+      "description": "한 손으로 종이 우주선을 조종해 바위를 깨고 결정을 모으세요. 기체를 개조해 12웨이브, 오늘의 항로와 무한 순찰에 도전하세요."
     },
     "fr": {
       "title": "Patrouille stellaire",
-      "description": "Pilotez un vaisseau à inertie dans une galaxie de papier. Brisez les astéroïdes, évitez les soucoupes et parcourez douze vagues ou un mode sans fin."
+      "description": "Pilotez d’un doigt, brisez les roches et récoltez les cristaux. Améliorez votre planeur pour 12 vagues, un vol quotidien ou une patrouille infinie."
     },
     "de": {
       "title": "Sternenstaub-Patrouille",
-      "description": "Steuere dein träges Schiff durch eine Papiergalaxie. Zerteile Asteroiden, weiche Ufos aus und meistere zwölf Wellen oder fliege endlos weiter."
+      "description": "Fliege mit einem Finger, zerlege Felsen und sammle Kristalle. Rüste deinen Papierflieger für 12 Wellen, Tagesflüge oder endlose Patrouillen auf."
     },
     "es": {
       "title": "Patrulla estelar",
-      "description": "Pilota una nave con inercia por una galaxia de papel. Divide asteroides, esquiva platillos y supera doce oleadas o patrulla sin fin."
+      "description": "Pilota con un dedo, rompe rocas y recoge cristales. Mejora tu nave de papel para 12 oleadas, la ruta diaria o la patrulla sin fin."
     },
     "pt-BR": {
       "title": "Patrulha estelar",
-      "description": "Pilote uma nave com inércia por uma galáxia de papel. Quebre asteroides, desvie dos discos voadores e vença doze ondas ou patrulhe sem fim."
+      "description": "Pilote com um dedo, quebre rochas e colete cristais. Melhore a nave de papel para 12 ondas, a rota diária ou a patrulha sem fim."
     },
     "vi": {
       "title": "Tuần tra bụi sao",
-      "description": "Đưa một chiếc máy bay giấy bay với một ngón tay. Đá phân tán, tinh thể chuỗi và tái trang bị cho 12 làn sóng, đường đi hàng ngày hoặc tuần tra không ngừng."
+      "description": "Lái tàu giấy bằng một ngón tay, bắn vỡ thiên thạch và nhặt liên tiếp pha lê xanh. Nâng cấp tàu để chơi chiến dịch 12 đợt, chuyến bay hằng ngày hoặc chế độ vô tận."
     },
     "tr": {
       "title": "Yıldız devriyesi",
-      "description": "Bir parmakla kağıt planör uçurursun. Kayaları parçala, kristal zincirleri yap ve 12 dalga için yeniden düzenle, günlük rotalar veya sonsuz devriyeler."
+      "description": "Kâğıt gemiyi tek parmakla uçur, göktaşlarını parçala ve mavi kristalleri art arda topla. Gemini geliştirip 12 dalgalık sefere, günlük uçuşa veya sonsuz devriyeye çık."
     },
     "id": {
       "title": "Patroli Bintang",
-      "description": "Mendaratkan pesawat kertas dengan satu jari. Batuan terpecah, kristal rantai dan refit untuk 12 gelombang, rute harian atau patroli tak berakhir."
+      "description": "Kemudikan pesawat kertas dengan satu jari, hancurkan asteroid, dan kumpulkan kristal biru beruntun. Tingkatkan pesawat untuk 12 gelombang, rute harian, atau patroli tanpa akhir."
     },
     "zh-TW": {
       "title": "星屑巡航",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Звёздный патруль",
-      "description": "Летает бумажный планер с одним пальцем. Разделенные скалы, цепи кристаллов и переоборудование для 12 волн, ежедневные маршруты или бесконечные патрули."
+      "description": "Управляйте бумажным кораблём одним пальцем, разбивайте астероиды и собирайте синие кристаллы подряд. Улучшайте корабль для кампании из 12 волн, рейса дня или бесконечного патруля."
     },
     "it": {
       "title": "Pattuglia stellare",
-      "description": "Vola un aliante di carta con un dito. Rocce spaccate, cristalli a catena e refit per 12 onde, percorsi giornalieri o pattuglie infinite."
+      "description": "Pilota l’astronave di carta con un dito, distruggi asteroidi e raccogli cristalli blu in serie. Potenziala per la campagna di 12 ondate, il volo del giorno o la pattuglia infinita."
     }
   },
   "cover": "./games/asteroid-patrol/cover-art-v2.webp"

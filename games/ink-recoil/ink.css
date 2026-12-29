@@ -227,3 +227,5 @@ dialog::backdrop { background:#283e3b5c }
   [data-page="pause"] #sheet p { margin:2px auto; line-height:1.3 }
   [data-page="pause"] .pair :is(button,a) { font-size:13px; padding:2px }
 }
+:root:is(:lang(tr), :lang(ru)) { --pen: Georgia, serif; }
+:root:lang(vi) { --pen: "Palatino Linotype", "Times New Roman", serif; }

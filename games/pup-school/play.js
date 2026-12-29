@@ -30,17 +30,33 @@
     token(x, y, 24, ['☀', '☂', '☾'][j], ['#f7d088', '#accee6', '#ccbce0'][j]);
   }
   const cur = () => (s.testing ? s.order[s.i] : s.i);
+  const signalX = (j) => 210 + (j - (s.goal.length - 1) / 2) * 139;
+  const slotX = (i, j) => 210 + (j - (s.goal[i].length - 1) / 2) * 74;
+  function select(i) {
+    s.i = i;
+    s.replace = -1;
+    s.praise = -1;
+  }
   function teach(k) {
-    let m = s.mem[s.i];
+    const m = s.mem[s.i];
+    const j = s.replace >= 0 ? s.replace : m.length;
+    if (j >= s.goal[s.i].length) {
+      flash(slotX(s.i, 0), 303, honey);
+      return;
+    }
     mark();
-    if (m.length === s.goal[s.i].length) m.length = 0;
-    m.push(k);
+    m[j] = k;
+    s.replace = -1;
+    if (s.wrong) s.wrong[s.i] = s.wrong[s.i].filter((n) => n !== j);
+    s.praised = k;
     s.praise = T;
     flash(204, 192);
     s.moves++;
   }
   function test() {
     s.order = shuffle(seq(s.goal.length), R);
+    s.wrong = s.goal.map(() => []);
+    s.replace = -1;
     s.i = 0;
     s.testing = true;
     s.at = 0;
@@ -50,16 +66,21 @@
   mount({
     count: 12,
     live: true,
+    running: () => s.testing,
+    animating: () => true,
     init() {
       s.goal = seq(min(3, 1 + floor(L / 3)), (_, j) => shuffle(seq(6), R).slice(0, min(3, 1 + (L % 3))));
       s.mem = s.goal.map(() => []);
-      s.i = 0;
+      select(0);
       s.phase = 0;
       s.moves = 0;
       s.cost = s.goal.flat().length;
       s.roll = seq(6);
       s.errors = 0;
     },
+    help: () => t('select'),
+    tip: () =>
+      t(s.testing ? 'watch' : s.replace >= 0 || s.mem[s.i].length === s.goal[s.i].length ? 'revise' : 'tip'),
     buttons: () =>
       s.testing
         ? []
@@ -69,11 +90,11 @@
             ['run', t('run'), 'primary'],
           ],
     act(id) {
-      if (id === 'switch') s.i = (s.i + 1) % s.goal.length;
+      if (id === 'switch') select((s.i + 1) % s.goal.length);
       if (id === 'run') {
         let i = s.mem.findIndex((m, j) => m.length < s.goal[j].length);
         if (i >= 0) {
-          s.i = i;
+          select(i);
           tell('wrong');
           return;
         }
@@ -82,7 +103,14 @@
       }
     },
     down(x, y) {
-      if (!s.testing && y > 339) {
+      if (s.testing) return;
+      if (y >= 8 && y <= 105) {
+        const i = s.goal.findIndex((_, j) => abs(x - signalX(j)) <= 67);
+        if (i >= 0) select(i);
+      } else if (y >= 271 && y <= 335) {
+        const i = s.mem[s.i].findIndex((_, j) => abs(x - slotX(s.i, j)) <= 35);
+        s.replace = i === s.replace ? -1 : i;
+      } else if (y > 339) {
         let i = floor((x - 9) / 134);
         if (i >= 0 && i < 3) teach(s.roll[i]);
       }
@@ -106,13 +134,15 @@
       } else {
         s.errors++;
         s.bad = i;
+        s.wrong[i].push(s.which);
         flash(200, 200, red);
       }
       if (++s.which === s.mem[i].length) {
         s.which = 0;
         if (++s.i === s.order.length) {
           s.testing = false;
-          s.i = s.bad || 0;
+          select(s.bad || 0);
+          if (s.wrong[s.i].length) s.replace = s.wrong[s.i][0];
           if (s.good === s.cost) end(true, 3 - s.errors, '✓ ' + s.good + ' / ' + s.cost);
           else tell('edit', s.good + ' / ' + s.cost);
         }
@@ -122,24 +152,30 @@
     draw() {
       let i = cur();
       s.goal.forEach((row, j) => {
-        let x = 210 + (j - (s.goal.length - 1) / 2) * 139;
+        const x = signalX(j);
         tile(x - 65, 10, 130, 91, i === j ? '#ffdda4' : paper, i === j ? red : oak);
         cue(j, x, 33);
+        if (!s.testing && s.wrong?.[j].length) token(x + 46, 31, 13, '!', '#ffada1');
         row.forEach((v, k) => task(x + (k - (row.length - 1) / 2) * 40, 77, 22, v));
       });
       shade(210, 265, 94);
-      dog(210, 204, s.testing ? s.mem[i][s.which] : T - s.praise < 0.7 ? s.mem[i].at(-1) : s.roll[0]);
+      dog(210, 204, s.testing ? s.mem[i][s.which] : T - s.praise < 0.7 ? s.praised : s.roll[0]);
       for (let j = 0; j < s.goal[i].length; j++) {
-        let x = 210 + (j - (s.goal[i].length - 1) / 2) * 74;
+        const x = slotX(i, j);
+        const chosen = !s.testing && s.replace === j;
+        const checked = s.testing && s.which === j;
+        const wrong = checked ? s.mem[i][j] !== s.goal[i][j] : !s.testing && s.wrong?.[i].includes(j);
         tile(
           x - 31,
           276,
           62,
           54,
-          s.testing && s.which === j ? (s.mem[i][j] === s.goal[i][j] ? '#c5de91' : '#ffada1') : paper,
+          wrong ? '#ffada1' : checked ? '#c5de91' : chosen ? '#ffdda4' : paper,
+          chosen ? red : oak,
         );
         if (j < s.mem[i].length) task(x, 303, 28, s.mem[i][j]);
         else txt('?', x, 303);
+        if (chosen) token(x + 23, 280, 12, '↔', '#ffdda4');
       }
       if (!s.testing) {
         for (let j = 0; j < 3; j++) {

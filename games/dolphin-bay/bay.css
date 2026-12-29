@@ -147,3 +147,9 @@ svg.empty{color:#e1d9c9!important;opacity:.55}
 @media (max-width: 480px) {
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) #prompt { min-width: 0; white-space: normal; overflow-wrap: anywhere; max-width: 94%; text-align: center; }
 }
+@media (max-width:360px) {
+  footer { gap:5px; }
+  footer button { gap:3px; padding-inline:4px; font-size:14px; }
+  footer button svg { width:18px; height:18px; }
+}
+@media(max-width:360px){ :root:lang(id) #level{font-size:12px} }

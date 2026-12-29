@@ -7,9 +7,10 @@
     story = serial === 435;
   const extraCount = 18;
   const text = {
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripristina'],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     free: [
@@ -21,18 +22,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -59,12 +60,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -75,12 +76,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -123,12 +124,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -139,16 +140,16 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
     title: [
@@ -176,12 +177,28 @@
       'Kreuze Zweige, binde Knoten und polstere mit Gras. Lass die Vögel testen, welcher Zweig kippt.',
       'Cruza ramitas, ata las uniones y añade hierba. Deja que las aves prueben el nido.',
       'Cruze galhos, amarre as junções e forre com capim. As aves vão testar o ninho.',
-      "Dệt cành cây, buộc các đoạn đường và cắt cỏ. Để chim nghỉ ngơi, rồi tìm ra cái cành nào có đầu.",
-      "Dalları ör, geçitleri bağla ve çimleri ört. Kuşların oturmasını sağla, sonra hangi dalların uçtuğunu gör.",
-      "Menyambungkan ranting, mengikat persimpangan dan memasukkan rumput. Biarkan burung-burung berteduh, lalu cari tahu ranting mana yang akan tumbuh.",
+      "Kéo cành làm tổ, buộc chỗ giao nhau rồi lót cỏ mềm. Mời chim nhỏ nằm thử để tìm cành bị bật lên.",
+      "Dalları sürükleyip kesiştikleri yerden bağla. Yuvayı yumuşak otla döşe. Yavru kuşlar yatınca hangi dalın kalktığına bak.",
+      "Seret ranting untuk membuat sarang, ikat di persilangan lalu lapisi rumput lembut. Ajak burung berbaring dan lihat ranting mana yang terangkat.",
       "拖枝搭窩，點交叉處繫緊，再鋪絨草。請小鳥試睡，找到會翹起的那根樹枝。",
-      "Сплетите ветки, связайте перекрёстки и закрепите траву. Пусть птицы успокоятся, а потом найдите, какая ветка поднимается.",
-      "Tessere ramoscelli, legare incroci e infilare in erba. Lascia che gli uccelli si accomodino, poi trova quale ramoscello punta verso l'alto.",
+      "Перетащите веточки, свяжите их на пересечениях и постелите мягкую траву. Уложите птенцов и посмотрите, какая веточка приподнимется.",
+      "Trascina i rametti, legali agli incroci e aggiungi erba morbida. Fai sdraiare gli uccellini e osserva quale rametto si solleva.",
+    ],
+    keys: [
+      "1–6 选两端搭枝，Shift 加数字拆掉第几根枝。左右键选交点，空格打结或解开。7 和 9 铺垫，8 排水，C 换色。T 开关调弧，上下换枝，左右调节。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "Join two perches with 1–6. Shift plus a number removes a twig in placement order. Left and right select a crossing, Space ties or unties it. 7 and 9 add padding, 8 drains, C changes color. T toggles tension. Up and down choose a twig, left and right adjust it. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "1〜6で左右をつなぎ、Shiftと数字で置いた順に枝を外す。左右で交点、スペースで結ぶ・ほどく。7と9で敷き草、8で排水、Cで色。Tでたわみ調整を開き、上下で枝を選んで左右で調整。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "1–6으로 양 끝을 잇고 Shift와 숫자로 놓은 순서대로 가지를 빼요. 좌우 키로 교차점을 고르고 스페이스로 묶거나 풀어요. 7과 9는 깔개, 8은 배수, C는 색이에요. T로 휨 조정을 열고 위아래로 가지를 골라 좌우로 조절해요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "1–6 relient les appuis. Maj et un chiffre retirent une branche selon l’ordre de pose. Gauche et droite choisissent un croisement, Espace noue ou dénoue. 7 et 9 garnissent, 8 draine, C colore. T ouvre la tension. Haut et bas choisissent la branche, gauche et droite la règlent. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "1–6 verbinden die Enden, Umschalt und Zahl entfernen einen Zweig in Legereihenfolge. Links und rechts wählen die Kreuzung, die Leertaste bindet oder löst. 7 und 9 polstern, 8 entwässert, C färbt. T öffnet die Spannung. Hoch und runter wählen den Zweig, links und rechts stellen ihn ein. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "Une dos apoyos con 1–6. Mayús y un número retiran la rama según el orden de colocación. Izquierda y derecha eligen el cruce, Espacio ata o suelta. 7 y 9 acolchan, 8 drena, C cambia el color. T abre la tensión. Arriba y abajo eligen rama, izquierda y derecha la ajustan. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "Una dois apoios com 1–6. Shift e um número retiram o galho pela ordem de colocação. Esquerda e direita escolhem o cruzamento, Espaço amarra ou solta. 7 e 9 acolchoam, 8 drena e C colore. T abre a tensão. Acima e abaixo escolhem o galho, esquerda e direita ajustam. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "1–6 nối hai đầu. Shift và phím số tháo cành theo thứ tự đặt. Mũi tên trái phải chọn giao điểm, phím cách buộc hoặc tháo nút. 7 và 9 lót ổ, 8 thoát nước, C đổi màu. T mở bảng chỉnh độ cong. Lên xuống chọn cành, trái phải điều chỉnh. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "1–6 ile iki ucu bağla. Shift ve sayı, dalı yerleştirme sırasına göre kaldırır. Sol ve sağ okla kesişimi seç, boşluk tuşuyla bağla veya çöz. 7 ve 9 altlık ekler, 8 suyu akıtır, C rengi değiştirir. T gerilimi açar. Yukarı ve aşağı dal seçer, sol ve sağ ayarlar. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "1–6 menghubungkan dua ujung. Shift dan angka melepas ranting sesuai urutan pemasangan. Kiri dan kanan memilih persilangan, Spasi mengikat atau melepas. 7 dan 9 menambah alas, 8 menguras air, C mengubah warna. T membuka tegangan. Atas dan bawah memilih ranting, kiri dan kanan menyetel. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "1–6 選兩端搭枝，Shift 加數字拆掉第幾根枝。左右鍵選交點，空白鍵打結或解開。7 和 9 鋪墊，8 排水，C 換色。T 開關調弧，上下換枝，左右調節。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "1–6 соединяют опоры. Shift и номер снимают ветку по порядку укладки. Влево и вправо выбирают пересечение, пробел завязывает или развязывает узел. 7 и 9 добавляют подстилку, 8 отводит воду, C меняет цвет. T открывает натяжение. Вверх и вниз выбирают ветку, влево и вправо регулируют её. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "Collega due appoggi con 1–6. Maiusc e un numero rimuovono il ramo in ordine di posa. Sinistra e destra scelgono l’incrocio, la barra spaziatrice lega o scioglie. 7 e 9 aggiungono imbottitura, 8 drena, C cambia colore. T apre la tensione. Su e giù scelgono il ramo, sinistra e destra lo regolano. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
     ],
     guide: [
       '从左边圆钉拖到右边，交叉搭满所需树枝。点交点绑草，直到每根枝条都连成一体。再点可拆。点枝条空处可取下。',
@@ -192,12 +209,12 @@
       'Ziehe Zweige zwischen gegenüberliegenden Stiften. Tippe auf Kreuzungen und verbinde alle Zweige. Erneutes Tippen löst den Knoten. Tippe auf einen Zweig zum Entfernen.',
       'Une clavijas opuestas. Toca los cruces para unir todas las ramas. Vuelve a tocar para desatar o toca una rama para quitarla.',
       'Ligue os pinos opostos. Toque nos cruzamentos para unir todos os galhos. Toque novamente para soltar ou num galho para remover.',
-      "Kéo giữa các cái gai đối diện để băng qua các cành cần thiết. Nhấn vào các giao điểm để gắn tất cả các cành thành một mạng. Nhấn lại để mở. Đánh vào một cành cây trống để loại bỏ nó.",
-      "İstenilen dalları kesmek için karşıt çubuklar arasında sürükleyin. Tüm dalları bir ağ içinde birleştirmek için kesişimlere dokun. Bağları çözmek için tekrar dokun. Çıplak bir dal çıkarmak için ona dokun.",
-      "Seret antara peg yang berlawanan untuk menyeberangi ranting yang dibutuhkan. Tap persimpangan untuk mengikat semua ranting menjadi satu web. Tekan lagi untuk membuka. Tekan ranting terbuka untuk menghilangkannya.",
+      "Kéo từ chốt tròn bên trái sang bên phải. Xếp chéo đủ số cành. Chạm vào giao điểm để buộc cỏ cho đến khi các cành nối thành một khối. Chạm lại để tháo nút. Chạm đoạn cành trống để gỡ cành.",
+      "Soldaki yuvarlak çividen sağdakine sürükle. Gerekli sayıda dalı çapraz yerleştir. Hepsi birleşene kadar kesişimlere dokunup otla bağla. Düğümü çözmek için tekrar dokun. Dalı kaldırmak için boş bir noktasına dokun.",
+      "Seret dari pasak kiri ke pasak kanan. Silangkan ranting sebanyak yang diminta. Ketuk persilangan untuk mengikatnya dengan rumput sampai semua tersambung. Ketuk lagi untuk melepas simpul. Ketuk bagian kosong ranting untuk mencabutnya.",
       "從左邊圓釘拖到右邊，交叉搭滿所需樹枝。點交點綁草，直到每根枝條都連成一體。再點可拆。點枝條空處可取下。",
-      "Перетаскивайте между противоположными колышками, чтобы пересечь требуемые ветки. Нажмите пересечения, чтобы связать все ветки в одну паутину. Нажмите еще раз, чтобы развязать. Нажмите голую ветку, чтобы удалить его.",
-      "Trascinare tra i picchetti opposti per attraversare i ramoscelli richiesti. Toccare le intersezioni per legare tutti i rami in una rete. Toccare di nuovo per sciogliere. Toccare un ramoscello nudo per rimuoverlo.",
+      "Проведите от левого колышка к правому. Уложите нужное число веточек крест-накрест. Касайтесь пересечений, чтобы связать все ветки травой. Повторное касание развяжет узел. Коснитесь свободного участка ветки, чтобы убрать её.",
+      "Trascina da un piolo a sinistra a uno a destra. Incrocia il numero di rametti richiesto. Tocca gli incroci per legarli con l’erba finché saranno tutti uniti. Tocca di nuovo per sciogliere un nodo. Tocca un tratto libero per togliere il rametto.",
     ],
     extra: [
       '一根草能绑一个结，或铺一侧绒垫。点下方羽毛铺垫。下雨时点中间水滴留排水缝。后期尽量在左右两侧都打结。',
@@ -208,12 +225,12 @@
       'Ein Halm für Knoten oder Polster. Tippe unten auf Federn. Bei Regen öffnet der Tropfen den Abfluss. Binde später auf beiden Seiten.',
       'Usa una brizna por nudo o almohadilla. Toca las plumas. Con lluvia, toca la gota central para drenar. Ata a ambos lados.',
       'Use uma folha por nó ou almofada. Toque nas penas. Na chuva, toque na gota para drenar. Amarre dos dois lados.',
-      "Một sợi cỏ mua được một nút hay một cái đệm. Đập vào lông để làm tổ. Trong mưa, nhấn vào giọt giữa để thoát nước. Sau đó, cột nút ở cả hai bên.",
-      "Bir çim ipliği bir düğüm ya da bir yastık satın alır. Tüyleri yuvayı örtmek için vur. Yağmur yağdığında, ortadaki damlayı tıkayarak su alıyorsunuz. Daha sonra her iki tarafında düğümler bağlayın.",
-      "Satu untai rumput membeli simpul atau pad. Ketuk bulu untuk menutup sarang. Dalam hujan, tekan drop tengah untuk drainase. Kemudian, ikat simpul di kedua sisi.",
+      "Mỗi cọng cỏ dùng để buộc một nút hoặc lót một bên tổ. Chạm lông vũ bên dưới để lót. Khi mưa, chạm giọt nước ở giữa để chừa khe thoát nước. Ở màn sau, buộc cả hai bên để giữ thăng bằng.",
+      "Bir otla bir düğüm atabilir ya da yuvanın bir yanını döşeyebilirsin. Döşemek için alttaki tüylere dokun. Yağmurda ortadaki damlaya dokunarak suya yol aç. İleride denge için iki yana da düğüm at.",
+      "Satu helai rumput bisa untuk satu simpul atau satu sisi alas. Ketuk bulu di bawah untuk memberi alas. Saat hujan, ketuk tetesan di tengah untuk membuka celah air. Di level lanjut, ikat kedua sisi agar seimbang.",
       "一根草能綁一個結，或鋪一側絨墊。點下方羽毛鋪墊。下雨時點中間水滴留排水縫。後期儘量在左右兩側都打結。",
-      "Одна трава покупает узел или подушку. Нажмите перья, чтобы выложить гнездо. В дождь, нажмите на среднюю каплю для дренажа. Позже, связать узлы с обеих сторон.",
-      "Un filo d'erba compra un nodo o un pad. Toccare le piume per rivestire il nido. In pioggia, toccare la goccia centrale per il drenaggio. In seguito, legare i nodi su entrambi i lati.",
+      "Одной травинки хватит на узел или подстилку с одной стороны. Нажмите на перо внизу, чтобы постелить траву. Во время дождя коснитесь капли в центре, чтобы оставить сток. На поздних уровнях завязывайте узлы с обеих сторон.",
+      "Un filo d’erba basta per un nodo o per imbottire un lato. Tocca le piume in basso per aggiungere il fondo. Quando piove, tocca la goccia al centro per far defluire l’acqua. Nei livelli avanzati fai nodi su entrambi i lati.",
     ],
     start: [
       '从一侧圆钉拖到对面，交叉搭树枝。',
@@ -224,12 +241,12 @@
       'Ziehe über Kreuz zum gegenüberliegenden Stift.',
       'Une las clavijas opuestas en cruz.',
       'Ligue pinos opostos cruzando os galhos.',
-      "Kéo cái gậy tới cái gậy đối diện. Để cành cây chéo nhau.",
-      "Çubuk karşıdaki çubuğa çekilsin. Dalları birbirine bağla.",
-      "Seret peg ke peg yang berlawanan. Buat ranting-ranting menyeberang.",
+      "Kéo từ chốt tròn sang phía đối diện để xếp cành chéo nhau.",
+      "Yuvarlak çividen karşı tarafa sürükleyerek dalları çapraz yerleştir.",
+      "Seret dari pasak ke sisi seberang untuk menyilangkan ranting.",
       "從一側圓釘拖到對面，交叉搭樹枝。",
-      "Перетащите колышок на противоположный колышок. Сделать ветки пересечь.",
-      "Trascinare il perno al perno opposto. Fai incrociare i ramoscelli.",
+      "Тяните от колышка к противоположной стороне, перекрещивая ветки.",
+      "Trascina da un piolo al lato opposto e incrocia i rametti.",
     ],
     tie: [
       '点交点绑紧。把所有枝条连成一张网。',
@@ -240,12 +257,12 @@
       'Tippe Kreuzungen an, bis alles verbunden ist.',
       'Toca los cruces para unir todas las ramas.',
       'Toque nos cruzamentos para unir todos os galhos.',
-      "Nhấn vào các giao điểm để gắn tất cả các cành cây lại với nhau.",
-      "Tüm dalları bir araya bağlamak için kesimlere dokun.",
-      "Tap persimpangan untuk mengikat semua ranting bersama-sama.",
+      "Chạm các giao điểm để buộc mọi cành thành một mạng.",
+      "Kesişimlere dokunarak bütün dalları birbirine bağla.",
+      "Ketuk persilangan dan ikat semua ranting menjadi satu.",
       "點交點綁緊。把所有枝條連成一張網。",
-      "Нажмите пересечения, чтобы связать все ветки вместе.",
-      "Toccare gli incroci per legare tutti i ramoscelli insieme.",
+      "Коснитесь пересечений и свяжите все ветки в одну сеть.",
+      "Tocca gli incroci per legare tutti i rametti in un’unica rete.",
     ],
     pad: [
       '点下方羽毛，给小鸟垫一层软草。',
@@ -256,12 +273,12 @@
       'Tippe auf die Federn für weiches Gras.',
       'Toca las plumas para añadir hierba.',
       'Toque nas penas para forrar.',
-      "Đánh một cái lông dưới để có giường mềm.",
-      "Yumuşak yatak için aşağıya bir tüy vurun.",
-      "Tekan bulu di bawah untuk tempat tidur lembut.",
+      "Chạm vào lông vũ bên dưới để lót cỏ mềm.",
+      "Yumuşak ot sermek için alttaki tüylere dokun.",
+      "Ketuk bulu di bawah untuk menambahkan alas rumput.",
       "點下方羽毛，給小鳥墊一層軟草。",
-      "Нажмите перо ниже для мягкой постельного белья.",
-      "Toccare una piuma sotto per morbida biancheria da letto.",
+      "Нажмите на перо внизу, чтобы постелить мягкую траву.",
+      "Tocca le piume in basso per aggiungere erba morbida.",
     ],
     drain: [
       '窝底积水了，点水滴留条排水缝。',
@@ -272,12 +289,12 @@
       'Wasser staut sich! Tippe auf den Tropfen.',
       '¡Hay agua! Toca la gota para drenar.',
       'Há água acumulada! Toque na gota.',
-      "Nước đang đổ ra! Đánh vào nước để thoát ra.",
-      "Sular akıyor! Sıvı kaynamaya başladı.",
-      "Airnya berkumpul! Ketuk drop untuk drain.",
+      "Nước đọng dưới tổ. Chạm giọt nước để mở khe thoát.",
+      "Yuvada su birikti. Damlaya dokunup suya yol aç.",
+      "Air menggenang. Ketuk tetesan untuk membuka celah air.",
       "窩底積水了，點水滴留條排水縫。",
-      "Вода сосредоточена! Нажмите на каплю, чтобы спустить.",
-      "L'acqua è pooling! Toccare la goccia per drenare.",
+      "Внизу скопилась вода. Коснитесь капли, чтобы сделать сток.",
+      "Nel nido c’è acqua. Tocca la goccia per aprire uno scolo.",
     ],
     tied: [
       '这两根已经连在一起，留些草铺垫吧。',
@@ -288,14 +305,14 @@
       'Schon verbunden. Spare Gras für Polster.',
       'Ya están unidas. Guarda hierba para el nido.',
       'Já estão ligados. Guarde capim para forrar.',
-      "Đã tham gia rồi. Cất cỏ để làm bọc.",
-      "Çoktan katıldı. Çimleri de örtmek için sakla.",
-      "Sudah bergabung. Simpan rumput untuk padding.",
+      "Hai cành này đã nối rồi. Để dành cỏ lót tổ nhé.",
+      "Dallar zaten bağlı. Biraz ot da döşemeye kalsın.",
+      "Ranting ini sudah terhubung. Sisakan rumput untuk alas.",
       "這兩根已經連在一起，留些草鋪墊吧。",
-      "Уже присоединился. Сохранить траву для прокладки.",
-      "Già iscritto. Salva l'erba per l'imbottitura.",
+      "Ветки уже соединены. Оставьте траву для подстилки.",
+      "I rametti sono già collegati. Tieni un po’ d’erba per il fondo.",
     ],
-    try: ['试睡', 'Test', '試し寝', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Thử", "Dene", "Uji", "試睡", "Проверить", "Prova"],
+    try: ['试睡', 'Test', '試し寝', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Nằm thử", "Yatır", "Coba tidur", "試睡", "Уложить", "Prova il nido"],
     ready: [
       '请小鸟试睡，看看枝条撑不撑得住。',
       'Invite the birds to try their bed.',
@@ -305,12 +322,12 @@
       'Lass die Vögel das Nest testen.',
       'Invita a las aves a probar el nido.',
       'Convide as aves para testar o ninho.',
-      "Mời chim đến thử giường của họ.",
-      "Kuşları da yataklarını denemeleri için çağır.",
-      "Mengundang burung untuk mencoba tempat tidur mereka.",
+      "Mời chim nằm thử xem cành có đỡ nổi không.",
+      "Kuşları yatır ve dalların ağırlığı taşıyıp taşımadığına bak.",
+      "Biarkan burung berbaring untuk menguji kekuatan ranting.",
       "請小鳥試睡，看看枝條撐不撐得住。",
-      "Пригласите птиц попробовать свою кровать.",
-      "Invita gli uccelli a provare il loro letto.",
+      "Уложите птенцов и проверьте, выдержат ли ветки.",
+      "Fai sdraiare gli uccellini e verifica se i rametti reggono.",
     ],
     limit: [
       '草用完了。再点一个结或软垫把草收回。',
@@ -321,12 +338,12 @@
       'Kein Gras übrig. Tippe auf Knoten oder Polster zum Lösen.',
       'Sin hierba. Toca un nudo o almohadilla para recuperarla.',
       'Sem capim. Toque num nó ou almofada para recuperá-lo.',
-      "Không còn cỏ đâu. Nhấn vào nút hoặc đệm để lấy lại nó.",
-      "Çim yok. Geri almak için bir düğüme veya bir yere dokun.",
-      "Tidak ada rumput yang tersisa. Tekan simpul atau pad untuk mengambilnya kembali.",
+      "Hết cỏ. Chạm lại nút buộc hoặc đệm để lấy cỏ về.",
+      "Ot bitti. Geri almak için düğüme ya da mindere tekrar dokun.",
+      "Rumput habis. Ketuk lagi simpul atau alas untuk mengambilnya kembali.",
       "草用完了。再點一個結或軟墊把草收回。",
-      "Нет травы. Нажмите узел или подушку, чтобы вернуть его.",
-      "Non c'è più erba. Toccare un nodo o pad per riprenderlo.",
+      "Трава кончилась. Коснитесь узла или подстилки, чтобы вернуть травинку.",
+      "Erba finita. Tocca di nuovo un nodo o il fondo per recuperarla.",
     ],
     remove: [
       '点枝条中间取下，或从另一个钉子交叉搭起。',
@@ -337,12 +354,12 @@
       'Tippe einen Zweig weg und kreuze vom anderen Stift.',
       'Toca una rama para quitarla. Cruza desde otra clavija.',
       'Toque num galho para remover. Cruze de outro pino.',
-      "Nhấn vào một cành để loại bỏ nó. Cross từ một cái cột khác.",
-      "Bir dalını kaldırmak için dokun. Başka bir çizgiden.",
-      "Tekan ranting untuk menghilangkannya. Cross dari peg lain.",
+      "Chạm giữa cành để gỡ hoặc kéo từ chốt khác để xếp chéo.",
+      "Dalı ortasına dokunarak çıkar veya başka bir çividen çapraz dal yerleştir.",
+      "Ketuk tengah ranting untuk melepas atau mulai silang dari pasak lain.",
       "點枝條中間取下，或從另一個釘子交叉搭起。",
-      "Нажмите ветку, чтобы удалить его. Крест с другого колпака.",
-      "Toccare un ramoscello per rimuoverlo. Croce da un altro piolo.",
+      "Коснитесь середины ветки, чтобы убрать её, или тяните от другого колышка.",
+      "Tocca il centro del rametto per toglierlo o incrociane uno da un altro piolo.",
     ],
     balance: [
       '左右都打结，重心会更稳。',
@@ -353,14 +370,14 @@
       'Binde für mehr Halt auf beiden Seiten.',
       'Haz nudos a ambos lados para equilibrar.',
       'Faça nós nos dois lados para equilibrar.',
-      "Thêm nút ở cả hai bên để cân bằng.",
-      "Denge için her iki tarafa da düğüm ekle.",
-      "Tambahkan simpul di kedua sisi untuk keseimbangan.",
+      "Buộc cả hai bên để tổ cân bằng hơn.",
+      "İki yana da düğüm atarsan yuva daha dengeli olur.",
+      "Ikat kedua sisi agar sarang lebih seimbang.",
       "左右都打結，重心會更穩。",
-      "Добавить узлы с обеих сторон для баланса.",
-      "Aggiungi dei nodi su entrambi i lati per bilanciare.",
+      "Завяжите узлы с обеих сторон для равновесия.",
+      "Fai nodi su entrambi i lati per bilanciare il nido.",
     ],
-    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Chính", "Ana bölüm", "Utama", "主線", "Сюжет", "Storia"],
+    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Màn chính", "Ana oyun", "Utama", "主線", "Основные", "Principali"],
     revise: [
       '打开副本',
       'Edit a copy',
@@ -371,16 +388,16 @@
       'Editar copia',
       'Editar cópia',
       "Sửa bản sao",
-      "Bir kopyayı düzenleyin",
-      "Sunting salinan",
+      "Kopyayı düzenle",
+      "Edit salinan",
       "開啟副本",
-      "Редактирование копии",
-      "Modificare una copia",
+      "Изменить копию",
+      "Modifica una copia",
     ],
-    guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Hướng dẫn", "Kılavuz", "Panduan", "參考", "Правила", "Guida"],
+    guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Mẫu", "Örnek", "Contoh", "參考", "Образец", "Modello"],
     exit: ['返回', 'Back', '戻る', '뒤로', 'Retour', 'Zurück', 'Volver', 'Voltar', "Về", "Geri", "Kembali", "返回", "Назад", "Indietro"],
     test: ['试一试', 'Test', '試す', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Thử", "Dene", "Uji", "試一試", "Проверить", "Prova"],
-    branch: ['试承重', 'Loads', '荷重', '하중', 'Charge', 'Last', 'Carga', 'Carga', "Tải", "Yükler", "Muat", "試承重", "Грузы", "Caricamento"],
+    branch: ['试承重', 'Loads', '荷重', '하중', 'Charge', 'Last', 'Carga', 'Carga', "Thử tải", "Yük testi", "Uji beban", "試承重", "Нагрузка", "Prova di carico"],
     rules: [
       '先把预留的树枝绑紧、铺软草，再点调弧。拖每一根枝条的滑块，观察小鸟脚下的落点。鸟越重压得越低，附近的结会分摊重量。让所有落点进入绿带再试睡。',
       'Tie the twigs and add bedding. Open Tension. Move a slider for each twig. Heavier birds sink lower and nearby knots share the load. Bring every landing mark inside its green band.',
@@ -390,14 +407,14 @@
       'Binde und polstere das Nest. Unter Spannung stellst du die Zweige ein. Schwere Vögel sinken tiefer, nahe Knoten teilen die Last. Bringe alle Marken ins Grüne.',
       'Ata y añade hierba. En Tensión mueve cada rama para llevar las marcas al verde. Las aves pesadas bajan más y los nudos comparten la carga.',
       'Amarre e forre. Em Tensão, mova os galhos para colocar as marcas no verde. Aves pesadas afundam mais e os nós dividem o peso.',
-      "Thắt cành cây lại và thêm giường. Tăng căng thẳng. Đưa một thanh trượt cho mỗi cành. Những con chim nặng hơn chìm xuống thấp hơn và những nút gần đó chia sẻ trọng lượng. Đưa mọi dấu hiệu hạ cánh vào trong dải xanh.",
-      "Dalları bağla ve yatak örtüsü ekle. Açık tensör. Her dal için bir slider hareket ettirin. Daha ağır kuşlar daha aşağıya batar ve yakındaki düğümler yükü paylaşırlar. Her iniş işaretini yeşil çizginin içine getirin.",
-      "Ikat ranting dan tambahkan tempat tidur. Tegangan terbuka. Pindah slider untuk setiap ranting. Burung yang lebih berat tenggelam lebih rendah dan simpul di dekatnya berbagi beban. Bawa setiap tanda pendaratan di dalam pita hijaunya.",
+      "Buộc các cành có sẵn, lót cỏ rồi nhấn Chỉnh độ cong. Kéo thanh trượt của từng cành và nhìn vạch dưới chân chim. Chim càng nặng càng lún sâu, các nút gần đó giúp chia tải. Đưa mọi vạch vào dải xanh rồi cho chim nằm thử.",
+      "Hazır dalları bağla, ot ser ve Eğimi ayarla’ya dokun. Her dalın sürgüsünü oynatıp kuşların altındaki işaretleri izle. Ağır kuşlar daha çok çöker, yakın düğümler yükü paylaşır. Tüm işaretler yeşil alana gelince kuşları yatır.",
+      "Ikat ranting yang tersedia, pasang alas, lalu ketuk Atur lengkung. Geser pengatur tiap ranting dan amati penanda di bawah burung. Burung berat menekan lebih dalam. Simpul terdekat membagi beban. Masukkan semua penanda ke pita hijau lalu coba tidur.",
       "先把預留的樹枝綁緊、鋪軟草，再點調弧。拖每一根枝條的滑塊，觀察小鳥腳下的落點。鳥越重壓得越低，附近的結會分攤重量。讓所有落點進入綠帶再試睡。",
-      "Свяжите ветки и добавьте подстилки. Открытое напряжение. Переместите ползунок для каждой ветки. Тяжелые птицы погружаются ниже, и близлежащие узлы делят нагрузку. Приведите каждый посадочный знак в зеленую полосу.",
-      "Legare i rami e aggiungere lettiera. Aprire la tensione. Spostare un cursore per ogni ramoscello. Gli uccelli più pesanti affondano più in basso e i nodi vicini condividono il carico. Porta ogni segno di atterraggio all'interno della sua banda verde.",
+      "Свяжите готовые ветки, постелите траву и нажмите «Изгиб». Передвигайте ползунки веток и следите за отметками под птенцами. Тяжёлые птенцы сильнее прогибают ветки, а ближние узлы делят нагрузку. Когда все отметки окажутся в зелёной полосе, уложите птенцов.",
+      "Lega i rametti già posati, aggiungi l’erba e premi Curvatura. Sposta i cursori dei rami e guarda i segni sotto gli uccellini. I più pesanti scendono di più e i nodi vicini distribuiscono il carico. Porta tutti i segni nella fascia verde e prova il nido.",
     ],
-    tension: ['调弧', 'Tension', '調整', '조절', 'Tension', 'Spannung', 'Tensión', 'Tensão', "Căng thẳng", "Gerginlik", "Tegangan", "調弧", "Напряжение", "Tensione"],
+    tension: ['调弧', 'Tension', '調整', '조절', 'Tension', 'Spannung', 'Tensión', 'Tensão', "Chỉnh độ cong", "Eğimi ayarla", "Atur lengkung", "調弧", "Изгиб", "Curvatura"],
     tune: [
       '左右拖枝条滑块，让每只鸟的落点都进入绿带。',
       'Slide each twig until every foot mark is in green.',
@@ -407,12 +424,12 @@
       'Schiebe die Zweige auf die grünen Bereiche.',
       'Mueve las ramas hasta llevar las marcas al verde.',
       'Mova os galhos até pôr todas as marcas no verde.',
-      "Đẩy từng cành cho đến khi mỗi dấu chân đều màu xanh lá cây.",
-      "Her ayak izi yeşil olana kadar her dalını kaydır.",
-      "Seret setiap ranting sampai setiap tanda kaki menjadi hijau.",
+      "Kéo các thanh trượt để mọi vạch nằm trong dải xanh.",
+      "Sürgüleri oynatıp tüm işaretleri yeşil şeride getir.",
+      "Geser pengatur agar semua penanda berada di pita hijau.",
       "左右拖枝條滑塊，讓每隻鳥的落點都進入綠帶。",
-      "Скользите каждую ветку, пока каждый след ног не окажется зеленым.",
-      "Fai scorrere ogni ramoscello fino a quando ogni traccia è verde.",
+      "Переместите ползунки так, чтобы все отметки попали в зелёную полосу.",
+      "Sposta i cursori per portare ogni segno nella fascia verde.",
     ],
     seat: [
       '小鸟坐得不稳。点调弧，修正红色落点。',
@@ -423,12 +440,12 @@
       'Wackelig. Korrigiere unter Spannung die roten Marken.',
       'Inestable. Corrige las marcas rojas en Tensión.',
       'Instável. Corrija as marcas vermelhas em Tensão.',
-      "Không ổn định. Mở Tension để sửa các dấu đỏ.",
-      "Değişmez. Kırmızı işaretleri düzeltmek için Tension'u aç.",
-      "Tidak stabil. Buka Tension untuk memperbaiki tanda merah.",
+      "Chim chưa ngồi vững. Nhấn Chỉnh độ cong để sửa các vạch đỏ.",
+      "Kuşlar dengede değil. Eğimi ayarla’ya dokunup kırmızı işaretleri düzelt.",
+      "Burung belum stabil. Ketuk Atur lengkung untuk memperbaiki penanda merah.",
       "小鳥坐得不穩。點調弧，修正紅色落點。",
-      "Неустойчивый. Открыть напряжение, чтобы зафиксировать красные метки.",
-      "Instabile. Aprire Tension per fissare i segni rossi.",
+      "Птенцам неудобно. Нажмите «Изгиб» и поправьте красные отметки.",
+      "Gli uccellini non sono stabili. Premi Curvatura e correggi i segni rossi.",
     ],
     even: [
       '越靠近绿带中线，落脚越稳。',
@@ -439,12 +456,12 @@
       'Die Mitte des Bands ist stabiler.',
       'El centro de la banda es más estable.',
       'O centro da faixa é mais estável.',
-      "Gần trung tâm thì ổn định hơn.",
-      "Merkezine yaklaştıkça daha sabit olur.",
-      "Lebih dekat ke pusat lebih stabil.",
+      "Càng gần giữa dải xanh, chim càng vững.",
+      "Yeşil şeridin ortasına yaklaştıkça denge artar.",
+      "Makin dekat ke tengah pita hijau, makin stabil pijakannya.",
       "越靠近綠帶中線，落腳越穩。",
-      "Ближе к центру более стабильным.",
-      "Più vicino al centro è più stabile.",
+      "Чем ближе к середине зелёной полосы, тем устойчивее.",
+      "Più il segno è vicino al centro della fascia verde, più stabile è l’appoggio.",
     ],
   };
   const I = window.BooplandI18n,
@@ -643,20 +660,21 @@
       scale,
     );
   }
-  const saveKey = 'boopland:' + slug + ':v1';
-  let book = { level: 0, stars: {}, list: [], draft: null },
-    blocked = false;
-  try {
-    let data = JSON.parse((F?.storage ?? localStorage).getItem(saveKey));
-    if (data && Array.isArray(data.list) && data.stars) Object.assign(book, data);
-  } catch {}
-  book.extra ??= {};
+  const session = window.BooplandAtelierSession({
+    slug, count, extraCount, colors: palette.length,
+    key: 'boopland:' + slug + ':v1',
+    storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+  });
+  const { book } = session;
+  let blocked = false;
   let special = !!book.draft?.special,
     level = F?.pick(count) ?? clamp(book.level | 0, 0, count - 1),
     free = false,
     S,
     U = {},
     history = [],
+    future = [],
+    beforeChange = null,
     active = null,
     stamp = 0,
     view = null,
@@ -669,28 +687,38 @@
     drawScale = 1,
     currentFrame = 0;
   const now = () => performance.now();
-  function persist() {
-    if (!S) return;
-    if (!free && !special) book.level = level;
-    book.draft = { level, free, special, S: clone(S), paletteIndex };
-    try {
-      (F?.storage ?? localStorage).setItem(saveKey, JSON.stringify(book));
-      blocked = false;
-    } catch {
-      blocked = true;
+  function persist(passive = false) {
+    if (!S || active !== null) return;
+    if (beforeChange) {
+      if ((free && beforeChange[2] !== level) ||
+          beforeChange[1] !== paletteIndex || JSON.stringify(beforeChange[0]) !== JSON.stringify(S)) {
+        history.push(beforeChange);
+        if (history.length > 48) history.shift();
+        future.length = 0;
+      }
+      beforeChange = null;
     }
+    const draft = { level, free, special, S: clone(S), paletteIndex };
+    blocked = !session.save(draft, history, future, passive);
+  }
+  // A free drawing can be based on a different board than a saved copy.
+  function checkpoint() {
+    return free ? [clone(S), paletteIndex, level] : [clone(S), paletteIndex];
   }
   function remember() {
-    history.push([clone(S), paletteIndex]);
-    if (history.length > 48) history.shift();
+    beforeChange ??= checkpoint();
   }
   function resume() {
     U = {};
+    keys.reset();
     if (app.resume) app.resume();
   }
-  function undo() {
-    if (!history.length) return;
-    [S, paletteIndex] = history.pop();
+  function travel(from, to) {
+    if (active !== null || !from.length || dialog.open || app.busy()) return;
+    to.push(checkpoint());
+    const entry = from.pop();
+    [S, paletteIndex] = entry;
+    if (free && entry.length === 3) level = entry[2];
     lastFlash = '';
     resume();
     commit();
@@ -704,15 +732,20 @@
         : (special ? '✧ ' : t('menu') + ' ') + (level + 1) + ' / ' + (special ? extraCount : count)) + ' ▾';
     $('branch').textContent = special ? t('regular') : '✦ ' + t('branch');
     $('points').textContent = free ? '✧' : stars((special ? book.extra : book.stars)[level] || 0);
-    $('session').textContent = F?.saveNote || '';
+    const note = F?.saveNote || (blocked ? window.BooplandI18n.t('common.sessionOnly') : '');
+    if ($('session').textContent !== note) $('session').textContent = note;
+    canvas.setAttribute('aria-description', t('keys'));
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = app.status?.() || '';
-    $('undo').disabled = !history.length;
+    const preview = app.busy();
+    $('undo').disabled = preview || !history.length;
+    $('redo').disabled = preview || !future.length;
+    $('reset').disabled = preview;
     $('main').textContent = t(app.button?.() || 'done');
     tools = app.tools?.() || [];
     const wrap = $('extras');
     if (wrap.children.length !== tools.length)
-      wrap.replaceChildren(...tools.map((_, i) => button('', () => tools[i]?.[1]())));
+      wrap.replaceChildren(...tools.map((_, i) => button('', () => { if (active === null) tools[i]?.[1](); })));
     tools.forEach(([key, _, on, disabled], i) => {
       let b = wrap.children[i];
       b.textContent = t(key);
@@ -742,20 +775,33 @@
   function cycle() {
     mutate(() => (paletteIndex = (paletteIndex + 1) % palette.length));
   }
-  function start(i = level, blank = false, recover = false, variant = false) {
+  function start(i, blank, variant, item) {
+    session.sync();
+    const prior = session.page(i, variant, blank);
     special = variant && !blank;
-    if (recover) i = clamp(book.draft?.level ?? i, 0, (special ? extraCount : count) - 1);
-    active = null;
-    history = [];
-    lastFlash = '';
-    level = i;
     free = blank;
-    paletteIndex = i % 5;
-    S = app.init();
-    if (recover && book.draft && book.draft.level === i && book.draft.free === blank) {
-      S = book.draft.S;
-      paletteIndex = book.draft.paletteIndex | 0;
+    level = prior?.draft.level ?? i;
+    active = beforeChange = null;
+    history = prior ? clone(prior.trail) : [];
+    future = prior ? clone(prior.redo) : [];
+    lastFlash = '';
+    paletteIndex = prior?.draft.paletteIndex ?? level % palette.length;
+    S = prior ? clone(prior.draft.S) : app.init();
+    if (item) {
+      remember();
+      level = item.level;
+      S = clone(item.S);
+      paletteIndex = item.paletteIndex;
     }
+    resume();
+    commit();
+  }
+  function reset() {
+    if (active !== null || app.busy()) return;
+    remember();
+    lastFlash = '';
+    paletteIndex = level % palette.length;
+    S = app.init();
     resume();
     commit();
   }
@@ -813,6 +859,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      keys.draw(keyRing);
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -833,27 +884,48 @@
       y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
     };
   }
+  // Roll back only the unfinished gesture. The undo and redo stacks belong
+  // to earlier completed edits and must survive cancellation and tab changes.
+  function abortGesture() {
+    if (active === null) return false;
+    const id = active;
+    active = null;
+    if (beforeChange) [S, paletteIndex] = beforeChange;
+    beforeChange = null;
+    lastFlash = '';
+    if (id >= 0 && canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    resume();
+    refresh();
+    request();
+    return true;
+  }
   function handle(e) {
-    if (active !== null && active !== e.pointerId) return;
-    if (e.type !== 'pointerdown' && active === null) return;
-    let { x, y } = eventPoint(e);
     if (e.type === 'pointerdown') {
-      if (e.button !== 0 || active !== null) return;
+      if (e.button !== 0 || active !== null || dialog.open || app.busy?.()) return;
       canvas.setPointerCapture(e.pointerId);
       active = e.pointerId;
       lastFlash = '';
+      remember();
+      const { x, y } = eventPoint(e);
       app.down?.(x, y);
-    } else if (active !== null) {
+    } else if (active === e.pointerId) {
+      if (e.type === 'pointercancel' || e.type === 'lostpointercapture') return abortGesture();
+      const { x, y } = eventPoint(e);
       if (e.type === 'pointermove') app.move?.(x, y);
       else {
         active = null;
-        app.up?.(x, y, e.type === 'pointercancel');
+        app.up?.(x, y, false);
         persist();
       }
-    }
+    } else return;
     refresh();
     request();
   }
+  window.addEventListener('blur', abortGesture);
+  window.addEventListener('pagehide', abortGesture);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) abortGesture();
+  });
   for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
     canvas.addEventListener(name, handle);
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
@@ -884,6 +956,7 @@
   function panel(title, redraw) {
     view = redraw;
     sheet.replaceChildren();
+    dialog.classList.toggle('help', redraw === help);
     let x = button('×', close, 'x');
     x.setAttribute('aria-label', t('close'));
     sheet.append(row(element('h2', title), x));
@@ -901,24 +974,26 @@
     }
   });
   function help() {
+    const old = dialog.open && sheet.querySelector('.instructions');
+    const progress = old ? old.scrollTop / max(1, old.scrollHeight - old.clientHeight) : 0;
+    const reading = old === document.activeElement;
     panel(t('help'), help);
-    sheet.append(element('p', t('desc')), element('p', t('guide')));
-    if (text.extra) sheet.append(element('p', t('extra')));
-    sheet.append(element('h2', t('branch')), element('p', t('rules')));
-    sheet.append(button(t('resume'), close, 'prime'));
+    const body = element('div', '', 'instructions');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', t('help'));
+    body.append(element('p', t('desc')), element('p', t('guide')));
+    if (text.extra) body.append(element('p', t('extra')));
+    body.append(element('h2', t('branch')), element('p', t('rules')), element('p', t('keys'), 'keys'));
+    sheet.append(body, button(t('resume'), close, 'prime'));
+    if (reading) body.focus({ preventScroll: true });
+    body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
   }
   function visit(i, variant, blank = false) {
-    if (i === level && variant === special && blank === free) return;
-    const key = variant ? 'extra' : blank ? 'free' : 'main';
-    book.folders ??= {};
-    book.folders[special ? 'extra' : free ? 'free' : 'main'] = clone(book.draft);
-    const prior = book.folders[key];
-    if (prior && prior.level === i) {
-      book.draft = prior;
-      start(i, blank, true, variant);
-    } else start(i, blank, false, variant);
+    if (i !== level || variant !== special || blank !== free) start(i, blank, variant);
   }
   function menu(variant = special) {
+    session.sync();
     const refreshMenu = () => menu(variant);
     panel(t(variant ? 'branch' : 'menu'), refreshMenu);
     const toggle = button(variant ? t('regular') : '✦ ' + t('branch'), () => menu(!variant), 'on');
@@ -935,18 +1010,27 @@
         },
         i === level && !free && special === variant ? 'on' : '',
       );
+      if (i === level && !free && special === variant) b.setAttribute('aria-current', 'true');
       if (story && !variant && i && !book.stars[i - 1]) b.disabled = true;
-      b.append(element('small', stars((variant ? book.extra : book.stars)[i] || 0)));
+      const score = (variant ? book.extra : book.stars)[i] || 0;
+      const page = session.page(i, variant, false);
+      if (!score && (page?.trail.length || page?.redo.length)) {
+        b.classList.add('draft');
+        b.title = t('resume');
+        b.setAttribute('aria-label', t('resume') + ' · ' + (i + 1));
+      }
+      b.append(element('small', stars(score)));
       grid.append(b);
     }
     sheet.append(grid);
+    grid.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
     if (!story)
       sheet.append(
         button(
           t('free'),
           () => {
             close();
-            visit(book.folders?.free?.level ?? level, false, true);
+            visit(level, false, true);
           },
           'free',
         ),
@@ -1007,6 +1091,7 @@
     persist();
   }
   function album() {
+    session.sync();
     panel(t('album'), album);
     const list = element('div', '', 'gallery');
     book.list.forEach((item, j) => {
@@ -1040,16 +1125,7 @@
       t('revise'),
       () => {
         close();
-        special = !!item.special;
-        free = item.free;
-        level = item.level;
-        paletteIndex = item.paletteIndex;
-        S = clone(item.S);
-        history = [];
-        active = null;
-        lastFlash = '';
-        resume();
-        commit();
+        start(item.level, item.free, !!item.special, item);
       },
       'on',
     );
@@ -1098,7 +1174,8 @@
       () => {
         if (!free && last && level === limit - 1) return menu();
         close();
-        start(free ? level : (level + 1) % limit, free, false, special);
+        if (free) reset();
+        else visit((level + 1) % limit, special);
       },
       'prime',
     );
@@ -1606,11 +1683,77 @@
         tuft(332, 337, 0.8, 0.6);
       }
     }
+    let joint = 0, tension = 0;
+    function removeArm(i) {
+      if (special || !S.arms[i]) return;
+      mutate(() => {
+        const removed = structure().knots.filter(k => k.i === i || k.j === i).map(k => k.key);
+        S.arms.splice(i, 1);
+        S.ties = S.ties.filter(k => !removed.includes(k));
+        U = {};
+      });
+    }
     return {
       init: () => startNest(),
       draw: render,
+      busy: () => !!(U.test),
+      key(k, shift) {
+        const i = Number(k) - 1;
+        const dir = k === 'arrowleft' ? -1 : k === 'arrowright' ? 1 : 0;
+        if (k === 'c') useTool(0);
+        else if (special && (k === 't' || (S.panel && k === 'escape'))) useTool(1);
+        else if (S.panel) {
+          tension = min(tension, S.arms.length - 1);
+          if (i >= 0 && i < S.arms.length) tension = i;
+          else if (k === 'arrowup') tension = max(0, tension - 1);
+          else if (k === 'arrowdown') tension = min(S.arms.length - 1, tension + 1);
+          else if (dir) {
+            const next = S.arms[tension][2] + dir * (shift ? 5 : 1);
+            keys.playAt(130 + ((next - 3) * 273) / 47, sliderY(tension));
+          } else return false;
+        } else if (!special && shift && i >= 0 && i < S.arms.length) removeArm(i);
+        else if (!special && i >= 0 && i < 6) {
+          if (U.post === i) U = {};
+          else if (U.post == null || (U.post < 3) === (i < 3)) U = { post: i };
+          else {
+            const a = U.post;
+            keys.playAt(a < 3 ? 68 : 412, perch(a % 3), i < 3 ? 68 : 412, perch(i % 3));
+          }
+        } else if (k === 'escape' && U.post != null) U = {};
+        else if (i >= 6 && i < 9) keys.playAt(142 + (i - 6) * 98, 405);
+        else if (dir || k === ' ' || k === 'home') {
+          const { knots } = structure();
+          if (!knots.length) return true;
+          joint = k === 'home' ? 0 : (joint + dir + knots.length) % knots.length;
+          if (k === ' ') keys.playAt(knots[joint].x, knots[joint].y);
+        } else return false;
+        return true;
+      },
+      keyArt() {
+        if (U.rest) return;
+        if (S.panel) {
+          tension = min(tension, S.arms.length - 1);
+          S.arms.forEach((v, i) => keyMark(13, sliderY(i), i + 1, i === tension));
+          return;
+        }
+        const { knots, rain } = structure();
+        if (!special) {
+          for (let i = 0; i < 6; i++) keyMark(i < 3 ? 26 : 454, perch(i % 3), i + 1, U.post === i);
+        }
+        if (knots.length) {
+          joint %= knots.length;
+          keyRing(knots[joint].x, knots[joint].y, false, 22);
+        }
+        keyMark(105, 431, 7, S.pad[0]);
+        if (rain) keyMark(205, 431, 8, S.drain);
+        keyMark(375, 431, 9, S.pad[1]);
+      },
       down(x, y) {
         if (U.test) return;
+        if (U.rest) {
+          U = {};
+          return;
+        }
         U = {};
         if (S.panel) {
           const i = round((y - 223) / 62);
@@ -1657,12 +1800,7 @@
         }
         const f = (x - 68) / 344;
         let i = S.arms.findIndex(a => f > 0 && f < 1 && abs(height(a, f) - y) < 16);
-        if (!special && i >= 0)
-          mutate(() => {
-            const keys = st.knots.filter(k => k.i === i || k.j === i).map(k => k.key);
-            S.arms.splice(i, 1);
-            S.ties = S.ties.filter(k => !keys.includes(k));
-          });
+        if (i >= 0) removeArm(i);
       },
       move(x, y) {
         if (S.panel) return pull(x);
@@ -1697,31 +1835,37 @@
         if (!U.test) return;
         U.t += dt;
         if (U.t >= 1620) {
-          U = { rest: true };
+          const resting = U = { rest: true };
           const check = structure();
           const weights = special ? measure(check) : null;
           if (special && !check.fail) {
             if (!weights.solid) {
               flash('seat');
               setTimeout(() => {
-                if (U.rest) {
+                if (U === resting) {
                   U = {};
                   S.panel = true;
                   lastFlash = '';
                   commit();
                 }
               }, 1150);
-            } else finished(weights.precise ? 3 : 2, weights.precise ? '' : 'even');
+            } else {
+              U = {};
+              finished(weights.precise ? 3 : 2, weights.precise ? '' : 'even');
+            }
           } else if (check.fail && !free) {
             flash(check.fail);
             setTimeout(() => {
-              if (U.rest) {
+              if (U === resting) {
                 U = {};
                 request();
                 refresh();
               }
             }, 1600);
-          } else finished(check.balance ? 3 : 2, check.balance ? '' : 'balance');
+          } else {
+            U = {};
+            finished(check.balance ? 3 : 2, check.balance ? '' : 'balance');
+          }
           return false;
         }
         return true;
@@ -1755,20 +1899,40 @@
       },
     };
   })();
-  $('pick').onclick = () => menu();
-  $('branch').onclick = () => menu(!special);
-  $('help').onclick = help;
-  $('gallery').onclick = album;
-  $('undo').onclick = undo;
-  $('reset').onclick = () => {
-    if (active === null) {
-      let old = clone(S),
-        colour = paletteIndex;
-      start(level, free, false, special);
-      history.push([old, colour]);
+  $('pick').onclick = () => { if (active === null) menu(); };
+  $('branch').onclick = () => { if (active === null) menu(!special); };
+  $('help').onclick = () => { if (active === null) help(); };
+  $('gallery').onclick = () => { if (active === null) album(); };
+  $('undo').onclick = () => travel(history, future);
+  $('redo').onclick = () => travel(future, history);
+  $('reset').onclick = reset;
+  const useTool = i => $('extras').children[i]?.click();
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 12, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.8);
+    label(x, y + 0.5, String(key), 17, selected ? '#fff9e6' : ink);
+  }
+  function keyRing(x, y, pressed, r = 10) {
+    circle(x, y, r, null, '#fff9e6', 6);
+    circle(x, y, r, null, pressed ? red : ink, 2.6);
+    if (pressed) dot(x, y, 2.8, red);
+  }
+  const keys = window.BooplandDrawingKeys({
+    app, canvas, dialog, sheet, request, view: () => view?.(),
+    active: () => active, abort: abortGesture, main: $('main'),
+    begin(x, y) {
+      active = -1;
+      lastFlash = '';
+      remember();
+      app.down?.(x, y);
       refresh();
-    }
-  };
+      request();
+    },
+    finish(x, y) {
+      active = null;
+      app.up?.(x, y, false);
+      commit();
+    },
+  });
   $('main').onclick = () => {
     if (active === null) {
       lastFlash = '';
@@ -1779,12 +1943,12 @@
   };
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    keys.redrawDialog();
     request();
   });
-  window.addEventListener('pagehide', persist);
+  window.addEventListener('pagehide', () => persist(true));
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) persist();
+    if (document.hidden) persist(true);
     else {
       stamp = 0;
       request();
@@ -1795,6 +1959,6 @@
     request();
   });
   new ResizeObserver(fit).observe($('stage'));
-  start(level, !!book.draft?.free, true, special);
+  start(book.draft?.level ?? level, !!book.draft?.free, special);
   fit();
 })();

@@ -136,7 +136,7 @@ h1 {font-size:clamp(27px,3.5vw,48px)}
 .jump {justify-content:center}
 #track .jump button {width:44px;font-size:18px}
 #track p {font-size:14px;color:var(--muted)}
-dialog {padding:0;border:1px solid #a39276;width:min(460px,calc(100vw - 18px));max-width:none;max-height:calc(100dvh - 16px);color:var(--pencil)}
+dialog {padding:0;border:1px solid #a39276;width:min(460px,calc(100vw - 18px));max-width:none;max-height:calc(100dvh - max(16px,env(safe-area-inset-top) + env(safe-area-inset-bottom)));color:var(--pencil)}
 dialog::backdrop {background:#13292abe}
 .sheet-inner {display:flex;flex-direction:column;text-align:center;margin:8px;border:1px dashed #b7ae97;max-height:calc(100dvh - 36px)}
 .sheet-content {overflow:auto;padding:15px;scrollbar-width:thin}
@@ -251,3 +251,5 @@ dialog[data-view=atlas] #stamp,dialog[data-view=pause] #stamp {display:none}
   .plate .chapter {overflow-wrap:anywhere}
   .plate #tasks {font-family:"Segoe UI",sans-serif;font-size:12px}
 }
+:root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }

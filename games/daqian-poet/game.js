@@ -4,16 +4,28 @@ const I=window.BooplandI18n,E=window.DaqianEngine,C=window.DaqianCharacters,$=id
 const S=window.DaqianSalon;
 let atSalon=false,round=null,best={},archive={},seen=new Set(),lastActor;
 const KEY='boopland-daqian-poet-v1';
+if(!window.BooplandBook||!window.BooplandProgress)return;
+const storage=window.BooplandBook({
+ pages:['slots','archive'],sets:['seen'],records:{best:'max'},groups:[['auto'],['salon']],
+ merge(next,other){
+  if(!next.auto&&valid(other.auto))next.auto=other.auto;
+  if(!next.salon&&S.restore(other.salon))next.salon=other.salon;
+  for(let i=0;i<3;i++)if(!next.slots[i]&&valid(other.slots?.[i]))next.slots[i]=other.slots[i];
+ }
+});
 let engine=new E.Engine(),playing=false,composing=false,toastTimer,modalRefresh=null,store={version:1,auto:null,slots:[null,null,null]},readError=false,storageWarned=false;
-try{const raw=localStorage.getItem(KEY);if(raw){const value=JSON.parse(raw);if(value.version!==1||!Array.isArray(value.slots))throw Error('Invalid store');store={version:1,auto:value.auto||null,slots:[0,1,2].map(i=>value.slots[i]||null)};
- round=S.restore(value.salon);
+function readBook(){
+ try{const raw=storage.getItem(KEY);if(raw){const value=JSON.parse(raw);if(value.version!==1||!Array.isArray(value.slots))throw Error('Invalid store');store={version:1,auto:value.auto||null,slots:[0,1,2].map(i=>value.slots[i]||null)};
+ if(!atSalon)round=S.restore(value.salon);
  for(const k of S.modes)if(Number.isInteger(value.best?.[k])&&value.best[k]>0&&value.best[k]<=6)best[k]=value.best[k];
  if(Array.isArray(value.seen))seen=new Set(value.seen.filter(id=>typeof id==='string'&&Object.hasOwn(E.story.byId,id)));
  for(const k of Object.keys(E.story.finales)){const s=valid(value.archive?.[k]);if(s&&s.node===k+'-end')archive[k]=s;}
  if(store.auto&&!valid(store.auto))readError=true;
  }}catch{readError=true;}
+}
+readBook();
 function valid(raw){try{return E.restore(raw);}catch{return null;}}
-function persist(explicit=false){try{localStorage.setItem(KEY,JSON.stringify({...store,salon:round,best,archive,seen:[...seen]}));if(explicit)toast('saved');return true;}catch{if(explicit||!storageWarned)toast('saveFailed');storageWarned=true;return false;}}
+function persist(explicit=false){try{storage.setItem(KEY,JSON.stringify({...store,salon:round,best,archive,seen:[...seen]}));if(explicit)toast('saved');return true;}catch{if(explicit||!storageWarned)toast('saveFailed');storageWarned=true;return false;}}
 function autosave(){if(playing){store.auto=engine.snapshot();persist();}}
 function toast(key){clearTimeout(toastTimer);$('toast').textContent=t(key);$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,4200);}
 function element(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
@@ -96,8 +108,8 @@ function render(){
 function count(){$('char-count').textContent=Array.from($('poem-input').value).length+' / 1800';}
 function advance(){
  if(engine.node.finale)archive[engine.node.finale]=engine.snapshot();
- autosave();render();
  for(const id of engine.state.history.slice(0,-1))seen.add(id);
+ autosave();render();
 }
 function forward(skip=false){
  do{
@@ -106,7 +118,7 @@ function forward(skip=false){
  }while(skip&&engine.node.kind==='talk'&&seen.has(engine.node.id));
  advance();
 }
-function start(){const run=()=>{engine=new E.Engine();playing=true;advance();};if(valid(store.auto))confirm('newConfirm',run);else run();}
+function start(){readBook();const run=()=>{engine=new E.Engine();playing=true;advance();};if(valid(store.auto))confirm('newConfirm',run);else run();}
 function resume(raw){const s=valid(raw);if(!s){toast('badSave');return;}closeModal();atSalon=false;engine=new E.Engine(s);playing=true;advance();}
 function fill(poem){if(atSalon||!playing||engine.node.kind!=='poem'||engine.state.phase!=='node')return;engine.draft(poem.body);$('poem-input').value=poem.body;count();autosave();closeModal();}
 function present(allowUnknown=false){
@@ -178,6 +190,7 @@ function history(saved){
  if(!saved)$('modal-body').scrollTop=$('modal-body').scrollHeight;
 }
 function album(){
+ readBook();
  modal('album',body=>{
   body.append(element('p',t('paper')+' · '+Object.keys(archive).length+'/9'));
   const grid=element('div',undefined,'album');body.append(grid);
@@ -192,6 +205,7 @@ function album(){
  },playing?[{label:'history',run:()=>history()},{label:'replay',run:()=>{closeModal();start();}}]:[]);
 }
 function salonMenu(){
+ readBook();
  modal('salon',body=>{
   body.append(element('p',t('salonHelp')));
   const grid=element('div',undefined,'menu-grid');body.append(grid);
@@ -307,7 +321,7 @@ function relations(){modal('relations',body=>{
  }
 });}
 function help(){modal('help',body=>{const div=element('div',undefined,'help-copy');for(let i=1;i<=4;i++)div.append(element('p',t('help'+i)));div.append(element('p',t('bookHelp')),element('p',t('salonHelp')));body.append(div);});}
-function slots(mode){modal(mode,body=>{
+function slots(mode){readBook();modal(mode,body=>{
  const list=element('div',undefined,'save-list');
  const entries=mode==='load'?[['auto',store.auto],...store.slots.map((s,i)=>[i,s])]:store.slots.map((s,i)=>[i,s]);
  for(const [id,raw] of entries){const s=valid(raw),row=element('div',undefined,'save-slot'),info=element('div');info.append(element('h3',id==='auto'?t('autosave'):t('slot',{n:id+1})),element('small',s?t(chapter(s))+' · '+new Date(s.updatedAt).toLocaleString(I.language):raw?t('badSave'):t('emptySlot')));const b=button(t(mode),()=>{
@@ -322,7 +336,7 @@ function phrase(){if(!soundOn||document.hidden||!audio)return;const notes=[0,7,9
 async function toggleSound(){soundOn=!soundOn;if(soundOn){try{audio??=new (window.AudioContext||window.webkitAudioContext)();await audio.resume();phrase();}catch{soundOn=false;}}else stopMusic();updateSound();}
 function viewport(){const h=Math.round(window.visualViewport?.height||window.innerHeight);document.documentElement.style.setProperty('--viewport',h+'px');document.documentElement.classList.toggle('keyboard-open',document.activeElement===$('poem-input')&&h<window.innerHeight*.78);}
 window.addEventListener('resize',viewport);window.visualViewport?.addEventListener('resize',viewport);$('poem-input').addEventListener('focus',viewport);$('poem-input').addEventListener('blur',viewport);
-$('start').onclick=start;$('continue').onclick=()=>resume(store.auto);$('next').onclick=()=>forward();$('skip').onclick=()=>forward(true);$('result-next').onclick=()=>forward();$('submit').onclick=()=>present();$('choose-poem').onclick=library;$('book').onclick=library;$('menu').onclick=menu;$('history').onclick=()=>history();$('close-modal').onclick=closeModal;$('sound').onclick=toggleSound;$('replay').onclick=()=>engine.node.finale?album():start();
+$('start').onclick=start;$('continue').onclick=()=>{readBook();resume(store.auto);};$('next').onclick=()=>forward();$('skip').onclick=()=>forward(true);$('result-next').onclick=()=>forward();$('submit').onclick=()=>present();$('choose-poem').onclick=library;$('book').onclick=library;$('menu').onclick=menu;$('history').onclick=()=>history();$('close-modal').onclick=closeModal;$('sound').onclick=toggleSound;$('replay').onclick=()=>engine.node.finale?album():start();
 $('second').onclick=()=>{
  if(engine.node.finale){const index=engine.state.marks.findIndex(m=>m.id==='ending');confirm('rewriteAsk',()=>{if(engine.rewind(index)&&engine.second())advance();});}
  else if(engine.second())advance();
@@ -333,7 +347,7 @@ $('poem-input').addEventListener('input',()=>{engine.draft($('poem-input').value
 $('poem-input').addEventListener('compositionstart',()=>composing=true);$('poem-input').addEventListener('compositionend',()=>{composing=false;engine.draft($('poem-input').value);autosave();});
 $('modal').addEventListener('close',()=>{if(!$('modal').open)modalRefresh=null;});
 document.addEventListener('keydown',event=>{if(event.isComposing||composing||$('modal').open||/^(INPUT|TEXTAREA|BUTTON|A)$/.test(event.target.tagName)||event.ctrlKey||event.metaKey||event.altKey)return;if(!atSalon&&playing&&engine.node.kind==='talk'&&[' ','ArrowRight'].includes(event.key)){event.preventDefault();forward();}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){autosave();stopMusic();}else if(soundOn&&audio)audio.resume().then(phrase).catch(()=>{});});window.addEventListener('pagehide',autosave);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMusic();}else if(soundOn&&audio)audio.resume().then(phrase).catch(()=>{});});
 window.addEventListener('boopland:languagechange',()=>{const refresh=modalRefresh;render();if(refresh)refresh();});
 window.DaqianGame=Object.freeze({snapshot:()=>engine.snapshot(),get playing(){return playing;}});
 viewport();render();if(readError)toast('badSave');

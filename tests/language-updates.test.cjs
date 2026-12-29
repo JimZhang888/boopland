@@ -37,6 +37,8 @@ test('The first pageshow preserves live text, while a cached page picks up the l
   assert.equal(passes, 1);
   assert.equal(control.textContent, '返回大厅');
   control.textContent = '第 8 关';
+  assert.equal(window.BooplandI18n.setLanguage('zh-CN', false), true);
+  assert.equal(control.textContent, '第 8 关');
   events.forEach(fn => fn({ persisted: false }));
   assert.equal(control.textContent, '第 8 关');
   assert.equal(passes, 1);
@@ -47,6 +49,45 @@ test('The first pageshow preserves live text, while a cached page picks up the l
   assert.equal(attrs['aria-label'], 'Choose language');
   assert.equal(attrs.title, 'Back home ↗');
   assert.equal(attrs.content, attrs.title);
+  control.textContent = 'Resume';
+  events.forEach(fn => fn({ persisted: true }));
+  assert.equal(passes, 2);
+  assert.equal(control.textContent, 'Resume');
+});
+
+test('blocked reads preserve history and recent languages while an explicit choice still works', () => {
+  const window = { addEventListener() {}, dispatchEvent() {} };
+  const document = {
+    currentScript: { src: 'https://example.test/i18n.js' },
+    documentElement: {}, addEventListener() {}, querySelectorAll: () => []
+  };
+  const location = new URL('https://example.test/games/river-ribbon/index.html?lang=en');
+  const data = new Map([
+    ['boopland-recent-languages', '["en","fr","de"]'],
+    ['boopland-play-history:/games/', '{"rug-rescue":123}']
+  ]);
+  let denied = true;
+  const localStorage = {
+    getItem(key) {
+      if (denied) throw new Error('denied');
+      return data.get(key) ?? null;
+    },
+    setItem: (key, value) => data.set(key, value)
+  };
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '../i18n.js'), 'utf8'), {
+    window, location, document, localStorage, URL, CustomEvent: class {}
+  });
+  const { BooplandI18n: i18n, BooplandHistory: history } = window;
+  assert.equal(i18n.setLanguage('ru'), true);
+  assert.equal(data.get('boopland-language'), 'ru');
+  assert.equal(data.get('boopland-recent-languages'), '["en","fr","de"]');
+  assert.equal(data.get(history.key), '{"rug-rescue":123}');
+  denied = false;
+  i18n.setLanguage('ru');
+  history.record(location.href);
+  assert.equal(data.get('boopland-recent-languages'), '["ru","en","fr"]');
+  assert.equal(history.read()['rug-rescue'], 123);
+  assert.ok(history.read()['river-ribbon'] > 0);
 });
 
 test('Reapplying the same language leaves translated controls untouched, including after a language switch', () => {

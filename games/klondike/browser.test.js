@@ -39,19 +39,19 @@ function fixture({ tableau = [], foundations = [[], [], [], []], waste = [], dra
 function almostWon() {
   return fixture({ tableau: [0, 1, 2, 3].map(s => [id(s, 13)]), foundations: Array.from({ length: 4 }, (_, s) => Array.from({ length: 12 }, (_, r) => id(s, r + 1))) });
 }
-async function open({ session, journey = 0, lang = 'zh-CN', viewport = { width: 390, height: 844 }, blocked = false, corrupt = false, url = fileURL } = {}) {
+async function open({ session, stored, journey = 0, lang = 'zh-CN', viewport = { width: 390, height: 844 }, blocked = false, corrupt = false, url = fileURL } = {}) {
   const context = await browser.newContext({ viewport, hasTouch: true, deviceScaleFactor: 1 });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('requestfailed', request => errors.push(`request: ${request.url()}`));
   if (blocked) await context.addInitScript(() => Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new DOMException('Blocked for test', 'SecurityError'); } }));
-  if (session || corrupt) await context.addInitScript(({ key, value }) => {
+  if (session || stored || corrupt) await context.addInitScript(({ key, value }) => {
     if (!sessionStorage.getItem('klondike-test-seeded')) {
       localStorage.setItem(key, value);
       sessionStorage.setItem('klondike-test-seeded', 'yes');
     }
-  }, { key: SAVE, value: corrupt ? '{broken' : JSON.stringify({ format: 1, game: session, elapsed: 0, journey }) });
+  }, { key: SAVE, value: corrupt ? '{broken' : JSON.stringify(stored ?? { format: 1, game: session, elapsed: 0, journey }) });
   await page.goto(`${url}?lang=${lang}`);
   await page.waitForSelector('.card');
   await page.waitForFunction(() => document.querySelectorAll('#board .column-number').length === 7);
@@ -191,6 +191,26 @@ test('refresh after a win or unfinished deal restores the result and keeps undo 
     assert.deepEqual((await saved(page)).game, almostWon());
     await done();
   }
+});
+
+test('a damaged active table preserves an independent parked deal and both draw statistics', async () => {
+  const game = fixture({tableau:[[id(0,13)]]}), record = wins => ({ wins, closed:0, solo:0, fast:0, least:0 });
+  const stored = { format:1, game:null, elapsed:30, journey:1,
+    slots:{ classic:{ game, elapsed:8, edition:{kind:'classic'} } },
+    stats:{1:record(3),3:record(2)} };
+  const {page, done} = await open({stored});
+  try {
+    for (let i=0; i<2; i++) {
+      const actual = await saved(page);
+      assert.equal(actual.journey, 1);
+      assert.equal(actual.stats[1].wins, 3);
+      assert.equal(actual.stats[3].wins, 2);
+      assert.deepEqual(actual.game, game);
+      assert.equal(actual.edition.kind, 'classic');
+      assert.deepEqual(actual.slots, {});
+      if (i===0) { await page.reload(); await page.waitForSelector('.card'); }
+    }
+  } finally { await done(); }
 });
 
 test('blocked storage and a corrupted save both leave a playable game', async () => {

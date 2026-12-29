@@ -91,7 +91,7 @@ h2{font:600 clamp(24px,2.3vw,34px)/1.17 var(--serif);color:#4a4839}
 .actions{display:grid;grid-template-columns:minmax(0,1fr) 58px 58px;gap:9px}
 .actions .primary{grid-column:1/-1;color:#fffdf3;font-weight:600;font-size:1rem}
 #redo .icon{transform:scaleX(-1)}
-dialog{width:min(435px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;padding:18px 22px 22px;overscroll-behavior:contain}
+dialog{width:min(435px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - max(24px,env(safe-area-inset-top) + env(safe-area-inset-bottom)));overflow:auto;padding:18px 22px 22px;overscroll-behavior:contain}
 dialog h2{font-size:25px}
 .cap,.transport,.chapters{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .cap{border-bottom:1px solid var(--rule);margin-bottom:10px}
@@ -252,3 +252,6 @@ dialog .primary{width:100%;color:white;margin-top:16px}
 @media(max-height:520px) and (min-width:521px){
   .spread button{font-size:.75rem}
 }
+:root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.mast h1{pointer-events:none}

@@ -1,5 +1,14 @@
 (() => {
   'use strict';
+  const localProgress = window.BooplandProgress({
+    merge(next, other) {
+      levels.forEach((_,i) => {
+        const old=other.records?.[i], r=next.records[i];
+        if (!legalTime(old?.time) || !old.time) return;
+        next.records[i]={time:Math.min(r?.time??Infinity,old.time),all:!!r?.all||old.all===true,gold:!!r?.gold||old.gold===true};
+      });
+    }
+  });
   const {levels,position,pace,joined,distance}=UmbrellaStreet;
   const {paint,fabrics}=RainInk;
   const $=id=>document.getElementById(id);
@@ -26,7 +35,7 @@
   const legalTime=v=>Number.isFinite(v)&&v>=0&&v<86400;
   const inside=(n,a)=>Number.isInteger(n)&&n>=0&&n<a.length;
   try{
-    store=feed?.storage??localStorage;
+    store=feed?.storage??localProgress;
     const data=JSON.parse(store.getItem(key));
     if(data&&Array.isArray(data.records)){
       progress.records=levels.map((l,i)=>{
@@ -42,7 +51,7 @@
     }
   }catch{if(!store)temporary=true}
   function save(){
-    try{store.setItem(key,JSON.stringify(progress))}
+    try{store.setItem(key,JSON.stringify(progress));temporary=!!feed;}
     catch{temporary=true}
   }
   const medals=(r,l)=>r?1+Number(r.all)+Number(r.time<=l.par):0;
@@ -76,11 +85,15 @@
     $('page').hidden=count<2;
     $('scores').title=t('par',{t:m.level.par});
   }
+  function veil(visible){
+    $('veil').hidden=!visible;
+    $('street').inert=$('actions').inert=visible;
+  }
   function start(index,part=0,bank=0,cookies=0){
+    veil(false);
     if(overlay||document.activeElement?.closest('button'))$('board').focus({preventScroll:true});
     clear();
     overlay=under='';
-    $('veil').hidden=true;
     $('pause').disabled=false;$('help').disabled=false;
     const level=levels[index],street=level.streets[part];
     const clocks=street.cars.map(()=>0);
@@ -93,7 +106,7 @@
   function retry(){start(m.index,m.part,m.bank,m.cookies)}
   function run(){
     if(m.ready){
-      m.ready=false;lastFrame=performance.now();
+      m.ready=false;lastFrame=performance.now();schedule();
       if(!m.index)jump(1);
     }
   }
@@ -189,6 +202,8 @@
     if(m.target!=null)jump(m.target);
     if(m.p[m.ride].r===0)openPanel('loss');
   }
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
+  still.addEventListener?.('change',()=>{dirty=true;schedule()});
   let idleDraw=0;
   function tick(ts){
     req=0;
@@ -203,7 +218,7 @@
       dirty=true;
     }
     if(dirty||ts-idleDraw>50){refresh();idleDraw=ts}
-    schedule();
+    if(!m.ready||!still.matches)schedule();
   }
   function schedule(){
     if(!req&&!overlay&&!document.hidden)req=requestAnimationFrame(tick);
@@ -292,8 +307,8 @@
     if(!overlay)return;
     if(under){openPanel(under);return}
     if(['win','loss'].includes(overlay))return;
+    veil(false);overlay='';
     $('board').focus({preventScroll:true});
-    $('veil').hidden=true;overlay='';
     $('pause').disabled=false;$('help').disabled=false;
     lastFrame=0;dirty=true;schedule();
   }
@@ -301,7 +316,7 @@
     const el=$('details');
     el.replaceChildren();$('options').replaceChildren();
     $('card').dataset.mode=overlay;
-    $('veil').hidden=false;$('close').hidden=['win','loss'].includes(overlay);
+    veil(true);$('close').hidden=['win','loss'].includes(overlay);
     $('pause').disabled=$('close').hidden;
     $('help').disabled=['loss','win','map'].includes(overlay);
     const r=progress.records[m.index];
@@ -341,6 +356,7 @@
       ['u1','m1','u0','cookie'].forEach((name,i)=>{
         const p=node(el,'p',null,'step');icon(p,name);node(p,'span',t('how'+(i+1)));
       });
+      note();
       node(el,'p',t('flip'),'note');
       node(el,'p',t('keys'),'note');
       options('resume',close,true);
@@ -393,7 +409,17 @@
   });
   window.addEventListener('boopland:languagechange',()=>{
     clear();controls();refresh();
-    if(overlay)drawPanel();
+    if(overlay){
+      const card=$('card'),index=Array.from(card.querySelectorAll('button')).indexOf(document.activeElement);
+      const scroll=card.scrollTop;
+      drawPanel();
+      card.scrollTop=scroll;
+      if(index>=0){
+        const target=card.querySelectorAll('button')[index];
+        target?.focus({preventScroll:true});
+        target?.scrollIntoView({block:'nearest',behavior:'instant'});
+      }
+    }
     resize();
   });
   RainInk.prepare();RainScene.grain();

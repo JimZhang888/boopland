@@ -47,8 +47,8 @@ button:disabled{opacity:.38;cursor:default}
 #summary span{font-weight:600;font-size:16px}
 dialog{color:inherit;padding:18px 22px;background:#fffdf3;border:1px solid #b6b8a9;border-radius:20px 16px 22px 18px;box-shadow:0 10px 32px #4c372324;max-width:min(440px,94%);max-height:calc(100dvh - 34px);width:100%;margin:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#333b3a51}
-.bar{justify-content:space-between;margin-bottom:12px}
-.bar button{margin-right:-8px}
+dialog{scroll-padding-top:56px}
+.bar{justify-content:space-between;margin:0 -8px 12px 0;position:sticky;top:0;z-index:1;background:#fffdf3;box-shadow:0 -18px #fffdf3}
 #pages{display:grid;gap:10px}
 #pages.select{grid-template-columns:repeat(5,1fr)}
 #pages.select button{border-color:#c9c7b8;background:#faf7ee;min-height:51px;min-width:0;font-size:16px}
@@ -61,7 +61,7 @@ dialog::backdrop{background:#333b3a51}
 #pages p svg{width:38px;height:32px}
 #pages button:not(.primary,.pass,.medal){border-color:#cdcbbd}
 @media(hover:hover){
- button:enabled:hover,a:hover{transform:translateY(-2px);background-color:#efe9d9}
+ button:enabled:hover,a:hover{background-color:#efe9d9}
  #tools button:hover,#levels:hover,#studio:hover{border-color:#6e978d}
  #slide:hover,.primary:hover{background-color:#408580}
 }
@@ -183,3 +183,4 @@ button:enabled:active,a:active{transform:translateY(1.5px)}
  #tip{font-size:12px;line-height:1.22}
  body[data-mode=edit][data-free=true] #tip.warn{display:block}
 }
+:root:lang(vi) :is(h1, h2, strong) { font-family: "Palatino Linotype", "Times New Roman", serif; }

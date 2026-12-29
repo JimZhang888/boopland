@@ -10,8 +10,9 @@
   const key='boopland:tablecloth-trick:1';
   let s, mode='ready', drag, checkpoint, history=[], mark=0, replay=0, playing=false;
   let scale,cx,cy,dpr,last=0,carry=0,ambient=0,painted=0,hold=0;
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({ scores: { best: 'max' } });
   function read() {
-    try {return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)) || {}} catch {return {}}
+    try {return JSON.parse(tabSave.getItem(key)) || {}} catch {return {}}
   }
   const data=read();
   const validScore=n=>Number.isInteger(n)&&n>=0&&n<=100?n:0;
@@ -24,7 +25,7 @@
       left:round.left, pulls:round.pulls, hits:round.hits, x:round.x,y:round.y,a:round.a,
       dishes:round.dishes.map(({x,y,drift,peak,spin,fall})=>[x,y,drift,peak,spin,fall])
     }:null;
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({id:s.id,best,pending})) } catch {}
+    try { tabSave.setItem(key,JSON.stringify({id:s.id,best,pending})) } catch {}
   }
   function restore() {
     const id=window.BooplandFeed?.pick(count) ?? (Number.isInteger(data.id)&&data.id>=0&&data.id<count?data.id:0);
@@ -68,6 +69,7 @@
     });
   }
   function refresh() {
+    wake();
     $('number').textContent=num(s.id)+' / '+count;
     $('name').textContent=t('name'+s.id);
     stars($('medals'),medals(best[s.id]));
@@ -86,6 +88,7 @@
       const d=(r.slip/6).toLocaleString(BooplandI18n.language,{maximumFractionDigits:1});
       goal.textContent=t('tally',{a:r.safe,b:r.total,s:r.score})+' · '+t('drift',{d});
       $('next').hidden=!r.ok;
+      $('next').querySelector('span').textContent=s.id===count-1?'↻ 1 / '+count:t('next');
       $('retry').className=r.ok?'paper':'green';
       $('play').setAttribute('aria-label',t(playing?'pause':'resume'));
       $('play').querySelector('use').setAttribute('href',playing?'#pause':'#slow');
@@ -164,7 +167,7 @@
     checkpoint=snapshot(); mark=history.length;
     s.time+=ambient;ambient=0;
     drag={id:e.pointerId,x,y,at:e.timeStamp,move:e.timeStamp,debt:0,recent:[]};
-    T.start(s,x,y); record(); draw();
+    T.start(s,x,y); record(); draw();wake();
   });
   // Resample event intervals on the physics clock. A stationary release
   // retains the last flick only briefly. Waiting on the cloth stops it.
@@ -216,11 +219,17 @@
     } else mode='ready';
     save(); refresh();
   }
+  let raf=0,idleTimer=0;
+  function wake(){
+    clearTimeout(idleTimer);
+    if(!raf&&!away&&!document.hidden&&!modal.open)raf=requestAnimationFrame(loop);
+  }
+  reduced.addEventListener('change',()=>{draw();wake()});
   function loop(now) {
-    requestAnimationFrame(loop);
+    raf=0;
     const delta=last?T.clamp((now-last)/1000,0,.083):0;
     last=now;
-    if(document.hidden||modal.open) return;
+    if(away||document.hidden||modal.open) return;
     if(drag) {
       if(now-drag.at>70 && (s.vx||s.vy||s.rest<.075)) segment(drag.x,drag.y,now);
     } else if(mode==='settling') {
@@ -239,9 +248,11 @@
       $('slider').value=Math.floor(replay);
     } else if(mode==='ready'&&!reduced.matches) {
       ambient+=delta;
-      if(now-painted<42) return;
+      idleTimer=setTimeout(wake,42);
+      if(now-painted<42)return;
     } else return;
     draw();painted=now;
+    if(drag||mode==='settling'||mode==='watch'&&playing)wake();
   }
   $('reset').onclick=$('retry').onclick=()=>reset();
   $('before').onclick=()=>reset((s.id+count-1)%count);
@@ -250,10 +261,11 @@
     interrupt(); $('list').hidden=!list;$('tips').hidden=list;
     modal.showModal();refresh();
     if(list) $('list').querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
+    else $('tips').parentElement.scrollTop=0;
   }
   $('choose').onclick=()=>show(true); $('help').onclick=()=>show(false);
   $('ok').onclick=$('close').onclick=()=>modal.close();
-  modal.addEventListener('close',()=>{last=0;draw()});
+  modal.addEventListener('close',()=>{last=0;draw();wake()});
   $('replay').onclick=()=>{
     mode='watch';replay=hold=0; playing=true; last=0;
     $('slider').max=history.length-1;$('slider').value=0;refresh();draw();
@@ -262,15 +274,17 @@
     if(replay>=history.length-1) {
       replay=hold=0; $('slider').value=0; playing=true;
     } else playing=!playing;
-    refresh();draw();
+    last=0;refresh();draw();
   };
   $('slider').oninput=e=>{playing=false;replay=+e.target.value;hold=0;refresh();draw()};
   $('done').onclick=()=>{mode='over';playing=false;refresh();draw()};
   window.addEventListener('boopland:languagechange',refresh);
-  window.addEventListener('blur',interrupt);
-  document.addEventListener('visibilitychange',interrupt);
+  let away=false;
+  window.addEventListener('blur',()=>{away=true;interrupt()});
+  window.addEventListener('focus',()=>{away=false;last=0;wake()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt();else wake()});
   window.addEventListener('pagehide',()=>{ interrupt(); save() });
   window.addEventListener('pageshow',()=>{last=0;resize()});
   new ResizeObserver(resize).observe(canvas);
-  s=restore(); refresh(); resize();requestAnimationFrame(loop);
+  s=restore(); refresh(); resize();
 })();

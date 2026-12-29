@@ -1,4 +1,12 @@
-Folio({ art: 'crab owl bunny star', icon: 'bunny', h: 694 }, (F, l, index, data) => {
+Folio({
+  art: 'crab owl bunny star', icon: 'bunny', h: 694,
+  accepts(data, level, { list, index }) {
+    const step = (p) => index(p?.pos, 25) && index(p.type, 3) && p.board &&
+      Object.values(p.board).every((n) => index(n, 3));
+    return list(data.stack, step) && data.stack[0]?.pos === level.pos &&
+      Number.isInteger(data.hints) && (data.tip == null || data.tip === -1 || index(data.tip, 25));
+  },
+}, (F, l, index, data) => {
   const {
     t,
     green,
@@ -27,9 +35,10 @@ Folio({ art: 'crab owl bunny star', icon: 'bunny', h: 694 }, (F, l, index, data)
 
   let { stack, hints } = data || { stack: [l], hints: 0 },
     back = null,
-    tip = null,
+    tip = data?.tip ?? null,
     hold = null,
     phase = 1;
+  let cursor = tip != null && tip >= 0 ? tip : null;
   const animals = ['crab', 'owl', 'bunny'],
     s = () => stack.at(-1),
     cells = (i) => [68 + (i % 5) * 116, 68 + Math.floor(i / 5) * 116],
@@ -43,7 +52,7 @@ Folio({ art: 'crab owl bunny star', icon: 'bunny', h: 694 }, (F, l, index, data)
     if (i < 0) return;
     back = stack[i + 1].pos;
     stack.length = i + 1;
-    tip = hold = null;
+    cursor = tip = hold = null;
     phase = 1;
     review();
   }
@@ -60,9 +69,12 @@ Folio({ art: 'crab owl bunny star', icon: 'bunny', h: 694 }, (F, l, index, data)
     hold = null;
   }
   function hint() {
-    if (tip !== null) return;
-    tip = R.solve(s())?.[0] ?? -1;
-    if (tip >= 0) hints++;
+    hold = null;
+    if (tip === null) {
+      tip = R.solve(s())?.[0] ?? -1;
+      if (tip >= 0) hints++;
+    }
+    if (tip >= 0) cursor = tip;
   }
   function paint() {
     let { pos, board, type } = s(),
@@ -127,6 +139,7 @@ Folio({ art: 'crab owl bunny star', icon: 'bunny', h: 694 }, (F, l, index, data)
       pic(k, x - 55, 642, 54);
       text(['✚', '×', '+2'][i], x + 29, 642, 38, green);
     });
+    F.mark(cells(cursor ?? pos), 101);
   }
   function ui() {
     let n = Object.keys(s().board).length;
@@ -151,6 +164,10 @@ Folio({ art: 'crab owl bunny star', icon: 'bunny', h: 694 }, (F, l, index, data)
       bad ? 'warn' : '',
       { n: tip >= 0 && tip !== null ? R.moves(R.eat(s(), tip)).length : 0 },
     );
+    if (hold != null) {
+      let q = R.eat(s(), hold);
+      say(Object.keys(q.board).length && !R.moves(q).length ? 'dead' : 'peek');
+    }
     tools(
       [
         'undo',
@@ -159,7 +176,7 @@ Folio({ art: 'crab owl bunny star', icon: 'bunny', h: 694 }, (F, l, index, data)
           stack.pop();
           phase = 1;
           review();
-          tip = hold = null;
+          cursor = tip = hold = null;
         },
         '',
         stack.length < 2,
@@ -169,9 +186,27 @@ Folio({ art: 'crab owl bunny star', icon: 'bunny', h: 694 }, (F, l, index, data)
     );
   }
   return {
-    save: () => ({ stack, hints }),
+    keys: [['← ↑ ↓ →', 'chooseKey'], ['Enter', 'confirmKey'], ['F', 'fork']],
+    key(code, { confirm }) {
+      if (ended()) return;
+      if (code === 'KeyF') return F.activate('fork');
+      if (F.direction(code)) {
+        cursor = F.choose(code, cursor ?? s().pos, 5, 5);
+        hold = at(cells(cursor));
+      } else if (confirm) {
+        const p = cells(cursor ?? s().pos);
+        hold = at(p);
+        up(p);
+        cursor = null;
+      } else if (code === 'Escape') cursor = hold = null;
+      else return false;
+      return true;
+    },
+    inProgress: () => stack.length > 1 || hints > 0,
+    save: () => ({ stack, hints, tip }),
     down: (p) => {
       if (ended()) return;
+      cursor = null;
       hold = at(p);
       if (hold != null) {
         let q = R.eat(s(), hold);

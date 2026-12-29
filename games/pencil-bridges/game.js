@@ -4,8 +4,21 @@
   const puzzles = definitions.map(E.build), storageKey = 'boopland-pencil-bridges-v1';
   const $ = id => document.getElementById(id), t = (key, values) => I.t(`pencil-bridges.${key}`, values);
   const svg = $('board'), ns = 'http://www.w3.org/2000/svg';
+  if (!window.BooplandBook || !window.BooplandProgress) return;
+  const saves = window.BooplandBook({
+    pages: ['runs'],
+    sets: ['completed', 'doneDays'],
+    groups: [['day', 'dailyRun'], ['draft'], ['custom', 'customRun']],
+    merge(next, other) {
+      next.doneDays = next.doneDays.slice(-366);
+      if (other.day === today() && next.day !== other.day) {
+        next.day = other.day;
+        next.dailyRun = other.dailyRun;
+      }
+    }
+  });
   let storageAvailable = true, raw = null, corrupted = false;
-  try { raw = (window.BooplandFeed?.storage ?? localStorage).getItem(storageKey); if (raw) { const parsed = JSON.parse(raw); corrupted = parsed?.version !== 1 || !Array.isArray(parsed?.runs); } } catch { if (raw) corrupted = true; else storageAvailable = false; }
+  try { raw = saves.getItem(storageKey); if (raw) { const parsed = JSON.parse(raw); corrupted = parsed?.version !== 1 || !Array.isArray(parsed?.runs); } } catch { if (raw) corrupted = true; else storageAvailable = false; }
   const progress = E.restoreProgress(puzzles, raw);
   let selected = null, erasing = false, hintedEdge = null, pointer = null;
   if (window.BooplandFeed) progress.current = window.BooplandFeed.pick(puzzles.length);
@@ -61,7 +74,7 @@
   function setStatus(key, values = {}, type = '') { status = { key, values, type }; renderStatus(); }
   function renderStatus() { $('status').textContent = t(status.key, status.values); $('status').className = `status ${status.type}`; }
   function save() {
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify(progress)); storageAvailable = true; } catch { storageAvailable = false; }
+    try { saves.setItem(storageKey, JSON.stringify(progress)); storageAvailable = true; } catch { storageAvailable = false; }
     $('save-note').textContent = storageAvailable ? '' : t('savedNotAvailable');
   }
   function svgElement(name, attributes = {}, text) {
@@ -329,6 +342,16 @@
   }
   function loadLevel(index,mode='book') {
     stopPlay(); reviewing=false;
+    if (storageAvailable && mode!=='custom') {
+      try {
+        const recent=JSON.parse(saves.getItem(storageKey));
+        if (recent?.version===1 && mode==='daily' && recent.day===progress.day && recent.dailyRun) {
+          progress.dailyRun=E.restoreSession(dayPuzzle,recent.dailyRun);
+        } else if (recent?.version===1 && mode==='book' && recent.runs?.[index]) {
+          progress.runs[index]=E.restoreSession(puzzles[index],recent.runs[index]);
+        }
+      } catch { /* Keep the current map when storage is unavailable. */ }
+    }
     progress.mode=mode; progress.current=index; resetTools(); lastTime=performance.now();
     const info=E.survey(puzzle(),session().values);
     report(info,info.analysis.won?'finished':session().moves && book()?'resumed':'ready',{level:index+1});
@@ -337,13 +360,17 @@
   }
   function showLevels() {
     renderLevels(); openDialog('levels-dialog');
-    $('levels-dialog').scrollTop=0;
+    $('levels-dialog').querySelector('.reading').scrollTop=0;
     if (progress.current>=18) $('level-list').querySelector('.current')?.scrollIntoView({block:'center'});
   }
+  window.BooplandDay?.onChange(() => {
+    if ($('levels-dialog').open) $('today').textContent=t('daily')+(progress.doneDays.includes(today())?' ✓':'');
+  });
   function showDaily() {
     $('levels-dialog').close();
     if (today()!==progress.day) {
-      progress.day=today(); dayPuzzle=E.build(daily()); progress.dailyRun=E.createSession(dayPuzzle);
+      progress.day=today(); dayPuzzle=E.build(daily());
+      progress.dailyRun=E.createSession(dayPuzzle);
     }
     loadLevel(progress.current,'daily');
   }
@@ -474,10 +501,11 @@
   });
   svg.addEventListener('click', event => { if (event.detail === 0 && !event.pointerType) { const node = event.target.closest('[data-node]'); if (node) choose(Number(node.dataset.node)); } });
   svg.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
     if (reviewing) return;
     const node = event.target.closest('[data-node]'); if (!node) return;
     const id = Number(node.dataset.node);
-    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(id); return; }
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (!event.repeat) choose(id); return; }
     const directions = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
     if (!directions[event.key]) return;
     event.preventDefault();
@@ -562,7 +590,7 @@
   };
   document.addEventListener('keydown',event=>{
     const key=event.key.toLowerCase();
-    if (document.querySelector('dialog[open]') || event.altKey || event.metaKey || event.ctrlKey && key!=='z') return;
+    if (document.querySelector('dialog[open]') || event.repeat || event.altKey || ((event.ctrlKey || event.metaKey) && (key!=='z' || event.shiftKey))) return;
     if (key==='escape') {
       cancelPointer();
       if (reviewing) exitReview();

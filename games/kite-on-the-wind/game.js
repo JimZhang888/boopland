@@ -24,7 +24,11 @@
     return keys.has(sign===1?'ArrowUp':'ArrowDown')||[...pointers.values()].includes(sign);
   }
   function press(){
-    controls.forEach((b,i)=>b.classList.toggle('active',input(i?-1:1)));
+    controls.forEach((b,i)=>{
+      const held=input(i?-1:1);
+      b.classList.toggle('active',held);
+      b.setAttribute('aria-pressed',String(held));
+    });
   }
   function release(){keys.clear();pointers.clear();press();}
   function node(parent,tag,text,cls){
@@ -238,11 +242,18 @@
   function retry(){start(s.level,s.practice,s.seed);}
   function select(l){log.level=l;book.save();home();}
   function home(){s=F.launch(null,log.level,log.rig);change('ready');}
-  function open(next){previous=mode;change(next);}
+  let returnControl;
+  function open(next){
+    returnControl=mode==='ready'?$(next):null;
+    previous=mode;change(next);
+  }
   function back(){
     if(mode==='paused')change('playing');
     else if(mode==='end')home();
-    else if(!playing()&&mode!=='ready')change(previous);
+    else if(!playing()&&mode!=='ready'){
+      change(previous);
+      if(mode==='ready')returnControl?.focus({preventScroll:true});
+    }
   }
   $('start').onclick=()=>start(log.level);
   $('pause').onclick=()=>change('paused');
@@ -256,6 +267,7 @@
       e.preventDefault();el.setPointerCapture(e.pointerId);pointers.set(e.pointerId,i?-1:1);press();
     });
     for(const type of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(type,e=>{
+      if(e.type==='lostpointercapture'&&e.target!==el)return;
       pointers.delete(e.pointerId);press();
     });
     el.addEventListener('contextmenu',e=>e.preventDefault());
@@ -267,6 +279,7 @@
     }else if(playing()&&['ArrowUp','ArrowDown'].includes(e.key)){
       e.preventDefault();keys.add(e.key);press();
     }else if(playing()&&e.code==='Space'){
+      if(e.target.closest('nav'))return;
       e.preventDefault();if(!e.repeat)trick();
     }
   });

@@ -23,22 +23,22 @@
       "description": "Guarde e troque símbolos para ligar linhas, colunas ou vizinhos. Ganhe estrelas e repita os doze capítulos com a mesma semente."
     },
     "vi": {
-      "description": "Giữ và trao đổi các ký hiệu để liên kết hàng, cột hoặc hàng xóm. Thu thập các ngôi sao và chơi lại tất cả mười hai chương với cùng một hạt giống."
+      "description": "Giữ và đổi chỗ các biểu tượng để tạo chuỗi ngang, dọc hoặc liền kề. Thu sao nhiệm vụ phụ rồi xem lại thử thách 12 chương với cùng mã."
     },
     "tr": {
-      "description": "Satır, sütun veya komşuları bağlamak için simgeleri tut ve değiştir. Yıldızlar topla ve aynı tohum ile on iki bölümü tekrar oyna."
+      "description": "Simgeleri tut ve yerlerini değiştir. Satır, sütun ve komşu karelerde zincirler kur. Yan görev yıldızlarını topla ve aynı kodla 12 bölümü incele."
     },
     "id": {
-      "description": "Pegang dan tukar simbol untuk menghubungkan baris, kolom atau tetangga. Kumpulkan bintang dan mainkan kembali semua 12 bab dengan benih yang sama."
+      "description": "Tahan dan tukar simbol untuk membuat rantai sebaris, sekolom, atau berdampingan. Raih bintang misi sampingan dan tinjau 12 bab dengan kode yang sama."
     },
     "zh-TW": {
       "description": "保留、換位，沿橫排、縱列或相鄰格織出連鎖。收集支線星印，覆盤同種子的十二段挑戰。"
     },
     "ru": {
-      "description": "Удерживайте и обменивайте символы, чтобы связать строки, столбцы или соседей. Собирать звезды и переиграть все двенадцать глав с тем же семенем."
+      "description": "Закрепляйте символы и меняйте их местами для цепочек в рядах, столбцах или соседних клетках. Собирайте звёзды и разбирайте путь из 12 глав по коду."
     },
     "it": {
-      "description": "Tenere premuto e scambiare simboli per collegare righe, colonne o vicini. Raccogliere le stelle e rigiocare tutti i dodici capitoli con lo stesso seme."
+      "description": "Blocca e scambia simboli per creare catene su righe, colonne o caselle vicine. Raccogli le stelle degli obiettivi extra e rivedi i 12 capitoli con lo stesso codice."
     }
   }
 }

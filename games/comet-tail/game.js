@@ -9,7 +9,7 @@
   const label=(name,id)=>{const el=$(id);el.title=T(name);el.setAttribute('aria-label',el.title)};
   const valid=i=>Number.isInteger(i)&&i>=-1&&i<charts.length;
   const format=t=>t.toFixed(2),caption=i=>i<0?T('rain'):T('level',i+1);
-  let store,data={};
+  let store,data={},temporary=false;
   try{
     store=feed?.storage??localProgress;
     data=JSON.parse(store.getItem(key)||'{}')||{};
@@ -39,7 +39,7 @@
   if(!feed && restorable(data.run)){
     s={...data.run,rails:s.rails};
   }
-  function save(){
+  function save(setting){
     try{
       // Keep awards earned in another tab when this tab is closed later.
       if(!store)return;
@@ -55,8 +55,9 @@
         if(Number.isFinite(other.best)&&other.best>0)r.best=Math.min(r.best||Infinity,other.best);
       });
       const run=s.t&&!s.dead&&!s.won?s:null;
-      store.setItem(key,JSON.stringify({index:s.index,seed:s.initial,high,sound,record,run}));
-    }catch{store=null}
+      store.setItem(key,JSON.stringify({index:s.index,seed:s.initial,high,sound,record,run}),setting);
+      temporary=false;
+    }catch{temporary=true}
   }
   function audioOn(){
     if(!sound || !window.AudioContext)return;
@@ -292,6 +293,7 @@
   }
   for(const name of ['pointerup','pointercancel','lostpointercapture'])board.addEventListener(name,release);
   window.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.altKey||e.metaKey)return;
     if(e.key==='Escape'){
       e.preventDefault();
       if(e.repeat)return;
@@ -306,7 +308,6 @@
       }
       return;
     }
-    if(e.ctrlKey||e.altKey||e.metaKey)return;
     if(e.key.startsWith('Arrow')&&(phase==='ready'||phase==='play')&&!pointer){
       e.preventDefault();advance();
       if(modal||s.won||s.dead)return;
@@ -348,7 +349,7 @@
         button.onclick=()=>select(i);
       });
       add('button','newGame',T('rain')+' · '+T('score',high)).onclick=()=>select(-1);
-      if(feed||!store)add('p','legend',feed?.saveNote||T('temporary'));
+      if(feed||temporary||!store)add('p','legend',feed?.saveNote||T('temporary'));
     }else{
       if(mode==='help'){
         const guide=add('div','manual');guide.tabIndex=0;
@@ -367,11 +368,11 @@
       const ok=add('button','green',T(mode==='help'?'ok':'resume'));
       ok.onclick=closeDialog;
     }
-    $('paper').scrollTop=0;$('dismiss').focus({preventScroll:true});
+    $('paper').scrollTop=0;$('contents').scrollTop=0;$('dismiss').focus({preventScroll:true});
   }
   $('choose').onclick=()=>dialog('map');
   $('help').onclick=()=>modal==='help'?closeDialog():dialog('help');
-  $('audio').onclick=()=>{sound=!sound;audioOn();fx('click');save();text()};
+  $('audio').onclick=()=>{sound=!sound;audioOn();fx('click');save('sound');text()};
   $('dismiss').onclick=closeDialog;
   layer.onclick=e=>{if(e.target===layer)closeDialog()};
   $('primary').onclick=mainAction;
@@ -390,6 +391,7 @@
     geometry();
   });
   window.addEventListener('boopland:languagechange',()=>{text();geometry();if(modal)dialog(modal)});
+  new ResizeObserver(geometry).observe($('safe'));
   new ResizeObserver(fitBoard).observe($('field'));
   text();geometry();wake();
 })();

@@ -13,11 +13,11 @@
     "de": { "title": "Papiertal-Artillerie", "description": "Führe Papierspäher durch zwölf Rundenkämpfe. Lies den Wind, verändere die Hügel und nutze fünf unterschiedliche Werkzeuge." },
     "es": { "title": "Artillería de papel", "description": "Guía a tus exploradores por doce batallas por turnos. Lee el viento, transforma las colinas y elige entre cinco herramientas." },
     "pt-BR": { "title": "Artilharia de papel", "description": "Lidere batedores em doze batalhas por turnos. Leia o vento, transforme as colinas e escolha entre cinco ferramentas." },
-    "vi": {"title":"Pháo chiến đồi giấy","description":"Đưa các trinh sát giấy qua 12 trận chiến theo lượt. Đọc gió, biến đổi đồi núi và chọn giữa năm công cụ khác nhau."},
-    "tr": {"title":"Tepede top savaşı","description":"Kağıt izcileri on iki sıralı savaşta yönetin. Rüzgarı oku, tepeleri yeniden şekillendirin ve beş farklı araç arasından seçim yapın."},
-    "id": {"title":"Meriam Bukit Kertas","description":"Memimpin kertas penjelajah melalui dua belas turn-based pertempuran. Baca angin, bentuk kembali bukit dan pilih antara lima alat yang berbeda."},
+    "vi": {"title":"Pháo chiến đồi giấy","description":"Chỉ huy đội lính giấy, đọc hướng gió, ngắm bắn và khoét địa hình. Chọn giữa năm loại trang bị để vượt qua 12 trận pháo chiến theo lượt."},
+    "tr": {"title":"Tepede top savaşı","description":"Kâğıt askerlerine komuta et. Rüzgârı hesapla, nişan al ve tepeleri oy. Beş ekipman arasından seçim yaparak 12 sıra tabanlı top savaşını tamamla."},
+    "id": {"title":"Meriam Bukit Kertas","description":"Pimpin pasukan kertas. Baca arah angin, bidik, dan lubangi bukit. Pilih dari lima jenis perlengkapan untuk menuntaskan 12 pertempuran meriam bergiliran."},
     "zh-TW": {"title":"紙丘炮戰","description":"帶領紙偶小隊讀風瞄準、挖開山丘，用五種各有取捨的裝備完成十二場回合炮戰。"},
-    "ru": {"title":"Пушки на холмах","description":"Ведите бумажные разведчики через двенадцать пошаговых сражений. Читайте ветер, переделайте холмы и выбирайте из пяти различных инструментов."},
-    "it": {"title":"Cannoni sulle colline","description":"Guida gli esploratori di carta attraverso dodici battaglie a turni. Leggi il vento, rimodella le colline e scegli tra cinque strumenti distinti."}
+    "ru": {"title":"Пушки на холмах","description":"Командуйте бумажным отрядом. Учитывайте ветер, цельтесь и пробивайте ходы в холмах. Выберите подходящее снаряжение из пяти видов для 12 пошаговых сражений."},
+    "it": {"title":"Cannoni sulle colline","description":"Guida la squadra di carta. Valuta il vento, prendi la mira e scava nelle colline. Scegli fra cinque equipaggiamenti per affrontare 12 battaglie a turni."}
   }
 }

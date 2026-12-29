@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-body{margin:0;height:100vh;height:100dvh;display:grid;place-items:center;padding:max(5px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));font:16px/1.33 system-ui,sans-serif;color:#384941}
+body{margin:0;height:100vh;height:100dvh;display:grid;place-items:center;padding:max(5px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(9px,4px + env(safe-area-inset-left));font:16px/1.33 system-ui,sans-serif;color:#384941}
 main{width:min(100%,530px);height:100%;max-height:940px;display:grid;grid-template:'top' auto 'map' minmax(0,1fr) 'actions' auto/100%;gap:10px;min-height:0}
 header,.head,#bar,#clues,#slots,#roster{display:flex;gap:6px;align-items:center;justify-content:space-between}
 header{grid-area:top}
@@ -46,7 +46,7 @@ header svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9
 #bar button{padding:5px 9px;min-height:46px}
 #bar #undo,#bar #reset{font-size:24px}
 #check{flex:2}#hint{flex:1}
-dialog{width:min(430px,95vw);padding:0;border-width:1px;border-radius:16px;color:inherit;max-height:94dvh}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);width:min(430px,95vw);padding:0;border-width:1px;border-radius:16px;color:inherit;max-height:min(94dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px)}
 .sheet{padding:13px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:calc(94dvh - 2px);gap:9px}
 .head{padding-left:6px}#close{font-size:25px}
 #details{overflow:auto;overscroll-behavior:contain;line-height:1.5;padding:3px}
@@ -69,4 +69,12 @@ dialog{width:min(430px,95vw);padding:0;border-width:1px;border-radius:16px;color
  main,#paper{gap:3px} #paper{align-self:center}#bar{gap:4px}#bar button{padding:2px 4px;font-size:13px}
  #clues #evidence{font-size:12px;min-height:49px;padding:2px 0;gap:1px}
  #note{font-size:12px}#tag{font-size:11px}
+}
+@media (min-width:500px) and (max-height:420px){
+ dialog:has(#details>.ribbon){width:min(536px,95vw)}
+ .sheet:has(#details>.ribbon){gap:5px;padding:10px 13px}
+ #details:has(>.ribbon){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;text-align:center}
+ #details .ribbon,#details .ribbon+p{grid-column:1/-1}
+ #details .ribbon{line-height:1;font-size:31px}
+ #details .ribbon+p{margin:5px 0 9px;line-height:1.35}
 }

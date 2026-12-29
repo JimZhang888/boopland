@@ -13,11 +13,11 @@
     "de": { "title": "Der verschwundene Radierer", "description": "Radiere das Handtuch weg und finde das Kätzchen. In 24 gezeichneten Rätseln ändert ein Strich die Geschichte." },
     "es": { "title": "La goma perdida", "description": "Borra la toalla y encuentra al gatito. Un trazo cambia la historia en 24 acertijos ilustrados." },
     "pt-BR": { "title": "A borracha perdida", "description": "Apague a toalha e encontre o gatinho. Um traço muda a história em 24 enigmas ilustrados." },
-    "vi": {"title":"Cục tẩy biến mất","description":"Chỉ cần một vài cú chạm cẩn thận là có thể thay đổi câu chuyện trong 24 câu đố được minh họa."},
-    "tr": {"title":"Kaybolan silgi","description":"Kedi bulmak için havluyu sil, birkaç dikkatli vuruşla 24 resimli bulmacanın hikayesini değiştir."},
-    "id": {"title":"Penghapus Ajaib","description":"Gosokkan handuk untuk menemukan kucing. beberapa gerakan hati-hati mengubah cerita dalam 24 teka-teki yang diilustrasikan."},
+    "vi": {"title":"Cục tẩy biến mất","description":"Tẩy chiếc khăn trong giỏ để tìm mèo con lười biếng. Khám phá 24 câu đố vẽ tay, mỗi nét xóa có thể đổi cả câu chuyện."},
+    "tr": {"title":"Kaybolan silgi","description":"Sepetteki havluyu sil ve tembel kediyi bul. Elle çizilmiş 24 bulmacada tek silgi hareketiyle hikâyeyi değiştir."},
+    "id": {"title":"Penghapus Ajaib","description":"Hapus gambar handuk di keranjang untuk menemukan si kucing malas. Ubah cerita dengan beberapa usapan dalam 24 teka-teki bergambar."},
     "zh-TW": {"title":"消失的橡皮擦","description":"擦開衣籃裡的毛巾，找出偷懶的小貓。24 幅手繪謎題，看看哪一筆能讓故事反轉。"},
-    "ru": {"title":"Исчезающий ластик","description":"Потерьте полотенце, чтобы найти котенка. Несколько осторожных ударов изменить историю в 24 иллюстрированных головоломок."},
+    "ru": {"title":"Исчезающий ластик","description":"Сотри полотенце в корзине и найди котёнка-лентяя. В 24 рисованных загадках один взмах ластика может изменить сюжет."},
     "it": {"title":"Gomma che svanisce","description":"Strofina un asciugamano per trovare un gattino e con pochi colpi cambia la storia in 24 puzzle illustrati."}
   }
 }

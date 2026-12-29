@@ -185,3 +185,11 @@ p{margin:8px 0}
   #tools button{min-height:66px}
   #play button{min-height:40px}
 }
+:root:lang(vi) :is(h1, h2, #stage) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+@media (orientation:landscape) and (min-width:510px) and (max-height:460px){
+ article:has(#info .medals){width:min(100%,580px);padding:6px 16px 2px}
+ #info:has(.medals){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 18px;line-height:1.32;padding:5px 2px}
+ #info:has(.medals) .stat{padding:4px 0}
+ #info .medals,#info .medals+.stat{grid-column:1/-1}
+ #info .medals{font-size:26px}
+}

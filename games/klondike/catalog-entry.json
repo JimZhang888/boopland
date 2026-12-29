@@ -1,49 +1,49 @@
 {
   "title": "纸间接龙",
-  "description": "将红黑纸牌归入同花基础堆，翻一张或三张，写完三页接龙手记。",
+  "description": "红黑相间，按花色从 A 收到 K。翻一张或三张，挑战有解题库和每日牌局，复盘时换条路再试。",
   "path": "./games/klondike/index.html",
   "category": "棋牌",
   "color": "#fdf2e1",
   "locales": {
     "en": {
       "title": "Paper Klondike",
-      "description": "Alternate red and black, build each suit from ace to king, and fill a three-page solitaire notebook."
+      "description": "Draw one or three and build each suit from ace to king. Try solvable deals and daily challenges, or rewind to explore another line."
     },
     "ja": {
       "title": "紙のソリティア",
-      "description": "赤と黒を交互に並べ、同じマークをAからKへ。3ページのソリティアノートを完成させよう。"
+      "description": "1枚・3枚めくりで同じマークをAからKへ。解ける問題集や今日の一局に挑み、分岐に戻って別の手も試そう。"
     },
     "ko": {
       "title": "종이 솔리테어",
-      "description": "빨강과 검정을 번갈아 놓고 같은 무늬를 A부터 K까지 모아 세 쪽 수첩을 완성하세요."
+      "description": "한 장 또는 세 장씩 뽑아 무늬별로 A부터 K까지 모으세요. 풀이가 있는 문제와 오늘의 판에 도전하고 복기로 다른 수를 시도하세요."
     },
     "fr": {
       "title": "Solitaire de papier",
-      "description": "Alternez rouge et noir, rangez chaque couleur de l’as au roi et complétez trois pages de solitaire."
+      "description": "Piochez une ou trois cartes et montez chaque couleur de l’as au roi. Tentez les défis résolubles et la donne du jour, puis explorez une autre piste."
     },
     "de": {
       "title": "Papier-Solitär",
-      "description": "Wechsle Rot und Schwarz ab, sammle jede Kartenfarbe vom Ass bis zum König und fülle drei Notizbuchseiten."
+      "description": "Ziehe eine oder drei Karten und sammle jede Farbe vom Ass bis zum König. Löse Aufgaben und Tagesspiele und gehe zurück, um andere Züge zu testen."
     },
     "es": {
       "title": "Solitario de papel",
-      "description": "Alterna rojo y negro, reúne cada palo del as al rey y completa tres páginas de solitario."
+      "description": "Roba una o tres cartas y ordena cada palo del as al rey. Prueba los retos con solución y la partida diaria. Retrocede para explorar otra ruta."
     },
     "pt-BR": {
       "title": "Paciência de papel",
-      "description": "Alterne vermelho e preto, reúna cada naipe do ás ao rei e complete três páginas de paciência."
+      "description": "Compre uma ou três cartas e monte cada naipe do ás ao rei. Experimente jogos com solução e desafios diários. Volte para testar outro caminho."
     },
     "vi": {
       "title": "Xếp bài Klondike",
-      "description": "Chọn một hoặc ba và xây dựng mỗi bộ từ A đến K. Thử các giao dịch có thể giải quyết và thách thức hàng ngày, hoặc quay lại để khám phá một dòng khác."
+      "description": "Xếp xen kẽ đỏ đen, gom từng chất từ A đến K. Lật một hoặc ba lá, thử các ván có lời giải và ván mỗi ngày. Quay lại thử nước khác khi xem lại."
     },
     "tr": {
       "title": "Klondike falı",
-      "description": "Bir veya üç çek ve as'tan kralına kadar her renk için bir kart oluştur. Çözülür anlaşmalar ve günlük zorlukları deneyin veya başka bir çizgiyi keşfetmek için geri dönün."
+      "description": "Kırmızı ve siyahı dönüşümlü diz, her türü astan papaza topla. Bir ya da üç kart aç, çözülebilir dağıtımları ve günün oyununu dene. Geri dönüp başka bir hamle seç."
     },
     "id": {
       "title": "Solitair Klondike",
-      "description": "Draw satu atau tiga dan membangun setiap suit dari as ke raja. Cobalah kesepakatan yang dapat diselesaikan dan tantangan sehari-hari, atau kembali untuk menjelajahi garis lain."
+      "description": "Susun merah dan hitam bergantian, tiap jenis dari As ke Raja. Buka satu atau tiga kartu, coba susunan yang bisa selesai dan gim harian, lalu coba langkah lain."
     },
     "zh-TW": {
       "title": "紙間接龍",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Пасьянс «Косынка»",
-      "description": "Нарисуйте одну или три карты и построите каждую масть от туза до короля. Попробуйте решаемые сделки и ежедневные вызовы, или перемотайте, чтобы исследовать другую линию."
+      "description": "Чередуйте красные и чёрные карты, собирайте масти от туза до короля. Открывайте по одной или по три карты, пробуйте решаемые расклады и расклад дня, меняйте ходы."
     },
     "it": {
       "title": "Solitario Klondike",
-      "description": "Disegnane uno o tre e costruisci ogni seme dall'asso al re. Prova le offerte risolvibili e le sfide giornaliere, o torna indietro per esplorare un'altra linea."
+      "description": "Alterna rosso e nero, raccogli i semi dall’asso al re. Scopri una o tre carte, prova partite risolvibili e la sfida del giorno o torna indietro per cambiare mossa."
     }
   },
   "cover": "./games/klondike/cover-art-v2.webp"

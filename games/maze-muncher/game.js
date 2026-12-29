@@ -5,10 +5,12 @@
   const t = (key, values) => I.t('mazeMuncher.' + key, values);
   const canvas = $('board'), ctx = canvas.getContext('2d');
   const KEY = 'boopland-maze-muncher-v1';
+  if (!window.BooplandProgress) return;
+  const storage = window.BooplandFeed?.storage ?? window.BooplandProgress();
   const firstLevel = 1 + (window.BooplandFeed?.pick(E.LEVELS) ?? 0);
   let state = E.createGame(Date.now() >>> 0, firstLevel), storageOkay = true, savedOnce = false, badSave = false;
   try {
-    const raw = (window.BooplandFeed?.storage ?? localStorage).getItem(KEY);
+    const raw = storage.getItem(KEY);
     if (raw) {
       const restored = E.restore(raw);
       if (restored) { state = restored; savedOnce = true; }
@@ -27,11 +29,15 @@
   const pageMarks = Array.from({ length: E.LEVELS }, () => document.createElement('i'));
   $('pages').append(...pageMarks);
   function save() {
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(KEY, E.serialize(state)); savedOnce = true; storageOkay = true; }
+    try { storage.setItem(KEY, E.serialize(state)); savedOnce = true; storageOkay = true; }
     catch { storageOkay = false; }
     updateHud();
   }
-  function announce(text) { $('announcement').textContent = text; }
+  let latestAnnouncement;
+  function announce(key, values) {
+    latestAnnouncement = [key, values];
+    $('announcement').textContent = key ? t(key, values) : $('dialog-title').textContent;
+  }
   function modeText() {
     if (state.phase === 'ready') return t('readyHint');
     if (routeShown) return t('routeActive');
@@ -116,7 +122,11 @@
       detail.append(instructions); primary('close', () => showDialog(previousDialog || phaseDialog()));
     }
     updateHud();
-    if (focus) $('primary').focus({ preventScroll: true });
+    // Start long instructions at the top and let Page Down scroll the sheet.
+    if (focus) {
+      const control = kind === 'help' ? document.querySelector('.paper-card') : $('primary');
+      control.focus({ preventScroll: true });
+    }
   }
   function phaseDialog() { return state.phase === 'paused' ? 'pause' : state.phase; }
   function resume() {
@@ -124,7 +134,7 @@
     if (state.phase !== 'playing') return;
     currentDialog = ''; $('overlay').hidden = true; document.body.dataset.view = 'playing';
     badSave = false; lastFrame = null; updateHud(); save();
-    announce(t('levelAnnounce', { level: state.level }));
+    announce('levelAnnounce', { level: state.level });
     canvas.focus({ preventScroll: true });
     if (!raf) raf = requestAnimationFrame(frame);
   }
@@ -132,7 +142,7 @@
     if (state.phase !== 'playing') return;
     E.pause(state);
     if (raf) cancelAnimationFrame(raf); raf = 0; lastFrame = null;
-    save(); showDialog('pause'); draw(); announce(t('pauseAnnounce'));
+    save(); showDialog('pause'); draw(); announce('pauseAnnounce');
   }
   function togglePause() {
     if (state.phase === 'playing') pause();
@@ -175,12 +185,12 @@
     if (state.phase !== 'playing') return;
     const elapsed = lastFrame === null ? 0 : Math.min(100, timestamp-lastFrame); lastFrame=timestamp;
     const events = E.advance(state,elapsed);
-    if (events.includes('hit')) announce(t('hit',{lives:state.lives}));
-    else if (events.includes('power')) announce(t('powered'));
-    else if (events.includes('capture')) announce(t('capture'));
+    if (events.includes('hit')) announce('hit',{lives:state.lives});
+    else if (events.includes('power')) announce('powered');
+    else if (events.includes('capture')) announce('capture');
     if (events.length || timestamp-lastHud > 180) { updateHud();lastHud=timestamp; }
     draw();
-    if (state.phase !== 'playing') { save();showDialog(phaseDialog());announce($('dialog-title').textContent);return; }
+    if (state.phase !== 'playing') { save();showDialog(phaseDialog());announce();return; }
     if (events.length || timestamp-lastSave > 1800) { save();lastSave=timestamp; }
     raf = requestAnimationFrame(frame);
   }
@@ -198,10 +208,11 @@
     if(keyDirections[event.key] && state.phase==='playing') {event.preventDefault();turn(keyDirections[event.key]);}
     else if(event.key==='p'||event.key==='P'||event.key==='Escape') {
       event.preventDefault();
+      if (event.repeat) return;
       if(currentDialog==='help')showDialog(previousDialog||phaseDialog());
       else if(currentDialog==='confirm')showDialog('pause');
       else togglePause();
-    } else if(event.key==='h'||event.key==='H')routeToggle();
+    } else if(!event.repeat && (event.key==='h'||event.key==='H'))routeToggle();
   });
   canvas.addEventListener('pointerdown', event => {
     if (state.phase !== 'playing' || !event.isPrimary || event.button !== 0 || pointer) return;
@@ -239,6 +250,6 @@
   window.addEventListener('pageshow',()=>{if(state.phase==='paused'&&!currentDialog)showDialog('pause');});
   window.addEventListener('resize',resize);
   new ResizeObserver(resize).observe($('stage'));
-  window.addEventListener('boopland:languagechange',()=>{updateHud();if(currentDialog)showDialog(currentDialog,false);resize();});
+  window.addEventListener('boopland:languagechange',()=>{updateHud();if(currentDialog)showDialog(currentDialog,false);if(latestAnnouncement)announce(...latestAnnouncement);resize();});
   showDialog(phaseDialog(),false);resize();
 })();

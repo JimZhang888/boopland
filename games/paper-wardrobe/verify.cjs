@@ -150,7 +150,7 @@ const restored=E.sanitize(JSON.parse(JSON.stringify(saved)));assert.equal(restor
 const corrupted=E.sanitize({version:1,outfit:{hair:'missing',dress:'starDress',skin:99},unlocked:['bad'],scores:{rain:Infinity},album:[null,{date:'bad'}],mode:'oops'});
 assert.equal(corrupted.outfit.hair,'honeyBob');assert.equal(corrupted.outfit.dress,null);assert.equal(corrupted.album.length,0);assert.equal(corrupted.mode,'free');
 const keys=Object.keys(c.messages.en).sort();
-for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
+for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']){
   assert.deepEqual(Object.keys(c.messages[lang]).sort(),keys);
   for(const key of keys){assert.equal(typeof c.messages[lang][key],'string',lang+':'+key);assert.ok(c.messages[lang][key].trim());assert.deepEqual([...c.messages[lang][key].matchAll(/\{(\w+)\}/g)].map(x=>x[1]).sort(),[...c.messages.en[key].matchAll(/\{(\w+)\}/g)].map(x=>x[1]).sort());}
   for(const item of E.items)assert.ok(c.messages[lang]['item_'+item.id]);
@@ -165,7 +165,7 @@ for(const task of E.tasks){const report=E.evaluate(E.defaultOutfit,task);for(con
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../../gamelist.js'),'utf8'),c);
 const records=c.window.GAME_LIST.filter(x=>x.path==='./games/paper-wardrobe/index.html');assert.equal(records.length,1);assert.equal(records[0].category,'休闲');
 assert.ok(fs.existsSync(path.resolve(__dirname,'../..',records[0].cover)),'Lobby cover is present');
-for(const lang of ['en','ja','ko','fr','de','es','pt-BR'])assert.ok(records[0].locales[lang].title&&records[0].locales[lang].description);
+for(const lang of ['en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'])assert.ok(records[0].locales[lang].title&&records[0].locales[lang].description);
 
 {
   const book = E.freshState();
@@ -189,4 +189,4 @@ for(const lang of ['en','ja','ko','fr','de','es','pt-BR'])assert.ok(records[0].l
   assert.deepEqual(book.scores, old.scores);
   assert.deepEqual(book.unlocked, old.unlocked);
 }
-console.log(`PASS: ${E.items.length} items (${E.unlocked(state).length} starters), all 12 tasks score 100 with starter pieces, ${passes} rainy-day solutions, mutually exclusive garments, rewards, score bounds, save sanitation, ${keys.length} translated keys × 8 languages, relative resources, analytics and lobby registration.`);
+console.log(`PASS: ${E.items.length} items (${E.unlocked(state).length} starters), all 12 tasks score 100 with starter pieces, ${passes} rainy-day solutions, mutually exclusive garments, rewards, score bounds, save sanitation, ${keys.length} translated keys × 14 languages, relative resources, analytics and lobby registration.`);

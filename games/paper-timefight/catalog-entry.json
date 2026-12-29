@@ -13,11 +13,11 @@
     "de": { "title": "Papierzeit-Gefecht", "description": "Halte an, um Tinte zu lesen; bewege dich, um Zeit voranzutreiben. Weiche aus, wirf und wehre ab – in drei Papierkapiteln mit echter Wiedergabe." },
     "es": { "title": "Combate de papel", "description": "Detente para leer la tinta y muévete para avanzar el tiempo. Esquiva, lanza y desvía en tres capítulos de papel, y revive tu combate." },
     "pt-BR": { "title": "Combate de Papel", "description": "Pare para ler a tinta e mova para avançar o tempo. Desvie, arremesse e rebata em três capítulos de papel; depois reveja seu combate." },
-    "vi": {"title":"Đấu trường ngưng đọng","description":"Dừng lại để đọc mực, chuyển sang thời gian trước. Đi lạc, ném và lật qua ba chương giấy, sau đó chơi lại trận đấu của chính mình."},
-    "tr": {"title":"Duran zaman","description":"Mürekkebi okumak için dur, zamanı ileriye taşımak için hareket et. Üç kağıt bölümü boyunca kaç, at ve saptır, sonra da kendi savaşınızı tekrarlayın."},
-    "id": {"title":"Waktu Membeku","description":"Berhenti untuk membaca tinta, bergerak untuk maju waktu. Menghindari, melempar dan membelokkan melalui tiga bab kertas, kemudian bermain ulang pertarungan Anda sendiri."},
+    "vi": {"title":"Đấu trường ngưng đọng","description":"Dừng bước để quan sát vệt mực, di chuyển để thời gian trôi. Né đòn, ném và bật đạn qua ba chương trên giấy rồi xem lại trận đấu."},
+    "tr": {"title":"Duran zaman","description":"Durup mürekkep izlerini incele. Sen hareket ettikçe zaman da ilerler. Üç bölümde sıyrıl, fırlat, sektir ve en iyi çatışmalarını yeniden izle."},
+    "id": {"title":"Waktu Membeku","description":"Berhenti untuk mengamati jejak tinta. Saat kamu bergerak, waktu berjalan. Mengelak, melempar, dan memantulkan peluru dalam tiga bab, lalu tonton ulang aksimu."},
     "zh-TW": {"title":"時停紙戰","description":"停步觀察墨跡，移動推進時間。在三章紙頁戰場中走位、投擲與反彈，再回放自己的精彩戰鬥。"},
-    "ru": {"title":"Бой вне времени","description":"Остановиться, чтобы прочитать чернила, перейти к продвижению времени. Уклоняться, бросать и отклонить через три главы бумаги, а затем переиграть свой собственный бой."},
-    "it": {"title":"Battaglia sospesa","description":"Fermati per leggere l'inchiostro, spostati per anticipare il tempo. Schiva, lancia e devia attraverso tre capitoli di carta, poi rigioca il tuo combattimento."}
+    "ru": {"title":"Бой вне времени","description":"Замрите и изучите чернильные следы. Время идёт, пока вы движетесь. Уворачивайтесь, бросайте, используйте рикошеты и смотрите повторы боёв в трёх главах."},
+    "it": {"title":"Battaglia sospesa","description":"Fermati a osservare le scie d’inchiostro. Il tempo scorre quando ti muovi. Schiva, lancia e sfrutta i rimbalzi in tre capitoli, poi rivedi i tuoi scontri."}
   }
 }

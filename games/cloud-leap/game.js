@@ -1,5 +1,6 @@
 (() => {
 'use strict';
+const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
 const sketches = Object.create(null);
 if (typeof Image === 'function') {
   for (const key of ['xia-crouch', 'xia', 'meadow', 'autumn']) {
@@ -16,7 +17,9 @@ const t = (key, values) => I18n.t('cloudLeap.' + key, values);
 const $ = id => document.getElementById(id);
 const canvas = $('game'), ctx = canvas.getContext('2d');
 const jumpButton = $('jump'), overlay = $('overlay');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let reducedMotion = motion.matches, framePending = false;
+motion.addEventListener?.('change',e=>{reducedMotion=e.matches;wake();});
 let width = 1100, height = 534, scale = 1, now = 0, lastFrame = 0, chapterBottom = 0;
 let state = 'ready', chargeStart = 0, power = 0, score = 0, combo = 0, steps = 0, best = 0;
 let platforms = [], current = 0, player = {x:0,y:0}, camera = {x:0,y:0}, flight = null;
@@ -27,7 +30,8 @@ const gameTime = () => (frozenAt === null ? performance.now() : frozenAt) - time
 function freeze() { if (frozenAt === null) frozenAt = performance.now(); }
 function thaw() { if (frozenAt !== null) { timeOffset += performance.now() - frozenAt; frozenAt = null; } }
 let gapBag = [];
-try { const stored = Number(localStorage.getItem('boopland-cloud-leap-best')); best = Number.isSafeInteger(stored) && stored > 0 ? stored : 0; sound = localStorage.getItem('boopland-cloud-leap-sound') === 'on'; } catch {}
+try { const stored = Number(pageStorage().getItem('boopland-cloud-leap-best')); best = Number.isSafeInteger(stored) && stored > 0 ? stored : 0; } catch {}
+  try { sound = pageStorage().getItem('boopland-cloud-leap-sound') === 'on'; } catch {}
 $('best').textContent = best;
 const rand = Math.random;
 const ellipse = (x,y,rx,ry,color) => {ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();};
@@ -70,7 +74,7 @@ let localOnly=false;
 function readBook(){
   const clean={badges:[0,0,0,0,0,0],records:[0,0,0,0,0,0],tour:0,solo:null,circuit:null};
   let value;
-  try {value=localStorage.getItem(STORE);}catch{localOnly=true;}
+  try {value=pageStorage().getItem(STORE);}catch{localOnly=true;}
   try{
     const data=JSON.parse(value);
     if(!data)return clean;
@@ -88,7 +92,7 @@ function readBook(){
 }
 const book=readBook();
 function save(){
-  try {localStorage.setItem(STORE,JSON.stringify(book));localOnly=false;}catch{localOnly=true;}
+  try {pageStorage().setItem(STORE,JSON.stringify(book));localOnly=false;}catch{localOnly=true;}
 }
 let run=null,course=null,wind=0,shots=[],practice=null,review=-1,ghostAt=0;
 let bookReturn='',selectId=0,choiceTour=false,action=null,lastResult='',gustStart=0;
@@ -105,7 +109,7 @@ function prepare(){
   state='ready';power=0;activeInput=null;flight=null;particles=[];landBounce=0;
   jumpButton.disabled=false;updateChargeUI(false);toastUntil=0;$('toast').classList.remove('show');
   $('first-hint').style.opacity='1';$('score').textContent=String(score);
-  camera=cameraTarget();fit();hud();canvas.focus({preventScroll:true});
+  camera=cameraTarget();fit();hud();canvas.focus({preventScroll:true});wake();
 }
 function reset(){
   run=null;course=null;practice=null;review=-1;shots=[];wind=0;
@@ -182,6 +186,8 @@ function resize() {
   if(platforms.length)hud();
   chapterBottom=Math.max(0,$('chapter').getBoundingClientRect().bottom-rect.top)||0;
   const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  // Resizing clears a canvas even when the scene is idle or paused.
+  if(platforms.length&&width>0&&height>0)draw();
 }
 new ResizeObserver(resize).observe(canvas);
 function updateChargeUI(charging){jumpButton.classList.toggle('charging',charging);$('jump-label').textContent=t(charging?'charging':'ready');}
@@ -193,7 +199,7 @@ function tone(freq,duration=.15,type='sine',volume=.035,delay=0) {
 }
 function begin(input) {
   if(state!=='ready'||!overlay.hidden)return;
-  activeInput=input;state='charging';weather();chargeStart=gameTime();power=0;updateChargeUI(true);$('first-hint').style.opacity='0';tone(260,.1,'sine',.018);
+  activeInput=input;state='charging';wake();weather();chargeStart=gameTime();power=0;updateChargeUI(true);$('first-hint').style.opacity='0';tone(260,.1,'sine',.018);
 }
 function calculate(){
   const here=platforms[current],route=course||{target:platforms[current+1],wind:0};
@@ -243,7 +249,7 @@ function land() {
     combo=result==='perfect'?combo+1:0;score+=points;
     if(!practice)steps++;
     $('score').textContent=score;
-    if(!run&&!practice&&score>best){best=score;$('best').textContent=best;try{localStorage.setItem('boopland-cloud-leap-best',String(best));}catch{}}
+    if(!run&&!practice&&score>best){best=score;$('best').textContent=best;try{pageStorage().setItem('boopland-cloud-leap-best',String(best));}catch{}}
     if(result==='perfect'){toast(combo>1?'combo':'perfect',{combo,points});tone(660,.3);tone(880,.35,'sine',.03,.1);tone(1100,.4,'sine',.02,.2);}else{toast('land'+steps%4);tone(520,.25);tone(690,.3,'sine',.02,.08);}
     if(dest.stamp)toast('stampWin',{points});
     burst(player.x,player.y,result==='perfect');landBounce=1;
@@ -267,15 +273,20 @@ function showModal(mode) {
   cancelCharge();
 
   modalMode=mode;freeze();overlay.hidden=false;renderModal();
-  $('modal-action').focus({preventScroll:true});
-  document.querySelector('.modal').scrollTop=0;
+  const modal=overlay.querySelector('.modal');
+  modal.scrollTop=0;
+  const primary=$('modal-action');
+  if(primary.getBoundingClientRect().bottom>modal.getBoundingClientRect().bottom){
+    modal.tabIndex=-1;
+    modal.focus({preventScroll:true});
+  }else primary.focus({preventScroll:true});
 }
 function openBook(){
   bookReturn=modalMode;
   showModal('book');
 }
 function dismiss(){
-  overlay.hidden=true;modalMode='';thaw();
+  overlay.hidden=true;modalMode='';thaw();wake();
   canvas.focus({preventScroll:true});
 }
 function renderModal() {
@@ -382,7 +393,8 @@ document.addEventListener('keydown',event=>{
   if(event.code==='Tab'&&!overlay.hidden){
     const items=[...overlay.querySelectorAll('button:not(:disabled)'),document.querySelector('.back')];
     const pos=items.indexOf(document.activeElement);
-    event.preventDefault();items[(pos+(event.shiftKey?-1:1)+items.length)%items.length].focus();return;
+    const next=pos<0?(event.shiftKey?items.length-1:0):(pos+(event.shiftKey?-1:1)+items.length)%items.length;
+    event.preventDefault();items[next].focus();return;
   }
   if(event.ctrlKey||event.metaKey||event.altKey)return;
   if(event.code==='Escape'||event.code==='KeyP'){event.preventDefault();if(!event.repeat){if(overlay.hidden)showModal('paused');
@@ -394,11 +406,11 @@ document.addEventListener('keydown',event=>{
 });
 document.addEventListener('keyup',event=>{if(event.code==='Space'){if(activeInput==='keyboard')event.preventDefault();release('keyboard');}});
 function backgroundPause(){cancelCharge();if(overlay.hidden&&state!=='over')showModal('paused');if(audioContext)audioContext.suspend().catch(()=>{});}
-window.addEventListener('blur',backgroundPause);document.addEventListener('visibilitychange',()=>{if(document.hidden)backgroundPause();});
+window.addEventListener('blur',backgroundPause);document.addEventListener('visibilitychange',()=>{if(document.hidden)backgroundPause();else wake();});
 $('restart').addEventListener('click',again);$('help').addEventListener('click',()=>{if(overlay.hidden)showModal('help');});$('pause').addEventListener('click',()=>{if(overlay.hidden)showModal('paused');else if(modalMode==='paused')dismiss();});$('modal-action').addEventListener('click',closeModal);
 function updateSound(){ $('sound').classList.toggle('sound-off',!sound);$('sound').setAttribute('aria-label',t(sound?'soundOff':'soundOn'));$('sound').title=t(sound?'soundOff':'soundOn');$('sound').setAttribute('aria-pressed',String(sound)); }
-$('sound').addEventListener('click',()=>{sound=!sound;updateSound();try{localStorage.setItem('boopland-cloud-leap-sound',sound?'on':'off');}catch{}if(sound)tone(660,.2);});updateSound();
-window.addEventListener('boopland:languagechange',()=>{updateChargeUI(state==='charging');updateSound();hud();if(toastKey)$('toast').textContent=t(toastKey,toastValues);if(!overlay.hidden)renderModal();});
+$('sound').addEventListener('click',()=>{sound=!sound;updateSound();try{pageStorage().setItem('boopland-cloud-leap-sound',sound?'on':'off');}catch{}if(sound)tone(660,.2);});updateSound();
+window.addEventListener('boopland:languagechange',()=>{updateChargeUI(state==='charging');updateSound();hud();if(toastKey)$('toast').textContent=t(toastKey,toastValues);if(!overlay.hidden)renderModal();else wake();});
 
 function background() {
   const sky=ctx.createLinearGradient(0,0,0,height);
@@ -657,6 +669,21 @@ function draw(){
   for(const part of particles){const p=screen(part.x,part.y-part.z);ctx.save();ctx.globalAlpha=Math.min(part.life,1);ctx.translate(p.x,p.y);ctx.rotate(part.life*4);ellipse(0,0,part.size*scale,part.size*.5*scale,part.color);ctx.restore();}
 
 }
-function frame(time){now=gameTime();const dt=Math.min((time-lastFrame)/1000,.05);lastFrame=time;if(overlay.hidden&&!document.hidden){update(dt);draw();}requestAnimationFrame(frame);}
-reset();resize();requestAnimationFrame(frame);
+function wake(){
+  if(framePending||document.hidden||!overlay.hidden)return;
+  framePending=true;
+  requestAnimationFrame(frame);
+}
+function frame(time){
+  framePending=false;
+  if(document.hidden||!overlay.hidden)return;
+  now=gameTime();
+  const dt=Math.min((time-lastFrame)/1000,.05);lastFrame=time;
+  update(dt);draw();
+  // A changing gust is gameplay information, even with reduced motion.
+  const gust=state==='ready'&&course?.wind==='*'&&!practice;
+  if(!reducedMotion||(state!=='ready'&&state!=='review')||gust||particles.length||toastUntil)wake();
+}
+for(const img of Object.values(sketches))img.addEventListener?.('load',wake,{once:true});
+reset();resize();
 })();

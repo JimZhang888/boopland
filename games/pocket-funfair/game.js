@@ -59,13 +59,21 @@ function valid(v){
     g.route.every((i,j)=>isFinite(reachable[i])&&P.near[j?g.route[j-1]:g.pos].includes(i))&&
     (g.mode==='walk'||P.near[g.pos].includes(g.dest)));
 }
-function save(){
-  try{const data=JSON.stringify({s,speed});localStorage.setItem(key,JSON.stringify([hash(data),data]))}
+let lastSave;
+function save(user=false){
+  try{
+    const current=(window.BooplandStorage??localStorage).getItem(key);
+    if(!user&&current!==lastSave)return;
+    const data=JSON.stringify({s,speed}),next=JSON.stringify([hash(data),data]);
+    if(next!==current)(window.BooplandStorage??localStorage).setItem(key,next);
+    lastSave=next;
+      if(warning==='save')warning='';
+  }
   catch{warning='save'}
 }
 function load(){
   try{
-    const raw=localStorage.getItem(key);if(!raw)return;
+    const raw=(window.BooplandStorage??localStorage).getItem(key);lastSave=raw;if(!raw)return;
     warning='bad';
     const [h,str]=JSON.parse(raw);
     if(typeof str!=='string'||str.length>200000||h!==hash(str))return;
@@ -125,10 +133,10 @@ function tools(){
 function choose(i){
   if(s.day<P.defs[i].day){note('locked',{n:P.defs[i].day});return}
   if(sel!==i&&P.defs[i].cost>s.money){note('poor');return}
-  toast=null;sel=i===sel?-1:i;dirty=true;tools();render();
+  toast=null;sel=i===sel?-1:i;invalidate();tools();render();
   $('[data-tool="'+i+'"]')?.focus({preventScroll:true});
 }
-function update(){save();dirty=true;render()}
+function update(){save(true);invalidate();render()}
 function place(i){
   const result=P.build(s,i,sel);
   if(result){note(result);return}
@@ -147,22 +155,10 @@ function at(e){
   const r=board.getBoundingClientRect();
   return A.cell((e.clientX-r.x)*720/r.width,(e.clientY-r.y)*720/r.height);
 }
-// A fast road stroke can suppress the browser's next synthetic tap. For the
-// first toolbar button after a stroke, commit on a same-button touch release.
-let afterStroke=false;
-document.querySelector('main').addEventListener('touchend',e=>{
-  if(!afterStroke||e.touches.length||!e.cancelable)return;
-  const btn=e.target.closest('button');
-  if(!btn)return;
-  afterStroke=false;
-  const t=e.changedTouches[0];
-  e.preventDefault();
-  if(document.elementFromPoint(t.clientX,t.clientY)?.closest('button')===btn)btn.click();
-},{passive:false});
 board.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0||drag||popup)return;
   const i=at(e);if(i<0)return;
-  board.setPointerCapture(e.pointerId);focus=-1;dirty=true;
+  board.setPointerCapture(e.pointerId);focus=-1;invalidate();
   drag={id:e.pointerId,first:i,last:i,road:sel===0&&!P.locked(s,i)&&(!s.grid[i]||s.grid[i].k===0),moved:false};
 };
 board.onpointermove=e=>{
@@ -179,24 +175,22 @@ board.onpointermove=e=>{
   }
   drag.last=i;
 };
-// Touch browsers may retarget their compatibility click to a newly opened
-// dialog. The board already commits on pointerup, so consume that click here.
-board.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 board.onpointerup=e=>{
   if(!drag||e.pointerId!==drag.id)return;
-  const d=drag;drag=null;afterStroke=d.moved&&e.pointerType==='touch';if(!d.moved&&at(e)===d.first)tap(d.first);
+  const d=drag;drag=null;if(!d.moved&&at(e)===d.first)tap(d.first);
 };
 board.onlostpointercapture=board.onpointercancel=e=>{if(e.pointerId===drag?.id)drag=null};
 board.onkeydown=e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
   const diff={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];
   if(!diff&&e.key!=='Enter'&&e.key!==' ')return;
   e.preventDefault();if(focus<0)focus=31;
   if(diff){if(P.near[focus].includes(focus+diff))focus+=diff}
   else tap(focus);
   board.setAttribute('aria-label',T('map')+' '+(focus%7+1)+', '+(1+Math.floor(focus/7))+' '+(s.grid[focus]?name(s.grid[focus].k):P.locked(s,focus)?T('expand'):T('pick')));
-  dirty=true;
+  invalidate();
 };
-board.onblur=()=>{focus=-1;dirty=true;board.setAttribute('aria-label',T('map'))};
+board.onblur=()=>{focus=-1;invalidate();board.setAttribute('aria-label',T('map'))};
 $('#tools').onclick=e=>{const target=e.target.closest('[data-tool]');if(target)choose(+target.dataset.tool)};
 function row(a,b){return '<div class="row"><span>'+a+'</span><b>'+b+'</b></div>'}
 const para=t=>'<p>'+t+'</p>';
@@ -219,7 +213,7 @@ function ledger(){
 }
 function panel(){
   const b=s.grid[tile],k=b?.k;
-  let title=T(popup),body='',buttons='';
+  let title='',body='',buttons='';
   const button=(op,t,primary=true)=>{buttons+='<button data-act="'+op+'" class="'+(primary?'primary':'')+'">'+t+'</button>'};
   if(popup==='help'){
     body=center(A.icon(8)+A.icon(0)+A.icon(1))+para(T('guide'))+para(T('goal'))+para(T('rules'))+
@@ -266,14 +260,15 @@ function panel(){
     if(s.phase==='won')button('new',T('new'),false);
   }else body=para(T(popup));
   if(!buttons||['invite','detail','album','help','expand','sell','new'].includes(popup))button('close',T('close'),!buttons);
-  $('#heading').textContent=title;
+  $('#heading').textContent=title||T(popup);
   article.innerHTML=body;
   $('nav').innerHTML='<a href="'+BooplandI18n.withLanguage('../../games.html')+'" aria-label="'+T('common.back')+'">'+svg('back')+'</a>'+buttons;
   $('#close').hidden=popup==='end';
 }
 function show(type,i=-1){
-  drag=null;toast=null;popup=type;tile=i;panel();article.scrollTop=0;
+  drag=null;toast=null;popup=type;tile=i;panel();
   if(!modal.open)modal.showModal();
+  article.scrollTop=0;
 }
 function hide(){
   popup='';modal.close();last=0;update();
@@ -322,11 +317,19 @@ document.addEventListener('keydown',e=>{
 });
 function resize(){
   const box=$('#stage'),w=Math.min(box.clientWidth,box.clientHeight);
+  if(!w)return;
   board.style.width=board.style.height=w+'px';
   board.width=board.height=Math.ceil(w*Math.min(2.5,devicePixelRatio||1));
-  ctx.setTransform(board.width/720,0,0,board.width/720,0,0);dirty=true;
+  ctx.setTransform(board.width/720,0,0,board.width/720,0,0);paint(performance.now());
+}
+let raf=0;
+function paint(now){A.draw(s,sel,focus,bubbles,carry/100);dirty=false;frame=now}
+function invalidate(){
+  dirty=true;
+  if(!raf&&!popup&&!document.hidden)raf=requestAnimationFrame(loop);
 }
 function loop(now){
+  raf=0;
   const dt=last?Math.max(0,Math.min(200,now-last)):0;last=now;
   if(running()){
     carry+=dt*speed;
@@ -343,8 +346,8 @@ function loop(now){
     bubbles=bubbles.filter(b=>(b.age+=dt*Math.sqrt(speed))<690);
     if(now-frame>25||popup)dirty=true;
   }
-  if(dirty){A.draw(s,sel,focus,bubbles,carry/100);dirty=false;frame=now}
-  requestAnimationFrame(loop);
+  if(dirty)paint(now);
+  if(running())raf=requestAnimationFrame(loop);
 }
 function init(){
   load();tools();render();resize();
@@ -352,9 +355,11 @@ function init(){
   new ResizeObserver(resize).observe($('#stage'));
   window.addEventListener('boopland:languagechange',()=>{tools();render();if(popup)panel()});
   function suspend(){drag=null;paused=true;last=0;save();render()}
+  window.addEventListener('blur',()=>{if(running()||drag)suspend()});
   window.addEventListener('pagehide',suspend);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});
-  requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange',()=>document.hidden?suspend():invalidate());
+  window.addEventListener('pageshow',invalidate);
+  invalidate();
 }
 window.BooplandLoader.waitFor(A.ready.then(init));
 })();

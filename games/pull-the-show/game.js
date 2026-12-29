@@ -4,6 +4,54 @@
   const slug = 'pull-the-show',
     count = 24;
   const text = {
+    recovered: [
+      "已从最近一次有效操作恢复。",
+      "Restored the last valid step.",
+      "直前の有効な操作まで復元しました。",
+      "마지막으로 저장된 정상 단계로 복원했어요.",
+      "Dernière étape valide restaurée.",
+      "Letzter gültiger Schritt wiederhergestellt.",
+      "Se recuperó el último paso válido.",
+      "Última etapa válida restaurada.",
+      "Đã khôi phục bước hợp lệ gần nhất.",
+      "Son geçerli adım geri yüklendi.",
+      "Langkah terakhir yang valid dipulihkan.",
+      "已從最近一次有效操作復原。",
+      "Восстановлен последний верный шаг.",
+      "Ripristinato l’ultimo passaggio valido.",
+    ],
+    damaged: [
+      "本页存档损坏，已重新开始。",
+      "This page could not be restored. It has restarted.",
+      "このページを復元できないため、最初から始めます。",
+      "이 페이지를 복원할 수 없어 처음부터 다시 시작했어요.",
+      "Sauvegarde illisible. Cette page redémarre.",
+      "Seite neu gestartet. Spielstand nicht lesbar.",
+      "No se pudo recuperar la partida. Se reinició esta página.",
+      "Não foi possível restaurar esta página. Ela foi reiniciada.",
+      "Không thể khôi phục trang này. Đã bắt đầu lại.",
+      "Kayıt okunamadı. Bu sayfa yeniden başlatıldı.",
+      "Data halaman ini rusak. Halaman dimulai ulang.",
+      "本頁存檔損壞，已重新開始。",
+      "Сохранение повреждено. Эта страница начата заново.",
+      "Salvataggio danneggiato. Pagina riavviata.",
+    ],
+    keys: [
+      "1–3 选纸偶，左右键选钉子，上下键升降，空格回中。4 配合左右键拉纸条。C 切换联动。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "1–3 choose a puppet. Left and right select a pin, up and down adjust it. Space centers it. Press 4 and use left and right to pull the strip. C changes the link. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "1〜3で人形、左右でピンを選択。上下で高さを変え、スペースで中央へ。4を押して左右で紙を引き、Cで連動を切り替えます。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "1–3으로 인형을 고르고 좌우로 핀을 골라요. 위아래로 조절하고 스페이스로 중앙에 놓아요. 4를 누르고 좌우로 종이를 당겨요. C로 연동을 바꿔요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "1–3 choisissent une marionnette. Gauche et droite choisissent une cheville, haut et bas la déplacent. Espace la recentre. Appuyez sur 4 puis tirez la bande avec gauche et droite. C change la liaison. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "1–3 wählen die Figur. Links und rechts wählen einen Stift, oben und unten verschieben ihn. Leertaste zentriert ihn. Mit 4 und links oder rechts am Streifen ziehen. C ändert die Kopplung. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "1–3 eligen la marioneta. Izquierda y derecha eligen un pasador, arriba y abajo lo mueven. Espacio lo centra. Pulsa 4 y usa izquierda y derecha para tirar de la tira. C cambia el vínculo. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "1–3 escolhem o boneco. Esquerda e direita escolhem o pino, cima e baixo o movem. Espaço centraliza. Pressione 4 e use esquerda e direita para puxar a tira. C muda a ligação. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "1–3 chọn rối. Trái phải chọn chốt, lên xuống chỉnh độ cao, phím cách đưa về giữa. Nhấn 4 rồi dùng trái phải kéo dải giấy. C đổi liên kết. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "1–3 ile kukla seç. Sağ ve sol pimi seçer, yukarı ve aşağı hareket ettirir. Boşluk ortalar. 4’e basıp sağ ve sol ile şeridi çek. C bağlantıyı değiştirir. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "1–3 memilih boneka. Kiri dan kanan memilih pasak, atas dan bawah mengatur ketinggian. Spasi mengembalikan ke tengah. Tekan 4 lalu kiri dan kanan untuk menarik setrip. C mengubah hubungan. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "1–3 選紙偶，左右鍵選釘子，上下鍵升降，空白鍵回中。4 配合左右鍵拉紙條。C 切換連動。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "1–3 выбирают куклу. Влево и вправо выбирают штырёк, вверх и вниз двигают его. Пробел возвращает его в центр. Нажмите 4 и тяните полоску влево и вправо. C меняет связь. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "1–3 scelgono il personaggio. Destra e sinistra scelgono il perno, su e giù lo muovono. Spazio lo centra. Premi 4 e usa destra e sinistra per tirare la striscia. C cambia il collegamento. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
+    ],
     title: [
       '一拉就开演',
       'Pull the Show',
@@ -13,12 +61,12 @@
       'Bühne am Papierstreifen',
       'Teatro de papel',
       'Teatro de puxar',
-      "Kéo màn khai diễn",
-      "Çek ve başlat",
-      "Tarik untuk Tampil",
+      "Kéo dải giấy, mở màn",
+      "Çek, oyun başlasın",
+      "Tarik dan Pentas",
       "一拉就開演",
-      "Потяни за занавес",
-      "Tira il sipario",
+      "Потяни за полоску",
+      "Tira e va in scena",
     ],
     desc: [
       '给纸偶画好滑槽，拉动一根纸条，看看兔子能不能低头让帽子飞过。',
@@ -29,16 +77,17 @@
       'Zeichne Schlitze für Papierfiguren. Ziehe am Streifen, damit der Hase dem Hut ausweicht.',
       'Dibuja ranuras y tira de la lengüeta para que el conejo esquive el sombrero volador.',
       'Desenhe as ranhuras e puxe a tira para o coelho desviar do chapéu voador.',
-      "Vẽ chỗ cho rối giấy. Kéo một dải để làm cho con thỏ bay dưới một cái mũ bay.",
-      "Kağıt kuklalar için boşluklar çizin. Bir şeridi çek, tavşanı uçan şapkanın altına ördüğünü göster.",
-      "Menggambar slot untuk boneka kertas. Tarik satu strip untuk membuat kelinci bebek di bawah topi terbang.",
+      "Vẽ rãnh cho rối giấy rồi kéo dải giấy. Liệu thỏ có cúi đầu kịp để chiếc mũ bay qua?",
+      "Kâğıt kuklalara oluklar çizip şeridi çek. Tavşan, şapka geçerken başını zamanında eğebilecek mi?",
+      "Buat alur untuk boneka kertas lalu tarik setrip kertasnya. Bisakah kelinci merunduk saat topi melintas?",
       "給紙偶畫好滑槽，拉動一根紙條，看看兔子能不能低頭讓帽子飛過。",
-      "Нарисуйте слоты для бумажных кукол. Вытяните одну полоску, чтобы сделать кролика утки под летающей шляпы.",
-      "Disegnare slot per marionette di carta. Tirare una striscia per rendere il coniglio anatra sotto un cappello volante.",
+      "Проложите пазы для бумажных кукол и потяните за полоску. Успеет ли зайчик пригнуться, чтобы пропустить шляпу?",
+      "Disegna le guide per le marionette di carta e tira la striscia. Il coniglio abbasserà la testa in tempo per far passare il cappello?",
     ],
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripeti'],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     free: [
@@ -50,18 +99,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -88,12 +137,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -104,12 +153,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -152,12 +201,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -168,19 +217,19 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
-    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Dự thảo", "Taslak", "Draf", "未完草稿", "Проект", "Bozza"],
+    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Bản nháp", "Taslak", "Draf", "未完草稿", "Черновик", "Bozza"],
     guided: [
       '使用提示的路线会标上「?」，最高两星。重来可独立挑战，已存的独立最佳会保留。',
       'A ? marks hints. These runs earn at most two stars. Restart to try unaided. Your best solo route is kept.',
@@ -190,12 +239,12 @@
       'Mit Tipp erscheint ein ? und es gibt höchstens zwei Sterne. Starte für einen eigenen Versuch neu. Dein bester Weg bleibt.',
       'Con pistas aparece ? y ganas dos estrellas como máximo. Reinicia para jugar sin ayuda. Tu mejor ruta se conserva.',
       'Com dicas aparece ? e o máximo é duas estrelas. Reinicie para jogar sem ajuda. Sua melhor rota fica salva.',
-      "A? marks hints. Những đường đua này có thể đạt được tối đa hai ngôi sao. Để thử lại mà không cần trợ giúp. Đường đi tốt nhất của anh vẫn được giữ.",
-      "A? işaretler ipucu. Bu yürüyüşler en fazla iki yıldız kazanır. Yardımsız denemek için yeniden başlat. En iyi solo rotanız korunmuş.",
-      "A? tanda petunjuk. Jalanan ini memperoleh paling banyak dua bintang. Mulai kembali untuk mencoba tanpa bantuan. Rute solo terbaikmu tetap terjaga.",
+      "Dấu «?» đánh dấu lượt có gợi ý, tối đa 2 sao. Chơi lại để tự giải. Kỷ lục không dùng gợi ý vẫn được giữ.",
+      "“?” ipucu kullandığın yolları gösterir. En fazla 2 yıldız alabilirsin. Yardımsız denemek için baştan başla. İpucusuz rekorun korunur.",
+      "Tanda “?” berarti ada petunjuk, jadi maksimal 2 bintang. Mulai lagi untuk mencoba sendiri. Rekor tanpa petunjuk tetap tersimpan.",
       "使用提示的路線會標上「?」，最高兩星。重來可獨立挑戰，已存的獨立最佳會保留。",
-      "A? обозначает подсказки. Эти прохождения получают максимум две звезды. Перезапустить, чтобы попробовать самостоятельно. Ваш лучший маршрут сохраняется.",
-      "A ? segna suggerimenti. Queste piste guadagnano al massimo due stelle. Riavvia per provare senza aiuto. Il tuo miglior percorso da solista viene mantenuto.",
+      "Знак «?» означает, что вы брали подсказку. Тогда можно получить до 2 звёзд. Начните заново, чтобы решить задачу без помощи. Лучший результат без подсказок сохранится.",
+      "Il «?» indica un percorso con aiuti, che vale al massimo 2 stelle. Ricomincia per provare senza aiuti. Il tuo miglior percorso senza aiuti rimane salvato.",
     ],
     best: [
       '本关独立最佳',
@@ -206,12 +255,12 @@
       'Bester eigener Weg',
       'Mejor sin ayuda',
       'Melhor sem ajuda',
-      "Đường đi đơn giản nhất",
-      "En iyi solo rota",
-      "Rute solo terbaik",
+      "Kỷ lục không gợi ý",
+      "İpucusuz rekor",
+      "Rekor tanpa petunjuk",
       "本關獨立最佳",
-      "Лучший одиночный маршрут",
-      "Miglior percorso solo",
+      "Лучшее без подсказок",
+      "Record senza aiuti",
     ],
     temporary: [
       '本次进度只在当前页面保留。',
@@ -222,24 +271,24 @@
       'Fortschritt bleibt nur auf dieser Seite.',
       'El progreso dura mientras esta página siga abierta.',
       'O progresso dura até você deixar esta página.',
-      "Tiến trình sẽ kéo dài cho đến khi bạn rời trang này.",
-      "İlerleme bu sayfadan ayrılana kadar devam eder.",
-      "Progres berlangsung sampai Anda meninggalkan halaman ini.",
+      "Tiến độ chỉ được giữ khi trang này còn mở.",
+      "İlerlemen yalnızca bu sayfa açıkken saklanır.",
+      "Progres hanya tersimpan selama halaman ini terbuka.",
       "本次進度只在當前頁面保留。",
-      "Прогресс продолжается до тех пор, пока вы не покинете эту страницу.",
-      "Il progresso dura fino a quando non si lascia questa pagina.",
+      "Прогресс сохранится, пока открыта эта страница.",
+      "I progressi durano finché questa pagina resta aperta.",
     ],
     play: ['放映', 'Play', '再生', '재생', 'Lire', 'Abspielen', 'Reproducir', 'Reproduzir', "Phát", "Oynat", "Putar", "放映", "Смотреть", "Riproduci"],
-    stop: ['停止', 'Stop', '停止', '정지', 'Arrêter', 'Stopp', 'Parar', 'Parar', "Dừng", "Dur", "Setop", "停止", "Стоп", "Ferma"],
+    stop: ['停止', 'Stop', '停止', '정지', 'Arrêter', 'Stopp', 'Parar', 'Parar', "Dừng", "Durdur", "Hentikan", "停止", "Стоп", "Ferma"],
     pause: ['暂停', 'Pause', '一時停止', '일시 정지', 'Pause', 'Pause', 'Pausa', 'Pausa', "Tạm dừng", "Duraklat", "Jeda", "暫停", "Пауза", "Pausa"],
-    slow: ['慢放', 'Slow', 'スロー', '느리게', 'Ralenti', 'Zeitlupe', 'Lento', 'Devagar', "Chậm", "Yavaş", "Lambat", "慢放", "Медленно", "Lento"],
+    slow: ['慢放', 'Slow', 'スロー', '느리게', 'Ralenti', 'Zeitlupe', 'Lento', 'Devagar', "Chậm", "Yavaş", "Lambat", "慢放", "Медленно", "Rallenta"],
     test: ['试一试', 'Test', '試す', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Thử", "Dene", "Uji", "試一試", "Проверить", "Prova"],
-    speed: ['常速', 'Normal', '通常', '보통', 'Normal', 'Normal', 'Normal', 'Normal', "Thường", "Normal", "Normal", "常速", "Обычно", "Normale"],
-    trail: ['轨迹', 'Trail', '軌跡', '자취', 'Trace', 'Spur', 'Rastro', 'Trilha', "Đường đi", "İz", "Jejak", "軌跡", "Трейл", "Sentiero"],
-    replay: ['回放', 'Replay', '再生', '다시 보기', 'Revoir', 'Ansehen', 'Repetición', 'Rever', "Xem lại", "İzle", "Putar", "回放", "Повтор", "Rivedi"],
-    clear: ['清空', 'Clear', '消す', '지우기', 'Effacer', 'Leeren', 'Borrar', 'Limpar', "Xóa", "Temizle", "Bersihkan", "清空", "Очистить", "Cancella"],
-    mode: ['模式', 'Mode', 'モード', '모드', 'Mode', 'Modus', 'Modo', 'Modo', "Chế độ", "Mod", "Gameplay", "模式", "Мод", "Modalità"],
-    step: ['单步', 'Step', '一歩', '한 단계', 'Un pas', 'Schritt', 'Un paso', 'Um passo', "Bước", "Adım", "Langkah", "單步", "Шаг", "Passo"],
+    speed: ['常速', 'Normal', '通常', '보통', 'Normal', 'Normal', 'Normal', 'Normal', "Bình thường", "Normal", "Normal", "常速", "Обычно", "Normale"],
+    trail: ['轨迹', 'Trail', '軌跡', '자취', 'Trace', 'Spur', 'Rastro', 'Trilha', "Đường đi", "İz", "Jejak", "軌跡", "След", "Traccia"],
+    replay: ['回放', 'Replay', '再生', '다시 보기', 'Revoir', 'Ansehen', 'Repetición', 'Rever', "Xem lại", "Tekrar izle", "Putar ulang", "回放", "Повтор", "Rivedi"],
+    clear: ['清空', 'Clear', '消す', '지우기', 'Effacer', 'Leeren', 'Borrar', 'Limpar', "Xóa hết", "Temizle", "Bersihkan", "清空", "Очистить", "Cancella"],
+    mode: ['模式', 'Mode', 'モード', '모드', 'Mode', 'Modus', 'Modo', 'Modo', "Chế độ", "Mod", "Mode", "模式", "Режим", "Modalità"],
+    step: ['单步', 'Step', '一歩', '한 단계', 'Un pas', 'Schritt', 'Un paso', 'Um passo', "Từng bước", "Tek adım", "Satu langkah", "單步", "По шагам", "Un passo"],
     revise: [
       '再调整一下',
       'Adjust it',
@@ -249,12 +298,12 @@
       'Anpassen',
       'Ajustar',
       'Ajustar',
-      "Điều chỉnh nó",
-      "Ayarla",
-      "Setellah",
+      "Chỉnh thêm",
+      "Biraz daha ayarla",
+      "Sesuaikan lagi",
       "再調整一下",
-      "Настроить",
-      "Regolalo",
+      "Ещё поправить",
+      "Ritocca ancora",
     ],
     branch: [
       '自由戏台',
@@ -265,12 +314,12 @@
       'Freie Bühne',
       'Escena libre',
       'Palco livre',
-      "Vũ trường tự do",
-      "Özgür sahne",
-      "Lantai bebas",
+      "Tự do",
+      "Serbest",
+      "Pentas bebas",
       "自由戲臺",
-      "Свободная сцена",
-      "Il Teatro Libero",
+      "Своя сцена",
+      "Scena libera",
     ],
     variant: [
       '画三条任意滑槽，拉出自己的小戏。保存后仍可操作。',
@@ -281,12 +330,12 @@
       'Zeichne drei Schlitze. Dein Stück bleibt spielbar.',
       'Dibuja tres ranuras y guarda una obra interactiva.',
       'Trace três fendas e salve um teatro interativo.',
-      "Lấy bất kỳ ba chỗ nào. Chương trình đã lưu của anh vẫn có thể chơi.",
-      "Üç tane boşluk çek. Kaydedilmiş programınız oynatılabilir olarak kalır.",
-      "Tarik tiga slot. Acara yang kau simpan tetap bisa dimainkan.",
+      "Tự vẽ ba rãnh và kéo dải giấy để diễn vở của bạn. Lưu rồi vẫn kéo được.",
+      "Üç oluğu istediğin gibi çiz ve şeridi çekerek oyununu sahnele. Kaydettikten sonra da oynatabilirsin.",
+      "Buat tiga alur sesukamu lalu tarik setrip untuk mementaskan ceritamu. Setelah disimpan pun masih bisa dimainkan.",
       "畫三條任意滑槽，拉出自己的小戲。儲存後仍可操作。",
-      "Нарисуйте любые три слота. Ваше сохраненное шоу остается воспроизводимым.",
-      "Disegna tre slot. Lo show salvato rimane riproducibile.",
+      "Проложите три паза и потяните за полоску, чтобы поставить свой спектакль. Куклами можно управлять и после сохранения.",
+      "Disegna tre guide a piacere e tira la striscia per dare vita al tuo spettacolo. Puoi ancora muoverla dopo aver salvato.",
     ],
     guide: [
       '拖动圆点让槽线穿过星星，再拉最下方纸条试演。',
@@ -297,12 +346,12 @@
       'Ziehe Punkte auf Sterne. Probiere den unteren Streifen aus.',
       'Arrastra puntos a estrellas y tira de la tira inferior.',
       'Arraste pontos às estrelas e puxe a tira de baixo.',
-      "Kéo các chấm qua các ngôi sao. Kéo dây dưới để tập luyện.",
-      "Noktaları yıldızlar arasından çek. Prova için alt şeridi çek.",
-      "Seret titik-titik melalui bintang. Tarik strip bawah untuk latihan.",
+      "Kéo các chấm tròn để rãnh đi qua sao. Thử diễn bằng cách kéo dải giấy dưới cùng.",
+      "Noktaları sürükleyerek olukları yıldızlardan geçir. Prova için en alttaki şeridi çek.",
+      "Geser titik hingga alur melewati bintang. Tarik setrip paling bawah untuk latihan.",
       "拖曳圓點讓槽線穿過星星，再拉最下方紙條試演。",
-      "Перетащите точки через звезды. Вытяните нижнюю полоску, чтобы репетировать.",
-      "Trascinare i punti attraverso le stelle. Tirare la striscia inferiore per provare.",
+      "Передвиньте точки, чтобы пазы прошли через звёзды. Для репетиции потяните за нижнюю полоску.",
+      "Trascina i punti per far passare le guide per le stelle. Prova lo spettacolo tirando la striscia in basso.",
     ],
     extra: [
       '上抬、居中、下压各一档。兔子让帽子，猫咪跳圈，小熊举爪。来回拉都按同一条槽走。',
@@ -313,12 +362,12 @@
       'Drei Höhen. Hase duckt sich, Katze springt, Bär hebt die Tatze. In beide Richtungen ziehen.',
       'Tres alturas. El conejo se agacha, el gato salta y el oso levanta la pata. Tira en ambos sentidos.',
       'Três alturas. Coelho abaixa, gato pula e urso ergue a pata. Puxe nos dois sentidos.',
-      "Ba độ cao. Đưa thỏ xuống, làm mèo nhảy lên và nâng chân gấu lên. Cả hai đều có thể.",
-      "Üç yükseklik. Tavşanı eğip, kediyi atlatıp, ayı pençesini kaldır. Her iki yönde de çek.",
-      "Tiga tinggi. Duck kelinci, membuat kucing melompat dan mengangkat kaki beruang. Tarik kemanapun.",
+      "Mỗi chấm có ba nấc. Lên, giữa hoặc xuống. Thỏ tránh mũ, mèo nhảy vòng, gấu giơ chân. Kéo tới hay lui đều theo cùng một rãnh.",
+      "Her nokta üstte, ortada veya altta durur. Tavşan şapkadan kaçar, kedi çemberden geçer, ayı patisini kaldırır. Şeridi iki yönde de çeksen aynı oluğu izlerler.",
+      "Tiap titik punya tiga posisi, atas, tengah, atau bawah. Kelinci menghindari topi, kucing melompati lingkaran, dan beruang mengangkat kaki. Tarik maju atau mundur untuk mengikuti alur yang sama.",
       "上抬、居中、下壓各一檔。兔子讓帽子，貓咪跳圈，小熊舉爪。來回拉都按同一條槽走。",
-      "Три высоты. Удай кролика, сделай кота прыгать и поднять лапу медведя. Потягивай в любом направлении.",
-      "Tre altezze. Andate a prendere il coniglio, fate saltare il gatto e alzate la zampa dell’orso. Tirare in entrambi i modi.",
+      "Точка может быть вверху, посередине или внизу. Заяц пропускает шляпу, кот прыгает в кольцо, мишка поднимает лапу. При движении назад куклы идут по тем же пазам.",
+      "Ogni punto può stare in alto, al centro o in basso. Il coniglio schiva il cappello, il gatto salta nel cerchio e l’orso alza la zampa. Tirando avanti o indietro si seguono le stesse guide.",
     ],
     rules: [
       '放映检查每个动作。停下的红点就是没对准的地方。用最少的偏移点完成演出得三星。',
@@ -329,12 +378,12 @@
       'Rot zeigt verfehlte Einsätze. Für drei Sterne möglichst wenige Punkte versetzen.',
       'El rojo marca un fallo. Mueve el mínimo de puntos para tres estrellas.',
       'Vermelho indica erro. Mova o mínimo de pontos para três estrelas.',
-      "Play kiểm tra mỗi dấu hiệu. Đỏ đánh dấu hành động bị lỡ. Dùng ít chấm chuyển động nhất cho ba ngôi sao.",
-      "Her işareti kontrol et. Kırmızı, kaçırılmış bir hareketi gösterir. Üç yıldız için en az yer değiştirmiş noktaları kullan.",
-      "Play memeriksa setiap tanda. Merah menandakan aksi yang terlewatkan. Gunakan titik yang paling sedikit terpindah untuk tiga bintang.",
+      "Khi diễn, từng động tác đều được kiểm tra. Chỗ dừng màu đỏ là chỗ lệch. Dùng ít chấm lệch khỏi giữa nhất để được ba sao.",
+      "Gösteride her hareket sınanır. Kırmızı nokta kaçan yeri gösterir. Üç yıldız için en az sayıda noktayı ortadan kaydır.",
+      "Saat diputar, tiap gerakan diperiksa. Titik merah menunjukkan letak kesalahan. Untuk tiga bintang, geser sesedikit mungkin titik dari tengah.",
       "放映檢查每個動作。停下的紅點就是沒對準的地方。用最少的偏移點完成演出得三星。",
-      "Игра проверяет каждый сигнал. Красный цвет обозначает пропущенное действие. Используйте наименьшее количество смещенных точек для трех звезд.",
-      "Play controlla ogni cue. Il rosso indica un'azione mancata. Usa il minor numero di punti spostati per tre stelle.",
+      "При показе проверяется каждое движение. Красная точка отмечает промах. Для трёх звёзд сместите с середины как можно меньше точек.",
+      "Lo spettacolo verifica ogni movimento. Il punto rosso indica dove hai mancato il bersaglio. Per tre stelle sposta meno punti possibile dal centro.",
     ],
     miss: [
       '这个动作赶不上。对准红星再试一次。',
@@ -345,15 +394,15 @@
       'Triff den roten Stern.',
       'Apunta a la estrella roja.',
       'Mire na estrela vermelha.',
-      "Lỡ một dấu hiệu. Đặt sao đỏ vào hàng.",
-      "Bir işareti kaçırdım. Kırmızı yıldızı sırala.",
-      "Ketinggalan tanda. Jajarkan bintang merah.",
+      "Chưa kịp động tác này. Căn vào sao đỏ rồi thử lại.",
+      "Bu hareket gecikti. Kırmızı yıldıza hizalayıp tekrar dene.",
+      "Gerakan ini terlambat. Sejajarkan dengan bintang merah dan coba lagi.",
       "這個動作趕不上。對準紅星再試一次。",
-      "Пропустил сигнал. Выравниваем красную звезду.",
-      "Ho perso un segnale. Allineare la stella rossa.",
+      "Не успели. Совместите паз с красной звездой и попробуйте снова.",
+      "Movimento fuori tempo. Allinea la guida alla stella rossa e riprova.",
     ],
-    pull: ['拉动', 'Pull', '引く', '당기기', 'Tirer', 'Ziehen', 'Tirar', 'Puxar', "Kéo", "Çek", "Tarik", "拉動", "Пулл", "Tirare"],
-    points: ['偏移点', 'Moved', '移動点', '이동 점', 'Déplacés', 'Versetzt', 'Movidos', 'Movidos', "Đã di chuyển", "Hareket etti", "Dipindahkan", "偏移點", "Перемещено", "Spostato"],
+    pull: ['拉动', 'Pull', '引く', '당기기', 'Tirer', 'Ziehen', 'Tirar', 'Puxar', "Kéo", "Çek", "Tarik", "拉動", "Тяни", "Tira"],
+    points: ['偏移点', 'Moved', '移動点', '이동 점', 'Déplacés', 'Versetzt', 'Movidos', 'Movidos', "Điểm lệch", "Kaydırma", "Titik geser", "偏移點", "Сдвиги", "Spostamenti"],
     link: [
       '点熊头像切换联动。熊槽居中的点会跟猫同向或反向，省下偏移点。',
       'Tap the bear to link. Centered bear dots follow or oppose the cat, saving moved dots.',
@@ -363,17 +412,17 @@
       'Bär antippen. Mittige Punkte folgen der Katze gleich oder gegenläufig. Das spart Punkte.',
       'Toca al oso. Sus puntos centrales siguen o invierten al gato, ahorrando puntos.',
       'Toque no urso. Seus pontos centrais seguem ou invertem o gato, poupando pontos.',
-      "Nhấn vào gấu để kết nối. Chấm gấu ở trung tâm theo hoặc chống lại con mèo, giữ chấm di chuyển.",
-      "Ayıya dokunarak bağlantı kur. Merkezdeki ayı noktaları kediyi takip eder veya karşı çıkar, hareket eden noktaları kurtarır.",
-      "Tekan beruang untuk menghubungkan. Titik beruang berpusat mengikuti atau menentang kucing, menyelamatkan titik yang bergerak.",
+      "Chạm mặt gấu để đổi liên kết. Chấm giữa trên rãnh gấu có thể đi cùng hoặc ngược hướng với mèo, nhờ vậy bớt chấm phải dịch.",
+      "Bağlantıyı değiştirmek için ayıya dokun. Ayının ortadaki noktaları kediyi aynı veya ters yönde izleyebilir. Böylece daha az nokta kaydırırsın.",
+      "Ketuk wajah beruang untuk mengubah hubungan. Titik tengah pada alur beruang bisa mengikuti kucing searah atau berlawanan, jadi lebih sedikit titik perlu digeser.",
       "點熊頭像切換聯動。熊槽居中的點會跟貓同向或反向，省下偏移點。",
-      "Нажмите медведя, чтобы связать. Центрированные медведи следуют за кошкой или противостоят ей, спасая перемещенные точки.",
-      "Toccare l'orso per collegare. I puntini orso centrati seguono o si oppongono al gatto, salvando i puntini spostati.",
+      "Нажимайте на голову мишки, чтобы сменить связь. Точки в среднем положении могут повторять движения кота или двигаться наоборот. Так понадобится меньше сдвигов.",
+      "Tocca il muso dell’orso per cambiare il collegamento. I punti centrali della sua guida possono seguire il gatto nello stesso verso o in quello opposto, risparmiando spostamenti.",
     ],
-    couple: ['联动关', 'Link off', '連結なし', '연결 끔', 'Sans lien', 'Getrennt', 'Sin enlace', 'Sem elo', "Tắt liên kết", "Bağlantı kesildi", "Koneksi", "聯動關", "Отключение связи", "Chiave di collegamento"],
-    parallel: ['同向 ↑', 'Same ↑', '同じ ↑', '같음 ↑', 'Même ↑', 'Gleich ↑', 'Igual ↑', 'Igual ↑', "Tương tự như vậy", "Aynı yerde", "Sama saja", "同向 ↑", "То же ↑", "Stesso ↑"],
-    inverse: ['反向 ↓', 'Oppose ↓', '逆向き ↓', '반대 ↓', 'Inverse ↓', 'Umkehr ↓', 'Inverso ↓', 'Inverso ↓', "Tương đối ↓", "↓ karşıt", "Berlawanan ↓", "反向 ↓", "Противоположность ↓", "Opporsi ↓"],
-    deep: ['半拍戏', 'Half steps', '半拍', '반박자', 'Demi-pas', 'Halbtakt', 'Medio paso', 'Meio passo', "Nửa bước", "Yarım adım", "Setengah langkah", "半拍戲", "Полуступеньки", "Mezzi passi"],
+    couple: ['联动关', 'Link off', '連結なし', '연결 끔', 'Sans lien', 'Getrennt', 'Sin enlace', 'Sem elo', "Liên kết", "Bağla", "Hubungkan", "聯動關", "Связать", "Collega"],
+    parallel: ['同向 ↑', 'Same ↑', '同じ ↑', '같음 ↑', 'Même ↑', 'Gleich ↑', 'Igual ↑', 'Igual ↑', "Cùng chiều ↑", "Aynı yön ↑", "Searah ↑", "同向 ↑", "Вместе ↑", "Insieme ↑"],
+    inverse: ['反向 ↓', 'Oppose ↓', '逆向き ↓', '반대 ↓', 'Inverse ↓', 'Umkehr ↓', 'Inverso ↓', 'Inverso ↓', "Ngược chiều ↓", "Ters yön ↓", "Berlawanan ↓", "反向 ↓", "Наоборот ↓", "Inverso ↓"],
+    deep: ['半拍戏', 'Half steps', '半拍', '반박자', 'Demi-pas', 'Halbtakt', 'Medio paso', 'Meio passo', "Nửa nhịp", "Yarım vuruş", "Setengah ketuk", "半拍戲", "Полтакта", "Mezzo tempo"],
     deepGuide: [
       '星星在两钉之间。拖左右的钉子，让槽线在中途穿星，蓝点表示实际位置。',
       'Stars fall between pins. Adjust both neighbors so the blue midpoint crosses the star.',
@@ -383,12 +432,12 @@
       'Sterne zwischen zwei Stiften. Beide Nachbarn verstellen, bis der blaue Punkt trifft.',
       'Estrellas entre puntos. Ajusta ambos vecinos para que el centro azul coincida.',
       'Estrelas entre pinos. Ajuste os vizinhos para alinhar o ponto azul.',
-      "Sao rơi giữa những cái gai. Điều chỉnh cả hai hàng xóm để điểm trung tâm xanh vượt qua ngôi sao.",
-      "Yıldızlar, iğneler arasında düşer. Her iki komşuyu da mavi orta nokta yıldızı kessin diye ayarla.",
-      "Bintang jatuh di antara pin. Setel kedua tetangganya sehingga titik tengah biru melewati bintang.",
+      "Sao nằm giữa hai chốt. Kéo hai chốt hai bên cho rãnh đi qua sao ở giữa. Chấm xanh là vị trí thật.",
+      "Yıldızlar iki pim arasında. Oluğu ortadaki yıldızdan geçirmek için iki yandaki pimleri sürükle. Mavi nokta gerçek konumu gösterir.",
+      "Bintang ada di antara dua pasak. Geser pasak di kedua sisi agar alur melewati bintang di tengah. Titik biru menunjukkan posisi sebenarnya.",
       "星星在兩釘之間。拖左右的釘子，讓槽線在中途穿星，藍點表示實際位置。",
-      "Звезды падают между шипами. Настройте оба соседних объекта так, чтобы синяя средняя точка пересекала звезду.",
-      "Le stelle cadono tra i perni. Regola entrambi i vicini in modo che il punto centrale blu attraversi la stella.",
+      "Звёзды находятся между штырьками. Двигайте штырьки по обе стороны, чтобы середина паза прошла через звезду. Синяя точка показывает реальное положение.",
+      "Le stelle sono fra due perni. Sposta i perni ai lati per far passare la guida per la stella a metà strada. Il punto blu mostra la posizione reale.",
     ],
     deepRules: [
       '相邻两颗星会共用一枚钉子。熊爪联动可省动作，也可能把中途的轨迹带偏。',
@@ -399,12 +448,12 @@
       'Zwei Sterne teilen einen Stift. Kopplung spart Stifte oder verschiebt die Mitte.',
       'Las estrellas comparten punto. El enlace ahorra puntos o desvía el centro.',
       'Duas estrelas compartilham pino. O elo pode poupar ou deslocar o centro.',
-      "Các hàng xóm chia sẻ một cái đinh. Liên kết chân có thể cứu được các cây hay kéo một điểm trung tâm ra khỏi đường.",
-      "Komşular bir pin paylaşırlar. Pençeyi bağlamak, pinleri kurtarabilir ya da orta noktayı kurstan çıkarabilir.",
-      "Tetangga berbagi pin. Menghubungkan kaki bisa menyelamatkan pin atau menarik titik tengah dari jalur.",
+      "Hai sao kề nhau dùng chung một chốt. Liên kết chân gấu giúp bớt động tác nhưng cũng có thể làm lệch đoạn giữa.",
+      "Komşu iki yıldız bir pimi paylaşır. Ayının patisini bağlamak hareket kazandırabilir ama iki pim arasındaki yolu da değiştirebilir.",
+      "Dua bintang bersebelahan berbagi satu pasak. Menghubungkan kaki beruang menghemat gerakan, tetapi juga bisa menggeser alur di tengah.",
       "相鄰兩顆星會共用一枚釘子。熊爪聯動可省動作，也可能把中途的軌跡帶偏。",
-      "Соседи делят пин. Связывая лапу можно сохранить выводы или вытащить среднюю точку из курса.",
-      "I vicini condividono un perno. Collegare la zampa può salvare i perni o tirare un punto centrale fuori rotta.",
+      "У соседних звёзд общий штырёк. Связь лапы медвежонка с котом экономит движения, но может сместить середину пути.",
+      "Due stelle vicine condividono un perno. Collegare la zampa dell’orso può ridurre i movimenti ma anche deviare la guida fra i perni.",
     ],
     between: [
       '偏差在两钉之间。试调红星两旁的钉子，再反拉核对上一颗。',
@@ -415,12 +464,12 @@
       'Neben dem roten Stern anpassen, zurückziehen und Nachbar prüfen.',
       'Ajusta ambos lados de la estrella roja. Tira atrás para comprobar.',
       'Ajuste os lados da estrela vermelha e puxe de volta para conferir.',
-      "Điều chỉnh các cây kim bên cạnh ngôi sao đỏ, sau đó kéo lại để kiểm tra hàng xóm của nó.",
-      "Kırmızı yıldızın yanındaki pinleri ayarla, sonra komşusu için geri çekil.",
-      "Setel pin di sebelah bintang merah, lalu tarik kembali untuk memeriksa tetangganya.",
+      "Lệch ở giữa hai chốt. Chỉnh hai bên sao đỏ, rồi kéo ngược để xem lại sao trước.",
+      "Sapma iki pim arasında. Kırmızı yıldızın iki yanını ayarla ve önceki yıldızı kontrol etmek için geri çek.",
+      "Alur meleset di antara pasak. Atur kedua sisi bintang merah lalu tarik mundur untuk memeriksa bintang sebelumnya.",
       "偏差在兩釘之間。試調紅星兩旁的釘子，再反拉核對上一顆。",
-      "Настройте штифты рядом с красной звездой, затем оттяните назад, чтобы проверить ее соседа.",
-      "Regolare i perni accanto alla stella rossa, poi tirare indietro per controllare il suo vicino.",
+      "Промах между штырьками. Поправьте оба края у красной звезды и потяните назад, чтобы проверить предыдущую.",
+      "L’errore è fra due perni. Regola quelli ai lati della stella rossa e tira indietro per ricontrollare la stella precedente.",
     ],
   };
   const I = window.BooplandI18n,
@@ -641,7 +690,7 @@
       z,
     );
   }
-  const validLevel = (s, i, m) => s.i === i && s.m === m;
+  const validLevel = (s, i, m) => index(i, count) && index(m, app.modes) && s.i === i && s.m === m;
   const base = (i, m) => ({ i, m });
   function linear(a, b, s) {
     return a + (b - a) * s;
@@ -728,8 +777,9 @@
     g.drawImage(canvas, 0, 0, 260, 226);
     return out.toDataURL('image/webp', 0.76);
   }
-  function keep(s = S) {
-    const item = { s: clone(s), image: still(), score: book.stars[pageKey()] || 0 };
+  function keep(s = S, score = 0) {
+    // A draft is not the level record. Only a judged run owns its stars.
+    const item = { s: clone(s), image: still(), score };
     const signature = JSON.stringify(item.s);
     const previous = Array.isArray(book.art) ? book.art : [];
     book.art = [item, ...previous.filter(v => v && JSON.stringify(v.s) !== signature)].slice(0, 12);
@@ -749,37 +799,41 @@
     commit();
   }
   function gallery() {
+    workshop.sync();
     panel(t('album'), gallery);
     const best = bestRoute();
     if (best) sheet.append(button('★ ' + t('best'), () => openEntry(best), 'prime'));
     if (app.galleryExtra) app.galleryExtra();
-    if (!book.art?.length) {
+    const entries = (book.art || []).filter(({ s }) => {
+      try {
+        return s && app.valid(s, s.i, s.m);
+      } catch {
+        return false;
+      }
+    });
+    if (!entries.length) {
       if (!app.galleryExtra) sheet.append(element('p', t('empty')));
       return;
     }
     const group = element('div', '', 'gallery');
     sheet.append(element('p', t('recent')), group);
-    if (Array.isArray(book.art))
-      for (let v of book.art) {
-        try {
-          const s = v.s;
-          if (!app.valid(s, s.i, s.m)) continue;
-          const b = button(
-            (s.m === deep ? t('deep') : s.m ? t('branch') : t('menu')) +
-              ' ' +
-              (s.i + 1) +
-              (v.score ? ' · ' + stars(v.score) : ''),
-            () => openEntry(s),
-          );
-          if (/^data:image\/(webp|png);base64,/.test(v.image)) {
-            const img = element('img');
-            img.alt = '';
-            img.src = v.image;
-            b.prepend(img);
-          }
-          group.append(b);
-        } catch {}
+    for (const v of entries) {
+      const s = v.s;
+      const b = button(
+        (s.m === deep ? t('deep') : s.m ? t('branch') : t('menu')) +
+          ' ' +
+          (s.i + 1) +
+          (index(v.score, 4) && v.score ? ' · ' + stars(v.score) : ''),
+        () => openEntry(s),
+      );
+      if (/^data:image\/(webp|png);base64,/.test(v.image)) {
+        const img = element('img');
+        img.alt = '';
+        img.src = v.image;
+        b.prepend(img);
       }
+      group.append(b);
+    }
   }
   function extraButton() {
     const solved = range(count, i => book.stars[pageKey(i, deep)] || 0);
@@ -794,6 +848,7 @@
     sheet.append(element('p', t('deepGuide')), element('p', t('deepRules')), grid(deep, count));
   }
   function branch() {
+    workshop.sync();
     if (app.branch) return app.branch();
     const m = mode ? 0 : 1;
     const show = () => {
@@ -812,7 +867,7 @@
         sheet.append(
           row(
             button(t('back'), close),
-            button(t('save'), () => keep(), 'prime'),
+            button(t('save'), () => keep(S, options.free ? 0 : tier(score)), 'prime'),
           ),
         );
     };
@@ -905,31 +960,16 @@
   }
   const now = () => performance.now();
   const key = 'boopland:' + slug + ':v1';
-  let book = { pages: {}, stars: {}, level: 0, mode: 0 },
-    blocked = false,
-    previous = '';
-  try {
-    let raw = (F?.storage ?? localStorage).getItem(key),
-      data = JSON.parse(raw);
-    if (
-      data &&
-      data.pages &&
-      data.stars &&
-      !Array.isArray(data.pages) &&
-      typeof data.pages === 'object' &&
-      typeof data.stars === 'object'
-    ) {
-      book = data;
-      previous = raw;
-    }
-  } catch {}
+  const workshop = window.BooplandWorkshop({
+    key, storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+  });
+  const { book, edits } = workshop;
+  let blocked = false;
   const index = (i, size) => Number.isInteger(i) && i >= 0 && i < size;
   let level = F?.pick(count) ?? (index(book.level, count) ? book.level : 0),
     mode = 0,
     S,
     U = {},
-    history = [],
-    active = null,
     stamp = 0,
     view = null,
     paintOnly = false;
@@ -938,85 +978,50 @@
     until = 0,
     pending = 0,
     drawScale = 1,
-    currentFrame = 0,
-    prior = null;
+    currentFrame = 0;
   const pageKey = (i = level, m = mode) => m + '-' + i;
-  book.stars = Object.fromEntries(
-    Object.entries(book.stars).filter(([k, v]) => /^[01234]-[0-9]+$/.test(k) && index(v, 4)),
-  );
-  if (!book.best || Array.isArray(book.best) || typeof book.best !== 'object') book.best = {};
   function persist(passive = false) {
-    if (!S || active !== null) return;
-    book.level = level;
-    book.mode = mode;
-    book.pages[pageKey()] = { s: clone(S), h: history.slice(-18) };
-    try {
-      const storage = F?.storage ?? localStorage;
-      const latest = storage.getItem(key);
-      if (previous && latest !== previous) {
-        if (passive) return;
-        try {
-          const remote = JSON.parse(latest);
-          if (remote?.stars && remote?.pages) {
-            for (let [k, v] of Object.entries(remote.stars))
-              if (index(v, 4)) book.stars[k] = max(book.stars[k] || 0, v);
-            for (let [k, v] of Object.entries(remote.pages)) if (k !== pageKey()) book.pages[k] = v;
-            if (remote.best && typeof remote.best === 'object') {
-              if (!book.best || typeof book.best !== 'object') book.best = {};
-              for (const [k, v] of Object.entries(remote.best))
-                if (v?.score > (book.best[k]?.score || 0)) book.best[k] = v;
-            }
-            app.merge?.(remote);
-          }
-        } catch {}
-      }
-      let value = JSON.stringify(book);
-      try {
-        storage.setItem(key, value);
-      } catch {
-        value = JSON.stringify(book, (k, v) => (k === 'h' && Array.isArray(v) ? undefined : v));
-        storage.setItem(key, value);
-      }
-      previous = value;
-      blocked = false;
-    } catch {
-      blocked = true;
-    }
+    if (S && !stroke.active) blocked = !workshop.save(level, mode, S, passive);
   }
   function remember() {
-    history.push(clone(S));
-    if (history.length > 48) history.shift();
+    edits.remember(S);
   }
   function restore() {
+    keys.reset();
     app.leave?.();
     U = {};
     app.restore?.();
   }
   function undo() {
-    if (active !== null || !history.length || app.noUndo?.()) return;
-    S = history.pop();
+    stepHistory(false);
+  }
+  function stepHistory(forward) {
+    if (stroke.active || app.noUndo?.()) return;
+    const next = edits.step(S, forward);
+    if (!next) return;
+    S = next;
     lastFlash = '';
     restore();
     commit();
   }
   function restart() {
-    if (active !== null) return;
+    if (stroke.active) return;
     remember();
     lastFlash = '';
     S = app.initial(level, mode);
-    if (app.noHistory?.()) history = [];
+    if (app.noHistory?.()) edits.load();
     restore();
     commit();
   }
   function visit(i, m = 0, restart = false) {
+    stroke.abort();
     if (S) persist();
-    active = null;
     level = i;
     mode = m;
-    history = [];
+    edits.load();
     lastFlash = '';
     paletteIndex = (i + m) % palette.length;
-    let old = book.pages[pageKey()];
+    const saved = book.pages[pageKey()];
     const valid = x => {
       try {
         return x && app.valid(x, i, m);
@@ -1024,14 +1029,18 @@
         return false;
       }
     };
-    if (!restart && valid(old?.s)) {
+    const resume = !restart;
+    const old = resume && workshop.restorePage(saved, valid);
+    if (old) {
       S = clone(old.s);
-      if (Array.isArray(old.h)) history = old.h.filter(valid).slice(-18);
+      if (!app.noHistory?.()) edits.load(old, valid);
     } else S = app.initial(i, m);
     restore();
     commit();
+    if (resume && saved && saved !== old) flash(old ? 'recovered' : 'damaged', 3500);
   }
   function refresh() {
+    if (canvas.getAttribute('aria-description') !== t('keys')) canvas.setAttribute('aria-description', t('keys'));
     if (!S) return;
     document.title = t('title');
     $('pick').textContent =
@@ -1040,11 +1049,12 @@
         : app.label?.() || (mode ? t('branch') : t('menu')) + ' ' + (level + 1) + ' / ' + count) + ' ▾';
     $('branch').textContent =
       t(app.branchKey?.() || (mode ? 'menu' : 'branch')) + (!mode && text.deep ? ' ＋' : '');
-    $('points').textContent = app.secondary?.() ?? stars(book.stars[pageKey()] || 0);
+    $('points').textContent = mode === 1 ? '' : stars(book.stars[pageKey()] || 0);
     $('session').textContent = F?.saveNote || (blocked ? t('temporary') : '');
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = (S.guided ? '? ' : '') + (app.status?.() || '');
-    $('undo').disabled = !history.length || !!app.noUndo?.();
+    $('undo').disabled = !edits.canUndo || !!app.noUndo?.();
+    $('redo').disabled = !edits.canRedo || !!app.noUndo?.();
     $('main').textContent = t(app.button?.() || 'done');
     $('main').disabled = !!app.disabled?.();
     tools = app.tools?.() || [];
@@ -1132,6 +1142,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      keys.draw(keyRing);
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -1145,51 +1160,6 @@
     if (app.step && app.step(dt, ts)) request();
     draw();
   }
-  function eventPoint(e) {
-    const b = canvas.getBoundingClientRect();
-    return {
-      x: clamp(((e.clientX - b.left) * W) / b.width, 0, W),
-      y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
-    };
-  }
-  function abort() {
-    if (active === null) return;
-    const id = active;
-    active = null;
-    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
-    if (prior) {
-      S = prior[0];
-      history = prior[1];
-      prior = null;
-      restore();
-    } else app.cancel?.();
-    refresh();
-    request();
-  }
-  function handle(e) {
-    const down = e.type === 'pointerdown';
-    if ((down && (active !== null || e.button !== 0 || dialog.open)) || (!down && active !== e.pointerId))
-      return;
-    const { x, y } = eventPoint(e);
-    if (down) {
-      if (app.busy?.()) return;
-      canvas.setPointerCapture(e.pointerId);
-      active = e.pointerId;
-      lastFlash = '';
-      prior = [clone(S), history.slice()];
-      app.down?.(x, y);
-    } else if (e.type === 'pointermove') app.move?.(x, y);
-    else if (e.type === 'pointerup') {
-      active = null;
-      prior = null;
-      app.up?.(x, y);
-      persist();
-    } else return abort();
-    if (e.type !== 'pointermove') refresh();
-    request();
-  }
-  for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
-    canvas.addEventListener(name, handle);
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   function element(tag, txt = '', cls = '') {
     let o = document.createElement(tag);
@@ -1200,7 +1170,7 @@
   function button(label, fn, cls = '') {
     let b = element('button', label, cls);
     b.onclick = () => {
-      if (active === null) fn();
+      if (!stroke.active) fn();
     };
     return b;
   }
@@ -1217,6 +1187,7 @@
   }
   function panel(title, redraw) {
     view = redraw;
+    dialog.classList.toggle('help', redraw === help);
     sheet.replaceChildren();
     let x = button('×', close, 'x');
     x.setAttribute('aria-label', t('close'));
@@ -1235,12 +1206,22 @@
     }
   });
   function help() {
+    const old = dialog.open && sheet.querySelector('.instructions');
+    const progress = old ? old.scrollTop / max(1, old.scrollHeight - old.clientHeight) : 0;
+    const reading = old === document.activeElement;
     panel(t('help'), help);
     for (let id of ['desc', 'guide', 'extra', 'rules', 'guided'])
       if (text[id] && (id !== 'guided' || app.hint)) sheet.append(element('p', t(id)));
     if (text.deep && mode === deep) sheet.append(element('p', t('deepGuide')), element('p', t('deepRules')));
     app.help?.();
-    sheet.append(button(t('resume'), close, 'prime'));
+    const body = element('div', '', 'instructions');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', t('help'));
+    body.append(...[...sheet.children].slice(1), element('p', t('keys'), 'keys'));
+    sheet.append(body, button(t('resume'), close, 'prime'));
+    if (reading) body.focus({ preventScroll: true });
+    body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
   }
   function grid(m = 0, n = count) {
     const grid = element('div', '', 'grid');
@@ -1254,33 +1235,34 @@
         i === level && m === mode ? 'on' : '',
       );
       const k = pageKey(i, m);
-      if (book.pages[k]?.h?.length && !book.stars[k]) b.classList.add('draft');
-      b.append(element('small', stars(book.stars[k] || 0)));
+      const page = book.pages[k];
+      if (i === level && m === mode) b.setAttribute('aria-current', 'true');
+      if ((page?.h?.length || page?.r?.length) && !book.stars[k]) {
+        b.classList.add('draft');
+        b.title = t('draft');
+      }
+      if (m !== 1) b.append(element('small', stars(book.stars[k] || 0)));
       grid.append(b);
     }
     return grid;
   }
   function menu() {
+    workshop.sync();
     if (mode === deep) return extraLevels();
-    panel(t('menu'), menu);
+    panel(t(mode ? 'branch' : 'menu'), menu);
     if (text.deep) sheet.append(extraButton());
-    sheet.append(grid());
+    sheet.append(grid(mode));
     app.menu?.();
   }
   function assisted() {
     S.guided = true;
-    for (const h of history) if (!h.closed && !h.end && !(h.winner >= 0)) h.guided = true;
+    edits.assisted();
   }
   function tier(score, s = S) {
     return s.guided ? min(2, score) : score;
   }
   function bestRoute() {
-    const v = book.best?.[pageKey()];
-    try {
-      return v?.s && app.valid(v.s, level, mode) ? v.s : null;
-    } catch {
-      return null;
-    }
+    return workshop.best(pageKey());
   }
   function award(score, k = pageKey()) {
     score = tier(score);
@@ -1662,17 +1644,42 @@
           S.p = g[0];
         });
     }
+    let track = 0, peg = 0;
     return {
+      resetCursor() { peg = 0; track = 0; },
+      key(k) {
+        if (U.busy) {
+          if (k !== 'escape') return false;
+          app.go();
+          return true;
+        }
+        if (/^[1-4]$/.test(k)) track = Number(k) - 1;
+        else if (k === 'c' && D.chapter >= 2) couple();
+        else if (k === 'h' && mode !== 1) useTool(tools.length - 1);
+        else if (k === 'home' || k === 'end' || k === 'arrowleft' || k === 'arrowright') {
+          peg = k === 'home' ? 0 : k === 'end' ? 8 : clamp(peg + (k === 'arrowleft' ? -1 : 1), 0, 8);
+          if (track === 3) keys.playAt(103 + 60.5 * peg, 506);
+        } else if (track < 3 && (k === 'arrowup' || k === 'arrowdown' || k === ' ')) {
+          const old = S.rows[track][peg];
+          const v = k === ' ' ? 0 : clamp(old + (k === 'arrowup' ? 1 : -1), -1, 1);
+          if (v !== old) keys.playAt(103 + 60.5 * peg, row(track) - 26 * v);
+        } else return false;
+        return true;
+      },
+      keyArt() {
+        const y = track === 3 ? 506 : row(track) - 26 * S.rows[track][peg];
+        keyRing(103 + 60.5 * peg, y);
+        for (let i = 0; i < 4; i++) keyMark(22, i === 3 ? 483 : row(i) - 26, i + 1, track === i);
+      },
       initial: (i, m) => ({ ...base(i, m), coupling: 0, rows: range(3, () => range(9, () => 0)), p: 0 }),
       valid: (s, i, m) =>
         validLevel(s, i, m) &&
-        (s.coupling === undefined || index(s.coupling + 1, 3)) &&
-        Number.isFinite(s.p) &&
-        s.p >= 0 &&
-        s.p <= 8 &&
-        s.rows.length === 3 &&
-        s.rows.every(v => v.length === 9 && v.every(q => index(q + 1, 3))),
+        (s.coupling === undefined || [-1, 0, 1].includes(s.coupling)) &&
+        Number.isFinite(s.p) && s.p >= 0 && s.p <= 8 &&
+        Array.isArray(s.rows) && s.rows.length === 3 &&
+        s.rows.every(v => Array.isArray(v) && v.length === 9 && v.every(q => [-1, 0, 1].includes(q))),
       restore() {
+        S.coupling ??= 0;
         D = M.plan(level, mode);
       },
       draw,
@@ -1737,14 +1744,27 @@
   })();
   const deep = text.deep ? app.modes || 2 : -1;
   if (deep > 0) app.modes = deep + 1;
+  const stroke = workshop.gestures({
+    app, canvas, dialog, width: W, height: H, commit, refresh, request,
+    readState() {
+      lastFlash = '';
+      return S;
+    },
+    rollback(state) {
+      S = state;
+      lastFlash = '';
+      restore();
+    },
+  });
   const safe = fn => () => {
-    if (active === null) fn();
+    if (!stroke.active) fn();
   };
   $('pick').onclick = safe(menu);
   $('help').onclick = safe(help);
   $('gallery').onclick = safe(gallery);
   $('branch').onclick = safe(branch);
   $('undo').onclick = undo;
+  $('redo').onclick = () => stepHistory(true);
   $('reset').onclick = restart;
   $('main').onclick = safe(() => {
     lastFlash = '';
@@ -1752,40 +1772,34 @@
     refresh();
     request();
   });
-  document.addEventListener('keydown', e => {
-    if (
-      dialog.open ||
-      active !== null ||
-      e.repeat ||
-      e.target instanceof HTMLButtonElement ||
-      e.target instanceof HTMLInputElement ||
-      e.target instanceof HTMLAnchorElement
-    )
-      return;
-    if ((e.key === 'Enter' || e.key === ' ') && !$('main').disabled) {
-      e.preventDefault();
-      $('main').click();
-    } else if (e.key.toLowerCase() === 'z' && !$('undo').disabled) {
-      e.preventDefault();
-      undo();
-    } else if (app.key?.(e.key)) {
-      e.preventDefault();
-      commit();
-    }
+  const useTool = index => $('extras').children[index]?.click();
+  function keyRing(x, y, pressed = false, radius = 17) {
+    circle(x, y, radius, null, '#fff9e6', 7);
+    circle(x, y, radius, null, pressed ? red : ink, 3);
+  }
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 13, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.7);
+    label(x, y, String(key), 18, selected ? '#fff9e6' : ink);
+  }
+  const keys = window.BooplandDrawingKeys({
+    app, canvas, dialog, sheet, request, width: W, height: H,
+    main: $('main'), view: () => view?.(), shortcut: workshop.shortcut,
+    active: () => stroke.pointer, abort: stroke.abort,
+    begin: stroke.begin, finish: stroke.finish, move: stroke.move,
+    dismiss: () => app.key('escape'),
   });
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    keys.redrawDialog();
     request();
   });
   window.addEventListener('pagehide', () => {
-    abort();
+    stroke.abort();
     persist(true);
   });
-  window.addEventListener('blur', abort);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      abort();
+      stroke.abort();
       persist(true);
     } else {
       stamp = 0;
@@ -1797,6 +1811,10 @@
     request();
   });
   new ResizeObserver(fit).observe($('stage'));
+  workshop.validate({
+    count, modes: app.modes || 2, limit: app.limit, valid: app.valid,
+    rate: s => s.m === 1 ? 0 : M.grade(s).score,
+  });
   const resumeMode = !F && index(book.mode, app.modes || 2) ? book.mode : 0;
   visit(index(level, app.limit?.(resumeMode) || count) ? level : 0, resumeMode);
   fit();

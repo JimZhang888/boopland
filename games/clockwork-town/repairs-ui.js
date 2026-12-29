@@ -1,6 +1,7 @@
 /* Commissions use their own save slot; opening, retrying or leaving keeps the journey. */
 window.mountClockworkRepairs = function(getFlags) {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const extraText = {
     clock: ["水力钟 · 连环委托","Water clock","水時計の連作","물시계 수리","Horloge à eau","Wasseruhr","Reloj de agua","Relógio de água", "Đồng hồ nước", "Su saatleri", "Jam air", "水力鍾 · 連環委託", "Водные часы", "Orologio ad acqua"],
     outlet: ["A 罐的 {n} 格水挂在哪侧？选择后交换砝码，可以撤销重选。","Which side gets tank A’s {n} units? Swap weights or undo to reroute.","A の水 {n} をどちら側へ？重りを交換。戻して変更可能。","A의 물 {n}칸을 어느 쪽에 걸까요? 추를 바꾸거나 취소하세요.","Quel côté reçoit les {n} unités du bac A ? Échangez les poids ou annulez.","Auf welche Seite kommen {n} Einheiten aus A? Gewichte tauschen oder zurück.","¿Qué lado recibe las {n} unidades de A? Intercambia pesos o deshaz.","Qual lado recebe {n} unidades de A? Troque os pesos ou desfaça.", "Đội nào sẽ có {n} xe tăng của xe A? Thay đổi trọng lượng hoặc hủy để chuyển hướng.", "Hangi taraf A tankı'nın {n}'sini alacak? Ağırlıkları değiştir veya geri al.", "Bagian mana yang mendapatkan tank A {n} unit? Tukar berat atau batalkan untuk mengganti rute.", "A 罐的 {n} 格水掛在哪側？選擇後交換砝碼，可以復原重選。", "Какая сторона получит {n} единицы танка А? Обмен весов или отменить, чтобы перенаправить.", "Quale lato ottiene le {n} unità del carro A? Scambia pesi o annulla per reindirizzare."],
@@ -14,14 +15,14 @@ window.mountClockworkRepairs = function(getFlags) {
   const t=(k,v)=>I.t('clockwork.'+k,v),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const key='boopland-clockwork-town-repairs-v1',letters='ABCDEF';
   let book=R.restore(null),saved=true,mode='list',tab='pipe',hint=null,returnFocus=null;
-  try{book=R.restore(localStorage.getItem(key));}catch{saved=false;}
+  try{book=R.restore(pageStorage().getItem(key));}catch{saved=false;}
   if(book.current)tab=R.get(book.current.id).type;
   const dialog=document.createElement('dialog');dialog.id='repairs-dialog';dialog.setAttribute('aria-labelledby','repairs-title');document.body.append(dialog);
   const kind=l=>t({pipe:'repairPipe',water:'repairWater',balance:'repairBalance'}[l.type]);
   const title=l=>t(l.mixed?'mixTitle':'repairTitle',{kind:kind(l),number:l.tier});
   const unlocked=l=>!!getFlags()[l.unlock];
   const button=(action,label,disabled=false)=>`<button type="button" data-repair-action="${action}" ${disabled?'disabled':''}>${esc(t(label))}</button>`;
-  function save(){try{localStorage.setItem(key,R.serialize(book));saved=true;}catch{saved=false;}}
+  function save(){try{pageStorage().setItem(key,R.serialize(book));saved=true;}catch{saved=false;}}
   function pipeArt(mask){return window.ClockworkPaper.pipe(mask);}
   function renderBoard(s,l){
     const done=R.solved(l,s.board);
@@ -36,12 +37,12 @@ window.mountClockworkRepairs = function(getFlags) {
   const clockKey=key+'-water-clock';
   let clocks=[R.cascade(0),R.cascade(1)],routeIndex=0,choice=null,clockHint='',medals=[0,0];
   try{
-    const data=JSON.parse(localStorage.getItem(clockKey));
+    const data=JSON.parse(pageStorage().getItem(clockKey));
     clocks=clocks.map((c,i)=>R.cascade(i,data?.trails?.[i])||c);
     medals=medals.map((_,i)=>Number.isInteger(data?.best?.[i])&&data.best[i]>0?data.best[i]:0);
   }catch{}
   function storeClocks(){
-    try { localStorage.setItem(clockKey,JSON.stringify({trails:clocks.map(c=>c.trail),best:medals})); }
+    try { pageStorage().setItem(clockKey,JSON.stringify({trails:clocks.map(c=>c.trail),best:medals})); }
     catch { saved=false; }
   }
   function waterClock(){
@@ -95,10 +96,9 @@ window.mountClockworkRepairs = function(getFlags) {
     if(mode==='list') {
       const records=R.levels.map(level=>R.restoreRun(book.records[level.id])).filter(Boolean),stars=records.reduce((n,r)=>n+R.stars(r),0);
       html=`<p class="repair-intro">${esc(t('repairsIntro'))}</p><p class="repair-collection">${esc(t('repairCollection',{done:records.length,stars}))}</p><div class="repair-tabs" role="group" aria-label="${esc(t('repairs'))}">${['pipe','water','balance'].map(type=>`<button type="button" data-repair-tab="${type}" aria-pressed="${tab===type}">${esc(kind({type}))}</button>`).join('')}</div>`;
-      html+='<div class="mix-entry"><button id="water-clock" data-repair-action="cascade">⚙ '+esc(plus('clock'))+' · '+medals.filter(Boolean).length+'/2</button></div>';
       const list=R.levels.filter(level=>level.type===tab);
-      html+=`<p class="repair-lock">${unlocked(list[0])?'':esc(t('repairLocked',{chapter:t({power:'stepPower',watered:'stepWater',bridgeOpen:'stepBridge'}[list[0].unlock])}))}</p><div class="repair-list">${list.map(level=>{const best=R.restoreRun(book.records[level.id]);return `<button type="button" data-level="${level.id}" aria-label="${esc(title(level))}" ${unlocked(level)?'':'disabled'}><span>${String(level.tier).padStart(2,'0')}</span><strong aria-hidden="true">${best?'★'.repeat(R.stars(best))+'☆'.repeat(3-R.stars(best)):'○ ○ ○'}</strong><small>${esc(best?t('repairBest',{moves:best.actions.length,stars:R.stars(best)}):t('repairNew'))}</small></button>`;}).join('')}</div>`;
-      html+=`<div class="mix-entry">${button('mixes','mixes')}</div>`;
+      html+=`<p class="repair-lock">${unlocked(list[0])?'':esc(t('repairLocked',{chapter:t({power:'stepPower',watered:'stepWater',bridgeOpen:'stepBridge'}[list[0].unlock])}))}</p><div class="repair-list">${list.map(level=>{const best=R.restoreRun(book.records[level.id]), summary=best?t('repairBest',{moves:best.actions.length,stars:R.stars(best)}):t('repairNew');return `<button type="button" data-level="${level.id}" aria-label="${esc(title(level)+' · '+summary)}" ${unlocked(level)?'':'disabled'}><span>${String(level.tier).padStart(2,'0')}</span><strong aria-hidden="true">${best?'★'.repeat(R.stars(best))+'☆'.repeat(3-R.stars(best)):'○ ○ ○'}</strong><small>${esc(best?t('repairBestMoves',{moves:best.actions.length}):summary)}</small></button>`;}).join('')}</div>`;
+      html+=`<div class="mix-entry"><button id="water-clock" data-repair-action="cascade">⚙ ${esc(plus('clock'))} · ${medals.filter(Boolean).length}/2</button>${button('mixes','mixes')}</div>`;
     }else if(mode==='cascade'){
       heading=plus('clock');html=waterClock();
     }else if(mode==='mixes'){

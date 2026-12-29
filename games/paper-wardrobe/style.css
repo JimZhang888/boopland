@@ -27,7 +27,7 @@ i svg,.mark svg{width:23px;height:23px}
 button:focus-visible,a:focus-visible{outline:3px solid #805333;outline-offset:-3px}
 @media(hover:hover){
   button:enabled:hover,a:hover{background-color:#ecead9}
-  .item-card:enabled:hover{border-color:#bba484;transform:translateY(-2px)}
+  .item-card:enabled:hover{border-color:#bba484;}
 }
 button:enabled:active,a:active{transform:translateY(1px)}
 .game-shell{
@@ -153,7 +153,7 @@ h1 i svg{width:40px;height:40px}
 #criteria strong{font-size:16px;display:flex;align-items:center;gap:3px}
 #criteria svg{width:17px;height:17px;flex:none}
 dialog{
-  width:min(590px,95vw);max-width:calc(100vw - 14px);max-height:92vh;max-height:calc(100dvh - max(20px,env(safe-area-inset-top)) - max(20px,env(safe-area-inset-bottom)));
+  width:min(590px,95vw);max-width:calc(100vw - max(14px,env(safe-area-inset-left) + env(safe-area-inset-right)));max-height:92vh;max-height:calc(100dvh - max(20px,env(safe-area-inset-top)) - max(20px,env(safe-area-inset-bottom)));
   padding:0;color:inherit;overflow:hidden;
 }
 dialog[open]{display:flex;flex-direction:column}
@@ -421,5 +421,43 @@ dialog[data-kind=beauty] #dialog-content{padding:10px 12px 18px}
 .trip-grid button[aria-pressed=true],.trip-stops button[aria-pressed=true]{background:#daebdf;border-color:#51785d;color:#34583f}
 @media(max-width:540px){.trip-fitting{grid-template-columns:1fr;gap:0}.trip-fitting>div>svg{max-height:24dvh}.trip-grid svg{height:34px}.trip-grid button{font-size:11px}.trip-stops button{padding:3px}}
 
+@media(max-width:420px) and (max-height:620px){
+  .trip-fitting>div>svg{max-height:19dvh}
+  .trip-fitting+.trip-controls{margin-bottom:0}
+}
 .trip-grid button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;line-height:1.25;min-width:0}
 .trip-grid button span{width:100%}.trip-scores{text-align:center;font-size:12px;line-height:1.4}.trip-scores span{display:inline-block}
+:root:is(:lang(ru),:lang(es),:lang(tr),:lang(pt-BR)) { --hand:Georgia, "Times New Roman", serif; }
+/* Keep the results and reward scrollable without losing the next action. */
+@media (max-height:700px) {
+  dialog[data-kind="result"] #dialog-content { padding-block:8px 0; scroll-padding-bottom:68px; }
+  dialog[data-kind="result"] .dialog-buttons {
+    position:sticky; bottom:0; z-index:2; margin-top:6px; padding-block:6px 8px;
+    background:var(--grain),var(--linen); border-top:1px solid var(--edge);
+  }
+  dialog[data-kind="result"] .score-row { padding:5px 0; }
+  dialog[data-kind="result"] .score-header { margin-bottom:8px; }
+  dialog[data-kind="result"] .score-header svg { width:76px; }
+  dialog[data-kind="result"] .reward-box { margin:5px 0; }
+}
+:root:lang(vi) { --hand:"Palatino Linotype","Times New Roman",serif; }
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+
+/* Keep the three photo tools clear of the skin picker in shallow previews. */
+.photograph { container: outfit-photo / size; }
+@container outfit-photo (max-height:244px) {
+  #beauty span, #inspire span { display:none; }
+  #zoom, #inspire, #inspire.on-left, #beauty {
+    left:5px; right:auto; padding:5px; width:42px; min-width:42px;
+    height:clamp(36px,29cqh,44px); min-height:0;
+  }
+  #zoom { top:5px; }
+  #inspire { bottom:5px; }
+  #beauty { inset-block:0; margin-block:auto; }
+  #skin-picker { right:5px; }
+  #skin-picker button { min-height:clamp(30px,30cqh,41px); }
+}
+@container outfit-photo (max-height:125px) {
+  #beauty { inset:5px auto auto 52px; }
+}
+@media(max-height:365px){#outfit-caption:is(:lang(ru),:lang(tr),:lang(fr),:lang(de)){padding-inline:0;font-size:12px}#outfit-caption:is(:lang(fr),:lang(de),:lang(tr)){font-family:Arial,sans-serif;font-weight:500}}

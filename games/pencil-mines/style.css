@@ -320,7 +320,7 @@ h1::after {
 dialog {
   color: var(--ink);
   width: min(450px, 94vw);
-  max-height: calc(100dvh - 28px);
+  max-height: calc(100dvh - max(28px,env(safe-area-inset-top) + env(safe-area-inset-bottom)));
   padding: clamp(18px, 4vw, 32px);
   border: 1px solid var(--line);
   border-radius: 10px 15px 9px 13px;
@@ -532,3 +532,8 @@ button:enabled:not(.cell):active { transform: translateY(1px) }
 
 #announcement { position: fixed; inset: 0 auto auto 0; }
 h1::after { inset-inline: 0; }
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+@media (min-width: 721px) and (min-height: 481px) {
+  .mode-switch button:is(:lang(ru), :lang(it)) { gap: 3px; font-size: 15px; padding-inline: 3px; }
+  .mode-switch button:is(:lang(ru), :lang(it)) .icon { width: 19px; height: 19px; }
+}

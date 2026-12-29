@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   if (!window.GoldMiner || !window.MinerJournal || !window.MinerScene || !window.BooplandI18n) return;
   const $ = id => document.getElementById(id), i18n = BooplandI18n;
   const t = (key, values) => i18n.t(`miner.${key}`, values);
@@ -12,18 +13,22 @@
   let best = 0, sound = false, audio = null, raf = 0, lastTime = 0, lastHud = 0;
   let overlayKey = '', recent, recentUntil, wasPaused, page, selected = 0, confirmReset = false;
   try {
-    const record = Number(localStorage.getItem('boopland-gold-miner-best'));
+    const record = Number(pageStorage().getItem('boopland-gold-miner-best'));
     if (Number.isSafeInteger(record) && record >= 0 && record <= 100000000) best = record;
-    sound = localStorage.getItem('boopland-gold-miner-sound') === 'on';
-    profile = journal(localStorage.getItem(key));
+  } catch { storage = false; }
+  try { sound = pageStorage().getItem('boopland-gold-miner-sound') === 'on'; }
+  catch { storage = false; }
+  try {
+    profile = journal(pageStorage().getItem(key));
   } catch { storage = false; }
   function save() {
     if (game.phase !== 'ready' && ['classic','route'].includes(game.mode)) {
       profile[game.mode] = game.phase === 'won' ? null : snapshot(game);
     }
     try {
-      localStorage.setItem(key, JSON.stringify(profile));
-      if (game.classic && best) localStorage.setItem('boopland-gold-miner-best', String(best));
+      pageStorage().setItem(key, JSON.stringify(profile));
+      if (game.classic && best) pageStorage().setItem('boopland-gold-miner-best', String(best));
+      storage = true;
     } catch { storage = false; }
   }
   function soundReady() {
@@ -180,7 +185,7 @@
     tray();
     setText('level',pad(game.level+1)); setText('length',pad(game.levels.length));
     setText('score',number(game.score)); setText('target',number(game.target));
-    setText('time',game.practice ? '∞' : Math.ceil(game.remaining)); setText('total',number(game.total));
+    setText('time',game.practice ? '∞' : number(game.clockSeconds)); setText('total',number(game.total));
     setText('best',number(game.phase === 'ready' ? Math.max(best,profile.best) : record()));
     setText('bomb-count',game.practice ? '∞' : game.bombs);
     setText('power-level',game.classic ? [0,1,2].map(n=>n<game.power?'●':'○').join(' ') :
@@ -189,7 +194,7 @@
     setText('mine-name',mine());
     $('objective').hidden = game.classic || game.phase !== 'playing' || game.paused;
     if (!$('objective').hidden) setText('objective',game.practice ? t('practice')+' · '+t('slow')+' ×0.65' :
-      '☆ ' + task() + '   ·   ◷ ≥ ' + Math.ceil(game.config.seconds/3) + 's');
+      '☆ ' + task() + '   ·   ◷ ≥ ' + game.starTime + 's');
     $('progress-fill').style.width = Math.min(100,game.score/game.target*100)+'%';
     $('progress').setAttribute('aria-valuenow',Math.min(game.score,game.target)); $('progress').setAttribute('aria-valuemax',game.target);
     $('time').parentElement.parentElement.classList.toggle('urgent',!game.practice && game.remaining <= 10);
@@ -211,6 +216,7 @@
     const c = el('canvas'); c.width = c.height = 112; c.setAttribute('aria-hidden','true');
     scene.icon(c,kind); return c;
   }
+  let reviewIndex;
   function reviewChart(body, log) {
     if (!game.shots.length) return;
     const chart = el('canvas',undefined,'shot-map');
@@ -218,6 +224,7 @@
     const panel = el('div',undefined,'replay');
     const prev = el('button','‹'), next = el('button','›'), counter = el('b');
     const draw = index => {
+      reviewIndex = index;
       scene.diagram(chart,game,index);
       const current = game.shots[index], kind = game.items[current.id]?.kind;
       const caption = pad(index+1)+' / '+pad(game.shots.length)+'  ·  '+
@@ -228,13 +235,13 @@
         row.onclick = () => { draw(i); panel.scrollIntoView({block:'nearest'}); };
       }
       prev.disabled = index===0; next.disabled = index===game.shots.length-1;
-      prev.setAttribute('aria-label',t('review')+' '+pad(index));
-      next.setAttribute('aria-label',t('review')+' '+pad(index+2));
+      prev.setAttribute('aria-label',t('review')+' '+pad(Math.max(1,index)));
+      next.setAttribute('aria-label',t('review')+' '+pad(Math.min(game.shots.length,index+2)));
       prev.onclick = () => draw(index-1);
       next.onclick = () => draw(index+1);
     };
     panel.append(chart,prev,counter,next); body.append(panel);
-    draw(game.shots.length-1);
+    draw(reviewIndex ?? game.shots.length-1);
   }
 
   function showPage() {
@@ -278,7 +285,7 @@
     } else {
       body.append(el('h3',mine()+'   ·   '+number(game.score)+' / '+number(game.target)));
       body.append(el('p',logTitle()+'   ·   '+game.elapsed.toFixed(1)+'s'));
-      if (!game.classic && !game.practice) body.append(el('p',stars(game.stars)+'   '+task()+'   ·   ◷ '+Math.floor(game.remaining)+' / '+Math.ceil(game.config.seconds/3)+'s'));
+      if (!game.classic && !game.practice) body.append(el('p',stars(game.stars)+'   '+task()+'   ·   ◷ '+number(game.clockSeconds)+' / '+game.starTime+'s'));
       if (game.phase === 'lost') body.append(el('p',t(!game.classic && game.hook.cargo ? 'returnTip' : 'retryTip')));
       const log = el('div',undefined,'ledger');
       for (const [i,s] of game.shots.entries()) {
@@ -359,13 +366,14 @@
   };
   $('sound').addEventListener('click', () => {
     sound = !sound; if (sound) { soundReady(); tone('grab'); } else if (audio) audio.suspend().catch(() => {});
-    try { localStorage.setItem('boopland-gold-miner-sound', sound ? 'on' : 'off'); } catch { /* Optional setting. */ } update();
+    try { pageStorage().setItem('boopland-gold-miner-sound', sound ? 'on' : 'off'); } catch { /* Optional setting. */ } update();
   });
   function openPage(name) {
     const dialog = name === 'help' ? $('help-dialog') : $('pages');
     wasPaused = game.paused;
     if (game.phase === 'playing') pause(true);
     page = name;
+    reviewIndex = undefined;
     if (name === 'practice') selected = game.phase === 'ready' ? (profile.route?.level || 0) : game.level;
     if (name !== 'help') showPage();
     dialog.showModal(); dialog.scrollTop = 0;

@@ -13,11 +13,11 @@
     "de": {"title":"Bienengarten","description":"Plane Flugrouten. Hol Gold mit 75 Gläsern und Stempeln aus 3 Jahreszeiten oder züchte alle 13 Blumen."},
     "es": {"title":"Jardín de abejas","description":"Traza rutas. Gana el oro con 75 tarros y sellos de 3 estaciones o cultiva las 13 flores."},
     "pt-BR": {"title":"Jardim das abelhas","description":"Trace rotas. Ganhe ouro com 75 potes e selos de 3 estações ou cultive as 13 flores."},
-    "vi": {"title":"Vườn ong mật","description":"Vẽ đường đi của ong. Kiếm vàng với 75 bình và tem từ 3 mùa, hoặc trồng tất cả 13 bông hoa."},
-    "tr": {"title":"Arı bahçesi","description":"Arılar için yol çiz. 3 mevsimden 75 jartiyer ve pul ile altın kazanın veya 13 çiçek yetiştirin."},
-    "id": {"title":"Taman Lebah","description":"Menggambar rute lebah. Dapatkan emas dengan 75 gelas dan stempel dari 3 musim, atau tumbuh semua 13 bunga."},
+    "vi": {"title":"Vườn ong mật","description":"Vẽ đường lấy mật cho ong. Làm 75 hũ mật và lấy dấu của 3 mùa, hoặc lai đủ 13 giống hoa để giành giải vàng."},
+    "tr": {"title":"Arı bahçesi","description":"Arıların rotasını çiz. 75 kavanoz bal üretip 3 mevsimin mührünü al ya da 13 çiçek türünü de yetiştir ve altın ödülü kazan."},
+    "id": {"title":"Taman Lebah","description":"Gambar rute lebah. Raih emas dengan menghasilkan 75 stoples madu dan cap dari 3 musim, atau menumbuhkan semua 13 jenis bunga."},
     "zh-TW": {"title":"蜜蜂花園","description":"畫出採蜜路線，釀出 75 罐蜜並集齊三季花印，或培育 13 種花，贏得花園金獎。"},
-    "ru": {"title":"Пчелиный сад","description":"Нарисуйте маршруты пчёл. Заработайте золото с 75 банками и печатями из 3 сезонов, или вырастить все 13 цветов."},
-    "it": {"title":"Giardino delle api","description":"Disegna le rotte delle api. Guadagna oro con 75 vasi e francobolli di 3 stagioni, o coltiva tutti i 13 fiori."}
+    "ru": {"title":"Пчелиный сад","description":"Нарисуй маршруты пчёл. Для золота собери 75 банок мёда и печати трёх сезонов или выведи все 13 сортов цветов."},
+    "it": {"title":"Giardino delle api","description":"Traccia le rotte delle api. Per vincere l’oro produci 75 vasetti di miele e ottieni i timbri di 3 stagioni oppure coltiva tutte le 13 varietà."}
   }
 }

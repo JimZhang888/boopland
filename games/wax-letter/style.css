@@ -50,23 +50,24 @@ dialog::backdrop{background:#49302a66}
 #pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
 #pages button{border:1px solid var(--line);background:#fbf4e4;padding:3px;min-width:0}
 #pages canvas{display:block;width:100%;max-width:340px;pointer-events:none}
-@media(hover:hover){button:hover:not(:disabled),a:hover{background-color:#ab725512}#options button:hover{transform:translateY(-3px)}#go:hover:not(:disabled){background-color:#963d37}}
+@media(hover:hover){button:hover:not(:disabled),a:hover{background-color:#ab725512}#options button:hover{filter:brightness(.96) saturate(1.12)}#go:hover:not(:disabled){background-color:#963d37}}
 @media(max-width:680px){header span{display:none}h1{font-size:clamp(17px,5.5vw,23px)}header button,header a{padding:3px;gap:3px}#actions{max-width:350px}#options{gap:clamp(4px,2vw,12px)}#options button{width:min(14vw,60px)}#pages{grid-template-columns:1fr 1fr}}
 @media(max-width:370px){body{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}#actions{gap:6px;font-size:14px}#actions button{padding:0 9px}#hint{font-size:13px}}
 @media(min-aspect-ratio:5/4) and (max-height:590px){
   body{min-height:300px;padding-top:max(2px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
   header{padding-bottom:0}main{grid-template-columns:minmax(0,1fr) min(42vw,370px);grid-template-rows:1fr;gap:6px}
-  #tools{gap:6px}
+  #tools{gap:6px;grid-template-columns:minmax(0,1fr)}
   #hint{font-size:14px}
   #options{margin:4px 0 8px;gap:5px}
-  #options button{width:clamp(44px,7.5vw,56px)}
+  #options button{width:clamp(44px,calc((100% - 25px)/6),56px)}
   #actions{gap:6px;font-size:14px}
   #actions button{padding:0 9px}
 }
-@media(min-aspect-ratio:5/4) and (max-height:590px) and (max-width:720px){
+@media(min-aspect-ratio:5/4) and (max-height:590px) and (max-width:740px){
   #options{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;width:auto;margin:2px 0 4px;gap:5px 14px}
   #hint{font-size:13px}
   #actions button{padding:0 5px}
   #go svg{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root:lang(vi) :is(h1, h2, #label) { font-family: "Palatino Linotype", "Times New Roman", serif; }

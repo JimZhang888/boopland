@@ -4,6 +4,7 @@
   const $ = id => document.getElementById(id);
   const t = (key, values) => I.t(`freecell.${key}`, values);
   const SAVE_KEY = 'boopland-freecell-v1';
+  const storage = window.BooplandProgress();
   const COURSE = [1, 617, 2];
   const SYMBOLS = ['♣', '♦', '♥', '♠'];
   let game = E.newGame(COURSE[0]), mode = 'notebook', page = 0, elapsed = 0;
@@ -14,12 +15,16 @@
 
   function restore() {
     try {
-      const raw = localStorage.getItem(SAVE_KEY);
+      const raw = storage.getItem(SAVE_KEY);
       if (!raw) return;
       const data = JSON.parse(raw);
       if (!data || data.version !== 1 || !['notebook', 'single', 'daily'].includes(data.mode) || !Number.isInteger(data.page) || data.page < 0 || data.page > 2 || !Number.isFinite(data.elapsed) || data.elapsed < 0 || data.elapsed > 31536000000) throw new Error('save');
       const loaded = E.deserialize(data.game);
-      if (!loaded.ok || (data.mode === 'notebook' && loaded.game.board.seed !== COURSE[data.page])) throw new Error('save');
+      if (!loaded.ok || (data.mode === 'notebook' && loaded.game.board.seed !== COURSE[data.page])) {
+        // Keep the notebook bookmark but never reuse an invalid turn history.
+        if (data.mode === 'notebook') { page = data.page; game = E.newGame(COURSE[page]); }
+        throw new Error('save');
+      }
       game = loaded.game; mode = data.mode; page = data.page; elapsed = data.elapsed;
       message.key = 'saveRecovered';
     } catch (error) {
@@ -27,17 +32,31 @@
       else message.key = 'corruptSave';
     }
   }
-  function persist() {
+  const dailySeed = (now=new Date()) => now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+  let sessionOnly=false;
+  function persist(checkpoint = false) {
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify({ version: 1, game: E.serialize(game), mode, page, elapsed }));
+      if (checkpoint && storage.canCheckpoint?.(SAVE_KEY) === false) return;
+      sessionOnly=false;
+      const day=dailySeed();
+      if(mode==='daily' && game.board.seed!==day){
+        let peer;
+        try { peer=JSON.parse(storage.getItem(SAVE_KEY)); } catch {}
+        if(peer?.mode==='daily' && E.deserialize(peer.game).game?.board.seed===day){
+          sessionOnly=true;
+          renderSave();
+          return;
+        }
+      }
+      storage.setItem(SAVE_KEY, JSON.stringify({ version: 1, game: E.serialize(game), mode, page, elapsed }));
       storageOkay = true;
     } catch { storageOkay = false; }
     renderSave();
   }
   function renderSave() {
-    $('save-mark').classList.toggle('unavailable', !storageOkay);
-    $('save-mark').textContent = storageOkay ? '✓' : '!';
-    $('save-mark').title = t(storageOkay ? 'saved' : 'saveUnavailable');
+    $('save-mark').classList.toggle('unavailable', !storageOkay || sessionOnly);
+    $('save-mark').textContent = storageOkay && !sessionOnly ? '✓' : '!';
+    $('save-mark').title = sessionOnly ? BooplandI18n.t('common.sessionOnly') : t(storageOkay ? 'saved' : 'saveUnavailable');
     $('save-mark').setAttribute('aria-label', $('save-mark').title);
   }
   const shortRank = c => ({ 1: 'A', 11: 'J', 12: 'Q', 13: 'K' })[E.rank(c)] || String(E.rank(c));
@@ -210,6 +229,7 @@
   }
   function hint() {
     if (E.isWon(game.board)) return;
+    lastCardClick = null;
     const previous = game.history.at(-1)?.moves.at(-1);
     const candidates = E.hints(game.board, previous);
     if (!candidates.length) { say('hintNone', {}, true); return; }
@@ -226,11 +246,15 @@
   }
   function dialogAction(parent, key, action, primary = false) { parent.append(makeButton(primary ? 'primary' : '', t(key), action)); }
   function showDialog(type, index) {
+    lastCardClick = null;
     if (!$('dialog').open) previousFocus = document.activeElement?.dataset.focus || document.activeElement?.id;
     dialogType = type;
     if (index !== undefined) inspectIndex = index;
     buildDialog();
-    if (!$('dialog').open) $('dialog').showModal();
+    if (!$('dialog').open) {
+      $('dialog').showModal();
+      $('dialog').scrollTop = 0;
+    }
   }
   function closeDialog() {
     if (!$('dialog').open) return;
@@ -259,7 +283,7 @@
       body.append(paragraph('newWarning', 'note'));
       const options = document.createElement('div'); options.className = 'new-options';
       const notebook = makeButton('wide primary', t('startNotebook'), () => start(COURSE[0], 'notebook')); options.append(notebook);
-      dialogAction(options, 'startDaily', () => { const now = new Date(); start(now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate(), 'daily'); });
+      dialogAction(options, 'startDaily', () => start(dailySeed(), 'daily'));
       dialogAction(options, 'startRandom', () => { const a = new Uint32Array(1); try { crypto.getRandomValues(a); } catch { a[0] = Math.floor(Math.random() * 4294967296); } start(a[0] % E.MAX_SEED + 1, 'single'); });
       body.append(options);
       const form = document.createElement('form'); form.className = 'seed-form';
@@ -333,10 +357,11 @@
   $('close-dialog').addEventListener('click', closeDialog);
   $('dialog').addEventListener('cancel', event => { event.preventDefault(); closeDialog(); });
   document.addEventListener('keydown', event => {
-    if (event.target.matches('input,textarea,select') || $('dialog').open || event.altKey || event.metaKey) return;
+    if (event.target.matches('input,textarea,select') || $('dialog').open || event.altKey) return;
     const key = event.key.toLowerCase();
+    if ((event.ctrlKey || event.metaKey) && (key !== 'z' || event.shiftKey)) return;
     if (['z', 'h', 'n', 'escape'].includes(key)) {
-      if (event.ctrlKey && key !== 'z') return;
+      lastCardClick = null;
       event.preventDefault();
       if (key === 'z') undo(); else if (key === 'h') hint(); else if (key === 'n') showDialog('new'); else { selected = null; hintMove = null; message = { key: 'ready', values: {} }; render(); }
       return;
@@ -363,12 +388,12 @@
   window.addEventListener('boopland:languagechange', () => { I.apply(); render(); if ($('dialog').open) buildDialog(); });
   window.addEventListener('resize', layout);
   if (window.ResizeObserver) new ResizeObserver(layout).observe($('columns'));
-  window.addEventListener('pagehide', persist);
-  document.addEventListener('visibilitychange', () => { lastClock = performance.now(); if (document.hidden) persist(); });
+  window.addEventListener('pagehide', () => persist(true));
+  document.addEventListener('visibilitychange', () => { lastClock = performance.now(); if (document.hidden) persist(true); });
   setInterval(() => {
     const now = performance.now(), delta = Math.max(0, Math.min(now - lastClock, 2000)); lastClock = now;
     if (!document.hidden && !$('dialog').open && !E.isWon(game.board)) { elapsed += delta; renderTime(); }
-    if (now - lastSave > 10000) { persist(); lastSave = now; }
+    if (now - lastSave > 10000) { persist(true); lastSave = now; }
   }, 1000);
   restore(); render(); persist(); checkEnding();
 })();

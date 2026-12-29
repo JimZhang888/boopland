@@ -15,7 +15,7 @@ a{font-size:14px}
 #pause,button.primary,#modes [aria-pressed=true]{background:var(--green) var(--grain);color:#fffdef;box-shadow:0 2px 1px #39492c40}
 #modes [aria-pressed=true] svg{stroke:#53513c}
 button:disabled{opacity:.42;cursor:default}
-@media(hover:hover){button:enabled:hover,a:hover{transform:translateY(-2px);background-color:#eae1c9}button.primary:hover,#pause:enabled:hover,#modes [aria-pressed=true]:hover{background-color:#637f60}}
+@media(hover:hover){button:enabled:hover,a:hover{background-color:#eae1c9}button.primary:hover,#pause:enabled:hover,#modes [aria-pressed=true]:hover{background-color:#637f60}}
 button:enabled:active,a:active{transform:scale(.96)}
 :focus-visible{outline:3px solid #b37634;outline-offset:-3px}
 main{position:relative;min-height:0;min-width:0;isolation:isolate;border-radius:22px;overflow:hidden;border:1.5px solid #bfb395;background:#fbf4e2;box-shadow:0 3px 5px #7e633517}

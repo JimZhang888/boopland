@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="fetch-flight.title">飞盘等我</title>
-<script src="../../game-loader.js?v=2" data-scripts="8" data-random-start></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="8" data-random-start></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="../../assets/game-paper.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
+<link rel="stylesheet" href="style.css?v=4f3123c1ea1f">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
   <defs>
     <symbol id="i-back" viewBox="0 0 28 28"><path d="M12 6 4 14l8 8M5 14q9-1 19 0"/></symbol>
@@ -42,14 +42,14 @@
       <div id="meters"><svg><use href="#i-paw"/></svg><b></b></div>
     </div>
     <div id="court">
-      <canvas id="scene" tabindex="0" data-i18n-label="fetch-flight.aim"></canvas>
+      <canvas id="scene" tabindex="0" data-i18n-label="fetch-flight.aim" data-drag-input="pointer"></canvas>
     </div>
     <div id="gauge" aria-hidden="true"><div id="range"><div></div></div><div id="needle"><svg><use href="#i-paw"/></svg></div></div>
     <div id="message" role="status"></div>
   </section>
   <footer>
     <button id="undo" data-i18n-title="fetch-flight.redo" data-i18n-label="fetch-flight.redo"><svg><use href="#i-retry"/></svg></button>
-    <button id="pad"><svg><use href="#i-drag"/></svg><span></span></button>
+    <button id="pad" data-drag-input="pointer"><svg><use href="#i-drag"/></svg><span></span></button>
     <button id="next" hidden></button>
   </footer>
 </main>
@@ -62,13 +62,13 @@
     <button id="resume" class="primary"></button>
   </div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="../../assets/game-progress.js?v=1"></script>
-<script src="text.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="text.js?v=4110981acb7d"></script>
 <script src="courses.js"></script>
 <script src="flight.js"></script>
 <script src="sketch.js"></script>
 <script src="scene.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=9d94c7483ef6"></script>
 </body>
 </html>

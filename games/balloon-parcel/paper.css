@@ -47,6 +47,7 @@ canvas{display:block;width:min(100cqw,112.72727cqh);height:auto;aspect-ratio:620
 #fly button:enabled:hover,#actions button:hover{filter:brightness(1.05)}
 #fly button:enabled:active,#actions button:active{box-shadow:none}
 dialog{margin:auto;background:var(--card);padding:0;border:1px solid #bab497;color:inherit;width:min(460px,94vw);max-height:96vh;max-height:96dvh;border-radius:18px 21px 14px 22px;box-shadow:0 9px 36px #503f242c}
+#head{min-width:0;overflow-wrap:anywhere}
 dialog::backdrop{background:#3d463557}
 #sheet{display:grid;max-height:94vh;max-height:94dvh;grid-template-rows:auto minmax(0,1fr) auto;padding:9px 14px 14px;gap:9px}
 #bar{border-bottom:1px dashed var(--line);padding-bottom:4px}
@@ -104,3 +105,5 @@ dialog::backdrop{background:#3d463557}
  .hero{float:left;margin:7px 8px;height:82px}#content p{margin:3px;line-height:1.25;font-size:14px}.awards img{width:29px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
+:root:is(:lang(ru), :lang(es)){--title:Georgia,serif}
+:root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }

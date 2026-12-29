@@ -157,7 +157,36 @@ const Sea = (() => {
     const k=Math.min(t*10,r.trail.length-1), i=Math.floor(k), a=r.trail[i], b=r.trail[i+1]||a;
     return a.map((n,j)=>n+(b[j]-n)*(k-i));
   }
-  return {courses,air,flow,polar,wrap,step,sample,create,preview,trial,pilot,clamp,rad,dt};
+  function validTrack(run,passed){
+    return Array.isArray(run.trail)&&run.trail.length>0&&
+      run.trail.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite))&&
+      Array.isArray(run.splits)&&run.splits.length===passed&&
+      run.splits.every(t=>Number.isFinite(t)&&t>0&&t<=run.time);
+  }
+  function canResume(course,b){
+    if(!b||b.done||!Number.isInteger(b.n)||!course.gates[b.n]||
+      !Number.isSafeInteger(b.frames)||b.frames<0||!Number.isFinite(b.time)||b.time<0)return false;
+    if(![b.x,b.y,b.h,b.v,b.target,b.hits,b.misses,b.stun,b.flash,b.trim,b.fast].every(Number.isFinite))return false;
+    if(b.x<0||b.x>400||b.y<0||b.y>=course.gates[b.n].y||Math.abs(b.target)>74)return false;
+    if(b.avoid&&(!Number.isFinite(b.avoid.y)||![-1,1].includes(b.avoid.side)))return false;
+    if(b.miss&&!Number.isInteger(b.turnBack))return false;
+    return validTrack(b,b.n);
+  }
+  function logbook(data){
+    const db=data&&typeof data==='object'&&!Array.isArray(data)?data:{};
+    const rows=Array.isArray(db.times)?db.times:[];
+    db.times=courses.map(c=>{
+      const r=rows[c.id];
+      if(!Number.isFinite(r?.time)||r.time<=0||![1,2,3].includes(r.rank))return null;
+      // An unreadable replay need not cost the player a best time or medal.
+      return validTrack(r,c.gates.length)?r:{time:r.time,rank:r.rank};
+    });
+    if(!Array.isArray(db.cup)||db.cup.length>courses.length||db.cup.some(v=>![1,2,3].includes(v)))db.cup=[];
+    if(!Number.isInteger(db.trophy)||db.trophy<0||db.trophy>courses.length*3)db.trophy=0;
+    db.show=db.show!==false;
+    return db;
+  }
+  return {logbook,canResume,courses,air,flow,polar,wrap,step,sample,create,preview,trial,pilot,clamp,rad,dt};
 })();
 if(typeof module!=="undefined")module.exports=Sea;
 

@@ -10,6 +10,7 @@
   const classic=[{bow:17,r:0},{bow:21,r:1},{bow:50,r:0}];
   const labels='ABCDEFGHI';
   let state, board, n, match, timer, preview, notice, draft, modal, showHome, covered;
+  let restartConfig = null;
   let filter=null, review=null, noteMode=false, focusCell=0, animate=null, unavailable=false;
   const coord=c=>labels[c%n]+(1+Math.floor(c/n));
   const puzzle=()=>state.mode===2, pair=()=>state.mode===1;
@@ -33,26 +34,26 @@
   const settings=s=>({mode:s.mode,map:s.map,level:s.level,skill:s.skill});
 
   function save() {
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify(state)); }
+    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storageKey,JSON.stringify(state)); unavailable=false; }
     catch { unavailable=true; }
   }
   // Rebuild every outcome from legal placements and ordered cell choices.
   function restore() {
-    const raw=(window.BooplandFeed?.storage ?? localStorage).getItem(storageKey);
+    const raw=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storageKey);
     if (!raw || raw.length>16000) return false;
     const s=JSON.parse(raw);
-    if (s.v!==1 || !bounded(s.map,boards.length) || !bounded(s.level,puzzles.length) ||
-        !bounded(s.skill,3) || !bounded(s.mode,3) || !bounded(s.player,2) ||
-        !bounded(s.played,1e8) || !bounded(s.wins,s.played+1) ||
-        !Array.isArray(s.stars) || s.stars.length!==puzzles.length || !s.stars.every(x=>bounded(x,3)) ||
-        !Array.isArray(s.fleets) || !Array.isArray(s.steps) || s.steps.length>162 ||
-        !Array.isArray(s.notes) || s.notes.length!==2 ||
+    if (s?.v!==1) return false;
+    state=GridFleet.records(s);
+    if (!bounded(s.map,boards.length) || !bounded(s.level,puzzles.length) ||
+        !bounded(s.skill,3) || !bounded(s.mode,3)) return false;
+    restartConfig=settings(s);
+    if (!bounded(s.player,2) || !Array.isArray(s.fleets) || !Array.isArray(s.steps) || s.steps.length>162 ||
         typeof s.started!=='boolean' || typeof s.paused!=='boolean') return false;
-    state=s; board=boards[s.map]; n=board.size;
+    board=boards[s.map]; n=board.size;
+    state=Object.assign(s,state,{notes:GridFleet.notes(s.notes,board)});
     if (!bounded(s.selected,board.names.length) || (!pair() && s.player!==0) ||
         s.fleets.length!==(s.started?2:s.player+1) || !s.fleets.every(f=>board.valid(f)&&f.every(p=>Number.isInteger(p.r))) ||
-        (!s.started && s.steps.length) || !s.notes.every(list=>Array.isArray(list) && list.length<=n*n &&
-          new Set(list).size===list.length && list.every(c=>board.water.includes(c)))) return false;
+        (!s.started && s.steps.length)) return false;
     if (puzzle() && (!s.started || s.map!==puzzles[s.level][0] ||
         s.limit!==budget(s.level) || JSON.stringify(s.fleets[1])!==JSON.stringify(fleetAt(s.level)))) return false;
     if (s.started) {
@@ -473,6 +474,7 @@
   };
   $('cells').onpointerleave=()=>{if (preview!==null) {preview=null;drawChart();}};
   $('cells').onkeydown=e=>{
+    if (e.altKey || e.metaKey || e.ctrlKey) return;
     if (e.key==='Enter'||e.key===' ') {
       e.preventDefault();
       if (!e.repeat) pickCell(+e.target.dataset.cell);
@@ -498,5 +500,5 @@
   let loaded=false;
   try { loaded=restore(); } catch { loaded=false; }
   if (window.BooplandFeed) reset({...base(),mode:2,level:window.BooplandFeed.pick(puzzles.length)},false);
-  else if (loaded) init(); else reset(base(),false);
+  else if (loaded) init(); else reset(restartConfig || base());
 })();

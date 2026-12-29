@@ -1,5 +1,15 @@
 (() => {
   'use strict';
+  const localProgress = window.BooplandProgress({
+    settings:{rate:[1,2,3,.5]},
+    merge(next, other, before) {
+      for (let i=0;i<count;i++) {
+        const v=other.best?.[i], s=other.logs?.[i];
+        if (validBest(i,v)) next.best[i]=Math.min(next.best[i]??Infinity,v);
+        if (validLog(i,s) && next.logs[i]===before.logs?.[i]) next.logs[i]=s;
+      }
+    }
+  });
   const {street,puzzles,Street,icon}=window.GreenWave;
   const $=id=>document.getElementById(id);
   const t=(k,params)=>BooplandI18n.t('green-wave.'+k,params);
@@ -15,7 +25,7 @@
   const indexOK=i=>Number.isInteger(i)&&i>=0&&i<count;
   let book={}, volatile=false;
   try {
-    const saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
+    const saved=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(key));
     if(saved && typeof saved==='object' && !Array.isArray(saved))book=saved;
   } catch { /* Ignore a damaged save. */ }
   const validBest=(i,v)=>Number.isSafeInteger(v)&&v>=stage(i).par;
@@ -32,10 +42,10 @@
   const num=i=>String(i+1).padStart(2,'0');
   const running=()=>mode==='play';
   const beat=()=>Math.min(sim.ticks.length-1,Math.floor(time));
-  function save(){
+  function save(setting){
     try{
-      const storage=window.BooplandFeed?.storage ?? localStorage;
-      storage.setItem(key,JSON.stringify({index,best,logs,rate}));
+      const storage=window.BooplandFeed?.storage ?? localProgress;
+      storage.setItem(key,JSON.stringify({index,best,logs,rate}),setting);
       volatile=false;
     }catch{volatile=true}
   }
@@ -300,11 +310,12 @@
   $('play').onclick=()=>play();
   $('step').onclick=()=>play(true);
   $('return').onclick=()=>adjust(level.n);
-  $('speed').onclick=()=>{rate=rates[(rates.indexOf(rate)+1)%rates.length];render();save()};
+  $('speed').onclick=()=>{rate=rates[(rates.indexOf(rate)+1)%rates.length];render();save('rate')};
   $('hint').onclick=advise;
   $('reset').onclick=reset;
   $('undo').onclick=undo;
   document.addEventListener('keydown',e=>{
+    if(e.key===' '&&e.target.closest?.('a,button'))return;
     if(dialog||e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
     const k=e.key.toLowerCase(),j=k.length===1?'abcd'.indexOf(k):-1;
     let action;
@@ -318,6 +329,7 @@
     if(action){e.preventDefault();if(!e.repeat)action()}
   });
   window.addEventListener('boopland:languagechange',()=>{render();if(dialog)show(dialog)});
+  window.addEventListener('blur',pause);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
   // Every edit is already saved. An idle tab must not overwrite a newer
   // plan just because it was closed. Only retry unsuccessful writes here.

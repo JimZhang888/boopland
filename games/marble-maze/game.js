@@ -8,8 +8,10 @@
   const validTime=v=>Number.isFinite(v)&&v>0?v:null;
   const total=()=>records.reduce((s,r)=>s+(r?r.stars:0),0);
   const timeText=v=>v.toFixed(2)+' s';
-  let data={};
-  try {data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(saveKey))||{};} catch {}
+  if(!window.BooplandProgress)return;
+  const archive=window.BooplandFeed?.storage ?? window.BooplandProgress({settings:{skin:[0,1,2,3,4,5]}});
+  function read(){try{return JSON.parse(archive.getItem(saveKey))||{}}catch{return {}}}
+  let data=read();
   const records=boards.map((_,i)=>{
     const r=data.records?.[i];
     return validTime(r?.time)?{time:r.time,full:validTime(r.full),stars:cap(r.stars|0,3)}:null;
@@ -18,9 +20,19 @@
   let index=window.BooplandFeed?.pick(boards.length) ?? cap(data.index|0,unlocked()), sound=data.sound!==false;
   let skin=cap(data.skin|0,5);
   if(total()<unlock[skin]) skin=0;
-  function save(at=index) {
+  function readTimes(){
+    const other=read();
+    records.forEach((r,i)=>{
+      const v=other.records?.[i];
+      if(!validTime(v?.time))return;
+      const full=Math.min(r?.full??Infinity,validTime(v.full)??Infinity);
+      records[i]={time:Math.min(r?.time??Infinity,v.time),full:validTime(full),stars:Math.max(r?.stars||0,cap(v.stars|0,3))};
+    });
+  }
+  function save(at=index,setting) {
+    readTimes();
     data={records,index:at,sound,skin};
-    try {(window.BooplandFeed?.storage ?? localStorage).setItem(saveKey,JSON.stringify(data));} catch {}
+    try {archive.setItem(saveKey,JSON.stringify(data),setting);} catch {}
   }
   let audio;
   function enableAudio() {
@@ -82,7 +94,7 @@
     run=Maze.create(boards[i],onEvent);u=span/run.m.n;
     effects=[];trail=[];opened={};wonAt=noticeUntil=accum=last=tiltX=tiltY=0;
     $('#note').hidden=true;clock.textContent='0.0';
-    save();updateLabels();sizeBoard();
+    save();updateLabels();sizeBoard();schedule();
   }
   function onEvent(event,id) {
     const p=typeof id==='number'?Maze.point(id,run.m.n):id;
@@ -112,6 +124,7 @@
       wonAt=now;release();
       [523,659,784,1047].forEach((v,i)=>ping(v,.39,.07,.087*i));
       burst('#fff3a1',18);
+      readTimes();
       const r=records[index],n=run.found.size,time=Math.round(run.time*100)/100;
       const before=total();
       record=r && (r.time>time || (n===3 && r.full && r.full>time));
@@ -199,7 +212,13 @@
     board.style.transform=reduce.matches?'none':'rotateX('+(-tiltY*4)+'deg) rotateY('+(tiltX*4)+'deg)';
     direction();
   }
+  let scheduled=false;
+  function schedule(){
+    if(scheduled||modal||document.hidden)return;
+    scheduled=true;requestAnimationFrame(frame);
+  }
   function frame(ms) {
+    scheduled=false;
     const dt=last?Math.min(.08,(ms-last)/1000):0;last=ms;
     if(!modal && !document.hidden) {
       now+=dt;
@@ -226,7 +245,8 @@
       if (run.started || drag || now-lastDraw>1/32)render();
       if(run.done && now-wonAt>=.44) show('result');
     }
-    requestAnimationFrame(frame);
+    if(!reduce.matches||run.started||drag||keys.size)schedule();
+    if(!scheduled)last=0;
   }
   function release(){
     drag=null;keys.clear();ax=ay=0;$('#stick').hidden=true;
@@ -250,7 +270,7 @@
       enableAudio();release();
       area.setPointerCapture(e.pointerId);
       drag={x:e.clientX,y:e.clientY,id:e.pointerId,range:e.pointerType==='mouse'?74:50};
-      $('#stick').hidden=false;move(e);
+      $('#stick').hidden=false;move(e);schedule();
     };
     area.onpointermove=move;
     area.onpointercancel=area.onpointerup=area.onlostpointercapture=e=>{if(drag?.id===e.pointerId)release();};
@@ -262,7 +282,7 @@
     if(e.code==='KeyR'&&!e.repeat){start(index);return;}
     if(!drag&&!run.done&&!run.fall&&(e.key.startsWith('Arrow')||e.key==='Shift')) {
       if(e.key!=='Shift'){e.preventDefault();enableAudio();}
-      keys.add(e.key);
+      keys.add(e.key);schedule();
     }
   });
   window.addEventListener('keyup',e=>{if(keys.delete(e.key)&&!keys.size)ax=ay=0;});
@@ -273,7 +293,7 @@
   window.addEventListener('blur',suspend);
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){suspend();audio?.suspend().catch(()=>{});}
-    else last=0;
+    else {last=0;schedule();}
   });
   const inside=$('#inside');
   function el(tag,cls,text='',parent=inside) {
@@ -286,7 +306,7 @@
   function resume(){
     if(modal==='result')return;
     if(run.done){show('result');return;}
-    release();modal='';dialog.close();last=0;
+    release();modal='';dialog.close();last=0;schedule();
   }
   function show(kind) {
     release();modal=kind;
@@ -295,6 +315,7 @@
     inside.replaceChildren();
     $('#close').hidden=kind==='result';
     if(kind==='levels'||kind==='skins'){
+      readTimes();
       const bar=el('div','summary');
       const s=canvas(90);Wood.star(s.getContext('2d'),45,40,35);bar.append(s);
       el('span','',t('stars',{n:total()})+' / 90',bar);
@@ -313,7 +334,7 @@
       }else{
         const grid=el('div','grid paints');
         unlock.forEach((cost,i)=>{
-          const b=btn(grid,'',()=>{skin=i;save();updateLabels();render();ping(700);resume();},skin===i?'current':'');
+          const b=btn(grid,'',()=>{skin=i;save(data.index,'skin');updateLabels();render();ping(700);resume();},skin===i?'current':'');
           const a=canvas(180);drawBead(a,i);b.append(a);
           b.disabled=total()<cost;
           const label=el('span','',skin===i?'✓':'',b);
@@ -357,7 +378,7 @@
     dialog.scrollTop=0;
     if(kind==='levels')inside.querySelector('.current')?.scrollIntoView({block:'nearest'});
   }
-  $('#sound').onclick=()=>{sound=!sound;enableAudio();ping(523);updateLabels();save();};
+  $('#sound').onclick=()=>{sound=!sound;enableAudio();ping(523);updateLabels();save(data.index,'sound');};
   $('#reset').onclick=()=>start(index);
   $('#close').onclick=resume;
   for(const [id,kind] of Object.entries({guide:'how',pause:'pause',levels:'levels',skins:'skins'}))$('#'+id).onclick=()=>show(kind);
@@ -370,5 +391,5 @@
   start(index);
   window.addEventListener('resize',release);
   new ResizeObserver(sizeBoard).observe(stage);
-  requestAnimationFrame(frame);
+reduce.addEventListener('change',()=>{lastDraw=-1;schedule()});
 })();

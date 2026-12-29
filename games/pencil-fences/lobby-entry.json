@@ -1,6 +1,6 @@
 {
   "title": "一笔围栏",
-  "description": "在六张手绘田图上按数字落笔，把田埂连成一圈围栏。",
+  "description": "按数字把田埂连成一圈围栏，挑战 36 张谜田和每日一题。",
   "category": "益智",
   "path": "./games/pencil-fences/index.html",
   "cover": "./games/pencil-fences/cover-art-v2.webp",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "一笔围栏",
-      "description": "在六张手绘田图上按数字落笔，把田埂连成一圈围栏。"
+      "description": "按数字把田埂连成一圈围栏，挑战 36 张谜田和每日一题。"
     },
     "en": {
       "title": "Pencil Fences",
-      "description": "Follow the clues across six hand-drawn fields and pencil in one unbroken fence."
+      "description": "Follow the numbers to make one loop in 36 fields and a daily puzzle."
     },
     "ja": {
       "title": "ひと筆の柵",
-      "description": "手描きの畑を六つ巡り、数字を頼りに一本の輪になる柵を描こう。"
+      "description": "数字を手がかりに柵を一つの輪につなごう。全36問と毎日の一問。"
     },
     "ko": {
       "title": "한 줄 울타리",
-      "description": "손으로 그린 여섯 밭에서 숫자를 따라 울타리를 하나의 고리로 이으세요."
+      "description": "숫자에 맞게 울타리를 한 고리로 이으세요. 36개 밭과 매일 한 문제가 기다려요."
     },
     "fr": {
       "title": "Clôtures au crayon",
-      "description": "Suivez les indices de six champs dessinés à la main pour tracer une clôture en boucle."
+      "description": "Reliez les clôtures en une boucle en suivant les chiffres. 36 champs et un défi par jour."
     },
     "de": {
       "title": "Bleistiftzäune",
-      "description": "Zeichne auf sechs handgemalten Feldkarten einen geschlossenen Zaun nach den Zahlenhinweisen."
+      "description": "Ziehe nach den Zahlen einen einzigen Zaunring. 36 Felder und ein tägliches Rätsel."
     },
     "es": {
       "title": "Cercas a lápiz",
-      "description": "Sigue las pistas de seis campos dibujados a mano y traza una cerca de un solo lazo."
+      "description": "Guíate por los números y cierra una sola cerca en 36 campos y un reto diario."
     },
     "pt-BR": {
       "title": "Cercas a lápis",
-      "description": "Siga as pistas em seis campos desenhados à mão e trace uma cerca que forme um único circuito."
+      "description": "Siga os números e forme uma única cerca fechada em 36 campos e no desafio diário."
     },
     "vi": {
       "title": "Vẽ rào một nét",
-      "description": "Theo các con số để tạo một vòng tròn trong 36 ô và một câu đố hàng ngày."
+      "description": "Dựa vào các con số, nối bờ ruộng thành một vòng rào khép kín. Thử 36 thửa ruộng và một câu đố mới mỗi ngày."
     },
     "tr": {
       "title": "Tek çizgide çit",
-      "description": "36 alan ve günlük bir puzzle'da bir döngü yapmak için sayıları takip edin."
+      "description": "Sayılara göre tarla kenarlarını birleştirip tek bir kapalı çit oluştur. 36 tarlayı ve günün bulmacasını çöz."
     },
     "id": {
       "title": "Pagar Satu Garis",
-      "description": "Ikuti angka untuk membuat satu lingkaran di 36 lapangan dan teka-teki sehari-hari."
+      "description": "Ikuti petunjuk angka untuk menyambung batas petak menjadi satu pagar tertutup. Coba 36 ladang dan satu teka-teki baru setiap hari."
     },
     "zh-TW": {
       "title": "一筆圍欄",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Забор одной линией",
-      "description": "Следуйте номера, чтобы сделать один петля в 36 областях и ежедневной головоломки."
+      "description": "По подсказкам на клетках соедините межи в одну замкнутую ограду. Вас ждут 36 полей и новая задача каждый день."
     },
     "it": {
       "title": "Recinto in un tratto",
-      "description": "Seguire i numeri per fare un ciclo in 36 campi e un puzzle giornaliero."
+      "description": "Segui i numeri e unisci i bordi dei campi per formare un unico recinto chiuso. Risolvi 36 schemi e una nuova sfida ogni giorno."
     }
   }
 }

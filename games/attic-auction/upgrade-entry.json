@@ -8,11 +8,11 @@
     "de": { "description": "Prüfe die Siegel und schätze die Gebote deiner Rivalen. Erfülle in fünf Auktionstagen deine Sammelaufträge." },
     "es": { "description": "Comprueba sellos y calcula hasta dónde pujarán tus rivales. Completa encargos en cinco días de subastas." },
     "pt-BR": { "description": "Confira os selos e descubra até onde seus rivais vão. Complete encomendas em cinco dias de leilões." },
-    "vi": {"description":"Kiểm tra các con dấu và đọc các đối thủ của anh trong 5 ngày đấu giá. Đưa tiền của anh để hoàn thành một đơn hàng."},
-    "tr": {"description":"Mühürleri kontrol et ve beş gün boyunca rakiplerinizi oku. Toptancıların siparişini doldurmak için çiplerinizi uzatın."},
-    "id": {"description":"Periksa segel dan baca lawanmu selama lima hari lelang. Rentang chip Anda untuk mengisi pesanan kolektor."},
+    "vi": {"description":"Xem chữ ký và dấu xuất xứ, đoán mức giá tối đa của hai nhà sưu tầm. Dùng số thẻ có hạn để mua đủ món được đặt trong năm ngày đấu giá."},
+    "tr": {"description":"İmzaları ve köken damgalarını incele, iki koleksiyoncunun teklif sınırını sez. Beş günlük açık artırmada sınırlı fişlerle istenen parçaları topla."},
+    "id": {"description":"Periksa tanda tangan dan cap asal, lalu tebak batas tawaran dua kolektor. Selama lima hari lelang, gunakan keping terbatas untuk mengumpulkan barang pesanan."},
     "zh-TW": {"description":"核對落款與來源印記，揣摩兩位藏家的出價上限。在五天的拍賣中，用有限籌碼湊齊委託藏品。"},
-    "ru": {"description":"Проверьте печати и прочитать своих соперников в течение пяти дней аукционов. Растяните свои фишки, чтобы заполнить заказ коллекционера."},
-    "it": {"description":"Controlla i sigilli e leggi i tuoi rivali in cinque giorni di aste. Allungare le tue chips per riempire un ordine del collezionista."}
+    "ru": {"description":"Проверьте подписи и клейма, прикиньте предел ставок двух коллекционеров. За пять дней торгов соберите заказанные вещи, уложившись в запас фишек."},
+    "it": {"description":"Verifica firme e marchi di provenienza e stima il limite di offerta di due collezionisti. Hai cinque giorni d’asta e pochi gettoni per acquistare i pezzi richiesti."}
   }
 }

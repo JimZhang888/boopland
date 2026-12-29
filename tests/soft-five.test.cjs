@@ -83,7 +83,11 @@ test('unique covers, scripts and fourteen complete translations', () => {
       assert.equal(v.split('|').filter(Boolean).length, 14, id + ' ' + k);
     assert.equal(list[0].title, words.title.split('|')[0]);
     assert.equal(Object.keys(list[0].locales).length, 13);
-    assert(file(id, 'index.html').includes('data-scripts="4"'));
+    const html = file(id, 'index.html');
+    const tags = html.match(/<script[^>]+src[^>]+>/g);
+    assert.equal(Number(html.match(/data-scripts="(\d+)"/)[1]), tags.length - 2);
+    assert(html.includes('assets/game-progress.js'));
+    assert(html.indexOf('assets/game-progress.js') < html.indexOf('assets/soft-play/play.js'));
   }
 });
 test('three touching cats fuse once, a crowded sofa resolves without persistent penetrations', () => {

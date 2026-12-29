@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="honeybee.title">蜜蜂花园</title>
-<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="6"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="../../assets/game-paper.css">
-<link rel="stylesheet" href="garden.css">
+<link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
+<link rel="stylesheet" href="garden.css?v=ae6be01640f6">
 <svg id="art" width="0" height="0" aria-hidden="true"></svg>
 <main>
 <header>
@@ -18,7 +18,7 @@
 <button id="guide" data-i18n-label="honeybee.guide">?</button>
 </header>
 <section id="field">
- <svg id="map" viewBox="0 0 360 360" role="group" data-i18n-label="honeybee.title">
+ <svg id="map" data-drag-input="pointer" viewBox="0 0 360 360" role="group" data-i18n-label="honeybee.title">
  <g id="lines"></g><g id="plants"></g>
  <g id="home" transform="translate(180 170)"><use href="#hive"/></g><g id="flies"></g><g id="effects"></g>
  </svg>
@@ -42,9 +42,10 @@
 </aside>
 </main>
 <dialog><header><h2></h2><button id="close" data-i18n-label="honeybee.close">×</button></header><div id="page"></div></dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
-<script src="garden.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="words.js?v=6332c4b5ce66"></script>
+<script src="garden.js?v=f3f77608bdf8"></script>
 <script src="illustrations.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=52faf8a21f7c"></script>
 </body></html>

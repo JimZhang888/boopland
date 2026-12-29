@@ -11,7 +11,7 @@
   const bounded = (x,n=1e6) => Number.isInteger(x) && x >= 0 && x <= n ? x : 0;
   let data, classic, storageIssue = '';
   try {
-    const raw = localStorage.getItem(saveKey);
+    const raw = (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(saveKey);
     if (raw) {
       data = JSON.parse(raw);
       classic = !data?.cup && E.Match.restore(data);
@@ -41,7 +41,7 @@
   const sorted = () => modes[slot];
   function save() {
     const club = {event:games[1]?.record,active:slot,level:difficulty,classicOrder:modes[0],eventOrder:modes[1],stats,solved};
-    try { localStorage.setItem(saveKey, JSON.stringify({...games[0].record,club})); }
+    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(saveKey, JSON.stringify({...games[0].record,club})); if (storageIssue === 'unsaved') storageIssue = ''; }
     catch { storageIssue = 'unsaved'; }
   }
   const ended = () => state.phase === 'roundOver' || state.phase === 'matchOver';
@@ -627,7 +627,8 @@
       if (selectLayout) {
         E.declarations(hand).forEach((a,i)=>{
           const el=button(a.melds.map(codes).join('   /   '),()=>select(i));
-          el.dataset.quiz=i; el.classList.add('archive'); content.append(el);
+          el.dataset.quiz=i; el.classList.add('archive');
+          el.setAttribute('aria-pressed',String(i===answer)); content.append(el);
         });
         ok=chosen && !result.winner;
       } else {
@@ -704,8 +705,10 @@
   });
   $('hand').addEventListener('pointerup',e=>{
     if (!drag || drag.id !== e.pointerId) return;
-    const {item,target,ghost} = drag;
+    const {item,ghost} = drag;
     if (ghost) {
+      // A fast touch can finish a card beyond the last delivered pointermove.
+      const target = document.elementFromPoint(e.clientX,e.clientY)?.closest('#hand .card');
       item.addEventListener('click', prevent, {capture:true,once:true});
       function prevent(ev) { ev.stopImmediatePropagation(); }
       setTimeout(()=>item.removeEventListener('click',prevent,true),100);
@@ -862,6 +865,7 @@
   $('close-dialog').addEventListener('click', closeDialog);
   $('dialog').addEventListener('close', () => { if (!$('dialog').open) {dialogMode = null; schedule();} });
   $('hand').addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
     const buttons = [...$('hand').querySelectorAll('button:not(:disabled)')];
     if (!buttons.length) return;

@@ -130,7 +130,7 @@ dialog::backdrop {background:#343b3357}
 .rules-fig svg {color:var(--gold); width:78%;height:78%;position:static}
 .rules-fig img {width:100%}
 @media (hover:hover) {
-  button:not(:disabled):hover,a:hover {background-color:#e3e7d5; color:#344f3a;transform:translateY(-1px)}
+  button:not(:disabled):hover,a:hover {background-color:#e3e7d5; color:#344f3a;}
   .primary:hover:not(:disabled),#modes button[aria-pressed=true]:hover,.choices button[aria-pressed=true]:hover {background-color:#415c49;color:white}
 }
 @media (max-width:620px) {
@@ -322,3 +322,4 @@ dialog::backdrop {background:#343b3357}
   .side:has(.count) img {width:28px}
   .side .count {font-size:12px;letter-spacing:-.25px}
 }
+:root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }

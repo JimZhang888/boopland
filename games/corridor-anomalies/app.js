@@ -1,12 +1,13 @@
 (() => {
   'use strict';
+  const localStore = () => window.BooplandStorage ?? localStorage;
   const E=window.CorridorEngine, P=window.CorridorPatrol, S=window.CorridorScene, I=window.BooplandI18n;
   I.register('corridor',window.CorridorLocales);
   const $=id=>document.getElementById(id), t=(key,values)=>I.t('corridor.'+key,values);
   const KEY='boopland-corridor-anomalies-v1', FIELD='boopland-corridor-patrol-v1';
   function seed(){try{return crypto.getRandomValues(new Uint32Array(1))[0];}catch{return Date.now()>>>0;}}
   let storageOK=true;
-  function read(key){try{return localStorage.getItem(key);}catch{storageOK=false;return null;}}
+  function read(key){try{return localStore().getItem(key);}catch{storageOK=false;return null;}}
   const fieldRaw=read(FIELD), field=P.read(fieldRaw);
   function oldCard(s){
     return {chapter:s.chapter,ids:s.current?[s.current]:[],round:s.totalRounds,choice:s.last?.choice};
@@ -19,8 +20,27 @@
     for(const id of classic.journal)field.notes[id]={chapter:P.byId[id].chapter,ids:[id],round:1};
   }
   let notice=loaded.corrupt||field.corrupt?'corrupt':loaded.recovered?'restored':null;
+  let lastClassic, lastField;
   function persist(){
-    try{localStorage.setItem(KEY,E.save(classic));localStorage.setItem(FIELD,P.save(field));storageOK=true;}
+    try{
+      const entry=E.save(classic), current=localStore().getItem(FIELD);
+      if(current && lastField && current!==lastField){
+        const other=P.read(current);
+        if(!other.corrupt){
+          // The two modes keep separate runs, but share their notebook.
+          if(!field.active)field.run=other.run;
+          field.notes={...other.notes,...field.notes};
+          for(const [id,score] of Object.entries(other.best))field.best[id]=Math.max(field.best[id]||0,score);
+          while(Object.keys(field.best).length>50)delete field.best[Object.keys(field.best).find(k=>+k!==field.run?.seed)];
+          const own=field.active?c=>c.period!=null:c=>c.period==null;
+          field.errors=[...field.errors.filter(own),...other.errors.filter(c=>!own(c))].slice(0,30);
+        }
+      }
+      if(entry!==lastClassic){localStore().setItem(KEY,entry);lastClassic=entry;}
+      const data=P.save(field);
+      if(data!==current)localStore().setItem(FIELD,data);
+      lastField=data;storageOK=true;
+    }
     catch{storageOK=false;}
   }
   const active=()=>field.active?field.run:classic;
@@ -194,10 +214,15 @@
     actions.append(button('backToGame',closeModal,true));
   }
   function switchRun(run){
+    if(!run && field.active){
+      const other=E.restore(read(KEY));
+      if(other.recovered){classic=other.state;lastClassic=E.save(classic);}
+    }
     if(run)field.run=run;
     field.active=!!run;resetView();persist();closeModal();render();
   }
   function startRoute(){
+    if(!field.active){const latest=P.read(read(FIELD));if(!latest.corrupt)field.run=latest.run;}
     draft=String(field.run?.seed??seed()%1000000);
     openModal('routes');
   }
@@ -216,7 +241,7 @@
       if(field.run&&field.run.actions.length&&field.run.phase!=='victory')openModal('overwrite');
       else switchRun(P.create(Number(draft)));
     };
-    input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();choose();}});
+    input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.repeat){e.preventDefault();choose();}});
     if(field.run){
       const b=button('resume',()=>switchRun(field.run));
       b.textContent+='  #'+field.run.seed+' · '+(field.run.stop+1)+' / 6';b.className='wide';content.append(b);
@@ -296,21 +321,23 @@
   // A touch must begin and end in this control. Ignore its later compatibility click.
   function viewButton(id,callback){
     const el=$(id);
-    let press=null,lastTouch=-Infinity;
+    let press=null,handledPointer=null;
     el.addEventListener('pointerdown',e=>{
+      if(e.isPrimary)handledPointer=null;
       if(e.pointerType!=='touch')return;
       press=e.isPrimary&&!drag?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;
     });
     el.addEventListener('pointercancel',()=>{press=null;});
     el.addEventListener('pointerup',e=>{
       if(e.pointerType!=='touch')return;
-      lastTouch=performance.now();
+      handledPointer=e.pointerId;
       const start=press;press=null;
       if(start?.id!==e.pointerId||Math.hypot(e.clientX-start.x,e.clientY-start.y)>10)return;
       if(el.contains(document.elementFromPoint(e.clientX,e.clientY)))callback();
     });
     el.onclick=e=>{
-      if(e.detail&&performance.now()-lastTouch<700&&e.pointerType!=='mouse')return;
+      // WebKit reports a synthetic touch click as mouse, without a mouse pointerdown.
+      if (e.detail && handledPointer !== null && (!e.pointerId || e.pointerId === handledPointer || e.pointerType === 'mouse' || e.sourceCapabilities?.firesTouchEvents)) { handledPointer = null; return; }
       callback();
     };
   }
@@ -354,6 +381,7 @@
     drag=null;document.body.classList.toggle('asleep',document.hidden);
   });
   scene.addEventListener('keydown',e=>{
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
     if(active().phase==='victory')return;
     if(!e.repeat&&(e.key==='Enter'||e.key===' ')){
       e.preventDefault();camera=camera?null:clampCamera(250,150);sceneRender();

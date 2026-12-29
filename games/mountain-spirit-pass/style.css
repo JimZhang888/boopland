@@ -68,9 +68,9 @@ button.primary,#go{background:#326a57;color:#fffaf0;border-color:#305c4e;box-sha
 #go{flex:1;font-size:19px;gap:9px}
 #go.running{background:#a64a33;border-color:#a34e34}
 #go:hover,.primary:hover{background:#245b48}
-dialog{padding:0;border:1px solid #b9a073;background-color:#fffaeb;border-radius:15px;width:min(480px,95vw);color:var(--ink);max-height:calc(100dvh - 30px);box-shadow:0 12px 50px #45301c45;overflow:hidden}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);padding:0;border:1px solid #b9a073;background-color:#fffaeb;border-radius:15px;width:min(480px,95vw);color:var(--ink);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 30px);box-shadow:0 12px 50px #45301c45;overflow:hidden}
 dialog::backdrop{background:#32271960}
-#sheet{padding:22px;max-height:calc(100dvh - 35px);overflow-y:auto;overscroll-behavior:contain}
+#sheet{padding:22px;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 35px);overflow-y:auto;overscroll-behavior:contain}
 dialog h2{font:700 25px/1.18 var(--title);margin:4px 34px 17px 0}
 dialog h3{margin:17px 0 6px;font:700 19px var(--title);color:var(--jade)}
 dialog p{margin:10px 0;font-size:14px}
@@ -191,7 +191,12 @@ dialog .unit{display:flex;align-items:center;gap:12px;border-top:1px dashed var(
 .chapters button{display:grid;grid-template-columns:31% minmax(0,1fr);grid-template-rows:auto auto;gap:2px 6px;padding:4px}
 .chapters button canvas{width:100%;align-self:center;grid-row:1/-1}
 .chapters button span{grid-column:2}
-@media(max-width:365px){.chapters button{font-size:13px;gap:1px 3px}}
+@media(max-width:365px){
+ .chapters button{font-size:13px;gap:1px 3px}
+}
+@media(max-width:430px){
+ .chapters:lang(id) button{grid-template-columns:23% minmax(0,1fr);padding-inline:2px;font-size:12px;gap:1px 2px}
+}
 
 details{margin-bottom:10px;padding:5px;background:#f3ead7;border-radius:7px;font-size:13px}
 summary{padding:6px;color:var(--jade);font-weight:600;cursor:pointer}
@@ -210,4 +215,21 @@ th:first-child,td:first-child{width:26%}
  td:not(:first-child)::before{content:attr(data-label) " ";font-weight:400;color:#735632}
 }
 #paper{max-width:100%;max-height:100%}
-
+:root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }
+@media (orientation:landscape) and (min-width:510px) and (max-height:460px){
+ #dialog:has(#sheet.result){width:min(95vw,680px)}
+ #sheet.result{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px 14px;align-items:center;padding:8px 14px 10px}
+ #sheet.result h2{grid-column:1/-1;grid-row:1;margin:0 38px;min-height:40px;display:grid;align-items:center;font-size:21px}
+ #sheet.result canvas{grid-column:1;grid-row:2/4;justify-self:center;width:min(100%,87px)}
+ #sheet.result .stars,#sheet.result p{grid-column:1;margin:0;text-wrap:balance}
+ #sheet.result .stars{line-height:1.05}
+ #sheet.result .primary{grid-column:2;grid-row:2}
+ #sheet.result .row{grid-column:2;grid-row:3/5;grid-template-columns:1fr;gap:6px;margin:0}
+ #sheet.result a{grid-column:2;grid-row:5/7}
+}
+@media(max-width:390px),(max-height:450px) and (orientation:landscape){
+  #cards:not(.up):is(:lang(id),:lang(ru),:lang(it)) b{font-family:"Segoe UI",sans-serif;font-size:13px}
+}
+@media(max-width:450px),(max-height:450px) and (orientation:landscape){
+  #cards:not(.up):lang(it) b{font:700 clamp(12px,3.86vw,13px) "Segoe UI",sans-serif;letter-spacing:-.45px}
+}

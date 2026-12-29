@@ -13,11 +13,11 @@
     "de": { "title": "Der Zwei-Tasten-Held", "description": "Zwei Bewegungen und ein Papierheld. Lies die Reichweite, durchbrich Deckungen und schlage Papierräder zurück: drei Kapitel, 24 Etappen." },
     "es": { "title": "Héroe de dos teclas", "description": "Dos movimientos para iluminar la calle. Lee la distancia, rompe guardias y devuelve ruedas de papel en tres capítulos y 24 tramos." },
     "pt-BR": { "title": "Herói de duas teclas", "description": "Dois movimentos para iluminar a rua. Leia a distância, quebre guardas e devolva rodas de papel em três capítulos e 24 etapas." },
-    "vi": {"title":"Hiệp sĩ hai phím","description":"Hai bước, một anh hùng giấy và một đường đèn chiếu sáng. Đọc tầm, phá vỡ các vệ sĩ và quay lại bánh xe giấy trong ba chương và 24 giai đoạn."},
-    "tr": {"title":"İki tuşlu kahraman","description":"İki hareket, kağıt bir kahraman ve fener ışığıyla aydınlatılmış bir yol. Üç bölüm ve 24 aşamada aralığı oku, bekçileri kır ve kağıt tekerlekleri geri getir."},
-    "id": {"title":"Pahlawan Dua Tombol","description":"Dua langkah, pahlawan kertas dan jalur lampu latar. Baca jangkauan, mematahkan penjaga dan kembali kertas roda di tiga bab dan 24 tahap."},
+    "vi": {"title":"Hiệp sĩ hai phím","description":"Canh khoảng cách để đánh sang trái hoặc phải. Cùng hiệp sĩ giấy phá thế đỡ, áp sát và đánh bật chong chóng qua 24 màn trong ba chương."},
+    "tr": {"title":"İki tuşlu kahraman","description":"Mesafeyi kolla, sağa ya da sola vur. Kâğıt kahramanla üç bölümde savunmaları kır, rakibi takip et ve fırıldakları geri gönder. 24 feneri yak."},
+    "id": {"title":"Pahlawan Dua Tombol","description":"Perhatikan jarak dan serang ke kiri atau kanan. Bersama pendekar kertas, tembus kuda-kuda, kejar lawan, dan tangkis kincir kertas dalam 24 laga di tiga bab."},
     "zh-TW": {"title":"雙鍵小俠","description":"看準間距，左右出招。和紙偶小俠走過三章街巷，破架、追身、打回紙風輪，點亮二十四段燈火。"},
-    "ru": {"title":"Герой двух клавиш","description":"Два хода, бумажный герой и фонарем освещённая полоса. Читайте диапазоны, разбивайте защиты и возвращайте бумажные колеса в трех главах и 24 этапах."},
-    "it": {"title":"Eroe a due tasti","description":"Due mosse, un eroe di carta e una corsia illuminata da lanterne. Leggi la gamma, rompere le guardie e restituire ruote di carta in tre capitoli e 24 stadi."}
+    "ru": {"title":"Герой двух клавиш","description":"Следите за дистанцией и бейте влево или вправо. Пробивайте блоки, догоняйте соперников и отбивайте бумажные вертушки в 24 схватках трёх глав."},
+    "it": {"title":"Eroe a due tasti","description":"Calcola la distanza e colpisci a destra o a sinistra. Spezza le guardie, incalza gli avversari e respingi le girandole di carta in 24 scontri divisi in tre capitoli."}
   }
 }

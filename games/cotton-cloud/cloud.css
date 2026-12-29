@@ -5,7 +5,7 @@ body{margin:0;background:#fcf5e7;color:var(--ink);font:16px "Segoe UI","PingFang
 button,a{background:none;border:none;margin:0;padding:0;color:inherit;font:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;min-height:44px;min-width:44px;border-radius:18px;touch-action:manipulation;transition:transform .18s,background .2s}
 svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;flex:none}
 button:disabled{cursor:default;opacity:.38}
-@media(hover:hover){button:enabled:hover,a:hover{transform:translateY(-2px)}.tools button:enabled:hover,a:hover,#close:hover{background:#f3e6d0}}
+@media(hover:hover){button:enabled:hover,a:hover{filter:brightness(.96) saturate(1.12)}.tools button:enabled:hover,a:hover,#close:hover{background:#f3e6d0}}
 button:enabled:active,a:active{transform:scale(.94)}
 :focus-visible{outline:2px dashed var(--green);outline-offset:1px}
 header{margin:0 auto;max-width:1100px;width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
@@ -41,6 +41,13 @@ main{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justif
 #edit{background:#fff9ea;box-shadow:0 2px #dabd99;border:1px solid var(--edge)}
 dialog{margin:auto;padding:16px;border:1px solid var(--edge);border-radius:22px;background:var(--paper);color:inherit;box-shadow:0 8px 27px #6344192e;max-width:min(480px,95vw);width:95vw;max-height:92vh;max-height:92dvh;text-align:center;overscroll-behavior:contain}
 dialog::backdrop{background:#69554055}
+dialog[open]{display:grid;grid-template:"head" auto "note" auto "collection" auto "photos" minmax(0,1fr) "new" auto / minmax(0,1fr)}
+.head{grid-area:head}
+#note{grid-area:note}
+#collection{grid-area:collection}
+#photos,#empty{grid-area:photos}
+#photos{min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start;padding:3px;scroll-padding:4px}
+#new{grid-area:new;max-width:100%;text-wrap:balance}
 .head{display:flex;justify-content:space-between;align-items:center}
 dialog p{font-size:14px;line-height:1.45;margin:6px 0 12px;text-wrap:balance}
 #note:empty{display:none}
@@ -87,11 +94,25 @@ dialog p{font-size:14px;line-height:1.45;margin:6px 0 12px;text-wrap:balance}
  #controls{margin-bottom:0}
 }
 @media(min-aspect-ratio:13/10) and (min-width:540px) and (max-height:365px){
- body{padding-top:2px;padding-bottom:6px}
+ body{padding-top:max(2px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
  #steps button{height:38px;min-height:38px}
  #hint{font-size:13px}
  #info{margin-bottom:5px}
  #tray{padding:4px}
  #choices button{max-width:44px}
+}
+@media(min-width:500px) and (max-height:570px){
+ dialog[open]{
+  width:min(94vw,161dvh,710px);max-width:94vw;padding:8px 12px 12px;column-gap:12px;
+  grid-template:"head head" auto "collection photos" minmax(0,1fr) "note photos" auto "new photos" auto / minmax(0,2fr) minmax(0,3fr)
+ }
+ .head h2{font-size:18px}
+ #collection{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;align-self:center;min-height:0}
+ #collection canvas{width:min(100%,15dvh)}
+ #photos{gap:6px;align-self:center;max-height:100%}
+ #photos button{margin:0 0 3px}
+ #empty{align-self:center}
+ #note{font-size:13px;line-height:1.25;margin:6px 0}
+ #new{margin:6px auto 2px;padding-inline:12px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){button,a{transition:none}}

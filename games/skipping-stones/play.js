@@ -18,17 +18,16 @@
   const int=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max?n:0;
   function read(){
     let o;
-    try{o=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))}catch{}
+    try{o=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key))}catch{}
     if(!o||o.v!==1)o={};
     const badges=[];
     for(let i=0;i<24;i++){
       const b=Array.isArray(o.badges)&&int(o.badges[i],2);
-      if(!b)break;
-      badges.push(b);
+      if(b)badges[i]=b;
     }
     const best=free.map((_,i)=>({n:int(o.best?.[i]?.n,14),d:int(o.best?.[i]?.d,4000)}));
     const id=int(o.stone,2);
-    return {v:1,badges,best,stone:badges.length>=stones[id].unlock?id:0,
+    return {v:1,badges,best,stone:badges.filter(Boolean).length>=stones[id].unlock?id:0,
       level:int(o.level,Math.min(23,badges.length)),site:[-1,0,1,2].includes(o.site)?o.site:-1};
   }
   const save=read();
@@ -41,7 +40,7 @@
       save.best[i].d=Math.max(b.d,save.best[i].d);
       save.best[i].n=Math.max(b.n,save.best[i].n);
     });
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(save))}catch{}
+    try{(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key,JSON.stringify(save))}catch{}
   }
   let level, state, panel='', tip='', artReady=false, tick=0, raf=0, last=0;
   const playingFree=()=>save.site>=0;
@@ -293,9 +292,9 @@
   document.addEventListener('visibilitychange',()=>document.hidden?sleep():redraw());
   window.addEventListener('pagehide',sleep);
   window.addEventListener('pageshow',()=>{last=0;redraw()});
-  window.addEventListener('blur',()=>cancel());
+  window.addEventListener('blur',sleep);
   window.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&!panel){e.preventDefault();if(state.mode==='aim')reset();else open('pause')}
+    if(e.key==='Escape'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!panel){e.preventDefault();if(state.mode==='aim')reset();else open('pause')}
   });
   window.addEventListener('boopland:languagechange',()=>{hud();if(panel)open(panel);redraw()});
   reset();

@@ -7,6 +7,8 @@
   const $ = id => document.getElementById(id);
   const t = (key, values) => I.t(`klondike.${key}`, values);
   const SAVE_KEY = 'boopland-klondike-v1';
+  const storage = window.BooplandProgress({merge:mergeDays});
+  let sessionOnly=false;
   const symbols = ['♠', '♥', '♣', '♦'];
   const board = $('board');
   let elapsed = 0;
@@ -47,9 +49,9 @@
     $('message').textContent = t(key, values);
   }
   function storageIndicator() {
-    const label = t(storageOK ? 'saveOn' : 'saveOff');
+    const label = sessionOnly ? I.t('common.sessionOnly') : t(storageOK ? 'saveOn' : 'saveOff');
     $('save-state').setAttribute('aria-label', label);
-    $('save-state').classList.toggle('off', !storageOK);
+    $('save-state').classList.toggle('off', !storageOK || sessionOnly);
     $('save-state').title = label;
   }
   const G = window.PaperGuide, library = window.PaperDeals;
@@ -114,9 +116,30 @@
     selected=null;
     preview=null;
   }
-  function save() {
+  function mergeDays(next,other,before){
+    if(other.format!==1)return;
+    const day=G.day();
+    const peer=other.edition?.kind==='daily' ? other : other.slots?.daily;
+    if(peer?.edition?.day!==day || next.edition.kind!=='daily' || next.edition.day===day)return;
+    if(!readGame(peer))return;
+    // The two dates share one daily slot. Keep the newer game and add any late victory.
+    const combined=readStats(other.stats), previous=readStats(before.stats);
+    for(const draw of [1,3]){
+      const row=combined[draw], local=next.stats[draw];
+      for(const key of ['wins','solo','closed'])row[key]+=Math.max(0,local[key]-previous[draw][key]);
+      for(const key of ['least','fast'])if(local[key])row[key]=Math.min(row[key]||Infinity,local[key]);
+      const id=draw+'/'+next.edition.day;
+      if(next.stats.daily[id])combined.daily[id]=Math.min(combined.daily[id]||Infinity,next.stats.daily[id]);
+    }
+    for(const key of ['game','elapsed','edition','branch','attempt','journey','slots'])next[key]=other[key];
+    next.stats=combined;
+    sessionOnly=true;
+  }
+  function save(checkpoint = false) {
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify({format:1,...snapshot(),journey,slots,stats}));
+      if (checkpoint && storage.canCheckpoint?.(SAVE_KEY) === false) return;
+      sessionOnly=false;
+      storage.setItem(SAVE_KEY, JSON.stringify({format:1,...snapshot(),journey,slots,stats}));
       storageOK=true;
     } catch { storageOK=false; }
     storageIndicator();
@@ -124,19 +147,25 @@
   function restore() {
     loadGame(snapshot());
     try {
-      const raw=localStorage.getItem(SAVE_KEY);
+      const raw=storage.getItem(SAVE_KEY);
       if(!raw) { showMessage('intro'); return; }
       if(raw.length>4200000) throw Error();
       const data=JSON.parse(raw);
-      const loaded=data?.format===1 && readGame(data);
-      if(!loaded || !bounded(data.journey) || data.journey>2) throw Error();
+      if(data?.format!==1) throw Error();
       stats=readStats(data.stats);
+      if(bounded(data.journey) && data.journey<=2) journey=data.journey;
+      const loaded=readGame(data);
       for(const kind of slotNames) {
         const slot=readGame(data.slots?.[kind]);
-        if(slot && slot.edition.kind===kind && kind!==loaded.edition.kind) slots[kind]=slot;
+        if(slot && slot.edition.kind===kind && kind!==loaded?.edition.kind) slots[kind]=slot;
       }
-      loadGame(loaded);
-      journey=data.journey;
+      // A damaged active board must not erase parked games or lifetime results.
+      if(!loaded) {
+        const spare=Object.keys(slots)[0];
+        if(!spare) throw Error();
+        loadGame(slots[spare]);
+        delete slots[spare];
+      } else loadGame(loaded);
       showMessage('restored');
     } catch {
       try { localStorage.getItem(SAVE_KEY); } catch { storageOK=false; }
@@ -206,12 +235,22 @@
     board.append(button);
     return button;
   }
-  function label(text, x, y, width, height, foundation = false) {
+  function label(text, x, y, width, height, foundation = false, growRight = false) {
     const span = document.createElement('span');
     span.className = foundation ? 'pile-label foundation-label' : 'pile-label';
     span.setAttribute('aria-hidden', 'true');
     span.textContent = text;
     Object.assign(span.style, { left: `${x}px`, top: `${y}px`, width: `${width}px`, height: `${height}px` });
+    // On tall tables the space to the right of the waste is unused.
+    // On short tables its label is centred above a separate row.
+    if (!foundation) {
+      span.style.minWidth = span.style.width;
+      span.style.width = 'max-content';
+      if (!growRight) {
+        span.style.left = (x + width / 2) + 'px';
+        span.style.translate = '-50% 0';
+      }
+    }
     board.append(span);
   }
 
@@ -308,7 +347,7 @@
     const wasteY = sideways ? secondY : firstY;
     const stockWidth = cw * (1 + extra);
     label(t('stock'), start, offset, stockWidth, labelHeight);
-    label(t('waste'), wasteX, wasteY - labelHeight, stockWidth, labelHeight);
+    label(t('waste'), wasteX, wasteY - labelHeight, stockWidth, labelHeight, false, !sideways);
     const stockLabel = s.stock.length ? t('stockDraw', { count: Math.min(s.draw, s.stock.length), left: s.stock.length }) : s.waste.length ? t('stockRecycle') : t('stockEmpty');
     const stock = makeButton(`pile stock${s.stock.length ? '' : ' empty'}`, stockLabel, start, firstY, { action: 'draw' });
     stock.disabled = s.status !== 'playing' || (!s.stock.length && !s.waste.length);
@@ -641,9 +680,10 @@
     });
   }
   board.addEventListener('pointerdown',event=>{
+    if(!event.isPrimary || event.button!==0 || drag) return;
     suppressClick=false;
     const el=event.target.closest('[data-from]');
-    if(!event.isPrimary || event.button!==0 || !el || el.disabled || preview) return;
+    if(!el || el.disabled || preview) return;
     drag={id:event.pointerId,from:JSON.parse(el.dataset.from),el,x:event.clientX,y:event.clientY};
   });
   document.addEventListener('pointermove',event=>{
@@ -692,7 +732,12 @@
     endDrag();
     cancelSelection();
   }
-  document.addEventListener('pointercancel',abortDrag);
+  document.addEventListener('pointercancel',event=>{
+    if (drag?.id===event.pointerId) abortDrag();
+  });
+  document.addEventListener('lostpointercapture',event=>{
+    if(drag?.packet && drag.id===event.pointerId && (event.target===drag.el || event.target===document)) abortDrag();
+  });
   window.addEventListener('blur',abortDrag);
   window.addEventListener('resize',abortDrag);
 
@@ -873,7 +918,7 @@
   $('library').onclick=()=>{ book(); openDialog('book-dialog'); };
   $('records').onclick=$('stats').onclick=()=>{showStats();openDialog('stats-dialog');};
   $('review').onclick=()=>{paths();openDialog('paths-dialog');};
-  $('pause').onclick=()=>{ $('pause-detail').textContent=detail()+' · '+clockText();openDialog('pause-dialog');save(); };
+  $('pause').onclick=()=>{ $('pause-detail').textContent=detail()+' · '+clockText();openDialog('pause-dialog');save(true); };
   $('result-undo').onclick=undo;
   $('again').onclick=$('retry').onclick=retry;
   $('giveup').onclick=()=>openDialog('giveup-dialog');
@@ -924,6 +969,7 @@
     candidates[0]?.el.focus({ preventScroll: true });
   });
 
+  window.BooplandDay?.onChange(()=>{if($('new-dialog').open)fillMenu();});
   window.addEventListener('boopland:languagechange', () => {
     if(preview) { frame(Number($('scrub').value)); return; }
     if(tipLevel) hint(tipLevel);
@@ -946,11 +992,11 @@
     if (!preview && !document.hidden && !document.querySelector('dialog[open]') && state().status === 'playing' && state().moves > 0) {
       elapsed += delta;
       $('timer').textContent = clockText();
-      if (elapsed - lastSavedSecond >= 15) { save(); lastSavedSecond = elapsed; }
+      if (elapsed - lastSavedSecond >= 15) { save(true); lastSavedSecond = elapsed; }
     }
   }, 250);
-  document.addEventListener('visibilitychange', () => { lastTick = performance.now(); if (document.hidden) save(); });
-  window.addEventListener('pagehide', save);
+  document.addEventListener('visibilitychange', () => { lastTick = performance.now(); if (document.hidden) save(true); });
+  window.addEventListener('pagehide', ()=>save(true));
   restore();
   render();
   save();

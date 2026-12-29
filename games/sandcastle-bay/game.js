@@ -1,6 +1,23 @@
 (() => {
   'use strict';
   const E=Bay, {t}=BooplandI18n, $=id=>document.getElementById(id);
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    merge(next,other,before,slots){
+      function unpack(value){
+        if(typeof value.data!=='string'||value.data.length>1500000||checksum(value.data)!==value.hash)return {};
+        try{return JSON.parse(value.data)||{}}catch{return {}}
+      }
+      const own=unpack(next),latest=unpack(other),old=unpack(before);
+      if(!Array.isArray(own.best)||!Array.isArray(latest.best))return;
+      own.best.forEach((n,i)=>{
+        if(integer(latest.best[i],2000))own.best[i]=Math.max(n,latest.best[i]);
+      });
+      slots(own.slots,latest.slots,old.slots);
+      next.data=JSON.stringify(own);
+      next.hash=checksum(next.data);
+    }
+  });
   const modal=document.querySelector('dialog'),canvas=$('map'),KEY='boopland:sandcastle-bay:v1';
   const copy=o=>JSON.parse(JSON.stringify(o));
   const paths={
@@ -20,7 +37,12 @@
   for(const k of ['pause','undo','reset'])$(k).innerHTML=icon(k);
   const db={id:0,best:Array(24).fill(0),slots:{},speed:1};
   let slot,s,f,preview,mode='',hover=-1,stroke=null,effect,notice,tool=0,last=0,acc=0,dirty=true,available=true,ready=false;
-  const mark=()=>dirty=true;
+  let raf=0,idle=0;
+  function wake(){
+    clearTimeout(idle);
+    if(ready&&!raf&&!document.hidden)raf=requestAnimationFrame(animate);
+  }
+  function mark(){dirty=true;wake()}
   const checksum=data=>{
     let h=2166136261;
     for(let i=0;i<data.length;i++)h=Math.imul(h^data.charCodeAt(i),16777619);
@@ -29,7 +51,7 @@
   const integer=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
   function read(){
     let raw;
-    try{raw=(window.BooplandFeed?.storage ?? localStorage).getItem(KEY)}catch{available=false}
+    try{raw=(window.BooplandFeed?.storage ?? localProgress).getItem(KEY)}catch{available=false}
     try{
       if(!raw||raw.length>1500000)return;
       const {data,hash}=JSON.parse(raw);
@@ -53,11 +75,12 @@
     }catch{/* A corrupt entry never blocks play. */}
   }
   function save(){
-    if(!available)return;
     if(f)slot.tick=f.t;
     try{
       const data=JSON.stringify(db);
-      (window.BooplandFeed?.storage ?? localStorage).setItem(KEY,JSON.stringify({data,hash:checksum(data)}));
+      (window.BooplandFeed?.storage ?? localProgress).setItem(KEY,JSON.stringify({data,hash:checksum(data)}));
+      available=true;
+      if(notice?.[0]==='nosave')notice=null;
     }catch{available=false;notice=['nosave'];tip()}
   }
   function replay(){
@@ -167,7 +190,7 @@
   canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{if(stroke?.id===e.pointerId)endStroke()};
   canvas.onkeydown=e=>{
     const step={ArrowUp:-11,ArrowDown:11,ArrowLeft:-1,ArrowRight:1}[e.key];
-    if(f||mode||E.result(s))return;
+    if(f||mode||E.result(s)||e.altKey||e.ctrlKey||e.metaKey)return;
     if(step){
       e.preventDefault();
       if(hover<0)hover=60;
@@ -265,8 +288,8 @@
       if(win)option(s.id===23?'levels':'next',()=>s.id===23?show('levels'):enter(s.id+1),true);
       else option('retry',()=>{slot.tick=0;slot.moves=[];enter(s.id)},true);
     }
-    content.scrollTop=0;
     if(!modal.open)modal.showModal();
+    content.scrollTop=0;
     mark();
   }
   $('close').onclick=close;
@@ -275,24 +298,27 @@
   $('front').onclick=()=>{preview=null;sync();show('sandbox')};
   addEventListener('keydown',e=>{
     if(mode||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
-    if(e.key==='Escape')$('pause').click();
+    if(e.key==='Escape'){e.preventDefault();$('pause').click()}
     else if(e.key==='z')$('undo').click();
     else if(e.key==='p')$('preview').click();
     else if(/^[1-6]$/.test(e.key))select(+e.key-1);
   });
   addEventListener('boopland:languagechange',()=>{sync();if(mode)show(mode)});
   addEventListener('pagehide',()=>{endStroke();save()});
+  function suspend(){endStroke();if(f&&!mode)show('pause');save()}
+  addEventListener('blur',()=>{if(stroke||(f&&!mode))suspend()});
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){endStroke();if(f&&!mode)show('pause');save()}
+    if(document.hidden)suspend();
     last=performance.now();mark();
   });
   new ResizeObserver(mark).observe(canvas);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   let painted=0;
+  motion.addEventListener('change',mark);
   function animate(now){
     if(!document.hidden){
       if(f&&!mode){
-        acc+=Math.min(100,now-last)*db.speed;
+        acc+=Math.min(100,Math.max(0,now-last))*db.speed;
         if(acc>=25){
           while(acc>=25&&f){acc-=25;E.step(f);if(f.t===E.T)finish()}
           life();mark();
@@ -302,8 +328,11 @@
         BayPaint.draw(s,f,preview,hover,tool,effect,now);painted=now;dirty=false;
       }
     }
-    last=now;requestAnimationFrame(animate);
+    last=now;raf=0;
+    if(mode||document.hidden)return;
+    if(f||(!motion.matches&&effect&&now-effect.time<450))wake();
+    else if(!motion.matches)idle=setTimeout(wake,80);
   }
   read();enter(window.BooplandFeed?.pick(db.best.length) ?? db.id);
-  BayPaint.ready.then(()=>{ready=true;requestAnimationFrame(animate)}).catch(()=>{});
+  BayPaint.ready.then(()=>{ready=true;wake()}).catch(()=>{});
 })();

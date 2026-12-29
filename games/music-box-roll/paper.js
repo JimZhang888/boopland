@@ -71,7 +71,7 @@
   // All history entries are scoped to this 6×6 paper. Validate saved moves by
   // replaying legal punches, including undo branches, before restoring a card.
   function read() {
-    try {return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)) || {}}
+    try {return JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key)) || {}}
     catch {return {}}
   }
   const raw=read();
@@ -129,7 +129,7 @@
   let shape=level.shapes[0];
   function save() {
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({mode,custom:custom?{art:custom.art,name:custom.name,start:hex(level.start),run}:null,index,runs,stars,album,sketch,pos}));
+      (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key,JSON.stringify({mode,custom:custom?{art:custom.art,name:custom.name,start:hex(level.start),run}:null,index,runs,stars,album,sketch,pos}));
       $('volatile').hidden=true;
     } catch { $('volatile').hidden=false; }
   }
@@ -306,6 +306,7 @@
     b.append(node('i'));
     b.onfocus=()=>{focus=i;squares.forEach((sq,j)=>sq.tabIndex=j===i?0:-1)};
     b.onkeydown=e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey)return;
       const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-6,ArrowDown:6}[e.key];
       if(!step) return;
       e.preventDefault();
@@ -360,7 +361,12 @@
     pointer=hover=null;
     if(mode!=='box') paint();
   }
-  board.onlostpointercapture=board.onpointercancel=abort;
+  board.onlostpointercapture=e=>{
+    if(e.target===board && pointer?.id===e.pointerId) abort();
+  };
+  board.onpointercancel=e=>{
+    if(pointer?.id===e.pointerId) abort();
+  };
   board.onpointerup=e=>{
     if(pointer?.id!==e.pointerId)return;
     const i=hitTest(e);
@@ -593,6 +599,7 @@
     if(!album.length) {
       body.append(art('pen'),node('p','',t('archive')));
     }
+    if(window.BooplandFeed) body.append(node('p','',window.BooplandFeed.saveNote));
     const list=node('div','list');
     for(const entry of [...album].sort((a,b)=>Number(b.star)-Number(a.star))) {
       const item=node('div','saved');
@@ -655,13 +662,14 @@
   document.addEventListener('keydown',e=>{
     if(mode==='box'||pad.open||e.repeat)return;
     const k=e.key.toLowerCase();
-    if((e.ctrlKey||e.metaKey)&&['y','z'].includes(k)) {
+    if(!e.altKey&&(e.ctrlKey||e.metaKey)&&['y','z'].includes(k)) {
       e.preventDefault();
       travel(k==='y'||e.shiftKey?1:-1);
     } else if(!designing() && /^[1-4]$/.test(e.key) && !e.altKey && !e.ctrlKey && !e.metaKey) {
       const choice=$('toolsRow').children[Number(e.key)-1];
       choice?.click();
     } else if(e.key==='Escape') {
+      e.preventDefault();
       if(pointer) abort();
       else if(designing()&&selected!=='draw') pickTool('draw');
       else pause();

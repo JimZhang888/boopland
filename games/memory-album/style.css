@@ -367,6 +367,7 @@ dialog footer button { flex:1 }
 @media(max-width:460px) {
   #journey svg,#daily svg,#shelf svg { display:none }
   #journey,#daily,#shelf { padding-inline:3px; flex:1; font-size:13px }
+  :lang(it) #daily { flex-grow:1.4 }
 }
 @media(max-width:730px) and (min-height:500px) {
   .desk { gap:4px; grid-template-rows:44px minmax(0,1fr); padding-top:max(3px,env(safe-area-inset-top)); padding-bottom:max(9px,env(safe-area-inset-bottom)) }
@@ -455,7 +456,7 @@ body { min-height:100vh; min-height:100dvh; display:flow-root }
 
 @media(max-height:385px) and (min-aspect-ratio:7/6) and (max-width:660px) {
  .setup #new svg { display:none }
- .setup #new,.setup #free {padding-inline:2px; font-size:12px; overflow-wrap:anywhere}
+ .setup #new,.setup #free {padding-inline:2px; font-size:12px; white-space:normal; overflow-wrap:anywhere}
 }
 @media(min-width:1051px) and (min-height:666px) {
  .foot { min-height:70px }
@@ -469,3 +470,10 @@ body .left-page h1:lang(zh-CN) { font-family:'KaiTi','STKaiti','Kaiti SC',serif 
 .trace small { position:absolute; font-size:10px; left:2px; top:1px }
 .trace .hit { border:2px solid #628353; background:#ecf3e0 }
 .trace .missed { border:2px solid #ab5836; background:#ffe7cd }
+
+/* Short replays fit one row. Longer histories still pan to the selected turn. */
+.timeline:not(:has(:nth-child(7))) button { flex:0 1 44px; min-width:36px; padding-inline:1px; }
+@media (min-width: 1051px) and (min-height: 666px) {
+  .setup #new:is(:lang(ru), :lang(pt-BR), :lang(id)) { flex-basis: auto; padding-inline: 4px; }
+  .setup #new:is(:lang(ru), :lang(pt-BR), :lang(id)) svg { display: none; }
+}

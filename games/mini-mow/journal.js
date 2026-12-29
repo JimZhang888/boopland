@@ -1,13 +1,14 @@
 (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const prefix='boopland-mini-mow-';
   const read = key => {
-    try { return JSON.parse(localStorage.getItem(prefix+key)); } catch { return null; }
+    try { return JSON.parse(pageStorage().getItem(prefix+key)); } catch { return null; }
   };
   function write(key,value) {
     try {
-      if(value===null) localStorage.removeItem(prefix+key);
-      else localStorage.setItem(prefix+key, JSON.stringify(value));
+      if(value===null) pageStorage().removeItem(prefix+key);
+      else pageStorage().setItem(prefix+key, JSON.stringify(value));
       return true;
     } catch { return false; }
   }

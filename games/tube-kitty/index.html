@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="tube-kitty.title">隧道滑板猫</title>
-<script src="../../game-loader.js?v=2" data-scripts="7" data-random-start></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="8" data-random-start></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=688f7e0910f7">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
  <defs>
   <symbol id="backIcon" viewBox="0 0 24 24"><path d="M9.5 5 3 12 10 19M3 12Q12 11.4 21 12"/></symbol>
@@ -52,29 +52,30 @@
     <button id="ghost"><svg><use href="#ghostIcon"/></svg><span id="best"></span></button>
     <div class="readouts"><span id="speed"></span><span id="margin" hidden></span></div>
    </div>
-   <div class="track"><canvas id="tube" width="900" height="900" data-i18n-label="tube-kitty.play"></canvas></div>
+   <div class="track"><canvas id="tube" width="900" height="900" data-i18n-label="tube-kitty.play" data-drag-input="pointer"></canvas></div>
    <div class="turns">
     <small id="steerTip" data-i18n="tube-kitty.steer">按住绕壁</small>
     <div>
-     <button class="action turn" id="left" data-i18n-label="tube-kitty.left"><svg><use href="#leftIcon"/></svg></button>
-     <button class="action turn" id="right" data-i18n-label="tube-kitty.right"><svg><use href="#leftIcon"/></svg></button>
+     <button class="action turn" id="left" data-drag-input="pointer" data-i18n-label="tube-kitty.left"><svg><use href="#leftIcon"/></svg></button>
+     <button class="action turn" id="right" data-drag-input="pointer" data-i18n-label="tube-kitty.right"><svg><use href="#leftIcon"/></svg></button>
     </div>
    </div>
    <div id="tip" role="status"></div>
    <div class="launch">
     <small id="flipTip"></small>
-    <button id="jump" class="action primary"><svg><use href="#goIcon"/></svg><span></span></button>
+    <button id="jump" data-drag-input="pointer" class="action primary"><svg><use href="#goIcon"/></svg><span></span></button>
    </div>
   </div>
-  <div class="overlay" hidden><section role="dialog" aria-labelledby="subject" id="card"></section></div>
+  <div class="overlay" hidden><section role="dialog" aria-labelledby="subject" id="card" tabindex="-1"></section></div>
  </main>
 </div>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="words.js?v=cfb23be6bdc2"></script>
 <script src="tracks.js"></script>
 <script src="ride.js"></script>
 <script src="kitten.js"></script>
 <script src="tunnel.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=5771d5d4bb8c"></script>
 </body>
 </html>

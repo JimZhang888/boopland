@@ -239,6 +239,7 @@
       }
     }
     const game = {
+      staticStart: true,
       left: 48,
       feat: 0,
       down: aim,
@@ -272,15 +273,16 @@
         }
         const radius = street ? 23 + (stuck.length - 32) * 3.1 : 19 + stuck.length * 1.52;
         ball.r += (radius - ball.r) * dt * 8;
-        const dx = target ? target.x - ball.x : 0,
-          dy = target ? target.y - ball.y : 0,
+        // Reaching a wall also ends the roll when the finger is beyond the ball’s travel limit.
+        const pad = 0.74 * ball.r;
+        const dx = target ? clamp(target.x, 22 + pad, 398 - pad) - ball.x : 0,
+          dy = target ? clamp(target.y, 45 + pad, 494 - pad) - ball.y : 0,
           d = Math.hypot(dx, dy);
         const speed = Math.min(290 + stuck.length * 2, d * 11);
         const u = d ? speed / d : 0;
         ball.vx += (dx * u - ball.vx) * dt * 19;
         ball.vy += (dy * u - ball.vy) * dt * 19;
         const old = ball.x;
-        const pad = 0.74 * ball.r;
         ball.x = clamp(ball.x + ball.vx * dt, 22 + pad, 398 - pad);
         ball.y = clamp(ball.y + ball.vy * dt, 45 + pad, 494 - pad);
         ball.angle += (ball.x - old + ball.vy * dt * 0.6) / ball.r;

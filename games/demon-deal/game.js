@@ -1,5 +1,13 @@
 Folio(
-  { art: 'hero king knife sword shield star potion', icon: 'king', h: 684, max: true },
+  {
+    art: 'hero king knife sword shield star potion', icon: 'king', h: 684, max: true,
+    accepts(data, level, { list, point, index }) {
+      const hand = (s) => point(s?.hp) && list(s.deck, (k) => index(k, 5)) &&
+        Number.isInteger(s.round) && Array.isArray(s.boost) && s.pattern === level[2] &&
+        (!s.last || (point(s.last.cards) && point(s.last.delta) && point(s.last.hits)));
+      return list(data.stack, hand) && data.stack.length > 0 && index((data.sel ?? -1) + 1, 4);
+    },
+  },
   (F, l, index, data) => {
     const {
       c,
@@ -196,6 +204,20 @@ Folio(
       );
     }
     return {
+      keys: [['← → · 1–3', 'chooseKey'], ['Enter', 'take']],
+      key(code, { confirm, digit }) {
+        if (ended()) return;
+        if (digit && digit <= 3) sel = digit - 1;
+        else if (code === 'ArrowLeft' || code === 'ArrowRight')
+          sel = sel < 0 ? (code === 'ArrowLeft' ? 2 : 0) : F.choose(code, sel, 3, 1);
+        else if (confirm) {
+          if (sel >= 0) play();
+          else sel = hint >= 0 && hint != null ? hint : 0;
+        } else if (code === 'Escape') sel = -1;
+        else return false;
+        return true;
+      },
+      inProgress: () => stack.length > 1 || sel >= 0,
       save: () => ({ stack, sel }),
       draw: drawBoard,
       up,

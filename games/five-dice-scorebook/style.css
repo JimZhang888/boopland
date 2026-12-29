@@ -78,7 +78,7 @@ h2 { font-weight: 600; font-size: 25px; line-height: 1.15; }.book-head .icon { c
 .result { display: grid; justify-items: center; gap: 3px; text-align: center; z-index: 1; }
 .result-cup { width: 44px; height: 44px; color: #80683a; }.result strong { font: 600 clamp(18px,2vw,25px) var(--hand); }
 .result b { font: 600 clamp(36px,5vw,64px)/1 var(--hand); }.result span { font-size: 13px; }
-dialog { width: min(390px,calc(100% - 26px)); max-height: calc(100dvh - 28px); overflow: auto; padding: 18px 20px 22px; color: var(--ink); border: 1.5px solid #7c8874; border-radius: 8px 13px 8px 6px; background: #fffbec url('paper.svg'); box-shadow: 2px 4px 0 #7c806966; }
+dialog { width: min(390px,calc(100% - 26px)); max-height: calc(100dvh - max(28px,env(safe-area-inset-top) + env(safe-area-inset-bottom))); overflow: auto; padding: 18px 20px 22px; color: var(--ink); border: 1.5px solid #7c8874; border-radius: 8px 13px 8px 6px; background: #fffbec url('paper.svg'); box-shadow: 2px 4px 0 #7c806966; }
 dialog::backdrop { background: #3f4a3f58; }.dialog-head { border-bottom: 1px solid var(--rule); gap: 8px; }.dialog-head h2 { font-size: 23px; }.icon-button { border: 0; background: none; width: 44px; height: 44px; display: grid; place-items: center; flex: none; }
 dialog ol { padding-inline-start: 22px; font-size: 15px; line-height: 1.55; }dialog li+li { margin-top: 8px; }#got-it { width: 100%; }
 #rule { font-size: 16px; padding: 16px 0 10px; }.modal-dice { display: flex; gap: 5px; padding-bottom: 19px; }.modal-dice svg { width: min(16%,48px); height: auto; }
@@ -159,7 +159,7 @@ h1 { font-size:clamp(25px,3.2vw,42px); }
 .line.locked:not(.omitted) .line-name { color:#795033; }
 button:active:enabled { translate:0 1px; }
 button:focus-visible { z-index:2; }
-dialog { width:min(480px,calc(100% - 20px)); padding:0 20px 18px; max-width:calc(100vw - 18px); max-height:calc(100dvh - 20px); overscroll-behavior:contain; }
+dialog { width:min(480px,calc(100% - 20px)); padding:0 20px 18px; max-width:calc(100vw - 18px); max-height:calc(100dvh - max(20px,env(safe-area-inset-top) + env(safe-area-inset-bottom))); overscroll-behavior:contain; }
 .dialog-head { position:sticky; background:url("../../assets/game-grain.svg"),var(--folio); top:0; padding-top:6px; z-index:4; }
 #body { padding-top:10px; font-size:15px; line-height:1.45; }
 #body p { margin:7px 0 11px; }
@@ -216,9 +216,9 @@ dialog { width:min(480px,calc(100% - 20px)); padding:0 20px 18px; max-width:calc
   .best { padding:3px 5px; min-height:31px; font-size:11px; gap:3px; }
   .best b { font-size:16px; }
   #modes { min-height:38px; font-size:13px; padding:4px 7px; gap:4px; }
-  .desk { grid-template-columns:minmax(0,1fr); gap:17px; }
-  .tray { padding:10px 12px 12px; }
-  .field { min-height:clamp(74px,11.5dvh,124px); }
+  .desk { grid-template-columns:minmax(0,1fr); gap:max(10px,calc(17px - env(safe-area-inset-bottom))); }
+  .tray { padding:max(6px,calc(10px - env(safe-area-inset-bottom) * .12)) 12px max(8px,calc(12px - env(safe-area-inset-bottom) * .12)); }
+  .field { min-height:clamp(74px,calc(11.5dvh - env(safe-area-inset-bottom)),124px); }
   .dice { display:flex; gap:4px; max-width:450px; justify-content:space-evenly; }
   .die { width:18%; padding:1px; max-width:clamp(50px,8dvh,77px); }
   .keep-label { font-size:10px; padding:1px 3px; }
@@ -326,7 +326,7 @@ dialog { width:min(480px,calc(100% - 20px)); padding:0 20px 18px; max-width:calc
   .tray .die[aria-pressed=true] .keep-label { padding:1px; width:19px; height:19px; line-height:15px; border-radius:50%; font-size:13px; }
 }
 @media (max-width:700px) and (orientation:portrait) {
-  .line { min-height:clamp(44px,5.35dvh,59px); }
+  .line { min-height:clamp(44px,calc(5.35dvh - env(safe-area-inset-top)*.05),59px); }
   .mast { padding:4px 0 9px; }
   .book { padding-block:11px 4px; }
   .tray-foot p { margin:4px 0; }
@@ -356,3 +356,5 @@ summary { cursor:pointer; padding:10px 4px; min-height:44px; font-weight:650; co
 .order { background:#f6ecd5; border-radius:6px; padding:0 8px; margin-bottom:9px; }
 .order>div { display:grid; grid-template-columns:15px 1fr 16px 1fr; gap:4px; align-items:center; padding:5px 0; border-top:1px dashed var(--pencil-edge); font-size:13px; }
 .swap { color:#823a23; font-weight:650; }
+:root:lang(vi) { --hand:"Palatino Linotype","Times New Roman",serif; }
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }

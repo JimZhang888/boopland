@@ -204,8 +204,21 @@ let succeeded=false;
   while(!battle.result){attack=E.legalActions(battle).find(a=>a.type==='attack');if(attack)break;battle=E.runAI(battle,0);if(!battle.result)battle=E.endTurn(battle).state;}
   assert(attack,'a legal campaign reaches combat');const battleFile=path.join(out,'fixture-combat.json');fs.writeFileSync(battleFile,E.serialize(battle));await importState(battleFile);await tile(battle.units.find(u=>u.id===attack.unit).tile);await tile(attack.to);assert(await evaluate(()=>!!document.querySelector('#attack-confirm')));await click('#attack-confirm');assert.deepEqual(await snapshot(),E.act(battle,attack).state);report.checks.push('Real map target selection, deterministic damage preview and confirmed combat match the pure engine');
   const winFile=path.join(out,'fixture-victory.json');fs.writeFileSync(winFile,E.serialize(fixture(30,0,'science')));await importState(winFile);await screen('late-campaign-1280x720.png');report.screenshots.push('late-campaign-1280x720.png');
-  for(const lang of Object.keys(L)){await evaluate(lang=>window.BooplandI18n.setLanguage(lang,false),lang);for(const [w,h] of [[320,568],[568,320]]){await resize(w,h);const r=await bounds();assert(r.scrollWidth<=w+1&&r.scrollHeight<=h+1,lang+' late campaign page overflow');assert(r.inspectorOverflow<=2,lang+' late campaign panel overflow');}}
-  await evaluate(()=>window.BooplandI18n.setLanguage('zh-CN',false));await resize(1280,720);report.checks.push('16 additional late-campaign layouts cover large resources and advanced project labels in every language');
+  for(const lang of Object.keys(L)){
+    await evaluate(lang=>window.BooplandI18n.setLanguage(lang,false),lang);
+    for(const [w,h] of [[320,568],[390,844],[568,320],[844,390]]){
+      await resize(w,h);
+      const r=await bounds(), label=lang+' '+w+'×'+h+' late campaign';
+      assert(r.scrollWidth<=w+1&&r.scrollHeight<=h+1,label+' page overflow');
+      assert(r.inspectorOverflow<=2,label+' panel overflow');
+      assert(await evaluate(()=>{
+        const meter=document.querySelector('#research .meter').getBoundingClientRect();
+        const name=document.querySelector('#research-name').getBoundingClientRect();
+        return name.height>0&&meter.width>0&&meter.top>=name.bottom+1;
+      }),label+' research label overlaps its meter');
+    }
+  }
+  await evaluate(()=>window.BooplandI18n.setLanguage('zh-CN',false));await resize(1280,720);report.checks.push('Late-campaign layouts cover large resources, research meters and advanced project labels in every language');
   await click('#end-turn');await waitFor(()=>!!window.PocketCivGame.snapshot().result,'science victory');assert.equal(await evaluate(()=>document.querySelector('#dialog-title').textContent),L['zh-CN'].win);await screen('science-victory.png');report.screenshots.push('science-victory.png');
   await click('#dialog-body .button-row button');await click('#confirm-restart');assert.equal((await snapshot()).turn,1);assert.equal((await snapshot()).seed,30);assert.equal((await snapshot()).result,null);
   const old=await snapshot();await click('#menu');await click('#menu-newGame');assert.deepEqual(await snapshot(),old);assert.notEqual(await evaluate(()=>Number(document.querySelector('#setup-seed').value)),old.seed);await click('#start-game');if(await evaluate(()=>!!document.querySelector('#confirm-new')))await click('#confirm-new');assert.notEqual((await snapshot()).seed,old.seed);assert.equal((await snapshot()).turn,1);report.checks.push('New island proposes a distinct seed and leaves the current game untouched until starting');

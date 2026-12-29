@@ -84,7 +84,7 @@ body.fly #mode{display:none}
 .grid button span{grid-column:1/3;line-height:1.05;font-size:13px;color:#a0561e}
 .grid button.selected{border:2px solid #427453;background:#dceacb}
 @media(hover:hover){
- .nav:hover:not(:disabled),#routes:hover,.grid button:hover,#actions button:hover,.switch button:hover,#go:hover{filter:brightness(.95);transform:translateY(-1px)}
+ .nav:hover:not(:disabled),#routes:hover,.grid button:hover,#actions button:hover,.switch button:hover,#go:hover{filter:brightness(.95);}
  .nav:hover:not(:disabled){background:#ebe7d3}
 }
 @media(max-width:840px){
@@ -187,4 +187,4 @@ body.fly #mode{display:none}
 .flags button{padding:0 10px;border-radius:12px;background:#ece9d2;border:1px solid #ccc7ad;font-size:13px;gap:3px}
 .flags svg{width:17px;height:17px}
 .flags button.selected{border-color:#43694d;color:#315639;background:#e1e9cf}
-
+:root:lang(vi) { --serif: "Palatino Linotype", "Times New Roman", serif; }

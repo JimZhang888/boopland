@@ -7,7 +7,9 @@
   const popup=$('popup'), ctx=$('game').getContext('2d');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const key='boopland.pond-steps.v1';
-  function read(){try{return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))||{}}catch{return {}}}
+  if(!window.BooplandProgress)return;
+  const progress=window.BooplandFeed?.storage ?? window.BooplandProgress({settings:{hat:[-1,0,1,2,3,4,5]}});
+  function read(){try{return JSON.parse(progress.getItem(key))||{}}catch{return {}}}
   const saved=read();
   const marks=PONDS.map((_,i)=>[1,2].includes(saved.marks?.[i])?saved.marks[i]:0);
   const cleared=()=>marks.filter(Boolean).length;
@@ -19,11 +21,14 @@
   let message='', target=-1, rewind=0, hover=-1, wobble=-1, face=1;
   let resetCue, action, lastFrame=0, frameId, width,height,dx,dy,r,points,wonAt=0;
   const cells=[];
-  function save(){
+  function readMarks(){
+    const other=read();
+    marks.forEach((v,i)=>{if([1,2].includes(other.marks?.[i]))marks[i]=Math.max(v,other.marks[i])});
+  }
+  function save(setting){
     try{
-      const other=read();
-      marks.forEach((v,i)=>{if([1,2].includes(other.marks?.[i]))marks[i]=Math.max(v,other.marks[i])});
-      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({level,marks,hat,sound,assisted:win?false:assisted,path:win?[]:history.map(step=>step.to)}))
+      readMarks();
+      progress.setItem(key,JSON.stringify({level,marks,hat,sound,assisted:win?false:assisted,path:win?[]:history.map(step=>step.to)}),setting)
     }catch{}
   }
   function tone(hz,end,length=.15,delay=0,volume=.05){
@@ -144,7 +149,7 @@
     const d=Math.abs(dir||((to-from)/state.w));
     const portal=to!==state.pos;
     action={from,to,before,portal,time:performance.now(),duration:reduced.matches?0:235+Math.min(d,4)*42};
-    win=original[to]==='F';
+    win=original[to]==='F';schedule();
     if(win){
       wonAt=action.time+action.duration;
       newlyWon=!marks[level];gift=newlyWon&&flowers(pack)===5;
@@ -322,9 +327,10 @@
     for(const s of popup.querySelectorAll('section'))s.hidden=s.id!==page;
     $('caption').textContent=t(heading);
     if(!popup.open)popup.showModal();
-    popup.scrollTop=0
+    popup.querySelector('section:not([hidden])').scrollTop=0
   }
   function album(){
+    readMarks();
     show('atlas','map');
     $('pack').textContent=t('group'+book)+'  ·  '+flowers(book)+' / 12';
     $('wardrobe').querySelector('span').textContent=t('collection')+'  '+flies()+' / 72';
@@ -348,6 +354,7 @@
     }
   }
   function collection(){
+    readMarks();
     show('closet','collection');
     $('caught').textContent=t('caught',flies());
     $('hats').replaceChildren();
@@ -358,7 +365,7 @@
       b.title=b.ariaLabel=t('group'+i);
       b.append(mini(144,136,()=>at(1,55,1.16,()=>frog(0,false,i))));
       b.append((i*12+1)+'–'+(i*12+12)+(b.disabled?' · '+flowers(i)+'/6':''));
-      b.onclick=()=>{hat=hat===i?-1:i;save();tone(524,760);draw();collection();$('hats').children[i].focus()};
+      b.onclick=()=>{hat=hat===i?-1:i;save('hat');tone(524,760);draw();collection();$('hats').children[i].focus()};
       $('hats').append(b)
     }
   }
@@ -388,16 +395,17 @@
   $('map').onclick=$('levels').onclick=()=>{book=pack;album()};
   $('collection').onclick=$('wardrobe').onclick=collection;
   $('audio').onclick=()=>{
-    sound=!sound;$('audio').setAttribute('aria-pressed',String(sound));save();tone(470,700)
+    sound=!sound;$('audio').setAttribute('aria-pressed',String(sound));save('sound');tone(470,700)
   };
   $('help').onclick=()=>show('rules','help');
   $('close').onclick=()=>popup.close();
-  $('gift').onclick=()=>{hat=pack;gift=false;save();tone(524,740);prize()};
+  $('gift').onclick=()=>{hat=pack;gift=false;save('hat');tone(524,740);prize()};
   $('replay').onclick=$('restart').onclick=()=>start(level);
   $('continue').onclick=()=>{if(level===71){book=pack;album()}else start(level+1)};
   $('undo').onclick=undo;
   $('hint').onclick=plan;
   popup.addEventListener('close',()=>{
+    schedule();
     if(win&&(popup.dataset.page==='prize'||popup.dataset.page==='atlas'))start(level)
   });
   window.addEventListener('boopland:languagechange',()=>{update();refreshDialog()});
@@ -415,19 +423,22 @@
     if(e.key.toLowerCase()==='z'||e.key==='Backspace'){e.preventDefault();undo()}
     if(e.key.toLowerCase()==='h')plan()
   });
+  function schedule(){
+    if(!frameId&&!popup.open&&!document.hidden)frameId=requestAnimationFrame(tick)
+  }
   function tick(now){
-    if(document.hidden)return;
-    frameId=requestAnimationFrame(tick);
-    if(popup.open)return;
+    frameId=0;
+    if(document.hidden||popup.open)return;
     if(win&&now-wonAt>(reduced.matches?150:760)){prize();return}
     const moving=action&&now-action.time<1150;
+    if(moving||win||!reduced.matches)schedule();
     if(!moving&&!win&&(reduced.matches||now-lastFrame<48))return;
     lastFrame=now;draw(now)
   }
   document.addEventListener('visibilitychange',()=>{
-    cancelAnimationFrame(frameId);
+    cancelAnimationFrame(frameId);frameId=0;
     if(document.hidden){audio?.suspend().catch(()=>{})}
-    else{if(sound)audio?.resume().catch(()=>{});frameId=requestAnimationFrame(tick)}
+    else{if(sound)audio?.resume().catch(()=>{});schedule()}
   });
   document.documentElement.style.setProperty('--grain','url('+Art.paper().toDataURL()+')');
   $('audio').setAttribute('aria-pressed',String(sound));
@@ -435,5 +446,6 @@
   if (window.BooplandFeed) saved.level = window.BooplandFeed.pick(PONDS.length);
   start(Number.isInteger(saved.level)&&PONDS[saved.level]?saved.level:0,saved.path,saved.assisted===true);
   new ResizeObserver(()=>{resize();draw()}).observe($('stage'));
-  frameId=requestAnimationFrame(tick)
+  reduced.addEventListener('change',()=>{draw();schedule()});
+  schedule()
 })();

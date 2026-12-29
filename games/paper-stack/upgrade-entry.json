@@ -23,22 +23,22 @@
       "description": "Empilhe na linha verde ou troque uma fatia por um bilhete. Complete nove plantas."
     },
     "vi": {
-      "description": "Đổi màu xanh hoặc đổi miếng bánh cho vé. Xây 9 tháp hay chơi vô tận."
+      "description": "Chạm đúng lúc khối chạm vạch xanh để xây tháp. Đổi phần cắt thừa lấy vé vàng và dùng băng dính hoàn thành chín bản vẽ."
     },
     "tr": {
-      "description": "Yeşil üzerinde yığılın ya da bir parçayı biletle değiştirin. Dokuz kule inşa et veya sonsuza kadar oyna."
+      "description": "Yeşil çizgide dokunup katları diz. Kesilen kenarları altın bilete çevir, bant yardımıyla dokuz planı tamamla."
     },
     "id": {
-      "description": "Tumpukan di hijau atau tukarkan potongan untuk tiket. Bangun sembilan menara atau bermain tanpa henti."
+      "description": "Ketuk tepat di garis hijau untuk menumpuk lantai. Tukar potongan tepi dengan tiket emas dan gunakan selotip untuk menyelesaikan sembilan rancangan."
     },
     "zh-TW": {
       "description": "點準綠線疊高樓，切邊換金票，巧用膠帶完成九張藍圖。"
     },
     "ru": {
-      "description": "Сток на зеленый или торговать кусок на билет. Построить девять башен или играть бесконечно."
+      "description": "Нажимайте у зелёной линии, чтобы строить башню. Меняйте обрезки на золотые билеты и используйте клейкую ленту, чтобы завершить девять чертежей."
     },
     "it": {
-      "description": "Stack sul verde o scambiare una fetta per un biglietto. Costruisci nove torri o gioca senza fine."
+      "description": "Tocca sulla linea verde per impilare i piani. Scambia i ritagli con biglietti d’oro e usa il nastro adesivo per completare nove progetti."
     }
   }
 }

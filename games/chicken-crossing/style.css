@@ -43,7 +43,7 @@ button {
   box-shadow: 0 2px 0 #80663620;
 }
 button:disabled { opacity: .44; cursor: default; }
-button:hover:enabled { transform: translateY(-2px); background-color: #f3e5c9; }
+button:hover:enabled { background-color: #f3e5c9; }
 button:active:enabled, button.pressed:enabled { transform: translateY(2px); box-shadow: none; }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 svg {
@@ -193,7 +193,13 @@ h2 { font: bold 30px/1.25 var(--hand); text-wrap: balance; }
   .tip { font-size: 15px; }
   .dpad { gap: 8px; }
 }
+@media (min-width: 761px) {
+  [data-dialog="intro"]:is(:lang(de), :lang(id)) h2 { font-size: clamp(36px, 5vw, 68px); }
+}
 @media (min-width: 626px) and (max-width: 760px) {
+  [data-dialog="intro"]:is(:lang(de), :lang(id)) h2#dialog-title {
+    font-size: clamp(28px, 4.6vw, 34px);
+  }
   .back span { max-width: 105px; line-height: 1.2; }
 }
 @media (max-width: 760px) {
@@ -271,3 +277,4 @@ h2 { font: bold 30px/1.25 var(--hand); text-wrap: balance; }
   #help-content { margin-block: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { button, a { transition: none; } }
+:root:lang(vi) { --hand:"Palatino Linotype","Times New Roman",serif; }

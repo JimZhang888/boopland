@@ -1,10 +1,12 @@
 (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const $ = id => document.getElementById(id), t = (key, values) => BooplandI18n.t(`crossing.${key}`, values);
   const game = new ChickenCrossing.Game(), canvas = $('game'), scene = new ChickenScene(canvas);
   const storageKey = 'boopland-chicken-crossing-best-v1', soundKey = 'boopland-chicken-crossing-sound';
   let best = 0, startingBest = 0, sound = false, audio = null;
-  try { const saved = Number(localStorage.getItem(storageKey)); if (Number.isSafeInteger(saved) && saved >= 0) best = Math.min(saved, 1e9); sound = localStorage.getItem(soundKey) === 'on'; } catch { /* Play also works with blocked storage. */ }
+  try { const saved = Number(pageStorage().getItem(storageKey)); if (Number.isSafeInteger(saved) && saved >= 0) best = Math.min(saved, 1e9); } catch {}
+  try { sound = pageStorage().getItem(soundKey) === 'on'; } catch { /* Play also works with blocked storage. */ }
   let dialog = 'intro', returnDialog = 'intro', notice = null, noticeUntil = 0, frameId = 0, lastTime = 0, lastHud = '';
   let queued = null, held = null, repeatAt = 0, pointer = null, previousFocus = null;
   const moves = { up: [0, 1], down: [0, -1], left: [-1, 0], right: [1, 0] };
@@ -34,7 +36,7 @@
     clearInput(); game.reset(); game.start(); startingBest = best; dialog = ''; notice = null; lastHud = '';
     $('shell').dataset.dialog = '';
     $('overlay').hidden = true; $('notice').hidden = true; lastTime = performance.now();
-    wakeAudio(); updateHud(); canvas.focus({ preventScroll: true });
+    wake(); wakeAudio(); updateHud(); canvas.focus({ preventScroll: true });
   }
   function showDialog(kind) {
     if (!dialog) previousFocus = document.activeElement;
@@ -45,7 +47,7 @@
   function resume() {
     $('shell').dataset.dialog = '';
     dialog = ''; $('overlay').hidden = true; game.start(); clearInput(); lastTime = performance.now();
-    wakeAudio(); updateHud(); (previousFocus?.isConnected && previousFocus !== $('primary') ? previousFocus : canvas).focus({ preventScroll: true });
+    wake(); wakeAudio(); updateHud(); (previousFocus?.isConnected && previousFocus !== $('primary') ? previousFocus : canvas).focus({ preventScroll: true });
   }
   function dismissHelp() {
     if (returnDialog) showDialog(returnDialog); else resume();
@@ -57,12 +59,12 @@
     $('portrait').hidden = isIntro || isHelp;
     if (!$('portrait').hidden) $('portrait').src = scene.art[isDead ? scene.resultArt(game) : 'side'].src;
     $('dialog-eyebrow').hidden = !isIntro && !(isDead && game.score > startingBest);
-    if (isHelp) $('help-content').scrollTop = 0;
     $('dialog-eyebrow').textContent = t(isDead && game.score > startingBest ? 'newBest' : 'eyebrow');
     $('dialog-title').textContent = t(isIntro ? 'name' : isHelp ? 'help' : isDead ? 'deathTitle' : 'pauseTitle');
     $('dialog-description').textContent = t(isIntro || isHelp ? 'intro' : isDead ? game.reason === 'idle' ? 'idleReason' : game.reason : 'pauseText');
     $('result').hidden = !isDead; $('result-score').textContent = game.score; $('result-best').textContent = t('record', { score: best });
     $('help-content').hidden = !isHelp; $('intro-controls').hidden = !isIntro;
+    if (isHelp) $('help-content').scrollTop = 0;
     $('primary').textContent = t(isIntro ? 'start' : isDead ? 'again' : 'resume');
     $('primary').onclick = isHelp ? dismissHelp : isDead || isIntro ? start : resume;
     $('secondary').hidden = dialog !== 'paused'; $('secondary').onclick = start;
@@ -79,6 +81,7 @@
     $('status-text').textContent = t(status);
     const terrain = { grass: 'daisies', road: 'coral', river: 'log', rail: 'engine' };
     $('tip-art').src = scene.art[terrain[rowType]].src;
+    canvas.inert = Boolean(dialog);
     $('pause').disabled = game.status !== 'playing'; directionButtons.forEach(b => b.disabled = game.status !== 'playing' || Boolean(dialog));
     $('pause').title = t('pause'); $('help').title = t('help');
   }
@@ -104,7 +107,7 @@
   $('help').addEventListener('click', () => { if (dialog === 'help') return; returnDialog = dialog; showDialog('help'); });
   $('sound').addEventListener('click', () => {
     sound = !sound; if (sound) { wakeAudio(); tone(700, .09); } else if (audio) audio.suspend().catch(() => {});
-    try { localStorage.setItem(soundKey, sound ? 'on' : 'off'); } catch { /* Session preference is enough. */ }
+    try { pageStorage().setItem(soundKey, sound ? 'on' : 'off'); } catch { /* Session preference is enough. */ }
     updateSound();
   });
   for (const button of directionButtons) {
@@ -125,8 +128,11 @@
     const direction = Math.hypot(dx, dy) < 18 ? 'up' : Math.abs(dx) > Math.abs(dy) ? dx > 0 ? 'right' : 'left' : dy > 0 ? 'down' : 'up';
     requestMove(direction); canvas.focus({ preventScroll: true });
   });
-  canvas.addEventListener('pointercancel', () => { pointer = null; });
-  canvas.addEventListener('lostpointercapture', () => { pointer = null; });
+  function cancelSwipe(event) {
+    if (event.pointerId === pointer?.id) pointer = null;
+  }
+  canvas.addEventListener('pointercancel', cancelSwipe);
+  canvas.addEventListener('lostpointercapture', cancelSwipe);
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)) return;
@@ -136,6 +142,7 @@
     }
     if ((event.code === 'Space' || event.code === 'Enter') && event.target.closest('button, a')) return;
     if (dialog) {
+      if (event.code === 'Space' && event.target === $('help-content')) return;
       if (!event.repeat && (event.code === 'Space' || event.code === 'Enter')) { event.preventDefault(); $('primary').click(); }
       return;
     }
@@ -158,7 +165,7 @@
       if (event.type === 'hop') tone(520 + game.score % 4 * 40, .065, .015);
       if (event.type === 'score' && game.score > best) {
         best = game.score;
-        try { localStorage.setItem(storageKey, String(best)); } catch { /* Keep the record in memory. */ }
+        try { pageStorage().setItem(storageKey, String(best)); } catch { /* Keep the record in memory. */ }
       }
       if (event.type === 'blocked') notify('blocked', 1.4);
       if (event.type === 'milestone') { notify('milestone', 2.2, { score: event.score }); tone(650, .12); tone(850, .16, .025, .12); }
@@ -166,8 +173,11 @@
       if (event.type === 'warning' && event.row >= game.player.row - 1 && event.row <= game.player.row + 5) { notify('warning', 2.1); tone(760, .12); tone(760, .12, .025, .25); }
     }
   }
+  function wake() {
+    if (!frameId && !document.hidden) frameId = requestAnimationFrame(frame);
+  }
   function frame(now) {
-    frameId = 0; const dt = lastTime ? Math.min((now - lastTime) / 1000, .05) : 0; lastTime = now;
+    frameId = 0; const dt = lastTime ? Math.max(0, Math.min((now - lastTime) / 1000, .05)) : 0; lastTime = now;
     if (game.status === 'playing') {
       if (!game.player.hop && queued) { const direction = queued; queued = null; game.move(...moves[direction]); }
       if (held && game.time >= repeatAt) { requestMove(held.direction); repeatAt = game.time + .19; }
@@ -178,8 +188,9 @@
     if ($('idle').hidden !== hideIdle) $('idle').hidden = hideIdle;
     if (!$('idle').hidden) { $('idle-text').textContent = t('hurry', { seconds: Math.max(0, Math.ceil(18 - game.idle)) }); $('idle-fill').style.width = `${Math.max(0, (18 - game.idle) / 6 * 100)}%`; }
     scene.draw(game);
-    if (!document.hidden) frameId = requestAnimationFrame(frame);
+    if (game.status === 'playing') wake();
   }
   const observer = new ResizeObserver(() => { scene.resize(); scene.draw(game); }); observer.observe($('stage'));
-  updateSound(); renderDialog(); updateHud(); scene.draw(game); frameId = requestAnimationFrame(frame);
+  for (const image of Object.values(scene.art)) image.addEventListener('load', wake, { once: true });
+  updateSound(); renderDialog(); updateHud(); scene.draw(game);
 })();

@@ -9,7 +9,21 @@
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   const buttons=Array.from(document.querySelectorAll('[data-tool]'));
   let save={},temporary=false;
-  function storage() {return window.BooplandFeed?.storage??localStorage;}
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    settings:{high:[true,false]},
+    merge(next,other,before,slots){
+      if(!Array.isArray(other.stages))return;
+      const stages=other.stages.slice(0,count+1).map(readStage);
+      const best=next.stages.map(stage=>stage.best);
+      slots(next.stages,stages,before.stages);
+      stages.forEach((stage,i)=>{
+        const old=stage.best,here=best[i];
+        next.stages[i].best=old&&(!here||old.n<here.n||old.n===here.n&&old.t<here.t)?old:here;
+      });
+    }
+  });
+  function storage() {return window.BooplandFeed?.storage??localProgress;}
   try {
     const data=JSON.parse(storage().getItem(key));
     if(data&&typeof data==='object'&&!Array.isArray(data))save=data;
@@ -17,17 +31,18 @@
   const valid=i=>Number.isInteger(i)&&i>=0&&i<=count;
   const validMove=m=>Array.isArray(m)&&m.length===3&&m.every(Number.isInteger)&&
     m[0]>=0&&m[0]<=5&&Math.abs(m[1])<=4&&m[2]%2===1&&m[2]>=3&&m[2]<=(m[0]===5?19:17);
+  function readStage(a,i){
+    const max=i===count?free.limit:list[i].limit;
+    const clean=m=>Array.isArray(m)&&m.length<=max&&m.every(p=>validMove(p)&&(i===count||p[0]<3));
+    const best=a?.best;
+    return {edits:clean(a?.edits)?a.edits:[],last:clean(a?.last)?a.last:null,
+      undo:Array.isArray(a?.undo)&&a.undo.length<=65&&a.undo.every(clean)?a.undo:[],
+      best:best&&Number.isInteger(best.n)&&best.n>=0&&best.n<=max&&Number.isFinite(best.t)&&best.t>0?best:null};
+  }
   const data={index:valid(save.index)?save.index:0,muted:save.muted===true,high:save.high===true,
-    stages:Array.from({length:count+1},(_,i)=>{
-      const a=save.stages?.[i],max=i===count?free.limit:list[i].limit;
-      const clean=m=>Array.isArray(m)&&m.length<=max&&m.every(p=>validMove(p)&&(i===count||p[0]<3));
-      const best=a?.best;
-      return {edits:clean(a?.edits)?a.edits:[],last:clean(a?.last)?a.last:null,
-        undo:Array.isArray(a?.undo)&&a.undo.length<=65&&a.undo.every(clean)?a.undo:[],
-        best:best&&Number.isInteger(best.n)&&best.n>=0&&best.n<=max&&Number.isFinite(best.t)&&best.t>0?best:null};
-    })};
-  function persist(){
-    try {storage().setItem(key,JSON.stringify(data));temporary=false;}
+    stages:Array.from({length:count+1},(_,i)=>readStage(save.stages?.[i],i))};
+  function persist(setting){
+    try {storage().setItem(key,JSON.stringify(data),setting);temporary=false;}
     catch {temporary=true;}
   }
   const state={mode:'edit',reduced:media.matches,tool:0,ghost:true,cursor:null,t:0};
@@ -299,14 +314,14 @@
   buttons.forEach((b,i)=>b.onclick=()=>choose(i));
   $('undo').onclick=undoLast;
   $('reset').onclick=()=>{if(!drag)change([]);};
-  $('angle').onclick=()=>{cancel();data.high=!data.high;state.cursor=null;persist();refresh();};
+  $('angle').onclick=()=>{cancel();data.high=!data.high;state.cursor=null;persist('high');refresh();};
   $('ghost').onclick=()=>{state.ghost=!state.ghost;refresh();toast(tr(state.ghost?'trackOn':'trackOff'));};
   $('clue').onclick=()=>{
     cancel();showGuide=!showGuide;failure='';hint();
     if(state.guide)setTool(state.guide[0]);
     refresh();
   };
-  $('sound').onclick=()=>{data.muted=!data.muted;if(!data.muted)sound(560);persist();refresh();};
+  $('sound').onclick=()=>{data.muted=!data.muted;if(!data.muted)sound(560);persist('muted');refresh();};
   $('slide').onclick=slide;$('editAgain').onclick=adjust;
   $('studio').onclick=()=>course.free?menu('levels'):open(count);
   $('levels').onclick=()=>menu('levels');$('help').onclick=()=>menu('help');

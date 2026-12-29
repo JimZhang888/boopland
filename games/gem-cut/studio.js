@@ -12,13 +12,32 @@
   const key='boopland:gem-cut:v1';
   const canvas=$('stone'),range=$('depth'),modal=$('modal'),body=$('body');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    levels:['drafts'],
+    merge(next,other,before){
+      for(let i=0;i<O.total;i++){
+        const work=other.works?.[i];
+        if(!valid(work,i,true))continue;
+        const own=next.works[i];
+        if(!own||JSON.stringify(own)===JSON.stringify(before.works?.[i]))next.works[i]=work;
+        else own.best=Math.max(own.best,work.best);
+      }
+      // New free cuts are prepended. Only this page's new prefix is ours.
+      if(Array.isArray(other.free)){
+        const added=Math.max(0,next.free.length-(before.free?.length||0));
+        const album=other.free.filter(w=>valid(w,O.total,true));
+        if(album.length>=next.free.length-added)next.free=next.free.slice(0,added).concat(album);
+      }
+    }
+  });
   let storage,temporary=false;
   let book={index:0,drafts:{},works:{},free:[],sound:true};
   try {
-    storage=window.BooplandFeed?.storage??localStorage;
+    storage=window.BooplandFeed?.storage??localProgress;
     const item=JSON.parse(storage.getItem(key));
-    if(item && Number.isInteger(item.index) && item.index>=0 && item.index<=O.total){
-      book.index=item.index;
+    if(item){
+      if(Number.isInteger(item.index) && item.index>=0 && item.index<=O.total)book.index=item.index;
       book.sound=item.sound!==false;
       for (let i=0;i<=O.total;i++){
         if(valid(item.drafts?.[i],i))book.drafts[i]=item.drafts[i];
@@ -38,8 +57,8 @@
     const {state}=restore(index,item);
     return state.count===item.cuts.length && (!finished||state.ready);
   }
-  function persist() {
-    try{storage.setItem(key,JSON.stringify(book));temporary=false}catch{temporary=true}
+  function persist(setting) {
+    try{storage.setItem(key,JSON.stringify(book),setting);temporary=false}catch{temporary=true}
   }
   function restore(i,item) {
     const level=O.make(i,item?.variant);
@@ -311,7 +330,7 @@
   $('album').onclick=()=>show('album');
   $('help').onclick=()=>show('help');
   $('close').onclick=()=>close();
-  $('sound').onclick=()=>{book.sound=!book.sound;persist();refresh();sfx('move')};
+  $('sound').onclick=()=>{book.sound=!book.sound;persist('sound');refresh();sfx('move')};
   $('finish').onclick=()=>{
     if(!state.ready)return;
     setting=level.free?0:book.works[level.index]?.setting??0;

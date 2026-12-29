@@ -218,6 +218,7 @@
       });
     }
     const game = {
+      staticStart: true,
       left: 6,
       feat: 0,
       down(x, y) {

@@ -23,7 +23,7 @@ function app(storageBlocked=false){
   };
   env.window=env;vm.createContext(env);
   for(const file of ['translations.js','art.js','game.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,file),'utf8'),env);
-  return {element,storage,events,document,click(id){element(id).listeners.click();},
+  return {element,storage,events,document,pending:()=>frames.size,click(id){element(id).listeners.click();},
     key(code,repeat=false){events.keydown({code,repeat,target:element('game'),preventDefault(){}});},
     step(count){for(let i=0;i<count;i++){now+=1000/60;const callbacks=[...frames.values()];frames.clear();callbacks.forEach(fn=>fn(now));}}};
 }
@@ -37,6 +37,14 @@ test('real UI loop: perfect placement, repeat guard, pause, backgrounding, failu
   a.document.hidden=false;a.events.visibilitychange();a.events['boopland:languagechange']();assert.equal(a.element('height').textContent,'01');
   a.click('action');a.key('Space');a.step(50);assert.equal(a.element('overlay').hidden,false);assert.equal(a.element('result-height').textContent,1);
   assert.equal(a.element('action-label').textContent,'再叠一次');a.click('action');assert.equal(a.element('height').textContent,'00');assert.equal(a.element('best').textContent,'01');
+});
+test('modal and paused scenes sleep, then resume with a single animation frame',()=>{
+  const a=app(), help=a.element('help-dialog');
+  const close=()=>{help.open=false;help.listeners.close();};
+  a.click('help');a.step(20);assert.equal(a.pending(),0);
+  close();a.events.pageshow();a.step(1);assert.equal(a.pending(),1);
+  a.click('action');a.click('help');a.step(20);close();assert.equal(a.pending(),0);
+  a.click('action');a.step(117);a.key('Space');assert.equal(a.element('height').textContent,'01');
 });
 test('play and scoring still work when browser storage is unavailable',()=>{
   const a=app(true);a.click('action');a.step(117);a.key('Space');assert.equal(a.element('height').textContent,'01');assert.equal(a.element('best').textContent,'01');

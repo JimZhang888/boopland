@@ -90,7 +90,7 @@ h2 {font-size:23px}
 .stops svg {height:16px;width:16px}
 .stops .cleared {background-color:var(--pale)}
 @media (hover:hover) {
-  button:enabled:hover,.back:hover {background-color:#ece6d4;transform:translateY(-1px)}
+  button:enabled:hover,.back:hover {background-color:#ece6d4;}
   button.main:hover,#map:hover,.tabs .active:hover {background-color:#397260}
   #targets button:enabled:hover {background-color:#fff8d435;transform:none}
 }
@@ -189,3 +189,7 @@ dialog[open]:has(.manual){display:flex;flex-direction:column}
 dialog:has(.manual) .dialog-head{flex:none}
 #sheet:has(.manual){min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
 #sheet:has(.manual) .actions{margin-top:8px}
+:root:lang(vi) { --serif: "Palatino Linotype", "Times New Roman", serif; }
+@media (max-height: 460px) and (orientation: landscape) {
+  .controls:lang(ru) { grid-template-columns: 1fr 1fr 1.22fr; gap: 5px; }
+}

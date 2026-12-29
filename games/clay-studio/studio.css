@@ -30,7 +30,7 @@ button,a{border:1px solid transparent;min-height:44px;min-width:44px;padding:0 9
  touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:disabled{opacity:.4;cursor:default}
 button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px dashed var(--clay);outline-offset:1px}
-@media(hover:hover){button:enabled:hover,a:hover{background-color:#82452410;transform:translateY(-1px)}}
+@media(hover:hover){button:enabled:hover,a:hover{background-color:#82452410;}}
 button:enabled:active,a:active{transform:translateY(2px)}
 #info{padding:clamp(8px,1.6vh,20px) 0 0;gap:18px;min-width:0}
 #order{font:600 19px var(--book);padding:3px 11px 3px 5px;border-color:#cfbf9b;background:var(--paper);box-shadow:0 3px #87552614;gap:5px}
@@ -151,3 +151,4 @@ h2{font-size:22px}
   footer{gap:13px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root:lang(vi) { --book: "Palatino Linotype", "Times New Roman", serif; }

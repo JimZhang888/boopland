@@ -262,6 +262,15 @@ test('all fourteen dictionaries contain the same complete set of translated keys
   }
 });
 
+test('visible clues distinguish every possible mismatch in each language', () => {
+  for (const [lang, labels] of Object.entries(locales)) {
+    for (const group of [E.ROUTES, E.SEALS, E.TRACES, E.WORDS]) {
+      const values = group.map(key => labels[key].trim().normalize('NFC').toLocaleLowerCase(lang));
+      assert.equal(new Set(values).size, group.length, lang + ' ' + group.join(', '));
+    }
+  }
+});
+
 module.exports={investigate,play};
 
 

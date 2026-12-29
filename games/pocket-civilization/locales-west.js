@@ -31,7 +31,7 @@
     if (wordValues.length !== data.words.length || row.text.length !== data.textKeys.length) throw new Error('Incomplete civilization locale: '+language+' '+wordValues.length+'/'+data.words.length+' '+row.text.length+'/'+data.textKeys.length);
     catalog[language] = Object.fromEntries([...data.words.map((k,i)=>[k,wordValues[i]]), ...data.textKeys.map((k,i)=>[k,row.text[i]])]);
   }
-  const attacks={'zh-CN':'确认攻击',en:'Confirm attack',ja:'攻撃する',ko:'공격 확인',fr:'Confirmer l’attaque',de:'Angriff bestätigen',es:'Confirmar ataque','pt-BR':'Confirmar ataque', "vi": "Kiểm tra lại", "tr": "Saldırıyı onayla", "id": "Konfirmasi serangan", "zh-TW": "確認攻擊", "ru": "Подтвердить атаку", "it": "Conferma l'attacco"};
+  const attacks={'zh-CN':'确认攻击',en:'Confirm attack',ja:'攻撃する',ko:'공격 확인',fr:'Confirmer l’attaque',de:'Angriff bestätigen',es:'Confirmar ataque','pt-BR':'Confirmar ataque', "vi": "Xác nhận tấn công", "tr": "Saldırıyı onayla", "id": "Konfirmasi serangan", "zh-TW": "確認攻擊", "ru": "Подтвердить атаку", "it": "Conferma l'attacco"};
   for(const code of Object.keys(catalog))catalog[code].attackAction=attacks[code];
   const mapDrag={
     'zh-CN':'放大后可拖动地图，点 ＋ 或 − 切换视图。',
@@ -42,12 +42,12 @@
     de:'Ziehe die vergrößerte Karte, um dich umzusehen. Mit ＋ oder − wechselst du die Ansicht.',
     es:'Arrastra el mapa ampliado para explorarlo. Usa ＋ o − para cambiar de vista.',
     'pt-BR':'Arraste o mapa ampliado para explorá-lo. Use ＋ ou − para mudar de vista.',
-    "vi": "Kéo bản đồ phóng to để nhìn xung quanh. Dùng ＋ hoặc − để chuyển đổi view.",
-    "tr": "Etrafına bakmak için büyütülmüş haritayı çekin. Görüntüleri değiştirmek için ＋ veya − kullanın.",
-    "id": "Seret peta yang dizoom untuk melihat sekeliling. Gunakan ＋ atau − untuk beralih pandangan.",
+    "vi": "Kéo bản đồ khi phóng to. Dùng ＋ hoặc − để đổi góc nhìn.",
+    "tr": "Yakınlaştırılmış haritayı sürükleyebilirsin. Görünümü ＋ veya − ile değiştir.",
+    "id": "Seret peta yang diperbesar. Gunakan ＋ atau − untuk berganti tampilan.",
     "zh-TW": "放大後可拖曳地圖，點 ＋ 或 − 切換檢視。",
-    "ru": "Перетащите карту, чтобы посмотреть вокруг. Используйте ＋ или − для переключения представлений.",
-    "it": "Trascinare la mappa ingrandita per guardarsi intorno. Usare ＋ o − per cambiare visualizzazione."
+    "ru": "Увеличенную карту можно перетаскивать. Меняйте масштаб кнопками ＋ и −.",
+    "it": "Trascina la mappa ingrandita. Usa ＋ o − per cambiare visuale."
   };
   for(const [code,text] of Object.entries(mapDrag))catalog[code].mapKeys+=' '+text;
   const settlementLimit={
@@ -59,24 +59,24 @@
     de:'Bei weniger als 6 eigenen Städten kannst du gründen; Eroberungen dürfen darüber hinausgehen. Höchstens 12 Städte auf der Insel.',
     es:'Puedes fundar si controlas menos de 6 ciudades; las conquistas pueden superar ese límite. La isla admite hasta 12 ciudades.',
     'pt-BR':'Você pode fundar se controlar menos de 6 cidades; conquistas podem passar desse limite. A ilha comporta até 12 cidades.',
-    "vi": "Bạn có thể tìm thấy các thành phố khi kiểm soát ít hơn 6; các cuộc chinh phục có thể vượt quá mức này. Hòn đảo có nhiều nhất 12 thành phố.",
-    "tr": "6'dan az kontrol ettiğiniz şehirleri bulabilirsiniz; fethetmeler bunu aştı. Ada en fazla 12 şehri barındırmaktadır.",
-    "id": "Anda dapat menemukan kota-kota sementara mengontrol kurang dari 6; penaklukan dapat melebihi ini. Pulau ini memiliki paling banyak 12 kota.",
+    "vi": "Chỉ lập thêm thành khi đang giữ dưới 6 thành. Chiếm thành có thể vượt giới hạn. Cả đảo tối đa 12 thành.",
+    "tr": "6’dan az şehir yönetiyorsan yeni şehir kurabilirsin. Fetihle bu sınır aşılabilir. Adada en fazla 12 şehir olur.",
+    "id": "Dirikan kota jika kamu menguasai kurang dari 6 kota. Penaklukan boleh melebihi batas ini. Maksimal 12 kota di pulau.",
     "zh-TW": "新建城市上限為本方控制 6 城；佔領可超出此限。全島最多 12 城。",
-    "ru": "Вы можете основать города, контролируя менее 6; завоевания могут превышать это. На острове находится не более 12 городов.",
-    "it": "Puoi fondare città controllandone meno di 6; le conquiste possono superare questo limite. L'isola contiene al massimo 12 città."
+    "ru": "Основать город можно, пока вы контролируете меньше 6 городов. Захват позволяет превысить этот предел. На острове не более 12 городов.",
+    "it": "Puoi fondare città se ne controlli meno di 6. Le conquiste possono superare questo limite. Sull’isola ci sono al massimo 12 città."
   };
   const restDuration={
     'zh-CN':'驻守状态会持续到移动、攻击或改良土地。',en:'Resting defense lasts until the unit moves, attacks or improves land.',
     ja:'守備は移動・攻撃・土地改良まで持続します。',ko:'방어 상태는 이동, 공격 또는 토지 개선 전까지 유지됩니다.',
     fr:'La défense au repos dure jusqu’à un déplacement, une attaque ou un aménagement.',de:'Der Rastschutz bleibt bis zum Bewegen, Angreifen oder Verbessern von Land erhalten.',
     es:'La defensa en descanso dura hasta moverse, atacar o mejorar terreno.','pt-BR':'A defesa em descanso dura até mover, atacar ou melhorar terreno.',
-  "vi": "Phòng thủ nghỉ ngơi kéo dài cho đến khi đơn vị di chuyển, tấn công hoặc cải thiện đất.",
-  "tr": "Dinlenme savunması, birim harekete geçer, saldırır veya toprak geliştirene kadar sürer.",
-  "id": "Pertahanan istirahat berlangsung sampai unit bergerak, menyerang atau meningkatkan tanah.",
+  "vi": "Đơn vị đóng quân cho tới khi di chuyển, tấn công hoặc cải tạo đất.",
+  "tr": "Birim hareket edene, saldırana veya araziyi geliştirene kadar mevzide kalır.",
+  "id": "Unit tetap bertahan sampai bergerak, menyerang, atau memperbaiki lahan.",
   "zh-TW": "駐守狀態會持續到移動、攻擊或改良土地。",
-  "ru": "Защита в покое длится до тех пор, пока единица не передвигается, атакует или улучшает землю.",
-  "it": "La difesa a riposo dura fino a quando l'unità si muove, attacca o migliora la terra."
+  "ru": "Отдых длится до перемещения, атаки или улучшения земли.",
+  "it": "Il presidio dura finché l’unità non si muove, attacca o migliora la terra."
   };
   for(const code of Object.keys(catalog)){
     catalog[code].cityCap=settlementLimit[code];
@@ -84,12 +84,12 @@
     catalog[code].help6+=' '+restDuration[code];
   }
   const ties={'zh-CN':'双方文明在同一回合完成五城联盟，共同迎来了繁荣时代。',en:'Both civilizations completed their five-city unions in the same turn and share a prosperous new era.',ja:'両文明が同じターンに五都市連盟を完成し、ともに繁栄の時代を迎えました。',ko:'두 문명이 같은 턴에 5개 도시 연합을 완성하여 함께 번영의 시대를 맞았습니다.',fr:'Les deux civilisations ont achevé leur union de cinq villes au même tour et partagent une ère prospère.',de:'Beide Zivilisationen vollendeten ihren Fünfstädtebund im selben Zug und teilen eine blühende neue Ära.',es:'Ambas civilizaciones completaron su unión de cinco ciudades en el mismo turno y comparten una nueva era próspera.','pt-BR':'As duas civilizações concluíram suas uniões de cinco cidades no mesmo turno e compartilham uma nova era próspera.',
-  "vi": "Cả hai nền văn minh hoàn thành liên minh năm thành phố của họ trong cùng một vòng và chia sẻ một kỷ nguyên mới thịnh vượng.",
-  "tr": "Her iki medeniyet de aynı sırada beş şehir birliğini tamamladı ve yeni bir müreffeh çağı paylaştılar.",
-  "id": "Kedua peradaban menyelesaikan persatuan lima kota mereka pada giliran yang sama dan berbagi era baru yang makmur.",
+  "vi": "Cả hai bên hoàn thành liên minh 5 thành cùng lượt và cùng bước vào kỷ nguyên hưng thịnh.",
+  "tr": "İki uygarlık da aynı turda beş şehir ittifakını kurarak birlikte refaha kavuştu.",
+  "id": "Kedua peradaban membentuk aliansi lima kota pada giliran yang sama dan memasuki masa makmur bersama.",
   "zh-TW": "雙方文明在同一回合完成五城聯盟，共同迎來了繁榮時代。",
-  "ru": "Обе цивилизации завершили свои союзы пяти городов в одном туре и разделяют процветающую новую эру.",
-  "it": "Entrambe le civiltà hanno completato le loro unioni di cinque città nello stesso turno e condividono una nuova era prospera."};
+  "ru": "Обе цивилизации создали союз пяти городов в один ход и вместе вступили в эпоху процветания.",
+  "it": "Entrambe le civiltà hanno formato la lega di cinque città nello stesso turno ed entrano insieme in un’era prospera."};
   for(const code of Object.keys(catalog))catalog[code].resultTie=ties[code];
   const developmentKeys = 'atlas|policy|policyBalanced|policyGrowth|policyIndustry|policyScholarship|policyHelp|policyLocked|policyEffect|eta|agenda|agendaCount|agendaResearch|agendaCities|agendaUnits|agendaReady|explored|turnReport|turnQuiet|sciencePath|unionPath|projectBlocked|moveCostLabel|siteHint|now|growthEta|policyBalancedDesc'.split('|');
   const development = {
@@ -102,28 +102,28 @@
     es: ['Diario de la isla','Política','Equilibrio','Cosecha','Artesanía','Saber','Afecta a cada ciudad. Un cambio por turno. Cosecha favorece la población; Artesanía cambia alimento por producción; Saber cambia ingresos de oro por ciencia.','Ya cambiaste este turno. Disponible el siguiente.','Cada ciudad · {effects}','~{turns} turnos','Tareas del turno','Tareas {count}','Elegir investigación','{count} ciudades sin producción','{count} unidades pueden actuar','Todo listo para el próximo turno.','Explorado {percent}%','Crónica del turno','Tus ciudades reúnen recursos. La expedición puede continuar.','Ruta científica','Unión de cinco ciudades','Esperando población o espacio','Cuesta {cost} movimientos','Las banderas marcan lugares explorados válidos para fundar. Busca terrenos variados.','Listo este turno','Crecimiento en ~{turns} turnos','Rendimientos normales para un desarrollo flexible.'],
     'pt-BR': ['Diário da ilha','Política','Equilíbrio','Colheita','Artesanato','Saber','Vale para cada cidade. Uma mudança por turno. Colheita favorece a população; Artesanato troca alimento por produção; Saber troca renda em ouro por ciência.','Já alterada neste turno. Disponível no próximo.','Cada cidade · {effects}','~{turns} turnos','Tarefas do turno','Tarefas {count}','Escolher pesquisa','{count} cidades sem produção','{count} unidades podem agir','Tudo pronto para o próximo turno.','Explorado {percent}%','Crônica do turno','Suas cidades acumulam recursos. A expedição pode continuar.','Caminho científico','União de cinco cidades','Aguardando população ou espaço','Custa {cost} movimentos','As bandeiras marcam locais explorados válidos para fundar. Terrenos variados ajudam no crescimento.','Pronto neste turno','Crescimento em ~{turns} turnos','Rendimentos normais para um desenvolvimento flexível.'],
     "vi": [
-      "Tạp chí đảo", "Chính sách dân sự", "Cân bằng", "Thu hoạch", "Thương nghiệp", "Học bổng", "Được áp dụng cho mọi thành phố. Thay đổi một lần mỗi lượt. Thu hoạch tăng dân số; Craftsmanship thương mại thực phẩm cho sản xuất; Scholarship thương mại thu nhập vàng cho khoa học.",
-      "Thay đổi vòng này. Có thể sử dụng trong vòng tiếp theo.", "Mỗi thành phố · {effects}", "~{turns} vòng", "Đổi lịch trình", "Công việc {count}", "Chọn nghiên cứu",
-      "{count} thành phố cần sản xuất", "{count} đơn vị có thể hành động", "Đã sẵn sàng. Bắt đầu vòng tiếp theo.", "Khám phá {percent}%", "Đóng lịch sử",
-      "Các thành phố của anh đang thu thập tài nguyên. Cuộc thám hiểm có thể tiếp tục.", "Đường khoa học", "Liên minh năm thành phố", "Chờ dân số hoặc không gian",
-      "Chi phí {cost} chuyển động", "Cờ đánh dấu đã khám phá, địa điểm hợp pháp của thành phố. Địa hình gần đó hỗ trợ sự phát triển.", "Sẵn sàng cho lượt này",
-      "Tăng trưởng trong ~{turns} vòng", "Lợi nhuận bình thường cho sự phát triển linh hoạt."
+      "Nhật ký đảo", "Hướng phát triển", "Cân bằng", "Thu hoạch", "Thủ công", "Tri thức", "Áp dụng cho mọi thành và đổi tối đa một lần mỗi lượt. Thu hoạch giúp tăng dân nhanh, Thủ công đổi lương lấy tốc độ xây dựng, Tri thức đổi thu nhập vàng lấy khoa học.",
+      "Đã đổi trong lượt này. Hãy chờ lượt sau.", "Mỗi thành phố · {effects}", "Khoảng {turns} lượt", "Việc trong lượt", "Công việc {count}", "Chọn nghiên cứu",
+      "Cần chọn sản xuất cho {count} thành", "Còn {count} đơn vị có thể hành động", "Đã sẵn sàng cho lượt tiếp theo.", "Khám phá {percent}%", "Nhật ký lượt này",
+      "Các thành phố của anh đang thu thập tài nguyên. Cuộc thám hiểm có thể tiếp tục.", "Đường khoa học", "Liên minh 5 thành", "Chờ dân số hoặc không gian",
+      "Tốn {cost} điểm hành động", "Cờ đánh dấu vị trí đã khám phá có thể lập thành. Nhiều loại địa hình gần nhau giúp thành phát triển.", "Có thể xong lượt này",
+      "Tăng dân sau khoảng {turns} lượt", "Giữ sản lượng cơ bản để linh hoạt phát triển."
     ],
     "tr": [
-      "Island gazetesi", "Sivil politika", "Dengeli", "Hasat", "El sanatları", "Burs", "Her şehre uygulanır. Tur başına bir kez değiştir. Hasat nüfusu artırır; El sanatları üretim için yiyecek ticareti yapar; Bursluluk bilim için altın gelir ticareti yapar.",
-      "Bu dönüşü değiştirdim. Bir sonraki turda tekrar kullanılabilir.", "Her şehir · {effects}", "~{turns} tur", "Gündemi çevir", "Görevler {count}", "Araştırma seç",
-      "{count} şehrin üretime ihtiyacı var", "{count} birim harekete geçebilir", "Her şey hazır. Bir sonraki turda başla.", "Keşfedildi %{percent}", "Dönme kronolojik",
-      "Şehirleriniz kaynak toplamaktadır. Sefer devam edebilir.", "Bilim yolu", "Beş şehir birliği", "Nüfus ya da alan için bekleme", "{cost} hareket maliyeti",
-      "Bayraklar keşfedilmiş, yasal şehir alanlarını işaret ediyor. Yakınlardaki çeşitli araziler büyümeyi destekler.", "Bu tur hazır ol", "Büyüme ~{turns} dönüşte",
-      "Normal verimlilik esnek gelişim için."
+      "Ada günlüğü", "Gelişim politikası", "Dengeli", "Hasat", "Zanaat", "Bilgi çağı", "Tüm şehirlerde geçerlidir. Turda bir kez değiştirilebilir. Hasat nüfusu büyütür, Zanaat gıda pahasına üretimi hızlandırır, Bilgi çağı altın gelirini bilime çevirir.",
+      "Bu tur değiştirdin. Sonraki turda tekrar değiştirebilirsin.", "Her şehir · {effects}", "Yaklaşık {turns} tur", "Tur görevleri", "Görevler {count}", "Araştırma seç",
+      "Üretim bekleyen şehir {count}", "Hareket edebilen birim {count}", "Her şey hazır. Sonraki tura geç.", "Keşfedildi %{percent}", "Bu turun günlüğü",
+      "Şehirleriniz kaynak toplamaktadır. Sefer devam edebilir.", "Bilim yolu", "Beş şehir ittifakı", "Nüfus ya da alan için bekleme", "{cost} hareket puanı harcar",
+      "Bayraklar keşfedilmiş şehir kurma yerlerini gösterir. Farklı arazilere yakınlık gelişimi kolaylaştırır.", "Bu tur bitebilir", "Yaklaşık {turns} tur sonra büyür",
+      "Normal üretimi koruyarak esnek geliş."
     ],
     "id": [
-      "Jurnal Pulau", "Kebijakan sipil", "Seimbangan", "Panen", "Semangat pekerja keras", "Beasiswa", "Terjadi di setiap kota. Berubah sekali per putaran. Panen tumbuh populasi; Kerajinan perdagangan makanan untuk produksi; Beasiswa perdagangan emas pendapatan untuk ilmu pengetahuan.",
-      "Mengubah putaran ini. Tersedia lagi putaran berikutnya.", "Setiap kota · {effects}", "~{turns} putaran", "Putar agenda", "Tugas {count}", "Pilih penelitian",
-      "{count} kota membutuhkan produksi", "{count} unit bisa bertindak", "Semua siap. Mulai putaran berikutnya.", "Dijelajahi {percent}%", "Putar kronologi",
-      "Kota-kotamu mengumpulkan sumber daya. Ekspedisi bisa dilanjutkan.", "Jalan Ilmu Pengetahuan", "Lima kota persatuan", "Menanti populasi atau ruang",
-      "Biaya {cost} gerakan", "Bendera menandai situs kota yang dieksplorasi, legal. Terletak di dekat beragam terrain mendukung pertumbuhan.", "Siapkan giliran ini",
-      "Pertumbuhan dalam ~{turns} putaran", "Normal hasil untuk pengembangan fleksibel."
+      "Jurnal pulau", "Kebijakan pembangunan", "Seimbang", "Panen", "Kerajinan", "Ilmu", "Berlaku untuk semua kota dan bisa diganti sekali tiap giliran. Panen mempercepat pertumbuhan, Kerajinan mempercepat pembangunan dengan mengurangi pangan, Ilmu menukar penghasilan emas dengan sains.",
+      "Sudah diganti. Coba lagi pada giliran berikutnya.", "Setiap kota · {effects}", "Sekitar {turns} giliran", "Tugas giliran", "Tugas {count}", "Pilih riset",
+      "{count} kota menunggu pilihan produksi", "{count} unit masih bisa bertindak", "Semua siap. Mulai giliran berikutnya.", "Dijelajahi {percent}%", "Catatan giliran ini",
+      "Kota-kotamu mengumpulkan sumber daya. Ekspedisi bisa dilanjutkan.", "Jalan Ilmu Pengetahuan", "Aliansi lima kota", "Menanti populasi atau ruang",
+      "Memakai {cost} poin gerak", "Bendera menandai lokasi yang sudah dijelajahi dan layak untuk kota. Medan beragam di dekatnya mendukung perkembangan.", "Bisa selesai giliran ini",
+      "Tumbuh dalam sekitar {turns} giliran", "Pertahankan hasil biasa untuk berkembang bebas."
     ],
     "zh-TW": [
       "島嶼手記", "發展方針", "均衡發展", "豐收計劃", "匠人精神", "求知時代", "方針對每座城市生效，每回合只能更換一次。豐收讓人口更快增長；匠人加快建設但壓縮口糧；求知用金幣收入換取科研。", "本回合已調整，下回合可再更換。", "每座城市 · {effects}", "約 {turns} 回合",
@@ -131,20 +131,20 @@
       "等待人口或空餘位置", "消耗 {cost} 行動力", "旗標標出已探索、可建城的位置；靠近多種地形更利於發展。", "本回合可完成", "約 {turns} 回合後增長", "保持原有產出，靈活發展。"
     ],
     "ru": [
-      "Островной журнал", "Гражданская политика", "Сбалансированная", "Урожай", "Ремесленное производство", "Стипендии", "Применяется к каждому городу. Сменяется один раз в ходе хода. Урожай увеличивает население; Ремесло обменивается продуктами питания для производства; Стипендия обменивается золотом для науки.",
-      "Изменил этот поворот. Снова доступен в следующем ходу.", "Каждый город · {effects}", "~{turns} поворота", "Повестка дня", "Задачи {count}", "Выберите исследование",
-      "{count} города нуждаются в производстве", "{count} единицы могут действовать", "Все готово. Начать следующий ход.", "Исследованные {percent}%", "Турнская хроника",
-      "Ваши города собирают ресурсы. Экспедиция может продолжаться.", "Научный путь", "Союз пяти городов", "Ожидание населения или пространства", "Передвижение {cost}",
-      "Флаги обозначают исследованные, законные городские объекты. Рядом разнообразный рельеф поддерживает рост.", "Готовы на этот раз", "Рост в ~{turns} поворотах",
-      "Нормальные урожаи для гибкого развития."
+      "Дневник острова", "Курс развития", "Баланс", "Урожай", "Ремесло", "Знания", "Действует во всех городах. Менять можно раз за ход. Урожай ускоряет рост населения, ремесло ускоряет строительство за счёт еды, знания дают науку за счёт дохода золотом.",
+      "В этот ход курс уже менялся. Смените на следующем ходу.", "Каждый город · {effects}", "Осталось ≈ {turns} ход.", "Задачи на ход", "Задачи {count}", "Выбрать исследование",
+      "Ждут проекта города ({count})", "Отряды готовы действовать ({count})", "Всё готово. Начните следующий ход.", "Изучено {percent}%", "События хода",
+      "Ваши города собирают ресурсы. Экспедиция может продолжаться.", "Научный путь", "Союз пяти городов", "Ожидание населения или пространства", "Очков действий нужно {cost}",
+      "Флаги отмечают разведанные места, где можно основать город. Разный рельеф поблизости помогает развитию.", "Можно завершить за этот ход", "До роста ≈ {turns} ход.",
+      "Базовая отдача и свобода развития."
     ],
     "it": [
-      "Diario dell'isola", "Politica civica", "Bilanciato", "Raccolto", "Artigianato", "Borsa di studio", "Si applica a ogni città. Cambiare una volta per turno. Il raccolto fa crescere la popolazione; l'artigianato scambia cibo per la produzione; la borsa di studio scambia reddito d'oro per la scienza.",
-      "Cambiato questo turno. Disponibile nuovamente al prossimo turno.", "Ogni città · {effects}", "~ {turns} giri", "Girare l'agenda", "Compiti {count}",
-      "Scegli la ricerca", "{count} città hanno bisogno di produzione", "{count} unità possono agire", "Tutto pronto. Inizia il turno successivo.", "Esplorato {percent}%",
-      "Gira la cronaca", "Le tue città stanno raccogliendo risorse. La spedizione può continuare.", "Percorso della scienza", "Unione delle cinque città",
-      "Aspettando la popolazione o lo spazio", "Costi {cost} movimento", "Le bandiere segnano i siti esplorati, legali della città. Nelle vicinanze terreno vario supporta la crescita.",
-      "Pronto per questo turno", "Crescita in ~{turns} giri", "Rendimento normale per uno sviluppo flessibile."
+      "Diario dell’isola", "Politica di sviluppo", "Equilibrato", "Raccolto", "Artigianato", "Conoscenza", "Vale per tutte le città e si cambia una volta per turno. Raccolto accelera la crescita, Artigianato fa costruire prima a spese del cibo, Conoscenza scambia entrate in oro con scienza.",
+      "Hai già cambiato politica. Riprova al prossimo turno.", "Ogni città · {effects}", "Circa {turns} turni", "Attività del turno", "Compiti {count}",
+      "Scegli una ricerca", "Città in attesa di produzione {count}", "Unità ancora attive {count}", "Tutto pronto. Inizia il prossimo turno.", "Esplorato {percent}%",
+      "Cronaca del turno", "Le tue città stanno raccogliendo risorse. La spedizione può continuare.", "Percorso della scienza", "Lega di cinque città",
+      "Aspettando la popolazione o lo spazio", "Costa {cost} punti movimento", "Le bandiere segnano i siti esplorati dove puoi fondare città. Terreni diversi nelle vicinanze favoriscono lo sviluppo.",
+      "Può finire in questo turno", "Crescita fra circa {turns} turni", "Mantieni le rese di base per uno sviluppo flessibile."
     ]
   };
   for (const [code, values] of Object.entries(development)) {
@@ -274,24 +274,24 @@
       "{improvement} concluído. Gera recursos quando uma cidade trabalha nesta casa."
     ],
     "vi": [
-      "Ở đây: {terrain} · Vàng {gold} · Di chuyển {moves}", "Kết thúc công nghệ cần thiết, sau đó chuyển người lao động đến đất phù hợp. Tòa nhà sử dụng tất cả các bước còn lại; mỗi gạch có thể được cải thiện một lần.",
-      "Công nghệ chưa hoàn thành: {tech}", "Cần {terrain}; đây: {current}", "Không đủ vàng: cần thêm {missing} (chi phí {cost})", "Không còn bước nào nữa. Kết thúc vòng trước khi xây dựng.",
-      "Trung tâm thành phố không thể được cải thiện. Chuyển đến một ô trống gần đó.", "Không phải lãnh thổ của anh. Sử dụng đất của mình trong vòng hai bước của một thành phố.",
-      "Nó đã có {improvement}. Mỗi miếng có thể được cải thiện một lần.", "Sẵn sàng xây dựng; sử dụng các bước còn lại.", "Đáy: {terrain} · Mở Improve cho các điều kiện.",
-      "Nghiên cứu công nghệ mở", "{improvement} chiếc được chế tạo. Nó thêm nguồn lực khi một thành phố làm việc trên mảng này."
+      "{terrain} · Vàng {gold} · Hành động {moves}", "Học công nghệ cần thiết rồi đưa thợ đến đúng địa hình trên đất mình. Cải tạo dùng hết điểm hành động còn lại. Mỗi ô chỉ cải tạo một lần.",
+      "Chưa học {tech}", "Cần {terrain} · Hiện tại {current}", "Thiếu {missing} vàng (cần {cost})", "Hết điểm hành động. Kết thúc lượt rồi xây.",
+      "Không thể cải tạo trung tâm thành. Hãy tới ô trống gần đó.", "Đây không phải đất của bạn. Hãy về ô đất mình cách thành tối đa 2 ô.",
+      "Đã có {improvement}. Mỗi ô chỉ cải tạo một lần.", "Có thể xây. Sẽ dùng hết điểm hành động còn lại.", "Ô {terrain} · Chạm cải tạo để xem điều kiện.",
+      "Mở nghiên cứu", "Đã xây {improvement}. Thành khai thác ô này sẽ nhận thêm tài nguyên."
     ],
     "tr": [
-      "Burada: {terrain} · Altın {gold} · Harekatlar {moves}", "Gereken teknolojiyi tamamlayın, sonra işçiyi uygun bir araziye taşıyın. Bina, geri kalan tüm hareketleri kullanır; her taş bir kez geliştirilebilir.",
-      "Teknoloji bitmedi: {tech}", "{terrain}'ye ihtiyacı var. Burada {current}", "Yeterli altın yok: {missing} daha lazım ({cost}'e mal oldu)", "Hareket yok. İnşaat öncesi turları bitir.",
-      "Şehir merkezleri iyileştirilemez. Yakındaki boş bir kareye taşı.", "Senin toprakların değil. Şehrin iki adım içindeki sahip olduğun araziyi kullan.",
-      "Zaten {improvement}'si var. Her taş bir kez geliştirilebilir.", "Yapmaya hazır; geri kalan hareketleri kullanır.", "Taş: {terrain} · Koşullar için İyileştir'i açın.",
-      "Açık teknoloji araştırması", "{improvement} adet üretildi. Şehir bu kareyi çalıştırdığında kaynaklar ekleniyor."
+      "{terrain} · Altın {gold} · Hareket {moves}", "Önce gerekli teknolojiyi öğren, sonra işçiyi kendi toprağındaki uygun araziye götür. Geliştirme kalan tüm hareketi harcar. Her kareyi bir kez geliştirebilirsin.",
+      "Eksik teknoloji — {tech}", "Gerekli {terrain} · Mevcut {current}", "Eksik altın {missing} (gereken {cost})", "Hareketin kalmadı. Sonraki turda inşa et.",
+      "Şehir merkezi geliştirilemez. Yakındaki boş kareye git.", "Burası senin toprağın değil. Şehrin en çok 2 kare çevresindeki toprağına dön.",
+      "Burada {improvement} var. Her kare bir kez geliştirilebilir.", "İnşa edebilirsin. Kalan hareketin tümü harcanır.", "{terrain} · Koşullar için geliştirmeye dokun.",
+      "Araştırmayı aç", "{improvement} tamamlandı. Şehir bu kareyi işlediğinde ek gelir sağlar."
     ],
     "id": [
-      "Di sini: {terrain} · Emas {gold} · Gerakan {moves}", "Selesai teknologi yang dibutuhkan, lalu pindahkan pekerja ke tanah yang dimiliki yang sesuai. Bangunan menggunakan semua gerakan yang tersisa; setiap ubin dapat diperbaiki sekali.",
-      "Teknologi belum selesai: {tech}", "Perlu {terrain}; di sini: {current}", "Tidak cukup emas: {missing} lebih diperlukan (harga {cost})", "Tak ada lagi gerakan. Akhiri putaran sebelum membangun.",
-      "Pusat kota tidak bisa diperbaiki. Pindah ke ubin kosong di dekatnya.", "Bukan wilayahmu. Gunakan tanah milikmu dalam dua langkah dari kota.", "Sudah memiliki {improvement}. Setiap ubin dapat diperbaiki sekali.",
-      "Siap untuk dibangun; menggunakan gerakan yang tersisa.", "Ubin: {terrain} · Buka Improve untuk kondisi.", "Penelitian Teknologi Terbuka", "{improvement} dibangun. Ini menambahkan sumber daya ketika sebuah kota bekerja ubin ini."
+      "{terrain} · Emas {gold} · Gerak {moves}", "Kuasai teknologinya lalu bawa pekerja ke medan yang sesuai di wilayahmu. Perbaikan memakai semua sisa gerak. Tiap petak hanya dapat diperbaiki sekali.",
+      "Belum menguasai {tech}", "Perlu {terrain} · Kini {current}", "Kurang {missing} emas (perlu {cost})", "Gerak habis. Akhiri giliran lalu bangun.",
+      "Pusat kota tidak bisa diperbaiki. Pergi ke petak kosong di dekatnya.", "Bukan wilayahmu. Kembali ke petak milikmu dalam 2 petak dari kota.", "Sudah ada {improvement}. Tiap petak hanya bisa diperbaiki sekali.",
+      "Bisa dibangun. Semua sisa gerak akan dipakai.", "Petak {terrain} · Ketuk perbaikan untuk melihat syarat.", "Buka riset", "{improvement} selesai. Kota mendapat hasil tambahan saat mengolah petak ini."
     ],
     "zh-TW": [
       "當前位置：{terrain} · 金幣 {gold} · 行動力 {moves}", "先完成科技，再把工人移到己方領土內的對應地形。施工消耗所有剩餘行動力；每格只能改良一次。", "未完成科技：{tech}", "需要{terrain}；當前是{current}", "金幣不足：還差 {missing}（需要 {cost}）",
@@ -299,18 +299,18 @@
       "已完成{improvement}；城市工作此格時獲得額外產出。"
     ],
     "ru": [
-      "Здесь: {terrain} · Золото {gold} · Ходы {moves}", "Завершите необходимую технологию, а затем переместите работника на подходящую землю, находящуюся в собственности. Строительство использует все оставшиеся ходы; каждая плитка может быть улучшена один раз.",
-      "Незавершенная технология: {tech}", "Потребности {terrain}; здесь: {current}", "Недостаточно золота: нужно {missing} больше (стоимость {cost})",
-      "Ходов не осталось. Конец хода перед постройкой.", "Центры городов нельзя улучшить. Перейти на соседнюю пустую плитку.", "Не ваша территория. Используйте принадлежащую землю в двух шагах от города.",
-      "Уже {improvement}. Каждую плитку можно улучшить один раз.", "Готов к постройке; использует оставшиеся ходы.", "Плитка: {terrain} · Открыть Улучшить для условий.",
-      "Открытые технологические исследования", "{improvement} построено. Это добавляет ресурсы, когда город работает на этой плитке."
+      "{terrain} · Золото {gold} · Действия {moves}", "Сначала изучите технологию, затем направьте рабочего на нужный рельеф своей земли. Улучшение тратит все оставшиеся действия. На клетке возможно только одно улучшение.",
+      "Не изучено «{tech}»", "Нужно {terrain} · Здесь {current}", "Не хватает золота {missing} (нужно {cost})",
+      "Действия закончились. Стройте на следующем ходу.", "Центр города улучшить нельзя. Перейдите на свободную клетку рядом.", "Это чужая земля. Вернитесь на свою клетку в пределах 2 клеток от города.",
+      "Уже есть «{improvement}». Улучшить клетку можно лишь раз.", "Можно строить. Уйдут все оставшиеся действия.", "Клетка {terrain} · Нажмите на улучшение, чтобы узнать условия.",
+      "К исследованиям", "Улучшение «{improvement}» готово. Обрабатывающий клетку город получит дополнительные ресурсы."
     ],
     "it": [
-      "Qui: {terrain} · Oro {gold} · Si muove {moves}", "Finire la tecnologia richiesta, quindi spostare il lavoratore su un terreno di proprietà adatto. La costruzione utilizza tutte le mosse rimanenti; ogni tessera può essere migliorata una volta.",
-      "Tecnologia incompiuta: {tech}", "Bisogni {terrain}; qui: {current}", "Non abbastanza oro: {missing} più necessari (costo {cost})", "Non ci sono mosse. Termina il turno prima di costruire.",
-      "I centri cittadini non possono essere migliorati. Spostare su una tessera vuota vicina.", "Non il vostro territorio. Utilizzare il terreno di proprietà entro due passi di una città.",
-      "Ne ha già {improvement}. Ogni tessera può essere migliorata una volta.", "Pronto per essere costruito; utilizza le mosse rimanenti.", "Numero di pagine: {terrain} · Aprire Migliorare per le condizioni.",
-      "Ricerca tecnologica aperta", "{improvement} costruiti. Aggiunge risorse quando una città lavora questa tessera."
+      "{terrain} · Oro {gold} · Movimento {moves}", "Impara la tecnologia richiesta e sposta il lavoratore su un terreno adatto nel tuo territorio. L’intervento usa tutto il movimento residuo. Puoi migliorare ogni casella una sola volta.",
+      "Manca la tecnologia {tech}", "Serve {terrain} · Qui {current}", "Mancano {missing} oro (costo {cost})", "Movimento esaurito. Costruisci nel turno successivo.",
+      "Il centro città non si può migliorare. Vai su una casella libera vicina.", "Non è il tuo territorio. Torna su un tuo terreno entro 2 caselle dalla città.",
+      "C’è già {improvement}. Ogni casella si migliora una sola volta.", "Puoi costruire. Userai tutto il movimento residuo.", "Casella {terrain} · Tocca il miglioramento per i requisiti.",
+      "Apri la ricerca", "Completato {improvement}. La città ottiene risorse extra quando sfrutta la casella."
     ]
   };
   for(const [code,values] of Object.entries(workerText)) {

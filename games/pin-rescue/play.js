@@ -34,7 +34,7 @@
   }
   function read(merge=false){
     try{
-      const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storage));
+      const data=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storage));
       if(!data)return;
       for(let i=0;i<total;i++){
         const r=data.records?.[i];
@@ -55,7 +55,7 @@
   }
   function unlocked(i){return !!window.BooplandFeed || i===0||!!records[i-1]?.best}
   function save(){
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(storage,JSON.stringify({layout:2,index,path,records}))}catch{}
+    try{(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storage,JSON.stringify({layout:2,index,path,records}))}catch{}
   }
   function remember(){
     const r=records[index];
@@ -130,9 +130,12 @@
     Paint.draw(level,geometry,display,{time:reduced.matches?0:clock/500,focus,drag,f,
       progress:f?elapsed/(durations[f.kind]||180):0,flipped:facing});
   }
+  let away=false;
+  window.addEventListener('blur',()=>{away=true;drag=null});
+  window.addEventListener('focus',()=>{away=false;last=0;wake()});
   function tick(now){
     raf=0;
-    if(document.hidden||dialog.open){last=0;return}
+    if(away||document.hidden||dialog.open){last=0;return}
     if(!frames.length&&now-last<64){wake();return}
     const delta=last?Math.min(64,now-last):0;
     last=now;clock+=delta;
@@ -247,6 +250,7 @@
       content.append(map);
     }
     if(!dialog.open)dialog.showModal();
+    if(kind==='help')dialog.scrollTop=0;
   }
 
   function hit(e) {

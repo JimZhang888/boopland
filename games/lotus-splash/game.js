@@ -162,7 +162,21 @@ softPlay((ui) => {
         s.wave.map((v) => v.j)
       );
   }
+  // Adjacent touch targets overlap slightly. Preview and release use the same drop.
+  function target(s, x, y) {
+    let choice = -1, distance = 39;
+    for (let i = 0; i < s.a.length; i++) {
+      if (!s.a[i]) continue;
+      const d = Math.hypot(X(i) - x, Y(i) - y);
+      if (d < distance) {
+        distance = d;
+        choice = i;
+      }
+    }
+    return choice;
+  }
   function draw(s) {
+    const aimed = ui.aim && !active(s) && s.drops ? target(s, ui.aim.x, ui.aim.y) : -1;
     sprite(
       'pond',
       200,
@@ -193,27 +207,25 @@ softPlay((ui) => {
           star(x + 17, y - 23, 5 + Math.sin(ui.time * 4 + i) * 2, '#fff9bf', '#b89b42');
         }
       } else local(x, y, 1, ui.time * 0.04 + i, () => sprite('lily', 0, 0, 68, 68, lotus));
-      if (ui.aim && Math.hypot(ui.aim.x - x, ui.aim.y - y) < 37 && k)
-        oval(x, y, 36, 35, null, '#306e62', 2.4);
+      if (i === aimed) oval(x, y, 36, 35, null, '#306e62', 2.4);
     }
-    if (ui.aim && !active(s)) {
-      let i = s.a.findIndex((k, j) => k === 4 && Math.hypot(X(j) - ui.aim.x, Y(j) - ui.aim.y) < 39);
-      if (i >= 0)
-        for (let d of [-1, 1, -5, 5]) {
-          let j = i;
-          while (
-            j + d >= 0 &&
-            j + d < 30 &&
-            (Math.abs(d) > 1 || Math.floor(j / 5) === Math.floor((j + d) / 5))
-          ) {
-            j += d;
-            if (s.a[j]) {
-              line(X(i), Y(i), X(j), Y(j), '#fff9c7', 4, [5, 6]);
-              oval(X(j), Y(j), 33, 33, null, '#e78a53', 3);
-              break;
-            }
+    if (s.a[aimed] === 4) {
+      const i = aimed;
+      for (let d of [-1, 1, -5, 5]) {
+        let j = i;
+        while (
+          j + d >= 0 &&
+          j + d < 30 &&
+          (Math.abs(d) > 1 || Math.floor(j / 5) === Math.floor((j + d) / 5))
+        ) {
+          j += d;
+          if (s.a[j]) {
+            line(X(i), Y(i), X(j), Y(j), '#fff9c7', 4, [5, 6]);
+            oval(X(j), Y(j), 33, 33, null, '#e78a53', 3);
+            break;
           }
         }
+      }
     }
     for (let { i, j } of s.wave) {
       let p = clamp(s.timer / 0.255, 0, 1),
@@ -235,14 +247,21 @@ softPlay((ui) => {
     draw,
     active,
     step,
-    valid: (s) => s.a?.length === 30 && Array.isArray(s.wave),
+    valid: (s) => Array.isArray(s.a) && s.a.length === 30 && s.a.every(k => Number.isInteger(k) && k >= 0 && k <= 4) &&
+      Array.isArray(s.wave) && s.wave.every(v => v && [v.i,v.j].every(i => Number.isInteger(i) && i >= 0 && i < 30)) &&
+      [s.wait,s.rain,s.timer,s.level,s.drops,s.chain].every(Number.isFinite),
+    preview(s, { x, y }) {
+      if (active(s) || !s.drops) return '';
+      const i = target(s, x, y);
+      return i < 0 ? '' : t('dropsNeeded', { n: 5 - s.a[i] });
+    },
     tap(s, x, y) {
       if (s.wait) {
         s.wait = 0.01;
         return;
       }
       if (active(s) || !s.drops) return;
-      let i = s.a.findIndex((k, j) => k && Math.hypot(X(j) - x, Y(j) - y) < 39);
+      const i = target(s, x, y);
       if (i < 0) return;
       s.drops--;
       s.chain = 0;

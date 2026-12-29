@@ -8,11 +8,11 @@
     "de": { "description": "Chinesische Verse beim Mondfest, ein fehlendes Zeichen und neun Ausgänge. Finde im Dichterkreis Druckfehler und ordne Verse." },
     "es": { "description": "Recita poesía china en el banquete lunar. Sigue la pista de una palabra perdida hasta nueve finales y corrige versos en el círculo poético." },
     "pt-BR": { "description": "Leve versos chineses ao banquete da lua. Investigue uma palavra perdida, descubra nove finais e ponha versos em ordem no sarau." },
-    "vi": {"description":"Đem thơ Trung Quốc đến một bữa tiệc dưới ánh trăng. Đi tìm một từ thiếu đến chín kết thúc, sau đó sửa chữa lỗi in và sắp xếp lại các dòng trong vòng thơ."},
-    "tr": {"description":"Ay ışığında bir ziyafete Çin şiiri getir. Kayıp bir kelimeyi dokuz sonuna kadar takip et, sonra yazım hatalarını düzelt ve şiir çemberinde satırları yeniden düzenle."},
-    "id": {"description":"Bawa puisi Cina ke pesta bercahaya bulan. Melacak kata yang hilang ke sembilan akhiran, kemudian memperbaiki kesalahan cetak dan menyusun ulang baris dalam lingkaran puisi."},
+    "vi": {"description":"Mang thơ Đường Tống đến tiệc Trung thu, cùng tri kỷ tìm chữ mất trong thiếp tuyển sinh. Khám phá chín kết cục, sửa chữ, xếp câu và đoán tựa thơ ở hội bốn mùa."},
+    "tr": {"description":"Tang ve Song şiirleriyle Güz Ortası şölenine katıl. Dostunla öğrenci ilanındaki eksik yazı karakterini ara. Dokuz sonu keşfet, dört mevsim şiir buluşmasında yazıyı düzelt, dizeleri sırala ve başlığı bul."},
+    "id": {"description":"Hadiri perjamuan Pertengahan Musim Gugur dengan puisi Tang dan Song. Cari aksara yang hilang di pengumuman penerimaan murid bersama sahabatmu. Temukan sembilan akhir, koreksi aksara, urutkan larik, dan tebak judul di festival puisi empat musim."},
     "zh-TW": {"description":"攜唐宋詩詞赴中秋宴，和知己追查招生帖上消失的一個字。重走九種結局，來四時詩會校字、排詩、辨題。"},
-    "ru": {"description":"Принесите китайские стихи на лунный пир. Проследить недостающее слово до девяти окончаний, затем исправить ошибки и переупорядочить строки в поэтическом круге."},
-    "it": {"description":"Portare il verso cinese a una festa al chiaro di luna. Traccia una parola mancante a nove finali, poi correggi errori di battitura e riordina le righe nel cerchio della poesia."}
+    "ru": {"description":"На празднике середины осени читайте стихи эпох Тан и Сун. Вместе с другом найдите иероглиф, исчезнувший из объявления о наборе учеников. Откройте девять финалов, исправляйте знаки, собирайте строки и угадывайте названия на поэтических встречах четырёх сезонов."},
+    "it": {"description":"Porta i versi Tang e Song alla festa di metà autunno e cerca con un amico il carattere scomparso dal bando di ammissione. Scopri nove finali e, al festival delle quattro stagioni, correggi caratteri, riordina versi e riconosci titoli."}
   }
 }

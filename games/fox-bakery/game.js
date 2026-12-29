@@ -1,6 +1,8 @@
 (() => {
 'use strict';
 const B=Bakery,A=BakeryArt,$=q=>document.querySelector(q),canvas=$('canvas'),dialog=$('dialog');
+if(!window.BooplandProgress)return;
+const localProgress=window.BooplandProgress();
 const key='boopland:fox-bakery:1',t=(id,v)=>BooplandI18n.t('fox-bakery.'+id,v);
 const img=(name,alt='')=>'<img alt="'+alt+'" src="assets/'+name+'.webp">';
 const btn=(act,label,css='',attr='')=>'<button data-do="'+act+'" class="'+css+'" '+attr+'>'+label+'</button>';
@@ -16,15 +18,15 @@ const icons={
 document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 32 32" aria-hidden="true">'+icons[el.dataset.icon]+'</svg>'));
 let p=B.start(),memory=false,damage=false,ready=false;
 try{
- const raw=localStorage.getItem(key);
+ const raw=localProgress.getItem(key);
  if(raw){const data=JSON.parse(raw);p=B.restore(data);damage=data?.v!==1||data?.sales?.length!==p.sales.length||JSON.stringify(data?.work)!==JSON.stringify(p.work)}
 }catch(err){if(err instanceof SyntaxError)damage=true;else memory=true}
 let o,w,stage,screen='',drag=null,hold=null,clock=0,started=0,frame=0,noticeTimer,running=false;
-function save(){try{localStorage.setItem(key,JSON.stringify(p))}catch{memory=true}}
+function save(){try{localProgress.setItem(key,JSON.stringify(p));memory=false;}catch{memory=true}}
 function msg(id){
  clearTimeout(noticeTimer);
  $('#notice').hidden=!id;
- if(id){$('#notice').textContent=t(id);noticeTimer=setTimeout(()=>$('#notice').hidden=true,1850)}
+ if(id){$('#notice').textContent=t(id);noticeTimer=setTimeout(()=>$('#notice').hidden=true,id==='recoverOrder'?4500:1850)}
 }
 function paint(time){
  const ratio=drag?.ratio||0;
@@ -146,7 +148,7 @@ function gesture(e){
 }
 function down(e){
  if(!ready||screen||!e.isPrimary||e.button!==0||drag||hold!==null)return;
- if(stage===5){if(e.pointerType==='touch')lastTouch={at:performance.now()};running?finish():begin();return}
+ if(stage===5){if(e.pointerType==='touch')lastTouch=e.pointerId;running?finish():begin();return}
  if(stage===4){hold=e.pointerId;e.currentTarget.setPointerCapture(hold);begin();return}
  if(stage>5)return;
  if(stage===2&&w.fill<0){msg('pick');return}
@@ -159,7 +161,7 @@ canvas.addEventListener('pointerdown',down);
 canvas.addEventListener('pointermove',gesture);
 $('#controls').addEventListener('pointerdown',e=>{if(stage===4&&e.target.closest('[data-do="time"]'))down(e)});
 window.addEventListener('pointerup',e=>{
- if(e.pointerId===hold){if(e.pointerType==='touch')lastTouch={at:performance.now()};finish();return}
+ if(e.pointerId===hold){if(e.pointerType==='touch')lastTouch=e.pointerId;finish();return}
  if(drag?.id===e.pointerId){gesture(e);if(drag?.ratio>.15)msg('trace');drag=null;paint()}
 });
 window.addEventListener('pointercancel',e=>{
@@ -248,9 +250,13 @@ function act(id,e){
  if(id==='time'&&(stage===5||stage===4&&e.detail===0)){running?finish():begin()}
  if(id==='sell'&&stage===6){
    const {fill,rise,heat}=w;
-   p.sales.push({fill,rise,heat});p.work=B.fresh();
-   p.closed=p.sales.length%2===0;save();
-   render();if(p.closed)show(closedSheet())
+   const recovering=!!p.held;
+   p=B.sell(p,{fill,rise,heat});save();
+   render();
+   if(p.closed)show(closedSheet());
+   else if(p.failed)show('fail');
+   else if(p.held)msg('recoverOrder');
+   else if(recovering)msg('repair')
  }
 }
 // Chrome can suppress the synthetic click immediately following a swipe.
@@ -261,16 +267,20 @@ document.addEventListener('pointerup',e=>{
  const el=e.target.closest('button[data-do]');
  if(!el||el.disabled||el.dataset.do==='time'&&stage===4)return;
  if(!el.contains(document.elementFromPoint(e.clientX,e.clientY)))return;
- lastTouch={at:performance.now()};act(el.dataset.do,e)
+ lastTouch=e.pointerId;act(el.dataset.do,e)
 });
 document.addEventListener('click',e=>{
- if(e.detail&&lastTouch&&performance.now()-lastTouch.at<500)return;
+ // A slow frame may delay the compatibility click. WebKit reports it as
+ // a mouse click without a new pointerdown. A real mouse press clears it.
+ if(e.detail&&lastTouch!==null&&(e.pointerId===lastTouch||e.pointerType!=='touch')){
+   lastTouch=null;return
+ }
  const el=e.target.closest('button[data-do]');
  if(el&&!el.disabled)act(el.dataset.do,e)
 });
 dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
 window.addEventListener('keydown',e=>{
- if(!ready||e.repeat||screen)return;
+ if(!ready||e.repeat||screen||e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.key==='Escape'){e.preventDefault();show('pause');return}
  if(e.target!==canvas)return;
  if(stage<4){
@@ -293,6 +303,7 @@ const load=A.ready.then(()=>{
  ready=true;A.resize();render();
  if(p.closed)show(closedSheet());
  else if(p.failed)show('fail');
+ else if(p.held)msg('recoverOrder');
  else if(damage)msg('repair');
  else if(stage===4&&w.rise||stage===5&&w.heat)show('pause');
 });

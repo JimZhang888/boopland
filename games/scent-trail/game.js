@@ -116,7 +116,7 @@
     defs,
   } = Ink;
   const tr = k => BooplandI18n.t(k);
-  const pad = (x, y, w, h, f = N) => q(x, y, w, h, f, 11, 'transparent', 0);
+  const pad = (x, y, w, h, f = 'transparent') => q(x, y, w, h, f, 11, N, 0);
   const band = (x, y, body, color = Y) => g(x, y, q(-25, -13, 50, 26, color, 12, K, 1.4) + body);
   const halo = (x, y, r = 32) => c(x, y, r + 4, '#fff3af99', '#e39936', 3) + c(x, y, r, N, '#fff4c9', 2);
   const num = (x, y, v, col = K) => c(x, y, 12, col, W) + t(x, y + 6, v, 16, W);
@@ -182,6 +182,8 @@
         String(i + 1) + ' · ' + val,
       );
     }
+    // Food, shadows and ants are drawn over the selectable roads.
+    art += '<g pointer-events="none">';
     art += loop(4, i =>
       g(
         51 + i * 99,
@@ -224,6 +226,7 @@
             : dot(0, 0, 5, a.got ? J : R) + dot(1, -1, 1, W),
         );
       });
+    art += '</g>';
     art += t(327, 324, '★ ' + s.used + '/' + s.par, 18, K);
     if (!s.end && m !== 12) {
       const plain = apply(s, 12);
@@ -345,6 +348,13 @@
     10,
   ];
   view.creator = {
+    control(row, key, label) {
+      const i = +key;
+      if (i < 4) return [label('fruit', i) + ' · ' + row[0][i]];
+      if (i < 10) return [label('fruit', 4) + ' ' + (i - 3) + ' · ' + row[1][i - 4]];
+      return [label('fruit', 5) + ' ' + (i - 9) + ' · ' + (row[3][i - 10] + 1 || label('empty'))];
+    },
+    metric: 'road',
     height: 298,
     code: row => 'A' + row[0].join('') + row[1].join('') + row[3].map(i => i + 1).join(''),
     decode: code => {
@@ -355,7 +365,13 @@
       if (!code) return farmRow('A35233212130000');
       if (/^A[1-5]{4}[0-7]{6}[0-6]{4}$/.test(code)) return farmRow(code);
     },
-    check: row => plan(start(row)).path?.length || 0,
+    preview(row) {
+      const result = plan(start(row));
+      return result.path ? result.cost : null;
+    },
+    check(row) {
+      return this.preview(row) != null;
+    },
     toggle(row, k) {
       k = +k;
       const i = k < 4 ? 0 : k < 10 ? 1 : 3,
@@ -395,22 +411,45 @@
     const stage = document.getElementById('stage');
     stage.style.touchAction = 'none';
     let pulled = null,
-      ignore = 0;
+      handledPress = null;
+    // Neighbouring hit areas overlap at a fork. Choose the closest road
+    // in drawing coordinates, independent of SVG paint order.
+    function roadAt(node, event) {
+      const index = Number(node.dataset.choice);
+      if (!(index >= 0 && index < 6)) return node;
+      const matrix = node.getScreenCTM();
+      if (!matrix) return node;
+      const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+      let best = index;
+      let distance = Infinity;
+      for (let i = 0; i < 6; i++) {
+        const [x, y, u, v] = edge(i);
+        const dx = u - x, dy = v - y;
+        const t = ((point.x - x) * dx + (point.y - y) * dy) / (dx * dx + dy * dy);
+        const f = Math.max(0, Math.min(1, t));
+        const gap = Math.hypot(point.x - x - f * dx, point.y - y - f * dy);
+        if (gap < distance) {
+          best = i;
+          distance = gap;
+        }
+      }
+      return stage.querySelector('[data-choice="' + best + '"]') || node;
+    }
     stage.addEventListener('pointerdown', event => {
+      if (event.isPrimary) handledPress = null;
       const node = event.target.closest('[data-choice]');
       if (!node || event.button !== 0 || !event.isPrimary || stage.getAttribute('aria-busy') === 'true')
         return;
-      pulled = { node, x: event.clientX, y: event.clientY, p: event.pointerId };
+      pulled = { node: roadAt(node, event), x: event.clientX, y: event.clientY, p: event.pointerId };
       stage.setPointerCapture(event.pointerId);
-      ignore = 0;
     });
     stage.addEventListener('pointerup', event => {
       if (!pulled || event.pointerId !== pulled.p) return;
       const { x, y, node } = pulled;
       pulled = null;
       const swiped = Math.hypot(event.clientX - x, event.clientY - y) > 9;
-      if (swiped || event.target === stage) {
-        ignore = performance.now() + 400;
+      if (swiped || !node.contains(event.target)) {
+        handledPress = event.pointerId;
         node.dispatchEvent(new MouseEvent('click', { bubbles: true }));
       }
     });
@@ -421,7 +460,13 @@
     stage.addEventListener(
       'click',
       event => {
-        if (event.isTrusted && event.detail && performance.now() < ignore) event.stopImmediatePropagation();
+        if (
+          handledPress !== null && event.isTrusted && event.detail &&
+          (!event.pointerId || event.pointerId === handledPress || event.sourceCapabilities?.firesTouchEvents)
+        ) {
+          handledPress = null;
+          event.stopImmediatePropagation();
+        }
       },
       true,
     );

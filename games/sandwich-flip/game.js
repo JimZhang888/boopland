@@ -41,9 +41,23 @@ function slice(k, split=false) {
 $('art').innerHTML = defs;
 $('chefArt').innerHTML = chef;
 
+const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+  scores: { ratings:'max' },
+  levels: ['saved'],
+  merge(next, other, before, slots) {
+    if (next.sounds === before.sounds && typeof other.sounds === 'boolean') next.sounds = other.sounds;
+    if (!other.remix?.saved) return;
+    next.remix ??= {active:null, saved:{}, ratings:remix.map(() => 0)};
+    slots(next.remix.saved, other.remix.saved, before.remix?.saved);
+    next.remix.ratings = next.remix.ratings.map((r,i) => {
+      const n = other.remix.ratings?.[i];
+      return [1,2].includes(n) ? Math.max(r,n) : r;
+    });
+  }
+});
 let storage, data;
 try {
-  storage = window.BooplandFeed?.storage ?? localStorage;
+  storage = tabSave;
   data = JSON.parse(storage.getItem(storeKey));
 } catch {}
 const validIndex = (i,count) => Number.isInteger(i) && i>=0 && i<count;
@@ -81,7 +95,7 @@ for (let i=0;i<total;i++) {
     saved[i]={moves:log,used:!!record.used};
   }
 }
-function save(){
+function save(setting){
   saved[level]={moves,used:usedHelp};
   if(!special(level))standardIndex=level;
   // Preserve every v1 field and its indexing. Challenge progress is additive.
@@ -94,7 +108,7 @@ function save(){
   if(Object.keys(altSave).length){
     entry.remix={active:special(level)?level-regularCount:null,saved:altSave,ratings:grades(regularCount)};
   }
-  try{ storage?.setItem(storeKey,JSON.stringify(entry)); }catch{}
+  try{ storage?.setItem(storeKey,JSON.stringify(entry),setting); }catch{}
 }
 function sound(kind) {
   if(!sounds || document.hidden)return;
@@ -437,7 +451,7 @@ panel.onclick=e=>{
 };
 $('guide').onclick=()=>openPanel('help');
 $('levels').onclick=showOrders;
-$('audio').onclick=()=>{sounds=!sounds;translate();sound('select');save()};
+$('audio').onclick=()=>{sounds=!sounds;translate();sound('select');save('sounds')};
 $('again').onclick=retry;$('rewind').onclick=undo;$('clue').onclick=hint;
 document.addEventListener('pointerdown',()=>{
   keyMode=false;

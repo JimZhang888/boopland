@@ -1,13 +1,15 @@
 (()=>{
 'use strict';
+if(!window.BooplandProgress)return;
+const localProgress=window.BooplandProgress();
 const R=Reef,$=sel=>document.querySelector(sel),t=BooplandI18n.t,key='boopland-pocket-aquarium-1';
 const dialog=$('dialog'),article=$('article'),nav=$('nav'),canvas=$('canvas');
 let s=R.fresh(),panel='',selected=0,place=null,drag=null,notice='',lastSave=0,ready=false,readonly=false;
 try{
- const raw=localStorage.getItem(key);
+ const raw=localProgress.getItem(key);
  if(raw!==null){
    try{const a=JSON.parse(raw);if(!R.valid(a))throw Error();s=a}
-   catch{notice='corrupt';try{const a=JSON.parse(localStorage.getItem(key+'.copy'));if(R.valid(a)){s=a;notice='backup'}}catch{}}
+   catch{notice='corrupt';try{const a=JSON.parse(localProgress.getItem(key+'.copy'));if(R.valid(a)){s=a;notice='backup'}}catch{}}
  }
 }catch{notice='storage';readonly=true}
 const tank=createTank(canvas,R,()=>s);
@@ -30,11 +32,15 @@ const end=()=>['won','loss','report'].includes(s.phase);
 const run=()=>s.phase==='run';
 const checked=x=>x?'✓ ':'○ ';
 function save(){
- if(readonly)return;
+ // Limit periodic retries while blocked. A new action can still save immediately.
+ lastSave=performance.now();
  try{
    const data=JSON.stringify(s);
-   localStorage.setItem(key,data);localStorage.setItem(key+'.copy',data);lastSave=performance.now()
- }catch{readonly=true;toast(t('storage'))}
+   localProgress.setItem(key,data);
+   const current=localProgress.getItem(key);
+   if(current)(window.BooplandStorage??localStorage).setItem(key+'.copy',current);
+   readonly=false;
+ }catch{if(!readonly)toast(t('storage'));readonly=true}
 }
 let timer;
 function toast(text){
@@ -60,6 +66,7 @@ function advice(){
  return t(R.stages[s.stage+1])+' · '+t('day',{n:d})+' · '+v+' '+t('visits')+' · '+money(price);
 }
 function paint(){
+ wake();
  const q=R.quote(s),fees=R.fees(s);
  $('#day').textContent=day();$('#cash').innerHTML=image('coin')+s.cash;
  $('#label').innerHTML=image(R.stages[s.stage])+t(R.stages[s.stage]);
@@ -80,7 +87,7 @@ function paint(){
 function show(name,i=0,keep=false){
  const pos=keep?article.scrollTop:0;
  panel=name;selected=i;$('#note').textContent='';$('#hint').textContent='';clearTimeout(timer);
- let h=t(name),body='',foot='',q=R.quote(s);
+ let h='',body='',foot='',q=R.quote(s);
  const close=$('dialog [data-do=close]');
  close.hidden=name==='result';
  switch(name){
@@ -106,7 +113,7 @@ function show(name,i=0,keep=false){
      R.kinds.map((k,j)=>R.count(s,j)?row(t(k.name)+' · '+k.lo+'–'+k.hi+'°C',R.fit(s,j)?'<span class="warn">'+t(R.fit(s,j))+'</span>':'✓'):'').join('');
    break;
  case 'fish':case 'album':
-   h+=' · '+(name==='album'?s.seen.length+'/12':s.fish.length+'/'+R.cap[s.stage]);
+   h=t(name)+' · '+(name==='album'?s.seen.length+'/12':s.fish.length+'/'+R.cap[s.stage]);
    body=box(t('stars')+' · '+animal(s.nest)+' '+s.eggs+'/2 '+(R.breed(s)?' · '+t(R.breed(s)):'✓'))+
      R.kinds.map((k,j)=>btn('entry:'+j,image(k.name)+'<span>'+t(k.name)+' × '+R.count(s,j)+'<small>'+req(j)+'</small></span>'+
        (name==='album'?(s.seen.includes(j+6)?image('star'+j):'★ ?'):k.stage>s.stage?t(R.stages[k.stage]):money(k.cost))+' ›',R.count(s,j)&&R.fit(s,j)?'warn':'')).join('');
@@ -123,11 +130,11 @@ function show(name,i=0,keep=false){
     (b?btn('sell:'+(i+6),t('sell')+' · '+animal(i+6)+' × '+b+' · '+money(plus(R.refund(i+6)))):'');
    foot=btn('fish',t('fish'))+btn('buy:'+i,k.stage>s.stage?t(R.stages[k.stage]):t('buy')+' '+money(k.cost),'primary');break}
  case 'decor':
-   h+=' · '+s.sites.length+'/'+R.slots[s.stage]+' · '+money(s.cash);
+   h=t(name)+' · '+s.sites.length+'/'+R.slots[s.stage]+' · '+money(s.cash);
    body='<p>'+t('move')+'</p>'+R.decor.map((d,j)=>btn('place:'+j,image(d)+'<span>'+t(d)+'<small>'+t('perk'+j)+'</small></span>'+money(R.prices[j]))).join('')+
      s.sites.map((a,j)=>row(t(R.decor[a.type])+' '+(j+1),btn('remove:'+j,t('sell')+' '+money(Math.floor(R.prices[a.type]/2))))).join('');break;
  case 'build':
-   h+=' · '+money(s.cash);
+   h=t(name)+' · '+money(s.cash);
    body=R.stages.map((z,j)=>{
      const [cost,v,d]=R.projects[j];
      return '<div class="row box">'+image(z)+'<span><b>'+t(z)+'</b><br><small>'+t('fish')+' '+R.cap[j]+' · '+t('decor')+' '+R.slots[j]+'</small>'+
@@ -154,13 +161,14 @@ function show(name,i=0,keep=false){
      '<p>'+starGoal()+'</p>'+(lost?box(t('rescueTip')):'');
    foot=(lost||won?btn('reset',t('new')):'')+btn('next',t(lost?'recover':won?'free':'next'),'primary');break}
  }
- $('#heading').textContent=h;article.innerHTML=body;nav.innerHTML=foot;
+ $('#heading').textContent=h||t(name);article.innerHTML=body;nav.innerHTML=foot;
  if(!dialog.open)dialog.showModal();
+ if(name==='result')nav.querySelector('[data-do=next]').focus({preventScroll:true});
  article.scrollTop=pos;
 }
 function hide(){
  if(end()){show('result');return}
- panel='';dialog.close();
+ panel='';dialog.close();last=performance.now();wake();
  if(place)$('#hint').textContent=t('drop');
 }
 function change(k,i,p){
@@ -189,7 +197,7 @@ function press(raw){
  if(k==='go'){
    if(end()){show('result');return}
    if(run()){show('pause');return}
-   clearTimeout(timer);$('#hint').textContent='';change('open');return
+   clearTimeout(timer);$('#hint').textContent='';last=performance.now();change('open');return
  }
  if(['help','goal','build','entry','album','fish','ledger','temp','price','decor','reset'].includes(k)){
    if(place)cancel();show(k,Number.isNaN(i)?0:i);return
@@ -215,7 +223,7 @@ function press(raw){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled)press(b.dataset.do)});
 dialog.addEventListener('cancel',e=>{e.preventDefault();hide()});
 document.addEventListener('keydown',e=>{
- if(!dialog.open&&e.key==='Escape'){if(place)cancel();else show('pause')}
+ if(!dialog.open&&e.key==='Escape'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();if(place)cancel();else show('pause')}
 });
 function point(e){
  const r=canvas.getBoundingClientRect();
@@ -227,10 +235,11 @@ function pos(p){
 canvas.onpointerdown=e=>{
  if(!ready||!e.isPrimary||e.button!==0||run()||end())return;
  const p=point(e);canvas.setPointerCapture(e.pointerId);
- drag={...p,...tank.hit(p.x,p.y),moved:false,id:e.pointerId};
+ drag={...p,...tank.hit(p.x,p.y),moved:false,id:e.pointerId};wake();
  if(place)Object.assign(place,pos(p));
 };
 canvas.onpointermove=e=>{
+ if(place||drag)wake();
  const p=point(e);
  if(place)Object.assign(place,pos(p));
  if(!drag||drag.id!==e.pointerId||place||drag.j<0)return;
@@ -249,8 +258,14 @@ canvas.onpointerup=e=>{
  else care('feed',p.x)
 };
 canvas.onpointercancel=()=>{drag=null;save()};
-let last=0;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let last=0,raf=0,swimTimer=0;
+function wake(){
+ clearTimeout(swimTimer);
+ if(ready&&!raf&&!document.hidden&&!dialog.open)raf=requestAnimationFrame(tick);
+}
 function tick(now){
+ raf=0;
  const dt=Math.min(.09,Math.max(0,(now-last)/1000));last=now;
  if(ready&&!document.hidden&&!dialog.open){
    if(run()){
@@ -261,16 +276,18 @@ function tick(now){
        if(now-lastSave>900)save()
      }
    }
-   tank.frame(dt,place)
+   tank.frame(dt,place);
+   if(dialog.open)return;
+   if(run()||drag)wake();
+   else swimTimer=setTimeout(wake,reduced.matches?56:26);
  }
- requestAnimationFrame(tick)
 }
 function suspend(){
  if(!ready)return;
  if(run()&&!dialog.open)show('pause');
  last=0;save()
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else last=performance.now()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else{last=performance.now();wake()}});
 window.addEventListener('pagehide',suspend);
 window.addEventListener('blur',suspend);
 window.addEventListener('boopland:languagechange',()=>{paint();if(dialog.open)show(panel,selected,true);else $('#hint').textContent=place?t('drop'):''});
@@ -278,7 +295,6 @@ const loaded=tank.ready.then(()=>{
  ready=true;paint();tank.frame(0,null);
  if(end())show('result');else if(run())show('pause');
  if(notice)toast(t(notice));
- requestAnimationFrame(tick)
 });
 window.BooplandLoader?.waitFor(loaded)
 })();

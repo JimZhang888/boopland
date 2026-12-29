@@ -47,7 +47,7 @@ article strong{color:#486640}
 .row b{margin-left:auto;font-size:1.3rem}
 .row small{color:#72583c}
 .center{text-align:center}
-@media(hover:hover){button:hover,a:hover{background-color:#dccbac5e;transform:translateY(-1px)}button.primary:hover,#actions .primary:hover{background-color:#415d3c}}
+@media(hover:hover){button:hover,a:hover{background-color:#dccbac5e;}button.primary:hover,#actions .primary:hover{background-color:#415d3c}}
 button:active,a:active{transform:translateY(2px)}
 :focus-visible{outline:3px solid #397790;outline-offset:-2px}
 @media(max-width:740px){
@@ -99,3 +99,9 @@ button:active,a:active{transform:translateY(2px)}
  .pick button{padding:2px 3px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root:is(:lang(ru), :lang(fr), :lang(es)) :is(h1,h2){font-family:Georgia,serif}
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+@media(max-height:350px) and (min-width:541px){
+ article:has(.row) p.center{margin:2px 0}
+ article:has(.row) .row{padding-block:1px}
+}

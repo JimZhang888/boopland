@@ -331,6 +331,12 @@
   // A seven-day playbill can be shared offline. Validate the calendar before enabling play.
   const parseWeek = code => [code.slice(1, 8), +code[8], +code[9], +code[10]];
   view.creator = {
+    control(row, key, label) {
+      const i = +key;
+      if (i < 7) return [BooplandI18n.t('inkMaker.date', { n: i + 1 }) + ' · ' + label('weather', +row[0][i])];
+      return [label('weather', i - 4) + ' · ' + row[i - 6]];
+    },
+    metric: 'half',
     height: 238,
     code: row => 'W' + row.join(''),
     decode: parseWeek,

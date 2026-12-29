@@ -22,26 +22,27 @@
     try {
       const data=JSON.parse(storage?.getItem(key));
       const valid=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
-      if(!data||!valid(data.mode,3)||!valid(data.level,puzzles.length)||!valid(data.map,arenas.length)||
+      if(!data)return;
+      if(Array.isArray(data.done))state.done=[...new Set(data.done.filter(i=>valid(i,puzzles.length)))];
+      state.sound=data.sound!==false;
+      if(!valid(data.mode,3)||!valid(data.level,puzzles.length)||!valid(data.map,arenas.length)||
         !valid(data.skill,3)||!Array.isArray(data.path)||data.path.length>30||
         !(data.first===null || data.mode && [-1,0,1].includes(data.first)))return;
       for(const k of ['mode','level','map','skill','path','first'])state[k]=data[k];
-      if(Array.isArray(data.done))state.done=[...new Set(data.done.filter(i=>valid(i,puzzles.length)))];
-      state.sound=data.sound!==false;
     } catch {}
   }
   restore();
   state.level=window.BooplandFeed?.pick(puzzles.length) ?? state.level;
-  function save(){
+  function save(setting){
     // Do not let a stale tab rewrite a newer game just because it closed.
     const snapshot=JSON.stringify(state);
     if(saved && written===snapshot)return;
     try {
-      storage?.setItem(key,snapshot);
+      storage?.setItem(key,snapshot,setting);
       written=snapshot;saved=!!storage;
     }catch{saved=false;}
   }
-  const icon=name=>'<svg aria-hidden="true"><use href="#i-'+name+'"/></svg>';
+  const icon=name=>'<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
   const pad=n=>String(n).padStart(2,'0');
   const dialogPanel=$('#panel');
   let b, s, history, order, last, clock=0, tick=0, request=0, blinkTimer=0, blink=-1;
@@ -365,7 +366,7 @@
   }
   modeBtns.forEach((btn,i)=>btn.onclick=()=>open(['puzzle','solo','duo'][i]));
   $('#pick').onclick=()=>modeBtns[state.mode].click();
-  $('#sound').onclick=()=>{state.sound=!state.sound;enableAudio();sound('pop');save();names();};
+  $('#sound').onclick=()=>{state.sound=!state.sound;enableAudio();sound('pop');save('sound');names();};
   $('#help').onclick=()=>open('help');
   $('#pause').onclick=()=>open('pause');
   $('#close').onclick=dismiss;

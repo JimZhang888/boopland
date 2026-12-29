@@ -13,11 +13,11 @@
     "de": { "title": "Papiermaschinen", "description": "Baue aus Stäben, Rädern, Federn und Seilen eine Maschine. Fahre, liefere, überwinde Gräben und verbessere deinen Entwurf." },
     "es": { "title": "Máquinas de papel", "description": "Construye con barras, ruedas, resortes y cuerdas. Conduce, entrega paquetes, cruza fosos y mejora tu máquina tras cada prueba." },
     "pt-BR": { "title": "Máquinas de papel", "description": "Construa com barras, rodas, molas e cordas. Dirija, entregue pacotes, atravesse valas e melhore sua máquina a cada teste." },
-    "vi": {"title":"Xưởng máy giấy","description":"Xây dựng một cỗ máy bằng gỗ giấy với thanh, bánh xe, lò xo và dây. Lái xe, giao hàng, vượt qua khoảng cách, sau đó thay đổi một thứ và thử lại."},
-    "tr": {"title":"Kâğıt makineler","description":"Çubuk, tekerlek, yaprak ve iplerle bir kâğıt makinesi yap. Sürüş, teslimat, boşlukları aş, sonra bir şeyi değiştir ve tekrar dene."},
-    "id": {"title":"Mesin Kertas","description":"Buat mesin dari kayu kertas dengan batang, roda, spring dan tali. Mengemudi, mengirim, melintasi celah, kemudian mengubah satu hal dan coba lagi."},
+    "vi": {"title":"Xưởng máy giấy","description":"Ghép thanh gỗ, bánh xe, lò xo và dây thành cỗ máy biết chạy. Tự lái đi giao hàng, vượt hố, leo dốc rồi thử chỉnh từng chi tiết."},
+    "tr": {"title":"Kâğıt makineler","description":"Çubuk, tekerlek, yay ve ipten bir makine kur. Başına geç, paket taşı, çukurları aş, yokuş çık. Sonra bir parçasını değiştirip tekrar dene."},
+    "id": {"title":"Mesin Kertas","description":"Rakit batang kayu, roda, pegas, dan tali menjadi mesin bergerak. Kemudikan untuk mengantar paket, melintasi parit, dan mendaki, lalu coba ubah satu bagian."},
     "zh-TW": {"title":"紙械試驗場","description":"把木杆、輪軸、彈簧和繩索裝成會動的紙木機器，親自駕駛，送件、越溝、爬坡，再改一個地方。"},
-    "ru": {"title":"Бумажные машины","description":"Постройте машину для изготовления бумаги из стержней, колес, пружины и верёвки. Двигайтесь, доставляйте, пересекайте пробелы, затем измените одну вещь и попробуйте снова."},
-    "it": {"title":"Macchine di carta","description":"Costruisci una macchina per il cartone con aste, ruote, molle e corde. Guidare, consegnare, attraversare le lacune, poi cambiare una cosa e riprovare."}
+    "ru": {"title":"Бумажные машины","description":"Соберите машину из реек, колёс, пружин и верёвок. Садитесь за руль, доставляйте грузы, преодолевайте рвы и подъёмы. Что изменится, если заменить одну деталь?"},
+    "it": {"title":"Macchine di carta","description":"Costruisci una macchina con aste di legno, ruote, molle e corde. Guidala per fare consegne, superare fossati e affrontare salite, poi prova a modificare un pezzo."}
   }
 }

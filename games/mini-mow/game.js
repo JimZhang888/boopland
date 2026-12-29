@@ -24,7 +24,7 @@
   let width = 0, height = 0, scale = 1, last = 0, animation = 0, uiKey = '';
   let effects = [], toastUntil = 0, pointer = null, stick = { x: 0, y: 0 }, soundEnabled = false, audio = null;
   try {
-    soundEnabled = localStorage.getItem('boopland-mini-mow-sound') === '1';
+    soundEnabled = (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem('boopland-mini-mow-sound') === '1';
   } catch { /* The game also works with storage disabled. */ }
   const formatTime = seconds => `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
   function node(tag, text, className) { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (className) e.className = className; return e; }
@@ -237,7 +237,7 @@
       strip(panel,[book,button(t('combo'),()=>show('combo'),'secondary')]);
       panel.append(scoreLine());
     }
-    (panel.querySelector('.primary')||panel.querySelector('button'))?.focus({preventScroll:true});
+    (panel.querySelector('.exit')||panel.querySelector('.primary')||panel.querySelector('button'))?.focus({preventScroll:true});
   }
   let statusKey='',goalKey='';
   function sync(force=false) {
@@ -469,6 +469,7 @@
   }
   const controlCodes = ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'];
   window.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
     if (e.code === 'Escape' || e.code === 'KeyP') { if (!e.repeat) { e.preventDefault(); togglePause(); } return; }
     if (e.target.closest('button,a') && (e.code === 'Space' || e.code === 'Enter')) return;
     if (game.mode !== 'running' || extra || !controlCodes.includes(e.code)) return;
@@ -492,7 +493,7 @@
   for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(event, e => { if (pointer?.id === e.pointerId) resetInput(); });
   $('dash').addEventListener('click', () => { activateAudio(); game.dash(); sync(); canvas.focus({ preventScroll: true }); });
   $('pause').addEventListener('click', togglePause); $('help').addEventListener('click', openHelp);
-  $('sound').addEventListener('click', () => { soundEnabled = !soundEnabled; try { localStorage.setItem('boopland-mini-mow-sound', soundEnabled ? '1' : '0'); } catch {} activateAudio(); refreshSound(); tone(500); });
+  $('sound').addEventListener('click', () => { soundEnabled = !soundEnabled; try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem('boopland-mini-mow-sound', soundEnabled ? '1' : '0'); } catch {} activateAudio(); refreshSound(); tone(500); });
   function suspend() { resumeAfterHelp=false;game.pause(); if(['paused','upgrade'].includes(game.mode))snapshot(); resetInput(); sync(); if (audio?.state === 'running') audio.suspend().catch(() => {}); }
   window.addEventListener('blur', suspend);
   document.addEventListener('visibilitychange', () => {

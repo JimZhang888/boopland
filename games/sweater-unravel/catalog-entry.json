@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Tháo áo len",
-      "description": "Kéo dây mềm và kết hợp màu sắc sợi để đan một chiếc giường ấm áp cho một con mèo con."
+      "description": "Chạm đầu sợi để tháo áo len cũ. Ghép len cùng màu rồi đan ổ ấm cho mèo vàng."
     },
     "tr": {
       "title": "Kazağı sök",
-      "description": "Gevşek ipleri çek ve tüy rengini eşleştir tabby kedi için rahat bir yatak örmek için."
+      "description": "İp uçlarına dokunup eski kazağı sök. Aynı renk yumakları eşleştirip sarman kediye bir yatak ör."
     },
     "id": {
       "title": "Urai Sweter",
-      "description": "Tarik benang yang longgar dan warna benang yang cocok untuk menjahit tempat tidur yang nyaman untuk kucing berwarna."
+      "description": "Ketuk ujung benang untuk mengurai sweter lama. Pasangkan benang sewarna dan rajut tempat tidur untuk kucing jingga."
     },
     "zh-TW": {
       "title": "拆毛衣",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Распусти свитер",
-      "description": "Вытяните свободные нити и соответствующие цвета пряжи, чтобы вязать уютную кровать для таби котенка."
+      "description": "Потяни за нитки, чтобы распустить старый свитер. Собирай клубки одного цвета и свяжи лежанку рыжему котёнку."
     },
     "it": {
       "title": "Disfa il maglione",
-      "description": "Tirare fili sciolti e abbinare i colori del filato per lavorare a maglia un letto accogliente per un gattino tabby."
+      "description": "Tocca i fili per disfare un vecchio maglione. Abbina i gomitoli dello stesso colore e lavora a maglia una cuccia per il gatto rosso."
     }
   },
   "searchAliases": [

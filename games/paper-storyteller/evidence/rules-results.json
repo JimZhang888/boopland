@@ -1,8 +1,8 @@
 {
   "suite": "causal-rules",
-  "assertions": 161,
+  "assertions": 2344,
   "levels": 18,
-  "languages": 8,
+  "languages": 14,
   "report": [
     {
       "level": 1,

@@ -15,7 +15,7 @@ button,a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;j
   box-shadow:0 2px 0 #8c77562b;text-decoration:none;transition:transform .13s,background-color .15s,border-color .15s;
   user-select:none;-webkit-user-select:none;
 }
-@media(hover:hover){button:hover:enabled,a:hover{transform:translateY(-2px);border-color:#60774e;filter:brightness(1.015)}}
+@media(hover:hover){button:hover:enabled,a:hover{border-color:#60774e;filter:brightness(1.015)}}
 button:active:enabled,a:active,button.press:enabled{transform:translateY(2px) scale(.975);box-shadow:none}
 button:disabled{opacity:.43;cursor:default;box-shadow:none}
 button.plain,.back{border:none;background:none;box-shadow:none;padding:0 6px}
@@ -84,8 +84,8 @@ aside section{display:flex;flex-direction:column;align-items:center;gap:clamp(14
 .pair button{flex:1;font-size:14px;padding:6px;gap:4px}
 .pair svg{width:19px}
 #timeline{accent-color:var(--green);width:95%;height:44px}
-dialog{padding:0 22px 20px;border:1.5px solid #9e9c83;box-shadow:0 7px 18px #66533128;border-radius:23px 21px 19px 23px;background:var(--paper) url("../../assets/game-grain.svg");
-  color:var(--ink);width:min(540px,95vw);max-height:92vh;max-height:92dvh;overscroll-behavior:contain}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);padding:0 22px 20px;border:1.5px solid #9e9c83;box-shadow:0 7px 18px #66533128;border-radius:23px 21px 19px 23px;background:var(--paper) url("../../assets/game-grain.svg");
+  color:var(--ink);width:min(540px,95vw);max-height:92vh;max-height:min(92dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);overscroll-behavior:contain}
 dialog::backdrop{background:#4f503e57}
 .topline,.subline,.totals{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 0}
 .topline{position:sticky;top:0;background:var(--paper) url("../../assets/game-grain.svg");z-index:2;padding:9px 0}
@@ -141,7 +141,7 @@ dialog::backdrop{background:#4f503e57}
   .stats{padding:0}
   .notice{font-size:14px}
   #recover{font-size:13px}
-  dialog{padding:0 12px 14px;max-width:96vw}
+  dialog{padding:0 12px 14px;max-width:min(96vw,100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px)}
   .topline h2{font-size:22px}
   #chapters{gap:3px}
   #chapters button{min-width:0;padding:0}
@@ -224,4 +224,4 @@ h1{text-align:center}
   #congrats{font-size:18px;text-wrap:balance}
   #resultText{font-size:12px}
 }
-
+:root:lang(vi) { --serif: "Palatino Linotype", "Times New Roman", serif; }

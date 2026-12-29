@@ -147,3 +147,6 @@ dialog{padding:0;border:1px solid #b3a584;width:min(92vw,490px);max-height:90vh;
   #toolbar button:enabled:hover{background-color:#eee6d6}
   #toolbar button.primary:enabled:hover{background-color:#405c45}
 }
+@media(max-width:480px),(max-height:540px) and (orientation:landscape){
+  #toolbar #undo:lang(es){padding-inline:0;letter-spacing:-.25px}
+}

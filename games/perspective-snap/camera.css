@@ -423,7 +423,7 @@ input {
   width: 100%;
   min-width: 0;
   margin: 0;
-  height: 36px;
+  height: 44px;
   appearance: none;
   cursor: pointer;
   touch-action: pan-y;
@@ -802,7 +802,7 @@ dialog[open] {
     gap: 4px;
   }
   .focus input {
-    height: 30px;
+    height: 38px;
   }
   .feedback {
     min-height: 44px;
@@ -903,7 +903,7 @@ dialog[open] {
     gap: 6px;
   }
   .focus input {
-    height: 28px;
+    height: clamp(36px, 10dvh, 44px);
   }
   .actions {
     padding-top: 0;
@@ -944,7 +944,29 @@ dialog[open] {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+@media (orientation: portrait) and (max-height: 660px) {
+  .result .print {
+    width: min(100%, 37dvh);
+    gap: 5px;
+    margin-bottom: 7px;
+  }
+  .result .print h3 {
+    font-size: 20px;
+  }
+  #inside .result p {
+    margin: 5px 0 9px;
+  }
+  .result .tools {
+    gap: 6px;
+  }
+  .result .tools button {
+    padding-inline: 8px;
+  }
+}
 @media (orientation: landscape) and (max-height: 368px) {
+  .result .print {
+    gap: 5px;
+  }
   .modes {
     display: none;
   }
@@ -974,3 +996,4 @@ dialog[open] {
     animation: none !important;
   }
 }
+:root:lang(vi) { --pen: "Palatino Linotype", "Times New Roman", serif; }

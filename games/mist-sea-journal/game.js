@@ -1,11 +1,16 @@
 (()=>{'use strict';
 const E=window.MistSea,I=window.BooplandI18n,$=id=>document.getElementById(id),t=(key,v)=>I.t('mist.'+key,v),KEY='boopland-mist-sea-journal-v1';
-let raw=null,storage=true;try{raw=localStorage.getItem(KEY);}catch{storage=false;}let loaded=E.deserialize(raw),s=loaded.state,target=null,kind='',notice={key:loaded.status,v:{}},lastFocus;
+let raw=null,storage=true;try{raw=(window.BooplandStorage ?? localStorage).getItem(KEY);}catch{storage=false;}let loaded=E.deserialize(raw),s=loaded.state,target=null,kind='',notice={key:loaded.status,v:{}},lastFocus;
 const dialog=$('dialog'),body=$('modalBody'),actions=$('modalActions');
-function save(){try{localStorage.setItem(KEY,JSON.stringify(s));}catch{storage=false;}}
+function save(){try{const data=JSON.stringify(s);(window.BooplandStorage ?? localStorage).setItem(KEY,data);raw=data;storage=true;}catch{storage=false;}}
 function say(key,v={}){notice={key,v};}
 function portIndex(){return E.ports.findIndex(([x,y])=>x===s.x&&y===s.y);}
-function goal(){let n=[s.sold,s.visited.length,s.seen.length,Object.values(s.upgrades).reduce((a,b)=>a+b,0),[3,7,11,15].filter(i=>s.seen.includes(i)).length,0][s.chapter];return t('q'+s.chapter,{n});}
+function usedCells(){return s.cargo.reduce((a,f)=>a+E.fish[f.id].w*E.fish[f.id].h,0);}
+function goal(chapter=s.chapter){
+  const total=[4,4,8,3,4,0][chapter];
+  const count=[s.sold,s.visited.length,s.seen.length,Object.values(s.upgrades).reduce((a,b)=>a+b,0),[3,7,11,15].filter(i=>s.seen.includes(i)).length,0][chapter];
+  return t('q'+chapter,{n:Math.min(total,count)});
+}
 function fishArt(id){
   const img=document.createElement('img');
   img.className='specimen';
@@ -30,13 +35,26 @@ out+=`<g transform="translate(${s.x*60+30} ${s.y*60+30})"><circle r="29" fill="#
     <path d="M360 1v10m0 458v10M1 240h10m698 0h10" stroke="#664d39" stroke-width="3"/>
   </g>`;
 $('map').innerHTML=out;$('seaName').textContent=t('r'+E.region(s.x,s.y));}
-function render(){document.title=t('title');$('clock').textContent=t('day',{day:s.day,hour:String(s.hour).padStart(2,'0')});$('weather').textContent=t(E.region(s.x,s.y)===3?'fog':E.night(s)?'night':'daylight');for(let [id,key,n]of [['fuel','fuel',s.fuel+'/'+E.cap(s)],['hull','hull',s.hull+'/'+E.hullCap(s)],['money','coins',s.coins]])$(id).textContent=t(key,{n});$('fuel').classList.toggle('danger',s.fuel<8);$('hull').classList.toggle('danger',s.hull<8);$('hold').textContent=t('load',{n:s.cargo.reduce((a,f)=>a+E.fish[f.id].w*E.fish[f.id].h,0),max:E.rows(s)*5});$('quest').textContent=s.won?'✓ '+t('complete'):t('chapter',{n:s.chapter+1,goal:goal()});$('notice').textContent=storage?t(notice.key,notice.v):t('unavailable');$('notice').title=$('notice').textContent;
+function render(){document.title=t('title');$('clock').textContent=t('day',{day:s.day,hour:String(s.hour).padStart(2,'0')});$('weather').textContent=t(E.region(s.x,s.y)===3?'fog':E.night(s)?'night':'daylight');for(let [id,key,n]of [['fuel','fuel',s.fuel+'/'+E.cap(s)],['hull','hull',s.hull+'/'+E.hullCap(s)],['money','coins',s.coins]])$(id).textContent=t(key,{n});$('fuel').classList.toggle('danger',s.fuel<8);$('hull').classList.toggle('danger',s.hull<8);$('hold').textContent=t('load',{n:usedCells(),max:E.rows(s)*5});$('quest').textContent=s.won?'✓ '+t('complete'):t('chapter',{n:s.chapter+1,goal:goal()});$('notice').textContent=storage?t(notice.key,notice.v):t('unavailable');$('notice').title=$('notice').textContent;
 let route=target?E.path(s,...target):[],forecast=E.forecast(s,route);$('routeInfo').textContent=route.length?t(forecast.safe?'route':'risky',{n:route.length,...forecast}):t('select');$('routeInfo').classList.toggle('danger',route.length>0&&!forecast.safe);$('sail').disabled=!route.length||!!s.pending||s.hull<=0||s.fuel<=0;$('act').textContent=t(s.pending?'cargo':E.at(E.ports,s)?'port':E.at(E.shoals,s)?'fish':'wait');mapDraw();}
 function commit(){save();render();}
 function p(text,cls){let el=document.createElement('p');el.textContent=text;if(cls)el.className=cls;body.append(el);return el;}
 function button(key,fn,values={},parent=actions){let b=document.createElement('button');b.textContent=t(key,values);b.onclick=fn;parent.append(b);return b;}
-function open(type,title){kind=type;dialog.dataset.page=type;lastFocus=document.activeElement;body.replaceChildren();actions.replaceChildren();$('dialogTitle').textContent=t(title);if(!dialog.open)dialog.showModal();}
-function close(){dialog.close();kind='';lastFocus?.focus?.();}
+function open(type,title){kind=type;dialog.dataset.page=type;if(!dialog.open)lastFocus=document.activeElement;body.replaceChildren();actions.replaceChildren();$('dialogTitle').textContent=t(title);if(!dialog.open)dialog.showModal();}
+function close(){
+ const refresh=storage&&(kind==='help'||kind==='pause');
+ dialog.close();kind='';lastFocus?.focus?.();
+ if(refresh)try{
+  const current=(window.BooplandStorage ?? localStorage).getItem(KEY);
+  if(current!==raw){
+   raw=current;loaded=E.deserialize(raw);s=loaded.state;target=null;say(loaded.status);render();
+   if(s.pending)cargo();
+  }
+ }catch{storage=false;}
+}
+dialog.addEventListener('close',()=>{
+  if(!dialog.open&&(document.activeElement===document.body||dialog.contains(document.activeElement)))$('map').focus({preventScroll:true});
+});
 function help(){open('help','helpTitle');for(let i=0;i<4;i++)p(t('help'+i));p(storage?t('saved'):t('unavailable'),'small');button('continue',close);}
 function paused(){open('pause','paused');p(t('pausedText'));button('resume',close);button('restart',restart);button('rescue',rescueConfirm);}
 function restart(){open('restart','restart');p(t('restartText'));button('confirm',()=>{s=E.fresh();target=null;close();say('new');commit();help();});button('close',close);}
@@ -46,14 +64,14 @@ function afterAction(){commit();if(s.hull<=0||s.fuel<=0){if(E.at(E.ports,s))port
 function fish(){let id=E.catchFish(s);if(id!==null){say('caught',{name:t('f'+id)});commit();cargo();}else{afterAction();}}
 function step(dx,dy){if(dialog.open)return;if(E.move(s,s.x+dx,s.y+dy)){target=null;say('arrived',{name:t('r'+E.region(s.x,s.y))});}else say('blocked');afterAction();}
 function wait(){E.wait(s);say('day',{day:s.day,hour:String(s.hour).padStart(2,'0')});afterAction();}
-function port(){if(!E.at(E.ports,s)){say('portOnly');render();return;}if(s.pending){cargo();return;}open('port','port');p(t('p'+portIndex())+' · '+t('day',{day:s.day,hour:String(s.hour).padStart(2,'0')}));p(t('coins',{n:s.coins})+' · '+t('load',{n:s.cargo.length,max:E.rows(s)*5}));
+function port(){if(!E.at(E.ports,s)){say('portOnly');render();return;}if(s.pending){cargo();return;}open('port','port');p(t('p'+portIndex())+' · '+t('day',{day:s.day,hour:String(s.hour).padStart(2,'0')}));p(t('coins',{n:s.coins})+' · '+t('load',{n:usedCells(),max:E.rows(s)*5}));
 let cards=document.createElement('div');cards.className='cards';body.append(cards);['tank','hold','lamp','net'].forEach((key,i)=>{let c=document.createElement('div');c.className='card';let label=document.createElement('strong');label.textContent=t(key)+' '+s.upgrades[key]+'/2';c.append(label);let desc=document.createElement('p');desc.textContent=t('up'+i);c.append(desc);let b=button(s.upgrades[key]===2?'max':'upgrade',()=>{if(E.upgrade(s,key)){commit();port();}else{say('poor');render();}},{n:E.price(s,key)},c);b.disabled=s.upgrades[key]===2||s.coins<E.price(s,key);cards.append(c);});
 button('sell',()=>{let n=E.sell(s);say('sold',{n});commit();port();}).disabled=!s.cargo.length;button('rest',()=>{E.rest(s);say('rested');commit();port();});button('wait',()=>{E.wait(s);commit();port();});button('claim',()=>{close();quests();});}
 function cargo(){open('cargo','cargo');p(t('packHelp'),'small');if(s.pending)p(t('caught',{name:t('f'+s.pending.id)})+' · '+E.dimensions(s.pending).join('×'),'pending').prepend(fishArt(s.pending.id));else if(!s.cargo.length)p(t('empty'));
 let grid=document.createElement('div');grid.className='cargoGrid';body.append(grid);for(let y=0;y<E.rows(s);y++)for(let x=0;x<5;x++){let f=s.cargo.find(f=>{let [w,h]=E.dimensions(f);return x>=f.x&&x<f.x+w&&y>=f.y&&y<f.y+h;});let b=document.createElement('button');b.dataset.cell=x+','+y;b.textContent=f?f.id+1:'·';b.setAttribute('aria-label',f?t('f'+f.id):`${x+1}, ${y+1}`);if(f)b.className='filled';b.onclick=()=>{if(s.pending){if(E.place(s,x,y)){commit();cargo();}else{p(t('noFit'));}}else if(f){s.cargo.splice(s.cargo.indexOf(f),1);s.pending={id:f.id,rot:f.rot,age:f.age};commit();cargo();}};grid.append(b);}
 if(s.pending){button('pack',()=>{if(!E.pack(s)){p(t('noFit'));return;}commit();cargo();});button('rotate',()=>{s.pending.rot=!s.pending.rot;commit();cargo();});button('release',()=>{s.pending=null;commit();cargo();});}
 let list=document.createElement('div');list.className='chips';s.cargo.forEach(f=>{let c=document.createElement('span');c.className='chip';c.textContent=(f.id+1)+'. '+t('f'+f.id)+' · '+E.value(f);c.prepend(fishArt(f.id));list.append(c);});body.append(list);button('close',close);}
-function quests(){open('quests','questTitle');p(t('chapter',{n:s.chapter+1,goal:goal()}));for(let i=0;i<6;i++){let text=t('q'+i,{n:[s.sold,s.visited.length,s.seen.length,Object.values(s.upgrades).reduce((a,b)=>a+b,0),[3,7,11,15].filter(j=>s.seen.includes(j)).length,0][i]});p((s.won||i<s.chapter?'✓ ':i===s.chapter?'→ ':'○ ')+text,'small');}p(t('needPort'));if(s.chapter<5)p(t('reward',{n:[45,70,90,80,100][s.chapter]}));button('claim',()=>{if(E.claim(s)){commit();if(s.won)ending();else quests();}}).disabled=s.won||!E.ready(s)||!E.at(E.ports,s)||(s.chapter===5&&(s.x!==1||s.y!==1));button('close',close);}
+function quests(){open('quests','questTitle');p(t('chapter',{n:s.chapter+1,goal:goal()}));for(let i=0;i<6;i++){let text=goal(i);p((s.won||i<s.chapter?'✓ ':i===s.chapter?'→ ':'○ ')+text,'small');}p(t('needPort'));if(s.chapter<5)p(t('reward',{n:[45,70,90,80,100][s.chapter]}));button('claim',()=>{if(E.claim(s)){commit();if(s.won)ending();else quests();}}).disabled=s.won||!E.ready(s)||!E.at(E.ports,s)||(s.chapter===5&&(s.x!==1||s.y!==1));button('close',close);}
 function journal(){open('journal','journal');p(t('collection',{n:s.seen.length}));let list=document.createElement('div');list.className='fishList';body.append(list);E.fish.forEach(f=>{let c=document.createElement('div');c.className='fishEntry';c.classList.toggle('logged',s.seen.includes(f.id));c.append(fishArt(f.id));let name=document.createElement('strong');name.textContent=(s.seen.includes(f.id)?' ✓ ':' ○ ')+(f.id+1)+'. '+t('f'+f.id);c.append(name);let info=document.createElement('div');info.textContent=t('r'+Math.floor(f.id/4))+' · '+t('fishDetail',{size:f.w+'×'+f.h,value:f.value,time:t(f.id%4===3?'nightFish':'dayFish')});c.append(info);list.append(c);});button('wait',()=>{close();wait();});button('rescue',rescueConfirm);button('close',close);}
 function ending(){open('ending','complete');let block=document.createElement('div');block.className='ending';block.innerHTML=`<svg viewBox="0 0 400 110" aria-hidden="true">
   <defs>
@@ -82,7 +100,7 @@ function ending(){open('ending','complete');let block=document.createElement('di
 $('map').addEventListener('click',event=>{let pt=new DOMPoint(event.clientX,event.clientY).matrixTransform($('map').getScreenCTM().inverse()),x=Math.floor(pt.x/60),y=Math.floor(pt.y/60);if(E.water(x,y)){target=[x,y];render();}});
 $('sail').onclick=()=>{if(!target)return;let route=E.path(s,...target);for(let [x,y]of route)if(!E.move(s,x,y))break;target=null;say('arrived',{name:t('r'+E.region(s.x,s.y))});afterAction();};
 $('act').onclick=()=>s.pending?cargo():E.at(E.ports,s)?port():E.at(E.shoals,s)?fish():wait();$('cargo').onclick=cargo;$('journal').onclick=journal;$('quest').onclick=()=>s.won?ending():quests();$('help').onclick=help;$('pause').onclick=paused;$('close').onclick=close;
-dialog.addEventListener('cancel',event=>{event.preventDefault();close();});document.addEventListener('keydown',event=>{if(dialog.open)return;let k=event.key.toLowerCase(),dirs={arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0],arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1]};if(dirs[k]){event.preventDefault();step(...dirs[k]);}else if(k==='f'){if(E.at(E.shoals,s))fish();}else if(k===' '){event.preventDefault();wait();}else if(k==='escape')paused();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&!dialog.open)paused();});window.addEventListener('blur',()=>{if(!dialog.open)paused();});window.addEventListener('boopland:languagechange',()=>{render();if(dialog.open)({help,port,cargo,quests,journal,pause:paused,restart,rescue:rescueConfirm,wreck,ending}[kind]||help)();});window.addEventListener('pagehide',save);
+dialog.addEventListener('cancel',event=>{event.preventDefault();close();});document.addEventListener('keydown',event=>{if(dialog.open||event.ctrlKey||event.altKey||event.metaKey||event.target.closest?.('input,select,textarea')||(event.key===' '&&event.target.closest?.('button,a')))return;let k=event.key.toLowerCase(),dirs={arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0],arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1]};if(dirs[k]){event.preventDefault();step(...dirs[k]);}else if(k==='f'){if(E.at(E.shoals,s))fish();}else if(k===' '){event.preventDefault();if(!event.repeat)wait();}else if(k==='escape'&&!event.repeat){event.preventDefault();paused();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!dialog.open)paused();});window.addEventListener('blur',()=>{if(!dialog.open)paused();});window.addEventListener('boopland:languagechange',()=>{render();if(dialog.open)({help,port,cargo,quests,journal,pause:paused,restart,rescue:rescueConfirm,wreck,ending}[kind]||help)();});
 render();if(loaded.status==='new'||loaded.status==='corrupt')help();else if(s.pending)cargo();else paused();
 })();

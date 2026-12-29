@@ -11,14 +11,15 @@
   const frameArt = ['airframe-player.webp','swallow.svg','crane.svg'];
   let panel=null,unlocked=0,temporary=false;
   const storage = {
-    get(key) { try { return (window.BooplandFeed?.storage ?? localStorage).getItem(key); } catch { temporary=true; return null; } },
-    set(key, value) { try { (window.BooplandFeed?.storage ?? localStorage).setItem(key, String(value)); } catch { temporary=true; } }
+    get(key) { try { return (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key); } catch { temporary=true; return null; } },
+    set(key, value) { try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key, String(value)); } catch { temporary=true; } }
   };
   const log=readLog(storage.get(key),storage.get(oldKey));
   if (window.BooplandFeed) log.selected = window.BooplandFeed.pick(missions.length);
   let best = log.best;
   flight.reset(log.selected,log.frame); flight.mode='ready';
   function persist() {
+    temporary=false;
     const previous=readLog(storage.get(key), storage.get(oldKey));
     for (let i=0;i<missions.length;i++) {
       log.stars[i]=Math.max(log.stars[i],previous.stars[i]);

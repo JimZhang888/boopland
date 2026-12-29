@@ -34,6 +34,7 @@ function app(width = 1100, height = 534, dpr = 1, withArt = false) {
     setAttribute(key,value){this.attributes[key]=value;}
     getBoundingClientRect(){return {width,height,top:0,bottom:54};}
     getContext(){return context;}
+    querySelector(selector){return element(selector);}
     focus(){document.activeElement=this;}
     setPointerCapture(){}
     replaceChildren(){} append(){}
@@ -58,7 +59,7 @@ function app(width = 1100, height = 534, dpr = 1, withArt = false) {
   function advance(ms,frameMs=1000/60){const end=now+ms;while(now<end){now=Math.min(end,now+frameMs);nextFrame(now);}}
   function pointer(type){element('jump').listeners[type]({button:0,pointerId:1,preventDefault(){}});}
   const range=()=>{const {player,next}=env.course();return physics.landingPowerRange(player,next);};
-  return {element,events,shapes,advance,pointer,range,course:env.course,
+  return {element,events,shapes,advance,pointer,range,course:env.course,focused:()=>document.activeElement,
     elapse(ms){now+=ms;},
     key(type){events[type]({code:'Space',preventDefault(){}});},
     click(id){element(id).listeners.click();},
@@ -186,4 +187,13 @@ test('each group mixes three reachable gaps and keeps both islands in a narrow v
     a.jump(physics.idealPower(player,next),50);
     assert.equal(a.course().here.index,i+1);
   }
+});
+test('long help starts at the top and retains keyboard focus above the fold',()=>{
+  const a=app(568,320);
+  const panel=a.element('.modal');
+  panel.scrollTop=70;
+  a.element('modal-action').getBoundingClientRect=()=>({bottom:640});
+  a.click('help');
+  assert.equal(panel.scrollTop,0);
+  assert.equal(a.focused(),panel);
 });

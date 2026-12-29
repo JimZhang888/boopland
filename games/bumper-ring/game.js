@@ -2,15 +2,28 @@
 (() => {
   const $=id=>document.getElementById(id), t=(key,values)=>BooplandI18n.t('bumper-ring.'+key,values);
   const canvas=document.querySelector('canvas'), table=paperTable(canvas,$('atlas'));
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    scores:{stars:'max'},
+    merge(next,other,before){
+      for(const k of ['wins','kos','cups'])if(valid(other[k])){
+        const old=valid(before[k])?before[k]:0;
+        next[k]=Math.min(1e8,other[k]+Math.max(0,next[k]-old));
+      }
+      for(const k of ['best','record'])if(valid(other[k]))next[k]=Math.max(next[k],other[k]);
+      if(!next.streak&&!before.streak&&valid(other.streak))next.streak=other.streak;
+      if(!next.run.round&&!before.run?.round&&other.run?.round)next.run=other.run;
+    }
+  });
   const storage='boopland:bumper-ring:v1', sheet=$('sheet');
   const blank=()=>({round:0,points:[0,0,0,0]});
   const valid=(x,limit=1e8)=>Number.isInteger(x)&&x>=0&&x<=limit;
   const data={stars:[0,0,0,0,0],quick:0,tour:false,run:blank(),wins:0,kos:0,best:0,cups:0,streak:0,record:0};
   let volatile=false;
   try{
-    const raw=JSON.parse(localStorage.getItem(storage))||{};
+    const raw=JSON.parse(localProgress.getItem(storage))||{};
     for(const k of ['wins','kos','best','cups','streak','record'])if(valid(raw[k]))data[k]=raw[k];
-    if(Array.isArray(raw.stars)&&raw.stars.length===5&&raw.stars.every(v=>valid(v,3)))data.stars=raw.stars;
+    if(Array.isArray(raw.stars))data.stars=data.stars.map((v,i)=>valid(raw.stars[i],3)?raw.stars[i]:v);
     if(valid(raw.quick,4))data.quick=raw.quick;
     data.tour=raw.tour===true;
     const r=raw.run;
@@ -18,7 +31,7 @@
       data.run={round:r.round,points:r.points};
   }catch{ /* Use defaults if storage is blocked or malformed. */ }
   function save(){
-    try{localStorage.setItem(storage,JSON.stringify(data));volatile=false;}catch{volatile=true;}
+    try{localProgress.setItem(storage,JSON.stringify(data));volatile=false;}catch{volatile=true;}
   }
 
   let game,phase='ready',panel='',result=null,stick=null,keys=new Set(),release=null,frame=0;

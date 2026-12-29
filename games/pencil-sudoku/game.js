@@ -1,25 +1,32 @@
 (() => {
   'use strict';
-  const { puzzles, newGame, edit, undo, inspect, daily, drills, solve, step, explain, candidates, digits, writeNotes } = window.PencilSudoku;
+  const { validTime, completedTime, puzzles, newGame, edit, undo, inspect, daily, drills, solve, step, explain, candidates, digits, writeNotes } = window.PencilSudoku;
   const i18n = window.BooplandI18n;
   const t = (key, values) => i18n.t('pencil-sudoku.' + key, values);
   const byId = id => document.getElementById(id);
   const board = byId('board'), pad = byId('pad'), dialog = byId('dialog');
   const prefix = 'boopland.pencil-sudoku.v1.';
-  const memory = new Map();
-  let temporary = false;
+  const memory = new Map(), snapshots = new Map();
+  const pendingWrites = new Set();
   function load(key) {
     if (memory.has(key)) return memory.get(key);
     try {
-      const raw = (window.BooplandFeed?.storage ?? localStorage).getItem(prefix + key);
+      const raw = (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(prefix + key);
+      if (key.startsWith('draft.')) snapshots.set(key,raw);
       if (raw !== null) return JSON.parse(raw);
     } catch { /* A private session can still use the current puzzle book. */ }
     return memory.get(key);
   }
-  function save(key, value) {
+  function save(key, value, checkpoint = false) {
     const encoded = JSON.stringify(value);
     memory.set(key, JSON.parse(encoded));
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(prefix + key, encoded); } catch { temporary = true; }
+    try {
+      const storage = (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage);
+      if (checkpoint && snapshots.get(key) !== storage.getItem(prefix + key)) return;
+      storage.setItem(prefix + key, encoded);
+      if (key.startsWith('draft.')) snapshots.set(key,encoded);
+      pendingWrites.delete(key);
+    } catch { pendingWrites.add(key); }
   }
 
   const today = () => {
@@ -44,9 +51,12 @@
 
   const bestOf = puzzle => {
     const value = load('best.' + puzzle.id);
-    return validTime(value) ? value : null;
+    if (validTime(value)) return value;
+    // A damaged timing key must not relock a verified, completed puzzle.
+    const recovered = completedTime(puzzle, load('draft.' + puzzle.id));
+    if (recovered !== null) save('best.' + puzzle.id, recovered);
+    return recovered;
   };
-  const validTime = v => Number.isFinite(v) && v >= 0 && v < 864000000;
   const unlocked = () => !!window.BooplandFeed || puzzles.some(p => p.group === 'intro' && bestOf(p) !== null);
   const format = ms => {
     const s = Math.floor(ms / 1000);
@@ -88,11 +98,15 @@
     const value = format(elapsedNow());
     if (byId('clock').textContent !== value) byId('clock').textContent = value;
   }
-  function keep() {
+  function keep(checkpoint = false) {
+    // The winning move saves its own draft. Opening a dialog or reloading
+    // must never turn inconsistent completion data into a new best time.
+    if (checkpoint && state.solved && !pendingWrites.size) return;
+    if (!checkpoint && pendingWrites.has('current')) save('current', game.puzzle.id);
     save('draft.' + game.puzzle.id, {
       values: game.values, notes: game.notes, history: game.history, selected, noteMode,
       started, completed: state.solved, elapsed: Math.round(elapsedNow()), assistance, misses
-    });
+    }, checkpoint);
   }
   function validPair(i, v, mask) {
     const { givens, size } = game.puzzle;
@@ -124,7 +138,7 @@
     if (solutions?.length !== 1) return false;
     answer = solutions[0];
     clearInterval(timer);
-    if (game) { stopClock(); keep(); }
+    if (game) { stopClock(); keep(true); }
     if (dialog.open) dialog.close();
     dialogType = '';
     game = newGame(puzzle);
@@ -138,7 +152,7 @@
     save('current', puzzle.id);
     makeBoard();
     render();
-    keep();
+    if (!state.solved) keep();
     resumeClock();
     return true;
   }
@@ -321,7 +335,7 @@
   function showDialog(type, data = {}) {
     clearInterval(timer);
     stopClock();
-    keep();
+    keep(true);
     dialogType = type;
     view = data;
     renderDialog();
@@ -534,6 +548,10 @@
       view.wrong=!view.success;
       if (view.success) save('learned.'+id,true);
       renderDialog();
+      const next = view.success ? byId('go-next') || byId('go-learn')
+        : single ? body.querySelectorAll('.book-grid button')[choice-1]
+        : body.querySelector('[data-i="' + choice + '"]');
+      next?.focus({preventScroll:true});
     };
     body.append(element('h3','chapter',t(kind)+' · '+(index+1)+' / 4'));
     const subtitle=success ? reason(m,n) : t(single?'askDigit':m.put?'askSpot':'askCut',{d:digits(m.bit).join(' / ')});
@@ -681,12 +699,23 @@
       message.textContent=view.message?t(view.message):code.length+' / '+n*n;
       play.hidden=view.verified!==code;
     }
-    function change() {
+    function change(event) {
       view.message=view.verified=null;
       const old=view.n;
-      if (normalize().length===16 && !view.code) view.n=4;
+      // Pasting an entire 4×4 over a 9×9 should switch the preview too.
+      const pasted = event?.inputType==='insertFromPaste' || event?.data?.replace(/\s/g,'').length===16;
+      if (normalize().length===16 && (!view.code || pasted)) view.n=4;
       update();
-      if (old!==view.n) renderDialog();
+      if (old!==view.n) {
+        const editing = document.activeElement===input;
+        const caret = input.selectionStart;
+        renderDialog();
+        if (editing) {
+          const field=body.querySelector('textarea');
+          field.focus({preventScroll:true});
+          field.setSelectionRange(caret,caret);
+        }
+      }
     }
     input.oninput=change;
     body.append(input,preview);
@@ -705,7 +734,9 @@
       view.message=result===undefined?'invalid':!result?'complex':['none','unique','many'][result.length];
       view.verified=result?.length===1?code:null;
       renderDialog();
-      if (view.verified) byId('start-grid').scrollIntoView({block:'nearest'});
+      const next=byId(view.verified?'start-grid':'go-validate');
+      next.focus({preventScroll:true});
+      next.scrollIntoView({block:'nearest'});
     });
     body.append(play);
     update();
@@ -763,7 +794,7 @@
       action('replay',()=>showDialog('replay'));
       action('restart',()=>openPuzzle(game.puzzle,true));
     }
-    if (temporary) paragraph('temporary',{},'warning');
+    if (pendingWrites.size) paragraph('temporary',{},'warning');
   }
 
   board.addEventListener('click', event => {
@@ -813,11 +844,18 @@
   const saved = window.BooplandFeed ? puzzles[window.BooplandFeed.pick(puzzles.length)] : resolve(load('current'));
   if (!openPuzzle(saved)) openPuzzle(puzzles[0]);
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { stopClock(); keep(); } else resumeClock();
+    if (document.hidden) { stopClock(); keep(true); } else resumeClock();
   });
-  window.addEventListener('pagehide', () => { stopClock(); keep(); });
-  document.addEventListener('freeze', () => { stopClock(); keep(); });
+  window.addEventListener('pagehide', () => { stopClock(); keep(true); });
+  document.addEventListener('freeze', () => { stopClock(); keep(true); });
   document.addEventListener('resume', resumeClock);
   window.addEventListener('pageshow', resumeClock);
+  window.BooplandDay?.onChange(()=>{
+    if(!dialog.open||dialogType!=='daily')return;
+    const choices=()=>document.querySelectorAll('#dialog [data-puzzle]');
+    const focus=[...choices()].indexOf(document.activeElement);
+    renderDialog();
+    if(focus>=0)choices()[focus]?.focus();
+  });
   window.addEventListener('boopland:languagechange', render);
 })();

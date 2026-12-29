@@ -13,11 +13,11 @@
     "de": {"title":"Ran an den Topf!","description":"Warte auf das grüne Häkchen und schnapp dir die besten Happen vor den Tieren. Vorsicht vor Chilis!"},
     "es": {"title":"¡A la olla!","description":"Espera la marca verde y atrapa los bocados antes que los animales. ¡Cuidado con el chile!"},
     "pt-BR": {"title":"Disputa na panela","description":"Espere a marca verde e pegue a comida antes dos bichinhos. Cuidado com a pimenta!"},
-    "vi": {"title":"Tranh đồ nhúng lẩu","description":"Cẩn thận với những con bọ xanh và đua với những người bạn lông mượt của mình để lấy thịt bò, cá và rau xanh. Cẩn thận với ớt!"},
-    "tr": {"title":"Tencere kapışması","description":"Yeşil kenelere dikkat edin ve tüylü arkadaşlarınızla sığır eti, balık topları ve yeşillikler için yarışın. Çileklere dikkat et!"},
-    "id": {"title":"Rebutan Hotpot","description":"Perhatikan kutu hijau dan berlomba teman bulu Anda untuk daging sapi, bola ikan dan hijau. Hati-hati dengan cabai!"},
+    "vi": {"title":"Tranh đồ nhúng lẩu","description":"Chờ dấu tích xanh rồi dùng đũa tranh thịt cuộn, cá viên và rau với các bạn thú. Cẩn thận gắp nhầm ớt!"},
+    "tr": {"title":"Tencere kapışması","description":"Yeşil onayı görür görmez çubuklarını uzat. Et, balık köftesi ve sebzeleri hayvan dostlarından önce kap. Acı bibere dikkat!"},
+    "id": {"title":"Rebutan Hotpot","description":"Tunggu tanda centang hijau, lalu rebut gulungan daging, bakso ikan dan sayur dengan sumpit. Awas, jangan sampai menjepit cabai!"},
     "zh-TW": {"title":"火鍋爭奪戰","description":"看準綠勾下筷，和小動物搶肉卷、丸子和青菜，小心夾到辣椒！"},
-    "ru": {"title":"Битва за хот-пот","description":"Смотрите за зелеными клещами и гонки ваши пушистые друзья для говядины, рыбы шариков и зелени. Остерегайтесь перца!"},
-    "it": {"title":"Sfida in pentola","description":"Guardare per le zecche verdi e la gara dei tuoi amici pelosi per carne di manzo, polpette di pesce e verdi. Attenzione ai peperoncini!"}
+    "ru": {"title":"Битва за хот-пот","description":"Увидишь зелёную галочку — хватай палочками мясные рулеты, рыбные шарики и зелень раньше зверят. Берегись острого перца!"},
+    "it": {"title":"Sfida in pentola","description":"Aspetta la spunta verde e usa le bacchette per prendere carne, polpette di pesce e verdure prima degli animaletti. Attento al peperoncino!"}
   }
 }

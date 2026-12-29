@@ -19,6 +19,20 @@
   const valid = (s,n,r,empty=false) => typeof s==='string' && s.length===n &&
     (empty ? /^[0-6]+$/ : /^[1-6]+$/).test(s) &&
     (r || new Set(s.replaceAll('0','')).size === s.replaceAll('0','').length);
+  const storage = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    settings:{numbers:[false,true]},
+    merge(next,other,before) {
+      const today=daily();
+      if(other.current===today && next.current[0]==='d' && next.current!==today)next.current=today;
+      for (const id of new Set([...ids,today])) {
+        const first=other.first?.[id];
+        if(id[0]==='d'&&Number.isInteger(first)&&first>=0&&first<=8)next.first[id]=first;
+        const score=other.best?.[id];
+        if (Number.isInteger(score)&&score>=1&&score<=rules(id).limit) next.best[id]=Math.min(next.best[id]||Infinity,score);
+        if (JSON.stringify(next.games[id])===JSON.stringify(before.games?.[id])) next.games[id]=restore(id,other.games?.[id]);
+      }
+    }
+  });
   function restore(id,g) {
     const {n,repeat,answer,limit}=rules(id);
     if (!g || !valid(g.answer,n,repeat) || (answer && g.answer!==answer) ||
@@ -30,7 +44,7 @@
       marks:Array.from({length:n},(_,i)=>Number.isInteger(g.marks?.[i])?g.marks[i]&63:0)};
   }
   try {
-    const old = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
+    const old = JSON.parse(storage.getItem(key));
     if (ids.includes(old?.current)) data.current=old.current;
     data.numbers=old?.numbers===true;
     for(const id of ids) {
@@ -42,8 +56,8 @@
       if(Number.isInteger(best)&&best>=1&&best<=rules(id).limit) data.best[id]=best;
     }
   } catch { /* A malformed save has no effect on the shared history. */ }
-  function store() {
-    try {(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data));} catch {noSave=true;}
+  function store(setting) {
+    try {storage.setItem(key,JSON.stringify(data),setting);noSave=false;} catch {noSave=true;}
   }
   const won = () => game.guesses.at(-1)===game.answer;
   const over = () => won() || game.guesses.length>=spec.limit;
@@ -52,6 +66,15 @@
   const pool = () => E.codes(spec.n,spec.repeat);
   function start(id, restart=false) {
     spec=rules(id);
+    if(!data.games[id] && !restart && id===daily()){
+      try {
+        const other=JSON.parse(storage.getItem(key));
+        data.games[id]=restore(id,other?.games?.[id]);
+        const first=other?.first?.[id], best=other?.best?.[id];
+        if(Number.isInteger(first)&&first>=0&&first<=8)data.first[id]=first;
+        if(Number.isInteger(best)&&best>=1&&best<=8)data.best[id]=best;
+      } catch {}
+    }
     if (!data.games[id] || restart) {
       const bank=pool();
       data.games[id]={answer:spec.answer ?? bank[Math.floor(Math.random()*bank.length)],
@@ -176,8 +199,8 @@
     }
     return t('begin',{n:spec.n});
   }
-  function update() {
-    store();
+  function update(setting) {
+    store(setting);
     const list=rows(), done=over();
     document.body.classList.toggle('numbers',data.numbers);
     document.body.classList.toggle('done',done);
@@ -254,7 +277,10 @@
     const top=panel.scrollTop;
     panel.replaceChildren();$('heading').textContent=t(panelName);
     ({modes,notes,rules:help,review,pause,confirm})[panelName]();
-    if(focus>=0)panel.querySelectorAll('button')[focus]?.focus({preventScroll:true});
+    if(focus>=0) {
+      const target=panel.querySelectorAll('button')[focus];
+      (panelName==='review'&&target?.disabled ? panel.querySelector('button:enabled') : target)?.focus({preventScroll:true});
+    }
     panel.scrollTop=top;
   }
   function choice(label,selected,fn) {
@@ -301,7 +327,7 @@
     line(button(t('resume'),close,'primary'));
   }
   function help() {
-    line(button(t('lesson')+' 1 →',()=>start('p0'),'primary'),choice(t('numbers'),data.numbers,()=>{data.numbers=!data.numbers;update();draw();}));
+    line(button(t('lesson')+' 1 →',()=>start('p0'),'primary'),choice(t('numbers'),data.numbers,()=>{data.numbers=!data.numbers;update('numbers');draw();}));
     explain(t('how'));
     const example=el('div','example');
     example.append(strip('112'),el('span','','←'),strip('121'),feedback({exact:1,near:2}));panel.append(example);
@@ -406,6 +432,8 @@
     caption(t('secret'));panel.append(strip(game.answer));
     const prev=button('←',()=>{step--;draw();}),next=button('→',()=>{step++;draw();},'primary');
     prev.disabled=step===0;next.disabled=step===list.length-1;
+    prev.setAttribute('aria-label',t('history')+' · ← '+(prev.disabled?'':label(step-1)));
+    next.setAttribute('aria-label',t('history')+' · → '+(next.disabled?'':label(step+1)));
     line(prev,el('strong','',step+1+' / '+list.length),next);
   }
   $('pause').onclick=()=>open('pause');
@@ -420,9 +448,13 @@
     if(document.hidden && !dialog.open && !over())open('pause');
   });
   document.addEventListener('keydown',e=>{
-    if(e.ctrlKey||e.altKey||e.metaKey||dialog.open||over())return;
+    if(e.ctrlKey||e.altKey||e.metaKey||dialog.open)return;
+    if(over()) {
+      if(e.repeat&&e.key==='Enter'&&e.target===$('submit'))e.preventDefault();
+      return;
+    }
     const k=e.key;
-    if(/^[1-6]$/.test(k)) stamp(k);
+    if(/^[1-6]$/.test(k)) {if(!e.repeat)stamp(k);}
     else if(k==='ArrowLeft'||k==='ArrowRight') {
       game.slot=(game.slot+(k==='ArrowLeft'?-1:1)+spec.n)%spec.n;update();
     } else if(k==='Backspace') {
@@ -432,11 +464,12 @@
       status=null;highlighted=[];update();
     } else if(k==='Enter'&&!e.target.closest('a,button:not(.slot,.stamp)')) {
       if(!e.repeat)submit();
-    } else if(k==='Escape') {open('pause');return;}
+    } else if(k==='Escape') {e.preventDefault();if(!e.repeat)open('pause');return;}
     else return;
     e.preventDefault();
     if(!over())$('draft').children[game.slot].focus({preventScroll:true});
   });
+  window.BooplandDay?.onChange(()=>{if(dialog.open&&panelName==='modes')draw();});
   window.addEventListener('boopland:languagechange',()=>{update();if(dialog.open)draw();});
   start(window.BooplandFeed ? 'p' + window.BooplandFeed.pick(E.count) : data.current);
 })();

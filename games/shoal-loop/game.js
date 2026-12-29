@@ -41,8 +41,15 @@
   });
   let bestDay=today();
   let sound=data?.sound!==false, audio, level=spec(state);
-  function save(){
-    try{store.setItem(key,JSON.stringify({state,previous,best,sound,day:bestDay}))}
+  function checkDay(){
+    const date=today();
+    if(bestDay!==date){best[levels.length]=0;bestDay=date}
+  }
+  function save(setting){
+    checkDay();
+    // A net cast yesterday may finish after another tab has started today's fish.
+    if(state.id===levels.length && state.day!==today() && !setting)return;
+    try{store.setItem(key,JSON.stringify({state,previous,best,sound,day:bestDay}),setting);writable=true;}
     catch{writable=false}
   }
   function unlock() {
@@ -198,7 +205,7 @@
   }
   function choose(id){
     panel='';sheet.close();
-    if(bestDay!==today()){best[levels.length]=0;bestDay=today()}
+    checkDay();
     previous=null;state=fresh(id);save();resetView();
   }
   function undo(){
@@ -269,10 +276,10 @@
     if(!issue){
       state.score+=score;
       state.haul=(state.haul||0)+preview.total;
-      if(state.id===levels.length)bestDay=state.day;
+      checkDay();
       if(!next){
         state.won=true;
-        best[state.id]=Math.max(best[state.id],state.score);
+        if(state.id!==levels.length||state.day===bestDay)best[state.id]=Math.max(best[state.id],state.score);
       }
     }
     const duration=issue?(reset?1.65:1.32):.75;
@@ -317,8 +324,8 @@
         b.setAttribute('aria-label',t('level',{n:id+1})+' '+text);
         if(id===state.id)b.setAttribute('aria-current','true');
       });
-      const dailyButton=button(page,t('daily')+(best[levels.length]?'  ·  '+t('best',{n:best[levels.length]}):''),()=>choose(levels.length),'daily');
-      if(state.id===levels.length)dailyButton.setAttribute('aria-current','true');
+      button(page,'',()=>choose(levels.length),'daily');
+      refreshDaily();
       add(page,'p',t('dailyHint'));
       if(window.BooplandFeed||!writable)add(page,'small',window.BooplandFeed?.saveNote||t('noSave'));
     }else{
@@ -328,7 +335,7 @@
       if(win){
         if(state.haul)add(page,'p',state.haul+' × 100 + '+(state.score-state.haul*100));
         add(page,'strong',String(state.score));
-        add(page,'p',t('best',{n:best[state.id]}));
+        if(state.id!==levels.length||state.day===bestDay)add(page,'p',t('best',{n:best[state.id]}));
       }else{
         add(page,'p',t('guide'));
         if(level.stages.length>1)add(page,'p',t('streak',{n:state.wave+1,m:level.stages.length}));
@@ -341,6 +348,35 @@
     }
     page.scrollTop=0;
   }
+  function refreshDaily(){
+    checkDay();
+    const entry=page.querySelector('button.daily');
+    if(!entry)return;
+    const score=bestDay===today()?best[levels.length]:0;
+    entry.textContent=t('daily')+(score?'  ·  '+t('best',{n:score}):'');
+    if(state.id===levels.length&&state.day===today())entry.setAttribute('aria-current','true');
+    else entry.removeAttribute('aria-current');
+  }
+  window.BooplandDay?.onChange(refreshDaily);
+  if(!window.BooplandFeed)window.addEventListener('storage',event=>{
+    if(event.key!==key || !event.newValue)return;
+    let other;
+    try{other=JSON.parse(event.newValue)}catch{return}
+    if(!Array.isArray(other?.best))return;
+    checkDay();
+    const entries=page.querySelectorAll('.chart button');
+    best.forEach((v,i)=>{
+      const n=other.best[i];
+      if(!Number.isSafeInteger(n)||n<=v||(i===levels.length&&other.day!==bestDay))return;
+      best[i]=n;
+      const entry=entries[i];
+      if(!entry)return;
+      entry.classList.add('done');
+      (entry.querySelector('small')||add(entry,'small','')).textContent='✓ '+n;
+      entry.setAttribute('aria-label',t('level',{n:i+1})+' ✓ '+n);
+    });
+    refreshDaily();
+  });
   function show(type){
     cancelStroke();
     if(effect){
@@ -351,6 +387,7 @@
     cancelAnimationFrame(frame);frame=0;
     panel=type;contents();
     if(!sheet.open)sheet.showModal();
+    page.scrollTop=0;
     (actions.lastElementChild||$('#dismiss')).focus({preventScroll:true});
     save();
   }
@@ -369,7 +406,7 @@
     if(!started)return;
     cancelStroke();fit();paint();
   }
-  $('#sound').onclick=()=>{sound=!sound;unlock();sync();save();if(sound)splash(true)};
+  $('#sound').onclick=()=>{sound=!sound;unlock();sync();save('sound');if(sound)splash(true)};
   $('#undo').onclick=undo;
   $('#restart').onclick=()=>choose(state.id);
   $('#help').onclick=()=>show('help');
@@ -385,6 +422,7 @@
   document.addEventListener('freeze',pause);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
   window.addEventListener('resize',resized);
+  new ResizeObserver(resized).observe(document.body);
   window.addEventListener('boopland:languagechange',()=>{
     if(started){sync();readout();if(panel)contents();fit();paint()}
   });

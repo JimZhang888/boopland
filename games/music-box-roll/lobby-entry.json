@@ -1,6 +1,6 @@
 {
   "title": "手摇八音盒",
-  "description": "对照参考谱，在纸带上打孔，摇出四段小曲，也可以谱一首自己的旋律。",
+  "description": "对照参考谱打孔，摇动八音盒。也能静静修复十六张纸带，把收藏的图案变成谜题。",
   "category": "益智",
   "path": "./games/music-box-roll/index.html",
   "cover": "./games/music-box-roll/cover-art-v2.webp",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "手摇八音盒",
-      "description": "对照参考谱，在纸带上打孔，摇出四段小曲，也可以谱一首自己的旋律。"
+      "description": "对照参考谱打孔，摇动八音盒。也能静静修复十六张纸带，把收藏的图案变成谜题。"
     },
     "en": {
       "title": "Hand-Crank Music Box",
-      "description": "Punch a paper roll to restore four little tunes, then turn the crank on a melody of your own."
+      "description": "Punch a roll and turn the crank, or restore 16 paper designs in silence and turn your own into puzzles."
     },
     "ja": {
       "title": "手回しオルゴール",
-      "description": "見本を見ながら紙の帯に穴を開け、四つの小曲を仕上げよう。自由に作曲してハンドルを回すこともできます。"
+      "description": "見本に合わせて穴を開け、ハンドルを回そう。音のない紙工房では16枚の図案を直して、自作の絵をパズルに。"
     },
     "ko": {
       "title": "손잡이 오르골",
-      "description": "견본 악보를 보고 종이 띠에 구멍을 뚫어 네 곡을 완성하세요. 나만의 곡을 쓰고 손잡이를 돌려 들어 보세요."
+      "description": "악보를 보고 구멍을 뚫어 손잡이를 돌려 보세요. 조용한 종이 공방에서 도안 16개를 고치고 직접 만든 그림을 퍼즐로 바꿔 보세요."
     },
     "fr": {
       "title": "Boîte à musique à manivelle",
-      "description": "Perforez une bande de papier pour retrouver quatre airs, puis tournez la manivelle pour jouer votre propre mélodie."
+      "description": "Perforez la bande et tournez la manivelle. En silence, réparez 16 motifs et transformez vos dessins en énigmes."
     },
     "de": {
       "title": "Die Kurbelspieluhr",
-      "description": "Stanze Löcher in einen Papierstreifen, ergänze vier kleine Melodien und spiele mit der Kurbel dein eigenes Lied."
+      "description": "Stanze Löcher und drehe die Kurbel. Repariere in aller Ruhe 16 Papiermuster und verwandle eigene Bilder in Rätsel."
     },
     "es": {
       "title": "Caja de música de manivela",
-      "description": "Perfora una tira de papel para completar cuatro melodías y gira la manivela para escuchar tu propia composición."
+      "description": "Perfora la tira y gira la manivela. Restaura 16 diseños en silencio y convierte los tuyos en rompecabezas."
     },
     "pt-BR": {
       "title": "Caixinha de música de manivela",
-      "description": "Perfure uma tira de papel para completar quatro melodias e gire a manivela para tocar uma composição sua."
+      "description": "Perfure a tira e gire a manivela. Restaure 16 desenhos em silêncio e transforme os seus em quebra-cabeças."
     },
     "vi": {
       "title": "Hộp nhạc quay tay",
-      "description": "Đập một cuộn giấy và quay cái bánh xe, hoặc khôi phục 16 thiết kế giấy trong im lặng và biến nó thành câu đố của riêng bạn."
+      "description": "Đục lỗ trên băng giấy theo bản mẫu rồi quay tay cầm hộp nhạc. Bạn cũng có thể tắt tiếng, phục hồi 16 băng giấy và biến mẫu đã lưu thành câu đố."
     },
     "tr": {
       "title": "Kollu müzik kutusu",
-      "description": "Bir ruloyu delip döndürebilirsin, ya da sessizce 16 kağıt tasarımı yeniden oluşturabilirsin ve kendi tasarımların puzzle'lara dönüşebilir."
+      "description": "Örneğe bakarak kâğıt şeridi del ve müzik kutusunun kolunu çevir. Sessizce 16 şeridi onarabilir, kaydettiğin desenlerden bulmaca yapabilirsin."
     },
     "id": {
       "title": "Kotak Musik Engkol",
-      "description": "Punch roll dan putar crank, atau memulihkan 16 desain kertas dalam diam dan mengubah Anda sendiri menjadi teka-teki."
+      "description": "Lubangi pita kertas sesuai contoh lalu putar engkol kotak musik. Kamu juga bisa memperbaiki 16 pita tanpa suara dan menjadikan pola tersimpan sebagai teka-teki."
     },
     "zh-TW": {
       "title": "手搖八音盒",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Музыкальная шкатулка",
-      "description": "Вы можете пробиваться в рулон и поворачивать ручку, или восстанавливать 16 бумажных дизайнов в тишине и превращать их в головоломки."
+      "description": "Пробивайте отверстия в ленте по образцу и крутите ручку музыкальной шкатулки. Можно без звука восстановить 16 лент и превратить любимые узоры в задачи."
     },
     "it": {
       "title": "Carillon a manovella",
-      "description": "Perfora un rotolo e gira la manovella, oppure ripristina 16 disegni di carta in silenzio e trasformali in puzzle."
+      "description": "Fora il nastro seguendo lo spartito e gira la manovella del carillon. Puoi anche riparare 16 nastri in silenzio e trasformare i motivi salvati in rompicapi."
     }
   }
 }

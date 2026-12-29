@@ -139,7 +139,7 @@ const Ink = (() => {
   }
   const mark=(c)=>g(o(31,31,24,24,'@cream',ink,2.3)+o(31,31,16,16,c,ink,2)+dot(31,31,7,milk),'');
   const emblems={
-    pin:needle(),maul:hammer(),mend:shield(),block:shield()+g(star(),'translate(31 -7) scale(.61)'),
+    pin:needle(),maul:hammer(),mend:shield(),block:shield()+g(star(),'translate(26 0) scale(.61)'),
     hit:mark('@red')+g(needle(),'translate(1 15) scale(.77)'),
     gain:shield()+p('M38 36H46V28H53V36H61V43H53V52H46V43H38Z',milk,ink,2.4),
     any:mark('@red'),focus:star()+star(51,48,10)+star(11,13,8),

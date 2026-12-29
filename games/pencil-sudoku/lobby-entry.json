@@ -1,7 +1,7 @@
 {
   "order": 70,
   "title": "铅笔数独",
-  "description": "从两分钟的四宫格起笔，记下可能的数字，再挑战三档难度的九宫格。",
+  "description": "从四宫格练到九宫格，跟着图解排除候选数。每天解一题，错填的格子还能再练。",
   "category": "益智",
   "path": "./games/pencil-sudoku/index.html",
   "cover": "./games/pencil-sudoku/cover-art-v2.webp",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "铅笔数独",
-      "description": "从两分钟的四宫格起笔，记下可能的数字，再挑战三档难度的九宫格。"
+      "description": "从四宫格练到九宫格，跟着图解排除候选数。每天解一题，错填的格子还能再练。"
     },
     "en": {
       "title": "Pencil Sudoku",
-      "description": "Start with a two-minute 4×4, pencil in candidates, then solve 9×9 grids across three difficulty levels."
+      "description": "Go from 4×4 to 9×9 with illustrated deductions, daily puzzles and a chance to retry your mistakes."
     },
     "ja": {
       "title": "えんぴつ数独",
-      "description": "2分で遊べる4×4からスタート。数字をメモしながら、3段階の9×9に挑戦。"
+      "description": "4×4から9×9へ。図解で候補の絞り方を学び、毎日一問に挑戦。間違えたマスも復習できます。"
     },
     "ko": {
       "title": "연필 스도쿠",
-      "description": "2분짜리 4×4로 시작해 후보를 메모하고 세 단계 난이도의 9×9에 도전하세요."
+      "description": "4×4부터 9×9까지, 그림으로 후보를 지우는 법을 배워요. 매일 한 문제를 풀고 틀린 칸에 다시 도전하세요."
     },
     "fr": {
       "title": "Sudoku au crayon",
-      "description": "Commencez par une grille 4×4 de deux minutes, notez les candidats et passez aux 9×9 de trois niveaux."
+      "description": "Du 4×4 au 9×9, éliminez les candidats à l’aide de schémas. Résolvez la grille du jour et revoyez vos erreurs."
     },
     "de": {
       "title": "Bleistift-Sudoku",
-      "description": "Starte mit einem 4×4 für zwei Minuten, notiere Kandidaten und löse 9×9-Rätsel in drei Stufen."
+      "description": "Von 4×4 bis 9×9 zeigen Skizzen, welche Zahlen wegfallen. Löse das Tagesrätsel und übe knifflige Felder erneut."
     },
     "es": {
       "title": "Sudoku a lápiz",
-      "description": "Empieza con un 4×4 de dos minutos, anota candidatos y resuelve sudokus de 9×9 en tres niveles."
+      "description": "Del 4×4 al 9×9, aprende a descartar candidatos con diagramas. Resuelve el reto diario y repasa tus errores."
     },
     "pt-BR": {
       "title": "Sudoku a lápis",
-      "description": "Comece com um 4×4 de dois minutos, anote candidatos e resolva grades 9×9 em três níveis."
+      "description": "Do 4×4 ao 9×9, aprenda a eliminar candidatos com diagramas. Resolva o desafio diário e reveja seus erros."
     },
     "vi": {
       "title": "Sudoku bút chì",
-      "description": "Đi từ 4×4 đến 9×9 với các phép trừ minh họa, câu đố hàng ngày và cơ hội để thử lại những sai lầm của bạn."
+      "description": "Từ bảng 4×4 đến 9×9, học cách loại số qua hình minh họa. Giải một đề mỗi ngày và luyện lại những ô từng điền sai."
     },
     "tr": {
       "title": "Kalemle sudoku",
-      "description": "4×4'ten 9×9'a geçin, resimli çıkarımlar, günlük puzzle ve hatalarınızı tekrar denemek için bir şans."
+      "description": "4×4’ten 9×9’a ilerle, görsel ipuçlarıyla olası sayıları ele. Her gün yeni bir bulmaca çöz ve yanlış doldurduğun karelerde tekrar alıştırma yap."
     },
     "id": {
       "title": "Sudoku Pensil",
-      "description": "Pergi dari 4×4 ke 9×9 dengan pengurangan yang diilustrasikan, teka-teki sehari-hari dan kesempatan untuk mencoba kembali kesalahan Anda."
+      "description": "Mulai dari 4×4 hingga 9×9 dan pelajari cara mencoret kandidat lewat ilustrasi. Pecahkan satu soal setiap hari dan latih lagi petak yang salah."
     },
     "zh-TW": {
       "title": "鉛筆數獨",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Судоку карандашом",
-      "description": "Перейти от 4 × 4 до 9 × 9 с иллюстрированными вычетов, ежедневные головоломки и шанс повторить свои ошибки."
+      "description": "Начните с поля 4×4 и дойдите до 9×9. Учитесь исключать варианты по схемам, решайте задачу дня и возвращайтесь к клеткам, где ошиблись."
     },
     "it": {
       "title": "Sudoku a matita",
-      "description": "Passa da 4×4 a 9×9 con deduzioni illustrate, puzzle giornalieri e la possibilità di riprovare i tuoi errori."
+      "description": "Passa da 4×4 a 9×9 e impara a eliminare i candidati con esempi illustrati. Risolvi uno schema al giorno e riprova le caselle in cui hai sbagliato."
     }
   }
 }

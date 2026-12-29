@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Chim cánh cụt chuyển nhà",
-      "description": "Đưa hai con chim cánh cụt mang đồ đạc qua những vòng xoay chặt và lên tấm thảm xanh."
+      "description": "Kéo đồ, xoay hai chú chim cánh cụt và đưa ghế sofa qua cửa hẹp tới tấm thảm xanh."
     },
     "tr": {
       "title": "Nakliyeci penguenler",
-      "description": "Mobilya taşıyan iki pengueni dar döngülerden geçirip yeşil halıya doğru yönlendir."
+      "description": "Mobilyayı sürükleyip penguenleri döndür. Kanepeyi dar kapıdan geçir ve yeşil halıya bırak."
     },
     "id": {
       "title": "Pinguin Pindahan",
-      "description": "Steer dua penguin membawa furniture melalui putaran ketat dan ke karpet hijau."
+      "description": "Seret perabot dan putar kedua penguin. Lewatkan sofa melalui pintu sempit dan letakkan di karpet hijau."
     },
     "zh-TW": {
       "title": "企鵝搬家公司",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Пингвины-грузчики",
-      "description": "Руководство двух пингвинов, несущих мебель через узкие повороты и на зеленый коврик."
+      "description": "Перетаскивай мебель и разворачивай пингвинов. Пронеси диван через узкую дверь и поставь на зелёный коврик."
     },
     "it": {
       "title": "Pinguini traslocatori",
-      "description": "Guida due pinguini che trasportano mobili attraverso curve strette e sul tappeto verde."
+      "description": "Trascina i mobili e ruota i pinguini. Fai passare il divano dalla porta stretta e posalo sul tappeto verde."
     }
   }
 }

@@ -582,7 +582,7 @@
   "independentSmallBoardSearch": 12,
   "randomPartialLayouts": 150,
   "provenDeadEnds": 91,
-  "elapsedMs": 133,
+  "elapsedMs": 168,
   "checks": [
     "independent full-cover validation for all 72",
     "rules replay for all 72",

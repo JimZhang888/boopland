@@ -1,49 +1,49 @@
 {
   "title": "播种棋",
-  "description": "沿纸上小坑播下种子，巧用连走与捕获，挑战三档电脑和三局收获赛。",
+  "description": "逐颗播种，连走捕获。挑战棋师和每日残局，或与朋友同屏赛六局。",
   "path": "./games/mancala/index.html",
   "category": "棋牌",
   "color": "#fcf0da",
   "locales": {
     "en": {
       "title": "Kalah",
-      "description": "Sow seeds around a paper board, plan captures and extra turns, and challenge three computer levels in a three-round match."
+      "description": "Chain turns and captures. Take on the Master, solve a daily endgame or play six rounds with a friend."
     },
     "ja": {
       "title": "種まき棋",
-      "description": "紙の盤に種をまき、捕獲と連続手を工夫。3段階の相手と3局マッチに挑戦。"
+      "description": "連続手と捕獲で種を集めよう。名人戦、日替わりの詰め問題、ふたりで遊ぶ全6局の対戦も。"
     },
     "ko": {
       "title": "씨앗 심기",
-      "description": "종이 보드에 씨앗을 뿌리고 잡기와 추가 차례를 계획해 보세요. 세 가지 난이도와 3판 대결에 도전해요."
+      "description": "추가 차례와 잡기로 씨앗을 모으세요. 명인 대결과 매일 바뀌는 끝내기, 친구와 함께하는 여섯 판도 즐겨 보세요."
     },
     "fr": {
       "title": "Kalah",
-      "description": "Semez sur un plateau de papier, combinez captures et tours supplémentaires, et affrontez trois niveaux en trois manches."
+      "description": "Enchaînez les coups et les captures. Défiez le maître, résolvez la fin de partie du jour ou jouez six manches à deux."
     },
     "de": {
       "title": "Kalah",
-      "description": "Säe auf einem Papierbrett, plane Fang- und Zusatzzüge und spiele drei Runden gegen drei Computerstärken."
+      "description": "Kombiniere Extrazüge und Fänge. Fordere den Meister heraus, löse das Tagesrätsel oder spiele sechs Runden zu zweit."
     },
     "es": {
       "title": "Kalah",
-      "description": "Siembra en un tablero de papel, combina capturas y turnos extra y desafía tres niveles del ordenador en tres rondas."
+      "description": "Encadena turnos y capturas. Desafía al maestro, resuelve el final diario o juega seis rondas en pareja."
     },
     "pt-BR": {
       "title": "Kalah",
-      "description": "Semeie num tabuleiro de papel, combine capturas e turnos extras e desafie três níveis do computador em três rodadas."
+      "description": "Combine turnos extras e capturas. Desafie o mestre, resolva o final do dia ou jogue seis rodadas com um amigo."
     },
     "vi": {
       "title": "Cờ Kalah",
-      "description": "Chain quay lại và bắt được. Đánh bại Master, giải quyết một trò chơi cuối mỗi ngày hoặc chơi sáu vòng với bạn bè."
+      "description": "Rải từng hạt để ăn hạt và giành thêm lượt. Đấu với Cao thủ, giải cờ tàn hằng ngày hoặc chơi sáu ván với bạn trên cùng thiết bị."
     },
     "tr": {
       "title": "Kalah oyunu",
-      "description": "Chain döner ve yakalar. Master'a karşı mücadele edin, günlük bir son oyunu çözün veya bir arkadaşınızla altı tur oynayın."
+      "description": "Taşları tek tek dağıt, rakibin taşlarını al ve ek hamle kazan. Usta’ya meydan oku, günlük oyun sonunu çöz veya aynı cihazda bir arkadaşınla altı oyun oyna."
     },
     "id": {
       "title": "Congklak Kalah",
-      "description": "Rantai berputar dan menangkap. Bertarung dengan Master, selesaikan endgame sehari-hari atau mainkan enam putaran dengan teman."
+      "description": "Tebar biji satu per satu, rebut biji lawan, dan raih giliran tambahan. Tantang Master, pecahkan soal harian, atau main enam gim berdua di satu perangkat."
     },
     "zh-TW": {
       "title": "播種棋",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Калах",
-      "description": "Цепочка поворачивается и захватывает. Сражайтесь с мастером, решайте ежедневные концовки или играйте в шесть раундов с другом."
+      "description": "Раскладывайте семена, захватывайте их и получайте дополнительные ходы. Играйте с мастером, решайте задачу дня или проведите шесть партий вдвоём на одном устройстве."
     },
     "it": {
       "title": "Gioco del Kalah",
-      "description": "Catena gira e cattura. Affronta il Maestro, risolvi un endgame giornaliero o gioca sei round con un amico."
+      "description": "Distribuisci i semi per catturarne altri e ottenere turni extra. Sfida il Maestro, risolvi il finale del giorno o gioca sei partite in due sullo stesso dispositivo."
     }
   },
   "cover": "./games/mancala/cover-art-v2.webp"

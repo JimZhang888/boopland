@@ -132,7 +132,7 @@ h1{font:normal 29px/1.16 var(--hand);margin:2px 0 0}
 .text-button{min-width:88px;font-size:14px;text-decoration:underline;text-underline-offset:5px}
 #results{margin:5px 0 13px;font-size:13px;color:var(--rust);line-height:1.55;white-space:pre-line}
 .toast{position:absolute;left:50%;top:6%;transform:translateX(-50%) rotate(-2deg);background:#fff5dbef;color:var(--rust);padding:5px 12px;border:1px dashed #b5a082;font:15px var(--hand);white-space:nowrap;pointer-events:none}
-dialog{width:min(450px,calc(100% - 28px));max-height:calc(100dvh - 32px);overflow:auto;padding:20px;color:var(--ink);border:1px solid #aa9c81}
+dialog{width:min(450px,calc(100% - 28px));max-height:calc(100dvh - max(32px,env(safe-area-inset-top) + env(safe-area-inset-bottom)));overflow:auto;padding:20px;color:var(--ink);border:1px solid #aa9c81}
 dialog::backdrop{background:#4b453c66}
 .dialog-heading h2{font:26px var(--hand);margin:0}
 dialog p{font-size:14px;line-height:1.6}
@@ -221,3 +221,9 @@ h1:not(:lang(zh-CN)):not(:lang(ja)):not(:lang(ko)),
   .stage{overflow:visible}
   .toast{top:6%;z-index:1}
 }
+.dialog-heading button{flex-shrink:0}
+.dialog-heading h2{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+:root:is(:lang(ru),:lang(tr),:lang(it),:lang(fr),:lang(es)) { --hand:Georgia,"Times New Roman",serif; }
+:root:lang(vi) { --hand:"Palatino Linotype","Times New Roman",serif; }
+:root:lang(vi) .legend strong:lang(vi), :root:lang(vi) .best-stamp strong { font-family:"Palatino Linotype","Times New Roman",serif; }
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }

@@ -26,38 +26,38 @@
  'Labirinto de bolinhas','Tabuleiros','Repetir','Próximo','Pausa','Continuar','Como jogar','Fechar','Bolinhas','Ativar som','Desativar som',
  'Chegue à bandeira vermelha e colete estrelas.','Arraste para inclinar\nSolte para frear','Pise no botão para abrir o portão com o mesmo símbolo.','O botão perto do portão abre um atalho.','Evite buracos. Se cair, você volta à última estrela ou ao último botão.','De volta ao ponto de controle','Nova bolinha desbloqueada!','Tabuleiro {n} concluído','30 tabuleiros concluídos!','Novo recorde!','Recorde · {time}','Estrelas · {n}','Tabuleiro {n}','Recorde com 3 estrelas · {time}','Arraste mais longe para acelerar. Ou use as setas e segure Shift para ter mais precisão.'],
  "vi": [
-     "Mê cung bi gỗ", "Bảng", "Thử lại", "Tiếp", "Tạm dừng", "Tiếp tục", "Cách chơi", "Đóng", "Bóng đá", "Bật âm", "Tắt âm", "Đi tới cờ đỏ. Lấy những ngôi sao trên đường đi.",
-     "Kéo để nghiêng\nThả ra để phanh", "Nhấn vào một phím để mở cổng tương ứng.", "Nhấn nút ở cổng để tìm đường tắt.", "Tránh lỗ hổng. Vào và trở lại ngôi sao hay nền cuối cùng.",
-     "Quay lại điểm kiểm tra", "Bạch kim mới được mở khóa!", "Bảng {n} đã sạch", "Tất cả 30 bảng đã được dọn dẹp!", "Kỷ lục mới!", "Kỷ lục {time}", "{n} ngôi sao đã được thu thập",
-     "Bảng {n}", "Được nhất với 3 sao · {time}", "Kéo xa hơn để tăng tốc. Hoặc dùng phím mũi tên và giữ phím Shift để chính xác."
+     "Mê cung bi gỗ", "Chọn bàn", "Thử lại", "Tiếp", "Tạm dừng", "Tiếp tục", "Cách chơi", "Đóng", "Viên bi", "Bật âm thanh", "Tắt âm thanh", "Lăn bi tới cờ đỏ và nhặt sao dọc đường.",
+     "Kéo để nghiêng bàn\nThả tay để phanh", "Lăn qua nút để mở cổng cùng hình.", "Lăn qua nút cạnh cổng để mở lối tắt.", "Tránh hố đen. Nếu rơi, bi sẽ trở về ngôi sao hoặc nút vừa chạm gần nhất.",
+     "Về mốc vừa qua", "Đã mở khóa bi mới!", "Đã qua màn {n}", "Đã qua cả 30 màn!", "Kỷ lục mới!", "Kỷ lục {time}", "Đã nhặt {n} sao",
+     "Màn {n}", "Nhanh nhất với 3 sao · {time}", "Kéo nhẹ để lăn chậm, kéo xa để tăng tốc. Cũng có thể dùng phím mũi tên và giữ Shift để chỉnh nhẹ."
    ],
  "tr": [
-     "Ahşap bilye labirenti", "Tahtalar", "Tekrar dene", "İleri", "Duraklat", "Devam et", "Nasıl oynanır", "Kapat", "Cam bilezik", "Ses açık", "Ses kapalı", "Kırmızı bayrağa doğru dön. Yolda yıldızlar topla.",
-     "Çevirmeye çek\nFrene bırak", "Bir pad'e basın ve kapıyı aç.", "Kısa yol için kapının yanındaki tuşa basın.", "Deliklere girme. Düştün ve son yıldıza veya pad'e geri döndün.",
-     "Kontrol noktasına geri dön", "Yeni mermer kilidi açıldı!", "{n}. tahta temiz", "30 tahta temizlendi!", "Yeni rekor!", "Rekor {time}", "{n} yıldız toplandı",
-     "{n}. Tablo", "3 yıldızlı en iyi · {time}", "Hızlanmak için daha uzakta çek. Ya da doğruluk için ok tuşlarını kullanıp Shift tuşunu tut."
+     "Ahşap bilye labirenti", "Tahta seç", "Tekrar dene", "İleri", "Duraklat", "Devam et", "Nasıl oynanır", "Kapat", "Cam bilye", "Sesi aç", "Sesi kapat", "Bilyeyi kırmızı bayrağa yuvarla, yolda yıldızları topla.",
+     "Sürükleyip tahtayı eğ\nFren için bırak", "Aynı şekilli kapıyı açmak için düğmenin üzerinden geç.", "Kestirme yolu açmak için kapının yanındaki düğmeye bas.", "Siyah deliklerden kaçın. Düşersen son yıldıza veya düğmeye dönersin.",
+     "Son noktaya dön", "Yeni bilye açıldı!", "{n}. bölüm tamamlandı", "30 bölüm de tamamlandı!", "Yeni rekor!", "Rekor {time}", "{n} yıldız toplandı",
+     "Bölüm {n}", "3 yıldızla en iyi süre · {time}", "Yavaş gitmek için biraz, hızlanmak için daha uzağa sürükle. Ok tuşlarıyla da oynayabilir, hassas hareket için Shift tuşunu basılı tutabilirsin."
    ],
  "id": [
-     "Labirin Kelereng", "Opsi", "Coba lagi", "Lanjut", "Jeda", "Lanjutkan", "Cara bermain", "Tutup", "Manik kaca", "Suara aktif", "Suara mati", "Roll ke bendera merah. Ambil bintang di sepanjang jalan.",
-     "Seret untuk miring\nLepaskan untuk rem", "Tekan pad untuk membuka gerbang yang sesuai.", "Tekan pad di gerbang untuk jalan pintas.", "Hindari lubang. Terjatuh dan kau kembali ke bintang atau pad terakhir.",
-     "Kembali ke checkpoint", "Marble baru dibuka!", "Board {n} kosong", "Semua 30 papan sudah bersih!", "Rekor baru!", "Terbaik {time}", "{n} bintang dikumpulkan",
-     "Gerbang {n}", "Terbaik dengan 3 bintang · {time}", "Seret lebih jauh untuk mempercepat. Atau gunakan tombol panah dan tahan Shift untuk presisi."
+     "Labirin Kelereng", "Pilih papan", "Coba lagi", "Lanjut", "Jeda", "Lanjutkan", "Cara bermain", "Tutup", "Kelereng", "Nyalakan suara", "Matikan suara", "Gulirkan kelereng ke bendera merah sambil mengumpulkan bintang.",
+     "Seret untuk memiringkan\nLepas untuk mengerem", "Lewati tombol untuk membuka gerbang yang bentuknya sama.", "Lewati tombol di dekat gerbang untuk membuka jalan pintas.", "Hindari lubang hitam. Jika jatuh, kelereng kembali ke bintang atau tombol terakhir.",
+     "Kembali ke pos terakhir", "Kelereng baru terbuka!", "Level {n} selesai", "Semua 30 level selesai!", "Rekor baru!", "Terbaik {time}", "Bintang terkumpul · {n}",
+     "Level {n}", "Waktu terbaik dengan 3 bintang · {time}", "Seret sedikit untuk bergerak perlahan, lebih jauh untuk mempercepat. Bisa juga gunakan tombol panah dan tahan Shift untuk gerakan halus."
    ],
  "zh-TW": [
      "滾珠木迷宮", "選擇木盤", "重試", "下一關", "暫停", "繼續", "玩法", "關閉", "玻璃珠", "開啟聲音", "關閉聲音", "滾到紅旗處，沿途收集星星。", "拖曳傾斜木盤\n鬆手剎車", "壓下按鈕，開啟同形閘門。", "踩下門邊按鈕，抄近路。", "避開黑洞，掉落會回到最近的星星或按鈕。",
      "回到上一處", "解鎖了新玻璃珠！", "第 {n} 關完成", "30 關全部完成！", "新紀錄！", "最快 {time}", "已收集 {n} 顆星", "第 {n} 關", "收齊三顆星的最快時間 {time}", "輕拖慢滾，拖遠加速。也可用方向鍵，按住 Shift 微調。"
    ],
  "ru": [
-     "Лабиринт с шариком", "Совета", "Ещё раз", "Далее", "Пауза", "Продолжить", "Как играть", "Закрыть", "Мрамор", "Звук вкл.", "Звук выкл.", "Покачивайтесь к красному флагу. Возьмите звезды по пути.",
-     "Перетащите для наклона\nОтпуск тормоза", "Нажмите на подушку, чтобы открыть соответствующие ворота.", "Нажмите на клавишу с воротами для короткого пути.",
-     "Избегайте отверстий. Падение в и вы возвращаетесь к последней звезде или подушке.", "Вернуться к предыдущему", "Новый мрамор разблокирован!", "Борт {n} очищен",
-     "Все 30 досок очищены!", "Новый рекорд!", "Рекорд {time}", "{n} звезды собраны", "Совет {n}", "Лучший с 3 звездами · {time}", "Перетащите дальше, чтобы ускорить. Или использовать клавиши со стрелками и удерживайте Shift для точности."
+     "Лабиринт с шариком", "Выбор поля", "Ещё раз", "Далее", "Пауза", "Продолжить", "Как играть", "Закрыть", "Шарики", "Включить звук", "Выключить звук", "Доведи шарик до красного флага, собирая звёзды по пути.",
+     "Тяни для наклона\nОтпусти, чтобы затормозить", "Прокатись по кнопке, чтобы открыть ворота с тем же знаком.", "Нажми шариком на кнопку у ворот, чтобы сократить путь.",
+     "Обходи чёрные лунки. При падении шарик вернётся к последней звезде или кнопке.", "К последней отметке", "Открыт новый шарик!", "Уровень {n} пройден",
+     "Все 30 уровней пройдены!", "Новый рекорд!", "Рекорд {time}", "Собрано звёзд · {n}", "Уровень {n}", "Рекорд с 3 звёздами · {time}", "Чем дальше тянешь, тем быстрее катится шарик. Можно управлять стрелками. Для точных движений удерживай Shift."
    ],
  "it": [
-     "Labirinto di legno", "Consigli", "Riprova", "Avanti", "Pausa", "Riprendi", "Come si gioca", "Chiudi", "Marmi", "Audio attivo", "Audio spento", "Roll alla bandiera rossa. Raccogliere le stelle lungo la strada.",
-     "Trascinare per inclinare\nRilascio al freno", "Premere un pad per aprire il suo cancello corrispondente.", "Premere il pad vicino a un cancello per una scorciatoia.",
-     "Evitare i buchi. Cadere e si torna all'ultima stella o pad.", "Torna al checkpoint", "Nuovo marmo sbloccato!", "Board {n} cancellato", "Tutte le 30 schede cancellate!",
-     "Nuovo record!", "Record {time}", "{n} stelle raccolte", "Consiglio {n}", "Hotel a 3 stelle · {time}", "Trascinare più lontano per accelerare. Oppure usare i tasti freccia e tenere premuto Shift per la precisione."
+     "Labirinto di legno", "Scegli la pista", "Riprova", "Avanti", "Pausa", "Riprendi", "Come si gioca", "Chiudi", "Biglie", "Attiva audio", "Disattiva audio", "Guida la biglia fino alla bandierina rossa e raccogli le stelle.",
+     "Trascina per inclinare\nRilascia per frenare", "Passa sul pulsante per aprire il cancello con lo stesso simbolo.", "Passa sul pulsante vicino al cancello per aprire una scorciatoia.",
+     "Evita le buche nere. Se cadi, torni all’ultima stella o all’ultimo pulsante.", "Torna all’ultima tappa", "Nuova biglia sbloccata!", "Livello {n} completato", "Completati tutti i 30 livelli!",
+     "Nuovo record!", "Record {time}", "Stelle raccolte · {n}", "Livello {n}", "Record con 3 stelle · {time}", "Trascina poco per andare piano e più lontano per accelerare. Puoi anche usare le frecce e tenere premuto Maiusc per piccoli spostamenti."
    ]
  };
  const catalog={};

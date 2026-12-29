@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="title">撕条河，搭座桥</title>
-<script src="../../game-loader.js?v=2" data-scripts="7" data-random-start></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="7" data-random-start></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body class="river-ribbon">
-<link href="../../assets/game-paper.css" rel="stylesheet">
+<link href="../../assets/game-paper.css?v=e3ce9ccac623" rel="stylesheet">
   <link rel="stylesheet" href="titles.css?v=c332d80a0b12">
-<link href="../../assets/paper-journal/book.css" rel="stylesheet">
+<link href="../../assets/paper-journal/book.css?v=cd51379ca41c" rel="stylesheet">
 <main>
  <header class="topbar">
   <a href="../../games.html" id="back" data-i18n-label="common.back" data-i18n-title="common.back"></a>
@@ -25,19 +25,19 @@
    <button id="daily"></button>
   </div>
   <section class="frame">
-   <div id="board" style="--ratio:1" tabindex="0" role="application" data-i18n-label="title"></div>
+   <div id="board" style="--ratio:1" tabindex="0" role="application" data-i18n-label="title" data-drag-input="pointer"></div>
   </section>
   <div id="moves"></div>
   <section id="strip"></section>
   <div id="message" role="status"></div>
   <div id="row">
-    <button id="start" class="primary"></button>
+    <button id="start" aria-keyshortcuts="Enter" class="primary"></button>
     <button id="watch" hidden></button>
   </div>
   <div id="tools">
-    <button id="undo"></button>
-    <button id="redo"></button>
-    <button id="hint"></button>
+    <button id="undo" aria-keyshortcuts="Z Control+Z Meta+Z"></button>
+    <button id="redo" aria-keyshortcuts="Y Control+Y Meta+Y Control+Shift+Z Meta+Shift+Z"></button>
+    <button id="hint" aria-keyshortcuts="H"></button>
     <button id="restart"></button>
   </div>
  </section>
@@ -46,12 +46,12 @@
  <div class="bar"><h2 id="d-title"></h2><button id="close"></button></div>
  <div id="content"></div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="../../assets/paper-journal/journal.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/paper-journal/journal.js?v=7527acd97e98"></script>
+<script src="words.js?v=f1e56eb08fcd"></script>
 <script src="rules.js"></script>
 <script src="levels.js"></script>
 <script src="illustrate.js"></script>
-<script src="play.js"></script>
+<script src="play.js?v=f5ab6b0fa040"></script>
 </body>
 </html>

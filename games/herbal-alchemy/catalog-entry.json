@@ -13,11 +13,11 @@
     "de": { "title": "Die Kräuteralchemie", "description": "Folge Kräuterkurven, entdecke zwölf eigene Tränke, notiere Rezepte und führe einen kleinen Laden für Wind und Tau." },
     "es": { "title": "La herboristería alquímica", "description": "Sigue las curvas de las hierbas, descubre doce pociones originales, anota recetas y lleva una tienda de viento y rocío." },
     "pt-BR": { "title": "A botica alquímica", "description": "Siga as curvas das ervas, descubra doze poções originais, registre receitas e cuide de uma lojinha de vento e orvalho." },
-    "vi": {"title":"Tiệm giả kim thảo mộc","description":"Theo dấu những con đường cỏ cong để khám phá 12 loại thuốc độc, ghi lại công thức và điều hành một cửa hàng nhỏ."},
-    "tr": {"title":"Bitki simyacısı","description":"Eğimli bitki yollarını takip ederek 12 orijinal içki keşfedin, tarifleri kaydedin ve küçük bir rüzgar ve rüzgar dükkanı işletin."},
-    "id": {"title":"Alkimia Herba","description":"Ikuti jejak herbal melengkung untuk menemukan 12 ramuan asli, rekaman resep dan menjalankan toko angin dan debu kecil."},
+    "vi": {"title":"Tiệm giả kim thảo mộc","description":"Theo đường cong của thảo mộc trên bản đồ giả kim, pha 12 loại thuốc, ghi công thức và quản lý tiệm Gió và Sương."},
+    "tr": {"title":"Bitki simyacısı","description":"Bitkilerin eğrilerini simya haritasında izle. 12 iksir hazırla, tarifleri kaydet ve Rüzgâr ve Çiy dükkânını işlet."},
+    "id": {"title":"Alkimia Herba","description":"Ikuti jalur lengkung herba di peta alkimia, racik 12 ramuan, catat resep dan kelola kedai Angin dan Embun."},
     "zh-TW": {"title":"草藥鍊金鋪","description":"循草藥的曲線探索鍊金地圖，調配十二種原創藥劑，記錄配方並經營風露小店。"},
-    "ru": {"title":"Травная алхимия","description":"Следуйте за изогнутыми травяными тропами, чтобы открыть двенадцать оригинальных зелье, записать рецепты и запустить небольшой магазин ветра и росы."},
-    "it": {"title":"Alchimia delle erbe","description":"Segui i sentieri curvi delle erbe per scoprire dodici pozioni originali, registrare ricette e gestire un piccolo negozio di vento e rugiada."}
+    "ru": {"title":"Травная алхимия","description":"Исследуйте карту алхимии по тропам трав. Сварите 12 зелий, запишите рецепты и откройте лавку «Ветер и роса»."},
+    "it": {"title":"Alchimia delle erbe","description":"Segui le curve delle erbe sulla mappa alchemica, prepara 12 pozioni, annota le ricette e gestisci la bottega Vento e Rugiada."}
   }
 }

@@ -13,6 +13,7 @@ button:disabled,input:disabled{cursor:default;opacity:.65}
 header,.tools,.team,.control-row,.dialog-actions,.strip,.adjust>div,.top,.ranking,.option{display:flex;align-items:center}
 header{gap:clamp(5px,1vw,15px);border-bottom:1px solid #b9b8a4;padding-bottom:var(--v)}
 h1,h2{font-family:Georgia,"KaiTi","STKaiti",serif;font-weight:600}
+:root:lang(vi) h2 { font-family:"Palatino Linotype","Times New Roman",serif; }
 h1{margin:0 auto 0 0;font-size:clamp(20px,2.6vw,35px);line-height:1.1;background:linear-gradient(175deg,transparent 72%,#ebd9ae 73% 90%,transparent 91%)}
 .back{display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0 12px;gap:6px;font-size:.88rem}
 .back span:first-child{font-size:1.4rem}
@@ -54,7 +55,7 @@ input[type=range]::-moz-range-track{height:5px;background:#c7cebe;border-radius:
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border:2px solid #557369;border-radius:50%;background:#e1e8d8}
 #flick{min-height:56px;font-size:1.1rem;width:clamp(105px,19%,245px)}
 #summary{flex:1;font-size:1.02rem;font-weight:600}
-dialog{color:var(--ink);width:min(510px,calc(100vw - 18px));max-width:none;max-height:calc(100dvh - 22px);padding:clamp(12px,3vw,23px)}
+dialog{color:var(--ink);width:min(510px,calc(100vw - 18px));max-width:none;max-height:calc(100dvh - max(22px,env(safe-area-inset-top) + env(safe-area-inset-bottom)));padding:clamp(12px,3vw,23px)}
 dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}
 dialog::backdrop{background:#3f423958}
 .top{justify-content:space-between;gap:6px}
@@ -109,6 +110,7 @@ dialog p,dialog h3{white-space:pre-line;font-size:.97rem;line-height:1.55;margin
   .pips{letter-spacing:0;font-size:11px}.levels{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:370px){
+  #summary:not([hidden]) + #retry[hidden] + #flick{max-width:40%;width:auto;padding-inline:8px}
   .team .bird{display:none}.tools #mode{padding:0 5px}.strip,.team{font-size:12px}
   #call{font-size:12px}.dialog-actions button{padding:6px}.adjust button{min-width:32px}
 }
@@ -136,3 +138,7 @@ dialog p,dialog h3{white-space:pre-line;font-size:.97rem;line-height:1.55;margin
 
 .challenge .crest,.challenge .pips{display:none}
 .challenge{min-height:39px}
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+@media(max-width:365px) {
+  #flick:lang(de){padding-inline:1px; font-size:.9rem}
+}

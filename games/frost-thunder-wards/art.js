@@ -424,9 +424,11 @@ window.WardArt=(()=>{
         });
       }
       for(const e of s.foes) enemy(e,t,!still&&fx.some(f=>f.op==='hit'&&f.id===e.uid));
+      const hasEffects=fx.length>0;
       for(const f of fx) {effect(f,txt,still);f.age+=elapsed}
       fx=fx.filter(f=>f.age<f.duration);
       end();
+      return hasEffects;
     }
     return {emit,draw,clear:()=>fx=[]};
   }

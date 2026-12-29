@@ -254,22 +254,24 @@ function atelierPolish466(id) {
   const detail = {
     442: 'locations',
     448: 'pos',
-    452: 'posePair',
+    452: 'posePair,together',
     455: 'tail',
     460: 'swap',
     463: 'readCode,pin',
-    466: 'openDesk,enterDesk,closeDesk,setSeal,deskTap,state:()=>desk',
+    466: 'openDesk,enterDesk,closeDesk,setSeal,deskTap,newOrder,validOrder,state:()=>desk',
   };
   return vm.runInNewContext(
     `
   const serial=${id},count=${counts[id]},story=[442,466].includes(serial),F=null,saveKey='workshop'
   let level=0,free=false,S,U={},history=[],active=null,lastFlash='',blocked=false,extra
   let book={level:0,draft:null,list:[],stars:{}},saved
-  const localStorage={setItem:(k,v)=>saved=v},pool={}
+  const localStorage={setItem:(k,v)=>saved=v,getItem:()=>saved},pool={}
+  const window={};
+  ${read('assets/workshop-book.js')}
   const sessionStorage={setItem:(k,v)=>{pool[k]=v},getItem:k=>pool[k]}
   const reduce={matches:false},noop=()=>{},request=noop,refresh=noop,flash=noop,help=noop,finished=noop
   ${code('const pi =', 'function at(')}
-  ${code('const isIndex =', 'function refresh(')}
+  ${code('let journal, future', 'function refresh(')}
   ${code('function commit()', 'function fit(')}
   ${code('function visit(', 'function menu(')}
   ${body.slice(0, ret)}
@@ -277,10 +279,10 @@ function atelierPolish466(id) {
   ${body.slice(ret)}
   restoreBook()
   start(0)
-  ;({app,extra,view:()=>S,temp:()=>U,book:()=>book,undo,visit,openCopy,
+  ;({app,extra,view:()=>S,temp:()=>U,book:()=>book,undo,redo,visit,openCopy,
    tap(x,y){app.down(x,y);app.up?.(x,y,false);persist()},
    tool(i){app.tools()[i][1]()},
-   load(d=JSON.parse(saved)){book=d;restoreBook();start(book.level,!!book.draft?.free,true)}
+   load(d=JSON.parse(saved)){restoreBook(d);start(book.level,!!book.draft?.free,true)}
   })
  `,
     {},
@@ -319,6 +321,14 @@ test('工坊与相册 · 七款逐关草稿和撤销跨刷新保留，损坏作�
     assert.equal(JSON.stringify(q.view()), edited);
     q.undo();
     assert.equal(JSON.stringify(q.view()), initial);
+    q.load();
+    q.redo();
+    assert.equal(JSON.stringify(q.view()), edited);
+    q.visit(1);
+    q.load();
+    q.visit(0);
+    q.redo();
+    assert.equal(JSON.stringify(q.view()), initial);
     q.load({ level: 0, draft: { ...copy, S: {} }, list: [copy, { ...copy, S: {} }], stars: { 0: 2 } });
     assert.equal(q.book().list.length, 1);
     assert.equal(q.book().stars[0], 2);
@@ -355,6 +365,18 @@ test('452 · 合影试缝单独撤销，不能改写原玩偶', () => {
   q.undo();
   assert.equal(JSON.stringify(q.book().list), before);
   assert.equal(q.temp().dolls[0].fill[1], 0);
+  q.redo();
+  assert.equal(q.temp().dolls[0].fill[1], 1);
+  assert.equal(JSON.stringify(q.book().list), before);
+});
+test('452 · 最后一帧没有移动事件，松开仍把一团棉花移到另一只手', () => {
+  const q = atelierPolish466(452);
+  q.tap(88, 238);
+  q.app.down(88, 238);
+  q.app.up(392, 238);
+  assert.deepEqual(Array.from(q.view().fill), [0, 1, 0, 0]);
+  q.undo();
+  assert.deepEqual(Array.from(q.view().fill), [1, 0, 0, 0]);
 });
 test('455 · 同色断笔续挤，撤销只去掉续挤部分', () => {
   const q = atelierPolish466(455);
@@ -369,6 +391,18 @@ test('455 · 同色断笔续挤，撤销只去掉续挤部分', () => {
   assert.equal(q.view().lines[0].dots.length, 221);
   q.undo();
   assert.equal(q.view().lines[0].dots.length, 111);
+  q.load();
+  q.redo();
+  assert.equal(q.view().lines[0].dots.length, 221);
+});
+test('460 · 快速拖动后的最终坐标决定屋檐位置，单击才旋转', () => {
+  const q = atelierPolish466(460);
+  q.app.down(240, 188);
+  q.app.up(286, 188, false);
+  assert.equal(q.view().pos[0], 2);
+  assert.equal(q.view().dir[0], 1);
+  q.tap(286, 188);
+  assert.equal(q.view().dir[0], -1);
 });
 test('460 · 两次摇雪可逆对比，换回时复原三处分量', () => {
   const q = atelierPolish466(460);
@@ -388,6 +422,7 @@ test('460 · 两次摇雪可逆对比，换回时复原三处分量', () => {
 test('463 · 图纸兼容全角数字，同一图纸不因主线奇偶翻转锁销', () => {
   const q = atelierPolish466(463);
   assert.equal(q.extra.readCode('２４３３３３').join(''), '243333');
+  assert.equal(q.extra.readCode('2433339'), null);
   assert.equal(q.extra.readCode('333333'), null);
   assert.equal(q.extra.readCode('223333'), null);
   const masks = [0, 1].map(i => {
@@ -416,8 +451,131 @@ test('466 · 邮局换券与中途收起不改变主线，重置后能撤销', (
   q.undo();
   assert.equal(q.extra.state().picks[0], 0);
   assert.equal(q.extra.state().owner, 1);
+  q.redo();
+  assert.equal(q.extra.state().picks[0], -1);
+  q.undo();
+  assert.equal(q.extra.state().picks[0], 0);
   q.extra.closeDesk();
   assert.equal(JSON.stringify(q.book().draft), before);
+});
+
+test('442 · 长按看事件时间，撤销标记不抹去本次提示记录', () => {
+  const q = atelierPolish466(442);
+  q.app.down(96, 93, 25);
+  q.app.step(32);
+  q.app.up(96, 93, false, 682);
+  assert.equal(q.view().marks.length, 0);
+  assert.ok(q.temp().locked);
+  q.tap(96, 93);
+  q.tool(1);
+  q.undo();
+  q.load();
+  assert.equal(q.view().used, true);
+  q.redo();
+  assert.equal(q.view().used, true);
+  q.app.branch();
+  assert.equal(q.view().used, false);
+});
+
+test('460 · 抵达屋檐边界后继续向外拖，既不翻转也不增加撤销步数', () => {
+  const q = atelierPolish466(460);
+  q.app.down(240, 188);
+  q.app.up(286, 188, false);
+  const prior = JSON.stringify(q.view());
+  assert.equal(q.view().pos[0], 2);
+  q.app.down(286, 188);
+  q.app.up(332, 188, false);
+  assert.equal(JSON.stringify(q.view()), prior);
+  q.undo();
+  assert.equal(q.view().pos[0], 0);
+});
+
+test('463 · 六位锁码穷举校验，齿高必须守恒且不能直接打开', () => {
+  const q = atelierPolish466(463);
+  let count = 0;
+  for (let i = 0; i < 15625; i++) {
+    const teeth = Array.from(i.toString(5).padStart(6, '0'), c => Number(c) + 1);
+    const code = teeth.join('');
+    const valid = teeth.reduce((a, b) => a + b, 0) === 18 && code !== '333333';
+    const restored = q.extra.readCode(code);
+    assert.equal(Boolean(restored), valid, code);
+    if (valid) {
+      assert.equal(restored.join(''), code);
+      count++;
+    }
+  }
+  assert.equal(count, 1750);
+});
+
+test('452 · 合影时可单独更换左右两只布偶，棉花和针脚的改动只作用于合影', () => {
+  const q = atelierPolish466(452);
+  const toys = q.book().list;
+  for (let animal = 0; animal < 2; animal++) {
+    toys.push({ S: { ...q.view(), animal }, level: animal, free: false, paletteIndex: 0 });
+  }
+  q.app.exhibit();
+  q.tool(0);
+  assert.equal(q.temp().pair.join(), '1,0');
+  toys.push({ ...toys[0], S: { ...q.view(), animal: 2 } });
+  q.tap(130, 110);
+  assert.equal(q.temp().pair.join(), '2,0');
+  q.tap(350, 110);
+  assert.equal(q.temp().pair.join(), '2,1');
+  const before = JSON.stringify(toys);
+  let matches = 0;
+  for (let left = 0; left <= 4; left++) {
+    for (let right = 0; right <= 4; right++) {
+      q.extra.posePair(1, 2);
+      for (let x = 0; x < left; x++) q.tap(130, 344);
+      for (let x = 0; x < right; x++) q.tap(350, 344);
+      for (let a = 0; a < 2; a++) {
+        for (let b = 0; b < 2; b++) {
+          assert.equal(q.extra.together(), left + right >= 4 && a === b);
+          if (q.extra.together()) matches++;
+          q.tap(350, 408);
+        }
+        q.tap(130, 408);
+      }
+    }
+  }
+  assert.equal(matches, 30);
+  assert.equal(JSON.stringify(toys), before);
+});
+
+test('463 · 读档时剔除不可达的锤数、错误的翻面和空图纸', () => {
+  const q = atelierPolish466(463);
+  const valid = (s, blank = false) => q.app.valid(s, 0, blank);
+  const draft = q.view();
+  assert.ok(valid(draft));
+  assert.equal(valid({ ...draft, flip: true }), false);
+  assert.equal(valid({ ...draft, moves: 1 }), false);
+  assert.equal(valid({ ...draft, moves: 2 }), true);
+  const one = { ...draft, a: draft.target.slice() };
+  assert.equal(valid(one), false);
+  assert.equal(valid({ ...one, moves: 1 }), true);
+  assert.equal(valid({ ...one, moves: 2 }), false);
+  q.visit(0, true);
+  assert.ok(valid(q.view(), true));
+  assert.equal(valid({ ...q.view(), edit: false }, true), false);
+});
+
+test('466 · 双信邮局读档也要两位寄件人、三种物品和有效换物券', () => {
+  const { newOrder, validOrder } = atelierPolish466(466).extra;
+  for (let seed = 0; seed < 48; seed++) {
+    const form = newOrder(seed);
+    assert.ok(validOrder(form));
+    for (const change of [
+      f => { f.rows[0].who = f.rows[1].who; },
+      f => { f.rows[0].miss = 3; },
+      f => { f.rows[1].out[0] = f.rows[1].out[1]; },
+      f => { f.voucher[1] = f.voucher[0]; },
+      f => { f.rows[0].incoming = {}; },
+    ]) {
+      const damaged = JSON.parse(JSON.stringify(form));
+      change(damaged);
+      assert.equal(validOrder(damaged), false);
+    }
+  }
 });
 
 const rulesFor = n => require(path.join(dir(n), 'game.js'));

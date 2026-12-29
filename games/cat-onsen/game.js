@@ -2,6 +2,8 @@
 'use strict';
 const $=s=>document.querySelector(s), dialog=$('dialog'), I=Inn;
 const t=(key,values)=>BooplandI18n.t('cat-onsen.'+key,values);
+if(!window.BooplandProgress)return;
+const localProgress=window.BooplandProgress({scores:{album:'max'}});
 const key='boopland:cat-onsen:1', duration=5600;
 const paths={
   coin:'<circle fill="#ffdb82" cx="12" cy="12" r="9.6"/><path d="M6 11Q6 7 11 6M10 10h4v4h-4Z"/>',
@@ -37,7 +39,7 @@ let s,p,selected,album=Array(8).fill(0),phase='plan',time=0,speed=1;
 let modal='',wing=0,old='',picked=false,focusFrom=null,storage=true,repaired=false,last=0,raf=0,prevStage='';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 function save(){
-  try{ localStorage.setItem(key,JSON.stringify({v:1,s,p,selected,album,phase,time,speed}));storage=true }
+  try{ localProgress.setItem(key,JSON.stringify({v:1,s,p,selected,album,phase,time,speed}));storage=true }
   catch{storage=false}
 }
 function start(state=I.fresh()){
@@ -46,14 +48,19 @@ function start(state=I.fresh()){
 function recover(){
   start();
   try{
-    const raw=localStorage.getItem(key);if(!raw)return;
+    const raw=localProgress.getItem(key);if(!raw)return;
     const v=JSON.parse(raw);
-    if(v?.v!==1||!I.valid(v.s,v.p)||!I.guests(v.s).includes(v.selected)||
-       !Array.isArray(v.album)||v.album.length!==8||!v.album.every(n=>[0,1,2].includes(n))||
-       !['plan','run','report'].includes(v.phase)||![1,2,4].includes(v.speed)||
-       !Number.isFinite(v.time)||v.time<0||v.time>duration||
-       (v.phase!=='plan'&&!I.quote(v.s,v.p).ok))throw Error();
-    ({s,p,selected,album,phase,time,speed}=v);
+    if(v?.v!==1)throw Error();
+    if(Array.isArray(v.album))album=album.map((_,i)=>[0,1,2].includes(v.album[i])?v.album[i]:0);
+    // Keep the last settled shift when a draft or the selected guest is missing.
+    if(!v.s||!I.valid(v.s,I.plan(v.s)))throw Error();
+    start(v.s);
+    if([1,2,4].includes(v.speed))speed=v.speed;
+    if(!I.valid(s,v.p))return;
+    p=v.p;
+    if(I.guests(s).includes(v.selected))selected=v.selected;
+    if(!['run','report'].includes(v.phase)||!Number.isFinite(v.time)||v.time<0||v.time>duration||!I.quote(s,p).ok)return;
+    phase=v.phase;time=v.time;
     if(phase==='run')modal='pause';
     if(phase==='report')modal='report';
   }catch{repaired=true}
@@ -119,7 +126,11 @@ function render(){
    (busy?button('pause',icon('pause'),t('pause'),'primary'):button('serve',t('serve'),'','primary '+(q.after<0?'risk':''),q.ok?'':'disabled'));
  if(busy)animate();
  if(modal)show();
- else if(dialog.open){dialog.close();focusFrom?.focus({preventScroll:true})}
+ else if(dialog.open){
+  dialog.close();
+  const trigger=focusFrom?.isConnected?focusFrom:document.querySelector('[data-act="'+focusFrom?.dataset.act+'"]');
+  trigger?.focus({preventScroll:true});focusFrom=null;
+ }
  if(!modal&&active)document.querySelector('[data-act="'+active+'"]')?.focus({preventScroll:true});
  save();
  schedule();
@@ -291,9 +302,10 @@ document.addEventListener('click',e=>{
  handle(b.dataset.act);
 });
 dialog.addEventListener('cancel',e=>{e.preventDefault();handle('close')});
-document.addEventListener('keydown',e=>{if(!dialog.open&&e.key==='Escape'){e.preventDefault();open('pause')}});
+document.addEventListener('keydown',e=>{if(!dialog.open&&e.key==='Escape'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();open('pause')}});
 function hidden(){if(phase==='run'&&!modal)open('pause');save()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hidden();else schedule()});
+window.addEventListener('blur',()=>{if(phase==='run'&&!modal)hidden()});
 window.addEventListener('pagehide',hidden);
 window.addEventListener('boopland:languagechange',render);
 recover();

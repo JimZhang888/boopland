@@ -62,6 +62,7 @@
   }
   mount({
     count: 12,
+    animating: () => T - s.bad < 0.32 || T - s.flip < 0.18,
     init() {
       s.n = min(6, 4 + floor(L / 4));
       s.face = 0;

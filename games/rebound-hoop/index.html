@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="hoop.title">篮筐接力</title>
-  <script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="6" data-random-start></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="paper.css?v=89f71c51a6d4">
   <main id="shell">
     <header>
       <a id="home" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M3 12l17-.2"/></svg><span data-i18n="common.back"></span></a>
@@ -25,7 +25,7 @@
       <div id="budget"><svg viewBox="0 0 24 24"><path d="M4 20Q3 8 10 5T21 13M16 10l5 4 1-6M1 20h6"/></svg><span id="jumps"></span></div>
     </div>
     <section id="play">
-      <canvas id="field" tabindex="0" aria-describedby="tip count jumps" data-i18n-label="hoop.drag"></canvas>
+      <canvas id="field" tabindex="0" aria-describedby="tip count jumps" data-i18n-label="hoop.drag" data-drag-input="pointer"></canvas>
     </section>
     <footer id="bar">
       <span id="turn" hidden></span>
@@ -40,11 +40,11 @@
       </section>
     </div>
   </main>
-  <script src="../../i18n.js"></script>
-  <script src="../../assets/game-progress.js?v=1"></script>
-  <script src="words.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="words.js?v=3c9284d6895f"></script>
   <script src="court.js"></script>
   <script src="art.js"></script>
-  <script src="game.js"></script>
+  <script src="game.js?v=28ae4e9d5f45"></script>
 </body>
 </html>

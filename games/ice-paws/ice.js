@@ -9,12 +9,19 @@
   const storeKey='boopland.ice-paws.1';
   const book={round:0,cups:0,wins:0,best:0,sound:1};
   for(let i=0;i<4;i++)book['shots'+i]=0;
-  try{
-    const raw=JSON.parse(localStorage.getItem(storeKey));
+  let unsaved=false,cupNumber=0;
+  function readBook(){
+    if(unsaved)return;
+    try{
+    const raw=JSON.parse((window.BooplandStorage ?? localStorage).getItem(storeKey));
     for(const k in book)if(Number.isSafeInteger(raw?.[k])&&raw[k]>=0)book[k]=raw[k];
     book.round%=4;
-  }catch{}
-  function save(){try{localStorage.setItem(storeKey,JSON.stringify(book))}catch{}}
+  }catch{unsaved=true}
+  }
+  readBook();
+  function save(){
+    try{(window.BooplandStorage ?? localStorage).setItem(storeKey,JSON.stringify(book));unsaved=false}catch{unsaved=true}
+  }
   let audio;
   function unlock(){
     if(!book.sound||!window.AudioContext)return;
@@ -35,7 +42,7 @@
     $('audio').title=label;$('audio').setAttribute('aria-label',label);
     $('audio').querySelector('use').setAttribute('href',book.sound?'#sound':'#mute');
   }
-  $('audio').onclick=()=>{book.sound=+!book.sound;audioLabel();save();unlock();note(725)};
+  $('audio').onclick=()=>{const next=+!book.sound;readBook();book.sound=next;audioLabel();save();unlock();note(725)};
   let game,mode='quick',level=0,field=0,screen='',draft,finished=false,won=false;
   let freeze=0,celebration='',flash=0,after=0,acc=0,land=false,bg,scale,screenW,screenH;
   let trail=[],sparks=[],pointer=null,keys=new Set(),last=0,frame=0,stamp=0;
@@ -67,6 +74,7 @@
     if(screen)renderPanel();
   }
   function setUp(next,rank,rink){
+    readBook();cupNumber=book.cups;audioLabel();
     mode=next;level=mode==='cup'?book.round:mode==='practice'?0:rank;field=mode==='cup'?level:rink;
     game=new Hockey.Match(level,field,mode==='practice',event);
     finished=won=false;resetPoint();backdrop();refresh();dismiss();
@@ -77,13 +85,14 @@
     facesNow();score();
   }
   function recordResult(){
+    readBook();audioLabel();
     finished=true;won=game.goals[0]===(game.practice?5:3);
     if(game.practice){
       const key='shots'+field;book[key]=Math.min(book[key]||Infinity,game.shots);
     }else{
       if(won)book.wins++;
       book.best=Math.max(book.best,game.best);
-      if(won&&mode==='cup'){
+      if(won&&mode==='cup'&&book.cups===cupNumber&&book.round===level){
         book.round=(level+1)%4;if(!book.round)book.cups++;
       }
     }
@@ -256,6 +265,7 @@
   });
   window.addEventListener('keyup',e=>{if(keys.delete(controls[e.code])&&!keys.size)clearInput()});
   function show(which){
+    if(which==='menu'||which==='pause'){readBook();audioLabel();}
     if(finished&&freeze>0){freeze=0;which='result'}
     clearInput();screen=which;cancelAnimationFrame(frame);frame=0;
     if(which==='menu')draft={mode,level:Math.min(level,2),field};

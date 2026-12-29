@@ -80,10 +80,10 @@ h1{line-height:1.13;margin:0;font-size:clamp(1.3rem,2vw,1.85rem);text-wrap:balan
 #actions{margin-top:18px;border-top:1px dashed #d5c7ae;padding-top:16px;gap:5px}
 #actions button{flex:1;font-size:.92rem;font-weight:550;line-height:1.1;padding:0 3px;min-height:46px;overflow-wrap:anywhere}
 #hint{flex:1.25}
-dialog{margin:auto;color:var(--ink);width:min(540px,94vw);max-height:94vh;max-height:94dvh;padding:18px 24px;overscroll-behavior:contain;scrollbar-width:thin}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);margin:auto;color:var(--ink);width:min(540px,94vw);max-height:94vh;max-height:min(94dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);padding:18px 24px;overscroll-behavior:contain;scrollbar-width:thin}
 dialog::backdrop{background:#3d2c1657;backdrop-filter:blur(3px)}
 .dialogTop{justify-content:space-between;gap:5px;margin-bottom:8px}
-#close{margin-right:-9px}
+.dialogTop{margin-right:-9px}
 h2{font-size:1.65rem;line-height:1.22;margin:0}
 #body p{line-height:1.55;margin:13px 0}
 #body p svg{vertical-align:-5px;margin-right:7px;color:var(--green)}
@@ -194,7 +194,7 @@ h2{font-size:1.65rem;line-height:1.22;margin:0}
   h1{font-size:1.08rem}
 }
 @media (max-height:520px) and (min-aspect-ratio:4/5){
-  main{padding: max(1px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left))}
+  main{padding: max(1px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(9px,6px + env(safe-area-inset-left))}
   header{min-height:40px;gap:7px}
   header a span{display:none}
   .brand{border:0;padding:0}
@@ -213,6 +213,13 @@ h2{font-size:1.65rem;line-height:1.22;margin:0}
   .rail svg{display:none}
   .rail.aligned label:before{content:"✓";display:inline;background:none;box-shadow:none}
   .groove{flex:1;margin:0 11px}
+  /* Let translated part names use the width above each short rail. */
+  #tracks:has(.rail:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}
+  #tracks:not(.three) .rail{flex-direction:column;justify-content:center;padding:2px;min-height:51px}
+  #tracks:not(.three) label{width:100%;text-wrap:balance}
+  #tracks:not(.three) .groove{width:calc(100% - 30px);height:29px;flex:none}
+  #tracks:not(.three) .aligned label:before{display:none}
+  #tracks:not(.three) .aligned svg{display:block;position:absolute;right:1px;bottom:1px;width:13px;height:13px}
   .note{min-height:1.5em;line-height:1.18}
   #actions{border:none}
   #actions button{min-height:41px}
@@ -282,3 +289,13 @@ button[data-resume]::before{content:"";position:absolute;top:0;left:6px;width:7p
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header .brand { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: 16px; }
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(#actions button, #actions span) { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 }
+:root:is(:lang(ru), :lang(fr), :lang(es)){--display:Georgia,serif}
+:root:lang(vi) { --display: "Palatino Linotype", "Times New Roman", serif; }
+
+/* Keep the heading and close control reachable on short screens. */
+dialog[open]{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+dialog[open] > .dialogTop{flex:none}
+dialog[open] > .reading{min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:6px;margin:0 -4px -4px;padding-inline:4px;padding-bottom:4px}
+.finishBtns button{flex-basis:min-content;overflow-wrap:break-word}
+#chapter,#cut{flex-shrink:0}
+#actions #hint:lang(ru){flex-grow:1.18}

@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Một sợi mì",
-      "description": "Nâng nhẹ nhàng, tránh những thứ ăn kèm và thả nút để kéo ra một miếng mì."
+      "description": "Nhấc đũa chậm rãi, vòng qua đồ ăn kèm và gỡ nút thắt để kéo cả sợi mì ra khỏi bát."
     },
     "tr": {
       "title": "Tek bir erişte",
-      "description": "Yavaşça kaldır, üstten kaç ve düğümleri çöz, bütün bir makarna çıkar."
+      "description": "Çubukları yavaşça kaldır, malzemelerden kaçın ve düğümleri çöz. Erişteyi kâseden koparmadan çıkar."
     },
     "id": {
       "title": "Sehelai Mi",
-      "description": "Angkat dengan lembut, menghindari topping dan lepaskan simpul untuk menarik keluar satu mi instan."
+      "description": "Angkat sumpit perlahan, hindari lauk dan uraikan simpul untuk menarik sehelai mi utuh dari mangkuk."
     },
     "zh-TW": {
       "title": "一根麵條",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Одна лапшинка",
-      "description": "Поднять осторожно, уклоняться начинки и ослабить узлы, чтобы вытащить один целый лапшу."
+      "description": "Плавно поднимай палочки, обходи начинку и распутывай узлы. Вытяни лапшинку целиком!"
     },
     "it": {
       "title": "Uno spaghetto",
-      "description": "Sollevare delicatamente, schivare i condimenti e allentare i nodi per estrarre un intero noodle."
+      "description": "Alza piano le bacchette, aggira i condimenti e sciogli i nodi per estrarre uno spaghetto intero dalla ciotola."
     }
   }
 }

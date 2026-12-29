@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const localStore = () => window.BooplandStorage ?? localStorage;
   const sketches = Object.create(null);
   if (typeof Image === 'function') {
     for (const key of 'canvas-tent copper crystal basalt strata'.split(' ')) {
@@ -13,7 +14,7 @@
   I.register('deep-dig',window.DeepDigMessages);
   const t=(key,values)=>I.t('deep-dig.'+key,values), $=id=>document.getElementById(id);
   let raw=null,storageOK=true;
-  try{raw=localStorage.getItem(KEY);}catch{storageOK=false;}
+  try{raw=localStore().getItem(KEY);}catch{storageOK=false;}
   const restored=raw?E.deserialize(raw):{state:E.newGame(),ok:true};
   let state=restored.state,started=false,modalType='',priorFocus=null,facing=1;
   let notice={key:raw&&!restored.ok?'saveBroken':!storageOK?'saveOff':'hint',values:{},warn:!restored.ok||!storageOK};
@@ -25,7 +26,7 @@
   let camera={x:0,y:0,tile:40,width:0,height:0};
   const palette=[['#efd097','#dfad74','#995f38'],['#eee1c6','#ceb591','#8b7351'],['#afd6da','#88adb5','#42636d'],['#edb57f','#c88d63','#8a5533']];
   const mineralColors=['#c37947','#fff1ce','#598e9d','#d59230'];
-  function save(){try{localStorage.setItem(KEY,E.serialize(state));storageOK=true;}catch{storageOK=false;} $('save-status').textContent=t(storageOK?'saved':'saveOff');}
+  function save(){try{localStore().setItem(KEY,E.serialize(state));storageOK=true;}catch{storageOK=false;} $('save-status').textContent=t(storageOK?'saved':'saveOff');}
   function inform(key,values={},warn=false){notice={key,values,warn};renderNotice();}
   function renderNotice(){let values={...notice.values};if(values.zone!==undefined)values.mineral=t('ore'+values.zone);if(typeof values.relic==='number')values.relic=t('relic'+values.relic);$('notice').textContent=t(notice.key,values);$('notice').classList.toggle('warning',notice.warn);}
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -385,7 +386,18 @@
   function modalButton(key,handler,primary=true){const b=node('button',t(key),primary?'primary':'');b.addEventListener('click',handler);$('modal-footer').append(b);return b;}
   function focusModal(){requestAnimationFrame(()=>$('modal-footer').querySelector('button')?.focus({preventScroll:true}));}
   function closeModal(){journalResize.disconnect();modalType='';$('modal-layer').hidden=true;document.querySelector('.game-shell').inert=false;priorFocus?.focus?.();draw();}
-  function resume(){started=true;closeModal();save();if(state.phase==='stranded')openRescue();else if(state.phase==='won')openWin();}
+  function resume(){
+    // Every mining action is saved already. Closing a panel is not a new turn.
+    if(!started){
+      try{
+        const latest=localStore().getItem(KEY);
+        if(latest!==raw){state=latest?E.deserialize(latest).state:E.newGame();raw=latest;renderUI();}
+      }catch{storageOK=false;}
+      if(!raw||!restored.ok)save();
+      started=true;
+    }
+    closeModal();if(state.phase==='stranded')openRescue();else if(state.phase==='won')openWin();
+  }
   const body=()=>$('modal-body');
   function button(text,fn,name){
     const b=node('button',text,name);b.addEventListener('click',fn);return b;

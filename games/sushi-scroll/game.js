@@ -3,6 +3,22 @@
   const K=window.SushiKitchen,A=window.SushiArt,I=window.BooplandI18n;
   const $=s=>document.querySelector(s), t=(key,values)=>I.t('sushi-scroll.'+key,values);
   const mat=$('#mat'),base=$('#base'),motion=$('#motion'),dialog=$('dialog'),tray=$('#tray');
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    levels:['drafts'],
+    merge(next,other,before){
+      if(Array.isArray(other.cleared))next.cleared=[...new Set(next.cleared.concat(other.cleared.filter(n=>Number.isInteger(n)&&K.levels[n])))];
+      if(!Array.isArray(other.album))return;
+      const id=item=>K.slice(item.board,item.reverse);
+      const owned=new Set(next.album.map(id));
+      const old=Array.isArray(before.album)?before.album.filter(validSaved):[];
+      const removed=new Set(old.map(id).filter(k=>!owned.has(k)));
+      const known=new Set(old.map(id));
+      const fresh=next.album.filter(item=>!known.has(id(item)));
+      const latest=other.album.filter(validSaved).filter(item=>!removed.has(id(item))&&!fresh.some(v=>id(v)===id(item)));
+      next.album=fresh.concat(latest).slice(0,48);
+    }
+  });
   const key='boopland:sushi-scroll:1', studio=K.studio.id;
   const recipes=[...K.levels,K.studio];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -44,7 +60,7 @@
   }
   function load(){
     try {
-      const raw=(window.BooplandFeed?.storage ?? localStorage).getItem(key);
+      const raw=(window.BooplandFeed?.storage ?? localProgress).getItem(key);
       if(!raw)return;
       let v;
       try{v=JSON.parse(raw)}catch{return}
@@ -60,7 +76,7 @@
     const snapshot={};
     for(const [i,{phase,history,color,reverse,origin}] of Object.entries(drafts))
       snapshot[i]={phase,history,color,reverse,origin};
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({current,cleared:[...cleared],album,drafts:snapshot}))}
+    try{(window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify({current,cleared:[...cleared],album,drafts:snapshot}));volatile=false;}
     catch{volatile=true}
     $('#warn').hidden=!volatile;
   }
@@ -445,8 +461,8 @@
     body.scrollTop=0;
   }
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&!dialog.open){e.preventDefault();openDialog('pause')}
-    if(!dialog.open && (e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='z'){e.preventDefault();undo()}
+    if(e.key==='Escape'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!dialog.open){e.preventDefault();openDialog('pause')}
+    if(!dialog.open && !e.shiftKey && !e.altKey && (e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='z'){e.preventDefault();undo()}
   });
   window.addEventListener('boopland:languagechange',()=>{
     if(!loaded)return;

@@ -41,28 +41,28 @@
       'Veja o vagalume e toque nas lanternas na mesma ordem. Sem pressa. A mesma lanterna pode acender várias vezes seguidas.','Acerte depois de ver a sequência uma só vez para ganhar uma flor de ouro. Vale até no modo lento.','Mais uma luz por rodada. Após 12, sai a mais antiga. Dá para rever uma vez por partida. Um erro encerra o desafio.','Entendi','{n} / 30 concluídas','Flores de ouro · {n}','Rodadas vencidas · {n}','Recorde · {n} rodadas','Novo recorde · {n}','Começar','Voltar às fases','Quase · {n} vencidas','Flor','Lua','Folha','Estrela','Coração','Gota','Aqui','Passo {n}','Observe primeiro','De primeira','Concluída','Mostrar onde tocar'
     ],
     "vi": [
-      "Tiếng vọng đom đóm", "Cách chơi", "Âm thanh", "Đóng", "Chọn màn", "Chậm", "Xem lại", "Vô tận", "Màn {n}", "Vòng {n}", "Cẩn thận với đèn", "Đến lượt anh! Nhấn theo thứ tự",
-      "Đây là người kế tiếp", "Được rồi, được rồi.", "Đèn sáng hết rồi!", "Tất cả 30 bài hát đã hoàn thành!", "Tiếp", "Thử lại", "Lần nữa", "Tiếp tục", "Đưa tôi đi",
-      "Xem con đom đóm, sau đó gõ theo cùng một thứ tự. Cứ bình tĩnh đi, một cái đèn có thể bật sáng hai lần liên tiếp.", "Kiếm được một bông hoa vàng bằng cách nhìn đúng trong một lần xem. Chế độ chậm cũng được tính.",
-      "Thêm một đèn nữa mỗi vòng. Sau 12, người lớn tuổi nhất sẽ bỏ đi. Một lần chơi lại mỗi lượt, nếu trượt thì kết thúc lượt chơi.", "Đã hiểu", "{n} / 30 inch",
-      "Hoa vàng · {n}", "Đã xong · {n}", "Kỷ lục · {n} viên đạn", "Kỷ lục mới · {n} viên đạn", "Bắt đầu chạy", "Quay lại các cấp độ", "Gần như vậy · {n} đã được giải phóng",
-      "Hoa", "Mặt Trăng", "Lá", "Sao", "Tình yêu", "Bỏ xuống", "Cái này", "Bước {n}", "Xem trước đi", "Xem lần đầu", "Đã qua", "Hiện gợi ý gõ"
+      "Tiếng vọng đom đóm", "Cách chơi", "Âm thanh", "Đóng", "Chọn màn", "Chậm", "Xem lại", "Vô tận", "Màn {n}", "Vòng {n}", "Nhớ thứ tự đèn sáng", "Lượt bạn. Chạm đèn theo thứ tự",
+      "Hãy nhìn lại đèn này", "Lặp lại hoàn hảo!", "Đèn đã sáng!", "Cả 30 màn đều sáng!", "Màn sau", "Thử lại", "Chơi lại", "Tiếp tục", "Chạm theo mẫu",
+      "Nhìn đom đóm thắp đèn rồi chạm theo thứ tự đó. Không giới hạn thời gian. Một đèn có thể sáng liên tiếp.", "Đúng ngay lần xem đầu tiên sẽ được hoa vàng. Chế độ chậm vẫn được tính.",
+      "Mỗi vòng thêm một đèn. Khi đủ 12, đèn đầu tiên nhường chỗ cho đèn mới. Mỗi lượt chơi được xem lại một lần. Chạm sai là kết thúc.", "Đã hiểu", "Đã sáng {n} / 30",
+      "Hoa vàng · {n}", "Đúng {n} vòng", "Kỷ lục · {n} vòng", "Kỷ lục mới · {n} vòng", "Bắt đầu", "Về chọn màn", "Suýt được · {n} vòng",
+      "Hoa", "Mặt Trăng", "Lá", "Sao", "Trái tim", "Giọt nước", "Đèn này", "Bước {n}", "Nhìn trước nhé", "Đúng ngay lần đầu", "Qua màn", "Hiện thao tác mẫu"
     ],
     "tr": [
-      "Ateş böceği yankısı", "Nasıl oynanır", "Ses", "Kapat", "Bölümler", "Yavaş", "İzle", "Sonsuz", "Bölüm {n}", "Tur {n}", "Fenerlere dikkat et", "Sıra sende! Sırasıyla dokun",
-      "Bu sıradakiydi", "Mükemmel yankı!", "Her şey aydınlık!", "30 şarkı tamam!", "İleri", "Tekrar dene", "Tekrar", "Devam", "Bana rehberlik et", "Ateş böceğine bak, sonra aynı sırayla vurun. Zamanını al, fener iki kez birden parlıyor.",
-      "Bir kez doğru görüntüleyerek altın bir çiçek kazan. Yavaş modu da önemli.", "Her turda bir ışık daha. 12'den sonra en yaşlısı ayrılır. Her bir vuruş için bir tekrar.",
-      "Anladım", "{n}/30 lit", "Altın çiçekler · {n}", "Toplar temiz · {n}", "Rekor · {n} mermi", "Yeni rekor · {n} mermi", "Başlat", "Seviyelere geri dön",
-      "Çok yakın · {n} temizlendi", "Çiçek", "Ay", "Yaprak", "Yıldız", "Kalp", "At", "Bu", "Adım {n}", "Önce izle", "İlk görüntülenme", "Geçildi", "Tap ipuçlarını göster"
+      "Ateş böceği yankısı", "Nasıl oynanır", "Ses", "Kapat", "Bölümler", "Yavaş", "Tekrar izle", "Sonsuz", "Bölüm {n}", "Tur {n}", "Işık sırasını hatırla", "Sıra sende. Fenerlere sırayla dokun",
+      "Bu fenere tekrar bak", "Kusursuz yankı!", "Işıklar yandı!", "30 bölüm de aydınlandı!", "Sonraki", "Tekrar dene", "Yine oyna", "Devam", "Sırayı takip et", "Ateş böceğini izle, ardından fenerlere aynı sırayla dokun. Süre sınırı yok. Aynı fener art arda yanabilir.",
+      "İlk izleyişte doğru yaparsan altın çiçek alırsın. Yavaş modda da kazanabilirsin.", "Her tur bir ışık eklenir. 12’ye ulaşınca en eskisi çıkar. Oyun başına bir kez tekrar izleyebilirsin. Yanlış dokunuş oyunu bitirir.",
+      "Anladım", "Aydınlanan {n} / 30", "Altın çiçek · {n}", "Geçilen tur · {n}", "Rekor · {n} tur", "Yeni rekor · {n} tur", "Başla", "Bölümlere dön",
+      "Az kaldı · {n} tur", "Çiçek", "Ay", "Yaprak", "Yıldız", "Kalp", "Su damlası", "Bu fener", "Adım {n}", "Önce izle", "İlk izleyişte doğru", "Geçildi", "Dokunuşları göster"
     ],
     "id": [
-      "Gema Kunang-Kunang", "Cara bermain", "Suara", "Tutup", "Level", "Lambat", "Putar", "Tanpa batas", "Level {n}", "Ronde {n}", "Perhatikan lampu-lampunya",
-      "Giliranmu! Tap dalam urutan", "Ini adalah berikutnya", "Echo sempurna!", "Semuanya terang!", "Semua 30 lagu selesai!", "Lanjut", "Coba lagi", "Lagi",
-      "Lanjut", "Panduan saya", "Lihat kunang-kunang, lalu tekan dengan urutan yang sama. Ambil waktumu, lampu bisa berkedip dua kali berturut-turut.",
-      "Dapatkan bunga emas dengan mendapatkannya dengan benar dalam satu penonton. Mode lambat juga dihitung.", "Satu lampu lagi per putaran. Setelah 12, yang tertua turun. Satu replay per run.",
-      "Paham", "{n} / 30 pt", "Bunga emas · {n}", "Rounds cleared · {n}", "Terbaik · {n} putaran", "Rekor baru · {n} putaran", "Mulai jalankan", "Kembali ke level",
-      "Sangat dekat · {n} dibebaskan", "Bunga", "Bulan", "Daun", "Bintang", "Cinta", "Turunkan", "Yang ini", "Langkah {n}", "Lihat dulu", "Pelihat pertama", "Selesai",
-      "Tampilkan petunjuk tap"
+      "Gema Kunang-Kunang", "Cara bermain", "Suara", "Tutup", "Level", "Lambat", "Putar ulang", "Tanpa batas", "Level {n}", "Ronde {n}", "Ingat urutan lentera",
+      "Giliranmu. Ketuk lentera sesuai urutan", "Lihat lagi lentera ini", "Gema sempurna!", "Menyala!", "Semua 30 level menyala!", "Level berikut", "Coba lagi", "Main lagi",
+      "Lanjutkan", "Ikuti contoh", "Amati kunang-kunang lalu ketuk sesuai urutan nyala lentera. Tidak ada batas waktu. Lentera yang sama bisa menyala berturut-turut.",
+      "Dapatkan bunga emas dengan menjawab benar setelah sekali melihat. Mode lambat juga dihitung.", "Tiap ronde bertambah satu cahaya. Setelah 12, cahaya paling awal diganti. Kamu boleh memutar ulang sekali tiap permainan. Salah ketuk mengakhiri permainan.",
+      "Paham", "Menyala {n} / 30", "Bunga emas · {n}", "Ronde benar · {n}", "Terbaik · {n} ronde", "Rekor baru · {n} ronde", "Mulai", "Kembali ke level",
+      "Hampir · {n} ronde", "Bunga", "Bulan", "Daun", "Bintang", "Hati", "Tetes air", "Lentera ini", "Langkah {n}", "Lihat dulu", "Benar tanpa mengulang", "Selesai",
+      "Tampilkan contoh ketukan"
     ],
     "zh-TW": [
       "螢火回聲", "玩法", "音效", "關閉", "選關", "慢速", "重播", "無盡", "第 {n} 關", "第 {n} 輪", "記住亮燈順序", "輪到你，按順序點燈", "再看看這盞燈", "回聲完美！", "點亮啦！", "三十曲，全部點亮！", "下一關", "再試一次", "再玩一次", "繼續",
@@ -70,20 +70,20 @@
       "新紀錄 · {n} 輪", "開始挑戰", "返回關卡", "還差一點 · {n} 輪", "花朵", "月亮", "樹葉", "星星", "愛心", "水滴", "這一盞", "第 {n} 步", "先看看", "首看答對", "通關", "使用示範手勢"
     ],
     "ru": [
-      "Эхо светлячков", "Как играть", "Звук", "Закрыть", "Уровни", "Медленно", "Повтор", "Без конца", "Уровень {n}", "Раунд {n}", "Смотрите на фонари", "Ваша очередь! Нажмите в порядке",
-      "Этот был следующим", "Идеальное эхо!", "Все освещено!", "Все 30 мелодий закончены!", "Далее", "Ещё раз", "Ещё раз", "Продолжить", "Ведите меня", "Смотрите на светлячка, а затем нажмите в том же порядке. Не торопитесь. Фонарь может вспыхнуть дважды подряд.",
-      "Заработать золотой цветок, получая его право в одном просмотре. Медленный режим тоже считается.", "Еще по одному огню в раунд. После 12-ти, старейший выпадает. Один повтор за раунд. Промах заканчивает раунд.",
-      "Понятно", "{n}/30 литров", "Золотое цветение · {n}", "Число уничтоженных снарядов · {n}", "Рекорд · {n} выстрела", "Новый рекорд · {n} выстрела", "Начать запуск",
-      "Вернуться к уровням", "Так близко · {n} разминированных", "Цветок", "Луна", "Лист", "Звезда", "Сердце", "Капля", "Этот", "Шаг {n}", "Смотреть первый", "Первый просмотр",
-      "Пройдено", "Показать подсказки к нажатию"
+      "Эхо светлячков", "Как играть", "Звук", "Закрыть", "Уровни", "Медленно", "Повторить", "Без конца", "Уровень {n}", "Раунд {n}", "Запомните порядок огоньков", "Теперь зажгите фонари в том же порядке",
+      "Присмотритесь к этому фонарю", "Идеальное эхо!", "Огоньки зажглись!", "Все 30 уровней пройдены!", "Дальше", "Повторить", "Сыграть ещё", "Продолжить", "По подсказке", "Следите за светлячком и нажимайте на фонари в том же порядке. Время не ограничено. Один фонарь может вспыхнуть несколько раз подряд.",
+      "Золотой цветок даётся за верный ответ после одного просмотра. Замедление тоже разрешено.", "Каждый раунд добавляется огонёк. После 12 самый ранний исчезает. За игру доступен один повтор. Ошибка завершает игру.",
+      "Понятно", "Зажжено {n} / 30", "Золотые цветы · {n}", "Раундов пройдено · {n}", "Рекорд · {n}", "Новый рекорд · {n}", "Начать",
+      "К уровням", "Почти! Пройдено · {n}", "Цветок", "Луна", "Лист", "Звезда", "Сердце", "Капля", "Этот фонарь", "Шаг {n}", "Сначала смотрите", "С первого раза",
+      "Пройдено", "Показывать касания"
     ],
     "it": [
-      "Eco di lucciole", "Come si gioca", "Audio", "Chiudi", "Livelli", "Lento", "Rivedi", "Infinito", "Livello {n}", "Turno {n}", "Guarda le lanterne", "E' il tuo turno! Toccare in ordine",
-      "Questo era il prossimo", "Eco perfetta!", "Tutto acceso!", "Tutte le 30 melodie complete!", "Avanti", "Riprova", "Ancora", "Continua", "Guida me", "Guarda la lucciola, poi tocca nello stesso ordine. Prendetevi il vostro tempo. Una lanterna può lampeggiare due volte di seguito.",
-      "Guadagna un fiore d'oro ottenendo il diritto in una visualizzazione. Anche la modalità lenta conta.", "Una luce in più per round. Dopo 12, il più vecchio cade fuori. Una ripetizione per run. Un fallo termina la run.",
-      "Capito", "{n}/30 lit", "Fiori d'oro · {n}", "Giri cancellati · {n}", "Record · {n} colpi", "Nuovo best · {n} colpi", "Inizia a correre", "Torna ai livelli",
-      "Così vicino · {n} cancellati", "Fiore", "Luna", "Foglia", "Stella", "Cuore", "Goccia", "Questo uno", "Fase {n}", "Guarda per primo", "Prima visione", "Superato",
-      "Mostra suggerimenti di tap"
+      "Eco di lucciole", "Come si gioca", "Audio", "Chiudi", "Livelli", "Lento", "Rivedi", "Infinito", "Livello {n}", "Turno {n}", "Ricorda l’ordine delle luci", "Tocca le lanterne nello stesso ordine",
+      "Guarda di nuovo questa lanterna", "Eco perfetta!", "Luci accese!", "Tutti i 30 livelli accesi!", "Avanti", "Riprova", "Rigioca", "Continua", "Segui la guida", "Guarda la lucciola e poi tocca le lanterne nello stesso ordine. Non c’è fretta. Una lanterna può lampeggiare più volte di seguito.",
+      "Ripeti la sequenza dopo una sola visione per ottenere un fiore dorato. Vale anche la modalità lenta.", "Ogni turno aggiunge una luce. Dopo 12 esce la più vecchia. Puoi rivedere la sequenza una volta per partita. Un errore conclude la partita.",
+      "Capito", "Accese {n} / 30", "Fiori dorati · {n}", "Turni superati · {n}", "Record · {n} turni", "Nuovo record · {n} turni", "Inizia", "Ai livelli",
+      "Quasi! Turni superati · {n}", "Fiore", "Luna", "Foglia", "Stella", "Cuore", "Goccia", "Questa lanterna", "Passo {n}", "Prima osserva", "Alla prima visione", "Superato",
+      "Mostra i tocchi"
     ]
   };
   const keys = 'title help sound close levels slow replay infinite level round watch turn wrong perfect clear finish next retry again continue guide how earn rule ok count gold cleared best record start back over flower moon leaf star heart drop here step first clean passed show'.split(' ');

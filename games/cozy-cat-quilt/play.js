@@ -20,9 +20,36 @@
     return Array.from({length:Q.count},(_,i)=>({x:grid[i*2],y:grid[i*2+1]}));
   }
   const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<1e8;
+  const tabSave = window.BooplandProgress({
+    merge(next, other, before) {
+      if (other.v !== 1 || !Array.isArray(other.photos)) return;
+      if (valid(other.frontier)) next.frontier = Math.max(next.frontier,other.frontier);
+      const incoming = other.photos.filter(p => valid(p?.id) && valid(p.pulls) && valid(p.best) && unpack(p.grid));
+      const byId = photos => new Map(photos.map(p => [p.id,p]));
+      const prior = byId(Array.isArray(before.photos) ? before.photos : []);
+      const merged = byId(incoming);
+      for (const photo of next.photos) {
+        const old = prior.get(photo.id), saved = merged.get(photo.id);
+        if (!saved) {
+          merged.set(photo.id,photo);
+          continue;
+        }
+        // A favourite belongs to its original pose, even if a replay used fewer pulls.
+        const unchanged = JSON.stringify(photo) === JSON.stringify(old);
+        const keep = unchanged || saved.starred && !old?.starred ||
+          (saved.score?.stars || 0) > (photo.score?.stars || 0) && !photo.starred;
+        const chosen = keep ? saved : photo;
+        chosen.best = Math.min(photo.best,saved.best);
+        if (!!photo.starred !== !!old?.starred) chosen.starred = !!photo.starred;
+        else if (!saved.starred) delete chosen.starred;
+        merged.set(photo.id,chosen);
+      }
+      next.photos = [...merged.values()].sort((a,b) => a.id-b.id);
+    }
+  });
   function read(){
     try {
-      const data=JSON.parse(localStorage.getItem(key));
+      const data=JSON.parse(tabSave.getItem(key));
       if(data?.v===1 && Array.isArray(data.photos)) {
         const photos=data.photos.filter(p=>valid(p?.id)&&valid(p.pulls)&&valid(p.best)&&unpack(p.grid));
         return {photos,current:data.current,frontier:valid(data.frontier)?data.frontier:0};
@@ -54,7 +81,7 @@
         current.portrait=portrait;
         if(slide)current.from=pack(slide.from);
       }
-      localStorage.setItem(key,JSON.stringify({v:1,current,photos:book.photos,frontier:book.frontier}));
+      tabSave.setItem(key,JSON.stringify({v:1,current,photos:book.photos,frontier:book.frontier}));
       saved=true;
     } catch {saved=false;}
   }

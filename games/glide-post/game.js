@@ -1,9 +1,9 @@
 (function(){
 'use strict';
   const extraText = {
-    classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico", "Quay lại cổ điển", "Klasik'e dön", "Kembali ke klasik", "返回經典模式", "Вернуться к классическому", "Torna al classico"],
-    stamp: ["集邮路","Stamp run","スタンプ便","우표 배달","Timbres","Stempeltour","Sellos","Selos", "Chạy tem", "Posta koleksiyonu", "Koleksi", "集郵路", "Марка", "Collezione di francobolli"],
-    rule: ["先让 A 停在邮戳上，再全员到站。","Stop A on the stamp, then park everyone.","A をスタンプで止めてから全員を届けよう。","A를 도장에 멈춘 후 모두 도착하세요.","Arrêtez A sur le timbre, puis livrez tout.","Erst A auf dem Stempel anhalten, dann alle ans Ziel.","Para A en el sello y luego lleva a todos a su destino.","Pare A no selo e depois leve todos ao destino.", "Dừng xe A trên dấu, sau đó đỗ mọi người.", "A'yı damga üzerinde durdur, sonra herkesi park et.", "Hentikan A di stamp, lalu parkir semua orang.", "先讓 A 停在郵戳上，再全員到站。", "Останови А на печати, а потом паркуй всех.", "Fermate A sul timbro, poi parcheggiate tutti."]
+    classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico", "Về chế độ cổ điển", "Klasik moda dön", "Ke mode klasik", "返回經典模式", "В классический режим", "Torna alla modalità classica"],
+    stamp: ["集邮路","Stamp run","スタンプ便","우표 배달","Timbres","Stempeltour","Sellos","Selos", "Sưu tầm dấu", "Damga rotası", "Jalur cap pos", "集郵路", "Путь со штемпелем", "Percorso dei timbri"],
+    rule: ["先让 A 停在邮戳上，再全员到站。","Stop A on the stamp, then park everyone.","A をスタンプで止めてから全員を届けよう。","A를 도장에 멈춘 후 모두 도착하세요.","Arrêtez A sur le timbre, puis livrez tout.","Erst A auf dem Stempel anhalten, dann alle ans Ziel.","Para A en el sello y luego lleva a todos a su destino.","Pare A no selo e depois leve todos ao destino.", "Cho A dừng ở dấu bưu điện trước rồi đưa tất cả đến hòm thư.", "Önce A’yı posta damgasında durdur, sonra herkesi kutusuna ulaştır.", "Hentikan A di cap pos dulu, lalu antar semua ke kotaknya.", "先讓 A 停在郵戳上，再全員到站。", "Сначала остановите A на штемпеле, затем доставьте всех к ящикам.", "Ferma A sul timbro postale, poi porta tutti alla loro cassetta."]
   };
   BooplandI18n.register('glide-postPlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
     [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
@@ -11,7 +11,7 @@
 
 const E=GlidePost,A=GlidePostArt,L=GlidePostLevels,I=BooplandI18n,$=id=>document.getElementById(id),t=(key,values)=>I.t('glide.'+key,values),KEY='boopland-glide-post-v1';
 const arrows=['↑','→','↓','←'],directions=['up','right','down','left'],cache=new Map();
-let state,level,records={},seen=false,hintMove=null,busy=false,revision=0,dialogKind='',returnFocus=null,notice='',noticeArgs={},storageMessage='',pointer=null,suppressClick=0;
+let state,level,records={},seen=false,hintMove=null,busy=false,revision=0,dialogKind='',returnFocus=null,notice='',noticeArgs={},storageMessage='',pointer=null,swipeId=null;
 const stamps=[[6,3,3,10],[7,3,1,9],[9,1,1,11],[10,1,2,11],[14,4,1,11],[18,1,4,13],[21,1,4,16],[25,1,1,12],[30,3,1,16],[36,1,2,17],[39,3,3,19],[46,1,2,20],[47,1,3,20]];
 let suspended=null;
 function delivered(){return E.solved(level,state.positions)&&E.stamped(level,state);}
@@ -26,15 +26,37 @@ function getLevel(id){
  if(!cache.has(id))cache.set(id,id[0]==='d'?E.generate(seed,6,2,9,12):E.generate(seed,6,3,11,16));
  return cache.get(id);
 }
+if(!window.BooplandBook||!window.BooplandProgress)return;
+function limitRecords(book){
+ const extra=Object.keys(book).filter(k=>k[0]==='d'||k[0]==='r');
+ while(extra.length>90)delete book[extra.shift()];
+}
+const storage=window.BooplandBook({
+ records:{records:(a,b)=>{
+  if(!b||!Number.isInteger(b.stars)||b.stars<1||b.stars>3||!Number.isInteger(b.best)||b.best<1||b.best>100000)return a;
+  return a?{stars:Math.max(a.stars,b.stars),best:Math.min(a.best,b.best)}:b;
+ }},
+ merge(next,other){
+   const date='d:'+today();
+   if(next.state.id.startsWith('d:')&&next.state.id!==date&&other.state?.id===date&&E.validateState(other.state,getLevel(date))){
+     next.state=other.state;
+     next.suspended=other.suspended;
+   }
+   limitRecords(next.records);
+ }
+});
 function save(){
- try{(window.BooplandFeed?.storage ?? localStorage).setItem(KEY,JSON.stringify({version:1,state,records,seen,suspended}));}
+ try{
+      storage.setItem(KEY,JSON.stringify({version:1,state,records,seen,suspended}));
+      if(storageMessage==='unavailable'){storageMessage='';$('storage-note').textContent='';}
+    }
  catch{storageMessage='unavailable';$('storage-note').textContent=t(storageMessage);}
 }
 function restore(){
  const first = window.BooplandFeed?.pick(L.length) ?? 0;
   level=L[first];state=E.fresh('c:'+first,level);
  try{
-  const raw=(window.BooplandFeed?.storage ?? localStorage).getItem(KEY);if(!raw)return;
+  const raw=storage.getItem(KEY);if(!raw)return;
   const d=JSON.parse(raw);if(d.version!==1||typeof d.seen!=='boolean'||!d.state||typeof d.state.id!=='string'||!d.records||typeof d.records!=='object'||Array.isArray(d.records)||Object.keys(d.records).length>250)throw Error('Save');
   const saved=getLevel(d.state.id);if(!E.validateState(d.state,saved))throw Error('State');
   for(const [key,r] of Object.entries(d.records)){
@@ -105,7 +127,7 @@ function move(dir){
  say('moved',{name:A.marks[state.selected],arrow:arrows[dir],n:state.moves});
  if(delivered()){
   const stars=E.stars(state.moves,state.hints,level.par),old=records[state.id];records[state.id]={stars:Math.max(stars,old?.stars||0),best:Math.min(state.moves,old?.best||Infinity)};
-  const extra=Object.keys(records).filter(k=>k[0]==='d'||k[0]==='r');while(extra.length>90)delete records[extra.shift()];
+  limitRecords(records);
   const r=revision;setTimeout(()=>{if(r===revision&&delivered())openDialog('win');},240);
  }
  render();save();
@@ -171,7 +193,7 @@ $('dialog-body').addEventListener('click',event=>{
  if(b.dataset.stamp!==undefined){load('s:'+b.dataset.stamp);return;}
  if(b.dataset.level!==undefined){const id='c:'+Number(b.dataset.level);if(id===state.id)closeDialog();else load(id);return;}
  switch(b.id){
- case 'begin':seen=true;save();closeDialog();break;
+ case 'begin':acceptHelp();closeDialog();break;
  case 'cancel':case 'view-board':closeDialog();break;
  case 'confirm':case 'retry':load(state.id);break;
  case 'daily':load('d:'+today());break;
@@ -179,15 +201,22 @@ $('dialog-body').addEventListener('click',event=>{
  case 'next':load(level.stamp!=null?'s:'+((Number(state.id.slice(2))+1)%stamps.length):state.id[0]==='c'&&state.id!=='c:47'?'c:'+(Number(state.id.slice(2))+1):state.id[0]==='r'?randomId():'d:'+today());break;
  }
 });
-$('close').onclick=()=>{if(dialogKind==='help'){seen=true;save();}closeDialog();};
-$('dialog').addEventListener('cancel',()=>{if(dialogKind==='help'){seen=true;save();}dialogKind='';});
+function acceptHelp(){
+ if(seen)return;
+ if(!window.BooplandFeed){restore();buildBoard();render();}
+ if(!seen){seen=true;save();}
+}
+$('close').onclick=()=>{if(dialogKind==='help')acceptHelp();closeDialog();};
+$('dialog').addEventListener('cancel',()=>{if(dialogKind==='help')acceptHelp();dialogKind='';});
 $('help').onclick=()=>openDialog('help');$('journey').onclick=()=>openDialog('journey');$('restart').onclick=()=>openDialog('restart');$('undo').onclick=undo;$('hint').onclick=hint;
 $('selectors').onclick=event=>{const b=event.target.closest('[data-select]');if(b)select(Number(b.dataset.select));};
 $('board').addEventListener('click',event=>{
- if(performance.now()<suppressClick)return;
+ if (event.detail && swipeId !== null && (!event.pointerId || event.pointerId === swipeId || event.pointerType === 'mouse' || event.sourceCapabilities?.firesTouchEvents)) { swipeId = null; return; }
  const c=event.target.closest('[data-courier]'),l=event.target.closest('[data-land]');if(c)select(Number(c.dataset.courier));else if(l)move(Number(l.dataset.land));
 });
 $('board').addEventListener('pointerdown',event=>{
+    if(!event.isPrimary||pointer)return;
+    swipeId=null;
  if(event.button!==0||$('dialog').open)return;
  const c=event.target.closest('[data-courier]');if(c)select(Number(c.dataset.courier));
  pointer={x:event.clientX,y:event.clientY,id:event.pointerId};
@@ -195,9 +224,9 @@ $('board').addEventListener('pointerdown',event=>{
 window.addEventListener('pointerup',event=>{
  if(!pointer||pointer.id!==event.pointerId)return;const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;pointer=null;
  if(Math.max(Math.abs(dx),Math.abs(dy))<22)return;
- suppressClick=performance.now()+400;move(Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0);
+ swipeId=event.pointerId;move(Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0);
 });
-window.addEventListener('pointercancel',()=>{pointer=null;});
+window.addEventListener('pointercancel',event=>{if(pointer?.id===event.pointerId)pointer=null;});
 document.addEventListener('keydown',event=>{
  if($('dialog').open||event.altKey||event.ctrlKey||event.metaKey||/INPUT|SELECT|TEXTAREA/.test(event.target.tagName))return;
  const key=event.key.toLowerCase(),dir=['arrowup','arrowright','arrowdown','arrowleft'].indexOf(key),wasd={w:0,d:1,s:2,a:3};
@@ -208,7 +237,8 @@ document.addEventListener('keydown',event=>{
 // Activate taps on release. Some mobile browsers suppress the compatibility
 // click immediately after a board swipe. Ignore that later click if it arrives,
 // while leaving mouse/keyboard activation and scrolling the level menu intact.
-let controlTouch=null,lastTouchButton=null,lastTouchTime=0;
+let controlTouch=null,lastTouchButton=null;
+  document.addEventListener('pointerdown',()=>{lastTouchButton=null;},true);
 document.addEventListener('touchstart',event=>{
  const button=event.target.closest('button');
  controlTouch=button&&!button.closest('#board')&&!button.disabled&&event.touches.length===1?{button,x:event.touches[0].clientX,y:event.touches[0].clientY}:null;
@@ -220,17 +250,16 @@ document.addEventListener('touchcancel',()=>{controlTouch=null;},{passive:true})
 document.addEventListener('touchend',event=>{
  const tap=controlTouch;controlTouch=null;
  if(!tap||tap.button.disabled||!tap.button.isConnected)return;
- event.preventDefault();lastTouchButton=tap.button;lastTouchTime=performance.now();tap.button.click();
+ event.preventDefault();lastTouchButton=tap.button;tap.button.click();
 },{passive:false});
 document.addEventListener('click',event=>{
- if(lastTouchButton&&event.isTrusted&&event.detail>0&&performance.now()-lastTouchTime<650&&event.target.closest('button')===lastTouchButton){event.preventDefault();event.stopImmediatePropagation();}
+ if(lastTouchButton&&event.isTrusted&&event.detail>0&&event.target.closest('button')===lastTouchButton){lastTouchButton=null;event.preventDefault();event.stopImmediatePropagation();}
 },true);
 window.addEventListener('boopland:languagechange',()=>{
  if(notice==='hintStep'&&hintMove)noticeArgs.direction=t(directions[hintMove.dir]);render();if($('dialog').open)fillDialog();
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pointer=null;save();}});
-window.addEventListener('pagehide',save);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pointer=null;});
 const resize=()=>{const r=$('board').parentElement.getBoundingClientRect(),styles=getComputedStyle($('board').parentElement),w=r.width-parseFloat(styles.paddingLeft)-parseFloat(styles.paddingRight),h=r.height-parseFloat(styles.paddingTop)-parseFloat(styles.paddingBottom),size=Math.max(100,Math.floor(Math.min(w,h,610)));$('board').style.width=size+'px';$('board').style.height=size+'px';};
 new ResizeObserver(resize).observe($('board').parentElement);
-restore();buildBoard();say(state.id==='c:0'&&state.moves===0?'readyFirst':'ready');render();resize();save();if(!window.BooplandFeed && !seen)openDialog('help');
+restore();buildBoard();say(state.id==='c:0'&&state.moves===0?'readyFirst':'ready');render();resize();if(!window.BooplandFeed && !seen)openDialog('help');
 })();

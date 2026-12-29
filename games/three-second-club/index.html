@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="club.title">三秒大挑战</title>
-<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="6"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="../../assets/game-paper.css">
-<link rel="stylesheet" href="club.css">
+<link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
+<link rel="stylesheet" href="club.css?v=148314c8885a">
 <main hidden>
 <header>
   <a href="../../games.html"><svg viewBox="0 0 28 28"><path d="M25 14L3 14M13 4L3 14L13 24"/></svg><span data-i18n="common.back"></span></a>
@@ -27,7 +27,7 @@
     <button class="flat" id="album"><canvas data-art="37"></canvas><span data-i18n="club.album"></span><b id="count"></b></button>
   </div>
 </section>
-<section id="book" hidden class="split">
+<section id="book" hidden class="split" data-choice-panel>
   <div class="column">
     <h2 id="bookTitle"></h2>
     <div class="stats" id="totals"></div>
@@ -84,10 +84,11 @@
   <button id="close" class="go" data-i18n="club.close"></button>
 </section>
 </main>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="words.js?v=935eed5368c1"></script>
 <script src="engine.js"></script>
 <script src="paint.js?v=b1d5fc7c022b"></script>
-<script src="main.js?v=021c99d8787b"></script>
+<script src="main.js?v=82b72cfb321b"></script>
 </body>
 </html>

@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="pageTitle">割绳子 · Boopland</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="7"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="8"></script>
   <link rel="icon" type="image/svg+xml" href="./cover.svg">
   <script defer src="../../analytics.js"></script>
   <link rel="stylesheet" href="../../assets/paper-trial.css">
 </head>
 <body>
   <link rel="stylesheet" href="../../assets/game-pace.css">
-  <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="../../assets/game-paper.css">
+  <link rel="stylesheet" href="./style.css?v=e962874a3e1d">
+  <link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
   <div class="grain" aria-hidden="true"></div>
   <main class="game-shell">
     <header class="topbar">
@@ -25,14 +25,14 @@
       <div class="play-sheet">
         <header class="sheet-header"><div class="level-title"><span class="page-number" id="page-number">01</span><div><span class="eyebrow" data-i18n="chapter">糖果花园 · 十二页小冒险</span><h2 id="level-name"></h2></div></div><div class="star-counter" id="star-counter" role="img" aria-label="0 / 3"><span>☆</span><span>☆</span><span>☆</span></div></header>
         <div class="stage" id="stage">
-          <canvas id="game" tabindex="0" role="img" data-i18n-label="canvasLabel" aria-describedby="hint"></canvas>
+          <canvas id="game" data-drag-input="pointer" tabindex="0" role="img" data-i18n-label="canvasLabel" aria-describedby="hint"></canvas>
           <div class="overlay" id="overlay" hidden><section class="result-paper" aria-labelledby="result-title" role="region"><div class="result-mark" id="result-mark" aria-hidden="true">✿</div><p class="eyebrow" id="result-kicker"></p><h2 id="result-title"></h2><p class="result-stars" id="result-stars" aria-hidden="true"></p><p id="result-message"></p><div class="result-actions"><button class="primary" id="result-main" type="button"></button><button id="result-retry" type="button" data-i18n="retry">再试一次</button></div></section></div>
         </div>
         <div class="sheet-footer"><span class="hint-mark" aria-hidden="true">✂</span><p id="hint" aria-live="polite"></p><span class="page-total" id="page-total">01 / 12</span></div>
       </div>
       <aside class="desk">
         <section class="field-note"><span class="eyebrow" data-i18n="noteTitle">今日份的小甜蜜</span><img class="candy-sketch" src="./assets/candy.webp" alt=""><h3 data-i18n="mission">小兔子在等一颗糖。</h3><p data-i18n="intro">剪一剪，晃一晃。沿途拾起星星，让糖果落进小兔子的嘴里。</p><div class="best-line"><span data-i18n="best">本关最佳</span><strong id="best-stars">—</strong></div></section>
-        <div class="manual-area"><div class="manual-heading"><span data-i18n="cutLabel">点编号，也能剪绳</span><span aria-hidden="true">✂</span></div><div class="rope-buttons" id="rope-buttons"></div><button class="bubble-button" id="pop-bubble" type="button" data-i18n="popBubble" hidden>戳破泡泡</button></div>
+        <div class="manual-area"><div class="manual-heading"><span data-i18n="cutLabel">点编号剪绳</span><span aria-hidden="true">✂</span></div><div class="rope-buttons" id="rope-buttons"></div><button class="bubble-button" id="pop-bubble" type="button" data-i18n="popBubble" hidden>戳破泡泡</button></div>
         <button class="primary play-button" id="play" type="button"><span id="play-label" data-i18n="start">开始这一关</span><span id="play-icon" aria-hidden="true">▷</span></button>
         <div class="desk-actions"><button id="levels" type="button"><span aria-hidden="true">▦</span><span data-i18n="levels">关卡手记</span><small id="total-stars">0 / 36</small></button><button id="restart" class="icon-button" type="button" data-i18n-label="restart"><span aria-hidden="true">↻</span></button></div>
         <p class="key-note" data-i18n="keyNote">1–3 剪绳 · 空格暂停 · R 重来</p>
@@ -42,12 +42,13 @@
   </main>
   <dialog id="dialog" aria-labelledby="dialog-title"><header class="dialog-header"><h2 id="dialog-title"></h2><button class="icon-button" id="close-dialog" type="button" data-i18n-label="close">×</button></header><div id="help-content" hidden><ol><li data-i18n="helpCut"></li><li data-i18n="helpGoal"></li><li data-i18n="helpBubble"></li><li data-i18n="helpDanger"></li><li data-i18n="helpKeys"></li></ol><p class="dialog-note" data-i18n="helpSave"></p></div><div id="levels-content" hidden><p class="dialog-note" data-i18n="levelsIntro"></p><div id="level-grid"></div></div></dialog>
   <noscript>请启用 JavaScript 来玩割绳子。 / Please enable JavaScript to play.</noscript>
-  <script src="../../i18n.js"></script>
-  <script src="./translations.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="./translations.js?v=4644be19b9ae"></script>
   <script src="./engine.js"></script>
   <script src="./scene.js"></script>
-  <script src="../../assets/game-pace.js"></script>
-  <script data-mode="extra" src="../../assets/paper-trial.js"></script>
-  <script src="./game.js?v=674be85f5fcc"></script>
+  <script src="../../assets/game-pace.js?v=d99ee3326310"></script>
+  <script data-mode="extra" src="../../assets/paper-trial.js?v=875f0c099681"></script>
+  <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="./game.js?v=28e3251ae0f5"></script>
 </body>
 </html>

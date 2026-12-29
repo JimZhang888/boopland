@@ -13,11 +13,11 @@
     "de": {"title":"Taschenaquarium","description":"Füttere Fische, gestalte ihr Becken und züchte Sternmuster auf dem Weg zum Traumaquarium."},
     "es": {"title":"Acuario de bolsillo","description":"Alimenta a los peces, decora la pecera y cría peces estrellados hasta crear el acuario de tus sueños."},
     "pt-BR": {"title":"Aquário de bolso","description":"Alimente os peixes, decore o aquário e crie filhotes estrelados até ter o aquário dos sonhos."},
-    "vi": {"title":"Bể cá bỏ túi","description":"Cho cá ăn, trang trí nhà của chúng và nuôi các mẫu sao khi bạn nuôi một cái bể nhỏ thành một bể cá mơ ước."},
-    "tr": {"title":"Cep akvaryumu","description":"Balıkları besleyin, evlerini süsleyin ve küçük bir tanktan rüya gibi bir akvaryuma büyürken yıldız desenleri yetiştirin."},
-    "id": {"title":"Akuarium Saku","description":"Berikan makanan ikan, dekorasi rumah mereka dan berikan pola bintang saat Anda menumbuhkan tangki kecil menjadi akuarium mimpi."},
+    "vi": {"title":"Bể cá bỏ túi","description":"Cho cá ăn, trang trí bể và nuôi cá con có vân sao. Biến bể cá nhỏ thành thủy cung mơ ước."},
+    "tr": {"title":"Cep akvaryumu","description":"Balıkları besle, akvaryumu süsle ve yıldız desenli yavrular yetiştir. Küçük akvaryumunu hayalindeki su dünyasına dönüştür."},
+    "id": {"title":"Akuarium Saku","description":"Beri makan ikan, hias akuarium dan tetaskan anak ikan bermotif bintang. Kembangkan akuarium kecil menjadi akuarium impian."},
     "zh-TW": {"title":"口袋水族館","description":"餵魚造景，孵出星紋寶寶，把一口小魚缸擴建成夢幻水族館。"},
-    "ru": {"title":"Карманный аквариум","description":"Кормить рыбу, украсить свой дом и породы звездные узоры, как вы вырастете крошечный танк в аквариум мечты."},
-    "it": {"title":"Acquario tascabile","description":"Nutri i pesci, decora la loro casa e alleva modelli di stelle mentre coltivi un piccolo serbatoio in un acquario da sogno."}
+    "ru": {"title":"Карманный аквариум","description":"Корми рыбок, украшай аквариум и выводи мальков со звёздным узором. Преврати маленькую ёмкость в океанариум мечты."},
+    "it": {"title":"Acquario tascabile","description":"Nutri i pesci, decora la vasca e alleva piccoli con motivi a stella. Trasforma la prima vasca nell’acquario dei tuoi sogni."}
   }
 }

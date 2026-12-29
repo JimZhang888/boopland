@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title data-i18n="ceiling-run.title">翻转小快递</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="6"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="../../assets/game-paper.css">
+  <link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
   <link rel="stylesheet" href="style.css">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
@@ -38,7 +38,7 @@
   <div id="goods"><canvas id="mini" width="104" height="80"></canvas><b></b></div>
   <button id="stop" data-i18n-label="ceiling-run.pause" data-i18n-title="ceiling-run.pause"><svg><use href="#pause"/></svg></button>
  </section>
- <div id="scene">
+ <div id="scene" data-drag-input="pointer">
   <canvas id="game" tabindex="0" role="button" data-i18n-label="ceiling-run.flip"></canvas>
   <div id="cue"></div>
   <div id="combo"></div>
@@ -56,9 +56,10 @@
    </section>
  </div>
 </main>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="words.js?v=befdb6375002"></script>
 <script src="routes.js"></script>
 <script src="art.js"></script>
-<script src="game.js?v=dec80668afc4"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="game.js?v=174f27f7f178"></script>
 </body></html>

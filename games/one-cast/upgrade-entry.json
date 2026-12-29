@@ -8,11 +8,11 @@
     "de": { "description": "Wähle mit der Katze eine Stelle, halte die Schnur auf Spannung und fülle dein Fischbuch an vier Gewässern." },
     "es": { "description": "Elige dónde lanzar con el gato, regula la tensión y llena tu diario en un torneo por cuatro aguas." },
     "pt-BR": { "description": "Escolha onde lançar com o gato, controle a linha e complete seu diário em quatro locais de pesca." },
-    "vi": {"description":"Chọn một chỗ với con mèo, chơi dây và lấp đầy nhật ký của bạn trong một chuyến đi đánh cá bốn nước."},
-    "tr": {"description":"Kedi ile bir yer seçin, çizgiyi oynayın ve dört su balıkçılık gezisinde günlüklerinizi doldurun."},
-    "id": {"description":"Pilih tempat dengan kucing, mainkan garis dan isi jurnal Anda pada tur memancing empat air."},
+    "vi": {"description":"Cùng mèo đội nón rơm chọn điểm câu và thả mồi. Thu hoặc nhả dây theo sức cá, hoàn thành bộ sưu tập và thi đấu qua bốn vùng nước."},
+    "tr": {"description":"Hasır şapkalı kediyle yerini seç ve oltanı at. Balığa göre misinayı sarıp gevşet. Rehberini tamamla ve dört bölgede yarış."},
+    "id": {"description":"Pilih tempat bersama kucing bertopi jerami, lalu lempar kail. Gulung dan ulur senar mengikuti tarikan ikan. Lengkapi koleksi dan ikuti tur empat perairan."},
     "zh-TW": {"description":"和草帽貓選點拋竿，收放魚線借力追魚，集齊圖鑑，挑戰四水巡迴賽。"},
-    "ru": {"description":"Выберите место с котом, играйте в линию и заполните свой журнал на рыбалке в четырех водах."},
-    "it": {"description":"Scegli un posto con il gatto, gioca la linea e riempi il tuo diario in un tour di pesca a quattro acque."}
+    "ru": {"description":"Выберите место и забросьте удочку с котом в соломенной шляпе. Подматывайте и отпускайте леску, заполните атлас рыб и пройдите тур по четырём водоёмам."},
+    "it": {"description":"Con il gatto dal cappello di paglia scegli dove lanciare l’amo. Recupera e allenta la lenza, completa la raccolta e affronta il torneo su quattro specchi d’acqua."}
   }
 }

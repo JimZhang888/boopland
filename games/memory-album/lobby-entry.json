@@ -1,7 +1,7 @@
 {
   "order": 73,
   "title": "相册翻翻",
-  "description": "翻开草鞋、茶壶和渡船的速写，用尽量少的翻牌次数集齐一本水乡相册。",
+  "description": "翻找水乡速写，挑战剪影、换位和三张配组。集齐十二页旅途手记，每天再试一局。",
   "category": "益智",
   "path": "./games/memory-album/index.html",
   "cover": "./games/memory-album/cover-art-v2.webp",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "相册翻翻",
-      "description": "翻开草鞋、茶壶和渡船的速写，用尽量少的翻牌次数集齐一本水乡相册。"
+      "description": "翻找水乡速写，挑战剪影、换位和三张配组。集齐十二页旅途手记，每天再试一局。"
     },
     "en": {
       "title": "Memory Album",
-      "description": "Match sketches of sandals, teapots and ferries to fill a water-town travel album in as few flips as possible."
+      "description": "Match river-town sketches, silhouettes and trios. Fill twelve journal pages and try a daily puzzle."
     },
     "ja": {
       "title": "旅の絵合わせ",
-      "description": "わらじや急須、渡し舟の絵を合わせよう。なるべく少ない枚数で水郷の旅のアルバムを完成させよう。"
+      "description": "水郷の絵を影や3枚組で合わせよう。旅日記は全12ページ。日替わりの問題も。"
     },
     "ko": {
       "title": "여행 짝맞추기",
-      "description": "짚신, 찻주전자, 나룻배 그림의 짝을 찾아보세요. 되도록 적게 뒤집어 물의 고장 여행 앨범을 완성하세요."
+      "description": "물의 고장 스케치를 그림자나 세 장씩 맞춰 보세요. 여행 일지 12장과 매일 새 도전이 기다려요."
     },
     "fr": {
       "title": "Album de voyage",
-      "description": "Retrouvez les paires de sandales, de théières et de barques pour remplir votre album du Jiangnan en retournant le moins de photos possible."
+      "description": "Associez croquis, ombres et trios au fil de l’eau. Complétez douze pages et relevez le défi du jour."
     },
     "de": {
       "title": "Reisealbum",
-      "description": "Finde Paare mit Sandalen, Teekannen und Fähren. Fülle dein Reisealbum mit möglichst wenigen aufgedeckten Fotos."
+      "description": "Finde passende Skizzen, Schatten und Trios. Fülle zwölf Reiseseiten und löse das Tagesrätsel."
     },
     "es": {
       "title": "Álbum de viaje",
-      "description": "Empareja dibujos de sandalias, teteras y barcas para llenar tu álbum de viaje con el menor número de giros."
+      "description": "Empareja dibujos y siluetas o forma tríos. Llena doce páginas de viaje y prueba el reto diario."
     },
     "pt-BR": {
       "title": "Álbum de viagem",
-      "description": "Encontre pares de sandálias, bules e barcas para completar seu álbum de viagem com o menor número de viradas."
+      "description": "Combine desenhos e silhuetas ou forme trios. Complete doze páginas de viagem e tente o desafio diário."
     },
     "vi": {
       "title": "Lật ảnh trí nhớ",
-      "description": "Đặt tranh vẽ sông-thành phố, hình dáng và ba người. Lập 12 trang nhật ký và thử một câu đố hàng ngày."
+      "description": "Lật thẻ tìm tranh làng bên sông qua các màn ghép bóng, đổi chỗ và ghép bộ ba. Hoàn thành 12 trang nhật ký và thử một ván mỗi ngày."
     },
     "tr": {
       "title": "Hafıza albümü",
-      "description": "Nehir-şehir çizimlerini, siluetleri ve üçlüleri eşleştir. 12 sayfalık bir gazete doldur ve günlük bir puzzle çöz."
+      "description": "Su kasabasının çizimlerini eşleştir. Silüetler, yer değiştiren kartlar ve üçlülerle 12 sayfalık gezi günlüğünü doldur, her gün yeni bir oyun dene."
     },
     "id": {
       "title": "Album Ingatan",
-      "description": "Menyamakan sketsa sungai-kota, siluet dan trio. Isi 12 halaman jurnal dan coba teka-teki sehari-hari."
+      "description": "Balik kartu sketsa kota tepi sungai. Cocokkan siluet, ikuti kartu yang bertukar tempat dan cari trio. Lengkapi 12 halaman jurnal dan mainkan tantangan harian."
     },
     "zh-TW": {
       "title": "相簿翻翻",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Альбом памяти",
-      "description": "Сопоставьте эскизы реки и города, силуэты и трио. Заполните двенадцать страниц журнала и попробуйте ежедневную головоломку."
+      "description": "Открывайте зарисовки городка на воде. Узнавайте силуэты, следите за сменой мест и собирайте тройки. Заполните 12 страниц дневника и сыграйте в задачу дня."
     },
     "it": {
       "title": "Album dei ricordi",
-      "description": "Abbina schizzi, sagome e trii di città-fiume. Riempire dodici pagine di diario e provare un puzzle quotidiano."
+      "description": "Gira le carte del borgo sul fiume e abbina sagome, carte che si scambiano di posto e terzetti. Completa 12 pagine di diario e prova la partita del giorno."
     }
   }
 }

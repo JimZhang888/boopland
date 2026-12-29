@@ -23,22 +23,22 @@
       "description": "Revele 48 desenhos e pinte seu álbum. Resolva a roseta diária ou crie seu próprio desafio."
     },
     "vi": {
-      "description": "Giải quyết hình ảnh 48 điểm ảnh và tô màu album của bạn. Thử một cây hoa hồng hàng ngày hoặc vẽ câu đố của riêng bạn."
+      "description": "Dựa vào số ở hàng và cột để giải 48 bức hình rồi tô màu bộ sưu tập. Mỗi ngày thử một mẫu hoa giấy hoặc tự vẽ câu đố."
     },
     "tr": {
-      "description": "48 piksellik resimleri çöz ve albümünüzü boyayın. Günlük bir rozete bak ya da kendi puzzle'ını çiz."
+      "description": "Satır ve sütun sayılarından 48 resmi ortaya çıkar, albümünü renklendir. Her gün bir pencere süsü çöz veya kendi bulmacanı çiz."
     },
     "id": {
-      "description": "Selesai 48 gambar pixel dan warna album Anda. Cobalah rosette harian atau menggambar teka-teki Anda sendiri."
+      "description": "Gunakan angka di baris dan kolom untuk membuka 48 gambar. Warnai album, coba pola hiasan jendela harian atau gambar teka-tekimu sendiri."
     },
     "zh-TW": {
       "description": "循著行列數字解開 48 幅小畫，給圖鑑上色。每天挑戰一枚窗花，也能自繪出題。"
     },
     "ru": {
-      "description": "Решить 48 пикселей фотографий и цвета альбома. Попробуйте ежедневную розетку или нарисуйте свою собственную головоломку."
+      "description": "По числам в строках и столбцах откройте 48 картинок и раскрасьте альбом. Разгадывайте узор дня или нарисуйте собственную головоломку."
     },
     "it": {
-      "description": "Risolvi 48 immagini pixel e colora il tuo album. Prova una rosetta giornaliera o disegna il tuo puzzle."
+      "description": "Segui i numeri di righe e colonne per svelare 48 disegni e colorare l’album. Prova il decoro del giorno o disegna un rompicapo tutto tuo."
     }
   }
 }

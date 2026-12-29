@@ -1,10 +1,17 @@
 (() => {
   'use strict';
+  if (!window.BooplandBook || !window.BooplandProgress) return;
+  const saves = window.BooplandBook({
+    pages: ['sessions'], sets: ['completed'], groups: [['previous']],
+    merge(next,other) {
+      if (next.current?.startsWith('day-') && other.current === 'day-'+E.dayKey()) next.current=other.current;
+    }
+  });
   const E = window.GardenEngine, levels = window.GardenLevels, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t(`garden.${key}`, values);
   const storageKey = 'boopland-skyscraper-garden-v1';
   let raw = null, storageAvailable = true;
-  try { raw = (window.BooplandFeed?.storage ?? localStorage).getItem(storageKey); } catch { storageAvailable = false; }
+  try { raw = saves.getItem(storageKey); } catch { storageAvailable = false; }
   let today = E.dailyLevel(levels.daily);
   const archive = E.restoreArchive(raw, [...levels,today]);
   const mainCount = () => archive.completed.filter(id => !id.startsWith('day-')).length;
@@ -25,8 +32,12 @@
   function save() {
     archive.current = level.id;
     archive.sessions[level.id] = state;
-    $('offline').hidden = storageAvailable;
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify(archive)); }
+    try {
+      saves.setItem(storageKey, JSON.stringify(archive));
+      if (!storageAvailable && message.key === 'storageOff') message = { key: 'statusDefault', values: { size:level.size } };
+      storageAvailable = true;
+      $('offline').hidden = true;
+    }
     catch { if (storageAvailable) message = { key: 'storageOff' }; storageAvailable = false; $('offline').hidden=false; }
   }
   function setMessage(key, values = {}) { message = { key, values }; }
@@ -122,7 +133,7 @@
     document.title = t('pageTitle');
     $('chapter-name').textContent = level===today ? `${t('daily')} · ${today.id.slice(4)} · ${n}×${n}` : `${chapterName(level.chapter)} · ${t('stage',{number:level.number})} · ${n}×${n}`;
     $('daily').classList.toggle('today',level===today);
-    $('daily').classList.toggle('finished',archive.completed.includes(today.id));
+    $('daily').classList.toggle('finished',archive.completed.includes('day-'+E.dayKey()));
     $('offline').title = t('storageOff');
     $('offline').setAttribute('aria-label',t('storageOff'));
     $('levels').setAttribute('aria-label', t('levels'));
@@ -182,7 +193,7 @@
         cell.classList.toggle('in-view', isColumn(side) ? c===lineIndex(side) : r===lineIndex(side));
         cell.setAttribute('aria-pressed', String(index === state.selected));
         const noteValues = Array.from({ length: n }, (_, j) => j + 1).filter(v => state.notes[index] & (1 << v));
-        cell.setAttribute('aria-label', t('cellLabel', { row: r + 1, col: c + 1, value: value ? t('height', { value }) : noteValues.length ? t('noteValues', { values: noteValues.join(', ') }) : t('empty'), extra: (level.givens[index] ? t('fixed') : '') + (conflicts.has(index) ? t('conflict') : '') }));
+        cell.setAttribute('aria-label', t('cellLabel', { row: r + 1, col: c + 1, value: value ? t('height', { value }) : noteValues.length ? t('noteValues', { values: noteValues.join(', ') }) : t('empty'), extra: [level.givens[index] && t('fixed'), conflicts.has(index) && t('conflict')].filter(Boolean).join(' ') }));
         if (value) { cell.textContent = value; cell.dataset.height = value; cell.insertAdjacentHTML('afterbegin', tower(value)); }
         else if (noteValues.length) {
           const notes = document.createElement('span'); notes.className = 'note-grid'; notes.setAttribute('aria-hidden', 'true');
@@ -240,7 +251,15 @@
   }
   function switchLevel(id) {
     save();
-    level = [...levels,today].find(l => l.id === id); side='left'; state = archive.sessions[id]; showErrors = false;
+    const target = [...levels,today].find(l => l.id === id);
+    if (storageAvailable && level.id !== id) {
+      try {
+        const fresh=E.restoreArchive(saves.getItem(storageKey),[target]);
+        archive.sessions[id]=fresh.sessions[id];
+        if(fresh.completed.includes(id)&&!archive.completed.includes(id))archive.completed.push(id);
+      } catch { /* The local garden is still playable. */ }
+    }
+    level = target; side='left'; state = archive.sessions[id] || E.createSession(level); showErrors = false;
     setMessage(state.history.length || state.elapsed ? 'resumed' : level===today ? 'daily' : 'loaded', { number: level.number });
     closeDialog(); save(); render();
     if (state.status === 'won') openDialog('win');
@@ -252,8 +271,8 @@
   function openDialog(type) {
     if (!modal.open) previousFocus = document.activeElement;
     activeDialog = type; renderDialog();
-    $('modal-body').scrollTop=0;
     if (!modal.open) modal.showModal();
+    $('modal-body').scrollTop=0;
   }
   function renderDialog() {
     const body = $('modal-body'), actions = $('modal-actions'); body.replaceChildren(); actions.replaceChildren();
@@ -524,11 +543,13 @@
     act({type:'select',index});guide=0;openDialog('guide');
   };
   $('pause').onclick=()=>openDialog('pause');
+  window.BooplandDay?.onChange(()=>{
+    if(level!==today)$('daily').classList.toggle('finished',archive.completed.includes('day-'+E.dayKey()));
+  });
   $('daily').onclick=()=>{
     if(today.id!=='day-'+E.dayKey()) {
       const old=today;
       today=E.dailyLevel(levels.daily);
-      archive.sessions[today.id]=E.createSession(today);
       archive.completed=archive.completed.filter(id=>id!==old.id);
       switchLevel(today.id);
       delete archive.sessions[old.id];save();
@@ -546,7 +567,7 @@
   document.addEventListener('keydown', event => {
     if (modal.open || event.altKey || event.target.matches('input,textarea,select')) return;
     const n = level.size, key = event.key.toLowerCase();
-    if ((event.ctrlKey || event.metaKey) && key !== 'z') return;
+    if ((event.ctrlKey || event.metaKey) && (key !== 'z' || event.shiftKey)) return;
     let action;
     if (/^[1-6]$/.test(key) && Number(key) <= n) action = { type: 'input', value: Number(key) };
     else if (key === 'backspace' || key === 'delete' || key === '0') action = { type: 'input', value: 0 };

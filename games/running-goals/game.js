@@ -28,57 +28,16 @@
     game,
     phase = 'ready',
     dialog = '',
+    returnFocus = null,
     outcome = null,
     now = 0,
     last = 0,
-    handle = 0,
-    store,
-    book = { level: 0, best: [], medals: [] },
-    persist = false;
-  try {
-    store = window.BooplandFeed?.storage ?? localStorage;
-    let r = JSON.parse(store.getItem(ID + '.v1'));
-    if (
-      Array.isArray(r?.best) &&
-      Array.isArray(r.medals) &&
-      Number.isInteger(r.level) &&
-      r.level >= 0 &&
-      r.level < stages
-    )
-      book = r;
-    persist = true;
-  } catch {}
-  for (const name of ['best', 'medals'])
-    book[name] = book[name]
-      .slice(0, free + 1)
-      .map((v) =>
-        v === null ? null : Number.isSafeInteger(v) && v >= 0 && (name !== 'medals' || v <= 3) ? v : 0,
-      );
-  if (!Array.isArray(book.traces)) book.traces = [];
+    handle = 0;
+  const ledger = BooplandResult.openBook(ID, stages, free, refreshRecord);
+  const { book } = ledger;
+  let persist = ledger.persistent;
   function save() {
-    try {
-      let other;
-      try {
-        other = JSON.parse(store.getItem(ID + '.v1'));
-      } catch {}
-      if (Array.isArray(other?.best) && Array.isArray(other?.medals)) {
-        for (let i = 0; i <= free; i++) {
-          if (Number.isSafeInteger(other.best[i]) && other.best[i] > (book.best[i] || 0)) {
-            book.best[i] = other.best[i];
-            if (Array.isArray(other.traces?.[i])) book.traces[i] = other.traces[i];
-          }
-          if (
-            Number.isInteger(other.medals[i]) &&
-            other.medals[i] <= 3 &&
-            other.medals[i] > (book.medals[i] || 0)
-          )
-            book.medals[i] = other.medals[i];
-        }
-      }
-      store.setItem(ID + '.v1', JSON.stringify(book));
-    } catch {
-      persist = false;
-    }
+    persist = ledger.save(!tour);
   }
   function put(id, value) {
     let e = el(id);
@@ -111,6 +70,7 @@
     phase = 'ending';
     outcome = { points: Math.max(0, Math.round(points)), stars, extra };
     last = 0;
+    ledger.refresh();
     previous = book.best[stage] || 0;
     if (!pair) {
       if (stage !== free && game.trace && outcome.points > previous) book.traces[stage] = game.trace();
@@ -135,6 +95,17 @@
     el('act').classList.remove('held');
     el('act2').classList.remove('held');
   }
+  function refreshRecord() {
+    let notice = window.BooplandFeed?.saveNote || (!persist ? t('temporary') : '');
+    let medal = book.medals[stage] || 0;
+    put(
+      'record',
+      (pair
+        ? t('pair')
+        : (medal ? '★'.repeat(medal) + '  ·  ' : '') + t('best') + ' ' + (book.best[stage] ?? '—')) +
+        (notice ? '　' + notice : ''),
+    );
+  }
   function buttons() {
     let intro = phase === 'ready';
     el('special').hidden = !intro;
@@ -153,15 +124,10 @@
         ? '✦ ' + (stage === free ? '∞' : tour + ' / ' + cards)
         : '▦ ' + String(stage + 1).padStart(2, '0') + ' / ' + stages,
     );
-    let notice = window.BooplandFeed?.saveNote || (!persist ? t('temporary') : '');
-    let medal = book.medals[stage] || 0;
-    put(
-      'record',
-      (pair
-        ? t('pair')
-        : (medal ? '★'.repeat(medal) + '  ·  ' : '') + t('best') + ' ' + (book.best[stage] || '—')) +
-        (notice ? '　' + notice : ''),
-    );
+    const picker = el('levels');
+    picker.title = t(tour ? 'cup' : 'choose');
+    picker.setAttribute('aria-label', picker.title + ' ' + picker.textContent);
+    refreshRecord();
     el('actions').hidden = !intro && !list.length;
   }
   function boot(level, duo = false, auto = false) {
@@ -188,6 +154,8 @@
   }
   function show(kind) {
     if (phase === 'ending') return;
+    ledger.refresh();
+    if (!dialog && phase === 'ready') returnFocus = document.activeElement;
     dialog = kind;
     clearHands();
     el('shade').hidden = false;
@@ -196,6 +164,10 @@
       ops = el('options');
     box.replaceChildren();
     ops.replaceChildren();
+    el('shade').classList.toggle('reading', kind === 'help');
+    el('shade').classList.toggle('finished', kind === 'end');
+    if (kind === 'help' || kind === 'end') box.tabIndex = 0;
+    else box.removeAttribute('tabindex');
     const btn = (k, f, solid = false) => {
       let b = document.createElement('button');
       b.textContent = t(k);
@@ -213,6 +185,7 @@
             t('detail') +
             (game.advice ? '\n\n' + t('advice') : '')
           : t('title') + '　' + el('levels').textContent;
+      if (kind === 'help' && !pair) BooplandResult.goal(box, game.threeStars());
       btn(phase === 'ready' ? 'close' : 'resume', closeModal, true);
       if (phase !== 'ready') btn('retry', () => boot(stage, pair, true));
       btn(tour ? 'cup' : 'choose', () => show(tour ? 'cup' : 'choose'));
@@ -221,8 +194,6 @@
         first = special ? stages : 0,
         last = special ? free + 1 : stages;
       const cap = el('caption');
-      cap.textContent +=
-        ' · ' + book.medals.slice(first, last).filter((x) => x > 0).length + ' / ' + (last - first);
       if (special) {
         let details = document.createElement('p');
         details.textContent = t('rules') + (game.advice ? ' ' + t('advice') : '');
@@ -232,21 +203,13 @@
       grid.className = 'levelGrid';
       box.append(grid);
       for (let i = first; i < last; i++) {
-        let b = document.createElement('button'),
-          v = book.medals[i] || 0;
+        let b = document.createElement('button');
         b.className = i === stage ? 'solid' : '';
         b.textContent = i === free ? '∞' : String(i + 1 - first).padStart(2, '0');
-        let tag = document.createElement('small');
-        tag.textContent = '★'.repeat(v) + '☆'.repeat(3 - v);
-        b.append(tag);
-        if (book.best[i]) {
-          let r = document.createElement('small');
-          r.textContent = book.best[i];
-          b.append(r);
-        }
         b.onclick = () => boot(i);
         grid.append(b);
       }
+      ledger.bindGrid(grid, cap, first, last);
       if (special) {
         let b = grid.lastElementChild;
         b.prepend(t('mix') + ' ');
@@ -255,25 +218,17 @@
       btn(special ? 'choose' : 'cup', () => show(special ? 'choose' : 'cup'));
       btn('close', () => (phase === 'done' ? show('end') : closeModal()));
     } else {
-      let rank = document.createElement('div');
-      rank.className = 'rank';
-      rank.textContent = pair ? '✦' : '★'.repeat(outcome.stars) + '☆'.repeat(3 - outcome.stars);
-      box.append(
-        rank,
-        document.createTextNode(
-          (pair ? '' : t('score') + ' ' + outcome.points + '　' + t('best') + ' ' + book.best[stage] + '\n') +
-            game.summary() +
-            (pair
-              ? ''
-              : '\n' +
-                (previous && outcome.points > previous ? '▲ +' + (outcome.points - previous) + '  ' : '') +
-                t('cleared') +
-                '  ' +
-                book.medals.slice(tour ? stages : 0, tour ? free + 1 : stages).filter((x) => x > 0).length +
-                '/' +
-                (tour ? cards + 1 : stages)),
-        ),
-      );
+      refreshRecord();
+      BooplandResult.show(box, t, {
+        outcome,
+        best: book.best[stage],
+        previous,
+        summary: game.summary(),
+        medals: book.medals,
+        range: [tour ? stages : 0, tour ? free + 1 : stages],
+        target: game.threeStars(),
+        pair,
+      });
       if (!pair && outcome.stars && stage < (tour ? free - 1 : stages - 1))
         btn('next', () => boot(stage + 1), true);
       if (!pair && outcome.stars && stage === stages - 1) btn('cup', () => show('cup'), true);
@@ -291,8 +246,7 @@
     ops.append(link);
     requestAnimationFrame(() => {
       if (dialog === kind) {
-        el('shade').querySelector('article').scrollTop = 0;
-        ops.firstElementChild?.focus({ preventScroll: true });
+        BooplandResult.focusPanel(box, ops);
       }
     });
   }
@@ -301,6 +255,8 @@
     dialog = '';
     el('shade').hidden = true;
     document.querySelector('main').inert = false;
+    if (resuming && phase === 'ready' && returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+    returnFocus = null;
     last = 0;
     request();
   }
@@ -414,13 +370,14 @@
     };
   }
   window.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.altKey || e.ctrlKey) return;
     if (e.code === 'Escape' && !e.repeat) {
       if (!dialog) show('pause');
       else if (phase !== 'done') closeModal();
       else if (dialog !== 'end') show('end');
       return;
     }
-    if (dialog || e.metaKey || e.altKey || e.ctrlKey || e.target.closest?.('a')) return;
+    if (dialog || e.target.closest?.('a')) return;
     if (
       !['Space', 'KeyA', 'KeyD', 'KeyL', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter'].includes(
         e.code,
@@ -854,6 +811,14 @@
       a,
     );
   }
+  // On these solo courts the CPU used to catch both of its first serves
+  // before the ball could reach the player's half. Bank the first return
+  // off the wall or post. Values are the launch offset and angle in radians.
+  const bankServe = {
+    2: [-45, 0.3], 3: [0, -0.97], 4: [0, -1.01], 5: [0, 1.04], 6: [0, 1.06],
+    8: [0, 0.86], 10: [0, -0.99], 11: [0, -1],
+    12: [0, -0.81], 13: [0, -0.93], 14: [-15, 1.07], 16: [0, 0.86], 17: [6, -0.99],
+  };
   function create(lv, duo) {
     const rnd = seed(5662 + lv * 713 + shuffle),
       base = 179 + lv * 9,
@@ -878,6 +843,7 @@
           ]
         : [];
     let banked = false,
+      waitingForReturn = false,
       bankFlash = 0,
       bankWins = [0, 0],
       ball,
@@ -893,10 +859,16 @@
     const held = new Set(),
       near = (n, a, b) => Math.max(-a, Math.min(n, a));
     function serve() {
-      const x = tour ? 144 + 172 * rnd() : 89 + 282 * rnd(),
+      const bank = !duo && count === 1 ? bankServe[stage] : null,
+        x = (tour ? 144 + 172 * rnd() : 89 + 282 * rnd()) + (bank ? bank[0] : 0),
         dir = count % 2 ? -1 : 1,
-        a = (rnd() - 0.5) * (lv < 3 ? 1.46 : 2.16);
+        angle = (rnd() - 0.5) * (lv < 3 ? 1.46 : 2.16),
+        a = bank ? bank[1] : angle;
       ball = { x, y: 265, vx: Math.sin(a) * base, vy: Math.cos(a) * base * dir, a: 0 };
+      // In a shuffled solo game a direct CPU serve can otherwise count as
+      // a goal before the player has any way to reach the ball. The CPU
+      // banks it back until it has reached the lower goal area once.
+      waitingForReturn = !duo && stage === free && dir < 0;
       goalTime = 0;
       run = 0;
       lastHit = -1;
@@ -974,7 +946,7 @@
           control(p, b.vy < 0 ? tx + err : 230 + Math.sin(count) * 70, 112 + Math.cos(run + 4) * 26);
           p.stop = 0.225 - lv * 0.012;
         }
-        p.closed = b.vy >= 0 || b.y - p.y > 54 + lv * 2 || Math.abs(b.x - p.x) > 52;
+        p.closed = waitingForReturn || b.vy >= 0 || b.y - p.y > 54 + lv * 2 || Math.abs(b.x - p.x) > 52;
         if (!p.closed) {
           p.tx = p.x;
           p.ty = p.y;
@@ -1075,6 +1047,7 @@
         banked = true;
         run++;
       }
+      if (b.y >= 302) waitingForReturn = false;
       for (let p of teams) {
         let dir = p.i ? -1 : 1,
           dy = (p.y - b.y) * dir,
@@ -1177,6 +1150,7 @@
         held.clear();
         for (let p of teams) if (p.hand !== null) release(0, 0, p.hand);
       },
+      threeStars: () => t('threeStars'),
       summary: () =>
         teams[0].score +
         '   ∶   ' +
@@ -1185,6 +1159,7 @@
         t('bounce') +
         ' ' +
         rebounds +
+        (duo ? '' : '   ·   ' + t('blocks') + ' ' + blocks) +
         '   ·   ✦ ' +
         bankWins[0] +
         ' ∶ ' +

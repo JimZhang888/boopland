@@ -9,7 +9,7 @@ const root=path.resolve(__dirname,'../..');
 const key='boopland.southbound.1';
 const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];
 const sizes=[[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]];
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.svg':'image/svg+xml','.json':'application/json','.webp':'image/webp'};
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.svg':'image/svg+xml','.json':'application/json','.webp':'image/webp','.png':'image/png'};
 const server=http.createServer((req,res)=>{
  const pathname=new URL(req.url,'http://localhost').pathname;
  const f=path.resolve(root,'.'+pathname);
@@ -25,8 +25,8 @@ async function test(){
  console.log('Chrome',b.version(),process.platform);
  const file=url.pathToFileURL(path.join(__dirname,'index.html')).href;
  const base='http://127.0.0.1:'+server.address().port+'/games/southbound-flock/index.html';
- const create=async(touch,width,height)=>{
-  const context=await b.newContext({hasTouch:touch,isMobile:touch,viewport:{width,height}});
+ const create=async(touch,width,height,timezoneId)=>{
+  const context=await b.newContext({hasTouch:touch,isMobile:touch,viewport:{width,height},timezoneId});
   const p=await context.newPage();
   p.setDefaultTimeout(3500);
   p.on('pageerror',e=>errors.push(String(e)));
@@ -88,9 +88,10 @@ async function test(){
  await p.close();
  for(const route of ['high','low']){
   const touch=route==='high';
-  p=await create(touch,touch?390:1280,touch?844:720);
+  // Local day differs from UTC on both sides of midnight.
+  p=await create(touch,touch?390:1280,touch?844:720,touch?'Asia/Shanghai':'America/Los_Angeles');
   click=sel=>touch?p.tap(sel):p.click(sel);
-  await p.clock.setFixedTime(new Date('2026-12-18T17:00:00Z'));
+  await p.clock.setFixedTime(new Date(touch?'2026-12-18T17:00:00Z':'2026-12-19T06:00:00Z'));
   await p.goto((touch?file:base)+'?lang='+(touch?'zh-CN':'en'));
   if(!touch){
     const pos=async i=>{const r=await p.locator(bird(i)).boundingBox();return [r.x+r.width/2,r.y+r.height/2]};
@@ -99,7 +100,7 @@ async function test(){
   }
   await click('#log');await click(action('daily'));
   const seed=(await state(p)).s.seed,bot=run(seed,route,'craft');
-  assert.equal(seed,20261218);assert.equal(bot.s.phase,'won');
+  assert.equal(seed,touch?20261219:20261218);assert.equal(bot.s.phase,'won');
   for(const [i,[[a,c],soar,rescue,feed,road]] of bot.moves.entries()){
    if(a!==-1&&a!==c){await click(bird(a));await click(bird(c));await p.waitForTimeout(385)}
    if(soar)await click('#up');
@@ -173,7 +174,7 @@ async function test(){
  await p.evaluate(()=>document.querySelector('#go').click());
  const before=await state(p);
  for(const lang of languages){await setLang(p,lang);await layout('leg2 '+lang);assert.deepEqual(before,await state(p))}
- await p.click('#home');await p.waitForURL('**/games.html?lang=pt-BR');
+ await p.click('#home');await p.waitForURL(u=>u.pathname.endsWith('/games.html')&&u.searchParams.get('lang')===languages.at(-1));
  await p.goBack();await p.waitForLoadState('load');assert.equal((await state(p)).s.leg,1);
  console.log('issues',JSON.stringify(issues),'errors',errors,'elapsed',(Date.now()-started)/1000);
  assert.deepEqual(issues,[]);assert.deepEqual(errors,[]);

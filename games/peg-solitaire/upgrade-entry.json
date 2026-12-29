@@ -23,22 +23,22 @@
       "description": "Pule sobre as ervilhas até sobrar uma. Emende saltos e mire nas estrelas em 120 desafios em nove tabuleiros, além do desafio diário."
     },
     "vi": {
-      "description": "Nhảy qua đậu và để lại một cái. Link nhảy và hạ cánh trên các ngôi sao trong 120 câu đố trên chín bảng, cộng thêm một thử thách hàng ngày."
+      "description": "Nhảy qua hạt đậu bên cạnh, chỉ để lại một hạt. Nhảy liên tiếp vào ô sao qua 120 câu đố trên chín bàn cờ và thử thách mỗi ngày."
     },
     "tr": {
-      "description": "Bezelyeleri atla ve sadece bir tanesini bırak. Link atlayışlar ve yıldızlar üzerinde 120 puzzle dokuz tahta üzerinde, artı günlük bir zorluk."
+      "description": "Yanındaki bezelyelerin üzerinden atla, geriye tek tane bırak. Dokuz tahtada 120 bulmaca ve günlük görev seni bekliyor. Art arda atlayıp yıldızlı deliğe in."
     },
     "id": {
-      "description": "Hop di atas kacang dan tinggalkan hanya satu. Link melompat dan mendarat di bintang-bintang dalam 120 teka-teki di sembilan papan, plus tantangan sehari-hari."
+      "description": "Lompati kacang di sebelahnya hingga tersisa satu. Rangkai lompatan ke lubang berbintang dalam 120 teka-teki di sembilan papan dan tantangan harian."
     },
     "zh-TW": {
       "description": "跳過相鄰的青豆，只留最後一顆。九種棋盤、120 局和每日一題，試試一手連跳，落進星孔。"
     },
     "ru": {
-      "description": "Хоп через горох и оставить только один. Связать прыжки и посадку на звезды в 120 головоломок на девять досок, плюс ежедневный вызов."
+      "description": "Перепрыгивайте через соседние горошины, пока не останется одна. Попробуйте попасть в лунку со звездой за серию прыжков. 120 задач на девяти досках и задача дня."
     },
     "it": {
-      "description": "Saltare sopra i piselli e lasciarne solo uno. Collega i salti e atterrare sulle stelle in 120 puzzle in nove tavole, più una sfida giornaliera."
+      "description": "Salta i piselli vicini finché ne resta uno solo. Concatena i salti per arrivare nella buca stellata in 120 rompicapi su nove tavole e nella sfida di oggi."
     }
   }
 }

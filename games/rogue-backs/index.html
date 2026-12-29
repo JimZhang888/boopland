@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title data-i18n="rogue-backs.title">打出去的牌成精了</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="7"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="8"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body class="rogue-backs">
-  <link rel="stylesheet" href="../../assets/ink-play/journal.css">
+  <link rel="stylesheet" href="../../assets/ink-play/journal.css?v=3f4012ce3385">
   <main>
     <header>
       <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 32 32"><path d="M13 6L3 16 13 26M3 16H21Q29 16 29 24"/></svg></a>
@@ -17,7 +17,7 @@
       <button id="help">?</button>
     </header>
     <section id="rail"><button id="levels"></button><button id="stars"></button><button id="trail"></button></section>
-    <div id="stage"><svg viewBox="0 0 384 398" id="board"></svg></div>
+    <div id="stage"><svg viewBox="0 0 384 398" id="board" data-drag-input="pointer"></svg></div>
     <div id="panel">
       <div id="note"><strong id="cue"></strong><div id="message" role="status"></div></div>
       <section id="actions"></section>
@@ -25,12 +25,13 @@
     </div>
   </main>
   <dialog aria-labelledby="heading"><div id="sheet"></div></dialog>
-  <script src="../../i18n.js"></script>
-  <script src="../../assets/ink-play/sketch.js"></script>
-  <script src="../../assets/ink-play/journal.js"></script>
-  <script src="./words.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="../../assets/ink-play/sketch.js?v=c9bdb62874ad"></script>
+  <script src="../../assets/ink-play/code-tools.js?v=5dfe0a705a32"></script>
+  <script src="../../assets/ink-play/journal.js?v=3d05fcd0b22d"></script>
+  <script src="./words.js?v=34aea5c84b74"></script>
   <script src="./rules.js"></script>
   <script src="./levels.js"></script>
-  <script src="./game.js"></script>
+  <script src="./game.js?v=bceda2a5e3ea"></script>
 </body>
 </html>

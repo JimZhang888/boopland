@@ -321,7 +321,7 @@ h1 { font: 600 clamp(22px, 2vw, 31px)/1.25 var(--display) }
 .controls svg { width: 27px }
 #hint { background-color: #fff1ca; border-color: #cda767; color: #674920 }
 @media (hover:hover) {
-  .controls button:hover:enabled, dialog button:hover:enabled, .back:hover, #help:hover { transform: translateY(-2px); filter: brightness(1.03) }
+  .controls button:hover:enabled, dialog button:hover:enabled, .back:hover, #help:hover { filter: brightness(1.03) }
   .card:hover:enabled, .stock:hover:enabled { border-color: #586c33; filter: brightness(1.025) }
   .column-number:hover { background-color: #fffcea52; color: #253719 }
 }
@@ -331,7 +331,7 @@ dialog {
   color: var(--ink);
   background: var(--sheet) url("../../assets/game-grain.svg");
   width: min(490px, calc(100vw - 24px));
-  max-height: calc(100dvh - 28px);
+  max-height: calc(100dvh - max(28px,env(safe-area-inset-top) + env(safe-area-inset-bottom)));
   padding: 20px 24px 24px;
   border: 1px solid #b7a47b;
   border-radius: 20px 17px 21px 18px;
@@ -519,7 +519,7 @@ legend { font-weight: 600; margin-bottom: 10px }
 #timeline { gap: 6px; margin: auto; width: min(100%,710px) }
 #timeline button { min-width:44px; padding: 4px 8px; font-size: 22px }
 #timeline #fork { max-width: 35%; font-size: 14px; line-height:1.15 }
-#scrub { height:44px; flex:1; min-width:0; margin:0; accent-color:var(--green) }
+#scrub { height:44px; width:0; flex:1; min-width:0; margin:0; accent-color:var(--green) }
 #paths-dialog button { overflow-wrap:anywhere }
 #message { overflow-wrap:anywhere }
 #message.tip { color: #714215; font-weight: 600 }
@@ -626,3 +626,7 @@ legend { font-weight: 600; margin-bottom: 10px }
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header :is(.heading, .brand) { min-width: 0; }
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) .scorebar > * { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 }
+:root:lang(vi) { --display:"Palatino Linotype","Times New Roman",serif; }
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+
+.board[inert] .column-number::after { display:none; }

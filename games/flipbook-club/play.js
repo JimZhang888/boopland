@@ -30,9 +30,10 @@
       }
       u -= p[2];
     }
-    return a[0];
+    return [a[0][0], a[0][1], 0];
   }
   function point(i) {
+    if (finished && s.clap) return s.clap[i];
     return s.go ? frameAt(s.frames[i], s.u) : s.frames[i][s.index];
   }
   function play() {
@@ -95,6 +96,7 @@
   mount({
     count: 9,
     live: true,
+    running: () => s.go,
     init() {
       s.targets = seq(1 + floor(L / 3), (i) => [210 + ((L % 3) - 1) * 25, 90 + ((i + L) % 3) * 64]);
       s.index = 1;
@@ -178,6 +180,7 @@
         p = s.targets[s.got];
       if (p && near(a[0], a[1], b[0], b[1], 48) && near((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, ...p, 23)) {
         s.got++;
+        if (s.got === s.targets.length) s.clap = [a, b];
         flash(...p);
       }
       if (s.u >= s.length) {
@@ -197,7 +200,7 @@
       for (let i of [0, 1]) {
         let [x, y] = point(i);
         otter(i, x, y, clamp(1 - abs(x - 210) / 86));
-        if (!s.go) dash(() => dot(x, y, 28, null, pine, 2));
+        if (!s.go && !finished) dash(() => dot(x, y, 28, null, pine, 2));
       }
       if (!s.free)
         s.targets.forEach(([x, y], i) => {
@@ -207,7 +210,7 @@
         });
       seq(5, (j) => {
         let x = 12 + j * 80;
-        tile(x, 314, 75, 57, j === s.index && !s.go ? honey : paper);
+        tile(x, 314, 75, 57, j === s.index && !s.go && !finished ? honey : paper);
         for (let i of [0, 1]) {
           let [a, b] = s.frames[i][j];
           dot(x + 37 + (a - 210) * 0.18, 342 + (b - 170) * 0.15, 6, i ? blue : oak);
@@ -216,9 +219,9 @@
       });
       for (let i = 0; i < 2; i++) {
         tile(34 + i * 192, 384, 157, 47, i ? '#c7e2e8' : '#f5dbb0');
-        const index = s.go ? point(i)[2] : s.index;
+        const index = s.go || finished ? point(i)[2] : s.index;
         txt((i ? 'R  ' : 'L  ') + s.frames[i][index][2].toFixed(1) + ' s', 112 + i * 192, 407, 17);
-        if (s.go) line(19 + index * 80, 351 + i * 9, 78 + index * 80, 351 + i * 9, i ? blue : oak, 4);
+        if (s.go || finished) line(19 + index * 80, 351 + i * 9, 78 + index * 80, 351 + i * 9, i ? blue : oak, 4);
       }
     },
     cover() {

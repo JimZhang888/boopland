@@ -148,7 +148,7 @@ kbd {display:inline-block;min-width:18px;padding:1px 4px;border:1px solid #9fa79
 #right:not(.active) { background:#ffdeca; border-color:#c6815d; }
 #mechanics #marble { filter:drop-shadow(0 1px 1px #413b34aa); }
 /* Field journal and score strip */
-.ticket-head,#mission,#close {background:none;border:0;color:inherit;text-align:start}
+.ticket-head,#mission,#close,#tables {background:none;border:0;color:inherit;text-align:start}
 .ticket-head {width:100%;padding:0 0 9px;border-bottom:1px solid #c8b697;gap:10px;line-height:1.2}
 #scout {width:64px;height:56px;flex:none;transform:rotate(-6deg)}
 .ticket-head span {flex:1;min-width:0;overflow-wrap:anywhere;font:600 21px/1.22 var(--serif);color:#4b543f}
@@ -267,7 +267,8 @@ button#spring.ready-shot {color:#394b43;background:#f8db8e}
 .note-star {width:32px;height:32px}
 .note-head {border-bottom:1px solid #cebb9b}
 .note h2 {flex:1}
-#close {width:44px;height:44px;font-size:24px;text-align:center}
+#close,#tables {flex:0 0 44px;height:44px;font-size:24px;text-align:center}
+#tables svg {vertical-align:middle}
 #sheet {min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 3px}
 #note-text {white-space:pre-line;font-size:14px;line-height:1.5;padding:6px 0}
 #final-score {display:block;text-align:center;color:#3f655b;font-size:40px}
@@ -306,3 +307,10 @@ button#spring.ready-shot {color:#394b43;background:#f8db8e}
 #mission:focus-visible {outline-offset:0}
 .note :is(.task-row,h3,.record-row,p) {overflow-wrap:anywhere}
 #sheet p {font-size:14px;line-height:1.45}
+:root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }
+
+@media(max-height:390px) and (min-width:480px){
+  #sheet:has(.task-row) #note-text{padding:3px 0;line-height:1.25}
+  #rows .task-row{min-height:23px}
+  #rows:has(.task-row) h3{margin:4px 0 0;font-size:16px}
+}

@@ -1,7 +1,7 @@
 {
   "order": 72,
   "title": "猜色密码",
-  "description": "用六枚彩色印章推理四位密码。读懂每次留下的线索，在八次内打开信封。",
+  "description": "用六枚彩章破译三至五位密码，划掉不可能的颜色，挑战每日密信和二十道推理题。",
   "path": "./games/color-code/index.html",
   "category": "益智",
   "color": "#fcefdd",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "猜色密码",
-      "description": "用六枚彩色印章推理四位密码。读懂每次留下的线索，在八次内打开信封。"
+      "description": "用六枚彩章破译三至五位密码，划掉不可能的颜色，挑战每日密信和二十道推理题。"
     },
     "en": {
       "title": "Color Code",
-      "description": "Use six ink stamps to crack a four-place code. Read each clue and open the envelope in eight guesses."
+      "description": "Crack three to five stamps in order. Cross out colors and try the daily code or 20 logic puzzles."
     },
     "ja": {
       "title": "色の暗号",
-      "description": "6色のスタンプで4つの暗号を推理。手がかりを読み、8回以内に封筒を開けよう。"
+      "description": "6色の印で3〜5桁の暗号を解こう。日替わりの手紙と20問の推理に挑戦。"
     },
     "ko": {
       "title": "색 암호",
-      "description": "여섯 색 도장으로 네 자리 암호를 추리하세요. 단서를 모아 여덟 번 안에 봉투를 여세요."
+      "description": "여섯 색 도장으로 3~5자리 암호를 푸세요. 매일 새 편지와 추리 문제 20개가 기다려요."
     },
     "fr": {
       "title": "Code couleur",
-      "description": "Déchiffrez un code de quatre tampons en huit essais grâce aux indices de chaque rangée."
+      "description": "Déchiffrez trois à cinq tampons. Éliminez les couleurs et relevez le défi du jour ou 20 énigmes."
     },
     "de": {
       "title": "Farbcode",
-      "description": "Knacke mit sechs Farbstempeln einen vierstelligen Code. Acht Versuche und die Hinweise auf dem Bogen helfen dir."
+      "description": "Knacke Codes aus drei bis fünf Stempeln. Streiche Farben und löse den Tagescode oder 20 Rätsel."
     },
     "es": {
       "title": "Código de colores",
-      "description": "Descifra un código de cuatro sellos. Lee las pistas y abre el sobre en ocho intentos."
+      "description": "Descifra de tres a cinco sellos. Descarta colores y resuelve el código diario o 20 enigmas."
     },
     "pt-BR": {
       "title": "Código de cores",
-      "description": "Decifre um código de quatro carimbos. Leia as pistas e abra o envelope em oito tentativas."
+      "description": "Decifre de três a cinco carimbos. Elimine cores e resolva o código diário ou 20 enigmas."
     },
     "vi": {
       "title": "Mật mã màu",
-      "description": "Đập 3 đến 5 con tem theo thứ tự. Đánh dấu màu và thử mã ngày hoặc 20 câu đố logic."
+      "description": "Dùng sáu con dấu màu để tìm đúng chuỗi từ ba đến năm màu. Gạch bỏ màu không thể có, giải mật thư hằng ngày và thử 20 câu đố suy luận."
     },
     "tr": {
       "title": "Renk şifresi",
-      "description": "Üç ila beş pul sırayla kır. Renkleri çiz ve günlük kodu veya 20 mantık bulmacasını dene."
+      "description": "Altı renkli damgayla üç ila beş haneli diziyi bul. Olası olmayan renkleri ele, her gün yeni bir mesaj çöz ve 20 mantık sorusunu dene."
     },
     "id": {
       "title": "Kode Warna",
-      "description": "Merusak tiga sampai lima stamp dalam urutan. Memotong warna dan mencoba kode harian atau 20 teka-teki logika."
+      "description": "Gunakan enam stempel warna untuk menebak urutan tiga hingga lima warna. Coret warna yang mustahil, lalu coba pesan harian dan 20 teka-teki logika."
     },
     "zh-TW": {
       "title": "猜色密碼",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Цветовой код",
-      "description": "Разбить три-пять марок в порядке. Вычеркните цвета и попробуйте ежедневный код или 20 логических головоломок."
+      "description": "Составьте ряд из трёх, четырёх или пяти штампов, выбирая из шести цветов. Вычёркивайте лишние цвета, решайте задачу дня и 20 задач на логику."
     },
     "it": {
       "title": "Codice a colori",
-      "description": "Rompi da tre a cinque francobolli in ordine. Sbarra i colori e prova il codice giornaliero o 20 puzzle logici."
+      "description": "Usa sei timbri colorati per indovinare una sequenza da tre a cinque colori. Scarta i colori impossibili e prova il messaggio del giorno e 20 sfide di logica."
     }
   }
 }

@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="cozy-cat-quilt.title">给猫盖被子</title>
-<script src="../../game-loader.js?v=1" data-scripts="6"></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="7"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=460fe525a91f">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <symbol id="backIcon" viewBox="0 0 32 32"><path d="M14 7 4 16l10 9M5 16q10-1 22 0"/></symbol>
@@ -34,7 +34,7 @@
     <div aria-live="polite"><svg><use href="#sleep"/></svg><span id="count"></span></div>
   </section>
   <div id="stage">
-    <canvas id="bed" width="640" height="740" data-i18n-label="cozy-cat-quilt.how" aria-describedby="hint"></canvas>
+    <canvas id="bed" data-drag-input="pointer" width="640" height="740" data-i18n-label="cozy-cat-quilt.how" aria-describedby="hint"></canvas>
   </div>
   <div class="note">
     <div id="modes">
@@ -65,11 +65,11 @@
   </div>
   <div id="content"></div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="./words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="./words.js?v=8147fc43b988"></script>
 <script src="./quilt.js"></script>
 <script src="./watch.js"></script>
 <script src="./art.js"></script>
-<script src="./play.js"></script>
+<script src="./play.js?v=9fec024bd35d"></script>
 </body>
 </html>

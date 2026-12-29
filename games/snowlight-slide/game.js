@@ -9,19 +9,36 @@ function getLevel(key){
  return null;
 }
 function validSession(v,l){return v&&Number.isInteger(v.hints)&&v.hints>=0&&v.hints<=10000&&!!E.replay(E.prepare(l),v.actions);}
+if(!window.BooplandProgress||!window.BooplandBook)return;
+const progress=window.BooplandBook({pages:['sessions'],merge(next,other){
+ if(next.current.startsWith('d:')&&other.current==='d:'+today())next.current=other.current;
+ for(const [k,v] of Object.entries(other.records||{})){
+  const l=getLevel(k),prev=next.records[k];
+  if(!l||!validSession(v,l)||!E.won(E.prepare(l),E.replay(E.prepare(l),v.actions).s))continue;
+  const stars=E.stars(v.actions.length,v.hints,l.par),old=prev?E.stars(prev.actions.length,prev.hints,l.par):0;
+  if(!prev||stars>old||(stars===old&&v.actions.length<prev.actions.length))next.records[k]=v;
+ }
+ trimDaily(next);
+}});
+function readBook(){
+ if(storageNote==='storage')return;
 try{
- const raw=(window.BooplandFeed?.storage ?? localStorage).getItem(KEY);
+ const raw=progress.getItem(KEY);
  if(raw){const data=JSON.parse(raw);if(data?.version!==1||!getLevel(data.current)||!data.sessions||!data.records||Array.isArray(data.sessions)||Array.isArray(data.records))throw Error('save');
   for(const [k,v] of Object.entries(data.sessions)){const l=getLevel(k);if(!l||!validSession(v,l))throw Error('session');}
   for(const [k,v] of Object.entries(data.records)){const l=getLevel(k);if(!l||!validSession(v,l)||!E.won(E.prepare(l),E.replay(E.prepare(l),v.actions).s))throw Error('record');}
   if(Object.keys(data.sessions).length>180||Object.keys(data.records).length>180)throw Error('size');save=data;
- }
+ }else save={version:1,current:'c:0',sessions:{},records:{}};
 }catch(e){storageNote=e instanceof SyntaxError||e.message==='save'||e.message==='session'||e.message==='record'||e.message==='size'?'corrupt':'storage';}
-function persist(){
- save.current=id;save.sessions[id]={actions:session.actions.slice(),hints:session.hints};
+}
+readBook();
+function trimDaily(save){
  // Retain every campaign garden and the latest 84 daily dates.
  for(const collection of [save.sessions,save.records]){const d=Object.keys(collection).filter(k=>k.startsWith('d:')).sort();for(const k of d.slice(0,-84))delete collection[k];}
- try{(window.BooplandFeed?.storage ?? localStorage).setItem(KEY,JSON.stringify(save));}catch{storageNote='storage';}
+ }
+function persist(){
+ save.current=id;save.sessions[id]={actions:session.actions.slice(),hints:session.hints};trimDaily(save);
+ try{progress.setItem(KEY,JSON.stringify(save));if(storageNote==='storage')storageNote='';}catch{storageNote='storage';}
  $('save-note').textContent=storageNote?t(storageNote):'';
 }
 function point(p){const c=544/level.n;return{x:68+(p%level.n+.5)*c,y:70+(Math.floor(p/level.n)+.5)*c};}
@@ -111,9 +128,10 @@ function refresh(visibleMask=state.mask){
  $('endpoints').innerHTML=moves.map(m=>endpoint(shared?m.path[0].p:m.p,m.d)).join('');
  const q=point(state.p);penguinAt(q.x,q.y);clearPreview();$('save-note').textContent=storageNote?t(storageNote):'';
 }
-function load(key,restart=false){
+function load(key,restart=false,initial=false){
+ if(!initial&&!restart)readBook();
  const next=getLevel(key);if(!next)return;stopAnimation();id=key;level=next;board=E.prepare(level);session=!restart&&save.sessions[id]?{actions:save.sessions[id].actions.slice(),hints:save.sessions[id].hints}:{actions:[],hints:0};
- const replay=E.replay(board,session.actions);state=replay.s;history=replay.history;hinted=null;lastTrace=[];drawGarden();refresh();defaultStatus();persist();
+ const replay=E.replay(board,session.actions);state=replay.s;history=replay.history;hinted=null;lastTrace=[];drawGarden();refresh();defaultStatus();if(!initial)persist();
 }
 function recordWin(){const prev=save.records[id],stars=E.stars(session.actions.length,session.hints,level.par),old=prev?E.stars(prev.actions.length,prev.hints,level.par):0;if(!prev||stars>old||(stars===old&&session.actions.length<prev.actions.length))save.records[id]={actions:session.actions.slice(),hints:session.hints};persist();}
 function animate(from,next,dir){
@@ -174,11 +192,11 @@ function show(kind,title,html,buttons=[]){
  stopAnimation();if($('penguin')){const q=point(state.p);penguinAt(q.x,q.y);}if(!$('dialog').open)lastFocus=document.activeElement;
  dialogKind=kind;$('dialog').dataset.kind=kind;$('dialog-title').textContent=t(title);$('dialog-body').innerHTML=html;$('dialog-actions').replaceChildren();
  for(const [label,action,primary,buttonId] of buttons){const b=document.createElement('button');b.textContent=t(label);if(primary)b.className='primary';if(buttonId)b.id=buttonId;b.onclick=action;$('dialog-actions').append(b);}
- if(!$('dialog').open){$('dialog').showModal();$('dialog').scrollTop=0;}$('close').focus({preventScroll:true});
+ if(!$('dialog').open){$('dialog').showModal();$('dialog').querySelector('.reading').scrollTop=0;}$('close').focus({preventScroll:true});
 }
 function help(){show('help','help',`<p>${t('goal')}</p>`+[['glide','ruleSlide'],['snow','ruleSnow'],['cave','ruleCave']].map(([art,k])=>`<div class="help-row"><svg viewBox="0 0 80 90" aria-hidden="true">${A.use(art,0,0,80,90)}</svg><p>${t(k)}</p></div>`).join('')+`<p>${t('ruleHint')}</p><p>${t('medals')}</p><p>${t('ruleSave')}</p><p class="quiet">${t('keys')}</p>`,[['play',closeDialog,true]]);}
 function restart(){show('restart','restart',`<p>${t('restartAsk')}</p>`,[['cancel',closeDialog,false],['restart',()=>{closeDialog();load(id,true);},true,'confirm-restart']]);}
-function journey(chapter=level.chapter){
+function journey(chapter=level.chapter){readBook();
  book=chapter;const total=Object.keys(save.records).filter(k=>k.startsWith('c:')).length;
  const tabs=Array.from({length:6},(_,n)=>`<button data-book="${n}" class="${book===n?'active':''}" aria-label="${t('book'+n)}" aria-pressed="${book===n}">${['I','II','III','IV','V','VI'][n]}</button>`).join('');
  const cells=DATA.levels.map((l,i)=>{if(l.chapter!==book)return '';const r=save.records['c:'+i],stars=r?E.stars(r.actions.length,r.hints,l.par):0;if(onlyMissing&&stars===3)return '';return `<button data-level="${i}" class="${id==='c:'+i?'current':''}" aria-label="${i+1} · ${stars}/3"><span>${String(i+1).padStart(2,'0')}</span><small>${'✦'.repeat(stars)+'·'.repeat(3-stars)}</small></button>`;}).join('');
@@ -188,27 +206,33 @@ function journey(chapter=level.chapter){
  $('only-missing').onchange=e=>{onlyMissing=e.target.checked;journey(book);};$('daily').onclick=()=>{closeDialog();load('d:'+today());};
 }
 function win(){
- if(!E.won(board,state))return;const stars=E.stars(session.actions.length,session.hints,level.par),all=DATA.levels.every((_,i)=>save.records['c:'+i]),bookDone=DATA.levels.every((l,i)=>l.chapter!==level.chapter||save.records['c:'+i]);
+ if(!E.won(board,state))return;const stars=E.stars(session.actions.length,session.hints,level.par),campaign=id.startsWith('c:'),all=campaign&&DATA.levels.every((_,i)=>save.records['c:'+i]),bookDone=campaign&&DATA.levels.every((l,i)=>l.chapter!==level.chapter||save.records['c:'+i]);
  const winArt=`<svg class="win-art" viewBox="0 0 320 136" aria-hidden="true">${A.vignette(true)}</svg>`;
  const buttons=[['view',closeDialog,false,'view-board'],[id.startsWith('d:')?'journey':Number(id.slice(2))===71?'journey':'next',()=>{const current=id;closeDialog();if(current.startsWith('d:')||Number(current.slice(2))===71)journey();else load('c:'+(Number(current.slice(2))+1));},true,'next']];
  show('win',all?'allWin':'win',winArt+`<div class="win-copy"><div class="win-stars" aria-label="${stars} / 3">${[1,2,3].map(n=>`<img src="assets/winter/star.webp" alt="" class="${n>stars?'unearned':''}">`).join('')}</div><p class="win-number">${t('winLine',{moves:session.actions.length,par:level.par})}</p>${bookDone?`<p>${t('bookDone')}</p>`:''}<p class="quiet">${t('medals')}</p><button id="win-replay">${t('replay')}</button></div>`,buttons);
  $('win-replay').onclick=()=>{closeDialog();load(id,true);};
 }
-let gesture=null,suppressClick=false;
-$('board').addEventListener('pointerdown',e=>{if(e.button!==0)return;gesture={x:e.clientX,y:e.clientY,id:e.pointerId,dir:e.target.closest('[data-dir]')?.dataset.dir};$('board').setPointerCapture(e.pointerId);});
-$('board').addEventListener('pointerup',e=>{if(!gesture||e.pointerId!==gesture.id)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y,dir=gesture.dir;gesture=null;suppressClick=true;if(Math.hypot(dx,dy)>22)move(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0));else if(dir!==undefined)move(Number(dir));setTimeout(()=>suppressClick=false,50);});
-$('board').addEventListener('pointercancel',()=>gesture=null);
-$('board').addEventListener('click',e=>{if(suppressClick)return;const item=e.target.closest('[data-dir]');if(item)move(Number(item.dataset.dir));});
+let gesture=null,handledPointer=null;
+$('board').addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||gesture)return;gesture={x:e.clientX,y:e.clientY,id:e.pointerId,dir:e.target.closest('[data-dir]')?.dataset.dir};$('board').setPointerCapture(e.pointerId);});
+$('board').addEventListener('pointerup',e=>{if(!gesture||e.pointerId!==gesture.id)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y,dir=gesture.dir;gesture=null;handledPointer=e.pointerId;if(Math.hypot(dx,dy)>22)move(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0));else if(dir!==undefined)move(Number(dir));});
+$('board').addEventListener('pointercancel',e=>{if(e.pointerId===gesture?.id)gesture=null;});
+$('board').addEventListener('click',e=>{const item=e.target.closest('[data-dir]');if(item)move(Number(item.dataset.dir));});
 $('board').addEventListener('pointerover',e=>{const item=e.target.closest('[data-dir]');if(e.pointerType==='touch')return;if(item)preview(Number(item.dataset.dir));else clearPreview();});$('board').addEventListener('pointerleave',clearPreview);
 $('undo').onclick=undo;$('hint').onclick=hint;$('restart').onclick=restart;$('help').onclick=help;$('journey').onclick=()=>journey();$('close').onclick=closeDialog;
 $('dialog').addEventListener('cancel',()=>{dialogKind='';});
 // Activate touch buttons on a completed tap. This avoids delayed/suppressed
 // compatibility clicks after a board swipe, while cancelling scroll gestures.
-let controlTap=null,touchClickGuard=0;
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(e.pointerType==='touch'&&b&&!b.disabled)controlTap={b,id:e.pointerId,x:e.clientX,y:e.clientY};});
+// A synthetic mouse click from WebKit has no fresh pointerdown to reset the guard.
+let controlTap=null;
+document.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary)return;
+  handledPointer=null;
+ const b=e.target.closest('button');
+ controlTap=e.pointerType==='touch'&&e.isPrimary&&b&&!b.disabled?{b,id:e.pointerId,x:e.clientX,y:e.clientY}:null;
+});
 document.addEventListener('pointercancel',()=>controlTap=null);
-document.addEventListener('pointerup',e=>{const tap=controlTap;controlTap=null;if(!tap||tap.id!==e.pointerId||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>14||!tap.b.isConnected||tap.b.disabled)return;e.preventDefault();touchClickGuard=performance.now()+650;tap.b.click();});
-document.addEventListener('click',e=>{if(e.isTrusted&&(e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents)&&performance.now()<touchClickGuard){e.preventDefault();e.stopImmediatePropagation();}},true);
+document.addEventListener('pointerup',e=>{const tap=controlTap;controlTap=null;if(!tap||tap.id!==e.pointerId||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>14||!tap.b.isConnected||tap.b.disabled)return;e.preventDefault();handledPointer=e.pointerId;tap.b.click();});
+document.addEventListener('click',e=>{if(e.isTrusted&&e.detail>0&&handledPointer!==null&&(!e.pointerId || e.pointerId === handledPointer || e.pointerType === 'mouse' || e.sourceCapabilities?.firesTouchEvents)){handledPointer=null;e.preventDefault();e.stopImmediatePropagation();}},true);
 window.addEventListener('keydown',e=>{
  if($('dialog').open||e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
  const d={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3,w:0,d:1,s:2,a:3}[e.key];
@@ -216,9 +240,9 @@ window.addEventListener('keydown',e=>{
  if(e.repeat)return;const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();undo();}if(k==='h'){e.preventDefault();hint();}if(k==='r'){e.preventDefault();restart();}
 });
 window.addEventListener('boopland:languagechange',()=>{refresh();if(hinted)say('hintLine',{dir:t(dirKeys[hinted.dir]),n:hinted.remaining});else defaultStatus();if(dialogKind==='help')help();if(dialogKind==='journey')journey(book);if(dialogKind==='win')win();if(dialogKind==='restart')restart();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAnimation();const q=point(state.p);penguinAt(q.x,q.y);persist();}else if(E.won(board,state)&&!$('dialog').open)win();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAnimation();const q=point(state.p);penguinAt(q.x,q.y);}else if(E.won(board,state)&&!$('dialog').open)win();});
 document.querySelector('.vignette').innerHTML=A.vignette();
-load(window.BooplandFeed ? 'c:' + window.BooplandFeed.pick(DATA.levels.length) : save.current);if(session.actions.length&&!E.won(board,state))say('restored');if(E.won(board,state))winTimer=setTimeout(win,150);
+load(window.BooplandFeed ? 'c:' + window.BooplandFeed.pick(DATA.levels.length) : save.current,false,true);if(session.actions.length&&!E.won(board,state))say('restored');if(E.won(board,state))winTimer=setTimeout(win,150);
 // Read-only diagnostics: tests still use browser keyboard, pointer and touch input.
 Object.defineProperty(window,'SnowlightGame',{value:Object.freeze({snapshot:()=>JSON.parse(JSON.stringify({id,p:state.p,mask:state.mask,actions:session.actions,hints:session.hints,won:E.won(board,state),dialog:dialogKind,records:save.records}))})});
 })();

@@ -1,0 +1,134 @@
+/* Keep the title and collection controls outside the scrolling artwork. */
+#dialog:has(#sheet > .gallery) #sheet {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(88vh - 2px);
+  max-height: calc(88dvh - 2px);
+}
+#sheet:has(> .gallery) > :not(.gallery) {
+  flex: none;
+}
+#sheet > .gallery {
+  align-content: start;
+  grid-auto-rows: max-content;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 4px;
+  scroll-padding: 4px;
+}
+#sheet > .gallery button {
+  min-width: 0;
+  min-height: max-content;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+#sheet:has(> img, > .stars) > .row:not(:first-child) {
+  align-items: stretch;
+}
+#sheet:has(> img, > .stars) > .row:not(:first-child) button {
+  flex-basis: min-content;
+  overflow-wrap: break-word;
+}
+@media (max-width: 420px), (max-height: 640px) {
+  #dialog:has(#sheet > :is(.gallery, img, .stars)) {
+    max-height: 94vh;
+    max-height: 94dvh;
+  }
+  #dialog:has(#sheet > .gallery) #sheet {
+    max-height: calc(94vh - 2px);
+    max-height: calc(94dvh - 2px);
+  }
+  #sheet:has(> :is(.gallery, img, .stars)) {
+    padding: 10px 13px 12px;
+    gap: 8px;
+  }
+  #sheet:has(> :is(.gallery, img, .stars)) h2 {
+    font-size: 21px;
+    text-wrap: balance;
+  }
+  #sheet:has(> :is(.gallery, img, .stars)) p {
+    line-height: 1.45;
+    font-size: 15px;
+  }
+  #sheet:has(> :is(.gallery, img, .stars)) button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 420px) and (max-height: 640px) {
+  #sheet:has(> img):has(> p) > img {
+    width: min(100%, 25vh);
+  }
+}
+@media (min-width: 470px) and (max-height: 510px) {
+  #dialog:has(#sheet > :is(.gallery, img, .stars)) {
+    width: min(610px, 94vw);
+  }
+  #sheet:has(> :is(.gallery, img, .stars)) {
+    padding-block: 7px 10px;
+    gap: 6px 13px;
+  }
+  #sheet > .gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #sheet:has(> img) {
+    grid-template-columns: minmax(0, 1.36fr) repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto repeat(4, min-content);
+    align-items: center;
+  }
+  #sheet:has(> img) > img {
+    grid-area: 2 / 1 / -1 / 2;
+    width: min(100%, 62vh);
+    max-height: 62vh;
+    object-fit: contain;
+  }
+  #sheet:has(> img) > .row:first-child {
+    grid-column: 1 / -1;
+  }
+  #sheet:has(> img) > :not(img, :first-child) {
+    grid-column: 2 / -1;
+  }
+  #sheet:has(> img, > .stars) > .row:not(:first-child) button {
+    font-size: 15px;
+  }
+  #sheet:has(> #revise) > button:not(:last-child) {
+    grid-column: auto;
+    height: 100%;
+  }
+  #sheet:has(> img, > .stars) > p {
+    max-height: max(56px, 94dvh - 228px);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Reserve space for the longest word of a command. */
+#extras { flex-wrap: wrap; }
+#extras button {
+  flex-basis: auto;
+  min-width: min-content;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+#extras:has(> button:nth-child(4)) button { padding-inline: 3px; }
+@media (max-width: 400px) {
+  #extras { gap: 5px; }
+  #extras button { padding-inline: 5px; font-size: 14px; }
+  #extras:has(> button:nth-child(4)) button { font-size: 13px; }
+}
+@media (max-width: 360px) {
+  header { gap: 4px; }
+  header h1:is(:lang(de), :lang(ru)) { font-size: min(16px, 4.65vw); }
+}
+@media (max-height: 525px) and (min-aspect-ratio: 6/5) {
+  main { grid-template-columns: minmax(0, 1fr) clamp(264px, 40vw, 315px); }
+  #bar #branch { max-width: 47%; overflow-wrap: normal; }
+  #extras button { padding-inline: 3px; }
+}
+@media (min-width: 401px) and (min-height: 526px) and (min-aspect-ratio: 6/5) {
+  main { grid-template-columns: minmax(0, 1fr) clamp(276px, 33vw, 335px); }
+  #extras { gap: 6px; }
+  #extras:has(> button:nth-child(4)) button { font-size: 14px; }
+}

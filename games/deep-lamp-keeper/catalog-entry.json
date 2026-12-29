@@ -13,11 +13,11 @@
     "de": { "title": "Hüter des Tiefenlichts", "description": "Erkunde drei zufällige Minen, trage Erz heim, verbessere deinen Leuchtturm und berge Relikte zwischen nächtlichen Angriffen." },
     "es": { "title": "Guardián de la luz profunda", "description": "Explora tres minas cambiantes, lleva mineral al faro para mejorarlo, repele ataques nocturnos y recupera reliquias." },
     "pt-BR": { "title": "Guardião da luz profunda", "description": "Explore três minas variáveis, leve minério ao farol para melhorá-lo, resista aos ataques noturnos e recupere relíquias." },
-    "vi": {"title":"Người giữ đèn ngầm","description":"Khám phá ba mỏ chuyển động, mang quặng về nhà để nâng cấp đèn của bạn, đẩy lùi các cuộc tấn công ban đêm và lấy lại những di vật bị mất."},
-    "tr": {"title":"Yeraltı fenercisi","description":"Üç değişen maden keşfedin, lambanızı geliştirmek için maden taşıyın, gece baskınlarını geri püskürtün ve kayıp kalıntıları geri getirin."},
-    "id": {"title":"Penjaga Pelita","description":"Menjelajahi tiga tambang yang bergerak, membawa bijih rumah untuk meningkatkan lampu Anda, menekan serangan malam dan mendapatkan kembali peninggalan yang hilang."},
+    "vi": {"title":"Người giữ đèn ngầm","description":"Xuống ba khu mỏ ngẫu nhiên, mang quặng về nâng cấp tháp đèn, đẩy lùi các cuộc tấn công ban đêm và tìm lại di vật."},
+    "tr": {"title":"Yeraltı fenercisi","description":"Rastgele oluşan üç madene in. Cevheri taşı, fener kulesini geliştir, gece saldırılarını savuştur ve kalıntıları bul."},
+    "id": {"title":"Penjaga Pelita","description":"Jelajahi tiga tambang acak. Bawa pulang bijih untuk meningkatkan menara suar, halau serangan malam dan temukan relik."},
     "zh-TW": {"title":"地底守燈人","description":"深入三片隨機礦區，背礦歸來升級燈塔，親手擊退夜襲並找回遺物。"},
-    "ru": {"title":"Хранитель фонаря","description":"Исследуйте три перемещающихся шахты, перевозите руду домой, чтобы улучшить свой светильник, отбивайте ночные набеги и восстанавливайте потерянные реликвии."},
-    "it": {"title":"Custode della luce","description":"Esplora tre miniere, porta minerali a casa per potenziare la tua lampada, respingi le incursioni notturne e recupera le reliquie perdute."}
+    "ru": {"title":"Хранитель фонаря","description":"Спускайтесь в три случайные шахты. Добывайте руду, улучшайте маяк, отбивайте ночные атаки и возвращайте реликвии."},
+    "it": {"title":"Custode della luce","description":"Esplora tre miniere casuali. Riporta il minerale per migliorare il faro, respingi gli assalti notturni e recupera le reliquie."}
   }
 }

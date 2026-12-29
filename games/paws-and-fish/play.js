@@ -9,9 +9,21 @@
   const key = 'boopland.paws-and-fish.v1';
   const valid = (v,max=1e8) => Number.isInteger(v) && v>=0 && v<=max;
   const dice = n => Math.floor(Math.random()*n);
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    merge(next, other, before) {
+      if (other.v !== 1) return;
+      if (valid(other.best)) next.best = Math.max(next.best,other.best);
+      if (valid(other.cups)) next.cups = other.cups + Math.max(0,next.cups - (before.cups || 0));
+      for (const k of ['wins','food']) if (valid(other[k])) next[k] |= other[k];
+      for (const k of modes) {
+        if (other.slots?.[k] && JSON.stringify(next.slots[k]) === JSON.stringify(before.slots?.[k]))
+          next.slots[k] = other.slots[k];
+      }
+    }
+  });
   function read() {
     let d;
-    try { d=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)); } catch {}
+    try { d=JSON.parse(tabSave.getItem(key)); } catch {}
     const s={v:1,mode:'solo',best:0,cups:0,wins:0,food:0,sound:true,slots:{}};
     if (!d || d.v!==1) return s;
     if(modes.includes(d.mode)) s.mode=d.mode;
@@ -27,8 +39,8 @@
     }
     return s;
   }
-  function save() {
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(book)); } catch {}
+  function save(setting) {
+    try { tabSave.setItem(key,JSON.stringify(book),setting); } catch {}
   }
   function fresh(mode,id=0,level=0) {
     if(mode==='cup') id=level;
@@ -36,8 +48,8 @@
     return {id,level,turn:level%2,score:[0,0],rare:1+dice(2),snack:1+dice(3)};
   }
   const book=read();
-  let g,slot,mode,duo,food,overlay='',audio,clock=0,previous=0,acc=0;
-  const buttons=[new Set(),new Set()];
+  let g,slot,mode,duo,food,overlay='',audio,clock=0,previous=0,acc=0,originFocus;
+  const buttons=[new Set(),new Set()],pointers=new Map();
   function effects(type) {
     if(!audio || !book.sound || document.hidden || audio.state!=='running') return;
     // Short filtered noise only: cloth, contact, paper rustle.
@@ -56,16 +68,18 @@
     source.connect(filter).connect(audio.destination);
     source.start();
   }
-  function unlock() {
-    if(!book.sound) return;
+  async function unlock() {
+    if(!book.sound || !window.AudioContext) return;
     try {
       audio ||= new AudioContext();
-      if(audio.state==='suspended') audio.resume().catch(()=>{});
+      if(audio.state==='suspended') await audio.resume();
     } catch {}
   }
   function clear() {
+    pointers.clear();
     buttons.forEach((set,i)=>{
       set.clear();
+      pads[i].classList.remove('pressed');
       // Freeze the rival's current motion. Only human fingers and keys go up.
       if (g && (i===0 || duo)) g.press(i,false);
     });
@@ -89,7 +103,7 @@
     $('choose').disabled=mode!=='solo';
     for(const button of nav.children) button.setAttribute('aria-pressed',button.dataset.mode===mode);
     save();
-    update();
+    update();wake();
   }
   function again() {
     const advance=g.winner===0 && ((mode==='cup' && slot.level<8) || mode==='run');
@@ -195,6 +209,7 @@
     return el;
   }
   function show(which) {
+    if(!overlay) originFocus=document.activeElement;
     clear(); overlay=which;
     $('overlay').hidden=false;
     $('game').inert=true;
@@ -250,9 +265,10 @@
   }
   function close() {
     overlay=''; $('overlay').hidden=true; $('game').inert=false;
+    originFocus?.focus({preventScroll:true});
     if(book.sound && audio?.state==='suspended') unlock();
     previous=0; acc=0;
-    update();
+    update();wake();
   }
   function interrupt() {
     clear();
@@ -274,9 +290,8 @@
       if(!held.delete(token)) return;
       if(!held.size) g.press(i,false);
     }
-    update();
+    update();wake();
   }
-  const pointers=new Map();
   for(const el of [...pads,$('stage')]) {
     el.addEventListener('contextmenu',e=>e.preventDefault());
     el.addEventListener('pointerdown',e=>{
@@ -298,14 +313,15 @@
     }
   }
   function keyboard(e) {
-    if(e.altKey||e.ctrlKey||e.metaKey) return;
     const down=e.type==='keydown';
+    if(down&&(e.altKey||e.ctrlKey||e.metaKey)) return;
     if(e.code==='Escape' && down && !e.repeat) {
       overlay?close():show('pause');return;
     }
     if(overlay) return;
     const i=duo?(e.code==='KeyA'?0:e.code==='KeyL'?1:-1):e.code==='Space'?0:-1;
-    if(i===-1) return;
+    if(i===-1 || (!down&&!buttons[i].has(e.code))) return;
+    if(down&&e.code==='Space'&&e.target.closest?.('button:not(.pad),a')) return;
     e.preventDefault();
     if(!e.repeat) edge(i,e.code,down);
   }
@@ -318,8 +334,8 @@
   $('close').onclick=close;
   $('sound').onclick=()=>{
     book.sound=!book.sound;
-    if(book.sound) {unlock();effects('tap')}
-    save();update();
+    if(book.sound) unlock().then(()=>effects('tap'));
+    save('sound');update();
   };
   window.addEventListener('boopland:languagechange',()=>{update(); if(overlay) show(overlay)});
   window.addEventListener('blur',interrupt);
@@ -333,14 +349,20 @@
     if(document.hidden) {
       interrupt();
       audio?.suspend().catch(()=>{});
-    }
+    } else wake();
   });
   function paint() {
     PawsArt.scene($('stage').firstElementChild,g,slot.id,food,clock,mode==='cup' && slot.level===8 && g.done && g.winner===0);
   }
-  let lastDraw=0;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let raf=0,idle=0;
+  function wake(){
+    clearTimeout(idle);
+    if(!raf&&!overlay&&!document.hidden)raf=requestAnimationFrame(loop);
+  }
+  reduced.addEventListener('change',wake);
   function loop(now) {
-    requestAnimationFrame(loop);
+    raf=0;
     if(overlay||document.hidden) return;
     const elapsed=previous?Math.min(.1,(now-previous)*.001):0;
     previous=now;clock+=elapsed;
@@ -355,13 +377,14 @@
       for(const effect of g.fx) effects(effect);
       g.fx.length=0;
       update();
-    } else if(now-lastDraw<42) return;
-    lastDraw=now;
+    }
     paint();
+    if(g.phase!=='ready'&&(!g.done||g.age<2))wake();
+    else if(!reduced.matches)idle=setTimeout(wake,42);
+    else previous=0;
   }
   if (window.BooplandFeed) start('solo',fresh('solo',window.BooplandFeed.pick(9)));
   else start(book.mode);
   paint();
-  requestAnimationFrame(loop);
 })();
 

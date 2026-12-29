@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#f5f3eb">
   <meta name="description" content="跟着行列数字，一格一格画出小日子。48 幅数织、每日窗花和自由画室。" data-i18n-content="nonogram.description">
   <title data-i18n="nonogram.pageTitle">铅笔数织 · Boopland</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="6"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="7"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=6dc38db021ae">
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
     <symbol id="i-pencil" viewBox="0 0 28 28"><path d="m5 19 14-15q2-2 5 1t0 5L10 24l-7 2Zm0 0 5 5M18 5l6 5M7 21 21 7M4 23l2 2"/></symbol>
     <symbol id="i-cross" viewBox="0 0 28 28"><path d="m7 7 14 14M21 7 7 21m2-14 13 13M6 20 19 7"/></symbol>
@@ -72,7 +72,7 @@
 </svg>
 <span class="notebook-mark" aria-hidden="true">№ <b id="page-number">01</b></span></header>
         <div class="page-meta"><span id="puzzle-title"></span><span class="size-badge" id="puzzle-size">5 × 5</span><button class="timer" id="pause" data-i18n-title="nonogram.pause" data-i18n-label="nonogram.pause"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span id="time" data-i18n-label="nonogram.time">00:00</span><span aria-hidden="true">Ⅱ</span></button><button id="redo" data-i18n-title="nonogram.redo" data-i18n-label="nonogram.redo"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg></button></div>
-        <div class="board-space" id="board-space"><div class="board-frame" id="board-frame"><button id="zoom" data-i18n-label="nonogram.zoom" data-i18n-title="nonogram.zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></button><div id="column-clues" class="column-clues"></div><div id="row-clues" class="row-clues"></div><div id="board" class="board" role="grid" data-i18n-label="nonogram.board" aria-describedby="board-instructions"></div></div></div>
+        <div class="board-space" id="board-space"><div class="board-frame" id="board-frame"><button id="zoom" data-i18n-label="nonogram.zoom" data-i18n-title="nonogram.zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></button><div id="column-clues" data-drag-input="click" class="column-clues"></div><div id="row-clues" data-drag-input="click" class="row-clues"></div><div id="board" class="board" role="grid" data-i18n-label="nonogram.board" aria-describedby="board-instructions"></div></div></div>
         <footer class="notebook-footer"><div class="status-line"><span id="status" role="status" aria-live="polite"></span><span id="progress" class="progress"></span></div><div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div></footer>
       </section>
 
@@ -98,7 +98,7 @@
     <footer class="page-footer"><span data-i18n="nonogram.footer">不赶时间，慢慢显现。</span><span aria-hidden="true">a little pencil, a little play.</span></footer>
   </main>
 
-  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><h2 id="help-title" data-i18n="nonogram.helpTitle">数字里，藏着一幅画</h2><button class="icon-button" data-close data-i18n-label="nonogram.close">×</button></div><p data-i18n="nonogram.ruleGoal"></p><div class="help-example"><b>2 , 1 →</b><div class="example-line" aria-hidden="true"><i class="inked"></i><i class="inked"></i><i>×</i><i class="inked"></i><i>×</i></div></div><ol class="rules"><li data-i18n="nonogram.ruleGroups"></li><li data-i18n="nonogram.ruleOrder"></li><li data-i18n="nonogram.ruleCross"></li><li data-i18n="nonogram.ruleTools"></li><li data-i18n="nonogram.gestures"></li><li data-i18n="nonogram.ruleSave"></li></ol><p class="keyboard-note" data-i18n="nonogram.keyboard"></p><button class="primary" data-close data-i18n="nonogram.gotIt">落下第一笔</button></dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><h2 id="help-title" data-i18n="nonogram.helpTitle">数字里，藏着一幅画</h2><button class="icon-button" data-close data-i18n-label="nonogram.close">×</button></div><p data-i18n="nonogram.ruleGoal"></p><div class="help-example"><b>2 , 1 →</b><div class="example-line" aria-hidden="true"><i class="inked"></i><i class="inked"></i><i>×</i><i class="inked"></i><i>×</i></div></div><ol class="rules"><li data-i18n="nonogram.ruleGroups"></li><li data-i18n="nonogram.ruleOrder"></li><li data-i18n="nonogram.ruleCross"></li><li data-i18n="nonogram.ruleTools"></li><li data-i18n="nonogram.gestures"></li><li><span id="save-rule"></span> <span data-i18n="nonogram.switchPages"></span></li></ol><p class="keyboard-note" data-i18n="nonogram.keyboard"></p><button class="primary" data-close data-i18n="nonogram.gotIt">落下第一笔</button></dialog>
   <dialog id="pages-dialog" class="wide-dialog" aria-labelledby="pages-title"><div class="dialog-heading"><div><span class="eyebrow" data-i18n="nonogram.notebook">日常图案收集簿</span><h2 id="pages-title" data-i18n="nonogram.pagesTitle">48 幅，小小的日常</h2></div><button class="icon-button" data-close data-i18n-label="nonogram.close">×</button></div><p class="dialog-intro" data-i18n="nonogram.pagesCopy"></p><div id="jump"></div><div id="pages-list"></div></dialog>
   <dialog id="album-dialog" class="wide-dialog" aria-labelledby="album-title"><div class="dialog-heading"><div><span class="eyebrow" id="album-total"></span><h2 id="album-title" data-i18n="nonogram.albumTitle">我的日常图鉴</h2></div><button class="icon-button" data-close data-i18n-label="nonogram.close">×</button></div><p class="dialog-intro" data-i18n="nonogram.albumCopy"></p><div class="album-grid" id="album-grid"></div></dialog>
   <dialog id="restart-dialog" aria-labelledby="restart-title"><div class="dialog-heading"><h2 id="restart-title" data-i18n="nonogram.restartTitle">擦干净，再画一遍？</h2><button class="icon-button" data-close data-i18n-label="nonogram.close">×</button></div><p data-i18n="nonogram.restartCopy"></p><div class="dialog-actions"><button class="secondary" data-close data-i18n="nonogram.cancel">接着画</button><button class="primary" id="confirm-restart" data-i18n="nonogram.confirm">重新开始</button></div></dialog>
@@ -114,11 +114,12 @@
     <button id="png">PNG ↓</button></div>
     <p id="info" role="status"></p>
     <div class="dialog-actions"><button class="secondary" id="revisit" data-i18n="nonogram.inspect"></button><button class="primary" id="trial" data-i18n="nonogram.trial"></button><button class="primary" data-close data-i18n="nonogram.close"></button></div></dialog>
-  <script src="../../i18n.js"></script>
-  <script src="translations.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="translations.js?v=7cb3cc886a5a"></script>
   <script src="puzzles.js"></script>
   <script src="engine.js"></script>
-  <script src="studio.js"></script>
-  <script src="game.js?v=ab8c4da3212d"></script>
+  <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="studio.js?v=9c3fe97b6881"></script>
+  <script src="game.js?v=157a5039d164"></script>
 </body>
 </html>

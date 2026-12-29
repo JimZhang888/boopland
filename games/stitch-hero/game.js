@@ -1,5 +1,26 @@
 (() => {
 'use strict';
+  const localProgress = window.BooplandProgress({
+    settings:{speed:[1,2,4]},
+    merge(next, other, before) {
+      const prior=validate(other);
+      const medals=[...new Set([...prior.medals,...next.medals])];
+      const runs=Math.max(prior.runs,next.runs);
+      if (!resetting) {
+        // A reward changes the available deck. Keep its whole route, without
+        // transplanting spells from a different branch.
+        if (prior.runs>next.runs || (prior.runs===next.runs &&
+            (prior.cleared>next.cleared || (prior.cleared===next.cleared && prior.picks.filter(Boolean).length>next.picks.filter(Boolean).length)))) {
+          Object.assign(next,prior,{speed:next.speed});
+        } else if (prior.runs===next.runs && JSON.stringify(prior.picks)===JSON.stringify(next.picks)) {
+          for (const [id,draft] of Object.entries(prior.drafts)) {
+            if (+id!==next.level && JSON.stringify(next.drafts[id])===JSON.stringify(before.drafts?.[id])) next.drafts[id]=draft;
+          }
+        }
+      }
+      Object.assign(next,{runs,medals});
+    }
+  });
 /* One optional, medal-eligible illustration per route. Hex pairs encode
    left/right indices. The live combat engine never consults these examples. */
 const Patterns = { codes:["block","hit","first","gain","last","even","odd","any","pin","mend","maul","focus","kick","twins","fan"], banned:[null,null,"maul","hit","block","pin","focus","maul","pin","pin","maul","hit","gain","even","maul"], solutions:[["0819"],["081a"],["08196b","081b2d"],["08296a","082d3a"],["1a2b68","1a2b48"],["094c6a7b","0e293a6b","0c2a3b7d","0d3c4e59"],["084c5a79","08193e6a","08195a7d","081e2d3a"],["0b5c6879","0e384b69","083c5d7b","3e4b085d"],["095a6c7b","092a3e6c","0c2a3d79","0a3e4c5d"],["3a6b094c","095a6c7b","093b5e6a","092a3e6c","092a3c7d","0c2a3d79","092d3c5e","0c293e5d"],["1c6b0879","0b5c6879","093b5e68","0b195e68","2d083b79","2d083b79","192d083b","192d083b"],["082b6a79","082a697b","09385e6a","0b385e69","08293d7b","082d3a7b","08293b5d","093c5d4e"],["08196a7b","081b6c79","08192e6a","081b296a","081b2a7d","081b2c7d","081b2a5d","081b2c5d"],["08194c7b","09386c7b","093e6a4c","091e386c","08194c7b","09283c7d","08193b4c","091e2d3c"],["6b084c79","08192c7b","093b5e68","0b195e68","2d083b79","08192c7b","192d083b","08192c3b"]] };
@@ -10,41 +31,56 @@ const key='boopland:stitch-hero:1', thresholds=Object.keys(Dojo.rewards).map(Num
 const unlocked=i=>thresholds.filter(x=>x<=i);
 const fresh=()=>({v:1,level:0,cleared:0,picks:[],medals:[],drafts:{},speed:1,runs:0,won:false});
 const num=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
-let canSave=true, savedSnapshot='';
+let canSave=true, savedSnapshot='', resetting=false;
 function load(){
   try{
-    const raw=(window.BooplandFeed?.storage??localStorage).getItem(key);
+    const raw=(window.BooplandFeed?.storage??localProgress).getItem(key);
     if(!raw)return fresh();
-    const a=JSON.parse(raw);
-    if(a.v!==1||!num(a.level,0,total-1)||!num(a.cleared,a.level,total)||!Array.isArray(a.picks)||
-        !Array.isArray(a.medals)||!num(a.runs,0,1e6)||!a.drafts) return fresh();
-    // A reward may be awaiting selection after a win.
-    let gates=unlocked(a.cleared);
-    if(a.picks.length===gates.length-1&&gates.at(-1)===a.cleared)gates.pop();
-    if(gates.length!==a.picks.length||gates.some((x,j)=>!Dojo.rewards[x].includes(a.picks[j]))||
-       unlocked(a.level).length>gates.length)return fresh();
-    const b={...fresh(),level:a.level,cleared:a.cleared,picks:a.picks,runs:a.runs,
-      medals:[...new Set(a.medals.filter(i=>num(i,2,total-1)))],speed:[1,2,4].includes(a.speed)?a.speed:1};
+    return validate(JSON.parse(raw));
+  }catch{canSave=false;return fresh()}
+}
+function validate(a){
+  try{
+    if(a?.v!==1)return fresh();
+    // Run totals and seals belong to the player, not a single deck.
+    const b=fresh();
+    if(num(a.runs,0,1e6))b.runs=a.runs;
+    if([1,2,4].includes(a.speed))b.speed=a.speed;
+    if(Array.isArray(a.medals))b.medals=[...new Set(a.medals.filter(i=>num(i,2,total-1)))];
+    if(!num(a.cleared,0,total))return b;
+    b.cleared=a.cleared;
+    const gates=unlocked(b.cleared);
+    // Missing rewards must be chosen by the player. A win can legitimately
+    // leave a reward pending until the player advances to the next fight.
+    const raw=Array.isArray(a.picks)?a.picks:[];
+    b.picks=gates.map((n,j)=>Dojo.rewards[n].includes(raw[j])?raw[j]:null);
+    while(b.picks.length && !b.picks.at(-1))b.picks.pop();
+    b.level=num(a.level,0,Math.min(b.cleared,total-1))?a.level:0;
+    const missing=gates.find((n,j)=>!b.picks[j]);
+    if(missing!=null)b.level=Math.min(b.level,missing-1);
     for(let i=0;i<total;i++){
-      const d=a.drafts[i], deck=Dojo.deck(i,a.picks.slice(0,unlocked(i).length));
+      // Hold later drafts until the player replaces a missing reward.
+      // Those fights cannot start before jump() resolves every choice.
+      const available=unlocked(i).flatMap((n,j)=>b.picks[j]?[b.picks[j]]:Dojo.rewards[n]);
+      const d=a.drafts?.[i], deck=Dojo.deck(i,available);
       if(Array.isArray(d)&&d.length===deck.size&&d.every(c=>Array.isArray(c)&&c.length===2&&
         (deck.when.includes(c[0])||c[0]==='')&&(deck.what.includes(c[1])||c[1]===''))&&
         [0,1].every(side=>{let halves=d.map(c=>c[side]).filter(Boolean);return new Set(halves).size===halves.length}))b.drafts[i]=d;
     }
-    if(a.won&&b.cleared>b.level&&b.drafts[b.level])
+    if(a.won && a.level===b.level && b.cleared>b.level && b.drafts[b.level])
       b.won=Dojo.battle(Dojo.foe(b.level),b.picks.slice(0,unlocked(b.level).length),b.drafts[b.level],false).win;
     return b;
-  }catch{canSave=false;return fresh()}
+  }catch{return fresh()}
 }
 let state=load(), i, foe, deck, picks, cards, undo=[], view='edit', dialog=null, tape=[], frame=0, timer, focusBack;
 let hintDepth=0, selected=0;
-function save(){
+function save(setting){
   state.level=i;
   state.drafts[i]=cards;
   state.won=view==='win';
   const json=JSON.stringify(state);
   if(json===savedSnapshot)return;
-  try{(window.BooplandFeed?.storage??localStorage).setItem(key,json);savedSnapshot=json;canSave=true}
+  try{(window.BooplandFeed?.storage??localProgress).setItem(key,json,setting);savedSnapshot=json;canSave=true}
   catch{canSave=false}
 }
 const firstDraft=()=>[['block',''],['hit','mend']];
@@ -237,9 +273,11 @@ function stitch(code){
   edit();
   $('cards').children[row].children[side].focus({preventScroll:true});
 }
-function needsGift(n){return Dojo.rewards[n]&&state.picks.length<unlocked(n).length}
+let destination;
+function needsGift(n){return !!Dojo.rewards[n]&&!state.picks[thresholds.indexOf(n)]}
 function jump(n){
-  if(needsGift(n)){open('gift',n);return}
+  const pending=unlocked(n).find(needsGift);
+  if(pending!=null){destination=n;open('gift',pending);return}
   enter(n);
 }
 function example(){
@@ -254,7 +292,7 @@ function open(kind,id=0){
   dialog=kind;selected=id;
   const sheet=$('sheet');
   sheet.className='';
-  let title=t(kind), body='';
+  let title='', body='';
   if(kind==='change'){
     const row=id>>1,side=id%2;
     title=(row+1)+' · '+t(side?'what':'when');
@@ -281,7 +319,7 @@ function open(kind,id=0){
     body='<div class="stops">'+Dojo.trials.map(([kind],n)=>
       '<button data-do="go" data-id="'+n+'" class="stop '+(n===i?'now':'')+'" '+(n>state.cleared?'disabled':'')+
       ' aria-label="'+(n+1)+' · '+t(kind)+'">'+Ink.figure(kind)+(n+1)+(state.medals.includes(n)?ico('medal'):n<state.cleared?ico('check'):'')+'</button>').join('')+'</div>'+
-      caption(t('record',{n:state.cleared,m:state.medals.length,r:state.runs}))+state.picks.map(c=>'<span class="badge">'+tag(c)+'</span>').join('')+
+      caption(t('record',{n:state.cleared,m:state.medals.length,r:state.runs}))+state.picks.filter(Boolean).map(c=>'<span class="badge">'+tag(c)+'</span>').join('')+
       '<div class="row">'+btn('reset','reset','restart','sub')+'</div>'+caption(canSave?t('saved'):t('unsaved'));
   }else if(kind==='mission'){
     title=t('bonus');
@@ -310,7 +348,7 @@ function open(kind,id=0){
   }else if(kind==='help'){
     body=['goal','how','order','limits','swapHelp','controls'].map((key,j)=>'<p><span class="datum">'+ico(['goal','block','hit','focus','book','step'][j])+' '+t(key)+'</span></p>').join('');
   }
-  sheet.innerHTML='<div class="dialogTop"><h2 id="dialogTitle">'+title+'</h2>'+btn('close','','close','dismiss','aria-label="'+t('ok')+'"')+'</div>'+body;
+  sheet.innerHTML='<div class="dialogTop"><h2 id="dialogTitle">'+(title||t(kind))+'</h2>'+btn('close','','close','dismiss','aria-label="'+t('ok')+'"')+'</div>'+body;
   $('veil').hidden=false;
   document.querySelector('main').inert=true;
   document.querySelector('header').inert=true;
@@ -333,11 +371,14 @@ function act(cmd,id,value){
     if(cmd==='detach'&&was==='change')stitch('');
     if(cmd==='go'&&was==='map'&&num(id,0,Math.min(total-1,state.cleared)))jump(id);
     if(cmd==='reward'&&was==='gift'&&needsGift(k)&&Dojo.rewards[k].includes(value)){
-      state.picks.push(value);enter(k);
+      state.picks[thresholds.indexOf(k)]=value;
+      state.drafts=validate(state).drafts;
+      jump(destination??k);
     }
     if(cmd==='new'&&was==='reset'){
       state={...fresh(),runs:state.runs,speed:state.speed,medals:state.medals};
-      enter(0);
+      resetting=true;
+      try{enter(0)}finally{resetting=false}
     }
     if(cmd==='reset'||cmd==='map')open(cmd);
     return;
@@ -345,7 +386,7 @@ function act(cmd,id,value){
   if(['help','map','beat','mission','hint','change'].includes(cmd))return open(cmd,id);
   if(cmd==='speed'){
     state.speed=state.speed===1?2:state.speed===2?4:1;
-    heading();save();schedule();
+    heading();save('speed');schedule();
   }
   if(cmd==='edit')edit();
   if(cmd==='undo'&&undo.length){cards=undo.pop();edit()}
@@ -384,9 +425,9 @@ window.addEventListener('keydown',ev=>{
     act(view==='play'?'pause':view==='pause'?'resume':view==='win'?'next':'fight');
   }
 });
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden&&view==='play')act('pause');
-});
+function pauseOnLeave(){if(view==='play')act('pause')}
+window.addEventListener('blur',pauseOnLeave);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOnLeave()});
 window.addEventListener('pagehide',save);
 window.addEventListener('boopland:languagechange',()=>{
   render();

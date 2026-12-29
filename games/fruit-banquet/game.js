@@ -242,6 +242,10 @@
     };
   };
   const creator = {
+    control(a, key, label) {
+      return [label('tile') + ' ' + (+key + 1) + ' · ' + label('fruit', a[key])];
+    },
+    metric: 'points',
     height: 245,
     open(code, strict) {
       if (/^D[012]{15}$/.test(code)) return [...code.slice(1)].map(Number);
@@ -255,7 +259,7 @@
     toggle: (a, i) => {
       a[i] = (a[i] + 1) % 3;
     },
-    check: (a) => (rules.choices(a, []).length ? 15 : 0),
+    check: (a) => rules.choices(a, [])[0]?.score || 0,
     draw: (a) =>
       loop(15, (i) => choice(i, plate(43 + (i % 5) * 78, 43 + Math.floor(i / 5) * 78, a[i], 1.29))),
   };

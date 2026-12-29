@@ -1,23 +1,23 @@
 {
   "title": "符号奇匣",
-  "description": "保留纸符、改变抽取概率，用二十种符号与十八件饰物织出连锁，完成十二段墨点配额。",
+  "description": "保留、换位，沿横排、纵列或相邻格织出连锁。收集支线星印，复盘同种子的十二段挑战。",
   "path": "./games/charm-reels/index.html",
   "category": "策略",
   "color": "#fff2df",
   "cover": "./games/charm-reels/cover-art-v2.webp",
   "locales": {
-    "en": {"title": "Charm Reels", "description": "Hold paper symbols and reshape the odds. Combine twenty symbols and eighteen charms to complete twelve ink quotas."},
-    "ja": {"title": "紙符のからくり箱", "description": "紙符を固定し、抽選確率を変えよう。20種の紙符と18種の飾りを組み合わせ、12章の墨点目標を達成。"},
-    "ko": {"title": "종이 부적 상자", "description": "종이 부적을 고정하고 추첨 확률을 바꾸세요. 부적 20종과 장식 18종을 연결해 열두 먹물 목표를 달성하세요."},
-    "fr": {"title": "La boîte aux charmes", "description": "Gardez vos symboles et façonnez les probabilités. Combinez vingt symboles et dix-huit charmes pour atteindre douze quotas d’encre."},
-    "de": {"title": "Die Zeichenkiste", "description": "Halte Papiersymbole und verändere die Chancen. Verbinde zwanzig Symbole und achtzehn Talismane für zwölf Tintenziele."},
-    "es": {"title": "La caja de amuletos", "description": "Conserva símbolos de papel y cambia las probabilidades. Combina veinte símbolos y dieciocho amuletos para cumplir doce cuotas de tinta."},
-    "pt-BR": {"title": "A caixa de amuletos", "description": "Segure símbolos de papel e mude as chances. Combine vinte símbolos e dezoito amuletos para cumprir doze metas de tinta."},
-    "vi": {"title":"Hộp bùa phép","description":"Giữ và trao đổi các ký hiệu để liên kết hàng, cột hoặc hàng xóm. Thu thập các ngôi sao và chơi lại tất cả mười hai chương với cùng một hạt giống."},
-    "tr": {"title":"Tılsım kutusu","description":"Satır, sütun veya komşuları bağlamak için simgeleri tut ve değiştir. Yıldızlar topla ve aynı tohum ile on iki bölümü tekrar oyna."},
-    "id": {"title":"Kotak Jimat","description":"Pegang dan tukar simbol untuk menghubungkan baris, kolom atau tetangga. Kumpulkan bintang dan mainkan kembali semua 12 bab dengan benih yang sama."},
+    "en": {"title": "Charm Reels", "description": "Hold and swap symbols to link rows, columns or neighbors. Collect stars and replay all twelve chapters with the same seed."},
+    "ja": {"title": "紙符のからくり箱", "description": "紙符を固定・交換し、横列・縦列・隣接で連動。星を集め、同じシードで全12章に再挑戦。"},
+    "ko": {"title": "종이 부적 상자", "description": "부적을 고정하고 바꿔 가로·세로·이웃 칸을 연결하세요. 별을 모으고 같은 시드로 12장에 다시 도전하세요."},
+    "fr": {"title": "La boîte aux charmes", "description": "Gardez et échangez les symboles pour relier lignes, colonnes ou voisins. Gagnez des étoiles et rejouez les douze chapitres avec la même graine."},
+    "de": {"title": "Die Zeichenkiste", "description": "Halte und tausche Zeichen für Reihen, Spalten oder Nachbarpaare. Sammle Sterne und spiele zwölf Kapitel mit demselben Seed erneut."},
+    "es": {"title": "La caja de amuletos", "description": "Reserva e intercambia símbolos para conectar filas, columnas o vecinos. Gana estrellas y repite los doce capítulos con la misma semilla."},
+    "pt-BR": {"title": "A caixa de amuletos", "description": "Guarde e troque símbolos para ligar linhas, colunas ou vizinhos. Ganhe estrelas e repita os doze capítulos com a mesma semente."},
+    "vi": {"title":"Hộp bùa phép","description":"Giữ và đổi chỗ các biểu tượng để tạo chuỗi ngang, dọc hoặc liền kề. Thu sao nhiệm vụ phụ rồi xem lại thử thách 12 chương với cùng mã."},
+    "tr": {"title":"Tılsım kutusu","description":"Simgeleri tut ve yerlerini değiştir. Satır, sütun ve komşu karelerde zincirler kur. Yan görev yıldızlarını topla ve aynı kodla 12 bölümü incele."},
+    "id": {"title":"Kotak Jimat","description":"Tahan dan tukar simbol untuk membuat rantai sebaris, sekolom, atau berdampingan. Raih bintang misi sampingan dan tinjau 12 bab dengan kode yang sama."},
     "zh-TW": {"title":"符號奇匣","description":"保留、換位，沿橫排、縱列或相鄰格織出連鎖。收集支線星印，覆盤同種子的十二段挑戰。"},
-    "ru": {"title":"Шкатулка чар","description":"Удерживайте и обменивайте символы, чтобы связать строки, столбцы или соседей. Собирать звезды и переиграть все двенадцать глав с тем же семенем."},
-    "it": {"title":"Scrigno di amuleti","description":"Tenere premuto e scambiare simboli per collegare righe, colonne o vicini. Raccogliere le stelle e rigiocare tutti i dodici capitoli con lo stesso seme."}
+    "ru": {"title":"Шкатулка чар","description":"Закрепляйте символы и меняйте их местами для цепочек в рядах, столбцах или соседних клетках. Собирайте звёзды и разбирайте путь из 12 глав по коду."},
+    "it": {"title":"Scrigno di amuleti","description":"Blocca e scambia simboli per creare catene su righe, colonne o caselle vicine. Raccogli le stelle degli obiettivi extra e rivedi i 12 capitoli con lo stesso codice."}
   }
 }

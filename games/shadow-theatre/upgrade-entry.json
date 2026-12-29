@@ -23,22 +23,22 @@
       "description": "Mova os bonecos, ajuste a luz e use duas hastes em 24 cenas de sombras."
     },
     "vi": {
-      "description": "Di chuyển con rối, điều chỉnh ánh sáng và cặp thanh trong 24 cảnh bóng tối."
+      "description": "Di chuyển con rối, chỉnh khoảng cách đèn và phối hợp hai cần điều khiển để diễn 24 màn múa rối bóng."
     },
     "tr": {
-      "description": "Kuklaları hareket ettirin, ışığı ayarlayın ve 24 gölge sahnesinde çubukları çiftleştirin."
+      "description": "Kuklaları sürükle, lambanın uzaklığını ayarla ve iki çubuğu birlikte kullanarak 24 gölge oyunu sahnele."
     },
     "id": {
-      "description": "Memindahkan boneka, mengatur cahaya dan pasangan batang di 24 adegan bayangan."
+      "description": "Geser boneka, atur jarak lampu dan gerakkan dua tangkai sekaligus untuk mementaskan 24 adegan teater bayangan."
     },
     "zh-TW": {
       "description": "拖影偶、調燈距，雙杆合演狐兔鬧燈、梁祝化蝶等二十四幕紙影戲。"
     },
     "ru": {
-      "description": "Перемещайте куклы, регулируйте свет и соединяйте стержни в 24 сценах теней."
+      "description": "Передвигайте кукол, меняйте расстояние до лампы и управляйте двумя тростями, чтобы разыграть 24 сцены театра теней."
     },
     "it": {
-      "description": "Muovi i burattini, regola la luce e accoppi le aste in 24 scene di ombre."
+      "description": "Sposta le marionette, regola la distanza della lampada e coordina le due aste per portare in scena 24 quadri del teatro delle ombre."
     }
   }
 }

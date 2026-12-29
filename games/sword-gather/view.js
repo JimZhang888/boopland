@@ -308,6 +308,12 @@ window.GatherView = function (board, meter) {
       line(path,'#9a7b526a',1.7,[1,7],-now*.008);
       circle(s.path[0],5,parchment,'#a68857',1.9);
     }
+    if(v.pending && v.origin && distance(v.origin,hero)>8) {
+      const tone=crash||f.reason==='lit'?vermilion:jade;
+      line([v.origin,hero],'#fffdf5c9',6);
+      line([v.origin,hero],tone,2.4,[6,5]);
+      circle(v.origin,7,parchment,tone,2.8);
+    }
     if(v.edit && s.d<v.edit.d) {
       const ghost=[hero], tail=v.edit.d-s.d;
       const interval=Math.max(5,tail/160);

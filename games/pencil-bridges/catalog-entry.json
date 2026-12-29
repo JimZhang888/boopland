@@ -35,15 +35,15 @@
     },
     "vi": {
       "title": "Nối cầu đảo",
-      "description": "Vẽ cầu đơn và cầu đôi trên 84 biểu đồ, thử một câu đố hàng ngày hoặc thử nghiệm riêng của bạn cho một giải pháp độc đáo."
+      "description": "Kéo để nối tất cả đảo bằng cầu đơn hoặc đôi. Thử 84 bản đồ và đề hằng ngày, hoặc tự tạo câu đố rồi kiểm tra xem có đúng một lời giải không."
     },
     "tr": {
       "title": "Ada köprüleri",
-      "description": "84 çizimde tek ve çift köprüler çizin, günlük bir bulmaca deneyelim veya eşsiz bir çözüm için kendimizi test edelim."
+      "description": "Adaları tek ve çift köprüler çizerek birleştir. 84 haritayı ve günlük soruyu çöz ya da kendi bulmacanı yapıp tek çözümü olup olmadığını denetle."
     },
     "id": {
       "title": "Jembatan Pulau",
-      "description": "Gambar jembatan tunggal dan ganda di 84 grafik, coba teka-teki sehari-hari atau uji sendiri untuk solusi unik."
+      "description": "Tarik jembatan tunggal atau ganda untuk menghubungkan semua pulau. Coba 84 peta dan tantangan harian, atau buat teka-teki dan periksa apakah solusinya tunggal."
     },
     "zh-TW": {
       "title": "小島連橋",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Мосты между островами",
-      "description": "Нарисуйте одиночные и двойные мосты на 84 картах, попробуйте ежедневную головоломку или проверьте собственное уникальное решение."
+      "description": "Соедините все острова одинарными и двойными мостами. Решайте 84 карты и задачу дня или создайте свою головоломку и проверьте, единственно ли решение."
     },
     "it": {
       "title": "Ponti tra isole",
-      "description": "Disegna ponti singoli e doppi su 84 tabelle, prova un puzzle giornaliero o prova il tuo per una soluzione unica."
+      "description": "Traccia ponti singoli e doppi per collegare le isole. Prova 84 mappe e la sfida del giorno, oppure crea uno schema e verifica che abbia una sola soluzione."
     }
   },
   "cover": "./games/pencil-bridges/cover-art-v2.webp"

@@ -274,3 +274,6 @@ main {
 @media(max-width:400px){
   .forecast .status-pill{max-width:98px;overflow-wrap:anywhere;line-height:1.05;font-size:11px}
 }
+:root:lang(ru) .roster h2 { letter-spacing:normal; }
+.roster h2 > span { min-width:0; overflow-wrap:anywhere; }
+:root:lang(vi) .masthead .brand-title { font-family:"Palatino Linotype","Times New Roman",serif; }

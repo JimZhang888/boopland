@@ -1,5 +1,15 @@
 (() => {
   'use strict';
+  const localProgress = window.BooplandProgress({
+    merge(next, other, before) {
+      for (let i=0;i<count;i++) {
+        const old=other.rounds?.[i], current=next.rounds[i];
+        if (!valid(old,i)) continue;
+        if (!current || JSON.stringify(current)===JSON.stringify(before.rounds?.[i])) next.rounds[i]=old;
+        else current.wins=Math.max(current.wins,old.wins);
+      }
+    }
+  });
   const $ = id => document.getElementById(id);
   const t = (key, args) => BooplandI18n.t('monster-tasters.' + key, args);
   const {count, types, variants, table} = TasterRecipes;
@@ -34,16 +44,17 @@
       (!r.done || (r.wins > 0 && p.remaining(r.secret,r.tests).length === 1));
   }
   try {
-    const data = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(KEY));
-    if (integer(data?.at,count)) {
-      shelf.at = data.at;
+    const data = JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(KEY));
+    if (data) {
+      if (integer(data.at,count)) shelf.at = data.at;
       for (let i=0;i<count;i++) if (valid(data.rounds?.[i],i)) shelf.rounds[i] = data.rounds[i];
     }
   } catch { /* A fresh table also works without storage. */ }
   function save() {
     if (round) round.excluded = [...crossed];
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem(KEY,JSON.stringify(shelf));
+      (window.BooplandFeed?.storage ?? localProgress).setItem(KEY,JSON.stringify(shelf));
+      storageIssue = false;
     } catch { storageIssue = true; }
   }
   const solved = () => Object.values(shelf.rounds).filter(r => r.wins > 0).length;

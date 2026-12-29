@@ -1,7 +1,7 @@
 {
   "order": 66,
   "title": "再翻一张",
-  "description": "再翻一张，还是见好就收？五轮寻宝里，留意余牌，在同类陷阱再现前把宝物装进口袋。",
+  "description": "再翻一张，还是收手？看余牌、点亮提灯、用护羽化险，和小狐比拼五轮寻宝，挑战六条路线。",
   "category": "策略",
   "path": "./games/one-more-card/index.html",
   "cover": "./games/one-more-card/cover-art-v2.webp",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "再翻一张",
-      "description": "再翻一张，还是见好就收？五轮寻宝里，留意余牌，在同类陷阱再现前把宝物装进口袋。"
+      "description": "再翻一张，还是收手？看余牌、点亮提灯、用护羽化险，和小狐比拼五轮寻宝，挑战六条路线。"
     },
     "en": {
       "title": "One More Card",
-      "description": "Draw again or pocket your finds? Read the remaining deck and bank your treasure before a trap repeats across five rounds."
+      "description": "Draw or bank? Read the deck, light a lantern and use a feather to dodge traps. Face Fox over five rounds or take on six trails."
     },
     "ja": {
       "title": "もう一枚",
-      "description": "もう一枚めくる？ それとも引き上げる？ 山札の残りを読み、同じ罠が再び出る前に宝を持ち帰ろう。全5ラウンド。"
+      "description": "もう一枚、それとも持ち帰る？ 残り札を読み、ランタンと守り羽を使ってキツネと5回勝負。六つの試練にも挑もう。"
     },
     "ko": {
       "title": "한 장만 더",
-      "description": "한 장 더 뒤집을까, 여기서 멈출까? 다섯 라운드 동안 남은 카드를 살피며 같은 함정이 다시 나오기 전에 보물을 챙기세요."
+      "description": "한 장 더 뽑을까, 멈출까? 남은 카드를 읽고 등불과 깃털을 활용해 여우와 다섯 라운드를 겨루고 여섯 도전에 나서세요."
     },
     "fr": {
       "title": "Encore une carte",
-      "description": "Piocher ou empocher le butin ? Pendant cinq manches, surveillez les cartes restantes et encaissez avant de retomber dans le même piège."
+      "description": "Piocher ou s’arrêter ? Surveillez la pioche, utilisez la lanterne et la plume, puis affrontez le renard en cinq manches ou relevez six défis."
     },
     "de": {
       "title": "Noch eine Karte",
-      "description": "Weiterziehen oder den Schatz sichern? Behalte in fünf Runden die übrigen Karten im Blick, bevor dieselbe Falle erneut zuschnappt."
+      "description": "Noch eine Karte oder aufhören? Behalte den Stapel im Blick, nutze Laterne und Feder und fordere den Fuchs in fünf Runden heraus. Sechs Pfade warten."
     },
     "es": {
       "title": "Una carta más",
-      "description": "¿Robas otra carta o te plantas? Durante cinco rondas, vigila el mazo y guarda tu tesoro antes de que se repita una trampa."
+      "description": "¿Otra carta o te plantas? Estudia el mazo y usa el farol y la pluma. Compite con el zorro en cinco rondas o acepta seis retos."
     },
     "pt-BR": {
       "title": "Só mais uma carta",
-      "description": "Virar outra carta ou guardar o tesouro? Em cinco rodadas, acompanhe as cartas restantes e guarde seus pontos antes que uma armadilha se repita."
+      "description": "Vira outra ou para por aqui? Observe o baralho, use a lanterna e a pena e dispute cinco rodadas com a raposa ou encare seis desafios."
     },
     "vi": {
       "title": "Lật thêm một lá",
-      "description": "Đặt hay cược? Đọc bản đồ, thắp sáng một cái đèn và dùng lông để tránh bẫy. Đối mặt Fox trong 5 vòng hoặc đi theo 6 đường mòn."
+      "description": "Lật thêm một lá hay dừng lại? Xem bài còn lại, thắp đèn và dùng lông hộ mệnh. Đấu với Cáo qua 5 vòng hoặc thử 6 tuyến đường."
     },
     "tr": {
       "title": "Bir kart daha",
-      "description": "Çevir misin yoksa banka mı? Deck'i oku, fener yak ve tuzaklardan kaçmak için tüy kullan. Fox'la beş turda karşılaşırsın ya da altı iz bırakırsın."
+      "description": "Bir kart daha mı açacaksın, yoksa duracak mısın? Kalan kartlara bak, feneri yak ve tüyü kullan. Tilki’yle beş tur oyna veya altı rotayı dene."
     },
     "id": {
       "title": "Satu Kartu Lagi",
-      "description": "Draw atau bank? Baca dek, nyalakan lampu dan gunakan bulu untuk menghindari perangkap. Berhadapan dengan Fox selama lima putaran atau mengambil enam jejak."
+      "description": "Buka satu kartu lagi atau berhenti? Cek sisa kartu, nyalakan lentera dan gunakan bulu pelindung. Hadapi Rubah dalam 5 ronde atau coba 6 rute."
     },
     "zh-TW": {
       "title": "再翻一張",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Ещё одна карта",
-      "description": "Обменять или банк? Читайте колоду, зажигайте фонарь и используйте перо, чтобы уклоняться от ловушек. Стойте лицом к лицу с Фоксом в течение пяти раундов или возьмите на шесть следов."
+      "description": "Открыть ещё карту или забрать очки? Сверяйтесь с колодой, зажигайте фонарь и берегите перо. Сыграйте пять раундов с лисёнком или пройдите шесть маршрутов."
     },
     "it": {
       "title": "Un’altra carta",
-      "description": "Draw o banca? Leggi il mazzo, accendi una lanterna e usa una piuma per schivare le trappole. Affronta Fox in cinque round o affronta sei trail."
+      "description": "Giri un’altra carta o ti fermi? Conta le carte rimaste, accendi la lanterna e usa la piuma. Sfida la volpe in cinque turni o prova sei percorsi."
     }
   }
 }

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="marble.title">弹珠机关工坊</title>
-<script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="5" data-random-start></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="workshop.css">
+<link rel="stylesheet" href="workshop.css?v=69ed5e69c739">
 <header>
   <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back" data-ic="back"><span data-i18n="common.back"></span></a>
   <h1><canvas width="124" height="100" id="logo" aria-hidden="true"></canvas><span data-i18n="marble.title"></span></h1>
@@ -23,7 +23,7 @@
       <span id="bell" class="count"><canvas width="112" height="100"></canvas><b></b></span>
       <span id="goal" class="count"><canvas width="112" height="100"></canvas><b></b></span>
     </div>
-    <div id="stage"><canvas tabindex="0" id="board" data-i18n-label="marble.board"></canvas></div>
+    <div id="stage"><canvas tabindex="0" id="board" data-i18n-label="marble.board" data-drag-input="pointer"></canvas></div>
     <div id="viewbar">
       <button id="spin" data-ic="spin"></button><button id="view" data-ic="view"></button>
       <button id="trace" data-ic="trace"><span data-i18n="marble.trace"></span></button>
@@ -50,7 +50,7 @@
         <button id="earlier" data-ic="minus"></button>
         <button id="clock" data-ic="clock"><span></span></button>
       </div>
-      <div id="tray"></div>
+      <div id="tray" data-drag-input="click"></div>
     </div>
     <div id="transport" hidden>
       <div id="beat"></div>
@@ -82,10 +82,10 @@
 </dialog>
 <canvas id="loupe" width="240" height="240" aria-hidden="true" hidden></canvas>
 <canvas id="drag" width="200" height="184" hidden></canvas>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="words.js?v=2604a29be96a"></script>
 <script src="mechanics.js"></script>
 <script src="atelier.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=2b07208b0461"></script>
 </body>
 </html>

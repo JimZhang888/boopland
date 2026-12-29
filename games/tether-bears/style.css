@@ -223,3 +223,5 @@ h2{font-size:26px;line-height:1.25}
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) .mode button { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 }
+:root:is(:lang(ru), :lang(es), :lang(pt-BR), :lang(tr)){--title:Georgia,serif}
+:root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }

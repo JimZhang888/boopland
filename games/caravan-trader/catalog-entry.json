@@ -35,15 +35,15 @@
     },
     "vi": {
       "title": "Đoàn buôn phương xa",
-      "description": "Thương mại giữa sáu thành phố, lên kế hoạch đường đi và thực hiện các lệnh khi xe ngựa nhỏ của bạn phát triển thành một đoàn xe ngựa thịnh vượng."
+      "description": "Mua rẻ bán đắt giữa sáu thành phố. Lập tuyến buôn, giao đơn và biến chiếc xe nhỏ thành đoàn thương nhân đường dài."
     },
     "tr": {
       "title": "Ticaret kervanı",
-      "description": "Altı şehir arasında ticaret yapın, rotalar planlayın ve küçük vagonunuz gelişen bir karavana dönüştükçe emri yerine getirin."
+      "description": "Altı şehir arasında ucuza al, pahalıya sat. Rotaları planla, siparişleri teslim et ve küçük arabanı bir ticaret kervanına dönüştür."
     },
     "id": {
       "title": "Kafilah Pedagang",
-      "description": "Perdagangan antara enam kota, merencanakan rute dan memenuhi perintah sebagai kereta kecil Anda tumbuh menjadi karavan yang berkembang."
+      "description": "Beli murah dan jual mahal di enam kota. Rancang jalur niaga, antarkan pesanan, dan kembangkan gerobak kecilmu menjadi kafilah pedagang."
     },
     "zh-TW": {
       "title": "商隊遠行",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Торговый караван",
-      "description": "Торгуйте между шестью городами, планируйте маршруты и выполняйте заказы, пока ваш маленький вагон превращается в процветающий караван."
+      "description": "Покупайте дешевле и продавайте дороже в шести городах. Прокладывайте маршруты и доставляйте заказы, чтобы превратить повозку в торговый караван."
     },
     "it": {
       "title": "Carovana mercantile",
-      "description": "Fai affari tra sei città, pianifica i percorsi e soddisfa gli ordini mentre il tuo piccolo carro diventa una fiorente carovana."
+      "description": "Compra a poco e rivendi a un buon prezzo in sei città. Pianifica le rotte e consegna gli ordini per trasformare un carretto in una carovana mercantile."
     }
   },
   "cover": "./games/caravan-trader/cover-play.webp"

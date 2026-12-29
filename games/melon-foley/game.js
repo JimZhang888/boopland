@@ -4,6 +4,54 @@
   const slug = 'melon-foley',
     count = 24;
   const text = {
+    recovered: [
+      "已从最近一次有效操作恢复。",
+      "Restored the last valid step.",
+      "直前の有効な操作まで復元しました。",
+      "마지막으로 저장된 정상 단계로 복원했어요.",
+      "Dernière étape valide restaurée.",
+      "Letzter gültiger Schritt wiederhergestellt.",
+      "Se recuperó el último paso válido.",
+      "Última etapa válida restaurada.",
+      "Đã khôi phục bước hợp lệ gần nhất.",
+      "Son geçerli adım geri yüklendi.",
+      "Langkah terakhir yang valid dipulihkan.",
+      "已從最近一次有效操作復原。",
+      "Восстановлен последний верный шаг.",
+      "Ripristinato l’ultimo passaggio valido.",
+    ],
+    damaged: [
+      "本页存档损坏，已重新开始。",
+      "This page could not be restored. It has restarted.",
+      "このページを復元できないため、最初から始めます。",
+      "이 페이지를 복원할 수 없어 처음부터 다시 시작했어요.",
+      "Sauvegarde illisible. Cette page redémarre.",
+      "Seite neu gestartet. Spielstand nicht lesbar.",
+      "No se pudo recuperar la partida. Se reinició esta página.",
+      "Não foi possível restaurar esta página. Ela foi reiniciada.",
+      "Không thể khôi phục trang này. Đã bắt đầu lại.",
+      "Kayıt okunamadı. Bu sayfa yeniden başlatıldı.",
+      "Data halaman ini rusak. Halaman dimulai ulang.",
+      "本頁存檔損壞，已重新開始。",
+      "Сохранение повреждено. Эта страница начата заново.",
+      "Salvataggio danneggiato. Pagina riavviata.",
+    ],
+    keys: [
+      "1–6 选道具，左右键移画格，上下键选轨，空格放上或擦除。R 跟录，Q 放大，S 半速，T 切换轻重。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "Choose a prop with 1–6. Left and right change frames, up and down change tracks. Space adds or removes a sound. R records, Q zooms, S toggles half speed and T changes the attack. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "1〜6で道具、左右でコマ、上下でトラックを選び、スペースで音を置く・消す。Rで録音、Qで拡大、Sで半速、Tで強弱を変更。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "1–6으로 도구를 골라요. 좌우로 프레임, 위아래로 트랙을 바꾸고 스페이스로 소리를 놓거나 지워요. R은 녹음, Q는 확대, S는 절반 속도, T는 강약이에요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "1–6 choisissent un objet. Gauche et droite changent d’image, haut et bas de piste. Espace pose ou retire un son. R enregistre, Q agrandit, S passe à mi-vitesse et T règle la force. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "1–6 wählen Gegenstände, links und rechts das Bild, oben und unten die Spur. Leertaste setzt oder löscht einen Klang. R nimmt auf, Q vergrößert, S halbiert das Tempo und T ändert die Stärke. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "1–6 eligen el objeto, izquierda y derecha el fotograma, arriba y abajo la pista. Espacio pone o quita el sonido. R graba, Q amplía, S cambia a media velocidad y T ajusta la fuerza. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "1–6 escolhem o objeto, esquerda e direita o quadro, cima e baixo a faixa. Espaço adiciona ou remove o som. R grava, Q amplia, S troca a velocidade e T ajusta a força. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "1–6 chọn đạo cụ, trái phải đổi ô, lên xuống đổi hàng. Phím cách thêm hoặc xóa âm. R thu âm, Q phóng to, S giảm nửa tốc độ, T đổi lực gõ. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "1–6 ile eşya, sağ ve sol ile kare, yukarı ve aşağı ile sıra seç. Boşluk sesi ekler veya siler. R kaydeder, Q büyütür, S yarı hıza geçer, T vuruş gücünü değiştirir. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "1–6 memilih benda, kiri dan kanan memilih bingkai, atas dan bawah memilih baris. Spasi memasang atau menghapus bunyi. R merekam, Q memperbesar, S mengubah kecepatan, T mengatur kekuatan. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "1–6 選道具，左右鍵移畫格，上下鍵選軌，空白鍵放上或擦除。R 跟錄，Q 放大，S 半速，T 切換輕重。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "1–6 выбирают предмет, влево и вправо — кадр, вверх и вниз — дорожку. Пробел добавляет или убирает звук. R записывает, Q увеличивает, S меняет скорость, T меняет силу удара. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "1–6 scelgono l’oggetto, destra e sinistra il fotogramma, su e giù la traccia. Spazio mette o toglie il suono. R registra, Q ingrandisce, S dimezza la velocità e T regola la forza. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
+    ],
     title: [
       '恐龙的脚步是西瓜',
       'Watermelon Footsteps',
@@ -13,7 +61,7 @@
       'Dino mit Melonenschritten',
       'Pisadas de sandía',
       'Passos de melancia',
-      "Dưa hấu bước khủng long",
+      "Bước chân dưa hấu",
       "Karpuz adımları",
       "Langkah Semangka",
       "恐龍的腳步是西瓜",
@@ -29,16 +77,17 @@
       'Klopfe auf eine Melone und schüttle ein nasses Tuch. Vertone den Stummfilm mit Schritten und Spritzern.',
       'Golpea una sandía y agita un paño húmedo. Pon pasos y salpicaduras en la película muda.',
       'Bata na melancia e sacuda o pano molhado. Dê passos e respingos ao filme mudo.',
-      "Đập một quả dứa và lắc một tấm vải ướt. Kéo dấu chân và nước chảy vào một bộ phim câm và chơi đoạn của chính mình.",
-      "Karpuzu yere vur ve ıslak bir bezi salla. Sessiz bir filmde adım ve sıçramaları çek ve kendi kesimini oynat.",
-      "Tampar melon dan goncangkan kain basah. Seret langkah kaki dan splashes ke film bisu dan bermain cut Anda sendiri.",
+      "Vỗ dưa hấu, giũ khăn ướt. Kéo tiếng bước chân và nước bắn vào phim câm rồi chiếu thử bản lồng tiếng của bạn.",
+      "Karpuza vur, ıslak bezi silkele. Adım ve su seslerini sessiz filme sürükle, sonra kendi seslendirdiğin filmi izle.",
+      "Tepuk semangka dan kibaskan kain basah. Seret bunyi langkah dan cipratan air ke film bisu, lalu putar hasilnya.",
       "拍西瓜、抖溼布，把腳步和水花拖到無聲電影裡，放映你的擬音版。",
-      "Потрясите дыню и встряхните мокрый платок. Перетащите шаги и брызги в немое кино и играть свой собственный разрез.",
-      "Colpisci un melone e scuoti un panno umido. Trascina i passi e gli schizzi in un film muto e riproduci il tuo taglio.",
+      "Хлопните по арбузу и встряхните мокрую тряпку. Перенесите звуки шагов и брызг в немой фильм и посмотрите, что вышло.",
+      "Batti sull’anguria e scuoti un panno bagnato. Trascina passi e spruzzi nel film muto, poi guardalo con i tuoi effetti sonori.",
     ],
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripeti'],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     free: [
@@ -50,18 +99,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Sakla", "Simpan", "收藏", "В альбом", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -88,12 +137,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi hoàn tất, chọn “Lưu” để thêm vào bộ sưu tập.",
+      "Çalışman bitince buraya eklemek için “Sakla”ya dokun.",
+      "Setelah selesai, pilih “Simpan” untuk menaruh karyamu di sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Завершив работу, нажмите «В альбом», чтобы она появилась здесь.",
+      "Quando hai finito, tocca “Salva” per aggiungere qui la tua creazione.",
     ],
     complete: [
       '完成啦！',
@@ -104,12 +153,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -152,12 +201,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -168,19 +217,19 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
-    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Dự thảo", "Taslak", "Draf", "未完草稿", "Проект", "Bozza"],
+    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Bản nháp", "Taslak", "Draf", "未完草稿", "Черновик", "Bozza"],
     guided: [
       '使用提示的路线会标上「?」，最高两星。重来可独立挑战，已存的独立最佳会保留。',
       'A ? marks hints. These runs earn at most two stars. Restart to try unaided. Your best solo route is kept.',
@@ -190,12 +239,12 @@
       'Mit Tipp erscheint ein ? und es gibt höchstens zwei Sterne. Starte für einen eigenen Versuch neu. Dein bester Weg bleibt.',
       'Con pistas aparece ? y ganas dos estrellas como máximo. Reinicia para jugar sin ayuda. Tu mejor ruta se conserva.',
       'Com dicas aparece ? e o máximo é duas estrelas. Reinicie para jogar sem ajuda. Sua melhor rota fica salva.',
-      "A? marks hints. Những đường đua này có thể đạt được tối đa hai ngôi sao. Để thử lại mà không cần trợ giúp. Đường đi tốt nhất của anh vẫn được giữ.",
-      "A? işaretler ipucu. Bu yürüyüşler en fazla iki yıldız kazanır. Yardımsız denemek için yeniden başlat. En iyi solo rotanız korunmuş.",
-      "A? tanda petunjuk. Jalanan ini memperoleh paling banyak dua bintang. Mulai kembali untuk mencoba tanpa bantuan. Rute solo terbaikmu tetap terjaga.",
+      "Dấu «?» đánh dấu lượt có gợi ý, tối đa 2 sao. Chơi lại để tự giải. Kỷ lục không dùng gợi ý vẫn được giữ.",
+      "“?” ipucu kullandığın yolları gösterir. En fazla 2 yıldız alabilirsin. Yardımsız denemek için baştan başla. İpucusuz rekorun korunur.",
+      "Tanda “?” berarti ada petunjuk, jadi maksimal 2 bintang. Mulai lagi untuk mencoba sendiri. Rekor tanpa petunjuk tetap tersimpan.",
       "使用提示的路線會標上「?」，最高兩星。重來可獨立挑戰，已存的獨立最佳會保留。",
-      "A? обозначает подсказки. Эти прохождения получают максимум две звезды. Перезапустить, чтобы попробовать самостоятельно. Ваш лучший маршрут сохраняется.",
-      "A ? segna suggerimenti. Queste piste guadagnano al massimo due stelle. Riavvia per provare senza aiuto. Il tuo miglior percorso da solista viene mantenuto.",
+      "Знак «?» означает, что вы брали подсказку. Тогда можно получить до 2 звёзд. Начните заново, чтобы решить задачу без помощи. Лучший результат без подсказок сохранится.",
+      "Il «?» indica un percorso con aiuti, che vale al massimo 2 stelle. Ricomincia per provare senza aiuti. Il tuo miglior percorso senza aiuti rimane salvato.",
     ],
     best: [
       '本关独立最佳',
@@ -206,12 +255,12 @@
       'Bester eigener Weg',
       'Mejor sin ayuda',
       'Melhor sem ajuda',
-      "Đường đi đơn giản nhất",
-      "En iyi solo rota",
-      "Rute solo terbaik",
+      "Kỷ lục không gợi ý",
+      "İpucusuz rekor",
+      "Rekor tanpa petunjuk",
       "本關獨立最佳",
-      "Лучший одиночный маршрут",
-      "Miglior percorso solo",
+      "Лучшее без подсказок",
+      "Record senza aiuti",
     ],
     temporary: [
       '本次进度只在当前页面保留。',
@@ -222,24 +271,24 @@
       'Fortschritt bleibt nur auf dieser Seite.',
       'El progreso dura mientras esta página siga abierta.',
       'O progresso dura até você deixar esta página.',
-      "Tiến trình sẽ kéo dài cho đến khi bạn rời trang này.",
-      "İlerleme bu sayfadan ayrılana kadar devam eder.",
-      "Progres berlangsung sampai Anda meninggalkan halaman ini.",
+      "Tiến độ chỉ được giữ khi trang này còn mở.",
+      "İlerlemen yalnızca bu sayfa açıkken saklanır.",
+      "Progres hanya tersimpan selama halaman ini terbuka.",
       "本次進度只在當前頁面保留。",
-      "Прогресс продолжается до тех пор, пока вы не покинете эту страницу.",
-      "Il progresso dura fino a quando non si lascia questa pagina.",
+      "Прогресс сохранится, пока открыта эта страница.",
+      "I progressi durano finché questa pagina resta aperta.",
     ],
     play: ['放映', 'Play', '再生', '재생', 'Lire', 'Abspielen', 'Reproducir', 'Reproduzir', "Phát", "Oynat", "Putar", "放映", "Смотреть", "Riproduci"],
-    stop: ['停止', 'Stop', '停止', '정지', 'Arrêter', 'Stopp', 'Parar', 'Parar', "Dừng", "Dur", "Setop", "停止", "Стоп", "Ferma"],
+    stop: ['停止', 'Stop', '停止', '정지', 'Arrêter', 'Stopp', 'Parar', 'Parar', "Dừng", "Durdur", "Hentikan", "停止", "Стоп", "Ferma"],
     pause: ['暂停', 'Pause', '一時停止', '일시 정지', 'Pause', 'Pause', 'Pausa', 'Pausa', "Tạm dừng", "Duraklat", "Jeda", "暫停", "Пауза", "Pausa"],
-    slow: ['慢放', 'Slow', 'スロー', '느리게', 'Ralenti', 'Zeitlupe', 'Lento', 'Devagar', "Chậm", "Yavaş", "Lambat", "慢放", "Медленно", "Lento"],
+    slow: ['慢放', 'Slow', 'スロー', '느리게', 'Ralenti', 'Zeitlupe', 'Lento', 'Devagar', "Chậm", "Yavaş", "Lambat", "慢放", "Медленно", "Rallenta"],
     test: ['试一试', 'Test', '試す', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Thử", "Dene", "Uji", "試一試", "Проверить", "Prova"],
-    speed: ['常速', 'Normal', '通常', '보통', 'Normal', 'Normal', 'Normal', 'Normal', "Thường", "Normal", "Normal", "常速", "Обычно", "Normale"],
-    trail: ['轨迹', 'Trail', '軌跡', '자취', 'Trace', 'Spur', 'Rastro', 'Trilha', "Đường đi", "İz", "Jejak", "軌跡", "Трейл", "Sentiero"],
-    replay: ['回放', 'Replay', '再生', '다시 보기', 'Revoir', 'Ansehen', 'Repetición', 'Rever', "Xem lại", "İzle", "Putar", "回放", "Повтор", "Rivedi"],
-    clear: ['清空', 'Clear', '消す', '지우기', 'Effacer', 'Leeren', 'Borrar', 'Limpar', "Xóa", "Temizle", "Bersihkan", "清空", "Очистить", "Cancella"],
-    mode: ['模式', 'Mode', 'モード', '모드', 'Mode', 'Modus', 'Modo', 'Modo', "Chế độ", "Mod", "Gameplay", "模式", "Мод", "Modalità"],
-    step: ['单步', 'Step', '一歩', '한 단계', 'Un pas', 'Schritt', 'Un paso', 'Um passo', "Bước", "Adım", "Langkah", "單步", "Шаг", "Passo"],
+    speed: ['常速', 'Normal', '通常', '보통', 'Normal', 'Normal', 'Normal', 'Normal', "Bình thường", "Normal", "Normal", "常速", "Обычно", "Normale"],
+    trail: ['轨迹', 'Trail', '軌跡', '자취', 'Trace', 'Spur', 'Rastro', 'Trilha', "Đường đi", "İz", "Jejak", "軌跡", "След", "Traccia"],
+    replay: ['回放', 'Replay', '再生', '다시 보기', 'Revoir', 'Ansehen', 'Repetición', 'Rever', "Xem lại", "Tekrar izle", "Putar ulang", "回放", "Повтор", "Rivedi"],
+    clear: ['清空', 'Clear', '消す', '지우기', 'Effacer', 'Leeren', 'Borrar', 'Limpar', "Xóa hết", "Temizle", "Bersihkan", "清空", "Очистить", "Cancella"],
+    mode: ['模式', 'Mode', 'モード', '모드', 'Mode', 'Modus', 'Modo', 'Modo', "Chế độ", "Mod", "Mode", "模式", "Режим", "Modalità"],
+    step: ['单步', 'Step', '一歩', '한 단계', 'Un pas', 'Schritt', 'Un paso', 'Um passo', "Từng bước", "Tek adım", "Satu langkah", "單步", "По шагам", "Un passo"],
     revise: [
       '再调整一下',
       'Adjust it',
@@ -249,12 +298,12 @@
       'Anpassen',
       'Ajustar',
       'Ajustar',
-      "Điều chỉnh nó",
-      "Ayarla",
-      "Setellah",
+      "Chỉnh thêm",
+      "Biraz daha ayarla",
+      "Sesuaikan lagi",
       "再調整一下",
-      "Настроить",
-      "Regolalo",
+      "Ещё поправить",
+      "Ritocca ancora",
     ],
     branch: [
       '幼崽版',
@@ -265,12 +314,12 @@
       'Kleine Füße',
       'Pasitos',
       'Passinhos',
-      "Chân nhỏ bé",
-      "Küçük ayaklar",
-      "Kaki kecil",
+      "Khủng long con",
+      "Yavru",
+      "Anak dino",
       "幼崽版",
-      "Крошечные ножки",
-      "Piedini piccoli",
+      "Детёныш",
+      "Cucciolo",
     ],
     variant: [
       '为同一幕重新拟音，给幼崽配轻盈的脚步。',
@@ -281,12 +330,12 @@
       'Vertone dieselbe Szene mit leichten Schritten.',
       'Vuelve a doblar la escena con pasos suaves.',
       'Refaça a cena com passos mais leves.',
-      "Cắt một bộ dấu chân nhẹ hơn cho cùng một cảnh.",
-      "Aynı sahneler için daha hafif bir ayak izi setini kes.",
-      "Potong set cahaya dari langkah kaki untuk adegan yang sama.",
+      "Làm lại âm thanh cho cảnh cũ. Lần này, cho khủng long con những bước chân nhẹ hơn.",
+      "Aynı sahneyi bu kez yavru dinozorun hafif adımlarıyla seslendir.",
+      "Isi ulang suara adegan yang sama dengan langkah ringan si anak dinosaurus.",
       "為同一幕重新擬音，給幼崽配輕盈的腳步。",
-      "Вырезать более легкий набор шагов для тех же сцен.",
-      "Taglia un set di passi più leggero per le stesse scene.",
+      "Озвучьте ту же сцену заново. Подберите лёгкие шаги для малыша.",
+      "Rifai i suoni della stessa scena con passi leggeri per il cucciolo.",
     ],
     guide: [
       '点道具试听，再点画格。西瓜配脚印，晚两格抖湿布。',
@@ -297,12 +346,12 @@
       'Erst Requisite, dann Bild antippen. Melone zum Stampfen, Lappen zwei Bilder später.',
       'Toca un objeto y un cuadro. Sandía al pisar, trapo dos cuadros después.',
       'Toque no objeto e no quadro. Melancia ao pisar, pano dois quadros depois.',
-      "Nhấn vào một đồ vật, rồi một khung hình. Đậu xanh cho một cú đập, vải ướt hai khung sau đó.",
-      "Bir malzemeye dokun, sonra bir çerçeveye. Bir vuruş için karpuz, iki vuruş sonra ıslak bir çuval.",
-      "Ketuk prop, lalu bingkai. Melon untuk menggosok, kain basah dua frame kemudian.",
+      "Chạm vào đạo cụ để nghe thử rồi chạm vào ô hình. Vỗ dưa hấu ở dấu chân và giũ khăn ướt sau đó hai ô.",
+      "Önce sesini duymak için bir eşyaya, sonra bir kareye dokun. Ayak izine karpuzu, iki kare sonrasına ıslak bezi koy.",
+      "Ketuk benda untuk mendengar bunyinya, lalu ketuk bingkai. Pasang semangka di jejak kaki dan kain basah dua bingkai setelahnya.",
       "點道具試聽，再點畫格。西瓜配腳印，晚兩格抖溼布。",
-      "Нажмите на реквизит, затем на кадр. Диня за ступеньку, мокрый тряп через два кадра.",
-      "Tocca un oggetto, quindi un fotogramma. Melone per un calpestio, straccio bagnato due fotogrammi dopo.",
+      "Нажмите на предмет, чтобы послушать звук, а затем на кадр. Поставьте арбуз на след лапы, а через два кадра — мокрую тряпку.",
+      "Tocca un oggetto per sentirne il suono e poi un fotogramma. Metti l’anguria sull’orma e il panno bagnato due fotogrammi dopo.",
     ],
     extra: [
       '足印、浪花、断枝、叶片、气流是动作点。拖动画格移位，点同一道具的画格可擦除。两行可以叠声。',
@@ -313,12 +362,12 @@
       'Fuß, Wasser, Zweig, Blatt und Wind markieren Einsätze. Ziehen versetzt, dasselbe Objekt löscht. Zwei Spuren.',
       'Pie, agua, rama, hoja y viento son pistas. Arrastra para mover, toca con el mismo objeto para borrar. Dos pistas.',
       'Pé, água, galho, folha e vento marcam ações. Arraste para mover e repita o objeto para apagar. Duas faixas.',
-      "Chân, nước, cành cây, lá và gió là dấu hiệu. Kéo để di chuyển, nhấn vào cùng một đồ vật để xóa. Lớp hai đoạn.",
-      "Ayaklar, püskürtme, dal, yaprak ve rüzgar işaretleri. Hareket etmek için çek, silmek için aynı malzemeye dokun. İki parçaya ayır.",
-      "Kaki, semprotan, ranting, daun dan angin tanda tanda. Seret untuk bergerak, tekan prop yang sama untuk menghapus. Layer dua trek.",
+      "Dấu chân, nước bắn, cành gãy, lá và gió đánh dấu lúc phát tiếng. Kéo âm thanh sang ô khác. Chạm vào ô có cùng đạo cụ để xóa. Hai hàng có thể phát cùng lúc.",
+      "Ayak izi, su, kırık dal, yaprak ve rüzgâr seslerin yerini gösterir. Sesleri başka kareye sürükle. Aynı eşyanın olduğu kareye dokunarak sil. İki sırayı üst üste çalabilirsin.",
+      "Jejak kaki, cipratan, ranting patah, daun, dan angin menandai saat bunyi muncul. Seret untuk memindahkannya atau ketuk bingkai berisi benda yang sama untuk menghapusnya. Kedua baris bisa berbunyi bersamaan.",
       "足印、浪花、斷枝、葉片、氣流是動作點。拖曳畫格移位，點同一道具的畫格可擦除。兩行可以疊聲。",
-      "Нога, спрей, ветка, лист и ветер маркировать подсказки. Перетащите, чтобы двигаться, нажмите на тот же реквизит, чтобы удалить. Слои двух треков.",
-      "Piede, spruzzo, ramoscello, foglia e brezza marcano i segnali. Trascinare per spostare, toccare lo stesso prop per cancellare. Layer due tracce.",
+      "След, брызги, сломанная ветка, лист и ветер показывают, где нужен звук. Перетащите его на другой кадр. Нажмите на кадр с тем же предметом, чтобы убрать звук. Две дорожки можно наложить друг на друга.",
+      "Orme, spruzzi, rami spezzati, foglie e vento indicano dove mettere i suoni. Trascinali per spostarli. Tocca il fotogramma con lo stesso oggetto per cancellarlo. Le due tracce si possono sovrapporre.",
     ],
     rules: [
       '放映按质感和时机评星。跟录时看红线点道具，盲放时点画面揭晓。',
@@ -329,16 +378,16 @@
       'Zeitpunkt und Klang zählen. Mehrere Lösungen. Beim Blindspiel tippen zum Aufdecken.',
       'Se valora el tiempo y la textura. Varias mezclas sirven. Toca para revelar los objetos ocultos.',
       'Valem tempo e textura. Há várias soluções. Toque para revelar os objetos escondidos.',
-      "Tốc độ chơi, thời gian và kết cấu. Một vài hỗn hợp có tác dụng. Bị mù sẽ giấu đồ chơi cho đến khi bạn gõ.",
-      "Oyun hızı, zamanlama ve doku. Birkaç karışım işe yarar. Kör oyunda, dokuncaya kadar malzemeler gizlenir.",
-      "Mainkan tingkat waktu dan tekstur. Beberapa campuran bekerja. Blind play menyembunyikan props sampai kau menekan.",
+      "Khi chiếu phim, sao tùy vào âm sắc và thời điểm. Khi thu trực tiếp, chạm đạo cụ theo vạch đỏ. Khi ẩn đạo cụ, chạm vào phim để xem lại.",
+      "Yıldızlar sesin türüne ve zamanlamaya bağlı. Kayıtta kırmızı çizgiyi izleyip eşyalara dokun. Gizli gösterimde eşyaları görmek için filme dokun.",
+      "Bintang dinilai dari jenis bunyi dan ketepatan waktunya. Saat merekam, ketuk benda mengikuti garis merah. Ketuk film untuk menampilkan benda yang tersembunyi.",
       "放映按質感和時機評星。跟錄時看紅線點道具，盲放時點畫面揭曉。",
-      "Играть цены времени и текстуры. Несколько смесей работают. Слепая игра скрывает реквизит, пока вы не нажмете.",
-      "Gioca tempi e texture. Diversi mix funzionano. Blind play nasconde gli oggetti di scena fino a quando non tocchi.",
+      "Звёзды зависят от тембра и точности попадания в кадр. При записи нажимайте на предметы по красной линии. Если предметы скрыты, коснитесь фильма, чтобы их увидеть.",
+      "Le stelle dipendono dal timbro e dal momento in cui suona ogni oggetto. Quando registri, segui la linea rossa. Se gli oggetti sono nascosti, tocca il film per rivelarli.",
     ],
-    blind: ['盲放', 'Blind', '目隠し', '가리기', 'Caché', 'Blind', 'Oculto', 'Oculto', "Mất thị giác", "Kör", "Blind play", "盲放", "Слепой", "Cieco"],
-    sound: ['有声', 'Sound', '音あり', '소리', 'Son', 'Ton', 'Sonido', 'Som', "Âm thanh", "Ses", "Suara", "有聲", "Звук", "Audio"],
-    mute: ['静音', 'Muted', '消音', '음소거', 'Muet', 'Stumm', 'Silencio', 'Mudo', "Đóng tiếng", "Sessiz", "Dimatikan", "靜音", "Выключен", "Silenziato"],
+    blind: ['盲放', 'Blind', '目隠し', '가리기', 'Caché', 'Blind', 'Oculto', 'Oculto', "Ẩn đồ", "Gizle", "Sembunyi", "盲放", "Скрыть", "Nascondi"],
+    sound: ['有声', 'Sound', '音あり', '소리', 'Son', 'Ton', 'Sonido', 'Som', "Có tiếng", "Ses açık", "Suara", "有聲", "Со звуком", "Audio"],
+    mute: ['静音', 'Muted', '消音', '음소거', 'Muet', 'Stumm', 'Silencio', 'Mudo', "Tắt tiếng", "Sessiz", "Senyap", "靜音", "Без звука", "Muto"],
     show: [
       '点画面揭晓道具',
       'Tap to reveal the props',
@@ -348,12 +397,12 @@
       'Zum Aufdecken tippen',
       'Toca para revelar',
       'Toque para revelar',
-      "Nhấn để hiển thị các đồ vật",
-      "Resimleri göstermek için dokun",
-      "Tap untuk mengungkapkan prop",
+      "Chạm vào phim để hiện đạo cụ.",
+      "Eşyaları görmek için filme dokun.",
+      "Ketuk film untuk melihat bendanya.",
       "點畫面揭曉道具",
-      "Нажмите, чтобы раскрыть реквизит",
-      "Toccare per rivelare gli oggetti di scena",
+      "Коснитесь фильма, чтобы увидеть предметы.",
+      "Tocca il film per vedere gli oggetti.",
     ],
     swap: [
       '检查红色的动作点，试试换个道具或移动一格。',
@@ -364,15 +413,15 @@
       'Prüfe rote Stellen. Wechsle das Objekt oder verschiebe es.',
       'Cambia el objeto o mueve un cuadro en los puntos rojos.',
       'Troque o objeto ou mova um quadro nos pontos vermelhos.',
-      "Kiểm tra những dấu hiệu đỏ. Thay thế một đồ vật hoặc di chuyển nó một khung.",
-      "Kırmızı işaretlere bak. Bir malzemeyi değiştir veya bir kare kadar hareket et.",
-      "Periksa tanda merah. Tukar prop atau pindahkan satu frame.",
+      "Xem dấu đỏ. Thử đổi đạo cụ hoặc dịch âm thanh một ô.",
+      "Kırmızı işaretlere bak. Eşyayı değiştir veya sesi bir kare kaydır.",
+      "Periksa tanda merah. Ganti benda atau geser bunyi satu bingkai.",
       "檢查紅色的動作點，試試換個道具或移動一格。",
-      "Проверьте красные знаки. Обменять реквизит или переместить его на один кадр.",
-      "Controlla i segnali rossi. Scambia un oggetto o spostalo di un fotogramma.",
+      "Проверьте красные метки. Смените предмет или сдвиньте звук на кадр.",
+      "Guarda i segni rossi. Cambia oggetto o sposta il suono di un fotogramma.",
     ],
-    heavy: ['重脚步', 'Stomp', '重い足', '쿵쿵', 'Pas lourd', 'Stampfen', 'Pisotón', 'Pisada', "Đập", "Adım adım", "Langkah keras", "重腳步", "Стомп", "Fate passi forti"],
-    light: ['轻脚步', 'Tiptoe', '軽い足', '살금살금', 'Pas léger', 'Trippeln', 'Puntillas', 'Passo leve', "Đầu ngón chân", "Parmak uçlu", "Perlahan-lahan", "輕腳步", "Типто", "Punta"],
+    heavy: ['重脚步', 'Stomp', '重い足', '쿵쿵', 'Pas lourd', 'Stampfen', 'Pisotón', 'Pisada', "Bước nặng", "Ağır adım", "Langkah berat", "重腳步", "Тяжёлый шаг", "Passi pesanti"],
+    light: ['轻脚步', 'Tiptoe', '軽い足', '살금살금', 'Pas léger', 'Trippeln', 'Puntillas', 'Passo leve', "Bước nhẹ", "Hafif adım", "Langkah ringan", "輕腳步", "Лёгкий шаг", "Passi leggeri"],
     depth: [
       '第一行近声，第二行远声。点动作小图可逐格试听，拖到另一行改变远近。',
       'Near on top, distant below. Tap a cue to listen. Drag between tracks to change depth.',
@@ -382,14 +431,14 @@
       'Oben nah, unten fern. Einsatz antippen zum Hören, für Abstand Spur wechseln.',
       'Cerca arriba, lejos abajo. Toca para oír y arrastra entre pistas.',
       'Perto em cima, longe embaixo. Toque para ouvir e arraste entre faixas.',
-      "Gần trên, xa dưới. Nhấn vào một dấu hiệu để nghe. Kéo giữa các kênh để thay đổi độ sâu.",
-      "Yukarıda yakın, aşağıda uzak. Dinlemek için bir işarete dokun. Derinliği değiştirmek için parçalar arasında sürükle.",
-      "Dekat di atas, jauh di bawah. Tekan tanda untuk mendengarkan. Seret antara trek untuk mengubah kedalaman.",
+      "Hàng trên là âm gần, hàng dưới là âm xa. Chạm vào biểu tượng để nghe một ô, kéo sang hàng kia để đổi khoảng cách.",
+      "Üst sıradaki ses yakın, alttaki uzak gelir. Tek kareyi dinlemek için simgeye dokun. Sesi öbür sıraya sürükleyerek uzaklığı değiştir.",
+      "Baris atas untuk suara dekat, bawah untuk suara jauh. Ketuk ikon untuk mendengar satu bingkai. Seret ke baris lain untuk mengubah jaraknya.",
       "第一行近聲，第二行遠聲。點動作小圖可逐格試聽，拖到另一行改變遠近。",
-      "Близко сверху, далеко снизу. Нажмите на подсказку, чтобы послушать. Перетаскивайте между треками, чтобы изменить глубину.",
-      "Vicino in alto, lontano in basso. Toccare un segnale per ascoltare. Trascinare tra le tracce per cambiare la profondità.",
+      "Сверху звук ближе, снизу дальше. Коснитесь значка, чтобы послушать кадр. Перетащите звук в другой ряд, чтобы изменить расстояние.",
+      "In alto i suoni sono vicini, in basso lontani. Tocca un simbolo per ascoltare un fotogramma. Trascina il suono sull’altra riga per cambiare distanza.",
     ],
-    record: ['跟录', 'Live', '実演', '실시간', 'Direct', 'Live', 'En vivo', 'Ao vivo', "Tầng", "Ağırlık", "Tingkat", "跟錄", "Живой", "Seguire"],
+    record: ['跟录', 'Live', '実演', '실시간', 'Direct', 'Live', 'En vivo', 'Ao vivo', "Thu âm", "Kaydet", "Rekam", "跟錄", "Запись", "Registra"],
     live: [
       '倒数结束后，跟着红线点道具。已有声音会保留，第二次叠在远轨。',
       'After the count, tap props at the red line. Existing clips stay. Overdub on the far track.',
@@ -399,12 +448,12 @@
       'Nach Countdown passend zur roten Linie tippen. Vorhandene Töne bleiben, neue kommen auf die Fernspur.',
       'Tras la cuenta, toca objetos al paso de la línea roja. Superpón en la pista lejana.',
       'Após a contagem, toque nos objetos na linha vermelha. Sobreponha na faixa distante.',
-      "Sau khi đếm, nhấn vào đồ chơi ở đường đỏ. Các đoạn phim hiện có vẫn còn. Đánh dấu trên đường đi xa.",
-      "Saymadan sonra, kırmızı çizgiye doğru malzemeleri atın. Mevcut klipler kalıyor. Uzaktaki parçayı çal.",
-      "Setelah menghitung, tekan props di garis merah. Klip yang ada tetap ada. Overdub di trek jauh.",
+      "Hết đếm ngược, chạm đạo cụ theo vạch đỏ. Âm cũ vẫn còn. Lần thu sau sẽ thêm vào hàng âm xa.",
+      "Geri sayım bitince kırmızı çizgiyi izleyip eşyalara dokun. İlk sesler kalır. İkinci kayıt uzak ses sırasına eklenir.",
+      "Usai hitung mundur, ketuk benda mengikuti garis merah. Suara yang ada tetap tersimpan. Rekaman kedua masuk ke baris suara jauh.",
       "倒數結束後，跟著紅線點道具。已有聲音會保留，第二次疊在遠軌。",
-      "После подсчета, нажмите реплики на красной линии. Существующие клипы остаются. Овердаб на дальнем треке.",
-      "Dopo il conteggio, toccare puntelli alla linea rossa. Le clip esistenti rimangono. Overdub sulla traccia lontana.",
+      "После отсчёта нажимайте на предметы, следя за красной линией. Уже записанные звуки останутся. Второй слой попадёт на дальнюю дорожку.",
+      "Dopo il conto alla rovescia, tocca gli oggetti seguendo la linea rossa. I suoni già presenti restano. Il secondo strato va sulla traccia lontana.",
     ],
     take: [
       '拟音已落到画格上。可拖动微调，或再跟录一层。',
@@ -415,14 +464,14 @@
       'Aufnahme fertig. Verschieben oder zweite Spur aufnehmen.',
       'Toma lista. Ajusta o graba otra capa.',
       'Gravação feita. Ajuste ou sobreponha outra camada.',
-      "Đứng lên. Kéo để điều chỉnh hoặc ghi lại một lớp khác.",
-      "Yerlerini al. Yeni bir katmanı düzenlemek veya kaydetmek için çekin.",
-      "Berdirilah. Seret untuk mengatur atau merekam lapisan lain.",
+      "Âm thanh đã vào đúng ô thu. Kéo để chỉnh hoặc thu thêm một lớp.",
+      "Sesler karelere yerleşti. Sürükleyerek ayarla veya bir kat daha kaydet.",
+      "Bunyi sudah masuk ke tiap bingkai. Seret untuk menyesuaikan atau rekam satu lapisan lagi.",
       "擬音已落到畫格上。可拖曳微調，或再跟錄一層。",
-      "Возьмите место. Перетащите, чтобы настроить или записать другой слой.",
-      "Prendere posto. Trascinare per regolare o registrare un altro livello.",
+      "Звуки записаны по кадрам. Передвиньте их или запишите ещё один слой.",
+      "I suoni sono nei fotogrammi. Trascinali per regolarli o registra un altro strato.",
     ],
-    deep: ['双主角', 'Duet', '二人組', '두 주인공', 'Duo', 'Duo', 'Dúo', 'Dupla', "Hai nhân vật chính", "İkili", "Dua protagonis", "雙主角", "Дуэт", "Duetto"],
+    deep: ['双主角', 'Duet', '二人組', '두 주인공', 'Duo', 'Duo', 'Dúo', 'Dupla', "Hai vai chính", "İki başrol", "Dua tokoh", "雙主角", "Дуэт", "Due attori"],
     deepGuide: [
       '两只恐龙相向而行。大龙配上轨 Ⅰ，幼崽配下轨 Ⅱ。照格内动作配音，两轨都要合拍。',
       'Match the big feet on track I and little feet on II. Follow the cues in each cell. Both tracks count.',
@@ -432,12 +481,12 @@
       'Großer Dino auf Spur I, kleiner auf II. Folge den Zeichen in den Feldern beider Spuren.',
       'El grande en la pista I y el pequeño en la II. Sigue las marcas de ambas pistas.',
       'Grande na faixa I, pequeno na II. Siga as marcas nas duas faixas.',
-      "Cùng với chân lớn trên đường đua I và chân nhỏ trên đường đua II. Theo dấu hiệu trong mỗi phòng. Cả hai đều tính.",
-      "Büyük ayakların I. parçada, küçük ayakların II. parçada olduğunu birleştir. Her hücredeki işaretlere uy. Her iki yol da geçerli.",
-      "Sesuai dengan kaki besar di trek I dan kaki kecil di II. Ikuti petunjuk di setiap sel. Kedua trek dihitung.",
+      "Hai chú khủng long đi về phía nhau. Hàng Ⅰ cho con lớn, hàng Ⅱ cho con nhỏ. Nhìn dấu trong ô để đặt âm thanh cho cả hai.",
+      "İki dinozor birbirine doğru yürüyor. Üst sıra Ⅰ büyüğün, alt sıra Ⅱ yavrunun. Her iki sırada da karelerin içindeki hareketleri seslendir.",
+      "Dua dinosaurus berjalan saling mendekat. Baris Ⅰ untuk yang besar, baris Ⅱ untuk anaknya. Cocokkan bunyi dengan tanda di kedua baris.",
       "兩隻恐龍相向而行。大龍配上軌 Ⅰ，幼崽配下軌 Ⅱ。照格內動作配音，兩軌都要合拍。",
-      "Соответствуйте большие ноги на треке I и малые ноги на II. Следуйте указаниям в каждой клетке. Оба пути имеют значение.",
-      "Abbina i piedi grandi sulla pista I e i piedini sulla II. Seguire gli indizi in ogni cella. Entrambe le tracce contano.",
+      "Динозавры идут навстречу друг другу. Верхняя дорожка Ⅰ для большого, нижняя Ⅱ для малыша. Подберите звуки к меткам на обеих дорожках.",
+      "I dinosauri si vengono incontro. La traccia Ⅰ in alto è per il grande, la Ⅱ in basso per il cucciolo. Segui i simboli dei fotogrammi su entrambe.",
     ],
     deepRules: [
       '跟录时点恐龙选声轨，绿虚线标出正在录的角色。可分两遍录，放映后红线停在首个错位。',
@@ -448,12 +497,12 @@
       'Dino antippen, um die grün markierte Spur aufzunehmen. Zwei Durchgänge möglich. Halt beim ersten Fehler.',
       'Toca un dinosaurio para grabar su pista verde. Haz dos pasadas. Se marca el primer fallo.',
       'Toque no dinossauro para gravar a faixa verde. Faça duas tomadas. A linha marca o primeiro erro.',
-      "Nhấn vào một con khủng long để chọn đoạn nhạc trực tiếp. Điểm xanh lá cây cho thấy diễn viên. Thử hai lần đi. Để lại một bình luận.",
-      "Canlı parçayı seçmek için bir dinozoru seçin. Yeşil çizgiler oyuncuyu gösterir. İki kez dene. Oynatma ilk kaçırmada durdu.",
-      "Tekan dinosaurus untuk memilih trek langsung. Garis hijau menunjukkan aktor. Coba dua kali. Playback berhenti pada miss pertama.",
+      "Khi thu, chạm vào khủng long để chọn hàng. Nét đứt xanh chỉ nhân vật đang thu. Có thể thu hai lượt. Chiếu xong, vạch đỏ dừng ở chỗ lệch đầu tiên.",
+      "Kayıtta sırayı seçmek için dinozora dokun. Yeşil kesikli çizgi seçili karakteri gösterir. İki kez kayıt yapabilirsin. Gösterim bitince kırmızı çizgi ilk hatada durur.",
+      "Saat merekam, ketuk dinosaurus untuk memilih baris. Garis putus-putus hijau menunjukkan tokoh yang direkam. Kamu bisa merekam dua kali. Usai pemutaran, garis merah berhenti di kesalahan pertama.",
       "跟錄時點恐龍選聲軌，綠虛線標出正在錄的角色。可分兩遍錄，放映後紅線停在首個錯位。",
-      "Нажмите динозавра, чтобы выбрать живой трек. Зеленые тире показывают актёра. Попробуй два раза. Воспроизведение останавливается при первом промахе.",
-      "Toccare un dinosauro per scegliere la traccia dal vivo. I trattini verdi mostrano l'attore. Prova due passaggi. La riproduzione si interrompe al primo errore.",
+      "При записи нажмите на динозавра, чтобы выбрать дорожку. Зелёный пунктир отмечает его. Можно записать в два приёма. После показа красная линия укажет первую ошибку.",
+      "Durante la registrazione tocca il dinosauro per scegliere la traccia. Il tratteggio verde indica il personaggio attivo. Puoi registrare in due passate. Alla fine la linea rossa indica il primo errore.",
     ],
     zoom: [
       '放大后点上方整条时间尺，快速移到要改的七格。',
@@ -464,12 +513,12 @@
       'Skala antippen, um sieben vergrößerte Bilder zu verschieben.',
       'Toca la regla para mover los siete cuadros ampliados.',
       'Toque na régua para mover os sete quadros ampliados.',
-      "Phóng to, sau đó nhấn vào đường kẻ để di chuyển cửa sổ bảy khung.",
-      "Yaklaştır, sonra yedi çerçeve penceresini hareket ettirmek için tam çizgiye dokun.",
-      "Zum, lalu tap penentu penuh untuk memindahkan jendela tujuh frame.",
+      "Sau khi phóng to, chạm thước thời gian phía trên để chuyển đến nhóm bảy ô cần chỉnh.",
+      "Büyüttükten sonra düzenlemek istediğin yedi kareye geçmek için üstteki zaman çizgisine dokun.",
+      "Setelah memperbesar, ketuk garis waktu di atas untuk membuka tujuh bingkai yang ingin diedit.",
       "放大後點上方整條時間尺，快速移到要改的七格。",
-      "Увеличьте масштаб, а затем нажмите на полную линейку, чтобы переместить окно с семью кадрами.",
-      "Ingrandisci, quindi tocca il righello completo per spostare la finestra a sette fotogrammi.",
+      "При увеличении нажмите на верхнюю шкалу времени, чтобы перейти к нужным семи кадрам.",
+      "Dopo lo zoom tocca la linea del tempo in alto per mostrare i sette fotogrammi da modificare.",
     ],
     pace: [
       '½ 可切换半速跟录和放映，声音本身保持原速。',
@@ -480,12 +529,12 @@
       '½ halbiert das Tempo, nicht den Klang.',
       '½ ralentiza película y toma sin alterar los sonidos.',
       '½ reduz a velocidade sem mudar os sons.',
-      "½ chuyển đổi ghi âm chậm và chơi lại. Âm thanh của đồ chơi vẫn còn nguyên.",
-      "½ yavaş kayıt ve oynatmayı değiştirir. Sesleri de bozulmadan kalmıştır.",
-      "½ togol rekaman dan pemutaran lambat. Suara prop tetap utuh.",
+      "Chọn ½ để thu hoặc chiếu chậm một nửa. Tốc độ từng âm không đổi.",
+      "½ ile kayıt ve gösterimi yarı hıza al. Seslerin kendi hızı değişmez.",
+      "Pilih ½ untuk merekam dan memutar film dengan kecepatan separuh. Bunyi tetap diputar pada kecepatan aslinya.",
       "½ 可切換半速跟錄和放映，聲音本身保持原速。",
-      "½ переключает медленную запись и воспроизведение. Звуки реплики остаются нетронутыми.",
-      "½ attiva o disattiva la registrazione lenta e la riproduzione. I suoni degli oggetti rimangono intatti.",
+      "Кнопка ½ вдвое замедляет запись и показ. Сами звуки не замедляются.",
+      "Usa ½ per registrare o guardare il film a metà velocità. I singoli suoni mantengono la velocità originale.",
     ],
     tone: [
       '放好道具后点画面中的符号。＝原声，−轻敲，＋重拍。',
@@ -496,12 +545,12 @@
       'Nach Platzierung Zeichen antippen. = normal, − sanft, + kräftig.',
       'Toca el signo al colocar. = normal, − suave, + fuerte.',
       'Toque no sinal. = normal, − leve, + forte.',
-      "Sau khi đặt một đồ vật, nhấn vào biểu tượng của nó. = natural, − light, + heavy.",
-      "Bir malzemeyi yerleştirdikten sonra, onun simgesini tıklayın. = doğal, − hafif, + ağır.",
-      "Setelah meletakkan prop, tekan lencananya. = natural, − light, + heavy.",
+      "Đặt đạo cụ rồi chạm vào ký hiệu trên phim. ＝ âm gốc, − gõ nhẹ, ＋ vỗ mạnh.",
+      "Eşyayı yerleştirince filmdeki simgeye dokun. ＝ özgün ses, − hafif vuruş, ＋ sert vuruş.",
+      "Setelah memasang benda, ketuk simbol di film. ＝ bunyi asli, − ketukan pelan, ＋ pukulan keras.",
       "放好道具後點畫面中的符號。＝原聲，−輕敲，＋重拍。",
-      "После размещения реплики нажмите на ее значок. = естественный, − легкий, + тяжелый.",
-      "Dopo aver posizionato un oggettivo, tocca il suo badge. = naturale, − leggero, + pesante.",
+      "Добавьте предмет и нажмите на значок в кадре. ＝ исходный звук, − слабый удар, ＋ сильный удар.",
+      "Dopo aver inserito un oggetto tocca il simbolo sul film. ＝ suono originale, − colpo lieve, ＋ colpo forte.",
     ],
   };
   const I = window.BooplandI18n,
@@ -722,7 +771,7 @@
       z,
     );
   }
-  const validLevel = (s, i, m) => s.i === i && s.m === m;
+  const validLevel = (s, i, m) => index(i, count) && index(m, app.modes) && s.i === i && s.m === m;
   const base = (i, m) => ({ i, m });
   function linear(a, b, s) {
     return a + (b - a) * s;
@@ -809,8 +858,9 @@
     g.drawImage(canvas, 0, 0, 260, 226);
     return out.toDataURL('image/webp', 0.76);
   }
-  function keep(s = S) {
-    const item = { s: clone(s), image: still(), score: book.stars[pageKey()] || 0 };
+  function keep(s = S, score = 0) {
+    // A draft is not the level record. Only a judged run owns its stars.
+    const item = { s: clone(s), image: still(), score };
     const signature = JSON.stringify(item.s);
     const previous = Array.isArray(book.art) ? book.art : [];
     book.art = [item, ...previous.filter(v => v && JSON.stringify(v.s) !== signature)].slice(0, 12);
@@ -830,37 +880,41 @@
     commit();
   }
   function gallery() {
+    workshop.sync();
     panel(t('album'), gallery);
     const best = bestRoute();
     if (best) sheet.append(button('★ ' + t('best'), () => openEntry(best), 'prime'));
     if (app.galleryExtra) app.galleryExtra();
-    if (!book.art?.length) {
+    const entries = (book.art || []).filter(({ s }) => {
+      try {
+        return s && app.valid(s, s.i, s.m);
+      } catch {
+        return false;
+      }
+    });
+    if (!entries.length) {
       if (!app.galleryExtra) sheet.append(element('p', t('empty')));
       return;
     }
     const group = element('div', '', 'gallery');
     sheet.append(element('p', t('recent')), group);
-    if (Array.isArray(book.art))
-      for (let v of book.art) {
-        try {
-          const s = v.s;
-          if (!app.valid(s, s.i, s.m)) continue;
-          const b = button(
-            (s.m === deep ? t('deep') : s.m ? t('branch') : t('menu')) +
-              ' ' +
-              (s.i + 1) +
-              (v.score ? ' · ' + stars(v.score) : ''),
-            () => openEntry(s),
-          );
-          if (/^data:image\/(webp|png);base64,/.test(v.image)) {
-            const img = element('img');
-            img.alt = '';
-            img.src = v.image;
-            b.prepend(img);
-          }
-          group.append(b);
-        } catch {}
+    for (const v of entries) {
+      const s = v.s;
+      const b = button(
+        (s.m === deep ? t('deep') : s.m ? t('branch') : t('menu')) +
+          ' ' +
+          (s.i + 1) +
+          (index(v.score, 4) && v.score ? ' · ' + stars(v.score) : ''),
+        () => openEntry(s),
+      );
+      if (/^data:image\/(webp|png);base64,/.test(v.image)) {
+        const img = element('img');
+        img.alt = '';
+        img.src = v.image;
+        b.prepend(img);
       }
+      group.append(b);
+    }
   }
   function extraButton() {
     const solved = range(count, i => book.stars[pageKey(i, deep)] || 0);
@@ -875,6 +929,7 @@
     sheet.append(element('p', t('deepGuide')), element('p', t('deepRules')), grid(deep, count));
   }
   function branch() {
+    workshop.sync();
     if (app.branch) return app.branch();
     const m = mode ? 0 : 1;
     const show = () => {
@@ -893,7 +948,7 @@
         sheet.append(
           row(
             button(t('back'), close),
-            button(t('save'), () => keep(), 'prime'),
+            button(t('save'), () => keep(S, options.free ? 0 : tier(score)), 'prime'),
           ),
         );
     };
@@ -920,31 +975,16 @@
   }
   const now = () => performance.now();
   const key = 'boopland:' + slug + ':v1';
-  let book = { pages: {}, stars: {}, level: 0, mode: 0 },
-    blocked = false,
-    previous = '';
-  try {
-    let raw = (F?.storage ?? localStorage).getItem(key),
-      data = JSON.parse(raw);
-    if (
-      data &&
-      data.pages &&
-      data.stars &&
-      !Array.isArray(data.pages) &&
-      typeof data.pages === 'object' &&
-      typeof data.stars === 'object'
-    ) {
-      book = data;
-      previous = raw;
-    }
-  } catch {}
+  const workshop = window.BooplandWorkshop({
+    key, storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+  });
+  const { book, edits } = workshop;
+  let blocked = false;
   const index = (i, size) => Number.isInteger(i) && i >= 0 && i < size;
   let level = F?.pick(count) ?? (index(book.level, count) ? book.level : 0),
     mode = 0,
     S,
     U = {},
-    history = [],
-    active = null,
     stamp = 0,
     view = null,
     paintOnly = false;
@@ -953,85 +993,50 @@
     until = 0,
     pending = 0,
     drawScale = 1,
-    currentFrame = 0,
-    prior = null;
+    currentFrame = 0;
   const pageKey = (i = level, m = mode) => m + '-' + i;
-  book.stars = Object.fromEntries(
-    Object.entries(book.stars).filter(([k, v]) => /^[01234]-[0-9]+$/.test(k) && index(v, 4)),
-  );
-  if (!book.best || Array.isArray(book.best) || typeof book.best !== 'object') book.best = {};
   function persist(passive = false) {
-    if (!S || active !== null) return;
-    book.level = level;
-    book.mode = mode;
-    book.pages[pageKey()] = { s: clone(S), h: history.slice(-18) };
-    try {
-      const storage = F?.storage ?? localStorage;
-      const latest = storage.getItem(key);
-      if (previous && latest !== previous) {
-        if (passive) return;
-        try {
-          const remote = JSON.parse(latest);
-          if (remote?.stars && remote?.pages) {
-            for (let [k, v] of Object.entries(remote.stars))
-              if (index(v, 4)) book.stars[k] = max(book.stars[k] || 0, v);
-            for (let [k, v] of Object.entries(remote.pages)) if (k !== pageKey()) book.pages[k] = v;
-            if (remote.best && typeof remote.best === 'object') {
-              if (!book.best || typeof book.best !== 'object') book.best = {};
-              for (const [k, v] of Object.entries(remote.best))
-                if (v?.score > (book.best[k]?.score || 0)) book.best[k] = v;
-            }
-            app.merge?.(remote);
-          }
-        } catch {}
-      }
-      let value = JSON.stringify(book);
-      try {
-        storage.setItem(key, value);
-      } catch {
-        value = JSON.stringify(book, (k, v) => (k === 'h' && Array.isArray(v) ? undefined : v));
-        storage.setItem(key, value);
-      }
-      previous = value;
-      blocked = false;
-    } catch {
-      blocked = true;
-    }
+    if (S && !stroke.active) blocked = !workshop.save(level, mode, S, passive);
   }
   function remember() {
-    history.push(clone(S));
-    if (history.length > 48) history.shift();
+    edits.remember(S);
   }
   function restore() {
+    keys.reset();
     app.leave?.();
     U = {};
     app.restore?.();
   }
   function undo() {
-    if (active !== null || !history.length || app.noUndo?.()) return;
-    S = history.pop();
+    stepHistory(false);
+  }
+  function stepHistory(forward) {
+    if (stroke.active || app.noUndo?.()) return;
+    const next = edits.step(S, forward);
+    if (!next) return;
+    S = next;
     lastFlash = '';
     restore();
     commit();
   }
   function restart() {
-    if (active !== null) return;
+    if (stroke.active) return;
     remember();
     lastFlash = '';
     S = app.initial(level, mode);
-    if (app.noHistory?.()) history = [];
+    if (app.noHistory?.()) edits.load();
     restore();
     commit();
   }
   function visit(i, m = 0, restart = false) {
+    stroke.abort();
     if (S) persist();
-    active = null;
     level = i;
     mode = m;
-    history = [];
+    edits.load();
     lastFlash = '';
     paletteIndex = (i + m) % palette.length;
-    let old = book.pages[pageKey()];
+    const saved = book.pages[pageKey()];
     const valid = x => {
       try {
         return x && app.valid(x, i, m);
@@ -1039,14 +1044,18 @@
         return false;
       }
     };
-    if (!restart && valid(old?.s)) {
+    const resume = !restart;
+    const old = resume && workshop.restorePage(saved, valid);
+    if (old) {
       S = clone(old.s);
-      if (Array.isArray(old.h)) history = old.h.filter(valid).slice(-18);
+      if (!app.noHistory?.()) edits.load(old, valid);
     } else S = app.initial(i, m);
     restore();
     commit();
+    if (resume && saved && saved !== old) flash(old ? 'recovered' : 'damaged', 3500);
   }
   function refresh() {
+    if (canvas.getAttribute('aria-description') !== t('keys')) canvas.setAttribute('aria-description', t('keys'));
     if (!S) return;
     document.title = t('title');
     $('pick').textContent =
@@ -1059,7 +1068,8 @@
     $('session').textContent = F?.saveNote || (blocked ? t('temporary') : '');
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = (S.guided ? '? ' : '') + (app.status?.() || '');
-    $('undo').disabled = !history.length || !!app.noUndo?.();
+    $('undo').disabled = !edits.canUndo || !!app.noUndo?.();
+    $('redo').disabled = !edits.canRedo || !!app.noUndo?.();
     $('main').textContent = t(app.button?.() || 'done');
     $('main').disabled = !!app.disabled?.();
     tools = app.tools?.() || [];
@@ -1147,6 +1157,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      keys.draw(keyRing);
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -1160,51 +1175,6 @@
     if (app.step && app.step(dt, ts)) request();
     draw();
   }
-  function eventPoint(e) {
-    const b = canvas.getBoundingClientRect();
-    return {
-      x: clamp(((e.clientX - b.left) * W) / b.width, 0, W),
-      y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
-    };
-  }
-  function abort() {
-    if (active === null) return;
-    const id = active;
-    active = null;
-    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
-    if (prior) {
-      S = prior[0];
-      history = prior[1];
-      prior = null;
-      restore();
-    } else app.cancel?.();
-    refresh();
-    request();
-  }
-  function handle(e) {
-    const down = e.type === 'pointerdown';
-    if ((down && (active !== null || e.button !== 0 || dialog.open)) || (!down && active !== e.pointerId))
-      return;
-    const { x, y } = eventPoint(e);
-    if (down) {
-      if (app.busy?.()) return;
-      canvas.setPointerCapture(e.pointerId);
-      active = e.pointerId;
-      lastFlash = '';
-      prior = [clone(S), history.slice()];
-      app.down?.(x, y);
-    } else if (e.type === 'pointermove') app.move?.(x, y);
-    else if (e.type === 'pointerup') {
-      active = null;
-      prior = null;
-      app.up?.(x, y);
-      persist();
-    } else return abort();
-    if (e.type !== 'pointermove') refresh();
-    request();
-  }
-  for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
-    canvas.addEventListener(name, handle);
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   function element(tag, txt = '', cls = '') {
     let o = document.createElement(tag);
@@ -1215,7 +1185,7 @@
   function button(label, fn, cls = '') {
     let b = element('button', label, cls);
     b.onclick = () => {
-      if (active === null) fn();
+      if (!stroke.active) fn();
     };
     return b;
   }
@@ -1232,6 +1202,7 @@
   }
   function panel(title, redraw) {
     view = redraw;
+    dialog.classList.toggle('help', redraw === help);
     sheet.replaceChildren();
     let x = button('×', close, 'x');
     x.setAttribute('aria-label', t('close'));
@@ -1250,12 +1221,22 @@
     }
   });
   function help() {
+    const old = dialog.open && sheet.querySelector('.instructions');
+    const progress = old ? old.scrollTop / max(1, old.scrollHeight - old.clientHeight) : 0;
+    const reading = old === document.activeElement;
     panel(t('help'), help);
     for (let id of ['desc', 'guide', 'extra', 'rules', 'guided'])
       if (text[id] && (id !== 'guided' || app.hint)) sheet.append(element('p', t(id)));
     if (text.deep && mode === deep) sheet.append(element('p', t('deepGuide')), element('p', t('deepRules')));
     app.help?.();
-    sheet.append(button(t('resume'), close, 'prime'));
+    const body = element('div', '', 'instructions');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', t('help'));
+    body.append(...[...sheet.children].slice(1), element('p', t('keys'), 'keys'));
+    sheet.append(body, button(t('resume'), close, 'prime'));
+    if (reading) body.focus({ preventScroll: true });
+    body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
   }
   function grid(m = 0, n = count) {
     const grid = element('div', '', 'grid');
@@ -1269,33 +1250,34 @@
         i === level && m === mode ? 'on' : '',
       );
       const k = pageKey(i, m);
-      if (book.pages[k]?.h?.length && !book.stars[k]) b.classList.add('draft');
+      const page = book.pages[k];
+      if (i === level && m === mode) b.setAttribute('aria-current', 'true');
+      if ((page?.h?.length || page?.r?.length) && !book.stars[k]) {
+        b.classList.add('draft');
+        b.title = t('draft');
+      }
       b.append(element('small', stars(book.stars[k] || 0)));
       grid.append(b);
     }
     return grid;
   }
   function menu() {
+    workshop.sync();
     if (mode === deep) return extraLevels();
-    panel(t('menu'), menu);
+    panel(t(mode ? 'branch' : 'menu'), menu);
     if (text.deep) sheet.append(extraButton());
-    sheet.append(grid());
+    sheet.append(grid(mode));
     app.menu?.();
   }
   function assisted() {
     S.guided = true;
-    for (const h of history) if (!h.closed && !h.end && !(h.winner >= 0)) h.guided = true;
+    edits.assisted();
   }
   function tier(score, s = S) {
     return s.guided ? min(2, score) : score;
   }
   function bestRoute() {
-    const v = book.best?.[pageKey()];
-    try {
-      return v?.s && app.valid(v.s, level, mode) ? v.s : null;
-    } catch {
-      return null;
-    }
+    return workshop.best(pageKey());
   }
   function award(score, k = pageKey()) {
     score = tier(score);
@@ -1969,7 +1951,45 @@
       }
       return true;
     }
+    const keyFrame = () => clamp(round(U.f ?? M.plan(level, mode)[0][0]), 0, 13);
+    const keyLane = () => U.editLane ?? U.lane ?? S.track ?? 0;
     return {
+      key(k) {
+        const i = Number(k) - 1;
+        if (k === 'escape') {
+          if (!U.busy && !U.blind) return false;
+          start(false);
+        } else if (k === 'r' && !U.blind && (!U.busy || U.record)) record();
+        else if (U.blind && k === ' ') start(false);
+        else if (U.blind || (U.busy && !U.record)) return false;
+        else if (i >= 0 && i < 6) {
+          const lane = keyLane();
+          keys.playAt(67 + i * 97, 468);
+          U.editLane = lane;
+        } else if (k === 'arrowup' || k === 'arrowdown') {
+          const lane = Number(k === 'arrowdown');
+          U.editLane = U.lane = lane;
+          if (mode === 2) keys.playAt(52, lane ? 96 : 158);
+        } else if (U.record) return false;
+        else if (k === 'arrowleft' || k === 'arrowright' || k === 'home' || k === 'end') {
+          const f = k === 'home' ? 0 : k === 'end' ? 13 : clamp(keyFrame() + (k === 'arrowright' ? 1 : -1), 0, 13);
+          U.f = f;
+          U.head = M.windowStart(f);
+        } else if (k === ' ') {
+          const lane = keyLane();
+          keys.playAt(frameX(keyFrame()), 313 + 57 * lane);
+          U.editLane = U.lane = lane;
+        } else if (k === 't' || k === 'q' || k === 's') {
+          U.lane = keyLane();
+          keys.playAt(k === 't' ? 405 : k === 'q' ? 224 : 314, 48);
+        } else return false;
+        return true;
+      },
+      keyArt() {
+        if (U.blind || (U.busy && !U.record)) return;
+        if (!U.record) keyRing(frameX(keyFrame()), 313 + 57 * keyLane(), false, book.zoom ? 24 : 18);
+        for (let i = 0; i < 6; i++) keyMark(37 + i * 97, 431, i + 1, S.p === i);
+      },
       initial: (i, m) => ({
         ...base(i, m),
         track: 0,
@@ -1978,11 +1998,14 @@
         lanes: range(2, () => range(14, () => -1)),
       }),
       valid: (s, i, m) =>
-        validLevel(s, i, m) &&
-        index(s.p, 6) &&
-        s.lanes.length === 2 &&
-        s.lanes.every(a => a.length === 14 && a.every(v => v === -1 || index(v, 6))),
+        validLevel(s, i, m) && index(s.p, 6) &&
+        (s.track === undefined || index(s.track, 2)) &&
+        (s.style === undefined || (Array.isArray(s.style) && s.style.length === 2 &&
+          s.style.every(row => Array.isArray(row) && row.length === 14 && row.every(x => index(x, 3))))) &&
+        Array.isArray(s.lanes) && s.lanes.length === 2 &&
+        s.lanes.every(row => Array.isArray(row) && row.length === 14 && row.every(x => x === -1 || index(x, 6))),
       restore() {
+        S.track ??= 0;
         S.style ??= range(2, () => Array(14).fill(0));
       },
       help() {
@@ -2036,14 +2059,27 @@
   })();
   const deep = text.deep ? app.modes || 2 : -1;
   if (deep > 0) app.modes = deep + 1;
+  const stroke = workshop.gestures({
+    app, canvas, dialog, width: W, height: H, commit, refresh, request,
+    readState() {
+      lastFlash = '';
+      return S;
+    },
+    rollback(state) {
+      S = state;
+      lastFlash = '';
+      restore();
+    },
+  });
   const safe = fn => () => {
-    if (active === null) fn();
+    if (!stroke.active) fn();
   };
   $('pick').onclick = safe(menu);
   $('help').onclick = safe(help);
   $('gallery').onclick = safe(gallery);
   $('branch').onclick = safe(branch);
   $('undo').onclick = undo;
+  $('redo').onclick = () => stepHistory(true);
   $('reset').onclick = restart;
   $('main').onclick = safe(() => {
     lastFlash = '';
@@ -2051,40 +2087,34 @@
     refresh();
     request();
   });
-  document.addEventListener('keydown', e => {
-    if (
-      dialog.open ||
-      active !== null ||
-      e.repeat ||
-      e.target instanceof HTMLButtonElement ||
-      e.target instanceof HTMLInputElement ||
-      e.target instanceof HTMLAnchorElement
-    )
-      return;
-    if ((e.key === 'Enter' || e.key === ' ') && !$('main').disabled) {
-      e.preventDefault();
-      $('main').click();
-    } else if (e.key.toLowerCase() === 'z' && !$('undo').disabled) {
-      e.preventDefault();
-      undo();
-    } else if (app.key?.(e.key)) {
-      e.preventDefault();
-      commit();
-    }
+  const useTool = index => $('extras').children[index]?.click();
+  function keyRing(x, y, pressed = false, radius = 17) {
+    circle(x, y, radius, null, '#fff9e6', 7);
+    circle(x, y, radius, null, pressed ? red : ink, 3);
+  }
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 13, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.7);
+    label(x, y, String(key), 18, selected ? '#fff9e6' : ink);
+  }
+  const keys = window.BooplandDrawingKeys({
+    app, canvas, dialog, sheet, request, width: W, height: H,
+    main: $('main'), view: () => view?.(), shortcut: workshop.shortcut,
+    active: () => stroke.pointer, abort: stroke.abort,
+    begin: stroke.begin, finish: stroke.finish, move: stroke.move,
+    dismiss: () => app.key('escape'),
   });
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    keys.redrawDialog();
     request();
   });
   window.addEventListener('pagehide', () => {
-    abort();
+    stroke.abort();
     persist(true);
   });
-  window.addEventListener('blur', abort);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      abort();
+      stroke.abort();
       persist(true);
     } else {
       stamp = 0;
@@ -2096,6 +2126,10 @@
     request();
   });
   new ResizeObserver(fit).observe($('stage'));
+  workshop.validate({
+    count, modes: app.modes || 2, limit: app.limit, valid: app.valid,
+    rate: s => M.judge(s).stars,
+  });
   const resumeMode = !F && index(book.mode, app.modes || 2) ? book.mode : 0;
   visit(index(level, app.limit?.(resumeMode) || count) ? level : 0, resumeMode);
   fit();

@@ -162,7 +162,7 @@ dialog[open]{display:flex;flex-direction:column;max-height:90dvh;padding:16px 18
  .stage .legend b{display:none}
 }
 @media(max-width:720px) and (min-height:491px),(max-width:550px),(max-height:490px){
- .shell{min-height:500px;padding:3px max(7px,env(safe-area-inset-right)) 5px max(7px,env(safe-area-inset-left));gap:4px}
+ .shell{min-height:500px;padding:max(3px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));gap:4px}
  .mast{gap:2px;padding:0}
  .mast .brand{padding-left:4px;gap:3px}
  .mast .brand svg,.mast .back span,.mast nav #orders svg,.mast nav #daily span,.mast nav #daily.delivered:after{display:none}
@@ -262,3 +262,4 @@ dialog[open]{display:flex;flex-direction:column;max-height:90dvh;padding:16px 18
   .stage #crank{min-height:36px;font-size:14px;padding:3px 6px}
   #crank svg{width:19px;height:19px}
 }
+:root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }

@@ -194,3 +194,11 @@ footer:empty{display:none}
   #veil[data-page="break"] #sheet canvas.engine{width:44px}
 
 }
+@media (max-width:960px) and (orientation:landscape){
+  #deck #kit{padding-inline:3px}
+  #deck #kit i{display:none}
+}
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+@media (max-width:370px){
+ .nights{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

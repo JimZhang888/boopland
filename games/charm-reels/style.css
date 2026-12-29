@@ -32,7 +32,7 @@ button {
 }
 button:disabled {cursor:default;opacity:.57}
 @media(hover:hover) {
-  button:enabled:hover {background-color:#f5e8c9;transform:translateY(-1px)}
+  button:enabled:hover {background-color:#f5e8c9;}
   a:hover {color:var(--green)}
 }
 button:enabled:active {transform:translateY(1px)}
@@ -217,7 +217,7 @@ progress::-moz-progress-bar {background:#7a9254}
 .footnote span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 
 /* Notebook and shop */
-dialog {
+dialog {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   padding:0;width:min(774px,calc(100% - 24px));max-width:100%;
   max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   color:var(--ink);box-shadow:0 4px 0 #ddccab,0 6px 0 #bc9b6a,0 13px 36px #51391e30;
@@ -536,7 +536,7 @@ dialog button[aria-pressed=true] {border-color:#749159;background-color:#e6edcf;
  .modal-actions {gap:6px}
 }
 @media(max-width:365px),(max-height:375px){
- .game-shell {padding-block:5px}
+ .game-shell {padding-block:max(5px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-bottom))}
  .tools #plan,.tools #details,.tools #bag {font-size:11px;min-height:39px}
  .tools .sprite {display:none}
  #plan::before {width:23px;height:22px}
@@ -562,3 +562,7 @@ dialog button[aria-pressed=true] {border-color:#749159;background-color:#e6edcf;
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {transition:none!important;animation:none!important}
 }
+:root:lang(vi) { --script: "Palatino Linotype", "Times New Roman", serif; }
+
+dialog[open] { max-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px); }
+@media(max-width:360px){ :root:lang(tr) .route-grid button{padding-inline:1px} }

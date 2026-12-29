@@ -6,10 +6,12 @@
   const $=id=>document.getElementById(id), t=(key,values)=>I.t('seat-harmony.'+key,values), name=i=>t('p'+i);
   const key='boopland-seat-harmony-v1' + PaperTrial.suffix;
   document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',art.icon(el.dataset.icon)));
+  if(!window.BooplandProgress)return;
+  const storage=window.BooplandFeed?.storage ?? window.BooplandProgress({scores:{stars:'max'}});
   let raw=null, storageAvailable=true;
-  try { raw=(window.BooplandFeed?.storage ?? localStorage).getItem(key); } catch (_) { storageAvailable=false; }
+  try { raw=storage.getItem(key); } catch (_) { storageAvailable=false; }
   const restored=E.restore(raw,levels);
-  let progress=restored.progress, selected=0, focused=0, hintTier=0, activeHint=null, dialogMode=null, drag=null, suppressClick=0, toastTimer;
+  let progress=restored.progress, selected=0, focused=0, hintTier=0, activeHint=null, dialogMode=null, drag=null, dragPointer=null, toastTimer;
   if (window.BooplandFeed) {
     progress.freeChoice = true;
     E.openLevel(progress, levels, window.BooplandFeed.pick(levels.length));
@@ -18,7 +20,11 @@
   function node(tag, text, className) { const e=document.createElement(tag); if(text!==undefined)e.textContent=text; if(className)e.className=className; return e; }
   function button(text, handler, cls='') { const b=node('button',text,cls); b.addEventListener('click',handler);return b; }
   function persist(){
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(key,E.save(progress)); }
+    try {
+      storage.setItem(key,E.save(progress));
+      if(!storageAvailable&&$('toast').textContent===t('saveUnavailable'))$('toast').hidden=true;
+      storageAvailable=true;
+    }
     catch(_){ if(storageAvailable) toast(t('saveUnavailable')); storageAvailable=false; }
   }
   function toast(message){ clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3800); }
@@ -136,9 +142,20 @@
       if(won)showWin();
     }
   }
+  function updateJourney(entering=false){
+    if(window.BooplandFeed||!storageAvailable)return;
+    try{
+      const current=storage.getItem(key);
+      if(!current)return;
+      const latest=E.restore(current,levels);
+      if(latest.recovered)return;
+      if(entering&&current!==raw){progress=latest.progress;render();}
+      else progress.stars=latest.progress.stars;
+    }catch{storageAvailable=false;}
+  }
   function closeDialog(){
     const old=dialogMode;dialogMode=null;$('modal').close();
-    if(old==='intro'){progress.introSeen=true;persist();if(restored.recovered)toast(t('saveRecovered'));else if(!storageAvailable)toast(t('saveUnavailable'));}
+    if(old==='intro'){updateJourney(true);progress.introSeen=true;persist();if(restored.recovered)toast(t('saveRecovered'));else if(!storageAvailable)toast(t('saveUnavailable'));}
   }
   function dialog(mode,title){
     $('modal').dataset.mode=mode;
@@ -165,6 +182,7 @@
     $('modal-actions').append(button(t('continue'),closeDialog,'primary'));
   }
   function showMap(){
+    updateJourney();
     dialog('map',t('mapTitle'));
     $('modal-body').append(node('p',t('totalStars',{n:progress.stars.reduce((a,b)=>a+b,0)})));
     for(let scene=0;scene<4;scene++){
@@ -206,11 +224,11 @@
     $('modal-actions').append(button(t('replay'),restart),button(t(progress.current===31?'journey':'next'),advance,'primary'));
   }
   $('roster').addEventListener('click',event=>{
-    if(performance.now()<suppressClick)return;
+    if (event.detail && dragPointer !== null && (!event.pointerId || event.pointerId === dragPointer || event.pointerType === 'mouse' || event.sourceCapabilities?.firesTouchEvents)) { dragPointer = null; return; }
     const b=event.target.closest('[data-person]');if(b)select(Number(b.dataset.person));
   });
   $('seats').addEventListener('click',event=>{
-    if(performance.now()<suppressClick)return;
+    if (event.detail && dragPointer !== null && (!event.pointerId || event.pointerId === dragPointer || event.pointerType === 'mouse' || event.sourceCapabilities?.firesTouchEvents)) { dragPointer = null; return; }
     const b=event.target.closest('[data-seat]');if(!b)return;
     const seat=Number(b.dataset.seat), person=state().placements.indexOf(seat);
     if(selected!==null && state().placements[selected]!==seat)performMove(selected,seat);
@@ -229,6 +247,8 @@
     $('happy-count').textContent = text;
   }
   function startPointer(event){
+    if(!event.isPrimary||drag)return;
+    dragPointer=null;
     if(event.button!==0 || $('modal').open)return;
     let person=-1;
     const card=event.target.closest('[data-person]'),seat=event.target.closest('[data-seat]');
@@ -253,14 +273,14 @@
   document.addEventListener('pointerup',event=>{
     if(!drag || event.pointerId!==drag.id)return;
     if(drag.active){
-      suppressClick=performance.now()+350;
+      dragPointer=event.pointerId;
       const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-seat]');
       if(target)performMove(drag.person,Number(target.dataset.seat));
       else {const r=$('roster').getBoundingClientRect();if(event.clientX>=r.left&&event.clientX<=r.right&&event.clientY>=r.top&&event.clientY<=r.bottom)performMove(drag.person,null);}
     }
     drag=null;previewSeat(null);$('drag-ghost').hidden=true;document.querySelectorAll('.drop-hover').forEach(e=>e.classList.remove('drop-hover'));
   });
-  document.addEventListener('pointercancel',()=>{drag=null;previewSeat(null);$('drag-ghost').hidden=true;document.querySelectorAll('.drop-hover').forEach(e=>e.classList.remove('drop-hover'));});
+  document.addEventListener('pointercancel',event=>{if(event.pointerId!==drag?.id)return;drag=null;previewSeat(null);$('drag-ghost').hidden=true;document.querySelectorAll('.drop-hover').forEach(e=>e.classList.remove('drop-hover'));});
   $('undo').addEventListener('click',()=>{if(E.undo(state())){selected=null;clearHint();persist();render();}});
   $('hint').addEventListener('click',()=>{
     if(E.evaluate(level(),state()).won){advance();return;}
@@ -270,7 +290,6 @@
   $('restart').addEventListener('click',showReset);$('journey').addEventListener('click',showMap);$('help').addEventListener('click',()=>showGuide(false));$('modal-close').addEventListener('click',closeDialog);
   $('modal').addEventListener('cancel',event=>{event.preventDefault();closeDialog();});
   window.addEventListener('boopland:languagechange',()=>{const mode=dialogMode;render();if(mode==='intro'||mode==='help')showGuide(mode==='intro');else if(mode==='map')showMap();else if(mode==='reset')showReset();else if(mode==='win')showWin();});
-  window.addEventListener('pagehide',persist);
   // Read-only diagnostics used by integration tests. All play still goes through UI actions.
   window.SeatHarmonyApp=Object.freeze({snapshot:()=>JSON.parse(E.save(progress))});
   render();

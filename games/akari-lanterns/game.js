@@ -6,13 +6,21 @@
   const definitions=window.AkariLevels;
   const levels=definitions.map(item=>E.parse(item.rows,item.id));
   const saveKey='boopland-akari-lanterns-v1';
+  if (!window.BooplandBook || !window.BooplandProgress) return;
+  const saves = window.BooplandBook({
+    pages: ['sessions'], sets: ['completed', 'dates'], groups: [['daily']],
+    merge(next,other,before){
+      const midnight=!next.dailyMode && before.daily?.id!==other.daily?.id;
+      if(other.daily?.id===L.dayKey() && (midnight || next.daily?.id!==other.daily.id))next.daily=other.daily;
+    }
+  });
   let stored=null,storageAvailable=true;
-  try {stored=(window.BooplandFeed?.storage ?? localStorage).getItem(saveKey);} catch {storageAvailable=false;}
+  try {stored=saves.getItem(saveKey);} catch {storageAvailable=false;}
   const progress=E.restoreProgress(levels,stored);
   if (window.BooplandFeed) progress.current = window.BooplandFeed.pick(levels.length);
-  const today=L.dayKey(), pool=window.AkariDaily;
-  const dailyDef=pool[L.dailyIndex(today,pool.length)];
-  const dailyLevel=E.parse(dailyDef.rows,today);
+  const pool=window.AkariDaily;
+  let today=L.dayKey(), dailyDef=pool[L.dailyIndex(today,pool.length)];
+  let dailyLevel=E.parse(dailyDef.rows,today);
   let ext;
   try{ext=JSON.parse(stored);}catch{}
   progress.daily=E.restoreSession(dailyLevel,ext?.version===1?ext.daily:null);
@@ -33,7 +41,7 @@
   function analysis(){return E.analyze(level(),state().cells);}
   function formatTime(seconds){return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');}
   function save(){
-    try {(window.BooplandFeed?.storage ?? localStorage).setItem(saveKey,JSON.stringify(progress));storageAvailable=true;}
+    try {saves.setItem(saveKey,JSON.stringify(progress));storageAvailable=true;}
     catch {storageAvailable=false;}
     $('storage-notice').hidden=storageAvailable;
   }
@@ -224,6 +232,7 @@
   }
   function move(next,index,hint=false){
     if(next===state())return;
+    if(!state().moves) clockMark=performance.now();
     setState(next);resetView();setFocus(index,false);
     if(next.cells[index]===E.LAMP)lastLight=index;
     if(hint){
@@ -253,9 +262,27 @@
     const next=E.undo(state());if(next===state())return;
     setState(next);resetView();message={key:'undone'};save();render();
   }
+  function refreshDaily(){
+    const date=L.dayKey();
+    if(date===today)return;
+    today=date;
+    dailyDef=pool[L.dailyIndex(today,pool.length)];
+    dailyLevel=E.parse(dailyDef.rows,today);
+    progress.daily=E.restoreSession(dailyLevel,null);
+  }
+  window.BooplandDay?.onChange(()=>{
+    if(!progress.dailyMode){refreshDaily();render();}
+  });
   function switchLevel(index,day=false){
     if(!Number.isInteger(index)||!levels[index])return;
-    progress.current=index;progress.dailyMode=day;resetView();mode=E.LAMP;
+    resetClock();refreshDaily();progress.current=index;progress.dailyMode=day;resetView();mode=E.LAMP;
+    if(storageAvailable){
+      try{
+        const latest=JSON.parse(saves.getItem(saveKey));
+        const page=day ? latest?.daily : latest?.sessions?.[index];
+        if(latest?.version===1 && page?.id===level().id)setState(E.restoreSession(level(),page));
+      }catch{ /* Keep local lamps and notes when storage is unavailable. */ }
+    }
     if(!day&&state().moves>0)message={key:'resumed',values:{n:index+1}};
     buildBoard();save();render();setFocus(level().white[0]);
   }
@@ -312,6 +339,7 @@
   });
   board.addEventListener('focusin',event=>{const cell=event.target.closest('.cell');if(cell)setFocus(Number(cell.dataset.index),false);});
   board.addEventListener('keydown',event=>{
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
     const l=level(),key=event.key.toLowerCase(),r=Math.floor(focusIndex/l.w),c=focusIndex%l.w;
     let next=focusIndex;
     if(key==='arrowleft')next=r*l.w+Math.max(0,c-1);
@@ -330,8 +358,8 @@
     event.preventDefault();setFocus(next);
   });
   document.addEventListener('keydown',event=>{
-    if(event.key==='Escape'&&study&&!document.querySelector('dialog[open]'))leaveStudy();
-    if(event.key.toLowerCase()==='z'&&!event.altKey&&!event.metaKey&&!document.querySelector('dialog[open]')){event.preventDefault();if(!event.repeat)undo();}
+    if(!event.ctrlKey&&!event.altKey&&!event.metaKey&&event.key==='Escape'&&study&&!document.querySelector('dialog[open]'))leaveStudy();
+    if(event.key.toLowerCase()==='z'&&!event.altKey&&!event.shiftKey&&!document.querySelector('dialog[open]')){event.preventDefault();if(!event.repeat)undo();}
   });
   for(const [id,m] of [['mode-lamp',E.LAMP],['mode-note',E.NOTE],['mode-ray',RAY]])$(id).onclick=()=>{mode=m;resetView();render();};
   $('undo').onclick=undo;
@@ -350,7 +378,7 @@
   });
   $('restart').addEventListener('click',()=>showDialog('restart-dialog'));
   $('confirm-restart').addEventListener('click',()=>{
-    closeDialog($('restart-dialog'));setState(E.restart(level()));resetView();mode=E.LAMP;message={key:'restarted'};
+    closeDialog($('restart-dialog'));resetClock();setState(E.restart(level()));resetView();mode=E.LAMP;message={key:'restarted'};
     save();render();setFocus(level().white[0]);
   });
   $('help').addEventListener('click',()=>showDialog('help-dialog'));
@@ -369,15 +397,34 @@
     for(let tries=0;tries<levels.length && progress.completed.includes(levels[next].id);tries++)next=(next+1)%levels.length;
     switchLevel(next);setFocus(level().white[0]);
   });
-  document.addEventListener('visibilitychange',save);
+  document.addEventListener('visibilitychange', () => { tickClock(); save(); });
   window.addEventListener('pagehide',save);
   window.addEventListener('boopland:languagechange',()=>{render();if($('levels-dialog').open)renderLevels();fitBoard();});
   window.addEventListener('resize',fitBoard);
   if(typeof ResizeObserver!=='undefined')new ResizeObserver(fitBoard).observe($('board-space'));
-  setInterval(()=>{
-    if(study||document.hidden||document.querySelector('dialog[open]')||!state().moves||analysis().solved)return;
-    state().seconds++;renderClock();if(state().seconds%5===0)save();
-  },1000);
+  // A timer may fire immediately after a cached page resumes. Count only
+  // foreground time, carrying fractions so short pauses do not round up.
+  let clockMark = document.hidden ? null : performance.now(), carryMs = 0;
+  function resetClock() {
+    clockMark = document.hidden ? null : performance.now();
+    carryMs = 0;
+  }
+  function tickClock() {
+    const now = performance.now(), delta = clockMark === null ? 0 : Math.max(0, now - clockMark);
+    clockMark = document.hidden ? null : now;
+    if (!delta || study || !state().moves || document.querySelector('dialog[open]') || analysis().solved) return;
+    carryMs += delta;
+    const seconds = Math.floor(carryMs / 1000);
+    if (!seconds) return;
+    carryMs -= seconds * 1000;
+    state().seconds += seconds;
+    renderClock();
+    if (state().seconds % 5 < seconds) save();
+  }
+  document.addEventListener('close', e => {
+    if (e.target.tagName === 'DIALOG') clockMark = document.hidden ? null : performance.now();
+  }, true);
+  setInterval(tickClock, 250);
   const tiles=new Image();tiles.src='art/tiles.webp';
   if(tiles.decode)window.BooplandLoader?.waitFor(tiles.decode());
   buildBoard();render();save();

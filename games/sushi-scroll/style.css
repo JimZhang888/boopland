@@ -64,7 +64,7 @@ dialog[open]{display:flex;flex-direction:column}
 #page .chef{width:min(13vh,100px);margin:auto}
 #page .chip{font-size:15px;flex:none}
 .tabs{display:flex;gap:8px}
-.tabs button{width:50%;font-size:14px}
+#page .tabs button{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
 #list{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
 #list button{position:relative;background:#fff9eb;border:1px solid #cdbd9f;border-radius:10px;font:600 14px Georgia;color:var(--brown);flex-direction:column;gap:0;padding:1px}
 #list button.done{background:#f0f4dc}

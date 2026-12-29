@@ -22,7 +22,11 @@ for(let i=0;i<plan.length;i++){let {name,args}=plan[i];if(name==='move'){let des
 else if(name==='catchFish'){await p.locator('#act').click();}
 else if(name==='pack'){await p.locator('#modalActions button').filter({hasText:T.en.pack}).click();await p.locator('#close').click();}
 else if(name==='sell'||name==='rest'||name==='upgrade'){await p.locator('#act').click();if(name==='upgrade'){let idx=['tank','hold','lamp','net'].indexOf(args[0]);await p.locator('.card button').nth(idx).click();}else {let b=p.locator('#modalActions button').filter({hasText:name==='sell'?T.en.sell:T.en.rest});if(await b.isEnabled())await b.click();}await p.locator('#close').click();}
-else if(name==='wait'){await p.keyboard.press('Space');}
+else if(name==='wait'){
+  // Space on a focused port button reopens the port. Use the sea shortcut instead.
+  const {turns}=await read(p);await p.locator('#map').press('Space');
+  assert.equal((await read(p)).turns,turns+1);
+}
 else if(name==='claim'){await p.locator('#quest').click();await p.locator('#modalActions button').filter({hasText:T.en.claim}).click();if(i===plan.length-1)await snap(p,'ending');await p.locator('#close').click();}uiActions++;}
 let final=await read(p);assert(final.won);assert.equal(final.seen.length,16);assert.equal(final.rescues,0);report.checks.push({name:'Legal full story through mouse/keyboard UI',uiActions,ruleActions:plan.length,days:final.day,species:final.seen.length});await p.reload();await begin(p);assert.deepEqual(await read(p),final);
 await p.evaluate(()=>BooplandI18n.setLanguage('fr'));assert.equal(await p.title(),T.fr.title);assert.deepEqual(await read(p),final);report.checks.push('Save reload and language change preserve completed voyage');

@@ -38,24 +38,64 @@
   const key='boopland.origami-bastion.v1',feed=window.BooplandFeed;
   const start=feed?.pick(levels.length)??0;
   let r,speed=1,muted=false,expert=false,savable=true,audio;
-  let previous;
+  let previous=null;
+  const count=n=>Number.isSafeInteger(n)&&n>=0;
+  const cleared=h=>Number.isInteger(h?.id)&&levels[h.id]&&count(h.life)&&h.life>0&&h.life<=6&&
+    count(h.kills)&&count(h.casts);
+  function playable(game){
+    const b=game.b,l=levels[b?.id];
+    const card=i=>count(i)&&!!game.deck[i];
+    return Number.isInteger(b?.id)&&l&&Number.isInteger(b.w)&&l.waves[b.w]&&
+      ['ready','active','lost','won'].includes(b.status)&&
+      [b.life,b.ink,b.time,b.kills,b.casts,b.regen].every(count)&&b.life<=6&&
+      (b.status!=='active'||[b.cursor,b.tick,b.spawn].every(count))&&
+      Array.isArray(b.hand)&&b.hand.length===4&&b.hand.every(i=>i===null||card(i))&&
+      Array.isArray(b.draw)&&b.draw.every(card)&&Array.isArray(b.spent)&&b.spent.every(card)&&
+      Array.isArray(b.towers)&&b.towers.every(t=>t&&card(t.i)&&count(t.pad)&&l.pads[t.pad]&&
+        [1,2,3].includes(t.lv)&&[t.cd,t.haste,t.aim,t.kick].every(Number.isFinite))&&
+      Array.isArray(b.units)&&b.units.every(u=>u&&Object.hasOwn(E.bugs,u.k)&&
+        [u.x,u.y,u.d,u.hp,u.max,u.v,u.armor,u.hit,u.stun,u.slow,u.heat,u.burn].every(Number.isFinite));
+  }
   function load(raw){
-    const data=JSON.parse(raw);
-    if(data){
-      const game=data.r,b=game.b;
-      if(levels[b.id]?.waves[b.w]&&game.deck.length>=6&&game.deck.every(c=>/^[CHBRFG][gw]?$/.test(c))&&
-        b.hand.length===4&&b.towers.every(t=>game.deck[t.i]&&levels[b.id].pads[t.pad])&&
-        Array.isArray(b.units)&&Array.isArray(game.history)&&['battle','end','draft','route','shop'].includes(game.step)){
-        r=game;muted=!!data.muted;expert=!!data.expert;speed=[1,2,3].includes(data.speed)?data.speed:1;
-        return true;
+    const data=JSON.parse(raw),game=data?.r;
+    if(!game||typeof game!=='object'||Array.isArray(game))return false;
+    const b=game.b,history=Array.isArray(game.history)?game.history.filter(cleared):[];
+    const id=Number.isInteger(b?.id)&&levels[b.id]?b.id:history.at(-1)?.id;
+    if(id==null)return false;
+    const deckOK=Array.isArray(game.deck)&&game.deck.length>=6&&
+      game.deck.every(c=>typeof c==='string'&&/^[CHBRFG][gw]?$/.test(c));
+    game.history=history;
+    if(!count(game.seed))game.seed=0;
+    if(![0,1,2].includes(game.bonus))game.bonus=0;
+    if(!count(game.losses))game.losses=0;
+    const won=history.find(h=>h.id===id);
+    if(!deckOK||!playable(game)){
+      // Keep completed chapters if a card or a frame of the current wave is damaged.
+      if(!deckOK)game.deck=E.run(id,!!game.hard,game.seed).deck;
+      const step=game.step;
+      E.enter(game,id);
+      if(won){
+        Object.assign(game.b,won,{status:'won',w:levels[id].waves.length-1});
+        game.step=step;
       }
     }
+    if(game.b.status==='won'){
+      if(!won&&cleared(game.b)){
+        const {id,life,kills,casts,aid}=game.b;
+        history.push({id,life,kills,casts,aid});
+      }
+      if(id===9)game.step='end';
+      else if(!['draft','route','shop'].includes(game.step))game.step='route';
+      if(game.step==='shop'&&![1,2].includes(game.work))game.step='route';
+    }else game.step='battle';
+    r=game;muted=!!data.muted;expert=!!data.expert;speed=[1,2,3].includes(data.speed)?data.speed:1;
+    return true;
   }
-  const storage=()=>feed?.storage??localStorage;
+  const storage=()=>feed?.storage??window.BooplandStorage??localStorage;
   try{
     previous=storage().getItem(key);
     load(previous);
-  }catch{/* A damaged save is replaced on the next successful write. */}
+  }catch{savable=false;}
   if(!r)r=E.run(start);
   function save(){
     try{
@@ -64,6 +104,7 @@
       if(next===previous||storage().getItem(key)!==previous)return;
       storage().setItem(key,next);
       previous=next;
+      savable=true;
     }catch{savable=false;}
   }
   // Sound effects only. Never start or resume audio until a gesture.
@@ -84,7 +125,7 @@
   }
   function fx(...args){Stage.fx(...args);if(args[0]!=='pop')sound(args[0]);}
   const ui={slot:0,mode:'build',cursor:null,hover:null,suggest:null,tower:null,clock:0};
-  let paused=r.b.status==='active',notice='',messageUntil=0,stack=[],pick=0,review=0,inspect=0;
+  let paused=r.b.status==='active',notice='',noticeTimer=0,stack=[],pick=0,review=0,inspect=0;
   const chapter=()=>levels[r.b.id].chapter;
   const sel=()=>r.deck[r.b.hand[ui.slot]];
   const current=()=>stack.at(-1)||(r.step==='battle'?(r.b.status==='lost'?'lost':null):r.step);
@@ -101,7 +142,8 @@
     inspect=pick=review=0;
   }
   function warn(k){
-    notice=k;messageUntil=performance.now()+2450;hint();
+    notice=k;hint();clearTimeout(noticeTimer);
+    noticeTimer=setTimeout(()=>{if(notice){notice='';hint();}},2450);
   }
   function hint(){
     const b=r.b;
@@ -194,6 +236,12 @@
     const done=r.history.some(a=>ids.includes(a.id));
     return '<i class="'+(done?'passed':j===chapter()?'here':'')+'">'+(done?icon('check'):j+1)+'</i>';
   }).join('')+'</div>';
+  function historyRows(){
+    if(!r.history.length)return '';
+    return '<ol class="chapters">'+r.history.map(h=>
+      '<li><b>'+(levels[h.id].chapter+1)+'</b><span>'+tr('l'+h.id)+'</span><strong>'+star(stars(h.life))+'</strong></li>'
+    ).join('')+'</ol>';
+  }
   function explain(card){
     const a=stats(card);
     return info(a.k,name(card)+' · '+tr('range')+' '+a.r,
@@ -221,7 +269,7 @@
       case 'map':
         return h2(tr('map'))+track()+txt(note)+
           (r.hard?txt(tr('hard')):'')+
-          r.history.map(h=>'<b>'+tr('l'+h.id)+' '+star(stars(h.life))+'</b> ').join('')+
+          historyRows()+
           (r.step==='battle'?info('gate',tr('l'+b.id),tr('wave')+' '+(b.w+1)+'/'+l.waves.length+' · '+tr('deck')+' '+r.deck.length):'')+
           (r.step==='battle'?full('ask','retry'):'')+full('fresh','again')+(expert?full('hard','hard'):'')+full('close','resume',true);
       case 'ask':case 'fresh':case 'hard':
@@ -272,8 +320,8 @@
             '<span class="'+(z.bonus?'red':'')+'">'+tr(z.bonus?'bonus':'normal')+'</span>'+icon('more'));
         }).join('')+'</div>';
       case 'end':
-        return h2(tr('finish'))+fig('C','hero')+track()+summary([['count',r.history.length],['slain',r.history.reduce((n,h)=>n+h.kills,0)],['spell',r.history.reduce((n,h)=>n+h.casts,0)]])+
-          '<p>'+r.history.map(h=>tr('l'+h.id)+' '+star(stars(h.life))).join('　')+'</p>'+full('new','again',true)+full('expert','hard');
+        return h2(tr('finish'))+fig('C','hero')+summary([['count',r.history.length],['slain',r.history.reduce((n,h)=>n+h.kills,0)],['spell',r.history.reduce((n,h)=>n+h.casts,0)]])+
+          historyRows()+full('new','again',true)+full('expert','hard');
     }
   }
   function modal(resetScroll=true){
@@ -287,7 +335,7 @@
     figures(panel);panel.focus({preventScroll:true});panel.scrollTop=resetScroll?0:scroll;
   }
   function refresh(scroll=true){
-    populate();modal(scroll);Stage.paint(r,ui);save();
+    populate();modal(scroll);Stage.paint(r,ui);save();wake();
   }
   function open(what){
     if(what==='forecast')review=r.b.w;
@@ -296,7 +344,7 @@
       if(current()===what){close();return;}
       if(stack.at(-1)==='help'||stack.at(-1)==='map')stack.pop();
     }
-    stack.push(what);modal();
+    stack.push(what);last=0;modal();
   }
   function close(){
     if(stack.pop()==='tower'){ui.tower=null;ui.hover=null;}
@@ -384,14 +432,15 @@
     return {x:(e.clientX-rect.left)*E.W/rect.width,y:(e.clientY-rect.top)*E.H/rect.height};
   }
   screen.addEventListener('click',e=>{if(ui.mode==='spell'&&!busy())cast(point(e));});
-  screen.addEventListener('pointermove',e=>{if(ui.mode==='spell'&&!busy())ui.cursor=point(e);});
+  screen.addEventListener('pointermove',e=>{if(ui.mode==='spell'&&!busy()){ui.cursor=point(e);wake();}});
   $('#pads').addEventListener('pointerover',e=>{
-    if(e.target.dataset.do&&!busy())ui.hover=Number(e.target.dataset.do.split('-')[1]);
+    if(e.target.dataset.do&&!busy()){ui.hover=Number(e.target.dataset.do.split('-')[1]);wake();}
   });
-  $('#pads').addEventListener('pointerout',()=>ui.hover=null);
-  $('#pads').addEventListener('focusin',e=>{if(e.target.dataset.do)ui.hover=Number(e.target.dataset.do.split('-')[1]);});
-  $('#pads').addEventListener('focusout',()=>ui.hover=null);
+  $('#pads').addEventListener('pointerout',()=>{ui.hover=null;wake()});
+  $('#pads').addEventListener('focusin',e=>{if(e.target.dataset.do){ui.hover=Number(e.target.dataset.do.split('-')[1]);wake();}});
+  $('#pads').addEventListener('focusout',()=>{ui.hover=null;wake()});
   document.addEventListener('keydown',e=>{
+    if(e.key===' '&&e.target.closest?.('a,button'))return;
     if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
     if(e.key==='Escape'){
       if(stack.length)close();
@@ -411,13 +460,17 @@
   }
   new ResizeObserver(layout).observe($('#table'));
   window.addEventListener('boopland:languagechange',()=>refresh(false));
-  let last=0,acc=0,id=0,paintAt=0;
-  function advance(now){
-    if(document.hidden)return;
+  let last=0,acc=0,id=0,paintAt=0,idleTimer=0;
+  function wake(){
+    if(id||document.hidden||busy())return;
+    if(idleTimer){clearTimeout(idleTimer);idleTimer=0;}
     id=requestAnimationFrame(advance);
+  }
+  Stage.calm.addEventListener('change',wake);
+  function advance(now){
+    id=0;
+    if(document.hidden||busy()){last=0;return;}
     const elapsed=last?Math.min(.1,(now-last)/1000):0;last=now;
-    if(notice&&now>=messageUntil){notice='';hint();}
-    if(busy())return;
     const b=r.b;
     if(playing()){
       acc+=elapsed*speed;
@@ -436,13 +489,14 @@
       meta();hint();
     }
     if(!paused&&ui.mode!=='spell')ui.clock+=elapsed;
-    if(playing()||now-paintAt>32){
-      Stage.paint(r,ui,Math.min(.08,(now-paintAt)/1000));paintAt=now;
-    }
+    Stage.paint(r,ui,Math.min(.08,(now-paintAt)/1000));paintAt=now;
+    if(playing())wake();
+    else if(Stage.busy()||(!Stage.calm.matches&&!paused&&ui.mode!=='spell'))idleTimer=setTimeout(wake,29);
+    else last=0;
   }
   function suspend(){
     if(r.b.status==='active'){paused=true;stopAim();}
-    save();cancelAnimationFrame(id);last=0;
+    save();cancelAnimationFrame(id);clearTimeout(idleTimer);id=0;last=0;
     if(audio?.state==='running')audio.suspend().catch(()=>{});
   }
   function sync(){
@@ -458,9 +512,11 @@
   function resume(){
     if(document.hidden)return;
     sync();
-    cancelAnimationFrame(id);last=0;refresh(false);layout();id=requestAnimationFrame(advance);
+    last=0;refresh(false);layout();
   }
   document.addEventListener('visibilitychange',()=>document.hidden?suspend():resume());
+  window.addEventListener('blur',suspend);
+  window.addEventListener('focus',resume);
   window.addEventListener('pagehide',suspend);
   window.addEventListener('pageshow',e=>{if(e.persisted)resume();});
   choose(-1);resume();

@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Câu cá biển sương",
-      "description": "Tìm hiểu bốn biển giấy, đóng gói mười sáu loài cá và chọn khi nào trở lại trước khi sương mù."
+      "description": "Lái thuyền qua bốn vùng biển vẽ trên giấy, xếp 16 loài cá vào khoang và chọn lúc về cảng trước khi sương xuống."
     },
     "tr": {
       "title": "Sisli denizde balık",
-      "description": "Kâğıttan dört denizi keşfet, on altı tür balığı çantana yerleştir ve sis çökmeden ne zaman döneceğine karar ver."
+      "description": "Kâğıda çizilmiş dört denize açıl. 16 balık türünü tekneye yerleştir ve sis çökmeden ne zaman döneceğine karar ver."
     },
     "id": {
       "title": "Memancing di Kabut",
-      "description": "Menjelajahi empat laut kertas, membungkus enam belas spesies ikan dan memilih kapan untuk kembali sebelum kabut."
+      "description": "Jelajahi empat laut bergambar di atas kertas, tata 16 jenis ikan di perahu dan tentukan waktu pulang sebelum kabut turun."
     },
     "zh-TW": {
       "title": "霧海漁記",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Рыбалка в тумане",
-      "description": "Исследуйте четыре бумажных моря, упаковывайте шестнадцать видов рыб и выбирайте время возвращения до тумана."
+      "description": "На лодке исследуйте четыре нарисованных моря. Уложите в трюм 16 видов рыб и решите, когда вернуться в порт до тумана."
     },
     "it": {
       "title": "Pesca nella nebbia",
-      "description": "Esplora quattro mari di carta, metti in valigia sedici specie di pesci e scegli quando tornare prima della nebbia."
+      "description": "Esplora in barca quattro mari disegnati su carta. Sistema 16 specie di pesci nella stiva e scegli quando rientrare prima della nebbia."
     }
   }
 }

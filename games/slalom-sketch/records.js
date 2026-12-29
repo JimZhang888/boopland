@@ -3,11 +3,16 @@
   const E=window.Slalom;
   const prefix='boopland-slalom-sketch-',cache=new Map();
   let temporary=false;
+  const pending=new Set();
   function read(key){
-    try{return (window.BooplandFeed?.storage ?? localStorage).getItem(prefix+key);}catch{temporary=true;return null;}
+    try{return (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(prefix+key);}catch{temporary=true;return null;}
   }
   function write(key,value){
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(prefix+key,JSON.stringify(value));}catch{temporary=true;}
+    try{
+      (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(prefix+key,JSON.stringify(value));
+      pending.delete(key);
+    }catch{pending.add(key);}
+    temporary=pending.size!==0;
   }
   function json(key){
     const raw=read(key);
@@ -47,13 +52,27 @@
     }
     cache.set(key,entry);return entry;
   }
-  function save(run){
+  function save(run,today){
     if(!run.finished||run.sector!==-1)return false;
-    const c=run.course,key=keyFor(c),prev=best(c),splits=run.splits.map(s=>s.cs),cs=splits.at(-1);
-    if(prev.cs&&(prev.cs<cs||(prev.cs===cs&&prev.splits.length&&prev.trail.length)))return false;
+    const c=run.course,key=keyFor(c),field='v2-'+key,splits=run.splits.map(s=>s.cs),cs=splits.at(-1);
+    let prev=best(c);
+    const peer=json(field);
+    // A race can finish after midnight. Keep its result here without displacing today's ghost.
+    const late=c.parts && c.day!==today && peer?.id==='day-'+today;
+    if(peer?.id===c.id&&isTime(peer.cs,c)&&(!prev.cs||peer.cs<prev.cs)){
+      pending.delete(field);
+      temporary=pending.size!==0;
+      cache.delete(key);
+      prev=best(c);
+    }
+    if(prev.cs&&(prev.cs<cs||(prev.cs===cs&&prev.splits.length&&prev.trail.length))){
+      if(!late&&pending.has(field))write(field,prev);
+      return false;
+    }
     const trail=run.trail.map(p=>({x:+p.x.toFixed(3),y:p.y,angle:+p.angle.toFixed(4),time:p.time}));
     const entry={id:c.id,cs,trail,splits};
-    cache.set(key,entry);write('v2-'+key,entry);
+    cache.set(key,entry);
+    if(!late)write(field,entry);
     return !prev.cs||cs<prev.cs;
   }
   function tour(index){

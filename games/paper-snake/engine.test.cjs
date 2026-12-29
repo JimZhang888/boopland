@@ -47,7 +47,7 @@ test('pause freezes state and resume discards accumulated time and turns', () =>
   assert.deepEqual(game.advance(100),[]);assert.equal(game.queue.length,0);
   game.advance(40);assert.deepEqual(game.snake[0],{x:11,y:10});
 });
-test('each pace is fixed and a stalled frame moves at most one cell', () => {
+test('each mode starts at its configured pace and a stalled frame moves at most one cell', () => {
   for(const [speed,period] of Object.entries(SPEEDS)) {
     const game=new PaperSnake();game.start(speed);assert.deepEqual(game.advance(period-1),[]);
     assert.equal(game.advance(1).length,1);const x=game.snake[0].x;
@@ -67,7 +67,17 @@ test('rush accelerates on apples, caps its speed, and resets between runs', () =
   assert.deepEqual(game.advance(180),['eat']);
   assert.deepEqual(game.advance(174),[]);
   assert.deepEqual(game.advance(1),['move']);
-  game.score=500;
+  game.turn('up');
+  for(let n=2;n<=22;n++){
+    if(n===12)game.turn('left');
+    const {x,y}=game.snake[0];
+    game.food=n<12?{x,y:y-1}:{x:x-1,y};
+    const expected=Math.max(75,180-5*(n-1));
+    assert.deepEqual(game.advance(expected-1),[]);
+    assert.deepEqual(game.advance(1),['eat']);
+    assert.equal(game.score,10*n);
+  }
+  game.turn('down');
   assert.deepEqual(game.advance(74),[]);
   assert.deepEqual(game.advance(1),['move']);
   game.start();

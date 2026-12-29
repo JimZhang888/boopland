@@ -4,6 +4,54 @@
   const slug = 'rain-wash',
     count = 20;
   const text = {
+    recovered: [
+      "已从最近一次有效操作恢复。",
+      "Restored the last valid step.",
+      "直前の有効な操作まで復元しました。",
+      "마지막으로 저장된 정상 단계로 복원했어요.",
+      "Dernière étape valide restaurée.",
+      "Letzter gültiger Schritt wiederhergestellt.",
+      "Se recuperó el último paso válido.",
+      "Última etapa válida restaurada.",
+      "Đã khôi phục bước hợp lệ gần nhất.",
+      "Son geçerli adım geri yüklendi.",
+      "Langkah terakhir yang valid dipulihkan.",
+      "已從最近一次有效操作復原。",
+      "Восстановлен последний верный шаг.",
+      "Ripristinato l’ultimo passaggio valido.",
+    ],
+    damaged: [
+      "本页存档损坏，已重新开始。",
+      "This page could not be restored. It has restarted.",
+      "このページを復元できないため、最初から始めます。",
+      "이 페이지를 복원할 수 없어 처음부터 다시 시작했어요.",
+      "Sauvegarde illisible. Cette page redémarre.",
+      "Seite neu gestartet. Spielstand nicht lesbar.",
+      "No se pudo recuperar la partida. Se reinició esta página.",
+      "Não foi possível restaurar esta página. Ela foi reiniciada.",
+      "Không thể khôi phục trang này. Đã bắt đầu lại.",
+      "Kayıt okunamadı. Bu sayfa yeniden başlatıldı.",
+      "Data halaman ini rusak. Halaman dimulai ulang.",
+      "本頁存檔損壞，已重新開始。",
+      "Сохранение повреждено. Эта страница начата заново.",
+      "Salvataggio danneggiato. Pagina riavviata.",
+    ],
+    keys: [
+      "方向键移动，按住 Shift 微调。按空格落墨，按住可画线。按 X 定起点，再按 X 连直线，Esc 收笔。1–6 选工具，P 暂停或压印，F 换轴，T 调倾斜。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "Move with the arrows, holding Shift for fine steps. Tap Space for a dot or hold to paint. Press X to start a line, X again to join points and Esc to stop. Use 1–6 for tools, P to pause or print, F to change axis and T to tilt. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "矢印キーで移動し、Shiftを押しながら微調整。スペースで点を打ち、長押しで描きます。Xで始点を置き、再びXで直線をつなぎ、Escで終了。1～6で道具、Pで一時停止か転写、Fで軸の変更、Tで傾きの調整。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "방향키로 이동하고 Shift로 미세 조정해요. 스페이스를 짧게 눌러 점을 찍고 길게 눌러 그려요. X로 시작점을 잡고 다시 눌러 직선으로 이은 뒤 Esc로 마쳐요. 1–6은 도구, P는 일시 정지 또는 찍기, F는 축 변경, T는 기울기예요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "Déplacez-vous avec les flèches, avec Maj pour plus de précision. Espace pose un point, maintenez pour peindre. X fixe le départ, puis relie les points. Échap termine le trait. Choisissez un outil avec 1 à 6, faites une pause ou imprimez avec P, changez d’axe avec F et inclinez avec T. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "Mit den Pfeiltasten bewegen, mit Umschalt fein justieren. Leertaste antippen für einen Punkt oder zum Malen halten. X setzt den Startpunkt und verbindet weitere Punkte. Esc beendet die Linie. Mit 1–6 Werkzeug wählen, mit P pausieren oder abdrucken, mit F die Achse wechseln und mit T neigen. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "Muévete con las flechas y ajusta con Mayús. Pulsa Espacio para un punto o mantenlo para pintar. X marca el inicio, las siguientes pulsaciones unen los puntos. Esc termina el trazo. Usa 1–6 para las herramientas, P para pausar o estampar, F para cambiar de eje y T para inclinar. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "Mova com as setas e segure Shift para ajustar. Toque em Espaço para marcar um ponto ou segure para pintar. X inicia a linha e liga os próximos pontos. Esc encerra o traço. Use 1–6 para as ferramentas, P para pausar ou estampar, F para trocar o eixo e T para inclinar. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "Dùng phím mũi tên để di chuyển, giữ Shift để chỉnh từng chút. Nhấn phím cách để chấm mực, giữ để vẽ. X đặt điểm đầu, nhấn tiếp để nối các điểm bằng đoạn thẳng. Esc dừng nét. 1–6 chọn dụng cụ, P tạm dừng hoặc in, F đổi trục, T chỉnh độ nghiêng. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "Oklarla ilerle, ince ayar için Shift tuşunu basılı tut. Boşluk ile nokta koy, çizmek için basılı tut. X ile ilk noktayı koyup tekrar basarak düz çizgilerle birleştir. Esc ile bitir. 1–6 araç seçer, P duraklatır veya baskı yapar, F ekseni değiştirir, T eğimi ayarlar. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "Gerakkan dengan tombol panah dan tahan Shift untuk langkah kecil. Ketuk Spasi untuk membuat titik atau tahan untuk melukis. Tekan X untuk mulai, lalu tekan lagi untuk menghubungkan titik dengan garis lurus. Esc mengakhiri garis. Pilih alat dengan 1–6, jeda atau cetak dengan P, ganti sumbu dengan F dan atur kemiringan dengan T. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "方向鍵移動，按住 Shift 微調。按空白鍵落墨，按住可畫線。按 X 定起點，再按 X 連直線，Esc 收筆。1–6 選工具，P 暫停或壓印，F 換軸，T 調整傾斜。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "Используйте стрелки для перемещения, а с Shift для точной настройки. Пробел ставит точку, удерживайте его для рисования. X задаёт начало и соединяет следующие точки прямыми. Esc завершает линию. Клавиши 1–6 выбирают инструмент, P ставит на паузу или делает оттиск, F меняет ось, T задаёт наклон. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "Muoviti con le frecce e tieni premuto Maiusc per piccoli spostamenti. Tocca Spazio per un punto o tienilo premuto per dipingere. X fissa il primo punto e unisce i successivi con segmenti. Esc termina il tratto. Scegli lo strumento con 1–6, usa P per mettere in pausa o stampare, F per cambiare asse e T per inclinare. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
+    ],
     title: [
       '最后一笔交给雨',
       'Rain’s Last Brushstroke',
@@ -15,10 +63,10 @@
       'A pincelada da chuva',
       "Nét cuối để mưa vẽ",
       "Son çizgi yağmurun",
-      "Goresan Terakhir Hujan",
+      "Sapuan Terakhir Hujan",
       "最後一筆交給雨",
       "Последний штрих дождя",
-      "L’ultimo tratto alla pioggia",
+      "L’ultimo tocco di pioggia",
     ],
     desc: [
       '用清水画路，趁纸还湿点下颜料，吸干一段，给月牙留一片白。',
@@ -29,16 +77,17 @@
       'Male Wasserwege, tropfe Farbe aufs feuchte Papier und tupfe eine Lücke für die weiße Mondsichel.',
       'Traza caminos de agua, añade pigmento al papel húmedo y seca un tramo para conservar la luna blanca.',
       'Trace caminhos de água, pingue tinta no papel molhado e seque um trecho para deixar a lua branca.',
-      "Vẽ đường đi trong nước, thêm sắc tố trong khi giấy còn ướt và lau một khoảng trống để giữ cho hình lưỡi liềm trắng.",
-      "Suda yol çiz, kağıt ıslakken pigment ekle ve hilal beyaz kalsın diye bir boşluk bırak.",
-      "Menggambar jalur di air, tambahkan pigmen saat kertas basah dan bersihkan celah untuk menjaga bulan sabit putih.",
+      "Vẽ đường bằng nước sạch, chấm màu khi giấy còn ướt rồi thấm khô một đoạn để vầng trăng non vẫn trắng.",
+      "Temiz suyla yol çiz, kâğıt ıslakken boya damlat. Hilal beyaz kalsın diye yolun bir kısmını kurut.",
+      "Lukis jalur dengan air jernih. Teteskan warna selagi kertas basah, lalu serap sebagian air agar bulan sabit tetap putih.",
       "用清水畫路，趁紙還溼點下顏料，吸乾一段，給月牙留一片白。",
-      "Нарисуйте дорожки в воде, добавьте пигмент, пока бумага мокрая, и заполните пробел, чтобы полумесяц оставался белым.",
-      "Disegnare percorsi in acqua, aggiungere pigmento mentre la carta è bagnata e coprire uno spazio per mantenere la mezzaluna bianca.",
+      "Наметьте путь чистой водой и капните краску, пока бумага влажная. Промокните часть линии, чтобы месяц остался белым.",
+      "Traccia un percorso con acqua pulita. Aggiungi colore finché la carta è umida e tampona un tratto per lasciare bianca la falce di luna.",
     ],
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripeti'],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     free: [
@@ -50,18 +99,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -88,12 +137,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -104,12 +153,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -152,12 +201,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -168,19 +217,19 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
-    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Dự thảo", "Taslak", "Draf", "未完草稿", "Проект", "Bozza"],
+    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Bản nháp", "Taslak", "Draf", "未完草稿", "Черновик", "Bozza"],
     guided: [
       '使用提示的路线会标上「?」，最高两星。重来可独立挑战，已存的独立最佳会保留。',
       'A ? marks hints. These runs earn at most two stars. Restart to try unaided. Your best solo route is kept.',
@@ -190,12 +239,12 @@
       'Mit Tipp erscheint ein ? und es gibt höchstens zwei Sterne. Starte für einen eigenen Versuch neu. Dein bester Weg bleibt.',
       'Con pistas aparece ? y ganas dos estrellas como máximo. Reinicia para jugar sin ayuda. Tu mejor ruta se conserva.',
       'Com dicas aparece ? e o máximo é duas estrelas. Reinicie para jogar sem ajuda. Sua melhor rota fica salva.',
-      "A? marks hints. Những đường đua này có thể đạt được tối đa hai ngôi sao. Để thử lại mà không cần trợ giúp. Đường đi tốt nhất của anh vẫn được giữ.",
-      "A? işaretler ipucu. Bu yürüyüşler en fazla iki yıldız kazanır. Yardımsız denemek için yeniden başlat. En iyi solo rotanız korunmuş.",
-      "A? tanda petunjuk. Jalanan ini memperoleh paling banyak dua bintang. Mulai kembali untuk mencoba tanpa bantuan. Rute solo terbaikmu tetap terjaga.",
+      "Dấu «?» đánh dấu lượt có gợi ý, tối đa 2 sao. Chơi lại để tự giải. Kỷ lục không dùng gợi ý vẫn được giữ.",
+      "“?” ipucu kullandığın yolları gösterir. En fazla 2 yıldız alabilirsin. Yardımsız denemek için baştan başla. İpucusuz rekorun korunur.",
+      "Tanda “?” berarti ada petunjuk, jadi maksimal 2 bintang. Mulai lagi untuk mencoba sendiri. Rekor tanpa petunjuk tetap tersimpan.",
       "使用提示的路線會標上「?」，最高兩星。重來可獨立挑戰，已存的獨立最佳會保留。",
-      "A? обозначает подсказки. Эти прохождения получают максимум две звезды. Перезапустить, чтобы попробовать самостоятельно. Ваш лучший маршрут сохраняется.",
-      "A ? segna suggerimenti. Queste piste guadagnano al massimo due stelle. Riavvia per provare senza aiuto. Il tuo miglior percorso da solista viene mantenuto.",
+      "Знак «?» означает, что вы брали подсказку. Тогда можно получить до 2 звёзд. Начните заново, чтобы решить задачу без помощи. Лучший результат без подсказок сохранится.",
+      "Il «?» indica un percorso con aiuti, che vale al massimo 2 stelle. Ricomincia per provare senza aiuti. Il tuo miglior percorso senza aiuti rimane salvato.",
     ],
     best: [
       '本关独立最佳',
@@ -206,12 +255,12 @@
       'Bester eigener Weg',
       'Mejor sin ayuda',
       'Melhor sem ajuda',
-      "Đường đi đơn giản nhất",
-      "En iyi solo rota",
-      "Rute solo terbaik",
+      "Kỷ lục không gợi ý",
+      "İpucusuz rekor",
+      "Rekor tanpa petunjuk",
       "本關獨立最佳",
-      "Лучший одиночный маршрут",
-      "Miglior percorso solo",
+      "Лучшее без подсказок",
+      "Record senza aiuti",
     ],
     temporary: [
       '本次进度只在当前页面保留。',
@@ -222,24 +271,24 @@
       'Fortschritt bleibt nur auf dieser Seite.',
       'El progreso dura mientras esta página siga abierta.',
       'O progresso dura até você deixar esta página.',
-      "Tiến trình sẽ kéo dài cho đến khi bạn rời trang này.",
-      "İlerleme bu sayfadan ayrılana kadar devam eder.",
-      "Progres berlangsung sampai Anda meninggalkan halaman ini.",
+      "Tiến độ chỉ được giữ khi trang này còn mở.",
+      "İlerlemen yalnızca bu sayfa açıkken saklanır.",
+      "Progres hanya tersimpan selama halaman ini terbuka.",
       "本次進度只在當前頁面保留。",
-      "Прогресс продолжается до тех пор, пока вы не покинете эту страницу.",
-      "Il progresso dura fino a quando non si lascia questa pagina.",
+      "Прогресс сохранится, пока открыта эта страница.",
+      "I progressi durano finché questa pagina resta aperta.",
     ],
     play: ['放映', 'Play', '再生', '재생', 'Lire', 'Abspielen', 'Reproducir', 'Reproduzir', "Phát", "Oynat", "Putar", "放映", "Смотреть", "Riproduci"],
-    stop: ['停止', 'Stop', '停止', '정지', 'Arrêter', 'Stopp', 'Parar', 'Parar', "Dừng", "Dur", "Setop", "停止", "Стоп", "Ferma"],
+    stop: ['停止', 'Stop', '停止', '정지', 'Arrêter', 'Stopp', 'Parar', 'Parar', "Dừng", "Durdur", "Hentikan", "停止", "Стоп", "Ferma"],
     pause: ['暂停', 'Pause', '一時停止', '일시 정지', 'Pause', 'Pause', 'Pausa', 'Pausa', "Tạm dừng", "Duraklat", "Jeda", "暫停", "Пауза", "Pausa"],
-    slow: ['慢放', 'Slow', 'スロー', '느리게', 'Ralenti', 'Zeitlupe', 'Lento', 'Devagar', "Chậm", "Yavaş", "Lambat", "慢放", "Медленно", "Lento"],
+    slow: ['慢放', 'Slow', 'スロー', '느리게', 'Ralenti', 'Zeitlupe', 'Lento', 'Devagar', "Chậm", "Yavaş", "Lambat", "慢放", "Медленно", "Rallenta"],
     test: ['试一试', 'Test', '試す', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Thử", "Dene", "Uji", "試一試", "Проверить", "Prova"],
-    speed: ['常速', 'Normal', '通常', '보통', 'Normal', 'Normal', 'Normal', 'Normal', "Thường", "Normal", "Normal", "常速", "Обычно", "Normale"],
-    trail: ['轨迹', 'Trail', '軌跡', '자취', 'Trace', 'Spur', 'Rastro', 'Trilha', "Đường đi", "İz", "Jejak", "軌跡", "Трейл", "Sentiero"],
-    replay: ['回放', 'Replay', '再生', '다시 보기', 'Revoir', 'Ansehen', 'Repetición', 'Rever', "Xem lại", "İzle", "Putar", "回放", "Повтор", "Rivedi"],
-    clear: ['清空', 'Clear', '消す', '지우기', 'Effacer', 'Leeren', 'Borrar', 'Limpar', "Xóa", "Temizle", "Bersihkan", "清空", "Очистить", "Cancella"],
-    mode: ['模式', 'Mode', 'モード', '모드', 'Mode', 'Modus', 'Modo', 'Modo', "Chế độ", "Mod", "Gameplay", "模式", "Мод", "Modalità"],
-    step: ['单步', 'Step', '一歩', '한 단계', 'Un pas', 'Schritt', 'Un paso', 'Um passo', "Bước", "Adım", "Langkah", "單步", "Шаг", "Passo"],
+    speed: ['常速', 'Normal', '通常', '보통', 'Normal', 'Normal', 'Normal', 'Normal', "Bình thường", "Normal", "Normal", "常速", "Обычно", "Normale"],
+    trail: ['轨迹', 'Trail', '軌跡', '자취', 'Trace', 'Spur', 'Rastro', 'Trilha', "Đường đi", "İz", "Jejak", "軌跡", "След", "Traccia"],
+    replay: ['回放', 'Replay', '再生', '다시 보기', 'Revoir', 'Ansehen', 'Repetición', 'Rever', "Xem lại", "Tekrar izle", "Putar ulang", "回放", "Повтор", "Rivedi"],
+    clear: ['清空', 'Clear', '消す', '지우기', 'Effacer', 'Leeren', 'Borrar', 'Limpar', "Xóa hết", "Temizle", "Bersihkan", "清空", "Очистить", "Cancella"],
+    mode: ['模式', 'Mode', 'モード', '모드', 'Mode', 'Modus', 'Modo', 'Modo', "Chế độ", "Mod", "Mode", "模式", "Режим", "Modalità"],
+    step: ['单步', 'Step', '一歩', '한 단계', 'Un pas', 'Schritt', 'Un paso', 'Um passo', "Từng bước", "Tek adım", "Satu langkah", "單步", "По шагам", "Un passo"],
     revise: [
       '再调整一下',
       'Adjust it',
@@ -249,12 +298,12 @@
       'Anpassen',
       'Ajustar',
       'Ajustar',
-      "Điều chỉnh nó",
-      "Ayarla",
-      "Setellah",
+      "Chỉnh thêm",
+      "Biraz daha ayarla",
+      "Sesuaikan lagi",
       "再調整一下",
-      "Настроить",
-      "Regolalo",
+      "Ещё поправить",
+      "Ritocca ancora",
     ],
     branch: [
       '空白纸',
@@ -265,12 +314,12 @@
       'Freies Blatt',
       'Papel libre',
       'Papel livre',
-      "Giấy trống",
-      "Boş kağıt",
+      "Giấy trắng",
+      "Boş kâğıt",
       "Kertas kosong",
       "空白紙",
-      "Чистая бумага",
-      "Carta bianca",
+      "Чистый лист",
+      "Foglio bianco",
     ],
     variant: [
       '不设目标，任由水色流淌。可回放、保存。',
@@ -281,12 +330,12 @@
       'Frei malen, abspielen und sichern.',
       'Pinta libremente, reproduce y guarda.',
       'Pinte livremente, reveja e salve.',
-      "Để màu sắc đi tự do. Đánh lại và lưu.",
-      "Renklerin serbestçe dolaşmasına izin ver. Tekrar oyna ve kaydet.",
-      "Biarkan warna bergerak bebas. Ulangi dan simpan.",
+      "Không có mục tiêu. Cứ để màu loang tự do, xem lại rồi lưu tranh.",
+      "Hedef yok. Renkleri serbestçe akıt, yeniden izle ve kaydet.",
+      "Tanpa sasaran. Biarkan warna mengalir bebas, putar ulang, dan simpan gambarmu.",
       "不設目標，任由水色流淌。可回放、儲存。",
-      "Пусть цвет свободно путешествует. Повторите и сохраните.",
-      "Lascia che il colore viaggi liberamente. Riproduci e salva.",
+      "Заданий нет. Пусть краски текут свободно. Рисование можно посмотреть ещё раз и сохранить.",
+      "Nessun obiettivo. Lascia scorrere i colori, rivedi i passaggi e salva il disegno.",
     ],
     guide: [
       '用水滴画湿路，再选颜色点一下。把水色引到小圆点。',
@@ -297,12 +346,12 @@
       'Mit Tropfen nasse Wege malen. Farbe wählen und aufs Papier tippen. Triff die Punkte.',
       'Traza caminos de agua y aplica un color. Llega a los puntos.',
       'Trace caminhos de água e pingue tinta. Alcance os pontos.',
-      "Vẽ đường ướt với giọt nước. Nhấn vào màu, rồi giấy. Đến với chấm.",
-      "Damla ile ıslak yolları çiz. Bir rengi, sonra kağıdı vur. Noktalara ulaş.",
-      "Gambar jalur basah dengan drop. Tekan warna, kemudian kertas. Mencapai titik-titik.",
+      "Chọn giọt nước, vẽ đường ướt rồi chọn màu và chấm một lần. Dẫn màu tới các chấm tròn.",
+      "Su damlasını seçip ıslak bir yol çiz. Bir renk seçip dokunarak boyayı küçük halkalara taşı.",
+      "Pilih tetes air untuk menggambar jalur basah. Pilih warna dan ketuk sekali. Arahkan warna ke titik-titik kecil.",
       "用水滴畫溼路，再選顏色點一下。把水色引到小圓點。",
-      "Нарисуйте мокрые пути с каплей. Нажмите цвет, а затем бумагу. Дойти до точек.",
-      "Disegnare percorsi bagnati con la goccia. Tocca un colore, quindi la carta. Raggiungere i punti.",
+      "Выберите каплю воды, проложите влажный путь, затем выберите краску и коснитесь бумаги. Подведите цвет ко всем кружкам.",
+      "Traccia un percorso umido con la goccia d’acqua. Scegli un colore e tocca una volta. Porta il colore fino ai cerchietti.",
     ],
     extra: [
       '纸巾能提前吸干水路，不能擦掉已染上的颜色。护住月牙白，湿路会慢慢变干。',
@@ -313,12 +362,12 @@
       'Tupfe Wasser ab, bevor Farbe kommt. Farbe bleibt. Halte den Mond weiß.',
       'Seca el agua antes de que llegue la tinta. El color queda. Conserva la luna blanca.',
       'Seque o caminho antes de chegar a tinta. A cor fica. Preserve a lua branca.',
-      "Đánh bay một con đường ướt trước khi mực đến. Màu khô vẫn còn. Giữ mặt trăng trắng trong khi giấy khô.",
-      "Mürekkep ulaşmadan önce ıslak bir yolu sil. Renk kuruyor. Kağıt kurudukça ay beyaz kalsın.",
-      "Buang jalur basah sebelum tinta mencapainya. Warna kering tetap. Jaga bulan putih sebagai kertas kering.",
+      "Khăn giấy hút nước nhưng không xóa được màu đã thấm. Giữ trăng non trắng. Đường nước sẽ khô dần.",
+      "Peçete ıslak yolu kurutur ama kâğıda işleyen boyayı silmez. Hilali beyaz bırak. Islak çizgiler zamanla kurur.",
+      "Tisu menyerap air tetapi tidak menghapus warna yang sudah meresap. Biarkan bulan sabit tetap putih. Jalur air perlahan mengering.",
       "紙巾能提前吸乾水路，不能擦掉已染上的顏色。護住月牙白，溼路會慢慢變幹。",
-      "Зачистить мокрый путь, прежде чем чернила достигнут его. Сухой цвет остается. Держите луну белой, пока бумага высыхает.",
-      "Svuota un percorso bagnato prima che l'inchiostro lo raggiunga. Colore asciutto rimane. Mantieni la luna bianca mentre la carta si asciuga.",
+      "Салфетка впитает воду, но не сотрёт уже впитавшуюся краску. Берегите белый месяц. Влажная дорожка постепенно высыхает.",
+      "Il fazzoletto assorbe l’acqua, ma non cancella il colore già assorbito. Lascia bianca la luna. Le tracce bagnate si asciugano col tempo.",
     ],
     rules: [
       '点暂停，先画好再继续。再次点水滴切换笔宽。完成时等水干，圆点全染且月牙留白得三星。',
@@ -329,12 +378,12 @@
       'Pause zum Vorbereiten. Tropfen erneut für Breite. Fertig trocknet. Alle Punkte bunt, Mond weiß für drei Sterne.',
       'Pausa para preparar. Repite la gota para cambiar ancho. Finalizar seca. Todos los puntos y luna blanca dan tres estrellas.',
       'Pause para preparar. Toque de novo na gota para espessura. Concluir seca tudo. Todos os pontos e lua branca dão três estrelas.',
-      "Dừng lại để chuẩn bị đường đi. Nhấn lại để thay đổi độ rộng. Kết thúc khô trang. Màu tất cả các chấm và để mặt trăng cho ba ngôi sao.",
-      "Yolları hazırlamak için dur. Genişliği değiştirmek için drop'u tekrar tıklayın. Sonuç sayfayı kurutur. Tüm noktaları boya ve ay'ı üç yıldız için bırak.",
-      "Berhenti untuk mempersiapkan jalur. Tekan kembali drop untuk mengubah lebar. Akhir kering halaman. Warna semua titik dan menyimpan bulan untuk tiga bintang.",
+      "Có thể tạm dừng màu loang, vẽ xong rồi tiếp tục. Chạm lại giọt nước để đổi nét. Khi hoàn tất, giấy sẽ khô. Tô đủ vòng, giữ trăng trắng và dùng đủ ít giọt để được ba sao.",
+      "Yayılmayı duraklat, çizimi bitirince devam et. Kalınlık için su damlasına tekrar dokun. Bitirince kâğıt kurur. Üç yıldız için tüm halkaları boya, hilali beyaz bırak ve damla sınırını aşma.",
+      "Jeda penyebaran warna, gambar jalurnya, lalu lanjutkan. Ketuk lagi tetes air untuk mengubah lebar kuas. Saat selesai, kertas akan kering. Warnai semua titik, jaga bulan tetap putih, dan patuhi batas tetes untuk tiga bintang.",
       "點暫停，先畫好再繼續。再次點水滴切換筆寬。完成時等水乾，圓點全染且月牙留白得三星。",
-      "Приостановка для подготовки путей. Повторно нажмите каплю, чтобы изменить ширину. Финиш сушит страницу. Цвет все точки и сохранить луну для трех звезд.",
-      "Pausa per preparare i percorsi. Toccare nuovamente la goccia per modificare la larghezza. Finitura asciuga la pagina. Colora tutti i puntini e risparmia la luna per tre stelle.",
+      "Приостановите растекание, нарисуйте путь и продолжите. Ещё раз нажмите на воду, чтобы сменить ширину кисти. При завершении бумага высохнет. Для трёх звёзд закрасьте кружки, оставьте месяц белым и уложитесь в лимит капель.",
+      "Metti in pausa il colore, disegna e riprendi. Tocca di nuovo l’acqua per cambiare spessore. Alla fine la carta si asciuga. Per tre stelle colora tutti i cerchi, lascia bianca la luna e rispetta il limite di gocce.",
     ],
     moon: [
       '月牙沾色了。撤销后用纸巾断开水路。',
@@ -345,12 +394,12 @@
       'Mond gefärbt. Zurück und abtupfen.',
       'Luna manchada. Deshaz y seca.',
       'Lua tingida. Desfaça e seque.',
-      "Mặt trăng màu. Hủy và xóa khoảng trống.",
-      "Renkli ay. Geri al ve boşluğu doldur.",
-      "Bulan berwarna. Undo dan blot celah.",
+      "Trăng dính màu rồi. Hoàn tác và thấm khô một đoạn để ngắt đường nước.",
+      "Hilal boyandı. Geri alıp ıslak yolu peçeteyle kes.",
+      "Bulan terkena warna. Batalkan dan putus jalur basah dengan tisu.",
       "月牙沾色了。復原後用紙巾斷開水路。",
-      "Затененная луна. Отменить и заполнить пробел.",
-      "Luna colorata. Annulla e cancella un vuoto.",
+      "Краска попала на месяц. Отмените ход и прервите дорожку салфеткой.",
+      "La luna si è macchiata. Annulla e interrompi il percorso con il fazzoletto.",
     ],
     miss: [
       '还有圆点没染到，试试补水接通。',
@@ -361,15 +410,15 @@
       'Trockene Punkte mit Wasser verbinden.',
       'Conecta con agua los puntos sin color.',
       'Una os pontos sem cor com água.',
-      "Một số chấm khô. Kết nối chúng với nước.",
-      "Bazı noktalar kuru. Suyla birleştir.",
-      "Beberapa titik kering. Hidupkan mereka dengan air.",
+      "Còn chấm chưa lên màu. Thử thêm nước để nối đường.",
+      "Bazı halkalar boş. Yolları su ekleyerek birleştir.",
+      "Masih ada titik yang belum berwarna. Tambah air untuk menyambung jalur.",
       "還有圓點沒染到，試試補水接通。",
-      "Некоторые точки сухие. Связать их с водой.",
-      "Alcuni punti sono asciutti. Collegarli con acqua.",
+      "Остались пустые кружки. Попробуйте соединить дорожки водой.",
+      "Restano cerchi senza colore. Aggiungi acqua per collegare i percorsi.",
     ],
     wet: ['清水', 'Water', '水', '물', 'Eau', 'Wasser', 'Agua', 'Água', "Nước", "Su", "Air", "清水", "Вода", "Acqua"],
-    dry: ['吸干', 'Blot', '吸水', '흡수', 'Éponger', 'Tupfen', 'Secar', 'Secar', "Chấm", "Emme", "Bersihkan", "吸乾", "Блот", "Aspirapolvere"],
+    dry: ['吸干', 'Blot', '吸水', '흡수', 'Éponger', 'Tupfen', 'Secar', 'Secar', "Thấm khô", "Kurut", "Serap", "吸乾", "Промокнуть", "Tampona"],
     full: [
       '此页已满，可保存后另起一页。',
       'Page full. Keep it and start a new page.',
@@ -379,14 +428,14 @@
       'Blatt voll. Sichern und neu starten.',
       'Página llena. Guarda y reinicia.',
       'Folha cheia. Salve e reinicie.',
-      "Tất cả trang. Giữ nó và bắt đầu một trang mới.",
-      "Sayfa doldu. Onu tut ve yeni bir sayfa aç.",
-      "Halaman penuh. Simpan dan mulai halaman baru.",
+      "Trang đã đầy. Lưu tranh rồi mở trang mới.",
+      "Sayfa doldu. Kaydedip yeni sayfaya geç.",
+      "Halaman penuh. Simpan lalu buka halaman baru.",
       "此頁已滿，可儲存後另起一頁。",
-      "Полная страница. Сохраните его и начните новую страницу.",
-      "Pagina piena. Mantenetelo e iniziate una nuova pagina.",
+      "Лист заполнен. Сохраните рисунок и начните новый.",
+      "Il foglio è pieno. Salva e aprine uno nuovo.",
     ],
-    ink: ['墨', 'Ink', '色', '색', 'Encre', 'Tinte', 'Tinta', 'Tinta', "Mực", "Mürekkep", "Tinta", "墨", "Чернила", "Inchiostro"],
+    ink: ['墨', 'Ink', '色', '색', 'Encre', 'Tinte', 'Tinta', 'Tinta', "Mực", "Boya", "Tinta", "墨", "Краска", "Colore"],
     budget: [
       '少用几滴才能拿三星。先把湿路连起来，颜色会顺水走。',
       'For three stars stay within the ink limit. Connect wet paths to spread color.',
@@ -396,12 +445,12 @@
       'Für drei Sterne Tintenlimit einhalten. Verbinde nasse Wege.',
       'Para tres estrellas respeta el límite de gotas. Une caminos húmedos.',
       'Para três estrelas respeite o limite de tinta. Ligue caminhos úmidos.',
-      "Vì ba ngôi sao ở trong giới hạn mực. Kết nối đường ướt để lan màu.",
-      "Üç yıldız için mürekkep sınırı içinde kal. Renk yaymak için ıslak yolları birleştir.",
-      "Untuk tiga bintang tetap dalam batas tinta. Hubungan jalur basah untuk menyebarkan warna.",
+      "Dùng ít giọt hơn để được ba sao. Nối đường nước trước, màu sẽ tự loang theo.",
+      "Üç yıldız için daha az damla kullan. Önce ıslak yolları bağla. Boya suyu izler.",
+      "Gunakan lebih sedikit tetes untuk tiga bintang. Sambung jalur basah dahulu agar warna mengalir sendiri.",
       "少用幾滴才能拿三星。先把溼路連起來，顏色會順水走。",
-      "Для трех звезд остаются в пределах чернил ограничения. Подключите влажные пути, чтобы распространить цвет.",
-      "Per tre stelle rimanere entro il limite di inchiostro. Collegare percorsi bagnati per diffondere il colore.",
+      "Для трёх звёзд нужно меньше капель. Сначала соедините влажные дорожки, и краска потечёт по ним.",
+      "Per tre stelle usa meno gocce. Collega prima le linee bagnate e il colore seguirà l’acqua.",
     ],
     flow: [
       '已暂停扩散。点继续让水色流动。',
@@ -412,15 +461,15 @@
       'Pausiert. Weiter lässt Farbe fließen.',
       'En pausa. Reanuda para dejar fluir la tinta.',
       'Em pausa. Continue para soltar a tinta.',
-      "Truyền hình tạm dừng. Nhấn Tự tiếp tục để mực lan rộng.",
-      "Yayın durduruldu. Mürekkebin yayılmasını sağlamak için \"Davamı\"'na dokun.",
-      "Difusi dihentikan. Tap Resume untuk membiarkan tinta menyebar.",
+      "Màu đang ngừng loang. Chạm “Tiếp tục” để màu chảy tiếp.",
+      "Yayılma durdu. Boyayı akıtmak için “Devam et”e dokun.",
+      "Penyebaran warna dijeda. Ketuk “Lanjutkan” agar warna mengalir lagi.",
       "已暫停擴散。點繼續讓水色流動。",
-      "Трансляция приостановлена. Нажмите кнопку Возобновить, чтобы позволить распространение чернил.",
-      "Diffusione in pausa. Tocca Riprendi per lasciare che l'inchiostro si diffonda.",
+      "Растекание на паузе. Нажмите «Продолжить», чтобы краска снова потекла.",
+      "Il colore è fermo. Tocca “Riprendi” per farlo scorrere.",
     ],
-    mode2: ['双雨', 'Duo', '双雨', '두 비', 'Duo', 'Duo', 'Dúo', 'Dupla', "Hai", "İkili", "Dua", "雙雨", "Дуэт", "Doppia pioggia"],
-    rain: ['落一阵雨', 'Release rain', '雨を降らす', '비 내리기', 'Pluie', 'Regen', 'Lluvia', 'Chuva', "Đưa mưa xuống", "Yağmur yağdır", "Lepaskan hujan", "落一陣雨", "Выпуск дождя", "Rilasciare la pioggia"],
+    mode2: ['双雨', 'Duo', '双雨', '두 비', 'Duo', 'Duo', 'Dúo', 'Dupla', "Hai cơn mưa", "İki yağmur", "Dua hujan", "雙雨", "Два дождя", "Due piogge"],
+    rain: ['落一阵雨', 'Release rain', '雨を降らす', '비 내리기', 'Pluie', 'Regen', 'Lluvia', 'Chuva', "Cho mưa rơi", "Yağmur yağdır", "Turunkan hujan", "落一陣雨", "Пустить дождь", "Fai piovere"],
     two: [
       '把两滴雨引向各自同色的圈。先画湿路，再落第一滴，补水或吸干后落第二滴。',
       'Guide each drop to its own rings. Wet the paper, release drop one, adjust water and release the second.',
@@ -430,12 +479,12 @@
       'Tropfen zu passenden Ringen führen. Anfeuchten, ersten Tropfen lösen, Wasser anpassen und zweiten lösen.',
       'Lleva cada gota a sus aros. Humedece, suelta la primera, ajusta el agua y suelta la segunda.',
       'Leve cada gota aos aros da mesma cor. Molhe, solte a primeira, ajuste a água e solte a segunda.',
-      "Đưa từng giọt nước đến vòng tròn của nó. Đắp giấy lên, thả giọt đầu tiên, điều chỉnh nước và thả giọt thứ hai.",
-      "Her damlayı kendi halkalarına yönlendir. Kağıdı ıslat, bir damla bırak, suyu düzelt ve ikinci damlayı bırak.",
-      "Panduan setiap tetes ke cincin sendiri. Basuh kertas, lepaskan satu tetes, atur air dan lepaskan yang kedua.",
+      "Dẫn mỗi giọt mưa đến vòng cùng màu. Vẽ đường ướt, thả giọt đầu rồi thêm hoặc thấm nước trước khi thả giọt sau.",
+      "İki damlayı kendi renklerindeki halkalara götür. Islak yolu çizip ilk damlayı bırak. İkinciyi bırakmadan önce su ekle veya kurut.",
+      "Arahkan tiap tetes hujan ke lingkaran sewarna. Buat jalur basah, turunkan tetes pertama, lalu tambah atau serap air sebelum tetes kedua.",
       "把兩滴雨引向各自同色的圈。先畫溼路，再落第一滴，補水或吸乾後落第二滴。",
-      "Руководство каждой капли к своим кольцам. Влажная бумага, освободить каплю один, регулировать воду и освободить второй.",
-      "Guida ogni goccia ai propri anelli. Bagnare la carta, rilasciare una goccia, regolare l'acqua e rilasciare la seconda.",
+      "Направьте обе капли к кругам своего цвета. Наметьте влажный путь и пустите первую каплю. Перед второй добавьте воды или промокните бумагу.",
+      "Guida le due gocce ai cerchi del loro colore. Traccia il percorso e fai cadere la prima. Aggiungi acqua o tampona prima della seconda.",
     ],
     cut: [
       '湿桥穿过月牙。用纸巾吸干月牙两侧，避免第二场雨串色。',
@@ -446,14 +495,14 @@
       'Nasse Brücke über den Mond. Vor dem zweiten Regen beidseits abtupfen.',
       'Un puente húmedo cruza la luna. Seca ambos lados antes de la segunda lluvia.',
       'Uma ponte molhada atravessa a lua. Seque os dois lados antes da segunda chuva.',
-      "Một cây cầu ướt băng qua mặt trăng. Đắp lên cả hai bên trước khi tắm lần thứ hai.",
-      "Ay'ı geçen bir köprü. İkinci duştan önce her iki tarafı da temizle.",
-      "Jembatan basah menyeberangi bulan. Sedot kedua sisi sebelum mandi kedua.",
+      "Đường ướt đi qua trăng non. Thấm khô hai bên trăng để màu không lẫn khi mưa lần hai.",
+      "Islak köprü hilalden geçiyor. İkinci yağmurda renkler karışmasın diye hilalin iki yanını kurut.",
+      "Jalur basah melintasi bulan sabit. Serap air di kedua sisinya agar warna tidak bercampur saat hujan kedua.",
       "溼橋穿過月牙。用紙巾吸乾月牙兩側，避免第二場雨串色。",
-      "Мокрый мост пересекает луну. Перед вторым душем вытереть обе стороны.",
-      "Un ponte bagnato attraversa la luna. Tampona entrambi i lati prima della seconda doccia.",
+      "Влажная перемычка идёт через месяц. Промокните бумагу с двух сторон от него, чтобы второй дождь не смешал цвета.",
+      "Il ponte bagnato passa sulla luna. Tampona i due lati della luna per non mescolare i colori alla seconda pioggia.",
     ],
-    deep: ['折印', 'Fold print', '折り染め', '접기', 'Pliage', 'Faltdruck', 'Pliegue', 'Dobra', "In gấp", "Katla ve bas", "Lipat cetak", "折印", "Складная печать", "Piegare la stampa"],
+    deep: ['折印', 'Fold print', '折り染め', '접기', 'Pliage', 'Faltdruck', 'Pliegue', 'Dobra', "In gấp", "Kat izi", "Cetak lipat", "折印", "Оттиск", "Stampa a piega"],
     deepGuide: [
       '只在左半边画。连湿路，每组滴一滴同色墨，调折线使虚影对准右侧同色圆，再按压。',
       'Paint left only. Connect wet paths, add one matching drop per group and line up dotted reflections before pressing.',
@@ -463,12 +512,12 @@
       'Nur links malen, je Gruppe ein passender Tropfen. Die gestrichelte Spiegelung rechts ausrichten und drücken.',
       'Pinta a la izquierda, una gota del mismo color por grupo. Alinea el reflejo punteado y presiona.',
       'Pinte à esquerda, uma gota da cor por grupo. Alinhe o reflexo pontilhado e pressione.',
-      "Chỉ sơn bên trái. Kết nối đường ướt, thêm một giọt tương ứng mỗi nhóm và sắp xếp các phản xạ chấm trước khi nhấn.",
-      "Boya sadece sol. Sıcak yolları bağlayın, grup başına bir eşleşen damla ekleyin ve basmadan önce noktalı yansımaları sıralayın.",
-      "Hanya cat yang tersisa. Hubungan jalur basah, tambahkan satu tetes yang cocok per kelompok dan garis refleksi titik sebelum menekan.",
+      "Chỉ vẽ bên trái. Nối đường nước, thêm một giọt màu cho mỗi nhóm. Chỉnh nếp gấp để bóng trùng với vòng cùng màu bên phải rồi ép.",
+      "Yalnız solda çiz. Islak yolları birleştirip her gruba aynı renkte bir damla koy. Kat çizgisini, gölge sağdaki halkayla örtüşene dek ayarla ve bastır.",
+      "Gambar hanya di kiri. Hubungkan jalur basah lalu beri tiap kelompok satu tetes sewarna. Atur lipatan hingga bayangannya pas pada lingkaran sewarna di kanan, lalu tekan.",
       "只在左半邊畫。連溼路，每組滴一滴同色墨，調折線使虛影對準右側同色圓，再按壓。",
-      "Краска осталась только. Соедините мокрые пути, добавьте одну соответствующую каплю в группу и выстроить пунктирные отражения перед нажатием.",
-      "Vernice lasciata solo. Collega i percorsi bagnati, aggiungi una goccia corrispondente per gruppo e allinea i riflessi tratteggiati prima di premere.",
+      "Рисуйте только слева. Соедините влажные линии и добавьте по капле нужного цвета в каждую группу. Совместите тень с кругами того же цвета справа и прижмите лист.",
+      "Disegna solo a sinistra. Unisci le linee bagnate e aggiungi una goccia del colore giusto per gruppo. Regola la piega finché l’ombra coincide con i cerchi dello stesso colore a destra, poi premi.",
     ],
     deepRules: [
       '按压让墨扩散并印到右边。已印的墨会干。两组折线不同时分开上墨、分次印。',
@@ -479,12 +528,12 @@
       'Druck verteilt, spiegelt und trocknet. Verschiedene Falten getrennt färben und drucken.',
       'Presiona para extender, copiar y secar. Para pliegues distintos, entinta e imprime por separado.',
       'Pressione para espalhar, copiar e secar. Em dobras diferentes, pinte e imprima separado.',
-      "Nhấn để mở và in. Mực in khô rồi. Đối với các gấp khác nhau, mực và in các nhóm riêng biệt.",
-      "Yaymak ve basmak için bas. Basım mürekkebi kurur. Farklı katlamalar için, mürekkep ve grupları ayrı ayrı bas.",
-      "Tekan untuk menyebar dan mencetak. Tinta cetak kering. Untuk lipatan yang berbeda, tinta dan cetak kelompok secara terpisah.",
+      "Khi ép, mực loang ra, in sang phải rồi khô. Nếu hai nhóm có nếp gấp khác nhau, hãy chấm mực và ép riêng từng nhóm.",
+      "Bastırınca boya yayılır, sağa basılır ve kurur. Grupların kat çizgileri farklıysa her birini ayrı boya ve bas.",
+      "Menekan kertas menyebarkan tinta dan mencetaknya ke kanan. Tinta lalu mengering. Jika lipatannya berbeda, beri tinta dan cetak tiap kelompok secara terpisah.",
       "按壓讓墨擴散並印到右邊。已印的墨會幹。兩組折線不同時分開上墨、分次印。",
-      "Нажмите, чтобы распространить и печатать. Печатные чернила высыхают. Для различных складок, чернила и печать групп отдельно.",
-      "Premere per diffondere e stampare. L'inchiostro stampato si asciuga. Per diverse pieghe, inchiostra e stampa i gruppi separatamente.",
+      "При нажатии краска растекается, отпечатывается справа и сохнет. Если группам нужны разные сгибы, наносите краску и делайте оттиск по отдельности.",
+      "Premendo, il colore si espande, si stampa a destra e si asciuga. Se le due pieghe sono diverse, colora e stampa un gruppo alla volta.",
     ],
     paperLock: [
       '右边只接收湿墨。左侧补水、检查颜色或更换折线。',
@@ -495,17 +544,17 @@
       'Nur nasse Farbe druckt. Links befeuchten, Farbe und Falte prüfen.',
       'Solo tinta húmeda. Moja a la izquierda, revisa color y pliegue.',
       'Só tinta úmida. Molhe à esquerda, confira cor e dobra.',
-      "Chỉ có dấu mực ướt. Đổ nước vào bên trái, kiểm tra màu sắc hoặc di chuyển gấp.",
-      "Sadece ıslak mürekkep izi. Sol tarafı tekrar ıslat, renk kontrol et ya da katlamayı hareket ettir.",
-      "Hanya tinta basah. Rewet kiri, periksa warna atau pindahkan lipatan.",
+      "Bên phải chỉ nhận mực ướt. Thêm nước bên trái, kiểm tra màu hoặc đổi nếp gấp.",
+      "Sağa yalnız ıslak boya geçer. Sola su ekle, rengi kontrol et veya katı değiştir.",
+      "Sisi kanan hanya menerima tinta basah. Basahi bagian kiri, periksa warna, atau ubah lipatan.",
       "右邊只接收溼墨。左側補水、檢查顏色或更換折線。",
-      "Только печать мокрыми чернилами. Rewet левый, проверить цвет или переместить складку.",
-      "Solo stampe a inchiostro bagnato. Ribagnare la sinistra, controllare il colore o spostare la piega.",
+      "Справа отпечатывается только влажная краска. Смочите бумагу слева, проверьте цвет или измените сгиб.",
+      "A destra si trasferisce solo colore umido. Bagna la parte sinistra, controlla il colore o cambia piega.",
     ],
-    press: ['按印', 'Press', '写す', '찍기', 'Presser', 'Druck', 'Imprimir', 'Imprimir', "Bấm", "Basın", "Tekan", "按印", "Пресса", "Stampa"],
-    foldL: ['左折', 'Left', '左折り', '왼쪽', 'Gauche', 'Links', 'Izq.', 'Esq.', "Trái", "Sol", "Kiri", "左折", "Влево", "Sinistra"],
-    foldC: ['中折', 'Center', '中央', '중앙', 'Centre', 'Mitte', 'Centro', 'Centro', "Trung tâm", "Merkezi", "Pusat", "中折", "Центр", "Centro"],
-    foldR: ['右折', 'Right', '右折り', '오른쪽', 'Droite', 'Rechts', 'Der.', 'Dir.', "Phải", "Sağ", "Kanan", "右折", "Вправо", "Destra"],
+    press: ['按印', 'Press', '写す', '찍기', 'Presser', 'Druck', 'Imprimir', 'Imprimir', "Ép in", "Bastır", "Cetak", "按印", "Прижать", "Premi"],
+    foldL: ['左折', 'Left', '左折り', '왼쪽', 'Gauche', 'Links', 'Izq.', 'Esq.', "Gấp trái", "Sol", "Kiri", "左折", "Слева", "Sinistra"],
+    foldC: ['中折', 'Center', '中央', '중앙', 'Centre', 'Mitte', 'Centro', 'Centro', "Gấp giữa", "Orta", "Tengah", "中折", "Центр", "Centro"],
+    foldR: ['右折', 'Right', '右折り', '오른쪽', 'Droite', 'Rechts', 'Der.', 'Dir.', "Gấp phải", "Sağ", "Kanan", "右折", "Справа", "Destra"],
     angle: [
       '点纸上方的折线标记切换斜角，再用下方按钮平移。虚影对齐同色圈再印。',
       'Tap the crease handle to tilt, then move it below. Match dotted reflections to the rings.',
@@ -515,12 +564,12 @@
       'Oben schräg stellen, unten verschieben. Punkte auf Ringe ausrichten.',
       'Inclina arriba y desplaza abajo. Alinea el reflejo con los aros.',
       'Incline no topo e mova embaixo. Alinhe o reflexo com os aros.',
-      "Nhấn vào nút điều khiển gấp để nghiêng, sau đó di chuyển nó xuống. Đặt điểm phản xạ chấm vào vòng tròn.",
-      "Eğmek için katlama tuşuna dokun, sonra aşağıya kaydır. Noktalı yansımaları halkalara uydur.",
-      "Tap handle lipatan untuk miring, lalu pindahkan ke bawah. Match refleksi dotted ke cincin.",
+      "Chạm dấu nếp gấp trên giấy để đổi góc. Dùng nút dưới để dịch ngang. Khi bóng trùng vòng cùng màu thì ép.",
+      "Açıyı değiştirmek için kâğıdın üstündeki kat işaretine dokun. Alttaki düğmeyle yana kaydır. Gölge doğru renkli halkaya oturunca bastır.",
+      "Ketuk tanda lipatan di atas kertas untuk mengubah sudut. Geser dengan tombol bawah. Tekan jika bayangannya pas pada lingkaran sewarna.",
       "點紙上方的折線標記切換斜角，再用下方按鈕平移。虛影對齊同色圈再印。",
-      "Нажмите на ручку складки, чтобы наклонить, а затем переместите ее ниже. Матч пунктирные отражения на кольца.",
-      "Toccare la maniglia della piega per inclinare, quindi spostarla verso il basso. Abbina i riflessi punteggiati agli anelli.",
+      "Нажмите на метку сгиба сверху, чтобы сменить угол. Кнопкой внизу сдвиньте сгиб. Совместите тень с кругами того же цвета и прижмите.",
+      "Tocca il segno in alto per cambiare angolo. Sposta la piega con il tasto in basso. Quando l’ombra coincide con i cerchi del colore giusto, premi.",
     ],
   };
   const I = window.BooplandI18n,
@@ -741,7 +790,7 @@
       z,
     );
   }
-  const validLevel = (s, i, m) => s.i === i && s.m === m;
+  const validLevel = (s, i, m) => index(i, count) && index(m, app.modes) && s.i === i && s.m === m;
   const base = (i, m) => ({ i, m });
   function linear(a, b, s) {
     return a + (b - a) * s;
@@ -828,8 +877,9 @@
     g.drawImage(canvas, 0, 0, 260, 226);
     return out.toDataURL('image/webp', 0.76);
   }
-  function keep(s = S) {
-    const item = { s: clone(s), image: still(), score: book.stars[pageKey()] || 0 };
+  function keep(s = S, score = 0) {
+    // A draft is not the level record. Only a judged run owns its stars.
+    const item = { s: clone(s), image: still(), score };
     const signature = JSON.stringify(item.s);
     const previous = Array.isArray(book.art) ? book.art : [];
     book.art = [item, ...previous.filter(v => v && JSON.stringify(v.s) !== signature)].slice(0, 12);
@@ -849,37 +899,41 @@
     commit();
   }
   function gallery() {
+    workshop.sync();
     panel(t('album'), gallery);
     const best = bestRoute();
     if (best) sheet.append(button('★ ' + t('best'), () => openEntry(best), 'prime'));
     if (app.galleryExtra) app.galleryExtra();
-    if (!book.art?.length) {
+    const entries = (book.art || []).filter(({ s }) => {
+      try {
+        return s && app.valid(s, s.i, s.m);
+      } catch {
+        return false;
+      }
+    });
+    if (!entries.length) {
       if (!app.galleryExtra) sheet.append(element('p', t('empty')));
       return;
     }
     const group = element('div', '', 'gallery');
     sheet.append(element('p', t('recent')), group);
-    if (Array.isArray(book.art))
-      for (let v of book.art) {
-        try {
-          const s = v.s;
-          if (!app.valid(s, s.i, s.m)) continue;
-          const b = button(
-            (s.m === deep ? t('deep') : s.m === 2 ? t('mode2') : s.m ? t('branch') : t('menu')) +
-              ' ' +
-              (s.i + 1) +
-              (v.score ? ' · ' + stars(v.score) : ''),
-            () => openEntry(s),
-          );
-          if (/^data:image\/(webp|png);base64,/.test(v.image)) {
-            const img = element('img');
-            img.alt = '';
-            img.src = v.image;
-            b.prepend(img);
-          }
-          group.append(b);
-        } catch {}
+    for (const v of entries) {
+      const s = v.s;
+      const b = button(
+        (s.m === deep ? t('deep') : s.m === 2 ? t('mode2') : s.m ? t('branch') : t('menu')) +
+          ' ' +
+          (s.i + 1) +
+          (index(v.score, 4) && v.score ? ' · ' + stars(v.score) : ''),
+        () => openEntry(s),
+      );
+      if (/^data:image\/(webp|png);base64,/.test(v.image)) {
+        const img = element('img');
+        img.alt = '';
+        img.src = v.image;
+        b.prepend(img);
       }
+      group.append(b);
+    }
   }
   function extraButton() {
     const solved = range(count, i => book.stars[pageKey(i, deep)] || 0);
@@ -894,6 +948,7 @@
     sheet.append(element('p', t('deepGuide')), element('p', t('deepRules')), grid(deep, count));
   }
   function branch() {
+    workshop.sync();
     if (app.branch) return app.branch();
     const m = mode ? 0 : 1;
     const show = () => {
@@ -912,7 +967,7 @@
         sheet.append(
           row(
             button(t('back'), close),
-            button(t('save'), () => keep(), 'prime'),
+            button(t('save'), () => keep(S, options.free ? 0 : tier(score)), 'prime'),
           ),
         );
     };
@@ -939,31 +994,19 @@
   }
   const now = () => performance.now();
   const key = 'boopland:' + slug + ':v1';
-  let book = { pages: {}, stars: {}, level: 0, mode: 0 },
-    blocked = false,
-    previous = '';
-  try {
-    let raw = (F?.storage ?? localStorage).getItem(key),
-      data = JSON.parse(raw);
-    if (
-      data &&
-      data.pages &&
-      data.stars &&
-      !Array.isArray(data.pages) &&
-      typeof data.pages === 'object' &&
-      typeof data.stars === 'object'
-    ) {
-      book = data;
-      previous = raw;
-    }
-  } catch {}
+  const workshop = window.BooplandWorkshop({
+    key, storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+    // The wash keeps spreading while undo is available. Only a stroke,
+    // a new shower or a change of fold starts a different composition.
+    editKey: s => [s.i, s.m, s.stage, s.axis, s.tilt].join(':'),
+  });
+  const { book, edits } = workshop;
+  let blocked = false;
   const index = (i, size) => Number.isInteger(i) && i >= 0 && i < size;
   let level = F?.pick(count) ?? (index(book.level, count) ? book.level : 0),
     mode = 0,
     S,
     U = {},
-    history = [],
-    active = null,
     stamp = 0,
     view = null,
     paintOnly = false;
@@ -972,85 +1015,50 @@
     until = 0,
     pending = 0,
     drawScale = 1,
-    currentFrame = 0,
-    prior = null;
+    currentFrame = 0;
   const pageKey = (i = level, m = mode) => m + '-' + i;
-  book.stars = Object.fromEntries(
-    Object.entries(book.stars).filter(([k, v]) => /^[01234]-[0-9]+$/.test(k) && index(v, 4)),
-  );
-  if (!book.best || Array.isArray(book.best) || typeof book.best !== 'object') book.best = {};
   function persist(passive = false) {
-    if (!S || active !== null) return;
-    book.level = level;
-    book.mode = mode;
-    book.pages[pageKey()] = { s: clone(S), h: history.slice(-18) };
-    try {
-      const storage = F?.storage ?? localStorage;
-      const latest = storage.getItem(key);
-      if (previous && latest !== previous) {
-        if (passive) return;
-        try {
-          const remote = JSON.parse(latest);
-          if (remote?.stars && remote?.pages) {
-            for (let [k, v] of Object.entries(remote.stars))
-              if (index(v, 4)) book.stars[k] = max(book.stars[k] || 0, v);
-            for (let [k, v] of Object.entries(remote.pages)) if (k !== pageKey()) book.pages[k] = v;
-            if (remote.best && typeof remote.best === 'object') {
-              if (!book.best || typeof book.best !== 'object') book.best = {};
-              for (const [k, v] of Object.entries(remote.best))
-                if (v?.score > (book.best[k]?.score || 0)) book.best[k] = v;
-            }
-            app.merge?.(remote);
-          }
-        } catch {}
-      }
-      let value = JSON.stringify(book);
-      try {
-        storage.setItem(key, value);
-      } catch {
-        value = JSON.stringify(book, (k, v) => (k === 'h' && Array.isArray(v) ? undefined : v));
-        storage.setItem(key, value);
-      }
-      previous = value;
-      blocked = false;
-    } catch {
-      blocked = true;
-    }
+    if (S && !stroke.active) blocked = !workshop.save(level, mode, S, passive);
   }
   function remember() {
-    history.push(clone(S));
-    if (history.length > 48) history.shift();
+    edits.remember(S);
   }
   function restore() {
+    keys.reset();
     app.leave?.();
     U = {};
     app.restore?.();
   }
   function undo() {
-    if (active !== null || !history.length || app.noUndo?.()) return;
-    S = history.pop();
+    stepHistory(false);
+  }
+  function stepHistory(forward) {
+    if (stroke.active || app.noUndo?.()) return;
+    const next = edits.step(S, forward);
+    if (!next) return;
+    S = next;
     lastFlash = '';
     restore();
     commit();
   }
   function restart() {
-    if (active !== null) return;
+    if (stroke.active) return;
     remember();
     lastFlash = '';
     S = app.initial(level, mode);
-    if (app.noHistory?.()) history = [];
+    if (app.noHistory?.()) edits.load();
     restore();
     commit();
   }
   function visit(i, m = 0, restart = false) {
+    stroke.abort();
     if (S) persist();
-    active = null;
     level = i;
     mode = m;
-    history = [];
+    edits.load();
     lastFlash = '';
     paletteIndex = (i + m) % palette.length;
-    let old = book.pages[pageKey()];
+    const saved = book.pages[pageKey()];
     const valid = x => {
       try {
         return x && app.valid(x, i, m);
@@ -1058,18 +1066,22 @@
         return false;
       }
     };
-    if (!restart && valid(old?.s)) {
+    const resume = !restart;
+    const old = resume && workshop.restorePage(saved, valid);
+    if (old) {
       S = clone(old.s);
-      if (Array.isArray(old.h)) history = old.h.filter(valid).slice(-18);
+      if (!app.noHistory?.()) edits.load(old, valid);
     } else S = app.initial(i, m);
     restore();
     commit();
+    if (resume && saved && saved !== old) flash(old ? 'recovered' : 'damaged', 3500);
   }
   function writeLabel(id, value) {
     const node = $(id);
     if (node.textContent !== String(value)) node.textContent = value;
   }
   function refresh() {
+    if (canvas.getAttribute('aria-description') !== t('keys')) canvas.setAttribute('aria-description', t('keys'));
     if (!S) return;
     if (document.title !== t('title')) document.title = t('title');
     writeLabel('pick',
@@ -1077,11 +1089,12 @@
         ? t('deep') + ' ' + (level + 1) + ' / ' + count
         : app.label?.() || (mode ? t('branch') : t('menu')) + ' ' + (level + 1) + ' / ' + count) + ' ▾');
     writeLabel('branch', t(app.branchKey?.() || (mode ? 'menu' : 'branch')) + (!mode && text.deep ? ' ＋' : ''));
-    writeLabel('points', app.secondary?.() ?? stars(book.stars[pageKey()] || 0));
+    writeLabel('points', mode === 1 ? '' : stars(book.stars[pageKey()] || 0));
     writeLabel('session', F?.saveNote || (blocked ? t('temporary') : ''));
     writeLabel('tip', lastFlash && now() < until ? t(lastFlash) : app.tip());
     writeLabel('progress', (S.guided ? '? ' : '') + (app.status?.() || ''));
-    $('undo').toggleAttribute('disabled', !history.length || !!app.noUndo?.());
+    $('undo').toggleAttribute('disabled', !edits.canUndo || !!app.noUndo?.());
+    $('redo').toggleAttribute('disabled', !edits.canRedo || !!app.noUndo?.());
     writeLabel('main', t(app.button?.() || 'done'));
     $('main').toggleAttribute('disabled', !!app.disabled?.());
     tools = app.tools?.() || [];
@@ -1170,6 +1183,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      keys.draw(keyRing);
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -1183,51 +1201,6 @@
     if (app.step && app.step(dt, ts)) request();
     draw();
   }
-  function eventPoint(e) {
-    const b = canvas.getBoundingClientRect();
-    return {
-      x: clamp(((e.clientX - b.left) * W) / b.width, 0, W),
-      y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
-    };
-  }
-  function abort() {
-    if (active === null) return;
-    const id = active;
-    active = null;
-    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
-    if (prior) {
-      S = prior[0];
-      history = prior[1];
-      prior = null;
-      restore();
-    } else app.cancel?.();
-    refresh();
-    request();
-  }
-  function handle(e) {
-    const down = e.type === 'pointerdown';
-    if ((down && (active !== null || e.button !== 0 || dialog.open)) || (!down && active !== e.pointerId))
-      return;
-    const { x, y } = eventPoint(e);
-    if (down) {
-      if (app.busy?.()) return;
-      canvas.setPointerCapture(e.pointerId);
-      active = e.pointerId;
-      lastFlash = '';
-      prior = [clone(S), history.slice()];
-      app.down?.(x, y);
-    } else if (e.type === 'pointermove') app.move?.(x, y);
-    else if (e.type === 'pointerup') {
-      active = null;
-      prior = null;
-      app.up?.(x, y);
-      persist();
-    } else return abort();
-    if (e.type !== 'pointermove') refresh();
-    request();
-  }
-  for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
-    canvas.addEventListener(name, handle);
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   function element(tag, txt = '', cls = '') {
     let o = document.createElement(tag);
@@ -1238,7 +1211,7 @@
   function button(label, fn, cls = '') {
     let b = element('button', label, cls);
     b.onclick = () => {
-      if (active === null) fn();
+      if (!stroke.active) fn();
     };
     return b;
   }
@@ -1255,6 +1228,7 @@
   }
   function panel(title, redraw) {
     view = redraw;
+    dialog.classList.toggle('help', redraw === help);
     sheet.replaceChildren();
     let x = button('×', close, 'x');
     x.setAttribute('aria-label', t('close'));
@@ -1273,12 +1247,22 @@
     }
   });
   function help() {
+    const old = dialog.open && sheet.querySelector('.instructions');
+    const progress = old ? old.scrollTop / max(1, old.scrollHeight - old.clientHeight) : 0;
+    const reading = old === document.activeElement;
     panel(t('help'), help);
     for (let id of ['desc', 'guide', 'extra', 'rules', 'guided'])
       if (text[id] && (id !== 'guided' || app.hint)) sheet.append(element('p', t(id)));
     if (text.deep && mode === deep) sheet.append(element('p', t('deepGuide')), element('p', t('deepRules')));
     app.help?.();
-    sheet.append(button(t('resume'), close, 'prime'));
+    const body = element('div', '', 'instructions');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', t('help'));
+    body.append(...[...sheet.children].slice(1), element('p', t('keys'), 'keys'));
+    sheet.append(body, button(t('resume'), close, 'prime'));
+    if (reading) body.focus({ preventScroll: true });
+    body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
   }
   function grid(m = 0, n = count) {
     const grid = element('div', '', 'grid');
@@ -1292,33 +1276,35 @@
         i === level && m === mode ? 'on' : '',
       );
       const k = pageKey(i, m);
-      if (book.pages[k]?.h?.length && !book.stars[k]) b.classList.add('draft');
-      b.append(element('small', stars(book.stars[k] || 0)));
+      const page = book.pages[k];
+      if (i === level && m === mode) b.setAttribute('aria-current', 'true');
+      if ((page?.h?.length || page?.r?.length) && !book.stars[k]) {
+        b.classList.add('draft');
+        b.title = t('draft');
+      }
+      if (m !== 1) b.append(element('small', stars(book.stars[k] || 0)));
       grid.append(b);
     }
     return grid;
   }
   function menu() {
+    workshop.sync();
     if (mode === deep) return extraLevels();
-    panel(t('menu'), menu);
+    if (mode === 2) return app.specialLevels();
+    panel(t(mode ? 'branch' : 'menu'), menu);
     if (text.deep) sheet.append(extraButton());
-    sheet.append(grid());
+    sheet.append(grid(mode));
     app.menu?.();
   }
   function assisted() {
     S.guided = true;
-    for (const h of history) if (!h.closed && !h.end && !(h.winner >= 0)) h.guided = true;
+    edits.assisted();
   }
   function tier(score, s = S) {
     return s.guided ? min(2, score) : score;
   }
   function bestRoute() {
-    const v = book.best?.[pageKey()];
-    try {
-      return v?.s && app.valid(v.s, level, mode) ? v.s : null;
-    } catch {
-      return null;
-    }
+    return workshop.best(pageKey());
   }
   function award(score, k = pageKey()) {
     score = tier(score);
@@ -1801,7 +1787,8 @@
       return [round(x + step), round(y - m * step)];
     }
     function transfer(a, axis, tilt = 0) {
-      advance(a, 83);
+      // Carry pigment to the far end of a fine stroke before pressing the damp paper.
+      advance(a, 126);
       for (let y = 0; y < h; y++)
         for (let x = 0; x < min(axis, 64); x++) {
           const [target, level] = reflection(x, y, axis, tilt),
@@ -2242,7 +2229,7 @@
         }
         return true;
       }
-      if (!A.wet || S.paused || active !== null) return false;
+      if (!A.wet || S.paused || stroke.active) return false;
       U.tick = (U.tick || 0) + dt;
       if (U.tick > 58) {
         U.tick = 0;
@@ -2345,7 +2332,44 @@
       request();
     }
     return {
+      cursor: () => ({
+        point: [22, 18], step: 24, fine: 4,
+        bounds: [22, 18, 22 + 4 * (mode === 3 ? 63 : M.w - 1), 18 + 4 * (M.h - 1)],
+      }),
+      key(k) {
+        if (k === 'escape') {
+          if (U.replay) $('main').click();
+          else if (U.anchor) U.anchor = null;
+          else return false;
+        } else if (app.busy()) return false;
+        else if (k === 'x' && S.tool < 2) {
+          const pt = keys.point();
+          if (U.anchor && (pt[0] !== U.anchor[0] || pt[1] !== U.anchor[1])) keys.playAt(...U.anchor, ...pt);
+          U.anchor = pt;
+        } else {
+          if (k === ' ' || k === 'home') {
+            U.anchor = null;
+            return false;
+          }
+          if (/^[1-6]$/.test(k)) {
+            U.anchor = null;
+            keys.playAt(68 + 97 * (Number(k) - 1), 488);
+          } else if (k === 'f' && mode === 3) useTool(0);
+          else if (k === 't' && mode === 3) keys.playAt(22 + 4 * S.axis - 22 * S.tilt, 48);
+          else if (k === 'p' && mode !== 2) useTool(mode === 3 ? 1 : 0);
+          else return false;
+        }
+        return true;
+      },
+      keyArt() {
+        if (U.anchor) {
+          dotDash([U.anchor, keys.point()], green, 3);
+          keyRing(...U.anchor, true, 8);
+        }
+        for (let i = 0; i < (mode === 2 ? 2 : 6); i++) keyMark(38 + 97 * i, 459, i + 1, S.tool === i);
+      },
       modes: 3,
+      specialLevels: dual,
       label: () => (mode === 2 ? t('mode2') + ' ' + (level + 1) + '/20' : null),
       menu() {
         sheet.append(button(t('mode2'), dual));
@@ -2371,23 +2395,27 @@
         validLevel(s, i, m) &&
         (m !== 2 || (index(s.stage, 3) && index(s.remain, 231))) &&
         index(s.tool, 6) &&
+        (s.axis === undefined || [68, 72, 76].includes(s.axis)) &&
+        (s.tilt === undefined || [-1, 0, 1].includes(s.tilt)) &&
+        (s.paused === undefined || typeof s.paused === 'boolean') &&
         [3, 5, 7].includes(s.width) &&
         Array.isArray(s.ops) &&
         s.ops.length <= 166 &&
         s.ops.every(([k, w, p]) =>
           k === -2
-            ? [68, 72, 76].includes(w) && (p === undefined || index(p + 1, 3))
+            ? [68, 72, 76].includes(w) && (p === undefined || [-1, 0, 1].includes(p))
             : k === -1
               ? index(w, 501)
               : index(k, 6) &&
                 [3, 5, 7].includes(w) &&
-                p.length > 0 &&
+                Array.isArray(p) && p.length > 0 &&
                 p.length <= 240 &&
-                p.every(([x, y]) => index(x, M.w) && index(y, M.h)),
+                p.every(point => Array.isArray(point) && point.length === 2 && index(point[0], M.w) && index(point[1], M.h)),
         ),
       restore() {
         S.axis ??= 72;
         S.tilt ??= 0;
+        S.paused ??= mode === 3;
         D = mode === 3 ? M.fold(level) : mode === 2 ? M.tides(level) : M.plan(level);
         rebuild();
         U.finished =
@@ -2489,14 +2517,27 @@
   })();
   const deep = text.deep ? app.modes || 2 : -1;
   if (deep > 0) app.modes = deep + 1;
+  const stroke = workshop.gestures({
+    app, canvas, dialog, width: W, height: H, commit, refresh, request,
+    readState() {
+      lastFlash = '';
+      return S;
+    },
+    rollback(state) {
+      S = state;
+      lastFlash = '';
+      restore();
+    },
+  });
   const safe = fn => () => {
-    if (active === null) fn();
+    if (!stroke.active) fn();
   };
   $('pick').onclick = safe(menu);
   $('help').onclick = safe(help);
   $('gallery').onclick = safe(gallery);
   $('branch').onclick = safe(branch);
   $('undo').onclick = undo;
+  $('redo').onclick = () => stepHistory(true);
   $('reset').onclick = restart;
   $('main').onclick = safe(() => {
     lastFlash = '';
@@ -2504,40 +2545,34 @@
     refresh();
     request();
   });
-  document.addEventListener('keydown', e => {
-    if (
-      dialog.open ||
-      active !== null ||
-      e.repeat ||
-      e.target instanceof HTMLButtonElement ||
-      e.target instanceof HTMLInputElement ||
-      e.target instanceof HTMLAnchorElement
-    )
-      return;
-    if ((e.key === 'Enter' || e.key === ' ') && !$('main').disabled) {
-      e.preventDefault();
-      $('main').click();
-    } else if (e.key.toLowerCase() === 'z' && !$('undo').disabled) {
-      e.preventDefault();
-      undo();
-    } else if (app.key?.(e.key)) {
-      e.preventDefault();
-      commit();
-    }
+  const useTool = index => $('extras').children[index]?.click();
+  function keyRing(x, y, pressed = false, radius = 17) {
+    circle(x, y, radius, null, '#fff9e6', 7);
+    circle(x, y, radius, null, pressed ? red : ink, 3);
+  }
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 13, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.7);
+    label(x, y, String(key), 18, selected ? '#fff9e6' : ink);
+  }
+  const keys = window.BooplandDrawingKeys({
+    app, canvas, dialog, sheet, request, width: W, height: H,
+    main: $('main'), view: () => view?.(), shortcut: workshop.shortcut,
+    active: () => stroke.pointer, abort: stroke.abort,
+    begin: stroke.begin, finish: stroke.finish, move: stroke.move,
+    dismiss: () => app.key('escape'),
   });
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    keys.redrawDialog();
     request();
   });
   window.addEventListener('pagehide', () => {
-    abort();
+    stroke.abort();
     persist(true);
   });
-  window.addEventListener('blur', abort);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      abort();
+      stroke.abort();
       persist(true);
     } else {
       stamp = 0;
@@ -2549,6 +2584,17 @@
     request();
   });
   new ResizeObserver(fit).observe($('stage'));
+  workshop.validate({
+    count, modes: app.modes || 2, limit: app.limit, valid: app.valid,
+    rate: s => {
+      if (s.m === 1 || !s.ops.length) return 0;
+      const paper = M.paper();
+      for (const op of s.ops) M.apply(paper, op);
+      if (s.m === 3) return M.printGrade(paper, M.fold(s.i), s.ops).score;
+      if (s.m === 2) return s.stage === 2 && !s.remain ? M.dualGrade(paper, M.tides(s.i)).score : 0;
+      return M.grade(paper, M.plan(s.i), s.ops.filter(op => op[0] >= 2).length).score;
+    },
+  });
   const resumeMode = !F && index(book.mode, app.modes || 2) ? book.mode : 0;
   visit(index(level, app.limit?.(resumeMode) || count) ? level : 0, resumeMode);
   fit();

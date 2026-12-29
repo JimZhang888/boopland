@@ -4,6 +4,35 @@
   const stone=$('stone'), c=stone.getContext('2d'), bg=Glaze.slate(), modal=$('modal'), content=$('content');
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const models=sugarRecipes.map(Syrup.recipe);
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    merge(next,other,before){
+      for(const [k,v] of Object.entries(other.best||{})){
+        if(/^[nm](?:[0-9]|1[01])$/.test(k)&&Number.isInteger(v)&&v<=100)next.best[k]=Math.max(next.best[k]||0,v);
+      }
+      for(const [k,lines] of Object.entries(other.drafts||{})){
+        if((k==='free'||/^[nm](?:[0-9]|1[01])$/.test(k))&&validDrawing(lines)&&
+           JSON.stringify(next.drafts[k])===JSON.stringify(before.drafts?.[k]))next.drafts[k]=lines;
+      }
+      if(!Number.isSafeInteger(other.balance)||!Array.isArray(other.owns))return;
+      let coins=other.balance+next.balance-(before.balance||0);
+      for(let i=1;i<costs.length;i++){
+        if(other.owns[i]===true){
+          if(next.owns[i]&&!before.owns?.[i])coins+=costs[i];
+          next.owns[i]=true;
+        }
+      }
+      if(Number.isSafeInteger(coins)&&coins>=0)next.balance=coins;
+      for(const k of ['sales','express'])if(Number.isSafeInteger(other[k]))next[k]=other[k]+Math.max(0,next[k]-(before[k]||0));
+      if(other.special===calendar())next.special=other.special;
+      if(Array.isArray(other.archive)&&other.archive.every(v=>v&&validDrawing(v.lines)&&validXY(v.stick)&&Glaze.tones[v.tone])){
+        const item=next.archive[0];
+        const made=item&&JSON.stringify(item)!==JSON.stringify(before.archive?.[0]);
+        next.archive=made?[item,...other.archive].slice(0,12):other.archive.slice(0,12);
+      }
+    }
+  });
+  const costs=[0,22,35,26,40];
   const key='boopland-sugar-painting-1';
   let unable=false;
   const state={id:0,master:false,tone:0,balance:0,sales:0,express:0,best:{},owns:[true,false,false,false,false],archive:[],drafts:{},special:''};
@@ -11,12 +40,22 @@
   const validDrawing=list=>Array.isArray(list)&&list.length<=90&&list.every(l=>Array.isArray(l)&&l.length&&l.length<=1301&&
     l.every(p=>validXY(p)&&Number.isFinite(p[2])&&p[2]>=5&&p[2]<=16));
   try {
-    const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
-    if(data && Number.isInteger(data.id) && data.id>=-1 && data.id<models.length && data.drafts && data.best &&
-      typeof data.drafts==='object' && typeof data.best==='object' && Object.values(data.drafts).every(validDrawing) &&
-      Array.isArray(data.archive) && data.archive.every(item=>item&&validDrawing(item.lines)&&validXY(item.stick)&&Glaze.tones[item.tone]) &&
-      Array.isArray(data.owns) && Glaze.tones[data.tone] && Number.isSafeInteger(data.balance)){
-      for(const k of Object.keys(state))if(Object.hasOwn(data,k))state[k]=data[k];
+    const data=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(key));
+    if(data && typeof data==='object' && !Array.isArray(data)){
+      if(Number.isInteger(data.id)&&data.id>=-1&&data.id<models.length)state.id=data.id;
+      state.master=data.master===true;
+      for(const k of ['balance','sales','express','special'])
+        if(Number.isSafeInteger(data[k])&&data[k]>=0)state[k]=data[k];
+      if(Array.isArray(data.owns))state.owns=state.owns.map((v,i)=>v||data.owns[i]===true);
+      if(Number.isInteger(data.tone)&&Glaze.tones[data.tone]&&state.owns[data.tone])state.tone=data.tone;
+      const orderKey=k=>/^[nm](?:[0-9]|1[01])$/.test(k);
+      for(const [k,n] of Object.entries(data.best||{}))
+        if(orderKey(k)&&Number.isInteger(n)&&n>=0&&n<=100)state.best[k]=n;
+      for(const [k,lines] of Object.entries(data.drafts||{}))
+        if((k==='free'||orderKey(k))&&validDrawing(lines))state.drafts[k]=lines;
+      if(Array.isArray(data.archive))state.archive=data.archive.filter(item=>item&&validDrawing(item.lines)&&
+        validXY(item.stick)&&Number.isInteger(item.tone)&&Glaze.tones[item.tone]&&Number.isInteger(item.id)&&
+        item.id>=-1&&item.id<models.length).slice(0,12);
     }
   } catch { unable=true; }
   if (window.BooplandFeed) state.id = window.BooplandFeed.pick(models.length);
@@ -39,7 +78,7 @@
 
   function persist(){
     if(lines.length)state.drafts[draftId()]=lines;else delete state.drafts[draftId()];
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(state));unable=false;}catch{unable=true;}
+    try{(window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify(state));unable=false;}catch{unable=true;}
   }
   function degrees(score){return score>=96?3:score>=88?2:score?1:0;}
   function stars(score){const n=degrees(score);return '★'.repeat(n)+'☆'.repeat(3-n);}
@@ -265,7 +304,7 @@
         picture(btn,template,state.tone,160);
         el('span',btn,'',name(i)+(state.drafts[k]?' ✎':''));
         el('em',btn,'',stars(state.best[k]));
-        if(special(i))el('small',btn,'',t('bonus'));
+        if(special(i))el('small',btn,'dailyBonus',t('bonus'));
         if(i===expressId())el('small',btn,'',t('rush')+' +9');
       });
     }else if(which==='album'){
@@ -280,7 +319,6 @@
       text(t('sales',{n:state.sales})+'　◉ '+state.balance,'earn');
       text(t('offer',{n:strokeLimit()}),'pro');
       action(content,t('rush')+' · '+name(expressId())+' ✎ '+strokeLimit()+' →',()=>select(expressId(),state.master),'primary');
-      const costs=[0,22,35,26,40];
       ['gold','rose','jade','steady','package'].forEach((k,i)=>{
         const owns=state.owns[i],active=i===state.tone||i>=3&&owns;
         const btn=action(content,'',()=>{
@@ -319,7 +357,10 @@
         },'primary');
       }else{
         action(group,t('retry'),()=>modal.close());
-        if(item.id>=0)action(group,t('next'),()=>select((item.id+1)%models.length,state.master),'primary');
+        if(item.id>=0){
+          const next=(item.id+1)%models.length;
+          action(group,next?t('next'):'↻ '+t(state.master?'master':'normal')+' 1',()=>select(next,state.master),'primary');
+        }
         else action(group,t('album'),()=>show('album'),'primary');
       }
     }
@@ -335,10 +376,18 @@
     const r=modal.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
   };
+  window.BooplandDay?.onChange(()=>{
+    status();
+    if(!modal.open||modalPage?.[0]!=='orders')return;
+    content.querySelector('.dailyBonus')?.remove();
+    const i=calendar()%models.length;
+    const card=content.querySelectorAll('.cards button')[i];
+    if(card&&special(i))el('small',card,'dailyBonus',t('bonus'));
+  });
   window.addEventListener('boopland:languagechange',()=>{status();if(modal.open)show(...modalPage);});
   window.addEventListener('keydown',e=>{
     if(modal.open||pen||peel)return;
-    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$(e.shiftKey?'again':'undo').click();}
+    if((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();$(e.shiftKey||e.key.toLowerCase()==='y'?'again':'undo').click();}
     if(e.key==='Escape'&&stick)$('undo').click();
   });
   refresh(false);

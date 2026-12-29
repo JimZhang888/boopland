@@ -100,10 +100,23 @@ const Garden = (() => {
     try {
       const s=JSON.parse(data);
       const ok=(v,max)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
-      if(!s||!['day','wax','jars','total','best','win','yearBest','yearJars'].every(k=>ok(s[k],1e9))||
-        !s.day||s.wax>5||typeof s.press!=='boolean'||s.genes.length!==13||!s.genes.every((g,i)=>ok(g,2)&&(i>=4||g===2))||
-        s.beds.length!==8||!s.beds.every(b=>ok(b,12)&&s.genes[b]===2)||
-        !ok(s.bees.length,3)||!s.bees.length||!s.bees.every(b=>typeof b.pollen==='boolean'&&b.path.length<=4&&b.path.every(i=>ok(i,7))&&new Set(b.path).size===b.path.length))return fresh();
+      if(!s||typeof s!=='object'||Array.isArray(s))return fresh();
+      const backup=fresh();
+      for(const k of ['best','win','yearBest','yearJars','record']){
+        if(!ok(s[k],1e9))s[k]=0;
+        if(k==='best'||k==='yearBest'||k==='record')backup[k]=s[k];
+      }
+      if(!['day','wax','jars','total'].every(k=>ok(s[k],1e9))||!s.day||s.wax>5||typeof s.press!=='boolean'||
+        !Array.isArray(s.genes)||s.genes.length!==13||!s.genes.every((g,i)=>ok(g,2)&&(i>=4||g===2))||
+        !Array.isArray(s.beds)||s.beds.length!==8||!s.beds.every(b=>ok(b,12)&&s.genes[b]===2))return backup;
+      if(!Array.isArray(s.bees)||!ok(s.bees.length,3)||!s.bees.length){
+        // Jars are spent only on the press (7) and the two hives (4, then 10).
+        const spent=s.total-s.jars-(s.press?7:0);
+        s.bees=Array(spent===14?3:spent===4?2:1).fill(null);
+      }
+      // A route is a daily draft. Keep the garden and the purchased bees.
+      s.bees=s.bees.map(b=>b&&typeof b.pollen==='boolean'&&Array.isArray(b.path)&&b.path.length<=4&&
+        b.path.every(i=>ok(i,7))&&new Set(b.path).size===b.path.length?b:{path:[],pollen:false});
       if(!ok(s.seals,15))s.seals=0;
       return s;
     }catch{return fresh();}

@@ -35,15 +35,15 @@
     },
     "vi": {
       "title": "Chiến thuật ô vuông",
-      "description": "Chỉ huy bộ binh, giáp và pháo binh trên 12 chiến trường giấy. Hãy kiểm soát địa hình, tiếp liệu và các đồn điền trong trận chiến theo lượt."
+      "description": "Chỉ huy bộ binh, thiết giáp và pháo trên giấy. Tận dụng địa hình, tiếp tế và chiếm cứ điểm qua 12 trận đánh theo lượt."
     },
     "tr": {
       "title": "Kareli taktikler",
-      "description": "12 kâğıt savaş alanında piyade, zırhlı ve topçu birliklerine komuta edin. Turn-based savaşta arazi, erzak ve öncü noktaları kontrol edin."
+      "description": "Kâğıt üzerinde piyade, zırhlı birlikler ve topçulara komuta et. Araziyi kullan, ikmal yap ve hedefleri ele geçirerek 12 sıra tabanlı savaşı kazan."
     },
     "id": {
       "title": "Taktik Petak",
-      "description": "Komando infanteri, pelindung dan artileri di sepanjang dua belas kertas medan perang. Menguasai medan, persediaan dan pos-pos di pertempuran berputar-putar."
+      "description": "Pimpin infanteri, kendaraan lapis baja, dan artileri di atas kertas. Manfaatkan medan, jaga pasokan, dan kuasai titik penting dalam 12 pertempuran bergiliran."
     },
     "zh-TW": {
       "title": "方格戰記",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Бой по клеткам",
-      "description": "Командуйте пехотой, бронетехникой и артиллерией на 12 бумажных полях сражений. Освоите местность, запасы и аванпосты в пошаговом бою."
+      "description": "Командуйте пехотой, бронетехникой и артиллерией на бумаге. Используйте рельеф, снабжайте войска и захватывайте точки в 12 пошаговых сражениях."
     },
     "it": {
       "title": "Tattiche a quadretti",
-      "description": "Comandi fanteria, corazze e artiglieria su dodici campi di battaglia cartacei. Domina il terreno, le forniture e gli avamposti in combattimenti a turni."
+      "description": "Comanda fanteria, mezzi corazzati e artiglieria sulla carta. Sfrutta il terreno, cura i rifornimenti e conquista i punti strategici in 12 battaglie a turni."
     }
   },
   "cover": "./games/siege-tactics/cover-art-v2.webp"

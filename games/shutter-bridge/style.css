@@ -147,14 +147,15 @@ kbd{display:none;font:12px/1.2 monospace;color:#867557}
  #actions button:not(#shutter){min-width:0;font-size:13px;min-height:46px;gap:1px;padding:0}
  #actions button:not(#shutter) svg{width:21px;height:21px}
  #result{gap:9px}
- .seal{gap:0;text-align:center;flex-wrap:wrap}
+ .seal{gap:4px 0;text-align:center;flex-wrap:wrap}
  .seal h2{text-align:center;font-size:19px}
  #score{font-size:13px}
  #reward{width:34px}
  .choices{flex-direction:column-reverse;gap:8px}
  .choices button{width:100%;font-size:14px;padding:6px;min-height:44px}
 }
-@media(max-width:780px) and (max-height:560px) and (min-aspect-ratio:6/5){
+@media(max-width:780px) and (max-height:560px) and (min-aspect-ratio:3/2),
+      (max-width:780px) and (max-height:460px) and (min-aspect-ratio:6/5){
  #lobby span,#chapter{display:none}
  .levelbar{transform:translateX(13vw)}
 }
@@ -210,3 +211,4 @@ kbd{display:none;font:12px/1.2 monospace;color:#867557}
   #switch,#levels{padding:0 7px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root:lang(vi) { --serif: "Palatino Linotype", "Times New Roman", serif; }

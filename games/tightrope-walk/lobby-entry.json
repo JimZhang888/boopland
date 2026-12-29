@@ -1,6 +1,6 @@
 {
   "title": "一根钢丝",
-  "description": "撑一把纸伞，读懂屋顶的风旗，稳稳走过三段楼间钢丝。",
+  "description": "撑纸伞，读风旗，走过三十段钢丝。迎风蹲稳，风歇时来个燕式！",
   "category": "动作",
   "order": 80,
   "path": "./games/tightrope-walk/index.html",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "一根钢丝",
-      "description": "撑一把纸伞，读懂屋顶的风旗，稳稳走过三段楼间钢丝。"
+      "description": "撑纸伞，读风旗，走过三十段钢丝。迎风蹲稳，风歇时来个燕式！"
     },
     "en": {
       "title": "A Single Wire",
-      "description": "Read the rooftop flags and steady your paper parasol across three high wires."
+      "description": "Read the flags across 30 wires. Duck into gusts and glide on one foot when the wind drops."
     },
     "ja": {
       "title": "一本の綱",
-      "description": "屋上の旗で風を読み、番傘でバランスを取りながら三つの綱を渡ろう。"
+      "description": "旗で風を読み、番傘で30本の綱を渡ろう。突風をしゃがんでしのぎ、凪に燕のポーズ！"
     },
     "ko": {
       "title": "한 가닥 줄 위에서",
-      "description": "지붕 위 깃발로 바람을 읽고 종이 양산으로 균형을 잡아 세 구간을 건너세요."
+      "description": "깃발로 바람을 읽고 종이 양산을 들고 줄 30개를 건너세요. 돌풍에는 웅크리고 바람이 멎으면 제비 자세를 취하세요!"
     },
     "fr": {
       "title": "Sur un fil",
-      "description": "Lisez le vent dans les fanions et gardez l’équilibre avec votre ombrelle sur trois fils entre les toits."
+      "description": "Lisez les fanions sur 30 fils. Baissez-vous dans les rafales et planez sur un pied dès que le vent tombe."
     },
     "de": {
       "title": "Auf einem Seil",
-      "description": "Lies den Wind an den Dachfahnen und balanciere mit einem Papierschirm über drei Hochseile."
+      "description": "Lies die Fahnen auf 30 Seilen. Duck dich in Böen und gleite bei Windstille auf einem Fuß."
     },
     "es": {
       "title": "Sobre un alambre",
-      "description": "Lee el viento en los banderines y equilibra tu sombrilla de papel para cruzar tres alambres entre tejados."
+      "description": "Lee los banderines en 30 alambres. Agáchate ante las ráfagas y planea a un pie cuando amaine."
     },
     "pt-BR": {
       "title": "Por um fio",
-      "description": "Observe as bandeiras nos telhados e equilibre a sombrinha de papel para cruzar três fios nas alturas."
+      "description": "Leia as bandeiras em 30 fios. Agache nas rajadas e plane num pé só quando o vento parar."
     },
     "vi": {
       "title": "Đi dây",
-      "description": "Đọc cờ trên 30 dây. Đứng thẳng khi gió thổi và bay bằng một chân khi gió giảm."
+      "description": "Cầm ô giấy, nhìn cờ đoán gió và đi qua 30 đoạn dây. Hạ thấp người khi có gió mạnh, đợi lặng gió rồi biểu diễn Én lượn."
     },
     "tr": {
       "title": "Tel üstünde",
-      "description": "30 kablodaki bayrakları oku. Rüzgarın estiği anda rüzgara doğru eğilir ve tek ayağının üzerinde yüzer."
+      "description": "Kâğıt şemsiyeni aç, rüzgârı bayraklardan oku ve 30 telden geç. Sert rüzgârda çömel, dinince Kırlangıç hareketini yap."
     },
     "id": {
       "title": "Seutas Kawat",
-      "description": "Baca bendera di 30 kabel. Berbaring di angin dan melayang dengan satu kaki ketika angin turun."
+      "description": "Buka payung kertas dan amati bendera untuk meniti 30 bentang kawat. Berjongkoklah saat angin kencang dan berpose dengan satu kaki saat angin reda."
     },
     "zh-TW": {
       "title": "一根鋼絲",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "На канате",
-      "description": "Считайте флаги на 30 проводах. Упрыгните в порыва и двигайтесь на одной ноге, когда ветер падает."
+      "description": "Раскройте бумажный зонт и следите за флажками на 30 участках каната. Присядьте в порыв ветра, а в затишье сделайте ласточку."
     },
     "it": {
       "title": "Sopra un filo",
-      "description": "Leggi le bandiere su 30 fili. Adagiati nelle raffiche e scivola su un piede quando il vento cala."
+      "description": "Apri l’ombrello di carta e osserva le bandiere lungo 30 tratti di filo. Abbassati nelle raffiche e fai la rondine quando il vento si calma."
     }
   }
 }

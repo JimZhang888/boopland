@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="title">Marble Maze</title>
-<script src="../../game-loader.js?v=2" data-random-start data-scripts="6"></script>
+<script src="../../game-loader.js?v=2.1" data-random-start data-scripts="7"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="../../assets/game-paper.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
+<link rel="stylesheet" href="style.css?v=8eb4e3782a8a">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
  <symbol id="retry" viewBox="0 0 24 24"><path d="M4.2 9a8.2 8.2 0 1 1 .4 7M4 4v5l5.6.1"/></symbol>
@@ -33,13 +33,13 @@
   <span id="time"><svg><use href="#clock"/></svg><span>0.0</span></span>
   <button class="round" id="reset" data-i18n-label="retry" data-i18n-title="retry"><svg><use href="#retry"/></svg></button>
  </section>
- <div id="stage" class="drag">
+ <div id="stage" class="drag" data-drag-input="pointer">
    <canvas id="board" role="img" data-i18n-label="goal"></canvas>
    <div id="note" role="status" hidden></div>
  </div>
  <footer>
    <button id="skins" class="round" data-i18n-label="skins" data-i18n-title="skins"><canvas width="112" height="112" id="bead"></canvas></button>
-   <div id="pad" class="drag"><canvas id="direction" width="180" height="180"></canvas><span id="hint"></span></div>
+   <div id="pad" class="drag" data-drag-input="pointer"><canvas id="direction" width="180" height="180"></canvas><span id="hint"></span></div>
    <button class="round" id="pause" data-i18n-label="pause" data-i18n-title="pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.6"/></svg></button>
  </footer>
 </main>
@@ -48,10 +48,11 @@
  <div class="head"><h2 id="heading"></h2><button class="round" id="close" data-i18n-label="close"><svg><use href="#cross"/></svg></button></div>
  <div id="inside"></div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="words.js?v=798f2355bfb5"></script>
 <script src="boards.js"></script>
 <script src="physics.js"></script>
 <script src="wood.js"></script>
-<script src="game.js?v=f46a46459a1a"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="game.js?v=2adf95a30193"></script>
 </body></html>

@@ -8,7 +8,18 @@
   const t=(k,v)=>BooplandI18n.t('curve-kick.'+k,v);
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const storageKey='boopland:curve-kick:1', feed=window.BooplandFeed;
-  const store=()=>feed?.storage??localStorage;
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    settings:{guide:[true,false],compare:[true,false],boost:[true,false]},
+    merge(next,other){
+      next.best.forEach((v,i)=>{
+        const n=other.best?.[i];
+        if([1,2,3].includes(n))next.best[i]=Math.max(v,n);
+      });
+      if(Number.isInteger(other.record)&&other.record<=19)next.record=Math.max(next.record,other.record);
+    }
+  });
+  const store=()=>feed?.storage??localProgress;
   function read(){
     try{return JSON.parse(store().getItem(storageKey))||{};}catch{return {};}
   }
@@ -75,11 +86,11 @@
   }
   boost=!!raw.boost;
   if(otherShot && mode!=='duel')ghost=E.simulate(course,otherShot);
-  function persist(){
+  function persist(setting){
     try{
       store().setItem(storageKey,JSON.stringify({...opt,best,mode,index,practice,duel,boost,record,cup:mode==='cup'?cup:null,
         phase:phase==='replay'?'result':phase==='fly'?'aim':phase,
-        shot:currentShot,other:otherShot}));
+        shot:currentShot,other:otherShot}),setting);
     }catch{/* Everything, including duel scores, remains available in memory. */}
   }
   // Short whistle-free effects. No audio context until a user gesture.
@@ -342,7 +353,8 @@
       content='<p class="note">'+(mode==='duel'?t('duelHelp'):objective()+' · '+tip())+'</p>'+check('guide','guide',opt.guide)+check('compare','compare',opt.compare);
       actions=btn('levels')+btn('restart')+btn('close',t('resume'),'primary');
     }
-    if(feed && ['levels','pause'].includes(modal))content+='<p>'+esc(feed.saveNote)+'</p>';
+    const notice=(feed??window.BooplandStorage)?.saveNote;
+    if(notice && ['levels','pause'].includes(modal))content+='<p>'+esc(notice)+'</p>';
     $('inside').innerHTML=content;$('sheetActions').innerHTML=actions;
   }
   function open(name){
@@ -369,7 +381,7 @@
   $('inside').addEventListener('input',e=>{
     const target=e.target;
     const k=target.name;
-    if(k==='guide'||k==='compare'){opt[k]=target.checked;persist();}
+    if(k==='guide'||k==='compare'){opt[k]=target.checked;persist(k);}
     else if(k==='jump')draft.jump=target.checked;
     else if(k in settings){
       draft[k]=+target.value;target.nextElementSibling.textContent=target.value;
@@ -383,9 +395,9 @@
         opt.mute=!opt.mute;
         if(!opt.mute){unlock();sound('tap');}
         else audio?.suspend().catch(()=>{});
-        persist();info();break;
+        persist('mute');info();break;
       case 'restart':case 'again':close();restart();break;
-      case 'boost':boost=!boost;updateAim();persist();invalidate();break;
+      case 'boost':boost=!boost;updateAim();persist('boost');invalidate();break;
       case 'level':close();select(+el.dataset.id);break;
       case 'next':select(index+1);break;
       case 'continueCup':cup.turn++;boost=false;resetPhase('aim');break;
@@ -397,7 +409,7 @@
       case 'jump':duel.jump=!duel.jump;configure();persist();refresh();break;
       case 'confirm':resetPhase('aim');break;
       case 'swap':duel.turn++;duel.jump=boost=false;duel.shift=0;resetPhase('place');break;
-      case 'ghost':opt.compare=!opt.compare;persist();refresh();break;
+      case 'ghost':opt.compare=!opt.compare;persist('compare');refresh();break;
       case 'replay':
         phase='replay';camera=0;playing=true;tempo=.55;time=0;refresh();break;
       case 'camera':camera=(camera+1)%4;refresh();break;
@@ -525,7 +537,7 @@
     then=0;
   }
   window.addEventListener('pagehide',suspend);
-  window.addEventListener('blur',()=>{if(drag)stopDrag();});
+  window.addEventListener('blur',suspend);
   window.addEventListener('pageshow',()=>{then=0;invalidate();});
   window.addEventListener('boopland:languagechange',refresh);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else{then=0;invalidate();}});
@@ -568,7 +580,8 @@
   new ResizeObserver(()=>{
     const viewport=innerWidth+'x'+innerHeight;
     if(layout && layout!==viewport && drag)stopDrag();
-    layout=viewport;invalidate();
+    layout=viewport;
+    if(modal&&!document.hidden)paint();else invalidate();
   }).observe(canvas);
   refresh();paint();
 })();

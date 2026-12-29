@@ -4,6 +4,54 @@
   const slug = 'hill-lights',
     count = 30;
   const text = {
+    recovered: [
+      "已从最近一次有效操作恢复。",
+      "Restored the last valid step.",
+      "直前の有効な操作まで復元しました。",
+      "마지막으로 저장된 정상 단계로 복원했어요.",
+      "Dernière étape valide restaurée.",
+      "Letzter gültiger Schritt wiederhergestellt.",
+      "Se recuperó el último paso válido.",
+      "Última etapa válida restaurada.",
+      "Đã khôi phục bước hợp lệ gần nhất.",
+      "Son geçerli adım geri yüklendi.",
+      "Langkah terakhir yang valid dipulihkan.",
+      "已從最近一次有效操作復原。",
+      "Восстановлен последний верный шаг.",
+      "Ripristinato l’ultimo passaggio valido.",
+    ],
+    damaged: [
+      "本页存档损坏，已重新开始。",
+      "This page could not be restored. It has restarted.",
+      "このページを復元できないため、最初から始めます。",
+      "이 페이지를 복원할 수 없어 처음부터 다시 시작했어요.",
+      "Sauvegarde illisible. Cette page redémarre.",
+      "Seite neu gestartet. Spielstand nicht lesbar.",
+      "No se pudo recuperar la partida. Se reinició esta página.",
+      "Não foi possível restaurar esta página. Ela foi reiniciada.",
+      "Không thể khôi phục trang này. Đã bắt đầu lại.",
+      "Kayıt okunamadı. Bu sayfa yeniden başlatıldı.",
+      "Data halaman ini rusak. Halaman dimulai ulang.",
+      "本頁存檔損壞，已重新開始。",
+      "Сохранение повреждено. Эта страница начата заново.",
+      "Salvataggio danneggiato. Pagina riavviata.",
+    ],
+    keys: [
+      "1–3 或左右键选轨道，上下键换站。H 提示，完成后按空格回放。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "Choose a rail with 1–3 or Left and Right. Use Up and Down to change stations. H gives a hint. Press Space to replay after finishing. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "1～3か左右矢印で線路を選び、上下矢印で駅を変更。Hでヒント。完成後はスペースで再生。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "1–3이나 좌우 방향키로 선로를 고르고 위아래로 역을 바꿔요. H로 힌트를 보고 완료 후 스페이스로 다시 재생해요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "Choisissez la voie avec 1 à 3 ou ← et →. Changez de gare avec ↑ et ↓. H donne un indice. Une fois le trajet terminé, appuyez sur Espace pour le revoir. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "Mit 1–3 oder ← und → ein Gleis wählen, mit ↑ und ↓ die Station wechseln. H gibt einen Tipp. Nach dem Ziel spielt die Leertaste die Fahrt erneut ab. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "Elige una vía con 1–3 o con ← y →. Cambia de estación con ↑ y ↓. H da una pista. Al terminar, pulsa Espacio para ver la repetición. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "Escolha o trilho com 1–3 ou com ← e →. Troque de estação com ↑ e ↓. H dá uma dica. Ao terminar, pressione Espaço para rever o percurso. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "Chọn đường ray bằng 1–3 hoặc ← và →. Dùng ↑ và ↓ để đổi ga. H cho gợi ý. Khi hoàn thành, nhấn phím cách để xem lại. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "1–3 veya ← ve → ile rayı seç, ↑ ve ↓ ile istasyonu değiştir. H ipucu verir. Bitince Boşluk ile tekrar izle. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "Pilih rel dengan 1–3 atau ← dan →. Ganti stasiun dengan ↑ dan ↓. H memberi petunjuk. Setelah selesai, tekan Spasi untuk memutar ulang. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "1–3 或左右鍵選軌道，上下鍵換站。H 提示，完成後按空白鍵重播。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "Клавишами 1–3 или стрелками ← и → выберите путь. Стрелками ↑ и ↓ смените станцию. H даёт подсказку. После финиша нажмите пробел для повтора. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "Scegli il binario con 1–3 o con ← e →. Cambia stazione con ↑ e ↓. H dà un indizio. Al termine premi Spazio per rivedere il viaggio. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
+    ],
     title: [
       '下坡点亮夜市',
       'Downhill Lights',
@@ -13,7 +61,7 @@
       'Licht für den Nachtmarkt',
       'Luces cuesta abajo',
       'Luzes na descida',
-      "Xuống dốc thắp chợ đêm",
+      "Xe dốc thắp chợ đêm",
       "Gece pazarını aydınlat",
       "Nyalakan Pasar Malam",
       "下坡點亮夜市",
@@ -29,16 +77,17 @@
       'Ziehe Wagen mit Sonnenkraft bergauf. Nachts versorgt ihre Talfahrt den Ofen und die Marktlichter mit Strom.',
       'Usa el sol para subir los carros. De noche suéltalos para encender el horno y las luces del mercado.',
       'Use o sol para puxar vagões ladeira acima. À noite, solte-os para acender o forno e o mercado.',
-      "Dùng ánh sáng mặt trời để kéo xe lên đồi. Chúng được thả vào ban đêm để cung cấp điện cho lò nướng và đèn thị trường đúng giờ.",
-      "Güneş ışığını arabaları tepeye çekmek için kullan. Geceleri fırın ve pazar ışıklarını zamanında çalıştırmak için onları serbest bırak.",
-      "Gunakan cahaya matahari untuk menarik kereta ke atas bukit. Melepaskan mereka di malam hari untuk memasok listrik oven dan lampu pasar tepat waktu.",
+      "Ban ngày dùng nắng kéo xe lên dốc. Ban đêm thả xe xuống phát điện để lò nướng và đèn chợ đêm sáng đúng giờ.",
+      "Gündüz güneşle vagonları yukarı çek. Gece inerken elektrik üretip fırınları ve gece pazarının ışıklarını zamanında çalıştır.",
+      "Siang hari, tarik kereta ke atas dengan tenaga surya. Malamnya, turunkan kereta untuk menyalakan oven dan lampu pasar tepat waktu.",
       "白天借陽光拉車上坡，夜裡放車發電，讓烤箱和夜市燈火準時亮起。",
-      "Используйте солнечный свет, чтобы поднимать тележки вверх. Выпустите их ночью, чтобы подключить печь и свет рынка вовремя.",
-      "Usa la luce del sole per trasportare i carrelli in salita. Rilasciarli di notte per alimentare il forno e le luci del mercato in tempo.",
+      "Днём поднимайте вагончики за счёт солнца. Ночью вырабатывайте ток на спуске, чтобы вовремя включить печи и зажечь огни рынка.",
+      "Di giorno usa il sole per tirare su i vagoni. Di notte falli scendere per produrre energia e accendere in tempo i forni e le luci del mercato.",
     ],
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripeti'],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     free: [
@@ -50,18 +99,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -88,12 +137,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -104,12 +153,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -152,12 +201,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -168,19 +217,19 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
-    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Dự thảo", "Taslak", "Draf", "未完草稿", "Проект", "Bozza"],
+    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Bản nháp", "Taslak", "Draf", "未完草稿", "Черновик", "Bozza"],
     guided: [
       '使用提示的路线会标上「?」，最高两星。重来可独立挑战，已存的独立最佳会保留。',
       'A ? marks hints. These runs earn at most two stars. Restart to try unaided. Your best solo route is kept.',
@@ -190,12 +239,12 @@
       'Mit Tipp erscheint ein ? und es gibt höchstens zwei Sterne. Starte für einen eigenen Versuch neu. Dein bester Weg bleibt.',
       'Con pistas aparece ? y ganas dos estrellas como máximo. Reinicia para jugar sin ayuda. Tu mejor ruta se conserva.',
       'Com dicas aparece ? e o máximo é duas estrelas. Reinicie para jogar sem ajuda. Sua melhor rota fica salva.',
-      "A? marks hints. Những đường đua này có thể đạt được tối đa hai ngôi sao. Để thử lại mà không cần trợ giúp. Đường đi tốt nhất của anh vẫn được giữ.",
-      "A? işaretler ipucu. Bu yürüyüşler en fazla iki yıldız kazanır. Yardımsız denemek için yeniden başlat. En iyi solo rotanız korunmuş.",
-      "A? tanda petunjuk. Jalanan ini memperoleh paling banyak dua bintang. Mulai kembali untuk mencoba tanpa bantuan. Rute solo terbaikmu tetap terjaga.",
+      "Dấu «?» đánh dấu lượt có gợi ý, tối đa 2 sao. Chơi lại để tự giải. Kỷ lục không dùng gợi ý vẫn được giữ.",
+      "“?” ipucu kullandığın yolları gösterir. En fazla 2 yıldız alabilirsin. Yardımsız denemek için baştan başla. İpucusuz rekorun korunur.",
+      "Tanda “?” berarti ada petunjuk, jadi maksimal 2 bintang. Mulai lagi untuk mencoba sendiri. Rekor tanpa petunjuk tetap tersimpan.",
       "使用提示的路線會標上「?」，最高兩星。重來可獨立挑戰，已存的獨立最佳會保留。",
-      "A? обозначает подсказки. Эти прохождения получают максимум две звезды. Перезапустить, чтобы попробовать самостоятельно. Ваш лучший маршрут сохраняется.",
-      "A ? segna suggerimenti. Queste piste guadagnano al massimo due stelle. Riavvia per provare senza aiuto. Il tuo miglior percorso da solista viene mantenuto.",
+      "Знак «?» означает, что вы брали подсказку. Тогда можно получить до 2 звёзд. Начните заново, чтобы решить задачу без помощи. Лучший результат без подсказок сохранится.",
+      "Il «?» indica un percorso con aiuti, che vale al massimo 2 stelle. Ricomincia per provare senza aiuti. Il tuo miglior percorso senza aiuti rimane salvato.",
     ],
     best: [
       '本关独立最佳',
@@ -206,12 +255,12 @@
       'Bester eigener Weg',
       'Mejor sin ayuda',
       'Melhor sem ajuda',
-      "Đường đi đơn giản nhất",
-      "En iyi solo rota",
-      "Rute solo terbaik",
+      "Kỷ lục không gợi ý",
+      "İpucusuz rekor",
+      "Rekor tanpa petunjuk",
       "本關獨立最佳",
-      "Лучший одиночный маршрут",
-      "Miglior percorso solo",
+      "Лучшее без подсказок",
+      "Record senza aiuti",
     ],
     temporary: [
       '本次进度只在当前页面保留。',
@@ -222,24 +271,24 @@
       'Fortschritt bleibt nur auf dieser Seite.',
       'El progreso dura mientras esta página siga abierta.',
       'O progresso dura até você deixar esta página.',
-      "Tiến trình sẽ kéo dài cho đến khi bạn rời trang này.",
-      "İlerleme bu sayfadan ayrılana kadar devam eder.",
-      "Progres berlangsung sampai Anda meninggalkan halaman ini.",
+      "Tiến độ chỉ được giữ khi trang này còn mở.",
+      "İlerlemen yalnızca bu sayfa açıkken saklanır.",
+      "Progres hanya tersimpan selama halaman ini terbuka.",
       "本次進度只在當前頁面保留。",
-      "Прогресс продолжается до тех пор, пока вы не покинете эту страницу.",
-      "Il progresso dura fino a quando non si lascia questa pagina.",
+      "Прогресс сохранится, пока открыта эта страница.",
+      "I progressi durano finché questa pagina resta aperta.",
     ],
     play: ['放映', 'Play', '再生', '재생', 'Lire', 'Abspielen', 'Reproducir', 'Reproduzir', "Phát", "Oynat", "Putar", "放映", "Смотреть", "Riproduci"],
-    stop: ['停止', 'Stop', '停止', '정지', 'Arrêter', 'Stopp', 'Parar', 'Parar', "Dừng", "Dur", "Setop", "停止", "Стоп", "Ferma"],
+    stop: ['停止', 'Stop', '停止', '정지', 'Arrêter', 'Stopp', 'Parar', 'Parar', "Dừng", "Durdur", "Hentikan", "停止", "Стоп", "Ferma"],
     pause: ['暂停', 'Pause', '一時停止', '일시 정지', 'Pause', 'Pause', 'Pausa', 'Pausa', "Tạm dừng", "Duraklat", "Jeda", "暫停", "Пауза", "Pausa"],
-    slow: ['慢放', 'Slow', 'スロー', '느리게', 'Ralenti', 'Zeitlupe', 'Lento', 'Devagar', "Chậm", "Yavaş", "Lambat", "慢放", "Медленно", "Lento"],
+    slow: ['慢放', 'Slow', 'スロー', '느리게', 'Ralenti', 'Zeitlupe', 'Lento', 'Devagar', "Chậm", "Yavaş", "Lambat", "慢放", "Медленно", "Rallenta"],
     test: ['试一试', 'Test', '試す', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Thử", "Dene", "Uji", "試一試", "Проверить", "Prova"],
-    speed: ['常速', 'Normal', '通常', '보통', 'Normal', 'Normal', 'Normal', 'Normal', "Thường", "Normal", "Normal", "常速", "Обычно", "Normale"],
-    trail: ['轨迹', 'Trail', '軌跡', '자취', 'Trace', 'Spur', 'Rastro', 'Trilha', "Đường đi", "İz", "Jejak", "軌跡", "Трейл", "Sentiero"],
-    replay: ['回放', 'Replay', '再生', '다시 보기', 'Revoir', 'Ansehen', 'Repetición', 'Rever', "Xem lại", "İzle", "Putar", "回放", "Повтор", "Rivedi"],
-    clear: ['清空', 'Clear', '消す', '지우기', 'Effacer', 'Leeren', 'Borrar', 'Limpar', "Xóa", "Temizle", "Bersihkan", "清空", "Очистить", "Cancella"],
-    mode: ['模式', 'Mode', 'モード', '모드', 'Mode', 'Modus', 'Modo', 'Modo', "Chế độ", "Mod", "Gameplay", "模式", "Мод", "Modalità"],
-    step: ['单步', 'Step', '一歩', '한 단계', 'Un pas', 'Schritt', 'Un paso', 'Um passo', "Bước", "Adım", "Langkah", "單步", "Шаг", "Passo"],
+    speed: ['常速', 'Normal', '通常', '보통', 'Normal', 'Normal', 'Normal', 'Normal', "Bình thường", "Normal", "Normal", "常速", "Обычно", "Normale"],
+    trail: ['轨迹', 'Trail', '軌跡', '자취', 'Trace', 'Spur', 'Rastro', 'Trilha', "Đường đi", "İz", "Jejak", "軌跡", "След", "Traccia"],
+    replay: ['回放', 'Replay', '再生', '다시 보기', 'Revoir', 'Ansehen', 'Repetición', 'Rever', "Xem lại", "Tekrar izle", "Putar ulang", "回放", "Повтор", "Rivedi"],
+    clear: ['清空', 'Clear', '消す', '지우기', 'Effacer', 'Leeren', 'Borrar', 'Limpar', "Xóa hết", "Temizle", "Bersihkan", "清空", "Очистить", "Cancella"],
+    mode: ['模式', 'Mode', 'モード', '모드', 'Mode', 'Modus', 'Modo', 'Modo', "Chế độ", "Mod", "Mode", "模式", "Режим", "Modalità"],
+    step: ['单步', 'Step', '一歩', '한 단계', 'Un pas', 'Schritt', 'Un paso', 'Um passo', "Từng bước", "Tek adım", "Satu langkah", "單步", "По шагам", "Un passo"],
     revise: [
       '再调整一下',
       'Adjust it',
@@ -249,12 +298,12 @@
       'Anpassen',
       'Ajustar',
       'Ajustar',
-      "Điều chỉnh nó",
-      "Ayarla",
-      "Setellah",
+      "Chỉnh thêm",
+      "Biraz daha ayarla",
+      "Sesuaikan lagi",
       "再調整一下",
-      "Настроить",
-      "Regolalo",
+      "Ещё поправить",
+      "Ritocca ancora",
     ],
     branch: [
       '长夜',
@@ -267,10 +316,10 @@
       'Noite longa',
       "Đêm dài",
       "Uzun gece",
-      "Malam yang panjang",
+      "Malam panjang",
       "長夜",
       "Долгая ночь",
-      "Una lunga notte",
+      "Notte lunga",
     ],
     variant: [
       '额外的售票高峰从天亮持续到七个时段后，算准中间那束阳光。',
@@ -281,12 +330,12 @@
       'Sieben Schichten mit Sonne zwischendurch.',
       'Siete turnos con sol extra a mitad.',
       'Sete turnos com sol extra no meio.',
-      "Kế hoạch 7 ca với một đợt ánh sáng mặt trời ở giữa.",
-      "Yedi vardiya planlayın ve ortasında bir güneş ışığı fırtınası olsun.",
-      "Rencanakan tujuh shift dengan ledakan tambahan cahaya matahari di tengah.",
+      "Chở khách qua bảy lượt từ lúc trời sáng. Tận dụng đợt nắng giữa chặng để đón thêm khách giờ cao điểm.",
+      "Gün doğumuyla başlayan yedi tur boyunca yolcu taşı. Ek yoğunluk için ortadaki güneşli turu iyi değerlendir.",
+      "Antar penumpang selama tujuh giliran sejak fajar. Manfaatkan matahari di tengah perjalanan untuk menghadapi jam sibuk tambahan.",
       "額外的售票高峰從天亮持續到七個時段後，算準中間那束陽光。",
-      "Планируйте семь смен с дополнительным вспышкой солнечного света в середине.",
-      "Pianifica sette turni con un'esplosione di luce solare extra nel mezzo.",
+      "Впереди семь ходов с рассвета и ещё один час пик. Используйте всплеск солнечной энергии в середине пути.",
+      "Trasporta i passeggeri per sette turni dall’alba. Sfrutta il sole a metà percorso per affrontare l’ora di punta in più.",
     ],
     guide: [
       '点每条轨道的停靠站。先让一辆满车下到半山，另一辆留在山顶。',
@@ -297,12 +346,12 @@
       'Pro Strecke eine Station antippen. Einen vollen Wagen zur Mitte, den anderen oben lassen.',
       'Toca una parada por vía. Baja un carro lleno a mitad y deja el otro arriba.',
       'Toque em uma estação por trilho. Desça um carro cheio até a metade e deixe outro no alto.',
-      "Nhấn vào một điểm dừng trên mỗi đoạn. Đưa một chiếc xe đầy xuống nửa đường. Để cái kia ở trên đỉnh.",
-      "Her bir parçada bir durağa dokun. Bir dolu arabayı yarıya kadar aşağıya taşı. Diğerini üstte bırak.",
-      "Tekan menghentikan pada setiap trek. Pergi satu kereta penuh setengah jalan ke bawah. Tinggalkan yang lain di atas.",
+      "Chọn trạm dừng trên từng đường ray. Cho một xe đầy khách xuống giữa dốc và giữ xe kia ở đỉnh.",
+      "Her ray için bir durak seç. Önce dolu bir vagonu orta durağa indir, diğerini tepede tut.",
+      "Ketuk stasiun tujuan tiap rel. Turunkan satu kereta penuh ke tengah bukit dan biarkan yang lain di puncak.",
       "點每條軌道的停靠站。先讓一輛滿車下到半山，另一輛留在山頂。",
-      "Нажмите на остановку на каждой дорожке. Переместите одну полную тележку наполовину вниз. Оставить другой на вершине.",
-      "Tocca una fermata su ogni traccia. Muovi un carrello pieno a metà strada. Lasciate l'altro in cima.",
+      "Выберите остановку на каждом пути. Сначала спустите один полный вагон на среднюю станцию, другой оставьте наверху.",
+      "Scegli una fermata per ogni binario. Fai scendere un vagone pieno a metà collina e lascia l’altro in cima.",
     ],
     extra: [
       '下坡每段满车发 3、空车发 1。上坡满车花 5、空车花 4。停在半山接客，到山脚下客。',
@@ -313,12 +362,12 @@
       'Abwärts je Abschnitt voll 3, leer 1. Aufwärts kostet voll 5, leer 4. Mitte zum Einsteigen, unten aussteigen.',
       'Por tramo, bajar da 3 lleno o 1 vacío. Subir cuesta 5 lleno o 4 vacío. Recoge en medio y descarga abajo.',
       'Por trecho, descer dá 3 cheio ou 1 vazio. Subir custa 5 cheio ou 4 vazio. Embarque no meio e desembarque embaixo.',
-      "Thấp hơn mỗi bước cho 3 đầy hoặc 1 trống. Tăng giá 5 đầy hoặc 4 trống. Dừng lại giữa đường lên tàu. Bỏ súng xuống chân.",
-      "Adım başına aşağı 3 tam veya 1 boş verir. 5 dolu ya da 4 boş. Gemiye binmek için ortada dur. Ayakta boşalt.",
-      "Turun per langkah memberikan 3 penuh atau 1 kosong. Up biaya 5 penuh atau 4 kosong. Berhenti di tengah jalan ke kapal. Buang di kaki.",
+      "Mỗi đoạn xuống, xe đầy phát 3 điện, xe trống phát 1. Mỗi đoạn lên tốn 5 nếu đầy và 4 nếu trống. Dừng giữa dốc để đón khách, xuống chân dốc để trả khách.",
+      "Her iniş bölümünde dolu vagon 3, boş vagon 1 birim enerji üretir. Çıkarken dolu 5, boş 4 birim harcar. Orta durakta yolcu al, aşağıda indir.",
+      "Per ruas turun, kereta penuh menghasilkan 3 energi dan kereta kosong 1. Saat naik, kereta penuh memakai 5 dan kereta kosong 4. Berhenti di tengah untuk menaikkan penumpang dan di kaki bukit untuk menurunkannya.",
       "下坡每段滿車發 3、空車發 1。上坡滿車花 5、空車花 4。停在半山接客，到山腳下客。",
-      "Вниз за шаг дает 3 полных или 1 пустой. Стоимость 5 полных или 4 пустых. Остановиться на полпути к борту. Разгрузка в месте ступни.",
-      "Giù per passo dà 3 pieno o 1 vuoto. Fino a costi 5 pieni o 4 vuoti. Fermati a metà strada per salire a bordo. Scaricare al piede.",
+      "На каждом участке спуска полный вагон даёт 3 единицы энергии, пустой — 1. Подъём стоит 5 для полного и 4 для пустого. На средней станции берите пассажиров, у подножия высаживайте.",
+      "Per ogni tratto in discesa un vagone pieno produce 3 unità, uno vuoto 1. In salita quello pieno ne consuma 5 e quello vuoto 4. Fermati a metà per far salire i passeggeri e a valle per farli scendere.",
     ],
     rules: [
       '上方预报每轮太阳能和用电量，多余的电不能留到下一轮。每轮供电后，送客最多且浪费最少得三星。',
@@ -329,14 +378,14 @@
       'Oben Sonne und Bedarf. Überschuss verfällt. Für drei Sterne alle versorgen, die meisten Fahrgäste und kleinste Verluste.',
       'Arriba sol y demanda. El excedente se pierde. Abastece todo, lleva más pasajeros y desperdicia menos para tres estrellas.',
       'No alto, sol e consumo. Excesso se perde. Abasteça tudo, leve mais passageiros e desperdice menos para três estrelas.',
-      "Dự báo trên cho thấy năng lượng mặt trời và nhu cầu. Thiếu hụt bị mất mỗi ca. Đưa điện cho tất cả các ca, vận chuyển nhiều hành khách nhất và tiêu thụ ít nhất để có 3 sao.",
-      "En yüksek tahmin güneş ve talep gösteriyor. Her vardiyada fazlası kaybedilir. Tüm vardiyaları güçlendir, en çok yolcuyu taşı ve üç yıldız için en az atık üret.",
-      "Top ramalan menunjukkan surya dan permintaan. Surplus hilang setiap shift. Daya semua shift, memberikan penumpang yang paling dan limbah paling sedikit untuk tiga bintang.",
+      "Dự báo trên cùng ghi điện mặt trời và nhu cầu mỗi lượt. Điện dư không chuyển sang lượt sau. Cấp đủ điện mọi lượt, chở nhiều khách nhất và để thừa ít điện nhất để được ba sao.",
+      "Üstte her tur için güneş enerjisi ve tüketim tahmini var. Artan enerji sonraki tura kalmaz. Her tur ihtiyacı karşıla, en çok yolcuyu taşı ve en az enerjiyi boşa harca. Böylece üç yıldız alırsın.",
+      "Prakiraan di atas menunjukkan tenaga surya dan kebutuhan tiap giliran. Sisa energi tidak dibawa ke giliran berikutnya. Untuk tiga bintang, penuhi semua kebutuhan, antar penumpang terbanyak, dan sisakan energi paling sedikit.",
       "上方預報每輪太陽能和用電量，多餘的電不能留到下一輪。每輪供電後，送客最多且浪費最少得三星。",
-      "Верхний прогноз показывает солнечную энергию и спрос. Избыток теряется каждую смену. Мощность все смены, доставить наибольшее количество пассажиров и отходов наименее для трех звезд.",
-      "La previsione superiore mostra il solare e la domanda. Il surplus viene perso ad ogni turno. Potenzia tutti i turni, consegna il maggior numero di passeggeri e spreca il minimo per tre stelle.",
+      "Сверху показаны солнечная энергия и расход по ходам. Излишки не переносятся. Для трёх звёзд обеспечьте все ходы энергией, перевезите максимум пассажиров и сведите излишки к минимуму.",
+      "In alto trovi l’energia solare e il fabbisogno di ogni turno. L’energia avanzata non si conserva. Per tre stelle copri ogni turno, trasporta il massimo dei passeggeri e riduci al minimo gli sprechi.",
     ],
-    dispatch: ['发车', 'Dispatch', '発車', '출발', 'Départ', 'Abfahrt', 'Salida', 'Partida', "Gửi", "Gönder", "Jadwal", "發車", "Диспетчер", "Spedizione"],
+    dispatch: ['发车', 'Dispatch', '発車', '출발', 'Départ', 'Abfahrt', 'Salida', 'Partida', "Cho xe chạy", "Vagonları gönder", "Berangkat", "發車", "Отправить", "Fai partire"],
     short: [
       '还缺电。再放一辆车，或撤销上轮。',
       'Not enough power. Lower another cart or undo a shift.',
@@ -346,12 +395,12 @@
       'Strom fehlt. Noch einen senken oder zurück.',
       'Falta energía. Baja otro carro o deshaz.',
       'Falta energia. Desça outro carro ou desfaça.',
-      "Không đủ điện. Bỏ xe xuống hoặc hủy một chuyến đi.",
-      "Yeterince güç yok. Bir araba daha indir ya da bir değişimi iptal et.",
-      "Tak cukup daya. Turunkan kargo lain atau batalkan shift.",
+      "Vẫn thiếu điện. Thả thêm một xe xuống hoặc hoàn tác lượt trước.",
+      "Enerji yetmiyor. Bir vagon daha indir veya önceki turu geri al.",
+      "Energi masih kurang. Turunkan satu kereta lagi atau batalkan giliran lalu.",
       "還缺電。再放一輛車，或復原上輪。",
-      "Недостаточно мощности. Опустить другую тележку или отменить смену.",
-      "Non abbastanza potenza. Abbassare un altro carrello o annullare un cambio.",
+      "Не хватает энергии. Спустите ещё один вагон или отмените прошлый ход.",
+      "Manca energia. Fai scendere un altro vagone o annulla il turno precedente.",
     ],
     dead: [
       '剩余车位无法应付高峰。撤销发车，留更多车在山上。',
@@ -362,15 +411,15 @@
       'Spitze nicht erreichbar. Zurück und mehr Wagen oben lassen.',
       'Pico imposible. Deshaz y deja carros arriba.',
       'Pico impossível. Desfaça e deixe mais carros no alto.',
-      "Không đủ cao cho đỉnh núi. Hãy hủy và giữ xe lên núi.",
-      "Tepe için yeterli yükseklik yok. Geri alın ve daha fazla arabayı tepeye bırakın.",
-      "Tingginya tidak cukup untuk puncak. Batalkan dan tetapkan lebih banyak kereta ke atas.",
+      "Vị trí xe hiện tại không đủ qua giờ cao điểm. Hoàn tác và giữ thêm xe trên cao.",
+      "Vagonlar bu konumdayken yoğunluğu karşılayamazsın. Geri alıp yukarıda daha fazla vagon bırak.",
+      "Posisi kereta ini tak cukup untuk jam sibuk. Batalkan langkah dan sisakan lebih banyak kereta di atas.",
       "剩餘車位無法應付高峰。復原發車，留更多車在山上。",
-      "Недостаточная высота для пике. Отменить и сохранить больше тележек вверх.",
-      "Altezza insufficiente per il picco. Annullare e mantenere più carrelli in salita.",
+      "С таким расположением вагонов пик не пройти. Отмените ход и оставьте больше вагонов наверху.",
+      "Da queste posizioni non supererai il picco. Annulla il turno e lascia più vagoni in alto.",
     ],
-    loss: ['余电', 'Surplus', '余り', '남음', 'Surplus', 'Übrig', 'Sobra', 'Sobra', "Dư", "Fazla", "Listrik", "餘電", "Излишки", "Eccedenza"],
-    people: ['送客', 'Riders', '乗客', '승객', 'Clients', 'Gäste', 'Viajeros', 'Pessoas', "Kỵ sĩ", "Biniciler", "Penumpang", "送客", "Райдеры", "Cavalieri"],
+    loss: ['余电', 'Surplus', '余り', '남음', 'Surplus', 'Übrig', 'Sobra', 'Sobra', "Điện dư", "Fazla", "Sisa", "餘電", "Лишнее", "Spreco"],
+    people: ['送客', 'Riders', '乗客', '승객', 'Clients', 'Gäste', 'Viajeros', 'Pessoas', "Đã chở", "Yolcu", "Diantar", "送客", "Доставлено", "Arrivi"],
     ready: [
       '点站台，上坡储能，下坡发电。',
       'Tap stops. Go up to store, down to generate.',
@@ -380,12 +429,12 @@
       'Halte antippen. Aufwärts speichern, abwärts erzeugen.',
       'Toca paradas. Sube para almacenar, baja para generar.',
       'Toque nas paradas. Suba para guardar, desça para gerar.',
-      "Đầu bơm dừng. Lên để lưu trữ, xuống để tạo ra.",
-      "Tap durdu. Depoya doğru yukarı, üretime doğru aşağı.",
-      "Tap berhenti. Pergi ke atas untuk menyimpan, ke bawah untuk menghasilkan.",
+      "Chạm trạm để chọn. Lên dốc tích năng lượng, xuống dốc phát điện.",
+      "Durak seç. Çıkışta enerji depola, inişte elektrik üret.",
+      "Ketuk stasiun. Naik untuk menyimpan energi, turun untuk menghasilkan listrik.",
       "點站臺，上坡儲能，下坡發電。",
-      "Насос останавливается. Вверх, чтобы хранить, вниз, чтобы генерировать.",
-      "Tap si ferma. Vai su per memorizzare, giù per generare.",
+      "Выберите станции. Подъём запасает энергию, спуск даёт ток.",
+      "Tocca le stazioni. Accumula energia salendo e produci corrente scendendo.",
     ],
     deep: [
       '赶末班',
@@ -396,12 +445,12 @@
       'Letzte Fahrt',
       'Último viaje',
       'Última viagem',
-      "Chuyến cuối cùng",
-      "Son yolculuk",
-      "Perjalanan terakhir",
+      "Chuyến cuối",
+      "Son sefer",
+      "Trem terakhir",
       "趕末班",
-      "Последняя поездка",
-      "L'ultima corsa",
+      "Последний рейс",
+      "Ultima corsa",
     ],
     deepGuide: [
       '绿号是本轮唯一能在半山接客的轨道。红号的满车必须在这轮下到山脚。',
@@ -412,12 +461,12 @@
       'Nur Grün nimmt mittig Gäste auf. Rot muss voll nach unten fahren.',
       'Solo la vía verde recoge a mitad. La roja debe bajar llena hasta el pie.',
       'Só o trilho verde embarca no meio. O vermelho precisa chegar cheio embaixo.',
-      "Chỉ có đường xanh mới được lên tàu giữa vòng này. Đường đỏ phải mang một chiếc xe đầy đến chân.",
-      "Bu dönüşün ortasında sadece yeşil şeritle gidebilirsin. Kırmızı yol, ayağa tam bir araba getirmelidir.",
-      "Hanya jalur hijau bisa naik di tengah-tengah putaran ini. Jalur merah harus membawa sebuah kereta penuh ke kaki.",
+      "Lượt này chỉ đường ray số xanh được đón khách ở giữa dốc. Xe số đỏ phải chở khách xuống chân dốc ngay lượt này.",
+      "Bu tur yalnız yeşil numaralı rayın orta durağında yolcu alınabilir. Kırmızı numaralı dolu vagon bu tur aşağı inmeli.",
+      "Hanya rel bernomor hijau yang boleh menaikkan penumpang di tengah pada giliran ini. Kereta bernomor merah harus tiba di bawah dengan penumpang sekarang.",
       "綠號是本輪唯一能在半山接客的軌道。紅號的滿車必須在這輪下到山腳。",
-      "Только зеленый путь может подняться на борт в середине этого поворота. Красный след должен принести полную тележку к ноге.",
-      "Solo la pista verde può salire a metà di questo turno. La pista rossa deve portare un carrello pieno al piede.",
+      "В этом ходу посадка на средней станции разрешена только на пути с зелёным номером. Вагон с красным номером должен привезти пассажиров вниз в этот же ход.",
+      "Solo il binario col numero verde può far salire passeggeri a metà nel turno attuale. Il vagone col numero rosso deve arrivare a valle con passeggeri in questo turno.",
     ],
     deepRules: [
       '先看后面几轮的红号，提前接人。空车经过关闭的半山站不会上客。每轮仍要供足电。',
@@ -428,12 +477,12 @@
       'Spätere rote Termine vorbereiten. Geschlossene Halte nehmen niemanden auf. Strombedarf erfüllen.',
       'Anticipa las llegadas rojas. En paradas cerradas no suben pasajeros. Cubre la demanda.',
       'Prepare chegadas vermelhas. Ninguém embarca em estações fechadas. Atenda ao consumo.',
-      "Kế hoạch cho những người đỏ tới sau. Xe rỗng không được lên xe ở các trạm dừng đóng cửa. Giữ mọi đèn sáng.",
-      "Daha sonraki kırmızı gelmeleri planla. Boş arabalar kapalı duraklar üzerinde binmez. Tüm lambaları çalıştırın.",
-      "Berencana untuk datangnya Red nanti. Kereta kosong tidak naik di perhentian tertutup. Jaga semua lampunya menyala.",
+      "Xem trước số đỏ ở các lượt sau để đón khách kịp. Xe trống không đón được khách khi trạm giữa đóng. Vẫn phải cấp đủ điện từng lượt.",
+      "İlerideki kırmızı numaralara bakıp yolcuları önceden al. Orta durak kapalıyken boş vagona yolcu binmez. Her tur yeterli enerji üretmelisin.",
+      "Periksa nomor merah pada giliran berikutnya agar sempat menaikkan penumpang. Kereta kosong tak bisa mengambil penumpang saat stasiun tengah tutup. Kebutuhan energi tiap giliran tetap harus terpenuhi.",
       "先看後面幾輪的紅號，提前接人。空車經過關閉的半山站不會上客。每輪仍要供足電。",
-      "Планируйте прибытие красных позже. Порожние тележки не поднимаются на закрытых остановках. Все лампы должны быть включены.",
-      "Pianificare per gli arrivi successivi rossi. I carrelli vuoti non salgono alle fermate chiuse. Mantenere tutte le lampade accese.",
+      "Посмотрите на красные номера следующих ходов и заранее заберите пассажиров. На закрытой средней станции пустой вагон не пополнится. Энергии должно хватать на каждый ход.",
+      "Guarda i numeri rossi dei turni successivi e fai salire i passeggeri in anticipo. A stazione intermedia chiusa i vagoni restano vuoti. Serve sempre energia sufficiente a ogni turno.",
     ],
     missBus: [
       '红号需要满车到站。若是空车，撤回到同号码绿灯时接人。',
@@ -444,12 +493,12 @@
       'Rot braucht volle Ankunft. Bei leerem Wagen zurück zur grünen Runde.',
       'El rojo debe llegar lleno. Si está vacío, vuelve al verde de ese número.',
       'Vermelho deve chegar cheio. Se vazio, volte ao verde do mesmo número.',
-      "Red cần một đội quân đầy đủ. Nếu trống, hủy đến màu xanh lá cây và bàn.",
-      "Red'in tam bir gelişine ihtiyacı var. Eğer boşsa, yeşil döngüye geri dön ve tahtası.",
-      "Red butuh kedatangan penuh. Jika kosong, batalkan ke putaran hijau dan papan.",
+      "Xe số đỏ phải đến chân dốc với khách. Nếu xe trống, hãy quay lại lúc số đó có đèn xanh để đón khách.",
+      "Kırmızı vagon yolcuyla aşağı varmalı. Boşsa aynı numaranın yeşil olduğu tura dönüp yolcu al.",
+      "Kereta bernomor merah harus tiba di bawah dengan penumpang. Jika kosong, kembali ke giliran saat nomor itu hijau untuk menaikkan penumpang.",
       "紅號需要滿車到站。若是空車，撤回到同號碼綠燈時接人。",
-      "Красный должен прибыть полностью. Если пустая, отменить до его зеленый поворот и доски.",
-      "Rosso ha bisogno di un arrivo completo. Se vuoto, annullare al suo turno verde e tavola.",
+      "Вагон с красным номером должен привезти пассажиров вниз. Если он пуст, вернитесь к ходу, когда этот номер был зелёным, и заберите пассажиров.",
+      "Il vagone col numero rosso deve arrivare a valle con passeggeri. Se è vuoto, torna al turno in cui quel numero era verde e falli salire.",
     ],
   };
   const I = window.BooplandI18n,
@@ -670,7 +719,7 @@
       z,
     );
   }
-  const validLevel = (s, i, m) => s.i === i && s.m === m;
+  const validLevel = (s, i, m) => index(i, count) && index(m, app.modes) && s.i === i && s.m === m;
   const base = (i, m) => ({ i, m });
   function linear(a, b, s) {
     return a + (b - a) * s;
@@ -757,8 +806,9 @@
     g.drawImage(canvas, 0, 0, 260, 226);
     return out.toDataURL('image/webp', 0.76);
   }
-  function keep(s = S) {
-    const item = { s: clone(s), image: still(), score: book.stars[pageKey()] || 0 };
+  function keep(s = S, score = 0) {
+    // A draft is not the level record. Only a judged run owns its stars.
+    const item = { s: clone(s), image: still(), score };
     const signature = JSON.stringify(item.s);
     const previous = Array.isArray(book.art) ? book.art : [];
     book.art = [item, ...previous.filter(v => v && JSON.stringify(v.s) !== signature)].slice(0, 12);
@@ -778,37 +828,41 @@
     commit();
   }
   function gallery() {
+    workshop.sync();
     panel(t('album'), gallery);
     const best = bestRoute();
     if (best) sheet.append(button('★ ' + t('best'), () => openEntry(best), 'prime'));
     if (app.galleryExtra) app.galleryExtra();
-    if (!book.art?.length) {
+    const entries = (book.art || []).filter(({ s }) => {
+      try {
+        return s && app.valid(s, s.i, s.m);
+      } catch {
+        return false;
+      }
+    });
+    if (!entries.length) {
       if (!app.galleryExtra) sheet.append(element('p', t('empty')));
       return;
     }
     const group = element('div', '', 'gallery');
     sheet.append(element('p', t('recent')), group);
-    if (Array.isArray(book.art))
-      for (let v of book.art) {
-        try {
-          const s = v.s;
-          if (!app.valid(s, s.i, s.m)) continue;
-          const b = button(
-            (s.m === deep ? t('deep') : s.m ? t('branch') : t('menu')) +
-              ' ' +
-              (s.i + 1) +
-              (v.score ? ' · ' + stars(v.score) : ''),
-            () => openEntry(s),
-          );
-          if (/^data:image\/(webp|png);base64,/.test(v.image)) {
-            const img = element('img');
-            img.alt = '';
-            img.src = v.image;
-            b.prepend(img);
-          }
-          group.append(b);
-        } catch {}
+    for (const v of entries) {
+      const s = v.s;
+      const b = button(
+        (s.m === deep ? t('deep') : s.m ? t('branch') : t('menu')) +
+          ' ' +
+          (s.i + 1) +
+          (index(v.score, 4) && v.score ? ' · ' + stars(v.score) : ''),
+        () => openEntry(s),
+      );
+      if (/^data:image\/(webp|png);base64,/.test(v.image)) {
+        const img = element('img');
+        img.alt = '';
+        img.src = v.image;
+        b.prepend(img);
       }
+      group.append(b);
+    }
   }
   function extraButton() {
     const solved = range(count, i => book.stars[pageKey(i, deep)] || 0);
@@ -823,6 +877,7 @@
     sheet.append(element('p', t('deepGuide')), element('p', t('deepRules')), grid(deep, count));
   }
   function branch() {
+    workshop.sync();
     if (app.branch) return app.branch();
     const m = mode ? 0 : 1;
     const show = () => {
@@ -841,7 +896,7 @@
         sheet.append(
           row(
             button(t('back'), close),
-            button(t('save'), () => keep(), 'prime'),
+            button(t('save'), () => keep(S, options.free ? 0 : tier(score)), 'prime'),
           ),
         );
     };
@@ -868,31 +923,16 @@
   }
   const now = () => performance.now();
   const key = 'boopland:' + slug + ':v1';
-  let book = { pages: {}, stars: {}, level: 0, mode: 0 },
-    blocked = false,
-    previous = '';
-  try {
-    let raw = (F?.storage ?? localStorage).getItem(key),
-      data = JSON.parse(raw);
-    if (
-      data &&
-      data.pages &&
-      data.stars &&
-      !Array.isArray(data.pages) &&
-      typeof data.pages === 'object' &&
-      typeof data.stars === 'object'
-    ) {
-      book = data;
-      previous = raw;
-    }
-  } catch {}
+  const workshop = window.BooplandWorkshop({
+    key, storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+  });
+  const { book, edits } = workshop;
+  let blocked = false;
   const index = (i, size) => Number.isInteger(i) && i >= 0 && i < size;
   let level = F?.pick(count) ?? (index(book.level, count) ? book.level : 0),
     mode = 0,
     S,
     U = {},
-    history = [],
-    active = null,
     stamp = 0,
     view = null,
     paintOnly = false;
@@ -901,85 +941,50 @@
     until = 0,
     pending = 0,
     drawScale = 1,
-    currentFrame = 0,
-    prior = null;
+    currentFrame = 0;
   const pageKey = (i = level, m = mode) => m + '-' + i;
-  book.stars = Object.fromEntries(
-    Object.entries(book.stars).filter(([k, v]) => /^[01234]-[0-9]+$/.test(k) && index(v, 4)),
-  );
-  if (!book.best || Array.isArray(book.best) || typeof book.best !== 'object') book.best = {};
   function persist(passive = false) {
-    if (!S || active !== null) return;
-    book.level = level;
-    book.mode = mode;
-    book.pages[pageKey()] = { s: clone(S), h: history.slice(-18) };
-    try {
-      const storage = F?.storage ?? localStorage;
-      const latest = storage.getItem(key);
-      if (previous && latest !== previous) {
-        if (passive) return;
-        try {
-          const remote = JSON.parse(latest);
-          if (remote?.stars && remote?.pages) {
-            for (let [k, v] of Object.entries(remote.stars))
-              if (index(v, 4)) book.stars[k] = max(book.stars[k] || 0, v);
-            for (let [k, v] of Object.entries(remote.pages)) if (k !== pageKey()) book.pages[k] = v;
-            if (remote.best && typeof remote.best === 'object') {
-              if (!book.best || typeof book.best !== 'object') book.best = {};
-              for (const [k, v] of Object.entries(remote.best))
-                if (v?.score > (book.best[k]?.score || 0)) book.best[k] = v;
-            }
-            app.merge?.(remote);
-          }
-        } catch {}
-      }
-      let value = JSON.stringify(book);
-      try {
-        storage.setItem(key, value);
-      } catch {
-        value = JSON.stringify(book, (k, v) => (k === 'h' && Array.isArray(v) ? undefined : v));
-        storage.setItem(key, value);
-      }
-      previous = value;
-      blocked = false;
-    } catch {
-      blocked = true;
-    }
+    if (S && !stroke.active) blocked = !workshop.save(level, mode, S, passive);
   }
   function remember() {
-    history.push(clone(S));
-    if (history.length > 48) history.shift();
+    edits.remember(S);
   }
   function restore() {
+    keys.reset();
     app.leave?.();
     U = {};
     app.restore?.();
   }
   function undo() {
-    if (active !== null || !history.length || app.noUndo?.()) return;
-    S = history.pop();
+    stepHistory(false);
+  }
+  function stepHistory(forward) {
+    if (stroke.active || app.noUndo?.()) return;
+    const next = edits.step(S, forward);
+    if (!next) return;
+    S = next;
     lastFlash = '';
     restore();
     commit();
   }
   function restart() {
-    if (active !== null) return;
+    if (stroke.active) return;
     remember();
     lastFlash = '';
     S = app.initial(level, mode);
-    if (app.noHistory?.()) history = [];
+    if (app.noHistory?.()) edits.load();
     restore();
     commit();
   }
   function visit(i, m = 0, restart = false) {
+    stroke.abort();
     if (S) persist();
-    active = null;
     level = i;
     mode = m;
-    history = [];
+    edits.load();
     lastFlash = '';
     paletteIndex = (i + m) % palette.length;
-    let old = book.pages[pageKey()];
+    const saved = book.pages[pageKey()];
     const valid = x => {
       try {
         return x && app.valid(x, i, m);
@@ -987,14 +992,18 @@
         return false;
       }
     };
-    if (!restart && valid(old?.s)) {
+    const resume = !restart;
+    const old = resume && workshop.restorePage(saved, valid);
+    if (old) {
       S = clone(old.s);
-      if (Array.isArray(old.h)) history = old.h.filter(valid).slice(-18);
+      if (!app.noHistory?.()) edits.load(old, valid);
     } else S = app.initial(i, m);
     restore();
     commit();
+    if (resume && saved && saved !== old) flash(old ? 'recovered' : 'damaged', 3500);
   }
   function refresh() {
+    if (canvas.getAttribute('aria-description') !== t('keys')) canvas.setAttribute('aria-description', t('keys'));
     if (!S) return;
     document.title = t('title');
     $('pick').textContent =
@@ -1007,7 +1016,8 @@
     $('session').textContent = F?.saveNote || (blocked ? t('temporary') : '');
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = (S.guided ? '? ' : '') + (app.status?.() || '');
-    $('undo').disabled = !history.length || !!app.noUndo?.();
+    $('undo').disabled = !edits.canUndo || !!app.noUndo?.();
+    $('redo').disabled = !edits.canRedo || !!app.noUndo?.();
     $('main').textContent = t(app.button?.() || 'done');
     $('main').disabled = !!app.disabled?.();
     tools = app.tools?.() || [];
@@ -1095,6 +1105,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      keys.draw(keyRing);
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -1108,51 +1123,6 @@
     if (app.step && app.step(dt, ts)) request();
     draw();
   }
-  function eventPoint(e) {
-    const b = canvas.getBoundingClientRect();
-    return {
-      x: clamp(((e.clientX - b.left) * W) / b.width, 0, W),
-      y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
-    };
-  }
-  function abort() {
-    if (active === null) return;
-    const id = active;
-    active = null;
-    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
-    if (prior) {
-      S = prior[0];
-      history = prior[1];
-      prior = null;
-      restore();
-    } else app.cancel?.();
-    refresh();
-    request();
-  }
-  function handle(e) {
-    const down = e.type === 'pointerdown';
-    if ((down && (active !== null || e.button !== 0 || dialog.open)) || (!down && active !== e.pointerId))
-      return;
-    const { x, y } = eventPoint(e);
-    if (down) {
-      if (app.busy?.()) return;
-      canvas.setPointerCapture(e.pointerId);
-      active = e.pointerId;
-      lastFlash = '';
-      prior = [clone(S), history.slice()];
-      app.down?.(x, y);
-    } else if (e.type === 'pointermove') app.move?.(x, y);
-    else if (e.type === 'pointerup') {
-      active = null;
-      prior = null;
-      app.up?.(x, y);
-      persist();
-    } else return abort();
-    if (e.type !== 'pointermove') refresh();
-    request();
-  }
-  for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
-    canvas.addEventListener(name, handle);
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   function element(tag, txt = '', cls = '') {
     let o = document.createElement(tag);
@@ -1163,7 +1133,7 @@
   function button(label, fn, cls = '') {
     let b = element('button', label, cls);
     b.onclick = () => {
-      if (active === null) fn();
+      if (!stroke.active) fn();
     };
     return b;
   }
@@ -1180,6 +1150,7 @@
   }
   function panel(title, redraw) {
     view = redraw;
+    dialog.classList.toggle('help', redraw === help);
     sheet.replaceChildren();
     let x = button('×', close, 'x');
     x.setAttribute('aria-label', t('close'));
@@ -1198,12 +1169,22 @@
     }
   });
   function help() {
+    const old = dialog.open && sheet.querySelector('.instructions');
+    const progress = old ? old.scrollTop / max(1, old.scrollHeight - old.clientHeight) : 0;
+    const reading = old === document.activeElement;
     panel(t('help'), help);
     for (let id of ['desc', 'guide', 'extra', 'rules', 'guided'])
       if (text[id] && (id !== 'guided' || app.hint)) sheet.append(element('p', t(id)));
     if (text.deep && mode === deep) sheet.append(element('p', t('deepGuide')), element('p', t('deepRules')));
     app.help?.();
-    sheet.append(button(t('resume'), close, 'prime'));
+    const body = element('div', '', 'instructions');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', t('help'));
+    body.append(...[...sheet.children].slice(1), element('p', t('keys'), 'keys'));
+    sheet.append(body, button(t('resume'), close, 'prime'));
+    if (reading) body.focus({ preventScroll: true });
+    body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
   }
   function grid(m = 0, n = count) {
     const grid = element('div', '', 'grid');
@@ -1217,33 +1198,34 @@
         i === level && m === mode ? 'on' : '',
       );
       const k = pageKey(i, m);
-      if (book.pages[k]?.h?.length && !book.stars[k]) b.classList.add('draft');
+      const page = book.pages[k];
+      if (i === level && m === mode) b.setAttribute('aria-current', 'true');
+      if ((page?.h?.length || page?.r?.length) && !book.stars[k]) {
+        b.classList.add('draft');
+        b.title = t('draft');
+      }
       b.append(element('small', stars(book.stars[k] || 0)));
       grid.append(b);
     }
     return grid;
   }
   function menu() {
+    workshop.sync();
     if (mode === deep) return extraLevels();
-    panel(t('menu'), menu);
+    panel(t(mode ? 'branch' : 'menu'), menu);
     if (text.deep) sheet.append(extraButton());
-    sheet.append(grid());
+    sheet.append(grid(mode));
     app.menu?.();
   }
   function assisted() {
     S.guided = true;
-    for (const h of history) if (!h.closed && !h.end && !(h.winner >= 0)) h.guided = true;
+    edits.assisted();
   }
   function tier(score, s = S) {
     return s.guided ? min(2, score) : score;
   }
   function bestRoute() {
-    const v = book.best?.[pageKey()];
-    try {
-      return v?.s && app.valid(v.s, level, mode) ? v.s : null;
-    } catch {
-      return null;
-    }
+    return workshop.best(pageKey());
   }
   function award(score, k = pageKey()) {
     score = tier(score);
@@ -1387,7 +1369,13 @@
       }
       throw Error('No commuter schedule');
     }
+    // Loading a draft also validates its undo and redo stacks against this same map.
+    let recent;
     function plan(i, m) {
+      if (recent?.i !== i || recent.m !== m) recent = { i, m, map: generate(i, m) };
+      return recent.map;
+    }
+    function generate(i, m) {
       if (m === 2) return commuter(i);
       let r = random(7876 + 71513 * i + 583111 * m),
         rand = n => Math.floor(r() * n);
@@ -1662,8 +1650,7 @@
       U.busy = false;
       let v = preview();
       mutate(() => {
-        S.schedule ??= [];
-        S.schedule.push(S.to);
+        S.schedule?.push(S.to);
         S.cars = v.cars;
         S.to = S.cars.map(M.height);
         S.round++;
@@ -1678,7 +1665,36 @@
       if (v) clue(() => (S.to = clone(v.path[0])));
       else flash('dead');
     }
+    let track = 0;
     return {
+      resetCursor() { track = 0; },
+      key(k) {
+        if (U.busy) {
+          if (k !== 'escape' || !U.demo) return false;
+          U = {};
+          refresh();
+          return true;
+        }
+        if (finished()) {
+          if (k !== ' ') return false;
+          useTool(0);
+        } else if (k === 'h') useTool(0);
+        else if (/^[1-3]$/.test(k)) track = Number(k) - 1;
+        else if (k === 'arrowleft' || k === 'arrowright') track = (track + (k === 'arrowleft' ? 2 : 1)) % 3;
+        else {
+          const h = S.to[track];
+          const v = k === 'home' ? 0 : k === 'end' ? 2 : k === ' ' ? (h + 1) % 3
+            : k === 'arrowup' || k === 'arrowdown' ? clamp(h + (k === 'arrowup' ? 1 : -1), 0, 2) : -1;
+          if (v < 0) return false;
+          if (v !== h) keys.playAt(xPos(track, v), yPos(v));
+        }
+        return true;
+      },
+      keyArt() {
+        if (finished()) return;
+        keyRing(xPos(track, S.to[track]), yPos(S.to[track]), false, 41);
+        if (mode !== 2) for (let j = 0; j < 3; j++) keyMark(xPos(j, 0) - 2, 115, j + 1, j === track);
+      },
       initial: (i, m) => {
         const d = M.plan(i, m);
         return {
@@ -1691,21 +1707,30 @@
           schedule: [],
         };
       },
-      valid: (s, i, m) =>
-        validLevel(s, i, m) &&
-        s.cars.length === 3 &&
-        s.cars.every(v => index(v, 6)) &&
-        s.to.length === 3 &&
-        s.to.every(v => index(v, 3)) &&
-        index(s.round, M.plan(i, m).rounds.length + 1) &&
-        index(s.people, 26) &&
-        index(s.loss, 155) &&
-        (!s.schedule ||
-          (Array.isArray(s.schedule) &&
-            s.schedule.length === s.round &&
-            s.schedule.every(row => row.length === 3 && row.every(x => index(x, 3))))),
+      valid(s, i, m) {
+        if (!validLevel(s, i, m) || !index(s.people, 26) || !index(s.loss, 155) ||
+            !Array.isArray(s.cars) || s.cars.length !== 3 || !s.cars.every(v => index(v, 6)) ||
+            !Array.isArray(s.to) || s.to.length !== 3 || !s.to.every(v => index(v, 3))) return false;
+        const d = M.plan(i, m);
+        if (!index(s.round, d.rounds.length + 1)) return false;
+        // Legacy trips have no itinerary. Keep them playable without offering a partial replay.
+        if (s.schedule === undefined && s.round > 0) return true;
+        const route = s.schedule === undefined ? [] : s.schedule;
+        if (!Array.isArray(route) || route.length !== s.round) return false;
+        let cars = d.start, people = 0, loss = 0;
+        for (const [j, row] of route.entries()) {
+          if (!Array.isArray(row) || row.length !== 3 || !row.every(x => index(x, 3))) return false;
+          const ride = M.dispatch(cars, row, ...d.rounds[j]);
+          if (ride.spare < 0 || !ride.served) return false;
+          cars = ride.cars;
+          people += ride.passengers;
+          loss += ride.spare;
+        }
+        return s.people === people && s.loss === loss && cars.every((x, j) => s.cars[j] === x);
+      },
       restore() {
         D = M.plan(level, mode);
+        if (S.round === 0) S.schedule ??= [];
       },
       draw,
       down,
@@ -1735,14 +1760,27 @@
   })();
   const deep = text.deep ? app.modes || 2 : -1;
   if (deep > 0) app.modes = deep + 1;
+  const stroke = workshop.gestures({
+    app, canvas, dialog, width: W, height: H, commit, refresh, request,
+    readState() {
+      lastFlash = '';
+      return S;
+    },
+    rollback(state) {
+      S = state;
+      lastFlash = '';
+      restore();
+    },
+  });
   const safe = fn => () => {
-    if (active === null) fn();
+    if (!stroke.active) fn();
   };
   $('pick').onclick = safe(menu);
   $('help').onclick = safe(help);
   $('gallery').onclick = safe(gallery);
   $('branch').onclick = safe(branch);
   $('undo').onclick = undo;
+  $('redo').onclick = () => stepHistory(true);
   $('reset').onclick = restart;
   $('main').onclick = safe(() => {
     lastFlash = '';
@@ -1750,40 +1788,34 @@
     refresh();
     request();
   });
-  document.addEventListener('keydown', e => {
-    if (
-      dialog.open ||
-      active !== null ||
-      e.repeat ||
-      e.target instanceof HTMLButtonElement ||
-      e.target instanceof HTMLInputElement ||
-      e.target instanceof HTMLAnchorElement
-    )
-      return;
-    if ((e.key === 'Enter' || e.key === ' ') && !$('main').disabled) {
-      e.preventDefault();
-      $('main').click();
-    } else if (e.key.toLowerCase() === 'z' && !$('undo').disabled) {
-      e.preventDefault();
-      undo();
-    } else if (app.key?.(e.key)) {
-      e.preventDefault();
-      commit();
-    }
+  const useTool = index => $('extras').children[index]?.click();
+  function keyRing(x, y, pressed = false, radius = 17) {
+    circle(x, y, radius, null, '#fff9e6', 7);
+    circle(x, y, radius, null, pressed ? red : ink, 3);
+  }
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 13, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.7);
+    label(x, y, String(key), 18, selected ? '#fff9e6' : ink);
+  }
+  const keys = window.BooplandDrawingKeys({
+    app, canvas, dialog, sheet, request, width: W, height: H,
+    main: $('main'), view: () => view?.(), shortcut: workshop.shortcut,
+    active: () => stroke.pointer, abort: stroke.abort,
+    begin: stroke.begin, finish: stroke.finish, move: stroke.move,
+    dismiss: () => app.key('escape'),
   });
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    keys.redrawDialog();
     request();
   });
   window.addEventListener('pagehide', () => {
-    abort();
+    stroke.abort();
     persist(true);
   });
-  window.addEventListener('blur', abort);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      abort();
+      stroke.abort();
       persist(true);
     } else {
       stamp = 0;
@@ -1795,6 +1827,14 @@
     request();
   });
   new ResizeObserver(fit).observe($('stage'));
+  workshop.validate({
+    count, modes: app.modes || 2, limit: app.limit, valid: app.valid,
+    rate: s => {
+      const d = M.plan(s.i, s.m);
+      if (s.round !== d.rounds.length) return 0;
+      return s.people === d.par ? (s.loss <= d.spare ? 3 : 2) : 1;
+    },
+  });
   const resumeMode = !F && index(book.mode, app.modes || 2) ? book.mode : 0;
   visit(index(level, app.limit?.(resumeMode) || count) ? level : 0, resumeMode);
   fit();

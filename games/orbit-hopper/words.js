@@ -18,25 +18,25 @@
     'pt-BR':[
       'Salto orbital','Mapa estelar','Pausa','Continuar','Rota {n}','Quando a linha alcançar o próximo planeta, toque na tela ou aperte a barra de espaço.','Toque quando a estrela brilhar','Espere a linha se conectar','Toque para voar','Pegue a estrela','Em voo','Errou · Tente de novo','Evite o arco vermelho','Em órbita!','Sequência ×{n}','Próxima rota','Jogar de novo','Você chegou!','Todas as estrelas!','Todas as rotas concluídas!','Sem fim','Recorde','Saltos','Pontos dourados levam à estrela e verdes ao planeta. Arcos vermelhos bloqueiam o voo.','No modo sem fim, você começa com 3 vidas. Pegue 5 estrelas seguidas para recuperar uma vida.','Ativar som','Desativar som','Planeta em movimento · Veja o pouso','Desvie do arco vermelho giratório','Voltar às rotas','À deriva','Novo recorde!'],
     "vi": [
-      "Tiếp sức hành tinh", "Bản đồ sao", "Tạm dừng", "Tiếp tục", "Đường {n}", "Khi các chấm đến hành tinh kế tiếp, nhấn hoặc nhấn Space để phóng.", "Nhấn khi ngôi sao sáng lên",
-      "Chờ cho các chấm kết nối", "Nhấn để khởi động", "Nhấn vào ngôi sao", "Trong chuyến bay", "Lỡ · Thử lại", "Tránh cung đỏ", "Trong quỹ đạo!", "Đường cong sao ×{n}",
-      "Đường tiếp theo", "Thử lại", "Đánh trúng", "Tất cả các ngôi sao!", "Tất cả đường đi đều sạch!", "Vô tận", "Kỷ lục", "Truyền thông", "Chấm vàng thu thập một ngôi sao. Chấm xanh đạt quỹ đạo. Cung đỏ ngăn chặn chuyến bay của anh.",
-      "Endless bắt đầu với 3 trái tim. Năm ngôi sao liên tiếp sẽ phục hồi một ngôi sao.", "Bật âm", "Tắt âm", "Hành tinh đang di chuyển · Xem hạ cánh đi",
-      "Đi vòng qua cung đỏ", "Quay lại đường đi", "Điên cuồng", "Kỷ lục mới!"
+      "Tiếp sức hành tinh", "Bản đồ sao", "Tạm dừng", "Tiếp tục", "Tuyến {n}", "Chờ nét đứt chạm hành tinh kế tiếp rồi chạm màn hình hoặc nhấn phím cách để bay đi.", "Nhấn khi ngôi sao sáng lên",
+      "Chờ nét đứt chạm hành tinh", "Chạm để cất cánh", "Chạm để hái sao", "Đang bay", "Lệch quỹ đạo · Thử lại", "Tránh cung đỏ", "Đã vào quỹ đạo!", "Chuỗi sao ×{n}",
+      "Tuyến tiếp theo", "Thử lại", "Đã tới đích", "Đã hái đủ sao!", "Đã qua mọi tuyến!", "Vô tận", "Kỷ lục", "Lần nhảy", "Nét đứt vàng dẫn qua sao, nét xanh đưa tàu vào quỹ đạo. Cung đỏ chặn đường bay.",
+      "Chế độ vô tận có 3 tim. Hái liên tiếp 5 sao để hồi 1 tim.", "Bật âm thanh", "Tắt âm thanh", "Hành tinh di chuyển · Canh điểm đến",
+      "Tránh cung đỏ đang xoay", "Về tuyến sao", "Trôi giữa các vì sao", "Kỷ lục mới!"
     ],
     "tr": [
-      "Gezegen yarışı", "Yıldız haritası", "Duraklatıldı", "Devam et", "Yol {n}", "Noktalar bir sonraki gezegene ulaştığında, başlatmak için Space tuşuna dokunun veya basın.",
-      "Yıldız ışıklandığında dokun", "Noktaların birbirine bağlanmasını bekle", "Başlatmak için tıkla", "Yıldız için tıkla", "Uçuşta", "Kaçırdım · Tekrar dene",
-      "Kırmızı yayı kaçının", "Yörüngede!", "Yıldız çizgisi ×{n}", "Bir sonraki rota", "Tekrar dene", "Sonuç", "Yıldızlar!", "Tüm yollar temiz!", "Sonsuz", "Rekor",
-      "Release", "Altın noktalar yıldızı toplar. Yeşil noktalar yörüngeye ulaşıyor. Kırmızı yaylar uçuşunuzu engelliyor.", "Endless 3 kalp ile başlar. Beş yıldız birbiri ardınca bir yıldızı geri getirir.",
-      "Ses açık", "Ses kapalı", "Gezegen hareket ediyor · İnişi izle", "Dönen kırmızı yayı kaçırın", "Yollara geri dön", "Yıldız Geçidi", "Yeni rekor!"
+      "Gezegen yarışı", "Yıldız haritası", "Duraklatıldı", "Devam et", "Rota {n}", "Kesik çizgi sonraki gezegene değince ekrana dokun veya boşluk tuşuna basarak havalan.",
+      "Yıldız parlayınca dokun", "Çizginin gezegene değmesini bekle", "Kalkış için dokun", "Yıldız için dokun", "Uçuşta", "Iska · Tekrar dene",
+      "Kırmızı yaydan kaçın", "Yörüngede!", "Yıldız serisi ×{n}", "Sonraki rota", "Tekrar dene", "Hedefe ulaştın", "Tüm yıldızlar senin!", "Tüm rotalar tamamlandı!", "Sonsuz", "Rekor",
+      "Sıçrama", "Altın çizgi yıldız toplatır, yeşil çizgi yörüngeye götürür. Kırmızı yaylar gemiyi engeller.", "Sonsuz modda 3 kalbin var. Üst üste 5 yıldız toplayınca 1 kalp geri gelir.",
+      "Sesi aç", "Sesi kapat", "Gezegen hareketli · İniş noktasına bak", "Dönen kırmızı yaydan kaçın", "Rotaya dön", "Uzayda sürükleniş", "Yeni rekor!"
     ],
     "id": [
-      "Estafet Planet", "Peta bintang", "Dijeda", "Lanjutkan", "Rute {n}", "Ketika titik-titik mencapai planet berikutnya, tekan Space untuk meluncurkan.",
-      "Tap ketika bintang menyala", "Tunggu titik-titik untuk terhubung", "Tap untuk meluncurkan", "Tap untuk bintang", "Dalam penerbangan", "Terlewatkan · Coba lagi",
-      "Hindari busur merah", "Di orbit!", "Bintang ganda {n}", "Rute berikutnya", "Coba lagi", "Berakhir", "Semua bintang!", "Semua rute aman!", "Tanpa batas",
-      "Terbaik", "Relay", "Titik emas mengumpulkan bintang. Titik hijau mencapai orbit. Busur merah menghalangi penerbanganmu.", "Endless dimulai dengan 3 hati. Lima bintang berturut-turut mengembalikan satu.",
-      "Suara aktif", "Suara mati", "Planet bergerak · Lihat pendaratan", "Menghindari busur merah yang berputar", "Kembali ke rute", "Star Trek", "Rekor baru!"
+      "Estafet Planet", "Peta bintang", "Dijeda", "Lanjutkan", "Rute {n}", "Saat garis putus-putus mencapai planet berikutnya, ketuk layar atau tekan Spasi untuk meluncur.",
+      "Ketuk saat bintang menyala", "Tunggu garis mencapai planet", "Ketuk untuk meluncur", "Ketuk untuk meraih bintang", "Terbang", "Meleset · Coba lagi",
+      "Hindari busur merah", "Masuk orbit!", "Rentetan bintang ×{n}", "Rute berikutnya", "Coba lagi", "Tiba di tujuan", "Semua bintang terkumpul!", "Semua rute selesai!", "Tanpa batas",
+      "Terbaik", "Lompatan", "Garis emas membawamu meraih bintang, garis hijau membawamu ke orbit. Busur merah menghalangi pesawat.", "Mode tanpa batas dimulai dengan 3 hati. Raih 5 bintang berturut-turut untuk memulihkan 1 hati.",
+      "Nyalakan suara", "Matikan suara", "Planet bergerak · Amati titik tiba", "Hindari busur merah yang berputar", "Kembali ke rute", "Hanyut di angkasa", "Rekor baru!"
     ],
     "zh-TW": [
       "星球接力", "星路圖", "已暫停", "繼續", "星路 {n}", "等虛線連上下一顆星球，輕觸畫面或按空格飛出。", "對準星星，亮起就點", "等虛線連上星球", "點選起飛", "點選摘星", "飛行中", "偏離軌道 · 原地再試", "避開紅弧", "入軌！", "連星 ×{n}", "下一條星路",
@@ -44,19 +44,20 @@
       "星際漂流", "新紀錄！"
     ],
     "ru": [
-      "Планетная эстафета", "Звёздная карта", "Пауза", "Продолжить", "Дорога {n}", "Когда точки достигают следующей планеты, нажмите или нажмите пробел, чтобы запустить.",
-      "Нажмите, когда звезда загорается", "Дождитесь, пока точки соединятся", "Нажмите, чтобы запустить", "Нажмите для звезды", "В полете", "Пропущен · Ещё раз",
-      "Избегайте красной дуги", "На орбите!", "Звёздный пояс ×{n}", "Следующий маршрут", "Ещё раз", "Тачдаун", "Все звезды!", "Все маршруты свободны!", "Без конца",
-      "Рекорд", "Хмель", "Золотой точки собирают звезду. Зеленые точки достигают орбиты. Красные дуги блокируют ваш полет.", "Endless начинается с 3 сердец. Пять звезд подряд восстанавливают одну.",
-      "Звук вкл.", "Звук выкл.", "Движущаяся планета · Смотрите посадку", "Dodge вращающийся красный дуга", "Назад к маршрутам", "Дрейф", "Новый рекорд!"
+      "Планетная эстафета", "Звёздная карта", "Пауза", "Продолжить", "Маршрут {n}", "Когда пунктир дотянется до следующей планеты, коснись экрана или нажми пробел для старта.",
+      "Нажми, когда звезда загорится", "Жди касания планеты", "Нажми для старта", "Нажми, чтобы взять звезду", "В полёте", "Мимо · Ещё раз",
+      "Обходи красную дугу", "На орбите!", "Серия звёзд ×{n}", "Следующий маршрут", "Ещё раз", "Маршрут пройден", "Все звёзды собраны!", "Все маршруты пройдены!", "Без конца",
+      "Рекорд", "Перелёты", "Золотой пунктир ведёт к звезде, зелёный — на орбиту. Красная дуга преградит кораблю путь.", "В бесконечном режиме у тебя 3 сердца. Собери 5 звёзд подряд, чтобы вернуть 1 сердце.",
+      "Включить звук", "Выключить звук", "Планета движется · Следи за точкой посадки", "Обходи вращающуюся красную дугу", "К маршруту", "Дрейф в космосе", "Новый рекорд!"
     ],
     "it": [
-      "Staffetta planetaria", "Mappa delle stelle", "In pausa", "Riprendi", "La strada {n}", "Quando i punti raggiungono il pianeta successivo, toccare o premere Spazio per lanciare.",
-      "Tocca quando la stella si illumina", "Aspetta che i punti si connettano", "Toccare per avviare", "Toccare per la stella", "In volo", "Mancato · Riprova",
-      "Evitare l'arco rosso", "In orbita!", "Striscia stellare ×{n}", "Prossimo itinerario", "Riprova", "Arrivo a destinazione", "Tutte le stelle!", "Tutte le rotte libere!",
-      "Infinito", "Record", "Luppolo", "Punti d'oro raccolgono una stella. I punti verdi raggiungono l'orbita. Gli archi rossi bloccano il tuo volo.", "Endless inizia con 3 cuori. Cinque stelle di fila ne ripristinano una.",
-      "Audio attivo", "Audio spento", "Pianeta in movimento · Guarda l'atterraggio", "Schiva l'arco rosso rotante", "Torna ai percorsi", "Alla deriva", "Nuovo record!"
+      "Staffetta planetaria", "Mappa delle stelle", "In pausa", "Riprendi", "Rotta {n}", "Quando la linea tratteggiata raggiunge il prossimo pianeta, tocca lo schermo o premi Spazio per partire.",
+      "Tocca quando la stella si illumina", "Aspetta che la linea tocchi il pianeta", "Tocca per partire", "Tocca per la stella", "In volo", "Fuori rotta · Riprova",
+      "Evita l’arco rosso", "In orbita!", "Stelle di fila ×{n}", "Rotta successiva", "Riprova", "A destinazione", "Tutte le stelle raccolte!", "Completate tutte le rotte!",
+      "Infinito", "Record", "Salti", "La linea dorata ti fa prendere la stella, quella verde ti porta in orbita. Gli archi rossi bloccano la nave.", "In modalità infinita hai 3 cuori. Raccogli 5 stelle di fila per recuperare 1 cuore.",
+      "Attiva audio", "Disattiva audio", "Il pianeta si muove · Guarda il punto di arrivo", "Evita l’arco rosso rotante", "Torna alla rotta", "Alla deriva tra le stelle", "Nuovo record!"
     ]
   }
-  BooplandI18n.register('orbit-hopper',Object.fromEntries(Object.entries(text).map(([lang,row])=>[lang,Object.fromEntries(keys.map((k,i)=>[k,row[i]]))])))
+  const pauseButton={'zh-CN':'暂停',en:'Pause',ja:'一時停止',ko:'일시 정지',fr:'Pause',de:'Pause',es:'Pausar','pt-BR':'Pausar',vi:'Tạm dừng',tr:'Duraklat',id:'Jeda','zh-TW':'暫停',ru:'Пауза',it:'Pausa'}
+  BooplandI18n.register('orbit-hopper',Object.fromEntries(Object.entries(text).map(([lang,row])=>[lang,{...Object.fromEntries(keys.map((k,i)=>[k,row[i]])),pauseButton:pauseButton[lang]}])))
 })()

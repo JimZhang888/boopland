@@ -108,13 +108,20 @@
     const contacts = [];
     for (const p of s.pegs) {
       const dx = b.x - p.x, dy = b.y - p.y, dist = Math.hypot(dx, dy);
-      // Deactivated pegs disappear; prior contacts remain guarded until separated.
-      if (dist < 15) contacts.push(p.id);
-      if (dist >= 13 || !p.active || b.contacts.includes(p.id)) continue;
+      // The 15px release margin only applies after a hit. Entering it on the
+      // approach must not block the first collision at the 13px contact radius.
+      if (b.contacts.includes(p.id)) {
+        if (dist < 15) contacts.push(p.id);
+        continue;
+      }
+      if (!p.active || dist >= 13) continue;
+      contacts.push(p.id);
       const nx = dist > .001 ? dx / dist : 0, ny = dist > .001 ? dy / dist : -1;
       const dot = b.vx * nx + b.vy * ny;
       b.x = p.x + nx * 13.2; b.y = p.y + ny * 13.2;
-      if (dot < 0) { b.vx -= 1.83 * dot * nx; b.vy -= 1.83 * dot * ny; }
+      // Keep tangential momentum but return only a quarter of the normal
+      // speed. This gives a clear bounce without pinning a shot near the top.
+      if (dot < 0) { b.vx -= 1.25 * dot * nx; b.vy -= 1.25 * dot * ny; }
       // A small deterministic sideways impulse prevents balancing on a peg.
       if (Math.abs(b.vx) < 16) b.vx += (p.id % 2 ? 1 : -1) * 24;
       hitPeg(s, p);

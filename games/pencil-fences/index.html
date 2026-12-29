@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title data-i18n="pencil-fences.title">一笔围栏</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="7" data-load-images="#board image"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="8" data-load-images="#board image"></script>
   <link rel="icon" href="./cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css">
-  <script src="../../i18n.js"></script>
-  <script defer src="./locales.js"></script>
+  <link rel="stylesheet" href="./style.css?v=16aa49b01b27">
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script defer src="./locales.js?v=860330a53a60"></script>
   <script defer src="./maps.js"></script>
   <script defer src="./puzzle.js"></script>
-  <script defer src="./drawing.js"></script><script defer src="./journal.js?v=26bd3fcc74d7"></script>
-  <script defer src="./game.js?v=919d8bb9dedd"></script>
+  <script defer src="./drawing.js?v=540467d6fce3"></script><script defer src="../../assets/game-progress.js?v=0e5e654076b3"></script><script defer src="./journal.js?v=388ce1a0bdfb"></script>
+  <script defer src="./game.js?v=7c1bad8c6059"></script>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7m-7-7h18"/></symbol>
@@ -62,7 +62,7 @@
       <button id="maps" data-i18n-label="pencil-fences.maps" data-i18n-title="pencil-fences.maps"><svg class="icon"><use href="#i-map"/></svg><span data-i18n="pencil-fences.maps"></span></button>
     </div>
     <div id="stage">
-      <svg id="board" role="group" data-i18n-label="pencil-fences.board"></svg>
+      <svg id="board" data-drag-input="pointer" role="group" data-i18n-label="pencil-fences.board"></svg>
     </div>
     <footer>
       <span data-i18n="pencil-fences.matched"></span><strong id="fraction"></strong>

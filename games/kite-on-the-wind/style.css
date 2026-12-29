@@ -188,3 +188,9 @@ button:enabled:hover,.lobby:hover{background-color:#f6e8ce}
 #badge{width:24%;max-height:73px;object-fit:contain;transform:rotate(10deg);margin-right:8px}
 @media(max-height:500px){#badge{max-height:38px}}
 @media(max-width:340px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+:root:lang(vi) { --pencil:"Palatino Linotype","Times New Roman",serif; }
+
+@media(max-width:400px){
+  .report{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .report div{display:grid;grid-template-rows:1fr auto;gap:3px}
+}

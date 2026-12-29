@@ -46,14 +46,14 @@ test('blast stops at stone and at its first crate, leaving the crate behind it i
 });
 test('chains ignite immediately and propagate through several bombs',()=>{
   const s=open(fresh());put(s,3,3,.1,0,3);put(s,5,3,2,1,3);put(s,5,5,2.3,2,2);tick(s,.12);
-  assert.equal(s.bombs.length,0);assert.equal(s.maxChain,3);assert.ok(s.flames.some(f=>f.x===5&&f.y===7));assert.equal(s.score,100);assert.equal(E.drainEvents(s).filter(e=>e.type==='explode').length,3);
+  assert.equal(s.bombs.length,0);assert.equal(s.maxChain,3);assert.equal(s.playerChain,3);assert.ok(s.flames.some(f=>f.x===5&&f.y===7));assert.equal(s.score,100);assert.equal(E.drainEvents(s).filter(e=>e.type==='explode').length,3);
 });
 test('simultaneous chains cannot see through a crate destroyed in the same batch',()=>{
   const s=open(fresh());s.tiles[3][4]=2;put(s,3,3,.1,0,4);put(s,4,2,.1,0,4);tick(s,.12);assert.equal(s.tiles[3][4],0);assert.ok(!s.flames.some(f=>f.x===5&&f.y===3));
 });
 test('unrelated simultaneous bombs and opponent-only chains do not award a player chain bonus',()=>{
   const s=open(fresh());put(s,3,3,.1,0,1);put(s,9,7,.1,1,1);tick(s,.12);assert.equal(s.maxChain,1);assert.equal(s.score,0);assert.ok(!E.drainEvents(s).some(e=>e.type==='chain'));
-  const g=open(fresh());put(g,3,3,.1,1,3);put(g,5,3,2,2,2);tick(g,.12);assert.equal(g.maxChain,2);assert.equal(g.score,0);
+  const g=open(fresh());put(g,3,3,.1,1,3);put(g,5,3,2,2,2);tick(g,.12);assert.equal(g.maxChain,2);assert.equal(g.playerChain,0);assert.equal(g.score,0);
 });
 test('hazard forecast accounts for early chain ignition',()=>{
   const s=open(fresh());put(s,3,3,.5,0,3);put(s,5,3,2.4,1,3);const hazard=E.hazards(s);assert.equal(Math.min(...hazard.get(E.key(7,3)).map(h=>h[0])),.5);

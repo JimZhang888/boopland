@@ -1,5 +1,21 @@
 (() => {
   'use strict';
+  const localProgress = window.BooplandProgress({
+    merge(next, other, before) {
+      if (other.version!==1) return;
+      if (uint(other.best)) next.best=Math.max(other.best,next.best);
+      for (const field of ['medals','wins']) next[field].forEach((n,i) => {
+        const prior=other[field]?.[i];
+        if (uint(prior,field==='medals'?3:1e6)) next[field][i]=Math.max(prior,n);
+      });
+      for (const [m,len] of Object.entries(modes)) for (let i=0;i<len;i++) {
+        const key=m+i;
+        if (key===next.mode+next.id || JSON.stringify(next.slots[key])!==JSON.stringify(before.slots?.[key])) continue;
+        if (other.slots?.[key]) next.slots[key]=other.slots[key];
+        else delete next.slots[key];
+      }
+    }
+  });
   const $=id=>document.getElementById(id), R=Rally;
   const t=(key,data)=>BooplandI18n.t('spin-pong.'+key,data);
   const ui=SpinArt.renderer($('table'));
@@ -7,7 +23,7 @@
   const feed=window.BooplandFeed, key='boopland:spin-pong:v1';
   let storage, temporary=false, save={};
   try {
-    storage=feed?.storage??localStorage;
+    storage=feed?.storage??localProgress;
     const raw=JSON.parse(storage.getItem(key));
     if(raw?.version===1) save=raw;
   }catch{}
@@ -31,13 +47,14 @@
   let left=0,clock=0,last=0,paintAt=-1,dirty=true,playerX=0,otherX=0,plane=.977;
   let previous,queued=null,drag=null,stroke,flashKey,feedback,success,frameLog=[],clip=null,film=null;
   let popup='',audio=null;
-  function saveNow(){
+  function saveNow(setting){
     if(!game)return;
     const {mode,id,result}=game;
     data.mode=mode;data.id=id;
     if(!result)data.slots[mode+id]=game;
     else delete data.slots[mode+id];
-    try{storage.setItem(key,JSON.stringify(data));}catch{temporary=true;}
+    try{if(setting==='passive' && storage.canCheckpoint?.(key)===false)return;
+      storage.setItem(key,JSON.stringify(data),setting);temporary=false;}catch{temporary=true;}
   }
   function enableAudio(){
     if(data.mute)return;
@@ -242,8 +259,16 @@
       noBall:phase==='ready'&&R.serveByCpu(rule,game),
       progress:film?(film.index+u/s.stop)/clip.frames.length:null});
   }
+  let scheduled=false,idleTimer=0;
+  function wake(){
+    if(scheduled||document.hidden)return;
+    if(idleTimer){clearTimeout(idleTimer);idleTimer=0;}
+    scheduled=true;
+    requestAnimationFrame(tick);
+  }
   function tick(now){
-    const dt=Math.min(.12,Math.max(0,(now-last)/1000));last=now;
+    scheduled=false;
+    const dt=last?Math.min(.12,Math.max(0,(now-last)/1000)):0;last=now;
     if(!popup&&!document.hidden){
       if(film)playClip(dt);
       else {
@@ -254,7 +279,10 @@
       if(phase!=='ready'||film||drag||rule.drift||!reduced.matches&&now-paintAt>40) dirty=true;
     }
     if(dirty){draw();paintAt=now;}
-    requestAnimationFrame(tick);
+    if(popup||document.hidden)return;
+    if(phase!=='ready'||film||drag||rule.drift)wake();
+    else if(!reduced.matches)idleTimer=setTimeout(wake,38);
+    else last=0;
   }
 
 
@@ -298,7 +326,7 @@
   }
   // Aiming changes the preview and hint, but does not change the scoreboard.
   function syncStroke(){
-    dirty=true;
+    dirty=true;wake();
     const preview=film?clip.frames[film.index]:['out','point','end'].includes(phase)?shot:queued?.value||stroke;
     const spin=Math.round(preview.spin*100),slider=$('spin'),value=$('spinValue');
     const label=preview.cut?t('cutWord'):spin===0?t('straight'):(spin>0?'↷ ':'↶ ')+Math.abs(spin)+'%';
@@ -347,7 +375,7 @@
   }
   const sheet=$('sheet'),details=$('details');
   function dismiss(){
-    if(sheet.open){sheet.close();$('table').focus({preventScroll:true});}popup='';last=performance.now();dirty=true;
+    if(sheet.open){sheet.close();$('table').focus({preventScroll:true});}popup='';last=performance.now();dirty=true;wake();
   }
   function closePanel(){
     dismiss();
@@ -362,7 +390,7 @@
   }
   function openPanel(type){
     cancelDrag();
-    popup=type;dirty=true;
+    popup=type;dirty=true;wake();
     const {mode,id,result}=game,win=result===1;
     $('heading').textContent=t(type==='result'?(win?mode==='lesson'?'graduated':mode==='cup'?'cleared':'won':'lost'):type);
     details.replaceChildren();
@@ -427,8 +455,9 @@
     }
     if(feed||temporary)p(feed?.saveNote||t('temp'),'summary');
     if(!sheet.open)sheet.showModal();
+    const focusTarget=type==='help'?$('closeBtn'):details.querySelector('button')||$('closeBtn');
+    focusTarget.focus({preventScroll:true});
     sheet.scrollTop=0;
-    (details.querySelector('button')||$('closeBtn')).focus({preventScroll:true});
   }
   // Gesture distances use the actual table width, independent of backing DPR.
   function cancelDrag(){
@@ -471,7 +500,7 @@
     if(game.tries&&!game.result)openPanel('reset');else go(game.mode,game.id,false);
   };
   $('watch').onclick=replay;
-  $('audio').onclick=()=>{data.mute=!data.mute;enableAudio();tap(600);sync();saveNow();};
+  $('audio').onclick=()=>{data.mute=!data.mute;enableAudio();tap(600);sync();saveNow('mute');};
   $('info').onclick=()=>openPanel('help');
   $('stop').onclick=()=>openPanel('pause');
   $('closeBtn').onclick=closePanel;
@@ -479,7 +508,7 @@
   for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>openPanel(b.dataset.mode);
   document.addEventListener('keydown',e=>{
     if(popup||e.altKey||e.metaKey||e.ctrlKey)return;
-    if(e.key==='Escape'||e.code==='KeyP'){if(!e.repeat)film?endReplay():openPanel('pause');return;}
+    if(e.key==='Escape'||e.code==='KeyP'){e.preventDefault();if(!e.repeat)film?endReplay():openPanel('pause');return;}
     if((e.key==='Enter'||e.code==='Space')&&e.target.matches('a,button')&&e.target!==$('strike'))return;
     if(e.code==='Space'||e.key==='Enter'){
       e.preventDefault();if(!e.repeat)$('strike').click();return;
@@ -495,7 +524,7 @@
   });
   window.addEventListener('boopland:languagechange',()=>{sync();if(popup)openPanel(popup);});
   function suspend(){
-    saveNow();
+    saveNow('passive');
     if(!popup&&(phase==='in'||phase==='out'||film))openPanel('pause');
     if(drag){cancelDrag();sync();}
     audio?.suspend().catch(()=>{});
@@ -503,12 +532,13 @@
   window.addEventListener('pagehide',suspend);
   window.addEventListener('blur',suspend);
   document.addEventListener('freeze',suspend);
-  document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden)suspend();});
+  document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden)suspend();else wake();});
   document.addEventListener('pointerdown',enableAudio,{passive:true});
   new ResizeObserver(()=>{cancelDrag();ui.resize();sync();}).observe($('court'));
   const pick=feed?.pick(R.cups.length);
   if(pick!=null)go('cup',pick);
   else if(valid(save.mode,save.id))go(save.mode,save.id);
   else go('lesson',0);
-  requestAnimationFrame(tick);
+  reduced.addEventListener('change',()=>{dirty=true;wake();});
+  wake();
 })();

@@ -27,24 +27,29 @@ const view=$('view'),ctx=view.getContext('2d'),bg=document.createElement('canvas
 const dialog=document.querySelector('dialog'),modes=[...document.querySelectorAll('[data-mode]')];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const store='boopland.hoop-alley.v1';
+if(!window.BooplandProgress)return;
+const book=window.BooplandFeed?.storage ?? window.BooplandProgress();
 let save={};
-try {save=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(store))||{}}catch{}
+try {save=JSON.parse(book.getItem(store))||{}}catch{}
 const positive=n=>Number.isSafeInteger(n)&&n>=0?n:0;
 const data={
   stars:Array.from({length:12},(_,i)=>Math.min(3,positive(save.stars?.[i]))),
   best:Array.from({length:14},(_,i)=>positive(save.best?.[i])),
   sound:save.sound!==false, seen:!!save.seen, level:positive(save.level)
 };
-function persist(){
+function readRecords(){
   try {
-    let saved;
-    try { saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(store)) }catch{}
+    const saved=JSON.parse(book.getItem(store));
     // Another open court may have set a record since this tab was opened.
     if(saved)for(const k of ['stars','best']){
       data[k]=data[k].map((value,i)=>Math.max(value,Math.min(k==='stars'?3:Number.MAX_SAFE_INTEGER,positive(saved[k]?.[i]))))
     }
-    (window.BooplandFeed?.storage ?? localStorage).setItem(store,JSON.stringify(data))
+    if(saved?.seen)data.seen=true;
   }catch{}
+}
+function persist(setting){
+  readRecords();
+  try {book.setItem(store,JSON.stringify(data),setting)}catch{}
 }
 let audio;
 function enableSound(){
@@ -63,7 +68,7 @@ function soundLabel(){
   const k=data.sound?'sound':'mute';
   $('sound').innerHTML=icon(k);$('sound').title=T(k);$('sound').setAttribute('aria-label',T(k))
 }
-$('sound').onclick=()=>{data.sound=!data.sound;enableSound();sound(660,740,.08,.16);soundLabel();persist()};
+$('sound').onclick=()=>{data.sound=!data.sound;enableSound();sound(660,740,.08,.16);soundLabel();persist('sound')};
 // Task, target, shots, start distances (fraction of lane), horizontal and vertical travel, speed.
 const challenges=[
   ['hit',3,5,[.43]],['hit',4,6,[.54,.7,.4,.82]],
@@ -88,9 +93,9 @@ function rule(){
   return challenges[level]
 }
 function id(){return mode?11+mode:level}
-function reset(m=mode,l=level){
+function reset(m=mode,l=level,initial=false){
   hide();mode=m;level=l;
-  if(!mode){data.level=l;persist()}
+  if(!mode){data.level=l;if(!initial)persist()}
   state={tries:0,hits:0,swish:0,bank:0,run:0,pure:0,high:0,longest:0,score:0,time:30,started:false,old:data.best[id()]};
   clock=0;particles=[];bounce=0;flash=null;drag=null;shot=null;
   $('practice').hidden=mode!==2;resize();refresh()
@@ -270,6 +275,7 @@ function progress(){
   return goal==='hit'?state.hits:state[goal]
 }
 function hint(){
+  schedule();
   let key='';
   if(!drag&&!shot&&mode!==2){
     if(mode===1&&!state.started)key='start';
@@ -414,7 +420,10 @@ function frame(now){
     while(acc>=STEP&&!overlay){tick();acc-=STEP}
     draw()
   }
-  frameTime=now;schedule()
+  const active=!reduce.matches||drag||shot||flash||particles.length||Math.abs(bounce)>.01||
+    spawn.ax||spawn.ay||(mode===1&&state.started);
+  frameTime=active?now:0;
+  if(active)schedule()
 }
 function launch(){
   if(!drag?.valid||shot||overlay){drag=null;hint();return}
@@ -442,11 +451,13 @@ view.onpointerup=e=>{if(e.pointerId===drag?.id){move(e);launch()}};
 view.onlostpointercapture=view.onpointercancel=e=>{if(drag?.id===e.pointerId)cancel()};
 view.oncontextmenu=e=>e.preventDefault();
 window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
   if(overlay)return;
   if(e.key==='Escape'||e.key.toLowerCase()==='p'){
+    e.preventDefault();if(e.repeat)return;
     if(drag)cancel();else show('pause');return
   }
-  if(shot||drag?.id!==undefined||e.target.closest('a,button')||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(shot||drag?.id!==undefined||e.target.closest?.('a,button,select,input,textarea'))return;
   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','Enter'].includes(e.key))return;
   e.preventDefault();if(e.repeat&&[' ','Enter'].includes(e.key))return;
   if(!drag){
@@ -482,6 +493,7 @@ function show(key){
   $('heading').textContent=T(end?(win?(all?'finished':'win'):mode===1?'over':'lost'):key);
   box.replaceChildren();$('actions').replaceChildren();
   if(key==='levels'){
+    readRecords();
     for(let i=0;i<3;i++){
       let p=document.createElement('p');p.textContent=T('s'+i);box.append(p);
       const grid=document.createElement('div');grid.className='grid';box.append(grid);
@@ -517,8 +529,9 @@ function show(key){
     else action('again','retry',()=>reset(),true)
   }
   if(!dialog.open)dialog.showModal();
-  dialog.scrollTop=0;
-  (dialog.querySelector('.primary')||$('close')).focus({preventScroll:true})
+  const focusTarget=key==='help'?$('close'):dialog.querySelector('.primary')||$('close');
+  focusTarget.focus({preventScroll:true});
+  dialog.scrollTop=0
 }
 function refresh(){
   soundLabel();hud();message();if(overlay)show(overlay)
@@ -547,8 +560,9 @@ document.addEventListener('freeze',suspend);
 document.addEventListener('resume',wake);
 window.addEventListener('blur',suspend);
 window.addEventListener('focus',wake);
+reduce.addEventListener('change',schedule);
 window.addEventListener('pagehide',suspend);
 window.addEventListener('pageshow',wake);
 window.addEventListener('boopland:languagechange',refresh);
-reset();new ResizeObserver(resize).observe(view)
+reset(mode,level,true);new ResizeObserver(resize).observe(view)
 })();

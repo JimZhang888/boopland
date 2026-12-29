@@ -8,8 +8,15 @@
   document.body.style.setProperty('--paper-grain','url('+art.texture.toDataURL()+')');
   const feed=window.BooplandFeed;
   const saveKey='boopland.silkworm-leaf.v1';
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    levels:['logs'],
+    merge(next, other) {
+      const solved = Array.isArray(other.done) ? other.done.filter(indexOk) : [];
+      next.done = [...new Set([...solved, ...next.done])];
+    }
+  });
   let data={},temporary=false;
-  try {data=JSON.parse((feed?.storage??localStorage).getItem(saveKey))||{};}catch{data={};}
+  try {data=JSON.parse(tabSave.getItem(saveKey))||{};}catch{data={};}
   const indexOk=i=>Number.isInteger(i)&&i>=0&&i<levels.length;
   const completed=new Set(Array.isArray(data.done)?data.done.filter(indexOk):[]);
   let no=feed?.pick(levels.length)??(indexOk(data.no)?data.no:0);
@@ -24,9 +31,10 @@
     }
     return log;
   });
-  function save(){
+  function save(setting){
     try{
-      (feed?.storage??localStorage).setItem(saveKey,JSON.stringify({no,sound,testing,done:[...completed],logs}));
+      tabSave.setItem(saveKey,JSON.stringify({no,sound,testing,done:[...completed],logs}),setting);
+      temporary=false;
     }catch{ temporary=true; }
   }
   // A short filtered rustle for the bite and a rounded pop for swallowing.
@@ -354,9 +362,9 @@
     dialog.onclick=e=>{if(e.target===dialog||e.target.closest('.close'))dialog.close();};
     dialog.onclose=()=>{lastTime=0;refresh();};
   }
-  $('sound').onclick=()=>{sound=!sound;if(sound)cue(true);else if(ac)ac.suspend().catch(()=>{});save();refresh();};
+  $('sound').onclick=()=>{sound=!sound;if(sound)cue(true);else if(ac)ac.suspend().catch(()=>{});save('sound');refresh();};
   $('levels').onclick=openPicker;
-  $('help').onclick=()=>$('guide').showModal();
+  $('help').onclick=()=>{const guide=$('guide');guide.showModal();guide.scrollTop=0;};
   $('hint').onclick=showHint;
   $('restart').onclick=restart;
   $('preview').onclick=togglePreview;

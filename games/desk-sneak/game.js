@@ -30,10 +30,10 @@
   const canvas=$("desk"),stage=Stage(canvas), reduce=matchMedia("(prefers-reduced-motion:reduce)");
   const size=Desk.total, prefix="desk-sneak:v1:";
   function read(key) {
-    try{return (window.BooplandFeed?.storage??localStorage).getItem(prefix+key)}catch{return null}
+    try{return (window.BooplandFeed?.storage??window.BooplandStorage??localStorage).getItem(prefix+key)}catch{return null}
   }
   function save(key,value) {
-    try{(window.BooplandFeed?.storage??localStorage).setItem(prefix+key,String(value))}catch{}
+    try{(window.BooplandFeed?.storage??window.BooplandStorage??localStorage).setItem(prefix+key,String(value))}catch{}
   }
   let selected=Number(read("index"));
   let index=window.BooplandFeed?.pick(size)??(Number.isInteger(selected)&&selected>=0&&selected<size?selected:0);
@@ -104,7 +104,7 @@
   }
   const localDirection=d=>((d-spin)%4+4)%4;
   function refresh() {
-    dirty=true;
+    invalidate();
     const danger=b.view(s).danger.has(s.cell);
     const ready=s.mask===b.all;
     text("index",String(index+1).padStart(2,"0"));text("count",Desk.count(s.mask)+"/"+b.stars.length);
@@ -203,13 +203,13 @@
     }
     text("heading",tr(head));
     $("panel").scrollTop=0;
-    const active=levels?$("close"):actions.querySelector("button.main");
+    const active=won||lost?actions.querySelector("button.main"):$("close");
     active?.focus({preventScroll:true});
   }
   function close(){
     modal="";$("shade").hidden=true;document.querySelector(".shell").inert=false;
     if(focusBack?.isConnected)focusBack.focus({preventScroll:true});
-    dirty=true;
+    invalidate();
   }
   function dismiss(){
     const old=modal;close();
@@ -257,6 +257,13 @@
     if(path){hint=Number(path[0]);tip="";refresh()}
     else setMessage("trap");
   }
+  let idleTimer=0;
+  function wake(){
+    if(frame||document.hidden)return;
+    if(idleTimer){clearTimeout(idleTimer);idleTimer=0;}
+    frame=requestAnimationFrame(render);
+  }
+  function invalidate(){dirty=true;wake()}
   function render(now) {
     frame=0;
     if(document.hidden)return;
@@ -275,7 +282,9 @@
       stage.draw(b,s,angle+tilt(),{time:reduce.matches?0:now,prev:history.at(-2),fraction,hint,hover,look});
       dirty=false;last=now;
     }
-    frame=requestAnimationFrame(render);
+    if(turned||stepLength||popupAt)wake();
+    else if(!modal&&!reduce.matches)idleTimer=setTimeout(wake,60);
+    else if(tip)idleTimer=setTimeout(wake,Math.max(1,tipUntil-now));
   }
   function relative(e){
     const rect=canvas.getBoundingClientRect();
@@ -286,7 +295,7 @@
     canvas.setPointerCapture(e.pointerId);
     const [x,y]=relative(e);
     drag={x,y,angle,id:e.pointerId,rotating:false,dir:stage.pick(x,y)};
-    hover=drag.dir;dirty=true;
+    hover=drag.dir;invalidate();
   });
   canvas.addEventListener("pointermove",e=>{
     if(!e.isPrimary)return;
@@ -296,20 +305,20 @@
       if(Math.abs(dx)>10)drag.rotating=true;
       if(drag.rotating){
         angle=drag.angle+dx/Math.max(90,canvas.clientWidth*.31);
-        hover=-1;dirty=true;
+        hover=-1;invalidate();
       }
       return;
     }
     if(e.pointerType!=="touch") {
       const d=stage.pick(x,y);
       canvas.style.cursor=d<0?"grab":"pointer";
-      if(d!==hover){hover=d;dirty=true}
+      if(d!==hover){hover=d;invalidate()}
     }
   });
-  canvas.addEventListener("pointerleave",()=>{hover=-1;dirty=true});
+  canvas.addEventListener("pointerleave",()=>{hover=-1;invalidate()});
   function release(e){
     if(!drag||e.pointerId!==drag.id)return;
-    const prev=drag;drag=null;hover=-1;dirty=true;
+    const prev=drag;drag=null;hover=-1;invalidate();
     const [x,y]=relative(e);
     if(prev.rotating){
       startAngle=angle;
@@ -341,7 +350,7 @@
     }
     const d=["arrowup","arrowright","arrowdown","arrowleft","w","d","s","a"].indexOf(key);
     if(d>=0){e.preventDefault();go(localDirection(d))}
-    if(key===" " && !e.target.matches("a")){
+    if(key===" " && !e.target.closest?.("a,button")){
       e.preventDefault();go(4);
     }
     if(key==="q"||key==="e"){e.preventDefault();turn(key==="q"?-1:1)}
@@ -349,11 +358,11 @@
   });
   document.addEventListener("visibilitychange",()=>{
     if(document.hidden){cancelAnimationFrame(frame);frame=0;ac?.suspend().catch(()=>{})}
-    else if(!frame){dirty=true;frame=requestAnimationFrame(render)}
+    else invalidate()
   });
   window.addEventListener("boopland:languagechange",translate);
-  new ResizeObserver(()=>{dirty=true}).observe(canvas);
-  reduce.addEventListener("change",()=>{dirty=true});
+  new ResizeObserver(()=>{invalidate()}).observe(canvas);
+  reduce.addEventListener("change",()=>{invalidate()});
   // Fine paper grain is drawn once, including over the figures.
   const tile=document.createElement("canvas");tile.width=tile.height=156;
   const c=tile.getContext("2d"),grain=c.createImageData(156,156);
@@ -362,5 +371,5 @@
     grain.data[i]=grain.data[i+1]=grain.data[i+2]=value;grain.data[i+3]=Math.random()*144;
   }
   c.putImageData(grain,0,0);$("paper").style.backgroundImage="url("+tile.toDataURL()+")";
-  configure(index);translate();frame=requestAnimationFrame(render);
+  configure(index);translate();
 })();

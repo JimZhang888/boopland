@@ -11,18 +11,20 @@
   function valid(r) {
     const m=G.levels[r?.id];
     return m && m.waves[r.wave] && Number.isInteger(r.life) && Number.isInteger(r.coin) &&
-      ['won','lost','plan','run'].includes(r.mode) && r.towers.length===m.pads.length &&
+      ['won','lost','plan','run'].includes(r.mode) && Array.isArray(r.towers) && r.towers.length===m.pads.length &&
       r.towers.every(a=>!a || G.wards[a.kind] && a.lv>=0 && a.lv<=2) &&
-      r.foes.every(e=>m.paths[e.lane] && G.monsters[e.type] && Number.isFinite(e.d)) &&
+      Array.isArray(r.foes) && r.foes.every(e=>e && m.paths[e.lane] && G.monsters[e.type] && Number.isFinite(e.d)) &&
       Number.isFinite(r.time) && Number.isInteger(r.spawn);
   }
   const validStars=a=>Array.isArray(a)&&a.length===stars.length&&a.every(v=>Number.isInteger(v)&&v>=0&&v<=3);
   let disk=null,previous=null;
   try {
-    disk=(feed?.storage??localStorage).getItem(key);
+    disk=(feed?.storage??window.BooplandStorage??localStorage).getItem(key);
     const data=JSON.parse(disk);
-    if(data && valid(data.s) && validStars(data.stars)) {
-      s=data.s;stars=data.stars;sound=data.sound!==false;speed=[1,2,3].includes(data.speed)?data.speed:1;
+    if(data && typeof data==='object') {
+      if(Array.isArray(data.stars))stars=stars.map((v,i)=>[1,2,3].includes(data.stars[i])?data.stars[i]:v);
+      sound=data.sound!==false;speed=[1,2,3].includes(data.speed)?data.speed:1;
+      if(valid(data.s))s=data.s;
     }
   } catch { /* A damaged or inaccessible save starts a fresh game. */ }
   if(!s) s=G.create(feed?.pick(G.levels.length)??0);
@@ -31,7 +33,7 @@
   // that changed here. A newer run wins over automatic ticks and page exits.
   function save(intent='auto'){
     try {
-      const store=feed?.storage??localStorage;
+      const store=feed?.storage??window.BooplandStorage??localStorage;
       const state=JSON.stringify(s);
       if(previous && state===previous.state && sound===previous.sound && speed===previous.speed)return;
       const current=store.getItem(key);
@@ -186,7 +188,7 @@
   function refresh(force=true) {
     const val=[s.wave,s.mode,s.life,s.coin,Math.ceil(s.pulse),s.combos,s.used].join();
     if(!force && renderKey===val)return;
-    renderKey=val;dirty=true;
+    renderKey=val;dirty=true;wake();
     const run=s.mode==='run';
     $('cash').lastElementChild.textContent=s.coin;$('hp').lastElementChild.textContent=s.life;
     $('hint').replaceChildren(...advice().map((v,i)=>node(i?'span':'strong',v)));
@@ -310,6 +312,7 @@
   $('fast').onclick=()=>{speed=speed%3+1;save("speed");refresh()};
   $('spots').onclick=e=>{if(e.target===$('spots')){resetSelection();refresh()}};
   window.addEventListener('keydown',e=>{
+    if(e.key===' '&&e.target.closest?.('a,button'))return;
     if(e.repeat||e.metaKey||e.altKey||e.ctrlKey)return;
     if(e.key==='Escape'){if(dialog)close();else{resetSelection();refresh()}return}
     if(dialog)return;
@@ -319,15 +322,24 @@
   });
   window.addEventListener('boopland:languagechange',()=>{toast();refresh();if(dialog)open(dialog)});
   function leave(){if(s.mode==='run')paused=true;save();prev=0;refresh()}
+  window.addEventListener('blur',leave);
   window.addEventListener('pagehide',leave);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else wake()});
+  window.addEventListener('pageshow',wake);
   function emit(op,...args){
     art.emit(op,...args);
     if(['kill','break','leak'].includes(op))fx(op);
   }
-  let lastPaint=0,dirty=true;
-  new ResizeObserver(()=>{dirty=true}).observe($('map'));
+  let lastPaint=0,dirty=true,scheduled=0,particles=false;
+  function wake(){
+    if(!scheduled&&!document.hidden)scheduled=requestAnimationFrame(frame);
+  }
+  function redraw(){dirty=true;wake()}
+  new ResizeObserver(redraw).observe($('map'));
+  motion.addEventListener?.('change',redraw);
   function frame(now) {
+    scheduled=0;
+    if(document.hidden)return;
     const elapsed=prev?Math.min(.1,(now-prev)/1000):0;prev=now;
     const running=!paused&&!dialog&&!document.hidden;
     if(running&&s.mode==='run') {
@@ -345,12 +357,13 @@
       }
     }
     if(running&&!motion.matches)anim+=elapsed;
-    if(dirty || (running && (s.mode==='run' || now-lastPaint>=40))) {
+    if(dirty || (running && (s.mode==='run' || ((particles||!motion.matches) && now-lastPaint>=40)))) {
       const delta=lastPaint?Math.min(.1,(now-lastPaint)/1000):0;
-      art.draw(s,sel,armed,anim,paused||dialog?0:delta*(speed===3?1.55:1),motion.matches);
+      particles=art.draw(s,sel,armed,anim,paused||dialog?0:delta*(speed===3?1.55:1),motion.matches);
       lastPaint=now;dirty=false;
     }
-    requestAnimationFrame(frame);
+    if(!dialog&&!paused&&(s.mode==='run'||particles||!motion.matches))wake();
+    else prev=0;
   }
   WardArt.icon($('cash').firstElementChild,'coin');WardArt.icon($('hp').firstElementChild,'heart');
   save('init');refresh();if(over())open(s.mode);
@@ -366,5 +379,5 @@
       refresh();
     }catch {}
   });
-  requestAnimationFrame(frame);
+  wake();
 })();

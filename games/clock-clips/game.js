@@ -4274,7 +4274,7 @@ let storage,
   saved = {},
   local = true;
 try {
-  storage = feed?.storage ?? localStorage;
+  storage = window.BooplandPuzzleSaves.series(400);
   saved = JSON.parse(storage.getItem(key) || '{}') ?? {};
 } catch {
   local = false;
@@ -4339,6 +4339,7 @@ function save() {
       key,
       JSON.stringify({ mode: advanced ? 'expert' : 'normal', index, code, stars, progress, bonus }),
     );
+    local = true;
   } catch {
     local = false;
   }
@@ -4362,6 +4363,7 @@ function enter(c, i, reset = false) {
   cue = '';
   view = -1;
   earned = complete() ? score() : 0;
+  window.BooplandPuzzleSaves.restoreStars(id, earned, record.cursor, progress[id], stars, state.alt && bonus);
   save();
   draw();
 }
@@ -4546,7 +4548,8 @@ function mapView() {
     loop(length, k => {
       const i = k + chapter * length,
         u = uid(code, i);
-      return `<button data-index="${i}" aria-current="${index === i}" data-resume="${!!progress[u]?.cursor && !stars[u]}">${i + 1}<small>${stars[u] ? filled(stars[u]) : '·'}</small></button>`;
+      const resume = !stars[u] && window.BooplandPuzzleSaves.canResume(deck[i], progress[u], restore);
+      return `<button data-index="${i}" aria-current="${index === i}" data-resume="${resume}">${i + 1}<small>${stars[u] ? filled(stars[u]) : '·'}</small></button>`;
     }) +
     '</div><div class="tally"><strong>' +
     tally() +
@@ -4575,10 +4578,21 @@ function seriesView() {
     control('main', t('main') + ' · ' + tally(-1))
   );
 }
+// Only a suggested code follows the calendar. Keep typed codes and active packs.
+let suggestToday = false;
+window.BooplandDay?.onChange(() => {
+  if (!dialog.open || popup !== 'series' || !suggestToday) return;
+  padCode = today();
+  el('code').value = packCode(padCode);
+  el('packStars').textContent = tally(padCode);
+});
 function openPanel(which, refresh = false) {
   if (motion) finish();
   if (!refresh && which === 'map') bookPage = Math.floor(index / 15);
-  if (!refresh && which === 'series') padCode = code === -1 ? today() : code;
+  if (!refresh && which === 'series') {
+    suggestToday = code === -1;
+    padCode = suggestToday ? today() : code;
+  }
   popup = which;
   el('headline').textContent =
     (advanced ? t('expertName') + ' · ' : '') + t(which === 'inspect' ? 'review' : which);
@@ -4613,7 +4627,8 @@ function act(a) {
     );
   }
   if (a === 'today' || a === 'shuffle') {
-    padCode = a === 'today' ? today() : (Math.floor(Math.random() * 999) + (padCode || 0) + 1) % 1000;
+    suggestToday = a === 'today';
+    padCode = suggestToday ? today() : (Math.floor(Math.random() * 999) + (padCode || 0) + 1) % 1000;
     openPanel('series', true);
     return;
   }
@@ -4633,6 +4648,7 @@ function act(a) {
 }
 el('detail').addEventListener('input', e => {
   if (e.target.id !== 'code') return;
+  suggestToday = false;
   const raw = e.target.value.trim();
   padCode = /^\d{1,3}$/.test(raw) ? +raw : null;
   el('packStars').textContent = padCode === null ? '—' : tally(padCode);
@@ -4701,9 +4717,14 @@ const start = feed?.pick(levels.length);
 enter(start == null ? saved.code : -1, start ?? saved.index);
 
 let slide = null;
+// Film strips act on pointerup and redraw while moving. Other choices on
+// this SVG (the three portraits) still need their normal tap and click.
+board.addEventListener('touchstart', e => {
+  if (slide && e.touches.length === 1 && e.cancelable) e.preventDefault();
+}, { passive: false });
 board.addEventListener('pointerdown', e => {
   const id = e.target.closest('[data-a]')?.dataset.a;
-  if (!id || !id.startsWith('r') || !e.isPrimary || motion || complete()) return;
+  if (!id || !id.startsWith('r') || !e.isPrimary || e.button !== 0 || motion || complete()) return;
   const i = number(id);
   slide = { i, x: e.clientX, start: state.x[i], pointer: e.pointerId, step: 0 };
   board.setPointerCapture(e.pointerId);
@@ -4726,7 +4747,10 @@ board.addEventListener('pointerup', e => {
     else draw();
   }
 });
-board.addEventListener('pointercancel', () => {
+function cancelSlide(e) {
+  if (!slide || e.pointerId !== slide.pointer || (e.type === 'lostpointercapture' && e.target !== board)) return;
   slide = null;
   draw();
-});
+}
+board.addEventListener('pointercancel', cancelSlide);
+board.addEventListener('lostpointercapture', cancelSlide);

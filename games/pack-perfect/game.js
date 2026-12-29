@@ -39,7 +39,7 @@
   const storageKey='pack-perfect-v1';
   let storage,saved={},limited=false,audio,sound=true;
   try{
-    storage=window.BooplandFeed?.storage??localStorage;
+    storage=window.BooplandFeed?.storage??window.BooplandStorage??localStorage;
     saved=JSON.parse(storage.getItem(storageKey)||'{}')||{};
     sound=saved.sound!==false;
   }catch{limited=true}
@@ -403,18 +403,27 @@
   $('#exit').onclick=dismiss;
   // A fast swipe can suppress the browser's next synthetic click. Accept a
   // stationary touch release and ignore the compatibility click for that tap.
-  let press=null,touchTime=-Infinity;
+  let press=null,handledTouch=null;
   const primary=$('#primary');
   primary.onpointerdown=e=>{
+    handledTouch=null;
     if(e.pointerType==='touch'&&e.isPrimary&&!gesture)press={id:e.pointerId,x:e.clientX,y:e.clientY};
   };
   primary.onpointercancel=()=>{press=null};
+  primary.onpointercancel=e=>{if(press?.id===e.pointerId)press=null};
   primary.onpointerup=e=>{
     if(press?.id!==e.pointerId)return;
-    const {x,y}=press;press=null;touchTime=performance.now();
+    const {x,y}=press;press=null;handledTouch=e.pointerId;
     if(Math.hypot(e.clientX-x,e.clientY-y)<14&&primary.contains(document.elementFromPoint(e.clientX,e.clientY)))confirm();
   };
-  primary.onclick=e=>{if(!e.detail||performance.now()-touchTime>480)confirm()};
+  primary.onclick=e=>{
+    // WebKit reports the compatibility click as a mouse click. A new
+    // pointerdown clears the marker, even when a real mouse follows a tap.
+    if(e.detail&&handledTouch!==null&&(!e.pointerType||e.pointerType==='mouse'||e.pointerId===handledTouch)){
+      handledTouch=null;return;
+    }
+    confirm();
+  };
   $('#undo').onclick=undo;
   $('#hint').onclick=hint;
   $('#levels').onclick=()=>show('levels');
@@ -518,7 +527,7 @@
   window.addEventListener('keydown',e=>{
     if(dialog.open||won||gesture||e.altKey)return;
     const key=e.key.toLowerCase();
-    if(e.ctrlKey||e.metaKey){if(key==='z'){e.preventDefault();undo()}return}
+    if(e.ctrlKey||e.metaKey){if(!e.shiftKey&&key==='z'){e.preventDefault();undo()}return}
     const dirs={arrowright:[1,0],arrowleft:[-1,0],arrowup:[0,-1],arrowdown:[0,1]};
     if(dirs[key]&&hand){
       e.preventDefault();scene.canvas.focus({preventScroll:true});

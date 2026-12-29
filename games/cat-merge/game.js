@@ -1,12 +1,14 @@
 (() => {
   'use strict';
   const extraText = {
-    classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico", "Quay lại cổ điển", "Klasik'e dön", "Kembali ke klasik", "返回經典模式", "Вернуться к классическому", "Torna al classico"],
+    classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico", "Về chế độ cổ điển", "Klasik moda dön", "Kembali ke mode klasik", "返回經典模式", "В классический режим", "Modalità classica"],
     paw: ["猫爪挑战","Paw challenge","肉球チャレンジ","냥발 도전","Défi patte","Pfotenmodus","Reto patita","Desafio da pata", "Thử thách chân mèo", "Pati mücadelesi", "Tantangan cakar", "貓爪挑戰", "Лапки", "Sfida delle zampe di gatto"],
     replay: ["最佳连锁回放","Best chain","連鎖再生","최고 연쇄","Revoir la série","Beste Kette","Ver cadena","Ver sequência", "Chuỗi tốt nhất", "En iyi zincir", "Rantai terbaik", "最佳連鎖回放", "Лучшая цепь", "La migliore catena"],
-    again: ["同序再试","Same drops","同じ順で再挑戦","같은 순서","Même ordre","Gleiche Folge","Mismo orden","Mesma ordem", "Cũng là giọt nước", "Aynı damlalar", "Drop yang sama", "同序再試", "Те же капли", "Le stesse gocce"],
-    charge: ["合到 5 级或一投两合充能","Lv.5 or double merge to charge","Lv.5か1投2合成で充電","5단계 또는 한 번에 두 합체","Niv. 5 ou double fusion","Stufe 5 oder Doppelfusion","Nivel 5 o fusión doble","Nível 5 ou fusão dupla", "Lần thứ 5 hay hợp nhất hai lần để tấn công", "Lv.5 ya da iki kez birleşerek yüklen", "Lv.5 atau double merger untuk mengisi", "合到 5 級或一投兩合充能", "Лв.5 или двойное слияние для зарядки", "Lv.5 o doppia fusione per caricare"],
-    ready: ["瞄准箱中猫，按箭头轻推","Aim at a cat, tap ← →","猫を狙い矢印で押す","조준 후 화살표로 밀기","Visez puis ← →","Zielen, dann ← →","Apunta y pulsa ← →","Mire e toque ← →", "Đánh con mèo, nhấn ← →", "Kediyi hedef al, dokun ← →", "Aim pada kucing, tap ← →", "瞄準箱中貓，按箭頭輕推", "Нацеливаться на кошку, нажмите ← →", "Mirare a un gatto, toccare ← →"]
+    again: ["同序再试","Same order","同じ順で再挑戦","같은 순서","Même ordre","Gleiche Folge","Mismo orden","Mesma ordem","Thử cùng thứ tự","Aynı sırayla","Ulangi urutan","同序再試","Тот же порядок","Stesso ordine"],
+    charge: ["初次合到 5 级或一投两合充能","First Lv. 5 or two merges in one drop","初のLv.5か1投2合成で充電","첫 5단계 또는 한 번에 두 합체","Premier niv. 5 ou double fusion","Erste Stufe 5 oder Doppelfusion","Primer nivel 5 o fusión doble","Primeiro nível 5 ou fusão dupla","Lần đầu lên cấp 5 hoặc ghép đôi hai lần","İlk seviye 5 veya tek atışta iki birleşme","Level 5 pertama atau dua gabungan","首次合到 5 級或一投兩合充能","Первый ур. 5 или два слияния","Primo livello 5 o doppia fusione"],
+    recharge: ["一投两合，再充猫爪","Two merges in one drop to recharge","1投2合成で再充電","한 번에 두 합체로 충전","Deux fusions en un lancer","Zwei Fusionen pro Wurf","Dos fusiones en un tiro","Duas fusões num lance","Ghép 2 lần trong 1 lượt để sạc","Tek atışta iki birleşmeyle doldur","Isi lagi dengan 2 gabungan sekali jatuh","一投兩合，再充貓爪","Два слияния за бросок","Due fusioni in un lancio"],
+    ready: ["瞄准猫咪，点 ← → 或按 A / D","Aim, tap ← → or press A / D","狙って ← → をタップ、または A / D","조준 후 ← → 터치 또는 A / D","Vise, touche ← → ou tape A / D","Zielen, ← → antippen oder A / D","Apunta, toca ← → o pulsa A / D","Mire, toque ← → ou use A / D","Ngắm, chạm ← → hoặc nhấn A / D","Nişan al, ← → düğmesi veya A / D","Bidik, ketuk ← → atau tekan A / D","瞄準貓咪，點 ← → 或按 A / D","Целься, нажми ← → или A / D","Mira, tocca ← → o premi A / D"],
+    pawHelp: ["首次合成 5 级猫，或一投合成两次，可获得一次推力，最多存一次。瞄准箱里最上面的猫，点左右猫爪按钮或按 A / D。触屏充能后在箱内滑动只瞄准，想投猫请在画布上方四分之一松手，或点投放按钮。","Earn one push on your first level 5 cat or two merges in a single drop. Store one at a time. Aim at the top cat in a column and tap the paw arrows or press A / D. While charged, touch the pile to aim. Release in the top quarter or use Drop to add a cat.","初めてレベル5を作るか、1投で2回合成すると、1回分の力がたまります。列の一番上の猫を狙い、矢印ボタンか A / D で押します。充電中のタッチ操作は箱の中で狙いを定め、画面上部4分の1で離すか投下ボタンで落とします。","첫 5단계 고양이를 만들거나 한 번에 두 번 합치면 밀기 1회가 충전돼요. 최대 1회까지 모을 수 있어요. 맨 위 고양이를 조준해 화살표 버튼이나 A / D로 미세요. 충전 중에는 상자 안을 터치해 조준하고 위쪽 1/4에서 손을 떼거나 놓기 버튼을 누르세요.","Le premier chat de niveau 5 ou deux fusions en un lancer donnent une poussée. Tu peux en garder une seule. Vise le chat du haut et touche les flèches ou tape A / D. Avec une charge, touche la pile pour viser. Relâche dans le quart supérieur ou utilise le bouton pour lâcher un chat.","Bei der ersten Katze auf Stufe 5 oder zwei Fusionen in einem Wurf erhältst du einen Schubs. Du kannst nur einen speichern. Ziele auf die oberste Katze einer Spalte und tippe auf die Pfeile oder drücke A / D. Mit Ladung zielst du per Touch im Karton. Lass im oberen Viertel los oder nutze den Abwurfknopf.","El primer gato de nivel 5 o dos fusiones en un tiro dan un empujón. Solo puedes guardar uno. Apunta al gato superior y toca las flechas o pulsa A / D. Con carga, toca la pila para apuntar. Suelta en el cuarto superior o usa el botón para soltar un gato.","O primeiro gato de nível 5 ou duas fusões no mesmo lance dão um empurrão. Só cabe uma carga. Mire no gato de cima e toque nas setas ou use A / D. Com carga, toque na pilha para mirar. Solte no quarto superior ou use o botão de soltar.","Lần đầu ghép được mèo cấp 5 hoặc ghép hai lần trong một lượt thả sẽ sạc một lần đẩy. Chỉ giữ được một lần. Nhắm mèo trên cùng, chạm nút mũi tên hoặc nhấn A / D. Khi đã sạc, chạm trong thùng chỉ để ngắm. Nhấc tay ở 1/4 phía trên hoặc dùng nút thả mèo.","İlk kez 5. seviyeye ulaşınca veya tek atışta iki birleşme yapınca bir itme hakkı kazanırsın. En fazla bir hak saklanır. En üstteki kediyi hedefle, ok düğmelerine dokun veya A / D tuşlarına bas. Hak varken kutuda dokunarak nişan al. Kedi bırakmak için üst çeyrekte parmağını kaldır veya bırakma düğmesine bas.","Dapatkan satu dorongan saat pertama mencapai level 5 atau dua kali menggabungkan dalam satu jatuhan. Hanya satu yang bisa disimpan. Bidik kucing teratas, ketuk tombol panah atau tekan A / D. Saat terisi, sentuh tumpukan untuk membidik. Lepas di seperempat teratas atau gunakan tombol jatuhkan untuk menambah kucing.","首次合成 5 級貓，或一投合成兩次，可獲得一次推力，最多存一次。瞄準箱裡最上面的貓，點左右貓爪按鈕或按 A / D。觸控充能後在箱內滑動只瞄準，想投貓請在畫布上方四分之一放手，或點投放按鈕。","Первая кошка 5-го уровня или два слияния за бросок дают один толчок. Можно хранить только один. Наведи на верхнюю кошку в столбце и нажми кнопку со стрелкой или клавишу A / D. При заряде касание стопки лишь наводит прицел. Отпусти палец в верхней четверти поля или нажми кнопку сброса.","Il primo gatto di livello 5 o due fusioni in un lancio danno una spinta. Puoi conservarne solo una. Mira al gatto in cima alla colonna e tocca le frecce o premi A / D. Con una carica, tocca la pila per mirare. Rilascia nel quarto superiore o usa il pulsante per far cadere un gatto."]
   };
   BooplandI18n.register('cat-mergePlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
     [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
@@ -19,14 +21,27 @@
   const game = E.createGame(), keys = new Set(), growth = [];
   let pawMode=false,seed=0,clip=null,frames=[],highlight=[],longest=0,until=0,lastSnap=-1;
   const bestKey=()=>pawMode?'boopland-cat-merge-paw-best':'boopland-cat-merge-best';
+  const pendingScores = new Map();
   let best = readBest(), startBest = best, sound = read('boopland-cat-merge-sound') === 'on';
   let audio = null, aim = E.WIDTH / 2, pointer = null, raf = 0, last = 0, clock = 0;
   let particles = [], rings = [], labels = [], feedback = null, feedbackTime = 0;
   let uiSignature = '', scale = 1, pixelRatio = 1;
 
-  function read(key) { try { return localStorage.getItem(key); } catch { return null; } }
-  function write(key, value) { try { localStorage.setItem(key, String(value)); } catch { /* Play works without storage. */ } }
-  function readBest() { const n = Number(read(bestKey())); return Number.isSafeInteger(n) && n >= 0 ? n : 0; }
+  function read(key) { try { return (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key); } catch { return null; } }
+  function write(key, value) {
+    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key, String(value)); return true; }
+    catch { return false; }
+  }
+  function readBest() {
+    const n = Number(read(bestKey()));
+    return Math.max(pendingScores.get(bestKey()) || 0, Number.isSafeInteger(n) && n >= 0 ? n : 0);
+  }
+  function saveBest() {
+    const key = bestKey();
+    best = Math.max(best, readBest());
+    if (write(key, best)) pendingScores.delete(key);
+    else pendingScores.set(key, best);
+  }
   function setText(id, value) { const text = String(value); if ($(id).textContent !== text) $(id).textContent = text; }
 
   function unlockAudio() {
@@ -93,7 +108,7 @@
       item.setAttribute('aria-label', label); item.title = label;
     });
     $('overlay').hidden = mode === 'playing'||!!clip;
-    $('end-clip').hidden=!clip;setText('end-clip',t('pause')+' ×');
+    $('end-clip').hidden=!clip;setText('end-clip',t('close')+' ×');
     $('replay').hidden=!highlight.length||mode==='playing';
     $('repeat').hidden=mode!=='over';
     $('paw-start').hidden=mode==='paused';
@@ -110,14 +125,18 @@
     $('sound').setAttribute('aria-label', t(sound ? 'soundOff' : 'soundOn'));
     $('sound').setAttribute('aria-pressed', String(sound));
     $('sound-wave').setAttribute('d', sound ? 'M16 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14' : 'm16 9 6 6m0-6-6 6');
-    setText('drop-label', t({ ready: 'start', playing: 'drop', paused: 'resume', over: 'again' }[mode]));
+    setText('drop-label', clip ? t('close') : t({ ready: 'start', playing: 'drop', paused: 'resume', over: 'again' }[mode]));
     $('drop').disabled = mode === 'playing' && cooling;
     const hint = mode === 'playing' ? warning ? 'danger' : cooling ? 'cooldown' : 'playingHint' : { ready: 'readyHint', paused: 'pausedHint', over: 'overHint' }[mode];
     setText('status', t(hint, { seconds: warning }));
-    if(pawMode&&mode==='playing'&&!warning)setText('status',game.charge?plus('ready'):plus('charge'));
+    if (clip) setText('status', plus('replay')+' ×'+longest);
+    else if (pawMode && mode === 'playing' && !warning) {
+      setText('status', plus(game.charge ? 'ready' : game.unlockedPaw ? 'recharge' : 'charge'));
+    }
     $('stage').classList.toggle('is-danger', warning > 0);
     setText('overlay-title', t({ ready: 'name', paused: 'paused', over: 'over', playing: 'name' }[mode]));
-    setText('overlay-copy', t(mode === 'ready' ? 'intro' : mode === 'paused' ? 'pauseCopy' : game.score > startBest ? 'newBest' : 'overCopy'));
+    const copy = t(mode === 'ready' ? 'intro' : mode === 'paused' ? 'pauseCopy' : game.score > startBest ? 'newBest' : 'overCopy');
+    setText('overlay-copy', pendingScores.has(bestKey()) ? copy + ' · ' + BooplandI18n.t('common.sessionOnly') : copy);
     setText('overlay-action-label', t(mode === 'paused' ? 'resume' : mode === 'over' ? 'again' : 'start'));
     $('overlay-kicker').hidden = mode !== 'ready';
     $('welcome-cat').hidden = mode !== 'ready';
@@ -151,12 +170,17 @@
       longest=game.bestCombo;highlight=frames.slice();until=game.time+.7;
     }else if(game.time<until)highlight.push(frames.at(-1));
   }
-  function stopClip(){clip=null;updateUI(true);render();}
+  function stopClip(){
+    const returnFocus = document.activeElement === $('end-clip');
+    clip=null;updateUI(true);render();
+    if (returnFocus) $('replay').focus({preventScroll:true});
+  }
   function start(repeat=false) {
     if(repeat!==true)seed=Math.floor(Math.random()*4294967296);
     let value=seed;
     game.random=()=>((value=(Math.imul(value,1664525)+1013904223)>>>0)/4294967296);
     clip=null;frames=[];highlight=[];longest=0;until=0;lastSnap=-1;
+    if (pendingScores.has(bestKey())) saveBest();
     unlockAudio(); best = Math.max(best, readBest()); startBest = best; E.start(game);
     game.paws=pawMode;game.charge=0;game.unlockedPaw=false;game.dropMerges=0;
     aim = E.WIDTH / 2; pointer = null; keys.clear(); particles = []; rings = []; labels = [];
@@ -170,6 +194,7 @@
   function resume() {
     if(clip){stopClip();return;}
     if ($('help-dialog').open || !E.resume(game)) return;
+    if (pendingScores.has(bestKey())) saveBest();
     unlockAudio(); updateUI(true); canvas.focus({ preventScroll: true }); wake();
   }
   function place() {
@@ -200,7 +225,7 @@
             particles.push({ x: event.x, y: event.y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 40, age: 0, color: A.colors[event.level] });
           }
         }
-        if (game.score > best) { best = game.score; write(bestKey(), best); }
+        if (game.score > best) { best = game.score; saveBest(); }
       }
       if (event.type === 'over') {
         keys.clear(); pointer = null; tone('over'); updateUI(true); $('overlay-action').focus({ preventScroll: true });
@@ -352,6 +377,7 @@
 
   function frame(now) {
     raf = 0;
+    if (document.hidden || $('help-dialog').open) return;
     const dt = Math.min(.05, Math.max(0,(now-last)/1000)); last = now;
     if(clip){
       clip.elapsed+=dt;
@@ -381,7 +407,7 @@
     aim = E.aimX(game,(event.clientX-rect.left) / Math.max(1,rect.width) * E.WIDTH);
   }
   canvas.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0 || game.mode !== 'playing') return;
+    if (!event.isPrimary || pointer !== null || event.button !== 0 || game.mode !== 'playing') return;
     event.preventDefault(); pointer = event.pointerId; point(event);
     canvas.setPointerCapture(event.pointerId); canvas.focus({ preventScroll:true });
   });
@@ -397,11 +423,12 @@
     if (game.charge && event.pointerType !== 'mouse' && event.clientY > rect.top + rect.height * .25) return;
     place();
   });
-  canvas.addEventListener('pointercancel', () => { pointer = null; });
-  canvas.addEventListener('lostpointercapture', () => { pointer = null; });
+  function releasePointer(event) { if (pointer === event.pointerId) pointer = null; }
+  canvas.addEventListener('pointercancel', releasePointer);
+  canvas.addEventListener('lostpointercapture', releasePointer);
   $('paw-start').onclick=()=>{pawMode=!pawMode;best=readBest();start();};
   $('repeat').onclick=()=>start(true);
-  $('replay').onclick=()=>{clip={elapsed:0};updateUI(true);wake();};
+  $('replay').onclick=()=>{clip={elapsed:0};updateUI(true);$('end-clip').focus({preventScroll:true});wake();};
   $('end-clip').onclick=stopClip;
   function push(direction){
     if(!E.nudge(game,aim,direction)){setText('status',plus('ready'));return;}
@@ -417,11 +444,11 @@
     updateUI(true);
   });
   $('help').addEventListener('click',()=>{pause();$('help-dialog').showModal();});
-  $('help-dialog').addEventListener('close',()=>$('help').focus({preventScroll:true}));
+  $('help-dialog').addEventListener('close',()=>{ $('help').focus({preventScroll:true}); wake(); });
   document.addEventListener('keydown',event=>{
     if($('help-dialog').open||event.ctrlKey||event.altKey||event.metaKey||event.target.closest('input,select,textarea'))return;
     if(clip){if(event.key==='Escape')stopClip();return;}
-    if(game.charge&&!event.repeat&&['KeyA','KeyD'].includes(event.code)){push(event.code==='KeyA'?-1:1);return;}
+    if(game.mode==='playing'&&game.charge&&!event.repeat&&['KeyA','KeyD'].includes(event.code)){push(event.code==='KeyA'?-1:1);return;}
     if(event.code==='ArrowLeft'||event.code==='ArrowRight'){
       if(game.mode==='playing'&&!event.target.closest('button,a')){event.preventDefault();keys.add(event.code);}return;
     }

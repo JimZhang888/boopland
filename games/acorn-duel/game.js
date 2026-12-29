@@ -25,10 +25,26 @@
   const boardAt = (game, moves = game.moves) => E.position(game.piles, game.start, moves);
 
   let unavailable = false;
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    merge(next, other, before) {
+      const cleared = Array.isArray(other.wins) ? other.wins.filter(i => typeof i === 'string' && inBook(i)) : [];
+      next.wins = [...new Set([...cleared, ...next.wins])];
+      if (/^\d{8}$/.test(other.dailyWin) && (!next.dailyWin || other.dailyWin > next.dailyWin))
+        next.dailyWin = other.dailyWin;
+      for (const [k,v] of Object.entries(other.slots || {})) {
+        if (k === 'daily' && next.slots.daily && next.slots.daily.date !== v?.date) {
+          if (v?.date === today() && Array.isArray(v.moves) && Array.isArray(v.piles)) next.slots.daily = v;
+          continue;
+        }
+        if ((inBook(k) || ['bot','duo','daily'].includes(k)) &&
+            JSON.stringify(next.slots[k]) === JSON.stringify(before.slots?.[k])) next.slots[k] = v;
+      }
+    }
+  });
   function load() {
     const data = {slots:{}, wins:[], sound:true, active:'p0'};
     try {
-      const file = JSON.parse((feed?.storage ?? localStorage).getItem(key));
+      const file = JSON.parse(tabSave.getItem(key));
       if (!file || typeof file !== 'object') return data;
       data.sound = file.sound !== false;
       if (Array.isArray(file.wins)) data.wins = [...new Set(file.wins.filter(id => typeof id === 'string' && inBook(id)))];
@@ -51,8 +67,8 @@
     return data;
   }
   const data = load();
-  const save = () => {
-    try { (feed?.storage ?? localStorage).setItem(key, JSON.stringify(data)); }
+  const save = (setting) => {
+    try { tabSave.setItem(key, JSON.stringify(data), setting); unavailable = false; }
     catch { unavailable = true; }
   };
   const newGame = (id, n, skill = 2) => {
@@ -338,7 +354,8 @@
     refresh();
   }
   function openSlot(nextId) {
-    const saved = data.slots[nextId];
+    const saved = nextId === 'daily' && data.slots.daily?.date !== today()
+      ? load().slots.daily : data.slots[nextId];
     const resume = saved && (nextId !== 'daily' || saved.date === today()) && boardAt(saved).options.length;
     update(nextId, resume ? saved : newGame(nextId));
   }
@@ -362,7 +379,7 @@
     data.sound = !data.sound;
     if (data.sound) { enableSound(); tap(670); }
     else audio?.suspend().catch(()=>{});
-    save();
+    save('sound');
     paint();
   };
   grid.addEventListener('click',e => {
@@ -483,9 +500,9 @@
           if(done) btn.innerHTML += icon('check');
           btn.setAttribute('aria-label',t('book')+' '+(j+1)+' · '+(3+Math.floor(j/8))+'×'+(3+Math.floor(j/8))+(done?' · '+t('win'):'')+(pending?' · '+t('resume'):''));
         }
-        const clock = button(contents,t('daily')+' · '+dateLabel(today()),'',()=>openSlot('daily'));
+        const clock = button(contents,'','',()=>openSlot('daily'));
         clock.id = 'daily';
-        if(data.dailyWin === today()) clock.innerHTML += icon('check');
+        dailyEntry(clock);
       } else {
         part('p','',t('size'));
         group('size',['3 × 3','4 × 4','5 × 5'],size-3,i=>size=i+3);
@@ -512,9 +529,15 @@
     size = state.n;
     fillSheet();
     sheet.showModal();
-    sheet.scrollTop = 0;
+    contents.scrollTop = 0;
   }
   $('#help').onclick = () => showSheet('help');
+  function dailyEntry(clock) {
+    if (!clock) return;
+    clock.textContent = t('daily')+' · '+dateLabel(today());
+    if (data.dailyWin === today()) clock.insertAdjacentHTML('beforeend',icon('check'));
+  }
+  window.BooplandDay?.onChange(() => dailyEntry($('#daily')));
   $('#modes').onclick = () => showSheet('modes');
   $('#reset').onclick = () => over || !game.moves.length ? rewind(0) : showSheet('reset');
   $('#dismiss').onclick = () => sheet.close();
@@ -535,6 +558,8 @@
   }
   window.addEventListener('boopland:languagechange',() => { paint(); if(sheet.open) fillSheet(); });
   document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
+  window.addEventListener('blur',pause);
+  window.addEventListener('focus',resume);
   window.addEventListener('pagehide',pause);
   window.addEventListener('pageshow',e => { if (e.persisted) resume(); });
   commit();

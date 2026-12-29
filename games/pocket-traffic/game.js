@@ -3,8 +3,8 @@
   const extraText = {
     classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico", "Quay lại cổ điển", "Klasik'e dön", "Kembali ke klasik", "返回經典模式", "Вернуться к классическому", "Torna al classico"],
     workshop: ["维修限行","Repair zone","修理中の車","수리 구역","En réparation","Werkstatt","En reparación","Em manutenção", "Khu vực sửa chữa", "Tamir bölgesi", "Zona perbaikan", "維修限行", "Ремонтная зона", "Zona di riparazione"],
-    stuck: ["{id} 车维修中，不能移动","Car {id} is out of service","{id} は修理中で動かせません","{id} 차량 수리 중 · 이동 불가","Voiture {id} immobilisée","Auto {id} ist gesperrt","Vehículo {id} inmovilizado","Carro {id} imobilizado", "Xe {id} đã ngừng hoạt động", "{id} numaralı araç hizmet dışı", "Mobil {id} tidak bisa digunakan", "{id} 車維修中，不能移動", "Вагон {id} не эксплуатируется", "Auto {id} è fuori servizio"],
-    note: ["带 × 的车不能动。两种模式独立存档。","Cars marked × stay put. Separate saves.","×の車は動かせません。進行は別々に保存。","× 차량은 고정됩니다. 모드별 저장.","Les voitures × sont fixes. Sauvegardes séparées.","Autos mit × stehen fest. Getrennte Spielstände.","Los coches con × no se mueven. Guardado independiente.","Carros com × não se movem. Progresso separado.", "Xe có dấu x ở lại. Để riêng.", "X işareti olan arabalar dursun. Farklı kaydetme.", "Mobil yang ditandai × tetap ditempatkan. Memisahkan simpanan.", "帶 × 的車不能動。兩種模式獨立存檔。", "Автомобили, отмеченные ×, остаются на месте». Раздельные сохранения.", "Le auto contrassegnate con × rimangono in piedi. Salvataggi separati."]
+    stuck: ["{id} 车维修中，不能移动","Car {id} is out of service","{id} は修理中で動かせません","{id} 차량 수리 중 · 이동 불가","Voiture {id} immobilisée","Auto {id} ist gesperrt","Vehículo {id} inmovilizado","Carro {id} imobilizado", "Xe {id} đang sửa, không thể di chuyển", "{id} aracı tamirde, hareket edemez", "Mobil {id} sedang diperbaiki dan tak bisa bergerak", "{id} 車維修中，不能移動", "Машина {id} в ремонте и не двигается", "Auto {id} in riparazione, non si muove"],
+    note: ["带 × 的车不能动。两种模式独立存档。","Cars marked × stay put. Separate saves.","×の車は動かせません。進行は別々に保存。","× 차량은 고정됩니다. 모드별 저장.","Les voitures × sont fixes. Sauvegardes séparées.","Autos mit × stehen fest. Getrennte Spielstände.","Los coches con × no se mueven. Guardado independiente.","Carros com × não se movem. Progresso separado.", "Xe có dấu × không thể đi. Hai chế độ lưu riêng.", "× işaretli araçlar hareket etmez. İki mod ayrı kaydedilir.", "Mobil bertanda × tak bisa bergerak. Kedua mode disimpan terpisah.", "帶 × 的車不能動。兩種模式獨立存檔。", "Машины со знаком × неподвижны. У каждого режима своё сохранение.", "Le auto contrassegnate con × sono ferme. Le due modalità si salvano separatamente."]
   };
   BooplandI18n.register('pocket-trafficPlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
     [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
@@ -12,30 +12,39 @@
 
   const E=window.PocketTraffic, classic=window.PocketTrafficLevels, Save=window.PocketTrafficSave, I=window.BooplandI18n;
   const $=id=>document.getElementById(id), t=(key,values)=>I.t(`pocketTraffic.${key}`,values);
-  let storage; try { storage=(window.BooplandFeed?.storage ?? window.localStorage); } catch { storage=null; }
+  if (!window.BooplandBook || !window.BooplandProgress) return;
+  const storage = window.BooplandBook({
+    groups: [['current', 'levelId', 'trail', 'checkpoint']], records: { records: 'min' }
+  });
   // Each workshop has a different shortest path and its own replay history.
   const repairs = [[1,"B",8],[1,"F",8],[11,"H",15],[18,"A",15],[18,"K",15],[18,"D",15],[19,"E",18],[39,"E",25],[54,"E",26],[42,"A",27],[50,"A",28],[36,"E",29],[36,"K",29],[62,"E",31],[62,"J",32]].map(([index,fixed,optimal],i) => ({
     vehicles:classic[index].vehicles, chapter:classic[index].chapter, id:'repair-'+i, fixed, optimal
   }));
   let levels=classic;
-  try { if(storage.getItem(Save.KEY+'-mode')==='repair') levels=repairs; } catch {}
+  try { if((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(Save.KEY+'-mode')==='repair') levels=repairs; } catch {}
   const books=new Map();
-  function readBook(){
+  function readBook(refresh=false){
     if(!books.has(levels)){
       const book=levels===classic ? storage : {
         getItem:key=>storage.getItem(key+'-repair'),
         setItem:(key,data)=>storage.setItem(key+'-repair',data)
       };
       books.set(levels,{...Save.read(book,levels),book});
+    }else if(refresh && !window.BooplandFeed){
+      const entry=books.get(levels);
+      if(entry.available){
+        const latest=Save.read(entry.book,levels);
+        if(latest.available)entry.progress=latest.progress;
+      }
     }
     return books.get(levels);
   }
   function switchBook(){
     persist(); closeDialog(); cancelHint(); drag=selected=previewTo=null;
     levels=levels===classic?repairs:classic;
-    try {storage.setItem(Save.KEY+'-mode', levels===classic?'classic':'repair');} catch {}
-    progress=readBook().progress; levelFilter='all';
-    say('welcome'); buildCars(); persist(); resizeBoard(); render();
+    try {(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(Save.KEY+'-mode', levels===classic?'classic':'repair');} catch {}
+    progress=readBook(true).progress; levelFilter='all';
+    say(progress.session.trail.length?'resumed':'welcome'); buildCars(); persist(); resizeBoard(); render();
   }
   const loaded=readBook();
   let progress=loaded.progress, storageAvailable=loaded.available;
@@ -43,7 +52,7 @@
     progress.current = window.BooplandFeed.pick(classic.length);
     progress.session = E.newSession(classic[progress.current]);
   }
-  let selected=null, previewTo=null, hintAction=null, searchToken=0, searching=false, drag=null, suppressClickUntil=0;
+  let selected=null, previewTo=null, hintAction=null, searchToken=0, searching=false, drag=null, handledPointer=null;
   let message={key:progress.recovered?'recovered':progress.session.trail.length?'resumed':'welcome',values:{}};
   let dialogView=null;
   let levelFilter='all', routeResult=null;
@@ -53,7 +62,11 @@
   const count=a=>Math.abs(a.dx||a.dy);
   const actionValues=a=>({name:carName(a.id),direction:t(direction(a)),count:count(a)});
   function say(key,values={}) { message={key,values}; $('status').textContent=t(key,values); }
-  function persist() { storageAvailable=Save.write(readBook().book,progress,levels); $('save-status').textContent=window.BooplandFeed?.saveNote ?? t(storageAvailable?'saved':'saveOff'); }
+  function persist() {
+    const entry=readBook();
+    storageAvailable=entry.available=Save.write(entry.book,progress,levels);
+    $('save-status').textContent=window.BooplandFeed?.saveNote ?? t(storageAvailable?'saved':'saveOff');
+  }
   function cancelHint() { searchToken++; searching=false; hintAction=null; }
   function selectedIndex() { return level().vehicles.findIndex(v=>v.id===selected); }
   function selectedAction() {
@@ -82,7 +95,10 @@
       const label=document.createElement('span'); label.className='car-label'; label.textContent=v.id; label.setAttribute('aria-hidden','true');
       node.append(label);
       node.addEventListener('focus',()=>{if(selected!==v.id&&!E.won(level(),session().positions))select(v.id);});
-      node.addEventListener('click',()=>{if(performance.now()>suppressClickUntil)select(v.id);});
+      node.addEventListener('click',event=>{
+        if (event.detail && handledPointer !== null && (!event.pointerId || event.pointerId === handledPointer || event.pointerType === 'mouse' || event.sourceCapabilities?.firesTouchEvents)) { handledPointer = null; return; }
+        select(v.id);
+      });
       node.addEventListener('pointerdown',event=>startDrag(event,v.id));
       node.addEventListener('pointermove',dragMove);
       node.addEventListener('pointerup',endDrag);
@@ -209,6 +225,7 @@
     setTimeout(tick,20);
   }
   function startDrag(event,id) {
+    handledPointer=null;
     if(E.won(level(),session().positions)||(event.pointerType==='mouse'&&event.button!==0))return;
     if(drag)return;
     select(id,false,true);
@@ -234,7 +251,7 @@
     const moved=drag.moved, action=selectedAction();
     drag=null;
     if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);
-    suppressClickUntil=performance.now()+200;
+    handledPointer=event.pointerId;
     if(moved&&action)apply(action);
     else {previewTo=null;say(moved?'blocked':'selectHelp');render();}
   }
@@ -277,7 +294,7 @@
       $('dialog-title').textContent=t('helpTitle');
       const body=element('div',undefined,'help-body');
       [['goalTitle','ruleGoal','ruleAxis','ruleMoves'],['controlsTitle','touchHelp','keyboardHelp'],['scoreTitle','scoreHelp'],['saveTitle','saveHelp']].forEach(group=>{
-        body.append(element('h3',t(group[0])));group.slice(1).forEach(key=>body.append(element('p',t(key))));
+        body.append(element('h3',t(group[0])));group.slice(1).forEach(key=>body.append(element('p',t(key,{ total:levels.length }))));
       });content.append(body);
     }else if(view==='route'){
       $('dialog-title').textContent=t('routeTitle');
@@ -331,13 +348,16 @@
       content.append(element('p',t('levelNote'),'level-overview'));
     }else if(view==='win'){
       const allDone=Object.keys(progress.records).length===levels.length, earned=E.stars(session().trail.length,level().optimal);
-      $('dialog-title').textContent=t(allDone?'allDone':'victory');
+      $('dialog-title').textContent=t(allDone?'allDone':'victory',{total:levels.length});
       const card=element('div',undefined,'win-card'), stars=element('div',undefined,'win-stars');
       stars.setAttribute('role','img');stars.setAttribute('aria-label',t('starsLabel',{stars:earned}));
       stars.append(element('span','★'.repeat(earned)),element('span','☆'.repeat(3-earned),'empty'));
       [...stars.children].forEach(n=>n.setAttribute('aria-hidden','true'));
       card.append(stars,element('h3',t(`rating${earned}`)),element('p',t('winDetail',{level:progress.current+1,moves:session().trail.length,optimal:level().optimal})));
-      if(allDone)card.append(element('p',t('allDoneNote')));
+      if(allDone){
+        const stars=totalStars(), max=levels.length*3;
+        card.append(element('p',t(stars===max?'starsTotal':'allDoneNote',{stars,max})));
+      }
       const actions=element('div',undefined,'win-buttons');
       if(progress.current<levels.length-1)actions.append(button(t('next'),()=>loadLevel(progress.current+1),'primary'));
       else actions.append(button(t('levels'),()=>openDialog('levels'),'primary'));
@@ -348,7 +368,7 @@
     cancelHint();previewTo=null;dialogView=view;
     if(view==='route')analyzeRoute();
     render();fillDialog(view);
-    if(!$('dialog').open)$('dialog').showModal();
+    if(!$('dialog').open)$('dialog').showModal();if(view==='help')$('dialog-content').scrollTop=0;
     if(view==='levels'&&progress.current>8)requestAnimationFrame(()=>{
       if(dialogView==='levels')$('dialog-content').querySelector('.level-button.current')?.scrollIntoView({block:'nearest'});
     });

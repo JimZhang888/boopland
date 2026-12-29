@@ -4,6 +4,20 @@
   const $=id=>document.getElementById(id);
   const dialog=document.querySelector('dialog'),dial=$('dial'),canvas=dial.querySelector('canvas');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    merge(next,other){
+      if(!Array.isArray(other.best))return;
+      for(let i=0;i<total;i++){
+        const path=other.best[i];
+        if(!Array.isArray(path)||path.length>maxMoves)continue;
+        if(next.best[i]&&next.best[i].length<=path.length)continue;
+        const all=replay(Trails[i],path);
+        if(all.length!==path.length+1||!E.won(all.at(-1)))continue;
+        next.best[i]=path;
+      }
+    }
+  });
   const storage='boopland:shadow-path:1',maxMoves=2048;
   const tally=n=>n.toString(2).split('1').length-1;
   const total=Trails.length,par=Trails.map(l=>E.solve(l).length);
@@ -22,13 +36,12 @@
   }
   function restore(){
     let data;
-    try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storage))}catch{}
+    try{data=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(storage))}catch{}
     if(!data||typeof data!=='object')return;
     if(Array.isArray(data.best)){
-      for(const l of Trails){
-        const path=data.best[best.length],all=replay(l,path);
-        if(!all.length||all.length!==path.length+1||!E.won(all.at(-1)))break;
-        best.push(path);
+      for(const [i,l] of Trails.entries()){
+        const path=data.best[i],all=replay(l,path);
+        if(all.length&&all.length===path.length+1&&E.won(all.at(-1)))best[i]=path;
       }
     }
     if(Number.isInteger(data.index)&&data.index>=0&&data.index<total&&data.index<=best.length){
@@ -38,7 +51,7 @@
     }else index=Math.min(total-1,best.length);
   }
   function save(){
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(storage,JSON.stringify({best,index,path:history}));stored=true}
+    try{(window.BooplandFeed?.storage ?? localProgress).setItem(storage,JSON.stringify({best,index,path:history}));stored=true}
     catch{stored=false}
   }
   function size(){
@@ -260,7 +273,7 @@
     }
     if(!dialog.open)dialog.showModal();
     dialog.scrollTop=0;
-    (options.querySelector('.primary')||$('dismiss')).focus({preventScroll:true});
+    (name==='help'?$('dismiss'):options.querySelector('.primary')||$('dismiss')).focus({preventScroll:true});
   }
   function dismiss(){
     if(mode==='win'||mode==='lost')return;

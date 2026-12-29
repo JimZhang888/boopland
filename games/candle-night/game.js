@@ -12,9 +12,25 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const sheet = $('sheet'), panel = $('content');
   const saveKey = 'boopland:candle-night:v1';
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    merge(next, other, before) {
+      for (const key of ['records','bonus']) {
+        next[key].forEach((r,i) => {
+          const prev = before[key]?.[i];
+          const saved = loadRecord(other[key]?.[i], key === 'records' ? levels[i][2] : detours[i][3]);
+          if (r.path === (prev?.path || '') && r.assisted === !!prev?.assisted) {
+            r.path = saved.path;
+            r.assisted = saved.assisted;
+          }
+          if (saved.best) r.best = Math.min(r.best || Infinity,saved.best);
+          r.star ||= saved.star;
+        });
+      }
+    }
+  });
   let saved, store;
   try {
-    store = window.BooplandFeed?.storage ?? localStorage;
+    store = tabSave;
     saved = JSON.parse(store.getItem(saveKey));
   } catch { /* The game also runs without storage. */ }
   const validLevel = i => Number.isInteger(i) && !!levels[i];
@@ -286,24 +302,29 @@
     if (d<0) {bump(cell);msg('adjacent',{},true);}
     else move(d);
   });
-  let finger=null;
+  let finger=null, swipeId=null;
   $('board').addEventListener('pointerdown',e=>{
     if (!e.isPrimary || e.button!==0) return;
-    blockClickUntil=0;
+    swipeId=null;
     finger={id:e.pointerId,x:e.clientX,y:e.clientY};
   });
-  $('board').addEventListener('pointercancel',()=>{finger=null;});
+  $('board').addEventListener('pointercancel',e=>{
+    if (finger?.id===e.pointerId) finger=null;
+  });
   $('board').addEventListener('pointerup',e=>{
     if (!finger || e.pointerId!==finger.id) return;
     const dx=e.clientX-finger.x, dy=e.clientY-finger.y;
     finger=null;
     if (Math.max(Math.abs(dx),Math.abs(dy))<Math.max(19,unit*.37)) return;
-    blockClickUntil=performance.now()+120;
+    swipeId=e.pointerId;
     move(Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0);
   });
-  let blockClickUntil=0;
   $('board').addEventListener('click',e=>{
-    if (performance.now()<blockClickUntil) e.stopPropagation();
+    // A delayed click on the starting tile would spend a second step going back.
+    if (swipeId!==null && e.detail && (!e.pointerId || e.pointerId===swipeId || e.sourceCapabilities?.firesTouchEvents)) {
+      swipeId=null;
+      e.stopPropagation();
+    }
   },true);
 
   $('restart').onclick=restart;
@@ -342,7 +363,7 @@
     focusDefault();
   }
   function focusDefault() {
-    const focus=panel.querySelector('.primary,.current')||panel.querySelector('[data-level],[data-branch]');
+    const focus=dialog==='help'?$('close'):panel.querySelector('.primary,.current')||panel.querySelector('[data-level],[data-branch]');
     if (focus) focus.focus({preventScroll:true});
     sheet.scrollTop=0;
   }

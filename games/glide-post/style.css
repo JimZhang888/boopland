@@ -216,13 +216,13 @@ button.primary:hover { background: #405d47; }
 .storage-note:empty { display: none; }
 footer { display: flex; justify-content: space-between; gap: 14px; color: #5c604d; font-size: 11px; }
 footer span { background: #fff8e8d9; border-radius: 3px; padding: 1px 5px; }
-dialog {
-  width: min(500px, calc(100vw - 22px)); max-height: calc(100vh - 22px); max-height: calc(100dvh - 22px);
+dialog {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  width: min(500px, calc(100vw - 22px)); max-height: calc(100vh - 22px); max-height: calc(100dvh - 22px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   padding: 0; color: var(--ink); background: var(--card) url('./paper.svg');
   border: 1px solid #a79e85; border-radius: 8px 12px 8px 10px;
   box-shadow: 2px 4px 0 #c7bea5, 0 12px 32px #3e443532;
 }
-dialog[open] { display: flex; flex-direction: column; }
+dialog[open] { max-width: calc(100vw - 22px - env(safe-area-inset-left) - env(safe-area-inset-right)); display: flex; flex-direction: column; }
 dialog::backdrop { background: #484b3a54; backdrop-filter: blur(2px); }
 dialog[data-kind="help"] { width: min(790px, calc(100vw - 22px)); }
 dialog[data-kind="journey"] { width: min(580px, calc(100vw - 22px)); }
@@ -354,4 +354,15 @@ dialog[data-kind="help"] .dialog-actions {
 @media (max-width: 480px) {
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header :is(.heading, .brand) { min-width: 0; }
+}
+@media (max-width:390px) {
+  .brand h1 { font-size:clamp(16px,5vw,20px); letter-spacing:normal; }
+}
+:root:is(:lang(ru), :lang(tr), :lang(fr), :lang(de), :lang(es)) { --hand: Georgia, serif; }
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }
+@media (max-width:355px) and (min-height:520px){
+  .desk { grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr); column-gap:6px; }
+  .tools { gap:3px; }
+  :root:lang(ru) .tools { grid-template-columns:1fr 1.18fr 1fr; }
+  :root:lang(id) header .brand h1 { font-size:14px; letter-spacing:0; }
 }

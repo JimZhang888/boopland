@@ -5,7 +5,7 @@
   const {icon,figure}=Sketch;
   const t=(key,n)=>BooplandI18n.t('six-face-hero.'+key,{n});
   const key='boopland.six-face-hero.v1', menu=$('menu'), board=$('board');
-  const today=()=>Number(new Date().toISOString().slice(0,10).replaceAll('-',''));
+  const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
   const seed=()=>1+Math.floor(Math.random()*99999999);
   const button=(id,text,cls='',off=false,attrs='')=>'<button type="button" data-do="'+id+'" class="'+cls+'" '+(off?'disabled ':'')+attrs+'>'+text+'</button>';
   const labelled=(id,text,desc,cls='plain')=>button(id,text,cls,false,'aria-label="'+desc+'" title="'+desc+'"');
@@ -36,9 +36,26 @@
   let s=Six.create(seed()), meta={best:[0,0,0],faces:range(6),relic:[],day:0,dailyBest:0,audio:true};
   let slot=0,pocket=0,paths=false,sheet='',tab=0,choice=0,filter=0,locked=false,ac;
   const unique=arr=>Array.from(new Set(arr));
+  const tabSave = window.BooplandProgress({
+    merge(next, other, before) {
+      const a = next.meta, b = other.meta;
+      if (!b || b.best?.length !== 3 || !['best','faces','relic'].every(k =>
+          Array.isArray(b[k]) && b[k].every(Number.isSafeInteger))) return;
+      a.best = a.best.map((v, i) => Math.max(v, b.best[i]));
+      for (const k of ['faces','relic']) a[k] = unique([...b[k], ...a[k]]);
+      if (a.audio === before.meta?.audio && typeof b.audio === 'boolean') a.audio = b.audio;
+      if (b.day === today() && Number.isSafeInteger(b.dailyBest)) {
+        a.dailyBest = Math.max(a.day === b.day ? a.dailyBest : 0, b.dailyBest);
+        a.day = b.day;
+      }
+      // A sound toggle or a fight left open yesterday must not replace today's run.
+      const newDaily = next.s.mode === 1 && next.s.seed !== today() && other.s?.mode === 1 && other.s.seed === today();
+      if ((newDaily || JSON.stringify(next.s) === JSON.stringify(before.s)) && Six.valid(other.s)) next.s = other.s;
+    }
+  });
   function load(){
     try {
-      const saved=JSON.parse(localStorage.getItem(key));
+      const saved=JSON.parse(tabSave.getItem(key));
       if(!saved)return;
       if(Six.valid(saved.s))s=saved.s;
       if(saved.meta&&Number.isSafeInteger(saved.meta.dailyBest)&&saved.meta.best?.length===3&&['best','faces','relic'].every(k=>Array.isArray(saved.meta[k])&&saved.meta[k].every(Number.isSafeInteger))){
@@ -56,14 +73,16 @@
         meta.dailyBest=Math.max(meta.dailyBest,s.wins);
         meta.day=s.seed;
       }
-      localStorage.setItem(key,JSON.stringify({s,meta}));
+      tabSave.setItem(key,JSON.stringify({s,meta}));
+      $('warning').hidden=true;
     }catch{ $('warning').hidden=false }
   }
+  const voices=new Set();
   function sound(type){
     if(!meta.audio||document.hidden||!window.AudioContext)return;
     try{
       ac??=new AudioContext();
-      if(ac.state==='suspended')ac.resume();
+      if(ac.state==='suspended')ac.resume().catch(()=>{});
       const notes=({roll:[400,550,450,720],play:[208,130],kill:[392,494,586,784],swap:[525,750],loss:[294,246,196]})[type]||[560];
       notes.forEach((hz,i)=>{
         const osc=ac.createOscillator(), gain=ac.createGain(), time=ac.currentTime+i*(type==='roll'?.033:.075);
@@ -71,7 +90,9 @@
         gain.gain.setValueAtTime(.001,time);
         gain.gain.exponentialRampToValueAtTime(.084,time+.008);
         gain.gain.exponentialRampToValueAtTime(.0001,time+(type==='roll'?.055:.2));
-        osc.connect(gain); gain.connect(ac.destination); osc.start(time); osc.stop(time+.21);
+        osc.connect(gain); gain.connect(ac.destination);
+        osc.start(time);osc.stop(time+.21);
+        voices.add(osc);osc.onended=()=>voices.delete(osc);
       });
     }catch{}
   }
@@ -177,9 +198,14 @@
     }
     return '<div class="tabs">'+bookTabs.map((k,i)=>button('book:'+i,t(k),i===tab?'selected':'')).join('')+'</div><div class="scroll">'+body+'</div>';
   }
+  const dailyInfo=()=>today()+' · '+(meta.day===today()?meta.dailyBest:0)+'/9';
+  window.BooplandDay?.onChange(()=>{
+    const label=document.querySelector('[data-do="choice:1"] small');
+    if(label)label.textContent=dailyInfo();
+  });
   function modes(){
     return '<div class="scroll"><div class="tip">'+t('seed')+' '+s.seed+' · '+t('best')+' '+meta.best[s.mode]+'</div><div class="loot">'+range(3).map(i=>
-      button('choice:'+i,'<strong>'+t('mode'+i)+'</strong><small>'+(i===1?today()+' · '+(meta.day===today()?meta.dailyBest:0)+'/9':i===2?'∞ · '+t('best')+' '+meta.best[2]:t('total')+' × 9')+'</small>','item')).join('')+
+      button('choice:'+i,'<strong>'+t('mode'+i)+'</strong><small>'+(i===1?dailyInfo():i===2?'∞ · '+t('best')+' '+meta.best[2]:t('total')+' × 9')+'</small>','item')).join('')+
       '<p>'+t('help3')+'</p></div>'+button('close',t('resume'));
   }
   function rules(){
@@ -202,6 +228,7 @@
     const keys=document.activeElement?.matches(':focus-visible');
     const pocketY=board.querySelector('.pocket')?.scrollTop||0;
     $('tools').innerHTML=labelled('sound',meta.audio?'♪':'×♪',t('sound'),'plain audio')+labelled('book:0','<svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 5Q7 3 14 7Q21 3 26 5L25 22Q19 20 14 24Q9 21 3 22ZM14 7V24M6 10L10 11M6 14L10 15M18 11L22 10M18 15L22 14"/></svg>',t('book'))+labelled('rules','?',t('rules'));
+    $('tools').querySelector('[data-do="sound"]').setAttribute('aria-pressed',String(meta.audio));
     board.className=s.phase;
     board.innerHTML=trail()+'<div class="content">'+(s.phase==='battle'?fight():finished()?end():s.phase==='forge'?(paths?route():forge()):chooseReward())+'</div>';
     const pocketEl=board.querySelector('.pocket');
@@ -214,6 +241,16 @@
     slot=pocket=0; sheet=''; paths=false;
   }
   function act(action){
+    if(action==='sound'){
+      // Mute stays responsive while a turn is animating. Keep the board and focus intact.
+      meta.audio=!meta.audio;
+      const toggle=$('tools').querySelector('[data-do="sound"]');
+      toggle.textContent=meta.audio?'♪':'×♪';
+      toggle.setAttribute('aria-pressed',String(meta.audio));
+      if(meta.audio)sound('sound');
+      else for(const voice of voices)voice.stop();
+      save();return;
+    }
     if(!action||locked)return;
     const [a,num]=action.split(':'),i=Number(num);
     if(a==='roll'&&board.classList.contains('rolling')&&!reduce.matches)return;
@@ -231,7 +268,6 @@
     }
     if(a==='accept')start(choice===1?today():seed(),choice);
     else if(a==='retry')start(s.seed,s.mode);
-    else if(a==='sound')meta.audio=!meta.audio;
     else if(a==='hold'){if(!Six.hold(s,i))return}
     else if(a==='play'){
       if(!Six.play(s))return;

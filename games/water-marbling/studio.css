@@ -12,7 +12,7 @@ button:disabled{cursor:default;opacity:.4}
 button[aria-pressed=true]{background:#d9e6d6;border-color:#5e8476;color:#254f49;box-shadow:inset 0 -2px #53715b19}
 :focus-visible{outline:3px solid #1f7974;outline-offset:2px}
 @media(hover:hover){
- button:enabled:hover,a:hover{background-color:#54796112;transform:translateY(-1px)}
+ button:enabled:hover,a:hover{background-color:#54796112;}
  button[aria-pressed=true]:hover{background-color:#cbe1d1}
  .solid:enabled:hover,a.solid:hover{background-color:#295950}
 }
@@ -266,3 +266,4 @@ h2{font-size:22px;line-height:1.25}
  #print{align-self:start;width:100%;max-width:none;flex-direction:row}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root:lang(vi) :is(h1, h2, .note strong, .solid) { font-family: "Palatino Linotype", "Times New Roman", serif; }

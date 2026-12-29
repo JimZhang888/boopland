@@ -23,22 +23,22 @@
       "description": "Vire peças e dispute os cantos. Jogue em quatro níveis, em dupla ou no circuito. Teste variantes nas aulas e nas revisões."
     },
     "vi": {
-      "description": "Bẫy đĩa và chiếm góc. Đối mặt với bốn cấp CPU, chơi với bạn hoặc đi qua bốn bảng. Thử những câu mới trong bài học và lặp lại."
+      "description": "Kẹp quân để lật màu và chiếm bốn góc. Đấu máy ở bốn mức, chơi giải hoặc đấu bạn trên cùng màn hình. Thử nước mới trong bài học và khi xem lại."
     },
     "tr": {
-      "description": "Diskleri yakala ve köşeleri al. Dört CPU seviyesine karşı, bir arkadaşla oyna veya dört tahta turu yap. Derslerde ve tekrarlarda yeni cümleler deneme."
+      "description": "Taşları araya alıp çevir ve köşeleri kap. Dört seviyede bilgisayara veya aynı ekranda arkadaşına karşı oyna. Turnuvayı, dersleri ve tekrarları dene."
     },
     "id": {
-      "description": "Jebakan disk dan menuntut sudut. Berhadapan dengan empat tingkat CPU, bermain dengan teman atau tur empat papan. Cobalah baris baru dalam pelajaran dan replay."
+      "description": "Apit bidak untuk membalik warnanya dan kuasai sudut. Tantang komputer di empat tingkat, ikut tur atau main berdua. Coba langkah baru dalam pelajaran dan ulasan."
     },
     "zh-TW": {
       "description": "夾子翻色，爭奪四角。挑戰四檔電腦和巡迴賽，或與好友同屏對弈，在棋課與覆盤中試走妙手。"
     },
     "ru": {
-      "description": "Захват дисков и углов. Сторона четыре уровня CPU, играть друг или тур четыре доски. Попробуйте новые строки в уроках и повторах."
+      "description": "Зажимайте фишки, чтобы перевернуть их, и берите углы. Сыграйте с другом, с компьютером на четырёх уровнях или в турнире. Пробуйте ходы в уроках и разборах."
     },
     "it": {
-      "description": "Trap dischi e rivendicare angoli. Affronta quattro livelli CPU, gioca con un amico o visita quattro tavole. Prova nuove frasi nelle lezioni e nei replay."
+      "description": "Cattura le pedine tra le tue e conquista gli angoli. Sfida il computer a quattro livelli o un amico, gioca il torneo e prova mosse nelle lezioni e nei replay."
     }
   }
 }

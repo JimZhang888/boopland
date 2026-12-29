@@ -1,6 +1,6 @@
 {
   "title": "回声迷宫",
-  "description": "带小蝙蝠穿过 60 座暗色纸迷宫。每关可用三次回声照亮岩壁，循罗盘找到出口。",
+  "description": "用三次回声带小蝙蝠飞出 60 座迷宫。再闯 18 关与每日洞穴，追萤火、穿涡洞、点亮晶石。",
   "category": "解谜",
   "order": 86,
   "path": "./games/echo-maze/index.html",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "回声迷宫",
-      "description": "带小蝙蝠穿过 60 座暗色纸迷宫。每关可用三次回声照亮岩壁，循罗盘找到出口。"
+      "description": "用三次回声带小蝙蝠飞出 60 座迷宫。再闯 18 关与每日洞穴，追萤火、穿涡洞、点亮晶石。"
     },
     "en": {
       "title": "Echo Maze",
-      "description": "Guide a little bat through 60 dark paper mazes. Sound three echoes in each cave to reveal its walls and find the way out."
+      "description": "Guide a bat through 60 mazes with three echoes each. Gather fireflies, warp through spirals and light crystals in 18 extra caves and a daily maze."
     },
     "ja": {
       "title": "こだまの迷路",
-      "description": "小さなコウモリと60の暗い紙の迷路へ。各洞窟で3回使えるこだまで岩壁を照らし、出口を探そう。"
+      "description": "3回のこだまでコウモリを60の迷路から救おう。追加の18面と毎日の洞窟では、蛍を集め、渦を抜け、水晶を灯そう。"
     },
     "ko": {
       "title": "메아리 미로",
-      "description": "작은 박쥐와 함께 어두운 종이 미로 60곳을 탐험하세요. 동굴마다 세 번의 메아리로 암벽을 밝히고 출구를 찾으세요."
+      "description": "메아리 세 번으로 박쥐를 이끌어 미로 60곳을 탈출하세요. 추가 18개 동굴과 매일 바뀌는 미로에서 반딧불을 모으고 소용돌이를 지나 수정을 밝혀 보세요."
     },
     "fr": {
       "title": "Le labyrinthe des échos",
-      "description": "Guidez une chauve-souris à travers 60 labyrinthes de papier plongés dans le noir. Trois échos par grotte révèlent les parois."
+      "description": "Trois échos par labyrinthe pour guider une chauve-souris à travers 60 grottes. Dans les 18 défis et le dédale du jour, découvrez lucioles, spirales et cristaux."
     },
     "de": {
       "title": "Echolabyrinth",
-      "description": "Hilf einer Fledermaus durch 60 dunkle Papierlabyrinthe. Drei Echos pro Höhle machen die Felswände sichtbar."
+      "description": "Führe eine Fledermaus mit je drei Echos durch 60 Labyrinthe. In 18 weiteren Höhlen und im Tagesrätsel warten Glühwürmchen, Wirbel und Kristalle."
     },
     "es": {
       "title": "El laberinto de los ecos",
-      "description": "Guía a un murciélago por 60 laberintos de papel a oscuras. Usa tres ecos por cueva para ver las paredes y hallar la salida."
+      "description": "Guía al murciélago por 60 laberintos con tres ecos en cada uno. Descubre luciérnagas, espirales y cristales en 18 cuevas extra y el reto diario."
     },
     "pt-BR": {
       "title": "Labirinto dos Ecos",
-      "description": "Guie um morcego por 60 labirintos de papel no escuro. Use três ecos por caverna para iluminar as paredes e encontrar a saída."
+      "description": "Guie o morcego por 60 labirintos com três ecos em cada um. Descubra vaga-lumes, espirais e cristais em 18 cavernas extras e no desafio diário."
     },
     "vi": {
       "title": "Mê cung vọng âm",
-      "description": "Đưa một con dơi qua 60 mê cung với mỗi mê cung có ba tiếng vang. Lấy đom đóm, xoay qua các vòng xoắn và tinh thể ánh sáng trong 18 hang động và một mê cung hàng ngày."
+      "description": "Dẫn dơi nhỏ ra khỏi 60 mê cung với ba lần phát tiếng vang mỗi màn. Đuổi đom đóm, qua xoáy và thắp sáng pha lê ở 18 màn thêm và hang mỗi ngày."
     },
     "tr": {
       "title": "Yankı labirenti",
-      "description": "Yarasayı her biri üç yankı olan 60 labirentten geçirin. Ateş böceği topla, spiraller ve ışık kristalleri içinde 18 ek mağara ve günlük labirent."
+      "description": "Her birinde üç yankı kullanarak yarasayı 60 labirentten çıkar. 18 ek bölümde ve günün mağarasında ateş böceklerini kovala, girdaplardan geç ve kristalleri yak."
     },
     "id": {
       "title": "Labirin Gema",
-      "description": "Panduan kelelawar melalui 60 labirin dengan tiga gema masing-masing. Kumpulkan kunang-kunang, berputar melalui spiral dan kristal cahaya di 18 gua tambahan dan labirin harian."
+      "description": "Bantu kelelawar keluar dari 60 labirin dengan tiga gema per labirin. Kejar kunang-kunang, lewati pusaran dan nyalakan kristal di 18 level ekstra dan gua harian."
     },
     "zh-TW": {
       "title": "回聲迷宮",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Лабиринт эха",
-      "description": "Руководство летучей мыши через 60 лабиринты с тремя эхо каждый. Собирайте светушки, пробирайтесь через спирали и кристаллы света в 18 дополнительных пещерах и ежедневном лабиринте."
+      "description": "Выведите летучую мышь из 60 лабиринтов. В каждом есть три эха. Ловите светлячков, проходите вихри и зажигайте кристаллы в 18 новых пещерах и пещере дня."
     },
     "it": {
       "title": "Labirinto degli echi",
-      "description": "Guida un pipistrello attraverso 60 labirinti con tre echi ciascuno. Raccogli lucciole, attraversa spirali e cristalli di luce in 18 grotte extra e un labirinto giornaliero."
+      "description": "Esci da 60 labirinti con tre echi per volta. Insegui le lucciole, attraversa i vortici e accendi i cristalli in 18 livelli extra e nella grotta di oggi."
     }
   }
 }

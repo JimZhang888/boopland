@@ -21,7 +21,9 @@
   const castCells = { traveler: 0, mossling: 1, inkwing: 2, bramble: 3, sentinel: 4, stag: 5, moth: 6, golem: 7 };
   const routePositions = [[109, 443], [217, 391], [124, 340], [239, 287], [144, 233], [220, 182], [162, 128], [262, 76]];
   let raw = null, canSave = true;
-  try { raw = localStorage.getItem(SAVE_KEY); } catch (_) { canSave = false; }
+  if (!window.BooplandProgress) return;
+  const storage = window.BooplandProgress();
+  try { raw = storage.getItem(SAVE_KEY); } catch (_) { canSave = false; }
   const loaded = E.restore(raw), corrupt = !!raw && !loaded;
   const freshSeed = () => Date.now().toString(36).toUpperCase();
   let state = loaded || E.newRun(freshSeed()), angle = .14, selected = 0, started = false, dialogKind = '', lastFocus = null, dialogData = null;
@@ -30,7 +32,7 @@
   function button(text, fn, cls, disabled = false) { const el = node('button', text, cls); el.type = 'button'; el.disabled = disabled; el.addEventListener('click', fn); return el; }
   function save() {
     if (!started) return;
-    try { localStorage.setItem(SAVE_KEY, E.serialize(state)); canSave = true; } catch (_) { canSave = false; }
+    try { storage.setItem(SAVE_KEY, E.serialize(state)); canSave = true; } catch (_) { canSave = false; }
     $('save-status').textContent = t(canSave ? 'saveOk' : 'saveUnavailable');
   }
   function perform(fn) { if (fn() === false) return; selected = Math.min(selected, Math.max(0, state.hand.length - 1)); save(); render(); }
@@ -51,8 +53,15 @@
     overlay.hidden = false; document.querySelector('.game-shell').inert = true;
     requestAnimationFrame(() => $('dialog-actions').querySelector('button').focus());
   }
-  function closeDialog() { overlay.hidden = true; dialogKind = ''; document.querySelector('.game-shell').inert = false; lastTime = 0; lastFocus?.focus?.(); }
-  function begin() { started = true; closeDialog(); save(); render(); }
+  function closeDialog() { overlay.hidden = true; dialogKind = ''; document.querySelector('.game-shell').inert = false; lastTime = 0; schedule(); lastFocus?.focus?.(); }
+  function begin() {
+    // A run may have progressed while this welcome screen was open.
+    try {
+      const latest = storage.getItem(SAVE_KEY);
+      if (latest !== raw) state = E.restore(latest) || E.newRun(freshSeed());
+    } catch { canSave = false; }
+    started = true; closeDialog(); save(); render();
+  }
   function introduction(initial) {
     if (initial) {
       dialog(t('title'), body => {
@@ -235,7 +244,7 @@
   function fireShot() {
     if (!overlay.hidden || !started || state.phase !== 'combat') return;
     if (!E.launch(state, angle, selected)) return;
-    trail = []; lastShotTime = -1;
+    trail = []; lastShotTime = -1; lastTime = 0; schedule();
     save(); render();
   }
   function setAim(value) {
@@ -253,6 +262,8 @@
   canvas.addEventListener('pointerup', event => { if (dragging) aimAt(event); dragging = false; }); canvas.addEventListener('pointercancel', () => dragging = false);
   $('help').addEventListener('click', () => introduction(false)); $('pause').addEventListener('click', pauseMenu); $('inventory').addEventListener('click', inventory);
   document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.repeat && ['Escape', 'KeyP', 'Space'].includes(e.code)) return;
     if (!overlay.hidden) {
       if (e.key === 'Escape' && !started && dialogKind === 'help') { introduction(true); return; }
       if (e.key === 'Escape' && started && dialogKind !== 'intro') { e.preventDefault(); closeDialog(); }
@@ -444,7 +455,14 @@
   }
   function resize() { const box = $('canvas-wrap').getBoundingClientRect(), scale = Math.min(box.width / 360, box.height / 520), dpr = Math.min(Math.max(1.5, window.devicePixelRatio || 1), 2); canvas.style.width = Math.max(1, 360 * scale) + 'px'; canvas.style.height = Math.max(1, 520 * scale) + 'px'; canvas.width = Math.max(360, Math.round(360 * scale * dpr)); canvas.height = Math.max(520, Math.round(520 * scale * dpr)); draw(); }
   new ResizeObserver(resize).observe($('canvas-wrap'));
+  let scheduled = false;
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(frame);
+  }
   function frame(now) {
+    scheduled = false;
     const dt = lastTime ? Math.min(.06, (now - lastTime) / 1000) : 0; lastTime = now;
     if (started && overlay.hidden && !document.hidden) {
       const oldPhase = state.phase; E.advance(state, oldPhase === 'shot' ? dt * GamePace.rate : dt); saveClock += dt;
@@ -458,9 +476,9 @@
       }
       if (saveClock > .6) { if (['shot', 'enemy'].includes(state.phase)) save(); saveClock = 0; }
     }
-    requestAnimationFrame(frame);
+    if (started && overlay.hidden && ['shot', 'enemy'].includes(state.phase)) schedule();
   }
   // Read-only inspection hook for browser verification and assistive integrations.
   window.PegGame = Object.freeze({ snapshot: () => E.clone(state), saveKey: SAVE_KEY });
-  render(); introduction(true); resize(); requestAnimationFrame(frame);
+  render(); introduction(true); resize();
 })();

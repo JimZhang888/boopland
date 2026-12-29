@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Phòng giám định",
-      "description": "Hãy giải quyết 24 yêu cầu với 4 công cụ, sau đó làm việc trong ca đêm và tìm ra những di vật bị đóng gói với những thử nghiệm hạn chế."
+      "description": "Dùng bốn dụng cụ xử lý 24 đơn ở Vịnh Sương. Ca đêm đổi niêm phong theo từng lô. Tìm túi vải giấu kỳ vật trong số lần kiểm tra giới hạn."
     },
     "tr": {
       "title": "Antika uzmanı",
-      "description": "24 talep 4 araçla çözüldü, sonra gece vardiyası ve sınırlı testlerle mühürlenmiş kalıntıları takip et."
+      "description": "Sisli Koy’un 24 işini dört araçla çöz. Gece vardiyasında mühürler her partide değişir. Sınırlı kontrol hakkıyla nadir eşyayı saklayan keseyi bul."
     },
     "id": {
       "title": "Ruang Barang Antik",
-      "description": "Selesai 24 permintaan dengan 4 alat, kemudian bekerja shift malam dan melacak relik tertutup dengan tes terbatas."
+      "description": "Pakai empat alat untuk menuntaskan 24 pesanan di Teluk Kabut. Saat sif malam, segel berubah tiap kelompok. Temukan kantong berisi benda langka dengan pemeriksaan terbatas."
     },
     "zh-TW": {
       "title": "奇物鑑定室",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Оценщик редкостей",
-      "description": "Решите 24 задания с помощью четырех инструментов, а затем работайте в ночную смену и отыщите запечатанные реликвии с помощью ограниченных тестов."
+      "description": "С помощью четырёх инструментов выполните 24 заказа в Туманной бухте. Ночью печати меняются с каждой партией. За ограниченное число проверок найдите мешочек с редкостью."
     },
     "it": {
       "title": "Gabinetto delle rarità",
-      "description": "Risolvi 24 richieste con quattro strumenti, poi lavora nel turno notturno e rintraccia le reliquie sigillate con test limitati."
+      "description": "Usa quattro strumenti per i 24 incarichi della Baia Nebbiosa. Di notte i sigilli cambiano a ogni lotto. Trova il sacchetto che nasconde la rarità con poche verifiche."
     }
   }
 }

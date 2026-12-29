@@ -26,8 +26,21 @@
   const handId=()=>M.index.get(M.sig(round().numbers));
   const board=()=>E.replay(round().numbers,round().moves);
   const focus=id=>$(id)?.focus({preventScroll:true});
+  const storage=window.BooplandProgress({
+    merge(next,foreign){
+      const day=next.daily?.day;
+      if(!day||day===M.today()||foreign.daily?.day!==M.today())return;
+      const latest=M.restore(foreign);
+      if(!latest.daily)return;
+      // A late finish belongs to the original series, not the new five hands.
+      const result=next.records[day],old=latest.records[day];
+      if(result&&(!old||old.count<result.count||old.count===result.count&&old.time>result.time))latest.records[day]=result;
+      if(next.mode==='daily')Object.assign(next,latest);
+      else{next.daily=latest.daily;next.records=latest.records;}
+    }
+  });
   let s, panel='', param={}, notice='', transient=false;
-  try {s=M.restore(JSON.parse(localStorage.getItem(M.key)));}
+  try {s=M.restore(JSON.parse(storage.getItem(M.key)));}
   catch {s=M.restore();}
 
   let last=performance.now(), lastSaved=0;
@@ -37,9 +50,9 @@
       round().elapsed+=Math.max(0,Math.round(now-last));
     last=now;
   }
-  function save(){
+  function save(checkpoint=false){
     lastSaved=performance.now();
-    try {localStorage.setItem(M.key,JSON.stringify(s));}
+    try {if(!checkpoint||storage.canCheckpoint?.(M.key)!==false){storage.setItem(M.key,JSON.stringify(s));transient=false;}}
     catch {transient=true;}
   }
   function updateGoal(){
@@ -365,6 +378,7 @@
     action('review',()=>open('review'),'');
   }
   function paintPanel(){
+    dialog.dataset.panel=panel;
     $('dialog-title').textContent=t(panel);
     content.replaceChildren();
     switch(panel){
@@ -426,6 +440,13 @@
     if(e.target===dialog&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))close();
   });
   for(const b of ops)b.onclick=()=>apply(b.dataset.operator);
+  window.BooplandDay?.onChange(()=>{
+    if(!dialog.open||panel!=='daily')return;
+    const choices=()=>document.querySelectorAll('#dialog-content button');
+    const focus=[...choices()].indexOf(document.activeElement);
+    paintPanel();
+    if(focus>=0)choices()[focus]?.focus();
+  });
   window.addEventListener('boopland:languagechange',render);
   document.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.isComposing)return;
@@ -443,7 +464,7 @@
   });
   function suspend(){
     if(!dialog.open&&!finished()&&round().moves.length<3)open('pause');
-    save();
+    save(true);
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else last=performance.now();});
   window.addEventListener('pagehide',suspend);
@@ -452,7 +473,7 @@
     if(dialog.open||document.hidden||finished()||round().moves.length===3)return;
     tick();
     if(daily())updateGoal();
-    if(performance.now()-lastSaved>5000)save();
+    if(performance.now()-lastSaved>5000)save(true);
   },500);
   save();
   render();

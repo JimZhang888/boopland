@@ -42,7 +42,7 @@ h1 { font:normal 26px var(--serif); margin:0; position:absolute; left:50%; trans
 .coin-balance strong { font-size:20px }
 #calendar { font-size:14px; min-height:44px; border-radius:12px; padding:0 12px; background:var(--tint); white-space:nowrap }
 #calendar svg { width:34px; height:34px }
-.workspace { min-height:0; display:grid; grid-template-columns:minmax(0,1fr) clamp(330px,32vw,396px); gap:clamp(14px,2vw,32px) }
+.workspace { height:100%; min-height:0; display:grid; grid-auto-rows:minmax(0,1fr); grid-template-columns:minmax(0,1fr) clamp(330px,32vw,396px); gap:clamp(14px,2vw,32px) }
 .farm-sheet,.ledger,dialog { min-width:0; min-height:0; background:var(--sheet) url(../../assets/game-grain.svg); border:1px solid #cfbfa6; border-radius:15px 10px 16px 8px; box-shadow:1px 3px 0 #79563415 }
 .farm-sheet { display:grid; grid-template-rows:60px minmax(0,1fr) 60px }
 .scene-heading,.scene-bottom { padding:0 16px; font-size:13px }
@@ -151,7 +151,7 @@ dialog h3 { font-size:15px; margin:15px 0 2px }
 .growing .can { animation:tip 2s infinite }
 .is-paused .game-shell * { animation-play-state:paused!important }
 @media(hover:hover) {
-  .building:hover,.plot:hover,.item-card:not(:disabled):is(button):hover { transform:translateY(-2px) }
+  .building:hover,.plot:hover,.item-card:not(:disabled):is(button):hover { filter:brightness(.96) saturate(1.12) }
   button:hover:not(:disabled),a:hover { color:var(--green); background-color:#e6ebd9 }
   button.plot:hover,button.building:hover { background:none }
 }
@@ -274,6 +274,11 @@ dialog h3 { font-size:15px; margin:15px 0 2px }
   #portrait { width:29px; height:29px }
   #order-heading { gap:1px }
   #order-needs { max-width:78px; font-size:10px }
+  .order-card,.order-details { gap:4px }
+  .order-details:has(.need:nth-child(2)) { flex:1 }
+  #order-needs:has(.need:nth-child(2)) { flex:1; max-width:none; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); column-gap:2px }
+  #order-needs:has(.need:nth-child(2)) .need { flex-direction:column; gap:0; justify-content:center }
+  #deliver { max-width:94px; white-space:normal; line-height:1.15 }
   .need svg { width:17px; height:17px }
   #deliver { font-size:10px; padding-inline:4px }
   .info,.cost,.controls button,.market-list button { font-size:11px }
@@ -372,3 +377,11 @@ dialog h3 { font-size:15px; margin:15px 0 2px }
 }
 
 .sow-batch{max-width:68%;min-height:32px;padding:3px 6px;line-height:1.1;border:1px dashed #75906b;border-radius:9px;background:#edf2de;color:#395338;font-weight:600;white-space:normal;font-size:13px}
+:root:is(:lang(ru),:lang(tr),:lang(it),:lang(es),:lang(pt-BR)) { --serif:Georgia,"Times New Roman",serif }
+:root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }
+@media (max-width: 355px) {
+  :root:is(:lang(ru),:lang(it)) #tabs [data-tab=workshop] .tab-icon { display:none }
+}
+@media (max-height: 365px) {
+  :lang(ru) .workshop .building-label { padding-inline:0 }
+}

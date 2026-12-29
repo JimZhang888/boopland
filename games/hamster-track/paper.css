@@ -8,7 +8,7 @@ button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid #497f71;outline-offset:2px}
 [hidden],.icons{display:none!important}
 svg{width:25px;height:25px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-main{height:100vh;height:100dvh;min-height:380px;max-width:1140px;margin:auto;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(6px,1.5vh,15px);user-select:none}
+main{height:100vh;height:100dvh;min-height:380px;max-width:1140px;margin:auto;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(6px,1.5vh,15px);user-select:none}
 header,.bar,#hud,nav,#supply{display:flex;align-items:center}
 header{position:relative;border-bottom:1px solid var(--rule);padding-bottom:4px}
 a{margin-right:auto;font-size:15px}
@@ -17,7 +17,7 @@ h1{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-w
 :lang(zh-CN) h1{letter-spacing:.13em}
 .key{font-weight:600;font-size:16px;background:linear-gradient(#fffdf4,#f8e7c4);border:1.4px solid #ac8960;border-radius:23px 24px 21px 25px;box-shadow:0 3px 0 #cdb08b,0 5px 7px #73491b14,inset 0 2px #fffef5;color:#624c37;padding:5px 13px}
 .primary{background:linear-gradient(#ffcca1,#f19b70);box-shadow:0 3px 0 #bb704d,0 5px 8px #73491b1c,inset 0 2px #ffe5c7;border-color:#b46846;color:#603b28}
-@media(hover:hover){button:enabled:hover,a:hover{transform:translateY(-2px);filter:brightness(1.03)}}
+@media(hover:hover){button:enabled:hover,a:hover{filter:brightness(1.03)}}
 button:enabled:active,a:active{transform:translateY(2px)}
 button[aria-pressed=true]{background:#deecd8;box-shadow:0 2px #8f9b78;color:#37563e}
 #hud{width:min(100%,920px);margin:auto;justify-content:space-between;gap:12px}
@@ -38,7 +38,7 @@ nav{width:min(100%,610px);justify-content:center;gap:12px}
 nav button{flex:1;min-height:54px}
 nav .primary{flex:1.15}
 #timeline{width:min(100%,520px);accent-color:#528b70;height:32px;margin:0;touch-action:none}
-dialog{padding:12px 20px 20px;width:min(460px,95vw);background:var(--white);border-radius:17px 13px 18px 17px;border:1.5px solid #c9ae86;box-shadow:0 8px 29px #60442432;color:var(--ink);max-height:94vh;max-height:94dvh;overscroll-behavior:contain}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);padding:12px 20px 20px;width:min(460px,95vw);background:var(--white);border-radius:17px 13px 18px 17px;border:1.5px solid #c9ae86;box-shadow:0 8px 29px #60442432;color:var(--ink);max-height:94vh;max-height:min(94dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);overscroll-behavior:contain}
 dialog::backdrop{background:#4f422f50}
 .bar{position:sticky;top:-12px;z-index:1;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--rule);background:var(--white)}
 .bar a{margin:0}
@@ -56,8 +56,8 @@ p{margin:0;line-height:1.6;text-wrap:pretty}
 @media(max-width:700px){
   a span{display:none}header a{margin-left:-6px}
   h1{left:45%;max-width:60%;font-size:clamp(17px,5.1vw,23px)}
-  #hud{gap:6px}#choose{min-width:auto;padding:5px 9px;font-size:14px}
-  #stars{width:74px}#supply{flex:auto;gap:2px}#supply canvas{width:26px;height:26px}
+  #hud{gap:6px}#choose{min-width:auto;padding:5px 9px;font-size:14px;max-width:48%;white-space:normal;line-height:1.12}
+  #choose b{min-width:0}#choose svg{flex:none}#stars{width:74px}#supply{flex:auto;gap:2px}#supply canvas{width:26px;height:26px}
   #supply small{font-size:12px}
   #status{font-size:15px}
   nav{gap:7px}nav .key{padding:5px;flex-direction:column;gap:2px;font-size:14px;min-height:60px;overflow-wrap:anywhere;line-height:1.2}
@@ -82,3 +82,5 @@ p{margin:0;line-height:1.6;text-wrap:pretty}
   #content canvas{max-height:92px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root:is(:lang(ru), :lang(tr), :lang(fr), :lang(es), :lang(pt-BR)){--serif:Georgia,serif}
+:root:lang(vi) { --serif: "Palatino Linotype", "Times New Roman", serif; }

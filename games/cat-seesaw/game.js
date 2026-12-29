@@ -6,6 +6,14 @@
   const name=id=>text('cats').split(',')[id];
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const board=$('play'), panel=document.querySelector('dialog');
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    scores:{records:'max'},
+    merge(next,other){
+      if(valid(other.best,1e9))next.best=Math.max(next.best,other.best);
+      if(valid(other.found,511))next.found|=other.found;
+    }
+  });
   const key='boopland:cat-seesaw:1', valid=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
   let best=0,found=0,records=B.levels.map(()=>0),memoryOnly=false;
   let s,level=-1,round=0,seed=0,bank=0,aim=110,dir=1,guide,pointer=null,screen='';
@@ -25,12 +33,13 @@
   function store(){
     try {
       const current=s.phase==='aim'?{level,round,seed,bank,moves:s.moves}:null;
-      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({best,found,records,current}));
+      (window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify({best,found,records,current}));
+      memoryOnly=false;
     }catch{ memoryOnly=true }
   }
   function restore(){
     let data;
-    try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))}catch(e){memoryOnly=!(e instanceof SyntaxError)}
+    try{data=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(key))}catch(e){memoryOnly=!(e instanceof SyntaxError)}
     if (!data) return false;
     if(valid(data.best,1e9))best=data.best;
     if(valid(data.found,511))found=data.found;
@@ -208,7 +217,7 @@
     if(pointer===null&&s.phase==='aim'){dir=-dir;move(aim)}
   };
   window.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&!panel.open){e.preventDefault();show('pause');return}
+    if(e.key==='Escape'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!panel.open){e.preventDefault();show('pause');return}
     if(panel.open||pointer!==null||e.altKey||e.ctrlKey||e.metaKey||s.phase!=='aim')return;
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
       e.preventDefault();board.focus();move(aim+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?1:5));
@@ -313,7 +322,7 @@
   document.addEventListener('visibilitychange',()=>document.hidden?interrupt():start());
   window.addEventListener('pagehide',interrupt);
   window.addEventListener('pageshow',start);
-  window.addEventListener('blur',cancel);
+  window.addEventListener('blur',()=>{if(loaded&&busy())interrupt();else cancel()});
   reduced.addEventListener('change',()=>{render();start()});
   new ResizeObserver(()=>{cancel();art.resize();render()}).observe($('stage'));
   const init=art.ready.then(()=>{

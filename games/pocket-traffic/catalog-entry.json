@@ -35,15 +35,15 @@
     },
     "vi": {
       "title": "Bãi xe bỏ túi",
-      "description": "Di chuyển từng xe tiến hoặc lùi để mở đường cho xe cần ra. Có 99 bãi đỗ đang chờ bạn!"
+      "description": "Trượt từng xe tới hoặc lùi để mở lối cho xe mục tiêu trong 99 bãi đỗ."
     },
     "tr": {
       "title": "Cep otoparkı",
-      "description": "Arabaları ileri geri kaydır ve hedefteki arabaya çıkış yolu aç. 99 otopark bulmacası seni bekliyor."
+      "description": "Araçları kendi doğrultularında ileri geri kaydırıp 99 otoparkta hedef araca yol aç."
     },
     "id": {
       "title": "Parkir Saku",
-      "description": "Geser mobil maju mundur untuk membuka jalan keluar bagi mobil tujuan. Pecahkan 99 teka-teki parkir."
+      "description": "Geser kendaraan maju atau mundur untuk membuka jalan bagi mobil tujuan di 99 tempat parkir."
     },
     "zh-TW": {
       "title": "口袋停車場",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Карманная парковка",
-      "description": "Двигай машины вперёд и назад, чтобы освободить дорогу к выезду. Тебя ждут 99 головоломок на парковке."
+      "description": "Сдвигайте машины вперёд и назад, чтобы освободить путь нужному автомобилю на 99 парковках."
     },
     "it": {
       "title": "Parcheggio tascabile",
-      "description": "Sposta le auto avanti e indietro per aprire un varco fino all’uscita. Ti aspettano 99 rompicapi nel parcheggio."
+      "description": "Fai scorrere i veicoli avanti e indietro per liberare il passaggio all’auto da far uscire in 99 parcheggi."
     }
   },
   "cover": "./games/pocket-traffic/gatehouse.webp"

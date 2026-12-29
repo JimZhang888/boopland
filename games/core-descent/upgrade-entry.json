@@ -8,11 +8,11 @@
     "de": { "description": "Sammle Proben oder kürze durch Schächte ab. Erkunde 999 Ebenen, sprinte oder tauche endlos ab." },
     "es": { "description": "Recoge muestras o toma atajos por los pozos. Baja 999 pisos, corre contra el reloj o desciende sin fin." },
     "pt-BR": { "description": "Colete amostras ou corte caminho pelos poços. Desça 999 andares, corra contra o tempo ou siga sem fim." },
-    "vi": {"description":"Lấy mẫu hoặc đi xuống các trục. Đánh bại 999 tầng, một cuộc đua hay một cuộc xuống dốc vô tận."},
-    "tr": {"description":"Örnekler topla ya da şaftlara doğru koş. 999 kat, bir sprint ya da sonsuz bir aşağıya doğru yürüyüş."},
-    "id": {"description":"Kumpulkan spesimen atau luncur ke bawah. Mengatasi 999 lantai, sprint atau turun tanpa akhir."},
+    "vi": {"description":"Chọn điểm đáp để thu mẫu quặng hoặc lao xuống giếng mỏ. Chinh phục 999 tầng, đua tính giờ hoặc thử chế độ lặn sâu vô tận."},
+    "tr": {"description":"İnişini ayarla, maden örnekleri topla veya kuyulardan hızla aşağı in. 999 katı aş, zamana karşı yarış ya da sonsuz inişi dene."},
+    "id": {"description":"Atur pendaratan untuk mengambil sampel mineral atau melesat lewat lubang tambang. Taklukkan 999 lantai, kejar waktu atau turun tanpa batas."},
     "zh-TW": {"description":"踩準落點，收礦樣或衝進豎井，挑戰地心 999 層、限時賽與無盡下潛。"},
-    "ru": {"description":"Собирать образцы или штрих вниз шахты. Перейдите 999 этажей, пробежите спринт или бесконечное спусковое колесо."},
-    "it": {"description":"Raccogliere esemplari o dash giù alberi. Affronta 999 piani, uno sprint o una discesa infinita."}
+    "ru": {"description":"Выбирайте площадки для приземления, собирайте образцы руды или ныряйте в шахты. Пройдите 999 уровней, гонку на время или бесконечный спуск."},
+    "it": {"description":"Scegli dove atterrare, raccogli campioni di minerale o tuffati nei pozzi. Affronta 999 piani, una corsa a tempo o la discesa infinita."}
   }
 }

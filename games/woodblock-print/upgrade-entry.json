@@ -8,11 +8,11 @@
     "de": {"description": "Mische Farben und richte für 24 Holzschnitte die Kreuze aus. Schnitze und sammle auch eigene Drucke."},
     "es": {"description": "Mezcla tintas y alinea las cruces de 24 xilografías, o talla, superpón y guarda tus propias estampas."},
     "pt-BR": {"description": "Misture tintas e alinhe as cruzes de 24 xilogravuras ou grave, sobreponha e guarde suas próprias estampas."},
-    "vi": {"description":"Trộn mực và xếp hàng các chữ thập cho 24 khắc gỗ, hoặc khắc, lớp và thu thập bản in của riêng bạn."},
-    "tr": {"description":"Mürekkepleri karıştır ve 24 ahşap oyma için haçları sırala, ya da oyma, katman ve kendi baskılarınızı topla."},
-    "id": {"description":"Campurkan tinta dan garis salib untuk 24 woodcuts, atau ukir, lapisan dan mengumpulkan cetakan Anda sendiri."},
+    "vi": {"description":"Pha mực chuyển sắc, căn dấu chữ thập và in 24 tranh khắc gỗ. Bạn cũng có thể tự khắc ván, in chồng màu và lưu tác phẩm."},
+    "tr": {"description":"Renk geçişleri oluştur ve artı işaretlerini hizalayarak 24 ahşap baskı yap. Kendi kalıplarını da oy, kat kat basıp eserlerini sakla."},
+    "id": {"description":"Racik gradasi tinta dan sejajarkan tanda silang untuk mencetak 24 karya cukil kayu. Ukir pelat sendiri, cetak berlapis lalu simpan hasilnya."},
     "zh-TW": {"description":"調出漸變墨色，對準十字印出 24 幅版畫。也能自由刻版、疊印，收藏自己的作品。"},
-    "ru": {"description":"Смешайте чернила и выстроить кресты для 24 деревопечати, или резьба, слои и собирать свои собственные отпечатки."},
-    "it": {"description":"Mescola gli inchiostri e allinea le croci per 24 xilografie, oppure intaglia, stratifica e colleziona le tue stampe."}
+    "ru": {"description":"Смешивайте краски и совмещайте метки, чтобы напечатать 24 гравюры на дереве. Вырезайте свои доски, печатайте слой за слоем и сохраняйте работы."},
+    "it": {"description":"Crea sfumature d’inchiostro e allinea i crocini per stampare 24 xilografie. Incidi le tue matrici, sovrapponi le stampe e conserva le tue opere."}
   }
 }

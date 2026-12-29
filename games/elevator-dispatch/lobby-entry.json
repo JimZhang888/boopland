@@ -1,7 +1,7 @@
 {
   "order": 83,
   "title": "电梯值班员",
-  "description": "在五层老楼里编排电梯停靠，用四个座位应对三班客流，赶在乘客失去耐心前把他们送到。",
+  "description": "在五层老楼排好停靠顺序，分区接客，为行李和急客留座。挑战五天班表和每日客流。",
   "category": "策略",
   "path": "./games/elevator-dispatch/index.html",
   "cover": "./games/elevator-dispatch/cover-art-v3.webp",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "电梯值班员",
-      "description": "在五层老楼里编排电梯停靠，用四个座位应对三班客流，赶在乘客失去耐心前把他们送到。"
+      "description": "在五层老楼排好停靠顺序，分区接客，为行李和急客留座。挑战五天班表和每日客流。"
     },
     "en": {
       "title": "Elevator Operator",
-      "description": "Run a four-seat lift in a five-floor building. Plan your stops through three shifts and deliver passengers before their patience runs out."
+      "description": "Plan stops across five floors. Choose boarding zones and save room for luggage and hurried riders over five days and a daily challenge."
     },
     "ja": {
       "title": "エレベーター係",
-      "description": "5階建ての古いビルで定員4人のエレベーターを運転。3回の勤務で停車順を決め、お客を待たせずに送り届けよう。"
+      "description": "5階建てのビルで停車順と乗車区間を決め、大荷物や急ぎの客に席を確保。5日分の勤務と日替わりの挑戦が待っている。"
     },
     "ko": {
       "title": "엘리베이터 안내원",
-      "description": "5층짜리 오래된 건물에서 네 명 정원의 승강기를 맡으세요. 세 번의 근무 동안 정차 순서를 짜서 손님들을 늦지 않게 데려다주세요."
+      "description": "5층 건물에서 정차 순서와 탑승 구간을 정하고 큰 짐과 급한 손님을 위해 자리를 남겨 두세요. 5일 근무와 일일 도전에 나서 보세요."
     },
     "fr": {
       "title": "Le liftier",
-      "description": "Aux commandes d’un vieil ascenseur de quatre places, organisez vos arrêts sur cinq niveaux et gardez vos voyageurs de bonne humeur pendant trois services."
+      "description": "Sur cinq étages, choisissez les arrêts et les zones pour garder de la place aux bagages et aux voyageurs pressés. Cinq jours de service et un défi quotidien."
     },
     "de": {
       "title": "Der Aufzugwärter",
-      "description": "Bediene den alten Vierpersonenaufzug über fünf Etagen. Plane in drei Schichten die Halte, bevor deine Fahrgäste die Geduld verlieren."
+      "description": "Plane Halte und Einstiegszonen auf fünf Etagen. Halte Platz für Gepäck und Eilige frei. Fünf Diensttage und eine Tagesaufgabe warten."
     },
     "es": {
       "title": "El ascensorista",
-      "description": "Conduce un viejo ascensor de cuatro plazas entre cinco plantas. Organiza las paradas durante tres turnos antes de que se agote la paciencia de tus pasajeros."
+      "description": "Planifica paradas y zonas en cinco plantas. Deja sitio para maletas y viajeros con prisa en cinco días de turnos y un reto diario."
     },
     "pt-BR": {
       "title": "O ascensorista",
-      "description": "Opere um elevador antigo de quatro lugares em um prédio de cinco andares. Planeje as paradas por três turnos antes que os passageiros percam a paciência."
+      "description": "Planeje paradas e zonas em cinco andares. Reserve espaço para malas e passageiros com pressa em cinco dias de turnos e um desafio diário."
     },
     "vi": {
       "title": "Trực thang máy",
-      "description": "Kế hoạch dừng trên 5 tầng. Chọn khu vực lên tàu và tiết kiệm chỗ cho hành lý và những người đi bộ vội vã trong 5 ngày và một thử thách hàng ngày."
+      "description": "Xếp thứ tự dừng thang máy trong tòa nhà năm tầng. Đón khách theo khu, chừa chỗ cho hành lý và khách vội qua năm ngày trực và thử thách mỗi ngày."
     },
     "tr": {
       "title": "Asansör görevlisi",
-      "description": "Plan beş kat üzerinde durdu. Beş gün boyunca ve günlük bir zorlukla, binme bölgelerini seçin ve bagaj ve aceleci bisikletçiler için yer ayırın."
+      "description": "Beş katlı binada asansörün duraklarını sırala. Yolcuları bölgelere göre al, bagaja ve acelesi olanlara yer ayır. Beş günlük vardiyayı ve günlük görevi dene."
     },
     "id": {
       "title": "Petugas Lift",
-      "description": "Rencana berhenti di lima lantai. Pilih zona pendaratan dan simpan ruang untuk bagasi dan pengendara yang terburu-buru selama lima hari dan tantangan sehari-hari."
+      "description": "Atur urutan lift berhenti di lima lantai. Pilih zona penjemputan, sisakan ruang untuk barang dan penumpang yang tergesa. Coba lima hari kerja dan misi harian."
     },
     "zh-TW": {
       "title": "電梯值班員",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Лифтёр",
-      "description": "План остановок на пяти этажах. Выберите зоны посадки и сохраните место для багажа и спешивших гонщиков в течение пяти дней и ежедневного вызова."
+      "description": "Назначайте остановки лифта в пятиэтажке. Выбирайте зоны посадки, оставляйте место для багажа и тех, кто спешит. Вас ждут пять рабочих дней и задание дня."
     },
     "it": {
       "title": "Ascensorista",
-      "description": "Piano ferma su cinque piani. Scegli le zone di imbarco e risparmia spazio per i bagagli e i ciclisti in fretta per cinque giorni e una sfida giornaliera."
+      "description": "Pianifica le fermate su cinque piani, scegli le zone di salita e lascia posto ai bagagli e a chi ha fretta. Prova cinque giorni di turni e la sfida di oggi."
     }
   }
 }

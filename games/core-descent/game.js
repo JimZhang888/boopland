@@ -12,13 +12,14 @@
   let raf=0,last=0,helpPaused=false,audioContext=null,sound=false,hudKey='',viewMode='';
   let best=0,endless=0,record=0,album=0,volatile=false,course='journey';
   let toastKey='',toastArgs={},toastUntil=0,lastSaved=0;
-  const saves={},prefix='boopland-core-';
+  const saves={},prefix='boopland-core-',pendingWrites=new Set();
   const count=mask=>mask.toString(2).replaceAll('0','').length;
   function write(key,value){
-    try{localStorage.setItem(prefix+key,String(value));}catch{volatile=true;}
+    try{(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(prefix+key,String(value));pendingWrites.delete(key);}catch{pendingWrites.add(key);}
+    volatile=pendingWrites.size>0;
   }
   function read(key){
-    try{return localStorage.getItem(prefix+key);}catch{volatile=true;return null;}
+    try{return (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(prefix+key);}catch{volatile=true;return null;}
   }
   function number(key,max,whole=true){
     const n=Number(read(key));
@@ -91,7 +92,10 @@
       }
     }
     drawAlbum();
-    if(volatile)$('help-dialog').querySelector('[data-i18n="core.saveInfo"]').textContent=t('volatile');
+    saveInfo();
+  }
+  function saveInfo(){
+    $('help-dialog').querySelector('[data-i18n="core.saveInfo"]').textContent=t(volatile?'volatile':'saveInfo');
   }
   function hint(){
     const b=game.ground;
@@ -191,6 +195,7 @@
     clearInput();audioReady();
     if(!fresh&&game.mode==='paused'){
       game.mode='playing';
+      if(course==='journey'&&pendingWrites.has('camp'))camp(checkpoint);
     }else{
       if(fresh||!available()||!game.restore(available())){
         if(course==='journey')camp(null);
@@ -343,6 +348,7 @@
   function help(){
     helpPaused=game.mode==='playing';
     if(helpPaused)pause();
+    saveInfo();
     $('help-dialog').showModal();
     $('help-dialog').scrollTop=0;
   }

@@ -6,6 +6,24 @@ const App=(()=>{
   const art=Studio, board=$('board'),pad=$('pad'),content=$('content');
   const modes=['quick','cup','practice'], levels=['soft','normal','hard'];
   const faces=['you','rabbit','bear','frog'];
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    merge(next,other,before){
+      const a=next.record,b=other.record;
+      if(!b)return;
+      for(const key of ['wins','plays','cups'])if(int(b[key],1e8)){
+        const old=before.record?.[key];
+        a[key]=Math.min(1e8,b[key]+Math.max(0,a[key]-(int(old,1e8)?old:0)));
+      }
+      a.best.forEach((v,i)=>{
+        const score=b.best?.[i];
+        if(Number.isFinite(score)&&score<=1)a.best[i]=Math.max(v,score);
+      });
+      a.titles.forEach((v,i)=>{
+        if(int(b.titles?.[i],15))a.titles[i]=Math.max(v,b.titles[i]);
+      });
+    }
+  });
   const key='boopland:crayon-rush:1';
   const icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#'+name+'"/></svg>';
   const num=(x,digits=0)=>x.toLocaleString(ui.language,{minimumFractionDigits:digits,maximumFractionDigits:digits});
@@ -32,12 +50,13 @@ const App=(()=>{
       let next=round,bank=totals;
       if(state==='done'&&mode===1&&round<2)next++;
       else if(state==='done'){next=0;bank=[0,0,0,0]}
-      localStorage.setItem(key,JSON.stringify({mode,level,map,series,round:next,totals:bank,record,snapshot}));
+      localProgress.setItem(key,JSON.stringify({mode,level,map,series,round:next,totals:bank,record,snapshot}));
+      blocked=false;
     }catch{blocked=true}
   }
   function load(){
     let data;
-    try{data=JSON.parse(localStorage.getItem(key))}catch(err){blocked=err.name!=='SyntaxError'}
+    try{data=JSON.parse(localProgress.getItem(key))}catch(err){blocked=err.name!=='SyntaxError'}
     if(data&&typeof data==='object'){
       const r=data.record||{};
       for(const k of ['wins','plays','cups'])if(int(r[k],1e8))record[k]=r[k];
@@ -190,7 +209,7 @@ const App=(()=>{
     $('actions').querySelector('.main')?.focus({preventScroll:true});
   }
   function render(){
-    dirty=true;
+    dirty=true;wake();
     $('mode').innerHTML=icon(['timer','cup','redo'][mode])+t(modes[mode])+icon('down');
     $('field').innerHTML=(mode===1?(round+1)+'/3 · ':'')+t('map'+map)+icon('down');
     $('pause').disabled=state==='ready';
@@ -284,18 +303,26 @@ const App=(()=>{
     if(e.key==='Escape'&&!e.repeat){
       if(popup)hide();else if(state==='play')open('pause');return;
     }
-    if(e.key.startsWith('Arrow')&&!e.altKey&&!e.ctrlKey&&begin()){
+    if(e.key.startsWith('Arrow')&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&begin()){
       e.preventDefault();keys.add(e.key);aim=null;
     }
   });
   document.addEventListener('keyup',e=>keys.delete(e.key));
   function suspend(){if(state==='play')open('pause');else release()}
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else wake()});
   window.addEventListener('blur',suspend);
   window.addEventListener('pagehide',()=>{suspend();save()});
-  window.addEventListener('resize',()=>{release();dirty=true});
+  window.addEventListener('resize',()=>{release();dirty=true;wake()});
   window.addEventListener('boopland:languagechange',render);
-  new ResizeObserver(()=>dirty=true).observe(board);
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let ready=false,raf=0,idle=0;
+  function wake(){
+    clearTimeout(idle);
+    if(ready&&!raf&&!document.hidden)raf=requestAnimationFrame(frame);
+  }
+  function refreshBoard(){dirty=true;wake()}
+  reduced.addEventListener('change',refreshBoard);
+  new ResizeObserver(refreshBoard).observe(board);
   function frame(time){
     if(state==='play'){
       partial+=Math.min(.15,Math.max(0,(time-last)/1000));
@@ -309,14 +336,16 @@ const App=(()=>{
       if(aim&&Math.hypot(g.pens[0].x-aim.x,g.pens[0].y-aim.y)<2&&pointer===null)aim=null;
       dirty=true;
     }
-    if(dirty||state==='ready'&&!popup&&time-last>=50){
+    if(dirty||state==='ready'&&!popup&&!reduced.matches){
       art.draw(g,state,aim,time);dirty=false;
       if(state!=='play')last=time;
     }
-    requestAnimationFrame(frame);
+    raf=0;
+    if(state==='play')wake();
+    else if(state==='ready'&&!popup&&!reduced.matches)idle=setTimeout(wake,48);
   }
   load();
-  art.sheet.decode().then(()=>{render();requestAnimationFrame(frame)},()=>{});
+  art.sheet.decode().then(()=>{ready=true;render()},()=>{});
   return {get game(){return g},get phase(){return state},get seed(){return seed}};
 })();
 

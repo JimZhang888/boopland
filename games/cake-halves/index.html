@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title data-i18n="cake-halves.title">蛋糕分一分</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="7"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=fdd69291e2aa">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3.5 10 3 10 10 3 10ZM14 3 21 3 21 10 14 10ZM3 14 10 14 10 21 3 21ZM14 14 21 14 21 21 14 21Z"/></symbol>
@@ -27,7 +27,7 @@
     <h1 data-i18n="cake-halves.title"></h1>
     <nav>
       <button id="audio" class="icon"><svg><path d="M3 9 7 9 13 4 13 20 7 15 3 15Z"/><path class="on" d="M16 8 Q20 12 16 16 M19 5 Q25 12 19 19"/><path class="off" d="M16 9 22 15 M16 15 22 9"/></svg></button>
-      <button class="icon" id="help" data-i18n-title="cake-halves.help" data-i18n-label="cake-halves.help"><svg><path d="M8 9 Q8 5 12 5 Q17 5 16 10 C15 12 12 11 12 15 M12 18v.3"/><circle cx="12" cy="12" r="11"/></svg></button>
+      <button class="icon" id="help" data-i18n-title="cake-halves.help" data-i18n-label="cake-halves.help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9 Q8 5 12 5 Q17 5 16 10 C15 12 12 11 12 15 M12 18v.3"/><circle cx="12" cy="12" r="11"/></svg></button>
     </nav>
   </header>
   <main>
@@ -60,7 +60,7 @@
       <div class="goal"><span id="margin"></span><span id="protect"><svg class="gold"><use href="#prize"/></svg><span data-i18n="cake-halves.avoid"></span></span></div>
     </section>
     <div id="stage">
-      <canvas id="table" tabindex="0" data-i18n-label="cake-halves.swipe"></canvas>
+      <canvas id="table" tabindex="0" data-i18n-label="cake-halves.swipe" data-drag-input="pointer"></canvas>
       <div class="label" hidden></div><div class="label" hidden></div>
     </div>
     <section class="bottom">
@@ -87,10 +87,12 @@
   <section class="dialog-head"><h2 id="albumTitle" data-i18n="cake-halves.book"></h2><b id="sum"></b><button class="icon close" data-i18n-label="cake-halves.close"><svg><use href="#cross"/></svg></button></section>
   <div id="pages"></div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="words.js?v=c3b2255b6dc1"></script>
 <script src="cakes.js"></script>
 <script src="bakery.js"></script>
-<script src="play.js?v=26bf25dd4f0d"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="../../assets/game-book.js?v=ead58a2472f9"></script>
+<script src="play.js?v=b232c7e0d6ca"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
   let memoryOnly=false;
   function read(){
     try{
-      const data=JSON.parse((feed?.storage??localStorage).getItem(key));
+      const data=JSON.parse((feed?.storage??window.BooplandStorage??localStorage).getItem(key));
       if(data&&typeof data==='object'&&!Array.isArray(data))return data;
     }catch{ memoryOnly=true }
     return {};
@@ -46,9 +46,17 @@
     try{
       const old=read();
       mergeProgress(old);
-      (feed?.storage??localStorage).setItem(key,JSON.stringify({
-        index,daily,day:dailyDate,dailyWon,done:[...done],games:records
-      }));
+      const data={index,daily,day:dailyDate,dailyWon,done:[...done],games:records};
+      if(dailyDate!==today()&&old.day===today()){
+        data.day=old.day;
+        data.dailyWon=old.dailyWon===true;
+        data.daily=daily&&old.daily===true;
+        data.games={...records};
+        if(Array.isArray(old.games?.daily))data.games.daily=old.games.daily.slice(0,8);
+        else delete data.games.daily;
+      }
+      (feed?.storage??window.BooplandStorage??localStorage).setItem(key,JSON.stringify(data));
+      memoryOnly=false;
     }catch{memoryOnly=true}
   }
   function resetGuide(){
@@ -57,7 +65,13 @@
   function openLevel(n,replay=false){
     resetGuide();
     if(n!==current())mergeProgress(read());
-    if(n==='daily'&&dailyDate!==today()){dailyDate=today();dailyWon=false;delete records.daily}
+    if(n==='daily'&&(!daily||replay)&&dailyDate!==today()){
+      const old=read();
+      dailyDate=today();
+      dailyWon=old.day===dailyDate&&old.dailyWon===true;
+      delete records.daily;
+      if(old.day===dailyDate&&Array.isArray(old.games?.daily))records.daily=old.games.daily.slice(0,8);
+    }
     daily=n==='daily';
     if(!daily)index=n;
     puzzle=Stretch.parse(daily?Quilts.daily[dailyDate%Quilts.daily.length]:Quilts.stages[index]);
@@ -143,7 +157,9 @@
     return [t(state.seq.length%2?'order':'stop')];
   }
   function renderText(){
-    const title=daily?t('today'):t('level',{n:index+1});
+    const todayTitle=dailyDate===today()?t('today'):
+      new Intl.DateTimeFormat(I.language,{month:'numeric',day:'numeric',timeZone:'UTC'}).format(new Date(dailyDate*86400000));
+    const title=daily?todayTitle:t('level',{n:index+1});
     $('stage').textContent=title;
     $('picker').setAttribute('aria-label',t('levels')+' · '+title);
     const naps=state.seq.length+' / '+puzzle.cats.length;
@@ -204,10 +220,17 @@
       btn.onclick=()=>{sheet.close();openLevel(n,true)};
       $('numbers').appendChild(btn);
     }
-    $('daily').classList.toggle('current',daily&&dailyDate===today());
-    $('daily').querySelector('span').textContent=dailyWon&&today()===dailyDate?'✓ '+t('done'):new Intl.DateTimeFormat(I.language,{month:'numeric',day:'numeric'}).format(new Date());
+    dailyEntry();
     $('storage').textContent=feed?.saveNote||(memoryOnly?t('shortSave'):'');
   }
+  function dailyEntry(){
+    $('daily').classList.toggle('current',daily&&dailyDate===today());
+    $('daily').querySelector('span').textContent=dailyWon&&today()===dailyDate?'✓ '+t('done'):new Intl.DateTimeFormat(I.language,{month:'numeric',day:'numeric'}).format(new Date());
+  }
+  window.BooplandDay?.onChange(()=>{
+    if(daily)renderText();
+    if(sheet.open&&!$('levels').hidden)dailyEntry();
+  });
   function show(which){
     const guide=which==='guide';
     $('guide').hidden=!guide;$('levels').hidden=guide;

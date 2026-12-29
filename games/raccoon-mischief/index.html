@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>捣蛋浣熊</title>
-  <script src="../../game-loader.js?v=1" data-scripts="8"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="9"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css?v=20261216-river">
+  <link rel="stylesheet" href="style.css?v=00cd00a23fc6">
   <main class="shell">
     <header>
       <a href="../../games.html" data-i18n="common.back"></a>
@@ -29,7 +29,7 @@
       </button>
     </nav>
     <section id="stage">
-      <canvas id="world" tabindex="0" data-i18n-label="raccoon.canvas"></canvas>
+      <canvas id="world" data-drag-input="pointer" tabindex="0" data-i18n-label="raccoon.canvas"></canvas>
       <div id="objective"></div>
       <div id="toast" role="status" aria-live="polite"></div>
       <div id="context"></div>
@@ -42,15 +42,16 @@
       <button id="noise" data-i18n="raccoon.noise"></button>
       <button id="help" data-i18n-label="raccoon.help">?</button>
     </footer>
-    <dialog id="modal"><div id="dialog-nav"></div><div id="panel"></div></dialog>
+    <dialog id="modal"><div id="dialog-nav"></div><div id="panel" tabindex="-1"></div></dialog>
   </main>
-  <script src="../../i18n.js"></script>
-  <script src="translations.js"></script>
-  <script src="translations-extra.js"></script>
-  <script src="river-text.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="translations.js?v=64beb46656ae"></script>
+  <script src="translations-extra.js?v=b1ab70130463"></script>
+  <script src="river-text.js?v=06814a048c01"></script>
   <script src="engine.js?v=4"></script>
   <script src="workshop.js"></script>
-  <script src="art.js?v=20261216-river"></script>
-  <script src="game.js?v=4"></script>
+  <script src="art.js?v=94ecb6479198"></script>
+  <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="game.js?v=588170faa5a2"></script>
 </body>
 </html>

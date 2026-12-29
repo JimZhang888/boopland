@@ -54,10 +54,10 @@
   const mode=i=>i<N?'story':'extra';
   const level=i=>t(mode(i))+' '+String(i%N+1).padStart(2,'0')+' / '+N;
   const finished=()=>B.won(s);
-  function save() {
+  function save(setting) {
     try {
       const data=JSON.stringify({id,games,scores,muted});
-      if(data!==lastWrite){store.setItem(saveKey,data);lastWrite=data}
+      if(data!==lastWrite){store.setItem(saveKey,data,setting);lastWrite=data;volatile=false}
     }
     catch {volatile=true}
   }
@@ -321,6 +321,7 @@
     drawSheet();
     if(!modal.open)modal.showModal();
     if(key==='levels')scrollToLevel();
+    else $('sheet').scrollTop=0;
     if(key==='win')bottomFocus();
   }
   function bottomFocus(){ $('bottom').querySelector('.primary')?.focus({preventScroll:true}); }
@@ -417,7 +418,7 @@
   $('hint').onclick=hint;
   $('swap').onclick=()=>play(B.SWAP);
   $('sound').onclick=()=>{
-    muted=!muted;soundButton();save();
+    muted=!muted;soundButton();save('muted');
     if(muted)context?.suspend().catch(()=>{});
     else hit('swap');
   };
@@ -427,7 +428,10 @@
     const key=e.key.toLowerCase();
     const offsets={arrowup:-b.w,arrowright:1,arrowdown:b.w,arrowleft:-1};
     if(Object.hasOwn(offsets,key)){
-      e.preventDefault();play(s.pos+offsets[key]);
+      e.preventDefault();
+      const target=s.pos+offsets[key];
+      // A step beyond the top or left edge must not become the swap command (-1).
+      if(target>=0&&target<b.cells.length)play(target);
     }else {
       const target={z:'undo',h:'hint',x:'swap',escape:'pause'}[key];
       if(typeof target==='string'&&!$(target).hidden){e.preventDefault();$(target).click()}

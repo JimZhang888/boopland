@@ -13,11 +13,11 @@
     "de": {"title":"Blütenbäche","description":"Verbinde gleiche Blüten und fülle jedes Feld mit Bächen. Entdecke 72 Gartenpläne in sechs botanischen Heften."},
     "es": {"title":"Arroyos en flor","description":"Une flores iguales y llena cada casilla de arroyos. Explora 72 jardines en seis cuadernos botánicos."},
     "pt-BR": {"title":"Riachos em Flor","description":"Ligue flores iguais e preencha cada casa com riachos. Explore 72 jardins em seis cadernos botânicos."},
-    "vi": {"title":"Nối hoa bên suối","description":"Gặp hoa tương đồng và lấp đầy mỗi ô với dòng suối. Khám phá 72 kế hoạch vườn trong sáu cuốn sách thực vật."},
-    "tr": {"title":"Çiçek yolları","description":"Maç çiçekleri katılın ve her kare akıntılarla doldurun. 72 bahçe planını altı botanik not defterinde keşfedin."},
-    "id": {"title":"Sambung Bunga","description":"Bergabunglah dengan bunga yang cocok dan isi setiap kotak dengan aliran. Menjelajahi 72 rencana taman di enam buku catatan botani."},
+    "vi": {"title":"Nối hoa bên suối","description":"Nối hoa cùng hình, dẫn suối qua mọi ô. Hoàn thành 72 bản vẽ khu vườn trong sáu tập thực vật."},
+    "tr": {"title":"Çiçek yolları","description":"Aynı şekildeki çiçekleri birleştir ve dereleri her kareden geçir. Altı bitki kitabında 72 bahçe çizimini tamamla."},
+    "id": {"title":"Sambung Bunga","description":"Hubungkan bunga yang bentuknya sama dan alirkan air ke setiap petak. Lengkapi 72 pola taman dalam enam buku tumbuhan."},
     "zh-TW": {"title":"花溪連線","description":"牽起同形花朵，讓小溪鋪滿每一格。在六冊植物圖鑑中解開72張花園圖紙。"},
-    "ru": {"title":"Цветочные тропы","description":"Присоединяйтесь соответствующие цветы и заполнить каждый квадрат с потоками. Исследуйте 72 плана садов в шести ботанических тетрадях."},
-    "it": {"title":"Sentieri di fiori","description":"Unisciti ai fiori corrispondenti e riempi ogni quadrato con i flussi. Esplora 72 piani di giardino in sei quaderni botanici."}
+    "ru": {"title":"Цветочные тропы","description":"Соединяйте цветы одинаковой формы и проводите ручьи через каждую клетку. Завершите 72 чертежа садов в шести ботанических альбомах."},
+    "it": {"title":"Sentieri di fiori","description":"Unisci i fiori della stessa forma e fai passare i ruscelli per ogni casella. Completa i 72 progetti di giardini in sei volumi botanici."}
   }
 }

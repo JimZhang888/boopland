@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Xe điện đụng giấy",
-      "description": "Đưa xe đỏ và thả nó khi đầy pin để đẩy đối thủ ra khỏi bàn giấy đang co lại."
+      "description": "Kéo xe đỏ để lấy đà rồi thả khi đầy lực. Húc đối thủ khỏi chiếc bàn giấy ngày càng nhỏ!"
     },
     "tr": {
       "title": "Kâğıt çarpışan arabalar",
-      "description": "Kırmızı arabayı yönlendir ve rakibi küçülen bir kâğıt masasından düşürmek için tam yükle serbest bırak."
+      "description": "Kırmızı arabayı sürükle, güç dolunca bırak. Küçülen kâğıt masadan rakiplerini düşür!"
     },
     "id": {
       "title": "Bom-Bom Kertas",
-      "description": "Memandu mobil merah dan melepaskan pada penuh tagihan untuk bump pesaing off sebuah meja kertas yang menyusut."
+      "description": "Seret mobil merah lalu lepas saat tenaga penuh. Tabrak lawan hingga keluar dari meja kertas yang makin kecil!"
     },
     "zh-TW": {
       "title": "紙上碰碰車",
@@ -52,7 +52,7 @@
     },
     "ru": {
       "title": "Бумажный автодром",
-      "description": "Руководство красный автомобиль и выпуск на полную зарядку, чтобы ударить соперников с уменьшающейся бумажной стол."
+      "description": "Потяни красную машину и отпусти при полном заряде. Стол уменьшается — сбивай соперников с края!"
     },
     "it": {
       "title": "Autoscontro di carta",

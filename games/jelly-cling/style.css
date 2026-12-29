@@ -25,7 +25,7 @@ button {
 .bare svg { width:25px;height:25px }
 button:disabled { opacity:.50; cursor:default }
 @media(hover:hover) {
-  button:enabled:hover,a:hover { transform:translateY(-2px); color:var(--green) }
+  button:enabled:hover,a:hover { color:var(--green) }
   button:not(.bare):enabled:hover { border-color:var(--green) }
   .bare:hover { background:#e0e4d285 }
 }
@@ -95,7 +95,7 @@ html:not(:lang(zh-CN),:lang(ja),:lang(ko)) { --hand:Georgia,serif }
 #seek { width:100%; accent-color:#568462; height:40px; cursor:pointer; margin:0 }
 #watch button { min-width:44px }
 #watch #pause { background:#e2eddb }
-dialog {
+dialog {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);
   width:min(470px,calc(100% - 24px)); border:1px solid #b5a88b; border-radius:24px 19px 25px 20px;
   background-color:#fffdf3; background-image:linear-gradient(#fffdf3aa,#fffdf3aa),var(--grain); color:var(--ink);
   max-height:calc(100vh - 28px); max-height:calc(100dvh - max(14px,env(safe-area-inset-top)) - max(14px,env(safe-area-inset-bottom)));

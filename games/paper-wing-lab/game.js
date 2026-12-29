@@ -24,10 +24,22 @@
   const valid=o=>o&&int(o.paper,0,2)&&int(o.wing,0,4)&&int(o.tail,-2,2)&&int(o.fold,0,2)&&int(o.clip,0,2)&&
     Number.isFinite(o.speed)&&o.speed>=2.5&&o.speed<=10&&int(o.angle,-12,47);
   const start=()=>({...Flight.standard,speed:5,angle:8});
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    scores:{scores:'max'},
+    merge(next,other,before,slots){
+      slots(next.slots,other.slots,before.slots||[null,null,null]);
+      for(const i of next.records.keys()){
+        const distance=other.records?.[i];
+        if(Number.isFinite(distance)&&distance<=999)next.records[i]=Math.max(next.records[i],distance);
+      }
+      if(valid(other.design)&&JSON.stringify(next.design)===JSON.stringify(before.design||start()))next.design=other.design;
+    }
+  });
   const key='boopland.paper-wing-lab.v1';
   let data={id:0,design:start(),slots:[null,null,null],scores:Array(24).fill(0),records:Array(6).fill(0)},volatile=false;
   try{
-    const saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)||'{}');
+    const saved=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(key)||'{}');
     if(int(saved?.id,0,29))data.id=saved.id;
     if(valid(saved?.design))data.design=saved.design;
     if(Array.isArray(saved?.slots))data.slots=data.slots.map((_,i)=>valid(saved.slots[i])?saved.slots[i]:null);
@@ -35,7 +47,7 @@
     if(Array.isArray(saved?.records))data.records=data.records.map((_,i)=>Number.isFinite(saved.records[i])?clamp(saved.records[i],0,999):0)
   }catch{volatile=true}
   function save(){
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data));volatile=false}catch{volatile=true}
+    try{(window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify(data));volatile=false}catch{volatile=true}
   }
   let d=data.design,m,run,mark,phase='ready',elapsed=0,prev=0,raf=0,drag=null,last=null,ghost=-1,ref=null;
   let sheet='',draft=null,foldGesture=null,confirmation=-1,resumeLater=false;
@@ -311,11 +323,14 @@
   };
   board.onpointercancel=cancelGesture;
   board.onlostpointercapture=cancelGesture;
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){if(phase==='flying')launch();resumeLater=false;cancelGesture()}
-  });
+  function suspend(){
+    if(phase==='flying')launch();
+    resumeLater=false;cancelGesture();
+  }
+  window.addEventListener('blur',suspend);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});
   document.addEventListener('keydown',e=>{
-    if(dialog.open||e.repeat||e.target.closest('button,input,a'))return;
+    if(dialog.open||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('button,input,a'))return;
     if(e.code==='Space'){e.preventDefault();launch()}
   });
   window.addEventListener('boopland:languagechange',()=>{labels();render();if(sheet)displaySheet()});

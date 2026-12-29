@@ -14,10 +14,24 @@
   const pack=marks=>marks.map(v=>v+1).join('');
   const unpack=str=>Array.from(str,x=>x-1);
   const select=new Map(P.map(p=>[p.id,p]));
+  const storage=window.BooplandFeed?.storage ?? window.BooplandProgress({
+    merge(next,other,before){
+      if(other.version!==1)return;
+      const current='day-'+today();
+      // A late brushstroke updates its own puzzle, even while a second tab plays today.
+      for(const field of ['pages','album']){
+        for(const [id,entry] of Object.entries(other[field]||{})){
+          if(!/^day-\d{1,6}$/.test(id))continue;
+          if(JSON.stringify(next[field][id])===JSON.stringify(before[field]?.[id]))next[field][id]=entry;
+        }
+      }
+      if(other.current===current && next.current.startsWith('day-') && next.current!==current)next.current=current;
+    }
+  });
   let canSave=true;
   function readSave(){
     let raw;
-    try{raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey));}catch{}
+    try{raw=JSON.parse(storage.getItem(storageKey));}catch{}
     if(raw?.version!==1)raw={};
     const result={version:1,pages:{},album:{},sketches:{},lastSize:Studio.sizes.includes(raw.lastSize)?raw.lastSize:5};
     for(const n of Studio.sizes){
@@ -65,17 +79,20 @@
   const board = $('board'), dialogs = [...document.querySelectorAll('dialog')];
   const countCollected = () => P.filter(p=>saved.album[p.id]).length;
   const formatTime = value => `${String(Math.floor(value / 60)).padStart(2, '0')}:${String(value % 60).padStart(2, '0')}`;
-  function persist() {
+  function persist(checkpoint=false) {
+    const wasAvailable = canSave;
     try {
+      if (checkpoint && storage.canCheckpoint?.(storageKey)===false) return canSave;
       // Prefer the actual pictures to a large undo cache when storage is tight.
-      try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify(saved)); }
+      try { storage.setItem(storageKey, JSON.stringify(saved)); }
       catch (err) {
         if(err.name!=='QuotaExceededError')throw err;
-        (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify(saved,(key,v)=>key==='undo'||key==='redo'?undefined:v));
+        storage.setItem(storageKey, JSON.stringify(saved,(key,v)=>key==='undo'||key==='redo'?undefined:v));
       }
       canSave=true;
     }
     catch { canSave = false; }
+    if (wasAvailable !== canSave) setStatus(statusKey, statusValues);
     return canSave;
   }
   function setStatus(key, values = {}) {
@@ -146,7 +163,7 @@
     $('puzzle-title').textContent=finished?t(puzzle.name):special?label:t('puzzleTitle');
     $('puzzle-size').textContent=puzzle.size+' × '+puzzle.size;
     $('chapter-name').textContent=special?label:t('chapter'+puzzle.chapter);
-    $('page-label').textContent=dated(puzzle)?dateLabel(puzzle):puzzle.draft?t('pagesTitle'):t('pageLabel',{n:index+1});
+    $('page-label').textContent=dated(puzzle)?dateLabel(puzzle):puzzle.draft?t('trial'):t('pageLabel',{n:index+1});
     $('daily').classList.toggle('done',!!saved.album['day-'+today()]);
 
     $('time').textContent = formatTime(page.seconds);
@@ -266,8 +283,8 @@
     $('paint-result').textContent=t(puzzle.draft?'studio':'paint');
     $('result-album').hidden=nextUnfinished()<0;
     $('result-art').innerHTML = art(puzzle);
-    $('result-title').textContent = t(puzzle.name);
-    $('result-copy').textContent = dated(puzzle)?dateLabel(puzzle):puzzle.draft?t("logical"):countCollected() === P.length ? t('allDone') : t('resultCopy', { name: t(puzzle.name) });
+    $('result-title').textContent = t(puzzle.draft?'pageDone':puzzle.name);
+    $('result-copy').textContent = dated(puzzle)?dateLabel(puzzle):puzzle.draft?t('draftNote'):countCollected() === P.length ? t('allDone') : t('resultCopy', { name: t(puzzle.name) });
     $('result-stats').textContent = t('resultStats', { time: formatTime(page.seconds), hints: page.hints });
     $('next-page').textContent = t(nextUnfinished() < 0 ? 'allCollected' : 'next');
   }
@@ -347,6 +364,10 @@
   function finishStroke(event,cancel=false){
     if(!stroke || event && event.pointerId!==stroke.pointerId)return;
     const prev=stroke;
+    // The last contact can land in a new cell without an intervening move.
+    if(event&&!cancel&&(prev.axis||Math.hypot(event.clientX-prev.x,event.clientY-prev.y)>=5)){
+      preview(indexAt(event.clientX,event.clientY,true));
+    }
     clearTimeout(prev.timer);cancelAnimationFrame(prev.raf);
     stroke=null;
     $('kitten').classList.remove('busy');
@@ -431,7 +452,7 @@
   });
   board.addEventListener('focusin', event => { const cell = event.target.closest('.cell'); if (cell) { focusCell(Number(cell.dataset.index), false); highlightCell(focusIndex); } });
   board.addEventListener('keydown', event => {
-    if(stroke || panGesture)return;
+    if(stroke || panGesture || event.altKey || event.ctrlKey || event.metaKey)return;
     const n = puzzle.size, row = Math.floor(focusIndex / n), col = focusIndex % n;
     const movement = { ArrowLeft: row * n + Math.max(0, col - 1), ArrowRight: row * n + Math.min(n - 1, col + 1), ArrowUp: Math.max(0, row - 1) * n + col, ArrowDown: Math.min(n - 1, row + 1) * n + col, Home: row * n, End: row * n + n - 1 };
     if (event.key in movement) { event.preventDefault(); focusCell(movement[event.key]); }
@@ -457,7 +478,7 @@
     if(dialogs.some(d=>d.open))return;
     if(event.key==='Escape' && stroke){finishStroke(null,true);return;}
     const k=event.key.toLowerCase();
-    if((event.ctrlKey||event.metaKey)&&(k==='z'||k==='y')){
+    if((event.ctrlKey||event.metaKey)&&!event.altKey&&(k==='z'||k==='y')){
       event.preventDefault();step(event.shiftKey||k==='y');
     }
   });
@@ -507,10 +528,15 @@
     afterEdit();
   };
 
+  function renderSaveRule() {
+    $('save-rule').textContent = window.BooplandFeed?.saveNote ?? t(canSave ? 'ruleSave' : 'noSave');
+  }
   function openDialog(id) {
     finishStroke(); clearTimeout(resultTimer); resultTimer = null;
     dialogs.forEach(dialog => { if (dialog.open) dialog.close(); });
-    lastTick = performance.now(); persist(); $(id).showModal(); $(id).scrollTop=0;
+    lastTick = performance.now(); persist(true);
+    if (id === 'help-dialog') renderSaveRule();
+    $(id).showModal(); $(id).scrollTop=0;
   }
   dialogs.forEach(dialog => {
     dialog.querySelectorAll('[data-close]').forEach(node => node.addEventListener('click', () => dialog.close()));
@@ -597,16 +623,25 @@
     if (activeMs >= 1000) {
       page.seconds = Math.min(360000, page.seconds + Math.floor(activeMs / 1000)); activeMs %= 1000;
       $('time').textContent = formatTime(page.seconds);
-      if (page.seconds % 5 === 0 && !stroke) persist();
+      if (page.seconds % 5 === 0 && !stroke) persist(true);
     }
   }
   setInterval(tick, 500);
-  document.addEventListener('visibilitychange', () => { finishStroke(); lastTick = performance.now(); persist(); });
-  window.addEventListener('blur', () => { finishStroke(); lastTick = performance.now(); persist(); });
+  document.addEventListener('visibilitychange', () => { finishStroke(); lastTick = performance.now(); persist(true); });
+  window.addEventListener('blur', () => { finishStroke(); lastTick = performance.now(); persist(true); });
   window.addEventListener('focus', () => { lastTick = performance.now(); });
-  window.addEventListener('pagehide', () => { finishStroke(); persist(); });
+  window.addEventListener('pagehide', () => { finishStroke(); persist(true); });
+  window.BooplandDay?.onChange(()=>{
+    $('daily').classList.toggle('done',!!saved.album['day-'+today()]);
+    if(!$('daily-dialog').open)return;
+    const choices=()=>document.querySelectorAll('#daily-dialog .day');
+    const focus=[...choices()].indexOf(document.activeElement);
+    renderDays();
+    if(focus>=0)choices()[focus]?.focus();
+  });
   window.addEventListener('boopland:languagechange', () => {
     renderText();
+    if($('help-dialog').open)renderSaveRule();
     if($('logic-dialog').open)explain();
     if($('daily-dialog').open)renderDays();
     if($('art-dialog').open)studio.refresh();

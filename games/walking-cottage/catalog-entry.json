@@ -38,28 +38,28 @@
       "description": "Ajude o ratinho a mover a casa empurrando as paredes. Alinhe a porta com a bandeira vermelha e saia."
     },
     "vi": {
-      "title": "Đẩy nhà đi nào",
-      "description": "Hãy giúp con chuột đẩy tường để di chuyển nhà. Đặt cờ lên cửa và ra ngoài."
+      "title": "Đẩy căn nhà",
+      "description": "Giúp chuột đi vòng qua tủ và đẩy tường để dịch chuyển cả nhà. Đưa cửa đến trước cờ đỏ rồi bước ra ngoài!"
     },
     "tr": {
       "title": "Yürüyen ev",
-      "description": "Farenin duvarları itmesine ve kulübeyi hareket ettirmesine yardım et. Bayrakla kapıyı sırala ve dışarı çık."
+      "description": "Fareyi dolabın etrafından geçir, duvarları iterek evi kaydır. Kapı kırmızı bayrakla hizalanınca dışarı çık!"
     },
     "id": {
       "title": "Rumah Berjalan",
-      "description": "Bantuan tikus mendorong dinding untuk memindahkan pondok. Jajarkan pintu dengan bendera dan keluar."
+      "description": "Bantu tikus mengitari lemari lalu dorong dinding untuk memindahkan rumah. Sejajarkan pintu dengan bendera merah dan keluarlah!"
     },
     "zh-TW": {
       "title": "推著小屋走",
       "description": "幫小鼠繞過衣櫃，頂著牆挪動整座小屋。門一對準紅旗，就能走出去啦。"
     },
     "ru": {
-      "title": "Движущийся домик",
-      "description": "Помощь мыши нажать стены, чтобы переместить коттедж. Выстроить дверь с флагом и выйти."
+      "title": "Домик на ходу",
+      "description": "Помоги мышонку обойти шкаф и передвинуть дом, толкая стены. Когда дверь окажется напротив красного флага, выходи!"
     },
     "it": {
       "title": "Casetta in viaggio",
-      "description": "Aiuta il mouse spingere le pareti per spostare il cottage. Allineate la porta con la bandiera e uscite."
+      "description": "Aiuta il topolino ad aggirare l’armadio. Spingi le pareti per spostare la casa e, quando la porta è davanti alla bandiera rossa, esci!"
     }
   }
 }

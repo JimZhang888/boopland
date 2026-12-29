@@ -4,7 +4,7 @@ body{margin:0;background:var(--grain),url(sewing.svg) center center / max(1090px
 .defs{position:absolute;width:0;height:0}
 button,a{color:inherit;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--grain),var(--paper);border:1.45px solid var(--edge);border-radius:17px 15px 18px 16px;box-shadow:0 2px #d7c5a8;text-decoration:none;cursor:pointer;min-height:44px;padding:5px 13px;transition:transform .12s,background-color .12s;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
 button:disabled{color:#a89883;border-color:#cdbc9f;background-color:#fcf6e9;box-shadow:0 2px #e4d7c2;cursor:default}
-@media(hover:hover){button:enabled:hover,a:hover{transform:translateY(-2px);background-color:#ffefcc}}
+@media(hover:hover){button:enabled:hover,a:hover{background-color:#ffefcc}}
 button:enabled:active,a:active{transform:translateY(2px);box-shadow:none}
 :focus-visible{outline:3px solid #396d91;outline-offset:2px}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -41,6 +41,7 @@ dialog{border:1.6px solid #937857;color:inherit;background:var(--grain),var(--pa
 dialog::backdrop{background:#503f3254}
 #close{position:absolute;right:10px;top:10px;border:none;background:none;box-shadow:none}
 h2{font-size:1.55rem;margin:0 27px 12px;text-wrap:balance}
+dialog:not(:has(.grid)) h2{margin-inline:45px;overflow-wrap:anywhere}
 p{font-weight:500;line-height:1.5;margin:10px 0}
 .actions,.pages{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
 .actions button{flex:auto}
@@ -69,6 +70,7 @@ p{font-weight:500;line-height:1.5;margin:10px 0}
 @media(max-width:359px){
   #levels{padding:5px 8px;font-size:.84rem}
   h1{font-size:1rem}
+  h1:lang(id){font-size:4.5vw;letter-spacing:0;left:calc(50% - 24px)}
   nav{gap:5px}nav button{font-size:.75rem}
 }
 @media(min-aspect-ratio:6/5) and (max-height:600px){

@@ -35,6 +35,18 @@ test('exploration persists and opaque walls block vision',()=>{const s=arena();s
 test('save validation rejects corruption, impossible stats, wrong versions and invalid map topology',()=>{const s=E.newGame({seed:'save'}),serialized=E.serialize(s);assert.deepEqual(E.deserialize(serialized),s);for(const raw of ['',null,'{bad}',serialized.slice(0,-10),serialized.replace('checksum','broken'),'x'.repeat(150001)])assert.equal(E.deserialize(raw),null);for(const mutation of [s=>s.version=2,s=>s.player.hp=-1,s=>s.player.hp=99999,s=>s.rng=0,s=>s.map.exit=0,s=>s.map.tiles.fill(0),s=>s.enemies[0].hp=0,s=>s.enemies[1].id=s.enemies[0].id,s=>s.status='won',s=>s.player.focus=99,s=>s.items[1].id=s.items[0].id,s=>s.map.seen=[],s=>s.player.x=99,s=>s.role='unknown']){const n=copy(s);mutation(n);assert.equal(E.validate(n),false);assert.throws(()=>E.serialize(n));}});
 test('resuming preserves turns, fog, pending attacks and future random generation exactly',()=>{let s=arena();s.enemies=[foe('rat',6,5)];s=apply(s,{type:'guard'});let resumed=E.deserialize(E.serialize(s));assert.deepEqual(resumed,s);s=apply(s,{type:'guard'});resumed=apply(resumed,{type:'guard'});assert.deepEqual(resumed,s);for(const n of [s,resumed]){n.enemies=[];Object.assign(n.player,E.xy(n.map.exit));}assert.deepEqual(apply(s,{type:'descend'}),apply(resumed,{type:'descend'}));});
 test('seeded mixed valid/invalid action fuzz preserves invariants and immutable inputs',()=>{let r=91227;const rand=n=>{r=(Math.imul(r,1664525)+1013904223)>>>0;return r%n;};for(let seed=0;seed<100;seed++){let s=E.newGame({seed:'fuzz-'+seed,role:Object.keys(E.ROLES)[seed%3],difficulty:Object.keys(E.DIFFICULTIES)[seed%3]});for(let j=0;j<250;j++){const choice=rand(9),[dx,dy]=E.DIRS[rand(4)],a=choice<4?{type:'move',dx,dy}:choice===4?{type:'guard'}:choice===5?{type:'potion'}:choice===6?{type:'bomb',target:s.enemies[0]?.id}:choice===7?{type:'sweep'}:{type:'descend'};const old=JSON.stringify(s),res=E.step(s,a);assert.equal(JSON.stringify(s),old);assert.equal(res.state.turn,s.turn+(res.accepted?1:0));assert.equal(E.validate(res.state),true,'fuzz '+seed+' step '+j);s=res.state;if(s.status!=='playing')break;}}});
-test('all 8 language dictionaries cover all keys with identical placeholders',()=>{const keys=Object.keys(M.en).sort();assert.equal(Object.keys(M).length,8);for(const [lang,m]of Object.entries(M)){assert.deepEqual(Object.keys(m).sort(),keys,lang);for(const key of keys){assert.ok(m[key].trim().length>0);const slots=s=>(s.match(/\{\w+\}/g)||[]).sort();assert.deepEqual(slots(m[key]),slots(M.en[key]),lang+' '+key);}}});
+test('all 14 language dictionaries cover all keys with identical placeholders',()=>{
+  const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];
+  const keys=Object.keys(M.en).sort();
+  const slots=s=>(s.match(/\{\w+\}/g)||[]).sort();
+  assert.deepEqual(Object.keys(M).sort(),languages.sort());
+  for(const [lang,m] of Object.entries(M)){
+    assert.deepEqual(Object.keys(m).sort(),keys,lang);
+    for(const key of keys){
+      assert.ok(m[key].trim().length>0,lang+' '+key);
+      assert.deepEqual(slots(m[key]),slots(M.en[key]),lang+' '+key);
+    }
+  }
+});
 test('boss targeted pattern expands distinctly at two health thresholds',()=>{const tileCounts=[];for(const hp of [250,150,80]){const s=arena();s.floor=15;s.key=false;s.enemies=[foe('boss',8,5,{hp,maxHP:300,pattern:2})];const n=apply(s,{type:'guard'});tileCounts.push(n.enemies[0].intent.tiles.length);}assert.deepEqual(tileCounts,[1,5,9]);});
 test('invalid future equipment values and over-capacity supplies cannot enter a resumed game',()=>{const s=E.newGame({seed:'bad-gear'});s.items.find(i=>i.type==='weapon').value=99;assert.equal(E.validate(s),false);const n=E.newGame({seed:'bad-pack'});n.player.potions=6;assert.equal(E.validate(n),false);});

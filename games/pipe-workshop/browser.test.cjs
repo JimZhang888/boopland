@@ -189,7 +189,7 @@ async function main(){
       assert.equal(await c.val('document.documentElement.lang'),lang);
       assert.ok((await c.val('document.querySelector("#back").href')).includes('lang='+lang));
       assert.ok(!(await c.val('document.title')).includes('pipeWorkshop.'));
-      assert.ok((await c.val('document.querySelector("#level-caption").textContent')).includes('99 / 99'));
+      assert.match(await c.val('document.querySelector("#level-caption").textContent'),/\b99\s*\/\s*99\b/,lang+' final blueprint');
       for(const [w,h] of viewports){
         await c.size(w,h);const measurement=await c.val(layout);
         assert.deepEqual(measurement.scroll,[w,h],lang+' '+w+'×'+h+' document overflow');

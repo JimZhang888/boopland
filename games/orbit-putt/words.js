@@ -67,34 +67,34 @@
       'Colina ao sol|Areia em flor|Baía de Menta|Lago de gelo|As colinas|Pomar elástico|Portais gêmeos|Curva de neve|Trilha de bordo|Primeiro voo|Maré dupla|Órbita final'
     ],
     "vi": [
-      "Một gậy quanh sao", "Cách chơi", "Kéo bóng về phía cờ", "Chọn một lỗ", "Đóng", "Đường nét", "≤ {n}", "Tìm bóng", "Hoàn tác", "Chơi lại", "Kéo bóng lại và thả ra",
-      "Kéo tới nơi khác để xoay", "Thử lại", "Lỗ tiếp theo", "Điện", "Quay lại để hủy bỏ", "Đã bắn trúng mục tiêu!", "Đưa lại cho một cú nữa", "Đi xuống nước! Quay lại chỗ cuối cùng của anh",
-      "Quá nhanh! Thử giảm tốc độ", "Đi tới hành tinh khác", "Trong cốc!", "Lỗ trong một!", "Lỗ {n} · Đầu {s}", "Điểm cao nhất {n}", "{n} trong 36 ngôi sao",
-      "Bật âm", "Tắt âm", "Kéo bóng ra khỏi mục tiêu, rồi thả ra, kéo lâu hơn sẽ tăng sức mạnh. Quay lại quả bóng để hủy bỏ.", "Kéo đến bất kỳ nơi nào khác để xoay hành tinh. Tìm bóng sẽ khởi động lại. Undo lấy lại cú putt cuối cùng của anh.",
-      "Đánh trúng mục tiêu cho 3 sao. Một cú đánh quá sẽ có hai điểm, kết thúc sẽ có ít nhất một điểm, một quả bóng nhanh sẽ vượt qua cốc.", "Cát làm bạn chậm lại. Đánh mạnh hơn một chút",
-      "Tránh nước, một lần đổ nước sẽ gây chấn thương", "Băng trượt. Thử một cú đánh nhẹ nhàng đi", "Đỉnh núi bẻ cong, bắn xuống", "Người đạp bóng màu cam đạp bóng đi",
-      "Cổng Violet đã được kết nối. Đánh một cái đi", "Đánh vào ngôi sao vàng để bay đến hành tinh kế tiếp", "Chỉ phiên này", "Đánh bóng ở rìa để quay lại",
-      "Sunset|Cát Apricot|Vịnh Mint|Hồ Crystal|Ngọn đồi lộn xộn|Vườn quả|Cổng đôi|Đường cong tuyết|Hành lang Lá Maple|Chuyến bay đầu tiên|Twin Tide|Quỹ đạo cuối cùng"
+      "Một gậy quanh sao", "Cách chơi", "Gôn trên hành tinh. Kéo bi trắng ngược hướng cờ đỏ rồi thả.", "Chọn một lỗ", "Đóng", "Số gậy", "≤ {n}", "Tìm bóng", "Hoàn tác", "Chơi lại", "Kéo bóng rồi thả",
+      "Kéo chỗ trống để xoay", "Thử lại", "Lỗ tiếp theo", "Lực", "Kéo về tâm bóng để hủy", "Đã ngắm trúng!", "Kéo bóng để đánh tiếp", "Bóng rơi vào nước, trở về chỗ cũ",
+      "Nhanh quá! Thử đánh nhẹ hơn", "Bay sang hành tinh kế", "Vào lỗ rồi!", "Một gậy vào lỗ!", "Lỗ {n} · {s} gậy", "Tốt nhất {n} gậy", "{n} trong 36 ngôi sao",
+      "Bật âm", "Tắt âm", "Giữ bóng trắng, kéo ngược hướng mục tiêu rồi thả để đánh. Kéo càng xa, lực càng lớn. Kéo lại tâm bóng để hủy.", "Kéo bên ngoài bóng để xoay hành tinh. Chạm Tìm bóng để trở lại góc đánh. Hoàn tác rút lại cú vừa đánh.",
+      "Vào lỗ trong số gậy mục tiêu được ba sao, thêm một gậy được hai sao. Vào lỗ luôn được ít nhất một sao. Bóng quá nhanh sẽ lướt qua miệng lỗ.", "Cát làm chậm bóng. Đánh mạnh hơn một chút",
+      "Tránh nước. Rơi xuống nước cũng tính một gậy", "Băng trơn. Thử đánh thật nhẹ", "Bóng lăn lệch theo sườn đồi", "Đệm màu cam làm bóng bật ra",
+      "Hai xoáy tím thông nhau. Đánh bóng vào thử xem", "Đánh trúng sao vàng để bay sang hành tinh kế", "Chỉ lưu lần này", "Chạm bóng trắng ở mép để về góc đánh",
+      "Đồi nắng|Cát hoa mơ|Vịnh bạc hà|Hồ kẹo đá|Đồi nhấp nhô|Vườn nảy bóng|Xoáy đôi|Khúc cua tuyết|Lối lá phong|Chuyến bay đầu tiên|Kênh sao đôi|Quỹ đạo cuối cùng"
     ],
     "tr": [
-      "Gezegende golf", "Nasıl oynanır", "Bayrak yönünde put yapmak için topu geri çek", "Bir delik seçin", "Kapat", "Atış", "≤ {n}", "Topu bul", "Geri al",
-      "Baştan", "Topu geri çek ve bırak", "Çevirmek için başka bir yere çekin", "Tekrar dene", "Sıradaki delik", "Güç", "İptal için geri dön", "Hedef!", "Bir dahaki vuruş için geri çekil",
-      "Suya! Son yere dön", "Çok hızlı! Daha az güç kullan", "Bir sonraki gezegene uçmak", "Kupaya!", "Bir delik!", "Delik {n} · {s} vuruş", "En iyi puan {n}",
-      "36 yıldızdan {n}'si", "Sesi aç", "Sesi kapat", "Topu hedeften uzaklaştır, sonra bırak. İptal etmek için topa dön.", "Gezegeni döndürmek için başka bir yere çekin. Topu bul, görüntüyü yeniden başlat. Geri al, son vuruşunu geri alır.",
-      "Üç yıldız için hedefe ulaş. Bir vuruşla iki puan kazanırsın, bitirmek en azından bir puan kazanır.Hızlı bir top kupanın üstünden atlamış olur.",
-      "Kum yavaşlatıyor. Biraz daha sert vur", "Sudan kaçının, bir sıçrama bir darbeye neden olur", "Buz kaygan. Nazik bir vuruş yap", "Tepeler, atışın aşağıya doğru eğilmesini sağlar",
-      "Turuncu lastikler topu uzaklaştırıyor", "Mor portallar bağlandı. Bir tane hedefle", "Bir sonraki gezegene uçmak için altın yıldıza vur", "Bu oturumda",
-      "Topu geri dönmek için kenarından vur", "Sunnyside|Apricot kumları|Mint Bay|Kristal göl|Yükselen tepeler|Meyve bahçesi|İkiz Portallar|Kar eğrisi|Maple Leaf Koridoru|İlk uçuş|İkiz Geçitler|Son Yörünge"
+      "Gezegende golf", "Nasıl oynanır", "Gezegende golf. Beyaz topu kırmızı bayrağın ters yönüne çekip bırak.", "Delik seç", "Kapat", "Vuruş", "≤ {n}", "Topu bul", "Geri al",
+      "Baştan", "Topu çek ve bırak", "Boş alanı sürükle", "Tekrar dene", "Sıradaki delik", "Güç", "İptal için topun ortasına dön", "Tam isabet!", "Yeni vuruş için topu çek",
+      "Suya düştü. Top eski yerine döndü.", "Çok hızlı! Daha hafif vur", "Sonraki gezegene uçuş", "Top delikte!", "Tek vuruşta!", "Delik {n} · {s} vuruş", "En iyi {n} vuruş",
+      "36 yıldızdan {n}'si", "Sesi aç", "Sesi kapat", "Beyaz topu tutup hedefin ters yönüne çek ve bırak. Ne kadar uzağa çekersen vuruş o kadar güçlü olur. İptal için topun merkezine dön.", "Gezegeni çevirmek için topun dışını sürükle. Topu bul ile vuruş açısına dön. Geri al son vuruşu siler.",
+      "Hedef vuruş sayısını aşmadan bitirirsen üç, bir fazla vuruşla iki yıldız alırsın. Bitirince en az bir yıldız kazanırsın. Çok hızlı top deliği geçer.",
+      "Kum topu yavaşlatır. Biraz daha sert vur", "Sudan kaçın. Suya düşen top da bir vuruş sayılır", "Buz kaygan. Hafifçe vur", "Top yamaçtan aşağı kıvrılır",
+      "Turuncu tamponlar topu sektirir", "Mor girdaplar bağlantılı. Topu birine gönder", "Sonraki gezegene uçmak için altın yıldızı vur", "Yalnız bu oturumda",
+      "Vuruş açısına dönmek için kenardaki beyaz topa dokun", "Güneşli yamaç|Kayısı kumsalı|Nane koyu|Şeker gölü|Dalgalı tepeler|Seksek bahçesi|İkiz girdaplar|Karlı viraj|Akçaağaç yolu|İlk uçuş|Çift yıldız kanalı|Son Yörünge"
     ],
     "id": [
-      "Golf Planet Mini", "Cara bermain", "Tarik bola kembali untuk putt ke arah bendera", "Pilih lubang", "Tutup", "Stroke", "≤ {n}", "Cari bola", "Urung",
-      "Ulang", "Tarik bola kembali dan lepaskan", "Seret ke tempat lain untuk memutar", "Coba lagi", "Lubang berikutnya", "Daya", "Kembali untuk membatalkan",
-      "Target!", "Tarik kembali untuk putt lain", "Di air! Kembali ke tempat terakhirmu", "Terlalu cepat! Coba kurangi daya", "Terbang ke planet berikutnya",
-      "Di dalam cangkir!", "Lubang di satu!", "Lubang {n} · Stroke {s}", "Skor terbaik {n}", "{n} dari 36 bintang", "Aktifkan suara", "Matikan suara", "Tarik bola dari target, lalu lepaskan. tarik lebih lama menambah kekuatan. Kembali ke bola untuk membatalkan.",
-      "Seret ke manapun untuk memutar planet. Temukan bola memulihkan pandangan. Undo mengambil kembali putt terakhir Anda.", "Menemukan target untuk tiga bintang. Satu pukulan lebih mendapatkan dua, menyelesaikan mendapatkan setidaknya satu bola cepat melewati cangkir.",
-      "Pasir memperlambatmu. Pukul sedikit lebih keras", "Hindari air. Sebuah semprotan biaya stroke", "Esnya licin. Cobalah putt lembut", "Bukit membengkokkan tembakanmu ke bawah",
-      "Bumper oranye menendang bola jauh", "Portal Violet terhubung. Aim untuk satu", "Hit bintang emas untuk terbang ke planet berikutnya", "Hanya sesi ini",
-      "Sentuh bola di tepi untuk kembali", "Sunset|Almond Grove|Minto Bay|Ice Lake|Menggulung bukit|Pohon buah|Portal kembar|Kurva Salju|Maple Leaf Corridor|Penerbangan Pertama|Kembar pasang surut|Orbit Akhir"
+      "Golf Planet Mini", "Cara bermain", "Golf di planet. Tarik bola putih menjauhi bendera merah lalu lepas.", "Pilih lubang", "Tutup", "Pukulan", "≤ {n}", "Cari bola", "Urung",
+      "Ulang", "Tarik bola lalu lepas", "Seret area kosong", "Coba lagi", "Lubang berikutnya", "Kekuatan", "Tarik ke tengah bola untuk batal",
+      "Tepat sasaran!", "Tarik bola lagi untuk memukul", "Bola masuk air dan kembali ke tempat semula", "Terlalu cepat! Pukul lebih pelan", "Terbang ke planet berikutnya",
+      "Bola masuk!", "Sekali pukul masuk!", "Lubang {n} · {s} pukulan", "Terbaik {n} pukulan", "{n} dari 36 bintang", "Aktifkan suara", "Matikan suara", "Tahan bola putih, tarik menjauhi sasaran lalu lepaskan untuk memukul. Makin jauh tarikanmu, makin kuat pukulannya. Kembali ke tengah bola untuk batal.",
+      "Seret di luar bola untuk memutar planet. Ketuk Cari bola untuk kembali ke sudut pukul, atau Urung untuk membatalkan pukulan terakhir.", "Masuk dalam batas pukulan memberi tiga bintang, lebih satu pukulan dua bintang. Menyelesaikan lubang selalu memberi minimal satu. Bola yang terlalu cepat akan melewati lubang.",
+      "Pasir memperlambat bola. Pukul sedikit lebih kuat", "Hindari air. Bola masuk air tetap dihitung satu pukulan", "Es licin. Pukul pelan saja", "Bola berbelok mengikuti lereng",
+      "Bantalan oranye memantulkan bola", "Pusaran ungu saling terhubung. Pukul bola ke salah satunya", "Pukul bintang emas untuk terbang ke planet berikutnya", "Hanya sesi ini",
+      "Ketuk bola putih di tepi untuk kembali ke sudut pukul", "Bukit cerah|Pasir aprikot|Teluk mint|Danau kristal|Perbukitan|Kebun pantul|Pusaran kembar|Tikungan salju|Lorong mapel|Penerbangan Pertama|Kanal bintang kembar|Orbit Akhir"
     ],
     "zh-TW": [
       "一杆小星球", "怎麼玩", "球面高爾夫，拉白球擊向紅旗", "選擇球洞", "關閉", "杆數", "≤ {n} 杆", "找球", "重打一杆", "重開", "拉白球，鬆手擊球", "拖空地轉動", "再試一次", "下一洞", "力度", "拉回球心取消", "瞄準了！", "再次拉球，繼續擊球", "掉進水裡，回到原位",
@@ -103,24 +103,24 @@
       "進度僅本次有效", "點邊緣的白球，回到擊球視角", "向陽草坡|杏花沙洲|薄荷灣|冰糖湖|起伏山丘|彈彈果園|雙生漩渦|雪頂曲線|楓葉迴廊|初次飛躍|雙星水道|環星決賽"
     ],
     "ru": [
-      "Гольф на планете", "Как играть", "Оттянуть мяч назад, чтобы путь к флагу", "Выберите лунку", "Закрыть", "Инсульты", "≤ {n}", "Найти мяч", "Отмена", "Заново",
-      "Оттянуть мяч назад и отпустить", "Перетащите в другое место для вращения", "Ещё раз", "Следующая лунка", "Мощность", "Вернуться к отмене", "На цель!",
-      "Оттянуть назад для еще одного патта", "В воду! Вернуться к вашему последнему месту", "Слишком быстро! Попробуйте меньше мощности", "Полёт на следующую планету",
-      "В чашку!", "Отверстие в одном!", "Дупка {n} · Удары {s}", "Лучший результат {n}", "{n} из 36 звезд", "Включить звук", "Выключить звук", "Вытяните мяч от цели, а затем отпустите. Длительное вытягивание добавляет силы. Вернитесь к мячу, чтобы отменить.",
-      "Перетащите в любое другое место, чтобы вращать планету. Найти шарик сбросить вид. Отмена возвращает ваш последний патт.", "Встретите цель для трех звезд. Один удар зарабатывает два, завершение зарабатывает по крайней мере один. Быстрый мяч перепрыгивает через чашку.",
-      "Песок замедляет вас. Удар немного сильнее", "Избегайте воды. Вспышка стоит удар", "Лед скользкий. Попробуйте нежный патт", "Холмы изгибают ваш выстрел вниз",
-      "Оранжевые бампера ударить мяч", "Фиолетовые порталы связаны. Стремитесь к одному", "Hit золотой звезды, чтобы лететь на следующую планету", "Только сейчас",
-      "Нажмите на мяч на краю, чтобы вернуться", "Санни-Кнолл|Абрикосовые пески|Минт-Бей|Кристал-Лейк|Ролинг-Хиллз|Баунс-Гров|Порталы-близнецы|Сноуи-Бенд|Мейпл-Пэсс|Первый полёт|Приливы-близнецы|Конечная орбита"
+      "Гольф на планете", "Как играть", "Гольф на планете. Потяните белый мяч в сторону от красного флага и отпустите.", "Выберите лунку", "Закрыть", "Удары", "≤ {n}", "Найти мяч", "Отмена", "Заново",
+      "Потяните мяч и отпустите", "Вращайте за пустое место", "Ещё раз", "Следующая лунка", "Сила", "Верните к центру мяча для отмены", "Точно в цель!",
+      "Снова потяните мяч для удара", "Мяч упал в воду и вернулся на место", "Слишком быстро! Ударьте слабее", "Полёт на следующую планету",
+      "В лунке!", "С первого удара!", "Лунка {n} · Ударов — {s}", "Лучший счёт — {n}", "{n} из 36 звезд", "Включить звук", "Выключить звук", "Зажмите белый мяч и потяните от цели. Отпустите для удара. Чем дальше тянете, тем сильнее удар. Для отмены вернитесь в центр мяча.",
+      "Тяните за точку вне мяча, чтобы повернуть планету. «Найти мяч» вернёт вид для удара, «Отмена» отменит последний удар.", "Уложитесь в лимит ударов для трёх звёзд. Один лишний удар даёт две. За пройденную лунку всегда даётся хотя бы одна. Слишком быстрый мяч проскочит мимо.",
+      "Песок замедляет мяч. Ударьте немного сильнее", "Обходите воду. Удар в воду тоже засчитывается", "Лёд скользкий. Слегка подтолкните мяч", "На холме мяч отклоняется вниз по склону",
+      "Оранжевые пружины отталкивают мяч", "Фиолетовые вихри связаны. Направьте мяч в один из них", "Попадите в золотую звезду, чтобы перелететь на следующую планету", "До конца сеанса",
+      "Нажмите на белый мяч у края, чтобы вернуть вид для удара", "Солнечный склон|Абрикосовые пески|Мятная бухта|Хрустальное озеро|Гряды холмов|Прыгучий сад|Два вихря|Снежный вираж|Кленовая аллея|Первый полёт|Звёздный канал|Конечная орбита"
     ],
     "it": [
-      "Golf sul pianeta", "Come si gioca", "Tirare indietro la palla per putt verso la bandiera", "Scegli un buco", "Chiudi", "Ictus", "≤ {n}", "Trova la palla",
-      "Annulla", "Riavvia", "Tirare indietro la palla e rilasciare", "Trascina altrove per girare", "Riprova", "Il prossimo foro", "Potenza", "Clicca qui per annullare",
-      "Bersaglio!", "Tira indietro per un altro putt", "In acqua! Torna al tuo ultimo spot", "Troppo veloce! Prova meno potenza", "Volare verso il prossimo pianeta",
-      "Nella tazza!", "Buco in uno!", "Buco {n} · Ictus {s}", "Miglior punteggio {n}", "{n} di 36 stelle", "Attiva audio", "Disattiva audio", "Tira la palla lontano dal bersaglio, poi rilasciala. Una trazione più lunga aggiunge potenza. Torna alla palla per annullare.",
-      "Trascinare ovunque per ruotare il pianeta. Trova palla resetta la vista. Undo riporta indietro il tuo ultimo putt.", "Incontrare il bersaglio per tre stelle. Un colpo in più ne vale due, finire ne vale almeno uno. Una palla veloce salta sopra la coppa.",
-      "La sabbia ti rallenta. Colpisci un po' più forte", "Evitare l'acqua. Uno spruzzo costa un colpo", "Il ghiaccio è scivoloso. Prova un putt delicato",
-      "Colline piegano il tuo colpo in discesa", "I paraurti arancioni calciano la palla via", "I portali viola sono collegati. Mirare per uno", "Colpisci la stella d'oro per volare al prossimo pianeta",
-      "Solo per questa sessione", "Toccare la palla al bordo per tornare", "Attività a Sunset Beach|Mappa di Almond Blossom|Guida di Mentha Bay|Hotel a Glacier Lake|La collina in bilico|Giardino di frutta|Portali gemelli|Snowy curve|Info su Maple Pass|Primo volo|Doppie maree|Orbita finale"
+      "Golf sul pianeta", "Come si gioca", "Golf sul pianeta. Tira la pallina bianca in direzione opposta alla bandiera rossa e rilascia.", "Scegli una buca", "Chiudi", "Colpi", "≤ {n}", "Trova la pallina",
+      "Annulla", "Riavvia", "Tira e rilascia la pallina", "Trascina il terreno per ruotare", "Riprova", "Buca seguente", "Potenza", "Torna al centro della pallina per annullare",
+      "Mira perfetta!", "Tira ancora per colpire", "In acqua! La pallina torna al punto di partenza", "Troppo veloce! Prova un tocco più leggero", "In volo verso il prossimo pianeta",
+      "In buca!", "In buca al primo colpo!", "Buca {n} · Colpi — {s}", "Record di colpi — {n}", "{n} di 36 stelle", "Attiva audio", "Disattiva audio", "Tieni premuta la pallina bianca e tira in direzione opposta alla meta. Rilascia per colpire. Più tiri, più il colpo è forte. Per annullare torna al centro della pallina.",
+      "Trascina fuori dalla pallina per ruotare il pianeta. «Trova la pallina» torna alla visuale di tiro. «Annulla» cancella l’ultimo colpo.", "Vai in buca entro il limite di colpi per tre stelle. Con un colpo in più ne ottieni due. Se concludi la buca ne hai almeno una. Una pallina troppo veloce supera la buca.",
+      "La sabbia rallenta la pallina. Colpisci un po’ più forte", "Evita l’acqua. Finirci conta come un colpo", "Sul ghiaccio si scivola. Basta un tocco leggero",
+      "Sui colli la pallina devia verso valle", "I respingenti arancioni fanno rimbalzare la pallina", "I vortici viola sono collegati. Manda la pallina in uno dei due", "Colpisci la stella dorata per volare sul pianeta successivo",
+      "Solo per la sessione", "Tocca la pallina bianca sul bordo per tornare alla visuale di tiro", "Pendio al sole|Sabbie d’albicocca|Baia della menta|Lago di cristallo|Colline ondulate|Frutteto a balzi|Vortici gemelli|Curva innevata|Viale degli aceri|Primo volo|Canale binario|Orbita finale"
     ]
   };
   const status={

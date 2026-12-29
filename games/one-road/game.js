@@ -14,7 +14,7 @@
   const score=a=>E.levels.map((_,i)=>Array.isArray(a)&&[1,2,3].includes(a[i])?a[i]:0);
   const recordKey=l=>l.date||(l.bonus?'b':'m')+l.id;
   let saved={}, writable=true;
-  try { saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storage))||{}; } catch { saved={}; }
+  try { saved=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storage))||{}; } catch { saved={}; }
   if (window.BooplandFeed) saved.level = window.BooplandFeed.pick(E.levels.length);
   let index=Number.isInteger(saved.level)&&E.levels[saved.level]?saved.level:0;
   const stars=score(saved.stars), extras=score(saved.extras);
@@ -36,7 +36,18 @@
     const l=state.level;
     record().path=state.path;
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem(storage,JSON.stringify({ level:index,stars,extras,dated,records,bonus:!!l.bonus,date:l.date }));
+      const store=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage);
+      if(l.date&&l.date!==day()){
+        const remote=JSON.parse(store.getItem(storage));
+        if(remote?.date===day()||remote?.records?.[day()]){
+          if(state.won&&dated[l.date]>(remote.dated?.[l.date]||0)){
+            remote.dated={...remote.dated,[l.date]:dated[l.date]};
+            store.setItem(storage,JSON.stringify(remote));
+          }
+          return;
+        }
+      }
+      store.setItem(storage,JSON.stringify({level:index,stars,extras,dated,records,bonus:!!l.bonus,date:l.date}));
       writable=true;
     } catch { writable=false; }
   }
@@ -352,7 +363,8 @@
     } else {
       const count=data.filter(Boolean).length;
       const note=tab==='main'&&writable?'atlasNote':tab==='main'?'ready':'parcelRule';
-      content.append(element('p',t(note)+'   '+t('progress',{count,total:E.levels.length})+'   ★ '+data.reduce((a,b)=>a+b,0)+' / 108','atlas-note'));
+      const summary=tab==='main' && window.BooplandFeed ? window.BooplandFeed.saveNote : t(note);
+      content.append(element('p',summary+'   '+t('progress',{count,total:E.levels.length})+'   ★ '+data.reduce((a,b)=>a+b,0)+' / 108','atlas-note'));
       const pager=element('div',undefined,'pager');
       for(let page=0;page<3;page++) {
         const btn=action((page*12+1)+' – '+(page*12+12),()=>{atlasPage=page;fillDialog();});
@@ -468,9 +480,17 @@
   $('prevStep').onclick=()=>{pausePlayer();seek(player.step-1);};
   $('nextStep').onclick=()=>{pausePlayer();seek(player.step+1);};
   window.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&!dialog.open) {
+    if(e.key==='Escape'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!dialog.open && !e.repeat) {
+      e.preventDefault();
       if(player) stop(); else openDialog('pause');
     }
+  });
+  window.BooplandDay?.onChange(()=>{
+    if(!dialog.open||modal!=='levels'||tab!=='daily')return;
+    const choices=()=>document.querySelectorAll('#dialog button');
+    const focus=[...choices()].indexOf(document.activeElement);
+    fillDialog();
+    if(focus>=0)choices()[focus]?.focus();
   });
   window.addEventListener('boopland:languagechange',()=>{render(); if(dialog.open)fillDialog();});
   window.addEventListener('resize',endGesture);

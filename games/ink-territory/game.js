@@ -57,9 +57,11 @@
       Number.isInteger(r.cuts) && r.cuts>=1 && Number.isInteger(r.deaths) && r.deaths>=0 &&
       Number.isFinite(r.percent) && r.percent>=E.TARGETS[i] && r.percent<=100);
   }
+  if (!window.BooplandProgress || !window.BooplandBook) return;
+  const storage = window.BooplandBook();
   function readSave(key) {
     try {
-      const raw = (window.BooplandFeed?.storage ?? localStorage).getItem(key);
+      const raw = storage.getItem(key);
       if (!raw) return null;
       if (raw.length > 450000) throw Error();
       const data = JSON.parse(raw), s = E.restore(data.game);
@@ -81,7 +83,7 @@
   }
   function readAlbum() {
     try {
-      const raw = (window.BooplandFeed?.storage ?? localStorage).getItem(LIBRARY);
+      const raw = storage.getItem(LIBRARY);
       if (!raw || raw.length>2100000) return;
       for (const [key,item] of Object.entries(JSON.parse(raw)).slice(0,37)) {
         if (!/^(?:[1-9]|[12]\d|30|\d{4}-\d{2}-\d{2})$/.test(key)) continue;
@@ -91,19 +93,27 @@
       }
     } catch { /* The collection is independent of both active saves. */ }
   }
+  const pendingWrites = new Set();
   function write(key,data) {
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data)); }
-    catch { saveMessage='saveOff'; }
+    try {
+      storage.setItem(key,JSON.stringify(data));
+      pendingWrites.delete(key);
+      if (saveMessage==='saveOff' && !pendingWrites.size) saveMessage='saveOk';
+    }
+    catch { pendingWrites.add(key); saveMessage='saveOff'; }
     $('save-notice').textContent=t(saveMessage);
   }
   function save() {
     if (!started || replay || mode==='practice') return;
+    if (mode==='daily' && date!==today()) return;
     if (mode==='daily') daySave={game,tape,date};
     else saved={game,tape,records};
     write(mode==='daily'?DAILY:SAVE_KEY,{version:2,game:E.serialize(game),records:mode==='book'?records:undefined,date,tape});
   }
   function recordPage() {
     if (mode === 'book') records[game.level-1]={level:game.level,elapsed:game.elapsed,cuts:game.cuts,deaths:game.deaths,percent:E.ratio(game)*100};
+    // Another tab may have added a replay or improved this page since launch.
+    readAlbum();
     const id=identity(), score=E.points(game), stars=E.stars(game), best=album[id];
     if (!best || best.stars<stars || (best.stars===stars && best.score<=score)) {
       album[id]={score,stars,tape};
@@ -144,11 +154,13 @@
     activate(E.create({level:firstPage,seed:(Date.now() ^ Math.floor(performance.now()*1000))>>>0}),'book');
   }
   function loadSaved() {
+    if (saveMessage!=='saveOff') saved=readSave(SAVE_KEY);
     if (!saved) return startNew();
     records=saved.records; activate(saved.game,'book',saved.tape);
   }
   function startDay() {
     date=today();
+    if (saveMessage!=='saveOff') daySave=readSave(DAILY);
     if (daySave?.date===date) activate(daySave.game,'daily',daySave.tape);
     else activate(E.create(E.daily(date)),'daily');
   }
@@ -232,7 +244,7 @@
     } else if (kind==='help') {
       title=t('helpTitle'); rules=true; art=true; add('close',()=>back(helpReturn));
     } else if (kind==='pause') {
-      title=t('pausedTitle'); body=t('pausedBody'); note=t(mode==='practice'?'practiceNote':saveMessage);
+      title=t('pausedTitle'); body=t('pausedBody'); note=mode==='daily' && date!==today() ? I.t('common.sessionOnly') : t(mode==='practice'?'practiceNote':saveMessage);
       add('resume',run); add('restart',restart); add('help',help); add('home',home);
     } else if (kind==='confirm') {
       title=t('confirmTitle'); body=t('confirmBody');
@@ -308,7 +320,7 @@
     writeLabel('hint', t(drawing?'hintDrawing':game.armed?'hintArmed':game.chain?'spend':'touch'));
     if (game.legacy) writeLabel('page-tip', t('tip'+Math.ceil(game.level/3)));
     else writeLabel('page-tip', t(game.level===1 && !game.cuts?'lesson':game.level===1?'rule6':game.level<4?'tape':game.level<7?'bridge':game.level<13?'wet':game.level<19?'wax':'both'));
-    writeLabel('save-notice', t(replay?'replay':mode==='practice'?'practice':saveMessage));
+    writeLabel('save-notice', !replay && mode==='daily' && date!==today() ? I.t('common.sessionOnly') : t(replay?'replay':mode==='practice'?'practice':saveMessage));
     writeLabel('board-page', replay?'▷ '+pad(game.level):mode==='daily'?'☀ '+pad(game.level):pad(game.level)+' / '+COUNT);
     writeLabel('tally', '✿ '+E.flowers(game)+'/'+sheet.buds.length+'  ·  '+E.points(game));
     writeLabel('features', feedback && game.elapsed<feedback.until ? feedback.text : game.frost>0?'❄ '+Math.ceil(game.frost)+'s':t('combo')+' ×'+game.chain);
@@ -771,6 +783,7 @@
   });
   window.addEventListener('keydown',e=>{
     if (modal.open || (!started && !replay) || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.target.closest?.('input,select,textarea') || (e.key === ' ' && e.target.closest?.('button,a'))) return;
     const key=e.key.length===1?e.key.toLowerCase():e.key;
     if (replay) {
       if (key==='Escape') { e.preventDefault(); endWatch(); }
@@ -813,8 +826,12 @@
   document.addEventListener('visibilitychange',()=>{ if (document.hidden) suspend(); });
   window.addEventListener('pagehide',save);
   document.querySelectorAll('a[href]').forEach(link=>link.addEventListener('click',save));
+  window.BooplandDay?.onChange(()=>{
+    updateUI();
+    if (modal.open && (modalKind==='welcome' || modalKind==='pause' || modalKind==='shelf' && group===5)) populateDialog();
+  });
   window.addEventListener('boopland:languagechange',()=>{
-    feedback=null; updateUI(); if (modal.open) populateDialog(); resize();
+    feedback=null; announce(''); updateUI(); if (modal.open) populateDialog(); resize();
   });
   saved=readSave(SAVE_KEY); daySave=readSave(DAILY); readAlbum();
   if (saved) { game=saved.game; records=saved.records; }

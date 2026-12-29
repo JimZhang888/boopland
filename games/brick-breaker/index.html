@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="brickBreaker.pageTitle">铅笔打砖块 · Boopland</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="6"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
   <link rel="stylesheet" href="../../assets/game-pace.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2485f37e7605">
   <main class="game-shell">
     <header class="topbar">
       <a class="back" href="../../games.html" data-i18n="common.back">返回大厅</a>
@@ -26,7 +26,7 @@
       </div>
     </section>
     <section class="stage" id="stage" data-i18n-label="brickBreaker.playfield">
-      <canvas id="board" tabindex="0" role="img" data-i18n-label="brickBreaker.canvas" data-i18n="brickBreaker.canvas">用挡板接球，击碎全部砖块。</canvas>
+      <canvas id="board" data-drag-input="pointer" tabindex="0" role="img" data-i18n-label="brickBreaker.canvas" data-i18n="brickBreaker.canvas">用挡板接球，击碎全部砖块。</canvas>
       <div class="power-status" id="power-status" aria-live="off"></div>
       <div class="toast" id="toast" role="status" hidden></div>
       <div class="serve-hint" id="serve-hint" hidden data-i18n="brickBreaker.serveHint">移动挡板瞄准，点击「发球」</div>
@@ -51,17 +51,18 @@
       </section>
     </section>
     <footer class="controls">
-      <div class="direction-pad"><button id="left" class="icon" data-i18n-label="brickBreaker.left"><span aria-hidden="true">←</span></button><button id="right" class="icon" data-i18n-label="brickBreaker.right"><span aria-hidden="true">→</span></button></div>
+      <div class="direction-pad"><button id="left" data-drag-input="pointer" class="icon" data-i18n-label="brickBreaker.left"><span aria-hidden="true">←</span></button><button id="right" data-drag-input="pointer" class="icon" data-i18n-label="brickBreaker.right"><span aria-hidden="true">→</span></button></div>
       <p id="hint" data-i18n="brickBreaker.controlHint">鼠标 / 拖动 / ← →</p>
       <button id="launch" class="primary" disabled data-i18n="brickBreaker.launch">发球</button>
       <button id="restart" class="icon" data-i18n-label="brickBreaker.restart" data-i18n-title="brickBreaker.restart"><span aria-hidden="true">↻</span></button>
     </footer>
     <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
   </main>
-  <script src="../../i18n.js"></script>
-  <script src="translations.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="translations.js?v=98c1d291a0a5"></script>
   <script src="engine.js"></script>
-  <script src="../../assets/game-pace.js"></script>
-  <script src="game.js?v=dda103416a7a"></script>
+  <script src="../../assets/game-pace.js?v=d99ee3326310"></script>
+  <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="game.js?v=930740854f63"></script>
 </body>
 </html>

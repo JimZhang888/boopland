@@ -12,15 +12,22 @@
   const markIndex=(i,v)=>stars?i*editions+v:i;
   const STEP=1/12;
   let save, l, s, prints, bridge, walk, guide, menu='', selection=null, flash=0, elapsed=0;
-  let last=0, hidden=document.hidden, needsPaint=true;
+  let last=0, hidden=document.hidden, needsPaint=true, frameId=0;
   let width,height,ratio,aligned=false;
+  // The two editions have separate level numbers and independent rounds.
+  const books = [normalKey, starKey].map(() => window.BooplandFeed?.storage ?? window.BooplandProgress({
+    scores: {marks:'max'},
+    merge(next, other, before) {
+      if (other.round && JSON.stringify(next.round) === JSON.stringify(before.round)) next.round = other.round;
+    }
+  }));
   function read(key){
-    try{return JSON.parse((window.BooplandFeed?.storage??localStorage).getItem(key))}catch{return null}
+    try{return JSON.parse(books[Number(key === starKey)].getItem(key))}catch{return null}
   }
   function store(){
     rounds[Number(stars)]=s;
     try{
-      const mem=window.BooplandFeed?.storage??localStorage;
+      const mem=books[Number(stars)];
       if(stars)mem.setItem(starKey,JSON.stringify({marks:save,round:s,active:true}));
       else mem.setItem(normalKey,JSON.stringify({marks:save,round:s}))
     }catch{}
@@ -61,7 +68,7 @@
     document.body.classList.toggle('stars',stars);
     start(round?.index??0,round);
     if(!stars&&rounds[1]){
-      try{(window.BooplandFeed?.storage??localStorage).setItem(starKey,JSON.stringify({
+      try{books[1].setItem(starKey,JSON.stringify({
         active:false,marks:records[1],round:rounds[1]
       }))}catch{}
     }
@@ -161,11 +168,13 @@
       again.dataset.i18n=stars?'swap':'restart';again.textContent=t(again.dataset.i18n);
       drawReward();
       $('score').textContent=t('score',{n:s.shots.length,u:s.undos});
-      $('next').textContent=t(s.index===total-1?'replay':'next');
+      const loop=s.index===total-1;
+      $('next').textContent=loop?'↻ '+(stars?'★ 1':t('level',{n:1})):t('next');
+      $('next').setAttribute('aria-label',loop?t('replay')+' · '+t('level',{n:1}):t('next'));
       $('reward').style.filter=s.undos||s.helped?'saturate(.3)':'none'
     }
     if(menu)renderMenu();
-    needsPaint=true;
+    redraw();
   }
   function renderMenu(){
     $('heading').textContent=t(stars&&menu==='levels'?'stars':menu);
@@ -211,7 +220,7 @@
   }
   function closeMenu(){
     menu='';$('veil').hidden=true;document.querySelector('main').inert=false;last=0;
-    clearFocus();needsPaint=true
+    clearFocus();redraw()
   }
   function clearFocus(){
     selection?.classList.remove('selected');selection=null;
@@ -272,9 +281,10 @@
   $('shutter').onclick=shoot;canvas.onclick=shoot;
   document.addEventListener('pointerdown',()=>{if(selection)clearFocus()});
   addEventListener('keydown',event=>{
-    if(event.altKey||event.metaKey||event.ctrlKey||event.code==='Tab')return;
+    if(event.altKey||event.metaKey||event.ctrlKey)return;
+    if(event.code==='Tab'){selection?.classList.remove('selected');selection=null;return}
     const k=event.code;
-    if(k==='Enter'&&!selection&&document.activeElement?.matches('a,button')){
+    if((k==='Enter'||k==='Space')&&!selection&&document.activeElement?.matches('a,button')){
       if(event.repeat)event.preventDefault();return
     }
     const shortcuts={KeyC:'switch',KeyR:'reset',KeyL:'levels',KeyS:'slow',KeyP:'stop',KeyH:'hint',KeyZ:'undo',Backspace:'undo',Slash:'help',ArrowRight:'frame',Period:'frame'};
@@ -312,7 +322,8 @@
         if(id&&$(id).offsetWidth){clearFocus();$(id).click()}
       }
     }
-    previous=fresh
+    previous=fresh;
+    return fresh.size>0;
   }
   function drawReward(){
     const c=$('reward').getContext('2d');A.set(c);c.clearRect(0,0,112,128);
@@ -540,24 +551,35 @@
     }
     needsPaint=true
   }
+  function wake(){
+    if(!frameId&&!hidden)frameId=requestAnimationFrame(loop)
+  }
+  function redraw(){needsPaint=true;wake()}
   function loop(now){
-    if(!hidden&&!window.BooplandLoader){
-      controllers();
-      const dt=last?Math.min(.09,Math.max(0,(now-last)/1000)):0;
-      if(!menu){
-        if(!s.paused)advance(dt);
-        if(flash>0){flash=Math.max(0,flash-dt*3.6);needsPaint=true}
-        if(needsPaint){render();needsPaint=false}
-      }
+    frameId=0;
+    if(hidden)return;
+    if(window.BooplandLoader){last=now;wake();return}
+    const polling=controllers();
+    const dt=last?Math.min(.09,Math.max(0,(now-last)/1000)):0;
+    if(!menu){
+      // The changing fish positions are gameplay, even with reduced motion.
+      if(!s.paused&&!s.won)advance(dt);
+      if(flash>0){flash=Math.max(0,flash-dt*3.6);needsPaint=true}
+      if(needsPaint){render();needsPaint=false}
     }
     last=now;
-    requestAnimationFrame(loop)
+    if(polling||(!menu&&(!s.paused&&!s.won||flash>0)))wake()
   }
   addEventListener('pagehide',store);
-  document.addEventListener('visibilitychange',()=>{
-    hidden=document.hidden;last=0;if(hidden)store()
-  });
-  addEventListener('pageshow',()=>{last=0;needsPaint=true});
+  function visibility(e){
+    hidden=document.hidden||e.type==='blur';last=0;if(hidden)store();else redraw()
+  }
+  addEventListener('blur',visibility);
+  addEventListener('focus',visibility);
+  document.addEventListener('visibilitychange',visibility);
+  addEventListener('pageshow',()=>{last=0;redraw()});
+  addEventListener('gamepadconnected',wake);
+  reduced.addEventListener?.('change',redraw);
   addEventListener('boopland:languagechange',()=>{clearFocus();refresh()});
   const data=read(normalKey),missions=read(starKey);
   [data,missions].forEach((d,i)=>{
@@ -571,5 +593,5 @@
     save=records[0];start(window.BooplandFeed.pick(total))
   }else enterMode(!!(missions?.active&&rounds[1]));
   new ResizeObserver(resize).observe(canvas);
-  resize();requestAnimationFrame(loop)
+  resize();wake()
 })();

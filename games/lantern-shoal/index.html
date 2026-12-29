@@ -3,11 +3,12 @@
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="lantern-shoal.title">小鱼快关灯</title>
-<script src="../../game-loader.js?v=2" data-scripts="3" data-random-start></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="4" data-random-start></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=f1f5572e326c">
+<link rel="stylesheet" href="../../assets/action-status.css?v=a25b0a5efa9d">
 <main>
 <header>
 <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 32 32"><path d="M14 7 5 16l9 9M6 16q13-1 21 0"/></svg></a>
@@ -15,8 +16,12 @@
 <button id="help" data-i18n-label="lantern-shoal.help" data-i18n-title="lantern-shoal.help">?</button>
 <button id="pause" data-i18n-label="lantern-shoal.pause" data-i18n-title="lantern-shoal.pause"><svg viewBox="0 0 32 32"><path d="M10 7v18M21 7v18"/></svg></button>
 </header>
-<div id="status"><button id="levels"></button><b id="dots"></b><span id="stat"></span></div>
-<div id="field"><canvas role="img" data-i18n-label="lantern-shoal.guide"></canvas></div>
+<div id="status">
+  <button id="levels" aria-haspopup="dialog"></button>
+  <span class="readout"><span class="readout-label" data-i18n="lantern-shoal.statusPrimary"></span><b id="dots"></b></span>
+  <span class="readout"><span class="readout-label" data-i18n="lantern-shoal.statusSecondary"></span><span id="stat"></span></span>
+</div>
+<div id="field"><canvas role="img" data-i18n-label="lantern-shoal.guide" data-drag-input="pointer"></canvas></div>
 <section><div id="tip" aria-live="polite"></div>
 <div id="actions">
 <button id="go" class="solid" data-i18n="lantern-shoal.go"></button>
@@ -27,5 +32,5 @@
 <div id="record"></div></section>
 </main>
 <div id="shade" hidden><article role="dialog" aria-modal="true" aria-labelledby="caption"><h2 id="caption"></h2><div id="inside"></div><div id="options"></div></article></div>
-<script src="../../i18n.js"></script><script src="words.js"></script><script src="game.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="words.js?v=f38986764e15"></script><script src="../../assets/action-report.js?v=f5c1f9e5d489"></script><script src="game.js?v=68ec1c34d739"></script>
 </body></html>

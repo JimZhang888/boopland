@@ -1,0 +1,39 @@
+#canvas:focus-visible { outline:2px dashed #80532b; outline-offset:-2px; border-radius:12px; }
+#sheet .keys { color:#465b47; padding:8px 12px; border-inline-start:3px solid #97aa85; background:#eff0dd; }
+#sheet .grid button { scroll-margin-block:8px; }
+
+dialog.help { width:min(540px,93vw); }
+dialog.help #sheet {
+  max-height:calc(88vh - 2px);
+  max-height:calc(88dvh - 2px);
+  grid-template-rows:auto minmax(0,1fr) auto;
+}
+.instructions {
+  display:grid;
+  gap:12px;
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  padding-inline-end:5px;
+  overflow-wrap:anywhere;
+}
+.instructions:focus-visible { outline:2px solid #7c916d; outline-offset:2px; }
+.instructions h2 { font-size:1.08em; text-align:start; color:var(--green); }
+#sheet .instructions .keys { font-size:.94em; line-height:1.48; }
+@media (max-height:525px) {
+  dialog.help { width:min(650px,94vw); max-height:94vh; max-height:94dvh; }
+  dialog.help #sheet {
+    max-height:calc(94vh - 2px);
+    max-height:calc(94dvh - 2px);
+    gap:8px;
+    padding:9px 16px;
+  }
+  #sheet .instructions { gap:9px; }
+  #sheet .instructions p { line-height:1.48; }
+}
+
+/* Leave room for stacked accents and the full height of Hangul on narrow phones. */
+@media (max-width: 490px) {
+  header h1:lang(vi) { line-height: 1.4; }
+  header h1:lang(ko) { line-height: 1.36; word-break: keep-all; }
+}

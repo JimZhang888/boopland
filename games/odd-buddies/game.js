@@ -10,11 +10,11 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
   "es": {"zoom": "Mantén para ampliar"},
   "pt-BR": {"zoom": "Segure para ampliar"},
   "vi": {"zoom": "Giữ và trượt để phóng to"},
-  "tr": {"zoom": "Büyükleştirmek için tutarak kaydır"},
+  "tr": {"zoom": "Yakınlaştırmak için basılı tut ve kaydır"},
   "id": {"zoom": "Tahan dan seret untuk memperbesar"},
   "zh-TW": {"zoom": "按住拖曳放大"},
-  "ru": {"zoom": "Удерживайте и скользите для увеличения"},
-  "it": {"zoom": "Tenere premuto e scorrere per ingrandire"}
+  "ru": {"zoom": "Зажми и веди для увеличения"},
+  "it": {"zoom": "Tieni premuto e scorri per ingrandire"}
 });
   const $=s=>document.querySelector(s)
   const t=(key,values)=>BooplandI18n.t('odd-buddies.'+key,values)
@@ -93,29 +93,69 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
   }
   const storeKey='boopland.odd-buddies.v1'
   const blank=()=>({page:0,index:0,stars:Array(12).fill(0),perfect:true,best:0,chain:0,first:0,question:null})
+  if(!window.BooplandProgress||!window.BooplandBook)return
   let memoryOnly=false
+  function position(s,page){
+    if(!Number.isInteger(s?.index)||!pages[page]?.[s.index])return null
+    const {a,key,x,y}=decode(pages[page][s.index])
+    const q=s.question
+    const valid=q&&q.a===a&&q.key===key&&q.count===counts[page][s.index]&&
+      Number.isInteger(q.odd)&&q.odd>=0&&q.odd<q.count&&
+      [x,y].includes(q.common?.[key])&&[x,y].includes(q.different?.[key])&&
+      q.common[key]!==q.different[key]
+    return {index:s.index,perfect:s.perfect!==false,question:valid?q:null}
+  }
+  function bookmarks(s){
+    const saved={}
+    pages.forEach((_,i)=>{
+      const row=position(s.page===i?s:s.bookmarks?.[i],i)
+      if(row&&(row.index||!row.perfect))saved[i]=row
+    })
+    return saved
+  }
+  function records(s,other){
+    for(const k of ['best','chain'])if(Number.isSafeInteger(other[k]))s[k]=Math.max(s[k],other[k])
+    s.stars=s.stars.map((v,i)=>[1,2].includes(other.stars?.[i])?Math.max(v,other.stars[i]):v)
+  }
+  const archive=window.BooplandBook({
+    merge(next,other,before,{pages:combine,keep}){
+      if(!position(other,other.page))return
+      records(next,other)
+      // A timed record must not replace a normal round in another tab.
+      keep(next,other,before,['page','index','perfect','question','first','bookmarks'])
+      const saved=bookmarks(next)
+      combine(saved,bookmarks(other),bookmarks(before))
+      delete saved[next.page]
+      next.bookmarks=saved
+    }
+  })
   function load(){
     try{
-      const s=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storeKey))
-      if(!s||!Array.isArray(s.stars)||s.stars.length!==12||
-         !s.stars.every(n=>[0,1,2].includes(n))||!pages[s.page]?.[s.index]||
-         ![s.page,s.index,s.best,s.chain].every(n=>Number.isSafeInteger(n)&&n>=0))return blank()
-      const q=s.question
-      if(q){
-        const {a,key,x,y}=decode(pages[s.page][s.index])
-        if(q.a!==a||q.key!==key||q.count!==counts[s.page][s.index]||
-          !Number.isInteger(q.odd)||q.odd<0||q.odd>=q.count||
-          ![x,y].includes(q.common?.[key])||![x,y].includes(q.different?.[key])||
-          q.common[key]===q.different[key])s.question=null
-      }
+      const s=JSON.parse(archive.getItem(storeKey))
+      if(!Array.isArray(s?.stars)||s.stars.length!==12||!s.stars.every(n=>[0,1,2].includes(n))||
+         ![s.page,s.index,s.best,s.chain].every(n=>Number.isSafeInteger(n)&&n>=0))return null
+      const current=position(s,s.page)
+      if(!current)return null
+      Object.assign(s,current)
       if(!Number.isSafeInteger(s.first)||s.first<0)s.first=0
+      s.bookmarks=bookmarks(s)
+      delete s.bookmarks[s.page]
       return s
-    }catch{return blank()}
+    }catch{memoryOnly=true;return null}
   }
-  let state=load()
+  const state=load()||blank()
+  function readAlbum(){
+    const latest=load()
+    if(!latest)return
+    records(state,latest)
+    if(!memoryOnly){
+      state.bookmarks=bookmarks(latest)
+      delete state.bookmarks[state.page]
+    }
+  }
   if (window.BooplandFeed) state.page = window.BooplandFeed.pick(state.stars.length)
   function save(){
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(storeKey,JSON.stringify(state))}
+    try{archive.setItem(storeKey,JSON.stringify(state));memoryOnly=false}
     catch{memoryOnly=true}
   }
   let q,images,tiles=[],cols=0,phase='play',timed=false,run,modal='',result,clue=0
@@ -314,6 +354,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
       $('#prints .now').setAttribute('class','done')
       state.question=null
       if(state.index===5){
+        readAlbum()
         const {page,perfect}=state
         const old=state.stars[page]
         state.stars[page]=Math.max(old,perfect?2:1)
@@ -337,6 +378,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
     if(clue===2)reveal()
   }
   board.onkeydown=e=>{
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
     const i=tiles.indexOf(e.target)
     if(i<0)return
     const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols}[e.key]
@@ -356,6 +398,8 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
     paintTime()
     if(run.ms>0)return false
     phase='over';cancelAnimationFrame(frame)
+    const latest=load()
+    if(latest)records(state,latest)
     run.record=run.score>state.best
     state.best=Math.max(state.best,run.score)
     state.chain=Math.max(state.chain,run.peak)
@@ -415,6 +459,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
     if(document.hidden)background()
   })
   window.addEventListener('keydown',e=>{
+  if (e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
     if(!modal&&e.key==='Escape'&&timed){e.preventDefault();stopClock('pause')}
   })
   function open(kind){
@@ -465,11 +510,12 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
     let title=modal
     switch(modal){
       case 'album':{
+        readAlbum()
         const grid=document.createElement('div')
         grid.id='stickers'
         state.stars.forEach((star,i)=>{
           const b=document.createElement('button')
-          b.setAttribute('aria-label',t('progress',{n:i+1,i:i===state.page?state.index+1:1}))
+          b.setAttribute('aria-label',t('progress',{n:i+1,i:(i===state.page?state.index:state.bookmarks?.[i]?.index??0)+1}))
           if(star){
             b.append(sticker(i,star===2))
             if(star===2)b.insertAdjacentHTML('beforeend',icon('spark'))
@@ -478,6 +524,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
           b.disabled=!window.BooplandFeed && !star&&i!==state.page&&i!==state.stars.indexOf(0)
           b.onclick=()=>{
             if(i===state.page){resume();return}
+            readAlbum()
             remember()
             changePage(i)
             close();save();newBoard()

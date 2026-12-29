@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#faf6e9">
   <title data-i18n="title">章鱼倒着走</title>
-  <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start data-load-images="#atlas,#shell"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="6" data-random-start data-load-images="#atlas,#shell"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="ink.css">
+<link rel="stylesheet" href="ink.css?v=f3bf3111d1fb">
 <img hidden id="shell" src="shell.svg" alt="">
 <img hidden id="atlas" src="atlas.webp" alt="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -37,7 +37,7 @@
     <div class="counter violet"><i class="sprite drop"></i><span data-i18n="ink"></span><b id="ink"></b></div>
     <div class="counter sea"><i class="sprite bubble"></i><span data-i18n="bubbles"></span><b id="remaining"></b></div>
   </div>
-  <div id="stage"><canvas id="board" role="img"></canvas></div>
+  <div id="stage"><canvas id="board" data-drag-input="pointer" role="img"></canvas></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <section id="controls">
     <button id="undo" class="tool"><svg><use href="#i-undo"/></svg><span data-i18n="undo"></span></button>
@@ -46,10 +46,10 @@
   <footer id="tip" data-i18n="controls"></footer>
 </main>
 <dialog aria-labelledby="sheet-title"><div id="sheet"></div></dialog>
-<script src="../../i18n.js"></script>
-<script src="messages.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="messages.js?v=f02357c4e111"></script>
 <script src="levels.js"></script>
 <script src="logic.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=0727eb8cd890"></script>
 </body>
 </html>

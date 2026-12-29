@@ -6,13 +6,15 @@
   const ends = ['garden', 'village', 'home'];
   const saveKey = 'boopland-nine-grid-run-v1', bestKey = 'boopland-nine-grid-best', albumKey = 'boopland-nine-grid-endings';
   let unavailable = false;
+  const pendingWrites = new Set();
   function load(key) {
     let raw;
-    try { raw = localStorage.getItem(key); } catch { unavailable = true; }
+    try { raw = (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key); } catch { unavailable = true; }
     try { return raw && raw.length < 200000 ? JSON.parse(raw) : null; } catch { return null; }
   }
   function save(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch { unavailable = true; }
+    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key, JSON.stringify(value)); pendingWrites.delete(key); } catch { pendingWrites.add(key); }
+    unavailable = pendingWrites.size > 0;
   }
   const randomSeed = () => Math.floor(Math.random() * 1000000000);
   const record = load(saveKey), prior = load(bestKey), collection = load(albumKey);

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="orbit.title">一杆小星球</title>
-  <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="5" data-random-start></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="./game.css">
+<link rel="stylesheet" href="./game.css?v=21bc2f460d94">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
   <defs>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12Q13 11.5 4 12M11 5L4 12l7 7"/></symbol>
@@ -46,7 +46,7 @@
     </div>
   </section>
   <div id="stage">
-    <canvas id="field" role="img" data-i18n-label="orbit.field"></canvas>
+    <canvas id="field" role="img" data-i18n-label="orbit.field" data-drag-input="pointer"></canvas>
   </div>
   <div id="actions">
     <button id="focus"><svg><use href="#i-focus"/></svg><span data-i18n="orbit.focus"></span></button>
@@ -80,10 +80,10 @@
     </div>
   </section>
 </div>
-<script src="../../i18n.js"></script>
-<script src="./words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="./words.js?v=fecc937c141e"></script>
 <script src="./course.js"></script>
 <script src="./art.js"></script>
-<script src="./game.js"></script>
+<script src="./game.js?v=8ed40fd1984a"></script>
 </body>
 </html>

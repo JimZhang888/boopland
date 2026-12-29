@@ -40,11 +40,11 @@ footer { flex-direction:column; gap:6px }
 #tools svg { width:22px }
 @media(hover:hover) {
   button:enabled:hover,a:hover { background-color:#6b7f4315 }
-  #tools button:enabled:hover,#again button:hover,#levels:hover { transform:translateY(-2px); filter:brightness(1.05) }
+  #tools button:enabled:hover,#again button:hover,#levels:hover { filter:brightness(1.05) }
   #pads button:hover { background:transparent }
 }
 button:enabled:active,a:active { transform:translateY(2px) }
-dialog { color:var(--ink); background:#fff9e9; width:min(432px,94vw); border:1.5px solid var(--rim); border-radius:26px 20px 28px 24px; box-shadow:0 5px 0 #7b75554f; padding:18px 20px 22px; max-height:92vh; max-height:92dvh; overscroll-behavior:contain; text-align:center }
+dialog {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px); color:var(--ink); background:#fff9e9; width:min(432px,94vw); border:1.5px solid var(--rim); border-radius:26px 20px 28px 24px; box-shadow:0 5px 0 #7b75554f; padding:18px 20px 22px; max-height:92vh; max-height:min(92dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px); overscroll-behavior:contain; text-align:center }
 dialog::backdrop { background:#2c483d54 }
 dialog:after { position:absolute; border-radius:inherit }
 h2 { margin:2px 27px 12px; font-size:25px }
@@ -139,8 +139,15 @@ p { margin:5px 0; font-size:15px }
 @media(min-width:681px) {
   h1 { padding-right:.34em }
 }
-html:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) { --serif:Georgia,serif }
+html:not(:lang(zh), :lang(ja), :lang(ko)) { --serif:Georgia,serif }
 @media(prefers-reduced-motion:reduce) {
   a,button { transition:none }
 }
 body:has(dialog[open][data-page=prize]) #game { opacity:0 }
+:root:lang(vi) { --serif: "Palatino Linotype", "Times New Roman", serif; }
+
+/* Keep the heading and close control reachable on short screens. */
+dialog[open]{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+dialog[open] > h2{flex:none}
+dialog[open] > section{min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:6px;margin:0 -4px -4px;padding:0 4px 4px}
+@media(max-height:540px) and (min-aspect-ratio:6/5){ :root:lang(ru) #tools button{padding-inline:0} }

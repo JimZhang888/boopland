@@ -8,11 +8,11 @@
     "de": { "description": "Nutze Gezeiten und Ringe, sammle Juwelen und lande aufrecht im Loch. 48 Level und ein Tagesrätsel warten." },
     "es": { "description": "Cruza puentes de marea, viaja entre aros y reúne las joyas. Entra de pie en el agujero en 48 niveles y un reto diario." },
     "pt-BR": { "description": "Cruze pontes de maré, viaje pelos anéis e junte joias. Caia em pé no buraco em 48 fases e um desafio diário." },
-    "vi": {"description":"Thời gian thủy triều, biến dạng qua vòng và thu thập đá quý. Đổ bộ thẳng đứng vào lỗ trên 48 cấp độ và một câu đố hàng ngày."},
-    "tr": {"description":"Gelgitleri takvimle, halkalar arasından dön ve mucitleri topla. 48 seviye ve günlük bir puzzle boyunca delik içinde dik olarak inin."},
-    "id": {"description":"Waktu pasang surut, warp melalui cincin dan mengumpulkan permata. Mendaratkan berdiri di lubang di 48 tingkat dan teka-teki sehari-hari."},
+    "vi": {"description":"Lăn qua cầu thủy triều, dịch chuyển giữa hai vòng, nhặt đủ pha lê rồi dựng khối rơi thẳng vào lỗ. Thử 48 màn và đề hằng ngày."},
+    "tr": {"description":"Gelgit köprüsünü aş, halkalar arasında ışınlan ve kristalleri topla. Bloğu dik olarak deliğe düşür. 48 bölüm ve günlük soru seni bekliyor."},
+    "id": {"description":"Seberangi jembatan pasang, berpindah lewat dua cincin, kumpulkan semua kristal, lalu jatuhkan balok tegak ke lubang. Coba 48 level dan soal harian."},
     "zh-TW": {"description":"翻過潮橋，借雙環傳送，集齊晶石後直立落穴。48 關與每日一題等你解。"},
-    "ru": {"description":"Перекати блок через мост, пройди через парные порталы и собери кристаллы. Поставь блок вертикально над выходом. Впереди 48 уровней и задача дня."},
-    "it": {"description":"Tempo le maree, deformazione attraverso gli anelli e raccogliere gemme. Atterra in posizione verticale nel buco attraverso 48 livelli e un puzzle giornaliero."}
+    "ru": {"description":"Перекатите блок по приливному мосту, пройдите через парные порталы и соберите кристаллы. Уроните блок в отверстие стоймя. 48 уровней и задача дня."},
+    "it": {"description":"Rotola sul ponte di marea, passa tra i due anelli e raccogli tutti i cristalli. Fai cadere il blocco in verticale nel foro. Prova 48 livelli e la sfida del giorno."}
   }
 }

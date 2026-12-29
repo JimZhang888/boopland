@@ -83,6 +83,8 @@ small{font-size:.73em;color:var(--soft);font-weight:500}
 #message.alert,#economy.alert b,#status.alert{color:#9e3d24}
 .status{text-align:center;font-size:13px;color:var(--soft)}
 dialog{padding:0;overflow:auto;width:min(430px,94vw);border:1.5px solid var(--line);border-radius:21px 16px 22px 16px;max-height:92vh;max-height:92dvh;background:var(--paper) url(../../assets/game-grain.svg);box-shadow:0 12px 50px #4839203d;color:var(--ink);overscroll-behavior:contain}
+.top h2{min-width:0;overflow-wrap:anywhere}
+.top h2:lang(ru){font-family:Georgia,serif}
 dialog::backdrop{background:rgba(62,47,29,.33)}
 #paper{padding:0 20px 6px}
 .top{padding:12px 0 8px;gap:10px;border-bottom:1px dashed var(--line);position:sticky;z-index:1;top:0;background:var(--paper)}
@@ -139,7 +141,7 @@ h2{font-size:22px}
   #message canvas{width:32px;height:32px}
   .role{gap:3px}
   #work{grid-row:5;padding:6px 5px 0}
-  #brood{min-height:34px}
+  #brood{min-height:clamp(36px,6.5dvh,44px)}
   header{gap:7px;padding:0 0 4px}
   .back span{display:none}header .back{min-width:40px;border:0;padding:0}
   h1{font-size:20px;line-height:1}
@@ -167,7 +169,7 @@ h2{font-size:22px}
   header .back span,#sky,#status,#dots,#goals strong,.role canvas,#economy em{display:none}
   header .back{min-width:44px}
   nav{gap:4px}
-  #calendar{min-height:31px;gap:4px;padding:0 2px 4px}
+  #calendar{min-height:clamp(34px,10dvh,44px);gap:4px;padding:0 2px 4px}
   #date{font-size:14px}
   #weather{width:24px;height:24px}
   #forecast{gap:2px}#forecast canvas{width:19px;height:19px}
@@ -182,13 +184,20 @@ h2{font-size:22px}
   #work .row{justify-content:space-between;gap:2px}
   .role{font-size:13px;line-height:1.1;overflow-wrap:anywhere}
   #adjust{gap:2px}
-  #brood{min-height:26px}
+  #brood{min-height:clamp(36px,11dvh,44px)}
   #message{min-height:42px;line-height:1.3;padding:0;gap:3px;font-size:13px}
   #message canvas{width:26px;height:26px}
   #hits button{min-height:36px}
   #content{padding:7px 0;gap:6px}.option{padding:5px 10px}.top{padding:3px 0}
 }
 @media(max-height:355px) and (min-width:521px){#forecast{display:none}}
+@media (min-width:521px) and (max-width:670px) and (max-height:550px){
+ aside{grid-template-columns:minmax(0,1fr)}
+ #goals>.row:first-child{min-width:0}
+ #goals>.row:first-child canvas{display:none}
+ #goals #check canvas{width:19px;height:19px}
+ #goals #mission{font-size:14px;overflow-wrap:anywhere}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Long titles and two-digit crews need room on narrow handsets. */
 @media(max-width:420px){
@@ -218,4 +227,20 @@ h2{font-size:22px}
 
 @media (max-width: 480px) {
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+}
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }
+@media (min-width:510px) and (max-height:420px){
+ dialog:has(#content>.primary){width:min(565px,94vw)}
+ #paper:has(#content>.primary){padding:0 14px 3px}
+ #paper:has(#content>.primary) .top{padding:4px 0}
+ #paper:has(#content>.primary) .top canvas{width:38px;height:38px}
+ #content:has(>.primary){grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 9px;padding:8px 0 2px}
+ #content:has(>.primary+.primary){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #content:has(>.primary)>:is(p,.row){grid-column:1/-1}
+ #content:has(>.primary) p{font-size:14px;line-height:1.36}
+ #content:has(>.primary) .row canvas{width:30px;height:30px}
+ #content:has(>.primary) button{min-height:44px;font-size:15px;padding:4px}
+}
+@media (max-width:380px){
+  :root:lang(ru) header h1{font:700 clamp(13px,calc(8vw - 12.6px),17px)/1.08 "Times New Roman",serif}
 }

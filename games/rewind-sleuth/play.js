@@ -26,6 +26,7 @@
   mount({
     count: 12,
     live: true,
+    running: () => s.auto,
     init() {
       s.k = L % 3;
       s.u = s.errors = 0;

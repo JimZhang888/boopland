@@ -68,27 +68,27 @@
     "exit": "Fechar"
   },
   "vi": {
-      "review": "Đánh dấu & tìm kiếm",
-      "try": "Cả hai bên đều có thể thử mà không thay đổi trò chơi.",
-      "prev": "Trước",
-      "next": "Tiếp",
-      "reset": "Đường gốc",
+      "review": "Thử nước đi",
+      "try": "Thử đi cho cả hai bên mà không làm thay đổi ván cờ.",
+      "prev": "Nước trước",
+      "next": "Nước sau",
+      "reset": "Về ván gốc",
       "exit": "Đóng"
     },
   "tr": {
-      "review": "Yeniden oynat ve keşfedin",
-      "try": "Oyunu değiştirmeden her iki tarafı da deneyin.",
-      "prev": "Önceki",
-      "next": "İleri",
-      "reset": "Orijinal satır",
+      "review": "Hamleleri dene",
+      "try": "İki taraf için de hamle dene. Asıl oyun değişmez.",
+      "prev": "Önceki hamle",
+      "next": "Sonraki hamle",
+      "reset": "Asıl oyuna dön",
       "exit": "Kapat"
     },
   "id": {
-      "review": "Putar ulang dan eksplorasi",
-      "try": "Cobalah kedua sisi tanpa mengubah permainan.",
-      "prev": "Kembali",
-      "next": "Lanjut",
-      "reset": "Baris asli",
+      "review": "Coba langkah",
+      "try": "Coba langkah kedua pihak tanpa mengubah partai asli.",
+      "prev": "Langkah sebelumnya",
+      "next": "Langkah berikutnya",
+      "reset": "Partai asli",
       "exit": "Tutup"
     },
   "zh-TW": {
@@ -100,19 +100,19 @@
       "exit": "關閉"
     },
   "ru": {
-      "review": "Повторите и исследуйте",
-      "try": "Попробуйте любую сторону, не меняя игру.",
-      "prev": "Назад",
-      "next": "Далее",
-      "reset": "Первоначальная строка",
+      "review": "Разбор партии",
+      "try": "Пробуйте ходы за обе стороны. Партия сохранится без изменений.",
+      "prev": "Предыдущий ход",
+      "next": "Следующий ход",
+      "reset": "К партии",
       "exit": "Закрыть"
     },
   "it": {
-      "review": "Riproduci & esplora",
-      "try": "Prova entrambi i lati senza cambiare il gioco.",
-      "prev": "Indietro",
-      "next": "Avanti",
-      "reset": "Linea originale",
+      "review": "Analizza la partita",
+      "try": "Prova le mosse di entrambi i colori. La partita resta invariata.",
+      "prev": "Mossa precedente",
+      "next": "Mossa successiva",
+      "reset": "Mosse originali",
       "exit": "Chiudi"
     }
 });
@@ -126,7 +126,13 @@
   const grid = box.querySelector('.review-grid'), range = box.querySelector('input');
   const output = box.querySelector('output'), hint=box.querySelector('small');
   document.body.append(box);
-  let game, index, branch, selected, promotion;
+  let game, index, branch, selected, promotion, cursor;
+  function tabStop(cell) {
+    if(cursor===cell)return;
+    if(cursor) cursor.tabIndex=-1;
+    cursor=cell;
+    cursor.tabIndex=0;
+  }
   function go(n) {
     index = n;
     branch = [];
@@ -150,6 +156,7 @@
     const pos=branch.at(-1)?.state || game.states[index];
     const last=branch.at(-1)?.move || game.moves[index-1];
     const moves=game.legal(pos);
+    const refocus=box.open&&(hint.contains(document.activeElement)||document.activeElement?.disabled&&box.contains(document.activeElement));
     output.textContent=index+' / '+game.moves.length+(branch.length?'  +'+branch.length:'')+
       (last?'  ·  '+game.coord(last.from)+' → '+game.coord(last.to):'')+'  ·  '+game.side(pos.turn);
     function play(move) {
@@ -167,6 +174,7 @@
     }
     for(const cell of grid.children) {
       const n=Number(cell.dataset.index), piece=pos.board[n];
+      cell.setAttribute('aria-pressed',String(selected===n));
       const options=moves.filter(m=>m.from===selected&&m.to===n);
       cell.innerHTML=game.mark(piece);
       cell.setAttribute('aria-label',game.coord(n)+' '+game.name(piece));
@@ -174,6 +182,7 @@
       cell.classList.toggle('route',n===last?.from||n===last?.to);
       cell.classList.toggle('option',!!options.length);
       cell.onclick=()=>{
+        tabStop(cell);
         if(options.length===1) return play(options[0]);
         if(options.length>1) promotion=options;
         else {
@@ -181,11 +190,14 @@
           selected=selected!==n&&moves.some(m=>m.from===n)?n:-1;
         }
         draw();
+        if(promotion) hint.querySelector('button')?.focus();
       };
     }
+    if(refocus) cursor.focus();
   }
   function open(config,at=config.moves.length) {
     game=config;
+    const entry=game.moves[at-1]?.to ?? game.legal(game.states[at])[0]?.from ?? 0;
     grid.replaceChildren();
     grid.classList.toggle('river',config.cols===9);
     for(let i=0;i<game.states[0].board.length;i++) {
@@ -193,6 +205,24 @@
       const cell=document.createElement('button');
       cell.type='button';
       cell.dataset.index=n;
+      cell.tabIndex=-1;
+      if(n===entry) tabStop(cell);
+      cell.onfocus=()=>tabStop(cell);
+      cell.onkeydown=e=>{
+        if(e.ctrlKey||e.altKey||e.metaKey)return;
+        if(e.key==='Enter'||e.key===' '){
+          e.preventDefault();
+          if(!e.repeat)cell.click();
+          return;
+        }
+        // The DOM already follows the displayed board, including a flipped position.
+        const col=i%game.cols;
+        const delta={ArrowUp:-game.cols,ArrowDown:game.cols,ArrowLeft:col?-1:0,ArrowRight:col+1<game.cols?1:0};
+        if(Object.hasOwn(delta,e.key)){
+          e.preventDefault();
+          grid.children[i+delta[e.key]]?.focus();
+        }
+      };
       cell.className=(i%config.cols+Math.floor(i/config.cols))%2?'shade':'';
       grid.append(cell);
     }
@@ -210,6 +240,10 @@
   next.onclick=()=>go(index+1);
   reset.onclick=()=>go(index);
   close.onclick=()=>box.close();
+  box.onclose=()=>{
+    const trigger=document.querySelector('dialog[open] [data-review]');
+    if(trigger&&(document.activeElement===document.body||document.activeElement===trigger.closest('dialog')))trigger.focus();
+  };
   function label() {
     for(const button of document.querySelectorAll('[data-review]'))button.textContent=t('review');
     if(box.open)draw();

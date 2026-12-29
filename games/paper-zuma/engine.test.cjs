@@ -98,6 +98,17 @@ test('hidden incoming marbles prevent a premature win and continue entering', ()
   game.match(1,1);assert.equal(game.phase,'playing');assert.equal(game.chain.length,2);
   assert.ok(game.chain[0].s<0);advance(game,.5);assert.ok(game.chain[0].s>=0);
 });
+test('a clear at the entrance cannot leave both slots stuck on hidden colours', () => {
+  const game = fixture([0,0,0,2,2,3,3],90);
+  game.current = game.next = 3;
+  game.match(1,1);
+  assert.ok(game.chain[0].s < 0);
+  assert.equal(game.current,2);
+  assert.equal(game.next,2);
+  advance(game,.4);
+  assert.ok(game.chain[0].s >= 0);
+  assert.deepEqual(game.availableColors(),[2]);
+});
 test('failure and retry preserve earlier points; only a clear advances', () => {
   const game = new Game(seeded());game.prepare(2,450);game.start();game.score=520;
   const shift=game.path.length-.05-game.chain[0].s;for(const ball of game.chain)ball.s+=shift;

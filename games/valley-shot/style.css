@@ -80,6 +80,9 @@ article{
 h2{font-weight:800;font-size:25px}
 article p,small{font-size:15px;line-height:1.65;font-weight:500;margin:14px auto}
 #manual p{text-align:left}
+article:has(#manual:not([hidden])){display:flex;flex-direction:column;overflow:hidden}
+#manual{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#manual:focus-visible{outline:2px solid #466655;outline-offset:2px}
 #guide span{text-wrap:balance}
 small{font-size:13px;color:#5c675a}
 .ranges{display:flex;justify-content:space-evenly;align-items:center;gap:3px;padding:12px 5px;border-block:1px dashed #b2b59c}
@@ -91,10 +94,12 @@ article button:hover{filter:brightness(.94)}
 #resume,#reset:has(+ [hidden]){background:#466655;color:white}
 #total{display:block;margin:8px 0 19px;color:#ce6530}
 #history{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-#history button{font-size:14px;line-height:1.18;font-weight:bold;display:grid;gap:2px;padding:4px 1px;color:#697365;background:#ebe7d8}
+#history button{font-size:14px;line-height:1.18;font-weight:bold;display:grid;gap:2px;padding:4px 1px;color:#515f54;background:#ebe7d8}
+#history button:focus{box-shadow:inset 0 0 0 2px #375844}
+#history button:focus-visible{outline:2px solid #375844;outline-offset:0}
 #history .hit{background:#dcead3;color:#416247}
 #history .bull{background:#ffe1b3;color:#a34e22}
-#history span{font-size:11px}
+#history span{font-size:12px}
 .diagram{width:100%;height:82px;margin-top:10px;stroke:none}
 .moving{animation:run 2.4s linear infinite}
 .rounds{animation:drop 2.4s ease-in infinite}

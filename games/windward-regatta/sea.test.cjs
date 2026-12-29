@@ -75,3 +75,35 @@ test('An idle helm cannot win a race by automatic gate correction',()=>{
     assert.ok(b.done && b.time>Math.min(S.trial(c,1).time,S.trial(c,2).time));
   }
 });
+
+test('Logbook skips malformed values and recovers best times independently of the replay',()=>{
+  for(const value of [null, true, 1, 'bad', [], {times:[true,{}, {time:'bad'}]}]){
+    const db=S.logbook(value);
+    assert.equal(db.times.filter(Boolean).length,0);
+    assert.equal(db.trophy,0);
+    assert.deepEqual(db.cup,[]);
+  }
+  const entries=S.courses.map(c=>({...S.trial(c,0),rank:1}));
+  const stored=JSON.parse(JSON.stringify({times:entries,cup:[2,1],trophy:18,show:false}));
+  stored.times[1].trail[0]=null;
+  stored.times[2].splits[1]='bad';
+  stored.times[3].rank=8;
+  const db=S.logbook(stored);
+  assert.deepEqual(db.times[0],entries[0]);
+  for(const i of [1,2])assert.deepEqual(db.times[i],{time:entries[i].time,rank:1});
+  assert.equal(db.times[3],null);
+  assert.deepEqual(db.cup,[2,1]);
+  assert.equal(db.trophy,18);
+  assert.equal(db.show,false);
+});
+
+test('Paused boats survive a round trip on all courses, corrupted paths do not resume',()=>{
+  for(const c of S.courses){
+    const b=S.create();
+    for(let frame=0;frame<120;frame++)S.step(c,b);
+    assert.equal(S.canResume(c,JSON.parse(JSON.stringify(b))),true);
+    for(const invalid of [{trail:[{}]},{splits:['oops']},{x:null},{fast:'1'},{n:-1},{avoid:{}}]){
+      assert.equal(S.canResume(c,{...b,...invalid}),false);
+    }
+  }
+});

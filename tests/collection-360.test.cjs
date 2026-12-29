@@ -48,10 +48,14 @@ for (const game of selected) {
   const counted=files.slice(1).filter(([tag,url])=>!/\basync\b/.test(tag)&&!url.includes('analytics.js'));
   assert.equal(Number(files[0][0].match(/data-scripts=["']?(\d+)/)?.[1]),counted.length);
   for(const f of ['analytics.js','i18n.js']) assert.equal(files.filter(([,url])=>url.split('?')[0]==='../../'+f).length,1);
+  const progress=path.resolve(root,'assets/game-progress.js');
+  const progressIndex=files.findIndex(([,src])=>path.resolve(root,folder,src.split('?')[0])===progress);
+  if(folder.endsWith('/fossil-find')) assert.equal(progressIndex,-1);
+  else assert(progressIndex>0&&progressIndex<files.length-1,'存档模块先于游戏加载');
   for(const [,src] of files) {
    assert.doesNotMatch(src,/^(?:[a-z]+:|\/)/i);
    const file=path.resolve(root,folder,src.split('?')[0]);
-   assert(path.dirname(file)===root||file.startsWith(path.resolve(root,folder)+path.sep));
+   assert(file===progress||path.dirname(file)===root||file.startsWith(path.resolve(root,folder)+path.sep));
    new vm.Script(read(file),{filename:src});
   }
   assert.match(html,/href=["']\.\.\/\.\.\/games\.html/);

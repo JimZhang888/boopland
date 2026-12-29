@@ -9,47 +9,60 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("antPlan", {
   "de": {"stock": "Winterbilanz", "burn": "Verbrauch ohne Ernte bei gleicher Größe", "rate": "Brut max/s"},
   "es": {"stock": "Saldo invernal", "burn": "Consumo actual sin recolectar", "rate": "Cría máx/s"},
   "pt-BR": {"stock": "Saldo de inverno", "burn": "Consumo atual sem coleta", "rate": "Criação máx/s"},
-  "vi": {"stock": "Tăng cân mùa đông", "burn": "Bảo trì ở kích thước hiện tại, không thu thập", "rate": "Tối đa"},
-  "tr": {"stock": "Kış dengeleri", "burn": "Mevcut boyutlarda bakım, toplanma yok", "rate": "Maksimum ekmek/s"},
-  "id": {"stock": "Keseimbangan musim dingin", "burn": "Pertahankan pada ukuran saat ini, tidak mengumpulkan", "rate": "Maks roti/s"},
+  "vi": {"stock": "Chênh lệch trữ đông", "burn": "Dự kiến tiêu hao với số kiến hiện tại, chưa tính thu thập", "rate": "Tốc độ nuôi tối đa/giây"},
+  "tr": {"stock": "Kış dengesi", "burn": "Mevcut karıncalarla tahmini tüketim, toplama hariç", "rate": "Azami bakım/sn"},
+  "id": {"stock": "Selisih stok", "burn": "Perkiraan konsumsi semut saat ini, tanpa hasil pengumpulan", "rate": "Batas perawatan/dtk"},
   "zh-TW": {"stock": "越冬差額", "burn": "預計消耗（當前蟻數，不計採集）", "rate": "育幼每秒上限"},
-  "ru": {"stock": "Зимний баланс", "burn": "Обслуживание в нынешнем размере, без сбора", "rate": "Макс хлеб/с"},
-  "it": {"stock": "Equilibrio invernale", "burn": "Manutenzione alle dimensioni attuali, nessuna raccolta", "rate": "Max pane/s"}
+  "ru": {"stock": "Зимний баланс", "burn": "Расход при текущем числе муравьёв без учёта сбора", "rate": "Макс. уход/с"},
+  "it": {"stock": "Bilancio invernale", "burn": "Consumo stimato della colonia attuale, senza raccolta", "rate": "Cura massima/s"}
 });
   if(!window.BooplandI18n||typeof Colony==='undefined'||typeof Plate==='undefined')return;
   const C=Colony, P=Plate, I=BooplandI18n, t=I.t;
   const $=id=>document.getElementById(id), modal=document.querySelector('dialog');
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({scores:{best:'min',records:'min'}});
   const store='boopland:ant-burrow:v1', weather=['sun','rain','hot','frost'];
   let writable=true, recovered=false;
   function read(key){
     let raw;
-    try{raw=localStorage.getItem(key)}catch{writable=false;return null}
+    try{raw=localProgress.getItem(key)}catch{writable=false;return null}
     if(!raw)return null;
     try{
       const d=JSON.parse(raw);
-      if(C.valid(d.state)&&Array.isArray(d.best)&&d.best.length===3&&d.best.every(n=>Number.isFinite(n)&&n>=0))return d;
+      if(d&&typeof d==='object')return d;
     }catch{}
     recovered=true;return null
   }
-  const loaded=read(store)||read(store+':backup');
-  const records=Array.from({length:9},(_,i)=>{
-    const val=loaded?.records?.[i];
-    return Number.isInteger(val)&&val>0&&val<=169?val:0
+  // The colony and its timed records are independent. An older backup may
+  // repair a missing colony without overwriting newer goal times.
+  function colony(data){
+    try{if(C.valid(data?.state))return data.state}catch{}
+  }
+  const mainSave=read(store),currentColony=colony(mainSave);
+  const backup=currentColony&&Array.isArray(mainSave.best)&&mainSave.best.length===3&&
+    Array.isArray(mainSave.records)&&mainSave.records.length===9?null:read(store+':backup');
+  if(mainSave&&!currentColony)recovered=true;
+  const times=(field,count)=>Array.from({length:count},(_,i)=>{
+    const valid=[mainSave,backup].map(d=>d?.[field]?.[i]).filter(n=>Number.isInteger(n)&&n>0&&n<=169);
+    return valid.length?Math.min(...valid):0
   });
-  let s=loaded?.state||C.start(),best=loaded?.best||[0,0,0],paused=s.started,rate=1;
+  const records=times('records',9),best=times('best',3);
+  let s=currentColony||colony(backup)||C.start(),paused=s.started,rate=1;
   let message,until=0,mode='',selected=null,plan=[],fx=[],last=0,lastHud=0,lastSave=0;
   let changed=true,marks='',lastSymbol='',lastDate='',focus=null;
   function save(){
     try{
       const data=JSON.stringify({state:s,best,records});
-      localStorage.setItem(store,data);
-      localStorage.setItem(store+':backup',data);
+      localProgress.setItem(store,data);
+      const current=localProgress.getItem(store);
+      if(current)(window.BooplandStorage??localStorage).setItem(store+':backup',current);
       writable=true;
     }catch{writable=false}
   }
   function say(key,symbol='source',values={},duration=2800){
     message=[key,symbol,values];until=performance.now()+duration;
+    clearTimeout(expiry);expiry=setTimeout(()=>{if(!mode)hud()},duration+10);
   }
   function set(id,text){
     if($(id).textContent!==String(text))$(id).textContent=text;
@@ -196,7 +209,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("antPlan", {
     const btn=node('button',name,'primary');btn.onclick=fn;$('content').append(btn)
   }
   function hide(){
-    mode='';modal.close();selected=null;last=performance.now();changed=true;hud()
+    mode='';modal.close();selected=null;last=performance.now();changed=true;hud();wake()
   }
   function finish(){
     if(s.result==='win'){
@@ -216,7 +229,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("antPlan", {
   }
   function commit(){
     plan=[];changed=true;
-    update(C.goal(s));hud();save()
+    update(C.goal(s));hud();save();wake()
   }
   function open(type,i=null){
     mode=type;selected=i;plan=[];changed=true;
@@ -357,9 +370,9 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("antPlan", {
   for(let i=0;i<23;i++){
     const b=node('button');b.id='cell'+i;
     b.style.left=P.xs[i]*100+'%';b.style.top=P.ys[i]*100+'%';
-    b.onclick=()=>{tap(i);changed=true;hud()};
-    b.onpointerenter=e=>{if(e.pointerType==='mouse'){focus=i;changed=true}};
-    b.onpointerleave=()=>{focus=null;changed=true};
+    b.onclick=()=>{tap(i);changed=true;hud();wake()};
+    b.onpointerenter=e=>{if(e.pointerType==='mouse'){focus=i;changed=true;wake()}};
+    b.onpointerleave=()=>{focus=null;changed=true;wake()};
     $('hits').append(b)
   }
   for(const id of ['guide','calendar','goals','economy'])$(id).onclick=()=>open(id);
@@ -374,32 +387,48 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("antPlan", {
   }
   $('more').onclick=()=>adjust(1);$('less').onclick=()=>adjust(-1);
   function toggle(){
-    paused=s.started?!paused:false;s.started=true;last=performance.now();until=0;changed=true;hud();save()
+    paused=s.started?!paused:false;s.started=true;last=performance.now();until=0;changed=true;hud();save();wake()
   }
   $('pause').onclick=toggle;
   $('speed').onclick=()=>{
     rate=rate===1?2:rate===2?4:1;
     if(!s.started)s.started=true;
-    changed=true;hud()
+    changed=true;hud();wake()
   };
   document.addEventListener('keydown',e=>{
     if(mode)return;
-    if(e.key==='Escape'){plan=[];changed=true;hud()}
-    if(e.code==='Space'&&!e.repeat&&!e.target.closest('button,a')){e.preventDefault();toggle()}
+    if(e.key==='Escape'){plan=[];changed=true;hud();wake()}
+    if(e.code==='Space'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.target.closest('button,a')){e.preventDefault();toggle()}
   });
   function suspend(){
     if(s.started&&!s.result)paused=true;save();changed=true;last=0;hud()
   }
+  window.addEventListener('blur',()=>{if(s.started&&!paused&&!s.result)suspend()});
   window.addEventListener('pagehide',suspend);
   document.addEventListener('freeze',suspend);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else last=0});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else{last=0;wake()}});
+  window.addEventListener('pageshow',wake);
   document.querySelectorAll('.back').forEach(a=>a.addEventListener('click',suspend));
   window.addEventListener('boopland:languagechange',()=>{hud();if(mode)open(mode,selected)});
-  function resize(){P.resize($('board'));changed=true}
+  let raf=0,lastPaint=0,idle=0,expiry=0;
+  function wake(){
+    clearTimeout(idle);
+    if(!raf&&!document.hidden&&!mode)raf=requestAnimationFrame(frame)
+  }
+  reduced.addEventListener('change',()=>{changed=true;wake()});
+  function paint(now){
+    P.draw($('board'),s,focus,plan,fx,reduced.matches?0:paused?s.time:now/1000);
+    changed=false;lastPaint=now
+  }
+  function resize(){
+    const board=$('board');if(!board.clientWidth||!board.clientHeight)return;
+    P.resize(board);paint(performance.now())
+  }
   new ResizeObserver(resize).observe($('scene'));
   document.querySelectorAll('[data-art]').forEach(el=>P.badge(el,el.dataset.art));
   function frame(now){
-    const dt=last?Math.min(.18,(now-last)/1000):0;last=now;
+    raf=0;
+    const dt=last?Math.min(.18,Math.max(0,(now-last)/1000)):0;last=now;
     if(!document.hidden){
       if(!mode&&!paused&&s.started&&!s.result){
         const steps=Math.ceil(dt*rate/.04);
@@ -407,16 +436,19 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("antPlan", {
         changed=true;
         if(now-lastSave>1500){save();lastSave=now}
       }
-      if(now-lastHud>120&&!mode){hud();lastHud=now}
+      if(s.started&&!paused&&now-lastHud>120&&!mode){hud();lastHud=now}
       if(!mode&&fx.length){
         for(const f of fx)f.life-=dt;
         fx=fx.filter(f=>f.life>0);changed=true
       }
-      if(changed||(!mode&&!paused&&!reduced.matches&&s.stage<2)){
-        P.draw($('board'),s,focus,plan,fx,reduced.matches?0:paused?s.time:now/1000);changed=false
-      }
+      if(changed||(!mode&&!paused&&!reduced.matches&&s.stage<2&&now-lastPaint>=40))paint(now);
     }
-    requestAnimationFrame(frame)
+    if(mode||document.hidden)return;
+    if((s.started&&!paused&&!s.result)||fx.length)wake();
+    else{
+      last=0;
+      if(!paused&&!reduced.matches&&s.stage<2)idle=setTimeout(wake,40)
+    }
   }
   if(recovered||!writable)say(!writable?'noSave':'recovered','flag',{},4200);
   resize();hud();frame(performance.now());

@@ -66,7 +66,7 @@ footer {grid-area:foot;align-self:center;justify-self:center;width:min(100%,660p
 .target canvas {height:74%;max-width:30%;object-fit:contain}
 kbd {font:600 .88em/1.25 system-ui;min-width:1.55em;display:inline-block;border-radius:6px;border:1px solid #8c806460;background:#fffdf57a}
 #app.live .target {outline:2px solid #71996d;outline-offset:2px}
-dialog {width:min(440px,calc(100% - 22px));max-width:none;max-height:calc(100dvh - 20px);margin:auto;color:inherit;background:var(--paper) url("../../assets/game-grain.svg");border:1.4px solid #cabf9e;border-radius:23px 18px 22px 16px;padding:clamp(12px,3.3vw,25px) clamp(14px,4vw,28px) 6px;box-shadow:0 8px 25px #3d3e2f25;overscroll-behavior:contain}
+dialog {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);width:min(440px,calc(100% - 22px));max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px);margin:auto;color:inherit;background:var(--paper) url("../../assets/game-grain.svg");border:1.4px solid #cabf9e;border-radius:23px 18px 22px 16px;padding:clamp(12px,3.3vw,25px) clamp(14px,4vw,28px) 6px;box-shadow:0 8px 25px #3d3e2f25;overscroll-behavior:contain}
 dialog::backdrop {background:#3b44375c}
 #sheet {text-align:center}
 #sheet h2 {font-size:clamp(23px,4vw,30px);margin:0 0 12px}
@@ -86,7 +86,7 @@ dialog::backdrop {background:#3b44375c}
 #panelBack {color:var(--accent);font-size:14px;margin:2px auto 0;width:fit-content;padding:0 8px}
 @media(hover:hover) {
   #back:hover,nav button:hover,#choose:hover {background-color:#dfe6d4}
-  .target:hover,#sheet button:hover {filter:brightness(.965);transform:translateY(-1px)}
+  .target:hover,#sheet button:hover {filter:brightness(.965);}
 }
 @media(max-width:680px) {
   #back span {display:none}
@@ -240,3 +240,4 @@ h1:not(:lang(zh-CN)),h2:not(:lang(zh-CN)) {font-family:Georgia,"Yu Mincho","Micr
   .drill .record {font-size:12px}
   #sheet .recap .mark>span {display:none}
 }
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

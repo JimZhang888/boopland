@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const localStore = () => window.BooplandStorage ?? localStorage;
   // A failed dependency is handled by the shared loader's retry panel.
   if (!window.AsteroidPatrol || !window.BooplandI18n) return;
   const art = {};
@@ -30,19 +31,30 @@
   const DAY_SAVE = DAILY_KEY + "-run";
   let daySave = null, daily = {}, stick = null, selected = '', reviewReturn, trail = [], floaters = [];
   const taps = new Set();
+  if (!window.BooplandProgress || !window.BooplandBook) return;
+  const sessions = window.BooplandBook();
   let storageWorks = true, saved = null, best = 0;
   try {
-    saved = E.restore(localStorage.getItem(SAVE_KEY));
-    daySave = E.restore(localStorage.getItem(DAY_SAVE));
-    if (daySave && (daySave.mode !== 'daily' || daySave.seed !== today() || daySave.phase === 'won')) daySave = null;
-    const n = Number(localStorage.getItem(BEST_KEY));
-    best = Number.isSafeInteger(n) && n >= 0 && n <= 1e12 ? n : 0;
-    localStorage.setItem(SAVE_KEY + '-probe', '1'); localStorage.removeItem(SAVE_KEY + '-probe');
+    saved = E.restore(sessions.getItem(SAVE_KEY));
   } catch { storageWorks = false; }
   try {
-    const d = JSON.parse(localStorage.getItem(DAILY_KEY));
-    if (d && Number.isInteger(d.seed) && Number.isInteger(d.score) && d.score >= 0 && d.score < 1e8) daily = d;
-  } catch {}
+    daySave = E.restore(sessions.getItem(DAY_SAVE));
+    if (daySave && (daySave.mode !== 'daily' || daySave.seed !== today() || daySave.phase === 'won')) daySave = null;
+  } catch { storageWorks = false; }
+  try {
+    const n = Number(localStore().getItem(BEST_KEY));
+    best = Number.isSafeInteger(n) && n >= 0 && n <= 1e12 ? n : 0;
+    // Probe native write access without leaving a failed test slot in the save status.
+    localStorage.setItem(SAVE_KEY + '-probe', '1'); localStorage.removeItem(SAVE_KEY + '-probe');
+  } catch { storageWorks = false; }
+  function dailyRecord() {
+    try {
+      const d = JSON.parse(localStore().getItem(DAILY_KEY));
+      if (d && Number.isInteger(d.seed) && Number.isInteger(d.score) && d.score >= 0 && d.score < 1e8) return d;
+    } catch { /* Ignore a damaged score without discarding the current run. */ }
+    return {};
+  }
+  daily = dailyRecord();
   let state = null, preview = E.createGame({ seed: 22 }), panel = 'menu', helpReturn = 'menu';
   let confirmAction = null, confirmReturn = 'pause';
   let particles = [], toast = null, view = { w: 960, h: 640, dpr: 1 }, last = 0, accumulated = 0;
@@ -70,20 +82,58 @@
       fire: on('fire', 'Space', 'KeyJ'), shield: on('shield', 'ShiftLeft', 'ShiftRight', 'KeyX')
     };
   }
+  let bestPending = false, scorePending = false, dayPending = 0;
+  function syncDaily() {
+    const date = today();
+    if (daySave?.seed !== date) daySave = null;
+    if (dayPending !== date) dayPending = 0;
+    if (!dayPending) {
+      try {
+        const run = E.restore(sessions.getItem(DAY_SAVE));
+        daySave = run?.mode === 'daily' && run.seed === date && run.phase !== 'won' ? run : null;
+      } catch { storageWorks = false; }
+    }
+    const other = dailyRecord();
+    if (other.seed && (!daily.seed || other.seed > daily.seed || other.seed === daily.seed && other.score >= daily.score)) {
+      daily = other;
+      scorePending = false;
+    }
+  }
   function saveProgress() {
     if (!state) return;
+    const previousBest = best, previousDay = daily;
     best = Math.max(best, state.score);
     if (state.mode === 'daily' && state.phase === 'won' && (!daily.seed || daily.seed < state.seed ||
         daily.seed === state.seed && daily.score < state.score)) daily = {seed:state.seed, score:state.score};
     const isDay = state.mode === 'daily', key = isDay ? DAY_SAVE : SAVE_KEY;
     const snapshot = state.phase === 'lost' || (isDay && state.phase === 'won') ? null : E.restore(E.serialize(state));
+    if (best > previousBest) bestPending = true;
+    if (daily !== previousDay) scorePending = true;
+    if (bestPending) {
+      try {
+        const current = Number(localStore().getItem(BEST_KEY));
+        if (Number.isSafeInteger(current) && current >= best && current <= 1e12) best = current;
+        else localStore().setItem(BEST_KEY, String(best));
+        bestPending = false;
+      } catch { /* Retry the score without blocking the run. */ }
+    }
+    if (scorePending) {
+      try {
+        const current = dailyRecord();
+        if (current.seed > daily.seed || (current.seed === daily.seed && current.score >= daily.score)) daily = current;
+        else localStore().setItem(DAILY_KEY, JSON.stringify(daily));
+        scorePending = false;
+      } catch { /* Keep the score visible until the next save. */ }
+    }
+    // Yesterday's flight can still finish, but it no longer owns today's resume slot.
+    if (isDay && state.seed !== today()) return;
     if (isDay) daySave = snapshot; else saved = snapshot;
     try {
-      localStorage.setItem(BEST_KEY, String(best));
-      if (daily.seed) localStorage.setItem(DAILY_KEY, JSON.stringify(daily));
-      if (snapshot) localStorage.setItem(key, E.serialize(state));
-      else localStorage.removeItem(key);
-    } catch { storageWorks = false; }
+      if (snapshot) sessions.setItem(key, E.serialize(state));
+      else sessions.removeItem(key);
+      if (isDay) dayPending = 0;
+      storageWorks = !bestPending && !scorePending && !dayPending;
+    } catch { storageWorks = false; if (isDay) dayPending = state.seed; }
   }
   function announce(text) { $('announcer').textContent = text; }
   function toastMessage(key, values, duration = 2.5) {
@@ -286,7 +336,11 @@
       }
       button('campaign', () => newRun('campaign'), saved ? '' : 'primary');
       button('endless', () => newRun('endless'), 'secondary');
-      const flight = button('daily', () => daySave?.seed === today() ? resumeSaved(daySave) : start('daily'), 'daily');
+      syncDaily();
+      const flight = button('daily', () => {
+        syncDaily();
+        if (daySave) resumeSaved(daySave); else start('daily');
+      }, 'daily');
       flight.textContent += (daySave?.seed === today() ? ' ▷ #'+daySave.wave : '')+'   ·   ' + dateLabel(today()) + (daily.seed === today() ? '  ★ ' + daily.score : '');
       $('panel-foot').textContent = (storageWorks ? '' : t('noSaveFoot') + '\n') + t('best', { score: best.toLocaleString(I.language) });
     } else if (panel === 'review') {
@@ -298,7 +352,7 @@
       $('panel-title').textContent = t('pauseTitle'); $('panel-body').textContent = t('pauseBody');
       button('resume', resume, 'primary'); button('restart', requestRestart); logButton();
       button('menu', () => { saveProgress(); showPanel('menu'); });
-      $('panel-foot').textContent = t(storageWorks ? 'resumeFoot' : 'noSaveFoot');
+      $('panel-foot').textContent = pauseNote();
     } else if (panel === 'confirm') {
       $('panel-title').textContent = t('confirmTitle'); $('panel-body').textContent = t('confirmBody');
       button('cancel', () => showPanel(confirmReturn), 'primary'); button('startOver', () => confirmAction());
@@ -317,7 +371,7 @@
       if (panel === 'lost') $('panel-body').textContent = cause();
       if (panel === 'won' && state.mode === 'daily') {
         $('panel-title').textContent = t('dailyWon');
-        $('panel-body').textContent = '★ ' + t('best', {score:daily.seed === state.seed ? daily.score : state.score});
+        $('panel-body').textContent = daily.seed === state.seed ? '★ ' + t('best', {score:daily.score}) : I.t('common.sessionOnly');
       }
       if (panel === 'won' && state.mode === 'campaign') button('continueEndless', () => {
         E.continueEndless(state); showPanel('intermission'); saveProgress();
@@ -334,7 +388,9 @@
   function showPanel(next) {
     trail = []; floaters = [];
     if (next !== 'help' && next !== 'intermission') selected = '';
-    panel = next; clearInput(); renderPanel(true); }
+    panel = next; clearInput(); renderPanel(true);
+    if (isFlying()) { last = performance.now(); accumulated = 0; schedule(); }
+  }
   function showHelp() {
     if (panel === 'help') { closeHelp(); return; }
     helpReturn = panel;
@@ -394,7 +450,7 @@
     }
     if (state.phase !== 'playing') {
       saveProgress(); showPanel(state.phase);
-      announce(t(state.phase === 'intermission' ? 'waveTitle' : state.phase + 'Title', { wave: state.wave }));
+      announce($('panel-title').textContent);
     }
   }
 
@@ -643,7 +699,14 @@
     if (state) feedback(s,scale);
     ctx.restore();
   }
+  let scheduled = false;
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(frame);
+  }
   function frame(now) {
+    scheduled = false;
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0; last = now;
     if (isFlying()) {
       accumulated += dt;
@@ -655,7 +718,7 @@
       if (state.elapsed - saveAt >= 5) { saveProgress(); saveAt = state.elapsed; }
     } else accumulated = 0;
     if (isFlying()) { updateHud(); draw(); }
-    requestAnimationFrame(frame);
+    if (isFlying()) schedule();
   }
   canvas.addEventListener('pointerdown', e => {
     if (!isFlying() || stick || e.button !== 0) return;
@@ -685,6 +748,7 @@
     b.addEventListener('pointerup', release); b.addEventListener('pointercancel', release); b.addEventListener('lostpointercapture', release);
     b.addEventListener('contextmenu', event => event.preventDefault());
     b.addEventListener('keydown', event => {
+      if (event.ctrlKey || event.altKey || event.metaKey) return;
       if (isFlying() && ['Space', 'Enter'].includes(event.code)) {
         event.preventDefault(); event.stopPropagation(); pointers.set('key-' + b.dataset.control, b.dataset.control); b.classList.add('held');
       }
@@ -696,13 +760,14 @@
   }
   const flightKeys = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyA','KeyD','KeyW','KeyS','Space','KeyJ','ShiftLeft','ShiftRight','KeyX'];
   window.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
     if (event.code === 'Escape' && panel === 'review') { showPanel(reviewReturn); return; }
     if (event.code === 'Escape' || event.code === 'KeyP') {
       if (event.repeat) return;
       if (panel === 'help') closeHelp(); else if (panel === 'pause') resume(); else if (isFlying()) pause();
       return;
     }
-    if (isFlying() && flightKeys.includes(event.code) && !(event.code === 'Space' && event.target.tagName === 'BUTTON')) {
+    if (isFlying() && flightKeys.includes(event.code) && !(event.code === 'Space' && event.target.closest?.('button,a,input,select,textarea'))) {
       event.preventDefault(); keys.add(event.code);
       if (!event.repeat && ['KeyX','ShiftLeft','ShiftRight','Space','KeyJ'].includes(event.code))
         taps.add(['Space','KeyJ'].includes(event.code) ? 'fire' : 'shield');
@@ -716,6 +781,21 @@
   window.addEventListener('blur', backgroundPause);
   window.addEventListener('pagehide', () => { backgroundPause(); saveProgress(); });
   window.addEventListener('boopland:languagechange', () => { lastHud = ''; lastAria = ''; renderPanel(false); updateHud(true); });
+  function pauseNote() {
+    if (state.mode === 'daily' && state.seed !== today()) return I.t('common.sessionOnly');
+    return t(storageWorks ? 'resumeFoot' : 'noSaveFoot');
+  }
+  function refreshDailyMenu() {
+    if (panel === 'pause') $('panel-foot').textContent = pauseNote();
+    if (panel !== 'menu') return;
+    const focused = document.activeElement?.dataset.action;
+    renderPanel(false);
+    if (focused) $('panel-actions').querySelector('[data-action="' + focused + '"]')?.focus({ preventScroll: true });
+  }
+  window.BooplandDay?.onChange(refreshDailyMenu);
+  window.addEventListener('storage', e => {
+    if (e.key === DAY_SAVE || e.key === DAILY_KEY || e.key === null) refreshDailyMenu();
+  });
   new ResizeObserver(dimensions).observe(stage);
-  dimensions(); renderPanel(false); requestAnimationFrame(frame);
+  dimensions(); renderPanel(false);
 })();

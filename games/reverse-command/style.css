@@ -301,3 +301,5 @@ dialog h3{margin-top:16px;font-size:20px}
   .memory-card .tile{height:16vh}
   .memory-card span{font-size:12px}
 }
+:root:is(:lang(ru),:lang(fr),:lang(es),:lang(pt-BR),:lang(tr)) { --hand:Georgia,"Times New Roman",serif; }
+:root:lang(vi) { --hand:"Palatino Linotype","Times New Roman",serif; }

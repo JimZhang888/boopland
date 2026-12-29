@@ -9,7 +9,7 @@ button svg,a svg,strong svg{width:25px;height:25px;flex:none}
 a{font-weight:400;font-size:14px}
 :focus-visible{outline:3px solid #428270;outline-offset:1px}
 button:disabled{opacity:.4;cursor:default}
-@media(hover:hover){button:enabled:hover,a:hover{background-color:#ddc38c33;transform:translateY(-1px)}}
+@media(hover:hover){button:enabled:hover,a:hover{background-color:#ddc38c33;}}
 button:enabled:active,a:active{transform:translateY(2px)}
 #panel{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;padding:7px 0 5px}
 nav{gap:15px;padding:1px 0}

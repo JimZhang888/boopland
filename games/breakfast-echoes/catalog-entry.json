@@ -37,15 +37,15 @@
     },
     "vi": {
       "title": "Xe bánh phân thân",
-      "description": "Lặp lại 10 giây nấu ăn. Cùng với những con rắn rỏi của anh nướng bánh, nướng, gói và phục vụ bữa sáng."
+      "description": "Lưu lại hành động trong 10 giây, rồi cùng các bản sao gấu mèo nướng bánh, rán trứng, đóng gói và giao bữa sáng."
     },
     "tr": {
       "title": "İkiz kahvaltı arabası",
-      "description": "10 saniyelik pişirme süresini tekrarla. Rakun yankılarıyla birlikte kahvaltıyı pişirmek, kızartmak, paketlemek ve servis etmek için bir araya gelin."
+      "description": "On saniyelik hareketlerini kaydet. Rakun kopyalarınla birlikte tost yap, yumurta pişir, kahvaltıyı paketle ve servis et."
     },
     "id": {
       "title": "Gerobak Sarapan Kembar",
-      "description": "Ulangi 10 detik memasak. Bergabunglah dengan echo rakunmu untuk menggoreng, menggoreng, mengemas dan menyajikan sarapan."
+      "description": "Rekam aksi selama 10 detik. Bersama salinan rakunmu, panggang roti, goreng telur, bungkus dan sajikan sarapan."
     },
     "zh-TW": {
       "title": "分身早餐車",
@@ -53,11 +53,11 @@
     },
     "ru": {
       "title": "Завтраки с двойником",
-      "description": "Повторите десять секунд приготовления. Вместе с эхами енота приготовьте, обжарьте, упаковайте и подавайте завтрак."
+      "description": "Запиши 10 секунд работы енота. Вместе с его копиями поджаривай тосты и яйца, упаковывай и выдавай завтраки."
     },
     "it": {
       "title": "Colazioni gemelle",
-      "description": "Riprodurre dieci secondi di cottura. Collabora con i tuoi echi di procione per tostare, friggere, confezionare e servire la colazione."
+      "description": "Registra 10 secondi di azioni. Con le copie del procione prepara toast e uova, confeziona e servi le colazioni."
     }
   }
 }

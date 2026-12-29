@@ -8,11 +8,11 @@
     "de": { "description": "Bilde mit 1–9 die passenden Summen. Filtere Kombinationen und prüfe den Lösungsweg in 90 Rätseln und der Tagesaufgabe." },
     "es": { "description": "Cruza sumas con las cifras del 1 al 9. Filtra combinaciones y repasa la lógica en 90 puzles y el reto diario." },
     "pt-BR": { "description": "Cruze somas com os números de 1 a 9. Filtre combinações e reveja o raciocínio em 90 desafios e no problema do dia." },
-    "vi": {"description":"Điền các tổng giao nhau với 1–9. Cấu trúc bộ lọc và theo dõi logic trong 90 câu đố và một thử thách hàng ngày."},
-    "tr": {"description":"1-9 ile çarpma toplamlarını doldurun. Filtre kombinasyonları ve 90 puzzle ve günlük bir zorlukta mantıkı takip edin."},
-    "id": {"description":"Isi jumlah persimpangan dengan 1-9. Kombinasi filter dan kembali logika dalam 90 teka-teki dan tantangan sehari-hari."},
+    "vi": {"description":"Điền các số 1–9 để được tổng ngang và dọc. Lọc tổ hợp, tìm giao điểm và xem lại từng bước trong 90 câu đố cùng đề hằng ngày."},
+    "tr": {"description":"Yatay ve dikey toplamları 1–9 rakamlarıyla tamamla. 90 bulmacada ve günlük soruda kombinasyonları ele, kesişimleri bul ve adımlarını incele."},
+    "id": {"description":"Isi angka 1–9 agar jumlah mendatar dan menurun sesuai. Saring kombinasi, cari persilangan, dan tinjau tiap langkah dalam 90 teka-teki serta soal harian."},
     "zh-TW": {"description":"用 1–9 填出橫縱數和，在 90 道題和每日題裡篩組合、找交點，回看每一步推理。"},
-    "ru": {"description":"Заполните пересекающиеся суммы с 1-9. Фильтр комбинации и проследить логику в 90 головоломок и ежедневный вызов."},
-    "it": {"description":"Compila le somme incrociate con 1-9. Filtra combinazioni e ripercorri la logica in 90 puzzle e una sfida giornaliera."}
+    "ru": {"description":"Наберите нужные суммы по горизонтали и вертикали цифрами 1–9. Подбирайте комбинации, ищите пересечения и разбирайте шаги в 90 задачах и задаче дня."},
+    "it": {"description":"Completa le somme orizzontali e verticali con le cifre da 1 a 9. Filtra le combinazioni, cerca gli incroci e rivedi i passaggi in 90 schemi e nella sfida quotidiana."}
   }
 }

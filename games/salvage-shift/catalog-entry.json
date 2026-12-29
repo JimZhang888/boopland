@@ -1,6 +1,6 @@
 {
   "title": "夜班回收队",
-  "description": "轻推满载珍物的小车，穿过五座夜间旧仓；保住易碎价值，完成配额，升级工具平安归来。",
+  "description": "推车跑完经典五夜，或接下每日委托。规划取货路线，给金标珍物套上护套，避开巡逻准时回港。",
   "path": "./games/salvage-shift/index.html",
   "category": "动作",
   "color": "#fbedd8",
@@ -8,43 +8,43 @@
   "locales": {
     "en": {
       "title": "Salvage Shift",
-      "description": "Guide a loaded handcart through five night locations. Protect fragile treasures, meet delivery quotas and improve your tools."
+      "description": "Work five nights or take the daily shift. Plan a cart route, wrap fragile finds and dodge patrols on the way back."
     },
     "ja": {
       "title": "夜の回収便",
-      "description": "五つの夜の建物で手押し車を押そう。こわれものを守り、回収ノルマを満たして道具を強化。"
+      "description": "定番の五夜や今日の便に出発。手押し車の道順を決め、金札の品を包み、巡回を避けて港へ。"
     },
     "ko": {
       "title": "밤의 회수대",
-      "description": "다섯 야간 장소에서 손수레를 끌고, 깨지기 쉬운 보물을 지키며 회수 할당량과 도구 강화를 완성하세요."
+      "description": "다섯 밤이나 오늘의 의뢰에 도전하세요. 수레 경로를 짜고 귀중품을 보호해 순찰을 피해 돌아오세요."
     },
     "fr": {
       "title": "La tournée de nuit",
-      "description": "Guidez un chariot dans cinq lieux nocturnes. Préservez les trésors fragiles, livrez votre quota et améliorez vos outils."
+      "description": "Cinq nuits ou la mission du jour. Tracez votre trajet, protégez les trésors et évitez les patrouilles au retour."
     },
     "de": {
       "title": "Die Nachtschicht-Sammler",
-      "description": "Führe deinen Handwagen durch fünf nächtliche Orte. Schütze zerbrechliche Schätze, erreiche Lieferziele und verbessere deine Werkzeuge."
+      "description": "Fünf Nächte oder eine Tagestour. Plane die Route, schütze deine Schätze und umgehe die Patrouillen auf dem Rückweg."
     },
     "es": {
       "title": "La cuadrilla nocturna",
-      "description": "Guía un carrito por cinco lugares nocturnos. Protege tesoros frágiles, cumple cuotas de entrega y mejora tus herramientas."
+      "description": "Juega cinco noches o el turno diario. Traza una ruta, protege las piezas frágiles y evita las patrullas de vuelta al muelle."
     },
     "pt-BR": {
       "title": "A equipe da madrugada",
-      "description": "Guie um carrinho por cinco locais noturnos. Proteja tesouros frágeis, cumpra metas de entrega e melhore suas ferramentas."
+      "description": "Jogue cinco noites ou o turno diário. Planeje a rota, proteja as peças frágeis e evite as patrulhas na volta à doca."
     },
     "vi": {
-      "title": "Đội thu hồi ca đêm",
-      "description": "Làm việc 5 đêm hoặc làm ca mỗi ngày. Kế hoạch một con đường xe ngựa, gói những thứ dễ vỡ và tránh những người tuần tra trên đường trở về."
+      "title": "Đội thu gom đêm",
+      "description": "Đẩy xe qua năm đêm cổ điển hoặc nhận đơn hằng ngày. Vạch tuyến lấy hàng, bọc đồ nhãn vàng, tránh tuần tra và về bến đúng giờ."
     },
     "tr": {
-      "title": "Gece kurtarma ekibi",
-      "description": "Beş gece çalışabilirsin ya da günlük vardiya alabilirsin. Arabanın rotasını planla, kırılgan bulguları sarkıt ve geri dönüşte devriyelerden kaç."
+      "title": "Gece toplama ekibi",
+      "description": "Arabayı klasik beş gecede sür veya günlük görev al. Toplama rotasını çiz, altın etiketli eşyaları kılıfa koy, bekçilerden kaç ve zamanında limana dön."
     },
     "id": {
-      "title": "Regu Daur Ulang Malam",
-      "description": "Bekerja lima malam atau mengambil shift harian. Merencanakan rute kereta, membungkus penemuan yang rapuh dan menghindari patroli di jalan kembali."
+      "title": "Tim Penyelamat Malam",
+      "description": "Dorong gerobak selama lima malam klasik atau ambil tugas harian. Atur rute, lindungi benda berlabel emas, hindari patroli, lalu kembali ke dermaga tepat waktu."
     },
     "zh-TW": {
       "title": "夜班回收隊",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Ночная смена",
-      "description": "Работать пять ночей или ежедневную смену. Планируйте маршрут тележки, оберните хрупкие находки и уклоняйтесь от патрулей на обратном пути."
+      "description": "Пройдите пять ночей с тележкой или возьмите заказ дня. Спланируйте сбор, упакуйте предметы с золотой меткой, обойдите патруль и вернитесь к причалу вовремя."
     },
     "it": {
       "title": "Recupero notturno",
-      "description": "Lavora cinque notti o fai il turno giornaliero. Pianifica un percorso, avvolgi i reperti fragili e schiva le pattuglie sulla via del ritorno."
+      "description": "Spingi il carrello per cinque notti o accetta un incarico giornaliero. Pianifica il ritiro, proteggi gli oggetti con etichetta oro, evita le ronde e torna al molo in tempo."
     }
   }
 }

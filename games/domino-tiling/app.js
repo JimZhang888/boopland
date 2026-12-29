@@ -2,8 +2,10 @@
   'use strict';
   const E = window.DominoEngine, levels = window.DominoLevels, i18n = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => i18n.t(`domino.${key}`, values);
-  let storage;
-  try { storage = (window.BooplandFeed?.storage ?? window.localStorage); } catch { storage = null; }
+  if (!window.BooplandBook || !window.BooplandProgress) return;
+  const storage = window.BooplandBook({
+    pages: ['states'], records: { stars: 'max' }
+  });
   function week() {
     const now = new Date();
     return Array.from({length:7},(_,i)=>E.daily(levels.daily,new Date(now.getFullYear(),now.getMonth(),now.getDate()-i)));
@@ -229,7 +231,7 @@
       const n = E.notebook(puzzle,state);
       if (action.type==='trial') setMessage('trialStart');
       else if (n.duplicates.length) setMessage('duplicate',{n:n.duplicates.length},true);
-      else if (action.type==='restart') { mode='join'; guide(); }
+      else if (action.type==='restart') { resetClock(); mode='join'; guide(); }
       else if (action.type==='undo' || action.type==='rollback') setMessage('undoDone');
       else if (action.fromHint) setMessage('hintDone');
       else if (puzzle===levels[0] && state.joins.length===1 && !state.walls.length && lastEdge==='0:4') setMessage('second');
@@ -253,9 +255,15 @@
   }
   function changeMode(next) { cancelStroke(); mode=next; clearFocus(); guide(); render(); }
   function loadLevel(next) {
+    resetClock();
     persist();
     if (typeof next==='number') {index=next; puzzle=levels[index];}
     else puzzle=next;
+    if (persistence.available) {
+      const other=persistence.load(puzzle);
+      if (other.states[puzzle.id]) archive.states[puzzle.id]=other.states[puzzle.id];
+      if (other.stars[puzzle.id]) archive.stars[puzzle.id]=other.stars[puzzle.id];
+    }
     state = E.restore(puzzle, archive.states[puzzle.id]);
     clearFocus(); cursor=0; mode='join'; closeAll();
     if(state.moves && !isComplete()) setMessage('resumed'); else guide();
@@ -347,8 +355,9 @@
   // Some mobile browsers suppress the compatibility click just after a swipe.
   // Commit a short stationary tap on release. Cancel on scrolling or leaving
   // the button, and ignore only the matching touch-generated click.
-  let touchButton=null;
+  let touchButton=null, handledPointer=null;
   document.addEventListener('pointerdown',e=>{
+    if(e.isPrimary)handledPointer=null;
     if(e.pointerType!=='touch' || !e.isPrimary) return;
     const button=e.target.closest('button:not(.cell):enabled');
     touchButton=button ? {button,id:e.pointerId,x:e.clientX,y:e.clientY} : null;
@@ -358,10 +367,15 @@
     if(e.pointerId!==touchButton?.id) return;
     const {button,x,y}=touchButton; touchButton=null;
     if(Math.hypot(e.clientX-x,e.clientY-y)>12) return;
-    if(button.contains(document.elementFromPoint(e.clientX,e.clientY))) button.click();
+    if(button.contains(document.elementFromPoint(e.clientX,e.clientY))) {
+      handledPointer=e.pointerId;
+      button.click();
+    }
   });
   document.addEventListener('click',e=>{
-    if(e.detail && e.pointerType==='touch' && e.target.closest('button')) {
+    // WebKit sends a mouse click after touch release, even if the button opened a dialog.
+    if(e.isTrusted && e.detail && handledPointer!==null && (!e.pointerId || e.pointerId === handledPointer || e.pointerType === 'mouse' || e.sourceCapabilities?.firesTouchEvents)) {
+      handledPointer=null;
       e.preventDefault(); e.stopImmediatePropagation();
     }
   },true);
@@ -390,6 +404,7 @@
   });
   cells.addEventListener('pointerup',event=>{
     if(pointerStart?.id!==event.pointerId) return;
+    if(event.pointerType==='touch') handledPointer=event.pointerId;
     const {start,moved}=pointerStart, end=targetCell(event); cancelStroke();
     if(end===null) return;
     if(end===start) { if(!moved) pick(start); return; }
@@ -403,13 +418,14 @@
   window.addEventListener('blur',cancelStroke);
   window.addEventListener('resize',cancelStroke);
   cells.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
     const from = Number(event.target.dataset.cell); if (!Number.isInteger(from)) return;
     let next = from;
     if (event.key === 'ArrowLeft' && from % puzzle.cols > 0) next--;
     else if (event.key === 'ArrowRight' && from % puzzle.cols < puzzle.cols - 1) next++;
     else if (event.key === 'ArrowUp' && from >= puzzle.cols) next -= puzzle.cols;
     else if (event.key === 'ArrowDown' && from < puzzle.grid.length - puzzle.cols) next += puzzle.cols;
-    else if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); pick(from); return; }
+    else if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); if (!event.repeat) pick(from); return; }
     else if (!event.key.startsWith('Arrow')) return;
     event.preventDefault(); cursor = next; render(); cells.children[next].focus();
   });
@@ -431,6 +447,12 @@
   $('trial').onclick=()=>state.trial?openDialog('trial-dialog'):apply({type:'trial'});
   for (const type of ['rollback','commit']) $(type).onclick=()=>{closeAll();apply({type});};
   $('pause').onclick=()=>{persist();openDialog('pause-dialog');};
+  window.BooplandDay?.onChange(()=>{
+    if(!$('calendar-dialog').open)return;
+    const i=[...$('dates').children].indexOf(document.activeElement);
+    renderDays();
+    if(i>=0)$('dates').children[i]?.focus({preventScroll:true});
+  });
   $('daily').onclick=()=>openDialog('calendar-dialog');
   $('review').onclick=()=>openDialog('review-dialog');
   $('proof').onclick=()=>{
@@ -462,10 +484,29 @@
   window.addEventListener('boopland:languagechange', () => { render(); if ($('levels-dialog').open) renderLevels(); if ($('win-dialog').open) renderWin(); if ($('calendar-dialog').open) renderDays(); if ($('review-dialog').open) review(); });
   const observer = new ResizeObserver(resize); observer.observe($('stage'));
   window.addEventListener('pagehide', persist);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelStroke(); persist(); } });
-  window.setInterval(() => {
-    if (document.readyState==='loading' || document.hidden || dialogs.some(d => d.open) || isComplete()) return;
-    state.seconds++; $('elapsed').textContent=time(); if (state.seconds % 10 === 0) persist();
-  }, 1000);
+  document.addEventListener('visibilitychange', () => { tickClock(); if (document.hidden) { cancelStroke(); persist(); } });
+  // A timer may fire immediately after a cached page resumes. Count only
+  // foreground time, carrying fractions so short pauses do not round up.
+  let clockMark = document.hidden ? null : performance.now(), carryMs = 0;
+  function resetClock() {
+    clockMark = document.hidden ? null : performance.now();
+    carryMs = 0;
+  }
+  function tickClock() {
+    const now = performance.now(), delta = clockMark === null ? 0 : Math.max(0, now - clockMark);
+    clockMark = document.hidden ? null : now;
+    if (!delta || document.readyState === 'loading' || dialogs.some(d => d.open) || isComplete()) return;
+    carryMs += delta;
+    const seconds = Math.floor(carryMs / 1000);
+    if (!seconds) return;
+    carryMs -= seconds * 1000;
+    state.seconds += seconds;
+    $('elapsed').textContent = time();
+    if (state.seconds % 10 < seconds) persist();
+  }
+  document.addEventListener('close', e => {
+    if (e.target.tagName === 'DIALOG') clockMark = document.hidden ? null : performance.now();
+  }, true);
+  setInterval(tickClock, 250);
   buildCells(); persist(); if (state.moves && !isComplete()) setMessage('resumed'); else guide(); render();
 })();

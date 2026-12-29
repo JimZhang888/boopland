@@ -14,7 +14,9 @@ for(const layer of Object.values(D.wearArt))assert.match(layer.src,/^data:image\
 const {select,base,restore,counts}=D;
 const slots=Object.values(D.groups).flat();
 assert.equal(new Set(slots).size,slots.length);
-assert.equal(Object.keys(words).length,8);
+assert.deepEqual(Object.keys(words).sort(), [
+  'zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'
+].sort());
 assert.equal(D.scenes.length,counts.scene);
 for(const s of ['dress','top','skirt','pants','coat','shoe','hat','flowers','bag','fringe']){
   for(let i=s==='fringe'?1:0;i<counts[s];i++)assert(D.wearArt[s+i],s+i);
@@ -62,4 +64,4 @@ const registry={window:{}};vm.runInNewContext(read('../../gamelist.js'),registry
 const hits=registry.window.GAME_LIST.filter(g=>g.path==='./games/goddess-wardrobe/index.html');
 assert.equal(hits.length,1);
 for(const [l,w] of Object.entries(words))assert.equal(w.title,(hits[0].locales[l]||hits[0]).title);
-console.log(slots.length+' slots, '+all.length+' options, '+n+' outfits, 8 locales, isolated product and wear passes OK');
+console.log(slots.length+' slots, '+all.length+' options, '+n+' outfits, 14 locales, isolated product and wear passes OK');

@@ -13,11 +13,11 @@
     "de":{"title":"Würfelheld","description":"Lies den nächsten Zug des Gegners und würfle gezielt nach. Tausche Würfelseiten aus und meistere neun Kämpfe."},
     "es":{"title":"Héroe de seis caras","description":"Anticipa al rival, guarda dados y vuelve a tirar el resto. Cambia sus caras para superar nueve combates."},
     "pt-BR":{"title":"Herói de seis faces","description":"Preveja o golpe inimigo, guarde dados e role os demais. Troque as faces para vencer nove batalhas."},
-    "vi": {"title":"Dũng sĩ sáu mặt","description":"Đọc kẻ thù của anh, giữ con số và ném lại phần còn lại. Đặt những gương mặt mới giữa các trận chiến trong một cuộc thám hiểm 9 điểm."},
-    "tr": {"title":"Altı yüzlü kahraman","description":"Düşmanınızı okuyun, zarları tutun ve geri kalanını tekrar atınız. Dokuz duraktan oluşan bir keşif gezisinde savaşlar arasında yeni yüzler yerleştir."},
-    "id": {"title":"Pahlawan Enam Sisi","description":"Baca musuhmu, pegang dadu dan gosok lagi sisanya. Memasukkan wajah baru antara pertempuran dalam ekspedisi sembilan-stop."},
+    "vi": {"title":"Dũng sĩ sáu mặt","description":"Đoán đòn kế của quái, giữ xúc xắc tốt và gieo lại số còn lại. Đổi mặt xúc xắc sau trận và vượt 9 chặng viễn chinh."},
+    "tr": {"title":"Altı yüzlü kahraman","description":"Canavarın sıradaki hamlesini gör, iyi zarları tutup kalanları tekrar at. Savaşlardan sonra zar yüzlerini değiştirerek 9 etaplık seferi tamamla."},
+    "id": {"title":"Pahlawan Enam Sisi","description":"Baca serangan monster berikutnya. Tahan dadu yang bagus, kocok ulang sisanya lalu ganti sisi dadu usai bertarung dalam ekspedisi 9 tahap."},
     "zh-TW": {"title":"六面勇者","description":"看穿怪物的下一招，留下好骰，重擲其餘。戰後親手換上新骰面，挑戰九站遠征。"},
-    "ru": {"title":"Герой с шестью гранями","description":"Читайте врага, держите кости и перебросьте остальные. Внедряйте новые лица между битвами в экспедиции из девяти остановок."},
-    "it": {"title":"Eroe a sei facce","description":"Leggi il tuo nemico, tenere i dadi e rilanciare il resto. Inserisci nuovi volti tra le battaglie in una spedizione di nove fermate."}
+    "ru": {"title":"Герой с шестью гранями","description":"Предугадай ход монстра. Оставь удачные кубики и перебрось остальные. Меняй грани между боями, чтобы пройти 9 этапов похода."},
+    "it": {"title":"Eroe a sei facce","description":"Prevedi la mossa del mostro. Tieni i dadi migliori e rilancia gli altri. Cambia le facce dei dadi fra le battaglie di una spedizione in 9 tappe."}
   }
 }

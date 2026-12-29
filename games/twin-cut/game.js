@@ -7,9 +7,10 @@
     story = serial === 435;
   const extraCount = 12;
   const text = {
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripristina'],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     free: [
@@ -21,18 +22,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -59,12 +60,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -75,12 +76,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -123,12 +124,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -139,16 +140,16 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
     title: [
@@ -176,12 +177,28 @@
       'Schneide von oben durch die Punkte nach unten. Verschiebe dann die Augen beider Gesichter.',
       'Corta de arriba abajo pasando por los puntos. Luego mueve los ojos de las dos caras.',
       'Corte de cima para baixo passando pelos pontos. Depois mova os olhos dos dois rostos.',
-      "Cắt qua các chấm để tạo ra hai mặt. Đi mắt sau khi mở tờ giấy.",
-      "İki yüz yapmak için noktaları kesin. Gazeteyi açtıktan sonra gözlerini hareket ettirin.",
-      "Potong melalui titik-titik untuk membuat dua wajah. Memindahkan mata mereka setelah membuka kertas.",
+      "Cắt từ trên xuống qua tất cả các chấm tròn. Mở tờ giấy để thấy hai khuôn mặt rồi chỉnh đôi mắt theo ý bạn.",
+      "Noktalardan geçerek kâğıdı yukarıdan aşağıya kes. İki yüzü ayır ve gözleri istediğin yere taşı.",
+      "Gunting dari atas ke bawah melewati semua titik. Buka kertas untuk melihat dua wajah, lalu geser matanya sesukamu.",
       "從頂端一路剪到底，穿過圓點。展開看兩張小臉，再給它們挪挪眼睛。",
-      "Разрезать вниз через точки, чтобы сделать две лица. Движение глаз после открытия бумаги.",
-      "Tagliare attraverso i punti per fare due facce. Muovi i loro occhi dopo aver aperto il foglio.",
+      "Разрежьте бумагу сверху вниз через все точки. Раздвиньте половинки и передвиньте глазки на двух мордочках.",
+      "Taglia il foglio dall’alto in basso passando per i puntini. Aprilo per scoprire due musetti e sposta gli occhi a piacere.",
+    ],
+    keys: [
+      "方向键移动，按住空格剪纸或拖动，Shift 微调。Home 回到剪口，1–4 选花模，C 换色，O 开合。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "Move with arrows. Hold Space to cut or drag, Shift for small steps. Home returns to the cut. 1–4 choose a stamp, C changes color and O opens or joins the faces. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "矢印で移動、スペースを押しながら切る・引く。Shiftで微調整、Homeで切り口へ。1〜4で型、Cで色、Oで開閉。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "방향키로 옮겨요. 스페이스를 누른 채 자르거나 끌고 Shift로 미세 조정해요. Home은 자른 끝, 1–4는 모양, C는 색, O는 펼치기와 접기예요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "Flèches pour bouger. Maintenez Espace pour couper ou glisser, Maj pour affiner. Début revient à la coupe. 1–4 pour les motifs, C pour la couleur, O pour ouvrir ou replier. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "Mit Pfeilen bewegen, Leertaste zum Schneiden oder Ziehen halten. Umschalt für kleine Schritte, Pos1 für die Schnittstelle. 1–4 wählen das Motiv, C die Farbe, O klappt auf oder zu. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "Usa las flechas y mantén Espacio para cortar o arrastrar. Mayús afina el paso e Inicio vuelve al corte. 1–4 eligen molde, C cambia el color y O abre o junta las caras. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "Use as setas e segure Espaço para cortar ou arrastar. Shift faz ajustes finos e Home volta ao corte. 1–4 escolhem o molde, C muda a cor e O abre ou fecha. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "Di chuyển bằng phím mũi tên. Giữ phím cách để cắt hoặc kéo, giữ Shift để chỉnh nhẹ. Home trở về vết cắt. 1–4 chọn khuôn, C đổi màu, O mở hoặc gấp. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "Oklarla ilerle. Kesmek ya da sürüklemek için boşluk tuşunu, ince ayar için Shift’i basılı tut. Home kesik ucuna döner. 1–4 kalıbı, C rengi seçer, O açıp kapatır. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "Gunakan panah. Tahan Spasi untuk memotong atau menyeret, Shift untuk gerak kecil. Home kembali ke ujung potongan. 1–4 memilih pola, C mengganti warna, O membuka atau melipat. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "方向鍵移動，按住空白鍵剪紙或拖曳，Shift 微調。Home 回到剪口，1–4 選花模，C 換色，O 開合。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "Стрелки двигают курсор. Удерживайте пробел, чтобы резать или тянуть, Shift — для точности. Home вернёт к надрезу. 1–4 выбирают форму, C меняет цвет, O открывает или складывает. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "Usa le frecce. Tieni premuta la barra spaziatrice per tagliare o trascinare, Maiusc per piccoli passi. Home torna al taglio. 1–4 scelgono lo stampo, C cambia colore e O apre o richiude. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
     ],
     guide: [
       '拖动剪刀，碰到的圆点会变绿。松手后可以接着剪。剪完拖动切边修形，点眼睛切换表情。',
@@ -192,12 +209,12 @@
       'Ziehe die Schere. Berührte Punkte werden grün. Setze jederzeit neu an. Ziehe die Schnittkante in Form und tippe auf ein Auge, um den Ausdruck zu ändern.',
       'Arrastra las tijeras. Los puntos tocados se vuelven verdes. Puedes parar y seguir. Arrastra el borde para retocarlo o toca un ojo para cambiar la expresión.',
       'Arraste a tesoura. Os pontos tocados ficam verdes. Pode parar e continuar. Ajuste a borda e toque no olho para mudar a expressão.',
-      "Kéo cái kéo đi. Chấm chạm màu xanh lá cây. Nâng và tiếp tục bất cứ lúc nào. Kéo rìa để thay đổi hình dạng, hoặc nhấn vào mắt để thay đổi biểu cảm.",
-      "Makasları çek. Dokunulan noktalar yeşil olur. Her an kaldırıp devam edebilirsin. Kenarını yeniden biçimlendirmek için çekin, ya da ifadesini değiştirmek için bir göze dokunun.",
-      "Tarik guntingnya. Titik yang disentuh berubah menjadi hijau. Angkat dan lanjutkan kapanpun. Seret tepi untuk membentuknya kembali, atau tap mata untuk mengubah ekspresinya.",
+      "Di chuyển chiếc kéo qua từng chấm để chấm chuyển xanh. Bạn có thể thả tay rồi cắt tiếp. Khi xong, kéo mép vừa cắt để sửa nét hoặc chạm vào mắt để đổi nét mặt.",
+      "Makası sürükle. Üzerinden geçtiğin noktalar yeşile döner. Bırakıp kaldığın yerden devam edebilirsin. Sonra kesik kenarı çekerek şekli düzelt, ifadeyi değiştirmek için göze dokun.",
+      "Seret gunting melewati titik agar warnanya menjadi hijau. Kamu bisa melepas lalu melanjutkan potongan. Setelah selesai, geser tepi potongan untuk mengubah bentuk dan ketuk mata untuk mengganti ekspresi.",
       "拖曳剪刀，碰到的圓點會變綠。鬆手後可以接著剪。剪完拖曳切邊修形，點眼睛切換表情。",
-      "Перетащите ножницы. Прикосновенные точки становятся зелеными. Поднять и продолжить в любое время. Перетащите край, чтобы изменить его форму, или нажмите глаз, чтобы изменить свое выражение.",
-      "Trascina le forbici. I punti toccati diventano verdi. Sollevare e continuare in qualsiasi momento. Trascina il bordo per rimodellarlo o tocca un occhio per cambiarne l'espressione.",
+      "Ведите ножницы через точки, чтобы они стали зелёными. Можно отпустить и продолжить с места разреза. Затем потяните за край бумаги, чтобы поправить силуэт, или коснитесь глаза, чтобы изменить выражение мордочки.",
+      "Trascina le forbici sui puntini per farli diventare verdi. Puoi fermarti e riprendere dal taglio. Alla fine trascina il bordo per ritoccare il profilo o tocca un occhio per cambiare espressione.",
     ],
     cut: [
       '从上面的小剪刀往下拖，穿过圆点。',
@@ -208,12 +225,12 @@
       'Ziehe die Schere durch die Punkte nach unten.',
       'Baja las tijeras por los puntos.',
       'Puxe a tesoura para baixo pelos pontos.',
-      "Kéo kéo xuống qua các chấm.",
-      "Makasları noktaların arasına çek.",
-      "Seret gunting ke bawah melalui titik-titik.",
+      "Kéo chiếc kéo từ trên xuống qua các chấm tròn.",
+      "Yukarıdaki makası noktalardan geçirerek aşağı çek.",
+      "Seret gunting dari atas ke bawah melewati titik.",
       "從上面的小剪刀往下拖，穿過圓點。",
-      "Перетащите ножницы вниз через точки.",
-      "Trascinare le forbici verso il basso attraverso i punti.",
+      "Ведите ножницы сверху вниз через точки.",
+      "Trascina le forbici dall’alto in basso passando per i puntini.",
     ],
     edit: [
       '拖动鼻尖或眼睛，点眼睛换表情。',
@@ -224,15 +241,15 @@
       'Verschiebe Nase oder Augen. Tippe aufs Auge zum Blinzeln.',
       'Mueve la nariz o los ojos. Toca un ojo para cerrarlo.',
       'Mova o nariz ou os olhos. Toque no olho para piscar.',
-      "Vẽ mũi hay mắt. Đánh mắt để nháy mắt.",
-      "Burnunu ya da gözlerini çiz. Gözlerini kırpmak için dokun.",
-      "Tarik hidung atau mata. Tekan mata untuk berkedip.",
+      "Kéo chóp mũi hoặc mắt. Chạm vào mắt để đổi nét mặt.",
+      "Burun ucunu ya da gözü sürükle. İfadeyi değiştirmek için göze dokun.",
+      "Geser ujung hidung atau mata. Ketuk mata untuk mengubah ekspresi.",
       "拖曳鼻尖或眼睛，點眼睛換表情。",
-      "Передайте нос или глаза. Нажмите глаза, чтобы моргнуть.",
-      "Trascinare il naso o gli occhi. Toccare gli occhi per battere le palpebre.",
+      "Потяните за нос или глаз. Коснитесь глаза, чтобы изменить выражение.",
+      "Sposta il naso o gli occhi. Tocca un occhio per cambiare espressione.",
     ],
-    join: ['合拢', 'Join', '合わせる', '합치기', 'Réunir', 'Zusammen', 'Unir', 'Juntar', "Gia nhập", "Katıl", "Bergabung", "合攏", "Объединение", "Partecipa"],
-    open: ['分开', 'Open', '開く', '펼치기', 'Ouvrir', 'Öffnen', 'Separar', 'Separar', "Mở", "Aç", "Buka", "分開", "Открыть", "Apri"],
+    join: ['合拢', 'Join', '合わせる', '합치기', 'Réunir', 'Zusammen', 'Unir', 'Juntar', "Khép lại", "Birleştir", "Satukan", "合攏", "Сдвинуть", "Riunisci"],
+    open: ['分开', 'Open', '開く', '펼치기', 'Ouvrir', 'Öffnen', 'Separar', 'Separar', "Tách ra", "Ayır", "Pisahkan", "分開", "Раздвинуть", "Separa"],
     miss: [
       '合拢纸片，拖切边靠近剩下的圆点。',
       'Join the paper and drag the edge toward the other dots.',
@@ -242,12 +259,12 @@
       'Füge das Papier zusammen und ziehe den Rand zu den übrigen Punkten.',
       'Une el papel y ajusta el borde a los puntos que faltan.',
       'Junte o papel e ajuste a borda aos pontos restantes.',
-      "Gặp lại giấy và kéo cạnh về phía các chấm khác.",
-      "Kağıda katıl ve kenarlarını diğer noktalara doğru çek.",
-      "Bergabunglah dengan kertas dan seret tepinya ke titik-titik lainnya.",
+      "Khép hai mảnh giấy rồi kéo mép cắt sát các chấm còn lại.",
+      "İki parçayı birleştirip kesik kenarı kalan noktalara çek.",
+      "Satukan kertas lalu geser tepi potongan ke titik yang tersisa.",
       "合攏紙片，拖切邊靠近剩下的圓點。",
-      "Присоединитесь к бумаге и перетащите край к другим точкам.",
-      "Unisci la carta e trascina il bordo verso gli altri punti.",
+      "Сдвиньте половинки и подтяните край разреза к оставшимся точкам.",
+      "Riunisci le due metà e avvicina il bordo ai puntini rimasti.",
     ],
     freeTip: [
       '从剪刀往下画一条喜欢的轮廓。',
@@ -258,14 +275,14 @@
       'Zeichne von der Schere aus eine Kontur nach unten.',
       'Dibuja el perfil desde las tijeras hacia abajo.',
       'Desenhe o perfil da tesoura para baixo.',
-      "Vẽ một đường nét từ cái kéo.",
-      "Makaslardan aşağıya doğru bir profil çiz.",
-      "Gambar profil dari gunting.",
+      "Bắt đầu từ chiếc kéo và vẽ một đường viền tùy ý xuống dưới.",
+      "Makastan başlayıp aşağı doğru istediğin şekli çiz.",
+      "Mulai dari gunting, gambar garis sesukamu ke bawah.",
       "從剪刀往下畫一條喜歡的輪廓。",
-      "Нарисуйте профиль вниз от ножниц.",
-      "Disegna un profilo giù dalle forbici.",
+      "Начните у ножниц и проведите вниз любой контур.",
+      "Parti dalle forbici e disegna verso il basso il profilo che preferisci.",
     ],
-    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Chính", "Ana bölüm", "Utama", "主線", "Сюжет", "Storia"],
+    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal', "Màn chính", "Ana oyun", "Utama", "主線", "Основные", "Principali"],
     revise: [
       '打开副本',
       'Edit a copy',
@@ -276,16 +293,16 @@
       'Editar copia',
       'Editar cópia',
       "Sửa bản sao",
-      "Bir kopyayı düzenleyin",
-      "Sunting salinan",
+      "Kopyayı düzenle",
+      "Edit salinan",
       "開啟副本",
-      "Редактирование копии",
-      "Modificare una copia",
+      "Изменить копию",
+      "Modifica una copia",
     ],
-    guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Hướng dẫn", "Kılavuz", "Panduan", "參考", "Правила", "Guida"],
+    guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo', "Mẫu", "Örnek", "Contoh", "參考", "Образец", "Modello"],
     exit: ['返回', 'Back', '戻る', '뒤로', 'Retour', 'Zurück', 'Volver', 'Voltar', "Về", "Geri", "Kembali", "返回", "Назад", "Indietro"],
     test: ['试一试', 'Test', '試す', '시험', 'Essai', 'Test', 'Probar', 'Testar', "Thử", "Dene", "Uji", "試一試", "Проверить", "Prova"],
-    branch: ['镂花面具', 'Masks', '切り絵', '가면', 'Masques', 'Masken', 'Máscaras', 'Máscaras', "Mặt nạ", "Maskeler", "Topeng", "鏤花面具", "Маски", "Maschere"],
+    branch: ['镂花面具', 'Masks', '切り絵', '가면', 'Masques', 'Masken', 'Máscaras', 'Máscaras', "Mặt nạ giấy", "Desenli maske", "Topeng ukir", "鏤花面具", "Ажурные маски", "Maschere"],
     rules: [
       '先穿过圆点剪开纸面，再选花样，在左脸点出虚线里的花，右脸会对称镂空。错了再点一下取下。也可在自由创作里剪自己的花纹。',
       'Cut through the dots. Choose a punch and tap the outlined shapes on the left cheek. The right mirrors each cut. Tap again to remove. Make your own in free play.',
@@ -295,14 +312,14 @@
       'Schneide durch die Punkte. Wähle eine Form und tippe links auf die Konturen. Rechts spiegelt mit. Erneut tippen löscht. Eigene Muster im freien Spiel.',
       'Corta por los puntos, elige un molde y toca los contornos izquierdos. Se refleja a la derecha. Toca de nuevo para borrar. Crea en modo libre.',
       'Corte pelos pontos. Escolha um molde e toque nos contornos da esquerda. O outro lado acompanha. Toque de novo para apagar. Crie no modo livre.',
-      "Cắt qua những chấm. Chọn một cái đấm và gõ vào hình dạng được vẽ trên má trái. Đường thẳng phải phản chiếu mỗi đoạn cắt. Nhấn lại để gỡ bỏ. Tự tạo ra trong tự do chơi.",
-      "Noktaları kesin. Bir yumruk seçin ve sol yanağının üzerindeki çizgili şekilleri vurun. Sağ taraf her kesimi yansıtıyor. Silmek için tekrar dokun. Özgürce oyna.",
-      "Potong titik-titiknya. Pilihlah pukulan dan tekan bentuk yang digambarkan di pipi kiri. Celah kanan mencerminkan setiap potongan. Tekan lagi untuk menghilangkan. Buatlah sendiri dalam permainan bebas.",
+      "Cắt qua các chấm rồi chọn khuôn. Chạm vào nét đứt trên má trái để đục cùng một hình trên cả hai má. Chạm lại với cùng khuôn để bỏ hình. Bạn cũng có thể tự tạo hoa văn khi chơi tự do.",
+      "Noktalardan geçerek kes ve bir kalıp seç. Soldaki kesikli şekle dokununca sağda da aynı desen açılır. Aynı kalıpla tekrar dokunarak deseni kaldır. Serbest tasarımda kendi desenini oluştur.",
+      "Gunting melewati semua titik lalu pilih pola. Ketuk garis putus-putus di wajah kiri untuk melubangi kedua sisi secara simetris. Ketuk lagi dengan pola yang sama untuk menghapusnya. Buat pola sendiri di mode bebas.",
       "先穿過圓點剪開紙面，再選花樣，在左臉點出虛線裡的花，右臉會對稱鏤空。錯了再點一下取下。也可在自由創作裡剪自己的花紋。",
-      "Разрезать точки. Выберите удар и нажмите на очерченные формы на левой щеке. Правая зеркала каждого разреза. Нажмите еще раз, чтобы удалить. Создайте свой собственный в свободной игре.",
-      "Tagliare attraverso i punti. Scegli un pugno e toccare le forme delineate sulla guancia sinistra. La destra riflette ogni taglio. Toccare di nuovo per rimuovere. Crea il tuo gioco libero.",
+      "Разрежьте бумагу по точкам и выберите форму. Коснитесь пунктира слева, чтобы вырезать узор сразу с обеих сторон. Коснитесь той же формой ещё раз, чтобы убрать его. В свободном режиме придумайте свой узор.",
+      "Taglia passando per i punti e scegli uno stampo. Tocca il tratteggio sul musetto sinistro per ritagliare lo stesso motivo su entrambi i lati. Ripeti con lo stesso stampo per rimuoverlo. In modalità libera puoi inventare un motivo.",
     ],
-    punch: ['镂花', 'Punch', '型抜き', '찍기', 'Percer', 'Stanzen', 'Troquel', 'Furar', "Đánh", "Çiçek", "Floral", "鏤花", "Пунш", "Pugno"],
+    punch: ['镂花', 'Punch', '型抜き', '찍기', 'Percer', 'Stanzen', 'Troquel', 'Furar', "Đục hình", "Desen kes", "Lubangi", "鏤花", "Вырезать", "Intaglia"],
     tapStamp: [
       '点左脸虚线镂花，点工具换花样。',
       'Tap a dashed shape on the left. Change punch below.',
@@ -312,12 +329,12 @@
       'Tippe links auf die Kontur. Wechsle unten die Form.',
       'Toca el contorno izquierdo. Cambia el molde abajo.',
       'Toque no contorno esquerdo. Troque o molde abaixo.',
-      "Nhấn vào hình chữ nhật ở bên trái. Thay đổi đòn tấn công.",
-      "Sol taraftaki noktalı bir şekle dokunun. Aşağıda dövme değiştir.",
-      "Tap bentuk bergaris di sebelah kiri. Ubah pukulan di bawah.",
+      "Chạm vào nét đứt bên trái để đục hình. Đổi khuôn ở dưới.",
+      "Soldaki kesikli şekle dokun. Kalıbı alttan değiştir.",
+      "Ketuk pola putus-putus di kiri. Ganti pola di bawah.",
       "點左臉虛線鏤花，點工具換花樣。",
-      "Нажмите пунктирную форму слева. Изменение удара ниже.",
-      "Toccare una forma tratteggiata a sinistra. Cambiare punzone sotto.",
+      "Коснитесь пунктира слева. Меняйте форму внизу.",
+      "Tocca il tratteggio a sinistra. Cambia stampo in basso.",
     ],
     showMask: [
       '两边花纹都亮了。可以调眼睛和表情。',
@@ -328,17 +345,17 @@
       'Beide Seiten passen. Verschiebe die Augen.',
       'Ambos lados coinciden. Mueve los ojos.',
       'Os lados combinam. Mova os olhos.',
-      "Hai má giống nhau. Thử di chuyển mắt đi.",
-      "İki yanak da aynı. Gözlerini hareket ettir.",
-      "Kedua pipinya cocok. Coba gerakkan matamu.",
+      "Hai bên đã khớp. Giờ bạn có thể chỉnh mắt và nét mặt.",
+      "İki desen de hazır. Şimdi gözleri ve ifadeyi ayarla.",
+      "Kedua pola sudah cocok. Atur mata dan ekspresinya.",
       "兩邊花紋都亮了。可以調眼睛和表情。",
-      "Обе щеки совпадают. Попробуй двигать глазами.",
-      "Entrambe le guance corrispondono. Prova a muovere gli occhi.",
+      "Узоры готовы. Теперь можно поправить глаза и выражение.",
+      "I motivi sono pronti. Ora puoi regolare gli occhi e l’espressione.",
     ],
-    p0: ['花瓣', 'Petal', '花びら', '꽃잎', 'Pétale', 'Blatt', 'Pétalo', 'Pétala', "Cánh hoa", "Yaprak", "Bunga", "花瓣", "Лепесток", "Petalo"],
-    p1: ['星星', 'Star', '星', '별', 'Étoile', 'Stern', 'Estrella', 'Estrela', "Sao", "Yıldız", "Bintang", "星星", "Звезда", "Stella"],
-    p2: ['爱心', 'Heart', 'ハート', '하트', 'Cœur', 'Herz', 'Corazón', 'Coração', "Tình yêu", "Kalp", "Cinta", "愛心", "Сердце", "Cuore"],
-    p3: ['雪花', 'Snow', '雪', '눈꽃', 'Neige', 'Schnee', 'Nieve', 'Neve', "Tuyết", "Kar", "Salju", "雪花", "Снег", "Neve"],
+    p0: ['花瓣', 'Petal', '花びら', '꽃잎', 'Pétale', 'Blatt', 'Pétalo', 'Pétala', "Cánh hoa", "Taç yaprak", "Kelopak", "花瓣", "Лепесток", "Petalo"],
+    p1: ['星星', 'Star', '星', '별', 'Étoile', 'Stern', 'Estrella', 'Estrela', "Ngôi sao", "Yıldız", "Bintang", "星星", "Звезда", "Stella"],
+    p2: ['爱心', 'Heart', 'ハート', '하트', 'Cœur', 'Herz', 'Corazón', 'Coração', "Trái tim", "Kalp", "Hati", "愛心", "Сердце", "Cuore"],
+    p3: ['雪花', 'Snow', '雪', '눈꽃', 'Neige', 'Schnee', 'Nieve', 'Neve', "Bông tuyết", "Kar tanesi", "Keping salju", "雪花", "Снежинка", "Fiocco"],
     ears: [
       '点耳朵换造型。点脸颊镂花，按住拖动调大小和角度。',
       'Tap ears to restyle. Press a cheek and drag to size and turn the cutout.',
@@ -348,12 +365,12 @@
       'Tippe auf die Ohren. Ziehe auf der Wange für Größe und Winkel.',
       'Toca las orejas. Arrastra en la mejilla para girar y cambiar tamaño.',
       'Toque nas orelhas. Arraste na bochecha para girar e redimensionar.',
-      "Nhấn tai để thay đổi. Nhấn vào một gò má và kéo đến kích thước và quay cái cắt.",
-      "Yeniden tasarlamak için kulakları vur. Yanaklarına bas ve büyüklüğüne göre çek ve kesitleri çevir.",
-      "Tekan telinga untuk mengubah gaya. Tekan pipi dan seret ke ukuran dan putar potongan.",
+      "Chạm tai để đổi kiểu, chạm má để đục hình. Nhấn giữ và kéo để chỉnh cỡ và góc.",
+      "Kulaklara dokunarak şekli değiştir. Yanağa dokunarak desen aç. Boyut ve açı için basılı tutup sürükle.",
+      "Ketuk telinga untuk mengubah bentuk dan pipi untuk melubangi. Tahan dan seret untuk mengatur ukuran dan sudut.",
       "點耳朵換造型。點臉頰鏤花，按住拖曳調大小和角度。",
-      "Нажмите уши, чтобы рестилей. Нажмите щёку и перетащите на размер и поверните вырез.",
-      "Toccare le orecchie per rimodellare. Premere una guancia e trascinare per dimensionare e ruotare il ritaglio.",
+      "Коснитесь уха, чтобы сменить его форму, а щеки — чтобы вырезать узор. Потяните, чтобы изменить размер и наклон.",
+      "Tocca le orecchie per cambiarle o la guancia per intagliare. Tieni premuto e trascina per regolare dimensioni e angolo.",
     ],
   };
   const I = window.BooplandI18n,
@@ -552,20 +569,21 @@
       scale,
     );
   }
-  const saveKey = 'boopland:' + slug + ':v1';
-  let book = { level: 0, stars: {}, list: [], draft: null },
-    blocked = false;
-  try {
-    let data = JSON.parse((F?.storage ?? localStorage).getItem(saveKey));
-    if (data && Array.isArray(data.list) && data.stars) Object.assign(book, data);
-  } catch {}
-  book.extra ??= {};
+  const session = window.BooplandAtelierSession({
+    slug, count, extraCount, colors: palette.length,
+    key: 'boopland:' + slug + ':v1',
+    storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+  });
+  const { book } = session;
+  let blocked = false;
   let special = !!book.draft?.special,
     level = F?.pick(count) ?? clamp(book.level | 0, 0, count - 1),
     free = false,
     S,
     U = {},
     history = [],
+    future = [],
+    beforeChange = null,
     active = null,
     stamp = 0,
     view = null,
@@ -578,28 +596,38 @@
     drawScale = 1,
     currentFrame = 0;
   const now = () => performance.now();
-  function persist() {
-    if (!S) return;
-    if (!free && !special) book.level = level;
-    book.draft = { level, free, special, S: clone(S), paletteIndex };
-    try {
-      (F?.storage ?? localStorage).setItem(saveKey, JSON.stringify(book));
-      blocked = false;
-    } catch {
-      blocked = true;
+  function persist(passive = false) {
+    if (!S || active !== null) return;
+    if (beforeChange) {
+      if ((free && beforeChange[2] !== level) ||
+          beforeChange[1] !== paletteIndex || JSON.stringify(beforeChange[0]) !== JSON.stringify(S)) {
+        history.push(beforeChange);
+        if (history.length > 48) history.shift();
+        future.length = 0;
+      }
+      beforeChange = null;
     }
+    const draft = { level, free, special, S: clone(S), paletteIndex };
+    blocked = !session.save(draft, history, future, passive);
+  }
+  // A free drawing can be based on a different board than a saved copy.
+  function checkpoint() {
+    return free ? [clone(S), paletteIndex, level] : [clone(S), paletteIndex];
   }
   function remember() {
-    history.push([clone(S), paletteIndex]);
-    if (history.length > 48) history.shift();
+    beforeChange ??= checkpoint();
   }
   function resume() {
     U = {};
+    keys.reset();
     if (app.resume) app.resume();
   }
-  function undo() {
-    if (!history.length) return;
-    [S, paletteIndex] = history.pop();
+  function travel(from, to) {
+    if (active !== null || !from.length || dialog.open) return;
+    to.push(checkpoint());
+    const entry = from.pop();
+    [S, paletteIndex] = entry;
+    if (free && entry.length === 3) level = entry[2];
     lastFlash = '';
     resume();
     commit();
@@ -613,15 +641,18 @@
         : (special ? '✧ ' : t('menu') + ' ') + (level + 1) + ' / ' + (special ? extraCount : count)) + ' ▾';
     $('branch').textContent = special ? t('regular') : '✦ ' + t('branch');
     $('points').textContent = free ? '✧' : stars((special ? book.extra : book.stars)[level] || 0);
-    $('session').textContent = F?.saveNote || '';
+    const note = F?.saveNote || (blocked ? window.BooplandI18n.t('common.sessionOnly') : '');
+    if ($('session').textContent !== note) $('session').textContent = note;
+    canvas.setAttribute('aria-description', t('keys'));
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = app.status?.() || '';
     $('undo').disabled = !history.length;
+    $('redo').disabled = !future.length;
     $('main').textContent = t(app.button?.() || 'done');
     tools = app.tools?.() || [];
     const wrap = $('extras');
     if (wrap.children.length !== tools.length)
-      wrap.replaceChildren(...tools.map((_, i) => button('', () => tools[i]?.[1]())));
+      wrap.replaceChildren(...tools.map((_, i) => button('', () => { if (active === null) tools[i]?.[1](); })));
     tools.forEach(([key, _, on, disabled], i) => {
       let b = wrap.children[i];
       b.textContent = t(key);
@@ -651,20 +682,33 @@
   function cycle() {
     mutate(() => (paletteIndex = (paletteIndex + 1) % palette.length));
   }
-  function start(i = level, blank = false, recover = false, variant = false) {
+  function start(i, blank, variant, item) {
+    session.sync();
+    const prior = session.page(i, variant, blank);
     special = variant && !blank;
-    if (recover) i = clamp(book.draft?.level ?? i, 0, (special ? extraCount : count) - 1);
-    active = null;
-    history = [];
-    lastFlash = '';
-    level = i;
     free = blank;
-    paletteIndex = i % 5;
-    S = app.init();
-    if (recover && book.draft && book.draft.level === i && book.draft.free === blank) {
-      S = book.draft.S;
-      paletteIndex = book.draft.paletteIndex | 0;
+    level = prior?.draft.level ?? i;
+    active = beforeChange = null;
+    history = prior ? clone(prior.trail) : [];
+    future = prior ? clone(prior.redo) : [];
+    lastFlash = '';
+    paletteIndex = prior?.draft.paletteIndex ?? level % palette.length;
+    S = prior ? clone(prior.draft.S) : app.init();
+    if (item) {
+      remember();
+      level = item.level;
+      S = clone(item.S);
+      paletteIndex = item.paletteIndex;
     }
+    resume();
+    commit();
+  }
+  function reset() {
+    if (active !== null) return;
+    remember();
+    lastFlash = '';
+    paletteIndex = level % palette.length;
+    S = app.init();
     resume();
     commit();
   }
@@ -722,6 +766,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      keys.draw(keyRing);
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -742,27 +791,48 @@
       y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
     };
   }
+  // Roll back only the unfinished gesture. The undo and redo stacks belong
+  // to earlier completed edits and must survive cancellation and tab changes.
+  function abortGesture() {
+    if (active === null) return false;
+    const id = active;
+    active = null;
+    if (beforeChange) [S, paletteIndex] = beforeChange;
+    beforeChange = null;
+    lastFlash = '';
+    if (id >= 0 && canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    resume();
+    refresh();
+    request();
+    return true;
+  }
   function handle(e) {
-    if (active !== null && active !== e.pointerId) return;
-    if (e.type !== 'pointerdown' && active === null) return;
-    let { x, y } = eventPoint(e);
     if (e.type === 'pointerdown') {
-      if (e.button !== 0 || active !== null) return;
+      if (e.button !== 0 || active !== null || dialog.open || app.busy?.()) return;
       canvas.setPointerCapture(e.pointerId);
       active = e.pointerId;
       lastFlash = '';
+      remember();
+      const { x, y } = eventPoint(e);
       app.down?.(x, y);
-    } else if (active !== null) {
+    } else if (active === e.pointerId) {
+      if (e.type === 'pointercancel' || e.type === 'lostpointercapture') return abortGesture();
+      const { x, y } = eventPoint(e);
       if (e.type === 'pointermove') app.move?.(x, y);
       else {
         active = null;
-        app.up?.(x, y, e.type === 'pointercancel');
+        app.up?.(x, y, false);
         persist();
       }
-    }
+    } else return;
     refresh();
     request();
   }
+  window.addEventListener('blur', abortGesture);
+  window.addEventListener('pagehide', abortGesture);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) abortGesture();
+  });
   for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
     canvas.addEventListener(name, handle);
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
@@ -793,6 +863,7 @@
   function panel(title, redraw) {
     view = redraw;
     sheet.replaceChildren();
+    dialog.classList.toggle('help', redraw === help);
     let x = button('×', close, 'x');
     x.setAttribute('aria-label', t('close'));
     sheet.append(row(element('h2', title), x));
@@ -810,24 +881,26 @@
     }
   });
   function help() {
+    const old = dialog.open && sheet.querySelector('.instructions');
+    const progress = old ? old.scrollTop / max(1, old.scrollHeight - old.clientHeight) : 0;
+    const reading = old === document.activeElement;
     panel(t('help'), help);
-    sheet.append(element('p', t('desc')), element('p', t('guide')));
-    if (text.extra) sheet.append(element('p', t('extra')));
-    sheet.append(element('h2', t('branch')), element('p', t('rules')));
-    sheet.append(button(t('resume'), close, 'prime'));
+    const body = element('div', '', 'instructions');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', t('help'));
+    body.append(element('p', t('desc')), element('p', t('guide')));
+    if (text.extra) body.append(element('p', t('extra')));
+    body.append(element('h2', t('branch')), element('p', t('rules')), element('p', t('keys'), 'keys'));
+    sheet.append(body, button(t('resume'), close, 'prime'));
+    if (reading) body.focus({ preventScroll: true });
+    body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
   }
   function visit(i, variant, blank = false) {
-    if (i === level && variant === special && blank === free) return;
-    const key = variant ? 'extra' : blank ? 'free' : 'main';
-    book.folders ??= {};
-    book.folders[special ? 'extra' : free ? 'free' : 'main'] = clone(book.draft);
-    const prior = book.folders[key];
-    if (prior && prior.level === i) {
-      book.draft = prior;
-      start(i, blank, true, variant);
-    } else start(i, blank, false, variant);
+    if (i !== level || variant !== special || blank !== free) start(i, blank, variant);
   }
   function menu(variant = special) {
+    session.sync();
     const refreshMenu = () => menu(variant);
     panel(t(variant ? 'branch' : 'menu'), refreshMenu);
     const toggle = button(variant ? t('regular') : '✦ ' + t('branch'), () => menu(!variant), 'on');
@@ -844,18 +917,27 @@
         },
         i === level && !free && special === variant ? 'on' : '',
       );
+      if (i === level && !free && special === variant) b.setAttribute('aria-current', 'true');
       if (story && !variant && i && !book.stars[i - 1]) b.disabled = true;
-      b.append(element('small', stars((variant ? book.extra : book.stars)[i] || 0)));
+      const score = (variant ? book.extra : book.stars)[i] || 0;
+      const page = session.page(i, variant, false);
+      if (!score && (page?.trail.length || page?.redo.length)) {
+        b.classList.add('draft');
+        b.title = t('resume');
+        b.setAttribute('aria-label', t('resume') + ' · ' + (i + 1));
+      }
+      b.append(element('small', stars(score)));
       grid.append(b);
     }
     sheet.append(grid);
+    grid.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
     if (!story)
       sheet.append(
         button(
           t('free'),
           () => {
             close();
-            visit(book.folders?.free?.level ?? level, false, true);
+            visit(level, false, true);
           },
           'free',
         ),
@@ -916,6 +998,7 @@
     persist();
   }
   function album() {
+    session.sync();
     panel(t('album'), album);
     const list = element('div', '', 'gallery');
     book.list.forEach((item, j) => {
@@ -949,16 +1032,7 @@
       t('revise'),
       () => {
         close();
-        special = !!item.special;
-        free = item.free;
-        level = item.level;
-        paletteIndex = item.paletteIndex;
-        S = clone(item.S);
-        history = [];
-        active = null;
-        lastFlash = '';
-        resume();
-        commit();
+        start(item.level, item.free, !!item.special, item);
       },
       'on',
     );
@@ -1007,7 +1081,8 @@
       () => {
         if (!free && last && level === limit - 1) return menu();
         close();
-        start(free ? level : (level + 1) % limit, free, false, special);
+        if (free) reset();
+        else visit((level + 1) % limit, special);
       },
       'prime',
     );
@@ -1137,7 +1212,8 @@
     function pierce(x, y) {
       const q = min(x, 480 - x) + 25;
       if (q < 65 || q > 175 || y < 121 || y > 347) return false;
-      if (!special && dist(q, y, ...S.eyes[0]) < 27) return false;
+      // A mirrored punch must leave both independently positioned eyes intact.
+      if (!special && (dist(q, y, ...S.eyes[0]) < 27 || dist(480 - q, y, ...S.eyes[1]) < 27)) return false;
       const target = stencil().find(([a, b]) => dist(a, b, q, y) < 24);
       const a = target ? target[0] : round(q),
         b = target ? target[1] : round(y);
@@ -1304,6 +1380,21 @@
       draw,
       step: () =>
         !reduce.matches && ((!!U.opening && now() - U.opening < 360) || (!!U.touch && now() - U.touch < 440)),
+      cursor: () => ({ point: S.complete ? [240, 230] : current(), step: 9, fine: 3 }),
+      key(k) {
+        const i = Number(k) - 1;
+        if (k === 'c') useTool(0);
+        else if (k === 'o') useTool(tools.length - 1);
+        else if ((special || free) && S.split && i >= 0 && i < 4)
+          keys.playAt(150 + i * 60, 422);
+        else return false;
+        return true;
+      },
+      keyArt() {
+        if ((special || free) && S.split) {
+          for (let i = 0; i < 4; i++) keyMark(128 + i * 60, 441, i + 1, S.die === i);
+        }
+      },
       down(x, y) {
         if ((special || free) && S.split && y >= 386) {
           const j = round((x - 150) / 60);
@@ -1355,18 +1446,20 @@
       },
       up(x, y) {
         if (U.only) {
+          if (U.turn && dist(U.turn.x, U.turn.y, x, y) > 3) this.move(x, y);
           U.only = false;
           U.turn = null;
           return;
         }
         if (U.wait) {
-          history.pop();
           U.wait = false;
           return;
         }
         if (U.draw) {
           if (!S.complete && S.n < 87) advance(x, y);
-        } else if (U.eye >= 0 && dist(x, y, ...U.start) < 9) S.sleep[U.eye] = !S.sleep[U.eye];
+        } else if (U.eye >= 0 && dist(x, y, ...U.start) < 9) {
+          S.sleep[U.eye] = !S.sleep[U.eye];
+        } else if (dist(x, y, ...U.start) >= 4) adjust(x, y);
       },
       tip: () =>
         t(
@@ -1424,20 +1517,40 @@
       },
     };
   })();
-  $('pick').onclick = () => menu();
-  $('branch').onclick = () => menu(!special);
-  $('help').onclick = help;
-  $('gallery').onclick = album;
-  $('undo').onclick = undo;
-  $('reset').onclick = () => {
-    if (active === null) {
-      let old = clone(S),
-        colour = paletteIndex;
-      start(level, free, false, special);
-      history.push([old, colour]);
+  $('pick').onclick = () => { if (active === null) menu(); };
+  $('branch').onclick = () => { if (active === null) menu(!special); };
+  $('help').onclick = () => { if (active === null) help(); };
+  $('gallery').onclick = () => { if (active === null) album(); };
+  $('undo').onclick = () => travel(history, future);
+  $('redo').onclick = () => travel(future, history);
+  $('reset').onclick = reset;
+  const useTool = i => $('extras').children[i]?.click();
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 12, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.8);
+    label(x, y + 0.5, String(key), 17, selected ? '#fff9e6' : ink);
+  }
+  function keyRing(x, y, pressed, r = 10) {
+    circle(x, y, r, null, '#fff9e6', 6);
+    circle(x, y, r, null, pressed ? red : ink, 2.6);
+    if (pressed) dot(x, y, 2.8, red);
+  }
+  const keys = window.BooplandDrawingKeys({
+    app, canvas, dialog, sheet, request, view: () => view?.(),
+    active: () => active, abort: abortGesture, main: $('main'),
+    begin(x, y) {
+      active = -1;
+      lastFlash = '';
+      remember();
+      app.down?.(x, y);
       refresh();
-    }
-  };
+      request();
+    },
+    finish(x, y) {
+      active = null;
+      app.up?.(x, y, false);
+      commit();
+    },
+  });
   $('main').onclick = () => {
     if (active === null) {
       lastFlash = '';
@@ -1448,12 +1561,12 @@
   };
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    keys.redrawDialog();
     request();
   });
-  window.addEventListener('pagehide', persist);
+  window.addEventListener('pagehide', () => persist(true));
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) persist();
+    if (document.hidden) persist(true);
     else {
       stamp = 0;
       request();
@@ -1464,6 +1577,6 @@
     request();
   });
   new ResizeObserver(fit).observe($('stage'));
-  start(level, !!book.draft?.free, true, special);
+  start(book.draft?.level ?? level, !!book.draft?.free, special);
   fit();
 })();

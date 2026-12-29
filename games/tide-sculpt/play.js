@@ -2,6 +2,7 @@
 (() => {
   const xy = (i) => [54 + (i % 5) * 78, 58 + floor(i / 5) * 79],
     ends = [10, 14, 2, 22];
+  let moving = false;
   function route(high, map = s.map) {
     let a = high ? 2 : 10,
       b = high ? 22 : 14,
@@ -72,6 +73,7 @@
   mount({
     count: 20,
     undo: true,
+    animating: () => moving,
     init() {
       s.sel = -1;
       s.high = false;
@@ -123,6 +125,7 @@
     },
     hud: () => t('move') + ' ' + s.m + '   ·   ★★★ ≤ ' + s.par,
     draw() {
+      moving = false;
       s.map.forEach((v, i) => {
         let [x, y] = xy(i);
         land(x, y, v);
@@ -144,6 +147,7 @@
             if (r.cost) {
               for (let a of r.cells) if (s.map[a] === (h ? 2 : 0)) token(...xy(a), 13, '×', '#ffdbba', red);
             } else {
+              moving = true;
               let pos = (T * 1.3) % (r.cells.length - 1),
                 j = floor(pos),
                 a = xy(r.cells[j]),

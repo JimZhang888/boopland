@@ -1,4 +1,13 @@
-Folio({ art: 'auto flag', icon: 'flag', h: 642, drag: true }, (F, l, index, data) => {
+Folio({
+  art: 'auto flag', icon: 'flag', h: 642, drag: true,
+  accepts(data, level, { list, point, index }) {
+    const route = (s) => list(s?.via, point) && s.via.length <= level.lines.length &&
+      index(s.k, s.via.length) && Number.isFinite(s.time) &&
+      (!s.hit || (index(s.hit.i, s.via.length) && (s.hit.j === -1 || index(s.hit.j, s.via.length)) &&
+        Number.isFinite(s.hit.t)));
+    return route(data.s) && list(data.history, route);
+  },
+}, (F, l, index, data) => {
   const {
     c,
     t,
@@ -37,6 +46,7 @@ Folio({ art: 'auto flag', icon: 'flag', h: 642, drag: true }, (F, l, index, data
     run = false,
     drag = '',
     tip = null,
+    snapPoint = null,
     notice = '';
   let palette = ['#b44427', '#347665', '#7d56a1', '#b57919', '#3d739e'],
     hues = [0, 160, 280, 42, 200],
@@ -57,7 +67,11 @@ Folio({ art: 'auto flag', icon: 'flag', h: 642, drag: true }, (F, l, index, data
       return;
     }
     if (drag !== 'pin' || ended()) return;
-    s.via[s.k] = [clamp(Math.round(p[0]), 40, 560), clamp(Math.round(p[1]), 40, 420)];
+    // The entire visible hint circle should select the tested waypoint. On a
+    // phone, a single pixel of rounding can otherwise turn it into a collision.
+    s.via[s.k] = snapPoint && R.dist(p, snapPoint) <= 23
+      ? snapPoint.slice()
+      : [clamp(Math.round(p[0]), 40, 560), clamp(Math.round(p[1]), 40, 420)];
     s.hit = R.crash(l, s.via);
     tip = null;
     notice = 'clear';
@@ -93,6 +107,7 @@ Folio({ art: 'auto flag', icon: 'flag', h: 642, drag: true }, (F, l, index, data
     history.push(clone(s));
     if (history.length > 64) history.shift();
     drag = 'pin';
+    snapPoint = tip;
     move(p);
   }
   function tick(dt) {
@@ -272,6 +287,45 @@ Folio({ art: 'auto flag', icon: 'flag', h: 642, drag: true }, (F, l, index, data
     );
   }
   return {
+    keys: [
+      ['← ↑ ↓ →', 'movePinKey'], ['Shift', 'adjustKey'], ['1–' + n, 'car'],
+      ['Enter', 'markKey'], ['Space', 'go', 'pause', 'resume'], ['[  ]', 'replay'],
+    ],
+    key(code, { digit, confirm, fine, repeat }) {
+      if (code === 'Space') return F.activate('pause', 'resume', 'go', 'replay');
+      if (run) return;
+      if (code === 'BracketLeft' || code === 'BracketRight') {
+        const d = (code === 'BracketRight' ? 1 : -1) * (fine ? 0.005 : 0.04);
+        s.time = clamp(s.time + d, 0, 1);
+        return true;
+      }
+      if (ended()) return;
+      if (digit && digit <= s.via.length) {
+        down([X(digit - 1), 588]);
+      } else if (F.direction(code)) {
+        const step = F.direction(code);
+        const to = s.via[s.k].map((v, i) => v + step[i] * (fine ? 1 : 12));
+        if (to.every((v, i) => clamp(v, 40, i ? 420 : 560) === s.via[s.k][i])) return true;
+        tip = null;
+        if (!repeat) down(to);
+        else {
+          drag = 'pin';
+          move(to);
+        }
+        snapPoint = null;
+        drag = '';
+      } else if (confirm && tip) {
+        down(tip);
+        snapPoint = null;
+        drag = '';
+      } else if (code === 'Escape' && tip) {
+        tip = null;
+        notice = '';
+        s.hit = R.crash(l, s.via);
+      } else return false;
+      return true;
+    },
+    inProgress: () => history.length || s.via.length > 1 || run || paused || s.time,
     save: () => ({ s, history, paused: paused || run }),
     draw: paint,
     ui,
@@ -280,9 +334,14 @@ Folio({ art: 'auto flag', icon: 'flag', h: 642, drag: true }, (F, l, index, data
     up: (p) => {
       move(p);
       drag = '';
+      snapPoint = null;
     },
     cancel() {
-      if (drag === 'pin' && history.length) s = history.pop();
+      if (drag === 'pin' && history.length) {
+        s = history.pop();
+        tip = snapPoint;
+        snapPoint = null;
+      }
       drag = '';
       notice = '';
     },

@@ -8,11 +8,11 @@
     "de": { "description": "Vergib sechs Zimmer, baue Dachfenster und Öfen ein und gewinne Stammgäste für die Wochenmiete." },
     "es": { "description": "Asigna seis cuartos, instala tragaluces y estufas y gana clientes fieles para pagar el alquiler." },
     "pt-BR": { "description": "Distribua seis quartos, instale claraboias e aquecedores e conquiste hóspedes fiéis para pagar o aluguel." },
-    "vi": {"description":"Lấp đầy sáu phòng, lắp cửa sổ và lò nướng, và thu hút khách hàng thường xuyên trước khi thuê nhà đến hạn."},
-    "tr": {"description":"Altı oda doldur, pencere ve mutfak tak ve kira ödenmeden önce düzenli müşterileri kazan."},
-    "id": {"description":"Isi enam kamar, pasang jendela langit-langit dan kompor, dan dapatkan pelanggan tetap sebelum sewa tiba."},
+    "vi": {"description":"Xếp khách vào sáu phòng, lắp cửa sổ mái và lò sưởi. Giữ chân khách quen và chuẩn bị trả hóa đơn cuối tuần."},
+    "tr": {"description":"Konukları altı odaya yerleştir, çatı pencereleri ve sobalar ekle. Müdavimlerini koru ve hafta sonu faturalarına hazırlan."},
+    "id": {"description":"Atur tamu di enam kamar, pasang jendela atap dan pemanas ruangan. Buat tamu tetap datang kembali dan siapkan dana untuk tagihan akhir pekan."},
     "zh-TW": {"description":"為六間客房排房，改造天窗與暖爐，留住熟客，迎接週末賬單。"},
-    "ru": {"description":"Заполните шесть комнат, установите светильники и печи и завоевайте постоянных клиентов, прежде чем придется платить аренду."},
+    "ru": {"description":"Расселяйте постояльцев по шести номерам, ставьте печи и мансардные окна. Удерживайте постоянных гостей и готовьтесь оплачивать счета в конце недели."},
     "it": {"description":"Riempi sei stanze, monta lucernari e stufe e conquista i clienti abituali prima che l'affitto sia dovuto."}
   }
 }

@@ -269,10 +269,10 @@ test('all fourteen dictionaries have complete keys and identical dynamic placeho
 });
 test('static entry loads local rules, shared language and analytics without a build or fetch', () => {
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  assert.match(html, /src="\.\.\/\.\.\/i18n\.js"/); assert.match(html, /src="\.\.\/\.\.\/analytics\.js"/);
+  assert.match(html, /src="\.\.\/\.\.\/i18n\.js(?:\?v=[\w.-]+)?"/); assert.match(html, /src="\.\.\/\.\.\/analytics\.js(?:\?v=[\w.-]+)?"/);
   assert.match(html, /href="\.\.\/\.\.\/games\.html"/);
   for (const match of html.matchAll(/data-i18n(?:-label|-title)?="bubble-orchard\.([^"]+)"/g)) assert.ok(locales.en[match[1]], match[1]);
-  for (const match of html.matchAll(/(?:src|href)="([^"#?]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, match[1])), match[1]);
+  for (const match of html.matchAll(/(?:src|href)="([^"#?]+)(?:\?v=[\w.-]+)?"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, match[1])), match[1]);
 });
 test('deterministic angle-sampling player clears all 24 authored campaign seeds', { timeout: 180000 }, () => {
   const results = [];

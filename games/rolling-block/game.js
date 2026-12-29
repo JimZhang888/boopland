@@ -7,8 +7,19 @@
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   const pose=s=>t({U:'standing',X:'horizontal',Y:'vertical'}[s.o]);
   const icons={up:'↑',right:'→',down:'↓',left:'←'};
-  let storage;
-  try { storage=(window.BooplandFeed?.storage ?? localStorage); } catch { storage=null; }
+  if (!window.BooplandBook || !window.BooplandProgress) return;
+  const storage = window.BooplandBook({
+    groups: [['run']],
+    records: {
+      best(a, b) {
+        if (!Number.isInteger(b?.moves) || b.moves < 1 || b.moves > 10000 || ![1, 2, 3].includes(b.stars)) return a;
+        if (!a) return b;
+        // Replay the shortest route, even if the best unassisted medal came from a longer run.
+        const shortest = b.moves < a.moves || b.moves === a.moves && !a.route ? b : a;
+        return { ...shortest, stars: Math.max(a.stars, b.stars) };
+      }
+    }
+  });
   function slot(list,key) {
     return {...S.loadSave(storage,list,key),list,key,redo:[]};
   }
@@ -32,6 +43,17 @@
   }
   function useSlot(target) {
     resetView();
+    if(target!==session && target.available && !window.BooplandFeed){
+      const latest=S.loadSave(storage,target.list,target.key);
+      if(latest.available){
+        // A redo belongs to one exact path. Switching modes alone must keep it.
+        if(JSON.stringify(E.pack(target.run))!==JSON.stringify(E.pack(latest.run))){
+          target.redo=[];
+          latest.available=S.writeSave(storage,latest.run,latest.best,target.key);
+        }
+        Object.assign(target,latest);
+      }
+    }
     session=target;run=target.run;level=target.list.find(l=>l.id===run.levelId);
     if(target.recovered){notice=['recovered'];target.recovered=false;}
     else if(run.path.length)notice=['resumed'];

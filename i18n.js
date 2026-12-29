@@ -26,17 +26,22 @@
   }
   const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
   // Never reorder languages itself: games use its indices as dictionary columns.
-  function recentChoices() {
+  function decodeRecent(text) {
     try {
-      const values = JSON.parse(localStorage.getItem(recentKey));
+      const values = JSON.parse(text);
       if (Array.isArray(values)) return values.filter(valid).slice(0, 3);
     } catch { /* Storage can be blocked or contain an old value. */ }
     return [];
   }
+  function recentChoices() {
+    try { return decodeRecent(localStorage.getItem(recentKey)); } catch { return []; }
+  }
   const save = value => {
-    const recent = [...new Set([value, ...recentChoices(), read()].filter(valid))].slice(0, 3);
+    const previous = read();
     try {
       localStorage.setItem(key, value);
+      const choices = decodeRecent(localStorage.getItem(recentKey));
+      const recent = [...new Set([value, ...choices, previous].filter(valid))].slice(0, 3);
       localStorage.setItem(recentKey, JSON.stringify(recent));
     } catch { /* URL propagation remains available. */ }
   };
@@ -54,20 +59,20 @@
   let language = valid(requested) ? requested : valid(saved) ? saved : systemLanguage();
 
   catalogues.common = {
-    'zh-CN': { language: '选择语言', back: '返回大厅', home: '回到首页 ↗' },
-    en: { language: 'Choose language', back: 'Back to the lobby', home: 'Back home ↗' },
-    ja: { language: '言語を選択', back: 'ロビーに戻る', home: 'ホームへ ↗' },
-    ko: { language: '언어 선택', back: '로비로 돌아가기', home: '홈으로 ↗' },
-    fr: { language: 'Choisir la langue', back: 'Retour aux jeux', home: 'Accueil ↗' },
-    de: { language: 'Sprache auswählen', back: 'Zurück zur Spielewelt', home: 'Zur Startseite ↗' },
-    es: { language: 'Elegir idioma', back: 'Volver a los juegos', home: 'Inicio ↗' },
-    'pt-BR': { language: 'Escolher idioma', back: 'Voltar aos jogos', home: 'Início ↗' },
-    vi: { language: 'Chọn ngôn ngữ', back: 'Về sảnh', home: 'Về trang chủ ↗' },
-    tr: { language: 'Dil seç', back: 'Lobiye dön', home: 'Ana sayfaya dön ↗' },
-    id: { language: 'Pilih bahasa', back: 'Kembali ke lobi', home: 'Ke beranda ↗' },
-    'zh-TW': { language: '選擇語言', back: '返回大廳', home: '回到首頁 ↗' },
-    ru: { language: 'Выбрать язык', back: 'К играм', home: 'На главную ↗' },
-    it: { language: 'Scegli la lingua', back: 'Torna ai giochi', home: 'Torna alla home ↗' }
+    'zh-CN': { language: '选择语言', back: '返回大厅', home: '回到首页 ↗', sessionOnly: '仅本页有效' },
+    en: { language: 'Choose language', back: 'Back to the lobby', home: 'Back home ↗', sessionOnly: 'This page only' },
+    ja: { language: '言語を選択', back: 'ロビーに戻る', home: 'ホームへ ↗', sessionOnly: 'このページのみ' },
+    ko: { language: '언어 선택', back: '로비로 돌아가기', home: '홈으로 ↗', sessionOnly: '이 페이지에서만 유효' },
+    fr: { language: 'Choisir la langue', back: 'Retour aux jeux', home: 'Accueil ↗', sessionOnly: 'Sur cette page uniquement' },
+    de: { language: 'Sprache auswählen', back: 'Zurück zur Spielewelt', home: 'Zur Startseite ↗', sessionOnly: 'Nur auf dieser Seite' },
+    es: { language: 'Elegir idioma', back: 'Volver a los juegos', home: 'Inicio ↗', sessionOnly: 'Solo en esta página' },
+    'pt-BR': { language: 'Escolher idioma', back: 'Voltar aos jogos', home: 'Início ↗', sessionOnly: 'Só nesta página' },
+    vi: { language: 'Chọn ngôn ngữ', back: 'Về sảnh', home: 'Về trang chủ ↗', sessionOnly: 'Chỉ trên trang này' },
+    tr: { language: 'Dil seç', back: 'Lobiye dön', home: 'Ana sayfaya dön ↗', sessionOnly: 'Yalnızca bu sayfada' },
+    id: { language: 'Pilih bahasa', back: 'Kembali ke lobi', home: 'Ke beranda ↗', sessionOnly: 'Hanya di halaman ini' },
+    'zh-TW': { language: '選擇語言', back: '返回大廳', home: '回到首頁 ↗', sessionOnly: '僅本頁有效' },
+    ru: { language: 'Выбрать язык', back: 'К играм', home: 'На главную ↗', sessionOnly: 'Только на этой странице' },
+    it: { language: 'Scegli la lingua', back: 'Torna ai giochi', home: 'Torna alla home ↗', sessionOnly: 'Solo su questa pagina' }
   };
 
   function t(messageKey, values = {}) {
@@ -123,7 +128,7 @@
     container.querySelectorAll('a[href]').forEach(localizeLink);
   }
 
-  function updatePage() {
+  function updatePage(translate = true) {
     if (document.documentElement.lang !== language) document.documentElement.lang = language;
     // Explicit URL state carries the setting between local HTML files even when
     // the browser isolates file:// storage or the visitor blocks localStorage.
@@ -134,7 +139,9 @@
         history.replaceState(history.state, '', url.href);
       }
     } catch { /* Some file:// browsers disallow history replacement. */ }
-    apply();
+    // If the language stays the same, no languagechange handler will run
+    // to restore live labels such as Resume, scores and the current level.
+    if (translate) apply();
   }
 
   function setLanguage(next, persist = true) {
@@ -142,7 +149,7 @@
     const changed = next !== language;
     language = next;
     if (persist) save(language);
-    updatePage();
+    updatePage(changed);
     if (changed) window.dispatchEvent(new CustomEvent('boopland:languagechange', { detail: { language } }));
     return true;
   }
@@ -176,7 +183,7 @@
     if (!event.persisted) return;
     const latest = read();
     if (valid(latest)) setLanguage(latest, false);
-    else updatePage();
+    else updatePage(false);
   });
 })();
 
@@ -190,9 +197,9 @@
     if (!path.startsWith(root)) return null;
     return /^([a-z0-9-]+)(?:\/(?:index\.html)?)?$/.exec(path.slice(root.length))?.[1];
   }
-  function read() {
+  function decode(text) {
     try {
-      const data = JSON.parse(localStorage.getItem(key));
+      const data = JSON.parse(text);
       if (data && typeof data === 'object' && !Array.isArray(data)) {
         for (const [id, time] of Object.entries(data)) {
           if (!Number.isSafeInteger(time) || time <= 0 || !Number.isFinite(new Date(time).getTime())) delete data[id];
@@ -202,12 +209,19 @@
     } catch { /* Storage may be unavailable or damaged. */ }
     return {};
   }
+  function read() {
+    try { return decode(localStorage.getItem(key)); } catch { return {}; }
+  }
   function record(url) {
     const id = gameId(url);
     if (!id) return;
-    const data = read();
-    data[id] = Date.now();
-    try { localStorage.setItem(key, JSON.stringify(data)); } catch { /* Playing still works. */ }
+    try {
+      // A malformed list can be repaired. If reads are blocked, preserve
+      // the unseen history even when this browser would still accept writes.
+      const data = decode(localStorage.getItem(key));
+      data[id] = Date.now();
+      localStorage.setItem(key, JSON.stringify(data));
+    } catch { /* Playing still works. */ }
   }
   window.BooplandHistory = Object.freeze({ key, gameId, read, record });
   if (gameId(location.href)) {

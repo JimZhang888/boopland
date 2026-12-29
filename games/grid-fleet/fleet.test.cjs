@@ -185,3 +185,16 @@ test('both sides obey the same rules. All AI levels use only public reports on e
     }
   }
 });
+test('one bad medal or annotation is isolated from the rest of a saved chart', () => {
+  const copy = data => JSON.parse(JSON.stringify(data));
+  const records = engine.records({played:4, wins:3, stars:[2,null,2,1,3,'2']});
+  assert.equal(records.played,4);
+  assert.equal(records.wins,3);
+  assert.equal(records.stars.length, engine.puzzles.length);
+  assert.deepEqual(copy(records.stars.slice(0,6)),[2,0,2,1,0,0]);
+  assert.equal(engine.records({played:1,wins:2}).wins,0);
+  for (const board of engine.boards) {
+    const [a,b] = board.water;
+    assert.deepEqual(copy(engine.notes([null,[a,b,b,-2,'0',null]],board)),[[],[a,b]]);
+  }
+});

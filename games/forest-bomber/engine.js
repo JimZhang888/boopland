@@ -24,7 +24,7 @@
     const seed = options.seed === undefined ? (Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0 : options.seed >>> 0;
     const rng = random(seed + stage * 104729);
     const state = { width: WIDTH, height: HEIGHT, seed, rng, stage, mode: 'ready', time: 0, remaining: 150,
-      score: options.score || 0, boxes: 0, maxChain: 0, bombs: [], flames: [], items: [], hidden: {}, events: [], nextId: 1,
+      score: options.score || 0, boxes: 0, maxChain: 0, playerChain: 0, clearBonus: 0, bombs: [], flames: [], items: [], hidden: {}, events: [], nextId: 1,
       actors: [actor(0, 1, 1, stage), actor(1, WIDTH - 2, 1, stage), actor(2, 1, HEIGHT - 2, stage), actor(3, WIDTH - 2, HEIGHT - 2, stage)] };
     state.tiles = Array.from({ length: HEIGHT }, (_, y) => Array.from({ length: WIDTH }, (_, x) => {
       if (!x || !y || x === WIDTH - 1 || y === HEIGHT - 1 || (!(x % 2) && !(y % 2))) return WALL;
@@ -149,6 +149,7 @@
     for (const group of groups.values()) {
       state.maxChain = Math.max(state.maxChain, group.length);
       if (group.length > 1 && group.some(id => owners.get(id) === 0)) {
+        state.playerChain = Math.max(state.playerChain, group.length);
         state.score += (group.length - 1) * 50; emit(state, 'chain', { count: group.length });
       }
     }
@@ -300,7 +301,8 @@
       if (!state.actors[0].alive || state.remaining <= 0) {
         state.mode = 'lost'; emit(state, 'lost', { reason: state.remaining <= 0 ? 'timeout' : 'hearts' });
       } else if (state.actors.slice(1).every(a => !a.alive)) {
-        state.score += 500 + Math.ceil(state.remaining) * 5;
+        state.clearBonus = 500 + Math.ceil(state.remaining) * 5;
+        state.score += state.clearBonus;
         state.mode = state.duel || state.stage === ROUNDS ? 'complete' : 'won'; emit(state, 'won', { final: state.mode === 'complete' });
       }
     }

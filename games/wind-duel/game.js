@@ -257,6 +257,14 @@
 
   // The player can move a boat or flag, add currents and reefs and test a forced win.
   view.creator = {
+    control(a, key, label) {
+      const tool = key[0] === 't', i = +key.slice(1);
+      const part = tool ? key[1] : a.cells[i];
+      const name = label('harbor', '.#~abAB'.indexOf(part));
+      return [tool ? name : label('tile') + ' ' + (i + 1) + ' · ' + name, a.tool === part];
+    },
+    metric: 'duel',
+    pending: a => a.tool != null,
     height: 436,
     open(code, strict = false) {
       if (!code && !strict) code = 'W..a#.A..##..b.~B';

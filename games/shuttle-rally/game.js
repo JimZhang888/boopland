@@ -1,6 +1,18 @@
 (() => {
   'use strict';
   const $=sel=>document.querySelector(sel), $$=sel=>[...document.querySelectorAll(sel)];
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    merge(next,other,before){
+      const latest=other.bank;
+      if(!latest)return;
+      if(Number.isInteger(latest.n)&&latest.n<=9)next.bank.n=Math.max(next.bank.n,latest.n);
+      if(Number.isInteger(latest.c)&&latest.c>=0&&latest.c<=1e7){
+        const old=before.bank?.c;
+        next.bank.c=Math.min(1e7,latest.c+Math.max(0,next.bank.c-(Number.isInteger(old)?old:0)));
+      }
+    }
+  });
   const {t}=BooplandI18n, R=Rally, key='boopland:shuttle-rally:1';
   const heads=new Image(),court=Court($('#court'),heads),shots=$$('.shot'),dialog=$('dialog');
   const types=['clear','drop','smash'];
@@ -21,15 +33,16 @@
       if(!mode)bank.n=Math.max(bank.n,score[0]);
       if(mode===2&&level===3&&won())bank.c++;
     }
-    try{localStorage.setItem(key,JSON.stringify({bank,checkpoint}))}catch{storeOK=false}
+    try{localProgress.setItem(key,JSON.stringify({bank,checkpoint}));storeOK=true}catch{storeOK=false}
   }
   function load(){
     const ok=(v,m=1e7)=>Number.isInteger(v)&&v>=0&&v<=m;
     let data;
-    try{data=localStorage.getItem(key)}catch{storeOK=false;return}
+    try{data=localProgress.getItem(key)}catch{storeOK=false;return}
     try{
       let {bank:b,checkpoint:a}=JSON.parse(data);
-      if(ok(b?.n,9)&&ok(b?.c))bank={n:b.n,c:b.c};
+      if(ok(b?.n,9))bank.n=b.n;
+      if(ok(b?.c))bank.c=b.c;
       if(!ok(a.mode,2)||!ok(a.level,a.mode?3:4)||(!a.mode&&a.level!==4)||!ok(a.server,1)||
          (!a.mode&&!a.server)||!ok(a.seed,4294967295)||!Array.isArray(a.score)||a.score.length!==2||
          !a.score.every(v=>ok(v,a.mode?7:9))||!Array.isArray(a.shots)||a.shots.length!==3||
@@ -227,6 +240,7 @@
     BooplandI18n.apply($('#panel'));
     $$('[data-face]').forEach(el=>face(el,+el.dataset.face,+el.dataset.face>0));
     if(!dialog.open)dialog.showModal();
+    (dialog.querySelector('.close')||dialog.querySelector('.main'))?.focus({preventScroll:true});
     dialog.scrollTop=0;
   }
   function back(){

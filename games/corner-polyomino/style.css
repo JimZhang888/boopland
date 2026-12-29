@@ -78,7 +78,7 @@ canvas{display:block;max-width:100%;max-height:100%;touch-action:none;border-rad
 .transport button{font:22px Georgia;padding:0}
 #seek{width:100%;min-height:30px;margin:0}
 #swing{white-space:pre-line;font-size:14px;line-height:2;margin:0}
-dialog{border:1px solid #b29b7d;color:var(--ink);width:550px;max-width:calc(100vw - 18px);max-height:calc(100dvh - 18px);padding:0;overflow:auto}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);border:1px solid #b29b7d;color:var(--ink);width:550px;max-width:min(calc(100vw - 18px),100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 18px);padding:0;overflow:auto}
 .dialog-card{padding:8px 23px 22px;line-height:1.6;overflow-wrap:anywhere}
 .dialog-nav{position:sticky;top:0;background:var(--folio);z-index:2;font-size:14px;flex:none}
 .dialog-card>button{width:100%;display:block;margin-top:9px}
@@ -95,7 +95,7 @@ dialog{border:1px solid #b29b7d;color:var(--ink);width:550px;max-width:calc(100v
 #review{grid-column:1/-1}
 #result-dialog:has(#next[hidden]) #analyse{grid-column:1/-1}
 #result-dialog:has(#next[hidden]) #review{grid-column:auto}
-#setup-dialog .dialog-card{display:flex;flex-direction:column;max-height:calc(100dvh - 22px);padding-bottom:16px}
+#setup-dialog .dialog-card{display:flex;flex-direction:column;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 22px);padding-bottom:16px}
 .setup-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;flex:auto;padding:0 4px}
 .setup-scroll h2{text-align:center;font-size:32px;margin:0 0 5px}
 .intro-drawing{width:100%;display:block;object-fit:contain;height:clamp(100px,23dvh,224px);background:#fdedd0;border-radius:9px 5px 12px 7px}

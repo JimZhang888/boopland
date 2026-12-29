@@ -336,7 +336,8 @@
       actions=button('close','resume',true);
     } else if (type==='pause') {
       info='<div class="duet">'+art('hare')+art('watch')+art('fox')+'</div><p>'+t(mode)+' · '+pad(group.index+1)+' / '+group.games.length+'</p>';
-      if (window.BooplandFeed?.saveNote) info+='<p>'+window.BooplandFeed.saveNote+'</p>';
+      const notice=(window.BooplandFeed??window.BooplandStorage)?.saveNote;
+      if (notice) info+='<p>'+notice+'</p>';
       actions=button('retry','retry')+(line.length?button('moves','moves'):'')+button('close','resume',true);
     } else if (type==='result') {
       title=outcome();
@@ -368,10 +369,10 @@
     }
     $('#modalTitle').textContent=title;
     $('#info').innerHTML=info;
-    $('#info').scrollTop=0;
     $('#actions').innerHTML=actions;
     dialog.dataset.type=type;
     if (!dialog.open) dialog.showModal();
+    $('#info').scrollTop=0;
     $('#actions .primary').focus({preventScroll:true});
   }
 

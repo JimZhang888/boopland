@@ -38,28 +38,28 @@
       "description": "Pegue a luz do vaga-lume e quique na parede até o ouriço. Dá para acender todas as lanternas de uma vez?"
     },
     "vi": {
-      "title": "Đội đom đóm nảy",
-      "description": "Bắt được ánh sáng của đom đóm và nhảy vào con nhện. Anh có thể thắp sáng tất cả đèn lồng một lần không?"
+      "title": "Đội đom đóm",
+      "description": "Cho gấu lướt qua đom đóm rồi bật tường đến chỗ nhím. Một cú thắp được bao nhiêu đèn?"
     },
     "tr": {
-      "title": "Zıpzıp ateş böcekleri",
-      "description": "Ateş böceğinin ışığını yakala ve sedir ağacına doğru fırla. Tüm fenerleri tek bir vuruşla yakabilir misin?"
+      "title": "Ateş böceği takımı",
+      "description": "Ayıyı ateş böceğine değdir, duvardan sektirip kirpiye ulaştır. Tek atışta kaç lamba yakabilirsin?"
     },
     "id": {
-      "title": "Kunang-Kunang Memantul",
-      "description": "Tangkap cahaya kunang-kunang dan melompat ke dalam puyuh. Bisakah kau menyalakan setiap lantern dengan satu tembakan?"
+      "title": "Tim Kunang-Kunang",
+      "description": "Luncurkan beruang melewati kunang-kunang, lalu pantulkan ke dinding menuju landak. Berapa lampu yang menyala sekali tembak?"
     },
     "zh-TW": {
       "title": "螢火彈彈隊",
       "description": "小熊擦過螢火蟲，借牆彈向刺蝟。一杆能點亮幾盞燈？"
     },
     "ru": {
-      "title": "Прыгучие светлячки",
-      "description": "Поймать свет светильника и прыгать в еж. Можете ли вы осветить все фонари в одном выстреле?"
+      "title": "Команда светлячков",
+      "description": "Направь медвежонка к ежу рикошетом от стены. Сколько фонариков удастся зажечь за один бросок, задевая светлячков?"
     },
     "it": {
-      "title": "Lucciole rimbalzanti",
-      "description": "Cattura il bagliore di una lucciola e rimbalza sul riccio. Riesci ad accendere ogni lanterna in un colpo solo?"
+      "title": "Squadra lucciole",
+      "description": "Fai sfiorare la lucciola all’orso, poi fallo rimbalzare sul muro verso il riccio. Quante lampade accendi in un tiro?"
     }
   }
 }

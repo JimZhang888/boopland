@@ -171,8 +171,9 @@
           if (this.order[this.link] !== destination) this.breakLink();
           else if (++this.link === 3) {
             this.chains++;
-            this.pot += ++this.stake * 30;
-            this.events.push({type:'chain',points:this.pot});
+            const bonus = ++this.stake * 30;
+            this.pot += bonus;
+            this.events.push({type:'chain',points:bonus});
           }
         }
       }

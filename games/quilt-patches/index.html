@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fcf2df">
   <title data-i18n="quilt.title">Quilt Shop</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="7"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='22' height='22' rx='4' fill='%23d57667'/%3E%3Crect x='4' y='4' width='16' height='16' rx='2' fill='none' stroke='%23ffefcd' stroke-dasharray='2 1'/%3E%3C/svg%3E">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="paper.css?v=125a2972f7dc">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
   <symbol id="restart" viewBox="0 0 24 24"><path d="M5 7a9 9 0 1 1-1.4 8M4 2v6l6 .2"/></symbol>
@@ -34,7 +34,7 @@
   </header>
   <main>
     <section id="frame">
-      <canvas id="board" role="application" tabindex="0" data-i18n-label="quilt.board"></canvas>
+      <canvas id="board" data-drag-input="pointer" role="application" tabindex="0" data-i18n-label="quilt.board"></canvas>
       <canvas id="effects" aria-hidden="true"></canvas>
     </section>
     <nav>
@@ -49,9 +49,9 @@
     </section>
     <div role="status" id="status"></div>
     <section id="rack">
-      <button><canvas></canvas></button>
-      <button><canvas></canvas></button>
-      <button><canvas></canvas></button>
+      <button data-drag-input="pointer"><canvas></canvas></button>
+      <button data-drag-input="pointer"><canvas></canvas></button>
+      <button data-drag-input="pointer"><canvas></canvas></button>
     </section>
     <section class="actions">
       <button id="revert"><svg><use href="#undo"/></svg><span data-i18n="quilt.undo"></span></button>
@@ -68,10 +68,12 @@
   <div id="content"></div>
   <div id="buttons"></div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="words.js?v=7d4e3edc9625"></script>
 <script src="loom.js"></script>
 <script src="fabric.js"></script>
-<script src="shop.js?v=ae028fb439a6"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="../../assets/game-book.js?v=ead58a2472f9"></script>
+<script src="shop.js?v=e715dfb7efa1"></script>
 </body>
 </html>

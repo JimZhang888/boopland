@@ -34,15 +34,15 @@
     },
     "vi": {
       "title": "Đội cứu hỏa rừng",
-      "description": "Đọc gió, gửi xe cứu hỏa hay gọi một giọt nước để bảo vệ nhà cửa và hươu."
+      "description": "Xem hướng gió để đoán đám cháy lan tới đâu. Điều xe cứu hỏa và máy bay phun nước bảo vệ nhà cửa và hươu con."
     },
     "tr": {
       "title": "Orman itfaiyesi",
-      "description": "Rüzgarı oku, itfaiye aracını gönder veya evleri ve geyikleri korumak için bir damla su çağır."
+      "description": "Rüzgâra bakarak ateşin nereye yayılacağını tahmin et. Evleri ve geyikleri korumak için itfaiye aracı ve uçakla su püskürt."
     },
     "id": {
       "title": "Pemadam Hutan",
-      "description": "Baca angin, kirimkan mobil pemadam kebakaran atau panggillah air untuk melindungi rumah dan rusa."
+      "description": "Perkirakan arah rambatan api dari arah angin. Kerahkan mobil pemadam dan pesawat untuk menyiram air, melindungi rumah dan rusa."
     },
     "zh-TW": {
       "title": "山林消防隊",
@@ -50,11 +50,11 @@
     },
     "ru": {
       "title": "Лесные пожарные",
-      "description": "Читайте ветер, отправьте пожарную машину или вызовите каплю воды, чтобы защитить дома и оленей."
+      "description": "Предугадай по ветру, куда пойдёт огонь. Поливай лес с пожарной машины и самолёта, чтобы спасти дома и оленят."
     },
     "it": {
       "title": "Pompieri del bosco",
-      "description": "Leggi il vento, invia un camion dei pompieri o chiama una goccia d'acqua per proteggere case e cervi."
+      "description": "Prevedi come si propaga il fuoco seguendo il vento. Manda autobotti e aerei a spruzzare acqua per salvare le case e i cerbiatti."
     }
   },
   "title": "山林消防队",

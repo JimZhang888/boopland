@@ -129,7 +129,7 @@
  #action i{display:none}
 }
 
-:root:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)){--script:Georgia,"Segoe UI",serif}
+:root:not(:lang(zh), :lang(ja), :lang(ko)){--script:Georgia,"Segoe UI",serif}
 #map{white-space:nowrap;flex:none}
 @media(max-width:430px){
   h1{font-size:clamp(14px,4.35vw,18px);letter-spacing:0}
@@ -207,3 +207,4 @@
   .half{margin-block:-2px;border-block:2px solid transparent;background-clip:padding-box;min-height:44px}
   .half.empty{outline-offset:-6px}
 }
+:root:lang(vi) { --script: "Palatino Linotype", "Times New Roman", serif; }

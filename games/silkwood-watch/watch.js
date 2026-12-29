@@ -45,9 +45,13 @@
   }
   function readSave(){
     try{
-      const raw=JSON.parse((window.BooplandFeed?.storage??localStorage).getItem(key));
-      if(!raw||!Number.isInteger(raw.current)||!E.levels[raw.current]||typeof raw.sound!=='boolean'
-        ||![1,2,3].includes(raw.rate)||raw.best?.constructor!==Object||raw.runs?.constructor!==Object)return null;
+      const raw=JSON.parse((window.BooplandFeed?.storage??window.BooplandStorage??localStorage).getItem(key));
+      if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+      if(!Number.isInteger(raw.current)||!E.levels[raw.current])raw.current=0;
+      raw.sound=raw.sound!==false;
+      if(![1,2,3].includes(raw.rate))raw.rate=1;
+      if(raw.best?.constructor!==Object)raw.best={};
+      if(raw.runs?.constructor!==Object)raw.runs={};
       for(const [id,run] of Object.entries(raw.runs)){
         if(!validState(run?.state,+id)||(run.checkpoint&&!validState(run.checkpoint,+id))
           ||(run.state.phase==='fight'&&!run.checkpoint))delete raw.runs[id];
@@ -87,7 +91,7 @@
       savedRun=JSON.stringify(db.runs[s.id]);
       progressed=false;
     }
-    try{(window.BooplandFeed?.storage??localStorage).setItem(key,JSON.stringify(db))}catch{}
+    try{(window.BooplandFeed?.storage??window.BooplandStorage??localStorage).setItem(key,JSON.stringify(db))}catch{}
   }
   function load(id,fresh=false){
     const run=!fresh&&db.runs[id];
@@ -203,6 +207,7 @@
     return groups;
   }
   function refresh(){
+    wake();
     if(plan())forecast=E.preview(s);
     $('#nights span').textContent=String(s.id+1).padStart(2,'0')+' · '+t('n'+s.id);
     $('#nights').setAttribute('aria-label',t('nights')+' '+$('#nights span').textContent);
@@ -293,7 +298,7 @@
 
   function closeSheet(){
     if(!modal)return;
-    modal='';sheet.close();last=performance.now();paint();
+    modal='';sheet.close();last=performance.now();paint();wake();
   }
   function openSheet(which){
     ui.drag=null;modal=which;
@@ -394,10 +399,6 @@
   }
   function near(p,[x,y],r){return Math.hypot(p[0]-x,p[1]-y)<r}
   const pegAt=p=>E.pegs.findIndex(q=>Math.abs(p[0]-q[0])<63&&Math.abs(p[1]-q[1])<70);
-  // Keep a fast drag from starting a browser fling that consumes the next tap.
-  canvas.addEventListener('touchstart',e=>{
-    if(ui.drag&&e.cancelable)e.preventDefault();
-  },{passive:false});
   canvas.addEventListener('pointerdown',e=>{
     if(ui.drag||paused||modal||e.button!==0||(!plan()&&!fight()))return;
     const p=pos(e),sp=E.anchors.findIndex(a=>near(p,a,65)),peg=pegAt(p);
@@ -428,7 +429,7 @@
     if(e.key==='ArrowLeft'||e.key==='ArrowRight')choose(e.key==='ArrowLeft'?0:1);
     else if(/^[1-5]$/.test(e.key))tie(ui.active,+e.key-1);
     else if(e.key.toLowerCase()==='f')pulse();
-    else if(e.code==='Space'&&!e.target.matches('a'))launch();
+    else if(e.code==='Space'&&!e.target.closest?.('a,button'))launch();
     else return;
     e.preventDefault();
   });
@@ -443,7 +444,15 @@
   function paint(){
     if(s)Field.field(canvas,s,ui,reduce.matches?0:flash,fx);
   }
+  let scheduled=false,idleTimer=0;
+  function wake(){
+    if(scheduled||document.hidden)return;
+    if(idleTimer){clearTimeout(idleTimer);idleTimer=0;}
+    scheduled=true;
+    requestAnimationFrame(frame);
+  }
   function frame(now){
+    scheduled=false;
     const dt=Math.min(.1,(now-last)/1000);last=now;
     if(!modal&&!paused&&!document.hidden){
       if(message&&now>until){message='';updateHint()}
@@ -462,12 +471,17 @@
         lastTick=now;paint();
       }
     }
-    requestAnimationFrame(frame);
+    if(document.hidden||modal||paused)return;
+    if(fight()||fx.length)wake();
+    else if(!reduce.matches)idleTimer=setTimeout(wake,55);
+    else if(message)idleTimer=setTimeout(wake,Math.max(1,until-now));
   }
+  reduce.addEventListener('change',()=>{paint();wake();});
   window.addEventListener('boopland:languagechange',()=>{refresh();if(modal)renderSheet()});
+  window.addEventListener('blur',pauseOnLeave);
   window.addEventListener('pagehide',pauseOnLeave);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOnLeave();last=performance.now()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOnLeave();else wake();last=performance.now()});
   new ResizeObserver(resize).observe($('#map'));
   load(random??db.current);
-  resize();requestAnimationFrame(frame);
+  resize();
 })();

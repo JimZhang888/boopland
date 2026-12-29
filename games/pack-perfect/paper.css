@@ -77,11 +77,11 @@ h2{font:700 22px var(--hand)}
 .primary.bad{background:#9a5d42;border-color:#814e37;box-shadow:0 3px #754330}
 @media(hover:hover){
  .tool:hover,#levels:hover{background:#ebe7d6}
- button:not(:disabled):hover,.tool:hover{transform:translateY(-2px)}
+ button:not(:disabled):hover,.tool:hover{filter:brightness(.96) saturate(1.12)}
  #axes button:not(:disabled):hover,#toolbar button:not(:disabled):hover,.secondary:hover,.slot:hover{border-color:#95a67b;background:#f0f3df}
  .primary:hover{filter:brightness(1.06)}
 }
-dialog{width:min(450px,94vw);max-width:none;max-height:92dvh;border:1px solid #bfb49c;border-radius:17px 15px 22px 17px;box-shadow:-4px 8px 25px #3829132b;color:var(--ink);background:var(--sheet);padding:0}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);width:min(450px,94vw);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);max-height:min(92dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);border:1px solid #bfb49c;border-radius:17px 15px 22px 17px;box-shadow:-4px 8px 25px #3829132b;color:var(--ink);background:var(--sheet);padding:0}
 dialog::backdrop{background:#493a2757}
 #sheet{position:relative;padding:24px}
 #exit{position:absolute;top:7px;right:7px}
@@ -265,3 +265,5 @@ dialog::backdrop{background:#493a2757}
  dialog:has(#stages) #body{margin:7px 0 0;font-size:13px}
  #body:has(#stages) p{padding:1px}
 }
+:root:is(:lang(ru), :lang(fr), :lang(es)){--hand:Georgia,serif}
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }

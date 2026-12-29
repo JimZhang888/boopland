@@ -126,3 +126,5 @@ footer span{overflow-wrap:anywhere}
  main{height:min(100%,965px)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root:is(:lang(ru), :lang(tr), :lang(fr), :lang(es)){--hand:Georgia,serif}
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }

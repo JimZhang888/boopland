@@ -32,7 +32,7 @@ small,#limit {color:#766f5d}
 #bar em {position:absolute;top:-4px;height:17px;width:3px;border-radius:4px;background:#d58f31;box-shadow:0 0 0 1px #fff9eb}
 #amount svg {margin-left:10px;width:20px;height:20px}
 #par {color:#885324}
-#stage {min-height:0;display:flex;justify-content:center;align-items:center}
+#stage {min-width:0;min-height:0;contain:size;display:flex;justify-content:center;align-items:center}
 canvas {display:block;touch-action:none;cursor:crosshair;max-width:100%;max-height:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #note {display:flex;align-items:center;justify-content:center;font-size:clamp(15px,2vh,19px);color:#515e47;text-align:center;line-height:1.38;min-height:3.2em;padding:3px 8px;gap:6px;font-weight:500;text-wrap:balance}
 #note[data-kind=bad] {color:#a14530}
@@ -43,7 +43,7 @@ nav button[aria-pressed=true] {background-color:#e5edd8;border-color:#92a17c}
 #speed {min-width:86px}
 nav button:disabled {opacity:.76}
 #next {min-width:116px}
-dialog {padding:14px 22px 18px;width:min(468px,96vw);max-height:94vh;max-height:94dvh;border:1px solid;border-radius:21px 16px 18px 14px;color:var(--ink);overscroll-behavior:contain}
+dialog {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);padding:14px 22px 18px;width:min(468px,96vw);max-height:94vh;max-height:min(94dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);border:1px solid;border-radius:21px 16px 18px 14px;color:var(--ink);overscroll-behavior:contain}
 .row {grid-template-columns:auto 1fr;min-height:44px;border-bottom:1px dashed #c6bda4}
 h2 {font:600 22px/1.2 Georgia,KaiTi,serif;margin:0}
 p {display:flex;align-items:flex-start;gap:11px;line-height:1.55;margin:14px 0}
@@ -131,3 +131,8 @@ dialog a {text-decoration:underline;text-underline-offset:3px}
   #sheet {max-height:170vw;margin-bottom:auto}
   main {justify-content:center;padding-top:max(env(safe-area-inset-top),calc((100dvh - 190vw)/2))}
 }
+
+/* Keep the heading and close control reachable on short screens. */
+dialog[open]{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+dialog[open] > .row{flex:none}
+dialog[open] > .reading{min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:6px;margin:0 -4px -4px;padding:0 4px 4px}

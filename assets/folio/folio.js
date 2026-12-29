@@ -93,8 +93,12 @@ function Folio(config, create) {
       color,
     );
   }
-  let save = { best: {}, index: 0 },
-    g,
+  let storage;
+  try {
+    storage = feed?.storage ?? window.BooplandStorage ?? localStorage;
+  } catch {}
+  const save = Folio.notebook({ storage, key, count: levels.length, levels, max: config.max, carry: config.carry, accepts: config.accepts });
+  let g,
     round,
     index,
     finished = null,
@@ -104,15 +108,9 @@ function Folio(config, create) {
     mode = '',
     epoch = 0,
     fx = [];
-  try {
-    let data = JSON.parse((feed?.storage ?? localStorage).getItem(key));
-    if (data?.best && Number.isInteger(data.index) && levels[data.index]) save = data;
-  } catch {}
   function persist() {
-    try {
-      let data = { pref: save.pref, best: save.best, index, data: g?.save?.(), finished };
-      (feed?.storage ?? localStorage).setItem(key, JSON.stringify(data));
-    } catch {}
+    if (!g || active !== null) return;
+    save.persist(index, g.save(), finished, !finished && !!g.inProgress());
   }
   const best = () => save.best[index];
   function say(k, tone = '', values) {
@@ -148,10 +146,76 @@ function Folio(config, create) {
     };
     return el;
   }
+  let keyboard = false;
+  const direction = (code) => {
+    if (code === 'ArrowLeft') return [-1, 0];
+    if (code === 'ArrowRight') return [1, 0];
+    if (code === 'ArrowUp') return [0, -1];
+    if (code === 'ArrowDown') return [0, 1];
+  };
+  const choose = (code, i, cols, rows) => {
+    const d = direction(code);
+    if (!d) return i;
+    const x = (i % cols + cols + d[0]) % cols;
+    const y = (Math.floor(i / cols) + rows + d[1]) % rows;
+    return y * cols + x;
+  };
+  function mark([x, y], w, h = w) {
+    if (!keyboard || finished) return;
+    const left = x - w / 2, top = y - h / 2, radius = Math.min(12, h / 3);
+    box(left, top, w, h, null, '#fffdf4', radius, 7);
+    box(left, top, w, h, null, '#135776', radius, 4.5, [10, 5]);
+  }
+  function shortcuts() {
+    const panel = document.createElement('details'),
+      title = document.createElement('summary'),
+      list = document.createElement('dl');
+    panel.className = 'key-guide';
+    title.textContent = t('boardKeys');
+    const bindings = [
+      ...(g.keys || []),
+      ['H', 'hint'],
+      ['Z', 'undo'],
+      ['Esc', 'cancelKey'],
+    ];
+    for (const [keys, ...labels] of bindings) {
+      if (['H', 'Z'].includes(keys) && !toolbar.querySelector('[data-action="' + labels[0] + '"]')) continue;
+      const key = document.createElement('dt'), value = document.createElement('dd');
+      key.textContent = keys;
+      value.textContent = labels.map((k) => t(k)).join(' / ');
+      list.append(key, value);
+    }
+    panel.append(title, list);
+    return panel;
+  }
+  function activate(...names) {
+    const control = [...toolbar.children].find((b) => !b.disabled && names.includes(b.dataset.action));
+    if (control) control.click();
+    return !!control;
+  }
+  canvas.addEventListener('focus', () => {
+    if (canvas.matches(':focus-visible') && active === null) {
+      keyboard = true;
+      draw();
+    }
+  });
+  canvas.addEventListener('blur', () => {
+    if (keyboard) {
+      keyboard = false;
+      draw();
+    }
+  });
   function tools(...actions) {
     if (finished) actions.push(['result', () => show('result'), 'prime']);
     let b = id('tools');
+    const focused = document.activeElement;
+    const position = Array.from(b.children).indexOf(focused);
     b.replaceChildren(...actions.filter(Boolean).map((a) => button(...a)));
+    if (position >= 0 && !modal.open) {
+      const next = Array.from(b.children).find((el) => el.dataset.action === focused.dataset.action)
+        || b.children[position];
+      (next && !next.disabled ? next : canvas).focus({ preventScroll: true });
+    }
   }
   function burst(x, y, color = gold) {
     if (!reduce.matches) {
@@ -161,6 +225,7 @@ function Folio(config, create) {
   }
   function finish(win, value, extra, heading, desc) {
     if (finished) return;
+    save.sync();
     let previous = best(),
       record = win && (!previous || (config.max ? value > previous.value : value < previous.value));
     if (record) save.best[index] = { value, extra: extra == null ? extra : clone(extra) };
@@ -174,25 +239,34 @@ function Folio(config, create) {
       reduce.matches ? 120 : 640,
     );
   }
-  function reset(i = index, data = null, result = null) {
+  function reset(i = index, data = g?.restart?.() ?? null, result = null) {
     epoch++;
     cancelAnimationFrame(frame);
     frame = prev = 0;
     fx = [];
+    keyboard = false;
     active = null;
     if (modal.open) modal.close();
     mode = '';
     finished = result;
     index = i;
+    save.select();
     round = clone(levels[i]);
     g = create(api, round, index, data);
     id('levels').textContent = (config.labels ? config.labels(i) : i + 1 + ' / ' + levels.length) + ' ▾';
     refresh();
   }
+  function visit(i) {
+    const viaKeyboard = document.activeElement?.matches(":focus-visible");
+    reset(i, save.resume(i));
+    if (viaKeyboard) canvas.focus({ preventScroll: true });
+  }
   function show(kind) {
     active = null;
     g.cancel?.();
     g.pause?.();
+    persist();
+    save.sync();
     mode = kind;
     prev = 0;
     let body = document.createElement('section'),
@@ -204,6 +278,8 @@ function Folio(config, create) {
     head.className = 'row';
     head.append(title, close);
     title.textContent = t(kind);
+    title.id = 'dialog-title';
+    modal.setAttribute('aria-labelledby', title.id);
     body.append(head);
     let p = document.createElement('p'),
       list = document.createElement('div'),
@@ -213,14 +289,25 @@ function Folio(config, create) {
     list.className = 'menu';
     if (kind === 'levels') {
       list.className = 'grid';
+      if (levels.some((_, i) => save.has(i))) {
+        const key = document.createElement('small');
+        key.className = 'legend';
+        key.textContent = t('drafts');
+        body.append(key);
+      }
       levels.forEach((v, i) => {
-        let b = button('play', () => reset(i), (i === index ? 'prime ' : '') + (save.best[i] ? 'done' : ''));
+        let b = button('play', () => visit(i), (i === index ? 'prime ' : '') + (save.best[i] ? 'done' : ''));
         b.textContent = config.labels ? config.labels(i) : i + 1;
+        b.setAttribute('aria-current', String(i === index));
+        b.classList.toggle('draft', save.has(i));
+        const label = [b.textContent, save.has(i) ? t('resume') : ''];
         if (save.best[i]) {
           let s = document.createElement('small');
           s.textContent = '★ ' + save.best[i].value;
           b.append(s);
+          label.push(t('best') + ' ' + save.best[i].value);
         }
+        b.setAttribute('aria-label', label.filter(Boolean).join(' · '));
         list.append(b);
       });
       body.append(list);
@@ -228,9 +315,11 @@ function Folio(config, create) {
       p.textContent = t('intro') + '\n\n' + t('rules');
       body.append(im, p);
       let tip = document.createElement('small');
-      tip.textContent = (best() ? t('best') + ' ' + best().value + '   ' : '') + (feed?.saveNote || '');
+      tip.textContent = (best() ? t('best') + ' ' + best().value + '   ' : '') +
+        (feed?.saveNote || (save.failed ? t('temporary') : ''));
       body.append(
         tip,
+        shortcuts(),
         button('resume', () => modal.close(), 'prime'),
       );
     } else {
@@ -247,7 +336,7 @@ function Folio(config, create) {
       if (win)
         list.append(
           index < levels.length - 1
-            ? button('next', () => reset(index + 1), 'prime')
+            ? button('next', () => visit(index + 1), 'prime')
             : button('levels', () => show('levels'), 'prime'),
         );
       body.append(im, data, p, list);
@@ -257,6 +346,7 @@ function Folio(config, create) {
     modal.scrollTop = 0;
     if (!modal.open) modal.showModal();
     modal.scrollTop = 0;
+    if (kind === 'levels') list.children[index]?.scrollIntoView({ block: 'nearest' });
     refresh();
   }
   function resize() {
@@ -319,7 +409,9 @@ function Folio(config, create) {
     if (!g) return;
     if (e.button !== 0 || active !== null || modal.open) return;
     active = e.pointerId;
+    keyboard = false;
     canvas.setPointerCapture(active);
+    canvas.focus({ preventScroll: true });
     g.down?.(point(e));
     draw();
   };
@@ -335,14 +427,17 @@ function Folio(config, create) {
     g.up?.(point(e));
     refresh();
   };
-  canvas.onpointercancel = () => {
+  function cancelGesture(e) {
+    if (active === null || (e && active !== e.pointerId)) return;
     active = null;
     g.cancel?.();
     refresh();
-  };
+  }
+  canvas.onlostpointercapture = canvas.onpointercancel = cancelGesture;
   function pause() {
     if (!g) return;
     active = null;
+    pressed = null;
     g.cancel?.();
     g.pause?.();
     prev = 0;
@@ -352,7 +447,7 @@ function Folio(config, create) {
   document.addEventListener('freeze', pause);
   document.addEventListener('visibilitychange', () => (document.hidden ? pause() : refresh()));
   window.addEventListener('blur', () => {
-    if (g?.pause) pause();
+    if (active !== null || g?.pause) pause();
   });
   modal.addEventListener('close', () => {
     if (!modal.open) {
@@ -363,17 +458,85 @@ function Folio(config, create) {
   window.addEventListener('boopland:languagechange', () => {
     id('intro').textContent = t('intro');
     refresh();
-    if (modal.open) show(mode);
+    if (modal.open) {
+      const expanded = modal.querySelector('.key-guide')?.open;
+      const focused = document.activeElement;
+      const action = focused?.dataset?.action;
+      const slot = [...modal.querySelectorAll('.grid button')].indexOf(focused);
+      const top = modal.scrollTop;
+      show(mode);
+      const guide = modal.querySelector('.key-guide');
+      if (guide && expanded) guide.open = true;
+      const target = slot >= 0
+        ? modal.querySelectorAll('.grid button')[slot]
+        : focused?.matches('summary')
+          ? guide?.querySelector('summary')
+          : [...modal.querySelectorAll('button')].find((b) => b.dataset.action === action);
+      modal.scrollTop = top;
+      target?.focus({ preventScroll: true });
+      if (target && !target.matches('[data-action="close"]'))
+        target.scrollIntoView({ block: 'nearest' });
+    }
   });
   window.addEventListener('keydown', (e) => {
-    if (modal.open || e.repeat) return;
-    if (g?.key?.(e.code)) {
+    if (!g || e.isComposing || e.keyCode === 229 || e.altKey || e.defaultPrevented) return;
+    if (e.target.closest?.('input,textarea,select,[contenteditable]')) return;
+    const code = e.code || e.key;
+    const confirm = code === 'Enter' || code === 'NumpadEnter' || code === 'Space';
+    if (modal.open) {
+      if (mode === 'levels' && direction(code) && !e.ctrlKey && !e.metaKey) {
+        const choices = Array.from(modal.querySelectorAll('.grid button'));
+        let i = choices.indexOf(document.activeElement);
+        if (i < 0) i = index;
+        else {
+          const [x, y] = direction(code);
+          i = (i + x + y * 4 + choices.length) % choices.length;
+        }
+        choices[i].focus({ preventScroll: true });
+        choices[i].scrollIntoView({ block: 'nearest' });
+        e.preventDefault();
+      }
+      if (e.repeat && confirm && e.target.closest?.('button')) e.preventDefault();
+      return;
+    }
+    if (active !== null) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        cancelGesture();
+      }
+      return;
+    }
+    const undo = code === 'KeyZ' && !e.shiftKey;
+    if ((e.ctrlKey || e.metaKey) && !undo) return;
+    if (e.repeat && !direction(code) && code !== 'BracketLeft' && code !== 'BracketRight') {
+      if (confirm || undo || code === 'KeyH') e.preventDefault();
+      return;
+    }
+    if (confirm && e.target.closest?.('a,button,summary')) return;
+    if (undo || code === 'KeyH') {
+      const action = undo ? 'undo' : 'hint';
+      if (toolbar.querySelector('[data-action="' + action + '"]:enabled')) {
+        e.preventDefault();
+        canvas.focus({ preventScroll: true });
+        keyboard = true;
+        activate(action);
+      }
+      return;
+    }
+    const digit = /^(Digit|Numpad)[0-9]$/.test(code) ? +code.slice(-1) : null;
+    if (g.key?.(code, { confirm, digit, fine: e.shiftKey, repeat: e.repeat })) {
       e.preventDefault();
+      keyboard = true;
+      canvas.focus({ preventScroll: true });
       refresh();
     }
   });
   const api = {
-    pref: (save.pref ??= {}),
+    pref: save.pref,
+    direction,
+    choose,
+    activate,
+    mark,
     c,
     t,
     ink,
@@ -417,9 +580,15 @@ function Folio(config, create) {
   // Mobile browsers can suppress click for a short interval after a swipe.
   // Commit on a stationary touch release, keeping native keyboard/mouse activation.
   let pressed = null,
-    recentTap = -Infinity;
+    handledPress = null;
   const toolbar = id('tools');
+  // An action may rebuild the toolbar before the browser delivers its
+  // compatibility click. Match the press even when painting takes a long time.
+  document.addEventListener('pointerdown', (e) => {
+    if (e.isPrimary) handledPress = null;
+  }, true);
   toolbar.addEventListener('pointerdown', (e) => {
+    if (active !== null) return;
     // A timed action must sample the frame the player actually saw at press time.
     if (
       e.isPrimary &&
@@ -429,35 +598,39 @@ function Folio(config, create) {
     ) {
       e.preventDefault();
       pressed = null;
+      handledPress = e.pointerId;
       e.target.click();
       return;
     }
     if (e.pointerType === 'touch' && e.isPrimary && e.target.matches('button:enabled'))
       pressed = { id: e.pointerId, x: e.clientX, y: e.clientY, button: e.target };
   });
-  toolbar.addEventListener('pointercancel', () => (pressed = null));
+  toolbar.addEventListener('pointercancel', (e) => {
+    if (pressed?.id === e.pointerId) pressed = null;
+  });
   toolbar.addEventListener('pointerup', (e) => {
     let p = pressed;
+    if (!p || p.id !== e.pointerId) return;
     pressed = null;
-    if (
-      !p ||
-      p.id !== e.pointerId ||
-      p.button !== e.target ||
-      Math.hypot(e.clientX - p.x, e.clientY - p.y) > 18
-    )
-      return;
-    recentTap = performance.now();
+    handledPress = e.pointerId;
+    if (p.button !== e.target || Math.hypot(e.clientX - p.x, e.clientY - p.y) > 18) return;
     p.button.click();
   });
   document.addEventListener(
     'click',
     (e) => {
+      if (active !== null && e.target.closest('button')) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        return;
+      }
       if (
         e.isTrusted &&
         e.detail &&
-        performance.now() - recentTap < 60 &&
-        (e.pointerType === 'touch' || e.sourceCapabilities?.firesTouchEvents)
+        handledPress !== null &&
+        (!e.pointerId || e.pointerId === handledPress || e.sourceCapabilities?.firesTouchEvents)
       ) {
+        handledPress = null;
         e.stopImmediatePropagation();
         e.preventDefault();
       }
@@ -482,7 +655,13 @@ function Folio(config, create) {
     id('levels').onclick = () => show('levels');
     if (config.drag) canvas.style.touchAction = 'none';
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-    reset(feed?.pick(levels.length) ?? save.index, save.data, save.finished);
+    canvas.tabIndex = 0;
+    canvas.setAttribute('role', 'application');
+    canvas.setAttribute('aria-describedby', 'note');
+    const initial = save.initial;
+    const start = feed?.pick(levels.length) ?? initial.index;
+    if (start === initial.index) reset(start, initial.data, initial.finished);
+    else visit(start);
     new ResizeObserver(resize).observe(id('stage'));
     window.addEventListener('resize', resize);
     resize();
@@ -492,6 +671,18 @@ function Folio(config, create) {
 }
 Folio.register = function (words) {
   const shared = {
+    boardKeys: ['键盘操作', 'Keyboard controls', 'キーボード操作', '키보드 조작', 'Commandes au clavier', 'Tastatursteuerung', 'Controles del teclado', 'Controles do teclado', 'Điều khiển bàn phím', 'Klavye kontrolleri', 'Kontrol papan ketik', '鍵盤操作', 'Управление с клавиатуры', 'Comandi da tastiera'],
+    chooseKey: ['移动选择框', 'Move the selection', '選択枠を移動', '선택 칸 이동', 'Déplacer la sélection', 'Auswahl bewegen', 'Mover la selección', 'Mover seleção', 'Di chuyển ô chọn', 'Seçimi taşı', 'Geser pilihan', '移動選取框', 'Перемещение курсора', 'Sposta la selezione'],
+    confirmKey: ['选中或确认', 'Select or confirm', '選択・決定', '선택 또는 확인', 'Sélectionner ou valider', 'Wählen oder bestätigen', 'Elegir o confirmar', 'Escolher ou confirmar', 'Chọn hoặc xác nhận', 'Seç veya onayla', 'Pilih atau konfirmasi', '選取或確認', 'Выбор или подтверждение', 'Seleziona o conferma'],
+    cancelKey: ['取消当前操作', 'Cancel action', '操作を取り消す', '현재 동작 취소', 'Annuler le geste', 'Aktion abbrechen', 'Cancelar acción', 'Cancelar ação', 'Hủy thao tác', 'İşlemi iptal et', 'Batalkan tindakan', '取消目前操作', 'Отменить действие', 'Annulla azione'],
+    adjustKey: ['按住微调', 'Hold for fine control', '長押しで微調整', '길게 눌러 미세 조정', 'Maintenir pour ajuster', 'Für Feinschritte halten', 'Mantén para ajustar', 'Segure para ajustar', 'Giữ để chỉnh chính xác', 'İnce ayar için basılı tut', 'Tahan untuk menyetel', '按住微調', 'Удерживай для точности', 'Tieni premuto per regolare'],
+    movePinKey: ['挪动转折点', 'Move the waypoint', '中継点を動かす', '경유점 이동', 'Déplacer le point de passage', 'Wegpunkt verschieben', 'Mover el punto de paso', 'Mover o ponto de passagem', 'Dời điểm rẽ', 'Dönüş noktasını taşı', 'Geser titik belok', '移動轉折點', 'Переместить точку поворота', 'Sposta la svolta'],
+    markKey: ['采用金色提示点', 'Use the gold hint point', '金色の目印に合わせる', '금색 힌트 지점 적용', 'Utiliser le repère doré', 'Goldenen Hinweis übernehmen', 'Usar la marca dorada', 'Usar a marca dourada', 'Áp dụng dấu gợi ý vàng', 'Altın ipucunu kullan', 'Gunakan tanda emas', '採用金色提示點', 'Принять золотую метку', 'Usa il punto dorato'],
+    iceKey: ['先选起点，再确认切线', 'Set the start, then confirm the cut', '始点を決めてから切断', '시작점을 정하고 자르기 확인', 'Fixer le départ puis valider la coupe', 'Startpunkt setzen und Schnitt bestätigen', 'Marca el inicio y confirma el corte', 'Marque o início e confirme o corte', 'Chọn điểm đầu rồi xác nhận đường cắt', 'Başlangıcı seç ve kesimi onayla', 'Tentukan titik awal lalu potong', '先選起點，再確認切線', 'Задай начало и подтверди разрез', 'Scegli l’inizio e conferma il taglio'],
+    aimKey: ['移动瞄准点', 'Move the target', '狙いを動かす', '조준점 이동', 'Déplacer la cible', 'Ziel bewegen', 'Mover la mira', 'Mover a mira', 'Di chuyển tâm ngắm', 'Hedefi taşı', 'Geser bidikan', '移動瞄準點', 'Перемещать прицел', 'Sposta il mirino'],
+    zoomKey: ['切换放大视图', 'Toggle magnification', '拡大表示を切り替える', '확대 보기 전환', 'Changer le zoom', 'Zoom umschalten', 'Cambiar el zoom', 'Alternar zoom', 'Bật hoặc tắt thu phóng', 'Yakınlaştırmayı değiştir', 'Alihkan pembesaran', '切換放大檢視', 'Изменить масштаб', 'Cambia zoom'],
+    drafts: ['带圆点的关卡可以继续玩', 'Resume levels marked with a dot', '点のあるステージは続きから遊べます', '점이 있는 단계는 이어 할 수 있어요', 'Reprends les niveaux marqués d’un point', 'Level mit Punkt fortsetzen', 'Retoma los niveles con un punto', 'Continue as fases com um ponto', 'Tiếp tục màn có dấu chấm', 'Noktalı bölümlere devam et', 'Lanjutkan level bertanda titik', '有圓點的關卡可以繼續玩', 'Точкой отмечены начатые уровни', 'Riprendi i livelli con il pallino'],
+    temporary: ['无法保存，进度仅在此页有效。', 'Saving unavailable. Progress lasts until you leave.', '保存できません。このページを離れると進行状況が消えます。', '저장할 수 없어요. 이 페이지를 떠나면 진행 상황이 사라져요.', 'Sauvegarde indisponible. Progression limitée à cette page.', 'Speichern nicht möglich. Fortschritt nur auf dieser Seite.', 'No se puede guardar. El progreso solo dura en esta página.', 'Não foi possível salvar. O progresso só vale nesta página.', 'Không thể lưu. Tiến trình chỉ có trên trang này.', 'Kayıt yapılamıyor. İlerleme bu sayfada kalır.', 'Gagal menyimpan. Progres hanya berlaku di halaman ini.', '無法儲存，進度僅在此頁有效。', 'Не удалось сохранить. Прогресс доступен только на этой странице.', 'Salvataggio non disponibile. I progressi restano solo in questa pagina.'],
     help: ['怎么玩', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "怎麼玩", "Как играть", "Come si gioca"],
     levels: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
@@ -534,12 +725,12 @@ Folio.register = function (words) {
       'Sackgasse. Geh einen Zug zurück.',
       'Sin salida. Deshaz un paso.',
       'Sem saída. Desfaça uma jogada.',
-      "Không có lối nào. Lùi một bước.",
-      "İçeri girmeye imkan yok. Bir hamle geri al.",
-      "Tidak ada jalan keluar. Mundur satu langkah.",
+      "Không đi tiếp được. Hãy hoàn tác một bước.",
+      "Yol kapalı. Bir hamle geri al.",
+      "Jalan buntu. Urungkan satu langkah.",
       "這條路走不通，撤回試試。",
-      "Нет выхода. Отмените ход.",
-      "Nessun passaggio. Annulla una mossa.",
+      "Тупик. Отмени последний ход.",
+      "Strada chiusa. Annulla l’ultima mossa.",
     ],
     more: [
       '还有机会，试试金色标记。',
@@ -550,12 +741,12 @@ Folio.register = function (words) {
       'Versuch die goldene Markierung.',
       'Prueba la marca dorada.',
       'Tente a marca dourada.',
-      "Thử dấu vàng đi.",
-      "Altın işareti dene.",
-      "Cobalah tanda emas.",
+      "Vẫn còn cơ hội! Thử chỗ đánh dấu vàng.",
+      "Hâlâ şansın var! Altın işareti dene.",
+      "Masih ada peluang! Coba tanda emas.",
       "還有機會，試試金色標記。",
-      "Попробуйте золотой знак.",
-      "Prova il marchio d'oro.",
+      "Ещё есть шанс! Попробуй золотую метку.",
+      "Puoi farcela! Prova il segno dorato.",
     ],
     result: ['结算', 'Result', '結果', '결과', 'Bilan', 'Ergebnis', 'Resultado', 'Resultado', "Kết quả", "Sonuç", "Hasil", "結算", "Итог", "Risultato"],
     play: ['开局', 'Play', '遊ぶ', '시작', 'Jouer', 'Spielen', 'Jugar', 'Jogar', "Chơi", "Oyna", "Main", "開局", "Играть", "Gioca"],
@@ -567,4 +758,93 @@ Folio.register = function (words) {
     ({ code }, i) => (all[code] = Object.fromEntries(rows.map(([key, values]) => [key, values[i]]))),
   );
   BooplandI18n.register(document.documentElement.dataset.i18nScope, all);
+};
+
+// Keep the current game in the original save shape. Only unfinished *other*
+// levels need extra space. Merely redrawing an old tab must not be a save.
+Folio.notebook = function ({ storage, key, count, max, carry, levels, accepts }) {
+  const scores = {}, pref = {};
+  let drafts = {}, seen, local, settings, failed = !storage;
+  const object = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const valid = (n) => Number.isInteger(n) && n >= 0 && n < count;
+  const copy = (v) => JSON.parse(JSON.stringify(v));
+  const better = (a, b) => !b || (max ? a.value > b.value : a.value < b.value);
+
+  // Score, previous attempt and other levels are separate records. An
+  // unreadable one must not prevent the rest of the notebook from opening.
+  const shape = {
+    list: (v, test) => Array.isArray(v) && v.every(test),
+    point: (p) => Array.isArray(p) && p.length >= 2 && p.every(Number.isFinite),
+    index: (i, size) => Number.isInteger(i) && i >= 0 && i < size,
+  };
+  function usable(i, data) {
+    return !!data && typeof data === 'object' && (!accepts || accepts(data, levels[i], shape));
+  }
+  function sync() {
+    let raw, other;
+    try {
+      raw = storage?.getItem(key);
+      if (raw == null || raw === seen) return;
+      other = JSON.parse(raw);
+    } catch {
+      return;
+    }
+    if (!object(other)) return;
+    seen = raw;
+    const next = {};
+    for (let i = 0; i < count; i++) {
+      const score = other.best?.[i];
+      if (Number.isFinite(score?.value) && score.value >= 0 && better(score, scores[i])) {
+        if (score.extra != null && !shape.list(score.extra, shape.point)) delete score.extra;
+        scores[i] = score;
+      }
+      const data = other.drafts?.[i];
+      if (i !== other.index && usable(i, data)) next[i] = data;
+    }
+    const index = valid(other.index) ? other.index : 0;
+    const data = valid(other.index) && usable(index, other.data) ? other.data : next[index] || null;
+    const result = other.finished;
+    const finished = data && data === other.data && typeof result?.win === 'boolean' &&
+      Number.isFinite(result.value) ? result : null;
+    if (other.draft !== false && !finished && data) next[index] = data;
+    if (finished && carry?.(data)) next[index] = carry(data);
+    drafts = next;
+    if (settings === undefined || settings === JSON.stringify(pref)) {
+      if (typeof other.pref?.hot === 'boolean') pref.hot = other.pref.hot;
+      settings = JSON.stringify(pref);
+    }
+    return { index, data, finished };
+  }
+  const initial = sync() || { index: 0 };
+  function persist(index, data, finished, resumable) {
+    const state = JSON.stringify([index, data, finished, resumable]);
+    if (local === state && settings === JSON.stringify(pref)) return;
+    sync();
+    local = state;
+    settings = JSON.stringify(pref);
+    delete drafts[index];
+    const page = { pref, best: scores, index, data, finished, draft: resumable, drafts };
+    try {
+      if (storage) {
+        const raw = JSON.stringify(page);
+        if (seen !== raw) storage.setItem(key, raw);
+        seen = raw;
+        failed = false;
+      }
+    } catch {
+      failed = true;
+    }
+    if (resumable) drafts[index] = copy(data);
+    else if (finished && carry?.(data)) drafts[index] = copy(carry(data));
+  }
+  return {
+    initial, pref, best: scores, sync, persist,
+    get failed() { return failed; },
+    has: (n) => !!drafts[n],
+    resume(n) {
+      sync();
+      return drafts[n] ? copy(drafts[n]) : null;
+    },
+    select() { local = undefined; },
+  };
 };

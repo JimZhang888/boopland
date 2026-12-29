@@ -9,11 +9,18 @@
  const fresh=i=>({left:ids(levels[i]),used:0,star:false});
  const newGame=(course=0)=>({left:ids(classic),rolls:[],course});
  const state={index:0,ten:false,medals:levels.map(()=>0),best:0,sound:true,challenge:fresh(0),game:newGame()};
- function save(){try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(state))}catch{}}
+ if(!window.BooplandProgress||!window.BooplandBook)return;
+ let unsaved=false;
+ const book=window.BooplandBook({groups:[['index','challenge'],['game']],records:{medals:'max'},merge(next,other){
+   if(integer(other.best,300))next.best=Math.max(next.best,other.best);
+ }});
+ function save(setting){try{book.setItem(key,JSON.stringify(state),setting);unsaved=false}catch{unsaved=true}}
  function integer(n,max){return Number.isInteger(n)&&n>=0&&n<=max}
  function validPins(data,l){return Array.isArray(data?.left)&&new Set(data.left).size===data.left.length&&data.left.every(i=>integer(i,l.pins.length-1))}
+ function readLanes(){
+ if(unsaved)return;
  try{
-   const r=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
+   const r=JSON.parse(book.getItem(key));
    if(r){
      if(integer(r.best,300))state.best=r.best;
      if(Array.isArray(r.medals))state.medals=levels.map((_,i)=>integer(r.medals[i],2)?r.medals[i]:0);
@@ -33,7 +40,9 @@
        }
      }
    }
- }catch{}
+ }catch{unsaved=true}
+ }
+ readLanes();
  let lane=classicLane(state.game);
  if (window.BooplandFeed) {
     state.index = window.BooplandFeed.pick(levels.length);
@@ -80,6 +89,7 @@
  function label(el,name){el.setAttribute('aria-label',name);el.title=name}
  function focusLane(){field.focus({preventScroll:true})}
  function hud(){
+   schedule();
    let l=level(),a=data(),ten=state.ten,sc=score(state.game.rolls);
    const wind=ten&&!sc.done?l.wind:null;
    const breeze=wind?t(wind.early?'earlyWind':'lateWind')+' '+(wind.force>0?'→':'←').repeat(Math.abs(wind.force)):'';
@@ -119,6 +129,7 @@
  function switchMode(ten){
    if(flight)return;
    if(state.ten!==ten){
+     readLanes();lane=classicLane(state.game);
      state.ten=ten;clearAim();record=false;ghost=null;message='';bend=0;save();hud();draw();
      if(done())open('result');else focusLane()
    }else open(ten?'score':'levels')
@@ -136,7 +147,7 @@
  function node(tag,parent,txt='',cls=''){
    let e=document.createElement(tag);e.textContent=txt;e.className=cls;parent.append(e);return e
  }
- function close(){panel='';dialog.close();prev=0}
+ function close(){panel='';dialog.close();prev=0;schedule()}
  function open(name){
    if(flight)return;
    panel=name;clearAim();hud();
@@ -155,6 +166,10 @@
    }else if(name==='restart'){
      action('cancel',()=>{});action('reset',()=>reset(),true)
    }else if(name==='levels'){
+     try{
+       const latest=JSON.parse(book.getItem(key))?.medals;
+       state.medals=state.medals.map((v,i)=>integer(latest?.[i],2)?Math.max(v,latest[i]):v);
+     }catch{}
      node('p',content,'✓ '+state.medals.filter(Boolean).length+' / 24　★ '+state.medals.filter(x=>x===2).length+' / 24');
      let grid=node('div',content,'','grid');
      state.medals.forEach((m,i)=>{
@@ -212,7 +227,7 @@
  $('ten').onclick=()=>switchMode(true);$('puzzle').onclick=()=>switchMode(false);
  $('help').onclick=()=>open('help');$('status').onclick=()=>open(state.ten?'score':'levels');
  $('audio').onclick=()=>{
-   state.sound=!state.sound;unlock();tone(720);save();hud()
+   state.sound=!state.sound;unlock();tone(720);save('sound');hud()
  };
  $('reset').onclick=()=>state.ten&&state.game.rolls.length&&!done()?open('restart'):reset();
  for(let value of [-100,-50,0,50,100]){
@@ -242,7 +257,7 @@
    if(flight||drag||e.button!==0||panel)return;
    if(done())return open('result');
    unlock();field.setPointerCapture(e.pointerId);
-   drag={x:e.clientX,y:e.clientY,id:e.pointerId};guide=null;
+   drag={x:e.clientX,y:e.clientY,id:e.pointerId};guide=null;schedule();
  };
  field.onpointermove=move;
  field.onpointerup=e=>{
@@ -440,25 +455,32 @@
      }
    }
  }
+ function schedule(){
+   if(!raf&&!panel&&!document.hidden)raf=requestAnimationFrame(loop)
+ }
  function loop(now){
+   raf=0;
+   if(panel||document.hidden)return;
    const dt=prev?Math.min(.06,(now-prev)/1000):0;
-   if(!panel&&(flight||!prev||now-prev>=(reduce.matches?125:32))){
+   if(flight||reduce.matches||!prev||now-prev>=32){
      prev=now;time+=dt;
      if(flight)update(dt);
      draw()
    }
-   raf=requestAnimationFrame(loop)
+   if(flight||!reduce.matches)schedule();else prev=0
  }
+ reduce.addEventListener('change',schedule);
  document.addEventListener('visibilitychange',()=>{
-   cancelAnimationFrame(raf);prev=0;
+   cancelAnimationFrame(raf);raf=0;prev=0;
    if(document.hidden){if(drag)cancel();audio?.suspend()}
-   else {if(audio&&state.sound)audio.resume();raf=requestAnimationFrame(loop)}
+   else {if(audio&&state.sound)audio.resume();schedule()}
  });
  window.addEventListener('boopland:languagechange',()=>{
    if(flight?.announced&&flight.call)message=feedback(flight);
    hud();if(panel)open(panel);size()
  });
- hud();size();new ResizeObserver(size).observe(field);
+ // The safe insets can settle after rotation, with no further canvas resize.
+ // The main content box tracks the space between the header and footer.
+ hud();size();new ResizeObserver(size).observe(field.closest('main'));
  if(done())open('result');
- raf=requestAnimationFrame(loop)
 })();

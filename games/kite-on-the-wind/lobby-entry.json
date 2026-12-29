@@ -1,6 +1,6 @@
 {
   "title": "追风纸鸢",
-  "description": "收放风筝线，借阵风带燕子纸鸢穿过三道高低不同的风标。",
+  "description": "收放线借风闯过 18 条航线，集齐四款纸鸢，串起俯冲与翻转。",
   "category": "动作",
   "path": "./games/kite-on-the-wind/index.html",
   "cover": "./games/kite-on-the-wind/cover-art-v2.webp",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "追风纸鸢",
-      "description": "收放风筝线，借阵风带燕子纸鸢穿过三道高低不同的风标。"
+      "description": "收放线借风闯过 18 条航线，集齐四款纸鸢，串起俯冲与翻转。"
     },
     "en": {
       "title": "Kite on the Wind",
-      "description": "Fly a swallow kite through three wind gates. Reel in for lift and ease the line as gusts build."
+      "description": "Work the line through 18 routes, collect four kites and chain dives and rolls between the flags."
     },
     "ja": {
       "title": "風追い凧",
-      "description": "糸を引いたり緩めたりしながら、ツバメ凧を風に乗せて高さの異なる三つの風門をくぐろう。"
+      "description": "糸を操って18コースに挑戦。4種類の凧を集め、急降下や回転をつなごう。"
     },
     "ko": {
       "title": "바람을 타는 연",
-      "description": "실을 감고 풀어 제비연을 띄우고, 돌풍을 타고 높이가 다른 세 관문을 통과하세요."
+      "description": "실을 감고 풀며 18개 코스를 날아보세요. 연 4종을 모으고 급강하와 회전을 이어 보세요."
     },
     "fr": {
       "title": "Au fil du vent",
-      "description": "Jouez avec la tension du fil et les rafales pour guider un cerf-volant hirondelle entre trois paires de fanions."
+      "description": "Jouez du fil sur 18 parcours, collectionnez quatre cerfs-volants et enchaînez piqués et vrilles."
     },
     "de": {
       "title": "Drachen im Wind",
-      "description": "Führe einen Schwalbendrachen mit geschicktem Leinenzug durch drei verschieden hohe Windtore."
+      "description": "Sammle vier Drachen und verbinde auf 18 Routen Sturzflüge und Rollen."
     },
     "es": {
       "title": "Cometa al viento",
-      "description": "Regula el hilo y aprovecha las ráfagas para guiar tu cometa golondrina por tres puertas a distinta altura."
+      "description": "Ajusta el hilo en 18 rutas, reúne cuatro cometas y encadena picados y giros entre banderas."
     },
     "pt-BR": {
       "title": "Pipa ao vento",
-      "description": "Controle a linha e aproveite as rajadas para levar uma pipa de andorinha por três portais em alturas diferentes."
+      "description": "Controle a linha em 18 rotas, colecione quatro pipas e combine mergulhos e giros entre as bandeiras."
     },
     "vi": {
       "title": "Diều đuổi gió",
-      "description": "Đi theo đường 18 đường, thu thập 4 con diều và lặn và lăn giữa các lá cờ."
+      "description": "Thu dây, thả dây và đón gió qua 18 hành trình. Sưu tầm bốn cánh diều rồi nối những cú bổ nhào và lộn vòng."
     },
     "tr": {
       "title": "Rüzgârda uçurtma",
-      "description": "18 rota boyunca çizgiyi çalıştırın, dört uçurtma toplayın ve bayraklar arasında zincir atlayın ve dönün."
+      "description": "İpi sarıp salarak rüzgârla 18 rotayı aş. Dört uçurtmayı da topla, dalışları ve taklaları art arda yap."
     },
     "id": {
       "title": "Layang-layang Angin",
-      "description": "Jalankan garis melalui 18 rute, mengumpulkan empat layang-layang dan rantai menyelam dan gulung antara bendera."
+      "description": "Tarik dan ulur benang untuk mengikuti angin di 18 rute. Kumpulkan empat layang-layang dan rangkai gerakan menukik serta berputar."
     },
     "zh-TW": {
       "title": "追風紙鳶",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Воздушный змей",
-      "description": "Работа линии через 18 маршрутов, собрать четыре воздушных змей и цепь ныряет и рулеток между флагами."
+      "description": "Натягивайте и отпускайте леер, чтобы поймать ветер на 18 маршрутах. Соберите четырёх воздушных змеев и соединяйте пикирования с переворотами."
     },
     "it": {
       "title": "Aquilone al vento",
-      "description": "Lavora la linea attraverso 18 percorsi, raccogli quattro aquiloni e tuffi a catena e rotoli tra le bandiere."
+      "description": "Avvolgi e rilascia il filo per sfruttare il vento su 18 percorsi. Colleziona quattro aquiloni e concatena picchiate e capovolte."
     }
   }
 }

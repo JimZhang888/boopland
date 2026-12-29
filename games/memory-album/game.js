@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const $ = id => document.getElementById(id);
   const E = window.AlbumEngine, art = window.AlbumArt;
   const t = (key, values) => BooplandI18n.t('memoryAlbum.' + key, values);
@@ -15,16 +16,18 @@
   const newFree = n => 'f'+n+'-'+(1+Math.floor(Math.random()*4294967295));
   const page = g => g.key[0]==='p' ? Number(g.key.slice(1)) : -1;
   const recordKey = g => g.key[0]==='f' ? 'f'+g.count : g.key;
-  let memoryOnly = false;
+  let memoryOnly = false, published;
   const album = { best:{}, stars:{}, found:[], favorite:null };
   function load() {
     let data;
-    try {
-      for (const n of E.sizes) {
-        const v = Number((window.BooplandFeed?.storage ?? localStorage).getItem(oldKey(n)));
+    for (const n of E.sizes) {
+      try {
+        const v = Number(pageStorage().getItem(oldKey(n)));
         if (validScore(v,n*2) && !(v%2)) album.best['f'+n] = v;
-      }
-      const raw = (window.BooplandFeed?.storage ?? localStorage).getItem(saveKey);
+      } catch { memoryOnly = true; }
+    }
+    try {
+      const raw = published = pageStorage().getItem(saveKey);
       if (raw && raw.length < 100000) {
         try { data = JSON.parse(raw); } catch { return; }
       }
@@ -40,15 +43,43 @@
       const s = data.stars?.[k];
       album.stars[k] = [1,2,3].includes(s) && (s!==3 || v<=g.par) ? s : 1;
     }
-    return E.restore(data.round);
+    const saved = E.restore(data.round);
+    // Preserve the actual layout of each turn, even if the screen rotated.
+    if (saved && Array.isArray(data.round.columns)) saved.turns.forEach((turn,i)=>{
+      const n = data.round.columns[i];
+      if (Number.isInteger(n) && n>=2 && n<=8 && saved.deck.length%n===0) turn.columns = n;
+    });
+    return saved;
   }
   function persist() {
     try {
       const days = Object.keys(album.best).filter(k=>k.startsWith('d')).sort().reverse();
       for (const k of days.slice(60)) { delete album.best[k]; delete album.stars[k]; }
-      const round = game.log.length<=4096 ? {key:game.key,log:game.log} : null;
-      (window.BooplandFeed?.storage ?? localStorage).setItem(saveKey,JSON.stringify({version:2,...album,round}));
-      if (game.done && game.key[0]==='f') (window.BooplandFeed?.storage ?? localStorage).setItem(oldKey(game.count),album.best[recordKey(game)]);
+      const round = game.log.length<=4096 ? {key:game.key,log:game.log,columns:game.turns.map(turn=>turn.columns)} : null;
+      const raw=pageStorage().getItem(saveKey);
+      let other;
+      if(raw && raw!==published && raw.length<100000){
+        try { other=JSON.parse(raw); } catch {}
+      }
+      const today='d'+E.day();
+      const keep=other?.version===2 && other.round?.key===today && game.key[0]==='d' && game.key!==today;
+      if(keep){
+        if(Array.isArray(other.found))album.found=E.ids.filter(id=>other.found.includes(id)||album.found.includes(id));
+        if(album.found.includes(other.favorite))album.favorite=other.favorite;
+        const score=other.best?.[today], stars=other.stars?.[today];
+        if(score){
+          const daily=E.create(today);
+          if(validScore(score,daily.deck.length) && (daily.size!==2 || !(score%2))){
+            album.best[today]=Math.min(album.best[today]||Infinity,score);
+            if([1,2,3].includes(stars))album.stars[today]=Math.max(album.stars[today]||0,stars);
+          }
+        }
+      }
+      const result=JSON.stringify({version:2,...album,round:keep?other.round:round});
+      if(result!==raw)pageStorage().setItem(saveKey,result);
+      if(!keep)published=result;
+      if (game.done && game.key[0]==='f') pageStorage().setItem(oldKey(game.count),album.best[recordKey(game)]);
+      memoryOnly = false;
     } catch { memoryOnly = true; }
   }
   let game = load() || E.create(window.BooplandFeed ? 'p' + window.BooplandFeed.pick(E.pages.length) : newFree(6));
@@ -471,6 +502,10 @@
     requestAnimationFrame(()=>{bar.scrollLeft=step*48-bar.clientWidth/2+24;});
   }
   function paintPanel() {
+    const updating = dialog.open && dialog.dataset.panel===panel;
+    const focused = updating ? [...footer.children].indexOf(document.activeElement) : -1;
+    const onTurn = updating && document.activeElement?.closest('.timeline');
+    const scroll = updating ? content.scrollTop : 0;
     dialog.dataset.panel=panel;
     $('rules-title').textContent = panel==='help' ? t('help') : panel==='page' ? chapter(selected) : tr(panel);
     content.replaceChildren();
@@ -501,6 +536,7 @@
       content.append(strip(game.subject,tr(game.rule)+'\n'+ruleText(game)));
       if (game.size===2) content.append(part('p','',t('instructions')));
       content.append(part('p','',tr('aids')),part('p','',tr('medals')),part('p','',t('scoring')));
+      if (!memoryOnly) content.append(part('p','',window.BooplandFeed?.saveNote ?? t('localRecord')));
     }
     if (panel==='restart') {
       content.append(part('p','',tr('warn')));
@@ -515,6 +551,12 @@
     if (panel==='review') review();
     if (memoryOnly) content.prepend(part('p','no',tr('session')));
     if (!footer.childElementCount) footer.append(action(t('close'),closePanel,'new-game primary'));
+    if (onTurn) content.querySelector('.timeline [aria-pressed="true"]')?.focus({preventScroll:true});
+    if (focused>=0) {
+      const target=footer.children[focused];
+      (target?.disabled ? footer.querySelector('button:enabled') : target)?.focus({preventScroll:true});
+    }
+    if (updating) content.scrollTop=scroll;
   }
 
   board.addEventListener('click',e=>{
@@ -522,6 +564,7 @@
     if (b) act(+b.dataset.index);
   });
   board.addEventListener('keydown',e=>{
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
     const cols=Number(board.style.getPropertyValue('--columns'));
     const steps={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols};
     if (!Object.hasOwn(steps,e.key) || !e.target.matches('button.photo')) return;
@@ -544,6 +587,10 @@
   $('close').onclick=closePanel;
   dialog.oncancel=e=>{e.preventDefault();closePanel();};
   document.querySelector('.portrait').addEventListener('animationend',()=>document.querySelector('.portrait').classList.remove('snap'));
+  window.BooplandDay?.onChange(() => {
+    $('daily').classList.toggle('stamped',!!album.best['d'+E.day()]);
+    if(panel==='daily')paintPanel();
+  });
   window.addEventListener('boopland:languagechange',()=>{refresh();fitBoard();if(panel)paintPanel();});
   document.addEventListener('visibilitychange',()=>{
     if (document.hidden && !panel && game.log.length && !finished()) openPanel('pause');

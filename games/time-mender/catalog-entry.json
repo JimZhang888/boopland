@@ -13,11 +13,11 @@
     "de": {"title":"Zeitwerkstatt","description":"Lass Bäume wachsen und dreh für kaputte Brücken die Zeit zurück. So findet der Rote Panda heim."},
     "es": {"title":"Repara el tiempo","description":"Haz crecer árboles y rebobina los puentes rotos para llevar al panda rojo a casa."},
     "pt-BR": {"title":"Conserte o tempo","description":"Faça as árvores crescerem e volte no tempo para reparar pontes e levar o panda-vermelho para casa."},
-    "vi": {"title":"Thợ sửa thời gian","description":"Trồng cây và quay lại những cây cầu bị hư để dẫn đường cho con gấu trúc đỏ về nhà, từng con một."},
-    "tr": {"title":"Zaman tamircisi","description":"Kırmızı pandayı eve götürmek için ağaçlar yetiştirip kırık köprüleri geri çevir, bir anda bir çivi."},
-    "id": {"title":"Teknisi Waktu","description":"Menumbuhkan pohon dan menggulung jembatan rusak untuk memandu pulang panda merah, satu kutu pada satu waktu."},
+    "vi": {"title":"Thợ sửa thời gian","description":"Vặn đồng hồ quả quýt cho cây lớn và cầu gãy nối lại. Cùng gấu trúc đỏ về nhà theo từng nhịp."},
+    "tr": {"title":"Zaman tamircisi","description":"Cep saatini çevirip ağaçları büyüt ve yıkılan köprüleri onar. Kırmızı pandayı her adımda eve biraz daha yaklaştır."},
+    "id": {"title":"Teknisi Waktu","description":"Putar jam saku untuk menumbuhkan pohon dan memperbaiki jembatan. Pandu panda merah pulang selangkah demi selangkah."},
     "zh-TW": {"title":"時間修理師","description":"撥動懷錶催樹長高、讓斷橋復原，陪小熊貓踏準每一拍回家。"},
-    "ru": {"title":"Мастер времени","description":"Растут деревья и перематывать сломанные мосты, чтобы направлять красную панду домой, один клещ в то время."},
-    "it": {"title":"Ripara il tempo","description":"Fai crescere alberi e riavvolgi ponti rotti per guidare un panda rosso a casa, una zecca alla volta."}
+    "ru": {"title":"Мастер времени","description":"Поверни карманные часы, чтобы вырастить дерево или восстановить мост. Проводи красную панду домой в такт часам."},
+    "it": {"title":"Ripara il tempo","description":"Gira l’orologio da tasca per far crescere gli alberi e ricostruire i ponti. Guida il panda rosso a casa un tic alla volta."}
   }
 }

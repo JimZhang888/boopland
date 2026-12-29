@@ -35,15 +35,15 @@
     },
     "vi": {
       "title": "Bài ô trống",
-      "description": "Đổi lá bài với bốn ô trống. Ba lần giao dịch, thử thách, gợi ý, hủy và tiến trình lưu trữ."
+      "description": "Dùng bốn ô trống để sắp các lá bài ngửa trong ba thử thách. Bạn có thể chọn mã ván, xem gợi ý, hoàn tác và chơi tiếp ván đã lưu."
     },
     "tr": {
       "title": "Serbest hücre",
-      "description": "Dört boş hücre ile yüzleri yukarıya doğru olan kartları çöz. Üç anlaşma, zorluklar, ipuçları, geri alma ve kaydedilmiş ilerleme."
+      "description": "Dört boş hücreyle açık kartları sırala ve üç oyunu tamamla. Oyun numarası seçebilir, ipucu alabilir, hamleleri geri alıp daha sonra devam edebilirsin."
     },
     "id": {
       "title": "Sel Bebas",
-      "description": "Ungkapkan kartu yang berbentuk terbuka dengan empat sel bebas. Tiga kesepakatan, tantangan yang ditanam, petunjuk, membatalkan dan menyimpan kemajuan."
+      "description": "Gunakan empat sel kosong untuk menyusun kartu terbuka dalam tiga tantangan. Pilih nomor permainan, minta petunjuk, batalkan langkah dan lanjutkan gim tersimpan."
     },
     "zh-TW": {
       "title": "空當接龍",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Свободная ячейка",
-      "description": "Развязать карты лицом вверх с четырьмя свободными клетками. Три сделки, семена вызовы, подсказки, отменить и сохраненный прогресс."
+      "description": "Раскладывайте открытые карты с помощью четырёх свободных ячеек. Пройдите три задачи, выберите расклад по номеру, пользуйтесь подсказками, отменой и сохранением."
     },
     "it": {
       "title": "Celle libere",
-      "description": "Districare le carte scoperte con quattro celle libere. Tre trattative, sfide, suggerimenti, annullare e salvare i progressi."
+      "description": "Usa quattro celle libere per riordinare le carte scoperte in tre sfide. Scegli il numero della partita, chiedi aiuto, annulla mosse e riprendi da dove eri rimasto."
     }
   },
   "cover": "./games/freecell/cover-art-v2.webp"

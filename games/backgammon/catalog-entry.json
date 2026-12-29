@@ -1,49 +1,49 @@
 {
   "title": "纸间双陆棋",
-  "description": "掷骰、打吃、回家与收子，在纸上和铅笔对手展开五分赛。",
+  "description": "和三档铅笔对手争夺五分，推演打吃概率，挑战 12 道残局，逐局复盘。",
   "path": "./games/backgammon/index.html",
   "category": "棋牌",
   "color": "#fdedd4",
   "locales": {
     "en": {
       "title": "Paper Backgammon",
-      "description": "Roll, hit, race home and bear off against Pencil in a match to five."
+      "description": "Race Pencil to five on three difficulty levels. Check hit odds, solve 12 puzzles and replay each game."
     },
     "ja": {
       "title": "紙のバックギャモン",
-      "description": "サイコロを振り、ヒットし、駒をホームへ。えんぴつと5点先取の対局。"
+      "description": "3段階のえんぴつと5点先取の対局。ヒット確率を調べ、12問の練習と棋譜の振り返りを楽しもう。"
     },
     "ko": {
       "title": "종이 백개먼",
-      "description": "주사위를 굴려 잡고, 홈으로 돌아와 말을 반출하세요. 연필과 5점 매치를 즐겨요."
+      "description": "세 난이도의 연필과 5점 승부를 펼쳐요. 잡기 확률을 확인하고 12개 문제에 도전한 뒤 대국을 복기하세요."
     },
     "fr": {
       "title": "Backgammon de papier",
-      "description": "Lancez les dés, frappez et sortez vos pions face à Crayon, dans un match en cinq points."
+      "description": "Visez cinq points face à Crayon sur trois niveaux. Estimez les frappes, relevez 12 défis et revoyez vos parties."
     },
     "de": {
       "title": "Papier-Backgammon",
-      "description": "Würfeln, schlagen, heimziehen und auswürfeln: Spiele gegen Bleistift bis fünf Punkte."
+      "description": "Spiele bis fünf gegen Bleistift in drei Stufen. Prüfe Schlagchancen, löse 12 Aufgaben und sieh dir Partien erneut an."
     },
     "es": {
       "title": "Backgammon de papel",
-      "description": "Tira, captura, vuelve a casa y saca tus fichas contra Lápiz en un encuentro a cinco puntos."
+      "description": "Juega a cinco puntos contra Lápiz en tres niveles. Consulta las probabilidades de captura, resuelve 12 retos y repasa tus partidas."
     },
     "pt-BR": {
       "title": "Gamão de papel",
-      "description": "Lance, capture, volte para casa e retire as peças contra Lápis em uma disputa até cinco."
+      "description": "Dispute cinco pontos contra Lápis em três níveis. Veja as chances de captura, resolva 12 desafios e reveja as partidas."
     },
     "vi": {
       "title": "Cờ thỏ cáo",
-      "description": "Race Pencil đến năm trên ba mức độ khó khăn. Kiểm tra xác suất trúng, giải 12 câu đố và chơi lại mỗi ván."
+      "description": "Đấu với Bút chì ở ba mức khó và giành 5 điểm trước. Xem xác suất ăn quân, giải 12 thế cờ và xem lại từng ván."
     },
     "tr": {
       "title": "Kâğıt tavla",
-      "description": "Yarış Pencil beş üç zorluk seviyesinde. Hit şansını kontrol et, 12 puzzle çöz ve her oyunu tekrar oyna."
+      "description": "Üç zorlukta Kalem’e karşı 5 puana ilk ulaşan ol. Pul kırma olasılıklarını incele, 12 oyun sonunu çöz ve oyunlarını yeniden izle."
     },
     "id": {
       "title": "Tavli Kertas",
-      "description": "Race Pencil ke lima pada tiga tingkat kesulitan. Periksa peluang, selesaikan 12 teka-teki dan mainkan kembali setiap permainan."
+      "description": "Kalahkan Pensil dalam laga 5 poin dengan tiga tingkat kesulitan. Tinjau peluang menangkap bidak, pecahkan 12 soal akhir, dan lihat kembali tiap gim."
     },
     "zh-TW": {
       "title": "紙間雙陸棋",
@@ -51,11 +51,11 @@
     },
     "ru": {
       "title": "Нарды на бумаге",
-      "description": "Гонка карандаш до пяти на трех уровнях сложности. Проверьте шансы на попадание, решите 12 головоломок и повторите каждую игру."
+      "description": "Сыграйте с Карандашом до 5 очков на одном из трёх уровней. Оценивайте шансы на взятие, решайте 12 задач и разбирайте партии."
     },
     "it": {
       "title": "Backgammon di carta",
-      "description": "Matita di gara a cinque su tre livelli di difficoltà. Controlla le probabilità di colpire, risolvere 12 enigmi e rigiocare ogni partita."
+      "description": "Sfida Matita in un match a 5 punti su tre livelli. Valuta le probabilità di cattura, risolvi 12 finali e rivedi le partite."
     }
   },
   "cover": "./games/backgammon/cover-art-v2.webp"

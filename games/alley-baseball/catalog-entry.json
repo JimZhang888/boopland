@@ -13,11 +13,11 @@
     "de": {"title": "Hofbaseball", "description": "Schlag zu, wenn die Ringe sich decken. Spiele gegen sechs Werfer und versuche einen Homerun oder eine weitere Base."},
     "es": {"title": "Béisbol de barrio", "description": "Batea al coincidir los aros. Enfréntate a seis lanzadores y busca el jonrón o arriesga una base más."},
     "pt-BR": {"title": "Beisebol de rua", "description": "Rebata quando os anéis se juntarem. Enfrente seis arremessadores e tente um home run ou arrisque uma base extra."},
-    "vi": {"title":"Bóng chày đầu ngõ","description":"Đóng lại khi vòng tròn gặp nhau. Đối mặt với sáu tay đấm, dọn dẹp hàng rào hoặc mạo hiểm thêm một điểm để ghi bàn."},
-    "tr": {"title":"Sokak beyzbolu","description":"Yüzükler bir araya geldiğinde sallanır. Altı atıcıyla karşılaş, çitleri temizle ya da skor için ekstra bir baz riskini al."},
-    "id": {"title":"Bisbol Gang","description":"Bergoyang saat cincin bertemu. Berhadapan dengan enam pemain, bersihkan pagar atau risiko base tambahan untuk mencetak gol."},
+    "vi": {"title":"Bóng chày đầu ngõ","description":"Vung gậy khi hai vòng khớp, bỏ qua bóng ngoài khung. Gặp 6 người ném, đánh home run hoặc ghi điểm bằng những cú đánh an toàn và cướp chốt."},
+    "tr": {"title":"Sokak beyzbolu","description":"Halkalar örtüşünce vur, dışarı giden topu bırak. 6 atıcıya karşı sayı turu yap ya da isabet ve kale çalarak sayı kazan."},
+    "id": {"title":"Bisbol Gang","description":"Ayunkan pemukul saat lingkaran berimpit dan biarkan bola di luar zona. Hadapi 6 pelempar dan cetak angka lewat home run, pukulan aman atau mencuri base."},
     "zh-TW": {"title":"巷口棒球社","description":"圈合攏時揮棒，放過壞球。挑戰六位投手，衝全壘打，或靠安打和搶壘得分。"},
-    "ru": {"title":"Бейсбол во дворе","description":"Скаттер, как кольца встречаются. Стойте перед шестью питчерами, очищайте забор или рискуйте дополнительной базой, чтобы забить."},
-    "it": {"title":"Baseball nel vicolo","description":"Oscillare come gli anelli si incontrano. Affronta sei lanciatori, elimina la recinzione o rischia una base in più per segnare."}
+    "ru": {"title":"Бейсбол во дворе","description":"Бей, когда кольца совпадут, а болы пропускай. Сыграй против 6 питчеров, выбей хоум-ран или набери очки хитами и кражей баз."},
+    "it": {"title":"Baseball nel vicolo","description":"Batti quando i cerchi coincidono e lascia i lanci fuori zona. Sfida 6 lanciatori e segna con fuoricampo, valide e basi rubate."}
   }
 }

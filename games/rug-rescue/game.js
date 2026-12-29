@@ -1,5 +1,21 @@
 (() => {
   'use strict';
+  const localProgress = window.BooplandProgress({
+    merge(next, other, before) {
+      if (!Array.isArray(other.book)) return;
+      next.book.forEach((rug, i) => {
+        const prior=restoreRug(other.book[i]);
+        if (!prior) return;
+        const done=prior.washes;
+        if (JSON.stringify(rug)===JSON.stringify(before.book?.[i])) next.book[i]=prior;
+        else if (done>rug.washes) {
+          // Keep the last completed rug until the player starts another wash.
+          if (prior.stage === 3 && !rug.strokes.length && rug.stage === 0) next.book[i] = prior;
+          else rug.washes = done;
+        }
+      });
+    }
+  });
   const $=id=>document.getElementById(id), board=$('board'), rug=$('rug'), hand=$('hand');
   const g=rug.getContext('2d'), f=hand.getContext('2d'), fx=Loom.paint(f);
   const io=window.BooplandI18n, feed=window.BooplandFeed, t=(k,v)=>io.t('rug-rescue.'+k,v);
@@ -8,17 +24,22 @@
   const tiles=Array.from(document.querySelectorAll('#steps li'));
   const meter=document.querySelector('progress'), dialog=document.querySelector('dialog');
   const create=()=>({stage:0, strokes:[],seed:Math.floor(Math.random()*4294967296),washes:0,percent:0});
+  function restoreRug(r) {
+    if(!r || ![0,1,2,3].includes(r.stage) || !Number.isInteger(r.seed) ||
+       !Number.isSafeInteger(r.washes) || r.washes<0 || (r.stage===3 && !r.washes))return null;
+    if(!Array.isArray(r.strokes) || !r.strokes.every(s=>s===null || (Array.isArray(s) && s.length===3 &&
+       s.every(Number.isFinite) && Math.abs(s[0])<=600 && Math.abs(s[1])<=600))) {
+      // Keep completed washes even when the current brush history is damaged.
+      return {stage:r.stage, strokes:[], seed:r.seed, washes:r.washes, percent:0};
+    }
+    return r;
+  }
   let storage, book=Array.from({length:size},create), index=0;
   try {
-    storage=feed?.storage??localStorage;
+    storage=feed?.storage??localProgress;
     const old=JSON.parse(storage.getItem(key));
-    if (Array.isArray(old?.book) && old.book.length===size) {
-      book=book.map((fresh,i)=>{
-        const r=old.book[i];
-        if(!r||![0,1,2,3].includes(r.stage)||!Number.isInteger(r.seed)||!Number.isInteger(r.washes)||
-           !Array.isArray(r.strokes)||!r.strokes.every(s=>s===null||(Array.isArray(s)&&s.length===3&&s.every(Number.isFinite)&&Math.abs(s[0])<=600&&Math.abs(s[1])<=600)))return fresh;
-        return r;
-      });
+    if (Array.isArray(old?.book)) {
+      book=book.map((fresh,i)=>restoreRug(old.book[i])??fresh);
       if(book[old.index]&&Number.isInteger(old.index))index=old.index;
     }
   } catch { /* Keep this album in memory if storage is blocked. */ }
@@ -412,7 +433,7 @@
   }
   function renderAlbum(){
     $('collection').replaceChildren();
-    $('note').textContent=feed?.saveNote??'';
+    $('note').textContent=(feed??window.BooplandStorage)?.saveNote??'';
     book.forEach((r,i)=>{
       const b=document.createElement('button');
       if(index===i)b.setAttribute('aria-current','true');

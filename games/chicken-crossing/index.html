@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#fcf4e4">
   <meta name="description" content="穿过车流，等火车走远，踩着漂木，再往前一步。" data-i18n-content="crossing.intro">
   <title data-i18n="crossing.pageTitle">小鸡过马路 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="5"></script>
   <link rel="icon" href="art/front.webp" type="image/webp">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=44ee60bf8434">
   <main id="shell" data-dialog="intro">
     <header>
       <a class="back" href="../../games.html">
@@ -33,7 +33,7 @@
       </div>
     </header>
     <div id="stage">
-      <canvas id="game" tabindex="0" role="img" data-i18n-label="crossing.canvas" data-i18n="crossing.canvas">小鸡过马路游戏画面</canvas>
+      <canvas id="game" data-drag-input="pointer" tabindex="0" role="img" data-i18n-label="crossing.canvas" data-i18n="crossing.canvas">小鸡过马路游戏画面</canvas>
       <div id="notice" role="status" hidden></div>
       <div id="idle" hidden><span id="idle-text"></span><span class="track"><i id="idle-fill"></i></span></div>
       <section id="overlay">
@@ -69,10 +69,10 @@
       <div class="milestone"><span data-i18n="crossing.nextStop">下一个小目标</span><strong id="next-stop">25</strong><small data-i18n="crossing.steps">步</small><div class="track"><i id="milestone-fill"></i></div></div>
     </footer>
   </main>
-  <script src="../../i18n.js"></script>
-  <script src="translations.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="translations.js?v=d640622f6bc7"></script>
   <script src="engine.js"></script>
   <script src="scene.js"></script>
-  <script src="game.js"></script>
+  <script src="game.js?v=7eb30f3255f5"></script>
 </body>
 </html>

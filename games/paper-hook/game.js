@@ -6,9 +6,13 @@
   if (PaperTrial.active) E.expertCourse();
   const t = (key, values) => I.t('paperHook.' + key, values);
   const storageKey = 'boopland-paper-hook-v1' + PaperTrial.suffix;
-  const read = key => { try { return (window.BooplandFeed?.storage ?? localStorage).getItem(key); } catch { return null; } };
-  const write = (key, value) => { try { (window.BooplandFeed?.storage ?? localStorage).setItem(key, value); } catch { /* Play normally when storage is unavailable. */ } };
+  let storageOK = true;
+  const pendingWrites = new Set();
+  const read = key => { try { return (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key); } catch { storageOK = false; return null; } };
+  const write = (key, value) => { try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key, value); pendingWrites.delete(key); } catch { pendingWrites.add(key); } storageOK = !pendingWrites.size; };
   let progress = E.readProgress(read(storageKey));
+  const saveNote = $('level-content').querySelector('[data-i18n="paperHook.saveNote"]');
+  saveNote.removeAttribute('data-i18n');
   if (window.BooplandFeed) progress.unlocked = window.BooplandFeed.pick(E.LEVELS.length) + 1;
   let state = E.create(Math.min(progress.unlocked - 1, E.LEVELS.length - 1));
   const app = document.querySelector('.app');
@@ -48,7 +52,8 @@
     lastControls = key;
     $('hook').classList.toggle('is-held', down);
     $('hook').setAttribute('aria-pressed', String(down));
-    const label = state.status === 'paused' ? 'resume' : state.status === 'lost' ? 'retry' : state.status === 'won' ? (state.level === 11 ? 'replay' : 'next') : down ? (state.rope ? 'release' : 'waiting') : 'hold';
+    const label = state.status === 'paused' ? 'resume' : state.status === 'lost' ? 'retry' : state.status === 'won' ? (state.level === E.LEVELS.length - 1 ? 'fromStart' : 'next') :
+      down ? (state.rope ? 'release' : 'waiting') : state.rope ? 'tapRelease' : 'hold';
     if ($('hook-label').textContent !== t(label)) $('hook-label').textContent = t(label);
     $('pause').disabled = !['playing', 'paused'].includes(state.status);
     $('pause').setAttribute('aria-label', t(state.status === 'paused' ? 'resume' : 'pause'));
@@ -91,7 +96,7 @@
   function showOverlay() {
     const status = state.status;
     app.dataset.state = status;
-    if (status === 'playing') { $('overlay').hidden = true; return; }
+    if (status === 'playing') { $('overlay').hidden = true; wake(); return; }
     $('overlay').hidden = false;
     $('note-eyebrow').textContent = t('scene' + E.LEVELS[state.level].chapter);
     $('result-stars').hidden = status !== 'won'; $('result-details').hidden = status !== 'won';
@@ -108,7 +113,10 @@
       $('note-foot').textContent = t('readyFoot'); primaryAction = () => load(state.level, true); secondaryAction = () => openDialog('levels');
     } else if (status === 'won') {
       const final = state.level === E.LEVELS.length - 1;
-      $('note-title').textContent = t(final ? 'allWon' : 'won'); $('note-description').textContent = t(final ? 'allWonText' : 'wonText');
+      const complete = final && progress.times.every(Boolean);
+      $('note-title').textContent = t(complete ? 'allWon' : 'won');
+      $('note-description').textContent = !final ? t('wonText') : complete && progress.stars.some(n => n < 3)
+        ? t('allWonText') : t('totalStars', { count: progress.stars.reduce((sum, n) => sum + n, 0) });
       drawStars($('result-stars'), state.collected.length);
       $('result-details').textContent = t('result', { time: state.time.toFixed(1), hooks: state.hooks, stars: state.collected.length });
       $('primary-action').textContent = t(final ? 'select' : 'next'); $('secondary-action').textContent = t('replay');
@@ -120,7 +128,7 @@
     held.clear(); state = E.create(Math.min(index, progress.unlocked - 1)); scene.reset();
     resultShown = false; accumulator = 0; lastFrame = 0; toastKey = ''; $('scene-status').textContent = '';
     if (auto) E.start(state);
-    headers(); showOverlay();
+    headers(); showOverlay(); wake();
     if (auto) $('game').focus({ preventScroll: true });
   }
   function begin() { E.start(state); accumulator = 0; lastFrame = 0; showOverlay(); updateControls(); $('game').focus({ preventScroll: true }); }
@@ -133,7 +141,7 @@
   }
   function press(source) {
     if ($('dialog').open) return;
-    if (state.status === 'won') { load(state.level === 11 ? 0 : state.level + 1, true); }
+    if (state.status === 'won') { load(state.level === E.LEVELS.length - 1 ? 0 : state.level + 1, true); }
     else if (state.status === 'lost') load(state.level, true);
     else if (state.status === 'ready') begin();
     else if (state.status === 'paused') resume();
@@ -146,17 +154,27 @@
   }
   for (const element of [$('game'), $('hook')]) {
     element.addEventListener('pointerdown', event => {
-      if (event.button !== 0) return;
+      if (event.button !== 0 || !event.isPrimary) return;
       event.preventDefault(); element.focus({ preventScroll: true });
       element.setPointerCapture(event.pointerId); press('pointer-' + event.pointerId);
     });
     element.addEventListener('pointerup', event => release('pointer-' + event.pointerId));
-    element.addEventListener('pointercancel', event => { release('pointer-' + event.pointerId); pause(); });
+    element.addEventListener('pointercancel', event => {
+      // Losing a gesture is a pause, not a deliberate launch.
+      if (held.has('pointer-' + event.pointerId)) pause();
+    });
     element.addEventListener('lostpointercapture', event => release('pointer-' + event.pointerId));
     element.addEventListener('contextmenu', event => event.preventDefault());
   }
   // Native keyboard/assistive-technology activation still works on the hold button.
-  $('hook').addEventListener('click', event => { if (event.detail === 0) { if (held.has('toggle')) release('toggle'); else press('toggle'); } });
+  $('hook').addEventListener('click', event => {
+    if (event.detail !== 0) return;
+    if (held.has('toggle')) release('toggle');
+    else if (state.status === 'playing' && state.rope && !held.size) {
+      E.hold(state, false);
+      updateControls();
+    } else press('toggle');
+  });
   window.addEventListener('pointerup', event => release('pointer-' + event.pointerId));
   window.addEventListener('keydown', event => {
     if ($('dialog').open || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -176,6 +194,7 @@
   $('sound').addEventListener('click', () => { soundEnabled = !soundEnabled; write(storageKey + '-sound', soundEnabled ? '1' : '0'); refreshSound(); if (soundEnabled) tone('hook'); });
 
   function renderLevels() {
+    saveNote.textContent = window.BooplandFeed?.saveNote ?? t(storageOK ? 'saveNote' : 'sessionOnly');
     $('total-stars').textContent = t('totalStars', { count: progress.stars.reduce((a, b) => a + b, 0) });
     $('level-grid').replaceChildren();
     E.LEVELS.forEach((level, index) => {
@@ -206,7 +225,7 @@
   $('dialog').addEventListener('close', () => {
     if (dialogWasPlaying && !document.hidden) resume();
     else { showOverlay(); dialogReturn?.focus({ preventScroll: true }); }
-    dialogWasPlaying = false; dialogKind = '';
+    dialogWasPlaying = false; dialogKind = ''; wake();
   });
   window.addEventListener('blur', () => { clearInput(); if (!$('dialog').open) pause(); });
   document.addEventListener('visibilitychange', () => {
@@ -222,10 +241,19 @@
     if (dialogKind) { $('dialog-title').textContent = t(dialogKind === 'help' ? 'help' : 'levels'); if (dialogKind === 'levels') renderLevels(); }
     if (toastKey) $('scene-status').textContent = t(toastKey);
   });
-  new ResizeObserver(() => scene.resize()).observe($('stage'));
+  function wake() {
+    if (!frameId && !document.hidden) frameId = requestAnimationFrame(frame);
+  }
+  function redraw() {
+    scene.resize();
+    scene.draw(state, visualTime, 0, t);
+  }
+  new ResizeObserver(redraw).observe($('stage'));
+  window.addEventListener('load', redraw, { once: true });
+  scene.reduced.addEventListener?.('change', redraw);
   function frame(now) {
     frameId = 0;
-    if (document.hidden) return;
+    if (document.hidden || $('dialog').open || state.status === 'paused') return;
     const dt = lastFrame ? Math.min((now - lastFrame) / 1000, .05) : 0; lastFrame = now;
     if (state.status === 'playing') {
       accumulator += dt * GamePace.rate;
@@ -242,9 +270,10 @@
       if (state.status === 'won') { E.record(progress, state); write(storageKey, JSON.stringify(progress)); }
       showOverlay(); $('primary-action').focus({ preventScroll: true });
     }
-    if (state.status !== 'paused') visualTime += dt;
-    scene.draw(state, visualTime, state.status === 'paused' ? 0 : dt, t); hud();
-    frameId = requestAnimationFrame(frame);
+    visualTime += dt;
+    scene.draw(state, visualTime, dt, t); hud();
+    // Opening art animates independently. Pauses and dialogs redraw on resize.
+    if (state.status === 'playing' || scene.particles.length || toastKey) wake();
   }
-  headers(); showOverlay(); frameId = requestAnimationFrame(frame);
+  headers(); showOverlay(); wake();
 })();

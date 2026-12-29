@@ -8,11 +8,11 @@
     "de": { "description": "Tausche Schilder, drucke lila Pfoten und verschicke Pakete per Papierboot. Entdecke 30 Streiche in fünf Vierteln." },
     "es": { "description": "Cambia letreros, imprime huellas moradas y reparte paquetes en barco de papel. Descubre 30 bromas en cinco barrios." },
     "pt-BR": { "description": "Troque placas, imprima pegadas roxas e envie pacotes em um barco de papel. Descubra 30 travessuras em cinco bairros." },
-    "vi": {"description":"Đổi biển hiệu, in dấu chân màu tím và gửi hàng bằng thuyền giấy. Khám phá 30 trò đùa trên 5 khu phố."},
-    "tr": {"description":"İmza değişimi, mor pençe izleri basımı ve paketleri kağıt tekne ile gönderme. Beş mahalleden 30 şaka keşfet."},
-    "id": {"description":"Tukar tanda, cetak tanda kaki ungu dan kirim paket dengan kapal kertas. Temukan 30 lelucon di lima lingkungan."},
+    "vi": {"description":"Tráo biển hiệu trong năm khu phố, in chồng thành dấu chân tím và dùng thuyền giấy giao hàng cho hàng xóm. Ghi đủ 30 trò nghịch vào sổ."},
+    "tr": {"description":"Beş mahallede tabelaları değiştir, renkleri üst üste basarak mor pati izleri bırak ve komşulara kâğıt kayıkla paket yolla. Defterine 30 şaka kaydet."},
+    "id": {"description":"Tukar papan toko di lima kawasan, tumpuk cap warna hingga jadi jejak ungu, dan kirim paket ke tetangga dengan perahu kertas. Lengkapi 30 keisengan di jurnal."},
     "zh-TW": {"description":"在五個街區偷換招牌、套印紫爪印、用紙船給鄰居送包裹，寫滿30件惡作劇手記。"},
-    "ru": {"description":"Обмен знаками, печать фиолетовых следов лап и корабль пакеты на бумажной лодке. Откройте для себя 30 шуток в пяти районах."},
-    "it": {"description":"Scambia i segni, stampa i segni delle zampe viola e spedisci i pacchi con la barca di carta. Scopri 30 scherzi in cinque quartieri."}
+    "ru": {"description":"Меняйте вывески в пяти кварталах, совмещайте оттиски для фиолетового следа лапы и отправляйте соседям посылки на бумажном кораблике. Впишите в дневник 30 проделок."},
+    "it": {"description":"Scambia insegne in cinque quartieri, sovrapponi i timbri per lasciare impronte viola e spedisci pacchi ai vicini con una barchetta di carta. Annota 30 scherzi nel diario."}
   }
 }

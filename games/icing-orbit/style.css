@@ -134,6 +134,7 @@ h1 {
 #gallery,
 #help,
 #undo,
+#redo,
 #reset {
   width: 46px;
   padding: 5px;
@@ -510,4 +511,13 @@ dialog::backdrop {
   border-radius: 50%;
   width: 7px;
   height: 7px;
+}
+:root:is(:lang(ru), :lang(tr), :lang(it), :lang(fr), :lang(de), :lang(es), :lang(pt-BR)){--face:Georgia,serif}
+:root:lang(vi) { --face: "Palatino Linotype", "Times New Roman", serif; }
+#canvas:focus-visible { outline:2px dashed #80532b; outline-offset:-2px; border-radius:12px; }
+#sheet .keys { color:#465b47; padding:8px 12px; border-inline-start:3px solid #97aa85; background:#eff0dd; }
+#sheet .grid button { scroll-margin-block:8px; }
+@media (orientation:landscape) and (max-width:750px) {
+  #actions :is(#reset,#undo,#redo) { width:40px; padding:3px; }
+  #actions #main { min-width:0; }
 }

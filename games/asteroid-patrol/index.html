@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="asteroidPatrol.pageTitle">星屑巡航 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="6"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=71931f3955d8">
   <main class="shell">
     <header class="topbar">
       <a href="../../games.html" class="back"><span aria-hidden="true">↶</span> <span data-i18n="common.back">返回大厅</span></a>
@@ -29,7 +29,7 @@
         <div class="stat time"><span data-i18n="asteroidPatrol.flightTime">航时</span><strong id="time">00:00</strong></div>
       </div>
       <div id="stage" class="stage">
-        <canvas id="game" tabindex="0" role="img" data-i18n-label="asteroidPatrol.canvas" data-i18n="asteroidPatrol.canvas">星屑巡航游戏画面</canvas>
+        <canvas id="game" data-drag-input="pointer" tabindex="0" role="img" data-i18n-label="asteroidPatrol.canvas" data-i18n="asteroidPatrol.canvas">星屑巡航游戏画面</canvas>
         <div id="toast" class="toast" role="status" hidden></div>
       </div>
       <div class="flight-strip"><span id="objective"></span><span id="shield-status" class="protection" hidden></span><span id="upgrade-status"></span></div>
@@ -65,9 +65,11 @@
         </div>
     <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
   </main>
-  <script src="../../i18n.js"></script>
-  <script src="translations.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="translations.js?v=16183603de83"></script>
   <script src="engine.js"></script>
-  <script src="game.js"></script>
+  <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+  <script src="../../assets/game-book.js?v=ead58a2472f9"></script>
+  <script src="game.js?v=421133c55a74"></script>
 </body>
 </html>

@@ -14,11 +14,11 @@
     "de": {"title": "Gleitpost", "description": "Lass Hasenboten durch Papiergassen gleiten und mit Hilfe ihrer Freunde anhalten. 48 Rätsel, ein Tagesbrief und immer neue Routen."},
     "es": {"title": "Correo deslizante", "description": "Desliza carteros conejos y usa a sus amigos para frenar. Entrega cartas en 48 puzles, una ruta diaria y nuevas rutas sin fin."},
     "pt-BR": {"title": "Correio deslizante", "description": "Deslize coelhos carteiros e use os amigos para parar. Entregue cartas em 48 desafios, uma rota diária e novas rotas sem fim."},
-    "vi": {"title":"Bưu tá lướt gió","description":"Đưa thỏ đi qua đường giấy và dùng bạn bè làm điểm dừng. Chuyển mỗi lá thư qua 48 câu đố, một lá thư mỗi ngày và những con đường mới không ngừng."},
-    "tr": {"title":"Süzülen postacı","description":"Tavşan kuryelerini kağıt yolları boyunca sürükle ve arkadaşları durdurmak için kullan. Her mektubu 48 puzzle, günlük bir mektup ve sonsuz yeni rotalar üzerinden teslim et."},
-    "id": {"title":"Pos Meluncur","description":"Slide kurir kelinci melalui jalur kertas dan menggunakan teman sebagai pemberhentian. Kirim setiap surat melalui 48 teka-teki, surat sehari-hari dan rute baru yang tak berakhir."},
+    "vi": {"title":"Bưu tá lướt gió","description":"Giúp thỏ bưu tá trượt qua ngõ giấy và nhờ bạn bè chặn lại đúng chỗ để giao thư. Giải 48 màn tăng dần độ khó, nhận thư hằng ngày và khám phá vô hạn tuyến mới."},
+    "tr": {"title":"Süzülen postacı","description":"Postacı tavşanı kâğıt sokaklarda kaydır, arkadaşlarına dayanıp durarak her mektubu teslim et. 48 aşamalı bulmacayı, günlük mektubu ve sonsuz yeni rotaları keşfet."},
+    "id": {"title":"Pos Meluncur","description":"Luncurkan kelinci pos menyusuri gang kertas. Gunakan bantuan teman untuk berhenti dan mengantar tiap surat. Coba 48 teka-teki bertahap, surat harian, dan rute baru tanpa batas."},
     "zh-TW": {"title":"滑行郵差","description":"讓兔子郵差滑過紙上小巷，借同伴停靠，把每封信送到家。48關漸進謎題、每日來信與無限新路線。"},
-    "ru": {"title":"Скользящий почтальон","description":"Слайд зайчик курьеров через бумажные полосы и использовать друзей, как остановить. Доставьте каждое письмо через 48 головоломок, ежедневное письмо и бесконечные свежие маршруты."},
-    "it": {"title":"Postino in volo","description":"Fai scorrere i corrieri coniglietti attraverso corsie di carta e usa gli amici come fermate. Consegna ogni lettera attraverso 48 puzzle, una lettera al giorno e infiniti percorsi freschi."}
+    "ru": {"title":"Скользящий почтальон","description":"Скользите с кроликом-почтальоном по бумажным улочкам. Останавливайтесь у друзей, чтобы доставить письма. Впереди 48 усложняющихся задач, письмо дня и бесконечные маршруты."},
+    "it": {"title":"Postino in volo","description":"Fai scivolare il coniglio postino nei vicoli di carta e usa gli amici per fermarti al punto giusto. Consegna le lettere in 48 rompicapi progressivi, nella sfida del giorno e in percorsi infiniti."}
   }
 }

@@ -7,7 +7,7 @@
   const feed=window.BooplandFeed, key='boopland-fuse-kick-v1';
   const sheet=$('sheet'),inside=$('inside'),cells=$('cells');
   const valid=i=>Number.isInteger(i)&&i>=0&&i<levels.length;
-  const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
+  const icon=name=>'<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#'+name+'"/></svg>';
   const sprite=name=>'<i aria-hidden="true" class="sprite '+name+'"></i>';
   let store,data,canSave=true;
   try{store=feed?.storage??localProgress;data=JSON.parse(store.getItem(key))}catch{}
@@ -18,8 +18,8 @@
   let sound=data?.sound!==false, path='',states=[],results=[],s,memo;
   let focus=null,preview=null,hint=null,note='',panel='',tab=0,gesture=null;
   let audio;
-  function save(){
-    try{store.setItem(key,JSON.stringify({idx,path,best,sound}))}
+  function save(setting){
+    try{store.setItem(key,JSON.stringify({idx,path,best,sound}),setting);canSave=true;}
     catch{canSave=false}
   }
   // Short synthesized effects, initialized by a player action.
@@ -285,7 +285,7 @@
     if(panel==='pause'){
       inside.innerHTML=sprite('hero');
       inside.append(button(t('resume'),close,true),button(t('sound')+' · '+t(sound?'on':'off'),()=>{
-        sound=!sound;save();fx('step');fillDialog();
+        sound=!sound;save('sound');fx('step');fillDialog();
       }),button(t('levels'),()=>open('levels')));
       if(feed||!canSave){const note=document.createElement('small');note.textContent=feed?.saveNote||t('session');inside.append(note)}
     }else if(panel==='help'){

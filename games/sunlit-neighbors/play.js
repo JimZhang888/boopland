@@ -244,8 +244,9 @@
     }
     board.addEventListener('keydown',e=>{
       const sign=e.target.closest('[data-tap]');
-      if(sign&&(e.key===' '||e.key==='Enter')&&!a.busy&&!drag){
+      if(sign&&(e.key===' '||e.key==='Enter')&&!a.busy&&!drag&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!e.isComposing&&e.keyCode!==229){
         e.preventDefault();e.stopPropagation();
+        if(e.repeat)return;
         const i=+sign.dataset.tap;trace(i);
         board.querySelector(`[data-tap="${i}"]`).focus({preventScroll:true});
       }
@@ -291,14 +292,16 @@
     };
     board.onpointerup=e=>{
       if(drag?.id!==e.pointerId)return;
-      const {j,moving,fresh}=drag,p=a.point(e),over=target(p);drag=null;hover=-1;
+      const {j,moving,fresh,start}=drag,p=a.point(e),over=target(p);drag=null;hover=-1;
       if(outside(p))cancel();
-      else if(moving)place(a,over);
+      // Very quick transfers can arrive as just down and up, without a move.
+      else if(moving||Math.hypot(p.x-start.x,p.y-start.y)>=15)place(a,over);
       else if(!fresh)place(a,j);
     };
     board.onpointerleave=()=>{if(!drag&&hover>=0&&src>=0){hover=-1;draw(a)}};
     board.onlostpointercapture=board.onpointercancel=e=>{if(e.pointerId===drag?.id)cancel()};
-    window.addEventListener('blur',()=>{if(drag)cancel()});
+    a.cancelDrag=()=>{if(drag)cancel()};
+    window.addEventListener('blur',a.cancelDrag);
   }
   function key(a,k){
     if(drag)return;
@@ -371,8 +374,16 @@
     levels:streetLevels,bind,draw,key,help,animate,start,hint,
     initial:l=>({day:0,h:l.start.slice(),base:l.start.slice()}),
     valid(l,s){
-      return s&&Number.isInteger(s.day)&&l.days[s.day]&&[s.h,s.base].every(h=>Array.isArray(h)&&h.length===l.start.length&&h.every(n=>Number.isInteger(n)&&n>=0&&n<=l.max)&&StreetRules.total(h)===StreetRules.total(l.start));
+      if(!s||!Number.isInteger(s.day)||!l.days[s.day])return false;
+      if(![s.h,s.base].every(h=>Array.isArray(h)&&h.length===l.start.length&&h.every(n=>Number.isInteger(n)&&n>=0&&n<=l.max)&&StreetRules.total(h)===StreetRules.total(l.start)))return false;
+      return s.day?possible(s.base,l.days[s.day-1])&&steps(s.base,s.h)<=1:steps(s.base,l.start)===0;
     },
+    cost(l,from,to){
+      if(from.day===to.day)
+        return canMove(from)&&steps(from.base,to.base)===0&&steps(from.h,to.h)===1?1:null;
+      return to.day===from.day+1&&ready(from,l)&&match(to,from.h)&&canMove(to)?0:null;
+    },
+    solved:(l,s)=>s.day===l.days.length-1&&ready(s,l),
     reset(a,undo=false){if(!undo)time=0;peek=a.state.day;reader=src=focus=hover=last=-1;drag=null;note='';plans=futures(a.level)}
   });
 })();

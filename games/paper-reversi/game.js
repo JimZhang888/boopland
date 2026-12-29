@@ -11,11 +11,11 @@
   let data, opt, line, states, review, preview, report, scan, modal, notice;
   let cursor=19, timer, job=0, worker, temporary=false;
   function read(){
-    try { return B.restore(JSON.parse(localStorage.getItem(key))); }
+    try { return B.restore(JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key))); }
     catch { return B.restore(); }
   }
   function save(){
-    try { localStorage.setItem(key,JSON.stringify(data)); temporary=false; }
+    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key,JSON.stringify(data)); temporary=false; }
     catch { temporary=true; }
     $('unsaved').hidden=!temporary;
   }
@@ -40,7 +40,12 @@
   }
   function compute(fn,args,done){
     const id=++job;
-    const fallback=()=>setTimeout(()=>{if(id===job) done(R[fn](...args));},0);
+    // Worker startup can fail after postMessage. Both fallback paths must
+    // make the same tie-break choice as the worker during a tour.
+    const seed=fn==='chooseMove'&&data.mode==='tour';
+    const fallback=()=>setTimeout(()=>{
+      if(id===job) done(R[fn](...(seed?[...args,()=>0]:args)));
+    },0);
     try{
       if(!worker){
         const url=URL.createObjectURL(new Blob([
@@ -60,10 +65,8 @@
         if(id!==job) return;
         worker.terminate(); worker=null; fallback();
       };
-      const seed=fn==='chooseMove'&&data.mode==='tour';
       worker.postMessage({fn,args,seed});
     }catch{
-      if(fn==='chooseMove'&&data.mode==='tour') args.push(()=>0);
       fallback();
     }
   }
@@ -405,7 +408,7 @@
   $('next').onclick=()=>jump(review.at+1);
   $('scrub').oninput=e=>jump(Number(e.target.value));
   $('pause').onclick=()=>show('pause');
-  $('help').onclick=()=>{cancel();guide.showModal();};
+  $('help').onclick=()=>{cancel();guide.showModal();guide.scrollTop=0;};
   sheet.querySelector('.close').onclick=()=>sheet.close();
   for(const dialog of [sheet,guide]) dialog.addEventListener('close',schedule);
 
@@ -421,6 +424,7 @@
     el.tabIndex=0;
   });
   board.addEventListener('keydown',e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey) return;
     const row=cursor>>3,col=cursor&7;
     const keys={ArrowLeft:cursor-(col>0),ArrowRight:cursor+(col<7),ArrowUp:cursor-8*(row>0),ArrowDown:cursor+8*(row<7),Home:8*row,End:8*row+7};
     if(Object.hasOwn(keys,e.key)){e.preventDefault();cells[keys[e.key]].focus();}

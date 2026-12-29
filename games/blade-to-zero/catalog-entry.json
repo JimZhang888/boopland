@@ -40,15 +40,15 @@
     },
     "vi": {
       "title": "Dùng kiếm về không",
-      "description": "Đánh vào quái vật lân cận mà không quay lại. Đánh Zero để rút dao tiếp theo."
+      "description": "Chạm từng quái vật liền kề, không quay lại. Sức kiếm phải về đúng 0 mới được rút thanh tiếp theo."
     },
     "tr": {
       "title": "Kılıcı sıfırla",
-      "description": "Geri dönmeden yakındaki canavarlara saldırın. Bir sonraki bıçağı çekmek için sıfıra bas."
+      "description": "Geri dönmeden bitişik canavarlara dokun. Sıradaki kılıcı çekmek için kılıç gücünü tam sıfıra indir."
     },
     "id": {
       "title": "Pedang hingga Nol",
-      "description": "Serang monster yang berdekatan tanpa mundur. Hit nol untuk menarik pisau berikutnya."
+      "description": "Ketuk monster di petak sebelah tanpa berbalik. Habiskan kekuatan pedang hingga tepat nol agar bisa mencabut pedang berikutnya."
     },
     "zh-TW": {
       "title": "寶劍用到零",
@@ -56,11 +56,11 @@
     },
     "ru": {
       "title": "Меч до нуля",
-      "description": "Удар соседних монстров без обратного следования. Нажмите на ноль, чтобы нарисовать следующий лезвие."
+      "description": "Нажимай на соседних монстров, не возвращаясь назад. Чтобы взять следующий меч, израсходуй силу нынешнего ровно до нуля."
     },
     "it": {
       "title": "Spada a zero",
-      "description": "Colpisci i mostri adiacenti senza tornare indietro. Colpire zero per disegnare la prossima lama."
+      "description": "Tocca i mostri adiacenti senza tornare indietro. Porta la forza della spada esattamente a zero per estrarre la successiva."
     }
   }
 }

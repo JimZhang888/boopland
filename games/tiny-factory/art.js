@@ -86,7 +86,8 @@
     ctx.restore();
   }
   class Renderer {
-    constructor(canvas,space){
+    constructor(canvas,space,onReady){
+      if(onReady&&!sheet.complete)sheet.addEventListener('load',onReady,{once:true});
       this.canvas=canvas;this.space=space;this.ctx=canvas.getContext('2d');
       this.base=document.createElement('canvas');
       this.resize();

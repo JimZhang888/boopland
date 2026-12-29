@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Trộm tay dài",
-      "description": "Đưa bánh quy, tránh kẹo cuộn và mang món ăn về nhà."
+      "description": "Vươn chân vòng qua bánh quy, chờ viên kẹo lăn qua rồi mang bánh ngọt về."
     },
     "tr": {
       "title": "Uzun kollu hırsız",
-      "description": "Bisküvileri dağıt, şekerlemelerden kaç ve evde tatlı getir."
+      "description": "Patini uzatıp kurabiyeleri dolaş. Şekerin yuvarlanıp geçmesini bekle ve tatlıyı geri getir."
     },
     "id": {
       "title": "Pencuri Tangan Panjang",
-      "description": "Rentangkan biskuit, menghindari permen dan bawa makanan ke rumah."
+      "description": "Ulurkan cakar melewati biskuit. Tunggu permen menggelinding lewat, lalu bawa pulang kudapan."
     },
     "zh-TW": {
       "title": "小偷長長手",
@@ -56,7 +56,7 @@
     },
     "it": {
       "title": "Ladro dalle lunghe braccia",
-      "description": "Stretch intorno biscotti, schivare la caramella rotolante e portare il trattamento a casa."
+      "description": "Allunga la zampa fra i biscotti, aspetta che passi la caramella e riporta indietro il dolce."
     }
   }
 }

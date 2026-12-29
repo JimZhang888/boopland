@@ -163,7 +163,8 @@ dialog li { margin:7px 0; }
 @media (hover:hover) {
   button:enabled:hover,#play:enabled:hover,#replay:enabled:hover,#hint:enabled:hover,#reset:enabled:hover,a:hover,.row .role:hover { background-color:#f4e6cb; }
 }
-@media (pointer:coarse) { #keys { display:none; } }
+@media (pointer:coarse) { body:not(.keyboard-used) #keys { display:none; } }
+@media (any-pointer:fine) { body:not(.keyboard-used) #keys { display:block; } }
 @media (max-width:1030px) {
   #compare { gap:.37em; }
   #costA,#costB { gap:.27em; padding-inline:.43em; }
@@ -204,7 +205,7 @@ dialog li { margin:7px 0; }
   #plan { grid-auto-rows:clamp(40px,7.05dvh,50px); }
 }
 @media (max-width:755px) and (orientation:landscape) and (max-height:569px), (max-height:460px) and (orientation:landscape) {
-  :root { --unit:clamp(29px,8.5dvh,38px); --gap:4px; }
+  :root { --unit:clamp(34px,9dvh,40px); --gap:4px; }
   main { grid-template-columns:minmax(0,1fr) minmax(271px,44%); }
   .topbar { font-size:13px; }
   :lang(zh) h1 { font-size:19px; }
@@ -251,3 +252,34 @@ dialog li { margin:7px 0; }
   #costA,#costB { gap:2px; padding-inline:2px; }
 }
 @media (prefers-reduced-motion:reduce) { button,a { transition:none; } }
+#budget :is(#undo,#redo) {
+  min-width:var(--unit); padding:0 .36em; color:var(--green);
+  background:transparent; box-shadow:none; border-color:transparent;
+}
+#budget :is(#undo,#redo):disabled { opacity:.38; }
+#redo svg { transform:scaleX(-1); }
+#budget strong { text-wrap:balance; }
+#reels button { scroll-margin-block:calc(var(--unit) + 24px) 9px; }
+#reels button.working::before {
+  content:""; position:absolute; right:6px; top:6px; width:6px; height:6px;
+  border-radius:50%; background:#b07132;
+}
+@media (hover:hover) {
+  #budget :is(#undo,#redo):enabled:hover { background:#e5eddd; }
+}
+@media(max-width:370px),(max-height:460px) and (max-width:730px) {
+  #budget { gap:1px; }
+  #budget strong { font-size:12px; }
+  #budget button { padding:0 .28em; }
+  #cart { max-width:32px; }
+}
+@media(max-width:370px),(max-height:400px) and (max-width:730px) {
+  .row .route.exposed:lang(ru) canvas { display:none; }
+  .row .route.exposed:lang(ru) span { white-space:nowrap; }
+}
+@media (orientation:landscape) and (max-height:350px) {
+  .row button { height:min(96%,50px); }
+  .labels { padding:1px 0; }
+  .labels:lang(ru) { font-size:10.5px; }
+  #budget { line-height:1.1; }
+}

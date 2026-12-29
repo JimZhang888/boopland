@@ -10,6 +10,9 @@
   --round: 16px;
   --hand: 'KaiTi', 'STKaiti', 'Kaiti SC', Georgia, serif;
 }
+:root:is(:lang(ru), :lang(tr), :lang(it), :lang(fr), :lang(de), :lang(es), :lang(pt-BR)) {
+  --hand: Georgia, serif;
+}
 body {
   margin: 0;
   color: var(--ink);
@@ -50,9 +53,7 @@ a {
   box-shadow: 0 2px 0 #6842211a;
   text-decoration: none;
   padding: 5px 10px;
-  transition:
-    transform 0.14s,
-    background 0.16s;
+  transition: background 0.16s;
   user-select: none;
   touch-action: manipulation;
   overflow-wrap: anywhere;
@@ -63,7 +64,7 @@ button:disabled {
 }
 button:enabled:active,
 a:active {
-  transform: translateY(2px);
+  filter: brightness(0.94);
   box-shadow: none;
 }
 @media (hover: hover) {
@@ -71,7 +72,6 @@ a:active {
   a:hover {
     border-color: #998366;
     filter: brightness(0.97);
-    transform: translateY(-1px);
   }
 }
 :focus-visible {
@@ -263,6 +263,45 @@ dialog section {
 dialog .row {
   justify-content: space-between;
   text-align: left;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--sheet);
+}
+.key-guide {
+  min-width: 0;
+  text-align: left;
+  border-block: 1px solid #80502c2e;
+  color: var(--leaf);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.key-guide summary {
+  cursor: pointer;
+  line-height: 1.4;
+  padding-block: 11px;
+  scroll-margin-top: 56px;
+  font-weight: 700;
+}
+.key-guide dl {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+  margin: 6px 0 12px;
+}
+.key-guide dd {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.key-guide dt {
+  font: 600 14px/1.5 system-ui, sans-serif;
+  font-variant-numeric: lining-nums;
+  text-align: center;
+  border: 1px solid var(--line, #c7b69c);
+  border-radius: 6px;
+  padding: 1px 6px;
 }
 dialog p {
   margin: 0;
@@ -301,6 +340,31 @@ dialog small {
   position: relative;
   flex-direction: column;
   padding: 6px 2px;
+  scroll-margin-top: 54px;
+}
+.legend {
+  margin-top: -5px;
+  line-height: 1.5;
+}
+.grid .draft::after, .legend::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #aa4f2e;
+}
+.grid .draft::after {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+}
+.grid .draft.prime::after {
+  background: #ffda8e;
+}
+.legend::before {
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: 2px;
 }
 .grid button.prime small {
   color: #fff8db;
@@ -493,13 +557,6 @@ dialog small {
   dialog[data-kind='result'] p:empty {
     display: none;
   }
-  dialog[data-kind='help'] .row,
-  dialog[data-kind='levels'] .row {
-    position: sticky;
-    top: 0;
-    background: var(--sheet);
-    z-index: 2;
-  }
 }
 @media (min-aspect-ratio: 6/5) and (min-width: 510px) and (max-height: 350px) {
   header h1 {
@@ -517,4 +574,9 @@ dialog small {
   .tools button {
     font-size: 13px;
   }
+}
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }
+
+@media (max-width: 380px) {
+  header h1:lang(de) { font-size: clamp(14px, 4.25vw, 16px); overflow-wrap: normal; min-width: min-content; text-wrap: balance; }
 }

@@ -7,13 +7,33 @@
   const has=(x,max)=>Number.isSafeInteger(x)&&x>=0&&x<=max;
   const defaults=()=>({cup:true,stage:0,target:0,bowl:0,score:[0,0],wins:0,plays:0,best:0,
     streak:0,medals:0,cups:0,type:0,dir:1,balance:0,seed:0,run:null});
+  const tabSave = window.BooplandProgress({
+    merge(next, other, before) {
+      for (const k of ['wins','plays','cups']) if (has(other[k],1e9))
+        next[k] = Math.min(1e9, other[k] + Math.max(0, next[k] - (before[k] || 0)));
+      if (has(other.best,1e9)) next.best = Math.max(next.best,other.best);
+      if (has(other.medals,255)) next.medals |= other.medals;
+      if (has(other.seed,1e9)) next.seed = Math.max(next.seed,other.seed);
+    }
+  });
   let data=defaults();
   try{
-    const d=JSON.parse(localStorage.getItem(key));
-    if(d&&[d.stage,d.target].every(x=>has(x,7))&&has(d.type,3)&&has(d.bowl,3)
-      &&Array.isArray(d.score)&&d.score.length===2&&d.score.every(s=>has(s,1))
-      &&[d.wins,d.plays,d.cups,d.best,d.medals,d.streak,d.seed].every(s=>has(s,1e9))
-      &&Math.abs(d.dir)===1&&[-1,0,1].includes(d.balance)&&typeof d.cup==='boolean')data=d;
+    const d=JSON.parse(tabSave.getItem(key));
+    if(d&&typeof d==='object'){
+      for(const k of ['wins','plays','cups','best','streak','seed'])if(has(d[k],1e9))data[k]=d[k];
+      if(has(d.medals,255))data.medals=d.medals;
+      if(has(d.target,7))data.target=d.target;
+      if(has(d.type,3))data.type=d.type;
+      if(has(d.bowl,3))data.bowl=d.bowl;
+      if([-1,1].includes(d.dir))data.dir=d.dir;
+      if([-1,0,1].includes(d.balance))data.balance=d.balance;
+      if(typeof d.cup==='boolean')data.cup=d.cup;
+      if(has(d.stage,7)){
+        data.stage=d.stage;
+        if(Array.isArray(d.score)&&d.score.length===2&&d.score.every(s=>has(s,1)))data.score=d.score;
+        if(typeof d.cup==='boolean'&&validRun(d.run))data.run=d.run;
+      }
+    }
   }catch{}
   let g,mode='setup',panel='',history=[],impact=null,aim=null,drag=null,seen=0;
   let samples=[];
@@ -49,7 +69,7 @@
   }
   function save(){
     if(mode==='battle')data.run.tick=g.tick;
-    try{localStorage.setItem(key,JSON.stringify(data))}catch{}
+    try{tabSave.setItem(key,JSON.stringify(data))}catch{}
   }
   function set(id,s){
     const node=$(id);
@@ -121,13 +141,14 @@
       $('result').classList.toggle('loss',winner===1);
       set('summary',tr('finish')+'   '+Math.ceil(a.spin)+' / '+Math.ceil(b.spin)+'    ·    '+tr('hits')+' × '+a.hits);
       set('advice',g.reason==='time'?tr('time'):winner===1?tr(a.wall>2?'advice1':'advice0'):tr(winner===2?'draw':'stop'));
-      set('action',tr(!data.cup||run.reset?'retry':success?'advance':'next'));
+      const next=!data.cup||run.reset?'retry':success?(g.level===7?'newCup':'advance'):'next';
+      set('action',tr(next));
       set('prompt','');
     }else if(isReplay()){
       set('prompt',tr(mode)+'  ·  ×'+rate);set('action',tr('end'));
     }else set('prompt',tr('tip'));
     $('prompt').hidden=!$('prompt').textContent;
-    update();viz();
+    update();viz();wake();
   }
   function clearMotion(){
     history=[];samples=[];impact=null;seen=0;aim=drag=null;carry=freeze=last=0;
@@ -201,14 +222,22 @@
   function endReplay(){
     mode='result';seek(data.run.tick);info();
   }
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let raf=0,idle=0;
+  function wake(){
+    clearTimeout(idle);
+    if(!raf&&!panel&&!document.hidden)raf=requestAnimationFrame(frame);
+  }
+  reduced.addEventListener('change',()=>{if(g)viz();wake()});
   function frame(now){
-    requestAnimationFrame(frame);
+    raf=0;
     if(document.hidden||panel){last=0;return}
     if(mode==='setup'){
-      if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&now-last>33){last=now;viz()}
+      if(!reduced.matches){last=now;viz();idle=setTimeout(wake,31)}
       return;
     }
     if(!active())return;
+    wake();
     const delta=last?Math.min(.1,(now-last)/1000):0;last=now;
     if(freeze>0){freeze-=delta;return}
     carry+=delta*rate;
@@ -271,7 +300,7 @@
       node('p',tr('cupTip'));
       button('done',tr(data.cup?'cup':'train')+'    #'+(g.level+1)+'   ·   '+tr('b'+g.bowl)+'    ✓',dismiss,content).className='primary';
     }
-    if(!dialog.open)dialog.showModal();
+    if(!dialog.open){dialog.showModal();content.scrollTop=0;}
   }
   $('dir').onclick=()=>{data.dir*=-1;prepare()};
   $('balance').onclick=()=>{data.balance=data.balance===1?-1:data.balance+1;prepare()};
@@ -315,7 +344,7 @@
     const v=vector(e);aim=drag=null;
     if(mode==='setup'){
       if(v.r>.09)launch(v.angle,v.power);
-      else set('prompt',tr('swipe'));
+      else {set('prompt',tr('swipe'));viz()}
     }else dash(v.x,v.y);
   });
   function cancel(){
@@ -330,15 +359,17 @@
     if(e.code==='KeyP'&&panel==='pause'){dismiss();return}
     if(panel)return;
     if(active()&&(e.code==='KeyP'||e.code==='Escape')){e.preventDefault();show('pause');return}
-    if(e.code==='Space'&&!e.target.matches('button:not(#action),a')){
+    if(e.code==='Space'&&!e.target.matches('button,a')){
       e.preventDefault();action();
     }
   });
   function sleep(){
+    if(drag)cancel();
     if(active()&&!panel)show('pause');
     save();last=0;
   }
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)sleep()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)sleep();else wake()});
+  window.addEventListener('blur',()=>{if(drag||active()&&!panel)sleep()});
   window.addEventListener('pagehide',sleep);
   document.addEventListener('freeze',sleep);
   window.addEventListener('boopland:languagechange',()=>{info();if(panel)show(panel)});
@@ -360,5 +391,4 @@
       mode='battle';info();show('pause');
     }else prepare();
   }else prepare();
-  requestAnimationFrame(frame);
 })();

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="snow-plow.title">铲雪小队</title>
-<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="6"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="paper.css?v=f0e23d94bcfc">
 <main>
   <header>
     <a href="../../games.html" data-i18n-label="common.back" data-icon="back"><span data-i18n="common.back"></span></a>
@@ -16,7 +16,7 @@
     <button id="help" data-icon="help" data-i18n-label="snow-plow.help"></button>
     <button id="pause" data-icon="pause" data-i18n-label="snow-plow.pause"></button>
   </header>
-  <section id="board"><canvas tabindex="0" role="application" data-i18n-label="snow-plow.drive"></canvas></section>
+  <section id="board"><canvas data-drag-input="pointer" tabindex="0" role="application" data-i18n-label="snow-plow.drive"></canvas></section>
   <div id="sheet">
     <div class="row">
       <button id="levels" data-i18n-label="snow-plow.levels"><b></b><span></span><i data-icon="down"></i></button>
@@ -40,10 +40,11 @@
     <footer></footer>
   </div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="words.js?v=65e090d7a044"></script>
 <script src="snow.js"></script>
 <script src="paint.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=45dbdb55fa7e"></script>
 </body>
 </html>

@@ -19,7 +19,8 @@ h1{pointer-events:none;position:absolute;left:50%;transform:translateX(-50%);fon
 h1 svg{width:1.34em;height:1.34em}
 nav{gap:16px}
 .pad,aside,dialog{background:var(--paper),var(--page);border:1px solid #cbbfa7;box-shadow:0 2px 0 #dcd2be,0 7px 15px #7255250b;border-radius:13px 9px 11px 8px;min-height:0;min-width:0}
-.pad{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background-color:#fffdf5;position:relative}
+/* A definite grid height keeps the board hittable when switching back from the load test. */
+.pad{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background-color:#fffdf5;position:relative}
 .pad::before{content:'';position:absolute;top:-7px;left:calc(50% - 45px);width:90px;height:21px;background:var(--paper),#e2cf98a3;transform:rotate(-3deg);pointer-events:none}
 .top{padding:6px 18px 4px 12px;gap:10px}
 #num{font:italic bold 25px Georgia;color:var(--rust);padding:0 11px 0 1px;border-right:1px solid var(--line)}
@@ -222,3 +223,6 @@ dialog::backdrop{background:#37342360;backdrop-filter:blur(2px)}
  .materials svg{height:32px}
 }
 @media(prefers-reduced-motion:reduce){button,a{transition:none}}
+:root:is(:lang(ru),:lang(vi),:lang(tr),:lang(id),:lang(it)){--hand:Georgia,"Times New Roman",serif}
+:root:lang(fr) { --hand: Georgia, serif; }
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }

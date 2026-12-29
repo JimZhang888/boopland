@@ -20,9 +20,14 @@
   const code = () => Math.floor(Math.random() * 99999999) + 1;
   const storageKey = 'boopland:one-more-card:v1';
   const records = {};
-  let game, temporary = false;
+  function dateSeed(now=new Date()) {
+    return now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate();
+  }
+  const openedOn=dateSeed();
+  let game, published, temporary = false;
   try {
-    const data = JSON.parse(localStorage.getItem(storageKey));
+    published=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storageKey);
+    const data = JSON.parse(published);
     for (const id of E.modes) {
       const b = data?.best?.[id];
       if (Number.isInteger(b) && b >= 0 && b <= 275) records[id] = b;
@@ -36,7 +41,20 @@
       records[s.mode] = Math.max(s.total,records[s.mode] || 0);
     }
     try {
-      localStorage.setItem(storageKey,JSON.stringify({run:game.save(),best:records}));
+      const storage=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage), raw=storage.getItem(storageKey);
+      let peer;
+      if(raw && raw!==published){
+        try { peer=JSON.parse(raw); } catch {}
+        for(const id of E.modes){
+          const best=peer?.best?.[id];
+          if(Number.isInteger(best)&&best>=0&&best<=275)records[id]=Math.max(best,records[id]||0);
+        }
+      }
+      // A date is also a valid custom seed. Only guard an older live run if another tab used today's seed.
+      const day=dateSeed(), keep=openedOn!==day && s.seed===openedOn && peer?.run?.seed===day;
+      const data=JSON.stringify({run:keep?peer.run:game.save(),best:records});
+      if(data!==raw)storage.setItem(storageKey,data);
+      if(!keep)published=data;
       temporary = false;
     } catch { temporary = true; }
   }
@@ -291,7 +309,9 @@
     function choose(id) {
       selected=id;
       open('mode',true);
-      $('start').focus({preventScroll:true});
+      const start=$('start');
+      start.focus({preventScroll:true});
+      start.scrollIntoView({block:'nearest',behavior:'instant'});
     }
     add(t('seed'),'label').htmlFor='seed';
     const input=add(null,'input');
@@ -303,13 +323,11 @@
     input.oninput=()=>{draft=input.value; validate();};
     const tools=add(null,'div','choices');
     function update(n) {
-      if(trail) selected='duel';
       draft=String(n);
-      open('mode',true);
+      choose(trail?'duel':selected);
     }
     button(t('daily'),()=>{
-      const now = new Date();
-      update(now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate());
+      update(dateSeed());
     },tools,'daily');
     button(t('random'),()=>update(code()),tools,'random');
     const target=trail?t(trail.id)+' ×'+trail.count+' · '+t('saved')+' ≥'+trail.score:t(selected+'Goal');
@@ -407,6 +425,7 @@
     $(id).onclick=()=>open(key);
   }
   document.addEventListener('keydown',event=>{
+    if(event.altKey||event.ctrlKey||event.metaKey)return;
     if(event.repeat && ['Enter',' '].includes(event.key)) event.preventDefault();
     if(event.key==='Escape'&&!guide.open) {
       event.preventDefault();

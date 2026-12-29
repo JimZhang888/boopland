@@ -13,11 +13,11 @@
     "de": {"title":"Magnetroboter","description":"Rot stößt ab, Blau zieht an. Gleite durch Drehtore, sammle Sterne und bring den Roboter zur Ladestation."},
     "es": {"title":"Robots magnéticos","description":"El rojo repele y el azul atrae. Cruza las barreras giratorias, recoge las estrellas y vuelve a la base de carga."},
     "pt-BR": {"title":"Robôs magnéticos","description":"Vermelho repele, azul atrai. Passe pelas catracas, pegue as estrelas e leve o robô à base de recarga."},
-    "vi": {"title":"Biệt đội nam châm","description":"Đỏ đẩy, xanh kéo. Trượt qua những cánh cổng xoay, thu thập những ngôi sao và mang robot về nhà để tấn công."},
-    "tr": {"title":"Mıknatıs takımı","description":"Kırmızı itiyor, mavi çekiyor. Dönen kapılara doğru akıp yıldızları topla ve robotunu eve yükle."},
-    "id": {"title":"Pasukan Magnet","description":"Merah mendorong, biru menarik. Terbang melewati gerbang berputar, mengumpulkan bintang dan membawa bot Anda pulang untuk membayar."},
+    "vi": {"title":"Biệt đội nam châm","description":"Chạm nam châm, đỏ đẩy xanh hút. Lướt qua cổng xoay, nhặt hết sao rồi đưa robot về trạm sạc."},
+    "tr": {"title":"Mıknatıs takımı","description":"Mıknatısa dokun. Kırmızı iter, mavi çeker. Dönen engeli hızınla aş, yıldızları topla ve robotu şarj istasyonuna götür."},
+    "id": {"title":"Pasukan Magnet","description":"Ketuk magnet. Merah mendorong, biru menarik. Meluncurlah melewati palang berputar dan ambil semua bintang sebelum mengisi daya robot."},
     "zh-TW": {"title":"磁鐵總動員","description":"輕點磁鐵，紅推藍吸。借慣性穿過旋轉閘，帶小機器人收齊星星迴站充電。"},
-    "ru": {"title":"Команда магнитов","description":"Красный толкает, синий тянет. Скользите мимо вращающихся ворот, собирать звезды и принести свой бот домой, чтобы заряжать."},
-    "it": {"title":"Squadra di calamite","description":"Rosso spinge, blu tira. Scivola oltre i cancelli girevoli, raccogli le stelle e porta a casa il tuo bot per caricare."}
+    "ru": {"title":"Команда магнитов","description":"Нажимай на магниты. Красный отталкивает, синий притягивает. Проскользни через вращающийся шлагбаум, собери звёзды и верни робота на зарядку."},
+    "it": {"title":"Squadra di calamite","description":"Tocca i magneti. Il rosso respinge, il blu attira. Supera la sbarra rotante per inerzia, prendi le stelle e riporta il robot alla ricarica."}
   }
 }

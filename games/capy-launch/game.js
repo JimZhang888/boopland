@@ -6,7 +6,7 @@
   const modal=$('modal'), scene=$('scene'), crew=$('crew'), caption=$('caption');
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const KEY='boopland.capy-launch.1';
-  const storage = ()=>window.BooplandFeed?.storage ?? localStorage;
+  const storage = ()=>window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   let seed=0, index=0, marks=levels.map(()=>0), moves=[], spot=1, partner='b';
   let level, s, j, error='', hinted=false, elapsed=null, page='', geometry, lastFocus;
   let frame=0, lastTime=0, lastDraw=0, clock=0;
@@ -384,6 +384,8 @@
     if(!page&&elapsed!=null)openSheet('pause');
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else refresh();});
+  window.addEventListener('blur',suspend);
+  window.addEventListener('focus',refresh);
   window.addEventListener('pagehide',suspend);
   window.addEventListener('pageshow',refresh);
   window.addEventListener('boopland:languagechange',()=>{

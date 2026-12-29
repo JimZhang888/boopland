@@ -206,7 +206,7 @@ dialog::backdrop { background:#615a4161; backdrop-filter:blur(4px) }
 [data-kind=intro] .dialog-content { flex:1; padding:32px 28px 12px }
 [data-kind=intro] .instructions p { min-height:85px }
 @media(hover:hover) {
-  button:enabled:hover { background-color:#f4e9d2; transform:translateY(-1px) }
+  button:enabled:hover { background-color:#f4e9d2;}
   button.primary:hover { background:#335c4b }
   a:hover { color:var(--rust) }
   #stations [role=button]:hover .station-shape > :nth-child(2) { stroke:var(--route); stroke-width:3.6 }
@@ -361,7 +361,7 @@ dialog::backdrop { background:#615a4161; backdrop-filter:blur(4px) }
 @media(max-height:500px) {
   dialog { --limit:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) }
   .dialog-paper { padding:10px 16px 0 }
-  [data-kind=intro] { width:min(800px,calc(100vw - 18px)) }
+  [data-kind=intro] { width:min(800px,calc(100vw - max(9px,env(safe-area-inset-left)) - max(9px,env(safe-area-inset-right)))) }
   [data-kind=intro] .dialog-cover { width:41%; padding:8px }
   [data-kind=intro] .dialog-content { padding:8px 14px 0 }
   [data-kind=intro] .intro-art { max-height:40dvh }
@@ -375,3 +375,6 @@ dialog::backdrop { background:#615a4161; backdrop-filter:blur(4px) }
   .station-arrival { display:none }
   *,*::before,*::after { transition:none!important; animation:none!important }
 }
+:root:lang(ru) { --title:Georgia,"Times New Roman",serif; }
+:root:is(:lang(tr),:lang(it),:lang(fr),:lang(de),:lang(es),:lang(pt-BR)) { --title:"Palatino Linotype","Times New Roman",serif; }
+:root:lang(vi) { --title:"Palatino Linotype","Times New Roman",serif; }

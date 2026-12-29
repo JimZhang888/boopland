@@ -44,11 +44,31 @@ function press(e,v){e.setAttribute('aria-pressed',String(v))}
 const shapes=['tie','drop'], sizes={tie:['small','mid','big'],drop:['small','big']};
 const key='boopland:tie-dye-yard:v1',same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000);
+const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+  merge(next, other, before) {
+    if (next.id.startsWith('d') && next.id !== 'd'+today() && other.id === 'd'+today()) next.id = other.id;
+    for (const [k,v] of Object.entries(other.best || {})) {
+      if (known(k) && Number.isInteger(v) && v >= 0 && v <= 100)
+        next.best[k] = Math.max(next.best[k] || 0, v);
+    }
+    for (const [k,v] of Object.entries(other.drafts || {})) {
+      if (known(k) && good(v?.d) && same(next.drafts[k], before.drafts?.[k])) next.drafts[k] = v;
+    }
+    // Reapply only local additions and removals, preserving edits from other tabs.
+    const key = v => JSON.stringify(v);
+    const saved = Array.isArray(other.gallery) ? other.gallery.filter(good) : [];
+    const original = new Set((Array.isArray(before.gallery) ? before.gallery : []).map(key));
+    const current = new Set(next.gallery.map(key));
+    const added = next.gallery.filter(v => !original.has(key(v)));
+    const kept = saved.filter(v => original.has(key(v)) ? current.has(key(v)) : !current.has(key(v)));
+    next.gallery = added.concat(kept).slice(0, 60);
+  }
+});
 let data={id:'0',order:0,drafts:{},best:{},gallery:[]};
 function good(d){return D.valid(d)&&[...d.ties,...d.drops].every(p=>D.inside(d.fold,p.x,p.y))}
 const known=k=>k==='free'||/^([0-9]|[12][0-9]|3[0-5]|d[1-9]\d{0,6})$/.test(k);
 try{
- const raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
+ const raw=JSON.parse(tabSave.getItem(key));
  if(raw&&typeof raw==='object'){
    if(typeof raw.id==='string'&&known(raw.id))data.id=raw.id;
    if(Number.isInteger(raw.order)&&raw.order>=0&&raw.order<36)data.order=raw.order;
@@ -58,20 +78,29 @@ try{
  }
 }catch{}
 let d,goal,score,tool='tie',color=1,scale={tie:1,drop:0},snap,hints,step,revealed;
-let undo=[],redo=[],point=null,drag=null,notice,modal=null,exporting=false;
+let undo=[],redo=[],point=null,drag=null,notice,noticeText,modal=null,exporting=false;
 const isDaily=()=>data.id.startsWith('d');
-function toast(msg){
- const out=$('output');out.hidden=false;out.textContent=msg;
- clearTimeout(notice);notice=setTimeout(()=>out.hidden=true,2100);
+function toast(message){
+ noticeText=typeof message==='string'?()=>t(message):()=>instruction(message);
+ const out=$('output');out.hidden=false;out.textContent=noticeText();
+ clearTimeout(notice);notice=setTimeout(()=>{out.hidden=true;noticeText=null},2100);
 }
 function persist(){
  data.drafts[data.id]={d,snap,hints,revealed,tool,color,scale};
  const dates=Object.keys(data.drafts).filter(k=>k.startsWith('d')&&k!==data.id).sort((a,b)=>+b.slice(1)-a.slice(1));
  for(const k of dates.slice(14))delete data.drafts[k];
- try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data))}catch{toast(t('fault'))}
+ try{tabSave.setItem(key,JSON.stringify(data))}catch{toast('fault')}
 }
 function load(id){
  dialog.close();modal=null;
+ if(id!==data.id&&id==='d'+today()){
+   try{
+     const latest=JSON.parse(tabSave.getItem(key));
+     const draft=latest?.drafts?.[id],best=latest?.best?.[id];
+     if(draft&&good(draft.d))data.drafts[id]=draft;
+     if(Number.isInteger(best)&&best>=0&&best<=100)data.best[id]=Math.max(best,data.best[id]||0);
+   }catch{}
+ }
  data.id=id;
  if(id==='free')goal=null;
  else if(isDaily()){const day=+id.slice(1);goal=D.recipe(6+day%30,day)}
@@ -436,9 +465,9 @@ function apply(p,hit,moved=false){
    if(hit)commit({...d,[hit.k]:d[hit.k].filter((q,i)=>i!==hit.i)});
    return;
  }
- if(!shapes.includes(tool)){toast(instruction(step));return}
+ if(!shapes.includes(tool)){toast(step);return}
  const next=putMark(p,hit,moved);
- if(next)commit(next);else toast(t('cap'));
+ if(next)commit(next);else toast('cap');
 }
 $('#finger').onclick=()=>{
  if(step?.p&&!drag)apply(step.p,target(step.p));
@@ -452,7 +481,7 @@ marks.onpointerdown=e=>{
    marks.setPointerCapture(e.pointerId);return;
  }
  if(frame){stopFold();render()}
- if(!shapes.includes(tool)&&tool!=='erase'){toast(instruction(step));return}
+ if(!shapes.includes(tool)&&tool!=='erase'){toast(step);return}
  const pos=xy(e);
  // Allow a tap anywhere inside the guide ring, including along a diagonal edge.
  const onRing=step?.p&&Math.hypot((pos.x-step.p.x)*marks.clientWidth/marks.clientHeight,pos.y-step.p.y)<.105;
@@ -494,7 +523,7 @@ marks.onlostpointercapture=marks.onpointercancel=e=>{
  if(drag?.id===e.pointerId){point=drag=null;overlay();drawLive(d)}
 };
 marks.onkeydown=e=>{
- if(revealed)return;
+ if(revealed||e.altKey||e.ctrlKey||e.metaKey)return;
  if(step?.tool==='ready'){
    if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}
    return;
@@ -516,7 +545,7 @@ marks.onkeydown=e=>{
 $('#undo').onclick=()=>historyStep(undo,redo);
 $('#redo').onclick=()=>historyStep(redo,undo);
 $('#clear').onclick=()=>commit(D.blank());
-$('#grid').onclick=()=>{hints=false;snap=!snap;toast(t(snap?'snap':'loose'));refresh()};
+$('#grid').onclick=()=>{hints=false;snap=!snap;toast(snap?'snap':'loose');refresh()};
 $('#hint').onclick=()=>{hints=!hints;refresh()};
 $('#erase').onclick=()=>select(tool==='erase'?'tie':'erase');
 $('#open').onclick=reveal;
@@ -532,7 +561,7 @@ $('#daily').onclick=()=>load('d'+today());
 $('#save').onclick=()=>{
  const i=data.gallery.findIndex(x=>same(x,d));
  if(i>=0)data.gallery.splice(i,1);
- else if(data.gallery.length===60){toast(t('full'));return}
+ else if(data.gallery.length===60){toast('full');return}
  else data.gallery.unshift(d);
  persist();status();
 };
@@ -608,15 +637,19 @@ async function exportPNG(obj,btn){
    const link=document.createElement('a');
    link.download='tie-dye-'+Date.now()+'.png';link.href=URL.createObjectURL(blob);link.click();
    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
- }catch{toast(t('exportFail'))}
+ }catch{toast('exportFail')}
  finally{btn.innerHTML=backup;btn.disabled=false;exporting=false}
 }
 $('#png').onclick=e=>exportPNG(d,e.currentTarget);
 window.addEventListener('keydown',e=>{
  if(dialog.open||revealed||!e.ctrlKey&&!e.metaKey)return;
- if(e.key.toLowerCase()==='z'){e.preventDefault();(e.shiftKey?$('#redo'):$('#undo')).click()}
+ if(['z','y'].includes(e.key.toLowerCase())){e.preventDefault();(e.shiftKey||e.key.toLowerCase()==='y'?$('#redo'):$('#undo')).click()}
 });
-window.addEventListener('boopland:languagechange',()=>{refresh();if(dialog.open&&modal)show(...modal)});
+window.addEventListener('boopland:languagechange',()=>{
+ refresh();
+ if(noticeText)$('output').textContent=noticeText();
+ if(dialog.open&&modal)show(...modal);
+});
 window.addEventListener('pagehide',persist);
 load(window.BooplandFeed ? String(window.BooplandFeed.pick(36)) : data.id);new ResizeObserver(resize).observe($('#mat'));
 })();

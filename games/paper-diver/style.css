@@ -3,6 +3,7 @@
   --paper:#fffbef; --ink:#433f33; --muted:#6b6c57; --line:#d9cbb1;
   --green:#506e53; --rust:#a84729; --title:"KaiTi","STKaiti","Kaiti SC",Georgia,serif;
 }
+:root:is(:lang(ru), :lang(tr), :lang(es)){--title:Georgia,serif}
 html,body {margin:0; width:100%; color:var(--ink); font:16px/1.4 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:#f6efde}
 body {background:radial-gradient(ellipse at 50% 38%,#fffdf3,#fbf6e8 68%,#f6edda); -webkit-tap-highlight-color:transparent}
 body:after {position:fixed;inset:0;pointer-events:none;content:"";background:url("../../assets/game-grain.svg");z-index:4;opacity:.86}
@@ -32,7 +33,9 @@ h1 {margin:0;display:flex;align-items:center;gap:9px;font:700 clamp(20px,3.4vw,2
 #pool {width:100%;height:100%;position:absolute;inset:0;border-radius:0 0 23px 18px}
 #lesson {position:absolute;top:5%;right:5%;width:34%;max-width:296px;text-align:center;color:#704b34;font-weight:600;pointer-events:none;font-family:var(--title);font-size:19px}
 #demo {width:100%;display:block}
-#lesson div {display:grid; grid-template-columns:1fr 1fr;gap:8%}
+#lesson div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%}
+#lesson span {overflow-wrap:anywhere;text-wrap:balance}
+#lesson:not(:lang(zh),:lang(ko),:lang(ja)) {font-family:"Segoe UI",sans-serif}
 #live {position:absolute;top:3%;right:3%;font-size:clamp(14px,2.3vw,21px);font-weight:600;color:#665c44;background:#fffbefbd;border-radius:12px;padding:2px 7px;font-variant-numeric:tabular-nums;pointer-events:none}
 #console {min-height:96px;display:flex;align-items:center;gap:6%;justify-content:center;padding:14px 3% 2px}
 #aim {flex:1;max-width:660px;padding:8px 15px 0}
@@ -64,7 +67,7 @@ button.primary:active:enabled,#jump.down,#jump.down:hover {background:#945433;bo
 #stats {font-size:15px;color:#605942;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 #reason {border-top:1px dashed var(--line);padding-top:8px;margin-top:10px;font-weight:600}
 #total {color:var(--green);font-weight:bold}
-dialog {max-width:min(94vw,500px);max-height:92vh;max-height:92dvh;overscroll-behavior:contain;border-radius:17px 13px 15px 11px;border:1px solid #b4a88d;box-shadow:0 12px 50px #41331b30;padding:0 18px 16px;background:var(--paper);color:var(--ink)}
+dialog {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:min(min(94vw,500px),100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);max-height:92vh;max-height:min(92dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);overscroll-behavior:contain;border-radius:17px 13px 15px 11px;border:1px solid #b4a88d;box-shadow:0 12px 50px #41331b30;padding:0 18px 16px;background:var(--paper);color:var(--ink)}
 dialog::backdrop {background:#42361f45}
 .sheetHead {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;position:sticky;top:0;z-index:1;background:var(--paper);border-bottom:1px solid var(--line)}
 h2 {font:700 23px var(--title);margin:0}
@@ -165,3 +168,4 @@ main {grid-template-columns:minmax(0,1fr)}
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(#lesson, #lesson div, #lesson span) { min-width: 0; white-space: normal; overflow-wrap: anywhere; letter-spacing: normal; }
 }
+:root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }

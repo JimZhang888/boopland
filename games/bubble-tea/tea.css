@@ -54,7 +54,7 @@ main {display:grid; grid-template-rows: minmax(0,1fr) auto; min-height:0; justif
 .recipe strong {color:var(--green)}
 #pages {margin-top:6px}
 @media(hover:hover) {
-  button:hover:not(:disabled),a:hover {transform:translateY(-2px); background-color:#eee6cd}
+  button:hover:not(:disabled),a:hover {background-color:#eee6cd}
   .pair button:first-child:hover {background-color:#49684f}
 }
 button:active:not(:disabled),a:active {transform:scale(.96)}
@@ -96,3 +96,4 @@ button:active:not(:disabled),a:active {transform:scale(.96)}
   .recipe {gap:2px; font-size:12px; padding:4px 3px}
 }
 #shelf .recipe:only-child {grid-column:1/-1; justify-self:center; width:min(100%,240px)}
+:root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="five-pebbles.title">抓石子儿</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="5" data-load-images="#art"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="6" data-load-images="#art"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=e7d017dedc6d">
 <img hidden id="art" src="play.webp" alt="">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
   <defs>
@@ -55,7 +55,7 @@
         <div id="steps"></div>
         <div id="score"></div>
       </div>
-      <div id="field">
+      <div id="field" data-drag-input="pointer">
         <canvas id="board" aria-hidden="true"></canvas>
         <button class="stone"></button><button class="stone"></button><button class="stone"></button><button class="stone"></button><button class="stone"></button>
         <button id="flip" hidden><svg viewBox="0 0 24 24"><use href="#ico-flip"/></svg><span data-i18n="flip">翻手</span></button>
@@ -76,10 +76,10 @@
   </div>
   <div id="body"></div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="words.js?v=4a0efc925011"></script>
 <script src="round.js"></script>
 <script src="paint.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=9e31ce2d83b5"></script>
 </body>
 </html>

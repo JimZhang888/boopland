@@ -123,6 +123,16 @@ test('seeded randomized play: every AI choice is legal, movement agrees with ora
     }
   }assert.ok(count>2000);
 });
+test('AI routes follow live terrain edits and recover after restoring the map',()=>{
+  const state=act(E.create(0,'normal',9127),{type:'end'}),rows=E.LEVELS[0].rows;
+  const original=rows[2],open={type:'move',id:'a1',x:4,y:2};
+  assert.deepEqual(E.chooseAI(state),open);
+  try{
+    rows[2]=original.slice(0,5)+'~'+original.slice(6);
+    assert.deepEqual(E.chooseAI(state),{type:'move',id:'a1',x:5,y:1});
+  }finally{rows[2]=original;}
+  assert.deepEqual(E.chooseAI(state),open);
+});
 test('complete seeded AI-versus-AI campaigns always terminate legally on all three difficulties',()=>{
   const results=[];for(const difficulty of ['easy','normal','hard'])for(let levelId=0;levelId<12;levelId++){
     let s=E.create(levelId,difficulty,100+levelId),steps=0;while(s.status==='active'&&steps<1000){const result=E.aiStep(s);assert.ok(result.ok);s=result.state;invariant(s);steps++;}
@@ -136,3 +146,38 @@ for(const witness of require('./verification/victory-paths.json'))test(`independ
   for(const command of witness.actions){assert.equal(state.status,'active');if(state.turn==='a')assert.deepEqual(command,E.chooseAI(state),'witness must use the real opponent policy');state=act(state,command);invariant(state);}
   assert.equal(state.status,'won');assert.equal(state.reason,witness.reason);assert.equal(state.round,witness.round);assert.ok(E.medal(state)>=1);
 });
+
+// Reproducible no-loss strategies. Commands are player input only, the AI responds live.
+// p1>34 = move unit 1 to (3,4), p2xa1 = attack opponent 1, p0:supply = resupply.
+const fullMedalRoutes = [
+  'p1>44 p1:capture p0>33 p0:wait end p1>63 p1xa0 p0>32 p0xa1 end p1>83 p1:capture',
+  'p0>24 p2>52 p2xa1 end p2xa0 p1>33 p1xa2 p0xa2 end p0>03 p0:supply p1>42 p1:capture p2:supply end p0>33 p1:supply p2xa1',
+  'p1>36 p0>24 p2>22 p2:wait p0:wait p1:wait end p0>44 p0:capture p1>66 p1xa2 p2>42 p2:wait end p1xa2 p0>64 p0xa2 p2>41 p2:wait end p0>83 p0:capture',
+  'p0>24 p2>30 p1>22 p1:wait p2:wait p0:wait end p0>44 p0:capture p1>42 p1:capture p2>51 p2xa1 end p1xa1 p2>52 p2xa0 p0xa0 end',
+  'p3>04 p2>42 p1>44 p1:capture p0>22 end p0>33 p2xa1 p3>24 end p3xa2 p2>62 p2xa3 p0>53 p0xa2 end p0>73 p0xa3 p1xa0 p2xa3 p3xa0',
+  'p2>31 p0>23 p3>25 p1>12 p1:wait p3:wait p2:wait p0:wait end p0>44 p0:capture p3xa2 p2>33 p2xa2 p1>23 p1:wait end p2xa1 p3xa0 p0xa0 p1>11 p1:wait end p0>42 p0:capture p3xa1 p2>53 p2xa1 p1>32 p1:wait end p3>34 p0xa3 p1>51 p1xa3',
+  'p0>24 p1>33 p3>03 end p3>23 p0>44 p0:capture p1>43 p1:capture p2>22 p2xa1 end end',
+  'p1>43 p0>23 p3>03 p2>42 end p3>04 p1>63 p1xa1 p0>43 p0:capture p2>34 p2xa2 end p3xa2 p2>55 p2xa0 p1xa0 p0:supply end p1xa3 p0>62 p0xa3 p3>02 p3:supply p2>73 p2xa3',
+  'p0>22 p1>44 p1:capture p2>32 end p3>03 p1>64 p1xa4 p2xa1 end p3xa1 p1>83 p1:capture',
+  'p0>33 p3>25 p4>02 p1>23 p2>21 p4:wait p3:wait p2:wait p0:wait p1:wait end p2>41 p2xa2 p0xa2 p3>45 p3xa2 p4>13 p1>22 p4:wait p1:wait end p4xa2 p0>44 p0:capture p1>43 p1:capture p3xa3 p2>61 p2xa4 end p3:supply p1>42 p1:capture p2xa4 p4xa1 p0>43 p0xa1 end',
+  'p1>33 p3>25 p4>21 p0>23 p2>14 p4:wait p3:wait p1:wait p0:wait p2:wait end p1>42 p1:capture p0>43 p0:capture p4xa3 p3xa4 p2>33 p2:wait end p4xa3 p3xa4 p2>55 p2xa4 p0>44 p0:capture p1:supply end p2xa1 p4>32 p3>34 p3:supply p1>52 p1xa2 p0>43 p0xa2 p4:supply end p3xa2 p2>75 p2xa0 p0>63 p0xa0 p1:supply p4>43 p4:wait end p4xa0',
+  'p3>25 p0>24 p5>36 p4>10 p2>32 p1>03 end p5xa2 p1>22 p0>44 p0:capture p3>33 p3xa2 p2>21 p4>11 end p2xa3 p5xa1 p0>65 p0xa4 p3>31 p3xa3 p1>42 p1:capture p4>13 end p5xa0 p4xa1 p0>86 p0xa4 p1>62 p1xa5 p2>03 p2:supply p3>32 p3xa1 end p2>22 p0>83 p0:capture',
+];
+fullMedalRoutes.forEach((line,id)=>test('campaign '+(id+1)+': three medals are attainable in Standard',()=>{
+  let state=E.create(id,'normal',(id+1)*9127);
+  for(const token of line.split(' ')){
+    assert.equal(state.turn,'p');
+    let command={type:'end'};
+    if(token!=='end'){
+      const id=token.slice(0,2),suffix=token.slice(3);
+      if(token[2]==='>')command={type:'move',id,x:Number(suffix[0]),y:Number(suffix[1])};
+      else if(token[2]==='x')command={type:'attack',id,target:suffix};
+      else command={type:suffix,id};
+    }
+    state=act(state,command);
+    while(state.turn==='a'&&state.status==='active')state=act(state,E.chooseAI(state));
+  }
+  assert.equal(state.status,'won');
+  assert.equal(E.medal(state),3);
+  assert.equal(E.medal(E.restore(state)),3);
+}));

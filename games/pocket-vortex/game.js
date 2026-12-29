@@ -10,9 +10,9 @@
   const time=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
   const precise=s=>time(s)+'.'+Math.floor(s*10)%10;
   const key=(id,timed)=>id+(timed?'T':'R');
-  const read=(name,session=false)=>{try{return JSON.parse((session?sessionStorage:localStorage).getItem(name))}catch{return null}};
+  const read=(name,session=false)=>{try{return JSON.parse((session?sessionStorage:(window.BooplandStorage??localStorage)).getItem(name))}catch{return null}};
   function save(name,data,session=false) {
-    try {const storage=session?sessionStorage:localStorage;
+    try {const storage=session?sessionStorage:(window.BooplandStorage??localStorage);
       if(data)storage.setItem(name,JSON.stringify(data));else storage.removeItem(name);
     }catch{/* Private mode and storage quota do not affect this run. */}
   }
@@ -27,6 +27,11 @@
   const prefs=read(storeKey),scores=bests();
   let g,state,dialog,pointer,goal,record,finishTime=0,previous=0,raf=0,miniTime=0,dirty=true;
   function savePrefs(){
+    for(const [id,other] of Object.entries(bests())){
+      const own=scores[id];
+      scores[id]=!own?other:{score:Math.max(own.score,other.score),age:Math.min(own.age,other.age),
+        swept:own.swept||other.swept===true,streak:Math.max(own.streak,other.streak)};
+    }
     save(storeKey,{id:g.id,timed:g.timed,scores});
   }
   function checkpoint(){
@@ -93,6 +98,7 @@
     if(!dirty)return;
     dirty=false;
     $('#ready').hidden=state!=='ready';
+    $('#ready').inert=!!dialog;
     txt('#cue span',t('hint')+(g.timed?' · '+t('zones',{n:City.zoneGoal[g.id]}):''));
     $('#growth').hidden=state==='ready';
     $('#timerIcon').setAttribute('href',g.timed?'#timeIcon':'#leafIcon');
@@ -202,7 +208,10 @@
       btn('maps',()=>open('maps'));
       if(!win)btn('relax',()=>start(g.id,false));
       btn('retry',()=>start(g.id,g.timed),!win);
-      if(win)btn('next',()=>start((g.id+1)%3,g.timed),true);
+      if(win){
+        const next=(g.id+1)%3,button=btn('next',()=>start(next,g.timed),true);
+        if(!next)button.textContent='↻ '+t('map0');
+      }
     }else if(page==='reset'){
       el(body,'div','note',t('lose'));
       btn('back',()=>open('pause'));

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title data-i18n="paws-and-fish.title">猫爪抢鱼干</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="6"></script>
   <script defer src="../../analytics.js"></script>
   <link rel="icon" href="../../favicon.png">
 </head>
 <body>
-<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
 <link rel="stylesheet" href="style.css">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
@@ -44,11 +44,11 @@
     <div class="middle"><b id="clock"></b><small id="goal"></small></div>
     <div class="player"><div class="row"><button id="choose"><strong id="right"></strong><svg viewBox="0 0 20 20"><path d="M4 7L10 13L16 7"/></svg></button><span id="role1"></span></div><div id="score1" class="score"></div></div>
    </div>
-   <div id="stage"><canvas aria-hidden="true"></canvas><div id="cue" hidden></div></div>
+   <div id="stage" data-drag-input="pointer"><canvas aria-hidden="true"></canvas><div id="cue" hidden></div></div>
    <section id="info" role="status" aria-live="polite"><strong id="state"></strong><span id="hint"></span></section>
    <div id="controls">
-     <button id="p0" class="pad"><svg><use href="#paw"/></svg><b></b><kbd></kbd></button>
-     <button id="p1" class="pad"><svg><use href="#paw"/></svg><b></b><kbd>L</kbd></button>
+     <button id="p0" data-drag-input="pointer" class="pad"><svg><use href="#paw"/></svg><b></b><kbd></kbd></button>
+     <button id="p1" data-drag-input="pointer" class="pad"><svg><use href="#paw"/></svg><b></b><kbd>L</kbd></button>
    </div>
    <div id="result" hidden><button id="again"></button><button id="switch" data-i18n="paws-and-fish.album"></button></div>
  </section>
@@ -60,10 +60,10 @@
    </div>
  </section>
 </main>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="words.js?v=b18caa477771"></script>
 <script src="engine.js"></script>
 <script src="art.js"></script>
-<script src="play.js?v=56b733c4a90c"></script>
+<script src="play.js?v=274800a28887"></script>
 </body>
 </html>

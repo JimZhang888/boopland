@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#f5f1e5">
   <meta name="description" content="在方格纸上，和铅笔画的小蛇一起慢慢长大。" data-i18n-content="paperSnake.description">
   <title data-i18n="paperSnake.pageTitle">纸上贪吃蛇 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="5"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="../../assets/game-paper.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
+  <link rel="stylesheet" href="style.css?v=fc0b3fcf21fb">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <path id="arrow" d="M15 25Q14 15 15.5 5M5 15Q10 9 15.5 4Q20 9 25 15L23 15" />
@@ -63,7 +63,7 @@
         </header>
         <div class="board-space">
           <div id="board-wrap">
-            <canvas id="board" width="600" height="600" tabindex="0" data-i18n-label="paperSnake.canvas"></canvas>
+            <canvas id="board" data-drag-input="pointer" width="600" height="600" tabindex="0" data-i18n-label="paperSnake.canvas"></canvas>
             <section id="overlay" data-state="ready" aria-labelledby="overlay-title">
               <div class="overlay-card">
                 <canvas id="sketch" width="840" height="434" aria-hidden="true"></canvas>
@@ -126,14 +126,14 @@
     <p data-i18n="paperSnake.ruleWall">别碰到纸的边缘，也别撞到自己。</p>
     <p data-i18n="paperSnake.ruleMove">方向键、WASD、屏幕方向按钮或在棋盘上滑动，都能转向。</p>
     <p data-i18n="paperSnake.rulePause">空格 / P / Esc 暂停；切换页面时会自动暂停。</p>
-    <p data-i18n="paperSnake.ruleSpeed">三档速度各自保存最高分，本局开始后速度固定。</p>
+    <p data-i18n="paperSnake.ruleSpeed">四档各记最高分，开局后不能换档。前三档匀速，「加速」每吃一个苹果就快一点，吃满 21 个达到极速。</p>
     <button id="help-done" class="primary" data-i18n="paperSnake.gotIt">知道啦</button>
   </dialog>
   <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
-  <script src="../../i18n.js"></script>
-  <script src="translations.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="translations.js?v=92e8a81c23fe"></script>
   <script src="engine.js"></script>
   <script src="art.js"></script>
-  <script src="game.js"></script>
+  <script src="game.js?v=a0c3d238050a"></script>
 </body>
 </html>

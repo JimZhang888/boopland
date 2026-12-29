@@ -184,7 +184,7 @@ h2 { font: 30px/1.25 var(--hand); text-wrap: balance }
 #start-hint { color: var(--muted); font-size: 14px }
 dialog {
   text-align: left; color: var(--ink); padding: 30px;
-  width: min(520px, calc(100% - 28px)); max-height: calc(100dvh - 28px); overflow: auto;
+  width: min(520px, calc(100% - 28px)); max-height: calc(100dvh - max(28px,env(safe-area-inset-top) + env(safe-area-inset-bottom))); overflow: auto;
 }
 dialog::backdrop { background: #313c2560; backdrop-filter: blur(3px) }
 dialog h2 { text-align: center; font-size: 26px; margin: 5px 18px }
@@ -193,7 +193,7 @@ dialog .primary { display: block; margin: 18px auto 0; min-width: 135px }
 #example { width: min(100%, 300px); display: block; margin: 10px auto }
 .close-help { position: absolute; top: 6px; right: 6px; background: none; border: none; box-shadow: none }
 @media (hover:hover) {
-  button:enabled:hover, a:hover { background-color: #f1f3d8; transform: translateY(-2px) }
+  button:enabled:hover, a:hover { background-color: #f1f3d8;}
   .primary:enabled:hover { background-color: #415f32 }
 }
 @media (pointer:coarse), (max-width:1080px) { kbd { display: none } }
@@ -349,3 +349,5 @@ dialog .primary { display: block; margin: 18px auto 0; min-width: 135px }
 }
 
 #help-title { margin-inline: 30px; text-wrap: balance; }
+:root:lang(vi) { --hand:"Palatino Linotype","Times New Roman",serif; }
+dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }

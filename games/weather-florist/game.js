@@ -54,7 +54,7 @@
   const sources = ['booked','walk'];
   const flower = i=>t(F.flowers[i]);
   let state = F.start(), cart = F.empty(), ticket = null, accent = null, plan = [];
-  let dialogMode = '', noticeTimer, blocked = false, recovered = false;
+  let dialogMode = '', noticeTimer, blocked = false, recovery = '';
   const today = ()=>F.today(state);
   const paid = ()=>state.orders.filter(o=>o.paid).length;
   const sumBy = k=>F.sum(state.ledger.map(d=>d[k]));
@@ -85,39 +85,30 @@
       if (end) album.add(end);
     }
     try {
-      localStorage.setItem(key,JSON.stringify({version:2,album:[...album],journal:state.journal,cart,plan,ticket,accent}));
+      (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key,JSON.stringify({version:2,album:[...album],journal:state.journal,cart,plan,ticket,accent}));
+      blocked=false;
     } catch { blocked=true; }
   }
   function load() {
     let raw;
-    try { raw=localStorage.getItem(key); } catch { blocked=true; }
+    try { raw=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key); } catch { blocked=true; }
     if (!raw) return;
     try {
       if (raw.length>45000) throw Error('size');
       const data=JSON.parse(raw);
       if (data.version===2) {
-        state=F.replay(data.journal);
         if (Array.isArray(data.album)) for (const end of data.album) if (outcomes.includes(end)) album.add(end);
-        if (state.phase==='buy') {
-          if (F.quote(state,data.cart).error) throw Error('cart');
-          cart=data.cart;
-        }
-        if (['buy','sell'].includes(state.phase)) {
-          if (!Array.isArray(data.plan) || data.plan.length>7 || data.plan.some(([src,i])=>
-            !sources.includes(src)||!Number.isInteger(i)||!F.flowers[i])) throw Error('draft');
-          plan=data.plan;
-        }
-        if (state.phase==='sell') {
-          ticket=data.ticket; accent=data.accent;
-          if (!active()||!Number.isInteger(accent)||!F.flowers[accent]||
-              (active().paid && active().accent!==accent)) throw Error('ticket');
-        }
+        state=F.replay(data.journal);
+        const draft=F.restoreDraft(state,data);
+        ({cart,plan,ticket,accent}=draft);
+        if (draft.repaired) recovery='draftRecovered';
+        if (state.phase==='sell' && ticket===null) choose(state.orders.find(o=>!o.paid)||state.orders[0]);
       } else {
         state=F.migrate(data.state||data);
         if (state.phase==='sell') choose(state.orders.find(o=>!o.paid)||state.orders[0]);
       }
     } catch {
-      state=F.start(); resetDraft(); recovered=true;
+      state=F.start(); resetDraft(); recovery='recovered';
     }
   }
   function names(counts) {
@@ -474,8 +465,12 @@
             body.append(ledgerRow(F.seasons[i],(s.star?'★ ':'')+signed(s.profit)+' · ♥ '+s.hearts));
           }
           para(t('endings')); drawAlbum(body);
-          link('retry');
-          main('again',()=>showDialog('fresh'));
+          const report=node('div','year-report');
+          report.append(...body.children);
+          const actions=node('div','year-actions');
+          actions.append(button(t('retry'),()=>showDialog('retry'),'retry','secondary'),
+            mainButton('again',()=>showDialog('fresh')));
+          body.append(report,actions);
           break;
         }
         if (dialogMode==='goals') {
@@ -567,5 +562,5 @@
     }
   });
   load(); update();
-  if (blocked||recovered) notify(t(blocked?'offline':'recovered'));
+  if (blocked||recovery) notify(t(blocked?'offline':recovery));
 })();

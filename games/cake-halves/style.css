@@ -52,6 +52,7 @@ p{margin:14px 0}
 #scale{display:flex;justify-content:space-around;text-align:center;background:#fffaf0;padding:10px;border-radius:15px}
 #album{width:min(94%,620px);padding:0 14px 14px}
 #sum{gap:5px}
+@media(max-width:375px){.dialog-head{gap:6px}.dialog-head h2{font-size:18px;min-width:0;overflow-wrap:anywhere}#sum{font-size:13px;gap:3px;white-space:nowrap}}
 #pages{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;padding:10px 0}
 #pages button{flex-direction:column;gap:3px;font-size:14px;min-height:78px;border-radius:12px 9px 12px 15px;border:1px solid #c4ae8e;background:#fffaf0;padding:4px 0}
 #pages button[aria-current=true]{border:2px solid var(--sage);background:#e0ebd5}

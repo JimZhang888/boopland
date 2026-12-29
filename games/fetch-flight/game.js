@@ -23,7 +23,7 @@
   const scores=C.map((_,i)=>[1,2].includes(memory?.scores?.[i])?memory.scores[i]:0);
   let muted=!!memory.muted, sound, mode='',pointer=null,clock=0,prev,frame;
   const g={index:0,leg:0,stage:'aim'};
-  function save() {
+  function save(setting) {
     try{
       const store=feed?.storage??localProgress;
       // A second tab may have earned a paw since this one was opened.
@@ -36,7 +36,7 @@
       store.setItem(key,JSON.stringify({
         index:g.index,leg:g.leg,first:g.first,variant:g.variant,aim:[g.a.x,g.a.y],scores,muted,
         adjusted:g.edited,clear:g.pass?g.jump:null
-      }));
+      }),setting);
       sessionOnly=false;
     }catch{sessionOnly=true}
   }
@@ -301,7 +301,7 @@
     muted=!muted;
     if(muted)sound?.suspend().catch(()=>{});
     else {audioOn();play(450,690)}
-    save();showInfo();
+    save('muted');showInfo();
   };
   function modalContent(){
     dialog.querySelector('h2').textContent=t(mode);

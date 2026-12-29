@@ -1,23 +1,23 @@
 {
   "title": "弹球小堡",
-  "description": "沿城墙走位弹射，融合八种魔法球，守住四章敌阵并建造自己的纸上小堡。",
+  "description": "借铜铃反弹，穿折页门奇袭，融合魔法球守住四章小堡，再挑战每日四首领。",
   "path": "./games/ricochet-delvers/index.html",
   "category": "动作",
   "color": "#fdf0de",
   "cover": "./games/ricochet-delvers/cover-art-v2.webp",
   "locales": {
-    "en": { "title": "Ricochet Keep", "description": "Strafe the rampart, fuse eight magic orb types, repel four chapters of foes and grow your paper keep." },
-    "ja": { "title": "こだまの小砦", "description": "城壁を動きながら魔球を反射。8種の球を融合し、4章の敵陣から紙の小砦を守り育てよう。" },
-    "ko": { "title": "통통 작은 성", "description": "성벽을 따라 이동하고 8종 마법 구슬을 융합해 4장의 적을 막으며 종이 성을 키우세요." },
-    "fr": { "title": "Le Fort des ricochets", "description": "Longez le rempart, fusionnez huit types d’orbes et repoussez quatre chapitres d’ennemis pour bâtir votre fort de papier." },
-    "de": { "title": "Die Murmelburg", "description": "Bewege dich an der Mauer, fusioniere acht Kugelarten und verteidige deine wachsende Papierburg durch vier Kapitel." },
-    "es": { "title": "Fortín de rebotes", "description": "Muévete por la muralla, fusiona ocho tipos de esferas y supera cuatro capítulos de enemigos para ampliar tu fortín de papel." },
-    "pt-BR": { "title": "Forte dos ricochetes", "description": "Mova-se pela muralha, funda oito tipos de esferas e vença quatro capítulos de inimigos para ampliar seu forte de papel." },
-    "vi": {"title":"Pháo đài bóng nảy","description":"Bỏ quầng quang khỏi chuông, lẩn qua cổng và hợp nhất phép thuật để bảo vệ bốn chương. Đối mặt với 4 boss hàng ngày."},
-    "tr": {"title":"Seken top kalesi","description":"Çanlardan banka kürelerini çıkar, portallardan sıçra ve dört bölümü korumak için büyü birleştirici kullan. Günlük 4 patronla karşılaş."},
-    "id": {"title":"Benteng Pantulan","description":"Bank orbs off bells, menyelinap melalui portal dan fuse sihir untuk mempertahankan empat bab. Berhadapan dengan empat bos sehari."},
+    "en": { "title": "Ricochet Keep", "description": "Bank orbs off bells, slip through portals and fuse magic to defend four chapters. Face four daily bosses." },
+    "ja": { "title": "こだまの小砦", "description": "鈴と折り門で魔球を操り、融合で紙の砦を守ろう。全4章と毎日のボス4連戦。" },
+    "ko": { "title": "통통 작은 성", "description": "방울과 접이문을 활용하고 마법 구슬을 융합해 4장의 성을 지켜요. 매일 보스 넷에 도전하세요." },
+    "fr": { "title": "Le Fort des ricochets", "description": "Faites rebondir vos orbes sur les cloches, traversez les portails et fusionnez-les. Quatre chapitres et quatre boss par jour." },
+    "de": { "title": "Die Murmelburg", "description": "Nutze Glocken und Falttore, vereine Zauberkugeln und verteidige die Burg in vier Kapiteln. Täglich warten vier Bosse." },
+    "es": { "title": "Fortín de rebotes", "description": "Haz rebotar esferas en campanas, cruza portales y fusiónalas para defender el fortín. Cuatro capítulos y cuatro jefes diarios." },
+    "pt-BR": { "title": "Forte dos ricochetes", "description": "Rebata esferas nos sinos, use os portais e faça fusões para defender o forte. Quatro capítulos e quatro chefes por dia." },
+    "vi": {"title":"Pháo đài bóng nảy","description":"Nảy bi qua chuông đồng, đánh bất ngờ qua cổng gấp và hợp nhất bi phép để giữ thành suốt bốn chương. Mỗi ngày còn có bốn trùm chờ bạn."},
+    "tr": {"title":"Seken top kalesi","description":"Tunç çandan sektir, katlı kapılardan sürpriz saldırılar yap ve büyülü topları birleştir. Kaleni dört bölüm boyunca savun, ardından günün dört baş düşmanıyla yüzleş."},
+    "id": {"title":"Benteng Pantulan","description":"Pantulkan bola dari lonceng perunggu dan serang lewat gerbang lipat. Lebur bola ajaib untuk menjaga benteng selama empat bab, lalu hadapi empat bos harian."},
     "zh-TW": {"title":"彈球小堡","description":"借銅鈴反彈，穿摺頁門奇襲，融合魔法球守住四章小堡，再挑戰每日四首領。"},
-    "ru": {"title":"Крепость рикошетов","description":"Банк орбиты от колоколов, проскальзывать через порталы и сплав магии, чтобы защитить четыре главы. Четыре ежедневных босса."},
-    "it": {"title":"Forte dei rimbalzi","description":"Sfere di banca fuori campane, scivolare attraverso portali e fusione di magia per difendere quattro capitoli. Affronta quattro boss giornalieri."}
+    "ru": {"title":"Крепость рикошетов","description":"Используйте отскоки от колокола и складные врата для внезапных атак. Объединяйте волшебные шары и защищайте форт четыре главы. Каждый день вас ждут четыре босса."},
+    "it": {"title":"Forte dei rimbalzi","description":"Sfrutta i rimbalzi sulla campana e sorprendi i nemici dai portali. Fondi biglie magiche, difendi il forte per quattro capitoli e affronta i quattro boss del giorno."}
   }
 }

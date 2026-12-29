@@ -1,7 +1,7 @@
 {
   "order": 97,
   "title": "山间小旅馆",
-  "description": "翻开三天的预订，为六间山中客房安排日出、清静与结伴而来的旅人。",
+  "description": "为六间客房排房，改造天窗与暖炉，留住熟客，迎接周末账单。",
   "category": "策略",
   "path": "./games/hillside-inn/index.html",
   "cover": "./games/hillside-inn/cover-art-v2.webp",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "山间小旅馆",
-      "description": "翻开三天的预订，为六间山中客房安排日出、清静与结伴而来的旅人。"
+      "description": "为六间客房排房，改造天窗与暖炉，留住熟客，迎接周末账单。"
     },
     "en": {
       "title": "Hillside Inn",
-      "description": "Run a six-room mountain inn for three nights. Find a sunrise view, a quiet corner or two rooms side by side."
+      "description": "Fill six rooms, fit skylights and stoves, and win over regulars before the rent comes due."
     },
     "ja": {
       "title": "山あいの小宿",
-      "description": "山あいの六室の宿を三日間切り盛り。朝日、静けさ、連れの隣室を望む旅人に部屋を割り当てよう。"
+      "description": "六室の宿で部屋を割り振り、天窓やストーブを設置。常連を増やして週末の家賃を払おう。"
     },
     "ko": {
       "title": "산속 작은 여관",
-      "description": "산속 여관의 여섯 객실을 사흘간 운영하세요. 일출과 고요함, 일행의 옆방을 바라는 손님을 맞이하세요."
+      "description": "여섯 객실을 배정하고 천창과 난로를 달아 보세요. 단골을 늘려 주말 임대료를 마련하세요."
     },
     "fr": {
       "title": "L’Auberge des cimes",
-      "description": "Tenez une auberge de six chambres pendant trois nuits. Offrez le soleil levant, le calme ou deux chambres voisines aux voyageurs."
+      "description": "Attribuez six chambres, installez lucarnes et poêles, puis fidélisez vos clients pour payer le loyer."
     },
     "de": {
       "title": "Bergherberge",
-      "description": "Führe drei Nächte lang eine Bergherberge mit sechs Zimmern. Finde Morgensonne, Ruhe und Nachbarzimmer für deine Gäste."
+      "description": "Vergib sechs Zimmer, baue Dachfenster und Öfen ein und gewinne Stammgäste für die Wochenmiete."
     },
     "es": {
       "title": "Posada de montaña",
-      "description": "Gestiona seis habitaciones de montaña durante tres noches. Busca amaneceres, silencio y cuartos contiguos para tus huéspedes."
+      "description": "Asigna seis cuartos, instala tragaluces y estufas y gana clientes fieles para pagar el alquiler."
     },
     "pt-BR": {
       "title": "Pousada da Serra",
-      "description": "Cuide de seis quartos na serra por três noites. Encontre sol da manhã, silêncio e quartos vizinhos para seus hóspedes."
+      "description": "Distribua seis quartos, instale claraboias e aquecedores e conquiste hóspedes fiéis para pagar o aluguel."
     },
     "vi": {
       "title": "Quán trọ sườn núi",
-      "description": "Lấp đầy sáu phòng, lắp cửa sổ và lò nướng, và thu hút khách hàng thường xuyên trước khi thuê nhà đến hạn."
+      "description": "Xếp khách vào sáu phòng, lắp cửa sổ mái và lò sưởi. Giữ chân khách quen và chuẩn bị trả hóa đơn cuối tuần."
     },
     "tr": {
       "title": "Dağ hanı",
-      "description": "Altı oda doldur, pencere ve mutfak tak ve kira ödenmeden önce düzenli müşterileri kazan."
+      "description": "Konukları altı odaya yerleştir, çatı pencereleri ve sobalar ekle. Müdavimlerini koru ve hafta sonu faturalarına hazırlan."
     },
     "id": {
       "title": "Penginapan Bukit",
-      "description": "Isi enam kamar, pasang jendela langit-langit dan kompor, dan dapatkan pelanggan tetap sebelum sewa tiba."
+      "description": "Atur tamu di enam kamar, pasang jendela atap dan pemanas ruangan. Buat tamu tetap datang kembali dan siapkan dana untuk tagihan akhir pekan."
     },
     "zh-TW": {
       "title": "山間小旅館",
@@ -57,7 +57,7 @@
     },
     "ru": {
       "title": "Горная гостиница",
-      "description": "Заполните шесть комнат, установите светильники и печи и завоевайте постоянных клиентов, прежде чем придется платить аренду."
+      "description": "Расселяйте постояльцев по шести номерам, ставьте печи и мансардные окна. Удерживайте постоянных гостей и готовьтесь оплачивать счета в конце недели."
     },
     "it": {
       "title": "Locanda sul colle",

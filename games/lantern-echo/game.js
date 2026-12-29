@@ -52,14 +52,20 @@
   document.documentElement.style.setProperty('--grain','url('+grain.toDataURL()+')');
 
   const key='boopland.lantern-echo.v1';
+  if(!window.BooplandProgress)return;
+  function merge(next,other){
+    if(Number.isSafeInteger(other.best))next.best=Math.max(next.best,other.best);
+    next.earned=next.earned.map((v,i)=>[1,2].includes(other.earned?.[i])?Math.max(v,other.earned[i]):v);
+  }
+  const book=window.BooplandFeed?.storage ?? window.BooplandProgress({merge,settings:{slow:[false,true]}});
   let saved;
-  try {saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))} catch {}
+  try {saved=JSON.parse(book.getItem(key))} catch {}
   const data={
     earned:songs.map((_,i)=>[1,2].includes(saved?.earned?.[i])?saved.earned[i]:0),
     best:Number.isSafeInteger(saved?.best)&&saved.best>0?saved.best:0,
     slow:saved?.slow===true,sound:saved?.sound!==false
   };
-  const save=()=>{try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data))}catch{}};
+  const save=setting=>{try{book.setItem(key,JSON.stringify(data),setting)}catch{}};
   const resume=()=>data.earned.includes(0)?data.earned.indexOf(0):songs.length-1;
   let level=window.BooplandFeed?.pick(songs.length) ?? resume(), endless=false, round=0, record=false, guided=false, used=false;
   let order=[], route=[], rests=[], lamps=[], points=[], home, size, chapter, pos=0, state, current=-1, panel;
@@ -223,6 +229,7 @@
     $('replay').disabled=!done&&(state==='watch'||(endless&&used));
     $('replay').querySelector('span').textContent=done?t(won?'again':'retry'):t('replay')+(endless?' ×'+Number(!used):'');
     const action=won?(endless?'continue':level===29?'levels':'next'):endless?'again':'guide';
+    $('levels').hidden=action==='levels';
     $('action').hidden=!done;
     $('action').innerHTML='<i>'+icon(action==='again'?'replay':action==='guide'?'turn':action==='levels'?'grid':'next')+'</i><span></span>';
     $('action').querySelector('span').textContent=t(action);
@@ -358,7 +365,7 @@
   }
   function launch(name){
     panel=name;pause();drawPanel();sheet.showModal();
-    sheet.querySelector('.paper').scrollTop=0;
+    sheet.querySelector('#content').scrollTop=0;
   }
   function drawPanel(){
     $('heading').textContent=t(panel);
@@ -366,6 +373,7 @@
     const line=id=>'<p data-i18n="'+id+'"></p>';
     const primary=(id,ic)=>'<button class="primary">'+icon(ic)+'<span data-i18n="'+id+'"></span></button>';
     if(panel==='levels'){
+      try{merge(data,JSON.parse(book.getItem(key))||{})}catch{}
       content.innerHTML='<span></span><div class="grid"></div>'+primary('infinite','infinite');
       content.firstElementChild.textContent=t('count',{n:data.earned.filter(Boolean).length})+' · '+t('gold',{n:data.earned.filter(v=>v===2).length});
       const grid=content.querySelector('.grid');
@@ -395,7 +403,7 @@
     BooplandI18n.apply(content);
   }
   $('audio').onclick=()=>{
-    data.sound=!data.sound;save();
+    data.sound=!data.sound;save('sound');
     if(data.sound){wake();chime(3)} else audio?.suspend().catch(()=>{});
     sync();
   };
@@ -405,7 +413,7 @@
   $('close').onclick=()=>sheet.close();
   sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
   sheet.addEventListener('close',unpause);
-  $('slow').onclick=()=>{data.slow=!data.slow;save();sync()};
+  $('slow').onclick=()=>{data.slow=!data.slow;save('slow');sync()};
   $('replay').onclick=()=>{
     if(state==='turn'){used=true;demonstrate()}
     else if(!endless&&state!=='watch')start(level);

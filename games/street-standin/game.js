@@ -11,16 +11,42 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const renderer = StreetArt.stage($('stage'));
   const N=scripts.length;
-  let saved, storage, unavailable=false;
-  try {
-    storage = window.BooplandFeed?.storage ?? localStorage;
-    saved = JSON.parse(storage.getItem(key));
-  } catch { saved=null; }
-  const plans = scripts.map((scene,i) => {
-    const p = saved?.plans?.[i];
-    return Number.isInteger(p)&&p>=0&&p<scene.limit?p:0;
-  });
-  const complete = scripts.map((_,i)=>saved?.complete?.[i]===true);
+  let storage, unavailable=false;
+  try { storage=window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage; }
+  catch { unavailable=true; }
+  const valid=(p,i)=>Number.isInteger(p) && p>=0 && p<scripts[i].limit;
+  function clean(seq,i,current) {
+    const stack=[];
+    if(Array.isArray(seq))for(let k=seq.length-1;k>=0&&stack.length<32;k--) {
+      const p=seq[k];
+      if(valid(p,i)&&p!==current) {
+        stack.push(p);
+        current=p;
+      }
+    }
+    return stack.reverse();
+  }
+  function read() {
+    let raw;
+    try { raw=JSON.parse(storage.getItem(key)); }
+    catch { return {}; }
+    if(!raw||typeof raw!=='object')return {};
+    // An interrupted edit can leave its plan missing while the undo stack
+    // is intact. Restore that take once, never as its own undo or redo.
+    const plans=[],history=[],future=[];
+    for(let i=0;i<N;i++) {
+      const current=raw.plans?.[i];
+      history[i]=clean(raw.history?.[i],i,current);
+      plans[i]=valid(current,i)?current:history[i].pop();
+      future[i]=clean(raw.future?.[i],i,plans[i]??0);
+    }
+    return {index:raw.index,complete:raw.complete,plans,history,future};
+  }
+  const saved=read();
+  const plans=scripts.map((_,i)=>valid(saved.plans?.[i],i)?saved.plans[i]:0);
+  const complete=scripts.map((_,i)=>saved.complete?.[i]===true);
+  const history=saved.history||scripts.map(()=>[]);
+  const future=saved.future||scripts.map(()=>[]);
   let index=window.BooplandFeed?.pick(N) ?? (Number.isInteger(saved?.index)&&scripts[saved.index]?saved.index:0);
   let show, scene, rows=[], state, time, preview, highlight;
   // A pickup can reuse only the unchanged prefix of an actual take.
@@ -33,9 +59,62 @@
   const act = i=>t('act'+Math.floor(i/5));
   const prizes=[1,3,4,5,0,2];
   const filmed = chapter => complete.slice(chapter*5,chapter*5+5).filter(Boolean).length;
-  function save() {
-    try { storage.setItem(key,JSON.stringify({index,plans,complete})); }
-    catch { unavailable=true; }
+  // Each scene has its own edit history. Keep the open sheet stable while
+  // importing other takes, and never replace the whole reel on pagehide.
+  function merge(includeOpen=false) {
+    const data=read();
+    for(let i=0;i<N;i++) {
+      if(data.complete?.[i]===true) complete[i]=true;
+      if((includeOpen||i!==index) && valid(data.plans?.[i],i)) {
+        plans[i]=data.plans[i];
+        history[i]=data.history[i];
+        future[i]=data.future[i];
+      }
+    }
+    return data;
+  }
+  function save(edited=false) {
+    const latest=merge();
+    const data={index,plans:plans.slice(),complete,history:history.slice(),future:future.slice()};
+    if(!edited && valid(latest.plans?.[index],index)) {
+      data.plans[index]=latest.plans[index];
+      data.history[index]=latest.history[index];
+      data.future[index]=latest.future[index];
+    }
+    const write=()=>{
+      storage.setItem(key,JSON.stringify(data));
+      unavailable=false;
+    };
+    try { write(); }
+    catch {
+      // A small quota should not cost the player a completed scene.
+      delete data.history; delete data.future;
+      try { write(); } catch { unavailable=true; }
+    }
+  }
+  function remember(plan) {
+    if(plan===plans[index])return;
+    const past=history[index];
+    past.push(plans[index]);
+    if(past.length>32)past.shift();
+    future[index].length=0;
+    plans[index]=plan;
+  }
+  function step(redo=false) {
+    if(state==='playing')return;
+    const from=(redo?future:history)[index], to=(redo?history:future)[index];
+    if(!from.length)return;
+    const target=from.pop(), diff=target^plans[index];
+    to.push(plans[index]);
+    if(to.length>32)to.shift();
+    plans[index]=target;
+    const bit=Math.log2(diff&-diff);
+    if(!diff || diff&(diff-1)) {
+      // Undoing a reset may change several trips at once.
+      load(index,false,true);
+    } else {
+      previewEdit(bit>>1,!!(bit&1));
+    }
   }
   function setNote(key,values={},style='') {
     write($('note'),t(key,values)); $('note').className=style;
@@ -63,7 +142,7 @@
     }
   }
   function showHint() {
-    if(state==='playing') return;
+    if(state==='playing'||state==='clear') return;
     const move=hint(scene,plans[index]);
     if(!move) { setNote('ready',{},'good'); return; }
     const q=show.shots[move.i];
@@ -202,9 +281,12 @@
     });
     const budget=$('budget');
     budget.classList.toggle('danger',show.shots.some(q=>q.exposed));
-    write(budget.querySelector('strong'),t(scene.returns?'relay':'carts',{used:show.carts,max:scene.carts}));
+    const counter=t(scene.returns?'relay':'carts',{used:show.carts,max:scene.carts});
+    write(budget.querySelector('strong'),counter.replace(/(\d+) \/ (\d+)/,'$1\u202f/\u202f$2'));
     $('hint').disabled=locked||state==='clear';
     $('reset').disabled=locked;
+    $('undo').disabled=locked||!history[index].length;
+    $('redo').disabled=locked||!future[index].length;
     write($('scenes').querySelector('span'),(index+1)+' / '+N);
     label($('scenes'),t('scenes')+' · '+(index+1)+' / '+N);
     write($('chapter'),act(index));
@@ -227,9 +309,10 @@
     compare(); explain(); draw();
   }
   const midpoint=q=>(q.run+q.at)/2;
-  function load(i,reset=false) {
+  function load(i,reset=false,edited=false) {
+    if(!edited)merge(!reset);
     index=i; scene=scripts[index];
-    if(reset) plans[index]=0;
+    if(reset)remember(0);
     show=take(scene,plans[index]);
     state=complete[index]&&!show.fail&&!reset?'clear':'edit';
     pickup=0; preview=-1; current=-1; slow=false; lensSet=false; behind=true; rehearsal=null;
@@ -240,11 +323,14 @@
     $('plan').replaceChildren(); rows=show.shots.map(createRow);
     $('plan').dataset.count=String(rows.length);
     spotlight(lesson?{i:highlight,hat:index===1}:null);
-    save(); update();
+    save(reset||edited); update();
   }
   function toggle(i,hat) {
     if(state==='playing'||!show.shots[i]||(hat&&!rows[i].hat)) return;
-    plans[index]^=choice(i,hat);
+    remember(plans[index]^choice(i,hat));
+    previewEdit(i,hat);
+  }
+  function previewEdit(i,hat) {
     show=take(scene,plans[index]);
     pickup=Math.min(pickup,i);
     spotlight(null); comparison=hat?'hat':'route';
@@ -253,7 +339,7 @@
     time=midpoint(shot);
     rehearsal=reduced.matches?null:{from,until:time,started:performance.now(),duration:shot.pack?1020:740};
     if(rehearsal) time=from;
-    save(); update();
+    save(true); update();
     if(hat&&show.fail&&!show.shots.some(q=>q.exposed)) {
       const q=show.shots[i];
       setNote('carry',{job:t(jobs[q.next]),now:sec(q.cost),later:sec(show.shots[i+1].ready)});
@@ -295,15 +381,25 @@
   }
   function draw() {
     if(!scene) return;
+    schedule();
     const t0=state==='edit'?0:time;
     $('timeline').value=t0;
-    write($('time'),sec(time)+' s');
+    const stamp=sec(time)+' s';
+    write($('time'),stamp);
+    if(state!=='edit'&&$('timeline').getAttribute('aria-valuetext')!==stamp)
+      $('timeline').setAttribute('aria-valuetext',stamp);
     const active=suggestion?.i??(state==='edit'?highlight:state==='failed'?show.fail.i:show.shots.findIndex(q=>time<q.cue));
     if(current!==active) {
       rows.forEach((row,i)=>row.el.classList.toggle('active',i===active));
       current=active;
     }
     renderer({scene,show,time,preview,behind,clock,active,idle:state==='edit'&&preview===-1,playing:state==='playing'});
+  }
+  function schedule() {
+    if(frameId||document.hidden||$('dialog').open)return;
+    if(state==='playing'||(state==='edit'&&(rehearsal||(!reduced.matches&&preview===-1)))) {
+      frameId=requestAnimationFrame(refresh);
+    }
   }
   function refresh(now) {
     const dt=Math.min(90,Math.max(0,now-last));
@@ -322,7 +418,8 @@
         clock=now*.1; stamp=now;draw();
       }
     }
-    frameId=requestAnimationFrame(refresh);
+    frameId=0;
+    schedule();
   }
   function resize() {
     const canvas=$('stage'), r=canvas.getBoundingClientRect();
@@ -332,6 +429,7 @@
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;draw();}
   }
   function dialogContents() {
+    merge();
     const list=modal==='scenes';
     write($('heading'),t(modal)+(list?' · '+complete.filter(Boolean).length+' / '+N:''));
     $('tips').hidden=list; $('reels').hidden=!list;
@@ -352,9 +450,13 @@
         }
         const b=document.createElement('button'); b.textContent=i+1;
         if(complete[i]) b.className='won';
-        label(b,t('sceneNo',{n:i+1})+(complete[i]?' · '+t('won'):''));
+        else if(plans[i])b.className='working';
+        label(b,t('sceneNo',{n:i+1})+(complete[i]?' · '+t('won'):plans[i]?' · '+t('working'):''));
         b.setAttribute('aria-current',i===index);
-        b.onclick=()=>{ $('dialog').close(); load(i); };
+        b.onclick=e=>{
+          $('dialog').close();load(i);
+          if(!e.detail)$('go').focus({preventScroll:true});
+        };
         $('reels').appendChild(b);
       });
     } else {
@@ -368,11 +470,28 @@
   }
   function open(which) {
     pause();modal=which; dialogContents();$('dialog').showModal();$('dialog').scrollTop=0;
+    if(which==='scenes')$('reels').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
   }
   function language() {
     fmt=new Intl.NumberFormat(BooplandI18n.language,{minimumFractionDigits:2,maximumFractionDigits:2});
-    if(scene) update();
-    if($('dialog').open) dialogContents();
+    if(scene) {
+      update();
+      if(suggestion?.on!==undefined)showHint();
+    }
+    refreshDialog();
+  }
+  function refreshDialog() {
+    if($('dialog').open) {
+      const focused=Array.from($('reels').querySelectorAll('button')).indexOf(document.activeElement);
+      const y=$('dialog').scrollTop;
+      dialogContents();
+      $('dialog').scrollTop=y;
+      if(modal==='scenes') {
+        const item=$('reels').querySelectorAll('button')[focused];
+        item?.focus({preventScroll:true});
+        item?.scrollIntoView({block:'nearest'});
+      }
+    }
   }
   $('behind').onclick=()=>camera(true);
   $('front').onclick=()=>camera(false);
@@ -386,6 +505,8 @@
   });
   $('speed').onclick=faster;
   $('hint').onclick=showHint;
+  $('undo').onclick=()=>step();
+  $('redo').onclick=()=>step(true);
   $('reset').onclick=()=>load(index,true);
   $('go').onclick=advance;
   $('play').onclick=()=>shoot();
@@ -403,22 +524,55 @@
     time=Math.min(show.stop,Number($('timeline').value));
     if(time>=show.stop) finish(); else {state='pause';update();}
   };
+  function chooseScene(e) {
+    if(modal!=='scenes'||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+    const cells=Array.from($('reels').querySelectorAll('button'));
+    const from=cells.indexOf(document.activeElement);
+    const delta={ArrowUp:-5,ArrowDown:5,ArrowLeft:-1,ArrowRight:1};
+    let next=e.key==='Home'?0:e.key==='End'?N-1:from<0?index:from+delta[e.key];
+    const b=cells[next];
+    if(b) {
+      b.focus({preventScroll:true});
+      b.scrollIntoView({block:'nearest'});
+    }
+    e.preventDefault();
+  }
   document.addEventListener('keydown',e=>{
-    if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||$('dialog').open) return;
-    const k=e.key.toLowerCase();
-    if(k===' '&&e.target.tagName!=='INPUT'){e.preventDefault();advance();}
+    if(e.defaultPrevented||e.altKey||e.isComposing||e.keyCode===229)return;
+    if(e.code && !e.repeat)document.body.classList.add('keyboard-used');
+    if(e.target.closest?.('input:not([type=range]),select,textarea,[contenteditable]'))return;
+    const modified=e.ctrlKey||e.metaKey;
+    const k=modified && /^[\u0400-\u04ff]$/.test(e.key) && /^Key[ZY]$/.test(e.code)
+      ? e.code[3].toLowerCase() : e.key.toLowerCase();
+    if(e.repeat && (k===' '||k==='enter'||k==='escape')){e.preventDefault();return;}
+    if($('dialog').open){if(!e.ctrlKey&&!e.metaKey)chooseScene(e);return;}
+    if(e.repeat)return;
+    if(k==='z'||k==='y') {
+      e.preventDefault();step(k==='y'||e.shiftKey);return;
+    }
+    if(modified)return;
+    if(k===' '&&!e.target.closest?.('input,button,a')){e.preventDefault();advance();}
     else if(k==='v') camera(!behind);
-    else if(k==='r'&&state!=='playing') load(index,true);
+    else if(k==='r'&&state!=='playing')load(index,true);
     else if(k==='h') showHint();
     else if(k==='escape') pause();
-    else if(/^Digit[1-4]$/.test(e.code)) toggle(Number(e.code.slice(-1))-1,e.shiftKey);
+    else if(/^(Digit|Numpad)[1-4]$/.test(e.code)&&state!=='playing') {
+      e.preventDefault();toggle(Number(e.code.at(-1))-1,e.shiftKey);
+      $('go').focus({preventScroll:true});
+    }
   });
-  document.addEventListener('visibilitychange',()=>{ if(document.hidden) pause(); });
-  window.addEventListener('pagehide',()=>{pause();save();cancelAnimationFrame(frameId);});
-  window.addEventListener('pageshow',e=>{ if(e.persisted){last=performance.now(); frameId=requestAnimationFrame(refresh);} });
+  $('dialog').addEventListener('close',schedule);
+  reduced.addEventListener?.('change',schedule);
+  window.addEventListener('blur',pause);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) pause(); else schedule(); });
+  window.addEventListener('pagehide',()=>{pause();cancelAnimationFrame(frameId);frameId=0;});
+  window.addEventListener('pageshow',e=>{ if(e.persisted){last=performance.now();schedule();} });
   window.addEventListener('boopland:languagechange',language);
+  if(!window.BooplandFeed)window.addEventListener('storage',event=>{
+    if(event.key===key && modal==='scenes')refreshDialog();
+  });
   StreetArt.icon($('cart'),'cart');
   language(); resize(); load(index);
   new ResizeObserver(resize).observe($('frame'));
-  last=performance.now(); frameId=requestAnimationFrame(refresh);
+  last=performance.now();schedule();
 })();

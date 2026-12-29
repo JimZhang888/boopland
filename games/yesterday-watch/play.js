@@ -55,7 +55,7 @@
   const blank=()=>({tapes:[null,null,null],best:0,d:0,attempts:[null,null,null]});
   function load() {
     try {
-      const data=JSON.parse((feed?.storage??localStorage).getItem(key));
+      const data=JSON.parse((feed?.storage??window.BooplandStorage??localStorage).getItem(key));
       if(!data)return;
       if(speeds.includes(data.speed)) db.speed=data.speed;
       db.auto=!!data.auto;db.sound=data.sound!==false;
@@ -125,7 +125,7 @@
     const next=JSON.stringify(db);
     if(previousLocal===next)return;
     try {
-      const storage=feed?.storage??localStorage;
+      const storage=feed?.storage??window.BooplandStorage??localStorage;
       const current=storage.getItem(key);
       let value=next;
       if(previousLocal && current && current!==previousLocal){
@@ -167,7 +167,7 @@
     $('board').style.width=w+'px';$('board').style.height=w*520/640+'px';
     const density=Math.min(3,window.devicePixelRatio||1);
     $('world').width=Math.max(1,Math.round(w*density));$('world').height=Math.max(1,Math.round(w*density*520/640));
-    dirty=true;
+    invalidate();
   }
   function draw(now=performance.now()){
     if(!s)return;
@@ -256,7 +256,8 @@
     }
     if(dirty||(!reduced.matches&&!pane&&mode==='ready'&&s.index===0))draw(now);
     prev=now;
-    raf=requestAnimationFrame(frame);
+    if(!pane&&mode==='play')requestFrame();
+    else if(!pane&&mode==='ready'&&!s.index&&!reduced.matches)idleTimer=setTimeout(requestFrame,30);
   }
   function setBird(n){
     if(view)return;
@@ -275,17 +276,17 @@
       const b=make('button','',$('pads'));
       b.style.left=p.x/6.4+'%';b.style.top=p.y/5.2+'%';
       b.setAttribute('aria-label',tr('pad',{n:i+1}));
-      b.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=i;dirty=true}};
+      b.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=i;invalidate()}};
       // Hold a pad to inspect its range. Sliding away cancels the tap.
       b.onpointerdown=e=>{
         if(e.pointerType==='touch'){
-          hover=i;dirty=true;
+          hover=i;invalidate();
           if(b.hasPointerCapture(e.pointerId))b.releasePointerCapture(e.pointerId);
         }
       };
-      b.onpointerup=b.onpointercancel=e=>{if(e.pointerType==='touch'){hover=-1;dirty=true}};
-      b.onfocus=()=>{if(b.matches(':focus-visible')){hover=i;dirty=true}};
-      b.onpointerleave=b.onblur=()=>{hover=-1;dirty=true};
+      b.onpointerup=b.onpointercancel=e=>{if(e.pointerType==='touch'){hover=-1;invalidate()}};
+      b.onfocus=()=>{if(b.matches(':focus-visible')){hover=i;invalidate()}};
+      b.onpointerleave=b.onblur=()=>{hover=-1;invalidate()};
       b.onclick=()=>place(i);
     });
     for(let i=0;i<s.map.waves;i++){
@@ -316,7 +317,7 @@
   }
   function duration(){return s.map.gap*(s.map.waves-1)+200}
   function update(){
-    dirty=true;
+    invalidate();
     const w=E.wave(s), band=s.map.layers[s.day][w][0], road='ABC'[band.lane], left=E.keys(s);
     const main=mode==='play'?'pause':mode==='ready'?'start':mode==='pause'?'resume':'report';
     if($('go').lastChild?.textContent!==tr(main)){
@@ -365,7 +366,7 @@
     pane='';$('veil').hidden=true;
     document.querySelector('.play').inert=false;document.querySelector('nav').inert=false;
     if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
-    lastFocus=null;dirty=true;
+    lastFocus=null;invalidate();
   }
   function show(name,param=0){
     if(mode==='play'){mode='pause';persist();update()}
@@ -486,6 +487,7 @@
   $('sound').onclick=()=>{db.sound=!db.sound;useAudio();sound('wave');persist();update()};
   document.addEventListener('pointerdown',useAudio);
   window.addEventListener('keydown',e=>{
+    if(e.key===' '&&e.target.closest?.('a,button'))return;
     if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
     useAudio();
     if(e.key==='Escape'){if(pane)hide();else if(mode==='play')go();return}
@@ -498,15 +500,22 @@
     if(mode==='play'){mode='pause';update()}
     persist();if(audio?.state==='running')audio.suspend().catch(()=>{});
   }
-  function wake(){
-    prev=performance.now();dirty=true;
-    if(!raf)raf=requestAnimationFrame(frame);
+  let idleTimer=0;
+  function requestFrame(){
+    if(raf||document.hidden)return;
+    if(idleTimer){clearTimeout(idleTimer);idleTimer=0;}
+    raf=requestAnimationFrame(frame);
   }
+  function invalidate(){dirty=true;requestFrame();}
+  function wake(){prev=performance.now();invalidate();}
+  reduced.addEventListener('change',invalidate);
+  window.addEventListener('blur',suspend);
+  window.addEventListener('focus',wake);
   window.addEventListener('pagehide',suspend);
   window.addEventListener('pageshow',wake);
   document.addEventListener('visibilitychange',()=>document.hidden?suspend():wake());
   window.addEventListener('boopland:languagechange',()=>{build();if(pane)show(pane,detailDay)});
   window.addEventListener('resize',resize);
   new ResizeObserver(resize).observe($('board').parentNode);
-  startLevel(index());wake();
+  startLevel(unlocked(index())?index():0);wake();
 })();

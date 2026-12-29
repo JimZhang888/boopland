@@ -20,18 +20,19 @@
       A.path('M45 99 Q70 90 91 100 T133 101 T176 97 M75 111 L102 111 M136 114 L149 114',null,'#6ca8ab',4);
     }
   }
-  let memory=false;
+  const unsaved=new Set();
   const storageKey='boopland.marble-shift.1.';
   function store(key,value) {
     try{
-      const s=window.BooplandFeed?.storage ?? localStorage;
+      const s=window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
       if (value===null) s.removeItem(storageKey+key);
       else s.setItem(storageKey+key,JSON.stringify(value));
-    }catch {memory=true;}
+      unsaved.delete(key);
+    }catch {unsaved.add(key);}
   }
   function load(key){
-    try{return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey+key));}
-    catch {memory=true;return null;}
+    try{return JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storageKey+key));}
+    catch {unsaved.add(key);return null;}
   }
   function readTrace(t,data,done) {
     if (!data || data.v!==1 || data.index!==t.index) return null;
@@ -158,7 +159,7 @@
     $('menu').title=tr(action);
     $('menu').setAttribute('aria-label',tr(action));
     set($('name'),tr('t'+t.index));set($('number'),number(t.index));
-    set($('note'),window.BooplandFeed?.saveNote || (memory?tr('memory'):''));
+    set($('note'),window.BooplandFeed?.saveNote || (unsaved.size?tr('memory'):''));
     if(panel) {
       set($('heading'),tr(panel==='result'?(won?'won':'lost'):panel));
       if(panel==='tracks'){

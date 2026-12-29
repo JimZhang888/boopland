@@ -23,22 +23,22 @@
       "description": "Una 21 peças pelos cantos. Experimente 4 tabuleiros, 3 níveis de IA e 12 finais. Reveja cada jogada."
     },
     "vi": {
-      "description": "Gặp 21 mảnh ở góc. Thử 4 bảng, 3 cấp AI và 12 kết thúc, sau đó xem lại mỗi nước đi."
+      "description": "Xếp 21 mảnh chỉ chạm nhau ở góc. Thử 4 bàn, 3 mức đối thủ máy và 12 thế cờ tàn. Xem lại từng nước đi."
     },
     "tr": {
-      "description": "Köşelerde 21 parçayı birleştir. Dört tahta, üç yapay zeka seviyesi ve 12 son oyunu deneyin, sonra her hareketi gözden geçirin."
+      "description": "21 parçayı yalnızca köşelerinden temas edecek şekilde yerleştir. 4 tahta, 3 zorlukta bilgisayar rakibi ve 12 oyun sonu sorusunu dene. Hamlelerini tek tek izle."
     },
     "id": {
-      "description": "Bergabung 21 bagian di sudut. Coba empat papan, tiga tingkat AI dan 12 akhir permainan, kemudian menilai setiap gerakan."
+      "description": "Pasang 21 keping agar hanya bersentuhan di sudut. Coba 4 papan, 3 tingkat lawan komputer, dan 12 teka-teki akhir permainan. Tinjau setiap langkah."
     },
     "zh-TW": {
       "description": "讓 21 塊拼板只在角上相遇。挑戰四張棋盤、三檔鉛筆 AI 和 12 道殘局，逐手回看得失。"
     },
     "ru": {
-      "description": "Присоединитесь 21 штук в углах. Попробуйте четыре доски, три уровня искусственного интеллекта и 12 концовок, а затем пересмотрите каждый ход."
+      "description": "Разместите 21 фигуру так, чтобы они касались лишь углами. Испытайте 4 поля, 3 уровня силы соперника и 12 задач на концовку. Разберите партию по ходам."
     },
     "it": {
-      "description": "Unire 21 pezzi agli angoli. Prova quattro tavole, tre livelli AI e 12 endgame, poi rivedere ogni mossa."
+      "description": "Posiziona 21 tessere in modo che si tocchino solo agli angoli. Prova 4 tabelloni, 3 difficoltà del computer e 12 finali da risolvere. Rivedi la partita mossa per mossa."
     }
   }
 }

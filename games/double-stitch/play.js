@@ -82,12 +82,13 @@
       s.used = [];
       s.hints = 0;
     },
+    help: () => t('hintStars'),
     buttons: () => ['hint'],
     act() {
       let q = solve(s.i, s.used);
       if (q) {
+        if (s.tip !== q[0]) s.hints++;
         s.tip = q[0];
-        s.hints++;
       } else tell('undo');
     },
     down(x, y) {
@@ -104,8 +105,8 @@
         tell('trapped', '', 2.5);
         return;
       }
-      s.tip = null;
       mark();
+      s.tip = null;
       s.i = next;
       s.used = used;
       flash(...xy(s.i));

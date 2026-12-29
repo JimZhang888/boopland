@@ -323,6 +323,8 @@ softPlay((ui) => {
       });
     }
   }
+  const cell = i => Number.isInteger(i) && i >= 0 && i < 42;
+  const block = k => Number.isInteger(k) && k >= -1 && k <= 8;
   const active = (s) => s.wait > 0 || s.slide > 0 || s.celebration > 0 || s.waves.length > 0;
   return {
     height: 530,
@@ -330,7 +332,11 @@ softPlay((ui) => {
     step,
     draw,
     active,
-    valid: (s) => s.a?.length === 42 && Array.isArray(s.waves),
+    valid: (s) => Array.isArray(s.a) && s.a.length === 42 && s.a.every(block) &&
+      Array.isArray(s.waves) && s.waves.every(wave => Array.isArray(wave) && wave.every(cell)) &&
+      Array.isArray(s.pop) && s.pop.every(b => b && cell(b.i) && block(b.k)) &&
+      (!s.previous || (Array.isArray(s.previous) && s.previous.every(block))) &&
+      [s.top,s.depth,s.charge,s.wait,s.slide,s.chain].every(Number.isFinite),
     tap(s, x, y) {
       if (active(s)) return;
       const waves = shaft(s, x, y).map((i) => [i]);

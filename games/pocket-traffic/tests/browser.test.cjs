@@ -282,9 +282,10 @@ test('the 99th completion shows campaign success, survives reload and keeps 297 
     localStorage.setItem('boopland-pocket-traffic-v1',JSON.stringify({version:1,current:98,levelId:'p99',records,trail}));
   },{records,trail:levels[98].solution.slice(0,-1)});
   await page.goto(`${fileURL}?lang=zh-CN`);await moves(levels[98].optimal-1);await useHint();await moves(levels[98].optimal);
-  assert.equal(await page.locator('#dialog-title').textContent(),messages['zh-CN'].allDone);
+  assert.equal(await page.locator('#dialog-title').textContent(),messages['zh-CN'].allDone.replace('{total}',levels.length));
+  assert.match(await page.locator('.win-card').textContent(),/297 \/ 297/);
   await page.reload();await page.waitForSelector('#dialog[open]');
-  assert.equal(await page.locator('#dialog-title').textContent(),messages['zh-CN'].allDone);
+  assert.equal(await page.locator('#dialog-title').textContent(),messages['zh-CN'].allDone.replace('{total}',levels.length));
   await page.locator('#close-dialog').click();await page.locator('#restart').click();await page.locator('#confirm-restart').click();await moves(0);
   await page.locator('#open-levels').click();assert.equal(await page.locator('.level-button.completed').count(),99);
   assert.ok((await page.locator('.level-overview').first().textContent()).includes('297 / 297'));

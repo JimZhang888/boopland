@@ -18,6 +18,25 @@
   for(const el of document.querySelectorAll('[data-icon]'))el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[el.dataset.icon]+'"/></svg>';
   const key='boopland.magic-scrapbook.v1',copy=ps=>ps.map(p=>({...p}));
   let index=0,l,ps,undo=[],sel=-1,result,drag=null,knob=null,finished=0,pop=0,mode='',chosen,advice='',stored=true;
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
+    levels: ['pages'],
+    merge(next, other, before) {
+      const id = e => e.n === free ? 'free:' + JSON.stringify(e.ps) :
+        signature(e.n,e.ps,evaluate(levels[e.n],e.ps));
+      const list = entries => (Array.isArray(entries) ? entries : [])
+        .filter(e => Number.isInteger(e?.n) && valid(e.n,e.ps) &&
+          (e.n === free || evaluate(levels[e.n],e.ps).ok));
+      const current = new Set(next.collection.map(id));
+      const prior = new Set(list(before.collection).map(id));
+      const kept = list(other.collection).filter(e => !prior.has(id(e)) || current.has(id(e)));
+      const seen = new Set(kept.map(id));
+      for (const e of next.collection) {
+        const key = id(e);
+        if (!seen.has(key) && !prior.has(key)) kept.push(e);
+      }
+      next.collection = kept.slice(-200);
+    }
+  });
   let pages={},collection=[],isNew=false,dirty=true,raf=0,last=0;
   function valid(n,v) {
     const q=levels[n];
@@ -27,7 +46,7 @@
       &&p.z>=0&&p.z<100000&&Math.abs(p.a)<=360&&(p.z||JSON.stringify([p.x,p.y,p.a,p.s])===JSON.stringify([q.items[i]?.[1],q.items[i]?.[2],q.items[i]?.[3]||0,1])));
   }
   try{
-    const saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
+    const saved=JSON.parse(tabSave.getItem(key));
     if(saved?.version===1){
       for(let i=0;i<=free;i++){
         const p=saved.pages?.[i];
@@ -39,7 +58,7 @@
   }catch{/* Private storage and older saves can safely start with a new page. */}
   function save(){
     pages[index]={ps:copy(ps),undo:undo.slice(-20)};
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({version:1,index,pages,collection}))}
+    try{tabSave.setItem(key,JSON.stringify({version:1,index,pages,collection}));stored=true;}
     catch{stored=false}
   }
   function signature(n,p,r){
@@ -104,6 +123,9 @@
   function paint(now){
     raf=0;
     if(document.hidden||dialog.open)return;
+    renderScene(now)
+  }
+  function renderScene(now,resizing=false){
     const motion=!reduced.matches,t=motion?now:850;
     const u=motion&&finished?clamp((now-finished)/(l.banks||l.boat?1710:920),0,1):1;
     const glint=motion&&pop&&now-pop<220?Math.sin(Math.max(0,(now-pop)/220)*Math.PI):0;
@@ -114,13 +136,15 @@
       Scene.render(ctx,l,ps,result,{t,sel,grabbing:!!drag&&drag.type!=='trace',trace:drag?.type==='trace'?drag.points:undefined,knob,u,glint});
       last=now;dirty=false;
     }
-    if(motion&&(!l.free||u<1||pop||drag))repaint();
+    if(!resizing&&motion&&(!l.free||u<1||pop||drag))repaint();
   }
   function repaint(){if(!raf)raf=requestAnimationFrame(paint)}
   new ResizeObserver(()=>{
     const r=board.getBoundingClientRect(),factor=clamp(devicePixelRatio,1.5,3);
-    board.width=Math.max(1,Math.round(r.width*factor));board.height=Math.max(1,Math.round(r.height*factor));
-    dirty=true;repaint();
+    const w=Math.round(r.width*factor),h=Math.round(r.height*factor);
+    if(!w||!h||board.width===w&&board.height===h)return;
+    board.width=w;board.height=h;dirty=true;
+    if(l)renderScene(performance.now(),true);
   }).observe(board);
   const dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
   function point(e){
@@ -340,7 +364,7 @@
   window.addEventListener('pagehide',cancel);
   window.addEventListener('keydown',e=>{
     if(dialog.open||drag||e.altKey)return;
-    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('undo').click();return}
+    if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){e.preventDefault();$('undo').click();return}
     if(sel<0||e.ctrlKey||e.metaKey)return;
     const step=e.shiftKey?12:3;
     const keys={ArrowUp:p=>p.y-=step,ArrowDown:p=>p.y+=step,ArrowLeft:p=>p.x-=step,ArrowRight:p=>p.x+=step,r:p=>p.a+=15,'+':p=>p.s+=.12,'-':p=>p.s-=.12};

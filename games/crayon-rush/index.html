@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="crayon.title">Crayon Rush</title>
-<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="6"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=bf962941adc6">
 <svg class="symbols" aria-hidden="true"><defs>
 <g id="back"><path d="M10 5Q7 8 3 12L10 19M4 12Q11 11 21 12"/></g>
 <g id="book"><path fill="#f4d898" d="M4 4L17 3Q20 3 20 5L20 20L5 21Q3 21 3 18L3 6Z"/><path d="M7 5L7 20M11 9L17 8M11 12L15 12"/></g>
@@ -39,11 +39,11 @@
     <div id="coverage" aria-hidden="true"></div>
   </section>
   <div id="paper">
-    <canvas width="864" height="864" id="board" tabindex="0" role="application" data-i18n-label="crayon.board"></canvas>
+    <canvas width="864" height="864" id="board" data-drag-input="pointer" tabindex="0" role="application" data-i18n-label="crayon.board"></canvas>
   </div>
   <div id="bottom">
     <div id="notice" aria-live="polite"></div>
-    <div id="pad" tabindex="0" role="application" data-i18n-label="crayon.pad"><div id="stick"></div><span data-i18n="crayon.pad"></span></div>
+    <div id="pad" data-drag-input="pointer" tabindex="0" role="application" data-i18n-label="crayon.pad"><div id="stick"></div><span data-i18n="crayon.pad"></span></div>
     <button id="results" data-i18n="crayon.result" hidden></button>
   </div>
 </main>
@@ -54,11 +54,12 @@
     <div id="actions"></div>
   </section>
 </div>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script>
+<script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="words.js?v=89d4eb4f1a21"></script>
 <script src="engine.js"></script>
 <script src="paint.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=2c328c0b51e4"></script>
 </body>
 </html>
 

@@ -1,7 +1,7 @@
 {
   "order": 81,
   "title": "林间快门",
-  "description": "循着枝叶和足迹移动取景框，用六张底片拍下六种林鸟的招牌动作。",
+  "description": "探访三处栖地，给十八种鸟拍招牌动作，用六张底片完成今日委托。",
   "category": "休闲",
   "path": "./games/woodland-shutter/index.html",
   "cover": "./games/woodland-shutter/cover-art-v2.webp",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "林间快门",
-      "description": "循着枝叶和足迹移动取景框，用六张底片拍下六种林鸟的招牌动作。"
+      "description": "探访三处栖地，给十八种鸟拍招牌动作，用六张底片完成今日委托。"
     },
     "en": {
       "title": "Woodland Shutter",
-      "description": "Follow rustling leaves and tiny tracks. Use six frames of film to catch six woodland birds in action."
+      "description": "Visit three habitats and catch 18 birds in action. Six frames for each day’s assignment."
     },
     "ja": {
       "title": "森のシャッター",
-      "description": "枝の揺れや足跡を頼りに、6枚のフィルムで森の小鳥6種のしぐさを撮ろう。"
+      "description": "3つの生息地で18種の鳥のしぐさを撮影。6枚で今日の依頼に挑もう。"
     },
     "ko": {
       "title": "숲속 셔터",
-      "description": "흔들리는 잎과 작은 발자국을 따라가며 필름 여섯 장에 숲새 여섯 종의 몸짓을 담아 보세요."
+      "description": "세 서식지에서 새 18종의 몸짓을 찍고 필름 여섯 장으로 오늘의 의뢰를 완성하세요."
     },
     "fr": {
       "title": "À l’affût",
-      "description": "Suivez les feuilles et les traces. Six vues pour saisir les gestes de six oiseaux des bois."
+      "description": "Trois habitats et 18 oiseaux à saisir en plein geste. Six vues pour le défi du jour."
     },
     "de": {
       "title": "Wald im Sucher",
-      "description": "Folge raschelnden Zweigen und kleinen Spuren. Halte mit sechs Aufnahmen sechs Waldvögel in Aktion fest."
+      "description": "18 Vogelarten in drei Lebensräumen. Erfülle den Tagesauftrag mit sechs Fotos."
     },
     "es": {
       "title": "Aves en el visor",
-      "description": "Sigue las hojas y las huellas. Usa seis fotos para captar los gestos de seis aves del bosque."
+      "description": "Capta los gestos de 18 aves en tres hábitats. Tienes seis fotos para el encargo diario."
     },
     "pt-BR": {
       "title": "Aves em foco",
-      "description": "Siga as folhas e as pegadas. Use seis poses do filme para registrar os gestos de seis aves da mata."
+      "description": "Registre 18 aves em ação em três habitats. Cumpra o pedido do dia em seis fotos."
     },
     "vi": {
       "title": "Chụp ảnh trong rừng",
-      "description": "Tới thăm ba môi trường sống và bắt 18 con chim trong hành động. Sáu khung cho mỗi nhiệm vụ mỗi ngày."
+      "description": "Khám phá ba môi trường sống, chụp khoảnh khắc đặc trưng của 18 loài chim và hoàn thành nhiệm vụ mỗi ngày với sáu kiểu ảnh."
     },
     "tr": {
       "title": "Orman fotoğrafçısı",
-      "description": "Üç yaşam alanı ziyaret edin ve 18 kuşu hareket halinde yakalayın. Her gün için altı kere."
+      "description": "Üç farklı yaşam alanında 18 kuş türünün kendine özgü hareketlerini fotoğrafla. Günün görevini altı kareyle tamamla."
     },
     "id": {
       "title": "Potret Hutan",
-      "description": "Kunjungi tiga habitat dan menangkap 18 burung dalam aksi. Enam frame untuk tugas setiap hari."
+      "description": "Jelajahi tiga habitat dan potret gerakan khas 18 spesies burung. Selesaikan tugas harian dengan enam jepretan."
     },
     "zh-TW": {
       "title": "林間快門",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Снимки в лесу",
-      "description": "Посетите три места обитания и поймаете 18 птиц в действии. Шесть кадров для каждого ежедневного задания."
+      "description": "Посетите три места обитания и снимите характерные повадки 18 видов птиц. На задание дня у вас шесть кадров."
     },
     "it": {
       "title": "Scatti nel bosco",
-      "description": "Visita tre habitat e cattura 18 uccelli in azione. Sei fotogrammi per ogni assegnazione giornaliera."
+      "description": "Esplora tre habitat e fotografa i gesti tipici di 18 specie di uccelli. Hai sei scatti per completare l’incarico del giorno."
     }
   }
 }

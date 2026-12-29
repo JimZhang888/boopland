@@ -12,21 +12,60 @@
   let plant,mode='light',selected=0,drag=null,frame,model,ratio,preview;
   let page='',param,toastTimer,notice,animation,warning=false;
   let reel,timer,playing=false;
+  const tabSave = window.BooplandProgress({
+    merge(next, other, before) {
+      const entries = Array.isArray(other.seals) ? other.seals : [];
+      next.seals = [...new Set([...entries,...next.seals].filter(i => Number.isInteger(i) && i >= 0 && i < 18))];
+      const playable = record => {
+        try { return valid(record) && !!B.play(record); } catch { return false; }
+      };
+      if (playable(other.record) && JSON.stringify(next.record) === JSON.stringify(before.record ?? fresh()))
+        next.record = other.record;
+      // Reapply only local additions and removals, preserving edits from other tabs.
+      const key = v => JSON.stringify(v);
+      const saved = Array.isArray(other.album) ? other.album.filter(playable) : [];
+      const original = new Set((Array.isArray(before.album) ? before.album : []).map(key));
+      const current = new Set(next.album.map(key));
+      const added = next.album.filter(v => !original.has(key(v)));
+      const kept = saved.filter(v => original.has(key(v)) ? current.has(key(v)) : !current.has(key(v)));
+      next.album = added.concat(kept).slice(0, 24);
+    }
+  });
   const valid=r=>r && [0,1,2].includes(r.species) && Number.isInteger(r.seed) && Array.isArray(r.steps);
   try{
-    const saved=JSON.parse(localStorage.getItem(key));
-    if(saved && valid(saved.record) && Array.isArray(saved.album) && Array.isArray(saved.seals) &&
-       Number.isInteger(saved.job) && saved.job>=-1 && saved.job<B.briefs.length && [-1,0,1].includes(saved.light)) {
-      plant=B.play(saved.record);
-      saved.album=saved.album.filter(r=>{try{return valid(r) && !!B.play(r);}catch{return false;}});
-      data=saved;
+    const saved=JSON.parse(tabSave.getItem(key));
+    if(saved && typeof saved==='object'){
+      if(Number.isInteger(saved.job)&&saved.job>=-1&&saved.job<B.briefs.length)data.job=saved.job;
+      if([-1,0,1].includes(saved.light))data.light=saved.light;
+      if(Array.isArray(saved.seals))data.seals=[...new Set(saved.seals.filter(i=>Number.isInteger(i)&&i>=0&&i<18))];
+      if(Array.isArray(saved.album))data.album=saved.album.filter(r=>{
+        try{return valid(r)&&!!B.play(r)}catch{return false}
+      }).slice(0,24);
+      if(valid(saved.record)){
+        // Keep every replayable action up to the first broken edit.
+        const r=saved.record;
+        plant=B.start(r.species,r.seed);
+        data.record=fresh(r.species,r.seed);
+        for(const command of r.steps){
+          if(!Array.isArray(command)||!B.apply(plant,command))break;
+          data.record.steps.push(command);
+        }
+      }
     }
   }catch{warning=true;}
   plant=plant||B.play(data.record);
   const date=p=>t('year',{n:1+Math.floor(p.time/4)})+' · '+t('season'+p.time%4);
   const species=p=>t('species'+p.species);
   function store(){
-    try{localStorage.setItem(key,JSON.stringify(data));}
+    try{
+      tabSave.setItem(key,JSON.stringify(data));
+      if(warning&&notice?.[0]==='noStore'){
+        clearTimeout(toastTimer);
+        $('toast').hidden=true;
+        notice=null;
+      }
+      warning=false;
+    }
     catch{warning=true;toast('noStore');}
   }
   function toast(msg,fields){
@@ -243,6 +282,7 @@
   };
   cv.onlostpointercapture=e=>{if(e.pointerId===drag?.pointer){cancelDrag();draw();}};
   cv.onkeydown=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
     const k=e.key;
     if(!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Enter','Escape'].includes(k))return;
     e.preventDefault();

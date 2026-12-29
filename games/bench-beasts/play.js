@@ -97,6 +97,7 @@
   mount({
     count: 6,
     live: true,
+    running: () => !!s.battle && !s.pick,
     init() {
       s.team = [0, 1, 2, 4];
       s.round = s.loss = 0;

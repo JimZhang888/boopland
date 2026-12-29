@@ -5,14 +5,28 @@
   const tray=$('#tray'),toy=$('#toy'),fx=$('#fx'),panel=$('dialog'),content=$('#content');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const total=Workshop.plans.length, storeKey='boopland-button-boards-v1';
-  let data={n:0,sound:true,marks:[],runs:{}};
+  if(!window.BooplandProgress||!window.BooplandBook)return;
+  const progress=window.BooplandBook({pages:['runs'],merge(next,other){
+    for(let i=0;i<total;i++){
+      const n=other.marks?.[i];
+      if(n===1||n===2)next.marks[i]=Math.max(n,next.marks[i]||0);
+    }
+  }});
+  let data={n:0,sound:true,marks:[],runs:{}},unsaved=false;
+  function readBook(initial=false){
+  if(unsaved)return;
   try {
-    const v=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storeKey));
-    if(Array.isArray(v?.marks)&&v?.runs&&typeof v.runs==='object'&&Number.isInteger(v.n)&&v.n>=0&&v.n<total) data=v;
-  }catch{}
-  function save(){
+    const v=JSON.parse(progress.getItem(storeKey));
+    if(Array.isArray(v?.marks)&&v?.runs&&typeof v.runs==='object'&&Number.isInteger(v.n)&&v.n>=0&&v.n<total){
+      if(initial)data=v;
+      else{data.marks=v.marks;data.runs=v.runs;}
+    }
+  }catch{unsaved=true}
+  }
+  readBook(true);
+  function save(setting){
     data.runs[data.n]={steps,used};
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(storeKey,JSON.stringify(data))}catch{}
+    try{progress.setItem(storeKey,JSON.stringify(data),setting);unsaved=false}catch{unsaved=true}
   }
   let audio;
   function chime(notes,low=false){
@@ -30,7 +44,7 @@
     }catch{}
   }
   let puzzle,state,steps,used,peek=false,tip=-1,warning='',noticeTimer,winTimer;
-  let focus=-1,lastSlot=-1,lastTime=0,stack=[],sprites=[],mat,screen='',chapter=0;
+  let focus=-1,stack=[],sprites=[],mat,screen='',chapter=0;
   let falling=[],flights=[],swap=null,spark=[],wobble=null,clock=0;
   const icons=()=>t('icons').split(',');
   const chip=(i)=>puzzle.pins[i], now=()=>performance.now();
@@ -289,7 +303,7 @@
     }
   }
   function clear(){
-    falling=[];flights=[];spark=[];wobble=swap=null;focus=tip=lastSlot=-1;
+    falling=[];flights=[];spark=[];wobble=swap=null;focus=tip=-1;
     clearTimeout(noticeTimer);clearTimeout(winTimer);warning='';peek=false;
   }
   function info(){
@@ -342,7 +356,7 @@
       el.style.left=x/3.6+'%';el.style.top=y/3.6+'%';
       el.setAttribute('aria-label',names[p.c]+(mark==='lock'?' · '+t('locked'):mark==='key'?' · '+t('key'):p.twin>=0?' · '+t('pair'):''));
       el.onclick=event=>{
-        take(p.i);
+        take(p.i,event.detail>0);
         if(event.detail===0&&state.done!==puzzle.full){
           const available=Array.from(pins.children);
           const distance=a=>Math.hypot(parseFloat(a.style.left)-x/3.6,parseFloat(a.style.top)-y/3.6);
@@ -357,17 +371,18 @@
     }
     pins.replaceChildren(...buttons);info();render()
   }
-  function take(i){
+  function take(i,byPointer){
     if(peek||panel.open||state.done===puzzle.full)return;
     const p=chip(i),time=now();
-    if(lastSlot===p.s&&time-lastTime<200)return;
+    // Block taps through a falling board, never a fresh key press or a visible pin.
+    if(byPointer&&falling.some(f=>chip(f.i).s===p.s&&time-f.time<200))return;
     const why=puzzle.reason(p,state);
     if(why){
       chime([180],true);wobble=reduced.matches?null:{i,time};tell(why);render();return
     }
     const old=state;
     steps.push(i);state=puzzle.state(puzzle.take(i,old.done));stack.push(state.done);
-    lastSlot=p.s;lastTime=time;tip=focus=-1;warning='';clearTimeout(noticeTimer);
+    tip=focus=-1;warning='';clearTimeout(noticeTimer);
     animate(old,i);
     const win=state.done===puzzle.full;
     if(win){
@@ -380,6 +395,7 @@
     save();sync()
   }
   function load(n,restart=false,fromMenu=false){
+    if(!restart)readBook();
     clear();data.n=n;puzzle=Workshop.make(n);
     const run=data.runs[n];stack=[0];steps=[];state=puzzle.state(0);used=false;
     if(!restart&&Array.isArray(run?.steps)){
@@ -413,7 +429,7 @@
   function sound(){
     data.sound=!data.sound;
     if(!data.sound&&audio)audio.suspend().catch(()=>{});
-    info();chime([523,659]);save()
+    info();chime([523,659]);save('sound')
   }
   $('#undo').onclick=undo;$('#hint').onclick=hint;$('#sound').onclick=sound;
   $('#look').onclick=()=>{peek=!peek;focus=-1;warning='';sync()};
@@ -442,6 +458,7 @@
     return tile(w,()=>at(0,0,0,()=>Paint.toy(n),w/360),2)
   }
   function album(){
+    readBook();
     const album=node('div');album.id='collection';
     for(let i=chapter*8;i<chapter*8+8;i++){
       const rank=data.marks[i];

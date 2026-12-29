@@ -11,7 +11,7 @@
   let memory={best:Array(count).fill(0),runs:{},level:0,mute:false}, speed=1;
   let fx=[],popup='',detail=0,previous='',s,frame=0,dirty=true,elapsed=0,then=0,lastSave=0;
   let sound, lastPop=-1;
-  const storage=()=>feed?.storage??localStorage;
+  const storage=()=>feed?.storage??window.BooplandStorage??localStorage;
   function valid(run,l){
     return run?.level===l && E.waves[l]?.[run.wave] && ['live','ready','won','lost'].includes(run.phase)
       && Array.isArray(run.rings)&&run.rings.length===(l<4?1:2)
@@ -23,11 +23,11 @@
   function read(){
     try{
       const old=JSON.parse(storage().getItem(key));
-      if(!levelOK(old?.level)||!Array.isArray(old.best)||old.best.length!==count||!old.runs)return;
+      if(!old||typeof old!=='object'||Array.isArray(old))return;
       const runs={};
-      for(let l=0;l<count;l++)if(valid(old.runs[l],l))runs[l]=old.runs[l];
-      const best=old.best.map(n=>[1,2,3].includes(n)?n:0);
-      return {best,runs,level:old.level,mute:old.mute===true};
+      for(let l=0;l<count;l++)if(valid(old.runs?.[l],l))runs[l]=old.runs[l];
+      const best=Array.from({length:count},(_,i)=>[1,2,3].includes(old.best?.[i])?old.best[i]:0);
+      return {best,runs,level:levelOK(old.level)?old.level:0,mute:old.mute===true};
     }catch{}
   }
   memory=read()||memory;
@@ -180,7 +180,7 @@
       $('#turn'+i).onclick=()=>act('turn',i);
     });
     $('#go').innerHTML=(ready?playIcon:s.level>=2?hourglass:svg('M8 5V19 M16 5V19','stroke-width="4"'))+'<span></span>';
-    dirty=true;update();
+    dirty=true;update();requestFrame();
   }
   function update(){
     s.rings.forEach((r,i)=>{
@@ -211,7 +211,7 @@
     if(!E.command(s,action,i,choice))return;
     if(action==='start')fx=[];
     blip(action);save('input');
-    if(action==='turn'||action==='hold'){dirty=true;update();}
+    if(action==='turn'||action==='hold'){dirty=true;update();requestFrame();}
     else refresh();
     if(popup==='shop')fill();
   }
@@ -237,7 +237,7 @@
     if(popup==='result')return;
     if(done())return open('result');
     if(previous==='pause'&&popup!=='pause')return open('pause');
-    popup=previous='';modal.close();then=0;dirty=true;
+    popup=previous='';modal.close();then=0;dirty=true;requestFrame();
   }
   const para=(v,cls='')=>'<p class="'+cls+'">'+v+'</p>';
   function fill(){
@@ -336,22 +336,30 @@
       }else if(!reduce.matches&&stamp-(loop.painted||0)>48)dirty=true;
     }
     if(dirty){art.draw(s,reduce.matches?0:stamp,fx);dirty=false;loop.painted=stamp;}
-    if(!document.hidden)frame=requestAnimationFrame(loop);
+    if(popup||document.hidden)return;
+    if(s.phase==='live')requestFrame();
+    else if(!reduce.matches)idleTimer=setTimeout(requestFrame,45);
+    else then=0;
   }
   function resize(){
     if(!CSS.supports('height:1cqh'))board.style.width=Math.min($('#stage').clientWidth,$('#stage').clientHeight)+'px';
-    art.resize();dirty=true;
+    art.resize();dirty=true;requestFrame();
   }
   function suspend(){
     if(s.phase==='live'&&!popup)open('pause');
     if(s.phase==='live')save();
     then=0;
     if(sound?.state==='running')sound.suspend().catch(()=>{});
-    cancelAnimationFrame(frame);frame=0;
+    clearTimeout(idleTimer);cancelAnimationFrame(frame);frame=0;
   }
-  function wake(){
-    if(!frame&&!document.hidden){then=0;frame=requestAnimationFrame(loop);}
+  let idleTimer=0;
+  function requestFrame(){
+    if(frame||document.hidden)return;
+    if(idleTimer){clearTimeout(idleTimer);idleTimer=0;}
+    frame=requestAnimationFrame(loop);
   }
+  function wake(){then=0;requestFrame();}
+  reduce.addEventListener('change',()=>{dirty=true;requestFrame();});
   function mainAction(){if(!isReady()&&s.level<2)open('pause');else act(isReady()?'start':'hold');}
   document.addEventListener('pointerdown',activate,{passive:true});
   $('#go').onclick=mainAction;
@@ -389,6 +397,8 @@
     if(actions[e.code]){e.preventDefault();actions[e.code]();}
   });
   window.addEventListener('boopland:languagechange',()=>{refresh();if(popup)fill();});
+  window.addEventListener('blur',suspend);
+  window.addEventListener('focus',wake);
   window.addEventListener('pagehide',suspend);
   window.addEventListener('pageshow',wake);
   document.addEventListener('visibilitychange',()=>document.hidden?suspend():wake());

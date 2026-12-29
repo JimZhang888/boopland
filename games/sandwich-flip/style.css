@@ -175,6 +175,7 @@ dialog::backdrop{background:#49392880}
 dialog:after{position:absolute}
 .dialogHead,.line{display:flex;justify-content:center;gap:8px;align-items:center}
 .dialogHead{justify-content:space-between}
+.dialogHead h2{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 h2{font:700 24px/1.1 var(--hand);margin:0;color:var(--green)}
 .fail h2{color:var(--accent)}
 dialog p{margin:13px 0;font-size:15px;line-height:1.5}
@@ -227,6 +228,7 @@ dialog p{margin:13px 0;font-size:15px;line-height:1.5}
   .vertical{font-size:10px}
   .grid{gap:6px}
   dialog{padding:12px}
+.dialogHead h2{font-size:20px}
   .help p{font-size:14px;line-height:1.38;margin:9px 0}
   .help .keys{font-size:12px}
 }
@@ -294,3 +296,5 @@ dialog p{margin:13px 0;font-size:15px;line-height:1.5}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important}
 }
+:root:lang(ru){--hand:Georgia,serif}
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }

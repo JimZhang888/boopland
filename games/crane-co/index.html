@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="crane-co.title">玩具吊车公司</title>
-  <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+  <script src="../../game-loader.js?v=2.1" data-scripts="6" data-random-start></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="game.css?v=fc746ead6bd1">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
   <defs>
     <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
@@ -47,20 +47,20 @@
     <div id="timer" data-i18n-title="crane-co.speed"><svg><use href="#clock"/></svg><b></b></div>
   </div>
   <section id="stage">
-    <canvas id="yard" data-i18n-label="crane-co.move"></canvas>
+    <canvas id="yard" data-i18n-label="crane-co.move" data-drag-input="pointer"></canvas>
   </section>
   <div class="tip"><div id="cue" role="status"><svg><use href="#target"/></svg><span></span></div></div>
   <section id="controls">
     <div class="panel" id="movePanel">
-      <div id="stick" role="group" data-i18n-title="crane-co.move" data-i18n-label="crane-co.move">
+      <div id="stick" data-drag-input="pointer" role="group" data-i18n-title="crane-co.move" data-i18n-label="crane-co.move">
         <svg><use href="#up"/></svg><svg><use href="#up"/></svg><svg><use href="#up"/></svg><svg><use href="#up"/></svg>
         <i id="knob"></i>
       </div>
     </div>
     <div class="panel" id="liftPanel">
       <div class="rocker">
-        <button data-i18n-label="crane-co.up" data-i18n-title="crane-co.up" id="raise"><svg><use href="#up"/></svg></button>
-        <button data-i18n-label="crane-co.down" data-i18n-title="crane-co.down" id="lower"><svg><use href="#up"/></svg></button>
+        <button data-i18n-label="crane-co.up" data-i18n-title="crane-co.up" id="raise" data-drag-input="pointer"><svg><use href="#up"/></svg></button>
+        <button data-i18n-label="crane-co.down" data-i18n-title="crane-co.down" id="lower" data-drag-input="pointer"><svg><use href="#up"/></svg></button>
       </div>
       <div class="gauge"><i id="height"></i></div>
       <button id="tool" hidden data-i18n-title="crane-co.tool" data-i18n-label="crane-co.tool"><svg><use href="#magnet"/></svg><span></span></button>
@@ -76,10 +76,10 @@
     </div>
   </dialog>
 </main>
-<script src="../../i18n.js"></script>
-<script src="words.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="words.js?v=83bd35d92482"></script>
 <script src="yard.js"></script>
 <script src="paint.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=345640653eed"></script>
 </body>
 </html>

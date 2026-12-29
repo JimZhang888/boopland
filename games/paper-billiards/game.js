@@ -30,8 +30,14 @@
   let sound=false,audio=null,lastSound=0;
   let tip=E.limitTip(),tipPointer=null,dialogTitle='help';
   $('tip-pad').style.setProperty('--tip-diameter',E.MAX_TIP_OFFSET*100+'%');
-  try { const saved=JSON.parse(localStorage.getItem(saveKey)||'{}');if(Number.isInteger(saved.best)&&saved.best>0&&saved.best<100000)best=saved.best;sound=saved.sound===true; } catch { /* Playing never depends on storage. */ }
-  function save() {try{localStorage.setItem(saveKey,JSON.stringify({best,sound}));return true;}catch{return false;}}
+  const storage=window.BooplandProgress({
+    merge(next,other){
+      if(Number.isInteger(other.best)&&other.best>0&&other.best<100000)
+        next.best=Math.min(next.best??Infinity,other.best);
+    }
+  });
+  try { const saved=JSON.parse(storage.getItem(saveKey)||'{}');if(Number.isInteger(saved.best)&&saved.best>0&&saved.best<100000)best=saved.best;sound=saved.sound===true; } catch { /* Playing never depends on storage. */ }
+  function save(setting) {try{storage.setItem(saveKey,JSON.stringify({best,sound}),setting);return true;}catch{return false;}}
   function wakeAudio() {
     if(!sound) return;
     try {if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});}catch{sound=false;}
@@ -351,14 +357,14 @@
   }
   $('strike').addEventListener('click',()=>strike());
   $('pause').addEventListener('click',()=>pause());
-  $('sound').addEventListener('click',()=>{sound=!sound;if(sound){wakeAudio();tone('strike',.35);}else audio?.suspend().catch(()=>{});save();sync();});
+  $('sound').addEventListener('click',()=>{sound=!sound;if(sound){wakeAudio();tone('strike',.35);}else audio?.suspend().catch(()=>{});save('sound');sync();});
   $('result-action').addEventListener('click',()=>{if(paused)pause(false);else start();});
   function openDialog(kind,mode=null) {
     cancelDrag();stopRepeat();pendingMode=mode;
     dialogTitle=kind==='tip'?'tipTitle':kind==='help'?'help':mode!==currentMode()?'modeTitle':'restartTitle';
     setText('dialog-title',t(dialogTitle));
     $('help-content').hidden=kind!=='help';$('confirm-content').hidden=kind!=='confirm';$('tip-content').hidden=kind!=='tip';
-    $('dialog').showModal();accumulator=0;sync();
+    $('dialog').showModal();$('dialog').scrollTop=0;accumulator=0;sync();
     if(kind==='tip') $('tip-pad').focus({preventScroll:true});
   }
   $('tip-open').addEventListener('click',()=>openDialog('tip'));
@@ -380,6 +386,7 @@
   pad.addEventListener('pointermove',event=>{if(event.pointerId===tipPointer)pointTip(event);});
   pad.addEventListener('lostpointercapture',()=>{tipPointer=null;});
   pad.addEventListener('keydown',event=>{
+    if(event.ctrlKey||event.altKey||event.metaKey)return;
     const delta={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[event.key];
     if(delta) {event.preventDefault();setTip(tip.side+delta[0],tip.high+delta[1]);}
     if(event.key==='Home') {event.preventDefault();setTip();}
@@ -398,7 +405,7 @@
     if(dialogTitle==='tipTitle'&&!$('tip-open').disabled) $('tip-open').focus({preventScroll:true});
   });
   window.addEventListener('keydown',event=>{
-    if($('dialog').open)return;
+    if(event.ctrlKey||event.altKey||event.metaKey||$('dialog').open)return;
     const key=event.key.toLowerCase();
     if(key==='escape'&&drag){event.preventDefault();cancelDrag();sync();return;}
     if(key==='p'||key==='escape'){event.preventDefault();pause();return;}

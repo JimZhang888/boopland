@@ -25,7 +25,7 @@ button, a {
 }
 :focus-visible { outline:3px solid #ae572c; outline-offset:-2px }
 button:disabled { opacity:.55; cursor:default }
-@media(hover:hover) { button:enabled:hover,a:hover { background-color:#98896524; transform:translateY(-1px) } }
+@media(hover:hover) { button:enabled:hover,a:hover { background-color:#98896524;} }
 button:enabled:active,a:active { transform:translateY(2px) }
 svg { width:23px; height:23px; flex:none; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
 header,nav,aside,#stats,#practice,#actions,#topline { display:flex; align-items:center }
@@ -169,3 +169,5 @@ canvas:focus-visible { outline:2px dashed #54776690; outline-offset:-3px }
 @media (max-width: 480px) {
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
 }
+:root:is(:lang(ru), :lang(tr), :lang(fr), :lang(es)) :is(h1, h2, #feedback) { font-family: Georgia, serif; }
+:root:lang(vi) :is(h1, h2, #feedback) { font-family: "Palatino Linotype", "Times New Roman", serif; }

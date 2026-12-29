@@ -638,3 +638,5 @@ body:has(.overlay:not([hidden])[data-kind="intro"]) .game-shell { visibility: hi
   .chapter-label::after { display: none; }
   .panel .wide-only { display: none; }
 }
+:root:is(:lang(ru), :lang(tr), :lang(fr), :lang(es), :lang(pt-BR)) { --heading: Georgia, serif; }
+:root:lang(vi) { --heading: "Palatino Linotype", "Times New Roman", serif; }

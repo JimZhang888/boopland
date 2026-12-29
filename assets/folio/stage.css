@@ -70,7 +70,6 @@ button:focus-visible {
   button:hover,
   a:hover {
     filter: brightness(0.96);
-    transform: translateY(-1px);
   }
 }
 button:active {
@@ -89,6 +88,10 @@ h1 {
   overflow-wrap: anywhere;
   text-align: center;
   letter-spacing: 0.02em;
+}
+h1:is(:lang(ru), :lang(tr), :lang(vi)) {
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: normal;
 }
 .icon,
 header a {
@@ -200,12 +203,13 @@ nav button {
   z-index: 1;
 }
 dialog {
+  inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   background: #fff9e9 url(../game-grain.svg);
   color: inherit;
-  max-width: min(94vw, 410px);
+  max-width: min(min(94vw, 410px),100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);
   width: max-content;
   min-width: min(87vw, 340px);
-  max-height: 94dvh;
+  max-height: min(94dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
   border-radius: 23px;
   border: 1px solid #b59f80;
   padding: 20px;
@@ -223,6 +227,9 @@ dialog h2 {
     serif;
   margin: 4px 0 13px;
 }
+dialog h2:is(:lang(ru), :lang(tr), :lang(fr), :lang(es)) {
+  font-family: Georgia, serif;
+}
 dialog p {
   font-size: 16px;
   white-space: pre-line;
@@ -231,6 +238,74 @@ dialog .line {
   justify-content: center;
   flex-wrap: wrap;
   margin-top: 14px;
+}
+@media (min-width: 500px) and (max-height: 380px) {
+  dialog:has(> .medal) {
+    padding: 10px 14px;
+    max-width: min(555px, 94vw, 100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);
+  }
+  dialog:has(> .medal) h2 {
+    margin: 0 0 3px;
+  }
+  dialog:has(> .medal) p {
+    margin: 5px 0 8px;
+  }
+  dialog:has(> .medal) .line {
+    margin-top: 9px;
+  }
+}
+dialog[open]:has(.sheet-guide) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+.sheet-guide {
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  text-align: start;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+.sheet-guide p {
+  margin: 0 0 .8em;
+}
+.sheet-guide p:last-child {
+  margin-bottom: 0;
+}
+.sheet-guide:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+dialog:has(.sheet-guide) :is(h2, img, .line) {
+  flex: none;
+}
+@media (max-height: 480px) {
+  dialog:has(.sheet-guide) {
+    width: min(94vw, 620px);
+    max-width: min(94vw,100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);
+    padding: 12px 17px;
+  }
+  dialog:has(.sheet-guide) h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+  }
+  dialog:has(.sheet-guide) .line {
+    margin-top: 9px;
+  }
+  .sheet-guide p {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .sheet-guide p + p {
+    margin-top: .55em;
+  }
+  .sheet-guide p:not(:last-child) {
+    margin-bottom: 0;
+  }
 }
 dialog img {
   width: 145px;
@@ -398,7 +473,7 @@ nav button.secondary:only-child:before {
   }
   header {
     display: grid;
-    grid-template-columns: auto auto 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
   }
   h1 {
     grid-row: 1;
@@ -407,7 +482,7 @@ nav button.secondary:only-child:before {
     margin: 6px 0 12px;
   }
   #level {
-    grid-column: 2/4;
+    grid-column: 2;
   }
   footer {
     align-self: center;
@@ -453,5 +528,33 @@ nav button.secondary:only-child:before {
   }
   dialog img {
     display: none;
+  }
+}
+:root:is(:lang(fr), :lang(es), :lang(pt-BR)) h1 { font-family: Georgia, serif; }
+:root:lang(vi) :is(h1, dialog h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+
+@media (max-width: 360px) and (orientation: portrait) {
+  header {
+    gap: 3px;
+  }
+  #level {
+    padding-inline: 2px;
+    font-size: 13px;
+  }
+  h1:is(:lang(ru), :lang(pt-BR), :lang(de)) {
+    font: bold 15px/1.12 'Times New Roman', serif;
+    letter-spacing: normal;
+  }
+}
+@media (max-width: 440px) and (orientation: portrait) {
+  nav {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  nav:has(:nth-child(4)) button {
+    flex: 0 1 auto;
+    min-width: 44px;
+    padding-inline: 4px;
+    overflow-wrap: normal;
   }
 }

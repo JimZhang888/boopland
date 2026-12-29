@@ -1,6 +1,9 @@
-(function(){'use strict';const $=id=>document.getElementById(id),t=(k,v)=>BooplandI18n.t('raccoon.'+k,v),key='boopland-raccoon-v3';let stored=null,storageOK=true;try{stored=localStorage.getItem(key)}catch{storageOK=false}
-let world=new RaccoonEngine.World(stored),canvas=$('world'),art=new RaccoonArt(canvas,world,t),modal=$('modal');let playing=false,keys=new Set(),joy={x:0,y:0},last=0,uiTime=0,saveTime=0,toastTime=0,panelType='intro',lastFocus=null,drag=null,dragMoved=false;
-function save(){if(daily())return;try{localStorage.setItem(key,world.serialize());storageOK=true}catch{storageOK=false}}
+(function(){'use strict';const $=id=>document.getElementById(id),t=(k,v)=>BooplandI18n.t('raccoon.'+k,v),key='boopland-raccoon-v3';if(!window.BooplandProgress)return;
+const book=window.BooplandProgress();
+let stored=null,storageOK=true;try{stored=book.getItem(key)}catch{storageOK=false}
+let scheduled = false;
+let world=new RaccoonEngine.World(stored),canvas=$('world'),art=new RaccoonArt(canvas,world,t,schedule),modal=$('modal');let playing=false,keys=new Set(),joy={x:0,y:0},last=0,uiTime=0,saveTime=0,toastTime=0,panelType='intro',lastFocus=null,drag=null,dragMoved=false;
+function save(passive=false){if(daily())return;try{if(passive&&!book.canCheckpoint(key))return;book.setItem(key,world.serialize());storageOK=true}catch{storageOK=false}}
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
 function button(label,fn,primary=false){const b=el('button',t(label),primary?'primary':'');b.onclick=fn;return b}
 // Keep the currently visible notice in sync with the language of the town.
@@ -15,14 +18,22 @@ function clearToast(){
  notice=null;
  $('toast').classList.remove('show');
 }
-function open(type){playing=false;drag=null;joyId=null;keys.clear();joy={x:0,y:0};$('joystick').firstElementChild.style.transform='';panelType=type;lastFocus=document.activeElement;if(!modal.open)modal.showModal();renderPanel()}
-function close(){modal.close();playing=true;last=performance.now();canvas.focus({preventScroll:true});if(!world.s.started){world.s.started=true;toast(()=>t('first'));if(!storageOK)toast(()=>t('storage'))}save()}
+function open(type){playing=false;drag=null;joyId=null;keys.clear();joy={x:0,y:0};$('joystick').firstElementChild.style.transform='';panelType=type;lastFocus=document.activeElement;renderPanel();if(!modal.open)modal.showModal();$('panel').focus({preventScroll:true});}
+function refreshStory(){
+ if(!storageOK||daily())return;
+ try{if(!book.canCheckpoint(key)){
+  setWorld(new RaccoonEngine.World(book.getItem(key)));refresh();
+ }}catch{storageOK=false;}
+}
+function close(){refreshStory();modal.close();playing=true;schedule();last=performance.now();canvas.focus({preventScroll:true});if(!world.s.started){world.s.started=true;toast(()=>t('first'));if(!storageOK)toast(()=>t('storage'))}save()}
 function renderPanel(){const p=$('panel');p.dataset.type=panelType;p.replaceChildren();p.scrollTop=0;const nav=$('dialog-nav'),back=el('a',BooplandI18n.t('common.back'));back.href=BooplandI18n.withLanguage('../../games.html');nav.replaceChildren(back);
 if(['daily','find','notes','help'].includes(panelType))nav.append(button('close',close));
 if(panelType==='intro'){p.append(el('div','', 'intro-art'),el('div',t('subtitle'),'kicker'),el('h2',t('title')),el('p',t('introPlus')));const rules=el('div',null,'rules');for(const k of ['rule1','rule2','rule4'])rules.append(el('div',t(k)));p.append(rules);const bs=el('div',null,'buttons');bs.append(button(world.s.started?'continue':'start',close,true),button('help',()=>open('help')),button('daily',()=>open('daily')));p.append(bs)}
 else if(['notes','find','daily'].includes(panelType))notebook(p);
 else if(panelType==='medal'){
- p.append(art.picnic(),el('h2',t('dailyWin')),el('p',result(world.s)),el('p',t('best')+' · '+result(best)));
+ const current=today.date===RaccoonEngine.daily().date;
+ p.append(art.picnic(),el('h2',current?t('dailyWin'):t('daily')+' · '+today.date),el('p',result(world.s)),
+  el('p',current?t('best')+' · '+result(best):BooplandI18n.t('common.sessionOnly')));
  const bs=el('div',null,'buttons');
  bs.append(button('retry',beginDaily,true),button('leave',leaveDaily));p.append(bs);
 }
@@ -37,7 +48,7 @@ const daily=()=>story!==null;
 function readBest(){
  best=null;
  try{
-  const b=JSON.parse(localStorage.getItem(dailyKey));
+  const b=JSON.parse((window.BooplandStorage ?? localStorage).getItem(dailyKey));
   if(b?.date===today.date&&Number.isSafeInteger(b.catches)&&b.catches>=0&&Number.isFinite(b.time)&&b.time>=0)best=b;
  }catch{}
 }
@@ -49,7 +60,7 @@ function setWorld(next){
  bookZone=world.s.zone;clearToast();saveTime=0;
 }
 function beginDaily(){
- if(!daily()){save();story=world}
+ if(!daily()){refreshStory();if(world.s.started)save();story=world}
  const fresh=new RaccoonEngine.World();
  fresh.s.started=true;
  fresh.travel(Math.floor(today.goals[0]/6));
@@ -60,10 +71,13 @@ function leaveDaily(){
  setWorld(story);story=null;close();refresh();
 }
 function finishDaily(){
+ readBest();
  const {catches,time}=world.s;
  if(!best||catches<best.catches||catches===best.catches&&time<best.time){
   best={date:today.date,catches,time};
-  try{localStorage.setItem(dailyKey,JSON.stringify(best))}catch{storageOK=false}
+  if(today.date===RaccoonEngine.daily().date){
+   try{(window.BooplandStorage ?? localStorage).setItem(dailyKey,JSON.stringify(best))}catch{storageOK=false}
+  }
  }
  open('medal');
 }
@@ -195,16 +209,25 @@ function handleEvents(){
   else if(world.s.finished)open('complete');
  }
 }
-function frame(now){let dt=Math.min(.05,(now-last)/1000||0);last=now;if(playing&&!document.hidden){let dx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0)+joy.x,dy=(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0)+joy.y;world.tick(dt,{x:dx,y:dy});art.moving=!!(dx||dy);handleEvents();uiTime+=dt;saveTime+=dt;toastTime-=dt;if(notice&&toastTime<=0)clearToast();if(uiTime>.12&&playing){refresh();uiTime=0}if(saveTime>2){save();saveTime=0}}if(playing||!art.base||art.zone!==world.s.zone)art.draw(world.s.time);requestAnimationFrame(frame)}
-$('action').onclick=()=>{if(playing){world.action();handleEvents();refresh()}};$('noise').onclick=()=>{if(playing){world.noise();handleEvents();refresh()}};$('pause').onclick=()=>{save();open('pause')};$('notes').onclick=openNotes;$('help').onclick=()=>open('help');document.querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>{world.travel(+b.dataset.zone);handleEvents();refresh();save()});
+
+function schedule() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(frame);
+}
+function frame(now){
+  scheduled = false;
+  let dt=Math.min(.05,(now-last)/1000||0);last=now;if(playing&&!document.hidden){let dx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0)+joy.x,dy=(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0)+joy.y;world.tick(dt,{x:dx,y:dy});art.moving=!!(dx||dy);handleEvents();uiTime+=dt;saveTime+=dt;toastTime-=dt;if(notice&&toastTime<=0)clearToast();if(uiTime>.12&&playing){refresh();uiTime=0}if(saveTime>2){save(true);saveTime=0}}if(playing||!art.base||art.zone!==world.s.zone)art.draw(world.s.time);if (playing) schedule();}
+$('action').onclick=()=>{if(playing){world.action();handleEvents();refresh()}};$('noise').onclick=()=>{if(playing){world.noise();handleEvents();refresh()}};$('pause').onclick=()=>{save(true);open('pause')};$('notes').onclick=openNotes;$('help').onclick=()=>open('help');document.querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>{world.travel(+b.dataset.zone);handleEvents();refresh();save()});
 canvas.addEventListener('pointerdown',e=>{if(!playing||drag)return;art.find=null;canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,id:e.pointerId,held:world.s.player.held};dragMoved=false});canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId||!playing)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>9){dragMoved=true;let p=art.point(e.clientX,e.clientY);world.go(p.x,p.y)}});canvas.addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId||!playing)return;let p=art.point(e.clientX,e.clientY);if(dragMoved){if(drag.held&&world.s.player.held){world.s.player.path=[];world.drop()}}else{let radius=Math.max(25,20/art.camera.scale);let i=world.s.items.filter(i=>i.zone===world.s.zone&&!i.carrier&&Math.hypot(i.x-p.x,i.y-p.y)<radius).sort((a,b)=>RaccoonEngine.dist(a,p)-RaccoonEngine.dist(b,p))[0];const carrying=world.s.player.held;
 const terrain=RaccoonEngine.ZONES[world.s.zone];
 const station=carrying&&terrain.spots.find(a=>Math.abs(a.x-p.x)<a.r+16&&p.y<a.y&&a.y-p.y<165&&terrain.obstacles.some(o=>p.x>=o.x&&p.x<=o.x+o.w&&p.y>=o.y-42&&p.y<o.y+o.h+18));
 const target=station||(!carrying&&i)||p;
 world.go(target.x,target.y,!carrying&&i?i.id:null)}drag=null;handleEvents();refresh()});canvas.addEventListener('pointercancel',()=>{drag=null;world.s.player.path=[]});
 const j=$('joystick');let joyId=null;function updateJoy(e){let r=j.getBoundingClientRect(),dx=e.clientX-r.x-r.width/2,dy=e.clientY-r.y-r.height/2,m=Math.hypot(dx,dy),scale=Math.min(1,28/Math.max(m,1));joy={x:dx*scale/28,y:dy*scale/28};j.firstElementChild.style.transform=`translate(${dx*scale}px,${dy*scale}px)`}j.onpointerdown=e=>{if(!playing)return;joyId=e.pointerId;j.setPointerCapture(e.pointerId);updateJoy(e)};j.onpointermove=e=>{if(e.pointerId===joyId)updateJoy(e)};j.onpointerup=j.onpointercancel=()=>{joyId=null;joy={x:0,y:0};j.firstElementChild.style.transform=''};
-window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(modal.open||!playing||k===' '&&e.target.closest?.('button'))return;if(['arrowup','arrowdown','arrowleft','arrowright',' ','e'].includes(k))e.preventDefault();keys.add(k);if(e.repeat)return;if(k==='e'){world.action();handleEvents();refresh()}if(k===' '){world.noise();handleEvents();refresh()}if(k==='escape'||k==='p')open('pause');if(k==='n')openNotes()});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();joy={x:0,y:0};if(playing){save();open('pause')}});document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden&&playing){save();open('pause')}});document.addEventListener('freeze',()=>{if(playing){save();open('pause')}});window.addEventListener('pagehide',save);modal.addEventListener('cancel',e=>{e.preventDefault();if(panelType==='medal')leaveDaily();else close()});window.addEventListener('resize',()=>art.resize());new ResizeObserver(()=>art.resize()).observe($('stage'));window.addEventListener('boopland:languagechange',()=>{art.base=null;refresh();if(notice)$('toast').textContent=notice();if(modal.open)renderPanel()});
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(modal.open||!playing||e.ctrlKey||e.altKey||e.metaKey||k===' '&&e.target.closest?.('button,a'))return;if(['arrowup','arrowdown','arrowleft','arrowright',' ','e'].includes(k))e.preventDefault();keys.add(k);if(e.repeat)return;if(k==='e'){world.action();handleEvents();refresh()}if(k===' '){world.noise();handleEvents();refresh()}if(k==='escape'||k==='p'){e.preventDefault();open('pause');}if(k==='n')openNotes()});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();joy={x:0,y:0};if(playing){save(true);open('pause')}});document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden&&playing){save(true);open('pause')}});document.addEventListener('freeze',()=>{if(playing){save(true);open('pause')}});window.addEventListener('pagehide',()=>{if(world.s.started)save(true)});modal.addEventListener('cancel',e=>{e.preventDefault();if(panelType==='medal')leaveDaily();else close()});window.addEventListener('resize',()=>art.resize());new ResizeObserver(()=>art.resize()).observe($('stage'));window.addEventListener('boopland:languagechange',()=>{art.base=null;schedule();refresh();if(notice)$('toast').textContent=notice();if(modal.open)renderPanel()});
 // Read-only inspection for reproducible browser evidence; game actions still use normal UI.
 Object.defineProperty(window,'raccoonSnapshot',{value:()=>JSON.parse(world.serialize())});Object.defineProperty(window,'raccoonScreen',{value:()=>({...art.camera,width:art.w,height:art.h})});
-refresh();open('intro');requestAnimationFrame(frame);
+window.BooplandDay?.onChange(()=>{if(modal.open&&!daily()&&panelType==='daily')renderPanel()});
+refresh();open('intro');schedule();
 })();

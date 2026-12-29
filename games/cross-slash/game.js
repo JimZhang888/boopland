@@ -26,57 +26,16 @@
     game,
     phase = 'ready',
     dialog = '',
+    returnFocus = null,
     outcome = null,
     now = 0,
     last = 0,
-    handle = 0,
-    store,
-    book = { level: 0, best: [], medals: [] },
-    persist = false;
-  try {
-    store = window.BooplandFeed?.storage ?? localStorage;
-    let r = JSON.parse(store.getItem(ID + '.v1'));
-    if (
-      Array.isArray(r?.best) &&
-      Array.isArray(r.medals) &&
-      Number.isInteger(r.level) &&
-      r.level >= 0 &&
-      r.level < stages
-    )
-      book = r;
-    persist = true;
-  } catch {}
-  for (const name of ['best', 'medals'])
-    book[name] = book[name]
-      .slice(0, free + 1)
-      .map((v) =>
-        v === null ? null : Number.isSafeInteger(v) && v >= 0 && (name !== 'medals' || v <= 3) ? v : 0,
-      );
-  if (!Array.isArray(book.traces)) book.traces = [];
+    handle = 0;
+  const ledger = BooplandResult.openBook(ID, stages, free, refreshRecord);
+  const { book } = ledger;
+  let persist = ledger.persistent;
   function save() {
-    try {
-      let other;
-      try {
-        other = JSON.parse(store.getItem(ID + '.v1'));
-      } catch {}
-      if (Array.isArray(other?.best) && Array.isArray(other?.medals)) {
-        for (let i = 0; i <= free; i++) {
-          if (Number.isSafeInteger(other.best[i]) && other.best[i] > (book.best[i] || 0)) {
-            book.best[i] = other.best[i];
-            if (Array.isArray(other.traces?.[i])) book.traces[i] = other.traces[i];
-          }
-          if (
-            Number.isInteger(other.medals[i]) &&
-            other.medals[i] <= 3 &&
-            other.medals[i] > (book.medals[i] || 0)
-          )
-            book.medals[i] = other.medals[i];
-        }
-      }
-      store.setItem(ID + '.v1', JSON.stringify(book));
-    } catch {
-      persist = false;
-    }
+    persist = ledger.save(!tour);
   }
   function put(id, value) {
     let e = el(id);
@@ -108,6 +67,7 @@
     phase = 'ending';
     outcome = { points: Math.max(0, Math.round(points)), stars, extra };
     last = 0;
+    ledger.refresh();
     previous = book.best[stage] || 0;
     if (!pair) {
       if (stage !== free && game.trace && outcome.points > previous) book.traces[stage] = game.trace();
@@ -131,6 +91,17 @@
     el('act').classList.remove('held');
     el('act2').classList.remove('held');
   }
+  function refreshRecord() {
+    let notice = window.BooplandFeed?.saveNote || (!persist ? t('temporary') : '');
+    let medal = book.medals[stage] || 0;
+    put(
+      'record',
+      (pair
+        ? t('pair')
+        : (medal ? '★'.repeat(medal) + '  ·  ' : '') + t('best') + ' ' + (book.best[stage] ?? '—')) +
+        (notice ? '　' + notice : ''),
+    );
+  }
   function buttons() {
     let intro = phase === 'ready';
     el('special').hidden = !intro;
@@ -149,15 +120,10 @@
         ? '✦ ' + (stage === free ? '∞' : tour + ' / ' + cards)
         : '▦ ' + String(stage + 1).padStart(2, '0') + ' / ' + stages,
     );
-    let notice = window.BooplandFeed?.saveNote || (!persist ? t('temporary') : '');
-    let medal = book.medals[stage] || 0;
-    put(
-      'record',
-      (pair
-        ? t('pair')
-        : (medal ? '★'.repeat(medal) + '  ·  ' : '') + t('best') + ' ' + (book.best[stage] || '—')) +
-        (notice ? '　' + notice : ''),
-    );
+    const picker = el('levels');
+    picker.title = t(tour ? 'cup' : 'choose');
+    picker.setAttribute('aria-label', picker.title + ' ' + picker.textContent);
+    refreshRecord();
     el('actions').hidden = !intro && !list.length;
   }
   function boot(level, duo = false, auto = false) {
@@ -177,12 +143,14 @@
       }
     }
     game = create(tour ? Math.min(11, 1 + tour + Math.floor(tour / 2)) : stage, pair);
-    closeModal();
+    closeModal(false);
     buttons();
     resize();
   }
   function show(kind) {
     if (phase === 'ending') return;
+    ledger.refresh();
+    if (!dialog && phase === 'ready') returnFocus = document.activeElement;
     dialog = kind;
     clearHands();
     el('shade').hidden = false;
@@ -191,6 +159,10 @@
       ops = el('options');
     box.replaceChildren();
     ops.replaceChildren();
+    el('shade').classList.toggle('reading', kind === 'help');
+    el('shade').classList.toggle('finished', kind === 'end');
+    if (kind === 'help' || kind === 'end') box.tabIndex = 0;
+    else box.removeAttribute('tabindex');
     const btn = (k, f, solid = false) => {
       let b = document.createElement('button');
       b.textContent = t(k);
@@ -208,6 +180,7 @@
             t('detail') +
             (game.advice && (tour || ID === 'bread-brake') ? '\n\n' + t('advice') : '')
           : t('title') + '　' + el('levels').textContent;
+      if (kind === 'help' && !pair) BooplandResult.goal(box, game.threeStars());
       btn(phase === 'ready' ? 'close' : 'resume', closeModal, true);
       if (phase !== 'ready') btn('retry', () => boot(stage, pair, true));
       btn(tour ? 'cup' : 'choose', () => show(tour ? 'cup' : 'choose'));
@@ -216,8 +189,6 @@
         first = special ? stages : 0,
         last = special ? free + 1 : stages;
       const cap = el('caption');
-      cap.textContent +=
-        ' · ' + book.medals.slice(first, last).filter((x) => x > 0).length + ' / ' + (last - first);
       if (special) {
         let details = document.createElement('p');
         details.textContent = t('rules') + (game.advice ? ' ' + t('advice') : '');
@@ -227,21 +198,13 @@
       grid.className = 'levelGrid';
       box.append(grid);
       for (let i = first; i < last; i++) {
-        let b = document.createElement('button'),
-          v = book.medals[i] || 0;
+        let b = document.createElement('button');
         b.className = i === stage ? 'solid' : '';
         b.textContent = i === free ? '∞' : String(i + 1 - first).padStart(2, '0');
-        let tag = document.createElement('small');
-        tag.textContent = '★'.repeat(v) + '☆'.repeat(3 - v);
-        b.append(tag);
-        if (book.best[i]) {
-          let r = document.createElement('small');
-          r.textContent = book.best[i];
-          b.append(r);
-        }
         b.onclick = () => boot(i);
         grid.append(b);
       }
+      ledger.bindGrid(grid, cap, first, last);
       if (special) {
         let b = grid.lastElementChild;
         b.prepend(t('mix') + ' ');
@@ -250,25 +213,17 @@
       btn(special ? 'choose' : 'cup', () => show(special ? 'choose' : 'cup'));
       btn('close', () => (phase === 'done' ? show('end') : closeModal()));
     } else {
-      let rank = document.createElement('div');
-      rank.className = 'rank';
-      rank.textContent = pair ? '✦' : '★'.repeat(outcome.stars) + '☆'.repeat(3 - outcome.stars);
-      box.append(
-        rank,
-        document.createTextNode(
-          (pair ? '' : t('score') + ' ' + outcome.points + '　' + t('best') + ' ' + book.best[stage] + '\n') +
-            game.summary() +
-            (pair
-              ? ''
-              : '\n' +
-                (previous && outcome.points > previous ? '▲ +' + (outcome.points - previous) + '  ' : '') +
-                t('cleared') +
-                '  ' +
-                book.medals.slice(tour ? stages : 0, tour ? free + 1 : stages).filter((x) => x > 0).length +
-                '/' +
-                (tour ? cards + 1 : stages)),
-        ),
-      );
+      refreshRecord();
+      BooplandResult.show(box, t, {
+        outcome,
+        best: book.best[stage],
+        previous,
+        summary: game.summary(),
+        medals: book.medals,
+        range: [tour ? stages : 0, tour ? free + 1 : stages],
+        target: game.threeStars(),
+        pair,
+      });
       if (!pair && outcome.stars && stage < (tour ? free - 1 : stages - 1))
         btn('next', () => boot(stage + 1), true);
       if (!pair && outcome.stars && stage === stages - 1) btn('cup', () => show('cup'), true);
@@ -286,15 +241,16 @@
     ops.append(link);
     requestAnimationFrame(() => {
       if (dialog === kind) {
-        el('shade').querySelector('article').scrollTop = 0;
-        ops.firstElementChild?.focus({ preventScroll: true });
+        BooplandResult.focusPanel(box, ops);
       }
     });
   }
-  function closeModal() {
+  function closeModal(resuming = true) {
     dialog = '';
     el('shade').hidden = true;
     document.querySelector('main').inert = false;
+    if (resuming && phase === 'ready' && returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+    returnFocus = null;
     last = 0;
     request();
   }
@@ -394,22 +350,24 @@
     node.onpointermove = (e) => {
       if (ptr.has(e.pointerId) && node === cv && phase === 'live') game.move?.(...coords(e));
     };
-    node.onlostpointercapture =
-      node.onpointercancel =
-      node.onpointerup =
-        (e) => {
-          if (!ptr.delete(e.pointerId) || phase !== 'live' || dialog) return;
-          if (slot === -1) game.up?.(...coords(e));
-          else act(slot, false);
-        };
+    node.onlostpointercapture = node.onpointercancel = (e) => {
+      if (ptr.has(e.pointerId) && !dialog && phase === 'live') show('pause');
+    };
+    node.onpointerup = (e) => {
+      if (!ptr.delete(e.pointerId) || phase !== 'live' || dialog) return;
+      if (slot === -1) game.up?.(...coords(e));
+      else act(slot, false);
+    };
   }
   window.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.altKey || e.ctrlKey) return;
     if (e.code === 'Escape' && !e.repeat) {
       if (!dialog) show('pause');
       else if (phase !== 'done') closeModal();
+      else if (dialog !== 'end') show('end');
       return;
     }
-    if (dialog || e.metaKey || e.altKey || e.ctrlKey || e.target.closest?.('a')) return;
+    if (dialog || e.target.closest?.('a')) return;
     if (
       !['Space', 'KeyA', 'KeyD', 'KeyL', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter'].includes(
         e.code,
@@ -757,6 +715,8 @@
     const waves = 6 + Math.floor(lv / 2) + (tour ? 3 : 0),
       radius = 75 - lv,
       target = Math.ceil(waves * (tour ? 0.96 : 0.72));
+    const waveSize = (i) => ((i + lv) % 3 === 1 ? 2 : 1);
+    const all = Array.from({ length: waves }, (_, i) => waveSize(i)).reduce((a, b) => a + b, 0);
     let lanterns = 3,
       double = 0,
       elapsed = 0,
@@ -794,7 +754,7 @@
       nextHub = Math.floor(rnd() * 4);
       if (nextHub === idx) nextHub = (idx + 1) % 4;
       let [x, y] = hubs[idx],
-        num = 1 + ((count + lv) % 3 === 1 ? 1 : 0);
+        num = waveSize(count);
       for (let j = 0; j < num; j++) {
         let vx = (x < 230 ? -1 : 1) * (j ? -1 : 1),
           vy = j ? 1 : -1;
@@ -849,8 +809,6 @@
         timer = 0;
       }
       if (count === waves && !foes.length && burst <= 0.09 && grace <= 0.05) {
-        const all =
-          waves + Array.from({ length: waves }, (_, j) => j).filter((j) => (lv + j) % 3 === 1).length;
         complete(points + (tour ? lanterns * 75 : 0), stars(kills, target, all));
       }
     }
@@ -950,7 +908,7 @@
         arrow(cx, 343, Math.PI / 2, salmon);
       }
       bar(
-        '✧ ' + kills + ' / ' + target,
+        kills >= target ? '✓ ' + kills : '✧ ' + tally(kills, target),
         '× ' + run + '  ·  ' + tally(count, waves),
         tour && alarm
           ? 'burn'
@@ -1036,12 +994,11 @@
         slash = null;
         active = null;
       },
+      threeStars: () => t('threeStars'),
       summary: () =>
         t('goal') +
         '  ' +
-        kills +
-        ' / ' +
-        target +
+        tally(kills, all) +
         '   ·   ' +
         t('moves') +
         ' ' +

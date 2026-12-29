@@ -40,15 +40,15 @@
     },
     "vi": {
       "title": "Đá bom đi",
-      "description": "Kick bom bên cạnh quái vật và tránh những vụ nổ hình chữ thập."
+      "description": "Đá bom đến cạnh quái vật, rồi tránh khỏi vụ nổ hình chữ thập trước khi hết giờ."
     },
     "tr": {
       "title": "Bombayı tekmele",
-      "description": "Canavarların yanında bombalar at ve haç şeklindeki patlamalardan kaç."
+      "description": "Bombayı canavarın yanına tekmele ve patlamadan önce artı şeklindeki etki alanından kaç."
     },
     "id": {
       "title": "Tendang Bom",
-      "description": "Tendang bom di samping monster dan menghindari ledakan berbentuk salib."
+      "description": "Tendang bom ke dekat monster, lalu hindari jalur ledakan berbentuk tanda tambah sebelum waktunya habis."
     },
     "zh-TW": {
       "title": "踢走小炸彈",
@@ -56,11 +56,11 @@
     },
     "ru": {
       "title": "Отфутболь бомбу",
-      "description": "Подтолкни бомбу ногой к монстрам и успей уйти на безопасную клетку до того, как огонь разлетится крестом."
+      "description": "Пни бомбу к монстру и успей уйти с клеток, по которым разойдётся крестообразный взрыв."
     },
     "it": {
       "title": "Calcia la bomba",
-      "description": "Calcia le bombe vicino ai mostri e schiva le esplosioni a forma di croce."
+      "description": "Calcia la bomba accanto al mostro e mettiti al sicuro prima che esploda a croce."
     }
   }
 }

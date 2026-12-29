@@ -8,11 +8,11 @@
     "de": { "description": "Rufe das Boot und folge Faltern durch Tag und Nacht. Erkunde drei Bilder von Suzhou in 24 Aufträgen oder auf Zufallssuche." },
     "es": { "description": "Llama a la barca y sigue mariposas de día y de noche. Explora tres escenas de Suzhou con 24 encargos o una búsqueda al azar." },
     "pt-BR": { "description": "Chame o barco e siga borboletas de dia e à noite. Explore três cenas de Suzhou em 24 pedidos ou em uma busca aleatória." },
-    "vi": {"description":"Gọi thuyền và theo bướm từ ngày đến đêm. Khám phá ba cuộn giấy Suzhou trong 24 yêu cầu hoặc một cuộc săn ngẫu nhiên."},
-    "tr": {"description":"Bir tekne çağır ve geceden gündüze kelebekleri takip et. 24 talep veya rastgele bir avda üç Suzhou sayfasını keşfedin."},
-    "id": {"description":"Panggil kapal dan ikuti kupu-kupu dari siang hingga malam. Menjelajahi tiga gulungan Suzhou dalam 24 permintaan atau berburu acak."},
+    "vi": {"description":"Rung chuông gọi thuyền, theo bướm đổi ngày đêm. Tìm đồ vật trong ba bức tranh Tô Châu qua 24 nhiệm vụ hoặc thử lượt chơi ngẫu nhiên."},
+    "tr": {"description":"Zili çalıp tekneyi çağır, kelebeğin peşinden giderek geceyle gündüzü değiştir. Suzhou’nun üç resminde 24 görevi tamamla veya rastgele nesneler ara."},
+    "id": {"description":"Bunyikan lonceng untuk memanggil perahu dan ikuti kupu-kupu untuk beralih dari siang ke malam. Selesaikan 24 misi di tiga lukisan Suzhou atau cari benda acak."},
     "zh-TW": {"description":"搖鈴喚船，追蝶換晝夜。逛三幅姑蘇畫卷，解開二十四封委託，或挑戰隨機尋物。"},
-    "ru": {"description":"Вызовем лодку и следуем за бабочками с утра до вечера. Исследуйте три свитка Сучжоу в 24 запросах или случайной охоте."},
-    "it": {"description":"Chiama una barca e segui le farfalle dal giorno alla notte. Esplora tre rotoli di Suzhou in 24 richieste o una caccia casuale."}
+    "ru": {"description":"Позвоните в колокольчик, чтобы позвать лодку, и следуйте за бабочкой, чтобы сменить день на ночь. Вас ждут три картины Сучжоу, 24 задания и случайный поиск."},
+    "it": {"description":"Suona la campana per chiamare la barca e segui la farfalla per passare dal giorno alla notte. Completa 24 incarichi in tre dipinti di Suzhou o cerca oggetti a caso."}
   }
 }

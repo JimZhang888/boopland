@@ -23,13 +23,13 @@
       "description": "Monte sequências, compare descartes e bata. Jogue até 100 ou dispute a Copa Bolota e reveja cada turno."
     },
     "vi": {
-      "description": "Tổ chức chạy, so sánh ném và đánh. Đua đến 100, chơi Acorn Cup và chơi lại mỗi vòng."
+      "description": "Kéo bài thành dây, cân nhắc lá bỏ rồi gõ kết thúc. Đua đến 100 điểm hoặc tranh Cúp Hạt Sồi. Xem lại từng ván để tránh bị phản đòn."
     },
     "tr": {
-      "description": "Yarış düzenle, atışları karşılaştır ve vuruş yap. 100'e kadar yarış, Acorn Cup'ta oyna ve her turda tekrar oyna."
+      "description": "Kartları sürükleyip seriler kur, atacağın kartı karşılaştır ve eli kapat. 100 puana ulaş ya da Palamut Kupası’nda yarış. Elleri gözden geçir."
     },
     "id": {
-      "description": "Atur run, bandingkan drop dan ketuk. Balap sampai 100, mainkan Piala Acorn dan mainkan lagi setiap putaran."
+      "description": "Seret kartu untuk menyusun urutan, pilih kartu buangan dan tentukan saat mengetuk. Kejar 100 poin, ikuti Piala Biji Ek dan tinjau tiap ronde."
     },
     "zh-TW": {
       "description": "拖曳手牌湊順子，比較棄牌再敲牌。挑戰百分快局與松果杯，逐手覆盤學會防下扣。"
@@ -38,7 +38,7 @@
       "description": "Собирай ряды карт, следи за сбросом и выбирай момент для стука. Играй до ста очков или поборись за Кубок жёлудя. Разбирай раздачи, чтобы избежать подрезки."
     },
     "it": {
-      "description": "Disporre le corse, confrontare scarti e bussare. Raggiungi i 100 punti, gioca la Coppa delle Ghiande e rigioca ogni turno."
+      "description": "Trascina le carte in scala, confronta gli scarti e scegli quando bussare. Punta a 100 punti, disputa la Coppa delle Ghiande e analizza ogni mano."
     }
   }
 }

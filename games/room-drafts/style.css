@@ -447,3 +447,4 @@ dialog:is([data-view="restart"],[data-view="newNote"]) {width:460px}
 @media (prefers-reduced-motion: reduce) {
   * {transition:none!important;scroll-behavior:auto!important}
 }
+:root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }

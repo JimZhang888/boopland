@@ -30,7 +30,15 @@ nav button{border-radius:24px;white-space:nowrap}
 #mission{position:absolute;right:3%;top:3%;border-radius:24px;font-size:13px}
 aside,dialog{background-color:var(--ivory);background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' width='150' height='150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23noise)' opacity='.052' d='M0 0H150V150H0z'/%3E%3C/svg%3E")}
 aside{display:grid;grid-template-rows:auto auto minmax(0,1fr);min-width:0;min-height:0;border-left:1px solid var(--border);padding:0 clamp(14px,2.25vw,48px)}
-#groups,#sub{display:flex;align-items:stretch;overflow:auto;scrollbar-width:none}
+/* The local layers hide each edge shadow when its last tab comes into view. */
+#groups,#sub{
+  display:flex;align-items:stretch;overflow:auto;scrollbar-width:none;
+  background:
+    linear-gradient(to right,var(--ivory) 55%,transparent) left center/19px 100% no-repeat local,
+    linear-gradient(to left,var(--ivory) 55%,transparent) right center/19px 100% no-repeat local,
+    radial-gradient(ellipse at left,#89465740,transparent 75%) left center/12px 94% no-repeat scroll,
+    radial-gradient(ellipse at right,#89465740,transparent 75%) right center/12px 94% no-repeat scroll;
+}
 #groups{border-bottom:1px solid var(--border);padding-top:clamp(9px,2.3vh,26px)}
 #groups button{flex:1 0 max-content;flex-direction:column;position:relative;font:18px var(--book);padding:7px 9px 14px;gap:5px;color:#765d55}
 #groups svg{width:34px;height:34px;stroke-width:1.25}
@@ -69,7 +77,7 @@ dialog::backdrop{background:#44273164;backdrop-filter:blur(4px)}
 .quest small{display:block;margin-top:5px}
 .quest.active{border-color:var(--wine);background:var(--blush)}
 #toast{background:#563842ee;border-radius:22px;color:white;position:fixed;bottom:10%;left:50%;transform:translateX(-50%);padding:12px 22px;pointer-events:none;text-align:center;max-width:90%;width:max-content}
-@media(hover:hover){button:not(:disabled):hover,a:hover{color:var(--wine);background-color:var(--blush)}.primary:hover,button.primary:enabled:hover{color:white;background:#783845}.card:enabled:hover{border-color:#c99996;transform:translateY(-1px)}}
+@media(hover:hover){button:not(:disabled):hover,a:hover{color:var(--wine);background-color:var(--blush)}.primary:hover,button.primary:enabled:hover{color:white;background:#783845}.card:enabled:hover{border-color:#c99996;}}
 @media(min-width:1580px){#items{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:1060px){nav button:not(.primary) span{display:none}nav button{padding:0 9px}nav .primary{padding:0 16px}#groups button{font-size:16px}#sub button{padding:0 10px}.card span{font-size:15px}}
 @media(max-width:840px),(max-height:510px){
@@ -116,7 +124,7 @@ dialog::backdrop{background:#44273164;backdrop-filter:blur(4px)}
   .stage.closeup #location{top:auto;bottom:8px;left:8px;right:auto}
   .stage.closeup #mission{top:8px}
 }
-@media(max-height:400px){#location button[data-action=scene]{max-width:50px}#location button{min-width:23px}}
+@media(max-height:400px){#location button[data-action=scene]{max-width:clamp(66px,12vw,75px)}#location button{min-width:23px}}
 @media(min-width:841px) and (max-width:1060px) and (orientation:portrait){#groups button{padding:4px 12px}#sub{padding:6px}}
 
 
@@ -135,3 +143,6 @@ dialog::backdrop{background:#44273164;backdrop-filter:blur(4px)}
     margin: 0;
   }
 }
+:root:lang(vi) { --book: "Palatino Linotype", "Times New Roman", serif; }
+@media(max-width:360px){ :root:lang(de) h1{letter-spacing:0;font-size:14px} }
+@media(max-width:380px), (max-height:480px){ :root:lang(ru) .card span{font-size:12px;letter-spacing:-.025em} }

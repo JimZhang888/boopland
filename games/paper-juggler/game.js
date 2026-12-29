@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const $=id=>document.getElementById(id);
   const t=(key,values)=>BooplandI18n.t('paperJuggler.'+key,values);
   const Act=JugglingAct, Art=PaperTheatre, stage=$('stage');
@@ -17,9 +18,9 @@
   function read(){
     let data={},legacy=0;
     try {
-      const raw=(window.BooplandFeed?.storage ?? localStorage).getItem(oldKey);
+      const raw=pageStorage().getItem(oldKey);
       if(/^\d+$/.test(raw))legacy=number(Number(raw));
-      try { data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storeKey))||{}; } catch { /* discard broken JSON */ }
+      try { data=JSON.parse(pageStorage().getItem(storeKey))||{}; } catch { /* discard broken JSON */ }
     } catch {temporary=true}
     const classic=safe(data.classic);
     classic.score=Math.max(legacy,classic.score);
@@ -36,8 +37,9 @@
     r.streak=Math.max(act.longest,r.streak);
     r.stars=Math.max(act.stars,r.stars);
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem(storeKey,JSON.stringify(book));
-      if(book.classic.score) (window.BooplandFeed?.storage ?? localStorage).setItem(oldKey,String(book.classic.score));
+      pageStorage().setItem(storeKey,JSON.stringify(book));
+      if(book.classic.score) pageStorage().setItem(oldKey,String(book.classic.score));
+      temporary=false;
     } catch {temporary=true}
   }
   let mode='challenge', free='classic', index=window.BooplandFeed?.pick(Act.acts.length) ?? Math.max(0,book.acts.findIndex(r=>!r.stars));
@@ -52,7 +54,8 @@
     const sheet=Act.acts[index];
     const parts=[t('catches')+' '+(live?act.catches+'/':'')+sheet.limit];
     for(const [k,n] of Object.entries(sheet.goals)) {
-      parts.push(t(k)+' '+(live?act.tricks[k]+'/':'')+n);
+      const reached=live&&act.tricks[k]>=n;
+      parts.push(t(k)+' '+(live?act.tricks[k]+'/':'')+n+(reached?'✓':''));
     }
     return parts.join(' · ');
   }
@@ -340,7 +343,7 @@
   function down(event,side,high=false){
     if(state!=='playing'||event.button!==0||pointers.has(event.pointerId))return;
     event.preventDefault();
-    const p={button:(high?ups:pads)[side],ball:grab(side),y:event.clientY,start:performance.now()};
+    const p={surface:event.currentTarget,button:(high?ups:pads)[side],ball:grab(side),y:event.clientY,start:performance.now()};
     pointers.set(event.pointerId,p);
     event.currentTarget.setPointerCapture(event.pointerId);
     heldStyles();
@@ -364,7 +367,7 @@
   };
   function move(e){
     const p=pointers.get(e.pointerId);
-    if(!p)return;
+    if(!p || e.type==='lostpointercapture' && e.target!==p.surface)return;
     const swipe=(e.type==='pointermove'||e.type==='pointerup')&&p.y-e.clientY>=Math.min(26,innerHeight*.044);
     if(p.ball&&(swipe||e.type!=='pointermove')){release(p.ball,swipe);p.ball=null}
     if(e.type!=='pointermove'){pointers.delete(e.pointerId);heldStyles()}

@@ -10,7 +10,7 @@
   const range=(x,n)=>Number.isInteger(x)&&x>=0&&x<n;
   const clamp=(v,max)=>Math.max(0,Math.min(v,max));
   const clone=obj=>JSON.parse(JSON.stringify(obj));
-  const storage=()=>window.BooplandFeed?.storage??localStorage;
+  const storage=()=>window.BooplandFeed?.storage??window.BooplandStorage??localStorage;
   const validAction=a=>a && range(a.s,3)&&range(a.b,6)&&range(a.c,5)&&range(a.m,3)
      && (a.d===1||a.d===-1)&&Array.isArray(a.p)&&a.p.length%2===0
      && a.p.length>=2&&a.p.length<=2*M.STEPS&&a.p.every((v,i)=>Number.isFinite(v)&&v>=0&&v<=(i%2?H:W));
@@ -86,7 +86,7 @@
     return svg;
   }
   function button(label,fn,cls='flat',id=''){
-    const b=elem('button',cls,t(label));
+    const b=elem('button',cls,label?t(label):'');
     b.onclick=fn;if(id)b.id=id;return b;
   }
   function row(...children){
@@ -423,7 +423,7 @@
     finish(false);stopPreview();
     if(type==='album'||type==='print'||type==='new')refreshAlbum();
     page={type,data};modal.dataset.view=type;printToken++;$('toast').hidden=true;
-    panel.replaceChildren();$('modalTitle').textContent=t(type);modal.scrollTop=0;
+    panel.replaceChildren();$('modalTitle').textContent=t(type);
     if(!modal.open)modal.showModal();
     if(type==='help') help();
     if(type==='new') proofs();
@@ -433,6 +433,7 @@
     if(type==='delete') deletion(data);
     if(type==='restart') row(button('cancel',()=>open('new')),button('startOver',()=>select(fresh(w.id)),'solid','confirmRestart'));
     $('close').focus({preventScroll:true});
+    modal.scrollTop=0;
   }
   function help(){
     const cap=elem('div','caption',t('how'));cap.prepend(icon('otter'));panel.append(cap);

@@ -69,6 +69,7 @@
       s.dir = s.hints = 0;
       s.log = [];
     },
+    help: () => t('hintStars'),
     buttons: () => [
       ['weigh', t(s.held ? 'continue' : 'weigh')],
       s.risky ? ['undo', t('retry'), 'on'] : 'hint',
@@ -76,6 +77,7 @@
     ],
     tip: () => t(s.risky ? 'uncertain' : 'tip'),
     act(id) {
+      noticeTime = 0;
       if (s.held && id === 'weigh') {
         s.held = false;
         return;
@@ -86,7 +88,9 @@
         let h = hints(s.set, s.left);
         if (h) {
           s.a = h;
-          s.hints++;
+          // Reopening the same recommendation is still one hint.
+          if (s.hintedTurn !== s.log.length) s.hints++;
+          s.hintedTurn = s.log.length;
         } else tell('reset');
       }
       if (id !== 'weigh') return;
@@ -123,8 +127,10 @@
     },
     down(x, y) {
       let i = s.a.findIndex((_, i) => near(x, y, ...xy(i), 42));
-      if (i >= 0) s.held = false;
-      if (i >= 0) s.a[i] = s.a[i] === 1 ? -1 : s.a[i] === -1 ? 0 : 1;
+      if (i < 0) return;
+      noticeTime = 0;
+      s.held = false;
+      s.a[i] = s.a[i] === 1 ? -1 : s.a[i] === -1 ? 0 : 1;
     },
     hud: () => t('weigh') + ' × ' + s.left + '   ·   ? × ' + s.set.length,
     draw() {
@@ -140,11 +146,11 @@
       s.log.forEach(({ dir, group }, j) => {
         let x = 210 + (j - (s.log.length - 1) / 2) * 135;
         rect(x - 62, 118, 124, 38, paper, oak, 6);
-        txt(dir === 0 ? '=' : dir === 1 ? '>' : '<', x, 138, 14);
+        txt(dir === 0 ? '=' : dir === 1 ? '>' : '<', x, 138, 17);
         for (let d of [-1, 1]) {
           let nums = group.map((a, i) => (a === -d ? i + 1 : 0)).filter(Boolean);
-          txt(nums.slice(0, 3).join(' '), x + d * 33, nums.length > 3 ? 130 : 138, 12, ink, 48);
-          if (nums.length > 3) txt(nums.slice(3).join(' '), x + d * 33, 145, 12, ink, 48);
+          txt(nums.slice(0, 3).join(' '), x + d * 33, nums.length > 3 ? 130 : 138, 15, ink, 49);
+          if (nums.length > 3) txt(nums.slice(3).join(' '), x + d * 33, 145, 15, ink, 49);
         }
       });
       s.a.forEach((v, i) => {
@@ -154,8 +160,9 @@
           up = s.set.includes(q),
           down = s.set.includes(-q);
         tile(x - 43, y - 40, 86, 81, v === 1 ? '#f7c296' : v === -1 ? '#b7dae7' : '#fff6df', ink);
-        fade(up || down ? 1 : 0.42, () => sticker(x, y - 6, 27, 'pup'));
-        txt(q, x - 28, y - 25, 13);
+        fade(up || down ? 1 : 0.42, () => sticker(x + 3, y - 3, 25, 'pup'));
+        dot(x - 28, y - 25, 13, up || down ? paper : '#e6deca', oak, 1.3);
+        txt(q, x - 28, y - 25, 17, ink, 21);
         txt(
           (v === 1 ? 'L ' : v === -1 ? 'R ' : '') +
             (up ? '↑' : '') +
@@ -163,7 +170,7 @@
             (!up && !down ? '×' : ''),
           x,
           y + 27,
-          17,
+          19,
           v ? ink : pine,
         );
       });

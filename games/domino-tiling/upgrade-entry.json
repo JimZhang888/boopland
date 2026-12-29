@@ -8,11 +8,11 @@
     "de": { "description": "Verbinde Nachbarfelder und nutze jedes Paar einmal. 60 eindeutig lösbare Rätsel, ein Tagesrätsel und Lösungen Schritt für Schritt." },
     "es": { "description": "Une casillas vecinas y usa cada ficha una vez. Resuelve 60 tableros de solución única y un reto diario. Repasa cada paso." },
     "pt-BR": { "description": "Una casas vizinhas e use cada peça uma vez. São 60 grades com solução única e um desafio diário. Reveja a lógica passo a passo." },
-    "vi": {"description":"Hãy cùng hàng xóm và dùng mỗi viên domino một lần. Giải quyết 60 lưới giải pháp độc đáo, thử một câu đố hàng ngày và lặp lại các suy luận."},
-    "tr": {"description":"Komşulara katıl ve her dominoyu bir kez kullan. 60 eşsiz çözümlü ağ çöz, günlük bir puzzle dene ve çıkarımları tekrarla."},
-    "id": {"description":"Bergabunglah dengan tetangga dan gunakan setiap domino sekali. Selesaikan 60 grid solusi unik, coba teka-teki sehari-hari dan ulangi pengurangan."},
+    "vi": {"description":"Nối hai ô ngang hoặc dọc. Dùng mỗi quân domino đúng một lần. Tra bảng tổ hợp, giải 60 đề có lời giải duy nhất và đề hằng ngày rồi xem lại cách suy luận."},
+    "tr": {"description":"Yatay veya dikey iki kareyi birleştir. Her domino taşını tam bir kez kullan. Listeye bakarak tek çözümlü 60 bulmacayı ve günlük soruyu çöz, adımlarını incele."},
+    "id": {"description":"Pasangkan dua petak mendatar atau tegak. Pakai tiap domino tepat sekali. Cek daftar pasangan dan tinjau langkahmu dalam 60 teka-teki bersolusi tunggal serta soal harian."},
     "zh-TW": {"description":"橫豎劃兩格，每種骨牌恰好用一次。翻組合冊解開 60 道唯一解謎題，挑戰每日題，回看關鍵推理。"},
-    "ru": {"description":"Присоединяйтесь к соседям и использовать каждый домино один раз. Решайте 60 сеток с уникальными решениями, попробуйте ежедневную головоломку и повторите вычитания."},
-    "it": {"description":"Unisciti ai vicini e usa ogni domino una volta. Risolvi 60 griglie con soluzioni uniche, prova un puzzle giornaliero e rigioca le deduzioni."}
+    "ru": {"description":"Объединяйте клетки попарно по горизонтали и вертикали. Используйте каждую костяшку ровно один раз. Сверяйтесь со списком и разбирайте решения 60 однозначных задач и задачи дня."},
+    "it": {"description":"Unisci due caselle in orizzontale o verticale. Usa ogni tessera una sola volta. Consulta le coppie e rivedi i passaggi in 60 schemi a soluzione unica e nella sfida quotidiana."}
   }
 }

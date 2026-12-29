@@ -1,4 +1,18 @@
-Folio({ art: 'blue orange fish', icon: 'orange', h: 676, max: true }, (F, l, index, data) => {
+Folio({
+  art: 'blue orange fish', icon: 'orange', h: 676, max: true, carry: (data) => data?.other,
+  accepts(data, [n, style], { list, point, index }) {
+    const cards = (a) => list(a, (i) => index(i - 1, n)) && new Set(a).size === a.length;
+    function session({ s, turn, sel, secret }) {
+      if (!s || !cards(s.a) || !cards(s.b) || !cards(s.prizes) || s.prizes.length !== n ||
+        !point(s.score) || !list(s.log, point) || s.log.length + s.a.length !== n ||
+        s.a.length !== s.b.length || s.style !== style || !Number.isFinite(s.pot)) return false;
+      if (!s.hot && s.a.length && (!s.b.includes(s.bid) || !cards(s.range))) return false;
+      if ((turn === 1 || turn === 2) && !s.a.includes(secret)) return false;
+      return index(turn, s.hot ? 4 : 1) && (sel == null || (turn === 2 ? s.b : s.a).includes(sel));
+    }
+    return session(data) && (!data.other || (session(data.other) && data.other.s.hot !== data.s.hot));
+  },
+}, (F, l, index, data) => {
   const {
     c,
     t,
@@ -27,7 +41,10 @@ Folio({ art: 'blue orange fish', icon: 'orange', h: 676, max: true }, (F, l, ind
   let s = data?.s || R.start(l, data?.hot ?? F.pref.hot),
     turn = data?.turn || 0,
     secret = data?.secret ?? null,
-    sel = null;
+    sel = data?.sel ?? null,
+    other = data?.other || null;
+  const session = () => ({ s, turn, secret, sel, hot: s.hot });
+  const played = () => !ended() && (s.log.length > 0 || !!turn || sel !== null);
   let n = l[0],
     second = () => turn === 2,
     cover = () => turn === 1 || turn === 3,
@@ -199,7 +216,7 @@ Folio({ art: 'blue orange fish', icon: 'orange', h: 676, max: true }, (F, l, ind
           ? 'split'
           : s.score[0] > s.score[1]
             ? 'blue'
-            : 'orange'
+            : s.score[0] === s.score[1] ? 'tie' : 'orange'
         : s.hot
           ? ['pick', 'give', 'pick2', 'return'][turn]
           : tied
@@ -215,9 +232,12 @@ Folio({ art: 'blue orange fish', icon: 'orange', h: 676, max: true }, (F, l, ind
         s.hot ? 'cpu' : 'two',
         () => {
           F.pref.hot = !s.hot;
-          s = R.start(l, !s.hot);
-          secret = sel = null;
-          turn = 0;
+          const old = played() ? session() : null;
+          s = other?.s || R.start(l, !s.hot);
+          sel = other?.sel ?? null;
+          secret = other?.secret ?? null;
+          turn = other?.turn || 0;
+          other = old;
           review();
         },
       ],
@@ -231,7 +251,24 @@ Folio({ art: 'blue orange fish', icon: 'orange', h: 676, max: true }, (F, l, ind
     draw: paint,
     up,
     ui,
-    save: () => ({ s, turn, secret, hot: s.hot }),
+    keys: [['← → · 1–' + n, 'chooseKey'], ['Enter', 'bid', 'pass']],
+    key(code, { confirm, digit }) {
+      if (ended()) return;
+      if (cover()) return confirm && F.activate('pass');
+      const cards = hand();
+      if (digit && digit <= n) sel = cards.includes(digit) ? digit : null;
+      else if (code === 'ArrowLeft' || code === 'ArrowRight') {
+        const from = cards.indexOf(sel);
+        sel = from < 0 ? (code === 'ArrowLeft' ? cards.at(-1) : cards[0])
+          : cards[F.choose(code, from, cards.length, 1)];
+      } else if (confirm && sel != null) bid();
+      else if (code === 'Escape') sel = null;
+      else return false;
+      return true;
+    },
+    inProgress: () => played() || !!other,
+    save: () => ({ ...session(), other }),
+    restart: () => ({ hot: s.hot, other }),
     result: () => s.score.join('  /  '),
   };
 });

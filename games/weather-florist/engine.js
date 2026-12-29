@@ -282,7 +282,30 @@
       !same(countStock(old),countStock(s))) throw Error('snapshot');
     return s;
   }
-  const api = {addPlan,migrate,flowers,life,bouquets,week,capital,empty,sum,start,countStock,quote,open,canMake,
+  // Nonbinding shopping choices can be repaired independently of the ledger.
+  function restoreDraft(state,data) {
+    const draft={cart:empty(),plan:[],ticket:null,accent:null,repaired:false};
+    if (state.phase==='buy') {
+      if (quote(state,data.cart).error) draft.repaired=true;
+      else draft.cart=data.cart.slice();
+    }
+    if (['buy','sell'].includes(state.phase)) {
+      if (!Array.isArray(data.plan) || data.plan.length>7) draft.repaired=true;
+      else {
+        draft.plan=data.plan.filter(p=>Array.isArray(p) && p.length===2 && ['booked','walk'].includes(p[0])
+          && Number.isInteger(p[1]) && flowers[p[1]]);
+        if (draft.plan.length!==data.plan.length) draft.repaired=true;
+      }
+    }
+    if (state.phase==='sell') {
+      const order=state.orders.find(o=>o.id===data.ticket);
+      if (!order || !Number.isInteger(data.accent) || !flowers[data.accent] ||
+          (order.paid && order.accent!==data.accent)) draft.repaired=true;
+      else { draft.ticket=data.ticket; draft.accent=data.accent; }
+    }
+    return draft;
+  }
+  const api = {restoreDraft,addPlan,migrate,flowers,life,bouquets,week,capital,empty,sum,start,countStock,quote,open,canMake,
     serve,close,next,seasons,markets,tools,goals,today,duration,limit,design,result,ending,expand,replay,rewind};
   if (typeof module!=='undefined' && module.exports) module.exports=api;
   else root.Florist=api;

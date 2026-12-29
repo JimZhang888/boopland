@@ -113,10 +113,21 @@ const storageKey='boopland-street-standin-v1';
       },titles);
       assert.deepEqual(faults,[],width+' × '+height+' '+JSON.stringify(faults));
     }
-    assert.deepEqual(await saved(),normal);
+    // The repeated, paired hat edits keep the plan intact. They do add
+    // history. Verify exactly what can be undone before entering the feed.
+    const edited=await saved();
+    const history=normal.history.map(seq=>seq.slice());
+    history[29]=Array.from({length:32},(_,i)=>i%2?7:5);
+    assert.deepEqual(edited,{...normal,history});
+    await tap('#undo');assert.equal((await saved()).plans[29],7);
+    await page.reload();await tap('#redo');
+    assert.deepEqual(await saved(),edited);
+    await tap('#reset');assert.equal((await saved()).plans[29],0);
+    await tap('#undo');assert.equal((await saved()).plans[29],5);
+    const ordinary=await saved();
     await page.goto(url+'&random=1');
     await tap('.route >> nth=0');await page.reload();await page.goto(url);
-    assert.deepEqual(await saved(),normal);
+    assert.deepEqual(await saved(),ordinary);
     assert.deepEqual(errors,[]);
     console.log('Verified touch, preview, hints, replay, pickup rollback, save and feed.',
       {languages:languages.length,viewports:sizes.length,states:4});

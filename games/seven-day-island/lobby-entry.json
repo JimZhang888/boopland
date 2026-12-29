@@ -1,7 +1,7 @@
 {
   "order": 93,
   "title": "荒岛七日",
-  "description": "每天三枚骰子，取水、觅食、拾木、修船。看准天气，在第七天日落前乘筏离岛。",
+  "description": "每天分配三枚骰子，预判风雨，搭营备粮。七天内造筏出海，或点燃三次信火等船来。",
   "category": "策略",
   "path": "./games/seven-day-island/index.html",
   "cover": "./games/seven-day-island/cover-art-v2.webp",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "荒岛七日",
-      "description": "每天三枚骰子，取水、觅食、拾木、修船。看准天气，在第七天日落前乘筏离岛。"
+      "description": "每天分配三枚骰子，预判风雨，搭营备粮。七天内造筏出海，或点燃三次信火等船来。"
     },
     "en": {
       "title": "Seven Days Ashore",
-      "description": "Three dice a day to find water, gather food and timber, and build a raft. Catch the tide by the seventh sunset."
+      "description": "Assign three dice a day, read the weather and stock your camp. Build a raft or light three signal fires in seven days."
     },
     "ja": {
       "title": "孤島の七日間",
-      "description": "一日三つのサイコロを水くみ、食料探し、木拾い、いかだ作りに振り分けよう。七日目の日暮れが脱出の期限。"
+      "description": "天気を読み、毎日3つのサイコロで野営と採集。7日以内にいかだを作るか、のろしを3回上げよう。"
     },
     "ko": {
       "title": "무인도에서의 7일",
-      "description": "매일 주사위 세 개로 물과 식량을 구하고 나무를 모아 뗏목을 만드세요. 일곱째 날 해 질 무렵이 마지막 기회예요."
+      "description": "날씨를 살피며 매일 주사위 세 개로 야영지를 짓고 식량을 모으세요. 7일 안에 뗏목을 만들거나 봉화를 세 번 올리세요."
     },
     "fr": {
       "title": "Sept jours sur l’île",
-      "description": "Trois dés par jour pour trouver de l’eau, des vivres et du bois. Achevez votre radeau avant le septième coucher de soleil."
+      "description": "Trois dés par jour pour préparer le camp selon la météo. En sept jours, construisez un radeau ou allumez trois feux de détresse."
     },
     "de": {
       "title": "Sieben Tage auf der Insel",
-      "description": "Drei Würfel pro Tag für Wasser, Proviant, Holz und Floßbau. Lege spätestens am siebten Abend ab."
+      "description": "Plane mit drei Würfeln pro Tag und behalte das Wetter im Blick. Baue in sieben Tagen ein Floß oder entzünde drei Signalfeuer."
     },
     "es": {
       "title": "Siete días en la isla",
-      "description": "Reparte tres dados al día entre agua, comida, madera y construcción. Zarpa en tu balsa antes del séptimo anochecer."
+      "description": "Reparte tres dados al día según el clima y abastece el campamento. Tienes siete días para construir una balsa o encender tres hogueras de señal."
     },
     "pt-BR": {
       "title": "Sete dias na ilha",
-      "description": "Distribua três dados por dia entre água, comida, madeira e construção. Parta na jangada até o sétimo pôr do sol."
+      "description": "Distribua três dados por dia conforme o clima e abasteça o acampamento. Em sete dias, faça uma jangada ou acenda três fogueiras de sinalização."
     },
     "vi": {
       "title": "Bảy ngày trên đảo",
-      "description": "Đặt 3 con số mỗi ngày, đọc thời tiết và chuẩn bị cho trại. Xây dựng một chiếc bè hoặc thắp sáng ba ngọn lửa trong bảy ngày."
+      "description": "Phân ba viên xúc xắc mỗi ngày, xem thời tiết, dựng trại và trữ lương thực. Trong bảy ngày, đóng bè ra khơi hoặc đốt lửa báo hiệu ba lần để gọi tàu."
     },
     "tr": {
       "title": "Adada yedi gün",
-      "description": "Günde üç zarf ver, hava durumu oku ve kampınızı doldur. Yedi gün içinde bir sal inşa et ya da üç sinyal ateşi yak."
+      "description": "Her gün üç zarı paylaştır, havayı gözet, kamp kur ve yiyecek biriktir. Yedi gün içinde sal yapıp denize açıl veya üç kez işaret ateşi yakıp gemiyi bekle."
     },
     "id": {
       "title": "Tujuh Hari di Pulau",
-      "description": "Berikan tiga dadu sehari, baca cuaca dan stok kampmu. Buatlah rakit atau nyalakan tiga api sinyal dalam tujuh hari."
+      "description": "Alokasikan tiga dadu per hari, pantau cuaca, dirikan kemah dan simpan makanan. Dalam tujuh hari, buat rakit atau nyalakan api isyarat tiga kali dan tunggu kapal."
     },
     "zh-TW": {
       "title": "荒島七日",
@@ -57,7 +57,7 @@
     },
     "ru": {
       "title": "Семь дней на острове",
-      "description": "Назначайте три кости в день, читайте погоду и запасайтесь для лагеря. Постройте плот или зажигайте три сигнальных огня за семь дней."
+      "description": "Каждый день распределяйте три кубика, следите за погодой, стройте лагерь и запасайте еду. За семь дней постройте плот или трижды зажгите сигнальный огонь."
     },
     "it": {
       "title": "Sette giorni sull’isola",

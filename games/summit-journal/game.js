@@ -23,6 +23,7 @@
   let descending=false, jumpUntil=0, lastLeap=null;
   let started = false, dialogKind = '', returnDialog = '', noticeUntil = 0, noticeKey = '';
   let width = 1, height = 1, scale = 1, camera = 0, targetSignature = '';
+  let framePending = false;
   let lastFrame = 0, lastUI = 0, lastSave = 0, cachedPitch = null, cachedKey = '';
   let visualHand = null, previousPitch = state.pitch;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -33,10 +34,14 @@
     if (key !== cachedKey) { cachedKey = key; cachedPitch = E.map(state); }
     return cachedPitch;
   }
-  function persist() {
+  function saveNotice() {
+    if (state.line==='daily' && state.seed!==book.today()) return state.seed+' · '+I.t('common.sessionOnly');
+    return t(book.durable ? 'savedNotice' : 'saveOff');
+  }
+  function persist(activate=false) {
     if(!started)return;
-    book.save(state,frames);
-    setText('saveStatus', t(book.durable ? 'savedNotice' : 'saveOff'));
+    book.save(state,frames,activate===true);
+    setText('saveStatus', saveNotice());
   }
   function notify(key) {
     noticeKey = key; noticeUntil = performance.now() + (key === 'caught' ? 6500 : 3300);
@@ -231,7 +236,7 @@
     $('pitonButton').toggleAttribute('disabled', inactive || !!state.pending || !state.inventory.pitons || state.anchor?.hold===state.hold);
     $('foodButton').toggleAttribute('disabled', inactive || !state.inventory.food || (state.stamina>=100 && state.health>=100));
     $('teaButton').toggleAttribute('disabled', inactive || !state.inventory.tea);
-    if (force) { taskList($('goals'),false); routeMap($('routeMap')); setText('saveStatus', t(book.durable ? 'savedNotice' : 'saveOff')); }
+    if (force) { taskList($('goals'),false); routeMap($('routeMap')); setText('saveStatus', saveNotice()); }
     syncTargets();
   }
   function act(action, argument) {
@@ -332,10 +337,21 @@
     $('dialogBody').append(kits,detail);
   }
   function statsLine() { return t('stats', { moves: state.moves, falls: state.falls, notes: E.notes(state) }); }
+  function continueLine() {
+    const latest=book.open(state.line,state.seed);
+    if(!latest.saved) return changeLine(state.line);
+    ({state,saved,corrupt,frames}=latest);
+    selectedPack=state.checkpoint.pack;selectedKit=state.kit;
+    camera=E.hand(state).y;visualHand=null;previousPitch=state.pitch;
+    resumePlay();
+  }
   function resumePlay() {
     dialog.close(); dialogKind = ''; E.pause(state, false); started = true; lastFrame = performance.now();
-    persist(); render(true); phaseDialog();
-    if (!dialog.open) stage.focus({ preventScroll: true });
+    persist(true); render(true); phaseDialog();
+    if (!dialog.open) {
+      stage.focus({ preventScroll: true });
+      scheduleFrame();
+    }
   }
   function beginNew() {
     state = E.newGame(state.seed,state.line); saved = null; corrupt = false; camera = 0; visualHand = null;
@@ -345,10 +361,10 @@
     frames=[]; hint=[]; springTime=-10; descending=false; noticeUntil=0; jumpUntil=0;
     $('notice').classList.remove('show'); book.record(state,frames,'ready');
   }
-  function changeLine(line){
+  function changeLine(line,keepLoadout=false){
     if(started) persist();
     ({state,saved,corrupt,frames}=book.open(line,randomSeed()));
-    selectedPack=state.checkpoint.pack;selectedKit=state.kit;
+    if(!keepLoadout || saved) { selectedPack=state.checkpoint.pack;selectedKit=state.kit; }
     started=false;hint=[];springTime=-10;bySupplies=false;noticeUntil=0;jumpUntil=0;descending=false;camera=E.hand(state).y;visualHand=null;previousPitch=state.pitch;
     showDialog('intro');
   }
@@ -537,7 +553,7 @@
       if (!saved) appendPacks();
       else body.append(node('p',t('region'+E.region(state))+' · '+(state.pitch+1)+'/'+E.length(state)+' · '+statsLine(),'dialog-stats'));
       const links=node('div',undefined,'quick');links.append(button('atlas',openAtlas),button('help',()=>showDialog('help')));body.append(links);
-      footer.append(button(saved ? 'saved' : 'start', saved ? resumePlay : beginNew, true));
+      footer.append(button(saved ? 'saved' : 'start', saved ? continueLine : beginNew, true));
       if (saved) footer.append(button('restart', () => { returnDialog = 'intro'; showDialog('restart'); }));
     } else if (kind === 'help') {
       setText('dialogTitle', t('help')); appendTutorial();
@@ -554,7 +570,7 @@
     } else if (kind === 'pause') {
       setText('dialogTitle', t('pause'));
       const goals=node('div',undefined,'goals result-goals');
-      taskList(goals,false);body.append(goals);body.append(node('p', statsLine(), 'dialog-stats'), node('p', t(book.durable ? 'savedNotice' : 'saveOff')));quickLinks(body);
+      taskList(goals,false);body.append(goals);body.append(node('p', statsLine(), 'dialog-stats'), node('p', saveNotice()));quickLinks(body);
       footer.append(button('resume', resumePlay, true), button('restart', () => { returnDialog = 'pause'; showDialog('restart'); }));
     } else if (kind === 'restart') {
       setText('dialogTitle', t('restartTitle')); body.append(node('p', t('restartInfo'))); appendPacks();
@@ -587,7 +603,7 @@
     if(['pitchEnd','won','fallen','camp'].includes(kind))quickLinks(body);
     addBackLink();
     if (!dialog.open) dialog.showModal();
-    render(true); $('dialogBody').scrollTop = 0;
+    render(true); scheduleFrame(); $('dialogBody').scrollTop = 0;
     const primary = footer.querySelector('.primary'); if (primary) primary.focus({ preventScroll: true });
   }
   function phaseDialog() { if (started && ['camp','pitchEnd','won','fallen'].includes(state.phase) && dialogKind !== state.phase) showDialog(state.phase); }
@@ -936,13 +952,18 @@
     if(!width||!height)return;
     ctx.lineCap='round';ctx.lineJoin='round';background();drawHolds();climber();weatherDraw();altitude();
   }
+  // A modal freezes the route. Paint its backdrop once, then wait for a change.
+  function scheduleFrame() {
+    if (framePending || document.hidden) return;
+    framePending = true;
+    requestAnimationFrame(frame);
+  }
   function frame(now){
-    const dt=lastFrame?Math.min((now-lastFrame)/1000,.1):0;lastFrame=now;
-    if(dialog.open){
-      if(now-lastUI>800){draw();lastUI=now;}
-      requestAnimationFrame(frame);return;
-    }
-    if(started&&!dialog.open){
+    framePending = false;
+    if (document.hidden) return;
+    if (dialog.open) { draw(); return; }
+    const dt=lastFrame?Math.max(0,Math.min((now-lastFrame)/1000,.1)):0;lastFrame=now;
+    if(started){
       const beforeFalls=state.falls, w=E.weather(state);
       E.tick(state,dt);
       if(hint.length && w.remaining<=dt)hint=E.guide(state,bySupplies).slice(0,hint.length>1?Infinity:1);
@@ -956,7 +977,7 @@
     draw();
     if(now>noticeUntil)$('notice').classList.remove('show');
     if(started&&now-lastSave>2500){persist();lastSave=now;}
-    requestAnimationFrame(frame);
+    if (!dialog.open) scheduleFrame();
   }
   $('descent').addEventListener('click',()=>{
     descending=!descending;hint=[];noticeUntil=0;render(true);
@@ -982,11 +1003,20 @@
     if(actions[key]){event.preventDefault();act(actions[key]);}
     else if(/^[1-9]$/.test(key)){const button=$('holds').querySelector('[data-number="'+key+'"]');if(button){event.preventDefault();button.click();}}
   });
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&started){if(!dialog.open&&state.phase==='climbing')showDialog('pause');persist();}lastFrame=performance.now();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&started){if(!dialog.open&&state.phase==='climbing')showDialog('pause');persist();}lastFrame=performance.now();scheduleFrame();});
   window.addEventListener('pagehide',persist);
+  window.BooplandDay?.onChange(()=>{
+    if(!started && state.line==='daily' && (dialogKind==='intro'||dialogKind==='restart')){
+      changeLine('daily', !saved || dialogKind==='restart');
+    } else if (started && state.line==='daily') {
+      setText('saveStatus', saveNotice());
+      if (dialogKind==='pause') showDialog('pause');
+    }
+  });
   window.addEventListener('boopland:languagechange',()=>{targetSignature='';render(true);if(dialog.open)showDialog(dialogKind);if(noticeKey)setText('notice',t(noticeKey));});
   new ResizeObserver(resize).observe(stage);
   // Read-only integration surface for browser assertions. Play still goes through the visible controls.
   window.SummitJournal = Object.freeze({ getState:()=>JSON.parse(E.serialize(state)).state, get storageKey(){return book.slot(state.line)} });
-  render(true);showDialog('intro');requestAnimationFrame(frame);
+  for (const image of Object.values(stones)) image.addEventListener('load', scheduleFrame, { once: true });
+  render(true);showDialog('intro');
 })();

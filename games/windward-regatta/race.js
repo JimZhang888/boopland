@@ -5,14 +5,23 @@
   const t=(key,values)=>BooplandI18n.t('regatta.'+key,values);
   const set=(id,str)=>{if($(id).textContent!==str)$(id).textContent=str};
   const fmt=n=>n==null?'—':n.toFixed(2);
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    merge(next,other,before){
+      const log=Sea.logbook(other);
+      next.trophy=Math.max(next.trophy,log.trophy);
+      for(const [i,entry] of log.times.entries()){
+        const r=next.times[i];
+        if(entry&&(!r||entry.time<r.time||entry.time===r.time&&!r.trail&&entry.trail))next.times[i]=entry;
+      }
+      if(!next.cupReady&&!next.session?.cup&&JSON.stringify(next.cup)===JSON.stringify(before.cup||[]))next.cup=log.cup;
+      if(next.show===(before.show!==false))next.show=log.show;
+    }
+  });
   const key='windward-regatta-v1';
-  const read=()=>{try{return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))||{}}catch{return {}}};
-  const db=read();
+  const read=()=>{try{return JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(key))||{}}catch{return {}}};
+  const db=Sea.logbook(read());
   const validIndex=n=>Number.isInteger(n)&&!!courses[n];
-  if(!Array.isArray(db.times))db.times=[];
-  if(!Array.isArray(db.cup)||db.cup.length>12||db.cup.some(v=>![1,2,3].includes(v)))db.cup=[];
-  if(!Number.isInteger(db.trophy))db.trophy=0;
-  db.show=db.show!==false;
   const points=()=>db.cup.reduce((a,x)=>a+x,0);
   let c,b,bots,old,rank=1,phase='ready',cup=false,screen='',newBest=false,held=0,aimId=null,heldId=null;
   let bank=0,stamp=0,animation=0,lastHint='',lastPaint=0,dirty=true;
@@ -20,15 +29,14 @@
   function save(){
     db.index=c.id;db.cupReady=cup&&phase==='ready';
     db.session=(phase==='running'||phase==='paused')?{boat:b,cup}:null;
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(db))}catch{}
+    try{(window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify(db))}catch{}
   }
   function clear(){held=0;aimId=heldId=null;bank=0}
   function load(id,isCup=false,resume=null){
     clear();c=courses[id];cup=isCup;
     phase=resume?'paused':'ready';b=resume||Sea.create();newBest=false;
     bots=[Sea.trial(c,1),Sea.trial(c,2)];
-    old=db.times[id]||null;
-    if(!old?.trail?.length||!Array.isArray(old.splits)||!Number.isFinite(old.time))old=null;
+    old=db.times[id]?.trail?db.times[id]:null;
     lastHint='';dirty=true;
     close();refresh();save();
     if(resume)show('pause');
@@ -39,7 +47,7 @@
   function finish(){
     if(phase!=='running')return;
     phase='done';clear();rank=place();
-    newBest=!old||b.time<old.time;
+    newBest=!db.times[c.id]||b.time<db.times[c.id].time;
     if(newBest)db.times[c.id]={trail:b.trail,time:b.time,splits:b.splits,rank};
     if(cup&&db.cup.length===c.id){
       db.cup.push(4-rank);
@@ -93,10 +101,10 @@
     const gate=c.gates[b.n],view=Art.viewport(water);
     $('note').classList.toggle('under',!!gate&&(view.base-gate.y+b.y)*view.scale<61);
     if(tip!==lastHint){set('tip',t(tip));lastHint=tip}
-    dirty=true;
+    dirty=true;wake();
   }
   function close(){
-    screen='';if(panel.open)panel.close();
+    screen='';if(panel.open)panel.close();wake();
   }
   function back(){
     if(phase==='done')show('results');
@@ -208,24 +216,32 @@
   const arrows={ArrowLeft:-1,ArrowRight:1,KeyA:-1,KeyD:1};
   window.addEventListener('keydown',e=>{
     if(panel.open||e.altKey||e.metaKey||e.ctrlKey)return;
+    if((arrows[e.code]||e.code==='ArrowUp')&&e.target.closest('button,a'))$('tack').focus({preventScroll:true});
     if(arrows[e.code]){
       e.preventDefault();if(phase!=='running')begin();
       held=arrows[e.code];
       if(!e.repeat)b.target=clamp(b.target+held*7,-74,74);
     }else if(!e.repeat){
-      if(e.code==='Space'&&(e.target.tagName!=='BUTTON'||phase==='running')){e.preventDefault();tack()}
+      if(e.code==='Space'&&!e.target.closest('button,a')){e.preventDefault();tack()}
       if(e.code==='ArrowUp'){e.preventDefault();if(phase!=='running')begin();b.target=0}
-      if(e.code==='KeyP'||e.code==='Escape')show('pause');
+      if(e.code==='KeyP'||e.code==='Escape'){e.preventDefault();show('pause')}
       if(e.code==='KeyR')load(c.id,cup);
     }
   });
   window.addEventListener('keyup',e=>{if(arrows[e.code]===held)held=0});
   function hold(){if(phase==='running')show('pause')}
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)hold()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)hold();else wake()});
   window.addEventListener('blur',hold);
   window.addEventListener('pagehide',()=>{hold();save()});
   window.addEventListener('boopland:languagechange',()=>{lastHint='';refresh();if(screen)show(screen)});
-  new ResizeObserver(()=>dirty=true).observe(water);
+  let raf=0,idle=0;
+  function wake(){
+    clearTimeout(idle);
+    if(!raf&&!document.hidden)raf=requestAnimationFrame(frame);
+  }
+  function invalidate(){dirty=true;wake()}
+  new ResizeObserver(invalidate).observe(water);
+  still.addEventListener('change',invalidate);
   function frame(now){
     const elapsed=clamp((now-stamp)/1000,0,.15);
     stamp=now;
@@ -245,12 +261,13 @@
       Art.draw(water,c,b,bots,db.show?old:null,animation);dirty=false;
       if(now-lastPaint>=34)lastPaint=now;
     }
-    requestAnimationFrame(frame);
+    raf=0;
+    if(phase==='running')wake();
+    else if(phase==='ready'&&!panel.open&&!still.matches)idle=setTimeout(wake,58);
   }
   const id=window.BooplandFeed?.pick(courses.length) ?? (validIndex(db.index)?db.index:0);
   const session=db.session, prior=session?.boat;
-  if(prior&&Array.isArray(prior.trail)&&prior.trail.length&&Array.isArray(prior.splits)&&Number.isFinite(prior.y)&&courses[id].gates[prior.n]&&!prior.done){
+  if(Sea.canResume(courses[id],prior)){
     load(id,session.cup&&db.cup.length===id,prior);
   }else load(id,!!db.cupReady&&db.cup.length===id);
-  requestAnimationFrame(frame);
 })();

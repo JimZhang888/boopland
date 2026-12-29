@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Vương quốc kiến",
-      "description": "Khắc hầm, nuôi người làm việc và mang hổ phách về nhà trước mùa đông."
+      "description": "Đào hầm, xây vườn nấm và cử kiến thợ mang hổ phách cùng đủ thức ăn về trước mùa đông."
     },
     "tr": {
       "title": "Karınca krallığı",
-      "description": "Tüneller kaz, işçi yetiştir ve kışın gelmesinden önce amberleri eve götür."
+      "description": "Tünel kaz, mantar yetiştir ve işçi karıncaları görevlendir. Kış gelmeden kehribarı taşı ve yeterince yiyecek biriktir."
     },
     "id": {
       "title": "Kerajaan Semut",
-      "description": "Ukir terowongan, angkat pekerja dan bawa amber pulang sebelum musim dingin."
+      "description": "Gali terowongan, buat kebun jamur dan kerahkan semut pekerja untuk membawa pulang ambar serta cukup makanan sebelum musim dingin."
     },
     "zh-TW": {
       "title": "螞蟻王國",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Муравьиное царство",
-      "description": "Вырезать тоннели, поднять рабочих и принести янтарь домой до зимы."
+      "description": "Рой тоннели, выращивай грибы и распределяй работу между муравьями. До зимы успей принести янтарь и запасти еду."
     },
     "it": {
       "title": "Regno delle formiche",
-      "description": "Scava tunnel, alleva lavoratori e porta l'ambra a casa prima dell'inverno."
+      "description": "Scava gallerie, coltiva funghi e guida le formiche operaie. Porta a casa l’ambra e fai scorta di cibo prima dell’inverno."
     }
   }
 }

@@ -4,13 +4,14 @@
   const $ = id => document.getElementById(id), i18n = window.BooplandI18n;
   const t = (key, values) => i18n.t('littleKun.' + key, values);
   const game = new window.LittleKun(), scene = new window.KunScene($('sea'), game), keys = new Set();
+  const coarsePointer = matchMedia('(pointer: coarse)');
   const storageKey = 'boopland-little-kun-v1';
   let best = 0, storedStage = 0, memoryOnly = false, sound = false, audioContext;
   let frame = 0, last = 0, uiTime = 0, toastUntil = 0, toastKey = '', toastValues = {};
   let mouse = null, stick = null, helpWasPlaying = false;
   const bounded = (v, max) => Number.isSafeInteger(v) && v >= 0 && v <= max ? v : 0;
   let data;
-  try { data = JSON.parse(localStorage.getItem(storageKey)); } catch { /* Start clean. */ }
+  try { data = JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storageKey)); } catch { /* Start clean. */ }
   best = bounded(data?.best, Number.MAX_SAFE_INTEGER); storedStage = bounded(data?.stage, 5);
   const readList = (list, size) => Array.from({length:size}, (_,i) => bounded(Array.isArray(list) && list[i], 1e9));
   const seen = readList(data?.seen,9), times = readList(data?.times,4);
@@ -24,7 +25,7 @@
       breeds |= 1 << id;
       if(game.route===3) times[id] = Math.min(times[id] || Infinity, Math.max(1,Math.round(game.returnTime*100)));
     }
-    try { localStorage.setItem(storageKey, JSON.stringify({ best, stage: storedStage, seen, times, seals, breeds })); }
+    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storageKey, JSON.stringify({ best, stage: storedStage, seen, times, seals, breeds })); memoryOnly = false; }
     catch { memoryOnly = true; }
   }
   save();
@@ -143,7 +144,11 @@
     write('log-count', count()+' ↗');
     disable($('pause'), !['playing', 'paused'].includes(game.status)); write('pause', game.status === 'paused' ? '▷' : 'Ⅱ'); attribute($('pause'), 'aria-label', t(game.status === 'paused' ? 'resume' : 'pause'));
     disable($('ability'), !active || game.energy < (game.won ? 50 : 30) || game.cooldown > 0);
-    write('ability-name', t(game.won ? 'surge' : 'dash')); write('ability-hint', t(game.won ? 'surgeHint' : 'dashHint')); write('ability-symbol', game.won ? '◎' : '↝');
+    const touch = stick || coarsePointer.matches;
+    const effect = t(game.won ? 'surgeHint' : 'dashHint');
+    write('ability-name', t(game.won ? 'surge' : 'dash'));
+    write('ability-hint', touch ? effect.split(' · ')[0] : effect);
+    write('ability-symbol', game.won ? '◎' : '↝');
     write('energy-text', Math.floor(game.energy) + '%'); $('energy-fill').style.width = game.energy + '%'; attribute($('energy'), 'aria-valuenow', Math.floor(game.energy));
     attribute($('sound'), 'aria-pressed', String(sound)); attribute($('sound'), 'aria-label', t(sound ? 'soundOff' : 'soundOn'));
     attribute($('sound-mark'), 'd', sound ? 'M17 8q5 4 0 8m3-11q7 7 0 14' : 'm17 9 5 6m0-6-5 6');
@@ -151,7 +156,7 @@
     hide($('combo'), game.combo < 3 || !active); write('combo', t('combo', { count: game.combo }));
     if (lastStage !== game.stage || lastLanguage!==i18n.language) [...$('evolution').children].forEach((li, i) => { li.className = i === game.stage ? 'active' : i < game.stage ? 'done' : ''; li.querySelector('.step').textContent = i < game.stage ? '✓' : i === 5 ? '✧' : '0' + (i + 1); li.querySelector('.stage-name').textContent = t('stage' + i); li.querySelector('small').textContent = i === game.stage ? t('here') : i === 5 ? t('legendary') : ''; });
     lastStage=game.stage; lastLanguage=i18n.language;
-    write('control-hint', game.won ? t(stick || matchMedia('(pointer: coarse)').matches?'surge':'surgeHint') : t(stick || matchMedia('(pointer: coarse)').matches ? 'touchControls' : 'controls'));
+    write('control-hint', game.won ? t(touch ? 'surge' : 'surgeHint') : t(touch ? 'touchControls' : 'controls'));
     if (toastKey) write('toast', t(toastKey, toastValues)); hide($('toast'), !active || game.time > toastUntil || !toastKey);
     if (!active) overlay();
   }
@@ -224,10 +229,13 @@
   $('restart').addEventListener('click', () => { game.status = 'ready'; begin(); });
   $('pause').addEventListener('click', () => game.status === 'paused' ? begin() : pause());
   // Browsers may suppress click for a second finger while the stick has capture.
+  // WebKit can send a mouse-style click after a touch has already spent energy.
+  let abilityTouch = false;
   $('ability').addEventListener('pointerdown', e=>{
-    if (e.pointerType === 'touch') { e.preventDefault(); ability(); }
+    abilityTouch = e.pointerType === 'touch';
+    if (abilityTouch) { e.preventDefault(); ability(); }
   });
-  $('ability').addEventListener('click', e=>{ if(e.pointerType !== 'touch') ability(); });
+  $('ability').addEventListener('click', e=>{ if(e.pointerType !== 'touch' && !(abilityTouch && e.detail)) ability(); });
   $('sound').addEventListener('click', () => { sound = !sound; if (sound) { unlockAudio(); tone('eat'); } else if (audioContext) audioContext.suspend().catch(() => {}); updateUI(); });
   function openBook(){
     helpWasPlaying = game.status==='playing';

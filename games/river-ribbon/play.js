@@ -186,9 +186,10 @@
       if(next.every((x,i)=>x===a.state[i]))a.mark=drag.mark;
       drag=null;move(a,next);
     };
-    window.addEventListener('blur',()=>{if(drag){a.mark=drag.mark;drag=null;a.draw()}});
+    a.cancelDrag=()=>{if(drag){a.mark=drag.mark;drag=null;a.draw()}};
+    window.addEventListener('blur',a.cancelDrag);
     board.onlostpointercapture=board.onpointercancel=e=>{
-      if(e.pointerId===drag?.pointer){a.mark=drag.mark;drag=null;a.draw()}
+      if(e.pointerId===drag?.pointer)a.cancelDrag();
     };
   }
   function key(a,k){
@@ -273,8 +274,15 @@
     dragging:()=>!!drag,
     levels:riverLevels,draw,bind,key,help,animate,
     initial:l=>l.start.slice(),valid:(l,s)=>Array.isArray(s)&&s.length===l.start.length&&s.every((v,i)=>Number.isInteger(v)&&(i===s.length-1?v>=0&&v<=+l.flip:v>=1&&v<=5)),
+    cost:(_,from,to)=>RiverRules.moves(from,to)===1?1:null,
+    solved:(l,s)=>check(l,s).ok,
     reset(){drag=null;lastArrow=null;failed=false;selected=0;keyboard=false},
-    hint(a){const i=a.state.findIndex((x,i)=>x!==a.level.answer[i]);return i<0?null:{i,x:a.level.answer[i]}},
+    hint(a){
+      const i=a.state.findIndex((x,i)=>x!==a.level.answer[i]);
+      if(i<0)return null;
+      if(i<a.state.length-1){selected=i;lastArrow=null}
+      return {i,x:a.level.answer[i]};
+    },
     start(a){lastArrow=null;if(!drag)a.run()}
   });
 })();

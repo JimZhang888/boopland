@@ -14,9 +14,10 @@ em{font-style:normal}
 button:not(:disabled,.cell):active,a:active{transform:translateY(2px)}
 :disabled{opacity:.47;cursor:default}
 :focus-visible,.padFocus{outline:3px solid #dc793d;outline-offset:2px;z-index:4}
-@media(hover:hover){button:not(:disabled,.cell):hover,a:hover{background-color:#ece8d8;transform:translateY(-1px)}button.primary:not(:disabled):hover{background-color:#365d53}}
+@media(hover:hover){button:not(:disabled,.cell):hover,a:hover{background-color:#ece8d8;}button.primary:not(:disabled):hover{background-color:#365d53}}
 #game{width:min(100%,660px);margin:auto;height:100vh;height:100dvh;min-height:465px;max-height:1090px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:clamp(5px,1.45vh,18px);align-content:center;user-select:none}
 header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1.5px solid var(--line);padding-bottom:clamp(2px,.8vh,9px)}
+:root:is(:lang(ru), :lang(vi), :lang(tr), :lang(fr)){--title:Georgia,"Times New Roman",serif}
 h1,h2{font-family:var(--title);line-height:1.15;margin:0;font-size:clamp(20px,4.65vw,30px);text-align:center;text-wrap:balance}
 h1{gap:6px;max-width:66vw}
 :lang(zh-CN) h1{font-size:clamp(23px,6.6vw,31px);letter-spacing:.04em}
@@ -91,7 +92,7 @@ h1{gap:6px;max-width:66vw}
 .actions button{flex:1;min-height:clamp(46px,6.9vh,60px);padding:0 4px;font-size:clamp(15px,3.9vw,18px);gap:.32em}
 #hint{background:#fff3cf;border-color:#cf9e4e;color:#7a4a20;box-shadow:0 3px #e5c999}
 #restart{color:#775541}
-dialog{padding:0;border:1.5px solid #ab997c;border-radius:24px 19px 22px 17px;color:var(--ink);background:var(--paper);box-shadow:0 9px 29px #19252840;width:min(92vw,430px);max-height:92vh;max-height:92dvh;scrollbar-width:thin}
+dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);padding:0;border:1.5px solid #ab997c;border-radius:24px 19px 22px 17px;color:var(--ink);background:var(--paper);box-shadow:0 9px 29px #19252840;width:min(92vw,430px);max-height:92vh;max-height:min(92dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);scrollbar-width:thin}
 dialog::backdrop{background:#1e324c83}
 dialog::after{position:absolute}
 #sheetHead{position:sticky;top:0;z-index:10;background:var(--paper);padding:5px 6px;justify-content:space-between;border-bottom:1px solid var(--line)}
@@ -157,6 +158,8 @@ h2{font-size:clamp(19px,5vw,25px)}
 body>svg{width:0;height:0;pointer-events:none}
 #sheetHead{display:grid;grid-template-columns:44px 1fr 44px;justify-items:center}
 .legend span{white-space:nowrap}
+.legend span:has(em){min-width:0;white-space:normal;text-align:center;text-wrap:balance;line-height:1.08}
+.legend i{flex:none}
 @media(min-aspect-ratio:6/5) and (min-width:530px) and (max-width:870px){
   .legend{font-size:13px;gap:6px}
   .legend i{width:1.62em}
@@ -217,8 +220,13 @@ body>svg{width:0;height:0;pointer-events:none}
 @container meter (max-width: 325px) {
   #switch span{display:none}
 }
+@container meter (max-width: 272px) {
+  #levels{white-space:normal;text-wrap:balance;line-height:1.2}
+  #steps{flex-direction:column;align-items:flex-end;gap:0;line-height:1.3}
+  #par{border:0;margin:0;padding:0}
+}
 @container meter (max-width: 250px) {
   #levels,#switch{padding-inline:0;gap:2px}
-  #par{padding-left:4px}
   #levels i:last-child{display:none}
 }
+:root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }

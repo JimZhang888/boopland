@@ -96,6 +96,13 @@
   const finish = (view) => Ink.mount(rules, { describe: (n) => (n === -99 ? '×' : String(n)), ...view });
   // Five patrols packed as base-36 masks for passing a hand-written puzzle to a friend.
   const patrol = {
+    control(v, key, label) {
+      const i = +key;
+      if (i < 5) return [BooplandI18n.t('inkMaker.night', { n: i + 1 }), v.active === i];
+      const on = !!(v.masks[v.active] & (1 << (i - 5)));
+      return [label('tile') + ' ' + (i - 4) + ' · ' + T(on ? 'yes' : 'no'), on];
+    },
+    metric: 'places',
     height: 332,
     open(code, strict) {
       if (/^F[0-9a-z]{10}$/.test(code)) {
@@ -120,7 +127,7 @@
     check(v) {
       if (v.masks.some((m) => m === 0 || m === 511)) return 0;
       const [regions, w, stone, par] = this.decode(this.code(v));
-      return par >= 3 && rules.options(regions, rules.paths(w, 5, stone)).some((o) => o.n < par - 1) ? 5 : 0;
+      return par >= 3 && rules.options(regions, rules.paths(w, 5, stone)).some((o) => o.n < par - 1) ? par : 0;
     },
     toggle(v, k) {
       if (+k < 5) v.active = +k;

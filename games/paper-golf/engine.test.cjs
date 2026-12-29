@@ -62,6 +62,13 @@ test('extreme and reverse shots stay finite and eventually stop',()=>{
 test('corrupt saves cannot fabricate unlocks or invalid records',()=>{
   for(const raw of [null,false,123,'bad',{}, {best:[-1,NaN,Infinity,0,'1'],current:80}])assert.deepEqual(E.cleanSave(raw),{best:Array(9).fill(null),current:0,unlocked:1});const good=E.cleanSave({best:[4,3,2],current:6});assert.equal(good.unlocked,4);assert.equal(good.current,3);assert.equal(E.cleanSave({best:[null,1],current:1}).unlocked,1);
 });
+test('only the open course keeps scores beyond gaps, without accepting invalid strokes',()=>{
+  const raw={best:[null,0,-1,'1',NaN,2.2,10000,Infinity,1],current:8,openCourse:true};
+  assert.deepEqual(E.cleanSave(raw),{best:Array(9).fill(null),current:0,unlocked:1});
+  const open=E.cleanSave(raw,{openCourse:true});
+  assert.deepEqual(open,{best:[...Array(8).fill(null),1],current:8,unlocked:9});
+  assert.equal(E.cleanSave(open).best[8],null);
+});
 test('all fourteen languages have matching text keys and placeholders',()=>{
   let messages;vm.runInNewContext(fs.readFileSync(path.join(__dirname,'translations.js'),'utf8'),{BooplandI18n:{register:(scope,m)=>{assert.equal(scope,'paperGolf');messages=m;}}});assert.equal(Object.keys(messages).length,14);const keys=Object.keys(messages.en).sort();for(const [lang,dictionary]of Object.entries(messages)){assert.deepEqual(Object.keys(dictionary).sort(),keys,lang);for(const key of keys){assert.equal(typeof dictionary[key],'string');assert.ok(dictionary[key].trim());assert.deepEqual((dictionary[key].match(/\{\w+\}/g)||[]).sort(),(messages.en[key].match(/\{\w+\}/g)||[]).sort(),lang+':'+key);}}
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');for(const match of html.matchAll(/data-i18n(?:-label|-title)?="paperGolf\.([^"]+)"/g))assert.ok(messages.en[match[1]],match[1]);

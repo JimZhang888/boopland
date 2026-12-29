@@ -2,6 +2,19 @@
   'use strict';
   const $=id=>document.getElementById(id), F=Forest, t=(name,values)=>BooplandI18n.t('forest-fire-crew.'+name,values);
   const board=$('board'), dialog=document.querySelector('dialog'), tools=[...document.querySelectorAll('[data-tool]')];
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    merge(next,other){
+      if(valid(other.randomBest,1500))next.randomBest=Math.max(next.randomBest,other.randomBest);
+      next.scores.forEach((row,i)=>{
+        const score=other.scores?.[i];
+        if(Array.isArray(score)&&valid(score[0],4)&&valid(score[1],1500)){
+          row[0]=Math.max(row[0],score[0]);
+          row[1]=Math.max(row[1],score[1]);
+        }
+      });
+    }
+  });
   const key='boopland-forest-fire-crew-v1', signs=['→','↓','←','↑'];
   const glyph=id=>'<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#'+id+'"/></svg>';
   const pos=p=>'ABCDEFGH'[p%8]+((p>>3)+1);
@@ -19,7 +32,7 @@
     b.addEventListener('blur',clearAim);
     b.addEventListener('keydown',event=>{
       const d=['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].indexOf(event.key);
-      if(d<0)return;
+      if(d<0||event.altKey||event.ctrlKey||event.metaKey)return;
       event.preventDefault();
       const [dx,dy]=F.directions[d],x=i%8+dx,y=(i>>3)+dy;
       if(valid(x,8)&&valid(y,8))cells[y*8+x].focus();
@@ -38,11 +51,11 @@
   }
   const apply=(s,a,p)=>a==='end'?F.next(s):F.act(s,a,p);
   function save(){
-    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({id:field.index,variation,path,scores,randomBest}));}catch{}
+    try{(window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify({id:field.index,variation,path,scores,randomBest}));}catch{}
   }
   function load(){
     let data;
-    try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));}catch{}
+    try{data=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(key));}catch{}
     if(Array.isArray(data?.scores))scores.forEach((_,i)=>{
       const row=data.scores[i];
       if(Array.isArray(row)&&valid(row[0],4)&&valid(row[1],1500))scores[i]=row.slice(0,2);

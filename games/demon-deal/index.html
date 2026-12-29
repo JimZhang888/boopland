@@ -4,11 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title data-i18n="demon-deal.title">和魔王分牌</title>
-    <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+    <script src="../../game-loader.js?v=2.1" data-scripts="5" data-random-start></script>
     <script defer src="../../analytics.js"></script>
   </head>
   <body>
-    <link rel="stylesheet" href="../../assets/folio/folio.css" />
+    <link rel="stylesheet" href="../../assets/folio/folio.css?v=b41c1db48c93" />
     <main>
       <header>
         <a href="../../games.html" data-i18n-label="common.back"
@@ -21,7 +21,7 @@
           <button id="help" data-i18n-label="demon-deal.help">?</button>
         </div>
       </header>
-      <div id="stage"><canvas id="board" data-i18n-label="demon-deal.intro"></canvas></div>
+      <div id="stage"><canvas id="board" data-i18n-label="demon-deal.intro" data-drag-input="pointer"></canvas></div>
       <aside>
         <div id="badge">
           <img id="badgeArt" alt="" />
@@ -33,10 +33,10 @@
       </aside>
     </main>
     <dialog id="popup"></dialog>
-    <script src="../../i18n.js"></script>
-    <script src="../../assets/folio/folio.js"></script>
-    <script src="translations.js"></script>
+    <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+    <script src="../../assets/folio/folio.js?v=e1da0c5ae644"></script>
+    <script src="translations.js?v=864acd4b0a6d"></script>
     <script src="rules.js"></script>
-    <script src="game.js"></script>
+    <script src="game.js?v=ff563c522a16"></script>
   </body>
 </html>

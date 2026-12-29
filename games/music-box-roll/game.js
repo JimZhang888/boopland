@@ -22,7 +22,7 @@
   function sameScore(a, b) { return a.every((value, i) => value === b[i]); }
   const storageKey = 'boopland-music-box-roll-v1';
   let saved;
-  try { saved = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey)); } catch { /* File storage can be unavailable. */ }
+  try { saved = JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storageKey)); } catch { /* File storage can be unavailable. */ }
   const rolls = tunes.map((_, i) => {
     const data = saved?.rolls?.[i];
     return Array.isArray(data) && data.length === 8 && data.every(n => Number.isInteger(n) && n >= 0 && n < 32)
@@ -32,7 +32,7 @@
   let selected = Number.isInteger(saved?.selected) && tunes[saved.selected] ? saved.selected : 0;
   let muted = saved?.muted === true;
   function save() {
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify({ rolls, finished, selected, muted })); } catch { /* Still playable in memory. */ }
+    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storageKey, JSON.stringify({ rolls, finished, selected, muted })); } catch { /* Still playable in memory. */ }
   }
 
   const $ = id => document.getElementById(id);
@@ -84,6 +84,7 @@
         cell.tabIndex = 0;
       });
       cell.addEventListener('keydown', e => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
         const direction = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
         if (!direction) return;
         e.preventDefault();
@@ -350,8 +351,10 @@
     drag = null;
     if (source === 'manual') timer = setTimeout(stop, 60 / tunes[selected].bpm * 1000);
   });
-  function cancelGesture() {
-    if (drag) { abandonGesture(); stop(); }
+  function cancelGesture(e) {
+    if (drag?.id === e.pointerId && (e.type !== 'lostpointercapture' || e.target === e.currentTarget)) {
+      abandonGesture(); stop();
+    }
   }
   $('instrument').addEventListener('pointercancel', cancelGesture);
   $('instrument').addEventListener('lostpointercapture', cancelGesture);
@@ -384,6 +387,7 @@
     renderDialog();
     $('dialog').returnValue = '';
     $('dialog').showModal();
+    $('dialog').scrollTop = 0;
   }
   $('dialog').addEventListener('close', () => {
     if (dialogMode === 'reset' && $('dialog').returnValue === 'accept') {

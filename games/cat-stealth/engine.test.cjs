@@ -240,6 +240,18 @@ test('v2 saves are verified by replay. Partial, stale and impossible paths canno
   assert.equal(P.clean({best}).unlocked, 23);
   assert.equal(P.clean({best: ['UURR', ...best.slice(1)]}).unlocked, 0);
   assert.equal(P.clean({best: [best[0], null, best[2]]}).best[2], '');
+  const book=P.notebook({best:[best[0],null,best[2],'UURR']});
+  assert.equal(book.save.unlocked,1);
+  assert.equal(book.save.best[2],'');
+  const parked=book.pack();
+  assert.equal(parked.best[2],best[2]);
+  assert.equal(parked.best[3],'');
+  assert.equal(P.clean(parked).unlocked,1);
+  const again=P.notebook(parked);
+  again.save.best[1]=best[1];
+  again.save.unlocked=2;
+  assert.equal(again.pack().unlocked,3);
+  assert.equal(again.save.best[2],best[2]);
   for (const path of [false, {}, null, [], 'R'.repeat(5000), 'UURR', 'L0~', '2']) {
     assert.equal(P.clean({index: 0, path}).path, '');
   }

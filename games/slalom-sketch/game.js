@@ -225,6 +225,7 @@
       }else content.append(node('p',t('noRecord'),'report'));
       if(book.temporary)content.append(node('p',t('temporary'),'report'));
     }
+    if(window.BooplandFeed)content.append(node('p',window.BooplandFeed.saveNote,'report'));
   }
   function directions(){
     const inputs=[...fingers.values()];
@@ -280,7 +281,7 @@
     }
     last=now;
     if(run.finished){
-      stop();mode='finish';newBest=book.save(run);
+      stop();mode='finish';newBest=book.save(run,dateCode());
       if(lastStage())book.commit(cup,[...stages,run.splits.at(-1).cs]);
       sync();$('resume').focus({preventScroll:true});return;
     }
@@ -363,6 +364,7 @@
   window.addEventListener('slalom:records',()=>{
     if(mode==='ready'&&!panel)select(event);else sync();
   });
+  window.BooplandDay?.onChange(()=>{if(mode==='ready'&&event==='daily'&&!panel)select('daily');});
   window.addEventListener('boopland:languagechange',sync);
   select('solo',window.BooplandFeed?.pick(order.length));resize();
   if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas);

@@ -2,6 +2,7 @@
    page and its best solution are independent, including daily pages. */
 const PegBook = (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const {boards,daily,legal,won,stats}=PegPuzzles;
   const KEY='boopland-peg-book-v3', OLD='boopland-peg-solved';
   const today=()=>{
@@ -11,7 +12,7 @@ const PegBook = (() => {
   let available=true;
   function read(key){
     let raw;
-    try {raw=(window.BooplandFeed?.storage ?? localStorage).getItem(key);} catch {available=false;}
+    try {raw=pageStorage().getItem(key);} catch {available=false;}
     try {return JSON.parse(raw);} catch {return null;}
   }
   const old=read(OLD);
@@ -41,10 +42,13 @@ const PegBook = (() => {
     return pages[id]??={line:'',cursor:0,help:false,best:null,gold:false};
   }
   const saved=read(KEY);
+  let published=JSON.stringify(saved);
   if(saved?.v===3&&saved.pages&&typeof saved.pages==='object'){
-    for(const [id,raw] of Object.entries(saved.pages)){
+    for(const [id,raw] of Object.entries(saved.pages))restore(id,raw);
+  }
+  function restore(id,raw){
       const b=boardFor(id);
-      if(!b||!raw||typeof raw!=='object')continue;
+      if(!b||!raw||typeof raw!=='object')return;
       const p=page(id),path=decode(b,raw.line),best=decode(b,raw.best?.line,true);
       if(path&&Number.isInteger(raw.cursor)&&raw.cursor>=0&&raw.cursor<=path.length){
         p.line=raw.line;p.cursor=raw.cursor;p.help=raw.help!==false;
@@ -54,13 +58,26 @@ const PegBook = (() => {
         p.gold=raw.gold===true&&stats(best).turns<=b.par;
         if(id.startsWith('L'))solved.add(+id.slice(1));
       }
+  }
+  function resume(id){
+    if(id==='D'+today()){
+      const peer=read(KEY);
+      if(peer?.v===3 && peer.active===id)restore(id,peer.pages?.[id]);
     }
+    return page(id);
   }
   function persist(active){
     for(const id of Object.keys(pages))if(id.startsWith('D')&&+id.slice(1)<today()-366)delete pages[id];
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem(KEY,JSON.stringify({v:3,pages,active}));
-      (window.BooplandFeed?.storage ?? localStorage).setItem(OLD,JSON.stringify([...solved].filter(i=>i<8)));
+      const day='D'+today();
+      const peer=active.startsWith('D') && active!==day ? read(KEY) : null;
+      const keep=peer?.v===3 && peer.active===day && peer.pages?.[day] &&
+        JSON.stringify(peer)!==published;
+      const text=JSON.stringify(keep ? {...peer,pages:{...peer.pages,[active]:pages[active]}} : {v:3,pages,active});
+      pageStorage().setItem(KEY,text);
+      if(!keep)published=text;
+      pageStorage().setItem(OLD,JSON.stringify([...solved].filter(i=>i<8)));
+      available=true;
     } catch {available=false;}
   }
   const active=saved?.v===3&&boardFor(saved.active)&&(!saved.active.startsWith('D')||saved.active==='D'+today())?saved.active:'L0';
@@ -72,5 +89,5 @@ const PegBook = (() => {
     if(!help&&turns<=board.par)p.gold=true;
     if(id.startsWith('L'))solved.add(+id.slice(1));
   }
-  return {active,solved,today,boardFor,page,persist,finish,encode,decode,get available(){return available;}};
+  return {active,solved,today,boardFor,page,resume,persist,finish,encode,decode,get available(){return available;}};
 })();

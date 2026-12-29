@@ -82,7 +82,7 @@ node games/dungeon-expedition/tests/browser-check.cjs
 
 - `index.html` / `style.css` / `game.js`：界面、纸张画风、Canvas 绘制、输入、存储和弹层。
 - `engine.js`：浏览器与 Node.js 共用的纯函数规则引擎；有效动作返回新状态，旧状态不变。
-- `translations.js`：八语言完整字典。
+- `translations.js`：14 种语言的字典。引擎测试会逐项比较键名、非空内容和插值参数。
 - `tests/engine.test.cjs` / `tests/progression.test.cjs`：Node 自动测试。
 - `tests/solver.cjs`：独立策略求解器，可单独运行查看九组通关数据。
 - `tests/browser-check.cjs`：无第三方依赖的浏览器交互及布局检查。

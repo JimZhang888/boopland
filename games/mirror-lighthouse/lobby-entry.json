@@ -1,6 +1,6 @@
 {
   "title": "镜面灯塔",
-  "description": "转动海岛上的斜镜，绕过礁石，让一束光分头点亮两座灯塔。",
+  "description": "在 42 张海图和每日挑战中转镜分光，穿过潮门、打开水闸，点亮整片灯塔群。",
   "category": "解谜",
   "order": 82,
   "path": "./games/mirror-lighthouse/index.html",
@@ -9,47 +9,47 @@
   "locales": {
     "zh-CN": {
       "title": "镜面灯塔",
-      "description": "转动海岛上的斜镜，绕过礁石，让一束光分头点亮两座灯塔。"
+      "description": "在 42 张海图和每日挑战中转镜分光，穿过潮门、打开水闸，点亮整片灯塔群。"
     },
     "en": {
       "title": "Mirror Lighthouse",
-      "description": "Turn the island mirrors, steer past reefs and split a single beam to light two lighthouses."
+      "description": "Split beams, cross tideways and open gates to light the beacons on 42 charts and a daily challenge."
     },
     "ja": {
       "title": "鏡の灯台",
-      "description": "島の鏡を回して岩礁をかわし、一筋の光を二手に分けて二つの灯台をともそう。"
+      "description": "42枚の海図と毎日の挑戦。鏡で光を分け、潮の門と水門を抜けて灯台をともそう。"
     },
     "ko": {
       "title": "거울 등대",
-      "description": "섬의 거울을 돌려 암초를 피하고 한 줄기 빛을 둘로 나누어 두 등대를 밝혀 보세요."
+      "description": "해도 42장과 오늘의 도전에서 거울로 빛을 나누고 수문을 열어 등대를 모두 밝히세요."
     },
     "fr": {
       "title": "Le phare aux miroirs",
-      "description": "Orientez les miroirs des îles, évitez les récifs et divisez un rayon pour allumer deux phares."
+      "description": "Sur 42 cartes et un défi quotidien, divisez les rayons et ouvrez les portes pour éclairer les phares."
     },
     "de": {
       "title": "Der Spiegelleuchtturm",
-      "description": "Drehe die Inselspiegel, lenke das Licht an Riffen vorbei und teile den Strahl, um zwei Leuchttürme zu entzünden."
+      "description": "Teile Licht, öffne Tore und entzünde die Leuchtfeuer auf 42 Karten und im Tagesrätsel."
     },
     "es": {
       "title": "El faro de los espejos",
-      "description": "Gira los espejos de las islas, esquiva los arrecifes y divide un rayo para encender dos faros."
+      "description": "Divide la luz y abre compuertas para encender todos los faros en 42 cartas y un reto diario."
     },
     "pt-BR": {
       "title": "O farol dos espelhos",
-      "description": "Gire os espelhos das ilhas, desvie dos recifes e divida um feixe para acender dois faróis."
+      "description": "Divida a luz e abra comportas para acender os faróis em 42 cartas e um desafio diário."
     },
     "vi": {
       "title": "Hải đăng gương",
-      "description": "Đánh phá các tia, vượt qua các dòng thủy triều và mở cổng để thắp sáng các tín hiệu trên 42 bản đồ và một thử thách hàng ngày."
+      "description": "Xoay gương tách tia, đưa ánh sáng qua cổng triều và mở cửa đập để thắp sáng mọi hải đăng trên 42 hải đồ và trong thử thách mỗi ngày."
     },
     "tr": {
       "title": "Aynalı deniz feneri",
-      "description": "42 harita ve günlük bir zorlukta, ışıkların aydınlatılması için parçalanmış ışınlar, gelgitler ve açık kapılar."
+      "description": "Aynaları çevirip ışınları böl, gelgit geçitlerini aş ve bentleri aç. 42 haritada ve günlük görevde tüm deniz fenerlerini yak."
     },
     "id": {
       "title": "Mercusuar Cermin",
-      "description": "Berkas terbagi, melintasi pasang surut dan gerbang terbuka untuk menyala beacon pada 42 peta dan tantangan sehari-hari."
+      "description": "Putar cermin untuk membagi sinar, lewati gerbang pasang surut dan buka pintu air. Nyalakan semua mercusuar di 42 peta laut dan tantangan harian."
     },
     "zh-TW": {
       "title": "鏡面燈塔",
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Зеркальный маяк",
-      "description": "Разделите лучи, пересечь приливы и открытые ворота, чтобы осветить маяки на 42 графиков и ежедневный вызов."
+      "description": "Вращайте зеркала, делите лучи и открывайте шлюзы. Проведите свет сквозь ворота прилива и зажгите все маяки на 42 морских картах и в задаче дня."
     },
     "it": {
       "title": "Faro di specchi",
-      "description": "Dividi i raggi, attraversa le maree e apri i cancelli per illuminare i fari su 42 mappe e una sfida giornaliera."
+      "description": "Ruota gli specchi, dividi i raggi, supera i varchi di marea e apri le chiuse. Accendi tutti i fari su 42 carte nautiche e nella sfida del giorno."
     }
   }
 }

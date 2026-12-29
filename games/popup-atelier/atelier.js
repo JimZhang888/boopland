@@ -31,8 +31,44 @@
  document.querySelectorAll('[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon));
  function label(node,str){node.title=str;node.setAttribute('aria-label',str);}
  const key='boopland:popup-atelier:v1';
+ if(!window.BooplandProgress)return;
+ const localProgress=window.BooplandProgress({
+   merge(next,other,before){
+     const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+     levels.forEach((l,i)=>{
+       if(valid(other.draft?.[i],l)&&same(next.draft[i],before.draft?.[i])&&next.steps[i]===before.steps?.[i]){
+         next.draft[i]=other.draft[i];
+         const count=other.steps?.[i];
+         next.steps[i]=Number.isSafeInteger(count)&&count>=0?count:0;
+       }
+     });
+     if(next.theme===before.theme&&same(next.free,before.free)&&valid(other.free)&&[0,1,2,3].includes(other.theme)){
+       next.free=other.free;
+       next.theme=other.theme;
+     }
+     if(!Array.isArray(other.works))return;
+     const extra=other.works.filter(validWork);
+     for(const w of extra){
+       const n=other.best?.[w.n];
+       if(w.n>=0&&Number.isSafeInteger(n)&&n>0)next.best[w.n]=Math.min(n,next.best[w.n]||Infinity);
+     }
+     // Keep the newest completed page per level and up to 24 distinct free creations.
+     const id=w=>w.n<0?w.theme+'-'+JSON.stringify(w.p):w.n;
+     const prior=Array.isArray(before.works)?before.works:[];
+     const added=next.works.filter(w=>!prior.some(v=>same(v,w)));
+     const seen=new Set();
+     let freeCount=0;
+     next.works=[...added,...extra,...next.works].filter(w=>{
+       const key=id(w);
+       if(seen.has(key)||w.n<0&&freeCount>=24)return false;
+       if(w.n<0)freeCount++;
+       seen.add(key);
+       return true;
+     });
+   }
+ });
  let persistent=true,save={};
- try{save=JSON.parse((window.BooplandFeed?.storage??localStorage).getItem(key))||{};}catch{persistent=false;}
+ try{save=JSON.parse((window.BooplandFeed?.storage??localProgress).getItem(key))||{};}catch{persistent=false;}
  const correct=n=>Number.isInteger(n)&&n>=0&&n<levels.length;
  if(!save||typeof save!=='object'||Array.isArray(save))save={};
  const clone=p=>p.map(item=>({...item}));
@@ -51,8 +87,9 @@
  }
  const draft=levels.map((l,i)=>valid(save.draft?.[i],l)?save.draft[i]:null);
  const steps=levels.map((_,i)=>draft[i]&&Number.isSafeInteger(save.steps?.[i])&&save.steps[i]>=0?save.steps[i]:0);
- const works=(Array.isArray(save.works)?save.works:[]).filter(v=>v&&
-    (v.n===-1||correct(v.n))&&[0,1,2,3].includes(v.theme)&&valid(v.p,v.n>=0?levels[v.n]:null)&&v.p.length&&v.p.every(a=>a.slot>=0));
+  const validWork=v=>v&&(v.n===-1||correct(v.n))&&[0,1,2,3].includes(v.theme)&&
+    valid(v.p,v.n>=0?levels[v.n]:null)&&v.p.length&&v.p.every(a=>a.slot>=0);
+  const works=(Array.isArray(save.works)?save.works:[]).filter(validWork);
  const freeDraft={theme:[0,1,2,3].includes(save.theme)?save.theme:0,p:valid(save.free)?save.free:[]};
  const best=levels.map((_,i)=>works.some(w=>w.n===i)&&Number.isSafeInteger(save.best?.[i])&&save.best[i]>0?save.best[i]:0);
  const star=i=>best[i]>0&&best[i]<=levels[i].target;
@@ -66,13 +103,13 @@
  const placed=()=>pieces.filter(p=>p.slot>=0).length;
  const complete=()=>pieces.length>0&&pieces.every(p=>p.slot>=0&&(slots[p.slot]===-1||slots[p.slot]===p.id));
  const fastMode=()=>free||levels[n].clip;
- function persist(){
+ function persist(setting){
    if(free){freeDraft.p=clone(pieces);freeDraft.theme=theme;}
    else draft[n]=clone(pieces);
    try{
-     (window.BooplandFeed?.storage??localStorage).setItem(key,JSON.stringify({
+     (window.BooplandFeed?.storage??localProgress).setItem(key,JSON.stringify({
        n,mode:free,muted,draft,works,steps,best,free:freeDraft.p,theme:freeDraft.theme
-     }));persistent=true;
+     }),setting);persistent=true;
    }catch{persistent=false;}
  }
  let sound;
@@ -244,7 +281,7 @@
      b.disabled=placed()===12;$('pieces').append(b);
    }
  }
- function refresh(){
+ function refresh(setting){
    const q=active(),locked=!q||q.lock;
    document.documentElement.style.setProperty('--cloth',B.styles[theme][1]);
    $('chapter').querySelector('b').textContent=free?'✧':String(n+1).padStart(2,'0');
@@ -270,7 +307,7 @@
    label($('free'),t(free?'resume':'free'));
    $('sound').innerHTML=icon(muted?'off':'on');label($('sound'),t(muted?'soundOn':'soundOff'));
    $('sound').setAttribute('aria-pressed',!muted);
-   tray();update();draw();persist();
+   tray();update();draw();persist(setting);
  }
  function draw(){
    if(!canvas.clientWidth||!canvas.clientHeight)return;
@@ -357,9 +394,12 @@
    B.paint(c,{...work,pieces:work.p,slots:{},clean:true,dpi:1});return c;
  }
  function show(type){
+   const el=$('content'),same=modal===type;
+   const focus=same?[...el.querySelectorAll('button')].indexOf(document.activeElement):-1;
+   const scroll=same?el.querySelector('.pages')?.scrollTop||0:0;
    modal=type;
    if(animation){animation=null;update();}
-   const el=$('content');el.replaceChildren();$('modalTitle').textContent=t(type);
+   el.replaceChildren();$('modalTitle').textContent=t(type);
    if(type==='levels'){
      paragraph(t('progress',{x:levels.filter((_,i)=>done(i)).length}),true);
      for(let j=0;j<4;j++){
@@ -407,7 +447,15 @@
      else actions.append(button(t('edit'),closeModal,'primary'));
    }
    if((window.BooplandFeed||!persistent)&&type!=='palette')paragraph(window.BooplandFeed?.saveNote??t('volatile'),true);
-   if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+   const actions=el.querySelector('.actions');
+   const pages=document.createElement('div');pages.className='pages';
+   for(const item of [...el.children])if(item!==actions)pages.append(item);
+   el.prepend(pages);
+   if(!dlg.open)dlg.showModal();
+   dlg.scrollTop=0;pages.scrollTop=scroll;
+   const active=focus>=0?el.querySelectorAll('button')[focus]:null;
+   active?.focus({preventScroll:true});
+   (active||(same?null:pages.querySelector('.here')))?.scrollIntoView({block:'nearest'});
  }
  function pos(e){
    const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];
@@ -503,7 +551,7 @@
  }
  for(const k of ['levels','album','help'])$(k).onclick=()=>show(k);
  $('chapter').onclick=()=>show('levels');
- $('sound').onclick=()=>{muted=!muted;tap();refresh();};
+ $('sound').onclick=()=>{muted=!muted;tap();refresh('muted');};
  $('dismiss').onclick=closeModal;
  dlg.oncancel=e=>{e.preventDefault();closeModal();};
  dlg.onclick=e=>{if(e.target===dlg){
@@ -519,10 +567,10 @@
  slider.onchange=()=>{if(progress===1&&!animation)finish();};
  document.addEventListener('keydown',e=>{
    if(e.key==='Tab')canvas.classList.remove('pointerFocus');
-   if(dlg.open||e.altKey||e.metaKey||e.repeat||drag)return;
+   if(dlg.open||e.altKey||e.repeat||drag)return;
    if(e.target===slider&&['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
    if(e.key===' '&&e.target.closest('a,button'))return;
-   if(e.ctrlKey&&e.key!=='z')return;
+   if((e.ctrlKey||e.metaKey)&&(e.shiftKey||e.key.toLowerCase()!=='z'))return;
    const codes={f:flip,z:undo,r:reset,h:hint,c:clip,v:toggleView,' ':play};
    const key=e.key.toLowerCase();
    if(codes[key]){e.preventDefault();codes[key]();}
@@ -536,13 +584,16 @@
      if(dest!==undefined)move(selected,dest);
    }
  });
- document.addEventListener('visibilitychange',()=>{
+ function visibility(e){
    cancelDrag();lastFrame=performance.now();
-   if(document.hidden){
+   if(document.hidden||e.type==='blur'){
      persist();cancelAnimationFrame(raf);raf=0;
      if(sound?.state==='running')sound.suspend().catch(()=>{});
    }else{draw();request();}
- });
+ }
+ window.addEventListener('blur',visibility);
+ window.addEventListener('focus',visibility);
+ document.addEventListener('visibilitychange',visibility);
  window.addEventListener('pagehide',persist);
  window.addEventListener('pageshow',()=>{lastFrame=performance.now();draw();});
  window.addEventListener('boopland:languagechange',translate);

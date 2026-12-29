@@ -45,6 +45,19 @@ h1 i{transform:rotate(-8deg)}h1{padding:4px 3px}
 .metric strong{font:bold 20px/1.1 "Segoe UI",sans-serif;letter-spacing:1px}
 .metric svg{width:26px;height:32px}
 .metric i{width:36px}
+.meters{container-type:inline-size}
+@container (max-width:310px){
+  #levels{gap:3px;padding-inline:6px;font-size:15px;flex:none}
+  #levels .caret{display:none}
+  #levels svg,.metric svg{width:20px}
+  .metric{gap:3px;min-width:0}
+  .metric i{width:29px}
+  .metric small{font-size:11px;overflow-wrap:anywhere}
+}
+@container (max-width:290px){
+  .meters .metric i,.meters .metric svg{display:none}
+  .meters .metric strong{letter-spacing:0}
+}
 .turn{min-height:64px;border-block:1px dashed var(--line);padding:8px 1px;flex-wrap:wrap;gap:3px}
 #timerLabel{font-size:15px;font-weight:600}
 #waves{gap:4px;flex-wrap:wrap;justify-content:center}
@@ -135,6 +148,9 @@ h1{font-size:clamp(16px,5.4vw,21px);gap:2px}
 main{gap:3px;max-width:900px}
 .play{grid-template-columns:minmax(0,1.6fr) minmax(264px,1fr);gap:9px}
 #desk{padding:0;gap:clamp(5px,2vh,12px);background:none;border:none;box-shadow:none}
+#desk:not([data-status=play]) .turn{flex-wrap:nowrap}
+#desk:not([data-status=play]) #timerLabel{font-size:19px;line-height:1.15;overflow-wrap:anywhere}
+#desk:not([data-status=play]) .turn .sprite{flex:none}
 #notice{min-height:44px}
 #notice p{font-size:14px}
 #levels .caret{display:none}
@@ -158,3 +174,5 @@ dialog[open]:has(.manual){display:flex;flex-direction:column}
 dialog:has(.manual) .strip{flex:none}
 #inside:has(.manual){grid-template-rows:minmax(0,1fr) auto;min-height:0;gap:8px}
 .manual .rule+.rule{margin-top:13px}
+:root:is(:lang(ru),:lang(vi),:lang(tr),:lang(id),:lang(it)){--script:Georgia,"Times New Roman",serif}
+:root:lang(vi) { --script: "Palatino Linotype", "Times New Roman", serif; }

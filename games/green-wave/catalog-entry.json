@@ -37,15 +37,15 @@
     },
     "vi": {
       "title": "Đèn xanh suốt lối",
-      "description": "Thời gian đèn để xe trong cả hai hướng và xe buýt băng qua đường không bao giờ phải dừng lại."
+      "description": "Chạm các đèn để lệch nhịp xanh, cho ô tô đi cả hai chiều và xe buýt băng ngang mà không cần dừng."
     },
     "tr": {
       "title": "Yeşil dalga",
-      "description": "Her iki yönde de arabalar ve caddeyi geçen otobüsler durmak zorunda kalmadan ışıkları zamanlayın."
+      "description": "Trafik ışıklarının zamanını ayarla. İki yöndeki otomobiller ve yolu kesen otobüsler hiç durmadan geçsin."
     },
     "id": {
       "title": "Lampu Hijau",
-      "description": "Waktu lampu sehingga mobil di kedua arah dan bus menyeberangi jalan tidak pernah harus berhenti."
+      "description": "Ketuk lampu lalu lintas untuk mengatur giliran. Biarkan mobil dari dua arah dan bus yang melintas lewat tanpa berhenti."
     },
     "zh-TW": {
       "title": "一路綠燈",
@@ -53,11 +53,11 @@
     },
     "ru": {
       "title": "Зелёная волна",
-      "description": "Время светов так, что автомобили в обоих направлениях и автобусы, пересекающие улицу никогда не должны останавливаться."
+      "description": "Настрой сигналы светофоров так, чтобы встречные машины и пересекающие дорогу автобусы проехали без остановок."
     },
     "it": {
       "title": "Sempre verde",
-      "description": "Tempo i semafori in modo che le auto in entrambe le direzioni e gli autobus che attraversano la strada non devono mai fermarsi."
+      "description": "Regola i tempi dei semafori. Fai passare senza soste le auto nei due sensi e i bus che attraversano la strada."
     }
   }
 }

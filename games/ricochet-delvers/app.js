@@ -9,12 +9,23 @@
     const d=new Date();
     return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
   }
+  const pastDaily = () => state.day && state.day !== today();
   function dailyRecord(day) {
     try {
-      const r=JSON.parse(localStorage.getItem(bestKey));
+      const r=JSON.parse((window.BooplandStorage ?? localStorage).getItem(bestKey));
       if(r?.day===day && Number.isSafeInteger(r.score) && r.score>=0) return r.score;
     } catch {}
     return 0;
+  }
+  function continueRun(previous) {
+    if (storageFailed) return play(previous);
+    const daily = !!previous.day;
+    try {
+      const latest = E.restore(storage.getItem(daily ? dailyKey : SAVE_KEY));
+      if (latest && (daily ? latest.day === today() : !latest.day)) return play(latest);
+    } catch { return play(previous); }
+    if (daily) { dailySave = null; setMode('daily'); }
+    else { saved = null; state = E.createGame(726031); setMode('welcome'); }
   }
   function play(s) {
     modeStack.length=0; state=s; undo=null; input={moveX:0,moveY:0};
@@ -27,6 +38,9 @@
   }
   function showDaily() {
     const date=today(), d=E.createDaily(date);
+    if (!storageFailed) {
+      try { dailySave=E.restore(storage.getItem(dailyKey)); } catch { storageFailed=true; }
+    }
     const old=dailySave?.day===date ? dailySave : null;
     $('modal-title').textContent=t('daily')+' · '+date;
     const journey=el('div',null,'journey');
@@ -40,7 +54,7 @@
     if(old) body.append(el('p',t('chapter',{n:old.wave})+' · '+t('score')+' '+old.journal.score,'muted'));
     actions.append(action(t('close'),closeAuxiliary,'','close'));
     if(old && old.phase!=='victory' && old.phase!=='defeat')
-      actions.append(action(t('continue'),()=>play(old),'primary','daily-continue'));
+      actions.append(action(t('continue'),()=>continueRun(old),'primary','daily-continue'));
     else actions.append(action(t(old?'retry':'start'),()=>play(E.createDaily(date)),'primary','daily-start'));
   }
   function lastRow() { return state.journal.rows.at(-1); }
@@ -69,7 +83,10 @@
       el('p',t('hits',{n:j.hits,b:j.banks,f:state.stats.fusions})+' · '+t('routesWon',{n:j.passes})),
       el('p',t('losses',{a:j.front,b:j.direct,c:j.ink}),'muted'));
     if(state.phase==='defeat') body.append(el('p',t(j.front>j.direct+j.ink?'frontTip':'moveTip'),'lead'));
-    if(state.day) body.append(el('p',t('daily')+' '+state.day+' · '+t('best')+' '+dailyRecord(state.day)));
+    if(state.day) {
+      const label = pastDaily() ? I.t('common.sessionOnly') : t('best')+' '+dailyRecord(state.day);
+      body.append(el('p',t('daily')+' '+state.day+' · '+label));
+    }
     for(const k of E.links(state.base)) body.append(el('p',t(k),'link-note'));
     const ledger=el('div',null,'ledger');
     for(const r of j.rows.slice().reverse()) {
@@ -98,10 +115,12 @@
       },'','undo'));
     body.append(line,el('p',t(r.out+'Desc'),'link-note'));
   }
+  if (!window.BooplandProgress || !window.BooplandBook) return;
+  const storage = window.BooplandBook();
   let dailySave=null,undo=null,storageFailed=false;
-  try { dailySave=E.restore(localStorage.getItem(dailyKey)); } catch {}
+  try { dailySave=E.restore(storage.getItem(dailyKey)); } catch {}
   let saved = null, damagedSave = false;
-  try { const raw = localStorage.getItem(SAVE_KEY); if (raw) { saved = E.restore(raw); if(saved?.day) saved=null; damagedSave = !saved; } } catch { /* Playing remains available. */ }
+  try { const raw = storage.getItem(SAVE_KEY); if (raw) { saved = E.restore(raw); if(saved?.day) saved=null; damagedSave = !saved; } } catch { /* Playing remains available. */ }
   let state = saved || E.createGame(726031), mode = 'welcome';
   const modeStack = [];
   let lastTime = 0, lastSave = 0, hudClock = 0, toastTimer = 0;
@@ -127,12 +146,18 @@
     if (state.phase === 'ready' || mode==='welcome' || modeStack.includes('welcome')) return;
     const raw=E.serialize(state), copy=E.restore(raw);
     if(!copy) {toast(t('unavailable'));return;}
+    if(pastDaily()) {
+      if(notify) toast(I.t('common.sessionOnly'));
+      return;
+    }
     if(state.day) dailySave=copy;
     else saved=copy;
     try {
-      localStorage.setItem(state.day?dailyKey:SAVE_KEY,raw);
+      storage.setItem(state.day?dailyKey:SAVE_KEY,raw);
       if(state.day===today() && state.phase==='victory' && dailyRecord(state.day)<state.journal.score)
-        localStorage.setItem(bestKey,JSON.stringify({day:state.day,score:state.journal.score}));
+        (window.BooplandStorage ?? localStorage).setItem(bestKey,JSON.stringify({day:state.day,score:state.journal.score}));
+      if (storageFailed && $('toast').textContent === t('unavailable')) $('toast').hidden = true;
+      storageFailed=false;
       if(notify) toast(t('saved'));
     } catch { if(notify||!storageFailed) toast(t('unavailable')); storageFailed=true; }
   }
@@ -147,7 +172,9 @@
       const symbol = mode === 'arsenal' || mode === 'forge' ? 'bag' : mode === 'help' ? 'aim' : mode === 'defeat' ? 'foe' : 'tower';
       sheetHeader.replaceChildren(icon(symbol), $('modal-title'));
       body.replaceChildren(); actions.replaceChildren(); body.scrollTop = 0; renderModal();
+      body.focus({ preventScroll: true });
     }
+    if (!mode) { field.focus({ preventScroll: true }); schedule(); }
     lastTime = 0; updateHud();
     if (mode && mode !== 'welcome') renderField(state, false);
   }
@@ -185,7 +212,7 @@
       if (saved) {
         body.append(el('p', t('savedContinue'), 'notice'));
         actions.append(action(t('newSeed'), () => showAuxiliary('replace'), 'secondary', 'new-run'));
-        actions.append(action(t('continue'), () => play(saved), 'primary', 'continue'));
+        actions.append(action(t('continue'), () => continueRun(saved), 'primary', 'continue'));
       } else {
         actions.append(action(t('help'), () => showAuxiliary('help'), 'secondary', 'guide'));
         actions.append(action(t('start'), freshRun, 'primary', 'start'));
@@ -250,9 +277,11 @@
     if (mode === 'welcome' || mode === 'help') { drawGuide(mode === 'welcome'); return; }
     if (mode === 'pause') {
       $('modal-title').textContent = t('pause');
-      body.append(el('p', t('pausedLead'), 'lead'), el('p', resultText(), 'result-stats'), el('p', t('elapsed', { time: timeText() })), el('p', t('seedLabel', { n: state.seed }), 'muted'));
+      if (!pastDaily()) body.append(el('p', t('pausedLead'), 'lead'));
+      body.append(el('p', resultText(), 'result-stats'), el('p', t('elapsed', { time: timeText() })), el('p', t('seedLabel', { n: state.seed }), 'muted'));
       const choices = el('div', null, 'choice-grid');
-      choices.append(action(t('save'), () => save(true), 'secondary', 'save'), action(t('arsenal'), () => showAuxiliary('arsenal'), '', 'arsenal'));
+      if (!pastDaily()) choices.append(action(t('save'), () => save(true), 'secondary', 'save'));
+      choices.append(action(t('arsenal'), () => showAuxiliary('arsenal'), '', 'arsenal'));
       choices.append(action(t('home'),menu,'','home'));
       body.append(choices,el('p',routeText(),'link-note'));recap();
       actions.append(action(t('restart'), () => setMode('restart'), 'secondary', 'restart'), action(t('resume'), activePhase, 'primary', 'resume')); return;
@@ -414,6 +443,8 @@
   $('pause').addEventListener('click', showPause); $('help').addEventListener('click', () => { if (mode === 'help') closeAuxiliary(); else showAuxiliary('help'); });
   $('bag').addEventListener('click', () => showAuxiliary('arsenal'));
   window.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.target.closest?.('input,select,textarea') ||
+        (event.code === 'Space' && event.target.closest?.('button,a'))) return;
     if (!mode && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(event.code)) event.preventDefault();
     if (event.code === 'Escape' && !event.repeat) { if(mode==='restart') setMode('pause'); else if (['help','arsenal','daily','replace'].includes(mode)) closeAuxiliary(); else showPause(); return; }
     if (mode) return; keys.add(event.code);
@@ -426,9 +457,19 @@
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) suspend(); });
   window.addEventListener('pagehide', suspend); window.addEventListener('blur', suspend);
+  window.BooplandDay?.onChange(() => {
+    if (mode === 'daily' || mode === 'pause' && state.day) setMode(mode);
+  });
   window.addEventListener('boopland:languagechange', () => { deckSignature = ''; updateHud(); if (mode) setMode(mode); });
   new ResizeObserver(resize).observe($('field-wrap'));
+  let scheduled = false;
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(frame);
+  }
   function frame(now) {
+    scheduled = false;
     const delta = lastTime ? Math.min((now - lastTime) / 1000, .25) : 0; lastTime = now;
     if (!mode && state.phase === 'battle') {
       const was = state.phase;
@@ -443,9 +484,9 @@
       renderField(state,true,hint);
     }
     if (!mode && now - hudClock > 90) { updateHud(); hudClock = now; }
-    requestAnimationFrame(frame);
+    if (!mode) schedule();
   }
   // Read-only observation supports browser verification without mutating game rules.
   window.RicochetGame = Object.freeze({ snapshot: () => JSON.parse(JSON.stringify(state)), get mode() { return mode; }, saveKey: SAVE_KEY });
-  I.apply(); setMode('welcome'); resize(); requestAnimationFrame(frame);
+  I.apply(); setMode('welcome'); resize();
 })();

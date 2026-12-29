@@ -16,12 +16,12 @@ window.JoyPlay = (() => {
     'Punkte|Rekord|So geht’s|Pause|Neustart|Weiter|Nächste Runde|Rundenbuch|Geschafft!|Noch mal|Ton an|Stumm|Neu starten?|Diese Runde beginnt von vorn. Dein Rekord bleibt.|Wähle eine Runde für ein neues Spiel.|Runde|Alle Sterne gesammelt!',
     'Puntos|Récord|Cómo jugar|Pausa|Repetir|Continuar|Siguiente|Niveles|¡Muy bien!|Otra vez|Activar sonido|Silenciar|¿Reiniciar el nivel?|Perderás esta partida. El récord se conserva.|Elige un nivel para empezar otra partida.|Nivel|¡Todas las estrellas!',
     'Pontos|Recorde|Como jogar|Pausa|Repetir|Continuar|Próxima|Fases|Muito bem!|Tente de novo|Ativar som|Silenciar|Reiniciar a fase?|A partida vai recomeçar. O recorde fica salvo.|Escolha uma fase para começar outra partida.|Fase|Todas as estrelas!',
-    "Điểm|Kỷ lục|Cách chơi|Tạm dừng|Chơi lại|Tiếp tục|Tiếp|Sách sân khấu|Giỏi lắm!|Thử lại|Bật âm|Tắt tiếng|Đánh dấu lại?|Việc chạy hiện tại sẽ được khởi động lại. Kỷ lục của anh vẫn còn.|Chọn một giai đoạn để bắt đầu chạy mới.|Giai đoạn|Tất cả các ngôi sao đã được thu thập!",
-    "Puan|Rekor|Nasıl oynanır|Duraklat|Tekrar oyna|Devam et|İleri|Sahne kitabı|Aferin!|Tekrar dene|Ses açık|Sessize al|Bu sahneyi yeniden başlatalım mı?|Mevcut çalışma yeniden başlatılacak. Kayıtlarınız kalacaktır.|Yeni bir oyun başlatmak için bir safha seçin.|Sahne|Tüm yıldızlar toplandı!",
-    "Skor|Terbaik|Cara bermain|Jeda|Main lagi|Lanjutkan|Lanjut|Buku Stage|Hebat!|Coba lagi|Suara aktif|Bisukan|Memulai kembali tahap ini?|Running saat ini akan di-reset. Rekormu tetap.|Pilih tahap untuk memulai jalankan baru.|Tahap|Semua bintang dikumpulkan!",
+    "Điểm|Kỷ lục|Cách chơi|Tạm dừng|Chơi lại|Tiếp tục|Tiếp|Chọn màn|Giỏi lắm!|Thử lại|Bật âm|Tắt âm|Chơi lại màn này?|Bạn sẽ chơi lại từ đầu màn. Kỷ lục vẫn được giữ.|Chọn một màn để bắt đầu lượt mới và kết thúc lượt này.|Màn|Đã thu thập đủ sao!",
+    "Puan|Rekor|Nasıl oynanır|Duraklat|Tekrar oyna|Devam et|İleri|Bölümler|Aferin!|Tekrar dene|Sesi aç|Sesi kapat|Bölüm baştan başlasın mı?|Bu bölüm başa dönecek. Rekorun korunacak.|Bir bölüm seçtiğinde bu tur biter ve yeni tur başlar.|Bölüm|Tüm yıldızlar senin!",
+    "Skor|Rekor|Cara bermain|Jeda|Main lagi|Lanjutkan|Lanjut|Pilih level|Hebat!|Coba lagi|Nyalakan suara|Matikan suara|Ulangi level ini?|Kamu akan memulai level ini dari awal. Rekormu tetap tersimpan.|Memilih level akan mengakhiri permainan ini dan memulai yang baru.|Level|Semua bintang terkumpul!",
     "得分|本關最佳|怎麼玩|暫停|重玩|繼續|下一關|關卡手冊|收穫滿滿！|再試一次|開聲音|關聲音|重新開始本關？|本局進度將重置，最佳成績會保留。|選一關開始，當前這局會結束。|關卡|全套集齊！",
-    "Счёт|Рекорд|Как играть|Пауза|Ещё раз|Продолжить|Далее|Сценарий|Отлично!|Ещё раз|Звук вкл.|Без звука|Перезапустить этот этап?|Текущий запуск будет сброшен. Ваш рекорд остается.|Выберите этап, чтобы начать новый запуск.|Этап|Все звезды собраны!",
-    "Punti|Record|Come si gioca|Pausa|Rigioca|Riprendi|Avanti|Manuale di livello|Ottimo!|Riprova|Audio attivo|Silenzia|Ricominciare questa fase?|La corsa corrente verrà reimpostata. Il tuo record rimane.|Scegli una tappa per iniziare una nuova corsa.|Fase|Tutte le stelle raccolte!"
+    "Счёт|Рекорд|Как играть|Пауза|Заново|Продолжить|Далее|Уровни|Отлично!|Ещё раз|Включить звук|Выключить звук|Начать уровень заново?|Ты начнёшь уровень сначала. Рекорд сохранится.|При выборе уровня текущая игра закончится и начнётся новая.|Уровень|Все звёзды собраны!",
+    "Punti|Record|Come si gioca|Pausa|Rigioca|Riprendi|Avanti|Livelli|Ottimo!|Riprova|Attiva audio|Disattiva audio|Ricominciare il livello?|Il livello ricomincerà da capo. Il tuo record resterà intatto.|Scegli un livello per terminare questa partita e iniziarne un’altra.|Livello|Hai raccolto tutte le stelle!"
   ];
   function words(rows, skills) {
     const buttons = [
@@ -33,12 +33,12 @@ window.JoyPlay = (() => {
       ['Tagesrunde', 'Höhepunkt', 'Ergebnis'],
       ['Reto diario', 'Mejor momento', 'Resultados'],
       ['Desafio diário', 'Destaque', 'Resultado'],
-      ["Chạy hàng ngày","Đặc trưng","Kết quả"],
-      ["Günlük çalışma","İfade Et","Sonuçlar"],
-      ["Jalankan setiap hari","Menonjolkan","Hasil"],
+      ["Thử thách ngày","Xem lại","Kết quả"],
+      ["Günün görevi","Tekrar izle","Sonuçlar"],
+      ["Tantangan harian","Putar ulang","Hasil"],
       ["每日挑戰","精彩回放","返回成績"],
-      ["Ежедневный пробег","Выделение","Итоги"],
-      ["Corrida giornaliera","Evidenzia","Risultati"]
+      ["Задача дня","Повтор","Итоги"],
+      ["Sfida del giorno","Replay","Risultati"]
     ];
     const keys =
       'score best help pause retry resume next book win again unmute mute confirm warning choose stage complete title stock hint rules'.split(
@@ -54,12 +54,12 @@ window.JoyPlay = (() => {
       ['Sternsticker', 'Neuer Sticker!'],
       ['Pegatinas', '¡Nueva pegatina!'],
       ['Adesivos', 'Novo adesivo!'],
-      ["Đánh dấu sao","Băng ghi mới!"],
-      ["Yıldız etiketleri","Yeni etiket!"],
+      ["Nhãn dán sao","Có nhãn dán mới!"],
+      ["Yıldız çıkartmaları","Yeni çıkartma!"],
       ["Stiker bintang","Stiker baru!"],
       ["集星貼紙","收到新貼紙！"],
-      ["Звездные наклейки","Новый наклейки!"],
-      ["Adesivi di stelle","Nuovo adesivo!"]
+      ["Наклейки за звёзды","Новая наклейка!"],
+      ["Adesivi a stella","Nuovo adesivo!"]
     ];
     rows.forEach((row, i) => {
       const values = (common[i] + '|' + row).split('|');
@@ -217,11 +217,27 @@ window.JoyPlay = (() => {
     }
     body.append(row);
   }
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let reduced = motion.matches;
   const key = 'boopland:' + slug + ':v1';
+  function mergeArcade(next, other) {
+    // Older editions awarded gold at different thresholds.
+    next.inherited = next.inherited.map((gold, i) => gold || (Array.isArray(other.inherited)
+      ? other.inherited[i] === true
+      : !!config.legacyGold && Number.isSafeInteger(other.records?.[i]) && other.records[i] >= config.legacyGold(i)));
+    const a = next.dailyRecord, b = other.dailyRecord;
+    if (Number.isSafeInteger(b?.day) && b.day >= 20000101 && b.day <= today() &&
+        Number.isSafeInteger(b.score) && b.score >= 0 &&
+        (!Number.isSafeInteger(a.day) || b.day > a.day || (b.day === a.day && b.score > a.score))) {
+      next.dailyRecord = b;
+    }
+  }
+  const progress = globalThis.BooplandFeed?.storage ?? globalThis.BooplandProgress?.({
+    scores: { records: 'max' }, merge: mergeArcade
+  });
   let data = {};
   try {
-    data = JSON.parse((globalThis.BooplandFeed?.storage ?? localStorage).getItem(key)) || {};
+    data = JSON.parse((progress ?? localStorage).getItem(key)) || {};
   } catch {}
   const records = Array.from({ length: 12 }, (_, i) =>
     Number.isSafeInteger(data.records?.[i]) ? Math.max(0, data.records[i]) : 0
@@ -235,14 +251,25 @@ window.JoyPlay = (() => {
     const d = new Date();
     return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
   }
-  const dailyBest = (d) => (dailyRecord.day === d ? dailyRecord.score : 0);
+  // A previous day's challenge can be running while another tab plays today.
+  let otherDaily = {};
+  const dailyBest = (d) => Math.max(
+    dailyRecord.day === d ? dailyRecord.score : 0,
+    otherDaily.day === d ? otherDaily.score : 0
+  );
   const best = () => (day ? dailyBest(day) : records[level]);
+  const dailyLabel = () => '☀  ' + t('daily') + '  ·  ' + t('best') + ' ' + dailyBest(today());
+  function refreshDaily() {
+    const entry = $('daily');
+    if (entry) entry.textContent = dailyLabel();
+  }
+  window.BooplandDay?.onChange(refreshDaily);
   function startDaily(date) {
     start(Math.floor(seed(date * 7919)() * 12), date);
   }
-  function save() {
+  function save(setting) {
     try {
-      (globalThis.BooplandFeed?.storage ?? localStorage).setItem(key, JSON.stringify({ records, muted, level: classic, dailyRecord, inherited }));
+      (progress ?? localStorage).setItem(key, JSON.stringify({ records, muted, level: classic, dailyRecord, inherited }), setting);
     } catch {}
   }
   // Bounded, local-only film strip. Reuse canvases and pin just the highest scoring burst.
@@ -365,14 +392,17 @@ window.JoyPlay = (() => {
     return config.goals(i).filter((v) => (n ?? records[i]) >= v).length;
   }
   const stars = (n) => '<span>★</span>'.repeat(n) + '☆'.repeat(3 - n);
+  function markLevel(b, i) {
+    b.innerHTML = i + 1 + '<i>' + stars(count(i)) + '</i>';
+    b.title = t('stage') + ' ' + (i + 1) + ' · ' + t('best') + ' ' + records[i];
+    b.setAttribute('aria-label', b.title);
+  }
   function fillLevels(root) {
     root.replaceChildren();
-    records.forEach((best, i) => {
+    records.forEach((_, i) => {
       const b = document.createElement('button');
-      b.innerHTML = i + 1 + '<i>' + stars(count(i)) + '</i>';
+      markLevel(b, i);
       b.className = !day && level === i ? 'current' : '';
-      b.title = t('stage') + ' ' + (i + 1) + ' · ' + t('best') + ' ' + best;
-      b.setAttribute('aria-label', b.title);
       b.onclick = () => {
         if (!dialog && game.started) {
           modal('book');
@@ -383,6 +413,38 @@ window.JoyPlay = (() => {
       };
       root.append(b);
     });
+  }
+  const resultScore = () => t('score') + '  ' + score + '     ·     ' + t('best') + '  ' + best();
+  const starTotal = (s) => t('stickers') + '  ·  ★ ' + s + ' / 36';
+  function syncScores(event) {
+    if (event.key !== key || !event.newValue) return;
+    let other;
+    try { other = JSON.parse(event.newValue); } catch { return; }
+    if (!other || typeof other !== 'object') return;
+    const merged = { inherited, dailyRecord: otherDaily };
+    mergeArcade(merged, other);
+    otherDaily = merged.dailyRecord;
+    const pages = dialog === 'book' ? $('detail').querySelector('.pages') : null;
+    records.forEach((value, i) => {
+      const points = other.records?.[i];
+      const improved = Number.isSafeInteger(points) && points > value;
+      if (!improved && inherited[i] === merged.inherited[i]) return;
+      if (improved) records[i] = points;
+      inherited[i] = merged.inherited[i];
+      // Keep each button, its focus and the scroll position in the open book.
+      markLevel($('levels').children[i], i);
+      if (pages) markLevel(pages.children[i], i);
+    });
+    if (pages) {
+      const total = nStars();
+      labelValue('starTotal', starTotal(total));
+      $('detail').querySelectorAll('.stickers > div').forEach((slot, i) =>
+        slot.classList.toggle('locked', total < cutoffs[i])
+      );
+      refreshDaily();
+    }
+    if (dialog === 'result') labelValue('resultScore', resultScore());
+    labelValue('best', Math.max(score, best()));
   }
   function labelValue(id, value) {
     const node = $(id);
@@ -430,10 +492,11 @@ window.JoyPlay = (() => {
     if (focusBefore?.isConnected) focusBefore.focus({ preventScroll: true });
     if (audio && !muted && audio.state === 'suspended' && !document.hidden) audio.resume();
     previous = 0;
-    scheduleFrame();
+    invalidate();
   }
   function modal(mode) {
     cancel();
+    stopIdle();
     if (!dialog) focusBefore = document.activeElement;
     dialog = mode;
     $('sheet').dataset.mode = mode;
@@ -475,27 +538,30 @@ window.JoyPlay = (() => {
       if (day) paragraph(t('daily') + ' · ' + String(day).slice(4, 6) + '/' + String(day).slice(6), 'strong');
       const b = paragraph('', 'b');
       b.innerHTML = '<i class="shine">' + stars(k) + '</i>';
-      paragraph(t('score') + '  ' + score + '     ·     ' + t('best') + '  ' + best());
+      paragraph(resultScore()).id = 'resultScore';
       paragraph(t('feat') + '  ' + (game.feat || 0), 'strong').className = 'feat';
       if (newStamp >= 0) {
         paragraph(t('gift'), 'strong');
         stickers(body, s);
       }
       if (!k) paragraph(t('hint'));
-      if (k && !day) button('next', () => start((level + 1) % 12));
+      if (k && !day) {
+        const next = (level + 1) % records.length;
+        button('next', () => start(next));
+        if (next === 0) actions.lastElementChild.textContent = '↻ ' + t('stage') + ' 1';
+      }
       button(k ? 'retry' : 'again', () => start(level, day));
       button('book', () => modal('book'));
       if (clip.length > 1) button('clip', () => modal('clip'));
       if (!day) button('daily', () => startDaily(today()));
     } else if (mode === 'book') {
-      paragraph(t('stickers') + '  ·  ★ ' + s + ' / 36', 'strong');
+      paragraph(starTotal(s), 'strong').id = 'starTotal';
       stickers(body, s);
       fillLevels(paragraph('', 'div'));
       body.lastChild.className = 'pages';
-      const todayId = today(),
-        special = paragraph('☀  ' + t('daily') + '  ·  ' + t('best') + ' ' + dailyBest(todayId), 'button');
+      const special = paragraph(dailyLabel(), 'button');
       special.id = 'daily';
-      special.onclick = () => startDaily(todayId);
+      special.onclick = () => startDaily(today());
       paragraph(t('choose'));
       button(finish === 0 ? 'results' : 'resume', () => (finish === 0 ? modal('result') : resume()));
     } else {
@@ -572,17 +638,35 @@ window.JoyPlay = (() => {
     c.globalAlpha = 1;
   }
   const step = 1 / 120;
-  let scheduled = false;
+  let scheduled = false,
+    blurred = false,
+    idleTimer = 0,
+    paintAt = 0;
   function scheduleFrame() {
-    if (scheduled || document.hidden || (dialog && dialog !== 'clip')) return;
+    if (scheduled || blurred || document.hidden || (dialog && dialog !== 'clip')) return;
     scheduled = true;
     requestAnimationFrame(frame);
   }
+  function stopIdle() {
+    if (idleTimer) {
+      clearTimeout(idleTimer);
+      idleTimer = previous = 0;
+    }
+  }
+  function invalidate() {
+    dirty = true;
+    stopIdle();
+    scheduleFrame();
+  }
   function frame(time) {
     scheduled = false;
-    if (!dialog && !document.hidden) {
+    if (blurred || document.hidden) return;
+    if (!dialog) {
       elapsed += previous ? Math.min(0.08, (time - previous) / 1000) : 0;
-      const redraw = elapsed >= step || dirty || active != null;
+      // Keep moving targets and collisions on the 120 Hz simulation clock.
+      // Only the opening preview is drawn less often on fast displays.
+      const preview = !game.started && active == null;
+      const redraw = dirty || active != null || (elapsed >= step && (!preview || time >= paintAt));
       while (elapsed >= step) {
         clock += step;
         elapsed -= step;
@@ -610,11 +694,20 @@ window.JoyPlay = (() => {
       }
       if (dirty || $('left').textContent !== String(game.left)) hud();
       if (redraw) {
+        paintAt = preview ? time + (game.staticStart ? 42 : 1000 / 60) - 0.5 : 0;
         draw();
         capture();
       }
-    } else if (dialog === 'clip' && !document.hidden) replay(time);
+    } else if (dialog === 'clip') replay(time);
     previous = time;
+    if (!dialog && !game.started && game.staticStart && active == null) {
+      if (reduced) previous = 0;
+      else idleTimer = setTimeout(() => {
+        idleTimer = 0;
+        scheduleFrame();
+      }, 42);
+      return;
+    }
     scheduleFrame();
   }
   function resize() {
@@ -653,6 +746,11 @@ window.JoyPlay = (() => {
     start(globalThis.BooplandFeed?.pick(12) ?? (Number.isInteger(data.level) && data.level >= 0 && data.level < 12 ? data.level : 0));
     refresh();
     window.addEventListener('boopland:languagechange', refresh);
+    if (!globalThis.BooplandFeed) window.addEventListener('storage', syncScores);
+    motion.addEventListener?.('change', () => {
+      reduced = motion.matches;
+      invalidate();
+    });
     $('help').onclick = () => modal('help');
     $('book').onclick = () => modal('book');
     $('pause').onclick = () => modal('pause');
@@ -664,7 +762,7 @@ window.JoyPlay = (() => {
         enable();
         chime(3);
       }
-      save();
+      save('muted');
       refresh();
     };
     canvas.onpointerdown = (e) => {
@@ -674,24 +772,38 @@ window.JoyPlay = (() => {
       active = e.pointerId;
       canvas.setPointerCapture(active);
       game.down?.(...point(e));
+      invalidate();
     };
     canvas.onpointermove = (e) => {
       if (!dialog && finish === null) {
         if (active === e.pointerId) game.move?.(...point(e));
-        else if (active == null && e.pointerType === 'mouse') game.hover?.(...point(e));
+        else if (active == null && e.pointerType === 'mouse' && game.hover) {
+          game.hover(...point(e));
+          invalidate();
+        }
       }
     };
     canvas.onpointerup = (e) => {
       if (active !== e.pointerId) return;
       active = null;
       if (!dialog && finish === null) game.up?.(...point(e));
-      dirty = true;
+      invalidate();
     };
     canvas.onlostpointercapture = canvas.onpointercancel = (e) => {
-      if (active === e.pointerId) cancel();
+      if (active === e.pointerId) {
+        cancel();
+        invalidate();
+      }
     };
     document.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      // A held confirmation key can outlive the results panel and reach the next round.
+      if (e.repeat && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        return;
+      }
       if (e.key === 'Escape') {
+        if (e.repeat) return;
         if (!dialog) modal('pause');
         else if (finish !== 0) resume();
         else if (dialog !== 'result') modal('result');
@@ -704,10 +816,11 @@ window.JoyPlay = (() => {
         if (document.activeElement !== canvas) canvas.focus({ preventScroll: true });
         enable();
         game.key(e.key);
-        dirty = true;
+        invalidate();
       }
     });
     function hidden() {
+      stopIdle();
       cancel();
       previous = 0;
       audio?.suspend();
@@ -720,7 +833,17 @@ window.JoyPlay = (() => {
         scheduleFrame();
       }
     });
+    // A second window can take focus without hiding this one.
+    window.addEventListener('blur', () => {
+      blurred = true;
+      hidden();
+    });
+    window.addEventListener('focus', () => {
+      blurred = false;
+      invalidate();
+    });
     window.addEventListener('pagehide', hidden);
+    window.addEventListener('pageshow', invalidate);
     scheduleFrame();
   }
   function mount(spec) {

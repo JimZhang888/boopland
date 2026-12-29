@@ -9,7 +9,7 @@ const KittenGame = (() => {
   let ephemeral=false;
   function read(){
     let raw;
-    try{raw=(window.BooplandFeed?.storage ?? localStorage).getItem(key)}catch{ephemeral=true}
+    try{raw=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(key)}catch{ephemeral=true}
     let o;
     try{o=JSON.parse(raw)}catch{}
     return {level:valid(o?.level,0,count-1)?o.level:0,free:o?.free===true,
@@ -26,7 +26,8 @@ const KittenGame = (() => {
         const p=prior.records[i];
         if(p&&(!r||p.stars>r.stars||p.stars===r.stars&&p.ticks<r.ticks))save.records[i]=p;
       });
-      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(save));
+      (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key,JSON.stringify(save));
+      ephemeral=false;
     }catch{ephemeral=true}
   }
   let s=Paws.start(window.BooplandFeed?.pick(count) ?? save.level,save.free), finger, aim, sheet='', under='', helpFrom='', message='', until=0;
@@ -66,7 +67,7 @@ const KittenGame = (() => {
   function release(){
     if(finger && board.hasPointerCapture(finger.id))board.releasePointerCapture(finger.id);
     aim=finger=null;
-    dirty=true;
+    dirty=true;wake();
   }
   function reset(level=s.level,free=s.free){
     release();s=Paws.start(level,free);save.level=level;save.free=free;
@@ -116,7 +117,7 @@ const KittenGame = (() => {
   }
   function show(next){
     release();prev=0;sheet=next;
-    if(!sheet){dialog.close();dirty=true;return}
+    if(!sheet){dialog.close();dirty=true;wake();return}
     content();
     if(!dialog.open)dialog.showModal();
     dialog.scrollTop=0;
@@ -157,7 +158,11 @@ const KittenGame = (() => {
   function point(id,dx){
     aim=Paws.aim(s,id,dx);
     if(aim)aim.trace=Paws.preview(s,aim);
-    dirty=true;
+    dirty=true;wake();
+  }
+  function command(...args){
+    if(!s.started)prev=0;
+    Paws.command(s,...args);wake();
   }
   board.onpointerdown=e=>{
     if(!ready||sheet||s.result||finger||!e.isPrimary||e.button!==0||s.cat.jump||s.cat.pose>15)return;
@@ -174,14 +179,14 @@ const KittenGame = (() => {
     release();
     if(sheet||Math.abs(y-v)>170)return;
     const p=Paws.aim(s,target,u-x);
-    if(p||target<0&&Math.hypot(u-x,v-y)<35)Paws.command(s,p,x,y);
+    if(p||target<0&&Math.hypot(u-x,v-y)<35)command(p,x,y);
     else if(target>=0)announce('again');
   };
   board.onpointercancel=board.onlostpointercapture=e=>{if(e.pointerId===finger?.id)release()};
   board.oncontextmenu=e=>e.preventDefault();
   board.onblur=()=>{if(!finger)release()};
   document.addEventListener('keydown',e=>{
-    if(sheet||finger||!ready)return;
+    if(sheet||finger||!ready||e.altKey||e.ctrlKey||e.metaKey)return;
     if(e.key==='Escape'){e.preventDefault();pause();return}
     if(e.target!==board||s.result)return;
     const dir=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
@@ -198,12 +203,12 @@ const KittenGame = (() => {
     }else if(e.key==='Enter'||e.key===' '){
       e.preventDefault();if(e.repeat)return;
       if(!aim)point(list[0].id,0);
-      if(aim)Paws.command(s,aim);
+      if(aim)command(aim);
       release();hud(true);
     }
   });
   function away(){release();if(s.started)pause();prev=0}
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)away()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)away();else wake()});
   document.addEventListener('freeze',away);
   window.addEventListener('pagehide',away);
   window.addEventListener('blur',away);
@@ -217,9 +222,14 @@ const KittenGame = (() => {
     }
     release();
   }
-  let ending=0;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let ending=0,raf=0,idle=0;
+  function wake(){
+    clearTimeout(idle);
+    if(ready&&!raf&&!document.hidden)raf=requestAnimationFrame(frame);
+  }
+  reduced.addEventListener('change',()=>{dirty=true;wake()});
   function frame(ms){
-    requestAnimationFrame(frame);
     // Some browsers suspend animation frames without a visibility event.
     if(prev&&s.started&&!s.result&&!sheet&&ms-prev>700)pause();
     const dt=prev?Math.min(.16,(ms-prev)/1000):0;
@@ -247,9 +257,14 @@ const KittenGame = (() => {
     if(dirty||!sheet&&ms-lastPaint>=(s.started?13:32)){
       Easel.draw(s,aim,now);lastPaint=ms;dirty=false;
     }
+    raf=0;
+    if(sheet||document.hidden)return;
+    if(s.started)wake();
+    else if(!reduced.matches||now<until)idle=setTimeout(wake,32);
+    else prev=0;
   }
   hud(true);
-  const boot=Easel.ready.then(()=>{ready=true;requestAnimationFrame(frame)});
+  const boot=Easel.ready.then(()=>{ready=true;wake()});
   window.BooplandLoader?.waitFor(boot);
   return Object.freeze({snapshot:()=>structuredClone(s)});
 })();

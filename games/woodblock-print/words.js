@@ -402,152 +402,152 @@
   "vi": {
     "title": "Xưởng khắc gỗ",
     "guide": "Hướng dẫn",
-    "gallery": "In tập ảnh",
-    "studio": "In",
-    "proof": "Chứng minh của nghệ sĩ",
-    "sheet": "Dấu vân tay của anh",
-    "board": "In tờ giấy. Kéo hoặc dùng phím mũi tên để di chuyển khối.",
-    "progress": "Ấn tượng",
-    "blocks": "Khối",
+    "gallery": "Bộ tranh",
+    "studio": "Bàn in",
+    "proof": "Bản mẫu",
+    "sheet": "Bản in",
+    "board": "Giấy in. Kéo hoặc dùng phím mũi tên để di chuyển bản khắc.",
+    "progress": "Lớp in",
+    "blocks": "Bản khắc",
     "inks": "Mực",
-    "align": "Đăng ký",
+    "align": "Căn chỉnh",
     "undo": "Hoàn tác",
     "print": "In",
-    "finished": "Đã hoàn thành",
+    "finished": "In xong",
     "retry": "In lại",
-    "next": "In tiếp theo",
+    "next": "Tranh sau",
     "close": "Đóng",
-    "left": "Đẩy sang trái",
-    "up": "Đẩy lên",
-    "down": "Đẩy xuống",
-    "right": "Đẩy sang phải",
-    "ccw": "Bỏ qua một độ",
-    "cw": "Bỏ qua một độ",
+    "left": "Dịch trái",
+    "up": "Dịch lên",
+    "down": "Dịch xuống",
+    "right": "Dịch phải",
+    "ccw": "Xoay trái một độ",
+    "cw": "Xoay phải một độ",
     "pos": "Vị trí",
-    "ang": "Đường cong",
+    "ang": "Góc",
     "seq": "Thứ tự",
     "pigment": "Mực",
-    "jade": "Lá xanh lá cây",
-    "clay": "Red",
-    "soot": "Băng thông",
-    "ochre": "Đen",
-    "lotus": "Hoa sen mùa hè",
-    "fruit": "Cặp đôi",
-    "ferry": "Về nhà trên sông",
-    "window": "Mưa ở Lưới",
-    "tip0": "Kéo khối cho đến khi cả hai cặp chữ thập gặp nhau, sau đó in.",
-    "tip1": "Lá nào biến mất sau quả bơ? Dùng những cạnh đó để chọn thứ tự.",
-    "tip2": "Nhìn nơi mà ngọn đồi gặp mặt trời và con thuyền gặp nước.",
-    "tip3": "Theo đường mưa đến một cái cửa sổ. Lớp nào nằm trên?",
-    "done": "So sánh ấn tượng của anh với chứng cứ, hoặc hủy lớp cuối cùng.",
-    "guide1": "Nghiên cứu bằng chứng và tìm kiếm những hình dạng cắt vào mỗi khối. Nhấn vào bằng chứng để xem kỹ hơn.",
-    "guide2": "Chọn một khối và một mực. Kéo lên tờ giấy, đẩy với mũi tên và quay với mũi tên cong cho đến khi cả hai cặp chữ thập xếp hàng.",
-    "guide3": "Nhấn Print. Mực sau che mực trước. Dùng mỗi khối một lần để đánh giá bản in. Undo nâng ấn tượng cuối cùng lên khỏi tờ giấy.",
-    "keys": "Bàn phím: mũi tên để di chuyển, Q / E để quay, Space để in và Z để hủy bỏ.",
+    "jade": "Xanh lá",
+    "clay": "Đỏ son",
+    "soot": "Đen khói",
+    "ochre": "Nâu đất",
+    "lotus": "Sen đầu hạ",
+    "fruit": "Chim sẻ và hồng",
+    "ferry": "Thuyền về bến liễu",
+    "window": "Mưa bên song cửa",
+    "tip0": "Kéo bản khắc đến khi cả hai cặp dấu chữ thập trùng nhau rồi in.",
+    "tip1": "Xem quả hồng che cành lá nào để chọn thứ tự in.",
+    "tip2": "Chú ý mặt trời sau núi và thân thuyền trên nước.",
+    "tip3": "Quan sát chỗ mưa cắt song cửa để biết lớp nào ở trên.",
+    "done": "So sánh tranh đã in với mẫu. Có thể hoàn tác lớp cuối.",
+    "guide1": "Xem bản mẫu và tách tranh thành các bản khắc đơn sắc. Chạm mẫu để phóng to.",
+    "guide2": "Chọn bản khắc và màu mực rồi kéo bản khắc trên giấy. Dùng mũi tên để chỉnh nhẹ, mũi tên cong để xoay đến khi cả hai cặp dấu chữ thập trùng nhau.",
+    "guide3": "Nhấn “In”. Màu in sau che màu in trước. Mỗi bản chỉ in một lần. Xem điểm sau lớp cuối. Hoàn tác sẽ trả lại bản khắc vừa dùng.",
+    "keys": "Phím mũi tên di chuyển, Q / E xoay, phím cách in, Z hoàn tác.",
     "best": "Tốt nhất {n}/100",
-    "noBest": "Không in",
-    "blockLabel": "Khối {letter}",
-    "zoom": "Phóng to bằng chứng"
+    "noBest": "Chưa in",
+    "blockLabel": "Bản khắc {letter}",
+    "zoom": "Phóng to bản mẫu"
   },
   "tr": {
     "title": "Ahşap baskı",
     "guide": "Kılavuz",
-    "gallery": "Albümü Yazdır",
-    "studio": "Basım masası",
-    "proof": "Sanatçının kanıtı",
-    "sheet": "İzleriniz",
-    "board": "Yazılım. Bloku hareket ettirmek için çek veya ok tuşlarını kullan.",
-    "progress": "İzlenimler",
-    "blocks": "Bloklar",
+    "gallery": "Albüm",
+    "studio": "Baskı masası",
+    "proof": "Örnek",
+    "sheet": "Baskım",
+    "board": "Baskı kâğıdı. Kalıbı sürükleyerek veya ok tuşlarıyla taşı.",
+    "progress": "Baskılar",
+    "blocks": "Kalıplar",
     "inks": "Mürekkep",
-    "align": "Kayıt",
+    "align": "Hizalama",
     "undo": "Geri al",
     "print": "Yazdır",
-    "finished": "Editörlük tamamlandı",
-    "retry": "Tekrar Yazdır",
-    "next": "Bir sonraki baskı",
+    "finished": "Baskı tamam",
+    "retry": "Yeniden bas",
+    "next": "Sonraki",
     "close": "Kapat",
-    "left": "Sola doğru it",
-    "up": "Yükselt",
-    "down": "Aşağıya doğru it",
-    "right": "Sağa doğru it",
-    "ccw": "Bir derece sola dön",
-    "cw": "Bir derece sağa dön",
+    "left": "Sola kaydır",
+    "up": "Yukarı kaydır",
+    "down": "Aşağı kaydır",
+    "right": "Sağa kaydır",
+    "ccw": "Bir derece sola çevir",
+    "cw": "Bir derece sağa çevir",
     "pos": "Konum",
     "ang": "Açı",
-    "seq": "Düzenle",
+    "seq": "Sıra",
     "pigment": "Mürekkep",
-    "jade": "Yaprak yeşil",
-    "clay": "Gül madder",
-    "soot": "Pine karbon",
-    "ochre": "Ocher",
-    "lotus": "Erken Yaz Lotus",
-    "fruit": "Parşömenler ve Persimmons",
-    "ferry": "Nehir üzerinde eve doğru",
-    "window": "Yağmur",
-    "tip0": "Bloku her iki haç çifti de birbirine ulaşana kadar çek, sonra bas.",
-    "tip1": "Hangi yapraklar kavunların arkasında kaybolur? Bu kenarları sırayı seçmek için kullan.",
-    "tip2": "Dağların güneşe kavuştuğu ve geminin suyuna kavuştuğuna bak.",
-    "tip3": "Yağmur çizgisini takip ederek pencere barına ulaş. Hangi katman üstte?",
-    "done": "İzlenimlerinizi kanıtla karşılaştırın ya da son katmanı geri alın.",
-    "guide1": "Kanıtları incele ve her blokta kesilmiş olan şekilleri ara. Daha yakından bakmak için kanıtlara dokun.",
-    "guide2": "Bir blok ve mürekkep seç. Yazılarınızı çekin, oklarla itmeye çalışın ve iki haç çifti bir araya gelinceye kadar eğri oklarla dönün.",
-    "guide3": "Basın bastır. Daha sonraki mürekkep önceki mürekkebi örter. Her bloku bir kez kullanarak editöre puan ver. Geri al, son baskıya geri dön.",
-    "keys": "Oklarla hareket et, Q / E ile döndür, Boşluk ile baskı yap, Z ile geri al.",
+    "jade": "Yaprak yeşili",
+    "clay": "Kök kırmızısı",
+    "soot": "İs siyahı",
+    "ochre": "Aşıboyası",
+    "lotus": "Yaz nilüferi",
+    "fruit": "Serçeler ve hurma",
+    "ferry": "Söğütlere dönüş",
+    "window": "Pencerede yağmur",
+    "tip0": "Kalıbı iki artı çifti de çakışana kadar sürükle ve bas.",
+    "tip1": "Hurmaların örttüğü yapraklara bakarak baskı sırasını seç.",
+    "tip2": "Dağın ardındaki güneşe ve sudaki kayığa dikkat et.",
+    "tip3": "Yağmurun pencereyle kesiştiği yerde hangi katın üstte olduğuna bak.",
+    "done": "Baskını örnekle karşılaştır. Son katı geri alabilirsin.",
+    "guide1": "Örneğe bak ve resmi tek renkli kalıplara ayır. Büyütmek için örneğe dokun.",
+    "guide2": "Kalıp ve mürekkep seçip kalıbı kâğıtta sürükle. İki artı çifti de çakışana kadar oklarla ince ayar yap, kavisli oklarla döndür.",
+    "guide3": "“Yazdır”a dokun. Sonraki renk öncekinin üstünü örter. Her kalıbı bir kez bas. Son katın ardından puan görünür. Geri almak son kalıbı iade eder.",
+    "keys": "Oklarla taşı, Q / E ile döndür, Boşluk ile bas, Z ile geri al.",
     "best": "En iyi {n}/100",
-    "noBest": "Basılmamış",
-    "blockLabel": "Blok {letter}",
-    "zoom": "Kanıtı büyüt"
+    "noBest": "Henüz basılmadı",
+    "blockLabel": "Kalıp {letter}",
+    "zoom": "Örneği büyüt"
   },
   "id": {
     "title": "Cetak Kayu",
     "guide": "Panduan",
-    "gallery": "Cetak album",
-    "studio": "Pencetakan",
-    "proof": "Bukti seniman",
-    "sheet": "Cetakanmu",
-    "board": "Cetak lembar. Seret atau gunakan tombol panah untuk memindahkan blok.",
-    "progress": "Kesan",
+    "gallery": "Album",
+    "studio": "Meja cetak",
+    "proof": "Contoh",
+    "sheet": "Cetakan",
+    "board": "Kertas cetak. Geser blok atau gunakan tombol panah.",
+    "progress": "Lapisan",
     "blocks": "Blok",
     "inks": "Tinta",
-    "align": "Pendaftaran",
+    "align": "Perataan",
     "undo": "Urung",
     "print": "Cetak",
-    "finished": "Edisi selesai",
-    "retry": "Cetak lagi",
-    "next": "Cetak berikutnya",
+    "finished": "Cetakan selesai",
+    "retry": "Cetak ulang",
+    "next": "Berikutnya",
     "close": "Tutup",
-    "left": "Tumbuk ke kiri",
-    "up": "Tolak ke atas",
-    "down": "Turunkan",
-    "right": "Tumbuk kanan",
+    "left": "Geser kiri",
+    "up": "Geser ke atas",
+    "down": "Geser ke bawah",
+    "right": "Geser kanan",
     "ccw": "Putar satu derajat ke kiri",
     "cw": "Putar satu derajat ke kanan",
     "pos": "Posisi",
     "ang": "Sudut",
-    "seq": "Versi",
+    "seq": "Urutan",
     "pigment": "Tinta",
-    "jade": "Daun hijau",
-    "clay": "Carnation",
-    "soot": "Dahan pinus",
-    "ochre": "Ocher",
-    "lotus": "Lotus Musim Panas Awal",
-    "fruit": "Kacang-kacangan",
-    "ferry": "Pulang ke sungai",
-    "window": "Hujan di Lattice",
-    "tip0": "Seret blok sampai kedua pasangan salib bertemu, lalu cetak.",
-    "tip1": "Daun mana yang menghilang di belakang persimmon? Gunakan tepi-tepi itu untuk memilih urutan.",
-    "tip2": "Lihat di mana bukit bertemu matahari dan kapal bertemu air.",
-    "tip3": "Ikuti garis hujan ke bar jendela. Lapisan mana yang ada di atas?",
-    "done": "Bandingkan kesanmu dengan buktinya, atau hapus lapisan terakhir.",
-    "guide1": "Pelajari bukti dan cari bentuk yang dipotong pada setiap blok. Tekan bukti untuk melihat lebih dekat.",
-    "guide2": "Pilih blok dan tinta. Seret pada lembaranmu, tekan dengan panah dan putar dengan panah melengkung sampai kedua pasangan salib berbaris.",
-    "guide3": "Tekan print. Tinta kemudian menutupi tinta sebelumnya. Gunakan setiap blok sekali untuk mencetak edisi. Undo mengangkat cetakan terakhir kembali dari lembar.",
-    "keys": "Keyboard: panah untuk bergerak, Q / E untuk berputar, Space untuk mencetak dan Z untuk membatalkan.",
+    "jade": "Hijau daun",
+    "clay": "Merah mawar",
+    "soot": "Hitam jelaga",
+    "ochre": "Oker",
+    "lotus": "Teratai awal musim panas",
+    "fruit": "Pipit dan kesemek",
+    "ferry": "Pulang ke tepi sungai",
+    "window": "Hujan di jendela",
+    "tip0": "Geser blok sampai kedua pasang tanda silang berimpit, lalu cetak.",
+    "tip1": "Lihat daun yang tertutup kesemek untuk memilih urutan cetak.",
+    "tip2": "Perhatikan matahari di balik bukit dan perahu di air.",
+    "tip3": "Lihat pertemuan garis hujan dan bingkai jendela untuk menentukan lapisan atas.",
+    "done": "Bandingkan cetakan dengan contoh. Lapisan terakhir bisa diurungkan.",
+    "guide1": "Amati contoh dan pisahkan gambar menjadi blok satu warna. Ketuk contoh untuk memperbesar.",
+    "guide2": "Pilih blok dan tinta, lalu geser blok di atas kertas. Gunakan panah untuk menggeser sedikit dan panah melengkung untuk memutar hingga kedua pasang tanda silang berimpit.",
+    "guide3": "Ketuk “Cetak”. Warna baru menutupi warna sebelumnya. Cetak tiap blok sekali. Skor muncul setelah lapisan terakhir. Urungkan untuk mengambil kembali blok terakhir.",
+    "keys": "Panah untuk bergerak, Q / E memutar, spasi mencetak, Z mengurungkan.",
     "best": "Terbaik {n}/100",
-    "noBest": "Tidak dicetak",
+    "noBest": "Belum dicetak",
     "blockLabel": "Blok {letter}",
-    "zoom": "Memperbesar bukti"
+    "zoom": "Perbesar contoh"
   },
   "zh-TW": {
     "title": "木版套色",
@@ -605,184 +605,184 @@
     "gallery": "Альбом",
     "studio": "Печатный стол",
     "proof": "Образец",
-    "sheet": "Ваш оттиск",
-    "board": "Распечатать лист. Перетащите или используйте клавиши со стрелками, чтобы переместить блок.",
+    "sheet": "Оттиск",
+    "board": "Лист для печати. Двигайте доску пальцем, мышью или стрелками.",
     "progress": "Оттиски",
-    "blocks": "Блоки",
+    "blocks": "Доски",
     "inks": "Чернила",
     "align": "Совмещение",
     "undo": "Отмена",
     "print": "Печать",
-    "finished": "Издание завершено",
-    "retry": "Печать снова",
-    "next": "Следующая печать",
+    "finished": "Оттиск готов",
+    "retry": "Повторить",
+    "next": "Далее",
     "close": "Закрыть",
-    "left": "Наклон левой руки",
-    "up": "Нудж-ап",
-    "down": "Нуддинг-доун",
-    "right": "Направо",
-    "ccw": "Поворот на один градус влево",
-    "cw": "Поворот на один градус вправо",
+    "left": "Сдвинуть влево",
+    "up": "Сдвинуть вверх",
+    "down": "Сдвинуть вниз",
+    "right": "Сдвинуть вправо",
+    "ccw": "На градус влево",
+    "cw": "На градус вправо",
     "pos": "Позиция",
     "ang": "Угол",
     "seq": "Порядок",
     "pigment": "Чернила",
     "jade": "Зелёный",
-    "clay": "Розовый дрозд",
-    "soot": "Сосна сажевая",
+    "clay": "Кармин",
+    "soot": "Сажа",
     "ochre": "Охра",
-    "lotus": "Ранний летний лотос",
-    "fruit": "Воробьи и персики",
-    "ferry": "Домой по реке",
-    "window": "Дождь на решётке",
-    "tip0": "Сдвиньте доску, чтобы совместить обе пары крестиков, затем сделайте оттиск.",
-    "tip1": "Какие листья исчезают за персиками? Используйте эти края, чтобы выбрать порядок.",
-    "tip2": "Посмотрите, где холмы встречают солнце и лодка встречает воду.",
-    "tip3": "Следуйте линии дождя до оконного проема. Какой слой находится сверху?",
-    "done": "Сравните свое впечатление с доказательством или отмените последний слой.",
-    "guide1": "Изучите доказательство и посмотрите на формы, вырезанные в каждом блоке. Нажмите доказательство для более подробного изучения.",
-    "guide2": "Выберите блок и чернила. Перетаскивайте на листе, двигайте стрелками и поворачивайте стрелками, пока обе пары крестов не выстроятся в ряд.",
-    "guide3": "Нажмите Печать. Позднее чернила покрывают раньше чернила. Используйте каждый блок один раз, чтобы набрать балл. Отмена поднимает последнее отпечатание обратно с листа.",
-    "keys": "Клавиатура: стрелки для перемещения, Q / E, чтобы повернуть, пробел для печати и Z, чтобы отменить.",
+    "lotus": "Летний лотос",
+    "fruit": "Воробьи и хурма",
+    "ferry": "Лодка у ив",
+    "window": "Дождь за окном",
+    "tip0": "Совместите обе пары крестиков и сделайте оттиск.",
+    "tip1": "Посмотрите, какие листья закрывает хурма, и выберите порядок печати.",
+    "tip2": "Обратите внимание на закат за горой и корпус лодки на воде.",
+    "tip3": "По пересечению струй дождя и оконной рамы определите верхний слой.",
+    "done": "Сравните работу с образцом. Последний оттиск можно отменить.",
+    "guide1": "Изучите образец и разделите картину на одноцветные доски. Нажмите на образец для увеличения.",
+    "guide2": "Выберите доску и краску. Перетащите доску по листу. Прямыми стрелками сдвигайте, изогнутыми поворачивайте, пока не совпадут обе пары крестиков.",
+    "guide3": "Нажмите «Печать». Новая краска перекрывает предыдущую. Отпечатайте каждую доску один раз. После последней увидите оценку. Отмена вернёт последнюю доску.",
+    "keys": "Стрелки — сдвиг, Q / E — поворот, пробел — печать, Z — отмена.",
     "best": "Лучший {n}/100",
-    "noBest": "Неопубликованный",
-    "blockLabel": "Блок {letter}",
-    "zoom": "Увеличить доказательство"
+    "noBest": "Ещё нет оттиска",
+    "blockLabel": "Доска {letter}",
+    "zoom": "Увеличить образец"
   },
   "it": {
     "title": "Stampe su legno",
     "guide": "Guida",
-    "gallery": "Stampa album di foto",
+    "gallery": "Album",
     "studio": "Banco di stampa",
-    "proof": "Foglio di prova",
-    "sheet": "La tua stampa",
-    "board": "Stampa il foglio. Trascinare o utilizzare i tasti freccia per spostare il blocco.",
-    "progress": "Impressioni",
-    "blocks": "Blocchi",
+    "proof": "Modello",
+    "sheet": "Stampa",
+    "board": "Foglio di stampa. Trascina la matrice o usa le frecce per spostarla.",
+    "progress": "Passaggi",
+    "blocks": "Matrici",
     "inks": "Inchiostri",
-    "align": "Registrazione",
+    "align": "Allineamento",
     "undo": "Annulla",
     "print": "Stampa",
-    "finished": "Edizione completa",
-    "retry": "Stampare di nuovo",
-    "next": "Prossima stampa",
+    "finished": "Stampa pronta",
+    "retry": "Ristampa",
+    "next": "Successiva",
     "close": "Chiudi",
-    "left": "Nudge a sinistra",
-    "up": "Spingi su",
-    "down": "Spingi giù",
-    "right": "Nudge a destra",
-    "ccw": "Girare un grado a sinistra",
-    "cw": "Girare un grado a destra",
+    "left": "Sposta a sinistra",
+    "up": "Sposta in alto",
+    "down": "Sposta in basso",
+    "right": "Sposta a destra",
+    "ccw": "Ruota di un grado a sinistra",
+    "cw": "Ruota di un grado a destra",
     "pos": "Posizione",
     "ang": "Angolo",
     "seq": "Ordine",
     "pigment": "Inchiostro",
-    "jade": "Foglia verde",
-    "clay": "Rosa madder",
-    "soot": "Fuliggine di pino",
-    "ochre": "Ocre",
-    "lotus": "Loto di inizio estate",
-    "fruit": "Passeri & cachi",
-    "ferry": "Sul fiume",
-    "window": "Pioggia al Grigliato",
-    "tip0": "Trascinare il blocco fino a quando entrambe le coppie di croci si incontrano, quindi stampare.",
-    "tip1": "Quali foglie scompaiono dietro i cachi? Usare quei bordi per scegliere l'ordine.",
-    "tip2": "Guarda dove le colline incontrano il sole e la barca incontra l'acqua.",
-    "tip3": "Seguire una linea di pioggia a una barra della finestra. Quale strato si trova in cima?",
-    "done": "Confronta la tua impressione con la prova o annulla l'ultimo livello.",
-    "guide1": "Studia la prova e cerca le forme tagliate in ogni blocco. Tocca la prova per uno sguardo più da vicino.",
-    "guide2": "Scegli un blocco e un inchiostro. Trascina sul foglio, spingi con le frecce e gira con le frecce curve finché entrambe le coppie di croci si allineano.",
-    "guide3": "Premere il pulsante Stampa. L'inchiostro successivo copre l'inchiostro precedente. Usa ogni blocco una volta per segnare l'edizione. Annulla consente di rimuovere l'ultima impressione dal foglio.",
-    "keys": "Tastiera: frecce per spostare, Q / E per girare, Spazio per stampare e Z per annullare.",
+    "jade": "Verde foglia",
+    "clay": "Robbia",
+    "soot": "Nero fumo",
+    "ochre": "Ocra",
+    "lotus": "Loto estivo",
+    "fruit": "Passeri e cachi",
+    "ferry": "Ritorno ai salici",
+    "window": "Pioggia alla finestra",
+    "tip0": "Trascina la matrice finché coincidono entrambe le coppie di croci, poi stampa.",
+    "tip1": "Guarda quali foglie coprono i cachi per scegliere l’ordine di stampa.",
+    "tip2": "Osserva il sole dietro i monti e la barca sull’acqua.",
+    "tip3": "Guarda dove la pioggia incrocia la grata per capire quale strato sta sopra.",
+    "done": "Confronta la stampa con il modello. Puoi annullare l’ultimo strato.",
+    "guide1": "Osserva il modello e dividi la scena in matrici di un solo colore. Tocca il modello per ingrandirlo.",
+    "guide2": "Scegli matrice e inchiostro, poi trascina la matrice sulla carta. Usa le frecce per i piccoli spostamenti e quelle curve per ruotare fino a far coincidere entrambe le coppie di croci.",
+    "guide3": "Premi «Stampa». Ogni colore copre quello precedente. Stampa ogni matrice una volta. Dopo l’ultima vedrai il punteggio. Annulla per recuperare l’ultima matrice.",
+    "keys": "Frecce per spostare, Q / E per ruotare, spazio per stampare, Z per annullare.",
     "best": "Il migliore {n}/100",
-    "noBest": "Non stampato",
-    "blockLabel": "Blocco {letter}",
-    "zoom": "Ingrandisci la prova"
+    "noBest": "Mai stampato",
+    "blockLabel": "Matrice {letter}",
+    "zoom": "Ingrandisci il modello"
   }
 };
 const extra=`
-theme0|江南旧景|Riverside|水郷|강마을|Rives|Flussufer|Ribera|À beira do rio|Hình ảnh cũ|Oldukça eski|Sungai Yangtze|江南舊景|Риверсайд|Riverside, CA
-theme1|碧水游踪|Underwater|水の中|물속|Sous l’eau|Unter Wasser|Bajo el agua|Sob as águas|Dưới nước|Su altında|Dibawah air|碧水遊蹤|Подводный мир|Sotto l'acqua
+theme0|江南旧景|Riverside|水郷|강마을|Rives|Flussufer|Ribera|À beira do rio|Giang Nam xưa|Eski Jiangnan|Jiangnan dahulu|江南舊景|Старый Цзяннань|Antico Jiangnan
+theme1|碧水游踪|Underwater|水の中|물속|Sous l’eau|Unter Wasser|Bajo el agua|Sob as águas|Dưới nước|Su altında|Di bawah air|碧水遊蹤|Под водой|Sott’acqua
 theme2|庭院小客|Garden guests|庭の客|정원 손님|Au jardin|Gartengäste|En el jardín|No jardim|Khách của vườn|Bahçe misafirleri|Tamu taman|庭院小客|Гости сада|Ospiti del giardino
-theme3|手作光影|Light & craft|手仕事と光|빛과 공예|Arts et lumière|Licht und Form|Luz y artesanía|Luz e arte|Nhẹ nhàng và tinh tế|Işık ve el sanatları|Bayangan buatan tangan|手作光影|Легкий и ремесленный|Luce & artigianato
-theme4|山海行记|Journeys|旅の記憶|여행|Voyages|Unterwegs|Viajes|Viagens|Đường đi|Yolculuk|Gunung dan Laut|山海行記|Путешествия|Viaggi
-theme5|四时飞羽|Wings|翼の四季|날갯짓|À tire-d’aile|Flügelschlag|Alas|Asas|Cánh|Kanat|Sayap|四時飛羽|Крылья|Ali
-koi|荷间双鲤|Koi in the reeds|二匹の鯉|잉어 한 쌍|Deux carpes|Zwei Koi|Dos carpas|Duas carpas|Koi trong cây rơm|Koi, çalıların içinde|Koi di rumput|荷間雙鯉|Кой в тростнике|Koi nelle canne
+theme3|手作光影|Light & craft|手仕事と光|빛과 공예|Arts et lumière|Licht und Form|Luz y artesanía|Luz e arte|Nắng qua đồ thủ công|El emeği ve ışık|Cahaya kerajinan|手作光影|Свет и ремесло|Luce e artigianato
+theme4|山海行记|Journeys|旅の記憶|여행|Voyages|Unterwegs|Viajes|Viagens|Non nước|Dağlar ve deniz|Gunung dan laut|山海行記|Горы и море|Monti e mare
+theme5|四时飞羽|Wings|翼の四季|날갯짓|À tire-d’aile|Flügelschlag|Alas|Asas|Cánh chim bốn mùa|Dört mevsim kuşlar|Burung empat musim|四時飛羽|Птицы четырёх сезонов|Ali delle stagioni
+koi|荷间双鲤|Koi in the reeds|二匹の鯉|잉어 한 쌍|Deux carpes|Zwei Koi|Dos carpas|Duas carpas|Cá chép giữa sen|Nilüfer ve sazan|Koi di antara teratai|荷間雙鯉|Карпы среди лотосов|Carpe tra i loti
 turtle|海龟逐浪|Sea turtle|海亀の旅|바다거북|Tortue marine|Meeresschildkröte|Tortuga marina|Tartaruga|Rùa biển|Deniz kaplumbağası|Kura-kura laut|海龜逐浪|Морская черепаха|Tartaruga di mare
 whale|鲸歌落日|Whale at dusk|夕暮れの鯨|노을과 고래|Baleine du soir|Wal im Abendrot|Ballena al sol|Baleia ao sol|Cá voi lúc hoàng hôn|Alacakaranlıkta balina|Paus di senja|鯨歌落日|Кит в сумерках|Balena al tramonto
-jelly|水母流光|Jellyfish glow|光るクラゲ|빛나는 해파리|Méduse de feu|Leuchtqualle|Medusa de luz|Água-viva|Sứa sáng|Deniz anası ışık saçıyor|Ubur-ubur bersinar|水母流光|Свет медуз|Bagliore della medusa
-rabbit|萝卜与兔|Carrot thief|兎と人参|토끼와 당근|Lapin gourmand|Möhrendieb|Conejo glotón|Coelho guloso|Trộm cà rốt|Havuç hırsızı|Pencuri wortel|蘿蔔與兔|Морковный вор|Ladro di carote
+jelly|水母流光|Jellyfish glow|光るクラゲ|빛나는 해파리|Méduse de feu|Leuchtqualle|Medusa de luz|Água-viva|Sứa phát sáng|Işıltılı denizanası|Ubur-ubur bercahaya|水母流光|Сияние медуз|Meduse luminose
+rabbit|萝卜与兔|Carrot thief|兎と人参|토끼와 당근|Lapin gourmand|Möhrendieb|Conejo glotón|Coelho guloso|Thỏ và cà rốt|Tavşan ve havuç|Kelinci dan wortel|蘿蔔與兔|Кролик и морковь|Coniglio e carota
 cat|狸奴扑蝶|Cat and butterfly|猫と蝶|고양이와 나비|Chat et papillon|Katzenpfote|Gato y mariposa|Gato e borboleta|Mèo và bướm|Kedi ve kelebek|Kucing dan kupu-kupu|狸奴撲蝶|Кот и бабочка|Gatto e farfalla
-fox|月下小狐|Moon fox|月夜の狐|달빛 여우|Renard de lune|Mondfuchs|Zorro lunar|Raposa ao luar|Cáo Mặt Trăng|Ay tilkisi|Rakun Bulan|月下小狐|Лунная лисица|Volpe della luna
-hedgehog|刺猬拾果|Autumn hedgehog|秋のハリネズミ|가을 고슴도치|Petit hérisson|Herbstigel|Erizo de otoño|Ouriço de outono|Đuôi ngựa mùa thu|Sonbahar keseli sıçan|Hedgehog Picker|刺蝟拾果|Осенний ёж|Riccio di autunno
+fox|月下小狐|Moon fox|月夜の狐|달빛 여우|Renard de lune|Mondfuchs|Zorro lunar|Raposa ao luar|Cáo dưới trăng|Ayda tilki|Rubah di bawah bulan|月下小狐|Лиса под луной|Volpe al chiaro di luna
+hedgehog|刺猬拾果|Autumn hedgehog|秋のハリネズミ|가을 고슴도치|Petit hérisson|Herbstigel|Erizo de otoño|Ouriço de outono|Nhím nhặt quả|Meyve toplayan kirpi|Landak memetik buah|刺蝟拾果|Ёж собирает плоды|Riccio e frutta
 tea|一壶春|Spring tea|春のお茶|봄차|Thé de printemps|Frühlingstee|Té de primavera|Chá de primavera|Trà xuân|Bahar çayı|Teh musim semi|一壺春|Весенний чай|Tè di primavera
-lantern|上元灯火|Lantern night|灯籠の夜|등불의 밤|Lampions|Lampionfest|Farolillos|Lanternas|Đêm đèn lồng|Fener gecesi|Lantern malam|上元燈火|Ночь фонарей|Lanterna di notte
-chime|风铃入夏|Wind chime|夏の風鈴|여름 풍경|Carillon d’été|Windspiel|Campanilla|Sino de vento|Gió thổi|Rüzgar çanları|Musim panas|風鈴入夏|Ветряная колокольня|Carillon del vento
-fan|扇底千山|Folding fan|山の扇|산수 부채|Éventail|Fächer|Abanico|Leque|Quạt gập|Katlanabilir fan|Kipas yang melipat|扇底千山|Складной вентилятор|Ventilatore pieghevole
+lantern|上元灯火|Lantern night|灯籠の夜|등불의 밤|Lampions|Lampionfest|Farolillos|Lanternas|Đêm đèn lồng|Fener gecesi|Malam lentera|上元燈火|Ночь фонарей|Notte di lanterne
+chime|风铃入夏|Wind chime|夏の風鈴|여름 풍경|Carillon d’été|Windspiel|Campanilla|Sino de vento|Chuông gió đầu hạ|Yaz çanı|Lonceng angin|風鈴入夏|Музыка ветра|Campane a vento
+fan|扇底千山|Folding fan|山の扇|산수 부채|Éventail|Fächer|Abanico|Leque|Non ngàn trên quạt|Yelpazede dağlar|Gunung di kipas|扇底千山|Горы на веере|Monti sul ventaglio
 rail|山麓小火车|Mountain train|山の汽車|산악 열차|Petit train|Bergbahn|Tren de montaña|Trem da serra|Xe lửa núi|Dağ treni|Kereta gunung|山麓小火車|Горный поезд|Treno di montagna
 balloon|乘风|Balloon ride|気球の旅|열기구|Montgolfière|Ballonfahrt|En globo|De balão|Đi khí cầu|Balon yolculuğu|Perjalanan balon|乘風|Полёт на воздушном шаре|Giro in mongolfiera
-light|灯塔守望|Lighthouse|岬の灯台|등대|Le phare|Leuchtturm|El faro|Farol|Đài hải đăng|Fener|Penjaga lampu neon|燈塔守望|Маяк|Faro
-bike|单车花篮|Flower basket|花の自転車|꽃 자전거|Vélo fleuri|Blumenrad|Bici en flor|Bicicleta em flor|Bộ hoa|Çiçek sepeti|Basket bunga|單車花籃|Цветочная корзина|Cesto di fiori
-crane|丹顶映霞|Sunset crane|夕鶴|석양의 학|Grue au soleil|Abendkranich|Grulla al sol|Grou ao sol|Sâu mặt trời|Günbatımı tırmanıcısı|Dandelion|丹頂映霞|Закатный жук|Gru del tramonto
-owl|林间夜巡|Night owl|夜の梟|밤의 부엉이|Hibou de nuit|Nachteule|Búho nocturno|Coruja|Cú đêm|Gece baykuşu|Burung burung malam|林間夜巡|Ночная сова|Gufo della notte
-dive|翠鸟入水|Kingfisher|翡翠の狩り|물총새|Martin-pêcheur|Eisvogel|Martín pescador|Martim-pescador|Cá sấu|Kuş|Burung|翠鳥入水|Золотая рыбка|Marlin
-swallow|春燕归檐|Swallows return|帰る燕|돌아온 제비|Hirondelles|Heimkehr|Golondrinas|Andorinhas|Điên cuồng trở lại|Kuğuların dönüşü|Telur kembali|春燕歸簷|Возвращение ласточек|Le rondini tornano
-lake|湖蓝|Lagoon|浅葱|청록|Lagon|Türkis|Laguna|Lagoa|Đảo|Göl mavisi|Lake Blue|湖藍|Лагуна|Laguna
-blue|靛青|Indigo|藍|남색|Indigo|Indigo|Añil|Índigo|Đen|İndigo|Indigo|靛青|Индиго|Indaco
-plum|梅紫|Plum|梅紫|자두|Prune|Pflaume|Ciruela|Ameixa|Tiểu thư|Mevsimlik|Purple|梅紫|Слива|Prugna
-gold|藤黄|Amber|藤黄|등황|Ambre|Gold|Ámbar|Âmbar|Đào Hồng|Fuji-Yama|Fu Yun|藤黃|Янтарь|Ambra
-copy|临摹|Study|模写|모사|Étude|Studie|Estudio|Estudo|Nghiên cứu|Çalış|Belajar|臨摹|Исследование|Studio
-trial|记色挑战|Memory|記憶刷り|기억 도전|Mémoire|Merkspiel|Memoria|Memória|Bộ nhớ|Bellek|Memori|記色挑戰|Память|Memoria
+light|灯塔守望|Lighthouse|岬の灯台|등대|Le phare|Leuchtturm|El faro|Farol|Hải đăng|Deniz feneri|Mercusuar|燈塔守望|Маяк|Faro
+bike|单车花篮|Flower basket|花の自転車|꽃 자전거|Vélo fleuri|Blumenrad|Bici en flor|Bicicleta em flor|Giỏ hoa xe đạp|Bisiklet sepeti|Keranjang bunga sepeda|單車花籃|Велосипед с цветами|Fiori in bicicletta
+crane|丹顶映霞|Sunset crane|夕鶴|석양의 학|Grue au soleil|Abendkranich|Grulla al sol|Grou ao sol|Sếu đầu đỏ|Kızıl taçlı turna|Jenjang mahkota merah|丹頂映霞|Журавль на закате|Gru al tramonto
+owl|林间夜巡|Night owl|夜の梟|밤의 부엉이|Hibou de nuit|Nachteule|Búho nocturno|Coruja|Cú tuần đêm|Gece baykuşu|Burung hantu malam|林間夜巡|Ночной дозор совы|Gufo di guardia
+dive|翠鸟入水|Kingfisher|翡翠の狩り|물총새|Martin-pêcheur|Eisvogel|Martín pescador|Martim-pescador|Bói cá lao xuống|Dalan yalıçapkını|Raja-udang menyelam|翠鳥入水|Нырок зимородка|Tuffo del martin pescatore
+swallow|春燕归檐|Swallows return|帰る燕|돌아온 제비|Hirondelles|Heimkehr|Golondrinas|Andorinhas|Én về dưới mái|Kırlangıçların dönüşü|Layang-layang pulang|春燕歸簷|Ласточки вернулись|Ritorno delle rondini
+lake|湖蓝|Lagoon|浅葱|청록|Lagon|Türkis|Laguna|Lagoa|Xanh hồ|Göl mavisi|Biru danau|湖藍|Лагуна|Laguna
+blue|靛青|Indigo|藍|남색|Indigo|Indigo|Añil|Índigo|Chàm|Çivit|Nila|靛青|Индиго|Indaco
+plum|梅紫|Plum|梅紫|자두|Prune|Pflaume|Ciruela|Ameixa|Tím mận|Mürdüm|Ungu plum|梅紫|Слива|Prugna
+gold|藤黄|Amber|藤黄|등황|Ambre|Gold|Ámbar|Âmbar|Hổ phách|Kehribar|Ambar|藤黃|Янтарь|Ambra
+copy|临摹|Study|模写|모사|Étude|Studie|Estudio|Estudo|Chép mẫu|Kopyala|Salin|臨摹|Копия|Copia
+trial|记色挑战|Memory|記憶刷り|기억 도전|Mémoire|Merkspiel|Memoria|Memória|Trí nhớ|Hafıza|Ingatan|記色挑戰|Память|Memoria
 free|自由创作|Create|自由制作|창작|Création|Freidruck|Crear|Criar|Tạo|Yarat|Buat|自由創作|Создать|Crea
 pause|暂停|Pause|一休み|일시 정지|Pause|Pause|Pausa|Pausa|Tạm dừng|Duraklat|Jeda|暫停|Пауза|Pausa
 resume|继续|Resume|続ける|계속|Reprendre|Weiter|Seguir|Continuar|Tiếp tục|Devam et|Lanjutkan|繼續|Продолжить|Riprendi
-album|我的收藏|My prints|お気に入り|내 작품|Mes tirages|Sammlung|Mis obras|Minhas obras|Dấu vân tay của tôi|Parmak izim|Sidik jariku|我的收藏|Мои отпечатки|Le mie stampe
-collect|收藏|Keep|保存|보관|Garder|Sammeln|Guardar|Guardar|Giữ|Sakla|Simpan|收藏|Оставить|Tieni
-collected|已收藏|Kept|保存済み|보관됨|Conservé|Gesammelt|Guardado|Salvo|Được rồi|Aldım|Ditahan|已收藏|Кеп|Mantenuto
-mix|调墨|Mix|調色|혼합|Mélange|Mischen|Mezcla|Mistura|Trộn|Karıştır|Tinta|調墨|Смешать|Miscela
-mid|交界|Blend point|境目|경계|Transition|Übergang|Transición|Transição|Điểm pha trộn|Karışım noktası|Titik campuran|交界|Температура смешивания|Punto di miscelazione
-ink|起色|Start|始め|시작|Début|Anfang|Inicio|Início|Bắt đầu|Başla|Mulai|起色|Начать|Inizia
-to|末色|End|終わり|끝|Fin|Ende|Fin|Fim|Kết thúc|Son|Akhir|末色|Конец|Fine
-thin|薄印|Light|薄刷り|옅게|Voile|Lasur|Veladura|Leve|Ánh sáng|Işık|Cepat|薄印|Свет|Luce
-flat|单色|Solid|単色|단색|Uni|Einfarbig|Liso|Uma cor|Đơn|Sıcak|Monokrom|單色|Твердое тело|Monocromatico
+album|我的收藏|My prints|お気に入り|내 작품|Mes tirages|Sammlung|Mis obras|Minhas obras|Tranh của tôi|Baskılarım|Cetakanku|我的收藏|Мои работы|Le mie stampe
+collect|收藏|Keep|保存|보관|Garder|Sammeln|Guardar|Guardar|Lưu|Sakla|Simpan|收藏|В альбом|Salva
+collected|已收藏|Kept|保存済み|보관됨|Conservé|Gesammelt|Guardado|Salvo|Đã lưu|Saklandı|Tersimpan|已收藏|В альбоме|Salvata
+mix|调墨|Mix|調色|혼합|Mélange|Mischen|Mezcla|Mistura|Pha mực|Karıştır|Campur|調墨|Смешать|Mescola
+mid|交界|Blend point|境目|경계|Transition|Übergang|Transición|Transição|Điểm chuyển|Geçiş yeri|Titik padu|交界|Переход|Sfumatura
+ink|起色|Start|始め|시작|Début|Anfang|Inicio|Início|Màu đầu|İlk renk|Warna awal|起色|Начало|Inizio
+to|末色|End|終わり|끝|Fin|Ende|Fin|Fim|Màu cuối|Son renk|Warna akhir|末色|Конец|Fine
+thin|薄印|Light|薄刷り|옅게|Voile|Lasur|Veladura|Leve|In mỏng|İnce baskı|Tipis|薄印|Тонкий слой|Velatura
+flat|单色|Solid|単色|단색|Uni|Einfarbig|Liso|Uma cor|Đơn sắc|Tek renk|Satu warna|單色|Один цвет|Tinta unita
 swap|互换|Swap|入れ替え|교환|Permuter|Tauschen|Invertir|Inverter|Đổi|Değiştir|Tukar|互換|Обмен|Scambia
-apply|确定|Apply|決定|확인|Valider|OK|Aceptar|Confirmar|Ứng dụng|Uygula|Terapkan|確定|Применить|Applica
-preview|点任一版，看到这一步的印样。|Tap a block to see the proof up to that step.|版を押すと、その段階の見本が見られます。|목판을 눌러 그 단계까지의 견본을 보세요.|Touchez un bois pour voir cette étape.|Tippe auf eine Platte für die Vorschau bis zu diesem Schritt.|Toca un bloque para ver la prueba hasta ese paso.|Toque em uma matriz para ver a prova até esse passo.|Nhấn vào một khối để xem chứng minh cho đến bước đó.|Bu adım için kanıtları görmek için bir bloka dokun.|Tekan blok untuk melihat bukti sampai langkah itu.|點任一版，看到這一步的印樣。|Нажмите на блок, чтобы увидеть доказательство до этого шага.|Tocca un blocco per vedere la prova fino a quel passaggio.
-recipe|印序与配方|Order & inks|順番と色|순서와 잉크|Ordre et encres|Folge und Farben|Orden y tintas|Ordem e tintas|Thứ tự & mực|& Mürekkep sıralaması|Perintah & tinta|印序與配方|Заказ & чернил|Ordina & inchiostri
-peek|再看一次|Peek once|もう一度|한 번 더|Revoir|Nachsehen|Ver otra vez|Rever|Nhìn kìa|Bir kere bak|Peek sekali|再看一次|Загляни один раз|Peek una volta
-blind|墨稿|Outline|下絵|밑그림|Esquisse|Skizze|Boceto|Esboço|Đường nét|Çerçeve|Sketsa|墨稿|Общий обзор|Contorni
-carve|刻版|Carve|彫る|새기기|Graver|Schnitzen|Tallar|Gravar|Đồ thị|Kardeşim|Ukir|刻版|Карве|Incisione
-cut|刻去|Gouge|削る|깎기|Creuser|Kerben|Vaciar|Escavar|Đường|Kazı|Cut it out|刻去|Гуж|Gole
-pen|绘制|Draw|描く|그리기|Tracer|Zeichnen|Dibujar|Desenhar|Vẽ đường|Çizgi çiz|Tarik garis|繪製|Провести линию|Traccia una linea
-drawer|木版匣|Blocks|版木箱|목판함|Bois|Druckstöcke|Bloques|Matrizes|Khối|Bloklar|Blok|木版匣|Блоки|Blocchi
-choose|选版|Pick|選ぶ|선택|Choisir|Wahl|Elegir|Escolher|Chọn|Seç|Pilih|選版|Пик|Scegli
-motifs|小印与空白版|Stamps & blank block|模様と白紙|도장과 빈 판|Motifs et bois vierge|Motive und leere Platte|Sellos y bloque en blanco|Selos e matriz em branco|Đánh dấu & khối trống|Damgalar & boş blok|Stamps & blok kosong|小印與空白版|Марки и бланк|Francobolli & blocchi in bianco
-smaller|缩小|Shrink|縮小|축소|Réduire|Kleiner|Reducir|Reduzir|Thu nhỏ|Kıs|Kurangi|縮小|Уменьшение|Riduci
-larger|放大|Enlarge|拡大|확대|Agrandir|Größer|Ampliar|Ampliar|Phóng to|Büyükleştir|Besarkan|放大|Увеличить|Ingrandisci
+apply|确定|Apply|決定|확인|Valider|OK|Aceptar|Confirmar|Áp dụng|Uygula|Terapkan|確定|Применить|Applica
+preview|点任一版，看到这一步的印样。|Tap a block to see the proof up to that step.|版を押すと、その段階の見本が見られます。|목판을 눌러 그 단계까지의 견본을 보세요.|Touchez un bois pour voir cette étape.|Tippe auf eine Platte für die Vorschau bis zu diesem Schritt.|Toca un bloque para ver la prueba hasta ese paso.|Toque em uma matriz para ver a prova até esse passo.|Chạm một bản khắc để xem mẫu ở bước đó.|O aşamanın baskısını görmek için kalıba dokun.|Ketuk blok untuk melihat cetakan pada tahap itu.|點任一版，看到這一步的印樣。|Нажмите на доску, чтобы увидеть оттиск на этом шаге.|Tocca una matrice per vedere la stampa di quel passaggio.
+recipe|印序与配方|Order & inks|順番と色|순서와 잉크|Ordre et encres|Folge und Farben|Orden y tintas|Ordem e tintas|Thứ tự và mực|Sıra ve renkler|Urutan dan tinta|印序與配方|Порядок и краски|Ordine e inchiostri
+peek|再看一次|Peek once|もう一度|한 번 더|Revoir|Nachsehen|Ver otra vez|Rever|Xem lại một lần|Bir kez bak|Intip sekali|再看一次|Один взгляд|Un’occhiata
+blind|墨稿|Outline|下絵|밑그림|Esquisse|Skizze|Boceto|Esboço|Nét viền|Taslak|Sketsa|墨稿|Контур|Contorni
+carve|刻版|Carve|彫る|새기기|Graver|Schnitzen|Tallar|Gravar|Khắc bản|Oyma|Ukir|刻版|Резьба|Incidi
+cut|刻去|Gouge|削る|깎기|Creuser|Kerben|Vaciar|Escavar|Khắc bỏ|Oy|Pahat|刻去|Вырезать|Incidi
+pen|绘制|Draw|描く|그리기|Tracer|Zeichnen|Dibujar|Desenhar|Vẽ|Çiz|Gambar|繪製|Рисовать|Disegna
+drawer|木版匣|Blocks|版木箱|목판함|Bois|Druckstöcke|Bloques|Matrizes|Hộp bản khắc|Kalıplar|Kotak blok|木版匣|Доски|Matrici
+choose|选版|Pick|選ぶ|선택|Choisir|Wahl|Elegir|Escolher|Chọn bản|Kalıp seç|Pilih blok|選版|Выбрать|Scegli
+motifs|小印与空白版|Stamps & blank block|模様と白紙|도장과 빈 판|Motifs et bois vierge|Motive und leere Platte|Sellos y bloque en blanco|Selos e matriz em branco|Con dấu và bản trống|Damgalar ve boş kalıp|Cap dan blok kosong|小印與空白版|Штампы и чистая доска|Timbri e matrice vuota
+smaller|缩小|Shrink|縮小|축소|Réduire|Kleiner|Reducir|Reduzir|Thu nhỏ|Küçült|Perkecil|縮小|Уменьшить|Riduci
+larger|放大|Enlarge|拡大|확대|Agrandir|Größer|Ampliar|Ampliar|Phóng to|Büyüt|Perbesar|放大|Увеличить|Ingrandisci
 flip|镜像|Mirror|反転|반전|Miroir|Spiegeln|Reflejar|Espelhar|Gương|Ayna|Cermin|映象|Зеркало|Specchio
 remove|移除|Remove|削除|삭제|Retirer|Entfernen|Eliminar|Remover|Xoá|Sil|Buang|移除|Удалить|Rimuovi
-remix|再创作|Remix|アレンジ|재창작|Recréer|Bearbeiten|Recrear|Recriar|Đổi bộ|Karıştır|Acak lagi|再創作|Новый набор|Cambia set
-saved|已保存印制进度。|Your print is saved.|進み具合を保存しました。|진행 상황이 저장됐어요.|Progression enregistrée.|Fortschritt gespeichert.|Progreso guardado.|Progresso salvo.|Dấu vân tay của anh đã được lưu.|Parmak izini kaydettik.|Sidik jarimu sudah tersimpan.|已儲存印製進度。|Ваш оттиск сохранена.|La stampa è salvata.
-session|无法保存，仅本次有效，请导出 PNG。|Storage unavailable. Export a PNG before leaving.|保存できません。閉じる前に PNG を出力してください。|저장할 수 없어요. 나가기 전에 PNG로 내보내세요.|Stockage indisponible. Exportez le PNG avant de partir.|Kein Speicher. Vor dem Verlassen als PNG sichern.|Sin almacenamiento. Exporta un PNG antes de salir.|Sem armazenamento. Exporte o PNG antes de sair.|Không thể lưu. Xuất một PNG trước khi rời.|Kayıt yapılamıyor. Çıkmadan önce bir PNG ihraç et.|Tidak dapat menyimpan. Eksport PNG sebelum keluar.|無法儲存，僅本次有效，請匯出 PNG。|Не удалось сохранить. Экспорт PNG перед уходом.|Salvataggio non disponibile. Esporta un PNG prima di uscire.
-deleteAsk|从收藏移除这张印画？|Remove this print from your collection?|この作品を削除しますか？|이 작품을 삭제할까요?|Retirer ce tirage de la collection ?|Diesen Druck entfernen?|¿Eliminar esta obra de tu colección?|Remover esta obra da coleção?|Bỏ cái này ra khỏi bộ sưu tập của anh?|Bu baskı koleksiyonundan kaldırılsın mı?|Buang cetakan ini dari koleksimu?|從收藏移除這張印畫？|Удалить эту печать из вашей коллекции?|Rimuovi questa stampa dalla tua collezione?
-resetAsk|替换当前草稿？已收藏的作品会保留。|Replace the draft? Your collection stays intact.|下書きを上書きしますか？保存した作品は残ります。|초안을 바꿀까요? 보관한 작품은 남아요.|Remplacer le brouillon ? Les tirages conservés restent intacts.|Entwurf ersetzen? Die Sammlung bleibt erhalten.|¿Reemplazar el borrador? Se conserva la colección.|Substituir o rascunho? A coleção será mantida.|Thay thế đội ngũ? Bộ sưu tập của anh vẫn còn nguyên vẹn.|Tasarım değiştirmek mi? Koleksiyonun bozulmadan kalır.|Mengganti draft? Koleksimu tetap utuh.|替換當前草稿？已收藏的作品會保留。|Заменить проект? Ваша коллекция остается нетронутой.|Sostituire il progetto? La tua collezione rimane intatta.
-empty|印成后点「收藏」，就能在这里回看或再创作。|Keep a finished print to view or remix it here.|完成した作品を保存すると、ここで鑑賞やアレンジができます。|완성작을 보관하면 여기서 보고 다시 만들 수 있어요.|Gardez un tirage pour le revoir ou le retravailler ici.|Sammle fertige Drucke zum Ansehen und Bearbeiten.|Guarda una obra para verla o recrearla aquí.|Guarde uma obra para revê-la ou recriá-la aqui.|Giữ bản in hoàn thành để xem hoặc phối lại ở đây.|Burada görüntülemek veya yeniden düzenlemek için bitmiş bir baskı tut.|Simpan cetak selesai untuk melihat atau remix di sini.|印成後點「收藏」，就能在這裡回看或再創作。|Сохраните готовую печать, чтобы просмотреть или ремиксировать ее здесь.|Mantenere una stampa finita per visualizzare o remix qui.
-full|收藏已满，移除一张后再收藏。|Collection full. Remove a print first.|空きがありません。先に一枚削除してください。|보관함이 가득 찼어요. 한 장을 삭제하세요.|Collection pleine. Retirez un tirage.|Sammlung voll. Entferne einen Druck.|Colección llena. Elimina una obra.|Coleção cheia. Remova uma obra.|Tất cả. Để tôi lấy dấu vân tay trước.|Koleksiyon dolu. Önce parmak izini çıkar.|Koleksi penuh. Buang cetakannya dulu.|收藏已滿，移除一張後再收藏。|Коллекция полная. Сначала удалите отпечаток.|Collezione completa. Rimuovere prima una stampa.
-failed|导出失败，请重试。|Export failed. Try again.|出力できません。再試行してください。|내보내기에 실패했어요. 다시 시도하세요.|Échec de l’export. Réessayez.|Export fehlgeschlagen. Erneut versuchen.|Error de exportación. Reintenta.|Erro ao exportar. Tente de novo.|Xuất khẩu thất bại. Thử lại đi.|İhracat başarısız oldu. Tekrar deneyelim.|Ekspor gagal. Coba lagi.|匯出失敗，請重試。|Экспорт не удался. Попробуй еще раз.|L'esportazione non è riuscita. Riprova.
-cutLimit|每版最多 32 笔。|32 strokes per block.|一版につき32画まで。|목판당 최대 32획.|32 traits par bois.|32 Striche je Platte.|32 trazos por bloque.|32 traços por matriz.|32 cú đánh mỗi khối.|Blok başına 32 vuruş.|32 pukulan per blok.|每版最多 32 筆。|32 удара в блоке.|32 colpi per blocco.
-inspect|点样张看配方。拖版对齐两组十字。|Tap the proof for inks. Drag to match both crosses.|見本で色を確認。二組の十字を合わせよう。|견본을 눌러 색을 보고 십자를 맞추세요.|Touchez le témoin pour les encres. Alignez les croix.|Vorlage für Farben antippen. Kreuze ausrichten.|Toca la prueba para ver tintas. Alinea las cruces.|Toque na prova para ver tintas. Alinhe as cruzes.|Đánh vào chứng minh để lấy mực. Kéo để kết hợp hai chữ thập.|Mürekkep için kanıtla dokun. İki haçla eşleşen bir şekilde çekin.|Ketuk bukti untuk tinta. Seret untuk cocokkan kedua salib.|點樣張看配方。拖版對齊兩組十字。|Нажмите доказательство для чернил. Перетащите, чтобы соответствовать оба креста.|Toccare la prova per gli inchiostri. Trascinare per abbinare entrambe le croci.
-blendTip|点样张看渐变方向，再调墨。|Check the proof for gradients, then mix.|見本でぼかしの向きを見て調色。|견본에서 그라데이션 방향을 확인하세요.|Touchez le témoin pour voir les dégradés.|Vorlage antippen, Verlauf prüfen und mischen.|Toca la prueba para ver los degradados.|Toque na prova para ver os degradês.|Kiểm tra chứng minh cho gradient, sau đó trộn.|Değerlendirmeyi gradiyentler için kontrol edin, sonra karıştırın.|Periksa bukti gradien, lalu campurkan.|點樣張看漸變方向，再調墨。|Проверьте доказательство для градиентов, затем смешайте.|Controllare la prova per gradienti, quindi mescolare.
-thinTip|点样张查配方。调墨时可选薄印。|Tap proof for inks. Mix also offers a light wash.|見本で色を確認。調色で薄刷りも選べます。|견본에서 색을 보고 혼합에서 농도를 고르세요.|Touchez le témoin. Mélange propose aussi le voile.|Vorlage prüfen. Lasur findest du im Farbmischer.|Toca la prueba. Mezcla incluye veladura.|Toque na prova. Mistura inclui a opção leve.|Để kiểm tra mực. Mix cũng cung cấp một tẩy rửa nhẹ.|Mürekkep için dokunma testi. Mix ayrıca hafif bir yıkama da sunmaktadır.|Tap bukti untuk tinta. Mix juga menawarkan cucian ringan.|點樣張查配方。調墨時可選薄印。|Доказательство крана для чернил. Mix также предлагает легкий убор.|Prova di rubinetto per gli inchiostri. Mix offre anche un lavaggio leggero.
-remember|点样张记住配方，首印后褪色。|Tap proof to study it. Color fades after one print.|見本をタップ。最初の一刷りで色が消えます。|견본을 누르세요. 첫 인쇄 후 색이 사라져요.|Touchez le témoin avant que le premier passage ne l’efface.|Vorlage antippen. Nach dem ersten Druck verblassen die Farben.|Toca la prueba. El color se va tras la primera capa.|Toque na prova. A cor some após a primeira camada.|Nhấn vào chứng minh để nghiên cứu nó. Màu sẽ biến mất sau một lần in.|Araştırmak için kanıt'a dokun. Renk bir baskıdan sonra soyulur.|Tekan bukti untuk mempelajarinya. Warnanya pudar setelah satu cetak.|點樣張記住配方，首印後褪色。|Нажмите доказательство, чтобы изучить его. Цвет исчезает после одной печати.|Toccare la prova per studiare. Colore sbiadisce dopo una stampa.
-recall|凭记忆套色，点墨稿可再看一次。|Print from memory. Tap the outline for one peek.|記憶で刷ろう。下絵を一度だけ確認できます。|기억해서 찍으세요. 밑그림을 한 번 더 볼 수 있어요.|De mémoire ! Touchez le croquis pour un rappel.|Aus dem Gedächtnis drucken. Ein Blick bleibt.|De memoria. Toca el boceto para mirar una vez.|Use a memória. Toque no esboço para rever uma vez.|In từ bộ nhớ. Nhấn vào đường viền để xem.|Bellekten yazdır. Bir göz atmak için çizgiye dokun.|Cetak dari memori. Tekan garis untuk melihatnya.|憑記憶套色，點墨稿可再看一次。|Печать из памяти. Нажмите контур для одного взгляда.|Stampa dalla memoria. Toccare il contorno per uno sguardo.
-lastLook|下一印后，样张将再次褪色。|The next impression hides the colors again.|次の一刷りで色が消えます。|다음 인쇄 후 색이 사라져요.|Les couleurs disparaîtront au prochain passage.|Nach dem nächsten Druck verblassen die Farben.|La próxima capa oculta los colores.|A próxima camada esconde as cores.|Ấn tượng tiếp theo lại che đậy màu sắc.|Bir sonraki izlenim renkleri tekrar gizler.|Kesan berikutnya menyembunyikan warna-warna lagi.|下一印後，樣張將再次褪色。|Следующее впечатление снова скрывает цвета.|La prossima impressione nasconde di nuovo i colori.
-review|点样张复盘|Tap proof to review|見本で確認|견본으로 확인|Comparer au témoin|Vorlage prüfen|Revisa la prueba|Confira a prova|Nhấn vào để xem xét|Görüşmek için kanıtla dokun|Tap bukti untuk meninjau|點樣張覆盤|Нажмите доказательство для просмотра|Toccare la prova per rivedere
-freeTip|点左版刻绘，拖动右图，逐层落印。|Carve on the left. Drag on the right and print.|左で彫り、右で動かして刷ろう。|왼쪽에서 새기고 오른쪽에서 옮겨 찍으세요.|Gravez à gauche. Déplacez et imprimez à droite.|Links schnitzen, rechts ziehen und drucken.|Talla a la izquierda. Mueve e imprime a la derecha.|Grave à esquerda. Arraste e imprima à direita.|Cắt bên trái. Kéo sang phải và in.|Sola dön. Sağa çek ve bas.|Pahat di kiri. Seret ke kanan dan cetak.|點左版刻繪，拖曳右圖，逐層落印。|Карв слева. Перетащите по правой стороне и печать.|Carve sulla sinistra. Trascinare a destra e stampare.
-saveTip|收藏后可再创作，点 PNG 导出。|Keep to remix later, or export as PNG.|保存して再編集、または PNG で出力。|보관해 다시 만들거나 PNG로 내보내세요.|Gardez pour retravailler ou exportez en PNG.|Sammeln und bearbeiten oder als PNG sichern.|Guarda para recrear o exporta en PNG.|Guarde para recriar ou exporte em PNG.|Giữ để phối lại sau, hoặc xuất thành PNG.|Daha sonra remix için tut, ya da PNG olarak ihraç et.|Simpan untuk remix nanti, atau ekspor sebagai PNG.|收藏後可再創作，點 PNG 匯出。|Сохраните для ремикса позже или экспортируйте в формате PNG.|Mantenere per remix più tardi, o esportare come PNG.
-blendHelp|点样张看版序和配方。在调墨中选起色、末色、渐变方向和交界。薄印能透出底色。|Tap the proof for the order and ink recipes. Mix two colors, choose the gradient direction and blend point. Light lets earlier layers show through.|見本で刷り順と色を確認。調色で二色、方向、境目を選びます。薄刷りで下の色が透けます。|견본을 눌러 순서와 색을 확인하세요. 혼합에서 두 색과 방향, 경계를 고르세요. 옅게 찍으면 아래 색이 비쳐요.|Touchez le témoin pour l’ordre et les encres. Réglez deux couleurs, le sens et la transition. Le voile laisse transparaître le fond.|Tippe auf die Vorlage für die Druckfolge. Mische zwei Farben mit Richtung und Übergang. Eine Lasur lässt die unteren Farben durchscheinen.|Toca la prueba para ver el orden y las tintas. Elige dos colores, dirección y transición. La veladura deja ver el fondo.|Toque na prova para ver ordem e tintas. Escolha duas cores, direção e transição. A opção leve revela o fundo.|Nhấn vào chứng minh để đặt hàng và công thức mực. Trộn hai màu, chọn hướng gradient và điểm pha trộn. Ánh sáng cho phép các lớp trước đó được hiển thị.|Siparişi ve mürekkep tarifini kanıtla. İki renk karıştır, gradient yönünü ve karıştırma noktasını seçin. Işık, önceki katmanların görünmesine izin verir.|Tekan bukti untuk pesanan dan resep tinta. Campurkan dua warna, pilih arah gradien dan titik campuran. Cahaya membuat lapisan sebelumnya terlihat.|點樣張看版序和配方。在調墨中選起色、末色、漸變方向和交界。薄印能透出底色。|Нажмите доказательство для заказа и чернил рецепты. Смешайте два цвета, выберите направление градиента и точку смешивания. Свет позволяет просмотреть предыдущие слои.|Toccare la prova per l'ordine e le ricette di inchiostro. Mescolare due colori, scegliere la direzione del gradiente e punto di fusione. La luce lascia trasparire gli strati precedenti.
-scoreHelp|位置 35、角度 15、版序 20、用色 30。临摹允许偏移 2 格、偏转 1°。长按箭头连续微调。|Position 35, angle 15, order 20, ink 30. Studies allow 2 units and 1° of error. Hold arrows to repeat.|位置35、角度15、順番20、色30。模写はずれ2、角度1°まで許容。矢印長押しで連続移動。|위치 35, 각도 15, 순서 20, 색 30점. 모사는 2칸과 1° 오차까지 허용해요. 화살표를 길게 누르면 계속 움직여요.|Position 35, angle 15, ordre 20, encre 30. Tolérance de 2 unités et 1° en étude. Maintenez les flèches pour répéter.|Position 35, Winkel 15, Folge 20, Farbe 30. Studien erlauben 2 Einheiten und 1° Abweichung. Pfeile für mehrere Schritte halten.|Posición 35, ángulo 15, orden 20, tinta 30. El estudio admite 2 unidades y 1° de error. Mantén las flechas para repetir.|Posição 35, ângulo 15, ordem 20, tinta 30. O estudo aceita erro de 2 unidades e 1°. Segure as setas para repetir.|Vị trí 35, góc 15, tốc độ 20, mực 30. Các nghiên cứu cho phép 2 đơn vị và 1 độ sai số. Nhấn mũi tên để lặp lại.|Konum 35, açı 15, düzen 20, mürekkep 30. Çalışmalar 2 birim ve 1° hataya izin verir. Tekrarlamak için okları tutarak.|Posisi 35, sudut 15, urutan 20, tinta 30. Studi memungkinkan 2 unit dan 1 ° kesalahan. Tahan panah untuk mengulangi.|位置 35、角度 15、版序 20、用色 30。臨摹允許偏移 2 格、偏轉 1°。長按箭頭連續微調。|Позиция 35, угол 15, порядок 20, чернила 30. Исследования допускают 2 единицы и 1° ошибки. Держите стрелки, чтобы повторить.|Posizione 35, angolo 15, ordine 20, inchiostro 30. Gli studi permettono 2 unità e 1° di errore. Tenere premuto frecce per ripetere.
-freeHelp|自由创作可跨作品选版，点左版绘制或刻去。最多叠印 16 层。印成时只保留已落印的层。|Create with blocks from any print. Tap the left block to draw or cut. Finish keeps only printed layers, up to 16.|自由制作は全作品から版を選べます。左で描く・削る。刷った層だけ最大16層を残します。|창작에서는 모든 작품에서 목판을 고를 수 있어요. 왼쪽에서 그리거나 깎으세요. 찍은 층만 최대 16개 남아요.|En création, choisissez tout bois. À gauche, tracez ou creusez. Seules les couches imprimées sont gardées, jusqu’à 16.|Wähle beim Freidruck beliebige Platten. Links zeichnen oder kerben. Nur gedruckte Schichten bleiben, höchstens 16.|Combina bloques de cualquier obra. Toca el izquierdo para dibujar o tallar. Solo se guardan las capas impresas, hasta 16.|Use matrizes de qualquer obra. Toque à esquerda para desenhar ou escavar. Só ficam as camadas impressas, até 16.|Tạo với các khối từ bất kỳ in nào. Nhấn vào khối bên trái để vẽ hoặc cắt. Finish chỉ giữ các lớp in, lên đến 16.|Herhangi bir baskıdan bloklarla oluşturun. Sol bloka dokunarak çizin veya kesin. Finish sadece baskı katmanlarını tutar, 16'ya kadar.|Buat dengan blok dari cetak apapun. Tekan blok kiri untuk menggambar atau memotong. Finish hanya menyimpan lapisan yang dicetak, hingga 16.|自由創作可跨作品選版，點左版繪製或刻去。最多疊印 16 層。印成時只保留已落印的層。|Создайте с блоками из любой печати. Нажмите левый блок, чтобы нарисовать или вырезать. Финиш держит только печатные слои, до 16.|Crea con blocchi da qualsiasi stampa. Toccare il blocco di sinistra per disegnare o tagliare. Finitura mantiene solo gli strati stampati, fino a 16.
-challengeHelp|换一套配色，记住版序和用墨。首印后可再看一次彩样，下一印后隐藏。挑战需精确对位，不能撤销。|A new palette. Memorize the order and inks. After the first impression, peek once until your next print. Exact alignment, no undo.|配色が変わります。順番と色を覚えましょう。最初の一刷り後、一度だけ次の印刷まで色が見られます。ずれと取り消しは不可。|새 색과 순서를 기억하세요. 첫 인쇄 후 한 번만 다음 인쇄까지 색을 볼 수 있어요. 정확히 맞추세요. 되돌리기는 없어요.|Nouvelle palette. Mémorisez l’ordre et les encres. Après la première couche, un seul rappel jusqu’au passage suivant. Repérage exact, sans annulation.|Neue Farben. Merke dir Folge und Farben. Nach der ersten Schicht darfst du einmal bis zum nächsten Druck nachsehen. Exakte Passung, kein Zurück.|Nueva paleta. Memoriza orden y tintas. Tras la primera capa, puedes mirar una vez hasta la próxima impresión. Ajuste exacto, sin deshacer.|Nova paleta. Memorize ordem e tintas. Após a primeira camada, reveja uma vez até a próxima impressão. Alinhamento exato, sem desfazer.|Một bộ màu mới. Nhớ lại thứ tự và mực. Sau khi ấn tượng đầu tiên, nhìn một lần cho đến khi ấn tượng tiếp theo. Đặt đúng vị trí, không thể hủy.|Yeni bir palet. Sıra ve mürekkepleri hatırlıyorsun. İlk baskıdan sonra, bir sonraki baskına kadar bir kez göz at. Tam doğrulama, geri alma yok.|Palet baru. Ingatkan urutan dan tinta. Setelah kesan pertama, peek sekali sampai cetakan berikutnya. Jajaran yang tepat, tidak bisa dipulihkan.|換一套配色，記住版序和用墨。首印後可再看一次彩樣，下一印後隱藏。挑戰需精確對位，不能復原。|Новая палитра. Запомнить порядок и чернил. После первого впечатления, загляните один раз до следующего печати. Точное выравнивание, без отмены.|Una nuova palette. Memorizza l'ordine e gli inchiostri. Dopo la prima impressione, guarda una volta fino alla prossima stampa. Allineamento esatto, nessun annullamento.
+remix|再创作|Remix|アレンジ|재창작|Recréer|Bearbeiten|Recrear|Recriar|Sáng tác lại|Yeniden işle|Kreasikan|再創作|Изменить|Rielabora
+saved|已保存印制进度。|Your print is saved.|進み具合を保存しました。|진행 상황이 저장됐어요.|Progression enregistrée.|Fortschritt gespeichert.|Progreso guardado.|Progresso salvo.|Đã lưu tiến trình in.|Baskı ilerlemesi kaydedildi.|Progres cetak tersimpan.|已儲存印製進度。|Прогресс печати сохранён.|Progressi di stampa salvati.
+session|无法保存，仅本次有效，请导出 PNG。|Storage unavailable. Export a PNG before leaving.|保存できません。閉じる前に PNG を出力してください。|저장할 수 없어요. 나가기 전에 PNG로 내보내세요.|Stockage indisponible. Exportez le PNG avant de partir.|Kein Speicher. Vor dem Verlassen als PNG sichern.|Sin almacenamiento. Exporta un PNG antes de salir.|Sem armazenamento. Exporte o PNG antes de sair.|Không thể lưu. Hãy xuất PNG trước khi rời trang.|Kayıt yapılamıyor. Çıkmadan önce PNG olarak aktar.|Tidak dapat menyimpan. Ekspor PNG sebelum keluar.|無法儲存，僅本次有效，請匯出 PNG。|Сохранение недоступно. Перед выходом экспортируйте PNG.|Salvataggio non disponibile. Esporta in PNG prima di uscire.
+deleteAsk|从收藏移除这张印画？|Remove this print from your collection?|この作品を削除しますか？|이 작품을 삭제할까요?|Retirer ce tirage de la collection ?|Diesen Druck entfernen?|¿Eliminar esta obra de tu colección?|Remover esta obra da coleção?|Xóa bản in này khỏi bộ sưu tập?|Bu baskı albümden kaldırılsın mı?|Hapus cetakan ini dari koleksi?|從收藏移除這張印畫？|Убрать оттиск из альбома?|Rimuovere questa stampa dalla raccolta?
+resetAsk|替换当前草稿？已收藏的作品会保留。|Replace the draft? Your collection stays intact.|下書きを上書きしますか？保存した作品は残ります。|초안을 바꿀까요? 보관한 작품은 남아요.|Remplacer le brouillon ? Les tirages conservés restent intacts.|Entwurf ersetzen? Die Sammlung bleibt erhalten.|¿Reemplazar el borrador? Se conserva la colección.|Substituir o rascunho? A coleção será mantida.|Thay bản nháp? Tranh đã lưu vẫn được giữ lại.|Taslak değişsin mi? Saklanan baskılar kalır.|Ganti draf saat ini? Koleksi tetap tersimpan.|替換當前草稿？已收藏的作品會保留。|Заменить черновик? Работы в альбоме сохранятся.|Sostituire la bozza? Le stampe raccolte rimangono.
+empty|印成后点「收藏」，就能在这里回看或再创作。|Keep a finished print to view or remix it here.|完成した作品を保存すると、ここで鑑賞やアレンジができます。|완성작을 보관하면 여기서 보고 다시 만들 수 있어요.|Gardez un tirage pour le revoir ou le retravailler ici.|Sammle fertige Drucke zum Ansehen und Bearbeiten.|Guarda una obra para verla o recrearla aquí.|Guarde uma obra para revê-la ou recriá-la aqui.|In xong, nhấn “Lưu” để xem hoặc sáng tác lại tại đây.|Baskı bitince “Sakla”ya dokun. Burada bakabilir veya yeniden işleyebilirsin.|Ketuk “Simpan” setelah mencetak untuk melihat atau berkreasi lagi di sini.|印成後點「收藏」，就能在這裡回看或再創作。|Завершив печать, нажмите «В альбом». Здесь работу можно посмотреть или изменить.|Terminata la stampa, tocca «Salva» per rivederla o rielaborarla qui.
+full|收藏已满，移除一张后再收藏。|Collection full. Remove a print first.|空きがありません。先に一枚削除してください。|보관함이 가득 찼어요. 한 장을 삭제하세요.|Collection pleine. Retirez un tirage.|Sammlung voll. Entferne einen Druck.|Colección llena. Elimina una obra.|Coleção cheia. Remova uma obra.|Bộ sưu tập đầy. Xóa một tranh rồi lưu lại.|Albüm dolu. Önce bir baskı kaldır.|Koleksi penuh. Hapus satu cetakan dulu.|收藏已滿，移除一張後再收藏。|Альбом полон. Сначала уберите одну работу.|Raccolta piena. Rimuovi una stampa e riprova.
+failed|导出失败，请重试。|Export failed. Try again.|出力できません。再試行してください。|내보내기에 실패했어요. 다시 시도하세요.|Échec de l’export. Réessayez.|Export fehlgeschlagen. Erneut versuchen.|Error de exportación. Reintenta.|Erro ao exportar. Tente de novo.|Xuất ảnh thất bại. Thử lại.|Dışa aktarılamadı. Tekrar dene.|Gagal mengekspor. Coba lagi.|匯出失敗，請重試。|Не удалось экспортировать. Попробуйте снова.|Esportazione fallita. Riprova.
+cutLimit|每版最多 32 笔。|32 strokes per block.|一版につき32画まで。|목판당 최대 32획.|32 traits par bois.|32 Striche je Platte.|32 trazos por bloque.|32 traços por matriz.|Mỗi bản tối đa 32 nét.|Kalıp başına en çok 32 çizgi.|Maksimal 32 goresan per blok.|每版最多 32 筆。|До 32 штрихов на доску.|Massimo 32 tratti per matrice.
+inspect|点样张看配方。拖版对齐两组十字。|Tap the proof for inks. Drag to match both crosses.|見本で色を確認。二組の十字を合わせよう。|견본을 눌러 색을 보고 십자를 맞추세요.|Touchez le témoin pour les encres. Alignez les croix.|Vorlage für Farben antippen. Kreuze ausrichten.|Toca la prueba para ver tintas. Alinea las cruces.|Toque na prova para ver tintas. Alinhe as cruzes.|Chạm mẫu để xem mực. Kéo khớp hai dấu cộng.|Renkler için örneğe dokun. İki artıyı hizala.|Ketuk contoh untuk tinta. Sejajarkan kedua tanda tambah.|點樣張看配方。拖版對齊兩組十字。|Нажмите на образец для красок. Совместите оба крестика.|Tocca il modello per i colori. Allinea le due croci.
+blendTip|点样张看渐变方向，再调墨。|Check the proof for gradients, then mix.|見本でぼかしの向きを見て調色。|견본에서 그라데이션 방향을 확인하세요.|Touchez le témoin pour voir les dégradés.|Vorlage antippen, Verlauf prüfen und mischen.|Toca la prueba para ver los degradados.|Toque na prova para ver os degradês.|Xem hướng chuyển màu trên mẫu rồi pha mực.|Örnekteki geçiş yönüne bak ve renkleri karıştır.|Cek arah gradasi pada contoh lalu campur tinta.|點樣張看漸變方向，再調墨。|Проверьте направление перехода и смешайте краски.|Controlla la direzione del gradiente e mescola gli inchiostri.
+thinTip|点样张查配方。调墨时可选薄印。|Tap proof for inks. Mix also offers a light wash.|見本で色を確認。調色で薄刷りも選べます。|견본에서 색을 보고 혼합에서 농도를 고르세요.|Touchez le témoin. Mélange propose aussi le voile.|Vorlage prüfen. Lasur findest du im Farbmischer.|Toca la prueba. Mezcla incluye veladura.|Toque na prova. Mistura inclui a opção leve.|Chạm mẫu để xem công thức. Có thể in mỏng khi pha mực.|Örnek tarifi gösterir. Karıştır ile ince baskıyı seçebilirsin.|Ketuk contoh untuk resep. Pilih Tipis saat mencampur.|點樣張查配方。調墨時可選薄印。|На образце есть рецепт. При смешивании доступен тонкий слой.|Tocca il modello per la ricetta. Puoi scegliere la velatura quando mescoli.
+remember|点样张记住配方，首印后褪色。|Tap proof to study it. Color fades after one print.|見本をタップ。最初の一刷りで色が消えます。|견본을 누르세요. 첫 인쇄 후 색이 사라져요.|Touchez le témoin avant que le premier passage ne l’efface.|Vorlage antippen. Nach dem ersten Druck verblassen die Farben.|Toca la prueba. El color se va tras la primera capa.|Toque na prova. A cor some após a primeira camada.|Chạm bản mẫu để nhớ màu. Sau lần in đầu, màu sẽ ẩn.|Renkleri ezberlemek için örneğe dokun. İlk baskıdan sonra renkler kaybolur.|Ketuk contoh untuk mengingat warna. Warnanya hilang setelah cetakan pertama.|點樣張記住配方，首印後褪色。|Запомните цвета образца. После первого оттиска они исчезнут.|Tocca il modello per studiarlo. Il colore sparisce dopo la prima stampa.
+recall|凭记忆套色，点墨稿可再看一次。|Print from memory. Tap the outline for one peek.|記憶で刷ろう。下絵を一度だけ確認できます。|기억해서 찍으세요. 밑그림을 한 번 더 볼 수 있어요.|De mémoire ! Touchez le croquis pour un rappel.|Aus dem Gedächtnis drucken. Ein Blick bleibt.|De memoria. Toca el boceto para mirar una vez.|Use a memória. Toque no esboço para rever uma vez.|In theo trí nhớ. Chạm nét viền để xem lại một lần.|Hafızandan bas. Bir kez bakmak için taslağa dokun.|Cetak dari ingatan. Ketuk sketsa untuk mengintip sekali.|憑記憶套色，點墨稿可再看一次。|Печатайте по памяти. Контур даст ещё раз взглянуть на цвета.|Stampa a memoria. Tocca il contorno per rivedere i colori una volta.
+lastLook|下一印后，样张将再次褪色。|The next impression hides the colors again.|次の一刷りで色が消えます。|다음 인쇄 후 색이 사라져요.|Les couleurs disparaîtront au prochain passage.|Nach dem nächsten Druck verblassen die Farben.|La próxima capa oculta los colores.|A próxima camada esconde as cores.|Mẫu sẽ phai màu sau lần in tiếp theo.|Örnek sonraki baskıda yeniden solacak.|Contoh memudar lagi setelah cetakan berikutnya.|下一印後，樣張將再次褪色。|После следующего оттиска образец снова побледнеет.|Dopo la prossima stampa il modello sbiadirà ancora.
+review|点样张复盘|Tap proof to review|見本で確認|견본으로 확인|Comparer au témoin|Vorlage prüfen|Revisa la prueba|Confira a prova|Chạm mẫu để xem lại|İncelemek için örneğe dokun|Ketuk contoh untuk meninjau|點樣張覆盤|Нажмите на образец для разбора|Tocca il modello per rivedere
+freeTip|点左版刻绘，拖动右图，逐层落印。|Carve on the left. Drag on the right and print.|左で彫り、右で動かして刷ろう。|왼쪽에서 새기고 오른쪽에서 옮겨 찍으세요.|Gravez à gauche. Déplacez et imprimez à droite.|Links schnitzen, rechts ziehen und drucken.|Talla a la izquierda. Mueve e imprime a la derecha.|Grave à esquerda. Arraste e imprima à direita.|Khắc bên trái, kéo bên phải rồi in.|Solda oy, sağda sürükle ve bas.|Ukir di kiri, geser di kanan lalu cetak.|點左版刻繪，拖曳右圖，逐層落印。|Слева вырезайте, справа двигайте доску и печатайте.|Incidi a sinistra, trascina a destra e stampa.
+saveTip|收藏后可再创作，点 PNG 导出。|Keep to remix later, or export as PNG.|保存して再編集、または PNG で出力。|보관해 다시 만들거나 PNG로 내보내세요.|Gardez pour retravailler ou exportez en PNG.|Sammeln und bearbeiten oder als PNG sichern.|Guarda para recrear o exporta en PNG.|Guarde para recriar ou exporte em PNG.|Lưu để sáng tác lại. Chạm PNG để xuất ảnh.|Yeniden işlemek için sakla. PNG ile dışa aktar.|Simpan untuk mengubahnya lagi. Ketuk PNG untuk mengekspor.|收藏後可再創作，點 PNG 匯出。|В альбоме работу можно изменить. Для экспорта нажмите PNG.|Salva per rielaborare. Tocca PNG per esportare.
+blendHelp|点样张看版序和配方。在调墨中选起色、末色、渐变方向和交界。薄印能透出底色。|Tap the proof for the order and ink recipes. Mix two colors, choose the gradient direction and blend point. Light lets earlier layers show through.|見本で刷り順と色を確認。調色で二色、方向、境目を選びます。薄刷りで下の色が透けます。|견본을 눌러 순서와 색을 확인하세요. 혼합에서 두 색과 방향, 경계를 고르세요. 옅게 찍으면 아래 색이 비쳐요.|Touchez le témoin pour l’ordre et les encres. Réglez deux couleurs, le sens et la transition. Le voile laisse transparaître le fond.|Tippe auf die Vorlage für die Druckfolge. Mische zwei Farben mit Richtung und Übergang. Eine Lasur lässt die unteren Farben durchscheinen.|Toca la prueba para ver el orden y las tintas. Elige dos colores, dirección y transición. La veladura deja ver el fondo.|Toque na prova para ver ordem e tintas. Escolha duas cores, direção e transição. A opção leve revela o fundo.|Chạm mẫu để xem thứ tự và công thức. Khi pha mực, chọn màu đầu, màu cuối, hướng và điểm chuyển. In mỏng để lộ màu dưới.|Sıra ve karışım için örneğe dokun. Karıştırırken ilk ve son rengi, geçiş yönüyle yerini seç. İnce baskı alttaki rengi gösterir.|Ketuk contoh untuk melihat urutan dan resep. Saat mencampur tinta, pilih warna awal dan akhir, arah serta titik gradasi. Lapisan tipis memperlihatkan warna dasar.|點樣張看版序和配方。在調墨中選起色、末色、漸變方向和交界。薄印能透出底色。|Нажмите на образец, чтобы узнать порядок и состав красок. В смеси выберите начальный и конечный цвета, направление и точку перехода. Через тонкий слой виден нижний цвет.|Tocca il modello per vedere ordine e ricette. Nella miscela scegli i due colori, la direzione e il punto di transizione. Uno strato sottile lascia vedere il colore sotto.
+scoreHelp|位置 35、角度 15、版序 20、用色 30。临摹允许偏移 2 格、偏转 1°。长按箭头连续微调。|Position 35, angle 15, order 20, ink 30. Studies allow 2 units and 1° of error. Hold arrows to repeat.|位置35、角度15、順番20、色30。模写はずれ2、角度1°まで許容。矢印長押しで連続移動。|위치 35, 각도 15, 순서 20, 색 30점. 모사는 2칸과 1° 오차까지 허용해요. 화살표를 길게 누르면 계속 움직여요.|Position 35, angle 15, ordre 20, encre 30. Tolérance de 2 unités et 1° en étude. Maintenez les flèches pour répéter.|Position 35, Winkel 15, Folge 20, Farbe 30. Studien erlauben 2 Einheiten und 1° Abweichung. Pfeile für mehrere Schritte halten.|Posición 35, ángulo 15, orden 20, tinta 30. El estudio admite 2 unidades y 1° de error. Mantén las flechas para repetir.|Posição 35, ângulo 15, ordem 20, tinta 30. O estudo aceita erro de 2 unidades e 1°. Segure as setas para repetir.|Vị trí 35, góc 15, thứ tự 20, màu 30. Chép mẫu cho phép lệch 2 ô và 1°. Giữ mũi tên để tinh chỉnh liên tục.|Konum 35, açı 15, sıra 20, renk 30. Kopyada 2 kare ve 1° sapmaya izin var. Sürekli ince ayar için oka basılı tut.|Posisi 35, sudut 15, urutan 20, warna 30. Mode salin menoleransi 2 petak dan 1°. Tahan panah untuk menyesuaikan terus.|位置 35、角度 15、版序 20、用色 30。臨摹允許偏移 2 格、偏轉 1°。長按箭頭連續微調。|Положение — 35, угол — 15, порядок — 20, цвет — 30. При копировании допустимы 2 клетки и 1°. Удерживайте стрелку для непрерывной подстройки.|Posizione 35, angolo 15, ordine 20, colore 30. In copia sono ammessi 2 caselle e 1° di scarto. Tieni premute le frecce per regolare di continuo.
+freeHelp|自由创作可跨作品选版，点左版绘制或刻去。最多叠印 16 层。印成时只保留已落印的层。|Create with blocks from any print. Tap the left block to draw or cut. Finish keeps only printed layers, up to 16.|自由制作は全作品から版を選べます。左で描く・削る。刷った層だけ最大16層を残します。|창작에서는 모든 작품에서 목판을 고를 수 있어요. 왼쪽에서 그리거나 깎으세요. 찍은 층만 최대 16개 남아요.|En création, choisissez tout bois. À gauche, tracez ou creusez. Seules les couches imprimées sont gardées, jusqu’à 16.|Wähle beim Freidruck beliebige Platten. Links zeichnen oder kerben. Nur gedruckte Schichten bleiben, höchstens 16.|Combina bloques de cualquier obra. Toca el izquierdo para dibujar o tallar. Solo se guardan las capas impresas, hasta 16.|Use matrizes de qualquer obra. Toque à esquerda para desenhar ou escavar. Só ficam as camadas impressas, até 16.|Có thể chọn bản từ nhiều tranh, chạm bản bên trái để vẽ hoặc khắc. In tối đa 16 lớp. Khi hoàn tất chỉ giữ những lớp đã in.|Farklı eserlerden kalıp seç. Çizmek veya oymak için soldaki kalıba dokun. En çok 16 kat bas. Bitirince yalnızca basılmış katlar kalır.|Pilih blok dari berbagai karya. Ketuk blok kiri untuk menggambar atau mengukir. Maksimal 16 lapisan. Hanya lapisan yang sudah dicetak yang dipertahankan saat selesai.|自由創作可跨作品選版，點左版繪製或刻去。最多疊印 16 層。印成時只保留已落印的層。|Берите доски из разных работ. Рисуйте или вырезайте на доске слева. До 16 слоёв. В готовой работе останутся только нанесённые слои.|Scegli matrici da opere diverse. Tocca quella a sinistra per disegnare o incidere. Sovrapponi fino a 16 strati. Alla fine restano solo quelli stampati.
+challengeHelp|换一套配色，记住版序和用墨。首印后可再看一次彩样，下一印后隐藏。挑战需精确对位，不能撤销。|A new palette. Memorize the order and inks. After the first impression, peek once until your next print. Exact alignment, no undo.|配色が変わります。順番と色を覚えましょう。最初の一刷り後、一度だけ次の印刷まで色が見られます。ずれと取り消しは不可。|새 색과 순서를 기억하세요. 첫 인쇄 후 한 번만 다음 인쇄까지 색을 볼 수 있어요. 정확히 맞추세요. 되돌리기는 없어요.|Nouvelle palette. Mémorisez l’ordre et les encres. Après la première couche, un seul rappel jusqu’au passage suivant. Repérage exact, sans annulation.|Neue Farben. Merke dir Folge und Farben. Nach der ersten Schicht darfst du einmal bis zum nächsten Druck nachsehen. Exakte Passung, kein Zurück.|Nueva paleta. Memoriza orden y tintas. Tras la primera capa, puedes mirar una vez hasta la próxima impresión. Ajuste exacto, sin deshacer.|Nova paleta. Memorize ordem e tintas. Após a primeira camada, reveja uma vez até a próxima impressão. Alinhamento exato, sem desfazer.|Bảng màu mới. Nhớ thứ tự và màu mực. Sau lớp đầu có thể xem mẫu màu một lần nữa. In tiếp sẽ ẩn màu. Cần căn chính xác và không được hoàn tác.|Yeni renklerin sırasını ve karışımlarını ezberle. İlk baskıdan sonra renkli örneğe bir kez daha bakabilirsin. Sonraki baskıda gizlenir. Tam hizala, geri alma yok.|Ingat urutan dan tinta palet baru. Setelah cetakan pertama, contoh warna bisa dilihat sekali lagi dan akan tersembunyi saat mencetak berikutnya. Posisi harus tepat dan tidak bisa diurungkan.|換一套配色，記住版序和用墨。首印後可再看一次彩樣，下一印後隱藏。挑戰需精確對位，不能復原。|Запомните порядок досок и краски новой палитры. После первого оттиска цветной образец можно посмотреть ещё раз. Следующий оттиск скроет цвета. Нужно точное совмещение. Отмены нет.|Memorizza ordine e inchiostri della nuova tavolozza. Dopo la prima stampa puoi rivedere il modello a colori una volta. La stampa successiva lo nasconde. Serve un allineamento esatto e non puoi annullare.
 `;
 extra.trim().split('\n').forEach(row=>{
   const [k,...values]=row.trim().split('|');

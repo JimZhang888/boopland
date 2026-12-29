@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Vẽ tranh đường",
-      "description": "Đi tìm một con bướm trong nước sôi và nhấc nó lên trên một cái gậy. Bạn có thể vẽ bánh ngọt và mở một tiệm bán đường."
+      "description": "Rót siro đường theo nét đứt, đặt que tre rồi thử nhấc nguyên con bướm lên. Bạn cũng có thể tự vẽ và mở quầy kẹo."
     },
     "tr": {
       "title": "Şekerden resimler",
-      "description": "Sıcak şeker içinde bir kelebek izleyebilir ve onu bir çubuğa kaldırabilirsiniz. Kendi şekerlemelerini çiz ve şeker dükkanı aç."
+      "description": "Kesik çizgileri şeker şurubuyla izle. Bambu çubuğu yerleştirip kelebeği tek parça kaldırmayı dene. Kendi şekerlerini çiz ve tezgâhını aç."
     },
     "id": {
       "title": "Lukisan Gula",
-      "description": "Jejak kupu-kupu di sirup hangat dan angkatnya di tongkat. Gambar permen sendiri dan jalankan sebuah gudang gula."
+      "description": "Tuang sirup gula mengikuti garis putus-putus. Pasang stik bambu dan coba angkat kupu-kupu utuh. Buat desain sendiri dan buka kios permen."
     },
     "zh-TW": {
       "title": "一勺糖畫",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Карамельные узоры",
-      "description": "Отследить бабочки в теплом сиропе и поднять его на палочку. Нарисуйте свои собственные сладости и запустить сахарный киоск."
+      "description": "Веди струйку сиропа по пунктиру, положи бамбуковую палочку и попробуй поднять бабочку целиком. Придумай свои леденцы и открой лавку."
     },
     "it": {
       "title": "Disegni di zucchero",
-      "description": "Tracciare una farfalla nello sciroppo caldo e sollevarla su un bastone. Disegna i tuoi dolci e gestisci una bancarella di zucchero."
+      "description": "Versa lo zucchero lungo il tratteggio, inserisci lo stecco di bambù e prova a sollevare la farfalla intera. Disegna i tuoi dolci e apri un chiosco."
     }
   }
 }

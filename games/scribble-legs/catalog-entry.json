@@ -36,15 +36,15 @@
     },
     "vi": {
       "title": "Vẽ chân chạy nhanh",
-      "description": "Vẽ chân cho con quái vật nhỏ. Quay vòng, leo lên với móc và đua với bóng ma của cuộc đua tốt nhất của bạn."
+      "description": "Vẽ chân cho quái vật nhỏ! Vẽ vòng để lăn, móc để leo. Đổi chân để vượt hố và đua với bóng kỷ lục của mình."
     },
     "tr": {
       "title": "Bacak çiz ve koş",
-      "description": "Küçük bir canavar için bacaklar çiz. Döngüler üzerinde dön, kancalarla tırman ve en iyi koşumun hayaleti ile yarış."
+      "description": "Minik canavara bacak çiz. Halkayla yuvarlan, kancayla tırman. Boşlukları geçmek için bacak değiştir ve kendi rekorunun gölgesiyle yarış."
     },
     "id": {
       "title": "Gambar Kaki dan Lari",
-      "description": "Gambar kaki untuk monster kecil. Roll pada loop, memanjat dengan kait dan balapan hantu dari lari terbaik Anda."
+      "description": "Gambar kaki monster kecil. Buat lingkaran untuk berguling dan kait untuk memanjat. Ganti kaki untuk melewati celah dan kejar bayangan rekor sendiri."
     },
     "zh-TW": {
       "title": "畫腿快跑",
@@ -52,11 +52,11 @@
     },
     "ru": {
       "title": "Нарисуй ноги и беги",
-      "description": "Нарисуйте ноги для маленького монстра. Ролик на петлях, поднимается с крюками и гонки призрака вашего самого лучшего бег."
+      "description": "Нарисуй монстрику ноги. На колёсах катись, крюками цепляйся, меняй ноги на бегу, чтобы преодолеть ямы и обогнать тень своего рекорда."
     },
     "it": {
       "title": "Disegna le gambe e corri",
-      "description": "Disegnare le gambe per un piccolo mostro. Rotolare sui loop, salire con ganci e correre il fantasma della tua corsa migliore."
+      "description": "Disegna le gambe del mostriciattolo. Usa cerchi per rotolare e ganci per salire. Cambia gambe per superare i fossi e sfida l’ombra del tuo record."
     }
   }
 }

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="shove.title">糖豆挤挤消</title>
-<script src="../../game-loader.js?v=2" data-scripts="7" data-random-start></script>
+<script src="../../game-loader.js?v=2.1" data-scripts="8" data-random-start></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=878a9c94d90b">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="back" viewBox="0 0 24 24"><path d="M21 12Q15 11 3 12M11 4 3 12l8 8"/></symbol>
 <symbol id="question" viewBox="0 0 24 24"><path d="M8 8Q8.1 4.8 12 5q4 0 4 3.5c0 3-4 2.9-4 6M12 18v.6"/></symbol>
@@ -46,7 +46,7 @@
           <div id="reserve" hidden><span data-i18n="shove.bag"></span><canvas height="96" id="bag"></canvas></div>
         </div>
         <canvas id="board" aria-hidden="true"></canvas>
-        <div id="rows" role="group" data-i18n-label="shove.push"></div>
+        <div id="rows" data-drag-input="pointer" role="group" data-i18n-label="shove.push"></div>
       </div>
     </div>
     <div id="message" role="status"></div>
@@ -63,12 +63,12 @@
   <h2 id="sheetTitle"></h2><button id="dismiss" data-i18n-label="shove.close"><svg><use href="#close"/></svg></button></div>
   <div id="sheet"></div>
 </dialog>
-<script src="../../i18n.js"></script>
-<script src="strings.js"></script>
+<script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
+<script src="strings.js?v=53988074f1f7"></script>
 <script src="engine.js"></script>
 <script src="levels.js"></script>
 <script src="art.js"></script>
-<script src="board.js"></script>
-<script src="game.js"></script>
+<script src="board.js?v=077d011d1b9d"></script>
+<script src="game.js?v=8a868f181c57"></script>
 </body>
 </html>

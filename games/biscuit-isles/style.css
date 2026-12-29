@@ -161,7 +161,7 @@ dialog{max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,en
 #panel .example{display:flex;justify-content:center;margin:4px auto 15px}
 .example canvas{width:100%;max-width:310px}
 @media (hover:hover){
-  button:enabled:hover,a:hover{background-color:#e3ead9;transform:translateY(-1px)}
+  button:enabled:hover,a:hover{background-color:#e3ead9;}
   button:enabled.primary:hover,.modes button[aria-pressed=true]:hover{background-color:#255b48}
   #targets button:enabled:hover{background:none;transform:none}
 }
@@ -254,3 +254,5 @@ dialog{max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,en
 @media (max-width: 480px) {
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
 }
+:root:is(:lang(ru), :lang(fr)){--hand:Georgia,serif}
+:root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }

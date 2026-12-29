@@ -4,6 +4,54 @@
   const slug = 'sunshower-loop',
     count = 36;
   const text = {
+    recovered: [
+      "已从最近一次有效操作恢复。",
+      "Restored the last valid step.",
+      "直前の有効な操作まで復元しました。",
+      "마지막으로 저장된 정상 단계로 복원했어요.",
+      "Dernière étape valide restaurée.",
+      "Letzter gültiger Schritt wiederhergestellt.",
+      "Se recuperó el último paso válido.",
+      "Última etapa válida restaurada.",
+      "Đã khôi phục bước hợp lệ gần nhất.",
+      "Son geçerli adım geri yüklendi.",
+      "Langkah terakhir yang valid dipulihkan.",
+      "已從最近一次有效操作復原。",
+      "Восстановлен последний верный шаг.",
+      "Ripristinato l’ultimo passaggio valido.",
+    ],
+    damaged: [
+      "本页存档损坏，已重新开始。",
+      "This page could not be restored. It has restarted.",
+      "このページを復元できないため、最初から始めます。",
+      "이 페이지를 복원할 수 없어 처음부터 다시 시작했어요.",
+      "Sauvegarde illisible. Cette page redémarre.",
+      "Seite neu gestartet. Spielstand nicht lesbar.",
+      "No se pudo recuperar la partida. Se reinició esta página.",
+      "Não foi possível restaurar esta página. Ela foi reiniciada.",
+      "Không thể khôi phục trang này. Đã bắt đầu lại.",
+      "Kayıt okunamadı. Bu sayfa yeniden başlatıldı.",
+      "Data halaman ini rusak. Halaman dimulai ulang.",
+      "本頁存檔損壞，已重新開始。",
+      "Сохранение повреждено. Эта страница начата заново.",
+      "Salvataggio danneggiato. Pagina riavviata.",
+    ],
+    keys: [
+      "方向键选格，空格操作。1 旋转，2 交换，依次选两格。画室里按 3 绘制，再按一次选笔。关卡里按 H 提示。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "Move with the arrows and use Space on a tile. 1 rotates, 2 swaps two tiles in order. In the studio, 3 paints and a second press chooses a brush. H gives a hint in puzzles. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "矢印でマスを選び、スペースで操作。1は回転、2は順に2マスを選んで交換。アトリエでは3で描き、もう一度押して筆を選択。問題はHでヒント。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "방향키로 칸을 골라 스페이스를 눌러요. 1은 회전, 2는 두 칸을 차례로 골라 교환해요. 작업실에서는 3으로 그리고 한 번 더 눌러 붓을 골라요. 퍼즐에서는 H가 힌트예요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "Flèches pour choisir une case, Espace pour agir. 1 pour tourner, 2 pour échanger deux cases choisies à la suite. À l’atelier, 3 pour peindre, puis encore 3 pour le pinceau. H donne un indice dans les niveaux. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "Mit Pfeilen wählen, mit Leertaste bedienen. 1 dreht, 2 tauscht zwei nacheinander gewählte Felder. Im Atelier malt 3, ein zweiter Druck wählt den Pinsel. H gibt in Rätseln einen Tipp. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "Elige una casilla con las flechas y usa Espacio. 1 gira y 2 intercambia dos casillas seguidas. En el taller, 3 pinta y otra pulsación elige el pincel. H da pistas en los niveles. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "Escolha a casa com as setas e use Espaço. 1 gira, 2 troca duas casas escolhidas em sequência. No ateliê, 3 pinta e outra pressão escolhe o pincel. H dá dica nos níveis. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "Chọn ô bằng mũi tên, nhấn phím cách để thao tác. 1 xoay, 2 đổi chỗ hai ô chọn lần lượt. Trong xưởng, 3 để vẽ, nhấn lại để chọn cọ. H gợi ý khi giải đố. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "Oklarla kareyi seç, Boşlukla uygula. 1 döndürür, 2 sırayla seçilen iki kareyi değiştirir. Atölyede 3 ile boya, fırça için tekrar bas. Bulmacada H ipucu verir. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "Pilih petak dengan panah dan gunakan Spasi. 1 memutar, 2 menukar dua petak yang dipilih berurutan. Di studio tekan 3 untuk melukis, sekali lagi untuk memilih kuas. H memberi petunjuk di level. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "方向鍵選格，空白鍵操作。1 旋轉，2 交換，依序選兩格。畫室裡按 3 繪製，再按一次選筆。關卡裡按 H 提示。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "Выберите клетку стрелками и нажмите пробел. 1 вращает, 2 меняет местами две выбранные по очереди клетки. В мастерской 3 рисует, повторное нажатие выбирает кисть. В задачах H даёт подсказку. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "Scegli la casella con le frecce e usa spazio. 1 ruota, 2 scambia due caselle scelte in sequenza. In laboratorio 3 dipinge, premilo ancora per il pennello. H dà un indizio nei livelli. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
+    ],
     title: [
       '拼一场太阳雨',
       'Sunshower Loop',
@@ -29,16 +77,17 @@
       'Leite einen Tropfen über Blumen zum Teich. Sonne und Wind tragen ihn zur Wolke zurück. Sammle bewegte Regenbogenbilder.',
       'Lleva una gota a las flores y al estanque. El sol y el viento la devolverán a su nube. Guarda un arcoíris animado.',
       'Guie uma gota até as flores e a lagoa. Sol e vento levam a gota de volta à nuvem. Guarde um arco-íris animado.',
-      "Đưa giọt mưa qua hoa và ao. Để mặt trời và gió mang nó trở lại đám mây của nó cho một bức tranh cầu vồng sống.",
-      "Yağmur damlasını çiçek ve göle doğru yönlendir. Güneş ve rüzgar onu bulutlarına geri taşısın. Yaşayan bir gökkuşağı resmi olsun.",
-      "Panduan tetesan hujan melalui bunga dan kolam. Biarkan matahari dan angin membawanya kembali ke awannya untuk gambar pelangi hidup.",
+      "Dẫn một giọt mưa tưới hoa, về ao rồi theo nắng và gió trở lại đám mây. Lưu bức tranh cầu vồng chuyển động.",
+      "Bir damla yağmurla çiçekleri sula, gölete ulaş ve güneşle rüzgârın yardımıyla aynı buluta dön. Hareketli gökkuşağını sakla.",
+      "Antar setetes hujan menyiram bunga dan masuk ke kolam. Biarkan matahari dan angin membawanya kembali ke awan asal, lalu simpan lukisan pelangimu yang bergerak.",
       "讓一滴雨澆花、匯入池塘，借陽光和風回到原來的雲裡，留住會動的彩虹畫。",
-      "Руководство капли дождя через цветы и пруд. Пусть солнце и ветер переносят его обратно в облако для живого изображения радужной радуги.",
-      "Guida una goccia di pioggia attraverso i fiori e uno stagno. Lascia che il sole e il vento lo portino di nuovo alla sua nuvola per un'immagine arcobaleno vivente.",
+      "Проведите каплю дождя через клумбы к пруду. Солнце и ветер вернут её в родное облако. Сохраните живую картину с радугой.",
+      "Guida una goccia di pioggia tra i fiori fino allo stagno. Riportala alla sua nuvola con il sole e il vento e conserva il quadro animato con l’arcobaleno.",
     ],
-    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Phòng trưng bày", "Galeri", "Galeri", "作品冊", "Галерея", "Galleria"],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
+    redo: ['重做', 'Redo', 'やり直す', '다시 실행', 'Rétablir', 'Wiederholen', 'Rehacer', 'Refazer', 'Làm lại', 'Yinele', 'Ulangi', '重做', 'Повторить', 'Ripeti'],
     reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar', "Chơi lại", "Baştan", "Ulang", "重來", "Заново", "Riavvia"],
     menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases', "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     free: [
@@ -50,18 +99,18 @@
       'Freies Spiel',
       'Modo libre',
       'Modo livre',
-      "Chơi tự do",
-      "Serbest oyun",
-      "Main bebas",
+      "Sáng tạo tự do",
+      "Serbest tasarım",
+      "Kreasi bebas",
       "自由創作",
-      "Свободная игра",
-      "Gioco libero",
+      "Свободное творчество",
+      "Crea liberamente",
     ],
     next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar', "Tiếp", "İleri", "Lanjut", "下一關", "Далее", "Avanti"],
     done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir', "Hoàn tất", "Bitir", "Selesai", "完成", "Завершить", "Fine"],
     close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],
-    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Sửa", "Düzenle", "Sunting", "繼續調整", "Изменить", "Modifica"],
-    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Giữ", "Sakla", "Simpan", "收藏", "Оставить", "Tieni"],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar', "Chỉnh tiếp", "Düzenle", "Edit lagi", "繼續調整", "Доработать", "Modifica"],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar', "Lưu", "Kaydet", "Simpan", "收藏", "Сохранить", "Salva"],
     download: [
       '下载图片',
       'Save PNG',
@@ -88,12 +137,12 @@
       'Mit Sichern kommt dein fertiges Werk hierher.',
       'Termina una obra y toca Guardar para verla aquí.',
       'Termine uma obra e toque em Salvar para exibi-la aqui.',
-      "Kết thúc một mảnh và nhấn giữ để hiển thị nó ở đây.",
-      "Bir parçayı bitir ve burada göstermek için Saklama'ya dokun.",
-      "Selesaikan bagian dan tekan Pertahankan untuk menampilkannya di sini.",
+      "Khi làm xong, chạm vào «Lưu» để thêm tác phẩm vào đây.",
+      "Çalışmanı bitirince buraya eklemek için “Kaydet”e dokun.",
+      "Setelah selesai, ketuk “Simpan” untuk menambahkan karyamu ke sini.",
       "完成作品後，點收藏就能留在這裡。",
-      "Закончить кусок и нажмите держать, чтобы показать его здесь.",
-      "Termina un pezzo e tocca Mantieni per visualizzarlo qui.",
+      "Закончив работу, нажмите «Сохранить», чтобы добавить её в альбом.",
+      "Quando hai finito, tocca «Salva» per aggiungere la tua creazione all’album.",
     ],
     complete: [
       '完成啦！',
@@ -104,12 +153,12 @@
       'Geschafft!',
       '¡Listo!',
       'Pronto!',
-      "Đã xong rồi!",
-      "Hepsi bitti!",
-      "Semua selesai!",
+      "Xong rồi!",
+      "Tamamlandı!",
+      "Selesai!",
       "完成啦！",
-      "Все сделано!",
-      "Tutto fatto!",
+      "Готово!",
+      "Fatto!",
     ],
     all: [
       '全部过关！',
@@ -152,12 +201,12 @@
       'Nur für diese Sitzung. Lade eine Kopie herunter.',
       'Solo para esta sesión. Descarga una copia.',
       'Só nesta sessão. Baixe uma cópia.',
-      "Chỉ để cho chuyến thăm này. Tải xuống một bản sao để giữ nó.",
-      "Bu ziyaret için sakladım. Saklamak için bir kopya indirin.",
-      "Dijaga untuk kunjungan ini. Muat turun salinan untuk menyimpannya.",
+      "Tác phẩm chỉ được lưu trong lần chơi này. Hãy tải xuống để giữ lại.",
+      "Çalışman yalnızca bu oturumda albümde kalır. Saklamak için indir.",
+      "Karyamu hanya ada di galeri selama sesi ini. Unduh untuk menyimpan salinannya.",
       "已留在本次作品冊，下載可永久保留。",
-      "Сохранил для этого визита. Загрузите копию, чтобы сохранить ее.",
-      "Conservato per questa visita. Scarica una copia per conservarla.",
+      "Работа останется в альбоме до конца сеанса. Скачайте её, чтобы сохранить.",
+      "La creazione resterà nell’album fino alla fine della sessione. Scaricala per conservarla.",
     ],
     recent: [
       '保留最近 12 件作品',
@@ -168,19 +217,19 @@
       'Die letzten 12 Werke',
       'Últimas 12 obras',
       'Últimas 12 obras',
-      "12 lần tạo cuối cùng",
-      "Son 12 yaratılış",
-      "12 penciptaan terakhir",
+      "12 tác phẩm gần nhất",
+      "Son 12 çalışma",
+      "12 karya terakhir",
       "保留最近 12 件作品",
-      "Последние 12 создания",
-      "Ultime 12 creazioni",
+      "Последние 12 работ",
+      "Le ultime 12 creazioni",
     ],
-    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Màu", "Renkler", "Warna", "換色", "Цвета", "Colori"],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores', "Đổi màu", "Renk değiştir", "Ganti warna", "換色", "Сменить цвет", "Cambia colore"],
     hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica', "Gợi ý", "İpucu", "Tips", "提示", "Совет", "Aiuto"],
-    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Gör", "Lihat", "欣賞", "Смотреть", "Vedi"],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver', "Xem", "Görüntüle", "Lihat", "欣賞", "Посмотреть", "Guarda"],
     retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir', "Chơi lại", "Tekrar oyna", "Main lagi", "重玩", "Ещё раз", "Rigioca"],
     resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar', "Tiếp tục", "Devam et", "Lanjutkan", "繼續", "Продолжить", "Riprendi"],
-    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Dự thảo", "Taslak", "Draf", "未完草稿", "Проект", "Bozza"],
+    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho', "Bản nháp", "Taslak", "Draf", "未完草稿", "Черновик", "Bozza"],
     guided: [
       '使用提示的路线会标上「?」，最高两星。重来可独立挑战，已存的独立最佳会保留。',
       'A ? marks hints. These runs earn at most two stars. Restart to try unaided. Your best solo route is kept.',
@@ -190,12 +239,12 @@
       'Mit Tipp erscheint ein ? und es gibt höchstens zwei Sterne. Starte für einen eigenen Versuch neu. Dein bester Weg bleibt.',
       'Con pistas aparece ? y ganas dos estrellas como máximo. Reinicia para jugar sin ayuda. Tu mejor ruta se conserva.',
       'Com dicas aparece ? e o máximo é duas estrelas. Reinicie para jogar sem ajuda. Sua melhor rota fica salva.',
-      "A? marks hints. Những đường đua này có thể đạt được tối đa hai ngôi sao. Để thử lại mà không cần trợ giúp. Đường đi tốt nhất của anh vẫn được giữ.",
-      "A? işaretler ipucu. Bu yürüyüşler en fazla iki yıldız kazanır. Yardımsız denemek için yeniden başlat. En iyi solo rotanız korunmuş.",
-      "A? tanda petunjuk. Jalanan ini memperoleh paling banyak dua bintang. Mulai kembali untuk mencoba tanpa bantuan. Rute solo terbaikmu tetap terjaga.",
+      "Dấu «?» đánh dấu lượt có gợi ý, tối đa 2 sao. Chơi lại để tự giải. Kỷ lục không dùng gợi ý vẫn được giữ.",
+      "“?” ipucu kullandığın yolları gösterir. En fazla 2 yıldız alabilirsin. Yardımsız denemek için baştan başla. İpucusuz rekorun korunur.",
+      "Tanda “?” berarti ada petunjuk, jadi maksimal 2 bintang. Mulai lagi untuk mencoba sendiri. Rekor tanpa petunjuk tetap tersimpan.",
       "使用提示的路線會標上「?」，最高兩星。重來可獨立挑戰，已存的獨立最佳會保留。",
-      "A? обозначает подсказки. Эти прохождения получают максимум две звезды. Перезапустить, чтобы попробовать самостоятельно. Ваш лучший маршрут сохраняется.",
-      "A ? segna suggerimenti. Queste piste guadagnano al massimo due stelle. Riavvia per provare senza aiuto. Il tuo miglior percorso da solista viene mantenuto.",
+      "Знак «?» означает, что вы брали подсказку. Тогда можно получить до 2 звёзд. Начните заново, чтобы решить задачу без помощи. Лучший результат без подсказок сохранится.",
+      "Il «?» indica un percorso con aiuti, che vale al massimo 2 stelle. Ricomincia per provare senza aiuti. Il tuo miglior percorso senza aiuti rimane salvato.",
     ],
     best: [
       '本关独立最佳',
@@ -206,12 +255,12 @@
       'Bester eigener Weg',
       'Mejor sin ayuda',
       'Melhor sem ajuda',
-      "Đường đi đơn giản nhất",
-      "En iyi solo rota",
-      "Rute solo terbaik",
+      "Kỷ lục không gợi ý",
+      "İpucusuz rekor",
+      "Rekor tanpa petunjuk",
       "本關獨立最佳",
-      "Лучший одиночный маршрут",
-      "Miglior percorso solo",
+      "Лучшее без подсказок",
+      "Record senza aiuti",
     ],
     temporary: [
       '本次进度只在当前页面保留。',
@@ -222,12 +271,12 @@
       'Fortschritt bleibt nur auf dieser Seite.',
       'El progreso dura mientras esta página siga abierta.',
       'O progresso dura até você deixar esta página.',
-      "Tiến trình sẽ kéo dài cho đến khi bạn rời trang này.",
-      "İlerleme bu sayfadan ayrılana kadar devam eder.",
-      "Progres berlangsung sampai Anda meninggalkan halaman ini.",
+      "Tiến độ chỉ được giữ khi trang này còn mở.",
+      "İlerlemen yalnızca bu sayfa açıkken saklanır.",
+      "Progres hanya tersimpan selama halaman ini terbuka.",
       "本次進度只在當前頁面保留。",
-      "Прогресс продолжается до тех пор, пока вы не покинете эту страницу.",
-      "Il progresso dura fino a quando non si lascia questa pagina.",
+      "Прогресс сохранится, пока открыта эта страница.",
+      "I progressi durano finché questa pagina resta aperta.",
     ],
     guide: [
       '点一下转动箭头，拖到别格交换拼片，也可选「换位」后依次点两格。图钉固定不动。让雨云往下落水，流过全部花圃和水渠，再到池塘。',
@@ -238,12 +287,12 @@
       'Tippen dreht. Ziehen oder mit Tauschen zwei Felder antippen. Nadeln sind fest. Führe Regen durch Blumen und Rinnen zum Teich.',
       'Toca para girar. Arrastra o usa Cambiar y toca dos casillas. Las chinchetas son fijas. Lleva la lluvia por flores y canales al estanque.',
       'Toque para girar, arraste ou use Trocar e toque em duas peças. Alfinetes são fixos. Conduza a chuva pelas flores e canais até o lago.',
-      "Nhấn để chuyển mũi tên. Kéo các mảng hoặc chọn Swap và nhấn hai ô. Đầu nối giữ nguyên. Đưa mưa xuống qua hoa và kênh rạch đến ao.",
-      "Okları çevirmek için dokun. Taşları çekin ya da Değiştir'i seçin ve iki hücreye dokunun. Dipler sabit kalıyor. Çiçekler ve gölgelik kanalları üzerinden yağmur yağdır.",
-      "Tekan untuk memutar panah. Seret ubin atau pilih Swap dan tekan dua sel. Pin tetap tetap. Mengirimkan hujan melalui bunga dan saluran ke kolam.",
+      "Chạm để xoay mũi tên. Kéo sang ô khác để đổi chỗ, hoặc chọn Đổi rồi chạm hai ô. Ô có ghim không di chuyển. Dẫn mưa từ mây xuống, qua hết luống hoa và kênh rồi tới ao.",
+      "Oka dokunup döndür. Taşları sürükleyerek veya Değiştir’i seçip iki taşa dokunarak yerlerini değiştir. Raptiyeli taşlar sabittir. Yağmuru buluttan aşağı indir, çiçeklerin ve kanalların tamamından geçirip gölete ulaştır.",
+      "Ketuk untuk memutar panah. Seret ke petak lain atau pilih Tukar lalu ketuk dua petak. Petak berpaku tidak bergerak. Arahkan hujan turun dari awan melewati semua bunga dan saluran sampai ke kolam.",
       "點一下轉動箭頭，拖到別格交換拼片，也可選「換位」後依次點兩格。圖釘固定不動。讓雨雲往下落水，流過全部花圃和水渠，再到池塘。",
-      "Нажмите, чтобы повернуть стрелки. Перетащите плитки или выбрать Swap и нажмите две клетки. Шпильки остаются фиксированными. Пошлите дождь вниз через цветы и каналы в пруд.",
-      "Toccare per girare le frecce. Trascinare le tessere o scegliere Scambia e toccare due celle. I perni rimangono fissi. Invia la pioggia attraverso i fiori e canali al laghetto.",
+      "Нажимайте на стрелки, чтобы их повернуть. Перетащите плитку или выберите «Обмен» и нажмите на две плитки. Плитки с кнопкой закреплены. Направьте дождь вниз из облака и через все клумбы и каналы к пруду.",
+      "Tocca le frecce per ruotarle. Trascina una tessera o scegli Scambia e toccane due. Le puntine bloccano le tessere. Fai scendere la pioggia dalla nuvola e attraversa tutte le aiuole e i canali prima di arrivare allo stagno.",
     ],
     extra: [
       '池塘向上蒸发。水汽沿着风和玻璃水滴前进，按编号经过所有风车，回到原来的云。水滴玻璃紧贴池塘正上方，日光就能穿过雾。',
@@ -254,12 +303,12 @@
       'Dampf steigt auf. Wind, Glas und nummerierte Mühlen führen zurück zur Wolke. Der Glastropfen direkt über dem Teich erzeugt den Regenbogen.',
       'El vapor sube. Usa el viento, el cristal y los molinos por orden para volver a la nube. Pon la gota de cristal justo encima del estanque para crear un arcoíris.',
       'O vapor sobe. Passe pelo vento, vidro e moinhos em ordem até a nuvem. A gota de vidro logo acima do lago forma um arco-íris.',
-      "Sương mù từ hồ đổ lên. Đưa nó qua gió, kính và các nhà máy số hóa để quay trở lại đám mây. Đặt giọt thủy tinh ngay trên hồ để tạo ra cầu vồng.",
-      "Göletten sis yükseliyor. Rüzgar, cam ve sayısal değirmenler üzerinden buluta geri gönder. Gökkuşağı için cam damlasını gölgeliğin hemen üstüne koyun.",
-      "Kabut naik dari kolam. Kirimkan melalui angin, kaca dan pabrik bernomor untuk kembali ke awan. Letakkan tetesan kaca langsung di atas kolam untuk pelangi.",
+      "Hơi nước bốc lên từ ao. Theo gió và giọt thủy tinh, đi qua các cối xay gió đúng số thứ tự rồi về mây. Đặt giọt thủy tinh ngay trên ao để nắng xuyên sương.",
+      "Buhar göletten yukarı çıkar. Rüzgârı ve cam damlayı izleyip yel değirmenlerinden numara sırasıyla geçerek buluta dön. Güneşin sisi delmesi için cam damlayı göletin hemen üstüne koy.",
+      "Uap naik dari kolam. Ikuti angin dan tetes kaca, lewati semua kincir sesuai urutan nomor, lalu kembali ke awan. Letakkan tetes kaca tepat di atas kolam agar sinar menembus kabut.",
       "池塘向上蒸發。水汽沿著風和玻璃水滴前進，按編號經過所有風車，回到原來的雲。水滴玻璃緊貼池塘正上方，日光就能穿過霧。",
-      "Туман поднимается из пруда. Отправьте его через ветер, стекло и пронумерованные мельницы, чтобы вернуть его обратно в облако. Поместите стеклянную каплю прямо над пруд для радуги.",
-      "Nebbia sale dallo stagno. Invialo attraverso vento, vetro e mulini numerati in ordine di ritorno alla nuvola. Posiziona la goccia di vetro direttamente sopra lo stagno per creare un arcobaleno.",
+      "Пар поднимается из пруда. Ветер и стеклянная капля направляют его через все мельницы по порядку обратно к облаку. Поставьте стеклянную каплю прямо над прудом, чтобы свет пробился сквозь туман.",
+      "Il vapore sale dallo stagno. Guidalo con il vento e la goccia di vetro, passa per i mulini in ordine e torna alla nuvola. Metti la goccia di vetro subito sopra lo stagno per far passare la luce nella nebbia.",
     ],
     rules: [
       '回到云、出现彩虹、用到所有有图的拼片，各得一星。提示会标出一种可行摆法的下一步。',
@@ -270,14 +319,14 @@
       'Je ein Stern für Kreislauf, Regenbogen und alle Bildfelder. Der Tipp zeigt einen möglichen Zug.',
       'Una estrella por el ciclo, otra por el arcoíris y otra por usar todas las ilustraciones. La pista muestra un paso posible.',
       'Uma estrela pelo ciclo, outra pelo arco-íris e outra por usar todas as figuras. A dica mostra um passo possível.',
-      "Tạo ra một ngôi sao cho mỗi vòng tròn, cầu vồng và sử dụng mỗi mảng được minh họa. Những gợi ý cho thấy một bước tiếp theo có thể.",
-      "Her bir döngü, gökkuşağı ve her bir resimli taş için bir yıldız kazanın. İpuçların bir sonraki olası adımı gösterdiği görülüyor.",
-      "Dapatkan satu bintang setiap untuk lingkaran, pelangi dan menggunakan setiap ubin yang diilustrasikan. Petunjuk menunjukkan satu kemungkinan langkah selanjutnya.",
+      "Mỗi mục được một sao. Về mây, tạo cầu vồng và dùng hết các ô có hình. Gợi ý chỉ bước tiếp theo của một lời giải.",
+      "Buluta dönmek, gökkuşağı oluşturmak ve resimli taşların tümünü kullanmak birer yıldız verir. İpucu olası bir çözümün sonraki adımını gösterir.",
+      "Dapatkan masing-masing satu bintang dengan kembali ke awan, memunculkan pelangi, dan memakai semua petak bergambar. Petunjuk menunjukkan langkah berikutnya dari satu solusi.",
       "回到雲、出現彩虹、用到所有有圖的拼片，各得一星。提示會標出一種可行擺法的下一步。",
-      "Заработайте одну звезду каждый для петли, радуга и с использованием каждой иллюстрированной плитки. Подсказки показывают один возможный следующий шаг.",
-      "Guadagna una stella ciascuno per un ciclo, un arcobaleno e utilizzando ogni piastrella illustrata. I suggerimenti mostrano un possibile passo successivo.",
+      "По звезде за возвращение в облако, радугу и использование всех плиток с рисунками. Подсказка показывает следующий ход одного из решений.",
+      "Ottieni una stella per il ritorno alla nuvola, una per l’arcobaleno e una per aver usato tutte le tessere illustrate. L’aiuto mostra il prossimo passo di una possibile soluzione.",
     ],
-    branch: ['画室', 'Studio', 'アトリエ', '공방', 'Atelier', 'Atelier', 'Taller', 'Ateliê', "Phòng thu", "Stüdyo", "Kreativitas bebas", "畫室", "Студия", "Libertà di creazione"],
+    branch: ['画室', 'Studio', 'アトリエ', '공방', 'Atelier', 'Atelier', 'Taller', 'Ateliê', "Xưởng vẽ", "Atölye", "Studio", "畫室", "Студия", "Atelier"],
     pour: [
       '下一场雨',
       'Make it rain',
@@ -287,14 +336,14 @@
       'Regen starten',
       'Lluvia',
       'Fazer chover',
-      "Làm mưa đi",
-      "Yağmur yağdır",
-      "Buat hujan",
+      "Gọi mưa",
+      "Yağmur",
+      "Turunkan hujan",
       "下一場雨",
-      "Сделай дождь",
-      "Faccia piovere",
+      "Пустить дождь",
+      "Fai piovere",
     ],
-    rotate: ['旋转', 'Turn', '回転', '회전', 'Tourner', 'Drehen', 'Girar', 'Girar', "Xoay", "Döndür", "Putar", "旋轉", "Повернуть", "Ruota"],
+    rotate: ['旋转', 'Turn', '回転', '회전', 'Tourner', 'Drehen', 'Girar', 'Girar', "Xoay", "Döndür", "Putar", "旋轉", "Поворот", "Ruota"],
     swap: ['换位', 'Swap', '交換', '교환', 'Échanger', 'Tauschen', 'Cambiar', 'Trocar', "Đổi", "Değiştir", "Tukar", "換位", "Обмен", "Scambia"],
     pick: [
       '选好第一块，再点另一块交换。',
@@ -305,12 +354,12 @@
       'Tippe zum Tausch auf das zweite Feld.',
       'Toca otra pieza para intercambiar.',
       'Toque na outra peça para trocar.',
-      "Nhấn vào một miếng gạch thứ hai để thay đổi cặp.",
-      "İkiliyi değiştirmek için ikinci bir taşla dokun.",
-      "Tekan ubin kedua untuk menukar pasangan.",
+      "Đã chọn ô đầu. Chạm ô còn lại để đổi chỗ.",
+      "İlk taş seçildi. Değiştirmek için ikinciye dokun.",
+      "Petak pertama dipilih. Ketuk petak kedua untuk bertukar.",
       "選好第一塊，再點另一塊交換。",
-      "Нажмите на вторую плитку, чтобы поменять пару.",
-      "Toccare una seconda tessera per scambiare la coppia.",
+      "Первая плитка выбрана. Нажмите на вторую для обмена.",
+      "Prima tessera scelta. Toccane un’altra per lo scambio.",
     ],
     intro: [
       '点左下花圃，让箭头朝右流进池塘。再点「下一场雨」。',
@@ -321,12 +370,12 @@
       'Blumen unten links zum Teich drehen. Dann regnen lassen.',
       'Toca las flores de abajo a la izquierda para apuntar al estanque. Haz llover.',
       'Toque nas flores embaixo à esquerda para apontar ao lago. Faça chover.',
-      "Nhấn vào hoa ở dưới bên trái để chỉ vào cái ao. Vậy thì làm mưa đi.",
-      "Göleti doğru göstermek için sol alttaki çiçeklere dokun. O zaman yağmur yağdır.",
-      "Tekan bunga kiri bawah untuk menunjuk ke kolam. Lalu membuat hujan.",
+      "Xoay luống hoa dưới trái sang phải để nước vào ao. Chạm Gọi mưa.",
+      "Sol alttaki çiçeği sağa, gölete çevir. Sonra Yağmur’a dokun.",
+      "Putar panah bunga kiri bawah ke kanan menuju kolam. Ketuk Turunkan hujan.",
       "點左下花圃，讓箭頭朝右流進池塘。再點「下一場雨」。",
-      "Нажмите на цветы в нижнем левом углу, чтобы указать на пруд. Тогда пусть идет дождь.",
-      "Toccare i fiori in basso a sinistra per puntare a destra al laghetto. Poi fatelo piovere.",
+      "Поверните стрелку нижней левой клумбы вправо, к пруду. Нажмите «Пустить дождь».",
+      "Gira a destra la freccia dei fiori in basso a sinistra, verso lo stagno. Tocca «Fai piovere».",
     ],
     tutorial: [
       '点箭头转向，拖动换位。雨先浇花，池水变雾，再借风回到云。',
@@ -337,12 +386,12 @@
       'Tippen dreht, Ziehen tauscht. Gieße Blumen und leite den Dampf vom Teich zur Wolke.',
       'Toca para girar, arrastra para cambiar. Riega las flores y devuelve el vapor a la nube.',
       'Toque para girar, arraste para trocar. Regue as flores e leve o vapor até a nuvem.',
-      "Nhấn để quay hoặc kéo để thay đổi. Tưới hoa, đến hồ, rồi đi theo gió về nhà.",
-      "Dönmek için dokun, değiştirmek için çek. Çiçekleri sulayacak, göle ulaşacak, sonra rüzgara binerek eve gideceksin.",
-      "Tap untuk memutar atau seret untuk bertukar. Air bunga, mencapai kolam, lalu naik angin pulang.",
+      "Chạm để xoay, kéo để đổi chỗ. Mưa tưới hoa, nước ao hóa sương rồi theo gió về mây.",
+      "Dokunarak döndür, sürükleyerek değiştir. Yağmur çiçekleri sular, göletten yükselen sisi rüzgâr buluta taşır.",
+      "Ketuk untuk memutar, seret untuk menukar. Hujan menyiram bunga, lalu angin membawa uap kolam ke awan.",
       "點箭頭轉向，拖曳換位。雨先澆花，池水變霧，再借風回到雲。",
-      "Нажмите, чтобы повернуть или перетащить, чтобы поменять. Полив цветов, достичь пруда, а затем ездить на ветру домой.",
-      "Toccare per ruotare o trascinare per scambiare. Innaffia i fiori, raggiungi lo stagno, poi cavalca il vento a casa.",
+      "Нажатие поворачивает стрелку, перетаскивание меняет плитки местами. Дождь поливает цветы, а ветер несёт пар из пруда в облако.",
+      "Tocca per ruotare, trascina per scambiare. La pioggia annaffia i fiori, poi il vento riporta il vapore alla nuvola.",
     ],
     fixed: [
       '有图钉的拼片固定不动。',
@@ -353,12 +402,12 @@
       'Angeheftete Felder sind fest.',
       'Las piezas con chincheta son fijas.',
       'Peças com alfinete são fixas.',
-      "Các ô được ghép lại ở chỗ.",
-      "Dikişli taşlar yerinde kalır.",
-      "Ubin yang ditempel tetap di tempatnya.",
+      "Ô có ghim không di chuyển.",
+      "Raptiyeli taşlar sabittir.",
+      "Petak berpaku tidak bisa dipindah.",
       "有圖釘的拼片固定不動。",
-      "Прикрепленные плитки остаются на месте.",
-      "Le tessere appuntate rimangono in posizione.",
+      "Плитка закреплена кнопкой.",
+      "La puntina blocca la tessera.",
     ],
     only: [
       '云只落雨，池水只向上蒸发。可以拖动换位。',
@@ -369,12 +418,12 @@
       'Regen fällt, Dampf steigt. Ziehen tauscht.',
       'La lluvia baja y el vapor sube. Arrastra para cambiar.',
       'Chuva desce, vapor sobe. Arraste para trocar.',
-      "Mưa rơi xuống. Sương mù lên. Kéo để trao đổi.",
-      "Yağmur yağıyor. Sis yükseliyor. Değiştirmek için çek.",
-      "Hujan turun. Kabut naik. Seret untuk swap.",
+      "Mưa rơi xuống, hơi nước bốc lên. Chỉ có thể đổi chỗ mây và ao.",
+      "Yağmur aşağı, buhar yukarı gider. Bulut ve göleti sürükleyerek taşıyabilirsin.",
+      "Hujan turun, uap naik. Awan dan kolam hanya bisa dipindah.",
       "雲只落雨，池水只向上蒸發。可以拖曳換位。",
-      "Дождь падает. Туман поднимается. Перетащите, чтобы поменять.",
-      "La pioggia cade. La nebbia sale. Trascinare per scambiare.",
+      "Дождь идёт вниз, пар поднимается вверх. Облако и пруд можно передвигать.",
+      "La pioggia scende e il vapore sale. Nuvole e stagni si possono spostare.",
     ],
     leak: [
       '水滴跑空了，把出口对准相邻拼片。',
@@ -385,12 +434,12 @@
       'Eine Lücke! Ausgang aufs Nachbarfeld richten.',
       'La gota se perdió. Apunta a una pieza vecina.',
       'A gota se perdeu. Aponte para a peça vizinha.',
-      "Một khoảng trống! Đưa ống ra phía sau.",
-      "Bir boşluk! Bir sonraki kareyi hedef al.",
-      "Sebuah celah! Arahkan keluaran ke ubin berikutnya.",
+      "Giọt mưa đi ra ngoài. Xoay mũi tên sang ô bên cạnh.",
+      "Damla yolunu kaybetti. Çıkışı komşu taşa çevir.",
+      "Tetesan keluar jalur. Arahkan ke petak di sebelahnya.",
       "水滴跑空了，把出口對準相鄰拼片。",
-      "Разрыв! Нацеливайте выход на следующую плитку.",
-      "Un vuoto! Mirare la presa alla tessera successiva.",
+      "Капля сбилась с пути. Поверните выход к соседней плитке.",
+      "La goccia è uscita dal percorso. Punta l’uscita verso una tessera vicina.",
     ],
     cycle: [
       '水滴困在小圈里了。换个出口回到云。',
@@ -401,12 +450,12 @@
       'In einer Schleife gefangen. Zur Wolke umleiten.',
       'Hay un bucle pequeño. Busca otra salida a la nube.',
       'A gota ficou presa. Mude a saída até a nuvem.',
-      "Bị mắc kẹt trong một vòng tròn nhỏ hơn. Thay đổi lối ra hướng về đám mây.",
-      "Daha küçük bir döngüye hapsolmuş. Bulut yönündeki çıkış yolunu değiştir.",
-      "Terperangkap dalam lingkaran kecil. Ubah keluaran menuju awan.",
+      "Giọt mưa chạy vòng. Đổi lối để về mây.",
+      "Damla küçük bir döngüde. Buluta dönmek için çıkışı değiştir.",
+      "Tetesan terjebak dalam lingkaran. Ubah jalurnya agar kembali ke awan.",
       "水滴困在小圈裡了。換個出口回到雲。",
-      "Застрял в меньшем круге. Изменить выход в сторону облака.",
-      "Intrappolato in un ciclo più piccolo. Cambiare l'uscita verso la nuvola.",
+      "Капля ходит по кругу. Измените выход, чтобы вернуться в облако.",
+      "La goccia gira in tondo. Cambia l’uscita per tornare alla nuvola.",
     ],
     dry: [
       '花和水渠要喝雨水。水汽得跟风走。',
@@ -417,12 +466,12 @@
       'Blumen und Rinnen brauchen Wasser. Dampf folgt dem Wind.',
       'Las flores y canales necesitan agua. El vapor sigue al viento.',
       'Flores e canais precisam de água. O vapor segue o vento.',
-      "Hoa và kênh cần chất lỏng. Sương mù theo gió.",
-      "Çiçekler ve kanalların sıvıya ihtiyacı var. Sis rüzgarı takip eder.",
-      "Bunga dan saluran membutuhkan cairan. Kabut mengikuti angin.",
+      "Hoa và kênh cần mưa. Hơi nước phải theo gió.",
+      "Çiçekler ve kanallar yağmur ister. Buhar rüzgârı izler.",
+      "Bunga dan saluran butuh hujan. Uap mengikuti angin.",
       "花和水渠要喝雨水。水汽得跟風走。",
-      "Цветы и каналы нуждаются в жидкости. Туман следует за ветром.",
-      "Fiori e canali hanno bisogno di liquido. La nebbia segue il vento.",
+      "Клумбам и каналам нужен дождь. Пар следует за ветром.",
+      "Aiuole e canali hanno bisogno di pioggia. Il vapore segue il vento.",
     ],
     noMist: [
       '先把水送到池塘变成雾，才能借风回云里。',
@@ -433,12 +482,12 @@
       'Erst im Teich verdunsten, dann mit dem Wind zurück.',
       'Primero evapora el agua en el estanque. El viento lleva el vapor.',
       'Evapore a água no lago antes de pegar o vento.',
-      "Đến ao trước đi. Chỉ có sương mù mới có thể mang gió về nhà.",
-      "Önce göle ulaş. Rüzgarın etkisiyle eve sadece sis dönebilir.",
-      "Mencapai kolam pertama. Hanya kabut yang bisa membawa angin pulang.",
+      "Đưa nước đến ao thành sương rồi theo gió về mây.",
+      "Önce gölette buhar oluştur, sonra rüzgârla buluta dön.",
+      "Bawa air ke kolam dulu. Setelah menguap, ikuti angin menuju awan.",
       "先把水送到池塘變成霧，才能借風回雲裡。",
-      "Достигните пруду первым. Только туман может ездить на ветру домой.",
-      "Raggiungi per primo lo stagno. Solo la nebbia può cavalcare il vento a casa.",
+      "Сначала доведите воду до пруда. Ветер вернёт пар в облако.",
+      "Porta prima l’acqua allo stagno. Il vento riporterà il vapore alla nuvola.",
     ],
     sequence: [
       '风车要先转 1 号，再转 2 号。',
@@ -449,12 +498,12 @@
       'Erst Mühle 1, dann 2.',
       'Primero el molino 1 y luego el 2.',
       'Primeiro o moinho 1, depois o 2.',
-      "Đi quay máy 1 trước máy 2.",
-      "1. turdan 2. tura yükseldi.",
-      "Spin mill 1 sebelum mill 2.",
+      "Cho cối xay số 1 quay trước rồi đến số 2.",
+      "Önce 1, sonra 2 numaralı değirmeni döndür.",
+      "Putar kincir 1 sebelum kincir 2.",
       "風車要先轉 1 號，再轉 2 號。",
-      "Циркулярная мельница 1 перед мельницей 2.",
-      "Spin mill 1 prima del mulino 2.",
+      "Сначала запустите мельницу 1, затем 2.",
+      "Fai girare prima il mulino 1 e poi il 2.",
     ],
     needFlowers: [
       '水回来了，可还有花没喝到水。',
@@ -465,12 +514,12 @@
       'Zurück, aber ein Beet ist noch trocken.',
       'La gota volvió y aún hay flores secas.',
       'A gota voltou, mas ainda há flores secas.',
-      "Mưa đã rơi lại, nhưng một gốc hoa đã khô.",
-      "Yağmur geri geldi ama çiçek yatağı kuru.",
-      "Drop kembali, tapi tempat tidur bunga kering.",
+      "Đã về mây nhưng vẫn còn hoa chưa được tưới.",
+      "Buluta döndün ama bazı çiçekler susuz kaldı.",
+      "Sudah kembali, tetapi masih ada bunga yang belum disiram.",
       "水回來了，可還有花沒喝到水。",
-      "Капля вернулась, но цветочная грядка уже суха.",
-      "La goccia è tornata, ma un'aiuola è asciutta.",
+      "Капля вернулась, но не все цветы политы.",
+      "La goccia è tornata, ma alcuni fiori sono ancora asciutti.",
     ],
     needWind: [
       '再试试让水汽推过所有风车。',
@@ -481,12 +530,12 @@
       'Dampf durch alle Mühlen führen.',
       'Haz pasar el vapor por todos los molinos.',
       'Passe o vapor por todos os moinhos.',
-      "Đưa sương mù qua mỗi nhà máy.",
-      "Sisti her değirmenin içine yönlendir.",
-      "Panduan kabut melalui setiap pabrik.",
+      "Đưa hơi nước qua tất cả cối xay gió.",
+      "Buharı tüm yel değirmenlerinden geçir.",
+      "Lewatkan uap melalui semua kincir.",
       "再試試讓水汽推過所有風車。",
-      "Руководство туман через каждую мельницу.",
-      "Guida la nebbia attraverso ogni mulino.",
+      "Проведите пар через все мельницы.",
+      "Fai passare il vapore per tutti i mulini.",
     ],
     closed: [
       '同一滴水又回来了，点完成可以收藏。',
@@ -497,12 +546,12 @@
       'Derselbe Tropfen ist zurück! Mit Fertig speichern.',
       '¡La misma gota volvió! Pulsa Terminar para guardarla.',
       'A mesma gota voltou! Toque em Concluir para guardar.',
-      "Cũng là cái đó. Nhấn Finish để giữ nó.",
-      "Aynı damla geri döndü. Saklamak için Bitir'e dokunun.",
-      "Drop yang sama kembali. Tap Selesai untuk menyimpannya.",
+      "Giọt mưa đã về! Chạm Hoàn tất để lưu tác phẩm.",
+      "Damla geri döndü! Kaydetmek için Bitir’e dokun.",
+      "Tetesan sudah kembali! Ketuk Selesai untuk menyimpan.",
       "同一滴水又回來了，點完成可以收藏。",
-      "Те же капли вернулись. Нажмите кнопку Готово, чтобы сохранить его.",
-      "La stessa goccia è tornata. Tocca Fine per mantenerlo.",
+      "Капля вернулась! Нажмите «Завершить», чтобы сохранить работу.",
+      "La goccia è tornata! Tocca Fine per salvare l’opera.",
     ],
     rainbow: [
       '阳光穿透雾，彩虹出现了！',
@@ -513,12 +562,12 @@
       'Sonne im Nebel, ein Regenbogen!',
       '¡La luz cruza la niebla y aparece el arcoíris!',
       'A luz atravessa a névoa e surge um arco-íris!',
-      "Ánh sáng mặt trời xuyên qua sương mù tạo ra cầu vồng!",
-      "Sisten geçen güneş ışığı gökkuşağı yaratıyor!",
-      "Cahaya matahari melalui kabut membuat pelangi!",
+      "Nắng xuyên sương, cầu vồng hiện ra!",
+      "Güneş sisi deldi, gökkuşağı çıktı!",
+      "Cahaya menembus kabut. Pelangi muncul!",
       "陽光穿透霧，彩虹出現了！",
-      "Солнечный свет через туман делает радугу!",
-      "La luce del sole attraverso la nebbia fa un arcobaleno!",
+      "Свет пробился сквозь туман. Появилась радуга!",
+      "Il sole attraversa la nebbia ed ecco l’arcobaleno!",
     ],
     stepTurn: [
       '点标出的拼片，顺时针旋转一次。',
@@ -529,12 +578,12 @@
       'Markiertes Feld einmal nach rechts drehen.',
       'Toca la pieza marcada para girarla una vez.',
       'Toque uma vez na peça marcada para girar.',
-      "Nhấn vào ô được đánh dấu một lần để quay theo chiều kim đồng hồ.",
-      "Saat yönünde döndürmek için işaretli taşla bir kez dokun.",
-      "Tekan ubin yang ditandai sekali untuk memutarnya searah jarum jam.",
+      "Chạm ô đã đánh dấu để xoay một lần theo chiều kim đồng hồ.",
+      "İşaretli taşı saat yönünde bir kez döndür.",
+      "Ketuk petak bertanda sekali untuk memutarnya searah jarum jam.",
       "點標出的拼片，順時針旋轉一次。",
-      "Нажмите на отмеченные плитки один раз, чтобы повернуть его по часовой стрелке.",
-      "Toccare la tessera contrassegnata una volta per ruotare in senso orario.",
+      "Поверните отмеченную плитку на один шаг по часовой стрелке.",
+      "Ruota la tessera indicata di uno scatto in senso orario.",
     ],
     stepSwap: [
       '把两块带圈的拼片交换位置。',
@@ -545,15 +594,15 @@
       'Tausche die markierten Felder.',
       'Intercambia las dos piezas marcadas.',
       'Troque as duas peças marcadas.',
-      "Thay đổi hai ô tròn.",
-      "İki dairenin arasına bir taş koy.",
-      "Tukar dua ubin yang di lingkaran.",
+      "Đổi chỗ hai ô khoanh tròn.",
+      "Daire içindeki iki taşı değiştir.",
+      "Tukar kedua petak yang dilingkari.",
       "把兩塊帶圈的拼片交換位置。",
-      "Поменяйте две обведенные плитки.",
+      "Поменяйте местами две плитки в кружках.",
       "Scambia le due tessere cerchiate.",
     ],
-    stop: ['停雨', 'Stop', '止める', '멈추기', 'Arrêter', 'Stopp', 'Parar', 'Parar', "Dừng", "Dur", "Setop", "停雨", "Стоп", "Ferma"],
-    editTile: ['改画', 'Repaint', '描き替え', '다시 그리기', 'Repeindre', 'Malen', 'Pintar', 'Pintar', "Đổi màu", "Yeniden Boya", "Melukis Ulang", "改畫", "Перекраска", "Ridipingere"],
+    stop: ['停雨', 'Stop', '止める', '멈추기', 'Arrêter', 'Stopp', 'Parar', 'Parar', "Dừng mưa", "Yağmuru durdur", "Hentikan hujan", "停雨", "Остановить", "Ferma pioggia"],
+    editTile: ['改画', 'Repaint', '描き替え', '다시 그리기', 'Repeindre', 'Malen', 'Pintar', 'Pintar', "Đổi hình", "Boya", "Lukis", "改畫", "Рисовать", "Dipingi"],
     editTip: [
       '点拼片可换图案，云和池塘保留。完成后可分享题码。',
       'Tap tiles to repaint. Cloud and pond stay. Finish to share a code.',
@@ -563,12 +612,12 @@
       'Tippen ändert Bilder. Wolke und Teich bleiben. Danach Code teilen.',
       'Toca para pintar. La nube y el estanque se quedan. Termina para compartir un código.',
       'Toque para pintar. Nuvem e lago ficam. Conclua e compartilhe o código.',
-      "Nhấn vào các mảng để sơn lại. Mây và hồ vẫn ở lại. Kết thúc để chia sẻ mã.",
-      "Yeniden boyamak için taşları dokun. Bulut ve gölet kalıyor. Kod paylaşmak için bitir.",
-      "Tekan ubin untuk melukis ulang. Awan dan kolam tetap. Selesai untuk berbagi kode.",
+      "Chạm ô để đổi hình. Giữ lại mây và ao. Khép kín vòng nước rồi chia sẻ mã.",
+      "Resmi değiştirmek için taşa dokun. Bulut ve gölet kalır. Döngüyü tamamlayınca kodu paylaşabilirsin.",
+      "Ketuk petak untuk mengubah gambar. Awan dan kolam tetap ada. Tutup siklus air untuk membagikan kode.",
       "點拼片可換圖案，雲和池塘保留。完成後可分享題碼。",
-      "Нажмите плитки, чтобы перекрасить. Облака и пруд остаются. Завершите, чтобы поделиться кодом.",
-      "Toccare le piastrelle per ridipingere. Nuvola e stagno soggiorno. Termina per condividere un codice.",
+      "Нажмите на плитку для смены рисунка. Облако и пруд останутся. Замкните круг и поделитесь кодом.",
+      "Tocca una tessera per cambiarne il disegno. Nuvola e stagno restano. Chiudi il ciclo per condividere il codice.",
     ],
     code: [
       '题码',
@@ -579,12 +628,12 @@
       'Rätselcode',
       'Código',
       'Código',
-      "Mã câu đố",
-      "Puzzle kodu",
-      "Kode teka-teki",
+      "Mã đề",
+      "Bulmaca kodu",
+      "Kode soal",
       "題碼",
-      "Код головоломки",
-      "Codice del puzzle",
+      "Код задачи",
+      "Codice",
     ],
     load: [
       '挑战题码',
@@ -595,12 +644,12 @@
       'Code spielen',
       'Jugar código',
       'Jogar código',
-      "Đánh dấu",
-      "Kod oynat",
-      "Mainkan kode",
+      "Chơi bằng mã",
+      "Kodla oyna",
+      "Main dengan kode",
       "挑戰題碼",
-      "Игровой код",
-      "Gioca il codice",
+      "Играть по коду",
+      "Gioca con il codice",
     ],
     bad: [
       '请填入画室里已闭环作品的 16 位题码。',
@@ -611,14 +660,14 @@
       'Gib die 16 Buchstaben eines fertigen Bilds ein.',
       'Usa las 16 letras de un ciclo terminado.',
       'Use as 16 letras de um ciclo concluído.',
-      "Nhập mã 16 chữ cái từ một vòng quay studio hoàn thành.",
-      "Bittiğinde stüdyo döngüsünden 16 harfli bir kod gir.",
-      "Masukkan kode 16 huruf dari loop studio yang selesai.",
+      "Nhập đúng 16 chữ cái của một vòng nước đã khép kín. Phân biệt chữ hoa và chữ thường.",
+      "Tamamlanmış bir döngünün 16 harfli kodunu gir. Büyük ve küçük harflere dikkat et.",
+      "Masukkan kode 16 huruf dari siklus yang selesai. Huruf besar dan kecil dibedakan.",
       "請填入畫室裡已閉環作品的 16 位題碼。",
-      "Введите 16-буквенный код из завершенного студийного цикла.",
-      "Inserisci un codice di 16 lettere da un loop di studio finito.",
+      "Введите код замкнутого круга из 16 букв. Учитывайте регистр.",
+      "Inserisci il codice di 16 lettere di un ciclo completo. Rispetta maiuscole e minuscole.",
     ],
-    exit: ['退出欣赏', 'Exit view', '鑑賞を終了', '감상 종료', 'Quitter', 'Schließen', 'Salir', 'Sair', "Rời khỏi khung xem", "Görünümden çıkın", "Keluar dari tampilan", "退出欣賞", "Вид выхода", "Vista di uscita"],
+    exit: ['退出欣赏', 'Exit view', '鑑賞を終了', '감상 종료', 'Quitter', 'Schließen', 'Salir', 'Sair', "Xem xong", "İzlemeyi bitir", "Tutup tampilan", "退出欣賞", "Закрыть просмотр", "Esci dalla vista"],
     againPath: [
       '试着让光穿过玻璃水滴，找出彩虹。',
       'Find a rainbow by sending sunlight through the glass drop.',
@@ -628,12 +677,12 @@
       'Sende Licht durch Glas für einen Regenbogen.',
       'Haz pasar luz por la gota de cristal para crear un arcoíris.',
       'Passe luz pela gota de vidro para criar um arco-íris.',
-      "Tìm cầu vồng bằng cách gửi ánh sáng mặt trời qua giọt thủy tinh.",
-      "Cam damlasından güneş ışığı göndererek gökkuşağını bul.",
-      "Cari pelangi dengan mengirimkan cahaya matahari melalui tetesan kaca.",
+      "Cho nắng xuyên giọt thủy tinh để tạo cầu vồng.",
+      "Gökkuşağı için ışığı cam damladan geçir.",
+      "Arahkan cahaya melalui tetes kaca untuk memunculkan pelangi.",
       "試著讓光穿過玻璃水滴，找出彩虹。",
-      "Найти радугу, посылая солнечный свет через стеклянную каплю.",
-      "Trova un arcobaleno inviando la luce del sole attraverso la goccia di vetro.",
+      "Пропустите свет через стеклянную каплю, чтобы получить радугу.",
+      "Fai passare la luce nella goccia di vetro per creare l’arcobaleno.",
     ],
     double: [
       '昼夜分水',
@@ -645,11 +694,11 @@
       'Día y noche',
       'Dia e noite',
       "Ngày và đêm",
-      "Gündüz ve gece",
-      "Hari & malam",
+      "Gece gündüz",
+      "Siang dan malam",
       "晝夜分水",
       "День и ночь",
-      "Giorno & notte",
+      "Giorno e notte",
     ],
     doubleEdit: [
       '双池画室',
@@ -660,12 +709,12 @@
       'Zwei Teiche',
       'Dos estanques',
       'Dois lagos',
-      "Đầm lầy đôi",
-      "İkiz göller",
-      "Kolam kembar",
+      "Xưởng hai ao",
+      "İki gölet",
+      "Studio dua kolam",
       "雙池畫室",
-      "Пруды-близнецы",
-      "Stagni gemelli",
+      "Два пруда",
+      "Due stagni",
     ],
     doubleRules: [
       '同一滴雨走两圈。第一圈分水闸走太阳箭头，回云后第二圈走相反的月亮箭头。两圈要分别经过不同池塘，一起浇完所有花，风车仍按 1、2 顺序转动。',
@@ -676,12 +725,12 @@
       'Ein Tropfen, zwei Runden. Folge am Wehr zuerst der Sonne, nach der Rückkehr zur Wolke dem gegenüberliegenden Mond. Besuche zwei verschiedene Teiche, gieße alle Blumen und drehe die Mühlen 1 und 2 der Reihe nach.',
       'Una gota da dos vueltas. En la compuerta sigue el sol y, al volver a la nube, la luna en sentido opuesto. Pasa por un estanque distinto en cada vuelta, riega todas las flores y mueve los molinos 1 y 2 en orden.',
       'Uma gota dá duas voltas. Na comporta siga o sol e, após voltar à nuvem, a lua no sentido oposto. Visite um lago diferente em cada volta, regue todas as flores e gire os moinhos 1 e 2 em ordem.',
-      "Một giọt có thể làm hai vòng. Theo mũi tên mặt trời ở cổng, sau đó mũi tên mặt trăng đối diện sau khi trở lại đám mây. Đến thăm một hồ khác nhau mỗi vòng. Tưới nước cho tất cả các bông hoa và xoay 1 lần rồi 2 lần trên cả hai vòng.",
-      "Bir damla iki tur yapıyor. Kapıda güneş otunu takip et, sonra buluta döndükten sonra karşısındaki ay otunu takip et. Her turda farklı bir gölet ziyaret edin. Tüm çiçekleri sulayalım ve her iki tarafa da 1, sonra 2 döndürelim.",
-      "Satu tetes membuat dua putaran. Ikuti panah matahari di gerbang, kemudian panah bulan yang berlawanan setelah kembali ke awan. Kunjungi kolam yang berbeda setiap putaran. Air semua bunga dan spin mills 1 kemudian 2 di kedua putaran.",
+      "Một giọt mưa đi hai vòng. Lượt đầu theo mũi tên mặt trời ở cửa chia nước. Về mây rồi đi ngược theo mũi tên mặt trăng. Mỗi vòng qua một ao khác nhau. Tưới hết hoa sau cả hai vòng và quay cối xay theo thứ tự 1, 2.",
+      "Aynı damla iki tur atar. İlkinde kapıdaki güneş okunu izle. Buluta döndüğünde ters yöndeki ay okunu izle. Her turda farklı bir gölete uğra. İki turda tüm çiçekleri sula ve değirmenleri 1, 2 sırasıyla döndür.",
+      "Satu tetes menempuh dua putaran. Pertama ikuti panah matahari di pintu air. Setelah kembali ke awan, ikuti panah bulan ke arah berlawanan. Lewati kolam berbeda tiap putaran. Siram semua bunga dan putar kincir 1 lalu 2.",
       "同一滴雨走兩圈。第一圈分水閘走太陽箭頭，回雲後第二圈走相反的月亮箭頭。兩圈要分別經過不同池塘，一起澆完所有花，風車仍按 1、2 順序轉動。",
-      "Одна капля делает два круга. Следуйте за солнечной стрелкой у ворот, затем за противоположной лунной стрелкой после возвращения к облаку. Посетите другой пруд каждый круг. Вода все цветы и спин мельницы 1 затем 2 по обе стороны.",
-      "Una goccia fa due giri. Seguite la freccia del sole al cancello, poi la freccia opposta della luna dopo essere tornati alla nuvola. Visita un laghetto diverso ogni giro. Innaffia tutti i fiori e fai girare i mulini 1 e 2 su entrambi i giri.",
+      "Одна капля проходит два круга. На развилке сначала идите по стрелке солнца. После возвращения в облако следуйте в обратную сторону по стрелке луны. Посетите разные пруды. За два круга полейте все цветы и запустите мельницы по порядку, сначала 1, затем 2.",
+      "La stessa goccia fa due giri. Al bivio segui prima la freccia del sole. Dopo il ritorno alla nuvola segui quella della luna in senso opposto. Visita uno stagno diverso per giro. Nei due giri annaffia tutti i fiori e aziona i mulini nell’ordine 1, 2.",
     ],
     dualTip: [
       '分水闸先向太阳，再向月亮。两圈合起来浇花、转风车。',
@@ -692,12 +741,12 @@
       'Am Wehr erst Sonne, dann Mond. Zwei Runden für Blumen und Mühlen.',
       'Primero sol y luego luna. Dos vueltas para flores y molinos.',
       'Primeiro o sol e depois a lua. Duas voltas para flores e moinhos.',
-      "Cổng theo mặt trời, sau đó là mặt trăng. Tưới hoa và giặt ủi cả hai vòng.",
-      "Kapı güneşi takip ediyor, sonra ay. Her iki tarafa da çiçekler ve çiçekler sulanır.",
-      "Gerbang mengikuti matahari, kemudian bulan. Air bunga dan spin mills di kedua putaran.",
+      "Ở cửa chia nước, đi theo mặt trời rồi mặt trăng. Tưới hoa và quay cối xay trong hai vòng.",
+      "Kapıda önce güneşi, sonra ayı izle. İki turda çiçekleri sula ve değirmenleri döndür.",
+      "Ikuti matahari lalu bulan di pintu air. Siram bunga dan putar kincir dalam dua putaran.",
       "分水閘先向太陽，再向月亮。兩圈合起來澆花、轉風車。",
-      "Врата следуют за солнцем, затем за луной. Вода цветы и спин мельницы на обоих кругах.",
-      "Il cancello segue il sole, poi la luna. Acqua fiori e mulini a spin su entrambi i giri.",
+      "На развилке сначала солнце, потом луна. За два круга полейте цветы и запустите мельницы.",
+      "Al bivio segui prima il sole e poi la luna. In due giri annaffia i fiori e aziona i mulini.",
     ],
     needFork: [
       '两圈都要过分水闸，各去一座不同的池塘。',
@@ -708,14 +757,14 @@
       'Zweimal durchs Wehr zu zwei verschiedenen Teichen.',
       'Pasa dos veces por la compuerta hacia dos estanques distintos.',
       'Passe duas vezes pela comporta até lagos diferentes.',
-      "Vượt qua cổng hai lần và sử dụng một hồ khác nhau trong mỗi vòng.",
-      "Kapıyı iki kez geçin ve her turda farklı bir gölet kullanın.",
-      "Melintasi gerbang dua kali dan menggunakan kolam yang berbeda pada setiap putaran.",
+      "Cả hai vòng phải qua cửa chia nước, mỗi vòng đến một ao riêng.",
+      "İki turda da kapıdan geç ve her seferinde farklı bir gölete git.",
+      "Lewati pintu air di kedua putaran dan kunjungi kolam yang berbeda.",
       "兩圈都要過分水閘，各去一座不同的池塘。",
-      "Перейдите через ворота дважды и используйте другой пруд на каждом круге.",
-      "Attraversare il cancello due volte e utilizzare uno stagno diverso ad ogni giro.",
+      "В каждом круге проходите развилку и выбирайте разные пруды.",
+      "Passa dal bivio in entrambi i giri e raggiungi due stagni diversi.",
     ],
-    palette: ['画笔', 'Brush', '絵筆', '붓', 'Pinceau', 'Pinsel', 'Pincel', 'Pincel', "Chổi", "Broşür", "Berus", "畫筆", "Кисть", "Pennello"],
+    palette: ['画笔', 'Brush', '絵筆', '붓', 'Pinceau', 'Pinsel', 'Pincel', 'Pincel', "Bút vẽ", "Fırça", "Kuas", "畫筆", "Кисть", "Pennello"],
     brushTip: [
       '点「画笔」选择图案。画笔连续使用，重复的稀有拼片会与原位置交换。云、池塘和分水闸只可移动。',
       'Tap Brush to choose a tile. Paint repeatedly. Unique pieces swap with their previous location. Cloud, ponds and gate can only move.',
@@ -725,12 +774,12 @@
       'Tippe zur Auswahl auf Pinsel. Einzelstücke tauschen den Platz. Wolke, Teiche und Wehr lassen sich nur verschieben.',
       'Pulsa Pincel para elegir la pieza. Las piezas únicas cambian de lugar. La nube, estanques y compuerta solo se mueven.',
       'Toque em Pincel para escolher uma peça. Peças únicas mudam de lugar. Nuvem, lagos e comporta só se movem.',
-      "Nhấn Brush để chọn một mảng. Sơn lại nhiều lần. Các mảnh độc đáo trao đổi với vị trí trước đó. Mây, hồ và cổng chỉ có thể di chuyển.",
-      "Bir taş seçmek için fırçaya dokunun. Boya tekrarla. Eşsiz parçalar önceki konumlarıyla değişiyor. Bulut, gölet ve kapı sadece hareket edebilir.",
-      "Tap Brush untuk memilih ubin. Lukiskan berulang-ulang. Bagian unik bertukar dengan lokasi sebelumnya. Awan, kolam dan gerbang hanya bisa bergerak.",
+      "Chọn hình bằng Bút vẽ rồi tô liên tiếp. Hình độc nhất sẽ đổi chỗ với ô cũ. Mây, ao và cửa chia nước chỉ di chuyển được.",
+      "Fırça ile resim seçip art arda boya. Tek olan parçalar eskisiyle yer değiştirir. Bulut, gölet ve kapı yalnızca taşınabilir.",
+      "Pilih gambar dengan Kuas untuk melukis berulang kali. Gambar unik bertukar tempat dengan petak asal. Awan, kolam, dan pintu air hanya bisa dipindah.",
       "點「畫筆」選擇圖案。畫筆連續使用，重複的稀有拼片會與原位置交換。雲、池塘和分水閘只可移動。",
-      "Нажмите на кнопку \"Кисточка\", чтобы выбрать плитку. Краска неоднократно. Уникальные части обмениваются с их предыдущим местом. Облака, пруды и ворота могут только двигаться.",
-      "Tocca Pennello per scegliere un riquadro. Dipingi ripetutamente. Pezzi unici scambiano con la loro posizione precedente. Nuvola, stagni e cancello possono solo muoversi.",
+      "Выберите рисунок кистью и ставьте его несколько раз. Уникальная плитка поменяется местами с исходной. Облако, пруд и развилку можно только передвигать.",
+      "Scegli un disegno con il pennello e applicalo più volte. Le tessere uniche si scambiano con quella originale. Nuvola, stagno e bivio si possono solo spostare.",
     ],
     cyclePaint: [
       '轮换图案',
@@ -741,12 +790,12 @@
       'Durchwechseln',
       'Alternar',
       'Alternar',
-      "Chuyển đổi",
-      "Döngüsel taşlar",
-      "Siklus ubin",
+      "Đổi lần lượt",
+      "Sırayla değiştir",
+      "Ganti bergilir",
       "輪換圖案",
-      "Цикл плитки",
-      "Piastrelle del ciclo",
+      "По очереди",
+      "Cambia a turno",
     ],
     fixedPaint: [
       '这种拼片只能移动或转向。',
@@ -757,21 +806,21 @@
       'Nur verschieben oder drehen.',
       'Mueve o gira esta pieza.',
       'Mova ou gire esta peça.',
-      "Đi hoặc quay mảnh này đi.",
-      "Bu parçayı hareket ettirin ya da çevirin.",
-      "Pindah atau putar bagian ini.",
+      "Ô này chỉ có thể di chuyển hoặc xoay.",
+      "Bu taş yalnızca taşınır veya döndürülür.",
+      "Petak ini hanya bisa dipindah atau diputar.",
       "這種拼片只能移動或轉向。",
-      "Переместите или поверните эту фигуру.",
-      "Spostare o ruotare questo pezzo invece.",
+      "Эту плитку можно только передвинуть или повернуть.",
+      "Puoi solo spostare o ruotare questa tessera.",
     ],
-    bed: ['花圃', 'Flowers', '花壇', '화단', 'Fleurs', 'Blumen', 'Flores', 'Flores', "Hoa", "Çiçekler", "Bunga", "花圃", "Цветы", "Fiori"],
+    bed: ['花圃', 'Flowers', '花壇', '화단', 'Fleurs', 'Blumen', 'Flores', 'Flores', "Luống hoa", "Çiçeklik", "Bunga", "花圃", "Клумба", "Aiuola"],
     canal: ['水渠', 'Channel', '水路', '수로', 'Canal', 'Rinne', 'Canal', 'Canal', "Kênh", "Kanal", "Saluran", "水渠", "Канал", "Canale"],
-    breeze: ['风', 'Wind', '風', '바람', 'Vent', 'Wind', 'Viento', 'Vento', "Gió", "Rüzgar", "Angin", "風", "Ветер", "Vento"],
-    prism: ['玻璃水滴', 'Prism', 'ガラスのしずく', '물방울 유리', 'Prisme', 'Prisma', 'Prisma', 'Prisma', "Lăng kính", "Prizma", "Tetesan kaca", "玻璃水滴", "Призма", "Prisma"],
-    wheel: ['风车', 'Mill', '風車', '풍차', 'Moulin', 'Mühle', 'Molino', 'Moinho', "Nhà máy", "Değirmen", "Mills", "風車", "Мельница", "Mulino"],
-    blank: ['空格', 'Clear', '空白', '빈칸', 'Effacer', 'Leeren', 'Borrar', 'Limpar', "Xóa", "Temizle", "Bersihkan", "空格", "Очистить", "Cancella"],
-    day: ['白天', 'Day', '昼', '낮', 'Jour', 'Tag', 'Día', 'Dia', "Ngày", "Gün", "Hari", "白天", "День", "Giorno"],
-    night: ['夜晚', 'Night', '夜', '밤', 'Nuit', 'Nacht', 'Noche', 'Noite', "Đêm", "Gece", "Malam", "夜晚", "Ночь", "Notte"],
+    breeze: ['风', 'Wind', '風', '바람', 'Vent', 'Wind', 'Viento', 'Vento', "Gió", "Rüzgâr", "Angin", "風", "Ветер", "Vento"],
+    prism: ['玻璃水滴', 'Prism', 'ガラスのしずく', '물방울 유리', 'Prisme', 'Prisma', 'Prisma', 'Prisma', "Giọt thủy tinh", "Cam damla", "Tetes kaca", "玻璃水滴", "Капля стекла", "Goccia di vetro"],
+    wheel: ['风车', 'Mill', '風車', '풍차', 'Moulin', 'Mühle', 'Molino', 'Moinho', "Cối xay", "Değirmen", "Kincir", "風車", "Мельница", "Mulino"],
+    blank: ['空格', 'Clear', '空白', '빈칸', 'Effacer', 'Leeren', 'Borrar', 'Limpar', "Ô trống", "Boş", "Kosong", "空格", "Пусто", "Vuoto"],
+    day: ['白天', 'Day', '昼', '낮', 'Jour', 'Tag', 'Día', 'Dia', "Ban ngày", "Gündüz", "Siang", "白天", "День", "Giorno"],
+    night: ['夜晚', 'Night', '夜', '밤', 'Nuit', 'Nacht', 'Noche', 'Noite', "Ban đêm", "Gece", "Malam", "夜晚", "Ночь", "Notte"],
   };
   const I = window.BooplandI18n,
     F = window.BooplandFeed,
@@ -996,31 +1045,17 @@
   }
   const now = () => performance.now();
   const key = 'boopland:' + slug + ':v1';
-  let book = { pages: {}, stars: {}, level: 0, mode: 0 },
-    blocked = false,
-    previous = '';
-  try {
-    let raw = (F?.storage ?? localStorage).getItem(key),
-      data = JSON.parse(raw);
-    if (
-      data &&
-      data.pages &&
-      data.stars &&
-      !Array.isArray(data.pages) &&
-      typeof data.pages === 'object' &&
-      typeof data.stars === 'object'
-    ) {
-      book = data;
-      previous = raw;
-    }
-  } catch {}
+  const workshop = window.BooplandWorkshop({
+    key, storage: () => F?.storage ?? window.BooplandStorage ?? localStorage,
+    albumId: ({ s }) => s.cols + ':' + M.encode(s.cells),
+  });
+  const { book, edits } = workshop;
+  let blocked = false;
   const index = (i, size) => Number.isInteger(i) && i >= 0 && i < size;
   let level = F?.pick(count) ?? (index(book.level, count) ? book.level : 0),
     mode = 0,
     S,
     U = {},
-    history = [],
-    active = null,
     stamp = 0,
     view = null,
     paintOnly = false;
@@ -1029,84 +1064,49 @@
     until = 0,
     pending = 0,
     drawScale = 1,
-    currentFrame = 0,
-    prior = null;
+    currentFrame = 0;
   const pageKey = (i = level, m = mode) => m + '-' + i;
-  book.stars = Object.fromEntries(
-    Object.entries(book.stars).filter(([k, v]) => /^[01234]-[0-9]+$/.test(k) && index(v, 4)),
-  );
-  if (!book.best || Array.isArray(book.best) || typeof book.best !== 'object') book.best = {};
   function persist(passive = false) {
-    if (!S || active !== null) return;
-    book.level = level;
-    book.mode = mode;
-    book.pages[pageKey()] = { s: clone(S), h: history.slice(-18) };
-    try {
-      const storage = F?.storage ?? localStorage;
-      const latest = storage.getItem(key);
-      if (previous && latest !== previous) {
-        if (passive) return;
-        try {
-          const remote = JSON.parse(latest);
-          if (remote?.stars && remote?.pages) {
-            for (let [k, v] of Object.entries(remote.stars))
-              if (index(v, 4)) book.stars[k] = max(book.stars[k] || 0, v);
-            for (let [k, v] of Object.entries(remote.pages)) if (k !== pageKey()) book.pages[k] = v;
-            if (remote.best && typeof remote.best === 'object') {
-              if (!book.best || typeof book.best !== 'object') book.best = {};
-              for (const [k, v] of Object.entries(remote.best))
-                if (v?.score > (book.best[k]?.score || 0)) book.best[k] = v;
-            }
-            app.merge?.(remote);
-          }
-        } catch {}
-      }
-      let value = JSON.stringify(book);
-      try {
-        storage.setItem(key, value);
-      } catch {
-        value = JSON.stringify(book, (k, v) => (k === 'h' && Array.isArray(v) ? undefined : v));
-        storage.setItem(key, value);
-      }
-      previous = value;
-      blocked = false;
-    } catch {
-      blocked = true;
-    }
+    if (S && !stroke.active) blocked = !workshop.save(level, mode, S, passive);
   }
   function remember() {
-    history.push(clone(S));
-    if (history.length > 48) history.shift();
+    edits.remember(S);
   }
   function restore() {
+    keys.reset();
     U = {};
     app.restore?.();
   }
   function undo() {
-    if (active !== null || !history.length) return;
-    S = history.pop();
+    stepHistory(false);
+  }
+  function stepHistory(forward) {
+    if (stroke.active || app.noUndo?.()) return;
+    const next = edits.step(S, forward);
+    if (!next) return;
+    S = next;
     lastFlash = '';
     restore();
     commit();
   }
   function restart() {
-    if (active !== null) return;
+    if (stroke.active) return;
     remember();
     lastFlash = '';
     S = app.initial(level, mode);
-    if (app.noHistory?.()) history = [];
+    if (app.noHistory?.()) edits.load();
     restore();
     commit();
   }
-  function visit(i, m = 0, restart = false) {
+  function visit(i, m = 0, code = null) {
+    stroke.abort();
     if (S) persist();
-    active = null;
     level = i;
     mode = m;
-    history = [];
+    edits.load();
     lastFlash = '';
     paletteIndex = (i + m) % palette.length;
-    let old = book.pages[pageKey()];
+    const saved = book.pages[pageKey()];
     const valid = x => {
       try {
         return x && app.valid(x, i, m);
@@ -1114,14 +1114,18 @@
         return false;
       }
     };
-    if (!restart && valid(old?.s)) {
+    const resume = !code || code === saved?.s?.code;
+    const old = resume && workshop.restorePage(saved, valid);
+    if (old) {
       S = clone(old.s);
-      if (Array.isArray(old.h)) history = old.h.filter(valid).slice(-18);
-    } else S = app.initial(i, m);
+      if (!app.noHistory?.()) edits.load(old, valid);
+    } else S = code ? M.initial(i, m, code) : app.initial(i, m);
     restore();
     commit();
+    if (resume && saved && saved !== old) flash(old ? 'recovered' : 'damaged', 3500);
   }
   function refresh() {
+    if (canvas.getAttribute('aria-description') !== t('keys')) canvas.setAttribute('aria-description', t('keys'));
     if (!S) return;
     document.title = t('title');
     $('pick').textContent = (app.label?.() || t('menu') + ' ' + (level + 1) + ' / ' + count) + ' ▾';
@@ -1130,7 +1134,8 @@
     $('session').textContent = F?.saveNote || (blocked ? t('temporary') : '');
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = (S.guided ? '? ' : '') + (app.status?.() || '');
-    $('undo').disabled = !history.length || !!app.noUndo?.();
+    $('undo').disabled = !edits.canUndo || !!app.noUndo?.();
+    $('redo').disabled = !edits.canRedo || !!app.noUndo?.();
     $('main').textContent = t(app.button?.() || 'done');
     $('main').disabled = !!app.disabled?.();
     tools = app.tools?.() || [];
@@ -1218,6 +1223,11 @@
     C.fillStyle = fibre;
     C.fillRect(0, 0, W / 0.74, H / 0.74);
     C.restore();
+    if (!paintOnly && document.activeElement === canvas && canvas.matches(':focus-visible')) {
+      C.save();
+      keys.draw(keyRing);
+      C.restore();
+    }
   }
   function request() {
     if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
@@ -1231,51 +1241,6 @@
     if (app.step && app.step(dt, ts)) request();
     draw();
   }
-  function eventPoint(e) {
-    const b = canvas.getBoundingClientRect();
-    return {
-      x: clamp(((e.clientX - b.left) * W) / b.width, 0, W),
-      y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
-    };
-  }
-  function abort() {
-    if (active === null) return;
-    const id = active;
-    active = null;
-    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
-    if (prior) {
-      S = prior[0];
-      history = prior[1];
-      prior = null;
-      restore();
-    } else app.cancel?.();
-    refresh();
-    request();
-  }
-  function handle(e) {
-    const down = e.type === 'pointerdown';
-    if ((down && (active !== null || e.button !== 0 || dialog.open)) || (!down && active !== e.pointerId))
-      return;
-    const { x, y } = eventPoint(e);
-    if (down) {
-      if (app.busy?.()) return;
-      canvas.setPointerCapture(e.pointerId);
-      active = e.pointerId;
-      lastFlash = '';
-      prior = [clone(S), history.slice()];
-      app.down?.(x, y);
-    } else if (e.type === 'pointermove') app.move?.(x, y);
-    else if (e.type === 'pointerup') {
-      active = null;
-      prior = null;
-      app.up?.(x, y);
-      persist();
-    } else return abort();
-    if (e.type !== 'pointermove') refresh();
-    request();
-  }
-  for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
-    canvas.addEventListener(name, handle);
   const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   function element(tag, txt = '', cls = '') {
     let o = document.createElement(tag);
@@ -1286,7 +1251,7 @@
   function button(label, fn, cls = '') {
     let b = element('button', label, cls);
     b.onclick = () => {
-      if (active === null) fn();
+      if (!stroke.active) fn();
     };
     return b;
   }
@@ -1303,6 +1268,7 @@
   }
   function panel(title, redraw) {
     view = redraw;
+    dialog.classList.toggle('help', redraw === help);
     sheet.replaceChildren();
     let x = button('×', close, 'x');
     x.setAttribute('aria-label', t('close'));
@@ -1321,11 +1287,21 @@
     }
   });
   function help() {
+    const old = dialog.open && sheet.querySelector('.instructions');
+    const progress = old ? old.scrollTop / max(1, old.scrollHeight - old.clientHeight) : 0;
+    const reading = old === document.activeElement;
     panel(t('help'), help);
     for (let id of ['desc', 'guide', 'extra', 'rules', 'guided'])
       if (text[id]) sheet.append(element('p', t(id)));
     app.help?.();
-    sheet.append(button(t('resume'), close, 'prime'));
+    const body = element('div', '', 'instructions');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', t('help'));
+    body.append(...[...sheet.children].slice(1), element('p', t('keys'), 'keys'));
+    sheet.append(body, button(t('resume'), close, 'prime'));
+    if (reading) body.focus({ preventScroll: true });
+    body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
   }
   function grid(m = 0, n = count) {
     const grid = element('div', '', 'grid');
@@ -1339,31 +1315,36 @@
         i === level && m === mode ? 'on' : '',
       );
       const k = pageKey(i, m);
-      if (book.pages[k]?.h?.length && !book.stars[k]) b.classList.add('draft');
+      const page = book.pages[k];
+      if (i === level && m === mode) b.setAttribute('aria-current', 'true');
+      if ((page?.h?.length || page?.r?.length) && !book.stars[k]) {
+        b.classList.add('draft');
+        b.title = t('draft');
+      }
       b.append(element('small', stars(book.stars[k] || 0)));
       grid.append(b);
     }
     return grid;
   }
   function menu() {
-    panel(t('menu'), menu);
+    workshop.sync();
+    if (mode === 3) return app.twins();
+    standardLevels();
+  }
+  function standardLevels() {
+    panel(t('menu'), standardLevels);
     sheet.append(grid());
-    app.menu?.();
+    app.menu();
   }
   function assisted() {
     S.guided = true;
-    for (const h of history) if (!h.closed && !h.end && !(h.winner >= 0)) h.guided = true;
+    edits.assisted();
   }
   function tier(score, s = S) {
     return s.guided ? min(2, score) : score;
   }
   function bestRoute() {
-    const v = book.best?.[pageKey()];
-    try {
-      return v?.s && app.valid(v.s, level, mode) ? v.s : null;
-    } catch {
-      return null;
-    }
+    return workshop.best(pageKey());
   }
   function award(score, k = pageKey()) {
     score = tier(score);
@@ -2450,6 +2431,7 @@
       flash(U.tool ? 'stepSwap' : 'stepTurn', 3600);
     }
     function gallery() {
+      workshop.sync();
       panel(t('album'), gallery);
       const best = bestRoute();
       if (best)
@@ -2486,7 +2468,7 @@
               : s.m === 4
                 ? t('doubleEdit')
                 : s.m
-                  ? t('free')
+                  ? t(s.m === 2 ? 'code' : 'free')
                   : t('menu') + ' ' + (s.i + 1)) +
             ' · ' +
             stars(tier(score(v), s)),
@@ -2527,11 +2509,13 @@
       }
       sheet.append(wrap);
     }
+    let pendingCode = null;
     function branch() {
+      workshop.sync();
       panel(t('branch'), branch);
       sheet.append(
         row(
-          button(t('menu'), menu),
+          button(t('menu'), standardLevels),
           button(
             t('free'),
             () => {
@@ -2551,35 +2535,42 @@
           }),
         ),
       );
-      const input = element('input'),
-        desc = element('p');
+      const input = element('input'), desc = element('p', '', 'code-note');
       input.placeholder = t('code');
       input.setAttribute('aria-label', t('code'));
       input.setAttribute('autocapitalize', 'off');
-      input.maxLength = 16;
+      input.setAttribute('aria-describedby', 'codeNote');
+      input.autocomplete = 'off';
       input.spellcheck = false;
-      const draft = book.pages['2-0']?.s;
-      if (typeof draft?.code === 'string') input.value = draft.code;
-      sheet.append(
-        input,
-        button(t('load'), () => {
-          const code = input.value.trim(),
-            cells = M.decode(code);
-          if (!cells || !M.trace(cells, 4).ok) {
-            desc.textContent = t('bad');
-            return;
-          }
-          close();
-          if (draft?.code === code) visit(0, 2);
-          else {
-            visit(0, 2, true);
-            S = M.initial(0, 2, code);
-            commit();
-          }
-        }),
-        desc,
-        element('p', t('editTip')),
-      );
+      desc.id = 'codeNote';
+      desc.setAttribute('role', 'status');
+      const saved = book.pages['2-0']?.s?.code;
+      input.value = pendingCode?.value ?? (typeof saved === 'string' ? saved : '');
+      function mark(invalid) {
+        input.setAttribute('aria-invalid', String(invalid));
+        desc.textContent = invalid ? t('bad') : '';
+        pendingCode = { value: input.value, invalid };
+      }
+      if (pendingCode?.invalid) mark(true);
+      input.addEventListener('input', () => mark(false));
+      function playCode() {
+        const code = input.value.trim(), cells = M.decode(code);
+        if (!cells || !M.trace(cells, 4).ok) {
+          mark(true);
+          input.focus();
+          return;
+        }
+        pendingCode = null;
+        close();
+        visit(0, 2, code);
+      }
+      input.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || e.repeat ||
+            e.altKey || e.ctrlKey || e.metaKey) return;
+        e.preventDefault();
+        playCode();
+      });
+      sheet.append(input, desc, button(t('load'), playCode), element('p', t('editTip')));
     }
     function score(v) {
       return 1 + Number(v.rainbow) + Number(v.full);
@@ -2611,7 +2602,16 @@
             code.setAttribute('aria-label', t('code'));
             code.value = M.encode(S.cells);
             code.onclick = () => code.select();
-            sheet.append(element('p', t('code')), code);
+            const notice = element('p', '', 'code-note');
+            notice.setAttribute('role', 'status');
+            let request = 0;
+            const copy = button(BooplandCodes.label('copy'), async () => {
+              const id = ++request;
+              const result = await BooplandCodes.copy(code.value, code,
+                () => dialog.open && code.isConnected && id === request);
+              if (result) notice.textContent = BooplandCodes.label(result);
+            }, 'copy');
+            sheet.append(element('p', t('code')), code, copy, notice);
           }
         },
         ...(mode && mode !== 3 ? { action: 'branch', next: branch } : {}),
@@ -2626,7 +2626,32 @@
       refresh();
       request();
     }
+    let cursor = 0;
     return {
+      resetCursor() { cursor = 0; },
+      key(k) {
+        if (viewing() || (playing() && !S.closed)) {
+          if (k !== 'escape') return false;
+          $('main').click();
+          return true;
+        }
+        if (k === 'escape' && (U.chosen != null || U.hint || U.tool)) setTool(0);
+        else if (k === 'home') cursor = 0;
+        else if (k === 'end') cursor = S.cells.length - 1;
+        else if (k === 'arrowleft') cursor -= Number(cursor % S.cols > 0);
+        else if (k === 'arrowright') cursor += Number(cursor % S.cols < S.cols - 1);
+        else if (k === 'arrowup') cursor -= cursor >= S.cols ? S.cols : 0;
+        else if (k === 'arrowdown') cursor += cursor + S.cols < S.cells.length ? S.cols : 0;
+        else if (k === ' ') keys.playAt(...checks(S).center(cursor));
+        else if (k === '1' || k === '2' || (k === '3' && editor(mode))) useTool(Number(k) - 1);
+        else if (k === 'h' && !editor(mode)) useTool(2);
+        else return false;
+        return true;
+      },
+      keyArt() {
+        const { center, size } = checks(S);
+        keyRing(...center(cursor), U.chosen != null, size * 0.4);
+      },
       initial: (i, m) => M.initial(i, m, m === 2 && S?.m === 2 ? S.code : null),
       valid,
       step,
@@ -2688,6 +2713,8 @@
           ? '▷'
           : (U.anim?.trace.dual ? t(U.anim.night ? 'night' : 'day') + ' ' : '') + S.moves + ' ↻',
       noUndo: viewing,
+      twins,
+      secondary: () => mode && mode !== 3 ? '' : null,
       tip() {
         if (viewing()) return t('album');
         if (U.chosen != null) return t('pick');
@@ -2702,14 +2729,27 @@
       },
     };
   })();
+  const stroke = workshop.gestures({
+    app, canvas, dialog, width: W, height: H, commit, refresh, request,
+    readState() {
+      lastFlash = '';
+      return S;
+    },
+    rollback(state) {
+      S = state;
+      lastFlash = '';
+      restore();
+    },
+  });
   const safe = fn => () => {
-    if (active === null) fn();
+    if (!stroke.active) fn();
   };
   $('pick').onclick = safe(menu);
   $('help').onclick = safe(help);
   $('gallery').onclick = safe(() => app.gallery());
   $('branch').onclick = safe(() => app.branch());
   $('undo').onclick = undo;
+  $('redo').onclick = () => stepHistory(true);
   $('reset').onclick = restart;
   $('main').onclick = safe(() => {
     lastFlash = '';
@@ -2717,40 +2757,34 @@
     refresh();
     request();
   });
-  document.addEventListener('keydown', e => {
-    if (
-      dialog.open ||
-      active !== null ||
-      e.repeat ||
-      e.target instanceof HTMLButtonElement ||
-      e.target instanceof HTMLInputElement ||
-      e.target instanceof HTMLAnchorElement
-    )
-      return;
-    if ((e.key === 'Enter' || e.key === ' ') && !$('main').disabled) {
-      e.preventDefault();
-      $('main').click();
-    } else if (e.key.toLowerCase() === 'z' && !$('undo').disabled) {
-      e.preventDefault();
-      undo();
-    } else if (app.key?.(e.key)) {
-      e.preventDefault();
-      commit();
-    }
+  const useTool = index => $('extras').children[index]?.click();
+  function keyRing(x, y, pressed = false, radius = 17) {
+    circle(x, y, radius, null, '#fff9e6', 7);
+    circle(x, y, radius, null, pressed ? red : ink, 3);
+  }
+  function keyMark(x, y, key, selected = false) {
+    circle(x, y, 13, selected ? ink : '#fff9e6', selected ? '#fff9e6' : ink, 1.7);
+    label(x, y, String(key), 18, selected ? '#fff9e6' : ink);
+  }
+  const keys = window.BooplandDrawingKeys({
+    app, canvas, dialog, sheet, request, width: W, height: H,
+    main: $('main'), view: () => view?.(), shortcut: workshop.shortcut,
+    active: () => stroke.pointer, abort: stroke.abort,
+    begin: stroke.begin, finish: stroke.finish, move: stroke.move,
+    dismiss: () => app.key('escape'),
   });
   window.addEventListener('boopland:languagechange', () => {
     refresh();
-    view?.();
+    keys.redrawDialog();
     request();
   });
   window.addEventListener('pagehide', () => {
-    abort();
+    stroke.abort();
     persist(true);
   });
-  window.addEventListener('blur', abort);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      abort();
+      stroke.abort();
       persist(true);
     } else {
       stamp = 0;
@@ -2762,6 +2796,15 @@
     request();
   });
   new ResizeObserver(fit).observe($('stage'));
+  workshop.validate({
+    count, modes: app.modes || 4, limit: app.limit, valid: app.valid,
+    rate: s => {
+      if (!s.closed || (s.m !== 0 && s.m !== 3)) return 0;
+      const trace = M.trace(s.cells, s.cols);
+      return trace.ok ? 1 + Number(trace.rainbow) + Number(trace.full) : 0;
+    },
+    finished: s => s.closed === true,
+  });
   const resumeMode = !F && index(book.mode, app.modes || 4) ? book.mode : 0;
   visit(index(level, app.limit?.(resumeMode) || count) ? level : 0, resumeMode);
   fit();

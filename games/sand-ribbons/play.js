@@ -6,6 +6,13 @@
   const {W,H,N,LINE,levels,shape,hit,clamp,landing,flow,settle,pour,links}=Sand;
   const $=selector=>document.querySelector(selector), board=$('#board'), dialog=$('dialog'), content=$('#content');
   const {t}=BooplandI18n;
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    scores:{stars:'min'},levels:['slots'],
+    merge(next,other){
+      if(isInt(other.best))next.best=Math.max(next.best,other.best);
+    }
+  });
   const key='boopland-sand-ribbons-v1';
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const isInt=(n,max=1e10)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
@@ -24,7 +31,7 @@
     return {...s,a};
   }
   let saved={}, memoryOnly=false;
-  try { saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))||{}; } catch { /* A fresh tray is always playable. */ }
+  try { saved=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(key))||{}; } catch { /* A fresh tray is always playable. */ }
   const book={
     best:isInt(saved.best)?saved.best:0,
     stars:levels.map((l,i)=>isInt(saved.stars?.[i],l.limit)?saved.stars[i]:0),
@@ -35,7 +42,7 @@
     if(valid && Number(!!s.id)===i)book.slots[i]=s;
   }
   function write() {
-    try {(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(book));memoryOnly=false;} catch {memoryOnly=true;}
+    try {(window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify(book));memoryOnly=false;} catch {memoryOnly=true;}
   }
   let game,phase,preview,step,groups,depth,time,clock,lock,burst,particles,gesture,menu,previous,result;
   let raf=0,last=0,previewDirty=false;
@@ -75,7 +82,11 @@
     pour(sim,q[0],x,dest); settle(sim,dest,turn+17);
     preview={y:dest,links:links(sim)};previewDirty=false;
     Art.forecast(a,sim,preview.links.length>0);
-    board.setAttribute('aria-label',describe(q[0])+' · '+t('position',{n:x+1})+(preview.links.length?' · '+t('connect'):''));
+    labelBoard();
+  }
+  function labelBoard(){
+    const {q,x}=game;
+    board.setAttribute('aria-label',result?t(result):describe(q[0])+' · '+t('position',{n:x+1})+(preview.links.length?' · '+t('connect'):''));
   }
   function hud(){
     $('#mode span').textContent=label(game.id);
@@ -129,7 +140,7 @@
     if(result){
       phase='end'; book.slots[slot()]=null;
       if(result==='won')book.stars[game.id-1]=Math.min(game.turn,book.stars[game.id-1]||Infinity);
-      write(); hud();draw(); openMenu('end');return;
+      write(); labelBoard();hud();draw(); openMenu('end');return;
     }
     phase='aim';time=clock=depth=lock=0;
     predict();hud();save();
@@ -271,9 +282,9 @@
     menu=name;
     showMenu();
     if(!dialog.open)dialog.showModal();
-    const focus=content.querySelector('.main')||content.querySelector('button');
+    const focus=name==='help'?$('#close'):content.querySelector('.main')||content.querySelector('button');
     (focus||$('#close')).focus({preventScroll:true});
-    dialog.scrollTop=0;
+    dialog.querySelector('#content').scrollTop=0;
   }
   function showMenu(){
     content.replaceChildren();
@@ -342,7 +353,7 @@
       if(k==='p'&&menu==='pause'&&!e.repeat)closeMenu();
       return;
     }
-    if(k==='p'||k==='escape'){if(!e.repeat)openMenu('pause');return;}
+    if(k==='p'||k==='escape'){e.preventDefault();if(!e.repeat)openMenu('pause');return;}
     if(k===' '&&e.target.closest('a,button'))return;
     if(!['arrowleft','arrowright','arrowdown','arrowup',' ','r','c'].includes(k))return;
     e.preventDefault();
@@ -358,10 +369,15 @@
     save();
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else run();});
+  window.addEventListener('blur',()=>{if(game.started&&!dialog.open)suspend()});
   window.addEventListener('pagehide',suspend);
   window.addEventListener('pageshow',run);
   window.addEventListener('boopland:languagechange',()=>{
-    hud(); if(phase==='aim')predict(); if(dialog.open)showMenu(); updateBurst();draw();
+    hud();
+    if(phase==='aim')predict();else labelBoard();
+    if(dialog.open)showMenu();
+    if(burst)updateBurst();else $('#announce').textContent='';
+    draw();
   });
   Art.resize();
   const current=unpack(book.slots[book.current]) || unpack(book.slots[1-book.current]);

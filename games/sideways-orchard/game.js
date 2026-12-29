@@ -6060,11 +6060,12 @@ const board = el('board'),
   dialog = document.querySelector('dialog');
 const key = 'boopland-' + scope + '-1',
   feed = window.BooplandFeed;
+let runStored = true;
 let storage,
   saved = {},
   local = true;
 try {
-  storage = feed?.storage ?? localStorage;
+  storage = window.BooplandPuzzleSaves.series(160);
   saved = JSON.parse(storage.getItem(key) || '{}') ?? {};
 } catch {
   local = false;
@@ -6126,6 +6127,7 @@ function save() {
   while (Object.keys(progress).length > 160) delete progress[Object.keys(progress)[0]];
   try {
     storage.setItem(key, JSON.stringify({ index, code, stars, progress, lastBase, lastFolio }));
+    local = true;
   } catch {
     local = false;
   }
@@ -6152,6 +6154,7 @@ function enter(c, i, reset = false) {
   cue = '';
   view = -1;
   earned = complete() ? score() : 0;
+  window.BooplandPuzzleSaves.restoreStars(id, earned, record.cursor, progress[id], stars);
   save();
   draw();
 }
@@ -6305,7 +6308,8 @@ function mapView() {
     loop(length, k => {
       const i = k + chapter * length,
         u = uid(code, i);
-      return `<button data-index="${i}" aria-current="${index === i}" data-resume="${!!progress[u]?.cursor && !stars[u]}">${i + 1}<small>${stars[u] ? filled(stars[u]) : '·'}</small></button>`;
+      const resume = !stars[u] && window.BooplandPuzzleSaves.canResume(deck[i], progress[u], restore);
+      return `<button data-index="${i}" aria-current="${index === i}" data-resume="${resume}">${i + 1}<small>${stars[u] ? filled(stars[u]) : '·'}</small></button>`;
     }) +
     '</div><div class="tally"><strong>' +
     tally() +
@@ -6354,10 +6358,22 @@ function bookIntro() {
     '</div>'
   );
 }
+// Only a suggested code follows the calendar. Keep typed codes and active packs.
+let suggestToday = false;
+window.BooplandDay?.onChange(() => {
+  if (!dialog.open || popup !== 'series' || !suggestToday) return;
+  padCode = today();
+  el('code').value = packCode(padCode);
+  el('packStars').textContent = tally(padCode);
+  runInput();
+});
 function openPanel(which, refresh = false) {
   if (motion) finish();
   if (!refresh && which === 'map') bookPage = Math.floor(index / pageSize());
-  if (!refresh && which === 'series') padCode = code < 0 ? today() : code;
+  if (!refresh && which === 'series') {
+    suggestToday = code < 0;
+    padCode = suggestToday ? today() : code;
+  }
   popup = which;
   el('headline').textContent = t(which === 'inspect' ? 'review' : which);
   if (trial && (which === 'map' || which === 'series')) {
@@ -6381,7 +6397,7 @@ function openPanel(which, refresh = false) {
                 t(trial ? 'hardRule' : 'stars') +
                 '</p>'
               : inspect(l, state)) +
-    (feed || !local ? '<p class="muted">' + (feed?.saveNote || t('session')) + '</p>' : '');
+    (feed || !local || !runStored ? '<p class="muted">' + (feed?.saveNote || t('session')) + '</p>' : '');
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -6407,7 +6423,8 @@ function act(a) {
     );
   }
   if (a === 'today' || a === 'shuffle') {
-    padCode = a === 'today' ? today() : (Math.floor(Math.random() * 999) + (padCode || 0) + 1) % 1000;
+    suggestToday = a === 'today';
+    padCode = suggestToday ? today() : (Math.floor(Math.random() * 999) + (padCode || 0) + 1) % 1000;
     openPanel('series', true);
     return;
   }
@@ -6429,6 +6446,7 @@ function act(a) {
 el('runNotes').addEventListener('click', e => act(e.target.closest('button')?.dataset.do));
 el('detail').addEventListener('input', e => {
   if (e.target.id !== 'code') return;
+  suggestToday = false;
   const raw = e.target.value.trim();
   padCode = /^\d{1,3}$/.test(raw) ? +raw : null;
   runInput();
@@ -6498,10 +6516,11 @@ observer.observe(board.parentElement);
 // Optional five-puzzle run. Ordinary stars, saved moves and current puzzle
 // stay in their original slot, including when a player leaves mid-run.
 const runKey = key + '-run';
+const runStorage = window.BooplandPuzzleSaves.runs();
 let trial = null;
 let medalBook = {};
 try {
-  medalBook = JSON.parse(storage.getItem(runKey) || '{}') ?? {};
+  medalBook = JSON.parse(runStorage.getItem(runKey) || '{}') ?? {};
 } catch {}
 if (!medalBook || typeof medalBook !== 'object' || Array.isArray(medalBook)) medalBook = {};
 const bestRun = c =>
@@ -6521,9 +6540,10 @@ function trialSlot(c) {
 }
 function archive() {
   try {
-    storage.setItem(runKey, JSON.stringify(medalBook));
+    runStorage.setItem(runKey, JSON.stringify(medalBook));
+    runStored = true;
   } catch {
-    local = false;
+    runStored = false;
   }
 }
 function saveRun() {

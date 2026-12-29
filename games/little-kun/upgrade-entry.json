@@ -8,11 +8,11 @@
     "de": { "description": "Jage im Sprint, wähle zwei Fähigkeiten und erkunde als Kun drei Meere für deinen Atlas." },
     "es": { "description": "Atrapa peces, elige dos rasgos y recorre tres mares como Kun para completar tu guía." },
     "pt-BR": { "description": "Cace com impulso, escolha duas habilidades e percorra três mares como Kun para completar o guia." },
-    "vi": {"description":"Đi theo con mồi, chọn hai tính cách và đi vòng quanh ba biển như Kun để làm hướng dẫn viên."},
-    "tr": {"description":"Avın peşine düş, iki özellik seç ve alan rehberinizi doldurmak için Kun olarak üç denizde dolaş."},
-    "id": {"description":"Dash setelah mangsa, pilih dua sifat dan berkeliling tiga laut sebagai Kun untuk mengisi panduan lapangan Anda."},
+    "vi": {"description":"Tăng tốc săn cá và chọn hai lần tiến hóa. Hóa thành cá Côn, nuốt sóng và bơi qua ba vùng biển để hoàn thành bộ sưu tập."},
+    "tr": {"description":"Hızlanıp avını yakala, iki kez evrim seç. Kun’a dönüş, dalgaları yut ve üç denizdeki türleri rehberine kaydet."},
+    "id": {"description":"Melesat mengejar ikan dan pilih dua evolusi. Berubah menjadi Kun, telan gelombang dan lengkapi koleksi spesies dari tiga laut."},
     "zh-TW": {"description":"衝刺追魚，選兩次進化，化鯤後吞潮洄游，點亮三海圖鑑。"},
-    "ru": {"description":"Погоня за добычей, выбор двух характеристик и путешествие по трем морям в роли Кун, чтобы заполнить свой полевой гид."},
-    "it": {"description":"Inseguite le prede, scegliete due caratteristiche e vagate per tre mari come Kun per riempire la vostra guida sul campo."}
+    "ru": {"description":"Ловите рыб рывками и дважды выбирайте путь эволюции. Превратитесь в Куня, поглощайте волны и заполните атлас трёх морей."},
+    "it": {"description":"Scatta all’inseguimento dei pesci e scegli due evoluzioni. Diventa un Kun, inghiotti le onde e completa l’atlante dei tre mari."}
   }
 }

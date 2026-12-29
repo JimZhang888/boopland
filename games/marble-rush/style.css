@@ -6,7 +6,7 @@ button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touc
 button{cursor:pointer;padding:5px 9px;min-height:44px;min-width:44px;border:1px solid var(--edge);border-radius:9px 12px 8px 11px;background:#fffaf0 url(../../assets/game-grain.svg);box-shadow:0 2px #88714524;transition:transform .13s,background-color .13s;font-weight:600}
 button:disabled{opacity:.55;cursor:default;box-shadow:none}
 button:enabled:active{transform:translateY(1px);box-shadow:none}
-@media(hover:hover){button:enabled:hover{background-color:#f4e7ca;transform:translateY(-1px)}}
+@media(hover:hover){button:enabled:hover{background-color:#f4e7ca;}}
 :focus-visible{outline:3px solid #987141;outline-offset:1px}
 .primary,.primary:enabled:hover{background-color:var(--leaf);color:#fffef4;border-color:#3c5d4b}
 .shell{height:100vh;height:100dvh;min-height:300px;margin:auto;width:min(100%,calc(81dvh + 310px),1110px);display:grid;grid-template-rows:auto minmax(0,1fr);padding:max(5px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:10px}

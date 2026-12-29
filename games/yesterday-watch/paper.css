@@ -237,3 +237,9 @@ h2{font-size:23px;line-height:1.1}
 #veil:not([hidden]) #dialog{animation:lift .18s ease-out}
 @keyframes lift{from{opacity:.5;transform:translateY(5px)}}
 @media(prefers-reduced-motion:reduce){#veil:not([hidden]) #dialog{animation:none}}
+:root:lang(vi) :is(h1, h2, #level) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+@media (orientation:landscape) and (min-width:510px) and (max-height:460px){
+ #dialog:has(.report){width:min(100%,575px);gap:6px;padding:8px 15px 13px}
+ #dialog .report{padding:7px 10px;margin:2px 0 7px;line-height:1.27}
+ #dialog .report canvas{width:74px}
+}

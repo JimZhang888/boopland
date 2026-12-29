@@ -75,7 +75,7 @@ poem('gift-lu','wan','courtyard','lu-gate');
 gate('lu-gate',[{when:['fit','wan'],next:'lu-treasure'}],'lu-thanks');
 talk('lu-treasure','lu','courtyard','wan','lu-decision');
 talk('lu-thanks','lu','courtyard','wan','lu-decision');
-choice('lu-decision',[option('coauthor',{lu:3}),option('trial',{lu:2}),option('wait-capital')]);
+choice('lu-decision',[option('coauthor',{lu:3}),option('trial-print',{lu:2}),option('wait-capital')]);
 talk('lu-home','lu','courtyard','wan','palace');
 talk('palace','narrator','palace','');
 talk('empress','empress','palace','');

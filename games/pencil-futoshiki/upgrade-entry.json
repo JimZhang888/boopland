@@ -8,11 +8,11 @@
     "de": { "description": "Grenze mit den Zeichen die Zahlen ein. 72 eindeutig lösbare Rätsel, tägliche Aufgaben, schrittweise Tipps und ein Blick zurück auf Fehler." },
     "es": { "description": "Sigue los signos para descartar candidatos. 72 retos de solución única, un desafío diario, pistas por pasos y repaso de errores." },
     "pt-BR": { "description": "Use os sinais para eliminar candidatos. São 72 desafios de solução única, além do desafio diário, dicas por etapas e revisão dos erros." },
-    "vi": {"description":"Theo dấu hiệu để thu hẹp mỗi phòng. Giải quyết 72 câu đố giải pháp độc đáo, chơi thử thách hàng ngày và xem lại lỗi với gợi ý từng bước."},
-    "tr": {"description":"Her hücreyi daraltmak için işaretlere uy. 72 eşsiz çözümlü puzzle çöz, günlük zorlukları oynayın ve hataları adım adım ipuçları ile gözden geçirin."},
-    "id": {"description":"Ikuti tanda-tanda untuk menyempitkan setiap sel. Selesai 72 teka-teki solusi unik, bermain tantangan sehari-hari dan menilai kesalahan dengan petunjuk langkah demi langkah."},
+    "vi": {"description":"Dùng các dấu lớn bé để loại dần số có thể điền. Giải 72 câu đố có lời giải duy nhất cùng đề hằng ngày, xem gợi ý từng bước và tìm lại chỗ sai."},
+    "tr": {"description":"Eşitsizlikleri izleyip adayları ele. Tek çözümlü 72 bulmaca, günlük soru, adım adım ipuçları ve yanlış hamleleri inceleme fırsatı seni bekliyor."},
+    "id": {"description":"Saring calon angka dengan tanda pertidaksamaan. Selesaikan 72 teka-teki bersolusi tunggal dan soal harian dengan petunjuk bertahap dan tinjauan kesalahan."},
     "zh-TW": {"description":"順著不等號逐格縮小候選。72 道唯一解謎題，另有日題、分步提示和錯步覆盤。"},
-    "ru": {"description":"Следуйте знакам, чтобы сузить каждую клетку. Решайте 72 головоломки с уникальными решениями, играйте в ежедневные задания и проверяйте ошибки с помощью пошаговых подсказок."},
-    "it": {"description":"Seguire i segnali per restringere ogni cella. Risolvi 72 rompicapi con soluzioni uniche, affronta sfide giornaliere e rivedi gli errori con suggerimenti passo-passo."}
+    "ru": {"description":"Сужайте выбор цифр по знакам неравенства. Вас ждут 72 задачи с единственным решением, задача дня, пошаговые подсказки и разбор ошибок."},
+    "it": {"description":"Usa le disuguaglianze per eliminare i candidati. Affronta 72 schemi a soluzione unica e la sfida quotidiana con suggerimenti graduali e analisi degli errori."}
   }
 }

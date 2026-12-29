@@ -70,7 +70,7 @@ const fresh=()=>({mode:'free',free:Loom.start(),study:study(0),scores:patterns.m
 function read(){
   const base=fresh();
   try {
-    storage=feed?.storage??localStorage;
+    storage=feed?.storage??window.BooplandStorage??localStorage;
     const s=JSON.parse(storage.getItem(key));
     if(s && typeof s==='object'){
       const valid=Loom.validPiece;
@@ -597,7 +597,7 @@ window.addEventListener('keydown',e=>{
     if(player)stop();else if(preview)$('eye').click();else finishSpin();
     return;
   }
-  if((e.ctrlKey||e.metaKey)&&key!=='z')return;
+  if((e.ctrlKey||e.metaKey)&&(e.shiftKey||key!=='z'))return;
   if(e.target.tagName==='INPUT'&&['arrowleft','arrowright','arrowup','arrowdown','home','end'].includes(key))return;
   if(key===' '&&(e.target.closest('a,button')))return;
   if(![' ','p','arrowleft','arrowright','arrowup','arrowdown','z','r','+','-','home','end','1','2','3','4','5','6','7','enter'].includes(key))return;

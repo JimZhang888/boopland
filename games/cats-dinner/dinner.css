@@ -149,10 +149,10 @@ footer button,.action {
 footer button {flex:1; min-width:0}
 footer .primary {flex:1.16}
 footer .primary .icon {color:#fff4d8}
-dialog {
+dialog {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);
   color:var(--ink); background:var(--paper); padding:0; border:1.5px solid #b9a785;
   border-radius:28px 25px 27px 25px; box-shadow:0 8px 35px #42311940;
-  width:min(418px,94vw); max-height:94vh;max-height:94dvh; margin:auto;
+  width:min(418px,94vw); max-height:94vh;max-height:min(94dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px); margin:auto;
 }
 dialog[open] {animation:appear .24s ease-out}
 dialog::backdrop {background:#413f2f50; backdrop-filter:blur(2px)}
@@ -185,7 +185,7 @@ dialog::backdrop {background:#413f2f50; backdrop-filter:blur(2px)}
 #paging .icon {width:21px}
 #card .status {color:var(--leaf);font-size:15px}
 @media (hover:hover) {
-  :is(.circle,.back,.action,footer button,#levels,.stage-list button):enabled:hover,.back:hover {transform:translateY(-2px); color:#3d6751; background-color:#f0edd7}
+  :is(.circle,.back,.action,footer button,#levels,.stage-list button):enabled:hover,.back:hover {color:#3d6751; background-color:#f0edd7}
   .piece.tin:hover .can {transform:translateY(-2%)}
 }
 :is(.action,.circle,footer button,.stage-list button):enabled:active {transform:translateY(2px);box-shadow:none}
@@ -310,7 +310,7 @@ button.toggle {color:#81502b; font-size:15px; margin:-5px auto; padding:0 16px; 
   #card:has(.toggle) #dialog-title {padding-inline:78px;font-size:20px}
 }
 @media(max-width:355px) {
-  #card:has(.recap) #dialog-title {font-size:22px}
+  #card:has(.recap) #dialog-title {font-size:22px;padding-inline:39px}
 }
 @keyframes blink {0%,39%,42%,93%,96%,100%{transform:scaleY(1)}40.5%,94.5%{transform:scaleY(.08)}}
 @keyframes prick {0%,12%,22%,100%{transform:rotate(0)}14%,18%{transform:rotate(-11deg)}16%{transform:rotate(4deg)}}
@@ -322,4 +322,21 @@ button.toggle {color:#81502b; font-size:15px; margin:-5px auto; padding:0 16px; 
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none!important;transition:none!important}
   .opened .lid {display:none}
+}
+:root:is(:lang(ru), :lang(fr), :lang(es)){--title:Georgia,serif}
+:root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }
+/* Keep both orders visible beside the explanation on short screens. */
+@media (min-width:500px) and (max-height:365px) {
+  #card:has(.recap) {
+    padding:7px 14px; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap:4px 10px; align-items:center;
+  }
+  #card:has(.recap) #dialog-title {grid-area:1/1/2/-1;min-height:44px;display:grid;align-items:center}
+  #card .recap {grid-area:2/1/5/2;gap:5px}
+  #card .recap .mini {width:min(29vh,calc(50% - 18px))}
+  #card:has(.recap) p {grid-area:2/2;line-height:1.25}
+  #card:has(.recap) .scores {grid-area:3/2}
+  #card:has(.recap) small {grid-area:4/2}
+  #card:has(.recap) .actions {grid-area:5/1/6/-1}
+  #card:has(.recap) .back {grid-area:6/1/7/-1;margin:0 auto}
 }

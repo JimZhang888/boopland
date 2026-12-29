@@ -1,16 +1,18 @@
 (() => {
   'use strict';
+  const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   PaperTrial.mount(document.getElementById('help-content'),'golf');
   GamePace.mount(document.getElementById('help-content'));
   const E=PaperGolf,I=BooplandI18n,$=id=>document.getElementById(id),t=(key,values)=>I.t('paperGolf.'+key,values);
   if (PaperTrial.active) E.expertCourse();
   const storageKey='boopland-paper-golf-v1' + PaperTrial.suffix;let raw=null,persistent=true;
-  try{raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey)||'null');}catch{persistent=false;}
-  let save=E.cleanSave(raw),game=new E.Game(window.BooplandFeed?.pick(E.LEVELS.length) ?? save.current),aim={angle:game.level.aim[0],power:game.level.aim[1]};
+  try{raw=JSON.parse(pageStorage().getItem(storageKey)||'null');}catch{persistent=false;}
+  const courseRules={openCourse:!!window.BooplandFeed};
+  let save=E.cleanSave(raw,courseRules),game=new E.Game(window.BooplandFeed?.pick(E.LEVELS.length) ?? save.current),aim={angle:game.level.aim[0],power:game.level.aim[1]};
   const canvas=$('game'),scene=new PaperGolfScene(canvas,$('stage'));
   let drag=null,paused=false,hint='ready',hintValues={},raf=0,lastTime=0,sound=false,audio=null,dialogKind='help',overlayMode='',newBest=false;
-  try{sound=(window.BooplandFeed?.storage ?? localStorage).getItem(storageKey+'-sound')==='true';}catch{/* Session controls remain available. */}
-  function persist(){save.current=game.index;try{(window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify(save));persistent=true;}catch{persistent=false;}}
+  try{sound=pageStorage().getItem(storageKey+'-sound')==='true';}catch{/* Session controls remain available. */}
+  function persist(){save.current=game.index;try{pageStorage().setItem(storageKey,JSON.stringify(save));persistent=true;}catch{persistent=false;}}
   function soundReady(){if(!sound)return;try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;audio??=new Audio();audio.resume().catch(()=>{});}catch{/* Audio is optional. */}}
   function beep(kind){
     if(!sound||!audio||audio.state!=='running'||document.hidden)return;
@@ -27,7 +29,8 @@
   function summary(){return {holes:save.best.filter(Boolean).length,total:save.best.reduce((a,b)=>a+(b||0),0)};}
   function updateOverlay(){
     const mode=paused?'paused':game.state==='won'?'won':'';const fresh=overlayMode!==mode;overlayMode=mode;$('overlay').hidden=!mode;if(!mode)return;
-    const finished=game.index===E.LEVELS.length-1;
+    const last=game.index===E.LEVELS.length-1;
+    const finished=last&&summary().holes===E.LEVELS.length;
     $('result-symbol').classList.toggle('won', mode === 'won');
     $('result-symbol').textContent=mode==='paused'?'Ⅱ':'';
     $('result-kicker').textContent=t(mode==='paused'?'littleBreak':'holeComplete',{number:game.index+1});
@@ -35,7 +38,7 @@
     $('result-description').textContent=t(mode==='paused'?'pauseNote':finished?'finalResult':'result',{shots:game.shots,par:game.level.par,total:summary().total});
     $('result-stars').textContent=mode==='won'?'★'.repeat(game.stars())+'☆'.repeat(3-game.stars()):'';
     $('result-record').textContent=mode==='won'?t(newBest?'newBest':'bestRecord',{value:save.best[game.index]}):'';
-    $('result-main').textContent=t(mode==='paused'?'resume':finished?'scorecard':'next');$('result-retry').hidden=mode!=='won';
+    $('result-main').textContent=t(mode==='paused'?'resume':last?'scorecard':'next');$('result-retry').hidden=mode!=='won';
     if(fresh)$('result-main').focus({preventScroll:true});
   }
   function updateUI(){
@@ -58,12 +61,23 @@
       if(event==='switch'){setHint('switched');scene.burst(game.level.switch.x,game.level.switch.y,'switch');}
       if(event==='spring'){setHint('spring');scene.burst(game.ball.x,game.ball.y,'spring');}
       if(event==='locked')setHint('lockedCup');if(event==='penalty')setHint('penalty');
-      if(event==='win'){newBest=save.best[game.index]===null||game.shots<save.best[game.index];save.best[game.index]=Math.min(save.best[game.index]??Infinity,game.shots);save=E.cleanSave(save);persist();setHint('holed');scene.burst(game.ball.x,game.ball.y-30,'win');}
+      if(event==='win'){newBest=save.best[game.index]===null||game.shots<save.best[game.index];save.best[game.index]=Math.min(save.best[game.index]??Infinity,game.shots);save=E.cleanSave(save,courseRules);persist();setHint('holed');scene.burst(game.ball.x,game.ball.y-30,'win');}
       beep(event);
     }updateUI();
   }
   function draw(dt=0){scene.draw(game,aim,!!drag,dt);}
-  function frame(now){raf=0;const dt=Math.min((now-lastTime)/1000,.05);lastTime=now;if(!paused&&!$('dialog').open&&!document.hidden){game.advance(game.state === 'moving' ? dt * GamePace.rate : dt);processEvents();draw(dt);}if(!paused&&!$('dialog').open&&!document.hidden&&(game.state!=='won'||scene.particles.length))raf=requestAnimationFrame(frame);}
+  function frame(now) {
+    raf=0;
+    if (paused || $('dialog').open || document.hidden) return;
+    const dt=Math.min((now-lastTime)/1000,.05);
+    lastTime=now;
+    game.advance(game.state==='moving' ? dt * GamePace.rate : dt);
+    processEvents();
+    draw(dt);
+    // A moving panel can hit a stationary ball, even in reduced motion.
+    const waiting=game.state==='ready' && (!scene.reduced || game.level.movers?.length);
+    if (game.state==='moving' || waiting || scene.particles.length) raf=requestAnimationFrame(frame);
+  }
   function startLoop(){if(!raf&&!paused&&!document.hidden&&!$('dialog').open){lastTime=performance.now();raf=requestAnimationFrame(frame);}}
   function stopLoop(){cancelAnimationFrame(raf);raf=0;draw();}
   function cancelDrag(message=true){if(!drag)return;const old=drag;drag=null;aim=old.initial;canvas.classList.remove('dragging');if(canvas.hasPointerCapture(old.id))canvas.releasePointerCapture(old.id);if(message)setHint('cancelled');updateUI();draw();}
@@ -79,15 +93,19 @@
   $('dialog').addEventListener('click',e=>{if(e.target!==$('dialog'))return;const r=$('dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('dialog').close();});
   $('help').addEventListener('click',()=>openDialog('help'));$('scorecard').addEventListener('click',()=>openDialog('score'));$('strike').addEventListener('click',strike);$('pause').addEventListener('click',()=>togglePause());$('restart').addEventListener('click',()=>loadLevel(game.index));$('result-retry').addEventListener('click',()=>loadLevel(game.index));
   $('result-main').addEventListener('click',()=>{if(paused)togglePause(false);else if(game.index===E.LEVELS.length-1)openDialog('score');else loadLevel(game.index+1);});
-  $('sound').addEventListener('click',()=>{sound=!sound;if(sound){soundReady();if(audio)audio.resume().then(()=>beep('switch')).catch(()=>{});}else audio?.suspend().catch(()=>{});try{(window.BooplandFeed?.storage ?? localStorage).setItem(storageKey+'-sound',String(sound));}catch{}updateUI();});
+  $('sound').addEventListener('click',()=>{sound=!sound;if(sound){soundReady();if(audio)audio.resume().then(()=>beep('switch')).catch(()=>{});}else audio?.suspend().catch(()=>{});try{pageStorage().setItem(storageKey+'-sound',String(sound));}catch{}updateUI();});
   for(const id of ['angle','power'])$(id).addEventListener('input',()=>{aim[id]=Number($(id).value);setHint('aiming',{angle:Math.round(aim.angle),power:Math.round(aim.power)});syncAim();draw();});
   function updateDrag(e){const dx=drag.x-e.clientX,dy=e.clientY-drag.y,length=Math.hypot(dx,dy),range=Math.min(155,Math.max(85,scene.width*.4));drag.valid=length>=7;aim.angle=E.clamp(Math.atan2(Math.max(0,dy),dx)*180/Math.PI,0,180);aim.power=E.clamp(length/range*100,3,100);syncAim();setHint('aiming',{angle:Math.round(aim.angle),power:Math.round(aim.power)});draw();}
-  canvas.addEventListener('pointerdown',e=>{if(e.button!==0||drag||paused||$('dialog').open||game.state!=='ready')return;e.preventDefault();canvas.focus({preventScroll:true});soundReady();drag={id:e.pointerId,x:e.clientX,y:e.clientY,valid:false,initial:{...aim}};canvas.setPointerCapture(e.pointerId);canvas.classList.add('dragging');updateUI();});
+  canvas.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary||drag||paused||$('dialog').open||game.state!=='ready')return;e.preventDefault();canvas.focus({preventScroll:true});soundReady();drag={id:e.pointerId,x:e.clientX,y:e.clientY,valid:false,initial:{...aim}};canvas.setPointerCapture(e.pointerId);canvas.classList.add('dragging');updateUI();});
   canvas.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){e.preventDefault();updateDrag(e);}});
   canvas.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;updateDrag(e);const valid=drag.valid;if(!valid){cancelDrag();return;}const id=drag.id;drag=null;canvas.classList.remove('dragging');if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);strike();updateUI();});
-  canvas.addEventListener('pointercancel',()=>cancelDrag());canvas.addEventListener('lostpointercapture',()=>{if(drag)cancelDrag();});
+  function cancelPointer(event) {
+    if (drag?.id === event.pointerId) cancelDrag();
+  }
+  canvas.addEventListener('pointercancel',cancelPointer);
+  canvas.addEventListener('lostpointercapture',cancelPointer);
   window.addEventListener('keydown',e=>{
-    if($('dialog').open)return;
+    if(e.ctrlKey||e.altKey||e.metaKey||$('dialog').open)return;
     if(e.key==='Escape'&&drag){e.preventDefault();cancelDrag();return;}
     const target=e.target,interactive=target instanceof Element&&target.matches('button,a,input,select,textarea');
     if(e.code==='KeyP'||e.key==='Escape'){e.preventDefault();if(!e.repeat)togglePause();return;}
@@ -98,7 +116,7 @@
     if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft')aim.angle=E.clamp(aim.angle+2,0,180);if(e.key==='ArrowRight')aim.angle=E.clamp(aim.angle-2,0,180);if(e.key==='ArrowUp')aim.power=E.clamp(aim.power+2,3,100);if(e.key==='ArrowDown')aim.power=E.clamp(aim.power-2,3,100);syncAim();setHint('aiming',{angle:Math.round(aim.angle),power:Math.round(aim.power)});draw();}
   });
   function backgroundPause(){cancelDrag(false);if(game.state!=='won')togglePause(true);else stopLoop();audio?.suspend().catch(()=>{});}
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)backgroundPause();else draw();});window.addEventListener('blur',backgroundPause);window.addEventListener('pagehide',()=>{persist();stopLoop();audio?.suspend().catch(()=>{});});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)backgroundPause();else draw();});window.addEventListener('blur',backgroundPause);window.addEventListener('pagehide',()=>{if(!persistent)persist();stopLoop();audio?.suspend().catch(()=>{});});
   window.addEventListener('boopland:languagechange',()=>{updateUI();if($('dialog').open){$('dialog-title').textContent=t(dialogKind==='help'?'help':'scorecard');if(dialogKind==='score')renderScorecard();}draw();});
   new ResizeObserver(()=>{cancelDrag(false);scene.resize();draw();}).observe($('stage'));
   setHint('tip'+(game.index+1));updateUI();draw();startLoop();

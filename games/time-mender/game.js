@@ -21,18 +21,29 @@ const icons={
 };
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
 $$('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
+if(!window.BooplandProgress)return;
+const localProgress=window.BooplandProgress({
+  merge(next,other){
+    if(other.v!==1||!Array.isArray(other.best))return;
+    for(const [i,path] of other.best.slice(0,boards.length).entries()){
+      if(!Array.isArray(path)||path.length>4096)continue;
+      if(next.best[i]&&next.best[i].length<=path.length)continue;
+      if(replay(boards[i],path)?.at(-1).status!=='win')continue;
+      next.best[i]=path;
+    }
+  }
+});
 const key='boopland:time-mender:1',dlg=$('dialog'),buttons=$$('#actions button');
 const par=boards.map(b=>solve(b,initial(b)).length),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let level=0,b,s,route=[],history,best=[],sel=0,shown=false,advice=null,mode='',target=0,anim,frame,hover=null,memory=false,ready=false;
 function load(){
   try{
-    const raw=(window.BooplandFeed?.storage ?? localStorage).getItem(key);
+    const raw=(window.BooplandFeed?.storage ?? localProgress).getItem(key);
     if(!raw||raw.length>250000)return;
     const data=JSON.parse(raw);
     if(!data||data.v!==1||!Array.isArray(data.best))return;
     for(const [i,r] of data.best.slice(0,boards.length).entries()){
-      if(!Array.isArray(r)||r.length>4096||replay(boards[i],r)?.at(-1).status!=='win')break;
-      best.push(r);
+      if(Array.isArray(r)&&r.length<=4096&&replay(boards[i],r)?.at(-1).status==='win')best[i]=r;
     }
     if(!Number.isInteger(data.level)||!boards[data.level]||data.level>best.length)return;
     level=data.level;
@@ -47,7 +58,7 @@ function load(){
 }
 function save(){
   try{
-    (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({v:1,best,level,route,sel}));memory=false;
+    (window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify({v:1,best,level,route,sel}));memory=false;
   }catch{memory=true}
 }
 const locked=()=>!!mode||!!anim||!ready;
@@ -139,9 +150,10 @@ function paint(){
     if(active.kind!=='T')strip.append(' ↺');
   }
   $('#undo').disabled=!route.length;
+  for(const button of $$('#objects button,#levels,#hint,#reset'))button.disabled=!!anim;
   $('#hint').setAttribute('aria-pressed',shown);
   buttons.forEach((e,k)=>{
-    e.disabled=!step(b,s,aid(k));
+    e.disabled=!!anim||!step(b,s,aid(k));
     e.classList.toggle('point',!!(advice&&(shown||level===0&&!route.length)&&advice[0]===aid(k)));
   });
   Workshop.setButtons(b);draw();
@@ -156,7 +168,7 @@ function runFrame(now){
   anim.time=now;draw();
   if(anim.f<1)frame=requestAnimationFrame(runFrame);
   else{
-    anim=null;$('#scene').removeAttribute('aria-busy');
+    anim=null;$('#scene').removeAttribute('aria-busy');paint();
     if(s.status)open(s.status);
   }
 }
@@ -181,7 +193,9 @@ function move(id){
   frame=requestAnimationFrame(runFrame);
 }
 function undo(){
-  if(!route.length||locked())return;
+  if(!route.length||mode||!ready)return;
+  // The move is committed at takeoff. Undo must also work before landing.
+  if(anim){cancelAnimationFrame(frame);anim=null;$('#scene').removeAttribute('aria-busy')}
   const [i]=action(route.pop());if(i>=0)sel=i;
   history.pop();s=history.at(-1);shown=false;hover=null;settle();paint();
 }
@@ -280,7 +294,7 @@ for(const key of ['levels','pause','help'])$('#'+key).onclick=()=>{if(!mode&&(ke
 document.addEventListener('keydown',e=>{
   if(!ready||mode||e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;
   const k=e.key.toLowerCase();
-  if(k==='escape')open('pause');
+  if(k==='escape'){e.preventDefault();open('pause')}
   if(k==='z')undo();
   if(k==='h')hint();
   if(k==='arrowleft'||k==='arrowright')choose((sel+(k==='arrowleft'?-1:1)+b.n)%b.n);

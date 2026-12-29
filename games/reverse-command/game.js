@@ -6,11 +6,21 @@
   const $=id=>document.getElementById(id);
   const t=(key,values)=>window.BooplandI18n.t('reverse.'+key,values);
   const key='boopland-reverse-command';
+  const storage=window.BooplandFeed?.storage ?? window.BooplandProgress({
+    merge(next,other) {
+      const old=E.profile(JSON.stringify(other));
+      next.stars=next.stars.map((v,i)=>v|old.stars[i]);
+      for(const k of Object.keys(old.records))next.records[k]=Math.max(next.records[k],old.records[k]);
+      const scores={...old.scores};
+      for(const [id,n] of Object.entries(next.scores))scores[id]=Math.max(scores[id]||0,n);
+      next.scores=Object.fromEntries(Object.entries(scores).slice(-72));
+    }
+  });
   let data, volatile=false, audioContext;
-  try { data=E.profile((window.BooplandFeed?.storage ?? localStorage).getItem(key)); }
+  try { data=E.profile(storage.getItem(key)); }
   catch { data=E.profile(null); volatile=true; }
-  function save(){
-    try { (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data)); }
+  function save(setting){
+    try { storage.setItem(key,JSON.stringify(data),setting); volatile=false; }
     catch { volatile=true; }
   }
 
@@ -388,7 +398,7 @@
     if(button&&!button.disabled)input(button.dataset.answer);
   });
   $('pause').onclick=()=>phase==='paused'?resume():pause();
-  $('sound').onclick=()=>{data.sound=!data.sound;save();renderTools();tone();};
+  $('sound').onclick=()=>{data.sound=!data.sound;save('sound');renderTools();tone();};
   $('help').onclick=()=>{pause();$('help-dialog').showModal();$('help-dialog').scrollTop=0;};
   $('close-help').onclick=$('got-it').onclick=()=>$('help-dialog').close();
   document.addEventListener('keydown',event=>{

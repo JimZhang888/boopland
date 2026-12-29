@@ -3,6 +3,18 @@
   const $=id=>document.getElementById(id);
   const E=MagnetRail, levels=MagnetLevels, art=MagnetBoard(document.querySelector('canvas'));
   const t=(name,n)=>BooplandI18n.t('mb.'+name,{n});
+  if(!window.BooplandProgress)return;
+  const localProgress=window.BooplandProgress({
+    merge(next,other){
+      if(!Array.isArray(other.records))return;
+      for(let i=0;i<levels.length;i++){
+        const path=other.records[i],out=valid(levels[i],path);
+        if(out?.end!=='win')continue;
+        const own=next.records[i];
+        if(!own||out.flips<own.filter(v=>v>=0).length)next.records[i]=path;
+      }
+    }
+  });
   const dialog=document.querySelector('dialog'),key='boopland:magnet-bots:1';
   const icons={
     back:'M21 12H3m8-8-8 8 8 8',help:'M8 8a4 4 0 1 1 6 3.5q-2 1-2 3m0 4h.1 M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
@@ -21,12 +33,11 @@
   const valid=(l,p)=>Array.isArray(p)&&p.length<=l.limit&&E.replay(l,p);
   function load() {
     try {
-      const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
+      const data=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(key));
       if (!data||!Array.isArray(data.records)) return;
       for (let i=0;i<levels.length;i++) {
         const rec=data.records[i];
-        if (valid(levels[i],rec)?.end!=='win') break;
-        records.push(rec);
+        if (valid(levels[i],rec)?.end==='win') records[i]=rec;
       }
       if(Number.isInteger(data.level)&&data.level>=0&&data.level<=records.length&&data.level<levels.length){
         level=data.level;
@@ -35,7 +46,7 @@
     } catch {}
   }
   function save(){
-    try {(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({level,path,records}));} catch {}
+    try {(window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify({level,path,records}));} catch {}
   }
   function gold(i){return records[i]?.filter(x=>x>=0).length===levels[i].par;}
   function result(){
@@ -101,7 +112,7 @@
     $('hint').setAttribute('aria-pressed',cue!==null);
     $('eye').setAttribute('aria-pressed',preview);
     document.querySelectorAll('[data-i18n-label]').forEach(b=>b.title=b.getAttribute('aria-label'));
-    paint();
+    paint();wake();
   }
   function choose(i) {
     if(!loaded||mode||running||state.end||i>=buttons.length)return;
@@ -117,8 +128,15 @@
     peek=null;cue=null;hit=false;
     path.push(i);E.begin(state,i);running=true;ticks=0;stamp=0;acc=0;save();update();
   }
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let raf=0,idle=0;
+  function wake(){
+    clearTimeout(idle);
+    if(loaded&&!raf&&!mode&&!document.hidden)raf=requestAnimationFrame(frame);
+  }
+  reduced.addEventListener('change',()=>{if(loaded){paint();wake()}});
   function frame(now) {
-    requestAnimationFrame(frame);
+    raf=0;
     if(mode||document.hidden||!loaded)return;
     const dt=stamp?Math.min(.08,(now-stamp)/1000):0;
     stamp=now;clock+=dt;
@@ -135,7 +153,9 @@
         if(ticks===E.PULSE||state.end){running=false;result();}
       }
       paint();
-    } else if(clock-lastDraw>=1/24) paint();
+    } else if(!reduced.matches&&clock-lastDraw>=1/24) paint();
+    if(running)wake();
+    else if(!mode&&!reduced.matches)idle=setTimeout(wake,41);
   }
   function undo(){if(path.length)reset(level,path.slice(0,-1));}
   function hint(){
@@ -194,9 +214,9 @@
       picture('bot');record('grid',t('level',level+1));action('retry',()=>reset());action('resume',close,true);
     }
     if(!dialog.open) dialog.showModal();
-    dialog.scrollTop=0;
+    dialog.querySelector('.reading').scrollTop=0;
     if(name==='map') $('grid').querySelector('[aria-current]').scrollIntoView({block:'nearest'});
-    else actions.querySelector('.primary')?.focus({preventScroll:true});
+    else (name==='help'?$('close'):actions.querySelector('.primary'))?.focus({preventScroll:true});
   }
   $('close').onclick=()=>state.end?popup(state.end):close();
   dialog.oncancel=e=>{e.preventDefault();if(!state.end)close();else if(mode==='map')popup(state.end);};
@@ -208,7 +228,7 @@
     if(!loaded||mode||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
     const k=e.key.toLowerCase();
     if(/^[1-4]$/.test(k)) choose(Number(k)-1);
-    else if(k==='escape')popup('pause');
+    else if(k==='escape'){e.preventDefault();popup('pause')}
     else if(k==='z')undo();
     else if(k==='r')reset();
     else if(k==='h')hint();
@@ -218,16 +238,17 @@
     stamp=0;
     if(loaded&&!mode)popup('pause');
   }
+  window.addEventListener('blur',()=>{if(running)suspend()});
   document.addEventListener('freeze',suspend);
   document.addEventListener('visibilitychange',()=>{
     stamp=0;
-    if(document.hidden)suspend();
+    if(document.hidden)suspend();else wake();
   });
   window.addEventListener('boopland:languagechange',()=>{if(loaded){update();if(mode)popup(mode);}});
   new ResizeObserver(resize).observe(document.querySelector('canvas'));
   window.addEventListener('resize',resize);
   const ready=art.ready.then(()=>{
-    load();loaded=true;reset(window.BooplandFeed?.pick(levels.length) ?? level,path);requestAnimationFrame(frame);
+    load();loaded=true;reset(window.BooplandFeed?.pick(levels.length) ?? level,path);
   });
   window.BooplandLoader?.waitFor(ready);
 })();

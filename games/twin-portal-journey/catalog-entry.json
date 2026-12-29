@@ -13,11 +13,11 @@
     "de": { "title": "Reise durch zwei Türen", "description": "Verbinde zwei Türen im gezeichneten Papierinstitut. Verwandle Fallen in Fliegen, trage Kisten und stelle achtzehn Notizbuchseiten zu." },
     "es": { "title": "El viaje de las dos puertas", "description": "Conecta dos puertas en un instituto de papel dibujado a mano. Convierte caídas en vuelos, lleva cajas y entrega dieciocho páginas." },
     "pt-BR": { "title": "Jornada entre duas portas", "description": "Conecte duas portas num instituto de papel desenhado à mão. Transforme quedas em voos, carregue caixas e entregue dezoito páginas." },
-    "vi": {"title":"Phiêu lưu hai cổng","description":"Kết nối hai cửa trong một viện giấy vẽ tay. Để biến một cơn rơi thành một chuyến bay, mang những cái hộp, và đưa 18 trang sách."},
-    "tr": {"title":"İkiz geçitler","description":"El çizimi bir kağıt enstitüsünde iki kapıyı birleştir. Düşüşten uçuşa geçiş, sandık taşımak ve 18 sayfalık bir not defteri vermek."},
-    "id": {"title":"Dua Portal","description":"Hubungan dua pintu di institut kertas yang digambar tangan. Mengubah jatuh menjadi terbang, membawa kotak, dan mengirimkan 18 halaman buku catatan."},
+    "vi": {"title":"Phiêu lưu hai cổng","description":"Mở hai cổng thông nhau trong viện nghiên cứu vẽ tay. Tận dụng đà rơi để vượt khe giấy, mang theo thùng gỗ và gửi đi 18 trang ghi chép."},
+    "tr": {"title":"İkiz geçitler","description":"Elle çizilmiş laboratuvarda birbirine bağlı iki geçit aç. Düşüş hızınla kâğıt yarıklarını aş, tahta kasayı taşı ve 18 sayfa notu postala."},
+    "id": {"title":"Dua Portal","description":"Buka dua portal yang terhubung di laboratorium bergambar tangan. Manfaatkan laju jatuh untuk melompati celah kertas, bawa peti kayu, dan kirim 18 halaman catatan."},
     "zh-TW": {"title":"雙門奇旅","description":"在手繪紙頁研究所展開兩扇相通的門，借下落的速度飛越紙縫，帶著木箱寄出十八頁手記。"},
-    "ru": {"title":"Два портала","description":"Соедините две двери в руке рисуется бумаги института. Переверните падение в полет, носить ящики, и доставить восемнадцать страниц тетрадь."},
-    "it": {"title":"Portali gemelli","description":"Collegare due porte in un istituto di carta disegnato a mano. Trasforma una caduta in volo, trasporta casse e consegna diciotto pagine di quaderno."}
+    "ru": {"title":"Два портала","description":"Откройте два связанных портала в рисованной лаборатории. Разгоняйтесь в падении, перелетайте через разрывы бумаги, переносите ящики и отправьте 18 страниц записей."},
+    "it": {"title":"Portali gemelli","description":"Apri due portali collegati in un laboratorio disegnato a mano. Sfrutta la velocità di caduta per superare gli strappi nella carta, trasporta casse e spedisci 18 pagine di appunti."}
   }
 }

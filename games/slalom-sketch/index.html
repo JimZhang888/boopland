@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4f1e8">
   <title data-i18n="slalom.title">山道速降</title>
-  <script src="../../game-loader.js?v=2" data-random-start data-scripts="6"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="6"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=e50a5de62c17">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
     <symbol id="mountains" viewBox="0 0 64 64"><path d="M4 47 20 21l6 9L37 10l23 37-13-8-7 4-9-8-7 6-5-2z" fill="#ebe5d7" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m27 27 10-17 12 20-8-4-3 3-3-7-4 7zm-15 7 8-13 7 11-6-2-2 4-2-3z" fill="#687d78"/><path d="M5 51q24 3 52-2m-41 7 29-2" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
     <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4q4-3 8 0t7 0l-1 9q-4 2-8-1t-6 0"/></symbol>
@@ -40,14 +40,14 @@
           <button id="pause" class="pause" disabled data-i18n-label="slalom.pause" data-i18n-title="slalom.pause"><svg class="icon"><use href="#pause-icon"/></svg></button>
         </div>
         <div class="slope">
-          <canvas id="scene" data-i18n-label="slalom.canvas" role="img" tabindex="-1"></canvas>
+          <canvas id="scene" data-drag-input="pointer" data-i18n-label="slalom.canvas" role="img" tabindex="-1"></canvas>
           <div class="signs"><span id="forecast"></span><span id="velocity"></span></div>
           <div class="feedback" role="status"><span id="split"></span><span id="feedback"></span></div>
         </div>
         <div class="edges">
-          <button class="edge" data-dir="-1" data-i18n-label="slalom.left"><svg class="icon"><use href="#left-arrow"/></svg><span data-i18n="slalom.left"></span></button>
-          <button class="edge" data-dir="0" data-i18n="slalom.brake"></button>
-          <button class="edge" data-dir="1" data-i18n-label="slalom.right"><span data-i18n="slalom.right"></span><svg class="icon"><use href="#right-arrow"/></svg></button>
+          <button class="edge" data-drag-input="pointer" data-dir="-1" data-i18n-label="slalom.left"><svg class="icon"><use href="#left-arrow"/></svg><span data-i18n="slalom.left"></span></button>
+          <button class="edge" data-drag-input="pointer" data-dir="0" data-i18n="slalom.brake"></button>
+          <button class="edge" data-drag-input="pointer" data-dir="1" data-i18n-label="slalom.right"><span data-i18n="slalom.right"></span><svg class="icon"><use href="#right-arrow"/></svg></button>
         </div>
       </section>
       <aside class="course-paper">
@@ -81,11 +81,11 @@
       </div>
     </div>
   </main>
-  <script src="../../i18n.js"></script>
-  <script src="translations.js"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script>
+  <script src="translations.js?v=2a9ac8c58aa9"></script>
   <script src="engine.js"></script>
-  <script src="records.js?v=93ddaebb0d7c"></script>
+  <script src="records.js?v=3e9ed1c0ac65"></script>
   <script src="scene.js"></script>
-  <script src="game.js?v=c883be820104"></script>
+  <script src="game.js?v=cf240e33698b"></script>
 </body>
 </html>

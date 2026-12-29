@@ -31,6 +31,7 @@
   mount({
     count: 12,
     live: true,
+    running: () => s.go,
     multi: true,
     init() {
       s.x = 210;

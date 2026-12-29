@@ -1,5 +1,13 @@
 Folio(
-  { art: 'noodle tea arcade grill candy cream bread water star coin', icon: 'noodle', h: 700 },
+  {
+    art: 'noodle tea arcade grill candy cream bread water star coin', icon: 'noodle', h: 700,
+    accepts(data, level, { list, index }) {
+      const n = level.order.length;
+      const order = (a) => list(a, (i) => level.order.includes(i)) && a.length === n && new Set(a).size === n;
+      return order(data.order) && list(data.history, order) && index(data.who, level.guests.length) &&
+        index(data.col, n) && index((data.sel ?? -1) + 1, n + 1);
+    },
+  },
   (F, l, index, data) => {
     const {
       t,
@@ -26,12 +34,12 @@ Folio(
     const R = Rules;
 
     let { order, history, who, col } = data || { order: l.order, history: [], who: 0, col: 0 },
-      sel = -1,
+      sel = data?.sel ?? -1,
       hint = [],
-      inspected = false,
+      inspected = !!data?.inspected,
       walking = false,
-      stopped = false,
-      stepTime = 0,
+      stopped = !!data?.stopped,
+      stepTime = data?.stepTime || 0,
       flash = 1,
       last = [];
     let n = order.length,
@@ -41,6 +49,8 @@ Folio(
       Y = (i) => 183 + dy * (i + 0.5),
       icons = ['bread', 'water', 'star'],
       shops = ['noodle', 'tea', 'arcade', 'grill', 'candy', 'cream'];
+    let cursor = sel >= 0 ? sel : inspected ? (who + 1) * n + col : 0;
+    const pointAt = (i) => [X(i % n), i < n ? 87 : Y(Math.floor(i / n) - 1)];
     const bill = () => R.sale(l, order);
     const min = R.best(l).min;
     const dir = () => (l.guests[who][1] ? -1 : 1);
@@ -84,6 +94,7 @@ Folio(
         if (!l.guests[j]) return;
         sel = -1;
         hint = [];
+        cursor = (j + 1) * n + k;
         who = j;
         col = k;
         inspected = true;
@@ -91,6 +102,7 @@ Folio(
       }
       if (ended() || x < 53 || x > 546) return;
       inspected = false;
+      cursor = k;
       if (sel < 0) {
         sel = k;
         return;
@@ -112,6 +124,7 @@ Folio(
       let goal = R.best(l, order).routes[0],
         k = order.findIndex((v, j) => v !== goal[j]);
       hint = [k, order.indexOf(goal[k])];
+      if (k >= 0) cursor = k;
       sel = -1;
       inspected = false;
     }
@@ -198,6 +211,7 @@ Folio(
       pic(icons[price ? need : wants], 360, y, 55);
       pic('coin', 445, y, 40);
       text('+' + price, 496, y, 29, price ? green : rust);
+      F.mark(pointAt(cursor), w * 0.87, cursor < n ? 144 : Math.min(95, dy * 0.78));
     }
     function ui() {
       let { total, rows } = bill();
@@ -237,7 +251,22 @@ Folio(
     }
     return {
       ui,
-      save: () => ({ order, history, who, col }),
+      keys: [['← ↑ ↓ → · 1–' + n, 'chooseKey'], ['Enter', 'confirmKey'], ['W', 'walk', 'pause']],
+      key(code, { confirm, digit }) {
+        if (code === 'KeyW') return F.activate('walk', 'pause', 'resume');
+        if (F.direction(code)) cursor = F.choose(code, cursor, n, l.guests.length + 1);
+        else if (digit && digit <= n) cursor = digit - 1;
+        else if (confirm) up(pointAt(cursor));
+        else if (code === 'Escape') {
+          sel = -1;
+          hint = [];
+          inspected = false;
+          walking = stopped = false;
+        } else return false;
+        return true;
+      },
+      inProgress: () => history.length || inspected || sel >= 0,
+      save: () => ({ order, history, who, col, inspected, sel, stopped: walking || stopped, stepTime }),
       up,
       draw: paint,
       moving: () => flash < 1 || walking,
