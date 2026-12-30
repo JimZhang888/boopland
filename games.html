@@ -294,21 +294,35 @@
     .cover:has(img) :is(.cover-mark, .cover-note) { display: none; }
     .cover-mark { font: 38px var(--hand); opacity: .77; letter-spacing: 8px; padding-left: 8px; max-width: 90%; overflow-wrap: anywhere; text-align: center; }
     .cover-note { position: absolute; bottom: 15px; max-width: calc(100% - 24px); text-align: center; font: italic 12px var(--serif); letter-spacing: .8px; opacity: .8; }
-    .card-body { position: relative; padding: 10px 15px 18px; flex: auto; }
+    .card-body { position: relative; padding: 6px 15px 16px; flex: auto; }
     .card-body::before, .card-body::after {
       content: ""; pointer-events: none; position: absolute; z-index: -1; left: 6%; bottom: 0;
       width: 37%; height: 0; border-radius: 50%; box-shadow: 0 0 6px 1.45px #613f1c24; transform: rotate(1.1deg);
     }
     .card-body::after { left: auto; right: 6%; transform: rotate(-1deg); box-shadow: 0 0 6px 1.1px #613f1c1a; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .card-title { margin: 0; font: 21px/1.4 var(--hand); letter-spacing: .6px; overflow-wrap: anywhere; text-wrap: balance; }
-    .category {
-      display: inline-flex; align-items: center; gap: 4px; flex: none; max-width: 50%; min-width: 0;
-      font: 13px/1.45 var(--hand); letter-spacing: .8px; text-align: right; overflow-wrap: anywhere;
+    /* Keep apostrophes tight in names such as Cub’s Key Forge. */
+    @font-face {
+      font-family: "Card Apostrophe";
+      src: local("Georgia"), local("Times New Roman"), local("Noto Serif"), local("Roboto");
+      unicode-range: U+2019;
     }
-    .category svg { width: 18px; height: 18px; flex: none; transform: rotate(-5deg); }
+    .card-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
+    .card-title { margin: 0; font: 21px/1.35 "Card Apostrophe", var(--hand); letter-spacing: .3px; overflow-wrap: anywhere; text-wrap: balance; }
+    .card-title.is-compact { font-size: 18.5px; letter-spacing: 0; }
+    .category {
+      display: flex; align-items: center; gap: 4px;
+      font: 13px/1.4 var(--hand); letter-spacing: .2px; overflow-wrap: anywhere; text-wrap: balance;
+    }
+    .category svg { width: 16px; height: 16px; flex: none; transform: rotate(-5deg); }
+    /* The rule and sparkle use only the space left by the translated category. */
+    .category::after {
+      content: ""; flex: 1; height: .9em; margin-inline-start: .3em;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'%3E%3Cpath fill='%23d19a46' d='M7 0Q8 8 14 9Q8 10 7 18Q6 10 0 9Q6 8 7 0Z'/%3E%3C/svg%3E") right center / min(100%, .7em) auto no-repeat,
+        linear-gradient(90deg, #d7bc8d66, #d7bc8d) left center / max(0px, 100% - 1.2em) 1px no-repeat;
+    }
     .card-description {
-      margin: 7px 0 0; font: 450 12.5px/1.78 "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      margin: 4px 0 0; font: 450 12.5px/1.78 "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
       color: #62513d; text-wrap: balance; line-break: strict; overflow-wrap: anywhere;
     }
     .card-description .term { white-space: nowrap; }
@@ -431,15 +445,15 @@
       .card-body { padding: 5px 9px 11px; flex: none; }
       .played-at { margin-top: 3px; font-size: 11px; }
       .played-at span { display: none; }
-      .card-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
-      .card-title { font-size: clamp(14px, 4vw, 15px); line-height: 1.35; letter-spacing: 0; }
-      .category { font-size: 11px; gap: 2px; letter-spacing: 0; max-width: none; text-align: left; }
+      .card-top { gap: 2px; }
+      .card-title { font-size: clamp(14px, 4vw, 15px); letter-spacing: 0; }
+      .card-title.is-compact { font-size: 13px; }
+      .category { font-size: 11px; gap: 2px; letter-spacing: 0; }
       .category svg { width: 13px; height: 13px; }
     }
     @media (max-width: 364px) {
-      :root:lang(zh) .card-body { padding-inline: 7px; }
-      :root:lang(zh) .card-title { font-size: clamp(13px, 4vw, 15px); }
-      .category svg { display: none; }
+      .card-body { padding-inline: 7px; }
+      .category::after { display: none; }
     }
     /* Longer translations need more space for the filter and page controls. */
     :root:not(:lang(zh)) .category-filter select { font-family: var(--system-body); font-size: 13px; }
@@ -876,8 +890,26 @@
         return node;
       }
 
+      // Try one smaller size only if it saves a line. Batch layout reads for the whole page.
+      let titleFrame;
+      function scheduleTitleFit() {
+        if (titleFrame) return;
+        titleFrame = requestAnimationFrame(() => {
+          titleFrame = 0;
+          const titles = [...grid.querySelectorAll('.card-title')];
+          const wraps = title => title.offsetHeight > parseFloat(getComputedStyle(title).lineHeight) * 1.5;
+          for (const title of titles) title.classList.remove('is-compact');
+          const long = titles.filter(wraps);
+          for (const title of long) title.classList.add('is-compact');
+          for (const title of long.filter(wraps)) title.classList.remove('is-compact');
+        });
+      }
+      window.addEventListener('resize', scheduleTitleFit);
+      document.fonts?.addEventListener('loadingdone', scheduleTitleFit);
+
       function loadCardDetails(card) {
         card.removeAttribute('data-deferred');
+        scheduleTitleFit();
         const img = card.querySelector('img[data-src]');
         if (img) img.src = img.dataset.src;
         cardObserver?.unobserve(card);
@@ -1044,7 +1076,7 @@
         const top = element('div', 'card-top');
         const label = createCategory(game);
         card.setAttribute('aria-label', t('open', { title: game.title }) + ' · ' + label.title);
-        top.append(element('h2', 'card-title', game.title), label);
+        top.append(label, element('h2', 'card-title', game.title));
         body.append(top, createDescription(game.description));
         if (playedAt) {
           const date = element('time', 'played-at');
@@ -1297,6 +1329,7 @@
       function enableFonts() {
         if (activeGame) return;
         document.documentElement.classList.add('cards-ready');
+        scheduleTitleFit();
         clearTimeout(fontTimer);
         grid.removeEventListener('load', checkCovers, true);
         grid.removeEventListener('error', checkCovers, true);
@@ -1313,6 +1346,7 @@
       grid.addEventListener('error', checkCovers, true);
 
       function scheduleFonts() {
+        scheduleTitleFit();
         if (document.documentElement.classList.contains('cards-ready')) return;
         clearTimeout(fontTimer);
         fontTimer = setTimeout(enableFonts, 5000);

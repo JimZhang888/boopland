@@ -83,6 +83,22 @@ function inspectGame({ slug, audit }) {
   return issues;
 }
 
+async function checkCardLayout(page, code) {
+  const issues = await page.locator('.game-card').evaluateAll(cards => {
+    if (!cards.length) return ['no cards'];
+    return cards.filter(card => {
+      const category = card.querySelector('.category');
+      const title = card.querySelector('.card-title');
+      const label = category.getBoundingClientRect();
+      const name = title.getBoundingClientRect();
+      return !category.textContent.trim() || !title.textContent.trim() ||
+        label.bottom > name.top || title.clientWidth !== title.parentElement.clientWidth ||
+        category.scrollWidth > category.clientWidth || title.scrollWidth > title.clientWidth;
+    }).map(card => card.href);
+  });
+  assert.deepEqual(issues, [], code + ' category above full-width title at ' + page.viewportSize().width);
+}
+
 async function checkLobby(browser) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const requests = [];
@@ -99,6 +115,7 @@ async function checkLobby(browser) {
   let count = 0;
   for (const code of codes) {
     await page.selectOption('#language-select', code);
+    await checkCardLayout(page, code);
     const result = await page.evaluate(code => {
       const search = document.getElementById('search');
       function run(query) {
@@ -134,6 +151,19 @@ async function checkLobby(browser) {
     const first = registry.GAME_LIST.find(game => game.path === './games/' + registry.GAME_PICKS[0] + '/index.html');
     const expected = (first.locales[code] || first).description;
     await page.waitForFunction(text => document.querySelector('.card-description')?.textContent === text, expected);
+    await checkCardLayout(page, code);
+  }
+  await page.selectOption('#language-select', 'en');
+  await page.fill('#search', 'Cub’s Key Forge');
+  const title = page.locator('.game-card[href*="/cub-keysmith/"] .card-title');
+  for (const width of [1280, 320]) {
+    await page.setViewportSize({ width, height: 720 });
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
+    assert.ok(await title.evaluate(el => el.clientHeight <= Math.ceil(parseFloat(getComputedStyle(el).lineHeight))),
+      'Cub’s Key Forge fits one line at ' + width);
   }
   assert.equal(requests.length, codes.length, 'one manifest and one request per additional language');
   console.log(count + ' title searches and ' + codes.length + ' description languages checked');
