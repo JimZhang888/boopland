@@ -379,6 +379,12 @@
       .tools-group { grid-column: 1 / -1; grid-row: 2; }
       .collection-tools { margin-left: auto; grid-template-columns: 160px 254px; }
     }
+    @media (min-width: 1081px) {
+      .collection.full-heading { row-gap: 12px; }
+      .full-heading .tools-group { grid-column: 1 / -1; grid-row: 2; }
+      .full-heading .collection-tools { margin-left: auto; }
+      .full-heading .pagination-top::after { display: none; }
+    }
     @media (max-width: 1000px) {
       .page { width: calc(100% - 52px); }
       .game-grid { gap: 18px 14px; }
@@ -394,8 +400,14 @@
       body::before { background-position: right -58px top; }
       .collection { gap: 10px 5px; padding-top: max(10px, env(safe-area-inset-top)); }
       .collection-label { gap: 5px; }
-      .collection-title { letter-spacing: .4px; font-size: clamp(15px, 4.9vw, 21px); }
-      .plane { width: clamp(34px, 11vw, 50px); height: auto; }
+      .collection-title { min-width: 0; letter-spacing: 0; font-size: clamp(15px, 4.9vw, 21px); }
+      .plane { width: clamp(28px, 10vw, 50px); height: auto; }
+      /* A long heading gets the full row. Put the pager beside Home and Language. */
+      .collection.full-heading { grid-template-columns: auto auto 1fr; gap: 4px 7px; }
+      .full-heading .collection-label { grid-column: 1 / -1; justify-content: center; }
+      .full-heading .tools-group { display: contents; }
+      .full-heading .pagination-top { grid-column: 3; grid-row: 2; justify-self: end; }
+      .full-heading .collection-tools { grid-column: 1 / -1; grid-row: 3; width: 100%; }
       .tools-group { gap: 7px; }
       .language-picker { margin-inline: -7px 0; }
       .collection-tools { flex: 1; grid-template-columns: minmax(110px, 40%) minmax(0, 1fr); gap: 7px; }
@@ -411,6 +423,12 @@
       .pagination-top .page-select { font-size: 15px; width: 48px; }
       .pagination-top .page-select.is-picks { font-size: 14px; }
       :root:not(:lang(zh)) .pagination-top .page-select.is-picks { width: 70px; font-size: 13px; }
+      :root:lang(en) .pagination-top .page-select.is-picks { width: 48px; }
+      @supports (field-sizing: content) {
+        :root:not(:lang(zh)) .pagination-top .page-select.is-picks {
+          field-sizing: content; width: auto; min-width: 48px; padding-inline: 1px;
+        }
+      }
       .pagination-bottom .page-select.is-picks { justify-self: center; width: 58px; }
       :root:not(:lang(zh)) .pagination-bottom .page-select.is-picks { width: 100%; font-size: 14px; }
       .pagination-top .page-button svg { width: 20px; }
@@ -432,6 +450,8 @@
       .category-filter select { padding-left: 8px; }
       .search-box input { font-size: 13px; padding-inline: 8px 4px; }
       .search-box svg { display: none; }
+      .pagination-top { margin-right: -10px; }
+      .plane { width: 28px; }
       .pagination-top .page-button { min-width: 39px; }
     }
     @media (max-width: 767px), (max-width: 1023px) and (max-height: 500px) and (pointer: coarse) {
@@ -890,12 +910,42 @@
         return node;
       }
 
+      // Measure the translated heading with the current font and pager. Keep the
+      // plane and controls, giving the title its own row before it gets too small.
+      const phoneHeader = matchMedia('(max-width: 767px)');
+      const collectionHeader = collectionHeading.closest('.collection');
+      function fitCollectionHeading() {
+        const title = collectionHeading;
+        collectionHeader.classList.remove('full-heading');
+        title.style.removeProperty('font-size');
+        const style = getComputedStyle(title);
+        const wraps = () => title.offsetHeight > Math.ceil(parseFloat(style.lineHeight));
+        if (!wraps()) return;
+        if (!phoneHeader.matches) {
+          collectionHeader.classList.add('full-heading');
+          return;
+        }
+        const size = parseFloat(style.fontSize);
+        title.style.whiteSpace = 'nowrap';
+        const width = title.scrollWidth;
+        const fit = size * (title.clientWidth - 2) / width;
+        title.style.removeProperty('white-space');
+        if (fit >= 15) {
+          title.style.fontSize = fit + 'px';
+          if (!wraps()) return;
+          title.style.removeProperty('font-size');
+        }
+        collectionHeader.classList.add('full-heading');
+        if (wraps()) title.style.fontSize = Math.max(15, size * (title.clientWidth - 2) / width) + 'px';
+      }
+
       // Try one smaller size only if it saves a line. Batch layout reads for the whole page.
       let titleFrame;
       function scheduleTitleFit() {
         if (titleFrame) return;
         titleFrame = requestAnimationFrame(() => {
           titleFrame = 0;
+          fitCollectionHeading();
           const titles = [...grid.querySelectorAll('.card-title')];
           const wraps = title => title.offsetHeight > parseFloat(getComputedStyle(title).lineHeight) * 1.5;
           for (const title of titles) title.classList.remove('is-compact');

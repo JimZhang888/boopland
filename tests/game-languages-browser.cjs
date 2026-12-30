@@ -99,6 +99,22 @@ async function checkCardLayout(page, code) {
   assert.deepEqual(issues, [], code + ' category above full-width title at ' + page.viewportSize().width);
 }
 
+async function checkLobbyHeading(page, code) {
+  const result = await page.locator('#collection-heading').evaluate(async title => {
+    await document.fonts.ready;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const style = getComputedStyle(title);
+    const rect = title.getBoundingClientRect();
+    const pager = document.querySelector('.pagination-top .pagination-controls').getBoundingClientRect();
+    const plane = document.querySelector('.collection-label .plane').getBoundingClientRect();
+    return title.textContent.trim() && rect.height > 0 && rect.height <= Math.ceil(parseFloat(style.lineHeight)) &&
+      parseFloat(style.fontSize) >= 15 && title.scrollWidth <= title.clientWidth + 1 &&
+      plane.width > 0 && plane.right <= rect.left && rect.right <= innerWidth &&
+      (!pager.width || rect.right <= pager.left || rect.bottom <= pager.top);
+  });
+  assert.ok(result, code + ' single-line lobby heading at ' + page.viewportSize().width);
+}
+
 async function checkLobby(browser) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const requests = [];
@@ -115,6 +131,7 @@ async function checkLobby(browser) {
   let count = 0;
   for (const code of codes) {
     await page.selectOption('#language-select', code);
+    await checkLobbyHeading(page, code);
     await checkCardLayout(page, code);
     const result = await page.evaluate(code => {
       const search = document.getElementById('search');
@@ -144,6 +161,13 @@ async function checkLobby(browser) {
     }, code);
     assert.deepEqual(result.misses, [], code + ' title searches');
     count += result.count;
+  }
+  for (const width of [320, 1081]) {
+    await page.setViewportSize({ width, height: 760 });
+    for (const code of codes) {
+      await page.selectOption('#language-select', code);
+      await checkLobbyHeading(page, code);
+    }
   }
   await page.setViewportSize({ width: 1280, height: 720 });
   for (const code of codes) {
