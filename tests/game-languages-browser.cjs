@@ -115,6 +115,35 @@ async function checkLobbyHeading(page, code) {
   assert.ok(result, code + ' single-line lobby heading at ' + page.viewportSize().width);
 }
 
+async function checkCategoryLabels(page, code) {
+  // A select can stay 42px high even when its label wraps. Measure the text itself.
+  const failures = await page.locator('#category-filter').evaluate(select => {
+    const original = select.selectedIndex;
+    const probe = document.createElement('span');
+    probe.style.cssText = 'position:absolute; visibility:hidden; white-space:nowrap';
+    document.body.append(probe);
+    const failures = [];
+    for (const size of ['', '16px']) {
+      select.style.fontSize = size;
+      const style = getComputedStyle(select);
+      probe.style.font = style.font;
+      const padding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+      for (const option of select.options) {
+        select.selectedIndex = option.index;
+        probe.textContent = option.label;
+        const field = select.getBoundingClientRect();
+        if (style.whiteSpace !== 'nowrap' || probe.getBoundingClientRect().width > field.width - padding + 1 ||
+            field.right > innerWidth) failures.push([option.label, style.fontSize]);
+      }
+    }
+    select.selectedIndex = original;
+    select.style.removeProperty('font-size');
+    probe.remove();
+    return failures;
+  });
+  assert.deepEqual(failures, [], code + ' category labels fit at ' + page.viewportSize().width);
+}
+
 async function checkLobby(browser) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const requests = [];
@@ -132,6 +161,7 @@ async function checkLobby(browser) {
   for (const code of codes) {
     await page.selectOption('#language-select', code);
     await checkLobbyHeading(page, code);
+    await checkCategoryLabels(page, code);
     await checkCardLayout(page, code);
     const result = await page.evaluate(code => {
       const search = document.getElementById('search');
@@ -167,6 +197,7 @@ async function checkLobby(browser) {
     for (const code of codes) {
       await page.selectOption('#language-select', code);
       await checkLobbyHeading(page, code);
+      await checkCategoryLabels(page, code);
     }
   }
   await page.setViewportSize({ width: 1280, height: 720 });
