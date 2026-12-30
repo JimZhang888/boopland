@@ -107,6 +107,19 @@
     else if(!next.bombs.length) next.status=next.mobs.length?'miss':'win';
     return {move, landed, wave, next};
   }
+  // A dodge is a separate turn. Check the landing cell after ice, walls and chains.
+  function escapes(s,d){
+    const kicked=step(s,d);
+    if(!kicked?.move.ball||kicked.next.status!=='play')return [];
+    const choices=[];
+    for(let dir=0;dir<4;dir++){
+      const after=step(kicked.next,dir);
+      if(after&&!after.move.ball&&after.next.status!=='caught'){
+        choices.push({dir,at:after.move.steps[0],to:after.next.hero});
+      }
+    }
+    return choices;
+  }
   // Prefer fewer walking moves (wait is free), then an earlier finish.
   // All timers decrease and bombs never respawn, so this graph is acyclic.
   function key(s) {
@@ -129,5 +142,5 @@
     memo.set(id,best);
     return best;
   }
-  root.Fuse={read,dirs,belts,plan,forecast,step,key,solve};
+  root.Fuse={read,dirs,belts,plan,forecast,step,key,solve,escapes};
 })(typeof window==='undefined'?module.exports:window);

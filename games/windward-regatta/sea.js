@@ -54,7 +54,7 @@ const Sea = (() => {
   }
   function create(x=200){
     return {x,y:0,h:0,target:0,v:0,n:0,frames:0,time:0,done:false,miss:false,hits:0,misses:0,
-      splits:[],trail:[[x,0,0]],stun:0,flash:0,trim:20,fast:0};
+      sail:0,splits:[],trail:[[x,0,0]],stun:0,flash:0,trim:20,fast:0};
   }
   function step(c,b){
     if (b.done) return;
@@ -63,11 +63,14 @@ const Sea = (() => {
     b.flash=Math.max(0,b.flash-dt);
     b.stun=Math.max(0,b.stun-dt);
     if(b.avoid && b.y<b.avoid.y)b.target=b.avoid.side*21;else b.avoid=null;
-    const turn=clamp(b.target-b.h,-169*dt,169*dt);
+    const rate=b.sail===1?96:b.sail===-1?232:169;
+    const turn=clamp(b.target-b.h,-rate*dt,rate*dt);
     b.h+=turn;
     const diff=wrap(wind-b.h);
     b.trim+=(Math.sign(diff)*clamp(Math.abs(diff)*.45,5,75)-b.trim)*.1;
-    const v=polar(diff)*boost*79*(b.stun>0?.24:1);
+    // The spinnaker fills on a broad reach and collapses as the bow turns upwind.
+    const power=b.sail===1?.52+.74*clamp((Math.abs(diff)-64)/46,0,1):b.sail===-1?.65:1;
+    const v=polar(diff)*boost*79*(b.stun>0?.24:1)*power;
     b.v+=(v-b.v)*(v>b.v?.049:.077);
     b.v*=1-Math.abs(turn)*.0007;
     if(boost>1.1) b.fast+=dt;
@@ -169,6 +172,7 @@ const Sea = (() => {
     if(![b.x,b.y,b.h,b.v,b.target,b.hits,b.misses,b.stun,b.flash,b.trim,b.fast].every(Number.isFinite))return false;
     if(b.x<0||b.x>400||b.y<0||b.y>=course.gates[b.n].y||Math.abs(b.target)>74)return false;
     if(b.avoid&&(!Number.isFinite(b.avoid.y)||![-1,1].includes(b.avoid.side)))return false;
+    if(b.sail!==undefined&&![-1,0,1].includes(b.sail))return false;
     if(b.miss&&!Number.isInteger(b.turnBack))return false;
     return validTrack(b,b.n);
   }

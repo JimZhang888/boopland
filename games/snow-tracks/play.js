@@ -18,10 +18,13 @@
    }
  });
  let caseNo=0,day=0,m,order=[],history=[],stars=Array(72).fill(0),dailyBest=0,completed=false,calendar=today();
+ let seat=-1;
  let clue=0,used=0,notice='',assist=null,modal='',movie=false,clock=0;
  const names=()=>t('animals').split(','),name=v=>names()[m.species[v]],portrait=v=>A.svg(m.species[v]);
  const badge=i=>String(i+1).padStart(2,'0'),rank=n=>'★'.repeat(n)+'☆'.repeat(3-n);
- const valid=(a,n)=>Array.isArray(a)&&a.length<=n&&new Set(a).size===a.length&&a.every(v=>Number.isInteger(v)&&v>=0&&v<n);
+ const valid=(a,n)=>Array.isArray(a)&&a.length<=n&&new Set(a.filter(v=>v!==-1)).size===a.filter(v=>v!==-1).length&&a.every(v=>Number.isInteger(v)&&v>=-1&&v<n);
+ const full=()=>order.length===m.paths.length&&!order.includes(-1);
+ const free=()=>order.includes(-1)?order.indexOf(-1):order.length;
  function orderState(o,puzzle){
    const n=puzzle.paths.length;
    if(!valid(o.order,n))return null;
@@ -58,7 +61,7 @@
  }
  function switchTo(i,d=0,resume=false){
    stop();close();caseNo=i;day=d;m=T.make(i,d);clue=used=0;assist=null;completed=false;
-   history=[];order=[];notice='';
+   seat=-1;history=[];order=[];notice='';
    // A second page may already be playing today's case.
    if(resume){
      try{
@@ -124,7 +127,13 @@
    $('tag').textContent=t(c.kind==='print'?'print':'witness')+'  '+(clue+1)+' / '+m.clues.length+'   ·   '+t('book')+' ↗';
    $('statement').textContent=text(c);
    $('note').classList.toggle('bad',notice==='bad');
-   let note=notice?t(notice):order.length===m.paths.length?t('swap'):order.length&&!m.timed?t('more'):m.timed?t('timing'):t('intro');
+   let note=notice?t(notice):full()?t('swap'):order.length&&!m.timed?t('more'):m.timed?t('timing'):t('intro');
+   if(!notice&&!m.timed&&(order.length===1||order.includes(-1)))note=t('seat');
+   if(seat>=0){
+     const slot=m.timed?seat+'′':seat+1;
+     note=t('setSeat',{n:slot});
+     if(m.timed&&c.kind==='print')note+=' · '+name(c.a)+' '+(seat+c.da)+'′ / '+name(c.b)+' '+(seat+c.db)+'′';
+   }
    if(assist)note=t('slot',{a:name(assist.animal),n:assist.index+1})+
     (assist.clues.length?' · '+t('see')+' '+assist.clues.map(i=>i+1).join(', '):'');
    if(completed)note=t('good')+'  '+rank(Math.max(1,3-used));
@@ -135,7 +144,15 @@
    for(let j=0;j<m.paths.length;j++){
      const b=document.createElement('button'),i=slot?order[j]:j;
      const label=m.timed?j+'′':j+1;
-     if(i==null){b.innerText=label;b.disabled=true;if(j===order.length)b.className='emptyNext'}
+     if(i==null||i<0){
+       b.innerText=label;
+       b.className=seat===j?'reserved':seat<0&&j===free()?'emptyNext':'';
+       b.setAttribute('aria-pressed',seat===j);b.title=t('seat');
+       b.onclick=()=>{
+         if(movie||completed)return;
+         seat=seat===j?-1:j;notice='';assist=null;render()
+       }
+     }
      else{
        b.innerHTML=portrait(i)+(slot?'<span class="sup">'+label+'</span>':'');
        b.className=slot?'full':order.includes(i)?'used':assist?.animal===i?'mark':'';
@@ -148,7 +165,7 @@
  }
  function enableSwap(b,j){
    let drag=null,cancelClick=false;
-   const target=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest('#slots button.full');
+   const target=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest('#slots button');
    function clear(){
      drag?.over?.classList.remove('drop');b.classList.remove('moving');drag=null;
    }
@@ -168,7 +185,7 @@
      const k=Array.from($('slots').children).indexOf(target(e));
      clear();
      if(k<0||j===k||!cancelClick)return;
-     const a=order.slice();[a[j],a[k]]=[a[k],a[j]];
+     const a=T.schedule(order,m.paths.length,order[j],k);
      // Keep the captured button in the DOM through the matching touchend.
      requestAnimationFrame(()=>{if(b.isConnected)change(a)});
    };
@@ -178,19 +195,19 @@
  function render(){
    $('number').textContent=day?'☀ '+rank(dailyBest):badge(caseNo)+' / 72';
    board();line();row('slots',true);row('roster',false);
-   $('undo').disabled=!history.length||completed;
+   $('undo').disabled=seat<0&&!history.length||completed;
    $('hint').disabled=completed;
    $('check').textContent=completed?t(day||caseNo===71?'cases':'next'):t('check');
-   $('check').disabled=!completed&&order.length!==m.paths.length;
+   $('check').disabled=!completed&&!full();
  }
  function change(a){
    if(movie||completed)return;
    history.push(order);if(history.length>32)history.shift();
-   order=a;notice='';assist=null;save();render();
+   seat=-1;order=a;notice='';assist=null;save();render();
  }
  function pick(i){
    if(movie||completed||i<0||i>=m.paths.length)return;
-   change(order.includes(i)?order.filter(v=>v!==i):order.concat(i));
+   change(T.schedule(order,m.paths.length,i,seat));
  }
  function check(){
    if(movie)return;
@@ -246,13 +263,13 @@
    const button=(v,fn,cls='',p)=>{const b=add('button',v,cls,p);b.onclick=fn;return b};
    const done=$('done');done.textContent=t('close');done.onclick=close;
    if(kind==='help'){
-     for(const k of ['intro','more','swap','rule','late','timing','stars'])add('p',t(k));
+     for(const k of ['intro','more','swap','seat','rule','late','timing','stars'])add('p',t(k));
      button(t('book'),()=>open('book'));
    }else if(kind==='book'){
      add('p',m.timed?t('timing'):t('rule'));
      if(m.timed)add('p',t('late'));
      m.clues.forEach((c,i)=>{
-       const reviewed=order.length===m.paths.length&&(notice==='bad'||completed);
+       const reviewed=full()&&(notice==='bad'||completed);
        const conflict=reviewed&&!T.pass(c,order);
        const b=button((reviewed?conflict?'✕ ':'✓ ':'')+(i+1)+'. '+text(c),()=>{close();select(i)},i===clue?'current':'');
        if(c.kind==='print')b.prepend(overlay(c));
@@ -287,6 +304,7 @@
  $('close').onclick=close;dialog.oncancel=e=>{e.preventDefault();close()};
  $('check').onclick=check;$('reset').onclick=()=>switchTo(caseNo,day);
  function undo(){
+   if(seat>=0){seat=-1;render();return}
    if(!history.length||completed)return;
    order=history.pop();notice='';assist=null;save();render();
  }
@@ -305,7 +323,7 @@
  };
  $('hint').onclick=()=>{
    if(completed)return;
-   const h=T.hint(m,order);
+   seat=-1;const h=T.hint(m,order);
    if(!h){notice='good';line();return}
    if(assist?.index!==h.index)used++;
    assist=h;clue=h.clues[0]??clue;save();render();

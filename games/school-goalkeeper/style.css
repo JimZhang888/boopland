@@ -40,6 +40,7 @@ nav button:disabled:not([aria-pressed=true]) {opacity:.62}
 .zone.target-result {stroke:#ae5f45;fill:#ba603117}
 .zone.good-result,.zone.hint {stroke:#477f50;fill:#64a56038}
 .zone.hint {stroke-width:5}
+.zone.adjust {fill:#fff1c832;stroke:#9f6732;stroke-width:5;stroke-dasharray:10 5}
 .clock {padding:12px 22px 20px}
 .meter-caption {display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:.94em}
 #timing {font-size:.93em;color:var(--green);font-weight:600;text-align:right}

@@ -107,3 +107,12 @@ dialog::backdrop{background:#3d463557}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
 :root:is(:lang(ru), :lang(es)){--title:Georgia,serif}
 :root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }
+#count{gap:3px;max-width:100%;white-space:nowrap}
+#count button{position:relative;border:1px solid #8baba9;background:#ebf5ec;border-radius:45%;padding:0 0 7px;line-height:1;font-weight:700;color:#286b70;font-size:24px;min-width:44px;min-height:44px}
+#count button:after{position:absolute;content:attr(data-pips);bottom:3px;left:0;right:0;font-size:11px;text-align:center}
+#count button:disabled{opacity:.52}
+#count #east{margin-left:4px}
+#count #west{margin-right:4px}
+#count b{font-size:14px;margin-left:0}
+#count img{max-width:17px}
+@media(max-height:360px){#desk{gap:1px}#hint{font-size:12px}}

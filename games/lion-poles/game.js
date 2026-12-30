@@ -180,7 +180,7 @@
           ? (tour ? t('cup') + ' · ' + t('rules') + '\n\n' : '') +
             t('guide') +
             '\n\n' +
-            t('detail') +
+            t('detail') + '\n\n' + t('kickHelp') +
             (game.advice && (tour || ID === 'bread-brake') ? '\n\n' + t('advice') : '')
           : t('title') + '　' + el('levels').textContent;
       if (kind === 'help' && !pair) BooplandResult.goal(box, game.threeStars());
@@ -791,6 +791,7 @@
       air = -1,
       dest = 0,
       lock = false,
+      kick = null,
       result = '',
       rest = 0,
       rear = 0,
@@ -826,6 +827,7 @@
       power = carry;
       air = -1;
       lock = false;
+      kick = null;
       result = '';
       rest = 0;
       carry = 0;
@@ -847,6 +849,11 @@
     const back = () => dest - 194 + Math.min(1, air / dur) * 163;
     const margin = () => w * 0.43;
     const ok = (x, b) => Math.abs(x - b) <= margin();
+    const kickReady=()=>!result&&!kick&&!rescue&&air>=0&&air<dur*.84;
+    const thrust=()=>air<dur*.5?28:-28;
+    function adjust(){
+      if(kickReady())kick={at:air,delta:thrust()};
+    }
     function press() {
       if (result) return;
       if (air >= 0) {
@@ -879,6 +886,14 @@
       }
       if (air >= 0) {
         air += dt;
+        if(kick&&!rescue){
+          // A push during ascent carries both paws farther. Braking after
+          // the apex also shifts a locked hind foot, so mind both posts.
+          const amount=t=>clamp((t-kick.at)/(dur*.14),0,1);
+          const dx=kick.delta*(amount(air)-amount(air-dt));
+          dest+=dx;
+          if(lock)rear+=dx;
+        }
         if (!lock) rear = back();
         if (air >= dur) {
           air = dur;
@@ -955,6 +970,15 @@
             line(dest - 194 + band(alt - 22) * 163, 53, dest - 194 + band(alt + 22) * 163, 53, soft, 4);
             diamond(B, 24, 8, green);
           }
+          if(!rescue){
+            const end=kick?dest+kick.delta*(1-clamp((air-kick.at)/(dur*.14),0,1)):dest+thrust();
+            if(kickReady()){
+              dash(()=>line(dest,Y-53,end,Y-53,soft,3));
+              arrow(end,Y-53,thrust()>0?0:Math.PI,ok(end,X)?pine:salmon,.72);
+            }
+            line(dest,Y-15,dest,Y+8,ok(dest,X)?pine:red,4);
+            diamond(dest,Y-17,8,ok(dest,X)?green:salmon);
+          }
           arrow(b, C - 35, Math.PI / 2, near(b, B) ? pine : tour && stable(b) ? soft : salmon);
           line(b, C - 9, b, C + 6, pine, 3);
         }
@@ -1012,6 +1036,9 @@
                 ? 'intro'
                 : 'hint'),
       );
+      put('act2',t(kick?(kick.delta>0?'pushOff':'brake'):inAir&&thrust()<0?'brake':'pushOff'));
+      el('act2').disabled=!kickReady();
+      el('act2').toggleAttribute('data-cue',kickReady()&&!ok(dest,X)&&ok(dest+thrust(),X));
       put('act', t(inAir ? 'act2' : 'act'));
       el('act').disabled = !!result || lock;
       el('act').toggleAttribute('data-cue', !result && !lock && (inAir ? near(b, B) : charging && ok(f, X)));
@@ -1022,10 +1049,14 @@
       liveScore: () => points,
       draw,
       update,
-      actions: ['act'],
+      actions: ['act','pushOff'],
       down: press,
       up: release,
-      action: (i, h) => (h ? press() : release()),
+      action: (i, h) => i===1 ? h&&adjust() : (h ? press() : release()),
+      key(code,down){
+        if(code==='Space'||code==='Enter')down?press():release();
+        if(code==='KeyD'&&down)adjust();
+      },
       cancel() {
         charging = false;
       },

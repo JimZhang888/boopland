@@ -407,10 +407,22 @@ const PupArt = (() => {
     }
     return a;
   }
+  function fringe(id,tuft){
+    const d=dogs[id], up=tuft===2;
+    at(0,id===2?-120:-110,0,tuft===1?-1:1,1,()=>{
+      const outline=up?'M-38 2Q-55-20-42-48Q-33-33-24-33Q-30-57-9-68Q-7-48 5-45Q9-58 27-60Q16-42 30-31L41-40Q46-12 32 4Q-4 27-38 2Z':
+        'M-48 4Q-62-30-24-44Q11-54 44-58L34-44Q46-42 74-54Q70-27 42-11L58-12Q36 20-5 14Q-24 28-48 4Z';
+      shape(outline,grad(-52,26,d.lit,d.coat,d.shade),ink,2.1);
+      line(up?'M-24 0Q-36-11-39-28M-3-6Q-16-24-11-48M15 0Q28-12 18-30':
+        'M-35-11Q-24-29 11-33M-13-5Q30-11 50-30M4 4Q21 5 30 0',d.lit,4);
+      line(up?'M-14 9Q-20 3-22-9M7 6Q0-7 4-21':'M-44-1Q-42-12-32-19M-26 6Q-1 5 10-5',d.shade,2);
+    });
+  }
   function portrait(id,m){
     const art=kit[id], base=id===1?-71:-83;
     mirror(side=>at(98,base,m.ear(side),1,1,()=>art.ear.draw()));
     art.head.draw();
+    if([1,2,3].includes(m.tuft))fringe(id,m.tuft);
     face(id,m.ex,m.ey,m.close,m.smile,m.lick);
     if(m.clip>=0)at(99,-84,.32,m.clip===1?1.17:1.34,m.clip===1?1.17:1.34,()=>clip(m.clip));
   }
@@ -547,7 +559,7 @@ const PupArt = (() => {
       portrait(id,{
         ear:side=>.02*breathing+shiver*.21*side+.02-fluff*.058+Math.sin(t*.018+side)*stroke*.048+
           (drying&&side===mouseSide?-.29*stroke:0)+(love&&side===mouseSide?.15*love:0),
-        ex:ux*3,ey:uy*3,close:picture&&s.pose===1?1:Math.max(blink,blinkTouch),lick,smile:.7+breathing*.07+stroke*.24,clip:clean?s.clip:-1
+        tuft:s.tuft,ex:ux*3,ey:uy*3,close:picture&&s.pose===1?1:Math.max(blink,blinkTouch),lick,smile:.7+breathing*.07+stroke*.24,clip:clean?s.clip:-1
       });
       if(!clean)local(step,spots,q,t);
     });

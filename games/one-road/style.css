@@ -111,6 +111,10 @@ main:before{content:"";grid-column:1;grid-row:1/-1;background:url("../../assets/
 .guide{stroke:#427580;stroke-width:7;stroke-dasharray:6 10}
 .retreat{stroke:#b2482f}
 .cell{cursor:pointer}
+.cell.visited .time-stop circle{stroke:#315940;fill:#dbeac9}
+.cell.visited .time-stop text{fill:#335736}
+.tabs:has([data-mode=onTime]){grid-template-columns:repeat(4,minmax(0,1fr))}
+.tabs [data-mode]{font-size:clamp(12px,2.5vw,15px);min-width:0;overflow-wrap:anywhere;line-height:1.2}
 .cell image{filter:drop-shadow(1px 2px 1px #8d5b3040)}
 .cell .dot{fill:#9b865f;stroke:#fff9e8;stroke-width:1.5}
 .visited .dot{fill:#ffefce;stroke:none;r:3px}

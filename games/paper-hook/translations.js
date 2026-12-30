@@ -507,5 +507,13 @@
       "best": "Record {time} s"
     }
   };
+  const extraree = {
+    reelHint: "挂住后上滑收绳，下滑放绳（↑ ↓）|Slide ↑ to reel in, ↓ to let out|つかんで上にスワイプで縮める、下で伸ばす（↑ ↓）|걸고 ↑ 밀면 당기고 ↓ 밀면 늘려요|Glisse ↑ pour tirer, ↓ pour dérouler|Wische ↑ zum Kürzen, ↓ zum Verlängern|Desliza ↑ para recoger, ↓ para soltar cuerda|Deslize ↑ para puxar, ↓ para alongar|Vuốt ↑ thu dây, ↓ thả dây|Kaydır ↑ kısalt, ↓ uzat|Geser ↑ tarik tali, ↓ ulur tali|掛住後上滑收繩，下滑放繩（↑ ↓）|Проведи ↑ подтянуть, ↓ удлинить|Scorri ↑ per tirare, ↓ per allungare",
+  };
+  for(const [key,line] of Object.entries(extraree)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{messages[lang][key]=values[i]});
+  }
+  for (const text of Object.values(messages)) text.help2 += ' ' + text.reelHint;
   BooplandI18n.register('paperHook', messages);
 })();

@@ -226,9 +226,23 @@ function PaperTown(canvas, sheet) {
     // Section cut: restore each walkable roof over walls that would hide it.
     for(const p of order)drawPart(p,()=>deck(p,angle,pal(p),bridge));
     const show=!anim, choices=Village.options(board,s),locked=Village.collect(board)!==s.suns;
+    // The double rope sags along the same parabola as the sliding traveller.
+    const riding=walking&&board[s.at][3]==='C'&&board[from.at][3]==='C'&&Math.abs(pts[s.at].y-pts[from.at].y)<1;
+    if(show||riding)for(const p of order)for(const q of order){
+      if(p.type!=='C'||q.type!=='C'||q.x<p.x||Math.abs(p.y-q.y)>1||!Village.joins(board,s,p.i,q.i))continue;
+      const span=q.x-p.x,live=p.i===s.at||q.i===s.at;
+      local(p.x,p.y,1,()=>{
+        for(const h of [0,10]){
+          const d='M0 '+h+' Q'+span/2+' '+(h+36)+' '+span+' '+h;
+          line(d,'#fff9db',9);line(d,live?'#197962':'#69567c',5)
+        }
+        for(let x=55;x<span-40;x+=23){const y=72*x/span*(1-x/span);line('M'+x+' '+y+'v10','#956037',5)}
+      })
+    }
     if(show){
       for(const p of order)for(const q of order){
         if(p.i>=q.i||!Village.joins(board,s,p.i,q.i))continue;
+        if(p.type==='C'&&q.type==='C'&&Math.abs(p.y-q.y)<1)continue;
         const active=(p.i===s.at&&choices.includes(q.i))||(q.i===s.at&&choices.includes(p.i));
         local((p.x+q.x)/2,(p.y+q.y)/2,1,()=>{
           c.rotate(Math.atan2(q.y-p.y,q.x-p.x));
@@ -254,9 +268,15 @@ function PaperTown(canvas, sheet) {
       if(p.type==='*'&&!(s.suns&1<<p.i)){
         oval(0,2,24,10,'#99652842');sun(0,-23,34)
       }
+      if(p.type==='C'){
+        oval(0,4,36,19,'#916292',ink,3);
+        oval(0,0,35,18,'#e9bade',ink,2);
+        line('M-7 -7L-20 0L-7 7M7 -7L20 0L7 7','#5b3668',5);
+        if(p.i===s.at)line('M-51 10L-39 19M51 10L39 19','#794074',6)
+      }
       if(p.i!==s.at)mechanism(p,s);
     });
-    const a=pts[from.at],b=pts[s.at],mx=mix(a.x,b.x,f),my=mix(a.y,b.y,f);
+    const a=pts[from.at],b=pts[s.at],mx=mix(a.x,b.x,f),my=mix(a.y,b.y,f)+(riding?72*f*(1-f):0);
     const atTool=b.type==='L'||b.type==='S';
     const small=order.some(q=>q!==b&&Math.abs(q.x-b.x)<45&&Math.abs(q.y-b.y+112)<25);
     const scale=small?.68:atTool?.78:.94;
@@ -264,7 +284,7 @@ function PaperTown(canvas, sheet) {
     const dir=flip?-1:1;
     const frame=walking?(b.y<a.y?2:1):Village.won(board,s)?3:0;
     oval(mx,my+7,41,14,'#60452942');
-    mouse(mx-(atTool?dir*23:0),my+7-(walking?Math.abs(sin(pi*f*3))*12:0),scale,frame,flip);
+    mouse(mx-(atTool?dir*23:0),my+7-(walking&&!riding?Math.abs(sin(pi*f*3))*12:0),scale,frame,flip);
     if(atTool&&!walking)local(mx+dir*31,my+9,.85,()=>mechanism(b,s));
     if(anim&&s.suns!==from.suns)for(let i=0;i<6;i++)star(b.x+sin(i*pi/3)*f*80,b.y-40+cos(i*pi/3)*f*70,sin(pi*f));
     if(show){

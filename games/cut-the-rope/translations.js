@@ -428,7 +428,13 @@
       "levelNames": ["La prima caramella","Dondola a destra","Dondola a sinistra","Un po' di slancio","Intorno alle punte","Tre piccole corde","Su in una bolla","Una dolce brezza","Punte mobili","In volo","Proprio il momento giusto","L’ultima caramella"]
     }
   };
-  for (const words of Object.values(messages)) {
+  const extra={
+    clipHint: "全剪断后点空处补一根线，限一次。Q／E 左右挂。|After all cuts, tap to pin once. Q/E left or right.|全て切った後、一度だけタップで紐を追加。Q/E 左右。|다 자른 뒤 한 번 탭해 줄 추가. Q/E 좌우.|Après la dernière coupe, touchez pour accrocher une fois. Q/E gauche ou droite.|Nach dem letzten Schnitt einmal antippen zum Anheften. Q/E links oder rechts.|Tras el último corte, toca para atar una vez. Q/E a un lado.|Após o último corte, toque para prender uma vez. Q/E para os lados.|Cắt hết rồi chạm nối dây một lần. Q/E trái/phải.|Hepsini kesince bir kez dokunup bağla. Q/E sol/sağ.|Sesudah dipotong semua, ketuk untuk kaitkan sekali. Q/E kiri/kanan.|全剪斷後點空處補一根線，限一次。Q／E 左右掛。|Обрежь всё и коснись, чтобы подвесить ещё раз. Q/E влево и вправо.|Dopo l’ultimo taglio tocca per riagganciare una volta. Q/E ai lati.".split("|"),
+    pinned: "补线已挂上，划线或按 X 剪断。|New line pinned. Swipe or press X to cut.|追加した紐をなぞるか X で切る。|새 줄을 긋거나 X로 잘라요.|Nouvelle attache. Glissez ou X pour couper.|Eingehängt. Mit Wischen oder X trennen.|Atado. Desliza o pulsa X para cortar.|Preso. Deslize ou use X para cortar.|Đã móc. Vuốt hoặc nhấn X để cắt.|Bağlandı. Kesmek için kaydır ya da X’e bas.|Terpasang. Geser atau tekan X untuk memotong.|補線已掛上，劃線或按 X 剪斷。|Подвешено. Проведи или нажми X для среза.|Agganciato. Scorri o premi X per tagliare.".split("|")
+  };
+  for (const [i,words] of Object.values(messages).entries()) {
+    words.clipHint=extra.clipHint[i];
+    words.pinned=extra.pinned[i];
     words.levelNames.forEach((name, i) => { words['level' + i] = name; });
     delete words.levelNames;
   }

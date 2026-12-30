@@ -1,4 +1,5 @@
-BooplandI18n.register('climbUp', {
+{
+const lexicon = {
   "zh-CN": {
     "name": "争上游",
     "title": "争上游 · Boopland",
@@ -1875,4 +1876,14 @@ BooplandI18n.register('climbUp', {
     "tip11": "Separa i tris. Gioca il tris di 3, poi quello di 4 con la coppia di 5. Chiudi con i due jolly.",
     "unknown": "Carte rimaste ai due rivali"
   }
-});
+};
+  const extratra = {
+    trap: "双防|Duo|共闘|협공|Duo|Duo|Dúo|Dupla|Đôi|İkili|Duo|雙防|Дуэт|Duo",
+    trapRules: "双防残局明牌。两位牌友会联手推演每种应对，阻止你先出完。找到唯一能保胜的首手！|Open hands. Both rivals calculate every reply together to stop you going out first. Find the only guaranteed opening.|手札は公開。２人は全応手を読んで共闘。必ず先に上がれる唯一の初手を探そう。|모두 패를 공개해요. 두 상대가 협력해 모든 수를 읽어요. 반드시 먼저 끝낼 유일한 첫 수를 찾으세요.|Jeu ouvert. Les deux rivaux analysent toutes les réponses ensemble. Trouve la seule entame qui garantit la victoire.|Offene Karten. Beide Gegner prüfen gemeinsam alle Antworten. Finde den einzigen sicheren ersten Zug.|Manos abiertas. Los dos rivales calculan todas las respuestas juntos. Encuentra la única salida ganadora.|Mãos abertas. Os rivais analisam juntos todas as respostas. Ache a única abertura que garante a vitória.|Lật bài. Hai đối thủ cùng tính mọi nước đáp trả. Tìm nước đầu duy nhất chắc thắng.|Eller açık. İki rakip birlikte tüm yanıtları hesaplar. Kazandıran tek açılışı bul.|Kartu terbuka. Dua lawan bersama menilai semua balasan. Temukan pembuka yang menjamin kemenangan.|雙防殘局明牌。兩位牌友會聯手推演每種應對，阻止你先出完。找到唯一能保勝的首手！|Карты открыты. Соперники вместе проверяют все ответы. Найди единственный первый ход, который гарантирует победу.|Carte scoperte. I due rivali valutano insieme ogni risposta. Trova l’unica apertura che dà la vittoria.",
+  };
+  for(const [key,line] of Object.entries(extratra)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{lexicon[lang][key]=values[i]});
+  }
+BooplandI18n.register('climbUp', lexicon);
+}

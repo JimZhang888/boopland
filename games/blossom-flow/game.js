@@ -65,6 +65,12 @@ function cleanSnapshot(s,i){return s&&E.validate(L[i],s.paths).valid&&Number.isI
     svg+=`<circle cx="${x}" cy="${y}" r="45" stroke="${A.colors[active]}" stroke-width="2" stroke-dasharray="5 4" fill="${A.pale[active]}" fill-opacity=".22"/>`;
    }
   }
+  if(stroke?.channel){
+    const c=stroke.color,old=stroke.before.paths[c],p=state.paths[c];
+    const suffix=stroke.join?stroke.join[c].slice(p.length-1):old.slice(stroke.start);
+    if(suffix.length>1)svg+='<path class="old-channel" d="'+line(suffix)+'" fill="none" stroke="'+A.colors[c]+'" stroke-width="'+
+      (stroke.join?16:9)+'" stroke-dasharray="6 12" stroke-linecap="round" opacity="'+(stroke.join?1:.55)+'"/>';
+  }
   state.paths.forEach((p,c)=>{
    if(p.length<2)return;
    const d=line(p);
@@ -104,10 +110,19 @@ function cleanSnapshot(s,i){return s&&E.validate(L[i],s.paths).valid&&Number.isI
   $('undo').disabled=!state.history.length&&!stroke;$('restore').disabled=!state.draft;$('status').textContent=t(statusKey,statusValues);$('save-note').textContent=!storage?t('storage'):recovered?t('recovered'):'';
  }
  function push(before){state.history.push(before);if(state.history.length>100)state.history.shift();}
- function begin(cell,kind){if(E.validate(level,state.paths).won)return false;dismiss();const found=E.start(level,state.paths,cell);if(!found)return false;stroke={before:snapshot(),color:found.color,kind};state.paths=found.paths;cursor=cell;message('draw');render();return true;}
- function advance(cell){if(!stroke)return false;const c=stroke.color,old=state.paths[c],was=old.length>1&&level.pairs[c].includes(old.at(-1)),r=E.step(level,state.paths,c,cell);if(r.changed){state.paths=r.paths;cursor=cell;const p=r.paths[c];if(!was&&p.length>1&&level.pairs[c].includes(p.at(-1))){bloom=c;message('connected',{n:c+1});}render();return true;}if(r.reason==='cross'){message('cross');}return false;}
- function endStroke(commit=true){if(!stroke)return;const before=stroke.before;stroke=null;pointer=null;if(commit){if(!same(before.paths,state.paths)){push(before);state.strokes++;}}else{state.paths=before.paths;state.strokes=before.strokes;message('cancelled');}if(commit)persist();render();if(commit)checkWin();bloom=-1;}
- function afterEdit(){const s=E.validate(level,state.paths);if(s.connected===level.pairs.length&&!s.won)message('empty',{n:s.total-s.filled});else if(!s.won&&statusKey!=='cross')message('draw');}
+ function begin(cell,kind){if(E.validate(level,state.paths).won)return false;dismiss();const found=E.start(level,state.paths,cell);if(!found)return false;const old=state.paths[found.color],start=old.indexOf(cell);
+    stroke={before:snapshot(),color:found.color,kind,start,channel:start>0&&start<old.length-1};
+    state.paths=found.paths;cursor=cell;message(stroke.channel?'detour':'draw');render();return true;}
+ function advance(cell){if(!stroke)return false;const c=stroke.color,old=state.paths[c],was=old.length>1&&level.pairs[c].includes(old.at(-1)),r=E.step(level,state.paths,c,cell);if(r.changed){state.paths=r.paths;cursor=cell;const p=r.paths[c];
+    if(stroke.channel){
+      stroke.join=E.stitch(level,r.paths,c,stroke.before.paths[c]);
+      message(stroke.join?'rejoin':'detour');
+    }
+    if(!was&&p.length>1&&level.pairs[c].includes(p.at(-1))){bloom=c;message('connected',{n:c+1});}render();return true;}if(r.reason==='cross'){message('cross');}return false;}
+ function endStroke(commit=true){if(!stroke)return;const before=stroke.before;
+    if(commit&&stroke.join)state.paths=stroke.join;
+    stroke=null;pointer=null;if(commit){if(!same(before.paths,state.paths)){push(before);state.strokes++;}}else{state.paths=before.paths;state.strokes=before.strokes;message('cancelled');}if(commit)persist();render();if(commit)checkWin();bloom=-1;}
+ function afterEdit(){const s=E.validate(level,state.paths);if(s.connected===level.pairs.length&&!s.won)message('empty',{n:s.total-s.filled});else if(!s.won&&statusKey!=='cross')message(state.paths.some(p=>p.length>=4)?'detour':'draw');}
  function checkWin(){const s=E.validate(level,state.paths);if(!s.won){afterEdit();return;}const prev=db.records[index];db.records[index]={best:Math.min(prev?.best??Infinity,state.strokes),unaided:prev?.unaided||state.hints===0};persist();render();const expected=index;setTimeout(()=>{if(index===expected&&E.validate(level,state.paths).won)showWin();},460);}
  function undo(){if(stroke){endStroke(false);return;}dismiss();const p=state.history.pop();if(!p)return;state.paths=p.paths;state.strokes=p.strokes;message('draw');persist();render();}
  function localPoint(e){const r=$('board').getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*level.n,y:(e.clientY-r.top)/r.height*level.n};}
@@ -165,7 +180,7 @@ function cleanSnapshot(s,i){return s&&E.validate(L[i],s.paths).valid&&Number.isI
    `<g transform="translate(30 2)">${A.grid(3)}${A.stream('M50 50H220Q250 50 250 80V220Q250 250 220 250H80Q50 250 50 220V180Q50 150 80 150H150',1)}${A.paintedFlower(1,50,50,88)}${A.paintedFlower(1,150,150,88)}</g>`,
    `<g transform="translate(30 32)">${A.stream('M28 120H272',1)}${A.stream('M150 20V220',0)}<circle cx="150" cy="120" r="53" fill="#fff7e7" stroke="#aa5349" stroke-width="5"/><path d="M126 96l48 48m0-48-48 48" stroke="#aa5349" stroke-width="12" stroke-linecap="round"/></g>`
   ];
-  openDialog('help',t('help'),`<div class="help-pictures">${pictures.map((p,i)=>`<div><svg viewBox="0 0 360 306" aria-hidden="true">${p}</svg>${t(['ruleConnect','ruleFill','ruleCross'][i])}</div>`).join('')}</div>${['helpDraw','helpEdit','helpKeys','helpHint','helpSave'].map(k=>`<p class="details">${t(k)}</p>`).join('')}<div class="dialog-actions"><button class="primary" data-action="close">${t('continue')}</button></div>`);
+  openDialog('help',t('help'),`<div class="help-pictures">${pictures.map((p,i)=>`<div><svg viewBox="0 0 360 306" aria-hidden="true">${p}</svg>${t(['ruleConnect','ruleFill','ruleCross'][i])}</div>`).join('')}</div>${['helpDraw','helpEdit','detour','helpKeys','helpHint','helpSave'].map(k=>`<p class="details">${t(k)}</p>`).join('')}<div class="dialog-actions"><button class="primary" data-action="close">${t('continue')}</button></div>`);
  }
  $('help').onclick=help;
  function library(){readBook();

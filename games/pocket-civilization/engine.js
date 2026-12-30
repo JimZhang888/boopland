@@ -216,6 +216,14 @@
     return Object.keys(IMPROVEMENTS).filter(id=>improvementBlockers(s,u,id).every(reason=>reason==='gold'));
   }
   function moveCost(s,u,n) { return u.kind === 'scout' || s.tiles[n].terrain === 'plain' ? 1 : 2; }
+  // Friendly units can pass in a narrow approach only if both can
+  // afford the terrain on the other side. This is a simultaneous move.
+  function relief(s,u){
+    if(!u||s.result||!u.moves)return [];
+    return ownUnits(s,u.owner).filter(v=>distance(u.tile,v.tile)===1)
+      .map(v=>({tile:v.tile,ally:v,cost:moveCost(s,u,v.tile),back:moveCost(s,v,u.tile)}))
+      .filter(a=>a.cost<=u.moves&&a.back<=a.ally.moves);
+  }
   function paths(s,u,limit = u.moves, allowGoal = -1) {
     const cost = Array(W*H).fill(Infinity), previous = Array(W*H).fill(-1), pending = [u.tile]; cost[u.tile] = 0;
     while (pending.length) {
@@ -337,6 +345,15 @@
         const route=routeTo(s,u,a.to); if(!route.length)return 'move';
         u.moves-=route.reduce((sum,n)=>sum+moveCost(s,u,n),0);u.fortified=false;
         for(const n of route){u.tile=n;exploreRuin(s,u);reveal(s);} break;
+      }
+      case 'relieve': {
+        const trade=relief(s,u).find(a1=>a1.tile===a.to);
+        if(!trade)return 'move';
+        const v=trade.ally;
+        [u.tile,v.tile]=[v.tile,u.tile];
+        u.moves-=trade.cost;v.moves-=trade.back;
+        u.fortified=v.fortified=false;
+        break;
       }
       case 'attack': {
         if(!u) return 'attack'; const preview=combatPreview(s,u,a.to); if(!preview) return 'attack';
@@ -496,6 +513,7 @@
     }
     for(const u of ownUnits(s,p)) if(u.moves>0) {
       for(const n of reachable(s,u)) actions.push({type:'move',unit:u.id,to:n.tile});
+      for(const option of relief(s,u)) actions.push({type:'relieve',unit:u.id,to:option.tile});
       for(const a of attackTargets(s,u)) actions.push({type:'attack',unit:u.id,to:a.tile});
       for(const improvement of improvementOptions(s,u)) if(s.players[p].gold>=IMPROVEMENTS[improvement].gold) actions.push({type:'improve',unit:u.id,improvement});
       if(u.kind==='settler'&&canFound(s,p,u.tile)) actions.push({type:'found',unit:u.id});
@@ -538,7 +556,7 @@
   function deserialize(raw) {
     try { if(typeof raw!=='string'||raw.length>150000) return null; const e=JSON.parse(raw); return e?.format==='pocket-civilization'&&e.version===VERSION&&validate(e.state)?clone(e.state):null; } catch { return null; }
   }
-  return Object.freeze({ W,H,LIMIT,VERSION,TECH,UNITS,BUILDINGS,IMPROVEMENTS,FOCUS,POLICIES,SCENARIOS,DIFFICULTIES,create,clone,idx,xy,distance,neighbors,random,ownCities,ownUnits,cityAt,unitAt,land,ownerAt,cityTerritory,visible,tileYield,cityYield,growthCost,cityMaxHp,empire,forecast,projectDef,canProject,canResearch,canFound,improvementOptions,improvementBlockers,worksites,reachable,routeTo,attackTargets,combatPreview,act,endTurn,legalActions,validate,serialize,deserialize,
+  return Object.freeze({ W,H,LIMIT,VERSION,TECH,UNITS,BUILDINGS,IMPROVEMENTS,FOCUS,POLICIES,SCENARIOS,DIFFICULTIES,create,clone,idx,xy,distance,neighbors,random,ownCities,ownUnits,cityAt,unitAt,land,ownerAt,cityTerritory,visible,tileYield,cityYield,growthCost,cityMaxHp,empire,forecast,projectDef,canProject,canResearch,canFound,improvementOptions,improvementBlockers,worksites,reachable,relief,routeTo,attackTargets,combatPreview,act,endTurn,legalActions,validate,serialize,deserialize,
     // Same public command rules; useful for reproducible AI-vs-AI simulation.
     runAI(state,player=0) { const s=clone(state); aiTurn(s,player); return s; }
   });

@@ -151,6 +151,8 @@
   function hint() {
     if (p.water <= Prospect.lowWater) return 'dry';
     if (finger) {
+      if (Math.abs(finger.turn) >= Math.PI) return 'flush';
+      if (finger.r > .16 && finger.r < Prospect.band(state.zone).inner) return 'swirl';
       if (finger.r >= Prospect.band(state.zone).outer) return 'rough';
       if (!Prospect.onTarget(p, state.zone, finger.r)) return 'wider';
       return 'nice';
@@ -283,9 +285,9 @@
     start();
   }
 
-  function step(distance, arc, reversal, seconds) {
+  function step(distance, arc, reversal, seconds, rinse) {
     const r = finger.r;
-    const res = wash(state, pieces, distance, arc, r, reversal, seconds);
+    const res = wash(state, pieces, distance, arc, r, reversal, seconds, rinse);
     flow.rough = r >= Prospect.band(state.zone).outer;
     flow.energy = clamp(flow.energy + distance * 0.66);
     if (res.spill > 0) {
@@ -320,17 +322,20 @@
     { passive: false }
   );
   canvas.onpointerdown = (e) => {
+    if (finger?.id === -1) release();
     if (finger || p.clean === 100 || e.button !== 0 || mode) return;
     const pos = point(e);
     if (pos.r > 1.15) return;
     canvas.setPointerCapture(e.pointerId);
-    finger = { id: e.pointerId, ...pos, vx: 0, vy: 0, run: 0, hold: 0 };
+    finger = { id: e.pointerId, ...pos, vx: 0, vy: 0, run: 0, hold: 0, turn: 0 };
     start();
   };
   canvas.onpointermove = (e) => {
     if (!finger || e.pointerId !== finger.id) return;
-    const f = finger,
-      q = point(e);
+    stir(point(e));
+  };
+  function stir(q) {
+    const f = finger;
     const ax = q.x - f.x,
       ay = q.y - f.y;
     const d = Math.hypot(ax, ay);
@@ -341,24 +346,44 @@
     f.vx = ax / d;
     f.vy = ay / d;
     f.run = (reverse ? 0 : f.run) + d;
+    // A fast swipe can cross the centre without sampling the central disc.
+    const u = clamp(-(f.x * ax + f.y * ay) / (d * d));
+    if (Math.hypot(f.x + ax * u, f.y + ay * u) < .16) f.turn = 0;
+    const rinse = Prospect.swirl(f, state.zone, angle, q.r);
     Object.assign(f, q, { hold: 0 });
     flow.spin += angle * 0.16;
-    step(Math.min(d, 0.68), Math.abs(angle), reverse, 0);
-  };
+    step(Math.min(d, 0.68), Math.abs(angle), reverse, 0, rinse);
+  }
+  canvas.addEventListener('keydown', e => {
+    if (mode || p.clean === 100 || finger && finger.id !== -1 || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key)) return;
+    e.preventDefault();
+    if (e.key === ' ') return release();
+    finger ||= {id:-1,x:.38,y:0,r:.38,vx:0,vy:0,run:0,hold:0,turn:0};
+    const a = Math.atan2(finger.y, finger.x) + (e.key === 'ArrowRight' ? .46 : e.key === 'ArrowLeft' ? -.46 : 0);
+    const r = e.key === 'ArrowUp' ? .8 : e.key === 'ArrowDown' ? .38 : finger.r;
+    stir({x:Math.cos(a)*r, y:Math.sin(a)*r, r});
+    start();
+  });
+  canvas.addEventListener('blur', () => { if (finger?.id === -1) release() });
   function release(e) {
     if (!finger || (e && e.pointerId !== finger.id)) return;
     const id = finger.id;
     finger = null;
     flow.rough = false;
     flow.spill = 0;
-    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    if (id !== -1 && canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
     if (dirty) save();
     if (p.clean < 100) {
       meters();
       paint();
     }
   }
-  canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = release;
+  canvas.onpointerup = e => {
+    if (finger?.id === e.pointerId) stir(point(e));
+    release(e);
+  };
+  canvas.onpointercancel = canvas.onlostpointercapture = release;
   function animate(now) {
     frame = null;
     if (document.hidden || mode) return;
@@ -431,6 +456,9 @@
         row.append(sign, t(i === 3 ? 'stars' : 'guide' + (i + 1)));
         content.append(row);
       });
+      const inner = document.createElement('p');
+      inner.textContent = t('swirlRule');
+      content.append(inner);
       if (p.clean !== 100) foot.append(button(t('restart'), () => go(state.zone, 'reset'), 'outline'));
       foot.append(button(t('resume'), close, 'primary'));
     }

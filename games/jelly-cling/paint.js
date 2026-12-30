@@ -312,6 +312,15 @@
       g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height);g.drawImage(base,0,0);
       g.setTransform(scale,0,0,scale,72*scale,72*scale);
       const pos=i=>[i%w*100,Math.floor(i/w)*100];
+      if(board.ice){
+        for(let i=0;i<state.length;++i)if(state[i]!== '#'){
+          const [x,y]=pos(i);
+          rect(g,x-45,y-45,90,90,18,'#c3e8f594','#75abbc',1.8);
+          g.save();g.beginPath();
+          for(let j=0;j<3;j++){g.moveTo(x-33+j*9,y-8);g.lineTo(x-12+j*9,y-29)}
+          g.strokeStyle='#fffdf7c4';g.lineWidth=4;g.stroke();g.restore();
+        }
+      }
       const dt=anim?(time-anim.start):2000;
       const move=!!anim && dt<460 && !lowMotion;
       const u=move?Math.min(1,dt/155):1;

@@ -165,7 +165,7 @@
     $('feedback').textContent = feedbackText(); $('feedback').classList.toggle('error', ['wrong','identity'].includes(state.feedback?.kind));
     const submitKey = state.status === 'receipt' ? (state.index % 4 === 3 && state.index < 23 ? 'nextDay' : 'next') : state.status === 'lost' ? 'retry' : state.status === 'ending' || state.status === 'won' ? 'endingTitle' : 'submit';
     $('submit').textContent = t(submitKey); $('submit').removeAttribute('data-i18n');
-    $('hint').disabled = state.status !== 'playing';
+    $('hint').disabled = $('balance').disabled = state.status !== 'playing';
     $('save-status').textContent = t(storageOK ? 'autoSave' : 'saveUnavailable');
     renderAtlas(); setPane(pane);
     document.querySelector('.tabs').setAttribute('aria-label', t('title'));
@@ -173,6 +173,37 @@
   function closeModal() { $('modal').close(); modalType = ''; modalData = null; }
   function actionButton(label, fn, primary = false, literal = false) {
     const b = document.createElement('button'); b.textContent = literal?label:t(label); if (primary) b.className = 'primary'; b.addEventListener('click', fn); $('modal-actions').append(b); return b;
+  }
+  function openBalance(){
+    show('balance',{ids:[],weights:[0,0,0]});
+  }
+  function weighPanel(data){
+    const {ids,weights}=data,slots=E.tray(state.seed,state.index);
+    const letter=id=>'ABCDEF'[slots.indexOf(id)];
+    const sums=E.pairSums(state,ids);
+    const pieces=slots.map(id=>`<button data-weigh="${id}" aria-pressed="${ids.includes(id)}" ${data.done||ids.length===3&&!ids.includes(id)?'disabled':''}>
+      ${A.item(id)}${letter(id)}${observed(D.items[id],'scale')?' ✓':''}</button>`).join('');
+    let html='<p>'+text('weighRule')+'</p><div class="balance-grid">'+pieces+'</div>';
+    actionButton('resume',closeModal);
+    if(sums){
+      const rows=ids.map((id,i)=>{
+        const sum=weights[i]+weights[(i+1)%3];
+        const mark=data.checked?(sum===sums[i]?'✓':'×'):'';
+        return `<b>${letter(id)} + ${letter(ids[(i+1)%3])} = ${sums[i]} ${mark}</b>`;
+      });
+      const inputs=ids.map((id,i)=>`<label>${letter(id)}
+        <select data-weight="${i}" ${data.done?'disabled':''}>${[0,40,90,160].map(n=>
+          `<option value="${n}" ${weights[i]===n?'selected':''}>${n||'?'}</option>`).join('')}</select></label>`);
+      html+='<div class="balance-sums">'+rows.join('')+'</div><div class="balance-grid">'+inputs.join('')+'</div>';
+      if(data.done)html+='<p>✓ '+text('readings')+' · '+text('scale')+' × 3</p>';
+      else actionButton('scale',()=>{
+        data.checked=true;
+        data.done=sums.every((n,i)=>n===weights[i]+weights[(i+1)%3]);
+        if(data.done)dispatch({type:'balance',ids,weights});
+        show('balance',data);
+      },true).id='weigh-submit';
+    }
+    return html;
   }
   function show(type, data) {
     modalType = type; modalData = data; $('modal-content').innerHTML = ''; $('modal-actions').replaceChildren();
@@ -183,8 +214,11 @@
     } else if(type==='pause') {
       title=T('pause');body='<div class="ending-art">'+A.item(26)+'</div><p>'+escaped(t(storageOK?'autoSave':'saveUnavailable'))+'</p>';
       actionButton('resume',closeModal,true);
+    } else if(type==='balance') {
+      title=t('balance');body=weighPanel(data);
     } else if(type==='book') {
       title=T('journal');body=journal();
+      if(state.status==='playing')actionButton('balance',openBalance);
       actionButton('log',()=>show('archive'));actionButton('resume',closeModal,true);
     } else if (type === 'help' || type === 'welcome') {
       title = t(type === 'welcome' ? 'welcome' : 'help');
@@ -280,8 +314,26 @@
   });
   $('pause').addEventListener('click',()=>show('pause'));
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!$('modal').open)show('pause');}});
+  $('balance').addEventListener('click',openBalance);
+  $('modal-content').addEventListener('change',e=>{
+    if(modalType==='balance'&&e.target.matches('[data-weight]')){
+      modalData.weights[+e.target.dataset.weight]=+e.target.value;
+      if(modalData.checked){
+        modalData.checked=false;show('balance',modalData);
+        $('modal-content').querySelector('[data-weight="'+e.target.dataset.weight+'"]').focus();
+      }
+    }
+  });
   $('book').addEventListener('click',()=>show('book'));
   $('modal-content').addEventListener('click',e=>{
+    const chip=e.target.closest('[data-weigh]');
+    if(chip&&modalType==='balance'&&!chip.disabled){
+      const id=+chip.dataset.weigh,ids=modalData.ids;
+      if(ids.includes(id))ids.splice(ids.indexOf(id),1);else ids.push(id);
+      show('balance',{ids,weights:[0,0,0]});
+      $('modal-content').querySelector('[data-weigh="'+id+'"]').focus();
+      return;
+    }
     const pick=e.target.closest('[data-pick]');
     if(pick){closeModal();dispatch({type:'select',item:Number(pick.dataset.pick)});setPane('desk');}
   });

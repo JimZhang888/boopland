@@ -39,7 +39,9 @@ h1{position:absolute;left:50%;transform:translateX(-50%);font-size:clamp(20px,2.
 #next{gap:8px;margin-right:auto;color:var(--muted);font-size:14px}
 #next.final{display:none}
 #queue{gap:6px;min-width:102px;justify-content:center}
-#queue div{font-size:12px;font-weight:600;text-align:center;line-height:1.1;color:#66533b}
+#queue button{padding:1px 2px;flex-direction:column;gap:0;border-radius:12px;outline:1px dashed #ab8656;outline-offset:-1px;background:#ffedc280}
+#queue button[aria-pressed=true]{background:#cbe6c2;outline:2px solid #678058}
+#queue div,#queue button{font-size:12px;font-weight:600;text-align:center;line-height:1.1;color:#66533b}
 canvas.mini{display:block;width:50px;height:46px;margin:auto}
 dialog{width:min(480px,95vw);max-height:94vh;max-height:94dvh;border:1px solid;border-radius:23px 18px 24px 18px;color:inherit;padding:6px 16px 16px;overscroll-behavior:contain}
 dialog[open]{display:flex;flex-direction:column}

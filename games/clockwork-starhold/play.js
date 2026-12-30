@@ -15,7 +15,8 @@
   function valid(run,l){
     return run?.level===l && E.waves[l]?.[run.wave] && ['live','ready','won','lost'].includes(run.phase)
       && Array.isArray(run.rings)&&run.rings.length===(l<4?1:2)
-      && run.rings.every(r=>[0,1].includes(r?.axis)&&E.guns[r.type]&&Array.isArray(r.reload)&&r.reload.length===4&&[1,2,3].includes(r.rank))
+      && run.rings.every(r=>[0,1].includes(r?.axis)&&
+        (r.winding==null||Number.isInteger(r.winding)&&r.winding>=0&&r.winding<=E.windTicks)&&E.guns[r.type]&&Array.isArray(r.reload)&&r.reload.length===4&&[1,2,3].includes(r.rank))
       && Array.isArray(run.foes)&&run.foes.every(f=>f&&Object.hasOwn(E.foes,f.kind)&&[0,1,2,3].includes(f.gate))
       && Number.isSafeInteger(run.hp)&&run.hp>=0&&run.hp<=5&&Number.isSafeInteger(run.clock)
       && Number.isSafeInteger(run.next)&&run.next>=0&&run.next<=E.plan(run).length;
@@ -176,7 +177,7 @@
     s.rings.forEach((r,i)=>{
       const fit=$('#fit'+i);
       label(fit,t(i?'inner':'outer')+' · '+t('gun'+r.type)+' '+r.rank+' · '+t('shop'));
-      fit.onclick=()=>open('shop',i);
+      fit.onclick=()=>isReady()?open('shop',i):act('wind',i);
       $('#turn'+i).onclick=()=>act('turn',i);
     });
     $('#go').innerHTML=(ready?playIcon:s.level>=2?hourglass:svg('M8 5V19 M16 5V19','stroke-width="4"'))+'<span></span>';
@@ -185,8 +186,20 @@
   function update(){
     s.rings.forEach((r,i)=>{
       const b=$('#turn'+i);
+      if(!isReady()){
+        const fit=$('#fit'+i), msg=r.spring?t('wound'):t('wind');
+        const seconds= (r.winding|| (r.spring?E.rapid(s,i):E.windTicks))/60;
+        text(fit.querySelector('small'),msg+' · '+seconds.toFixed(2)+'s');
+        text(fit.querySelector('.plus'),'↻');
+        if(fit.dataset.mode!==msg){
+          fit.dataset.mode=msg;
+          label(fit,t(i?'inner':'outer')+' · '+msg+' · '+t('spring'));
+        }
+        fit.disabled=!!(r.spring||r.winding||r.turn||r.jam||done());
+        fit.classList.toggle('wound',!!r.spring);
+      }
       const msg=r.jam?t('jam',{s:(r.jam/60).toFixed(1)}):r.turn?t('turning'):t('turn'+i);
-      b.toggleAttribute('disabled', !!(r.jam||r.turn||done()));
+      b.toggleAttribute('disabled', !!(r.jam||r.turn||r.winding||done()));
       b.classList.toggle('jam',r.jam>0);
       const state=msg+r.axis;
       if(state!==b.dataset.state){
@@ -211,7 +224,7 @@
     if(!E.command(s,action,i,choice))return;
     if(action==='start')fx=[];
     blip(action);save('input');
-    if(action==='turn'||action==='hold'){dirty=true;update();requestFrame();}
+    if(action==='turn'||action==='hold'||action==='wind'){dirty=true;update();requestFrame();}
     else refresh();
     if(popup==='shop')fill();
   }
@@ -252,7 +265,7 @@
     const note=feed?.saveNote?para(feed.saveNote,'note center'):'';
     $('#close').hidden=popup==='result';
     if(popup==='guide'){
-      html=para(t('goal'))+para(t('route'))+para(t('build'))+para(t('dual'))+para(t('time'))+
+      html=para(t('goal'))+para(t('route'))+para(t('build'))+para(t('dual'))+para(t('spring'))+para(t('time'))+
         para(t('keys'),'note')+Object.entries(enemies).map(([k,msg])=>
           '<div class="foe">'+image('foe',k)+'<span>'+t(msg)+'</span></div>').join('');
       button(t('close'),close,true);
@@ -392,7 +405,7 @@
       return;
     }
     if(e.code==='Space'&&e.target.matches('button,a')&&e.target.matches(':focus-visible')&&e.target.id!=='go')return;
-    const actions={KeyA:()=>act('turn',0),KeyD:()=>act('turn',1),KeyS:()=>act('hold'),
+    const actions={KeyA:()=>act(e.shiftKey?'wind':'turn',0),KeyD:()=>act(e.shiftKey?'wind':'turn',1),KeyS:()=>act('hold'),
       Escape:()=>open('pause'),Space:()=>isReady()?mainAction():open('pause')};
     if(actions[e.code]){e.preventDefault();actions[e.code]();}
   });

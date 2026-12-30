@@ -1,3 +1,12 @@
+// Three hammer marks can shake off the triangular crust between them.
+// Reject slivers and coincident marks. Either winding order works.
+function fossilWedge([a,b,c]){
+  const side=(p,q,r)=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x);
+  if(!c || Math.abs(side(a,b,c))<5000)return null;
+  const sign=Math.sign(side(a,b,c));
+  return p=>sign*side(a,b,p)>=0&&sign*side(b,c,p)>=0&&sign*side(c,a,p)>=0;
+}
+
 (() => {
   'use strict';
   const A=FossilArt, t=BooplandI18n.t, $=s=>document.querySelector(s);
@@ -54,8 +63,8 @@
     try {
       if(game.phase===3)database().removeItem(key+'-dig');
       else {
-        const {id,marks,strokes,tool,wood}=game;
-        database().setItem(key+'-dig',JSON.stringify({id,marks,strokes,tool,wood}));
+        const {id,marks,strokes,tool,wood,wedge}=game;
+        database().setItem(key+'-dig',JSON.stringify({id,marks,strokes,tool,wood,wedge}));
       }
       memoryOnly=!!window.BooplandStorage?.saveNote;
     } catch { memoryOnly=true; }
@@ -73,6 +82,7 @@
       !d.strokes.every(s=>Array.isArray(s)&&s.length===5&&validTool(s[4])&&s.slice(0,4).every(coord)))return false;
     restoring=true;
     reset(d.id);
+    game.wedge=d.wedge===true&&d.marks.every(p=>Math.abs(p.x)<=235&&Math.abs(p.y)<=122);
     d.marks.forEach(hit);
     for(const [x,y,X,Y,w] of d.strokes){
       if(game.phase!==1)break;
@@ -83,7 +93,7 @@
   }
   function reset(id) {
     release();motes=[];effect=null;
-    game={id,rock:id%3,species:Math.floor(id/3),tool:1,wood:0,phase:0,hits:0,clean:0,dirty:grid.slice(),marks:[],strokes:[]};
+    game={id,wedge:true,rock:id%3,species:Math.floor(id/3),tool:1,wood:0,phase:0,hits:0,clean:0,dirty:grid.slice(),marks:[],strokes:[]};
     layer('shell',g=>A.stone(g,game.rock,'shell'));
     layer('base',g=>{ A.stone(g,game.rock,'base');A.plate(g,game.species); });
     layer('soil',g=>A.stone(g,game.rock,'soil'));
@@ -100,6 +110,25 @@
     }
     if(motes.length>135)motes=motes.slice(-135);
     drawSoon();
+  }
+  function cracks(ctx,marks,clear=false){
+    if(!marks.length)return;
+    ctx.save();
+    ctx.beginPath();
+    marks.forEach(({x,y},i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    if(marks.length===3)ctx.closePath();
+    if(clear){
+      ctx.globalCompositeOperation='destination-out';
+      ctx.fillStyle='#000';
+      ctx.fill();
+    }else{
+      ctx.fillStyle='#fff5b35c';
+      ctx.fill();
+      ctx.setLineDash([9,6]);ctx.strokeStyle='#ffe394';ctx.lineWidth=4;
+      ctx.stroke();
+      for(const {x,y} of marks)A.dot(ctx,x,y,11,11,'#f6b052','#613916',3);
+    }
+    ctx.restore();
   }
   function hit(p) {
     const g=surfaces.shell, r=A.random(317*game.id+game.hits*59), rock=game.rock;
@@ -124,6 +153,12 @@
     scatter(p,20,'chip',rock);
     if(game.hits===3) {
       game.phase=1;cursor=null;
+      const inside=game.wedge&&fossilWedge(game.marks);
+      if(inside){
+        cracks(surfaces.soil,game.marks,true);
+        game.dirty=game.dirty.filter(p=>!inside(p));
+        game.clean=(1-game.dirty.length/grid.length)/.79;
+      }
       for(let i=0;i<9;i++)scatter({x:(r()-.5)*450,y:(r()-.5)*240},5,'chip',rock);
       flash('burst',p);
     } else flash('hit',p);
@@ -205,7 +240,13 @@
         const z=1-.15*(1-u)**3+Math.sin(u*Math.PI)*.025;c.scale(z,z);
       }
       blit('mount');shine(cursor);
-    } else if(phase===0) blit('shell');
+    } else if(phase===0){
+      blit('shell');
+      if(game.wedge){
+        const preview=game.hits===2&&cursor?game.marks.concat(hammerPoint(cursor)):game.marks;
+        cracks(c,preview);
+      }
+    }
     else {
       blit('base');
       if(phase===1||k==='clean'){
@@ -283,7 +324,7 @@
     const phase=display?3:game.phase;
     board.dataset.stage=stages[phase];
     const label=phase<2?t(stages[phase]):t('f'+item.species);
-    const helper=phase===0?t('hits',{n:game.hits}):phase===1?t('width'):phase===2?t('frame'):t('inspect');
+    const helper=phase===0?t(game.wedge?'cleave':'hits',{n:game.hits}):phase===1?t('width'):phase===2?t('frame'):t('inspect');
     $('#message strong').textContent=phase===3&&!display&&game.fresh?t('newFind',{name:label}):label;
     $('#message span').textContent=(phase===3?t('rock'+item.rock)+' · ':'')+helper+(phase===3&&note()?' · '+note():'');
     board.setAttribute('aria-label',label+' · '+helper);
@@ -379,6 +420,7 @@
     g.fillText(title,0,207,590);
     const link=document.createElement('a');link.download=title+'.png';link.href=g.canvas.toDataURL('image/png');link.click();
   };
+  const hammerPoint=p=>({x:Math.min(235,Math.max(-235,p.x)),y:Math.min(122,Math.max(-122,p.y))});
   function position(e) {
     const b=board.getBoundingClientRect();
     return {
@@ -392,7 +434,7 @@
     if(Math.abs(p.x)>290||Math.abs(p.y)>195)return;
     pointer=e.pointerId;board.setPointerCapture(pointer);prev=null;
     if(display||game.phase===3){cursor=p;drawSoon();}
-    else if(game.phase===0)hit({x:Math.min(235,Math.max(-235,p.x)),y:Math.min(122,Math.max(-122,p.y))});
+    else if(game.phase===0)hit(hammerPoint(p));
     else if(game.phase===1)sweep(p);
     else mount();
   });
@@ -415,7 +457,7 @@
     // Holding the key may clear soil. Framing needs a separate confirmation.
     if(e.repeat&&(display||game.phase>=2))return;
     if(display||game.phase===3){cursor=cursor?null:{x:0,y:0};drawSoon();}
-    else if(game.phase===0)hit({x:(game.hits-1)*85,y:12-game.hits*10});
+    else if(game.phase===0)hit([{x:-150,y:80},{x:0,y:-108},{x:150,y:80}][game.hits]);
     else if(game.phase===1) {
       prev=null;
       const point=game.dirty.sort((a,b)=>Math.hypot(a.x,a.y)-Math.hypot(b.x,b.y))[0];

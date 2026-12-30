@@ -65,6 +65,7 @@ BooplandI18n.register('jam-sandwich', {
     chapter: '双果订单',
     challenge: '订单里有两种水果时，一份夹心要把两种都夹到。',
     extra: '多夹别的水果也能交单。',
+    "stack": "同色吐司也能竖夹，整列上层一起下落。",
     recipe: '点两处交换食材，订单保持不变。',
   },
   en: {
@@ -134,6 +135,7 @@ BooplandI18n.register('jam-sandwich', {
     chapter: 'Fruit duo',
     challenge: 'A two-fruit order needs both fruits in one sandwich.',
     extra: 'Extra fruits are fine.',
+    "stack": "Pair matching toasts vertically too. The stack above drops.",
     recipe: 'Swap two ingredients. Orders stay put.',
   },
   ja: {
@@ -202,6 +204,7 @@ BooplandI18n.register('jam-sandwich', {
     chapter: '果物ペア',
     challenge: '2種の注文は両方を一度に挟もう。',
     extra: '他の果物が混ざっても大丈夫。',
+    "stack": "同じ色のパンで縦にも挟める。上の列が下に落ちる。",
     recipe: '食材を2つ交換。注文は固定。',
   },
   ko: {
@@ -270,6 +273,7 @@ BooplandI18n.register('jam-sandwich', {
     chapter: '과일 두 개',
     challenge: '두 과일 주문은 한 번에 모두 끼워요.',
     extra: '다른 과일이 더 있어도 돼요.',
+    "stack": "같은 색 빵을 세로로 집어도 돼요. 위 재료가 내려와요.",
     recipe: '재료 두 개를 바꿔요. 주문은 그대로예요.',
   },
   fr: {
@@ -338,6 +342,7 @@ BooplandI18n.register('jam-sandwich', {
     chapter: 'Duo fruité',
     challenge: 'Les deux fruits doivent être dans le même sandwich.',
     extra: 'D’autres fruits sont permis.',
+    "stack": "Même pain en colonne aussi. Le haut de la pile descend.",
     recipe: 'Échange deux aliments sans changer la commande.',
   },
   de: {
@@ -406,6 +411,7 @@ BooplandI18n.register('jam-sandwich', {
     chapter: 'Obstduo',
     challenge: 'Beide Obstsorten müssen ins gleiche Sandwich.',
     extra: 'Weiteres Obst ist erlaubt.',
+    "stack": "Gleiche Toasts auch senkrecht paaren. Der Stapel rutscht nach.",
     recipe: 'Tausche zwei Zutaten. Aufträge bleiben gleich.',
   },
   es: {
@@ -474,6 +480,7 @@ BooplandI18n.register('jam-sandwich', {
     chapter: 'Dúo frutal',
     challenge: 'Ambas frutas deben ir en un solo sándwich.',
     extra: 'Se permiten otras frutas.',
+    "stack": "Une panes iguales también en vertical. Lo de arriba cae.",
     recipe: 'Intercambia dos ingredientes sin cambiar pedidos.',
   },
   'pt-BR': {
@@ -542,6 +549,7 @@ BooplandI18n.register('jam-sandwich', {
     chapter: 'Dupla',
     challenge: 'As duas frutas devem ir no mesmo sanduíche.',
     extra: 'Outras frutas também valem.',
+    "stack": "Junte pães iguais também na vertical. A pilha desce.",
     recipe: 'Troque dois ingredientes sem mudar os pedidos.',
   },
   "vi": {
@@ -610,6 +618,7 @@ BooplandI18n.register('jam-sandwich', {
     "chapter": "Đơn hai quả",
     "challenge": "Nếu đơn có hai loại trái cây, hãy kẹp cả hai trong cùng một bánh.",
     "extra": "Kẹp thêm trái cây khác vẫn được tính.",
+    "stack": "Cũng kẹp được hai lát cùng màu theo cột. Phần trên rơi xuống.",
     "recipe": "Chạm hai nguyên liệu để đổi chỗ. Đơn hàng giữ nguyên."
   },
   "tr": {
@@ -678,6 +687,7 @@ BooplandI18n.register('jam-sandwich', {
     "chapter": "İki meyve",
     "challenge": "Sipariş iki meyve istiyorsa ikisini de aynı sandviçe koy.",
     "extra": "Başka meyve eklemek de serbest.",
+    "stack": "Aynı tostları dikey de eşleştir. Üsttekiler düşer.",
     "recipe": "Yerlerini değiştirmek için iki malzemeye dokun. Siparişler değişmez."
   },
   "id": {
@@ -746,6 +756,7 @@ BooplandI18n.register('jam-sandwich', {
     "chapter": "Dua buah",
     "challenge": "Jika pesanan meminta dua jenis buah, jepit keduanya dalam satu roti lapis.",
     "extra": "Buah tambahan juga boleh.",
+    "stack": "Roti sewarna juga bisa dijepit vertikal. Tumpukan di atas turun.",
     "recipe": "Ketuk dua bahan untuk menukarnya. Pesanan tidak berubah."
   },
   "zh-TW": {
@@ -814,6 +825,7 @@ BooplandI18n.register('jam-sandwich', {
     "chapter": "雙果訂單",
     "challenge": "訂單裡有兩種水果時，一份夾心要把兩種都夾到。",
     "extra": "多夾別的水果也能交單。",
+    "stack": "同色吐司也能直夾，整欄上層一起下落。",
     "recipe": "點兩處交換食材，訂單保持不變。"
   },
   "ru": {
@@ -882,6 +894,7 @@ BooplandI18n.register('jam-sandwich', {
     "chapter": "Два фрукта",
     "challenge": "Если в заказе два вида фруктов, оба должны попасть в один сэндвич.",
     "extra": "Другие фрукты добавлять тоже можно.",
+    "stack": "Соединяй одинаковые тосты и по вертикали. Верхние падают.",
     "recipe": "Нажмите на два ингредиента, чтобы поменять их местами. Заказы не изменятся."
   },
   "it": {
@@ -950,6 +963,7 @@ BooplandI18n.register('jam-sandwich', {
     "chapter": "Due frutti",
     "challenge": "Se l’ordine richiede due tipi di frutta, prendili entrambi nello stesso panino.",
     "extra": "Puoi includere anche altra frutta.",
+    "stack": "Unisci anche in verticale i toast uguali. La pila scende.",
     "recipe": "Tocca due ingredienti per scambiarli. Gli ordini restano invariati."
   },
 });

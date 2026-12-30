@@ -195,6 +195,14 @@
   function remove(i){
     if(i>=0){guiding=false;change(v.edges.filter((_,j)=>j!==i));}
   }
+  function moveJoint(a,b){
+    if(!b||same(a,b)){resetPointer();refresh();return false;}
+    const result=T.relocate(v.edges,a,b,v.L);
+    if(result.error){resetPointer();refresh();message(result.error);return false;}
+    guiding=false;
+    change(result.edges);
+    return true;
+  }
   function point(p) {
     if(!p)return;
     if(v.from)connect(v.from,p);
@@ -222,7 +230,8 @@
     const p=near(e);
     if(v.tool!==eraser&&!p)return;
     board.setPointerCapture(e.pointerId);
-    drag={id:e.pointerId,p,held:v.from};
+    drag={id:e.pointerId,p,held:v.from,
+      joint:v.tool===eraser&&p?.[1]>0&&T.nodes(v.edges,v.L).has(p.join())};
     lens(e);
     if(v.tool===eraser){v.erase=hit(e);scene.draw(v);}
     else {v.from??=p;hover(p);}
@@ -230,13 +239,21 @@
   board.addEventListener('pointermove',e=>{
     if(v.sim||drag&&drag.id!==e.pointerId)return;
     lens(e);
-    if(v.tool===eraser){v.erase=hit(e);scene.draw(v);}
+    if(drag?.joint){
+      const b=near(e);
+      if(!same(b,drag.p))drag.moved=true;
+      v.erase=-1;
+      const r=b&&!same(b,drag.p)?T.relocate(v.edges,drag.p,b,v.L):{};
+      message(r.error||(r.edges?'preview':'rub'),{n:r.delta>0?'+'+r.delta:r.delta});
+      scene.draw({...v,hover:b,invalid:!!r.error,preview:r.edges});
+    }else if(v.tool===eraser){v.erase=hit(e);scene.draw(v);}
     else hover(near(e));
   });
   board.addEventListener('pointerup',e=>{
     if(!drag||e.pointerId!==drag.id)return;
-    const {p,held}=drag,b=near(e);drag=null;
+    const {p,held,joint,moved}=drag,b=near(e);drag=null;
     v.lens=null;
+    if(joint&&(moved||!same(b,p))){moveJoint(p,b);return;}
     if(v.tool===eraser){remove(hit(e));v.erase=-1;scene.draw(v);return;}
     if(!b){resetPointer();refresh();}
     else if(!held&&same(b,p)){v.hover=null;refresh();}
@@ -475,6 +492,12 @@
         x=v.L.anchors.filter(a=>!dir||Math.sign(a-p[0])===dir).sort((a,b)=>Math.abs(a-x)-Math.abs(b-x))[0]??p[0];
       }
       keyboard=[Math.max(-5,Math.min(5,x)),y];
+      if(v.tool===eraser&&e.shiftKey&&k!=='enter'){
+        const to=keyboard;
+        const ok=moveJoint(p,to);
+        keyboard=ok?to:p;
+        v.hover=keyboard;scene.draw(v);return;
+      }
       if(k==='enter'){
         const cursor=keyboard,before=v.edges;
         if(v.tool===eraser)remove(v.edges.findIndex(e=>same(e,keyboard)||same(e.slice(2),keyboard)));

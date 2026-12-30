@@ -664,6 +664,21 @@ const extraLevels = [
     par: 6,
   },
 ];
+const stackLevels = [
+  { w: 4, h: 4, board: 'TTSTATTTSATTTTST', orders: ['AS', 'A', 'S'], coupons: 1, double: true, stack: true, par: 3 },
+  { w: 4, h: 4, board: 'TTTTTTSATATTTAST', orders: ['AS', 'S', 'A'], coupons: 1, double: true, stack: true, par: 3 },
+  { w: 4, h: 4, board: 'TTTATSTTSTTTTAST', orders: ['S', 'AS', 'S'], coupons: 1, double: true, stack: true, par: 3 },
+  { w: 5, h: 5, board: 'TTSSRTASTABRRTTATRTRBTBTS', orders: ['AS', 'B', 'S', 'A'], coupons: 1, double: true, stack: true, par: 4 },
+  { w: 5, h: 5, board: 'TTTTRTAATASRTSBRARRATTTAR', orders: ['A', 'AB', 'A', 'S'], coupons: 1, double: true, stack: true, par: 4 },
+  { w: 5, h: 5, board: 'TBRXSTTSBSTTRRSRSXBRSTBST', orders: ['S', 'B', 'S', 'BS'], coupons: 1, double: true, stack: true, par: 4 },
+  { w: 5, h: 5, board: 'TRTRRBSASBSXTXRTSATRTASAT', orders: ['BS', 'B', 'A', 'AS'], coupons: 1, double: true, stack: true, par: 4 },
+  { w: 5, h: 6, board: 'ABASRRBBSATTBTTTBTTTTTRXSXRXXT', orders: ['S', 'B', 'B', 'B', 'AB'], coupons: 1, double: true, stack: true, par: 5 },
+  { w: 6, h: 6, board: 'RXSATRTRTATTRSATBARTBTATSXXBRTRATSRR', orders: ['S', 'AB', 'AS', 'B', 'A'], coupons: 1, double: true, stack: true, par: 5 },
+  { w: 6, h: 6, board: 'RXATTTRSTTSRTXTTSBAXSSTSTXBSTTTARTSR', orders: ['BS', 'S', 'A', 'S', 'A'], coupons: 1, double: true, stack: true, par: 5 },
+  { w: 6, h: 6, board: 'XRSXRTTRRBRTBSBRTAXRSSRTSRRSTBRTTRTS', orders: ['S', 'S', 'B', 'A', 'S', 'BS'], coupons: 1, double: true, stack: true, par: 6 },
+  { w: 6, h: 6, board: 'RXSSRSSRARTSRSTTRTRRTARBRRBXTRTTTSTT', orders: ['S', 'S', 'B', 'S', 'AS', 'A'], coupons: 1, double: true, stack: true, par: 6 },
+];
+const advancedPack = extraLevels.concat(stackLevels);
 const dirs = ['up', 'right', 'down', 'left'];
 function step(l, p, d) {
   let x = (p % l.w) + [0, 1, 0, -1][d],
@@ -702,19 +717,25 @@ function options(l, s) {
   if (s.coupons < 0 || done(l, s)) return a;
   for (let p = 0; p < s.row.length; p++) {
     if (!toast(s.row[p])) continue;
-    let q = p + 1;
-    for (; q % l.w && q < s.row.length && 'ABSX'.includes(s.row[q]); q++) {}
-    if (q % l.w === 0 || q <= p + 1 || s.row[p] !== s.row[q]) continue;
-    const inside = s.row.slice(p + 1, q),
-      wants = l.orders[s.order],
-      row = [...s.row];
-    const ok = wants === '*' || [...wants].every(k => inside.includes(k));
-    for (let x = p; x <= q; x++) for (let i = x; i >= 0; i -= l.w) row[i] = i < l.w ? '.' : s.row[i - l.w];
-    a['s' + p + '_' + q] = {
-      row: row.join(''),
-      order: s.order + Number(ok),
-      coupons: s.coupons - Number(inside.includes('X')),
-    };
+    for (const stride of l.stack ? [1, l.w] : [1]) {
+      const end = stride === 1 ? p - p % l.w + l.w : s.row.length;
+      let q = p + stride;
+      for (; q < end && 'ABSX'.includes(s.row[q]); q += stride) {}
+      if (q >= end || q <= p + stride || s.row[p] !== s.row[q]) continue;
+      const inside = Array.from({ length: (q-p)/stride-1 }, (_, i) => s.row[p + (i+1)*stride]).join(''),
+        wants = l.orders[s.order],
+        row = [...s.row];
+      const ok = wants === '*' || [...wants].every(k => inside.includes(k));
+      // A vertical sandwich removes a whole run in one column.
+      const drop = stride === 1 ? l.w : q - p + l.w;
+      for (let x = stride === 1 ? p : q; x <= q; x++)
+        for (let i = x; i >= 0; i -= l.w) row[i] = i < drop ? '.' : s.row[i - drop];
+      a['s' + p + '_' + q] = {
+        row: row.join(''),
+        order: s.order + Number(ok),
+        coupons: s.coupons - Number(inside.includes('X')),
+      };
+    }
   }
   return a;
 }
@@ -1252,12 +1273,14 @@ function forecast(l, s, next, k) {
     { pt, u, z } = fit(l),
     [x, y] = pt(p);
   const c = next.coupons < 0 ? A : next.order === s.order ? K : M;
-  let v = ring(x + ((q - p) * u) / 2, y, (q - p + 1) * u - 3, u - 3, c);
+  const vertical = q - p >= l.w;
+  let v = vertical ? ring(x, (pt(q)[1] + y) / 2, u - 3, pt(q)[1] - y + u - 3, c)
+    : ring(x + ((q - p) * u) / 2, y, (q - p + 1) * u - 3, u - 3, c);
   if (next.coupons < s.coupons) v += badge(388, 28, '−1', A, 1.11);
   const slot = Math.min(56, 311 / l.orders.length);
   if (next.order > s.order && next.coupons >= 0) v += badge(14 + slot * (s.order + 0.5), 59, '✓', M, 0.89);
-  for (let i = p; i <= q; i++) {
-    for (let j = i - l.w; j >= 0 && s.row[j] !== '.'; j -= l.w)
+  for (let i = p; i <= q; i += vertical ? l.w : 1) {
+    for (let j = vertical && i !== p ? -1 : i - l.w; j >= 0 && s.row[j] !== '.'; j -= l.w)
       v += group(...pt(j), badge(23, 23, '↓', c, 0.72), z);
     v += group(
       ...pt(i),
@@ -1273,11 +1296,12 @@ function flourish(l, b, s, k) {
   const [p, q] = pair(k),
     { pt, z, u } = fit(l);
   let v = '';
-  for (let i = p; i <= q; i++) {
+  const vertical = q - p >= l.w;
+  for (let i = vertical ? q : p; i <= q; i++) {
     for (let j = i; j >= 0 && s.row[j] !== '.'; j -= l.w) {
       board
         .querySelector('[data-food="' + j + '"]')
-        ?.animate([{ translate: '0px -80px' }, { translate: '0px 5px', offset: 0.82 }, { translate: '0 0' }], {
+        ?.animate([{ translate: `0px -${80 * (vertical ? (q-p)/l.w+1 : 1)}px` }, { translate: '0px 5px', offset: 0.82 }, { translate: '0 0' }], {
           duration: 230,
           easing: 'ease-in-out',
         });
@@ -1318,7 +1342,7 @@ const controls = (l, s) => cuts().map(k => cmd(k, '', breadA !== -1));
 function message(l, s) {
   if (s.coupons < 0) return 'hot';
   if (!Object.keys(valid).length) return 'stuck';
-  if (breadA < 0) return 'pick';
+  if (breadA < 0) return l.stack ? 'stack' : 'pick';
   if (!cuts().length) return 'noPair';
   if (cuts().every(k => valid[k].coupons < 0)) return 'cost';
   return cuts().every(k => valid[k].order === s.order) ? 'arrange' : 'fill';
@@ -1511,7 +1535,7 @@ function applyRecipe(code) {
   const re = new RegExp('^' + catalogId + '-([AC])([0-9A-Z]{2})-([0-9A-Z]{0,128})$');
   const match = re.exec(code);
   if (!match || match[3].length % 2) return null;
-  const source = match[1] === 'A' ? extraLevels : levels;
+  const source = match[1] === 'A' ? advancedPack : levels;
   const l = source[parseInt(match[2], 36) - 1];
   if (!l) return null;
   const board = JSON.parse(JSON.stringify(l));
@@ -1530,7 +1554,7 @@ let tab = 0, workshop;
 function beginStudio() {
   workshop = window.BooplandPuzzleWorkshop({
     initial: newRecipe(),
-    templates: [levels, extraLevels].map((list, set) => list.map((_, i) => newRecipe(set, i))),
+    templates: [levels, advancedPack].map((list, set) => list.map((_, i) => newRecipe(set, i))),
     t: (key, values) => BooplandI18n.t(scope + '.' + key, values),
     applyRecipe, editorArt, tileCode, isPair,
     solvePath: l => solve(l, boot(l), 70000),
@@ -1563,7 +1587,7 @@ function drawShelf(detail) {
     .join('');
   const info =
     tab === 1
-      ? `<p class="tipLine"><b>${t('chapter')}</b> · ${t('challenge')}</p>`
+      ? `<p class="tipLine"><b>${t('chapter')}</b> · ${t('challenge')}</p><p class="tipLine">37–48 · ${t('stack')}</p>`
       : tab === 2
         ? `<p class="tipLine">${t('share')}</p>`
         : '';
@@ -1620,7 +1644,7 @@ function restoreShelves(saved) {
   }
   const shelves = [
     makeShelf(levels, saved),
-    makeShelf(extraLevels, saved.extra || {}),
+    makeShelf(advancedPack, saved.extra || {}),
     makeShelf(
       library.map(r => ({ ...applyRecipe(r.code), par: r.par })),
       saved.custom || {},
@@ -1842,6 +1866,7 @@ function draw(k, before) {
       : cue
         ? t('show') + ' · ' + t(cue)
         : t(
+            L.stack&&!moves.length&& !alternateTip()?'stack':
             mode &&
               hasVariant(L) &&
               moves.length === 0 &&
@@ -1909,6 +1934,7 @@ function show(kind) {
       (mode && hasVariant(L)
         ? `<h3>${t('chapter')}</h3><p class="tipLine">${t('challenge')} ${t('extra')}</p>`
         : '') +
+      (L.stack?`<p class="tipLine">${t('stack')}</p>`:'') +
       ['go', 'guide', 'tip']
         .map(
           (k, i) =>

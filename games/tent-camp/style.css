@@ -60,6 +60,8 @@ html body {background:url("../../assets/game-grain.svg"),radial-gradient(ellipse
 .board .cell[data-state=grass]:not(.conflict,.hinted){background:#dce8bc4a}
 .board .cell[data-state=grass] svg {width:75%;height:75%;filter:none}
 .board .cell:hover {box-shadow:inset 0 0 0 2px #98774778}
+.board .cell.pitch {background-color:#ffe3a2!important;box-shadow:inset 0 0 0 3px #925122}
+.board .cell.pitch::after {content:"△";position:absolute;inset:0;display:grid;place-items:center;color:#80472c;font-size:1.6em}
 .board .cell.ink {background-color:#d7e2ac!important}
 .board .cell {touch-action:none;user-select:none;-webkit-touch-callout:none}
 .board .cell.studying {background-color:#ffe0a58c!important;outline:1px dashed #a88249;outline-offset:-2px!important}

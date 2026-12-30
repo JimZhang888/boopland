@@ -21,10 +21,34 @@
     min(x - 12, 408 - x, y - 13, 409 - y, ...s.pearls.map((q) => hypot(x - q.x, y - q.y) - q.r));
   const score = (extraRadius = 0) =>
     floor((s.pearls.reduce((a, b) => a + PI * b.r * b.r, PI * extraRadius ** 2) / 396 ** 2) * 100);
+  function tow(p, d) {
+    if (!p.aim) return false;
+    const dx = p.aim.x - p.x, dy = p.aim.y - p.y;
+    const dist = hypot(dx, dy);
+    if (dist < 6) return false;
+    // A larger bubble drifts more slowly. Slide along a pearl's tangent,
+    // then recheck the whole bay in case a second pearl blocks that route.
+    const scale = min(1, (195 - p.r * 1.18) * d / dist);
+    let u = dx * scale, v = dy * scale;
+    for (const q of s.pearls) {
+      const x = p.x - q.x, y = p.y - q.y, r = hypot(x, y);
+      if (hypot(x + u, y + v) >= p.r + q.r) continue;
+      const inward = min(0, (x * u + y * v) / (r * r || 1));
+      u -= inward * x;
+      v -= inward * y;
+    }
+    const x = clamp(p.x + u, 12 + p.r, 408 - p.r);
+    const y = clamp(p.y + v, 13 + p.r, 409 - p.r);
+    if (room(x, y) < p.r - 1e-7 || hypot(x - p.x, y - p.y) < 1e-5) return false;
+    p.x = x;
+    p.y = y;
+    return true;
+  }
   function stop(good) {
     let p = s.active;
     s.active = null;
     if (good) {
+      delete p.aim;
       s.pearls.push(p);
       flash(p.x, p.y);
     } else {
@@ -52,6 +76,9 @@
     hud: () => score() + '%  /  ' + s.goal + '%      ·      ◯ × ' + s.left,
     down(x, y) {
       if (room(x, y) > 6) s.active = { x, y, r: 4 };
+    },
+    move(x, y) {
+      if (s.active) s.active.aim = { x, y };
     },
     up() {
       if (s.active) stop(true);
@@ -90,7 +117,8 @@
       }
       let p = s.active;
       if (p) {
-        p.r = min(105, room(p.x, p.y), p.r + 75 * d);
+        const drifting = tow(p, d);
+        p.r = min(105, room(p.x, p.y), p.r + (drifting ? 24 : 75) * d);
         if (s.fish.some((f) => near(p.x, p.y, f.x, f.y, p.r + 16))) stop(false);
       }
     },
@@ -99,6 +127,12 @@
       s.pearls.forEach((p) => bubble(p.x, p.y, p.r, true));
       if (s.active) {
         const { x, y, r } = s.active;
+        const a = s.active.aim;
+        if (a && hypot(a.x - x, a.y - y) > r + 4) {
+          const u = clamp(a.x, 20, 400), v = clamp(a.y, 21, 401);
+          dash(() => line(x, y, u, v, pine, 2));
+          dot(u, v, 8, sky, pine, 2);
+        }
         bubble(x, y, r, false);
         const risk = s.fish.some((f) => near(x, y, f.x, f.y, r + 43));
         if (risk) dash(() => dot(x, y, max(3, r - 3), null, red, 3));

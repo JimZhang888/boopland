@@ -74,6 +74,9 @@ h1,.tools{display:flex;align-items:center}
 #actions button{min-height:49px;overflow-wrap:anywhere}
 #minor{background-color:#fff6e2;flex:none}
 #primary{flex:1}
+#guard{touch-action:none;padding:5px;min-width:46px;color:#3f5949;font-size:14px;max-width:35%}
+#guard:disabled{opacity:.55}
+#guard.hot{color:#184332;background:#d6efba;border-color:#448566;box-shadow:0 0 0 3px #82b67444}
 #actions :empty:not(use){display:none}
 #app[data-phase=lost] #headline{color:#ae4634}
 #app[data-phase=won] #headline{color:#9a5c17}

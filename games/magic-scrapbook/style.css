@@ -139,3 +139,7 @@ html:not(:lang(zh), :lang(ja), :lang(ko)){--hand:Georgia,"Segoe UI",serif}
   #palette::after,#keep::after{color:inherit}
 }
 :root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }
+#instruction{display:flex;align-items:center;justify-content:center;gap:8px}
+#trim{border:1px dashed #608573;color:var(--leaf);background:#eef4dd;flex:none}
+#trim[aria-pressed=true]{background:var(--leaf);color:#fff}
+#board.trimming{cursor:crosshair}

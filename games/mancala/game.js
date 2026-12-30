@@ -380,6 +380,16 @@
     else scheduleAI();
   }
   function humanMove(pit) {
+    if (review) {
+      if (isModal() || document.hidden) return;
+      const trial = review.trial || E.variation(review.frames[review.index].state);
+      if (!trial.play(pit)) return;
+      review.trial = trial;
+      review.comparison = null;
+      if (E.study(match) && !match.game.over && !match.assisted) { match.assisted = true; save(); }
+      reviewBoard();
+      return;
+    }
     if (!allowed() || !E.legalMoves(match.game).includes(pit)) return;
     if (preview && selected!==pit) {
       selected = pit; hinted = null; cue = initialCue; render(); return;
@@ -410,24 +420,34 @@
     render();
   }
   function reviewBoard() {
-    const {frames,index,comparison} = review;
-    const {state,event} = frames[index];
+    const {trial,comparison} = review, {frames,index} = trial || review;
+    const {state,event} = frames[index], moves = E.legalMoves(state);
+    $('board').classList.toggle('hotseat',season()||!!moves.length);
+    for(const b of document.querySelectorAll('.pit')) b.disabled=!moves.includes(+b.dataset.pit);
+    $('timeline').max = frames.length - 1;
+    $('compare').textContent = t(trial?'played':'compare');
     place(state.board);
     $('timeline').value = index;
     $('prev').disabled = index===0;
     $('forward').disabled = index===frames.length-1;
-    $('compare').disabled = index===frames.length-1;
-    $('compare').setAttribute('aria-pressed',String(!!comparison));
-    $('turn-status').textContent = t('review')+' · '+index+'/'+(frames.length-1);
-    $('move-counter').textContent = t('moveCounter',{count:state.moves});
+    $('compare').disabled = !trial && index===frames.length-1;
+    $('compare').setAttribute('aria-pressed',String(!!comparison||!!trial));
+    $('turn-status').textContent = (trial?t('line')+' · '+(state.over?t('turnOver'):owner(state.turn)):t('review'))+' · '+index+'/'+(frames.length-1);
+    $('move-counter').textContent = trial||state.over ? t('moveCounter',{count:state.moves}) : t('tryPit');
     $('turn-status').parentElement.classList.toggle('ai',state.turn===1 && !state.over);
     for (let i=0;i<14;i++) cell(i).classList.toggle('last',i===event?.lastPit);
     const next = frames[index+1]?.event;
-    route(comparison ? E.sow(state,comparison.pit).event : next);
+    route(comparison ? E.sow(state,comparison.pit).event : next || (trial ? event : null));
+    if(trial){
+      $('feedback').textContent = next ? summary(state,next.pit) :
+        describe(event)+(state.over?' · '+state.board[6]+'∶'+state.board[13]:'');
+      return;
+    }
     $('feedback').textContent = !next ? describe(event)+(state.over?' · '+sweep(event):'') :
       comparison ? comparison.text() : owner(state.turn)+' · '+t('played')+' '+summary(state,next.pit);
   }
   function scrub(index) {
+    if(review.trial){review.trial.seek(index);reviewBoard();return;}
     review.index = Math.min(review.frames.length-1,Math.max(0,index));
     review.comparison = null; reviewBoard();
   }
@@ -457,6 +477,7 @@
     if (result) openDialog('result-dialog'); else closeDialogs();
   }
   $('compare').onclick = () => {
+    if(review.trial){review.trial=null;reviewBoard();return;}
     if (review.comparison) return scrub(review.index);
     const g = review.frames[review.index].state, played = review.frames[review.index+1].event.pit;
     const exact = E.endgame(g), pit = exact ? exact[0].pit : E.chooseMove(g,'hard');
@@ -467,8 +488,8 @@
     reviewBoard();
   };
   $('timeline').oninput = () => scrub(+$('timeline').value);
-  $('prev').onclick = () => scrub(review.index-1);
-  $('forward').onclick = () => scrub(review.index+1);
+  $('prev').onclick = () => scrub((review.trial||review).index-1);
+  $('forward').onclick = () => scrub((review.trial||review).index+1);
   $('exit').onclick = leaveReview;
   $('review').onclick = $('result-review').onclick = enterReview;
   function begin(m) {
@@ -544,7 +565,11 @@
   document.addEventListener('keydown',event=>{
     if (event.altKey || event.ctrlKey || event.metaKey || event.repeat || isModal()) return;
     if (review) {
-      if (event.key==='Escape') { event.preventDefault(); leaveReview(); }
+      if (event.key==='Escape') { event.preventDefault(); if(review.trial)$('compare').click();else leaveReview(); }
+      if (/^[1-6]$/.test(event.key)) {
+        const g=review.trial?.at().state||review.frames[review.index].state;
+        event.preventDefault();humanMove(Number(event.key)-1+7*g.turn);
+      }
       return;
     }
     if (/^[1-6]$/.test(event.key)) { event.preventDefault(); humanMove(Number(event.key)-1+7*match.game.turn); }

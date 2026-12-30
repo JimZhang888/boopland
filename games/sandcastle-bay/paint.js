@@ -168,8 +168,18 @@
       round(g,3.04,5.04,4.92,.92,.18,'#fff7d277','#728354');g.setLineDash([]);
       for(let x=3;x<=7;x++)if(!s.height[55+x]){g.globalAlpha=.45;sprite('wall',x+.5,5.5,.84);g.globalAlpha=1}
     }
+    const outlets=f?.drainage||Bay.drains(s);
     for(let i=W;i<N;i++){
       const x=i%W+.5,y=(i/W|0)+.5;
+      if(outlets[i]){
+        blob(g,x,y,.45,.34,'#458fa555');
+        if(outlets[i]===4)sprite('shell',x,y,.82);
+        else{
+          const dest=Bay.near[i].find(j=>outlets[j]>outlets[i]);
+          const dx=dest%W-i%W,dy=(dest/W|0)-(i/W|0);
+          stroke(g,'#1b626e',.07,x-.15*dx-.17*dy,y-.15*dy+.17*dx,x+.12*dx,y+.12*dy,x-.15*dx+.17*dy,y-.15*dy-.17*dx);
+        }
+      }
       if(s.mark[i]===3)sprite('stone',x,y,.96);
       if(s.height[i]){
         let h=s.height[i],tower=s.kind[i]===2;

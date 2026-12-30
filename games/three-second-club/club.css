@@ -117,3 +117,7 @@ article canvas[data-art]{width:45px}
   @keyframes pressHand{20%,76%{transform:scale(.72) translateY(6px)}}
   @keyframes slideHand{10%{transform:translateX(-16px)}75%{transform:translateX(10px) scale(.82)}}
 }
+.book-links{display:flex;gap:6px;width:min(100%,330px);justify-content:center}
+#book .book-links button{min-width:0;flex:1;width:auto;font-size:15px;overflow-wrap:anywhere;padding:4px 8px}
+#book .book-links button:only-child{flex:0 1 60%}
+#relay{background:#e4efcf;color:#36573d;border-color:#6c8a62}

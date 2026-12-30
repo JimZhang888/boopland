@@ -601,3 +601,10 @@ details[open] {background:#fcf4e4}
   .targets b { white-space:nowrap }
   .historyBtn[id^="night-"] { gap:5px }
 }
+#pairRooms:not([hidden]){flex:1;min-width:0;max-width:none;white-space:normal;overflow-wrap:anywhere;padding-inline:5px;font-size:13px}
+.pairOffer{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px 2px;min-height:48px;border-bottom:1px dashed #b6a98d;background:#f5f0e1;font-size:14px}
+.pairOffer:enabled:hover,.pairOffer:focus-visible{background:#dfebd7}
+.pairOffer span{display:flex;align-items:center;gap:4px;justify-content:center}
+.pairOffer .portrait{position:static;width:34px;height:34px;flex:none}
+.pairOffer .ico{width:15px;height:15px}
+@media(max-width:400px){.pairOffer{font-size:12px}.pairOffer .portrait{width:23px;height:23px}#pairRooms .ico{display:none}}

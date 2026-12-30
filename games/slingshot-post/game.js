@@ -94,7 +94,11 @@
     $('play-hint').textContent=replay?Math.round(replay.flight.angle)+'° · '+Math.round(replay.flight.power)+'% · '+t(replay.flight.reason==='win'?'delivered':replay.flight.reason):t(hint,hintValues);
     $('stage').dataset.state=replay?'replay':paused?'paused':game.state;
     $('stage-note').hidden=game.index!==0||game.shots>0||!!drag||paused||!!replay||game.practice;
-    for(const id of ['launch','angle','power'])$(id).disabled=disabled;
+    for(const id of ['angle','power'])$(id).disabled=disabled;
+    const flying=game.state==='flying'&&!replay;
+    $('launch').disabled=flying ? paused||$('dialog').open||game.start.dive!==undefined : disabled;
+    $('launch').firstElementChild.textContent=t(flying?'dive':'launch');
+    $('launch').lastElementChild.textContent=flying?'↓':'↗';
     $('pause').disabled=!!replay||game.state==='won'||game.state==='lost';
     $('pause').textContent=paused?'▷':'Ⅱ';$('pause').setAttribute('aria-label',t(paused?'resume':'pause'));
     $('practice').textContent=t(game.practice?'returnRun':'practice');
@@ -112,7 +116,8 @@
   function processEvents() {
     const events=game.drainEvents();if(!events.length)return;
     for(const event of events){
-      if(event==='launch')setHint('flying');
+      if(event==='launch')setHint('diveGuide');
+      if(event==='dive')setHint('flying');
       if(event==='relay'||event==='switch'){
         const p=event==='switch'&&game.level.relay?game.level.relay:game.level.switch;
         setHint(event==='relay'?'secondBell':'switched');scene.burst(p.x,p.y,'switch');
@@ -212,6 +217,7 @@
   }
   function launch() {
     if($('dialog').open||paused||replay||drag)return;
+    if(game.dive()){processEvents();draw();return;}
     if(game.launch(aim.angle,aim.power)){processEvents();startLoop();canvas.focus({preventScroll:true});}
   }
   function togglePause(force) {
@@ -266,6 +272,9 @@
     syncAim();setHint('aiming',{angle:Math.round(aim.angle),power:Math.round(aim.power)});
   }
   canvas.addEventListener('pointerdown',event=>{
+    if(event.button===0 && event.isPrimary && game.state==='flying') {
+      event.preventDefault(); launch(); return;
+    }
     if(event.button!==0||drag||replay||game.state!=='ready'||paused||$('dialog').open)return;
     const p=scene.point(event);const direct=Math.hypot(p.x-E.ORIGIN.x,p.y-E.ORIGIN.y)<=Math.max(42,25/scene.scale);
     if(!direct && p.x<230)return;
@@ -292,8 +301,9 @@
     if(event.key==='Escape'&&drag){event.preventDefault();cancelDrag();return;}
     if(event.key.toLowerCase()==='p'||event.key==='Escape'){event.preventDefault();if(!event.repeat)togglePause();return;}
     if(event.key.toLowerCase()==='r'){event.preventDefault();if(!event.repeat)loadLevel(game.index);return;}
-    if(paused||game.state!=='ready'||drag||tag==='INPUT')return;
+    if(paused||drag||tag==='INPUT')return;
     if(event.code==='Space'&&tag!=='BUTTON'&&tag!=='A'){event.preventDefault();if(!event.repeat)launch();}
+    if(game.state!=='ready')return;
     if(event.key.startsWith('Arrow')){
       event.preventDefault();if(event.key==='ArrowLeft')aim.angle=Math.min(80,aim.angle+1);if(event.key==='ArrowRight')aim.angle=Math.max(5,aim.angle-1);
       if(event.key==='ArrowUp')aim.power=Math.min(100,aim.power+1);if(event.key==='ArrowDown')aim.power=Math.max(8,aim.power-1);

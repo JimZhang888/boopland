@@ -14,6 +14,7 @@ const localProgress=window.BooplandProgress({
 const key="boopland:tanghulu-cart:1";
 let s=K.fresh(),local=true;
 try{s=K.restore(JSON.parse(localProgress.getItem(key)))}catch(e){if(e.name!=="SyntaxError")local=false}
+let scrape=false;
 let w,o,selected=null,modal="",hold=null,raf=0,last=0,active=false,history=[],notice,focusBack;
 const save=()=>{try{localProgress.setItem(key,JSON.stringify(s));local=true;}catch{local=false}};
 const icon=(name,alt="",cls="")=>'<img class="'+cls+'" draggable="false" alt="'+alt+'" src="'+name+'.webp">';
@@ -77,11 +78,11 @@ function render(){
       '<div class="gauge"><output id="temp"></output><div class="track"><i style="left:'+(o.target-o.width)+'%;width:'+o.width*2+'%"></i><b></b></div></div>';
       buttons=button("backPick")+button("ignite","primary");
     }else{
-      view='<div id="wheel" role="slider" tabindex="0" aria-label="'+t("rollHint")+'" aria-valuemin="0" aria-valuemax="400">'+
+      view='<div class="rotor"><div id="wheel" role="slider" tabindex="0" aria-label="'+t("rollHint")+'" aria-valuemin="0" aria-valuemax="400">'+
         '<svg viewBox="0 0 260 260"><circle cx="130" cy="130" r="118" fill="none" stroke="#ddcfb6" stroke-width="9"/>'+
         w.coat.map((c,i)=>'<circle class="sector" cx="130" cy="130" r="118" transform="rotate('+(i*30-89)+' 130 130)" fill="none" stroke-width="10" stroke-dasharray="57 800"/>').join("")+
         '<g id="needle"><circle fill="#b85232" stroke="#fff" stroke-width="2" cx="130" cy="12" r="9"/></g></svg>'+
-        '<div class="bath">'+pan+skewer(w,"roll")+'</div><output id="turn"></output><b class="arc">↻</b></div>';
+        '<div class="bath">'+pan+skewer(w,"roll")+'</div><output id="turn"></output></div>'+button("scrape")+'</div>';
       buttons=button("refire")+button("reglaze","","disabled")+button("inspect","primary",K.total(w)>.01?"":"disabled");
     }
   }else {
@@ -110,7 +111,12 @@ function rollView(){
   const v=K.total(w),aim=s.free?K.clamp(Math.round(v),1,2):o.layers;
   const wheel=el("wheel");
   const tooMuch=w.coat.some(c=>c>aim+.19);
-  el("hint").textContent=t(tooMuch?"heavy":"rollHint");
+  el("hint").textContent=t(scrape?"blade":tooMuch?"heavy":"rollHint");
+  const toggle=$('[data-act="scrape"]');
+  toggle.textContent=(scrape?"＋ ":"− ")+t(scrape?"rollBack":"scrape");
+  toggle.setAttribute("aria-pressed",scrape);
+  wheel.classList.toggle("scraping",scrape);
+  wheel.setAttribute("aria-label",t(scrape?"blade":"rollHint"));
   document.querySelector('[data-act="reglaze"]').disabled=v<.01;
   wheel.querySelectorAll(".sector").forEach((c,i)=>{
     const k=w.coat[i]; c.setAttribute("stroke",k>aim+.19?"#b75439":k>=aim-.1?"#5b865c":k>.1?"#e4a434":"#eddfc8");
@@ -166,7 +172,7 @@ function panel(name){
   $('[data-act="close"]').focus({preventScroll:true});
 }
 function commit(){save();render()}
-function change(stage){stop();w.stage=stage;selected=null;commit()}
+function change(stage){scrape=false;stop();w.stage=stage;selected=null;commit()}
 function reset(keep=false){
   stop();selected=null;
   const v=K.blank(w.stick.length);
@@ -200,7 +206,7 @@ function perform(a){
     return;
   }
   if(a==="free"||a==="business"){
-    panel("");s.free=a==="free";history=[];selected=null;commit();return;
+    panel("");scrape=false;s.free=a==="free";history=[];selected=null;commit();return;
   }
   if(a.startsWith("buy")&&!s.tool&&K.ledger(s).net>=15&&s.work.stage!=="end"){
     s.tool=+a.slice(-1);s.bought=s.work.stage==="day"?s.sales.length-1:s.sales.length;commit();panel("shop");return
@@ -218,6 +224,7 @@ function perform(a){
     case "fire": if(w.stick.every(Boolean))change("fire");break;
     case "ignite": active?finishHeat():startHeat();break;
     case "backPick":reset(true);break;
+    case "scrape":if(w.stage==="roll"){scrape=!scrape;rollView()}break;
     case "reglaze":w.angle=0;w.coat.fill(0);change("roll");break;
     case "refire":w.heat=0;w.angle=0;w.coat.fill(0);change("fire");break;
     case "inspect":if(K.total(w)>.01)change("check");break;
@@ -285,7 +292,7 @@ function move(e){
     if(a==null||b==null)return;
     let delta=a-b;if(delta>.5)delta--;if(delta<-.5)delta++;
     if(Math.abs(delta)>.23)return;
-    K.rotate(w,delta);rollView()
+    K.rotate(w,delta,scrape);rollView()
   }
 }
 document.addEventListener("pointerdown",e=>{
@@ -325,7 +332,7 @@ document.addEventListener("pointerup",e=>{
     else say(t("drag"))
   }
 });
-document.addEventListener("pointercancel",e=>{if(hold?.pid===e.pointerId){stop();save()}});
+for(const type of ["pointercancel","lostpointercapture"])document.addEventListener(type,e=>{if(hold?.pid===e.pointerId){stop();save()}});
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");
   if(!b||b.disabled||hold)return;
@@ -345,8 +352,9 @@ document.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{
   if(e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.key==="Escape"){panel(modal?"":"pause");return}
+  if(!modal&&!hold&&w.stage==="roll"&&e.key.toLowerCase()==="s"&&!e.repeat)perform("scrape");
   if(!modal&&!hold&&e.target.id==="wheel"&&["ArrowLeft","ArrowRight"].includes(e.key)){
-    e.preventDefault();K.rotate(w,(e.key==="ArrowLeft"?-1:1)/12);rollView();save()
+    e.preventDefault();K.rotate(w,(e.key==="ArrowLeft"?-1:1)/12,scrape);rollView();save()
   }
 });
 function pause(){stop();save();if(!modal)panel("pause")}

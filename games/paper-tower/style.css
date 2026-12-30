@@ -215,6 +215,7 @@ dialog::backdrop{background:#37342360;backdrop-filter:blur(2px)}
  .materials button{justify-content:center;padding:2px;gap:2px}
  .materials strong{font-size:12px}
  .materials svg{width:29px;height:26px}
+ @media(max-width:660px) and (min-height:310px){.materials button{flex-direction:column}}
  .materials small{display:none}
 }
 @media(min-aspect-ratio:11/10) and (min-height:581px) and (max-height:715px){

@@ -34,7 +34,7 @@
         });
       }catch{/* Replace malformed data with the current checkpoint. */}
       store.setItem(key,JSON.stringify({
-        index:g.index,leg:g.leg,first:g.first,variant:g.variant,aim:[g.a.x,g.a.y],scores,muted,
+        index:g.index,leg:g.leg,first:g.first,variant:g.variant,spin:g.a.spin||0,aim:[g.a.x,g.a.y],scores,muted,
         adjusted:g.edited,clear:g.pass?g.jump:null
       }),setting);
       sessionOnly=false;
@@ -82,6 +82,18 @@
     label($('sound'),muted?'unmute':'mute');
     $('range').style.left=100*(a.beat-l.window)/a.time+'%';
     $('range').style.width=200*l.window/a.time+'%';
+    const spin=$('spin');
+    spin.hidden=!aim;
+    if(aim) {
+      const mark=a.spin===1?'↻':a.spin===-1?'↺':'—';
+      const title=t('spin');
+      if(spin.textContent!==mark+title) {
+        const icon=document.createElement('b');
+        icon.textContent=mark;
+        spin.replaceChildren(icon,title);
+      }
+      spin.classList.toggle('on',!!a.spin);
+    }
     $('pad').hidden=done;
     $('next').hidden=!done;
     $('undo').hidden=done&&(a.missed>0||!!a.crash);
@@ -149,7 +161,7 @@
     const l=variant ? {...course,wind:course.gusts[variant-1]} : course;
     const [lo,hi]=F.bounds(l);
     const low=l.stars.some(s=>s[1]<110);
-    const a=F.plan(l,aim?.[0]??F.mix(lo,hi,(index+leg)%2?.24:.68),aim?.[1]??(low?151:index?58:162));
+    const a=F.plan(l,aim?.[0]??F.mix(lo,hi,(index+leg)%2?.24:.68),aim?.[1]??(low?151:index?58:162),resume?.spin);
     Object.assign(g,{index,leg,first,variant,l,a,stage:'aim',t:0,result:null,jump:null,pass:false,drag:false,edited:!!aim});
     if(resume){
       g.edited=!!resume.adjusted;
@@ -164,7 +176,7 @@
   }
   function again(){
     const {index,leg,first,a}=g;
-    begin(index,leg,first,[a.x,a.y],g.variant);
+    begin(index,leg,first,[a.x,a.y],g.variant,{spin:a.spin,adjusted:true});
     play(330,500);
   }
   function forward(){
@@ -225,8 +237,15 @@
     g.jump=g.t;g.result=F.verdict(g.l,g.a,g.jump);
     play(235,700,.17,.065,0,'triangle');updateLive();paint();
   }
-  function adjust(x,y) {
-    const a=F.plan(g.l,x,y);
+  function spin(){
+    if(mode||pointer||g.stage!=='aim')return;
+    const a=g.a;
+    adjust(a.x,a.y,a.spin===1?-1:a.spin?0:1);
+    save();
+  }
+  $('spin').onclick=spin;
+  function adjust(x,y,rotation=g.a.spin) {
+    const a=F.plan(g.l,x,y,rotation);
     if(a.missed<g.a.missed)play(600,900,.08,.035);
     g.a=a;g.edited=true;showInfo();paint();
   }
@@ -313,6 +332,7 @@
       ['dragInfo','timeInfo','extras','par'].forEach((name,i)=>{
         const p=add('p','','how');p.innerHTML=icon(['drag','paw','star','paw'][i])+'<span></span>';p.lastChild.textContent=t(name);
       });
+      add('p',t('spinTip'),'note');
       add('p',t('keys'),'note');
     }else{
       add('p',t('record',{n:have(),total:C.length,g:gold()}),'record');
@@ -391,6 +411,7 @@
     if(mode||e.ctrlKey||e.metaKey||e.altKey)return;
     if(e.key==='Escape'){e.preventDefault();if(pointer)cancelDrag();else open('pause');return}
     if(pointer)return;
+    if(e.code==='KeyS'){if(!e.repeat)spin();return}
     if(e.code==='KeyR'){if(!e.repeat)again();return}
     if(e.code==='Space'&&(!e.target.closest('button,a')||e.target===$('pad'))){
       e.preventDefault();

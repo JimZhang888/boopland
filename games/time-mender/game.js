@@ -36,6 +36,15 @@ const localProgress=window.BooplandProgress({
 const key='boopland:time-mender:1',dlg=$('dialog'),buttons=$$('#actions button');
 const par=boards.map(b=>solve(b,initial(b)).length),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let level=0,b,s,route=[],history,best=[],sel=0,shown=false,advice=null,mode='',target=0,anim,frame,hover=null,memory=false,ready=false;
+let draft=null,queue=[];
+const preview=()=>draft?Mender.rehearse(b,s,draft).at(-1):s;
+function plan(){
+  if(locked()||s.status)return;
+  shown=false;hover=null;
+  if(!draft){draft=[];return paint()}
+  queue=draft;draft=null;
+  if(queue.length)move(queue.shift());else paint();
+}
 function load(){
   try{
     const raw=(window.BooplandFeed?.storage ?? localProgress).getItem(key);
@@ -69,6 +78,7 @@ function settle(){
   save();
 }
 function start(restore=false){
+  draft=null;queue=[];
   if(!restore){route=[];sel=0}
   b=boards[level];history=replay(b,route);s=history.at(-1);
   shown=false;hover=null;
@@ -86,7 +96,7 @@ function choose(i){
 }
 const aid=k=>k===2?0:1+sel*3+(k===3?2:k);
 const actionIndex=a=>a?[0,1,3][(a-1)%3]:2;
-function desc(i){
+function desc(i,s=preview()){
   let o=b.pieces[i],age=s.t[i],y=height(o,age),next=height(o,shift(o.kind,age,1));
   return t(o.kind)+' '+(i+1)+' · '+(o.kind==='B'?(danger(b,s,i)==='flood'?t('flood'):t('a'+age))+' · '+t('height')+' '+y:y+' → '+next);
 }
@@ -119,7 +129,11 @@ function describe(){
   });
 }
 function paint(){
-  const n=level+1;
+  const s=preview(),n=level+1;
+  const button=$('#plan');
+  button.textContent=draft?draft.length?'▶ '+draft.length:'×':t('plan');
+  button.title=draft?draft.length?t('resume'):t('close'):t('plan');
+  button.setAttribute('aria-pressed',!!draft);button.disabled=!!anim;
   $('#levels b').textContent=n+' / '+boards.length;
   $('#levels').setAttribute('aria-label',t('levels')+' · '+t('level',{n}));
   $('#moves').textContent=t('moves',{n:route.length});
@@ -131,16 +145,28 @@ function paint(){
   $('#scene canvas').setAttribute('aria-label',t('landing',{p:s.p+1,y:floor(b,s),end:b.n+2,home:b.end}));
   $$('#objects button').forEach((e,i)=>{
     let o=b.pieces[i],age=s.t[i],y=height(o,age),next=height(o,shift(o.kind,age,1));
-    let label=desc(i);
+    let label=desc(i,s);
     if(o.gear>=0&&!(s.got&(1<<i)))label+=' · '+t('gears')+' '+o.gear;
     e.title=label;e.setAttribute('aria-label',label);e.setAttribute('aria-pressed',sel===i);
     const value=o.kind==='B'?[y+' ✓',y+' !',y+' ×',y+' ××'][age]:y+'→'+next;
     e.innerHTML='<span>'+value+'<i>'+Array.from({length:o.kind==='W'?6:4},(_,j)=>'<em class="'+(j===age?'active':'')+'"></em>').join('')+'</i></span>';
   });
-  $('#message').textContent=s.status?t(s.status):note();
+  $('#message').textContent=s.status?t(s.status):draft?t('rehearse'):note();
   $('#message').classList.toggle('warn',!!s.status&&s.status!=='win');
   const active=b.pieces[sel],phase=s.t[sel],strip=$('#detail');
-  if(active.kind==='B')strip.textContent=desc(sel);
+  strip.classList.toggle('tape',!!draft);
+  if(draft){
+    strip.replaceChildren();
+    for(let j=0;j<4;j++){
+      const mark=document.createElement('b'),id=draft[j];
+      if(id!=null){
+        const [i,d]=action(id);
+        mark.textContent=i<0?'+1':(i+1)+'·'+(d===2?'+2':d);
+        mark.title=(i<0?'':t(b.pieces[i].kind)+' '+(i+1)+' ')+t(buttons[actionIndex(id)].id)
+      }
+      strip.append(mark)
+    }
+  }else if(active.kind==='B')strip.textContent=desc(sel);
   else{
     strip.textContent=t(active.kind)+' '+(sel+1)+'  ·  ';
     for(let n=0;n<(active.kind==='W'?6:4);n++){
@@ -149,18 +175,19 @@ function paint(){
     }
     if(active.kind!=='T')strip.append(' ↺');
   }
-  $('#undo').disabled=!route.length;
+  $('#undo').disabled=!draft&&!route.length;
   for(const button of $$('#objects button,#levels,#hint,#reset'))button.disabled=!!anim;
+  $('#hint').disabled=!!draft||!!anim;
   $('#hint').setAttribute('aria-pressed',shown);
   buttons.forEach((e,k)=>{
-    e.disabled=!!anim||!step(b,s,aid(k));
-    e.classList.toggle('point',!!(advice&&(shown||level===0&&!route.length)&&advice[0]===aid(k)));
+    e.disabled=!!anim||draft?.length===4||!step(b,s,aid(k));
+    e.classList.toggle('point',!draft&&!!(advice&&(shown||level===0&&!route.length)&&advice[0]===aid(k)));
   });
   Workshop.setButtons(b);draw();
 }
 function draw(){
   if(anim)Workshop.scene(b,s,sel,anim.prev,anim.f,anim.id);
-  else Workshop.scene(b,s,sel,s,1,0,hover);
+  else {const view=preview();Workshop.scene(b,view,sel,view,1,0,hover)}
 }
 function runFrame(now){
   if(mode||!anim)return;
@@ -169,11 +196,16 @@ function runFrame(now){
   if(anim.f<1)frame=requestAnimationFrame(runFrame);
   else{
     anim=null;$('#scene').removeAttribute('aria-busy');paint();
-    if(s.status)open(s.status);
+    if(s.status){queue=[];open(s.status)}
+    else if(queue.length)move(queue.shift());
   }
 }
 function move(id){
   if(locked())return;
+  if(draft){
+    if(Mender.rehearse(b,s,draft.concat(id))){draft.push(id);hover=null;paint()}
+    return
+  }
   const next=step(b,s,id);if(!next)return;
   anim={id,prev:s,f:0,time:performance.now(),duration:reduce.matches?1:next.p!==s.p||next.status?520:345};
   $('#scene').setAttribute('aria-busy','true');
@@ -193,14 +225,20 @@ function move(id){
   frame=requestAnimationFrame(runFrame);
 }
 function undo(){
-  if(!route.length||mode||!ready)return;
+  if(mode||!ready)return;
+  if(draft){
+    if(draft.length)draft.pop();else draft=null;
+    hover=null;paint();return
+  }
+  if(!route.length)return;
+  queue=[];
   // The move is committed at takeoff. Undo must also work before landing.
   if(anim){cancelAnimationFrame(frame);anim=null;$('#scene').removeAttribute('aria-busy')}
   const [i]=action(route.pop());if(i>=0)sel=i;
   history.pop();s=history.at(-1);shown=false;hover=null;settle();paint();
 }
 function hint(){
-  if(locked()||!advice)return;
+  if(locked()||!advice||draft)return;
   shown=!shown;hover=null;
   if(shown){let [i]=action(advice[0]);if(i>=0)sel=i}
   paint();
@@ -243,7 +281,7 @@ function open(name){
   }else if(name==='help'){
     line(t('pick'),'levels');
     line(t('reverse')+' −1  ·  '+t('hold')+' 0  ·  '+t('tick')+' +1  ·  '+t('fast')+' +2','medal');
-    line(t('jump'),'tick');line(t('read'),'hint');
+    line(t('rehearse'),'tick');line(t('jump'),'tick');line(t('read'),'hint');
     line(t('T')+' 0 → 3   /   '+t('L')+' 0 1 2 3 ↺   /   '+t('W')+' 0 1 2 3 2 1 ↺');
     line(t('bridge')+' ✓ → ! → × → ××','reverse');
     line(t('soak'),'hold');line(t('collect'),'gear');
@@ -285,9 +323,10 @@ dlg.oncancel=e=>{e.preventDefault();leave()};
 $('#close').onclick=leave;
 buttons.forEach((e,k)=>{
   e.onclick=()=>move(aid(k));
-  e.onpointerenter=ev=>{if(!locked()&&ev.pointerType==='mouse'){hover=step(b,s,aid(k));draw()}};
+  e.onpointerenter=ev=>{if(!locked()&&ev.pointerType==='mouse'){hover=step(b,preview(),aid(k));draw()}};
   e.onpointerleave=()=>{hover=null;if(ready)draw()};
 });
+$('#plan').onclick=plan;
 $('#hint').onclick=hint;$('#undo').onclick=undo;
 $('#reset').onclick=()=>{if(!locked()){target=level;route.length?open('confirm'):restart(level)}};
 for(const key of ['levels','pause','help'])$('#'+key).onclick=()=>{if(!mode&&(key!=='levels'||!anim))open(key)};
@@ -296,6 +335,7 @@ document.addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if(k==='escape'){e.preventDefault();open('pause')}
   if(k==='z')undo();
+  if(k==='p')plan();
   if(k==='h')hint();
   if(k==='arrowleft'||k==='arrowright')choose((sel+(k==='arrowleft'?-1:1)+b.n)%b.n);
   if(['1','2','3','4'].includes(k))move(aid(+k-1));

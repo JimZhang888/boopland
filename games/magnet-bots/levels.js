@@ -41,6 +41,9 @@ const MagnetLevels = [
   return {rail,sockets,length,start:at(start),mask,m:sockets.map(z=>z.u*length),
     stars:stars.map(at),gates:gates.map(([x,a,w])=>[at(x),a,w]),limit,par};
 });
+// The relay closes halfway through the pulse. Each target was verified with the same solver.
+const MagnetDelay = [[1,1],[5,2],[6,2],[9,2],[10,3],[13,3],[14,1],[16,2],[17,2],[19,1],[20,3],[26,3]]
+  .map(([n,par])=>({...MagnetLevels[n-1],delay:36,par}));
 if (typeof module !== 'undefined') module.exports = MagnetLevels;
 
 

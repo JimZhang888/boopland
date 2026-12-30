@@ -115,6 +115,13 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.09;bac
 .paper-card .result-mark{display:block;width:62px;height:62px}
 .outcome h2{margin:0}
 .dash-button:enabled{background:#e3ebcf;border-color:#93a578}
+#ring:enabled {background:#fcf6df;border-color:#b59c6c}
+#ring[aria-pressed=true]{background:#fee8aa}
+@media(max-width:950px){.auto-note{display:none}.bottom-bar .dash-button{min-width:110px;gap:6px}}
+@media(max-width:505px){
+  .input-note{flex:0 1 33%;max-width:124px;font-size:11px;line-height:1.15;overflow-wrap:anywhere}
+  .bottom-bar .dash-button{flex:1;min-width:0;padding-inline:3px;gap:3px;font-size:12px}
+}
 @media(max-width:650px) {
   .game-shell {padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
   .paper-card {padding:17px 13px}

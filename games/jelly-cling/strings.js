@@ -66,5 +66,14 @@ keys|方向键或 WASD 移动，Z 撤销，R 重来，H 提示。|Arrows or WASD
     const [key,...words] = line.split('|');
     languages.forEach((lang,i) => { messages[lang][key]=words[i].replaceAll('~','\n'); });
   }
+  const extraice = {
+    ice: "冰面|Ice|氷|얼음|Glace|Eis|Hielo|Gelo|Băng|Buz|Es|冰面|Лёд|Ghiaccio",
+    grid: "逐格|Steps|一歩|한 칸|Pas|Schritt|Paso|Passo|Từng ô|Adım|Langkah|逐格|Шаг|Passo",
+    skate: "滑到停才算一步，途中同色也会黏合|Slide to a stop. Matches stick on the way.|止まるまで滑り、途中でもくっつきます|멈출 때까지 미끄러져요. 도중에도 붙어요|Glissez jusqu’à l’arrêt et collez en chemin|Bis zum Stopp gleiten und unterwegs kleben|Desliza hasta parar y pega por el camino|Deslize até parar e grude pelo caminho|Trượt đến khi dừng, dính cả trên đường|Durana dek kay, yolda da yapış|Meluncur hingga berhenti, menempel di jalan|滑到停才算一步，途中同色也會黏合|Скользи до упора и слипайся по пути|Scivola fino a fermarti e unisciti per strada",
+  };
+  for(const [key,line] of Object.entries(extraice)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{messages[lang][key]=values[i]});
+  }
   BooplandI18n.register('jelly-cling',messages);
 })();

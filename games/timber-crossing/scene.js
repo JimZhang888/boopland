@@ -156,6 +156,10 @@ function drawBoard(ctx,geo,frame) {
     group(x,y,()=>{
       oval(0,1,r,r,'#fff9e8',active?accent:'#978266',active?2.7:1.8);
       label(val,0,0,font,active?(bad!==null?chili:accent):'#866f54');
+      if(lv.paired){
+        const one=active&&(flying?before:info).closing;
+        for(const dx of one?[0]:[-5,5])oval(dx,-r-6,3.2,3.2,active?accent:'#866f54');
+      }
     });
   });
   function drawPost(b){

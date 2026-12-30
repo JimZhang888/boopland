@@ -375,7 +375,48 @@
   function openFilter(direction) {
     showDialog('filter',{ direction, include:0, exclude:0 });
   }
+  function trial(run){
+    title('lineTrial');
+    const area=$('dialog-content'), work=element('div',undefined,'sums');
+    area.append(work);
+    const draft=modal.draft, cursor=modal.cursor;
+    const {info,domains}=E.local(p,state.values), r=info[run.id];
+    // Re-evaluate the selected square without its trial digit, leaving
+    // the other trial digits pinned. Never read the puzzle's solution.
+    for(const i of r.empty)if(draft[i]&&i!==cursor)domains[i]&=E.bit(draft[i]);
+    const fits=E.support(r,domains,modal.include,modal.exclude);
+    const mask=fits.allowed[r.empty.indexOf(cursor)]||0;
+    work.append(element('strong',arrow(run)+' '+run.sum+'  =  '+run.cells.map(i=>draft[i]||'?').join(' + ')));
+    const cells=element('div',undefined,'trial-strip');
+    work.append(cells);
+    for(const j of run.cells){
+      const cell=button(cells,draft[j]||'·',()=>{modal.cursor=j;renderDialog();},state.values[j]?'ink':'');
+      cell.disabled=!!state.values[j];cell.title=coord(j);
+      cell.setAttribute('aria-pressed',String(j===cursor));
+    }
+    work.append(para('lineRule'));
+    const options=element('div',undefined,'options'),keys=element('div',undefined,'sieve');
+    options.append(keys);area.append(options);
+    for(const d of [1,2,3,4,5,6,7,8,9,0]){
+      const b=button(keys,d||'⌫',()=>{
+        draft[cursor]=d;
+        if(d)modal.cursor=r.empty.find(i=>!draft[i])??cursor;
+        renderDialog();
+        area.querySelector('.trial-strip [aria-pressed=true]').focus({preventScroll:true});
+      });
+      b.dataset.trial=d;
+      b.disabled=d?!(mask&E.bit(d)):!draft[cursor];
+      if(!d)b.setAttribute('aria-label',t('erase'));
+    }
+    const values=run.cells.map(i=>draft[i]);
+    const ready=E.placeRun(p,state,run.id,values);
+    action('lineCommit',()=>{
+      closeDialog();commit(ready,'welcome');
+    },'primary','dialog-primary').disabled=ready===state;
+    action('backToBoard',closeDialog,'','dialog-secondary');
+  }
   function drawFilter() {
+    if(modal.draft)return trial(p.runs[modal.run]);
     title('filterTitle');
     const area = $('dialog-content'), i = state.selected;
     const values = state.values.slice(); values[i] = 0;
@@ -402,6 +443,12 @@
       node.title=coord(j); strip.append(node);
     });
     sums.append(strip);
+    if(!state.values[i]&&state.status==='playing'){
+      const tryRun=button(sums,'✎ '+t('lineTrial'),()=>{
+        modal.run=run.id;modal.draft=state.values.slice();modal.cursor=i;renderDialog();
+      },'trial-start');
+      tryRun.disabled=!mask;
+    }
     sums.append(para('filterRule',{},'muted'));
     const options=element('div',undefined,'options');area.append(options);
     const keys = element('div',undefined,'sieve'); options.append(keys);
@@ -697,6 +744,12 @@
   $('dialog-close').addEventListener('click', closeDialog);
   $('dialog').addEventListener('cancel', event => { event.preventDefault(); closeDialog(); });
   document.addEventListener('keydown', event => {
+    if(modal?.draft&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!event.repeat){
+      const digit=['Delete','Backspace'].includes(event.key)?'0':event.key;
+      if(/^[0-9]$/.test(digit)){
+        event.preventDefault();$('dialog-content').querySelector('[data-trial="'+digit+'"]').click();
+      }
+    }
     if (modal || event.altKey || event.target.closest('input,textarea,select')) return;
     const key = event.key.toLowerCase();
     if ((event.ctrlKey || event.metaKey) && key === 'z' && !event.shiftKey) { event.preventDefault(); commit(E.undo(p, state), 'undoDone'); return; }

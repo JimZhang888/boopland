@@ -84,9 +84,10 @@ window.RainScene = (() => {
     const {x,y}=project(p);
     const current=m.ride===i, link=!current&&joined(p,m.p[m.ride]);
     const risk=p.warning&&current;
-    const color=risk?'#b25139':current?'#4b7656':link?'#688863':'#8c9781';
+    const brake=current&&m.brake&&!risk;
+    const color=risk?'#b25139':brake?'#3d7b98':current?'#4b7656':link?'#688863':'#8c9781';
     const light=g.createLinearGradient(x,y-p.r*sy,x,y+p.r*sy);
-    light.addColorStop(0,risk?'#dfaa82cc':current?'#91b699dc':link?'#afc79dce':'#aeb9abbb');
+    light.addColorStop(0,risk?'#dfaa82cc':brake?'#7bc3d7dc':current?'#91b699dc':link?'#afc79dce':'#aeb9abbb');
     light.addColorStop(1,risk?'#f0cba4ba':current?'#abc7a6cc':link?'#c2d1afcc':'#c2c8b2bb');
     dots(x,y,p.r,p.r*sy,light);
     // Keep the entire stroke inside the measured contact ellipse.
@@ -259,7 +260,12 @@ window.RainScene = (() => {
       if(m.ready||m.ride===0&&m.index===0)face=portrait?end.x<x:false;
     }
     dots(x,y-2,36,8,'#42453733');
-    const fast=m.boost&&!p[ride].warning;
+    const fast=m.boost&&!m.brake&&!p[ride].warning;
+    if(m.brake&&!p[ride].warning&&!m.jump){
+      for(const side of [-1,1]){
+        for(const d of [48,60])trail([{x:x+side*d,y:y-28},{x:x+side*d,y:y-6}],'#397495',5);
+      }
+    }
     const bob=m.ready?Math.sin(t*2)*1.3:Math.sin(t*(fast?25:14))*1.9;
     paint(g,m.jump?'m1':t%3.8>3.63?'m2':'m0',x,y+bob,.95,face,1-bob*.012,m.jump?-.09:0);
     if(m.final&&m.arrived&&!m.jump)paint(g,'cheese',x+(face?-34:34),y-5,.55);

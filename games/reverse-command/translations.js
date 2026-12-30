@@ -1,4 +1,5 @@
-window.BooplandI18n?.register('reverse', {
+{
+const lexicon = {
   "zh-CN": {
     "pageTitle": "反着来 · Boopland",
     "name": "反着来",
@@ -1413,4 +1414,16 @@ window.BooplandI18n?.register('reverse', {
     "kindDirection": "Freccia",
     "kindColor": "Colore"
   }
-});
+};
+  const extraech = {
+    echo: "回声|Echo|こだま|메아리|Écho|Echo|Eco|Eco|Vọng|Yankı|Gema|回聲|Эхо|Eco",
+    echoRule: "首张照选。之后按当前规则答上一张，同时记住眼前这张。|Copy the first card. Then apply the new rule to the previous card while memorizing this one.|最初はそのまま。次からは前の札に今のルールを適用し、今の札を覚えよう。|처음은 그대로. 이후 직전 카드에 지금 규칙을 적용하며 새 카드를 기억해요.|Copiez la première carte. Puis appliquez la règle à la précédente et retenez la nouvelle.|Erste Karte kopieren. Dann gilt die neue Regel für die vorige Karte. Merke dir die neue.|Copia la primera. Aplica la nueva regla a la anterior y memoriza la actual.|Copie a primeira. Aplique a nova regra à anterior e memorize a atual.|Chọn giống thẻ đầu. Sau đó áp dụng luật mới cho thẻ trước và nhớ thẻ này.|İlkini kopyala. Yeni kuralı önceki karta uygula, bu kartı ezberle.|Salin kartu pertama. Terapkan aturan baru pada kartu sebelumnya dan ingat kartu ini.|首張照選。之後按目前規則答上一張，同時記住眼前這張。|Повторите первую карту. Дальше применяйте правило к прошлой и запоминайте новую.|Copia la prima. Applica la nuova regola alla precedente e ricorda la carta attuale.",
+    echoLast: "上一张|Last card|前の札|직전 카드|Précédente|Vorige|Anterior|Anterior|Thẻ trước|Önceki|Sebelumnya|上一張|Прошлая|Precedente",
+    echoKeep: "记住|Remember|覚えて|기억|Retenez|Merken|Recuerda|Memorize|Ghi nhớ|Hatırla|Ingat|記住|Запомни|Ricorda",
+  };
+  for(const [key,line] of Object.entries(extraech)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{lexicon[lang][key]=values[i]});
+  }
+window.BooplandI18n?.register('reverse', lexicon);
+}

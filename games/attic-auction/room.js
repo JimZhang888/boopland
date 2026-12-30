@@ -189,7 +189,7 @@
   function revealPanel(){
     const item=lot(), sale=session.sales[session.index];
     const box=node('div','reveal-lines');
-    const price=A.winningBid(session,sale), own=sale.buyer===0;
+    const own=sale.buyer===0,price=own?sale.price:A.winningBid(session,sale);
     const margin=price===null?t('broke'):signed(sale.value-price);
     box.append(node('p','outcome',buyerText(sale)),moneyQuote(t('assessed'),sale.value));
     box.append(row(t('base'),item.base));
@@ -319,6 +319,13 @@
         pass.disabled=session.turn!==0;
         raise.disabled=pass.disabled||session.funds[0]<A.nextPrice(session);
         actions.append(pass,raise);
+        if(!session.events.some(e=>e.jump)){
+          const jump=button('↑↑ '+(A.nextPrice(session)+A.step),'jump','secondary jump');
+          jump.disabled=!A.canJump(session);
+          jump.title=t('jumpTip');
+          jump.setAttribute('aria-label',jump.title+' · '+(A.nextPrice(session)+A.step));
+          actions.append(jump);
+        }
       } else actions.append(button(t('skip'),'skip','primary','right'));
     } else if(stage==='reveal'){
       content.replaceChildren(revealPanel());
@@ -353,7 +360,7 @@
     body.replaceChildren();
     if(!modal.startsWith('review-')&&!modal.startsWith('pin-'))$('dialog-title').textContent=t(modal);
     if(modal==='help'){
-      ['guide1','guide5','guide2','guide3','guide4','guide6'].forEach(k=>body.append(node('p','',t(k))));
+      ['guide1','guide5','guide2','jumpTip','guide3','guide4','guide6'].forEach(k=>body.append(node('p','',t(k))));
     } else if(modal==='ledger'){
       body.append(ledger());
     } else if(modal==='proxy'){
@@ -505,7 +512,7 @@
       session.estimate=Number(action.slice(6));announce(t('estimate')+' '+session.estimate);
     }
     if(action==='start')A.start(session);
-    if(action==='pass'||action==='raise')A.act(session,0,action);
+    if(action==='pass'||action==='raise'||action==='jump')A.act(session,0,action);
     if(action==='skip'&&!session.active[0])while(A.computer(session)){ /* legal turns only */ }
     if(action==='next'){A.next(session);tab='notes';}
     if(session.phase==='summary'&&action==='retry')restart();

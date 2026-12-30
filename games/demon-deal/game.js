@@ -3,7 +3,7 @@ Folio(
     art: 'hero king knife sword shield star potion', icon: 'king', h: 684, max: true,
     accepts(data, level, { list, point, index }) {
       const hand = (s) => point(s?.hp) && list(s.deck, (k) => index(k, 5)) &&
-        Number.isInteger(s.round) && Array.isArray(s.boost) && s.pattern === level[2] &&
+        Number.isInteger(s.round) && Array.isArray(s.boost) && s.pattern === level[2] && s.seal === level[4] &&
         (!s.last || (point(s.last.cards) && point(s.last.delta) && point(s.last.hits)));
       return list(data.stack, hand) && data.stack.length > 0 && index((data.sel ?? -1) + 1, 4);
     },
@@ -55,7 +55,7 @@ Folio(
         if (n) burst(i ? 526 : 74, 85, rust);
       });
       let r = R.outcome(v);
-      if (r) finish(r > 0, v.hp[0], null, null, r < 0 ? (v.hp[0] ? 'miss' : 'stuck') : null);
+      if (r) finish(r > 0, v.hp[0], null, null, r < 0 ? (!v.hp[0] ? 'stuck' : !v.hp[1] ? 'broken' : 'miss') : null);
     }
     function up([x, y]) {
       if (ended() || y < 207 || y > 478) return;
@@ -126,7 +126,12 @@ Folio(
           if (hint === i) box(-95, -137, 190, 264, null, '#eaa73d', 20, 6);
         });
       }
-      text(t('deck'), 60, 534, 23, ink, 110);
+      if (s.seal != null) {
+        const match = v && v.deck[0] === s.seal;
+        box(12, 494, 100, 84, colors[s.seal], '#d59922', 14, 6);
+        pic(ids[s.seal], 62, 535, 78, 69);
+        if (v) text(match ? '✓' : '×', 93, 555, 31, match ? green : rust);
+      } else text(t('deck'), 60, 534, 23, ink, 110);
       s.deck.slice(3).forEach((v, j) => {
         let w = Math.min(70, 460 / (s.deck.length - 3)),
           x = 125 + w * (0.5 + j);
@@ -160,15 +165,19 @@ Folio(
         ['round', Math.min(s.round + 1, (l[1].length - 1) / 2) + ' / ' + (l[1].length - 1) / 2],
         ['best', best() ? '♥ ' + best().value : '–'],
       );
+      const preview = s.seal != null && sel >= 0 ? R.play(s, sel) : null;
+      const wrong = preview && preview.hp[0] && !preview.hp[1] && preview.deck[0] !== s.seal;
       say(
         ended()
           ? R.outcome(s) > 0
             ? 'won'
             : s.hp[0]
-              ? 'miss'
+              ? s.hp[1] ? 'miss' : 'broken'
               : 'stuck'
           : hint === -1
             ? 'stuck'
+            : s.seal != null && hint == null
+              ? wrong ? 'broken' : 'seal'
             : sel >= 0
               ? s.switchSide && s.deck[sel] < 2
                 ? 'flipped'
@@ -178,7 +187,7 @@ Folio(
                 : s.switchSide
                   ? 'reverse'
                   : 'intro',
-        hint === -1 ? 'warn' : '',
+        hint === -1 || wrong ? 'warn' : '',
       );
       tools(
         [

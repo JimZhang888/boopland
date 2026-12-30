@@ -32,7 +32,7 @@
   }
   function store(){
     try {
-      const current=s.phase==='aim'?{level,round,seed,bank,moves:s.moves}:null;
+      const current=s.phase==='aim'?{level,round,seed,bank,moves:s.moves,swap:s.swap}:null;
       (window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify({best,found,records,current}));
       memoryOnly=false;
     }catch{ memoryOnly=true }
@@ -52,12 +52,14 @@
     ({level,round,bank,seed}=c);
     s=B.create(cfg());
     if(c.moves.length>=s.q.length)return false;
+    if(c.swap!=null&&(!Array.isArray(c.swap)||!valid(c.swap[0],c.moves.length)))return false;
     for(const m of c.moves){
+      if(c.swap?.[0]===s.moves.length&&!B.swap(s,c.swap[1]))return false;
       if(!Array.isArray(m)||m[0]!==s.q[s.moves.length]||!Number.isFinite(m[1])||Math.abs(m[1])>B.half-B.cats[m[0]].w*.25||!B.drop(s,m[1],m[2]))return false;
       while(busy())B.tick(s);
       if(s.phase!=='aim')return false;
     }
-    return true;
+    return c.swap?.[0]!==s.moves.length||B.swap(s,c.swap[1]);
   }
   function newGame(i,keepSeed=false){
     level=i;round=bank=0;
@@ -75,6 +77,10 @@
     aim=B.clamp(aim,-cap,cap);
     guide=B.preview(s,aim,dir);
   }
+  function change(slot){
+    if(pointer!==null||panel.open||!B.swap(s,slot))return;
+    toast=0;updateGuide();refresh();render();store();
+  }
   function refresh(){
     $('mode').firstElementChild.textContent=title(level);
     $('progress').textContent=(level<0?text('round',{n:round+1})+' · ':'')+s.moves.length+'/'+s.q.length;
@@ -88,8 +94,16 @@
     $('mirror').disabled=$('place').disabled=s.phase!=='aim';
     $('queue').replaceChildren();
     const offset=s.moves.length+1;
-    for (const i of s.q.slice(offset,offset+2)){
-      const item=document.createElement('div');
+    const maySwap=s.phase==='aim'&&(!s.swap||s.swap[0]===s.moves.length);
+    $('next').firstElementChild.textContent=text(maySwap?s.swap?'unpick':'swap':'next');
+    for (const [index,i] of s.q.slice(offset,offset+2).entries()){
+      const slot=index+1,available=maySwap&&(!s.swap||s.swap[1]===slot);
+      const item=document.createElement(available?'button':'div');
+      if(available){
+        item.onclick=()=>change(slot);
+        item.setAttribute('aria-pressed',!!s.swap);
+        item.ariaLabel=text(s.swap?'unpick':'swap')+' · '+name(i)+' · '+weight(i);
+      }
       item.append(art.icon(i),weight(i));
       item.title=name(i);
       $('queue').append(item);
@@ -219,6 +233,7 @@
   window.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!panel.open){e.preventDefault();show('pause');return}
     if(panel.open||pointer!==null||e.altKey||e.ctrlKey||e.metaKey||s.phase!=='aim')return;
+    if(['1','2'].includes(e.key)&&!e.repeat)change(Number(e.key));
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
       e.preventDefault();board.focus();move(aim+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?1:5));
     }else if((e.key===' '||e.key==='Enter')&&[board,document.body].includes(e.target)){
@@ -264,7 +279,7 @@
       if(win&&level+1<B.levels.length)btn(text('advance'),()=>newGame(level+1),'orange');
     }else if(id==='help'){
       sheet.append(art.icon(4));
-      for(const k of ['how','physics','rules','stars'])para(text(k));
+      for(const k of ['how','queue','physics','rules','stars'])para(text(k));
       resume();
     }else if(id==='pause'){
       sheet.append(art.icon(3));

@@ -161,4 +161,13 @@ article p{margin:3px auto}
 .line .current{background:#ffefd0;border-radius:10px;box-shadow:0 0 0 1px #b88d4c}
 #hint{display:flex;align-items:center;justify-content:center;gap:5px}
 #hint svg{width:23px;height:23px}
-
+#bait{flex:none;padding:2px 7px;background:#f2dfb9;color:#78502d;border:1px solid #bb8a5c;font-size:14px}
+#bait.on{color:#fff8e6;background:#986030}
+#bait:disabled{opacity:.55}
+@media(max-width:380px),(max-height:500px) and (min-aspect-ratio:13/10){
+  #meters{padding-inline:0}
+  #meters label span{display:none}
+  #meters label i{display:block;width:19px}
+  #bait{padding-inline:3px;font-size:12px}
+  #bar{min-width:23px}
+}

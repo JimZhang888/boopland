@@ -77,6 +77,8 @@
     $('ghost').classList.toggle('on',!!old&&db.show);
     $('pause').disabled=phase==='ready'||phase==='done';
     $('restart').disabled=phase==='done';
+    set('sail',t(b.sail===1?'kite':b.sail===-1?'reef':'mainSail'));
+    $('sail').dataset.mode=String(b.sail||0);
     set('tack',t(phase==='ready'?'start':phase==='paused'?'resume':'tack'));
     let note='',tip='steer';
     if(phase==='ready'){
@@ -97,6 +99,7 @@
       else if(Math.abs(f.wind)<40)tip='headwind';
       else if(c.id===0)tip='quick';
     }
+    if(b.sail&&!b.stun&&!b.miss)tip='sailHelp';
     set('note',note);
     const gate=c.gates[b.n],view=Art.viewport(water);
     $('note').classList.toggle('under',!!gate&&(view.base-gate.y+b.y)*view.scale<61);
@@ -129,7 +132,7 @@
     if(page==='help'){
       const text=add('div','',content,'directions');
       text.tabIndex=0;
-      for(const key of ['how','windHelp','rules','ghostHelp'])add('p',t(key),text);
+      for(const key of ['how','windHelp','sailHelp','rules','ghostHelp'])add('p',t(key),text);
     }else if(page==='courses'){
       const grid=add('div','',content,'routes-grid');
       courses.forEach((track,i)=>{
@@ -210,6 +213,12 @@
   $('help').onclick=()=>show('help');$('courses').onclick=()=>show('courses');
   $('cup').onclick=()=>show('cup');$('pause').onclick=()=>show('pause');
   $('restart').onclick=()=>load(c.id,cup);
+  function switchSail(){
+    if(phase==='done'||panel.open)return;
+    b.sail=b.sail===1?-1:b.sail===-1?0:1;
+    save();refresh()
+  }
+  $('sail').onclick=switchSail;
   $('tack').onclick=tack;
   $('ghost').onclick=()=>{db.show=!db.show;save();refresh()};
   panel.oncancel=e=>{e.preventDefault();back()};
@@ -222,6 +231,7 @@
       held=arrows[e.code];
       if(!e.repeat)b.target=clamp(b.target+held*7,-74,74);
     }else if(!e.repeat){
+      if(e.code==='KeyS')switchSail();
       if(e.code==='Space'&&!e.target.closest('button,a')){e.preventDefault();tack()}
       if(e.code==='ArrowUp'){e.preventDefault();if(phase!=='running')begin();b.target=0}
       if(e.code==='KeyP'||e.code==='Escape'){e.preventDefault();show('pause')}

@@ -23,6 +23,23 @@
     const cap = (x, y) => ({ x, y, vx: 0, vy: 0, phase: random() * TAU, r: 39, joy: 0, age: 0 });
     let nFruit = 0,
       chainTime = 0;
+    let held = null, blocked = false;
+    function lift(x, y) {
+      if (pending > 0 || !game.left) return;
+      held = fruit.filter(f => f.flight <= 0 && Math.hypot(f.x - x, f.y - y) < 28)
+        .sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0];
+    }
+    function landing(x, y) {
+      if (!held || !fruit.includes(held) || held.flight > 0) return;
+      const d = Math.hypot(x - held.x, y - held.y);
+      if (d < 40) return;
+      const reach = Math.min(1, 198 / d);
+      return {
+        x: held.x, y: held.y, t: 0,
+        dx: clamp(held.x + (x - held.x) * reach, x0 + 20, x1 - 20) - held.x,
+        dy: clamp(held.y + (y - held.y) * reach, y0 + 20, y1 - 20) - held.y
+      };
+    }
     let cursor = null,
       pending = 0,
       spent = 0,
@@ -68,6 +85,7 @@
     function pulse(x, y, power, sunny = false) {
       ripples.push({ x, y, t: 0, sunny });
       for (const o of [...fruit, ...herd, ...ducks]) {
+        if (o.lob) continue;
         const dx = o.x - x,
           dy = o.y - y,
           d = Math.hypot(dx, dy);
@@ -98,8 +116,18 @@
       tone(352, 0.16, 0.035, 760, 0.09);
     }
     function dip(x, y) {
-      cursor = null;
-      if (!game.left || pending > 0) return;
+      const arc = landing(x, y), f = held;
+      cursor = held = null;
+      // A previous wave can carry the selected fruit away while aiming.
+      // Never turn that lost throw into a dive at the intended receiver.
+      if (!game.left || pending > 0 || f && (!fruit.includes(f) || f.flight > 0)) return;
+      if (arc) {
+        f.lob = arc;
+        f.flight = .72;
+        f.vx = f.vy = 0;
+        x = f.x;
+        y = f.y;
+      }
       const p = cap(x, y);
       contain(p, 37);
       p.age = -0.25;
@@ -158,19 +186,30 @@
       left: 8,
       feat: 0,
       down(x, y) {
-        if (pending <= 0) this.move(x, y);
+        blocked = pending > 0 || !game.left;
+        if (!blocked) { lift(x, y); this.move(x, y); }
       },
       move(x, y) {
+        if (blocked) return;
         cursor = { x, y, vx: 0, vy: 0 };
-        contain(cursor, 37);
+        contain(cursor, held ? 20 : 37);
       },
       cancel() {
-        cursor = null;
+        blocked = false;
+        cursor = held = null;
       },
-      up: dip,
+      up(x, y) {
+        if (blocked) this.cancel();
+        else dip(x, y);
+      },
       key(k) {
         const { x, y } = cursor || { x: 210, y: 270 };
-        if (k === ' ' || k === 'Enter') dip(x, y);
+        if (k === ' ' && !held) {
+          lift(x, y);
+          if (held) this.move(held.x, held.y);
+          else dip(x, y);
+        }
+        else if (k === ' ' || k === 'Enter') dip(x, y);
         else
           this.move(
             x + ({ ArrowLeft: -17, ArrowRight: 17 }[k] || 0),
@@ -206,8 +245,21 @@
         }
         for (let i = fruit.length - 1; i >= 0; i--) {
           const f = fruit[i];
+          if (f.lob) {
+            // This orange travels above the ducks until it touches the water.
+            const arc = f.lob;
+            arc.t = Math.min(1, arc.t + dt / .52);
+            f.x = arc.x + arc.dx * arc.t;
+            f.y = arc.y + arc.dy * arc.t;
+            if (arc.t < 1) continue;
+            f.lob = null;
+            f.flight = .22;
+            f.vx = arc.dx * .38;
+            f.vy = arc.dy * .38;
+            ripples.push({ x: f.x, y: f.y, t: .1, sunny: f.sun });
+          }
           motion(f, dt, t);
-          for (let k = 0; k < i; k++) separate(f, fruit[k], 35);
+          for (let k = 0; k < i; k++) if (!fruit[k].lob) separate(f, fruit[k], 35);
           for (const b of bodies) {
             if (b.age === undefined || b.joy > 0) {
               separate(f, b, 52);
@@ -301,7 +353,7 @@
           c.restore();
         }
         for (const f of fruit) {
-          const lift = Math.max(0, f.flight) * 25;
+          const lift = f.lob ? Math.sin(f.lob.t * Math.PI) * 70 : Math.max(0, f.flight) * 25;
           oval(f.x, f.y + 13, 23, 6, '#59886533', '#fcffe4', 1);
           if (f.sun) {
             oval(f.x, f.y - lift, 23, 23, '#ffef985e', '#fff6b2', 2);
@@ -323,6 +375,25 @@
           J.label('× ' + combo, 210, 494, 23, '#397a6e');
         }
         if (cursor && pending <= 0 && game.left) {
+          const arc = landing(cursor.x, cursor.y);
+          if (held && fruit.includes(held)) oval(held.x, held.y, 27, 27, null, '#fff9c5', 3);
+          if (arc) {
+            const tx = arc.x + arc.dx, ty = arc.y + arc.dy;
+            // The wave starts where the guest jumps in. The arc only
+            // carries this orange; other fruit will be pushed by the wave.
+            oval(clamp(arc.x, x0 + 37, x1 - 37), clamp(arc.y, y0 + 37, y1 - 37),
+              49, 40, '#fff7ce1c', '#fff8c0c9', 2);
+            const ready = herd.find(b => b.joy === 0 && b.age >= 0 && Math.hypot(tx - b.x, ty - b.y) < 59);
+            if (ready) oval(ready.x, ready.y, 47, 44, null, '#fff5b2', 3);
+            oval(tx, ty, 33, 22, '#f9ec7547', '#fff6a0', 3);
+            for (let i = 1; i < 12; i++) {
+              const u = i / 12;
+              oval(arc.x + u * arc.dx, arc.y + u * arc.dy - 70 * Math.sin(u * Math.PI),
+                3, 3, '#fffac4', '#a87639', 1);
+            }
+            sprite(6, tx, ty, 32);
+            return;
+          }
           // Show the direction of the first push, before fruit or guests collide.
           for (const f of fruit) {
             const dx = f.x - cursor.x,

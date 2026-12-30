@@ -116,8 +116,9 @@
       if(i===stage)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
       el.style.setProperty('--filled',i<stage?'100%':'0%');
     }
-    $('#hint').textContent=T('hints'+stage);
-    canvas.setAttribute('aria-label',T('basesList'+recipe.color)+' · '+T('hints'+stage));
+    const chain=stage===3&&fx.bubbles.some(b=>!b.pop&&b.links?.some(j=>!popped[j]));
+    $('#hint').textContent=T(chain?'chain':'hints'+stage);
+    canvas.setAttribute('aria-label',T('basesList'+recipe.color)+' · '+$('#hint').textContent);
     $('#collection small').textContent=library.length||'';
     $('#sound').setAttribute('aria-pressed',sound);
     label($('#sound'),T(sound?'off':'on'));
@@ -198,29 +199,47 @@
     recipe.bits=recipe.bits.slice(-36);
     burst(x,y,9,charm);ping('sprinkle',drops);
   }
+  // Use the longest pull, so easing back before release preserves the aim.
+  function stretch(x,y){
+    const angle=Math.atan2(y,x);
+    const head=(Math.round(angle*4/PI)+4)%8;
+    return {head,links:hypot(x,y)>=137?2:1};
+  }
   function inflate(restore=false){
     if(!restore)popped=coords.map(()=>false);
     fx.bubbles=coords.map(([x,y,r],i)=>({x,y,r,pop:popped[i],size:0,age:restore ? .45 : -.025*i}));
+    const {head,links}=recipe.chain||{};
+    if(Number.isInteger(head)&&coords[head]&&[1,2].includes(links)){
+      const b=fx.bubbles[head];
+      b.r=26;b.links=[(head+1)%8];
+      if(links===2)b.links.push((head+7)%8);
+    }
     vw=1;refresh();
   }
   function popAlong(x,y,u,v){
     const dx=u-x,dy=v-y;
-    let hits=0;
+    const hits=new Set();
     for(let i=0;i<fx.bubbles.length;i++){
       const b=fx.bubbles[i];
       if(b.pop)continue;
       const k=limit(((b.x-x)*dx+(b.y-y)*dy)/(dx*dx+dy*dy||1),0,1);
       if(hypot(b.x-x-k*dx,b.y-y-k*dy)>max(b.r+8,15/scale))continue;
-      b.pop=popped[i]=true;hits++;
+      hits.add(i);
+      for(const j of b.links||[])if(!popped[j])hits.add(j);
+    }
+    for(const i of hits){
+      const b=fx.bubbles[i];
+      b.pop=popped[i]=true;
+      if(b.links)burst(b.x,b.y,18,charm);
       fx.dents.push({x:b.x,y:b.y,r:b.r*.9,age:0});
       burst(b.x,b.y,9,-2);ping('pop',i);vw=-.85;
     }
-    if(hits){
+    if(hits.size){
       if(stage===3 && totalPops()===coords.length){
         stage=4;vw=2.3;burst(0,-42,26,charm);save();
-      }else meter();
+      }else if(stage===3)refresh();else meter();
     }
-    return hits;
+    return hits.size;
   }
   function down(p,id) {
     if(drag||hypot(p.x/158,p.y/119)>1.02)return;
@@ -246,6 +265,7 @@
     const delta=hypot(x-drag.x,y-drag.y);
     if(!delta)return;
     const dx=x-drag.sx,dy=y-drag.sy;
+    if(hypot(dx,dy)>drag.reach)drag.aim=stretch(dx,dy);
     drag.reach=max(drag.reach,hypot(dx,dy));drag.travel+=delta;drag.dist+=delta;
     if(stage>=3 && popAlong(drag.x,drag.y,x,y))drag.swipe=true;
     drag.x=x;drag.y=y;
@@ -289,6 +309,7 @@
     const pulled=drag.reach>=82&&!drag.swipe;
     const finished=stage===2&&drag.step===2&&pulled;
     const freePull=stage===4&&drag.step===4&&pulled;
+    if(finished||freePull)recipe.chain=drag.aim;
     cancel();
     if(finished||freePull){
       stage=finished?3:4;inflate();ping('spring');
@@ -301,9 +322,16 @@
   canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(drag?.id===e.pointerId){cancel();meter();persist();}};
   canvas.onkeydown=e=>{
     if(e.altKey||e.ctrlKey||e.metaKey)return;
-    if(!['Enter',' '].includes(e.key)||e.repeat||drag)return;
+    if(e.repeat||drag)return;
+    if(stage===2&&e.key.startsWith('Arrow')){
+      e.preventDefault();
+      down({x:0,y:0},-1);
+      move({x:({ArrowLeft:-145,ArrowRight:145})[e.key]||0,y:({ArrowUp:-145,ArrowDown:145})[e.key]||0});
+      up();return;
+    }
+    if(!['Enter',' '].includes(e.key))return;
     e.preventDefault();
-    const target=fx.bubbles.find(b=>!b.pop);
+    const target=fx.bubbles.find(b=>!b.pop&&b.links)||fx.bubbles.find(b=>!b.pop);
     down(target||{x:stage?0:(drops-1)*67,y:-28},-1);
     if(!drag)return;
     if(drag.step===1)move({x:114,y:20});
@@ -326,7 +354,7 @@
     if(stage===1)fx.guide=[62*sin(phase*5),-20,alpha];
     if(stage===2)fx.guide=[-22+min(1,phase*.7)*123,-26,alpha];
     if(stage===3){
-      const b=fx.bubbles.find(b=>!b.pop&&b.x>0)||fx.bubbles.find(b=>!b.pop);
+      const b=fx.bubbles.find(b=>!b.pop&&b.links)||fx.bubbles.find(b=>!b.pop&&b.x>0)||fx.bubbles.find(b=>!b.pop);
       if(b)fx.guide=[b.x+pulse*11,b.y-pulse*15,alpha];
     }
   }

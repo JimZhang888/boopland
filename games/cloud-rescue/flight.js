@@ -34,17 +34,34 @@ const Flight=(()=>{
   ].map(([x,y,drops,gold,motion,wind=0],i)=>({x,y,drops,gold,motion,wind,i,zone:Math.floor(i/6)}))
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
   const home=(l,time)=>l.x+(l.motion?l.motion[0]*Math.sin(time*l.motion[1]+l.motion[2]):0)
-  const accel=l=>l.i<3?170:l.i<12?222:255
+  const accel=l=>l.ring?210:l.i<3?170:l.i<12?222:255
   const fallTime=(l,y)=> (Math.sqrt(10000+2*accel(l)*(y-110))-100)/accel(l)
   // A straight stroke is a tangent. Its downward slope sets launch direction.
   const duration=(l,y)=>1.06+(y-l.y)*.00085
   const reach=(l,y)=>595+(y-l.y)*.55
   function shot(l,x,y,slope){
-    return {x,y,dx:clamp(slope,-1.1,1.1)*reach(l,y),duration:duration(l,y)}
+    const a={x,y,dx:clamp(slope,-1.1,1.1)*reach(l,y),duration:duration(l,y)}
+    if(l.ring&&y>l.ring.y){
+      // The ring is a horizontal opening. Find the upward crossing exactly
+      // so slow frames, touch preview and real flight all receive the same kick.
+      const arc=4*Math.min(138,l.y-72),b=arc+y-l.y
+      const d=b*b-4*arc*(y-l.ring.y)
+      if(d>0){
+        const t=(b-Math.sqrt(d))/(2*arc)
+        if(t>0&&t<.75&&Math.abs(point(l,a,t).x-l.ring.x)<=42){
+          a.enter=t
+          const drift=clamp((t-.2)/.62,0,1)
+          const raw=x+a.dx*t+l.wind*drift*drift*(3-2*drift)
+          a.kick=raw<35||raw>565?-l.ring.push:l.ring.push
+        }
+      }
+    }
+    return a
   }
   function point(l,a,t){
     const u=clamp((t-.2)/.62,0,1)
-    const raw=a.x+a.dx*t+l.wind*u*u*(3-2*u)
+    const kick=a.kick&&t>a.enter?a.kick*(t-a.enter)/(1-a.enter):0
+    const raw=a.x+a.dx*t+l.wind*u*u*(3-2*u)+kick
     const x=565-Math.abs(((raw-35+1060)%1060)-530)
     return {x,y:a.y+(l.y-a.y)*t-4*t*(1-t)*Math.min(138,l.y-72)}
   }
@@ -52,7 +69,7 @@ const Flight=(()=>{
     const [x,start]=l.drops[k]
     const target=home(l,start+fallTime(l,y)+duration(l,y))
     const end=bank===1?1130-target:bank===-1?70-target:target
-    return (end-x-l.wind)/reach(l,y)
+    return (end-x-l.wind-(l.ring?.push||0))/reach(l,y)
   }
   function gold(l){
     return l.gold.map(([k,t,y,b])=>{
@@ -60,5 +77,25 @@ const Flight=(()=>{
       return point(l,a,t)
     })
   }
-  return {levels,clamp,home,accel,shot,point,ideal,gold}
+  // Home, drop, intercept height, ring progress, gust, bank, drift and prevailing wind.
+  const loops=[
+    [446,226,143,424,.24,165],
+    [148,249,452,392,.29,-162],
+    [376,213,109,464,.27,-138],
+    [216,245,487,407,.22,167],
+    [365,221,172,395,.19,135,0,[94,1.3,-1.52]],
+    [193,240,412,478,.27,-152,0,[74,1.24,.3]],
+    [405,218,147,434,.21,-184,0,null,114],
+    [195,247,474,406,.31,202,0,[47,1.5,-2.7],-88],
+    [232,210,296,462,.19,185,1],
+    [383,243,319,386,.23,-194,-1],
+    [336,239,185,452,.29,140,1,[74,1.38,-1.15],-88],
+    [292,202,416,438,.23,-205,-1,[64,1.62,-1.84],113]
+  ].map(([x,y,start,h,t,push,bank=0,motion=null,wind=0],i)=>{
+    const l={x,y,drops:[[start,0,(i+1)%3]],gold:[[0,.56,h,bank]],motion,wind,i,zone:i>>2,ring:{push}}
+    const p=point(l,shot(l,start,h,ideal(l,0,h,bank)),t)
+    Object.assign(l.ring,p)
+    return l
+  })
+  return {levels,loops,clamp,home,accel,shot,point,ideal,gold}
 })()

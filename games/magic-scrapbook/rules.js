@@ -32,9 +32,28 @@ const Scrap = (() => {
     const {x,y,a,s,id}=p,mask=masks[id],cos=Math.cos(rad(a))/s,sin=Math.sin(rad(a))/s;
     return (u,v)=>{
       const dx=u-x,dy=v-y;
-      const i=Math.floor(120+dx*cos+dy*sin), j=Math.floor(120+dy*cos-dx*sin);
+      const a=dx*cos+dy*sin,b=dy*cos-dx*sin;
+      if(p.cut&&a*p.cut[0]+b*p.cut[1]>p.cut[2])return false;
+      const i=Math.floor(120+a), j=Math.floor(120+b);
       return i>=0&&i<240&&j>=0&&j<240&&mask[(j*240+i)*4+3]>95;
     };
+  }
+  // Keep the half-plane containing the paper's pivot. Store it in sticker space.
+  function trim(p,from,to) {
+    const dx=to.x-from.x,dy=to.y-from.y,len=Math.hypot(dx,dy);
+    if(len<24)return;
+    const c=Math.cos(rad(p.a)),s=Math.sin(rad(p.a));
+    const dist=((from.x-p.x)*dy-(from.y-p.y)*dx)/len/p.s;
+    const side=(dist<0?-1:1)/len;
+    const a=(dy*c-dx*s)*side,b=(-dy*s-dx*c)*side,d=Math.abs(dist);
+    const mask=masks[p.id];
+    let out=0,inside=0;
+    for(let x=-120;x<120;x+=4)for(let y=-120;y<120;y+=4){
+      if(mask[((y+120)*240+x+120)*4+3]<=95)continue;
+      if(x*a+y*b>d)out++;
+      else inside++;
+    }
+    if(out>=4&&inside>=18)return [a,b,d];
   }
   function normalize(p,l){
     p.s=clamp(p.s,lo,l.limit||hi);
@@ -157,5 +176,5 @@ const Scrap = (() => {
     }
     return {ok,used:[...used],light,exposed,drops,rays};
   }
-  return {W,H,levels,lo,hi,make,fresh,zOrder,clamp,rad,transform,normalize,evaluate,isLight,inWall};
+  return {W,H,levels,lo,hi,make,fresh,zOrder,clamp,rad,transform,trim,normalize,evaluate,isLight,inWall};
 })();

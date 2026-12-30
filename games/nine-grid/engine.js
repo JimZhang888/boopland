@@ -163,6 +163,15 @@
     if (s.phase !== 'lost') note(s, guarded ? 'guardMessage' : 'attackMessage', { dealt, received });
     return true;
   }
+  function canLure(s) {
+    return s.phase === 'combat' && !!s.role && s.enemy.kind !== 3 && s.enemy.round === 0;
+  }
+  function lure(s) {
+    if (!canLure(s) || s.food < 2) return false;
+    // Leave the tile intact. Crossing it again still requires a fight or a rescue.
+    s.food -= 2; s.enemy = null; s.phase = 'explore';
+    note(s, 'slipped'); return true;
+  }
   function retreat(s) {
     if (s.phase !== 'combat') return false;
     const hit = Math.max(1, s.enemy.atk - s.armor), hungry = !s.food, before = s.hp;
@@ -224,6 +233,7 @@
       case 'start': return start(state);
       case 'attack': return fight(state);
       case 'guard': return fight(state, true);
+      case 'lure': return lure(state);
       case 'retreat': return retreat(state);
       case 'descend': return descend(state);
       case 'stay': return stay(state);
@@ -239,5 +249,5 @@
     const state = create(record.seed);
     return record.commands.every(command => applyCommand(state, command)) ? state : null;
   }
-  return { roles, buildings, routes, forks, guardian, power, canMove, canBrew, price, canBuild, create, start, adjacent, move, fight, retreat, loot, potion, descend, stay, intent, estimate, score, FLOORS, applyCommand, restore };
+  return { roles, buildings, routes, forks, guardian, power, canMove, canBrew, canLure, price, canBuild, create, start, adjacent, move, fight, retreat, loot, potion, descend, stay, intent, estimate, score, FLOORS, applyCommand, restore };
 });

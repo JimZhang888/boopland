@@ -744,12 +744,25 @@
       }
     });
   }
+  // Both cats use the same rhythm. Opposite directions keep the odd
+  // separation between them, even when either cat doubles back.
+  function pawTrail(origin, dir, n, beat) {
+    const path = [origin], strides = [];
+    for (let i = 0; i < n; i++) {
+      const stride = beat && (i + beat) % 2 === 1 ? 2 : 1;
+      strides.push(stride);
+      if (i < n - 1) path.push((path.at(-1) + dir * stride + 8) % 8);
+    }
+    const target = back => (path.at(-1) + (back ? -dir : dir) * strides.at(-1) + 8) % 8;
+    return { path, strides, target };
+  }
   function create(lv) {
     const rnd = seed(222 + lv + shuffle),
       total = 5 + Math.floor(lv / 3),
       target = Math.ceil(total * 0.62),
       pace = 0.67 - lv * 0.026;
     let trail,
+      strides,
       dec,
       step,
       age,
@@ -774,18 +787,25 @@
       let n = 3 + Math.floor(lv / 4),
         origin = Math.floor(rnd() * 8),
         dir = rnd() < 0.5 ? 1 : -1;
-      trail = Array.from({ length: n }, (_, i) => (origin + dir * i + 16) % 8);
+      const beat = count === 0 || (count + lv) % 3 === 0 ? 0 : 1 + ((count + lv + n) % 2);
+      const greenTrail = pawTrail(origin, dir, n, beat);
+      trail = greenTrail.path;
+      strides = greenTrail.strides;
       turn = lv >= 2 && (count + lv) % 3 === 1;
-      sol = (trail.at(-1) + (turn ? -dir : dir) + 8) % 8;
+      sol = greenTrail.target(turn);
       dec = lv >= 5 ? trail.map((x) => (x + 4) % 8) : [];
       if (tour) {
         const redDir = tour === 1 ? dir : tour === 2 ? -dir : rnd() > 0.5 ? -dir : dir;
         const offset = redDir === dir ? 4 : rnd() > 0.5 ? 3 : 5;
-        dec = trail.map((_, i) => (origin + offset + redDir * i + 16) % 8);
+        const redTrail = pawTrail((origin + offset) % 8, redDir, n, beat);
+        dec = redTrail.path;
         redTurn = tour > 2 && (tour === 7 ? rnd() < 0.5 : (count + tour) % 3 === 0);
         turn = tour > 1 && (tour === 7 ? rnd() < 0.55 : (count + tour) % 4 === 2);
-        sol = (trail.at(-1) + (turn ? -dir : dir) + 8) % 8;
-        redSol = (dec.at(-1) + (redTurn ? -redDir : redDir) + 8) % 8;
+        sol = greenTrail.target(turn);
+        // A two-space turn across a diameter can meet the other cat.
+        // Keep both blankets placeable, since tapping the first again removes it.
+        if (redTrail.target(redTurn) === sol) redTurn = !redTurn;
+        redSol = redTrail.target(redTurn);
         first = -1;
         seen = false;
       }
@@ -842,6 +862,7 @@
     function draw() {
       dash(() => oval(230, 265, 163, 192, null, sand, 2));
       let pa = trail[step];
+      const jump = strides[step] === 2;
       for (let i = 0; i < 8; i++) {
         let greenHit = trail.indexOf(i),
           other = dec.indexOf(i);
@@ -878,8 +899,14 @@
           }
         } else paws(230, 203, 1.9, pine);
         txt(230, 259, mode === 'pick' ? '?' : String(step + 1) + ' / ' + trail.length, 33, ink);
+        if (jump) {
+          box(172, 282, 116, 42, 17, '#fff0bc', soft, 1.8);
+          paws(192, 301, 1.05, pine);
+          paws(219, 301, 1.05, pine);
+          txt(256, 303, '×2', 23, ink);
+        }
         if (!tour && turn && step === trail.length - 1) {
-          txt(230, 312, '↶', 46, red);
+          if (!jump) txt(230, 312, '↶', 46, red);
           let [x, y] = places[pa];
           txt(x, y - 48, '↶', 33, red);
         }
@@ -925,6 +952,8 @@
           ? final
             ? 'hit'
             : 'miss'
+          : jump
+            ? tour ? 'leapPair' : step === trail.length - 1 && turn ? 'leapBack' : 'leap'
           : tour
             ? mode === 'pick'
               ? first === -1

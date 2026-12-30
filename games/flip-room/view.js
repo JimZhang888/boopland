@@ -159,6 +159,7 @@
       for(const p of [start,end])oval(p,.069,.069,'#fff4c7','#625f4c',.026);
     }
 
+    if(!moving)for(const p of room.magnets)guide(p,'#7d438d');
     const items=[];
     function box(pos,fixed,rail){
       const ctr=project(pos);
@@ -232,6 +233,20 @@
       const p=new Path2D(`M${x-r} ${y}q${r} 0 ${r} ${-r*1.5}q0 ${r*1.5} ${r} ${r*1.5}q${-r} 0 ${-r} ${1.5*r}q0 ${-1.5*r} ${-r} ${-1.5*r}`);
       c.fillStyle=fill;c.fill(p);
     };
+    for(const p of room.magnets){
+      const a=project(coords(p));
+      const locked=s.p.some((q,i)=>p===q&&room.latched(s,i))&&(!moving||settling>.96);
+      const mark=add(a,locked?[.19,-.23,0]:[0,0,0]);
+      c.save();c.translate(mark[0],mark[1]);
+      if(locked)c.scale(.78,.78);
+      oval([0,0],.31,.31,locked?'#fff9cb':'#f4ddf9ba','#733983',.032,locked?[]:[.06,.04]);
+      const arc=new Path2D('M-.13 -.14 V.035 C-.13 .22 .13 .22 .13 .035 V-.14');
+      stroke(arc,'#623264',.133);
+      stroke(arc,'#c472ae',.088);
+      for(const x of [-.13,.13])line([x,-.135],[x,-.09],'#fffbd6',.08);
+      if(locked)sparkle(.22,-.21,.105,'#ffb635');
+      c.restore();
+    }
     for(const p of room.water) {
       const mark=project(coords(p));
       const [x,y]=mark;

@@ -2,6 +2,8 @@
   'use strict';
   const locale=['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
   const rows={
+    clearPath:"{name} 卡住了，试试蓝圈|{name} stuck. Try a blue ring|{name} が止まった。青い輪を試そう|{name} 걸림. 파란 고리를 시도해요|{name} bloqué. Essaie le bleu|{name} klemmt. Blauen Ring testen|{name} se atasca. Prueba el aro azul|{name} travou. Tente o aro azul|{name} bị kẹt. Thử vòng xanh|{name} sıkıştı. Mavi halkayı dene|{name} macet. Coba cincin biru|{name} 卡住了，試試藍圈|{name} застрял. Попробуй синее кольцо|{name} bloccato. Prova il blu",
+    freePath:"{name} 松开了，点箭头继续|{name} free. Tap the arrow|{name} が動くよ。矢印を押そう|{name} 풀렸어요. 화살표를 눌러요|{name} libre. Touche la flèche|{name} frei. Pfeil antippen|{name} libre. Toca la flecha|{name} livre. Toque na seta|{name} đã mở. Chạm mũi tên|{name} serbest. Oka dokun|{name} bebas. Ketuk panah|{name} 鬆開了，點箭頭繼續|{name} свободен. Жми стрелку|{name} libero. Tocca la freccia",
     inProgress:'可续玩|Resume|つづきから|이어하기|Reprendre|Fortsetzen|Continuar|Continuar|Có thể chơi tiếp|Devam edilebilir|Bisa dilanjutkan|可續玩|Можно продолжить|Puoi riprendere',
     title:'榫卯动物园|Woodlock Zoo|木組み動物園|나무 동물원|Zoo en bois|Holztierpark|Zoo de madera|Zoo de madeira|Vườn thú ghép gỗ|Ahşap hayvanlar|Kebun Binatang Kayu|榫卯動物園|Деревянный зоопарк|Zoo di legno',
     book:'木雕图鉴|Collection|木彫り図鑑|동물 도감|Collection|Sammlung|Colección|Coleção|Bộ sưu tập|Koleksiyon|Koleksi kayu|木雕圖鑑|Коллекция|Collezione',

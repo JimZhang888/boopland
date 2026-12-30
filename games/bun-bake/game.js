@@ -208,6 +208,21 @@ softPlay((ui) => {
       s.cur = rand(100) < 30 ? 0 : rand(1 + Math.min(3, max));
     }
   }
+  function merge(s,b,c) {
+    const i = s.food.indexOf(b), j = s.food.indexOf(c);
+    let k = b.k + 1,
+      n = piece((b.x + c.x) / 2, (b.y + c.y) / 2, k, k === 5 ? 3 : 0);
+    n.r = b.r;
+    n.jump = 1;
+    n.squash = 0.22;
+    s.food.splice(Math.max(i,j), 1);
+    s.food.splice(Math.min(i,j), 1, n);
+    s.live = 0.001;
+    s.combo++;
+    burst(n.x, n.y, '#f8b65d', 12);
+    gain(2 ** k * s.combo, n.x, n.y);
+    if (k === 5) tell('cake', {}, 2.4);
+  }
   function step(s, dt) {
     s.live += dt;
     for (let b of s.out) b.p += dt * 2.35;
@@ -229,18 +244,7 @@ softPlay((ui) => {
             over = b.r + c.r - d;
           if (over < 0 && (b.k !== c.k || b.k === 5 || over < -4)) continue;
           if (b.k === c.k && b.k < 5) {
-            let k = b.k + 1,
-              n = piece((b.x + c.x) / 2, (b.y + c.y) / 2, k, k === 5 ? 3 : 0);
-            n.r = b.r;
-            n.jump = 1;
-            n.squash = 0.22;
-            s.food.splice(i, 1);
-            s.food.splice(j, 1, n);
-            s.live = 0.001;
-            s.combo++;
-            burst(n.x, n.y, '#f8b65d', 12);
-            gain(2 ** k * s.combo, n.x, n.y);
-            if (k === 5) tell('cake', {}, 2.4);
+            merge(s,b,c);
             return;
           }
           let nx = d ? dx / d : 1,
@@ -266,9 +270,26 @@ softPlay((ui) => {
       else if (!s.out.length && s.live > 0.43) s.live = 0;
     }
   }
+  // A pending drag belongs to the pointer only. Never store a reference in the save.
+  const inTray = (x,y) => x >= 14 && x <= 386 && y >= 31 && y <= 493;
+  let pick = null;
+  function shift(s, x, y) {
+    const b = pick?.bun;
+    if (!b || !s.food.includes(b) || ready(b) || Math.hypot(x - pick.x, y - pick.y) < 32) return null;
+    return {
+      bun: b,
+      // Dropping over a matching centre locks in that pair before nearby buns expand.
+      match: s.food.find(c => c !== b && c.k === b.k && Math.hypot(c.x - x,c.y - y) <= c.r + 4),
+      x: clamp(x, 32 + b.r, 368 - b.r),
+      y: clamp(y, 44 + b.r, 477 - b.r)
+    };
+  }
   function draw(s) {
+    if (!ui.aim) pick = null;
     sprite('pan', 200, 269, 400, 500, tray, 2.5);
+    const move = ui.aim && !s.live && inTray(ui.aim.x,ui.aim.y) ? shift(s, ui.aim.x, ui.aim.y) : null;
     for (let b of s.food) {
+      if (move?.match === b) continue;
       let { x, y, k, h, r } = b;
       oval(x, y + r * 0.56, r * 0.94, r * 0.5, '#76370e30');
       y -= Math.sin(b.jump * Math.PI) * 13;
@@ -283,10 +304,29 @@ softPlay((ui) => {
         for (let i = -1; i <= 1; i++)
           oval(x + i * 10, y + r * 0.84, 4, 4, i + 1 < h ? '#ef8328' : '#fff3d9', ink, 1.2);
     }
-    if (ui.aim && !s.live) {
+    if (ui.aim && !s.live && inTray(ui.aim.x,ui.aim.y)) {
       let { x, y } = ui.aim,
         b = target(s, x, y);
-      if (b && ready(b)) oval(b.x, b.y, b.r + 4, b.r + 4, null, ink, 2);
+      if (move) {
+        const { bun, match } = move;
+        const spot = match || move;
+        for (const c of s.food) if (c !== match && warms(c)) {
+          const r = c.r + 4;
+          oval(c.x, c.y, r, r, null, hot(c) ? '#bb3928' : '#be672c', hot(c) ? 3.8 : 1.6);
+        }
+        line(bun.x, bun.y, spot.x, spot.y, '#296c54', 3, [6, 5]);
+        oval(bun.x, bun.y, bun.r, bun.r, '#fff3d398', '#296c54', 2);
+        const r = match ? radii[bun.k+1] : bun.r;
+        if (match) {
+          oval(spot.x,spot.y,r+4,r+4,'#e2f0be');
+          bread(spot.x,spot.y,bun.k+1,bun.k === 4 ? 3 : 0,r);
+        } else bread(spot.x, spot.y, bun.k, bun.h, r, bun.a);
+        oval(spot.x, spot.y, r + 4, r + 4, null, '#296c54', 3);
+        if (match) {
+          oval(spot.x+r*.68,spot.y-r*.8,13,13,'#296c54','#fff8d2',2);
+          label('+',spot.x+r*.68,spot.y-r*.8,22,'#fff8d2');
+        }
+      } else if (b && ready(b)) oval(b.x, b.y, b.r + 4, b.r + 4, null, ink, 2);
       else {
         const spot = placement(s, x, y);
         for (let c of s.food)
@@ -296,7 +336,7 @@ softPlay((ui) => {
       }
     }
     // Draw warnings last so a nearby pastry or a placement preview cannot hide them.
-    for (const b of s.food) if (hot(b)) {
+    for (const b of s.food) if (hot(b) && b !== move?.match) {
       let x = b.x + b.r * 0.65, y = b.y - b.r * 0.72;
       oval(x, y, 14, 14, '#bb4025', '#fff7da', 2.5);
       label('!', x, y, 21, '#fff9e0');
@@ -319,7 +359,16 @@ softPlay((ui) => {
       Array.isArray(s.out) && s.out.every(b => pastryState(b) && Number.isFinite(b.p)) &&
       [0,1,2,3].includes(s.cur) && Number.isFinite(s.live),
     tap(s, x, y) {
-      if (s.live || x < 14 || x > 386 || y < 31 || y > 493) return;
+      if (s.live || !inTray(x,y)) return;
+      const move = shift(s, x, y);
+      pick = null;
+      if (move) {
+        const spot = move.match || move;
+        Object.assign(move.bun, { x: spot.x, y: spot.y, jump: 1 });
+        heat(s);
+        if (move.match) merge(s,move.bun,move.match);
+        return;
+      }
       let b = target(s, x, y);
       if (b && ready(b)) {
         sell(s, [b]);
@@ -329,8 +378,14 @@ softPlay((ui) => {
       heat(s, piece(spot.x, spot.y, s.cur));
     },
     preview(s, { x, y }) {
-      if (s.live || x < 14 || x > 386 || y < 31 || y > 493) return '';
+      if (ui.aim && !pick) {
+        const bun = s.live ? null : target(s, x, y);
+        pick = { x, y, bun };
+      }
+      if (s.live || !inTray(x,y)) return '';
       const b = target(s, x, y);
+      const move = shift(s,x,y);
+      if (move) return t(s.food.some(c => c !== move.match && hot(c)) ? 'burnShift' : 'shift');
       if (b && ready(b)) return t('single', { v: price(b) });
       const spot = placement(s, x, y);
       return s.food.some((c) => hot(c) && warms(c, spot)) ? t('risk') : t('near');

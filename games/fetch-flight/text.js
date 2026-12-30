@@ -1,4 +1,5 @@
-window.BooplandI18n?.register('fetch-flight', {
+{
+const lexicon = {
   "zh-CN": {
     "gust": "换风重玩",
     "title": "飞盘等我",
@@ -881,4 +882,14 @@ window.BooplandI18n?.register('fetch-flight', {
     "par": "Per la zampa d’oro non superare la distanza in alto a destra e salta nella zona dorata. Nella staffetta rispetta entrambi i requisiti in tutte e due le frazioni.",
     "keys": "Frecce per mirare · Spazio per lanciare o saltare · R per rilanciare"
   }
-});
+};
+  const extraspi = {
+    spin: "旋投|Spin|回転|회전|Effet|Drall|Giro|Giro|Xoáy|Falso|Putar|旋投|Спин|Giro",
+    spinTip: "瞄准时点旋投或按 S 切换。↻ 顺旋让后半程更远，↺ 逆旋收短，弧顶不变。|Tap Spin or S while aiming. ↻ adds reach after the peak, ↺ shortens it. The peak stays put.|照準中に回転か S。頂点は同じで、↻ は先まで、↺ は手前に落ちる。|조준 중 회전이나 S. 정점은 고정되며 ↻는 멀리, ↺는 가까이 날아요.|En visant, touche Effet ou S. Après le sommet fixe, ↻ allonge le vol, ↺ le raccourcit.|Beim Zielen Drall oder S drücken. Nach dem Scheitelpunkt fliegt ↻ weiter, ↺ kürzer.|Al apuntar pulsa Giro o S. Tras la cima fija, ↻ alarga el vuelo y ↺ lo acorta.|Ao mirar, toque em Giro ou S. Depois do topo fixo, ↻ prolonga o voo, ↺ encurta.|Khi ngắm, nhấn Xoáy hoặc S. Đỉnh giữ nguyên. Sau đỉnh, ↻ bay xa hơn, ↺ bay gần hơn.|Nişan alırken Falso veya S. Tepe sabittir. Sonra ↻ daha uzağa, ↺ daha yakına gider.|Saat membidik, tekan Putar atau S. Puncak tetap. Setelahnya ↻ lebih jauh, ↺ lebih dekat.|瞄準時點旋投或按 S 切換。↻ 順旋讓後半程更遠，↺ 逆旋收短，弧頂不變。|При прицеле нажми Спин или S. После вершины дуги ↻ удлиняет полёт, ↺ укорачивает.|Mentre miri premi Giro o S. Dopo il punto più alto, ↻ allunga il volo, ↺ lo accorcia.",
+  };
+  for(const [key,line] of Object.entries(extraspi)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{lexicon[lang][key]=values[i]});
+  }
+window.BooplandI18n?.register('fetch-flight', lexicon);
+}

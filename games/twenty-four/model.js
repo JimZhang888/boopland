@@ -15,9 +15,42 @@
   const index = new Map(bank.map((n,i)=>[sig(n), i]));
   const today = (d=new Date()) => [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
   const fresh = numbers => ({numbers, moves:[], selected:[], elapsed:0, misses:0, assists:0, credited:false});
+  // The two racks of each hand require distinct expression trees.
+  const racks = [
+    [1,"*++","**-"],
+    [33,"*++","*+-"],
+    [19,"**+","*++"],
+    [17,"*++","*--"],
+    [14,"*++","*-/"],
+    [46,"*++","*-/"],
+    [54,"**-","*+-"],
+    [61,"**-","*+/"],
+    [85,"*+-","**-"],
+    [88,"*+-","*--"],
+    [57,"*++","*+/"],
+    [47,"*--","*+/"],
+    [52,"*--","--/"],
+    [109,"*+/","++/"],
+    [11,"*--","+//"],
+    [3,"*+-","-//"],
+  ].flatMap(([id,a,b])=>[a,b].map(signs=>({numbers:bank[id],signs})));
+  const rackRound=id=>({...fresh(racks[id].numbers),id});
+  function left(r,n=r.moves.length) {
+    let signs = racks[r.id].signs;
+    for(const [, , op] of r.moves.slice(0,n)){
+      if(!signs.includes(op))return null;
+      signs=signs.replace(op,'');
+    }
+    return signs;
+  }
+  function rackRoutes(r,n=r.moves.length) {
+    const hand=E.replay(r.numbers,r.moves.slice(0,n)).cards;
+    const remaining=left(r,n);
+    return E.routes(hand).filter(line=>line.steps.map(s=>s.operator).sort().join('')===remaining);
+  }
   const series = day => ({day, results:[], round:fresh(E.daily(day,levels)[0])});
   const empty = () => ({
-    version:1, mode:'train', train:fresh(bank[0]), free:null, review:null, daily:null,
+    version:1, mode:'train', train:fresh(bank[0]), free:null, rack:rackRound(0), passed:[], review:null, daily:null,
     solved:0, clean:0, misses:0, fixed:0, bestStreak:0, streak:0,
     errors:[], recent:[], records:{}, marks:{}
   });
@@ -47,6 +80,12 @@
     }
     for (const k of ['solved','clean','misses','fixed','streak','bestStreak']) s[k]=int(raw[k]);
     if (validHand(raw.train?.numbers) && index.has(sig(raw.train.numbers))) s.train=round(raw.train)||s.train;
+    const id = raw.rack?.id;
+    if(Number.isInteger(id)&&racks[id]&&validHand(raw.rack.numbers)&&raw.rack.numbers.join()===racks[id].numbers.join()){
+      const r=round(raw.rack);
+      if(r && left({...r,id})!==null)s.rack={...r,id};
+    }
+    if(Array.isArray(raw.passed))s.passed=[...new Set(raw.passed.slice(0,racks.length).filter(i=>Number.isInteger(i)&&racks[i]))];
     s.free=round(raw.free);
     s.review=round(raw.review);
     if (Array.isArray(raw.errors)) for (const item of raw.errors.slice(0,100)) {
@@ -74,7 +113,7 @@
       if (r && r.numbers.join()===ns[Math.min(i,4)].join() && (i===5 || !r.credited))
         s.daily={day:daily.day,results,round:r};
     }
-    if (['train','free','review','daily'].includes(raw.mode) && s[raw.mode]) s.mode=raw.mode;
+    if (['train','free','review','daily','rack'].includes(raw.mode) && s[raw.mode]) s.mode=raw.mode;
     return s;
   }
 
@@ -88,6 +127,11 @@
 
   function finish(s,r,board) {
     const pass=won(board);
+    if(s.mode==='rack'){
+      if(pass && left(r)==='' && !s.passed.includes(r.id))s.passed.push(r.id);
+      if(!pass)r.misses++;
+      return;
+    }
     const id=sig(r.numbers);
     if (!pass) {
       s.misses++;
@@ -133,7 +177,7 @@
       for (const old of Object.keys(s.records).sort().slice(0,-30)) delete s.records[old];
     }
   }
-  const api={key,levels,bank,index,sig,today,fresh,series,restore,markError,finish,won,penalty,total,recordLeg};
+  const api={racks,rackRound,rackRoutes,left,key,levels,bank,index,sig,today,fresh,series,restore,markError,finish,won,penalty,total,recordLeg};
   if (node) module.exports=api;
   else window.Practice=api;
 })();

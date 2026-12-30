@@ -817,10 +817,13 @@ const Works = (() => {
       {yaw:-[42,54,36,48][i%4],gain:i<18?0:1,base:i<18?(i%2?16:-12):0},
       {yaw:[51,39,58,45][i%4],gain:i<18?1:i<24?0:-1,base:i>=18&&i<24?(i%2?-14:12):0}
     ];
-    return {mesh:mesh(i), index:i, moon, rule,
-      start:moon?[day[0],day[1],day[2]]:pose.slice(),
-      goal:moon?night:day, lights,
-      need:moon?.94:i<2?.89:i<6?.9:.88,
+    // In the roll room the extra rotation is applied to the mesh itself,
+    // before each of the projectors, rather than to the rendered shadows.
+    const tilt=moon==='tilt';
+    return {mesh:mesh(i), index:i, moon, rule,tilt,
+      start:tilt?[...pose,0]:moon?[day[0],day[1],day[2]]:pose.slice(),
+      goal:tilt?[...day,(i%2?-1:1)*(30+i*7%27)]:moon?night:day, lights,
+      need:tilt?.9:moon?.94:i<2?.89:i<6?.9:.88,
       axes:i<2?1:i<8?2:3};
   }
   return {count:makers.length,mesh,plate};

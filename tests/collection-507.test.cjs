@@ -59,8 +59,10 @@ test('本辑六款回合游戏的内置关卡均可达满星并正确停止', ()
     const { r, b } = new Function(
       get(n, 'rules.js') + '\n' + get(n, 'levels.js') + '\nreturn {r:rules,b:book}',
     )();
-    assert.equal(b.trials.length, 24);
-    assert.equal(new Set(b.trials.map((row) => JSON.stringify(row))).size, 24);
+    const extra = n === 478 ? 18 : 0;
+    assert.equal(b.trials.length, 24 + extra);
+    assert.equal(new Set(b.trials.map((row) => JSON.stringify(row))).size, 24 + extra);
+    if (n === 478) assert.equal(b.trials.filter(row => row[4] === 3).length, extra);
     for (const level of [...b, ...b.special, ...b.trials]) {
       let s = r.start(level),
         steps = 0;
@@ -103,7 +105,7 @@ test('本辑六款回合游戏的内置关卡均可达满星并正确停止', ()
           assert(s.end && r.stats(s).win);
         }
   }
-  assert.equal(total, 628);
+  assert.equal(total, 628 + 18);
 });
 
 const repo = root;

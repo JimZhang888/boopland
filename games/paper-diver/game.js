@@ -133,7 +133,7 @@
     const action=ready?'jump':result&&!film?'impact':q.held?'open':'hold';
     const cue=ready?(p.marks.length?'gates':'guide'):
       result&&!film?'impact':gateDue?(upcoming[1]?'hold':'open'):used?'repeat':safe?(q.held?'now':'steady'):
-      predicted<target?'rotate':p.goal?'tooFar':'rotate';
+      predicted<target?(q.held&&q.pressure===1?'trim':'rotate'):p.goal?'tooFar':'rotate';
     if(lastCue!==action+cue){
       lastCue=action+cue;
       $('jump').querySelector('span').textContent=tr(action);
@@ -148,7 +148,7 @@
     if(!ready){
       const contact=film?tapeTime>=s.t:!!result;
       text('live',(film?'⅓×  ':'')+(contact?tr('tilt',{n:fmt(result.angle)})+'°':
-        (q.held?tr('hold'):tr('open'))+' · '+turns(q.a)+(p.dir<0?' ↶':' ↻')));
+        (q.held?tr('hold')+(q.pressure<1?' '+Math.round(q.pressure*100)+'%':''):tr('open'))+' · '+turns(q.a)+(p.dir<0?' ↶':' ↻')));
     }
   }
   function settle(){
@@ -180,7 +180,7 @@
       elapsed+=dt*Math.min(slow,gateRate)*speed;
       while(elapsed>=1/120&&!s.hit){
         elapsed-=1/120;
-        s=Dive.step(p,s,1/120,source!==null);
+        s=Dive.step(p,s,1/120,source!==null?pressure:0);
         frames.push(s);
       }
       if(s.hit)settle();
@@ -218,22 +218,27 @@
     else if(!reduced.matches)timer=setTimeout(wake,28);
   }
   reduced.addEventListener('change',wake);
-  function press(id){
+  let anchor=0,pressure=1;
+  function press(id,y=0,tuck=1){
     if(source!==null||paused)return;
     sync();
     if(phase==='result'&&id==='key'){
       if(p.mode==='cup')next();else init();
     }
     if(phase==='ready'){phase='air';refresh()}
-    if(phase==='air'){source=id;paint()}
+    if(phase==='air'){anchor=y;pressure=tuck;source=id;paint()}
   }
   function release(id){
     if(id===source){sync();source=null}
   }
   for(const el of [$('field'),$('console')]){
+    el.addEventListener('pointermove',e=>{
+      if(e.pointerId!==source||paused||phase!=='air')return;
+      sync();pressure=clamp(1-Math.max(0,anchor-e.clientY-14)/140,.3,1);
+    });
     el.addEventListener('pointerdown',e=>{
       if(!e.isPrimary||e.button!==0||paused||!['ready','air'].includes(phase))return;
-      e.preventDefault();el.setPointerCapture(e.pointerId);press(e.pointerId);
+      e.preventDefault();el.setPointerCapture(e.pointerId);press(e.pointerId,e.clientY);
     });
     // Suppress the compatibility click at the finger's old location. A pause
     // dialog or score card may have appeared since the touch began.
@@ -252,13 +257,14 @@
       if(phase==='film')endFilm();
       else if(phase==='air')openPanel('pause');
     }
+    if(e.key==='Shift'&&source==='key'){sync();pressure=.5}
     if(e.code==='Space'){
       if(e.target.closest('input,a,button:not(#jump)')&&e.target.matches(':focus-visible'))return;
       e.preventDefault();
-      if(!e.repeat){if(phase==='film')toggleFilm();else press('key')}
+      if(!e.repeat){if(phase==='film')toggleFilm();else press('key',0,e.shiftKey?.5:1)}
     }
   });
-  window.addEventListener('keyup',e=>{if(e.code==='Space')release('key')});
+  window.addEventListener('keyup',e=>{if(e.code==='Space')release('key');if(e.key==='Shift'&&source==='key'){sync();pressure=1}});
   function next(){
     if(p.mode==='cup')return init(p.index<2);
     if(p.index===course.length-1)return openPanel('choose');
@@ -357,7 +363,7 @@
       }
     } else {
       if(panel==='help'){
-        for(const key of ['controls','inertia','gateRule','scoring','starRule'])add(box,'p',tr(key));
+        for(const key of ['controls','adjust','inertia','gateRule','scoring','starRule'])add(box,'p',tr(key));
       }
       btn(box,tr(phase==='air'||phase==='film'?'resume':'close'),closePanel,false,'primary wide');
       if(phase==='air'&&p.mode!=='cup')btn(box,tr('again'),()=>{closePanel();init()},false,'wide');

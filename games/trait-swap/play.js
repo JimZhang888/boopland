@@ -9,17 +9,22 @@
     // A leap ends on an upper shelf; a slide stays on the floor.
     return [81 * p, k === 2 ? -38 * p - 29 * sin(PI * p) : 0];
   }
+  const joins = (pair, i, j) => !pair || pair.includes(i) || pair.includes(j);
   function solve(p) {
-    let q = [[p, []]],
-      seen = new Set([p.join()]);
-    for (let [a, m] of q) {
+    // The last swapped pair is part of the position in relay play.
+    const key = (a, pair) => a.join() + ':' + (pair || '');
+    let q = [[p, [], s.pair]],
+      seen = new Set([key(p, s.pair)]);
+    for (let [a, m, pair] of q) {
       if (a.join() === s.want.join()) return m;
       for (let [i, j] of s.edges) {
+        if (!joins(pair, i, j)) continue;
+        const link = s.relay ? [i, j] : null;
         let b = a.slice();
         [b[i], b[j]] = [b[j], b[i]];
-        if (!seen.has(b.join())) {
-          seen.add(b.join());
-          q.push([b, m.concat([[i, j]])]);
+        if (!seen.has(key(b, link))) {
+          seen.add(key(b, link));
+          q.push([b, m.concat([[i, j]]), link]);
         }
       }
     }
@@ -52,6 +57,8 @@
       }
       s.p = seq(s.n, (i) => i % 4);
       s.sel = -1;
+      s.relay = false;
+      s.pair = null;
       s.m = 0;
       for (let k = 0; k < 60; k++) {
         s.want = shuffle(s.p, R);
@@ -61,7 +68,11 @@
     },
     down(x, y) {
       if (s.test) return;
-      let i = seq(s.n).find((j) => near(x, y, ...pos(j), 54));
+      // The star and the power badge on the same card select the same object.
+      let i = seq(s.n).find((j) => {
+        const [px, py] = pos(j);
+        return x >= px - 62 && x <= px + 119 && Math.abs(y - py) <= 62;
+      });
       if (i === undefined) return;
       let a = s.sel;
       if (a === i) {
@@ -78,16 +89,32 @@
         tell('lock');
         return;
       }
+      if (!joins(s.pair, a, i)) {
+        s.sel = -1;
+        tell('join');
+        return;
+      }
       s.sel = -1;
       mark();
+      if (s.relay) s.pair = [a, i].sort((x, y) => x - y);
       s.m++;
       [s.p[i], s.p[a]] = [s.p[a], s.p[i]];
       flash(...pos(i));
       flash(...pos(a));
     },
-    buttons: () => (s.test ? ['edit'] : ['run', 'hint']),
+    tip: () => t(s.relay ? (s.pair ? 'join' : 'firstLink') : 'tip'),
+    help: () => t('relayOpen') + ' ' + t('join'),
+    buttons: () => s.test ? ['edit'] : [
+      'run', 'hint',
+      s.n > 2 && !s.m && ['relay', t('relay'), s.relay ? 'on' : '']
+    ],
     act(id) {
-      if (id === 'run') {
+      if (id === 'relay' && !s.m && s.n > 2) {
+        s.sel = -1;
+        s.hint = null;
+        s.relay = !s.relay;
+        s.par = solve(s.p).length;
+      } else if (id === 'run') {
         s.test = 1;
         s.start = T;
         s.sel = -1;
@@ -102,14 +129,21 @@
       if (s.test === 1 && T - s.start > 1) {
         s.test = 2;
         if (s.p.join() === s.want.join())
-          end(true, 3 - s.m + s.par, () => t('move') + ' ' + s.m + ' / ' + s.par);
+          end(true, 3 - s.m + s.par, () => {
+            const total = t('move') + ' ' + s.m + ' / ' + s.par;
+            if (s.relay) return t('relay') + ' ✓ · ' + total;
+            return L ? total : total + ' · ' + t('relayOpen');
+          });
         else tell('edit');
       }
     },
     hud: () => t('move') + ' ' + s.m + '    ·    ★★★ ≤ ' + s.par,
     draw() {
-      for (let [i, j] of s.edges)
-        dash(() => line(...pos(i), ...pos(j), s.hint?.includes(i) && s.hint.includes(j) ? red : oak, 3));
+      for (let [i, j] of s.edges) {
+        const best = s.hint?.includes(i) && s.hint.includes(j);
+        if (s.pair && joins(s.pair, i, j)) line(...pos(i), ...pos(j), best ? red : pine, 5);
+        else dash(() => line(...pos(i), ...pos(j), best ? red : oak, 3));
+      }
       if (!L) {
         dash(() => arc(210, 224, 131, 3.63, 5.8, oak, 3));
         arrow(307, 138, 328, 164, oak, 4);
@@ -134,6 +168,10 @@
         if (s.test === 2 && k !== w) txt('×', x + 98, y - 44, 29, red);
         item(x + u, y + v, i);
         badge(x - 38, y + 6, k);
+        if (s.pair?.includes(i) && !s.test) {
+          dot(x - 38, y + 6, 21, null, pine, 4);
+          dot(x - 38, y + 6, 24, null, paper, 1);
+        }
         if (s.sel === i || s.hint?.includes(i)) halo(x, y, 35);
       });
     },

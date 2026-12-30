@@ -58,6 +58,12 @@
       "Attiva audio", "Disattiva audio", "Il pianeta si muove · Guarda il punto di arrivo", "Evita l’arco rosso rotante", "Torna alla rotta", "Alla deriva tra le stelle", "Nuovo record!"
     ]
   }
+  keys.push('anchor','release')
+  const details=[
+    "长按下方按钮定向，松开起飞|Hold launch to aim, release to fly|発射ボタン長押しで固定、離すと飛ぶ|버튼을 길게 눌러 고정 후 떼면 발사|Maintenez pour viser, relâchez pour partir|Taste halten zum Zielen, loslassen zum Start|Mantén el botón para fijar, suelta para volar|Segure o botão para mirar e solte para voar|Giữ nút để ngắm, thả ra để bay|Hedef için düğmeyi tut, uçmak için bırak|Tahan tombol untuk membidik, lepas untuk terbang|長按下方按鈕定向，鬆開起飛|Удерживай кнопку для прицела, отпусти для старта|Tieni il pulsante per mirare, rilascia per partire".split('|'),
+    "松开起飞 · {n} s|Release to fly · {n} s|離すと飛ぶ · {n} s|떼면 발사 · {n} s|Relâchez pour partir · {n} s|Loslassen für Start · {n} s|Suelta para volar · {n} s|Solte para voar · {n} s|Thả để bay · {n} s|Uçmak için bırak · {n} s|Lepas untuk terbang · {n} s|鬆開起飛 · {n} s|Отпусти для старта · {n} с|Rilascia per partire · {n} s".split('|'),
+  ]
+  ;["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>text[lang].push(...details.map(row=>row[i])))
   const pauseButton={'zh-CN':'暂停',en:'Pause',ja:'一時停止',ko:'일시 정지',fr:'Pause',de:'Pause',es:'Pausar','pt-BR':'Pausar',vi:'Tạm dừng',tr:'Duraklat',id:'Jeda','zh-TW':'暫停',ru:'Пауза',it:'Pausa'}
   BooplandI18n.register('orbit-hopper',Object.fromEntries(Object.entries(text).map(([lang,row])=>[lang,{...Object.fromEntries(keys.map((k,i)=>[k,row[i]])),pauseButton:pauseButton[lang]}])))
 })()

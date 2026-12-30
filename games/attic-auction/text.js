@@ -2,6 +2,7 @@
 
 BooplandI18n.register('attic-auction', {
   "zh-CN": {
+    "jumpTip": "↑↑ 每件限一次，出价比普通举牌多 4 枚。可抢先压过对手，也可能买贵。",
     "help": "竞拍指南",
     "close": "合上",
     "guide1": "五天各拍六件，筹码每天重置，仅供游戏。选一份委托，再看编号细节，翻成交档案核价。",
@@ -166,6 +167,7 @@ BooplandI18n.register('attic-auction', {
     "bestTotal": "五日最佳合计"
   },
   "en": {
+    "jumpTip": "↑↑ Once per lot, bid 4 more than usual. You may beat a rival early or overpay.",
     "help": "Auction guide",
     "close": "Close",
     "guide1": "Six lots per day for five days. Play chips reset daily and have no cash value. Choose a commission, inspect the pins, then appraise in Past sales.",
@@ -330,6 +332,7 @@ BooplandI18n.register('attic-auction', {
     "bestTotal": "Sum of daily bests"
   },
   "ja": {
+    "jumpTip": "↑↑ 各品1回、通常より4枚多く入札。競り勝てる一方、高値づかみの恐れも。",
     "help": "競売の手引き",
     "close": "閉じる",
     "guide1": "5日間、毎日6点。換金できないチップは毎日リセット。依頼を選び、番号と落札記録で査定。",
@@ -494,6 +497,7 @@ BooplandI18n.register('attic-auction', {
     "bestTotal": "各日の最高点合計"
   },
   "ko": {
+    "jumpTip": "↑↑ 물건당 한 번, 4개 더 높게 입찰해요. 상대를 앞서거나 바가지를 쓸 수 있어요.",
     "help": "경매 안내",
     "close": "닫기",
     "guide1": "5일간 매일 여섯 점. 현금 가치 없는 칩은 매일 초기화됩니다. 의뢰를 골라 번호와 낙찰 기록으로 감정하세요.",
@@ -658,6 +662,7 @@ BooplandI18n.register('attic-auction', {
     "bestTotal": "일별 최고점 합계"
   },
   "fr": {
+    "jumpTip": "↑↑ Une fois par lot, misez 4 de plus pour devancer un rival au risque de payer trop.",
     "help": "Guide des enchères",
     "close": "Fermer",
     "guide1": "Six lots par jour pendant cinq jours. Jetons fictifs renouvelés chaque jour. Choisissez une mission, examinez les numéros puis estimez dans les ventes passées.",
@@ -822,6 +827,7 @@ BooplandI18n.register('attic-auction', {
     "bestTotal": "Somme des records"
   },
   "de": {
+    "jumpTip": "↑↑ Biete je Los einmal 4 mehr. Überhole Rivalen, riskiere aber einen zu hohen Preis.",
     "help": "Auktionsregeln",
     "close": "Schließen",
     "guide1": "Fünf Tage mit je sechs Losen. Spielchips ohne Geldwert werden täglich erneuert. Wähle einen Auftrag, prüfe die Nummern und schätze unter Verkäufe.",
@@ -986,6 +992,7 @@ BooplandI18n.register('attic-auction', {
     "bestTotal": "Summe der Tagesrekorde"
   },
   "es": {
+    "jumpTip": "↑↑ Una vez por lote, puja 4 más para adelantar a un rival. Podrías pagar de más.",
     "help": "Guía de la subasta",
     "close": "Cerrar",
     "guide1": "Seis lotes al día durante cinco días. Las fichas ficticias se renuevan cada día. Elige un encargo, examina los números y tasa en ventas previas.",
@@ -1150,6 +1157,7 @@ BooplandI18n.register('attic-auction', {
     "bestTotal": "Suma de récords"
   },
   "pt-BR": {
+    "jumpTip": "↑↑ Uma vez por lote, ofereça mais 4 para superar um rival. Pode sair caro.",
     "help": "Guia do leilão",
     "close": "Fechar",
     "guide1": "Seis lotes por dia por cinco dias. Fichas fictícias renovadas a cada dia. Escolha a encomenda, veja os números e avalie nas vendas anteriores.",
@@ -1314,6 +1322,7 @@ BooplandI18n.register('attic-auction', {
     "bestTotal": "Soma dos recordes"
   },
   "vi": {
+    "jumpTip": "↑↑ Mỗi món một lần, trả cao hơn 4 để vượt đối thủ, có thể mua đắt.",
     "help": "Hướng dẫn bán đấu giá",
     "close": "Đóng",
     "guide1": "Năm ngày, mỗi ngày sáu món. Xu chỉ dùng trong trò chơi và được cấp lại mỗi ngày. Chọn một nhiệm vụ, xem chi tiết đánh số và đối chiếu hồ sơ giao dịch để định giá.",
@@ -1478,6 +1487,7 @@ BooplandI18n.register('attic-auction', {
     "bestTotal": "Kỷ lục năm ngày"
   },
   "tr": {
+    "jumpTip": "↑↑ Parça başına bir kez 4 fazladan ver. Rakibi geçebilir veya pahalıya alabilirsin.",
     "help": "Açık artırma rehberi",
     "close": "Kapat",
     "guide1": "Beş gün boyunca günde altı parça satılır. Fişler yalnızca oyun içindir, her gün yenilenir. Bir görev seç, numaralı ayrıntıları incele, satış kayıtlarından değer biç.",
@@ -1642,6 +1652,7 @@ BooplandI18n.register('attic-auction', {
     "bestTotal": "Beş gün rekoru"
   },
   "id": {
+    "jumpTip": "↑↑ Sekali per barang, tawar 4 lebih tinggi. Bisa menyalip lawan atau membayar terlalu mahal.",
     "help": "Panduan Lelang",
     "close": "Tutup",
     "guide1": "Selama lima hari ada enam barang per hari. Koin hanya untuk permainan dan diatur ulang tiap hari. Pilih tugas, amati detail bernomor, lalu cek harga di arsip penjualan.",
@@ -1806,6 +1817,7 @@ BooplandI18n.register('attic-auction', {
     "bestTotal": "Rekor lima hari"
   },
   "zh-TW": {
+    "jumpTip": "↑↑ 每件限一次，出價比普通舉牌多 4 枚。可搶先壓過對手，也可能買貴。",
     "help": "競拍指南",
     "close": "合上",
     "guide1": "五天各拍六件，籌碼每天重置，僅供遊戲。選一份委託，再看編號細節，翻成交檔案核價。",
@@ -1970,6 +1982,7 @@ BooplandI18n.register('attic-auction', {
     "bestTotal": "五日最佳合計"
   },
   "ru": {
+    "jumpTip": "↑↑ Раз за лот можно добавить 4 сверх ставки. Шанс обойти соперника с риском переплаты.",
     "help": "Руководство по аукционам",
     "close": "Закрыть",
     "guide1": "Пять дней по шесть лотов. Фишки только игровые, запас обновляется ежедневно. Выберите поручение, осмотрите детали по номерам и сверьте цену с архивом продаж.",
@@ -2134,6 +2147,7 @@ BooplandI18n.register('attic-auction', {
     "bestTotal": "Рекорд за пять дней"
   },
   "it": {
+    "jumpTip": "↑↑ Una volta per lotto offri 4 in più. Puoi superare un rivale ma rischi di pagare troppo.",
     "help": "Guida all'asta",
     "close": "Chiudi",
     "guide1": "Sei lotti al giorno per cinque giorni. Le fiche sono solo di gioco e si rinnovano ogni giorno. Scegli un incarico, esamina i dettagli numerati e confronta i prezzi in archivio.",

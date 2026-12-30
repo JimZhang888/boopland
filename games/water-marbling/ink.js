@@ -91,7 +91,7 @@ const Marbling = (() => {
   }
   // A series of local smooth displacements; each step travels at most 6 units.
   // Five narrow currents on the rake draw parallel feather barbs.
-  function sweep(bath,mode,size,x,y,u,v,dir,refit=true) {
+  function sweep(bath,mode,size,x,y,u,v,dir,refit=true,counter=false) {
     const dx=u-x,dy=v-y,d=Math.sqrt(dx*dx+dy*dy);
     const scale=[.72,1,1.38][size], pitch=21*scale;
     const spin=mode===2, rake=mode===1;
@@ -121,7 +121,10 @@ const Marbling = (() => {
             const t=along*along*91+sq(cross-tooth)*4000;
             if(t>=1024) continue;
             const j=t|0;
-            k=(.08*k+.68*(curve[j]+(t-j)*(curve[j+1]-curve[j])))*(1-Math.abs(tooth)*.062);
+            // In the weaving rake the two inner tines drive a countercurrent.
+            // The broad background drift stays continuous across tooth edges.
+            const sign=counter&&Math.abs(tooth)===1?-1:1;
+            k=(.08*k+sign*.68*(curve[j]+(t-j)*(curve[j+1]-curve[j])))*(1-Math.abs(tooth)*.062);
           } else k*=.90;
           a[i]+=dx*k; a[i+1]+=dy*k;
         }
@@ -135,7 +138,7 @@ const Marbling = (() => {
   }
   function segment(bath,act,i) {
     const p=act.p;
-    sweep(bath,act.m,act.s,p[i-2],p[i-1],p[i],p[i+1],act.d,i%6===0);
+    sweep(bath,act.m,act.s,p[i-2],p[i-1],p[i],p[i+1],act.d,i%6===0,act.counter);
   }
   function apply(bath,a,amount=1) {
     const [x,y]=a.p;

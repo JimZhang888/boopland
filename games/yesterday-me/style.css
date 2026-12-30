@@ -107,6 +107,10 @@ dialog{width:min(510px,calc(100% - 28px));max-height:calc(100dvh - max(28px,env(
 .level-choice small{color:#76562f}
 .level-choice:nth-child(6n+1){border-left:3px solid #b09759}
 .wide{width:min(850px,calc(100% - 22px))}
+.echo-delay{margin-top:5px}
+.echo-delay[hidden]{display:none}
+.echo-delay>span{display:flex;align-items:center;justify-content:center;font-weight:bold;color:var(--ink);overflow-wrap:anywhere}
+@media(max-height:520px){.review:has(.echo-delay:not([hidden])) canvas{height:calc(100dvh - 226px)}}
 .review canvas{width:100%;height:min(48dvh,45vw,415px);background:url("../../assets/game-grain.svg"),#fff4da}
 .review-buttons,.scrub{display:flex;align-items:center;gap:8px}
 .review-buttons>*{min-height:44px;font:14px var(--sans);padding:6px 10px;flex:1;min-width:0}

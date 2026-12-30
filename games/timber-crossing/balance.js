@@ -12,7 +12,7 @@ const Timber = (() => {
     l:[[1,42],[48,72],[78,99]], m:[[1,22],[28,52],[58,99]],
     n:[[1,33],[39,61],[67,99]]
   };
-  function level([side, spec, spans, rated = false, bell = false]) {
+  function level([side, spec, spans, rated = false, bell = false, paired = false]) {
     const planks = [];
     const rows = spec.split(' ').map((r, row) => shapes[r[0]].map(([l,h],i) => {
       const block = {row, i, l, h, x:(l+h)/2, length:+r[i+1], id:planks.length};
@@ -23,7 +23,7 @@ const Timber = (() => {
     const rabbit = side[0] === 'L' ? 16 : 84;
     const cart = side.length === 1 ? 0 : +side[1];
     const start = {mask:0,cart};
-    return {rows, planks, rabbit, rated, bell, gaps, total:gaps.reduce((a,b)=>a+b), start};
+    return {rows, planks, rabbit, rated, bell, paired, gaps, total:gaps.reduce((a,b)=>a+b), start};
   }
   const has = (s,b) => !(s.mask & 1<<b.id);
   const dock = (lv,cart) => (lv.rabbit < 50 ? [0,42,85] : [0,15,58])[cart];
@@ -53,14 +53,20 @@ const Timber = (() => {
     let next=0, end=lv.gaps[0];
     while(next<lv.gaps.length && sum>=end) end+=lv.gaps[++next]||0;
     const room=end-sum, won=!failure && sum===lv.total;
-    const stuck=!won && !failure && !lv.planks.some(b=>has(s,b)&&b.length<=room);
-    return {rows,load,failure,sum,next,room,won,stuck};
+    // Each pier takes exactly two planks on the tandem routes. Legal earlier
+    // pairs are complete, so the mask also determines the current socket.
+    const closing=lv.paired && (lv.planks.length-count)%2===1;
+    const stuck=!won && !failure && !lv.planks.some(b=>has(s,b)&&fits(lv,room,closing,b.length));
+    return {rows,load,failure,sum,next,room,closing,won,stuck};
+  }
+  function fits(lv,room,closing,length){
+    return lv.paired ? (closing ? length===room : length<room) : length<=room;
   }
   function move(lv,s,id,info=measure(lv,s)){
     if(info.failure || info.won || info.stuck || !Number.isInteger(id)) return null;
     if(id===-1) return s.cart ? {mask:s.mask,cart:3-s.cart} : null;
     const b=lv.planks[id];
-    if(!b || !has(s,b) || b.length>info.room) return null;
+    if(!b || !has(s,b) || !fits(lv,info.room,info.closing,b.length)) return null;
     const next={mask:s.mask|1<<id, cart:s.cart};
     if(lv.bell && b.length===info.room && info.next+1<lv.gaps.length && !measure(lv,next).failure){
       next.cart=3-next.cart;

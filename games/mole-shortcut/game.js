@@ -179,7 +179,7 @@
           ? (tour ? t('cup') + ' · ' + t('rules') + '\n\n' : '') +
             t('guide') +
             '\n\n' +
-            t('detail') +
+            t('detail') + '\n\n' + t('sealHelp') +
             (game.advice && (tour || ID === 'bread-brake') ? '\n\n' + t('advice') : '')
           : t('title') + '　' + el('levels').textContent;
       if (kind === 'help' && !pair) BooplandResult.goal(box, game.threeStars());
@@ -754,6 +754,7 @@
       pre,
       choice = false,
       hasDig = false,
+      sealed = false,
       boost = false,
       tapped = false,
       track,
@@ -763,7 +764,7 @@
       aiAt;
     function resetRace() {
       choice = false;
-      hasDig = false;
+      hasDig = sealed = false;
       boost = false;
       tapped = false;
       results = false;
@@ -786,9 +787,20 @@
     function point(X) {
       choose((X - 230) * track.side > 0);
     }
+    // Only a fresh tunnel can be filled, and only before the rival
+    // commits to a lane. The spent drill and this sector's boost are lost.
+    const canSeal=()=>hasDig&&!results&&!sealed&&!tapped&&!a.done&&b.progress<0;
     function press(i) {
       if (sceneTime < pre) choose(i === 1);
-      else if (a.progress >= 0 && !tapped && !a.done) {
+      else if(i===2||i===1){
+        if(canSeal()){
+          sealed=true;
+          track.opened=false;
+          tapped=true;
+          spark(230+track.side*130,322,true);
+        }
+      }
+      else if (hot<=0&&a.progress >= 0 && !tapped && !a.done&&!results) {
         tapped = true;
         boost = Math.abs(a.progress - 0.56) < 0.145;
         if (boost && tour && track.ice && !a.lane) {
@@ -897,7 +909,12 @@
         path(lane, null, soft, 76);
         path(lane, null, fast ? '#efd4a2' : '#e9cda0', 71);
         dash(() => path(lane, null, paper, 3), [14, 14]);
-        if (fast && !track.opened) {
+        if(fast&&sealed){
+          box(xx-36,326,72,28,6,'#bc9165',ink,2);
+          for(const j of [-1,0,1])line(xx+j*20-6,348,xx+j*20+6,332,cream,4);
+          line(xx-27,359,xx-27,351,ink,4);line(xx+27,359,xx+27,351,ink,4);
+        }
+        if (fast && !track.opened&&!sealed) {
           box(xx - 39, 218, 78, 78, 9, tint('#d8a26d', '#b5744d', 218, 76));
           for (let j = 0; j < 3; j++)
             for (let i = 0; i < 3; i++) box(xx - 33 + i * 22, 226 + j * 21, 20, 17, 4, sand, soft, 1);
@@ -924,7 +941,7 @@
         txt(
           230,
           247,
-          hot > 0 ? '♨ ' + hot.toFixed(1) : boost ? '↟' : tapped ? '×' : '◆ × ' + remain,
+          hot > 0 ? '♨ ' + hot.toFixed(1) : sealed?'⊘':boost ? '↟' : tapped ? '×' : '◆ × ' + remain,
           24,
           hot > 0 ? red : pine,
         );
@@ -977,6 +994,10 @@
               : a.progress >= 0.415 && a.progress <= 0.705
                 ? 'boost'
                 : 'wait';
+      if(canSeal()){
+        k='sealTip';
+        txt(230,201,(aiAt-sceneTime).toFixed(1)+' s',23,red);
+      }else if(sealed&&!results)k='sealed';
       bar(
         '⚑ ' + tally(Math.floor(Math.min(n, total - 1) / rounds) + 1, laps),
         tally(Math.min(total, n + 1), total) + '  ' + (other >= 0 ? '+' : '') + other.toFixed(1) + 's',
@@ -984,10 +1005,10 @@
       );
       for (let i = 0; i < 2; i++) {
         let id = i ? 'act2' : 'act';
-        put(id, t(sceneTime < pre ? (i ? (track.opened ? 'shortcut' : 'dig') : 'detour') : 'boost'));
-        if (phase === 'live') el(id).hidden = !!(sceneTime >= pre && i);
+        put(id, t(sceneTime < pre ? (i ? (track.opened ? 'shortcut' : 'dig') : 'detour') : i?'seal':'boost'));
+        if (phase === 'live') el(id).hidden = !!(sceneTime >= pre && i&&!canSeal());
         el(id).style.order = sceneTime < pre && track.side === -1 ? 1 - i : i;
-        el(id).disabled = sceneTime < pre ? !!(i && !remain && !track.opened) : hot > 0 || tapped || a.done;
+        el(id).disabled = sceneTime < pre ? !!(i && !remain && !track.opened) : i?!canSeal():hot > 0 || tapped || a.done;
         el(id).classList.toggle('held', sceneTime < pre && choice === !!i);
       }
     }
@@ -1005,6 +1026,7 @@
         if (h) press(i);
       },
       key(k, h) {
+        if(h&&sceneTime>=pre){press(k==='KeyL'?2:0);return}
         if (h) press((k === 'ArrowRight' || k === 'KeyD') === (track.side === 1) ? 1 : 0);
       },
       threeStars: () => t('threeStars') + (required ? '  ✦ ≥ ' + required : ''),

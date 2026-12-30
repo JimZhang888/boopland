@@ -46,6 +46,7 @@
 .duel .puppet.active { background:#e3eccbc9; border:1px solid #78915b; border-radius:10% 7% 9% 6%; box-shadow:inset 0 0 0 3px #fff9e861 }
 .hearts { color:#ad4c34 }
 #probability { color:#8b4d28; font-weight:600 }
+.controls .tools #peek.flip-ready:enabled {background:#d7e6ce;border-color:#57714e}
 .controls .tools button:enabled { background-color:#fff6db; border-color:#ba864b }
 .feedback { background:#f3ead7; color:#593c2c }
 @media(max-height:480px){.duel .device { height:100% } .device img { height:85% }}

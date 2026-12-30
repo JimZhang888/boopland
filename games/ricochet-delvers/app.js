@@ -228,7 +228,7 @@
       const row = el('div', null, 'instruction');
       row.append(icon(symbols[i]), el('p', t(key))); body.append(row);
     });
-    body.append(el('p',t('aimHelp'),'lead'),el('p',t('bankRule')));
+    body.append(el('p',t('aimHelp'),'lead'),el('p',t('paddle')),el('p',t('bankRule')));
     for(const terrain of ['bell','ice','gate']) {
       const row=el('div',null,'legend');row.append(icon(terrain),el('p',t(terrain)+' · '+t(terrain+'Rule')));body.append(row);
     }
@@ -480,7 +480,7 @@
       if (now - lastSave > 5000) { save(); lastSave = now; }
     }
     if (!mode) {
-      const hint=state.waveTick<370 ? (E.terrain(state)==='court'?t('aimHelp'):routeText()):'';
+      const hint=state.waveTick<370 ? (E.terrain(state)==='court'?t('aimHelp'):routeText()):state.wave===1&&state.waveTick<760?t('paddle'):'';
       renderField(state,true,hint);
     }
     if (!mode && now - hudClock > 90) { updateHud(); hudClock = now; }

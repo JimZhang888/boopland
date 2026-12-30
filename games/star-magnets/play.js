@@ -12,9 +12,15 @@
       for (let i of [-16, 5]) rect(i, -18, 11, 8, paper, ink, 1);
     });
   }
-  function predict(state, i) {
+  function repel(x,y,k) {
+    dot(x,y,16,col[k],ink,1.5);
+    for(const sign of [-1,1]) arrow(x+2*sign,y,x+14*sign,y,paper,2.5);
+  }
+  const available = f => !f.pushers.some(j=>f.m.indexOf(j)%2===f.m.length%2);
+  function predict(state, i, push=false) {
     let q = clone(state),
       a = q.m;
+    if(push && available(q))q.pushers.push(i);
     a.push(i);
     q.stars.forEach((p) => {
       if (p.owner != null) return;
@@ -25,15 +31,24 @@
           dx = x - p.x,
           dy = y - p.y,
           r = max(6, hypot(dx, dy));
-        u += dx / r ** 3;
-        v += dy / r ** 3;
+        const sign = q.pushers.includes(j) ? -1 : 1;
+        u += sign * dx / r ** 3;
+        v += sign * dy / r ** 3;
       }
       let speed = min(31 / (hypot(u, v) || 0.1), 180000);
       p.x += u * speed;
       p.y += v * speed;
+      if(q.pushers.length){
+        const d=hypot(p.x-210,p.y-220);
+        if(d>190){
+          p.x=210+(p.x-210)*190/d;
+          p.y=220+(p.y-220)*190/d;
+        }
+      }
       let dist = Infinity,
         owner;
       for (let h = 0; h < a.length; h++) {
+        if (q.pushers.includes(a[h])) continue;
         let [x, y] = points[a[h]],
           r = hypot(p.x - x, p.y - y);
         if (r < dist - 0.0001) {
@@ -46,9 +61,10 @@
     q.score = [0, 1].map((k) => q.stars.filter((p) => p.owner === k).length);
     return q;
   }
-  function place(i) {
+  function place(i,push=s.push) {
     s.last = s.field;
-    s.field = predict(s.field, i);
+    s.field = predict(s.field,i,push);
+    s.push=false;
     s.sel = -1;
     s.at = T;
     s.wait = 0.67;
@@ -69,13 +85,16 @@
   const valid = (f) => seq(points.length).filter((i) => !f.m.includes(i));
   const val = (f) => f.score[1] - f.score[0];
   function ai(f) {
-    let options = valid(f);
+    // Keep the ordinary game deterministic. After a human deploys a
+    // repeller, the rival may spend its own slot to deflect a contested star.
+    let options = valid(f).map(i=>[i,false]);
+    if(f.pushers.length&&available(f))options.push(...valid(f).map(i=>[i,true]));
     return options
-      .map((i) => {
-        let p = predict(f, i),
+      .map(([i,push]) => {
+        let p = predict(f, i,push),
           v = val(p);
         if (L >= 3 && max(...p.score) < 4) v += min(...valid(p).map((j) => val(predict(p, j)))) * 0.7;
-        return [i, v + R() * (L < 2 ? 1.45 : 0.2)];
+        return [[i,push], v + R() * (L < 2 ? 1.45 : 0.2)];
       })
       .sort((a, b) => b[1] - a[1])[0][0];
   }
@@ -93,13 +112,35 @@
           return { x: 210 + r * sin(a), y: 220 - r * cos(a) };
         }),
         m: [],
+        pushers: [],
         score: [0, 0],
       };
       s.sel = -1;
       s.wait = 0;
     },
-    buttons: () => [['two', t(data.two ? 'two' : 'one'), data.two ? 'on' : '']],
-    act() {
+    tip: () => t(s.push ? 'repelTip' : s.sel >= 0 && available(s.field) ? 'compare' : 'tip'),
+    help: () => t('repelTip') + '  ·  ← →  ·  R  ·  ↵',
+    buttons: () => [
+      ['two',t(data.two?'two':'one'),data.two?'on':''],
+      ['repel',t('repel')+' ×'+Number(available(s.field)), !available(s.field)||!data.two&&s.field.m.length%2?'disabled':s.push?'on':'']
+    ],
+    key(e) {
+      if(!data.two&&s.field.m.length%2)return;
+      if(e.code==='KeyR'&&!e.repeat){this.act('repel');return}
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();
+        // The arrows hand focus from a toolbar button to the board.
+        e.target.closest?.('button,a')?.blur();
+        const free=valid(s.field), i=free.indexOf(s.sel);
+        s.sel=free[(i<0?0:i+(e.key==='ArrowRight'?1:-1)+free.length)%free.length];
+      }
+      if(e.key==='Enter'&&s.sel>=0&&!e.repeat&&!e.target.closest('button,a'))place(s.sel);
+    },
+    act(id) {
+      if(id==='repel'){
+        if((data.two||s.field.m.length%2===0)&&available(s.field))s.push=!s.push;
+        return;
+      }
       data.two = !data.two;
       reset();
     },
@@ -111,7 +152,7 @@
       else s.sel = i;
     },
     step(d) {
-      if (s.field.m.length % 2 && !data.two && (s.wait -= d) <= 0) place(ai(s.field));
+      if (s.field.m.length % 2 && !data.two && (s.wait -= d) <= 0) place(...ai(s.field));
     },
     hud: () =>
       '1   ·   ' +
@@ -123,16 +164,18 @@
       ' / 4',
     draw() {
       let f = s.field,
-        a = s.sel >= 0 ? predict(f, s.sel) : null;
+        a = s.sel >= 0 ? predict(f, s.sel,s.push) : null;
       dot(210, 220, 207, '#f2dfbb', oak);
       dash(() => dot(210, 220, 146, null, oak));
       points.forEach(([x, y], i) => {
         let j = f.m.indexOf(i);
         dot(x, y, 23, paper, j < 0 ? oak : ink);
-        if (j >= 0) magnet(x, y, 1, j % 2);
+        if (j>=0&&f.pushers.includes(i))repel(x,y,j%2);
+        else if (j >= 0) magnet(x, y, 1, j % 2);
         else if (i === s.sel) {
           halo(x, y, 25);
-          magnet(x, y, 1, f.m.length % 2);
+          if(s.push)repel(x,y,f.m.length%2);
+          else magnet(x, y, 1, f.m.length % 2);
         } else dot(x, y, 5, col[f.m.length % 2], null);
       });
       f.stars.forEach((p, j) => {
@@ -149,8 +192,12 @@
         star(x, y, 14);
       });
       for (let i = 0; i < 2; i++)
-        for (let j = 0; j < 4; j++)
-          star(i ? 393 - j * 24 : 27 + j * 24, i ? 32 : 410, 11, f.score[i] > j ? col[i] : paper);
+        for (let j = 0; j < 4; j++) {
+          const x=i ? 393 - j * 24 : 27 + j * 24, y=i ? 32 : 410;
+          star(x, y, 11, f.score[i] > j ? col[i] : paper);
+          // A smaller star marks a forecast, including gifts to the opponent.
+          if (a && j >= f.score[i] && j < a.score[i]) star(x,y,6,col[i]);
+        }
     },
     cover() {
       at(105, 244, 2.7, 1.5, () => magnet(0, 0, 1, 0));

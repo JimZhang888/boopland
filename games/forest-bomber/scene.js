@@ -352,7 +352,7 @@
     draw(s,dt,walk=[]){
       this.terrain(s);const c=this.ctx;c.setTransform(this.canvas.width/W,0,0,this.canvas.height/H,0,0);c.clearRect(0,0,W,H);c.lineJoin='round';c.lineCap='round';c.drawImage(this.base,0,0);
 
-      const key=s.bombs.map(b=>b.id).join('/');
+      const key=s.bombs.map(b=>[b.id,b.x,b.y,b.explodeAt].join(',')).join('/');
       if(this.warnKey!==key){
         this.warnKey=key;this.warn=E.hazards({...s,flames:[]});
       }
@@ -364,6 +364,20 @@
       for(const b of s.bombs){
         const left=this.warn.times.get(b.id)-s.time;
         c.save();c.translate((b.x+.5)*CELL,(b.y+.5)*CELL);
+        const to = E.rollTarget(s,b);
+        if (to && s.mode === 'running') {
+          c.save();
+          c.rotate(Math.atan2(to.y-b.y,to.x-b.x));
+          const d = CELL * (Math.abs(b.x-to.x)+Math.abs(b.y-to.y));
+          c.strokeStyle='#286140'; c.lineWidth=4;
+          c.beginPath(); c.moveTo(25,0); c.lineTo(d,0); c.lineTo(d-12,-10);
+          c.moveTo(d,0); c.lineTo(d-12,10); c.stroke();
+          c.restore();
+        }
+        if (b.roll && !this.reduced) {
+          const t = Math.max(0,1-(s.time-b.roll.time)/.18);
+          c.translate((b.roll.x-b.x)*CELL*t*t,(b.roll.y-b.y)*CELL*t*t-10*Math.sin(t*Math.PI));
+        }
         c.beginPath();c.arc(0,0,24,-Math.PI/2,Math.PI*2*Math.max(0,left)/E.FUSE-Math.PI/2);
         c.strokeStyle=left<.85?'#ae4026':'#6b7e44';c.lineWidth=3;c.stroke();
         if(!s.actors.some(a=>{const p=E.position(a);return a.alive&&Math.abs(p.x-b.x)+Math.abs(p.y-b.y)<.55;}))berry(c,0,0,Math.max(1,Math.ceil(left)),b.ownerId!==0);c.restore();

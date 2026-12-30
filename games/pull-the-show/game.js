@@ -4,6 +4,8 @@
   const slug = 'pull-the-show',
     count = 24;
   const text = {
+    mirror: "倒拉线|Reverse|逆引き|역방향|Inverser|Rückzug|Inverso|Inverter|Kéo ngược|Ters ip|Terbalik|倒拉線|Реверс|Inverso".split("|"),
+    mirrorTip: "小熊从尾到头反着读兔槽。兔低则熊高，自己槽里的偏移钉优先。|Bear reads Rabbit’s rail backwards and upside down. Bear’s own raised or lowered pins override it.|熊はウサギの溝を後ろから上下逆に読む。自分の溝の上下ピンが優先。|곰이 토끼 홈을 끝부터 반대로 읽어요. 곰의 위아래 핀이 우선해요.|L’ours suit le lapin à rebours, hauteurs inversées. Ses propres écarts priment.|Der Bär liest die Hasenspur rückwärts und kopfüber. Eigene versetzte Stifte gehen vor.|El oso lee al revés la pista del conejo e invierte alturas. Sus pines desplazados mandan.|O urso lê o coelho de trás para frente e inverte a altura. Os próprios pinos deslocados têm prioridade.|Gấu đọc rãnh thỏ từ cuối và đảo cao thấp. Chốt lệch của gấu được ưu tiên.|Ayı tavşanın oluğunu sondan ve baş aşağı okur. Kendi kaydırılmış pimleri önceliklidir.|Beruang membaca alur kelinci dari ujung, tinggi jadi rendah. Pin sendiri yang bergeser diutamakan.|小熊從尾到頭反著讀兔槽。兔低則熊高，自己槽裡的偏移釘優先。|Медведь читает паз кролика с конца и меняет верх с низом. Свои смещённые штифты важнее.|L’orso legge la guida del coniglio a ritroso e capovolta. I suoi perni spostati hanno la precedenza.".split("|"),
     recovered: [
       "已从最近一次有效操作恢复。",
       "Restored the last valid step.",
@@ -1442,7 +1444,12 @@
     }
     function drive(s, d, j, p) {
       const v = value(s.rows[j], p);
-      if (d.chapter < 2 || j !== d.bear || !s.coupling) return v;
+      if (j !== d.bear) return v;
+      if (s.mirror) {
+        const rabbit = d.order.indexOf(0);
+        return v - (1 - abs(v)) * value(s.rows[rabbit],8-p);
+      }
+      if (d.chapter < 2 || !s.coupling) return v;
       // A cut in the bear rail takes priority. Uncut rail catches the cat's link.
       const link = value(s.rows[d.cat], p) * s.coupling;
       return v + (1 - abs(v)) * link;
@@ -1535,7 +1542,7 @@
         const v = S.rows[j],
           Y = row(j),
           color = ['#478376', '#a2693e', '#ae6546'][D.order[j]];
-        choice(44, Y, j === D.bear && !!S.coupling, () => at(0, 6, () => head(D.order[j]), 0, 0.52), 64, 66);
+        choice(44, Y, j === D.bear && !!(S.coupling || S.mirror), () => at(0, 6, () => head(D.order[j]), 0, 0.52), 64, 66);
         box(83, Y - 39, 511, 78, 15, '#f9ebd0', '#bb9568', 1.7);
         line(`M95 ${Y}H583`, '#cdac7e', 1, [5, 6]);
         const curve = chain(range(65, k => [col(k / 8), Y - 26 * M.value(v, k / 8)]));
@@ -1545,9 +1552,14 @@
         v.forEach((q, i) => {
           circle(col(i), Y - q * 26, 8, q ? color : white, color, 2);
         });
-        if (j === D.bear && D.chapter >= 2) {
-          badge(62, Y + 22, S.coupling === 1 ? '↑' : S.coupling === -1 ? '↓' : '○', S.coupling ? green : red);
-          if (S.coupling)
+        if (S.mirror && D.order[j] === 0) {
+          const t = 8 - p;
+          circle(col(t),Y-26*M.value(v,t),13,null,green,3);
+          arrow(col(t),Y-26*M.value(v,t),pi,.51,green);
+        }
+        if (j === D.bear && (D.chapter >= 2 || S.mirror)) {
+          badge(62, Y + 22, S.mirror ? '↶' : S.coupling === 1 ? '↑' : S.coupling === -1 ? '↓' : '○', S.coupling || S.mirror ? green : red);
+          if (S.coupling || S.mirror)
             line(chain(range(65, k => [col(k / 8), Y - 26 * M.drive(S, D, j, k / 8)])), blue, 3.1, [4, 4]);
         }
         if (mode !== 1)
@@ -1598,6 +1610,10 @@
     }
     function down(x, y) {
       if (y < 229) return;
+      if ((S.mirror || D.chapter < 2) && x < 84 && abs(y - row(D.bear)) < 41) {
+        mirror();
+        return;
+      }
       if (D.chapter >= 2 && x < 84 && abs(y - row(D.bear)) < 41) {
         couple();
         return;
@@ -1626,10 +1642,19 @@
       });
       commit();
     }
+    function mirror() {
+      if (U.busy) return;
+      mutate(() => {
+        U = {};
+        S.mirror = !S.mirror;
+        S.coupling = 0;
+      });
+    }
     function couple() {
       if (!U.busy)
         mutate(() => {
           U = {};
+          S.mirror = false;
           S.coupling = !S.coupling ? 1 : S.coupling === 1 ? -1 : 0;
         });
     }
@@ -1638,6 +1663,7 @@
       if (g)
         clue(() => {
           U = {};
+          S.mirror = false;
           S.coupling = D.coupling;
           for (let j = 0; j < 3; j++)
             for (let f of [Math.floor(g[0]), Math.ceil(g[0])]) S.rows[j][f] = D.rows[j][f];
@@ -1654,6 +1680,7 @@
           return true;
         }
         if (/^[1-4]$/.test(k)) track = Number(k) - 1;
+        else if (k === 'm') mirror();
         else if (k === 'c' && D.chapter >= 2) couple();
         else if (k === 'h' && mode !== 1) useTool(tools.length - 1);
         else if (k === 'home' || k === 'end' || k === 'arrowleft' || k === 'arrowright') {
@@ -1674,6 +1701,7 @@
       initial: (i, m) => ({ ...base(i, m), coupling: 0, rows: range(3, () => range(9, () => 0)), p: 0 }),
       valid: (s, i, m) =>
         validLevel(s, i, m) &&
+        (s.mirror === undefined || (typeof s.mirror === 'boolean' && !(s.mirror && s.coupling))) &&
         (s.coupling === undefined || [-1, 0, 1].includes(s.coupling)) &&
         Number.isFinite(s.p) && s.p >= 0 && s.p <= 8 &&
         Array.isArray(s.rows) && s.rows.length === 3 &&
@@ -1697,6 +1725,7 @@
       },
       step,
       hint,
+      help: () => sheet.append(element('p', t('mirror') + ' (M) · ' + t('mirrorTip'))),
       button: () => (U.busy ? 'stop' : 'play'),
       tools: () => [
         ...(D.chapter >= 2
@@ -1717,10 +1746,12 @@
           },
           book.slow,
         ],
+        ['mirror', mirror, !!S.mirror, U.busy],
         ...(mode === 1 ? [] : [gainTool()]),
       ],
       tip: () =>
         t(
+          S.mirror && !U.bad ? 'mirrorTip' :
           mode === 2
             ? U.bad
               ? 'between'

@@ -1,6 +1,19 @@
 'use strict';
 (() => {
-  let grabbed = -1;
+  let grabbed = -1, strip = null;
+  const pageAt = x => clamp(floor((x - 10) / 80), 0, 4);
+  function cutFrames(frames, from, to, duplicate) {
+    for (const row of frames) {
+      if (duplicate) row[to] = row[from].slice();
+      else row.splice(to, 0, row.splice(from, 1)[0]);
+    }
+  }
+  function splicePage(to, duplicate) {
+    if (to === s.index) return;
+    mark();
+    cutFrames(s.frames, s.index, to, duplicate);
+    s.index = to;
+  }
   function otter(i, x, y, k) {
     let a = i ? 325 : 95,
       b = 212;
@@ -110,12 +123,28 @@
       s.free = false;
       s.got = 0;
       grabbed = -1;
+      strip = null;
+    },
+    key(e) {
+      if (s.go || strip || grabbed >= 0) return;
+      if (/^Digit[1-5]$/.test(e.code)) {
+        const to = Number(e.code.slice(-1)) - 1;
+        if (e.shiftKey) splicePage(to, true);
+        else s.index = to;
+      } else if (e.key.toLowerCase() === 'z') undo();
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        const to = clamp(s.index + (e.key === 'ArrowLeft' ? -1 : 1), 0, 4);
+        if (e.shiftKey) splicePage(to, false);
+        else s.index = to;
+      } else return;
+      e.preventDefault();
     },
     buttons: () =>
       s.go
         ? ['stop', s.free ? 'export' : null]
         : ['replay', ['free', t('free'), s.free ? 'on' : ''], 'save', data.clip ? 'album' : null],
     act(k) {
+      if (strip || grabbed >= 0) return;
       if (k === 'export') {
         exportClip();
         return;
@@ -146,10 +175,12 @@
     down(x, y) {
       if (s.go) return;
       if (y >= 309 && y <= 378) {
-        s.index = clamp(floor((x - 10) / 80), 0, 4);
+        s.index = pageAt(x);
+        strip = { to: s.index, duplicate: false };
         return;
       }
       if (y > 378) {
+        mark();
         let f = point(+(x > 210));
         f[2] = f[2] >= 1.5 ? 0.5 : f[2] + 0.5;
         return;
@@ -158,17 +189,26 @@
       grabbed =
         [0, 1].sort((i, j) => dist(i) - dist(j) || (x < 210 ? i - j : j - i)).find((i) => dist(i) <= 40) ??
         -1;
+      if (grabbed >= 0) mark();
     },
     move(x, y) {
+      if (strip) {
+        strip = { to: pageAt(x), duplicate: y < 306 };
+        return;
+      }
       if (grabbed < 0) return;
       let f = point(grabbed);
       f[0] = clamp(x, grabbed ? 184 : 57, grabbed ? 363 : 236);
       f[1] = clamp(y, 62, 275);
     },
-    up() {
+    up(x, y) {
+      if (strip && !s.go && y <= 380 && x >= 0 && x <= 420) splicePage(pageAt(x), y < 306);
+      strip = null;
       grabbed = -1;
     },
     cancel() {
+      if (grabbed >= 0) undo();
+      strip = null;
       grabbed = -1;
     },
     step(d) {
@@ -197,6 +237,16 @@
           star(x, y, 25, i < s.got ? leaf : honey);
           txt(i + 1, x, y, 15);
         });
+      if (grabbed >= 0 && !s.go) {
+        const [x, y] = point(grabbed);
+        for (let offset of [-1, 1]) {
+          const [a, b] = s.frames[grabbed][(s.index + offset + 5) % 5];
+          const color = offset < 0 ? oak : blue;
+          dash(() => line(a, b, x, y, color, 2));
+          dot(a, b, 13, paper, color, 2);
+          txt((s.index + offset + 5) % 5 + 1, a, b, 14);
+        }
+      }
       for (let i of [0, 1]) {
         let [x, y] = point(i);
         otter(i, x, y, clamp(1 - abs(x - 210) / 86));
@@ -217,6 +267,12 @@
         }
         txt(j + 1, x + 11, 326, 13);
       });
+      if (strip && !s.go && strip.to !== s.index) {
+        const from = 49 + s.index * 80, to = 49 + strip.to * 80;
+        dash(() => line(from, 313, to, 296, pine, 3));
+        tile(to - 34, 271, 68, 37, leaf, pine);
+        txt((strip.duplicate ? '+ ' : '↔ ') + (strip.to + 1), to, 290, 19);
+      }
       for (let i = 0; i < 2; i++) {
         tile(34 + i * 192, 384, 157, 47, i ? '#c7e2e8' : '#f5dbb0');
         const index = s.go || finished ? point(i)[2] : s.index;

@@ -7,6 +7,7 @@
     story = serial === 435;
   const extraCount = 12;
   const text = {
+    curlTip:["横划剪毛，上推卷紧，下拉松卷。","Swipe across to cut, up to curl, down to loosen.","横でカット、上で巻く、下でゆるめる。","가로로 자르고 위로 말고 아래로 풀어요.","Coupe en travers, monte pour friser, descends pour lisser.","Quer schneiden, hoch aufrollen, runter lockern.","Corta de lado, sube para rizar, baja para soltar.","Corte de lado, suba para enrolar, desça para soltar.","Gạt ngang để cắt, lên để uốn, xuống để thả.","Yana kes, yukarı kıvır, aşağı aç.","Geser mendatar untuk memotong, naik untuk keriting, turun untuk melonggarkan.","橫劃剪毛，上推捲緊，下拉鬆捲。","Вбок — стриги, вверх — завей, вниз — распусти.","Taglia di lato, su per arricciare, giù per sciogliere."],
     album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
@@ -657,7 +658,7 @@
     $('points').textContent = free ? '✧' : stars((special ? book.extra : book.stars)[level] || 0);
     const note = F?.saveNote || (blocked ? window.BooplandI18n.t('common.sessionOnly') : '');
     if ($('session').textContent !== note) $('session').textContent = note;
-    canvas.setAttribute('aria-description', t('keys'));
+    canvas.setAttribute('aria-description', t('keys') + ' · C ↑ / V ↓');
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = app.status?.() || '';
     $('undo').disabled = !history.length;
@@ -903,7 +904,7 @@
     body.tabIndex = 0;
     body.setAttribute('role', 'region');
     body.setAttribute('aria-label', t('help'));
-    body.append(element('p', t('desc')), element('p', t('guide')));
+    body.append(element('p', t('desc')), element('p', t('guide')), element('p', t('curlTip') + ' · C ↑ / V ↓'));
     if (text.extra) body.append(element('p', t('extra')));
     body.append(element('h2', t('branch')), element('p', t('rules')), element('p', t('keys'), 'keys'));
     sheet.append(body, button(t('resume'), close, 'prime'));
@@ -1120,7 +1121,21 @@
     const original = [301, 246, 207, 204, 207, 246, 301],
       X = i => 96 + 48 * i,
       root = i => [116, 91, 77, 68, 77, 91, 116][i];
-    const spring = i =>
+    // Extra curl stores length in a coil. Wetting a strand reveals the same
+    // full length before and after a roll. Only the shears remove wool.
+    function turns(i) {
+      const n = S.coils?.[i];
+      return n === 1 || n === 2 ? n : 0;
+    }
+    function shapeCurl(i, delta) {
+      if (i < 0 || i >= 7 || S.wet || S.loom) return;
+      const t = turns(i), next = clamp(t + delta, 0, 2);
+      const length = S.locks[i] - (next - t) * 12;
+      if (t === next || length < root(i) + 34) return;
+      S.coils = Array.from({length: 7}, (_, j) => j === i ? next : turns(j));
+      S.locks[i] = length;
+    }
+    const spring = i => 12 * turns(i) +
       [18, 36, 52][
         (level < 3 ? level : Math.floor(level * 0.8) + Math.floor(i / 2) + (level > 7 ? i : 0)) % 3
       ];
@@ -1172,7 +1187,7 @@
       const [light, mid, deep] = coat(),
         x = X(i),
         y0 = root(i),
-        k = (spring(i) - 18) / 17,
+        k = (spring(i) - 18) / 17 + (wet ? 0 : turns(i) * .46),
         d = max(33, y - y0);
       at(x, y0, () => {
         const p = `M-24 7Q-31 -19 -11 -18 Q12 -34 22 -11 Q32 -4 25 12 Q22 ${d * 0.44} 23 ${d - 35} C32 ${d - 1} 4 ${d + 8} -9 ${d - 4} Q-33 ${d - 9} -24 ${d - 36}Q-32 ${d * 0.49} -24 7Z`;
@@ -1408,6 +1423,10 @@
         if (active && U.cut?.[i] && !wet) ext = 1;
         if (active && U.t > 0 && U.changed?.[i] && !wet) ext = (U.t / 420) ** 2 * cos((420 - U.t) / 42);
         lock(i, lengths[i] + spring(i) * ext, wet || ext > 0.6);
+        if (active && !wet && turns(i)) {
+          for (let j = 0; j < turns(i); j++)
+            circle(X(i) + j * 12 - 6, root(i) - 5, 5, '#f0b85c', '#925936', 1.4);
+        }
       }
       if ((active || acc || (lengths === S.locks && !wet)) && (special || free) && S.plaits)
         for (let k = 0; k < 2; k++) {
@@ -1499,6 +1518,8 @@
             const side = i < 2 ? 0 : 1;
             keys.playAt(braidX(side) + (i % 2 ? 52 : -52), rowY(braidPlan(side).l) + 48);
           } else return false;
+        } else if (k === 'c' || k === 'v') {
+          mutate(() => shapeCurl(lockIndex, k === 'c' ? 1 : -1));
         } else if (i >= 0 && i < 7) lockIndex = i;
         else if (k === 'home') cutHeight = 240;
         else if (k === 'arrowleft') lockIndex = max(0, lockIndex - 1);
@@ -1539,7 +1560,10 @@
         }
         U.x = x;
         U.y = y;
-        if (!U.slicing && abs(x - U.ox) >= 12) U.slicing = true;
+        if (!S.wet && !U.slicing && abs(y - U.oy) >= 24 && abs(y - U.oy) > 1.8 * abs(x - U.ox) &&
+            U.index >= 0 && U.index < 7 && U.oy >= root(U.index)-20 && U.oy <= S.locks[U.index]+22)
+          U.rolling = true;
+        if (!U.rolling && !U.slicing && abs(x - U.ox) >= 12) U.slicing = true;
         if (U.slicing) snip(x, y);
         U.lastX = x;
         U.lastY = y;
@@ -1551,6 +1575,7 @@
           return;
         }
         this.move(x, y);
+        if (U.rolling && abs(y - U.oy) >= 30) shapeCurl(U.index, y < U.oy ? 1 : -1);
         U = { changed: U.cut, t: reduce.matches ? 0 : 420 };
       },
       step(dt) {
@@ -1600,14 +1625,14 @@
             : special && matched() === 7 && !both()
               ? 'goto'
               : free
-                ? 'tip'
+                ? 'curlTip'
                 : matched() === 7
                   ? 'good'
                   : S.locks.some((h, i) => h < cuts[level][i] - tol())
                     ? 'short'
                     : S.wet
                       ? 'cut'
-                      : 'tip',
+                      : 'curlTip',
         ),
       status: () =>
         S.loom

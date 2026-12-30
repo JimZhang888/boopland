@@ -5,6 +5,23 @@ window.createPaperBlastArt = function (canvas, sketch, invalidate) {
   const scene = canvas.getContext('2d');
   const base = document.createElement('canvas');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let lastBomb, lastAim, arc;
+  function drawAim(c,state){
+    if(!E.canAim(state)||!Number.isFinite(state.bomb.angle))return;
+    const p=state.player, key=[state.bomb.angle,p.x.toFixed(2),p.vx.toFixed(2)].join('/');
+    if(lastBomb!==state.bomb||lastAim!==key){
+      lastAim=key;lastBomb=state.bomb;arc=E.trajectory(state);
+    }
+    c.save();
+    for(const {x,y,grounded} of arc.slice(1)){
+      c.beginPath();c.arc(x,y,grounded?16:4.5,0,2*Math.PI);
+      c.fillStyle=grounded?'#fff1acbd':'#99502e';
+      c.strokeStyle=grounded?'#974229':'#fffad9';
+      c.lineWidth=grounded?4:2;c.fill();c.stroke();
+      if(grounded){c.beginPath();c.arc(x,y,5,0,2*Math.PI);c.fillStyle='#a13828';c.fill();}
+    }
+    c.restore();
+  }
   let cachedRoom = null, cachedSeed, sketchType = null;
   function load(src) {
     const img = new Image();
@@ -241,6 +258,7 @@ window.createPaperBlastArt = function (canvas, sketch, invalidate) {
     }
     devices(c,room,progress,time);
     for(const effect of state.effects)blast(c,effect);
+    drawAim(c,state);
     actor(c,state.player,time);
     if(state.room===0 && state.frames<1100 && !state.blasts) {
       c.save();

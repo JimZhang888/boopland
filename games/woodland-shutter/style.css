@@ -234,3 +234,6 @@ dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 @media(max-width:425px) {
   .visitors{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+.focus.panning,.focus.panning:hover{background:#f3deb3;color:#6c4227}
+.panning .bracket,.panning .cross{stroke:#a54f1b}
+.panning #gridlines{stroke:#704520;stroke-dasharray:3 3}

@@ -145,5 +145,14 @@ quests:['Venda 4 peixes ({n}/4)','Visite os quatro mares ({n}/4)','Registre 8 es
   }
 };
 const messages={};for(const [lang,d]of Object.entries(data)){let a=d.ui.split('|');if(a.length!==keys.length)throw Error(lang+' translation count '+a.length+'/'+keys.length);let m=Object.fromEntries(keys.map((k,i)=>[k,a[i]]));for(let [prefix,list]of [['q',d.quests],['r',d.regions],['p',d.ports],['f',d.fish],['help',d.help],['up',d.upgradeInfo]])list.forEach((s,i)=>m[prefix+i]=s);for(let k of ['ending','restartText','rescueText','pausedText','packHelp'])m[k]=d[k];messages[lang]=m;}
+const extracas = {
+  castLine: "挂饵布线|Set line|仕掛ける|낚싯줄 설치|Poser la ligne|Leine setzen|Calar sedal|Armar linha|Thả câu|Olta kur|Pasang kail|掛餌布線|Забросить|Cala lenza",
+  pullLine: "收线|Reel in|引き上げる|줄 감기|Relever|Einholen|Recoger|Recolher|Thu câu|Çek|Tarik kail|收線|Подсечь|Recupera",
+  lineHelp: "在鱼群处打开船舱，用一尾 1×1 小鱼布线。4 小时后按当时昼夜咬钩。打勾后 4 小时内回原地收线，过夜补给会丢线。|At a shoal, use a 1×1 fish from Hold as bait. Light 4 h later determines the catch. Return within 4 h of the ✓ to reel in. Rest loses the line.|魚群で船倉の1×1の魚を餌に。4時間後の昼夜で獲物が決まります。✓から4時間以内に戻って回収。宿泊で仕掛けを失います。|어군에서 선창의 1×1 물고기로 미끼를 걸어요. 4시간 뒤의 밤낮에 따라 잡혀요. ✓ 후 4시간 안에 돌아와 거두세요. 쉬면 사라져요.|Sur un banc, utilise en cale un poisson de 1×1. La lumière 4 h plus tard décide de la prise. Reviens dans les 4 h après ✓. Dormir perd la ligne.|Am Schwarm einen 1×1-Fisch im Laderaum als Köder setzen. Tag oder Nacht nach 4 Std. entscheidet. Ab ✓ bleiben 4 Std. zum Einholen. Schlafen kostet die Leine.|En un banco, usa un pez 1×1 de la bodega. La luz 4 h después decide la captura. Regresa en las 4 h tras el ✓. Al dormir pierdes el sedal.|No cardume, use um peixe 1×1 do porão. A luz 4 h depois define a captura. Volte em até 4 h após o ✓. Dormir perde a linha.|Ở đàn cá, dùng cá 1×1 trong khoang làm mồi. Ngày hay đêm sau 4 giờ quyết định cá cắn câu. Quay lại trong 4 giờ sau ✓. Ngủ sẽ mất dây.|Sürüde ambardaki 1×1 balığı yem yap. Dört saat sonraki ışık avı belirler. ✓ sonrası 4 saat içinde geri dön. Uyumak oltayı kaybettirir.|Di kawanan ikan, gunakan ikan 1×1 dari palka. Siang atau malam 4 jam kemudian menentukan hasil. Kembali dalam 4 jam setelah ✓. Tidur menghilangkan kail.|在魚群處打開船艙，用一尾 1×1 小魚布線。4 小時後按當時晝夜咬鉤。打勾後 4 小時內回原地收線，過夜補給會丟線。|У косяка наживи рыбу 1×1 из трюма. Улов зависит от времени суток через 4 ч. Возвращайся за 4 ч после ✓. Сон сбрасывает снасть.|Al banco usa un pesce 1×1 dalla stiva. La luce fra 4 ore decide la preda. Torna entro 4 ore dal ✓. Dormire fa perdere la lenza.",
+};
+for(const [key,line] of Object.entries(extracas)){
+  const values=line.split('|');
+  ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{messages[lang][key]=values[i]});
+}
 if(typeof module!=='undefined')module.exports=messages;else{root.MistText=messages;root.BooplandI18n.register('mist',messages);}
 })(typeof window==='undefined'?globalThis:window);

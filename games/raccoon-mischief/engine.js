@@ -54,6 +54,31 @@ class World{
  drop(){const p=this.s.player,i=this.item(p.held);if(!i)return false;let q={x:p.x+Math.cos(p.angle)*30,y:p.y+Math.sin(p.angle)*30};if(!this.validPoint(q.x,q.y,this.s.zone,8))q={x:p.x,y:p.y};i.x=q.x;i.y=q.y;i.zone=this.s.zone;i.carrier=null;i.displacedAt=this.s.time;p.held=null;const spot=this.destination();i.spot=spot?.id||null;i.hidden=spot?.id==='basket';if(spot){this.place(i,spot);if(i.id==='hat'&&spot.id==='scarecrow'){i.x=160;i.y=125}if(i.id==='hat'&&spot.id==='line'){i.x=710;i.y=239}}if(i.spot==='pond'||i.spot==='fountain'&&['can','teapot'].includes(i.id))i.wet=true;this.emit('drop',{id:i.id,spot:i.spot});this.process(i);this.check();return true}
  noise(){if(this.noiseCooldown>0)return false;const p=this.s.player,bell=this.item('bell'),loud=(p.held==='bell'||(bell.zone===this.s.zone&&dist(bell,p)<68));const range=loud?340:220;this.noiseCooldown=1.1;this.activate();this.rings.push({x:p.x,y:p.y,range,t:0,loud});this.emit('noise',{loud});for(const n of this.s.npcs){if(n.zone!==this.s.zone||dist(n,p)>range||n.mode==='chase'||n.mode==='return'||n.mode==='deliver'||n.mode==='party')continue;n.mode='investigate';n.timer=5;n.target={x:p.x,y:p.y};n.path=this.path(n,n.target,n.zone);this.bubble(n,'listen');}if(this.s.zone===2&&dist(p,this.spot('square'))<90&&this.inSpot('bell','square')&&this.inSpot('flower','square')&&this.inSpot('ribbon','square')){this.s.flags.finale=true;this.finish(17);for(const n of this.s.npcs){this.releaseNPC(n);if(n.zone!==2){n.visitFrom=n.zone;n.zone=2;n.x=850;n.y=540;n.held&&this.releaseNPC(n)}n.mode='party';n.path=this.path(n,{x:220+Math.cos(this.s.npcs.indexOf(n)*Math.PI/3)*90,y:470+Math.sin(this.s.npcs.indexOf(n)*Math.PI/3)*65},2);n.timer=30;this.bubble(n,'party')}this.emit('finale')}
  return true}
+ pebble(x,y){
+  if(!Number.isFinite(x)||!Number.isFinite(y)||this.noiseCooldown>0)return null;
+  const p=this.s.player,d=dist(p,{x,y}),scale=Math.min(1,270/(d||1));
+  if(d<38)return null;
+  const point={x:p.x+(x-p.x)*scale,y:p.y+(y-p.y)*scale};
+  if(!this.validPoint(point.x,point.y,this.s.zone))return null;
+  // A loose bell can be staged in another district and rung from cover.
+  const bell=this.item('bell');
+  const chime=bell.zone===this.s.zone&&!bell.carrier&&!bell.hidden&&dist(bell,point)<32;
+  if(chime&&this.validPoint(bell.x,bell.y,bell.zone)){point.x=bell.x;point.y=bell.y}
+  const range=chime?330:165;
+  const listeners=this.s.npcs.filter(n=>n.zone===this.s.zone&&['idle','search','investigate','inspect'].includes(n.mode)&&dist(n,point)<=range);
+  return {...point,listeners,range,chime};
+ }
+ toss(x,y){
+  const hit=this.pebble(x,y);
+  if(!hit)return false;
+  this.noiseCooldown=2.8;
+  this.rings.push({x:hit.x,y:hit.y,t:0,range:hit.range,loud:hit.chime,from:{x:this.s.player.x,y:this.s.player.y}});
+  for(const n of hit.listeners){
+   n.mode='investigate';n.timer=4.2;n.target={x:hit.x,y:hit.y};
+   n.path=this.path(n,n.target,n.zone);this.bubble(n,'listen');
+  }
+  return true;
+ }
  // Slot placement stays reversible even if several items share one destination.
  place(i,spot){
   const others=this.s.items.filter(j=>j!==i&&!j.carrier&&j.spot===spot.id&&j.zone===i.zone);

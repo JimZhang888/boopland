@@ -11,8 +11,14 @@
   const clamp=(v,min,max)=>Math.max(min,Math.min(v,max));
   const index=(v,max=3)=>Number.isInteger(v)&&v>=0&&v<=max;
   const recordOK=p=>p&&index(p.id)&&index(p.scarf)&&(index(p.clip)||p.clip===-1);
+  // A stroke across the crown styles the fringe. A downward pass smooths it out.
+  function fringe(dx,dy){
+    if(Math.max(Math.abs(dx),Math.abs(dy))<26)return null;
+    if(Math.abs(dy)>Math.abs(dx))return dy<0?2:0;
+    return dx<0?1:3;
+  }
   function start(id){
-    return {id,step:0,q:PupArt.spots(id).map(()=>0),scarf:id,clip:-1};
+    return {id,step:0,q:PupArt.spots(id).map(()=>0),tuft:0,scarf:id,clip:-1};
   }
   let store, saved;
   try{
@@ -22,7 +28,7 @@
   const dogs=Array.from({length:4},(_,id)=>{
     const p=saved?.dogs?.[id], fresh=start(id);
     if(recordOK(p)&&p.id===id&&index(p.step,4)&&Array.isArray(p.q)&&p.q.length===fresh.q.length&&
-       p.q.every(v=>Number.isFinite(v)&&v>=0&&v<=1))return p;
+       p.q.every(v=>Number.isFinite(v)&&v>=0&&v<=1))return {...p,tuft:index(p.tuft)?p.tuft:0};
     return fresh;
   });
   const photos=Array.isArray(saved?.photos)?saved.photos.filter(recordOK).slice(0,80):[];
@@ -160,11 +166,25 @@
     }
     measure();
   }
+  function style(tuft){
+    if(s.tuft===tuft||tuft===null)return;
+    s.tuft=dogs[active].tuft=tuft;
+    bit('star',300+(tuft===2?0:(tuft-2)*26),72);
+    wake();
+  }
+  let combX=0,combY=0;
   function point(e){
     const r=play.getBoundingClientRect();
     const x=(e.clientX-r.left)*600/r.width,y=(e.clientY-r.top)*534/r.height;
     if(s.down&&e.type==='pointermove'){
       const dx=x-s.tx,dy=y-s.ty,len=Math.hypot(dx,dy);
+      if((s.step===2||s.step===3)&&Math.abs(x-300)<136&&y>24&&y<178){
+        const side=fringe(combX+=dx,combY+=dy);
+        if(side!==null){
+          style(side);
+          combX=combY=0;
+        }
+      }else combX=combY=0;
       const n=clamp(Math.ceil(len/12),1,100);
       for(let i=1;i<=n;i++)work(s.tx+dx*i/n,s.ty+dy*i/n,len/n/[174,130,148][Math.min(2,s.step)]);
     }
@@ -179,7 +199,7 @@
   play.addEventListener('pointerdown',e=>{
     if(pointer!==null||e.button!==0)return;
     e.preventDefault();
-    pointer=e.pointerId;play.setPointerCapture(pointer);
+    combX=combY=0;pointer=e.pointerId;play.setPointerCapture(pointer);
     point(e);s.down=true;s.cue=null;idle=time;work(s.tx,s.ty,.29);
   });
   play.addEventListener('pointermove',e=>{
@@ -189,7 +209,12 @@
   play.addEventListener('contextmenu',e=>e.preventDefault());
   play.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey)return;
-    if(!['Enter',' '].includes(e.key)||pointer!==null)return;
+    if(pointer!==null)return;
+    if(s.step===2||s.step===3){
+      const side=['ArrowDown','ArrowLeft','ArrowUp','ArrowRight'].indexOf(e.key);
+      if(side>=0){e.preventDefault();style(side);save();return}
+    }
+    if(!['Enter',' '].includes(e.key))return;
     e.preventDefault();
     if(e.repeat)return;
     const [x,y]=s.step<3?s.spots[s.q.indexOf(Math.min(...s.q))]:[0,-77];
@@ -248,7 +273,7 @@
   el('snap').onclick=()=>{
     if(s.step!==3)return;
     const pose=s.pet>0?(s.ty>340?3:Math.hypot(s.tx-300,s.ty-227)<43?2:1):0;
-    const record={id:active,scarf:s.scarf,clip:s.clip,pose};
+    const record={id:active,scarf:s.scarf,clip:s.clip,tuft:s.tuft,pose};
     const prev=photos.findIndex(p=>p.id===active&&p.scarf===s.scarf&&p.clip===s.clip);
     if(prev>=0)photos.splice(prev,1);
     photos.unshift(record);

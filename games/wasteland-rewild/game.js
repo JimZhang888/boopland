@@ -6,6 +6,8 @@ const storage=window.BooplandFeed?.storage ?? window.BooplandProgress({merge(nex
  if(other.version===1&&Array.isArray(other.completed))next.completed=[...new Set([...other.completed.filter(i=>Number.isInteger(i)&&i>=0&&i<E.maps.length),...next.completed])];
 }});
 try{const raw=storage.getItem(saveKey);if(raw){const data=JSON.parse(raw);if(data.version===1&&E.valid(data.state)&&Array.isArray(data.completed)&&data.completed.every(n=>Number.isInteger(n)&&n>=0&&n<8)){state=data.state;completed=[...new Set(data.completed)];history=Array.isArray(data.history)?data.history.filter(s=>E.valid(s)&&s.level===state.level).slice(-120):[];first=false;notice='restored';}}}catch(e){try{storage.getItem(saveKey);}catch{storageOK=false;}}
+let moving=-1;
+const lifting=()=>tool==='recycle'&&moving<0&&state.cells[selected]?.plant;
 const toolsList=['purify','pump','grass','forest','wet','flower','recycle','leave'];
 function save(){try{storage.setItem(saveKey,JSON.stringify({version:1,state,history:history.slice(-120),completed}));storageOK=true;}catch{storageOK=false;}}
 function push(next){history.push(E.clone(state));if(history.length>120)history.shift();state=next;save();}
@@ -39,6 +41,8 @@ function drawBoard(m,e,changed){
   const w=m.rows[0].length,board=$('board');
   const radius=tool==='purify'?2:tool==='pump'?3:0;
   const preview=new Set(selected>=0&&radius&&!state.won?E.range(state,selected,radius):[]);
+  const after=moving<0?null:E.transplant(state,moving,selected,e).state;
+  const future=after&&E.ecology(after);
   const wildlife=new Map();
   for(const [animal,group] of Object.entries(e.habitats)){
     if(group)wildlife.set(group[0],animal);
@@ -57,6 +61,11 @@ function drawBoard(m,e,changed){
     if(c.base==='soil'&&e.watered.has(i)){
       label+=' · '+t(e.natural.has(i)?'water':'pump');
       art+='<i class="drop '+(e.natural.has(i)?'natural':'temporary')+'"></i>';
+    }
+    if(moving>=0){
+      if(i===moving)art+='<b class="lift-mark">↗</b>';
+      else if(E.transplant(state,moving,i,e).state)art+='<i class="landing"></i>';
+      if(future&&future.stable.has(i)!==e.stable.has(i))art+='<b class="sustain">'+(future.stable.has(i)?'+':'−')+'</b>';
     }
     if(fragile)art+='<i class="fragile"></i>';
     if(preview.has(i)){
@@ -92,28 +101,36 @@ function draw(changed=-1){
   const count=drawGoals(m,e);
   const focused=document.activeElement?.dataset.tool;
   $('toolbar').innerHTML=toolsList.map(k=>{
-    const price=k==='leave'?count:k==='recycle'?'+2':'−'+E.costs[k];
+    const price=k==='leave'?count:k==='recycle'?'+2 / −1':'−'+E.costs[k];
     return '<button data-tool="'+k+'" aria-pressed="'+(k===tool)+'" title="'+t(k+'Hint')+'">'+icon(k)+
       '<span class="name">'+t(k)+'</span><small>'+price+'</small></button>';
   }).join('');
   if(focused)$('toolbar').querySelector('[data-tool="'+focused+'"]').focus({preventScroll:true});
-  $('cost').textContent=t(tool+'Hint');
+  $('cost').textContent=t(moving>=0?'moveTo':tool==='recycle'?'moveHint':tool+'Hint');
+  $('apply').textContent=t(moving===selected&&moving>=0?'cancel':lifting()||moving>=0?'lift':'apply');
   const [x,y]=E.xy(state,selected);
   $('selection').textContent=selected<0?'':t('selected',{x:x+1,y:y+1,type:t(tileType(state.cells[selected]))});
   $('apply').disabled=state.won||(tool!=='leave'&&selected<0);
-  $('undo').disabled=!history.length||state.won;
-  const key=!storageOK?'savedOff':state.won?'finished':e.ready?'ready':notice;
-  $('message').textContent=key===tool+'Hint'?'':t(key);
+  $('undo').disabled=(!history.length&&moving<0)||state.won;
+  const key=!storageOK?'savedOff':moving>=0?notice:state.won?'finished':e.ready?'ready':notice;
+  $('message').textContent=key===tool+'Hint'||key==='moveHint'||key==='moveTo'?'':t(key);
   $('message').className=key==='ready'?'ready':['savedOff','terrain','occupied','budget','dirty','dry','noMachine','invalid','notReady'].includes(key)?'warning':'';
   document.title=t('title');
   fit();
 }
 function inspect(){
-  notice=tool==='leave'?'notReady':selected<0?'select':E.check(state,tool,selected)||tool+'Hint';
+  notice=moving>=0?(moving===selected?'select':E.transplant(state,moving,selected).error||'recycleHint'):lifting()?state.credit<1?'budget':'moveHint':tool==='leave'?'notReady':selected<0?'select':E.check(state,tool,selected)||tool+'Hint';
   draw();
 }
-function commit(){if(paused||state.won)return;const result=tool==='leave'?E.evacuate(state):E.act(state,tool,selected);if(result.error){notice=result.error;draw();return;}push(result.state);notice='placed';if(state.won){if(!completed.includes(state.level))completed.push(state.level);save();draw();win();}else draw(selected);}
-function undo(){if(paused||state.won||!history.length)return;state=history.pop();notice='undone';save();draw();}
+function commit(){
+ if(paused||state.won)return;
+ if(lifting()){
+   if(!state.credit){notice='budget';draw();return;}
+   moving=selected;inspect();return;
+ }
+ if(moving>=0&&moving===selected){moving=-1;inspect();return;}
+ const result=moving>=0?E.transplant(state,moving,selected):tool==='leave'?E.evacuate(state):E.act(state,tool,selected);if(result.error){notice=result.error;draw();return;}moving=-1;push(result.state);notice='placed';if(state.won){if(!completed.includes(state.level))completed.push(state.level);save();draw();win();}else draw(selected);}
+function undo(){if(paused||state.won)return;if(moving>=0){moving=-1;inspect();return;}if(!history.length)return;state=history.pop();notice='undone';save();draw();}
 function close(){if($('modal').open)$('modal').close();paused=false;modalKind='';$('board').focus({preventScroll:true});}
 function open(kind,title,build,actions=[]){paused=true;modalKind=kind;$('modal').dataset.kind=kind;$('modal').scrollTop=0;$('modalTitle').textContent=t(title);$('modalBody').replaceChildren();$('modalActions').replaceChildren();build($('modalBody'));for(const [label,fn]of actions){const b=document.createElement('button');b.textContent=t(label);b.onclick=fn;$('modalActions').append(b);}if(!$('modal').open)$('modal').showModal();}
 function paragraph(container,key,values,cls){const p=document.createElement('p');p.textContent=t(key,values);if(cls)p.className=cls;container.append(p);}
@@ -138,6 +155,7 @@ function help(){
       paragraph(row,key);
       body.append(row);
     }
+    paragraph(body,'moveHint');paragraph(body,'moveTo');
     paragraph(body,'keys',{},'muted');
   },[['resume',close]]);
 }
@@ -154,7 +172,7 @@ function habitats(){
     paragraph(body,'rules4',{},'muted');
   },[['resume',close]]);
 }
-function start(level){state=E.create(level);history=[];selected=-1;tool='purify';notice='select';save();close();draw();}
+function start(level){moving=-1;state=E.create(level);history=[];selected=-1;tool='purify';notice='select';save();close();draw();}
 // Tiny survey drawings use the same shorelines and stones as each playable map.
 function survey(rows){
   const ns='http://www.w3.org/2000/svg';
@@ -181,8 +199,8 @@ function win(){
 }
 function pause(){if($('modal').open)return;open('pause','paused',b=>{b.innerHTML=icon('journal');paragraph(b,'intro');},[['resume',close]]);}
 function restart(){open('restart','restart',b=>paragraph(b,'retryAsk'),[['cancel',close],['confirm',()=>start(state.level)]]);}
-function bind(){ $('toolbar').onclick=ev=>{const b=ev.target.closest('[data-tool]');if(!b||paused)return;tool=b.dataset.tool;inspect();};$('board').onclick=ev=>{const cell=ev.target.closest('[data-tile]');if(!cell||paused)return;selected=Number(cell.dataset.tile);inspect();$('board').focus({preventScroll:true});};$('apply').onclick=commit;$('undo').onclick=undo;$('restart').onclick=restart;$('help').onclick=help;$('habitat').onclick=habitats;$('pause').onclick=pause;$('mapName').onclick=atlas;$('close').onclick=close;$('modal').addEventListener('cancel',ev=>{ev.preventDefault();close();});
- document.addEventListener('keydown',ev=>{if(paused||ev.altKey||((ev.metaKey||ev.ctrlKey)&&(ev.shiftKey||ev.key.toLowerCase()!=='z')))return;if(ev.key==='Escape'){ev.preventDefault();pause();return;}if(ev.target.tagName==='BUTTON'||ev.target.tagName==='A'){if(ev.key==='Enter'||ev.key===' ')return;}const n=Number(ev.key);if(n>=1&&n<=7){tool=toolsList[n-1];inspect();return;}if(ev.key.toLowerCase()==='z'){ev.preventDefault();undo();return;}if(ev.key==='Enter'){ev.preventDefault();if(!ev.repeat)commit();return;}if(ev.key.startsWith('Arrow')){ev.preventDefault();const m=E.maps[state.level],w=m.rows[0].length;if(selected<0)selected=0;else{const [x,y]=E.xy(state,selected),nx=Math.max(0,Math.min(w-1,x+(ev.key==='ArrowRight'?1:ev.key==='ArrowLeft'?-1:0))),ny=Math.max(0,Math.min(m.rows.length-1,y+(ev.key==='ArrowDown'?1:ev.key==='ArrowUp'?-1:0)));selected=ny*w+nx;}inspect();$('board').focus({preventScroll:true});}});
+function bind(){ $('toolbar').onclick=ev=>{const b=ev.target.closest('[data-tool]');if(!b||paused)return;moving=-1;tool=b.dataset.tool;inspect();};$('board').onclick=ev=>{const cell=ev.target.closest('[data-tile]');if(!cell||paused)return;selected=Number(cell.dataset.tile);inspect();$('board').focus({preventScroll:true});};$('apply').onclick=commit;$('undo').onclick=undo;$('restart').onclick=restart;$('help').onclick=help;$('habitat').onclick=habitats;$('pause').onclick=pause;$('mapName').onclick=atlas;$('close').onclick=close;$('modal').addEventListener('cancel',ev=>{ev.preventDefault();close();});
+ document.addEventListener('keydown',ev=>{if(paused||ev.altKey||((ev.metaKey||ev.ctrlKey)&&(ev.shiftKey||ev.key.toLowerCase()!=='z')))return;if(ev.key==='Escape'){ev.preventDefault();pause();return;}if(ev.target.tagName==='BUTTON'||ev.target.tagName==='A'){if(ev.key==='Enter'||ev.key===' ')return;}const n=Number(ev.key);if(n>=1&&n<=7){moving=-1;tool=toolsList[n-1];inspect();return;}if(ev.key.toLowerCase()==='z'){ev.preventDefault();undo();return;}if(ev.key==='Enter'){ev.preventDefault();if(!ev.repeat)commit();return;}if(ev.key.startsWith('Arrow')){ev.preventDefault();const m=E.maps[state.level],w=m.rows[0].length;if(selected<0)selected=0;else{const [x,y]=E.xy(state,selected),nx=Math.max(0,Math.min(w-1,x+(ev.key==='ArrowRight'?1:ev.key==='ArrowLeft'?-1:0))),ny=Math.max(0,Math.min(m.rows.length-1,y+(ev.key==='ArrowDown'?1:ev.key==='ArrowUp'?-1:0)));selected=ny*w+nx;}inspect();$('board').focus({preventScroll:true});}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});window.addEventListener('blur',pause);window.addEventListener('boopland:languagechange',()=>{draw();if(modalKind==='welcome')welcome();else if(modalKind==='help')help();else if(modalKind==='habitat')habitats();else if(modalKind==='maps')atlas();else if(modalKind==='win')win();else if(modalKind==='restart')restart();else if(modalKind){close();pause();}});if(!CSS.supports('width','1cqh'))new ResizeObserver(fit).observe($('board').parentElement);
 }
 bind();draw();if(first)welcome();else if(state.won)win();

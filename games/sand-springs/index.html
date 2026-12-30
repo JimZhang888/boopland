@@ -9,14 +9,14 @@
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="game.css?v=0311ea9e4f77">
   <script src="../../i18n.js?v=e0f0a0ef4720"></script>
-  <script defer src="words.js?v=d2df6872058f"></script>
+  <script defer src="words.js?v=d2235cc9bde8"></script>
   <script defer src="levels.js"></script>
-  <script defer src="water.js"></script>
+  <script defer src="water.js?v=6161623cdc16"></script>
   <script defer src="paint.js"></script>
   <script defer src="flora.js"></script>
-  <script defer src="game.js?v=642a52c10da2"></script>
+  <script defer src="game.js?v=c080d87a075d"></script>
   <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
     <symbol id="tiles" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
@@ -39,7 +39,7 @@
     </header>
     <section id="stage"><canvas width="840" height="1080" tabindex="0" data-i18n-label="dig" data-drag-input="pointer"></canvas></section>
     <aside>
-      <div id="status" role="status"></div>
+      <div class="flow"><button id="weir" data-i18n-title="gateInfo"></button><div id="status" role="status"></div></div>
       <div class="tools">
         <button id="hint" data-i18n-label="hint" data-i18n-title="hint"><svg><use href="#bulb"/></svg></button>
         <button id="undo" data-i18n-label="undo" data-i18n-title="undo"><svg><use href="#undoIcon"/></svg></button>
@@ -54,6 +54,7 @@
     <div id="map"></div>
     <div id="manual">
       <p><svg><use href="#rain"/></svg><span data-i18n="rule"></span></p>
+      <p><b>↕</b><span data-i18n="gateInfo"></span></p>
       <p><b>★</b><span data-i18n="bonus"></span></p>
       <p><svg><use href="#rewind"/></svg><span data-i18n="rerun"></span></p>
       <p><svg><use href="#bulb"/></svg><span data-i18n="assist"></span></p>

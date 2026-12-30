@@ -102,6 +102,7 @@
     const r = s.outcome;
     if (r?.reason === 'bust') return t('busted',{name:t(k),n:r.lost}) + (r.earned ? ' · '+t('floor')+' +'+r.earned : '');
     if (r) return t(r.reason === 'empty' ? 'emptied':'banked',{n:r.earned});
+    if (s.moves.at(-1)==='bury') return t('bury')+' · '+t(s.bottom);
     if (!k) return t(s.special ? 'repeatTrap' : 'ready');
     if (s.moves.at(-1)==='seal') return t('seal')+' −2 · '+t('floor')+' '+s.floor;
     if (s.gain) return t('found',{name:t(k),n:s.gain});
@@ -124,6 +125,7 @@
       const row = s.rounds.at(-1);
       if (s.special) token((row.mark?'✓ ':'')+t('you')+' +'+row.earned+'   /   '+t('fox')+' +'+row.rival.earned);
     } else {
+      if (s.moves.at(-1)==='dig') token(t('dig'),s.drawn.at(-1));
       if (s.mult>1) token('×'+s.mult,'lamp');
       if (s.guard) token('✓','feather');
       if (s.floor) token(t('floor')+' '+s.floor);
@@ -131,7 +133,7 @@
         const pill = token(t('top'),s.top[0],E.busts(s,s.top[0]));
         if (s.top[1]) pill.append(picture(s.top[1]));
       }
-      if (s.bottom) token(t('bottom'),s.bottom);
+      if (s.bottom) token(t('bottom')+' ↑',s.bottom,E.busts(s,s.bottom));
     }
     if (!box.childElementCount) token('#'+s.seed).className='seed';
   }
@@ -174,7 +176,8 @@
     $('notice').textContent = feedback(s,k);
     effects(s);
     $('kit').hidden = !s.special && !reason;
-    $('kit').textContent = reason ? t('journal') : t('kit')+' · '+s.energy;
+    $('kit').textContent = reason ? t('journal') : t('kit')+' · '+s.energy+(s.bottom?' ↑':'');
+    $('kit').setAttribute('aria-label',$('kit').textContent+(s.bottom&&!reason?' · '+t('dig')+' · '+t(s.bottom):''));
     $('bank').hidden = !!reason;
     $('bank').classList.toggle('qualified',s.ready);
     $('bank').title = s.ready ? t('readyMark') : t('bank');
@@ -229,6 +232,7 @@
       add(t('kit'),'h3');
       add(t('supply'));
       add(t('scout')+' · '+t('scoutRule'));
+      add(t('digRule'));
       add(t('seal')+' · '+t('sealRule'));
     }
     add(t('forecast'));
@@ -237,6 +241,7 @@
   function forecast(s) {
     add(t('risk')+'  '+s.danger+'/'+s.pool+' = '+pct(s.risk),'b');
     add(t('forecast'));
+    if(s.special)add(t('digRule'));
     add(t('delta'),'h3');
     add((s.delta>0?'+':'')+s.delta.toLocaleString(BooplandI18n.language,{maximumFractionDigits:2}));
     for (const [k,n] of Object.entries(s.remaining)) {
@@ -250,6 +255,15 @@
       button(t('bury'),()=>act('bury'),body,'bury');
       button(t('keep'),()=>guide.close(),body,'keep');
     }
+    if(s.bottom) {
+      const danger=E.busts(s,s.bottom);
+      const gain=E.catalogue[s.bottom].points*s.mult;
+      const result=danger?' !! −'+(s.pot-s.floor):gain?' +'+gain:'';
+      tile(s.bottom,t(s.bottom)+result);
+      const take=button(t('dig')+' · '+t(s.bottom)+result,()=>act('dig'),body,'dig');
+      take.className=danger?'alert':'primary';
+    }
+    add(t('digRule'));
     const scout=button(t('scout')+'  −1',()=>act('scout'),body,'scout');
     scout.disabled=!s.energy || s.scouted || s.left<2;
     add(t('scoutRule'));
@@ -285,6 +299,7 @@
         let depth=0;
         for(const m of row.moves) {
           if(m==='flip') depth++;
+          else if(m==='dig') notes.push(t(m)+' @'+(++depth));
           else notes.push(t(m)+' @'+depth);
         }
         box.append(node('small',notes.join(' · ')));
@@ -394,7 +409,7 @@
       return;
     }
     guide.close();
-    if(move==='flip'&&!s.complete) {
+    if((move==='flip'||move==='dig')&&!s.complete) {
       animate($('card'),'flipping');
       animate($('trail').children[s.drawn.length-1],'pop');
     }

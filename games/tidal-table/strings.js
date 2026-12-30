@@ -3,6 +3,9 @@
   const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
   const dictionaries=Object.fromEntries(languages.map(l=>[l,{}]));
   const rows=`
+duet|双菜轮供|Two specials|二品交代|두 메뉴|Duo du jour|Zwei Gerichte|Dos platos|Dois pratos|Hai món|İki yemek|Dua menu|雙菜輪供|Два блюда|Doppio menù
+oneDish|只卖招牌菜|One dish|一品だけ|한 메뉴|Un seul plat|Nur ein Gericht|Un plato|Um prato|Một món|Tek yemek|Satu menu|只賣招牌菜|Одно блюдо|Un piatto
+switchDish|选一道搭配菜。两道轮流出餐，一道做不了就换另一道。|Choose a second dish. Alternate orders and switch when one runs out.|もう一品選んで交互に出す。片方が作れない時はもう片方を出す。|한 가지 더 골라 번갈아 내요. 한쪽이 떨어지면 다른 요리를 내요.|Choisis un second plat. Alterne-les et sers l’autre si l’un manque.|Wähle ein zweites Gericht. Abwechselnd servieren, bei Engpässen wechseln.|Elige otro plato. Altérnalos y sirve el otro si se agota uno.|Escolha outro prato. Alterne e sirva o outro se um acabar.|Chọn món thứ hai. Phục vụ xen kẽ, hết một món thì đổi món còn lại.|İkinci yemeği seç. Sırayla sun, biri biterse diğerini ver.|Pilih masakan kedua. Sajikan bergantian, ganti jika salah satu habis.|選一道搭配菜。兩道輪流出餐，一道做不了就換另一道。|Выбери второе блюдо. Чередуй их, пока одно не кончится, затем подавай другое.|Scegli un altro piatto. Alternali e passa all’altro quando uno finisce.
 title|潮汐小馆|Tide & Table|潮風食堂|밀물 식당|La Table des marées|Gezeitenküche|Mesa de mareas|Mesa da Maré|Quán thủy triều|Gelgit lokantası|Kedai Pasang Surut|潮汐小館|Таверна у моря|Bistrot delle maree
 statusLabel|经营状态|Café status|経営状況|경영 상태|État du café|Café-Status|Estado del café|Estado do café|Tình hình quán|İşletme durumu|Status kedai|經營狀態|Состояние таверны|Stato del bistrot
 shortTitle|潮汐小馆|Tide & Table|潮風食堂|밀물 식당|Les marées|Gezeiten|Las mareas|A Maré|Quán thủy triều|Gelgit lokantası|Kedai Pasang Surut|潮汐小館|Таверна у моря|Bistrot delle maree

@@ -193,5 +193,5 @@
       stream.firstChild.setAttribute('d', `M${center} ${start}Q${center + direction * 3 * scale} ${b.top} ${center} ${end}`);
     };
   }
-  window.WaterArt = { bottleArt, colors, pourFrame };
+  window.WaterArt = { bottleArt, colors, marks, pourFrame };
 })();

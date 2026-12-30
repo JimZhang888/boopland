@@ -210,3 +210,6 @@ footer button{flex:auto;padding-inline:10px}
   .story~.totals{padding-top:5px}
   #content .story{padding-block:4px}
 }
+#note[data-step="3"] #strokes{flex:1;min-width:0;gap:3px}
+#controls [data-do=weave]{color:#81442d;background:#f9e4b4;font-size:14px;min-height:44px}
+#controls [data-do=weave][aria-pressed=true]{color:#2f5639;background:#e4efd3}

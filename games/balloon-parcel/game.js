@@ -59,6 +59,7 @@ function tip(){
     if(i>=12&&i<15)return 'warm';
     return 'air';
   }
+  if(s.boost>0)return 'gust';
   if(s.time>3600)return 'time';
   if(s.x>l.x-l.w*.9 && l.goal-s.y<65 && s.vy>l.cargo.soft)return 'brake';
   if(s.n<4&&s.vy> -20&&l.roofs.some(([x,y,w])=>s.x<x+w/2 && x-s.x<w/2+90 && s.y+Math.max(0,s.vy*.65)>y-6))return 'raise';
@@ -73,6 +74,11 @@ function tip(){
 function status(){
   const text=t(tip(),{v:Math.ceil(40-s.time*A.dt)});
   if($('#hint').textContent!==text)$('#hint').textContent=text;
+  for(const id of ['#east','#west']){
+    const b=$(id),dots='●'.repeat(s.jets)+'○'.repeat(2-s.jets);
+    if(b.dataset.pips!==dots)b.dataset.pips=dots;
+    b.disabled=!live||!s.jets||s.boost>0||!!s.result;
+  }
   const v=Math.ceil(Math.abs(s.vy)-1e-7);
   const warning=s.vy>s.l.cargo.soft;
   $('#speed').classList.toggle('warn',warning);
@@ -152,7 +158,7 @@ function panel(name){
       if(i===0||i===3)pic(row,img);else node(row,'b').innerHTML=img;
       node(row,'span',t('rule'+(i+1),{v:l.cargo.hard}));
     }
-    node(content,'p',t('keys'));
+    node(content,'p',t('keys'));node(content,'p',t('gust'));
     action('play',close,true);
   }else{
     pic(content,l.cargo.name,'hero');
@@ -213,6 +219,11 @@ function pause(){if(!mode&&ready&&!s.result)panel('pause');}
 $('#pause').onclick=pause;
 $('#help').onclick=()=>{if(!s.result)panel('help')};
 $('#orders').onclick=()=>{if(!s.result)orders()};
+function jet(d){
+  if(live&&!mode&&A.puff(s,d)){status();draw()}
+}
+$('#west').onclick=()=>jet(-1);
+$('#east').onclick=()=>jet(1);
 $('#reset').onclick=reset;
 $('#close').onclick=close;
 dialog.oncancel=e=>{e.preventDefault();if(!s.result||prevMode)close()};
@@ -224,6 +235,7 @@ window.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||mode||!ready)return;
   const d=['ArrowUp','w','W','+','='].includes(e.key)?1:['ArrowDown','s','S','-'].includes(e.key)?-1:0;
   if(d){e.preventDefault();if(!e.repeat)fly(d);}
+  else if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();if(!e.repeat)jet(e.key==='ArrowLeft'?-1:1)}
   else if(e.key==='Escape'){e.preventDefault();pause();}
   else if(e.key.toLowerCase()==='r'&&!e.repeat)reset();
 });

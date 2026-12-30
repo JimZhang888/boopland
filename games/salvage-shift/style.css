@@ -199,3 +199,4 @@ summary{cursor:pointer;color:#526e53;padding:12px 0}
 }
 :root:is(:lang(ru), :lang(tr), :lang(fr)) :is(.heading strong, h1) { font-family: Georgia, serif; }
 :root:lang(vi) :is(.heading strong, h1) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+#pulse[aria-pressed=true]{background:#fed795;color:#65401c;border-color:#8d522b}

@@ -9,7 +9,9 @@ if(!window.BooplandProgress)return
 const storage=window.BooplandFeed?.storage ?? window.BooplandProgress()
 let data
 try{data=JSON.parse(storage.getItem(key))}catch{}
-const scores=levels.map(()=>null)
+const scores=levels.map(()=>null),ringScores=Flight.loops.map(()=>null)
+let browsingRings=false,lastBase=Number.isInteger(data?.last)?data.last:0
+function records(){return level.ring?ringScores:scores}
 if(data?.scores)mergeProgress(JSON.stringify(data))
 function unlocked(){
   const i=scores.indexOf(null)
@@ -18,13 +20,15 @@ function unlocked(){
 let sound=data?.sound!==false, audio
 function mergeProgress(value){
   let other
-  try{other=JSON.parse(value)?.scores}catch{return}
-  if(!Array.isArray(other))return
-  scores.forEach((old,i)=>{
-    const row=other[i]
+  try{other=JSON.parse(value)}catch{return}
+  for(const [book,rows] of [[scores,other?.scores],[ringScores,other?.rings]]){
+    if(!Array.isArray(rows))continue
+    book.forEach((old,i)=>{
+    const row=rows[i]
     if(!row||![1,2,3].includes(row.stars)||!Number.isInteger(row.best)||row.best<=0)return
-    scores[i]={stars:Math.max(old?.stars||0,row.stars),best:Math.min(old?.best??Infinity,row.best)}
-  })
+    book[i]={stars:Math.max(old?.stars||0,row.stars),best:Math.min(old?.best??Infinity,row.best)}
+    })
+  }
 }
 if (!window.BooplandFeed) window.addEventListener('storage',e=>{
   if(e.key===key){mergeProgress(e.newValue);if(panel==='levels')modal()}
@@ -32,7 +36,9 @@ if (!window.BooplandFeed) window.addEventListener('storage',e=>{
 function save(setting){
   try{
     mergeProgress(storage.getItem(key))
-    storage.setItem(key,JSON.stringify({scores,sound,last:level.i}),setting)
+    if(!level.ring)lastBase=level.i
+    const route=level.ring?level.i:undefined
+    storage.setItem(key,JSON.stringify({scores,sound,last:clamp(lastBase,0,unlocked()),rings:ringScores,route}),setting)
   }catch{}
 }
 function wake(){
@@ -54,8 +60,8 @@ function ping(freq,to,len=.16,delay=0){
 }
 let level,animals,coins,clouds,effects,draw,mode,panel,previousPanel,elapsed,done,misses,bounces,won,endWait
 let width,height,left,top,sx,sy,unit,dpr,feet,clock=0,lastFrame=0,notice='',noticeUntil=0
-function begin(index){
-  level=levels[index]
+function begin(index,rings=!!level?.ring){
+  level=(rings?Flight.loops:levels)[index]
   animals=level.drops.map(([x,start,kind],i)=>({x,y:110,start,kind,i,vy:100,state:start?'waiting':'fall'}))
   coins=Flight.gold(level)
   effects=[];clouds=[];draw=null;mode='ready';panel=null
@@ -74,11 +80,12 @@ function hint(){
   }else if(mode==='playing'){
     id=animals.some(a=>a.state==='fall'&&a.failed)?'retry':level.motion?'move':level.wind?'gust':''
   }else id=''
+  if(level.ring&&(mode==='ready'||mode==='playing'&&!animals[0].hit))id=level.i>=8?'ringBank':'ringGuide'
   const message=notice||(id?t(id):'')
   if($('hint').textContent!==message)$('hint').textContent=message
 }
 function refresh(){
-  $('stage').textContent=String(level.i+1).padStart(2,'0')
+  $('stage').textContent=(level.ring?'◎':'')+String(level.i+1).padStart(2,'0')
   $('saved').textContent=done+'/'+animals.length
   $('picked').textContent=collected()+'/'+coins.length
   $('sound').title=$('sound').ariaLabel=t(sound?'off':'on')
@@ -86,7 +93,7 @@ function refresh(){
   hint();modal()
 }
 function show(name){
-  if(name==='levels')previousPanel=panel
+  if(name==='levels'){previousPanel=panel;browsingRings=!!level.ring}
   panel=name;draw=null;modal()
 }
 function close(){
@@ -116,21 +123,27 @@ function modal(){
   for(const id of ['right','map'])$(id).inert=!!panel
   if(!panel)return
   $('content').replaceChildren();document.querySelector('footer').replaceChildren()
-  $('heading').textContent=t(panel==='clear'&&level.i===23?'all':panel)
+  const final=level.i===records().length-1
+  $('heading').textContent=t(panel==='levels'&&browsingRings?'ringTitle':panel==='clear'&&final?'all':panel)
   const retry=()=>begin(level.i)
   if(panel==='levels'){
-    node('b',t('total',scores.reduce((a,v)=>a+(v?.stars||0),0)))
+    const progress=browsingRings?ringScores:scores
+    const n=progress.reduce((a,v)=>a+(v?.stars||0),0)
+    node('b',browsingRings?'★ '+n+' / 36':t('total',n))
     const grid=node('div',null,'grid')
-    levels.forEach((l,i)=>{
-      const el=node('button',i+1,i===level.i?'active':'',grid)
-      el.disabled=!window.BooplandFeed && i>unlocked()
-      const count=scores[i]?.stars||0
+    const pages=browsingRings?Flight.loops:levels
+    pages.forEach((l,i)=>{
+      const el=node('button',i+1,l===level?'active':'',grid)
+      el.disabled=!browsingRings&&!window.BooplandFeed && i>unlocked()
+      const count=progress[i]?.stars||0
       const mini=node('span','★'.repeat(count),'mini',el)
       node('span','★'.repeat(3-count),'dim',mini)
-      el.onclick=()=>begin(i)
+      el.onclick=()=>begin(i,browsingRings)
     })
+    button(browsingRings?'levels':'ringTitle',()=>{browsingRings=!browsingRings;modal()},'ringBook')
     button('resume',close,'primary')
   }else if(panel==='pause'){
+    if(level.ring)node('p',t('ringGuide'))
     node('p',t('tilt'));node('p',t('aim'));node('p',t('extra'))
     if(level.motion)node('p',t('move'))
     if(level.wind)node('p',t('gust'))
@@ -153,9 +166,9 @@ function modal(){
         node('span','★',ok?'gold':'gold dim',row)
         node('span',t(name),null,row);node('b',stat,null,row)
       }
-      node('small',t('best',scores[level.i].best))
+      node('small',t('best',records()[level.i].best))
       button('again',retry)
-      if(level.i<23)button('next',()=>begin(level.i+1),'primary')
+      if(!final)button('next',()=>begin(level.i+1),'primary')
       else button('levels',()=>show('levels'),'primary')
     }else{
       node('p',t('extra'));node('p',t('tilt'))
@@ -245,7 +258,7 @@ function meet(a,c){
 function launch(a,c,m){
   const f=shot(level,a.x,m.y,c.slope)
   // Small opening assist, with the same result for preview and collision.
-  if(level.i<2&&Math.abs(point(level,f,1).x-level.x)<100&&Math.abs(f.dx)<415)f.dx=level.x-a.x
+  if(!level.ring&&level.i<2&&Math.abs(point(level,f,1).x-level.x)<100&&Math.abs(f.dx)<415)f.dx=level.x-a.x
   return f
 }
 function burst(x,y,type,count){
@@ -257,8 +270,8 @@ function burst(x,y,type,count){
 function finish(success){
   won=success;mode='end';endWait=.72;draw=null;notice='';hint()
   if(success){
-    const prev=scores[level.i]
-    scores[level.i]={best:Math.min(prev?.best??Infinity,bounces),stars:Math.max(prev?.stars||0,earned())}
+    const prev=records()[level.i]
+    records()[level.i]={best:Math.min(prev?.best??Infinity,bounces),stars:Math.max(prev?.stars||0,earned())}
     save()
     ;[523,659,784,1046].forEach((f,i)=>ping(f,f,.28,i*.11))
   }
@@ -290,7 +303,7 @@ function tick(dt){
         if(a.y>640){
           misses++;ping(360,150,.29)
           if(misses>=3){finish(false);break}
-          a.x=l.drops[a.i][0];a.y=110;a.vy=100;a.start=elapsed+.45;a.state='waiting'
+          a.hit=false;a.x=l.drops[a.i][0];a.y=110;a.vy=100;a.start=elapsed+.45;a.state='waiting'
           announce(t('lost',3-misses))
         }
       }
@@ -299,13 +312,16 @@ function tick(dt){
       const progress=Math.min(1,a.age/a.f.duration)
       const pos=point(l,a.f,progress)
       a.x=pos.x;a.y=pos.y
+      if(l.ring&&a.f.kick&&!a.hit&&progress>=a.f.enter){
+        a.hit=true;burst(a.x,a.y,'glint',6);hint()
+      }
       for(const coin of coins){
         if(!coin.got&&Math.hypot((coin.x-a.x)*sx,(coin.y-a.y)*sy)<unit*44){
           coin.got=true;burst(coin.x,coin.y,'glint',7);ping(927,1160);refresh()
         }
       }
       if(progress===1){
-        if(Math.abs(a.x-home(l,elapsed))<=tolerance()){
+        if((!l.ring||a.hit)&&Math.abs(a.x-home(l,elapsed))<=tolerance()){
           done++;a.state='safe';burst(a.x,a.y,'heart',5);ping(784,932)
           refresh()
           if(done===animals.length){finish(true);break}
@@ -317,7 +333,7 @@ function tick(dt){
     }
   }
 }
-function tolerance(){return level.i<3?79:level.i<7?67:58}
+function tolerance(){return level.ring?56:level.i<3?79:level.i<7?67:58}
 
 const X=x=>left+x*sx,Y=y=>top+y*sy
 function size(){
@@ -444,7 +460,7 @@ function path(a,c,demo=false){
   const f=launch(a,c,m)
   const target=home(level,elapsed+m.wait+f.duration)
   const end=point(level,f,1)
-  const good=Math.abs(end.x-target)<=tolerance()
+  const good=(!level.ring||a.hit||f.kick)&&Math.abs(end.x-target)<=tolerance()
   const color=good?'#367973':'#b76643'
   const pos=progress=>{
     const q=point(level,f,progress)
@@ -508,7 +524,20 @@ function render(){
       Art(c,'animal:'+a.kind+':1:0',hx+d*u,hy-14*u+rise,.4*u,.07*Math.sin(time*3+i))
     }
   }
-  const demo=mode==='ready'&&l.i<2&&!draw
+  if(l.ring){
+    const active=animals[0].hit
+    const x=X(l.ring.x),y=Y(l.ring.y),w=42*sx,d=Math.sign(l.ring.push)
+    const accent=active?'#337768':'#b45738'
+    ring(x,y,w,15*u,'#fffae1',12*u)
+    ring(x,y,w,15*u,accent,7*u)
+    ring(x,y,w,15*u,'#ffcb58',3*u,[5*u,6*u])
+    for(const k of [1,2]){
+      const tip=x+d*(w+(10+12*k)*u)
+      chevron(tip,y,14*u,d===1?0:Math.PI,'#fff5dc',8*u)
+      chevron(tip,y,14*u,d===1?0:Math.PI,accent,4*u)
+    }
+  }
+  const demo=mode==='ready'&&l.i<(l.ring?1:2)&&!draw
   let example
   if(demo){
     const y=l.gold[0][2]
@@ -623,6 +652,7 @@ function frame(now){
   if(!scheduled)lastFrame=0
 }
 size()
-begin(window.BooplandFeed?.pick(levels.length) ?? (Number.isInteger(data?.last)?clamp(data.last,0,unlocked()):unlocked()))
+if(!window.BooplandFeed&&Number.isInteger(data?.route)&&Flight.loops[data.route])begin(data.route,true)
+else begin(window.BooplandFeed?.pick(levels.length) ?? (Number.isInteger(data?.last)?clamp(data.last,0,unlocked()):unlocked()))
 new ResizeObserver(()=>{size();render()}).observe(main)
 })()

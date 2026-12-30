@@ -2,6 +2,7 @@
   const keys = ["zh-CN","en","ja","ko","fr","de","es","pt-BR", "vi", "tr", "id", "zh-TW", "ru", "it"];
   const dict = Object.fromEntries(keys.map(k=>[k,{}]));
   const rows = [
+    ["shuttle","拖到另一轨可连跑两趟","Drag to another track for two trips.","別の線へドラッグして2往復","다른 선로로 끌어 두 번 운행","Glissez vers une voie pour 2 trajets.","Zum anderen Gleis ziehen für 2 Fahrten.","Arrastra a otra vía para dos viajes.","Arraste até outra via para duas viagens.","Kéo sang ray khác để chạy hai lượt.","İki sefer için başka hatta sürükle.","Seret ke jalur lain untuk dua perjalanan.","拖到另一軌可連跑兩趟","Ведите на другой путь для двух рейсов.","Trascina su un altro binario per due viaggi."],
     ["title","小小编组站","Little Rail Yard","小さな操車場","작은 조차장","Le petit triage","Kleiner Rangierhof","Patio de trenes","Pátio de trens", "Ga điều phối tàu", "Tren istasyonu", "Stasiun Langsir", "小小編組站", "Сортировочная станция", "Scalo ferroviario"],
     ["help","调车手册","How to shunt","遊び方","조작 방법","Comment jouer","So geht’s","Cómo jugar","Como jogar", "Cách dồn toa", "Manevra rehberi", "Panduan langsir", "調車手冊", "Как сортировать вагоны", "Guida alle manovre"],
     ["close","关闭","Close","閉じる","닫기","Fermer","Schließen","Cerrar","Fechar", "Đóng", "Kapat", "Tutup", "關閉", "Закрыть", "Chiudi"],

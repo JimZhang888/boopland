@@ -76,6 +76,7 @@ h1{line-height:1.13;margin:0;font-size:clamp(1.3rem,2vw,1.85rem);text-wrap:balan
 .stop.aim:before{background:#fffdf5;border:2px solid #bc7732;width:31px;height:31px;box-shadow:inset 0 0 0 3px #f3d692,0 1px #79472944}
 .peg{width:23px;height:23px;box-shadow:inset 0 -3px 0 #71391c36,0 1.5px 2px #44271442;border:1px solid #623d274a;background:radial-gradient(ellipse at 37% 24%,#fff8d529,transparent 55%),var(--c)}
 .peg:after{display:block;content:'';position:absolute;inset:6px 7px 8px;border-radius:100%;background:#fff4d7;opacity:.9}
+.stop.release:before{outline:3px solid #326a94;outline-offset:2px;background:#b7e1ec;border-color:#244d75;width:18px;height:18px}
 .stop.suggest:before{outline:3px solid #659369;outline-offset:3px}
 #actions{margin-top:18px;border-top:1px dashed #d5c7ae;padding-top:16px;gap:5px}
 #actions button{flex:1;font-size:.92rem;font-weight:550;line-height:1.1;padding:0 3px;min-height:46px;overflow-wrap:anywhere}

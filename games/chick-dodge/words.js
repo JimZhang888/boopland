@@ -1,5 +1,7 @@
 BooplandI18n.register('chick-dodge', {
   "zh-CN": {
+    "deflected": "拨开了！",
+    "wing": "迎球横划或按 ← → 拨开，不算接球",
     "threeStars": "不被砸中，接住至少 {n} 个沙包。",
     "statusPrimary": "接住",
     "statusSecondary": "投掷",
@@ -42,6 +44,8 @@ BooplandI18n.register('chick-dodge', {
     "rules": "投手会假瞄，也可能连续出手。看清红色投路线再追球，接够指定数量并坚持到最后。"
   },
   "en": {
+    "deflected": "Batted away!",
+    "wing": "Swipe or ← → at bag to bat, not catch",
     "threeStars": "Catch at least {n} bags without getting hit.",
     "statusPrimary": "Caught",
     "statusSecondary": "Throws",
@@ -84,6 +88,8 @@ BooplandI18n.register('chick-dodge', {
     "rules": "Throwers fake and may repeat. Follow the red line, reach your catch goal and survive."
   },
   "ja": {
+    "deflected": "はじいた！",
+    "wing": "球へ横払いか←→ではじく。捕球は別",
     "threeStars": "一度も当たらずに{n}個以上キャッチ。",
     "statusPrimary": "キャッチ",
     "statusSecondary": "投球",
@@ -126,6 +132,8 @@ BooplandI18n.register('chick-dodge', {
     "rules": "フェイントと連投に注意。赤い線を追い、目標数まで受けて生き残ろう。"
   },
   "ko": {
+    "deflected": "쳐냈어요!",
+    "wing": "공 쪽으로 쓸거나 ← → 로 쳐내요. 잡기는 별도",
     "threeStars": "맞지 않고 모래주머니를 {n}개 이상 받으세요.",
     "statusPrimary": "받은 공",
     "statusSecondary": "던지기",
@@ -168,6 +176,8 @@ BooplandI18n.register('chick-dodge', {
     "rules": "속임수와 연투에 주의해요. 빨간 선을 따라 목표 수만큼 받고 버티세요."
   },
   "fr": {
+    "deflected": "Dévié !",
+    "wing": "Glisse ou ← → vers le sac pour le dévier",
     "threeStars": "Attrape au moins {n} sacs sans te faire toucher.",
     "statusPrimary": "Attrapés",
     "statusSecondary": "Lancers",
@@ -210,6 +220,8 @@ BooplandI18n.register('chick-dodge', {
     "rules": "Feintes et lancers répétés. Suis le rouge, atteins ton objectif et survis."
   },
   "de": {
+    "deflected": "Abgewehrt!",
+    "wing": "Zum Sack wischen oder ← → zur Abwehr",
     "threeStars": "Fange mindestens {n} Säckchen, ohne getroffen zu werden.",
     "statusPrimary": "Gefangen",
     "statusSecondary": "Würfe",
@@ -252,6 +264,8 @@ BooplandI18n.register('chick-dodge', {
     "rules": "Finten und Wiederholungen. Achte auf Rot, erreiche das Fangziel und halte durch."
   },
   "es": {
+    "deflected": "¡Desviado!",
+    "wing": "Desliza o usa ← → para desviar sin atrapar",
     "threeStars": "Atrapa al menos {n} sacos sin que te golpeen.",
     "statusPrimary": "Atrapados",
     "statusSecondary": "Lanzamientos",
@@ -294,6 +308,8 @@ BooplandI18n.register('chick-dodge', {
     "rules": "Fintas y lanzamientos repetidos. Sigue la línea roja, cumple la meta y aguanta."
   },
   "pt-BR": {
+    "deflected": "Rebatido!",
+    "wing": "Deslize ou ← → na direção do saco para rebater",
     "threeStars": "Pegue pelo menos {n} saquinhos sem levar boladas.",
     "statusPrimary": "Pegos",
     "statusSecondary": "Arremessos",
@@ -336,6 +352,8 @@ BooplandI18n.register('chick-dodge', {
     "rules": "Fintas e repetições. Siga a linha vermelha, cumpra a meta e aguente."
   },
   "vi": {
+    "deflected": "Đã gạt ra!",
+    "wing": "Vuốt hoặc ← → về phía túi để gạt, không bắt",
     "threeStars": "Bắt ít nhất {n} túi cát mà không bị ném trúng.",
     "statusPrimary": "Bắt được",
     "statusSecondary": "Lượt ném",
@@ -378,6 +396,8 @@ BooplandI18n.register('chick-dodge', {
     "rules": "Đối thủ có thể giả vờ nhắm hoặc ném liên tiếp. Chờ thấy đường ném màu đỏ rồi mới đuổi theo. Đón đủ số túi và trụ đến cuối."
   },
   "tr": {
+    "deflected": "Savurdun!",
+    "wing": "Torbaya kaydır veya ← → ile savuştur",
     "threeStars": "Vurulmadan en az {n} torba yakala.",
     "statusPrimary": "Yakalanan",
     "statusSecondary": "Atışlar",
@@ -420,6 +440,8 @@ BooplandI18n.register('chick-dodge', {
     "rules": "Atıcı yanıltabilir ya da peş peşe atabilir. Kırmızı atış çizgisini görmeden peşine düşme. Yeterince torba yakala ve sonuna kadar dayan."
   },
   "id": {
+    "deflected": "Ditepis!",
+    "wing": "Usap ke arah bola atau ← → untuk menepis",
     "threeStars": "Tangkap setidaknya {n} kantong tanpa terkena lemparan.",
     "statusPrimary": "Tertangkap",
     "statusSecondary": "Lemparan",
@@ -462,6 +484,8 @@ BooplandI18n.register('chick-dodge', {
     "rules": "Pelempar bisa mengecoh atau melempar bertubi-tubi. Tunggu garis merah terlihat sebelum mengejar. Tangkap sesuai target dan bertahan hingga akhir."
   },
   "zh-TW": {
+    "deflected": "撥開了！",
+    "wing": "迎球橫劃或按 ← → 撥開，不算接球",
     "threeStars": "不被砸中，接住至少 {n} 個沙包。",
     "statusPrimary": "接住",
     "statusSecondary": "投擲",
@@ -504,6 +528,8 @@ BooplandI18n.register('chick-dodge', {
     "rules": "投手會假瞄，也可能連續出手。看清紅色投路線再追球，接夠指定數量並堅持到最後。"
   },
   "ru": {
+    "deflected": "Отбито!",
+    "wing": "Смахни к мячу или ← →, чтобы отбить",
     "threeStars": "Поймай хотя бы {n} мешочков, не получив ни удара.",
     "statusPrimary": "Поймано",
     "statusSecondary": "Броски",
@@ -546,6 +572,8 @@ BooplandI18n.register('chick-dodge', {
     "rules": "Соперник может сделать обманное движение или бросить несколько раз подряд. Ориентируйся по красной линии. Поймай нужное число мешочков и продержись до конца."
   },
   "it": {
+    "deflected": "Respinto!",
+    "wing": "Scorri o usa ← → verso il sacco per deviare",
     "threeStars": "Prendi almeno {n} sacchetti senza farti colpire.",
     "statusPrimary": "Prese",
     "statusSecondary": "Lanci",

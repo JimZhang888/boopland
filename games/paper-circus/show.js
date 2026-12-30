@@ -61,6 +61,7 @@ class Show {
     this.air=this.y=0;
     this.held=this.long=this.flying=false;
     this.flipTime=null;
+    this.trim=null;
     this.status='play';
     if(this.kind===2)delete this.next.landed;
     this.time=this.kind>=2?0:this.next.at-(this.index||this.lives!==3?1.87:2.55);
@@ -103,11 +104,23 @@ class Show {
     this.flipTime=null;
     this.signal('jump');
   }
+  // A single air step alters horizontal velocity, never the current position.
+  // Early corrections travel farther because the remaining airtime is longer.
+  get arcTime(){return Math.min(1,(this.time-this.jumpTime)/.76)}
+  ballPosition(f){
+    return this.from+this.span*f+(this.trim?this.trim.force*Math.max(0,f-this.trim.at):0);
+  }
+  adjust(low){
+    if(this.kind!==2||!this.flying||this.trim||this.arcTime>.86||this.status!=='play')return false;
+    this.trim={at:this.arcTime,force:low?-72:72};
+    return true;
+  }
   press(low=false){
     if(this.status!=='play')return;
     if(this.kind===3)this.trapeze();
     else if(this.kind===2){
-      if(!this.flying&&this.hold===null)this.hold=this.age;
+      if(this.flying)this.adjust(low);
+      else if(!low&&this.hold===null)this.hold=this.age;
     }else if(low&&this.kind===1){
       if(this.duckTime===null)this.duckTime=this.time;
     }else if(!low){
@@ -123,8 +136,9 @@ class Show {
   release(low=false){
     if(low)this.duckTime=null;
     else this.held=false;
-    if(this.kind===2&&this.hold!==null&&this.status==='play'){
+    if(!low&&this.kind===2&&this.hold!==null&&this.status==='play'){
       this.next.landed=this.ballX(this.index);
+      this.trim=null;
       this.span=this.aim;this.from=this.x;this.flying=true;
       this.jumpTime=this.time;this.hold=null;
       this.signal('jump');
@@ -182,8 +196,8 @@ class Show {
     }
     if(this.kind===2){
       if(!this.flying)return;
-      const f=Math.min(1,(this.time-this.jumpTime)/.76);
-      this.x=this.from+this.span*f;
+      const f=this.arcTime;
+      this.x=this.ballPosition(f);
       this.air=4*f*(1-f);this.y=this.air*118;
       if(f<1)return;
       this.flying=false;

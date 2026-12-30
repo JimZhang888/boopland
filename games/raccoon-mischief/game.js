@@ -18,7 +18,17 @@ function clearToast(){
  notice=null;
  $('toast').classList.remove('show');
 }
-function open(type){playing=false;drag=null;joyId=null;keys.clear();joy={x:0,y:0};$('joystick').firstElementChild.style.transform='';panelType=type;lastFocus=document.activeElement;renderPanel();if(!modal.open)modal.showModal();$('panel').focus({preventScroll:true});}
+let aiming=null,throwId=null,swallowCall=false;
+function stopAim(){aiming=null;art.aim=null;throwId=null;}
+function aim(point){
+  aiming=point;
+  art.aim=world.pebble(point.x,point.y)||{...point,invalid:true};
+}
+function releasePebble(){
+  if(playing&&aiming)world.toss(aiming.x,aiming.y);
+  stopAim();refresh();
+}
+function open(type){playing=false;stopAim();drag=null;joyId=null;keys.clear();joy={x:0,y:0};$('joystick').firstElementChild.style.transform='';panelType=type;lastFocus=document.activeElement;renderPanel();if(!modal.open)modal.showModal();$('panel').focus({preventScroll:true});}
 function refreshStory(){
  if(!storageOK||daily())return;
  try{if(!book.canCheckpoint(key)){
@@ -28,7 +38,7 @@ function refreshStory(){
 function close(){refreshStory();modal.close();playing=true;schedule();last=performance.now();canvas.focus({preventScroll:true});if(!world.s.started){world.s.started=true;toast(()=>t('first'));if(!storageOK)toast(()=>t('storage'))}save()}
 function renderPanel(){const p=$('panel');p.dataset.type=panelType;p.replaceChildren();p.scrollTop=0;const nav=$('dialog-nav'),back=el('a',BooplandI18n.t('common.back'));back.href=BooplandI18n.withLanguage('../../games.html');nav.replaceChildren(back);
 if(['daily','find','notes','help'].includes(panelType))nav.append(button('close',close));
-if(panelType==='intro'){p.append(el('div','', 'intro-art'),el('div',t('subtitle'),'kicker'),el('h2',t('title')),el('p',t('introPlus')));const rules=el('div',null,'rules');for(const k of ['rule1','rule2','rule4'])rules.append(el('div',t(k)));p.append(rules);const bs=el('div',null,'buttons');bs.append(button(world.s.started?'continue':'start',close,true),button('help',()=>open('help')),button('daily',()=>open('daily')));p.append(bs)}
+if(panelType==='intro'){p.append(el('div','', 'intro-art'),el('div',t('subtitle'),'kicker'),el('h2',t('title')),el('p',t('introPlus')));const rules=el('div',null,'rules');for(const k of ['rule1','rule2','rule4','lure'])rules.append(el('div',t(k)));p.append(rules);const bs=el('div',null,'buttons');bs.append(button(world.s.started?'continue':'start',close,true),button('help',()=>open('help')),button('daily',()=>open('daily')));p.append(bs)}
 else if(['notes','find','daily'].includes(panelType))notebook(p);
 else if(panelType==='medal'){
  const current=today.date===RaccoonEngine.daily().date;
@@ -37,7 +47,7 @@ else if(panelType==='medal'){
  const bs=el('div',null,'buttons');
  bs.append(button('retry',beginDaily,true),button('leave',leaveDaily));p.append(bs);
 }
-else if(panelType==='help'){p.append(el('h2',t('help')));const rules=el('div',null,'rules');for(let k=1;k<=6;k++)rules.append(el('div',t('rule'+k)));rules.append(el('div',t('guided')),el('div',t('story3')),el('div',t('story4')));p.append(rules);p.append(button('close',close,true))}
+else if(panelType==='help'){p.append(el('h2',t('help')));const rules=el('div',null,'rules');for(let k=1;k<=6;k++)rules.append(el('div',t('rule'+k)));rules.append(el('div',t('lure')),el('div',t('guided')),el('div',t('story3')),el('div',t('story4')));p.append(rules);p.append(button('close',close,true))}
 else if(panelType==='pause'){p.append(el('h2',t('pause')),el('p',t(daily()?'dailyInfo':'pauseText')),el('p',daily()?result(world.s):t(storageOK?'saved':'storage')));const bs=el('div',null,'buttons');bs.append(button('resume',close,true),button('help',()=>open('help')),button('reset',()=>open('reset')),daily()?button('leave',leaveDaily):button('new',()=>open('new')));p.append(bs)}
 else if(panelType==='reset'||panelType==='new'){p.append(el('h2',t(panelType==='reset'?'reset':'new')),el('p',t(panelType==='reset'?'resetAsk':'newAsk')));const bs=el('div',null,'buttons');bs.append(button('cancel',()=>open('pause')),button('yesReset',()=>{if(panelType==='reset')world.resetZone();else{setWorld(new RaccoonEngine.World());world.s.started=true}clearToast();save();close();refresh()},true));p.append(bs)}
 else if(panelType==='complete'||panelType==='finale'){p.append(art.picnic(),el('div','BOOPLAND · '+t('progress',{count:world.s.done.filter(Boolean).length}),'kicker'),el('h2',t('complete')),el('p',t('ending')));const bs=el('div',null,'buttons');bs.append(button('continue',close,true),button('notes',()=>open('notes')));p.append(bs)}
@@ -184,6 +194,7 @@ function refresh(){
  $('held').textContent=held?t('holding',{item:t(held.id)}):'';
  $('context').textContent=!held&&near?'◇ '+t(near.id):'';
  const a=world.station();
+ $('noise').title=t('lure');
  $('noise').textContent=world.noiseCooldown>0?t('noiseWait'):t('noiseReady')+(['press','dryer','launch','gallery'].includes(a)?' · '+t(a):'');
  if(modal.open)renderPanel();
 }
@@ -217,15 +228,55 @@ function schedule() {
 }
 function frame(now){
   scheduled = false;
-  let dt=Math.min(.05,(now-last)/1000||0);last=now;if(playing&&!document.hidden){let dx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0)+joy.x,dy=(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0)+joy.y;world.tick(dt,{x:dx,y:dy});art.moving=!!(dx||dy);handleEvents();uiTime+=dt;saveTime+=dt;toastTime-=dt;if(notice&&toastTime<=0)clearToast();if(uiTime>.12&&playing){refresh();uiTime=0}if(saveTime>2){save(true);saveTime=0}}if(playing||!art.base||art.zone!==world.s.zone)art.draw(world.s.time);if (playing) schedule();}
-$('action').onclick=()=>{if(playing){world.action();handleEvents();refresh()}};$('noise').onclick=()=>{if(playing){world.noise();handleEvents();refresh()}};$('pause').onclick=()=>{save(true);open('pause')};$('notes').onclick=openNotes;$('help').onclick=()=>open('help');document.querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>{world.travel(+b.dataset.zone);handleEvents();refresh();save()});
-canvas.addEventListener('pointerdown',e=>{if(!playing||drag)return;art.find=null;canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,id:e.pointerId,held:world.s.player.held};dragMoved=false});canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId||!playing)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>9){dragMoved=true;let p=art.point(e.clientX,e.clientY);world.go(p.x,p.y)}});canvas.addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId||!playing)return;let p=art.point(e.clientX,e.clientY);if(dragMoved){if(drag.held&&world.s.player.held){world.s.player.path=[];world.drop()}}else{let radius=Math.max(25,20/art.camera.scale);let i=world.s.items.filter(i=>i.zone===world.s.zone&&!i.carrier&&Math.hypot(i.x-p.x,i.y-p.y)<radius).sort((a,b)=>RaccoonEngine.dist(a,p)-RaccoonEngine.dist(b,p))[0];const carrying=world.s.player.held;
+  let dt=Math.min(.05,(now-last)/1000||0);last=now;if(playing&&!document.hidden){let dx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0)+joy.x,dy=(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0)+joy.y;world.tick(dt,{x:dx,y:dy});if(aiming)aim(aiming);art.moving=!!(dx||dy);handleEvents();uiTime+=dt;saveTime+=dt;toastTime-=dt;if(notice&&toastTime<=0)clearToast();if(uiTime>.12&&playing){refresh();uiTime=0}if(saveTime>2){save(true);saveTime=0}}if(playing||!art.base||art.zone!==world.s.zone)art.draw(world.s.time);if (playing) schedule();}
+$('action').onclick=()=>{if(playing){world.action();handleEvents();refresh()}};$('noise').onclick=e=>{if(swallowCall&&e.detail){swallowCall=false;return;}if(playing){stopAim();world.noise();handleEvents();refresh()}};$('pause').onclick=()=>{save(true);open('pause')};$('notes').onclick=openNotes;$('help').onclick=()=>open('help');document.querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>{stopAim();world.travel(+b.dataset.zone);handleEvents();refresh();save()});
+const call=$('noise');
+call.addEventListener('pointerdown',e=>{
+ if(!playing||drag||!e.isPrimary||e.button!==0)return;
+ swallowCall=false;stopAim();throwId=e.pointerId;call.setPointerCapture(throwId);
+});
+function pointPebble(e){
+ if(throwId!==e.pointerId||!playing)return;
+ const box=canvas.getBoundingClientRect();
+ if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom){aiming=art.aim=null;return;}
+ swallowCall=true;
+ aim(art.point(e.clientX,e.clientY));
+}
+call.addEventListener('pointermove',pointPebble);
+call.addEventListener('pointerup',e=>{
+ if(e.pointerId!==throwId)return;
+ // A quick flick may have no final move before pointerup.
+ pointPebble(e);
+ releasePebble();
+});
+for(const type of ['pointercancel','lostpointercapture'])call.addEventListener(type,e=>{
+ if(e.pointerId===throwId)stopAim();
+});
+canvas.addEventListener('pointerdown',e=>{if(!playing||drag||throwId!==null||!e.isPrimary||e.button!==0)return;stopAim();art.find=null;canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,id:e.pointerId,held:world.s.player.held};dragMoved=false});canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId||!playing)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>9){dragMoved=true;let p=art.point(e.clientX,e.clientY);world.go(p.x,p.y)}});canvas.addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId||!playing)return;let p=art.point(e.clientX,e.clientY);if(dragMoved){if(drag.held&&world.s.player.held){world.s.player.path=[];world.drop()}}else{let radius=Math.max(25,20/art.camera.scale);let i=world.s.items.filter(i=>i.zone===world.s.zone&&!i.carrier&&Math.hypot(i.x-p.x,i.y-p.y)<radius).sort((a,b)=>RaccoonEngine.dist(a,p)-RaccoonEngine.dist(b,p))[0];const carrying=world.s.player.held;
 const terrain=RaccoonEngine.ZONES[world.s.zone];
 const station=carrying&&terrain.spots.find(a=>Math.abs(a.x-p.x)<a.r+16&&p.y<a.y&&a.y-p.y<165&&terrain.obstacles.some(o=>p.x>=o.x&&p.x<=o.x+o.w&&p.y>=o.y-42&&p.y<o.y+o.h+18));
 const target=station||(!carrying&&i)||p;
 world.go(target.x,target.y,!carrying&&i?i.id:null)}drag=null;handleEvents();refresh()});canvas.addEventListener('pointercancel',()=>{drag=null;world.s.player.path=[]});
 const j=$('joystick');let joyId=null;function updateJoy(e){let r=j.getBoundingClientRect(),dx=e.clientX-r.x-r.width/2,dy=e.clientY-r.y-r.height/2,m=Math.hypot(dx,dy),scale=Math.min(1,28/Math.max(m,1));joy={x:dx*scale/28,y:dy*scale/28};j.firstElementChild.style.transform=`translate(${dx*scale}px,${dy*scale}px)`}j.onpointerdown=e=>{if(!playing)return;joyId=e.pointerId;j.setPointerCapture(e.pointerId);updateJoy(e)};j.onpointermove=e=>{if(e.pointerId===joyId)updateJoy(e)};j.onpointerup=j.onpointercancel=()=>{joyId=null;joy={x:0,y:0};j.firstElementChild.style.transform=''};
-window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(modal.open||!playing||e.ctrlKey||e.altKey||e.metaKey||k===' '&&e.target.closest?.('button,a'))return;if(['arrowup','arrowdown','arrowleft','arrowright',' ','e'].includes(k))e.preventDefault();keys.add(k);if(e.repeat)return;if(k==='e'){world.action();handleEvents();refresh()}if(k===' '){world.noise();handleEvents();refresh()}if(k==='escape'||k==='p'){e.preventDefault();open('pause');}if(k==='n')openNotes()});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();joy={x:0,y:0};if(playing){save(true);open('pause')}});document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden&&playing){save(true);open('pause')}});document.addEventListener('freeze',()=>{if(playing){save(true);open('pause')}});window.addEventListener('pagehide',()=>{if(world.s.started)save(true)});modal.addEventListener('cancel',e=>{e.preventDefault();if(panelType==='medal')leaveDaily();else close()});window.addEventListener('resize',()=>art.resize());new ResizeObserver(()=>art.resize()).observe($('stage'));window.addEventListener('boopland:languagechange',()=>{art.base=null;schedule();refresh();if(notice)$('toast').textContent=notice();if(modal.open)renderPanel()});
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(modal.open||!playing||e.ctrlKey||e.altKey||e.metaKey||k===' '&&e.target.closest?.('button,a'))return;if(k==='q'&&throwId===null){
+ e.preventDefault();if(e.repeat)return;
+ if(aiming)releasePebble();
+ else if(!world.noiseCooldown){
+   const p=world.s.player;keys.clear();
+   aim({x:p.x+185*Math.cos(p.angle),y:p.y+185*Math.sin(p.angle)});
+ }
+ return;
+}
+if(aiming){
+ if(k==='escape'){e.preventDefault();stopAim();return;}
+ const d={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]}[k];
+ if(d&&throwId===null){
+   e.preventDefault();
+   aim({x:Math.max(28,Math.min(872,aiming.x+d[0]*28)),y:Math.max(46,Math.min(632,aiming.y+d[1]*28))});
+   return;
+ }
+}
+if(['arrowup','arrowdown','arrowleft','arrowright',' ','e'].includes(k))e.preventDefault();keys.add(k);if(e.repeat)return;if(k==='e'){world.action();handleEvents();refresh()}if(k===' '){world.noise();handleEvents();refresh()}if(k==='escape'||k==='p'){e.preventDefault();open('pause');}if(k==='n')openNotes()});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();joy={x:0,y:0};if(playing){save(true);open('pause')}});document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden&&playing){save(true);open('pause')}});document.addEventListener('freeze',()=>{if(playing){save(true);open('pause')}});window.addEventListener('pagehide',()=>{if(world.s.started)save(true)});modal.addEventListener('cancel',e=>{e.preventDefault();if(panelType==='medal')leaveDaily();else close()});window.addEventListener('resize',()=>art.resize());new ResizeObserver(()=>art.resize()).observe($('stage'));window.addEventListener('boopland:languagechange',()=>{art.base=null;schedule();refresh();if(notice)$('toast').textContent=notice();if(modal.open)renderPanel()});
 // Read-only inspection for reproducible browser evidence; game actions still use normal UI.
 Object.defineProperty(window,'raccoonSnapshot',{value:()=>JSON.parse(world.serialize())});Object.defineProperty(window,'raccoonScreen',{value:()=>({...art.camera,width:art.w,height:art.h})});
 window.BooplandDay?.onChange(()=>{if(modal.open&&!daily()&&panelType==='daily')renderPanel()});

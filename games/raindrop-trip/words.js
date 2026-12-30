@@ -1,5 +1,6 @@
 (() => {
   const rows={
+    gate: "橙色水闸只能顺箭头进入|Enter orange gates only along the arrow|橙の水門は矢印の向きからだけ入れるよ|주황 수문은 화살표 방향으로만 진입|Portes orange, entrez dans le sens de la flèche|Orange Tore nur in Pfeilrichtung betreten|Entra en la esclusa naranja siguiendo la flecha|Entre na comporta laranja na direção da seta|Chỉ vào cổng cam theo chiều mũi tên|Turuncu kapıya yalnızca ok yönünde gir|Masuk gerbang jingga searah panah|橘色水閘只能順箭頭進入|В оранжевые ворота вход только по стрелке|Entra nel varco arancione solo nel verso della freccia",
     title:'雨滴旅行|Raindrop Trip|雨粒の旅|빗방울 여행|Voyage d’une goutte|Reise des Tropfens|Viaje de una gota|Viagem da gotinha|Hành trình giọt mưa|Yağmur damlası|Perjalanan Tetes Hujan|雨滴旅行|Путь капли|Viaggio di una goccia',
     help:'怎么玩|How to play|遊び方|게임 방법|Comment jouer|Spielhilfe|Cómo jugar|Como jogar|Cách chơi|Nasıl oynanır|Cara bermain|怎麼玩|Как играть|Come si gioca',
     pause:'暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausa|Tạm dừng|Duraklat|Jeda|暫停|Пауза|Pausa',

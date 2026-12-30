@@ -39,7 +39,9 @@ const rules = (() => {
   function cast(k, m, locks, twin) {
     const first = paint(k, m, locks);
     if (!twin) return first;
-    const mirror = twin === 1 ? 14 - m : m + 4 - 2 * (m % 5);
+    // On a tide lens the first vote sets the second axis before any recount.
+    const across = m + 4 - 2 * (m % 5);
+    const mirror = twin === 1 ? 14 - m : twin === 3 && first.grass < 5 ? 14 - across : across;
     if (m === mirror) return first;
     const second = paint(first.k, mirror, locks);
     return {

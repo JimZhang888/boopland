@@ -44,7 +44,10 @@
   }
   const stockButton = () => {
     const b = button(t('stock'), () => showDialog('stock'), 'stock', 'plain');
-    b.prepend(icon('stock'));
+    if(F.canBarter(state)){
+      b.textContent=t('stock')+' ⇄ '+t('barter');
+      b.title=t('tradeTip');
+    }else b.prepend(icon('stock'));
     return b;
   };
 
@@ -424,6 +427,36 @@
     state=mode==='fresh'?F.start():F.rewind(state,mode==='retry');
     resetDraft(); update();
   }
+  let offer=null,request=null;
+  function exchange(body,counts){
+    const set=(giving,i)=>{
+      if(giving){offer=i;if(request===i)request=null;}
+      else request=i;
+      drawDialog();
+      body.querySelector('[data-key="'+(giving?'give':'take')+i+'"]')?.focus({preventScroll:true});
+    };
+    const form=node('div','barter');
+    form.append(node('h3','',t('barter')+' · 2 ⇄ 1'),node('p','',t('tradeTip')));
+    for(const giving of [true,false]){
+      const row=node('div','exchange');
+      row.append(node('b','',giving?'−2':'+1'));
+      counts.forEach((n,i)=>{
+        const b=button('',()=>set(giving,i),(giving?'give':'take')+i,'stem');
+        b.append(botanical(i),node('small','',n));
+        b.disabled=giving?n<2:i===offer;
+        b.setAttribute('aria-pressed',String((giving?offer:request)===i));
+        b.title=flower(i);
+        b.setAttribute('aria-label',(giving?'−2':'+1')+' '+flower(i)+' · '+t('onHand',{n}));
+        row.append(b);
+      });
+      form.append(row);
+    }
+    const swap=button((offer===null?'?':flower(offer))+' ×2 → '+(request===null?'?':flower(request)),
+      ()=>{if(F.barter(state,offer,request)){$('dialog').close();update();}},'barter','primary');
+    swap.disabled=offer===null||request===null||offer===request;
+    form.append(swap);
+    body.append(form);
+  }
   function drawDialog() {
     $('dialogTitle').textContent=t(dialogMode);
     const body=$('dialogBody');
@@ -516,6 +549,7 @@
         break;
       case 'stock': {
         const counts=F.countStock(state);
+        if(F.canBarter(state))exchange(body,counts);
         F.flowers.forEach((kind,i)=>{
           const due=F.sum(state.stock.filter(l=>l.kind===i&&l.expires===state.day).map(l=>l.qty));
           const row=node('div','stockrow');
@@ -528,6 +562,7 @@
     }
   }
   function showDialog(mode) {
+    if(mode==='stock')offer=request=null;
     notify(''); dialogMode=mode; drawDialog();
     if (!$('dialog').open) $('dialog').showModal();
     else $('dismiss').focus();

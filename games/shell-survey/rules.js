@@ -50,6 +50,14 @@ const Rules = (() => {
     }
     return Array.from(bins, (n) => n || 0);
   }
+  // Counterfactual readings use the same public candidates as the histogram.
+  function forecast(w, choices, p, distance) {
+    const branch = choices.filter((a) => read(w, a, p) === distance);
+    if (!branch.length) return null;
+    const counts = [];
+    for (const a of branch) for (const i of a) counts[i] = (counts[i] || 0) + 1;
+    return { total: branch.length, counts };
+  }
   function advise({ w, h, rocks }, choices, probes, found) {
     let certain = fixed(choices);
     if (certain.length) return certain[0];
@@ -97,6 +105,6 @@ const Rules = (() => {
       changed,
     };
   }
-  return { levels, layouts, read, distribution, fixed, advise, replay };
+  return { levels, layouts, read, distribution, forecast, fixed, advise, replay };
 })();
 if (typeof module !== 'undefined') module.exports = Rules;

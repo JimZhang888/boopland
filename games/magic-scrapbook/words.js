@@ -90,5 +90,64 @@ Mergulhe a base da banana na água entre os traços.|Faça um teto entre a nuvem
   page("zh-TW", "\n萬能剪貼簿|選頁|玩法|剪貼畫布|復原|重來|順時針旋轉|縮小|放大|提示|新增紙片|收藏作品|再玩一次|下一頁|關閉|自由拼貼|收藏冊|檢視作品|移除\n圈住或直接拖走紙片，鬆手貼上|拖紙片移動，拉圓鈕旋轉和縮放|拖曳調整，試試另一張紙片|點 ＋ 挑一張紙片|再圈大一點，包住紙片|新解法，收進收藏冊啦！|過關啦！再試試別的擺法？|已收進收藏冊|儲存不可用，本次進度僅在當前頁面保留|最多 24 張紙片，可以復原或重來|已經收藏了 30 幅拼貼，移除一幅再收藏吧|新解法和自由拼貼會收在這裡。\n沿虛線圈住紙片，或直接拖走。剪口會露出下面的一層。鬆手貼上，也能先點紙片，再點落點。\n拉圓鈕能同時旋轉和縮放。用下方按鈕微調，復原可以退回上一步。試著搭穩橋面、擋住每滴雨，或為光線留路。\n點書本選頁或進入自由拼貼。用不同紙片過關會自動收藏新解法。自由拼貼時點愛心收藏作品。\n香蕉|荷葉|鉛筆|雲朵|煙囪|木板|月亮|星星|門|倉鼠\n給倉鼠一條小船|別讓倉鼠淋雨|把斷橋接起來|讓花苞曬到太陽|爬上高高的岸|點亮倉鼠的書|找到寶箱，照亮它|擋住吹斜的雨|踏過河心的小島|照亮牆兩邊的書|倉鼠要躲雨，花要曬太陽|搭一條上坡的長橋\n把香蕉肚子放進虛線裡的水面|在雲和耳朵之間撐開一片屋頂|兩端都要搭上河岸，綠色腳印會指路|把雲移到旁邊，讓每道光都落到花上|把長紙片轉成斜坡，兩端貼近岸邊|把月亮或星星掛到書的上方，靠近些|移開門，別擋住寶箱上方的光|順著雨絲往上找，試試把屋頂放大|分別從兩岸向小島搭坡，接縫別太高|牆會擋光，試試每邊掛一盞燈|讓開右邊的陽光，給左邊撐把傘|把兩段斜坡首尾相接，別留大臺階");
   page("ru", "\nВолшебный альбом|Страницы|Как играть|Холст для коллажа|Отмена|Сброс|Вращение по часовой стрелке|Уменьшить|Увеличить|Совет|Добавить вырезку|Сохранить работу|Ещё раз|Следующая страница|Закрыть|Свой коллаж|Коллекция|Посмотреть работу|Удалить\nОбведи или перетащи вырезку. Отпусти, чтобы наклеить|Двигай бумагу, тяни за кружок для поворота и масштаба|Подвинь вырезку или попробуй другую|Нажми + и выбери бумагу|Обведи вырезку кругом побольше|Новое решение сохранено!|Получилось! Попробовать другой путь?|Добавлено в коллекцию|Сохранение недоступно. Прогресс останется до закрытия страницы.|Не больше 24 вырезок. Отмени ход или начни заново.|Сохранено 30 коллажей. Для новой работы удали одну из них.|Ваши решения и сохраненные коллажи появятся здесь.\nОбведи вырезку по пунктиру или перетащи, чтобы открыть нижний слой. Отпусти для наклеивания. Можно также нажать на вырезку, а затем на место для неё.\nТяни за кружок, чтобы повернуть и изменить размер. Кнопки внизу помогут с точной настройкой и отменой хода. Собери прочный мост, укрой от всех капель или дай пройти свету.\nНажми на книгу, чтобы выбрать страницу или свой коллаж. Решение с другими вырезками сохранится автоматически. Для сохранения своего коллажа нажми на сердце.\nБанан|Лист лотоса|Карандаш|Облако|Труба|Доска|Луна|Звезда|Дверь|Хомяк\nНайди лодку для хомяка|Укрой хомяка от дождя|Почини мост|Направь свет на бутон|Заберись на высокий берег|Освети книгу хомяка|Найди сундук и освети его|Укрой от косого дождя|Пройди через островок|Освети книги по обе стороны стены|Хомяку нужна крыша, цветку — солнце|Построй длинный мост в гору\nОпусти изгиб банана в воду внутри пунктира|Поставь крышу между облаком и ушами|Обопрись концами на оба берега. Следуй зелёным следам.|Сдвинь облако, чтобы все лучи попали на цветок|Поверни длинную вырезку под наклоном, соедини оба берега|Повесь луну или звезду прямо над книгой|Сдвинь дверь, чтобы свет сверху падал на сундук|Проследи за дождём вверх и увеличь крышу|Проложи к островку по склону с каждого берега. Избегай высоких выступов на стыках.|Стена бросает тень. Попробуйте один свет с каждой стороны.|Оставь солнце справа и поставь зонтик слева|Состыкуй два склона без высокой ступеньки");
   page("it", "\nAlbum magico|Pagine|Come si gioca|Tela del collage|Annulla|Azzera|Girare in senso orario|Riduci|Ingrandisci|Aiuto|Aggiungi ritaglio|Salva opera|Rigioca|Pagina successiva|Chiudi|Collage libero|Collezione|Vedi opera|Rimuovi\nCerchia o trascina un ritaglio, poi rilascialo per incollarlo|Trascina la carta per muoverla, il cerchio per ruotarla e ridimensionarla|Trascina per regolare o prova un altro ritaglio|Tocca + per scegliere un ritaglio|Disegna un anello più grande intorno al pezzo.|Nuova soluzione salvata!|Ce l’hai fatta! Provare un altro modo?|Salvato nella tua collezione.|Salvataggio non disponibile. I progressi durano solo su questa pagina.|Fino a 24 ritagli. Annulla o reimposta per aggiungerne altri.|Hai già salvato 30 collage. Rimuovine uno per salvarne un altro.|Le tue soluzioni e i collage salvati appariranno qui.\nCerchia un ritaglio lungo il tratteggio o trascinalo per scoprire lo strato sotto. Rilascia per incollarlo, oppure tocca il ritaglio e poi la destinazione.\nTrascina il cerchietto per ruotare e ridimensionare insieme. Usa i pulsanti in basso per regolare o annullare l’ultima mossa. Crea un ponte stabile, ferma ogni goccia o lascia passare la luce.\nApri il libro e scegli una pagina o il collage libero. Le soluzioni con ritagli diversi si salvano da sole. Nel collage libero tocca il cuore per salvare il lavoro.\nBanana|Foglia di loto|Matita|Nuvola|Camino|Asse|Luna|Stella|Porta|Criceto\nTrova una barca per il criceto|Ripara il criceto dalla pioggia|Ripara il ponte|Porta il sole sul bocciolo|Sali sulla riva alta|Illumina il libro del criceto|Trova e illumina il forziere|Blocca la pioggia obliqua|Passa dall’isola nel fiume|Illumina i libri ai due lati del muro|Ripara il criceto e lascia il fiore al sole|Costruisci un lungo ponte in salita\nPosa la curva della banana nell’acqua dentro il tratteggio|Metti un tetto tra la nuvola e le orecchie|Appoggia le estremità sulle due rive. Segui le orme verdi.|Sposta la nuvola di lato per far arrivare tutti i raggi al fiore|Ruota un pezzo lungo per creare una rampa tra le due rive|Appendi la luna o la stella appena sopra il libro.|Sposta la porta e lascia che la luce raggiunga il forziere dall’alto|Traccia la pioggia verso l'alto. Prova un tetto più largo.|Crea una rampa da ogni riva all’isola. Evita dislivelli alti alle giunture.|Il muro proietta un'ombra. Prova una luce su ogni lato.|Lascia passare il sole a destra, metti un ombrello a sinistra|Unisci le due rampe senza lasciare gradini alti");
+  const toolText = {
+  "zh-CN": {
+    "trim": "裁边",
+    "howTrim": "划直线裁掉外侧，保留中心。键盘按 C 再按方向键。"
+  },
+  "en": {
+    "trim": "Trim",
+    "howTrim": "Draw a line to trim the edge. Keep the center. C then arrows."
+  },
+  "ja": {
+    "trim": "切り取り",
+    "howTrim": "直線を引いて縁を切る。中央は残る。Cの後に矢印。"
+  },
+  "ko": {
+    "trim": "자르기",
+    "howTrim": "직선으로 가장자리를 잘라요. 중심은 남아요. C 후 방향키."
+  },
+  "fr": {
+    "trim": "Découper",
+    "howTrim": "Un trait coupe le bord et garde le centre. C puis flèches."
+  },
+  "de": {
+    "trim": "Zuschnitt",
+    "howTrim": "Linie schneidet Rand ab. Mitte bleibt. C, dann Pfeile."
+  },
+  "es": {
+    "trim": "Recortar",
+    "howTrim": "Traza para recortar el borde sin el centro. C y luego flechas."
+  },
+  "pt-BR": {
+    "trim": "Recortar",
+    "howTrim": "Corte a borda com uma linha, mantendo o centro. C e setas."
+  },
+  "vi": {
+    "trim": "Cắt viền",
+    "howTrim": "Kẻ đường thẳng cắt mép, giữ tâm. C rồi mũi tên."
+  },
+  "tr": {
+    "trim": "Kes",
+    "howTrim": "Çizgiyle kenarı kes, ortayı tut. C ve yön tuşları."
+  },
+  "id": {
+    "trim": "Potong",
+    "howTrim": "Garis memotong tepi. Tengah tetap. C lalu panah."
+  },
+  "zh-TW": {
+    "trim": "裁邊",
+    "howTrim": "劃直線裁掉外側，保留中心。鍵盤按 C 再按方向鍵。"
+  },
+  "ru": {
+    "trim": "Обрезать",
+    "howTrim": "Черта отрежет край. Центр останется. C, затем стрелки."
+  },
+  "it": {
+    "trim": "Ritaglia",
+    "howTrim": "Traccia una linea, conserva il centro. C poi frecce."
+  }
+};
+  for (const code of Object.keys(words)) Object.assign(words[code],toolText[code]);
   BooplandI18n.register('magic-scrapbook',words);
 })();

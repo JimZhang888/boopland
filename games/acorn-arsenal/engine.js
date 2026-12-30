@@ -126,6 +126,17 @@
       }
     }
   }
+  // Pass a single loaded shell straight across. Its batch and caliber
+  // stay intact so recall, undo and the material ledger remain exact.
+  function relay(s,from,lane,type) {
+    if(ended(s)||from===lane||!s.lanes[from]||!s.lanes[lane])return false;
+    const rack=s.lanes[from].ammo,index=rack.findIndex(o=>o.type===type);
+    if(index<0)return false;
+    const [item]=rack.splice(index,1);
+    const delay=Math.abs(from-lane)===1?.4:.65;
+    s.belt.push({...item,from,lane,t:1.2-delay,delay});
+    return true;
+  }
   function refit(s,i,mod) {
     if(s.phase!=='plan'||!s.lanes[i]||mod>mods(s.level)||mod<0)return;
     const old=s.lanes[i].mod, other=s.lanes.find(l=>l.mod===mod);
@@ -159,6 +170,8 @@
       item.t+=DT;
       if(item.t>=1.2){
         s.belt.splice(j,1);
+        delete item.delay;
+        delete item.from;
         s.lanes[item.lane].ammo.push(item);
         emit('load',item.lane,item.type);
       }
@@ -229,5 +242,5 @@
     return make(s.level,s.wave+1,s.life,s.lanes.map(l=>l.mod));
   }
   function medals(s){return s.life===4?3:s.life>=2?2:1}
-  root.Arsenal={make,order,recall,refit,launch,tick,brake,tally,ended,levels,mods,fauna,shipment,next,medals,DT};
+  root.Arsenal={make,order,recall,relay,refit,launch,tick,brake,tally,ended,levels,mods,fauna,shipment,next,medals,DT};
 })(typeof window==='undefined'?module.exports:window);

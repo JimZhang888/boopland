@@ -70,6 +70,7 @@
   }
   function tipText(){
     if(tip)return tip();
+    if(save.level===0||playingFree())return t('sweep');
     if(level.targets.some(g=>g.end))return t('last');
     if(level.n>=8)return t('bow');
     if(level.targets.length)return t('aim');
@@ -88,7 +89,8 @@
       const sign=g.angle>0?'+':'';
       title.textContent=t('power')+' '+Math.round(g.power*100)+'%  ·  '+t('angle')+' '+sign+Math.round(g.angle)+'°';
       sub.textContent=t('spin')+' '+(g.spin>0?'+':'')+Math.round(g.spin*100)+'%  ·  '+
-        (mode==='aim'?t('cancel'):level.flow?t(Math.abs(level.flow)>1.2?'reverse':'flow'):t('lake'+level.site));
+        (state.pts.some(p=>p.flip)?'S'+g.flip+(g.counter>0?' ↷ ':' ↶ ')+Math.round(g.counter*100)+'%':
+          mode==='aim'?t('cancel'):level.flow?t(Math.abs(level.flow)>1.2?'reverse':'flow'):t('lake'+level.site));
     }else{
       const {win,gold,marks,n,range}=score;
       title.dataset.tone=win?'ok':'fail';
@@ -259,7 +261,7 @@
       action('levels',()=>open('levels'));
     }else if(type==='help'){
       body.innerHTML='<img src="cover-play.webp" class="cover" alt="">';
-      for(let i=1;i<4;i++){
+      for(let i=1;i<5;i++){
         const p=document.createElement('p');p.textContent=t('how'+i);body.append(p);
       }
       stones.forEach((s,i)=>{

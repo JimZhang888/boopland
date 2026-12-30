@@ -1,5 +1,7 @@
 BooplandI18n.register('slingPost', {
   "zh-CN": {
+    "dive": "急降",
+    "diveGuide": "每投可点画面或按空格急降一次，收住前冲。",
     "pageTitle": "弹弓快递 · Boopland",
     "name": "弹弓快递",
     "tagline": "把期待，送进远方。",
@@ -132,6 +134,8 @@ BooplandI18n.register('slingPost', {
     "mission24": "① → 绿板 → ②，赶上移动邮箱的绿段。"
   },
   "en": {
+    "dive": "Dive",
+    "diveGuide": "Tap or press Space once per throw to dive and slow forward motion.",
     "pageTitle": "Slingshot Post · Boopland",
     "name": "Slingshot Post",
     "tagline": "A little hope, sent far away.",
@@ -264,6 +268,8 @@ BooplandI18n.register('slingPost', {
     "mission24": "① → board → ②. Meet the box in green."
   },
   "ja": {
+    "dive": "急降下",
+    "diveGuide": "飛行中にタップかスペースで一度だけ減速・急降下。",
     "pageTitle": "ぱちんこ郵便 · Boopland",
     "name": "ぱちんこ郵便",
     "tagline": "小さな想いを、遠くまで。",
@@ -396,6 +402,8 @@ BooplandI18n.register('slingPost', {
     "mission24": "① → 台 → ②。動く緑の間に配達。"
   },
   "ko": {
+    "dive": "급강하",
+    "diveGuide": "비행 중 탭하거나 스페이스를 눌러 한 번 감속하고 급강하해요.",
     "pageTitle": "새총 우체국 · Boopland",
     "name": "새총 우체국",
     "tagline": "작은 기대를 먼 곳으로.",
@@ -528,6 +536,8 @@ BooplandI18n.register('slingPost', {
     "mission24": "① → 발판 → ②. 초록 구간에 도착!"
   },
   "fr": {
+    "dive": "Piquer",
+    "diveGuide": "Touchez ou appuyez sur Espace pour piquer et freiner une fois par tir.",
     "pageTitle": "Poste au lance-pierre · Boopland",
     "name": "Poste au lance-pierre",
     "tagline": "Un peu d’espoir, envoyé au loin.",
@@ -660,6 +670,8 @@ BooplandI18n.register('slingPost', {
     "mission24": "① → tremplin → ②. Livrez dans le vert."
   },
   "de": {
+    "dive": "Sinken",
+    "diveGuide": "Einmal je Wurf tippen oder Leertaste drücken, um beim Sinken zu bremsen.",
     "pageTitle": "Schleuderpost · Boopland",
     "name": "Schleuderpost",
     "tagline": "Kleine Vorfreude, weit verschickt.",
@@ -792,6 +804,8 @@ BooplandI18n.register('slingPost', {
     "mission24": "① → Brett → ②. Bei Grün zustellen."
   },
   "es": {
+    "dive": "Bajar",
+    "diveGuide": "Toca o pulsa Espacio una vez por tiro para frenar y bajar en picado.",
     "pageTitle": "Correo con tirachinas · Boopland",
     "name": "Correo con tirachinas",
     "tagline": "Una pequeña ilusión enviada lejos.",
@@ -924,6 +938,8 @@ BooplandI18n.register('slingPost', {
     "mission24": "① → tabla → ②. Llega en verde."
   },
   "pt-BR": {
+    "dive": "Descer",
+    "diveGuide": "Toque ou use Espaço uma vez por tiro para frear e descer.",
     "pageTitle": "Correio de estilingue · Boopland",
     "name": "Correio de estilingue",
     "tagline": "Uma pequena esperança enviada longe.",
@@ -1056,6 +1072,8 @@ BooplandI18n.register('slingPost', {
     "mission24": "① → tábua → ②. Chegue no verde."
   },
   "vi": {
+    "dive": "Hạ gấp",
+    "diveGuide": "Chạm hoặc nhấn phím cách để giảm tốc và hạ gấp một lần mỗi lượt.",
     "pageTitle": "Bưu điện ná cao su · Boopland",
     "name": "Bưu điện ná cao su",
     "tagline": "Một chút hy vọng, được gửi đi xa.",
@@ -1188,6 +1206,8 @@ BooplandI18n.register('slingPost', {
     "mission24": "① → đệm → ②. Đón hộp khi kim ở vùng xanh."
   },
   "tr": {
+    "dive": "Dal",
+    "diveGuide": "Her atışta bir kez dokun veya Boşluk ile yavaşlayıp dal.",
     "pageTitle": "Sapan postası · Boopland",
     "name": "Sapan postası",
     "tagline": "Uzaklara gönderilen ufak bir umut.",
@@ -1320,6 +1340,8 @@ BooplandI18n.register('slingPost', {
     "mission24": "① → tahta → ②. İbre yeşildeyken kutuya gir."
   },
   "id": {
+    "dive": "Tukik",
+    "diveGuide": "Ketuk atau tekan Spasi sekali tiap lemparan untuk menukik dan melambat.",
     "pageTitle": "Pos Ketapel · Boopland",
     "name": "Pos Ketapel",
     "tagline": "Sedikit harapan, dikirim jauh.",
@@ -1452,6 +1474,8 @@ BooplandI18n.register('slingPost', {
     "mission24": "① → papan → ②. Masuk saat jarum di zona hijau."
   },
   "zh-TW": {
+    "dive": "急降",
+    "diveGuide": "每投可點畫面或按空白鍵急降一次，減緩前衝。",
     "pageTitle": "彈弓快遞 · Boopland",
     "name": "彈弓快遞",
     "tagline": "把期待，送進遠方。",
@@ -1584,6 +1608,8 @@ BooplandI18n.register('slingPost', {
     "mission24": "① → 綠板 → ②，趕上移動郵箱的綠段。"
   },
   "ru": {
+    "dive": "Вниз",
+    "diveGuide": "Коснитесь экрана или нажмите пробел для замедления и пикирования раз за бросок.",
     "pageTitle": "Почта из рогатки · Boopland",
     "name": "Почта из рогатки",
     "tagline": "Небольшая надежда, посланная далеко.",
@@ -1716,6 +1742,8 @@ BooplandI18n.register('slingPost', {
     "mission24": "① → доска → ②. Попадите в ящик в зелёный интервал."
   },
   "it": {
+    "dive": "Scendi",
+    "diveGuide": "Tocca o premi Spazio una volta per lancio per frenare e scendere.",
     "pageTitle": "Posta a fionda · Boopland",
     "name": "Posta a fionda",
     "tagline": "Una piccola speranza, mandata lontano.",

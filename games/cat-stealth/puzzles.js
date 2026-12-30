@@ -257,6 +257,18 @@
     return {at,turn:s.turn+1,mask,key:s.key||level.tiles[at]==='K',yarn:s.yarn||at===level.yarn,
       left:s.left-Number(toss),timer,focus:timer?before.focus:-1,status:caught?'caught':won?'won':'playing'};
   }
+  // Only the requested step is considered. Waiting in a swept square is fatal,
+  // and doors, distractions and tunnel exits use the ordinary turn rules.
+  function opening(level,s,a) {
+    if(!Object.hasOwn(delta,a)||a==='.')return null;
+    for(let n=0;n<=12 && s?.status==='playing' && s.turn<maxSteps;n++){
+      const next=move(level,s,a);
+      if(!next)return null;
+      if(next.status!=='caught')return {wait:n,before:s,after:next};
+      s=move(level,s,'.');
+    }
+    return null;
+  }
   function replay(level,path) {
     if(typeof path!=='string'||path.length>maxSteps)return null;
     const frames=[initial(level)];
@@ -355,5 +367,5 @@
     }
     return {save,pack};
   }
-  return {clean,notebook,W,H,maxSteps,adjacent,rooms,move,danger,initial,replay,solve,stars,delta,slides};
+  return {clean,notebook,W,H,maxSteps,adjacent,rooms,move,opening,danger,initial,replay,solve,stars,delta,slides};
 });

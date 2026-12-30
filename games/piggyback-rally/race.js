@@ -2,10 +2,10 @@
    1 bear, 2 chick. Only the incoming group can trigger a pad, once per turn. */
 (function (root) {
   'use strict';
-  function decode([start, steps, mud = -1, gate = -1, spring = -1]) {
+  function decode([start, steps, mud = -1, gate = -1, spring = -1, tunnel = -1]) {
     const board = [];
     Array.from(start, Number).forEach((x, id) => (board[x] ??= []).push(id));
-    return { board, steps: Array.from(steps, Number), mud, gate, spring };
+    return { board, steps: Array.from(steps, Number), mud, gate, spring, tunnel };
   }
 
   function locate(board, id) {
@@ -31,6 +31,10 @@
       effect = 'gate';
       arrive(dest, pack.slice(0, -1));
       arrive(dest - 1, pack.slice(-1));
+    } else if (dest === race.tunnel && after[dest]?.length) {
+      // The incoming runners pass below the entire waiting stack, in order.
+      effect = 'tunnel';
+      after[dest].unshift(...pack);
     } else if (dest === race.spring) {
       effect = 'spring';
       arrive(dest + 2, pack);

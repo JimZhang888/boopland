@@ -121,6 +121,17 @@ function art(c){
       if(shootable(s)){
         for(let x of [138,262]){oval(x,53,11,11,'#fff8d9cc','#976127',1.7);oval(x,53,5,5,'#d88740')}
       }
+      if(fx.pass){
+        const {to,curl,lob}=fx.pass,end=runs(s,m)[to].path.at(-1);
+        c.beginPath();
+        for(let i=0;i<=40;i++){
+          const p=LastPass.passPoint(owner,end,curl,i/40);
+          c.lineTo(p.x,p.y-(lob?26*Math.sin(i*Math.PI/40):0))
+        }
+        pen('#22665f',8);c.stroke();
+        c.setLineDash([8,5]);pen('#fff3aa',4);c.stroke();c.setLineDash([]);
+        oval(end.x,end.y,22,15,null,'#ffe889',3);
+      }
       if(fx.shot){
         const end={x:fx.shot.x,y:home};
         c.setLineDash([6,6]);c.beginPath();pen('#fffce9',4);

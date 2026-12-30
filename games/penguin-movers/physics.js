@@ -63,6 +63,22 @@
     }
     return hit;
   }
+  function foot(room,p,side){
+    return {x:p.x+side*room.d*Math.cos(p.a),y:p.y+side*room.d*Math.sin(p.a)};
+  }
+  // One helper plants its feet. The other travels twice as far as the centre.
+  function pivot(room,p,side,da){
+    if(Math.abs(side)!==1||!Number.isFinite(da)||!da)return false;
+    const walls=obstacles(room,p),pin=foot(room,p,side);
+    const n=Math.ceil(Math.abs(da)*room.d*2);
+    for(let i=1;i<=n;i++){
+      const a=p.a+da/n,tip=foot(room,{...p,a},side);
+      const dx=pin.x-tip.x,dy=pin.y-tip.y;
+      if(!clear(room,walls,p,dx,dy,da/n))return true;
+      p.x+=dx;p.y+=dy;p.a=a;
+    }
+    return false;
+  }
   function dock(room,p) {
     const {stairs:t,lift:l,goal:g}=room;
     let q,via;
@@ -91,5 +107,5 @@
   function icy(room,p) {
     return room.ice.some(([l,t,r,b])=>p.x>=l&&p.x<=r&&p.y>=t&&p.y<=b);
   }
-  Object.assign(Movers,{hasStairs,dist,delta,axis,obstacles,blocked,clear,move,dock,icy});
+  Object.assign(Movers,{foot,pivot,hasStairs,dist,delta,axis,obstacles,blocked,clear,move,dock,icy});
 })();

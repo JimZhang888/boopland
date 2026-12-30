@@ -72,6 +72,16 @@ const HillsideInn = (() => {
     s.beds[i]={id,since:s.day};
     return true;
   }
+  function pairedRooms(s,id,i,j){
+    const partner=bookings(s).find(g=>g.id===id)?.friend;
+    if(!partner||!adjacent(i,j)||s.phase!=='desk')return null;
+    // Evaluate both keys together, freeing the pair's own rooms first.
+    // The manager must explicitly move any other occupants.
+    const plan={...s,beds:s.beds.slice()};
+    for(const key of [id,partner])if(locate(plan,key)>=0&&!remove(plan,key))return null;
+    if(plan.beds[i]||plan.beds[j]||!place(plan,id,i)||!place(plan,partner,j))return null;
+    return plan;
+  }
   function remove(s,id) {
     const i=locate(s,id);
     if(i<0 || s.phase!=='desk' || s.beds[i].since!==s.day) return false;
@@ -246,7 +256,7 @@ const HillsideInn = (() => {
       return s.phase===phase?s:null;
     } catch {return null;}
   }
-  return {rooms,arrivals,guests,roomNumber,east,adjacent,create,locate,place,remove,remaining,pending,
+  return {rooms,arrivals,guests,roomNumber,east,adjacent,create,locate,place,pairedRooms,remove,remaining,pending,
     assessment,settle,advance,modes,prices,contracts,week,classic,event,rent,bookings,current,regulars,
     sign,fit,cost,features,charge,sum,preview,targets,outcome,finish,pack,restore};
 })();

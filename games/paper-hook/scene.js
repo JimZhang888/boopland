@@ -130,7 +130,17 @@
           const startX = target.x + dx * 18 / length, startY = target.y + dy * 18 / length;
           if (s.rope) {
             this.line(startX, startY, x, y, '#714721', 5);
-            this.line(startX, startY, x, y, '#f8c66a', 2.6, [4, 4]);
+            const tint = s.reel < 0 ? '#72d5cb' : s.reel > 0 ? '#f29169' : '#f8c66a';
+            this.line(startX, startY, x, y, tint, 2.6, [4, 4]);
+            if (s.reel) {
+              c.save(); c.translate(startX + dx * .38, startY + dy * .38);
+              c.rotate(Math.atan2(dy,dx) + (s.reel < 0 ? Math.PI : 0));
+              for (const px of [-10,4]) {
+                this.line(px,-9,px+9,0,'#65422a',8); this.line(px,9,px+9,0,'#65422a',8);
+                this.line(px,-9,px+9,0,tint,4); this.line(px,9,px+9,0,tint,4);
+              }
+              c.restore();
+            }
           } else this.line(startX, startY, x, y, '#587344cf', 3.4, [3, 10]);
         }
       }

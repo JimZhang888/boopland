@@ -150,7 +150,8 @@
         const preview=T.forecast(s);
         if(preview?.depth.size>1)text+=' · ×'+preview.depth.size;
       }
-    }else if(state.duel)text=t('duelGoal');
+    }else if(state.bombs.length)text=t('kick');
+    else if(state.duel)text=t('duelGoal');
     $('goal').textContent=trail?t('trailGoal'):'';
     $('status').textContent=film?t('replay'):text;
   }
@@ -332,7 +333,10 @@
       if(trail.left)walk.length=1;
       nextStep=ticks;
     }else{
-      walk=arenaPath(E.key(Math.floor(u*E.WIDTH),Math.floor(v*E.HEIGHT)));
+      const x=Math.floor(u*E.WIDTH),y=Math.floor(v*E.HEIGHT);
+      const fruit=state.bombs.find(b=>b.x===x&&b.y===y);
+      if(fruit&&E.kick(state,fruit))return;
+      walk=arenaPath(E.key(x,y));
     }
     walkStep();
   });
@@ -350,6 +354,11 @@
     if(film){if(e.code==='Escape')exitFilm();return;}
     if(e.code==='KeyP'||e.code==='Escape'){e.preventDefault();if(!e.repeat){if(state.mode==='running')setPaused();else if(state.mode==='paused')resume();}return;}
     if(state.mode!=='running')return;
+    if(!trail&&e.code==='KeyK'){
+      e.preventDefault();
+      if(!e.repeat&&state.bombs.some(b=>E.kick(state,b)))walk=[];
+      return;
+    }
     if(trail&&e.code==='KeyZ'){if(!e.repeat)undo();return;}
     if(trail&&e.code==='KeyH'){if(!e.repeat)suggest();return;}
     if(Object.hasOwn(mappings,e.code)){e.preventDefault();if(!e.repeat&&!keys.has(e.code)){keys.set(e.code,mappings[e.code]);steer(mappings[e.code]);}}

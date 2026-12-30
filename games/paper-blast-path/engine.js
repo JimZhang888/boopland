@@ -86,6 +86,31 @@
     if (Math.hypot(dx,dy)>range) return false;
     return source.type !== 'gust' || (dx * source.facing >= -3 && Math.abs(dy) <= Math.max(36, dx * source.facing * .72));
   }
+  function canAim(s,b=s.bomb) {
+    const p=s.player;
+    return !!b && b.type==='pop' && p.grounded && Math.abs(p.x-b.x)<=7 && Math.abs(b.y-p.y-7)<.1;
+  }
+  function aim(s,angle) {
+    if(!canAim(s)||!Number.isFinite(angle))return false;
+    s.bomb.angle=clamp(angle,-.38,.38);
+    return true;
+  }
+  // Fly a private, unsteered copy. Reuse collisions including walls torn by this blast.
+  function trajectory(s) {
+    if(!canAim(s)||!Number.isFinite(s.bomb.angle))return [];
+    const prog=s.rooms[s.room], rooms=s.rooms.slice();
+    rooms[s.room]={...prog,seals:[...prog.seals],broken:[...prog.broken],switches:[...prog.switches]};
+    const sim={...s,player:{...s.player},rooms,events:[],effects:[],visited:s.visited.slice()};
+    const arc=[];
+    for(let i=0;i<240;i++){
+      step(sim,{blast:i===0});
+      if(sim.room!==s.room||sim.deaths!==s.deaths)break;
+      const {x,y,grounded}=sim.player;
+      if(i%8===0||grounded)arc.push({x,y,grounded});
+      if(grounded||sim.won)break;
+    }
+    return arc;
+  }
   function explode(s, source) {
     const spec=TYPES[source.type]; if(!spec)return;
     const room=ROOMS[s.room], prog=s.rooms[s.room], obstacles=solids(s);
@@ -99,6 +124,11 @@
       if(!wave.relay && canHit(s.player.x,s.player.y)) {
         const p=s.player, dx=p.x-wave.x, dy=p.y-wave.y, dist=Math.hypot(dx,dy);
         if(source.type==='gust'){p.vx=700*source.facing;p.vy=-430;}
+        else if(canAim(s,source)&&Number.isFinite(source.angle)) {
+          const force=spec.power*(1-.08*dist/radius), angle=clamp(source.angle,-.38,.38);
+          p.vx=clamp(p.vx+Math.sin(angle)*force,-830,830);
+          p.vy=clamp(p.vy-Math.cos(angle)*force,-900,900);
+        }
         else {const strength=spec.power*(.92+.08*(1-dist/radius));const d=Math.max(1,dist);p.vx=clamp(p.vx+dx/d*strength,-830,830);p.vy=clamp(p.vy+(dist<1?-strength:dy/d*strength),-900,900);}
         p.grounded=false;
       }
@@ -170,6 +200,7 @@
     if(input.place)place(s);
     if(input.blast)detonate(s);
     p.vy=clamp(p.vy+G*dt,-900,900);move(s,dt);
+    if(s.bomb?.angle!==undefined&&!canAim(s))delete s.bomb.angle;
     if(p.grounded && p.airUsed)p.airUsed=false;
     if(p.y>H+60){respawn(s);return s;}
     const room=ROOMS[s.room], prog=s.rooms[s.room];
@@ -210,5 +241,5 @@
     }catch{return {state:create(),recovered:true};}
   }
   function seeded(seed) { let x=seed>>>0||1;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296;}; }
-  return {W,H,R,G,DT,TYPES,ROOMS,create,step,solids,ready,unlocked,canPlace,place,detonate,explode,respawn,resetRoom,enter,stats,save,load,rayRect,visible,affected,seeded};
+  return {W,H,R,G,DT,TYPES,ROOMS,create,step,solids,ready,unlocked,canAim,aim,trajectory,canPlace,place,detonate,explode,respawn,resetRoom,enter,stats,save,load,rayRect,visible,affected,seeded};
 });

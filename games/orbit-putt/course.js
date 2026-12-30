@@ -128,7 +128,9 @@ const Orbit = (() => {
   // Fixed time step, tangent acceleration from the radial height gradient.
   // Retaining the samples also makes the preview identical at any frame rate.
   const friction={grass:1.42,rough:2.22,ice:.355,sand:5.35,water:9};
-  function shoot(world,from,dir,power) {
+  function shoot(world,from,dir,power,curve=0) {
+    // Side spin acts around the local normal, even on the far side.
+    let spin=Math.sign(curve)*power;
     let p=from,v=mul(unit(project(dir,p)),MAX_SPEED*power),s=0,cool=0,lip=0,why='stop';
     let gated=world.gates.some(g=>dot(g,p)>cos(.143));
     const path=[{p,s}];
@@ -140,6 +142,13 @@ const Orbit = (() => {
       }
       const speed=min(3.1,length(v)-friction[surface]*DT);
       if(speed<.008)break;
+      if(spin){
+        if(surface==='sand')spin=0;
+        else{
+          v=rotate(v,p,spin*speed*DT*.78);
+          spin*=exp(-DT*(surface==='ice'?.64:surface==='rough'?3.5:1.5));
+        }
+      }
       const a=speed*DT,dir=unit(v),last=p;
       p=arc(last,dir,a); s+=a;
       if(i%12===0)p=unit(p);
@@ -151,6 +160,7 @@ const Orbit = (() => {
         const n=mul(tangent(p,o.p),-1);
         if(dot(v,n)<0) {
           const pad=o.kind==='pad';
+          spin*=pad?-.6:-.24;
           v=add(v,n,-2*dot(v,n));
           v=mul(v,pad?min(2.78,speed*1.07+.66)/speed:.69);
           if(cool<=0){event=pad?'bounce':'hit'; cool=8}

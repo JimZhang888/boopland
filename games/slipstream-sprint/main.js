@@ -47,8 +47,9 @@
     return {id:0,records:Array(count).fill(null)};
   }
   const data=load();
+  let legacy=0;
   function save(passive=false){
-    const ride=state==='race'&&actions.length<700?{ticks,actions}:null;
+    const ride=state==='race'&&actions.length<700?{ticks,actions,legacy}:null;
     try{const store=window.BooplandFeed?.storage??localProgress;
       if(passive && store.canCheckpoint?.(STORE)===false)return;
       store.setItem(STORE,JSON.stringify({id:s.id,records:data.records,ride}));saveOK=true;}
@@ -57,6 +58,7 @@
   function event(code){
     if(state!=='race'||sheet)return;
     if(actions.length<700)actions.push([ticks,code]);
+    s.classic=actions.length<=legacy;
     if(Math.abs(code)===1)R.steer(s,code);else R.press(s,code===2);
   }
   function restore(ride){
@@ -66,6 +68,8 @@
       if(!Array.isArray(a)||!Number.isInteger(a[0])||a[0]<prior||a[0]>ride.ticks||![-2,-1,1,2].includes(a[1]))return;
       prior=a[0];
     }
+    // Replay old lane changes under their original rules, even after another save.
+    legacy=Number.isInteger(ride.legacy)&&ride.legacy>=0&&ride.legacy<=ride.actions.length?ride.legacy:ride.actions.length;
     state='race';
     let i=0;
     for(ticks=0;ticks<=ride.ticks;ticks++){
@@ -96,6 +100,9 @@
     if(s.notice&&s.toast==='busy')return [t('blocked'),t('busy')];
     if(s.block)return [t('blocked'),t('open')];
     if(s.rest||s.down&&!s.held)return [t('tired'),t('rest')];
+    if(s.window&&!p.shift)return [t('sling'),t('kick')];
+    if(s.surge)return [t('sling'),t('attack')];
+    if(s.reserve===1&&left<=goal+6&&left>10&&s.e>.5)return [t('sling'),t('cutOut')];
     if(s.notice&&s.toast==='pass')return [t('pass'),t(left>goal+8?'save':'hold')];
     if(p.hot)return [t('attack'),t(left<goal+6?'hold':'save')];
     if(left<=goal&&s.e>.25)return [t('now'),t('push')];
@@ -122,6 +129,7 @@
     $('down').toggleAttribute('disabled',p.to===c.lanes-1);
     $('up').classList.toggle('mark',!s.id&&p.to===1&&p.x<34);
     $('boost').classList.toggle('lit',s.held);
+    $('boost').classList.toggle('sling',!!s.surge||!!s.window&&!p.shift);
     $('boost').classList.toggle('lost',!!s.rest||s.down&&!s.held);
     attr('boost','aria-pressed',s.held);
     if(state==='race'){
@@ -215,7 +223,7 @@
   }
   function reset(id,play=false){
     stopInput();sheet='';state=play?'race':'ready';s=R.init(id);c=R.tracks[id];
-    ticks=lag=0;actions=[];prev=data.records[id];show();save();loop();
+    legacy=ticks=lag=0;actions=[];prev=data.records[id];show();save();loop();
   }
   function finish(){
     state='result';stopInput();

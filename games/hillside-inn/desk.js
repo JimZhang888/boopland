@@ -155,6 +155,13 @@
     label($('undo'),GameQuality.t('undo'));
     renderRooms(line);renderCards();
     $('guidance').textContent=guidance();
+    const pair=selected&&isDesk()&&inn.bookings(state).find(g=>g.id===selected)?.friend;
+    $('pairRooms').hidden=!pair;
+    $('guidance').hidden=!!pair;
+    if(pair){
+      $('pairRooms').innerHTML=icon('pair')+t('linkRooms');
+      label($('pairRooms'),guidance()+' · '+t('linkRooms'));
+    }
     $('unassign').hidden=!(isDesk()&&selected&&inn.locate(state,selected)>=0);
     label($('unassign'),t('remove'));
     $('confirm').firstElementChild.textContent=isDesk()?t('confirm'):
@@ -408,6 +415,30 @@
         ' '+icon('praise')+night.praise+icon('forward'),()=>openSheet('receipt',i),'night-'+i));
     });
   }
+  function linkRooms(body){
+    const friend=inn.bookings(state).find(g=>g.id===selected).friend;
+    const guest=(id,i,plan)=>{
+      const fee=plan&&inn.charge(plan,i);
+      const mark=fee?(fee.praise?'✓':'×'):icon('lock');
+      return '<span>'+portrait(id,!!fee?.praise)+'<b>'+t(id)+'</b> · '+inn.rooms[i]+' '+mark+'</span>';
+    };
+    body.innerHTML=para('pairRule');
+    for(const left of [0,1,3,4])for(const flip of [0,1]){
+      const i=left+flip,j=left+1-flip;
+      const plan=inn.pairedRooms(state,selected,i,j);
+      const pick=button('pairOffer',guest(selected,i,plan)+guest(friend,j,plan),()=>{
+        if(!plan||!isDesk())return;
+        change(()=>{state.beds=plan.beds;return true;});
+        closeSheet();message=selected=null;render();
+      },'keys-'+i+'-'+j);
+      pick.disabled=!plan||(inn.locate(state,selected)===i&&inn.locate(state,friend)===j);
+      if(plan){
+        const info=[i,j].map(k=>t(plan.beds[k].id)+' · '+roomName(k)+' · '+detailsText(inn.assessment(plan,k)));
+        label(pick,info.join(' / '));
+      }
+      body.append(pick);
+    }
+  }
   function renderSheet(){
     const body=$('sheetBody'),actions=$('actions');
     const title=$('sheetTitle');
@@ -416,7 +447,9 @@
     body.replaceChildren();
     const close=()=>actions.append(action('close',closeSheet));
     title.textContent=['forecast','decline','receipt','final'].includes(sheet)?'':t(sheet);
-    if(sheet==='modes'){
+    if(sheet==='linkRooms'){
+      linkRooms(body);close();
+    }else if(sheet==='modes'){
       body.innerHTML=para(volatile?'unsaved':'autoSave');
       for(const mode of Object.keys(inn.modes)){
         const slot=slots[mode];
@@ -478,6 +511,7 @@
   for(const k of ['modes','album','help','restart','pause'])$(k).onclick=()=>openSheet(k);
   $('quality-forecast').onclick=()=>openSheet('forecast');
   $('renovate').onclick=()=>openSheet('fit');
+  $('pairRooms').onclick=()=>openSheet('linkRooms');
   $('undo').onclick=undo;
   $('dismiss').onclick=closeSheet;
   $('sheet').addEventListener('cancel',e=>{e.preventDefault();closeSheet();});

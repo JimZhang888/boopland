@@ -9,7 +9,7 @@
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const painter=paint.createPainter($('board'),$('stage'));
   const storageKey='boopland.jelly-cling.v1';
-  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({ scores:{best:'min'}, levels:['runs'] });
+  const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({ scores:{best:'min',iceBest:'min'}, levels:['runs','iceRuns'] });
   let saved, sessionOnly=false;
   try { saved=JSON.parse(tabSave.getItem(storageKey)); } catch {}
   const data={
@@ -22,8 +22,20 @@
       const run=saved?.runs?.[i];
       return typeof run==='string'&&/^[0-3]{0,10000}$/.test(run)?run:'';
     }),
+    ice:saved?.ice===true,
+    iceBest:Cling.ice.map(({target},i)=>{
+      const n=saved?.iceBest?.[i];
+      return Number.isSafeInteger(n)&&n>=target?n:null;
+    }),
+    iceRuns:levels.map((_,i)=>{
+      const run=saved?.iceRuns?.[i];
+      return typeof run==='string'&&/^[0-3]{0,10000}$/.test(run)?run:'';
+    }),
     sound:saved?.sound!==false
   };
+  const records=()=>data.ice?data.iceBest:data.best;
+  const runs=()=>data.ice?data.iceRuns:data.runs;
+  const maps=()=>data.ice?Cling.ice:levels;
   let idx, board, states, identities, path, solver, graph, audio, analysisTimer;
   let gesture, preview, anim, note, pendingHint=false, replay=null;
   let frame, lastPaint=0, dirty=true, hidden=document.hidden;
@@ -34,7 +46,7 @@
   const playable=()=>!hidden&&!sheet.open&&!replay&&!won()&&!exhausted();
   function save(setting) {
     data.current=idx;
-    data.runs[idx]=path;
+    runs()[idx]=path;
     try {tabSave.setItem(storageKey,JSON.stringify(data),setting);sessionOnly=false;} catch {sessionOnly=true}
   }
   function listen() {
@@ -86,11 +98,14 @@
     const end=won(), limit=exhausted(), count=board.groups(replay?states[replay.index]:current()).length;
     const dead=graph?.get(current()).distance===Infinity;
     const back=dead||limit||note?.key==='backtrack';
-    $('level').textContent=t('level',{n:idx+1});
+    const goal=t('goal');
+    $('goal').textContent=data.ice?t('skate')+'\n'+goal.split('\n').at(-1):goal;
+    document.querySelector('#rules [data-i18n="rule1"]').textContent=data.ice?$('goal').textContent:t('rule1');
+    $('level').textContent=(data.ice?'❄ ':'')+t('level',{n:idx+1});
     label($('levels'),t('levels')+' · '+$('level').textContent);
     $('moves').textContent=replay?replay.index:path.length;
-    $('best').textContent=data.best[idx]??'–';
-    $('target').textContent=levels[idx].target;
+    $('best').textContent=records()[idx]??'–';
+    $('target').textContent=maps()[idx].target;
     $('controls').toggleAttribute('inert',end||!!replay);
     $('won').hidden=!end||!!replay;
     $('watch').hidden=!replay;
@@ -114,14 +129,15 @@
       label($('pause'),t(playing?'pause':'resume'));
       $('pause').querySelector('use').setAttribute('href',playing?'#i-stop':'#i-play');
     } else if(end) {
-      const perfect=path.length===levels[idx].target;
-      message=t(data.best.every(Boolean)?'all':perfect?'perfect':'clear');
+      const perfect=path.length===maps()[idx].target;
+      message=t(records().every(Boolean)?'all':perfect?'perfect':'clear');
       badge=perfect?'star':'check';
       tone=perfect?'gold':'';
       $('next').textContent=t(idx===levels.length-1?'levels':'next');
     } else if(limit||dead) {message=t(limit?'limit':'stuck');tone='warning'}
     else if(note) {message=t(note.key,note.values);if(note.key==='blocked'||note.key==='backtrack')tone='warning'}
     else if(idx===5) message=t('six');
+    else if(data.ice)message=groups;
     else if(!path.length&&idx<4)message=t(['first','stone','preview','brace'][idx]);
     msg.dataset.tone=tone;
     if(msg.textContent!==message||msg.dataset.badge!==badge) {
@@ -153,15 +169,15 @@
     cancelGesture();
     replay=note=anim=null;
     pendingHint=false;
-    const change=i!==idx;
+    const change=i!==idx||board?.ice!==data.ice;
     idx=i;
     if(change) {
       clearTimeout(analysisTimer);
-      board=create(levels[i].rows);graph=null;solver=board.analyze();
+      board=create(maps()[i].rows,data.ice);graph=null;solver=board.analyze();
       analysisTimer=setTimeout(analyze,0);
     }
     states=[board.start]; identities=[Array.from(board.start,(_,i)=>i)]; path='';
-    if(!reset) for(const c of data.runs[i]){
+    if(!reset) for(const c of runs()[i]){
       if(won()||exhausted())break;
       const trace=[];
       const to=board.step(current(),+c,undefined,trace);
@@ -174,7 +190,7 @@
     refresh();save();redraw();
   }
   function recordBest() {
-    data.best[idx]=Math.min(data.best[idx]??Infinity,path.length);
+    records()[idx]=Math.min(records()[idx]??Infinity,path.length);
   }
   function remember(to,d,trace) {
     const ids=[];
@@ -261,7 +277,7 @@
       const section=document.createElement('section');
       for(let i=p*6;i<p*6+6;i++) {
         const btn=document.createElement('button'), sub=document.createElement('small');
-        const {target}=levels[i], best=data.best[i];
+        const {target}=maps()[i], best=records()[i];
         btn.dataset.level=i+1;sub.textContent=target;
         btn.append(String(i+1),sub);
         label(btn,t('level',{n:i+1})+' · '+t('target')+' '+target+' · '+t('best')+' '+(best??'–'));
@@ -281,8 +297,10 @@
   }
   function sheetText() {
     const pages=!$('pages').hidden;
+    $('ice').hidden=!pages;
+    $('ice').textContent=data.ice?t('grid'):'❄ '+t('ice');
     $('heading').textContent=t(pages?'levels':'help');
-    $('saveNote').textContent=window.BooplandFeed?.saveNote||(sessionOnly?t('session'):t('progress',{n:data.best.filter(Boolean).length}));
+    $('saveNote').textContent=window.BooplandFeed?.saveNote||(sessionOnly?t('session'):t('progress',{n:records().filter(Boolean).length}));
     if(pages)drawPages();else paint.example($('demo'),'b');
   }
   function openSheet(pages) {
@@ -301,6 +319,12 @@
   $('close').onclick=$('ok').onclick=()=>sheet.close();
   $('help').onclick=()=>openSheet(false);
   $('levels').onclick=()=>openSheet(true);
+  $('ice').onclick=()=>{
+    sheet.close();
+    data.ice=!data.ice;
+    load(idx);
+    $('board').focus({preventScroll:true});
+  };
   $('undo').onclick=()=>undo();
   $('reset').onclick=$('again').onclick=restart;
   $('hint').onclick=hint;

@@ -956,16 +956,33 @@
     }
     const block = (p, st = state) => st.guards.some((g) => span(p, g.p) <= 1);
     const warning = (p) => patrol && state.guards.some((g) => g.timer === 1 && span(g.home, p) <= 1);
-    function hear(g, i) {
-      return (state.bottle === 3 || state.bottle === g.kind) && span(g.p, i) <= range;
+    function hear(g, i, type = state.bottle) {
+      return (type === 3 || type === g.kind) && span(g.p, i) <= range;
     }
     function tile(x, y) {
       let i = Math.round((x - 38) / 64),
         j = Math.round((y - 108) / 64);
       return i >= 0 && i < 7 && j >= 0 && j < 7 ? j * 7 + i : -1;
     }
-    function act(i) {
-      if (i < 0 || walls.includes(i)) return;
+    const soundTile = i => i >= 0 && i < 49 && !walls.includes(i) && !doors.includes(i) && span(state.p,i) >= 2;
+    const canEcho = (a,b) => soundTile(a) && soundTile(b) && span(a,b) === 1;
+    const echoRisk = p => state.echo && span(p,state.echo.i) <= 1 &&
+      state.guards.some(g => hear(g,state.echo.i,state.echo.type));
+    function broadcast(next,i,type) {
+      for (const [j,g] of next.guards.entries()) {
+        if (!hear(state.guards[j],i,type)) continue;
+        g.p = i;
+        if (patrol) g.timer = 3;
+      }
+      if (quest) {
+        const idx = pads.findIndex(v => v.p === i && v.type === type);
+        if (idx !== -1) next.chord |= 1 << idx;
+      } else if (type === 3 && plate >= 0 && span(i,plate) <= 1) {
+        next.lit = true;
+      }
+    }
+    function act(i, echo = -1) {
+      if (i < 0 || i >= 49 || walls.includes(i)) return;
       let next = JSON.parse(JSON.stringify(state));
       if (patrol) for (let g of next.guards) if (g.timer > 0 && --g.timer === 0) g.p = g.home;
       if (play) {
@@ -973,34 +990,27 @@
           spark(X(i), Y(i), false);
           return;
         }
-        for (let [j, g] of next.guards.entries())
-          if (hear(state.guards[j], i)) {
-            g.p = i;
-            if (patrol) g.timer = 3;
-          }
+        broadcast(next,i,state.bottle);
         if (patrol && block(state.p, next)) {
           fail = now + 1.4;
           play = false;
           return;
         }
-        if (quest) {
-          let idx = pads.findIndex((v) => v.p === i && v.type === state.bottle);
-          if (idx !== -1) next.chord |= 1 << idx;
-        }
-        if (!quest && state.bottle === 3 && plate >= 0 && span(i, plate) <= 1) {
-          next.lit = true;
-          spark(X(plate), Y(plate));
-        }
+        if (canEcho(i,echo)) next.echo = {i: echo, type: state.bottle};
         next.bottle = 0;
         burst = { i, at: now };
         spark(X(i), Y(i));
         play = false;
       } else {
-        if (!near(state.p).includes(i) || block(i) || warning(i)) {
+        if (!near(state.p).includes(i) || block(i) || warning(i) || echoRisk(i)) {
           spark(X(i), Y(i), false);
           return;
         }
         next.p = i;
+        if (state.echo) {
+          broadcast(next,state.echo.i,state.echo.type);
+          delete next.echo;
+        }
         if (doors.includes(i) && !next.opened.includes(i)) {
           if (i === doors[1] && !state.lit) {
             fail = now + 1.3;
@@ -1026,6 +1036,11 @@
           spark(X(i), Y(i));
         }
       }
+      if (state.echo) {
+        burst = {i: state.echo.i, at: now};
+        spark(X(state.echo.i), Y(state.echo.i));
+      }
+      if (!state.lit && next.lit) spark(X(plate),Y(plate));
       ops.push(state);
       state = next;
       steps++;
@@ -1046,15 +1061,19 @@
           steps--;
           burst = null;
         }
-      } else if (state.bottle) play = !play;
+      } else if (state.bottle) {
+        play = !play;
+        ghost = null;
+      }
     }
     function draw() {
-      let aim = play && ghost && ghost.i >= 0 ? ghost.i : -1;
+      const pair = play && ghost && canEcho(ghost.from,ghost.i);
+      const aim = pair ? ghost.from : play && ghost ? ghost.i : -1;
       for (let i = 0; i < 49; i++) {
         let x = X(i),
           y = Y(i),
           wall = walls.includes(i),
-          alert = block(i);
+          alert = block(i) || echoRisk(i);
         let valid = play
           ? span(state.p, i) > 1 && !doors.includes(i)
           : !alert && !warning(i) && near(state.p).includes(i);
@@ -1109,6 +1128,14 @@
               }
             }
       }
+      if (pair || state.echo) {
+        const q = pair ? ghost.i : state.echo.i;
+        if (pair) dash(() => line(X(aim),Y(aim),X(q),Y(q),pine,4));
+        oval(X(q),Y(q),29,29,'#92d0ea55','#35748d',4);
+        dot(X(q)-16,Y(q)-15,13,'#35748d');
+        txt(X(q)-16,Y(q)-15,'Ⅱ',18,paper);
+      }
+      if (aim >= 0) oval(X(aim),Y(aim),29,29,null,pine,3);
       if (aim >= 0 && tour) {
         let x = X(aim),
           y = Y(aim),
@@ -1162,6 +1189,7 @@
       flask(x + 15, y + 14, state.bottle, 0.49);
       flask(49, 36, state.bottle, 0.96);
       txt(147, 36, t(['nil', 'dog', 'cat', 'ring'][state.bottle]), 24, ink, 118);
+      if (play) txt(288,36,'D → L',21,pine,110);
       if (!state.star) jewel(393, 36, 17, cream);
       else jewel(393, 36, 17);
       control(0, play ? 'walk' : 'play', !!state.bottle);
@@ -1171,6 +1199,7 @@
         bar(
           '◎ ' + done + '/' + pads.length,
           '× ' + steps,
+          state.echo ? 'echoNext' : play ? 'echo' :
           patrol && (fail > now || state.guards.some((g) => g.timer === 1))
             ? 'watch'
             : done === pads.length
@@ -1184,13 +1213,12 @@
       bar(
         '⚑ ' + state.opened.length + '/' + doors.length,
         '× ' + steps,
+        state.echo ? 'echoNext' : play ? 'echo' :
         !state.lit && (state.bottle === 3 || fail > now || state.opened.length)
           ? 'trigger'
           : fail > now
             ? 'empty'
-            : play
-              ? 'select'
-              : state.bottle
+            : state.bottle
                 ? 'hint'
                 : 'quiet',
       );
@@ -1201,15 +1229,17 @@
       action,
       actions: ['play', 'undo'],
       down(x, y, id) {
-        ghost = { id, i: tile(x, y) };
+        ghost = { id, i: tile(x, y), from: tile(x,y) };
       },
       move(x, y, id) {
         if (ghost?.id === id) ghost.i = tile(x, y);
       },
       up(x, y, id) {
         if (ghost?.id === id) {
+          const to = tile(x,y), from = ghost.from;
           ghost = null;
-          act(tile(x, y));
+          if (play && canEcho(from,to)) act(from,to);
+          else act(to);
         }
       },
       cancel() {
@@ -1218,9 +1248,22 @@
       key(c, h) {
         if (!h) return;
         if (c === 'Space') action(0, h);
-        else if (!play) {
-          let d = { ArrowDown: 7, ArrowUp: -7, ArrowLeft: -1, ArrowRight: 1 }[c];
-          if (d) act(state.p + d);
+        else if (c === 'KeyA') action(1,true);
+        else {
+          const d = { ArrowDown: 7, ArrowUp: -7, ArrowLeft: -1, ArrowRight: 1 }[c];
+          if (!play) {
+            if (d) act(state.p+d);
+          } else if (d) {
+            const p = ghost?.i ?? state.p;
+            if (near(p).includes(p+d)) ghost = {i:p+d,from:ghost?.from};
+          } else if (c === 'KeyD' && ghost && soundTile(ghost.i)) {
+            ghost.from = ghost.i;
+          } else if ((c === 'KeyL' || c === 'Enter') && ghost) {
+            const {i,from}=ghost;
+            ghost = null;
+            if (canEcho(from,i)) act(from,i);
+            else act(i);
+          }
         }
       },
       threeStars: () => I.t(ID + '.threeStars', { n: quest ? 38 : 27 }),

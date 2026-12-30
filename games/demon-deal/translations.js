@@ -1,4 +1,8 @@
-Folio.register({
+{
+const deal = {
+  seal: ["击倒魔王时，留下金框所示的牌。","Win with the gold-framed card left over.","魔王を倒す時に金枠の札を残そう。","마왕을 쓰러뜨릴 때 금테 카드를 남기세요.","Bats le roi en laissant la carte du cadre doré.","Beim Sieg muss die goldgerahmte Karte bleiben.","Vence dejando la carta del marco dorado.","Vença deixando a carta da moldura dourada.","Hạ vua và để lại lá bài trong khung vàng.","Kralı devirirken altın çerçevedeki kartı bırak.","Kalahkan raja dan sisakan kartu berbingkai emas.","擊倒魔王時，留下金框所示的牌。","Победи, оставив карту в золотой рамке.","Vinci lasciando la carta nel bordo dorato."],
+  broken: ["封印失败，决胜时留错牌了。","Seal broken! Wrong card left on the final blow.","封印失敗！最後に残す札が違う。","봉인 실패! 마지막에 다른 카드를 남겼어요.","Sceau brisé ! Mauvaise carte laissée au dernier coup.","Siegel gebrochen! Falsche Karte übrig.","¡Sello roto! Dejaste otra carta al vencer.","Selo quebrado! Sobrou a carta errada ao vencer.","Phong ấn hỏng! Đòn cuối để sai lá bài.","Mühür kırıldı! Son vuruşta yanlış kart kaldı.","Segel gagal! Kartu terakhir salah.","封印失敗，決勝時留錯牌了。","Печать сорвана! Осталась другая карта.","Sigillo rotto! È rimasta la carta sbagliata."],
+
   reverse: [
     '选短剑或重剑，魔王这轮就换边。',
     'Pick either sword to flip the King’s side this round.',
@@ -147,4 +151,7 @@ Folio.register({
     "Карты кончились. Попробуй приберечь меч до звезды.",
     "Carte esaurite. Prova a tenere una spada per dopo la stella.",
   ],
-});
+};
+deal.rules = deal.rules.map((text, i) => text + '\n25–36 · ' + deal.seal[i]);
+Folio.register(deal);
+}

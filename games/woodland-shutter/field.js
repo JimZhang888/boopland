@@ -137,7 +137,7 @@
     const pool=target===null && remix ? shuffled([...routes[route]],random) :
       [target??first,...shuffled(routes[route].filter(i=>i!==(target??first)),random)];
     return {film:6, shots:[], aim:{x:birds[pool[0]].x,y:birds[pool[0]].y}, time:0,
-      route, order:pool, visit:0, drift:remix?random()*2-1:0, focus:0, focusing:false, random};
+      route, order:pool, visit:0, drift:remix?random()*2-1:0, focus:0, focusing:false, panning:false, random};
   }
   function current(s){ return s.order[s.visit]; }
   function next(s) {
@@ -149,15 +149,29 @@
       if(s.order[0]===last)[s.order[0],s.order[1]]=[s.order[1],s.order[0]];
     }
     s.drift=s.random()*2-1;
-    s.focus=0;s.focusing=false;s.time=0;
+    s.focus=0;s.focusing=false;s.panning=false;s.time=0;
+  }
+  function pan(s,view){
+    const b=pose(current(s),s.time,fieldView(s,view)),c=viewfinder(s,view);
+    s.panning=!!(!s.panning && s.film && s.focusing && s.focus>=.995 && b &&
+      Math.abs(b.x-c.x)<c.w*.42 && Math.abs(b.y-c.y)<c.h*.42);
+    return s.panning;
   }
   function tick(s,dt,view) {
     if (!s.film) return;
+    const start=s.panning && pose(current(s),s.time,fieldView(s,view));
     let time=s.time+dt;
     while(time>=visitEnd){ time-=visitEnd; next(s); }
     s.time=time;
-    const b=pose(current(s),time,fieldView(s,view)),cam=viewfinder(s,view);
+    const b=pose(current(s),time,fieldView(s,view));
+    // Move by the bird's displacement, never snap a poor composition to centre.
+    if(s.panning && start && b){
+      const c=viewfinder(s,view);
+      aimAt(s,c.x+b.x-start.x,c.y+b.y-start.y,view);
+    }
+    const cam=viewfinder(s,view);
     const tracking=b && Math.abs(b.x-cam.x)<cam.w*.42 && Math.abs(b.y-cam.y)<cam.h*.42;
+    if(!tracking)s.panning=false;
     if(s.focusing && tracking)s.focus=clamp(s.focus+dt/.8);
     else s.focus=clamp(s.focus-dt*2.8);
   }
@@ -168,6 +182,7 @@
     if (!s.film)return null;
     const {w,h}=view;
     const shot=expose({i:current(s),time:s.time,focus:s.focus,camera:viewfinder(s,view),view:fieldView(s,{w,h})});
+    s.panning=false;
     s.shots.push(shot);s.film--;
     return shot;
   }
@@ -192,7 +207,7 @@
   }
   function stars(shots,goal){return progress(shots,goal).filter(([n,max])=>n>=max).length;}
   const api = {birds,routes,rare,frame,world,fieldView,anchor,leaves,pose,aimAt,viewfinder,coverage,score,
-    outing,current,tick,next,shoot,expose,cueEnd,visitEnd,daily,brief,progress,stars};
+    outing,current,pan,tick,next,shoot,expose,cueEnd,visitEnd,daily,brief,progress,stars};
   if(typeof module==='object' && module.exports)module.exports=api;
   else root.WoodlandField=api;
 })(globalThis);

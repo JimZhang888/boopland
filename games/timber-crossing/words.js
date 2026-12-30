@@ -165,9 +165,16 @@
     "ru": ["Тупик. Отмени последний ход.","Мост устоял! Морковка за один ход."],
     "it": ["Qui non si passa. Annulla una mossa.","Ponte stabile! Carota ottenuta in una sola mossa."]
   };
+  const extra={
+    pair: "双板桥|Twin spans|二枚橋|두 판 다리|Pont double|Doppelsteg|Puente doble|Ponte dupla|Cầu đôi|Çift tahta|Papan kembar|雙板橋|Двойной мост|Ponte doppio".split("|"),
+    pairs: "每段正好两块，先留出空位。|Use two planks per span. Leave room.|各区間に板を2枚。少し空けよう。|구간마다 두 장. 자리를 남겨요.|Deux planches par travée. Garde de la place.|Zwei Bretter je Feld. Platz lassen.|Dos tablas por tramo. Deja sitio.|Duas tábuas por vão. Deixe espaço.|Hai ván mỗi nhịp. Chừa chỗ nhé.|Her araya iki tahta. Yer bırak.|Dua papan tiap ruas. Sisakan ruang.|每段正好兩塊，先留出空位。|По две доски. Оставь место.|Due assi per tratto. Lascia spazio.".split("|"),
+    lastPlank: "第二块要正好长 {n}。|Second plank must be {n} long.|2枚目は長さ {n} でぴったり。|두 번째는 길이 {n}로.|Deuxième planche de longueur {n}.|Zweites Brett mit Länge {n}.|Segunda tabla de largo {n}.|Segunda tábua de tamanho {n}.|Ván thứ hai dài {n}.|İkinci tahta {n} uzunlukta.|Panjang papan kedua harus {n}.|第二塊要正好長 {n}。|Вторая доска длиной {n}.|Seconda asse di lunghezza {n}.".split("|")
+  };
   BooplandI18n.register('timber',Object.fromEntries(Object.entries(table).map(([lang,row])=>{
+    const idx=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'].indexOf(lang);
     const words=Object.fromEntries(names.map((key,i)=>[key,row[i]]));
     [words.backtrackOne,words.perfectOne]=singular[lang]??[words.backtrack,words.perfect];
+    for(const [name,values]of Object.entries(extra)) words[name]=values[idx];
     return [lang,words];
   })));
 })();

@@ -15,6 +15,10 @@
       all |= dirt.at(-1) | water.at(-1);
       if (dirt.at(-1)) bit <<= c === '~' ? 2 : 1;
     }
+    // The raised half of each paired mat flips on contact. Dirt and water
+    // keep their original bit positions for older rinks and saved replays.
+    const latch = grid.includes('a') ? bit : 0;
+    const raised = (c,mask) => c === (mask & latch ? 'b' : 'a');
     const initial = start | (all << 6);
     for (let p = 0; p < grid.length; p++) {
       tracks.push(directions.map(([dx,dy]) => {
@@ -35,9 +39,11 @@
       let pos = state & 63, mask = state >>> 6;
       for (const n of tracks[pos][dir]) {
         pos = n;
+        if (raised(grid[n],mask)) { mask ^= latch; break; }
         if (water[n] & mask) mask ^= water[n];
         else if (dirt[n] & mask) { mask ^= dirt[n]; break; }
       }
+      if (pos === home && !(mask & all)) return home;
       return pos | mask << 6;
     }
 
@@ -70,7 +76,7 @@
       return count;
     }
 
-    return { width, height, grid, home, initial, dirt, water, slide, solve, remaining };
+    return { width, height, grid, home, initial, raised, dirt, water, slide, solve, remaining };
   }
   root.SoapRules = { rink, directions };
 })(typeof window === 'undefined' ? module.exports : window);

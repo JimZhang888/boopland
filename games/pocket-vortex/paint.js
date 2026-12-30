@@ -208,6 +208,15 @@ const StreetArt = typeof City === "undefined" ? null : (() => {
         oval(x,y,rad,rad*(o.i<3?.75:.47),'#a3cd9130','#538160',1.5);
       }
     }
+    if(g.anchor){
+      const x=(g.anchor.x-cx)*scale+w/2,y=(g.anchor.y-cy)*scale*tilt+h/2;
+      const radius=r*1.44;
+      ctx.save();ctx.setLineDash([7,5]);
+      oval(x,y,radius,radius*tilt,'#5ebae22d','#1d7397',3);
+      ctx.setLineDash([]);
+      ctx.beginPath();ctx.ellipse(x,y,radius+5,(radius+5)*tilt,0,-TAU/4,TAU*(g.anchor.left/6-.25));
+      ctx.strokeStyle='#245b86';ctx.lineWidth=3;ctx.stroke();ctx.restore();
+    }
     hole(g,r);
     near.sort((a,b)=>a.y-b.y);
     for(const {o,x,y,s,ok,dist} of near) {
@@ -272,6 +281,7 @@ const StreetArt = typeof City === "undefined" ? null : (() => {
     for(const o of g.objects)if(o.i===15&&!o.gone) {
       dot(o.x,o.y,4.1,'#a54528');dot(o.x,o.y,2.3,'#ffdf81');
     }
+    if(g.anchor){dot(g.anchor.x,g.anchor.y,6.5,'#1d6999');dot(g.anchor.x,g.anchor.y,4.4,'#e2f7fc')}
     dot(g.x,g.y,4.5,'#fffdf5');dot(g.x,g.y,3.25,'#202133');
   }
   return {size,reset,draw,bite,announce,mini,tapTarget,eye,ready,

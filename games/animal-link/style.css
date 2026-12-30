@@ -140,6 +140,12 @@ svg { display: block; }
 }
 .tile-face::before { content: ""; position: absolute; inset: 5%; border-radius: inherit; border: 1px solid #cf9a524f; }
 .tile svg { position: absolute; inset: 6%; width: 88%; height: 88%; transform: rotate(var(--tilt)); pointer-events: none; }
+.tile[data-current]::after {
+  content: attr(data-current); position:absolute; bottom:3%; right:3%; line-height:1.1;
+  background:#fffae6; color:#23645d; border:1px solid #658a7a; font-weight:800;
+  border-radius:50%; width:1.2em; font-size:clamp(11px,calc(var(--gutter) * .55),17px);
+}
+.tile[data-current].selected::after { background:#306455; color:#fff8d0 }
 .tile:focus-visible { outline-offset: -2px; border-radius: 20%; z-index: 1; }
 .tile:is(.selected,.hinted,.clearing) .tile-face {
   background-color: #ffe799; background-image: var(--paper-grain);

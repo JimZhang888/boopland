@@ -35,6 +35,17 @@ const Glass = (() => {
     }
     path('M0 -12L4 0L0 12L-4 0Z','#ffce68','#845531',1.2);c.restore();
   }
+  function gate(x,y,i){
+    c.save();c.translate(x,y);c.rotate(i*Math.PI/2);
+    box(-27,-28,54,56,13,'#fce6ce','#955137',2);
+    for(const dx of [-21,21]){
+      line(dx,-19,dx,19,'#955137',3);
+      oval(dx,0,4,4,'#fcc45d','#955137',2);
+    }
+    path('M-15 0L0 -20L15 0H6V18H-6V0Z','#ce583f','#8e452d',2);
+    line(0,-10,0,12,'#fff8ce',3);
+    c.restore();
+  }
   function setup(canvas,w,h,ratio){
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
     c=canvas.getContext('2d');c.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
@@ -82,6 +93,7 @@ const Glass = (() => {
         oval(x,y+24,26,7,'#555b3430');
         sprite(v==='#'?5:v==='*'?4:3,x,y,v==='#'?81:77,v==='+'?(rand()-.5)*1.6:0);
       }
+      if(Rain.gates.includes(v))gate(x,y,Rain.gates.indexOf(v));
       if(v==='-'||v==='|')split(x,y,v==='|');
     });
     setup(canvas,W,H,ratio);pane=c;
@@ -239,6 +251,7 @@ const Glass = (() => {
     const icon=document.createElement('canvas');setup(icon,72,72,2);
     if(kind==='drop')drop(36,36,29,true);
     else if(kind==='dew')drop(36,36,20,false);
+    else if(kind==='gate')gate(36,36,1);
     else if(kind==='split')split(36,36,false);
     else sprite(kind,36,36,72);
     icon.setAttribute('aria-hidden','true');c=pane;return icon;

@@ -2,6 +2,7 @@
   'use strict';
   const messages = {
   "zh-CN": {
+    "swapTip": "拖动侧景中的楼换位，或按 Shift + 方向键。",
     "pageTitle": "楼影花园 · Boopland",
     "name": "楼影花园",
     "tagline": "一格高楼，一园光影",
@@ -123,6 +124,7 @@
     "helpZoom": "点棋盘左上角的放大镜，逐格填写。用 ‹ › 换行，用 ↕ 或 ↔ 切换方向。"
   },
   "en": {
+    "swapTip": "Drag a tower in the skyline to swap, or use Shift + arrows.",
     "pageTitle": "Skyscraper Garden · Boopland",
     "name": "Skyscraper Garden",
     "tagline": "Little towers, room for light",
@@ -244,6 +246,7 @@
     "helpZoom": "Tap the magnifier at top left to edit a whole line. Use ‹ › for adjacent lines and ↕ or ↔ to change axis."
   },
   "ja": {
+    "swapTip": "側面図のビルをドラッグ、または Shift＋矢印で交換。",
     "pageTitle": "ビル影の庭 · Boopland",
     "name": "ビル影の庭",
     "tagline": "小さなビルに、光の居場所を",
@@ -365,6 +368,7 @@
     "helpZoom": "左上の虫眼鏡で一列を拡大。‹ › で隣へ、↕ ↔ で縦横を変更。"
   },
   "ko": {
+    "swapTip": "측면도에서 건물을 끌거나 Shift + 방향키로 교환하세요.",
     "pageTitle": "빌딩 그림자 정원 · Boopland",
     "name": "빌딩 그림자 정원",
     "tagline": "작은 빌딩에 빛을 심어요",
@@ -486,6 +490,7 @@
     "helpZoom": "왼쪽 위 돋보기로 한 줄을 확대해요. ‹ ›는 이웃 줄로 이동하고 ↕ ↔는 방향을 바꿔요."
   },
   "fr": {
+    "swapTip": "Glissez une tour du profil ou utilisez Maj + flèches pour échanger.",
     "pageTitle": "Jardin des tours · Boopland",
     "name": "Jardin des tours",
     "tagline": "De petites tours, une place au soleil",
@@ -607,6 +612,7 @@
     "helpZoom": "Utilisez la loupe en haut à gauche pour remplir une ligne. ‹ › change de ligne et ↕ ↔ change d’axe."
   },
   "de": {
+    "swapTip": "Türme in der Ansicht ziehen oder mit Umschalt + Pfeilen tauschen.",
     "pageTitle": "Turmgarten · Boopland",
     "name": "Turmgarten",
     "tagline": "Kleine Türme, Platz für Licht",
@@ -728,6 +734,7 @@
     "helpZoom": "Mit der Lupe links oben eine Reihe bearbeiten. ‹ › wechselt die Reihe und ↕ ↔ die Achse."
   },
   "es": {
+    "swapTip": "Arrastra una torre del perfil o usa Mayús + flechas para cambiarla.",
     "pageTitle": "Jardín de torres · Boopland",
     "name": "Jardín de torres",
     "tagline": "Pequeñas torres, espacio para la luz",
@@ -849,6 +856,7 @@
     "helpZoom": "Usa la lupa superior izquierda para editar una línea. ‹ › cambia de línea y ↕ ↔ cambia de eje."
   },
   "pt-BR": {
+    "swapTip": "Arraste uma torre no perfil ou use Shift + setas para trocar.",
     "pageTitle": "Jardim de torres · Boopland",
     "name": "Jardim de torres",
     "tagline": "Pequenas torres, espaço para a luz",
@@ -970,6 +978,7 @@
     "helpZoom": "Use a lupa no alto à esquerda para editar uma linha. ‹ › muda a linha e ↕ ↔ muda o eixo."
   },
   "vi": {
+    "swapTip": "Kéo tháp trong hình chiếu hoặc dùng Shift + mũi tên để đổi.",
       "pageTitle": "Vườn cao ốc · Boopland",
       "name": "Vườn cao ốc",
       "tagline": "Tháp nhỏ, chỗ cho ánh sáng",
@@ -1091,6 +1100,7 @@
       "helpZoom": "Chạm kính lúp ở góc trên trái để điền từng ô. Dùng ‹ › đổi dãy và ↕ hoặc ↔ đổi hướng."
     },
   "tr": {
+    "swapTip": "Görünümde kuleyi sürükle veya Shift + oklarla değiştir.",
       "pageTitle": "Gökdelen bahçesi · Boopland",
       "name": "Gökdelen bahçesi",
       "tagline": "Küçük kuleler, ışık için yer",
@@ -1212,6 +1222,7 @@
       "helpZoom": "Kare kare girmek için sol üstteki büyütece dokun. ‹ › ile dizi, ↕ veya ↔ ile yön değiştir."
     },
   "id": {
+    "swapTip": "Seret menara di profil atau pakai Shift + panah untuk menukar.",
       "pageTitle": "Taman Pencakar Langit · Boopland",
       "name": "Taman Pencakar Langit",
       "tagline": "Menara kecil, ruang untuk cahaya",
@@ -1333,6 +1344,7 @@
       "helpZoom": "Ketuk kaca pembesar kiri atas untuk mengisi tiap petak. Ganti deret dengan ‹ › dan arah dengan ↕ atau ↔."
     },
   "zh-TW": {
+    "swapTip": "拖曳側景中的樓換位，或按 Shift + 方向鍵。",
       "pageTitle": "樓影花園 · Boopland",
       "name": "樓影花園",
       "tagline": "一格高樓，一園光影",
@@ -1454,6 +1466,7 @@
       "helpZoom": "點棋盤左上角的放大鏡，逐格填寫。用 ‹ › 換行，用 ↕ 或 ↔ 切換方向。"
     },
   "ru": {
+    "swapTip": "Меняй башни в профиле перетаскиванием или Shift + стрелки.",
       "pageTitle": "Сад небоскрёбов · Boopland",
       "name": "Сад небоскрёбов",
       "tagline": "Малые башни, место для света",
@@ -1575,6 +1588,7 @@
       "helpZoom": "Нажмите на лупу вверху слева и заполняйте клетки по очереди. ‹ › меняют линию, ↕ и ↔ — направление."
     },
   "it": {
+    "swapTip": "Trascina le torri nel profilo o usa Maiusc + frecce per scambiarle.",
       "pageTitle": "Giardino di grattacieli · Boopland",
       "name": "Giardino di grattacieli",
       "tagline": "Piccole torri, spazio alla luce",

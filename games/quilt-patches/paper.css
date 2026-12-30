@@ -44,6 +44,10 @@ strong{display:block;font:bold clamp(24px,3.8vh,39px)/1.2 Georgia,serif;color:va
 #rack button::before{content:"";position:absolute;inset:5px;border:1px dashed #d8c7aa;border-radius:9px}
 #rack button[aria-pressed=true]{background:#fff1cc;border:2px solid #ba7344;box-shadow:0 3px 0 #ca966c55}
 #rack button:disabled{opacity:.44;cursor:default}
+#rack .turnable::after{content:'↻';position:absolute;right:4px;bottom:3px;font-size:15px;font-weight:700;color:#855532}
+.turns{display:flex;gap:6px;justify-content:center}
+.turns button{display:grid;place-items:center;min-width:0;flex:1;gap:4px;padding:4px;font-size:13px;overflow-wrap:anywhere}
+.turns canvas{width:min(100%,88px);height:auto;aspect-ratio:1}
 #rack canvas{position:absolute}
 #trade{position:relative;flex:1.14}
 #trade b{background:#ae553e;color:white;border-radius:50%;font-size:13px;line-height:20px;width:20px}

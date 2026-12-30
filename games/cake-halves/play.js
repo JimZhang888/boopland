@@ -66,6 +66,7 @@
     }catch{}
   }
   let cake,art,plate,width,height,scale,ratio,baseX,baseY;
+  let pin=null;
   let result=null, ghost=null, drag=null, start=0, anim=0, notice='', expiry=0, streak=0, firstClear=false;
   function format(n){
     return (n/10).toLocaleString(BooplandI18n.language,{maximumFractionDigits:1});
@@ -123,8 +124,16 @@
         if(drag?.line){
           const line=drag.line;
           if(Math.abs(line.d)<241)Bakery.guide(...endpoints(line),1,line.blocked);
-        }else if(!drag && !ghost && !random && current===0 && scores[0]===null){
+        }else if(!pin && !drag && !ghost && !random && current===0 && scores[0]===null){
           Bakery.guide({x:-185,y:161},{x:185,y:-161},.86);
+        }
+        if(pin){
+          ctx.save();ctx.translate(pin.x,pin.y);
+          ctx.lineWidth=3;ctx.strokeStyle='#97482c';ctx.fillStyle='#fff4cd';
+          ctx.beginPath();ctx.arc(0,0,12,0,Math.PI*2);ctx.fill();ctx.stroke();
+          ctx.fillStyle='#e06e64';ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.fill();
+          ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(0,0,46,0,Math.PI*2);ctx.stroke();
+          ctx.restore();
         }
       }
     });
@@ -169,8 +178,8 @@
       message(tr(r.hits.length?'hit':!won?'missed':firstClear?'clear':!r.error?'perfect':r.stars===3?'gold':'good',format(r.error)),!won,r.stars);
     }else{
       labels.forEach(el=>el.hidden=true);
-      table.setAttribute('aria-label',tr('swipe'));
-      message(tr(notice || (drag?.line?(drag.line.blocked?'hit':'release'):ghost?'saved':'swipe')),!!notice||drag?.line?.blocked);
+      table.setAttribute('aria-label',tr(pin?'pinned':'aim'));
+      message(tr(notice || (drag?.line?(drag.line.blocked?'hit':'release'):pin?'pinned':ghost?'saved':'aim')),!!notice||drag?.line?.blocked);
     }
     const scaleList=$('#scale');scaleList.replaceChildren();
     for(const n of [1,2,3]){
@@ -179,7 +188,7 @@
     }
   }
   function load(previous=null){
-    result=null;drag=null;ghost=previous;notice='';firstClear=false;
+    result=null;drag=null;pin=null;ghost=previous;notice='';firstClear=false;
     if(random){
       run??=order(0,-1);streak=run.streak;
       cake=Pastry.make(run.index,run.spin,run.goal,Math.max(5,10-streak));
@@ -194,7 +203,7 @@
   function split(line){
     const r=Pastry.cut(cake,line.n,line.d);
     if(r.share<1 || r.share>999)return flash();
-    result=r;
+    pin=null;result=r;
     readScores();
     if(random){
       if(r.stars){
@@ -221,15 +230,13 @@
   }
   function move(e){
     if(!drag||drag.id!==e.pointerId)return;
-    const p=point(e),dx=p.x-drag.x,dy=p.y-drag.y;
-    const len=Math.hypot(dx,dy);
-    if(len<48){
+    const line=Pastry.aim(pin||drag,point(e));
+    if(!line){
       if(drag.line){drag.line=null;update();render()}
       return;
     }
-    const n={x:-dy/len,y:dx/len};
-    drag.length=len;
-    preview(n,Pastry.dot(drag,n));
+    drag.length=line.length;
+    preview(line.n,line.d);
   }
   function cancel(){
     if(!drag)return;
@@ -240,23 +247,29 @@
     table.setPointerCapture(e.pointerId);
     drag={...point(e),id:e.pointerId};notice='';
     tones([294]);update();render();
+    if(pin)move(e);
   });
   table.addEventListener('pointermove',move);
   table.addEventListener('pointerup',e=>{
     if(!drag||drag.id!==e.pointerId)return;
     move(e);
     const {line,length,x,y}=drag;drag=null;
-    if(!line){
-      if(length){update();render()}else flash();
-      return;
-    }
+
     // Only accept a swipe that contacts the cake, even when its extension
     // would have intersected it from empty table space.
     const surface=new Path2D();
     cake.points.forEach((p,i)=>i?surface.lineTo(p.x,p.y):surface.moveTo(p.x,p.y));
     ctx.save();ctx.resetTransform();
-    let contact=false;
-    for(let i=0;i<=length;i+=4){
+    if(!line){
+      const p=point(e);
+      const tap=!length&&Math.hypot(p.x-x,p.y-y)<14;
+      if(tap&&pin)pin=null;
+      else if(tap&&ctx.isPointInPath(surface,x,y))pin={x,y};
+      else if(!length){ctx.restore();flash();return}
+      ctx.restore();update();render();return;
+    }
+    let contact=!!pin;
+    for(let i=0;!contact&&i<=length;i+=4){
       if(ctx.isPointInPath(surface,x+line.n.y*i,y-line.n.x*i)){contact=true;break}
     }
     ctx.restore();
@@ -275,7 +288,7 @@
       }
       return;
     }
-    if(e.key==='Escape')return cancel();
+    if(e.key==='Escape'){pin=null;cancel();update();render();return}
     if(drag?.id!=null || !['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(e.key))return;
     e.preventDefault();
     if(e.repeat && ['Enter',' '].includes(e.key))return;
@@ -288,7 +301,12 @@
     if(e.key==='ArrowRight')drag.angle+=delta*Math.PI/180;
     if(e.key==='ArrowUp')drag.d=Math.max(-200,drag.d-delta);
     if(e.key==='ArrowDown')drag.d=Math.min(200,drag.d+delta);
-    preview({x:-Math.sin(drag.angle),y:Math.cos(drag.angle)},drag.d);
+    const n={x:-Math.sin(drag.angle),y:Math.cos(drag.angle)};
+    if(pin){
+      if(e.key==='ArrowUp'||e.key==='ArrowDown')pin=null;
+      else drag.d=Pastry.dot(pin,n);
+    }
+    preview(n,drag.d);
   });
   const thumbs=[];
   function album(){

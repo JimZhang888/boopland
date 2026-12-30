@@ -77,7 +77,18 @@
     if (icon.getAttribute('href')!=='#'+task.id) icon.setAttribute('href','#'+task.id);
     text('task-total',t('tasks')+' '+game.tasks+(isDaily?'/3':''));
     text('runs',t('runs')+' '+game.runs+dailyNeed+(isDaily&&game.peak>=plan.need?' ✓':''));
-    text('queue',t('nextTask')+'  '+t(game.taskAt(1).id)+'  →  '+t(game.taskAt(2).id));
+    const swap=$('swap-task'), queued=game.deferred, next=game.taskAt(1);
+    const stored=queued && game.tasks===queued.start, preview=queued && !stored ? task : next;
+    const progress=stored ? ' '+queued.beat+'/'+next.beats.length : '';
+    const label=stored ? t('onHold') : queued ? t('backOn') : t('swapTask');
+    text('queue',t('nextTask')+'  '+t(next.id)+progress+'  →  '+t(game.taskAt(2).id));
+    swap.disabled=!game.canSwap;
+    attribute(swap,'data-stored',!!queued);
+    attribute($('swap-icon'),'href','#'+preview.id);
+    text('swap-sign',stored ? '⏸' : queued ? '↪' : '⇅');
+    text('swap-label',label+progress);
+    attribute(swap,'title',t('swapGuide'));
+    attribute(swap,'aria-label',label+' · '+t(preview.id)+progress);
     text('task-title',t(task.id)); text('beat',beat+'/'+task.beats.length+' · +'+task.points);
     text('task-tip',t(flight?'send':task.id==='stretch'?'stretchTip':'band'));
     $('zone').style.left=100*m.lo/m.period+'%';
@@ -208,6 +219,12 @@
   });
   action.addEventListener('contextmenu',event=>event.preventDefault());
   action.addEventListener('click',()=>{ if (game.state==='ready') start(); });
+  function swapTasks() {
+    if (!game.swap()) return;
+    render();
+    action.focus({preventScroll:true});
+  }
+  $('swap-task').onclick=swapTasks;
   $('classic').onclick=()=>{ isDaily=false; ready(); };
   $('daily').onclick=()=>{ isDaily=true; ready(); };
   $('prev').onclick=()=>{ desk=(desk+2)%3; ready(); };
@@ -224,6 +241,7 @@
   $('help-done').onclick=()=>dialog.close();
   document.addEventListener('keydown',event=>{
     if (dialog.open||album.open||event.altKey||event.ctrlKey||event.metaKey) return;
+    if (event.code==='KeyE'&&!event.repeat) swapTasks();
     if (event.code==='Space') {
       if (event.target.closest('button,a,input,select,textarea')&&event.target!==action) return;
       event.preventDefault();

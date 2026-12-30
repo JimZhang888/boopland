@@ -63,6 +63,9 @@ label{font-weight:600;color:var(--muted);font-size:15px}
 .tile img{position:absolute;width:73%;height:73%;object-fit:contain;top:10%;left:9%;filter:drop-shadow(0 2px 1px #67452426);pointer-events:none;z-index:1}
 .tile b{position:absolute;bottom:7%;right:7%;border-radius:50% 48% 53% 49%;width:36%;height:36%;display:grid;place-items:center;background:#634934;color:#fffefa;box-shadow:0 0 0 clamp(1px,calc(var(--cell)*.012),2px) #fff8e9;font:bold calc(var(--cell)*.26)/1 "Segoe UI",sans-serif;z-index:2}
 .tile.live b{background:var(--green)}
+.tile .seal:not([hidden]){position:absolute;left:6%;top:6%;width:32%;height:32%;display:grid;place-items:center;z-index:2;font:700 calc(var(--cell)*.235)/1 Georgia,serif;color:#fff6e4;border-radius:30%;background:#9b382a;border:2px solid #ffe1a0;box-shadow:1px 1px 1px #84533844;transform:rotate(-8deg)}
+#bottom .tabs{flex:1}
+#bottom .tab{overflow-wrap:anywhere;padding:5px 3px}
 .tile.treasure img{left:17%;top:17%;height:64%;width:66%}
 .tile.treasure b{background:#9f641c}
 .actor{pointer-events:none;z-index:4;object-fit:contain;filter:drop-shadow(0 2px 2px #77645047);left:0;top:0;translate:calc(var(--x) * 100%) calc(var(--y) * 100%);transition:translate .17s ease-out}

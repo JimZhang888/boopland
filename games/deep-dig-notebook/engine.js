@@ -119,6 +119,19 @@
   const power=(s,id)=>s.upgrades.drill+1+(paired(s,1)&&s.map[id].kind==='stone'?3:0);
   const hits=(s,id)=>Math.ceil(s.hp[id]/power(s,id));
   const loss=s=>s.bag.slice(0,Math.floor(s.bag.length/2)).reduce((v,id)=>v+s.map[id].value,0);
+  // A pressure pulse can only fracture exposed rock. It never collects
+  // resources, crosses a drill tier or opens the last layer of a tile.
+  function pulsePlan(s){
+    const faces=[];
+    if(s.y>0)DIRS.forEach(([dx,dy],i)=>{
+      const x=s.x+dx,y=s.y+dy;
+      if(x<0||x>=WIDTH||y>=HEIGHT)return;
+      const id=index(x,y),cost=hits(s,id);
+      if(cost>1&&s.map[id].zone<=s.upgrades.drill)faces.push({id,i,cost});
+    });
+    const saved=faces.reduce((sum,f)=>sum+f.cost-1,0)-2;
+    return {faces,saved,ok:s.phase==='playing'&&faces.length>=2&&saved>0&&s.energy>2};
+  }
   function forecast(s){
     return {steps:path(s).length-1,sale:bagValue(s),loss:loss(s),margin:s.energy-1};
   }
@@ -198,6 +211,13 @@
       if(s.y===0) return result(false,'atCamp');
       if(!path(s)) return result(false,'noPath');
       s.x=9;s.y=0;s.turns++;const values=bank(s);return result(true,'returned',values);
+    }
+    if(action.type==='pulse'){
+      const plan=pulsePlan(s);
+      if(!plan.ok)return result(false,'pulseHelp');
+      for(const f of plan.faces)s.hp[f.id]=1;
+      s.energy-=2;s.used+=2;s.turns+=2;s.spent+=2;
+      return result(true,'fractured',{count:plan.faces.length});
     }
     if (action.type==='cell') {
       if(s.y===0) return result(false,'atCamp');
@@ -323,5 +343,5 @@
       return {state:validate(d),ok:true};}
     catch {return {state:newGame(),ok:false};}
   }
-  return Object.freeze({WIDTH,HEIGHT,DEFAULT_SEED,VERSION,RELICS,PRICES,REWARDS,VALUES,DIRS,index,zone,makeMap,newGame,capacity,battery,load,soldValue,bagValue,goals,path,markers,hits,forecast,paired,checkpoint,surveyDone,perform,serialize,deserialize});
+  return Object.freeze({WIDTH,HEIGHT,DEFAULT_SEED,VERSION,RELICS,PRICES,REWARDS,VALUES,DIRS,index,zone,makeMap,newGame,capacity,battery,load,soldValue,bagValue,goals,path,markers,hits,pulsePlan,forecast,paired,checkpoint,surveyDone,perform,serialize,deserialize});
 });

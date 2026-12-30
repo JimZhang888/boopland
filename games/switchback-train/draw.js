@@ -262,6 +262,12 @@
     setup(ctx);c.clearRect(0,0,W,H);
     c.drawImage(surface,0,0,surface.width/ratio,surface.height/ratio);
     track(state.s,phase);
+    if(state.line?.length>1){
+      const pts=state.line.map(point);
+      path(pts,'#fff8df',17);
+      path(pts,'#bf7e24',8);
+      for(const [x,y] of pts)oval(x,y,9,9,'#ffdf7d','#91501b',2);
+    }
     train(state.s,phase);
     const boarding=state.legal.find(v=>v.d===hover&&v.s.left!==state.s.left);
     if(state.guide) clue(state.guide);

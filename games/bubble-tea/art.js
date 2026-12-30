@@ -247,11 +247,47 @@ window.BobaArt = (() => {
       oval(6,6,3,2.5,'#fffdef99');
     });
   }
+  // The stream leaves a thin layer on the inside wall. Shaking blends
+  // the drink, while the thicker, slower streaks remain under the ice.
+  function streaks(s,dark) {
+    if(!s.lines?.length)return;
+    const [start,first]=s.lines[0];
+    if(s.lines.every(([x,i])=>i===first&&Math.abs(x-start)<3))return;
+    let px=start,py=355;
+    c.save();
+    c.globalAlpha*=.87-.22*s.mixed;
+    for(const [k,[x,i]] of s.lines.entries()){
+      const y=356-k*4.85+5*Math.sin(k*.4)*(1-s.mixed);
+      const f=milk[i], tint=i===3?'#8f4f2d':mix(f,'#e09f58',.17);
+      const spread=Math.min(24,Math.abs(x-px)/3);
+      const alpha=Math.min(1,(s.lines.length-k)*.5);
+      const curve=new Path2D();
+      curve.moveTo(px,py);
+      curve.quadraticCurveTo((px+x)*.5,py+spread*.8,x,y);
+      render(curve,null,mix(tint,dark,.28),14+spread*.32);
+      render(curve,null,tint,11+spread*.32);
+      render(curve,null,mix(f,'#fff9ec',.47),3);
+      if(spread>10||k%6===2){
+        oval(px,py+7,4,11*alpha,tint);
+        oval(px-1,py+13*alpha,2,2,mix(f,'#fff9ec',.6));
+      }
+      px=x;py=y;
+    }
+    c.restore();
+  }
   function liquid(s) {
     const {phase,r,t,pour,mixed,drank,wave}=s;
-    const [light,dark,blend]=tea[r[0]],m=milk[r[2]];
+    const [light,dark,blend]=tea[r[0]];
+    let m=milk[r[2]],cocoa=r[2]===3?1:0;
+    if(s.lines?.length){
+      let cups=0;
+      const counts=[0,0,0,0];
+      for(const [,flavour] of s.lines)counts[flavour]++;
+      counts.forEach((n,i)=>{if(n){cups+=n;m=mix(m,milk[i],n/cups)}});
+      cocoa=counts[3]/cups;
+    }
     const y=441-(116+154*pour)*(1-drank), radius=100+(437-y)*.098;
-    const base=mix(blend,m,r[2]===3?.52:.26), mid=mix(light,base,mixed);
+    const base=mix(blend,m,.26+.26*cocoa), mid=mix(light,base,mixed);
     const top=mix(m,base,mixed), bottom=mix(dark,base,mixed*.84);
     const skin=mix(light,top,clamp(pour*7)), height=clamp((441-y)/28);
     const motion=s.wave*.41+Math.sin(t*4.7)*s.pop*4;
@@ -282,6 +318,7 @@ window.BobaArt = (() => {
         }
         c.restore();
       }
+      streaks(s,dark);
       for(let i=0;i<75;i++) {
         const x=seed(i+240)*206-103;
         const h=y+((seed(200+i)*274-t*6)%274+274)%274;
@@ -300,7 +337,7 @@ window.BobaArt = (() => {
         for(let i=0;i<3;i++) {
           const k=(t*2+i/3)%1;
           c.save(); c.globalAlpha=1-k;
-          oval(-16,y,16+42*k,3+7*k,null,'#fffbee',2); c.restore();
+          oval(s.spout??-16,y,16+42*k,3+7*k,null,'#fffbee',2); c.restore();
         }
       }
       c.save();c.globalAlpha=clamp((1-drank)*5)*.87;
@@ -344,9 +381,9 @@ window.BobaArt = (() => {
   }
   function pourJug(s,y) {
     const on=s.pressing||s.reach>0;
-    const x=-15, lip=86+2*Math.sin(s.t*2);
+    const x=s.spout??-15, lip=86+2*Math.sin(s.t*2);
     if(on) {
-      const m=milk[s.r[2]],p=new Path2D(), w=7+2*Math.sin(s.t*8);
+      const m=milk[s.pattern?.[s.lines.length]?.[1]??s.r[2]],p=new Path2D(), w=7+2*Math.sin(s.t*8);
       p.moveTo(x-7,lip);p.bezierCurveTo(x-10,lip+36,x-2-w,y-11,x-14,y+1);
       p.quadraticCurveTo(x-2,y+8,x+15,y);
       p.bezierCurveTo(x+4,y-11,x+w,lip+11,x+9,lip-3);p.closePath();
@@ -356,7 +393,7 @@ window.BobaArt = (() => {
         oval(x+(i%2?1:-1)*(11+k*25),y-26*Math.sin(k*3.14),3*(1-k),4*(1-k),m);
       }
     }
-    withPen(x,lip,on?-.46:-.22,.9,()=>jug(s.r[2]));
+    withPen(x,lip,on?-.46:-.22,.9,()=>jug(s.pattern?.[s.lines.length]?.[1]??s.r[2]));
   }
   // Both the painted tube and moving pearls pivot at the hole in the lid.
   function tube(x=18) {

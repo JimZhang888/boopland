@@ -81,6 +81,8 @@ header h1{flex:1;font:600 clamp(16px,3.6vw,22px)/1.03 var(--title);overflow-wrap
 .fit .plus{color:#946934;font-weight:800;font-size:20px}
 .fit:disabled{box-shadow:none;background-color:#f5efdf;border-color:#d9cdb2}
 .fit:disabled .plus{display:none}
+.fit.wound:disabled{background-color:#fff1ae;border-color:#b3792f}
+.fit.wound small{color:#8b4b19}
 .turn{border-color:#ac7439;background:var(--grain),#f8d999;color:#674421;gap:9px}
 .turn svg{height:28px;width:28px;stroke-width:2.3}
 .ring+.ring .turn{border-color:#648b8b;background:var(--grain),#cae2de;color:#28545a}

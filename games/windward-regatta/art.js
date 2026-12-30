@@ -21,7 +21,7 @@ const RegattaArt = (() => {
     p.save();p.translate(x,y);p.rotate(deg*rad);p.scale(size,size);
     path('M0 10 L0 -10 M-6 -3 L0 -10 6 -3',null,colour,2.1);p.restore();
   }
-  function craft(x,y,h,trim,style,t,v){
+  function craft(x,y,h,trim,style,t,v,sail=0){
     const [main,light,dark]=hulls[style];
     p.save();p.translate(x,y);p.rotate(h*rad);
     if(v>1){
@@ -43,11 +43,19 @@ const RegattaArt = (() => {
     path('M-8 12 L0 7 8 12 M0 6 V-13',null,tan,.95);
     // A curved, folded mainsail opens on the leeward side of the mast.
     p.scale(trim<0?-1:1,1);
+    if(sail===1){
+      path('M0 -20 Q-33 -23 -24 11 Q-5 -1 0 -20Z','#f7be60','#8b4a27',1.5);
+      path('M-7 -20 Q-24 -18 -24 8 Q-18 -10 -7 -20Z','#fff5c7');
+      path('M-24 11 L-6 14',null,tan,1.1)
+    }
+    p.save();
+    if(sail===-1)p.scale(.68,.58);
     const w=10+Math.abs(trim)*.086;
     path('M0 -16 Q-'+(w+1)+' -6 -'+w+' 10 L1 6Z',white,tan,1.25);
     path('M0 -15 Q-'+w+' -5 -'+w+' 9 L-'+(w-4)+' 5 Z',main,dark,.75);
     path('M-2 -8 Q-6 -3 -6 1 L0 -1 Z',main);
     path('M2 -14 L9 3 2 1Z','#f8ead1',tan,.85);
+    p.restore();
     path('M0 -21 L0 8',null,tan,1.3);
     path('M0 -22 L-9 -19 L0 -17Z',main,dark,.7);
     p.restore();
@@ -197,7 +205,7 @@ const RegattaArt = (() => {
     }
     if(b.flash)circle(b.x,base,26+(1-b.flash/.72)*34,null,'#fffdf2',2);
     if(b.stun)circle(b.x,base,22,null,coral,1.5);
-    craft(b.x,base,b.h,b.trim,0,t,b.done?0:b.v);
+    craft(b.x,base,b.h,b.trim,0,t,b.done?0:b.v,b.sail);
     if(b.frames===0)label('▼',b.x,base-39,coral,15);
   }
   function route(canvas,c,b,old){

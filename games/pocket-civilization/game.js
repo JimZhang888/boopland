@@ -7,6 +7,8 @@
   const storage=window.BooplandProgress();
   const G=window.PocketGuide;
   const extraText = {
+    rotate: ["换防","Relieve","交代","교대","Relève","Ablösen","Relevo","Troca","Đổi chỗ","Değiş","Ganti","換防","Смена","Cambio"],
+    rotateTip: ["与相邻友军交换位置，双方分别支付进入对方地形的行动力，离开驻防状态。","Trade places with a neighboring ally. Both pay to enter the new terrain and drop fortification.","隣の味方と交代。双方が移動先の地形コストを払い、守備を解除。","인접 아군과 교대해요. 각자 새 지형의 이동력을 쓰고 방어 태세가 풀려요.","Échangez les places avec un allié voisin. Chacun paie le terrain et quitte sa position fortifiée.","Mit Nachbareinheit tauschen. Beide zahlen Geländekosten und verlassen die Deckung.","Cambia con un aliado vecino. Ambos pagan el terreno y pierden la fortificación.","Troque com um aliado vizinho. Ambos pagam o terreno e deixam a fortificação.","Đổi chỗ với đồng minh liền kề. Cả hai tốn lượt di chuyển theo địa hình mới và rời thế phòng thủ.","Komşu birlikle yer değiştir. İkisi de arazi bedelini öder ve savunmadan çıkar.","Tukar posisi dengan sekutu sebelah. Keduanya membayar biaya medan baru dan melepas pertahanan.","與相鄰友軍交換位置，雙方分別支付進入對方地形的行動力，離開駐防狀態。","Поменяйся местами с соседним союзником. Оба платят за местность и покидают укрепления.","Scambia posto con un alleato vicino. Entrambi pagano il costo del terreno e lasciano la fortificazione."],
     settle: ["移民前往 {to}","Settler to {to}","開拓者を {to} へ","이주민을 {to}로","Colon vers {to}","Siedler nach {to}","Colono a {to}","Colono até {to}", "Dân định cư đến {to}", "Yerleşimci hedefi {to}", "Pemukim menuju {to}", "移民前往 {to}", "Поселенец идёт в {to}", "Colono verso {to}"],
     site: ["目标 {to}，离其他城市至少 3 格。","Aim for {to}, at least 3 tiles from any city.","他の都市から3マス以上の {to} を目指そう。","다른 도시에서 3칸 이상 떨어진 {to}로 가세요.","Visez {to}, à 3 cases ou plus des autres villes.","Ziel {to} liegt mindestens 3 Felder von anderen Städten entfernt.","Ve a {to}, al menos a 3 casillas de otras ciudades.","Vá até {to}, a pelo menos 3 casas de outras cidades.", "Đến {to}, cách mọi thành ít nhất 3 ô.", "Hedef {to}, tüm şehirlerden en az 3 kare uzakta.", "Tujuan {to}, minimal 3 petak dari kota lain.", "目標 {to}，離其他城市至少 3 格。", "Цель {to}, минимум в 3 клетках от других городов.", "Meta {to}, ad almeno 3 caselle da altre città."],
     enter: ["{item}进驻","Move {item} in","{item}を駐留","{item} 주둔","Installer · {item}","{item} einziehen","Alojar · {item}","Alojar · {item}", "Đưa {item} đến", "{item} gönder", "Kirim {item}", "{item}進駐", "Разместить «{item}»", "Invia {item}"],
@@ -47,7 +49,7 @@
   const plus = (key, args) => BooplandI18n.t('pocket-civilizationPlus.' + key, args);
 
   const E=window.PocketCiv, I=window.BooplandI18n, $=id=>document.getElementById(id);
-  const t=(key,values)=>I.t('pocketCiv.'+key,values);
+  const t=(key,values)=>key==='rotate'||key==='rotateTip'?plus(key,values):I.t('pocketCiv.'+key,values);
   const SAVE_KEY='boopland-pocket-civilization-v1';
   const canvas=$('map'), ctx=canvas.getContext('2d'), dialog=$('dialog'), body=$('dialog-body');
   const zoomButton=$('zoom');
@@ -337,6 +339,7 @@
         actions.append(button(t('cancel'),()=>{aim=null;render();}));
       } else if(unit.owner===0) {
         if(unit.kind==='worker') actions.append(button(t('improve'),()=>openDialog('improve',unit.id),'',!ready,'improve-land'));
+        if(E.relief(state,unit).length)actions.append(button('⇆ '+t('rotate'),()=>openDialog('relief',unit.id),'',!ready,'relieve'));
         actions.append(button(t('wait'),()=>commit({type:'wait',unit:unit.id}),'',!ready||!unit.moves,'wait-unit'));
       }
       hint.textContent=unit.owner===0 && aim===null && unit.moves && unit.kind!=='scout' ? t(unit.kind+'Desc'):'';
@@ -575,10 +578,25 @@
     dialog.dataset.view=kind;body.replaceChildren();body.scrollTop=0;
     body.classList.toggle('intro-body',kind==='intro');
     $('dialog-close').hidden=!active&&kind==='intro';
-    const titles={intro:'title',help:'help',menu:'menu',tech:'research',city:'chooseProject',improve:'improve',empire:'empire',log:'chronicle',restart:'restart',policy:'policy',agenda:'agenda',result:state.result?.winner===0?'win':state.result?.winner===1?'lose':'draw'};
+    const titles={intro:'title',relief:'rotate',help:'help',menu:'menu',tech:'research',city:'chooseProject',improve:'improve',empire:'empire',log:'chronicle',restart:'restart',policy:'policy',agenda:'agenda',result:state.result?.winner===0?'win':state.result?.winner===1?'lose':'draw'};
     $('dialog-title').textContent=t(titles[kind]||'title');
     if(kind==='intro') {
       welcome(payload);
+    } else if(kind==='relief'){
+      const u=state.units.find(v=>v.id===payload);
+      body.append(paragraph('rotateTip'));
+      const grid=el('div',undefined,'option-grid');
+      for(const {tile,ally,cost,back} of E.relief(state,u)){
+        const pick=button('',()=>{
+          if(commit({type:'relieve',unit:u.id,to:tile})){
+            closeDialog();showTrail([u.tile,tile]);
+          }
+        },'option',false,'relieve-'+tile);
+        pick.append(el('strong',t(u.kind)+' ⇆ '+t(ally.kind)),el('small',tileLabel(tile)),
+          el('small',t(u.kind)+' '+u.moves+' → '+(u.moves-cost)+' · '+t(ally.kind)+' '+ally.moves+' → '+(ally.moves-back)));
+        optionArt(pick,ally.kind);grid.append(pick);
+      }
+      body.append(grid);
     } else if(kind==='policy') {
       body.append(paragraph('policyHelp'));const grid=el('div',undefined,'option-grid'),p=state.players[0];
       for(const id of Object.keys(E.POLICIES)) {

@@ -20,6 +20,7 @@
   const pos=p=>'ABCDEFGH'[p%8]+((p>>3)+1);
   const valid=(n,max)=>Number.isInteger(n)&&n>=0&&n<max;
   const scores=Array.from({length:24},()=>[0,0]);
+  let mistAt=null;
   let field, variation=0, path=[], stack=[], tool='truck', message='', target=null, popup='', destination, randomBest=0;
   const cells=Array.from({length:64},(_,i)=>{
     const b=document.createElement('button');
@@ -84,14 +85,14 @@
   }
   function allowed(name){
     return !field.over && field.used<2 && ({
-      truck:field.water>0,plane:field.planes>0&&!field.used,
+      truck:field.water>0,mist:field.water>0&&!field.used,plane:field.planes>0&&!field.used,
       rescue:field.map.includes('deer'),line:true
     })[name];
   }
   function choose(){if(field.used<2&&!allowed(tool))tool=allowed('truck')?'truck':'line';}
   function start(i,v){
     dialog.close();field=F.mission(i,v);variation=v;
-    tool='truck';path=[];stack=[];target=null;message='';
+    mistAt=null;tool='truck';path=[];stack=[];target=null;message='';
     save();render();
   }
   function switchTo(i,v=0){
@@ -108,7 +109,7 @@
   function undo(){
     if(!stack.length)return;
     dialog.close();
-    field=stack.pop();
+    mistAt=null;field=stack.pop();
     const prev=path.pop()[0];
     tool=prev==='end'?'truck':prev;
     message='';target=null;
@@ -116,6 +117,10 @@
   }
   function play(a,p){
     if(field.over){open('report');return;}
+    if(a==='mist'&&mistAt!==p&&F.affected(field,a,p).length){
+      mistAt=p;target=null;message='confirmMist';render();return
+    }
+    mistAt=null;
     const next=apply(field,a,p);
     if(!next){target=null;message=field.used===2?'advance':'invalid';render();return;}
     const touched=a==='end'?F.forecast(field):F.affected(field,a,p);
@@ -126,6 +131,7 @@
     if(field.over)open('report');
   }
   function hint(){
+    mistAt=null;
     if(field.over)return;
     const guide=F.guide(field.index,variation);
     // Accept either order when two moves within one turn commute.
@@ -179,20 +185,21 @@
     const homes=field.map.reduce((n,k,i)=>n+(k==='home'&&!field.hot[i]),0), total=field.map.filter(k=>k==='home').length;
     const item=(id,n,low=false)=>'<span title="'+t(id)+'" aria-label="'+t(id)+' '+n+'" class="'+(low?'danger':'')+'">'+glyph(id)+n+'</span>';
     $('totals').innerHTML=item('tree',Math.floor(r.ratio*100)+'%',r.ratio<.78)+item('deer',r.rescued+'/2',r.rescued<2)+item('home',homes+'/'+total,homes<total)+item('fire',field.hot.filter(Boolean).length);
-    const forecast=F.forecast(field);
+    const forecast=F.forecast(field),mist=F.affected(field,'mist',mistAt);
     const skins={water:'river',rock:'stone',ash:'burnt',home:'sanctuary',deer:'sanctuary',gap:'cleared'};
     cells.forEach((b,i)=>{
       const k=field.map[i], lit=!!field.hot[i], wet=field.wet[i],marked=target&&target[0]!=='end'&&target[1]===i;
       const risk=forecast.includes(i);
+      const spray=mist.includes(i);
       const pic=lit?'fire':k==='tree'&&((i*31+field.index*17)%11)<3?'oak':k;
       const scale=k==='tree'&&!lit ? .75+(i*31%17)/98 : 1;
       const dx=(1-scale)*50,dy=(1-scale)*72;
       const art=['ash','gap'].includes(pic)?'':'<use href="#'+pic+'" transform="translate('+dx+' '+dy+') scale('+scale+')"/>';
       const over=wet?'<use href="#drop" transform="translate(0 1) scale(.47)"/>':'';
-      b.className=[skins[k]||'',lit?'lit':'',wet?'wet':'',risk?'threat':'',marked?'marked':''].join(' ').trim();
+      b.className=[skins[k]||'',lit?'lit':'',wet?'wet':'',risk?'threat':'',marked||mistAt===i?'marked':'',spray?'fan':''].join(' ').trim();
       b.innerHTML='<svg class="tile '+(active.includes(i)?'pop':lit?'burn':'')+'" viewBox="0 0 100 100" aria-hidden="true">'+art+over+'</svg>'+
         (marked?'<i>✓</i>':risk?'<i>!</i>':wet?'<i class="blue">'+wet+'</i>':'');
-      if(wet&&active.includes(i)&&(action==='truck'||action==='plane')){
+      if(wet&&active.includes(i)&&(action==='truck'||action==='plane'||action==='mist')){
         b.insertAdjacentHTML('beforeend','<svg class="spray" aria-hidden="true" viewBox="0 0 100 100"><use href="#drop" transform="translate(10 20) scale(.28)"/><use href="#drop" transform="translate(50 4) scale(.32)"/><use href="#drop" transform="translate(39 41) scale(.4)"/></svg>');
       }
       const label=[pos(i),t(k),lit?t('fire')+' '+field.hot[i]:'',risk?t('danger'):'',wet?t('wet')+' '+wet:''].filter(Boolean).join(' · ');
@@ -204,7 +211,7 @@
       const name=b.dataset.tool;
       b.disabled=!allowed(name);
       b.setAttribute('aria-pressed',String(!b.disabled&&tool===name));
-      const left={truck:field.water,plane:field.planes,rescue:field.map.filter(k=>k==='deer').length}[name];
+      const left={truck:field.water,mist:field.water,plane:field.planes,rescue:field.map.filter(k=>k==='deer').length}[name];
       b.querySelector('b').textContent=left??'';
       b.title=t('how'+name)+(left!==undefined?' · '+t('times')+' '+left:'');
     }
@@ -226,7 +233,7 @@
     const line=k=>'<p>'+t(k)+'</p>';
     if(kind==='help'){
       content.innerHTML=line('mission')+line('spread')+
-        [['truck','howtruck'],['line','howline'],['rescue','howrescue'],['plane','air']].map(([id,k])=>'<div class="row">'+glyph(id)+'<span><b>'+t(id)+'</b> · '+t(k)+'</span></div>').join('')+
+        [['truck','howtruck'],['line','howline'],['rescue','howrescue'],['plane','air'],['mist','howmist']].map(([id,k])=>'<div class="row">'+glyph(id)+'<span><b>'+t(id)+'</b> · '+t(k)+'</span></div>').join('')+
         line('stars')+line('point');
     }else if(kind==='level'){
       heading.textContent+=' · ★ '+scores.reduce((n,row)=>n+row[0],0)+'/72';
@@ -267,7 +274,7 @@
     content.scrollTop=scroll;
   }
   function rating(stars){return '★'.repeat(stars)+'☆'.repeat(3-stars);}
-  for(const b of tools)b.onclick=()=>{tool=b.dataset.tool;message='how'+tool;target=null;render();};
+  for(const b of tools)b.onclick=()=>{mistAt=null;tool=b.dataset.tool;message='how'+tool;target=null;render();};
   $('levels').onclick=()=>open('level');
   $('help').onclick=()=>open('help');
   $('undo').onclick=undo;
@@ -279,7 +286,7 @@
     if(dialog.open||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
     if(e.key.toLowerCase()==='z')undo();
     if(e.key.toLowerCase()==='h')hint();
-    if('1234'.includes(e.key))tools[+e.key-1]?.click();
+    if('12345'.includes(e.key))tools[+e.key-1]?.click();
   });
   addEventListener('boopland:languagechange',()=>{render();if(dialog.open)open(popup);});
   load();choose();render();

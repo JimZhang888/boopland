@@ -50,7 +50,8 @@
     return {id:levels.length, goal:5, line:842, crabs:2, stages:[names[seed%names.length]],
       roster:'', speed:1, seed};
   }
-  function positions(level, wave, seed, time) {
+  const baitCost=90;
+  function positions(level, wave, seed, time, bait) {
     const name = level.stages[wave], shape = formations[name];
     const shift = seed + wave * 43 + level.id * 5;
     const t = time * level.speed + (level.id === 0 ? 0 : (shift % 73) * .127);
@@ -102,6 +103,17 @@
         x = 93+92*sin(t*1.5); y = -100+93*cos(t*1.3);
       }
       school.push({kind:0, id:shape.length+i, x:cx+mirror*x, y:cy+flip*y});
+    }
+    // The first few seconds draw fish in. Crabs pick up the scent later.
+    // Movement depends only on simulation time so a restored cast lines up.
+    if(bait){
+      for(const a of school){
+        const dt=time-bait.at-(a.kind?0:2.4);
+        if(dt<=0)continue;
+        const d=distance(a,bait);
+        const pull=min(1,dt/1.15)*(a.kind?.65:.76)*min(1,max(0,(350-d)/170));
+        a.x+=(bait.x-a.x)*pull;a.y+=(bait.y-a.y)*pull;
+      }
     }
     // Resolve overlaps from analytical positions every frame. No accumulating
     // velocity, hidden-tab drift, or two centres hidden under a single sprite.
@@ -161,10 +173,10 @@
     }
     return null;
   }
-  function net(points,limit,out=false) {
+  function net(points,limit,out=false,bait=null) {
     const poly=points.slice();
     while (poly.length>=4 && distance(poly[0],poly[poly.length-1])<14) poly.pop();
-    let perimeter=0, area=0;
+    let perimeter=bait?baitCost:0, area=0;
     for (let i=0; i<poly.length; ++i) {
       const a=poly[i], b=poly[(i+1)%poly.length];
       perimeter+=distance(a,b);
@@ -190,7 +202,7 @@
     const issue=shape.issue || (crabs.length ? 'danger' : total<level.goal ? 'short' : '');
     return {...shape,caught,crabs,total,issue,score:issue ? 0 : total*100+Math.floor((level.line-shape.length)/5)};
   }
-  const api={W,H,TAU,levels,daily,positions,inside,distance,net,inspect};
+  const api={W,H,TAU,baitCost,levels,daily,positions,inside,distance,net,inspect};
   if (typeof module!=='undefined') module.exports=api;
   else window.Shoal=api;
 })();

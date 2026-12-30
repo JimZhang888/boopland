@@ -33,9 +33,14 @@ const Loom = (() => {
     return [500+x,490+y];
   }
   const boards=shapes.map((_,shape)=>Array.from({length:shape===4?N*2:N},(_,i)=>point(shape,i%N,i>=N)));
-  function route(shape,step) {
+  function route(shape,step,knots=[]) {
     const pins=boards[shape];
-    return Array.from({length:pins.length+1},(_,i)=>pins[i*step%N+(shape===4 && i%2?N:0)]);
+    // Begin with the hand-picked pins. Fill in untouched pins at the
+    // selected stride. On the second lap of Orbit the rings exchange roles.
+    const order=new Set([0,...knots]);
+    for(let i=1;i<N;i++)order.add(i*step%N);
+    const ids=[...order];
+    return Array.from({length:pins.length+1},(_,i)=>pins[ids[i%N]+(shape===4 && i%2?N:0)]);
   }
   // Rows are designed as a sequence of small studies. Each pair is a stride
   // and palette index, bottom to top. Later studies hide most of the tracing.
@@ -60,14 +65,18 @@ const Loom = (() => {
   }
   const match=(a,b)=>a.step===b.step&&a.color===b.color;
   const validThread=a=>a && ['step','color','width'].every(k=>Number.isInteger(a[k])) && a.step>=1&&a.step<=23&&a.color>=0&&a.color<colors.length&&a.width>=0&&a.width<3;
-  const validPiece=a=>!!(a && Number.isInteger(a.shape)&&shapes[a.shape]&&Array.isArray(a.layers)&&a.layers.length>0&&a.layers.length<=4&&a.layers.every(validThread)&&Number.isInteger(a.active)&&a.layers[a.active]);
+  const validKnots=k=>k===undefined||(
+    Array.isArray(k)&&k.length<N&&new Set(k).size===k.length&&
+    Array.from(k).every(i=>Number.isInteger(i)&&i>0&&i<N)
+  );
+  const validPiece=a=>!!(a && Number.isInteger(a.shape)&&shapes[a.shape]&&Array.isArray(a.layers)&&a.layers.length>0&&a.layers.length<=4&&a.layers.every(l=>validThread(l)&&validKnots(l.knots))&&Number.isInteger(a.active)&&a.layers[a.active]);
   function study(level){
     return {level,index:0,clean:true,working:draft(level)};
   }
   function validStudy(s){
     if(!s||!Number.isInteger(s.level)||!patterns[s.level]||typeof s.clean!=='boolean'||!Number.isInteger(s.index))return false;
     const layers=patterns[s.level].layers;
-    return s.index>=0&&s.index<=layers.length&&validThread(s.working)&&s.working.width===layers[Math.min(s.index,layers.length-1)].width;
+    return s.index>=0&&s.index<=layers.length&&validThread(s.working)&&!s.working.knots&&s.working.width===layers[Math.min(s.index,layers.length-1)].width;
   }
   function piece(s,preview=false){
     const {shape,layers}=patterns[s.level], done=s.index===layers.length;

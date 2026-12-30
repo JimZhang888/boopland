@@ -2,8 +2,8 @@
   'use strict';
   // Two banks of three slides. A hero checks the next bank only after missing the first.
   // Arrivals collect before a new party looks. All decisions on the same beat see the same pots.
-  function start([heroes, walls, budget, par]) {
-    return { heroes, walls, budget, par, pots: [0, 0, 0, 0, 0, 0] };
+  function start([heroes, walls, budget, par, chute = 0]) {
+    return { heroes, walls, budget, par, ...(chute && { chute }), pots: [0, 0, 0, 0, 0, 0] };
   }
   function see(s, lane, k) {
     const floor = Math.floor(k / 3);
@@ -19,10 +19,15 @@
     for (let time = 0; queue.length; time++) {
       let active = queue.filter(a => a.time === time);
       const grabs = active.filter(a => a.pick != null);
+      // Collect first, then pass one coin down each marked, nonempty slide.
+      // Two heroes arriving together cannot forward the same coin twice.
+      const drops = [];
       for (const a of grabs) {
+        if (a.pick < 3 && (s.chute & (1 << a.pick)) && pots[a.pick]) drops.push(a.pick + 3);
         pots[a.pick] = 0;
         queue.splice(queue.indexOf(a), 1);
       }
+      for (const k of drops) pots[k] = Math.min(3, pots[k] + 1);
       const events = [];
       for (const a of active.filter(a => a.pick == null)) {
         const root = a.step * 3,
@@ -240,6 +245,9 @@
           loop(3, j => q(-9, 15 * j - 22, 18, 15, '#bb9c86', 3)),
         );
     for (let i = 0; i < 6; i++) {
+      if (i < 3 && (s.chute & (1 << i))) {
+        art += g(x(i), 220, q(-20, -13, 40, 25, '#dcf0da', 10, J) + gold(-8, 0, .66) + arr(8, 3, 90, J, .56));
+      }
       const legal = moves(s).includes(take ? 20 + i : i);
       const tag = g(
         x(i),
@@ -324,7 +332,7 @@
       return {
         art: routeArt(s, fx?.frame || s.frame, selected),
         count: T('coins') + ' ' + left + ' / ' + s.budget + '   ★ ≤' + s.par,
-        note: T(selected === 'take' ? 'take' : s.walls ? 'newRule' : 'quick'),
+        note: T(selected === 'take' ? 'take' : s.chute ? 'drop' : s.walls ? 'newRule' : 'quick'),
         buttons:
           tool(
             'hero',

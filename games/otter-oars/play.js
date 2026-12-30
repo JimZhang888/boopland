@@ -16,6 +16,9 @@
       }
     });
   }
+  function lift(x,y,id) {
+    delete s.held[id];
+  }
   function paddle(i) {
     if (s.cool[i] > 0) return;
     s.go = true;
@@ -37,6 +40,8 @@
       s.x = 210;
       s.v = s.dist = s.speed = s.idx = s.miss = s.ducks = 0;
       s.cool = [0, 0];
+      s.held = {};
+      s.brake = [false, false];
       s.gates = seq(7 + floor(L / 2), (i) => ({
         x: 210 + round(sin(i * (0.85 + L * 0.056) + L) * min(109, 50 + L * 8)),
         w: 98 - 3 * L,
@@ -49,20 +54,50 @@
       data.crew = !data.crew;
       save();
     },
-    down(x) {
-      paddle(+(x >= 210));
+    tip: () => t('steer'),
+    help: () => t('brake'),
+    down(x, y, id) {
+      const side = +(x >= 210);
+      paddle(side);
+      s.held[id] = { side, elapsed: 0 };
     },
+    up: lift,
+    cancel: lift,
     key(e) {
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') paddle(+(e.key === 'ArrowRight'));
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      const side = +(e.key === 'ArrowRight');
+      if (e.shiftKey) {
+        if (!e.repeat) {
+          paddle(side);
+          s.held['key'+side] = { side, elapsed:0, timed:true };
+        }
+      } else paddle(side);
     },
     hud: () => s.idx + ' / ' + s.gates.length + '    ·    ♥ ' + (3 - s.miss) + '    ·    ★ ' + s.ducks,
     step(d) {
       if (!s.go) return;
       s.cool = s.cool.map((a) => max(0, a - d));
-      s.speed = max(0, s.speed - 49 * d);
+      // Keeping a blade immersed after the drive creates drag on that side.
+      s.brake.fill(false);
+      for (const [id, o] of Object.entries(s.held)) {
+        o.elapsed += d;
+        if (o.timed && o.elapsed > .72) delete s.held[id];
+        else if (o.elapsed >= .2) s.brake[o.side] = true;
+      }
+      const [left,right] = s.brake;
+      const drag = left && right ? 164 : left || right ? 31 : 0;
+      if (left !== right) {
+        const turn = (right ? 1 : -1) * (112 + .55*s.speed);
+        s.v += (turn-s.v) * (1 - Math.exp(-d*10));
+      } else if (left) s.v *= Math.exp(-d*12);
+      s.speed = max(0, s.speed - (49 + drag) * d);
       if (!s.speed) {
         s.v = 0;
         s.go = false;
+        s.brake.fill(false);
+        s.held = {};
+        s.cool.fill(0);
         return;
       }
       s.dist += s.speed * d;
@@ -107,10 +142,20 @@
       }
       let next = s.gates[s.idx];
       if (next) arrow(next.x, 14, next.x, 34, pine, 3);
+      s.brake.forEach((on,i)=>{
+        if (!on) return;
+        const x = s.x+(i?55:-55);
+        for (let j=0; j<3; j++) {
+          const y=288+(T*72+j*14)%42;
+          line(x-8,y,x+8,y,'#fff7dc',3);
+        }
+      });
       boat(s.x, 285, 0.86, s.v * 0.003, s.cool);
       [0, 1].forEach((i) => {
         let x = i ? 327 : 93;
-        token(x, 387, 33, i ? '↙' : '↘', paper);
+        if (s.brake[i]) {
+          token(x,387,33,i?'↷':'↶',honey);
+        } else token(x, 387, 33, i ? '↙' : '↘', paper);
         arc(x, 387, 30, -PI / 2, -PI / 2 + tau * (1 - s.cool[i] / 0.32), pine, 4);
         if (data.crew) txt(i + 1, x, 355, 15);
       });

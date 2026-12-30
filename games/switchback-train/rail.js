@@ -61,5 +61,29 @@
     return null;
   }
 
-  root.SwitchRail = {read,step,route,at,won,arrows};
+  // A pencil line ends at boarding, where the engine changes ends.
+  // Keep the touched cell separate from that new engine so retracing still works.
+  function drawRoute(b,start,limit){
+    const line=[at(start.body)],states=[start],dirs=[];
+    function trace(cell){
+      if(cell<0||cell>=b.layout.length)return;
+      const head=line.at(-1);
+      const dx=cell%b.w-head%b.w,dy=Math.floor(cell/b.w)-Math.floor(head/b.w);
+      if(!!dx===!!dy)return;
+      const dir=dx>0?1:dx<0?3:dy>0?2:0,delta=[-b.w,1,b.w,-1][dir];
+      for(let n=head+delta;n!==cell+delta;n+=delta){
+        if(line.at(-2)===n){
+          line.pop();states.pop();dirs.pop();continue;
+        }
+        const s=states.at(-1);
+        if(dirs.length>=limit||won(b,s)||s.left!==start.left)break;
+        const next=step(b,s,dir);
+        if(!next)break;
+        states.push(next);dirs.push(dir);line.push(n);
+      }
+    }
+    return {line,states,dirs,trace};
+  }
+
+  root.SwitchRail = {read,step,route,at,won,arrows,drawRoute};
 })(globalThis);

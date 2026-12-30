@@ -1,5 +1,7 @@
 BooplandI18n.register("school-goalkeeper", {
   "zh-CN": {
+    "adjust": "点虚框换高低",
+    "reach": "起扑后可点同列另一格改一次高低。趁虚框还亮着，起扑时机不变，改扑不能拿正中掌心。",
     "title": "放学守门员",
     "pitch": "学校球场",
     "shots": "点球记录",
@@ -96,6 +98,8 @@ BooplandI18n.register("school-goalkeeper", {
     "competition": "十球扑住六球就赢，五球为平。校园杯连过三轮夺冠，平负重赛本轮。十球赛和练习可重扑，替换单球结果，该轮不更新纪录。"
   },
   "en": {
+    "adjust": "Switch height ↕",
+    "reach": "Once airborne, tap the other height in the same column while the dashed box is lit. Your takeoff time stays. A changed dive cannot count as perfect.",
     "title": "After-School Keeper",
     "pitch": "School pitch",
     "shots": "Penalty sheet",
@@ -192,6 +196,8 @@ BooplandI18n.register("school-goalkeeper", {
     "competition": "Six saves win, five draw. Win three cup rounds to lift the trophy. Repeat drawn or lost rounds. In Ten shots and Training, retry replaces a shot and excludes that round from records."
   },
   "ja": {
+    "adjust": "点線で上下変更",
+    "reach": "飛んだ直後、点線の間に同じ列の反対のマスを押すと一度だけ高さを変えられる。開始時刻は変わらず、完璧にはならない。",
     "title": "放課後のキーパー",
     "pitch": "学校のグラウンド",
     "shots": "PK記録",
@@ -288,6 +294,8 @@ BooplandI18n.register("school-goalkeeper", {
     "competition": "6本で勝利、5本で引き分け。学校杯は3回勝つと優勝。引き分け・敗北なら同じラウンドを再戦。10本勝負と練習では1本やり直せますが記録対象外です。"
   },
   "ko": {
+    "adjust": "점선으로 높이 변경",
+    "reach": "뛰자마자 점선이 보일 때 같은 열의 다른 칸을 눌러 높이를 한 번 바꿔요. 시작 시각은 그대로이며 완벽한 선방은 안 돼요.",
     "title": "방과 후 골키퍼",
     "pitch": "학교 운동장",
     "shots": "승부차기 기록",
@@ -384,6 +392,8 @@ BooplandI18n.register("school-goalkeeper", {
     "competition": "6개는 승리, 5개는 무승부예요. 컵은 세 라운드를 이기면 우승, 비기거나 지면 같은 라운드를 다시 해요. 10회 승부와 훈련에서 재도전하면 결과가 바뀌며 기록에서 제외돼요."
   },
   "fr": {
+    "adjust": "Changer de hauteur ↕",
+    "reach": "Après le saut, touche la case en pointillés de la même colonne pour changer une fois de hauteur. Le départ reste le même, sans arrêt parfait.",
     "title": "Gardien après la classe",
     "pitch": "Terrain de l’école",
     "shots": "Feuille de tirs",
@@ -480,6 +490,8 @@ BooplandI18n.register("school-goalkeeper", {
     "competition": "Six arrêts pour gagner, cinq pour une égalité. Gagnez trois tours de coupe. Rejouez les nuls et les défaites. Hors coupe, retenter remplace le tir et exclut la manche des records."
   },
   "de": {
+    "adjust": "Höhe wechseln ↕",
+    "reach": "Tippe nach dem Absprung einmal aufs gestrichelte Feld derselben Spalte, um die Höhe zu ändern. Die Startzeit bleibt, eine perfekte Parade ist dann ausgeschlossen.",
     "title": "Torwart nach Schulschluss",
     "pitch": "Schulsportplatz",
     "shots": "Elfmeterbogen",
@@ -576,6 +588,8 @@ BooplandI18n.register("school-goalkeeper", {
     "competition": "Sechs Paraden gewinnen, fünf ergeben ein Remis. Gewinne drei Pokalrunden. Remis und Niederlagen wiederholst du. Außerhalb des Pokals ersetzt ein neuer Versuch den Schuss und die Runde zählt nicht als Rekord."
   },
   "es": {
+    "adjust": "Cambiar altura ↕",
+    "reach": "Tras saltar, toca la otra casilla de la misma columna mientras esté marcada. Solo una vez. Se mantiene el instante de salida, sin parada perfecta.",
     "title": "Portero después de clase",
     "pitch": "Campo escolar",
     "shots": "Tanda de penaltis",
@@ -672,6 +686,8 @@ BooplandI18n.register("school-goalkeeper", {
     "competition": "Seis paradas dan la victoria y cinco el empate. Gana tres rondas de copa. Repite si empatas o pierdes. Fuera de la copa, reintentar sustituye el tiro y excluye la ronda de los récords."
   },
   "pt-BR": {
+    "adjust": "Mudar altura ↕",
+    "reach": "Após saltar, toque uma vez na outra casa da mesma coluna enquanto estiver marcada. O instante do salto não muda e a defesa não será perfeita.",
     "title": "Goleiro depois da aula",
     "pitch": "Campo da escola",
     "shots": "Série de pênaltis",
@@ -768,6 +784,8 @@ BooplandI18n.register("school-goalkeeper", {
     "competition": "Seis defesas dão vitória e cinco, empate. Vença três rodadas da copa. Repita se empatar ou perder. Fora da copa, repetir substitui o chute e a rodada não vale para recordes."
   },
   "vi": {
+    "adjust": "Đổi độ cao ↕",
+    "reach": "Sau khi nhảy, chạm ô nét đứt cùng cột để đổi độ cao một lần. Thời điểm nhảy giữ nguyên, không tính bắt hoàn hảo.",
     "title": "Thủ môn sau giờ học",
     "pitch": "Trường học",
     "shots": "Loạt sút",
@@ -864,6 +882,8 @@ BooplandI18n.register("school-goalkeeper", {
     "competition": "Trong 10 cú sút, cản được ít nhất 6 quả là thắng, 5 quả là hòa. Thắng 3 vòng để đoạt cúp trường. Hòa hoặc thua thì đấu lại vòng đó. Trong trận 10 quả và luyện tập, có thể cản lại một quả để thay kết quả. Vòng đó không tính kỷ lục."
   },
   "tr": {
+    "adjust": "Yüksekliği değiştir ↕",
+    "reach": "Atladıktan sonra aynı sütundaki kesik çizgili kareye dokunarak yüksekliği bir kez değiştir. Kalkış zamanı aynı kalır, kusursuz kurtarış sayılmaz.",
     "title": "Okul çıkışı kaleci",
     "pitch": "Okul meydanı",
     "shots": "Penaltılar",
@@ -960,6 +980,8 @@ BooplandI18n.register("school-goalkeeper", {
     "competition": "10 şutta en az 6 kurtarış galibiyet, 5 kurtarış beraberlik getirir. Okul kupası için üç tur kazan. Beraberlikte veya yenilgide aynı turu tekrarla. On şut maçında ve antrenmanda tek şutu yeniden deneyebilirsin. Sonuç değişir ama o tur rekor sayılmaz."
   },
   "id": {
+    "adjust": "Ubah tinggi ↕",
+    "reach": "Setelah melompat, ketuk petak bergaris putus di kolom yang sama untuk mengubah tinggi sekali. Waktu lompatan tetap, tanpa tangkapan sempurna.",
     "title": "Kiper sepulang sekolah",
     "pitch": "Sekolah pitch",
     "shots": "Penalti",
@@ -1056,6 +1078,8 @@ BooplandI18n.register("school-goalkeeper", {
     "competition": "Dari 10 tendangan, minimal 6 penyelamatan berarti menang, 5 berarti seri. Menangi tiga putaran untuk meraih piala sekolah. Jika seri atau kalah, ulangi putaran yang sama. Di laga 10 bola dan latihan, kamu bisa mengulang satu tendangan untuk mengganti hasilnya. Putaran itu tidak dihitung untuk rekor."
   },
   "zh-TW": {
+    "adjust": "點虛框換高低",
+    "reach": "起撲後可點同欄另一格改一次高低。趁虛框還亮著，起撲時機不變，改撲不能拿正中掌心。",
     "title": "放學守門員",
     "pitch": "學校球場",
     "shots": "點球記錄",
@@ -1152,6 +1176,8 @@ BooplandI18n.register("school-goalkeeper", {
     "competition": "十球撲住六球就贏，五球為平。校園杯連過三輪奪冠，平負重賽本輪。十球賽和練習可重撲，替換單球結果，該輪不更新紀錄。"
   },
   "ru": {
+    "adjust": "Изменить высоту ↕",
+    "reach": "В прыжке один раз нажми на пунктирную клетку в том же столбце, чтобы изменить высоту. Время прыжка прежнее, идеального сейва не будет.",
     "title": "Вратарь после уроков",
     "pitch": "Школьный футбольный поле",
     "shots": "Пенальти",
@@ -1248,6 +1274,8 @@ BooplandI18n.register("school-goalkeeper", {
     "competition": "Для победы отбейте хотя бы 6 из 10 ударов. При пяти — ничья. Для школьного кубка выиграйте три раунда. При ничьей или поражении переиграйте раунд. В матче из десяти ударов и на тренировке можно повторить один удар. Его результат заменится, но рекорд раунда не обновится."
   },
   "it": {
+    "adjust": "Cambia altezza ↕",
+    "reach": "Dopo il tuffo tocca la casella tratteggiata nella stessa colonna per cambiare altezza una volta. Il tempo del salto resta, senza parata perfetta.",
     "title": "Portiere dopo scuola",
     "pitch": "Campo della scuola",
     "shots": "Rigori",

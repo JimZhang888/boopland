@@ -35,7 +35,7 @@ const Ring = (() => {
 
   function create(map,skill=.55) {
     const cars=[[0,198],[-195,-12],[0,-195],[195,-12]].map(([x,y],id)=>({
-      x,y,id,vx:0,vy:0,ax:0,ay:0,charge:0,dash:0,cool:0,stun:0,slip:false,
+      x,y,id,vx:0,vy:0,ax:0,ay:0,charge:0,guard:0,coast:0,dash:0,cool:0,stun:0,slip:false,
       pad:0,hit:0,last:null,credit:0,place:0,kos:0,bumps:0,side:0,outTime:0,
       think:.08*id,target:null,order:idle(),plan:.95+Math.random()*.8,turn:Math.random()<.5?-1:1
     }));
@@ -90,22 +90,31 @@ const Ring = (() => {
 
   function drive(g,c,input) {
     const {x,y,release} = input, strength=min(1,hypot(x,y));
-    for (const key of ['cool','stun','dash','pad','hit','credit']) c[key]=timer(c[key]);
+    for (const key of ['cool','stun','dash','pad','hit','credit','guard','coast']) c[key]=timer(c[key]);
     if (!c.credit)c.last=null;
     c.slip=g.map===3 && g.pads.some(p=>hypot(p.x-c.x,p.y-c.y)<p.r);
+    if(input.guard&&c.charge>=.5&&!c.cool&&!c.stun&&!c.dash){
+      c.charge=0;c.guard=.255;c.cool=.98;
+    }
     if(c.stun>0) {
       c.vx*=.989;c.vy*=.989;
+    } else if(c.guard>0){
+      const brake=c.slip?.978:.883;
+      c.vx*=brake;c.vy*=brake;
     } else if(c.dash>0) {
       c.vx*=.993;c.vy*=.993;
     } else {
-      if(strength>.08) {c.ax=x/strength;c.ay=y/strength;}
+      if(strength>.08&&!(input.stick&&strength<.45&&c.charge>=.5)) {c.ax=x/strength;c.ay=y/strength;}
       if(release && strength>=.45 && c.charge>=1) {
         c.dash=.155;c.cool=1.08;c.charge=0;
         c.vx=c.vx*.27+c.ax*502;
         c.vy=c.vy*.27+c.ay*502;
         g.events.push({type:'dash',id:c.id,x:c.x,y:c.y});
       } else {
-        c.charge=!release && strength>=.45 && !c.cool ? min(1,c.charge+dt/chargeTime):0;
+        // Keep a short window for a thumb to return through the dead zone.
+        if(!release&&strength>=.45&&!c.cool){
+          c.charge=min(1,c.charge+dt/chargeTime);c.coast=.13;
+        }else if(!input.stick||release||!c.coast)c.charge=0;
         const k=dt*(c.slip?1.75:strength?5.35:7.5);
         c.vx+=(x*224-c.vx)*k;
         c.vy+=(y*224-c.vy)*k;
@@ -115,7 +124,7 @@ const Ring = (() => {
     for(const p of g.pads) {
       const x=c.x-p.x,y=c.y-p.y,l=hypot(x,y)||.001;
       if(g.map===2 && l<p.r && !c.pad){
-        c.pad=.65;
+        c.pad=.65;c.guard=0;
         c.vx=-cos(p.a)*396; c.vy=-sin(p.a)*396;
         c.dash=.146;
         g.events.push({type:'dash',id:c.id,x:c.x,y:c.y});
@@ -127,7 +136,7 @@ const Ring = (() => {
         if(v<0||!c.pad){
           const kick=max(225,-v*.86)-v;
           c.vx+=nx*kick;c.vy+=ny*kick;
-          c.pad=.22;c.stun=.13;c.hit=.18;c.dash=0;c.charge=0;
+          c.pad=.22;c.stun=.13;c.hit=.18;c.dash=0;c.charge=0;c.guard=0;
           g.events.push({type:'spring',id:c.id,x:c.x-nx*radius,y:c.y-ny*radius});
         }
       }
@@ -145,21 +154,25 @@ const Ring = (() => {
     const flank=(c,v)=>hypot(c.vx,c.vy)>92 && abs(v)<hypot(c.vx,c.vy)*.54;
     const sa=av>100&&flank(b,bv),sb=bv>100&&flank(a,av);
     const force=(c,v,side)=>max(0,v)*(1+(c.dash?.64:0)+(side?.46:0));
-    const advantage=clamp((force(a,av,sa)-force(b,bv,sb))/390,-1,1);
+    // Only a hit inside the painted forward arc can be countered.
+    const blockA=a.guard>0&&a.ax*nx+a.ay*ny>.60&&bv>78;
+    const blockB=b.guard>0&&b.ax*nx+b.ay*ny<-.60&&av>78;
+    const counter=Number(blockA)-Number(blockB);
+    const advantage=counter||clamp((force(a,av,sa)-force(b,bv,sb))/390,-1,1);
     const hard=closing>78;
     const j=hard ? min(690,closing*.88+79):closing*.61;
-    const ia=j*(1-advantage*.24), ib=j*(1+advantage*.24);
+    const ia=j*(blockA?.34:1-advantage*.24),ib=j*(blockB?.34:1+advantage*.24);
     a.vx-=nx*ia;a.vy-=ny*ia;b.vx+=nx*ib;b.vy+=ny*ib;
     if(!hard)return;
     for(const [car,other,adv,side] of [[a,b,advantage,sa],[b,a,-advantage,sb]]) {
-      car.hit=.2;car.bumps++;
+      car.hit=.2;car.bumps++;car.guard=0;
       if(side)car.side++;
       car.stun=.12+min(.09,closing*.00015)-adv*.106;
       car.charge*=.58;car.dash=0;
       if(adv<.58){car.last=other.id;car.credit=1.42;}
     }
     g.events.push({type:sa||sb?'side':'bump',x:(a.x+b.x)*.5,y:(a.y+b.y)*.5,
-      id:sa?a.id:sb?b.id:null,player:!a.id||!b.id,power:closing});
+      counter:blockA?a.id:blockB?b.id:null,id:sa?a.id:sb?b.id:null,player:!a.id||!b.id,power:closing});
   }
 
   function step(g,control=idle()) {

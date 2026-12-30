@@ -30,6 +30,15 @@ function makeField(canvas,model) {
     });
     return index;
   }
+  function ant(e){
+    const {s}=model(),p=local(e);
+    let radius=Math.max(32*size,22*600*sx/canvas.clientWidth),id=null;
+    for(const u of s.units){
+      const d=Math.hypot((p.x-u.x)*sx,(p.y-u.y)*sy+10*size);
+      if(d<radius){radius=d;id=u.id}
+    }
+    return id;
+  }
   function road(track,mode){
     const blue=mode===0,on=mode>=0;
     const palette=blue?['#96b4b2','#d1e2dc','#e4eee3','#508081']:
@@ -214,9 +223,16 @@ function makeField(canvas,model) {
       });
     });
     s.units.slice().sort((a,b)=>a.y-b.y).forEach(u=>unit(u,age));
+    const marked=s.units.find(u=>u.id===s.focus);
+    if(marked)group(sx*marked.x,sy*marked.y-12*size,size,()=>{
+      const r=marked.kind==='queen'?42:32;
+      circle(0,0,r,null,'#fffbdf',6);
+      circle(0,0,r,null,'#b9472e',3);
+      for(let i=0;i<4;i++)group(0,0,1,()=>path('M-6 -'+(r+9)+' l6 13 6 -13Z','#be462d','#ffedb8',2),i*Math.PI/2);
+    });
     fxs=fxs.filter(f=>{f.time+=dt;return f.time<f.ttl});
     for(const f of fxs)drawFX(f,end);
   }
-  return {draw,resize,nearest,effect,busy:()=>fxs.length||react>0,clear(){fxs=[];react=0;hover=-1},hover(i){hover=i;draw()}};
+  return {draw,resize,nearest,ant,effect,busy:()=>fxs.length||react>0,clear(){fxs=[];react=0;hover=-1},hover(i){hover=i;draw()}};
 }
 

@@ -2,7 +2,7 @@
    connected components are exactly the rigid bodies, even after a restore. */
 (() => {
   'use strict';
-  function create(rows) {
+  function create(rows, ice=false) {
     const w = rows[0].length, h = rows.length, start = rows.join('');
     const colors = [...new Set(start.match(/[abc]/g))].sort();
     const near = Array.from(start, (_, i) => [
@@ -28,7 +28,7 @@
       }
       return parts;
     }
-    function step(state, dir, parts = groups(state), trace) {
+    function shift(state, dir, parts, trace) {
       // Propagate from fixed obstacles until no more bodies have to stop.
       // A cell vacated in the same tick is available, including in cycles.
       const blocked = new Uint8Array(state.length);
@@ -57,6 +57,25 @@
         if (trace) trace[i] = j;
       }
       return next.join('');
+    }
+
+    // On ice the freshly joined groups keep moving together. Compose cell
+    // identities through every tick for previews, undo and replays.
+    function step(state,dir,parts=groups(state),trace) {
+      if(!ice)return shift(state,dir,parts,trace);
+      let at=state;
+      for(let i=0;i<Math.max(w,h);i++){
+        const moved=trace?[]:null;
+        const next=shift(at,dir,parts,moved);
+        if(trace){
+          if(!i)moved.forEach((p,k)=>trace[k]=p);
+          else trace.forEach((p,k)=>trace[k]=moved[p]);
+        }
+        if(next===at)break;
+        at=next;
+        parts=groups(at);
+      }
+      return at;
     }
 
     // One small graph per puzzle. Reverse breadth-first search from all wins
@@ -96,7 +115,7 @@
       for (const node of graph.values()) delete node.prev;
       return graph;
     }
-    return {w, h, start, colors, near, groups, step, analyze};
+    return {w, h, ice, start, colors, near, groups, step, analyze};
   }
   globalThis.Cling = { create };
 })();

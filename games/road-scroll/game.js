@@ -89,6 +89,14 @@ const extraLevels = [
   { len: 7, row: '...##..', stock: 'FCFFSCCC', turns: 2, mice: 2, par: 13 },
   { len: 7, row: '...##.#', stock: 'SCCCSSCC', turns: 2, mice: 2, par: 11 },
 ];
+// Paired crossings with a single-use change in stride.
+const relayLevels = [
+  ['.C..','DDDC',1,6], ['.#..','DECJ',1,6], ['....','CDDD',1,7],
+  ['.....','CDCCC',1,7], ['.J...','DEDDC',1,7], ['.J...','EEECE',1,7],
+  ['......','CDJDCD',1,9], ['.S#...','CDDCJE',1,9], ['....C.','DDCEED',1,9],
+  ['..S.SS.','DDCJCCD',2,10], ['.#.....','CDDCEDD',2,10], ['..#....','EEDCDDC',2,10],
+].map(([row,stock,turns,par])=>({row,len:row.length,stock,turns,par,mice:2,relay:true}));
+const advancedPack=extraLevels.concat(relayLevels);
 const dirs = ['up', 'right', 'down', 'left'];
 function step(l, p, d) {
   let x = (p % l.w) + [0, 1, 0, -1][d],
@@ -119,18 +127,21 @@ function solve(L, state, limit = 22000) {
 }
 
 // The outside of the scroll is the end of the stack. Fragile planks break after use.
-const reverseFace = { S: 'J', J: 'S', F: 'C', C: 'F' };
+const reverseFace = { S: 'J', J: 'S', F: 'C', C: 'F', D: 'E', E: 'D' };
 const turnOver = v =>
   Array.from(v, c => reverseFace[c])
     .reverse()
     .join('');
-const stride = t => (t === 'J' ? 2 : t === 'F' ? 3 : 1);
+const stride = t => (t === 'J' || t === 'D' ? 2 : t === 'F' ? 3 : 1);
 function walk(l, s) {
   while (s.p < l.len && s.row[s.p] !== '.') {
     const p = s.p,
       v = s.row[p];
     if (v === '#') return false;
-    if (v === 'C') s.row = s.row.slice(0, p) + '.' + s.row.slice(p + 1);
+    // The first rider toggles the board. The second sees a permanent
+    // flat tile or spring, even if the first one cleared a shaft.
+    const spent = { C: '.', D: 'S', E: 'J' }[v];
+    if (spent) s.row = s.row.slice(0, p) + spent + s.row.slice(p + 1);
     s.p += stride(v);
     if (s.p > l.len) return false;
     if (s.p === l.len && s.lap < l.mice) {
@@ -442,6 +453,12 @@ function grid(l, s, tileFn, overlay) {
 
 function plank(kind, x, y, z = 1) {
   let r = shadow(0, 19, 36);
+  if(kind==='D'||kind==='E'){
+    const first=stride(kind),second=3-first;
+    r+=rect(-31,-21,62,38,'#f0aa62',6)+line('M-25 9H25','#be6433',3)+
+      label(0,-5,first+'→'+second,22,K)+arrow(0,25,kind==='D'?90:-90,A,.67);
+    return group(x,y,r,z);
+  }
   if (kind === '#') r += stone(0, -3, 0.86);
   else if (kind === '.') r += rect(-29, -18, 58, 38, '#ede0c9', 7, Line, 1.75, 'stroke-dasharray="4 4"');
   else if (kind === 'S')
@@ -628,10 +645,12 @@ function applyEdit(l, a, b) {
   if (a !== b) return false;
   if (a < l.stock.length) {
     const i = l.stock[a];
-    l.stock = l.stock.slice(0, a) + 'SJFC'[('SJFC'.indexOf(i) + 1) % 4] + l.stock.slice(a + 1);
+    const stock=l.relay?'SJFCDE':'SJFC';
+    l.stock = l.stock.slice(0, a) + stock[(stock.indexOf(i) + 1) % stock.length] + l.stock.slice(a + 1);
   } else if (a > 10 && a < 10 + l.len) {
     const p = a - 10;
-    l.row = l.row.slice(0, p) + '.#SJFC'[('.#SJFC'.indexOf(l.row[p]) + 1) % 6] + l.row.slice(p + 1);
+    const tiles=l.relay?'.#SJFCDE':'.#SJFC';
+    l.row = l.row.slice(0, p) + tiles[(tiles.indexOf(l.row[p]) + 1) % tiles.length] + l.row.slice(p + 1);
   } else return false;
   return true;
 }
@@ -679,7 +698,7 @@ function applyRecipe(code) {
   const re = new RegExp('^' + catalogId + '-([AC])([0-9A-Z]{2})-([0-9A-Z]{0,128})$');
   const match = re.exec(code);
   if (!match || match[3].length % 2) return null;
-  const source = match[1] === 'A' ? extraLevels : levels;
+  const source = match[1] === 'A' ? advancedPack : levels;
   const l = source[parseInt(match[2], 36) - 1];
   if (!l) return null;
   const board = JSON.parse(JSON.stringify(l));
@@ -698,7 +717,7 @@ let tab = 0, workshop;
 function beginStudio() {
   workshop = window.BooplandPuzzleWorkshop({
     initial: newRecipe(),
-    templates: [levels, extraLevels].map((list, set) => list.map((_, i) => newRecipe(set, i))),
+    templates: [levels, advancedPack].map((list, set) => list.map((_, i) => newRecipe(set, i))),
     t: (key, values) => BooplandI18n.t(scope + '.' + key, values),
     applyRecipe, editorArt, tileCode, isPair,
     solvePath: l => solve(l, boot(l), 70000),
@@ -729,7 +748,7 @@ function drawShelf(detail) {
     .join('');
   const info =
     tab === 1
-      ? `<p class="tipLine"><b>${t('chapter')}</b> · ${t('challenge')}</p>`
+      ? `<p class="tipLine"><b>${t('chapter')}</b> · ${t('challenge')}</p><p class="tipLine">37–48 · ${t('relay')}</p>`
       : tab === 2
         ? `<p class="tipLine">${t('share')}</p>`
         : '';
@@ -758,7 +777,7 @@ const board = el('board'),
 const t = id => BooplandI18n.t(scope + '.' + id);
 const shelfSave = ({ records, drafts, index, moves, used }) => ({ records, drafts, index, moves, used });
 const restoreShelves = data => window.BooplandPuzzleShelves(data, {
-  levels, extraLevels, applyRecipe, boot, options, done,
+  levels, extraLevels:advancedPack, applyRecipe, boot, options, done,
 });
 const storage = window.BooplandPuzzleSaves.shelves(restoreShelves, shelfSave);
 const saveKey = 'boopland:' + scope + ':1';
@@ -979,6 +998,7 @@ function draw(k) {
       : cue
         ? t('show') + ' · ' + t(cue)
         : t(
+            L.relay&&(!moves.length||!S.roll)?'relay':
             mode && hasVariant(L) && moves.length === 0 && catalogId !== 424 && catalogId !== 423
               ? 'challenge'
               : message(L, S),
@@ -1040,6 +1060,7 @@ function show(kind) {
       (mode && hasVariant(L)
         ? `<h3>${t('chapter')}</h3><p class="tipLine">${t(L.echo?.length === 2 ? 'echo2' : 'challenge')} ${t('extra')}</p>`
         : '') +
+      (L.relay?`<p class="tipLine">${t('relay')}</p>`:'') +
       ['go', 'guide', 'tip']
         .map(
           (k, i) =>

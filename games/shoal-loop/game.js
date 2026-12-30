@@ -35,6 +35,11 @@
   }catch{writable=!!store}
   let state=valid(data?.state)?data.state:fresh(window.BooplandFeed?.pick(levels.length)??0);
   let previous=valid(data?.previous)&&data.previous.id===state.id?data.previous:null;
+  for(const s of [state,previous]){
+    const b=s?.bait;
+    if(b&&!(b.x>=0&&b.x<=Shoal.W&&b.y>=0&&b.y<=Shoal.H&&b.at>=0&&b.at<=s.time&&
+      [b.x,b.y,b.at].every(Number.isFinite)))delete s.bait;
+  }
   let best=Array.from({length:levels.length+1},(_,i)=>{
     const value=data?.best?.[i];
     return Number.isSafeInteger(value)&&value>0&&(i!==levels.length||data?.day===today())?value:0;
@@ -98,7 +103,7 @@
   function readout(){
     const q=preview;
     const status=q?.issue;
-    const length=q?.length||0;
+    const length=q?.length??(state.bait?Shoal.baitCost:0);
     const ready=q && !status;
     const warn=q && status && !['tiny','short'].includes(status);
     const objectiveClass=ready?'ready':warn?'warn':'';
@@ -110,7 +115,7 @@
     $('#fill').style.width=Math.max(0,1-length/level.line)*100+'%';
     const key=effect ? effect.message : line ?
       status==='tiny'?'drawing':status||'release':
-      state.wave>0?'continueChain':level.roster?'valueHint':'guide';
+      state.bait?'lure':state.wave>0?'continueChain':level.roster?'valueHint':'guide';
     const values={n:Math.max(0,level.goal-(q?.total||0)),points:q?.score||0};
     set('#tip',t(key,values));
     const tipClass=ready?'good':q && (effect || warn)?'bad':'';
@@ -155,18 +160,18 @@
     art.resize(!wide,level.roster.includes('3'));
   }
   function scene(){
-    school=positions(level,state.wave,state.seed,state.time);
-    past=positions(level,state.wave,state.seed,state.time-.14);
+    school=positions(level,state.wave,state.seed,state.time,state.bait);
+    past=positions(level,state.wave,state.seed,state.time-.14,state.bait);
   }
   function paint(){
     if(line){
       if(line.dirty) {
-        line.shape=net(line.points,level.line,line.out);
+        line.shape=net(line.points,level.line,line.out,state.bait);
         line.dirty=false;
       }
       preview=inspect(level,line.shape,school);
     }
-    art.draw(school,past,state.time,preview,effect?1-effect.left/effect.duration:0);
+    art.draw(school,past,state.time,preview,effect?1-effect.left/effect.duration:0,state.bait);
     if(line || effect)readout();
   }
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -214,6 +219,7 @@
   }
   function finishEffect(){
     const before=state.wave;
+    if(effect.next||effect.reset)delete state.bait;
     if(effect.next){
       state.wave++;state.time=0;
     }else if(effect.reset){
@@ -239,7 +245,7 @@
     }
     unlock();
     const p=art.point(e);
-    line={id:e.pointerId,points:[p],out:false,start:{...state},shape:net([p],level.line)};
+    line={id:e.pointerId,points:[p],out:false,start:{...state},shape:net([p],level.line,false,state.bait)};
     canvas.setPointerCapture(e.pointerId);
     paint();
   }
@@ -260,7 +266,16 @@
   }
   function end(e){
     if(!line || line.id!==e.pointerId)return;
-    line.out ||= art.point(e).out;
+    const p=art.point(e);
+    line.out ||= p.out;
+    if(!line.out&&distance(p,line.points[0])<13&&line.points.every(q=>distance(q,p)<13)){
+      previous=line.start;
+      if(state.bait&&distance(state.bait,p)<=42)delete state.bait;
+      else state.bait={x:p.x,y:p.y,at:state.time};
+      line=preview=null;
+      sync();readout();scene();paint();save();
+      return;
+    }
     // Keep the last rendered catch. Out-of-bounds cancels even if the pointer
     // leaves in the last packet. A very fast gesture may fit in one frame.
     if(line.out || preview.issue==='tiny'){
@@ -311,7 +326,7 @@
     $('#dismiss').setAttribute('aria-label',t(panel==='won'?'choose':'close'));
     set('#heading',t(panel==='won' && state.id<levels.length && best.slice(0,levels.length).every(Boolean)?'complete':panel));
     if(panel==='help'){
-      for(const [img,key] of [['rope','drag'],['crab','avoid'],['gold','count'],['star','combo']]){
+      for(const [img,key] of [['rope','drag'],['blue','guide'],['blue','lure'],['crab','avoid'],['gold','count'],['star','combo']]){
         const row=add(page,'div','','row');image(row,img);add(row,'span',t(key));
       }
       button(actions,t('resume'),resume);

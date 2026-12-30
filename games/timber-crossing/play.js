@@ -5,7 +5,8 @@
     const one=data?.n===1&&(key==='backtrack'||key==='perfect');
     return BooplandI18n.t('timber.'+key+(one?'One':''),data);
   };
-  const T=Timber,book=Crossings.map(T.level),count=book.length;
+  const T=Timber,base=Crossings.length,book=[...Crossings,...Crossings.pairs].map(T.level),count=book.length;
+  let pairsPage=false;
   const storageKey='boopland.timber-crossing.2';
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const board=$('game'),ctx=board.getContext('2d'),dialog=$('sheet');
@@ -13,7 +14,7 @@
   const storage=window.BooplandFeed?.storage??window.BooplandProgress({ scores:{best:'min'}, levels:['pages'] });
   let saved=null;
   try {saved=JSON.parse(storage.getItem(storageKey));} catch {}
-  let index=window.BooplandFeed?.pick(count)??(valid(saved?.index)?saved.index:0);
+  let index=window.BooplandFeed?.pick(base)??(valid(saved?.index)?saved.index:0);
   const pars=book.map((l,i)=>saved?.best?.[i]?T.guide(l)(l.start).length:null);
   const best=book.map((l,i)=>{
     const n=saved?.best?.[i];
@@ -193,16 +194,19 @@
     }
     parent.replaceChildren(...children);
   }
-  function parScore(){
-    const a=best.filter(Boolean).length,b=best.filter((n,i)=>n&&n===pars[i]).length;
-    return {a,b,n:count};
+  function parScore(pairs=lv.paired){
+    const start=pairs?base:0,subset=best.slice(start,pairs?count:base);
+    const a=subset.filter(Boolean).length,b=subset.filter((n,i)=>n&&n===pars[i+start]).length;
+    return {a,b,n:subset.length};
   }
   function nextLevel(){
-    if(index<count-1)return index+1;
-    const first=best.findIndex(v=>!v);
-    if(first>=0)return first;
-    const extra=best.findIndex((v,i)=>v>pars[i]);
-    return extra>=0?extra:0;
+    const start=lv.paired?base:0,end=lv.paired?count:base;
+    if(index<end-1)return index+1;
+    const subset=best.slice(start,end);
+    const first=subset.findIndex(v=>!v);
+    if(first>=0)return start+first;
+    const extra=subset.findIndex((v,i)=>v>pars[i+start]);
+    return start+Math.max(0,extra);
   }
   function call(){
     const ready=!motion;
@@ -212,7 +216,7 @@
     if(ready && info.won){
       tag.className='success';
       const summary=parScore();
-      msg=summary.a===count?word('finish',{a:summary.b,b:count}):history.length===pars[index]?word('perfect',{n:history.length}):word('saved',{a:history.length,b:pars[index]});
+      msg=summary.a===summary.n?word('finish',{a:summary.b,b:summary.n}):history.length===pars[index]?word('perfect',{n:history.length}):word('saved',{a:history.length,b:pars[index]});
     }else if((ready||motion?.replay) && (info.failure||info.stuck)){
       tag.className='error';
       msg=info.stuck?word('stuck',{n:info.room}):word(info.failure.why,{r:info.failure.row+1,a:info.load?.count,b:info.load?.limit});
@@ -227,7 +231,7 @@
       if(lv.gaps.length>1)key='span';
       if(lv.rated)key='load';
       if(lv.bell)key='bell';
-      msg=word(key,{n:info.load?.per});
+      msg=lv.paired?word(info.closing?'lastPlank':'pairs',{n:info.room}):word(key,{n:info.load?.per});
     }
     tag.textContent=(motion?.replay?word('watch')+' · ':'')+msg;
   }
@@ -238,8 +242,9 @@
   }
   function refresh(){
     const win=!motion&&info.won,fail=!motion&&(info.failure||info.stuck);
-    $('levels').querySelector('span').textContent=matchMedia('(max-height:520px) and (min-aspect-ratio:11/10)').matches?index+1:word('level',{n:index+1});
-    $('levels').setAttribute('aria-label',word('select')+' · '+word('level',{n:index+1}));
+    const serial=lv.paired?'Ⅱ·'+(index-base+1):index+1;
+    $('levels').querySelector('span').textContent=matchMedia('(max-height:520px) and (min-aspect-ratio:11/10)').matches?serial:word('level',{n:serial});
+    $('levels').setAttribute('aria-label',word(lv.paired?'pair':'select')+' · '+word('level',{n:serial}));
     $('moves').querySelector('b').textContent=history.length+' / '+pars[index];
     $('moves').title=word('steps',{a:history.length,b:pars[index]});
     $('moves').setAttribute('aria-label',$('moves').title);
@@ -250,7 +255,7 @@
     $('tip').hidden=win||!!fail;$('tip').disabled=!!motion;
     $('watch').hidden=!fail;
     $('onward').hidden=!win;
-    const target=index===count-1?nextLevel()+1:0;
+    const target=index===(lv.paired?count:base)-1?nextLevel()+1-(lv.paired?base:0):0;
     const title=target?'↻ '+word('level',{n:target}):word('next');
     if(target)$('onward').dataset.loop=String(target);
     else delete $('onward').dataset.loop;
@@ -274,7 +279,7 @@
     enableAudio();
     if(!to){
       motion={kind:'wrong',ms:0,duration:286,id};
-      notice={key:'long',n:info.room};knock(135,.13,.14);
+      notice={key:lv.paired?(info.closing?'lastPlank':'pairs'):'long',n:info.room};knock(135,.13,.14);
       refresh();return;
     }
     // Even a long play session with repeated cart shuttles has a bounded save.
@@ -344,10 +349,14 @@
     $('heading').textContent=word(dialogType);
     $('guide').hidden=map;$('library').hidden=!map;
     if(map){
-      $('map').replaceChildren(...book.map((_,i)=>{
+      $('paired').textContent=pairsPage?'‹ '+word('select')+' · '+base:'Ⅱ '+word('pair')+' · '+(count-base)+' ›';
+      if(pairsPage)$('heading').textContent=word('pair');
+      const start=pairsPage?base:0;
+      $('map').replaceChildren(...book.slice(start,pairsPage?count:base).map((_,j)=>{
+        const i=start+j;
         const b=document.createElement('button');
-        b.textContent=i+1;
-        let status=word('level',{n:i+1});
+        b.textContent=j+1;
+        let status=word('level',{n:j+1});
         if(i===index)b.setAttribute('aria-current','true');
         if(best[i]){
           b.dataset.solved='';
@@ -361,9 +370,10 @@
         };
         return b;
       }));
-      $('total').textContent=word('total',parScore())+(window.BooplandFeed?' · '+BooplandFeed.saveNote:'');
+      $('total').textContent=word('total',parScore(pairsPage))+(window.BooplandFeed?' · '+BooplandFeed.saveNote:'');
     }else{
       const list=['how','center','lengths'];
+      if(lv.paired)list.push('pairs');
       if(state.cart)list.push('cargo');
       if(lv.gaps.length>1)list.push('piers');
       if(lv.rated)list.push('supports');
@@ -376,7 +386,9 @@
       }));
     }
   }
+  $('paired').onclick=()=>{pairsPage=!pairsPage;fillSheet();$('library').scrollTop=0;};
   function show(type){
+    pairsPage=lv.paired;
     dialogType=type;fillSheet();dialog.showModal();dialog.querySelectorAll('section').forEach(page=>page.scrollTop=0);lifecycle();
   }
   function arrow(key){

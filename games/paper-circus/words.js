@@ -191,6 +191,13 @@
     }[lang];
     words[lang]={sooner,later,nearer,farther,encoreBest,act3,tip3,how3,longer,longJump,flipButton,returning,flipNow,flip,wobble,actPerfect,runCombo,encore,marathon,...Object.fromEntries(keys.map((k,i)=>[k,values[i]]))};
   }
+  const extratri = {
+    trim: "空中可修正一次，越早调整越远|Adjust once in the air. Earlier means farther|空中で1度修正。早いほど大きく変化|공중에서 한 번 조정해요. 빠를수록 크게 변해요|Un ajustement en vol. Plus tôt, plus ample|Einmal in der Luft korrigieren. Früh wirkt stärker|Corrige una vez en el aire. Antes cambia más|Ajuste uma vez no ar. Mais cedo muda mais|Chỉnh một lần trên không, càng sớm càng mạnh|Havada bir kez düzelt. Erken basmak daha etkili|Koreksi sekali di udara. Lebih awal lebih kuat|空中可修正一次，越早調整越遠|Одна поправка в полёте. Чем раньше, тем сильнее|Correggi una volta in volo. Prima ha più effetto",
+  };
+  for(const [key,line] of Object.entries(extratri)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{words[lang][key]=values[i]});
+  }
   BooplandI18n.register('circus',words);
 })();
 

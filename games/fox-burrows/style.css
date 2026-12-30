@@ -91,7 +91,8 @@ header h1{font:700 clamp(23px,4.4vmin,34px)/1.1 var(--hand);letter-spacing:.035e
   text-align:center;position:relative;text-shadow:0 1px 3px #fffaed,0 0 5px #fffaed,0 -2px 3px #fff,1px 0 3px #fff;border-radius:50%}
 .hole.off b{color:#867e70}
 .fence{width:40%;height:44%;position:absolute;bottom:-3%;left:1%;transform:rotate(-9deg);display:none;filter:drop-shadow(0 1px 1px #885a2c30)}
-.closed .fence{display:block}
+.closed .fence,.seal .fence{display:block}
+.seal .fence{left:auto;right:0;transform:rotate(8deg);filter:hue-rotate(125deg)}
 .hole:active:not(:disabled) .mound{transform:scale(.94)}
 .hole.found .mark{display:none}
 .hole.checked b,.hole.advice b,.hole.found b{background:#f8da86;color:#603517;text-shadow:none;box-shadow:0 0 0 2px #f8da86}

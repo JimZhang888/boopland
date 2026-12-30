@@ -1,5 +1,7 @@
 (() => {
   const rows = {
+plan:'编排|Plan|予約|예약|Plan|Plan|Plan|Plano|Xếp|Plan|Atur|編排|План|Piano',
+rehearse:'试排四拍，撤回修改，按 ▶ 连走|Plan 4 ticks. Undo to edit, ▶ to run.|4拍まで予約。戻して修正、▶で実行|4박까지 예약. 실행 취소로 수정, ▶로 실행|Préparez 4 temps. Annulez pour corriger. ▶ pour jouer.|4 Takte planen. Rückgängig zum Ändern. ▶ Start.|Programa 4 pasos. Deshaz para editar. ▶ para iniciar.|Planeje 4 passos. Desfaça para editar. ▶ para rodar.|Xếp 4 nhịp, hoàn tác để sửa, bấm ▶ chạy.|4 adım planla. Geri alıp düzelt, ▶ ile başlat.|Susun 4 langkah. Urungkan untuk edit. ▶ untuk mulai.|試排四拍，撤回修改，按 ▶ 連走|До 4 тактов. Отмените для правки. ▶ — пуск.|Prepara 4 mosse. Annulla per modificare, ▶ per partire.',
 title:'时间修理师|Time Mender|時の修理屋|시간 수리공|Répare le temps|Zeitwerkstatt|Repara el tiempo|Conserte o tempo|Thợ sửa thời gian|Zaman tamircisi|Teknisi Waktu|時間修理師|Мастер времени|Ripara il tempo',
 help:'怎么玩|How to play|遊び方|도움말|Règles|Anleitung|Cómo jugar|Como jogar|Cách chơi|Nasıl oynanır|Cara bermain|怎麼玩|Как играть|Come si gioca',
 pause:'暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausa|Tạm dừng|Duraklat|Jeda|暫停|Пауза|Pausa',

@@ -23,6 +23,11 @@ header h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:c
 .tile { background-image:url("../../assets/game-grain.svg"); border-color:#cea876; box-shadow:inset 0 -3px #81512f22 }
 .tile.active { background-color:#e7edc7; border-color:#879250 }
 .tile .bonus:not(:empty) { background:#fffceb; border:1px solid #b7ae7a; border-radius:50%; width:15px; font:bold 13px/13px Georgia }
+.tile.post { outline:3px solid #aa5523; outline-offset:-4px; background-color:#ffe3a1 }
+.tile.post::before, .tile.off-duty::before { position:absolute; top:4px; left:4px; border-radius:50%; font:bold 16px/20px Georgia; width:20px; background:#994d21; color:#fff5bd; content:"⚑"; z-index:1 }
+.tile.off-duty::before { content:"×"; background:#745345 }
+.tile.off-duty img { filter:grayscale(.8); opacity:.56 }
+.tile.post .blocked { top:auto; bottom:9px; font-size:18px }
 .tile .progress { background:#3f7348; height:4px }
 #gaze { border-color:#476842; box-shadow:0 0 0 1px #fbf2cb,inset 0 0 0 2px #90a064; border-radius:11px 9px 13px 8px }
 #gaze:after { background:radial-gradient(circle,#394b31 23%,#fff7ce 27%); border-color:#476842 }

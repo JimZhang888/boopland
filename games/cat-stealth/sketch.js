@@ -13,7 +13,7 @@
     ['#f7e9d6','#f3e3ce','#c39b79','#9b7556'],['#eee9dc','#e8e6dd','#aba3ad','#766983'],
     ['#e9efe1','#e6e9d4','#869f89','#556e64'],['#f3e5d9','#eeddd3','#a09994','#866f65']
   ];
-  function paint(canvas,l,s,{index,aim,showRoutes,from,action,t,hint,replay}) {
+  function paint(canvas,l,s,{index,aim,showRoutes,from,action,t,hint,replay,stalk}) {
     const c=canvas.getContext('2d'), [light,dark,wood,deep]=palettes[index>>2];
     c.setTransform(canvas.width/800,0,0,canvas.height/600,0,0);
     c.clearRect(0,0,800,600);
@@ -234,6 +234,14 @@
       if(hint in P.delta&&n.at!==dest){
         c.setLineDash([7,5]);outline(n.at,'#356b51');c.setLineDash([]);
       }
+    }
+    if(stalk){
+      const color=stalk.window?'#356b51':'#ae5039';
+      outline(stalk.at,color);
+      if(stalk.window&&stalk.window.after.at!==stalk.at)outline(stalk.window.after.at,color);
+      const x=X(stalk.at),y=Y(stalk.at)+27;
+      rect(x-38,y-17,76,35,10,cream,color,3);
+      text(stalk.window?'◷ '+stalk.window.wait:'×',x,y,27,color);
     }
     if(s.status==='caught')outline(p,'#ae5039');
   }

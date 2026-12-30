@@ -1,4 +1,5 @@
-BooplandI18n.register('elevator-dispatch', {
+{
+const lexicon = {
   "zh-CN": {
     "title": "电梯值班员",
     "building": "楼层实况",
@@ -1609,4 +1610,15 @@ BooplandI18n.register('elevator-dispatch', {
     "adviceLoad": "Troppe deviazioni. Raggruppa le destinazioni nella stessa direzione.",
     "legend": "Il punto verde indica chi aspetta, ↗ chi scende. Più corta è la barra, più urgente è la chiamata."
   }
-});
+};
+  const extraexp = {
+    express: "直送|Direct|直送|직행|Direct|Direkt|Directo|Direto|Thẳng|Direkt|Langsung|直送|Экспресс|Diretta",
+    direct: "直送两站：先选目的层，再点接客层|Direct pair · destination first, then pickup|直送２停車　行き先→迎えの階|직행 두 정거장 · 도착층 먼저, 다음 탑승층|Direct · destination puis départ|Direkt · erst Ziel, dann Abholung|Directo · destino y luego origen|Direto · destino, depois origem|Trực tiếp · tầng đến rồi tầng đón|Direkt · önce hedef, sonra biniş|Langsung · tujuan lalu penjemputan|直送兩站：先選目的層，再點接客層|Экспресс · сначала куда, потом откуда|Diretta · prima arrivo, poi partenza",
+    expressRule: "直送占两站。接客层只接去指定目的层的人，到站后按当前分区接客。|A direct pair takes two stops. Pick up only riders for the destination. There, board by the chosen zone.|直送は２停車。指定の行き先だけ乗せ、到着後は選択した区分で乗せます。|직행은 두 정거장입니다. 지정 도착층으로 가는 사람만 태우고 도착 후에는 선택한 구역대로 태워요.|Le direct prend deux arrêts. Seuls les voyageurs pour la destination montent. À l’arrivée, la zone choisie reprend.|Direkt belegt zwei Stopps. Nur Gäste zum Ziel einladen, am Ziel wieder nach Zone.|Dos paradas. Solo suben quienes van al destino. Al llegar se aplica la zona elegida.|Duas paradas. Só embarca quem vai ao destino. Na chegada vale a zona escolhida.|Tốn hai trạm. Chỉ đón người cùng tầng đích. Tới nơi đón theo vùng đã chọn.|İki durak. Sadece hedefe gidenler biner. Varınca seçilen bölge geçerlidir.|Dua pemberhentian. Hanya penumpang ke tujuan itu yang naik. Saat tiba, gunakan zona pilihan.|直送佔兩站。接客層只接去指定目的層的人，到站後按當前分區接客。|Две остановки. Входят только едущие на указанный этаж. По прибытии снова действует выбранная зона.|Due fermate. Sale solo chi va alla destinazione. All’arrivo vale la zona scelta.",
+  };
+  for(const [key,line] of Object.entries(extraexp)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{lexicon[lang][key]=values[i]});
+  }
+BooplandI18n.register('elevator-dispatch', lexicon);
+}

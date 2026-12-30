@@ -134,5 +134,23 @@
     }
     return {index,animal:answer[index],clues:ids};
   }
-  return {N,total,make,check,pass,solve,hint};
+  // A -1 gap means an earlier departure is still undecided. Keep compact old saves.
+  function schedule(order,n,i,slot=-1){
+    if(!Number.isInteger(i)||i<0||i>=n||!Number.isInteger(slot)||slot>=n||slot< -1)return;
+    const a=Array.from({length:n},(_,j)=>order[j]??-1),old=a.indexOf(i);
+    if(slot>=0){
+      if(old>=0)a[old]=a[slot];
+      a[slot]=i;
+    }else if(old>=0){
+      if(order.includes(-1))a[old]=-1;
+      else a.splice(old,1)
+    }else{
+      const j=a.indexOf(-1);
+      if(j<0)return;
+      a[j]=i;
+    }
+    while(a.at(-1)===-1)a.pop();
+    return a;
+  }
+  return {N,total,make,check,pass,solve,hint,schedule};
 });

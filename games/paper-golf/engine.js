@@ -66,14 +66,26 @@
       this.ball={x:this.level.tee,y:g.y-RADIUS,vx:0,vy:0,rotation:0};
       this.state='ready';this.shots=0;this.time=0;this.accumulator=0;this.paused=false;
       this.switched=false;this.events=[];this.trail=[];this.previousTrail=[];this.restTime=0;this.flightTime=0;this.padCooldown=0;this.trailTick=0;this.bumpCooldown=0;this.lockedCooldown=0;
-      this.lastLie={...this.ball};
+      this.lastLie={...this.ball};this.checkUsed=false;this.backspin=0;
     }
     strike(angle,power){
       if(this.paused||this.state!=='ready'||!Number.isFinite(angle)||!Number.isFinite(power)||power<3)return false;
       const rad=clamp(angle,0,180)*Math.PI/180;
       const speed=SPEED*clamp(power,3,100)/100*(onSand(this.level,this.ball.x)?.74:1);
       this.lastLie={...this.ball};this.ball.vx=Math.cos(rad)*speed;this.ball.vy=-Math.sin(rad)*speed;
+      this.checkUsed=false;this.backspin=0;
       this.shots++;this.state='moving';this.restTime=0;this.flightTime=0;this.previousTrail=this.trail.slice();this.trail=[{x:this.ball.x,y:this.ball.y}];this.trailTick=0;this.events.push('strike');return true;
+    }
+    canCheck(){
+      const b=this.ball;
+      return !this.paused && this.state==='moving' && this.shots>0 && !this.checkUsed &&
+        groundAt(this.level,b.x).y-b.y>RADIUS+8;
+    }
+    check(){
+      if(!this.canCheck())return false;
+      this.checkUsed=true;
+      this.backspin=1;
+      return true;
     }
     advance(delta){
       if(this.paused||this.state==='won'||!Number.isFinite(delta)||delta<=0)return;
@@ -89,6 +101,7 @@
         if(this.state==='ready')return;
       }
       this.flightTime+=STEP;
+      this.backspin=Math.max(0,this.backspin-STEP/1.15);
       b.vy+=GRAVITY*STEP;b.x+=b.vx*STEP;b.y+=b.vy*STEP;b.rotation+=b.vx*STEP/RADIUS;
       if(b.x<RADIUS){b.x=RADIUS;b.vx=Math.abs(b.vx)*.55;}
       if(b.x>WIDTH-RADIUS){b.x=WIDTH-RADIUS;b.vx=-Math.abs(b.vx)*.55;}
@@ -105,6 +118,8 @@
       const distance=(g.y-b.y)/norm;
       let grounded=false;
       if(distance<RADIUS+.08){
+        const check=this.backspin;
+        this.backspin=0;
         grounded=true;const sand=onSand(l,b.x),impact=-(b.vx*nx+b.vy*ny);
         const pad=l.pads.some(([a,z])=>b.x>=a&&b.x<=z);
         reflect(b,{nx,ny,depth:Math.max(0,RADIUS-distance)},impact>65?(sand?.12:.37):0);
@@ -112,7 +127,10 @@
         else{
           const tx=1/norm,ty=g.slope/norm,vt=b.vx*tx+b.vy*ty;
           const friction=(sand?470:76)*STEP;
-          const nv=Math.sign(vt)*Math.max(0,Math.abs(vt)-friction);
+          // Apply one contact impulse along the slope. A late check can roll
+          // back a little on turf. Loose sand takes most of the spin away.
+          const bite=check*Math.min(Math.abs(vt)*1.28,Math.max(70,impact*1.8))*(sand?.3:1);
+          const nv=Math.sign(vt)*(Math.max(0,Math.abs(vt)-friction)-bite);
           b.vx+=(nv-vt)*tx;b.vy+=(nv-vt)*ty;
           if(impact>100&&!this.bumpCooldown){this.events.push(sand?'sand':'land');this.bumpCooldown=.2;}
         }

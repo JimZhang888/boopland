@@ -55,13 +55,18 @@ const AirMail = (() => {
   }
   function create(l) {
     return {l,x:70,y:l.y,vx:0,vy:0,n:2,time:0,letter:false,result:'',stars:0,
-            angle:0,omega:0};
+            jets:2,thrust:0,boost:0,angle:0,omega:0};
   }
   function change(s,d) {
     const n=clamp(s.n+d,0,4);
     if(n===s.n || s.result) return false;
     s.n=n;
     s.omega+=d*.28;
+    return true;
+  }
+  function puff(s,d){
+    if(Math.abs(d)!==1||s.jets<=0||s.boost>0||s.result)return false;
+    s.jets--;s.thrust=d;s.boost=72;
     return true;
   }
   function land(s) {
@@ -79,7 +84,10 @@ const AirMail = (() => {
     if(s.result) return;
     const l=s.l, c=l.cargo, oldY=s.y;
     s.time++;
-    const flow=wind(l,s.y)*c.wind;
+    // A side jet opposes the local wind but leaves vertical buoyancy unchanged.
+    const jet=s.boost>0?s.thrust*Math.min(1,s.boost/18)*119:0;
+    if(s.boost>0)s.boost--;
+    const flow=wind(l,s.y)*c.wind+jet;
     const ax=(flow-s.vx)*4.4;
     const up=heat(l,s.x);
     const ay=((2-s.n)*c.lift-up-s.vy)*c.drag;
@@ -102,6 +110,6 @@ const AirMail = (() => {
     } else if(s.y>=floor) s.result='ground';
     else if(s.x<18 || s.x>width-17 || s.time>=120*40) s.result='drift';
   }
-  return {dt,width,height,sky,floor,create,step,change,wind,heat,clamp,routes};
+  return {dt,width,height,sky,floor,create,step,change,puff,wind,heat,clamp,routes};
 })();
 if(typeof module !== 'undefined') module.exports=AirMail;

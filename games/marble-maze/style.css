@@ -96,3 +96,8 @@ dialog::backdrop{background:#493e2d50}
  dialog{padding:12px}.head{top:-12px;margin-bottom:4px;padding-bottom:4px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#hop{flex:none;min-height:44px;min-width:48px;padding:2px 6px;font-size:13px;background:#faf4dc;border-radius:14px 12px}
+#hop[data-phase=armed],#hop[data-phase=air]{background:#3d6f59;color:#fffce7;opacity:1}
+#hop[data-phase=cool]{opacity:.57}
+#pad,#hint{min-width:0;overflow-wrap:anywhere}
+@media(max-width:405px){#direction{width:32px}#hint{font-size:12px}footer{gap:4px}}

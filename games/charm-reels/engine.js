@@ -211,6 +211,8 @@
     while(charms.length<Math.min(4,choices.length)) {const i=Math.floor(rand(s)*choices.length);charms.push(choices.splice(i,1)[0]);}
     return {symbols,charms,refreshes:0,removals:0};
   }
+  const track=(lane,i)=>Number.isInteger(lane)&&lane>=0&&lane<6&&
+    (lane<3?Math.floor(i/3)===lane:i%3===lane-3);
   function reduce(state,action) {
     if (!state || !action) return state;
     const s={...copy({...state,log:[]}),log:state.log.slice()}, type=action.type;
@@ -223,6 +225,12 @@
     } else if(type==='reroll' && s.phase==='select' && s.rerolls>0 && s.locked.some(v=>!v)) {
       s.rerolls--;s.board=s.board.map((id,i)=>s.locked[i]?id:draw(s));
       s.frames.push(frame(s,'reroll',held()));
+    } else if(type==='lineRoll' && s.phase==='select' && s.rerolls>0) {
+      const lane=action.lane;
+      if(!s.locked.some((held,i)=>!held&&track(lane,i)))return state;
+      s.board=s.board.map((id,i)=>!s.locked[i]&&track(lane,i)?draw(s):id);
+      s.rerolls--;
+      s.frames.push({...frame(s,'lineRoll',held()),lane});
     } else if(type==='swap' && s.phase==='select' && s.swaps>0){
       const {a,b}=action;
       if(!integer(a,0,8)||!integer(b,0,8)||s.board[a]===s.board[b])return state;
@@ -265,7 +273,10 @@
     const board=b=>Array.isArray(b)&&b.length===9&&b.every(isSymbolId);
     const holds=h=>Array.isArray(h)&&h.length<=6&&new Set(h).size===h.length&&h.every(i=>integer(i,0,8));
     const frames=f=>Array.isArray(f)&&f.length>0&&f.length<=5&&f.every((x,i)=>x&&board(x.board)&&holds(x.held)&&
-      (i===0?['spin','resume'].includes(x.action):['swap','reroll'].includes(x.action)));
+      (i===0?['spin','resume'].includes(x.action):['swap','reroll'].includes(x.action)||
+        (x.action==='lineRoll'&&integer(x.lane,0,5)&&
+          x.board.some((id,j)=>track(x.lane,j)&&!x.held.includes(j))&&
+          x.board.every((id,j)=>track(x.lane,j)&&!x.held.includes(j)||f[i-1].board[j]===id))));
     if(typeof s.route!=='string'||!Object.hasOwn(ROUTES,s.route)||!integer(s.swaps,0,2)||
       !Array.isArray(s.badges)||new Set(s.badges).size!==s.badges.length||!s.badges.every(r=>integer(r,0,s.round))||
       !Array.isArray(s.frames)||!Array.isArray(s.log)||s.log.length>s.turn)return false;
@@ -330,5 +341,5 @@
       return valid(s,true)?s:null;}catch{return null;}
   }
   function weightsFor(s) {const out={};s.pool.forEach(id=>out[id]=(out[id]||0)+(has(s,'magnet')&&BY_ID[id].family==='nature'?2:1));return out;}
-  return Object.freeze({VERSION,QUOTAS,SYMBOLS,CHARMS,BY_ID,START_POOL,newGame,evaluate,reduce,limits,price,removePrice,weights:weightsFor,score,goal,ROUTES,forecast,chance,serialize,restore,valid,hash});
+  return Object.freeze({VERSION,QUOTAS,SYMBOLS,CHARMS,BY_ID,START_POOL,newGame,evaluate,reduce,limits,price,removePrice,weights:weightsFor,score,goal,track,ROUTES,forecast,chance,serialize,restore,valid,hash});
 });

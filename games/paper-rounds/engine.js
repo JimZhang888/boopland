@@ -27,10 +27,15 @@
   // Information boundary: AI receives this copy, never the hidden queue or opponent's private peek.
   function view(s,actor){
     const live=s.rounds.reduce((a,b)=>a+b,0),blank=s.rounds.length-live,known=s.known[actor];
-    return {actor,turnActor:s.actor,turn:s.turn,hp:[...s.hp],live,blank,known,afterNext:s.ahead[actor],opponentKnows:s.known[1-actor]!==null,probability:known===null?live/(live+blank):known,items:{...s.items[actor]},used:s.used,style:config(s.level,s.mode).style,status:s.status};
+    // A swapped packet can move a private observation to slot two.
+    const after=s.ahead[actor];
+    const uncertain=after===null ? live/(live+blank) : (live-after)/(live+blank-1);
+    const mayFlip=s.actor===actor&&s.status==='playing'&&known!==null&&after!==null&&!s.flipped?.[actor];
+    return {actor,mayFlip,turnActor:s.actor,turn:s.turn,hp:[...s.hp],live,blank,known,afterNext:s.ahead[actor],opponentKnows:s.known[1-actor]!==null,probability:known===null?uncertain:known,items:{...s.items[actor]},used:s.used,style:config(s.level,s.mode).style,status:s.status};
   }
   function choose(v,rng=Math.random){
     const p=v.probability,me=v.actor,other=1-me;
+    if(v.mayFlip&&v.known===1&&v.afterNext===0&&v.hp[other]>1)return {type:'flip'};
     if(!v.used){
       if(v.style===2&&v.opponentKnows&&v.known===null&&v.items.rotate&&v.live&&v.blank)return {type:'rotate'};
       if(v.items.peek&&v.known===null&&p>0&&p<1&&(v.style!==0||p<.6))return {type:'peek'};
@@ -42,6 +47,15 @@
   function act(s,actor,action,rng=Math.random){
     if(s.status!=='playing'||actor!==s.actor||!action)return false;
     const type=action.type;
+    if(type==='flip'){
+      if(!view(s,actor).mayFlip)return false;
+      [s.rounds[0],s.rounds[1]]=[s.rounds[1],s.rounds[0]];
+      [s.known,s.ahead]=[s.ahead,s.known];
+      s.flipped??=[false,false];
+      s.flipped[actor]=true;
+      add(s,'flipped',{actor});
+      return true;
+    }
     if(TOOLS.includes(type)){
       if(s.used||s.items[actor][type]<1||type==='peek'&&s.known[actor]!==null||type==='rotate'&&s.rounds.length<2)return false;
       s.used=s.combo ? ++s.spent===2 : true;s.items[actor][type]--;
@@ -70,11 +84,12 @@
       if(!Array.isArray(s.rounds)||s.rounds.length>10||!s.rounds.every(v=>v===0||v===1)||s.status==='playing'&&!s.rounds.length)return null;
       if(!Array.isArray(s.initial)||s.initial.length!==2||!s.initial.every(v=>int(v,1,6))||s.rounds.filter(x=>x===1).length>s.initial[0]||s.rounds.filter(x=>x===0).length>s.initial[1])return null;
       if(!Array.isArray(s.known)||s.known.length!==2||!s.known.every(v=>v===null||v===s.rounds[0]))return null;
-      if(!Array.isArray(s.ahead)||s.ahead.length!==2||!s.ahead.every((v,i)=>v===null||(v===s.rounds[1]&&s.known[i]!==null)))return null;
+      if(s.flipped!==undefined&&(!Array.isArray(s.flipped)||s.flipped.length!==2||s.flipped.some(x=>typeof x!=='boolean')))return null;
+      if(!Array.isArray(s.ahead)||s.ahead.length!==2||!s.ahead.every((v,i)=>v===null||(v===s.rounds[1]&&(s.known[i]!==null||s.flipped?.[1-i]))))return null;
       if(![0,1].includes(s.actor)||typeof s.used!=='boolean'||!int(s.turn,1,1000000)||!int(s.batch,1,1000000))return null;
       if(!Array.isArray(s.items)||s.items.length!==2||!s.items.every(b=>b&&TOOLS.every(k=>int(b[k],0,2))))return null;
       if(s.combo!==undefined&&(s.combo!==true||!int(s.spent,0,2)||s.used!==(s.spent===2)))return null;
-      const keys=['loaded','peeked','rotated','skipped','fired'];
+      const keys=['loaded','peeked','flipped','rotated','skipped','fired'];
       const good=e=>e&&keys.includes(e.key)&&e.values&&typeof e.values==='object'&&Object.values(e.values).every(v=>typeof v==='boolean'||int(v,0,10));
       if(!Array.isArray(s.log)||s.log.length>40||!s.log.every(good)||!good(s.event))return null;
       return s;

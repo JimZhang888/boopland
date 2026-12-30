@@ -70,17 +70,20 @@ const Streets = (() => {
     extend(0);
     return {index,endless,speed,items,total,end:endless?Infinity:cursor+215,extend};
   }
-  const flight=.49;
+  const flight=.49, reserve=.31;
   function run(level,practice=false){
     const r={level,practice,x:0,y:0,to:0,age:1,from:0,duration:0,count:0,streak:0,maxStreak:0,
-      time:0,bumps:0,speed:level.speed,done:'',flips:0};
-    r.flip=()=>{
+      time:0,bumps:0,speed:level.speed,done:'',flips:0,hold:null,float:reserve,hover:false};
+    r.flip=(hold=null)=>{
+      r.hold=hold;
+      r.hover=false;
       r.to=1-r.to;
       r.from=r.y;
       r.duration=flight*Math.sqrt(Math.abs(r.to-r.y));
       r.age=0;
       r.flips++;
     };
+    r.release=id=>{if(id===r.hold){r.hold=null;r.hover=false}};
     r.step=(dt,emit)=>{
       level.extend(r.x);
       r.speed=level.endless?Math.min(340,214+r.x/58):level.speed;
@@ -95,10 +98,19 @@ const Streets = (() => {
       dt*=pace*(practice?.68:1);
       r.x+=r.speed*dt;
       const airborne=r.age<r.duration;
+      r.hover=false;
+      // Spend only the part of the step beyond the center line.
+      if(airborne&&r.hold!=null&&r.float>0&&Math.abs(r.to-r.from)>=.5){
+        const mid=r.duration*(Math.sqrt(.64+.4/Math.abs(r.to-r.from))-.8)/.4;
+        if(r.age<=mid+1e-8&&r.age+dt>mid){
+          const used=Math.min(r.float,r.age+dt-mid);
+          dt-=used;r.float-=used;r.hover=true;
+        }
+      }
       r.age+=dt;
       if(r.age>=r.duration){
         r.y=r.to;
-        if(airborne)emit('land',r);
+        if(airborne){r.float=reserve;r.hold=null;emit('land',r);}
       } else {
         const u=r.age/r.duration;
         r.y=r.from+(r.to-r.from)*u*(.8+.2*u);
@@ -131,5 +143,5 @@ const Streets = (() => {
     };
     return r;
   }
-  return {make,run,flight,count:routes.length};
+  return {make,run,flight,reserve,count:routes.length};
 })();

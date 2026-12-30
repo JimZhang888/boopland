@@ -43,6 +43,22 @@
     s.changes?.push(index);
     s.rerolls--; return true;
   }
+  // Spend a reroll to shift one pip between two unplaced dice. Conserving
+  // their sum lets the player build low combinations without another draw.
+  function canShift(s,from,to) {
+    if(s.version!==2 || s.phase!=='plan' || !s.rerolls || from===to ||
+      !Number.isInteger(from) || !Number.isInteger(to)) return false;
+    const a=s.dice[from], b=s.dice[to];
+    return a?.lane===null && b?.lane===null && a.value>1 && b.value<6;
+  }
+  function shift(s,from,to) {
+    if (!canShift(s,from,to)) return false;
+    s.dice[from].value--;
+    s.dice[to].value++;
+    s.rerolls--;
+    s.changes.push(from+'>'+to);
+    return true;
+  }
   function intent(s, unlocked = false) {
     const pressure = s.trial ? 2 : 0;
     const power = 6 + s.stage * 2 + Math.floor((s.round - 1) / 4) * 2 + pressure;
@@ -168,7 +184,8 @@
     if (s.phase === 'ready') roll(s);
     if (s.phase !== 'plan') return false;
     for (let i = 0; i < 4; i++) assign(s, i, null);
-    return changes.every(i => reroll(s,i)) && lanes.every((n,i) =>
+    return changes.every(i => typeof i==='string' && /^[0-3]>[0-3]$/.test(i)
+      ? shift(s,Number(i[0]),Number(i[2])) : reroll(s,i)) && lanes.every((n,i) =>
       Number.isInteger(n) && n >= -1 && n <= 2 && assign(s,i,n < 0 ? null : LANES[n]));
   }
   // Rebuild from legal commands. Optional stop returns a past hand before resolution.
@@ -199,5 +216,5 @@
       return JSON.stringify(s) === JSON.stringify(data) ? s : null;
     } catch { return null; }
   }
-  return { start, migrate, replay, branch, event, travel, medal, TRIALS, SCHOOLS, create, roll, assign, reroll, intent, preview, resolve, upgrade, score, restore, LANES, FOES };
+  return { start, migrate, replay, branch, event, travel, medal, TRIALS, SCHOOLS, create, roll, assign, reroll, canShift, shift, intent, preview, resolve, upgrade, score, restore, LANES, FOES };
 });

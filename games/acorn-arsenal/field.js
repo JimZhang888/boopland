@@ -158,6 +158,11 @@
     }
     squirrel(129,729,1.09,busy?Math.sin(t*14):0,!reduced.matches&&t%4.1>3.97);
     for(const item of s.belt) {
+      if(item.delay){
+        const u=1-(1.2-item.t)/item.delay,x=laneX(n,item.from)*(1-u)+laneX(n,item.lane)*u;
+        nut(x,499+Math.sin(u*Math.PI)*74,1,item.type?0:.39,item.type);
+        continue;
+      }
       const u=item.t/1.2,d=laneX(n,item.lane)-360;
       let x=360,y=773;
       if(u<.33)y-=150*u/.33;

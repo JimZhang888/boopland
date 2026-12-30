@@ -155,6 +155,64 @@
       "help": "Valuti rarità a Mistbay. In 6 giorni e 24 incarichi scopri la storia del faro. La partita dura circa 20–40 minuti, senza limiti di tempo.|Leggi l’incarico e tocca uno dei 6 oggetti sul vassoio. Osserva il sigillo con la lente, pesa con la bilancia e verifica il colore in controluce. Dal giorno 4 usa anche il diapason per la risonanza. Le osservazioni restano salvate.|Sfoglia le 6 funzioni nel catalogo. Confronta immagine e proprietà e registra il nome dell’oggetto sul banco. Il nome corretto da solo non garantisce che soddisfi l’incarico.|Controlla funzione e condizioni e invia la perizia. Dal giorno 2 confronta gli indizi in archivio. Ogni caso ha una sola soluzione. Un controllo mancante non costa punti. Se sbagli, scopri il motivo e perdi 1 punto di fiducia.|Esauriti i 6 punti fiducia, puoi ripetere il giorno. Hai 3 livelli di indizi, appunti e salvataggio automatico. Dopo 24 casi decidi dove lasciare la lampada. Ricominciare cancella i progressi della partita."
     }
   };
+  const weighing = {
+  "zh-CN": {
+    "balance": "三物合称",
+    "weighRule": "任选三件，看两两总重，推算各自重量。全对就记下三次天平读数。"
+  },
+  "en": {
+    "balance": "Triple weighing",
+    "weighRule": "Pick three. Use the pair totals to work out each weight. Get all three right to log the readings."
+  },
+  "ja": {
+    "balance": "三点計量",
+    "weighRule": "3個選び、2個ずつの合計から各重さを推理。全問正解で3個の重さを記録。"
+  },
+  "ko": {
+    "balance": "세 물건 달기",
+    "weighRule": "세 개를 골라 두 개씩의 합으로 각 무게를 맞히면 세 측정값이 기록돼요."
+  },
+  "fr": {
+    "balance": "Pesée à trois",
+    "weighRule": "Choisissez trois objets. Déduisez leur poids des sommes par paire. Trois bonnes réponses enregistrent les mesures."
+  },
+  "de": {
+    "balance": "Dreierwaage",
+    "weighRule": "Wähle drei Stücke. Ermittle aus den Paarsummen jedes Gewicht. Drei Treffer tragen alle Messungen ein."
+  },
+  "es": {
+    "balance": "Pesada triple",
+    "weighRule": "Elige tres objetos y calcula su peso por las sumas de los pares. Si aciertas los tres, se anotan los pesos."
+  },
+  "pt-BR": {
+    "balance": "Pesagem tripla",
+    "weighRule": "Escolha três peças e calcule o peso de cada uma pelas somas dos pares. Acerte as três para registrar as medidas."
+  },
+  "vi": {
+    "balance": "Cân ba món",
+    "weighRule": "Chọn ba món, dựa vào tổng từng cặp để suy ra từng cân nặng. Đúng cả ba sẽ ghi lại kết quả."
+  },
+  "tr": {
+    "balance": "Üçlü tartı",
+    "weighRule": "Üç parça seç. İkili toplamlarla her birinin ağırlığını hesapla. Üçü de doğruysa ölçümler kaydedilir."
+  },
+  "id": {
+    "balance": "Timbang tiga",
+    "weighRule": "Pilih tiga benda. Hitung berat setiap benda dari jumlah tiap pasangan. Bila ketiganya tepat, hasilnya dicatat."
+  },
+  "zh-TW": {
+    "balance": "三物合秤",
+    "weighRule": "任選三件，看兩兩總重，推算各自重量。全對就記下三次天平讀數。"
+  },
+  "ru": {
+    "balance": "Тройное взвешивание",
+    "weighRule": "Выберите три предмета. По суммам пар вычислите вес каждого. Три верных ответа внесут все измерения в журнал."
+  },
+  "it": {
+    "balance": "Pesata tripla",
+    "weighRule": "Scegli tre oggetti e ricava il peso di ciascuno dalle somme a coppie. Se indovini tutti i pesi, le misure saranno registrate."
+  }
+};
   const dictionaries = {};
   for (const lang of Object.keys(ui)) {
     const values = ui[lang].split('|');
@@ -162,7 +220,7 @@
     const d = Object.fromEntries(keys.map((k, i) => [k, values[i]]));
     const prefixes = { names: 'item', families: 'family', purposes: 'purpose', marks: 'mark', glows: 'glow', tones: 'tone', roles: 'role', cases: 'case', days: 'story', help: 'help' };
     for (const [group, prefix] of Object.entries(prefixes)) content[lang][group].split('|').forEach((s, i) => { d[prefix + i] = s; });
-    dictionaries[lang] = d;
+    dictionaries[lang] = Object.assign(d, weighing[lang]);
   }
   if (typeof module === 'object' && module.exports) module.exports = dictionaries;
   else { root.RelicLocales = dictionaries; root.BooplandI18n.register('relic', dictionaries); }

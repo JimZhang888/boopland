@@ -35,6 +35,17 @@
     if(level.pairs.some((a,c)=>c!==color&&a.includes(cell))||paths.some((a,c)=>c!==color&&a.includes(cell)))return {paths,changed:false,reason:'cross'};
     const next=copy(paths);next[color].push(cell);return {paths:next,changed:true};
   }
+  // A user may redraw just one bend. Only splice into the downstream part
+  // after leaving the old channel, keeping tap-to-trim and backtracking intact.
+  function stitch(level,paths,color,old){
+    const path=paths[color];
+    if(!path||path.length<3||old.length<3||path[0]!==old[0])return null;
+    const at=old.indexOf(path.at(-1));
+    if(at<1||at===old.length-1||!path.some(v=>!old.includes(v)))return null;
+    const next=copy(paths);
+    next[color]=path.concat(old.slice(at+1));
+    return validate(level,next).valid?next:null;
+  }
   // Exact grid traversal of a straight pointer segment (including skipped cells).
   // A diagonal tie visits the horizontal cell then the vertical cell, consistently.
   function trace(x0,y0,x1,y1,n){
@@ -97,6 +108,6 @@
     return {status:answer?'solved':limited?'timeout':'unsat',paths:answer,nodes,solutions,exhausted:!limited&&solutions<(options.maxSolutions??1)};
   }
   function solve(level,paths,options){const task=search(level,paths,options);let r;do{r=task.next();}while(!r.done);return r.value;}
-  const api={copy,near,validate,start,step,trace,search,solve};
+  const api={stitch,copy,near,validate,start,step,trace,search,solve};
   if(typeof module!=='undefined')module.exports=api;else root.BlossomEngine=api;
 })(typeof window!=='undefined'?window:globalThis);

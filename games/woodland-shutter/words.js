@@ -1,5 +1,7 @@
 BooplandI18n.register('woodland-shutter', {
   "zh-CN": {
+    "pan": "追焦",
+    "panHelp": "合焦后再按 F 或点追焦，保持当前构图跟拍一张。可拖动微调，再按取消。",
     "title": "林间快门",
     "guide": "观察手记",
     "roll": "本卷底片",
@@ -117,6 +119,8 @@ BooplandI18n.register('woodland-shutter', {
     "act17": "歪头凝望"
   },
   "en": {
+    "pan": "Track",
+    "panHelp": "After focus locks, press F again or tap Track to follow for one shot. Drag to frame or press again to cancel.",
     "title": "Woodland Shutter",
     "guide": "Field journal",
     "roll": "Contact sheet",
@@ -234,6 +238,8 @@ BooplandI18n.register('woodland-shutter', {
     "act17": "Head tilt"
   },
   "ja": {
+    "pan": "追尾",
+    "panHelp": "合焦後にFか追尾でもう一度押すと、構図を保ち1枚追尾。ドラッグで調整、再度押して解除。",
     "title": "森のシャッター",
     "guide": "観察手帳",
     "roll": "撮影フィルム",
@@ -351,6 +357,8 @@ BooplandI18n.register('woodland-shutter', {
     "act17": "首をかしげる"
   },
   "ko": {
+    "pan": "추적",
+    "panHelp": "초점이 맞으면 F 또는 추적으로 한 장 동안 구도를 유지하세요. 드래그로 조정하고 다시 누르면 취소됩니다.",
     "title": "숲속 셔터",
     "guide": "관찰 수첩",
     "roll": "촬영 필름",
@@ -468,6 +476,8 @@ BooplandI18n.register('woodland-shutter', {
     "act17": "고개 갸웃하기"
   },
   "fr": {
+    "pan": "Suivi",
+    "panHelp": "Après la mise au point, F ou Suivi maintient le cadrage pour une photo. Glissez pour ajuster, rappuyez pour annuler.",
     "title": "À l’affût",
     "guide": "Carnet de terrain",
     "roll": "Planche-contact",
@@ -585,6 +595,8 @@ BooplandI18n.register('woodland-shutter', {
     "act17": "Tête penchée"
   },
   "de": {
+    "pan": "Folgen",
+    "panHelp": "Nach dem Fokussieren F oder Folgen für ein Bild mit gleichem Ausschnitt. Ziehen zum Anpassen, erneut drücken zum Abbrechen.",
     "title": "Wald im Sucher",
     "guide": "Feldbuch",
     "roll": "Kontaktbogen",
@@ -702,6 +714,8 @@ BooplandI18n.register('woodland-shutter', {
     "act17": "Kopf neigen"
   },
   "es": {
+    "pan": "Seguir",
+    "panHelp": "Con el enfoque fijo, F o Seguir mantiene el encuadre para una foto. Arrastra para ajustar o pulsa de nuevo para cancelar.",
     "title": "Aves en el visor",
     "guide": "Cuaderno de campo",
     "roll": "Hoja de contactos",
@@ -819,6 +833,8 @@ BooplandI18n.register('woodland-shutter', {
     "act17": "Inclinar la cabeza"
   },
   "pt-BR": {
+    "pan": "Seguir",
+    "panHelp": "Com o foco fixo, F ou Seguir mantém o enquadramento por uma foto. Arraste para ajustar ou toque de novo para cancelar.",
     "title": "Aves em foco",
     "guide": "Caderno de campo",
     "roll": "Folha de contatos",
@@ -936,6 +952,8 @@ BooplandI18n.register('woodland-shutter', {
     "act17": "Inclinando a cabeça"
   },
   "vi": {
+    "pan": "Bám",
+    "panHelp": "Khi đã nét, bấm F hoặc Bám để theo một ảnh. Kéo chỉnh khung, nhấn lại để hủy.",
     "title": "Chụp ảnh trong rừng",
     "guide": "Sổ quan sát",
     "roll": "Cuộn ảnh",
@@ -1053,6 +1071,8 @@ BooplandI18n.register('woodland-shutter', {
     "act17": "Nghiêng đầu"
   },
   "tr": {
+    "pan": "Takip",
+    "panHelp": "Netleyince F veya Takip ile bir kare izle. Sürükleyip kadrajı ayarla, tekrar basıp iptal et.",
     "title": "Orman fotoğrafçısı",
     "guide": "Gözlem defteri",
     "roll": "Fotoğraf şeridi",
@@ -1170,6 +1190,8 @@ BooplandI18n.register('woodland-shutter', {
     "act17": "Baş eğme"
   },
   "id": {
+    "pan": "Ikuti",
+    "panHelp": "Saat fokus terkunci, tekan F atau Ikuti untuk satu foto. Geser untuk membingkai, tekan lagi untuk batal.",
     "title": "Potret Hutan",
     "guide": "Jurnal burung",
     "roll": "Gulungan foto",
@@ -1287,6 +1309,8 @@ BooplandI18n.register('woodland-shutter', {
     "act17": "Memiringkan kepala"
   },
   "zh-TW": {
+    "pan": "追焦",
+    "panHelp": "合焦後再按 F 或點追焦，保持目前構圖跟拍一張。可拖曳微調，再按取消。",
     "title": "林間快門",
     "guide": "觀察手記",
     "roll": "本卷底片",
@@ -1404,6 +1428,8 @@ BooplandI18n.register('woodland-shutter', {
     "act17": "歪頭凝望"
   },
   "ru": {
+    "pan": "Вести",
+    "panHelp": "После фокусировки нажми F или «Вести» для одного кадра. Сдвинь рамку для поправки, повторное нажатие отменит слежение.",
     "title": "Снимки в лесу",
     "guide": "Дневник наблюдений",
     "roll": "Снимки на плёнке",
@@ -1521,6 +1547,8 @@ BooplandI18n.register('woodland-shutter', {
     "act17": "Наклон головы"
   },
   "it": {
+    "pan": "Segui",
+    "panHelp": "Dopo la messa a fuoco, F o Segui mantiene la composizione per una foto. Trascina per regolare, premi di nuovo per annullare.",
     "title": "Scatti nel bosco",
     "guide": "Diario di campo",
     "roll": "Provini",

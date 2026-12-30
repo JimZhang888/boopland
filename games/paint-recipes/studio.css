@@ -52,6 +52,10 @@ main{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:clamp(
 .tube small{font-size:clamp(13px,1.2vw,16px);line-height:20px;white-space:nowrap}
 .tube em{position:absolute;right:0;top:0;font:700 16px/24px Georgia;min-width:26px;border:1px solid #68604d;border-radius:50%;background:#fffdf3}
 .tube em:empty{display:none}
+.tube{touch-action:none;user-select:none}
+.tube.taking em{color:#a44625;background:#fff2d4}
+.tube.receiving{background:#d6e7ce;outline:2px dashed #4a7851;outline-offset:-2px}
+.tube.taking em::before{content:'−'}
 .tube.suggest,#undo.suggest{background:#f8e1a18a;outline:2px dashed #a07137;outline-offset:-1px}
 .tools{justify-content:stretch;gap:3%}
 .tools button{min-height:56px;flex-direction:column;gap:2px;line-height:1.1;padding:3px;width:23%}

@@ -20,6 +20,7 @@
       this.state = 'ready'; this.paused = false; this.elapsed = 0;
       this.pans = [emptyPan(), emptyPan()]; this.orders = [null, null, null];
       this.nextAt = [0, 5000, 10500]; this.nextId = 1;
+      this.flame = -1;
       this.selected = 0; this.coins = 0; this.served = 0; this.perfects = 0;
       this.waste = 0; this.missed = 0; this.combo = 0; this.bestCombo = 0; this.lastServe = -Infinity;
     }
@@ -32,6 +33,13 @@
     select(index) {
       if (!Number.isInteger(index) || index < 0 || index > 1 || !this.active) return false;
       this.selected = index; return true;
+    }
+    get sharing() { return this.pans.every(pan => pan.stage === 'front' || pan.stage === 'back'); }
+    heatRate(index) { return this.flame < 0 ? 1 : this.flame === index ? 1.5 : .5; }
+    shiftHeat() {
+      if (!this.active || !this.sharing) return { ok:false, event:'inactive' };
+      this.flame = this.flame === this.selected ? -1 : this.selected;
+      return { ok:true, event:'splitHeat' };
     }
     spawn(slot) {
       const id = this.nextId++;
@@ -65,7 +73,7 @@
         if (pan.heat < BACK_READY) return { ok: false, event: 'tooEarly' };
         if (!(pan.ingredients & 1)) return { ok: false, event: 'needEgg' };
         pan.perfect = pan.perfect && pan.heat <= BACK_PERFECT;
-        pan.stage = 'wrapped'; pan.heat = 0;
+        this.flame = -1; pan.stage = 'wrapped'; pan.heat = 0;
         return { ok: true, event: 'wrap' };
       }
       if (pan.stage === 'burnt') return this.discard();
@@ -79,7 +87,7 @@
     discard() {
       if (!this.active || this.pan.stage === 'empty') return { ok: false, event: 'inactive' };
       if (this.pan.stage !== 'burnt') this.waste++;
-      this.combo = 0; this.pans[this.selected] = emptyPan();
+      this.flame = -1; this.combo = 0; this.pans[this.selected] = emptyPan();
       return { ok: true, event: 'discard' };
     }
     serve(slot) {
@@ -113,15 +121,17 @@
         const ready = pan.stage === 'front' ? FRONT_READY : BACK_READY;
         const burn = pan.stage === 'front' ? FRONT_BURN : BACK_BURN;
         const before = pan.heat;
-        const increment = before + step;
+        const supplied = step * this.heatRate(i);
+        const increment = before + supplied;
         // A thermostat keeps the normal warm-up, then halves further heating.
         pan.heat = this.thermostat && increment > ready
-          ? increment - Math.min(step, increment - ready) / 2 : increment;
+          ? increment - Math.min(supplied, increment - ready) / 2 : increment;
         if (pan.heat >= burn) {
           pan.stage = 'burnt'; this.waste++; this.combo = 0;
           events.push({ event: 'burn', pan: i });
         } else if (before < ready && pan.heat >= ready) events.push({ event: 'ready', pan: i });
       }
+      if (!this.sharing) this.flame = -1;
       for (let i = 0; i < this.orders.length; i++) {
         const order = this.orders[i];
         if (order) {

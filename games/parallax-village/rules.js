@@ -16,6 +16,14 @@ const Village = (() => {
     if (s.gone & ((1<<i)|(1<<j))) return false;
     const a=project(board[i],s), b=project(board[j],s);
     const dx=Math.round(b.x-a.x), dy=Math.round(b.y-a.y);
+    // A cable can carry the traveller only when both anchors line up on screen.
+    if(board[i][3]==='C'&&board[j][3]==='C'&&dy===0&&Math.abs(dx)>=2&&Math.abs(dx)<=6){
+      return !board.some((p,k)=>{
+        if(k===i||k===j||(s.gone&1<<k))return false;
+        const q=project(p,s);
+        return Math.round(q.y-a.y)===0&&(q.x-a.x)*(q.x-b.x)<0;
+      })
+    }
     if (Math.abs(dx)!==1 || Math.abs(dy)!==1) return false;
     // A turntable has only two open ends along its local plank axis.
     for(const k of [i,j]){

@@ -1,5 +1,11 @@
 BooplandI18n.register("monster-outfit", {
   "zh-CN": {
+    "swing": "关键步",
+    "inspect": "回到这手看看",
+    "metric": "最多剩余心数",
+    "challenge": "隔门传宝",
+    "trialHow": "选中的装备给本门魔王，赢了就收进背包。没选的送给下一门魔王，和它的新装备叠加。红箭头表示魔王先手。",
+    "trialTip": "没选的装备会交给下一位魔王。",
     "help": "玩法",
     "close": "关闭",
     "again": "重来",
@@ -82,6 +88,12 @@ BooplandI18n.register("monster-outfit", {
     "newRule": "点中的给魔王，另一件立即归兔子。背包只留最新两件。红箭头的房间魔王先攻。上方预告下一扇门的敌人与宝物。"
   },
   "en": {
+    "swing": "Turning point",
+    "inspect": "Review this turn",
+    "metric": "Best final HP",
+    "challenge": "Relay",
+    "trialHow": "Win the item you give this boss. The other goes to the next boss and stacks with its new item. Red means the boss strikes first.",
+    "trialTip": "The next boss gets the item you leave.",
     "help": "How to play",
     "close": "Close",
     "again": "Retry",
@@ -164,6 +176,12 @@ BooplandI18n.register("monster-outfit", {
     "newRule": "The boss gets your pick. Equip the other now and keep the two newest. Red arrow rooms give the boss first strike. The next boss and items are above."
   },
   "ja": {
+    "swing": "分かれ目の手",
+    "inspect": "この手を見る",
+    "metric": "最大残り体力",
+    "challenge": "宝渡し",
+    "trialHow": "選んだ装備は敵に渡し、勝ったら入手。残りは次の敵の装備に加わる。赤矢印は敵が先攻。",
+    "trialTip": "残した装備は次の敵へ。",
     "help": "遊び方",
     "close": "閉じる",
     "again": "やり直す",
@@ -246,6 +264,12 @@ BooplandI18n.register("monster-outfit", {
     "newRule": "選んだ宝は魔王へ。残りを即装備し最新2個だけ残す。赤い矢印なら魔王先攻。上に次の魔王と宝が見える。"
   },
   "ko": {
+    "swing": "갈림길",
+    "inspect": "이 수 보기",
+    "metric": "최대 남은 체력",
+    "challenge": "보물 전달",
+    "trialHow": "고른 장비를 적에게 주고 이기면 가져와요. 남은 장비는 다음 적의 새 장비와 합쳐져요. 빨간 화살표는 적 선공이에요.",
+    "trialTip": "남은 장비는 다음 적에게 가요.",
     "help": "게임 방법",
     "close": "닫기",
     "again": "다시",
@@ -328,6 +352,12 @@ BooplandI18n.register("monster-outfit", {
     "newRule": "고른 건 마왕에게, 나머지는 즉시 장착해요. 최근 두 개만 유지해요. 빨간 화살표면 마왕 선공. 위는 다음 방이에요."
   },
   "fr": {
+    "swing": "Coup clé",
+    "inspect": "Revoir ce coup",
+    "metric": "PV restants max.",
+    "challenge": "Relais",
+    "trialHow": "Gagne l’objet donné au monstre. L’autre s’ajoute à celui du suivant. Flèche rouge, le monstre attaque en premier.",
+    "trialTip": "Le suivant reçoit l’autre objet.",
     "help": "Règles",
     "close": "Fermer",
     "again": "Rejouer",
@@ -410,6 +440,12 @@ BooplandI18n.register("monster-outfit", {
     "newRule": "Le boss reçoit ton choix. Équipe aussitôt l’autre et garde les deux plus récents. Flèche rouge, il commence. La prochaine salle est en haut."
   },
   "de": {
+    "swing": "Wendepunkt",
+    "inspect": "Zug ansehen",
+    "metric": "Max. Restleben",
+    "challenge": "Staffel",
+    "trialHow": "Gewinne den gewählten Gegenstand. Der andere verstärkt die Ausrüstung des nächsten Gegners. Bei Rot greift er zuerst an.",
+    "trialTip": "Der nächste Gegner erhält den Rest.",
     "help": "Anleitung",
     "close": "Schließen",
     "again": "Neustart",
@@ -492,6 +528,12 @@ BooplandI18n.register("monster-outfit", {
     "newRule": "Der Boss erhält deine Wahl. Rüste das andere Teil sofort aus. Nur die zwei neuesten bleiben. Bei Rot beginnt der Boss. Oben siehst du den nächsten Raum."
   },
   "es": {
+    "swing": "Jugada clave",
+    "inspect": "Ver la jugada",
+    "metric": "Vida final máxima",
+    "challenge": "Relevo",
+    "trialHow": "Gana el objeto que das al jefe. El otro se suma al equipo del siguiente jefe. Con flecha roja ataca primero.",
+    "trialTip": "El siguiente jefe recibe el otro objeto.",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "again": "Reiniciar",
@@ -574,6 +616,12 @@ BooplandI18n.register("monster-outfit", {
     "newRule": "El jefe recibe tu elección. Equipa el otro ya y guarda los dos últimos. Con flecha roja ataca primero. Arriba ves la sala siguiente."
   },
   "pt-BR": {
+    "swing": "Jogada decisiva",
+    "inspect": "Rever jogada",
+    "metric": "Vida final máxima",
+    "challenge": "Revezamento",
+    "trialHow": "Ganhe o item que der ao chefe. O outro se soma ao item do próximo chefe. Com seta vermelha, ele ataca primeiro.",
+    "trialTip": "O próximo chefe ganha o outro item.",
     "help": "Como jogar",
     "close": "Fechar",
     "again": "Reiniciar",
@@ -656,6 +704,12 @@ BooplandI18n.register("monster-outfit", {
     "newRule": "O chefe leva o escolhido. Equipe o outro já e guarde os dois recentes. Seta vermelha dá o primeiro golpe ao chefe. A próxima sala fica no alto."
   },
   "vi": {
+    "swing": "Bước ngoặt",
+    "inspect": "Xem lại lượt này",
+    "metric": "Máu cuối tối đa",
+    "challenge": "Chuyền đồ",
+    "trialHow": "Thắng để nhận món đã đưa quái. Món còn lại cộng vào đồ của quái tiếp theo. Mũi tên đỏ là quái đánh trước.",
+    "trialTip": "Quái tiếp theo nhận món còn lại.",
     "help": "Cách chơi",
     "close": "Đóng",
     "again": "Chơi lại",
@@ -738,6 +792,12 @@ BooplandI18n.register("monster-outfit", {
     "newRule": "Quỷ vương nhận món bạn chạm, thỏ nhận ngay món còn lại. Túi chỉ giữ hai món mới nhất. Trong phòng có mũi tên đỏ, quỷ vương đánh trước. Nhìn phía trên để biết đối thủ và báu vật sau cánh cửa tiếp theo."
   },
   "tr": {
+    "swing": "Kritik hamle",
+    "inspect": "Bu hamleyi incele",
+    "metric": "En çok kalan can",
+    "challenge": "Devir",
+    "trialHow": "Düşmana verdiğini kazan. Diğeri sonraki düşmanın eşyasına eklenir. Kırmızı okta önce düşman vurur.",
+    "trialTip": "Diğer eşyayı sonraki düşman alır.",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "again": "Baştan",
@@ -820,6 +880,12 @@ BooplandI18n.register("monster-outfit", {
     "newRule": "Seçtiğin eşya canavara, diğeri hemen tavşana gider. Çantada yalnızca son iki eşya kalır. Kırmızı oklu odalarda canavar ilk vurur. Yukarıda sonraki odanın rakibi ve hazineleri görünür."
   },
   "id": {
+    "swing": "Titik balik",
+    "inspect": "Tinjau langkah ini",
+    "metric": "Sisa nyawa maks.",
+    "challenge": "Estafet",
+    "trialHow": "Menang untuk merebut barang pilihanmu. Sisanya ditambahkan ke perlengkapan bos berikutnya. Panah merah berarti bos dulu.",
+    "trialTip": "Barang sisanya untuk bos berikutnya.",
     "help": "Cara bermain",
     "close": "Tutup",
     "again": "Ulang",
@@ -902,6 +968,12 @@ BooplandI18n.register("monster-outfit", {
     "newRule": "Raja Iblis mendapat benda yang kamu ketuk. Kelinci langsung mendapat benda satunya. Tas hanya menyimpan dua benda terbaru. Di ruangan bertanda panah merah, Raja Iblis menyerang duluan. Lihat lawan dan harta berikutnya di atas."
   },
   "zh-TW": {
+    "swing": "關鍵步",
+    "inspect": "回到這手看看",
+    "metric": "最多剩餘心數",
+    "challenge": "隔門傳寶",
+    "trialHow": "選中的裝備給這扇門的魔王，贏了就收進背包。沒選的送給下一扇門的魔王，與新裝備疊加。紅箭頭代表魔王先攻。",
+    "trialTip": "沒選的裝備會交給下一位魔王。",
     "help": "玩法",
     "close": "關閉",
     "again": "重來",
@@ -984,6 +1056,12 @@ BooplandI18n.register("monster-outfit", {
     "newRule": "點中的給魔王，另一件立即歸兔子。揹包只留最新兩件。紅箭頭的房間魔王先攻。上方預告下一扇門的敵人與寶物。"
   },
   "ru": {
+    "swing": "Ключевой ход",
+    "inspect": "Разобрать этот ход",
+    "metric": "Макс. запас сил",
+    "challenge": "Эстафета",
+    "trialHow": "Забери выбранный предмет после победы. Второй достанется следующему врагу в дополнение к новому. Красная стрелка означает его первый удар.",
+    "trialTip": "Оставшийся предмет получит следующий враг.",
     "help": "Как играть",
     "close": "Закрыть",
     "again": "Заново",
@@ -1066,6 +1144,12 @@ BooplandI18n.register("monster-outfit", {
     "newRule": "Выбранный предмет получит демон, а второй сразу достанется кролику. В сумке останутся два последних предмета. В комнатах с красной стрелкой демон бьёт первым. Вверху видны враг и сокровища за следующей дверью."
   },
   "it": {
+    "swing": "Mossa decisiva",
+    "inspect": "Esamina la mossa",
+    "metric": "Vita finale max.",
+    "challenge": "Staffetta",
+    "trialHow": "Vinci l’oggetto dato al mostro. L’altro si somma a quello del prossimo. Con la freccia rossa attacca prima il mostro.",
+    "trialTip": "Il prossimo mostro riceverà l’altro oggetto.",
     "help": "Come si gioca",
     "close": "Chiudi",
     "again": "Riavvia",

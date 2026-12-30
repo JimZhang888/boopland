@@ -93,3 +93,5 @@ dialog[open] #sheet > .reading{min-height:0;overflow:auto;overscroll-behavior:co
  #sheet .award~.center{margin:8px 0}
  #sheet .award~.buttons{margin-top:10px}
 }
+#targets,#targets button{touch-action:none}
+#targets .dropSpot{background:#54865e30;box-shadow:inset 0 0 0 2px #38806c}

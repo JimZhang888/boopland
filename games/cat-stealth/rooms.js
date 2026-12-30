@@ -14,6 +14,7 @@
   } catch { /* Classic progress is independent. */ }
   if (window.BooplandFeed) save.index = save.unlocked = window.BooplandFeed.pick(rooms.length);
   let index=save.index, level=rooms[index], path=save.path, frames=P.replay(level,path);
+  let stalk=null, didDrag=false;
   let aim=false, showRoutes=true, hint='', notice='', frame=0, kind='', recording=null, timer=0;
   const active=()=>recording?recording.frames[recording.pos]:frames.at(-1);
   const closed=()=>$('rooms').hidden||sheet.open;
@@ -37,7 +38,9 @@
   }
   function draw(t=1,from=null,action='') {
     if(!grid.width||$('rooms').hidden)return;
-    PawSketch.paint(grid,level,active(),{index,aim,showRoutes,from,action,t,hint,replay:recording});
+    const looking=stalk?.a&&stalk.start===active()&&!closed()&&!aim;
+    PawSketch.paint(grid,level,looking&&stalk.window?stalk.window.before:active(),
+      {index,aim,showRoutes,from,action,t,hint:looking?'':hint,replay:recording,stalk:looking?stalk:null});
   }
   function animate(from,action) {
     cancelAnimationFrame(frame);
@@ -95,6 +98,7 @@
     set('tip',t(index===0?'safeRule':'howStars'));
     const msg=notice|| (aim?'chooseDog':level.tiles[s.at]==='B'?'inBox':fish===level.fish.length?'return':index===0&&s.turn?'safeRule':tips[index]);
     let cue=t(msg);
+    if(!notice&&!aim&&!hint&&index===0&&s.turn&&s.turn<5)cue=t('stalk');
     if(hint)cue=t('nextStep',{action:describe(hint)});
     if(recording){
       cue=t('replay')+' · '+recording.pos+'/'+recording.path.length+(recording.pos?'   '+describe(recording.path[recording.pos-1]):'');
@@ -104,7 +108,7 @@
     set('cue',cue);
     $('results').hidden=!!recording||s.status==='playing';
     set('results',t(s.status==='won'&&index<23?'next':'replay'));
-    $('cue').parentElement.classList.toggle('warning',['blocked','oneStep','needKey','danger','stuck','badAim'].includes(notice));
+    $('cue').parentElement.classList.toggle('warning',['blocked','oneStep','needKey','noGap','stuck','badAim'].includes(notice));
     $('rooms').classList.toggle('review',!!recording);
     $('catalog').hidden=!!recording;
     $('fork').hidden=!recording;
@@ -201,7 +205,7 @@
       option('classic',classic);option('resume',back,true);
     }else if(type==='help'){
       para(t('goal'),'lead');
-      for(const key of ['safeRule','boxRule','paperRule','gateRule','holeRule','jumpRule','howStars','shortcuts'])para(t(key));
+      for(const key of ['safeRule','stalk','boxRule','paperRule','gateRule','holeRule','jumpRule','howStars','shortcuts'])para(t(key));
       option('close',back,true);
     }else if(type==='paused'){
       para(name(index)+' · '+t('steps')+' '+s.turn+'/'+level.par,'lead');
@@ -263,9 +267,52 @@
     update();
   };
   $('wait').onclick=()=>act('.');
+  function sneak(a){
+    const plan=P.opening(level,active(),a);
+    if(!plan){hint='';notice='noGap';update();draw();return;}
+    for(let i=0;i<plan.wait;i++){
+      frames.push(P.move(level,active(),'.'));path+='.';
+    }
+    act(a);
+  }
+  function tile(e){
+    const r=grid.getBoundingClientRect(),x=Math.floor(8*(e.clientX-r.left)/r.width),y=Math.floor(6*(e.clientY-r.top)/r.height);
+    return x>=0&&x<8&&y>=0&&y<6 ? x+8*y : -1;
+  }
+  grid.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0||closed()||recording)return;
+    didDrag=false;
+    if(aim||tile(e)!==active().at||active().status!=='playing')return;
+    stalk={id:e.pointerId,start:active()};
+    grid.setPointerCapture(e.pointerId);
+  };
+  grid.onpointermove=e=>{
+    if(stalk?.id!==e.pointerId)return;
+    const at=tile(e),s=stalk.start;
+    if(at!==s.at)didDrag=true;
+    if(!didDrag||stalk.at===at)return;
+    stalk.at=at;
+    stalk.a=P.adjacent(s.at,at)&&s===active()?Object.keys(P.delta).find(a=>P.delta[a]===at-s.at):null;
+    stalk.window=P.opening(level,s,stalk.a);
+    cancelAnimationFrame(frame);draw();
+    set('cue',stalk.window?t('wait')+' × '+stalk.window.wait+'  →  '+arrows[stalk.a]:t(stalk.a?'noGap':'stalk'));
+  };
+  grid.onpointerup=e=>{
+    if(stalk?.id!==e.pointerId)return;
+    grid.onpointermove(e);
+    const {a,start}=stalk;
+    stalk=null;
+    if(!didDrag)return;
+    if(a&&start===active()&&!closed()&&!recording&&!aim)sneak(a);
+    else {update();draw();}
+  };
+  grid.onlostpointercapture=grid.onpointercancel=e=>{
+    if(stalk?.id===e.pointerId){stalk=null;update();draw();}
+  };
   // Finish the tap before opening a modal. A touch click can otherwise land on
   // the newly opened Next button if the home tile is underneath it.
   grid.addEventListener('click',e=>{
+    if(didDrag){didDrag=false;return;}
     if(closed()||recording||e.button!==0||e.detail===0)return;
     e.preventDefault();grid.focus({preventScroll:true});
     const r=grid.getBoundingClientRect(),s=active();
@@ -284,7 +331,8 @@
     if(recording){if(k==='escape')leave();return}
     if((k===' '||k==='enter')&&e.target.tagName==='BUTTON')return;
     const a={w:'U',a:'L',s:'D',d:'R',arrowleft:'L',arrowright:'R',arrowup:'U',arrowdown:'D',' ':'.',e:'.'}[k];
-    if(a)act(a);
+    if(a&&e.shiftKey&&a!=='.'&&!aim&&active().status==='playing')sneak(a);
+    else if(a)act(a);
     else if(k==='q'||(k==='escape'&&aim))toggleAim();
     else if(k==='p'||k==='escape')open('paused');
     else if(k==='z')undo();

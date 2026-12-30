@@ -278,7 +278,8 @@
   function wall(face,w,h,palette) {
     const name='wall'+[face,w,h,palette];
     return sheet(name,w*144,h*144,(u,v)=>{
-      const choices=[['#cce4cb','#92c1ac'],['#f9dcbb','#e3ac85'],['#d7e9df','#a5c4c4'],['#f8e3b1','#efc98a'],['#ebdae0','#cba6a0']];
+      const choices=[['#cce4cb','#92c1ac'],['#f9dcbb','#e3ac85'],['#d7e9df','#a5c4c4'],['#f8e3b1','#efc98a'],['#ebdae0','#cba6a0'],
+        ['#e5dbf8','#aba8cf'],['#eaf2db','#a4caa8'],['#d1edf4','#9bbbd0']];
       const [p,q]=choices[palette];
       if(face===2) {
         planks(u,v,72);

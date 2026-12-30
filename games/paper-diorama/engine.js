@@ -25,6 +25,36 @@ function encode(slots,active){return JSON.stringify({version:1,active,slots:slot
 function distance(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);}
 function nearRoad(scene,x,y,r=1.2){return scene.objects.some(o=>o.type==='path'&&o.points.some((p,i)=>i&&distance([x,y],o.points[i-1],p)<r));}
 function connections(scene){const h=scene.objects.filter(o=>o.type==='house'),links=[];for(let i=0;i<h.length;i++)for(let j=i+1;j<h.length;j++){const a=h[i],b=h[j],dx=Math.max(0,Math.abs(a.x-b.x)-(a.w+b.w)/2),dy=Math.max(0,Math.abs(a.y-b.y)-(a.d+b.d)/2);if(Math.hypot(dx,dy)<1.25&&Math.hypot(a.x-b.x,a.y-b.y)>.1)links.push([a,b]);}return links;}
+// Clip the drawn polyline to the union of elliptical ponds. Contiguous
+// wet segments share a single deck, even at bends or overlapping ponds.
+function crossings(scene,path) {
+  if(path.type!=='path'||!path.variant)return [];
+  const ponds=scene.objects.filter(o=>o.type==='pond'),spans=[];
+  if(!ponds.length)return spans;
+  for(let i=1;i<path.points.length;i++){
+    const [x,y]=path.points[i-1],dx=path.points[i][0]-x,dy=path.points[i][1]-y;
+    if(!dx&&!dy)continue;
+    const wet=[];
+    for(const pond of ponds){
+      const a=(x-pond.x)*2/pond.w,b=(y-pond.y)*2/pond.d;
+      const u=dx*2/pond.w,v=dy*2/pond.d;
+      const r=u*u+v*v,t=a*u+b*v,disc=t*t-r*(a*a+b*b-1);
+      if(disc<=1e-9)continue;
+      const start=Math.max(0,(-t-Math.sqrt(disc))/r),end=Math.min(1,(-t+Math.sqrt(disc))/r);
+      if(end-start>1e-6)wet.push([start,end]);
+    }
+    wet.sort((a,b)=>a[0]-b[0]);
+    const point=t=>[x+t*dx,y+t*dy];
+    for(let j=0;j<wet.length;j++){
+      let [start,end]=wet[j];
+      while(j+1<wet.length&&wet[j+1][0]<=end+1e-7)end=Math.max(end,wet[++j][1]);
+      const p=point(start),last=spans.at(-1)?.at(-1);
+      if(last&&Math.hypot(p[0]-last[0],p[1]-last[1])<1e-6)spans.at(-1).push(point(end));
+      else spans.push([p,point(end)]);
+    }
+  }
+  return spans;
+}
 class Editor{
  constructor(scene=starter()){this.scene=cleanScene(scene);this.past=[];this.future=[];}
  transaction(fn){const before=clone(this.scene);fn(this.scene);this.scene=cleanScene(this.scene);return this.commit(before);}
@@ -37,6 +67,6 @@ class Editor{
  move(id,dx,dy){return this.transaction(s=>{const o=s.objects.find(o=>o.id===id);if(!o)return;if(o.points){const xs=o.points.map(p=>p[0]),ys=o.points.map(p=>p[1]);dx=clamp(dx,-Math.min(...xs),SIZE-Math.max(...xs));dy=clamp(dy,-Math.min(...ys),SIZE-Math.max(...ys));o.points=o.points.map(p=>[p[0]+dx,p[1]+dy]);}o.x+=dx;o.y+=dy;});}
  rotate(id){return this.transaction(s=>{const o=s.objects.find(o=>o.id===id);if(!o)return;o.rot=(o.rot+1)%4;[o.w,o.d]=[o.d,o.w];if(o.points){const cx=o.points.reduce((a,p)=>a+p[0],0)/o.points.length,cy=o.points.reduce((a,p)=>a+p[1],0)/o.points.length;const pts=o.points.map(p=>[cx-(p[1]-cy),cy+(p[0]-cx)]);const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const dx=Math.min(0,SIZE-Math.max(...xs))-Math.min(0,Math.min(...xs)),dy=Math.min(0,SIZE-Math.max(...ys))-Math.min(0,Math.min(...ys));o.points=pts.map(p=>[p[0]+dx,p[1]+dy]);}});}
 }
-const api={LIMIT,SIZE,types,clone,clamp,make,cleanObject,cleanScene,starter,decode,encode,distance,nearRoad,connections,Editor};
+const api={LIMIT,SIZE,types,clone,clamp,make,cleanObject,cleanScene,starter,decode,encode,distance,nearRoad,connections,crossings,Editor};
 if(typeof module!=='undefined')module.exports=api;else root.PaperDiorama=api;
 })(typeof window!=='undefined'?window:globalThis);

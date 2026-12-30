@@ -153,7 +153,13 @@ function paperTable(canvas,atlas) {
       ctx.beginPath();ctx.arc(0,0,me?48:43,-PI/2,tau*c.charge-PI/2);
       finish(null,c.charge===1?'#ef9e16':me?'#dc6a32':'#cd993d',me?8:4);
     }
-    if(me && !ready && (c.ax||c.ay) && !c.stun){
+    if(c.guard){
+      ctx.save();ctx.rotate(Math.atan2(c.ay,c.ax));
+      ctx.beginPath();ctx.arc(0,0,57,-.927,.927);finish(null,'#fffae8',13);
+      ctx.beginPath();ctx.arc(0,0,57,-.927,.927);finish(null,'#277973',8);
+      ctx.restore();
+    }
+    if(me && !ready && (c.ax||c.ay) && !c.stun&&!c.guard){
       ctx.save();ctx.rotate(Math.atan2(c.ay,c.ax));
       const full=c.charge===1;
       if(full) {

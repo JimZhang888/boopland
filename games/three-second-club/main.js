@@ -27,7 +27,7 @@ const localProgress=window.BooplandProgress?.({
   }
 });
 const saveKey='boopland:three-second-club:1';
-const actions=['drag','tap','swipe','drag','tap','drag','drag','tap','tap','swipe','tap','hold','drag','tap','swipe','tap','rapid','swipe','hold','tap'];
+const actions=['drag','tap','swipe','drag','tap','drag','drag','tap','tap','swipe','tap','hold','drag','tap','swipe','tap','rapid','swipe','hold','tap','tap','drag','tap'];
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let data,screenName='home',helpFrom,run,state,practice=false,album=false;
 let pointer=null,frame=0,stamp=0,after=0,lead=0,lastMessage='',gain=0;
@@ -89,6 +89,7 @@ function show(name){
   else if(name==='rest')$('resume').focus({preventScroll:true});
 }
 function book(){
+  $('relay').hidden=album;
   $('bookTitle').textContent=text(album?'album':'choose');
   $('totals').textContent=text('album')+' '+data.stamps.filter(Boolean).length+'/20  ·  '+text('star')+' '+data.stamps.filter(v=>v===2).length+'/20';
   $('selected').textContent=album?text('collect'):text('practice')+'  ·  '+[3.35,3.05,2.75,2.5,2.25][data.speed]+' s';
@@ -123,7 +124,8 @@ function refresh(){
       Paint.icon($('face'),ok||run.record?12:13);
       $('verdict').textContent=text(practice?state.why:run.record?'record':'over');
       $('learn').textContent=text(practice?'choose':'retryLast');
-      $('summary').textContent=practice?text('g'+state.id)+' · '+(state.duration/1000)+' s\n'+
+      $('summary').textContent=run.relay?
+        text('relay')+' · '+(run.index-1+Number(ok))+' / 3\n'+text('g'+state.id):practice?text('g'+state.id)+' · '+(state.duration/1000)+' s\n'+
         (ok?text(gain===2?'star':'album')+' '+data.stamps.filter(v=>v>=(gain===2?2:1)).length+'/20':text(actions[state.id])):
         text('score')+' '+run.score+'  ·  '+text('best')+' '+data.best+'\n'+text('g'+state.id)+' · '+text(state.why);
       break;
@@ -131,8 +133,8 @@ function refresh(){
   }
 }
 function hud(){
-  $('num').textContent=practice?text('practice'):text('round',{n:run.index});
-  $('score').textContent=practice?'#'+(state.id+1):text('score')+' '+run.score;
+  $('num').textContent=run.relay?text('relay'):practice?text('practice'):text('round',{n:run.index});
+  $('score').textContent=run.relay?run.index+' / 3':practice?'#'+(state.id+1):text('score')+' '+run.score;
   $('lives').hidden=practice;
   $('lives').setAttribute('aria-label',text('hearts',{n:run.lives}));
   [...$('lives').children].forEach((cv,i)=>cv.classList.toggle('lost',i>=run.lives));
@@ -144,6 +146,8 @@ function notice(){
   let msg=action;
   if(s.outcome)msg=s.why;
   else if(s.cue&&s.flash)msg=s.cue;
+  else if(s.id===22)msg=s.ready?'now':'wait';
+  else if(s.id===20&&!s.ready)msg='wait';
   else if(s.id===13||s.id===15)msg=s.ready?'now':'wait';
   else if(s.id===18&&(s.warn||s.awake))msg='letgo';
   else if(s.id===4&&s.meet-s.t<=.31&&s.meet-s.t>.19&&s.jump==null)msg='now';
@@ -175,7 +179,8 @@ function draw(){
 function start(id){
   practice=id!=null;
   run={score:0,chain:0,lives:3,index:0,deck:[],record:false};
-  next(id);
+  run.relay=id>=20;
+  next(run.relay?20:id);
 }
 let demo=0;
 function skipDemo(){
@@ -192,11 +197,12 @@ function next(id){
   }
   state=Club.round(id,practice?data.speed:Math.min(4,Math.floor(run.index/5)));
   run.index++;run.bonus=false;gain=0;after=0;lead=320;
-  demo=data.seen.includes(actions[id])?0:1650;
+  demo=run.relay||data.seen.includes(actions[id])?0:1650;
   show('stage');stamp=performance.now();frame=requestAnimationFrame(loop);
 }
 function settle(){
   cancelInput();
+  if(run.relay){hud();return;}
   if(state.outcome>0){
     gain=state.level===4?2:1;
     data.stamps[state.id]=Math.max(gain,data.stamps[state.id]);
@@ -215,7 +221,8 @@ function loop(now){
   if(state.outcome){
     after+=dt;
     if(after>=(state.outcome>0?720:1030)){
-      if(practice||!run.lives)show('result');else next();
+      if(run.relay&&state.outcome>0&&state.id<22)next(state.id+1);
+      else if(practice||!run.lives)show('result');else next();
       return;
     }
   }else{
@@ -285,6 +292,7 @@ function init(){
   $('field').onlostpointercapture=e=>{if(pointer===e.pointerId)cancelInput()};
   $('field').oncontextmenu=e=>e.preventDefault();
   $('start').onclick=()=>enter(()=>start());
+  $('relay').onclick=()=>start(20);
   $('practice').onclick=()=>enter(()=>{album=false;show('book')});
   $('album').onclick=()=>enter(()=>{album=true;show('book')});
   $('learn').onclick=()=>{if(practice)show('book');else start(state.id)};

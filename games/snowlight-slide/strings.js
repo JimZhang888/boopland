@@ -127,5 +127,13 @@ if (globalThis.BooplandFeed) {
     };
   }
 }
+const extraord = {
+  ordered: "循序拾光|Seed order|順番集め|순서 수집|Dans l’ordre|Reihenfolge|En orden|Em ordem|Theo thứ tự|Sıralı|Berurutan|循序拾光|По порядку|In ordine",
+  seek: "按顺序收集，下一颗是 {n} 号|Collect in order. Next is {n}|番号順に。次は {n} 番|순서대로 모아요. 다음은 {n}번|Suivez l’ordre. Prochaine graine : {n}|Der Reihe nach sammeln. Jetzt Nr. {n}|Recoge en orden. Ahora el {n}|Colete em ordem. Próxima é {n}|Nhặt theo thứ tự. Tiếp theo là {n}|Sırayla topla. Sıradaki {n}|Ambil berurutan. Berikutnya {n}|按順序收集，下一顆是 {n} 號|Собирайте по порядку. Далее №{n}|Raccogli in ordine. Ora il numero {n}",
+};
+for(const [key,line] of Object.entries(extraord)){
+  const values=line.split('|');
+  ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{messages[lang][key]=values[i]});
+}
 BooplandI18n.register('snowlight',messages);window.SnowlightStrings=messages;
 })();

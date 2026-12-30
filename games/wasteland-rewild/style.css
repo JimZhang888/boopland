@@ -329,3 +329,7 @@ h2 { font-size: 25px }
 :root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }
 :root:lang(vi) #mapName { font-family: "Palatino Linotype", "Times New Roman", serif; }
 @media (max-height:600px) and (orientation:landscape){ :root:lang(ru) #toolbar button{padding-inline:0} }
+.tile .landing{position:absolute;inset:9%;border:2px dashed #466632;border-radius:25%;background:#f9ffd331;pointer-events:none}
+.tile .lift-mark,.tile .sustain{position:absolute;left:5%;top:5%;display:grid;place-items:center;color:#fffef2;background:#425b37;border-radius:40%;width:1.25em;height:1.25em;line-height:1;pointer-events:none}
+.tile .sustain{top:auto;bottom:5%;background:#724527}
+#toolbar [data-tool="recycle"] small{white-space:nowrap;font-variant-numeric:tabular-nums}

@@ -1,4 +1,5 @@
-BooplandI18n.register('animalLink', {
+{
+const lexicon = {
   'zh-CN': {
     name:'动物连连看', pageTitle:'动物连连看 · Boopland', description:'把可爱的小伙伴，一对一对连起来。纸上的动物连连看。', eyebrow:'LITTLE HAPPY CONNECTIONS', margin:'绕个小弯，\n也会遇见你。', stats:'本局记录', pairs:'已配对', time:'用时', best:'最快完成', difficulty:'难度', easy:'轻松 · 18 对', normal:'标准 · 24 对', hard:'挑战 · 32 对', theme:'图案', animals:'动物朋友', fruit:'水果小队', noRush:'不倒计时，慢慢找就好。', gameArea:'连连看游戏区', board:'连连看棋盘', boardNote:'每一次相遇，都有迹可循。', round:'第 {round} 页', hint:'提示一下', shuffle:'换个队形', restart:'重新开始', pause:'暂停', help:'玩法说明', soundOn:'开启音效', soundOff:'关闭音效', friends:'今天，和你一起', miniRule:'连起相同的图案，\n最多转两个弯。', edgeNote:'也可以从棋盘外绕过去哦。', sideNote:'在小小的连线里，\n找一点刚刚好的快乐。', footer:'把快乐，一对一对连起来。', close:'关闭', ready:'点点相同的图案，帮它们找到彼此。', selected:'再找一个相同的小伙伴。', mismatch:'这两个不一样哦，再找找它的伙伴。', blocked:'这条路拐弯太多啦，试试另一对。', cleared:'又一对小伙伴相遇了！', hintStatus:'虚线标出的这一对，可以连起来。', shuffled:'换好队形了，继续慢慢找。', autoShuffle:'暂时没有可连的一对，已自动换好队形。', finished:'这一页完成啦，重新开始再玩一局吧。', tile:'第 {row} 行，第 {col} 列：{icon}', helpTitle:'绕个弯，找到你', helpDesc:'把相同的图案两两连起来，\n清空棋盘，就完成这一页。', ruleMatch:'依次点击两个相同的图案，不用拖动或交换。', ruleRoute:'连线只能水平或竖直，最多转弯两次，不能穿过其他图案；可以绕到棋盘外侧。', ruleTools:'提示会标出一条可行路线。洗牌保留已清空的位置；没有可连图案时会自动洗牌。', ruleKeys:'方向键移动焦点，Enter 或空格选择，Esc 取消选择。暂停或离开页面不计时。', gotIt:'知道啦，开始找', pauseTitle:'小伙伴们休息一下', pauseDesc:'计时已暂停。\n回来的时候，我们还在这里。', resume:'继续游玩', restartTitle:'重新铺一页？', restartDesc:'本局进度和用时会重新开始，\n最快记录会保留。', changeTitle:'换一页新的相遇？', changeDesc:'即将切换为：{difficulty} · {theme}。\n本局进度和用时会重新开始。', start:'开始新一局', cancel:'继续这一局', winTitle:'每一份快乐，都找到了伙伴', winDesc:'第 {round} 页完成 · {pairs} 对伙伴\n用时 {time} · 使用帮助 {assists} 次', newBest:'新的最快记录！', next:'下一页 →', again:'再玩一局', fox:'小狐狸', cat:'小猫', rabbit:'小兔', frog:'小青蛙', chick:'小鸡', bear:'小熊', panda:'熊猫', owl:'猫头鹰', apple:'苹果', pear:'梨子', orange:'橘子', strawberry:'草莓', grapes:'葡萄', lemon:'柠檬', peach:'桃子', cherries:'樱桃'
   },
@@ -521,4 +522,14 @@ BooplandI18n.register('animalLink', {
     "peach": "Pesca",
     "cherries": "Ciliegie"
   }
-});
+};
+  const extratid = {
+    tide: "潮汐 · 18 对|Tide · 18|潮流 · 18|물결 · 18|Marée · 18|Flut · 18|Marea · 18|Maré · 18|Thủy triều · 18|Akıntı · 18|Arus · 18|潮汐 · 18 對|Прилив · 18|Marea · 18",
+    ride: "消一对，全盘顺着第二张的箭头靠拢|Pairs pull all tiles along the second arrow|2枚目の矢印に全体が寄るよ|두 번째 화살표 쪽으로 전부 이동|La 2e flèche attire toutes les tuiles|Alle folgen dem zweiten Pfeil|Todas siguen la segunda flecha|Todas seguem a segunda seta|Tất cả dồn theo mũi tên thứ hai|Hepsi ikinci oka doğru kayar|Semua bergeser mengikuti panah kedua|消一對，全盤順著第二張的箭頭靠攏|Все сдвигаются по второй стрелке|Tutte seguono la seconda freccia",
+  };
+  for(const [key,line] of Object.entries(extratid)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{lexicon[lang][key]=values[i]});
+  }
+BooplandI18n.register('animalLink', lexicon);
+}

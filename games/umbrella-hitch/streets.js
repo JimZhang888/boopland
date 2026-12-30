@@ -163,6 +163,6 @@ window.UmbrellaStreet = (() => {
   const joined = (a,b) => a.r>0 && b.r>0 && distance(a,b)<=a.r+b.r;
   const sprint = 2.15;
   // Keep a fully readable warning interval even with the button held.
-  const pace = (p,fast) => fast && !p.warning ? sprint : 1;
+  const pace = (p,fast,brake=false) => p.warning ? 1 : brake ? .24 : fast ? sprint : 1;
   return {levels,position,point,distance,joined,pace};
 })();

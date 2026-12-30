@@ -14,14 +14,15 @@
   const subset=(v,ids)=>new Set(Array.isArray(v)?v.filter(i=>ids.includes(i)):[]);
   let retryPage=()=>{},page=0, plan, ids, state, selected, sheetType='', sailTimer, sailLock=false, toastTimer, pending=0;
   let gesture=null,pinch=null, touches=new Map(), aim=null;
-  let journal={runs:{},best:{},free:0};
+  let journal={runs:{},best:{},lanterns:{},free:0};
+  const relay=()=>page>24;
   const complete=()=>state.found.size===ids.length;
   const failed=()=>page<0&&state.wrong.size>=3;
   const stamp=()=>state.hint===2?1:state.hint||state.wrong.size?2:3;
   const grade=n=>['','bronze','silver','gold'][n];
-  const goodPage=v=>integer(v,-3,24,0);
-  const pageLabel=n=>n===0?l('prologue'):n<0?l('free'):String(n).padStart(2,'0');
-  const story=n=>l('q'+n).split('/');
+  const goodPage=v=>integer(v,-3,48,0);
+  const pageLabel=n=>n===0?l('prologue'):n<0?l('free'):n>24?'☾'+pageLabel(n-24):String(n).padStart(2,'0');
+  const story=n=>l('q'+(n>24?n-24:n)).split('/');
   const lookup=id=>plan.targets.find(x=>x.id===id);
   const phase=o=>o.night^(o.cover==='t'&&state.opened.has(o.id)?1:0);
   const needKey=o=>o.cover==='x'&&!state.found.has('key');
@@ -37,12 +38,13 @@
     const o=lookup(id);
     return {...o,rx:o.cover==='u'?32:26,ry:24,action:action(o)||id};
   }
-  const storage=window.BooplandFeed?.storage ?? window.BooplandProgress({levels:['runs'],scores:{best:'max'}});
+  const storage=window.BooplandFeed?.storage ?? window.BooplandProgress({levels:['runs'],scores:{best:'max',lanterns:'max'}});
   function saveProgress(checkpoint=false){
     const {x,y,zoom}=camera;
     const run={...state,selected,camera:{x,y,zoom}};
     for(const k of ['found','wrong','opened'])run[k]=[...state[k]];
     journal.runs[page]=run;
+    if(complete()&&relay()&&!state.swaps)journal.lanterns[page]=1;
     if(complete())journal.best[page]=Math.max(stamp(),journal.best[page]||0);
     try{
       if(checkpoint && storage.canCheckpoint?.(key)===false)return;
@@ -55,7 +57,8 @@
     try{
       if(raw&&typeof raw.runs==='object'&&raw.runs){
         page=goodPage(raw.page);
-        for(let n=-3;n<=24;n++){
+        for(let n=-3;n<=48;n++){
+          if(n>24&&raw.lanterns?.[n]===1)journal.lanterns[n]=1;
           if(raw.runs[n]&&typeof raw.runs[n]==='object')journal.runs[n]=raw.runs[n];
           journal.best[n]=integer(raw.best?.[n],0,3);
         }
@@ -75,6 +78,10 @@
     state={seed,found:subset(saved.found,ids),opened:subset(saved.opened,ids),
       wrong:subset(saved.wrong,plan.extras.map(o=>o.id)),hint:integer(saved.hint,0,2),
       night:integer(saved.night,0,1,plan.targets[0]?.night||0)};
+    if(relay()){
+      state.swaps=integer(saved.swaps,0,1e9);
+      state.night=(Math.min(ids.length-1,state.found.size)+state.swaps)%2;
+    }
     if(page<0&&state.wrong.size>3)state.wrong.clear();
     if(page){
       for(const o of plan.targets)if(needKey(o)){
@@ -232,10 +239,10 @@
     $('time').className=state.night?'night':'';
     $('time').setAttribute('aria-pressed',String(!!state.night));
     $('time').title=l('swap');
-    $('brief').textContent=page>0?story(page)[0]:page<0?l('fails'):t('gesture');
+    $('brief').textContent=relay()?l('relayTip'):page>0?story(page)[0]:page<0?l('fails'):t('gesture');
     $('current-icon').innerHTML=drawing.icon(selected);
     const o=lookup(selected),collected=state.found.has(selected);
-    $('number').textContent=page?(page<0?l('ink')+' '+(3-state.wrong.size)+' · ':'')+timeLabel(phase(o)):t('clue',{n:String(ids.indexOf(selected)+1).padStart(2,'0')});
+    $('number').textContent=(relay()?'↻ '+state.swaps+' · ':'')+(page?(page<0?l('ink')+' '+(3-state.wrong.size)+' · ':'')+timeLabel(phase(o)):t('clue',{n:String(ids.indexOf(selected)+1).padStart(2,'0')}));
     $('current-name').textContent=(collected?'✓ ':'')+name(selected);
     let clue=page?place(o)+' · '+(collected?t('found'):phase(o)!==state.night?l('swap'):task(o)):t(selected+'.verse');
     if(!page&&selected==='cat'&&!state.bell)clue=l('wake')+' · '+clue;
@@ -260,12 +267,13 @@
     if(sailLock&&id==='cat')return;
     if(step.action===id){
       state.found.add(id);
-      if(state.found.has(selected)){
+      if(relay()&&!complete())state.night=1-state.night;
+      if(state.found.has(selected)||relay()){
         const pending=ids.filter(k=>!state.found.has(k));
         selected=page?pending.find(k=>phase(lookup(k))===state.night&&!needKey(lookup(k)))||pending[0]||id:pending[0]||id;
       }
       paint();refresh();pulse(step.x,step.y,true);collectFlight(step,id);
-      notice(t('collected',{name:name(id)}));
+      notice(t('collected',{name:name(id)})+(relay()&&!complete()?' → '+timeLabel(state.night):''));
       if(!motion.matches)$('list').querySelector('[data-clue="'+id+'"] .box').animate(
         [{transform:'scale(1.45) rotate(-18deg)',opacity:.2},{transform:'scale(1) rotate(-12deg)',opacity:1}],
         {duration:240,easing:'ease-out'}
@@ -400,6 +408,7 @@
   $('in').onclick=()=>zoom(1.3);$('out').onclick=()=>zoom(1/1.3);
   $('time').onclick=()=>{
     hideNotice();state.night=1-state.night;
+    if(relay()&&!complete())state.swaps++;
     if(page&&!complete()&&phase(lookup(selected))!==state.night){
       selected=ids.find(id=>!state.found.has(id)&&phase(lookup(id))===state.night)||selected;
     }
@@ -413,7 +422,11 @@
   function button(parent,label,fn,cls='primary'){
     const node=el('button',label,cls);node.onclick=fn;parent.append(node);return node;
   }
-  function library(body){
+  function library(body,lamps){
+    const mode=button(body,lamps?l('book'):'☾ '+l('relay'),()=>openSheet(lamps?'book':'relay'),'secondary');
+    mode.id='lantern-book';
+    if(lamps)body.append(el('p',l('relayTip')));
+    else {
     const free=el('div','','choices');
     body.append(el('b',l('free')+' · '+journal.free,'sheet-kicker'),el('p',l('choose')+' · '+l('fails')),free);
     for(let i=0;i<3;i++){
@@ -422,15 +435,16 @@
       const img=el('img','');img.src=Journey.scenes[i].image;img.alt='';b.prepend(img);
       if(journal.best[n])b.append(el('small',' · '+l(grade(journal.best[n]))));
     }
+    }
     const list=el('div','','requests');
     body.append(el('p',l('rules')),list);
-    for(let i=0;i<=24;i++){
+    for(let i=lamps?25:0;i<=(lamps?48:24);i++){
       const record=journal.runs[i],best=journal.best[i];
       const route=Journey.plan(i);
       const b=button(list,'',()=>changePage(i),'request'+(page===i?' here':''));
       b.dataset.page=i;
       const head=el('b',(i? pageLabel(i)+' · '+l('s'+route.scene):l('prologue')),'');
-      head.append(el('small',best?'✓ '+l(grade(best)):subset(record?.found,route.ids).size+' / '+route.ids.length,grade(best)));
+      head.append(el('small',journal.lanterns[i]?'☾ ✓':best?'✓ '+l(grade(best)):subset(record?.found,route.ids).size+' / '+route.ids.length,grade(best)));
       b.append(head,el('span',i?story(i)[0]+(best?' '+story(i)[1]:''):t('gesture')));
     }
   }
@@ -458,10 +472,11 @@
     const restart=()=>changePage(page,'same');
     const newRound=()=>add(l('shuffle'),()=>changePage(page,true));
     let heading='';
-    if(sheetType==='book'){
+    if(sheetType==='book'||sheetType==='relay'){
+      const lamps=sheetType==='relay';
       const count=Journey.requests.filter((_,i)=>journal.best[i+1]).length;
-      heading=l('book')+' · '+count+' / 24';
-      library(body);
+      heading=lamps?l('relay')+' · '+Object.keys(journal.lanterns).length+' / 24':l('book')+' · '+count+' / 24';
+      library(body,lamps);
       if(page<0)newRound();
       else add(l('resume'),closeSheet);
     }else if(sheetType==='list'){
@@ -474,6 +489,7 @@
       if(!pause){
         line(page?t('gesture'):t('how'));line(l('how'));line(l('rules'));line(l('fails')+' · '+l('free'));
         if(!page)line(t('how2'));
+        if(relay())line(l('relayTip'));
         line(t('keyboard'));
       }else{
         line(t('found')+' '+$('total').textContent+' · '+l('aid')+' '+state.hint);
@@ -490,11 +506,13 @@
       pictures(won?ids:[...state.wrong]);
       if(won){
         body.append(el('div',l(grade(stamp()))+' · '+l('best')+' '+l(grade(journal.best[page])),'stamp '+grade(stamp())));
+        if(relay())line(l('relay')+' · ↻ '+state.swaps+(state.swaps?'':'  ☾ ✓'));
         line(page>0?story(page).join(' '):page===0?t('ending'):l('free')+' · '+l('s'+plan.scene));
         line(l('rules'));
       }else line(l('fails'));
       add(l('retry'),restart,'secondary');
       if(page<0)newRound();
+      else if(page===48)add(l('relay'),()=>openSheet('relay'));
       else if(page===24)add(l('book'),()=>openSheet('book'));
       else add(l('next'),()=>changePage(page+1));
     }else{
@@ -511,6 +529,7 @@
         else line(t(step.action===id?'take':step.action==='curtain'?'curtain':id+'.precise',{name:name(id)}));
         add(t('locate'),()=>{
           closeSheet();selected=id;
+          if(relay()&&state.night!==phase(step))state.swaps++;
           if(page)state.night=phase(step);
           paint();refresh();camera.x=step.x;camera.y=step.y;camera.zoom=Math.max(1.5,camera.zoom);
           frame();pulse(step.x,step.y,true);saveProgress();
@@ -540,7 +559,7 @@
     }
   });
   $('help').onclick=()=>openSheet('help');$('browse').onclick=()=>openSheet('list');
-  $('book').onclick=()=>openSheet('book');$('pause').onclick=()=>openSheet('pause');
+  $('book').onclick=()=>openSheet(relay()?'relay':'book');$('pause').onclick=()=>openSheet('pause');
   $('hint').onclick=()=>openSheet(complete()?'restart':failed()?'lost':'nudge');
   $('dismiss').onclick=closeSheet;
   new ResizeObserver(()=>{cancelGesture();frame()}).observe(viewport);

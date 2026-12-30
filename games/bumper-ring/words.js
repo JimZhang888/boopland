@@ -140,5 +140,78 @@
     if(values.length!==keys.length)throw Error(lang);
     messages[lang]=Object.fromEntries(keys.map((key,i)=>[key,values[i]]));
   }
+  const toolText = {
+  "zh-CN": {
+    "brace": "正面反弹",
+    "braceTip": "蓄半圈后回拉到摇杆中心或按 X，短暂弹开正面来车。侧后方无防护。",
+    "braceShort": "回中反弹 · X"
+  },
+  "en": {
+    "brace": "Counter",
+    "braceTip": "After half charge, pull to the stick center or press X to briefly repel head-on hits. Sides and rear stay open.",
+    "braceShort": "Center to counter · X"
+  },
+  "ja": {
+    "brace": "受け流し",
+    "braceTip": "半分ためてスティックを中央に戻すか X。短時間、正面の車を弾く。横と後ろは無防備。",
+    "braceShort": "中央で反撃 · X"
+  },
+  "ko": {
+    "brace": "반격",
+    "braceTip": "반 이상 충전하고 조이스틱을 중앙으로 당기거나 X를 눌러요. 잠깐 정면만 튕겨내요.",
+    "braceShort": "중앙 반격 · X"
+  },
+  "fr": {
+    "brace": "Parade",
+    "braceTip": "À mi-charge, recentrez le levier ou appuyez sur X pour repousser brièvement les chocs de face. Les côtés et l’arrière restent exposés.",
+    "braceShort": "Recentrer · X"
+  },
+  "de": {
+    "brace": "Konter",
+    "braceTip": "Ab halber Ladung den Stick zentrieren oder X drücken. Wehrt kurz Frontalstöße ab. Seiten und Heck bleiben offen.",
+    "braceShort": "Mitte zum Kontern · X"
+  },
+  "es": {
+    "brace": "Rebote",
+    "braceTip": "Con media carga, centra la palanca o pulsa X. Repele por un instante los choques frontales, pero no los laterales o traseros.",
+    "braceShort": "Centrar y rebotar · X"
+  },
+  "pt-BR": {
+    "brace": "Rebater",
+    "braceTip": "Com meia carga, centralize a alavanca ou pressione X. Rebate rapidamente batidas de frente. Lados e traseira ficam expostos.",
+    "braceShort": "Centralize e rebata · X"
+  },
+  "vi": {
+    "brace": "Đỡ đòn",
+    "braceTip": "Nạp nửa vòng, kéo cần về tâm hoặc nhấn X để đỡ va chạm phía trước trong chốc lát. Hai bên và sau vẫn hở.",
+    "braceShort": "Về tâm đỡ đòn · X"
+  },
+  "tr": {
+    "brace": "Karşıla",
+    "braceTip": "Yarı dolunca kolu merkeze çek ya da X’e bas. Kısa süre önden geleni sektirir. Yanlar ve arka savunmasız.",
+    "braceShort": "Merkezde sektir · X"
+  },
+  "id": {
+    "brace": "Tangkis",
+    "braceTip": "Setelah terisi separuh, tarik ke tengah atau tekan X. Tangkis sejenak dari depan. Sisi dan belakang tetap terbuka.",
+    "braceShort": "Ke tengah untuk menangkis · X"
+  },
+  "zh-TW": {
+    "brace": "正面反彈",
+    "braceTip": "蓄半圈後回拉到搖桿中心或按 X，短暫彈開正面來車。側後方無防護。",
+    "braceShort": "回中反彈 · X"
+  },
+  "ru": {
+    "brace": "Блок",
+    "braceTip": "При половине заряда верните рычаг в центр или нажмите X. Кратко отражает удары спереди. Бока и тыл открыты.",
+    "braceShort": "В центр для блока · X"
+  },
+  "it": {
+    "brace": "Parata",
+    "braceTip": "A metà carica centra la leva o premi X. Respingi brevemente gli urti frontali. Fianchi e retro restano esposti.",
+    "braceShort": "Centra per parare · X"
+  }
+};
+  for (const code of Object.keys(messages)) Object.assign(messages[code],toolText[code]);
   BooplandI18n.register('bumper-ring',messages);
 })();

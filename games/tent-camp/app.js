@@ -379,6 +379,7 @@
       $('dialog-title').textContent = t(dialogKind === 'welcome' ? 'title' : 'rulesTitle');
       if (dialogKind === 'welcome') { const art = document.createElement('div'); art.className = 'welcome-art'; art.innerHTML = icon('guide') + icon('tree') + '<i></i>' + icon('tent'); content.appendChild(art); addText(content, 'p', 'welcomeText'); }
       const ol = document.createElement('ol'); content.appendChild(ol); ['rule1', 'rule2', 'rule3', 'rule4'].forEach(k => addText(ol, 'li', k));
+      addText(content,'p','pitch');
       if(dialogKind==='rules'){
         addText(content,'p','guide'); addText(content,'p','brush');addText(content, 'p', 'controls'); addText(content, 'p', 'keys', 'fine'); addText(content, 'p', 'hintHelp', 'fine'); addText(content, 'p', 'pauseNote', 'fine');
       }
@@ -431,6 +432,14 @@
   board.addEventListener('pointerdown',e=>{
     consumeClick=false;
     const cell=e.target.closest('.cell');
+    if(cell && e.isPrimary && !e.button && mode===E.TENT && !state.won && !film) {
+      const tree=Number(cell.dataset.index);
+      if(puzzle.trees.includes(tree)){
+        brush={id:e.pointerId,tree,cell,options:E.inspect(puzzle,state.cells).options[tree]};
+        cell.setPointerCapture(e.pointerId);
+        return;
+      }
+    }
     if(!cell||!e.isPrimary||e.button!==0||mode!==E.GRASS||state.won||film||selection||clue)return;
     const i=Number(cell.dataset.index);
     if(state.cells[i]||puzzle.trees.includes(i))return;
@@ -440,6 +449,17 @@
   board.addEventListener('pointermove',e=>{
     if(brush?.id!==e.pointerId)return;
     const cell=document.elementFromPoint(e.clientX,e.clientY)?.closest('.cell');
+    if(brush.tree!==undefined){
+      const i=Number(cell?.dataset.index);
+      board.querySelectorAll('.ink,.pitch').forEach(c=>c.classList.remove('ink','pitch'));
+      if(brush.options.includes(i) && !state.cells[i]){
+        cell.classList.add('pitch');
+        board.querySelectorAll('[data-state="empty"]').forEach(c=>{
+          if(E.touching(i,Number(c.dataset.index),puzzle.size))c.classList.add('ink');
+        });
+      }
+      return;
+    }
     if(!cell)return;
     const i=Number(cell.dataset.index);
     if(!state.cells[i]&&!puzzle.trees.includes(i)){
@@ -456,6 +476,21 @@
   });
   function finishBrush(e){
     if(!brush||e&&brush.id!==e.pointerId)return;
+    if(brush.tree!==undefined){
+      const tree=brush.tree;
+      brush=null;
+      board.querySelectorAll('.ink,.pitch').forEach(c=>c.classList.remove('ink','pitch'));
+      if(e?.type==='pointerup'){
+        const cell=document.elementFromPoint(e.clientX,e.clientY)?.closest('.cell');
+        const i=Number(cell?.dataset.index);
+        if(i!==tree){
+          consumeClick=true;
+          if(mode===E.TENT && !state.won && !film && !dialog.open)
+            afterChange(E.pitch(puzzle,state,tree,i));
+        }
+      }
+      return;
+    }
     const indices=[...brush.indices];brush=null;
     board.querySelectorAll('.ink').forEach(c=>c.classList.remove('ink'));
     if(e?.type==='pointerup'&&indices.length>1){
@@ -469,6 +504,11 @@
   board.addEventListener('keydown', event => {
     if (event.ctrlKey || event.altKey || event.metaKey) return;
     const delta = { ArrowUp: -puzzle.size, ArrowDown: puzzle.size, ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (delta !== undefined && event.shiftKey && mode===E.TENT && !film && !dialog.open && puzzle.trees.includes(focused)){
+      event.preventDefault();
+      afterChange(E.pitch(puzzle,state,focused,focused+delta));
+      return;
+    }
     if (delta !== undefined) { event.preventDefault(); if((event.key==='ArrowLeft'&&focused%puzzle.size===0)||(event.key==='ArrowRight'&&focused%puzzle.size===puzzle.size-1))return;
       if(focused+delta>=0&&focused+delta<state.cells.length)focusCell(focused+delta); }
   });

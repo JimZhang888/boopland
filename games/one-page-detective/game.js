@@ -62,6 +62,23 @@
       }).join('');
     resizeScene();
   }
+  function notebook(s) {
+    if (!s.found.length) return '';
+    const rows = witnessOrder[venue()].map(w => {
+      const name=esc(story('n'+w));
+      const cells=Array.from({length:6},(_,e)=>{
+        const id=w*6+e, known=s.found.includes(e);
+        const linked=s.links.some(i=>definition().pairs[i].w===w&&definition().pairs[i].e===e);
+        const symbol=linked?'✓':['·','?','×'][s.pencil?.[id]||0];
+        const label=name+' · '+(known?esc(story('e'+e)):esc(t('unknown')))+' '+symbol;
+        return `<button data-note="${id}" title="${label}" aria-label="${label}" aria-pressed="${s.witness===w&&s.evidence===e}" ${known&&!linked?'':'disabled'}>${known?symbol:'–'}</button>`;
+      });
+      return '<b>'+name+'</b>'+cells.join('');
+    }).join('');
+    const comparison=s.witness!==null&&s.evidence!==null
+      ? `<div class="pencil-quote"><b>${esc(story('n'+s.witness))}</b> “${esc(story('w'+s.witness))}”<br><b>${s.evidence+1} · ${esc(story('e'+s.evidence))}</b> ${esc(story('d'+s.evidence))}</div>`:'';
+    return `<p class="panel-tip pencil-help">${esc(t('pencil'))}</p><div class="pencil-grid"><span>✎</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>${rows}</div>${comparison}`;
+  }
   function renderNotes() {
     const s = state(), content = $('notes-content');
     document.querySelectorAll('[data-tab]').forEach(button => {
@@ -81,10 +98,10 @@
       const detail=content.querySelector('.evidence-detail');
       if(detail) content.insertBefore(detail,content.querySelector('.evidence-grid'));
     } else {
-      content.innerHTML = `<p class="panel-tip">${esc(t('linksCount',{n:s.links.length}))}</p>` + (s.links.length ? s.links.slice().reverse().map(id => {
+      content.innerHTML = (s.links.length || !s.found.length ? `<p class="panel-tip">${esc(t('linksCount',{n:s.links.length}))}</p>` : '') + (s.links.length ? s.links.slice().reverse().map(id => {
         const p = definition().pairs[id];
         return `<article class="deduction"><h3>✓ ${esc(story('n'+p.w))} ↔ ${esc(story('e'+p.e))}</h3><p>${esc(story('x'+id))}</p></article>`;
-      }).join('') : `<p class="empty">${esc(t('noLinks'))}</p>`);
+      }).join('') : s.found.length ? '' : `<p class="empty">${esc(t('noLinks'))}</p>`) + notebook(s);
     }
   }
   function render() {
@@ -234,6 +251,13 @@
     state().tab = names[next]; commit(); $('notes-content').scrollTop = 0; $('tab-'+state().tab).focus();
   });
   $('notes-content').addEventListener('click',event => {
+    const cell=event.target.closest('[data-note]');
+    if (cell && !cell.disabled && E.annotate(state(),Number(cell.dataset.note))) {
+      message=null;
+      commit();
+      $('notes-content').querySelector('[data-note="'+cell.dataset.note+'"]').focus({preventScroll:true});
+      return;
+    }
     const witness = event.target.closest('[data-witness]'), evidence = event.target.closest('[data-evidence]');
     if (witness) {
       state().witness = Number(witness.dataset.witness);

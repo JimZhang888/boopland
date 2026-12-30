@@ -70,7 +70,7 @@
         put(slot(state)+'-best',JSON.stringify({seed:state.seed,stars,time}));
     }
   }
-  function notice(key) { $('notice').textContent = t(key); noticeUntil = performance.now() + 3600; $('notice').classList.add('visible'); }
+  function notice(key) { $('notice').dataset.message=key;$('notice').textContent = t(key); noticeUntil = performance.now() + 3600; $('notice').classList.add('visible'); }
   const padInputs = new Map();
   function setPad(source, direction) {
     if (direction) padInputs.set(source, direction);
@@ -300,6 +300,7 @@
     E.pause(state);save();showModal('planner');
   }
   function showModal(mode) {
+    lureTarget=null;
     $('modal-layer').dataset.mode=mode;
     modalMode = mode; clearInput(); $('modal-layer').hidden = false;
     const body = $('modal-content'), actions = $('modal-actions'); body.replaceChildren(); actions.replaceChildren();
@@ -392,7 +393,7 @@
   $('plan').addEventListener('click',openPlan);
   $('home').addEventListener('click',()=>{
     if(state.status!=='active')return;
-    mapMode=false;E.go(state,[],true);updateHUD();save();
+    mapMode=false;lureTarget=null;E.go(state,[],true);updateHUD();save();
   });
   $('pause').addEventListener('click', pauseGame);
   $('help').addEventListener('click', () => {
@@ -402,9 +403,22 @@
   $('interact').addEventListener('click', () => act(E.interact));
   $('drop').addEventListener('click', () => act(E.drop));
   $('extract').addEventListener('click', () => act(E.extract));
-  $('pulse').addEventListener('click', () => act(E.pulse));
+  let lureTarget=null;
+  function togglePulse(){
+    if(state.status!=='active'||state.pulseCooldown||!state.pulse)return;
+    if(!mapMode){act(E.pulse);return;}
+    clearInput();
+    lureTarget=lureTarget?null:E.cell(state.player.x,state.player.y);
+    if(lureTarget)canvas.focus({preventScroll:true});
+    updateHUD();
+  }
+  function throwLure(p){
+    if(!E.lure(state,p.x,p.y)){notice('missLure');return;}
+    lureTarget=null;updateHUD();save();synchronize();
+  }
+  $('pulse').addEventListener('click',togglePulse);
   $('brake').addEventListener('click', () => { if (state.status === 'active') { state.cautious = !state.cautious; save(); updateHUD(); } });
-  $('map').addEventListener('click', () => { mapMode = !mapMode; updateHUD(); });
+  $('map').addEventListener('click', () => { mapMode = !mapMode;lureTarget=null; updateHUD(); });
   document.querySelectorAll('[data-move]').forEach(b => {
     b.addEventListener('pointerdown', e => {
       if (state.status !== 'active') return;
@@ -426,6 +440,7 @@
     if (state.status !== 'active') return;
     const r = canvas.getBoundingClientRect(), x = (e.clientX - r.left) / camera.scale + camera.x, y = (e.clientY - r.top) / camera.scale + camera.y;
     const point={x,y};
+    if(lureTarget){throwLure(point);return;}
     const pick=state.items.filter(i=>i.status==='loose').sort((a,b)=>E.distance(a,point)-E.distance(b,point))[0];
     const goal=pick&&E.distance(pick,point)<(mapMode?27:21)?pick:point;
     if(E.setTarget(state,goal.x,goal.y)) {mapMode=false;updateHUD();}
@@ -439,6 +454,17 @@
       const unique = [...new Set(nodes)], index = unique.indexOf(document.activeElement);
       e.preventDefault(); unique[(index + (e.shiftKey ? -1 : 1) + unique.length) % unique.length].focus(); return;
     }
+    if(lureTarget){
+      const offsets={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+      if(offsets[e.code]){
+        e.preventDefault();
+        const [dx,dy]=offsets[e.code];
+        lureTarget.x=Math.max(1,Math.min(E.COLS-2,lureTarget.x+dx));
+        lureTarget.y=Math.max(1,Math.min(E.ROWS-2,lureTarget.y+dy));return;
+      }
+      if(e.code==='Enter'&&e.target===canvas){e.preventDefault();if(!e.repeat)throwLure(E.center(lureTarget));return;}
+      if(e.code==='Escape'){e.preventDefault();lureTarget=null;updateHUD();return;}
+    }
     if (e.code === 'Escape') { e.preventDefault(); if (e.repeat) return; if(modalMode==='brief')showModal('board');else if(modalMode==='board'||modalMode==='restart'||modalMode==='helpLost'||modalMode==='help'&&state.status!=='paused')mainModal();else if(['paused','active'].includes(state.status))pauseGame(); return; }
     if (state.status !== 'active' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) ||
         (e.code === 'Space' && e.target.closest?.('button,a'))) return;
@@ -446,9 +472,9 @@
     if (!e.repeat) {
       if (e.code === 'KeyR') openPlan();
       if (e.code === 'KeyE') act(E.interact);
-      if (e.code === 'KeyQ') act(E.pulse);
+      if (e.code === 'KeyQ') togglePulse();
       if (e.code === 'KeyX') act(E.extract);
-      if (e.code === 'KeyM') { mapMode = !mapMode; updateHUD(); }
+      if (e.code === 'KeyM') { mapMode = !mapMode;lureTarget=null; updateHUD(); }
     }
   });
   document.addEventListener('keyup', e => pressed.delete(e.code));
@@ -495,7 +521,9 @@
     const load = E.cargo(state), item = E.nearby(state);
     $('interact').textContent = t(E.atDock(state) && load.length ? 'unload' : 'load');
     $('brake').textContent = t(state.cautious ? 'brakeOn' : 'brakeOff'); $('brake').classList.toggle('selected', state.cautious); $('brake').setAttribute('aria-pressed', String(state.cautious));
-    $('pulse').textContent = t('pulse') + ' ' + (state.pulseCooldown > 0 ? Math.ceil(state.pulseCooldown) + 's' : state.pulse);
+    $('pulse').setAttribute('aria-pressed',String(!!lureTarget));
+    $('pulse').title=t(mapMode?'lureTip':'pulse');
+    $('pulse').textContent = (lureTarget?'× ':'')+t(mapMode?'lure':'pulse') + ' ' + (state.pulseCooldown > 0 ? Math.ceil(state.pulseCooldown) + 's' : state.pulse);
     const active = state.status === 'active';
     $('pulse').disabled = !active || !state.pulse || state.pulseCooldown > 0;
     $('drop').disabled = !active || !load.length; $('brake').disabled = !active; $('interact').disabled = !active;
@@ -507,6 +535,7 @@
     $('item-card').style.setProperty('--keepsake',preview ? 'url("salvage-' + collectibles[preview.type] + '.webp")' : 'none');
     $('item-card').textContent = item ? (item.rare?'★ ':'')+t('itemInfo', { name: t(E.TYPES[item.type].key), weight: item.weight, value: E.worth(item), condition: Math.floor(item.condition) }) : load.length ? t('cargoInfo', { count: load.length, value: load.reduce((n, i) => n + E.worth(i), 0) }) : state.trips.length?t('task'+state.night,{time:formatTime(E.results(state).time)}):t('shortHint');
     if(danger&&width<700)$('item-card').textContent='! '+t('danger')+' · '+t('pulse')+' '+state.pulse;
+    if(lureTarget)$('item-card').textContent=t('lureTip');
     if (state.delivered >= state.quota && !quotaAnnounced && active) { notice('quotaReady'); quotaAnnounced = true; }
     if (state.delivered < state.quota) quotaAnnounced = false;
   }
@@ -804,6 +833,14 @@
       ctx.restore();
     }
     if (state.effect > 0) ellipse(p.x,p.y,(1.1-state.effect)*240,(1.1-state.effect)*240,null,'#397988');
+    if(mapMode&&lureTarget){
+      const at=E.center(lureTarget),r=180+state.upgrades.tool*36;
+      ctx.save();ctx.lineWidth=3;ctx.setLineDash([10,8]);
+      for(const g of state.guards)if(!g.stunned)ellipse(g.x,g.y,r,r,'#c3692d17','#b55f30');
+      ctx.setLineDash([]);ellipse(at.x,at.y,22,22,'#fce3a5ba','#6f4928');
+      line([[at.x-13,at.y],[at.x+13,at.y]],'#6c4023',5);
+      line([[at.x,at.y-13],[at.x,at.y+13]],'#6c4023',5);ctx.restore();
+    }
     if (mapMode) ellipse(p.x,p.y,29,29,null,'#a33720');
     else line([[p.x-6,p.y-49-lift],[p.x,p.y-45-lift],[p.x+6,p.y-49-lift]],'#a54221',3);
     ctx.restore();
@@ -839,7 +876,10 @@
       showModal('brief');
     }
   });
-  window.addEventListener('boopland:languagechange',()=>{I.apply();updateHUD();if(modalMode)showModal(modalMode);document.querySelector('.move-pad').setAttribute('aria-label',t('move'));});
+  window.addEventListener('boopland:languagechange',()=>{
+    I.apply();updateHUD();
+    if(noticeUntil&&$('notice').dataset.message)$('notice').textContent=t($('notice').dataset.message);
+    if(modalMode)showModal(modalMode);document.querySelector('.move-pad').setAttribute('aria-label',t('move'));});
   new ResizeObserver(schedule).observe(canvas);
   document.querySelector('.move-pad').setAttribute('aria-label',t('move'));
   updateHUD();showModal(state.status==='ready'?'welcome':state.status==='paused'?'paused':state.status);schedule();

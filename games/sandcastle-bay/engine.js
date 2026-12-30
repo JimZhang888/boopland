@@ -60,11 +60,12 @@
   }
   function build(s,i,k) {
     if(!Number.isInteger(i)||i<0||i>=N||!Number.isInteger(k)||k<0||k>5)return 'blocked';
-    if(s.mark[i]===4&&k!==1)return 'soft';
+    if(s.mark[i]===4&&k!==1&&!(k===3&&s.bed[i]<-.25))return 'soft';
     if(s.mark[i]&&s.mark[i]!==4)return 'blocked';
     const free=s.id===24;
     if(!free&&!s.stock[k])return 'empty';
     const h=s.height[i],a=s.armor[i];
+    if(!h&&a===3&&(k===0||k===2))s.armor[i]=0;
     if(k===0){
       if(h>1.2||s.kind[i]===2)return 'full';
       s.height[i]+=1;s.kind[i]=1;
@@ -79,7 +80,7 @@
       if(h)return 'clear';
       s.height[i]=2.6;s.kind[i]=2;
     }else{
-      if(!h)return 'need';
+      if(!h&&!(k===3&&s.bed[i]<-.25))return 'need';
       if(a)return 'full';
       s.armor[i]=k;
       if(k===4)s.height[i]+=.4;
@@ -90,6 +91,20 @@
     s.spent++;
     return '';
   }
+  // Each shell drains up to three connected lengths of open trench.
+  function drains(s){
+    const power=arr(),q=[];
+    const open=i=>s.bed[i]<-.25&&!s.height[i];
+    for(let i=0;i<N;i++)if(open(i)&&s.armor[i]===3){
+      q.push(i);power[i]=4;
+    }
+    for(const i of q)if(power[i]>1){
+      for(const n of near[i])if(open(n)&&!power[n]){
+        q.push(n);power[n]=power[i]-1;
+      }
+    }
+    return power;
+  }
   function begin(s) {
     const shield=arr();
     for(let i=0;i<N;i++)if(s.kind[i]===2)
@@ -97,7 +112,7 @@
     const inlets=source(s);
     const strength=(s.id===24?s.force:levels[s.id][2]+.04*s.turn);
     s.trace=arr();s.delta=arr();
-    return {s,t:0,inlets,strength,shield,water:arr(),load:arr(),vx:arr(),vy:arr(),flow:Array(edges.length).fill(0),
+    return {s,t:0,inlets,strength,shield,drainage:drains(s),water:arr(),load:arr(),vx:arr(),vy:arr(),flow:Array(edges.length).fill(0),
       budget:{in:0,out:0,washed:0,settled:0,lost:0},startHp:s.hp,
       z:arr(),out:arr(),dw:arr(),ds:arr(),stress:arr(),bank:arr()};
   }
@@ -152,7 +167,7 @@
       if(s.mark[i]===2 && s.id!==24)
         s.hp=Math.max(0,s.hp-Math.max(0,w[i]-.052)*(s.total===2?10:s.total===3?5.45:s.total===4?2.7:2.1));
       // Open edges, infiltration and final ebb. Exported sediment counted separately.
-      const drain=t===T-1?1:Math.min(.9,(i>=N-W?.42:i%W===0||i%W===10?.105:s.bed[i]<-.8?.017:.002)+(t>100?(t-100)*.003:0));
+      const drain=t===T-1?1:Math.min(.9,(i>=N-W?.42:i%W===0||i%W===10?.105:s.bed[i]<-.8?.017:.002)+(t>100?(t-100)*.003:0)+f.drainage[i]*.021);
       const settle=Math.min(1,.014+.13/(1+out[i]*24)+(t>110?.15:0));
       if((!s.mark[i]||s.mark[i]===4)&&load[i]>0){
         const v=Math.min(Math.max(0,.8-s.bed[i]),load[i]*settle);
@@ -170,7 +185,7 @@
   }
   function result(s){return s.id===24?'':s.hp<=0?'lost':s.turn===s.total?'won':''}
   function score(s){return Math.round(s.hp*10)+s.turn*100+Math.max(0,240-8*s.spent)}
-  const api={W,H,N,T,tools,levels,patterns,near,source,create,build,begin,step,result,score};
+  const api={W,H,N,T,tools,levels,patterns,near,source,create,build,drains,begin,step,result,score};
   if(typeof module==='object')module.exports=api;
   else root.Bay=api;
 })(globalThis);

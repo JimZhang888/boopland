@@ -120,13 +120,16 @@
     if (s.status === 'ending') return endings(s);
     if (s.status === 'upgrade') return ['blade', 'shield', 'vitality'];
     const tile = s.tiles[s.pending]; if (!tile || s.pending === null || s.status !== 'playing') return [];
-    if (!tile.open) return ['open', ...(s.scan && !tile.known ? ['scan'] : []), 'back'];
+    if (!tile.open) {
+      const carry = journey(s) && tile.known && s.focus>0 && s.tiles[tile.twin]?.done;
+      return ['open', ...(s.scan && !tile.known ? ['scan'] : carry ? ['relay'] : []), 'back'];
+    }
     if (journey(s) && tile.type === 'camp') return ['rest', 'refill', 'back'];
     return { enemy: ['fight', 'power', 'back'], boss: ['fight', 'power', 'back'], camp: ['rest', 'back'], spring: ['drink', 'bottle'], trap: ['risk', 'careful'], event: ['accept', 'leave'], merchant: ['buyPotion', 'buyBlade', 'leave'] }[tile.type] || [];
   }
   function cost(s, action) { if (action === 'buyPotion') return 7; if (action === 'buyBlade') return 10; if (action === 'accept' && s.tiles[s.pending]?.variant === 1) return 8; return 0; }
   function can(s, action) { return !(action === 'refill' && s.light === 8) && choices(s).includes(action) && s.gold >= cost(s, action) && !(action === 'power' && !s.focus) && !(action === 'rest' && s.hp === s.maxHp); }
-  function uncover(s, tile, scan) {
+  function uncover(s, tile, scan, relay) {
     const hit = fogCost(s, s.pending);
     if (tile.twin !== undefined) s.tiles[tile.twin].known = true;
     tile.known = true;
@@ -135,7 +138,12 @@
       note(s, 'scanned');
       return;
     }
-    if (s.light) s.light--;
+    if (relay) {
+      // A completed twin anchors the crossing. Pay the same focus reserve
+      // used by Power Strike, without spending light or changing map rolls.
+      s.focus--;
+      hit.damage=0;
+    } else if (s.light) s.light--;
     s.hp -= hit.damage;
     tile.open = true;
     note(s, 'unveiled', { n: hit.damage });
@@ -184,8 +192,8 @@
     }
     if (action === 'back') { s.pending = null; return true; }
     const tile = s.tiles[s.pending];
-    if (action === 'open' || action === 'scan') {
-      uncover(s, tile, action === 'scan');
+    if (action === 'open' || action === 'scan' || action === 'relay') {
+      uncover(s, tile, action === 'scan', action === 'relay');
       return true;
     }
     if (action === 'fight' || action === 'power') {

@@ -15,6 +15,14 @@ const Bakery = (() => {
     [[173,126,213,207],[240,109,240,211],[307,126,267,207]],
     [[165,160,315,160],[240,85,240,235]]
   ];
+  // Decorative scoring follows the type of pastry. Joined strokes may share one drag.
+  const motifs=[
+    [[240,231,240,91],[240,140,174,101],[240,140,306,101],[240,195,161,155],[240,195,319,155]],
+    [[154,157,240,89],[240,89,326,157],[326,157,240,225],[240,225,154,157],[186,157,294,157]],
+    [[152,195,199,126],[199,126,240,193],[240,193,281,126],[281,126,328,195]],
+    [[240,83,289,209],[289,209,169,130],[169,130,311,130],[311,130,191,209],[191,209,240,83]]
+  ];
+  const signature=w=>w?.weave===true?{weave:true}:{};
   function order(n,p) {
     let [r,f,g,s]=requests[n%12], season=Math.floor(n/12);
     if(season){g=(g+season)%4;f=(f+season)%3}
@@ -29,13 +37,13 @@ const Bakery = (() => {
   }
   const fresh = () => ({step:0,count:0,fill:-1,rise:0,heat:0});
   const start = () => ({v:1,classicUntil:0,sales:[],bought:[-1,-1,-1],closed:false,failed:false,work:fresh()});
-  const count = (o,step) => [(o.classic?[3,3,4,2]:[2,2,2,1])[o.r],(o.classic?[2,3,4,2]:[2,2,3,2])[o.r],1,cuts[o.r].length][step]||1;
+  const count = (o,step,w) => step===3&&w?.weave?motifs[o.r].length:[(o.classic?[3,3,4,2]:[2,2,2,1])[o.r],(o.classic?[2,3,4,2]:[2,2,3,2])[o.r],1,cuts[o.r].length][step]||1;
   function path(o,w) {
     let a;
     if(w.step===0)a=[158,160,322,160];
     if(w.step===1)a=[240,230,240,90];
     if(w.step===2)return o.r===1?[139,160,326,160]:[240,241,240,82];
-    if(w.step===3)return cuts[o.r][w.count];
+    if(w.step===3)return (w.weave?motifs:cuts)[o.r][w.count];
     return w.count%2?[a[2],a[3],a[0],a[1]]:a;
   }
   function band(o,p,step) {
@@ -75,7 +83,7 @@ const Bakery = (() => {
   }
   const int=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
   function valid(o,w,p) {
-    if(!w||!int(w.step,0,6)||!int(w.count,0,count(o,w.step)-1)||
+    if(!w||!int(w.step,0,6)||!int(w.count,0,count(o,w.step,w)-1)||
        !int(w.fill,-1,2)||!int(w.rise,0,100)||!int(w.heat,0,100))return false;
     if(w.step<2 && w.fill!==-1 || w.step>2 && w.fill<0 || o.s&&w.fill>=0&&w.fill!==o.f)return false;
     if(o.r===3 && (w.step===4||w.rise))return false;
@@ -96,12 +104,13 @@ const Bakery = (() => {
       if(n===data.sales.length)break;
       const row=data.sales[n];
       if(!valid(order(n,p),{...row,step:6,count:0},p))return p;
-      p.sales.push({fill:row.fill,heat:row.heat,rise:row.rise});
+      p.sales.push({fill:row.fill,heat:row.heat,rise:row.rise,...signature(row)});
     }
     p.closed=data.closed===true&&p.sales.length>0&&p.sales.length%2===0;
     if(!p.closed && valid(order(p.sales.length,p),data.work,p)){
       for(const k in p.work)p.work[k]=data.work[k];
       const w=p.work;
+      if(w.step>=3)Object.assign(w,signature(data.work));
       p.failed=data.failed===true && (w.step===4||w.step===5) &&
         !!miss(order(p.sales.length,p),p,w.step,w.step===4?w.rise:w.heat);
     }
@@ -111,10 +120,10 @@ const Bakery = (() => {
   // balance until the player fills that order, then replay prices and bonuses.
   function reserve(data,after,until){
     const tail=data.sales.slice(after+1).map(s=>s&&int(s.fill,0,2)&&int(s.rise,0,100)&&int(s.heat,0,100)?
-      {fill:s.fill,rise:s.rise,heat:s.heat}:null);
+      {fill:s.fill,rise:s.rise,heat:s.heat,...signature(s)}:null);
     const bought=prices.map((_,i)=>int(data.bought?.[i],after+1,data.sales.length)?data.bought[i]:-1);
     const w=data.work;
-    const work=w?{step:w.step,count:w.count,fill:w.fill,rise:w.rise,heat:w.heat}:fresh();
+    const work=w?{step:w.step,count:w.count,fill:w.fill,rise:w.rise,heat:w.heat,...signature(w)}:fresh();
     return {after,tail,bought,until,work,failed:data.failed===true,closed:data.closed===true};
   }
   function restore(data) {
@@ -144,6 +153,6 @@ const Bakery = (() => {
     return restore({v:1,classicUntil:h.until,sales:p.sales.concat(h.tail),bought,
       closed:h.closed,failed:h.failed,work:h.work});
   }
-  return {breads,flavors,guests,tools,prices,order,count,path,band,miss,bill,ledger,album,restore,sell,start,fresh};
+  return {breads,flavors,guests,tools,prices,order,count,path,motifs,signature,band,miss,bill,ledger,album,restore,sell,start,fresh};
 })();
 

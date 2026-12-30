@@ -119,5 +119,50 @@
       one[lang] || [dictionary[lang].steps, dictionary[lang].rewind];
     ['preview','seals','fresh','place','rescue'].forEach((key,i)=>{dictionary[lang][key]=extra[lang][i]});
   }
+  const toolText = {
+  "zh-CN": {
+    "trade": "点 ⇄ 与满柜的零食交换，立即凑齐三件。"
+  },
+  "en": {
+    "trade": "Tap ⇄ to swap into a full shelf and pack three."
+  },
+  "ja": {
+    "trade": "⇄ をタップして満杯の棚と入れ替え、3個揃えよう。"
+  },
+  "ko": {
+    "trade": "⇄로 가득 찬 선반의 간식을 바꿔 세 개를 포장해요."
+  },
+  "fr": {
+    "trade": "Touchez ⇄ pour échanger sur une étagère pleine et former un trio."
+  },
+  "de": {
+    "trade": "Mit ⇄ im vollen Regal tauschen und ein Trio verpacken."
+  },
+  "es": {
+    "trade": "Toca ⇄ para cambiar en un estante lleno y formar un trío."
+  },
+  "pt-BR": {
+    "trade": "Toque em ⇄ para trocar na prateleira cheia e formar um trio."
+  },
+  "vi": {
+    "trade": "Chạm ⇄ để đổi với kệ đầy và đóng gói bộ ba."
+  },
+  "tr": {
+    "trade": "Dolu rafta takasla üçlü yapmak için ⇄ işaretine dokun."
+  },
+  "id": {
+    "trade": "Ketuk ⇄ untuk bertukar di rak penuh dan bungkus tiga."
+  },
+  "zh-TW": {
+    "trade": "點 ⇄ 與滿櫃的零食交換，立即湊齊三件。"
+  },
+  "ru": {
+    "trade": "Нажмите ⇄ для обмена на полной полке и соберите тройку."
+  },
+  "it": {
+    "trade": "Tocca ⇄ per scambiare a scaffale pieno e formare un tris."
+  }
+};
+  for (const code of Object.keys(dictionary)) Object.assign(dictionary[code],toolText[code]);
   BooplandI18n.register('snack-shelves',dictionary);
 })();

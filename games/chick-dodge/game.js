@@ -182,7 +182,7 @@
           ? (tour ? t('cup') + ' · ' + t('rules') + '\n\n' : '') +
             t('guide') +
             '\n\n' +
-            t('detail') +
+            t('detail') + '\n\n' + t('wing') +
             (game.advice ? '\n\n' + t('advice') : '')
           : t('title') + '　' + el('levels').textContent;
       if (kind === 'help' && !pair) BooplandResult.goal(box, game.threeStars());
@@ -793,7 +793,7 @@
     const rnd = seed(lv * 191 + shuffle + 221),
       total = 10 + lv,
       need = tour ? Math.ceil(total * 0.41) : lv < 2 ? 1 : Math.ceil(total * 0.19);
-    const speed = 259 + lv * 11,
+    const bagSpeed = 259 + lv * 11,
       delay = 1.12 - lv * 0.032,
       rest = 0.89 - lv * 0.023;
     let x = 230,
@@ -804,7 +804,10 @@
       face = false,
       armed = 0,
       spread = 0,
+      swat = 0,
+      startX = 0,
       lock = 0,
+      recovery = 0.79,
       hearts = 2,
       sent = 0,
       caught = 0,
@@ -846,10 +849,22 @@
       flash = 0.56;
       spark(x, y, good);
     }
+    // A quick wing block sends the bag back. It is an evasion, never a rescue.
+    function parry(side) {
+      if (lock > 0 || ghost > 0) return false;
+      face = side < 0;
+      swat = 0.21;
+      lock = recovery = 0.53;
+      grip = false;
+      armed = 0;
+      ty = y;
+      pid = null;
+      return true;
+    }
     function release() {
       if (grip && armed > 0.115 && lock <= 0) {
         spread = windowTime;
-        lock = 0.79;
+        lock = recovery = 0.79;
         face = balls[0]?.left ?? left;
       }
       grip = false;
@@ -861,6 +876,7 @@
       flash = Math.max(0, flash - dt);
       ghost = Math.max(0, ghost - dt);
       spread = Math.max(0, spread - dt);
+      swat = Math.max(0, swat - dt);
       lock = Math.max(0, lock - dt);
       if (grip) {
         armed += dt;
@@ -870,7 +886,7 @@
         if (lock < 0.37) y += clamp(ty - y, -dt * 522, dt * 522);
         y = clamp(y, 83, 448);
       }
-      if (!spread) face = balls[0]?.left ?? left;
+      if (!spread && !swat) face = balls[0]?.left ?? left;
       if (shot) {
         shot.t -= dt;
         if (shot.t <= 0) {
@@ -878,7 +894,7 @@
             x: shot.left ? 63 : 397,
             y: shot.aim,
             left: shot.left,
-            v: (shot.left ? 1 : -1) * speed * (lv < 3 ? 1 : 0.75 + rnd() * 0.45),
+            v: (shot.left ? 1 : -1) * bagSpeed * (lv < 3 ? 1 : 0.75 + rnd() * 0.45),
             aim: shot.aim,
             bend: !tour || sent % 3 ? 0 : (shot.aim > 265 ? -1 : 1) * 46,
             alive: true,
@@ -894,7 +910,21 @@
       for (let o of balls) {
         o.x += o.v * dt;
         let d = Math.abs(x - o.x);
+        if (o.returning) {
+          o.y -= dt * 115;
+          if (o.x < -16 || o.x > 476) o.alive = false;
+          continue;
+        }
         o.y = o.aim + o.bend * Math.sin(Math.PI * Math.min(1, (167 - d) / 136));
+        if (swat && o.left === face && towards(o) >= 0 && d < 66 && Math.abs(y - o.y) < 57) {
+          o.returning = true;
+          o.v *= -1.6;
+          swat = 0;
+          evade++;
+          score += 32;
+          event('deflected', true);
+          continue;
+        }
         if (o.alive && d <= 31 && Math.abs(y - o.y) < 36) {
           if (spread > 0 && towards(o) >= 0 && o.left === face && Math.abs(y - o.y) <= 31 && ghost <= 0) {
             o.alive = false;
@@ -970,16 +1000,22 @@
         });
       }
       if (grip && Math.abs(ty - y) > 24) paws(x, clamp(ty, 90, 439), 1.2, pine);
+      if (swat) {
+        const side = face ? -1 : 1;
+        oval(x + 39 * side, y, 18, 54, '#daf3e7bb', pine, 3);
+        arrow(x + 71 * side, y, face ? Math.PI : 0, pine, 0.83);
+      }
       if (spread > 0) {
         oval(x, y, 48, 42, '#ceebbdac', pine, 2.5);
         arrow(x + (face ? -49 : 49), y, face ? Math.PI : 0, pine, 0.7);
       }
       group(0, 0, () => {
         if (ghost > 0) ctx.globalAlpha = 0.67;
-        chick(x, y, spread ? 1 : grip ? 0.27 : 0, grip ? Math.sin(now * 18) * 3 : 0, face, 1);
+        chick(x, y, spread || swat ? 1 : grip ? 0.27 : 0, grip ? Math.sin(now * 18) * 3 : 0, face, 1);
       });
       for (let o of balls) {
-        if (towards(o) > 0) {
+        if (o.returning) speed(o.x + (o.left ? 29 : -29), o.y, 0.7, pine);
+        else if (towards(o) > 0) {
           if (o.bend) dash(() => line(o.x, o.y, x, o.aim, soft, 2));
           if (ready(o)) oval(x, y, 43, 38, null, pine, 2.6);
           else if (Math.abs(y - o.aim) > 31) dash(() => oval(x, o.aim, 26, 25, null, soft, 1.8));
@@ -987,18 +1023,19 @@
         bean(o.x, o.y, o.x * 0.041);
       }
       if (streak > 1) txt(405, 27, '× ' + streak, 22, pine);
-      if (flash) settle(x + 42, y - 43, tip === 'hit' ? pine : red, tip === 'hit');
+      const good = tip === 'hit' || tip === 'deflected';
+      if (flash) settle(x + 42, y - 43, good ? pine : red, good);
       track(
         95,
         487,
         270,
-        lock > 0 ? 1 - lock / 0.79 : grip ? Math.min(1, armed / 0.115) : 1,
+        lock > 0 ? 1 - lock / recovery : grip ? Math.min(1, armed / 0.115) : 1,
         lock > 0 ? salmon : green,
       );
       bar(
         caught >= need ? '✓ ' + caught : '◎ ' + tally(caught, need),
         tally(Math.min(sent + (shot ? 1 : 0), total), total),
-        flash
+        swat ? 'wing' : flash
           ? tip
           : spread
             ? 'open'
@@ -1008,12 +1045,13 @@
                 ? 'release'
                 : tour
                   ? 'intro'
-                  : 'hint',
+                  : phase === 'live' && !grip ? 'wing' : 'hint',
       );
     }
     function press(a, b, id) {
       if (pid !== null) return;
       grip = true;
+      startX = a;
       ty = clamp(b, 83, 448);
       pid = id;
     }
@@ -1025,11 +1063,17 @@
         if (k === pid) ty = clamp(b, 83, 448);
       },
       up(a, b, k) {
-        if (k === pid) release();
+        if (k !== pid) return;
+        if (Math.abs(a - startX) >= 68 && parry(a - startX)) return;
+        release();
       },
       key(k, h) {
+        if (k === 'ArrowLeft' || k === 'ArrowRight') {
+          if (h) parry(k === 'ArrowLeft' ? -1 : 1);
+          return;
+        }
         if (h) press(0, y, 'key');
-        else if (pid === 'key' && !keys.size) release();
+        else if (pid === 'key' && ![...keys].some(code => code !== 'ArrowLeft' && code !== 'ArrowRight')) release();
       },
       cancel() {
         grip = false;

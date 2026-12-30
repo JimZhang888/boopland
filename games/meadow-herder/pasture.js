@@ -98,7 +98,7 @@ const Pasture = (() => {
   class Field {
     constructor(id,practice=false){
       const l=this.level=levels[id];
-      this.practice=practice;
+      this.practice=practice;this.crouched=false;
       this.frames=0; this.shocks=0; this.result=''; this.saved=0;
       this.dog=body(l.dog,-1);this.flock=l.start.map(body);
       this.rocks=l.walls.map(b=>pad(b,R));
@@ -125,10 +125,10 @@ const Pasture = (() => {
       const d=this.dog;
       while(this.path.length>1 && clear(d,this.path[1],this.banks))this.path.shift();
       const p=this.path[0],dist=p?distance(p,d):0;
-      const speed=Math.min(392,dist/dt);
+      const speed=Math.min(this.crouched?162:392,dist/dt);
       d.vx=dist?(p.x-d.x)*speed/dist:0;
       d.vy=dist?(p.y-d.y)*speed/dist:0;
-      if(p && dist<=392*dt)this.path.shift();
+      if(p&&dist<=speed*dt+1e-7)this.path.shift();
       d.x+=d.vx*dt;d.y+=d.vy*dt;
       resolve(d,this.banks,D);
       if(Math.abs(d.vx)>18)d.face=Math.sign(d.vx);
@@ -136,9 +136,10 @@ const Pasture = (() => {
     }
     steer(s){
       const d=this.dog,dist=distance(d,s);
-      const visible=dist<204 && clear(d,s,this.level.walls);
-      const pressure=visible?clamp((198-dist)/116,0,1):0;
-      const close=visible && dist<(s.black?79:59);
+      const reach=this.crouched?94:198;
+      const visible=dist<reach&&clear(d,s,this.level.walls);
+      const pressure=visible?clamp((reach-dist)/(this.crouched?95:116),0,1):0;
+      const close=visible&&dist<(this.crouched?(s.black?52:38):(s.black?79:59));
       if(close && s.fear<=0){
         this.events.push({kind:'shock',x:s.x,y:s.y});this.shocks++;
       }

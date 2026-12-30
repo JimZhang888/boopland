@@ -29,22 +29,36 @@ const Maze = (() => {
     const at=id=>point(id,m.n);
     const ball={...at(m.start),vx:0,vy:0,roll:0};
     const run={ball,m,checkpoint:m.start,walls:layout(m),open:new Set(),found:new Set(),
-      done:false,fall:0,time:0,hit:0,started:false,step:advance};
+      done:false,fall:0,time:0,hit:0,started:false,step:advance,armed:false,air:0,cool:0,hop};
     const items=[...m.stars,...m.pits,...m.keys.map(k=>k[0]),m.end].map(id=>({id,...at(id)}));
     function stop(id) { Object.assign(ball,at(id),{vx:0,vy:0}); }
+    function hop(){
+      if(run.done||run.fall||run.cool>0)return false;
+      run.armed=!run.armed;
+      return true;
+    }
     function advance(ax,ay) {
       if (run.done) return;
       const amount=Math.hypot(ax,ay);
       if (amount>0) run.started=true;
       if (!run.started) return;
       run.time+=step;
+      run.cool=Math.max(0,run.cool-step);
+      run.air=Math.max(0,run.air-step);
       if (run.fall>0) {
         run.fall=Math.max(0,run.fall-step);
         if (!run.fall) {stop(run.checkpoint); emit('back',run.checkpoint);}
         return;
       }
-      const drag=Math.exp(-(amount>0 ? 4 : 24)*step);
-      const accel=(m.n<5 ? 17 : 20.8)*step;
+      if(run.armed&&amount>.12){
+        run.armed=false;run.air=.29;run.cool=1.15;
+        ball.vx=ax*5.85/amount;ball.vy=ay*5.85/amount;
+        emit('hop',{x:ball.x,y:ball.y});
+      }
+      // Gravity acts along the normal during a hop. The horizontal launch
+      // velocity persists without tilt, but the board walls still deflect it.
+      const drag=run.air?1:Math.exp(-(amount>0 ? 4 : 24)*step);
+      const accel=run.air?0:(m.n<5 ? 17 : 20.8)*step;
       ball.vx=ball.vx*drag+ax*accel;
       ball.vy=ball.vy*drag+ay*accel;
       if (!amount && Math.hypot(ball.vx,ball.vy)<.038) ball.vx=ball.vy=0;
@@ -74,11 +88,11 @@ const Maze = (() => {
       ball.roll+=((ball.x-ox)+.73*(ball.y-oy))/radius;
       for (const {x,y,id} of items) {
         const d=Math.hypot(x-ball.x,y-ball.y);
-        if (d>.445) continue;
+        if (d>.445 || (run.air>0&&!m.stars.includes(id))) continue;
         if (id===m.end) {
           if (d<.347) {run.done=true;stop(id);emit('win',id);}
         } else if (m.pits.includes(id)) {
-          if (d<.29) {run.fall=.44;stop(id);emit('fall',id);}
+          if (d<.29) {run.armed=false;run.fall=.44;stop(id);emit('fall',id);}
         } else if (m.stars.includes(id)) {
           if (!run.found.has(id)) {run.found.add(id);run.checkpoint=id;emit('star',id);}
         } else if (!run.open.has(id) && d<.39) {

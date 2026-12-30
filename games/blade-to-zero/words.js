@@ -1,6 +1,8 @@
 (() => {
   const languages = ["zh-CN","en","ja","ko","fr","de","es","pt-BR", "vi", "tr", "id", "zh-TW", "ru", "it"];
   const rows = {
+    seal: ["封刃","Seals","封印","봉인","Sceaux","Siegel","Sellos","Selos","Ấn kiếm","Mühür","Segel","封刃","Печати","Sigilli"],
+    sealRule: ["红印 0 要一剑用尽，剩余剑力必须正好等于怪物数字。","A red 0 must empty your blade. Match its number exactly.","赤い0では剣を使い切ろう。残りを敵の数字に合わせてね。","빨간 0은 검을 다 써야 해요. 남은 힘을 적의 수치에 맞추세요.","Un 0 rouge doit vider la lame. Il faut le nombre exact.","Bei roter 0 muss die Restkraft genau der Zahl des Gegners entsprechen.","Un 0 rojo exige agotar la espada. Iguala la fuerza al número del enemigo.","O 0 vermelho exige esgotar a espada. Iguale a força ao número do inimigo.","Gặp dấu 0 đỏ, sức kiếm còn lại phải đúng bằng số của quái.","Kırmızı 0 için kalan güç düşmanın sayısına eşit olmalı.","Untuk 0 merah, sisa tenaga pedang harus sama dengan angka musuh.","紅印 0 要一劍用盡，剩餘劍力必須正好等於怪物數字。","У красного нуля сила меча должна точно совпасть с числом врага.","Con lo 0 rosso, la forza residua deve uguagliare il numero del nemico."],
     title: ["宝剑用到零","Blade to Zero","剣をゼロまで","검을 0까지","Lame à zéro","Klinge auf null","Espada a cero","Espada a zero", "Dùng kiếm về không", "Kılıcı sıfırla", "Pedang hingga Nol", "寶劍用到零", "Меч до нуля", "Spada a zero"],
     story: ["旅程","Journey","旅路","여정","Voyage","Reise","Viaje","Jornada", "Hành trình", "Yolculuk", "Perjalanan", "旅程", "Путь", "Viaggio"],
     extra: ["变阵","Remix","別陣","변형","Défis","Varianten","Retos","Desafios", "Biến trận", "Yeni düzen", "Formasi baru", "變陣", "Новая схема", "Varianti"],

@@ -11,15 +11,29 @@ const Skim = (() => {
   // the greatest normal excursion relative to its start-to-end chord.
   function gesture(points) {
     const {x,y}=points.at(-1), length=Math.hypot(x,y);
-    let bow=0;
+    let bow=0, left=null, right=null;
     for(const p of points){
       const d=(p.x*y-p.y*x)/(length||1);
       if(Math.abs(d)>Math.abs(bow)) bow=d;
+      const f=(p.x*x+p.y*y)/(length*length||1);
+      if(f<.08||f>.92)continue;
+      if(d<-.085&&(!left||d<left.d))left={f,d};
+      if(d>.085&&(!right||d>right.d))right={f,d};
+    }
+    // A deliberate S has two lobes on opposite sides, spaced along the throw.
+    const spin=d=>Math.sign(d)*clamp((Math.abs(d)-.025)/.21,0,1);
+    const change={};
+    if(length>=.52&&left&&right&&Math.abs(left.f-right.f)>.22){
+      const [a,b]=left.f<right.f?[left,right]:[right,left];
+      bow=a.d;
+      const crossing=a.f+(b.f-a.f)*a.d/(a.d-b.d);
+      change.flip=clamp(Math.round(crossing*length*6),2,5);
+      change.counter=spin(b.d);
     }
     return {power:clamp(length,0,1), angle:clamp(Math.atan2(x,y)*180/Math.PI*.53,-20,20),
-      spin:Math.sign(bow)*clamp((Math.abs(bow)-.025)/.21,0,1), valid:y>=.115};
+      spin:spin(bow), ...change, valid:y>=.115};
   }
-  function simulate({power,angle,spin},stone,flow) {
+  function simulate({power,angle,spin,flip,counter},stone,flow) {
     const s=stones[stone], pts=[];
     let v=(2+11*power)*s.speed, turn=angle*Math.PI/180, z=.38, up=1.91,
         x=0,y=0,time=0, whirl=spin, drift=0;
@@ -28,16 +42,22 @@ const Skim = (() => {
       time+=dt;
       x+=dt*(v*Math.sin(turn)+drift);
       y+=dt*v*Math.cos(turn);
-      const next=v*(s.retain+.058*Math.abs(whirl));
+      const next=v*(s.retain+.058*Math.abs(whirl))*(i+1===flip?.95:1);
       const sink=next<3.08 || i===23;
       pts.push({x,y,time,dt,v,up,z,sink});
       if(sink) break;
       // Tangential impulse on contact, lift decays as speed is lost.
       drift=.52*drift+flow*(y>13 && Math.abs(flow)>1.2 ? -.88 : 1)*.68;
+      if(i+1===flip){
+        pts[i].flip=true;
+        // The opposite edge bites into the water and spends some speed.
+        whirl=counter*.91;
+        turn+=whirl*.11*s.steer;
+      }
+      v=next;
       turn+=whirl*.034*s.steer;
       whirl*=.943;
       up=s.lift*(1.12+.114*next);
-      v=next;
       z=0;
     }
     return pts;

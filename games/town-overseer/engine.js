@@ -17,7 +17,18 @@
     if(scene===3||daily) for(let i=s.tiles.length-1;i>0;i--){const j=Math.floor(random(s)*(i+1));[s.tiles[i],s.tiles[j]]=[s.tiles[j],s.tiles[i]];}
     return s;
   }
-  function active(s,i){const x=i%5,y=Math.floor(i/5),g=s.gaze;return x>=g.x&&x<g.x+g.w&&y>=g.y&&y<g.y+g.h;}
+  function active(s,i){
+    if(s.post===i)return true;
+    if(Number.isInteger(s.post)&&!inFrame(s,s.post)&&i===(s.gaze.y+1)*5+s.gaze.x+s.gaze.w-1)return false;
+    return inFrame(s,i);
+  }
+  function assign(s,i){
+    if(s.phase!=='running')return false;
+    if(i===null){delete s.post;return true;}
+    if(!Number.isInteger(i)||!s.tiles[i]||s.tiles[i].type==='park')return false;
+    s.post=i;return true;
+  }
+  function inFrame(s,i){const x=i%5,y=Math.floor(i/5),g=s.gaze;return x>=g.x&&x<g.x+g.w&&y>=g.y&&y<g.y+g.h;}
   function focus(s,x,y){if(!['running','ready','reward','paused'].includes(s.phase))return false;s.gaze.x=Math.max(0,Math.min(5-s.gaze.w,Math.floor(x)));s.gaze.y=Math.max(0,Math.min(4-s.gaze.h,Math.floor(y)));return true;}
   function adjacent(s,i){const type=s.tiles[i].type,need={workshop:'saw',camp:'farm',tower:'camp',repair:'saw'}[type];return !!need&&s.tiles.some((t,j)=>t.type===need&&Math.abs(i%5-j%5)+Math.abs(Math.floor(i/5)-Math.floor(j/5))===1);}
   function period(s,i){return PERIOD[s.tiles[i].type]/(adjacent(s,i)?1.25:1)/(['workshop','camp'].includes(s.tiles[i].type)?Math.pow(1.3,s.upgrades.craft):1);}
@@ -39,7 +50,7 @@
   function pause(s){if(s.phase==='running'){s.phase='paused';return true;}return false;}
   function resume(s){if(s.phase==='paused'){s.phase='running';return true;}return false;}
   function swap(s,a,b){if(!['ready','reward'].includes(s.phase)||s.swaps<1||a===b||![a,b].every(i=>Number.isInteger(i)&&i>=0&&i<20))return false;[s.tiles[a],s.tiles[b]]=[s.tiles[b],s.tiles[a]];s.swaps--;return true;}
-  function reward(s){s.completed=s.wave;if(s.wave===SCENARIOS[s.scene].waves){s.phase='won';return;}s.phase='reward';s.swaps=2;let opts=UPGRADES.filter(k=>['supply','walls','craft'].includes(k)||!s.upgrades[k]);const count=Math.min(3,opts.length);s.offers=[];while(s.offers.length<count){const at=Math.floor(random(s)*opts.length);s.offers.push(opts.splice(at,1)[0]);}}
+  function reward(s){delete s.post;s.completed=s.wave;if(s.wave===SCENARIOS[s.scene].waves){s.phase='won';return;}s.phase='reward';s.swaps=2;let opts=UPGRADES.filter(k=>['supply','walls','craft'].includes(k)||!s.upgrades[k]);const count=Math.min(3,opts.length);s.offers=[];while(s.offers.length<count){const at=Math.floor(random(s)*opts.length);s.offers.push(opts.splice(at,1)[0]);}}
   function choose(s,key){if(s.phase!=='reward'||!s.offers.includes(key))return false;s.upgrades[key]++;if(key==='wide'){s.gaze.w=3;focus(s,s.gaze.x,s.gaze.y);}if(key==='walls'){s.maxWall+=10;s.wall=Math.min(s.maxWall,s.wall+10);}if(key==='supply'){change(s,'food',12);change(s,'wood',12);change(s,'tools',4);s.wall=Math.min(s.maxWall,s.wall+4);}s.wave++;s.clock=18;s.spawnClock=0;s.spawned=0;s.offers=[];s.phase='ready';return true;}
   function step(s,dt){if(s.phase!=='running'||!Number.isFinite(dt)||dt<=0)return;dt=Math.min(dt,.25);s.time+=dt;
     for(let i=0;i<20;i++){if(!active(s,i))continue;const t=s.tiles[i];if(!possible(s,t.type))continue;t.progress+=dt;const p=period(s,i);if(t.progress+1e-8>=p){if(production(s,i))t.progress=Math.max(0,t.progress-p);}}
@@ -53,7 +64,7 @@
     s.guardWear+=defeated.reduce((n,e)=>n+(['ram','brute'].includes(e.type)?3:2),0);
     while(s.guardWear>=5&&s.resources.guards>0){change(s,'guards',-1);s.guardWear-=5;}
     if(!s.resources.guards)s.guardWear=0;s.enemies=s.enemies.filter(e=>e.hp>0);
-    if(s.wall<=0){s.wall=0;s.phase='lost';return;}
+    if(s.wall<=0){delete s.post;s.wall=0;s.phase='lost';return;}
     if(s.clock<=0&&s.spawned===totalEnemies(s)&&!s.enemies.length)reward(s);
   }
   function serialize(s){return JSON.stringify(s);}
@@ -62,12 +73,13 @@
     if(!['ready','running','paused','reward','won','lost'].includes(s.phase)||!num(s.wave,1,SCENARIOS[s.scene].waves)||!Number.isInteger(s.wave)||!num(s.wall,0,100)||!num(s.maxWall,1,100)||s.wall>s.maxWall||!num(s.time,0,1e7)||!num(s.clock,0,32)||!num(s.spawnClock,-1,10)||!num(s.spawned,0,totalEnemies(s))||!num(s.kills,0,1000)||!num(s.nextId,1,1000)||!num(s.rng,0,4294967295)||!num(s.seed,0,4294967295)||!num(s.guardWear,0,10)||!num(s.completed,0,6)||!num(s.swaps,0,4))return null;
     if(!s.gaze||![2,3].includes(s.gaze.w)||s.gaze.h!==2||!Number.isInteger(s.gaze.x)||!Number.isInteger(s.gaze.y)||!num(s.gaze.x,0,5-s.gaze.w)||!num(s.gaze.y,0,2))return null;
     if(!Array.isArray(s.tiles)||s.tiles.length!==20||s.tiles.some(t=>!t||!TYPES.includes(t.type)||!num(t.progress,0,5)))return null;
+    if(s.post!==undefined&&(!Number.isInteger(s.post)||!s.tiles[s.post]||s.tiles[s.post].type==='park'||!['running','paused'].includes(s.phase)))return null;
     if(!Array.isArray(s.enemies)||s.enemies.length>30||s.enemies.some(e=>!e||!ENEMY[e.type]||!num(e.id,1,1000)||!num(e.hp,0,100)||!num(e.maxHp,1,100)||!num(e.pos,0,1)||!num(e.attack,-.25,2)))return null;
     if(!s.upgrades||UPGRADES.some(k=>!Number.isInteger(s.upgrades[k])||!num(s.upgrades[k],0,['supply','walls','craft'].includes(k)?6:1))||!Array.isArray(s.offers)||s.offers.some(k=>!UPGRADES.includes(k))||new Set(s.offers).size!==s.offers.length)return null;
     if(s.phase==='reward'&&(s.offers.length<1||s.wave>=SCENARIOS[s.scene].waves))return null;
     for(const k of ['food','wood','tools','guards']){if(!num(s.resources?.[k],0,k==='guards'?10:1e7)||!Number.isInteger(s.resources[k])||!num(s.initial?.[k],0,10)||!num(s.ledger?.made?.[k],0,1e7)||!num(s.ledger?.spent?.[k],0,1e7)||s.resources[k]!==s.initial[k]+s.ledger.made[k]-s.ledger.spent[k])return null;}
     return s;
   }catch{return null;}}
-  const api={TYPES,COST,PERIOD,SCENARIOS,ENEMY,UPGRADES,create,active,focus,adjacent,period,possible,step,start,pause,resume,swap,choose,totalEnemies,enemyType,serialize,restore};
+  const api={TYPES,COST,PERIOD,SCENARIOS,ENEMY,UPGRADES,create,active,inFrame,assign,focus,adjacent,period,possible,step,start,pause,resume,swap,choose,totalEnemies,enemyType,serialize,restore};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.TownEngine=Object.freeze(api);
 })(typeof window==='undefined'?globalThis:window);

@@ -256,6 +256,24 @@
     return frames;
   }
 
+  // Private variation timeline. Scrubbing and replacing a continuation never
+  // changes the original match, its move history or the tournament score.
+  function variation(origin) {
+    const frames = [{ state: copy(origin) }];
+    let index = 0;
+    return {
+      frames,
+      get index() { return index; },
+      at() { return frames[index]; },
+      seek(i) { if(Number.isInteger(i)) index = Math.max(0, Math.min(i, frames.length - 1)); },
+      play(pit) {
+        const g = frames[index].state;
+        if (!legalMoves(g).includes(pit)) return false;
+        frames.splice(++index, frames.length, sow(g, pit));
+        return true;
+      }
+    };
+  }
   function createMatch(mode = 'series', level = 'normal') {
     if (!['single', 'series', 'season'].includes(mode) || !LEVELS.includes(level)) throw new RangeError('Invalid match options');
     return { version: 1, mode, level, round: 1, results: [], game: createGame(), history: [] };
@@ -348,5 +366,5 @@
     } catch { return null; }
   }
   return Object.freeze({ TOTAL, LEVELS, own, store, side, createGame, validGame, legalMoves, sow, seededRandom,
-    challenge, study, lessonCount, replay, endgame, chooseMove, createMatch, play, undo, nextRound, restartRound, totalRounds, complete, standings, restore });
+    challenge, study, lessonCount, replay, variation, endgame, chooseMove, createMatch, play, undo, nextRound, restartRound, totalRounds, complete, standings, restore });
 });

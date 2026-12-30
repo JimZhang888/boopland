@@ -970,7 +970,21 @@
       main,
       twist = 1,
       velocity = 0,
-      cut = false;
+      cut = false,
+      steered = false;
+    const turnLimit = Math.PI * 24 / 180;
+    const canSteer = () => state === 3 && time < .84 && !steered;
+    function steer(by) {
+      if (!canSteer()) return;
+      const heading = Math.atan2(dart.vy, dart.vx);
+      const turn = clamp(Math.atan2(Math.sin(by),Math.cos(by)), -turnLimit, turnLimit);
+      const v = Math.hypot(dart.vx, dart.vy);
+      dart.vx = v * Math.cos(heading + turn);
+      dart.vy = v * Math.sin(heading + turn);
+      angle += turn;
+      steered = true;
+      spark(dart.x,dart.y);
+    }
     function prep() {
       if (picked.length !== 2) return;
       let [a, b] = picked.sort(
@@ -1047,6 +1061,7 @@
           return;
         }
         cut = true;
+        steered = false;
         state = 3;
         dart = {
           ...point(angle),
@@ -1134,6 +1149,20 @@
         }
       }
       trail.slice(-90).forEach((v, i) => dot(v.x, v.y, 2.5, '#af704248'));
+      if (canSteer()) {
+        const a = Math.atan2(dart.vy,dart.vx);
+        ctx.beginPath();
+        ctx.moveTo(dart.x,dart.y);
+        ctx.arc(dart.x,dart.y,149,a-turnLimit,a+turnLimit);
+        ctx.closePath();
+        ctx.fillStyle = '#e5ae4350';
+        ctx.fill();
+        for (const k of [-1,0,1]) {
+          let end = a + k*turnLimit;
+          dash(() => line(dart.x,dart.y,dart.x+149*Math.cos(end),dart.y+149*Math.sin(end),k ? soft : pine,2.7));
+        }
+        track(104,15,252,1-time/.84,gold);
+      }
       if (!attached) gong(g.x, g.y);
       if (!quest || attached) gong(g2.x, g2.y, gold, 0.82);
       if (attached) {
@@ -1203,9 +1232,10 @@
         txt(230, 29, '↔ ' + Math.round(radial), 24, ink);
       } else control(1, 'restart', picked.length > 0);
       bar(
-        '◎ ' + hits + ' / ' + (quest ? 3 : tour ? 2 : 1),
+        !tour && hits === 2 ? '◎ 1 / 1  + ★' : '◎ ' + hits + ' / ' + (quest ? 3 : tour ? 2 : 1),
         '× ' + tries,
-        quest && state === 2
+        canSteer() ? 'bend'
+          : quest && state === 2
           ? attached
             ? 'blueAim'
             : 'prime'
@@ -1225,9 +1255,20 @@
     return {
       draw,
       update,
+      advice: true,
       actions: ['cast', 'restart'],
+      key(code, h) {
+        if (!h) return;
+        if (code === 'Space' || code === 'Enter') action(0,true);
+        else if (code === 'ArrowLeft' || code === 'ArrowRight') steer(code === 'ArrowRight' ? turnLimit : -turnLimit);
+      },
       action,
       down(x, y, id) {
+        if (canSteer()) {
+          if (dist(x,y,dart.x,dart.y)>6)
+            steer(Math.atan2(y-dart.y,x-dart.x) - Math.atan2(dart.vy,dart.vx));
+          return;
+        }
         if (quest && state === 2) {
           action(0, true);
           return;

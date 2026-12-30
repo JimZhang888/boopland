@@ -217,7 +217,7 @@
     $('#undo').disabled=!history.length||won;
     $('#hint').disabled=full()||won;
     $('#view').setAttribute('aria-pressed',scene.flat);
-    $('#axes').querySelectorAll('button').forEach(btn=>btn.disabled=!hand||won||(item.up&&btn.dataset.axis!=='z'));
+    $('#axes').querySelectorAll('button').forEach(btn=>btn.disabled=won||(focus>=0?btn.dataset.axis!=='z':!hand||item.up&&btn.dataset.axis!=='z'));
     const label=t(sound?'mute':'sound');
     $('#sound').title=$('#sound').ariaLabel=label;
     $('#sound').innerHTML=icon(sound?'on':'off');
@@ -229,6 +229,7 @@
     const error=hand?.error||(covered?'covered':'');
     let message=notes||error;
     if(L.index===1&&hand?.id===1&&shape.h===2&&error==='high')message='lay';
+    if(focus>=0&&!notes)message='stack';
     if(!message){
       if(focus>=0)message='removeTip';
       else if(full())message='closeTip';
@@ -238,7 +239,7 @@
       else if(L.items[hand.id].up)message='upright';
       else message=L.h>1?'aim3':'aim';
     }
-    const warn=!!error||message==='stuck';
+    const warn=message==='blocked'||message==='stuck'||!!error&&message!=='stack';
     $('#status').classList.toggle('warn',warn);
     let height='';
     if(p&&L.h>1){
@@ -272,7 +273,7 @@
   function confirm(){
     if(won||dialog.open)return;
     if(focus>=0){
-      if(P.blocked(L,placed,focus))return fail();
+      if(P.blocked(L,placed,focus)){notes='covered';status();return fail()}
       const p=byId(focus);
       remember();used=true;placed=placed.filter(q=>q!==p);
       b=P.board(L,placed);pick(p.id,p);tone('take');motion=null;
@@ -310,7 +311,14 @@
     b=P.board(L,placed);nextItem(s.hand);
     tone('take');refresh();save();
   }
+  function shift(dx,dy,spin=false){
+    const moved=P.shift(L,placed,focus,dx,dy,spin);
+    if(!moved){notes='blocked';status();fail();return}
+    remember();used=true;placed=moved;b=P.board(L,placed);notes='';motion=null;
+    tone('pack');refresh();save();
+  }
   function spin(axis){
+    if(focus>=0&&!won&&axis==='z')return shift(0,0,true);
     if(!hand||won)return;
     if(L.items[hand.id].up&&axis!=='z'){notes='upright';status();return fail()}
     const old=hand.r,r=P.rotate(old,axis);
@@ -387,7 +395,7 @@
       row(t('confirm'));add('cancel');add('reset',()=>openLevel(L.index,true),true);
     }else if(type==='help'){
       ['pack','z','view','soft','grid'].forEach((mark,i)=>row(t('h'+(i+1)),mark));
-      row(t('masterHelp'),'list');row(t('challenge'),'star');add('continue',null,true);
+      row(t('bundle'),'z');row(t('masterHelp'),'list');row(t('challenge'),'star');add('continue',null,true);
     }else{
       body.innerHTML='<div class="award"><i>'+icon(finished===2?'star':'case')+'</i></div>';
       summary();if(finished!==2)row(t('challenge'));
@@ -460,12 +468,12 @@
     const id=slot?Number(slot.dataset.id):null;
     const tag=scene.hit(x,y);
     gesture={slot,id,x,y,tag,angle:scene.angle,elev:scene.elev,drag:false,ptr:e.pointerId,
-      mode:slot?(byId(id)?'inspect':'item'):hand&&(tag===hand.id+2||tag===21)?'item':'orbit'};
-    if(!slot&&gesture.mode==='item'){
+      mode:slot?(byId(id)?'inspect':'item'):focus>=0&&tag===focus+2?'stack':hand&&(tag===hand.id+2||tag===21)?'item':'orbit'};
+    if(!slot&&(gesture.mode==='item'||gesture.mode==='stack')){
       // Anchor a grabbed preview at its original cell, even if the new
       // column changes the preview height during the gesture.
       const base=scene.point(x,y,0),u=scene.point(x+1,y,0),v=scene.point(x,y+1,0);
-      gesture.anchor={x:hand.x,y:hand.y,xx:u[0]-base[0],xy:v[0]-base[0],yx:u[1]-base[1],yy:v[1]-base[1]};
+      gesture.anchor={x:active().x,y:active().y,xx:u[0]-base[0],xy:v[0]-base[0],yx:u[1]-base[1],yy:v[1]-base[1]};
     }
     e.target.setPointerCapture(e.pointerId);
   }
@@ -496,6 +504,12 @@
       const q=g.anchor;
       if(q)snap(q.x+dx*q.xx+dy*q.xy,q.y+dx*q.yx+dy*q.yy);
       else if(x>=0&&y>=0&&x<=scene.canvas.clientWidth&&y<=scene.canvas.clientHeight)aim(x,y);
+    }else if(g.mode==='stack'){
+      const q=g.anchor;
+      g.dx=Math.round(dx*q.xx+dy*q.xy);g.dy=Math.round(dx*q.yx+dy*q.yy);
+      const candidate=P.shift(L,placed,focus,g.dx,g.dy);
+      notes=candidate?'stack':'blocked';status();
+      scene.paint(L,candidate||placed,null,{fast:true,focus});
     }else if(g.mode==='orbit'){
       scene.angle=g.angle-dx*.011;scene.elev=clamp(g.elev+dy*.007,.365,Math.PI/2);
       draw(true);
@@ -504,7 +518,8 @@
   function release(e){
     if(!gesture||e.pointerId!==gesture.ptr)return;
     const g=gesture;gesture=null;
-    if(e.type==='pointercancel'){refresh();return}
+    if(e.type==='pointercancel'){notes='';refresh();return}
+    if(g.mode==='stack'&&g.drag&&(g.dx||g.dy))return shift(g.dx,g.dy);
     if(!g.drag){
       if(g.slot)return choose(g.id);
       if(hand&&g.tag===hand.id+2)return confirm();
@@ -529,9 +544,10 @@
     const key=e.key.toLowerCase();
     if(e.ctrlKey||e.metaKey){if(!e.shiftKey&&key==='z'){e.preventDefault();undo()}return}
     const dirs={arrowright:[1,0],arrowleft:[-1,0],arrowup:[0,-1],arrowdown:[0,1]};
-    if(dirs[key]&&hand){
+    if(dirs[key]&&(hand||focus>=0)){
       e.preventDefault();scene.canvas.focus({preventScroll:true});
       const [u,v]=dirs[key],a=Math.round(scene.angle/(Math.PI/2))*Math.PI/2;
+      if(focus>=0)return shift(Math.round(u*Math.cos(a)+v*Math.sin(a)),Math.round(-u*Math.sin(a)+v*Math.cos(a)));
       move(hand.x+u*Math.cos(a)+v*Math.sin(a),hand.y-u*Math.sin(a)+v*Math.cos(a));
       motion=null;refresh();save();
     }else if(['x','y','z'].includes(key)){

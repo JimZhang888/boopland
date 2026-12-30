@@ -19,19 +19,25 @@
   const dialog=$('sheet'), body=$('sheet-body');
   const storage='boopland:three-move-duel:v1';
   let stats=M.stats(), state, phase, queue, shown, beats=[], which=0, replace=-1, paused=false;
+  let page=0, drafts=E.twins.map(() => "");
   let timer, saving=true, sheet, study, pending;
   const goal=l=>t('target',{n:l.target})+(l.special==='dash'?' · '+t('bonus'):'');
   const record=()=>t('streak')+' '+stats.streak+'  ·  '+t('best')+' '+stats.best;
   const playing=()=>phase==='play'||phase==='preview';
 
   function save() {
-    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storage,JSON.stringify({stats,match:state.match})); saving=true; }
+    try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storage,JSON.stringify({stats,match:state.match,page,drafts})); saving=true; }
     catch { saving=false; }
   }
   function load() {
     try {
       const raw=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storage));
       if(raw) {
+        if (Number.isInteger(raw.page)&&E.twins[raw.page]) page=raw.page;
+        drafts=drafts.map((_,i)=>{
+          const s=raw.drafts?.[i];
+          return typeof s==='string'&&/^[1-4]{0,3}$/.test(s)?s:'';
+        });
         stats=M.stats(raw.stats);
         return M.restore(raw.match);
       }
@@ -410,11 +416,49 @@
       body.querySelector('.reset').focus({preventScroll:true});
     }));
   }
+  function twinInput(k) {
+    const code=drafts[page];
+    if (k==='Backspace') drafts[page]=code.slice(0,-1);
+    else if (k==='ArrowLeft'||k==='ArrowRight') page=(page+(k==='ArrowLeft'?-1:1)+drafts.length)%drafts.length;
+    else if (code.length<3) drafts[page]+=k;
+    save(); fillSheet();
+    body.querySelector('[data-beat="'+k+'"]:not(:disabled)')?.focus({preventScroll:true});
+  }
+  function twinSheet() {
+    const draft=E.decode(drafts[page]);
+    const trial=E.challenge(page,draft);
+    $('sheet-title').textContent=t('twins')+' · '+(page+1)+' / '+drafts.length;
+    body.append(node('p',null,t('both')));
+    for(const [i,b] of trial.branches.entries()){
+      const head=node('div','duet');
+      head.append(node('b','foe-result',(i?'B':'A')+' · '+movesText(b.moves)));
+      if(b.beat) head.append(node('span','own-result',t(b.beat.playerResult)+(draft.length===3?b.pass?' ✓':' ×':'')));
+      body.append(head,miniBoard(b.board));
+    }
+    const plan=node('p','own-result',t('you')+' · '+(movesText(draft)||'· · ·'));
+    plan.setAttribute('role','status');
+    if(draft.length===3) plan.append(' · '+t(trial.solved?'solved':'wrong'));
+    body.append(plan);
+    const add=(row,k,copy,off=false)=>{
+      const b=button('',copy,()=>twinInput(k));
+      b.disabled=off; b.dataset.beat=k; row.append(b); return b;
+    };
+    const moves=node('div','tabs'),actions=node('div','tabs');
+    E.MOVES.forEach((move,i)=>{
+      const b=add(moves,String(i+1),t(move),draft.length===3);
+      b.insertAdjacentHTML('afterbegin',icon(move));
+    });
+    add(actions,'ArrowLeft','‹');
+    add(actions,'Backspace',t('undo'),!draft.length);
+    add(actions,'ArrowRight',t('next')+' ›').classList.toggle('chosen',trial.solved);
+    body.append(moves,actions);
+  }
   function fillSheet() {
     body.replaceChildren();
     $('sheet-title').textContent=t(sheet==='warning'?'choose':sheet);
     const p=text=>body.append(node('p',null,text));
     const h=text=>body.append(node('h3',null,text));
+    if(sheet==='twins') return twinSheet();
     if(sheet==='rules') {
       for(const [title,text] of [['sequence','start'],['beatLog','combat'],['cup','combo'],['win','format'],['opener','ai'],['1 · 2 · 3 · 4','keys']]) {
         h(title.includes('·')?title:t(title));p(t(text));
@@ -430,6 +474,10 @@
       details.append(node('strong',null,t('cup')+' × 4  ·  '+t('cups')+' '+stats.cups+'  ·  '+t('perfect')+' '+stats.perfect),
         node('span',null,t('charge')));
       cup.append(details); body.append(cup);
+      const count=drafts.filter((s,i)=>s.length===3&&E.challenge(i,E.decode(s)).solved).length;
+      body.append(button('sheet-choice twin',t('twins')+' · '+count+' / '+drafts.length,()=>{
+        sheet='twins';fillSheet();body.scrollTop=0;
+      }));
       h(t('practice')+'  '+stats.solved.toString(2).replaceAll('0','').length+'/'+M.lessons.length);
       const grid=node('div','lessons');
       M.lessons.forEach((lesson,i)=>{
@@ -502,7 +550,13 @@
     if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom) dialog.close();
   });
   document.addEventListener('keydown',event=>{
-    if(dialog.open||event.altKey||event.ctrlKey||event.metaKey) return;
+    if(event.altKey||event.ctrlKey||event.metaKey) return;
+    if (dialog.open) {
+      if(sheet==='twins'&&/^(?:[1-4]|ArrowLeft|ArrowRight|Backspace)$/.test(event.key)){
+        event.preventDefault(); if(!event.repeat)twinInput(event.key);
+      }
+      return;
+    }
     if(event.repeat) {
       if((event.key==='Enter'||event.key===' ')&&event.target.closest?.('button'))event.preventDefault();
       return;

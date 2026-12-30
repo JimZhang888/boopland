@@ -140,7 +140,7 @@
     if(['won','timeout','fell'].includes(game.phase))retry();
   }
   // A preview owns a completely separate simulation. The player's tapes only
-  // change when "resume here" explicitly trims the newest recording.
+  // change on an explicit trim or a validated edit of a saved echo.
   function view(type) {
     const tapes=type==='demo'?guide(game.levelIndex):type==='best'?progress.best[game.levelIndex]:
       [...game.memories,...(game.frame?[game.track]:[])];
@@ -156,6 +156,9 @@
     p.range.value=g.frame;
     p.clock.textContent=seconds(g.frame)+' / '+seconds(p.range.max);
     p.button.textContent=t(p.playing?'stop':'play');
+    p.delay.hidden=p.type!=='paths'||p.index>=game.memories.length||!['ready','running'].includes(game.phase);
+    p.add.disabled=p.tape.length+YesterdayEngine.delayFrames>LIMIT;
+    p.remove.disabled=!YesterdayEngine.canTrim(p.tape,g.frame);
   }
   function selectTake(index) {
     const p=preview;
@@ -199,6 +202,22 @@
       p.playing=!p.playing;drawPreview();
     };
     p.range.oninput=()=>{p.playing=false;seekPreview(+p.range.value);};
+    p.delay=document.createElement('div');p.delay.className='review-buttons echo-delay';
+    p.delay.innerHTML='<span></span><button data-wait="minus">− 0.5 s</button><button data-wait="plus">+ 0.5 s</button>';
+    p.delay.firstChild.textContent=t('timing');
+    area.append(p.delay);
+    [p.remove,p.add]=p.delay.querySelectorAll('button');
+    const change=add=>{
+      const frame=p.game.frame;
+      const revised=YesterdayEngine.retime(game,p.index,frame,add);
+      p.playing=false;
+      if(!revised){p.clock.textContent=t('timingFail');return;}
+      game=revised;held=!!game.frame;saveProgress();sync(true);
+      p.tapes=[...game.memories,...(game.frame?[game.track]:[])];
+      selectTake(p.index);seekPreview(frame+(add?1:-1)*YesterdayEngine.delayFrames);
+    };
+    p.remove.onclick=()=>change(false);
+    p.add.onclick=()=>change(true);
     p.cut.textContent=t('cut');
     p.cut.onclick=()=>{
       game.seek(p.game.frame); closeDialog();resetUI();held=!!game.frame;sync();flash('rewound');

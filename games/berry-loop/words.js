@@ -1,6 +1,8 @@
 (() => {
   const langs=["zh-CN","en","ja","ko","fr","de","es","pt-BR", "vi", "tr", "id", "zh-TW", "ru", "it"];
   const messages={
+    gravity: ["顺时针圈 ↓ 下落，逆时针圈 ↑ 上浮","Clockwise ↓ drop, counterclockwise ↑ rise","時計回り ↓ 落下、反時計回り ↑ 上昇","시계 방향 ↓ 낙하, 반시계 ↑ 상승","Sens horaire ↓ chute, inverse ↑ montée","Im Uhrzeigersinn ↓, dagegen ↑","Horario ↓ bajan, antihorario ↑ suben","Horário ↓ descem, anti-horário ↑ sobem","Thuận chiều kim ↓ rơi, ngược chiều ↑ nổi","Saat yönü ↓ düşer, tersi ↑ yükselir","Searah jarum jam ↓ turun, sebaliknya ↑ naik","順時針圈 ↓ 下落，逆時針圈 ↑ 上浮","По часовой ↓ вниз, против ↑ вверх","Orario ↓ caduta, antiorario ↑ risalita"],
+
     title:["莓果圈圈","Berry Loop","ベリーのわっか","베리 고리","Boucle de baies","Beerenkreis","Aro de bayas","Laço de frutas", "Vòng quả mọng", "Meyve halkaları", "Lingkar Buah", "莓果圈圈", "Ягодные кольца", "Anelli di bacche"],
     levels:["选关","Levels","ステージ選択","단계 선택","Niveaux","Levelauswahl","Niveles","Fases", "Chọn màn", "Bölümler", "Level", "選關", "Уровни", "Livelli"],
     level:["第 {n} 关","Level {n}","ステージ {n}","{n}단계","Niveau {n}","Level {n}","Nivel {n}","Fase {n}", "Màn {n}", "Bölüm {n}", "Level {n}", "第 {n} 關", "Уровень {n}", "Livello {n}"],

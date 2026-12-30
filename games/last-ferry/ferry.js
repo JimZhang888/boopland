@@ -126,6 +126,7 @@
   let page=book.page(window.BooplandFeed?.pick(levels.length) ?? book.current), state=page.s;
   let moving=0, timer=0, due=0, remaining=0, panel='', alert='', clue=false;
   let path, recovery=0, paused=[];
+  let draft=[], queue=[];
   const level=()=>page.l;
   const complete=()=>state.east===level().all;
   const daily=()=>typeof page.id==='string';
@@ -286,6 +287,12 @@
   function land() {
     stopMotion();
     render();
+    if(queue.length&&path&&!complete()){
+      state.selected=queue.shift();
+      embark();
+      return;
+    }
+    queue=[];
     if (complete()) {
       openPanel('win');
     } else if (!motion.matches) {
@@ -336,6 +343,7 @@
   }
 
   function changed() {
+    queue=[];
     stopMotion();
     clue=false; alert='';
     plan(); save(); render();
@@ -443,6 +451,11 @@
       } else if (schedule) {
         line.append(icon('arrow'));
         line.onclick=()=>{
+          if(panel==='draft'){
+            draft.push(h.selected);
+            openPanel('draft');
+            return;
+          }
           dialog.close();
           embark(h.selected);
         };
@@ -453,15 +466,41 @@
     body.append(list);
   }
   function preview() {
-    const l=level(), next=P.inspect(l,state,state.selected);
+    const l=level(), batching=panel==='draft';
+    const next=batching?P.draft(l,state,draft):P.inspect(l,state,state.selected);
+    if(!next)return;
     const choices=[];
     const bank=dock(l,next);
     for(let m=bank;m;m=(m-1)&bank) {
       if (!P.inspect(l,next,m).error) choices.push({...next,selected:m});
     }
     choices.sort((a,b)=>weight(l,a.selected)-weight(l,b.selected));
+    if(batching){
+      historyRows(next,false);
+      if(l.oil)note(t('oil')+' '+(l.oil-state.spent)+' → '+(l.oil-next.spent));
+      const done=next.east===l.all;
+      if(done)note('✓ '+t('arrived'));
+      const launch=action('dispatch',()=>{
+        if(!P.draft(l,state,draft))return;
+        queue=draft.slice(1);
+        dialog.close();
+        embark();
+      },true);
+      launch.textContent+=' · '+draft.length;
+      action('undo',()=>{
+        if(draft.length===1){openPanel('plan');return;}
+        draft.pop();
+        openPanel('draft');
+      });
+      if(!done&&draft.length<5){
+        note(choices.length?'+ '+t(next.eastbound?'out':'back')+' · '+P.limit(l,next)+' kg':t('stranded'));
+        if(choices.length)historyRows({history:choices},false,true);
+      }
+      return;
+    }
     note(t('now')+' · '+joinNames(members(state.selected))+' · '+weight(l,state.selected)+' kg');
     if (l.oil) note(t('oil')+' '+(l.oil-state.spent)+' → '+(l.oil-next.spent));
+    if(choices.length)action('draft',()=>{draft=[state.selected];openPanel('draft')});
     note(t(choices.length?'options':'stranded'));
     if(choices.length) historyRows({history:choices},false,true);
     action('backPlan',()=>dialog.close());
@@ -492,8 +531,8 @@
       for(const id of level().pieces) mark.append(portrait(id));
       text('dialog-title',t(!daily() && book.main.every(p=>p.best)?'finish':'done'));
       result();
-    } else if (panel==='plan') {
-      text('dialog-title',t('look'));
+    } else if (panel==='plan'||panel==='draft') {
+      text('dialog-title',t(panel==='draft'?'draft':'look'));
       preview();
     } else if (panel==='help') {
       mark.append(portrait(level().rowers[0]),icon('arrow'),portrait('boat'),icon('arrow'),icon('east'));

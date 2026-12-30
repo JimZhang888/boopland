@@ -132,7 +132,7 @@
       return events;
     }
     input(command, arg = null) {
-      if (!this.active || !['action','ingredient','select','serve','discard'].includes(command))
+      if (!this.active || !['action','ingredient','select','serve','discard','shiftHeat'].includes(command))
         return { ok:false, event:'inactive' };
       const result = this[command](arg);
       if (result === true || result.ok || result.event === 'wrongOrder') {

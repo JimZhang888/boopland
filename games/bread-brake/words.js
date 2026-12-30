@@ -1,5 +1,8 @@
 BooplandI18n.register('bread-brake', {
   "zh-CN": {
+    "glide": "纸伞撑开了，看看落点",
+    "chute": "开纸伞",
+    "catchWind": "快飞过头时，再点一次开伞减速",
     "threeStars": "每一份面包都送进篮子。",
     "aligned": "对准篮口了！",
     "statusPrimary": "送达",
@@ -45,6 +48,9 @@ BooplandI18n.register('bread-brake', {
     "light": "卸配重"
   },
   "en": {
+    "glide": "Chute open. Watch the landing",
+    "chute": "Air brake",
+    "catchWind": "Going too far? Tap again to slow the loaf",
     "threeStars": "Land every loaf in a basket.",
     "aligned": "Lined up with the basket!",
     "statusPrimary": "Delivered",
@@ -90,6 +96,9 @@ BooplandI18n.register('bread-brake', {
     "light": "Remove"
   },
   "ja": {
+    "glide": "パラシュートが開いたよ",
+    "chute": "パラシュート",
+    "catchWind": "飛びすぎそうならもう一度押して減速",
     "threeStars": "全部のパンをかごに入れよう。",
     "aligned": "かごに入るよ！",
     "statusPrimary": "お届け",
@@ -135,6 +144,9 @@ BooplandI18n.register('bread-brake', {
     "light": "外す"
   },
   "ko": {
+    "glide": "낙하산이 펼쳐졌어요",
+    "chute": "종이 낙하산",
+    "catchWind": "너무 멀리 가면 한 번 더 눌러 감속",
     "threeStars": "빵을 모두 바구니에 넣으세요.",
     "aligned": "바구니에 딱 맞아요!",
     "statusPrimary": "배달 성공",
@@ -180,6 +192,9 @@ BooplandI18n.register('bread-brake', {
     "light": "추 빼기"
   },
   "fr": {
+    "glide": "Parachute ouvert",
+    "chute": "Parachute",
+    "catchWind": "Touche encore pour freiner le pain",
     "threeStars": "Mets tous les pains dans un panier.",
     "aligned": "Pile au-dessus du panier !",
     "statusPrimary": "Livraisons",
@@ -225,6 +240,9 @@ BooplandI18n.register('bread-brake', {
     "light": "Retirer"
   },
   "de": {
+    "glide": "Schirm offen",
+    "chute": "Fallschirm",
+    "catchWind": "Zu weit? Erneut tippen zum Bremsen",
     "threeStars": "Lass jedes Brot im Korb landen.",
     "aligned": "Der Korb ist in Reichweite!",
     "statusPrimary": "Geliefert",
@@ -270,6 +288,9 @@ BooplandI18n.register('bread-brake', {
     "light": "Ballast ab"
   },
   "es": {
+    "glide": "Paracaídas abierto",
+    "chute": "Paracaídas",
+    "catchWind": "Toca otra vez para frenar el pan",
     "threeStars": "Mete todos los panes en las cestas.",
     "aligned": "¡En línea con la cesta!",
     "statusPrimary": "Entregas",
@@ -315,6 +336,9 @@ BooplandI18n.register('bread-brake', {
     "light": "Quitar"
   },
   "pt-BR": {
+    "glide": "Paraquedas aberto",
+    "chute": "Paraquedas",
+    "catchWind": "Toque de novo para frear o pão",
     "threeStars": "Acerte todos os pães nas cestas.",
     "aligned": "Na direção do cesto!",
     "statusPrimary": "Entregas",
@@ -360,6 +384,9 @@ BooplandI18n.register('bread-brake', {
     "light": "Remover"
   },
   "vi": {
+    "glide": "Dù đã mở",
+    "chute": "Mở dù",
+    "catchWind": "Bay quá xa? Chạm lại để hãm",
     "threeStars": "Đưa đủ bánh vào giỏ.",
     "aligned": "Đã nhắm trúng giỏ!",
     "statusPrimary": "Đã giao",
@@ -405,6 +432,9 @@ BooplandI18n.register('bread-brake', {
     "light": "Bỏ cân"
   },
   "tr": {
+    "glide": "Paraşüt açıldı",
+    "chute": "Paraşüt",
+    "catchWind": "Fazla uzağa giderse tekrar dokun",
     "threeStars": "Tüm ekmekleri sepetlere at.",
     "aligned": "Sepet tam hizada!",
     "statusPrimary": "Teslimat",
@@ -450,6 +480,9 @@ BooplandI18n.register('bread-brake', {
     "light": "Ağırlığı çıkar"
   },
   "id": {
+    "glide": "Parasut terbuka",
+    "chute": "Parasut",
+    "catchWind": "Ketuk lagi untuk memperlambat roti",
     "threeStars": "Masukkan semua roti ke keranjang.",
     "aligned": "Sudah pas dengan keranjang!",
     "statusPrimary": "Terkirim",
@@ -495,6 +528,9 @@ BooplandI18n.register('bread-brake', {
     "light": "Lepas beban"
   },
   "zh-TW": {
+    "glide": "紙傘撐開了，看看落點",
+    "chute": "開紙傘",
+    "catchWind": "快飛過頭時，再點一次開傘減速",
     "threeStars": "每一份麵包都送進籃子。",
     "aligned": "對準籃口了！",
     "statusPrimary": "送達",
@@ -540,6 +576,9 @@ BooplandI18n.register('bread-brake', {
     "light": "卸配重"
   },
   "ru": {
+    "glide": "Парашют открыт",
+    "chute": "Парашют",
+    "catchWind": "Летит далеко? Нажми ещё раз для торможения",
     "threeStars": "Попади в корзину каждым хлебцем.",
     "aligned": "Точно в корзину!",
     "statusPrimary": "Доставлено",
@@ -585,6 +624,9 @@ BooplandI18n.register('bread-brake', {
     "light": "Снять груз"
   },
   "it": {
+    "glide": "Paracadute aperto",
+    "chute": "Paracadute",
+    "catchWind": "Tocca di nuovo per frenare il pane",
     "threeStars": "Fai finire ogni pagnotta nel cesto.",
     "aligned": "Cesto in linea!",
     "statusPrimary": "Consegne",

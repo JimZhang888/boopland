@@ -144,6 +144,11 @@
       expected: { seal: SEALS[guest.route], trace: TRACES[guest.route], word: expectedWord(state.seed, state.night, guest.route) } };
   }
   const validIndex = (s, i) => Number.isInteger(i) && i >= 0 && i < s.guests.length;
+  function canPair(s,i){
+    if(s.version===1||s.phase!=='receiving'||s.pair||!s.checks||!validIndex(s,i))return false;
+    const g=s.guests[i], method=g.kind==='neighbor'?'ask':'register';
+    return !s.decisions[g.id]&&!s.inspected[g.id]?.includes(method);
+  }
   function perform(state, action) {
     if (!action || typeof action !== 'object' || Array.isArray(action)) return { ok: false, error: 'invalid' };
     const s = state;
@@ -163,6 +168,13 @@
       if (checked.includes(action.method)) return { ok: true, changed: false };
       if (s.checks < COSTS[action.method]) return { ok: false, error: 'budget' };
       s.checks -= COSTS[action.method]; s.inspected[id] = [...checked, action.method];
+    } else if(action.type==='pair'){
+      const {a,b}=action;
+      if(a===b||!canPair(s,a)||!canPair(s,b))return {ok:false,error:'invalid'};
+      // Only the combined discrepancy count is public. Neither dossier is
+      // signed off by this test, and visible or archival clues do not count.
+      const errors=[a,b].filter(i=>!proof(s,s.guests[i])[2].matches).length;
+      s.pair={a,b,errors};s.checks--;
     } else if (action.type === 'mark') {
       if (s.version===1 || s.phase!=='receiving' || !validIndex(s,action.index)) return {ok:false,error:'phase'};
       const g=s.guests[action.index], {key}=action;
@@ -225,6 +237,7 @@
       s.phase = s.ending ? 'ended' : 'review';
     } else if (action.type === 'next') {
       if (s.phase !== 'review') return { ok: false, error: 'phase' };
+      delete s.pair;
       s.night++; s.guests = makeNight(s.seed, s.night,s.version); s.marks={}; s.inspected = {}; s.decisions = {};
       s.selected = 0; s.used = 0; s.beds = 0; s.checks = 0; s.plan = null; s.borrowed = false; s.phase = 'prepare';
     } else return { ok: false, error: 'invalid' };
@@ -239,6 +252,7 @@
     if (type === 'start') return { type, plan: action.plan };
     if (type === 'inspect') return { type, index: action.index, method: action.method };
     if (type === 'decide') return { type, index: action.index, choice: action.choice };
+    if (type === 'pair') return {type,a:action.a,b:action.b};
     if (type === 'mark') return {type,index:action.index,key:action.key};
     if (type === 'select') return { type, index: action.index };
     if (['oil', 'settle', 'next'].includes(type)) return { type };
@@ -284,5 +298,5 @@
       return s;
     } catch { return null; }
   }
-  return Object.freeze({ VERSION, ROUTES, SEALS, TRACES, WORDS, ROLES, PLANS, COSTS, create, act, publicGuest, proof, relayValue, makeNight, expectedWord, serialize, deserialize });
+  return Object.freeze({ VERSION, ROUTES, SEALS, TRACES, WORDS, ROLES, PLANS, COSTS, create, act, canPair, publicGuest, proof, relayValue, makeNight, expectedWord, serialize, deserialize });
 });

@@ -1,5 +1,7 @@
 window.BooplandI18n?.register('kiteWind', {
   "zh-CN": {
+    "trim": "横切减速",
+    "trimTip": "升降过快时点横切或按空格，减速并卸去部分张力。橙点预演落点。每段一次，最后 3 秒改为特技。",
     "title": "追风纸鸢",
     "calm": "平静",
     "gust": "阵风",
@@ -108,6 +110,8 @@ window.BooplandI18n?.register('kiteWind', {
     "retryLeg": "练习此段"
   },
   "en": {
+    "trim": "Air brake",
+    "trimTip": "When moving fast, tap Air brake or press Space to slow and rebalance tension. Orange shows the new path. Once per leg, before the final 3 s switch to tricks.",
     "title": "Kite on the Wind",
     "calm": "Calm",
     "gust": "Gusts",
@@ -216,6 +220,8 @@ window.BooplandI18n?.register('kiteWind', {
     "retryLeg": "Train here"
   },
   "ja": {
+    "trim": "横切り",
+    "trimTip": "急な昇降時に横切りか空白キーで減速し張力を調整。橙点が予測位置。各区間1回、残り3秒は技に切替。",
     "title": "風追い凧",
     "calm": "穏やかな風",
     "gust": "突風",
@@ -324,6 +330,8 @@ window.BooplandI18n?.register('kiteWind', {
     "retryLeg": "ここで練習"
   },
   "ko": {
+    "trim": "감속",
+    "trimTip": "급상승·하강 시 감속 또는 스페이스로 속도와 장력을 낮추세요. 주황점이 예상 위치입니다. 구간당 한 번, 마지막 3초엔 묘기로 바뀝니다.",
     "title": "바람을 타는 연",
     "calm": "잔바람",
     "gust": "돌풍",
@@ -432,6 +440,8 @@ window.BooplandI18n?.register('kiteWind', {
     "retryLeg": "이 구간 연습"
   },
   "fr": {
+    "trim": "Frein",
+    "trimTip": "En vol rapide, Frein ou Espace ralentit et rééquilibre le fil. Point orange pour la trajectoire prévue. Une fois par étape avant les 3 s de figures.",
     "title": "Au fil du vent",
     "calm": "Brise",
     "gust": "Rafales",
@@ -540,6 +550,8 @@ window.BooplandI18n?.register('kiteWind', {
     "retryLeg": "S’exercer ici"
   },
   "de": {
+    "trim": "Bremsen",
+    "trimTip": "Bei schnellem Flug bremsen oder Leertaste drücken, um die Spannung zu regulieren. Orange zeigt den neuen Kurs. Einmal je Abschnitt, letzte 3 s für Tricks.",
     "title": "Drachen im Wind",
     "calm": "Brise",
     "gust": "Böen",
@@ -648,6 +660,8 @@ window.BooplandI18n?.register('kiteWind', {
     "retryLeg": "Hier üben"
   },
   "es": {
+    "trim": "Frenar",
+    "trimTip": "Con mucha velocidad, pulsa Frenar o Espacio para frenar y equilibrar la tensión. El punto naranja marca la nueva ruta. Una vez por tramo, antes de los 3 s de trucos.",
     "title": "Cometa al viento",
     "calm": "Brisa",
     "gust": "Ráfagas",
@@ -756,6 +770,8 @@ window.BooplandI18n?.register('kiteWind', {
     "retryLeg": "Practicar aquí"
   },
   "pt-BR": {
+    "trim": "Frear",
+    "trimTip": "Em alta velocidade, toque em Frear ou use Espaço para reduzir e equilibrar a tensão. O ponto laranja prevê a nova rota. Uma vez por trecho antes dos 3 s de manobras.",
     "title": "Pipa ao vento",
     "calm": "Brisa",
     "gust": "Rajadas",
@@ -864,6 +880,8 @@ window.BooplandI18n?.register('kiteWind', {
     "retryLeg": "Treinar aqui"
   },
   "vi": {
+    "trim": "Hãm gió",
+    "trimTip": "Khi bay nhanh, nhấn Hãm gió hoặc phím cách để giảm tốc và cân dây. Chấm cam dự báo đường mới. Mỗi chặng một lần, 3 giây cuối chuyển sang kỹ xảo.",
     "title": "Diều đuổi gió",
     "calm": "Gió êm",
     "gust": "Gió giật",
@@ -972,6 +990,8 @@ window.BooplandI18n?.register('kiteWind', {
     "retryLeg": "Tập đoạn này"
   },
   "tr": {
+    "trim": "Fren",
+    "trimTip": "Hızlı uçuşta Fren veya Boşluk ile yavaşlayıp ipi dengele. Turuncu nokta yeni yolu gösterir. Bölümde bir kez, son 3 sn hareketlere ayrılır.",
     "title": "Rüzgârda uçurtma",
     "calm": "Durgun",
     "gust": "Ani rüzgâr",
@@ -1080,6 +1100,8 @@ window.BooplandI18n?.register('kiteWind', {
     "retryLeg": "Bu etabı çalış"
   },
   "id": {
+    "trim": "Rem",
+    "trimTip": "Saat melaju cepat, ketuk Rem atau Spasi untuk melambat dan menyeimbangkan tali. Titik jingga menandai jalur baru. Sekali tiap tahap, 3 dtk akhir untuk trik.",
     "title": "Layang-layang Angin",
     "calm": "Tenang",
     "gust": "Embusan",
@@ -1188,6 +1210,8 @@ window.BooplandI18n?.register('kiteWind', {
     "retryLeg": "Latih segmen ini"
   },
   "zh-TW": {
+    "trim": "橫切減速",
+    "trimTip": "升降過快時點橫切或按空白鍵，減速並平衡張力。橙點預示落點。每段一次，最後 3 秒改為特技。",
     "title": "追風紙鳶",
     "calm": "平靜",
     "gust": "陣風",
@@ -1296,6 +1320,8 @@ window.BooplandI18n?.register('kiteWind', {
     "retryLeg": "練習此段"
   },
   "ru": {
+    "trim": "Тормоз",
+    "trimTip": "На скорости нажми «Тормоз» или пробел, чтобы замедлиться и выровнять натяжение. Оранжевая точка покажет новый путь. Один раз за этап до последних 3 с трюков.",
     "title": "Воздушный змей",
     "calm": "Штиль",
     "gust": "Порывы",
@@ -1404,6 +1430,8 @@ window.BooplandI18n?.register('kiteWind', {
     "retryLeg": "Тренировать этап"
   },
   "it": {
+    "trim": "Frena",
+    "trimTip": "Se vai veloce, premi Frena o Spazio per rallentare e bilanciare la tensione. Il punto arancione mostra il nuovo percorso. Una volta a tratta prima dei 3 s di acrobazie.",
     "title": "Aquilone al vento",
     "calm": "Calma",
     "gust": "Raffiche",

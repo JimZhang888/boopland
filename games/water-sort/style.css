@@ -185,6 +185,8 @@ h1 span::after { inset: auto -3% -.09em; height: .28em; opacity: .68; transform:
   align-items: center;
   border-radius: 16px;
 }
+.bottle svg.tag { width:auto; height:var(--label); margin-inline:1px }
+.bottle .bottle-number:has(.tag) { display:flex; align-items:center; justify-content:center }
 .bottle svg { width: 100%; overflow: visible; transition: transform .17s ease-out; }
 .bottle:disabled { opacity: 1; }
 .bottle-mark {

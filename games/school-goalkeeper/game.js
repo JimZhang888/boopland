@@ -123,8 +123,11 @@
     run();
   }
   function choose(zone) {
-    if(state!=='live'||paused||move.dive||$('dialog').open||document.hidden||time>=shot().flight)return;
-    if(time< -650) {
+    if(state!=='live'||paused||$('dialog').open||document.hidden||time>=shot().flight)return;
+    if(move.dive) {
+      if(!E.canReach(shot(),move,zone,time))return;
+      move.turn=time;
+    } else if(time< -650) {
       if(move.lean!=null)return;
       move.lean=zone;
       move.step=time;
@@ -141,7 +144,7 @@
   }
   function describe(k) {
     const result=stats.results[index];
-    const dive=move.dive&&time>=move.dive.delta?move.dive:null;
+    const dive=E.diveAt(move,time);
     if(state==='ready')return ['№'+E.profiles[k.player].number,isDrill()?t(game.mode):cup()?t('round'+game.level):t('ready'),
       isDrill()?tip(k):cup()?t('rival'+game.level):t('intro')];
     if(paused&&state==='live')return ['Ⅱ',t('pause'),t(k.kind)];
@@ -151,7 +154,7 @@
       const parts=[stats.done&&state==='review'?t(result.type):null,result.reason==='save'?null:t(result.reason),t('z'+k.zone)];
       return [marks[result.type],label,parts.filter(Boolean).join(' · ')];
     }
-    if(dive)return [arrows[dive.zone],t('diving'),t('z'+dive.zone)];
+    if(dive)return [arrows[dive.zone],t('diving'),state!=='replay'&&E.canReach(k,move,E.otherHeight(dive.zone),time)?t('adjust'):t('z'+dive.zone)];
     if(state==='live'&&time>=k.flight)return [marks.miss,t('miss'),t('stood')];
     const cue=E.cue(k,time), replaying=state==='replay';
     const stepped=move.lean!=null&&time>=move.step;
@@ -176,7 +179,7 @@
       $('seek').value=Math.round(time);
     }
     const texts=describe(k);
-    const actual=move.dive&&move.dive.delta<=time?move.dive:null;
+    const actual=E.diveAt(move,time);
     const stepped=move.lean!=null&&time>=move.step;
     const {open,close}=E.band(k,stepped?move.lean:null);
     const signal=actual?offset(actual.delta):time< -650? t(stepped?'set':'shift'):
@@ -207,7 +210,8 @@
       return n;
     }));
     P.zones.forEach((el,i)=>{
-      const enabled=live&&!paused&&!actual&&time<k.flight&&(!stepped||time>=-650);
+      const enabled=live&&!paused&&time<k.flight&&(actual?E.canReach(k,move,i,time):!stepped||time>=-650);
+      el.classList.toggle('adjust',!!actual&&enabled);
       el.setAttribute('aria-label',t('z'+i)+' ('+keys[i].toUpperCase()+')');
       el.setAttribute('aria-disabled',!enabled);
       el.setAttribute('tabindex',enabled?'0':'-1');
@@ -251,7 +255,7 @@
       return item;
     };
     if(modal==='rules') {
-      for(const key of ['how','read','step','competition','keys'])add('p',t(key));
+      for(const key of ['how','read','step','reach','competition','keys'])add('p',t(key));
     } else if(modal==='records') {
       add('p',t('totals',{c:book.cups,s:book.streak,n:book.played}));
       for(const [i,mode] of E.modes.entries()) {
@@ -324,7 +328,7 @@
       else togglePause(!paused);
       return;
     }
-    if(state!=='live'||paused||move.dive)return;
+    if(state!=='live'||paused)return;
     if(key.length===1&&keys.includes(key))choose(keys.indexOf(key));
     if(!key.startsWith('arrow'))return;
     event.preventDefault();

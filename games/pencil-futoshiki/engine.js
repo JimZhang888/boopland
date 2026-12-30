@@ -149,6 +149,17 @@
     } else { values[index] = value; notes[index] = 0; }
     return commit(s, values, notes);
   }
+  // Share the clock, undo history and hint count. Only the working cells
+  // and pencil marks differ between the two hypotheses.
+  function fork(p,s,action='open') {
+    if (isComplete(p,s.values)) return s;
+    if (!s.alternate) return action==='open' ? {...s,alternate:{...snapshot(s),side:'A'}} : s;
+    if (action==='keep') { const copy={...s};delete copy.alternate;return copy; }
+    if (action!=='swap') return s;
+    const branch=s.alternate;
+    return {...commit(s,branch.values.slice(),branch.notes.slice()),
+      alternate:{...snapshot(s),side:branch.side==='A'?'B':'A'}};
+  }
   function fillNotes(p, s) {
     const notes = s.values.map((v, i) => v ? 0 : candidates(p, s.values, i).reduce((mask, x) => mask | bit(x), 0));
     return commit(s, s.values.slice(), notes);
@@ -286,8 +297,10 @@
       const s = typeof raw === 'string' ? JSON.parse(raw) : raw, n = p.size, len = n * n, full = (1 << n) - 1;
       const validFrame = f => f && Array.isArray(f.values) && f.values.length === len && f.values.every((v, i) => integer(v, 0, n) && (!p.givens[i] || v === p.givens[i])) && Array.isArray(f.notes) && f.notes.length === len && f.notes.every((v, i) => integer(v, 0, full) && (!f.values[i] || v === 0));
       if (!s || s.version !== VERSION || s.puzzleId !== p.id || !validFrame(s) || !Array.isArray(s.history) || s.history.length > HISTORY_LIMIT || !s.history.every(validFrame) || !integer(s.hints, 0, 1000000) || !Number.isFinite(s.elapsedMs) || s.elapsedMs < 0 || s.elapsedMs > 31536000000) return null;
-      return { version: VERSION, puzzleId: p.id, ...snapshot(s), history: s.history.map(snapshot), hints: s.hints, elapsedMs: s.elapsedMs };
+      const alternate=validFrame(s.alternate) && !isComplete(p,s.alternate.values) && ['A','B'].includes(s.alternate.side)
+        ? {alternate:{...snapshot(s.alternate), side:s.alternate.side}} : {};
+      return { version: VERSION, puzzleId: p.id, ...alternate, ...snapshot(s), history: s.history.map(snapshot), hints: s.hints, elapsedMs: s.elapsedMs };
     } catch { return null; }
   }
-  return Object.freeze({ VERSION, HISTORY_LIMIT, bit, numbers, domains, explain, suggest, refute, writeNotes, rewind, daily, validPuzzle, conflicts, candidates, solve, isComplete, createState, enter, fillNotes, undo, hint, check, serialize, restore });
+  return Object.freeze({ VERSION, HISTORY_LIMIT, bit, numbers, domains, explain, suggest, refute, writeNotes, rewind, daily, validPuzzle, conflicts, candidates, solve, isComplete, createState, enter, fork, fillNotes, undo, hint, check, serialize, restore });
 });

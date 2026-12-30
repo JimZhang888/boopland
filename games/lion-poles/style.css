@@ -8,6 +8,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #a0622a;outline-offset:1p
 @media(hover:hover){button:hover,a:hover{filter:brightness(.97);border-color:var(--pine)}}
 button:active,a:active,button.held{transform:translateY(2px);filter:brightness(.9);box-shadow:none}
 .solid{background:var(--pine);color:#fffdf1;border-color:#394c3b}#act2{background:#a65538;color:#fff7df;border-color:#8d4527}
+#actions button[data-cue]{box-shadow:0 0 0 3px #e9b647,0 2px 0 #8d482334}
+#actions #act2:disabled{opacity:.66}
 header,#status,#actions,#options{display:flex;align-items:center;gap:8px}
 header{padding:2px 0 8px;border-bottom:1px solid var(--line)}header button,header a{padding:0;border-radius:50%;font:700 23px Georgia;flex-shrink:0}
 svg{width:24px;height:24px;stroke:var(--pine);stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}

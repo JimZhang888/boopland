@@ -17,6 +17,7 @@
   const flowers=i=>marks.slice(i*12,i*12+12).filter(Boolean).length;
   let hat=Number.isInteger(saved.hat)&&saved.hat>=0&&saved.hat<6&&flowers(saved.hat)>=6?saved.hat:-1;
   let sound=saved.sound!==false, audio;
+  let leap=false, far=[];
   let level=0, pack=0, book=0, state, original, history, legal, assisted, win, gift, newlyWon;
   let message='', target=-1, rewind=0, hover=-1, wobble=-1, face=1;
   let resetCue, action, lastFrame=0, frameId, width,height,dx,dy,r,points,wonAt=0;
@@ -28,7 +29,7 @@
   function save(setting){
     try{
       readMarks();
-      progress.setItem(key,JSON.stringify({level,marks,hat,sound,assisted:win?false:assisted,path:win?[]:history.map(step=>step.to)}),setting)
+      progress.setItem(key,JSON.stringify({level,marks,hat,sound,assisted:win?false:assisted,path:win?[]:history.map(step=>step.leap?~step.to:step.to)}),setting)
     }catch{}
   }
   function tone(hz,end,length=.15,delay=0,volume=.05){
@@ -49,6 +50,8 @@
     if(win)id='bloom';
     else if(!id){
       if(stuck)id='stuck';
+      else if(leap)id='pickFar';
+      else if(far.length)id='leap';
       else if(state.left===0)id='final';
       else if('>v<^'.includes(original[state.pos]))id='arrow';
       else if(!history.length){
@@ -74,6 +77,7 @@
     draw()
   }
   function plan(){
+    if(leap){leap=false;update()}
     clearCue();
     const dead=new Set();
     let route=Pond.route(state,dead);
@@ -91,11 +95,15 @@
     clearCue();
     level=i;pack=Math.floor(i/12);
     state=Pond.start(PONDS[i]);original=state.pattern.replaceAll('/','');
+    leap=false;
     history=[];assisted=used;win=gift=newlyWon=false;
     action=null;hover=-1;face=state.pos%state.w<state.w/2?1:-1;
-    if(Array.isArray(path))for(const to of path){
-      if(!Pond.moves(state).includes(to)||original[to]==='F')break;
-      history.push({state,to});state=Pond.jump(state,to)
+    if(Array.isArray(path))for(const id of path){
+      if(!Number.isInteger(id)||id < -original.length)break;
+      const long=id<0,to=long?~id:id;
+      if(!Pond.moves(state,long).includes(to)||original[to]==='F')break;
+      history.push({state,to,leap:long});state=Pond.jump(state,to,long);
+      if(long)assisted=true
     }
     if(popup.open)popup.close();
     cells.length=0;
@@ -111,7 +119,8 @@
     resize();update();save()
   }
   function update(){
-    legal=Pond.moves(state);
+    far=Pond.moves(state,true);
+    legal=leap?far:Pond.moves(state);
     $('level').textContent=t('level',two(level+1));
     $('map').ariaLabel=t('map')+' · '+$('level').textContent;
     $('left').textContent=state.left;
@@ -125,8 +134,8 @@
       const type=state.tiles[i],me=state.pos===i;
       b.hidden=type==='.'&&!me;
       b.dataset.legal=String(legal.includes(i));
-      b.tabIndex=legal.includes(i)?0:-1;
-      const desc=me?'frog':type==='F'?'flower':type==='2'?'double':type==='A'||type==='B'?'eddy':'>v<^'.includes(type)?'arrow':'pad';
+      b.tabIndex=legal.includes(i)||me&&far.length?0:-1;
+      const desc=me?(far.length?'leap':'frog'):type==='F'?'flower':type==='2'?'double':type==='A'||type==='B'?'eddy':'>v<^'.includes(type)?'arrow':'pad';
       b.ariaLabel=t(desc)+' ('+(1+Math.floor(i/state.w))+', '+(1+i%state.w)+')'
     });
     cue();draw()
@@ -134,14 +143,19 @@
   function attempt(to){
     if(win||popup.open)return;
     if(!legal.includes(to)){
-      if(to===state.pos)return;
+      if(to===state.pos){
+        if(far.length){clearCue();leap=!leap;update();tone(leap?360:520,leap?720:270)}
+        return
+      }
       if(!legal.length){notice('stuck',to);return}
       notice(state.tiles[to]==='F'&&state.left?'early':'>v<^'.includes(original[state.pos])?'arrow':'wrong',to);
       tone(220,145);return
     }
     clearCue();
     const before=state;
-    history.push({state,to});state=Pond.jump(state,to);
+    history.push({state,to,leap});state=Pond.jump(state,to,leap);
+    if(leap)assisted=true;
+    leap=false;
     const from=before.pos;
     const dir=to%state.w-from%state.w;
     if(dir)face=Math.sign(dir);
@@ -167,6 +181,7 @@
     if(!history.length||win)return;
     const was=rewind;
     clearCue();assisted=true;
+    leap=false;
     state=history.pop().state;
     face=state.pos%state.w<state.w/2?1:-1;
     action=null;tone(530,300);
@@ -237,7 +252,7 @@
         const a=points[i];
         const angle=Math.atan2(a.y-here.y,a.x-here.x);
         const d=Math.hypot(a.x-here.x,a.y-here.y);
-        const focus=target===i||hover===i;
+        const focus=leap||target===i||hover===i;
         at(here.x,here.y,1,()=>{
           const start=r*(a.x===here.x?37:49),end=d-start;
           if(end>start+10*r){
@@ -253,7 +268,7 @@
       const pair=action?.portal&&warp<1&&(i===action.to||me);
       if(type==='.'&&!me&&!pair)continue;
       const {x,y}=points[i],phase=i*3.5+time*2.3;
-      const legalPad=!win&&legal.includes(i),focus=legalPad&&(hover===i||target===i);
+      const legalPad=!win&&legal.includes(i),focus=legalPad&&(leap||hover===i||target===i);
       if(legalPad&&!flight){
         at(x,y,r,()=>{
           dot(0,0,52,34,focus?'#fff7cb9c':'#fffee948',focus?'#d48e31':'#fffdeb',focus?3.9:2.7);
@@ -297,6 +312,10 @@
     at(x,y-kick*rise-bloom*6*r-4*r,r?face*sz:1,()=>{
       frog(kick,time%4.8>4.63,hat,win&&!flight)
     },face*kick*-.15,sz*squash*(1+.012*Math.sin(time*3)));
+    if(!flight&&!win&&far.length)at(here.x+33*r,here.y+19*r,r,()=>{
+      dot(0,0,15,13,leap?'#fbbd53':'#fff9d8','#775827',1.7);
+      Art.path('M-8 -6 L-2 0 L-8 6 M1 -6 L7 0 L1 6',null,'#775827',3)
+    });
     if(win&&bloom>0){
       for(let i=0;i<10;i++){
         let a=i*2.4;
@@ -421,7 +440,8 @@
       if(to!=null)attempt(to);else notice(legal.length?'wrong':'stuck')
     }
     if(e.key.toLowerCase()==='z'||e.key==='Backspace'){e.preventDefault();undo()}
-    if(e.key.toLowerCase()==='h')plan()
+    if(e.key.toLowerCase()==='h')plan();
+    if(e.key.toLowerCase()==='j')attempt(state.pos)
   });
   function schedule(){
     if(!frameId&&!popup.open&&!document.hidden)frameId=requestAnimationFrame(tick)

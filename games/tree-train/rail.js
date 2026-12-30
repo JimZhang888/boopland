@@ -55,11 +55,22 @@
     rot[r] = mod(rot[r] + dir);
     return { ...s, rot };
   }
+  function dispatch(rows,order){
+    const l=build(rows);
+    const jobs=Array.from(order,Number);
+    if(jobs.slice().sort().join('')!==l.jobs.join(''))throw Error('Invalid delivery order');
+    return {...l,jobs,ordered:true};
+  }
+  const express=levels=>[
+    [5,'12'],[10,'21'],[2,'21'],[3,'12'],
+    [14,'312'],[16,'2413'],[19,'3412'],[18,'1234']
+  ].map(([base,order])=>dispatch(levels[base],order));
+  const due=(l,s)=>l.jobs.find(n=>!(s.done&1<<n));
   function cross(l,s,b) {
     let {cargo,done} = s;
     const bit = 1 << b.num;
     if (b.add && !(done & bit)) cargo |= bit;
-    if (!b.add && cargo & bit) { done |= bit; cargo &= ~bit; }
+    if (!b.add && cargo & bit && (!l.ordered || due(l,s)===b.num)) { done |= bit; cargo &= ~bit; }
     const path = [b.id];
     let slots = length({cargo}) - b.len;
     for (const id of s.path) {
@@ -103,7 +114,7 @@
     }
     return null;
   }
-  const api = { build,mod,length,head,won,locked,entry,end,options,next,step,solve,key };
+  const api = { express,dispatch,due,build,mod,length,head,won,locked,entry,end,options,next,step,solve,key };
   if (typeof module !== 'undefined') module.exports = api;
   else window.TreeRail = api;
 })();

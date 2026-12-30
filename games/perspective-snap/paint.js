@@ -142,6 +142,24 @@
       }
     }
     c.drawImage(paper, 0, 0, 600, 600);
+    if (view.lock && !print) {
+      c.save();
+      c.translate(view.lock.x, view.lock.y);
+      c.beginPath();
+      for (let i = 0; i < 4; i++) {
+        c.moveTo(5, -21);
+        c.lineTo(21, -21);
+        c.lineTo(21, -5);
+        c.rotate(Math.PI / 2);
+      }
+      c.strokeStyle = '#f9ffe3';
+      c.lineWidth = 9;
+      c.stroke();
+      c.strokeStyle = '#236447';
+      c.lineWidth = 5;
+      c.stroke();
+      c.restore();
+    }
   }
   window.SnapPaint = { render, palettes };
 })();

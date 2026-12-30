@@ -1,20 +1,20 @@
 /* Title, stock, gesture, rules. Second list: score caption and special move. */
 JoyPlay.words(
   [
-    '猫毛滚滚|剩余物件|拖着毛球滚，粘走闪光的小东西。|首件从纽扣开始，闪光就能粘。物件上的数字表示还差几件。连粘第 4 件起，房间每件多 5 分，玩具街每件多 2 分。',
-    'Fuzzball Roll|Things left|Drag the fuzzball over sparkling objects.|Start with buttons. Numbers show how many items to grow. From the fourth in a streak earn 5 extra per item indoors or 2 in Toy Town.',
-    'ころころ毛玉|残りの物|毛玉をドラッグして光る物を集めよう。|ボタンからスタート。数字はあと何個必要かの目安。4連続から部屋で5点、街で2点追加。',
-    '데굴데굴 털뭉치|남은 물건|털뭉치를 끌어 빛나는 물건을 모아요.|단추부터 모아요. 숫자는 더 필요한 개수예요. 연속 네 번째부터 방에서는 5점, 마을에선 2점씩 더 받아요.',
-    'Boule de poils|Objets|Roulez sur les objets qui brillent.|Commencez par les boutons. Le nombre indique les prises à faire. Dès la 4e prise de suite, bonus de 5 points dans la pièce ou 2 en ville.',
-    'Fusselrolle|Übrig|Rolle über die funkelnden Dinge.|Starte mit Knöpfen. Die Zahl zeigt, wie viele Dinge noch fehlen. Ab dem vierten Fund in Folge gibt es im Zimmer 5, in der Stadt 2 Extrapunkte.',
-    'Bola de pelo|Objetos|Rueda sobre las cosas que brillan.|Empieza con botones. Los números indican cuántos objetos faltan. Desde el cuarto seguido ganas 5 puntos extra en casa y 2 en la ciudad.',
-    'Bola de pelo|Objetos|Role sobre os objetos brilhantes.|Comece pelos botões. Os números indicam quantos objetos faltam. A partir do quarto seguido, ganhe 5 pontos extras em casa e 2 na cidade.',
-    "Cuộn lông mèo|Còn lại|Kéo quả bóng lông qua đồ lấp lánh để cuộn chúng lại.|Bắt đầu từ cúc áo. Vật sáng lên là cuộn được. Số trên vật cho biết còn thiếu bao nhiêu món. Từ món thứ 4 liên tiếp, mỗi món thêm 5 điểm trong phòng hoặc 2 ở phố đồ chơi.",
-    "Yuvarlanan tüyler|Kalan eşya|Tüy topunu sürükleyip parlayan eşyaları topla.|Düğmeyle başla. Parlayan eşyalar yapışır. Üzerindeki sayı kaç eşya daha gerektiğini gösterir. Serinin 4. eşyasından itibaren odada her eşya +5, oyuncak sokağında +2 puan verir.",
-    "Bola Bulu Kucing|Sisa benda|Seret bola bulu untuk menggulung benda berkilau.|Mulai dari kancing. Benda berkilau bisa menempel. Angka menunjukkan berapa benda lagi yang dibutuhkan. Mulai benda keempat beruntun, tiap benda memberi bonus 5 poin di kamar atau 2 di jalan mainan.",
-    "貓毛滾滾|剩餘物件|拖著毛球滾，粘走閃光的小東西。|首件從紐扣開始，閃光就能粘。物件上的數字表示還差幾件。連粘第 4 件起，房間每件多 5 分，玩具街每件多 2 分。",
-    "Кошачий пух|Осталось|Кати комок шерсти и собирай блестящие вещи.|Начни с пуговицы. Блестящие вещи прилипают. Число показывает, сколько предметов ещё нужно. С четвёртого подряд каждый даёт ещё 5 очков в комнате или 2 на улице игрушек.",
-    "Gomitoli di pelo|Oggetti rimasti|Trascina la palla di pelo per raccogliere gli oggetti brillanti.|Inizia dal bottone. Gli oggetti che brillano si attaccano. Il numero dice quanti ne mancano. Dal quarto di fila ogni oggetto dà 5 punti extra nella stanza o 2 nella via dei giocattoli."
+    '猫毛滚滚|剩余物件|拖动滚 · 长按球画线|拖着毛球粘闪光物。按住球等金圈出现，画线松手就能沿线快滚，点别处可打断。也可按空格、方向键布线，再按空格。 首件从纽扣开始，闪光就能粘。物件上的数字表示还差几件。连粘第 4 件起，房间每件多 5 分，玩具街每件多 2 分。',
+    'Fuzzball Roll|Things left|Drag to roll · Hold to draw|Drag to gather sparkles. Hold the ball for a gold ring, draw a route and release to dash. Tap elsewhere to steer. Or use Space, arrows, Space. Start with buttons. Numbers show how many items to grow. From the fourth in a streak earn 5 extra per item indoors or 2 in Toy Town.',
+    'ころころ毛玉|残りの物|ドラッグで移動・長押しで線|光る物を集めよう。毛玉を長押しして金の輪が出たら線を描き、離すと加速。別の場所をタップで中断。空白→矢印→空白でも操作。 ボタンからスタート。数字はあと何個必要かの目安。4連続から部屋で5点、街で2点追加。',
+    '데굴데굴 털뭉치|남은 물건|끌어 이동 · 길게 눌러 선|반짝이는 물건을 모아요. 공을 길게 눌러 금색 원이 뜨면 선을 그리고 놓아 질주해요. 다른 곳을 누르면 멈춰요. 스페이스→화살표→스페이스도 가능해요. 단추부터 모아요. 숫자는 더 필요한 개수예요. 연속 네 번째부터 방에서는 5점, 마을에선 2점씩 더 받아요.',
+    'Boule de poils|Objets|Glissez · Maintenez pour tracer|Ramassez les objets brillants. Maintenez la boule jusqu’au cercle doré, tracez et relâchez pour foncer. Touchez ailleurs pour dévier. Ou Espace, flèches, Espace. Commencez par les boutons. Le nombre indique les prises à faire. Dès la 4e prise de suite, bonus de 5 points dans la pièce ou 2 en ville.',
+    'Fusselrolle|Übrig|Ziehen · Halten zum Zeichnen|Glitzerndes sammeln. Ball bis zum Goldring halten, Weg zeichnen und zum Sprint loslassen. Woanders tippen zum Lenken. Oder Leertaste, Pfeile, Leertaste. Starte mit Knöpfen. Die Zahl zeigt, wie viele Dinge noch fehlen. Ab dem vierten Fund in Folge gibt es im Zimmer 5, in der Stadt 2 Extrapunkte.',
+    'Bola de pelo|Objetos|Arrastra · Mantén para trazar|Recoge objetos brillantes. Mantén la bola hasta el aro dorado, traza y suelta para acelerar. Toca otro punto para girar. O espacio, flechas, espacio. Empieza con botones. Los números indican cuántos objetos faltan. Desde el cuarto seguido ganas 5 puntos extra en casa y 2 en la ciudad.',
+    'Bola de pelo|Objetos|Arraste · Segure para traçar|Pegue os itens brilhantes. Segure a bola até o aro dourado, desenhe e solte para disparar. Toque fora para virar. Ou espaço, setas, espaço. Comece pelos botões. Os números indicam quantos objetos faltam. A partir do quarto seguido, ganhe 5 pontos extras em casa e 2 na cidade.',
+    "Cuộn lông mèo|Còn lại|Kéo · Giữ bóng để vẽ|Nhặt đồ lấp lánh. Giữ bóng đến vòng vàng, vẽ rồi thả để lăn nhanh. Chạm nơi khác để đổi hướng. Hoặc cách, mũi tên, cách. Bắt đầu từ cúc áo. Vật sáng lên là cuộn được. Số trên vật cho biết còn thiếu bao nhiêu món. Từ món thứ 4 liên tiếp, mỗi món thêm 5 điểm trong phòng hoặc 2 ở phố đồ chơi.",
+    "Yuvarlanan tüyler|Kalan eşya|Sürükle · Tut ve çiz|Parlayanları topla. Altın halka için topu tut, çizip bırak ve hızlan. Yön için başka yere dokun. Boşluk, oklar, boşluk da olur. Düğmeyle başla. Parlayan eşyalar yapışır. Üzerindeki sayı kaç eşya daha gerektiğini gösterir. Serinin 4. eşyasından itibaren odada her eşya +5, oyuncak sokağında +2 puan verir.",
+    "Bola Bulu Kucing|Sisa benda|Seret · Tahan untuk gambar|Mulai dari kancing. Ambil benda berkilau. Angka menunjukkan sisa benda. Tahan bola hingga ada cincin emas, gambar jalur lalu lepas. Ketuk untuk berbelok. Atau spasi, panah, spasi. Dari benda ke-4 beruntun, bonus tiap benda +5 di kamar atau +2 di jalan.",
+    "貓毛滾滾|剩餘物件|拖動滾 · 長按球畫線|拖著毛球黏閃光物。按住球等金圈出現，畫線鬆手就能沿線快滾，點別處可打斷。也可按空格、方向鍵佈線，再按空格。 首件從紐扣開始，閃光就能粘。物件上的數字表示還差幾件。連粘第 4 件起，房間每件多 5 分，玩具街每件多 2 分。",
+    "Кошачий пух|Осталось|Тяни · Удержи для линии|Начни с пуговиц. Собирай всё, что блестит. Число — сколько ещё нужно. Зажми шар до золотого круга, начерти путь и отпусти. Касание меняет курс. Или пробел, стрелки, пробел. С 4-го подряд бонус за каждый предмет в комнате +5, на улице +2.",
+    "Gomitoli di pelo|Oggetti rimasti|Trascina · Tieni per tracciare|Raccogli gli oggetti luminosi. Tieni la palla fino al cerchio dorato, disegna e rilascia per scattare. Tocca altrove per sterzare. O spazio, frecce, spazio. Inizia dal bottone. Gli oggetti che brillano si attaccano. Il numero dice quanti ne mancano. Dal quarto di fila ogni oggetto dà 5 punti extra nella stanza o 2 nella via dei giocattoli."
   ],
   [
     '最长连粘|同色毛线能隔空牵回来。卷起沙发就进入玩具街。先粘路锥，再追小车和巴士，最后把整栋玩具屋带走！',

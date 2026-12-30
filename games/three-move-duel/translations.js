@@ -163,5 +163,13 @@
     });
     catalog[lang]=messages;
   }
+  const extratwi = {
+    twins: "双局一解|Twin duels|二局一手|쌍둥이 결투|Duel double|Doppelduell|Duelo doble|Duelo duplo|Song đấu kép|İkiz düello|Duel ganda|雙局一解|Двойная дуэль|Doppio duello",
+    both: "同一组三招，应对两路对手。两局都要得分且不受伤。|Use the same three moves for A and B. Hit both without taking damage.|同じ三手で両方に無傷で一撃以上。|같은 세 수로 양쪽 모두 피해 없이 명중하세요.|Trois coups identiques contre A et B. Touchez les deux sans subir de dégâts.|Drei gleiche Züge für A und B. Beide treffen und unverletzt bleiben.|Usa los mismos tres movimientos. Golpea en ambos duelos sin sufrir daño.|Use as mesmas três jogadas. Acerte ambos sem sofrer dano.|Dùng chung ba chiêu. Đánh trúng cả hai mà không bị thương.|İki rakibe aynı üç hamleyle hasar almadan vur.|Gunakan tiga langkah yang sama. Pukul keduanya tanpa terluka.|同一組三招，應對兩路對手。兩局都要得分且不受傷。|Три общих хода. Нанесите урон обоим, не получив ран.|Usa le stesse tre mosse. Colpisci entrambi senza subire danni.",
+  };
+  for(const [key,line] of Object.entries(extratwi)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{catalog[lang][key]=values[i]});
+  }
   window.BooplandI18n.register('bridgeDuel',catalog);
 })();

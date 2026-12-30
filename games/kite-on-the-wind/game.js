@@ -83,7 +83,12 @@
     const n=key==='missed'?offsetText(s.offset):key==='linked'?s.combo:key==='strain'?Math.max(1,Math.ceil(3-s.strain)):g.fork?g.height+' / '+g.fork:g.height;
     say(status,key==='trick'?label(move)+' · '+t('trick'):t(key,{n,move:need?label(need):''}));
     const b=$('trick');
-    b.classList.toggle('lit',F.ready(s));
+    b.classList.toggle('lit',F.ready(s)||F.canTrim(s));
+    if(F.canTrim(s)){
+      say(b.firstElementChild,'↷ '+t('trim'));
+      say(b.lastElementChild,'×1 · '+(seconds-3).toFixed(1)+' s');
+      b.setAttribute('aria-label',t('trim'));b.title=t('trimTip');return;
+    }
     say(b.firstElementChild,s.trick?'✓ '+label(s.trick):label(move));
     say(b.lastElementChild,s.trick?'×'+(s.combo+(s.outcome?0:1)):soon?t('trick')+' !':t('trick')+' · 3 s');
     b.setAttribute('aria-label',t('trick')+' · '+label(move));
@@ -115,7 +120,7 @@
     show($('close'),mode!=='end');
     if(mode==='routes')say($('sheetTitle'),t('map')+' · ★ '+medalTotal()+'/54');
     if(mode==='guide'){
-      for(const key of ['help1','help2','gustTip','help3','tricks','moveTip','forkTip','medals','endlessTip'])p(key);
+      for(const key of ['help1','help2','gustTip','trimTip','help3','tricks','moveTip','forkTip','medals','endlessTip'])p(key);
       action(previous==='playing'?'resume':'close',back,true);
     }else if(mode==='routes'){
       const tiles=node(body,'div',undefined,'tiles');
@@ -259,7 +264,7 @@
   $('pause').onclick=()=>change('paused');
   for(const id of ['guide','choose','routes','hangar','endless'])$(id).onclick=()=>open(id);
   $('close').onclick=back;
-  function trick(){if(playing()){F.stunt(s);panel();KiteSky.draw(s,false);}}
+  function trick(){if(playing()){if(!F.trim(s))F.stunt(s);panel();KiteSky.draw(s,false);}}
   $('trick').onclick=trick;
   controls.forEach((el,i)=>{
     el.addEventListener('pointerdown',e=>{

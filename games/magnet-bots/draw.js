@@ -120,6 +120,10 @@ function MagnetBoard(canvas) {
         circle(0,0,37,null,'#fff9eb',2);
         ctx.rotate(pi/2);stamp(red?'push':'pull',57);
       });
+      if(l.delay){
+        ctx.beginPath();ctx.arc(p.x,p.y,46,-pi/2,-pi/2+pi);
+        stroke('#b98535',4);
+      }
       const {x,y}=badges[i];
       circle(x,y,14,ink,'#fff8e9',2);
       ctx.fillStyle='#fff';ctx.font='bold 19px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
@@ -150,6 +154,11 @@ function MagnetBoard(canvas) {
     if (peek) {
       const trace=peek.trace.map(pos);
       line(trace,'#fffdf0',10);ctx.setLineDash([6,6]);line(trace,peek.failed?'#ba583d':'#3b816d',5);ctx.setLineDash([]);
+      if(l.delay&&peek.i>=0&&trace.length>l.delay){
+        const m=trace[l.delay];
+        circle(m.x,m.y,14,'#fbce78','#805734',2.3);
+        line([{x:m.x,y:m.y-9},{x:m.x,y:m.y},{x:m.x+6,y:m.y+4}],'#5d412f',3)
+      }
       const point=pos(peek.s);
       circle(point.x,point.y,23,'#fff8dfbf',peek.failed?'#ba583d':'#336850',2);
       local(point,0,()=>stamp('bot',41));

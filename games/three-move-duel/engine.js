@@ -152,7 +152,40 @@
     const pick=((seed*7+board.round*11+index+Number(encode(previous)))%group.length);
     return group[pick].script;
   }
-  const api = Object.freeze({ MOVES,RIVALS,STYLES,MAX_ROUNDS,initial,resolveBeat,verdict,planRival,
+  // Two sealed scripts, one response. Each branch works with many responses,
+  // but just one three-beat plan deals damage without taking any on both.
+  const twins = [
+    [-1,2,3,"122","311"],
+    [-1,3,4,"134","412"],
+    [-1,2,3,"131","212"],
+    [-1,0,1,"113","311"],
+    [-1,3,4,"231","414"],
+    [-1,3,4,"131","312"],
+    [-1,3,4,"242","314"],
+    [0,1,2,"211","313"],
+    [0,1,2,"143","211"],
+    [0,1,2,"133","321"],
+    [1,3,5,"123","221"],
+    [1,3,4,"143","311"],
+    [1,3,4,"124","222"],
+    [1,3,5,"113","421"],
+    [1,3,4,"222","331"],
+    [1,3,5,"141","413"],
+    [2,1,3,"131","412"],
+    [2,3,4,"143","311"]
+  ];
+  function challenge(index,draft) {
+    const [ring,player,rival,...seals]=twins[index];
+    const start={...(ring<0?initial():cup(ring)),player,rival};
+    const branches=seals.map(seal=>{
+      const moves=decode(seal);
+      const beat=play(start,draft,moves).at(-1);
+      const board=beat?.board||start;
+      return {moves,board,beat,pass:board.playerHP===3&&board.rivalHP<3};
+    });
+    return {branches,solved:draft.length===3&&branches.every(b=>b.pass)};
+  }
+  const api = Object.freeze({ twins,challenge,MOVES,RIVALS,STYLES,MAX_ROUNDS,initial,resolveBeat,verdict,planRival,
     cup,stars,size,play,variants,scripts,decode,encode });
   if (typeof module==='object' && module.exports) module.exports=api;
   else root.BridgeDuel=api;

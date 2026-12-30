@@ -8,6 +8,11 @@
   const storage = window.BooplandFeed?.storage ?? window.BooplandProgress({
     settings:{marks:[false,true]}, scores:{best:'min'},
     merge(next, other) {
+      if (next.labels && other.labels) {
+        const prior = E.restoreProgress(other.labels, levels, true);
+        next.labels.unlocked = Math.max(next.labels.unlocked, prior.unlocked);
+        next.labels.best = next.labels.best.map((v, i) => prior.best[i] && (!v || v > prior.best[i]) ? prior.best[i] : v);
+      }
       next.unlocked = Math.max(next.unlocked, E.restoreProgress(other, levels).unlocked);
     }
   });
@@ -15,7 +20,12 @@
   try {
     saved = JSON.parse(storage.getItem(storageKey));
   } catch { /* Private browsing and invalid saved data never prevent play. */ }
-  const progress = E.restoreProgress(saved, levels);
+  const journals = [E.restoreProgress(saved, levels), E.restoreProgress(saved?.labels, levels, true)];
+  let labelled = !window.BooplandFeed && saved?.labelled === true;
+  const progress = journals[Number(labelled)];
+  const goal = () => labelled ? E.goal(levels[level],level) : null;
+  const finished = () => E.finished(board, goal());
+  const correct = (b,i) => E.complete(b) && (!labelled || b[0] === goal()[i]);
   let { level, unlocked, best, history, board } = progress;
   if (window.BooplandFeed) { level = window.BooplandFeed.pick(levels.length); unlocked = level + 1; board = E.clone(levels[level].board); }
   let selected = -1, busy = false, thinking = false, hintTarget = -1, showMarks = progress.marks, dialogMode = '';
@@ -23,13 +33,15 @@
   let plannedSolution = [];
 
   function save(setting) {
-    try { storage.setItem(storageKey, JSON.stringify({ version: 2, level, unlocked, best, history, marks: showMarks }), setting); }
+    Object.assign(journals[Number(labelled)], {level,unlocked,best,history,board});
+    const pack = ({level,unlocked,best,history}) => ({version:2,level,unlocked,best,history});
+    try { storage.setItem(storageKey, JSON.stringify({...pack(journals[0]), labels:pack(journals[1]), labelled, marks:showMarks}), setting); }
     catch { /* The current game remains playable without storage. */ }
   }
 
   function setStatus(key, values = {}, error = false) {
     statusKey = key; statusValues = values; isError = error;
-    $('status').textContent = t(key, values);
+    $('status').textContent = t(labelled && (key === 'ready' || key === 'moved' && E.won(board)) ? 'assign' : key, values);
     $('status').parentElement.dataset.error = String(error);
   }
 
@@ -48,29 +60,35 @@
       button.setAttribute('aria-label', bottleLabel(bottle, index));
       button.setAttribute('aria-pressed', String(selected === index));
       button.classList.toggle('selected', selected === index);
-      button.classList.toggle('complete', E.complete(bottle));
+      button.classList.toggle('complete', correct(bottle,index));
       button.classList.toggle('target', selected >= 0 && (hintTarget < 0 || index === hintTarget) && !E.inspect(board, selected, index).reason);
       button.classList.toggle('hint-target', index === hintTarget);
       button.disabled = busy;
-      button.innerHTML = bottleArt(index, bottle) + `<span class="bottle-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}${E.complete(bottle) ? ' ✓' : ''}</span>`;
+      button.innerHTML = bottleArt(index, bottle) + `<span class="bottle-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}${correct(bottle,index) ? ' ✓' : ''}</span>`;
+      const tag = goal()?.[index];
+      if (tag != null) {
+        button.setAttribute('aria-label', bottleLabel(bottle,index) + ' → ' + t('color'+tag));
+        button.lastElementChild.innerHTML = (index+1) + '<svg aria-hidden="true" viewBox="-16 -16 32 32" class="tag"><circle r="15" fill="'+colors[tag]+'" stroke="#604c37"/><path fill="#fff" stroke="#473e30" d="'+window.WaterArt.marks[tag]+'"/></svg>' + (correct(bottle,index) ? '✓' : '');
+      }
       return button;
     }));
     document.body.classList.toggle('marks-off', !showMarks);
     $('marks').setAttribute('aria-pressed', String(showMarks));
     $('moves').textContent = String(history.length);
-    $('sorted').textContent = String(board.filter(E.complete).length);
+    $('sorted').textContent = String(board.filter(correct).length);
     $('color-count').textContent = ` / ${levels[level].colors}`;
     $('best').textContent = best[level] || '—';
     $('level-label').textContent = t('level', { n: String(level + 1).padStart(2, '0') });
+    if (labelled) $('level-label').textContent = '◉ ' + $('level-label').textContent;
     $('levels').setAttribute('aria-label', [t('levels'), $('level-label').textContent].join(', '));
     $('color-dots').replaceChildren(...colors.slice(0, levels[level].colors).map((color, index) => {
       const dot = document.createElement('span');
-      const done = board.some(bottle => E.complete(bottle) && bottle[0] === index);
+      const done = board.some((bottle,i) => correct(bottle,i) && bottle[0] === index);
       dot.className = `color-dot${done ? ' done' : ''}`; dot.style.backgroundColor = color; dot.textContent = done ? '✓' : '';
       return dot;
     }));
     $('undo').disabled = busy || !history.length;
-    $('hint').disabled = busy || thinking || E.won(board);
+    $('hint').disabled = busy || thinking || finished();
     $('restart').disabled = busy;
     $('levels').disabled = busy;
     for (const id of ['undo', 'hint', 'restart']) { $(id).setAttribute('aria-label', t(id)); $(id).title = t(id); }
@@ -115,7 +133,7 @@
 
   function undo() {
     if (busy || !history.length) return;
-    cancelHint(); history.pop(); board = E.replay(levels[level].board, history); selected = -1; plannedSolution = [];
+    cancelHint(); history.pop(); board = E.replay(levels[level].board, history, goal()); selected = -1; plannedSolution = [];
     setStatus('undone'); save(); render();
   }
 
@@ -150,7 +168,7 @@
   }
 
   async function selectBottle(index) {
-    if (busy || $('dialog').open || E.won(board)) return;
+    if (busy || $('dialog').open || finished()) return;
     cancelHint();
     if (selected === index) { selected = -1; setStatus('ready'); render(); return; }
     if (selected < 0) {
@@ -166,7 +184,7 @@
     board = result.board; history.push([source, index]); busy = false;
     if (plannedSolution[0]?.[0] === source && plannedSolution[0]?.[1] === index) plannedSolution.shift();
     else plannedSolution = [];
-    if (E.won(board)) {
+    if (finished()) {
       best[level] = Math.min(best[level] || Infinity, history.length); unlocked = Math.min(levels.length, Math.max(unlocked, level + 2));
       setStatus('winTitle'); save(); render(); showDialog('win');
     } else {
@@ -176,14 +194,15 @@
   }
 
   function requestHint() {
-    if (busy || thinking || E.won(board)) return;
+    if (busy || thinking || finished()) return;
     cancelHint(); selected = -1;
     const token = hintToken;
     const show = move => {
       thinking = false; selected = move[0]; hintTarget = move[1];
       setStatus('hintMessage', { from: move[0] + 1, to: move[1] + 1 }); render();
     };
-    if (!history.length) plannedSolution = levels[level].solution.map(move => move.slice());
+    if (labelled && E.won(board)) plannedSolution = E.align(board, goal());
+    else if (!history.length) plannedSolution = levels[level].solution.map(move => move.slice());
     if (plannedSolution.length) { show(plannedSolution[0]); return; }
     thinking = true; setStatus('finding'); render();
     const solver = E.createSolver(board);
@@ -233,7 +252,15 @@
       action('keep', closeDialog);
       action(level < levels.length - 1 ? 'next' : 'levels', () => level < levels.length - 1 ? loadLevel(level + 1) : showDialog('levels'), true);
     } else if (mode === 'levels') {
+      action(labelled ? 'standard' : 'labels', () => {
+        cancelHint(); save(); labelled = !labelled;
+        ({level,unlocked,best,history,board} = journals[Number(labelled)]);
+        selected = -1; plannedSolution = [];
+        setStatus(finished() ? 'winTitle' : 'ready'); closeDialog(); save(); render();
+      }, true);
       $('dialog-title').textContent = t('levels'); paragraph('levelsCopy');
+      paragraph('assign');
+      if (labelled) $('dialog-title').textContent = t('labels');
       levels.forEach((_, index) => {
         const button = document.createElement('button'); button.className = `level-choice${best[index] ? ' solved' : ''}${index === level ? ' current' : ''}`;
         button.disabled = index >= unlocked;
@@ -260,7 +287,7 @@
   $('dialog').addEventListener('close', () => { dialogMode = ''; });
   document.addEventListener('keydown', event => {
     if ($('dialog').open || busy || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (event.key === 'Escape') { cancelHint(); selected = -1; setStatus(E.won(board) ? 'winTitle' : 'ready'); render(); }
+    if (event.key === 'Escape') { cancelHint(); selected = -1; setStatus(finished() ? 'winTitle' : 'ready'); render(); }
     if (event.key.toLowerCase() === 'u') { event.preventDefault(); if (!event.repeat) undo(); }
     const index = Number(document.activeElement?.dataset?.bottle);
     if (Number.isInteger(index) && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) {
@@ -286,8 +313,8 @@
     }
   });
   if (window.ResizeObserver) new ResizeObserver(fitBoard).observe($('board-slot'));
-  if (E.won(board)) setStatus('winTitle');
+  if (finished()) setStatus('winTitle');
   save();
   render();
-  if (E.won(board)) showDialog('win');
+  if (finished()) showDialog('win');
 })();

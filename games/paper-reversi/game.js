@@ -6,7 +6,7 @@
   const color=p=>t(p===1?'dark':'light');
   const signed=n=>n>0?'+'+n:String(n);
   const key='paper-reversi:v1';
-  const modes=['solo','local','lesson','tour'];
+  const modes=['solo','local','lesson','tour','few'];
   const sheet=$('sheet'), guide=$('guide'), board=$('board');
   let data, opt, line, states, review, preview, report, scan, modal, notice;
   let cursor=19, timer, job=0, worker, temporary=false;
@@ -70,6 +70,10 @@
       fallback();
     }
   }
+  const versus=()=>data.mode==='solo'||data.mode==='few';
+  const settings=()=>data.mode==='few'?data.few:data;
+  const levelName=level=>t(data.mode==='few'&&level==='greedy'?'fewGreedy':level);
+  const balance=value=>signed(opt.key==='few'?-value:value);
   const current=()=>review?review.states[review.at]:states.at(-1);
   const outcome=()=>B.finished(opt,states);
   const cpu=()=>!review&&outcome()===null&&opt.side&&current().turn!==opt.side;
@@ -185,11 +189,12 @@
     if(m.corner) parts.push(t('stable'));
     if(m.gift!=null) parts.push(t('gift',{p:coord(m.gift)}));
     if(!m.end) parts.push(m.pass?t('again'):t('replies',{n:m.replies}));
-    if(m.exact) parts.push(t('exact',{n:signed(m.value)}));
+    if(m.exact) parts.push(t('exact',{n:balance(m.value)}));
     return parts.join(' · ');
   }
   function compare({actual:a,best:b}){
-    if(a.exact) return t('diff',{a:coord(a.square),b:coord(b.square),x:signed(a.value),y:signed(b.value)});
+    if(a.exact) return t('diff',{a:coord(a.square),b:coord(b.square),x:balance(a.value),y:balance(b.value)});
+    if(opt.key==='few') return t('alternative',{a:coord(a.square),b:coord(b.square)});
     if(a.gift!=null && b.gift==null) return t('risk',{a:coord(a.square),b:coord(b.square),p:coord(a.gift)});
     if(b.corner&&!a.corner) return t('secure',{a:coord(a.square),b:coord(b.square)});
     if(a.replies>b.replies) return t('restrict',{a:coord(a.square),b:coord(b.square),x:a.replies,y:b.replies});
@@ -202,7 +207,7 @@
     let title,detail,tip;
     if(!s.turn){
       const margin=R.margin(s.board,1);
-      title=!margin?t('draw'):t('victory',{c:color(Math.sign(margin))});
+      title=!margin?t('draw'):t('victory',{c:color(Math.sign(margin)*(s.few?-1:1))});
       detail=t('ending',{n:R.empties(s.board)});
     }else{
       title=t(cpu()?'thinkingFor':'turn',{c:color(s.turn)});
@@ -217,7 +222,7 @@
         tip=opt.goal?explain(m)+' · '+t(result?'why_'+opt.name:'task_'+opt.name):t(result?'why_'+opt.name:'replayTip');
       }else if(ended&&tour){
         tip=result?t(data.stage===3?'champion':'advance'):t('replayTip');
-      }else if(ended && opt.side && R.margin(s.board,opt.side)>0) title=t('win');
+      }else if(ended && opt.side && result) title=t('win');
       if(!ended&&!cpu()&&!lesson&&!tour&&s.moves.some(m=>[0,7,56,63].includes(m.square))) tip=t('take');
     }else{
       if(report) tip=compare(report);
@@ -226,6 +231,7 @@
       else tip=t('sandbox');
       if(!report&&review.base==null&&review.at<line.length) detail+= ' · → '+coord(line[review.at]);
     }
+    if(s.few&&!review&&s.turn) tip=t('fewGoal');
     if(preview){
       if(preview.loading) tip=t('scanning');
       else {
@@ -279,7 +285,7 @@
       el.classList.toggle('latest',last===i);
       el.classList.toggle('selected',chosen?.square===i);
       el.classList.toggle('marked',!!chosen?.flips.includes(i));
-      el.classList.toggle('danger',report?.actual.square===i||chosen?.gift===i);
+      el.classList.toggle('danger',report?.actual.square===i||!s.few&&chosen?.gift===i);
       const disc=el.firstElementChild;
       disc.className='stone'+(side===1?' dark':side===-1?' light':'');
       if(move&&(move.square===i||move.flips.includes(i))){
@@ -308,16 +314,17 @@
     data.mode=mode; load();
   });
   function paintTools(result){
-    const {mode,level,side,stage,lesson}=data;
+    const {mode,stage,lesson}=data;
+    const {level,side}=settings();
     const tools=$('tools'), focus=tools.contains(document.activeElement)?document.activeElement.id:null;
     const ended=result!==null;
     const add=(id,action,disabled=false,label=t(id))=>button(tools,id,label,action,disabled);
     $('settings').hidden=!!review||mode==='local';
     $('modes').hidden=!!review;
     $('timeline').hidden=!review;
-    $('side').hidden=mode!=='solo';
+    $('side').hidden=!versus();
     $('side').textContent=t('you')+' · '+color(side)+' ⇄';
-    $('select').textContent=(mode==='solo'?t('difficulty')+' · '+t(level):
+    $('select').textContent=(versus()?t('difficulty')+' · '+levelName(level):
       mode==='local'?'':((mode==='tour'?stage:lesson)+1)+' / '+(mode==='tour'?4:12)+'   '+t(opt.name))+'  ▾';
     for(const id of modes){
       $(id).textContent=t(id);
@@ -371,7 +378,8 @@
     $('sheetTitle').textContent=t(type==='list'?mode:type);
     if(type==='difficulty'){
       B.levels.forEach((l,i)=>{
-        option(l,(data.level===l?'✓ ':'')+t(l)+' · '+t('desc'+i),()=>{data.level=l;load();});
+        const desc=mode==='few'&&l==='greedy'?'fewDesc':'desc'+i;
+        option(l,(settings().level===l?'✓ ':'')+levelName(l)+' · '+t(desc),()=>{settings().level=l;load();});
       });
     }else if(type==='list'){
       const tour=mode==='tour', arr=tour?B.tour:B.lessons;
@@ -396,14 +404,14 @@
       option('resume',t('resume'),()=>{});
     }else{
       text(t('confirm'));
-      option('confirm',t(type),()=>{if(type==='swap') data.side*=-1;restart();});
+      option('confirm',t(type),()=>{if(type==='swap') settings().side*=-1;restart();});
       option('keep',t('cancel'),()=>{});
     }
     if(!sheet.open) sheet.showModal();
     sheet.scrollTop=0;
   }
-  $('select').onclick=()=>show(data.mode==='solo'?'difficulty':'list');
-  $('side').onclick=()=>{if(line.length&&outcome()===null) show('swap'); else {data.side*=-1;restart();}};
+  $('select').onclick=()=>show(versus()?'difficulty':'list');
+  $('side').onclick=()=>{if(line.length&&outcome()===null) show('swap'); else {settings().side*=-1;restart();}};
   $('prev').onclick=()=>jump(review.at-1);
   $('next').onclick=()=>jump(review.at+1);
   $('scrub').oninput=e=>jump(Number(e.target.value));

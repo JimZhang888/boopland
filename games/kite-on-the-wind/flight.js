@@ -72,7 +72,7 @@ const KiteFlight = (() => {
     const section=practice??0, leg=list[section], altitude=leg.launch;
     return {section,practice,level,rig,seed,leg,altitude,peak:altitude,speed:0,tension:.5,
       precision:[],strain:0,elapsed:0,legTime:0,passed:0,notice:'',noticeTime:0,outcome:null,
-      trick:'',spin:0,combo:0,chain:0,points:0,misses:0,gold:0,log:[],offset:0,action:0};
+      trimUsed:false,trick:'',spin:0,combo:0,chain:0,points:0,misses:0,gold:0,log:[],offset:0,action:0};
   }
   function next(s){
     if(s.practice!==null)return null;
@@ -89,6 +89,20 @@ const KiteFlight = (() => {
   const attitude=s=>s.tension>=.58?'rise':s.tension<=.42?'dive':'roll';
   const ready=s=>!s.trick&&remaining(s)<=3.00001&&(!s.leg.need||attitude(s)===s.leg.need);
   function notify(s,key,time=1.6){s.notice=key;s.noticeTime=time;}
+  // A single crosswind turn bleeds momentum. Keep some of the line load
+  // and all accumulated strain, so a held reel can still snap the line.
+  function canTrim(s){
+    return !s.outcome&&!s.trimUsed&&remaining(s)>3.00001&&
+      (Math.abs(s.speed)>=1.2||s.tension>.85||s.tension<.24);
+  }
+  function trim(s){
+    if(!canTrim(s))return false;
+    s.tension=.5+(s.tension-.5)*.18;
+    s.speed*=.12;
+    s.trimUsed=true;
+    notify(s,'trim',.9);
+    return true;
+  }
   function stunt(s){
     if(s.outcome||s.trick)return;
     if(!ready(s)){notify(s,remaining(s)>3?'early':'adjust',.85);return;}
@@ -160,7 +174,7 @@ const KiteFlight = (() => {
       s.section++;
       notify(s,gold?'gold':s.combo?'linked':'cleared');
     }
-    s.trick='';s.spin=0;s.legTime=0;
+    s.trick='';s.spin=0;s.legTime=0;s.trimUsed=false;
   }
   function score(s){
     return Math.round(s.precision.reduce((a,b)=>a+b,0)/Math.max(1,s.precision.length));
@@ -170,5 +184,5 @@ const KiteFlight = (() => {
     if(s.level===0||s.practice!==null)return score(s)>=85?3:score(s)>=55?2:1;
     return score(s)>=75&&!s.misses&&s.chain===s.passed?3:score(s)>=50?2:1;
   }
-  return Object.freeze({courses,routes,rigs,wind,launch,advance,stepSize,stunt,next,forecast,attitude,remaining,ready,coast,score,stars});
+  return Object.freeze({courses,routes,rigs,wind,launch,advance,stepSize,stunt,trim,canTrim,next,forecast,attitude,remaining,ready,coast,score,stars});
 })();

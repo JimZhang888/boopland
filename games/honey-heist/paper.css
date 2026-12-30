@@ -31,8 +31,8 @@ h1 {font-size:clamp(22px,3.6vh,32px);letter-spacing:.04em;gap:.4em;position:abso
 h1 svg {width:1.1em;height:1.1em;stroke:#956134;stroke-width:1.4}
 #field,aside,dialog {background:var(--paper);border:1px solid #d7c8ac;box-shadow:0 4px 10px #9a795215;border-radius:22px 18px 21px 16px;min-height:0;min-width:0}
 #field {grid-column:1;grid-row:2;display:grid;grid-template-rows:minmax(0,1fr) auto;position:relative;background:radial-gradient(ellipse at 68% 29%,#fffdf5,#fdf5e3)}
-#play {min-height:0;min-width:0;display:grid;place-items:center}
-#map {display:block;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+#play {min-height:0;min-width:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}
+#map {display:block;max-width:100%;max-height:100%;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
 .key {justify-content:center;gap:10%;margin:0 5%;height:clamp(42px,6.6vh,64px);border-top:1px dashed var(--line);font-size:15px}
 .key span {gap:5px;font-weight:600;color:#426667;white-space:nowrap}
 .key span+span {color:#9d5523}

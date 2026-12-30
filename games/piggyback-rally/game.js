@@ -58,7 +58,8 @@
   const game=$('track'), scene=Track.scene(game);
   const sheet=document.querySelector('dialog'), content=$('content');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  const courses=Rally.tour.concat(Rally.encore);
+  const firstTunnel=Rally.tour.length+Rally.encore.length;
+  const courses=Rally.tour.concat(Rally.encore,Rally.tunnels);
   const total=Rally.tour.length;
   const key='boopland:piggyback-rally:v1';
   const validIndex=i=>Number.isInteger(i)&&i>=0&&i<courses.length;
@@ -72,7 +73,7 @@
     if(validIndex(data.index))index=data.index;
     speed=[1,1.5,2].includes(data.speed)?data.speed:1;
     sound=data.sound!==false;
-    if(Array.isArray(data.bag)) bag=Array.from(new Set(data.bag.filter(i=>validIndex(i)&&i>=total)));
+    if(Array.isArray(data.bag)) bag=Array.from(new Set(data.bag.filter(i=>validIndex(i)&&i>=total&&i<firstTunnel)));
     courses.forEach((cfg,i)=>{
       const r=Rally.decode(cfg), current=data.saved?.[i], record=data.medals?.[i];
       if(Rally.valid(r,current))saved[i]=current;
@@ -96,8 +97,8 @@
   }
   const countWins=()=>Rally.tour.filter((_,i)=>medals[i]).length;
   const countGold=()=>Rally.tour.filter((_,i)=>gold(i)).length;
-  const cup=i=>t(i<total?'cup'+Math.floor(i/6):'extra');
-  const num=i=>String(1+(i<total?i:i-total)).padStart(2,'0');
+  const cup=i=>t(i<total?'cup'+Math.floor(i/6):i>=firstTunnel?'subway':'extra');
+  const num=i=>String(1+(i<total?i:i>=firstTunnel?total+i-firstTunnel:i-total)).padStart(2,'0');
 
   let audio;
   function pop(kind) {
@@ -107,7 +108,7 @@
       if(audio.state==='suspended')audio.resume().catch(()=>{});
       const osc=audio.createOscillator(), env=audio.createGain(), at=audio.currentTime;
       const [a,b,d]=({take:[285,610,.1], land:[216,104,.12], ride:[490,740,.17], spring:[180,930,.23],
-        mud:[170,58,.17], gate:[380,119,.14], win:[620,1120,.31]})[kind];
+        tunnel:[390,185,.18], mud:[170,58,.17], gate:[380,119,.14], win:[620,1120,.31]})[kind];
       osc.frequency.setValueAtTime(a,at); osc.frequency.exponentialRampToValueAtTime(b,at+d);
       env.gain.setValueAtTime(.0001,at); env.gain.linearRampToValueAtTime(.085,at+.012);
       env.gain.exponentialRampToValueAtTime(.0001,at+d);
@@ -196,6 +197,7 @@
     openRace(i,true);
   }
   function next() {
+    if(index>=firstTunnel)return index+1===courses.length?dialog('tour'):openRace(index+1);
     if(index>=total)return shuffle();
     if(index===total-1)return dialog('tour');
     openRace(index+1);
@@ -307,7 +309,7 @@
         story.className='good';
         story.textContent=best?describe(e):t('goldGoal',{n:wins[0].score});
         actions.append(button(t('replay'),()=>review(route,0,true)),button(t('retry'),retry),
-          button(t(index>=total?'again':index===total-1?'tour':'next'),next,'raised primary'));
+          button(t(index>=total&&index<firstTunnel?'again':index===total-1||index===courses.length-1?'tour':'next'),next,'raised primary'));
       }else{
         const delta=Rally.locate(current,rank[0])-Rally.locate(current,0);
         const advice=Rally.advice(wins,line);
@@ -375,9 +377,13 @@
       const row=ui('div','stat');
       row.append(svg('cup'),t('solved')+' '+countWins()+' / '+total,svg('medal'),countGold()+' / '+total);
       content.append(row,block('shuffle',shuffle,true));
-      for(let start=0;start<total;start+=6) {
+      const blocks = [firstTunnel,firstTunnel+6];
+      for(let i=0;i<total;i+=6)blocks.push(i);
+      for(const start of blocks) {
         const grid=ui('div','grid');
-        content.append(ui('h3','cupName',cup(start)),grid);
+        if(start!==firstTunnel+6)content.append(ui('h3','cupName',cup(start)));
+        grid.dataset.start=start;
+        content.append(grid);
         for(let i=start;i<start+6;i++){
           const medal=medals[i];
           const status=medal?(gold(i)?'gold':'won'):'';

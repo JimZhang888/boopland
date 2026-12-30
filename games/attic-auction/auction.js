@@ -130,14 +130,20 @@ const Auction = (() => {
     s.phase = 'reveal';
     s.turn = null;
   }
+  function canJump(s){
+    return s.phase==='bid' && s.active[0] && s.turn===0 && !s.events.some(e=>e.jump) &&
+      nextPrice(s)+step<=s.funds[0];
+  }
   function act(s, actor, action) {
     if (s.phase !== 'bid' || s.turn !== actor || !s.active[actor] || s.leader === actor) return false;
-    if (action === 'raise') {
-      const price = nextPrice(s);
+    const jump=action==='jump';
+    if (jump && (actor!==0 || !canJump(s)))return false;
+    if (action === 'raise' || jump) {
+      const price = nextPrice(s)+(jump?step:0);
       if (price > s.funds[actor]) return false;
       s.leader = actor;
       s.price = price;
-      s.events.push({ actor, price });
+      s.events.push(jump?{actor,price,jump:true}:{actor,price});
     } else if (action === 'pass') {
       s.active[actor] = false;
       s.events.push({ actor, price: null });
@@ -194,7 +200,12 @@ const Auction = (() => {
   // A compact save is a transcript. No financial, score or opponent fields are trusted.
   function pack(s) {
     return {day:s.day,code:s.code,contract:s.contract,phase:s.phase,
-      moves:[...s.sales,...(['inspect','bid'].includes(s.phase)?[s]:[])].map(r=>[r.estimate,r.events.length,r.events.findIndex(e=>e.actor===0 && e.price===null)])};
+      moves:[...s.sales,...(['inspect','bid'].includes(s.phase)?[s]:[])].map(r=>{
+        const move=[r.estimate,r.events.length,r.events.findIndex(e=>e.actor===0&&e.price===null)];
+        const jump=r.events.findIndex(e=>e.jump);
+        if(jump>=0)move.push(jump);
+        return move;
+      })};
   }
   function restore(data) {
     const integer=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
@@ -203,8 +214,9 @@ const Auction = (() => {
     const s=create(data.day,data.code);
     s.contract=data.contract;
     for(const [i,m] of data.moves.entries()){
-      if(!Array.isArray(m)||m.length!==3||!integer(m[1],100)||!Number.isInteger(m[2])||!integer(m[2]+1,m[1])||s.phase!=='inspect')return null;
-      const [estimate,count,passed]=m;
+      if(!Array.isArray(m)||![3,4].includes(m.length)||!integer(m[1],100)||!Number.isInteger(m[2])||!integer(m[2]+1,m[1])||s.phase!=='inspect')return null;
+      const [estimate,count,passed,jump]=m;
+      if(m.length===4&&!integer(jump,count-1))return null;
       if(estimate!==null&&!options(s).includes(estimate))return null;
       s.estimate=estimate;
       const last=i===data.moves.length-1;
@@ -212,7 +224,7 @@ const Auction = (() => {
       for(let j=0;j<count;j++){
         if(s.phase!=='bid')return null;
         if(s.turn)computer(s);
-        else if(!act(s,0,j===passed?'pass':'raise'))return null;
+        else if(!act(s,0,j===passed?'pass':j===jump?'jump':'raise'))return null;
       }
       if(!last||data.phase==='summary')next(s);
     }
@@ -235,5 +247,5 @@ const Auction = (() => {
     return session?{session,records}:null;
   }
   return {lots,catalogue,days,initialFunds,step,valueOf,fresh,create,current,verified,options,start,nextPrice,restoreTour,
-    act,computer,next,ledger,interest,limit,range,winningBid,contract,pack,restore};
+    canJump,act,computer,next,ledger,interest,limit,range,winningBid,contract,pack,restore};
 })();

@@ -110,9 +110,20 @@ const Orchard = (() => {
     return [...matches];
   }
   const closed=p=>p.length>3 && p.indexOf(p.at(-1))<p.length-1;
+  // Grid Y increases downward. A counterclockwise circuit lifts fruit
+  // from the bottom. Ignore the stem before the player closes the loop.
+  function gravity(path,n){
+    if(!closed(path))return 1;
+    let area=0;
+    for(let i=path.indexOf(path.at(-1));i<path.length-1;i++){
+      const a=path[i],b=path[i+1];
+      area+=a%n*Math.floor(b/n)-b%n*Math.floor(a/n);
+    }
+    return area<0?-1:1;
+  }
   function harvest(s,path) {
     const {n,board:b}=s;
-    const loop=closed(path),color=b[path[0]];
+    const loop=closed(path),color=b[path[0]],g=gravity(path,n);
     let take=loop?b.flatMap((v,i)=>v===color?[i]:[]):path.slice();
     if(loop) s.counts[LOOP]++;
     s.moves--;
@@ -126,14 +137,14 @@ const Orchard = (() => {
       s.score+=points;
       const drop=[];
       for(let x=0;x<n;x++){
-        let dest=(n-1)*n+x;
-        for(let src=dest;src>=0;src-=n) if(b[src]!==-1){
+        let dest=g===1?(n-1)*n+x:x;
+        for(let src=dest;src>=0&&src<n*n;src-=g*n) if(b[src]!==-1){
           drop[dest]=(dest-src)/n;
           b[dest]=b[src];
-          dest-=n;
+          dest-=g*n;
         }
-        const depth=1+Math.floor(dest/n);
-        for(;dest>=0;dest-=n){
+        const depth=g===1?1+Math.floor(dest/n):Math.floor(dest/n)-n;
+        for(;dest>=0&&dest<n*n;dest-=g*n){
           drop[dest]=depth;
           b[dest]=Math.floor(random(s)*s.k);
         }
@@ -144,7 +155,7 @@ const Orchard = (() => {
     if(!over(s)&&!possible(s)) waves.at(-1).rescue=bloom(s);
     return waves;
   }
-  return {orders,create,harvest,near,won,over,left,suggest,bloom,closed,possible};
+  return {gravity,orders,create,harvest,near,won,over,left,suggest,bloom,closed,possible};
 })();
 if(typeof module !== "undefined") module.exports=Orchard;
 

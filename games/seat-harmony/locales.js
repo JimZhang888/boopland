@@ -722,6 +722,17 @@ if (globalThis.BooplandFeed) {
     };
   }
 }
+  const extrapai = {
+    pair: "同行|Pair|ペア|짝|Duo|Paar|Dúo|Dupla|Cặp|İkili|Duo|同行|Пара|Duo",
+    pairPick: "再点一位已就座的伙伴|Pick a second seated guest|座っている相手を選択|앉은 짝을 고르세요|Choisissez une autre personne assise|Zweite sitzende Person wählen|Elige otra persona sentada|Escolha outra pessoa sentada|Chọn bạn đã ngồi|Oturan birini daha seç|Pilih teman yang sudah duduk|再點一位已就座的夥伴|Выберите второго сидящего|Scegli un altro ospite seduto",
+    pairPlace: "点虚线座，角标是{name}的新座号 · 2 步|Tap a dashed seat. Tag = {name}’s seat · 2 moves|点線を選ぶ。数字は{name}の席 · 2手|점선 좌석 선택. 숫자는 {name} 자리 · 2수|Siège en pointillé, numéro pour {name} · 2 coups|Gestrichelten Platz wählen. Zahl für {name} · 2 Züge|Elige una línea discontinua. Número de {name} · 2 pasos|Escolha o tracejado. Número de {name} · 2 passos|Chọn ghế nét đứt. Số ghế của {name} · 2 bước|Kesik çizgili koltuğu seç. Numara {name} için · 2 hamle|Pilih garis putus. Angka untuk {name} · 2 langkah|點虛線座，角標是{name}的新座號 · 2 步|Пунктир — ваш выбор. Номер для {name} · 2 хода|Scegli il tratteggio. Numero per {name} · 2 mosse",
+    pairHelp: "两人坐好后可选同行，一起平移，算两步。|Pair two seated guests to move them together for two moves.|着席した2人をペアで平行移動。2手分。|앉은 두 명을 짝지어 함께 옮기면 두 수예요.|Déplacez deux personnes assises en duo, pour deux coups.|Ein sitzendes Paar gemeinsam verschieben kostet zwei Züge.|Traslada a dos personas sentadas en dos pasos.|Mova uma dupla sentada por dois passos.|Dời hai bạn đã ngồi cùng lúc, tốn hai bước.|İki oturan kişiyi birlikte taşımak iki hamledir.|Geser dua orang yang duduk sekaligus, dua langkah.|兩人坐好後可選同行，一起平移，算兩步。|Сдвиньте пару сидящих гостей вместе за два хода.|Sposta due ospiti seduti insieme in due mosse.",
+    pairBlocked: "两人的相对位置要保持不变|Keep the pair in the same formation|二人の位置関係を維持|두 자리의 간격과 방향을 유지하세요|Gardez la position relative|Anordnung beibehalten|Conserva las posiciones relativas|Mantenha as posições relativas|Giữ nguyên vị trí tương đối|Göreli konumları koru|Jaga posisi relatif|兩人的相對位置要保持不變|Сохраните взаимное расположение|Mantieni le posizioni relative",
+  };
+  for(const [key,line] of Object.entries(extrapai)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{dictionaries[lang][key]=values[i]});
+  }
   if(typeof module === 'object' && module.exports) module.exports=dictionaries;
   else { root.SeatHarmonyLocales=dictionaries; root.BooplandI18n.register('seat-harmony',dictionaries); }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

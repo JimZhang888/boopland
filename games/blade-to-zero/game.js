@@ -7,6 +7,8 @@
   const $ = id => document.getElementById(id);
   const t = (key, values) => BooplandI18n.t('blade-to-zero.'+key, values);
   const B = Blades, N = Stages.length/2, saveKey = 'boopland:blade-to-zero:v1';
+  const all=Stages.concat(SealedStages);
+  const bookLength=i=>i>=2*N?SealedStages.length:N;
   const board = $('board'), modal = document.querySelector('dialog');
   const art = ['chest','sprout','cap','bat','cub','beetle'];
   const icons = {
@@ -43,16 +45,16 @@
     disk=JSON.parse(store.getItem(saveKey)) || {};
     muted=disk.muted===true;
   } catch { disk={}; volatile=!store; }
-  const scores=Stages.map((_,i)=>Number.isInteger(disk.scores?.[i])?disk.scores[i]&7:0);
-  const games=Stages.map((_,i)=>{
+  const scores=all.map((_,i)=>Number.isInteger(disk.scores?.[i])?disk.scores[i]&7:0);
+  const games=all.map((_,i)=>{
     const g=disk.games?.[i];
     return {actions:Array.isArray(g?.actions)?g.actions.slice(0,26):[],assisted:g?.assisted===true};
   });
-  const valid=i=>Number.isInteger(i)&&i>=0&&i<Stages.length;
+  const valid=i=>Number.isInteger(i)&&i>=0&&i<all.length;
   let id=window.BooplandFeed?.pick(N) ?? (valid(disk.id)?disk.id:0);
   let b,game,states,s,tiles,hero,trail,dead,advice,message,overlay,book,winTimer,context;
-  const mode=i=>i<N?'story':'extra';
-  const level=i=>t(mode(i))+' '+String(i%N+1).padStart(2,'0')+' / '+N;
+  const mode=i=>i<N?'story':i<2*N?'extra':'seal';
+  const level=i=>t(mode(i))+' '+String(i%N+1).padStart(2,'0')+' / '+bookLength(i);
   const finished=()=>B.won(s);
   function save(setting) {
     try {
@@ -101,7 +103,7 @@
   }
   function load(i){
     clearTimeout(winTimer); shut();
-    id=i; b=B.board(Stages[id]); game=games[id];
+    id=i; b=B.board(all[id]); game=games[id];
     states=B.replay(b,game.actions);game.actions.length=states.length-1;
     board.replaceChildren();
     board.style.setProperty('--ratio',b.w/b.h);board.style.setProperty('--w',b.w);
@@ -111,6 +113,7 @@
         el.dataset.i=index;
         el.onclick=()=>play(index);
         if(v!=='s'){
+          if(b.seals.includes(index))el.append(elem('span','seal','0'));
           el.append(image(b.mate[index]!=null?'dragon':art[b.cost[index]]),elem('b','',b.cost[index]||'0'));
         }
       }
@@ -166,6 +169,7 @@
     }
     if(!B.moves(b,s).length){
       if(s.must!=null)return 'pairFail';
+      if(b.adjacent[s.pos].some(i=>B.reason(b,s,i)==='sealRule'))return 'sealRule';
       return b.adjacent[s.pos].some(i=>!(s.used&(1<<i)))?'short':'corner';
     }
     if(B.divided(b,s))return 'split';
@@ -213,7 +217,7 @@
       for(const child of el.children)child.hidden=past;
       el.tabIndex=live?0:-1;
       const info=here?t('hero'):past?t('used'):i===b.chest?t('chest'):t(pair?'dragon':'enemy',{n:b.cost[i]});
-      label(el,info+' · '+(Math.floor(i/b.w)+1)+', '+(i%b.w+1)+(live?' ✓':''));
+      label(el,info+(b.seals.includes(i)&&!past?' · '+t('sealRule'):'')+' · '+(Math.floor(i/b.w)+1)+', '+(i%b.w+1)+(live?' ✓':''));
     });
     path();
     $('undo').disabled=$('rewind').disabled=states.length===1;
@@ -237,6 +241,7 @@
     } else if(advice){
       ({key,values,headline}=advice);
     } else if(s.must!=null)key='pair';
+    else if(!game.actions.length && b.seals.length)key='sealRule';
     else if(!game.actions.length && id>=N)key='expert';
     else if(!game.actions.length)key=b.chest>=0?'chestRule':b.links.length?'pairRule':b.exchange?'swapRule':'intro';
     else if(game.actions.at(-1)===B.SWAP)key='swapped';
@@ -317,7 +322,7 @@
   }
   function open(key){
     overlay=key;
-    if(key==='levels')book=id>=N?1:0;
+    if(key==='levels')book=Math.floor(id/N);
     drawSheet();
     if(!modal.open)modal.showModal();
     if(key==='levels')scrollToLevel();
@@ -339,17 +344,18 @@
     const status=window.BooplandFeed?.saveNote || (volatile?t('temporary'):'');
     if(key==='levels'){
       const tabs=elem('div','tabs');
-      for(let n=0;n<2;n++){
+      for(let n=0;n<3;n++){
         const done=scores.slice(n*N,(n+1)*N).filter(Boolean).length;
-        tabs.append(button(t(mode(n*N))+'  '+done+'/'+N,()=>{
+        tabs.append(button(t(mode(n*N))+'  '+done+'/'+bookLength(n*N),()=>{
           book=n;drawSheet();scrollToLevel();
         },'tab'+(n===book?' active':'')));
       }
       sheet.append(elem('small','',t('legend')));
+      if(book===2)sheet.append(elem('small','',t('sealRule')));
       if(book)sheet.append(elem('small','',t('expert')));
-      for(let n=0;n<5;n++){
+      for(let n=0;n<bookLength(book*N)/12;n++){
         const list=elem('div','list');
-        sheet.append(elem('h3','',t('part'+n)),list);
+        sheet.append(elem('h3','',t(book===2?'seal':'part'+n)),list);
         for(let k=0;k<12;k++){
           const i=book*N+n*12+k,score=scores[i];
           const el=button(i%N+1,()=>i===id?shut():load(i),
@@ -364,7 +370,7 @@
       if(status)sheet.append(elem('small','',status));
       bottom.append(tabs);
     } else if(key==='help'){
-      for(const [art,key] of [['hero','moveRule'],['sword','swordRule'],['swap','swapRule'],['dragon','pairRule'],['chest','chestRule'],['rewind','rewindRule']]){
+      for(const [art,key] of [['hero','moveRule'],['sword','swordRule'],['sword','sealRule'],['swap','swapRule'],['dragon','pairRule'],['chest','chestRule'],['rewind','rewindRule']]){
         const box=elem('div','rule');
         if(icons[art])box.innerHTML=icon(art);
         else box.append(image(art));
@@ -377,8 +383,11 @@
       if(status)sheet.append(elem('small','',status));
       action('levels',()=>open('levels'));action('resume',shut,true);
     } else if(key==='win'){
-      const got=B.treasure(b,s), end=(id+1)%N===0;
-      const done=scores.slice(id<N?0:N,id<N?N:N*2).filter(Boolean).length;
+      const size=bookLength(id),start=id-id%N;
+      const got=B.treasure(b,s), end=id+1===start+size;
+      const bookScores=scores.slice(start,start+size);
+      const done=bookScores.filter(Boolean).length;
+      const chests=all.slice(start,start+size).filter(([grid])=>grid.join('').includes('t')).length;
       const record=elem('div','record');
       // Show how each actual blade was spent, including draws after a swap.
       let cuts=[];
@@ -392,20 +401,20 @@
           cuts=[];
         }
       });
-      if(done===N)$('heading').textContent=t('bookDone');
+      if(done===size)$('heading').textContent=t('bookDone');
       const grade=game.assisted?level(id):('★ '+t('clean'));
       sheet.append(image(got?'chest':'hero','reward'),elem('div','score',grade),record);
       if(b.chest>=0)sheet.append(elem('p','',t(got?'got':'missed')));
-      const bookScores=scores.slice(id<N?0:N,id<N?N:N*2);
       const stats=elem('div','stats');
-      stats.append(elem('span','',t(mode(id))+'  '+done+' / '+N),elem('span','','★ '+bookScores.filter(x=>x&2).length),image('chest'),elem('span','',bookScores.filter(x=>x&4).length+' / 20'));
+      stats.append(elem('span','',t(mode(id))+'  '+done+' / '+size),elem('span','','★ '+bookScores.filter(x=>x&2).length),image('chest'),elem('span','',bookScores.filter(x=>x&4).length+' / '+chests));
       sheet.append(stats);
       if(status)sheet.append(elem('small','',status));
       action('retry',()=>backTo(0,true));
       action('levels',()=>open('levels'));
       if(!end)action('next',()=>load(id+1),true);
       else if(done===N&&id<N)action('extra',()=>load(N),true);
-      else if(done<N)action('next',()=>load(scores.findIndex((v,k)=>mode(k)===mode(id)&&!v)),true);
+      else if(done===size&&id<N*2)action('seal',()=>load(N*2),true);
+      else if(done<size)action('next',()=>load(scores.findIndex((v,k)=>mode(k)===mode(id)&&!v)),true);
       else action('review',shut,true);
     }
   }

@@ -44,5 +44,14 @@ cats|橘子,小雨,奶糖,花卷,礼帽,可可,肉桂,伯爵,桃酥|Sunny,Misty,
     const [key,...values]=line.split('|');
     lang.forEach((code,i)=>dict[code][key]=values[i]);
   }
+  const extraswa = {
+    swap: "换位 · 1|Swap · 1|交代 · 1|교체 · 1|Échange · 1|Tausch · 1|Cambio · 1|Troca · 1|Đổi · 1|Değiş · 1|Tukar · 1|換位 · 1|Обмен · 1|Scambio · 1",
+    unpick: "还原|Undo|戻す|취소|Annuler|Zurück|Deshacer|Desfazer|Hoàn tác|Geri al|Urung|還原|Отмена|Annulla",
+    queue: "每板一次，点下方候场猫或按 1、2，先用它的体重调平木板。落下前再点原位可还原。|Once per board, tap a waiting cat or press 1 or 2 to use its weight first. Tap its slot again before dropping to undo.|板ごとに1回、待機猫をタップか1・2で交代。落とす前に同じ枠で戻せます。|판마다 한 번, 대기 고양이나 1, 2로 순서를 바꿔요. 놓기 전에 같은 칸으로 취소해요.|Une fois par planche, touchez un chat en attente ou 1 ou 2 pour échanger. Retouchez sa case avant de lâcher pour annuler.|Einmal je Brett die nächste Katze antippen oder 1 bzw. 2 drücken. Vor dem Ablegen erneut tippen zum Rücktausch.|Una vez por tabla, toca un gato en espera o pulsa 1 o 2 para cambiarlo. Repite antes de soltar para deshacer.|Uma vez por tábua, toque num gato na fila ou pressione 1 ou 2 para trocar. Repita antes de soltar para desfazer.|Mỗi ván một lần, chạm mèo chờ hoặc nhấn 1, 2 để đổi. Chạm lại trước khi thả để hoàn tác.|Tahta başına bir kez bekleyen kediye dokun veya 1, 2 ile değiştir. Bırakmadan önce tekrar dokunarak geri al.|Sekali per papan, ketuk kucing antrean atau tekan 1 atau 2 untuk menukar. Ketuk lagi sebelum menjatuhkan untuk batal.|每板一次，點下方候場貓或按 1、2，先用牠的體重調平木板。落下前再點原位可還原。|Раз за доску можно поменять кота на ожидающего касанием или клавишами 1 и 2. Повторное касание до сброса отменяет обмен.|Una volta per asse tocca un gatto in attesa o premi 1 o 2 per scambiarlo. Ripeti prima di lasciarlo per annullare.",
+  };
+  for(const [key,line] of Object.entries(extraswa)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{dict[lang][key]=values[i]});
+  }
   BooplandI18n.register('seesaw',dict);
 })();

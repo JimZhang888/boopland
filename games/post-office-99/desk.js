@@ -63,11 +63,11 @@
     document.querySelector('.desk').dataset.district=l.district;
     redrawMap();
   }
-  let mapSize;
+  let mapSize, stroke=null, suppressClick=false;
   function redrawMap(resizeOnly=false){
     const town=$('town'), frame=town.parentElement.getBoundingClientRect();
     if(resizeOnly && mapSize?.width===frame.width && mapSize?.height===frame.height)return;
-    mapSize=frame;
+    stroke=null;mapSize=frame;
     // A redraw replaces the SVG pins. Keep a keyboard user at the same landmark.
     const focused=town.contains(document.activeElement) && document.activeElement.dataset.id;
     xy=PostMap.build(town,level(),index(),t);
@@ -82,7 +82,8 @@
     const l=level(),d=draft(),enabled=canStamp();
     const result=trial||inspect(l,d.stamps,true);
     const preview=!trial;
-    const trail=running?result.trail.slice(0,shown+1):result.trail;
+    const trail=stroke?.moved?stroke.ids:running?result.trail.slice(0,shown+1):result.trail;
+    $('town').classList.toggle('drawing',!!stroke?.moved);
     const rule=l.rules?.[focus];
     const refs=focus<0?[]:!l.rules?[...oldRefs[index()][focus]]:rule[0]==='go'?[]:
       rule[0]==='leave'?[rule[1]]:rule.slice(1).filter(x=>typeof x==='string');
@@ -96,7 +97,7 @@
     $('town').classList.toggle('walking',running);
     $('town').classList.toggle('arrived',d.delivered);
     $('town').classList.toggle('bridges',rule?.[0]==='bridges');
-    PostMap.trace($('town'),xy,trail,!running&&result.attempted,preview);
+    PostMap.trace($('town'),xy,trail,!stroke&&!running&&result.attempted,preview);
   }
   function renderTools(){
     $('tools').replaceChildren(...Object.keys(dirs).map(dir=>{
@@ -167,6 +168,7 @@
     else if(trial)message=bad>=0?t('error',{n:bad+1,reason:t(trial.reason==='mismatch'&&trial.clue===0?'firstMismatch':trial.reason,{n:trial.clue+1})}):t('incomplete',{n:l.steps-stamps.length});
     else if(selected<stamps.length)message=t('stampSlot',{n:selected+1,name:t(stamps[selected])})+' · '+t('hint');
     else if(selected===l.steps)message=t('routeFull');
+    else if(!stamps.length)message=t('pen');
     else if(l.rules)message=t('preview');
     if(rule?.[0]==='turns'&&!running&&!delivered&&!trial)message='↱ '+turns.filter(Boolean).length+' / '+rule[1]+'  ·  '+message;
     status.textContent=message;
@@ -321,7 +323,7 @@
     else if(panel==='detail')detailBody(body);
     else if(panel==='help'){
       const guide=$el('ol','guide');
-      ['goal','help1','help2','help3','help4','preview','perfectTip'].forEach(key=>guide.append($el('li','',t(key))));
+      ['goal','help1','pen','help2','help3','help4','preview','perfectTip'].forEach(key=>guide.append($el('li','',t(key))));
       const courier=$el('div','guide-art');
       courier.innerHTML=PostArt.icon('courier',0,0,70)+arrow('E')+PostArt.icon(level().nodes[level().stop]);
       body.append(courier,guide);
@@ -387,7 +389,63 @@
   $('close').addEventListener('click',closeDialog);
   $('erase').addEventListener('click',erase);
   $('send').addEventListener('click',play);
+  const town=$('town');
+  const point=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(town.getScreenCTM().inverse());
+  town.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0||running||draft().delivered||panel)return;
+    suppressClick=false;
+    const pin=e.target.closest('[data-id]');
+    if(!pin)return;
+    const d=draft(), ids=inspect(level(),d.stamps,true).trail;
+    const at=ids.lastIndexOf(pin.dataset.id);
+    if(at<0)return;
+    pin.setPointerCapture(e.pointerId);
+    stroke={id:e.pointerId,ids:ids.slice(0,at+1),last:point(e),draft:d,original:d.stamps.join(','),moved:false};
+  });
+  function drag(e){
+    if(stroke?.id!==e.pointerId)return;
+    if(panel||running||draft()!==stroke.draft||draft().delivered||draft().stamps.join(',')!==stroke.original){
+      stroke=null;renderState();return;
+    }
+    const p=point(e),{last}=stroke;
+    const steps=Math.min(100,Math.ceil(Math.hypot(p.x-last.x,p.y-last.y)/12));
+    const before=stroke.ids;
+    // Sample the segment so a fast swipe across two roads cannot skip a pin.
+    for(let i=1;i<=steps;i++){
+      const x=last.x+(p.x-last.x)*i/steps,y=last.y+(p.y-last.y)*i/steps;
+      let distance=35,near;
+      for(const [id,[u,v]] of Object.entries(xy)){
+        const d=Math.hypot(x-u,(y-v+16)*.79);
+        if(d<distance){near=id;distance=d;}
+      }
+      if(near)stroke.ids=PostRoutes.drawStep(level(),stroke.ids,near);
+    }
+    stroke.last=p;
+    if(before!==stroke.ids){
+      stroke.moved=true;trace();
+      $('n-stamps').textContent=(stroke.ids.length-1)+' / '+level().steps;
+    }
+  }
+  // Stop a quick finger stroke becoming a compositor fling. Otherwise its
+  // first follow-up tap can be eaten before Send sees a click.
+  town.addEventListener('touchmove',e=>{
+    if(stroke&&e.cancelable)e.preventDefault();
+  },{passive:false});
+  town.addEventListener('pointermove',drag);
+  town.addEventListener('pointerup',e=>{
+    drag(e);
+    if(stroke?.id!==e.pointerId)return;
+    const {ids,moved}=stroke;stroke=null;
+    if(!moved)return;
+    suppressClick=true;
+    draft().stamps=ids.slice(1).map(id=>level().nodes[id]);
+    changed();
+  });
+  for(const event of ['pointercancel','lostpointercapture'])town.addEventListener(event,e=>{
+    if(stroke?.id===e.pointerId){stroke=null;renderState();}
+  });
   $('town').addEventListener('click',e=>{
+    if(suppressClick&&e.detail){suppressClick=false;return;}
     const node=e.target.closest('[data-land]');if(node)put(node.dataset.land);
   });
   $('town').addEventListener('keydown',e=>{

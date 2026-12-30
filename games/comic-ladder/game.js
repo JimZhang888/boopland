@@ -966,6 +966,16 @@ const extraLevels = [
     par: 24,
   },
 ];
+const sockets = row => row.match(/../g).map(([kind,size])=>[kind,Number(size)]);
+const foldLevels = [
+  ['P0L0','B0','LP','B',3,8], ['P1L2','B0','LP','B',2,11],
+  ['P3L0','B3','LP','B',2,14], ['P3L2','B2','LP','B',3,14],
+  ['K1L1B0','P1','LP','BK',2,14], ['P0L1B1','K3','LP','BK',2,15],
+  ['K3B3L0','P3','LP','BK',4,17], ['L0L3K0','B0P0','LPB','KL',4,18],
+  ['P1K0L0','B3L1','LPB','KL',4,16], ['B2L3P1','L0K1','LPB','KL',2,17],
+  ['L3L0K3','P2B0P2','LPB','KLP',4,22], ['B2P3L0P3','K3L0','LPB','KLP',2,24],
+].map(([left,right,items,itemsB,at,par])=>({left:sockets(left),right:sockets(right),items,itemsB,at,par,fold:true}));
+const advancedPack=extraLevels.concat(foldLevels);
 const dirs = ['up', 'right', 'down', 'left'];
 function step(l, p, d) {
   let x = (p % l.w) + [0, 1, 0, -1][d],
@@ -998,14 +1008,17 @@ function solve(L, state, limit = 22000) {
 // Every divider notch resizes the two frames inversely. The tray alone keeps a fixed scale.
 const boot = l => ({ x: l.at, stack: l.items, other: l.itemsB || '', held: null, left: 0, right: 0 });
 const supply = (l, f) => (f === 'right' && l.itemsB ? 'other' : 'stack');
-const stamp = s => [s.x, s.stack, s.other, s.held?.kind, s.held?.length, s.left, s.right].join('/');
-const done = (l, s) => !s.held && !s.stack && !s.other;
+const stamp = s => [s.x, s.stack, s.other, s.held?.kind, s.held?.length, s.fold?.kind, s.fold?.length, s.left, s.right].join('/');
+const done = (l, s) => !s.held && !s.fold && !s.stack && !s.other;
 function need(l, s, f) {
   return l[f][s[f]];
 }
 const scaleOf = (s, f) => (f === 'left' ? s.x : 6 - s.x);
 function options(l, s) {
   const a = {};
+  // The page fold keeps a second object at the scale it was borrowed.
+  // Only the object on the main tray can fill a gap.
+  if (l.fold && (s.held || s.fold)) a.fold = { ...s, held:s.fold || null, fold:s.held };
   if (s.x > 1) a.less = { ...s, x: s.x - 1 };
   if (s.x < 5) a.more = { ...s, x: s.x + 1 };
   for (let f of ['left', 'right']) {
@@ -1436,6 +1449,15 @@ function paint(l, s) {
       `data-notch="${i + 1}"`,
     ),
   );
+  if(l.fold){
+    a+=rect(12,307,228,65,W,11,Line,1.5,'stroke-dasharray="6 5"');
+    if(s.held)a+=tool(s.held.kind,106,339,20+21*s.held.length)+label(209,339,s.held.length,24,M);
+    else a+=arrow(123,338,90,Line,.85);
+    const pocket=path('M-54 -31H30L54 -7V29H-54Z','#f6dcaa',Line,1.7)+path('M30 -31V-7H54Z',I,Line,1.7);
+    const inside=s.fold?tool(s.fold.kind,-12,2,63)+label(32,5,s.fold.length,21,K):label(0,0,'＋',26,M);
+    a+=button('fold',326,339,166,70,pocket+inside+label(-69,0,'⇄',24,M));
+    return a;
+  }
   a += rect(67, 307, 286, 65, W, 11, Line, 1.5, 'stroke-dasharray="6 5"');
   if (s.held) a += tool(s.held.kind, 210, 338, 20 + 21 * s.held.length) + label(315, 338, s.held.length, 25, M);
   else if (l.itemsB) {
@@ -1482,11 +1504,13 @@ function shiftDivider(dx) {
   for (let i = 0; i < Math.abs(amount); i++) act(amount < 0 ? 'less' : 'more');
 }
 function gesture(dx, dy, p) {
+  if(L.fold&&p.y>298&&(p.x>245||p.y+dy>298&&p.x+dx>245))return 'fold';
   if (S.held && p.y > 298) return p.x + dx < 60 + S.x * 50 ? 'left' : 'right';
   if (Math.abs(dx) > Math.abs(dy) && p.y + dy < 300) return dx < 0 ? 'less' : 'more';
   return p.x < 60 + S.x * 50 ? 'left' : 'right';
 }
 function message(l, s) {
+  if(l.fold&&(!s.held||!s.fold))return 'fold';
   return s.held ? 'fit' : l.itemsB ? 'challenge' : 'go';
 }
 
@@ -1499,6 +1523,7 @@ function lessons() {
 }
 
 function forecast(l, s, next, k) {
+  if(l.fold)return '';
   if (s.held || !next.held) return '';
   const v = next.held;
   return (
@@ -1597,7 +1622,7 @@ function applyRecipe(code) {
   const re = new RegExp('^' + catalogId + '-([AC])([0-9A-Z]{2})-([0-9A-Z]{0,128})$');
   const match = re.exec(code);
   if (!match || match[3].length % 2) return null;
-  const source = match[1] === 'A' ? extraLevels : levels;
+  const source = match[1] === 'A' ? advancedPack : levels;
   const l = source[parseInt(match[2], 36) - 1];
   if (!l) return null;
   const board = JSON.parse(JSON.stringify(l));
@@ -1616,7 +1641,7 @@ let tab = 0, workshop;
 function beginStudio() {
   workshop = window.BooplandPuzzleWorkshop({
     initial: newRecipe(),
-    templates: [levels, extraLevels].map((list, set) => list.map((_, i) => newRecipe(set, i))),
+    templates: [levels, advancedPack].map((list, set) => list.map((_, i) => newRecipe(set, i))),
     t: (key, values) => BooplandI18n.t(scope + '.' + key, values),
     applyRecipe, editorArt, tileCode, isPair,
     solvePath: l => solve(l, boot(l), 70000),
@@ -1647,7 +1672,7 @@ function drawShelf(detail) {
     .join('');
   const info =
     tab === 1
-      ? `<p class="tipLine"><b>${t('chapter')}</b> · ${t('challenge')}</p>`
+      ? `<p class="tipLine"><b>${t('chapter')}</b> · ${t('challenge')}</p><p class="tipLine">37–48 · ${t('fold')}</p>`
       : tab === 2
         ? `<p class="tipLine">${t('share')}</p>`
         : '';
@@ -1676,7 +1701,7 @@ const board = el('board'),
 const t = id => BooplandI18n.t(scope + '.' + id);
 const shelfSave = ({ records, drafts, index, moves, used }) => ({ records, drafts, index, moves, used });
 const restoreShelves = data => window.BooplandPuzzleShelves(data, {
-  levels, extraLevels, applyRecipe, boot, options, done,
+  levels, extraLevels:advancedPack, applyRecipe, boot, options, done,
 });
 const storage = window.BooplandPuzzleSaves.shelves(restoreShelves, shelfSave);
 const saveKey = 'boopland:' + scope + ':1';
@@ -1897,6 +1922,7 @@ function draw(k) {
       : cue
         ? t('show') + ' · ' + t(cue)
         : t(
+            L.fold&&!moves.length?'fold':
             mode && hasVariant(L) && moves.length === 0 && catalogId !== 424 && catalogId !== 423
               ? 'challenge'
               : message(L, S),
@@ -1958,6 +1984,7 @@ function show(kind) {
       (mode && hasVariant(L)
         ? `<h3>${t('chapter')}</h3><p class="tipLine">${t(L.echo?.length === 2 ? 'echo2' : 'challenge')} ${t('extra')}</p>`
         : '') +
+      (L.fold?`<p class="tipLine">${t('fold')}</p>`:'') +
       ['go', 'guide', 'tip']
         .map(
           (k, i) =>
@@ -2120,6 +2147,7 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
     undo();
   } else if (c === 'y') redo();
+  else if (c === 's' && L.fold) act('fold');
   else if (c === 'h') hint();
   else if (c === 'r') go(index);
   else if (c === '?') show('help');

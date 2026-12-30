@@ -82,5 +82,92 @@
   for(const [k,line] of Object.entries(entries)){
     line.split('|').forEach((v,i)=>book[langs[i]][k]=v);
   }
+  const toolText = {
+  "zh-CN": {
+    "relay": "三题接力",
+    "g20": "记住顺序，数字消失后点",
+    "g21": "拖星入圈，绕开蜜蜂",
+    "g22": "星到圈内时各点一次"
+  },
+  "en": {
+    "relay": "Triple relay",
+    "g20": "Remember, tap after numbers fade",
+    "g21": "Drag the star in, avoid the bee",
+    "g22": "Tap each star inside the ring"
+  },
+  "ja": {
+    "relay": "3連リレー",
+    "g20": "数字が消えたら順番にタップ",
+    "g21": "ハチを避けて星を輪へ",
+    "g22": "星が輪に入るたびタップ"
+  },
+  "ko": {
+    "relay": "3종 릴레이",
+    "g20": "숫자가 사라지면 순서대로 톡",
+    "g21": "벌을 피해 별을 원으로",
+    "g22": "별이 원 안에 올 때마다 톡"
+  },
+  "fr": {
+    "relay": "Relais ×3",
+    "g20": "Touchez dans l’ordre après disparition",
+    "g21": "Glissez l’étoile en évitant l’abeille",
+    "g22": "Touchez à chaque étoile dans l’anneau"
+  },
+  "de": {
+    "relay": "Dreierstaffel",
+    "g20": "Reihe merken, danach antippen",
+    "g21": "Stern ins Ziel, Biene meiden",
+    "g22": "Bei jedem Stern im Ring tippen"
+  },
+  "es": {
+    "relay": "Relevo ×3",
+    "g20": "Memoriza y toca cuando se oculten",
+    "g21": "Lleva la estrella, evita la abeja",
+    "g22": "Toca al pasar cada estrella por el aro"
+  },
+  "pt-BR": {
+    "relay": "Revezamento ×3",
+    "g20": "Memorize e toque quando sumirem",
+    "g21": "Arraste a estrela, evite a abelha",
+    "g22": "Toque em cada estrela no anel"
+  },
+  "vi": {
+    "relay": "Tiếp sức ×3",
+    "g20": "Nhớ thứ tự, chạm sau khi số ẩn",
+    "g21": "Kéo sao vào vòng, né ong",
+    "g22": "Chạm khi từng sao vào vòng"
+  },
+  "tr": {
+    "relay": "Üçlü bayrak",
+    "g20": "Sırayı hatırla, kaybolunca dokun",
+    "g21": "Yıldızı halkaya sürükle, arıdan kaç",
+    "g22": "Yıldız halkaya girince dokun"
+  },
+  "id": {
+    "relay": "Estafet ×3",
+    "g20": "Ingat urutan, ketuk saat angka hilang",
+    "g21": "Seret bintang ke lingkaran, hindari lebah",
+    "g22": "Ketuk tiap bintang ketika di dalam lingkaran"
+  },
+  "zh-TW": {
+    "relay": "三題接力",
+    "g20": "記住順序，數字消失後點",
+    "g21": "拖星入圈，繞開蜜蜂",
+    "g22": "星到圈內時各點一次"
+  },
+  "ru": {
+    "relay": "Эстафета ×3",
+    "g20": "Запомни и нажми, когда цифры исчезнут",
+    "g21": "Веди звезду в круг мимо пчелы",
+    "g22": "Нажимай, когда звезда в кольце"
+  },
+  "it": {
+    "relay": "Staffetta ×3",
+    "g20": "Ricorda e tocca quando spariscono",
+    "g21": "Trascina la stella, evita l’ape",
+    "g22": "Tocca ogni stella nel cerchio"
+  }
+};
+  for (const code of Object.keys(book)) Object.assign(book[code],toolText[code]);
   BooplandI18n.register('club',book);
 })();

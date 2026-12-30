@@ -30,12 +30,22 @@ const Studio = (() => {
     const job=jobs[level];
     return {job,time:0,count:0,last:[-99,-99,-99],cues:job.cats.map(()=>null)};
   }
+  const held=(run,i)=>run.hold?.cat.i===i&&run.time<run.hold.until;
+  function hold(run,i,t) {
+    if(run.hold||!run.job.cats[i]||run.time>=run.job.limit)return false;
+    const p=pose(run.job.cats[i],run,t);
+    if(p.status!=='ready'&&p.status!=='gold')return false;
+    // One cat stays still while the rest react. Resume its cue at this exact age.
+    run.hold={...p,until:run.time+1.6};
+    run.cues[i].time+=1.6;
+    return true;
+  }
   function use(run,n) {
     if(run.time-run.last[n]<.65 || run.time>=run.job.limit) return false;
     run.count++;
     run.last[n]=run.time;
     run.job.cats.forEach((cat,i)=>{
-      if(cat.likes.includes(n)) run.cues[i]={time:run.time,n};
+      if(cat.likes.includes(n)&&!held(run,i)) run.cues[i]={time:run.time,n};
     });
     return true;
   }
@@ -48,6 +58,7 @@ const Studio = (() => {
   }
   function pose(cat,run,t) {
     const {i,fast,sleepy}=cat, {time,cues,job}=run;
+    if(held(run,i))return {...run.hold,locked:true,progress:(run.hold.until-time)/1.6};
     const cue=cues[i], n=cue?.n, elapsed=cue?time-cue.time:0;
     const wait=cue?delay[n]+(sleepy?1.5:0):1;
     const age=elapsed-wait;
@@ -104,7 +115,7 @@ const Studio = (() => {
     return {poses,gold,good,total,score,win,time:run.time,count:run.count,level:run.job.level,
       stars:win?1+Number(gold===total)+Number(run.count===run.job.min):0};
   }
-  return {jobs,start,use,frame,delay,clamp,prop};
+  return {jobs,start,use,hold,frame,delay,clamp,prop};
 })();
 if(typeof module!=='undefined') module.exports=Studio;
 

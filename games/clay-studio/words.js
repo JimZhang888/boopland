@@ -101,5 +101,64 @@
   for(const lang of locales){
     pigments[lang].split('|').forEach((color,i)=>dict[lang]['ink'+i]=color);
   }
+  const toolText = {
+  "zh-CN": {
+    "rib": "竹篦",
+    "ribTip": "拖出一段直边，两端各定半径。键盘用方向键，空格定两端。"
+  },
+  "en": {
+    "rib": "Rib",
+    "ribTip": "Drag a straight edge between two radii. Arrows move, Space sets each end."
+  },
+  "ja": {
+    "rib": "へら",
+    "ribTip": "両端の太さを決めて直線を引く。矢印で移動、空白で端を指定。"
+  },
+  "ko": {
+    "rib": "밀대",
+    "ribTip": "직선 양 끝의 굵기를 드래그로 정해요. 화살표로 이동, 스페이스로 끝 지정."
+  },
+  "fr": {
+    "rib": "Estèque",
+    "ribTip": "Tracez un bord droit. Flèches pour bouger, espace pour chaque extrémité."
+  },
+  "de": {
+    "rib": "Schiene",
+    "ribTip": "Zieh eine gerade Kante. Pfeile bewegen, Leertaste setzt die Enden."
+  },
+  "es": {
+    "rib": "Listón",
+    "ribTip": "Traza un borde recto. Mueve con flechas y fija cada extremo con espacio."
+  },
+  "pt-BR": {
+    "rib": "Régua",
+    "ribTip": "Trace uma borda reta. Mova com setas e marque as pontas com espaço."
+  },
+  "vi": {
+    "rib": "Thước",
+    "ribTip": "Kéo tạo cạnh thẳng. Dùng mũi tên để di chuyển, phím cách để chốt hai đầu."
+  },
+  "tr": {
+    "rib": "Cetvel",
+    "ribTip": "Düz kenar çiz. Oklarla ilerle, boşlukla uçları belirle."
+  },
+  "id": {
+    "rib": "Bilah",
+    "ribTip": "Tarik sisi lurus. Gerakkan dengan panah, spasi untuk menentukan kedua ujung."
+  },
+  "zh-TW": {
+    "rib": "竹篦",
+    "ribTip": "拖出一段直邊，兩端各定半徑。鍵盤用方向鍵，空格定兩端。"
+  },
+  "ru": {
+    "rib": "Рейка",
+    "ribTip": "Тяните ровный край. Стрелки двигают, пробел ставит концы."
+  },
+  "it": {
+    "rib": "Stecca",
+    "ribTip": "Traccia un bordo dritto. Frecce per muovere, spazio per fissare le estremità."
+  }
+};
+  for (const code of Object.keys(dict)) Object.assign(dict[code],toolText[code]);
   BooplandI18n.register('clay-studio',dict);
 })();

@@ -10,7 +10,7 @@
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css?v=cfa809afad34">
+  <link rel="stylesheet" href="style.css?v=4e2df3649173">
   <main class="game-shell" id="shell" data-state="ready">
     <header class="topbar">
       <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
@@ -36,7 +36,12 @@
         <section class="stove-board" data-i18n-label="pancake.stoves">
           <div class="awning" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <div class="stove-heading"><span class="little-star" aria-hidden="true">✧</span><span id="status-line" data-i18n="pancake.stallNote">忙碌的夜，也要好好吃饭。</span><span class="little-star" aria-hidden="true">✧</span></div>
-          <div class="pans" id="pans"></div>
+          <div class="pans" id="pans">
+            <button id="split-heat" hidden data-i18n-label="pancake.heatGuide">
+              <svg viewBox="0 0 24 26" aria-hidden="true"><path d="M6 12Q12 8 10 1Q17 4 17 11L20 8Q26 24 12 25Q1 25 3 14L5 8Z" fill="#c95829"/><path d="M8 22Q6 18 13 12Q12 16 16 18Q17 26 8 22" fill="#ffe495"/></svg>
+              <b aria-hidden="true">↔</b>
+            </button>
+          </div>
           <p class="stove-note" data-i18n="pancake.stoveHint">两口锅轮流照看，好味道不用久等。</p>
         </section>
         <aside class="prep">
@@ -82,15 +87,15 @@
   </main>
   <dialog id="help-dialog" aria-labelledby="help-title">
     <div class="help-head"><h2 id="help-title" data-i18n="pancake.helpTitle">摊主的小抄</h2><button id="close-help" class="icon-button" data-i18n-label="pancake.close">×</button></div>
-    <ol class="help-list"><li data-i18n="pancake.rule1"></li><li data-i18n="pancake.rule2"></li><li data-i18n="pancake.rule3"></li><li data-i18n="pancake.rule4"></li><li data-i18n="pancake.rule5"></li><li data-i18n="pancake.ruleNight"></li><li data-i18n="pancake.ruleSpecial"></li><li data-i18n="pancake.ruleBooks"></li></ol>
+    <ol class="help-list"><li data-i18n="pancake.rule1"></li><li data-i18n="pancake.heatGuide"></li><li data-i18n="pancake.rule2"></li><li data-i18n="pancake.rule3"></li><li data-i18n="pancake.rule4"></li><li data-i18n="pancake.rule5"></li><li data-i18n="pancake.ruleNight"></li><li data-i18n="pancake.ruleSpecial"></li><li data-i18n="pancake.ruleBooks"></li></ol>
     <p class="keyboard-help" data-i18n="pancake.keys"></p>
     <button id="help-done" class="primary" data-i18n="pancake.gotIt">记住啦</button>
   </dialog>
   <script src="../../i18n.js?v=e0f0a0ef4720"></script>
-  <script src="translations.js?v=a4d4af59696f"></script>
-  <script src="engine.js"></script>
-  <script src="nights.js"></script>
+  <script src="translations.js?v=e1c486a4f7cc"></script>
+  <script src="engine.js?v=86e196f002b1"></script>
+  <script src="nights.js?v=f2d307cca2fc"></script>
   <script src="art.js"></script>
-  <script src="game.js?v=a908670e5a4e"></script>
+  <script src="game.js?v=2fc9f2943433"></script>
 </body>
 </html>

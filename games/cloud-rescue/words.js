@@ -92,5 +92,14 @@
   for(const [language,rows] of Object.entries(strings)){
     dict[language]=Object.fromEntries(keys.map((key,i)=>[key,rows[i]]))
   }
+  const extrarin = {
+    ringTitle: "风环救援|Wind rings|風の輪|바람 고리|Anneaux de vent|Windringe|Aros de viento|Aros de vento|Vòng gió|Rüzgâr halkası|Cincin angin|風環救援|Кольца ветра|Anelli di vento",
+    ringGuide: "向上穿环，借箭头的风回家|Fly up through the ring and ride the gust home|輪を上に抜け、風に乗って帰ろう|위로 고리를 통과해 바람을 타고 귀가하세요|Monte dans l’anneau et suis la rafale|Durch den Ring aufwärts, mit dem Wind heim|Cruza el aro al subir y vuelve con el viento|Suba pelo aro e volte com o vento|Bay lên qua vòng rồi theo gió về nhà|Halkadan yüksel, rüzgârla eve dön|Naik lewat cincin, pulang bersama angin|向上穿環，借箭頭的風回家|Взлети сквозь кольцо и лети по ветру|Sali nell’anello e sfrutta il vento",
+    ringBank: "向上穿环，借侧壁反弹摘星|Rise through the ring and bank off a wall for the star|輪を上に抜け壁で跳ねて星を取る|위로 고리를 지나 벽에 튕겨 별을 얻어요|Monte par l’anneau et rebondis sur le mur|Durch den Ring aufwärts, per Bande zum Stern|Sube por el aro y rebota en la pared|Suba pelo aro e rebata na parede|Bay lên qua vòng rồi bật tường lấy sao|Halkadan geç ve duvardan sekerek yıldızı al|Naik lewat cincin dan pantulkan ke dinding|向上穿環，借側壁反彈摘星|Вверх через кольцо, от стены к звезде|Sali nell’anello e rimbalza sul muro",
+  };
+  for(const [key,line] of Object.entries(extrarin)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{dict[lang][key]=values[i]});
+  }
   BooplandI18n.register('cloud-rescue',dict)
 })()

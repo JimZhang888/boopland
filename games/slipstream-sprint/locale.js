@@ -1,5 +1,8 @@
 window.BooplandI18n?.register('slipstream-sprint', {
   "zh-CN": {
+    "sling": "借风",
+    "cutOut": "先换道，闪金光时冲刺！",
+    "kick": "趁风冲刺！",
     "title": "追风单车赛",
     "scene": "小狐单车赛，上下滑动换道",
     "snapshot": "两辆单车的前轮冲线对比",
@@ -98,6 +101,9 @@ window.BooplandI18n?.register('slipstream-sprint', {
     "keys": "↑ ↓ 换道 · 空格冲刺 · P 暂停 · R 重赛"
   },
   "en": {
+    "sling": "Sling",
+    "cutOut": "Switch lanes, sprint on gold!",
+    "kick": "Sprint now!",
     "title": "Slipstream Sprint",
     "scene": "Swipe up or down to steer the fox.",
     "snapshot": "Finish photo comparing front tyres",
@@ -196,6 +202,9 @@ window.BooplandI18n?.register('slipstream-sprint', {
     "keys": "↑ ↓ Steer · Space Sprint · P Pause · R Retry"
   },
   "ja": {
+    "sling": "風乗り",
+    "cutOut": "車線変更後、金色でダッシュ",
+    "kick": "今ダッシュ！",
     "title": "風切りサイクル",
     "scene": "上下にスワイプしてキツネを操作",
     "snapshot": "前輪の差を比べるゴール写真",
@@ -294,6 +303,9 @@ window.BooplandI18n?.register('slipstream-sprint', {
     "keys": "↑ ↓ 移動 · スペース 加速 · P 停止 · R 再挑戦"
   },
   "ko": {
+    "sling": "탄력",
+    "cutOut": "차선 변경 후 금빛에 질주",
+    "kick": "지금 질주!",
     "title": "바람을 가르는 자전거",
     "scene": "위아래로 밀어 여우의 차선을 바꿔요",
     "snapshot": "결승선 앞바퀴 비교 사진",
@@ -392,6 +404,9 @@ window.BooplandI18n?.register('slipstream-sprint', {
     "keys": "↑ ↓ 차선 변경 · 스페이스 질주 · P 일시 정지 · R 재도전"
   },
   "fr": {
+    "sling": "Élan",
+    "cutOut": "Déboîte, sprinte au signal doré",
+    "kick": "Sprinte !",
     "title": "Sprint dans le vent",
     "scene": "Balayez vers le haut ou le bas pour guider le renard.",
     "snapshot": "Photo des roues avant sur la ligne",
@@ -490,6 +505,9 @@ window.BooplandI18n?.register('slipstream-sprint', {
     "keys": "↑ ↓ Direction · Espace Sprint · P Pause · R Rejouer"
   },
   "de": {
+    "sling": "Schub",
+    "cutOut": "Spur wechseln, bei Gold sprinten",
+    "kick": "Jetzt sprinten!",
     "title": "Windschatten-Sprint",
     "scene": "Wische nach oben oder unten, um den Fuchs zu lenken.",
     "snapshot": "Zielfoto der Vorderräder",
@@ -588,6 +606,9 @@ window.BooplandI18n?.register('slipstream-sprint', {
     "keys": "↑ ↓ Lenken · Leertaste Sprint · P Pause · R Neustart"
   },
   "es": {
+    "sling": "Impulso",
+    "cutOut": "Cambia de carril y acelera en dorado",
+    "kick": "¡Acelera!",
     "title": "Esprint al viento",
     "scene": "Desliza hacia arriba o abajo para guiar al zorro.",
     "snapshot": "Foto de las ruedas delanteras en la meta",
@@ -686,6 +707,9 @@ window.BooplandI18n?.register('slipstream-sprint', {
     "keys": "↑ ↓ Cambiar · Espacio Esprint · P Pausa · R Repetir"
   },
   "pt-BR": {
+    "sling": "Embalado",
+    "cutOut": "Mude de faixa e dispare no dourado",
+    "kick": "Dispare!",
     "title": "Sprint ao Vento",
     "scene": "Deslize para cima ou para baixo para guiar a raposa.",
     "snapshot": "Foto das rodas dianteiras na chegada",
@@ -784,6 +808,9 @@ window.BooplandI18n?.register('slipstream-sprint', {
     "keys": "↑ ↓ Direção · Espaço Sprint · P Pausa · R Reiniciar"
   },
   "vi": {
+    "sling": "Lấy đà",
+    "cutOut": "Đổi làn, thấy vàng thì tăng tốc",
+    "kick": "Bứt tốc!",
     "title": "Đua xe đạp đuổi gió",
     "scene": "Cáo con đua xe đạp. Vuốt lên xuống để đổi làn.",
     "snapshot": "Ảnh so sánh hai bánh trước ở vạch đích",
@@ -882,6 +909,9 @@ window.BooplandI18n?.register('slipstream-sprint', {
     "keys": "↑ ↓ đổi làn · Phím cách bứt tốc · P tạm dừng · R đua lại"
   },
   "tr": {
+    "sling": "İvme",
+    "cutOut": "Şerit değiştir, sarıda hızlan",
+    "kick": "Şimdi hızlan!",
     "title": "Bisiklet yarışı",
     "scene": "Yavru tilki bisiklet yarışında. Şerit değiştirmek için yukarı veya aşağı kaydır.",
     "snapshot": "Bitişte iki bisikletin ön tekerleklerini karşılaştıran fotoğraf",
@@ -980,6 +1010,9 @@ window.BooplandI18n?.register('slipstream-sprint', {
     "keys": "↑ ↓ şerit değiştir · Boşluk sprint · P duraklat · R tekrar yarış"
   },
   "id": {
+    "sling": "Laju",
+    "cutOut": "Pindah jalur, pacu saat emas",
+    "kick": "Pacu sekarang!",
     "title": "Balap Sepeda",
     "scene": "Balap sepeda si rubah. Usap ke atas atau bawah untuk pindah jalur.",
     "snapshot": "Foto perbandingan roda depan kedua sepeda di garis finis",
@@ -1078,6 +1111,9 @@ window.BooplandI18n?.register('slipstream-sprint', {
     "keys": "↑ ↓ pindah jalur · Spasi sprint · P jeda · R ulang"
   },
   "zh-TW": {
+    "sling": "借風",
+    "cutOut": "先換道，閃金光時衝刺！",
+    "kick": "趁風衝刺！",
     "title": "追風單車賽",
     "scene": "小狐單車賽，上下滑動換道",
     "snapshot": "兩輛單車的前輪衝線對比",
@@ -1176,6 +1212,9 @@ window.BooplandI18n?.register('slipstream-sprint', {
     "keys": "↑ ↓ 換道 · 空格衝刺 · P 暫停 · R 重賽"
   },
   "ru": {
+    "sling": "Рывок",
+    "cutOut": "Смени ряд и жми на золотом",
+    "kick": "Жми!",
     "title": "Велогонка",
     "scene": "Велогонка лисёнка. Проведи вверх или вниз, чтобы сменить дорожку.",
     "snapshot": "Сравнение передних колёс двух велосипедов на финише",
@@ -1274,6 +1313,9 @@ window.BooplandI18n?.register('slipstream-sprint', {
     "keys": "↑ ↓ смена дорожки · Пробел рывок · P пауза · R заново"
   },
   "it": {
+    "sling": "Slancio",
+    "cutOut": "Cambia corsia, scatta con l’oro",
+    "kick": "Scatta ora!",
     "title": "Corsa in bici",
     "scene": "Gara in bici della volpe. Scorri in alto o in basso per cambiare corsia.",
     "snapshot": "Fotofinish delle ruote anteriori delle due bici",

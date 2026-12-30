@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $=s=>document.querySelector(s);
-  const {t}=BooplandI18n, levels=FlipLevels, art=FlipPaint;
+  const {t}=BooplandI18n, levels=[...FlipLevels,...FlipLevels.magnetic], art=FlipPaint;
   const moves=[...document.querySelectorAll('[data-move]')];
   const box=$('#box'),grip=$('[data-move="G"]'),note=$('#message'),modal=$('dialog');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -146,6 +146,10 @@
       if(room.move(state,'G').mask!==state.mask)return 'ready';
       return 'held';
     }
+    if(room.magnets.length){
+      if(room.latched(state,1))return state.mask?'one':'pinned';
+      if(!path||!room.canGrip(state))return 'magnet';
+    }
     if(state.mask)return 'one';
     if(!path) {
       return ['start','back','lock','preview','grab','grab','mat','grab','yarn','water','orbit','lock','rail','rail','rail','grab','both','both','both','both'][index];
@@ -178,6 +182,7 @@
     note.dataset.kind=key==='stuck'?'risk':kind;
   }
   function refresh() {
+    $('#total').textContent='/ '+levels.length;
     $('#level').textContent=String(index+1).padStart(2,'0');
     $('#steps').textContent=FlipRoom.flips(path);
     $('#par').textContent=levels[index].par;
@@ -291,18 +296,22 @@
       }
     };
     const count=Object.keys(best).length;
-    const summary=t('progress',{n:count,m:levels.filter((l,i)=>l.par===best[i]).length});
+    const summary=t('progress',{n:count,total:levels.length,m:levels.filter((l,i)=>l.par===best[i]).length});
     header(modalMode);
     if(modalMode==='help'){
-      for(const [words,img] of [[['rules'],art.fish()],[['preview','orbit'],'eye'],[['gripHelp'],art.rug()],[['lock','rail'],art.block('fixed',3)],[['yarn'],art.ball()],[['water'],art.drop()],[['keys'],'levels']]){
+      for(const [words,img] of [[['rules'],art.fish()],[['preview','orbit'],'eye'],[['gripHelp'],art.rug()],[['lock','rail','magnet'],art.block('fixed',3)],[['yarn'],art.ball()],[['water'],art.drop()],[['keys'],'levels']]){
         const e=elem(sheet,'div','','help');
         if(typeof img==='string')icon(e,img);else picture(e,img);
         elem(e,'div',words.map(k=>t(k)).join(' '));
       }
     } else if(modalMode==='select'){
       para(summary);
-      const list=elem(sheet,'div','','levels');
+      let list=elem(sheet,'div','','levels');
       levels.forEach(({par},i)=>{
+        if(i===FlipLevels.length){
+          para(t('magnet'));
+          list=elem(sheet,'div','','levels magnetic');
+        }
         const b=elem(list,'button','',best[i]?'solved':'');
         elem(b,'b',String(i+1).padStart(2,'0'));
         elem(b,'small',(best[i]||'–')+' / '+par);

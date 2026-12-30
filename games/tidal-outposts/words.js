@@ -1,8 +1,10 @@
 (() => {
   'use strict';
   const rows = {
+    mark:'点敌人集火，F 切换目标。|Tap a foe to focus fire. F cycles targets.|敵をタップして集中砲火。Fで切替。|적을 눌러 집중 공격. F로 전환.|Touche une cible. F pour changer.|Ziel antippen. F zum Wechseln.|Toca un enemigo. F cambia el blanco.|Toque no alvo. F para trocar.|Chạm địch để tập trung bắn. F đổi mục tiêu.|Düşmana dokun. F ile hedefi değiştir.|Ketuk musuh untuk fokus. F ganti target.|點敵人集火，F 切換目標。|Коснись цели. F сменит её.|Tocca un nemico. F cambia bersaglio.',
+    marked:'射程内优先集火，再点取消。|In range, guns aim here first. Tap again to clear.|射程内なら優先。再タップで解除。|사거리 안이면 우선 공격. 다시 누르면 해제.|Priorité à cette cible à portée. Retouche pour annuler.|In Reichweite zuerst. Erneut tippen zum Lösen.|Prioridad si está a tiro. Toca de nuevo para soltar.|Prioridade se estiver ao alcance. Toque de novo para soltar.|Ưu tiên nếu trong tầm. Chạm lại để bỏ.|Menzildeyse öncelikli. İptal için tekrar dokun.|Diutamakan jika terjangkau. Ketuk lagi untuk batal.|射程內優先集火，再點取消。|Цель в зоне огня — первая. Ещё раз для отмены.|Se a tiro ha la priorità. Ritocca per annullare.',
     title:'潮汐哨塔|Tidal Outposts|潮騒の見張り塔|밀물과 썰물의 망루|Les tours des marées|Gezeitenwacht|Torres de marea|Torres da maré|Tháp canh thủy triều|Gelgit kulesi|Menara Pasang|潮汐哨塔|Башни прилива|Torri di marea',
-    m0:'珍珠滩|Pearl Beach|真珠浜|진주 해변|Les Perles|Perlstrand|Perlas|Pérolas|Bãi ngọc trai|İnci kıyısı|Pantai mutiara|珍珠灘|Жемчужный берег|Spiaggia delle perle',
+    m0:'珍珠滩|Pearl Beach|真珠浜|진주 해변|Les Perles|Perlstrand|Perlas|Pérolas|Bãi ngọc trai|İnci kıyısı|Pantai mutiara|珍珠灘|Пляж жемчуга|Spiaggia delle perle',
     m1:'双鳍湾|Twin Fins|双びれ湾|쌍지느러미|Les Nageoires|Flossenbucht|Dos Aletas|Barbatanas|Vịnh hai vây|İkiz yüzgeç koyu|Teluk dua sirip|雙鰭灣|Бухта плавников|Baia delle due pinne',
     m2:'螺壳角|Shell Point|巻き貝岬|소라곶|Cap Coquille|Muscheleck|Caracola|Conchas|Mũi vỏ ốc|Deniz kabuğu burnu|Tanjung kerang|螺殼角|Ракушечный мыс|Capo conchiglia',
     m3:'赤钳礁|Red Claw|赤爪礁|붉은 집게|Pince rouge|Rotschere|Pinza Roja|Garra Rubra|Rạn càng đỏ|Kızıl kıskaç resifi|Karang capit merah|赤鉗礁|Красная клешня|Scoglio chela rossa',

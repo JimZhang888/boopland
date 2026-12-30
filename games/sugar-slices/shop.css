@@ -56,6 +56,13 @@ footer {align-self:center;display:flex;flex-direction:column;align-items:center;
 #colors button[aria-pressed=true] {background:#fff9eb;outline:2px solid var(--green);outline-offset:-2px;border-radius:50% 47% 48% 52%}
 #colors button[aria-pressed=true]:after {content:'✓';font:bold 13px/18px sans-serif;width:18px;height:18px;position:absolute;right:-1px;bottom:-1px;color:white;background:var(--green);border-radius:50%}
 #colors button:focus-visible {box-shadow:0 0 0 3px #d67952}
+#knives {display:flex;align-items:center;gap:5px}
+#knives button {position:relative;background:#fff9eb;border:1px solid #beaa88;padding:0;width:clamp(45px,13vw,70px)}
+#knives button:disabled {opacity:.32}
+#knives .order {border:2px solid var(--green);background:#e4efd6}
+#knives .order:after {content:'★';position:absolute;top:-8px;right:-3px;color:#995723;background:#ffe59c;border-radius:50%;font:17px/20px Georgia;width:20px}
+[data-step="2"] #undo {padding:5px 8px}
+[data-step="2"] #undo span {display:none}
 #recipe {color:var(--green);font-size:1.06em}
 #finish button {min-width:122px}
 #finish .primary {color:#fffdf3;background-color:var(--green);border-color:#41604c}
@@ -134,6 +141,7 @@ dialog[open] {display:grid;grid-template-rows:auto auto minmax(80px,1fr) auto;ga
   #colors {display:grid;grid-template-columns:repeat(3,1fr);gap:2px 6px}
   #colors button {width:clamp(44px,13vh,62px)}
   #play {flex-direction:column-reverse}
+  #knives button {width:clamp(44px,9vw,60px)}
   #patterns {grid-template-columns:repeat(6,minmax(0,1fr))}
   #patterns button {font-size:12px}
   #patterns canvas {width:44px}

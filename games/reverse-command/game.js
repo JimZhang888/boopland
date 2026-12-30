@@ -9,6 +9,7 @@
   const storage=window.BooplandFeed?.storage ?? window.BooplandProgress({
     merge(next,other) {
       const old=E.profile(JSON.stringify(other));
+      next.echoBest=Math.max(next.echoBest,old.echoBest);
       next.stars=next.stars.map((v,i)=>v|old.stars[i]);
       for(const k of Object.keys(old.records))next.records[k]=Math.max(next.records[k],old.records[k]);
       const scores={...old.scores};
@@ -79,14 +80,14 @@
   function menu(){
     const tabs=['route','classic'].map((k,i)=>`<button data-tab="${k}" aria-pressed="${route()!==!!i}">${t(k)}</button>`).join('');
     const selectors=route()?E.STAGES.map((_,i)=>`<button data-stage="${i}" aria-pressed="${stage===i}" aria-label="${i+1} · ${t('s'+i)} ${medals(data.stars[i])}">${i+1}<small>${medals(data.stars[i])}</small></button>`).join(''):
-      Object.keys(E.MODES).map(k=>`<button class="mode" data-mode="${k}" aria-pressed="${mode===k}">${t(k)}</button>`).join('');
+      [...Object.keys(E.MODES),'echo'].map(k=>`<button class="mode" data-mode="${k}" aria-pressed="${mode===k}">${t(k)}</button>`).join('');
     return poster('idle',heading(t('name')))+`<div class="panel">
       <div class="row tabs">${tabs}</div>
       <div class="row selectors ${route()?'levels':''}">${selectors}</div>
-      <div class="summary"><h3>${route()?title():t('flip')}</h3>
-      <p>${route()?t('d'+stage):t('intro')}</p>${demo()}</div>
+      <div class="summary"><h3>${route()?title():t(mode==='echo'?'echo':'flip')}</h3>
+      <p>${route()?t('d'+stage):t(mode==='echo'?'echoRule':'intro')}</p>${demo()}</div>
       ${action('start',t('start'),'primary')}
-      <small>${t(route()?'seedBest':'best',{score:route()?data.scores[recordKey()]||0:data.records[mode]})}${volatile?' · '+t('session'):''}</small>
+      <small>${t(route()?'seedBest':'best',{score:route()?data.scores[recordKey()]||0:mode==='echo'?data.echoBest:data.records[mode]})}${volatile?' · '+t('session'):''}</small>
       <div class="row sub">${action('seed',t('seed')+' '+code()+' ✎')}${entry()}</div></div>`;
   }
   function choice(){
@@ -144,7 +145,7 @@
         ${action('resume',t('resume'),'primary')}<div class="row">${drill()?'':action('retry')}${action('home')}</div></div>`;
       case 'countdown':
         lastCount=Math.ceil(delay/1000);
-        return `<div class="panel wide">${info()}${heading(route()?t('d'+stage):t('countdownTitle'))}
+        return `<div class="panel wide">${info()}${heading(route()?t('d'+stage):t(mode==='echo'?'echoRule':'countdownTitle'))}
           <strong id="count">${lastCount}</strong>${demo()}</div>`;
     }
   }
@@ -167,16 +168,16 @@
     $('level').textContent=route()?title():drill()?t('drill'):t('level',{level:game.level});
     const pinned=route()&&game.pin===game.slot;
     const show=!memory||r||pinned;
-    const main=show?tile(q.id):`<strong class="slot">${game.slot+1}</strong>`;
+    const main=show?tile(q.next || q.id):`<strong class="slot">${game.slot+1}</strong>`;
     const cue=`<div id="prompt-art" class="focus">${main}</div>`;
     const extra=q.decoy?`<div class="decoy">${tile(q.decoy)}</div>`:'';
     const kind=t(q.type==='direction'?'kindDirection':'kindColor');
-    $('prompt').innerHTML=`<div class="badge ${q.same?'same':''}"><b>${rule(q)}</b> ${label(q)} </div>
+    $('prompt').innerHTML=`<div class="badge ${q.same?'same':''}">${q.next&&!q.first?t('echoLast')+' ':''}<b>${rule(q)}</b> ${label(q)} </div>
       <div class="table ${q.decoy?'dual':''}">
         ${q.decoy?'':friend(r?r.correct?'joy':'oops':'idle',false)}
         ${q.type==='direction'?cue+extra:extra+cue}
       </div>
-      <h2 id="command">${show?(pinned?'½ · ':'')+t(q.id):'#'+(game.slot+1)+' · '+kind}</h2>`;
+      <h2 id="command">${q.next?t('echoKeep')+' · '+t(q.next):show?(pinned?'½ · ':'')+t(q.id):'#'+(game.slot+1)+' · '+kind}</h2>`;
     const items=q.type==='direction'?E.DIRECTIONS:E.COLORS;
     $('answers').innerHTML=items.map(x=>`<button class="answer ${r?.expected===x.id?'good':r?.picked===x.id?'bad':''}" data-answer="${x.id}"
        aria-label="${t('choose',{value:t(x.id)})}" ${r?'disabled':''}>${tile(x.id,true)}<span>${t(x.id)}</span><kbd>${x.key}</kbd></button>`).join('');
@@ -268,7 +269,8 @@
       if(route()){
         data.stars[stage]|=E.medals(game);
         if(why==='clear')data.stage=Math.min(5,stage+1);
-      }else data.records[mode]=Math.max(data.records[mode],game.score);
+      }else if(mode==='echo')data.echoBest=Math.max(data.echoBest,game.score);
+      else data.records[mode]=Math.max(data.records[mode],game.score);
       save();
     }
     setPhase('result');

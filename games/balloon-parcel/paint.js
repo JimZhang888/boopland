@@ -100,6 +100,17 @@ const PostArt=(()=>{
         line(s.x+sign*19,s.y-29,p.x,p.y,'#926440',2.1,sign*5);
       dot(p.x,p.y,3.4,'#a67845');
     }
+    if(s.boost){
+      const sign=-s.thrust;
+      g.save();g.translate(s.x+26*sign,s.y-31);g.scale(sign,1);
+      const length=37+11*sin(t*9);
+      for(let i=-1;i<=1;i++){
+        line(0,6*i,length-6*Math.abs(i),14*i,'#fffdf3',8,i*3);
+        line(0,6*i,length-6*Math.abs(i),14*i,'#428689',3.2,i*3)
+      }
+      dot(2,0,7,'#65472b',11);dot(2,0,4,'#f4ba58',8);
+      g.restore();
+    }
     g.save();g.translate(s.x,s.y);g.rotate(tilt);
     sprite(s.l.cargo.name,Math.max(-4,28-s.x),-35,56,71);g.restore();
     if(pulse>0&&!reduce.matches){

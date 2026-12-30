@@ -38,19 +38,19 @@ function createReversi() {
     return moves;
   }
 
-  function resolveTurn(board, next) {
+  function resolveTurn(board, next, few=false) {
     const moves = legalMoves(board, next);
-    if (moves.length) return { board, turn: next, moves, passed: EMPTY };
+    if (moves.length) return { board, few, turn: next, moves, passed: EMPTY };
     const other = legalMoves(board, -next);
-    if (other.length) return { board, turn: -next, moves: other, passed: next };
-    return { board, turn: EMPTY, moves: [], passed: EMPTY };
+    if (other.length) return { board, few, turn: -next, moves: other, passed: next };
+    return { board, few, turn: EMPTY, moves: [], passed: EMPTY };
   }
 
-  function opening() {
+  function opening(few=false) {
     const board = new Int8Array(64);
     board[27] = board[36] = WHITE;
     board[28] = board[35] = BLACK;
-    return resolveTurn(board, BLACK);
+    return resolveTurn(board, BLACK, few);
   }
 
   function place(board, side, move) {
@@ -62,7 +62,7 @@ function createReversi() {
 
   function play(state, square) {
     const move = state.moves.find(candidate => candidate.square === square);
-    return move ? resolveTurn(place(state.board, state.turn, move), -state.turn) : state;
+    return move ? resolveTurn(place(state.board, state.turn, move), -state.turn, state.few) : state;
   }
 
   function count(board) {
@@ -78,16 +78,17 @@ function createReversi() {
   function evaluate(state, perspective) {
     const board = state.board;
     const { black, white } = count(board);
-    const margin = (black - white) * perspective;
+    const sense = state.few ? -1 : 1;
+    const margin = (black - white) * perspective * sense;
     if (!state.turn) return Math.sign(margin) * 10000 + margin;
 
     const otherMoves = state.passed ? 0 : legalMoves(board, -state.turn).length;
     const mobility = (state.moves.length - otherMoves) * state.turn * perspective;
     let value = 8 * mobility + (black + white > 50 ? 4 : 0.5) * margin;
     for (const { square, sides, diagonal } of corners) {
-      value += 155 * board[square] * perspective;
+      value += 155 * board[square] * perspective * sense;
       if (board[square] === EMPTY) {
-        value -= (32 * board[diagonal] + 16 * (board[sides[0]] + board[sides[1]])) * perspective;
+        value -= (32 * board[diagonal] + 16 * (board[sides[0]] + board[sides[1]])) * perspective * sense;
       }
     }
     return value;
@@ -101,7 +102,9 @@ function createReversi() {
 
   // Negamax on a private board. A pass changes perspective, never the
   // number of vacant squares. Stop after two passes even if holes remain.
-  function endgame(board, side, holes, alpha, beta, passed = false) {
+  // Negate the objective at the leaves, including double passes. Reversing
+  // the list of optimal standard moves would assume a cooperative rival.
+  function endgame(board, side, holes, alpha, beta, sense, passed = false) {
     let best = -65;
     for (const i of holes) {
       if (board[i]) continue;
@@ -109,7 +112,7 @@ function createReversi() {
       if (!flips.length) continue;
       board[i] = side;
       for (const f of flips) board[f] = side;
-      const value = -endgame(board, -side, holes, -beta, -alpha);
+      const value = -endgame(board, -side, holes, -beta, -alpha, sense);
       board[i] = EMPTY;
       for (const f of flips) board[f] = -side;
       if (value >= beta) return value;
@@ -117,14 +120,14 @@ function createReversi() {
       alpha = Math.max(value, alpha);
     }
     if (best !== -65) return best;
-    return passed ? margin(board, side) : -endgame(board, -side, holes, -beta, -alpha, true);
+    return passed ? sense * margin(board, side) : -endgame(board, -side, holes, -beta, -alpha, sense, true);
   }
 
   function exactMoves(state) {
     if (empties(state.board) > 10) throw new RangeError('Endgame requires ≤ 10 empty squares');
     const holes = Array.from(state.board.keys()).filter(i => !state.board[i]).sort((a,b) => priority(b)-priority(a));
     return state.moves.map(m => ({
-      square:m.square, value:-endgame(place(state.board,state.turn,m), -state.turn, holes, -65, 65)
+      square:m.square, value:-endgame(place(state.board,state.turn,m), -state.turn, holes, -65, 65, state.few ? -1 : 1)
     })).sort((a,b) => b.value-a.value);
   }
 
@@ -140,7 +143,7 @@ function createReversi() {
     }
     for (const {square, sides} of corners) if (b[square]) {
       for (const start of sides) {
-        for (let n=1;n<7 && b[square+n*(start-square)]===b[square];n++) value += b[square]*p*10;
+        for (let n=1;n<7 && b[square+n*(start-square)]===b[square];n++) value += b[square]*p*(state.few?-10:10);
       }
     }
     return value;
@@ -153,7 +156,7 @@ function createReversi() {
     const moves = state.moves;
     if (strong) moves.sort((a,b) => priority(b.square)-priority(a.square) || a.flips.length-b.flips.length);
     for (const move of moves) {
-      const next = resolveTurn(place(state.board, state.turn, move), -state.turn);
+      const next = resolveTurn(place(state.board, state.turn, move), -state.turn, state.few);
       const value = search(next, p, depth - 1, alpha, beta, strong);
       best = maximize ? Math.max(best, value) : Math.min(best, value);
       if (maximize) alpha = Math.max(alpha, best);
@@ -175,7 +178,7 @@ function createReversi() {
     if (level === 'easy') return sample(state.moves);
     const strong = level === 'expert';
     const ranked = level === 'greedy'
-      ? state.moves.map(m => ({square:m.square,value:m.flips.length + (isCorner(m.square)?20:0)})).sort((a,b)=>b.value-a.value)
+      ? state.moves.map(m => ({square:m.square,value:(state.few?-1:1)*(m.flips.length + (isCorner(m.square)?20:0))})).sort((a,b)=>b.value-a.value)
       : rank(state, strong ? 4 : 2, strong, strong ? 10 : 6);
     return sample(ranked.filter(m => m.value === ranked[0].value));
   }

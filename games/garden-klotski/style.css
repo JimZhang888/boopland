@@ -70,7 +70,7 @@ h1:lang(zh-CN) {letter-spacing:.12em}
 .piece.selected {z-index:3}
 .piece.selected .surface {stroke:#526e4b;stroke-width:2.25}
 .piece.hinted .surface {stroke:#99562e;stroke-width:3.5}
-.piece.dragging {z-index:8;cursor:grabbing;filter:drop-shadow(0 4px 3px #67532c4a)}
+.piece.pushing{transition:none;outline:3px dashed #b97023;outline-offset:-5px}.piece.dragging {z-index:8;cursor:grabbing;filter:drop-shadow(0 4px 3px #67532c4a)}
 .piece-tag {
   display:none;position:absolute;bottom:calc(var(--cell)*.12);right:calc(var(--cell)*.12);
   font:normal clamp(10px,calc(var(--cell)*.14),14px)/1 Georgia,serif;

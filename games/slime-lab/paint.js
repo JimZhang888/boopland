@@ -269,7 +269,20 @@ const SlimeArt = (() => {
       dent(c,x,y,d.r*(1+d.age*.48),recipe.color,max(0,1-d.age));
     }
     for(const b of fx.bubbles||[]){
-      if(!b.pop)bubble(c,b.x,b.y,b.r*b.size,recipe.color);
+      if(b.pop||!b.links)continue;
+      for(const j of b.links){
+        const a=fx.bubbles[j];
+        if(a.pop||a.size<=0)continue;
+        const d='M'+b.x+' '+b.y+'L'+a.x+' '+a.y;
+        path(c,d,null,'#9c594eb3',9);
+        path(c,d,null,'#ffdc78',6);
+        path(c,d,null,'#fff7cf',2);
+      }
+    }
+    for(const b of fx.bubbles||[]){
+      if(b.pop)continue;
+      bubble(c,b.x,b.y,b.r*b.size,recipe.color);
+      if(b.links&&b.size>0)charm(c,b.x,b.y+1,recipe.bits.at(-1)?.type??0,13*b.size,.1,'#fd9986');
     }
     for(const f of fx.flecks||[]){
       const a=f.age;

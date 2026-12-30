@@ -153,8 +153,13 @@ const BakeryArt = (() => {
      else{c.moveTo(-160,114);c.quadraticCurveTo(0,114-ratio*420,160,114)}
      c.lineTo(-160,114);fill(c,'#ffeec0','#d2995f',3);
    }
+   if(s===3&&w.weave){
+     c.setLineDash([5,6]);
+     for(const [x,y,u,v] of Bakery.motifs[o.r])line(c,x-240,y-160,u-240,v-160,'#9c5c368c',3);
+     c.setLineDash([]);
+   }
    if(s===3)for(let j=0;j<=w.count;j++){
-     let [x,y,u,v]=path(o,{step:3,count:j}),p=j<w.count?1:ratio;
+     let [x,y,u,v]=path(o,{step:3,count:j,weave:w.weave}),p=j<w.count?1:ratio;
      if(!p)continue;
      for(const [dy,color,thick] of [[2,'#fffbe2',14],[0,'#b27541',10],[0,'#e1ac69',6]])
        line(c,x-240,y-160+dy,x-240+(u-x)*p,y-160+(v-y)*p+dy,color,thick);
@@ -186,6 +191,13 @@ const BakeryArt = (() => {
    k.globalCompositeOperation='source-atop';
    k.globalAlpha=clamp(.67-amount*.0108,0,.7);k.fillStyle='#fff3ce';k.fillRect(0,0,416,416);
    k.globalAlpha=clamp((amount-64)*.019,0,.75);k.fillStyle='#4c1d08';k.fillRect(0,0,416,416);
+   k.globalAlpha=.93;
+   if(w.weave)for(const [a,b,u,v] of Bakery.motifs[o.r]){
+     const sy=o.r===2?.73:1.06;
+     for(const [dy,color,width]of [[5,'#fff0bd',16],[0,'#8d471d',13],[-1,'#e5a657',6]]){
+       line(k,208+(a-240)*1.14,208+(b-160)*sy+dy,208+(u-240)*1.14,208+(v-160)*sy+dy,color,width)
+     }
+   }
    k.globalCompositeOperation='source-over';k.globalAlpha=1;
    let size=s===4?144+w.rise*1.05:s===5?179+w.heat*.16:238;
    let x=s===5?205:240;

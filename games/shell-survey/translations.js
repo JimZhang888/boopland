@@ -1,4 +1,8 @@
 Folio.register({
+    project:["上排读数，下排布局数。点柱子试推，最多 {n} 种。","Tap a bar to test a reading. Up to {n} layouts.","棒を押して仮定。候補は最大{n}通り。","막대를 눌러 예측해요. 최대 {n}가지.","Touchez une barre pour simuler. Au plus {n} cas.","Balken antippen und testen. Bis zu {n} Fälle.","Toca una barra para simular. Hasta {n} casos.","Toque na barra para simular. Até {n} casos.","Chạm cột để thử. Tối đa {n} cách.","Tahmin için sütuna dokun. En çok {n} olasılık.","Ketuk batang untuk simulasi. Maks. {n} pola.","上排讀數，下排布局數。點柱子試推，最多 {n} 種。","Нажмите на столбик. До {n} вариантов.","Tocca una barra per simulare. Fino a {n} casi."],
+    branch:["假设读数 {d}，剩 {n} 种。◆ 必有，× 排除。","If {d}, {n} remain. ◆ certain, × ruled out.","仮に{d}なら{n}通り。◆ 確定、× 除外。","{d}라면 {n}가지. ◆ 확정, × 제외.","Si {d}, reste {n}. ◆ sûr, × exclu.","Bei {d} bleiben {n}. ◆ sicher, × entfällt.","Si da {d}, quedan {n}. ◆ fijo, × fuera.","Se der {d}, restam {n}. ◆ certo, × fora.","Nếu {d}, còn {n}. ◆ chắc, × loại.","{d} ise {n} kalır. ◆ kesin, × elendi.","Jika {d}, tersisa {n}. ◆ pasti, × gugur.","假設讀數 {d}，剩 {n} 種。◆ 必有，× 排除。","Если {d}, остаётся {n}. ◆ точно, × нет.","Se {d}, restano {n}. ◆ certo, × escluso."],
+    projectKey:["假设读数","Test reading","値を仮定","값 예측","Simuler","Wert testen","Simular","Simular","Thử số","Değer dene","Uji angka","假設讀數","Проверить число","Simula"],
+
   lens: ['推演', 'Explore', '推理', '분석', 'Analyser', 'Prüfen', 'Analizar', 'Analisar', "Phân tích", "İncele", "Analisis", "推演", "Анализ", "Analisi"],
   closeLens: ['收起', 'Close', '戻る', '닫기', 'Fermer', 'Zurück', 'Cerrar', 'Fechar', "Đóng", "Kapat", "Tutup", "收起", "Закрыть", "Chiudi"],
   compare: [

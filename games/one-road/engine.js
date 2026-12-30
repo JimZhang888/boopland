@@ -93,6 +93,11 @@
     if (b === 'G' && !collected(s).some(o=>o.kind==='K')) return 'locked';
     const n=l.numbers?.findIndex(q=>same(p,q));
     if (n>0 && !isVisited(s,l.numbers[n-1])) return 'order';
+    if (l.schedule) {
+      const beat=s.path.length;
+      if (l.schedule.some(o => (o.step===beat)!==same(o.position,p) ||
+        (same(p,l.finish)&&beat<o.step))) return 'offTime';
+    }
     if (same(p,l.finish)) {
       if (connected(s)!==l.houses.length) return 'missing';
       if (l.special && collected(s).length!==l.special.length) return 'missMark';
@@ -264,7 +269,57 @@
       special:[...base.special,{kind:'P',position:stop}].map(o=>({kind:rotate(o.kind),position:transform(o.position)}))
     });
   }
-  const api = { levels, create, move, undo, connected, stars, same, key, expand, routes, parse, advice, reason, kind, collected, restore, winds, isVisited, daily, bonus };
+  // Timetables are independent of the daily seed and parcel routes.
+  // Each clock sits on an empty square, and each requires a longer road.
+  const schedules=[
+    [[1,1,6]],
+    [[3,3,8]],
+    [[0,0,8]],
+    [[1,4,10]],
+    [[5,4,11]],
+    [[3,3,11]],
+    [[1,4,11]],
+    [[2,4,10]],
+    [[2,2,20]],
+    [[4,5,13]],
+    [[6,3,15]],
+    [[5,6,15]],
+    [[2,3,9]],
+    [[1,4,10]],
+    [[3,3,12]],
+    [[2,2,4]],
+    [[1,4,7]],
+    [[4,3,16]],
+    [[3,0,11]],
+    [[3,0,11]],
+    [[4,4,8]],
+    [[4,5,6]],
+    [[4,1,12]],
+    [[0,1,27]],
+    [[1,0,3],[3,1,6]],
+    [[2,2,11],[4,5,22]],
+    [[3,2,11],[4,5,21]],
+    [[0,3,11],[4,4,20]],
+    [[3,1,14],[4,4,24]],
+    [[0,2,14]],
+    [[3,4,2],[5,4,28]],
+    [[6,4,2],[2,3,15]],
+    [[3,5,14],[4,6,28]],
+    [[6,1,13],[2,4,36]],
+    [[6,0,16],[0,5,31]],
+    [[3,3,14],[5,6,35]]
+  ];
+  const errands=new WeakMap();
+  function clockwork(l) {
+    if(!errands.has(l)){
+      const schedule=schedules[l.id-1].map(([x,y,step])=>({position:[x,y],step}));
+      const timed={...l,schedule};
+      cache.set(timed,routes(l).filter(path=>schedule.every(o=>same(path[o.step],o.position))));
+      errands.set(l,solve(timed));
+    }
+    return errands.get(l);
+  }
+  const api = { clockwork, levels, create, move, undo, connected, stars, same, key, expand, routes, parse, advice, reason, kind, collected, restore, winds, isVisited, daily, bonus };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.OneRoad = api;
 })(typeof window === 'undefined' ? globalThis : window);

@@ -2,6 +2,9 @@
   'use strict';
   const messages = {
     'zh-CN': {
+      "lineTrial": "试排整段",
+      "lineCommit": "整段填入",
+      "lineRule": "点格子试填，可选数字会跟着交叉线索变化。整段填完再写入，一次撤销。",
       pageTitle:'铅笔数和 · Boopland', title:'铅笔数和', margin:'一格一格，把线索连起来。', boardLabel:'交叉数和棋盘', keypadLabel:'数字输入',
       easy:'入门', medium:'进阶', hard:'挑战', help:'玩法说明', menu:'更多操作', pause:'暂停', resume:'继续', close:'关闭', notes:'笔记', undo:'撤销', hint:'提示', check:'检查', erase:'擦除', digitLabel:'输入 {digit}',
       puzzle:'{level} · {number}/30', puzzleLabel:'打开题册，当前为{level}第{number}题', puzzleCard:'第{number}题，{cells}个白格，{status}', routeProgress:'手记 {step}/3', filledLabel:'已填 {filled}/{total} 格', timeLabel:'用时 {time}',
@@ -14,6 +17,9 @@
       solvedTitle:'这一页，写好了', solvedText:'所有横纵数和都吻合，数字也没有重复。', revealedTitle:'答案已展开', revealedText:'本局已结束，这次未计入完成。再拿起铅笔试一次吧。', resultStats:'用时 {time} · 填入提示 {hints} 次', next:'下一题', routeNext:'继续三题手记', routeComplete:'三页都完成了。给今天的耐心画一颗小星星。', finishRoute:'回到题册', backToBoard:'查看棋盘', pausedTitle:'让铅笔歇一会儿', pausedText:'计时已暂停，数字和笔记都留在这里。', deskTip:'1–9 填数 · N 切换笔记 · 方向键移动'
     },
     en: {
+      "lineTrial": "Try a run",
+      "lineCommit": "Enter run",
+      "lineRule": "Pick cells and try digits that fit the crossing clues. Enter a whole run or undo it in one step.",
       pageTitle:'Pencil Kakuro · Boopland', title:'Pencil Kakuro', margin:'One square, one little connection.', boardLabel:'Kakuro board', keypadLabel:'Number keypad',
       easy:'Easy', medium:'Medium', hard:'Hard', help:'How to play', menu:'More actions', pause:'Pause', resume:'Resume', close:'Close', notes:'Notes', undo:'Undo', hint:'Hint', check:'Check', erase:'Erase', digitLabel:'Enter {digit}',
       puzzle:'{level} · {number}/30', puzzleLabel:'Open puzzle book; currently {level} puzzle {number}', puzzleCard:'Puzzle {number}, {cells} white squares, {status}', routeProgress:'Trail {step}/3', filledLabel:'{filled}/{total} squares filled', timeLabel:'Time {time}',
@@ -26,6 +32,9 @@
       solvedTitle:'A page well finished', solvedText:'Every across and down sum fits, with no repeated numbers.', revealedTitle:'The answer is open', revealedText:'This attempt ended without completion credit. Pick up your pencil and try again.', resultStats:'Time {time} · {hints} hints filled', next:'Next puzzle', routeNext:'Continue the trail', routeComplete:'All three pages are finished. A little star for today’s patience.', finishRoute:'Back to puzzle book', backToBoard:'View board', pausedTitle:'Rest your pencil', pausedText:'The clock is paused. Your numbers and notes are waiting here.', deskTip:'1–9 enter · N notes · Arrow keys move'
     },
     ja: {
+      "lineTrial": "列を試す",
+      "lineCommit": "列を記入",
+      "lineRule": "マスを選び交差するヒントに合う数字を試そう。列全体を一括記入・取消。",
       pageTitle:'えんぴつカックロ · Boopland', title:'えんぴつカックロ', margin:'ひとマスずつ、手がかりをつなぐ。', boardLabel:'カックロの盤面', keypadLabel:'数字入力',
       easy:'入門', medium:'中級', hard:'上級', help:'遊び方', menu:'その他の操作', pause:'一時停止', resume:'再開', close:'閉じる', notes:'メモ', undo:'戻す', hint:'ヒント', check:'確認', erase:'消す', digitLabel:'{digit} を入力',
       puzzle:'{level} · {number}/30', puzzleLabel:'問題帳を開く。現在は{level}の第{number}問', puzzleCard:'第{number}問、白マス{cells}個、{status}', routeProgress:'手帳 {step}/3', filledLabel:'{filled}/{total} マス入力済み', timeLabel:'時間 {time}',
@@ -38,6 +47,9 @@
       solvedTitle:'このページ、完成', solvedText:'横も縦も合計が一致し、数字の重複もありません。', revealedTitle:'解答を開きました', revealedText:'今回はクリアに数えず終了しました。もう一度えんぴつを手に取りましょう。', resultStats:'時間 {time} · ヒント記入 {hints} 回', next:'次の問題', routeNext:'手帳の続きを解く', routeComplete:'3ページとも完成しました。今日の粘り強さに小さな星を。', finishRoute:'問題帳に戻る', backToBoard:'盤面を見る', pausedTitle:'えんぴつをひと休み', pausedText:'計時は停止中です。数字とメモはそのまま残っています。', deskTip:'1–9 入力 · N メモ · 矢印で移動'
     },
     ko: {
+      "lineTrial": "묶음 시험",
+      "lineCommit": "묶음 입력",
+      "lineRule": "칸을 눌러 교차 단서에 맞는 숫자를 시험하세요. 한 묶음을 한 번에 쓰고 되돌려요.",
       pageTitle:'연필 카쿠로 · Boopland', title:'연필 카쿠로', margin:'한 칸씩 단서를 이어 보세요.', boardLabel:'카쿠로 게임판', keypadLabel:'숫자 입력판',
       easy:'입문', medium:'중급', hard:'고급', help:'게임 방법', menu:'추가 작업', pause:'일시 정지', resume:'계속', close:'닫기', notes:'메모', undo:'실행 취소', hint:'힌트', check:'확인', erase:'지우기', digitLabel:'{digit} 입력',
       puzzle:'{level} · {number}/30', puzzleLabel:'문제집 열기. 현재 {level} {number}번 문제', puzzleCard:'{number}번 문제, 흰 칸 {cells}개, {status}', routeProgress:'수첩 {step}/3', filledLabel:'{filled}/{total}칸 입력', timeLabel:'시간 {time}',
@@ -50,6 +62,9 @@
       solvedTitle:'한 페이지 완성', solvedText:'가로와 세로의 모든 합이 맞고 중복 숫자도 없습니다.', revealedTitle:'정답을 펼쳤습니다', revealedText:'이번 도전은 완료 기록 없이 끝났습니다. 연필을 들고 다시 도전해 보세요.', resultStats:'시간 {time} · 힌트 입력 {hints}회', next:'다음 문제', routeNext:'세 문제 수첩 계속', routeComplete:'세 페이지를 모두 마쳤습니다. 오늘의 끈기에 작은 별 하나!', finishRoute:'문제집으로', backToBoard:'게임판 보기', pausedTitle:'연필을 잠시 쉬게 해요', pausedText:'시간이 멈췄습니다. 숫자와 메모는 그대로 기다립니다.', deskTip:'1–9 입력 · N 메모 · 방향키 이동'
     },
     fr: {
+      "lineTrial": "Tester une série",
+      "lineCommit": "Inscrire la série",
+      "lineRule": "Testez des chiffres selon les indices croisés. Validez ou annulez la série en une fois.",
       pageTitle:'Kakuro au crayon · Boopland', title:'Kakuro au crayon', margin:'Reliez les indices, case après case.', boardLabel:'Grille de kakuro', keypadLabel:'Pavé numérique',
       easy:'Facile', medium:'Moyen', hard:'Difficile', help:'Règles du jeu', menu:'Autres actions', pause:'Pause', resume:'Reprendre', close:'Fermer', notes:'Notes', undo:'Annuler', hint:'Indice', check:'Vérifier', erase:'Effacer', digitLabel:'Saisir {digit}',
       puzzle:'{level} · {number}/30', puzzleLabel:'Ouvrir le carnet ; grille actuelle : {level}, numéro {number}', puzzleCard:'Grille {number}, {cells} cases blanches, {status}', routeProgress:'Carnet {step}/3', filledLabel:'{filled}/{total} cases remplies', timeLabel:'Temps {time}',
@@ -62,6 +77,9 @@
       solvedTitle:'Une page bien remplie', solvedText:'Toutes les sommes horizontales et verticales sont justes, sans répétition.', revealedTitle:'La solution est ouverte', revealedText:'Cet essai s’est terminé sans valider la grille. Reprenez votre crayon pour réessayer.', resultStats:'Temps {time} · {hints} indices saisis', next:'Grille suivante', routeNext:'Poursuivre le parcours', routeComplete:'Les trois pages sont terminées. Une petite étoile pour votre patience.', finishRoute:'Retour au carnet', backToBoard:'Voir la grille', pausedTitle:'Posez votre crayon', pausedText:'Le chrono est arrêté. Vos chiffres et vos notes vous attendent.', deskTip:'1–9 saisir · N notes · Flèches déplacer'
     },
     de: {
+      "lineTrial": "Reihe testen",
+      "lineCommit": "Reihe eintragen",
+      "lineRule": "Felder wählen und passende Ziffern testen. Die Reihe in einem Schritt eintragen oder zurücknehmen.",
       pageTitle:'Bleistift-Kakuro · Boopland', title:'Bleistift-Kakuro', margin:'Feld für Feld verbinden sich die Hinweise.', boardLabel:'Kakuro-Spielfeld', keypadLabel:'Zifferntasten',
       easy:'Leicht', medium:'Mittel', hard:'Schwer', help:'Spielregeln', menu:'Weitere Aktionen', pause:'Pause', resume:'Fortsetzen', close:'Schließen', notes:'Notizen', undo:'Zurück', hint:'Tipp', check:'Prüfen', erase:'Löschen', digitLabel:'{digit} eingeben',
       puzzle:'{level} · {number}/30', puzzleLabel:'Rätselheft öffnen; aktuell {level}, Rätsel {number}', puzzleCard:'Rätsel {number}, {cells} weiße Felder, {status}', routeProgress:'Heft {step}/3', filledLabel:'{filled}/{total} Felder ausgefüllt', timeLabel:'Zeit {time}',
@@ -74,6 +92,9 @@
       solvedTitle:'Eine Seite ist geschafft', solvedText:'Alle waagerechten und senkrechten Summen stimmen, ohne doppelte Zahlen.', revealedTitle:'Die Lösung liegt offen', revealedText:'Dieser Versuch endete ohne Erfolgseintrag. Nimm den Bleistift und versuche es erneut.', resultStats:'Zeit {time} · {hints} Tipps eingetragen', next:'Nächstes Rätsel', routeNext:'Rätselrunde fortsetzen', routeComplete:'Alle drei Seiten sind fertig. Ein kleiner Stern für deine Geduld.', finishRoute:'Zurück zum Rätselheft', backToBoard:'Spielfeld ansehen', pausedTitle:'Eine Pause für den Bleistift', pausedText:'Die Uhr steht still. Deine Zahlen und Notizen warten hier.', deskTip:'1–9 eingeben · N Notizen · Pfeile bewegen'
     },
     es: {
+      "lineTrial": "Probar tramo",
+      "lineCommit": "Anotar tramo",
+      "lineRule": "Prueba cifras según las pistas cruzadas. Anota o deshaz todo el tramo en un paso.",
       pageTitle:'Kakuro a lápiz · Boopland', title:'Kakuro a lápiz', margin:'Une las pistas, casilla a casilla.', boardLabel:'Tablero de kakuro', keypadLabel:'Teclado numérico',
       easy:'Fácil', medium:'Medio', hard:'Difícil', help:'Cómo jugar', menu:'Más acciones', pause:'Pausa', resume:'Continuar', close:'Cerrar', notes:'Notas', undo:'Deshacer', hint:'Pista', check:'Revisar', erase:'Borrar', digitLabel:'Escribir {digit}',
       puzzle:'{level} · {number}/30', puzzleLabel:'Abrir cuaderno; puzle actual: {level}, número {number}', puzzleCard:'Puzle {number}, {cells} casillas blancas, {status}', routeProgress:'Ruta {step}/3', filledLabel:'{filled}/{total} casillas llenas', timeLabel:'Tiempo {time}',
@@ -86,6 +107,9 @@
       solvedTitle:'Una página terminada', solvedText:'Todas las sumas horizontales y verticales encajan, sin repeticiones.', revealedTitle:'La solución está abierta', revealedText:'Este intento terminó sin marcarse como completado. Toma el lápiz e inténtalo de nuevo.', resultStats:'Tiempo {time} · {hints} pistas escritas', next:'Siguiente puzle', routeNext:'Continuar la ruta', routeComplete:'Has terminado las tres páginas. Una pequeña estrella por tu paciencia.', finishRoute:'Volver al cuaderno', backToBoard:'Ver tablero', pausedTitle:'Deja descansar el lápiz', pausedText:'El reloj está en pausa. Tus números y notas siguen aquí.', deskTip:'1–9 escribir · N notas · Flechas mover'
     },
     'pt-BR': {
+      "lineTrial": "Testar trecho",
+      "lineCommit": "Preencher trecho",
+      "lineRule": "Teste dígitos conforme as pistas cruzadas. Preencha ou desfaça o trecho de uma vez.",
       pageTitle:'Kakuro a lápis · Boopland', title:'Kakuro a lápis', margin:'Ligue as pistas, uma casa de cada vez.', boardLabel:'Tabuleiro de kakuro', keypadLabel:'Teclado numérico',
       easy:'Fácil', medium:'Médio', hard:'Difícil', help:'Como jogar', menu:'Mais ações', pause:'Pausar', resume:'Continuar', close:'Fechar', notes:'Notas', undo:'Desfazer', hint:'Dica', check:'Verificar', erase:'Apagar', digitLabel:'Digitar {digit}',
       puzzle:'{level} · {number}/30', puzzleLabel:'Abrir caderno; desafio atual: {level}, número {number}', puzzleCard:'Desafio {number}, {cells} casas brancas, {status}', routeProgress:'Trilha {step}/3', filledLabel:'{filled}/{total} casas preenchidas', timeLabel:'Tempo {time}',
@@ -98,6 +122,9 @@
       solvedTitle:'Uma página terminada', solvedText:'Todas as somas horizontais e verticais conferem, sem números repetidos.', revealedTitle:'A solução foi aberta', revealedText:'Esta tentativa terminou sem contar como concluída. Pegue o lápis e tente novamente.', resultStats:'Tempo {time} · {hints} dicas preenchidas', next:'Próximo desafio', routeNext:'Continuar a trilha', routeComplete:'As três páginas estão prontas. Uma estrelinha pela sua paciência.', finishRoute:'Voltar ao caderno', backToBoard:'Ver tabuleiro', pausedTitle:'Deixe o lápis descansar', pausedText:'O relógio está pausado. Seus números e notas esperam por você.', deskTip:'1–9 digitar · N notas · Setas mover'
     },
     "vi": {
+      "lineTrial": "Thử dãy",
+      "lineCommit": "Điền dãy",
+      "lineRule": "Chọn ô thử số theo gợi ý giao nhau. Điền hoặc hoàn tác cả dãy trong một bước.",
       "pageTitle": "Kakuro bút chì · Boopland",
       "title": "Kakuro bút chì",
       "margin": "Nối các gợi ý, từng ô một.",
@@ -196,6 +223,9 @@
       "deskTip": "1–9 điền số · N ghi chú · Mũi tên di chuyển"
     },
     "tr": {
+      "lineTrial": "Dizi dene",
+      "lineCommit": "Diziyi yaz",
+      "lineRule": "Kesişen ipuçlarına göre hücrelere rakam dene. Diziyi tek seferde yaz veya geri al.",
       "pageTitle": "Kalemle Kakuro · Boopland",
       "title": "Kalemle Kakuro",
       "margin": "İpuçlarını kare kare birleştir.",
@@ -294,6 +324,9 @@
       "deskTip": "1–9 rakam · N notlar · Oklar gezinme"
     },
     "id": {
+      "lineTrial": "Coba deret",
+      "lineCommit": "Isi deret",
+      "lineRule": "Pilih petak dan coba angka sesuai petunjuk silang. Isi atau urungkan deret sekaligus.",
       "pageTitle": "Kakuro Pensil · Boopland",
       "title": "Kakuro Pensil",
       "margin": "Hubungkan petunjuk, petak demi petak.",
@@ -392,6 +425,9 @@
       "deskTip": "1–9 isi · N catatan · Panah pindah"
     },
     "zh-TW": {
+      "lineTrial": "試排整段",
+      "lineCommit": "整段填入",
+      "lineRule": "點格子試填，可選數字會跟著交叉線索變化。整段填完再寫入，一次撤銷。",
       "pageTitle": "鉛筆數和 · Boopland",
       "title": "鉛筆數和",
       "margin": "一格一格，把線索連起來。",
@@ -490,6 +526,9 @@
       "deskTip": "1–9 填數 · N 切換筆記 · 方向鍵移動"
     },
     "ru": {
+      "lineTrial": "Проба ряда",
+      "lineCommit": "Внести ряд",
+      "lineRule": "Пробуй цифры по подсказкам на пересечениях. Внеси или отмени ряд целиком.",
       "pageTitle": "Какуро карандашом · Boopland",
       "title": "Какуро карандашом",
       "margin": "Сопоставляйте подсказки, клетка за клеткой.",
@@ -588,6 +627,9 @@
       "deskTip": "1–9 ввод · N заметки · Стрелки переход"
     },
     "it": {
+      "lineTrial": "Prova serie",
+      "lineCommit": "Inserisci serie",
+      "lineRule": "Prova le cifre in base agli indizi incrociati. Inserisci o annulla la serie in un colpo solo.",
       "pageTitle": "Kakuro a matita · Boopland",
       "title": "Kakuro a matita",
       "margin": "Collega gli indizi, una casella alla volta.",

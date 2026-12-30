@@ -43,9 +43,27 @@
       this.beat = 0; this.tasks = 0; this.runs = 0; this.peak = 0;
       this.watchHeld = 0; this.lastRelease = -Infinity;
       this.taskScore = 0; this.riskScore = 0; this.perfects = 0;
+      this.deferred = null;
       this.log = []; this.flash = null; this.done = [];
     }
-    taskAt(ahead=0) { return TASKS[desks[this.plan.desk][(this.tasks + this.plan.offset + ahead) % 3]]; }
+    taskAt(ahead=0) {
+      let n=this.tasks+ahead;
+      if(this.deferred) {
+        if(n===this.deferred.start) n++;
+        else if(n===this.deferred.start+1) n--;
+      }
+      return TASKS[desks[this.plan.desk][(n+this.plan.offset)%3]];
+    }
+    get canSwap() {
+      return this.state==='playing' && !this.paused && !this.held && !this.caughtFor &&
+        !this.warning && !this.watching && !this.deferred;
+    }
+    swap() {
+      if(!this.canSwap) return false;
+      this.deferred={start:this.tasks,beat:this.beat};
+      this.beat=0;
+      return true;
+    }
     get task() { return this.taskAt(); }
     get target() { return this.plan.target; }
     get won() {
@@ -72,6 +90,10 @@
       if (++this.beat < task.beats.length) { this.notify('stepOK',{n:this.beat}); return; }
       this.beat = 0;
       this.tasks++; this.done.push(task.id);
+      if(this.deferred) {
+        if(this.tasks===this.deferred.start+1) this.beat=this.deferred.beat;
+        else this.deferred=null;
+      }
       this.taskScore += task.points; this.score += task.points;
       if (this.plan.desk === 0) this.energy = Math.min(100, this.energy+35);
       this.notify('taskOK',{name:task.id,n:task.points});

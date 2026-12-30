@@ -41,6 +41,7 @@
     const row=(i,x,l)=>({id:i,x,tip:x,v:10,l,from:l,to:l,shift:0,turn:0,plan:0,
       phase:i*2,pose:0,throw:0,hot:false,done:0});
     const s={id,t:0,bikes:[row(0,0,id===1?0:1),...c.pack.map(([x,l],i)=>row(i+1,x,l))],
+      reserve:0,window:0,surge:0,
       e:id<2?.32:.78,dr:0,behind:0,rest:0,held:false,down:false,block:0,
       launch:0,spent:0,drafted:0,passes:0,oldRank:c.pack.length+1,photo:null,toast:'',notice:0,splits:[0]};
     const d=draft(s);s.dr=d.strength;s.behind=d.id;
@@ -79,13 +80,19 @@
   function steer(s,d) {
     const p=s.bikes[0];
     if(p.shift && p.shift<.15){s.queue=d;return}
-    if(move(s,p,p.to+d))s.notice=0;
+    if(move(s,p,p.to+d)){
+      // A manual exit opens a sprint window once both wheels clear the lane.
+      s.window=!s.classic&&s.reserve===1&&!s.held?SHIFT+.82:0;
+      s.reserve=0;s.notice=0;
+    }
   }
   function press(s,on){
     if(on===s.down)return;
     s.down=on;
-    if(!on){s.held=false;return}
+    if(!on){s.held=false;s.surge=0;return}
     if(s.rest>0||s.e<.11){signal(s,'rest');return}
+    s.surge=s.window>0&&!s.bikes[0].shift?1.14:0;
+    s.reserve=s.window=0;
     s.held=true;
     s.waiting=true;
     s.notice=0;
@@ -137,11 +144,17 @@
     s.block=s.held&&jam?1:0;
     s.rest=Math.max(0,s.rest-dt);
     p.hot=s.held&&!jam;
+    s.window=Math.max(0,s.window-dt);
+    if(!p.hot)s.surge=0;
+    else s.surge=Math.max(0,s.surge-dt);
+    if(!s.rest&&!s.held&&!p.shift&&d.strength>.74)
+      s.reserve=Math.min(1,s.reserve+dt*d.strength/1.35);
+    else s.reserve=Math.max(0,s.reserve-dt*2.5);
     if(p.hot){
       if(s.waiting){s.launch=c.m-p.x;s.waiting=false}
       s.e=Math.max(0,s.e-dt*drain(sec));
       if(!s.e){s.held=false;s.rest=2.15;s.spent=c.m-p.x}
-      return 14.37+(s.id>=6?.56:s.id>=2?.17:0);
+      return 14.37+1.55*Math.min(1,s.surge*2.5)+(s.id>=6?.56:s.id>=2?.17:0);
     }
     if(!s.rest){
       s.e=clamp(s.e+dt*(d.strength*(s.id<2?.72:.57)+.058-.14*(sec.wind<0&&!d.id)),0,c.cap);

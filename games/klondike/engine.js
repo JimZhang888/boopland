@@ -220,6 +220,29 @@
       return { version: VERSION, present: clone(input.present), history: input.history.map(clone) };
     } catch { return null; }
   }
-  return Object.freeze({ VERSION, HISTORY_LIMIT, SUITS, rank, suit, red, random, shuffle, create, clone, validate, isWon,
+  // In this side puzzle each suit starts at ten. Only a pile's top card can leave.
+  const finishes = [1114,481,704,789,3353,1685,1465,14651,818,3158,1001,14826,6502,2468,3268,35335,12470,7950,1875,37522,35329,36572,33887,39879];
+  function finishDeal(i) {
+    const deck=shuffle(finishes[i]).filter(c=>rank(c)>10);
+    return { piles:Array.from({length:4},(_,j)=>deck.slice(3*j,3*j+3)), tray:null, ends:[10,10,10,10] };
+  }
+  function finishMove(s,col) {
+    const card=s.piles[col]?.at(-1);
+    if(card==null)return null;
+    const home=c=>rank(c)===s.ends[suit(c)]+1;
+    if(!home(card) && s.tray!=null)return null;
+    const n={piles:s.piles.map(a=>a.slice()),tray:s.tray,ends:s.ends.slice()};
+    n.piles[col].pop();
+    if(!home(card))n.tray=card;
+    else{
+      n.ends[suit(card)]++;
+      if(n.tray!=null && rank(n.tray)===n.ends[suit(n.tray)]+1){
+        n.ends[suit(n.tray)]++;
+        n.tray=null;
+      }
+    }
+    return n;
+  }
+  return Object.freeze({ finishes, finishDeal, finishMove, VERSION, HISTORY_LIMIT, SUITS, rank, suit, red, random, shuffle, create, clone, validate, isWon,
     sourceCards, canMove, apply, canCollect, legalMoves, hint, createSession, act, undo, restart, serialize, restore });
 });

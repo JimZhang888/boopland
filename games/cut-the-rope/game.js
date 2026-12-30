@@ -54,6 +54,8 @@
   }
   function levelName(index) { return t('level' + index); }
   function hint() {
+    if (state.ropes.some(r => r.clip && !r.cut)) return t('pinned');
+    if (!state.candy.bubble && state.status==='playing' && state.ropes.every(r=>r.cut&&!r.clip)) return t('clipHint');
     if (state.candy.bubble && state.ropes.every(r => r.cut)) return t('bubbleHint');
     if (!state.candy.bubble && state.ropes.every(r => r.cut)) return t('cutDone');
     if (!state.level.bubble && state.cuts > 0 && state.cuts === state.ropes.length - 1) {
@@ -178,12 +180,23 @@
     if (!rope || rope.cut || !beginInput()) return;
     E.cut(state, index); consumeEvents();
   }
+  function pinAt({x,y}) {
+    if (!E.pin(state,x,y)) return;
+    const rope = state.ropes.at(-1);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.rope = String(rope.id);
+    button.textContent = String(rope.id + 1);
+    button.onclick = () => cutRope(rope.id);
+    $('rope-buttons').replaceChildren(button);
+    sync();
+  }
   function popBubble() { if (state.candy.bubble && beginInput()) { E.pop(state); consumeEvents(); } }
   $('game').addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || !beginInput()) return;
     event.preventDefault(); const point = scene.point(event.clientX, event.clientY);
     if (state.candy.bubble && Math.hypot(point.x - state.candy.x, point.y - state.candy.y) <= 40) { E.pop(state); consumeEvents(); return; }
-    pointer = { id: event.pointerId, point, start: point, moved: false };
+    pointer = { id: event.pointerId, point, start: point, moved: false, free:state.ropes.every(r=>r.cut) };
     $('game').setPointerCapture(event.pointerId); scene.trail.push({ ...point, life: .22 }); sync();
   });
   $('game').addEventListener('pointermove', event => {
@@ -198,7 +211,8 @@
     const point = scene.point(event.clientX, event.clientY);
     // A very fast flick may arrive as a press and release with no move.
     if (!pointer.moved && Math.hypot(point.x - pointer.start.x, point.y - pointer.start.y) <= 4) {
-      E.swipe(state, point, point, Math.min(20, 10 / scene.scale));
+      if (pointer.free) pinAt(point);
+      else E.swipe(state, point, point, Math.min(20, 10 / scene.scale));
     }
     else E.swipe(state, pointer.point, point, Math.min(15, 7 / scene.scale));
     releasePointer(); consumeEvents();
@@ -226,8 +240,13 @@
     if (dialog.open || event.repeat || event.ctrlKey || event.metaKey || event.altKey || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
     const key = event.key.toLowerCase();
     if (key === ' ' && event.target.closest('button,a')) return;
-    if (['1', '2', '3', 'b', 'r', 'p', ' ', 'escape'].includes(key)) event.preventDefault();
-    if (/^[1-3]$/.test(key)) cutRope(Number(key) - 1);
+    if (['1', '2', '3', '4', 'q', 'e', 'x', 'b', 'r', 'p', ' ', 'escape'].includes(key)) event.preventDefault();
+    if (/^[1-4]$/.test(key)) cutRope(Number(key) - 1);
+    if (key==='x' && state.ropes.at(-1).clip) cutRope(state.ropes.length-1);
+    if ((key==='q' || key==='e') && started && !manuallyPaused) {
+      pinAt({x:Math.min(580,Math.max(20,state.candy.x+(key==='q'?-90:90))),
+        y:Math.min(540,Math.max(20,state.candy.y+(state.candy.bubble ? 100 : -100)))});
+    }
     if (key === 'b') popBubble();
     if (key === 'r') { load(state.index); $('play').focus({ preventScroll: true }); }
     if (key === ' ' || key === 'p') togglePlay();

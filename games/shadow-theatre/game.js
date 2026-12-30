@@ -60,6 +60,7 @@
       });
     }catch{ /* Invalid JSON starts a fresh performance. */ }
   }
+  let paired=false,partner=1;
   let index,scene,actors,goals,selected=0,moves=0,history=[],hint=0,assisted=false;
   let outcome='',linked=false,point=false,edit=null,modal='',reel=null,burst=null;
   let mapping={x:0,y:0,k:1},frame=0,dirty=true,score;
@@ -107,7 +108,7 @@
     history=d?.history?.slice()||[];moves=d?.moves||0;selected=d?.sel||0;
     actors=d?unpack(i,d.frame):list(i,'start');actors.forEach(confine);
     goals=list(i,'goal');S.buildTarget(goals);
-    point=linked=false;hint=0;assisted=!!d?.assisted;dirty=true;
+    point=linked=paired=false;partner=selected===0?1:0;hint=0;assisted=!!d?.assisted;dirty=true;
     $('cast').replaceChildren(...actors.map((a,i)=>{
       const b=make('button','');b.className='cast-piece';b.onclick=()=>select(i);
       const icon=make('canvas','');icon.setAttribute('aria-hidden','true');b.append(icon,make('span',''));return b;
@@ -138,6 +139,7 @@
       if(gap(a,g)>.02)needs.push(t('point'));
       return name(selected)+' · '+(needs.join(' · ')||'✓');
     }
+    if(paired)return t('paired');
     if(links()&&!exact(a,g))return t('duo');
     if(db.hard&&!moves)return t(scene.duet?'duo':'par');
     if(!moves)return t('hint'+(index+1));
@@ -169,6 +171,7 @@
     $('mode').title=t('switch');$('mode').disabled=!!reel;
     $('moves').textContent=moves+(db.hard?' / '+scene.limit:'');
     for(const [i,b] of [...$('cast').children].entries()){
+      b.classList.toggle('partner',paired&&i===partner);
       b.lastChild.textContent=b.title=name(i);b.setAttribute('aria-label',name(i));b.setAttribute('aria-pressed',i===selected);
     }
     $('quality-undo').disabled=!history.length;
@@ -177,6 +180,8 @@
     $('adjust').hidden=!!(outcome||reel)||!scene.depth;
     $('angle-row').hidden=!parts[actors[selected].kind].moving;
     $('mirror').hidden=!scene.mirror;
+    $('pair').hidden=!!scene.duet;
+    $('pair').setAttribute('aria-pressed',paired);
     $('link').hidden=!scene.duet;
     $('link').setAttribute('aria-pressed',links());
     $('place').setAttribute('aria-pressed',point);
@@ -198,6 +203,7 @@
   }
   function select(i){
     if(edit||!free())return;
+    if(selected!==i)partner=selected;
     selected=i;hint=0;point=false;
     sync();redraw();
   }
@@ -214,13 +220,19 @@
     if(!edit)return;
     actors=edit.before;release();dirty=true;sync();redraw();
   }
+  // Clip the shared displacement against both outlines. Repeated drags must not
+  // compress the gap when the second rod reaches the edge of the silk.
+  function carry(a,b,start,other,sign){
+    b.x=other.x+sign*(a.x-start.x);b.y=other.y+(a.y-start.y);
+    confine(b);
+    a.x=start.x+sign*(b.x-other.x);a.y=start.y+(b.y-other.y);
+  }
   function shift(x,y){
     const start=edit.before[selected],a=actors[selected];
     a.x=x;a.y=y;confine(a);
-    if(links()){
-      const j=1-selected,b=actors[j],other=edit.before[j];
-      b.x=other.x-(a.x-start.x);b.y=other.y+a.y-start.y;confine(b);
-      a.x=start.x-(b.x-other.x);a.y=start.y+b.y-other.y;
+    if(links()||paired){
+      const j=paired?partner:1-selected;
+      carry(a,actors[j],start,edit.before[j],paired?1:-1);
     }
   }
   const magnet=()=>clamp(12/mapping.k,10,24);
@@ -230,6 +242,10 @@
     const a=actors[selected],g=target();
     if(!exact(a,before[selected])){
       if(type==='move'&&gap(a,g)<=magnet())shift(g.x,g.y);
+      else if(type==='move'&&index===0&&!paired&&gap(a,actors[partner])<=magnet()){
+        // The swallow's two cut-outs share one rivet, even off the target.
+        shift(actors[partner].x,actors[partner].y);
+      }
       if(type==='angle'&&Math.abs(a.angle-g.angle)<=6)a.angle=g.angle;
       if(type==='distance'&&Math.abs(a.distance-g.distance)<=5)a.distance=g.distance;
       confine(a);
@@ -270,7 +286,7 @@
     const p=world(e),g=S.grip(actors[selected]),touch=e.pointerType==='touch';
     const rotate=!point&&g&&gap(p,g)*mapping.k<=(touch?16:11)&&gap(p,g)<gap(p,actors[selected]);
     if(!rotate&&!point){
-      const id=pick(p,touch);if(id!==selected){selected=id;hint=0;sync();redraw();}
+      const id=pick(p,touch);if(id!==selected)select(id);
     }
     begin(rotate?'angle':'move',e);edit.p=p;
     if(rotate)Object.assign(edit,{g,initial:Math.atan2(p.y-g.py,p.x-g.px)});
@@ -341,6 +357,7 @@
   $('reset').onclick=()=>{if(!edit)open(index,true);};
   $('mode').onclick=()=>{if(!edit)open(index,false,!db.hard);};
   $('place').onclick=()=>{if(!edit){point=!point;sync();redraw();}};
+  $('pair').onclick=()=>{if(!edit&&free()&&!scene.duet){paired=!paired;hint=0;sync();redraw();}};
   $('link').onclick=()=>{if(!edit){if(selected>1)select(0);linked=!linked;sync();redraw();}};
   $('mirror').onclick=()=>{if(begin('flip')){actors[selected].flip^=1;confine(actors[selected]);finish();}};
   $('hint').onclick=()=>{
@@ -361,7 +378,7 @@
   }
   function rod(a,i,k){
     const endX=a.x+(i%2?-1:1)*-38, endY=H+mapping.y/k+2;
-    const active=i===selected||links()&&i<2;
+    const active=i===selected||links()&&i<2||paired&&i===partner;
     ctx.lineCap='round';
     ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(endX,endY);
     ctx.strokeStyle=active?'#6d4027':'#714f3399';ctx.lineWidth=(active?3.6:2.4)/k;ctx.stroke();
@@ -389,9 +406,10 @@
         ctx.save();ctx.globalAlpha=.48;drawActor(ctx,g,true);ctx.restore();
       }
       actors.forEach((p,i)=>rod(p,i,k));
-      if(links()){
+      if(links()||paired){
         ctx.save();ctx.strokeStyle='#565a41';ctx.lineWidth=1.5/k;ctx.setLineDash([5/k,4/k]);
-        ctx.beginPath();ctx.moveTo(actors[0].x,actors[0].y);ctx.lineTo(actors[1].x,actors[1].y);ctx.stroke();ctx.restore();
+        ctx.beginPath();const mate=actors[paired?partner:1-selected];
+        ctx.moveTo(a.x,a.y);ctx.lineTo(mate.x,mate.y);ctx.stroke();ctx.restore();
       }
     }
     const team=reel?perform(now):actors;
@@ -406,10 +424,17 @@
     if(playing){
       ctx.lineWidth=1/k;
       actors.forEach((p,i)=>{
-        const active=i===selected||links()&&i<2;
+        const active=i===selected||links()&&i<2||paired&&i===partner;
         dot(p.x,p.y,(active?5:3)/k,active?'#fee6a0':'#d5b479');
         if(active)dot(p.x,p.y,1.8/k,'#814627');
       });
+      if(paired){
+        ctx.save();ctx.lineWidth=2/k;ctx.strokeStyle='#2f6555';ctx.setLineDash([4/k,3/k]);
+        for(const joint of [a,actors[partner]]){
+          ctx.beginPath();ctx.arc(joint.x,joint.y,10/k,0,Math.PI*2);ctx.stroke();
+        }
+        ctx.restore();
+      }
       S.drawHandle(ctx,a,k);
       if(hint>1||hot||index===0&&!exact(a,g)){
         ctx.save();ctx.strokeStyle='#905434';ctx.lineWidth=1.3/k;ctx.setLineDash([3/k,4/k]);
@@ -528,7 +553,7 @@
     }else if(which==='pause'){
       copy.append(make('h3',t('scene'+((reel?.clips[reel.part].i??index)+1))),make('p',cue()));
     }else{
-      for(const key of ['helpMove','helpLight','helpScore','helpPose','helpLink','helpMode'])copy.append(make('p',t(key)));
+      for(const key of ['helpMove','helpLight','helpScore','helpPose','helpPair','helpLink','helpMode'])copy.append(make('p',t(key)));
     }
     $('close').focus({preventScroll:true});copy.scrollTop=0;
     if(which==='book')copy.querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest'});

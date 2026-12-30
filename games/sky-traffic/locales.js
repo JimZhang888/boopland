@@ -142,6 +142,7 @@
       "18 voli, due piste, vento contrario e tre zone vietate. Stabilisci l’ordine degli arrivi per chiudere la serata in sicurezza."
     ]
   };
+  long.orderHint = ["暂停点航点，过点后按箭头数调速，再点可切换","Pause and tap a waypoint to set speed after it","一時停止中に経由点をタップして通過後の速度を変更","일시정지 후 경유지를 눌러 통과 후 속도 설정","En pause, touchez un point pour régler la vitesse en sortie","In Pause Wegpunkt für Tempo danach antippen","En pausa, toca un punto para fijar la velocidad al salir","Em pausa, toque num ponto para definir a velocidade de saída","Tạm dừng, chạm điểm bay để đặt tốc độ sau đó","Duraklatıp noktaya dokun, geçiş sonrası hızı ayarla","Jeda, ketuk titik untuk atur laju setelahnya","暫停點航點，過點後按箭頭數調速，再點可切換","На паузе коснитесь точки для смены скорости после неё","In pausa, tocca il punto per la velocità in uscita"];
   const languages = ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
   const dictionaries = {};
   languages.forEach((lang, i) => {

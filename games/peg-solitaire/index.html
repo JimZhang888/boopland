@@ -65,6 +65,15 @@
               <ellipse rx="16.15" ry="16.1" cy="-.6" fill="#c7dc503d" stroke="#735d29" stroke-opacity=".65" stroke-width=".62"/>
               <path d="M-11-6Q-9-11-4-12" stroke="#ffffdf" opacity=".85" stroke-width="1.8" stroke-linecap="round" fill="none"/>
             </g>
+            <radialGradient id="sunlight" cx=".36" cy=".25" r=".8">
+              <stop stop-color="#fffbc2"/><stop offset=".52" stop-color="#ffca53"/><stop offset="1" stop-color="#dd731a"/>
+            </radialGradient>
+            <g id="sunPea">
+              <ellipse cx="1" cy="4" rx="16.3" ry="14.7" fill="#79421d54"/>
+              <circle r="16" fill="url(#sunlight)" stroke="#8e4519" stroke-width="1.3"/>
+              <path d="M-11-6Q-9-11-4-12" stroke="#ffffdf" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M0-10 3-3 10-2 5 3 6 10 0 6-6 10-5 3-10-2-3-3Z" fill="#97431d" stroke="#fff2ae" stroke-width="1.2" stroke-linejoin="round"/>
+            </g>
             <path id="star" d="M0-9 2.7-3.2 9-2 4.5 2.6 5.6 9 0 5.8-6 9-4.5 2.5-9-2-3-3Z" fill="#d97137" stroke="#913e26" stroke-linejoin="round"/>
           </defs>
           <g id="geometry"></g><g id="holes"></g><g id="instruction" pointer-events="none" aria-hidden="true"></g><g id="fx" pointer-events="none" aria-hidden="true"></g>
@@ -134,7 +143,7 @@
   <dialog id="rules" aria-labelledby="rulesTitle">
     <div class="cap"><h2 id="rulesTitle" data-i18n="peg.help"></h2><button class="close"></button></div>
     <svg class="demo" viewBox="0 0 210 68" aria-hidden="true"><rect x="13" y="24" width="180" height="42" rx="9" fill="url(#amber)" stroke="#ac743a"/><use href="#well" x="166" y="45"/><use href="#pea" x="103" y="45"/><use href="#pea" x="40" y="45"/><path d="M53 29Q102-11 156 29" fill="none" stroke="#435932" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#tip)"/></svg>
-    <p data-i18n="peg.rules"></p><p data-i18n="peg.controls"></p><p data-i18n="peg.medals"></p><p data-i18n="peg.keys"></p>
+    <p data-i18n="peg.rules"></p><p data-i18n="peg.controls"></p><p data-i18n="peg.medals"></p><p data-i18n="peg.tip10"></p><p data-i18n="peg.keys"></p>
     <button class="primary closeText" data-i18n="peg.close"></button>
   </dialog>
   <dialog id="paused" aria-labelledby="pauseTitle">
@@ -159,9 +168,9 @@
     <p data-i18n="peg.medals"></p>
   </dialog>
   <script src="../../i18n.js?v=e0f0a0ef4720"></script>
-  <script src="translations.js?v=3de028e8e276"></script>
-  <script src="puzzles.js?v=3"></script>
-  <script src="notebook.js?v=fe688138ac5f"></script>
-  <script src="game.js?v=a53acb9419f8"></script>
+  <script src="translations.js?v=abc3b96942a1"></script>
+  <script src="puzzles.js?v=b694b02714b6"></script>
+  <script src="notebook.js?v=4af0bccfd8da"></script>
+  <script src="game.js?v=4d4ea61468ae"></script>
 </body>
 </html>

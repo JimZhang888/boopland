@@ -87,7 +87,23 @@ const Clay = (() => {
       }
     }
   }
-  return {clamp,N,min,max,orders,fresh,match,stars,sculpt,curve};
+  // A straight rib sets two radii at once. Feather its shoulders into the
+  // unworked clay; the profile outside these two short joins stays intact.
+  function rib(r,start,end,fine){
+    const next=r.slice();
+    if(![start.x,start.i,end.x,end.i].every(Number.isFinite))return next;
+    const [a,b]=start.i<=end.i?[start,end]:[end,start];
+    const lo=clamp(Math.round(a.i),0,N),hi=clamp(Math.round(b.i),0,N);
+    if(hi-lo<2)return next;
+    const left=clamp(a.x,min,max),right=clamp(b.x,min,max),blend=fine?3:7;
+    for(let k=Math.max(0,lo-blend+1);k<=Math.min(N,hi+blend-1);k++){
+      const x=left+(right-left)*clamp((k-lo)/(hi-lo),0,1);
+      const d=clamp(Math.max(lo-k,k-hi)/blend,0,1);
+      next[k]=clamp(x+(r[k]-x)*d*d*(3-2*d),min,max);
+    }
+    return next;
+  }
+  return {clamp,N,min,max,orders,fresh,match,stars,sculpt,rib,curve};
 })();
 
 

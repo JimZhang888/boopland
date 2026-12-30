@@ -4,6 +4,10 @@
   const slug = 'puff-stitch',
     count = 24;
   const text = {
+    bothFlow: "同步充气|In sync|同時|동시|Synchro|Synchron|A la vez|Juntas|Cùng lúc|Eşzamanlı|Serentak|同步充氣|Вместе|Insieme".split("|"),
+    rearFlow: "后腿先|Rear first|後ろから|뒤 먼저|Arrière 1|Hinten 1|Atrás 1|Trás 1|Sau trước|Arka 1|Belakang 1|後腿先|Задняя 1|Dietro 1".split("|"),
+    frontFlow: "前腿先|Front first|前から|앞 먼저|Avant 1|Vorne 1|Delante 1|Frente 1|Trước 1|Ön 1|Depan 1|前腿先|Передняя 1|Davanti 1".split("|"),
+    flowTip: "点充气顺序或按 F。后腿先鼓能冲远，前腿先鼓可抑制前倾。|Tap the fill order or press F. Rear first adds range. Front first reduces forward tilt.|順序をタップか F。後ろから膨らませて遠くへ、前からで前傾を抑える。|순서를 탭하거나 F를 눌러요. 뒤부터 넣으면 더 멀리, 앞부터 넣으면 덜 기울어요.|Touchez l’ordre ou F. Arrière d’abord pour la distance, avant pour limiter la bascule.|Reihenfolge antippen oder F. Hinten zuerst für Weite, vorn zuerst gegen Vorneigen.|Toca el orden o pulsa F. Atrás primero para ir lejos, delante para frenar la inclinación.|Toque na ordem ou pressione F. Trás primeiro dá alcance, frente reduz a inclinação.|Chạm thứ tự hoặc nhấn F. Chân sau trước để nhảy xa, chân trước để bớt chúi.|Sıraya dokun veya F’ye bas. Önce arka bacak menzili artırır, ön bacak eğimi azaltır.|Ketuk urutan atau tekan F. Belakang dulu untuk jarak, depan untuk kurangi kemiringan.|點充氣順序或按 F。後腿先鼓能衝遠，前腿先鼓可抑制前傾。|Нажми на порядок или F. Задняя первой для дальности, передняя против наклона вперёд.|Tocca l’ordine o premi F. Prima dietro per la distanza, prima davanti per ridurre l’inclinazione.".split("|"),
     recovered: [
       "已从最近一次有效操作恢复。",
       "Restored the last valid step.",
@@ -1443,7 +1447,11 @@
       return (1 - Math.exp(-t / (0.1 + 0.17 * pipe + 0.045 * seam))) * (1 + seam * 0.16);
     }
     function motion(s) {
-      const air = t => s.seams.map((n, j) => pressure(n, s.pipes[j], t));
+      // The second valve opens later, but the pump stops at the same time.
+      const air = t => s.seams.map((n, j) => {
+        const pause = s.flow && s.flow !== j + 1 ? .105 : 0;
+        return pressure(n,s.pipes[j],max(0,t-pause));
+      });
       let shear = 0,
         bend = 0;
       for (let i = 1; i <= 28; i++) {
@@ -1820,6 +1828,10 @@
         if (tm > 0) box(x - 36, 468 - (h * air[j]) / 1.4, 72, (h * air[j]) / 1.4, 9, '#faf4bc', null);
         line(`M${x - 39} ${468 - h}h80`, ink, 3, [6, 5]);
         circle(x, 468 - h, 7, white, ink, 1.5);
+        if (S.flow) {
+          const first = S.flow === j + 1;
+          badge(x+23,451,first ? 'Ⅰ' : 'Ⅱ', first ? green : ink);
+        }
         choice(
           x,
           505,
@@ -1934,7 +1946,16 @@
     function hint() {
       clue(() => {
         U.time = 0;
+        S.flow = 0;
         Object.assign(S, clone(Course.witness));
+      });
+    }
+    function sequence() {
+      if (U.busy) return;
+      mutate(() => {
+        S.flow = ((S.flow || 0) + 1) % 3;
+        U.time = 0;
+        flash('flowTip');
       });
     }
     let control = 5;
@@ -1950,7 +1971,8 @@
       resetCursor() { control = 5; },
       key(k) {
         if (U.busy) return false;
-        if (k === 'b' && linked()) switchLeg();
+        if (k === 'f') sequence();
+        else if (k === 'b' && linked()) switchLeg();
         else if (k === 'h' && mode !== 1) useTool(tools.length - 1);
         else if (/^[1-7]$/.test(k)) {
           if (k === '7' && mode !== 2) return false;
@@ -1992,6 +2014,7 @@
         index(s.power, 4) &&
         (s.reserve === undefined || index(s.reserve, 4)) &&
         (s.valve === undefined || index(s.valve, 4)) &&
+        (s.flow === undefined || index(s.flow,3)) &&
         index(s.balance, 3),
       restore() {
         Course = M.plan(level, mode);
@@ -2007,6 +2030,7 @@
       step,
       go,
       hint,
+      help: () => sheet.append(element('p', t('flowTip'))),
       button: () => 'jump',
       busy: () => !!U.busy,
       disabled: () => U.busy,
@@ -2020,10 +2044,12 @@
           },
           book.slow,
         ],
+        [['bothFlow','rearFlow','frontFlow'][S.flow || 0], sequence, !!S.flow, U.busy],
         ...(mode === 1 ? [] : [gainTool()]),
       ],
       tip: () =>
         t(
+          S.flow && !mode && !linked() ? 'flowTip' :
           mode === 2
             ? U.ghost
               ? 'deepRules'

@@ -16,7 +16,7 @@ const herder=(()=>{
  function valid(id){return Number.isInteger(id)&&!!levels[id]}
  function save(){
    const {flock,dog,level,frames,practice,result}=field;
-   const run=active&&!result?{frames,animals:[dog,...flock].map(({x,y,vx,vy,face,phase,home,fear})=>
+   const run=active&&!result?{frames,crouched:field.crouched,animals:[dog,...flock].map(({x,y,vx,vy,face,phase,home,fear})=>
     ({x,y,vx,vy,face,phase,home,fear}))}:null;
    try{(window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify({best,practice,id:level.id,run}));stored=true;}
    catch{stored=false}
@@ -48,7 +48,7 @@ const herder=(()=>{
      Object.assign(bodies[i],{x,y,vx,vy,face,phase,home,fear});
      if(home)f.saved++;
    });
-   f.frames=r.frames;active=true;
+   f.frames=r.frames;f.crouched=r.crouched===true;active=true;
  }
  function label(){
    const l=field.level;
@@ -57,6 +57,7 @@ const herder=(()=>{
    $('#select').ariaLabel=t('fields')+' · '+number(l.id)+' '+t('place'+l.id);
    $('#timed').ariaPressed=String(!field.practice);
    $('#practice').ariaPressed=String(field.practice);
+   $('#creep').setAttribute('aria-pressed',String(field.crouched));
    $('#timer use').setAttribute('href',field.practice?'#leaf':'#clock');
    $('#goal').innerHTML=field.practice?t('practice')+' · ∞':thresholds(l);
    hint='';hud();
@@ -75,7 +76,7 @@ const herder=(()=>{
    let time=field.practice?fmt(field.time):fmt(remaining);
    if($('#timer b').textContent!==time)$('#timer b').textContent=time;
    $('#timer').classList.toggle('low',!field.practice&&remaining<=10);
-   const kind=field.time<alertUntil?'fear':l.pens.length>1?'split':
+   const kind=field.time<alertUntil?'fear':field.crouched?'stalkTip':l.pens.length>1?'split':
     l.walls.some(b=>b.type==='water')?'crossing':l.start.some(s=>s[2])?'black':active?'keep':'lead';
    if(hint!==kind){hint=kind;$('#hint').textContent=t(hint)}
  }
@@ -122,7 +123,7 @@ const herder=(()=>{
      if(end)$('#close').style.visibility='visible';
    }else if(name==='help'){
      const item=(i,text)=>'<div class="guide">'+pic(i)+'<p>'+text+'</p></div>';
-     box.innerHTML=item(0,t('lead')+' '+t('keep'))+item(11,t('black')+' '+t('split'))+item(5,t('crossing'))+
+     box.innerHTML=item(0,t('lead')+' '+t('keep')+' '+t('stalkTip')+' (C)')+item(11,t('black')+' '+t('split'))+item(5,t('crossing'))+
        '<p>'+t('speed')+'</p><div class="times">'+thresholds(l)+'</div><p>'+t('free')+' '+t('change')+'</p>';
      action('ok',t('resume'),dismiss,true);
    }else{
@@ -198,6 +199,13 @@ const herder=(()=>{
    reduced.addEventListener('change',request);
    const begin=()=>{if(!active)last=performance.now();active=true;request()};
    const cv=scene.canvas;
+   const crouch=()=>{
+     if(view||field.result)return;
+     field.crouched=!field.crouched;
+     $('#creep').setAttribute('aria-pressed',String(field.crouched));
+     cv.focus({preventScroll:true});hud();request();if(active&&field.frames)save();
+   };
+   $('#creep').onclick=crouch;
    cv.onpointerdown=e=>{
      if(view||field.result||pointer!==null||!e.isPrimary||e.button!==0)return;
      e.preventDefault();stopInput();cv.classList.remove('keyboard');cv.focus({preventScroll:true});
@@ -216,6 +224,7 @@ const herder=(()=>{
    cv.onblur=()=>keys.clear();
    window.addEventListener('keyup',e=>keys.delete(e.key));
    window.addEventListener('keydown',e=>{
+     if(e.code==='KeyC'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey)crouch();
      if(!view&&!field.result&&e.key==='Escape'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();show('pause')}
    });
    $('#select').onclick=()=>show('fields');

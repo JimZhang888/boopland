@@ -194,7 +194,7 @@ const PicnicScene = (() => {
       }
       ctx.save();ctx.beginPath();ctx.rect(0,0,width,ground+4);ctx.clip();
       for(let i=visible+(hop?1:0)-1;i>=(hop?1:0);i--){
-        const k=l.line[state.at+i]; if(k==null)continue;
+        const k=(state.line||l.line)[state.at+i]; if(k==null)continue;
         const a=queue(i),b=queue(Math.max(0,i-1)),v=hop?ease:0;
         const x=lerp(a.x,b.x,v),s=lerp(a.scale,b.scale,v),y=a.y;
         oval(x,y,s*24,s*4,'#70583432');

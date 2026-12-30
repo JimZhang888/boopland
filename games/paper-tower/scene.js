@@ -246,6 +246,7 @@
     c.clearRect(0,0,W,H);
     if(cover)rect(0,0,W,H,0,'#fcf2df');
     sheet(v.L,cover);
+    if(v.preview)v={...v,edges:v.preview,mark:null};
     const sim=v.sim,live=sim && !sim.stop,rail=live?sim.rail:Tower.deck(v.edges);
     const pts=Tower.nodes(v.edges,v.L);
     if(live) {
@@ -284,6 +285,10 @@
         beam([px(a[0]),py(a[1])],[px(b[0]),py(b[1])],v.tool,null,false,v.invalid);c.restore();
       }
       for(const p of [v.from,v.hover]) if(p)circle(px(p[0]),py(p[1]),clamp(S*.2,6,15),'#5f986636',v.invalid?'#be5639':'#40775c',2);
+    }
+    if(!sim && v.tool===Tower.types.length && v.hover){
+      const [x,y]=v.hover;
+      circle(px(x),py(y),clamp(S*.25,6,16),'#5f986636',v.invalid?'#be5639':'#40775c',2);
     }
     if(sim?.stop || v.mark!=null) {
       const marks=sim?.firstBreak?.bars.map(b=>b.i)??v.mark??[];

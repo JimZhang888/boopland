@@ -6,6 +6,7 @@
   const boardElement = $('board'), dialog = $('dialog');
   const cells = [];
   let game = E.createGame();
+  let live = null;
   let config = { level: 'normal', human: 1 };
   let pending = { ...config };
   let thinking = false, controller = null, timer = null, revision = 0;
@@ -89,7 +90,7 @@
   boardElement.addEventListener('pointerdown', event => {
     if (event.pointerType === 'mouse' || event.button !== 0) return;
     if (!event.isPrimary) { clearAim(); return; }
-    if (thinking || game.over || game.turn !== config.human || dialog.open) return;
+    if (thinking || game.over || (!live && game.turn !== config.human) || dialog.open) return;
     event.preventDefault();
     pointer = event.pointerId;
     boardElement.setPointerCapture(pointer);
@@ -123,17 +124,29 @@
   function render() {
     clearAim();
     const latest = game.moves.at(-1)?.index;
-    const locked = thinking || game.over || game.turn !== config.human;
+    const locked = thinking || game.over || (!live && game.turn !== config.human);
+    const points = live ? E.winPoints(game) : new Map();
+    const number = new Map(live ? game.moves.map(({index}, i) => [index, i + 1]) : []);
     boardElement.setAttribute('aria-disabled', String(locked));
     cells.forEach((cell, index) => {
       const value = game.board[index];
       const disabled = String(locked || !!value);
       if (cell.getAttribute('aria-disabled') !== disabled) cell.setAttribute('aria-disabled', disabled);
-      const key = [value, latest === index, game.line.includes(index), i18n.language].join('/');
+      const key = [value, latest === index, game.line.includes(index), number.get(index), points.get(index), i18n.language].join('/');
       if (appearances[index] === key) return;
       appearances[index] = key;
       cell.className = `intersection ${value === 1 ? 'black' : value === 2 ? 'white' : 'empty'}${latest === index ? ' latest' : ''}${game.line.includes(index) ? ' winning' : ''}`;
-      cell.setAttribute('aria-label', t('cell', { row: Math.floor(index / 15) + 1, col: index % 15 + 1, value: t(value === 1 ? 'black' : value === 2 ? 'white' : 'empty') }) + (latest === index ? `, ${t('lastMove')}` : ''));
+      const marker = cell.firstElementChild;
+      marker.textContent = number.get(index) || '';
+      marker.dataset.win = points.get(index) || '';
+      const mask = points.get(index);
+      const side = mask && [1, 2].filter(k => mask & k).map(k => t(k === 1 ? 'black' : 'white')).join(' / ');
+      const hint = side ? t('winningSpot') + ' · ' + side : number.has(index) ? t('trial') + ' · ' + number.get(index) : '';
+      if (hint) cell.title = hint;
+      else cell.removeAttribute('title');
+      const cellName = t('cell', { row: Math.floor(index / 15) + 1, col: index % 15 + 1,
+        value: t(value === 1 ? 'black' : value === 2 ? 'white' : 'empty') });
+      cell.setAttribute('aria-label', [cellName, latest === index && t('lastMove'), hint].filter(Boolean).join(', '));
     });
     setFocus(focusIndex);
     // Use the grid's own coordinates so diagonals and overlines follow the stones.
@@ -141,30 +154,41 @@
     $('winning-line').setAttribute('d', game.line.length ? `M${point(game.line[0])} L${point(game.line.at(-1))}` : '');
     const humanColor = config.human === 1 ? 'black' : 'white';
     const aiColor = config.human === 1 ? 'white' : 'black';
-    boardElement.dataset.color = humanColor;
+    boardElement.dataset.color = live ? (game.turn === 1 ? 'black' : 'white') : humanColor;
+    $('trial').disabled = !live && locked;
+    $('trial').setAttribute('aria-pressed', String(!!live));
+    $('trial').textContent = t(live ? 'resume' : 'trial');
+    document.querySelectorAll('.controls fieldset').forEach(group => { group.disabled = !!live; });
+    const action = $('new-game').querySelector('span');
+    action.dataset.i18n = live ? 'commit' : 'newGame';
+    action.textContent = t(action.dataset.i18n);
+    $('new-game').disabled = !!live && !game.moves.length;
     $('human-stone').className = `bowl ${humanColor}`;
     $('ai-stone').className = `bowl ${aiColor}`;
     $('human-stone').setAttribute('aria-label', t(humanColor));
     $('ai-stone').setAttribute('aria-label', t(aiColor));
     $('ai-name').textContent = t('aiLevel', { level: t(config.level) });
     const statusKey = game.over ? game.winner ? game.winner === config.human ? 'youWin' : 'aiWin' : 'draw' : thinking ? 'thinking' : 'yourTurn';
-    $('status').textContent = t(statusKey);
-    $('turn').dataset.state = statusKey;
+    const active = game.over ? game.winner : game.turn;
+    const color = active === 1 ? t('black') : t('white');
+    $('status').textContent = live
+      ? t('trial') + ' · ' + (active ? color + (game.over ? ' ✓' : '') : '=')
+      : t(statusKey);
+    $('turn').dataset.state = live ? 'trial' : statusKey;
     const detail = game.over ? 'endNote' : thinking ? 'thinkingNote' : notice || (game.moves.length ? 'turnNote' : 'firstNote');
-    $('status-note').textContent = t(detail);
+    $('status-note').textContent = t(live ? game.over ? 'tryEnd' : 'tryNote' : detail);
     $('move-count').textContent = t('moves', { count: game.moves.length });
-    $('undo').disabled = !game.moves.some(move => move.player === config.human);
+    $('undo').disabled = live ? !game.moves.length : !game.moves.some(move => move.player === config.human);
     document.querySelectorAll('[data-level]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.level === pending.level));
       button.title = t(`${button.dataset.level}Note`);
     });
     document.querySelectorAll('[data-side]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.side) === pending.human)));
-    const active = game.over ? game.winner : game.turn;
     document.querySelector('.human').classList.toggle('active', active === config.human);
     document.querySelector('.ai').classList.toggle('active', active === 3 - config.human);
-    $('turn').classList.toggle('started', game.moves.length > 0 && !notice);
+    $('turn').classList.toggle('started', !live && game.moves.length > 0 && !notice);
     $('pending-note').classList.toggle('by-color', pending.level === config.level);
-    $('pending-note').textContent = pending.level !== config.level || pending.human !== config.human ? t('pending') : '';
+    $('pending-note').textContent = !live && (pending.level !== config.level || pending.human !== config.human) ? t('pending') : '';
     if (dialog.open) renderDialog();
   }
   function stopAI() {
@@ -175,7 +199,7 @@
     thinking = false;
   }
   function queueAI() {
-    if (game.over || game.turn === config.human || document.hidden) return;
+    if (live || game.over || game.turn === config.human || document.hidden) return;
     thinking = true;
     const version = revision;
     const task = new AbortController();
@@ -198,7 +222,7 @@
     }, config.level === 'easy' ? 300 : 200);
   }
   function humanMove(index) {
-    if (thinking || game.over || game.turn !== config.human || dialog.open) return;
+    if (thinking || game.over || (!live && game.turn !== config.human) || dialog.open) return;
     if (!E.play(game, index)) return;
     setFocus(index);
     notice = '';
@@ -223,7 +247,7 @@
     $('dialog-title').textContent = t(dialogKind === 'rules' ? 'rules' : 'restartTitle');
     $('confirm-actions').hidden = dialogKind !== 'restart';
     dialog.querySelector('.five-example').hidden = dialogKind !== 'rules';
-    const keys = dialogKind === 'rules' ? ['rule1', 'rule2', 'rule3', 'rule4'] : ['restartNote'];
+    const keys = dialogKind === 'rules' ? ['rule1', 'rule2', 'rule3', 'rule4', 'trialRule'] : ['restartNote'];
     $('dialog-content').replaceChildren(...keys.map(key => {
       const p = document.createElement('p'); p.textContent = t(key); return p;
     }));
@@ -239,10 +263,32 @@
   $('close-dialog').addEventListener('click', () => dialog.close());
   $('cancel-restart').addEventListener('click', () => dialog.close());
   $('confirm-restart').addEventListener('click', newGame);
-  $('new-game').addEventListener('click', () => game.moves.length && !game.over ? openDialog('restart') : newGame());
+  function discard() {
+    game = live;
+    live = null;
+    focusIndex = game.moves.at(-1)?.index ?? 112;
+  }
+  $('trial').addEventListener('click', () => {
+    if (live) discard();
+    else if (!game.over && !thinking && game.turn === config.human) {
+      live = game;
+      game = E.variation(live);
+    }
+    notice = '';
+    render();
+  });
+  $('new-game').addEventListener('click', () => {
+    if (live) {
+      const first = game.moves[0];
+      if (!first) return;
+      discard();
+      humanMove(first.index);
+    } else if (game.moves.length && !game.over) openDialog('restart');
+    else newGame();
+  });
   $('undo').addEventListener('click', () => {
     stopAI();
-    if (E.undoTurn(game, config.human)) { focusIndex = game.moves.at(-1)?.index ?? 112; notice = 'undone'; }
+    if (E.undoTurn(game, live ? 3 - game.turn : config.human)) { focusIndex = game.moves.at(-1)?.index ?? 112; notice = 'undone'; }
     render();
   });
   document.querySelectorAll('[data-level]').forEach(button => button.addEventListener('click', () => {

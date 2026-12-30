@@ -3,7 +3,7 @@
 const PegBook = (() => {
   'use strict';
   const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
-  const {boards,daily,legal,won,stats}=PegPuzzles;
+  const {boards,daily,legal,won,stats,step}=PegPuzzles;
   const KEY='boopland-peg-book-v3', OLD='boopland-peg-solved';
   const today=()=>{
     const d=new Date();
@@ -33,7 +33,7 @@ const PegBook = (() => {
     for(let i=0;i<codes.length;i+=4){
       const m=board.codes.get(codes.slice(i,i+4));
       if(!legal(state,m))return null;
-      state^=m.mask;
+      state=step(state,m);
       moves.push(m);
     }
     return mustWin&&!won(board,state)?null:moves;

@@ -20,6 +20,7 @@
   const nums=ns=>ns.join(' · ');
   const chapter=id=>Math.floor(id/32);
   const title=i=>t('topic'+i);
+  const inRack=()=>s.mode==='rack';
   const daily=()=>s.mode==='daily';
   const finished=()=>daily()&&s.daily.results.length===5;
   const round=()=>daily()?s.daily.round:s[s.mode];
@@ -59,7 +60,7 @@
     const r=round(), id=handId(), group=chapter(id);
     $('chapter').textContent=s.mode==='train'?title(group):t(s.mode);
     const penalty=M.penalty(r);
-    $('goal-title').textContent=daily()?
+    $('goal-title').textContent=inRack()?pad(r.id+1)+'  ·  '+([...M.left(r)].map(E.symbol).join('  ')||'—'):daily()?
       (finished()?t('result'):((s.daily.results.length+1)+'/5  ·  '+clock(M.total(s.daily.results).time+r.elapsed)+(penalty?'  +'+penalty+'s':''))):
       s.mode==='train'?(group+1)+' – '+pad(id%32+1)+' / '+M.levels[group].length:
       s.mode==='review'?t('pending',{n:s.errors.length}):t('solved',{count:s.solved});
@@ -104,11 +105,15 @@
     $('selection').textContent=end?(E.format(cards[0].value)+(win?' = 24 ✓':' ≠ 24')):
       selected.length===2?t('selected',{first:E.operand(selected[0].value),second:E.operand(selected[1].value)}):
       selected.length?t('pickSecond',{value:E.format(selected[0].value)}):t('pickTwo');
-    $('another').hidden=!win||daily()||E.routes(E.makeCards(r.numbers)).length<2;
+    $('another').hidden=!win||daily()||inRack()||E.routes(E.makeCards(r.numbers)).length<2;
     $('selection').hidden=!$('another').hidden;
     $('swap').disabled=selected.length!==2||finished();
+    const remaining=inRack()?M.left(r):null;
     ops.forEach(b=>{
-      b.disabled=$('swap').disabled;
+      const spent=remaining!==null&&!remaining.includes(b.dataset.operator);
+      b.disabled=$('swap').disabled||spent;
+      b.classList.toggle('spent',spent);
+      b.setAttribute('aria-label',t(b.dataset.i18nLabel));
       b.textContent=E.symbol(b.dataset.operator);
       if(!b.disabled){
         const v=E.calculate(selected[0].value,selected[1].value,b.dataset.operator);
@@ -126,7 +131,7 @@
     $('status').textContent=t(kind,{value:E.format(cards[0].value)});
     $('status').className=win?'success':end||notice==='zero'?'notice':'';
     const mark=s.marks[M.sig(r.numbers)];
-    $('solved').textContent=win?t('found',{n:mark?.keys.length||1}):t('solved',{count:s.solved});
+    $('solved').textContent=inRack()?t('rack')+'  '+s.passed.length+'/'+M.racks.length:win?t('found',{n:mark?.keys.length||1}):t('solved',{count:s.solved});
     $('next').textContent=(finished()?t('result'):daily()?t('skip'):s.mode==='review'&&!s.errors.length?t('train'):t('next'))+' →';
     $('hint').disabled=finished();
     for (const b of document.querySelectorAll('button[data-i18n-label]')) b.title=t(b.dataset.i18nLabel);
@@ -146,6 +151,7 @@
   function apply(op){
     const r=round();
     if(finished()||r.selected.length!==2)return;
+    if(inRack()&&!M.left(r).includes(op))return;
     const [a,b]=r.selected;
     if(!E.combine(board().cards,a,b,op))return commit('zero');
     tick();
@@ -181,6 +187,7 @@
   }
   function next(){
     switch(s.mode){
+      case 'rack':return s.rack.id+1<M.racks.length?switchTo('rack',M.rackRound(s.rack.id+1)):open('rack');
       case 'free':return switchTo('free',M.fresh(E.newPuzzle(s.free.numbers)));
       case 'train':{
         const id=handId()+1;
@@ -237,6 +244,7 @@
     const list=M.levels[group];
     const done=list.filter(ns=>s.marks[M.sig(ns)]).length;
     arrows((group+1)+' · '+title(group)+'  '+done+'/'+list.length,dir=>open('train',{group:(group+dir+5)%5,page:0}));
+    add(button('±  '+t('rack')+'   '+s.passed.length+'/'+M.racks.length,()=>open('rack'),'rack-list'));
     p(t('lesson'+group));
     const grid=el('div',null,'levels');
     list.slice(page*16,page*16+16).forEach((ns,i)=>{
@@ -297,7 +305,7 @@
     const r=round();
     if(M.won(board())||finished()||r.assists>=amount)return;
     r.assists=amount;
-    if(amount===2)M.markError(s,r);
+    if(amount===2&&!inRack())M.markError(s,r);
     commit();
   }
   function showHint(){
@@ -308,7 +316,7 @@
     // Walk back only as far as necessary, preserving any viable moves.
     for(let i=round().moves.length;i>=0;i--){
       const hand=E.replay(round().numbers,round().moves.slice(0,i)).cards;
-      const routes=E.routes(hand);
+      const routes=inRack()?M.rackRoutes(round(),i):E.routes(hand);
       if(!routes.length)continue;
       if(i!==round().moves.length)return open('hintTitle',{undo:i});
       const mark=s.marks[M.sig(round().numbers)];
@@ -340,7 +348,7 @@
   }
   function showAnswers(){
     support(2);
-    const routes=E.routes(E.makeCards(round().numbers));
+    const routes=inRack()?M.rackRoutes(round(),0):E.routes(E.makeCards(round().numbers));
     open('answer',{routes,pos:0});
   }
   function answers({routes,pos}){
@@ -386,6 +394,21 @@
         for(const key of ['rule1','rule2','rule3','keys','marks','fixRule'])p(t(key));
         if(transient)p(t('offline'));
         break;
+      case 'rack':{
+        p(t('useRack'));
+        const grid=el('div',null,'levels rack-grid');
+        M.racks.forEach(({numbers,signs},i)=>{
+          const current=s.rack.id===i;
+          const b=button(pad(i+1)+(s.passed.includes(i)?' ✓':''),()=>switchTo('rack',current&&s.rack.moves.length<3?s.rack:M.rackRound(i)),
+            [s.passed.includes(i)?'done':'',current?'current':''].join(' '));
+          b.title=nums(numbers);
+          b.append(el('small',[...signs].map(E.symbol).join(' ')));
+          grid.append(b);
+        });
+        add(grid);
+        action('train',()=>$('train').click(),'');
+        break;
+      }
       case 'train':training(param.group,param.page);break;
       case 'review':review();break;
       case 'stats':stats();break;
@@ -432,7 +455,7 @@
   $('free').onclick=()=>switchTo('free',s.free||M.fresh(E.newPuzzle(round().numbers)));
   $('review').onclick=()=>open('review');
   $('daily').onclick=()=>open('daily');
-  $('level').onclick=()=>s.mode==='free'?open('stats'):$(s.mode).click();
+  $('level').onclick=()=>inRack()?open('rack'):s.mode==='free'?open('stats'):$(s.mode).click();
   $('close-dialog').onclick=close;
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
   dialog.addEventListener('click',e=>{

@@ -3656,10 +3656,18 @@ const done = (l, s) =>
   culprit(l, s) === s.who &&
   (!l.oath || fib(l, s)[s.accused] === true);
 const isWrong = (l, s) => s.who >= 0 && !done(l, s);
+// g0..g23 describe the fixed strip (A, B, C) and the common offset modulo 8.
+function pairMove(i, j, step) {
+  return 'g' + ((3 - i - j) * 8 + wrap(step));
+}
 function play(l, s, a) {
   if (done(l, s)) return;
   if (inside(a, 'f', 3) && l.oath) return { ...s, accused: number(a), who: -1 };
   if (!l.oath && a === 'k0' && same(s, boot(l))) return { ...s, alt: true };
+  if (!s.alt && inside(a, 'g', 24) && number(a) % 8) {
+    const hold = Math.floor(number(a) / 8);
+    return { ...s, x: s.x.map((x, i) => i === hold ? x : wrap(x + number(a) % 8)), who: -1 };
+  }
   if (inside(a, 'a', 24)) {
     const i = Math.floor(number(a) / 8);
     return shift(s, i, (number(a) % 8) - s.x[i]);
@@ -4053,7 +4061,7 @@ const codes = [
   [0, 1, 2, 3],
   [2, 3, 4],
 ];
-function render(l, s) {
+function render(l, s, mate = -1) {
   const check = checks(l, s),
     where = i => 67 + 46 * i,
     y = j => 104 + j * (77 + extension * 0.29) + extension * 0.09;
@@ -4112,6 +4120,7 @@ function render(l, s) {
     let pic = movie(23, 368, 70) + loop(7, i => line('M' + (46 * i - 138) + ' -26v52', Line, 1));
     l.r[j].forEach((_, k) => (pic += clip(codes[j][k], where(hour(l, s, j, k)) - 228, 0, 0.94)));
     if (view === j || (view < 0 && j === 0)) pic += rect(-186, -36, 372, 72, N, 8, M, 3);
+    if (mate === j) pic += rect(-186, -36, 372, 72, N, 8, M, 3);
     if (s.alt && j === (focusRow() + 1) % 3)
       pic += rect(-185, -36, 370, 72, N, 9, A, 3, 'stroke-dasharray="6 4"');
     if (check.every(Boolean)) {
@@ -4205,10 +4214,12 @@ function rules(l, s) {
     return [
       [clip(1), t('selectClaim') + ' A → B  +' + l.g],
       [clip(0, -15, 0, 0.8) + clip(2, 19, 0, 0.75), t('second')],
+      [clock(0, 0, 3), t('pairSlide')],
       [clip(4), t('who')],
     ];
   return [
     [clock(0, 0, 3), t('gear')],
+    [clock(-12, 0, 1, 0.63) + clock(13, 0, 1, 0.63), t('pairSlide')],
     [clip(1, 0, 0, 1.4), t('first') + ' ' + (l.h + 1) + ' / +' + l.g],
     [clip(0, -15, 0, 0.88) + clip(2, 19, 0, 0.8), t('second')],
     [clip(4, 0, 0, 1.45), t('who')],
@@ -4680,7 +4691,10 @@ window.addEventListener('keydown', e => {
   }
   if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
   let action;
-  if ([' ', 'Enter'].includes(e.key)) {
+  if (!state.alt && e.shiftKey && ['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+    const i = focusRow();
+    action = pairMove(i, (i + 1) % 3, e.key === 'ArrowLeft' ? -1 : 1);
+  } else if ([' ', 'Enter'].includes(e.key)) {
     if (e.target.closest('button,a')) return;
     action = e.target.closest('[data-a]')?.dataset.a || (motion ? 'skip' : complete() ? 'next' : 'go');
   } else if (/^[1-8]$/.test(e.key)) action = numberKey(+e.key - 1, e.shiftKey);
@@ -4726,24 +4740,32 @@ board.addEventListener('pointerdown', e => {
   const id = e.target.closest('[data-a]')?.dataset.a;
   if (!id || !id.startsWith('r') || !e.isPrimary || e.button !== 0 || motion || complete()) return;
   const i = number(id);
-  slide = { i, x: e.clientX, start: state.x[i], pointer: e.pointerId, step: 0 };
+  slide = { i, mate: -1, x: e.clientX, state, start: state.x[i], pointer: e.pointerId, step: 0 };
   board.setPointerCapture(e.pointerId);
 });
-board.addEventListener('pointermove', e => {
-  if (!slide || slide.pointer !== e.pointerId) return;
+function align(e) {
+  if (!slide || slide.pointer !== e.pointerId || slide.state !== state || motion) return;
   const i = slide.i,
     step = Math.round((e.clientX - slide.x) / board.getScreenCTM().a / 46);
-  if (step === slide.step) return;
+  const y = new DOMPoint(e.clientX, e.clientY).matrixTransform(board.getScreenCTM().inverse()).y;
+  const row = Math.round((y - 104 - extension * 0.09) / (77 + extension * 0.29));
+  const mate = !state.alt && row >= 0 && row < 3 && row !== i ? row : -1;
+  if (step === slide.step && mate === slide.mate) return;
+  slide.mate = mate;
   slide.step = step;
   view = i;
-  board.innerHTML = defs + render(l, shift(state, i, step));
-});
+  const preview = mate < 0 ? shift(state, i, step) : play(l, state, pairMove(i, mate, step));
+  board.innerHTML = defs + render(l, preview || state, mate);
+}
+board.addEventListener('pointermove', align);
 board.addEventListener('pointerup', e => {
   if (slide && e.pointerId === slide.pointer) {
-    const { i, start, step } = slide;
+    align(e);
+    const { i, start, step, mate, state: base } = slide;
     slide = null;
     view = i;
-    if (wrap(step) && !motion && !complete()) showMove('a' + (8 * i + wrap(start + step)));
+    if (wrap(step) && !motion && !complete() && state === base)
+      showMove(mate < 0 ? 'a' + (8 * i + wrap(start + step)) : pairMove(i, mate, step));
     else draw();
   }
 });

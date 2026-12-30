@@ -331,6 +331,22 @@ window.KeepArt = (() => {
       },angle);
       g.globalAlpha=1;
       if(!playing) return;
+      const target=RicochetEngine.intercept(state);
+      if(target) {
+        const linedUp=state.hero.paddle && Math.abs(target.x-x)<=31;
+        at(target.x,y-48,1,()=>{
+          const half=5+target.seconds*35;
+          line('M-'+half+' 9L0 5L'+half+' 9',cream,5.5);
+          line('M-'+half+' 9L0 5L'+half+' 9',linedUp?'#36684b':'#bd6b2d',2.8);
+        });
+      }
+      if(state.hero.paddle){
+        at(x,y-48,Math.sign(state.hero.paddle),()=>{
+          shape('M-31 1Q-24-4 0-3L28-3Q34 0 29 4L-25 5Z','#f3c765',ink,1.6);
+          line('M-22 0H-10M-5 0H19M15-3L20 0L15 3','#80562e',1.5);
+          line('M-44-3H-36M-47 3H-39','#50735c',2);
+        });
+      }
       const ray=RicochetEngine.preview(state);
       for(let i=1;i<ray.length;i++) {
         const a=ray[i-1],b=ray[i];

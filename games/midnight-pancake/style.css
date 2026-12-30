@@ -407,4 +407,15 @@ html:not(:lang(zh-CN)) .title h1 { font-family:Georgia,"Segoe UI",serif }
 :root:is(:lang(ru),:lang(tr),:lang(it)) { --serif:Georgia,"Times New Roman",serif; }
 :root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }
 :root:lang(vi) .title h1 { font-family:var(--serif); }
+.pans { position:relative }
+#split-heat { position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%); z-index:2; border:1px solid #ae7650; border-radius:50%; width:44px;height:44px; padding:0; background:#fff6e0; color:#824219; box-shadow:0 2px 2px #5e381c27; line-height:1 }
+#split-heat svg { display:block; margin:0 auto; width:19px; height:19px }
+#split-heat b { display:block; font-size:18px; line-height:13px }
+#split-heat[aria-pressed=true] { background:#ffd997 }
+.pan[data-rate="1.5"] .flame { stroke:#dc5021; stroke-width:6px }
+.pan[data-rate="0.5"] .flame { stroke:#557b9a; opacity:.6 }
+.pan:not([data-rate="1"])::before { content:"×" attr(data-rate); position:absolute; top:30%; padding:2px 4px; z-index:1; font:bold 12px Georgia,serif; color:#fff; background:#93411f; border-radius:8px }
+.pan[data-rate="0.5"]::before { background:#385d72 }
+.pan:last-of-type::before { right:0 }
+#split-heat + .pan::before { left:0 }
 dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }

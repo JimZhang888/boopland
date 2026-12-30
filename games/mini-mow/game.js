@@ -203,7 +203,7 @@
       if(mode==='book')renderBook();
       else {
         if(mode==='help') {
-          panel.append(node('p',t('helpCopy'),'help-lines'));
+          panel.append(node('p',t('helpCopy'),'help-lines'),node('p',t('orbitHelp'),'help-lines'));
           strip(panel,GOALS.map(id=>MeadowPaper.badge(id)),'seals');
           panel.append(node('p',t('taskRule'),'help-lines'),node('h3',t('combo')));
         }
@@ -252,6 +252,10 @@
       $('kills').textContent=game.kills;
       $('level').textContent=t('level',{n:game.level});$('wave').textContent=t('wave',{n:game.wave,max:[6,9,'∞'][route]});
       $('xp-fill').style.width=Math.min(100,game.xp/game.nextXP*100)+'%';
+      $('ring').disabled=mode!=='running';
+      $('ring').setAttribute('aria-pressed',String(game.wideRing));
+      $('ring').title=t('orbitHelp');
+      $('ring-label').textContent=t(game.wideRing?'outer':'inner');
       $('dash').disabled=mode!=='running'||p.dashCooldown>0;
       $('dash-label').textContent=p.dashCooldown>0?Math.ceil(p.dashCooldown)+'s':t('dash');
       $('dash').setAttribute('aria-label',t(p.dashCooldown>0?'dashWait':'dashReady',{s:Math.ceil(p.dashCooldown)}));
@@ -405,16 +409,16 @@
       path([[shot.x - shot.vx * .025, shot.y - shot.vy * .025], [shot.x, shot.y]], '#c3b481', 2);
       ellipse(shot.x, shot.y, 5, 2.8, '#e3cc88', '#8d875b', Math.atan2(shot.vy, shot.vx));
     }
-    ctx.strokeStyle = '#596a38b0'; ctx.setLineDash([2, 5]); ctx.beginPath(); ctx.arc(p.x, p.y, 58, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = '#596a38b0'; ctx.setLineDash([2, 5]); ctx.beginPath(); ctx.arc(p.x, p.y, game.radius, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
     MeadowPaper.marker(ctx,game,reduced?0:time,width/scale,height/scale);
     runner.draw(p, time);
     for (let i = 0; i < p.leaves; i++) {
       const a = game.orbit + i * TAU / p.leaves;
-      const x = p.x + Math.cos(a) * 58, y = p.y + Math.sin(a) * 58;
+      const x = p.x + Math.cos(a) * game.radius, y = p.y + Math.sin(a) * game.radius;
       if (leafArt?.naturalWidth) {
         ctx.save();
         ctx.beginPath();
-        ctx.arc(p.x,p.y,58,a-.68,a-.05);
+        ctx.arc(p.x,p.y,game.radius,a-.68*58/game.radius,a-.05);
         ctx.strokeStyle='#fffbd1dd'; ctx.lineWidth=3; ctx.stroke();
         ctx.translate(x, y);
         ctx.rotate(a + 2.45);
@@ -472,6 +476,7 @@
     if (e.ctrlKey || e.altKey || e.metaKey) return;
     if (e.code === 'Escape' || e.code === 'KeyP') { if (!e.repeat) { e.preventDefault(); togglePause(); } return; }
     if (e.target.closest('button,a') && (e.code === 'Space' || e.code === 'Enter')) return;
+    if (e.code==='KeyF'&&!e.repeat&&game.mode==='running'&&!extra){e.preventDefault();$('ring').click();return;}
     if (game.mode !== 'running' || extra || !controlCodes.includes(e.code)) return;
     e.preventDefault(); activateAudio(); if (e.code === 'Space') { if (!e.repeat) {game.dash();sync();} } else keys.add(e.code);
   });
@@ -491,6 +496,11 @@
   });
   canvas.addEventListener('pointermove', updateStick);
   for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(event, e => { if (pointer?.id === e.pointerId) resetInput(); });
+  $('ring').onclick=()=>{
+    if(!extra&&game.spread()){
+      sync(true);canvas.focus({preventScroll:true});
+    }
+  };
   $('dash').addEventListener('click', () => { activateAudio(); game.dash(); sync(); canvas.focus({ preventScroll: true }); });
   $('pause').addEventListener('click', togglePause); $('help').addEventListener('click', openHelp);
   $('sound').addEventListener('click', () => { soundEnabled = !soundEnabled; try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem('boopland-mini-mow-sound', soundEnabled ? '1' : '0'); } catch {} activateAudio(); refreshSound(); tone(500); });

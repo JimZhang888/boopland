@@ -87,7 +87,28 @@ globalThis.Stretch = (() => {
       cache.set(id,result);
       return result;
     }
-    return {w,h,bridges,seam,cats,pillows,turns,start,all,full,rays,step,move,options,inspect,solve};
+    function insert(state,before,k) {
+      const at=state.seq.findIndex(move=>(move>>2)===before);
+      if(at<0)return null;
+      const seq=state.seq.slice();
+      seq.splice(at,0,k);
+      const next=inspect(seq);
+      return next.seq.length===seq.length?next:null;
+    }
+    // Older saves only recorded the final stretch order. A newer undo order
+    // is usable only if removing its suffix always leaves a legal quilt.
+    function restoreOrder(state,order) {
+      const seq=state.seq;
+      if(!Array.isArray(order)||order.length!==seq.length||
+         new Set(order).size!==seq.length||!order.every(k=>seq.includes(k)))return seq.slice();
+      let prior=seq;
+      for(let i=order.length-1;i>0;i--){
+        prior=prior.filter(k=>k!==order[i]);
+        if(inspect(prior).seq.length!==i)return seq.slice();
+      }
+      return order.slice();
+    }
+    return {insert,restoreOrder,w,h,bridges,seam,cats,pillows,turns,start,all,full,rays,step,move,options,inspect,solve};
   }
   return {parse,kinds,dx,dy,arrows};
 })();

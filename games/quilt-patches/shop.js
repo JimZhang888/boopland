@@ -71,7 +71,10 @@
       const p=s.tray[j],a=btn.firstChild;
       btn.setAttribute('aria-label',t('slot',{n:j+1}));
       btn.setAttribute('aria-pressed',String(selected===j));
-      btn.disabled=!p||!L.possible(s.board,p.id)||phase!=='play';
+      const options=L.rotations(s,p);
+      btn.classList.toggle('turnable',options.length>0);
+      if(options.length)btn.setAttribute('aria-label',t('slot',{n:j+1})+' · '+t('rotate'));
+      btn.disabled=!p||!L.possible(s.board,p.id)&&!options.length||phase!=='play';
       const w=a.clientWidth,h=a.clientHeight;
       const c=canvas(a,w||1,h||1);
       if(!p){
@@ -171,7 +174,7 @@
   }
   function defaultText(){
     if(phase!=='play')return t(phase);
-    if(selected!==-1)return t('tap');
+    if(selected!==-1)return t(L.rotations(s,s.tray[selected]).length?'turnTip':'tap');
     if(s.level)return t(s.goals.includes(3)||s.goals.includes(4)?'direction':s.goals.includes(2)?'twice':'seek');
     return t(s.moves===0?'intro':s.moves<3?'next':s.chain?'chain':'build')+(s.chain&&s.moves>=3?' ×'+s.chain:'');
   }
@@ -242,6 +245,11 @@
   function giveHint(){
     if(phase!=='play'||drag)return;
     const h=L.hint(s);
+    if(!h){
+      selected=s.tray.findIndex(p=>L.rotations(s,p).length);
+      if(selected>=0)show('rotate');
+      return;
+    }
     selected=h.slot;target=h;tray();render();status(t('tap'));
   }
   function aim(e,touch=false){
@@ -276,6 +284,7 @@
     cancel();selected=j;
     if(keyboard){
       target=L.hint(s,j);
+      if(!target&&L.rotations(s,s.tray[j]).length){show('rotate');return;}
       board.focus({preventScroll:true});
     }
     tray();preview();
@@ -296,9 +305,10 @@
     if(drag||e.button!==0||phase!=='play'||rack[j]?.disabled)return;
     if(j<0){status(t('choose'),1100);return}
     e.preventDefault();
-    if(selected!==j)choose(j);
+    const again=selected===j;
+    if(!again)choose(j);
     stopEffect();
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,onBoard};
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,onBoard,again};
     e.currentTarget.setPointerCapture(e.pointerId);
     const p=s.tray[j],sh=L.shapes[p.id],d=board.clientWidth/8.64;
     lift.style.width=sh.w*d+'px';lift.style.height=sh.h*d+'px';
@@ -309,7 +319,9 @@
     if(!drag||drag.id!==e.pointerId)return;
     move(e);
     const place=drag.onBoard||drag.moved;
+    const turn=!place&&(drag.again||!L.possible(s.board,s.tray[selected].id))&&L.rotations(s,s.tray[selected]).length;
     drag=null;lift.style.display='none';
+    if(turn){show('rotate');return;}
     if(place&&target)put(selected,target.i);
     else if(place){target=null;render();status()}
   }
@@ -339,6 +351,7 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden){abort();stopEffect()}});
   window.addEventListener('keydown',e=>{
     if(modal||drag||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key.toLowerCase()==='r'&&selected>=0&&L.rotations(s,s.tray[selected]).length){e.preventDefault();show('rotate');return;}
     if(['1','2','3'].includes(e.key))choose(+e.key-1,true);
     if(e.key==='Escape'){cancel();tray();render();status()}
     if(document.activeElement!==board||selected<0)return;
@@ -379,6 +392,23 @@
         btn.onclick=()=>open(n,book.games[n]&&L.state(book.games[n].now)==='won');
       }
       act('endless',()=>open(0));act('resume',close,true);
+    }else if(type==='rotate'){
+      heading('rotate',' · '+s.swaps);
+      add(body,'p',t('turnCost'));
+      const p=s.tray[selected], row=add(body,'div','','turns');
+      for(const {id,d,count} of L.rotations(s,p)){
+        const b=add(row,'button');b.dataset.turn=d;
+        const pen=canvas(add(b,'canvas'),88,88,2),{w,h}=L.shapes[id];
+        const cell=76/Math.max(2.4,w,h);
+        patch(pen,{id,c:p.c},44-cell*w/2,44-cell*h/2,cell);
+        add(b,'b',d+'°');add(b,'span',t('places',{n:count}));
+        b.onclick=()=>{
+          const slot=selected,prev=JSON.parse(JSON.stringify(s));
+          if(!L.rotate(s,slot,id))return;
+          close();game.last=prev;refresh();choose(slot,true);
+        };
+      }
+      act('resume',close);
     }else if(type==='help'){
       heading('help');
       for(const rule of ['placeRule','comboRule','taskRule']){
@@ -390,6 +420,7 @@
         if(rule==='taskRule'){F.button(c,28,30,56,2);F.button(c,69,69,57,3)}
         add(row,'span',t(rule));
       }
+      add(body,'p',t('turnTip')+' '+t('turnCost'));
       act('resume',close,true);
     }else if(type==='restart'){
       heading('restart');add(body,'p',t('confirm'));

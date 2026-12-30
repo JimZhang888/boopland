@@ -32,6 +32,9 @@ i:nth-of-type(1){left:3%;top:4%}i:nth-of-type(2){right:3%;top:4%;transform:rotat
 .bubble::after{content:"";position:absolute;bottom:.18cqw;width:calc(var(--bar) * 75%);height:.53cqw;background:currentColor;border-radius:1cqw}
 .bubble[data-state="gold"]{color:#925018;background:#ffdc83;border-color:#cb8f37}
 .bubble[data-state="ready"]{color:#396444;background:#d8ebbd;border-color:#789768}
+.bubble.locked{color:#154a60;background:#c7ecff;border-color:#41738c;padding-inline:2cqw}
+.canHold,.canHold .bubble:is([data-state=ready],[data-state=gold]){cursor:pointer}
+.canHold .bubble:is([data-state=ready],[data-state=gold]){outline:2px dashed #356782;outline-offset:2px}
 .bubble[data-state="turn"]{background:#fff4ca}
 #prop{position:absolute;left:50%;top:17%;width:16%;pointer-events:none;transform:translate(-50%,-50%)}
 #prop img{width:100%;max-height:15cqw;object-fit:contain;filter:drop-shadow(1px 2px 2px #7f5b4166)}

@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const {boards,order,coordinate,won,legal,stats,remaining,search}=PegPuzzles;
+  const {boards,order,coordinate,won,legal,stats,remaining,search,gold,step}=PegPuzzles;
   const book=PegBook, $=id=>document.getElementById(id);
   const t=(key,values)=>BooplandI18n.t('peg.'+key,values);
   const pad=n=>String(n).padStart(2,'0');
@@ -9,8 +9,9 @@
   const spacing=44, position=cell=>[cell.col*spacing,cell.row*spacing];
   const slot=m=>m.from.name, dest=m=>m.to.name;
   const movesFor=s=>board.jumps.filter(m=>legal(s,m));
+  const chapters=order.length/12;
   const dateText=d=>new Date(d*86400000).toISOString().slice(5,10).replace('-','.');
-  const at=(list,n)=>list.slice(0,n).reduce((s,m)=>s^m.mask,board.initial);
+  const at=(list,n)=>list.slice(0,n).reduce(step,board.initial);
   let id,board,state,path,cursor,assisted,focusId,selected,feedback,suggest,mark,rewind;
   let gesture,timer,chapter=0,filmIndex=0;
   const active=()=>path.slice(0,cursor);
@@ -91,13 +92,15 @@
     for(const el of holes.children){
       const name=el.dataset.cell,c=board.byName.get(name),occupied=Boolean(s&c.bit);
       const target=moves.some(m=>slot(m)===source&&dest(m)===name);
+      const protectedPea=gold(s)===c.bit;
+      if(board.escort)el.querySelector('.piece use').setAttribute('href',protectedPea?'#sunPea':'#pea');
       el.classList.toggle('occupied',occupied);
       el.classList.toggle('selected',name===source);
       el.classList.toggle('target',target);
       el.classList.toggle('marked',mark?.includes(name)??false);
       el.setAttribute('tabindex',name===focusId?'0':'-1');
       el.setAttribute('aria-pressed',String(name===source));
-      el.setAttribute('aria-label',t(target?'target':occupied?'seed':'empty',{at:name})+(c===board.goal?' ★ '+t('finish',{at:name}):''));
+      el.setAttribute('aria-label',t(target?'target':occupied?'seed':'empty',{at:name})+(protectedPea?' · '+t('guard'):'')+(c===board.goal?' ★ '+t('finish',{at:name}):''));
     }
   }
   function render(){
@@ -113,7 +116,7 @@
     $('turns').textContent=pad(current.turns);
     $('index').textContent=daily?dateText(+id.slice(1)):pad(number)+' / '+boards.length;
     $('levelName').textContent=daily?t('daily'):title(+id.slice(1));
-    $('goal').textContent=board.goal?'★ '+t('finish',{at:board.goal.name}):t('goal');
+    $('goal').textContent=board.escort?t('escort',{at:board.goal.name}):board.goal?'★ '+t('finish',{at:board.goal.name}):t('goal');
     $('goal').classList.toggle('special',!!board.goal);
     $('par').textContent=t('par',{n:board.par});
     $('best').textContent=t('best',{n:record?stats(record).turns+(p.gold?' ★':''):!daily&&book.solved.has(+id.slice(1))?'✓':'—'});
@@ -151,14 +154,14 @@
     state=at(path,cursor);
     focusId=cursor?dest(path[cursor-1]):board.route[0].from.name;
     if(!isDaily())chapter=Math.floor(level()/12);
-    say(cursor?'resume':'ready');
+    say(board.escort?'tip10':cursor?'resume':'ready');
     drawBoard();render();save();
   }
   function animateMove(m){
     if(reduced.matches)return;
     const [x,y]=position(m.from),[u,v]=position(m.to),[cx,cy]=position(m.over);
     const group=document.createElementNS(stage.namespaceURI,'g');
-    group.innerHTML='<use href="#pea"/><g transform="translate('+cx+' '+cy+')"><use href="#pea"/></g>';
+    group.innerHTML='<use href="#'+(gold(state)===m.to.bit?'sunPea':'pea')+'"/><g transform="translate('+cx+' '+cy+')"><use href="#pea"/></g>';
     $('fx').append(group);
     const fly=group.firstChild, eaten=group.lastChild.firstChild;
     const landing=holes.querySelector('[data-cell="'+dest(m)+'"] .piece');
@@ -183,7 +186,7 @@
     path.length=cursor;
     for(const m of sequence){
       if(!legal(state,m))break;
-      state^=m.mask;path.push(m);cursor++;
+      state=step(state,m);path.push(m);cursor++;
     }
     const last=path[cursor-1],chain=stats(path).chain;
     focusId=dest(last);
@@ -219,10 +222,11 @@
       const attempted=old&&board.codes.has(old+name);
       say(attempted?'occupied':can?'selected':'still',{at:name});
     } else if(old){
-      selected=old;say('invalid');
+      const m=board.codes.get(old+name);
+      selected=old;say(m&&gold(state)===m.over.bit?'guard':'invalid');
     } else if(landing.length>1){
       mark=landing.map(slot);say('pick');
-    } else say('ready');
+    } else say(board.escort?'tip10':'ready');
     render();
   }
 
@@ -300,8 +304,8 @@
     const last=g.trace.at(-1),name=last?dest(last):g.name;
     const near=c=>Math.hypot(p.x-44*c.col,p.y-44*c.row)<22;
     const m=movesFor(g.s).find(m=>slot(m)===name&&near(m.to));
-    if(m){g.trace.push(m);g.s^=m.mask;}
-    else if(last&&near(last.from)){g.trace.pop();g.s^=last.mask;}
+    if(m){g.trace.push(m);g.s=step(g.s,m);}
+    else if(last&&near(last.from)){g.trace.pop();g.s=step(g.s,last);}
     const from=g.trace.length?dest(g.trace.at(-1)):g.name;
     paint(g.s,from);
     $('instruction').innerHTML=g.trace.map(arrow).join('');
@@ -367,7 +371,7 @@
   function picker(){
     const ch=$('chap');
     ch.replaceChildren();
-    for(let i=0;i<10;i++){
+    for(let i=0;i<chapters;i++){
       const count=order.slice(i*12,i*12+12).filter(k=>book.solved.has(k)).length;
       ch.add(new Option(pad(i+1)+' · '+t('c'+i)+'   '+count+'/12',i));
     }
@@ -379,7 +383,7 @@
       const b=boards[i],btn=document.createElement('button'),num=chapter*12+j+1;
       btn.type='button';btn.className='level';
       btn.dataset.level=i;btn.dataset.number=num;
-      const dots=b.cells.map(c=>'<circle cx="'+(c.col*6)+'" cy="'+(c.row*6)+'" r="'+(b.initial&c.bit?2.65:1.75)+'" fill="'+(b.initial&c.bit?'#708245':'#d9c6a6')+'"/>').join('');
+      const dots=b.cells.map(c=>'<circle cx="'+(c.col*6)+'" cy="'+(c.row*6)+'" r="'+(b.initial&c.bit?2.65:1.75)+'" fill="'+(gold(b.initial)===c.bit?'#c45e1e':b.initial&c.bit?'#708245':'#d9c6a6')+'"/>').join('');
       const star=b.goal?'<use href="#star" transform="translate('+[b.goal.col*6,b.goal.row*6]+') scale(.45)"/>':'';
       const p=book.page('L'+i);
       const stamp=p.gold?'★':book.solved.has(i)?'✓':p.cursor?'…':'';
@@ -400,7 +404,7 @@
     $('film').hidden=!line;
     if(line){
       const s=at(line,filmIndex),m=line[filmIndex];
-      $('preview').innerHTML=board.cells.map(c=>'<use href="#'+(s&c.bit?'pea':'well')+'" x="'+(44*c.col)+'" y="'+(44*c.row)+'"/>').join('')+
+      $('preview').innerHTML=board.cells.map(c=>'<use href="#'+(gold(s)===c.bit?'sunPea':s&c.bit?'pea':'well')+'" x="'+(44*c.col)+'" y="'+(44*c.row)+'"/>').join('')+
         (board.goal?'<use href="#star" x="'+44*board.goal.col+'" y="'+44*board.goal.row+'"/>':'')+arrow(m);
       $('moveText').textContent=filmIndex+' / '+line.length+(m?' · '+slot(m)+' → '+dest(m):' ✓');
       $('before').disabled=filmIndex===0;$('after').disabled=!m;
@@ -420,8 +424,8 @@
   BooplandI18n.apply();
   $('album').onclick=openPicker;
   $('chap').onchange=()=>{chapter=+$('chap').value;picker();};
-  $('prev').onclick=()=>{chapter=(chapter+9)%10;picker();};
-  $('next').onclick=()=>{chapter=(chapter+1)%10;picker();};
+  $('prev').onclick=()=>{chapter=(chapter+chapters-1)%chapters;picker();};
+  $('next').onclick=()=>{chapter=(chapter+1)%chapters;picker();};
   $('daily').onclick=()=>load('D'+book.today());
   $('records').onclick=()=>{filmIndex=0;journal();$('journal').showModal();};
   $('before').onclick=()=>{filmIndex--;journal();};

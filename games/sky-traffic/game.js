@@ -266,6 +266,7 @@
     let line = goalLine(state) || (state.shift === 0 && state.wave === 1 && !state.handled ? t('first') : t('selectHint')), alert = false;
     if (p) line = queued ? t('queuedHint',{exit:p.exit}) : p.route.length && editing !== selected ?
       t('flyHint') : E.rings(state).length && state.sortie.stamps !== 3 && p.kind === 'arrival' ? t('ringHint') : t('routeHint');
+    if (p && p.route.some(q => q.role === 'manual')) line = t('orderHint');
     if (p && p.note === 'busy') line = t('busyNote');
     if (p && p.note === 'alignment') line = t('alignmentNote');
     if (state.warnings.length) { line = t('warning', state.warnings[0]); alert = true; }
@@ -441,6 +442,7 @@
       } else {
         body.append(element('p',t('how'),'brief'));
         body.append(element('p',t('points',{n:[105,135,210][state.sortie?.theme] || '105 / 135 / 210'})));
+        body.append(element('p', t('orderHint')));
         addRules(body);
         const restart = element('button', t('restart'), 'restart-action'); restart.id = 'restart';
         restart.onclick = () => showDialog('restart'); body.append(restart);
@@ -598,7 +600,13 @@
         line(route, a.id === selected ? '#b54e25' : '#325e57dd', (a.id === selected ? 2.6 : 1.65) / scale, a.id === selected ? [] : [4 / scale, 4 / scale]);
         if (a.id === selected) a.route.forEach((q, i) => {
           circle(q.x, q.y, Math.max(4, 3 / scale), '#fffdee', '#5b806d', 1.3);
-          if (q.role === 'manual') label(String(i + 1), q.x, q.y - 13 / scale, '#52765f', 9);
+          if (q.role !== 'manual') return;
+          if (q.outbound === undefined) label(String(i + 1), q.x, q.y - 13 / scale, '#52765f', 9);
+          else {
+            const ink = ['#225b79','#38653e','#a43e21'][q.outbound];
+            circle(q.x, q.y, 12 / scale, '#fffcdf', ink, 1.6 / scale);
+            label('›'.repeat(q.outbound + 1), q.x, q.y - 1 / scale, ink, 14);
+          }
         });
       }
     }
@@ -726,10 +734,20 @@
     if (max < epsilon) return [points[0], points.at(-1)];
     return [...simplify(points.slice(0, index + 1), epsilon).slice(0, -1), ...simplify(points.slice(index), epsilon)];
   }
+  function fixNear(p, point) {
+    if (!state.paused) return -1;
+    let best = -1, radius = 18;
+    p.route.forEach((q, i) => {
+      const d = E.distance(q, point) * scale;
+      if (q.role === 'manual' && d < radius) { best = i; radius = d; }
+    });
+    return best;
+  }
   canvas.addEventListener('pointerup', event => {
     if (!pointer || pointer.id !== event.pointerId) return;
     let point = world(event);
     const p = chosen(), r = hitRunway(point);
+    const fix = p && !pointer.dragged && !pointer.hit ? fixNear(p, point) : -1;
     if (!pointer.dragged && p?.kind==='arrival') point=E.rings(state).find(q=>E.distance(q,point)*scale<=Math.max(22,q.r*scale)) || point;
     if (p && p.phase === 'airborne') {
       if (pointer.dragged) {
@@ -737,6 +755,8 @@
         pointer.points.push(point); const points = simplify(pointer.points).slice(1,71);
         if (r && p.kind === 'arrival') { E.assignLanding(state, p.id, r.id, points.slice(0, -1)); editing = null; }
         else { E.setRoute(state, p.id, points); editing = p.id; }
+      } else if (fix >= 0) {
+        remember(); E.cycleOrder(state, p.id, fix);
       } else if (!pointer.hit) {
         if (r && p.kind === 'arrival') commandRunway(r.id);
         else { remember(); const old = editing === p.id ? p.route.filter(q => q.role === 'manual') : []; E.setRoute(state, p.id, [...old, point].slice(-70)); editing = p.id; }
@@ -759,6 +779,10 @@
       return;
     }
     if(event.repeat) return;
+    if (event.key.toLowerCase() === 'v' && state.paused && chosen()?.phase === 'airborne') {
+      const i = chosen().route.findIndex(q => q.role === 'manual');
+      if (i >= 0) { remember(); E.cycleOrder(state, selected, i); changed(); }
+    }
     if(event.key.toLowerCase()==='z'&&!event.ctrlKey&&!event.metaKey) $('undo').click();
     if(event.key.toLowerCase()==='p') $('forecast').click();
     if(event.key.toLowerCase()==='a' || event.key.toLowerCase()==='b') $('runway-'+event.key.toLowerCase()).click();

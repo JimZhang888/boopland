@@ -1,5 +1,9 @@
 BooplandI18n.register('slacker', {
   "zh-CN": {
+    "swapTask": "换单",
+    "onHold": "暂存",
+    "backOn": "接回",
+    "swapGuide": "安全时松手点换单或按 E，先做下一项，再接回原进度。两项都做完才能再换。",
     "pageTitle": "上班摸鱼 · Boopland",
     "name": "上班摸鱼",
     "description": "按住摸鱼，红灯松手。换工位做小任务，连躲巡查，挑战每日目标。",
@@ -147,6 +151,10 @@ BooplandI18n.register('slacker', {
     "banked": "稳住，等连击结算"
   },
   "en": {
+    "swapTask": "Swap",
+    "onHold": "Held",
+    "backOn": "Back",
+    "swapGuide": "Release when safe and tap Swap or E. Finish the next task, then resume this one. Complete both before swapping again.",
     "pageTitle": "Office Slacker · Boopland",
     "name": "Office Slacker",
     "description": "Hold to slack, release on red. Try desk tasks, dodge checks in a row and beat the daily.",
@@ -294,6 +302,10 @@ BooplandI18n.register('slacker', {
     "banked": "Stay still for your bonus"
   },
   "ja": {
+    "swapTask": "交替",
+    "onHold": "保留",
+    "backOn": "再開",
+    "swapGuide": "安全な時に離して交替か E。次の仕事を済ませてから途中に戻る。両方終わると再交替できる。",
     "pageTitle": "こっそりサボり · Boopland",
     "name": "こっそりサボり",
     "description": "押してサボり、赤で離す。席ごとのお題と連続回避で日替わりに挑戦！",
@@ -441,6 +453,10 @@ BooplandI18n.register('slacker', {
     "banked": "そのまま待とう"
   },
   "ko": {
+    "swapTask": "교체",
+    "onHold": "보류",
+    "backOn": "재개",
+    "swapGuide": "안전할 때 손을 떼고 교체나 E. 다음 일부터 마치고 원래 진행 지점으로 돌아와요. 둘 다 끝내면 다시 교체해요.",
     "pageTitle": "월급 루팡 · Boopland",
     "name": "월급 루팡",
     "description": "꾹 눌러 딴짓하고 빨강에 떼세요. 자리별 과제와 연속 회피로 오늘의 목표에 도전！",
@@ -588,6 +604,10 @@ BooplandI18n.register('slacker', {
     "banked": "가만히 보너스를 기다려요"
   },
   "fr": {
+    "swapTask": "Échan.",
+    "onHold": "Pause",
+    "backOn": "Repris",
+    "swapGuide": "Relâchez au calme et touchez Échan. ou E pour finir la tâche suivante avant de reprendre celle-ci. Terminez les deux avant de recommencer.",
     "pageTitle": "Pause au bureau · Boopland",
     "name": "Pause au bureau",
     "description": "Maintenez pour flâner, relâchez au rouge. Enchaînez les esquives et les défis du jour.",
@@ -735,6 +755,10 @@ BooplandI18n.register('slacker', {
     "banked": "Attendez le bonus"
   },
   "de": {
+    "swapTask": "Tausch",
+    "onHold": "Halt",
+    "backOn": "Zurück",
+    "swapGuide": "In Sicherheit loslassen und Tausch oder E drücken. Erst die nächste Aufgabe, dann diese fortsetzen. Beide vor dem nächsten Tausch beenden.",
     "pageTitle": "Büro-Auszeit · Boopland",
     "name": "Büro-Auszeit",
     "description": "Halten zum Faulenzen, bei Rot loslassen. Meistere kleine Aufgaben und das Tagesziel.",
@@ -882,6 +906,10 @@ BooplandI18n.register('slacker', {
     "banked": "Auf den Bonus warten"
   },
   "es": {
+    "swapTask": "Girar",
+    "onHold": "Pausa",
+    "backOn": "Vuelta",
+    "swapGuide": "Suelta cuando sea seguro y pulsa Girar o E. Haz la tarea siguiente y retoma esta. Termina las dos antes de volver a cambiar.",
     "pageTitle": "Escapada de oficina · Boopland",
     "name": "Escapada de oficina",
     "description": "Mantén para descansar y suelta en rojo. Cumple tareas y encadena esquivas en el reto diario.",
@@ -1029,6 +1057,10 @@ BooplandI18n.register('slacker', {
     "banked": "Espera el bono"
   },
   "pt-BR": {
+    "swapTask": "Troca",
+    "onHold": "Pausa",
+    "backOn": "Volta",
+    "swapGuide": "Solte quando for seguro e toque em Troca ou E. Faça a próxima tarefa e retome esta. Conclua as duas para trocar de novo.",
     "pageTitle": "Folga no escritório · Boopland",
     "name": "Folga no escritório",
     "description": "Segure para enrolar e solte no vermelho. Cumpra tarefas e encadeie esquivas no desafio diário.",
@@ -1176,6 +1208,10 @@ BooplandI18n.register('slacker', {
     "banked": "Aguarde o bônus"
   },
   "vi": {
+    "swapTask": "Đổi",
+    "onHold": "Chờ",
+    "backOn": "Trở lại",
+    "swapGuide": "Khi an toàn hãy thả và nhấn Đổi hoặc E. Làm việc kế rồi tiếp tục việc này. Xong cả hai mới được đổi lại.",
     "pageTitle": "Trốn việc văn phòng · Boopland",
     "name": "Trốn việc văn phòng",
     "description": "Giữ cho tới khi mềm, thả khi đỏ. Thử làm việc văn phòng, tránh kiểm tra liên tục và đánh bại ngày.",
@@ -1323,6 +1359,10 @@ BooplandI18n.register('slacker', {
     "banked": "Chờ tính thưởng chuỗi"
   },
   "tr": {
+    "swapTask": "Değiş",
+    "onHold": "Bekle",
+    "backOn": "Dönüş",
+    "swapGuide": "Güvendeyken bırak ve Değiş ya da E’ye bas. Önce sıradaki işi yap, sonra buna kaldığın yerden dön. İkisini bitirince tekrar değiştir.",
     "pageTitle": "Ofiste kaytarma · Boopland",
     "name": "Ofiste kaytarma",
     "description": "Gevşemeye kadar tut, kırmızıda bırak. Masa görevleri dene, sırayla kontrollerden kaç ve günlükleri geç.",
@@ -1470,6 +1510,10 @@ BooplandI18n.register('slacker', {
     "banked": "Seri ödülünü bekle"
   },
   "id": {
+    "swapTask": "Tukar",
+    "onHold": "Jeda",
+    "backOn": "Lanjut",
+    "swapGuide": "Lepas saat aman, ketuk Tukar atau E. Kerjakan tugas berikut lalu lanjutkan yang ini. Selesaikan keduanya agar bisa menukar lagi.",
     "pageTitle": "Santai di Kantor · Boopland",
     "name": "Santai di Kantor",
     "description": "Tahan untuk melepas, lepaskan pada merah. Cobalah tugas meja, menghindari cek berturut-turut dan mengalahkan harian.",
@@ -1617,6 +1661,10 @@ BooplandI18n.register('slacker', {
     "banked": "Tunggu bonus rentetan"
   },
   "zh-TW": {
+    "swapTask": "換單",
+    "onHold": "暫存",
+    "backOn": "接回",
+    "swapGuide": "安全時鬆手點換單或按 E，先做下一項，再接回原進度。兩項都做完才能再換。",
     "pageTitle": "上班摸魚 · Boopland",
     "name": "上班摸魚",
     "description": "按住摸魚，紅燈鬆手。換工位做小任務，連躲巡查，挑戰每日目標。",
@@ -1764,6 +1812,10 @@ BooplandI18n.register('slacker', {
     "banked": "穩住，等連擊結算"
   },
   "ru": {
+    "swapTask": "Обмен",
+    "onHold": "Пауза",
+    "backOn": "Снова",
+    "swapGuide": "В безопасный момент отпусти и нажми «Обмен» или E. Сначала выполни следующее дело, затем продолжи текущее. Заверши оба до нового обмена.",
     "pageTitle": "Перерыв в офисе · Boopland",
     "name": "Перерыв в офисе",
     "description": "Держите, пока не расслабитесь, отпустите на красном. Попробуйте стол задачи, уклоняться от проверок в ряд и победить ежедневно.",
@@ -1911,6 +1963,10 @@ BooplandI18n.register('slacker', {
     "banked": "Дождитесь бонуса за серию"
   },
   "it": {
+    "swapTask": "Scambia",
+    "onHold": "Pausa",
+    "backOn": "Ripresa",
+    "swapGuide": "Quando sei al sicuro, rilascia e premi Scambia o E. Fai il prossimo incarico e riprendi questo. Completali entrambi prima di scambiare ancora.",
     "pageTitle": "Pausa in ufficio · Boopland",
     "name": "Pausa in ufficio",
     "description": "Tenere per allentare, rilasciare sul rosso. Prova compiti da scrivania, schivare i controlli in fila e battere il quotidiano.",

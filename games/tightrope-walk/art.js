@@ -134,22 +134,23 @@ const RopeArt = (() => {
 
   function pose(nodes,s,scale,x,y,slope,fall) {
     const phase = s.distance * Math.PI * 1.12 - .72;
-    const reach = Math.cos(phase);
-    const lift = Math.sin(phase);
+    const planted=Math.min(1,s.plant*4);
+    const reach = Math.cos(phase)*(1-planted)+(s.stride?.25:0);
+    const lift = Math.sin(phase)*(1-planted);
     const first = Math.max(0, 1 - s.distance * 2);
     const angle = s.angle * (1 + .35 * fall);
     const hipX = 29 * Math.sin(angle / degrees);
     const glide = s.trick ? Math.sin(Math.PI*s.trick/1.35) : 0;
-    const hipY = -49 + s.brace*12 - 1.4*glide + 2 * reach ** 2 + 6 * (1 - Math.cos(angle / degrees));
+    const hipY = -49 + planted*7 + s.brace*12 - 1.4*glide + 2 * reach ** 2 + 6 * (1 - Math.cos(angle / degrees));
     const pitch = Math.atan(slope)*degrees;
     for (const side of [-1,1]) {
       const swing = Math.max(0, -side * lift);
-      const step = (side * reach * 14 + (side === 1 ? first * 13 : 0))*(1-glide) + (side===1?-34:2)*glide;
+      const step = (side * (reach * (s.stride?19:14)+planted*8) + (side === 1 ? first * 13 : 0))*(1-glide) + (side===1?-34:2)*glide;
       const rise = (swing * 12 + (side === 1 ? first * 9 : 0))*(1-glide)+(side===1?26:0)*glide;
       bend(side === 1 ? nodes.rear.children : nodes.front.children,
         hipX + side*3, hipY+2, step-3, (step-3)*slope - rise, pitch - swing*reach*side*24 - first*rise);
     }
-    const lean=angle*1.1+1.5*lift+glide*11;
+    const lean=angle*1.1+(s.stride?10:0)+1.5*lift+glide*11;
     const body=translate(hipX,hipY)+rotate(lean);
     transform(nodes.torso, body);
     transform(nodes.staff,body+translate(-39,-14)+rotate(s.pole-lean+glide*6));
@@ -224,7 +225,7 @@ const RopeArt = (() => {
       const offset=Math.min(.12,13.5*scale/span);
       const foot=p+(1-p)*offset;
       const spring=motion.matches?0:2*Math.sin(s.distance*7)+s.bounce*9*Math.sin(17*s.bounce);
-      const sag=Math.min(short?34:44,span*.115)+spring+3*s.brace;
+      const sag=Math.min(short?34:44,span*.115)+spring+3*s.brace+4*s.plant;
       const yAt=u=>leftY+(rightY-leftY)*u+4*sag*u*(1-u);
       const x=start+span*foot,y=yAt(foot);
       const slope=(rightY-leftY+4*sag*(1-2*foot))/span;

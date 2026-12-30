@@ -1,5 +1,6 @@
 BooplandI18n.register('fog-lens', {
   "zh-CN": {
+    "tide": "变向镜，草多左右映，水多上下映。",
     "help": "玩法",
     "close": "关闭",
     "again": "重来",
@@ -68,7 +69,7 @@ BooplandI18n.register('fog-lens', {
     "swing": "关键步",
     "inspect": "回到这手看看",
     "challenge": "双镜河",
-    "trialHow": "先按①投票改色，再用新地形给②投票。左右对称或中心对称，重合时只投一次。①要能改色，两步都要保住四角。有星标就要经过同伴。",
+    "trialHow": "先按①投票改色，再用新地形给②投票。左右对称或中心对称，重合时只投一次。①要能改色，两步都要保住四角。有星标就要经过同伴。 变向镜，草多左右映，水多上下映。",
     "trialTip": "先改①，②再按新地图投票。",
     "metric": "最少总步数",
     "total": "总分",
@@ -76,6 +77,7 @@ BooplandI18n.register('fog-lens', {
     "intro": "点内圈的一格，预览九格变化"
   },
   "en": {
+    "tide": "Tide lens. Grass mirrors left/right, water up/down.",
     "help": "How to play",
     "close": "Close",
     "again": "Retry",
@@ -144,7 +146,7 @@ BooplandI18n.register('fog-lens', {
     "swing": "Turning point",
     "inspect": "Review this turn",
     "challenge": "Twin lens",
-    "trialHow": "Resolve ①, then count ② on the new map. The lenses mirror left to right or through the centre. If they coincide, vote once. ① must change the map. Protect corners and visit stars.",
+    "trialHow": "Resolve ①, then count ② on the new map. The lenses mirror left to right or through the centre. If they coincide, vote once. ① must change the map. Protect corners and visit stars. Tide lens. Grass mirrors left/right, water up/down.",
     "trialTip": "Apply ①, then count ② again.",
     "metric": "Fewest moves",
     "total": "Total",
@@ -152,6 +154,7 @@ BooplandI18n.register('fog-lens', {
     "intro": "Tap a centre to preview 3 × 3"
   },
   "ja": {
+    "tide": "変化鏡。草が多いと左右、水なら上下に反転。",
     "help": "遊び方",
     "close": "閉じる",
     "again": "やり直す",
@@ -220,7 +223,7 @@ BooplandI18n.register('fog-lens', {
     "swing": "分かれ目の手",
     "inspect": "この手を見る",
     "challenge": "双子鏡",
-    "trialHow": "①の後の地形で②を決定。左右か点対称で重なれば一回。①の変化が必要。角を守り星を通る。",
+    "trialHow": "①の後の地形で②を決定。左右か点対称で重なれば一回。①の変化が必要。角を守り星を通る。 変化鏡。草が多いと左右、水なら上下に反転。",
     "trialTip": "①の後で②を数え直す。",
     "metric": "最少手数",
     "total": "合計",
@@ -228,6 +231,7 @@ BooplandI18n.register('fog-lens', {
     "intro": "中心を選んで9マスを確認"
   },
   "ko": {
+    "tide": "변화 거울. 풀이 많으면 좌우, 물이면 상하 반사.",
     "help": "게임 방법",
     "close": "닫기",
     "again": "다시",
@@ -296,7 +300,7 @@ BooplandI18n.register('fog-lens', {
     "swing": "갈림길",
     "inspect": "이 수 보기",
     "challenge": "쌍렌즈",
-    "trialHow": "① 적용 후 ②를 세요. 좌우 또는 점대칭이며 겹치면 한 번만 해요. ①로 변화가 필요해요. 모서리를 지키고 별을 이어요.",
+    "trialHow": "① 적용 후 ②를 세요. 좌우 또는 점대칭이며 겹치면 한 번만 해요. ①로 변화가 필요해요. 모서리를 지키고 별을 이어요. 변화 거울. 풀이 많으면 좌우, 물이면 상하 반사.",
     "trialTip": "① 후에 ②를 다시 세요.",
     "metric": "최소 수",
     "total": "합계",
@@ -304,6 +308,7 @@ BooplandI18n.register('fog-lens', {
     "intro": "중심을 눌러 아홉 칸 보기"
   },
   "fr": {
+    "tide": "Miroir variable. Herbe gauche-droite, eau haut-bas.",
     "help": "Règles",
     "close": "Fermer",
     "again": "Rejouer",
@@ -372,7 +377,7 @@ BooplandI18n.register('fog-lens', {
     "swing": "Coup clé",
     "inspect": "Revoir ce coup",
     "challenge": "Deux loupes",
-    "trialHow": "Résous ① puis recompte ②. Symétrie verticale ou centrale, une fois si superposées. ① doit modifier le terrain. Préserve les coins et passe par les étoiles.",
+    "trialHow": "Résous ① puis recompte ②. Symétrie verticale ou centrale, une fois si superposées. ① doit modifier le terrain. Préserve les coins et passe par les étoiles. Miroir variable. Herbe gauche-droite, eau haut-bas.",
     "trialTip": "Recompte ② après ①.",
     "metric": "Coups min.",
     "total": "Total",
@@ -380,6 +385,7 @@ BooplandI18n.register('fog-lens', {
     "intro": "Choisis le centre du carré"
   },
   "de": {
+    "tide": "Wechselspiegel. Gras links/rechts, Wasser oben/unten.",
     "help": "Anleitung",
     "close": "Schließen",
     "again": "Neustart",
@@ -448,7 +454,7 @@ BooplandI18n.register('fog-lens', {
     "swing": "Wendepunkt",
     "inspect": "Zug ansehen",
     "challenge": "Doppellinse",
-    "trialHow": "Erst ①, dann ② neu zählen. Spiegelung an Achse oder Mitte, bei Deckung nur einmal. ① muss etwas ändern. Ecken schützen, Sterne besuchen.",
+    "trialHow": "Erst ①, dann ② neu zählen. Spiegelung an Achse oder Mitte, bei Deckung nur einmal. ① muss etwas ändern. Ecken schützen, Sterne besuchen. Wechselspiegel. Gras links/rechts, Wasser oben/unten.",
     "trialTip": "Nach ① neu für ② zählen.",
     "metric": "Min. Züge",
     "total": "Summe",
@@ -456,6 +462,7 @@ BooplandI18n.register('fog-lens', {
     "intro": "Mitte wählen für die Vorschau"
   },
   "es": {
+    "tide": "Espejo variable. Hierba izquierda/derecha, agua arriba/abajo.",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "again": "Reiniciar",
@@ -524,7 +531,7 @@ BooplandI18n.register('fog-lens', {
     "swing": "Jugada clave",
     "inspect": "Ver la jugada",
     "challenge": "Doble lupa",
-    "trialHow": "Aplica ① y luego cuenta ②. Simetría vertical o central. Si coinciden, una vez. ① debe cambiar algo. Cuida las esquinas y pasa por las estrellas.",
+    "trialHow": "Aplica ① y luego cuenta ②. Simetría vertical o central. Si coinciden, una vez. ① debe cambiar algo. Cuida las esquinas y pasa por las estrellas. Espejo variable. Hierba izquierda/derecha, agua arriba/abajo.",
     "trialTip": "Tras ①, cuenta ② otra vez.",
     "metric": "Mínimo",
     "total": "Total",
@@ -532,6 +539,7 @@ BooplandI18n.register('fog-lens', {
     "intro": "Toca el centro del cuadro"
   },
   "pt-BR": {
+    "tide": "Espelho variável. Grama reflete para os lados, água na vertical.",
     "help": "Como jogar",
     "close": "Fechar",
     "again": "Reiniciar",
@@ -600,7 +608,7 @@ BooplandI18n.register('fog-lens', {
     "swing": "Jogada decisiva",
     "inspect": "Rever jogada",
     "challenge": "Lupa dupla",
-    "trialHow": "Resolva ① antes de contar ②. Reflexo vertical ou central. Se coincidem, só uma vez. ① precisa mudar algo. Proteja cantos e passe pelas estrelas.",
+    "trialHow": "Resolva ① antes de contar ②. Reflexo vertical ou central. Se coincidem, só uma vez. ① precisa mudar algo. Proteja cantos e passe pelas estrelas. Espelho variável. Grama reflete para os lados, água na vertical.",
     "trialTip": "Após ①, conte ② de novo.",
     "metric": "Mínimo",
     "total": "Total",
@@ -608,6 +616,7 @@ BooplandI18n.register('fog-lens', {
     "intro": "Toque no centro do quadrado"
   },
   "vi": {
+    "tide": "Gương đổi hướng. Cỏ phản chiếu trái phải, nước trên dưới.",
     "help": "Cách chơi",
     "close": "Đóng",
     "again": "Chơi lại",
@@ -676,7 +685,7 @@ BooplandI18n.register('fog-lens', {
     "swing": "Bước ngoặt",
     "inspect": "Xem lại lượt này",
     "challenge": "Sông hai kính",
-    "trialHow": "Đổi vùng ① trước rồi đếm lại vùng ② trên bản đồ mới. Hai tâm đối xứng qua tâm bản đồ hoặc trái phải. Nếu trùng nhau chỉ tính một lần. Vùng ① phải thay đổi. Giữ bốn góc ở cả hai lượt và đi qua đúng bạn có sao.",
+    "trialHow": "Đổi vùng ① trước rồi đếm lại vùng ② trên bản đồ mới. Hai tâm đối xứng qua tâm bản đồ hoặc trái phải. Nếu trùng nhau chỉ tính một lần. Vùng ① phải thay đổi. Giữ bốn góc ở cả hai lượt và đi qua đúng bạn có sao. Gương đổi hướng. Cỏ phản chiếu trái phải, nước trên dưới.",
     "trialTip": "Đổi ① rồi đếm ② trên bản đồ mới.",
     "metric": "Ít bước nhất",
     "total": "Tổng",
@@ -684,6 +693,7 @@ BooplandI18n.register('fog-lens', {
     "intro": "Chạm ô trong để xem trước vùng 3 × 3."
   },
   "tr": {
+    "tide": "Değişken ayna. Çim sağ-sol, su yukarı-aşağı yansıtır.",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "again": "Baştan",
@@ -752,7 +762,7 @@ BooplandI18n.register('fog-lens', {
     "swing": "Kritik hamle",
     "inspect": "Bu hamleyi incele",
     "challenge": "Çift mercek",
-    "trialHow": "Önce ① alanını uygula, sonra yeni haritada ② alanını say. Mercekler merkeze göre simetrik ya da sağlı sollu aynalıdır. Çakışırlarsa bir kez say. ① haritayı değiştirmeli. İki aşamada da köşeleri koru ve yıldızlı arkadaşlara uğra.",
+    "trialHow": "Önce ① alanını uygula, sonra yeni haritada ② alanını say. Mercekler merkeze göre simetrik ya da sağlı sollu aynalıdır. Çakışırlarsa bir kez say. ① haritayı değiştirmeli. İki aşamada da köşeleri koru ve yıldızlı arkadaşlara uğra. Değişken ayna. Çim sağ-sol, su yukarı-aşağı yansıtır.",
     "trialTip": "Önce ①, sonra yeni haritada ②.",
     "metric": "En az hamle",
     "total": "Toplam",
@@ -760,6 +770,7 @@ BooplandI18n.register('fog-lens', {
     "intro": "Önizleme için içte bir kareye dokun."
   },
   "id": {
+    "tide": "Cermin pasang. Rumput kiri-kanan, air atas-bawah.",
     "help": "Cara bermain",
     "close": "Tutup",
     "again": "Ulang",
@@ -828,7 +839,7 @@ BooplandI18n.register('fog-lens', {
     "swing": "Titik balik",
     "inspect": "Tinjau langkah ini",
     "challenge": "Dua lensa",
-    "trialHow": "Ubah ① dulu, lalu hitung ② pada peta baru. Kedua lensa simetris terhadap pusat atau dicerminkan kiri-kanan. Jika berimpit, hitung sekali. Area ① harus berubah. Jaga sudut pada kedua tahap dan lalui teman berbintang.",
+    "trialHow": "Ubah ① dulu, lalu hitung ② pada peta baru. Kedua lensa simetris terhadap pusat atau dicerminkan kiri-kanan. Jika berimpit, hitung sekali. Area ① harus berubah. Jaga sudut pada kedua tahap dan lalui teman berbintang. Cermin pasang. Rumput kiri-kanan, air atas-bawah.",
     "trialTip": "Ubah ①, lalu hitung ulang ②.",
     "metric": "Langkah minimum",
     "total": "Total",
@@ -836,6 +847,7 @@ BooplandI18n.register('fog-lens', {
     "intro": "Ketuk petak dalam untuk melihat area 3 × 3."
   },
   "zh-TW": {
+    "tide": "變向鏡，草多左右映，水多上下映。",
     "help": "玩法",
     "close": "關閉",
     "again": "重來",
@@ -904,7 +916,7 @@ BooplandI18n.register('fog-lens', {
     "swing": "關鍵步",
     "inspect": "回到這手看看",
     "challenge": "雙鏡河",
-    "trialHow": "先按①投票改色，再用新地形給②投票。左右對稱或中心對稱，重合時只投一次。①要能改色，兩步都要保住四角。有星標就要經過同伴。",
+    "trialHow": "先按①投票改色，再用新地形給②投票。左右對稱或中心對稱，重合時只投一次。①要能改色，兩步都要保住四角。有星標就要經過同伴。 變向鏡，草多左右映，水多上下映。",
     "trialTip": "先改①，②再按新地圖投票。",
     "metric": "最少總步數",
     "total": "總分",
@@ -912,6 +924,7 @@ BooplandI18n.register('fog-lens', {
     "intro": "點內圈的一格，預覽九格變化"
   },
   "ru": {
+    "tide": "Смена оси. Трава — влево-вправо, вода — вверх-вниз.",
     "help": "Как играть",
     "close": "Закрыть",
     "again": "Заново",
@@ -980,7 +993,7 @@ BooplandI18n.register('fog-lens', {
     "swing": "Ключевой ход",
     "inspect": "Разобрать этот ход",
     "challenge": "Две линзы",
-    "trialHow": "Сначала примени ①, затем пересчитай ② на новой карте. Линзы симметричны относительно центра или зеркальны по горизонтали. Если они совпали, считай один раз. Первый ход должен изменить карту. Сохрани углы на обоих этапах и пройди через друзей со звёздами.",
+    "trialHow": "Сначала примени ①, затем пересчитай ② на новой карте. Линзы симметричны относительно центра или зеркальны по горизонтали. Если они совпали, считай один раз. Первый ход должен изменить карту. Сохрани углы на обоих этапах и пройди через друзей со звёздами. Смена оси. Трава — влево-вправо, вода — вверх-вниз.",
     "trialTip": "Примени ①, затем пересчитай ②.",
     "metric": "Минимум ходов",
     "total": "Итого",
@@ -988,6 +1001,7 @@ BooplandI18n.register('fog-lens', {
     "intro": "Выбери центр квадрата 3 × 3."
   },
   "it": {
+    "tide": "Specchio mobile. Erba destra/sinistra, acqua alto/basso.",
     "help": "Come si gioca",
     "close": "Chiudi",
     "again": "Riavvia",
@@ -1056,7 +1070,7 @@ BooplandI18n.register('fog-lens', {
     "swing": "Mossa decisiva",
     "inspect": "Esamina la mossa",
     "challenge": "Due lenti",
-    "trialHow": "Applica prima ①, poi conta ② sulla nuova mappa. Le lenti sono simmetriche rispetto al centro o a specchio da sinistra a destra. Se coincidono, conta una sola volta. ① deve cambiare la mappa. Proteggi gli angoli in entrambe le fasi e passa dagli amici con la stella.",
+    "trialHow": "Applica prima ①, poi conta ② sulla nuova mappa. Le lenti sono simmetriche rispetto al centro o a specchio da sinistra a destra. Se coincidono, conta una sola volta. ① deve cambiare la mappa. Proteggi gli angoli in entrambe le fasi e passa dagli amici con la stella. Specchio mobile. Erba destra/sinistra, acqua alto/basso.",
     "trialTip": "Applica ①, poi ricalcola ②.",
     "metric": "Minimo di mosse",
     "total": "Totale",

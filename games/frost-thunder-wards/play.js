@@ -28,6 +28,9 @@
     }
   } catch { /* A damaged or inaccessible save starts a fresh game. */ }
   if(!s) s=G.create(feed?.pick(G.levels.length)??0);
+  s.towers.forEach((t,n)=>{
+    if(t?.seal&&!G.sites(s,n).some(p=>p.x===t.seal.x&&p.y===t.seal.y))delete t.seal;
+  });
   paused=s.mode==='run';
   // A background tab may still hold yesterday's board. Only publish progress
   // that changed here. A newer run wins over automatic ticks and page exits.
@@ -110,7 +113,7 @@
       const [x,y]=map().pads[op==='swap'?k:n];
       art.emit('build',{x,y});fx('build');
     }
-    if(!['focus','up'].includes(op))resetSelection();
+    if(!['focus','up','seal'].includes(op))resetSelection();
     if(op==='go'||op==='pulse')fx(op);
     save("play");refresh();
   }
@@ -135,7 +138,7 @@
   }
   function advice(){
     const a=s.towers[sel];
-    if(a) return [t('k'+a.kind)+' · '+t('lv',{n:a.lv+1})+'   ⚔ '+G.wards[a.kind].power[a.lv]+'   ◎ '+G.range(a),a.kind===2?t('reach'):t('switch')];
+    if(a) return [t('k'+a.kind)+' · '+t('lv',{n:a.lv+1})+'   ⚔ '+G.wards[a.kind].power[a.lv]+'   ◎ '+G.range(a),a.seal?t('ambush'):t('prime')];
     if(armed>=0)return [t('k'+armed)+' · '+t('place'),t('d'+armed)];
     if(sel>=0)return [t('choose'),t('chain')];
     const tip=t('h'+s.id);
@@ -186,7 +189,7 @@
     }
   }
   function refresh(force=true) {
-    const val=[s.wave,s.mode,s.life,s.coin,Math.ceil(s.pulse),s.combos,s.used].join();
+    const val=[s.wave,s.mode,s.life,s.coin,Math.ceil(s.pulse),s.combos,s.used,s.towers[sel]?.seal?.x].join();
     if(!force && renderKey===val)return;
     renderKey=val;dirty=true;wake();
     const run=s.mode==='run';
@@ -266,7 +269,7 @@
       line(t('confirm'));add('cancel',hide);add(target===s.id?'retry':'start',()=>setStage(target),true);
     }
     if(name==='guide'){
-      line(t('goal'));line(t('edit'));
+      line(t('goal'));line(t('edit'));line(t('sealRule'));
       G.wards.forEach((a,k)=>detail(k,t('k'+k)+(k===3?' · 03+':''),t('d'+k)));
       line(t('reach'));line(t('h2'));line(t('resist'));
       line(t('pulse')+' · 02+   '+t('pulseHelp'));
@@ -310,7 +313,15 @@
   $('go').onclick=go;
   $('pulse').onclick=()=>transact('pulse');
   $('fast').onclick=()=>{speed=speed%3+1;save("speed");refresh()};
-  $('spots').onclick=e=>{if(e.target===$('spots')){resetSelection();refresh()}};
+  $('spots').onclick=e=>{
+    if(e.target!==$('spots'))return;
+    if(s.towers[sel]&&!over()){
+      const b=$('spots').getBoundingClientRect();
+      const p={x:(e.clientX-b.left)*720/b.width,y:(e.clientY-b.top)*640/b.height};
+      if(G.sites(s,sel).some(q=>Math.hypot(q.x-p.x,q.y-p.y)<=44))return transact('seal',sel,p);
+    }
+    resetSelection();refresh();
+  };
   window.addEventListener('keydown',e=>{
     if(e.key===' '&&e.target.closest?.('a,button'))return;
     if(e.repeat||e.metaKey||e.altKey||e.ctrlKey)return;
@@ -318,6 +329,7 @@
     if(dialog)return;
     initSound();
     if(e.key===' '){e.preventDefault();go()}
+    if(e.code==='KeyM'&&s.towers[sel]&&!over())transact('seal',sel);
     if(/^[1-4]$/.test(e.key))pick(Number(e.key)-1);
   });
   window.addEventListener('boopland:languagechange',()=>{toast();refresh();if(dialog)open(dialog)});

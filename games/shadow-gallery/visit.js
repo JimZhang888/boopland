@@ -5,7 +5,7 @@
   const T=(key,values)=>BooplandI18n.t('shadow-gallery.'+key,values);
   const count=Works.count, wrap=x=>((x+180)%360+360)%360-180;
   const key='boopland:shadow-gallery:v1';
-  const data={index:0,moon:false,day:0,night:0,sound:true,pose:null,finished:false};
+  const data={index:0,moon:false,day:0,night:0,roll:0,sound:true,pose:null,finished:false};
   let unavailable=false;
   const store=()=>window.BooplandFeed?.storage??window.BooplandStorage??localStorage;
   // Keep the original numeric stamps. Number bitwise operators would wrap exhibit 33 to 1.
@@ -16,11 +16,11 @@
     // night mask is still proof of those individual daytime clears.
     const mask=n=>Number.isSafeInteger(n)&&n>=0&&n<2**count;
     if(!mask(saved.day)&&mask(saved.night))saved={...saved,day:saved.night};
-    for(const field of ['day','night']){
+    for(const field of ['day','night','roll']){
       const n=saved[field];
       if(!mask(n))continue;
       for(let i=0;i<count;i++){
-        if(stamped(n,i)&&!stamped(data[field],i)&&(field==='day'||stamped(data.day,i)))
+        if(stamped(n,i)&&!stamped(data[field],i)&&(field!=='night'||stamped(data.day,i)))
           data[field]+=2**i;
       }
     }
@@ -31,14 +31,16 @@
       if(!s||typeof s!=='object') return;
       if(Number.isInteger(s.index)&&s.index>=0&&s.index<count)data.index=s.index;
       mergeStamps(s);
-      data.moon=s.moon===true&&stamped(data.day,data.index);
+      data.moon=s.moon==='tilt'?'tilt':s.moon===true&&stamped(data.day,data.index);
       data.sound=s.sound!==false;
       data.finished=s.finished===true;
-      if(Array.isArray(s.pose)&&s.pose.length===3&&s.pose.every(n=>Number.isFinite(n)&&Math.abs(n)<=180))data.pose=s.pose;
+      if(Array.isArray(s.pose)&&s.pose.length===(data.moon==='tilt'?4:3)&&s.pose.every(n=>Number.isFinite(n)&&Math.abs(n)<=180))data.pose=s.pose;
     }catch{unavailable=true;}
   }
   read();
-  const has=(i,moon=false)=>stamped(data[moon?'night':'day'],i);
+  const field=moon=>moon==='tilt'?'roll':moon?'night':'day';
+  const has=(i,moon=false)=>stamped(data[field(moon)],i);
+  let layout;
   const total=moon=>Array.from({length:count},(_,i)=>+has(i,moon)).reduce((a,b)=>a+b,0);
   const arrows=[...document.querySelectorAll('[data-dir]')];
   const bulb=$('#hint'),slider=$('#tilt'),dialog=$('#info');
@@ -81,9 +83,10 @@
   }
   function load(i,moon=false,saved,restore=false){
     stop();win=false;assist=false;newly=false;seating=null;guide=-1;
-    data.index=i;data.moon=moon&&has(i);
+    data.index=i;data.moon=moon==='tilt'?'tilt':moon&&has(i);
     p=Works.plate(i,data.moon);
     pose=saved?[wrap(saved[0]),p.axes>1?Studio.clamp(saved[1],-78,78):0,p.axes===3?Studio.clamp(Math.round(saved[2]),-36,36):0]:p.start.slice();
+    if(p.tilt&&saved)pose.push(Studio.clamp(saved[3],-64,64));
     targets=p.lights.map(light=>Studio.project(p.mesh,p.goal,light));
     document.documentElement.classList.toggle('night',p.moon);
     document.body.classList.remove('finished');
@@ -98,7 +101,7 @@
   function advance(dir,onlyMissing=false) {
     for(let k=1;k<=count;k++){
       const i=(p.index+count+k*dir)%count;
-      if((!p.moon||has(i))&&(!onlyMissing||!has(i,p.moon))){
+      if((p.moon!==true||has(i))&&(!onlyMissing||!has(i,p.moon))){
         load(i,p.moon);return;
       }
     }
@@ -111,18 +114,18 @@
     const amount=total(p.moon)+' / '+count;
     $('#book b').textContent=amount;
     $('#book use').setAttribute('href',p.moon?'#moon':'#album');
-    $('#book').setAttribute('aria-label',T('book')+' '+T(p.moon?'moon':'day')+' '+amount);
+    $('#book').setAttribute('aria-label',T('book')+' '+T(p.tilt?'tilt':p.moon?'moon':'day')+' '+amount);
     $('#sound use').setAttribute('href',data.sound?'#audio':'#quiet');
     $('#sound').setAttribute('aria-pressed',String(data.sound));
     $('#threshold').textContent=(p.rule?T(p.rule)+' · ':'')+T('how3',{need:Math.round(p.need*100)});
     $('#note').textContent=window.BooplandFeed?.saveNote??T('temporary');
-    $('#prev').disabled=$('#next').disabled=p.moon&&total(false)<2;
+    $('#prev').disabled=$('#next').disabled=p.moon===true&&total(false)<2;
     if(win){
       const full=total(p.moon)===count;
       $('#won h3 span').textContent=full?T(p.moon?'mastered':'all'):T(newly?'done':'againFine',{name:T('work'+p.index)});
       $('#alternate use').setAttribute('href',p.moon?'#sun':'#moon');
       $('#alternate span').textContent=T(p.moon?'day':'moon');
-      $('#forward span').textContent=T(full||(p.moon&&total(true)===total(false))?'book':'next');
+      $('#forward span').textContent=T(full||(p.moon===true&&total(true)===total(false))?'book':'next');
     }
     if(dialog.open)refreshDialog();
   }
@@ -141,22 +144,24 @@
     const previous=guide;
     guide=-1;
     let message=T(p.rule||(p.axes===1?'one':p.axes===3?'beams':p.lights.length===2?'double':'two'));
+    if(p.tilt)message=T('tiltTip');
     if(ready())message=T('aligned');
     else if(assist||near){
       const error=[wrap(p.goal[0]-pose[0]),p.goal[1]-pose[1],p.goal[2]-pose[2]];
+      if(p.tilt)error.push(p.goal[3]-pose[3]);
       const mag=error.map(Math.abs);
       const lastAxis=Math.floor(previous/2);
       const axis=assist&&mag[lastAxis]>1.05?lastAxis:mag.indexOf(Math.max(...mag));
       guide=axis*2+(error[axis]>0?1:0);
-      const dir=['←','→','↑','↓','☼ ←','☼ →'][guide];
+      const dir=['←','→','↑','↓','☼ ←','☼ →','Q ←','E →'][guide];
       message=near?T('near',{dir})+'  ·  ≥'+Math.round(p.need*100)+'%':
-        dir+'  '+(guide>3?T('light'):T(['left','right','up','down'][guide]))+'  '+Math.round(mag[axis])+'°';
+        dir+'  '+(guide>=6?T('tilt'):guide>3?T('light'):T(['left','right','up','down'][guide]))+'  '+Math.round(mag[axis])+'°';
     }
     prompt.textContent=message;
     prompt.classList.toggle('emphasis',near||assist);
     bulb.setAttribute('aria-pressed',String(assist));
     for(const button of arrows)button.classList.toggle('guided',+button.dataset.dir===guide);
-    $('#lamp').classList.toggle('guided',guide>3);
+    $('#lamp').classList.toggle('guided',guide>3&&guide<6);
     $('#lamp b').textContent=pose[2]+'°';
   }
   function paint(){
@@ -177,7 +182,7 @@
         request();
       }
     }
-    Hall.scene(ctx,{width:w,height:h,plate:p,pose:display,targets,current:projections,scores:match,
+    layout=Hall.scene(ctx,{width:w,height:h,plate:p,pose:display,targets,current:projections,scores:match,
       win:win&&!seating,guide:win?-1:guide,moving:!!(drag||hold||seating)});
   }
   function request(){if(!frame&&!document.hidden)frame=requestAnimationFrame(paint);}
@@ -192,9 +197,10 @@
     if(dirty)measure();
     if(!ready())return;
     stop();win=true;newly=!has(p.index,p.moon);
-    if(newly)data[p.moon?'night':'day']+=2**p.index;
+    if(newly)data[field(p.moon)]+=2**p.index;
     // Seat a nearby solution exactly. A different valid silhouette keeps its own pose.
     const delta=[wrap(pose[0]-p.goal[0]),pose[1]-p.goal[1],pose[2]-p.goal[2]];
+    if(p.tilt)delta.push(pose[3]-p.goal[3]);
     const animate=!silent&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(Math.hypot(...delta)<24){
       if(animate)seating={start:performance.now(),delta};
@@ -225,14 +231,20 @@
   canvas.addEventListener('pointerdown',e=>{
     if(win||drag||hold||e.button!==0||dialog.open)return;
     canvas.setPointerCapture(e.pointerId);
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+    const r=canvas.getBoundingClientRect();
+    const roll=p.tilt&&layout?.panels.some(([x,y])=>
+      Math.max(Math.abs(e.clientX-r.left-x),Math.abs(e.clientY-r.top-y))<=layout.screen*.5);
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,roll};
     sound();
   });
   canvas.addEventListener('pointermove',e=>{
     if(!drag||e.pointerId!==drag.id||win)return;
     const step=Studio.clamp(195/canvas.clientWidth,.365,.78);
-    pose[0]=wrap(pose[0]+(e.clientX-drag.x)*step);
-    if(p.axes>1)pose[1]=Studio.clamp(pose[1]+(e.clientY-drag.y)*step*.8,-78,78);
+    if(drag.roll)pose[3]=Studio.clamp(pose[3]+(e.clientX-drag.x)*step*.65,-64,64);
+    else{
+      pose[0]=wrap(pose[0]+(e.clientX-drag.x)*step);
+      if(p.axes>1)pose[1]=Studio.clamp(pose[1]+(e.clientY-drag.y)*step*.8,-78,78);
+    }
     drag.x=e.clientX;drag.y=e.clientY;moved();
   });
   function endPointer(e){
@@ -259,6 +271,11 @@
   }
   window.addEventListener('keydown',e=>{
     if(dialog.open||win||e.ctrlKey||e.metaKey||e.altKey||e.target===slider)return;
+    if(p.tilt&&!drag&&!hold&&['KeyQ','KeyE'].includes(e.code)){
+      e.preventDefault();
+      pose[3]=Studio.clamp(pose[3]+(e.code==='KeyQ'?-1:1),-64,64);
+      moved();settle();return;
+    }
     const d=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.key);
     if(d<0)return;
     e.preventDefault();nudge(d);
@@ -296,12 +313,12 @@
     const help=!$('#manual').hidden;
     $('#heading').textContent=T(help?'help':'book');
     if(help)return;
-    for(const night of [false,true]){
-      const tab=$(night?'#nightTab':'#dayTab');
+    for(const night of [false,true,'tilt']){
+      const tab=$(night==='tilt'?'#rollTab':night?'#nightTab':'#dayTab');
       tab.setAttribute('aria-pressed',String(night===nightTab));
-      tab.querySelector('span').textContent=T(night?'moon':'day')+'  '+total(night)+' / '+count;
+      tab.querySelector('span').textContent=T(night==='tilt'?'tilt':night?'moon':'day')+'  '+total(night)+' / '+count;
     }
-    $('#albumTip').textContent=T(nightTab?'moonTip':'dayTip');
+    $('#albumTip').textContent=T(nightTab==='tilt'?'tiltTip':nightTab?'moonTip':'dayTip');
     roomButtons.forEach((button,i)=>{
       button.setAttribute('aria-pressed',String(i===room));
       button.querySelector('span').textContent=T('room'+i);
@@ -312,7 +329,7 @@
       const done=has(i,nightTab),button=document.createElement('button');
       button.classList.toggle('acquired',done);
       button.classList.toggle('current',i===p.index&&nightTab===p.moon);
-      button.disabled=nightTab&&!has(i);
+      button.disabled=nightTab===true&&!has(i);
       button.innerHTML='<small></small><canvas width="176" height="176"></canvas><span></span>';
       button.querySelector('small').textContent=String(i+1).padStart(2,'0');
       button.querySelector('span').textContent=T('work'+i);
@@ -338,6 +355,7 @@
   $('#help').onclick=()=>show('help');
   $('#book').onclick=()=>show('book');
   $('#dayTab').onclick=()=>{nightTab=false;refreshDialog();};
+  $('#rollTab').onclick=()=>{nightTab='tilt';refreshDialog()};
   $('#nightTab').onclick=()=>{nightTab=true;refreshDialog();};
   $('#dismiss').onclick=$('#manual button').onclick=()=>dialog.close();
   dialog.addEventListener('click',e=>{

@@ -215,6 +215,17 @@
       if(fatal)marker(x-29,y+27,'!');
       else if(waves[0]?.time===1)marker(x-29,y+27,'safe');
     });
+    if(p)for(const option of scene.exits||[]){
+      const [x,y]=point(option.at),chosen=option===scene.selected;
+      const color=chosen?'#a7631f':'#23684d';
+      card(x-43,y-43,86,85,12,option.at);pen(color,chosen?6:3);
+      oval(x,y,23,23,chosen?'#ffdc89':'#e0f5cf');
+      arrow(x,y,option.dir,color,1.22);
+      if(chosen&&option.at!==option.to){
+        line([point(option.at),point(option.to)],color,4,[5,7]);
+        marker(...point(option.to),'safe');
+      }
+    }
     if(p){
       const path=p.move.ball?[p.move.ball.at,...p.move.roll]:[s.hero,...p.move.steps];
       line(path.map(point),'#2a7050',4,[5,7]);

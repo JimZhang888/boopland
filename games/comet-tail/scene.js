@@ -259,6 +259,21 @@
       const recent=s.track.filter(q=>s.t-q.t<(lost?1.2:.23)).map(v);
       segment(c,recent,lost?'#638273c4':'#9b825467',2.1,[3,6]);
     }
+    if(live&&s.charged){
+      const b=CometEngine.incoming(s),r=CometEngine.REACH;
+      oval(c,p.x,p.y,r,r,b?'#377c65':'#56746070',b?2.5:1.5,[5,7]);
+      if(b){
+        const q=v(b);
+        oval(c,q.x,q.y,21,21,'#fdf5c6',6);
+        oval(c,q.x,q.y,21,21,'#287357',3);
+      }
+    }
+    if(s.parry&&s.t-s.parry.t<.45){
+      const q=v(s.parry);
+      segment(c,[p,q],'#fdf7cf',6);
+      segment(c,[p,q],'#3f9074',3,[5,5]);
+      shine(c,q.x,q.y,18,0);
+    }
     const killer=s.balls.find(b=>b.id===lost);
     for(const b of s.balls)if(b!==killer)comet(s,b,false);
     if(killer)showLoss(s,killer);

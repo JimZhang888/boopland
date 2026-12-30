@@ -19,6 +19,7 @@ const icons={
  hint:'M9 16C9 13 5 13 5 9C4 0 18 -1 19 8C19 13 15 14 15 16ZM9 19H15M11 22H13M10 9L12 12L14 9M12 12V16',
  download:'M12 2L12 16M6 10L12 16L18 10M3 15L3 21Q11 22 21 21L21 15',
  close:'M5 5L19 19M19 5L5 19', keep:'M5 4Q13 2 19 4L19 22L12 16L5 22ZM9 9L11 11L15 7',
+ hand:'M12 2L18 21L2 9L22 9L6 21Z',
  loop:'M12 2C18 2 22 7 22 12C22 23 4 26 2 13L10 4L20 11L14 20L4 16L4 7L15 3L20 16L8 20L4 7',
  arrow:'M2 12Q14 13 22 12M15 5L22 12L15 19',remove:'M3 6H21M9 6V3H15V6M6 7L7 21H17L18 7M10 10V17M14 10V17'
 };
@@ -117,7 +118,7 @@ const history=()=>testing()?testUndo:state.undo;
 const snap=()=>copy(testing()?state.study:state.free);
 let preview=false,clue=false,flash=null,flashTimer,focused=false,focusTimer;
 let player=null,spin=null,raf=0,drag=null,slider=null,card=null,iconShape=null;
-let size=0;
+let size=0,hand=false;
 function note(){
   let msg='',tone='';
   if(player)msg=tr('watch');
@@ -132,7 +133,8 @@ function note(){
     if(spin?.certified) {msg=tr('right');tone='good'}
     else if(clue)msg=tr('answer',{color:tr(colors[goal().color]),n:goal().step});
     else msg=tr(state.study.level===0?'lesson':'trace',{color:tr(colors[goal().color])});
-  }else msg=tr(state.seen?'drag':'welcome');
+  }else if(hand)msg=tr('knot',{n:active().knots?.length||0});
+  else msg=tr(state.seen?'drag':'welcome');
   if(feed&&!flash&&!complete()&&!player)msg+=' · '+feed.saveNote;
   const m=$('message');m.textContent=msg;m.className=tone;
 }
@@ -151,7 +153,8 @@ function draw(){
   else if(testing()&&!complete()&&!preview){
     opt.target=goal();opt.level=state.study.level;opt.reveal=clue;
   }
-  opt.focus=!spin&&!preview&&!player&&!complete()&&focused;
+  opt.hand=hand&&!testing()&&!player&&!spin;
+  opt.focus=!hand&&!spin&&!preview&&!player&&!complete()&&focused;
   Ink.draw(board,p,opt);
 }
 function resize(){
@@ -210,6 +213,7 @@ function update(){
   swatches.forEach((el,i)=>{pressed(el,i===cur.color);label(el,colors[i]);el.disabled=frozen});
   range.disabled=frozen;updateValue();
   board.setAttribute('aria-disabled',String(frozen));
+  $('hand').hidden=isTest;pressed($('hand'),hand);
   $('gauge').hidden=isTest;
   if(!isTest){
     const k=['fine','silk','thick'][cur.width];
@@ -361,6 +365,11 @@ $('replay').onclick=replay;
 $('undo').onclick=undo;
 $('less').onclick=()=>changeStep(-1);
 $('more').onclick=()=>changeStep(1);
+$('hand').onclick=()=>{
+  endTouch();finishSpin();
+  if(testing()||player)return;
+  hand=!hand;say(null);update();
+};
 $('gauge').onclick=()=>{
   changeThread('width',(active().width+1)%3);
   say(['fine','silk','thick'][active().width]);
@@ -399,7 +408,7 @@ function pegAt(e){
   pins.forEach(([u,v],i)=>{
     const d=Math.hypot(x-u,y-v);if(d<dist){dist=d;id=i%N}
   });
-  return {step:Math.min(id,N-id),dist};
+  return {step:Math.min(id,N-id),dist,id};
 }
 // Consume a flick on the loom itself so touch browsers do not swallow
 // the following tap as a request to stop momentum scrolling.
@@ -408,8 +417,21 @@ board.onpointerdown=e=>{
   if(e.button!==0||slider||drag||!e.isPrimary)return;
   finishSpin();
   if(player||complete()||preview)return;
-  board.setPointerCapture(e.pointerId);
   const peg=pegAt(e);
+  if(hand&&!testing()){
+    if(peg.dist>Math.max(50,23500/size))return;
+    edit(()=>{
+      const layer=active(), knots=layer.knots||[];
+      const old=knots.indexOf(peg.id);
+      if(!peg.id)knots.length=0;
+      else if(old>=0)knots.length=old;
+      else knots.push(peg.id);
+      if(knots.length)layer.knots=knots;
+      else delete layer.knots;
+    });
+    return;
+  }
+  board.setPointerCapture(e.pointerId);
   drag={id:e.pointerId,old:snap(),step:active().step,x:e.clientX,y:e.clientY,pin:peg.dist<Math.max(50,23500/size),moved:false};
   if(drag.pin&&peg.step)moveTo(peg.step);
 };
@@ -432,7 +454,7 @@ window.addEventListener('pointercancel',()=>{if(slider)endTouch()});
 
 function switchMode(mode){
   endTouch();stop();finishSpin();focused=false;preview=clue=false;
-  state.mode=mode;flash=null;save();update();
+  hand=false;state.mode=mode;flash=null;save();update();
 }
 function load(n){
   testUndo=[];state.study=study(n);
@@ -579,7 +601,7 @@ function fillSheet(){
     content.append(row);
   }else{
     const ex=node('div','example');ex.append(thumb(Loom.blank(),240));content.append(ex);
-    for(const [h,p] of [['step','rule'],['free','paint'],['study','how'],['keys','shortcuts']]){
+    for(const [h,p] of [['step','rule'],['free','paint'],['hand','handHelp'],['study','how'],['keys','shortcuts']]){
       content.append(node('h3','',tr(h)),node('p','',tr(p)));
     }
     note(feed?feed.saveNote:tr(volatile?'session':'local'));
@@ -594,12 +616,13 @@ window.addEventListener('keydown',e=>{
   if(sheet.open||e.altKey||e.isComposing||drag||slider)return;
   const key=e.key.toLowerCase();
   if(key==='escape'){
-    if(player)stop();else if(preview)$('eye').click();else finishSpin();
+    if(player)stop();else if(hand)$('hand').click();else if(preview)$('eye').click();else finishSpin();
     return;
   }
   if((e.ctrlKey||e.metaKey)&&(e.shiftKey||key!=='z'))return;
   if(e.target.tagName==='INPUT'&&['arrowleft','arrowright','arrowup','arrowdown','home','end'].includes(key))return;
   if(key===' '&&(e.target.closest('a,button')))return;
+  if(key==='h'&&!e.repeat&&!player&&!testing()){$('hand').click();return}
   if(![' ','p','arrowleft','arrowright','arrowup','arrowdown','z','r','+','-','home','end','1','2','3','4','5','6','7','enter'].includes(key))return;
   if(key==='enter'&&e.target!==board&&e.target!==document.body)return;
   e.preventDefault();

@@ -96,6 +96,31 @@
     state.bombs.push(bomb); emit(state, 'plant', { x: a.x, y: a.y, ownerId: a.id });
     return true;
   }
+  function rollTarget(state, bomb) {
+    const a = state.actors[0];
+    if (!bomb || !a.alive || a.moveLeft > 0 || bomb.explodeAt <= state.time) return null;
+    const dx = bomb.x - a.x, dy = bomb.y - a.y;
+    if (Math.abs(dx) + Math.abs(dy) !== 1) return null;
+    let target = null;
+    for (let step = 1; step <= 4; step++) {
+      const x = bomb.x + step * dx, y = bomb.y + step * dy;
+      if (!walkable(state, x, y) || state.actors.some(other => other.alive &&
+        (other.x === x && other.y === y || other.moveLeft > 0 && other.fromX === x && other.fromY === y))) break;
+      target = { x, y };
+      if (state.flames.some(f => f.x === x && f.y === y && f.until > state.time)) break;
+    }
+    return target;
+  }
+  function kick(state, bomb) {
+    if (state.mode !== 'running' || !state.bombs.includes(bomb)) return false;
+    const to = rollTarget(state, bomb);
+    if (!to) return false;
+    // Keep the owner, range and original fuse. Contact with a wave still chains.
+    bomb.roll = { x: bomb.x, y: bomb.y, time: state.time };
+    Object.assign(bomb, to);
+    emit(state, 'kick', to);
+    return true;
+  }
   function move(state, a, direction) {
     if (state.mode !== 'running' || !a.alive || a.moveLeft > 0 || !DIRS[direction]) return false;
     a.facing = direction;
@@ -307,5 +332,5 @@
       }
     }
   }
-  return { WIDTH, HEIGHT, FLOOR, WALL, CRATE, FUSE, FLAME, ROUNDS, DIRS, create, start, pause, next, step, move, placeBomb, position, blastCells, hazards, escapePath, walkPath, walkable, drainEvents, key };
+  return { WIDTH, HEIGHT, FLOOR, WALL, CRATE, FUSE, FLAME, ROUNDS, DIRS, create, start, pause, next, step, move, rollTarget, kick, placeBomb, position, blastCells, hazards, escapePath, walkPath, walkable, drainEvents, key };
 });

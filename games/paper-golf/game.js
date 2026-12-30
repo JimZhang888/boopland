@@ -41,6 +41,12 @@
     $('result-main').textContent=t(mode==='paused'?'resume':last?'scorecard':'next');$('result-retry').hidden=mode!=='won';
     if(fresh)$('result-main').focus({preventScroll:true});
   }
+  function swingButton(){
+    const btn=$('strike'), name=game.state==='moving'?'check':'strike';
+    const text=btn.querySelector('span');
+    if(text.textContent!==t(name))text.textContent=t(name);
+    btn.disabled=paused||$('dialog').open||(game.state!=='ready'&&!game.canCheck());
+  }
   function updateUI(){
     $('hole-number').textContent=String(game.index+1).padStart(2,'0');$('hole-name').textContent=t('level'+(game.index+1));$('chapter').textContent=t('chapter'+(Math.floor(game.index/3)+1));$('scene-note').textContent=t('scene'+(Math.floor(game.index/3)+1));
     $('strokes').textContent=game.shots;$('par').textContent=game.level.par;$('best').textContent=save.best[game.index]??'—';$('page-number').textContent=String(game.index+1).padStart(2,'0')+' / 09';
@@ -48,7 +54,8 @@
     $('status').textContent=t(hint,hintValues);$('drag-hint').hidden=game.shots>0||!!drag||paused||game.state!=='ready';
     $('stage').classList.toggle('in-play',!!drag||game.state!=='ready'||paused);
     $('power-badge').hidden=!drag;
-    const disabled=game.state!=='ready'||paused||$('dialog').open;for(const id of ['strike','angle','power'])$(id).disabled=disabled;
+    const disabled=game.state!=='ready'||paused||$('dialog').open;for(const id of ['angle','power'])$(id).disabled=disabled;
+    swingButton();
     $('pause').disabled=game.state==='won';$('pause').textContent=paused?'▷':'Ⅱ';$('pause').setAttribute('aria-label',t(paused?'resume':'pause'));$('pause').title=t(paused?'resume':'pause');
     $('sound').setAttribute('aria-label',t(sound?'soundOff':'soundOn'));$('sound').title=t(sound?'soundOff':'soundOn');$('sound').setAttribute('aria-pressed',String(sound));$('sound-mark').setAttribute('d',sound?'M15 8q5 4 0 8m3-11q8 7 0 14':'m15 9 6 6m0-6-6 6');
     $('hole-progress').replaceChildren(...E.LEVELS.map((_,i)=>{const dot=document.createElement('i');dot.className=(save.best[i]?'done ':'')+(i===game.index?'current':'');return dot;}));
@@ -73,6 +80,7 @@
     lastTime=now;
     game.advance(game.state==='moving' ? dt * GamePace.rate : dt);
     processEvents();
+    if(game.state==='moving')swingButton();
     draw(dt);
     // A moving panel can hit a stationary ball, even in reduced motion.
     const waiting=game.state==='ready' && (!scene.reduced || game.level.movers?.length);
@@ -82,7 +90,12 @@
   function stopLoop(){cancelAnimationFrame(raf);raf=0;draw();}
   function cancelDrag(message=true){if(!drag)return;const old=drag;drag=null;aim=old.initial;canvas.classList.remove('dragging');if(canvas.hasPointerCapture(old.id))canvas.releasePointerCapture(old.id);if(message)setHint('cancelled');updateUI();draw();}
   function loadLevel(index){if(index<0||index>=E.LEVELS.length||(!window.BooplandFeed && index>=save.unlocked))return;cancelDrag(false);paused=false;game.reset(index);aim={angle:game.level.aim[0],power:game.level.aim[1]};scene.particles=[];newBest=false;overlayMode='';setHint('tip'+(index+1));persist();updateUI();draw();startLoop();canvas.focus({preventScroll:true});}
-  function strike(){if(paused||$('dialog').open)return;soundReady();if(game.strike(aim.angle,aim.power)){processEvents();startLoop();canvas.focus({preventScroll:true});}}
+  function strike(){if(paused||$('dialog').open)return;
+    if(game.state==='moving'){
+      if(game.check()){setHint('brake');swingButton();draw();}
+      return;
+    }
+    soundReady();if(game.strike(aim.angle,aim.power)){processEvents();startLoop();canvas.focus({preventScroll:true});}}
   function togglePause(force){if(game.state==='won')return;cancelDrag(false);paused=typeof force==='boolean'?force:!paused;game.paused=paused||$('dialog').open;updateUI();if(paused){stopLoop();audio?.suspend().catch(()=>{});}else{soundReady();startLoop();canvas.focus({preventScroll:true});}}
   function renderScorecard(){
     $('score-summary').textContent=t('summary',summary());$('save-note').textContent=(window.BooplandFeed?.saveNote ?? t(persistent?'saved':'unsaved'));$('score-grid').replaceChildren();
@@ -96,7 +109,7 @@
   $('sound').addEventListener('click',()=>{sound=!sound;if(sound){soundReady();if(audio)audio.resume().then(()=>beep('switch')).catch(()=>{});}else audio?.suspend().catch(()=>{});try{pageStorage().setItem(storageKey+'-sound',String(sound));}catch{}updateUI();});
   for(const id of ['angle','power'])$(id).addEventListener('input',()=>{aim[id]=Number($(id).value);setHint('aiming',{angle:Math.round(aim.angle),power:Math.round(aim.power)});syncAim();draw();});
   function updateDrag(e){const dx=drag.x-e.clientX,dy=e.clientY-drag.y,length=Math.hypot(dx,dy),range=Math.min(155,Math.max(85,scene.width*.4));drag.valid=length>=7;aim.angle=E.clamp(Math.atan2(Math.max(0,dy),dx)*180/Math.PI,0,180);aim.power=E.clamp(length/range*100,3,100);syncAim();setHint('aiming',{angle:Math.round(aim.angle),power:Math.round(aim.power)});draw();}
-  canvas.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary||drag||paused||$('dialog').open||game.state!=='ready')return;e.preventDefault();canvas.focus({preventScroll:true});soundReady();drag={id:e.pointerId,x:e.clientX,y:e.clientY,valid:false,initial:{...aim}};canvas.setPointerCapture(e.pointerId);canvas.classList.add('dragging');updateUI();});
+  canvas.addEventListener('pointerdown',e=>{if(e.button===0&&e.isPrimary&&game.canCheck()){e.preventDefault();strike();return;}if(e.button!==0||!e.isPrimary||drag||paused||$('dialog').open||game.state!=='ready')return;e.preventDefault();canvas.focus({preventScroll:true});soundReady();drag={id:e.pointerId,x:e.clientX,y:e.clientY,valid:false,initial:{...aim}};canvas.setPointerCapture(e.pointerId);canvas.classList.add('dragging');updateUI();});
   canvas.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){e.preventDefault();updateDrag(e);}});
   canvas.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;updateDrag(e);const valid=drag.valid;if(!valid){cancelDrag();return;}const id=drag.id;drag=null;canvas.classList.remove('dragging');if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);strike();updateUI();});
   function cancelPointer(event) {

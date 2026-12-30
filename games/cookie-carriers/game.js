@@ -143,6 +143,7 @@
     const fruits=state.picked!==level.all, error=look?.error||warning;
     const chips=[fruits?'getAll':'goal'];
     if(level.alternate)chips.push('relay');
+    if(level.tiles.includes('!'))chips.push('chapter7');
     if(level.frost.length)chips.push('ice');
     if(level.slides.length)chips.push('butter');
     if(level.tiles.includes('U'))chips.push('gate');
@@ -158,6 +159,7 @@
     }
     else if(state.back!==-1)text.textContent=t('reverse');
     else if(E.delivered(level,state))text.textContent=t('missing');
+    else if(level.fruit.some(i=>level.tiles[i]==='!'&&E.fruitAt(level,state,i)))text.textContent=t('hedge');
     else if(state.last>=0)text.textContent=t('pivot',{ant:ant(1-state.last)});
     else if(id===0&&!stack.length)text.textContent=t('first');
     else if(id===1&&!stack.length)text.textContent=t('lesson');
@@ -328,12 +330,13 @@
       sprite(canvas,key,key==='berry'?76:key==='bear'?42:100);
       node(line,'span',t(rule))
     }
+    note(t('hedge'),'fine');
     note(t('keys'),'fine');button(foot,'resume',closeModal,'primary')
   }
   function browse(){
     const pager=node(content,'div',undefined,'pager');
     function arrow(offset){
-      const el=button(pager,offset<0?'prevPage':'nextPage',()=>{page=(page+offset+7)%7;fillModal()});
+      const el=button(pager,offset<0?'prevPage':'nextPage',()=>{page=(page+offset+maps.length/8)%(maps.length/8);fillModal()});
       label(el,el.textContent);el.replaceChildren(icon(offset<0?'back':'next'))
     }
     arrow(-1);node(pager,'h3',t('page',{n:page+1})+' · '+t('chapter'+page));arrow(1);

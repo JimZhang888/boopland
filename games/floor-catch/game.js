@@ -621,6 +621,20 @@ function options(l, s) {
   });
   return a;
 }
+// A trip can include a deliberate round trip while the cart advances.
+function layTrack(l, s, to, trip) {
+  while (trip.length < 6) {
+    const from = trip.at(-1)?.next || s;
+    if (from.lost || done(l, from) || to === from.p) break;
+    let k;
+    if (from.p % l.w === to % l.w) k = to < from.p ? 'up' : 'down';
+    else if (Math.floor(from.p / l.w) === Math.floor(to / l.w)) k = to < from.p ? 'left' : 'right';
+    else break;
+    const next = options(l, from)[k];
+    if (!next) break;
+    trip.push({ k, next });
+  }
+}
 const hasVariant = l => l.switches.length > 0;
 
 const K = '#725239',
@@ -1753,6 +1767,37 @@ for (const kind of ['pointerover', 'focusin', 'pointerdown'])
   board.addEventListener(kind, e => preview(e.target.closest('[data-a]')?.dataset.a));
 for (const kind of ['pointerout', 'focusout', 'pointercancel'])
   board.addEventListener(kind, () => preview(null));
+function floorTile(p) {
+  const { pt, u } = fit(L);
+  const col = Math.round((p.x - pt(0)[0]) / u), row = Math.round((p.y - pt(0)[1]) / u);
+  return col >= 0 && col < L.w && row >= 0 && row < L.h ? row * L.w + col : -1;
+}
+function traceTrip(drag, p) {
+  const { trip } = drag, tile = floorTile(p);
+  board.querySelector('[data-ghost]')?.remove();
+  if (tile < 0 || S !== drag.state) return;
+  layTrack(L, S, tile, trip);
+  if (!trip.length) return;
+  const { pt, u } = fit(L), cartVisits = {}, holeVisits = {};
+  let art = '', last = S;
+  for (let [i, { next }] of trip.entries()) {
+    const [x, y] = pt(next.p), [a, b] = pt(last.p), track = pt(next.x)[0];
+    const color = next.lost ? A : next.got !== last.got ? M : last.v !== next.v ? '#995a72' : '#81603f';
+    const offset = count => (count % 3 - 1) * 20;
+    const item = next.lost ? '×' : i + 1;
+    art += dashed('M' + a + ' ' + b + 'L' + x + ' ' + y, color, 4);
+    art += badge(x + offset(holeVisits[next.p] || 0), y - 0.28 * u, item, color, 0.8);
+    art += badge(track + offset(cartVisits[next.x] || 0), 364, item, color, 0.8);
+    if (next.got !== last.got || next.lost) {
+      art += dashed('M' + x + ' ' + y + 'V318', color, 3) + badge(x, 321, next.lost ? '×' : '✓', color);
+    }
+    holeVisits[next.p] = (holeVisits[next.p] || 0) + 1;
+    cartVisits[next.x] = (cartVisits[next.x] || 0) + 1;
+    last = next;
+  }
+  art += ring(pt(last.x)[0], 322, u * 0.88, 53, last.lost ? A : M);
+  board.insertAdjacentHTML('beforeend', group(0, 0, art, 1, 0, 'pointer-events="none" data-ghost'));
+}
 function point(e) {
   return new DOMPoint(e.clientX, e.clientY).matrixTransform(board.getScreenCTM().inverse());
 }
@@ -1765,6 +1810,10 @@ board.onpointerdown = e => {
     a: e.target.closest('[data-a]')?.dataset.a,
     id: e.pointerId,
   };
+  if (floorTile(drag.p) === S.p && !done(L, S) && !S.lost) {
+    drag.trip = [];
+    drag.state = S;
+  }
   board.setPointerCapture(e.pointerId);
 };
 function endDrag() {
@@ -1777,6 +1826,7 @@ board.onpointermove = e => {
   const b = point(e),
     dx = b.x - drag.p.x,
     dy = b.y - drag.p.y;
+  if (drag.trip) return traceTrip(drag, b);
   if (typeof dragGhost === 'function' && Math.hypot(dx, dy) > 16) {
     board.querySelector('[data-ghost]')?.remove();
     board.insertAdjacentHTML('beforeend', dragGhost(b, drag));
@@ -1801,7 +1851,16 @@ board.onpointerup = e => {
     b = point(e),
     dx = b.x - p.x,
     dy = b.y - p.y;
-  endDrag();
+  if (drag.trip) {
+    traceTrip(drag, b);
+    const { state, trip } = drag;
+    endDrag();
+    if (floorTile(b) < 0 || state !== S) return;
+    if (trip.length) {
+      for (const { k } of trip) act(k);
+      return;
+    }
+  } else endDrag();
   if (Math.hypot(dx, dy) > 24) {
     const k =
       typeof gesture === 'function'

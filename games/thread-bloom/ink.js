@@ -161,7 +161,7 @@ const Ink=(()=>{
     boards[shape].forEach(([x,y],i)=>pin(c,x,y,(i>=N?.78:1)+Math.sin(i*11)*.045));
   }
   function silk(c,shape,layer,count=Infinity,zoom=1) {
-    const path=route(shape,layer.step),color=dyes[layer.color];
+    const path=route(shape,layer.step,layer.knots),color=dyes[layer.color];
     const w=[3.1,4.75,7.3][layer.width]*zoom;
     const list=[];
     for(let j=0;j<Math.min(count,path.length-1);j++) {
@@ -220,7 +220,7 @@ const Ink=(()=>{
     c.restore();
   }
   function focus(c,shape,layer,z) {
-    const path=route(shape,layer.step), color=dyes[layer.color];
+    const path=route(shape,layer.step,layer.knots), color=dyes[layer.color];
     c.save();c.globalAlpha=.9;const single=segment(...path[0],...path[1]);
     stroke(c,single,'#fff8e5ee',10*z);stroke(c,single,color[0],6*z);stroke(c,single,color[2],3*z);
     c.restore();
@@ -246,15 +246,25 @@ const Ink=(()=>{
       if(i*n>=count)return;
       c.save();
       if(opt.target && i<active) c.globalAlpha=.38;
+      if(opt.hand) c.globalAlpha=.32;
       silk(c,shape,layer,count-i*n,opt.bold||Math.min(1.36,z**.64));
       c.restore();
     });
+    if(opt.hand){
+      const layer=layers[active], used=layer.knots?.length||0, color=dyes[layer.color];
+      const points=route(shape,layer.step,layer.knots);
+      silk(c,shape,layer,used,z*1.35);
+      for(let i=1;i<=used;i++){
+        stroke(c,oval(...points[i],17*z),i===used?'#fffdf0':color[0],5*z);
+        if(i===used)stroke(c,oval(...points[i],22*z),color[0],5*z);
+      }
+    }
     if(opt.target) trace(c,shape,opt.target,opt.level,opt.reveal,z);
     if(opt.focus) focus(c,shape,layers[active],z);
     if(opt.simple)heads(c,shape);else c.drawImage(cache.pins,0,0,1000,1000);
     if(opt.count!=null && opt.shine==null && count<n*layers.length){
       const layer=layers[Math.floor(count/n)], f=count%1, j=Math.floor(count%n);
-      const path=route(shape,layer.step);
+      const path=route(shape,layer.step,layer.knots);
       const x=(1-f)*path[j][0]+f*path[j+1][0], y=(1-f)*path[j][1]+f*path[j+1][1];
       stroke(c,oval(...path[j+1],17*z),dyes[layer.color][0],3*z);
       // Leave a small, fading ring at the last contact point.

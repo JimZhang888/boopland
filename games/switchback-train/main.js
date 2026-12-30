@@ -233,6 +233,7 @@
     if(modal==='guide'){
       const row=(pic,k)=>'<p class="story"><span>'+pic+'</span>'+t(k)+'</p>';
       content='<div class="manual" tabindex="0">'+row(piece('chick'),'rule1')+row(piece('flag'),'rule2')+row(piece('home'),'rule3')+
+        row(icon('route'),'drag')+
         row('<b class="arrow">➜</b>','oneway')+row('<b class="gate"></b>','crossing')+
         '<p class="keys">'+t('keys')+'</p></div>'+actions(button('resume','resume',true));
     }
@@ -293,14 +294,54 @@
     skipClick=false;
     press={x:e.clientX,y:e.clientY,id:e.pointerId,
       preview:v&&v.s.left!==s.left&&!clue,started:performance.now()};
-    if(e.pointerType!=='mouse') {
+    if(cell===at(s.body)&&!won(b,s)&&movesLeft())press.route=SwitchRail.drawRoute(b,s,movesLeft());
+    if(press.route||e.pointerType!=='mouse') {
       board.setPointerCapture(e.pointerId);
       art.hover(v?.d??-1);
     }
   });
-  board.addEventListener('pointercancel',()=>{press=null;art.hover(-1)});
+  function trace(e){
+    const r=press?.route;
+    if(!r||press.id!==e.pointerId||modal||r.states[0]!==s)return;
+    const old=r.line.length;
+    r.trace(art.hit(e.clientX,e.clientY));
+    if(old===r.line.length)return;
+    press.traced=true;
+    const v=r.states.at(-1),legal=[];
+    if(!won(b,v)&&r.dirs.length<movesLeft()){
+      for(let d=0;d<4;d++){
+        const to=step(b,v,d);
+        if(to)legal.push({d,n:b.exits[at(v.body)][d],s:to});
+      }
+    }
+    art.render({b,s:v,legal,line:r.line});
+    $('fare').textContent=(path.length+r.dirs.length)+'/'+b.limit;
+    $('message').textContent=t('draft');
+  }
+  function discard(){
+    if(!press)return;
+    const drawing=press.traced;
+    press=null;
+    if(drawing){skipClick=true;paint()}else art.hover(-1);
+  }
+  board.addEventListener('pointermove',trace);
+  board.addEventListener('pointercancel',discard);
+  board.addEventListener('lostpointercapture',discard);
+  window.addEventListener('blur',discard);
+  document.addEventListener('keydown',discard,true);
   board.addEventListener('pointerup',e=>{
     if(!press||press.id!==e.pointerId)return;
+    trace(e);
+    if(press.traced){
+      const {dirs,states:trip}=press.route;
+      press=null;skipClick=true;
+      if(!dirs.length||s!==trip[0]||modal){paint();return}
+      path+=dirs.slice(0,-1).join('');
+      states.push(...trip.slice(1,-1));
+      inspect();
+      move(dirs.at(-1));
+      return;
+    }
     const x=e.clientX-press.x,y=e.clientY-press.y;
     const inspected=press.preview && performance.now()-press.started>430;
     press=null;
@@ -330,7 +371,7 @@
   window.addEventListener('pagehide',save);
   document.addEventListener('visibilitychange',()=>{
     if(s&&document.hidden){
-      press=null;art.stop();save();
+      discard();art.stop();save();
       audio?.suspend().catch(()=>{});
       if(!modal&&path)show(won(b,s)?'win':'pause');
     }

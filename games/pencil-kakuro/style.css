@@ -302,3 +302,8 @@ details small{display:block;color:#66634c}
   #dialog[data-view=library] .puzzle-card{min-height:48px}
   #dialog[data-view=library] .dialog-back{margin:0;max-width:180px}
 }
+.trial-start{min-height:44px;width:100%;margin-bottom:8px;background:#ecf2dc;font-weight:600}
+.trial-strip{display:flex;gap:3px;flex-wrap:wrap;margin:12px 0}
+.trial-strip button{min-width:44px;min-height:44px;font-size:19px;font-weight:700}
+.trial-strip .ink{background:#ece6d2;color:#875732}
+.trial-strip [aria-pressed=true]{background:#ffdb8d;box-shadow:inset 0 0 0 2px #a96f36}

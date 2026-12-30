@@ -21,7 +21,7 @@ nav a,nav button{font-size:13px}nav .back{padding:0 10px}nav .back span:first-ch
 .quiet{color:var(--green);font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:0 4px}
 .map-frame{border:1px solid #bdc1ab;box-shadow:0 0 0 2px #eeeede inset;min-height:0;background:#e9ebd8;display:grid;place-items:center;position:relative;overflow:hidden}
 .map-frame::before{content:"";position:absolute;inset:0;opacity:.35;background:repeating-linear-gradient(135deg,transparent 0 5px,#cfd5bd 5px 6px);pointer-events:none}
-#town{width:100%;height:100%;display:block;position:relative}
+#town{touch-action:none;user-select:none;width:100%;height:100%;display:block;position:relative}
 .pin{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
 .pin[aria-disabled="true"]{cursor:default;outline:none}
 .pin[aria-disabled="false"]:is(:hover,:focus-visible) rect{fill:#ffffe0;fill-opacity:.14;stroke:var(--green);stroke-width:1.5}
@@ -132,6 +132,8 @@ dialog{border:0;background:transparent;color:inherit;padding:0;width:min(500px,c
 #clues .clue.failed { color:#8d412f;text-decoration:underline dotted;text-underline-offset:4px }
 .pin.marked rect,.pin.marked[aria-disabled=false]:hover rect {stroke:var(--seal);stroke-width:2.7;stroke-dasharray:5 3;fill:#f0bd5b;fill-opacity:.13}
 .pin.marked .place-name,.pin.destination .place-name{fill:var(--seal);font-weight:700}
+#town.drawing .trail path{stroke:#be682d;stroke-width:6;stroke-dasharray:none}
+#town.drawing .carrier{transition:none}
 .pin.here .place-name{stroke:#f8edbd;stroke-width:5px}
 #town.bridges .bridge{filter:drop-shadow(0 0 5px #ba5f2e);stroke:#a64b28}
 .trail.preview path[stroke="#56776a"]{stroke:#597767}

@@ -175,6 +175,16 @@ const KiteSky=(()=>{
     c.save();c.setLineDash([3,4]);
     path('M'+x+' '+y+'Q'+((cx+x)/2)+' '+Y(s.altitude+s.speed*Math.min(left,1.6)*.5)+' '+cx+' '+Y(coast),'#3c7761',2);
     c.restore();
+    if(F.canTrim(s)){
+      const turn={...s};
+      F.trim(turn);
+      const mark=Y(F.coast(turn));
+      if(Math.abs(mark-Y(coast))>7){
+        c.save();c.setLineDash([2,5]);
+        path('M'+x+' '+y+'L'+cx+' '+mark,'#a6572e',1.6);
+        c.restore();circle(cx,mark,4,'#efad65','#874021');
+      }
+    }
     fly(s,false,t,x,y,bird,.125*w,h-Math.min(40,bird*.24),wind,ahead);
     if(left>1.5)circle(cx,Y(coast),3.6,'#fff3c8','#315948');
     if(gx-x<bird*.55){

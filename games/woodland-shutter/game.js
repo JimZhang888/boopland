@@ -186,9 +186,12 @@
     locked=isLocked;
     $('focus-light').classList.toggle('on',locked); $('finder').classList.toggle('locked',locked);
     $('meter').style.transform='scaleX('+state.focus.toFixed(3)+')';
-    const label=t(locked?'locked':state.focusing?'focusing':'focus');
+    $('finder').classList.toggle('panning',state.panning);
+    $('focus').classList.toggle('panning',state.panning);
+    $('focus').title=t('panHelp');
+    const label=state.panning?'✓ '+t('pan'):t(locked?'pan':state.focusing?'focusing':'focus');
     if($('focus-label').textContent!==label) $('focus-label').textContent=label;
-    $('focus').setAttribute('aria-pressed',String(state.focusing));
+    $('focus').setAttribute('aria-pressed',String(locked?state.panning:state.focusing));
   }
 
   function refreshScene(){
@@ -230,8 +233,9 @@
 
   let dayChecked=0;
   function engage(){waiting=false;startLoop()}
-  function focus(){
+  function focus(allowPan=true){
     if(!ready||dialogView||!state.film)return;
+    if(allowPan&&view&&state.focus>=.995)F.pan(state,view);
     engage();unlockSound();state.focusing=true;noteTimer=0;refreshScene();
   }
   function shoot(){
@@ -291,6 +295,7 @@
       title.textContent=t('help');
       const list=textNode('ol','','help-list');
       for(let i=0;i<6;i++)list.append(textNode('li',t('helpStep'+i)));
+      list.append(textNode('li',t('panHelp')));
       body.append(list,primary(t('okay'),closePanel));
     }else if(mode==='routes'){
       title.textContent=t('routes');
@@ -393,7 +398,7 @@
   }
   stage.addEventListener('pointerdown',e=>{
     if(e.button!==0||pointer!==null)return;
-    unlockSound();pointer=e.pointerId;stage.setPointerCapture(e.pointerId);aim(e);focus();
+    unlockSound();pointer=e.pointerId;stage.setPointerCapture(e.pointerId);aim(e);focus(false);
   });
   stage.addEventListener('pointermove',e=>{if(pointer===e.pointerId) aim(e);});
   stage.addEventListener('lostpointercapture',e=>{if(pointer===e.pointerId)pointer=null;});

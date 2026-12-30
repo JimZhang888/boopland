@@ -121,7 +121,7 @@
     const hit=point(k.zone);
     set('impact',{transform:'translate('+hit.x+' '+hit.y+') scale('+(1+delta*.19)+')',
       stroke:result.type==='save'?'#547044':'#ab5f43',opacity:end?1-delta*.45:0});
-    const actual=move.dive&&move.dive.delta<=t?move.dive:null;
+    const actual=E.diveAt(move,t);
     const stepped=move.lean!=null&&t>=move.step;
     const hint=k.practice && t>=k.reveal && !actual;
     zones.forEach((z,i)=>{

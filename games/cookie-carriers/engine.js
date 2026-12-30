@@ -5,7 +5,7 @@
   function board(rows, alternate = false) {
     const w = rows[0].length, h = rows.length, tiles = rows.join('');
     const cells = chars => Array.from(tiles, (c, i) => chars.includes(c) ? i : -1).filter(i => i >= 0);
-    const fruit = cells('*U'), frost = cells('~'), home = cells('o'), slides = cells('^>v<');
+    const fruit = cells('*U!'), frost = cells('~'), home = cells('o'), slides = cells('^>v<');
     const start = {ends:[tiles.indexOf('R'), tiles.indexOf('G')], last:-1, back:-1, picked:0, holes:0};
     return {rows, w, h, tiles, alternate, fruit, frost, home, slides, start, all:(1 << fruit.length)-1};
   }
@@ -29,6 +29,7 @@
     if (s.back!==-1 && s.back!==k) return stop('reverse',s.ends[1-(s.back>>1)]);
     if (landing<0) return stop('edge',-1);
     if ('#U'.includes(l.tiles[corner])) return stop('corner',corner);
+    if (l.tiles[landing]==='!') return stop('hedge',landing);
     if (l.tiles[landing]==='#') return stop('rock',landing);
     if (hollow(l,s,landing)) return stop('hole',landing);
 
@@ -44,14 +45,14 @@
       for (let n=0;n<2;n++) {
         const [u,v]=at(l,mid[n]);
         const target=index(l,u+dx,v+dy);
-        if (target<0 || '#U'.includes(l.tiles[target]) || (holes & bit(l.frost,target)))
+        if (target<0 || '#U!'.includes(l.tiles[target]) || (holes & bit(l.frost,target)))
           return stop('jam',target<0 ? mid[n] : target);
         ends[n]=target;
       }
       if (!ends.includes(fixed)) holes |= bit(l.frost,fixed);
     }
     t.state={ends,last:l.alternate?j:-1,back:l.tiles[landing]==='U'?k^1:-1,
-      picked:s.picked|bit(l.fruit,landing)|bit(l.fruit,ends[0])|bit(l.fruit,ends[1]),holes};
+      picked:s.picked|(l.tiles[corner]==='!'?bit(l.fruit,corner):0)|bit(l.fruit,landing)|bit(l.fruit,ends[0])|bit(l.fruit,ends[1]),holes};
     return t;
   }
   function solve(l, from=l.start) {

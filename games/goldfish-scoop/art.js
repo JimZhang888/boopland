@@ -192,6 +192,17 @@ const Paint = (() => {
       oval(d,0,36,39,6,'#516c562d');tile(d,decor,o.id,104);d.restore()
     }
     if(food?.active)for(let j=0;j<5;j++)oval(d,food.x+Math.sin(j*3)*15,food.y+Math.cos(j*4)*9,3,3,'#cc7f41',ink);
+    if(!tank&&g.bait){
+      const {x,y,id,left}=g.bait,f=g.fish.find(f=>f.id===id);
+      d.save();d.setLineDash([3,6]);d.lineWidth=3;d.strokeStyle='#a7592e';
+      d.beginPath();d.moveTo(f.x,f.y);d.lineTo(x,y);d.stroke();d.setLineDash([]);
+      oval(d,x,y,28,28,'#ffe9a78a','#fff7ce',5);
+      d.beginPath();d.arc(x,y,28,-Math.PI/2,tau*left/3.4-Math.PI/2);
+      d.strokeStyle='#be6836';d.stroke();
+      for(let j=0;j<7;j++)oval(d,x+Math.sin(j*4.1)*14,y+Math.cos(j*3.4)*10,4,4,'#f6ac46',ink);
+      oval(d,f.x,f.y,48,44,null,'#ffe092',3);
+      d.restore()
+    }
     const n=g.net;
     if(n)hoop(d,n,g,false);
     for(const f of g.fish)drawFish(d,f,tank?.77:.9,!tank&&g.level>=0&&g.targets[g.haul.length]===f.id);

@@ -43,7 +43,8 @@
     $('sound').title = t(soundEnabled ? 'soundOn' : 'soundOff');
     $('sound-mark').setAttribute('d', soundEnabled ? 'M16 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14' : 'm16 9 6 6m0-6-6 6');
   }
-  function clearInput() { held.clear(); E.stopInput(state); updateControls(); }
+  let pull;
+  function clearInput() { pull = null; held.clear(); E.stopInput(state); updateControls(); }
   let lastControls, lastStars;
   function updateControls() {
     const down = held.size > 0;
@@ -125,7 +126,7 @@
     }
   }
   function load(index, auto = false) {
-    held.clear(); state = E.create(Math.min(index, progress.unlocked - 1)); scene.reset();
+    pull = null; held.clear(); state = E.create(Math.min(index, progress.unlocked - 1)); scene.reset();
     resultShown = false; accumulator = 0; lastFrame = 0; toastKey = ''; $('scene-status').textContent = '';
     if (auto) E.start(state);
     headers(); showOverlay(); wake();
@@ -149,6 +150,7 @@
   }
   function release(source) {
     if (!held.delete(source)) return;
+    if (source === pull?.source) { pull = null; E.reel(state, 0); }
     if (!held.size) E.hold(state, false);
     updateControls();
   }
@@ -157,6 +159,12 @@
       if (event.button !== 0 || !event.isPrimary) return;
       event.preventDefault(); element.focus({ preventScroll: true });
       element.setPointerCapture(event.pointerId); press('pointer-' + event.pointerId);
+      pull = { source: 'pointer-' + event.pointerId, y: event.clientY };
+    });
+    element.addEventListener('pointermove', event => {
+      if (pull?.source !== 'pointer-' + event.pointerId) return;
+      const shift = event.clientY - pull.y;
+      E.reel(state, Math.sign(shift) * Math.max(0, Math.abs(shift) - 10) / 44);
     });
     element.addEventListener('pointerup', event => release('pointer-' + event.pointerId));
     element.addEventListener('pointercancel', event => {
@@ -180,12 +188,15 @@
     if ($('dialog').open || event.ctrlKey || event.metaKey || event.altKey) return;
     const interactive = event.target.closest?.('button,a,input,select,textarea');
     const editing = event.target.closest?.('input,select,textarea,[contenteditable="true"]');
-    if (event.code === 'Space' && (!interactive || event.target === $('hook') || event.target === $('game'))) {
+    if (held.size && !editing && ['ArrowUp','ArrowDown'].includes(event.code)) {
+      event.preventDefault(); E.reel(state, event.code === 'ArrowUp' ? -1 : 1);
+    } else if (event.code === 'Space' && (!interactive || event.target === $('hook') || event.target === $('game'))) {
       event.preventDefault(); if (!event.repeat) press('space');
     } else if (!editing && (event.code === 'KeyP' || event.code === 'Escape')) {
       event.preventDefault(); if (!event.repeat) state.status === 'paused' ? resume() : pause();
     } else if (!editing && event.code === 'KeyR' && !event.repeat) { event.preventDefault(); load(state.level, true); }
   });
+  window.addEventListener('keyup', event => { if (['ArrowUp','ArrowDown'].includes(event.code)) E.reel(state, 0); });
   window.addEventListener('keyup', event => { if (event.code === 'Space') { release('space'); if (event.target === $('hook')) event.preventDefault(); } });
   $('primary-action').addEventListener('click', () => primaryAction?.());
   $('secondary-action').addEventListener('click', () => secondaryAction?.());
@@ -261,7 +272,7 @@
     } else accumulator = 0;
     for (const event of state.events.splice(0)) {
       tone(event.type); scene.burst(event);
-      toastKey = { hook: 'hooked', release: 'flying', bounce: 'bounce', star: 'star', won: 'complete', lost: '' }[event.type] || '';
+      toastKey = { hook: 'reelHint', release: 'flying', bounce: 'bounce', star: 'star', won: 'complete', lost: '' }[event.type] || '';
       toastUntil = now + 1800; $('scene-status').textContent = toastKey ? t(toastKey) : '';
     }
     if (toastKey && now > toastUntil) { toastKey = ''; $('scene-status').textContent = ''; }

@@ -44,6 +44,12 @@
       requirements: c.requirements.map(r => ({ ...r, resolved: expected(r, state.records) })),
       candidates: level >= 3 ? solutions(state.index, state.records) : [] };
   }
+  function pairSums(state, ids) {
+    if(state.status!=='playing'||!Array.isArray(ids)||ids.length!==3||new Set(ids).size!==3)return null;
+    const slots=tray(state.seed,state.index);
+    if(![0,1,2].every(i=>slots.includes(ids[i])))return null;
+    return ids.map((id,i)=>itemAt(id).mass+itemAt(ids[(i+1)%3]).mass);
+  }
   function act(old, action) {
     const s = clone(old), c = D.cases[s.index];
     if (!action || typeof action.type !== 'string') return s;
@@ -62,6 +68,16 @@
     }
     if (s.status !== 'playing') return s;
     if (action.type === 'hint') { s.hints[s.index] = Math.min(3, s.hints[s.index] + 1); return s; }
+    if (action.type==='balance') {
+      const sums=pairSums(s,action.ids),weights=action.weights;
+      if(!sums||!Array.isArray(weights)||weights.length!==3||
+        !sums.every((sum,i)=>Number.isInteger(weights[i])&&sum===weights[i]+weights[(i+1)%3]))return s;
+      for(const id of action.ids)s.observations[id]=[...new Set([...(s.observations[id]||[]),'scale'])];
+      if(action.ids.includes(s.selected)){
+        s.activeTool='scale';s.feedback={kind:'observation',item:s.selected,tool:'scale'};
+      }
+      return s;
+    }
     if (!tray(s.seed, s.index).includes(action.item)) return s;
     const item = itemAt(action.item); s.selected = item.id;
     if (action.type === 'select') { s.feedback = null; s.activeTool = null; }
@@ -122,5 +138,5 @@
       return { state: clean, recovered: false };
     } catch { return fallback(); }
   }
-  return Object.freeze({ VERSION, create, tray, act, expected, meets, mismatch, solutions, hint, serialize, restore });
+  return Object.freeze({ VERSION, create, tray, act, expected, meets, mismatch, solutions, hint, pairSums, serialize, restore });
 });

@@ -470,8 +470,11 @@ const Rules = (() => {
   ];
   const mix = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t),
     dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  // Old saves use plain [x,y] waypoints and keep their 50% split.
+  const split = p => p[2] === .3 || p[2] === .7 ? p[2] : .5;
   function ride([a, b], p, t) {
-    return t < 0.5 ? mix(a, p, 2 * t) : mix(p, b, 2 * t - 1);
+    const f=split(p);
+    return t < f ? mix(a, p, t/f) : mix([p[0],p[1]], b, (t-f)/(1-f));
   }
   // Solve the interval of intersection of two swept discs in relative coordinates.
   function contact(a, b, r) {
@@ -489,27 +492,26 @@ const Rules = (() => {
   function crash(l, via, k = -1) {
     let result = null,
       sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
-    function check(p, q, r, i, j, h) {
-      let t = (contact(p, q, r) + h) / 2;
-      if (t <= 1 && (!result || t < result.t)) result = { i, j, t };
+    function check(p,q,r,i,j,start,end) {
+      const f=contact(p,q,r);
+      if(!Number.isFinite(f))return;
+      const t=start+(end-start)*f;
+      if(!result||t<result.t)result={i,j,t};
     }
-    for (let i = 0; i < via.length; i++) {
-      if (k !== -1 && k !== i) continue;
-      for (let h = 0; h < 2; h++) {
-        let a = ride(l.lines[i], via[i], h / 2),
-          b = ride(l.lines[i], via[i], (h + 1) / 2);
-        for (let j = 0; j < (k < 0 ? i : via.length); j++)
-          if (i !== j)
-            check(
-              sub(a, ride(l.lines[j], via[j], h / 2)),
-              sub(b, ride(l.lines[j], via[j], (h + 1) / 2)),
-              36,
-              i,
-              j,
-              h,
-            );
-        for (let c of l.islands) check(sub(a, c), sub(b, c), 18 + c[2], i, -1, h);
+    // Relative motion is linear only between two consecutive turns.
+    const times=[...new Set([0,...via.map(split),1])].sort((a,b)=>a-b);
+    for(let h=1;h<times.length;h++){
+      const start=times[h-1],end=times[h];
+      const from=via.map((p,i)=>ride(l.lines[i],p,start));
+      const to=via.map((p,i)=>ride(l.lines[i],p,end));
+      for(let i=0;i<via.length;i++){
+        if(k!==-1&&k!==i)continue;
+        for(let j=0;j<(k<0?i:via.length);j++){
+          if(i!==j)check(sub(from[i],from[j]),sub(to[i],to[j]),36,i,j,start,end);
+        }
+        for(const c of l.islands)check(sub(from[i],c),sub(to[i],c),18+c[2],i,-1,start,end);
       }
+      if(result)break;
     }
     return result;
   }
@@ -521,7 +523,7 @@ const Rules = (() => {
       test = via.slice();
     for (let x = 48; x <= 552; x += 12)
       for (let y = 48; y <= 412; y += 12) {
-        test[k] = [x, y];
+        test[k] = split(via[k])===.5?[x,y]:[x,y,split(via[k])];
         let d = length(l, test);
         if (d >= best || crash(l, test, k)) continue;
         best = d;
@@ -529,6 +531,6 @@ const Rules = (() => {
       }
     return answer;
   }
-  return { levels, mix, dist, contact, ride, crash, length, suggest };
+  return { levels, mix, dist, contact, split, ride, crash, length, suggest };
 })();
 if (typeof module !== 'undefined') module.exports = Rules;

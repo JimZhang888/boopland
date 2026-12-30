@@ -103,7 +103,8 @@ const TravelScene=(()=>{
           const s=L.items[p.id].shapes[p.r];
           // Reveal even a fully occluded object while its list card is inspected.
           c.save();
-          c.globalAlpha=.84;
+          // Keep the pile visible when its base is selected for a group move.
+          c.globalAlpha=Packing.blocked(L,placed,focus)?.42:.84;
           r.z.fill(-1e5);r.tag.fill(0);
           put(p);
           const layer=r.finish(fast);

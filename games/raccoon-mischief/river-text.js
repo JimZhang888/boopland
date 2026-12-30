@@ -33,8 +33,54 @@
   "ru": "Запусти водяное колесо|Доставь лодку к пирсу впервые|Оставь за лодкой пенистый след|Пусть Пип заберёт посылку на пирсе|Отправь сухую открытку на лодке|Поставь парус на фиолетовую лодку и отправь через реку|Добавь красную краску в пресс|Приготовь синие чернила|Напечатай фиолетовый след лапки на открытке|Окрась бумажную лодку в прессе|Высуши фиолетовый след лапки|Позови соседей на выставку лодки и открытки",
   "it": "Fai girare la ruota ad acqua|Fai attraccare la barca per la prima volta|Lascia una scia di bolle dietro la barca|Fai ritirare il pacco a Pip al molo|Spedisci la cartolina asciutta in barca|Fai attraversare il fiume alla barca viola con una vela|Aggiungi rosso al torchio|Prepara l’inchiostro blu|Stampa un’impronta viola sulla cartolina|Stampa il colore sulla barca|Asciuga l’impronta viola|Invita i vicini alla mostra della barca colorata e della cartolina"
  };
+ const lureLabels={
+  "zh-CN": {
+    "lure": "拖动叫声键到地面，投石引开附近的人。键盘 Q 瞄准，方向键调整，再按 Q 投出。"
+  },
+  "en": {
+    "lure": "Drag the call button onto the ground to toss a pebble and lure people away. Q aims, arrows adjust, Q throws."
+  },
+  "ja": {
+    "lure": "鳴き声ボタンを地面にドラッグして小石で誘導。Q で狙い、矢印で調整し Q で投げる。"
+  },
+  "ko": {
+    "lure": "울음 버튼을 바닥으로 끌어 돌로 유인하세요. Q로 조준, 방향키로 조절, 다시 Q로 던져요."
+  },
+  "fr": {
+    "lure": "Glissez le cri vers le sol pour attirer les gens avec un caillou. Visez avec Q, ajustez avec les flèches, lancez avec Q."
+  },
+  "de": {
+    "lure": "Zieh den Rufknopf auf den Boden, um mit einem Stein Leute wegzulocken. Q zielt, Pfeile justieren, Q wirft."
+  },
+  "es": {
+    "lure": "Arrastra el botón de llamada al suelo para distraer con una piedra. Apunta con Q, ajusta con flechas y lanza con Q."
+  },
+  "pt-BR": {
+    "lure": "Arraste o chamado até o chão para distrair com uma pedra. Mire com Q, ajuste com setas e lance com Q."
+  },
+  "vi": {
+    "lure": "Kéo nút kêu xuống đất để ném sỏi dụ mọi người đi. Nhấn Q ngắm, chỉnh bằng mũi tên và nhấn Q để ném."
+  },
+  "tr": {
+    "lure": "Taşla dikkat çekmek için ses düğmesini yere sürükle. Q ile nişan al, oklarla ayarla ve Q ile at."
+  },
+  "id": {
+    "lure": "Seret tombol suara ke tanah untuk memancing orang dengan kerikil. Bidik dengan Q, atur dengan panah, lempar dengan Q."
+  },
+  "zh-TW": {
+    "lure": "拖動叫聲鍵到地面，投石引開附近的人。鍵盤 Q 瞄準，方向鍵調整，再按 Q 投出。"
+  },
+  "ru": {
+    "lure": "Перетащите кнопку крика на землю, чтобы отвлечь людей камешком. Прицел — Q, поправка — стрелки, бросок — Q."
+  },
+  "it": {
+    "lure": "Trascina il richiamo a terra per distrarre con un sasso. Mira con Q, regola con le frecce e lancia con Q."
+  }
+};
+ const bellTip={"zh-CN":"投中地上的铃铛，响声更远。","en":"Hit a dropped bell to double the range.","ja":"地面の鈴に当てると範囲が倍に。","ko":"땅에 놓인 종을 맞히면 범위가 두 배예요.","fr":"Touchez la cloche au sol pour doubler la portée.","de":"Triff die abgelegte Glocke für doppelte Reichweite.","es":"Golpea la campana del suelo para duplicar el alcance.","pt-BR":"Acerte o sino no chão para dobrar o alcance.","vi":"Ném trúng chuông trên đất để tăng gấp đôi tầm nghe.","tr":"Yerdeki zile isabet ettirip menzili ikiye katla.","id":"Kenai lonceng di tanah agar jangkauan berlipat dua.","zh-TW":"投中地上的鈴鐺，響聲更遠。","ru":"Попадите в колокольчик на земле, чтобы удвоить радиус.","it":"Colpisci il campanello a terra per raddoppiare il raggio."};
  const dict=window.RaccoonLocale.dict;
  for(const [lang,d] of Object.entries(dict)){
+  d.lure=lureLabels[lang].lure+' '+bellTip[lang];
   const vals=words[lang].split('|');
   if(vals.length!==keys.length)throw Error('river locale '+lang);
   keys.forEach((key,k)=>d[key]=vals[k].trim());

@@ -40,6 +40,8 @@ canvas#game{height:calc(100% - 65px)}
 #jobs{gap:8px;justify-content:center;margin-top:14px}
 .job{flex-direction:column;gap:4px;line-height:1;color:var(--cl);font-size:13px;font-weight:700;min-width:44px;padding:0 4px}
 .job.done{opacity:.73}
+.job.due i{box-shadow:0 0 0 2px #fff8db,0 0 0 4px #ca8627}
+#map .manifest{grid-column:1/-1;color:#754822;font-size:15px}
 .job i,.dot{display:grid;place-items:center;font-style:normal;color:white;background:var(--cl);font-size:18px;width:33px;height:33px;border-radius:50%;border:2px solid var(--cream);box-shadow:0 0 0 1.3px var(--cl)}
 .job:not(.done):not(.flag) i{border-radius:8px}
 #jobs>svg{width:17px;color:#897e63}

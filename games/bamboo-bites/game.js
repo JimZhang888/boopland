@@ -1,9 +1,10 @@
 (function () {
   'use strict';
   // An appetite is a bit mask. A guest with two portions takes two separate trips down the flume.
-  function start([prefs, fruit, pattern = '0', big = -1, pairs]) {
+  function start([prefs, fruit, pattern = '0', big = -1, pairs, tide]) {
     return {
       pairs,
+      ...(tide == null ? {} : { tide }),
       prefs,
       stock: [...fruit].map(Number),
       pattern,
@@ -38,6 +39,7 @@
       stock,
       servings,
       who,
+      ...(who >= 0 && m === s.tide ? { pattern: reverse(s) ? '0' : '1' } : {}),
       last: m,
       used: s.used + 1,
       end: who < 0 ? -1 : !stock.length ? 1 : 0,
@@ -57,7 +59,11 @@
       return a.end ? a.end === 1 : hint(a) != null;
     });
   }
-  const rules = { start, moves, apply, hint, reverse, take, single };
+  function quality(s) {
+    if (s.end) return s.servings.reduce((n,items) => n + items.length,0);
+    return Math.max(...moves(s).map(m => quality(apply(s,m))));
+  }
+  const rules = { start, moves, apply, hint, reverse, take, single, quality };
 
   if (typeof module === 'object' && module.exports) {
     module.exports = rules;
@@ -169,6 +175,7 @@
     );
   }
   const view = {
+    describe: n => String(n),
     draw(s, h) {
       s = h.fx?.middle || s;
       const n = s.prefs.length,
@@ -179,7 +186,7 @@
       let art =
         loop(n, i => g(x(i), 104, portrait(i % 6, s.prefs[i], s.need[i], s.servings[i]), k)) +
         canal(203, dir) +
-        loop(s.stock.length - 1, i =>
+        loop(s.tide == null ? s.stock.length - 1 : 0, i =>
           arr(
             200 + (i - (s.stock.length - 2) / 2) * 36,
             254,
@@ -218,6 +225,8 @@
                 200 + (j - (menu.length - 1) / 2) * Math.min(90, 378 / menu.length),
                 312,
                 shade(0, 32, 30) +
+                (s.tide === f ? c(0, 0, 40, '#ffdc72', '#aa6329', 2.5) + star(-30,-28,.72) : '') +
+                (s.tide != null && h.selected === f ? tick(30,-26,.88) : '') +
                   e(0, 0, 34, 30, '#f4e0bf', '#a98160') +
                   e(0, 0, 29, 25, W, L, 1.3) +
                   fruit(0, -3, f, 1.5) +
@@ -227,6 +236,14 @@
             ),
           )
           .join('');
+      if (s.tide != null && h.selected != null && !h.fx) {
+        const a = single(s,h.selected);
+        if (a.who < 0) art += cross(dir ? 33 : 367,203,1.19);
+        else {
+          art += g(x(a.who),203,c(0,0,22,'#fffcde',J,2) + fruit(0,0,h.selected,1.08));
+          if (a.stock.length) art += g(200,254,q(-46,-15,92,30,W,12,L) + arr(0,0,reverse(a)?180:0,J,1.1));
+        }
+      }
       if (s.pairs && h.selected != null) art += delivery(s, h.selected, x);
       if (h.fx) {
         const [a, b] = [dir ? 368 : 32, h.fx.who < 0 ? (dir ? 30 : 370) : x(h.fx.who)];
@@ -236,7 +253,8 @@
       return {
         art,
         h: 386,
-        buttons: s.pairs
+        note: s.tide != null ? h.T('trialTip') : '',
+        buttons: s.pairs || s.tide != null
           ? h.selected == null
             ? '<button disabled>' + h.T('go') + '</button>'
             : h.tool('ok', h.T('go'), 'strong')
@@ -244,7 +262,7 @@
         count: h.T('left') + ' ' + s.stock.length + '    ' + (dir ? '←' : '→'),
       };
     },
-    select: (s, k, j) => (!s.pairs ? { move: k } : k === 'ok' || k === j ? { move: j } : { selected: k }),
+    select: (s, k, j) => (!s.pairs && s.tide == null ? { move: k } : k === 'ok' || k === j ? { move: j } : { selected: k }),
     animate(s, a, m) {
       if (!s.pairs) return [{ who: a.who, f: m, ms: 327 }];
       const pair = s.pairs[m >> 1],

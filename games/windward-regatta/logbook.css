@@ -107,3 +107,12 @@ dialog button{flex:1;font-size:15px;padding:7px}
  #content[data-view=results] .choices{grid-column:2;margin-top:6px;gap:6px}
  #content[data-view=results] button{font-size:14px;padding:4px}
 }
+#controls #sail{flex:1.16;font-size:14px;color:#805121;background:#fff8db}
+#controls #sail[data-mode="1"]{background:#f0b277;color:#5a341b}
+#controls #sail[data-mode="-1"]{background:#c7e7e5;color:#224953}
+#controls button{padding-inline:2px;overflow-wrap:anywhere}
+@media(max-width:400px),(max-height:580px) and (orientation:landscape){
+  #controls{gap:5px}
+  #controls #sail{font-size:12px}
+  #controls #tack{font-size:13px}
+}

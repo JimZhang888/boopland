@@ -26,6 +26,19 @@ const Rules = (() => {
     [[8, 10], [2, 4, 1, 2, 0, 2, 4, 2, 3, 4, 3, 0, 0], '110', true],
     [[4, 11], [0, 1, 2, 0, 0, 2, 2, 4, 3, 3, 0, 4, 4], '0110', true],
     [[4, 11], [0, 1, 2, 0, 0, 2, 2, 4, 3, 3, 0, 4, 4], '1001', true],
+    // Paired seals: same deal, opposite opening side and a different required carry.
+    [[5, 10], [0, 3, 4, 1, 2, 4, 0, 0, 1], '0110', false, 0],
+    [[5, 10], [0, 3, 4, 1, 2, 4, 0, 0, 1], '110', false, 4],
+    [[5, 12], [4, 3, 1, 2, 3, 1, 3, 4, 0], '01', false, 1],
+    [[5, 12], [4, 3, 1, 2, 3, 1, 3, 4, 0], '10', false, 0],
+    [[4, 11], [2, 0, 3, 1, 2, 4, 1, 2, 0, 2, 0], '0100', false, 2],
+    [[4, 11], [2, 0, 3, 1, 2, 4, 1, 2, 0, 2, 0], '1011', false, 4],
+    [[5, 10], [4, 1, 2, 1, 3, 0, 1, 2, 4, 0, 1], '1011', false, 3],
+    [[5, 10], [4, 1, 2, 1, 3, 0, 1, 2, 4, 0, 1], '01', false, 0],
+    [[6, 9], [4, 3, 2, 2, 0, 1, 3, 1, 1, 4, 3, 3, 0], '0110', false, 4],
+    [[6, 9], [4, 3, 2, 2, 0, 1, 3, 1, 1, 4, 3, 3, 0], '10', false, 3],
+    [[4, 12], [3, 1, 2, 1, 4, 4, 1, 0, 3, 2, 4, 3, 0], '10', false, 0],
+    [[4, 12], [3, 1, 2, 1, 4, 4, 1, 0, 3, 2, 4, 3, 0], '01', false, 3],
   ];
   function preview(s, i) {
     let remaining = [0, 1, 2].filter((x) => x !== i),
@@ -61,15 +74,17 @@ const Rules = (() => {
     };
   }
   function outcome(s) {
-    return !s.hp[0] ? -1 : !s.hp[1] ? 1 : s.deck.length < 3 ? -1 : 0;
+    if (!s.hp[0]) return -1;
+    if (!s.hp[1]) return s.seal == null || s.deck[0] === s.seal ? 1 : -1;
+    return s.deck.length < 3 ? -1 : 0;
   }
   function paths(s) {
     let r = outcome(s);
     if (r) return r > 0 ? [[]] : [];
     return [0, 1, 2].flatMap((i) => paths(play(s, i)).map((p) => [i, ...p]));
   }
-  function start([hp, deck, pattern, switchSide = false]) {
-    return { hp, deck, pattern, switchSide, round: 0, boost: [false, false] };
+  function start([hp, deck, pattern, switchSide = false, seal]) {
+    return { hp, deck, pattern, switchSide, seal, round: 0, boost: [false, false] };
   }
   return { levels, preview, play, start, outcome, paths };
 })();

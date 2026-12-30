@@ -9,7 +9,7 @@
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css?v=0cd64c22bdd1">
+  <link rel="stylesheet" href="style.css?v=e4391b6e4404">
   <img hidden class="essential" alt="" src="deck.webp"><img hidden class="essential" alt="" src="meadow.webp">
   <main class="game-shell">
     <header class="topbar">
@@ -107,11 +107,24 @@
       <button id="daily"><i class="art earned"></i><span data-i18n="klondike.daily"></span><small id="today"></small></button>
     </div>
     <div id="slots"></div>
+    <button id="finish-link" class="full" data-i18n="klondike.trayTitle"></button>
     <button class="full" id="stats" data-i18n="klondike.stats"></button>
     <p data-i18n="klondike.dealNote"></p>
     <div class="dialog-actions"><button id="deal" class="primary" data-i18n="klondike.shuffle">重新发牌</button><button id="retry" data-i18n="klondike.retry">重试同一局</button><button id="giveup" class="quiet" data-i18n="klondike.giveup">结束这一局</button><button data-close data-i18n="klondike.returnGame">继续这一局</button></div>
   </dialog>
 
+  <dialog id="finish-dialog" aria-labelledby="finish-title">
+    <div class="dialog-head"><h2 id="finish-title" data-i18n="klondike.trayTitle"></h2><button data-close data-i18n-label="klondike.close">×</button></div>
+    <p data-i18n="klondike.trayHelp"></p>
+    <div class="finish-rail"><div id="finish-homes"></div><div id="finish-tray"></div></div>
+    <div id="finish-piles"></div>
+    <div class="finish-rail">
+      <button id="finish-back" data-i18n="klondike.undo"></button>
+      <button id="finish-prev" data-i18n-label="klondike.prev">‹</button>
+      <output id="finish-page"></output>
+      <button id="finish-next" data-i18n-label="klondike.forward">›</button>
+    </div>
+  </dialog>
   <dialog id="giveup-dialog" aria-labelledby="giveup-title">
     <div class="dialog-head"><h2 id="giveup-title" data-i18n="klondike.giveupTitle">把这一页先合上？</h2><button data-close data-i18n-label="klondike.close">×</button></div>
     <p data-i18n="klondike.giveupText"></p>
@@ -158,11 +171,11 @@
     </div>
   </dialog>
   <script src="../../i18n.js?v=e0f0a0ef4720"></script>
-  <script src="translations.js?v=928de1a12f7d"></script>
-  <script src="engine.js"></script>
+  <script src="translations.js?v=ac089c532378"></script>
+  <script src="engine.js?v=4c650d11be06"></script>
   <script src="strategy.js"></script>
   <script src="deals.js"></script>
   <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
-  <script src="game.js?v=a8493a464340"></script>
+  <script src="game.js?v=3c373d074bf4"></script>
 </body>
 </html>

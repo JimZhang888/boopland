@@ -198,5 +198,11 @@
       delete locale[key];
     }
   }
+  for (const [i,lang] of ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].entries()) {
+    Object.assign(messages[lang],{
+      hints2: "往外拉，拉得越长连泡越多|Pull farther to link more bubbles|長く引くほど泡がつながる|길게 당길수록 거품이 더 연결돼요|Tire plus loin pour relier plus de bulles|Weiter ziehen verbindet mehr Blasen|Estira más para unir más burbujas|Estique mais para ligar mais bolhas|Kéo xa để nối thêm bong bóng|Daha fazla baloncuk için uzat|Tarik jauh untuk merangkai gelembung|往外拉，拉得越長連泡越多|Тяни дальше, чтобы связать пузыри|Tira di più per unire più bolle".split('|')[i],
+      chain: "戳亮片泡泡，带着邻居一起爆|Pop the charm to burst linked bubbles|飾りの泡を押して連鎖させよう|장식 방울을 눌러 함께 터뜨려요|Touche la bulle décorée pour les éclater|Die verzierte Blase löst die Kette aus|Toca el adorno para explotar la cadena|Toque no enfeite para estourar a corrente|Chạm bong bóng có hình để nổ cả chuỗi|Zincir için süslü balona dokun|Pecahkan gelembung hias untuk efek berantai|戳亮片泡泡，帶著鄰居一起爆|Лопни пузырёк с узором и всю цепочку|Tocca la bolla decorata per la catena".split('|')[i]
+    });
+  }
   window.BooplandI18n.register('slime-lab', messages);
 })();

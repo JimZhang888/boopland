@@ -57,7 +57,10 @@
     clock=0;time=0;overlay='';prior=''
     initOrbit();updateMeter();resize();hidePanel()
   }
+  const brake=1.8
+  let held=null,fuel=brake
   function initOrbit(){
+    held=null;fuel=brake
     phase='orbit';age=0;attained=false;particles=[]
     u=s.ideal-s.dir*(s.first&&tries===0?.11:.82)
     plan=predict(s,u,time)
@@ -94,7 +97,7 @@
   }
   function launch(){
     if(overlay||phase!=='orbit')return
-    enableAudio();flight=plan;phase='flight';age=0
+    held=null;enableAudio();flight=plan;phase='flight';age=0
     note(330,0,.12);note(494,.055,.14)
     draw()
   }
@@ -153,7 +156,10 @@
       time+=dt
       let pace=Sky.pace(s,u,level<0?0:tries)
       if(s.first&&age<1.4&&tries===0)pace=.085
-      u+=dt*pace*s.speed*s.dir
+      // The receiver keeps drifting and its red arc keeps rotating.
+      const spent=held==null?0:min(dt,fuel)
+      fuel-=spent
+      u+=(dt-spent)*pace*s.speed*s.dir
       plan=predict(s,u,time)
     }else if(phase==='flight'){
       const d=min(age*velocity,flight.distance)
@@ -177,9 +183,11 @@
     let status='wait',message=''
     if(phase==='orbit'){
       status=plan.blocked?'blocked':plan.pick?'star':plan.hit?'hit':'wait'
-      if(s.first)message=t('aim')
+      if(held!=null)message=t('release',fuel.toFixed(1))
+      else if(s.first&&age<1.4)message=t('aim')
       else if(s.gate&&age<3.5)message=t('gate')
       else if(s.drift&&age<3.5)message=t('drift')
+      else if(fuel>0)message=t('anchor')
     }else if(phase==='miss')status=flight.blocked?'blocked':'missed'
     else if(phase==='flight')status='flying'
     else status=streak>1?'combo':'caught'
@@ -332,6 +340,7 @@
         line([flight.at(max(0,d-116)),pilot],'#ffcf68',3.2,[8,8])
       }
     }
+    if(phase==='orbit'&&held!=null&&fuel>0)ring(pilot,39,'#23707a',5,null,0,tau*fuel/brake)
     Ink.ship(ctx,pilot.x,pilot.y,heading,54,clock,phase==='flight')
     ctx.restore()
   }
@@ -346,6 +355,7 @@
     else hidePanel()
   }
   function panel(view){
+    held=null
     if(!overlay)originFocus=document.activeElement
     overlay=view
     $('shade').hidden=false;$('launch').inert=true
@@ -401,7 +411,7 @@
       }
       button('atlas',atlas)
     }else{
-      line(t('how'),true);line(t('tips'),true)
+      line(t('how'),true);line(t('tips'),true);line(t('anchor')+' · F',true)
       if(endless)line(t('extra'),true)
       button('resume',hidePanel,true)
       button('retry',()=>start(level))
@@ -428,13 +438,23 @@
     el.addEventListener('pointerdown',e=>{
       if(!e.isPrimary||e.button!==0||overlay)return
       e.preventDefault()
-      document.activeElement.blur();launch()
+      document.activeElement.blur()
+      if(el===canvas||phase!=='orbit'||!fuel)launch()
+      else{el.setPointerCapture(e.pointerId);held=e.pointerId;draw()}
     })
   }
+  const fire=id=>{if(held===id)launch()}
+  $('launch').addEventListener('pointerup',e=>fire(e.pointerId))
+  for(const type of ['lostpointercapture','pointercancel'])$('launch').addEventListener(type,e=>{
+    if(held===e.pointerId)held=null
+  })
+  window.addEventListener('blur',()=>held=null)
+  window.addEventListener('keyup',e=>fire(e.code))
   $('launch').onclick=e=>{if(!e.detail)launch()}
   window.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.altKey||e.metaKey)return;
     if(e.repeat)return
+    if(e.code==='KeyF'&&!overlay&&phase==='orbit'){held=e.code;e.preventDefault();return}
     if(e.code==='Escape'||e.code==='KeyP'){
       if(overlay)close()
       else panel('pause')

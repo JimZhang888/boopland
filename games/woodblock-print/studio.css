@@ -302,7 +302,7 @@ dialog[data-view=album] .gallery-grid{grid-template-columns:repeat(3,1fr)}
  #result{gap:5px;padding-top:4px}.result-actions{padding-top:3px;gap:4px}
  #score{font-size:22px}.result-heading h3{font-size:16px}
  #scores{grid-template-columns:1fr 1fr;gap:4px 9px}#scores div{font-size:12px;gap:1px;padding:1px 0;line-height:1.12}#scores b{white-space:nowrap}
- .dialog-head{padding:2px 12px}.dialog-head h2{font-size:19px}#close{height:35px;min-height:35px}
+ .dialog-head{padding:2px 12px}.dialog-head h2{font-size:19px}#close{height:44px;min-height:44px;padding:0;line-height:1}
  #dialog-content{padding:8px 12px 12px}
  #board{max-height:69dvh;width:auto}
  dialog[data-view=mix] #dialog-content{display:grid;grid-template-columns:31% 1fr;gap:3px 11px;align-items:center}
@@ -331,6 +331,9 @@ dialog[data-view=album] .gallery-grid{grid-template-columns:repeat(3,1fr)}
 
 @media(max-height:355px) and (orientation:landscape){
  .actions button{line-height:1.05}
+ .tools:lang(vi){padding-block:2px}
+ .tools:lang(vi) :is(.choice,.align){padding-block:.5px}
+ .tools:lang(vi) .actions{padding-top:2px}
  .mix-row b{font-size:11px}
  .mix-row button,.options button,button.full{min-height:32px}
 }

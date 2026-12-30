@@ -950,10 +950,25 @@
       owner = null,
       undoTime = 0,
       undoLeft = 0;
+    // Short taps lay a trail. Dragging or steering takes over immediately.
+    const trail = [];
+    let press = null, stuck = 0;
+    function follow(stepTime) {
+      if (!trail.length) return;
+      const prev = dog;
+      run(trail[0], 410 * stepTime);
+      if (length(dog, trail[0]) < 1) trail.shift();
+      stuck = length(prev, dog) < 0.03 ? stuck + stepTime : 0;
+      if (stalled || stuck > .15) trail.length = 0;
+    }
     function resume(x, y, k) {
       if (!rewind && (owner === null || k === owner)) {
         owner = k;
         target = [x, y];
+        if (press && length(target, press.at) > 10) {
+          trail.length = 0;
+          press = null;
+        }
       }
     }
     function update(dt) {
@@ -969,11 +984,23 @@
           [dog, chain, spent] = log.pop();
         }
         if (!log.length) rewind = false;
-      } else if (target) run(target, dt * 410);
+      } else if (target) {
+        if (press && now - press.start > .22) {
+          press = null;
+          trail.length = 0;
+        }
+        // Steer on contact. While a tap is appending to a route, keep
+        // following its current leg until the pointer takes control.
+        if (press?.extend) follow(dt);
+        else if (!press?.clear) run(target, dt * 410);
+      }
       else {
         let dx = +keys.has('ArrowRight') - keys.has('ArrowLeft'),
           dy = +keys.has('ArrowDown') - keys.has('ArrowUp');
-        if (dx || dy) run([dog[0] + dx * 20, dog[1] + dy * 20], dt * 199);
+        if (dx || dy) {
+          trail.length = 0;
+          run([dog[0] + dx * 20, dog[1] + dy * 20], dt * 199);
+        } else follow(dt);
       }
       const pts = rope();
       for (let [i, q] of rings.entries()) {
@@ -1002,6 +1029,11 @@
       box(base[0] - 16, 448, 32, 34, 5, '#b6774c');
       oval(base[0], 448, 16, 7, sand);
       oval(base[0], 448, 10, 4, null, soft, 1.3);
+      for (const [i,q] of trail.entries()) {
+        dash(() => line(...(trail[i-1] || dog), ...q, pine, 3));
+        dot(...q, 14, pine);
+        txt(q[0], q[1]+1, String(i+1), 18, paper);
+      }
       if (hint)
         for (let [i, q] of route.entries()) {
           let a = route[i - 1] || [base[0], 432];
@@ -1031,11 +1063,13 @@
       bar(
         '♪ ' + tally(hits, rings.length),
         '↝ ' + Math.floor(travel),
-        stalled ? 'tight' : missing ? 'missBell' : hits === rings.length ? 'home' : 'hint',
+        stalled ? 'tight' : missing ? 'missBell' : hits === rings.length ? 'home' : phase === 'live' && !target ? 'plot' : 'hint',
       );
     }
     function action(i, h) {
       if (i) {
+        press = null;
+        trail.length = 0;
         rewind = h && !!log.length;
         target = null;
         owner = null;
@@ -1049,17 +1083,36 @@
     return {
       draw,
       update,
-      down: resume,
+      down(x,y,k) {
+        if (rewind || (owner !== null && owner !== k)) return;
+        if (owner === null) {
+          const clear = length(dog,[x,y]) < 31;
+          press = {at:[x,y],start:now,clear,extend:!clear && !!trail.length};
+        } else {
+          press = null;
+          trail.length = 0;
+        }
+        resume(x,y,k);
+      },
       move(x, y, k) {
         if (owner === k) resume(x, y, k);
       },
       up(x, y, k) {
         if (owner === k) {
+          if (press) {
+            if (press.clear) trail.length = 0;
+            else if (trail.length < 10) {
+              trail.push([clamp(x,34,425),clamp(y,52,488)]);
+              stuck = 0;
+            }
+          }
+          press = null;
           owner = null;
           target = null;
         }
       },
       cancel() {
+        press = null;
         rewind = false;
         owner = null;
         target = null;

@@ -26,10 +26,34 @@ class Spring {
     this.level = level;
     this.rock = new Float32Array(GRID).fill(20);
     for (const stone of level.rocks) trace(this.rock,...stone,true);
+    this.fixed = this.rock.slice();
+    this.gate = null;
     this.sand = new Float32Array(GRID);
     this.bins = new Int32Array(BIN*72);
     this.rebuild([]);
     this.reset();
+  }
+
+  setGate(x,y,open=false) {
+    if(!Number.isFinite(x)||!Number.isFinite(y))return false;
+    x=Math.max(37,Math.min(WIDTH-37,x));
+    y=Math.max(114,Math.min(490,y));
+    this.gate={x,y,open};
+    this.rock.set(this.fixed);
+    if(!open){
+      trace(this.rock,x-30,y,x+30,y,6,true);
+      // Move trapped drops to the nearest lip before the next tick. Projecting
+      // only after integration would kick them out at full speed on closure.
+      for(const p of this.drops){
+        if(Math.abs(p.x-x)>31||Math.abs(p.y-y)>8.5)continue;
+        p.y=y+(p.y>y?8.5:-8.5);p.vy=0;
+      }
+    }
+    return true;
+  }
+  removeGate() {
+    this.gate=null;
+    this.rock.set(this.fixed);
   }
 
   rebuild(strokes) {

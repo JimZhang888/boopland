@@ -42,9 +42,14 @@
       "Tutti e sei i tappeti sono puliti!"
     ]
   };
+  const brushTip="画圈蓄力，再拖出宽泡沫带|Scrub in circles, then drag a wider strip|くるくるこすってから広くブラシをかけよう|원을 그려 문지른 뒤 넓게 밀어요|Frotte en rond, puis balaie plus large|Kreise bürsten, dann breite Bahnen ziehen|Frota en círculos y arrastra más ancho|Esfregue em círculos e puxe uma faixa larga|Chà tròn rồi kéo vệt bọt rộng|Daire çiz, sonra geniş bir şerit fırçala|Gosok memutar, lalu tarik lebih lebar|畫圈蓄力，再拖出寬泡沫帶|Три по кругу и веди широкую полосу|Strofina in cerchio, poi passa più largo".split('|');
+  const wide="泡沫已蓄好，拖向污点|Wide brush · Sweep now|広がった泡で汚れを取ろう|넓어진 솔로 얼룩을 밀어요|Mousse prête, balaie !|Breit bürsten!|Espuma lista, ¡frota!|Espuma pronta, esfregue!|Đủ bọt, chà vết bẩn|Köpük hazır, fırçala!|Busa siap, sikat noda|泡沫已蓄好，拖向汙點|Пена готова, три шире|Schiuma pronta, strofina!".split('|');
   const dictionary = {};
   for (const [language, lines] of Object.entries(translations)) {
     dictionary[language] = Object.fromEntries(keys.map((key,i) => [key, lines[i]]));
+    const i=Object.keys(translations).indexOf(language);
+    dictionary[language].tip1 = brushTip[i];
+    dictionary[language].wide = wide[i];
   }
   BooplandI18n.register('rug-rescue', dictionary);
 })();

@@ -19,7 +19,7 @@
   }
   function has(side){return Array.from(held.values()).includes(side)||s.time<impulse[side];}
   function reset(){
-    held.clear();impulse={};
+    held.clear();impulse={};s.plant=0;
     for(const side of ['left','right','brace','stunt'])$(side).classList.remove('pressed');
   }
   function push(id,side){
@@ -29,7 +29,7 @@
     $(side).classList.add('pressed');
   }
   function stuntReady(){
-    return !s.trick && !s.cool && s.energy>=30 && s.distance>=4 && Math.abs(s.angle)<=12 &&
+    return !s.plant && !s.stride && !s.trick && !s.cool && s.energy>=30 && s.distance>=4 && Math.abs(s.angle)<=12 &&
       s.route.length-s.distance>=s.route.speed*1.6;
   }
   function tip(wind){
@@ -37,10 +37,13 @@
     if(mode!=='walking')return t('stopped');
     if(Math.abs(s.angle)>=W.warning)return t('danger',{dir:t(s.angle>0?'dirLeft':'dirRight')});
     if(s.spent)return t('tired');
+    if(s.plant)return '▮'.repeat(Math.ceil(s.plant*5))+' '+Math.floor(s.plant/1.2*100)+'%';
+    if(s.stride)return t('stride')+' '+decimal.format(s.stride)+'s';
     if(s.trick)return t('landing')+' · '+decimal.format(s.trick)+' s';
     if(s.time<s.until)return t(s.notice)+(s.gain?' +'+s.gain+(s.chain>1?'  ·  ◆'+s.chain:''):'');
     const m=s.route.loads[s.passed];
     if(m&&m.at-s.distance<=4.5)return t(m.side?'aim':'centre',{arrow:mark(m)})+' · '+decimal.format(m.at-s.distance)+' m';
+    if(s.distance<4&&s.kind==='tour'&&s.stage<3&&s.time>.54)return t('plantHint');
     if(s.distance<4)return s.kind==='practice'?t('practiceInfo'):s.stage<3?t('safe'):t('tip'+Math.floor(s.stage/5));
     if(Math.abs(s.angle)>12)return t('leaning');
     if(wind.phase==='forecast')return t(wind.rain?'wet':wind.twin?'tip3':'counter',{arrow:wind.direction>0?'←':'→'});
@@ -226,7 +229,7 @@
     last=now;
     const advanced=bank>=W.dt;
     while(bank>=W.dt){
-      W.step(s,Number(has('right'))-Number(has('left')),has('brace'));
+      W.step(s,Number(has('right'))-Number(has('left')),has('brace'),has('plant'));
       bank-=W.dt;
       if(s.status!=='walking'){if(settle())return;}
       else logPractice();
@@ -289,10 +292,25 @@
     el.oncontextmenu=e=>e.preventDefault();
     el.onclick=e=>{if(e.detail===0){push('tap',side);held.delete('tap');}};
   }
+  scene.addEventListener('pointerdown',e=>{
+    if(mode!=='walking'||e.button!==0||!e.isPrimary)return;
+    e.preventDefault();
+    scene.setPointerCapture(e.pointerId);
+    held.set('p'+e.pointerId,'plant');
+  });
+  for(const name of ['pointerup','pointercancel','lostpointercapture']){
+    scene.addEventListener(name,e=>{
+      if(name!=='pointerup'&&held.get('p'+e.pointerId)==='plant')s.plant=0;
+      held.delete('p'+e.pointerId);
+    });
+  }
   const keys={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowDown:'brace',KeyS:'brace',ArrowUp:'stunt',KeyW:'stunt'};
   window.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey)return;
-    if(keys[e.code]&&mode==='walking'){
+    if(e.code==='Space'&&mode==='walking'&&!e.target.closest('a')){
+      e.preventDefault();
+      if(!e.repeat)held.set(e.code,'plant');
+    }else if(keys[e.code]&&mode==='walking'){
       e.preventDefault();if(!e.repeat)push(e.code,keys[e.code]);
     }else if(['KeyP','Escape'].includes(e.code)&&!e.repeat){
       e.preventDefault();if(['help','map'].includes(mode))close();else pause();

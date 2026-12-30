@@ -102,12 +102,50 @@
       f.y = w.y + Math.sin(a) * 54;
     }
     for (const f of food) position(f);
-    function move(x) {
+    let start, draft, stick, used;
+    function chopstick(x, y) {
+      if (!start || Math.abs(x - start.x) < 40) return;
+      const x2 = clamp(x, 28, 392);
+      const dx = clamp(x2 - start.x, -150, 150);
+      if (Math.abs(dx) < 38) return;
+      const slope = clamp((y - start.y) / (x2 - start.x), -.6, .6);
+      const dy = clamp(start.y + slope * dx, 310, 453) - start.y;
+      return { x: start.x, y: start.y, dx, dy };
+    }
+    function deflect() {
+      if (!stick || cat.vy <= 0 || cat.age >= 8) return;
+      const { x, y, dx, dy } = stick;
+      const t = ((cat.x - x) * dx + (cat.y - y) * dy) / (dx * dx + dy * dy);
+      if (t < 0 || t > 1) return;
+      const a = dy / dx, len = Math.hypot(1, a);
+      const height = y + t * dy - cat.y;
+      if (height < 0 || height * len > cat.r + 5) return;
+      const speed = (cat.vy - cat.vx * a) / len;
+      if (speed <= 0) return;
+      cat.vx = clamp(cat.vx + 1.6 * speed * a / len, -305, 305);
+      cat.vy = Math.min(-158, cat.vy - 1.64 * speed / len);
+      cat.happy = .26;
+      J.sparks(cat.x, cat.y + cat.r, 7);
+      tone(440, .18, .045, 802);
+      stick = null;
+    }
+    function move(x, y) {
+      if (start) draft = chopstick(x, y);
       guideX = x;
       if (!cat) aim = clamp(x, 57, 363);
     }
-    function drop(x) {
+    function drop(x, y) {
       drag = false;
+      if (start) {
+        const line = chopstick(x, y);
+        start = draft = null;
+        if (!cat) return;
+        if (line) {
+          stick = line;
+          used = true;
+          return;
+        }
+      }
       if (reset > 0) return;
       if (cat) {
         if (boost > 0 && cat.y < 447 && cat.age > 0.13) {
@@ -124,6 +162,8 @@
       move(x);
       game.left--;
       game.started = true;
+      used = false;
+      stick = null;
       caught = 0;
       boost = 1;
       magnet = 0;
@@ -155,17 +195,25 @@
     const game = {
       left: 4,
       feat: 0,
-      down(x) {
+      down(x, y) {
         drag = true;
-        move(x);
+        if (cat && !used && y >= 300) start = {x:clamp(x,28,392),y:clamp(y,310,453)};
+        move(x, y);
       },
       move,
       hover: move,
       up: drop,
       cancel() {
+        start = draft = null;
         drag = false;
       },
       key(k) {
+        if (cat && !used && (k === 'ArrowUp' || k === 'ArrowDown')) {
+          const dx = k === 'ArrowUp' ? -144 : 144;
+          start = {x:clamp(cat.x - dx / 2, dx < 0 ? 172 : 28, dx < 0 ? 392 : 248),y:389};
+          drop(start.x + dx, 445);
+          return;
+        }
         if (k === 'ArrowRight' || k === 'ArrowLeft') {
           if (cat) drop(k === 'ArrowLeft' ? 0 : 420);
           else move(aim + (k === 'ArrowRight' ? 12 : -12));
@@ -228,6 +276,7 @@
         }
         if (cat.age < 8) for (const o of [...wheels, ...pegs]) bounce(o);
         else cat.vy = Math.max(180, cat.vy);
+        deflect();
         if (cat.y > 477) {
           const good = Math.abs(cat.x - plate) < 55;
           if (good && caught) {
@@ -302,7 +351,25 @@
               star(cat.x + radius * Math.cos(a), cat.y + radius * Math.sin(a), 6, '#6aac71');
             }
           }
-          if (boost && drag && cat.y < 447) {
+          if (!used && !draft) {
+            line([278,29,322,18], wood, 6);
+            line([278,29,322,18], '#dc7250', 3);
+            line([313,17,315,23], '#ffc960', 2);
+          }
+          const s = draft || stick;
+          if (s) {
+            c.save();
+            c.translate(s.x, s.y);
+            c.rotate(Math.atan2(s.dy, s.dx));
+            const len = Math.hypot(s.dx,s.dy);
+            c.globalAlpha = draft ? .79 : 1;
+            line([0,0,len,0], '#813e2a', 12);
+            line([0,0,len,0], '#d45e36', 8);
+            line([3,-2,len-3,-2], '#f99d61', 2);
+            for (const x of [6,12,len-12,len-6]) line([x,-4,x,4], '#ffe098', 2);
+            c.restore();
+          }
+          if (boost && drag && !draft && cat.y < 447) {
             const k = guideX < cat.x ? -1 : 1;
             c.save();
             c.translate(cat.x, cat.y);

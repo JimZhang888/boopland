@@ -136,6 +136,10 @@
     $('book-label').textContent = current<0 ? dateLabel(p.day) : t('bookPage',{book:p.book,page:p.page});
     $('choose').setAttribute('aria-label',t('choosePages')+' · '+$('book-label').textContent);
     $('daily').classList.toggle('active',current<0);
+    $('fork').disabled=finished;
+    $('fork').textContent=state.alternate ? state.alternate.side==='A'?'B ⇄':'A ⇄' : 'A/B';
+    $('fork').title=t('fork');
+    $('fork').classList.toggle('testing',!!state.alternate);
     $('demo').disabled=finished || !!p.givens[selected] || !!state.values[selected];
     $('friend').dataset.mood=finished?'happy':bad.size?'oops':pencil?'write':'quiet';
     $('review').classList.toggle('attention',['checkDeadend','checkConflict'].includes(message.key));
@@ -145,6 +149,8 @@
     for (const cell of $('board').querySelectorAll('.cell')) {
       const i = Number(cell.dataset.index), value = state.values[i], notes = E.numbers(state.notes[i], p.size);
       cell.className = ['cell', p.givens[i] ? 'given' : '', i === selected ? 'selected' : '', bad.has(i) ? 'conflict' : '', finished ? 'complete' : '', i !== selected && !p.givens[i] && (Math.floor(i / p.size) === Math.floor(selected / p.size) || i % p.size === selected % p.size) ? 'peer' : ''].filter(Boolean).join(' ');
+      cell.classList.toggle('difference',!!state.alternate &&
+        (value!==state.alternate.values[i]||state.notes[i]!==state.alternate.notes[i]));
       cell.tabIndex = i === selected ? 0 : -1;
       cell.setAttribute('aria-selected', String(i === selected)); cell.setAttribute('aria-readonly', String(!!p.givens[i] || finished));
       cell.setAttribute('aria-label', t('cellLabel', { row: Math.floor(i / p.size) + 1, col: i % p.size + 1, value: value || t('empty'), kind: t(p.givens[i] ? 'given' : 'entry'), notes: notes.length ? t('cellNotes', { values: notes.join(', ') }) : '', issue: bad.has(i) ? t('cellConflict') : '', rules: cellRules(i) }));
@@ -177,6 +183,7 @@
     if (key === 'ready' && E.conflicts(p, state.values).length) notify('checkConflict');
     const won = completed();
     if (won) {
+      delete state.alternate;
       const best=cleared[p.id];
       if(!best || state.hints<best.hints || state.hints===best.hints && state.elapsedMs<best.elapsedMs)
         cleared[p.id]={hints:state.hints,elapsedMs:state.elapsedMs};
@@ -316,7 +323,19 @@
   function panels(body) {
     const title=$('dialog-title');
     title.textContent=t(dialogKind);
-    if(dialogKind==='calendar'){
+    if(dialogKind==='fork'){
+      const alt=state.alternate;
+      paragraph('forkHelp');
+      if (alt) {
+        title.textContent+=' · '+alt.side;
+        const changed=alt.values.map((v,i)=>v!==state.values[i]||alt.notes[i]!==state.notes[i]?i:-1).filter(i=>i>=0);
+        miniature(body,alt.values,-1,changed);
+        const list=el(body,'div','only');
+        changed.forEach(i=>el(list,'span','',coord(i)+' · '+(alt.values[i]||E.numbers(alt.notes[i],p.size).join('')||'—')));
+        action('keepBranch',()=>{closeDialog();afterChange(E.fork(p,state,'keep'));});
+        action('swapBranch',()=>{closeDialog();afterChange(E.fork(p,state,'swap'),'forkHelp');},true);
+      } else action('fork',()=>{closeDialog();afterChange(E.fork(p,state),'forkHelp');},true);
+    }else if(dialogKind==='calendar'){
       const grid=el(body,'div','days');
       for(const [j,q] of dates().entries()) {
         const btn=control(grid,'daily',()=>switchPage(-1,q),'');
@@ -416,7 +435,7 @@
     const body=$('dialog-body');
     body.scrollTop=0;
     $('modal').dataset.kind=dialogKind;
-    if (['pause','calendar','lesson','hint','review','demo'].includes(dialogKind)) return panels(body);
+    if (['pause','calendar','lesson','hint','review','demo','fork'].includes(dialogKind)) return panels(body);
     if (dialogKind === 'help') {
       $('dialog-title').textContent = t('helpTitle');
       ruleArt(body,false);
@@ -481,6 +500,7 @@
   $('friend').append(bird('quiet'));
   $('daily').onclick=()=>openDialog('calendar');
   $('pause').onclick=()=>openDialog('pause');
+  $('fork').onclick=()=>openDialog('fork');
   $('review').onclick=startReview;
   $('demo').onclick=()=>{phase=0;openDialog('demo');};
   $('notes').addEventListener('click', () => { pencil = !pencil; save(); render(); });
@@ -503,6 +523,7 @@
     if (event.ctrlKey || event.metaKey) return;
     if (/^[1-6]$/.test(key)) { event.preventDefault(); if (+key <= p.size) input(+key); }
     else if (['backspace','delete','0'].includes(key)) { event.preventDefault(); input(0); }
+    else if (key === 'b') { event.preventDefault(); $('fork').click(); }
     else if (key === 'n') { event.preventDefault(); $('notes').click(); }
     else if (key === 'h') { event.preventDefault(); useHint(); }
     else if (event.target.classList.contains('cell') && ['arrowup','arrowdown','arrowleft','arrowright'].includes(key)) {

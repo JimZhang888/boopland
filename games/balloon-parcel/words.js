@@ -22,5 +22,78 @@ for(const [lang,row] of Object.entries(rows)){
   if(cells.length!==keys.length) throw Error(lang);
   dict[lang]=Object.fromEntries(keys.map((key,i)=>[key,cells[i]]));
 }
+const toolText = {
+  "zh-CN": {
+    "gust": "空中用 ← → 侧推，两次共用。",
+    "west": "向左侧推",
+    "east": "向右侧推"
+  },
+  "en": {
+    "gust": "Use ← → in flight. Two bursts total.",
+    "west": "Push left",
+    "east": "Push right"
+  },
+  "ja": {
+    "gust": "飛行中に ← → で横移動。合計2回。",
+    "west": "左へ",
+    "east": "右へ"
+  },
+  "ko": {
+    "gust": "비행 중 ← → 옆으로 분사. 총 2회.",
+    "west": "왼쪽 분사",
+    "east": "오른쪽 분사"
+  },
+  "fr": {
+    "gust": "En vol, ← → pour dévier. Deux jets en tout.",
+    "west": "Vers la gauche",
+    "east": "Vers la droite"
+  },
+  "de": {
+    "gust": "Im Flug ← → zum Lenken. Zwei Schübe.",
+    "west": "Nach links",
+    "east": "Nach rechts"
+  },
+  "es": {
+    "gust": "En vuelo, ← → para girar. Dos impulsos.",
+    "west": "Hacia la izquierda",
+    "east": "Hacia la derecha"
+  },
+  "pt-BR": {
+    "gust": "No ar, use ← →. Dois impulsos ao todo.",
+    "west": "Para a esquerda",
+    "east": "Para a direita"
+  },
+  "vi": {
+    "gust": "Dùng ← → khi bay. Tổng hai lần đẩy.",
+    "west": "Đẩy trái",
+    "east": "Đẩy phải"
+  },
+  "tr": {
+    "gust": "Uçuşta ← → ile yön ver. İki itiş hakkı.",
+    "west": "Sola it",
+    "east": "Sağa it"
+  },
+  "id": {
+    "gust": "Saat terbang, tekan ← →. Dua dorongan total.",
+    "west": "Dorong kiri",
+    "east": "Dorong kanan"
+  },
+  "zh-TW": {
+    "gust": "空中用 ← → 側推，兩次共用。",
+    "west": "向左側推",
+    "east": "向右側推"
+  },
+  "ru": {
+    "gust": "В полёте ← → для манёвра. Всего два толчка.",
+    "west": "Толчок влево",
+    "east": "Толчок вправо"
+  },
+  "it": {
+    "gust": "In volo, ← → per deviare. Due spinte totali.",
+    "west": "Spingi a sinistra",
+    "east": "Spingi a destra"
+  }
+};
+for (const code of Object.keys(dict)) Object.assign(dict[code],toolText[code]);
 BooplandI18n.register('balloon-parcel',dict);
 })();

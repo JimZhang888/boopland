@@ -185,6 +185,24 @@
     }
     return props;
   }
+  function pin(view, x, y) {
+    // Sample the same silhouettes and front-to-back order used for exposure.
+    const layers = [view.hero, ...view.props.map(p => p.box)];
+    if (view.r.front) layers.reverse();
+    const b = layers.find(o => occludes(o, x, y));
+    return b ? { name: b.name, u: (x - b.x) / b.w, v: (y - b.y) / b.h, x, y } : null;
+  }
+  function register(cam, lock) {
+    const v = layout(cam);
+    const b = [v.hero, ...v.props.map(p => p.box)].find(o => o.name === lock.name);
+    if (!b) return false;
+    const p = mark(b, lock.u, lock.v);
+    const u = cam.u + (lock.x - p.x), d = cam.v + (lock.y - p.y);
+    cam.u = u;
+    cam.v = d;
+    constrain(cam);
+    return cam.u === u && cam.v === d;
+  }
   function fresh(scene) {
     const [x, y, mm] = reels[scene].start;
     return { scene, x, y, mm, u: 0, v: 0 };
@@ -197,5 +215,5 @@
     cam.v = clamp(cam.v, -275, 275);
     return cam;
   }
-  window.SnapOptics = { reels, images, load, layout, judge, clamp, lip, fresh, constrain };
+  window.SnapOptics = { reels, images, load, layout, judge, clamp, lip, pin, register, fresh, constrain };
 })();

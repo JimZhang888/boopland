@@ -78,3 +78,7 @@ dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
  #details .ribbon{line-height:1;font-size:31px}
  #details .ribbon+p{margin:5px 0 9px;line-height:1.35}
 }
+#slots button:not(.full){cursor:pointer}
+#slots button:not(.full):not(.reserved):not(.emptyNext):after{content:"+";position:absolute;top:1px;right:5px;font-size:14px;opacity:.72}
+#slots button.reserved,#slots button.reserved:first-child{outline:2px solid #3d7467;outline-offset:-2px;background:#dce9d8;color:#315544}
+#slots button.reserved:after{content:"↓";position:absolute;top:0;right:4px;color:#3d7467;font-size:15px}

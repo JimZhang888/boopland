@@ -1,5 +1,7 @@
 BooplandI18n.register('fuse-kick', {
   "zh-CN": {
+    "escapeKick": "长按炸弹，拖向绿箭头连走两步，滑出取消。",
+    "noEscape": "这边走不了，换方向或滑回炸弹。",
     "title": "踢走小炸弹",
     "pause": "暂停",
     "resume": "继续玩",
@@ -81,6 +83,8 @@ BooplandI18n.register('fuse-kick', {
     "floorIce": "冰面"
   },
   "en": {
+    "escapeKick": "Hold a bomb, drag to a green arrow for two moves. Slide out to cancel.",
+    "noEscape": "No escape here. Turn or slide back.",
     "title": "Kick the Bomb",
     "pause": "Pause",
     "resume": "Resume",
@@ -162,6 +166,8 @@ BooplandI18n.register('fuse-kick', {
     "floorIce": "Ice"
   },
   "ja": {
+    "escapeKick": "爆弾を長押しし緑の矢印へ。2手進むよ。盤外で取消。",
+    "noEscape": "こちらは危険。向きを変えるか戻ってね。",
     "title": "爆弾キック",
     "pause": "一時停止",
     "resume": "つづける",
@@ -243,6 +249,8 @@ BooplandI18n.register('fuse-kick', {
     "floorIce": "氷"
   },
   "ko": {
+    "escapeKick": "폭탄을 길게 눌러 초록 화살표로 두 수 이동. 밖으로 밀어 취소.",
+    "noEscape": "갈 수 없어요. 방향을 바꾸거나 돌아가요.",
     "title": "폭탄 킥",
     "pause": "일시 정지",
     "resume": "계속하기",
@@ -324,6 +332,8 @@ BooplandI18n.register('fuse-kick', {
     "floorIce": "얼음"
   },
   "fr": {
+    "escapeKick": "Maintiens la bombe, glisse vers le vert pour deux coups. Sors pour annuler.",
+    "noEscape": "Issue bloquée. Change de sens ou reviens.",
     "title": "Bombe en jeu",
     "pause": "Pause",
     "resume": "Reprendre",
@@ -405,6 +415,8 @@ BooplandI18n.register('fuse-kick', {
     "floorIce": "Glace"
   },
   "de": {
+    "escapeKick": "Bombe halten, für zwei Züge zu Grün ziehen. Außen abbrechen.",
+    "noEscape": "Kein Ausweg. Ändere die Richtung oder zieh zurück.",
     "title": "Bombenkick",
     "pause": "Pause",
     "resume": "Weiterspielen",
@@ -486,6 +498,8 @@ BooplandI18n.register('fuse-kick', {
     "floorIce": "Eis"
   },
   "es": {
+    "escapeKick": "Mantén la bomba y arrastra al verde para dos jugadas. Sal para cancelar.",
+    "noEscape": "Sin salida. Cambia de dirección o vuelve.",
     "title": "Patea la bomba",
     "pause": "Pausa",
     "resume": "Continuar",
@@ -567,6 +581,8 @@ BooplandI18n.register('fuse-kick', {
     "floorIce": "Hielo"
   },
   "pt-BR": {
+    "escapeKick": "Segure a bomba e arraste até o verde para duas ações. Saia para cancelar.",
+    "noEscape": "Sem saída. Mude de direção ou volte.",
     "title": "Chute a bomba",
     "pause": "Pausa",
     "resume": "Continuar",
@@ -648,6 +664,8 @@ BooplandI18n.register('fuse-kick', {
     "floorIce": "Gelo"
   },
   "vi": {
+    "escapeKick": "Giữ bom, kéo sang mũi tên xanh để đi hai bước. Kéo ra để hủy.",
+    "noEscape": "Không đi được. Đổi hướng hoặc kéo lại.",
     "title": "Đá bom đi",
     "pause": "Tạm dừng",
     "resume": "Tiếp tục",
@@ -729,6 +747,8 @@ BooplandI18n.register('fuse-kick', {
     "floorIce": "Băng"
   },
   "tr": {
+    "escapeKick": "Bombayı tut, iki adım için yeşile çek. Dışarıda iptal et.",
+    "noEscape": "Çıkış yok. Yön değiştir ya da geri çek.",
     "title": "Bombayı tekmele",
     "pause": "Duraklat",
     "resume": "Devam et",
@@ -810,6 +830,8 @@ BooplandI18n.register('fuse-kick', {
     "floorIce": "Buz"
   },
   "id": {
+    "escapeKick": "Tahan bom lalu geser ke hijau untuk dua langkah. Keluar untuk batal.",
+    "noEscape": "Jalan buntu. Ubah arah atau geser kembali.",
     "title": "Tendang Bom",
     "pause": "Jeda",
     "resume": "Lanjutkan",
@@ -891,6 +913,8 @@ BooplandI18n.register('fuse-kick', {
     "floorIce": "Es"
   },
   "zh-TW": {
+    "escapeKick": "長按炸彈，拖向綠箭頭連走兩步，滑出取消。",
+    "noEscape": "這邊走不了，換方向或滑回炸彈。",
     "title": "踢走小炸彈",
     "pause": "暫停",
     "resume": "繼續玩",
@@ -972,6 +996,8 @@ BooplandI18n.register('fuse-kick', {
     "floorIce": "冰面"
   },
   "ru": {
+    "escapeKick": "Зажми бомбу и тяни к зелёной стрелке на два хода. Вне поля — отмена.",
+    "noEscape": "Нет выхода. Смени направление или вернись.",
     "title": "Отфутболь бомбу",
     "pause": "Пауза",
     "resume": "Продолжить",
@@ -1053,6 +1079,8 @@ BooplandI18n.register('fuse-kick', {
     "floorIce": "Лёд"
   },
   "it": {
+    "escapeKick": "Tieni la bomba, trascina sul verde per due mosse. Esci per annullare.",
+    "noEscape": "Nessuna uscita. Cambia direzione o torna indietro.",
     "title": "Calcia la bomba",
     "pause": "Pausa",
     "resume": "Riprendi",

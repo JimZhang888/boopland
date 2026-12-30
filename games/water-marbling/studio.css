@@ -76,6 +76,8 @@ header button,.nav,#actions button{font-size:15px;font-weight:600}
 #tools button{width:clamp(60px,6.4vw,84px);height:100%;min-height:72px}
 #tools svg{width:44px;height:44px}
 #tools #size{width:clamp(50px,5.4vw,72px);border-color:#d5c9b0}
+#tools #tool1.counter{background:#fde1a4;border-color:#935d2b;color:#66411d}
+#tool1.counter svg{transform:scaleX(-1)}
 #size circle{fill:var(--tone);stroke:#504433;stroke-width:1.5}
 #size svg{width:38px}
 .solid{border:1px solid #2e564b;background-color:var(--green);color:#fffbed;box-shadow:inset 0 1px #99b8a5,0 2px #214943,0 3px 3px #55482926;font-weight:600}

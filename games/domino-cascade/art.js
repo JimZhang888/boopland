@@ -212,6 +212,7 @@ const TableArt = (() => {
           oval(x,y,.386,.296,null,pal[3],.025);c.setLineDash([]);
         }
       }
+      if(m.draft?.includes(p))oval(x,y,.415,.352,'#ADE5BD6B','#187D61',.045);
       if(sel&&!run)oval(x,y,.44,.365,'#f9c05e60','#ce641f',.04);
     }
     if(hover)oval(...peg(hover),.37,.29,'#ffd26f8f','#bd713c',.026);

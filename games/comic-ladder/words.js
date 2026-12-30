@@ -56,6 +56,7 @@ BooplandI18n.register('comic-ladder', {
     chapter: '双栏',
     challenge: '两栏各有一叠物件，先借哪边？上沿是后续物件，下沿是后续缺口。',
     extra: '每次只能取任意一栏最前一件。选错会挡住后面的物件。比一比两种取法谁能少推几次分格线。',
+    "fold": "点右下折角或按 S，暂存或交换物件。只能放入左托盘上的物件。",
     recipe: '上方实框选两件交换。下方虚框点一下，改变缺口比画框多几格。',
   },
   en: {
@@ -116,6 +117,7 @@ BooplandI18n.register('comic-ladder', {
     challenge: 'Two supply queues. Next items are above, next gaps below. Pick a side.',
     extra:
       'Take only the first item from either queue. A bad pick blocks the tray. Try to move the divider less.',
+    "fold": "Tap the fold or S to stash or swap. Place only from the left tray.",
     recipe: 'Swap two solid items above. Tap a dashed slot below to change its size offset.',
   },
   ja: {
@@ -175,6 +177,7 @@ BooplandI18n.register('comic-ladder', {
     chapter: '二列',
     challenge: '道具は左右別々。上端に次の道具、下端に次の枠。どちらから借りる？',
     extra: '各列の先頭のみ借りられる。選び間違えると余白が埋まる。少ない移動を目指そう。',
+    "fold": "右下の折り目かSで保管・交換。左トレイからのみ使えます。",
     recipe: '上の実線枠で2つ交換。下の点線枠をタップして寸法差を調整。',
   },
   ko: {
@@ -234,6 +237,7 @@ BooplandI18n.register('comic-ladder', {
     chapter: '두 줄',
     challenge: '두 줄에서 빌려요. 위는 다음 물건, 아래는 다음 빈칸이에요.',
     extra: '각 줄의 첫 물건만 빌려요. 잘못 고르면 여백이 막혀요. 선을 덜 움직여 봐요.',
+    "fold": "오른쪽 아래 접힌 곳 또는 S로 보관·교환. 왼쪽 받침의 물건만 놓아요.",
     recipe: '위에서 두 물건을 바꿔요. 아래 점선 칸을 눌러 크기 차를 바꿔요.',
   },
   fr: {
@@ -294,6 +298,7 @@ BooplandI18n.register('comic-ladder', {
     challenge: 'Deux réserves. Objets à venir en haut, prochains manques en bas. Choisis un côté.',
     extra:
       'Prends le premier objet de l’une des files. Un mauvais choix bloque la marge. Déplace moins la ligne.',
+    "fold": "Touche le pli ou S pour ranger ou échanger. Pose depuis le plateau de gauche.",
     recipe: 'Échange deux objets en haut. Touche un cadre pointillé en bas pour régler l’écart de taille.',
   },
   de: {
@@ -354,6 +359,7 @@ BooplandI18n.register('comic-ladder', {
     challenge: 'Zwei Vorräte. Oben siehst du nächste Teile, unten kommende Lücken.',
     extra:
       'Nur das erste Teil jeder Seite ist verfügbar. Ein Fehler blockiert das Fach. Verschiebe die Linie möglichst selten.',
+    "fold": "Ecke oder S zum Ablegen und Tauschen. Nur von der linken Ablage einsetzen.",
     recipe: 'Tausche zwei Teile oben. Tippe unten auf eine gestrichelte Lücke für den Größenunterschied.',
   },
   es: {
@@ -413,6 +419,7 @@ BooplandI18n.register('comic-ladder', {
     chapter: 'Doble',
     challenge: 'Dos reservas. Arriba ves los próximos objetos y abajo los huecos futuros.',
     extra: 'Solo puedes tomar el primero de cada fila. Evita bloquear el margen y mueve menos la línea.',
+    "fold": "Toca el doblez o S para guardar o cambiar. Coloca desde la bandeja izquierda.",
     recipe: 'Intercambia dos objetos de arriba. Toca un hueco inferior para cambiar la diferencia de tamaño.',
   },
   'pt-BR': {
@@ -472,6 +479,7 @@ BooplandI18n.register('comic-ladder', {
     chapter: 'Duplo',
     challenge: 'Dois estoques. Veja os próximos objetos no alto e as próximas lacunas embaixo.',
     extra: 'Pegue o primeiro de cada fila. Evite bloquear a margem e mova menos a linha.',
+    "fold": "Toque na dobra ou S para guardar ou trocar. Use a bandeja esquerda para encaixar.",
     recipe: 'Troque dois objetos acima. Toque numa lacuna abaixo para mudar a diferença de tamanho.',
   },
   "vi": {
@@ -531,6 +539,7 @@ BooplandI18n.register('comic-ladder', {
     "chapter": "Hai cột",
     "challenge": "Mỗi cột có một chồng vật. Mượn bên nào trước? Mép trên cho biết vật tiếp theo, mép dưới cho biết chỗ trống tiếp theo.",
     "extra": "Mỗi lần chỉ lấy được vật đầu tiên của một trong hai cột. Lấy nhầm sẽ chặn vật phía sau. Thử xem lấy bên nào trước thì ít phải kéo vạch hơn.",
+    "fold": "Chạm góc gấp hoặc S để cất hay đổi. Chỉ đặt từ khay trái.",
     "recipe": "Chạm hai vật có viền liền ở trên để đổi chỗ. Chạm khung nét đứt ở dưới để đổi độ chênh giữa cỡ ô trống và cỡ khung."
   },
   "tr": {
@@ -590,6 +599,7 @@ BooplandI18n.register('comic-ladder', {
     "chapter": "İki sütun",
     "challenge": "Her sütunda bir eşya sırası var. Önce hangisinden alacaksın? Üst kenarda sıradaki eşyalar, alt kenarda sıradaki boşluklar görünür.",
     "extra": "Her seferinde iki sıradan birinin ilk eşyasını alabilirsin. Yanlış seçim arkadakileri engeller. Hangi sırayla çizgiyi daha az oynatırsın?",
+    "fold": "Saklamak veya değiştirmek için kıvrıma veya S’ye bas. Soldan yerleştir.",
     "recipe": "Üstte düz çizgili iki eşyaya dokunup yerlerini değiştir. Alttaki kesik çizgili boşluğa dokunarak kareyle arasındaki boy farkını ayarla."
   },
   "id": {
@@ -649,6 +659,7 @@ BooplandI18n.register('comic-ladder', {
     "chapter": "Dua kolom",
     "challenge": "Tiap kolom berisi setumpuk benda. Mau ambil dari sisi mana dulu? Lihat benda berikutnya di atas dan celah berikutnya di bawah.",
     "extra": "Ambil hanya benda terdepan dari salah satu kolom. Pilihan keliru menghalangi benda berikutnya. Cari urutan yang butuh lebih sedikit pergeseran.",
+    "fold": "Ketuk lipatan atau S untuk menyimpan atau menukar. Pasang dari baki kiri.",
     "recipe": "Ketuk dua benda berbingkai utuh di atas untuk menukarnya. Ketuk kotak putus-putus di bawah untuk mengatur selisih ukuran celah dan panel."
   },
   "zh-TW": {
@@ -708,6 +719,7 @@ BooplandI18n.register('comic-ladder', {
     "chapter": "雙欄",
     "challenge": "兩欄各有一疊物件，先借哪邊？上沿是後續物件，下沿是後續缺口。",
     "extra": "每次只能取任意一欄最前一件。選錯會擋住後面的物件。比一比兩種取法誰能少推幾次分格線。",
+    "fold": "點右下折角或按 S，暫存或交換物件。只能放入左托盤上的物件。",
     "recipe": "上方實框選兩件交換。下方虛框點一下，改變缺口比畫框多幾格。"
   },
   "ru": {
@@ -767,6 +779,7 @@ BooplandI18n.register('comic-ladder', {
     "chapter": "Две стопки",
     "challenge": "В каждом кадре — стопка предметов. С какой начать? Сверху видны следующие предметы, снизу — следующие выемки.",
     "extra": "Брать можно только верхний предмет любой стопки. Ошибка закроет доступ к следующим предметам. Сравните, в каком порядке придётся реже сдвигать границу.",
+    "fold": "Уголок или S прячет и меняет предметы. Ставь с левого лотка.",
     "recipe": "Выберите два предмета в сплошной рамке сверху, чтобы поменять их местами. Нажмите на пунктирную рамку снизу, чтобы изменить разницу размеров выемки и кадра."
   },
   "it": {
@@ -826,6 +839,7 @@ BooplandI18n.register('comic-ladder', {
     "chapter": "Due colonne",
     "challenge": "Ogni colonna ha una pila di oggetti. Da quale inizi? In alto vedi i prossimi oggetti, in basso i prossimi spazi vuoti.",
     "extra": "Puoi prendere solo il primo oggetto di una delle due pile. Una scelta sbagliata blocca quelli dietro. Quale ordine richiede meno spostamenti del divisore?",
+    "fold": "Tocca la piega o S per conservare o scambiare. Inserisci dal vassoio sinistro.",
     "recipe": "Scambia due oggetti con bordo continuo in alto. Tocca uno spazio tratteggiato in basso per regolare la differenza di misura rispetto alla vignetta."
   },
 });

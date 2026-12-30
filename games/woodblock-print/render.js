@@ -12,7 +12,16 @@ const Paper=(()=>{
   };
   const css=p=>'linear-gradient('+(p.axis==='r'?90:180)+'deg,'+stops(p).map(([x,c])=>c+' '+x*100+'%').join(',')+')';
   const transform=p=>'translate('+p.x+' '+p.y+') rotate('+p.angle+' 120 140) translate(120 140) scale('+(p.flip?-1:1)*p.scale/100+' '+p.scale/100+') translate(-120 -140)';
-  const stroke=c=>'<path fill="none" stroke="'+(c.tool==='pen'?'white':'black')+'" stroke-width="'+c.width+'" d="M'+c.points.join('L')+'l.05 .05"/>';
+  function cutPath(c){
+    const segments=[];
+    for(let plane=0;plane<4;plane++){
+      if((plane & (c.reflect||0))!==plane)continue;
+      const points=c.points.map(([x,y])=>[plane&1?240-x:x,plane&2?280-y:y]);
+      segments.push('M'+points.join('L')+'l.05 .05');
+    }
+    return segments.join('');
+  }
+  const stroke=c=>'<path fill="none" stroke="'+(c.tool==='pen'?'white':'black')+'" stroke-width="'+c.width+'" d="'+cutPath(c)+'"/>';
   function mask(p){return Press.blocks[p.src][p.id].replaceAll('#fff2d4','#211e1a').replaceAll('#ffdfad','#655143')+p.cuts.map(stroke).join('');}
   function layer(p,preview=false){
     const id='wood'+(++serial);
@@ -58,5 +67,5 @@ const Paper=(()=>{
       setTimeout(()=>URL.revokeObjectURL(a.href),30000);
     }finally{URL.revokeObjectURL(url);}
   }
-  return {frames,layer,proof,print,transform,css,stroke,download};
+  return {frames,layer,proof,print,transform,css,stroke,cutPath,download};
 })();

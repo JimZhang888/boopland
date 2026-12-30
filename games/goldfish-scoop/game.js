@@ -28,7 +28,7 @@ const Goldfish=(()=>{
   function save(){
     const {level,pool,haul,wet,wear,spare,start,time,result,notice}=g;
     try{
-      (window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify({...data,tank:!!tank,round:{level,pool,haul,wet,wear,spare,start,time,result,notice}}));
+      (window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify({...data,tank:!!tank,round:{portions:g.portions,bait:g.bait,h:g.h,level,pool,haul,wet,wear,spare,start,time,result,notice}}));
       storage=true;
     }catch{storage=false}
   }
@@ -60,6 +60,11 @@ const Goldfish=(()=>{
     a.start=r.start;a.wet=r.wet;a.wear=r.wear;a.result=r.result;a.haul=r.haul;
     a.notice=['kick','rush','heavy','soak','against'].includes(r.notice)?r.notice:'';
     a.fish=a.fish.filter(f=>!a.haul.includes(f.id));
+    if(valid(r.portions,3))a.portions=r.portions;
+    const b=r.bait;
+    if(b&&a.portions<2&&a.fish.some(f=>f.id===b.id)&&Number.isFinite(b.x+b.y+r.h+b.left)&&r.h>0&&b.left>0&&b.left<=3.4){
+      a.bait={id:b.id,x:Scoop.clamp(b.x,78,402),y:Scoop.clamp(b.y*a.h/r.h,78,a.h-74),left:b.left}
+    }
     g=a;
     if(v.tank===true)makeTank();
   }
@@ -98,6 +103,11 @@ const Goldfish=(()=>{
       (g.level>=0?'<span id="clock">'+icon('clock')+'<b></b></span>'+(g.targets[g.haul.length]!=null?sprite(g.targets[g.haul.length]):icon('check')):icon('book'))+
       g.haul.length+'/'+g.targets.length;
     $('#nets').innerHTML=icon('net')+'× '+(g.level<0?'∞':g.spare);
+    const bait=$('#bait');
+    bait.textContent=t('bait')+' ×'+g.portions;
+    bait.disabled=!g.portions||!!g.result;
+    bait.classList.toggle('on',g.aiming);
+    bait.setAttribute('aria-pressed',g.aiming);
     $('#nets').title=t('nets');
     $('#tools').hidden=!tank;$('#meters').hidden=!!tank;
     $('#stats [data-act="retry"]').hidden=!!tank;
@@ -115,7 +125,7 @@ const Goldfish=(()=>{
       const id=g.haul.at(-1);
       $('#hint').textContent=t(msg,{fish:name(id)});
       if(msg==='caught'&&data.counts[id]===1)$('#hint').insertAdjacentHTML('afterbegin',icon('book'));
-      $('#hint').className=['release','caught'].includes(msg)?'good':['guide','order','aim','follow','feed','none'].includes(msg)?'':'warn';
+      $('#hint').className=['release','caught'].includes(msg)?'good':['guide','order','aim','follow','feed','none','cast','lure'].includes(msg)?'':'warn';
       lastMessage=msg;
     }
     if(tank)return;
@@ -142,7 +152,7 @@ const Goldfish=(()=>{
     let title='',body='',actions=button('close',t('resume'),'','primary');
     const retry=button('restart',t('retry'));
     if(view==='help'){
-      body='<div class="help">'+[['net','guide'],['drop','dry'],['kick','risk'],['lantern','rule'],['star','stars'],['tank','feed']].map(([pic,k])=>'<div><i>'+icon(pic)+'</i>'+t(k)+'</div>').join('')+'</div>';
+      body='<div class="help">'+[['net','guide'],['tank','cast'],['drop','dry'],['kick','risk'],['lantern','rule'],['star','stars'],['tank','feed']].map(([pic,k])=>'<div><i>'+icon(pic)+'</i>'+t(k)+'</div>').join('')+'</div>';
     }else if(view==='pause'||view==='retry'){
       if(view==='retry'){title=t('reset');actions=button('close',t('close'))+button('restart',t('retry'),'','primary')}
       else if(!tank)actions=retry+actions;
@@ -192,6 +202,9 @@ const Goldfish=(()=>{
       case 'close':
         if(g.result&&!tank){if(panel==='result')begin(g.level,g.pool);else show('result')}
         else close();break;
+      case 'bait':
+        if(!tank&&g.portions&&!g.result&&pointer===null){g.aiming=!g.aiming;hud()}
+        break;
       case 'pool':begin(-1,id);break;
       case 'level':begin(id);break;
       case 'next':g.level<0?begin(-1,(g.pool+1)%4):begin(g.level+1);break;
@@ -221,6 +234,10 @@ const Goldfish=(()=>{
       drag=data.items.slice().reverse().find(o=>Math.hypot(x-o.x*480,y-o.y*tank.h)<52);
       if(!drag)food={active:true,x:Scoop.clamp(x,71,409),y:Scoop.clamp(y,76,tank.h-73)};
     }else{
+      if(g.aiming){
+        if(Scoop.cast(g,x,y)){save();hud();redraw();wake()}
+        return
+      }
       Scoop.dip(g,x,y);if(!g.net)return
     }
     pointer=e.pointerId;canvas.setPointerCapture(pointer);

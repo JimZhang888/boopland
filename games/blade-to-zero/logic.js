@@ -2,7 +2,7 @@
 const Blades = (() => {
   'use strict';
   const SWAP = -1;
-  function board([rows, blades, exchange, links = []]) {
+  function board([rows, blades, exchange, links = [], seals = []]) {
     const w = rows[0].length, h = rows.length, cells = rows.join('').split('');
     const cost = cells.map(x => Number(x) || 0);
     const adjacent = cells.map((_, i) => [i-w, i+1, i+w, i-1]
@@ -12,7 +12,7 @@ const Blades = (() => {
     for (const [a, b] of links) { mate[a] = b; mate[b] = a; }
     const start = cells.indexOf('s'), chest = cells.indexOf('t');
     const count = cost.filter(Boolean).length;
-    return {w, h, cells, start, cost, adjacent, blades, exchange, links, mate, chest, count};
+    return {w, h, cells, start, cost, adjacent, blades, exchange, links, mate, chest, count, seals};
   }
   function initial(b) {
     return {pos:b.start, used:1<<b.start, left:b.count, power:b.blades[0], capacity:b.blades[0],
@@ -27,6 +27,7 @@ const Blades = (() => {
     if (s.used & (1<<i)) return 'used';
     if (s.must != null && i !== s.must) return 'pair';
     if (!b.adjacent[s.pos].includes(i)) return 'near';
+    if (b.seals.includes(i)&&b.cost[i]!==s.power)return 'sealRule';
     if (b.cost[i] > s.power) return 'weak';
     return '';
   }

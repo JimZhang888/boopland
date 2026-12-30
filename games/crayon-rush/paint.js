@@ -142,7 +142,7 @@ const Studio=(()=>{
   const penSide=[];
   let changed,prev;
   const quiet=matchMedia('(prefers-reduced-motion: reduce)');
-  function draw(g,state,target,time){
+  function draw(g,state,target,time,route=[]){
     const t=quiet.matches?0:time/1000;
     if(g!==prev){
       prev=g;bits.fill(0);
@@ -162,6 +162,14 @@ const Studio=(()=>{
     for(const a of g.items)zap(ctx,a.x,a.y,t);
     const ready=state==='ready';
     if(ready&&g.map===0)guide(ctx,t);
+    if(route.length){
+      const p=g.pens[0],end=route.at(-1);
+      const d='M'+p.x+' '+p.y+route.map(q=>'L'+q.x+' '+q.y).join('');
+      line(ctx,d,'#fff7eab5',6);
+      ctx.setLineDash([5,5]);line(ctx,d,'#903a35',2.6);
+      ctx.setLineDash([]);oval(ctx,end.x,end.y,9,9,'#ffeacc','#973e34',2);
+      oval(ctx,end.x,end.y,3,3,'#973e34');
+    }
     if(target){
       const p=g.pens[0],y=target.y;
       ctx.setLineDash([4,6]);

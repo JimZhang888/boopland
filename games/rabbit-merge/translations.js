@@ -414,5 +414,12 @@ for (const [locale, parts] of Object.entries(rows)) {
   if (keys.length !== values.length) throw new Error(locale);
   keys.forEach((key,i) => catalog[locale][key] = values[i]);
 }
+const extrasla = {
+  slant: "横拖瞄准，斜向上拖可斜投（Q / E）|Drag to aim. Drag up diagonally to toss (Q/E)|横に狙い、斜め上にドラッグで斜投 (Q/E)|좌우로 조준, 대각선 위로 드래그해 던지기 (Q/E)|Visez, glissez en diagonale vers le haut (Q/E)|Zielen, schräg hochziehen zum Werfen (Q/E)|Apunta y arrastra en diagonal arriba (Q/E)|Mire e arraste na diagonal para cima (Q/E)|Kéo ngang để ngắm, chéo lên để ném (Q/E)|Nişan al, çapraz yukarı sürükle (Q/E)|Bidik, seret serong ke atas untuk lempar (Q/E)|橫拖瞄準，斜向上拖可斜投（Q / E）|Цельтесь и тяните по диагонали вверх (Q/E)|Mira e trascina in diagonale in alto (Q/E)",
+};
+for(const [key,line] of Object.entries(extrasla)){
+  const values=line.split('|');
+  ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{catalog[lang][key]=values[i]});
+}
 BooplandI18n.register('rabbitMerge',catalog);
 })();

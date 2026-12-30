@@ -1,4 +1,5 @@
-BooplandI18n.register('twentyFour', {
+{
+const lexicon = {
   "zh-CN": {
     "pageTitle": "24 点 · Boopland",
     "name": "24 点",
@@ -1231,4 +1232,14 @@ BooplandI18n.register('twentyFour', {
     "prevPage": "Pagina precedente",
     "nextPage": "Pagina successiva"
   }
-});
+};
+  const extrarac = {
+    rack: "符号双题|Sign pairs|記号ペア|기호 짝|Signes|Zeichen|Signos|Sinais|Cặp dấu|İşaretler|Tanda|符號雙題|Знаки|Segni",
+    useRack: "同组两题数字相同。每步消耗一个所示符号，顺序不限。|Each pair uses the same numbers. Spend one of the shown signs each move, in any order.|同じ数で２問。毎回、表示の記号を１つ消費。順番は自由。|두 문제의 수는 같아요. 표시된 기호를 하나씩 원하는 순서로 쓰세요.|Même nombres par paire. Utilise un signe affiché par coup, dans l’ordre de ton choix.|Pro Paar gleiche Zahlen. Nutze je Zug ein angezeigtes Zeichen in beliebiger Reihenfolge.|Cada par repite números. Gasta un signo por turno, en cualquier orden.|Cada par repete os números. Gaste um sinal por vez em qualquer ordem.|Mỗi cặp có cùng số. Mỗi bước dùng một dấu, thứ tự tùy ý.|Her çiftte sayılar aynı. Her adımda bir işaret kullan, sıra serbest.|Angka tiap pasangan sama. Gunakan satu tanda per langkah, urutan bebas.|同組兩題數字相同。每步消耗一個所示符號，順序不限。|В паре одни числа. Трать по одному знаку за ход в любом порядке.|Numeri uguali per coppia. Usa un segno per mossa nell’ordine che vuoi.",
+  };
+  for(const [key,line] of Object.entries(extrarac)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{lexicon[lang][key]=values[i]});
+  }
+BooplandI18n.register('twentyFour', lexicon);
+}

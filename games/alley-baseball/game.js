@@ -111,6 +111,10 @@ $('pitch').innerHTML=`
 <g id="guide">
  <circle id="spot" r="20" fill="#fffbec" fill-opacity=".82" stroke-width="2.5" stroke-dasharray="4 4"/>
  <circle id="ring" stroke-width="3"/>
+ <g id="lanes" stroke="#76572b" stroke-width="2" fill="#fedc87">
+   <path id="pull" d="M-58 0l12 -11v6h10v10h-10v6Z"/>
+   <path id="push" d="M58 0l-12 -11v6H36v10h10v6Z"/>
+ </g>
  <path id="mark" d="M-5 0H5M0 -5V5" stroke-width="2"/>
 </g>
 <path id="trace" stroke="#a45734" stroke-dasharray="3 6" stroke-width="2.5"/>
@@ -141,6 +145,7 @@ const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
 });
 let book={best:[0,0,0,0,0,0],hr:0,long:0,safe:0,practice:0,streak:0},stored=true;
 let s=B.start(window.BooplandFeed?.pick(6) ?? 0),history=[],last=null,phase='ready',panel='',paused=false,clock=0,prev=0,raf=0;
+let bunting=false;
 let p=B.pitch(s),aim=null,replay=null,reviewFrom='',hitPhase='',inputLock=0;
 const practice=()=>s.mode==='practice', goal=()=>B.clubs[s.level][4];
 const won=()=>!practice()&&s.runs>=goal(), complete=()=>s.over||won();
@@ -208,6 +213,7 @@ function field(q){
  const w=273*(.185+q.duration*.038)/q.duration;
  set('zone','x',300-w);set('zone','width',2*w);
  tr('guide',...pt(q));
+ show('pull',q.shift>=0);show('push',q.shift<=0);
  set('guide','stroke',q.strike?'#35735d':'#a74f32');
  set('mark','transform',q.strike?'':'rotate(45)');
  $('streak').innerHTML=Array.from({length:5},(_,i)=>`<circle id="tail${i}" fill="#d39a5a" opacity="${.38-.065*i}"/>`).join('');
@@ -263,7 +269,7 @@ function flight(q,time){
 function impact(e,time){
  const h=e.hit,q=e.pitch;
  const [x,y]=pt(q),[a,b]=pt(e.swing||q);
- const hit=['hit','out','homer','foul'].includes(h.kind);
+ const hit=['hit','out','homer','foul','sacrifice'].includes(h.kind);
  const u=motion?clamp((time-.13)/.65,0,1):1;
  show('pop',hit&&time<.33&&motion);tr('pop',x,y,.8+u);
  show('guide',true);show('held',false);show('ball',true);show('streak',false);
@@ -271,7 +277,7 @@ function impact(e,time){
  set('ring','stroke',q.strike?'#35735d':'#a74f32');
  tr('needle',clamp(300+(h.dt||0)*273/q.duration,27,373),406);
  if(e.swing){
-  pose(a,b,time);tr('aim',a,b);show('aim',time>.24);
+  pose(a,b,e.swing.bunt?.085:time);tr('aim',a,b);show('aim',time>.24);
  }
  if(!hit){tr('ball',x,y);return}
  const endX=clamp(202+3.85*h.angle,12,388);
@@ -325,6 +331,7 @@ function detail(e){
 }
 function hint(e){
  const h=e.hit;
+ if(e.swing?.bunt)return t('buntTip');
  if(!e.swing)return t(e.pitch.strike?'aim':'goodEye');
  if(!e.pitch.strike&&h.kind==='miss')return t('take');
  if(h.kind==='out')return t(h.metres<27?'off':'gap');
@@ -336,9 +343,16 @@ function hint(e){
 function pitchLabel(q){
  return t('type'+q.type)+' '+(Math.abs(q.spin)>.06?(q.spin<0?'↙':'↘'):'↓')+' · '+q.duration.toFixed(2)+' s';
 }
+function toggleBunt(){
+ if(panel||phase==='replay'||paused||complete()||s.extra)return;
+ bunting=!bunting;ui();$('pitch').focus({preventScroll:true});
+}
 function ui(){
  score();
  const act=$('actions'),live=phase==='flight',slow=phase==='replay',done=phase==='impact',first=!history.length;
+ const bunt=button('B · '+t('bunt'),toggleBunt,'','bunt');
+ bunt.setAttribute('aria-pressed',bunting);
+ show('lanes',slow?!!replay?.swing?.bunt:live||!done?bunting:!!last?.swing?.bunt);
  const next=button(t(first?'start':'next'),begin,'primary','start');
  const pause=$('pause');
  pause.disabled=slow;pause.onclick=()=>open('pause');
@@ -354,8 +368,8 @@ function ui(){
  }
  if(live){
   title.textContent=pitchLabel(p);
-  msg.textContent=t('timing');
-  act.replaceChildren(button(t('wait'),null,'live','wait'),button(t('pass'),()=>resolve(null),'','take'));
+  msg.textContent=t(bunting?'buntTip':'timing');
+  act.replaceChildren(button(t('wait'),null,'live','wait'),bunt,button(t('pass'),()=>resolve(null),'','take'));
   return;
  }
  if(done){
@@ -367,13 +381,17 @@ function ui(){
     button(t('go')+' '+s.extra.chance+'%',()=>extra(true),'primary','go'));
   }else{
    const replayBtn=button(t('slow'),()=>slowmo(last),'','slow');
-   act.replaceChildren(complete()?button(t('summary'),()=>open('summary'),'primary','end'):next,replayBtn);
+   if(complete())act.replaceChildren(button(t('summary'),()=>open('summary'),'primary','end'),replayBtn);
+   else{
+    if(bunting)msg.textContent=t('buntTip');
+    act.replaceChildren(next,bunt,replayBtn);
+   }
   }
   return;
  }
  title.textContent=pitchLabel(p);
- msg.textContent=t('aim');
- act.replaceChildren(next,button(t('help'),()=>open('help')));
+ msg.textContent=t(bunting?'buntTip':'aim');
+ act.replaceChildren(next,bunt);
 }
 function drawTime(){
  const dt=clock-p.duration,active=Math.abs(dt)<.185+p.duration*.038;
@@ -391,7 +409,7 @@ function begin(){
 }
 function resolve(swing){
  if(phase!=='flight'||paused)return;
- shot(swing);updateBook();phase='impact';clock=0;aim=null;hitPhase='result';
+ shot(swing);bunting=false;updateBook();phase='impact';clock=0;aim=null;hitPhase='result';
  inputLock=performance.now()+390;
  impact(last,0);ui();animate();
 }
@@ -446,7 +464,7 @@ function strike(x,y){
  const d=Math.hypot(x-p.x,y-p.y),f=d?Math.min(1,(.16-.014*s.level)/d):0;
  const offset=time-p.duration;
  const dt=Math.sign(offset)*Math.max(0,Math.abs(offset)-.022);
- resolve({x:x+(p.x-x)*f,y:y+(p.y-y)*f,time:p.duration+dt});
+ resolve({...(bunting?{bunt:true}:{}),x:x+(p.x-x)*f,y:y+(p.y-y)*f,time:p.duration+dt});
 }
 $('pitch').addEventListener('pointerdown',e=>{
  if(!e.isPrimary||e.button!==0)return;
@@ -456,6 +474,7 @@ $('pitch').addEventListener('pointerdown',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(panel||paused||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.code==='KeyB'&&!e.repeat){toggleBunt();return}
  if(e.key==='Escape'||e.code==='KeyP'){e.preventDefault();if(!e.repeat)phase==='replay'?endReplay():open('pause');return}
  if(phase==='flight'&&e.key.startsWith('Arrow')){
   e.preventDefault();
@@ -475,7 +494,7 @@ const dialog=document.querySelector('dialog'),content=$('content');
 let pending=null;
 function fresh(level,mode='match',seed=0){
  closePanel(false);
- s=B.start(level,seed,mode);history=[];last=null;paused=false;hitPhase='';ready();save();
+ s=B.start(level,seed,mode);bunting=false;history=[];last=null;paused=false;hitPhase='';ready();save();
 }
 function switchGame(level,mode='match',seed=0){
  pending={level,mode,seed};
@@ -510,7 +529,7 @@ function renderPanel(){
  if(name==='confirm'){
   add(line('replace'),row(closeBtn,button(t('start'),()=>fresh(pending.level,pending.mode,pending.seed),'','confirm')));
  }else if(name==='help'){
-  add(line('aim'),line('rules'),line('how'),line('keys'),closeBtn);
+  add(line('aim'),line('rules'),line('how'),el('p','B · '+t('bunt')+' — '+t('buntTip')),line('keys'),closeBtn);
  }else if(name==='pause'){
   add(closeBtn,row(retry,shuffle),button(t('help'),()=>open('help')),button(t('clubs'),()=>open('clubs')));
  }else if(name==='clubs'){

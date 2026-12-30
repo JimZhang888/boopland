@@ -36,7 +36,7 @@
     validTrace: (x) =>
       x === null ||
       (Array.isArray(x) &&
-        x.length === 2 &&
+        (x.length === 2 || (x.length === 3 && Number.isInteger(x[2]) && x[2] >= 100 && x[2] <= 1150)) &&
         Number.isSafeInteger(x[0]) &&
         typeof x[1] === 'boolean'),
   });
@@ -783,6 +783,22 @@
       lift,
     );
   }
+  // Wind continues to act after the paper chute has checked the loaf's speed.
+  function flightX(b, h, wind) {
+    const free = b.x + b.v * h + 0.5 * wind * h * h;
+    if (!b.brake || h <= b.brake) return free;
+    const forward = Math.max(0, b.v + wind * b.brake);
+    return free - 0.68 * forward * (h - b.brake);
+  }
+  function chute(x, y) {
+    group(x, y, () => {
+      line(-27, -37, -15, -10, ink, 1.6);
+      line(27, -37, 15, -10, ink, 1.6);
+      line(0, -38, 0, -12, ink, 1.6);
+      path('M-34 -34 C-28 -74 28 -74 34 -34 Q24 -43 13 -34 Q0 -43 -13 -34 Q-24 -43 -34 -34Z', salmon);
+      path('M-13 -34 Q-9 -81 0 -64 Q10 -65 13 -34 Q0 -43 -13 -34Z', cream, ink, 1.4);
+    });
+  }
   function create(lv) {
     const total = 6 + Math.floor(lv / 4),
       target = Math.ceil(total * (tour ? 0.72 : 0.58)),
@@ -861,7 +877,11 @@
       return z < 0 ? Infinity : (358 + Math.sqrt(z)) / 900;
     }
     function release() {
-      if (fire || age < 0.08) return;
+      if (fire) {
+        if (!fire.landed && !fire.brake && fire.t >= 0.1) fire.brake = fire.t;
+        return;
+      }
+      if (age < 0.08) return;
       if (ballast) uses--;
       fire = { x, y: road(x) - 118, v: spd, t: 0 };
       v = spd;
@@ -882,7 +902,7 @@
       if (!b.landed) {
         for (let slot of [...bins].reverse()) {
           const at = timeFor(slot, b.y),
-            xx = b.x + b.v * at + 0.5 * acc() * at * at,
+            xx = flightX(b, at, acc()),
             cx = center(slot, age - b.t + at);
           if (t < at && b.t >= at) {
             if (Math.abs(xx - cx) < slot.w / 2) {
@@ -899,6 +919,7 @@
                 if (tour) score += ballast ? 15 : 80;
               }
               stops[count] = [Math.round(b.x), ballast];
+              if (b.brake) stops[count].push(Math.round(b.brake * 1000));
               hit = true;
               hits++;
               streak++;
@@ -913,9 +934,10 @@
             if (!slot.high) distErr = xx - cx;
           }
         }
-        let [fx, fy] = traj(b.x, b.v, b.y, b.t);
+        const fx = flightX(b, b.t, acc()), fy = traj(b.x, b.v, b.y, b.t)[1];
         if (!b.landed && !hit && (fy >= road(fx) - 9 || b.t > 1.1)) {
           b.landed = age;
+          b.missX = fx;
           streak = 0;
           spark(fx, fy, false);
         }
@@ -976,16 +998,22 @@
           if (lv < 5 || j <= 8 || valid) dot(px, py, j === 13 ? 6 : 3, valid ? pine : '#a87445ac');
         }
       } else if (!fire.landed) {
-        let [xx, yy] = traj(fire.x, fire.v, fire.y, fire.t);
+        const xx = flightX(fire, fire.t, acc()), yy = traj(fire.x, fire.v, fire.y, fire.t)[1];
+        if (fire.brake) chute(xx, yy);
+        else if (Number.isInteger(prior[count]?.[2]) && prior[count][1] === ballast) {
+          const at = prior[count][2] / 1000;
+          const [gx, gy] = traj(fire.x, fire.v, fire.y, at);
+          diamond(gx, gy, 9, green);
+        }
         shadow(xx, road(xx), 21);
-        loaf(xx, yy, 0.86, fire.t * 6);
+        loaf(xx, yy, 0.86, fire.brake ? 0 : fire.t * 6);
       } else if (hit || wrong) {
         let cx = center(fire.slot, age);
         loaf(cx, fire.slot.y - 12, 0.88, 0.1);
         if (!wrong) shine(cx, fire.slot.y - 56);
         else txt(cx, fire.slot.y - 57, '×', 43, red);
       } else {
-        let ux = clamp(fire.x + fire.v * 0.89, 40, 520);
+        let ux = clamp(fire.missX, 40, 520);
         loaf(ux, road(ux) - 13, 0.8, 0.23);
       }
       if (tour) {
@@ -998,11 +1026,15 @@
         el('act2').classList.toggle('held', ballast);
       } else el('act2').disabled = false;
       el('act').toggleAttribute('data-cue', valid);
-      el('act').disabled = !!fire;
+      const airborne = fire && !fire.landed && !fire.brake;
+      put('act', t(airborne ? 'chute' : 'act'));
+      el('act').disabled = !!fire && (!airborne || fire.t < 0.1);
       const tip = wrong
         ? 'wrong'
         : hit
           ? 'hit'
+          : airborne ? 'catchWind'
+          : fire?.brake && !fire.landed ? 'glide'
           : fire?.landed
             ? distErr > 0
               ? 'late'

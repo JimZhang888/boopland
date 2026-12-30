@@ -70,7 +70,11 @@ nav .undo{flex:0 0 22%;font-size:1.5em;line-height:1;padding:4px}
 .track b{position:absolute;top:-7px;bottom:-7px;width:7px;transform:translateX(-50%);background:#573928;border:1px solid white;border-radius:5px}
 .good{color:#3d673d}
 [data-act=ignite],#wheel{touch-action:none;-webkit-touch-callout:none}
-#wheel{position:relative;width:min(100%,99cqh);aspect-ratio:1;cursor:grab;border-radius:50%}
+.rotor{position:relative;width:min(100%,99cqh);aspect-ratio:1}
+#wheel{position:relative;width:100%;aspect-ratio:1;cursor:grab;border-radius:50%}
+.rotor [data-act=scrape]{position:absolute;top:21%;left:50%;translate:-50% -50%;min-height:44px;border-radius:24px;max-width:64%;padding:3px 12px;color:#715638;font-size:14px;white-space:nowrap}
+.rotor [data-act=scrape][aria-pressed=true]{background:#f8dfa6;color:#823e21;border-color:#ad643b}
+#wheel.scraping #needle circle{fill:#3a7193;stroke:#193e56;stroke-width:2}
 #wheel svg{display:block;width:100%}
 .bath{position:absolute;inset:33% 10% 26%;display:grid;align-items:center}
 .bath .fruit{transform:skewX(var(--tilt,0deg))}

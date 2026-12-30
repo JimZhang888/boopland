@@ -66,13 +66,21 @@ const Balance = (() => {
     return clamp(moment/s.k,-26*rad,26*rad);
   }
   function create([pivot,k,riders,q,grip]) {
-    const s = {pivot,k,q,grip,row:riders.map(args=>body(...args)).sort((a,b)=>a.x-b.x),
+    const s = {pivot,k,q:q.slice(),swap:null,grip,row:riders.map(args=>body(...args)).sort((a,b)=>a.x-b.x),
       moves:[],a:0,omega:0,phase:'aim',time:0,peak:0,combo:0,points:0};
     s.a=rest(s);
     return s;
   }
   // Contact follows the order on the rail. Existing cats are only moved
   // as far as required to clear the arriving cat's shoulders.
+  function swap(s,slot){
+    const n=s.moves.length;
+    if(s.phase!=='aim'||![1,2].includes(slot)||n+slot>=s.q.length||
+      s.swap&&(s.swap[0]!==n||s.swap[1]!==slot))return false;
+    [s.q[n],s.q[n+slot]]=[s.q[n+slot],s.q[n]];
+    s.swap=s.swap?null:[n,slot];
+    return true;
+  }
   function plan(s,id,x,dir) {
     const b = body(id,clamp(x,-half+cats[id].w*.25,half-cats[id].w*.25),dir);
     const row = s.row.map(r=>({...r}));
@@ -217,6 +225,6 @@ const Balance = (() => {
   }
   const stars=s=>s.phase!=='won'?0:Math.abs(s.a)>6*rad?1:
     (Math.abs(s.a)<=2*rad && s.peak<=10) ? 3:2;
-  return {dt,rad,half,cats,levels,clamp,create,endless,center,limit,rest,plan,drop,tick,preview,stars};
+  return {swap,dt,rad,half,cats,levels,clamp,create,endless,center,limit,rest,plan,drop,tick,preview,stars};
 })();
 if (typeof module!=='undefined') module.exports=Balance;

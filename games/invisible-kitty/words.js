@@ -1,5 +1,8 @@
 BooplandI18n.register('invisible-kitty', {
   "zh-CN": {
+    "leap": "双爪跳两格，跳过中间一格",
+    "leapBack": "双爪加 ↶，往回跳两格",
+    "leapPair": "两只猫各跳两格，↶ 的往回跳",
     "threeStars": "每一轮都猜对。",
     "statusPrimary": "猜对",
     "statusSecondary": "轮次",
@@ -43,6 +46,9 @@ BooplandI18n.register('invisible-kitty', {
     "pickRed": "再点红爪的下一步"
   },
   "en": {
+    "leap": "Double paw. Skip a spot and move two",
+    "leapBack": "Double paw and ↶. Jump back two",
+    "leapPair": "Both jump two. ↶ jumps back",
     "threeStars": "Guess correctly every round.",
     "statusPrimary": "Correct",
     "statusSecondary": "Round",
@@ -86,6 +92,9 @@ BooplandI18n.register('invisible-kitty', {
     "pickRed": "Now predict red"
   },
   "ja": {
+    "leap": "足跡が2つなら1つ飛ばして2マス",
+    "leapBack": "足跡2つと ↶ で2マス戻る",
+    "leapPair": "どちらも2マス。↶ は後ろへ",
     "threeStars": "全ラウンド正解しよう。",
     "statusPrimary": "正解",
     "statusSecondary": "ラウンド",
@@ -129,6 +138,9 @@ BooplandI18n.register('invisible-kitty', {
     "pickRed": "次は赤の一歩"
   },
   "ko": {
+    "leap": "두 발이면 한 칸 건너 두 칸 점프",
+    "leapBack": "두 발에 ↶ 이면 두 칸 뒤로",
+    "leapPair": "둘 다 두 칸, ↶ 이면 뒤로",
     "threeStars": "모든 라운드에서 맞히세요.",
     "statusPrimary": "정답",
     "statusSecondary": "라운드",
@@ -172,6 +184,9 @@ BooplandI18n.register('invisible-kitty', {
     "pickRed": "이제 빨강의 다음 칸"
   },
   "fr": {
+    "leap": "Deux pattes, saute de deux cases",
+    "leapBack": "Deux pattes et ↶, recule de deux",
+    "leapPair": "Deux cases chacune. ↶ recule",
     "threeStars": "Devine juste à chaque manche.",
     "statusPrimary": "Trouvés",
     "statusSecondary": "Manche",
@@ -215,6 +230,9 @@ BooplandI18n.register('invisible-kitty', {
     "pickRed": "Puis le pas rouge"
   },
   "de": {
+    "leap": "Doppelpfote springt zwei Felder",
+    "leapBack": "Doppelpfote mit ↶ springt zwei zurück",
+    "leapPair": "Beide springen zwei. ↶ zurück",
     "threeStars": "Rate in jeder Runde richtig.",
     "statusPrimary": "Richtig",
     "statusSecondary": "Runde",
@@ -258,6 +276,9 @@ BooplandI18n.register('invisible-kitty', {
     "pickRed": "Jetzt den roten Schritt"
   },
   "es": {
+    "leap": "Dos huellas, salta dos lugares",
+    "leapBack": "Dos huellas y ↶, retrocede dos",
+    "leapPair": "Ambos saltan dos. ↶ retrocede",
     "threeStars": "Acierta en todas las rondas.",
     "statusPrimary": "Aciertos",
     "statusSecondary": "Ronda",
@@ -301,6 +322,9 @@ BooplandI18n.register('invisible-kitty', {
     "pickRed": "Ahora la roja"
   },
   "pt-BR": {
+    "leap": "Patas duplas pulam duas casas",
+    "leapBack": "Duas patas e ↶, volte duas casas",
+    "leapPair": "Ambos pulam duas. ↶ volta",
     "threeStars": "Acerte em todas as rodadas.",
     "statusPrimary": "Acertos",
     "statusSecondary": "Rodada",
@@ -344,6 +368,9 @@ BooplandI18n.register('invisible-kitty', {
     "pickRed": "Depois vermelho"
   },
   "vi": {
+    "leap": "Hai dấu chân nhảy hai ô",
+    "leapBack": "Hai dấu và ↶ thì lùi hai ô",
+    "leapPair": "Cả hai nhảy hai ô, ↶ thì lùi",
     "threeStars": "Đoán đúng ở mọi lượt.",
     "statusPrimary": "Đoán đúng",
     "statusSecondary": "Lượt",
@@ -387,6 +414,9 @@ BooplandI18n.register('invisible-kitty', {
     "pickRed": "Giờ chọn bước tiếp của mèo đỏ"
   },
   "tr": {
+    "leap": "Çift pati iki kare atlar",
+    "leapBack": "Çift pati ve ↶ ile iki geri",
+    "leapPair": "İkisi de iki atlar. ↶ geri",
     "threeStars": "Her turda doğru tahmin et.",
     "statusPrimary": "Doğru",
     "statusSecondary": "Tur",
@@ -430,6 +460,9 @@ BooplandI18n.register('invisible-kitty', {
     "pickRed": "Şimdi kırmızı kedinin adımını seç"
   },
   "id": {
+    "leap": "Dua tapak berarti lompat dua petak",
+    "leapBack": "Dua tapak dan ↶, mundur dua",
+    "leapPair": "Keduanya lompat dua. ↶ mundur",
     "threeStars": "Tebak dengan tepat di setiap ronde.",
     "statusPrimary": "Benar",
     "statusSecondary": "Ronde",
@@ -473,6 +506,9 @@ BooplandI18n.register('invisible-kitty', {
     "pickRed": "Sekarang pilih langkah kucing merah"
   },
   "zh-TW": {
+    "leap": "雙爪跳兩格，跳過中間一格",
+    "leapBack": "雙爪加 ↶，往回跳兩格",
+    "leapPair": "兩隻貓各跳兩格，↶ 的往回跳",
     "threeStars": "每一輪都猜對。",
     "statusPrimary": "猜對",
     "statusSecondary": "輪次",
@@ -516,6 +552,9 @@ BooplandI18n.register('invisible-kitty', {
     "pickRed": "再點紅爪的下一步"
   },
   "ru": {
+    "leap": "Две лапки — прыжок на две клетки",
+    "leapBack": "Две лапки и ↶ — на две назад",
+    "leapPair": "Оба прыгают на две. ↶ назад",
     "threeStars": "Угадай во всех раундах.",
     "statusPrimary": "Угадано",
     "statusSecondary": "Раунд",
@@ -559,6 +598,9 @@ BooplandI18n.register('invisible-kitty', {
     "pickRed": "Теперь укажите шаг красной кошки"
   },
   "it": {
+    "leap": "Doppia zampa, salta due caselle",
+    "leapBack": "Due zampe e ↶, torna indietro di due",
+    "leapPair": "Due caselle a testa. ↶ indietro",
     "threeStars": "Indovina a ogni turno.",
     "statusPrimary": "Indovinati",
     "statusSecondary": "Turno",

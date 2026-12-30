@@ -8,7 +8,7 @@
   const popup = $('popup'), content = $('content');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const t = (key, values) => BooplandI18n.t('soap.'+key, values);
-  const chapter = ['first','rims','water','flowers','pair','master'];
+  const chapter = ['first','rims','water','flowers','pair','master','relay'];
   const arrows = ['up','right','down','left'];
   const key = 'boopland:soap-slide:v1';
   let storage, profile;
@@ -188,6 +188,7 @@
     if(won())return t(path.length===par?'perfect':'win');
     if(dead())return t('dead');
     if(hint>=0)return t('hintMove',{dir:t(arrows[hint]).toLowerCase(),n:distance.get(state)});
+    if(index>=72&&(!history.length||b.raised(b.grid[state&63],history.at(-1)>>>6)))return t('raised');
     if(!b.remaining(state))return t('clear');
     if((state&63)===b.home)return t('early');
     if(history.length) {
@@ -258,6 +259,7 @@
         row.append(symbol(mark),node('span',t(key)));
         content.append(row);
       }
+      content.append(node('p',t('raised'),'small'));
       content.append(node('p',t('starRule'),'small'),action('resume',dismiss,true));
     } else if(type==='levels'){
       $('heading').textContent=t('levels');
@@ -421,6 +423,29 @@
     ctx.lineWidth=s*.57;ctx.strokeStyle=highlight?'#c7771f':'#528371';ctx.stroke();
     ctx.restore();
   }
+  function pad(x,y,raised){
+    ctx.save();ctx.translate(x,y);ctx.scale(cell,cell);
+    ctx.lineJoin=ctx.lineCap='round';
+    ctx.strokeStyle=raised?'#8c4225':'#417492';
+    ctx.lineWidth=.031;
+    ctx.fillStyle=raised?'#f2a84c':'#bbdbe8';
+    const path=()=>{
+      ctx.beginPath();ctx.roundRect(-.405,-.375,.81,.75,.18);
+      ctx.fill();ctx.stroke();
+    };
+    if(raised){ctx.translate(0,.045);path();ctx.translate(0,-.105)}
+    else ctx.setLineDash([.075,.051]);
+    path();ctx.setLineDash([]);
+    ctx.strokeStyle=raised?'#803819':'#356986';
+    ctx.lineWidth=.083;
+    for(const a of [-.12,.12]){
+      ctx.beginPath();
+      if(raised){ctx.moveTo(a,-.154);ctx.lineTo(a,.154)}
+      else{ctx.moveTo(a-.07,-.14);ctx.lineTo(a+.055,0);ctx.lineTo(a-.07,.14)}
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
   function paint(time){
     if(!base)return;
     ctx.clearRect(0,0,width,height);
@@ -461,6 +486,7 @@
           sparkle(u-cell*.34,v+cell*.28,cell*.24,35);
         }
       }else if(current==='#')draw(ctx,'wall',u,v,cell);
+      else if(current==='a'||current==='b')pad(u,v,b.raised(current,before));
       else if(current==='+')draw(ctx,'mat',u,v,cell*.98);
       else if(b.dirt[i]&before){
         let mask=dirty;

@@ -116,3 +116,8 @@ dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
   .tool svg { width:28px; }
   .build-tools { gap:4px; }
 }
+#prices #duet { flex:0 0 32px; color:#78451d; background:#f4e3c8; font-weight:700; font-size:16px; }
+#prices #duet[aria-pressed=true] { color:#fff8e6; background:#9b542e; }
+.recipe.paired { background:#f8e6cb; border:1px dashed #915332; box-shadow:inset 3px 0 #b46739; }
+.recipe.paired:before { content:"⇄"; position:absolute; bottom:1px; right:1px; font-size:13px; color:#804826; }
+@media(max-width:500px){#prices #duet{flex-basis:28px}}

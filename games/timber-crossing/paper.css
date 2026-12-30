@@ -64,6 +64,7 @@ h2{margin:0;font:600 22px var(--title);text-align:start}
 #instructions canvas{width:61px;height:45px;flex-shrink:0}
 #keys,#total{font-size:14px;color:var(--ink2);margin:10px 0;line-height:1.5}
 .smallLink{display:flex;text-decoration:underline;text-underline-offset:4px;font-size:14px;font-weight:400}
+#paired{width:100%;margin-bottom:9px;background:#edf0dd;color:var(--green);border:1px solid #cdc6a8}
 #map{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 #map button{padding:0;min-width:0;position:relative;border:1px solid #dcd2b9;background:#fffdf5;font:600 18px var(--title)}
 #map button[data-solved]{background:#e4ecd9;border-color:#bacaaa}

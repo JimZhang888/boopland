@@ -98,7 +98,7 @@ dialog>*{flex-shrink:0}
 .got {color:#a93e35}
 #key{font-size:22px;color:#a46416;font-style:normal}
 .floor {grid-area:floor;display:flex;align-items:center;justify-content:center;position:relative;min-width:0;min-height:0}
-#grid {cursor:pointer;border-radius:9px 6px 11px 6px;outline:2px solid #a8865c;outline-offset:1px;box-shadow:0 4px 3px #694b2a33}
+#grid {touch-action:none;cursor:pointer;border-radius:9px 6px 11px 6px;outline:2px solid #a8865c;outline-offset:1px;box-shadow:0 4px 3px #694b2a33}
 #grid:focus-visible {outline:3px solid #6f8057}
 .floor:after{content:'';position:absolute;inset:0;pointer-events:none;background:url("../../assets/game-grain.svg");opacity:.6}
 .cue {grid-area:cue;display:flex;gap:10px;align-items:center;justify-content:center;font-size:15px;line-height:1.5;color:#354f3b}

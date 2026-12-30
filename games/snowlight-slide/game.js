@@ -4,6 +4,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let save={version:1,current:'c:0',sessions:{},records:{}},storageNote='',level,board,state,history=[],session,id,hinted=null,lastTrace=[],animToken=0,animFrame=0,winTimer=0,dialogKind='',book=0,onlyMissing=false,lastFocus=null;
 function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
 function getLevel(key){
+ if(/^o:(0|[1-9]\d?)$/.test(key))return E.ordered(DATA.levels,Number(key.slice(2)));
  if(/^c:(\d+)$/.test(key)){const i=Number(key.slice(2));return i>=0&&i<72?DATA.levels[i]:null;}
  if(/^d:\d{4}-\d{2}-\d{2}$/.test(key)){const d=key.slice(2),ms=Date.parse(d+'T12:00:00Z');if(!Number.isFinite(ms)||new Date(ms).toISOString().slice(0,10)!==d)return null;return DATA.daily[Math.floor(ms/86400000)%DATA.daily.length];}
  return null;
@@ -27,7 +28,7 @@ try{
  if(raw){const data=JSON.parse(raw);if(data?.version!==1||!getLevel(data.current)||!data.sessions||!data.records||Array.isArray(data.sessions)||Array.isArray(data.records))throw Error('save');
   for(const [k,v] of Object.entries(data.sessions)){const l=getLevel(k);if(!l||!validSession(v,l))throw Error('session');}
   for(const [k,v] of Object.entries(data.records)){const l=getLevel(k);if(!l||!validSession(v,l)||!E.won(E.prepare(l),E.replay(E.prepare(l),v.actions).s))throw Error('record');}
-  if(Object.keys(data.sessions).length>180||Object.keys(data.records).length>180)throw Error('size');save=data;
+  if([data.sessions,data.records].some(entries=>Object.keys(entries).filter(k=>!k.startsWith('o:')).length>180))throw Error('size');save=data;
  }else save={version:1,current:'c:0',sessions:{},records:{}};
 }catch(e){storageNote=e instanceof SyntaxError||e.message==='save'||e.message==='session'||e.message==='record'||e.message==='size'?'corrupt':'storage';}
 }
@@ -69,7 +70,7 @@ function drawGarden(){
  }
  level.seeds.forEach((p,i)=>{
   const {x,y}=point(p);
-  seeds+=`<g id="seed-${i}" data-seed="${i}">${A.piece('seed',x,y,c)}</g>`;
+  seeds+=`<g id="seed-${i}" data-seed="${i}">${A.piece('seed',x,y,c)}${level.ordered?`<g transform="translate(${x-c*.24} ${y-c*.25})"><circle class="tag" r="${c*.19}" stroke="#fffced" stroke-width="2" fill="#345770"/><text text-anchor="middle" fill="#fff" y="${c*.085}" font-weight="700" font-size="${c*.26}">${i+1}</text></g>`:''}</g>`;
  });
  $('board').innerHTML=A.defs+A.scenery(level.n)+`
   <g id="trail"></g><g>${terrain}</g><g id="seed-layer">${seeds}</g>
@@ -102,7 +103,7 @@ function pathSvg(from,path,cls='preview'){
 function preview(d){const next=E.slide(board,state,d);$('preview').innerHTML=next.changed?pathSvg(state.p,next.path):'';}
 function clearPreview(){if(hinted)preview(hinted.dir);else $('preview').innerHTML='';}
 function say(k,v){$('status').textContent=t(k,v);$('status').dataset.message=k;}
-function defaultStatus(){if(E.won(board,state))say('win');else if(state.mask===board.full)say('goHome');else say('tip'+level.chapter);}
+function defaultStatus(){if(E.won(board,state))say('win');else if(state.mask===board.full)say('goHome');else if(level.ordered)say('seek',{n:Math.log2(state.mask+1)+1});else say('tip'+level.chapter);}
 function showCollection(mask,animate=false){
  let count=0;
  level.seeds.forEach((_,i)=>{
@@ -111,6 +112,7 @@ function showCollection(mask,animate=false){
   if(!animate || !collected)seed.classList.remove('gathering');
   else if(!seed.classList.contains('collected'))seed.classList.add('gathering');
   seed.classList.toggle('collected',collected);
+  if(level.ordered)seed.querySelector('.tag').setAttribute('fill',mask===(1<<i)-1?'#ba532b':'#345770');
  });
  $('seeds').textContent=count+' / '+level.seeds.length;
  $('board').classList.toggle('all-collected',mask===board.full);
@@ -118,7 +120,7 @@ function showCollection(mask,animate=false){
 function refresh(visibleMask=state.mask){
  showCollection(visibleMask);
  $('moves').textContent=session.actions.length;$('par').textContent=level.par;
- $('chapter-name').textContent=t('book'+level.chapter);$('page-number').textContent=id.startsWith('c:')?t('page',{n:Number(id.slice(2))+1}):t('daily');
+ $('chapter-name').textContent=level.ordered?t('ordered'):t('book'+level.chapter);$('page-number').textContent=!id.startsWith('d:')?t('page',{n:Number(id.slice(2))+1}):t('daily');
  $('board').dataset.position=state.p;$('board').dataset.mask=state.mask;$('board').dataset.level=id;
  $('undo').disabled=!history.length;$('hint').disabled=E.won(board,state);$('hint').querySelector('span').textContent=t(hinted?'follow':'hint');
  const moves=E.won(board,state)?[]:E.DIRS.map((_,d)=>({...E.slide(board,state,d),d})).filter(m=>m.changed);
@@ -149,13 +151,12 @@ function animate(from,next,dir){
   // A long slide can cross several seeds between two animation frames.
   let mask=visibleMask;
   while(passed<Math.round(k)){
-   const seed=level.seeds.indexOf(steps[++passed].p);
-   if(seed>=0)mask|=1<<seed;
+   mask=E.gather(level,mask,steps[++passed].p);
   }
   if(mask!==visibleMask){
    visibleMask=mask;
    showCollection(mask,true);
-   if(mask===board.full&&$('status').dataset.message.startsWith('tip'))defaultStatus();
+   if(mask===board.full&&($('status').dataset.message.startsWith('tip')||level.ordered))defaultStatus();
   }
   if(f<1)animFrame=requestAnimationFrame(frame);
   else{
@@ -177,7 +178,7 @@ function move(d){
  $('trail').innerHTML=pathSvg(from.p,lastTrace,'track');
  if(E.won(board,state)){recordWin();say('win');}
  else if(state.p===level.home)say('homeEarly',{n:level.seeds.length-state.mask.toString(2).replace(/0/g,'').length});
- else if(visibleMask!==state.mask&&state.mask===board.full)say('tip'+level.chapter);
+ else if(!level.ordered&&visibleMask!==state.mask&&state.mask===board.full)say('tip'+level.chapter);
  else defaultStatus();
  persist();animate(from,next,d);
 }
@@ -196,19 +197,22 @@ function show(kind,title,html,buttons=[]){
 }
 function help(){show('help','help',`<p>${t('goal')}</p>`+[['glide','ruleSlide'],['snow','ruleSnow'],['cave','ruleCave']].map(([art,k])=>`<div class="help-row"><svg viewBox="0 0 80 90" aria-hidden="true">${A.use(art,0,0,80,90)}</svg><p>${t(k)}</p></div>`).join('')+`<p>${t('ruleHint')}</p><p>${t('medals')}</p><p>${t('ruleSave')}</p><p class="quiet">${t('keys')}</p>`,[['play',closeDialog,true]]);}
 function restart(){show('restart','restart',`<p>${t('restartAsk')}</p>`,[['cancel',closeDialog,false],['restart',()=>{closeDialog();load(id,true);},true,'confirm-restart']]);}
-function journey(chapter=level.chapter){readBook();
- book=chapter;const total=Object.keys(save.records).filter(k=>k.startsWith('c:')).length;
+let orderedBook=false;
+function journey(chapter=level.chapter,ordered=id.startsWith('o:')){readBook();
+ orderedBook=ordered;const prefix=ordered?'o:':'c:';
+ book=chapter;const total=Object.keys(save.records).filter(k=>k.startsWith(prefix)).length;
  const tabs=Array.from({length:6},(_,n)=>`<button data-book="${n}" class="${book===n?'active':''}" aria-label="${t('book'+n)}" aria-pressed="${book===n}">${['I','II','III','IV','V','VI'][n]}</button>`).join('');
- const cells=DATA.levels.map((l,i)=>{if(l.chapter!==book)return '';const r=save.records['c:'+i],stars=r?E.stars(r.actions.length,r.hints,l.par):0;if(onlyMissing&&stars===3)return '';return `<button data-level="${i}" class="${id==='c:'+i?'current':''}" aria-label="${i+1} · ${stars}/3"><span>${String(i+1).padStart(2,'0')}</span><small>${'✦'.repeat(stars)+'·'.repeat(3-stars)}</small></button>`;}).join('');
- show('journey','journey',`<div class="journey-top"><span>${t('progress',{n:total})}</span><button id="daily">${t('daily')}</button></div><div class="chapter-tabs">${tabs}</div><div class="book-name">${t('book'+book)}</div><div class="level-grid">${cells||`<p class="empty">${t('allDone')}</p>`}</div><label class="filter-label"><input id="only-missing" type="checkbox" ${onlyMissing?'checked':''}>${t('unfinished')}</label><p class="quiet">${t('dailyNote')}</p>`);
- $('dialog-body').querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{const key='c:'+b.dataset.level;closeDialog();load(key);});
- $('dialog-body').querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>journey(Number(b.dataset.book)));
- $('only-missing').onchange=e=>{onlyMissing=e.target.checked;journey(book);};$('daily').onclick=()=>{closeDialog();load('d:'+today());};
+ const cells=DATA.levels.map((l,i)=>{if(l.chapter!==book)return '';if(ordered)l=E.ordered(DATA.levels,i);const r=save.records[prefix+i],stars=r?E.stars(r.actions.length,r.hints,l.par):0;if(onlyMissing&&stars===3)return '';return `<button data-level="${i}" class="${id===prefix+i?'current':''}" aria-label="${i+1} · ${stars}/3"><span>${String(i+1).padStart(2,'0')}</span><small>${'✦'.repeat(stars)+'·'.repeat(3-stars)}</small></button>`;}).join('');
+ show('journey','journey',`<div class="journey-top"><span>${t('progress',{n:total})}</span><button id="daily">${t('daily')}</button></div><button id="ordered" aria-pressed="${ordered}">${t('ordered')} ${ordered?'✓':'○'}</button><div class="chapter-tabs">${tabs}</div><div class="book-name">${t('book'+book)}</div><div class="level-grid">${cells||`<p class="empty">${t('allDone')}</p>`}</div><label class="filter-label"><input id="only-missing" type="checkbox" ${onlyMissing?'checked':''}>${t('unfinished')}</label><p class="quiet">${t('dailyNote')}</p>`);
+ $('dialog-body').querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{const key=prefix+b.dataset.level;closeDialog();load(key);});
+ $('ordered').onclick=()=>journey(book,!ordered);
+ $('dialog-body').querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>journey(Number(b.dataset.book),ordered));
+ $('only-missing').onchange=e=>{onlyMissing=e.target.checked;journey(book,orderedBook);};$('daily').onclick=()=>{closeDialog();load('d:'+today());};
 }
 function win(){
  if(!E.won(board,state))return;const stars=E.stars(session.actions.length,session.hints,level.par),campaign=id.startsWith('c:'),all=campaign&&DATA.levels.every((_,i)=>save.records['c:'+i]),bookDone=campaign&&DATA.levels.every((l,i)=>l.chapter!==level.chapter||save.records['c:'+i]);
  const winArt=`<svg class="win-art" viewBox="0 0 320 136" aria-hidden="true">${A.vignette(true)}</svg>`;
- const buttons=[['view',closeDialog,false,'view-board'],[id.startsWith('d:')?'journey':Number(id.slice(2))===71?'journey':'next',()=>{const current=id;closeDialog();if(current.startsWith('d:')||Number(current.slice(2))===71)journey();else load('c:'+(Number(current.slice(2))+1));},true,'next']];
+ const buttons=[['view',closeDialog,false,'view-board'],[id.startsWith('d:')?'journey':Number(id.slice(2))===71?'journey':'next',()=>{const current=id;closeDialog();if(current.startsWith('d:')||Number(current.slice(2))===71)journey();else load(current.slice(0,2)+(Number(current.slice(2))+1));},true,'next']];
  show('win',all?'allWin':'win',winArt+`<div class="win-copy"><div class="win-stars" aria-label="${stars} / 3">${[1,2,3].map(n=>`<img src="assets/winter/star.webp" alt="" class="${n>stars?'unearned':''}">`).join('')}</div><p class="win-number">${t('winLine',{moves:session.actions.length,par:level.par})}</p>${bookDone?`<p>${t('bookDone')}</p>`:''}<p class="quiet">${t('medals')}</p><button id="win-replay">${t('replay')}</button></div>`,buttons);
  $('win-replay').onclick=()=>{closeDialog();load(id,true);};
 }
@@ -239,7 +243,7 @@ window.addEventListener('keydown',e=>{
  if(d!==undefined){e.preventDefault();if(!e.repeat)move(d);return;}
  if(e.repeat)return;const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();undo();}if(k==='h'){e.preventDefault();hint();}if(k==='r'){e.preventDefault();restart();}
 });
-window.addEventListener('boopland:languagechange',()=>{refresh();if(hinted)say('hintLine',{dir:t(dirKeys[hinted.dir]),n:hinted.remaining});else defaultStatus();if(dialogKind==='help')help();if(dialogKind==='journey')journey(book);if(dialogKind==='win')win();if(dialogKind==='restart')restart();});
+window.addEventListener('boopland:languagechange',()=>{refresh();if(hinted)say('hintLine',{dir:t(dirKeys[hinted.dir]),n:hinted.remaining});else defaultStatus();if(dialogKind==='help')help();if(dialogKind==='journey')journey(book,orderedBook);if(dialogKind==='win')win();if(dialogKind==='restart')restart();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAnimation();const q=point(state.p);penguinAt(q.x,q.y);}else if(E.won(board,state)&&!$('dialog').open)win();});
 document.querySelector('.vignette').innerHTML=A.vignette();
 load(window.BooplandFeed ? 'c:' + window.BooplandFeed.pick(DATA.levels.length) : save.current,false,true);if(session.actions.length&&!E.won(board,state))say('restored');if(E.won(board,state))winTimer=setTimeout(win,150);

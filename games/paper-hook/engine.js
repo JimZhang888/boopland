@@ -59,7 +59,7 @@
     const index = clamp(Math.floor(Number(level) || 0), 0, LEVELS.length - 1);
     return {
       level: index, status: 'ready', x: 100, y: 430, vx: 205, vy: -150,
-      time: 0, rope: null, holding: false, released: -1, collected: [], events: [],
+      time: 0, rope: null, reel: 0, holding: false, released: -1, collected: [], events: [],
       trail: [], progress: 0, hooks: 0, bounces: 0, death: '', rotation: 0
     };
   }
@@ -79,12 +79,14 @@
     const a = candidate(s);
     if (!a) return;
     s.rope = { id: a.id, x: a.x, y: a.y, length: Math.hypot(s.x - a.x, s.y - a.y) };
+    s.rope.initial = s.rope.length;
     s.hooks++;
     s.events.push({ type: 'hook', x: a.x, y: a.y });
   }
   function hold(s, value) {
     if (s.status !== 'playing') return;
     s.holding = !!value;
+    if (!s.holding) s.reel = 0;
     if (value) attach(s);
     else if (s.rope) {
       s.released = s.rope.id;
@@ -92,7 +94,10 @@
       s.events.push({ type: 'release', x: s.x, y: s.y });
     }
   }
-  function stopInput(s) { s.holding = false; }
+  function reel(s, value) {
+    s.reel = s.status === 'playing' && s.holding && Number.isFinite(value) ? clamp(value, -1, 1) : 0;
+  }
+  function stopInput(s) { s.holding = false; s.reel = 0; }
   function pause(s) { if (s.status === 'playing') { stopInput(s); s.status = 'paused'; } }
   function resume(s) { if (s.status === 'paused') s.status = 'playing'; }
   function hazardPosition(h, time) { return { x: h.x, y: h.y + Math.sin(time * 1.6 + h.phase) * h.travel }; }
@@ -111,6 +116,19 @@
     if (s.rope) {
       const dx = s.x - s.rope.x, dy = s.y - s.rope.y;
       const len = Math.hypot(dx, dy) || 1;
+      if (s.reel) {
+        const { initial, length } = s.rope;
+        const min = Math.min(initial, Math.max(92, initial - 110));
+        const max = Math.min(REACH, initial + 88);
+        s.rope.length = clamp(length + s.reel * 185 * dt, min, max);
+        // Pulling in a taut line transfers work to the tangential motion.
+        if (len >= length - 1 && s.rope.length < length) {
+          const tangent = (s.vx * dy - s.vy * dx) / len;
+          const gain = tangent * (length / s.rope.length - 1) * .64;
+          s.vx += gain * dy / len;
+          s.vy -= gain * dx / len;
+        }
+      }
       // A gentle clockwise push keeps a one-button pendulum lively.
       s.vx += dy / len * 115 * dt;
       s.vy -= dx / len * 115 * dt;
@@ -169,5 +187,5 @@
     progress.stars[s.level] = Math.max(progress.stars[s.level], s.collected.length);
     progress.times[s.level] = Math.min(progress.times[s.level] || Infinity, s.time);
   }
-  return { expertCourse, HEIGHT, STEP, REACH, RADIUS, LEVELS, create, start, candidate, hold, stopInput, pause, resume, step, hazardPosition, readProgress, record };
+  return { expertCourse, HEIGHT, STEP, REACH, RADIUS, LEVELS, create, start, candidate, hold, reel, stopInput, pause, resume, step, hazardPosition, readProgress, record };
 });

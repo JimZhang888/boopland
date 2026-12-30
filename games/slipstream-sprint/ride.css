@@ -49,6 +49,7 @@ canvas{width:100%;height:100%;display:block;min-height:0;min-width:0}
 .tile.main,.tile.push{background:#527855;color:#fffae9;border-color:#37583e;box-shadow:0 3px #34523b,inset 0 0 0 3px #ffffff20}
 .tile.push{color:#542f1d;background:#f6a24f;border-color:#ac5928;box-shadow:0 3px #ac5928,inset 0 0 0 3px #fff5d645;touch-action:none}
 .tile.push.lit{background:#f18035;transform:translateY(2px);box-shadow:0 1px #8f491a}
+.tile.push.sling {background:#ffdc5d!important;outline:3px solid #b4671d;outline-offset:1px}
 .tile.push.lost{background:#d5c8ae;box-shadow:0 2px #a89b7d;border-color:#a89b7d}
 #go,#boost{flex:2.35;font-size:clamp(19px,2.9vh,26px)}
 #tour{flex:1.75;color:#72552e}

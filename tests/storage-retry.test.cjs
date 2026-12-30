@@ -42,7 +42,7 @@ for (const [n, file, next, state] of [
   [301, 'game.js', 'let run,', { book: { index: 5 } }],
   [303, 'shop.js', 'let run,', { state: { level: 3 } }],
   [323, 'game.js', 'let g,', { current: 2, rounds: [], series: [], inSeries: false, wins: 2, perfect: 1 }],
-  [329, 'game.js', 'function listen()', { data: { runs: [] }, idx: 5, path: '001' }],
+  [329, 'game.js', 'function listen()', { data: { runs: [], iceRuns: [] }, idx: 5, path: '001' }],
 ]) {
   test((title(n) || n) + ' · 写满后仍可继续游玩，下一次操作重试并撤下失败提示', () => {
     const storage = device(), key = 'game', node = {};
@@ -52,7 +52,9 @@ for (const [n, file, next, state] of [
       KEY: key, storageKey: key, padKey: key, key, localStorage: storage, tabSave: storage, localProgress: storage,
     });
     const name = n === 243 ? 'persist' : 'save';
-    const code = extract(read(n, file), 'function ' + name + '(', next);
+    const src = read(n, file);
+    const code = (n === 329 ? extract(src, 'const runs=', 'const maps=') : '') +
+      extract(src, 'function ' + name + '(', next);
     const save = vm.runInContext(code + '\n' + name, context);
     const status = () => n === 233 ? !context.readonly : n === 239 ? context.available :
       n === 243 ? context.keep : !context.sessionOnly;
@@ -68,6 +70,14 @@ for (const [n, file, next, state] of [
     if (n === 233) assert.equal(storage.data.get(key), storage.data.get(key + '.copy'));
     if (n === 239) assert.equal(context.notice, null);
     if (n === 243) assert.notEqual(node.textContent, 'temp');
+    if (n === 329) {
+      context.data.ice = true;
+      context.path = '303';
+      save();
+      const saved = JSON.parse(storage.data.get(key));
+      assert.equal(saved.runs[5], '001');
+      assert.equal(saved.iceRuns[5], '303');
+    }
   });
 }
 

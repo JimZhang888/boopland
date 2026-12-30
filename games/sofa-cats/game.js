@@ -341,18 +341,51 @@ softPlay((ui) => {
     }
     return { x, y };
   }
+  function spring(x, y) {
+    if (!(y >= 166 && y <= 282 && (x <= 48 || x >= 352))) return 0;
+    return (x < 200 ? 1 : -1) * (115 + (y - 166) * 3.65);
+  }
+  function launchGuide(s, vx) {
+    // Use the same fixed step and drag as the pile solver, up to first contact.
+    const r = radius[s.cur];
+    let x = aim(s, vx > 0 ? 0 : 400).x, y = 52, vy = 0;
+    for (let i = 0; i < 60; i++) {
+      vx *= .985;
+      vy += 1230 / 60;
+      x += vx / 60;
+      y += vy / 60;
+      if (y >= floor - r || s.cats.some(b => Math.hypot(x - b.x, y - b.y) < r + radius[b.k])) break;
+      if (i % 2 === 0) oval(x, y, 3, 3, '#b85931', '#fffbdb');
+    }
+    oval(x, Math.min(y, floor - r), r, r, '#ffe7b96b', '#b85931', 2);
+  }
   function draw(s) {
     sofa(s);
     if (!s.victory) {
       line(30, 108, 370, 108, '#c88169aa', 1.6, [6, 6]);
       for (let x of [23, 377]) oval(x, 108, 3, 3, '#c88169');
       if ((!s.live || (s.live >= 0.45 && !s.cats.some((b) => b.y - radius[b.k] < 108))) && !s.end) {
+        const vx = spring(ui.aim?.x, ui.aim?.y);
+        for (const x of [24, 376]) {
+          const d = x < 200 ? 1 : -1;
+          rect(x - 20, 166, 40, 116, 18, vx * d > 0 ? '#ffdb91' : '#fff0cfec', '#c48a53', 1.4);
+          for (let i = 0; i < 3; i++) {
+            const y = 186 + 36 * i, w = 6 + i * 2;
+            line(x - d * w, y - 7, x + d * w, y + 7, '#a34f2d', 3);
+            line(x + d * w, y + 7, x + d * w, y - 4, '#a34f2d', 3);
+            line(x + d * w, y + 7, x - d * (12 - w), y + 7, '#a34f2d', 3);
+          }
+          if (vx * d > 0) oval(x + d * 18, ui.aim.y, 5, 5, '#b85931', '#fffbdb');
+        }
         let { x, y } = aim(s, ui.aim?.x ?? s.gap ?? 174),
           r = radius[s.cur];
         const suggest = !!s.gap && !ui.aim;
-        line(x, 60 + r, x, y, suggest ? '#407658' : '#b28a59', 2, [3, 8]);
-        oval(x, y, r, r, suggest ? '#feffce81' : '#fff6cf4d', suggest ? '#407658' : '#ad905d99', suggest ? 2.6 : 1.4);
-        if (suggest) path('M' + (x - 8) + ' ' + (y - 3) + 'l8 8 8 -8', null, '#407658', 3.4);
+        if (vx) launchGuide(s, vx);
+        else {
+          line(x, 60 + r, x, y, suggest ? '#407658' : '#b28a59', 2, [3, 8]);
+          oval(x, y, r, r, suggest ? '#feffce81' : '#fff6cf4d', suggest ? '#407658' : '#ad905d99', suggest ? 2.6 : 1.4);
+          if (suggest) path('M' + (x - 8) + ' ' + (y - 3) + 'l8 8 8 -8', null, '#407658', 3.4);
+        }
         cat(x, 52 + Math.sin(ui.time * 2) * 2, s.cur, r, 0.06 * Math.sin(ui.time * 2), 0.97);
       }
     }
@@ -389,9 +422,12 @@ softPlay((ui) => {
     draw,
     step,
     active: (s) => s.live > 0,
-    tap(s, x) {
+    preview: (s, p) => spring(p.x, p.y) ? t('arc') : '',
+    tap(s, x, y) {
       if ((s.live && s.live < 0.45) || s.victory || s.cats.some((b) => b.y - radius[b.k] < 108)) return;
-      s.cats.push(make(aim(s, x).x, 52, s.cur));
+      const drop = make(aim(s, x).x, 52, s.cur);
+      drop.vx = spring(x, y);
+      s.cats.push(drop);
       s.gap = null;
       s.beforeStretch = null;
       s.live = 0.001;
@@ -415,7 +451,7 @@ softPlay((ui) => {
     hud: (s) => [
       s.end ? String(s.turn) : t('next'),
       s.end ? 5 : s.next,
-      t(s.energy === 4 && s.turn > 0 ? 'ready' : 'hint'),
+      t(s.turn % 3 === 0 ? 'bank' : s.energy === 4 ? 'ready' : 'hint'),
       t('stretch') + ' ' + s.energy + '/4',
       !!s.live || s.energy < 4
     ],

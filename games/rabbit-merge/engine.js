@@ -69,14 +69,36 @@
     return { x: target, y, contact, blocked, match: !blocked && contact?.level === game.current };
   }
 
-  function drop(game, x) {
+  const tilt = value => Number.isFinite(value) ? clamp(value, -340,340) : 0;
+
+  // Match the physics integrator until first contact with the current pile.
+  // No mutation or random draws here. Rolling bodies can still move after release.
+  function trajectory(game,x,velocity) {
+    const vertical=landing(game,x);
+    if (!tilt(velocity) || vertical.blocked) return vertical;
+    const {rx,ry}=HEADS[game.current], path=[];
+    const obstacles=game.rabbits.concat(routes.baskets[game.route.basket]);
+    const r={x:vertical.x,y:SPAWN_Y,vx:tilt(velocity),vy:45,rx,ry,mass:1,loadImpulse:0};
+    for(let i=0;i<120;i++){
+      r.vy=Math.min(1320,r.vy+GRAVITY*STEP); r.vx*=.999;
+      r.x+=r.vx*STEP; r.y+=r.vy*STEP;
+      constrain(r);
+      const contact=obstacles.find(b=>((r.x-b.x)/(b.rx+rx))**2+((r.y-b.y)/(b.ry+ry))**2<=1);
+      const done=contact||r.y+ry>=FLOOR-.01;
+      if(i%4===0||done)path.push([r.x,r.y]);
+      if(done)return {x:r.x,y:r.y,path,contact,blocked:false,match:contact?.level===game.current};
+    }
+    return vertical;
+  }
+
+  function drop(game, x, velocity=0) {
     if (game.mode !== 'playing' || game.cooldown > 0 || game.finalAt) return null;
     const { x: target, blocked } = landing(game, x);
     if (blocked) {
       game.events.push({ type: 'blocked' });
       return null;
     }
-    const rabbit = makeRabbit(game, game.current, target, SPAWN_Y, { vy: 45 });
+    const rabbit = makeRabbit(game, game.current, target, SPAWN_Y, { vy: 45, vx:tilt(velocity) });
     game.rabbits.push(rabbit);
     if (!game.hit) game.streak = 0;
     game.hit = false;
@@ -243,5 +265,5 @@
   function drainEvents(game) { return game.events.splice(0); }
 
   return { WIDTH, HEIGHT, LEFT, RIGHT, FLOOR, DANGER, SPAWN_Y, RADII, HEADS, DROP_DELAY,
-    DANGER_TIME, createGame, start, drop, aimX, landing, makeRabbit, advance, pause, resume, drainEvents };
+    DANGER_TIME, createGame, start, drop, aimX, landing, trajectory, tilt, makeRabbit, advance, pause, resume, drainEvents };
 });

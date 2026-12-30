@@ -781,6 +781,43 @@
     fillMenu();
     openDialog('new-dialog');
   }
+  let finishIndex=0, trail=[E.finishDeal(0)];
+  function showFinish() {
+    const current=trail.at(-1), won=current.ends.every(x=>x===13);
+    const face=card=>{
+      const span=document.createElement('span');
+      span.textContent=rankText(card)+symbols[E.suit(card)];
+      if(E.red(card))span.className='red';
+      span.title=cardName(card);
+      return span;
+    };
+    const meter=$('finish-page');
+    meter.textContent=(finishIndex+1)+' / '+E.finishes.length+(won?' ✓':'');
+    $('finish-homes').replaceChildren(...current.ends.map((n,i)=>face(i*13+n-1)));
+    $('finish-tray').replaceChildren(current.tray==null?'…':face(current.tray));
+    const columns=current.piles.map((a,i)=>{
+      const b=document.createElement('button');
+      b.dataset.pile=i;
+      b.append(...a.map(face));
+      b.disabled=!E.finishMove(current,i);
+      b.onclick=()=>{trail.push(E.finishMove(current,i));showFinish()};
+      return b;
+    });
+    $('finish-piles').replaceChildren(...columns);
+    $('finish-back').disabled=trail.length===1;
+    $('finish-back').classList.toggle('primary',!won&&columns.every(b=>b.disabled));
+    $('finish-prev').disabled=finishIndex===0;
+    $('finish-next').classList.toggle('primary',won);
+  }
+  function chooseFinish(i) {
+    finishIndex=i%E.finishes.length;
+    trail=[E.finishDeal(finishIndex)];
+    showFinish();
+  }
+  $('finish-link').onclick=()=>{showFinish();openDialog('finish-dialog')};
+  $('finish-back').onclick=()=>{if(trail.length>1)trail.pop();showFinish()};
+  $('finish-next').onclick=()=>chooseFinish(finishIndex+1);
+  $('finish-prev').onclick=()=>chooseFinish(finishIndex-1);
   function fillMenu() {
     const d=chosen(), day=G.day();
     $('deal-id').textContent=detail();
@@ -976,6 +1013,7 @@
     else if(selected) showMessage('selection',{card:cardName(E.sourceCards(state(),selected)[0])});
     else if(['moved','drawn'].includes(message.key)) showMessage('ready');
     render();
+    if($('finish-dialog').open) showFinish();
     if($('result-dialog').open) populateResult();
     if($('peek-dialog').open) populatePeek();
     if($('new-dialog').open) fillMenu();

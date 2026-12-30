@@ -14,12 +14,20 @@ window.FetchFlight = (() => {
     const margin = l.bank ? [794,1040] : [405,680];
     return margin.map(v=>start+(v-l.wind)/2);
   }
-  function curve(l,x,y) {
+  function curve(l,x,y,spin=0) {
     const [lo,hi] = bounds(l);
     const a = {x:clip(x,lo,hi),y:clip(y,49,163),wind:l.wind,bank:l.bank};
     const h = 268-a.y;
     a.stop = (1+Math.sqrt(1-53/h))/2;
     a.land = (1+Math.sqrt(1+112/h))/2;
+    if (spin===1 || spin===-1) {
+      // Spin acts after the crown. Keep forward travel monotone until the catch
+      // and preserve a real tree contact even for short, low bank shots.
+      const floorWind = -(a.x-start)/(2*(2*a.stop-1)) + 1;
+      const bankWind = l.bank ? (tree+6-start-2*(a.x-start)*a.stop)/(2*a.stop-1)**2 : -Infinity;
+      a.wind = Math.max(floorWind, bankWind, a.wind+66*spin);
+      a.spin = spin;
+    }
     a.end = at(a,a.stop).x;
     a.run = (a.bank?2*tree-a.end:a.end)-start;
     a.time = (1.06 + (h-105)*.0049 + a.run*.00061 + (a.bank?.19:0)) * l.pace;
@@ -81,8 +89,8 @@ window.FetchFlight = (() => {
     if(a.bank)piece(turn,a.stop,a.wind,-1);
     return {u:when,d:Math.sqrt(best)};
   }
-  function plan(l,x,y) {
-    const a=curve(l,x,y);
+  function plan(l,x,y,spin=0) {
+    const a=curve(l,x,y,spin);
     a.hits=l.stars.map(star=>{
       const {u,d}=nearest(a,star);
       return {ok:d<=l.radius, time:a.time*u/a.stop};

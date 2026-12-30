@@ -24,7 +24,7 @@
     if(!shots.every(p=>p && p.view.route===s.route))return null;
     const {route,order,visit,time,drift,focus}=s;
     return {...F.outing(Math.random,false,route),order,visit,time,drift,focus,
-      aim:{x:s.aim.x,y:s.aim.y},focusing:s.focusing===true,shots,film:6-shots.length};
+      aim:{x:s.aim.x,y:s.aim.y},focusing:s.focusing===true,panning:s.panning===true&&s.focusing===true&&focus>=.995&&shots.length<6,shots,film:6-shots.length};
   }
   function load(get,today){
     const data=parse(get(key))||{}, old=array(parse(get(legacy)));

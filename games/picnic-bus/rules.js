@@ -7,17 +7,34 @@ const BusRules = (() => {
     return {bays, lanes, line:Array.from(line, Number), target};
   }
   const start = level => ({pos:level.lanes.map(()=>0), at:0, parked:[], best:0});
+  // One group may board out of order per trip. Move only as many
+  // consecutive riders as have a seat; preserve everyone else's order.
+  function priority(level, state, offset){
+    if(state.line||!Number.isInteger(offset)||offset<1||offset>=6)return null;
+    const line=level.line.slice(),i=state.at+offset,kind=line[i];
+    if(kind===undefined||line[i-1]===kind)return null;
+    const room=state.parked.reduce((n,b)=>n+(b.kind===kind?b.cap-b.used:0),0);
+    let count=0;
+    while(count<room&&offset+count<6&&line[i+count]===kind)count++;
+    if(!count)return null;
+    line.splice(state.at,0,...line.splice(i,count));
+    return {kind,count,line};
+  }
   function move(level, state, lane, events) {
-    const {lanes, line, bays} = level;
+    if(!Number.isInteger(lane))return null;
+    const {lanes,bays}=level,pass=lane<0&&priority(level,state,-lane);
+    const line=pass?.line||state.line||level.line;
     const next = lanes[lane]?.[state.pos[lane]];
-    if (!next || state.parked.length === bays) return null;
+    if (!pass&&(!next||state.parked.length===bays))return null;
     const pos = state.pos.slice(), parked = state.parked.map(b=>({...b}));
     let at = state.at, slot = 0, combo = 0;
     while (parked.some(b=>b.slot===slot)) slot++;
-    pos[lane]++;
-    const bus = {...next, used:0, slot};
-    parked.push(bus);
-    events?.push({type:'arrive', lane, bus:{...bus}});
+    if(!pass){
+      pos[lane]++;
+      const bus = {...next, used:0, slot};
+      parked.push(bus);
+      events?.push({type:'arrive',lane,bus:{...bus}});
+    }
     for (;;) {
       // First arrival has priority, even if a lower numbered bay was freed.
       const i = parked.findIndex(b=>b.kind===line[at]);
@@ -31,14 +48,14 @@ const BusRules = (() => {
         events?.push({type:'go', bus:{...b}, combo});
       }
     }
-    return {pos, parked, at, best:Math.max(state.best,combo)};
+    return {pos,parked,at,best:Math.max(state.best,combo),...(line===level.line?{}:{line})};
   }
   function planner(level) {
     const memo = new Map();
     function solve(s) {
       if (s.at===level.line.length) return {lane:-1, peak:0};
       if (s.parked.length===level.bays) return null;
-      const key = s.pos.join(',')+'|'+s.at+'|'+s.parked.map(b=>b.kind+':'+(b.cap-b.used)).join(',');
+      const key = (s.line?.slice(s.at).join('')||'')+'|'+s.pos.join(',')+'|'+s.at+'|'+s.parked.map(b=>b.kind+':'+(b.cap-b.used)).join(',');
       if (memo.has(key)) return memo.get(key);
       let result=null, most=-1;
       for (let i=0;i<s.pos.length;i++) {
@@ -58,6 +75,6 @@ const BusRules = (() => {
     }
     return solve;
   }
-  return {read,start,move,planner};
+  return {read,start,move,priority,planner};
 })();
 if (typeof module !== 'undefined') module.exports = BusRules;

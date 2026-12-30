@@ -293,5 +293,13 @@
       "three": "Finisci senza suggerimenti, annullamenti o sblocchi per ottenere l’impronta d’oro. Dalla raccolta puoi rigiocare i livelli completati."
     }
   };
+  const extrazip = {
+    zip: "两枚同色线圈可拖到一起|Drag matching loops together|同じ色の輪を重ねよう|같은 색 고리를 겹쳐요|Réunissez deux boucles identiques|Gleiche Schlaufen zusammenziehen|Junta dos lazos iguales|Arraste e una laços iguais|Kéo hai vòng cùng màu vào nhau|Aynı renk halkaları birleştir|Satukan simpul sewarna|兩枚同色線圈可拖到一起|Соедини петли одного цвета|Unisci due asole dello stesso colore",
+    zipRule: "把一枚露出的线圈拖到另一枚同色线圈上，两段直接织入，不占线轴。也可选中线圈按 Shift + Enter。|Drag an exposed loop to a matching exposed loop. They knit together without using a peg. Or focus one and press Shift + Enter.|出ている同色の輪を重ねると糸巻きを使わず編めます。輪を選び Shift + Enter でも可。|드러난 같은 색 고리를 겹치면 실패 없이 바로 짜요. 고리를 고르고 Shift + Enter도 가능해요.|Superposez deux boucles visibles de même couleur pour tricoter sans bobine. Ou sélectionnez-en une et faites Maj + Entrée.|Zwei freie gleichfarbige Schlaufen aufeinander ziehen, um ohne Spule zu stricken. Oder eine wählen und Umschalt + Eingabe drücken.|Junta dos lazos visibles del mismo color para tejer sin carretes. O enfoca uno y pulsa Mayús + Intro.|Una duas alças livres da mesma cor para tricotar sem carretel. Ou selecione uma e pressione Shift + Enter.|Kéo chồng hai vòng lộ ra cùng màu để đan thẳng không cần trục. Hoặc chọn một và nhấn Shift + Enter.|Aynı renkteki açık halkaları birleştirip makarasız ör. Ya da birini seçip Shift + Enter tuşlarına bas.|Tumpuk dua simpul terbuka sewarna untuk merajut tanpa pasak. Atau pilih satu dan tekan Shift + Enter.|把一枚露出的線圈拖到另一枚同色線圈上，兩段直接織入，不佔線軸。也可選中線圈按 Shift + Enter。|Перетащи открытую петлю на другую того же цвета, чтобы вязать без катушек. Или выбери петлю и нажми Shift + Enter.|Trascina un’asola visibile su una libera dello stesso colore per lavorare senza rocchetto. Oppure selezionane una e premi Maiusc + Invio.",
+  };
+  for(const [key,line] of Object.entries(extrazip)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{words[lang][key]=values[i]});
+  }
   BooplandI18n.register('unravel',words);
 })();

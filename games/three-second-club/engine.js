@@ -22,6 +22,9 @@ const Club = (() => {
       outcome:0,why:'',cue:'',flash:0,elapsed:0,duration:[3350,3050,2750,2500,2250][level]};
     const hard=level>=2;
     switch(id){
+      case 20:s.order=shuffle(range(hard?4:3),r);break;
+      case 21:s.x=200-125*side;s.y=282;s.goal=200+125*side;break;
+      case 22:s.goal=200+(v-.5)*50;break;
       case 0:s.x=200-side*69;s.goal=200+side*(60+42*v);break;
       case 1:s.angle=v*6.28;break;
       case 2:s.x=153+94*v;break;
@@ -82,6 +85,16 @@ const Club = (() => {
         if(s.jump!=null&&t-s.jump>=.5)s.jump=null;
         if(Math.abs(s.x-100)<42&&s.y<47)finish(s,false,'bump');
         else if(s.x<40)finish(s,true);break;
+      case 20:s.ready=t>=.38;break;
+      case 21:
+        s.beeY=178+Math.sin(t*9)*46;
+        if(s.held&&s.grip&&Math.hypot(s.x-200,s.y-s.beeY)<54)finish(s,false,'bee');
+        break;
+      case 22:
+        s.x=200+side*148*(1-4*Math.abs(.5-t));
+        s.ready=Math.floor(t*2)===s.n&&Math.abs(s.x-s.goal)<51;
+        if(t>(s.n+1)*.5)finish(s,false,'miss');
+        break;
       case 10:s.x=200-side*125*Math.cos(t*(6.4+s.level*.5));break;
       case 11:
         if(s.held)s.z+=dt*1.58;
@@ -117,6 +130,32 @@ const Club = (() => {
     s.px=x;s.py=y;
     if(!up){s.trace.push([x,y]);if(s.trace.length>14)s.trace.shift()}
     switch(s.id){
+      case 20:if(down){
+        if(!s.ready){ping(s,'wait');break;}
+        const i=centers(s).findIndex(([u,w])=>near(u,w,54));
+        if(i>=0&&s.order[i]>=s.n){
+          if(s.order[i]!==s.n)finish(s,false,'order');
+          else if(++s.n===s.order.length)finish(s,true);
+          else ping(s);
+        }
+      }break;
+      case 21:{
+        if(down)s.grip=near(s.x,s.y,54);
+        if(!s.grip)break;
+        const u=clamp(x,25,375),v=clamp(y,25,335),a=u-s.x,b=v-s.y;
+        // Sweep the whole stroke to reject jumps over the bee on slow screens.
+        const f=clamp(((200-s.x)*a+(s.beeY-s.y)*b)/(a*a+b*b||1),0,1);
+        if(Math.hypot(s.x+f*a-200,s.y+f*b-s.beeY)<54)finish(s,false,'bee');
+        else if(Math.hypot(u-s.goal,v-78)<45)finish(s,true);
+        s.x=u;s.y=v;
+        break;
+      }
+      case 22:if(down){
+        if(s.n===1&&s.t<.5)break;
+        if(!s.ready)finish(s,false,'miss');
+        else if(++s.n===2)finish(s,true);
+        else{s.ready=false;ping(s);}
+      }break;
       case 0:s.x=clamp(x,105,326);break;
       case 1:if(down){
         if(near(s.x,s.y,55))finish(s,true);

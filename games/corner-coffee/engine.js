@@ -206,13 +206,15 @@
       if (!s.orders.length) s.nextArrival = Math.min(s.nextArrival, 1300);
       return expired.length;
     }
-    tick(ms) {
+    tick(ms,flow=1) {
       if (!this.active || !number(ms, 0, 1000)) return [];
       const s = this.shift, events = []; s.elapsed += ms;
       for (const order of s.orders) order.patience = Math.max(0, order.patience - ms * (order.express || order.id === s.selected ? 1 : .65));
       const brewing = this.cupFor(this.machineOrder) || s.cup;
       if (brewing?.extracting) {
-        brewing.extraction = Math.min(100, brewing.extraction + ms / CONFIG.extractionMs * 100);
+        // Flow controls the pump only. Guests and deliveries use wall time.
+        const rate = Number.isFinite(flow) ? Math.min(1.5,Math.max(.5,flow)) : 1;
+        brewing.extraction = Math.min(100, brewing.extraction + ms * rate / CONFIG.extractionMs * 100);
         if (brewing.extraction >= 100) events.push(this.stopExtraction());
       }
       if (s.pair && s.elapsed > s.pair.until) s.pair = null;

@@ -1,5 +1,11 @@
 BooplandI18n.register("bamboo-bites", {
   "zh-CN": {
+    "swing": "关键步",
+    "inspect": "回到这手看看",
+    "challenge": "回流果",
+    "metric": "最多送达",
+    "trialHow": "带金环的水果先沿当前方向送达，再让水流掉头。选水果预览谁会夹走和下一次流向，点出发确认。",
+    "trialTip": "带金环的水果送达后，水流就会反向。",
     "help": "玩法",
     "close": "关闭",
     "again": "重来",
@@ -78,6 +84,12 @@ BooplandI18n.register("bamboo-bites", {
     "newRule": "一盘两颗，必须连续下水。先点的按大箭头走，另一颗按最左边的小箭头走。先照顾口味少的客人。"
   },
   "en": {
+    "swing": "Turning point",
+    "inspect": "Review this turn",
+    "challenge": "Tide fruit",
+    "metric": "Most served",
+    "trialHow": "A gold fruit rides the current, then reverses it. Select to preview the guest and next current, then confirm.",
+    "trialTip": "Gold switches the current after delivery.",
     "help": "How to play",
     "close": "Close",
     "again": "Retry",
@@ -156,6 +168,12 @@ BooplandI18n.register("bamboo-bites", {
     "newRule": "Both fruits travel in succession. The tapped one follows the big arrow. Its mate takes the leftmost small arrow. Watch picky guests."
   },
   "ja": {
+    "swing": "分かれ目の手",
+    "inspect": "この手を見る",
+    "challenge": "逆流の実",
+    "metric": "最大配膳数",
+    "trialHow": "金色の実を届けると流れが反転。実を選んで客と次の向きを確認してから出発。",
+    "trialTip": "金の実が届くと流れが反転。",
     "help": "遊び方",
     "close": "閉じる",
     "again": "やり直す",
@@ -234,6 +252,12 @@ BooplandI18n.register("bamboo-bites", {
     "newRule": "同じ皿は連続。選んだ実は大きい矢印、相方は一番左の小さい矢印へ。好き嫌いの多い客に注意。"
   },
   "ko": {
+    "swing": "갈림길",
+    "inspect": "이 수 보기",
+    "challenge": "역류 열매",
+    "metric": "최대 배달",
+    "trialHow": "금테 과일을 배달하면 물길이 바뀌어요. 손님과 다음 방향을 확인하고 출발하세요.",
+    "trialTip": "금테 과일을 보내면 물길이 바뀌어요.",
     "help": "게임 방법",
     "close": "닫기",
     "again": "다시",
@@ -312,6 +336,12 @@ BooplandI18n.register("bamboo-bites", {
     "newRule": "한 접시를 연속으로 보내요. 고른 과일은 큰 화살표, 나머지는 맨 왼쪽 작은 화살표를 따라요."
   },
   "fr": {
+    "swing": "Coup clé",
+    "inspect": "Revoir ce coup",
+    "challenge": "Reflux",
+    "metric": "Maximum servi",
+    "trialHow": "Le fruit doré inverse le courant après livraison. Choisis pour voir le client et le prochain sens, puis confirme.",
+    "trialTip": "Le fruit doré inverse ensuite le courant.",
     "help": "Règles",
     "close": "Fermer",
     "again": "Rejouer",
@@ -390,6 +420,12 @@ BooplandI18n.register("bamboo-bites", {
     "newRule": "Les deux fruits partent à la suite. Le premier suit la grande flèche et le second la première petite à gauche."
   },
   "de": {
+    "swing": "Wendepunkt",
+    "inspect": "Zug ansehen",
+    "challenge": "Wendefrucht",
+    "metric": "Max. Portionen",
+    "trialHow": "Goldobst kehrt nach der Lieferung den Strom um. Gast und nächste Richtung prüfen, dann bestätigen.",
+    "trialTip": "Goldobst kehrt danach den Strom um.",
     "help": "Anleitung",
     "close": "Schließen",
     "again": "Neustart",
@@ -468,6 +504,12 @@ BooplandI18n.register("bamboo-bites", {
     "newRule": "Beide Früchte reisen nacheinander. Die erste folgt dem großen Pfeil, die andere dem kleinen ganz links."
   },
   "es": {
+    "swing": "Jugada clave",
+    "inspect": "Ver la jugada",
+    "challenge": "Reflujo",
+    "metric": "Máximo servido",
+    "trialHow": "La fruta dorada invierte el agua tras la entrega. Mira el cliente y la próxima dirección antes de confirmar.",
+    "trialTip": "La fruta dorada invierte el agua al llegar.",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "again": "Reiniciar",
@@ -546,6 +588,12 @@ BooplandI18n.register("bamboo-bites", {
     "newRule": "Van seguidas. La elegida va por la flecha grande, la otra por la flecha pequeña de la izquierda."
   },
   "pt-BR": {
+    "swing": "Jogada decisiva",
+    "inspect": "Rever jogada",
+    "challenge": "Refluxo",
+    "metric": "Máx. servido",
+    "trialHow": "A fruta dourada inverte o fluxo após a entrega. Confira o cliente e o próximo sentido antes de confirmar.",
+    "trialTip": "A fruta dourada inverte o fluxo ao chegar.",
     "help": "Como jogar",
     "close": "Fechar",
     "again": "Reiniciar",
@@ -624,6 +672,12 @@ BooplandI18n.register("bamboo-bites", {
     "newRule": "As duas vão seguidas. A escolhida segue a seta grande, a outra segue a primeira pequena à esquerda."
   },
   "vi": {
+    "swing": "Bước ngoặt",
+    "inspect": "Xem lại lượt này",
+    "challenge": "Quả đảo dòng",
+    "metric": "Tối đa",
+    "trialHow": "Quả viền vàng đảo dòng sau khi giao. Chọn để xem khách và hướng tiếp theo rồi xác nhận.",
+    "trialTip": "Quả vàng đến nơi sẽ đảo dòng.",
     "help": "Cách chơi",
     "close": "Đóng",
     "again": "Chơi lại",
@@ -702,6 +756,12 @@ BooplandI18n.register("bamboo-bites", {
     "newRule": "Hai quả trên cùng khay phải thả liền nhau. Quả được chạm đi theo mũi tên lớn, quả kia theo mũi tên nhỏ ngoài cùng bên trái. Ưu tiên khách kén ăn."
   },
   "tr": {
+    "swing": "Kritik hamle",
+    "inspect": "Bu hamleyi incele",
+    "challenge": "Ters akış",
+    "metric": "En çok porsiyon",
+    "trialHow": "Altın meyve ulaştıktan sonra akış döner. Müşteriyi ve sonraki yönü gör, sonra onayla.",
+    "trialTip": "Altın meyve varınca akış döner.",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "again": "Baştan",
@@ -780,6 +840,12 @@ BooplandI18n.register("bamboo-bites", {
     "newRule": "Tepsideki iki meyve peş peşe gider. Dokunduğun büyük oku, diğeri en soldaki küçük oku izler. Önce az çeşit sevenleri düşün."
   },
   "id": {
+    "swing": "Titik balik",
+    "inspect": "Tinjau langkah ini",
+    "challenge": "Arus balik",
+    "metric": "Porsi maks.",
+    "trialHow": "Arus berbalik setelah buah emas tiba. Pilih untuk melihat tamu dan arah berikutnya lalu konfirmasi.",
+    "trialTip": "Arus berbalik setelah buah emas tiba.",
     "help": "Cara bermain",
     "close": "Tutup",
     "again": "Ulang",
@@ -858,6 +924,12 @@ BooplandI18n.register("bamboo-bites", {
     "newRule": "Kedua buah di satu baki meluncur berurutan. Buah yang kamu ketuk mengikuti panah besar, satunya mengikuti panah kecil paling kiri. Dahulukan tamu yang pilih-pilih."
   },
   "zh-TW": {
+    "swing": "關鍵步",
+    "inspect": "回到這手看看",
+    "challenge": "回流果",
+    "metric": "最多送達",
+    "trialHow": "帶金環的水果先送達，再讓水流掉頭。選水果預覽客人和下次流向，點出發確認。",
+    "trialTip": "金環水果送達後，水流反向。",
     "help": "玩法",
     "close": "關閉",
     "again": "重來",
@@ -936,6 +1008,12 @@ BooplandI18n.register("bamboo-bites", {
     "newRule": "一盤兩顆，必須連續下水。先點的按大箭頭走，另一顆按最左邊的小箭頭走。先照顧口味少的客人。"
   },
   "ru": {
+    "swing": "Ключевой ход",
+    "inspect": "Разобрать этот ход",
+    "challenge": "Поворот",
+    "metric": "Макс. порций",
+    "trialHow": "После доставки золотого фрукта течение меняется. Проверь гостя и новое направление, затем подтверди.",
+    "trialTip": "Золотой фрукт разворачивает течение.",
     "help": "Как играть",
     "close": "Закрыть",
     "again": "Заново",
@@ -1014,6 +1092,12 @@ BooplandI18n.register("bamboo-bites", {
     "newRule": "Оба фрукта с подноса плывут подряд. Выбранный следует большой стрелке, второй — крайней левой маленькой. Позаботься сначала о самых привередливых гостях."
   },
   "it": {
+    "swing": "Mossa decisiva",
+    "inspect": "Esamina la mossa",
+    "challenge": "Riflusso",
+    "metric": "Porzioni max.",
+    "trialHow": "La frutta dorata inverte la corrente dopo la consegna. Controlla ospite e prossima direzione, poi conferma.",
+    "trialTip": "Il frutto dorato inverte il flusso all’arrivo.",
     "help": "Come si gioca",
     "close": "Chiudi",
     "again": "Riavvia",

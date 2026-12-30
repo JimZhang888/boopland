@@ -3,6 +3,8 @@
   const keys=['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
   const messages=Object.fromEntries(keys.map(k=>[k,{}]));
   const words={
+    district:'空中索道|Sky cables|空のロープ|하늘 밧줄|Câbles aériens|Seilbahnen|Cables aéreos|Cabos aéreos|Cáp trên cao|Hava halatları|Tali langit|空中索道|Канатная дорога|Funi sospese',
+    cable:'转动小镇，让紫台左右对齐，再点对岸|Turn to line up purple pads horizontally. Tap across.|紫の台を左右にそろえ、向こう岸をタップ|보라색 발판을 가로로 맞추고 건너편을 누르세요|Alignez les plots violets à l’horizontale, puis traversez.|Lila Platten waagerecht ausrichten. Gegenseite antippen.|Alinea las bases moradas en horizontal y toca la otra.|Alinhe os discos roxos na horizontal e toque no outro.|Xoay để hai bệ tím nằm ngang, chạm bệ bên kia.|Mor diskleri yatay hizala, karşı tarafa dokun.|Sejajarkan bantalan ungu mendatar, ketuk sisi seberang.|轉動小鎮，讓紫臺左右對齊，再點對岸|Выровняйте фиолетовые круги по горизонтали и коснитесь второго.|Allinea i dischi viola in orizzontale e tocca l’altro.',
     title:'透视小镇|Parallax Village|遠近の町|원근 마을|Village en perspective|Blickwinkel-Dorf|Villa en perspectiva|Vila em Perspectiva|Thị trấn phối cảnh|Bakış açısı kasabası|Kota Perspektif|透視小鎮|Город перспектив|Città in prospettiva',
     help:'怎么玩|How to play|遊び方|게임 방법|Comment jouer|Spielanleitung|Cómo jugar|Como jogar|Cách chơi|Nasıl oynanır|Cara bermain|怎麼玩|Как играть|Come si gioca',
     pause:'暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausa|Tạm dừng|Duraklat|Jeda|暫停|Пауза|Pausa',

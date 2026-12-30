@@ -100,6 +100,15 @@
     s.today=book(); s.lastGuest=null; s.day++; s.labor=LABOR; s.tier=level(s);
     return 'morning';
   }
+  // Keep one unit from a ripe harvest as compost for a neighbouring bed.
+  // Fertility lasts for a single crop and never stacks with rotation.
+  function canMulch(s,from,to) {
+    if(s.finished||!Number.isInteger(from)||!Number.isInteger(to))return false;
+    const a=s.plots[from],b=s.plots[to];
+    if(!a?.crop||a.left||!b?.open||b.rich)return false;
+    if(Math.abs(from%3-to%3)+Math.abs(Math.floor(from/3)-Math.floor(to/3))!==1)return false;
+    return !b.crop || (b.left>0 && b.count<5 && (!b.last || b.last===b.crop));
+  }
   function act(s,action,id,crop) {
     if (s.finished) return 'invalid';
     if (action==='sleep') return nextDay(s);
@@ -126,11 +135,18 @@
       if (!p?.crop || !p.left || p.watered) return 'invalid';
       p.left*=.6; p.watered=true; s.watered++; return 'watered';
     }
-    if (action==='harvest') {
+    if (action==='harvest' || action==='mulch') {
       if (!p?.crop || p.left) return 'invalid';
-      s.inventory[p.crop]+=p.count; s.harvested++;
+      const mulch=action==='mulch';
+      if (mulch) {
+        if (!canMulch(s,id,crop)) return 'invalid';
+        const bed=s.plots[crop];
+        if (bed.crop) bed.count=Math.min(5,bed.count+(bed.last ? 2 : 1));
+        bed.rich=true;
+      }
+      s.inventory[p.crop]+=p.count-Number(mulch); s.harvested++;
       Object.assign(p,{last:p.crop,rich:false,crop:null,left:0,watered:false,count:0});
-      return 'harvested';
+      return mulch ? 'mulched' : 'harvested';
     }
     if (action==='sell' || action==='sellAll') {
       if (!owns(PRICES,id) || !s.inventory[id]) return 'invalid';
@@ -306,7 +322,7 @@
   }
   const api={CROPS,ANIMALS,MACHINES,PRICES,ORDERS,SEASONS,FAIRS,NIGHT,LABOR,DAYS,GOAL,recoverHome,
     create,level,order,canPay,landCost,act,tick,restore,net,season,weather,special,fair,customers,
-    win,price,planting,batch,ready,full};
+    win,price,planting,batch,ready,full,canMulch};
   if (typeof module!=='undefined' && module.exports) module.exports=api;
   else root.PaperFarm=api;
 })(typeof window!=='undefined' ? window : globalThis);

@@ -318,6 +318,14 @@
     chapters[lang].forEach((v,i)=>dict[(i<4?'chapter':'chapterText')+(i%4)]=v);
     catalog[lang]=dict;
   }
+  const extraaim = {
+    aimPop: "左右拖动纸景调角度（Z / V），再爆开。|Drag across the scene or use Z/V to tilt, then blast.|画面を左右になぞるか Z/V で角度を決めて爆破。|화면을 끌거나 Z/V로 기울인 뒤 터뜨리세요.|Glisse sur la scène ou utilise Z/V, puis explose.|Im Bild ziehen oder Z/V drücken, dann zünden.|Arrastra o usa Z/V para apuntar y detona.|Arraste a cena ou use Z/V para mirar e detone.|Kéo ngang cảnh hoặc dùng Z/V để chỉnh góc rồi nổ.|Sahneyi sürükle veya Z/V ile açı ver ve patlat.|Geser layar atau tekan Z/V untuk membidik, lalu ledakkan.|左右拖動畫面調角度（Z / V），再引爆。|Веди по сцене или жми Z/V, затем взрывай.|Trascina sulla scena o usa Z/V e fai esplodere.",
+    aimHelp: "站在蓬蓬上，在纸景中左右拖动或按 Z / V，把一部分冲力转向侧面。虚线预测不转向时的落点。离开炸弹会取消瞄准。|Stand on a Pop. Drag sideways on the scene or press Z/V to trade height for distance. Dots predict a jump without steering. Walk away to cancel.|ふわりの真上で画面を横になぞるか Z/V。高さを距離に変えます。点線は操作しない場合の軌道で、歩くと解除されます。|기본 폭탄 위에서 옆으로 끌거나 Z/V로 높이를 줄여 더 멀리 날아요. 점선은 조작하지 않을 때의 궤적이에요. 걸으면 취소돼요.|Sur la bombe de base, glisse ou presse Z/V pour aller plus loin et moins haut. Les points prédisent le saut sans correction. Marcher annule la visée.|Auf der ersten Bombe ziehen oder Z/V drücken. Fliege weiter und flacher. Punkte zeigen den Sprung ohne Steuern. Beim Weggehen endet das Zielen.|Sobre la bomba básica, arrastra o pulsa Z/V para ganar distancia a costa de altura. Los puntos suponen que no diriges el vuelo. Al alejarte se cancela.|Na bomba básica, arraste ou use Z/V para trocar altura por alcance. Os pontos mostram o salto sem ajustes. Andar cancela a mira.|Đứng trên bom đầu tiên. Kéo ngang hoặc dùng Z/V để bay xa hơn và thấp hơn. Đường chấm giả định bạn không lái. Đi bộ để hủy.|İlk bombanın üstünde yana sürükle veya Z/V ile daha alçak ve uzak uç. Noktalar yön vermediğindeki yolu gösterir. Yürüyünce iptal olur.|Di atas bom dasar, geser atau tekan Z/V untuk melompat lebih jauh dan rendah. Titik menunjukkan lompatan tanpa kendali. Berjalan untuk batal.|站在蓬蓬上，在紙景中左右拖動或按 Z / V，把一部分衝力轉向側面。虛線預測不轉向時的落點。離開炸彈會取消瞄準。|На обычной бомбе веди вбок или жми Z/V, меняя высоту на дальность. Точки показывают прыжок без управления. Шаг в сторону отменяет прицел.|Sulla bomba base trascina di lato o usa Z/V per volare più lontano e più basso. I punti mostrano il salto senza correzioni. Cammina per annullare.",
+  };
+  for(const [key,line] of Object.entries(extraaim)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{catalog[lang][key]=values[i]});
+  }
   if(typeof module==='object'&&module.exports)module.exports=catalog;
   else {root.PaperBlastLocales=catalog;root.BooplandI18n.register('paperBlast',catalog);}
 })(typeof globalThis!=='undefined'?globalThis:this);

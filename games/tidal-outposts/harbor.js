@@ -112,7 +112,9 @@
   const waveTitle=(w=s.wave)=>tr('wave',{n:w+1,max:T.maps[s.index].waves.length});
   function hint() {
     const t=s.towers[selected],count=s.towers.filter(Boolean).length;
+    if(s.mark)return 'marked';
     if(toast&&performance.now()<expiration)return toast;
+    if(!ready()&&s.enemies.length)return 'mark';
     if(!t&&!wood)return 'fixed';
     if(t?.lock)return 'held';
     if(ready()&&s.index===0&&!s.wave){
@@ -153,6 +155,16 @@
     if(here?.raft&&here.to!==berth&&!here.trip&&!here.oar){command('move');return;}
     toast='';effect(480,.075,.036);update();
   };
+  $('#chart').addEventListener('click',event=>{
+    if(s.phase!=='sail'||event.target.closest('button'))return;
+    const r=stage.getBoundingClientRect();
+    let id=0,nearest=Math.max(22,34*r.width/720);
+    for(const e of s.enemies){
+      const d=Math.hypot(event.clientX-r.left-e.x*r.width/720,event.clientY-r.top-e.y*r.height/552);
+      if(d<nearest){id=e.id;nearest=d;}
+    }
+    if(id||s.mark)command('mark',id);
+  });
   function builds(){
     for(const id of ['raft','stone'])art.icon($('#'+id+' canvas'),id);
     fill($('#guns'),T.guns.map((g,i)=>'<button data-cmd="build" data-type="'+i+'">'+img(i)+'<span>'+tr('g'+i)+shell(g.price)+'</span><small>'+tr('d'+i)+'</small></button>').join(''));
@@ -259,7 +271,7 @@
     const summary='<p>'+name(s.index)+' · '+waveTitle()+'</p>';
     if(mode==='guide'){
       content=row('port',tr('goal'))+'<p>'+tr('place')+' '+tr('pairs')+'</p>'+row('raft',tr('raftHelp'))+row('stone',tr('fixed'))+
-        row(0,tr('economy')+' '+tr('stats'))+row('k',tr('foes'))+'<p>'+tr('push')+'</p><p>'+tr('keys')+'</p>';
+        row(0,tr('economy')+' '+tr('stats'))+row('k',tr('foes')+' '+tr('mark')+' '+tr('marked'))+'<p>'+tr('push')+'</p><p>'+tr('keys')+'</p>';
     }else if(mode==='forecast'){
       content='<p>'+tr('pairs')+'</p>';
       T.maps[s.index].waves.forEach((groups,w)=>{
@@ -327,6 +339,10 @@
       e.preventDefault();
       if(ready()&&e.code==='Space')command('start');else open('pause');
     }else if(/^[123]$/.test(e.key))command('build',Number(e.key)-1);
+    else if(e.code==='KeyF'&&s.enemies.length){
+      const next=s.enemies.findIndex(e=>e.id===s.mark)+1;
+      command('mark',s.enemies[next]?.id||0);
+    }
     else if(e.code==='KeyG')command('gate');
     else if(e.code==='KeyU')command('up');
   });

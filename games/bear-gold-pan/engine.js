@@ -158,7 +158,15 @@
 
   // Input distances are measured in pan radii. Motion loosens the top layer.
   // Only suspended sand can escape. A steady slope carries it over the lip.
-  function wash(state, pieces, distance, arc, radius, reversal, seconds) {
+  function swirl(f, z, angle, radius) {
+    const {inner, outer} = band(z);
+    if (radius < .16 || radius >= outer) f.turn = 0;
+    else if (radius < inner && f.r < inner) f.turn = clamp((f.turn || 0) + angle, -Math.PI, Math.PI);
+    const ready = Math.abs(f.turn) >= Math.PI && radius > inner;
+    if (ready) f.turn = 0;
+    return ready;
+  }
+  function wash(state, pieces, distance, arc, radius, reversal, seconds, whirl = false) {
     const z = state.zone,
       p = state.pans[z];
     const result = { spill: 0, gentle: false, gained: [] };
@@ -174,7 +182,8 @@
       contact * (distance * 4.4 + spin * 1.85 + (reversal ? (z === 1 ? 10 : 4.6) : 0)) * strength;
     p.loose = Math.min(100 - p.clean, 38, p.loose + agitation);
     const rough = clamp((radius - range.rough) * 4);
-    const effort = 1.9 * distance + spin * 0.79 + slope * (distance * 3.2 + seconds * 27);
+    const rinse = whirl && onTarget(p, z, radius);
+    const effort = (rinse ? 13 : 0) + 1.9 * distance + spin * 0.79 + slope * (distance * 3.2 + seconds * 27);
     result.spill = Math.min(p.loose, effort, p.water * 4);
     result.gentle = onTarget(p, z, radius);
     if (result.gentle) p.finesse = Math.min(100, p.finesse + result.spill);
@@ -185,7 +194,7 @@
         distance * 0.38 +
         (result.spill ? seconds * slope * (2.3 + rough * 6) : 0)) *
       [1, 0.93, 2.35, 0.63, 1.18][z];
-    p.water = clamp(p.water - waterCost + (z === 3 ? distance * 0.72 : 0), 0, 100);
+    p.water = clamp(p.water - waterCost * (rinse ? .52 : 1) + (z === 3 ? distance * 0.72 : 0), 0, 100);
     if (p.water < 0.05) p.water = 0;
     result.gained = pieces.filter((f) => f.at > before && f.at <= p.clean);
     // Let the last few grains drain with the current instead of stalling at 99%.
@@ -193,7 +202,7 @@
     return result;
   }
   const api = { random, thresholds, fresh, finds, initial, total, restore, unlocked, wash, clamp,
-    rating, goals, lowWater, band, onTarget };
+    rating, swirl, goals, lowWater, band, onTarget };
   if (typeof module === 'object') module.exports = api;
   else root.Prospect = api;
 })(globalThis);

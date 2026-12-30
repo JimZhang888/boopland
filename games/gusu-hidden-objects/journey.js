@@ -67,7 +67,29 @@ const Journey = (() => {
     }
     return result;
   }
+  // Each find changes the light. Build a valid alternating route before
+  // shuffling the clues. A butterfly can be released one phase in advance.
+  function lantern(page){
+    const {scene, targets, extras}=plan(page-24);
+    const rng=random(page*2317);
+    const route=shuffled(targets, rng);
+    const key=route.find(o=>o.id==='key');
+    if(key)route.unshift(...route.splice(route.indexOf(key),1));
+    if(route[1].cover==='x')route.push(...route.splice(1,1));
+    if(route[0].cover==='t')route[0].cover='b';
+    route[1].cover='t';
+    route.forEach((o,i)=>{o.night=(i%2)^(o.cover==='t'?1:0)});
+    const shift=1+Math.floor(rng()*17);
+    for(const o of [...targets,...extras]){
+      o.slot=(o.slot+shift)%18;
+      [o.x,o.y]=scenes[scene].points[o.slot];
+    }
+    const clues=shuffled(route.slice(1),rng);
+    clues.unshift(route[0]);
+    return {scene,targets:clues,ids:clues.map(o=>o.id),extras};
+  }
   function plan(page,seed=0){
+    if(page>24)return lantern(page);
     if(!page)return {scene:0,ids:GusuDrawing.ids,targets:[],extras:[]};
     const rng=random(page>0?page*737:seed);
     let scene, targets;

@@ -390,6 +390,7 @@ body:has(dialog[open]) .spark,body:has(dialog[open]) .wings { animation-play-sta
 
 .flight { position:fixed; width:56px; height:56px; pointer-events:none; z-index:4; filter:drop-shadow(0 2px 3px #58391c66) }
 .flight svg { width:100%; height:100% }
+#lantern-book { min-height:44px; width:100%; margin:0 0 10px; padding:6px 12px; overflow-wrap:anywhere }
 #time { min-width:44px; justify-content:center }
 @media(max-width:370px) { #time { min-width:44px } }
 

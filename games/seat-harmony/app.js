@@ -16,6 +16,7 @@
     progress.freeChoice = true;
     E.openLevel(progress, levels, window.BooplandFeed.pick(levels.length));
   }
+  let partner=null;
   const level=()=>levels[progress.current], state=()=>progress.state;
   function node(tag, text, className) { const e=document.createElement(tag); if(text!==undefined)e.textContent=text; if(className)e.className=className; return e; }
   function button(text, handler, cls='') { const b=node('button',text,cls); b.addEventListener('click',handler);return b; }
@@ -72,6 +73,15 @@
         b.append(node('span',result.guests[person].happy?'✓':'!','status-dot'));
         b.setAttribute('aria-label',name(person)+', '+seatDescription(s,at)+', '+t(result.guests[person].happy?'satisfied':'needsWork'));
       }else{b.setAttribute('aria-label',t('emptySeat',{n:at+1})+', '+seatDescription(s,at));}
+      if (partner!==null && partner>=0) {
+        b.classList.toggle('partner',person===partner);
+        const mate=E.pairDestination(l,state(),selected,partner,at);
+        if (mate>=0) {
+          b.classList.add('pair-destination');
+          b.append(node('span','↝ '+(mate+1),'pair-tag'));
+          b.setAttribute('aria-label',b.getAttribute('aria-label')+' + '+name(partner)+' → '+(mate+1));
+        }
+      }
       if(person===selected)b.classList.add('is-selected');
       if(activeHint && activeHint.tier>=2 && (activeHint.tier===3?activeHint.seat===at:activeHint.candidates.includes(at)))b.classList.add('hint-seat');
       b.title=seatDescription(s,at);b.dataset.occupant=String(person);b.setAttribute('aria-pressed',String(person>=0&&person===selected));
@@ -102,8 +112,18 @@
     const traits=[p.noisy?t('noisy'):'',p.scented?t('scented'):''].filter(Boolean);
     label.append(node('div',traits.join(' · ')||t('wishes'),'traits'));
     head.append(label);
+    if(status.seated&&result.seated>=2){
+      const pair=button(partner===null?t('pair'):'×',()=>{
+        selected=focused;
+        partner=partner===null?-1:null;
+        activeHint=null;hintTier=0;render();
+        $('pair')?.focus({preventScroll:true});
+      });
+      pair.id='pair';pair.setAttribute('aria-label',t(partner===null?'pair':'close'));head.append(pair);
+    }
     const remove=button(t('remove'),()=>performMove(focused,null));remove.disabled=state().placements[focused]===null;remove.id='return-waiting';head.append(remove);box.append(head);
     const scroll=node('div',undefined,'rule-scroll');
+    if(partner!==null)scroll.append(node('p',partner===-1?t('pairPick'):t('pairPlace',{name:name(partner)}),'hint-note'));
     if(activeHint){const hint=node('p',hintText(),'hint-note');hint.id='hint-note';scroll.append(hint);}
     const list=node('ul',undefined,'wish-list');
     p.rules.forEach((rule,i)=>{
@@ -132,10 +152,17 @@
     $('restart').title=t('starGoal',{n:level().par});
     renderBoard(result);renderRoster(result);renderInspector(result);
   }
-  function clearHint(){hintTier=0;activeHint=null;}
-  function select(person){selected=person;focused=person;clearHint();render();}
+  function clearHint(){partner=null;hintTier=0;activeHint=null;}
+  function pairWith(person){
+    if(person===selected || state().placements[person]==null)return;
+    partner=person;render();
+    if (!level().seats.some((_,i)=>E.pairDestination(level(),state(),selected,partner,i)>=0)) toast(t('pairBlocked'));
+  }
+  function select(person){if(partner===-1)return pairWith(person);selected=person;focused=person;clearHint();render();}
   function performMove(person,to){
-    if(E.move(level(),state(),person,to)){
+    const paired=partner!==null && partner>=0 && person===selected && to!==null;
+    if(paired && E.pairDestination(level(),state(),selected,partner,to)<0){toast(t('pairBlocked'));return;}
+    if(paired?E.shiftPair(level(),state(),person,partner,to):E.move(level(),state(),person,to)){
       focused=person;selected=null;clearHint();
       const won=E.markWin(progress,levels);if(won)PaperTrial.win();persist();render();
       if(to!==null) $('seats').children[to].classList.add('arrived');
@@ -176,7 +203,7 @@
     diagram.dataset.scene=String(level().scene);
     diagram.innerHTML=art.portrait(2)+'<span>→</span><span class="example-seat">'+art.portrait(2)+'<span class="status-dot">✓</span></span>';
     $('modal-body').append(diagram);
-    ['helpIntro','helpControls','helpDistance','helpHazards','helpHints','helpStars','helpSave'].forEach((k,i)=>{
+    ['helpIntro','helpControls','pairHelp','helpDistance','helpHazards','helpHints','helpStars','helpSave'].forEach((k,i)=>{
       const p=node('p',undefined,'guide-text');if(i>0)p.append(node('span',String(i),'guide-number'));p.append(document.createTextNode(t(k)));$('modal-body').append(p);
     });
     $('modal-actions').append(button(t('continue'),closeDialog,'primary'));
@@ -231,6 +258,7 @@
     if (event.detail && dragPointer !== null && (!event.pointerId || event.pointerId === dragPointer || event.pointerType === 'mouse' || event.sourceCapabilities?.firesTouchEvents)) { dragPointer = null; return; }
     const b=event.target.closest('[data-seat]');if(!b)return;
     const seat=Number(b.dataset.seat), person=state().placements.indexOf(seat);
+    if(partner===-1){if(person>=0)pairWith(person);return;}
     if(selected!==null && state().placements[selected]!==seat)performMove(selected,seat);
     else if(person>=0)select(person);
   });
@@ -239,7 +267,10 @@
     let text = t('happy', { n: result.happy, total: level().people.length });
     if (target && drag) {
       const preview = { placements: state().placements.slice(), history: [], moves: 0 };
-      if (E.move(level(), preview, drag.person, Number(target.dataset.seat))) {
+      const to=Number(target.dataset.seat);
+      const paired=partner!==null&&partner>=0&&drag.person===selected;
+      if (paired ? E.shiftPair(level(),preview,drag.person,partner,to) : E.move(level(), preview, drag.person, to)) {
+        if (paired) $('seats').children[preview.placements[partner]].classList.add('drop-hover');
         const delta = E.evaluate(level(), preview).happy - result.happy;
         if (delta) text += ' (' + (delta > 0 ? '+' : '') + delta + ')';
       }
@@ -254,7 +285,7 @@
     const card=event.target.closest('[data-person]'),seat=event.target.closest('[data-seat]');
     if(card)person=Number(card.dataset.person);
     else if(seat)person=state().placements.indexOf(Number(seat.dataset.seat));
-    if(person<0)return;
+    if(person<0 || partner!==null && (partner<0||person!==selected))return;
     drag={person,id:event.pointerId,x:event.clientX,y:event.clientY,active:false};
   }
   $('roster').addEventListener('pointerdown',startPointer);$('seats').addEventListener('pointerdown',startPointer);
@@ -267,7 +298,7 @@
       event.preventDefault();$('drag-ghost').style.left=event.clientX+'px';$('drag-ghost').style.top=event.clientY+'px';
       document.querySelectorAll('.drop-hover').forEach(e=>e.classList.remove('drop-hover'));
       const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-seat]');if(target)target.classList.add('drop-hover');
-      if (drag.target !== target) { drag.target = target; previewSeat(target); }
+      drag.target = target; previewSeat(target);
     }
   },{passive:false});
   document.addEventListener('pointerup',event=>{
@@ -284,7 +315,7 @@
   $('undo').addEventListener('click',()=>{if(E.undo(state())){selected=null;clearHint();persist();render();}});
   $('hint').addEventListener('click',()=>{
     if(E.evaluate(level(),state()).won){advance();return;}
-    hintTier=hintTier%3+1;activeHint=E.hint(level(),state(),hintTier,activeHint?.person);
+    partner=null;hintTier=hintTier%3+1;activeHint=E.hint(level(),state(),hintTier,activeHint?.person);
     if(activeHint){selected=activeHint.person;focused=activeHint.person;persist();render();}
   });
   $('restart').addEventListener('click',showReset);$('journey').addEventListener('click',showMap);$('help').addEventListener('click',()=>showGuide(false));$('modal-close').addEventListener('click',closeDialog);

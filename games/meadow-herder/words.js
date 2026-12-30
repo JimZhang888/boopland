@@ -67,5 +67,64 @@
    all[lang]=Object.fromEntries(keys.map((k,i)=>[k,values[i]]));
    names.split('|').forEach((name,i)=>all[lang]['place'+i]=name);
  }
+ const toolText = {
+  "zh-CN": {
+    "creep": "伏低",
+    "stalkTip": "伏低后慢走，影响圈缩小，便于绕过羊群。再点站起。"
+  },
+  "en": {
+    "creep": "Stalk",
+    "stalkTip": "Stalk slowly in a smaller circle. Tap again to stand."
+  },
+  "ja": {
+    "creep": "伏せ",
+    "stalkTip": "伏せるとゆっくり歩き、影響が小さくなる。再度押すと立つ。"
+  },
+  "ko": {
+    "creep": "낮추기",
+    "stalkTip": "낮추면 천천히 걷고 영향 범위가 작아져요. 다시 누르면 일어나요."
+  },
+  "fr": {
+    "creep": "Ramper",
+    "stalkTip": "Rampez lentement pour réduire votre portée. Retouchez pour vous relever."
+  },
+  "de": {
+    "creep": "Ducken",
+    "stalkTip": "Geduckt gehst du langsamer und störst nur nahe Schafe. Nochmals drücken zum Aufstehen."
+  },
+  "es": {
+    "creep": "Agachar",
+    "stalkTip": "Agáchate para ir lento y reducir el alcance. Toca de nuevo para levantarte."
+  },
+  "pt-BR": {
+    "creep": "Abaixar",
+    "stalkTip": "Abaixe-se para ir devagar e reduzir o alcance. Toque de novo para levantar."
+  },
+  "vi": {
+    "creep": "Cúi thấp",
+    "stalkTip": "Cúi thấp để đi chậm và thu hẹp tầm ảnh hưởng. Chạm lại để đứng."
+  },
+  "tr": {
+    "creep": "Eğil",
+    "stalkTip": "Eğilerek yavaşla ve etki alanını küçült. Kalkmak için tekrar dokun."
+  },
+  "id": {
+    "creep": "Rendah",
+    "stalkTip": "Merunduk untuk memperlambat dan memperkecil jangkauan. Ketuk lagi untuk berdiri."
+  },
+  "zh-TW": {
+    "creep": "伏低",
+    "stalkTip": "伏低後慢走，影響圈縮小，便於繞過羊群。再點站起。"
+  },
+  "ru": {
+    "creep": "Красться",
+    "stalkTip": "Крадитесь медленнее и ближе к овцам. Нажмите ещё раз, чтобы встать."
+  },
+  "it": {
+    "creep": "Abbassa",
+    "stalkTip": "Abbassati per rallentare e ridurre il raggio. Tocca di nuovo per alzarti."
+  }
+};
+ for (const code of Object.keys(all)) Object.assign(all[code],toolText[code]);
  BooplandI18n.register('meadow-herder',all);
 })();

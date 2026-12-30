@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const localProgress = window.BooplandProgress({levels:['duos'],collection:{field:'recipes', limit:256, id:n=>n, valid:n=>valid(n)}});
+  const localProgress = window.BooplandProgress({levels:['duos','ribbons'],collection:{field:'recipes', limit:256, id:n=>n, valid:n=>valid(n)}});
   const $=id=>document.getElementById(id);
   const cup=$('cup'), ctx=cup.getContext('2d'), stage=$('stage'), tray=$('tray');
   const book=$('gallery'), steps=[...$('steps').children];
@@ -28,14 +28,38 @@
   const encode=r=>r[0]+4*r[1]+16*r[2]+64*r[3];
   const names=r=>r.map((n,i)=>t(palettes[i][n]));
   const count=26, pageSize=6;
-  let recipes=[],duos={}, page=0, s, drag, scale, raf=0, last=0, quiet=0;
+  let recipes=[],duos={},ribbons={}, page=0, s, drag, scale, raf=0, last=0, quiet=0;
   const grain=BobaArt.texture();
   document.documentElement.style.setProperty('--grain','url("'+grain.toDataURL()+'")');
   const pairing=(base,other)=>Number.isInteger(other)&&other>=0&&other<4&&other!==base?other:-1;
   const sipAt=n=>.035+n/(count-1)*.805;
-  function create(id,other=-1) {
+  // Sample by volume so a slow phone and a fast one pour the same number of layers.
+  const portions=36;
+  function trail(data) {
+    if(!Array.isArray(data))return [];
+    const out=[];
+    for(const point of data.slice(0,portions)){
+      if(!Array.isArray(point)||point.length!==2||!point.every(Number.isInteger)||Math.abs(point[0])>92||point[1]<0||point[1]>3)break;
+      out.push(point);
+    }
+    return out;
+  }
+  function steer(state,x){
+    state.spout=clamp(x,-92,92);
+    state.pattern=[];
+  }
+  function pourMilk(state,amount) {
+    state.pour=clamp(state.pour+amount);
+    const n=Math.floor(state.pour*portions);
+    while(state.lines.length<n){
+      const at=state.pattern[state.lines.length]??[Math.round(state.spout),state.r[2]];
+      state.lines.push(at);
+      if(state.pattern.length)state.spout=at[0];
+    }
+  }
+  function create(id,other=-1,pattern=[]) {
     const r=decode(id);
-    return {r,second:pairing(r[1],other),tip:18,aim:18,sips:[],phase:0,t:0,drop:0,dropping:false,spawned:0,seal:0,pour:0,mixed:0,drank:0,
+    return {r,lines:[],pattern:trail(pattern),spout:-15,second:pairing(r[1],other),tip:18,aim:18,sips:[],phase:0,t:0,drop:0,dropping:false,spawned:0,seal:0,pour:0,mixed:0,drank:0,
       balls:[],sparkles:[],wave:0,vWave:0,angle:0,vAngle:0,shift:0,vShift:0,bounce:0,vBounce:0,
       pressing:false,pop:0,boost:0,rest:0,reach:0};
   }
@@ -55,14 +79,17 @@
   }
   function makeRecipe(id) {
     const m=create(id,duos[id]);fillBalls(m);
-    m.phase=4;m.pour=m.mixed=m.seal=1;return m;
+    m.lines=trail(ribbons[id]);m.phase=4;m.pour=m.mixed=m.seal=1;return m;
   }
   function save() {
     try {
       const draft={id:encode(s.r),phase:s.dropping?1:s.phase,pour:s.pour,mixed:s.mixed,drank:s.drank};
       if(s.second>=0)draft.second=s.second;
+      if(s.lines.length)draft.lines=s.lines;
+      if(s.pattern.length&&s.phase<=1)draft.pattern=s.pattern;
+      if(s.phase===1)draft.spout=s.spout;
       if(s.phase>=4){draft.tip=s.aim;draft.sips=s.sips}
-      (feed?.storage??localProgress).setItem(key,JSON.stringify({recipes,duos,draft}));
+      (feed?.storage??localProgress).setItem(key,JSON.stringify({recipes,duos,ribbons,draft}));
     } catch { /* Session play remains available. */ }
   }
   function restore() {
@@ -70,16 +97,25 @@
     try {saved=JSON.parse((feed?.storage??localProgress).getItem(key))}catch{}
     if(Array.isArray(saved?.recipes))recipes=Array.from(new Set(saved.recipes.filter(valid))).slice(0,256);
     for(const id of recipes)duos[id]=pairing(decode(id)[1],saved.duos?.[id]);
+    for(const id of recipes){
+      const points=trail(saved.ribbons?.[id]);
+      if(points.length===portions)ribbons[id]=points;
+    }
     const d=saved?.draft;
     if(!d||!valid(d.id)||!Number.isInteger(d.phase)||d.phase<0||d.phase>5) {
       // Interleave flavors so the feed's first half also includes all four sticker designs.
       return create(((feed?.pick(256)??0)*149)%256);
     }
-    const m=create(d.id,d.second);
+    const m=create(d.id,d.second,d.pattern);
     m.phase=d.phase;
     const value=x=>Number.isFinite(x)?clamp(x):0;
     if(m.phase>0)fillBalls(m);
     if(m.phase>=1)m.pour=m.phase>1?1:value(d.pour);
+    if(m.phase>=1){
+      if(Number.isFinite(d.spout))m.spout=clamp(d.spout,-92,92);
+      m.lines=trail(d.lines).slice(0,Math.floor(m.pour*portions));
+      pourMilk(m,0);
+    }
     if(m.phase>=2)m.mixed=m.phase>2?1:value(d.mixed);
     if(m.phase>=4)m.seal=1;
     if(m.phase===4)m.drank=value(d.drank);
@@ -94,8 +130,8 @@
     if(m.phase===5)m.balls=[];
     return m;
   }
-  function reset(id,second=s.second) {
-    stop();s=create(id,second);s.pop=1;sync();save();wake();
+  function reset(id,second=s.second,pattern=s.lines) {
+    stop();s=create(id,second,pattern);s.pop=1;sync();save();wake();
   }
   function burst(x,y,n,kind) {
     if(reduced.matches)return;
@@ -185,6 +221,7 @@
         if(row===1)topping(b,n,group);
         else b.onclick=()=>{
           if(s.dropping||drag)return;
+          if(row===2)steer(s,s.spout);
           s.r[row]=n;
           for(const el of group.children)el.setAttribute('aria-pressed',el===b);
           s.pop=1;s.vWave+=42;
@@ -217,14 +254,14 @@
       replay.onclick=()=>reset(encode(s.r));
       surprise.onclick=()=>{
         const choices=Array.from({length:256},(_,i)=>i).filter(i=>!recipes.includes(i));
-        reset(choices.length?choices[Math.floor(Math.random()*choices.length)]:(encode(s.r)+1+Math.floor(Math.random()*255))%256,-1);
+        reset(choices.length?choices[Math.floor(Math.random()*choices.length)]:(encode(s.r)+1+Math.floor(Math.random()*255))%256,-1,[]);
       };
       pair.append(replay,surprise);tray.append(pair);
     }
   }
   function sync() {
     document.body.dataset.phase=s.phase;
-    const message=t(actions[s.phase]);
+    const message=t(s.phase===1?'drawMilk':actions[s.phase]);
     $('hint').textContent=message;
     $('gesture').innerHTML=hands[s.phase];
     cup.setAttribute('aria-label',message);
@@ -257,7 +294,7 @@
       label.textContent=flavors.join(' · ');
       call.textContent=t('remake');
       b.append(picture,label,call);
-      b.onclick=()=>{book.close(); reset(id,duos[id])};
+      b.onclick=()=>{book.close(); reset(id,duos[id],ribbons[id]||[])};
       list.append(b);
     }
     list.scrollTop=0;
@@ -284,6 +321,7 @@
       const id=encode(s.r);
       // A blend is an option on its base recipe, never an extra collectible.
       duos[id]=s.second;
+      ribbons[id]=s.lines.slice();
       recipes=[id,...recipes.filter(other=>other!==id)];
     }
     if(s.phase===5){
@@ -295,7 +333,7 @@
   function act(id,x) {
     if(drag||book.open)return;
     if(s.phase===5){reset(encode(s.r));return}
-    drag={id,x,origin:x,tip:s.tip,action:s.phase,moved:0};
+    drag={id,x,origin:x,spout:s.spout,tip:s.tip,action:s.phase,moved:0};
     s.pressing=true;s.pop=.68;
     if(s.phase===0){
       if(!s.dropping){
@@ -322,6 +360,10 @@
   }
   function move(id,x) {
     if(drag?.id!==id)return;
+    if(s.phase===1&&drag.action===1){
+      if(Math.abs(x-drag.origin)>2||drag.moved){drag.moved=1;steer(s,drag.spout+x-drag.origin)}
+      drag.x=x;wake();return;
+    }
     if(s.phase===4&&drag.action===4){
       s.aim=clamp(drag.tip+x-drag.origin,-72,72);wake();return;
     }
@@ -357,6 +399,9 @@
     node.addEventListener('keydown',e=>{
       if(e.altKey||e.ctrlKey||e.metaKey)return;
       if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)act('key',0)}
+      if(s.phase===1&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
+        e.preventDefault();steer(s,s.spout+(e.key==='ArrowLeft'?-20:20));save();wake();
+      }
       if(s.phase===4&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
         e.preventDefault();s.aim=clamp(s.aim+(e.key==='ArrowLeft'?-18:18),-72,72);
         save();wake();
@@ -467,7 +512,7 @@
     } else if(s.phase===1){
       if(s.pressing||s.reach>0) {
         s.reach=Math.max(0,s.reach-dt);
-        s.pour=clamp(s.pour+dt*.512);
+        pourMilk(s,dt*.512);
         if(s.pour===1){s.reach=0;advance()}
       }
     } else if(s.phase===2&&s.mixed===1)advance();

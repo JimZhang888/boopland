@@ -34,12 +34,24 @@ const Scene = (() => {
   function sticker(p,select,grab,anim=0,icon=false) {
     const sh=shapes[p.id],d=sh.d;
     at(p.x,p.y,()=>{
+      const angle=p.cut?Math.atan2(p.cut[1],p.cut[0]):0;
+      if(p.cut){
+        c.rotate(angle);
+        c.beginPath();c.rect(-220,-220,220+p.cut[2],440);c.clip();
+        c.rotate(-angle);
+      }
       c.save();
       shadow(grab?10:4,grab?7:2);
       path(d,white,white,grab?11:8);
       c.restore();
       
       sh.paint(d);
+      if(p.cut){
+        c.save();c.clip(d);c.rotate(angle);
+        line('M'+p.cut[2]+' -220v440',white,6);
+        line('M'+(p.cut[2]-3)+' -220v440',select?'#397865':ink,1.5);
+        c.restore();
+      }
       if(!p.z&&!icon){
         // Enlarge around the artwork for a true dashed cutting guide.
         c.save();c.scale(1+7/sh.w,1+8/sh.h);

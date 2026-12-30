@@ -239,6 +239,10 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:vi
 .sheet-body{overflow:auto;padding:3px 4px;overscroll-behavior:contain}
 .sheet-choice svg{width:58px;height:58px;flex:none}
 .sheet-choice{padding:5px 9px;border-radius:6px}
+.sheet-choice.twin{min-height:44px;background:#e0eee4;color:#30524e}
+.duet{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+.tabs [data-beat] .ico{display:block;margin:auto;width:24px;height:24px}
+.tabs [data-beat]:disabled{opacity:.56}
 .sheet-choice.cup{background:#f9e9c3}
 .sheet-back{width:max-content}
 .lessons,.tabs,.study-head,.study-row{display:grid;gap:4px}

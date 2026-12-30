@@ -95,5 +95,10 @@
       "Ammonite", "Foglia di felce", "Trilobite", "Libellula", "Stella marina", "Capesanta", "Gambero preistorico", "Foglia di ginkgo"
     ]
   };
+  const extra={
+    cleave: "敲三点，震落三角里的土 · {n}/3|Tap 3 corners to lift a wedge of dust · {n}/3|3点を叩いて三角の土を落とそう · {n}/3|세 곳을 두드려 삼각형 흙을 털어요 · {n}/3|Frappe trois coins pour détacher la terre · {n}/3|Drei Ecken klopfen und Erde lösen · {n}/3|Golpea tres esquinas para soltar tierra · {n}/3|Bata em três cantos para soltar terra · {n}/3|Gõ ba góc để bật lớp đất · {n}/3|Üç köşeye vur, toprağı kaldır · {n}/3|Ketuk tiga sudut untuk melepas tanah · {n}/3|敲三點，震落三角裡的土 · {n}/3|Тукни по трём углам, чтобы снять грунт · {n}/3|Batti sui tre vertici per togliere terra · {n}/3".split("|")
+  };
+  keys.push('cleave');
+  Object.values(rows).forEach((row,i)=>row.push(extra.cleave[i]));
   BooplandI18n.register('fossil-find',Object.fromEntries(Object.entries(rows).map(([lang,row])=>[lang,Object.fromEntries(keys.map((key,i)=>[key,row[i]]))])));
 })();

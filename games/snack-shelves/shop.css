@@ -147,3 +147,6 @@ dialog[open] > #content{min-height:0;overflow:auto;overscroll-behavior:contain;s
   #content:has(>.stars)>p{grid-column:2;margin:0;line-height:1.25}
   #content:has(>.stars)>nav,#content:has(>.stars)>.new{grid-column:1/-1;margin-top:6px}
 }
+.slot.trade .art{filter:drop-shadow(0 0 2px #fffbde) drop-shadow(0 0 3px #406432)}
+.slot.trade:after{content:'⇄';position:absolute;z-index:2;right:0;top:0;display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;color:#fff9de;background:#456e47;border:1.5px solid #fff1c1;font-size:clamp(13px,3vmin,21px);pointer-events:none}
+.slot.trade.over:after{background:#90432c;transform:scale(1.15)}

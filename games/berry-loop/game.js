@@ -102,7 +102,7 @@
   function label(){
     let key=toast;
     if(O.closed(path)) key="release";
-    else if(path.length) key=path.length>=3?"loop":"drag";
+    else if(path.length) key=path.length>=3?"gravity":"drag";
     else if(!key){
       if(first())key="guide";
       else if(!s.level)key="challenge";
@@ -112,7 +112,7 @@
       else if(s.level===2||s.moves<=4)key="power";
       else key=["drag","fall","loop","stars"][s.level%4];
     }
-    const line=key==="release"?t(key,{n:s.board.filter(i=>i===s.board[path[0]]).length}):
+    const line=key==="release"?(O.gravity(path,s.n)<0?"↺ ↑  ":"↻ ↓  ")+t(key,{n:s.board.filter(i=>i===s.board[path[0]]).length}):
       key==="combo"?t(key,{n:combo}):t(key);
     if($("tip").textContent!==line)$("tip").textContent=line;
   }
@@ -250,7 +250,7 @@
       }else if(wave&&!picking&&wave.drop[i]){
         const f=phase-1;
         offset=-wave.drop[i]*Math.max(0,1-(f/.78)**2);
-        if(f>.78)offset=-Math.sin((f-.78)*Math.PI/.22)*.072;
+        if(f>.78)offset=-Math.sign(wave.drop[i])*Math.sin((f-.78)*Math.PI/.22)*.072;
         angle=offset*.08;
       }
       if(pulse?.tiles.includes(i))scale+=Math.sin(pop*Math.PI)*.17;
@@ -278,6 +278,14 @@
     }
     if(path.length){
       cord(path,tipEnd,accent,0);
+      if(loop){
+        const g=O.gravity(path,s.n);
+        for(let x=0;x<s.n;x++){
+          const y=g>0?s.n-.1:.1;
+          ctx.beginPath();ctx.moveTo(x+.37,y-g*.09);ctx.lineTo(x+.5,y);ctx.lineTo(x+.63,y-g*.09);
+          pen('#fff8dd',.107);pen('#3b705d',.052);
+        }
+      }
       if(loop)for(let i=0;i<b.length;i++){
         if(b[i]===b[path[0]]&&!path.includes(i)){
           const [x,y]=pos(i);glint(x+.32,y-.30,.134+bounce*.024);
@@ -447,7 +455,7 @@
     sheet.replaceChildren();
     const actions=node("div",undefined,"actions");
     if(mode==="help"){
-      for(const [i,k] of [[8,s.level?"task":"challenge"],[0,"drag"],[6,"loop"],[1,"fall"],[5,s.level?"flower":"points"],[7,"power"],...(s.level?[[8,"stars"]]:[])]){
+      for(const [i,k] of [[8,s.level?"task":"challenge"],[0,"drag"],[6,"loop"],[6,"gravity"],[1,"fall"],[5,s.level?"flower":"points"],[7,"power"],...(s.level?[[8,"stars"]]:[])]){
         const p=node("p",t(k),"rule");p.prepend(img(i));sheet.append(p);
       }
       actions.append(primary("resume",dismiss));

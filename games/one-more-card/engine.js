@@ -104,10 +104,14 @@
         s.floor = s.pot -= 2;
       } else if (move === 'bank') {
         finish('bank', metrics(s));
-      } else if (move === 'flip') {
-        const before = metrics(s);
-        const k = pile.shift();
-        s.top.shift();
+      } else if (move === 'flip' || (move === 'dig' && s.bottom)) {
+        // A scouted card can be taken directly from the reserve. This draw
+        // is certain, and consumes neither the known top nor another tool.
+        const reserve = move === 'dig';
+        const before = reserve ? metrics({ ...s, top:[s.bottom] }) : metrics(s);
+        const k = reserve ? pile.pop() : pile.shift();
+        if (reserve) s.bottom = null;
+        else s.top.shift();
         if (!pile.length) s.bottom = null;
         const fatal = busts(s, k);
         const trap = catalogue[k].trap;

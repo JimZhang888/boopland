@@ -270,7 +270,28 @@
     }
     return (won ? g.phase==='won' : ['ready','running'].includes(g.phase)) ? g : null;
   }
-  const api = { Game, restore, guide, readTapes, LEVELS, INPUT, FPS, LIMIT, W, H, overlap };
+  // Edit only recorded echoes. Replaying every later take catches changed
+  // bridge positions, collisions and box ownership before committing the edit.
+  const delayFrames = FPS / 2;
+  function canTrim(tape,frame) {
+    return frame>=delayFrames && tape.length-delayFrames>=12 &&
+      tape.slice(frame-delayFrames,frame).every(n=>n===INPUT.WAIT);
+  }
+  function retime(game,index,frame,add) {
+    const tape=game.memories[index];
+    if(!Number.isInteger(index)||!tape||!Number.isInteger(frame)||frame<0||frame>tape.length||
+      !['ready','running'].includes(game.phase))return null;
+    const tapes=[...game.memories,game.track];
+    if(add) {
+      if(tape.length+delayFrames>LIMIT)return null;
+      tapes[index]=[...tape.slice(0,frame),...Array(delayFrames).fill(INPUT.WAIT),...tape.slice(frame)];
+    } else {
+      if(!canTrim(tape,frame))return null;
+      tapes[index]=[...tape.slice(0,frame-delayFrames),...tape.slice(frame)];
+    }
+    return readTapes(game.levelIndex,tapes);
+  }
+  const api = { retime, canTrim, delayFrames, Game, restore, guide, readTapes, LEVELS, INPUT, FPS, LIMIT, W, H, overlap };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.YesterdayEngine = api;
 })(typeof globalThis === 'undefined' ? this : globalThis);

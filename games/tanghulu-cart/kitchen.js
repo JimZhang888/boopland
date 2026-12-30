@@ -30,12 +30,14 @@ const Kitchen = (() => {
       need:68+4*d+(rule?4:0)};
   }
   // The skewer rotates relative to the hand. A reversal wets the same arc again.
-  function rotate(w,turns){
+  function rotate(w,turns,scrape=false){
     if(!Number.isFinite(turns)||Math.abs(turns)>.5)return;
     const a=w.angle*12,b=a+turns*12,lo=Math.min(a,b),hi=Math.max(a,b);
     for(let j=Math.floor(lo);j<hi;j++){
       const k=(j%12+12)%12;
-      w.coat[k]=Math.min(4,w.coat[k]+Math.min(hi,j+1)-Math.max(lo,j));
+      // Scraping and coating sweep the same arc. Passing a bare patch wastes a stroke.
+      const depth=Math.min(hi,j+1)-Math.max(lo,j);
+      w.coat[k]=clamp(w.coat[k]+(scrape?-depth:depth),0,4);
     }
     w.angle=((b/12)%1+1)%1;
   }

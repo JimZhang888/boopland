@@ -137,6 +137,7 @@
     s.spawnClock = 1; s.bossSpawned = false; s.bossKilled = false;
     s.enemies = []; s.balls = []; s.bolts = []; s.effects = [];
     s.shotClock = 0; s.pulseClock = Math.min(s.pulseClock, 240);
+    delete s.hero.paddle;
     s.hero.x = 300; s.hero.y = 433; s.hero.invulnerable = 120;
     s.remainder = 0; s.offers = []; return true;
   }
@@ -320,7 +321,13 @@
       }
       if(dx) consider(((dx<0?18+r:582-r)-b.x)/dx,'side');
       if(dy<0) consider((16+r-b.y)/dy,'top');
-      if(dy>0) consider((490-b.y)/dy,'bottom');
+      if(dy>0){
+        consider((490-b.y)/dy,'bottom');
+        if(s.hero.paddle){
+          const time=(s.hero.y-48-r-b.y)/dy;
+          if(Math.abs(b.x+dx*time-s.hero.x)<=31)consider(time,'paddle');
+        }
+      }
       for(const p of pinList) {
         if (b.lock && b.lock===p.x) {
           if(distance(b,p)<r+19) continue;
@@ -346,7 +353,7 @@
         obj={x,y,radius};
       } else {
         b.bank=true;
-        if (!trace) effect(s,'ring',b.x,b.y,15,'#cb904e');
+        if (!trace) effect(s,'ring',b.x,b.y,kind==='paddle'?30:15,'#cb904e');
         if(obj) {
           if(!trace && !b.stamped && !b.child && b.focus===obj.x) {
             b.stamped=true; s.marks++; s.journal.marks++;
@@ -369,7 +376,15 @@
           }
         }
       }
-      if(kind==='side') b.vx=-b.vx;
+      if(kind==='paddle'){
+        // Aim by meeting the ball off-centre and running into the return.
+        // Preserve speed and the original ball's remaining lifetime.
+        const speed=Math.hypot(b.vx,b.vy);
+        const angle=clamp((b.x-s.hero.x)/31*.92+s.hero.paddle*.38,-1.18,1.18);
+        b.vx=Math.sin(angle)*speed;
+        b.vy=-Math.cos(angle)*speed;
+      }
+      else if(kind==='side') b.vx=-b.vx;
       else if(kind==='top') b.vy=-b.vy;
       else {
         let nx=b.x-obj.x,ny=b.y-obj.y,len=Math.hypot(nx,ny);
@@ -391,6 +406,24 @@
     const trace=[{x:ray.x,y:ray.y}];
     travel(s,ray,1.64,trace);
     return trace;
+  }
+  // Mark the next return that can still be reached by running sideways.
+  // Reuse the live collision path so a pin or enemy can obscure a landing.
+  function intercept(s) {
+    let first = null;
+    for (const b of s.balls) {
+      if (b.vy <= 0) continue;
+      const seconds = (s.hero.y - 48 - b.radius - b.y) / b.vy;
+      if (seconds <= 0 || seconds > .3 || seconds >= b.life * STEP ||
+          first && first.seconds <= seconds) continue;
+      const x = b.x + b.vx * seconds;
+      if (Math.abs(x - s.hero.x) > 31 + seconds * 225) continue;
+      const trace = [];
+      travel(s, { ...b }, seconds, trace);
+      if (trace.some(p => p.kind && p.kind !== 'paddle')) continue;
+      first = { x, seconds };
+    }
+    return first;
   }
   function moveBall(s,b) {
     if(--b.life<=0) return;
@@ -419,7 +452,10 @@
     const mx = finite(input.moveX) ? clamp(input.moveX, -1, 1) : 0;
     const my = finite(input.moveY) ? clamp(input.moveY, -1, 1) : 0;
     const norm = Math.max(1, Math.hypot(mx, my));
+    const oldX=s.hero.x;
     s.hero.x = clamp(s.hero.x + mx / norm * 225 * STEP, 30, 570);
+    if(Math.abs(s.hero.x-oldX)>.15)s.hero.paddle=mx/norm;
+    else delete s.hero.paddle;
     s.hero.y = clamp(s.hero.y + my / norm * 225 * STEP, 394, 454);
     s.hero.invulnerable = Math.max(0, s.hero.invulnerable - 1);
     if (finite(input.aimX) && finite(input.aimY)) { s.aim.x = clamp(input.aimX, 0, WIDTH); s.aim.y = clamp(input.aimY, 0, s.hero.y - 30); }
@@ -506,6 +542,7 @@
     for (const k of ['waveTick', 'shotClock', 'pulseClock', 'cycle', 'nextId', 'spawned', 'quota', 'spawnClock']) if (!integer(s[k], k === 'shotClock' ? -100000000 : 0, Number.MAX_SAFE_INTEGER)) return false;
     if (!finite(s.remainder) || s.remainder < 0 || s.remainder > .251 || !finite(s.castle) || !finite(s.maxCastle) || s.maxCastle < 180 || s.maxCastle > 285 || s.castle < 0 || s.castle > s.maxCastle) return false;
     if (!s.hero || !finite(s.hero.x) || !finite(s.hero.y) || s.hero.x < 30 || s.hero.x > 570 || s.hero.y < 394 || s.hero.y > 454 || !integer(s.hero.invulnerable, 0, 1000)) return false;
+    if(s.hero.paddle!==undefined&&(!finite(s.hero.paddle)||Math.abs(s.hero.paddle)>1))return false;
     if (!s.aim || !finite(s.aim.x) || !finite(s.aim.y) || s.aim.x < 0 || s.aim.x > WIDTH || s.aim.y < 0 || s.aim.y > HEIGHT || typeof s.autoFire !== 'boolean' || typeof s.bossSpawned !== 'boolean' || typeof s.bossKilled !== 'boolean') return false;
     if (!Array.isArray(s.inventory) || !s.inventory.length || s.inventory.length > 14 || s.inventory.some(o => !o || !isType(o.type) || !integer(o.mass, 1, 100))) return false;
     if (new Set(s.inventory.map(o => o.type)).size !== s.inventory.length || totalEssence(s) > 60) return false;
@@ -575,5 +612,5 @@
   }
   return { VERSION, HZ, STEP, WIDTH, HEIGHT, BASE_TYPES, TYPES, RECIPES, createGame, chapter, level,
     totalEssence, startWave, equip, fuse, chooseReward, chooseBase, pause, pulse, step, advance, serialize, restore, validate,
-    createDaily,endless,setRoute,challenge,links,terrain,pins,preview,sweepCircle, makeEnemy, launch, impact, moveBall };
+    createDaily,endless,setRoute,challenge,links,terrain,pins,preview,intercept,sweepCircle, makeEnemy, launch, impact, moveBall };
 });

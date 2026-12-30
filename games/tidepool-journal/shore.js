@@ -140,6 +140,15 @@ const Tidepool = (() => {
     spend(trip,2);
     return 'caught';
   }
+  function release(trip,id) {
+    const index=trip.bucket.indexOf(id);
+    if(trip.practice||trip.result||index<0)return false;
+    // A released animal swims away. Its original spot remains spent.
+    trip.bucket.splice(index,1);
+    trip.log.push(['release',id]);
+    spend(trip,1);
+    return true;
+  }
   function back(trip) {
     if (trip.result) return trip.result;
     const cost=flats[trip.zone].walk;
@@ -167,6 +176,9 @@ const Tidepool = (() => {
     }
     for (const entry of data.log) {
       if (entry==='wait') wait(t);
+      else if (Array.isArray(entry) && entry.length===2 && entry[0]==='release') {
+        if(!release(t,entry[1]))return null;
+      }
       else if (Array.isArray(entry) && entry.length===2 && ['spade','net','tongs'].includes(entry[1])) {
         if (inspect(t,entry[0])!=='sign' || !['wrong','caught'].includes(gather(t,entry[1]))) return null;
       } else if (!move(t,entry)) return null;
@@ -177,5 +189,5 @@ const Tidepool = (() => {
     return t;
   }
   return {limit,capacity,species,signs,flats,seasons,calendar,info,jobs,newTrip,
-    move,wait,inspect,gather,phase,back,snapshot,restore};
+    move,wait,inspect,gather,release,phase,back,snapshot,restore};
 })();

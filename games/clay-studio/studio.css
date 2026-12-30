@@ -152,3 +152,6 @@ h2{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :root:lang(vi) { --book: "Palatino Linotype", "Times New Roman", serif; }
+#rib{position:absolute;top:6px;right:2px;background:var(--paper);border:1px solid var(--line);font-size:14px;box-shadow:0 3px #87552614}
+#rib.active{background:var(--tea);color:#fff9e8}
+#rib:before{content:"";display:block;width:7px;height:25px;border:1px solid #876546;background:#eab679;transform:rotate(27deg);border-radius:3px 3px 5px 8px}

@@ -87,7 +87,7 @@
     $('#local').hidden=!blocked;
     const summary=T('stage',{i:level+1})+' · '+T('steps',{n:path.length,par:l.par});
     if(sheet==='help'){
-      for(const [kind,k] of [['drop','how'],['dew','collect'],[3,'stop'],[4,'danger'],['split','divide'],[0,'pot']]){
+      for(const [kind,k] of [['drop','how'],['dew','collect'],[3,'stop'],[4,'danger'],['split','divide'],['gate','gate'],[0,'pot']]){
         const row=add('div','',body,'guide');row.append(Glass.icon(kind));add('span',T(k),row);
       }
       add('p',T('score',{n:l.par,m:l.par+2}));

@@ -374,6 +374,7 @@
       "Cammina sopra A e aspetta al cancello.|Lascia una copia su A e salta sul gradino.|Attraversare A poi B. Aspetta entrambi gli anelli verdi al cancello.|Registra un viaggio fino a A. Prossimo correre a sinistra per B, poi dritto indietro al cancello.|Imposta la scatola su A, attraversa il cancello e vai su B.|Lascia una copia su A, supera il vuoto e premi B.|Raggiungi B, torna a A, poi esci.|Dopo C, salta B dal bordo destro del gradino. Toccare A e poi B.|Registra due tentativi che finiscono su A. Al terzo passa la porta.|Una copia su A e una su B. Alla fine affianca quella su B.|Due copie tengono A. La terza persona salta con la cassa su B.|Lascia una copia su D. Vai a C, poi a sinistra su B e A.|Tieni premuti A a valle e B sulla riva finché il ponte scende.|B poi A. Saltate a destra dopo il cancello e atterrate vicino a C.|Porta la cassa a valle su A e lascia una copia. Poi attraversa e premi B.|Porta due copie sul gradino su B. Alla fine premi A e corri alla porta.|Ogni volta vai a B e torna su A. Due copie passano la porta e tengono C.|La prima persona scende ad A. La seconda posa la cassa su B e torna su A per sostenere insieme il ponte. Infine attraversa e premi C."
     ]
   };
+  const delays={"timing":["分身等待","Echo delay","分身待機","분신 대기","Attente","Wartezeit","Espera","Espera","Chờ","Beklet","Jeda","分身等待","Пауза","Attesa"],"timingFail":["这次改动会截断录制，原轨迹已保留。","Would cut a recording. Kept the original.","録画が途中で切れるため変更を取り消しました。","녹화가 잘려 원본을 유지했어요.","Coupe prématurée, original conservé.","Abbruch droht. Original bleibt.","Se cortaría la grabación. Sin cambios.","Cortaria a gravação. Original mantido.","Bản ghi sẽ bị cắt. Giữ bản gốc.","Kayıt kesilirdi. Aslı korundu.","Rekaman akan terpotong. Asli disimpan.","這次改動會截斷錄製，原軌跡已保留。","Запись обрежется. Оригинал сохранён.","Il taglio troncherebbe la registrazione. Originale intatto."]};
   const messages = {};
   for (const [language, values] of Object.entries(rows)) {
     if (values.length !== keys.length) throw new Error(`Yesterday translations: ${language} has ${values.length}/${keys.length} entries`);
@@ -382,6 +383,7 @@
     const words = [base,help,types,tips,feedback].join('|').split('|');
     if (words.length!==extraKeys.length) throw Error(language+' '+words.length+' / '+extraKeys.length);
     const dict=messages[language];
+    for(const [k,list] of Object.entries(delays))dict[k]=list[Object.keys(rows).indexOf(language)];
     extraKeys.forEach((k,i)=>dict[k]=words[i]);
     names.split('|').forEach((v,i)=>dict['level'+(i+6)]=v);
     hints.split('|').forEach((v,i)=>dict['hint'+(i+6)]=v);

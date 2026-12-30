@@ -219,5 +219,14 @@ window.PostRoutes = (() => {
     const layout=catalogue[[2,9,16][stage]].slice(0,-1);
     return compile(block(...layout,seed,district));
   }
-  return {levels,grid,dirs,inspect,hint,daily};
+  // A stroke may branch off any visited junction. Doubling back erases
+  // the last segment, without committing any stamps until release.
+  function drawStep(level, ids, to) {
+    if (!ids.length || ids.at(-1)===to) return ids;
+    if (ids.at(-2)===to) return ids.slice(0,-1);
+    const street=level.around[ids.at(-1)].find(edge=>edge.to===to);
+    if (!street || street.closed || ids.length>level.steps || level.rules&&ids.includes(to)) return ids;
+    return ids.concat(to);
+  }
+  return {levels,grid,dirs,inspect,hint,daily,drawStep};
 })();

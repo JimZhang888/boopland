@@ -1864,6 +1864,14 @@
       "guideHelp": "Trascina una carta o una sequenza. Tocca Aiuto più volte per un indizio, la destinazione, la guida continua e infine per disattivarla. Soluzione porta alla vittoria, Prova suggerisce possibilità. Rivedi permette di tornare indietro. P per la pausa."
     }
   };
+  const extratra = {
+    trayTitle: "暂存格残局|One spare slot|仮置きの終盤|한 칸 보관|Une réserve|Ein Ablagefeld|Una reserva|Uma reserva|Ô tạm|Tek yedek|Satu cadangan|暫存格殘局|Один резерв|Una riserva",
+    trayHelp: "点列底的牌，按花色从 J 收到 K。暂时收不了的牌会占用唯一的暂存格，能收时自动归位。|Tap a bottom card. Build each suit from J to K. A blocked card uses the only spare slot until it can go home.|各列の下をタップし、同じマークをJからKへ。出せない札は1枚だけ仮置きし、出せたら自動で戻ります。|맨 아래 카드를 눌러 무늬별로 J부터 K까지 쌓아요. 막힌 카드는 한 장만 보관하다 자동으로 올려요.|Touchez le bas des colonnes. Rangez chaque couleur de J à K. Une seule carte peut attendre en réserve et remonte dès que possible.|Tippe unten eine Karte an. Sammle jede Farbe von J bis K. Eine blockierte Karte darf warten und wird dann automatisch abgelegt.|Toca una carta inferior. Ordena cada palo de J a K. Solo una carta puede esperar y sube en cuanto cabe.|Toque na carta de baixo. Complete cada naipe de J a K. Uma carta pode aguardar e sobe assim que puder.|Chạm lá dưới cùng. Xếp mỗi chất từ J đến K. Chỉ một lá được chờ và tự lên khi có thể.|Alttaki karta dokun. Her rengi J’den K’ye diz. Tek kart bekleyip sırası gelince otomatik gider.|Ketuk kartu terbawah. Susun tiap jenis dari J ke K. Satu kartu bisa menunggu dan otomatis naik saat cocok.|點列底的牌，按花色從 J 收到 K。暫時收不了的牌會占用唯一的暫存格，能收時自動歸位。|Жми нижнюю карту. Собери масти от J до K. В резерве одна карта. Она уйдёт сама при первой возможности.|Tocca una carta in basso. Ordina i semi da J a K. Una carta può aspettare e sale da sola appena possibile.",
+  };
+  for(const [key,line] of Object.entries(extratra)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{messages[lang][key]=values[i]});
+  }
   if (typeof module === 'object' && module.exports) module.exports = messages;
   if (typeof window !== 'undefined') window.BooplandI18n.register('klondike', messages);
 })();

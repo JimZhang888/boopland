@@ -1,5 +1,8 @@
 BooplandI18n.register("golden-detour", {
   "zh-CN": {
+    "challenge": "落金",
+    "drop": "绿箭头上方被取走时，落一枚到下层。",
+    "trialHow": "绿箭头让上层被取走的钱漏一枚到正下方。每拍先取钱，再落金，再选路线。同一堆只漏一次，下层最多三枚。",
     "help": "玩法",
     "close": "关闭",
     "again": "重来",
@@ -68,6 +71,9 @@ BooplandI18n.register("golden-detour", {
     "intro": "石墙挡住相邻列的视线，跨墙的金币不算。"
   },
   "en": {
+    "challenge": "Cascades",
+    "drop": "Grabbing above ↓ drops one coin below.",
+    "trialHow": "Green arrows drop one coin from each collected pile to the slide below. Collect, drop, then choose routes. Once per pile, three coins max below.",
     "help": "How to play",
     "close": "Close",
     "again": "Retry",
@@ -136,6 +142,9 @@ BooplandI18n.register("golden-detour", {
     "intro": "Stone walls hide neighboring coins."
   },
   "ja": {
+    "challenge": "落ちる金貨",
+    "drop": "緑の矢印の上で取ると下に1枚落ちる。",
+    "trialHow": "緑の矢印では回収した山から下に1枚落ちる。回収、落下、進路選択の順。山ごとに一度、下段は3枚まで。",
     "help": "遊び方",
     "close": "閉じる",
     "again": "やり直す",
@@ -204,6 +213,9 @@ BooplandI18n.register("golden-detour", {
     "intro": "壁の向こうの金貨は見えない。"
   },
   "ko": {
+    "challenge": "낙하",
+    "drop": "초록 화살표 위에서 가져가면 아래로 동전 한 개가 떨어져요.",
+    "trialHow": "초록 화살표 위에서 가져가면 한 무더기당 한 개가 아래로 떨어져요. 수거, 낙하, 경로 결정 순서예요. 아래는 최대 3개.",
     "help": "게임 방법",
     "close": "닫기",
     "again": "다시",
@@ -272,6 +284,9 @@ BooplandI18n.register("golden-detour", {
     "intro": "벽 너머의 동전은 보이지 않아요."
   },
   "fr": {
+    "challenge": "Cascade",
+    "drop": "Prise au-dessus de ↓ : une pièce tombe.",
+    "trialHow": "Flèche verte : une pièce par tas ramassé tombe en dessous. On prend, on fait tomber, puis on choisit. Trois pièces maximum en bas.",
     "help": "Règles",
     "close": "Fermer",
     "again": "Rejouer",
@@ -340,6 +355,9 @@ BooplandI18n.register("golden-detour", {
     "intro": "Les murs cachent les pièces voisines."
   },
   "de": {
+    "challenge": "Kaskade",
+    "drop": "Oben bei ↓ genommen? Eine Münze fällt.",
+    "trialHow": "Grüner Pfeil: Pro geleertem Stapel fällt eine Münze nach unten. Erst nehmen, dann fallen lassen, dann planen. Unten höchstens drei.",
     "help": "Anleitung",
     "close": "Schließen",
     "again": "Neustart",
@@ -408,6 +426,9 @@ BooplandI18n.register("golden-detour", {
     "intro": "Mauern verdecken benachbartes Gold."
   },
   "es": {
+    "challenge": "Cascada",
+    "drop": "Al cobrar sobre ↓ cae una moneda.",
+    "trialHow": "La flecha verde deja caer una moneda por pila recogida. Primero cobran, luego cae y eligen ruta. Abajo caben tres.",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "again": "Reiniciar",
@@ -476,6 +497,9 @@ BooplandI18n.register("golden-detour", {
     "intro": "El muro oculta el oro vecino."
   },
   "pt-BR": {
+    "challenge": "Cascata",
+    "drop": "Ao pegar acima de ↓, cai uma moeda.",
+    "trialHow": "A seta verde deixa cair uma moeda por pilha coletada. Coleta, queda e depois escolha da rota. Máximo de três embaixo.",
     "help": "Como jogar",
     "close": "Fechar",
     "again": "Reiniciar",
@@ -544,6 +568,9 @@ BooplandI18n.register("golden-detour", {
     "intro": "Muros escondem moedas vizinhas."
   },
   "vi": {
+    "challenge": "Thả xu",
+    "drop": "Lấy ở trên ↓, một xu rơi xuống.",
+    "trialHow": "Mũi tên xanh thả một xu mỗi đống đã lấy. Lấy, thả rồi chọn đường. Dưới tối đa ba xu.",
     "help": "Cách chơi",
     "close": "Đóng",
     "again": "Chơi lại",
@@ -612,6 +639,9 @@ BooplandI18n.register("golden-detour", {
     "intro": "Tường đá che khuất làn bên cạnh. Xu bên kia tường không được tính."
   },
   "tr": {
+    "challenge": "Akış",
+    "drop": "↓ üstünden alınınca bir altın düşer.",
+    "trialHow": "Yeşil ok, toplanan yığın başına bir altın düşürür. Önce al, sonra düşür, sonra yol seç. Altta en çok üç.",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "again": "Baştan",
@@ -680,6 +710,9 @@ BooplandI18n.register("golden-detour", {
     "intro": "Taş duvar komşu şeridi gizler. Arkasındaki altınlar sayılmaz."
   },
   "id": {
+    "challenge": "Kaskade",
+    "drop": "Diambil di atas ↓, satu koin jatuh.",
+    "trialHow": "Panah hijau menjatuhkan satu koin per tumpukan yang diambil. Ambil, jatuhkan, lalu pilih rute. Bawah maksimal tiga.",
     "help": "Cara bermain",
     "close": "Tutup",
     "again": "Ulang",
@@ -748,6 +781,9 @@ BooplandI18n.register("golden-detour", {
     "intro": "Tembok batu menghalangi pandangan ke jalur sebelah. Koin di baliknya tak dihitung."
   },
   "zh-TW": {
+    "challenge": "落金",
+    "drop": "綠箭頭上方被取走時，落一枚到下層。",
+    "trialHow": "綠箭頭讓上層被取走的錢漏一枚到正下方。每拍先取錢，再落金，再選路線。同一堆只漏一次，下層最多三枚。",
     "help": "玩法",
     "close": "關閉",
     "again": "重來",
@@ -816,6 +852,9 @@ BooplandI18n.register("golden-detour", {
     "intro": "石牆擋住相鄰列的視線，跨牆的金幣不算。"
   },
   "ru": {
+    "challenge": "Каскад",
+    "drop": "Взяли над ↓ — монета падает вниз.",
+    "trialHow": "У зелёной стрелки одна монета из каждой взятой кучки падает вниз. Сначала сбор, потом падение, затем выбор пути. Внизу не более трёх.",
     "help": "Как играть",
     "close": "Закрыть",
     "again": "Заново",
@@ -884,6 +923,9 @@ BooplandI18n.register("golden-detour", {
     "intro": "Каменная стена закрывает соседнюю дорожку. Монеты за стеной не учитываются."
   },
   "it": {
+    "challenge": "Cascata",
+    "drop": "Prelievo sopra ↓, una moneta cade.",
+    "trialHow": "Freccia verde: cade una moneta per mucchio raccolto. Prima il ritiro, poi la caduta, poi la scelta del percorso. Sotto al massimo tre.",
     "help": "Come si gioca",
     "close": "Chiudi",
     "again": "Riavvia",

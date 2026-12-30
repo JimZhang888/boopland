@@ -87,6 +87,22 @@
       if(s.history.length>16) s.history.shift();
     }
   }
+  function canReel(s){
+    const {rabbit:a,ball:b}=s;
+    return !s.result&&!s.spawn&&s.cold<.29&&(b.reelAt==null||s.t-b.reelAt>=.88)&&
+      Math.hypot(a.x-b.x,a.y-b.y)>gear[s.tool].length*.65;
+  }
+  // Redirect the head, retaining the transverse component of the swing.
+  // The normal speed cap, travel requirement and contact sweep still apply.
+  function reel(s){
+    if(!canReel(s))return false;
+    const {rabbit:a,ball:b}=s,dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
+    const along=(b.vx*dx+b.vy*dy)/d;
+    const change=Math.max(0,Math.min(760,465+1.75*d)-along);
+    b.vx+=change*dx/d;b.vy+=change*dy/d;
+    b.reelAt=s.t;
+    return true;
+  }
   function moveBall(s){
     const a=s.rabbit,b=s.ball,g=gear[s.tool];
     let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01;
@@ -241,5 +257,5 @@
     if(s.result)emit(s.result==='win'?'win':'lost',a);
   }
   function stars(s){return s.result==='win'?1+(s.top>=s.target?1+(s.lives===3):0):0}
-  window.HareField={W,H,dt,gear,stages,endless,clamp,sweep,create,step,stars};
+  window.HareField={W,H,dt,gear,stages,endless,clamp,sweep,create,step,stars,canReel,reel};
 })();

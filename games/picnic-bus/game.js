@@ -67,6 +67,16 @@
     $('#routes').setAttribute('aria-label',t('routes')+' '+(idx+1));
     status();
   }
+  function passes(){
+    const options=[];
+    if(!state().line&&state().parked.length){
+      for(let i=1;i<6;i++){
+        const pass=BusRules.priority(level,state(),i);
+        if(pass)options.push({...pass,i});
+      }
+    }
+    return options;
+  }
   function status(){
     const total=level.line.length, n=view.at;
     $('#count').textContent=n+' / '+total;
@@ -81,9 +91,11 @@
     buttonTitle(bonus,t('rule4',{n:level.target}));
     const blocked=jam()&&!events.length, finished=win()&&!events.length;
     $('#undo').classList.toggle('ready',blocked||rewind>0);
-    const hidden=!level.lanes.some((a,i)=>a[state().pos[i]]?.kind===level.line[state().at]);
+    const hidden=!level.lanes.some((a,i)=>a[state().pos[i]]?.kind===(state().line||level.line)[state().at]);
+    const offer=passes().length>0;
+    $('#queue').classList.toggle('boarding',offer);
     note.classList.toggle('warn',blocked||rewind>0||msg==='blocked');
-    const key=finished?'win':rewind?'rewind':msg||(blocked?'stuck':mark>=0?'choose':first()?'first':
+    const key=finished?'win':rewind?'rewind':msg||(offer&&mark<0?'boardTip':blocked?'stuck':mark>=0?'choose':first()?'first':
       hidden&&!events.length?'hidden':idx<2?'follow':'wait');
     note.textContent=t(key,{n:rewind});
   }
@@ -165,12 +177,13 @@
     if(pointer&&i===lastLane&&now-lastTap<125)return;
     if(win()){settle();open('win');return}
     if(events.length)settle();
-    if(jam()){tone(170);announce('stuck',i);return}
+    if(jam()&&i>=0){if(passes().length)return open('queue');tone(170);announce('stuck',i);return}
     const next=move(level,state(),i,events);
     if(!next)return;
     lastTap=now;lastLane=pointer?i:-1;clearFeedback();hover=-1;
     // Save only settled decisions. Animations can be interrupted by a new move.
     view=structuredClone(state());
+    if(i<0)view.line=next.line;
     stack.push(next);actions.push(i);
     if(win())records[idx]=Math.max(records[idx],gold()?2:1);
     save();began=now;targets();status();tone(310);request();
@@ -244,7 +257,7 @@
     const c=canvas.getContext('2d');c.scale(2,2);draw(c,fn);return canvas;
   }
   function poster(){
-    const k=level.line.at(-1);
+    const k=(state().line||level.line).at(-1);
     const el=illustration(article,285,139,()=>{
       oval(137,120,126,7,'#dcd7b9');
       place(43,14,1,()=>bus({kind:k,used:3,cap:3},false),-.025);
@@ -282,6 +295,7 @@
         });
         add('p',t('rule'+i,{n:level.target}),row);
       }
+      add('p',t('priority'));
       act(bar(),'continue',close,true);
     }else if(key==='routes'){
       add('b',t('done',{n:records.filter(Boolean).length})+'  ·  '+t('perfect',{n:records.filter(v=>v===2).length}));
@@ -294,7 +308,21 @@
         btn.onclick=()=>{close();if(i!==idx||win())load(i,i!==idx&&!records[i])};
       });
     }else if(key==='queue'){
-      const waiting=level.line.slice(state().at);
+      const waiting=(state().line||level.line).slice(state().at);
+      const choices=passes();
+      if(!state().line&&!win())add('p',t('priority'));
+      for(const {kind,count,i} of choices){
+        const b=add('button','');
+        b.dataset.priority=i;
+        add('span','#'+(i+1)+(count>1?'–'+(i+count):''),b);
+        illustration(b,42,42,()=>{
+          oval(21,21,20,20,palettes[kind][0],'#674e36',1.5);
+          place(21,24,.61,()=>face(kind));
+        });
+        add('b',t(names[kind])+' × '+count,b);
+        add('span','⇢ 1',b);
+        b.onclick=()=>{close();send(-i)};
+      }
       add('p',t('remain',{n:waiting.length}));
       const cols=8;
       if(waiting.length){

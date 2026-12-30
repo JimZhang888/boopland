@@ -131,6 +131,24 @@
     const have = countStock(s);
     return (typeof recipe==='string' ? bouquets[recipe] : recipe).stems.every((n,i)=>have[i]>=n);
   }
+  function canBarter(s) {
+    return s.phase==='sell' && s.journal.findLast(([k])=>k==='open'||k==='barter')?.[0]==='open';
+  }
+  function barter(s,from,to) {
+    if(!canBarter(s)||from===to||![from,to].every(i=>Number.isInteger(i)&&flowers[i])||
+        countStock(s)[from]<2)return false;
+    // Oldest first. Both original purchase costs are at risk until
+    // tonight, even if the borrowed stem is cheaper at the market.
+    let need=2,cost=0;
+    for(const lot of s.stock)if(lot.kind===from&&need){
+      const n=Math.min(need,lot.qty);
+      need-=n;lot.qty-=n;cost+=n*lot.cost;
+    }
+    s.stock=s.stock.filter(lot=>lot.qty);
+    s.stock.unshift({kind:to,qty:1,cost,expires:s.day});
+    s.journal.push(['barter',from,to]);
+    return true;
+  }
   function serve(s,id,accent) {
     const order = s.orders.find(o=>o.id===id);
     if (s.phase!=='sell' || !order || order.paid ||
@@ -219,7 +237,7 @@
       if (!Array.isArray(row)) throw Error('action');
       const [a,b,c]=row;
       const ok = a==='open' ? !open(s,b) : a==='serve' ? !serve(s,b,c) :
-        a==='close' ? close(s) : a==='next' ? next(s) : a==='expand' && expand(s,b);
+        a==='barter' ? barter(s,b,c) : a==='close' ? close(s) : a==='next' ? next(s) : a==='expand' && expand(s,b);
       if (!ok || JSON.stringify(row)!==JSON.stringify(s.journal.at(-1))) throw Error('invalid action');
     }
     return s;
@@ -306,7 +324,7 @@
     return draft;
   }
   const api = {restoreDraft,addPlan,migrate,flowers,life,bouquets,week,capital,empty,sum,start,countStock,quote,open,canMake,
-    serve,close,next,seasons,markets,tools,goals,today,duration,limit,design,result,ending,expand,replay,rewind};
+    canBarter,barter,serve,close,next,seasons,markets,tools,goals,today,duration,limit,design,result,ending,expand,replay,rewind};
   if (typeof module!=='undefined' && module.exports) module.exports=api;
   else root.Florist=api;
 })(globalThis);

@@ -121,3 +121,6 @@ h2{font-size:22px}
  #levels:lang(id){gap:5px}
  #levels:lang(id) button{font-size:12px;padding-inline:2px}
 }
+#creep{font-size:14px;font-weight:600;padding:4px 7px;border:1px solid #8e9670;border-radius:13px 10px;background:#fff6e3}
+#creep[aria-pressed=true]{color:white;background:#506e51}
+@media(max-width:440px),(max-height:550px){footer{gap:5px}.mode svg{display:none}.mode button{padding:2px;font-size:12px;overflow-wrap:anywhere}#creep{padding:4px;font-size:12px;max-width:68px;overflow-wrap:anywhere}}

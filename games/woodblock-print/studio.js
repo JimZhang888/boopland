@@ -117,6 +117,9 @@
     $('register').textContent=free()?a.scale+'%':ready?'✓':(a.x>0?'←':a.x<0?'→':'')+(a.y>0?'↑':a.y<0?'↓':'')+(a.angle>0?'↶':a.angle<0?'↷':'');
     $('register').classList.toggle('fit',ready&&!free());
   }
+  const turnGrip='<g data-turn-grip transform="translate(217 23)" stroke="#805135" fill="#fff1ce">'+
+    '<circle r="16" stroke-width="1.4"/><path d="M7 1a8 8 0 1 1-2-7M0-5l6 1-1-6" fill="none" stroke-width="2.2"/>'+
+    '<circle r="23" fill="transparent" stroke="none"/></g>';
   function paper(){
     const mask=hiddenProof(),a=p();
     const carving=free()&&!b.done;
@@ -127,7 +130,7 @@
     document.querySelector('.sample').hidden=free()&&b.done;
     zoom.setAttribute('aria-label',t(carving?'carve':mask&&b.peek===-1?'peek':'zoom'));
     surface.innerHTML=(free()?'':Paper.frames)+Paper.print(b)+(b.done?'':(free()?'':'<g stroke="#476354">'+fixed+'</g>')+
-      '<g id="live"><g opacity=".8">'+Paper.layer({...a,x:0,y:0,angle:0,scale:100,flip:false})+'</g></g>'+(free()?'':'<g id="sights">'+moving+'</g>'));
+      '<g id="live"><g opacity=".8">'+Paper.layer({...a,x:0,y:0,angle:0,scale:100,flip:false})+'</g></g>'+(free()?'':'<g id="sights">'+moving+'</g>'+turnGrip));
     $('register').textContent='';update();
   }
   function swatch(k,active,attr){
@@ -184,9 +187,9 @@
   }
   function endDrag(cancel=false){
     if(!drag)return;
-    const {id,x,y}=drag;drag=null;
-    if(cancel)Object.assign(p(),{x,y});
-    else if(!free()&&Math.hypot(p().x,p().y)<=3)Object.assign(p(),{x:0,y:0});
+    const {id,x,y,angle,turn}=drag;drag=null;
+    if(cancel)Object.assign(p(),{x,y,angle});
+    else if(!turn&&!free()&&Math.hypot(p().x,p().y)<=3)Object.assign(p(),{x:0,y:0});
     surface.classList.remove('dragging');
     if(surface.hasPointerCapture(id))surface.releasePointerCapture(id);
     update();later();
@@ -201,12 +204,20 @@
     if(b.done||drag||hold||e.button!==0||!e.isPrimary)return;
     surface.focus({preventScroll:true});
     lastPrint=-Infinity;
-    drag={id:e.pointerId,pt:point(e,surface),x:p().x,y:p().y};
+    drag={id:e.pointerId,pt:point(e,surface),x:p().x,y:p().y,angle:p().angle,
+      turn:!!e.target.closest('[data-turn-grip]')};
     surface.setPointerCapture(e.pointerId);surface.classList.add('dragging');
   });
   function slide(e){
     if(e.pointerId!==drag?.id)return;
     const q=point(e,surface),x=free()?110:32,y=free()?130:32;
+    if(drag.turn){
+      const bearing=a=>Math.atan2(a.y-140-drag.y,a.x-120-drag.x);
+      const d=bearing(q)-bearing(drag.pt);
+      p().angle=limit(drag.angle+Math.round(Math.atan2(Math.sin(d),Math.cos(d))*180/Math.PI),-18,18);
+      update();
+      return;
+    }
     p().x=limit(Math.round(drag.x+q.x-drag.pt.x),-x,x);
     p().y=limit(Math.round(drag.y+q.y-drag.pt.y),-y,y);
     update();
@@ -269,7 +280,7 @@
   });
 
   // Album views are paged by theme, keeping at most six full impressions live.
-  let page=0,step=-1;
+  let page=0,step=-1,reflect=0;
   function catalogue(){
     const shelf=view==='album';
     const nav='<div class="tabs">'+button('gallery',t('gallery')+' '+data.best.filter(n=>n!=null).length+'/24',pressed(!shelf))+button('album',t('album')+' '+data.album.length+'/48',pressed(shelf))+'</div>';
@@ -319,9 +330,12 @@
       '<div class="drawer">'+Press.blocks[source].map((markup,id)=>button('pick',id===17?t('pen'):svg(markup,'color="#624932"'),'data-id="'+id+'" aria-label="'+t('blockLabel',{letter:id+1})+'"')).join('')+'</div>';
   }
   function carve(){
-    return '<div class="engrave">'+svg(Paper.layer({...edit,x:0,y:0,angle:0,scale:100,flip:false},true),'id="board" aria-label="'+t('carve')+'"')+
+    const axes='<path d="'+(reflect&1?'M120 0v280':'')+(reflect&2?'M0 140h240':'')+
+      '" fill="none" stroke="#fff1c5" stroke-dasharray="6 4" stroke-width="2" pointer-events="none"/>';
+    return '<div class="engrave">'+svg(Paper.layer({...edit,x:0,y:0,angle:0,scale:100,flip:false},true)+(reflect?axes:''),'id="board" aria-label="'+t('carve')+'"')+
       '<div><div class="options">'+button('cut',t('cut'),pressed(tool==='cut'))+button('pen',t('pen'),pressed(tool==='pen'))+button('lift','↶','aria-label="'+t('undo')+'"')+
       '</div><div class="options">'+[3,7,14].map(w=>button('width','<i style="width:'+w+'px;height:'+w+'px"></i>','aria-label="'+w+'" data-width="'+w+'" '+pressed(width===w))).join('')+'</div>'+
+      '<div class="options">'+button('axisX','↔ '+t('reflect'),pressed(reflect&1))+button('axisY','↕ '+t('reflect'),pressed(reflect&2))+'</div>'+
       '<p>'+edit.cuts.length+' / '+Press.maxCuts+'</p>'+button('apply',t('apply'),'class="primary full"')+'</div></div>';
   }
   function content(){
@@ -426,6 +440,8 @@
       case 'apply':applyEdit();return;
       case 'pen':case 'cut':tool=k;break;
       case 'width':width=+d.width;break;
+      case 'axisX':reflect^=1;break;
+      case 'axisY':reflect^=2;break;
       case 'lift':edit.cuts.pop();break;
     }
     fill();
@@ -458,21 +474,21 @@
     const a=[limit(Math.round(q.x),0,240),limit(Math.round(q.y),0,280)];
     if(pts.length>=280||pts.length&&Math.hypot(a[0]-pts.at(-1)[0],a[1]-pts.at(-1)[1])<1.5)return;
     pts.push(a);
-    $('board').querySelector('mask').lastChild.setAttribute('d','M'+pts.join('L')+'l.05 .05');
+    $('board').querySelector('mask').lastChild.setAttribute('d',Paper.cutPath(pen.stroke));
   }
   dialog.addEventListener('pointerdown',e=>{
     const el=e.target.closest('#board');
     if(!el||pen||!e.isPrimary||e.button!==0)return;
     if(edit.cuts.length>=Press.maxCuts){notice('cutLimit');return;}
     el.setPointerCapture(e.pointerId);
-    pen={id:e.pointerId,stroke:{tool,width,points:[]}};
+    pen={id:e.pointerId,stroke:{tool,width,points:[],...(reflect?{reflect}:{})}};
     el.querySelector('mask').insertAdjacentHTML('beforeend',Paper.stroke({tool,width,points:[[0,0]]}));
     draw(e);
   });
   dialog.addEventListener('pointermove',draw);
   for(const ev of ['pointerup','pointercancel','lostpointercapture'])dialog.addEventListener(ev,e=>{
     if(e.pointerId!==pen?.id)return;
-    if(ev==='pointerup')edit.cuts.push(pen.stroke);
+    if(ev==='pointerup'){draw(e);edit.cuts.push(pen.stroke);}
     else $('board')?.querySelector('mask')?.lastChild.remove();
     pen=null;
     // Keep the original touch target alive through touchend. Replacing it

@@ -362,3 +362,8 @@ body dialog[open] { display:grid;grid-template-rows:auto minmax(0,1fr) auto auto
 @media(max-width:340px){
   :root:lang(ru) .actions #hint { padding-inline:1px; gap:1px; }
 }
+#panorama .movable{touch-action:none;user-select:none;cursor:grab}
+#panorama .movable strong{text-decoration:underline dotted #885934;text-underline-offset:2px}
+#panorama.lifting{cursor:grabbing}
+#panorama.lifting .plot *{animation:none;transition:none}
+#panorama .drop{background:#deebcc;outline:2px dashed #57764c;outline-offset:-2px}

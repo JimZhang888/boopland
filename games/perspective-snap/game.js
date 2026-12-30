@@ -70,6 +70,7 @@
   let cam = state.cam,
     mode = state.mode,
     framing = false,
+    lock = null,
     hints = 0,
     view,
     active,
@@ -166,6 +167,8 @@
   }
   function evaluate() {
     view = layout(cam);
+    view.lock = lock;
+    stage.dataset.pinned = lock?.name || '';
     const outcomes = judge(view),
       target = outcomes[Number(mode === 'secret')];
     active = outcomes.find((p) => p.stars) || target;
@@ -173,6 +176,10 @@
     document.body.classList.toggle('ready', ready);
     let label = mode === 'free' ? 'wander' : ready ? (active.id % 2 ? 'found' : 'ready') : feedback(target);
     if (framing && !ready) label = 'panning';
+    if (!ready && !framing) {
+      if (lock) label = 'pinned';
+      else if (mode === 'free' || label === 'drag') label = 'pin';
+    }
     const arrow = $('compass');
     arrow.hidden = label !== 'direction';
     if (!arrow.hidden) {
@@ -189,6 +196,7 @@
   }
   function update() {
     constrain(cam);
+    if (lock && !SnapOptics.register(cam, lock)) lock = null;
     evaluate();
     queueSave();
   }
@@ -216,6 +224,7 @@
     if (!frame && !document.hidden && !modal.open && !reduce.matches) frame = requestAnimationFrame(tick);
   }
   function select(i, m = mode === 'free' ? 'free' : 'main') {
+    lock = null;
     cam = fresh((i + 6) % 6);
     mode = m;
     hints = 0;
@@ -273,7 +282,15 @@
     save();
   }
   const touches = new Map();
-  let pinch;
+  let pinch, press;
+  function togglePin(x, y) {
+    lock = lock ? null : SnapOptics.pin(view, x, y);
+    if (lock) {
+      framing = false;
+      refresh();
+    }
+    evaluate();
+  }
   const distance = () => {
     const [a, b] = touches.values();
     return Math.max(12, Math.hypot(a.x - b.x, a.y - b.y));
@@ -282,6 +299,7 @@
     if (e.button !== 0 || touches.size >= 2) return;
     stage.setPointerCapture(e.pointerId);
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    press = touches.size === 1 ? { x: e.clientX, y: e.clientY } : null;
     if (touches.size === 2) pinch = { d: distance(), mm: cam.mm };
   }
   function drag(e) {
@@ -293,11 +311,19 @@
       update();
       return;
     }
+    const origin = press || prev;
+    if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) < 4) return;
+    press = null;
     const k = 600 / stage.getBoundingClientRect().width;
-    step((e.clientX - prev.x) * k, (e.clientY - prev.y) * k);
+    step((e.clientX - origin.x) * k, (e.clientY - origin.y) * k);
   }
   function end(e) {
-    if (touches.delete(e.pointerId) && !touches.size) settle();
+    if (!touches.delete(e.pointerId) || touches.size) return;
+    if (press && e.type === 'pointerup') {
+      const r = stage.getBoundingClientRect();
+      togglePin((press.x - r.left) * 600 / r.width, (press.y - r.top) * 600 / r.height);
+    } else settle();
+    press = null;
   }
   function adjust(delta) {
     cam.mm += delta;
@@ -308,7 +334,16 @@
     const d = e.shiftKey ? 3 : 12;
     const arrows = { ArrowUp: [0, -d], ArrowRight: [d, 0], ArrowDown: [0, d], ArrowLeft: [-d, 0] };
     if (e.target === zoom && arrows[e.key]) return;
-    if (arrows[e.key]) step(...arrows[e.key]);
+    if (e.code === 'KeyL' && !e.repeat) {
+      if (lock) togglePin(0, 0);
+      else {
+        const b = view.props[Number(mode === 'secret')].box;
+        const x = b.x + b.w / 2, y = b.y + b.h / 2;
+        if (x >= 0 && x <= 600 && y >= 0 && y <= 600) togglePin(x, y);
+        if (!lock) togglePin(view.hero.x + view.hero.w / 2, view.hero.y + view.hero.h / 2);
+      }
+    }
+    else if (arrows[e.key]) step(...arrows[e.key]);
     else if (['+', '='].includes(e.key)) adjust(1);
     else if (e.key === '-') adjust(-1);
     else if (e.code === 'Space' && !e.target.closest('button,a')) {
@@ -394,7 +429,7 @@
       panel === 'photo' ? (fromAlbum ? 'album' : preview.stars ? 'success' : 'print') : panel
     );
     if (panel === 'help') {
-      for (const n of [1, 2, 3]) inside.append(element('p', '', t('guide' + n)));
+      for (const n of [1, 2, 4, 3]) inside.append(element('p', '', t('guide' + n)));
     } else if (panel === 'switch') {
       const menu = element('div', 'tools');
       for (const m of modes)
@@ -536,11 +571,13 @@
     $('nextBtn').onclick = () => select(cam.scene + 1);
     $('resetBtn').onclick = () => select(cam.scene, mode);
     $('frameBtn').onclick = () => {
+      lock = null;
       framing = !framing;
       refresh();
       evaluate();
     };
     $('hintBtn').onclick = () => {
+      lock = null;
       hints = Math.min(2, hints + 1);
       framing = false;
       refresh();

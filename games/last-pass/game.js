@@ -97,7 +97,7 @@ function canToggle(){return !state.flags.loft&&state.passes<4}
 function coaching(){
   if(!L.shootable(state)){
     if(state.passes>=4)return 'limit';
-    return state.task==='lead'&&!state.flags.lead?'run':'pass';
+    return state.task==='lead'&&!state.flags.lead?'run':!lob&&!state.passes?'curl':'pass';
   }
   return 'shoot'
 }
@@ -213,6 +213,7 @@ function open(page){
   $('heading').textContent=tr(page);$('content').replaceChildren();
   if(page==='help'){
     for(const n of [1,2,3])text('p',n+'.  '+tr('help'+n));
+    text('p',tr('curl'));
     text('p',tr('team')+' Lv.'+(rank()+1)+'  ·  '+tr('growth'));
     if(db.best[game.index]){
       const best=db.best[game.index];
@@ -263,6 +264,13 @@ function find(p){
   const hit=players.sort((a,b)=>a.d-b.d)[0];
   return hit.d<=34?hit.i:-1
 }
+function delivery(points,end){
+  if(!end||end.y<96||state.passes>=4)return null;
+  const to=find(end);
+  if(to<0||to===state.owner)return null;
+  const target=L.runs(state,{paths})[to].path.at(-1);
+  return {to,lob,paths,curl:lob?0:L.curvePass(state.us[state.owner],target,points)}
+}
 function shot(points){
   const a=state.us[state.owner],end=points.at(-1);
   const frac=(a.y-homeY)/Math.max(a.y-end.y,1);
@@ -306,6 +314,10 @@ canvas.onpointerup=e=>{
   if(i>=0&&i!==state.owner){
     if(state.passes===4){notify('shoot');return}
     move({to:i,lob,paths});return
+  }
+  if(i===state.owner&&len>14){
+    const pass=delivery(points,end);
+    if(pass){move(pass);return}
   }
   if(i===state.owner||p.y<90){
     if(!L.shootable(state)){notify(state.passes===4?'limit':'pass');return}
@@ -363,7 +375,10 @@ function paint(now,dt,resizing=false){
   }
   const projected={...paths},fx={};
   if(drag&&drag.len>9){
-    if(drag.i===state.owner&&L.shootable(state))fx.shot=shot(drag.points);
+    if(drag.i===state.owner){
+      fx.pass=delivery(drag.points,drag.points.at(-1));
+      if(!fx.pass&&L.shootable(state))fx.shot=shot(drag.points);
+    }
     else if(drag.i>=0&&drag.i!==state.owner)projected[drag.i]=drag.points;
   }else if(!game.cup&&state.result==='plan'&&!game.moves.length&&!Object.keys(paths).length&&!db.best[game.index]&&game.index<2){
     fx.hint=game.index===0?{x:263,y:54}:{x:299,y:210};

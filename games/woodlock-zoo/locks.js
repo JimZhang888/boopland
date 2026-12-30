@@ -98,6 +98,34 @@
     }
     return {pos:p,s:add(s,i,p),hit};
   }
+  // Loosen a particular joint without moving the jammed piece. Find all
+  // equally short first moves. This is independent of the toy's final pose.
+  function loosen(level,s,rail,to) {
+    const open=q=>slide(level,q,rail,to).pos===to;
+    if(open(s))return {ready:true,options:[]};
+    const seen=new Set([s]),options=new Map();
+    let layer=new Map([[s,new Set()]]);
+    while(layer.size){
+      const next=new Map();
+      for(const [q,leads] of layer){
+        for(const i of level.rails)if(i!==rail)for(let stop=0;stop<3;stop++){
+          const r=slide(level,q,i,stop);
+          if(r.pos!==stop||seen.has(r.s))continue;
+          const paths=next.get(r.s)||new Set();
+          if(q===s)paths.add(3*i+stop);
+          else for(const lead of leads)paths.add(lead);
+          next.set(r.s,paths);
+        }
+      }
+      for(const [q,leads] of next){
+        seen.add(q);
+        if(open(q))for(const key of leads)options.set(key,{i:Math.floor(key/3),to:key%3});
+      }
+      if(options.size)break;
+      layer=next;
+    }
+    return {ready:false,options:[...options.values()]};
+  }
   function routes(level,goal) {
     // Reverse breadth-first search. Any continuous straight drag costs one.
     const table=new Map([[goal,{distance:0}]]), queue=[goal];
@@ -113,7 +141,7 @@
     return table;
   }
   const levels=blueprints.map(prepare);
-  const api={axis,normal,signs,levels,slide,routes,bounds,overlap};
+  const api={axis,normal,signs,levels,slide,routes,loosen,bounds,overlap};
   if(typeof module==='object' && module.exports) module.exports=api;
   else host.WoodLocks=api;
 })(globalThis);

@@ -205,6 +205,10 @@
       }
       const hit = Math.max(1,s.enemy.atk-s.armor), cost = hit + (s.food ? 0 : 3);
       action('retreat',t('retreat'),cost>=s.hp ? 'danger' : '', '−'+cost+' ♥'+(s.food ? ' −1 '+t('food') : '')).title = s.food ? t('retreatTip',{hit}) : t('rule3');
+      if (E.canLure(s)) {
+        const btn = action('lure',t('lure'),'low','−2 '+t('food'));
+        btn.title = t('lureGuide'); btn.disabled = s.food < 2;
+      }
     }
     if (phase === 'treasure') {
       title = t('treasureTitle'); icon = 'chest';
@@ -280,7 +284,7 @@
       const row = node('p'); row.innerHTML = art(pic); row.append((header ? t(header)+' · ' : '')+t(key)); guide.append(row);
     }
     if (s.role) {
-      line('hero','questGuide'); line('rune','gateGuide'); line('dew','waterGuide'); line('camp','campGuide');
+      line('hero','questGuide'); line('rune','gateGuide'); line('dew','waterGuide'); line('supply','lureGuide'); line('camp','campGuide');
       E.roles.forEach(r => line(hero(r),r+'Tip',r));
       guide.append(node('h3',t('endings')));
       ends.forEach((id,i) => line(['flower','camp','exit'][i],id+'Goal',id));
@@ -344,7 +348,7 @@
       if (E.adjacent(state.pos,i) === !['q','e','z','c'].includes(key)) execute(i);
     }
     if (key === 'h') { event.preventDefault(); execute('potion'); }
-    if (state.phase === 'combat' && ['1','2','3'].includes(key)) { event.preventDefault(); execute(['','attack','guard','retreat'][key]); }
+    if (state.phase === 'combat' && ['1','2','3','4'].includes(key)) { event.preventDefault(); execute(['','attack','guard','retreat','lure'][key]); }
   });
   window.addEventListener('boopland:languagechange', () => render());
   createBoard(); render();

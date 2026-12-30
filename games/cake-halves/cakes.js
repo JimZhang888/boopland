@@ -126,5 +126,11 @@ const Pastry = (() => {
     }
     return {index,flavor,points,sweets,goal:goal??target,limit:limit??[12,10,9,8,8,8][index]??(index<12?7:index<24?6:5)};
   }
-  return {rng,cut,make,measure,count:recipes.length,dot};
+  function aim(p,q){
+    const dx=q.x-p.x,dy=q.y-p.y,length=Math.hypot(dx,dy);
+    if(length<48)return null;
+    const n={x:-dy/length,y:dx/length};
+    return {n,d:dot(p,n),length};
+  }
+  return {aim,rng,cut,make,measure,count:recipes.length,dot};
 })();

@@ -1,4 +1,5 @@
-BooplandI18n.register('post99', {
+{
+const lexicon = {
   "zh-CN": {
     "title": "九十九号邮局",
     "map": "街区邮路图",
@@ -2169,4 +2170,13 @@ BooplandI18n.register('post99', {
     "note21": "Una dopo l’altra le luci si sono accese lungo la discesa fino al fiume.",
     "note22": "Sulla barca manca una lettera. Il gatto dice di averla lasciata al cartello."
   }
-});
+};
+  const extrapen = {
+    pen: "从已走过的地点划线排邮路，往回划可撤回|Drag from a visited stop. Trace back to undo.|通った地点からなぞろう。戻ると取り消し|지나온 곳에서 그리세요. 되짚으면 취소|Tracez depuis une étape. Revenez pour effacer.|Ab einem besuchten Ort ziehen. Zurück löscht.|Traza desde una parada. Vuelve para borrar.|Desenhe da parada visitada. Volte para apagar.|Kéo từ điểm đã qua. Kéo ngược để xóa.|Geçtiğin yerden çiz. Geri git, sil.|Tarik dari titik yang dilalui. Tarik balik untuk hapus.|從已走過的地點劃線排郵路，往回劃可撤回|Ведите от пройденной точки. Назад — стереть.|Traccia da una tappa. Torna indietro per cancellare.",
+  };
+  for(const [key,line] of Object.entries(extrapen)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{lexicon[lang][key]=values[i]});
+  }
+BooplandI18n.register('post99', lexicon);
+}

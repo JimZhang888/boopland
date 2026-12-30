@@ -35,6 +35,8 @@
     try{ (window.BooplandFeed?.storage ?? localProgress).setItem(saveKey,JSON.stringify({level,best,route})); saved=true }
     catch{ saved=false }
   }
+  // Keep completion in the optional district independent of the original streets.
+  const unlocked=i=>i===0||i===18||!!best[i]||!!best[i-1];
   function load(){
     let data;
     try {data=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(saveKey))}catch{}
@@ -44,7 +46,7 @@
         if(G.won(b,r.at(-1)))best[i]=path.slice(0,r.length-1)
       }
     }
-    const valid=Number.isInteger(data?.level)&&data.level>=0&&data.level<levels&&data.level<=best.length;
+    const valid=Number.isInteger(data?.level)&&data.level>=0&&data.level<levels&&unlocked(data.level);
     openLevel(window.BooplandFeed?.pick(levels) ?? (valid?data.level:Math.min(best.length,levels-1)),valid?data.route:[])
   }
   function paint(){
@@ -84,6 +86,7 @@
       if(used&&choices.length===3)id='turn';
       else if(used&&choices.length>3)id='walk'
     }
+    if(level>=18&&(!route.length||k==='C'))id='cable';
     if(k==='!')id='fragile';
     if(k==='*'&&s.suns===G.collect(board))id='lit';
     if(G.won(board,s))id='win';else if(!solution)id='dead';
@@ -107,7 +110,7 @@
       if(s.gone&1<<i)continue;
       const btn=document.createElement('button'),k=board[i][3];
       btn.value=i;
-      const name=i===board.length-1?'goal':k==='L'?'lift':k==='S'?'lever':k==='!'?'fragile':k==='*'&&!(s.suns&1<<i)?'sun':'roof';
+      const name=i===board.length-1?'goal':k==='C'?'district':k==='L'?'lift':k==='S'?'lever':k==='!'?'fragile':k==='*'&&!(s.suns&1<<i)?'sun':'roof';
       btn.ariaLabel=t(name,{n:i+1});
       if(!G.options(board,s).includes(i))btn.tabIndex=-1;
       btn.onfocus=()=>{if(btn.matches(':focus-visible')){focus=i;paint()}};
@@ -135,7 +138,7 @@
     if(G.won(board,s)&&(!best[level]||route.length<best[level].length))best[level]=route.slice();
     save();
     if(prev&&!motion.matches){
-      anim={prev,a,begin:performance.now(),f:offset,offset,duration:prev.view!==s.view?Math.max(80,340*(1-offset)):s.at!==prev.at?330:400};
+      anim={prev,a,begin:performance.now(),f:offset,offset,duration:prev.view!==s.view?Math.max(80,340*(1-offset)):s.at!==prev.at?(board[s.at][3]==='C'&&board[prev.at][3]==='C'?590:330):400};
       stage.setAttribute('aria-busy','true');
     }
     update();
@@ -213,8 +216,9 @@
       }
     }else if(id==='map'){
       for(let i=0;i<levels;i++){
+        if(i===18)add('strong',t('district')).style.gridColumn='1/-1';
         const done=best[i],b=add('button',String(i+1),'level'+(done?.length===par[i]?' perfect':'')+(i===level?' now':''));
-        b.disabled=!window.BooplandFeed && i>best.length;
+        b.disabled=!window.BooplandFeed && !unlocked(i);
         b.ariaLabel=t('level',{n:i+1})+(done?' · '+t('best',{n:done.length}):'');
         if(done){const v=document.createElement('span');v.textContent=done.length+' / '+par[i];b.append(v)}
         b.onclick=()=>i===level&&!G.won(board,s)&&solution?closePanel():openLevel(i)
@@ -225,7 +229,7 @@
     }else{
       if(id==='help'){
         add('p',t('how'));add('p',t('count'));
-        for(const [k,text] of [['*','need'],['L','lift'],['S','lever'],['!','fragile']])if(board.some(p=>p[3]===k))add('p',t(text))
+        for(const [k,text] of [['*','need'],['L','lift'],['S','lever'],['!','fragile'],['C','cable']])if(board.some(p=>p[3]===k))add('p',t(text))
       }else{
         add('p',t('level',{n:level+1})+' · '+score.textContent);
         if(best[level])add('p',t('best',{n:best[level].length}));

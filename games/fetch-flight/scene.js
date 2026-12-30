@@ -120,6 +120,15 @@ window.FetchScene = function(canvas) {
     const aligned=!a.missed&&!a.crash;
     const blue='#3e7797';
 
+    if(aim&&a.spin){
+      const neutral=F.curve(l,a.x,a.y);
+      c.beginPath();
+      for(let i=0;i<=50;i++){
+        const p=at(neutral,.5+(neutral.stop-.5)*i/50);
+        c.lineTo(p.x,p.y*sy);
+      }
+      c.setLineDash([4,9]); c.lineWidth=3; c.strokeStyle='#b38b627f'; c.stroke(); c.setLineDash([]);
+    }
     const limit=a.crash?a.crash/a.time:1;
     if(a.crash)track(limit,1,'#c5907652',2,[5,14]);
     track(0,limit,aim?(aligned?'#478260':blue):'#c7aa7fc4',aim?3.6:2.8,[10,12]);
@@ -231,7 +240,7 @@ window.FetchScene = function(canvas) {
       if(blocked&&!reduce)burst(dx,dy,g.t-a.crash,'#d45430');
     }
     if(!aim&&!caught)oval(dx,ground,27,4,'#79563832');
-    disc(dx,dy,r,aim?time*1.7:Math.min(t,a.drop)*22,unit*.95);
+    disc(dx,dy,r,aim?time*1.7:Math.min(t,a.drop)*(a.spin===-1?-32:a.spin?32:22),unit*.95);
     if(!aim&&stage!=='done'&&jump==null&&Math.abs(t-a.beat)<=l.window) {
       local(dogX,ground-150*unit,0,unit);
       pen('M-16 0 L0 -15 L16 0 M-16 -18 L0 -33 L16 -18','#497e56',5.2);

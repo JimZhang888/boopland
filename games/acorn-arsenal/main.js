@@ -161,6 +161,7 @@
       else if(s.level<=7&&s.wave===0)k='t'+s.level;
       else k=['mixed','splitTip','count','t7'][s.wave%4===3&&s.level<7?0:s.wave%4]
     }else if(s.phase==='fight'){
+      if(s.lanes.some(l=>l.ammo.length))k='relay';
       for(let i=0;i<s.lanes.length;i++){
         const r=E.tally(s,i);
         if(!r.counts.some(Boolean)&&s.lanes[i].bugs.some(b=>b.hp>0&&b.p>.05)){
@@ -270,7 +271,7 @@
       button(foot,'reset',()=>start(E.make(s.level)));
     }else if(modal==='help'){
       d.innerHTML='<div class="pair">'+icon('nut')+'×2 → 2 × 1 ♥ '+icon('blue')+'×1 → 4 ♥</div>'+
-        ['rules','count','supply','supply2','splitTip','mixed','t3','t5','t6','t7'].map(para).join('')+'<p class="key">'+T('keys')+'</p>';
+        ['rules','relay','count','supply','supply2','splitTip','mixed','t3','t5','t6','t7'].map(para).join('')+'<p class="key">'+T('keys')+'</p>';
       button(foot,'guide',()=>open('guide'));
       button(foot,'close',close,'primary')
     }else if(modal==='guide'){
@@ -289,6 +290,24 @@
       const l=s.lanes[selected],r=E.tally(s,selected);
       title(T('tower',{l:letter(selected)}));
       d.innerHTML='<div class="box">'+formGuide(l,selected)+'<div class="pair">'+T('ready')+inventory(r.counts)+T('incoming')+inventory(r.inbound)+'</div></div>';
+      if(r.all.some(Boolean)){
+        const desc=document.createElement('p');
+        desc.textContent=T('relay');d.append(desc);
+        const pass=document.createElement('div');pass.className='pair';pass.style.gridColumn='1/-1';d.append(pass);
+        s.lanes.forEach((_,i)=>{
+          if(i===selected)return;
+          r.all.forEach((qty,type)=>{
+            if(!qty)return;
+            const b=button(pass,'relay',()=>{
+              if(!E.relay(s,selected,i,type))return;
+              announce('sent',{l:letter(i)});sound('send');persist('play');close();
+            });
+            b.disabled=!r.counts[type];
+            b.innerHTML=icon(type?'blue':'nut',19,22)+' ×1 → '+letter(i);
+            label(b,T(type?'pierce':'normal')+' · '+T('send',{l:letter(i)}));
+          });
+        });
+      }
       const limit=E.mods(s.level);
       if(limit&&s.phase==='plan'){
         $('#sheet').dataset.view='upgrade';

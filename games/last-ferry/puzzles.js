@@ -165,6 +165,18 @@ const FerryPuzzles = (() => {
     return null;
   }
 
+  // A draft extends a live position. Never edit the real manifest or ledger,
+  // even when a later crossing in the draft is invalid.
+  function draft(l,start,moves){
+    if(!Array.isArray(moves)||moves.length>5)return null;
+    const s={...start,history:[]};
+    for(const m of moves){
+      if(s.east===l.all||inspect(l,s,m).error)return null;
+      s.selected=m;
+      sail(l,s);
+    }
+    return s;
+  }
   function replay(l,moves) {
     if (!Array.isArray(moves)) return null;
     const s=newGame();
@@ -199,7 +211,7 @@ const FerryPuzzles = (() => {
     return chart('PLTAFC','PL/PT','CL+T AP+F',[125,105,150],21);
   }
 
-  return { items, levels, chart, daily, weight, dock, pilots, limit, cost, inspect, newGame, sail, undo, shortest, replay };
+  return { items, levels, chart, daily, weight, dock, pilots, limit, cost, inspect, newGame, sail, undo, shortest, draft, replay };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = FerryPuzzles;

@@ -125,7 +125,7 @@ const Colony = (() => {
   function pick(s,a,r) {
     let best=0,id=null;
     const scouts=s.ants.filter(b=>b.load===-1||s.tiles[b.dest]==='amber'&&!b.load);
-    if(scouts.length<2){
+    if(scouts.length<(s.porters??2)){
       const dest=maps[s.level].amber.find((i,j)=>s.tiles[i]==='amber'&&
         s.relics[j]+scouts.filter(b=>b.dest===i||b.from===i).length<4);
       if(dest!=null)return dest;
@@ -241,6 +241,7 @@ const Colony = (() => {
     if(s?.version!==1||![0,1,2].includes(s.level)||!Array.isArray(s.tiles)||s.tiles.length!==20)return false;
     const range=(x,min,max)=>Number.isFinite(x)&&x>=min&&x<=max;
     const int=(x,min,max)=>Number.isInteger(x)&&range(x,min,max);
+    if(s.porters!==undefined&&!int(s.porters,0,4))return false;
     const m=maps[s.level];
     if(s.tiles.some((v,i)=>i===queen?v!=='queen':m.rock.includes(i)?v!=='rock':
        ![...rooms,'empty','soil','amber'].includes(v))||!Array.isArray(s.ants)||!int(s.ants.length,4,limit(s))||

@@ -94,7 +94,7 @@
  }
  function planner(body,actions){
    const choice=state.phase==='select';
-   nav(body,['swap','hint','quests'],tab,k=>{tab=k;first=second=-1;fillModal();});
+   nav(body,['swap','lineRoll','hint','quests'],tab,k=>{tab=k;first=second=-1;fillModal();});
    const score=currentScore(),head=el('div','task-line');
    head.append(el('strong','',quest(state,score)),el('span','',t('swap')+' ×'+state.swaps));
    body.append(head);
@@ -106,7 +106,26 @@
      });
      body.append(list);
    }else if(!choice)body.append(el('p','',t('emptyDetails')),pathInfo(state.route),el('p','',t('questRule')));
-   else if(tab==='swap'){
+   else if(tab==='lineRoll'){
+     const layout=el('div','swap-layout'),info=el('div','swap-info');
+     const grid=drawGrid(state.board,state.locked.flatMap((v,i)=>v?[i]:[]));
+     const pick=el('div','tracks');
+     const inLane=(i,lane)=>E.track(lane,i)&&!state.locked[i];
+     [...grid.children].forEach((b,i)=>b.classList.toggle('picked',inLane(i,first)));
+     for(let lane=0;lane<6;lane++){
+       const b=btn((lane<3?'→ ':'↓ ')+(lane%3+1),()=>{
+         first=lane;fillModal();
+         $('modal-body').querySelector('[data-lane="'+lane+'"]').focus({preventScroll:true});
+       },'',!state.rerolls||!state.board.some((_,i)=>inLane(i,lane)));
+       b.dataset.lane=lane;b.setAttribute('aria-pressed',String(lane===first));pick.append(b);
+     }
+     info.append(el('p','',t('lineTip')),pick);
+     layout.append(grid,info);body.append(layout);
+     const apply=btn(t('lineRoll')+' · −1',()=>{
+       dispatch({type:'lineRoll',lane:first});closeModal();
+     },'primary',first<0||!state.rerolls);
+     apply.id='roll-line';actions.append(apply);
+   }else if(tab==='swap'){
      const swap=i=>{const b=state.board.slice();[b[first],b[i]]=[b[i],b[first]];return b;};
      const b=second<0?state.board:swap(second),held=state.locked.slice();
      if(second>=0)[held[first],held[second]]=[held[second],held[first]];
@@ -203,7 +222,7 @@
    for(const f of e.frames){
      result=E.score({...e,route:state.route},f.board);
      const card=el('div','frame');
-     card.append(el('span','tiny',t(f.action,{n:''}).replace(/\s*·\s*$/,'')),drawGrid(f.board,f.held),
+     card.append(el('span','tiny',f.action==='lineRoll'?t('lineRoll')+(f.lane<3?' →':' ↓')+(f.lane%3+1):t(f.action,{n:''}).replace(/\s*·\s*$/,'')),drawGrid(f.board,f.held),
        el('strong','',result.total+(last?' ('+delta(result.total-last)+')':'')));
      film.append(card);last=result.total;
    }
@@ -268,9 +287,10 @@
    const next=E.reduce(state,action);
    if(next===state){if(action.type==='lock')$('status').textContent=t('lockLimit',{n:E.limits(state).locks});return false;}
    state=next;save();if(['won','lost'].includes(state.phase))remember();render();refreshStatus(action);
-   if(action.type==='spin'||action.type==='reroll'){
+   if(action.type==='spin'||action.type==='reroll'||action.type==='lineRoll'){
      [...$('reels').children].forEach((tile,i)=>{
        if(action.type==='reroll'&&state.locked[i])return;
+        if(action.type==='lineRoll'&&(!E.track(action.lane,i)||state.locked[i]))return;
        tile.style.animationDelay=(i%3)*45+'ms';
        tile.classList.add('animate');
      });

@@ -72,5 +72,14 @@
   row('item15','紫水晶','Amethyst','アメジスト','자수정','Améthyste','Amethyst','Amatista','Ametista', "Thạch anh tím", "Ametist", "Kecubung", "紫水晶", "Аметист", "Ametista");
   row('item16','月牙古币','Moon coin','月の古銭','달 동전','Écu lunaire','Mondmünze','Moneda lunar','Moeda lunar', "Cổ tệ trăng khuyết", "Hilalli eski sikke", "Koin kuno bulan sabit", "月牙古幣", "Монета с полумесяцем", "Moneta antica con falce di luna");
   row('item17','菊石化石','Ammonite','アンモナイト','암모나이트','Ammonite','Ammonit','Amonita','Amonite', "Hóa thạch cúc đá", "Ammonit fosili", "Fosil amonit", "菊石化石", "Аммонит", "Ammonite");
+  const extraswi = {
+    swirl: "沿内圈旋出回流|Turn on inner ring|内側の輪を回す|안쪽 원 돌리기|Tournez dans le petit cercle|Innenring nachfahren|Gira en el aro interior|Gire no aro interno|Xoay theo vòng trong|İç halkada çevir|Putar di cincin dalam|沿內圈旋出回流|Крути по малому кругу|Gira nel cerchio interno",
+    flush: "滑向绿圈，借力冲沙|Slide to green to flush|緑の輪へ流そう|초록 원으로 밀기|Glissez vers le vert|Zum Grün ziehen|Ve al verde para lavar|Vá ao verde para lavar|Trượt đến vòng xanh|Yeşile kaydır|Geser ke hijau|滑向綠圈借力沖沙|Сдвинь к зелёному|Scorri verso il verde",
+    swirlRule: "在内圈沿一个方向转半圈，亮起后不松手推到绿圈，用回流省水冲沙。聚焦淘金盘后用 ← → 转动、↑ 推出、↓ 收回。|Turn halfway round the inner ring in one direction. When it lights, slide to green to rinse with less water. Focus the pan and use ← → to turn, ↑ out, ↓ in.|内輪を同じ向きに半周し、光ったら緑の輪に滑らせて節水。皿を選び ← → 回転、↑ 外、↓ 中。|안쪽 원을 한 방향으로 반 바퀴 돌려 빛나면 초록 원으로 밀어 물을 아껴요. 접시 선택 후 ← → 회전, ↑ 밖, ↓ 안.|Faites un demi-tour intérieur puis glissez sur le vert pour économiser l’eau. Sélectionnez le tamis. ← → tourner, ↑ sortir, ↓ rentrer.|Innen eine halbe Runde drehen, dann zum Grün ziehen und Wasser sparen. Pfanne wählen. ← → drehen, ↑ außen, ↓ innen.|Da media vuelta interna y desliza al verde para ahorrar agua. Enfoca la batea. ← → girar, ↑ fuera, ↓ dentro.|Dê meia volta interna e deslize ao verde para poupar água. Foque a bateia. ← → girar, ↑ fora, ↓ dentro.|Xoay nửa vòng trong rồi trượt ra xanh để tiết kiệm nước. Chọn chảo. ← → xoay, ↑ ra, ↓ vào.|İçte yarım tur dön, yeşile kaydır ve su tasarrufu yap. Tavayı seç. ← → döndür, ↑ dış, ↓ iç.|Putar setengah lingkaran dalam lalu geser ke hijau agar hemat air. Pilih panci. ← → putar, ↑ luar, ↓ dalam.|在內圈沿一個方向轉半圈，亮起後不鬆手推到綠圈，用回流省水沖沙。聚焦淘金盤後用 ← → 轉動、↑ 推出、↓ 收回。|Сделай пол-оборота по малому кругу и веди к зелёному для экономии воды. Выбери лоток. ← → поворот, ↑ наружу, ↓ внутрь.|Fai mezzo giro interno e scorri verso il verde per risparmiare acqua. Seleziona il piatto. ← → gira, ↑ fuori, ↓ dentro.",
+  };
+  for(const [key,line] of Object.entries(extraswi)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{words[lang][key]=values[i]});
+  }
   BooplandI18n.register('bear-gold-pan',words);
 })();

@@ -135,7 +135,8 @@
     ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
     ctx.drawImage(backdrop,0,0);
     transform(ctx);
-    Art.draw(ctx,{tiles:tiles(),fixed:l.fixed,l:layout,run,t,selected,hint,hover,phase,free:sandbox,reduce:reduce.matches});
+    const draft=pointer?.path?.length>1?E.chain(pointer.path):[];
+    Art.draw(ctx,{draft,tiles:tiles().concat(draft),fixed:l.fixed,l:layout,run,t,selected,hint,hover,phase,free:sandbox,reduce:reduce.matches});
     if(pointer?.zoom&&hover&&!run){
       const [u,v]=layout.point(hover),radius=50,size=radius/2.05;
       const x=Math.min(Math.max(u,radius+4),canvas.width/dpr-radius-4);
@@ -152,7 +153,7 @@
     if(phase==='won')return !sandbox&&data.solved.every(Boolean)?'all':'win';
     if(run)return 'running';
     if(notice)return notice;
-    if(sandbox)return storage?'build':'noSave';
+    if(sandbox)return storage?kind==='tile'?'stroke':'build':'noSave';
     if(!count('tile')&&!count('fork'))return data.level>=12?'readyFork':'ready';
     if(data.level===0)return 'open';
     if(data.level===6||kind==='fork')return 'split';
@@ -275,6 +276,7 @@
     if(!origin)return;
     canvas.setPointerCapture(e.pointerId);
     const touch=pointer={origin,id:e.pointerId,x:e.clientX,y:e.clientY};
+    if(sandbox&&!origin.k&&kind==='tile')touch.path=[origin];
     setTimeout(()=>{
       if(pointer!==touch)return;
       touch.zoom=true;hover=touch.target||origin;paint()
@@ -284,6 +286,7 @@
     if(!pointer||pointer.id!==e.pointerId)return;
     if(Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>8)pointer.moved=true;
     pointer.target=locationOf(e);
+    if(pointer.moved&&pointer.path)pointer.path=E.trace(pointer.path,pointer.target,l.grid,placed);
     if(pointer.moved||pointer.zoom){
       if(layout.scale<48)pointer.zoom=true;
       hover=pointer.target;paint()
@@ -291,9 +294,15 @@
   };
   canvas.onpointerup=e=>{
     if(!pointer||pointer.id!==e.pointerId)return;
-    const {origin:p,moved,zoom}=pointer,q=locationOf(e);
+    const {origin:p,moved,zoom,path}=pointer,q=locationOf(e);
     pointer=hover=null;
     if(run||dialog.open||!q)return paint();
+    if(path&&moved){
+      const line=E.trace(path,q,l.grid,placed);
+      if(line.length<2)return paint();
+      const group=E.chain(line);
+      return mutate(()=>{placed.push(...group);selected=group.at(-1)})
+    }
     if(zoom&&E.same(p,q)&&placed.includes(p)){selected=p;return update()}
     if(!moved&&E.same(p,q))return tap(p);
     if(placed.includes(p)){

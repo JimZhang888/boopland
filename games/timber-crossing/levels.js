@@ -44,4 +44,19 @@ const Crossings = [
   ['R2','d212 m421 d241 h241','754',1,1],
   ['R1','h131 h112 e223 e244','664',1,1]
 ];
+// A pair of timbers must meet at each pier. Keep the original indices stable.
+Crossings.pairs=[
+  ["L","k3212 d114","43",0,0,true],
+  ["R","j3312 j1342","46",0,0,true],
+  ["R","e131 j2141 k3212","44",0,0,true],
+  ["R1","d431 n223 l244","44",0,0,true],
+  ["L2","f242 d432 g232","54",0,0,true],
+  ["R1","e142 d423 n444","54",0,0,true],
+  ["R1","e431 l212 f341 l231","645",1,0,true],
+  ["L1","m424 g221 e432 d341","534",1,0,true],
+  ["L2","e144 f143 d412 m333","445",1,0,true],
+  ["R1","g234 g311 m321 g144","534",1,1,true],
+  ["L1","e244 h121 e324 h223","545",1,1,true],
+  ["R2","h221 d442 d443 i3422","463",1,1,true]
+];
 if(typeof module!=='undefined') module.exports=Crossings;

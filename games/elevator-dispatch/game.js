@@ -40,7 +40,7 @@
   const remaining=at=>'+'+Math.ceil(at-shift.now)+'s';
   let shift=new Shift(window.BooplandFeed?.pick(count) ?? 0), book={}, previous={}, sessions={}, volatile=false;
   let mode='all', speed=1, auto=false, modal='', returnFocus, previousModal='';
-  let draft=[],draftMode,planError='',flash=null;
+  let draft=[],draftMode,planError='',draftTarget=0,flash=null;
   let requestId=0,lastFrame=null,lastPaint=-Infinity,lastSave=0;
   let drawingWidth=1,routeSignature='',cabinSignature='',signalSignature='',paintedStops=0;
 
@@ -217,12 +217,13 @@
       el.setAttribute('aria-label',el.title);
     }
   }
+  const zoneName=m=>modes.includes(m)?t(m):t('express')+' '+marks[m];
   function drawRoute() {
     const sig=[BooplandI18n.language,shift.pending,shift.zones].join('/');
     if(sig===routeSignature) return;
     routeSignature=sig;
     const buttons=shift.pending.map((f,i)=>{
-      const b=button(f+marks[shift.zones[i]],()=>{shift.cancel(i);flash=null;refresh();save();},'ticket',t('remove',{i:i+1,n:f})+' · '+t(shift.zones[i]));
+      const b=button(f+marks[shift.zones[i]],()=>{shift.cancel(i);flash=null;refresh();save();},'ticket',t('remove',{i:i+1,n:f})+' · '+zoneName(shift.zones[i]));
       b.append(html('small','×'));
       return b;
     });
@@ -445,7 +446,7 @@
           draft.splice(i,1);
           draft=draft.filter(([n],j,a)=>n!==(j?a[j-1][0]:shift.trip?.to));
           planError='';preview();
-        },'ticket',t('remove',{i:i+1,n:f})+' · '+t(m));
+        },'ticket',t('remove',{i:i+1,n:f})+' · '+zoneName(m));
         rows.push(chip);
       }
       const queue=html('div',undefined,'route');
@@ -457,18 +458,45 @@
           html('b',t('score')+'  '+sim.score));
         display.append(summary);
       }
-      write(alert,planError||(sim.left>shift.left?t('walked',{n:sim.left-shift.left}):''));
+      write(alert,planError?t(planError):(sim.left>shift.left?t('walked',{n:sim.left-shift.left}):''));
     }
     zones(z,draftMode,m=>{
       draftMode=m;
-      for(const b of z.children) b.setAttribute('aria-pressed',String(b.dataset.mode===m));
+      for(const b of z.querySelectorAll('button')) b.setAttribute('aria-pressed',String(b.dataset.mode===m));
     });
-    for(let i=1;i<=5;i++) keys.append(button(i,()=>{
-      if(draft.length>=5) planError=t('full');
-      else if((draft.at(-1)?.[0]??shift.trip?.to)===i) planError=t('duplicate');
-      else {draft.push([i,draftMode]);planError='';}
+    const pair=html('label',undefined,'express');
+    const target=html('select');
+    target.id='express';
+    for(let i=0;i<=5;i++){
+      const option=html('option',i?'→ '+i:'—');
+      option.value=String(i);target.append(option);
+    }
+    pair.append(html('span',t('direct')),target);
+    z.append(pair);
+    target.value=String(draftTarget);
+    target.onchange=()=>{
+      draftTarget=+target.value;
+      for(const b of keys.children)b.disabled=+b.dataset.floor===draftTarget;
+    };
+    for(let i=1;i<=5;i++) {
+      const b=button(i,()=>{
+      const to=+target.value;
+      if(draft.length+(to?2:1)>5) planError='full';
+      else if((draft.at(-1)?.[0]??shift.trip?.to)===i) planError='duplicate';
+      else {
+        // Keep the pair atomic. At pickup, only take this destination.
+        // On arrival revert to the chosen boarding zone.
+        if(to){
+          draft.push([i,'to'+to],[to,draftMode]);
+          target.value='0';target.onchange();
+        } else draft.push([i,draftMode]);
+        planError='';
+      }
       preview();
-    },'floor-key',t('send',{n:i})));
+      },'floor-key',t('send',{n:i}));
+      b.dataset.floor=i;keys.append(b);
+    }
+    target.onchange();
     const step=html('label',undefined,'step');
     const checkbox=html('input');
     checkbox.type='checkbox';checkbox.checked=auto;
@@ -485,7 +513,7 @@
     plan.append(html('h3',t('forecast')));
     for(const e of shift.plan.events) if(e[1]>shift.now) plan.append(html('p',incident(e)+' · '+(e[1]-e[0])+'s','alert'));
     for(const w of shift.plan.waves.slice(shift.wave)) plan.append(html('p',remaining(w[0])+'   '+forecast(w),'line'));
-    plan.append(html('p',t('zoning'),'tip'),html('p',t('traits')));
+    plan.append(html('p',t('expressRule'),'tip'),html('p',t('zoning'),'tip'),html('p',t('traits')));
     content.append(plan);preview();
   }
   function drawModal() {
@@ -532,7 +560,7 @@
     modal=type;
     if(type==='planner') {
       draft=shift.pending.map((f,i)=>[f,shift.zones[i]]);
-      draftMode=mode;planError='';
+      draftMode=mode;planError='';draftTarget=0;
     }
     stopClock();save(null,true);
     drawModal();
@@ -628,7 +656,7 @@
       if(event.key==='Escape'&&modal!=='report'||event.code==='Space'&&modal==='pause') {
         event.preventDefault();dismiss();
       }
-      if(modal==='planner'&&/^[1-5]$/.test(event.key)) {
+      if(modal==='planner'&&!event.target.closest('select')&&/^[1-5]$/.test(event.key)) {
         event.preventDefault();document.querySelectorAll('.plan .floor-key')[+event.key-1].click();
       }
       return;

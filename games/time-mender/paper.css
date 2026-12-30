@@ -114,3 +114,9 @@ button:enabled:hover,a:hover{background-color:#dfd4b145;filter:brightness(.97)}
 @media(min-aspect-ratio:13/10) and (min-width:520px) and (max-height:560px){
   #book:is(:lang(tr),:lang(ru),:lang(it)){grid-template-columns:1fr clamp(234px,36%,325px)}
 }
+#tools #plan{width:auto;min-width:60px;padding:0 10px;font-size:14px;border-radius:21px;color:#375747}
+#tools #plan[aria-pressed=true]{background:#3d785e;color:#fff5df}
+#detail.tape{display:flex;gap:6px}
+#detail.tape b{min-width:42px;border:1px dashed #99744d;border-radius:8px;font-size:14px}
+#detail.tape b:not(:empty){background:#fbe3ae;color:#634323;border-style:solid}
+@media(max-height:560px),(max-width:360px){#tools{gap:5px}#tools #plan{padding:1px 3px;font-size:12px}}

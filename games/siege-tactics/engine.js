@@ -86,6 +86,7 @@
       const p=siteAt(s,u.x,u.y);
       if(u.type==='i'&&p&&p.owner!==u.side)out.push({type:'capture',id:u.id});
       if(supplySite(s,u)&&(u.hp<TYPES[u.type].hp||u.ammo<TYPES[u.type].ammo))out.push({type:'supply',id:u.id});
+      if(u.side==='p'&&u.type!=='a'&&u.ammo>0)out.push({type:'guard',id:u.id});
       out.push({type:'wait',id:u.id});
     }
     if(s.undo)out.push({type:'undo'});
@@ -103,7 +104,7 @@
     s.turn=side;s.undo=null;
     for(const u of s.units) {
       if(u.side===side) {
-        u.moved=false;u.acted=false;
+        u.moved=false;u.acted=false;delete u.guard;
         if(siteAt(s,u.x,u.y)?.owner===side){u.hp=Math.min(10,u.hp+2);u.ammo=TYPES[u.type].ammo;}
       }else u.reacted=false;
     }
@@ -127,6 +128,15 @@
     if(action.type==='move') {
       next.undo={id:u.id,x:u.x,y:u.y};u.x=action.x;u.y=action.y;u.moved=true;
       next.last={key:'moved',type:u.type,side:u.side};
+      // A guard spends its one reaction when an enemy completes a move in
+      // range. Resolve in roster order. No counterfire to an interception.
+      for(const v of next.units){
+        if(!v.guard||!canFire(next,v,u,true))continue;
+        const hit=damage(next,v,u);
+        v.ammo--;v.reacted=true;delete v.guard;
+        u.hp-=hit;next.undo=null;next.last={key:'intercept',hit,side:v.side};
+        if(u.hp<=0){next.units=next.units.filter(p=>p!==u);break;}
+      }
     }else if(action.type==='undo') {
       const target=unit(next,next.undo.id);target.x=next.undo.x;target.y=next.undo.y;target.moved=false;next.undo=null;next.last={key:'undone'};
     }else if(action.type==='end')endTurn(next);
@@ -135,9 +145,11 @@
       if(action.type==='attack') {
         const v=unit(next,action.target),hit=damage(next,u,v);u.ammo--;v.hp-=hit;
         let counter=0;
-        if(v.hp>0&&canFire(next,v,u,true)){counter=damage(next,v,u);v.ammo--;v.reacted=true;u.hp-=counter;}
+        if(v.hp>0&&canFire(next,v,u,true)){counter=damage(next,v,u);v.ammo--;v.reacted=true;delete v.guard;u.hp-=counter;}
         next.last={key:'fired',hit,counter,side:u.side};
         next.units=next.units.filter(v=>v.hp>0);
+      }else if(action.type==='guard') {
+        u.guard=true;next.last={key:'guardStatus',side:u.side};
       }else if(action.type==='capture') {
         siteAt(next,u.x,u.y).owner=u.side;
         if(u.side==='a'&&levelOf(next).mission==='control'&&next.sites.filter(p=>!p.hq&&p.owner==='p').length<levelOf(next).need)next.held=0;
@@ -191,7 +203,7 @@
     return Number.isFinite(distance)?distance:100;
   }
   function chooseAI(s) {
-    const legal=actions(s).filter(a=>a.type!=='undo'&&a.type!=='end');
+    const legal=actions(s).filter(a=>a.type!=='undo'&&a.type!=='end'&&a.type!=='guard');
     if(!legal.length)return {type:'end'};
     const routes=routesFor(levelOf(s));
     const enemies=s.units.filter(u=>u.side!==s.turn),own=s.sites.filter(p=>p.owner===s.turn),l=levelOf(s),nextRandom=random(s.seed),noise=nextRandom[1];
@@ -250,6 +262,7 @@
       for(const u of s.units) {
         const original=l.units.find(v=>v.id===u.id),key=u.x+','+u.y;
         if(!original||u.type!==original.type||u.side!==original.side||ids.has(u.id)||occupied.has(key)||!inside(s,u.x,u.y)||!Number.isFinite(cost(s,u,u.x,u.y))||!Number.isInteger(u.hp)||u.hp<1||u.hp>10||!Number.isInteger(u.ammo)||u.ammo<0||u.ammo>TYPES[u.type].ammo||['moved','acted','reacted'].some(k=>typeof u[k]!=='boolean')||(u.acted&&!u.moved))return null;
+        if(u.guard!==undefined&&(u.guard!==true||!u.acted||u.side!=='p'||u.type==='a'||!u.ammo||(s.turn==='a'&&u.reacted)))return null;
         ids.add(u.id);occupied.add(key);
       }
       for(let i=0;i<s.sites.length;i++){const p=s.sites[i],o=l.sites[i];if(p.x!==o.x||p.y!==o.y||p.hq!==o.hq||![null,'p','a'].includes(p.owner))return null;}

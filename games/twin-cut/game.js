@@ -7,6 +7,7 @@
     story = serial === 435;
   const extraCount = 12;
   const text = {
+    backcut:["剪错了？沿剪口往上退，再往下剪。","Trace up the cut to rewind, then cut down again.","切り口を上になぞって戻り、切り直そう。","자른 선을 따라 위로 되돌려 다시 잘라요.","Remonte la découpe pour la corriger.","Am Schnitt hochziehen, dann neu schneiden.","Sube por el corte y vuelve a cortar.","Suba pelo corte e recorte novamente.","Kéo lên theo vết cắt rồi cắt lại.","Kesikten yukarı çıkıp yeniden kes.","Tarik naik di garis potong lalu gunting lagi.","剪錯了？沿剪口往上退，再往下剪。","Проведи вверх по разрезу и режь заново.","Risali lungo il taglio e taglia di nuovo."],
     album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
@@ -1119,6 +1120,20 @@
         U.opening = now();
       }
     }
+    function trace(x, y) {
+      // Require deliberate upward travel near the seam. Touching the handles
+      // above the cutting point to resume a paused cut must not undo it.
+      const j = clamp(round((y - top) / 3), 0, S.n);
+      if (y < U.high - 12 && j < S.n && abs(x - S.x[j]) < 43) {
+        U.old ??= S.x.slice();
+        S.n = j;
+        S.x.length = j + 1;
+        U.high = y;
+      } else if (y > current()[1]) {
+        advance(x, y);
+        U.high = y;
+      }
+    }
     function adjust(x, y) {
       if (U.eye >= 0) {
         let i = U.eye;
@@ -1317,6 +1332,8 @@
       }
       if (paintOnly) return;
       if (!S.complete) {
+        if (U.old && U.old.length > S.n + 1)
+          line(soften(U.old.map((x, i) => [x, top + 3 * i]).slice(S.n)), '#a45c36aa', 2.3, [5, 5]);
         line(soften(arr.slice(S.n)), white, 2, [5, 7]);
         line(soften(arr.slice(0, S.n + 1)), '#fbf8ee', 8);
         line(soften(arr.slice(0, S.n + 1)), ink, 1.7);
@@ -1417,6 +1434,8 @@
         U.start = [x, y];
         U.draw = !S.complete;
         if (U.draw) {
+          U.high = y;
+          U.old = null;
           if (y < current()[1] + 50) advance(x, y);
           else {
             U.draw = false;
@@ -1441,7 +1460,7 @@
         }
         if (U.wait || U.only) return;
         if (U.draw) {
-          if (!S.complete) advance(x, y);
+          if (!S.complete) trace(x, y);
         } else adjust(x, y);
       },
       up(x, y) {
@@ -1456,7 +1475,8 @@
           return;
         }
         if (U.draw) {
-          if (!S.complete && S.n < 87) advance(x, y);
+          if (!S.complete && S.n < 87) trace(x, y);
+          U.old = null;
         } else if (U.eye >= 0 && dist(x, y, ...U.start) < 9) {
           S.sleep[U.eye] = !S.sleep[U.eye];
         } else if (dist(x, y, ...U.start) >= 4) adjust(x, y);
@@ -1464,7 +1484,7 @@
       tip: () =>
         t(
           !S.complete
-            ? free
+            ? S.n ? 'backcut' : free
               ? 'freeTip'
               : 'cut'
             : !S.split && !free

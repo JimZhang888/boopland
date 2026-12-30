@@ -40,6 +40,7 @@ function createBook(R) {
   }
   function options(data) {
     const {mode,lesson,stage,side,level}=data;
+    if(mode==='few') return {key:mode,start:R.opening(true),...data.few};
     if(mode==='lesson') return {...lessons[lesson],key:'lesson'+lesson,level:'expert'};
     if(mode==='tour') return {...tour[stage],key:'tour'+stage};
     return {key:mode,start:R.opening(),side:mode==='local'?0:side,level};
@@ -51,18 +52,21 @@ function createBook(R) {
       return opt.goal(R.inspect(opt.start,square));
     }
     if(last.turn) return null;
+    if(opt.key==='few') return R.margin(last.board,opt.side)<0;
     return R.margin(last.board,opt.side||1)>=(opt.target??(opt.key.startsWith('tour')?0:1));
   }
 
   function restore(raw={}) {
-    const data={v:1,mode:'solo',side:1,level:'easy',lesson:0,stage:0,lines:{},awards:{},assisted:{}};
+    const data={v:1,mode:'solo',side:1,level:'easy',few:{side:1,level:'advanced'},lesson:0,stage:0,lines:{},awards:{},assisted:{}};
     if(raw?.v!==1) return data;
-    if(['solo','local','lesson','tour'].includes(raw.mode)) data.mode=raw.mode;
+    if(['solo','local','lesson','tour','few'].includes(raw.mode)) data.mode=raw.mode;
     if(levels.includes(raw.level)) data.level=raw.level;
     if(raw.side===-1) data.side=-1;
+    if(raw.few?.side===-1) data.few.side=-1;
+    if(levels.includes(raw.few?.level)) data.few.level=raw.few.level;
     if(Number.isInteger(raw.lesson)&&lessons[raw.lesson]) data.lesson=raw.lesson;
     if(Number.isInteger(raw.stage)&&tour[raw.stage]) data.stage=raw.stage;
-    for(const [key,entry] of [['solo',{}],['local',{}],...lessons.map((v,i)=>['lesson'+i,v]),...tour.map((v,i)=>['tour'+i,v])]) {
+    for(const [key,entry] of [['solo',{}],['local',{}],['few',{start:R.opening(true)}],...lessons.map((v,i)=>['lesson'+i,v]),...tour.map((v,i)=>['tour'+i,v])]) {
       const line=raw.lines?.[key];
       if(replay(entry.start||R.opening(), line) && (!entry.goal || line.length<=1)) {
         data.lines[key]=line;

@@ -2,7 +2,7 @@
   'use strict';
   const ID = 'freeze-step',
     W = 560,
-    H = 440,
+    H = 530,
     stages = 12,
     canPair = false,
     I = BooplandI18n;
@@ -837,7 +837,10 @@
       flashes = 0,
       notice = '',
       stops = 0,
-      opened = 0;
+      opened = 0,
+      paceId = null,
+      stride = 0,
+      pace = 1;
     const XX = (x) => 133 + x - progress;
     const YY = (r) => ground + 23 + 81 * Math.sin(r.y);
     const readyBox = (r) => Math.abs(Math.sin(r.y)) < 0.42;
@@ -883,7 +886,10 @@
     function update(dt) {
       shield = Math.max(0, shield - dt);
       flashes = Math.max(0, flashes - dt);
-      progress += spd * dt;
+      const steer = paceId !== null ? stride : Number(keys.has('ArrowUp')) - Number(keys.has('ArrowDown'));
+      const goal = 1 + steer * (steer > 0 ? 0.78 : 0.54);
+      pace += clamp(goal - pace, -6 * dt, 6 * dt);
+      progress += spd * pace * dt;
       for (let r of rooms) {
         if (!locked(r, 0)) r.y += dt * r.cy;
         if (!locked(r, 1)) r.angle += dt * r.omega;
@@ -914,7 +920,22 @@
         );
       }
     }
-    function down(x, y) {
+    function steerPace(x, y, id) {
+      if (paceId === id) stride = clamp((x - 280) / 120, -1, 1);
+    }
+    function clearPace() {
+      paceId = null;
+      stride = 0;
+      pace = 1;
+    }
+    function down(x, y, id) {
+      if (y >= 440 && phase === 'live') {
+        if (paceId === null) {
+          paceId = id;
+          steerPace(x, y, id);
+        }
+        return;
+      }
       let best = 1e4,
         choice;
       for (let r of rooms)
@@ -1011,7 +1032,18 @@
         tip = 'offAxis';
       if (cur.gap < 0 && cur.door && !cur.opened) tip = locked(cur, 0) ? 'thaw' : 'mill';
       shadow(133, foot, 22);
-      hopper(133, foot - 4 - Math.abs(Math.sin(now * 9)) * 6, 0.79, Math.sin(now * 9), shield > 0 ? 2 : 0);
+      hopper(133, foot - 4 - Math.abs(Math.sin(progress * 9 / spd)) * 6, 0.79, Math.sin(progress * 9 / spd), shield > 0 ? 2 : 0);
+      if (phase === 'live') {
+        box(40, 441, 480, 80, 26, '#f9eccf', '#c4a370', 2);
+        txt(109, 483, '↓ ' + t('slow'), 22, ink, 94);
+        txt(451, 483, t('fast') + ' ↑', 22, ink, 94);
+        line(178, 483, 382, 483, sand, 7);
+        line(280, 470, 280, 496, soft, 2);
+        const cx = 280 + 97 * (pace - 1) / (pace > 1 ? 0.78 : 0.54);
+        line(280, 483, cx, 483, pine, 7);
+        oval(cx, 483, 19, 19, cream, pine, 2);
+        paws(cx, 483, 0.78, pine);
+      }
       hearts(47, 44, life, 3);
       track(166, 37, 342, progress / (total * L));
       if (tour) txt(76, 87, '◆ ' + tally(opened, total - 1), 21, pine);
@@ -1028,8 +1060,15 @@
       draw,
       down,
       actions: ['crate', 'millKey'],
+      advice: true,
+      move: steerPace,
+      up(x, y, id) {
+        if (id === paceId) paceId = null;
+      },
+      cancel: clearPace,
       action: act,
       key(k, h) {
+        if (k === 'ArrowUp' || k === 'ArrowDown') return;
         act(k === 'ArrowRight' || k === 'KeyD' ? 1 : 0, h);
       },
       threeStars: () => I.t(ID + '.threeStars', { n: total * 3, m: Math.ceil(total * 0.6) }),

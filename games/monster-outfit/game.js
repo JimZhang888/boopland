@@ -2,8 +2,8 @@
   'use strict';
   // The newest two spoils travel with the rabbit. The monster gets the offer first.
   const power = (gear, t) => gear.reduce((sum, x) => sum + (x === t ? 1 : 0), 0);
-  function start([hp, rooms, par, draft = false]) {
-    return { hp, rooms, par, draft, gear: [], room: 0 };
+  function start([hp, rooms, par, draft = false, relay = false]) {
+    return { hp, rooms, par, draft, gear: [], room: 0, ...(relay ? { relay: true, carry: null } : {}) };
   }
   function attack(base, gear, defense, round) {
     return Math.max(0, base + power(gear, 0) + (round ? 0 : 2 * power(gear, 2) - power(defense, 1)));
@@ -11,20 +11,21 @@
   function duel(s, i) {
     const [life, force, a, b, ambush] = s.rooms[s.room],
       item = i ? b : a,
+      enemyGear = s.relay && s.carry != null ? [s.carry, item] : [item],
       own = s.draft ? [...s.gear.slice(-1), i ? a : b] : s.gear;
     let hp = s.hp + (power(own, 3) ? 1 : 0),
-      enemy = life + (item === 3 ? 1 : 0);
+      enemy = life + power(enemyGear, 3);
     const frames = [];
     for (let n = 0; enemy > 0 && hp > 0; n++) {
       if (ambush) {
-        hp = Math.max(0, hp - attack(force, [item], own, n));
+        hp = Math.max(0, hp - attack(force, enemyGear, own, n));
         frames.push({ hp, enemy, hit: 0 });
         if (!hp) break;
       }
-      enemy = Math.max(0, enemy - attack(2, own, [item], n));
+      enemy = Math.max(0, enemy - attack(2, own, enemyGear, n));
       frames.push({ hp, enemy, hit: 1 });
       if (enemy > 0 && !ambush) {
-        hp = Math.max(0, hp - attack(force, [item], own, n));
+        hp = Math.max(0, hp - attack(force, enemyGear, own, n));
         frames.push({ hp, enemy, hit: 0 });
       }
     }
@@ -36,6 +37,7 @@
     return {
       ...s,
       hp,
+      ...(s.relay ? { carry: s.rooms[s.room][m ? 2 : 3] } : {}),
       gear: s.draft ? own : [...s.gear.slice(-1), item],
       room,
       last: m,
@@ -57,6 +59,7 @@
     apply,
     hint,
     best,
+    quality: best,
     duel,
     stars: s => (s.hp >= s.par ? 3 : s.hp >= s.par / 2 ? 2 : 1),
   };
@@ -139,12 +142,15 @@
   }
   const view = {
     dropZone: [213, 66, 386, 263],
+    describe: n => n + ' ♥',
     draw(s, h) {
       const i = Math.min(s.room, s.rooms.length - 1),
         [hp, p, a, b, ambush] = s.rooms[i],
         next = s.rooms[i + 1],
         fx = h.fx || s.preview,
         sel = fx?.choice ?? h.selected;
+      const carried = s.relay && s.carry != null && !s.end ? [s.carry] : [];
+      const enemyGear = sel != null ? [...carried, [a,b][sel]] : carried;
       let art = next
         ? arr(38, 27) +
           animal(87, 29, 4 + ((i + 1) % 3), 0.59) +
@@ -161,7 +167,7 @@
       const hand = s.draft && sel != null && !s.end ? rules.duel(s, sel).own : s.gear;
       art +=
         stats(104, 249, fx?.hp ?? s.hp, 2 + power(hand, 0)) +
-        stats(295, 249, fx?.enemy ?? hp, p + (sel != null && [a, b][sel] === 0 ? 1 : 0));
+        stats(295, 249, fx?.enemy ?? (hp + power(enemyGear, 3)), p + power(enemyGear, 0));
       art += loop(
         2,
         j =>
@@ -169,6 +175,13 @@
           (hand[j] != null ? gear(39 + 39 * j, 80, hand[j], 0.54) : dot(39 + 39 * j, 80, 2.5, L)),
       );
       if (ambush) art += g(182, 96, q(-28, -17, 56, 34, '#fbe3cf', 14, R) + arr(0, 0, 180, R, 1.15));
+      if (s.relay && !s.end) {
+        if (carried.length) art += c(242, 95, 23, '#ffefca', J) + gear(242, 95, carried[0], .68);
+        if (next && sel != null) {
+          art += g(148, 97, q(-39, -20, 78, 40, '#fff5d6', 13, J) +
+            gear(-18, 0, sel ? a : b, .57) + arr(16, 0, -90, J, .8));
+        }
+      }
       if (s.draft && sel != null) art += gear(48, 174, sel ? a : b, 0.8);
       if (sel != null) art += gear(347, 178, [a, b][sel], 0.8);
       if (fx?.hit != null) art += glint(fx.hit ? 251 : 145, 157, 2.1);
@@ -192,7 +205,7 @@
           sel == null
             ? '<button disabled>' + h.T('fight') + '</button>'
             : h.tool('study', h.T('study')) + h.tool('ok', h.T('fight'), 'strong'),
-        note: sel == null ? '' : h.T('item' + [a, b][sel]),
+        note: s.relay && sel == null ? h.T('trialTip') : sel == null ? '' : h.T('item' + [a, b][sel]),
       };
     },
     study(s, m) {

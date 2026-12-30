@@ -7,6 +7,9 @@
     story = serial === 435;
   const extraCount = 8;
   const text = {
+    pairPhotos:["换对照","Compare","見比べる","비교하기","Comparer","Vergleichen","Comparar","Comparar","So sánh","Karşılaştır","Bandingkan","換對照","Сравнить","Confronta"],
+    swapPair:["交换两张","Swap photos","入れ替え","사진 교환","Échanger","Tauschen","Intercambiar","Trocar","Đổi chỗ","Yer değiştir","Tukar foto","交換兩張","Поменять","Scambia"],
+    wipe:["左右拖动看变化，换对照可切换右图。","Drag to compare. Compare cycles the right photo.","左右に動かして比較。右の写真も変更できるよ。","좌우로 끌어 비교해요. 오른쪽 사진은 바꿀 수 있어요.","Glisse pour comparer. Compare change la photo de droite.","Ziehen zum Vergleichen. Rechts lässt sich das Bild wechseln.","Desliza para comparar. Puedes cambiar la foto derecha.","Arraste para comparar. Troque a foto da direita.","Kéo để so sánh. Có thể đổi ảnh bên phải.","Karşılaştırmak için sürükle. Sağdaki resmi değiştirebilirsin.","Geser untuk membandingkan. Ganti foto kanan sesukamu.","左右拖曳看變化，換對照可切換右圖。","Веди вбок для сравнения. Правый снимок можно менять.","Trascina per confrontare. Puoi cambiare la foto a destra."],
     album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
@@ -909,7 +912,7 @@
     body.tabIndex = 0;
     body.setAttribute('role', 'region');
     body.setAttribute('aria-label', t('help'));
-    body.append(element('p', t('desc')), element('p', t('guide')));
+    body.append(element('p', t('desc')), element('p', t('guide')), element('p', t('wipe')+' · L · 1–4 · ← → · X'));
     if (text.extra) body.append(element('p', t('extra')));
     body.append(element('h2', t('branch')), element('p', t('rules')), element('p', t('keys'), 'keys'));
     sheet.append(body, button(t('resume'), close, 'prime'));
@@ -1675,6 +1678,36 @@
         z,
       );
     }
+    // Both prints share the same window frame. Only their current slot
+    // numbers are shown, so the chronology remains for the player to infer.
+    function alternate(left, right) {
+      const next=((right ?? left) + 1) % 4;
+      return next === left ? (left+1)%4 : next;
+    }
+    function comparePhoto(other = alternate(U.zoom, U.other)) {
+      if (other === U.zoom) return;
+      U.other = other;
+      U.split = 240;
+      refresh();
+      request();
+    }
+    function splitView() {
+      const x=U.split;
+      C.save();
+      C.beginPath();
+      C.rect(x,0,W,H);
+      C.clip();
+      photo(U.other,9,11,2.11);
+      C.restore();
+      line('M'+x+' 32v386',white,6);
+      line('M'+x+' 32v386',green,2.5);
+      for (const [cx,i] of [[49,U.zoom],[431,U.other]]) {
+        circle(cx,410,19,'#fff4d7',ink,2);
+        label(cx,411,i+1,21,ink);
+      }
+      circle(x,405,24,green,white,3);
+      at(x,405,()=>line('M-6 -7L-14 0 -6 7M6 -7L14 0 6 7',white,3));
+    }
     function nextHint() {
       if (!special) return S.photos.findIndex((n, j) => n !== j);
       const spot = negative().keys.find(j => !(j in negative().pick));
@@ -1707,6 +1740,7 @@
         if (!paintOnly && special && !U.movie) return compare();
         if (!paintOnly && U.zoom !== undefined) {
           photo(U.zoom, 9, 11, 2.11);
+          if (U.other != null) splitView();
           return;
         }
         if (!paintOnly && U.movie) {
@@ -1736,8 +1770,14 @@
       key(k, shift) {
         const i = Number(k) - 1;
         if (U.zoom !== undefined) {
-          if (k !== ' ') return false;
-          $('main').click();
+          if (i>=0 && i<4) comparePhoto(i);
+          else if (k==='l') comparePhoto();
+          else if (k==='x' && U.other!=null) swap(U.zoom,U.other);
+          else if ((k==='arrowleft'||k==='arrowright') && U.other!=null) {
+            U.split=clamp(U.split+(k==='arrowleft'?-20:20),32,448);
+            request();
+          } else if(k===' ') $('main').click();
+          else return false;
         } else if (k === 'h') useTool(1);
         else if (!special) {
           if (i >= 0 && i < 4) {
@@ -1798,7 +1838,8 @@
           return;
         }
         if (U.zoom !== undefined) {
-          U = {};
+          if (U.other != null) U.split=clamp(x,32,448);
+          else U = {};
           return;
         }
         const j = slot(x, y);
@@ -1813,6 +1854,7 @@
         U = { sel: j, tap: U.sel === j, press: true, ox: x, oy: y };
       },
       move(x, y) {
+        if (U.other != null) { U.split=clamp(x,32,448); return; }
         if (special) {
           if (U.press) point(x, y);
           return;
@@ -1824,6 +1866,7 @@
         }
       },
       up(x, y) {
+        if (U.other != null) { U.split=clamp(x,32,448); return; }
         if (!U.press) return;
         if (special) {
           U.press = false;
@@ -1868,6 +1911,7 @@
                   : S.frame < 3
                     ? 'found'
                     : 'ending'
+                : U.other != null ? 'wipe'
                 : U.lens
                   ? 'see'
                   : matches() === 3
@@ -1878,6 +1922,8 @@
       tools: () =>
         U.movie
           ? []
+          : U.zoom !== undefined
+            ? [['pairPhotos',()=>comparePhoto(),U.other!=null],['swapPair',()=>swap(U.zoom,U.other),false,U.other==null]]
           : special
             ? [
                 [

@@ -65,7 +65,7 @@
 
   // Prefer a connection from the player's selection. Avoid leaving a forced
   // shuffle when another pair can keep the board playable.
-  function suggest(board, rows, cols, selected) {
+  function suggest(board, rows, cols, selected, tide = false) {
     const indices = board.map((_, i) => i).filter(i => board[i] != null);
     if (indices.includes(selected)) indices.unshift(...indices.splice(indices.indexOf(selected), 1));
     let fallback = null;
@@ -76,7 +76,14 @@
         if (!path) continue;
         const rest = board.slice();
         rest[a] = rest[b] = null;
+        if (tide) sweep(rest, cols, b);
         if (indices.length === 2 || findPair(rest, rows, cols)) return { a, b, path };
+        if (tide) {
+          const reverse = board.slice();
+          reverse[a] = reverse[b] = null;
+          sweep(reverse, cols, a);
+          if (findPair(reverse, rows, cols)) return { a: b, b: a, path: path.reverse() };
+        }
         fallback ??= { a, b, path };
       }
     }
@@ -143,5 +150,22 @@
       while (next >= 0) board[at(next--, col)] = null;
     }
   }
-  return Object.freeze({ drop, route, findPair, suggest, arrange, create });
+  // The arrows belong to the squares. Reversing a pair can open a different lane.
+  const current = (i, cols) => '←↓→↑'[(i % cols + Math.floor(i / cols)) % 4];
+  function sweep(board, cols, last) {
+    const arrow = current(last, cols), horizontal = arrow === '←' || arrow === '→';
+    const n = horizontal ? cols : board.length / cols, moves = [];
+    for (let k = 0; k < board.length / n; k++) {
+      const lane = Array.from({length:n}, (_, i) => horizontal ? k * cols + i : i * cols + k);
+      if (arrow === '→' || arrow === '↓') lane.reverse();
+      let write = 0;
+      for (const from of lane) {
+        if (board[from] == null) continue;
+        const to = lane[write++];
+        if (from !== to) { board[to] = board[from]; board[from] = null; moves.push({from, to}); }
+      }
+    }
+    return moves;
+  }
+  return Object.freeze({ sweep, current, drop, route, findPair, suggest, arrange, create });
 });

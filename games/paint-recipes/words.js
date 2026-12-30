@@ -114,10 +114,12 @@
       "Nel disegno libero tocca un’area o un campione in basso per colorarla. Passa al pennello per disegnare. Ogni immagine conserva una tua versione. Apri l’album per cambiare foglio."
     ]
   };
+  const exchange=["从用过的颜料管拖到另一管，换一滴。下拉或按 Shift + 1–5 减一滴。","Drag a used tube onto another to swap one drop. Pull down or press Shift + 1–5 to remove one.","使用中のチューブを別の色へドラッグして1滴交換。下へ引くかShift + 1–5で1滴減らす。","사용한 물감을 다른 튜브로 끌면 한 방울 교체합니다. 아래로 끌거나 Shift + 1–5로 빼세요.","Glisse un tube utilisé sur un autre pour échanger une goutte. Tire vers le bas ou fais Maj + 1–5 pour en retirer une.","Zieh eine benutzte Tube auf eine andere, um einen Tropfen zu tauschen. Nach unten ziehen oder Umschalt + 1–5 entfernt ihn.","Arrastra un tubo usado a otro para cambiar una gota. Baja o pulsa Mayús + 1–5 para quitarla.","Arraste um tubo usado para outro para trocar uma gota. Puxe para baixo ou use Shift + 1–5 para remover.","Kéo tuýp đã dùng sang tuýp khác để đổi một giọt. Kéo xuống hoặc bấm Shift + 1–5 để bớt một giọt.","Bir damlayı değiştirmek için kullandığın tüpü diğerine sürükle. Çıkarmak için aşağı çek veya Shift + 1–5 tuşlarına bas.","Seret tabung terpakai ke yang lain untuk menukar setetes. Tarik turun atau tekan Shift + 1–5 untuk mengurangi.","從用過的顏料管拖到另一管，換一滴。下拉或按 Shift + 1–5 減一滴。","Перетащите тюбик на другой для замены капли. Потяните вниз или нажмите Shift + 1–5, чтобы убрать каплю.","Trascina un tubetto usato su un altro per cambiare una goccia. Tira in basso o premi Maiusc + 1–5 per toglierla."];
   const dict={};
   for(const [lang,list] of Object.entries(words)) {
     if(list.length!==keys.length) throw Error(lang+' translation count');
     dict[lang]=Object.fromEntries(keys.map((k,i)=>[k,list[i]]));
+    dict[lang].exchange=exchange[Object.keys(words).indexOf(lang)];
   }
   BooplandI18n.register('paint-recipes',dict);
 })();

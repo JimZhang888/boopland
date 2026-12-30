@@ -164,6 +164,8 @@ dialog a{font-size:.9em;text-decoration:underline;min-height:36px}
 #info span{white-space:nowrap}
 @media (max-width:359px){
   header button{width:38px}
+  #hud #level{gap:2px;font-size:12px;padding-inline:2px}
+  #hud #level span{line-height:1.09}
 }
 @media (orientation:landscape) and (max-height:550px),(max-width:380px){
   #forecast{padding-inline:4px}

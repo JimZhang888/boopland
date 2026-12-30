@@ -66,6 +66,10 @@
       const validIndex=v=>[0,1,2].includes(v);
       if(!validIndex(s.route)||!validIndex(s.hero)||!['paused','upgrade'].includes(s.mode)) return null;
       const base=new MeadowGame();base.start(s.route,s.hero);
+      if(!Object.hasOwn(s,'radius')&&!Object.hasOwn(s,'wideRing')){
+        s.radius=58;s.wideRing=false;
+      }
+      if(typeof s.wideRing!=='boolean'||s.radius<58||s.radius>102)return null;
       const numbers=(o,sample)=>Object.keys(sample).every(k=>typeof sample[k]!=='number' || Number.isFinite(o[k]) && Math.abs(o[k])<1e9);
       if(!numbers({...s,limit:0},base)||!numbers(s.player,base.player)||!numbers(s.upgrades,base.upgrades)
         || s.player.hp<=0 || s.player.hp>s.player.maxHp || s.player.maxHp>300 || s.player.hero!==s.hero

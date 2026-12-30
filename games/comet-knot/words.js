@@ -1,5 +1,7 @@
 BooplandI18n.register('comet-knot', {
   "zh-CN": {
+    "bend": "点目标修正一次，最多转 24°",
+    "advice": "松结后，趁扇形还在，点目标或用左右键修正一次，最多转 24°。",
     "threeStars": "击中所有锣，试射总数不超过 {n} 次。",
     "statusPrimary": "敲锣",
     "statusSecondary": "尝试",
@@ -62,6 +64,8 @@ BooplandI18n.register('comet-knot', {
     "spool": "卷绳"
   },
   "en": {
+    "bend": "Tap to steer once, up to 24°.",
+    "advice": "After release, tap a target or press ← / → while the fan shows to turn once, up to 24°.",
     "threeStars": "Hit every gong in at most {n} attempts in total.",
     "statusPrimary": "Gongs hit",
     "statusSecondary": "Attempts",
@@ -124,6 +128,8 @@ BooplandI18n.register('comet-knot', {
     "spool": "Spool"
   },
   "ja": {
+    "bend": "タップで一度だけ最大24°修正",
+    "advice": "解いた後、扇が見える間にタップか← / →で一度だけ最大24°修正。",
     "threeStars": "合計{n}回以内ですべての銅鑼を鳴らそう。",
     "statusPrimary": "どら",
     "statusSecondary": "挑戦回数",
@@ -186,6 +192,8 @@ BooplandI18n.register('comet-knot', {
     "spool": "糸巻き"
   },
   "ko": {
+    "bend": "목표를 탭해 한 번만 최대 24° 조정",
+    "advice": "풀고 부채꼴이 보일 때 목표를 탭하거나 ← / →로 한 번만 최대 24° 조정해요.",
     "threeStars": "총 {n}번 안에 모든 징을 맞히세요.",
     "statusPrimary": "징 명중",
     "statusSecondary": "시도",
@@ -248,6 +256,8 @@ BooplandI18n.register('comet-knot', {
     "spool": "줄 조절"
   },
   "fr": {
+    "bend": "Touchez pour dévier une fois de 24° max.",
+    "advice": "Au lâcher, tant que le cône apparaît, touchez la cible ou utilisez ← / → pour dévier une fois de 24° max.",
     "threeStars": "Touche tous les gongs en {n} essais maximum au total.",
     "statusPrimary": "Gongs",
     "statusSecondary": "Essais",
@@ -310,6 +320,8 @@ BooplandI18n.register('comet-knot', {
     "spool": "Bobine"
   },
   "de": {
+    "bend": "Einmal tippen, um bis zu 24° zu lenken.",
+    "advice": "Nach dem Lösen im sichtbaren Fächer einmal das Ziel antippen oder mit ← / → um bis zu 24° lenken.",
     "threeStars": "Triff alle Gongs in insgesamt höchstens {n} Versuchen.",
     "statusPrimary": "Gongs",
     "statusSecondary": "Versuche",
@@ -372,6 +384,8 @@ BooplandI18n.register('comet-knot', {
     "spool": "Spule"
   },
   "es": {
+    "bend": "Toca para desviar una vez hasta 24°.",
+    "advice": "Al soltar, mientras veas el abanico, toca un objetivo o pulsa ← / → para girar una vez hasta 24°.",
     "threeStars": "Golpea todos los gongs en un máximo de {n} intentos en total.",
     "statusPrimary": "Gongs",
     "statusSecondary": "Intentos",
@@ -434,6 +448,8 @@ BooplandI18n.register('comet-knot', {
     "spool": "Carrete"
   },
   "pt-BR": {
+    "bend": "Toque para desviar uma vez em até 24°.",
+    "advice": "Depois de soltar, toque no alvo ou use ← / → enquanto o leque aparece para desviar uma vez em até 24°.",
     "threeStars": "Acerte todos os gongos em até {n} tentativas no total.",
     "statusPrimary": "Gongos",
     "statusSecondary": "Tentativas",
@@ -496,6 +512,8 @@ BooplandI18n.register('comet-knot', {
     "spool": "Carretel"
   },
   "vi": {
+    "bend": "Chạm để chỉnh hướng một lần, tối đa 24°.",
+    "advice": "Sau khi thả, lúc còn hiện hình quạt, chạm mục tiêu hoặc dùng ← / → để chỉnh một lần tối đa 24°.",
     "threeStars": "Đánh trúng mọi chiếc chiêng trong tối đa {n} lần thử.",
     "statusPrimary": "Trúng chiêng",
     "statusSecondary": "Lần thử",
@@ -558,6 +576,8 @@ BooplandI18n.register('comet-knot', {
     "spool": "Cuộn dây"
   },
   "tr": {
+    "bend": "Bir kez dokunarak en fazla 24° çevir.",
+    "advice": "Bırakınca yelpaze görünürken hedefe dokun ya da ← / → ile bir kez en fazla 24° çevir.",
     "threeStars": "Tüm gongları toplam en fazla {n} denemede vur.",
     "statusPrimary": "Gong",
     "statusSecondary": "Deneme",
@@ -620,6 +640,8 @@ BooplandI18n.register('comet-knot', {
     "spool": "İpi sar"
   },
   "id": {
+    "bend": "Ketuk untuk belok sekali, hingga 24°.",
+    "advice": "Setelah lepas, selama kipas terlihat, ketuk sasaran atau tekan ← / → untuk belok sekali hingga 24°.",
     "threeStars": "Pukul semua gong dalam total maksimal {n} percobaan.",
     "statusPrimary": "Gong",
     "statusSecondary": "Percobaan",
@@ -682,6 +704,8 @@ BooplandI18n.register('comet-knot', {
     "spool": "Gulung tali"
   },
   "zh-TW": {
+    "bend": "點目標修正一次，最多轉 24°",
+    "advice": "鬆結後，趁扇形還在，點目標或用左右鍵修正一次，最多轉 24°。",
     "threeStars": "擊中所有鑼，試射總數不超過 {n} 次。",
     "statusPrimary": "敲鑼",
     "statusSecondary": "嘗試",
@@ -744,6 +768,8 @@ BooplandI18n.register('comet-knot', {
     "spool": "卷繩"
   },
   "ru": {
+    "bend": "Касание меняет курс один раз, до 24°.",
+    "advice": "После сброса, пока виден сектор, коснись цели или нажми ← / →, чтобы раз изменить курс до 24°.",
     "threeStars": "Задень все гонги не более чем за {n} попыток.",
     "statusPrimary": "Гонги",
     "statusSecondary": "Попытки",
@@ -806,6 +832,8 @@ BooplandI18n.register('comet-knot', {
     "spool": "Длина"
   },
   "it": {
+    "bend": "Tocca per virare una volta fino a 24°.",
+    "advice": "Dopo il rilascio, finché vedi il ventaglio, tocca il bersaglio o usa ← / → per virare una volta fino a 24°.",
     "threeStars": "Colpisci tutti i gong in non più di {n} tentativi totali.",
     "statusPrimary": "Gong",
     "statusSecondary": "Tentativi",

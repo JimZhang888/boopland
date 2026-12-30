@@ -140,7 +140,7 @@ const Studio = (() => {
     }
     const {canvas,ctx,img,depth,mask,paint}=buffers.get(n);
     mask.fill(0);depth.fill(-9999);
-    raster(mesh,multiply(rotX(9),basis(...angles.slice(0,2))),n,mask,depth,paint,(angles[2]||0)/30);
+    raster(mesh,multiply(rotX(9),basis(angles[0],angles[1],angles[3])),n,mask,depth,paint,(angles[2]||0)/30);
     const data=img.data;
     const pen=max(1,Math.round(n/224)), gap=n*.035;
     const small=pen*n,far=Math.round(n/39),large=far*n;
@@ -217,7 +217,7 @@ const Studio = (() => {
   function project(mesh,angles,light) {
     const mask=new Uint8Array(N*N);
     const lamp=basis(light.yaw??light,-elevation(light,angles[2]));
-    raster(mesh,multiply(lamp,basis(angles[0],angles[1])),N,mask);
+    raster(mesh,multiply(lamp,basis(angles[0],angles[1],angles[3])),N,mask);
     return {mask,path:trace(mask,N)};
   }
   function overlap(a,b) {

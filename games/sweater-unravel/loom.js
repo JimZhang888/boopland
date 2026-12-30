@@ -46,15 +46,30 @@
       return ends(state.mask).filter(e=>state.balls.length<2 || state.balls.includes(pieces[e.id].color));
     }
     function take(state,id) {
+      if (Array.isArray(id)) {
+        const [a,b]=id;
+        return {mask:state.mask | (1<<a) | (1<<b), balls:state.balls.slice(), knit:state.knit+pieces[a].color};
+      }
       const color = pieces[id].color, balls = state.balls.slice(), index = balls.indexOf(color);
       if (index<0) balls.push(color);
       else balls.splice(index,1);
       return {mask:state.mask | (1<<id), balls, knit:state.knit+(index<0?'':color)};
     }
+    function pairs(state) {
+      const linked=[], tips=ends(state.mask).map(e=>e.id);
+      for (const a of tips) for (const b of tips) {
+        if(a<b && pieces[a].color===pieces[b].color) linked.push([a,b]);
+      }
+      return linked;
+    }
+    function legal(state,id) {
+      if (!Array.isArray(id)) return available(state).some(e=>e.id===id);
+      return id.length===2 && pairs(state).some(([a,b])=>a===id[0] && b===id[1]);
+    }
     function play(log) {
       let state = {mask:0,balls:[],knit:''};
       for (const id of log) {
-        if (!available(state).some(e=>e.id===id)) break;
+        if (!legal(state,id)) break;
         state = take(state,id);
       }
       return state;
@@ -107,7 +122,19 @@
         break;
       }
     }
-    return {level,kind,shape:shapes[kind],stacks,pieces,total,ends,available,take,play,solve};
+    // Keep the original generator and hint order. Explore direct stitches
+    // only when the two spindles would otherwise strand this position.
+    const routes=new Map();
+    function plan(state) {
+      const classic=solve(state);
+      if(classic!==null)return classic;
+      if(routes.has(state.mask))return routes.get(state.mask);
+      const choices=[...pairs(state), ...available(state).map(e=>e.id)];
+      const step=choices.find(id=>plan(take(state,id))!==null)??null;
+      routes.set(state.mask,step);
+      return step;
+    }
+    return {level,kind,shape:shapes[kind],stacks,pieces,total,ends,available,take,play,solve,pairs,legal,plan};
   }
 
   function restore(raw) {
@@ -126,7 +153,7 @@
     const board=puzzle(level), log=[];
     let state=board.play([]);
     if (Array.isArray(data.log)) for (const id of data.log) {
-      if (!board.available(state).some(e=>e.id===id)) break;
+      if (!board.legal(state,id)) break;
       log.push(id);
       state=board.take(state,id);
     }

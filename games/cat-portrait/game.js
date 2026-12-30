@@ -92,11 +92,12 @@
   function guide(p,b){
     const {cat,status,progress}=p;
     b.style.setProperty('--bar',progress);
-    if(b.dataset.state===status)return;
+    if(b.dataset.state===status&&b.classList.contains('locked')===!!p.locked)return;
+    b.classList.toggle('locked',!!p.locked);
     b.dataset.state=status;
     const good=status==='ready'||status==='gold';
     b.replaceChildren();
-    if(good)b.textContent=status==='gold'?'★':'✓';
+    if(good)b.textContent=(p.locked?'Ⅱ ':'')+(status==='gold'?'★':'✓');
     else {
       for(const n of cat.likes)b.append(tools[n].firstElementChild.cloneNode());
       if(cat.sleepy||cat.fast) {
@@ -130,8 +131,10 @@
     });
     $('#snap').classList.toggle('go',win);
     let next=win?(gold===total?'perfect':'now'):!count?(level<12&&run.job.cats.some(c=>c.fast)?'fast':['start','slow','fast','dual'][Math.floor(level/6)]):
+      !run.hold&&good?'pose':
       poses.some(p=>p.status==='idle'&&!run.cues[p.cat.i])?'match':
       poses.some(p=>p.status==='turn')?'wait':'reset';
+    $('#frame').classList.toggle('canHold',!!good&&!run.hold);
     if(next!==tip){tip=next;put($('#hint'),t(next))}
   }
   function render(){
@@ -272,7 +275,7 @@
       }
     } else if(name==='help'){
       content.className='help';
-      for(const k of ['how','times','slow','fast','dual','score','stars','keys'])para(t(k));
+      for(const k of ['how','times','poseHelp','slow','fast','dual','score','stars','keys'])para(t(k));
     } else if(name==='pause'){
       para(t('job')+' '+fmt(level)+'　·　'+$('#time').textContent);
       action('again',()=>begin(level))
@@ -286,6 +289,16 @@
     content.scrollTop=0;
     $('#close').focus({preventScroll:true})
   }
+  function hold(i){
+    if(!dialog&&Studio.hold(run,i,tick))render();
+  }
+  $('#frame').onclick=e=>{
+    const rect=canvas.getBoundingClientRect(), bubble=e.target.closest('.bubble');
+    if(bubble){hold([...$('#guides').children].indexOf(bubble));return}
+    const x=(e.clientX-rect.left)*900/rect.width,y=(e.clientY-rect.top)*660/rect.height;
+    const cat=run.job.cats.find(({seat:[cx,cy,s]})=>Math.abs(cx-x)<107*s&&y<=cy&&y>cy-240*s);
+    if(cat)hold(cat.i);
+  };
   tools.forEach((b,n)=>b.onclick=()=>lure(n));
   $('#snap').onclick=()=>shoot();
   $('#book').onclick=()=>show('jobs');
@@ -296,6 +309,7 @@
     if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
     if(e.key==='Escape'){if(dialog)close();else show('pause');return}
     if(dialog)return;
+    if(/^Key[A-E]$/.test(e.code))hold(e.code.charCodeAt(3)-65);
     if(['1','2','3'].includes(e.key)){
       lure(+e.key-1);
       if(e.target.closest?.('button,a'))$('#snap').focus({preventScroll:true});

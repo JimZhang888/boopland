@@ -112,6 +112,10 @@
       text = tile.known ? t('known') : t('pairHint',{n:tile.twin+1});
       tips.open = cost.dark ? t('damage',{n:4}) : t('light')+' −1';
       tips.scan = t('free');
+      if (E.can(s,'relay')) {
+        tips.relay = t('power') + ' −1';
+        text = t('carryHint',{n:tile.twin+1});
+      }
       danger.open = s.hp <= cost.dark + cost.risk;
     } else if (tile.type === 'enemy' || tile.type === 'boss') {
       const normal = E.combat(s,tile), power = E.combat(s,tile,true);
@@ -223,7 +227,7 @@
     E.command(s,key,index);
     if (s.message.key === 'locked' && key === 'select' && index === 1) s.pending = null;
     render();
-    if (key === 'open' || key === 'scan' || key === 'select') {
+    if (key === 'open' || key === 'scan' || key === 'relay' || key === 'select') {
       const i = key === 'select' ? index : old.index;
       animate(document.querySelector(`[data-tile="${i}"] .tile-art`),[
         {transform:'scale(.65) translateY(5px)',opacity:.4},{transform:'scale(1.1)'},{transform:'none',opacity:1}]);
@@ -270,7 +274,7 @@
     let html;
     const prev = document.activeElement;
     if (mode === 'help') {
-      const rules = E.journey(s) ? ['pairRule','campInfo','rule2','soften','finishRule','brookInfo','spireInfo','points'] : ['rule1','rule2','rule3'];
+      const rules = E.journey(s) ? ['pairRule','relayRule','campInfo','rule2','soften','finishRule','brookInfo','spireInfo','points'] : ['rule1','rule2','rule3'];
       html = title('help') + (E.journey(s) ? desc(t('first',{n:E.goal(s)}))+desc(requirements()) : '') +
         rules.map((k,i)=>`<div class="help-step"><strong>0${i+1}</strong>${paragraph(k)}${k.endsWith("Info")?stamp(k.slice(0,-4)):""}</div>`).join('') +
         paragraph(s.weather+'Desc')+paragraph('keyboard')+choice('close',t('resume'),'',true);

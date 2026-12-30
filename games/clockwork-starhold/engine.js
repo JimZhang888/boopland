@@ -47,15 +47,24 @@
   const plan = s => waves[s.level][s.wave];
   const price = r => [0,4,7,Infinity][r.rank];
   const duration = (s,i) => (i ? 30 : 57) - (s.rings[i].rank===3 ? 9 : 0);
+  const windTicks=36;
+  const rapid=(s,i)=>Math.ceil(duration(s,i)/3);
   const damage = (s,i) => {
     const r = s.rings[i];
     return guns[r.type][0][r.rank-1] + (i ? 0 : 1);
   };
   function command(s, action, i, choice) {
     const r = s.rings[i];
-    if (action==='turn' && r && !r.turn && !r.jam) {
+    if (action==='wind' && s.phase==='live' && r && !r.turn && !r.jam && !r.spring && !r.winding) {
+      r.winding=windTicks;
+    } else if (action==='turn' && r && !r.turn && !r.jam && !r.winding) {
       if (s.phase==='ready') r.axis ^= 1;
-      else if (s.phase==='live') { r.turn = duration(s,i); s.turns++; }
+      else if (s.phase==='live') {
+        r.quick=!!r.spring;
+        r.turn=r.quick?rapid(s,i):duration(s,i);
+        r.spring=false;
+        s.turns++;
+      }
       else return false;
     } else if (s.phase==='live' && action==='hold' && s.level>=2 && !s.used) {
       s.used=true; s.hold=138;
@@ -128,7 +137,12 @@
     s.rings.forEach((r,i)=>{
       for(let j=0;j<4;j++) if(r.reload[j]) r.reload[j]--;
       if(r.jam>0) {r.jam--;return;}
+      if(r.winding>0) {
+        if(!--r.winding)r.spring=true;
+        return;
+      }
       if(r.turn>0 && --r.turn===0) {
+        r.quick=false;
         r.axis ^= 1;
         // Shift unused barrel delays to the new axis.
         r.reload=[r.reload[3],...r.reload.slice(0,3)];
@@ -151,6 +165,7 @@
         s.clock=0; s.next=0; s.used=false; s.hold=0;
         for(const r of s.rings) {
           if(r.turn) r.axis ^= 1;
+          r.spring=r.quick=false;r.winding=0;
           r.turn=r.jam=0; r.reload.fill(0);
         }
       }
@@ -158,7 +173,7 @@
     if(s.phase!=='live') emit(s.phase);
   }
   const stars=s=>s.phase!=='won'?0:s.lost===0?3:s.lost<=2?2:1;
-  const api={waves,foes,guns,rate,create,plan,price,duration,damage,command,tick,stars};
+  const api={rapid,windTicks,waves,foes,guns,rate,create,plan,price,duration,damage,command,tick,stars};
   if(typeof module!=='undefined' && module.exports) module.exports=api;
   else window.Starhold=api;
 })();

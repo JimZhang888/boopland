@@ -1,5 +1,7 @@
 BooplandI18n.register('weather-florist', {
   "zh-CN": {
+    "barter": "换花",
+    "tradeTip": "每天一次，用两枝同种花换一枝别的花，今晚就会枯萎。",
     "title": "晴雨花铺",
     "guide": "经营手记",
     "dismiss": "关闭",
@@ -114,6 +116,8 @@ BooplandI18n.register('weather-florist', {
     "cornerText": "第一张春日预订单到了。来年，这扇小窗还会为行人亮着。"
   },
   "en": {
+    "barter": "Swap",
+    "tradeTip": "Once a day, trade two matching stems for a different one that wilts tonight.",
     "title": "Rain or Shine Florist",
     "guide": "Shop handbook",
     "dismiss": "Close",
@@ -228,6 +232,8 @@ BooplandI18n.register('weather-florist', {
     "cornerText": "Spring’s first order arrives. Your little window will glow for another year."
   },
   "ja": {
+    "barter": "交換",
+    "tradeTip": "1日1回、同じ花2本を今夜しおれる別の花1本と交換。",
     "title": "晴雨の花屋",
     "guide": "花屋の手引き",
     "dismiss": "閉じる",
@@ -342,6 +348,8 @@ BooplandI18n.register('weather-florist', {
     "cornerText": "春の最初の予約が届きました。来年も小窓に明かりがともります。"
   },
   "ko": {
+    "barter": "교환",
+    "tradeTip": "하루 한 번 같은 꽃 두 송이를 오늘 밤 시드는 다른 꽃 한 송이와 교환해요.",
     "title": "맑음비 꽃집",
     "guide": "꽃집 안내서",
     "dismiss": "닫기",
@@ -456,6 +464,8 @@ BooplandI18n.register('weather-florist', {
     "cornerText": "봄 첫 예약이 왔어요. 내년에도 작은 창에 불이 켜져요."
   },
   "fr": {
+    "barter": "Troc",
+    "tradeTip": "Une fois par jour, échangez deux fleurs identiques contre une autre qui fane ce soir.",
     "title": "Fleurs de saison",
     "guide": "Carnet du fleuriste",
     "dismiss": "Fermer",
@@ -570,6 +580,8 @@ BooplandI18n.register('weather-florist', {
     "cornerText": "Première réservation du printemps. Votre vitrine brillera encore un an."
   },
   "de": {
+    "barter": "Tausch",
+    "tradeTip": "Einmal täglich zwei gleiche Blumen gegen eine andere tauschen, die heute Abend welkt.",
     "title": "Blumen bei jedem Wetter",
     "guide": "Handbuch",
     "dismiss": "Schließen",
@@ -684,6 +696,8 @@ BooplandI18n.register('weather-florist', {
     "cornerText": "Die erste Frühlingsbestellung kommt. Dein Fenster leuchtet ein weiteres Jahr."
   },
   "es": {
+    "barter": "Canje",
+    "tradeTip": "Una vez al día cambia dos flores iguales por otra que se marchitará esta noche.",
     "title": "Flores entre sol y lluvia",
     "guide": "Cuaderno de la florista",
     "dismiss": "Cerrar",
@@ -798,6 +812,8 @@ BooplandI18n.register('weather-florist', {
     "cornerText": "Llega la primera reserva de primavera. Tu ventana brillará otro año."
   },
   "pt-BR": {
+    "barter": "Troca",
+    "tradeTip": "Uma vez por dia troque duas flores iguais por outra que murcha hoje à noite.",
     "title": "Floricultura Sol e Chuva",
     "guide": "Manual da floricultura",
     "dismiss": "Fechar",
@@ -912,6 +928,8 @@ BooplandI18n.register('weather-florist', {
     "cornerText": "Chegou a primeira reserva da primavera. Sua janela brilhará mais um ano."
   },
   "vi": {
+    "barter": "Đổi",
+    "tradeTip": "Mỗi ngày đổi hai cành cùng loại lấy một cành khác sẽ héo tối nay.",
     "title": "Tiệm hoa nắng mưa",
     "guide": "Sổ tay cửa hàng",
     "dismiss": "Đóng",
@@ -1026,6 +1044,8 @@ BooplandI18n.register('weather-florist', {
     "cornerText": "Lệnh đầu tiên của Spring đến. Cửa sổ nhỏ của anh sẽ sáng lên trong một năm nữa."
   },
   "tr": {
+    "barter": "Takas",
+    "tradeTip": "Günde bir kez iki aynı çiçeği bu akşam solacak farklı bir çiçekle değiştir.",
     "title": "Dört mevsim çiçekçi",
     "guide": "Dükkan el kitabı",
     "dismiss": "Kapat",
@@ -1140,6 +1160,8 @@ BooplandI18n.register('weather-florist', {
     "cornerText": "Spring'in ilk emri geldi. Küçük penceren bir yıl daha parlayacak."
   },
   "id": {
+    "barter": "Tukar",
+    "tradeTip": "Sekali sehari, tukar dua bunga sejenis dengan satu bunga lain yang layu malam ini.",
     "title": "Toko Bunga Segala Cuaca",
     "guide": "Buku catatan",
     "dismiss": "Tutup",
@@ -1254,6 +1276,8 @@ BooplandI18n.register('weather-florist', {
     "cornerText": "Pesan pertama Spring tiba. Jendela kecilmu akan bersinar selama satu tahun lagi."
   },
   "zh-TW": {
+    "barter": "換花",
+    "tradeTip": "每天一次，用兩枝同種花換一枝別的花，今晚就會枯萎。",
     "title": "晴雨花鋪",
     "guide": "經營手記",
     "dismiss": "關閉",
@@ -1368,6 +1392,8 @@ BooplandI18n.register('weather-florist', {
     "cornerText": "第一張春日預訂單到了。來年，這扇小窗還會為行人亮著。"
   },
   "ru": {
+    "barter": "Обмен",
+    "tradeTip": "Раз в день обменяй два одинаковых цветка на другой, который завянет вечером.",
     "title": "Цветы в любую погоду",
     "guide": "Руководство по мастерской",
     "dismiss": "Закрыть",
@@ -1482,6 +1508,8 @@ BooplandI18n.register('weather-florist', {
     "cornerText": "Приходит первый заказ весны. Ваше маленькое окно будет светиться еще год."
   },
   "it": {
+    "barter": "Scambio",
+    "tradeTip": "Una volta al giorno scambia due fiori uguali con un altro che appassirà stasera.",
     "title": "Fiori con sole e pioggia",
     "guide": "Manuale del negozio",
     "dismiss": "Chiudi",

@@ -122,3 +122,7 @@ main:after{content:"";position:absolute;inset:0;pointer-events:none;background:v
   .mark .sprite{width:18px;height:18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#portal{position:absolute;bottom:72px;right:10px;z-index:1;min-width:78px;padding:5px 9px;font-size:14px;border:1.5px solid #4d8598;background:#f1faf6;color:#22506a;font-variant-numeric:tabular-nums}
+#portal[aria-pressed=true]{background:#326983;color:#fffced}
+#portal:disabled{opacity:.7}
+@media(max-height:500px){#portal{bottom:9px;right:6px;font-size:13px;min-width:62px}}

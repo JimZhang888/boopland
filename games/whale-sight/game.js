@@ -4,6 +4,10 @@
   const slug = 'whale-sight',
     count = 30;
   const text = {
+    moor: "锁定交点|Pin fix|記録|고정|Fixer|Fixieren|Fijar|Fixar|Ghim|Sabitle|Kunci|鎖定交點|Закрепить|Fissa".split("|"),
+    unmoor: "解除锁定|Unpin|解除|해제|Libérer|Lösen|Soltar|Soltar|Bỏ ghim|Bırak|Lepas|解除鎖定|Снять|Sblocca".split("|"),
+    relay: "只找到一个交点？锁定后换船位找另一个。|Only one fix? Pin it and move boats to find the other.|交点が一つなら記録し、船を移動して次を探そう。|교점이 하나면 고정하고 배를 옮겨 나머지를 찾아요.|Un seul point ? Fixez-le puis déplacez les bateaux.|Nur ein Punkt? Fixiere ihn und versetze die Boote.|¿Un solo cruce? Fíjalo y mueve los barcos para hallar el otro.|Só um ponto? Fixe e mova os barcos para achar o outro.|Một giao điểm? Ghim rồi dời tàu tìm điểm kia.|Tek kesişim mi? Sabitle ve diğerini bulmak için tekneleri taşı.|Satu titik? Kunci lalu pindah kapal untuk mencari titik lain.|只找到一個交點？鎖定後換船位找另一個。|Одна точка? Закрепи и смести лодки, чтобы найти вторую.|Un punto solo? Fissalo e sposta le barche per trovare l’altro.".split("|"),
+    relocate: "锁定点已留在图上。移动船只找另一处。|Fix saved. Move the boats for the other fix.|交点を記録。船を動かしてもう一つを探そう。|교점 고정. 배를 옮겨 다른 교점을 찾아요.|Point fixé. Déplacez les bateaux pour trouver l’autre.|Punkt fixiert. Versetze die Boote für den zweiten.|Cruce fijado. Mueve los barcos para hallar el otro.|Ponto fixo. Mova os barcos para achar o outro.|Đã ghim. Di chuyển tàu tìm điểm kia.|Sabitlendi. Diğeri için tekneleri taşı.|Terkunci. Geser kapal untuk mencari titik lain.|鎖定點已留在圖上。移動船隻找另一處。|Точка сохранена. Перемести лодки для второй.|Punto fissato. Sposta le barche per trovare l’altro.".split("|"),
     recovered: [
       "已从最近一次有效操作恢复。",
       "Restored the last valid step.",
@@ -1402,7 +1406,17 @@
       }
       return d;
     }
-    return { plan, read, seek, ports, inside, equal, norm, diff };
+    // Store boat stations, never an inferred whale position.
+    function survey(d, boats, w, pinned) {
+      const live = read(d,boats,w);
+      if (pinned && index(pinned.at,2)) {
+        const k = pinned.at;
+        const archived = read(d,pinned.boats,w)[k];
+        if (archived.ok) live[k] = {...archived, pinned:pinned.boats};
+      }
+      return live;
+    }
+    return { plan, read, survey, seek, ports, inside, equal, norm, diff };
   })();
   const app = (() => {
     const marine = ['#5d818f', '#c17059'],
@@ -1490,10 +1504,21 @@
     }
     let D;
     function nowData() {
-      return M.read(D, S.boats[S.w], S.w);
+      return M.survey(D, S.boats[S.w], S.w, S.pins?.[S.w]);
     }
     function ready(w) {
-      return M.read(D, S.boats[w], w).every(a => a.ok);
+      return M.survey(D, S.boats[w], w, S.pins?.[w]).every(a => a.ok);
+    }
+    function lock() {
+      if (U.busy || U.album) return;
+      const w = S.w;
+      const data = nowData();
+      if (!S.pins?.[w] && data.filter(s => s.ok).length !== 1) return;
+      mutate(() => {
+        S.pins ??= S.boats.map(() => null);
+        S.pins[w] = S.pins[w] ? null : { at: data.findIndex(s => s.ok), boats: S.boats[w].slice() };
+        U.photo = false;
+      });
     }
     function albumPage() {
       const species = D.paths.length;
@@ -1547,17 +1572,17 @@
       C.beginPath();
       C.rect(31, 52, 558, 434);
       C.clip();
-      data.forEach(({ rays }, k) => {
+      data.forEach(({ rays, pinned }, k) => {
         rays.forEach((r, j) => {
           if (!r) return;
-          const [x, y] = M.ports[spots[j]],
+          const [x, y] = M.ports[(pinned || spots)[j]],
             p = r.covered || [x + r.x * 12, y + r.y * 12],
             s = chain([
               [X(x), Y(y)],
               [X(p[0]), Y(p[1])],
             ]);
-          line(s, white, 5.5);
-          line(s, k ? '#a76035' : '#457a8d', 3, k ? [8, 6] : []);
+          line(s, white, pinned ? 3.5 : 5.5);
+          line(s, k ? '#a76035' : '#457a8d', pinned ? 2 : 3, pinned ? [2,5] : k ? [8,6] : []);
         });
       });
       C.restore();
@@ -1578,6 +1603,13 @@
       for (let j = 0; j < 2; j++)
         if (data[j].ok) {
           const [x, y] = D.paths[w][j];
+          if (data[j].pinned) {
+            circle(X(x),Y(y),23,'#ffdfa990',ink,2);
+            for (const port of data[j].pinned) {
+              const [a,b] = M.ports[port];
+              circle(X(a),Y(b),17,null,'#ad712d',2.5);
+            }
+          }
           badge(X(x), Y(y), j + 1, j ? '#a76035' : '#457a8d');
         }
       if (ready(w)) {
@@ -1760,6 +1792,7 @@
     }
     function hint() {
       clue(() => {
+        if (S.pins) S.pins[S.w] = null;
         S.boats[S.w] = M.seek(D, S.w);
         U.photo = false;
         U.album = false;
@@ -1780,7 +1813,8 @@
         else if (mode && (k === '1' || k === '2')) {
           const i = Number(k) - 1;
           keys.playAt(mode === 2 ? 207 + i * 163 : 402 + i * 124, 24);
-        } else if (k === 'h') useTool(0);
+        } else if (k === 'p') lock();
+        else if (k === 'h') useTool(0);
         else return false;
         return true;
       },
@@ -1798,6 +1832,10 @@
         const whales = m === 2 ? 1 : m + 1;
         return validLevel(s, i, m) && index(s.w, whales) &&
           (s.focus === undefined || index(s.focus, 2)) &&
+          (s.pins === undefined || (Array.isArray(s.pins) && s.pins.length === whales &&
+            s.pins.every(pin => pin === null || (pin && index(pin.at,2) &&
+              Array.isArray(pin.boats) && pin.boats.length === 2 && pin.boats[0] !== pin.boats[1] &&
+              pin.boats.every(x => index(x,M.ports.length)))))) &&
           Array.isArray(s.boats) && s.boats.length === whales &&
           s.boats.every(p => Array.isArray(p) && p.length === 2 &&
             p.every(x => x === -1 || index(x, M.ports.length)) && (p[0] === -1 || p[0] !== p[1])) &&
@@ -1828,7 +1866,12 @@
                 },
               ],
             ]
-          : [gainTool()],
+          : [gainTool(), [
+            S.pins?.[S.w] ? 'unmoor' : 'moor',
+            lock,
+            !!S.pins?.[S.w],
+            U.busy || (!S.pins?.[S.w] && nowData().filter(s=>s.ok).length !== 1)
+          ]],
       busy: () => !!U.busy,
       button: () => 'shoot',
       disabled: () => U.busy,
@@ -1839,6 +1882,8 @@
             ? 'photo'
             : S.boats[S.w].includes(-1)
               ? 'guide'
+              : !ready(S.w) && S.pins?.[S.w] ? 'relocate'
+              : !ready(S.w) && nowData().some(s=>s.ok) ? 'relay'
               : !ready(S.w)
                 ? 'bad'
                 : mode === 2
@@ -1920,7 +1965,7 @@
     count, modes: app.modes || 2, limit: app.limit, valid: app.valid,
     rate: s => {
       const d = M.plan(s.i, s.m);
-      if (s.aim.some(p => !p) || !d.paths.every((_, j) => M.read(d, s.boats[j], j).every(x => x.ok))) return 0;
+      if (s.aim.some(p => !p) || !d.paths.every((_, j) => M.survey(d, s.boats[j], j, s.pins?.[j]).every(x => x.ok))) return 0;
       const error = max(...s.aim.map((p, j) => M.norm(M.diff(p, s.m === 2 ? d.paths[0][j + 2] : d.paths[j][2]))));
       return !error ? 3 : error <= 1 ? 2 : 0;
     },

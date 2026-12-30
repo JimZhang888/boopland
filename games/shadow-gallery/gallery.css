@@ -74,7 +74,8 @@ dialog::after {position:absolute;opacity:.25}
 #manual svg {color:var(--accent)}
 #manual button {margin:auto;padding-inline:1.7em}
 .tabs {gap:8px;justify-content:center;margin:14px auto 8px}
-.tabs button {flex:1;max-width:220px}
+.tabs button {flex:1;min-width:0;max-width:220px;padding-inline:4px;overflow-wrap:anywhere}
+@media(max-width:520px){.tabs button svg{display:none}.tabs button span{font-size:13px}}
 #albumTip {font-size:14px;margin-bottom:12px;color:#67593e}
 #plates {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 #plates button {flex-direction:column;gap:3px;position:relative;background:#efe7d579;border:1px solid var(--rule);border-radius:12px;padding:5px 3px;font-size:14px;overflow-wrap:anywhere}

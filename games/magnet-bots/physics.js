@@ -60,8 +60,10 @@ const MagnetRail = (() => {
   }
   function move(l,state,i) {
     const a = {...state};
-    begin(a,i);
-    for(let k=0;k<PULSE && !a.end;k++) step(l,a);
+    for(let k=0;k<PULSE && !a.end;k++){
+      if(k===(l.delay||0))begin(a,i);
+      step(l,a);
+    }
     return a;
   }
   function replay(l,path) {

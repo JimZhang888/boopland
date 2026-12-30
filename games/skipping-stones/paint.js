@@ -241,6 +241,11 @@ const Lake = (() => {
     for(let i=0;i<pts.length;i++){
       const p=pts[i];if(moving&&p.time>t)break;
       const [x,y]=at(p.x,p.y);
+      if(p.flip){
+        ellipse(x,y,11,11,light,3,'#c5552b');
+        c.save();c.font='bold 15px Georgia';c.fillStyle='#fff9ea';c.textAlign='center';
+        c.fillText('S',x,y+5);c.restore();continue;
+      }
       if(p.sink){crossMark(x,y,5.5,light);crossMark(x,y,4.5,'#96422a')}
       else ellipse(x,y,4.2,4.2,ink,1.5,light);
     }

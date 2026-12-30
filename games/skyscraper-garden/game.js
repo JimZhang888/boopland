@@ -110,11 +110,16 @@
         <strong>${value||'·'}${value?seen?'✓':'×':''}</strong></${tag}>`;
     }).join('');
   }
-  function renderView(){
-    const line=lineIndex(side), cells=positions(side,line), values=cells.map(i=>state.board[i]);
+  function renderView(boardData=state.board){
+    const line=lineIndex(side), cells=positions(side,line), values=cells.map(i=>boardData[i]);
     const target=level.clues[side][line]||'·';
     $('panorama').innerHTML=sky(values,cells);
     const count=E.visible(values);
+    $('panorama').querySelectorAll('[data-plot]').forEach(b=>{
+      const i=+b.dataset.plot;
+      b.classList.toggle('movable',!!boardData[i]&&!level.givens[i]&&state.status!=='won');
+      if(b.classList.contains('movable'))b.title+=' · '+t('swapTip');
+    });
     $('panorama').querySelectorAll('[data-plot]').forEach(b=>b.setAttribute('aria-label',loc(+b.dataset.plot)+' '+b.title));
     $('replay').textContent=`▶ ${t(side)} ${line+1}   ${count} / ${target}`;
     $('replay').title=t('viewTip');
@@ -226,6 +231,8 @@
   }
   function recordWin() { if (!archive.completed.includes(level.id)) archive.completed.push(level.id); }
   function act(action) {
+    // Keyboard edits and a second touch must not leave a stale swap preview.
+    cancelLift();
     const before = state;
     if (action.type==='restart' && (state.history.length || state.board.some((v,i)=>v!==level.givens[i]))) {
       archive.previous = previous = state;
@@ -244,6 +251,7 @@
       setMessage('hintStatus', { row: Math.floor(state.selected / level.size) + 1, col: state.selected % level.size + 1, value: state.board[state.selected] });
     } else if (action.type === 'undo' && state !== before) setMessage('undoStatus');
     else if (action.type === 'restart') { showErrors = false; setMessage('restarted'); }
+    else if (action.type === 'swap' || action.type === 'input' && state!==before && action.value && !state.notesMode) setMessage('swapTip');
     else if (action.type === 'input' && state !== before) setMessage('statusDefault', { size: level.size });
     if (state.status === 'won') recordWin();
     save(); render();
@@ -269,6 +277,7 @@
     activeDialog = null;
   }
   function openDialog(type) {
+    cancelLift();
     if (!modal.open) previousFocus = document.activeElement;
     activeDialog = type; renderDialog();
     if (!modal.open) modal.showModal();
@@ -525,13 +534,58 @@
     if(!reviewingPrevious) actions.append(button(t('retry'),()=>openDialog('restart')));
     actions.append(button(t('play'),()=>state.status==='won'?openDialog('win'):closeDialog(),'primary'));
   }
+  const panorama=$('panorama');
+  let lift=null;
+  function cancelLift(){
+    if(!lift)return;
+    lift=null;panorama.classList.remove('lifting');renderView();
+  }
+  panorama.addEventListener('pointerdown',e=>{
+    const plot=e.target.closest('[data-plot]');
+    if(!plot||!plot.classList.contains('movable')||e.button!==0||lift)return;
+    e.preventDefault();
+    lift={from:+plot.dataset.plot,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,to:null,level,side,line:lineIndex(side)};
+    panorama.setPointerCapture(e.pointerId);
+  });
+  function over(e){
+    if(!lift||lift.id!==e.pointerId)return;
+    if(modal.open||level!==lift.level||side!==lift.side||lineIndex(side)!==lift.line){cancelLift();return;}
+    if(!lift.moved&&Math.hypot(e.clientX-lift.x,e.clientY-lift.y)<6)return;
+    lift.moved=true;
+    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('#panorama [data-plot]');
+    const to=target?+target.dataset.plot:null;
+    if(lift.to===to)return;
+    lift.to=to;
+    const preview=E.reduceSession(level,state,{type:'swap',from:lift.from,to});
+    panorama.classList.toggle('lifting',preview!==state);
+    renderView(preview.board);
+    if(preview!==state){
+      const near=E.visible(E.lineAt(preview.board,level.size,side,lift.line));
+      const far=E.visible(E.lineAt(preview.board,level.size,E.opposite[side],lift.line));
+      $('replay').textContent='→ '+near+'   |   '+far+' ←';
+      panorama.querySelector('[data-plot="'+to+'"]').classList.add('drop');
+    }
+  }
+  panorama.addEventListener('pointermove',over);
+  panorama.addEventListener('pointerup',e=>{
+    over(e);
+    if(!lift||lift.id!==e.pointerId)return;
+    const {from,to,moved}=lift;
+    cancelLift();
+    if(!moved)act({type:'select',index:from});
+    else if(to!==null)act({type:'swap',from,to});
+  });
+  for(const event of ['lostpointercapture','pointercancel'])panorama.addEventListener(event,e=>{
+    if(e.target===panorama&&e.pointerId===lift?.id)cancelLift();
+  });
+  window.addEventListener('blur',cancelLift);
   $('panorama').onclick=e=>{
     const b=e.target.closest('[data-plot]');if(!b)return;
     act({type:'select',index:+b.dataset.plot});
     $('panorama').querySelector('.pick')?.focus({preventScroll:true});
   };
-  $('reverse').onclick=()=>{side=E.opposite[side];render();};
-  $('replay').onclick=renderView;
+  $('reverse').onclick=()=>{cancelLift();side=E.opposite[side];render();};
+  $('replay').onclick=()=>renderView();
   $('analyze').onclick=()=>{sampleValue=analysisPage=0;openDialog('analysis');};
   $('hint').onclick=()=>{
     const i=state.selected, bad=state.board.findIndex((v,j)=>v && v!==level.solution[j]);
@@ -577,10 +631,14 @@
       const row = Math.floor(state.selected / n), col = state.selected % n;
       action = { type: 'select', index: key === 'arrowup' ? ((row + n - 1) % n) * n + col : key === 'arrowdown' ? ((row + 1) % n) * n + col : row * n + (col + (key === 'arrowleft' ? n - 1 : 1)) % n };
     }
+    if(action?.type==='select'&&event.shiftKey){
+      side=['arrowup','arrowdown'].includes(key)?'top':'left';
+      action={type:'swap',from:state.selected,to:action.index};
+    }
     if (key==='p') {event.preventDefault(); openDialog('pause');return;}
     if (action) { event.preventDefault(); act(action); if(!modal.open) board.querySelector(`[data-cell="${state.selected}"]`).focus({ preventScroll: true }); }
   });
-  window.addEventListener('boopland:languagechange', () => { render(); if (modal.open) renderDialog(); });
+  window.addEventListener('boopland:languagechange', () => { cancelLift(); render(); if (modal.open) renderDialog(); });
   window.addEventListener('resize', resizeBoard);
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resizeBoard).observe($('board-area'));
   window.addEventListener('pagehide', save);

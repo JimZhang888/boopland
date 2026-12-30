@@ -104,6 +104,32 @@ const Cascade = (() => {
     const count=events.filter(e=>tiles[e.id].k==='bell').length;
     return {bodies,frames,stops,events,count,goals,won:count>0&&count===goals};
   }
-  return {simulate,box,offset,overlap,dot,cross,parts,step,row,axis,dir,next,same};
+  // Interpolate skipped pegs in a flick. Returning to a peg trims the stroke.
+  function trace(path,q,grid,tiles){
+    if(!q)return path;
+    const old=path.findIndex(p=>same(p,q));
+    if(old>=0)return path.slice(0,old+1);
+    const out=path.slice(),dist=p=>((p.x-q.x)/2)**2+.75*(p.y-q.y)**2;
+    while(out.length<grid.length){
+      const p=out.at(-1);
+      if(p.k)return out;
+      const target=step.map((_,d)=>next(p,d)).sort((a,b)=>dist(a)-dist(b))[0];
+      if(dist(target)>=dist(p)||!grid.some(t=>same(t,target)))return path;
+      const found=out.findIndex(t=>same(t,target));
+      if(found>=0){out.length=found+1;continue}
+      const occupied=tiles.find(t=>same(t,target));
+      out.push(occupied||target);
+      if(occupied||same(target,q))break;
+    }
+    return out;
+  }
+  function chain(path){
+    return path.filter(p=>!p.k).map(({x,y},i)=>{
+      const a=path[i+1]?path[i]:path[i-1],b=path[i+1]||path[i];
+      const d=a?step.findIndex(([dx,dy])=>b.x-a.x===dx&&b.y-a.y===dy):0;
+      return {x,y,k:'tile',d};
+    });
+  }
+  return {trace,chain,simulate,box,offset,overlap,dot,cross,parts,step,row,axis,dir,next,same};
 })();
 if(typeof module!=='undefined')module.exports=Cascade;

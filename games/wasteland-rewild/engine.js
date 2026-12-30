@@ -44,8 +44,25 @@ function act(s,tool,i){const error=check(s,tool,i);if(error)return {error};const
  if(tool==='recycle'){c.machine=null;n.credit+=2;}else {n.credit-=costs[tool];if(tool==='purify'){c.machine=tool;range(n,i,2).forEach(j=>{if(n.cells[j].base==='soil')n.cells[j].clean=true;});}else if(tool==='pump')c.machine=tool;else c.plant=tool;}
  return {state:n};
 }
+// Check access against the current water network. Moving a reed bed
+// may strand downstream plots, so return the whole projected board.
+function transplant(s,from,to,e){
+ if(s.won)return {error:'finished'};
+ if(!Number.isInteger(from)||!Number.isInteger(to)||!s.cells[from]?.plant||!s.cells[to]||from===to)return {error:'invalid'};
+ if(s.credit<1)return {error:'budget'};
+ const a=s.cells[from],b=s.cells[to];
+ if(distance(s,from,to)>2)return {error:'moveTo'};
+ if(b.base!=='soil')return {error:'terrain'};
+ if(!b.clean)return {error:'dirty'};
+ if(b.machine||b.plant===a.plant)return {error:'occupied'};
+ const wet=(e||ecology(s)).watered;
+ if(!wet.has(to)||(b.plant&&!wet.has(from)))return {error:'dry'};
+ const n=clone(s);n.moves++;n.credit--;
+ n.cells[to].plant=a.plant;n.cells[from].plant=b.plant;
+ return {state:n};
+}
 function evacuate(s){if(!ecology(s).ready)return {error:'notReady'};const n=clone(s);n.won=true;return {state:n};}
 function valid(s){if(!s||!Number.isInteger(s.level)||s.level<0||s.level>=maps.length||!Number.isInteger(s.credit)||s.credit<0||s.credit>maps[s.level].budget||!Number.isInteger(s.moves)||s.moves<0||s.moves>10000||typeof s.won!=='boolean')return false;const initial=create(s.level);if(!Array.isArray(s.cells)||s.cells.length!==initial.cells.length)return false;return s.cells.every((c,i)=>c&&c.base===initial.cells[i].base&&typeof c.clean==='boolean'&&[null,'grass','wet','forest','flower'].includes(c.plant)&&[null,'purify','pump'].includes(c.machine)&&!(c.plant&&c.machine)&&(c.base==='soil'||(!c.plant&&!c.machine))&&(!c.plant||c.clean))&&(!s.won||ecology(s).ready);}
-const api={maps,costs,create,xy,distance,neighbors,range,ecology,check,act,evacuate,valid,clone};root.Rewild=api;if(typeof module!=='undefined')module.exports=api;
+const api={maps,costs,create,xy,distance,neighbors,range,ecology,check,act,transplant,evacuate,valid,clone};root.Rewild=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window==='undefined'?globalThis:window);
 

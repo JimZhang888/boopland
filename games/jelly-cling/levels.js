@@ -50,3 +50,11 @@ Cling.levels = [
   [24, '..#../.b#.b/#.a.#/ccac.']
 ].map(([target, pattern]) => ({target, rows:pattern.split('/')}));
 
+// Moved one pebble on three otherwise impossible ice boards. Distances are
+// computed and verified by breadth-first search, independent of classic goals.
+Cling.ice = [1,2,2,2,2,6,4,13,3,9,6,5,9,7,9,8,7,8,16,7,11,12,9,10,7,11,10,11,9,17,12,12,15,13,34,19]
+  .map((target,i)=>{
+    const patch = {12:'...b/a#bc/#..a/c...',18:'..b.#/a#.../a..#a/b#ba#',34:'b##.a/..#.c/..b.#/aab.c'};
+    return {target, rows:patch[i]?.split('/')??Cling.levels[i].rows};
+  });
+

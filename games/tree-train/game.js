@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const R=TreeRail, I=BooplandI18n, V=TreeView, levels=TreeLevels.map(R.build);
+  const R=TreeRail, I=BooplandI18n, V=TreeView, levels=TreeLevels.map(R.build).concat(R.express(TreeLevels));
   const $=id=>document.getElementById(id);
   const t=(k,v)=>I.t('tree-train.'+k,v);
   const letter=r=>'ABCD'[r];
@@ -113,7 +113,7 @@
     }
     view.selected=selected;
     view.tutorial=!level&&!cmds.length&&!manual&&!motion;
-    const result=stage.render(l,s,view,motion,u,Math.floor(level/5));
+    const result=stage.render(l,s,view,motion,u,l.ordered?level%4:Math.floor(level/5));
     const puff=$('puff'),smoke=result?.smoke;
     puff.hidden=!smoke||reduced.matches;
     if(smoke)Object.assign(puff.style,{left:smoke[0]+'px',top:smoke[1]+'px',fontSize:smoke[2]+'px'});
@@ -170,6 +170,7 @@
       if(s.done!==before.done)note={k:'delivered',n:current().num};
       else if(s.cargo!==before.cargo)note={k:'collected',n:current().num};
       else if(current().mark==='F'&&!won())note={k:'early',warn:true};
+      else if(l.ordered&&!current().add&&(s.cargo & 1<<current().num))note={k:'priority',n:R.due(l,s)};
       else if(current().num&&!current().add&&!(s.done & 1<<current().num))note={k:'missing',n:current().num,warn:true};
       manual=false;
     }
@@ -238,6 +239,8 @@
     if(selected!==target())return t('other',{r:letter(selected),to:r});
     if(!level&&!cmds.length)return t('first');
     if(!level&&joint)return t(s.done===l.all?'home':'firstGo');
+    if(l.ordered&&!cmds.length)return t('priority',{n:R.due(l,s)});
+    if(l.ordered&&joint?.num&&!joint.add&&(s.cargo&1<<joint.num)&&R.due(l,s)!==joint.num)return t('priority',{n:R.due(l,s)});
     if(level===10&&!cmds.length)return t('pickupTip');
     if(level===3&&!cmds.length)return t('tailTip');
     if(level===1&&!cmds.length)return t('forkTip');
@@ -254,6 +257,7 @@
     function job(arc,done=false){
       const flag=arc.mark==='F';
       const el=btn(node,'',()=>look(arc),'job'+(flag?' flag':'')+(done?' done':''));
+      if(l.ordered&&arc.num===R.due(l,state))el.classList.add('due');
       el.style.setProperty('--cl',done?'#59805e':flag?'#455e47':V.colors[arc.num]);
       el.innerHTML='<i>'+(done?icon('ok'):flag?icon('flag'):arc.mark)+'</i>'+letter(arc.r);
       label(el,t(flag?'flag':done?'completed':arc.add?'collect':'deliver',{r:letter(arc.r),n:arc.num}));
@@ -343,6 +347,7 @@
       const map=document.createElement('div');
       map.id='map';body.append(map);
       record.best.forEach((best,i)=>{
+        if(i===TreeLevels.length)map.append(Object.assign(document.createElement('p'),{className:'manifest',textContent:t('manifest')}));
         const b=btn(map,String(i+1),()=>{sound('tap');close();if(i!==level||won())load(i,record.drafts[i]);});
         b.innerHTML+=stars(rank(i,best));
         if(i===level)b.setAttribute('aria-current','true');
@@ -352,7 +357,7 @@
       p(t('passed',{n:record.best.filter(Boolean).length,total:levels.length}),'note');
       if(window.BooplandFeed||!available)p(window.BooplandFeed?.saveNote||t('session'),'note');
     }else if(dialog==='help'){
-      for(const k of ['rules','route','hold','orders','camera','keys'])p(t(k));
+      for(const k of ['rules','route','hold','orders','manifest','camera','keys'])p(t(k));
       acts('resume',null,'primary');
     }else if(dialog==='finish'){
       body.insertAdjacentHTML('afterbegin',stars(rank(level,cmds.length)));

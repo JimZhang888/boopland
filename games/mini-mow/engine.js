@@ -31,6 +31,7 @@
       this.player.hero = hero;
       if (hero === 1) { this.player.speed = 169; this.player.hp = this.player.maxHp = 85; }
       if (hero === 2) { this.player.magnet = 110; this.player.speed = 140; }
+      this.wideRing = false; this.radius = 58;
       this.orbit = 0; this.idle = 5; this.guard = 0; this.gather = 0;
       this.seals = [0,0,0]; this.crowns = 0; this.clean = 0; this.unhurt = 0;
       this.goal = null; this.wait = 0; this.ink = []; this.rain = 6; this.lastHit = '';
@@ -132,6 +133,11 @@
     resume() { if (this.mode === 'paused') this.mode = 'running'; }
     emit(type, detail = {}) { this.events.push({ type, ...detail }); }
     drainEvents() { return this.events.splice(0); }
+    spread() {
+      if(this.mode!=='running')return false;
+      this.wideRing=!this.wideRing;
+      return true;
+    }
     dash() {
       const p = this.player;
       if (this.mode !== 'running' || p.dashCooldown > 0 || p.dash > 0) return false;
@@ -273,10 +279,13 @@
       }
 
       const leaves = [];
-      this.orbit = (this.orbit+dt*2.8*p.haste)%TAU;
+      const radius = this.wideRing ? 102 : 58;
+      this.radius += clamp(radius - this.radius,-110*dt,110*dt);
+      // A larger circle takes proportionally longer at the same blade speed.
+      this.orbit = (this.orbit+dt*2.8*p.haste*(58/this.radius))%TAU;
       for (let i = 0; i < p.leaves; i++) {
         const a = this.orbit + i * TAU / p.leaves;
-        leaves.push({ x: p.x + Math.cos(a) * 58, y: p.y + Math.sin(a) * 58 });
+        leaves.push({ x: p.x + Math.cos(a) * this.radius, y: p.y + Math.sin(a) * this.radius });
       }
       for (const e of this.enemies) {
         if (e.hp <= 0) continue;

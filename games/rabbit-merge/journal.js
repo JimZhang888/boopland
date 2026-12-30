@@ -74,7 +74,7 @@
       if (g.rabbits.reduce((s,b)=>s+2**b.level,g.royals*1024) !== g.supplied) return;
       const h = data.history;
       if (!list(h,40) || !h.length || h.at(-1).n !== g.drops || !h.every((step,i) =>
-        step.n === g.drops-h.length+1+i && integer(step.level,3) && number(step.x,22,418) && integer(step.score) &&
+        step.n === g.drops-h.length+1+i && integer(step.level,3) && (step.vx===undefined||number(step.vx,-340,340)) && number(step.x,22,418) && integer(step.score) &&
         list(step.before,128) && step.before.every(a => list(a,6) && a.length === 6 && integer(a[0],9) &&
           number(a[1],0,440) && number(a[2],-580,580) && number(a[3],1,150) && number(a[4],1,150) && number(a[5],-.5,.5)) &&
         list(step.results,128) && step.results.every(a => list(a,4) && a.length === 4 && integer(a[0],9) &&
@@ -86,11 +86,11 @@
 
   function logDrop(g, history, rabbit) {
     if (history.length >= 40) history.shift();
-    history.push({ n:g.drops, x:rabbit.x, level:rabbit.level, score:g.score, results:[],
+    history.push({ n:g.drops, x:rabbit.x, ...(rabbit.vx?{vx:rabbit.vx}:{}), level:rabbit.level, score:g.score, results:[],
       before:g.rabbits.filter(b => b !== rabbit).map(b => [b.level,b.x,b.y,b.rx,b.ry,b.angle]) });
   }
   function scene(route, step) {
-    return { route, current:step.level, mode:'playing', rabbits:step.before.map(([level,x,y,rx,ry,angle]) =>
+    return { route, velocity:step.vx||0, current:step.level, mode:'playing', rabbits:step.before.map(([level,x,y,rx,ry,angle]) =>
       ({ level,x,y,rx,ry,angle,age:10 })) };
   }
   return { profile, snapshot, restore, logDrop, scene };

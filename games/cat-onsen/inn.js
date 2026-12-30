@@ -36,6 +36,23 @@ const Inn = (() => {
   function plan(s){
     return {rooms:[...s.rooms],baths:[...s.baths],gift:false,meal:0,slots:[-1,-1,-1],chef:-1};
   }
+  // Guests can change with the current shift's stars. Keep only real, open rooms.
+  function reserved(s,prior){
+    const draft=plan(s),ids=guests(s);
+    if(!prior?.booking)return draft;
+    const {slots,meal}=prior.booking;
+    draft.slots=slots.map((id,i)=>s.rooms[i]>=0&&ids.includes(id)?id:-1);
+    draft.meal=meal;
+    return draft;
+  }
+  function reserveGuest(draft,id,room){
+    const from=draft.slots.indexOf(id);
+    if(from===room)draft.slots[room]=-1;
+    else {
+      if(from>=0)draft.slots[from]=draft.slots[room];
+      draft.slots[room]=id;
+    }
+  }
   function quote(s,p){
     let build=0, income=0, food=0, love=0, stars=0;
     const ev=season(s), ids=guests(s), rent=rents[Math.min(7,s.turn>>1)]+(p.rooms[2]>=0?5:0);
@@ -81,10 +98,15 @@ const Inn = (() => {
     }
     if(p.rooms[2]<0&&s.rooms[2]>=0||!int(p.meal,0,2)||!three(p.slots))return false;
     const ids=guests(s);
+    if(p.booking!==undefined){
+      const b=p.booking;
+      if(!b||!int(b.meal,0,2)||!three(b.slots)||!b.slots.every((id,i)=>
+        id===-1||(int(id,0,7)&&b.slots.indexOf(id)===i)))return false;
+    }
     if(!p.slots.every((n,i)=>n===-1||ids.includes(n)&&p.slots.indexOf(n)===i&&p.rooms[i]!==-1))return false;
     if(p.chef!==-1&&(!int(p.chef,0,7)||!p.slots.includes(p.chef)||s.favors>=credit(s)))return false;
     return quote(s,p).build<=s.cash;
   }
-  return {wishes,day,season,costs,credit,guests,fresh,plan,quote,finish,valid,target,reserve};
+  return {wishes,day,season,costs,credit,guests,fresh,plan,reserved,reserveGuest,quote,finish,valid,target,reserve};
 })();
 if(typeof module!=='undefined')module.exports=Inn;

@@ -1,4 +1,5 @@
-BooplandI18n.register('piggyback-rally', {
+{
+const lexicon = {
   "zh-CN": {
     "title": "叠罗汉赛跑",
     "tour": "巡回赛",
@@ -1035,4 +1036,14 @@ BooplandI18n.register('piggyback-rally', {
     "local": "I progressi non possono essere salvati",
     "full": "Tutte medaglie d’oro!"
   }
-});
+};
+  const extrasub = {
+    subway: "隧道杯|Tunnel Cup|トンネル杯|터널컵|Coupe tunnel|Tunnelcup|Copa túnel|Taça túnel|Cúp hầm|Tünel|Piala gua|隧道盃|Тоннель|Coppa tunnel",
+    tunnel: "蓝隧道让来客钻到原地伙伴下方！|New arrivals slip under everyone on the blue tunnel!|青いトンネルでは待つ仲間の下に潜るよ！|파란 터널에 착지하면 먼저 온 친구 밑으로 가요!|Au tunnel bleu, on glisse sous ceux qui attendent !|Im blauen Tunnel landet man unter den Wartenden!|En el túnel azul llegas debajo de quienes esperan.|No túnel azul você chega por baixo de quem espera!|Ở hầm xanh, đội mới đến chui xuống dưới đội đang chờ!|Mavi tünelde gelenler bekleyenlerin altına girer!|Di terowongan biru, pendatang masuk di bawah teman!|藍隧道讓來客鑽到原地夥伴下方！|В синем тоннеле бегуны попадают под тех, кто ждал!|Nel tunnel blu si passa sotto a chi aspetta!",
+  };
+  for(const [key,line] of Object.entries(extrasub)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{lexicon[lang][key]=values[i]});
+  }
+BooplandI18n.register('piggyback-rally', lexicon);
+}

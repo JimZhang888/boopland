@@ -26,14 +26,23 @@ const Scoop = (() => {
         dx:slot%2?-1:1,vy:0,vx:0,phase:id*2.73+i,kick:false,swim:0};
     });
     return {level,pool,tier,h,fish,targets:rule?rule[0]:ids,spare:rule?rule[1]:Infinity,time:rule?rule[2]:Infinity,
-      wet:0,wear:0,t:0,start:false,net:null,haul:[],effect:null,result:'',notice:'',until:0,flow:0};
+      bait:null, portions:2, aiming:false, wet:0,wear:0,t:0,start:false,net:null,haul:[],effect:null,result:'',notice:'',until:0,flow:0};
   }
   function resize(g,h) {
     g.net=null; g.effect=null;
     for(const f of g.fish) f.y=clamp(f.y*h/g.h,75,h-72);
+    if(g.bait)g.bait.y=clamp(g.bait.y*h/g.h,78,h-74);
     g.h=h;
   }
   function note(g,s){g.notice=s;g.until=g.t+2.2}
+  // Only the nearest fish takes the crumb. Placement matters when the shoal bunches up.
+  function cast(g,x,y){
+    if(!g.portions||g.net||g.effect||g.result||!g.fish.length||!Number.isFinite(x+y))return false;
+    const b={x:clamp(x,78,402),y:clamp(y,78,g.h-74),left:3.4};
+    b.id=g.fish.reduce((a,f)=>distance(a,b)<=distance(f,b)?a:f).id;
+    g.portions--;g.start=true;g.aiming=false;g.bait=b;g.notice='';
+    return true;
+  }
   function dip(g,x,y) {
     if(g.net||g.result||g.effect||!Number.isFinite(x+y))return;
     g.start=true;g.notice='';
@@ -65,6 +74,7 @@ const Scoop = (() => {
     g.wet+=weight;
     g.net=null;g.effect={...n,age:0,kind:'catch'};
     if(g.level>=0 && g.targets[g.haul.length]!==f.id){note(g,'wrong');g.effect.kind='miss';return}
+    if(g.bait?.id===f.id)g.bait=null;
     g.haul.push(f.id);
     g.fish.splice(g.fish.indexOf(f),1);
     note(g,'caught');
@@ -72,14 +82,19 @@ const Scoop = (() => {
   }
   function swim(g,f,food){
     const t=g.t,p=f.phase,rare=f.id>=8;
+    const lure=g.bait?.id===f.id?g.bait:null;
     const period=(rare?3.5:5.5)-g.tier*.4;
     const beat=(t+(p*.47)%period)%period;
-    f.kick=!food && beat>period-(rare?.66:.49);
-    f.warn=!food && !f.kick && beat>period-(rare?1.12:.95);
+    f.kick=!food && !lure && beat>period-(rare?.66:.49);
+    f.warn=!food && !lure && !f.kick && beat>period-(rare?1.12:.95);
     const burst=f.kick?1.76:f.warn?.53:1;
     const sp=speeds[f.id]*(1+g.tier*.13)*burst*(.93+.16*Math.sin(p+t*2));
     let vx=f.dx*sp+g.flow,vy=(Math.sin(t*1.56+p)*.62+Math.sin(t*.68+p)*.37)*sp;
-    if(food?.active){
+    if(lure){
+      const speed=Math.min(3.8,148/Math.max(1,distance(f,lure)));
+      vx=(lure.x-f.x)*speed;vy=(lure.y-f.y)*speed;
+      if(Math.abs(vx)>6)f.dx=Math.sign(vx);
+    }else if(food?.active){
       const d=Math.max(1,distance(f,food));
       vx=(food.x-f.x)*145/d;vy=(food.y-f.y)*145/d;
       if(Math.abs(vx)>4) f.dx=Math.sign(vx);
@@ -109,6 +124,7 @@ const Scoop = (() => {
     g.t+=dt;
     if(g.start && (g.time-=dt)<=0){g.time=0;g.net=null;g.result='timeout';g.notice='timeout';return}
     g.flow=32*g.tier*Math.sin(g.t*1.32);
+    if(g.bait && (g.bait.left-=dt)<=0)g.bait=null;
     for(const f of g.fish)swim(g,f);
     const n=g.net;
     if(!n){g.wet=Math.max(g.wear,g.wet-9*dt);return}
@@ -143,6 +159,8 @@ const Scoop = (() => {
   }
   function message(g){
     const n=g.net;
+    if(g.aiming)return 'cast';
+    if(!n&&g.bait&&!g.notice)return 'lure';
     if(!n)return g.notice&&g.until>g.t?g.notice:g.level>=0?'order':'guide';
     if(n.speed>=205)return 'slow';
     if(n.fish?.kick)return 'struggle';
@@ -152,7 +170,7 @@ const Scoop = (() => {
     if(n.ready)return 'release';
     return n.fish?'follow':'aim';
   }
-  return {orders,pools,dt,radius,sizes,clamp,distance,make,resize,swim,dip,move,step,lift,message};
+  return {orders,pools,dt,radius,sizes,clamp,distance,make,resize,swim,cast,dip,move,step,lift,message};
 })();
 if(typeof module!=='undefined')module.exports=Scoop;
 

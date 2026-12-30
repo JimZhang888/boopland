@@ -122,6 +122,12 @@
       $(method).classList.toggle('recommended',(g.kind==='neighbor' ? 'ask':'register') === method);
       $(method).textContent = `${g.checked.includes(method)?'✓ ':''}${t(method)}`;
     }
+    const pair=$('pair');
+    pair.hidden=!modern()||!playing;
+    pair.disabled=!state.pair&&(!E.canPair(state,state.selected)||!state.guests.some((v,i)=>i!==state.selected&&E.canPair(state,i)));
+    pair.textContent=t('duo');
+    pair.title=t('pairTip');
+    pair.classList.toggle('paired',!!state.pair);
     $('admit').disabled = !playing || done || state.used >= state.beds;
     $('leave').disabled = !playing || done;
     $('admit').textContent = t(g.decision === 'admit' ? 'decidedAdmit' : 'admit');
@@ -343,7 +349,24 @@
   function renderModal() {
     $('dialog-body').replaceChildren(); $('dialog-footer').replaceChildren();
     $('dialog-kicker').textContent=t('subtitle');
-    if(modal==='pause') {
+    if(modal==='duo'){
+      $('dialog-title').textContent=t('duo')+' · '+t('night',{n:state.night});
+      paragraph('pairTip');
+      const sheet=$('dialog-body'), a=state.pair?.a??state.selected;
+      for(const [i,g] of state.guests.entries()){
+        if(state.pair&&i!==a&&i!==state.pair.b)continue;
+        const b=button('',()=>{
+          if(commit({type:'pair',a,b:i}))renderModal();
+        },'pair-choice','pair-'+i);
+        const img=node('img',null,{alt:'',src:'guest'+A.portrait(g)+'.webp'});
+        b.append(img,node('b',guestName(g)),node('span',t(g.kind)));
+        b.disabled=i===a||!E.canPair(state,i);
+        b.classList.toggle('chosen',i===a||!!state.pair);
+        sheet.append(b);
+      }
+      if(state.pair)paragraph('pairResult',{n:state.pair.errors},'story');
+      modalButton('close',closeModal,true,'modal-primary');
+    } else if(modal==='pause') {
       $('dialog-title').textContent=t('pause');paragraph('resumeText',{n:state.night,saved:state.saved});paragraph('seedLabel',{seed:state.seed});
       if(modern())$('dialog-body').append(node('strong',pageCount()));
       paragraph(storageWorking?'saved':'saveUnavailable');
@@ -447,6 +470,7 @@
   $('dialog').addEventListener('cancel',event=>{event.preventDefault();closeModal();});
   for (const method of ['ask','register']) $(method).addEventListener('click',()=>commit({type:'inspect',index:state.selected,method}));
   for (const choice of ['admit','leave']) $(choice).addEventListener('click',()=>commit({type:'decide',index:state.selected,choice}));
+  $('pair').addEventListener('click',()=>openModal('duo'));
   $('oil').addEventListener('click',()=>commit({type:'oil'}));
   $('advance').addEventListener('click',()=>{
     if(state.phase==='prepare')openModal('prepare');

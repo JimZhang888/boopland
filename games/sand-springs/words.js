@@ -91,6 +91,18 @@
       "Superato", "Bloccato"
     ]
   };
+  const gates = {
+    gate: ["装闸","Gate","水門","수문","Vanne","Schleuse","Compuerta","Comporta","Cửa đập","Kapak","Pintu","裝閘","Затвор","Chiusa"],
+    openGate: ["开闸","Open","開く","열기","Ouvrir","Öffnen","Abrir","Abrir","Mở","Aç","Buka","開閘","Открыть","Apri"],
+    shutGate: ["关闸","Shut","閉める","닫기","Fermer","Sperren","Cerrar","Fechar","Đóng","Kapat","Tutup","關閘","Закрыть","Chiudi"],
+    placeGate: ["点水道放一扇闸门","Tap a channel to dam it","水路に水門を置く","물길을 눌러 설치","Touche un canal","Kanal antippen","Toca un canal","Toque no canal","Chạm vào kênh","Kanala dokun","Ketuk saluran","點水道放一扇閘門","Коснись канала","Tocca un canale"],
+    gateInfo: ["装闸后点水道蓄水，随时开关闸门分流。键盘 B 切换，方向键移动，空格安放。","Tap Gate and a channel. Open and close to split the flow. B toggles, arrows move, Space places.","水門を選び水路に置き、開閉して分流。Bで切替、矢印で移動、空白で設置。","수로에 수문을 설치해 흐름을 나눠요. B 전환, 방향키 이동, 스페이스 설치.","Pose une vanne sur le canal pour dévier le courant. B bascule, flèches déplacent, espace pose.","Schleuse im Kanal platzieren und Wasser verteilen. B schaltet, Pfeile bewegen, Leertaste setzt.","Instala una compuerta en el canal y regula el caudal. B alterna, flechas mueven, espacio coloca.","Ponha a comporta no canal para dividir o fluxo. B alterna, setas movem, espaço instala.","Đặt cửa đập vào kênh để chia dòng. B bật tắt, mũi tên di chuyển, phím cách đặt.","Akışı bölmek için kanala kapak koy. B açıp kapatır, oklar taşır, boşluk yerleştirir.","Pasang pintu kanal untuk membagi aliran. B untuk alih, panah untuk gerak, spasi untuk pasang.","裝閘後點水道蓄水，隨時開關閘門分流。鍵盤 B 切換，方向鍵移動，空格安放。","Поставь затвор на канал. Регулируй поток. B меняет режим, стрелки двигают, пробел ставит.","Metti una chiusa nel canale per dividere il flusso. B alterna, frecce muovono, spazio posa."],
+  };
+  const languages=["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"];
+  for(const [key,text] of Object.entries(gates)){
+    keys.push(key);
+    languages.forEach((lang,i)=>catalogue[lang].push(text[i]));
+  }
   BooplandI18n.register('sand-springs',Object.fromEntries(Object.entries(catalogue).map(([lang,row])=>
     [lang,Object.fromEntries(keys.map((key,i)=>[key,row[i]]))])));
 }

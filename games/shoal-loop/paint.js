@@ -127,11 +127,18 @@
     else{g.moveTo(x-5,y);g.lineTo(x-1,y+4);g.lineTo(x+5,y-4)}
     stroke(cream,2.5);
   }
-  function draw(school,previous,time,shape,fx=0) {
+  function draw(school,previous,time,shape,fx=0,bait) {
     g.clearRect(0,0,width,height);
     g.drawImage(water,0,0,width,height);
     const anim=reduced.matches ? 0 : time;
     const bad=shape && !['','short','tiny'].includes(shape.issue);
+    if(bait){
+      const p=view(bait),r=47+6*Math.sin(anim*4);
+      g.save();g.setLineDash([6,7]);
+      dot(p.x,p.y,r,'#ffea7a42',time-bait.at<2.4?'#fff9bf':'#c85233',3);
+      g.restore();
+
+    }
     if(shape)rope(shape,bad);
     for(const a of school){
       const {x,y}=view(a);
@@ -168,6 +175,11 @@
       const h=size*img.height/img.width;
       g.drawImage(img,-size*.5,-h*.5,size,h);
       g.restore();
+    }
+    if(bait){
+      const p=view(bait);
+      dot(p.x,p.y,13,'#ffd76b',ink,2);
+      for(const [x,y]of [[-5,2],[0,-5],[5,4]])dot(p.x+x,p.y+y,3.6,'#a44b23',cream,1.2);
     }
     // Draw all hit centres last. A fin, rope, or neighbouring animal never
     // obscures the actual test point.

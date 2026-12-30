@@ -196,7 +196,19 @@ function show(){
   if(nextState&&nextState.cash>=0){
    content+='<h3>'+t('next')+' · '+t('e'+I.season(nextState))+'</h3><div class="peek">'+I.guests(nextState).map(id=>pic(face(id))).join('')+'</div>';
   }
-  actions=close();break;
+  actions=(nextState&&nextState.cash>=0&&phase==='plan'?act('booking'):'')+close();break;
+ case 'booking':{
+   const draft=I.reserved(nextState,p),future=I.quote(nextState,draft);
+   content='<p>'+t('bookAhead')+'</p><div class="reservations">'+future.ids.map(id=>
+     '<div>'+pic(face(id))+wishPics(id)+trio.map(i=>{
+       if(nextState.rooms[i]<0)return '';
+       const on=draft.slots[i]===id;
+       return button('seat'+id+i,col(i),guest(id)+' · '+col(i),on?'on':'','aria-pressed="'+on+'"');
+     }).join('')+'</div>').join('')+'</div><div class="options">'+
+     trio.map(i=>button('order'+i,pic(6+i),name(6+i),i===draft.meal?'on':'','aria-pressed="'+(i===draft.meal)+'"')).join('')+
+     '</div><div class="row"><strong>'+t('next')+'</strong>'+money(plus(future.net))+' '+heart(future.love)+'</div>';
+   actions=act('close','done','primary');break;
+ }
  case 'album':
   content='<div class="collection">'+album.map((n,i)=>'<div class="entry '+(!n?'missing':'')+'">'+pic(face(i,n===2))+
     '<div><b>'+guest(i)+'</b> '+(n===2?icon('star'):n?icon('ok'):'')+wishPics(i)+'</div><small>'+t('t'+i)+'</small></div>').join('')+'</div>'+
@@ -234,7 +246,7 @@ function show(){
   if(final)content+=goal()+'<p>'+t(won?(p.rooms[2]<0?'ending1':'ending2'):'end')+'</p>';
   else if(lost)content+='<p>'+t('recover')+'</p>';
   else content+='<p>'+t('next')+' · '+t('e'+I.season(n))+'</p><div class="peek">'+I.guests(n).map(id=>pic(face(id))).join('')+'</div>';
-  actions=act('retry')+(lost?act('startOver','restart'):act('nextShift',final?'free':'next','primary'));
+  actions=act('retry')+(!lost&&!final?act('booking'):'')+(lost?act('startOver','restart'):act('nextShift',final?'free':'next','primary'));
   break}
  }
  $('#close').hidden=!canClose;
@@ -249,6 +261,14 @@ function handle(a){
  repaired=false;
  picked=a.startsWith('select');
  if(['pause','album','help','detail','chef','gift','restart'].includes(a))return open(a);
+ if(a==='booking'&&(phase==='plan'||phase==='report')&&I.quote(s,p).ok)return open(a);
+ if(modal==='booking'&&(a.startsWith('seat')||a.startsWith('order'))){
+   const draft=I.reserved(I.finish(s,p),p);
+   if(a.startsWith('seat'))I.reserveGuest(draft,Number(a[4]),Number(a[5]));
+   else draft.meal=Number(a[5]);
+   p.booking={slots:draft.slots,meal:draft.meal};
+   render();return;
+ }
  if(a==='close'){modal=phase==='report'?'report':''}
  else if(a==='save'){save();$('#body p').innerHTML=(storage?icon('ok'):'')+t(storage?'saved':'offline');return}
  else if(a==='startOver'){modal='restart'}
@@ -256,7 +276,9 @@ function handle(a){
  else if(a==='nextShift'&&phase==='report'){
    const n=I.finish(s,p);if(n.cash<0)return;
    I.quote(s,p).visits.forEach(v=>{if(v)album[v.id]=Math.max(album[v.id],v.score===4?2:1)});
-   start(n);modal='';
+   const incoming=I.reserved(n,p);
+   start(n);p=incoming;
+   if(p.slots.includes(selected))selected=I.guests(n).find(id=>!p.slots.includes(id))??selected;modal='';
  }
  else if(a==='retry'&&phase==='report'){time=0;phase='plan';modal=''}
  else if(a==='speed'){speed=speed===4?1:speed*2}

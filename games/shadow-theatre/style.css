@@ -44,6 +44,7 @@ padding:max(var(--py),env(safe-area-inset-top)) max(var(--px),env(safe-area-inse
 #cast{margin-right:auto;min-width:0}
 .cast-piece{background:#fff6de;padding:2px 7px;font-weight:600;font-size:13px;position:relative}
 .cast-piece[aria-pressed=true],#hint[aria-pressed=true]{background:#ffe6ad;color:#692f19;border-color:var(--rust);box-shadow:inset 0 0 0 2px #ffe7ad,inset 0 0 0 3px #be6d41}
+.cast-piece.partner{outline:2px dashed var(--sage);outline-offset:-3px;background:#edf3db}
 .cast-piece.ready:after{content:"✓";position:absolute;right:-3px;top:-4px;width:16px;height:16px;line-height:16px;border-radius:50%;background:var(--sage);color:white}
 .cast-piece canvas{width:38px;height:35px}
 .fine{justify-content:center;margin-top:7px}

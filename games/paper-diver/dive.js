@@ -25,10 +25,11 @@ const Dive = (() => {
   // Analytical integration of the tuck response. Opening takes time, so the
   // extra angle after release is proportional to the current angular speed.
   function evolve(p,s,dt,down) {
-    const k=down? .084:.115, d=down?1:0;
+    const d=typeof down==='number'?clamp(down):down?1:0;
+    const k=d>s.b?.084:.115;
     const b=d+(s.b-d)*Math.exp(-dt/k);
     const a=s.a+p.base*dt+(p.max-p.base)*(d*dt+k*(s.b-b));
-    return {t:s.t+dt,b,a,v:p.base+(p.max-p.base)*b,held:down,checks:s.checks};
+    return {t:s.t+dt,b,a,v:p.base+(p.max-p.base)*b,held:d>0,pressure:d,checks:s.checks};
   }
   function predict(p,s) {
     return evolve(p,s,Math.max(0,p.T-s.t),false).a;

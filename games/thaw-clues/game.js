@@ -3929,6 +3929,19 @@ function remaining(l, s) {
   return seq(lab(l, s).kill.length).filter(i => !(s.lost & (1 << i)) && !s.uses.includes(i));
 }
 
+// Compare all statements using only the published table, before running a test.
+function separators(l, s, columns) {
+  const table = lab(l, s);
+  const cases = l.duo ? possiblePairs(l, s) : seq(table.people.length, i => [i]);
+  const rows = cases.map(a => columns.map(i => joined(table, a, i)));
+  let kept = 0;
+  for (let i = 0; i < rows.length; i++) {
+    for (let j = 0; j < i; j++) {
+      if (rows[i].filter((v, k) => v !== rows[j][k]).length >= (s.alt ? 2 : 1)) kept++;
+    }
+  }
+  return { kept, total: rows.length * (rows.length - 1) / 2 };
+}
 // Same three-digit number always draws the same five distinct reserve puzzles.
 function series(code, pool = reserve) {
   let r = (code + 37) * 47471;
@@ -4292,6 +4305,7 @@ const glyph = (k, x = 0, y = 0, z = 1) =>
     ][k],
     z,
   );
+let comparing = [];
 function render(l, s) {
   const base = l,
     stable = completeData(l, s),
@@ -4301,6 +4315,18 @@ function render(l, s) {
     w = 321 / n;
   const y = 260 + extension * 0.74;
   let v = rect(10, 5, 399, y - 45, wash('card'), 12, Line);
+  const paired = s === state && !stable && comparing.length === 2;
+  if (paired) {
+    const [a, b] = comparing;
+    for (let i = 0; i < n; i++) {
+      if (l.people[a][i] === l.people[b][i]) continue;
+      const x = cx(n, i);
+      const color = s.lost & (1 << i) ? A : s.uses.includes(i) ? M : '#ae7826';
+      v += group(x, 0,
+        rect(-22, 8, 44, y - 51, '#ffce4025', 9, color, 2, 'stroke-dasharray="5 3"') +
+        label(16, 18, '≠', 16, color), 1, 0, 'pointer-events="none" data-difference');
+    }
+  }
   v += loop(n, i => exhibit(i, cx(n, i), 24 + extension * 0.06, 0.72));
   v += loop(l.people.length, j => {
     const row = l.people[j],
@@ -4317,12 +4343,17 @@ function render(l, s) {
       group(
         -210,
         0,
-        (s.picked?.includes(j) ? rect(16, -h / 2 + 1, 387, h - 2, '#cce2c4', 8, M, 2) : '') +
+        ((s.picked?.includes(j) || (s === state && !stable && comparing.includes(j))) ? rect(16, -h / 2 + 1, 387, h - 2, '#cce2c4', 8, M, 2) : '') +
           (j ? line('M20 ' + -h / 2 + 'H400', '#cfbda2', 1.2) : '') +
           (!ok ? line('M22 0H400', Line, 2.2) : '') +
           portrait(j, 48, j ? 0 : 7, Math.min(1.23, h / (j ? 59 : 75)), 0, ok ? 0 : -1) +
           (s.guess === j ? sign(79, 0, done(l, s)) : '') +
-          loop(n, i => glyph(row[i], cx(n, i), 0, ok ? Math.max(0.98, z) : 0.72)),
+          loop(n, i => {
+            const differs = paired && comparing.includes(j) &&
+              l.people[comparing[0]][i] !== l.people[comparing[1]][i];
+            const halo = differs ? dot(cx(n, i), 0, Math.min(22, h / 2 - 2), '#fff3be', '#b87928', 1.6) : '';
+            return halo + glyph(row[i], cx(n, i), 0, ok ? Math.max(0.98, z) : 0.72);
+          }),
       ),
     );
   });
@@ -4372,8 +4403,9 @@ function render(l, s) {
 function widget(a) {
   if (completeData(l, state) && a[0] === 'a') return true;
   if (inside(a, 'c', lab(l, state).people.length) && !completeData(l, state)) {
-    el('message').className = 'warn';
-    el('message').textContent = t(l.duo ? 'markPair' : 'mark');
+    const j = number(a);
+    comparing = comparing.includes(j) ? comparing.filter(k => k !== j) : [...comparing, j].slice(-2);
+    draw();
     return true;
   }
   if (
@@ -4412,10 +4444,13 @@ function statusLine(l, s) {
   if (s.alt && view < 0) return report(s, isWrong(l, s) ? 'stuck' : completeData(l, s) ? 'gone' : 'double');
   if (view >= 0) {
     const lost = available(l, s).filter(i => lostBy(l, s, view) & (1 << i));
+    const before = separators(l, s, s.uses);
+    const after = separators(l, s, s.uses.concat(view));
     return (
       t('lab') +
       ' ' +
       t('piece' + view) +
+      '  ≠ ' + before.kept + ' → ' + after.kept + ' / ' + after.total +
       '\n' +
       (lost.length ? t('destroy') + ' ' + lost.map(i => t('piece' + i)).join(' · ') : t('safe'))
     );
@@ -4491,6 +4526,7 @@ function rules(l) {
   return [
     [ice(0, 0, 0.75), t('protect') + ' ' + t('double')],
     [ice(0, 0, 0.76), t('compare')],
+    [label(0, 0, '≠', 29), t('separate')],
     [exhibit(1), t('mark')],
     [portrait(1, 0, 0), t('who')],
   ];
@@ -4600,6 +4636,7 @@ function save() {
 }
 function enter(c, i, reset = false) {
   cancel();
+  comparing = [];
   dialog.close();
   code = validCode(c) ? c : -1;
   deck =
@@ -4681,6 +4718,7 @@ function showMove(a) {
   const prev = state,
     s = play(l, prev, a);
   if (!s) return;
+  comparing = [];
   if (record.cursor >= 250) {
     // Compact loops only. A prefix without loops remains recoverable after reload.
     const seen = new Map();
@@ -4719,6 +4757,7 @@ function seek(d) {
   const k = record.cursor + d;
   if (!canUndo(l, state) || k < 0 || k >= record.states.length) return;
   cancel();
+  comparing = [];
   state = record.states[(record.cursor = k)];
   cue = '';
   view = -1;
@@ -4937,7 +4976,8 @@ window.addEventListener('keydown', e => {
   if ([' ', 'Enter'].includes(e.key)) {
     if (e.target.closest('button,a')) return;
     action = e.target.closest('[data-a]')?.dataset.a || (motion ? 'skip' : complete() ? 'next' : 'go');
-  } else if (/^[1-8]$/.test(e.key)) action = numberKey(+e.key - 1, e.shiftKey);
+  } else if (/^Digit[1-5]$/.test(e.code) && e.shiftKey) action = 'c' + (Number(e.code.slice(-1)) - 1);
+  else if (/^[1-8]$/.test(e.key)) action = numberKey(+e.key - 1, e.shiftKey);
   else action = { z: 'undo', y: 'redo', r: 'reset', h: 'hint', m: 'map', '?': 'help' }[e.key.toLowerCase()];
   if (action) {
     e.preventDefault();

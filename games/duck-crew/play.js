@@ -21,18 +21,27 @@
     q[j]++;
     return q;
   }
-  function solve(p) {
-    let queue = [[p, []]],
-      seen = new Set([p.join()]);
-    for (let [q, path] of queue)
+  // The first duck to leave the post island takes its current letter.
+  function carry(mail,i,j) {
+    if (!mail || mail.at !== i) return mail;
+    if (mail.reply && j === 0) return null;
+    return { at:j, reply:mail.reply || j === s.p.length-1 };
+  }
+  function solve(p, mail=s.mail) {
+    const id=(v,m)=>v.join()+':'+(m ? m.at+(m.reply?'b':'a') : '');
+    let queue = [[p, [], mail]],
+      seen = new Set([id(p, mail)]);
+    for (let [q, path, post] of queue)
       for (let i = 0; i < p.length; i++)
         for (let j of [i + 1, i - 1]) {
           let r = move(q, i, j);
-          if (!r || seen.has(r.join())) continue;
+          if (!r) continue;
+          const next=carry(post,i,j), key=id(r,next);
+          if (seen.has(key)) continue;
           let a = path.concat([[i, j]]);
-          if (r.at(-1) === s.n) return a;
-          seen.add(r.join());
-          queue.push([r, a]);
+          if (!next && r.at(-1) === s.n) return a;
+          seen.add(key);
+          queue.push([r,a,next]);
         }
     return [];
   }
@@ -85,14 +94,28 @@
         if (max(...load) > 3) continue;
         let sol = solve(s.p);
         if (sol.length && (L < 3 || k > 150 || sol.length > (n - 1) * s.n)) {
-          s.par = sol.length;
+          s.par = s.base = sol.length;
           return;
         }
       }
       throw Error('bridge');
     },
-    buttons: () => ['hint'],
-    act() {
+    buttons: () => ['hint', s.m===0 && ['courier', t('courier'), s.post ? 'on' : '']],
+    tip: () => t(s.mail ? s.mail.reply ? 'reply' : 'sendOut' : s.post ? 'returned' : 'tip'),
+    help: () => t('courier') + ' · ' + t('sendOut'),
+    key(e) {
+      if(e.repeat || !/^[1-9]$/.test(e.key) || +e.key > s.p.length) return;
+      this.down(...islands[e.key-1]);
+    },
+    act(id) {
+      if(id==='courier'){
+        if(s.m!==0)return;
+        s.post=!s.post;
+        s.mail=s.post?{at:0,reply:false}:null;
+        s.sel=s.tip=-1;
+        s.par=s.post?solve(s.p).length:s.base;
+        return;
+      }
       let a = solve(s.p);
       if (a.length) {
         s.sel = a[0][0];
@@ -113,12 +136,14 @@
         s.sel = -1;
         mark();
         s.m++;
+        s.mail=carry(s.mail,j,i);
         s.p = r;
         s.trip = [j, i];
         s.at = T;
         flash(...islands[i]);
-        if (r.at(-1) === s.n)
-          end(true, 3 - Math.ceil((s.m - s.par) / 3), () => t('move') + ' ' + s.m + ' / ' + s.par);
+        if (!s.mail && r.at(-1) === s.n)
+          end(true, 3 - Math.ceil((s.m - s.par) / 3), () =>
+            (s.post ? t('courier') + ' ✓  ·  ' : '') + t('move') + ' ' + s.m + ' / ' + s.par);
       } else {
         if (j >= 0 && abs(i - j) === 1) tell('lock', ' · ' + (min(i, j) + 1));
         s.sel = s.p[i] && j !== i ? i : -1;
@@ -147,6 +172,12 @@
           }
           sticker(x - 8, y - 6, 22, 'duck');
           token(x + 24, y - 3, 13, n, honey);
+        }
+        if (s.mail) {
+          if (s.mail.at===i) letter(x-17,y-39,18);
+          if (i===(s.mail.reply?0:s.p.length-1)) dash(()=>dot(x,y,59,null,red,2.3));
+        } else if (s.post && i===s.p.length-1) {
+          dash(()=>dot(x,y,59,null,red,2.3));
         }
         if (s.sel >= 0 && move(s.p, s.sel, i)) dash(() => dot(x, y, 54, null, pine, 3));
         if (s.tip === i) halo(x, y, 54);

@@ -4,6 +4,10 @@
   const slug = 'melon-foley',
     count = 24;
   const text = {
+    markClip: "拖过帧编号选段，可循环试听或补录。|Drag over frame numbers to loop or punch in.|番号をなぞり、ループ試聴や部分録音。|번호를 드래그해 구간 반복이나 부분 녹음을 해요.|Glissez sur les numéros pour écouter ou doubler un extrait.|Über Bildnummern ziehen, um eine Passage zu üben.|Arrastra por los números para repetir o grabar un tramo.|Arraste pelos números para repetir ou gravar um trecho.|Kéo qua số khung hình để lặp hoặc thu một đoạn.|Tekrar veya kayıt için kare numaralarını sürükle.|Seret nomor bingkai untuk ulang atau rekam bagian.|拖過影格編號選段，可循環試聽或補錄。|Проведи по номерам для повтора или дозаписи.|Scorri sui numeri per ripetere o incidere una parte.".split("|"),
+    trimClip: "循环试听，跟录补声。点帧编号取消选段。|Loop or record here. Tap a frame number to clear.|ループ試聴や部分録音。番号をタップで解除。|구간 반복 또는 녹음. 번호를 탭해 해제.|Écoute ou doublage en boucle. Un numéro annule la sélection.|Abschnitt abhören oder aufnehmen. Bildnummer hebt Auswahl auf.|Repite o graba aquí. Toca un número para quitar la selección.|Repita ou grave aqui. Toque num número para cancelar.|Lặp hay thu đoạn này. Chạm số khung để bỏ chọn.|Tekrarla veya kaydet. Seçimi silmek için numaraya dokun.|Ulang atau rekam di sini. Ketuk nomor untuk batal.|循環試聽，跟錄補聲。點影格編號取消選段。|Повтори или запиши. Нажми на номер для отмены.|Ripeti o registra qui. Tocca un numero per annullare.".split("|"),
+    loop: "循环|Loop|ループ|반복|Boucle|Loop|Bucle|Repetir|Lặp|Döngü|Ulang|循環|Цикл|Ripeti".split("|"),
+    punch: "补录|Dub|追録|덧녹음|Doubler|Dub|Doblar|Dublar|Thu bù|Dublaj|Sulih|補錄|Дубль|Doppia".split("|"),
     recovered: [
       "已从最近一次有效操作恢复。",
       "Restored the last valid step.",
@@ -1055,7 +1059,8 @@
     if (resume && saved && saved !== old) flash(old ? 'recovered' : 'damaged', 3500);
   }
   function refresh() {
-    if (canvas.getAttribute('aria-description') !== t('keys')) canvas.setAttribute('aria-description', t('keys'));
+    const shortcuts = t('keys') + ' [ … ] ' + t('markClip');
+    if (canvas.getAttribute('aria-description') !== shortcuts) canvas.setAttribute('aria-description', shortcuts);
     if (!S) return;
     document.title = t('title');
     $('pick').textContent =
@@ -1400,7 +1405,13 @@
     function timbre(n) {
       return n === 1 ? [0.54, 1.16] : n === 2 ? [1.21, 0.84] : [1, 1];
     }
-    return { plan, judge, rank, windowStart, frameAt, timbre };
+    function clip(a,b) {
+      return [min(a,b),max(a,b)];
+    }
+    function punchFrame(f,[first,last]) {
+      return f < first - .45 || f >= last + 1 ? -1 : clamp(round(f), first, last);
+    }
+    return { plan, judge, rank, windowStart, frameAt, timbre, clip, punchFrame };
   })();
   const app = (() => {
     const colors = ['#b2cc8a', '#8dc2bf', '#daa06c', '#d5b9cc', '#f4c876', '#b89070'];
@@ -1633,10 +1644,11 @@
         return;
       }
       if (U.record) {
-        badge(47, 47, U.f < 0 ? Math.ceil(-U.f) : '●', red);
-        if (U.f < 0) {
+        const wait = Math.ceil((U.clip?.[0] ?? 0) - U.f);
+        badge(47, 47, wait > 0 ? wait : '●', red);
+        if (wait > 0) {
           circle(310, 120, 40, white, red, 3);
-          label(310, 123, Math.ceil(-U.f), 43, red);
+          label(310, 123, wait, 43, red);
         }
       }
       if (U.pop > 0 && U.hit !== undefined) {
@@ -1676,6 +1688,11 @@
       }
       if (mode !== 2) fitText(f > 7 ? 95 : 529, 53, t(mode ? 'light' : 'heavy'), 21, 135);
       if (book.zoom) box(16 + 42 * startCell(), 243, 294, 40, 9, '#dfebcf', green, 2);
+      if (U.clip) {
+        const [a,b] = U.clip;
+        box(16 + a*42,242,(b-a+1)*42,42,9,'#f8dca7',red,2.5);
+        for (const end of [16+a*42,58+b*42]) dot(end,265,5,red);
+      }
       for (let i = 0; i < 14; i++) {
         const X = 37 + i * 42,
           j = events.findIndex(e => e[0] === i);
@@ -1799,10 +1816,14 @@
         return;
       }
       if (U.record) {
-        if (y < 409 || U.f < -0.45) return;
+        const f = M.punchFrame(U.f,U.clip ?? [0,13]);
+        if (y < 409 || f < 0) return;
         const p = clamp(round((x - 67) / 97), 0, 5),
-          f = clamp(round(U.f), 0, 13),
           l = mode === 2 ? S.track : S.lanes[0][f] === -1 ? 0 : 1;
+        if (!U.marked) {
+          remember();
+          U.marked = true;
+        }
         S.lanes[l][f] = p;
         S.style[l][f] = 0;
         S.p = p;
@@ -1817,6 +1838,7 @@
       if (U.busy) return;
       let [l, f] = slot(x, y);
       if (y < 284) {
+        if (y >= 235) U.mark = f;
         U.f = f;
         U.head = M.windowStart(f);
         if (S.lanes.some(l => l[f] >= 0))
@@ -1835,6 +1857,12 @@
     }
     function move(x, y) {
       if (U.knob) return;
+      if (U.mark !== undefined) {
+        U.f = M.frameAt(x);
+        U.clip = M.clip(U.mark,U.f);
+        U.head = M.windowStart(U.f);
+        return;
+      }
       const d = U.drag;
       if (!d) {
         if (!U.busy && y < 284) {
@@ -1849,6 +1877,12 @@
     }
     function up(x, y) {
       delete U.knob;
+      if (U.mark !== undefined) {
+        const end = M.frameAt(x);
+        U.clip = end === U.mark ? null : M.clip(U.mark,end);
+        delete U.mark;
+        return;
+      }
       let d = U.drag;
       if (!d) return;
       delete U.drag;
@@ -1869,7 +1903,7 @@
     function record() {
       if (U.record) {
         quiet();
-        U = {};
+        U = { clip: U.clip };
         commit();
         return;
       }
@@ -1883,14 +1917,15 @@
         book.silent = true;
       }
       quiet();
-      remember();
-      U = { busy: true, record: true, f: -3, prev: -1, base: clone(S.lanes) };
+      U = { clip: U.clip, busy: true, record: true, f: (U.clip?.[0] ?? 0) - 3, prev: -1, base: clone(S.lanes) };
       commit();
     }
     function start(blind = false) {
       quiet();
       if (U.busy || U.blind) {
-        U = {};
+        const record = U.record;
+        U = { clip: U.clip };
+        if (record) commit();
         request();
         refresh();
         return;
@@ -1902,7 +1937,8 @@
         } catch {
           book.silent = true;
         }
-      U = { busy: true, blind, f: 0, prev: -1 };
+      const clip = blind && U.clip;
+      U = { busy: true, blind: blind && !clip, clip, loop: !!clip, f: clip ? clip[0] : 0, prev: -1 };
       refresh();
       request();
     }
@@ -1910,10 +1946,15 @@
       if (U.pop > 0) U.pop = max(0, U.pop - dt / 330);
       if (!U.busy) return U.pop > 0;
       U.f += dt / (U.record ? 440 : 231) / (book.half ? 2 : 1);
-      if (U.record && U.f < 0) return true;
-      if (U.f >= 14) {
+      const [begin,end] = U.clip || [0,13];
+      if (U.record && U.f < begin) return true;
+      if (U.loop && U.f >= end + 1) {
+        U.f -= end + 1 - begin;
+        U.prev = -1;
+      }
+      if (U.f >= end + 1) {
         if (U.record) {
-          U = { f: 13, head: 7 };
+          U = { clip: U.clip, f: end, head: M.windowStart(end) };
           commit();
           flash('take');
           return;
@@ -1957,8 +1998,11 @@
       key(k) {
         const i = Number(k) - 1;
         if (k === 'escape') {
-          if (!U.busy && !U.blind) return false;
-          start(false);
+          if (!U.busy && !U.blind) {
+            if (!U.clip) return false;
+            U.clip = null;
+            refresh();
+          } else start(false);
         } else if (k === 'r' && !U.blind && (!U.busy || U.record)) record();
         else if (U.blind && k === ' ') start(false);
         else if (U.blind || (U.busy && !U.record)) return false;
@@ -1979,6 +2023,10 @@
           const lane = keyLane();
           keys.playAt(frameX(keyFrame()), 313 + 57 * lane);
           U.editLane = U.lane = lane;
+        } else if (k === '[' || k === ']') {
+          const f = keyFrame();
+          U.clip = k === '[' ? [f,f] : M.clip(U.clip?.[0] ?? f,f);
+          refresh();
         } else if (k === 't' || k === 'q' || k === 's') {
           U.lane = keyLane();
           keys.playAt(k === 't' ? 405 : k === 'q' ? 224 : 314, 48);
@@ -2009,7 +2057,7 @@
         S.style ??= range(2, () => Array(14).fill(0));
       },
       help() {
-        for (let k of ['zoom', 'pace', 'tone']) sheet.append(element('p', t(k)));
+        for (let k of ['zoom', 'pace', 'tone', 'markClip', 'trimClip']) sheet.append(element('p', t(k)));
       },
       draw: () => film(max(0, U.f ?? M.plan(level, mode)[0][0]), U.blind),
       step,
@@ -2021,6 +2069,8 @@
         U.blind ? '?' : S.lanes.flat().filter(p => p >= 0).length + ' / ' + M.plan(level, mode).length,
       tip: () =>
         t(
+          U.clip && !U.record ? 'trimClip' :
+          !U.busy && !U.blind && !U.review && mode === 0 && S.lanes.flat().filter(p=>p>=0).length === 1 ? 'markClip' :
           mode === 2 && !U.blind
             ? U.record
               ? 'deepRules'
@@ -2049,8 +2099,8 @@
             commit();
           },
         ],
-        ['blind', () => start(true), U.blind, U.busy],
-        ['record', record, U.record, (U.busy && !U.record) || U.blind],
+        [U.clip ? 'loop' : 'blind', () => start(true), U.blind || U.loop, U.busy && !U.loop],
+        [U.clip ? 'punch' : 'record', record, U.record, (U.busy && !U.record) || U.blind],
         ['save', () => keep(), false, U.blind || U.busy],
       ],
       button: () => (U.busy ? 'stop' : U.blind ? 'show' : 'play'),

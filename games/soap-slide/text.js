@@ -104,5 +104,13 @@
     "Scorri, tocca il punto d’arrivo o usa le frecce per far scivolare il sapone in linea retta.|Il sapone si ferma sulla macchia di fango e la pulisce. Al ritorno non potrai più fermarti lì.|Anche il bordo e il portasapone ti fermano. Pulisci tutte le macchie e scivola nel portasapone verde.|Attraversando una pozza lasci una macchia. Ricordati di tornare a pulirla.|Il tappetino giallo ti ferma ogni volta.|Il percorso più breve vale 3 stelle. Con una o due mosse in più ne ottieni 2. Puoi annullare quando vuoi.",
     "Prima scivolata|Angoli di piastrelle|Spruzzi d’acqua|Tappetini di fiori|Cambio di direzione|Asso dei pattini"
   ]);
+  const extra={
+    relay: "交替脚垫|Flip mats|切替マット|교대 발판|Tapis alternés|Wechselmatten|Alfombras dobles|Tapetes alternados|Thảm đổi chỗ|Dönüşümlü paspas|Alas bergantian|交替腳墊|Смена ковриков|Tappeti alternati".split("|"),
+    raised: "橙垫会刹车，踩上去后与蓝垫换色|Orange stops you. Step on it to swap orange and blue.|橙で停止。乗ると青と橙が入れ替わるよ|주황 발판은 멈추고 파랑과 색이 바뀌어요|Orange arrête et échange les couleurs avec le bleu|Orange bremst und tauscht die Farbe mit Blau|El naranja frena y cambia de color con el azul|O laranja freia e troca de cor com o azul|Thảm cam dừng lại và đổi màu với thảm lam|Turuncuda dur, maviyle rengi değişsin|Jingga menghentikan dan bertukar warna dengan biru|橘墊會煞車，踩上去後與藍墊換色|Оранжевый тормозит и меняется цветом с синим|Arancione frena e scambia colore con il blu".split("|")
+  };
+  Object.keys(messages).forEach((code,i)=>{
+    messages[code].relay=extra.relay[i];
+    messages[code].raised=extra.raised[i];
+  });
   BooplandI18n.register('soap', messages);
 })();

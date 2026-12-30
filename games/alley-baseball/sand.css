@@ -103,3 +103,6 @@ dialog header{position:sticky;top:-8px;background:url("../../assets/game-grain.s
  #content .box-score p{font-size:14px;line-height:1.3}
  #content:has(.box-score) button{min-width:0;padding:5px;font-size:14px;min-height:44px}
 }
+#actions:has(#bunt) button{padding-inline:4px;overflow-wrap:anywhere}
+#actions:has(#bunt):has(#slow) .primary{flex:1.2}
+#actions #bunt[aria-pressed=true]{background:#f8dc97;border-color:#98682e;color:#583916}

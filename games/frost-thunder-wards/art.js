@@ -401,6 +401,20 @@ window.WardArt=(()=>{
         if(a?.kind===2){c.setLineDash([4,7]);dot(x,y,r+92,null,'#549894',2.3)}
         c.setLineDash([8,6]);dot(x,y,r,col+'19',col,2);c.setLineDash([]);
       }
+      if(s.towers[sel])for(const p of WardGame.sites(s,sel)){
+        dot(p.x,p.y,4.2,cream,colors[s.towers[sel].kind],1.5);
+      }
+      m.pads.forEach(([x,y],i)=>{
+        const a=s.towers[i];
+        if(!a?.seal)return;
+        const q=a.seal;
+        c.setLineDash([4,6]);
+        path('M'+x+' '+y+'L'+q.x+' '+q.y,null,dark[a.kind],2.7);
+        c.setLineDash([]);
+        dot(q.x,q.y,26,light[a.kind]+'c9',dark[a.kind],3);
+        dot(q.x,q.y,20,cream,colors[a.kind],1.4);
+        glyph(a.kind,q.x,q.y,1.22);
+      });
       m.pads.forEach(([x,y],i)=>{
         const a=s.towers[i];
         const hint=!s.id&&!s.wave&&!a&&i===2;

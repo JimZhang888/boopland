@@ -20,10 +20,17 @@
   }
   const progress=read();
   const done=new Set(Array.isArray(progress.done)?progress.done.filter(range):[]);
-  const records={};
-  for(let i=0;i<count;i++)if(Array.isArray(progress.games?.[i]))records[i]=progress.games[i].slice(0,8);
+  const records={},undoOrders={};
+  function readMoves(saved,id){
+    if(!Array.isArray(saved.games?.[id]))return;
+    records[id]=saved.games[id].slice(0,8);
+    const order=saved.undoOrders?.[id];
+    if(Array.isArray(order)&&order.length<=8&&order.every(Number.isInteger))undoOrders[id]=order.slice();
+    else delete undoOrders[id];
+  }
+  for(let i=0;i<count;i++)readMoves(progress,i);
   let dailyDate=today(),dailyWon=progress.day===dailyDate&&progress.dailyWon===true;
-  if(progress.day===dailyDate&&Array.isArray(progress.games?.daily))records.daily=progress.games.daily.slice(0,8);
+  if(progress.day===dailyDate)readMoves(progress,'daily');
   let index=feed?.pick(count)??(range(progress.index)?progress.index:0);
   let daily=progress.daily===true&&progress.day===dailyDate;
   let puzzle,state,chapter,view,anim,hover,choice,clue,takeBack,focus,shake;
@@ -33,25 +40,30 @@
   function mergeProgress(old){
     if(Array.isArray(old.done))for(const n of old.done)if(range(n))done.add(n);
     for(let i=0;i<count;i++){
-      if(i!==current()&&Array.isArray(old.games?.[i]))records[i]=old.games[i].slice(0,8);
+      if(i!==current())readMoves(old,i);
     }
     if(old.day===dailyDate){
       if(old.dailyWon===true)dailyWon=true;
-      if(!daily&&Array.isArray(old.games?.daily))records.daily=old.games.daily.slice(0,8);
+      if(!daily)readMoves(old,'daily');
     }
   }
   function save(){
     records[current()]=state.seq;
+    if(order.some((v,i)=>v!==state.seq[i]))undoOrders[current()]=order.slice();
+    else delete undoOrders[current()];
     if(state.won){if(daily)dailyWon=true;else done.add(index)}
     try{
       const old=read();
       mergeProgress(old);
-      const data={index,daily,day:dailyDate,dailyWon,done:[...done],games:records};
+      const data={index,daily,day:dailyDate,dailyWon,done:[...done],games:records,undoOrders};
       if(dailyDate!==today()&&old.day===today()){
         data.day=old.day;
         data.dailyWon=old.dailyWon===true;
         data.daily=daily&&old.daily===true;
-        data.games={...records};
+        data.games={...records};data.undoOrders={...undoOrders};
+        const latest=old.undoOrders?.daily;
+        if(Array.isArray(latest)&&latest.length<=8&&latest.every(Number.isInteger))data.undoOrders.daily=latest;
+        else delete data.undoOrders.daily;
         if(Array.isArray(old.games?.daily))data.games.daily=old.games.daily.slice(0,8);
         else delete data.games.daily;
       }
@@ -59,7 +71,9 @@
       memoryOnly=false;
     }catch{memoryOnly=true}
   }
+  let before=null,insertions=[],order=[];
   function resetGuide(){
+    before=null;insertions=[];
     clue=null;choice=null;hover=null;focus=null;takeBack=0;shake=null;
   }
   function openLevel(n,replay=false){
@@ -69,25 +83,43 @@
       const old=read();
       dailyDate=today();
       dailyWon=old.day===dailyDate&&old.dailyWon===true;
-      delete records.daily;
-      if(old.day===dailyDate&&Array.isArray(old.games?.daily))records.daily=old.games.daily.slice(0,8);
+      delete records.daily;delete undoOrders.daily;
+      if(old.day===dailyDate)readMoves(old,'daily');
     }
     daily=n==='daily';
     if(!daily)index=n;
     puzzle=Stretch.parse(daily?Quilts.daily[dailyDate%Quilts.daily.length]:Quilts.stages[index]);
     const seq=records[current()]||[];
-    state=puzzle.inspect(seq);
-    if(replay&&state.won)state=puzzle.inspect([]);
+    state=puzzle.inspect(seq);order=puzzle.restoreOrder(state,undoOrders[current()]);
+    if(replay&&state.won){state=puzzle.inspect([]);order=[]}
     anim=null;winTime=-Infinity;
     save();fit();renderText();makeButtons();draw();schedule();
   }
-  function optionsFor(i) {return state.moves.filter(m=>(m.k>>2)===i)}
+  const choicesNow=()=>before===null?state.moves:insertions;
+  function advance(k){
+    return before===null?puzzle.inspect([...state.seq,k]):puzzle.insert(state,before,k);
+  }
+  function reorder(i){
+    if(state.won||!state.paths[i])return;
+    const clear=i===before;
+    resetGuide();
+    if(!clear){
+      before=i;
+      puzzle.cats.forEach((cat,j)=>{
+        if(state.paths[j])return;
+        for(const d of cat.dirs)if(advance(j*4+d))insertions.push({k:j*4+d});
+      });
+    }
+    update();
+  }
+  function optionsFor(i) {return choicesNow().filter(m=>(m.k>>2)===i)}
   function undo(){
     if(!state.seq.length)return;
-    const k=state.seq.at(-1),i=k>>2, path=state.paths[i];
+    if(takeBack)order=state.seq.slice();
+    const k=order.pop(),i=k>>2, path=state.paths[i];
     const back=takeBack;
     resetGuide();
-    state=puzzle.inspect(state.seq.slice(0,-1));
+    state=puzzle.inspect(state.seq.filter(q=>q!==k));
     takeBack=Math.max(0,back-1);
     winTime=-Infinity;
     animate(i,path,true,k%4);save();update();
@@ -95,11 +127,11 @@
   function stretch(k){
     const i=k>>2;
     if(state.used&(1<<i))return;
-    if(!state.moves.some(m=>m.k===k)){
+    if(!choicesNow().some(m=>m.k===k)){
       shake={i,t:now};draw();schedule();return;
     }
+    state=advance(k);order.push(k);
     resetGuide();
-    state=puzzle.inspect([...state.seq,k]);
     animate(i,state.paths[i],false,k%4);
     if(state.won)winTime=now+(anim?.duration||0);
     save();update();
@@ -110,7 +142,8 @@
     anim=motion.matches?null:{i,path,reverse,d,duration,t:now};
   }
   function select(i,dir) {
-    if(state.won||i==null||state.paths[i])return;
+    if(state.won||i==null)return;
+    if(state.paths[i])return reorder(i);
     const choices=optionsFor(i);
     if(dir!=null){stretch(i*4+dir);return}
     if(choices.length===1){stretch(choices[0].k);return}
@@ -143,6 +176,8 @@
     if(state.won)return [!daily&&done.size===count?t('complete',{n:count}):t('solved'),'won'];
     if(takeBack)return [t('backtrack',{n:takeBack}),'warn'];
     if(clue!==null)return [t('clue')];
+    if(before!==null)return [t('before')];
+    if(state.seq.length&&(state.blocked>=0||state.seq.length===2))return [t('reorder'),state.blocked>=0?'warn':''];
     if(state.blocked>=0)return [t('stuck'),'warn'];
     if(state.missed)return [t('gap'),'warn'];
     if(!puzzle.solve(state.mask,state.used))return [t('dead'),'warn'];
@@ -309,8 +344,8 @@ const grain=A.texture(224,.74);
     const who=hover?.i??focus;
     const k=clue??(hover?.dir!=null?who*4+hover.dir:who!=null&&optionsFor(who).length===1?optionsFor(who)[0].k:null);
     if(choice!=null)ring(puzzle.cats[choice].p,'#568662','#96bc792f');
-    if(k===null||!state.moves.some(m=>m.k===k))return;
-    const i=k>>2, p=puzzle.cats[i].p, path=puzzle.inspect([...state.seq,k]).paths[i];
+    if(k===null||!choicesNow().some(m=>m.k===k))return;
+    const i=k>>2, p=puzzle.cats[i].p, path=advance(k).paths[i];
     const shade=clue!==null?'#da8532':'#749664';
     const line=A.spine([p,...path].map(point));
     A.paint(line.line(32,line.length),null,shade+'26',63);
@@ -329,7 +364,7 @@ const grain=A.texture(224,.74);
     if(anim&&(now-anim.t>=anim.duration||motion.matches))anim=null;
     if(shake&&(now-shake.t>375||motion.matches))shake=null;
     if(!state.won)preview();
-    if(state.missed&&state.blocked<0){
+    if(before===null&&state.missed&&state.blocked<0){
       for(let p=0;p<puzzle.w*puzzle.h;p++)if(state.missed&(1<<p)){
         A.at(0,0);ctx.setLineDash([6,5]);ring(p,'#c67854','#cf775520');A.end();
       }
@@ -348,7 +383,7 @@ const grain=A.texture(224,.74);
     puzzle.cats.forEach(({p},i)=>{
       const {a,phase,d,kick}=pose[i];
       const [x,y]=point(p);
-      const blocked=state.blocked===i, selected=choice===i||hover?.i===i||focus===i;
+      const blocked=before===null?state.blocked===i:!state.paths[i]&&!optionsFor(i).length, selected=choice===i||hover?.i===i||focus===i;
       const nudge=shake?.i===i?Math.sin((now-shake.t)*.055)*5:0;
       if(blocked)ring(p,'#bd6854','#e18d6a25');
       const jump=dt-i*66;
@@ -356,6 +391,12 @@ const grain=A.texture(224,.74);
       const zoom=selected&&!state.paths[i]?1.045:1;
       const blink=!motion.matches&&(time+1681+i*2201)%4311<142;
       A.at(x+nudge,y,0,zoom);A.kitten(coat(i),Math.min(1,a*2),phase,blink,d,joy,kick);A.end();
+      if(before===i)ring(p,'#be713c','#e4a15733');
+      if(state.paths[i]&&!state.won){
+        A.at(x+30,y+29);A.oval(0,0,13,13,before===i?'#ffcc80':'#fff9e2','#ad734e',1.6);
+        ctx.fillStyle='#795033';ctx.font='bold 17px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText(String(1+state.seq.findIndex(k=>(k>>2)===i)),0,1);A.end();
+      }
       if(blocked){
         A.at(x+32,y-28);A.oval(0,0,12,12,'#ffedd9','#ba634d',1.4);
         A.trace('M0 -6V1M0 5V5.3',null,'#a15136',3.2);A.end();
@@ -368,7 +409,7 @@ const grain=A.texture(224,.74);
     puzzle.cats.forEach((cat,i)=>{
       if(state.paths[i])return;
       for(const d of cat.dirs){
-        const k=i*4+d,live=state.moves.some(m=>m.k===k),gold=clue===k;
+        const k=i*4+d,live=choicesNow().some(m=>m.k===k),gold=clue===k;
         if(!live&&state.blocked!==i)continue;
         const pulse=motion.matches?0:Math.sin(time*.005+i)*.06;
         const size=gold||choice===i?1.16+pulse:hover?.i===i?1.08:1+pulse*.5;
@@ -405,9 +446,9 @@ const grain=A.texture(224,.74);
       if(dist<radius&&dist<nearest){nearest=dist;which={i,dir}}
     }
     puzzle.cats.forEach(({p,dirs},i)=>{
-      if(state.paths[i])return;
+      if(state.paths[i]){if(!state.won)test(i,null,point(p),43);return}
       test(i,null,point(p),51);
-      for(const d of dirs)if(state.moves.some(m=>m.k===i*4+d))test(i,d,tip(p,d),choice===i?45:32);
+      for(const d of dirs)if(choicesNow().some(m=>m.k===i*4+d))test(i,d,tip(p,d),choice===i?45:32);
     });
     if(choice!==null){
       const cat=puzzle.cats[choice];
@@ -417,7 +458,7 @@ const grain=A.texture(224,.74);
         if(dir!=null)return {i:choice,dir};
       }
       if(!which)for(const m of optionsFor(choice)){
-        const path=puzzle.inspect([...state.seq,m.k]).paths[choice];
+        const path=advance(m.k).paths[choice];
         for(const q of path)test(choice,m.k%4,point(q),45);
       }
     }
@@ -425,7 +466,7 @@ const grain=A.texture(224,.74);
   }
   scene.onclick=e=>{
     const cat=target(e);
-    if(!cat){choice=null;hover=null;renderText();draw();return}
+    if(!cat){if(before!==null){resetGuide();update();return}choice=null;hover=null;renderText();draw();return}
     select(cat.i,cat.dir);
   };
   scene.onpointermove=e=>{
@@ -440,10 +481,11 @@ const grain=A.texture(224,.74);
   window.addEventListener('keydown',e=>{
     if(sheet.open||e.metaKey||e.altKey||e.ctrlKey||e.repeat)return;
     const k=e.key.toLowerCase();
+    if(e.shiftKey&&/^Digit[1-8]$/.test(e.code)){reorder(Number(e.code.at(-1))-1);return}
     if(k==='z'){e.preventDefault();undo();return}
     if(k==='r'){e.preventDefault();$('restart').click();return}
     if(k==='h'){e.preventDefault();$('hint').click();return}
-    if(k==='escape'){resetGuide();renderText();draw();return}
+    if(k==='escape'){resetGuide();update();return}
     if(k==='enter'&&document.activeElement===document.body&&state.won){next();return}
     const d=['arrowright','arrowdown','arrowleft','arrowup'].indexOf(k);
     if(d>=0) {

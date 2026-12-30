@@ -10,6 +10,32 @@ const Loom = (() => {
       return {id,cells,w:Math.max(...rows.map(r=>r.length)),h:rows.length};
     });
 
+  // Keep the original deal pool and IDs. Append the missing quarter-turns
+  // for re-cut pieces only, so existing saved boards and seeds stay valid.
+  const turns=[];
+  for(const shape of shapes){
+    const cells=shape.cells.map(k=>(k%8)*8+shape.h-1-(k>>3)).sort((a,b)=>a-b);
+    let id=shapes.findIndex(p=>p.w===shape.h&&p.h===shape.w&&String(p.cells)===String(cells));
+    if(id<0){
+      id=shapes.length;shapes.push({id,cells,w:shape.h,h:shape.w});
+    }
+    turns[shape.id]=id;
+  }
+  function rotations(s,p){
+    if(!p||!s.swaps)return [];
+    const options=[];
+    for(let d=90,id=turns[p.id];d<=270&&id!==p.id;d+=90,id=turns[id]){
+      const count=positions(s.board,id).length;
+      if(count)options.push({id,d,count});
+    }
+    return options;
+  }
+  function rotate(s,j,id){
+    const p=s.tray[j];
+    if(!rotations(s,p).some(o=>o.id===id))return false;
+    p.id=id;s.swaps--;return true;
+  }
+
   // Each row is a small piece of embroidery. Capital letters mark double stitches,
   // dashes and bars must be picked up by a seam in that direction.
   const patterns=[
@@ -181,7 +207,7 @@ const Loom = (() => {
   function state(s){
     if(s.level&&!s.goals.some(Boolean))return 'won';
     if(s.level&&s.moves>=limits[s.level-1])return 'limit';
-    if(s.tray.some(p=>p&&possible(s.board,p.id)))return 'play';
+    if(s.tray.some(p=>p&&(possible(s.board,p.id)||rotations(s,p).length)))return 'play';
     return s.swaps?'stuck':'lost';
   }
   function place(s,j,i){
@@ -200,5 +226,5 @@ const Loom = (() => {
     return r;
   }
   function swap(s){if(s.swaps){s.swaps--;deal(s,true)}}
-  return {shapes,patterns,limits,start,fits,positions,possible,simulate,hint,state,place,swap};
+  return {rotate,rotations,shapes,patterns,limits,start,fits,positions,possible,simulate,hint,state,place,swap};
 })();

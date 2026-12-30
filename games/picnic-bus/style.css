@@ -87,3 +87,6 @@ article .rule{display:flex;gap:12px;align-items:center;text-align:left}
   article p{margin:6px 0} .act{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#status #queue.boarding{background:#e1efd0;box-shadow:0 0 0 2px #5a854e}
+article [data-priority]{display:grid;grid-template-columns:minmax(54px,1fr) 42px 2fr minmax(44px,1fr);gap:6px;width:100%;min-height:50px;align-items:center;margin:5px 0;border-radius:11px 14px;border:1.5px solid #64865b;background:#e8f1d6;color:#33572c}
+article [data-priority] b{overflow-wrap:anywhere}

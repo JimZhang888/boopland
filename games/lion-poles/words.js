@@ -1,5 +1,8 @@
 BooplandI18n.register('lion-poles', {
   "zh-CN": {
+    "pushOff": "蹬腿 →",
+    "brake": "← 刹身",
+    "kickHelp": "每跳可调一次。上升时蹬腿跳远，下降时刹身跳近。点右侧按钮或按 D，两脚一起移动。",
     "threeStars": "每一跳都站稳前后脚。",
     "aligned": "后脚对准了！",
     "statusPrimary": "落稳",
@@ -50,6 +53,9 @@ BooplandI18n.register('lion-poles', {
     "rules": "后脚踩绿桩采星，踩木桩可保连跳。达成跳数和星数才过关。临边落脚能蓄力接跳。前脚落稳后可补救一次，补救采星分值减半。"
   },
   "en": {
+    "pushOff": "Kick →",
+    "brake": "← Brake",
+    "kickHelp": "Adjust once per jump. The right button or D pushes both paws forward on ascent or pulls them back on descent.",
     "threeStars": "Land every jump with both sets of paws.",
     "aligned": "Back paws lined up!",
     "statusPrimary": "Landed",
@@ -100,6 +106,9 @@ BooplandI18n.register('lion-poles', {
     "rules": "Land the rear on green for a star or on wood to save a streak. Meet both goals. The rim boosts the next leap. One recovery per landing for half bonus."
   },
   "ja": {
+    "pushOff": "蹴る →",
+    "brake": "← 減速",
+    "kickHelp": "1回の跳躍につき1度。右ボタンかDで両足を上昇中は前、下降中は後ろへ。",
     "threeStars": "毎回、前足も後ろ足も着地させよう。",
     "aligned": "後ろ足が合った！",
     "statusPrimary": "着地成功",
@@ -150,6 +159,9 @@ BooplandI18n.register('lion-poles', {
     "rules": "緑の杭で星、木の杭で連続成功を守ろう。両目標でクリア。縁なら次の力がたまる。救済は1回、星の得点は半分。"
   },
   "ko": {
+    "pushOff": "차기 →",
+    "brake": "← 감속",
+    "kickHelp": "점프마다 한 번. 오른쪽 버튼 또는 D로 올라갈 때는 양발을 앞으로, 내려올 때는 뒤로 옮겨요.",
     "threeStars": "매번 앞뒤 발을 모두 안착시키세요.",
     "aligned": "뒷발 위치가 맞아요!",
     "statusPrimary": "착지 성공",
@@ -200,6 +212,9 @@ BooplandI18n.register('lion-poles', {
     "rules": "초록 말뚝은 별, 나무는 연속 성공 유지. 두 목표를 달성하세요. 가장자리는 다음 점프에 힘을 줘요. 한 번 만회하면 보너스 절반."
   },
   "fr": {
+    "pushOff": "Élan →",
+    "brake": "← Frein",
+    "kickHelp": "Une fois par saut, le bouton de droite ou D avance les deux pattes en montée ou les recule en descente.",
     "threeStars": "Pose les quatre pattes à chaque saut.",
     "aligned": "Pattes arrière alignées !",
     "statusPrimary": "Réussites",
@@ -250,6 +265,9 @@ BooplandI18n.register('lion-poles', {
     "rules": "Vert pour une étoile, bois pour sauver la série. Atteins les deux buts. Le bord aide au saut suivant. Un rattrapage à demi-bonus."
   },
   "de": {
+    "pushOff": "Schub →",
+    "brake": "← Bremse",
+    "kickHelp": "Einmal je Sprung. Rechte Taste oder D schiebt beide Pfoten im Aufstieg vor und im Abstieg zurück.",
     "threeStars": "Lande jedes Mal auf allen vier Pfoten.",
     "aligned": "Hinterpfoten in Position!",
     "statusPrimary": "Gelandet",
@@ -300,6 +318,9 @@ BooplandI18n.register('lion-poles', {
     "rules": "Grün gibt Sterne, Holz rettet die Serie. Erfülle beide Ziele. Der Rand gibt Schwung. Ein Rettungsversuch für halben Bonus."
   },
   "es": {
+    "pushOff": "Empuje →",
+    "brake": "← Frena",
+    "kickHelp": "Una vez por salto. El botón derecho o D adelanta las patas al subir o las retrasa al bajar.",
     "threeStars": "Aterriza con las cuatro patas en cada salto.",
     "aligned": "¡Patas traseras alineadas!",
     "statusPrimary": "Aciertos",
@@ -350,6 +371,9 @@ BooplandI18n.register('lion-poles', {
     "rules": "Verde da estrella, madera salva la racha. Cumple ambas metas. El borde da impulso. Un rescate por la mitad del bono."
   },
   "pt-BR": {
+    "pushOff": "Impulso →",
+    "brake": "← Frear",
+    "kickHelp": "Uma vez por salto. O botão da direita ou D avança as patas na subida ou as recua na descida.",
     "threeStars": "Aterrisse com as quatro patas em cada salto.",
     "aligned": "Patas de trás alinhadas!",
     "statusPrimary": "Acertos",
@@ -400,6 +424,9 @@ BooplandI18n.register('lion-poles', {
     "rules": "Verde dá estrela, madeira salva a série. Cumpra as duas metas. A borda dá impulso. Uma recuperação com metade do bônus."
   },
   "vi": {
+    "pushOff": "Đạp →",
+    "brake": "← Hãm",
+    "kickHelp": "Mỗi lần nhảy chỉnh một lần. Nút bên phải hoặc D đẩy cả hai chân tới khi lên, kéo về khi xuống.",
     "threeStars": "Mỗi lần nhảy đều phải đáp bằng cả bốn chân.",
     "aligned": "Chân sau đã đúng vị trí!",
     "statusPrimary": "Tiếp đất",
@@ -450,6 +477,9 @@ BooplandI18n.register('lion-poles', {
     "rules": "Đáp chân sau lên cọc xanh để lấy sao, cọc gỗ để giữ chuỗi nhảy. Đạt cả số lần nhảy và số sao mới qua màn. Đáp gần mép để lấy đà cho lần sau. Nếu chân trước đã vững, bạn được cứu 1 lần nhưng sao chỉ cho nửa số điểm."
   },
   "tr": {
+    "pushOff": "İt →",
+    "brake": "← Fren",
+    "kickHelp": "Her atlayışta bir kez. Sağ düğme veya D, iki ayağı yükselirken ileri, inerken geri taşır.",
     "threeStars": "Her sıçrayışta dört ayağının üstüne in.",
     "aligned": "Arka ayaklar hizada!",
     "statusPrimary": "Başarılı",
@@ -500,6 +530,9 @@ BooplandI18n.register('lion-poles', {
     "rules": "Arka ayaklarla yeşil direğe inip yıldız al veya tahta direğe inip seriyi koru. Hem atlayış hem yıldız hedefini tuttur. Kenara yakın iniş sonraki atlayışa güç verir. Ön ayaklar tutarsa bir kez daha deneyebilirsin. Kurtarılan yıldız yarım puan verir."
   },
   "id": {
+    "pushOff": "Dorong →",
+    "brake": "← Rem",
+    "kickHelp": "Sekali per lompatan. Tombol kanan atau D mendorong kedua kaki maju saat naik atau mundur saat turun.",
     "threeStars": "Mendaratlah dengan keempat kaki setiap kali.",
     "aligned": "Kaki belakang sudah pas!",
     "statusPrimary": "Mendarat",
@@ -550,6 +583,9 @@ BooplandI18n.register('lion-poles', {
     "rules": "Injak tiang hijau dengan kaki belakang untuk bintang atau tiang kayu untuk menjaga kombo. Capai target lompatan dan bintang. Mendarat dekat tepi memberi tenaga untuk lompatan berikutnya. Jika kaki depan sudah mantap, ada satu kesempatan perbaikan dengan separuh poin bintang."
   },
   "zh-TW": {
+    "pushOff": "蹬腿 →",
+    "brake": "← 煞停",
+    "kickHelp": "每跳可調一次。上升時蹬腿跳遠，下降時煞身跳近。點右側按鈕或按 D，兩腳一起移動。",
     "threeStars": "每一跳都站穩前後腳。",
     "aligned": "後腳對準了！",
     "statusPrimary": "落穩",
@@ -600,6 +636,9 @@ BooplandI18n.register('lion-poles', {
     "rules": "後腳踩綠樁採星，踩木樁可保連跳。達成跳數和星數才過關。臨邊落腳能蓄力接跳。前腳落穩後可補救一次，補救採星分值減半。"
   },
   "ru": {
+    "pushOff": "Толчок →",
+    "brake": "← Тормоз",
+    "kickHelp": "Раз за прыжок правая кнопка или D сдвигает обе лапы вперёд на подъёме либо назад на спуске.",
     "threeStars": "Каждый раз приземляйся на все четыре лапы.",
     "aligned": "Задние лапы над столбом!",
     "statusPrimary": "Удачные",
@@ -650,6 +689,9 @@ BooplandI18n.register('lion-poles', {
     "rules": "Задние лапы на зелёном столбе дают звезду, на деревянном сохраняют серию. Выполните обе цели по прыжкам и звёздам. У края можно накопить силу для следующего прыжка. Если передние лапы на месте, есть ещё одна попытка. Звезда принесёт половину очков."
   },
   "it": {
+    "pushOff": "Spinta →",
+    "brake": "← Frena",
+    "kickHelp": "Una volta per salto. Il pulsante a destra o D porta le zampe avanti in salita o indietro in discesa.",
     "threeStars": "Atterra su tutte e quattro le zampe a ogni salto.",
     "aligned": "Zampe in posizione!",
     "statusPrimary": "Atterraggi",

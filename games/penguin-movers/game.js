@@ -13,6 +13,7 @@
     retry:'M5 6A9 9 0 1 1 3 14M4 2L4 8L10 8',
     hint:'M9 16C9 13 5 13 5 8C5 0 19 0 19 8C19 13 15 13 15 16Z M9 19L15 19M11 22H13M12 16V11L10 9M12 11L14 9',
     move:'M12 2V22M2 12H22M8 6L12 2L16 6M8 18L12 22L16 18M6 8L2 12L6 16M18 8L22 12L18 16',
+    anchor:'M12 21Q4 12 5 9A7 7 0 0 1 19 9Q20 12 12 21ZM9 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
     rotate:'M4 12C4 3 16 1 20 9L20 4M20 9H15M20 12C20 21 8 23 4 15V20M4 15H9M10 12H14',
     ice:'M2 12H22M7 3L17 21M7 21L17 3M4 9L7 12L4 15M20 9L17 12L20 15',
     lift:'M4 3H20V21H4Z M8 11L12 7L16 11M12 7V17',
@@ -25,6 +26,7 @@
   const stars=n=>[1,2,3].map(i=>i<=n?icon('scores','#f9c058','#aa692c'):icon('scores','#eeeadd','#b2aa98')).join('');
   document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
   const key='boopland:penguin-movers:1';
+  let pinned=0;
   let index=0,room,p,hist=[],best=rooms.map(()=>0),state='',hint=false,ready=false,drag=null,slide=null,mode='';
   let lastHit=-1e4,lastMove=-1e4,lockedUntil=0,flash='',until=0,step=0,frame=0;
   const unlocked=()=>best.reduce((max,n,i)=>n?Math.min(rooms.length-1,i+1):max,0);
@@ -65,7 +67,7 @@
     close();save();
   }
   function resetMotion(){
-    state='';drag=slide=null;lastHit=-1e4;lastMove=-1e4;lockedUntil=until=step=0;flash='';
+    pinned=0;state='';drag=slide=null;lastHit=-1e4;lastMove=-1e4;lockedUntil=until=step=0;flash='';
   }
   function undo(){
     if(!hist.length)return;
@@ -73,6 +75,7 @@
   }
   function message(){
     if(now()<until)return flash;
+    if(pinned||index===0&&hist.length&&!hint)return 'anchor';
     if(hint)return 'hinting';
     if(hasStairs(room,p)&&!p.turned)return 'turn';
     if(room.lift&&!p.lifted)return 'lift';
@@ -131,7 +134,7 @@
       const art=document.createElement('canvas');art.width=500;art.height=188;
       body.append(art);Painter.sample(art,room,true,which==='lose');
       if(which==='help'){
-        const list=['move','rotate','turn','ice','lift','scores','tip'];
+        const list=['move','rotate','anchor','turn','ice','lift','scores','tip'];
         body.insertAdjacentHTML('beforeend','<div class="instructions">'+list.map(k=>icon(k==='tip'?'hint':k)+'<span>'+t(k)+'</span>').join('')+'</div>');
         button('resume',close);
       }else if(which==='pause'){
@@ -174,7 +177,8 @@
   function play(dx,dy,da,action){
     if(!action.saved){remember();action.saved=true}
     const before={...p};
-    const hit=move(room,p,dx,dy,da);
+    if(dx||dy)pinned=0;
+    const hit=action.pin?Movers.pivot(room,p,action.pin,da):move(room,p,dx,dy,da);
     const travel=dist(p,before)+Math.abs(p.a-before.a)*room.d;
     if(travel>.01){lastMove=now();step+=travel*.17}
     if(!hit&&action.hit){
@@ -193,6 +197,7 @@
     if(mode||finished())return;
     slide=drag=null;
     const result=dock(room,p);
+    if(result==='win'||result==='turn'||result==='lift')pinned=0;
     if(result==='win'){
       state='win';best[index]=Math.max(best[index],score());
       lockedUntil=now()+(reduce.matches?60:520);
@@ -209,26 +214,30 @@
     return {x:(e.clientX-r.left)*400/r.width,y:(e.clientY-r.top)*500/r.height};
   }
   function begin(e){
-    if(drag||mode||lockedUntil>now()||finished()||e.button!==0)return;
+    if(drag||mode||lockedUntil>now()||finished()||!e.isPrimary||e.button!==0)return;
     e.preventDefault();
     const braking=!!slide;
     slide=null;
     const q=pointer(e),x=q.x-p.x,y=q.y-p.y;
     const u=x*Math.cos(p.a)+y*Math.sin(p.a),v=-x*Math.sin(p.a)+y*Math.cos(p.a);
     const rot=Math.hypot(Math.abs(u)-room.d,v)<Math.min(34,Math.max(26,22*400/canvas.clientWidth));
-    drag={id:e.pointerId,q,rot,braking,angle:Math.atan2(y,x),raw:p.a,time:now(),vx:0,vy:0,va:0,saved:false};
+    const end=rot?Math.sign(u):0,pin=rot&&end!==pinned?pinned:0;
+    const center=pin?Movers.foot(room,p,pin):p;
+    drag={id:e.pointerId,q,rot,end,pin,braking,angle:Math.atan2(q.y-center.y,q.x-center.x),raw:p.a,time:now(),vx:0,vy:0,va:0,saved:false};
     canvas.setPointerCapture(e.pointerId);
     until=0;status();draw();
   }
   function track(e){
     if (!drag||drag.id!==e.pointerId)return;
     const q=pointer(e),d=drag;
-    if(dist(q,d.q)<.05)return;
+    if(dist(q,d.q)<(d.rot&&!d.saved?4:.05))return;
+    if(d.rot&&!d.pin)pinned=0;
     let dx=q.x-d.q.x,dy=q.y-d.q.y,da=0;
     const dt=Math.max(8,now()-d.time);
     if(d.rot){
-      if(dist(q,p)<15)return;
-      const angle=Math.atan2(q.y-p.y,q.x-p.x);
+      const center=d.pin?Movers.foot(room,p,d.pin):p;
+      if(dist(q,center)<15)return;
+      const angle=Math.atan2(q.y-center.y,q.x-center.x);
       d.raw+=delta(d.angle,angle);d.angle=angle;
       const snap=Math.round(d.raw/(Math.PI/4))*Math.PI/4;
       da=(Math.abs(d.raw-snap)<5*rad?snap:d.raw)-p.a;
@@ -243,6 +252,7 @@
     if(!drag||e.pointerId!==drag.id)return;
     track(e);if(!drag)return;
     const d=drag;drag=null;
+    if(!d.saved&&d.rot&&!d.braking){pinned=pinned===d.end?0:d.end;status();draw();return}
     if(!d.saved){if(d.braking)settle();else{save();draw()}return}
     const age=now()-d.time;
     const ice=icy(room,p);
@@ -250,7 +260,7 @@
     const impulse=Math.min(1.25,speed)*Math.max(0,1-age/100);
     const length=impulse*room.mass*(ice?21:3.1);
     const aligned=d.rot&&Math.abs(Math.sin(4*p.a))<.001;
-    if(length>.4&&!aligned){
+    if(length>.4&&!aligned&&!d.pin){
       const k=length/speed;
       slide={...d,start:now(),duration:ice?340:108,dx:d.vx*k,dy:d.vy*k,da:d.va*k*.52,f:0};
       draw();
@@ -268,7 +278,7 @@
     const walking=time-lastMove<120;
     const near={...p},k=(drag||slide)&&dock(room,near);
     Painter.render(index,room,p,{
-      hint,near:k?(k==='align'?2:1):0,rotation:drag?.rot,
+      hint,pinned,near:k?(k==='align'?2:1):0,rotation:drag?.rot,
       guide:index===0&&!drag&&!hist.length,
       pulse:reduce.matches?0:Math.sin(time/340),
       walk:walking&&!reduce.matches?Math.sin(step):0,
@@ -304,9 +314,13 @@
     const k=e.key.toLowerCase();
     const controls={arrowleft:[-7,0,0],arrowright:[7,0,0],arrowup:[0,-7,0],arrowdown:[0,7,0],q:[0,0,-5*rad],e:[0,0,5*rad]};
     if(Object.hasOwn(controls,k)){
-      e.preventDefault();slide=null;play(...controls[k],{});settle();
+      e.preventDefault();slide=null;play(...controls[k],{pin:controls[k][2]?pinned:0});settle();
     }else if(!e.repeat){
       if(k==='escape'){e.preventDefault();modal('pause')}
+      if(k==='a'||k==='d'){
+        const side=k==='a'?-1:1;
+        pinned=pinned===side?0:side;until=0;status();draw()
+      }
       if(k==='z')undo();
       if(k==='h')$('#hint').click();
       if(k==='r')load(index);

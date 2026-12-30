@@ -2,6 +2,7 @@
 const Rain = (() => {
   'use strict';
   const W=7,H=8,dirs='URDL',delta=[-W,1,W,-1];
+  const gates='^>v<';
   const sum=a=>a.reduce((s,v)=>s+v,0);
   function parse(rows,par,tip) {
     const tiles=rows.split('/').join(''), pots=[], need=[], dew=[], drops=[];
@@ -31,7 +32,8 @@ const Rain = (() => {
       let advancing=false;
       for(const d of drops){
         let q=d.p+delta[i];
-        if(!d.move||q<0||q>=W*H||Math.abs(q%W-d.p%W)>1||l.tiles[q]==='#'||need[l.pots.indexOf(q)]===0)q=d.p;
+        const gate=gates.indexOf(l.tiles[q]);
+        if(!d.move||(gate>=0&&gate!==i)||q<0||q>=W*H||Math.abs(q%W-d.p%W)>1||l.tiles[q]==='#'||need[l.pots.indexOf(q)]===0)q=d.p;
         if(q!==d.p)advancing=true;
         if(animate)paths.push({...d,to:q});
         const at=groups.get(q);
@@ -88,6 +90,6 @@ const Rain = (() => {
     return '';
   }
   const stars=(l,n)=>n<=l.par?3:n<=l.par+2?2:1;
-  return {W,H,dirs,parse,key,status,tilt,solve,stars,sum};
+  return {W,H,dirs,gates,parse,key,status,tilt,solve,stars,sum};
 })();
 if(typeof module!=='undefined')module.exports=Rain;

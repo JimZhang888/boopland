@@ -161,11 +161,24 @@
     p.reserved = false;
   }
   function rememberRoute(p) { p.originalRoute = [{ x: p.x, y: p.y }, ...copy(p.route)].slice(0, 90); }
+  // The order takes effect *after* crossing the fix, including in forecasts.
+  function manualFix(q) {
+    const fix = { x: clamp(q.x, 25, W - 25), y: clamp(q.y, 25, H - 25), role: 'manual' };
+    if ([0, 1, 2].includes(q.outbound)) fix.outbound = q.outbound;
+    return fix;
+  }
+  function cycleOrder(s, id, i) {
+    const p = aircraft(s, id), q = p?.route[i];
+    if (s.status !== 'playing' || !s.paused || p?.phase !== 'airborne' || q?.role !== 'manual') return false;
+    if (q.outbound === 2) delete q.outbound;
+    else q.outbound = (q.outbound ?? -1) + 1;
+    return true;
+  }
   function setRoute(s, id, points) {
     const p = aircraft(s, id);
     if (s.status !== 'playing' || !p || p.phase !== 'airborne' || !Array.isArray(points) || points.length > 80 || !points.every(q => q && Number.isFinite(q.x) && Number.isFinite(q.y))) return false;
     rememberRoute(p); releaseReservation(s, p); p.note = ''; p.holding = false;
-    p.route = points.map(q => ({ x: clamp(q.x, 25, W - 25), y: clamp(q.y, 25, H - 25), role: 'manual' }));
+    p.route = points.map(manualFix);
     if (!p.route.length) return hold(s, id);
     return true;
   }
@@ -174,7 +187,7 @@
     if (s.status !== 'playing' || !p || !r || p.kind !== 'arrival' || p.phase !== 'airborne' || !Array.isArray(via) || via.length > 70 || !via.every(q => q && Number.isFinite(q.x) && Number.isFinite(q.y))) return false;
     rememberRoute(p); releaseReservation(s, p);
     const app = approach(s, runwayId);
-    const points = via.map(q => ({ x: clamp(q.x, 25, W - 25), y: clamp(q.y, 25, H - 25), role: 'manual' }));
+    const points = via.map(manualFix);
     const from = points.at(-1) || p;
     const eastbound = SHIFTS[s.shift].dir === 1;
     const join = { x: eastbound ? 150 : 835, y: r.y + (eastbound ? 0 : (from.y < r.y ? -105 : 105)) };
@@ -212,6 +225,7 @@
   function lose(s, reason, ids) { if (s.status !== 'playing') return; s.status = 'lost'; s.paused = true; s.incident = { reason, ids: ids || [] }; }
   function finishPlane(s, p, completed) { completed.add(p.id); }
   function consumeWaypoint(s, p, q, completed) {
+    if (q.role === 'manual' && q.outbound !== undefined) p.speedMode = q.outbound;
     if (q.role === 'approach') {
       const r = runway(s, p.runway);
       if (!r || (r.owner && r.owner !== p.id) || r.cooldown > 0) { goAround(s, p, 'busy'); return false; }
@@ -397,7 +411,9 @@
       const ids = new Set();
       const flightRef = value => typeof value === 'string' && ids.has(value);
       const point = p => p && finite(p.x, -100, W + 100) && finite(p.y, -100, H + 100);
-      const routes = (a, max) => Array.isArray(a) && a.length <= max && a.every(p => point(p) && (!Object.hasOwn(p, 'role') || textId(p.role, ['manual', 'approach', 'land', 'exit'])));
+      const routes = (a, max) => Array.isArray(a) && a.length <= max && a.every(p => point(p) &&
+        (!Object.hasOwn(p, 'outbound') || (p.role === 'manual' && integer(p.outbound, 0, 2))) &&
+        (!Object.hasOwn(p, 'role') || textId(p.role, ['manual', 'approach', 'land', 'exit'])));
       for (const p of s.planes) {
         if (!p || typeof p.id !== 'string' || !/^C\d{2}$/.test(p.id) || ids.has(p.id) || !point(p) || !textId(p.kind, ['arrival', 'departure']) || typeof p.type !== 'string' || !Object.hasOwn(TYPES, p.type)) return null;
         ids.add(p.id);
@@ -423,5 +439,5 @@
     } catch { return null; }
   }
   return Object.freeze({ VERSION, W, H, TYPES, SHIFTS, HOLDS, EXITS, newCampaign, newSortie, quota, rings, score, simulate, sample, step, advance, restart, aircraft, runway, approach,
-    setRoute, assignLanding, takeoff, hold, setSpeed, navigate, predict, serialize, deserialize, angle, distance, segmentDistance, sweptDistance });
+    cycleOrder, setRoute, assignLanding, takeoff, hold, setSpeed, navigate, predict, serialize, deserialize, angle, distance, segmentDistance, sweptDistance });
 });

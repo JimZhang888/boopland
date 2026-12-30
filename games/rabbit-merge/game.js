@@ -70,6 +70,7 @@
   const icons = document.querySelectorAll('[data-rabbit]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let numberFormat = new Intl.NumberFormat(i18n.language);
+  let anchor=null;
   let aim = engine.WIDTH / 2, pointerId = null, lastFrame = 0, pendingFrame = 0;
   let view = '', message = null, sparks = [], audio;
 
@@ -246,7 +247,8 @@
   function drop() {
     if (panel.open || game.mode !== 'playing' || game.finalAt || game.cooldown > 0) return;
     unlockSound();
-    const rabbit = engine.drop(game, aim);
+    const rabbit = engine.drop(game, aim, game.velocity);
+    game.velocity=0;
     if (rabbit) journal.logDrop(game,history,rabbit);
     aim = engine.aimX(game, aim);
     events();
@@ -257,12 +259,18 @@
 
   function aimAt(event) {
     const bounds = field.getBoundingClientRect();
-    aim = engine.aimX(game, (event.clientX - bounds.left) * engine.WIDTH / bounds.width);
+    const x=(event.clientX-bounds.left)*engine.WIDTH/bounds.width;
+    const launch=anchor&&(anchor.y-event.clientY)*engine.HEIGHT/bounds.height>55;
+    game.velocity=launch?engine.tilt((x-anchor.x)*2.4):0;
+    aim=engine.aimX(game,launch?anchor.x:x);
+    recipe.hidden=!!(game.drops||game.route.deck.length||game.velocity);
     draw();
   }
 
   function clearPointer() {
     if (pointerId !== null && field.hasPointerCapture(pointerId)) field.releasePointerCapture(pointerId);
+    anchor=null;game.velocity=0;
+    recipe.hidden=!!(game.drops||game.route.deck.length);
     pointerId = null;
   }
 
@@ -497,6 +505,7 @@
   }
   function newGame(route, store = true) {
     engine.start(game, route);
+    game.velocity=0;
     aim = engine.WIDTH / 2;
     message = null;
     sparks = []; history = [];
@@ -511,6 +520,8 @@
     pointerId = event.pointerId;
     field.setPointerCapture(pointerId);
     aimAt(event);
+    const b=field.getBoundingClientRect();
+    anchor={x:(event.clientX-b.left)*engine.WIDTH/b.width,y:event.clientY};
   });
   field.addEventListener('pointermove', event => {
     if (!panel.open && (event.pointerId === pointerId || (pointerId === null && event.pointerType === 'mouse'))) aimAt(event);
@@ -518,13 +529,13 @@
   field.addEventListener('pointerup', event => {
     if (event.pointerId !== pointerId) return;
     const b = field.getBoundingClientRect();
-    clearPointer();
-    if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) return;
-    aimAt(event);
-    drop();
+    if (event.clientX >= b.left && event.clientX <= b.right && event.clientY >= b.top && event.clientY <= b.bottom) {
+      aimAt(event); drop();
+    }
+    clearPointer();draw();
   });
   for (const type of ['pointercancel', 'lostpointercapture']) field.addEventListener(type, event => {
-    if (event.pointerId === pointerId) clearPointer();
+    if (event.pointerId === pointerId) {clearPointer();draw();}
   });
   dropButton.addEventListener('click', drop);
   get('help').addEventListener('click', () => openPanel('help'));
@@ -571,6 +582,12 @@
       return;
     }
     if (panel.open) return;
+    if (/^[qe]$/i.test(event.key)&&pointerId===null) {
+      event.preventDefault();
+      game.velocity=engine.tilt((game.velocity||0)+(event.key.toLowerCase()==='q'?-85:85));
+      recipe.hidden=!!(game.drops||game.route.deck.length||game.velocity);
+      draw();
+    }
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       aim = engine.aimX(game, aim + (event.key === 'ArrowLeft' ? -17 : 17));

@@ -390,5 +390,16 @@ intro:'Só os prédios dentro do seu olhar trabalham. Divida a atenção entre p
   }
 };
 const messages={};for(const lang of Object.keys(short)){if(short[lang].length!==keys.length)throw Error('Dictionary length: '+lang);messages[lang]=Object.assign(Object.fromEntries(keys.map((k,i)=>[k,short[lang][i]])),long[lang]);}
+const extrapos = {
+  post: "派驻|Assign|常駐|배치|Affecter|Besetzen|Asignar|Alocar|Cắt cử|Görev ver|Tugaskan|派駐|Назначить|Assegna",
+  posted: "驻守中|Staffed|常駐中|배치 중|En poste|Besetzt|En turno|Em serviço|Trực|Görevli|Bertugas|駐守中|На посту|Presidiato",
+  release: "撤岗|Recall|解除|해제|Rappeler|Abziehen|Retirar|Retirar|Rút|Geri al|Tarik|撤崗|Отозвать|Ritira",
+  postHint: "派驻（G）后点任意建筑，本波持续工作。|Assign (G), then tap a building for this wave.|常駐（G）を押し、今の波で動かす建物を選ぶ。|배치(G) 후 이번 공세 내내 가동할 건물을 고르세요.|Affecter (G), puis choisis un bâtiment pour cette vague.|Besetzen (G), dann Gebäude für diese Welle wählen.|Asignar (G) y luego toca un edificio para esta oleada.|Alocar (G), depois toque num prédio para esta onda.|Cắt cử (G) rồi chọn nhà làm việc suốt đợt này.|Görev ver (G), sonra bu dalga için bir bina seç.|Tugaskan (G), lalu pilih gedung untuk gelombang ini.|派駐（G）後點任意建築，本波持續工作。|Назначить (G), затем выбери здание на эту волну.|Assegna (G), poi scegli un edificio per questa ondata.",
+  postRule: "旗子在框外时，替代框内右下格。|Outside the frame, the flag replaces the lower right tile.|旗が枠外なら右下のマスが休みます。|깃발이 밖에 있으면 오른쪽 아래 칸은 쉬어요.|Hors du cadre, le drapeau remplace la case en bas à droite.|Flagge außerhalb ersetzt das Feld unten rechts.|Fuera del marco, la bandera sustituye la casilla inferior derecha.|Fora do quadro, a bandeira substitui a casa inferior direita.|Cờ ngoài khung thay ô dưới bên phải.|Dışarıdaki bayrak sağ alt karenin yerini alır.|Bendera di luar menggantikan petak kanan bawah.|旗子在框外時，替代框內右下格。|Флаг вне рамки заменяет нижнюю правую клетку.|Fuori dal quadro, la bandiera sostituisce la casella in basso a destra.",
+};
+for(const [key,line] of Object.entries(extrapos)){
+  const values=line.split('|');
+  ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{messages[lang][key]=values[i]});
+}
 window.TownMessages=messages;BooplandI18n.register('town',messages);
 })();

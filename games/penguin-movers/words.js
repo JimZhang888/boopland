@@ -16,8 +16,52 @@
     "ru": "Пингвины-грузчики|Справочник грузчика|Пауза|Заказы|Отмена|Совет|Ещё раз|Продолжить|Закрыть|Следующий заказ|Безопасная доставка!|Все 24 заказа выполнены!|5 столкновений. Пора отдохнуть!|Диван|Фортепиано|Аквариум|Длинная доска|Удары|Перетащи мебель, выровняй по зелёному ковру и отпусти.|Тяни пингвина для поворота, мебель или пустое место для движения.|Отпусти в центре поворотной площадки. Поворот на 90° откроет дверь.|Лёд скользкий. Остановись, потом отпускай.|Выровняй по синему лифту и отпусти в центре, чтобы подняться.|Почти! Поверни по контуру.|Отступи и поверни. Следи за обоими концами!|Без ударов — три звезды, за 1–2 удара — две, за 3–4 — одна. Пятый удар останавливает работу. Отмена вернёт звёзды.|Пунктир показывает путь, чёрточки — поворот мебели. Подсказки не отнимают звёзды.|Иди по пунктиру и поворачивай по коротким меткам.|Дверь открыта, идём дальше!|Наверх!|Заказ {n}|{n} / 72 звезды|Завершить предыдущее задание|Используйте лестницу или лифт.|Зажми для торможения",
     "it": "Pinguini traslocatori|Guida al trasloco|In pausa|Incarichi|Annulla|Aiuto|Riprova|Riprendi|Chiudi|Prossimo incarico|Consegna sicura!|Tutti i 24 lavori fatti!|Cinque urti! Fate una pausa.|Divano|Pianoforte|Acquario|Asse lunga|Urti|Trascina il mobile sul tappeto verde, allinea e rilascia.|Trascina il pinguino per ruotare, il mobile o uno spazio vuoto per spostarti.|Rilascia al centro della pedana girevole per ruotare di 90° e aprire la porta.|Sul ghiaccio si scivola. Fermati prima di rilasciare.|Allinea col montacarichi blu e rilascia al centro per salire.|Ci sei quasi! Ruota lungo il tratteggio.|Arretra prima di girare. Attenzione alle due estremità!|Tre stelle senza urti, due con 1–2, una con 3–4. Al quinto ti fermi. Annullando puoi recuperare le stelle.|Il tratteggio indica il percorso, i trattini l’orientamento del mobile. Gli aiuti non costano stelle.|Segui il tratteggio e ruota come indicano i segmenti.|Cancello aperto! Continua a camminare.|Su un piano!|Consegna {n}|{n} / 72 stelle|Termina prima il lavoro precedente|Usare le scale o l'ascensore prima.|Tenere premuto per frenare"
   };
+  const instructions={
+  "zh-CN": {
+    "anchor": "点一只企鹅固定，拖另一只绕转。再点解除。"
+  },
+  "en": {
+    "anchor": "Tap one penguin to pin it. Drag its partner to pivot. Tap again to free."
+  },
+  "ja": {
+    "anchor": "片方をタップで固定、もう片方をドラッグで回転。再タップで解除。"
+  },
+  "ko": {
+    "anchor": "한 마리를 눌러 고정하고 다른 쪽을 끌어 돌려요. 다시 누르면 해제."
+  },
+  "fr": {
+    "anchor": "Touchez un pingouin pour le fixer. Faites pivoter l’autre. Retouchez pour libérer."
+  },
+  "de": {
+    "anchor": "Pinguin antippen und um ihn drehen. Erneut tippen löst ihn."
+  },
+  "es": {
+    "anchor": "Toca un pingüino para fijarlo. Arrastra al otro. Repite para soltar."
+  },
+  "pt-BR": {
+    "anchor": "Toque em um pinguim para fixar. Arraste o outro para girar. Toque para soltar."
+  },
+  "vi": {
+    "anchor": "Chạm một chú để giữ, kéo chú kia xoay. Chạm lại để thả."
+  },
+  "tr": {
+    "anchor": "Bir penguene dokunup sabitle, diğerini sürükle. Tekrar dokunup bırak."
+  },
+  "id": {
+    "anchor": "Ketuk satu penguin untuk menahan, seret satunya untuk memutar. Ketuk lagi untuk melepas."
+  },
+  "zh-TW": {
+    "anchor": "點一隻企鵝固定，拖另一隻繞轉。再點解除。"
+  },
+  "ru": {
+    "anchor": "Закрепите пингвина касанием. Тяните второго. Снова коснитесь, чтобы отпустить."
+  },
+  "it": {
+    "anchor": "Tocca un pinguino per fissarlo. Trascina l’altro. Ritocca per liberare."
+  }
+};
   BooplandI18n.register('penguin-movers',Object.fromEntries(Object.entries(text).map(([lang,row])=>{
     const values=row.split('|');
-    return [lang,Object.fromEntries(keys.map((k,i)=>[k,values[i]]))];
+    return [lang,{...Object.fromEntries(keys.map((k,i)=>[k,values[i]])),...instructions[lang]}];
   })));
 })();

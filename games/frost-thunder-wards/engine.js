@@ -112,6 +112,16 @@
   const range=t=>wards[t.kind].range+t.lv*13;
   const price=t=>[45,75][t.lv];
   const worth=t=>wards[t.kind].cost+[0,45,120][t.lv];
+  function sites(s,n) {
+    const spots=[], t=s.towers[n];
+    if(!t)return spots;
+    const origin=xy(levels[s.id].pads[n]);
+    for(const path of levels[s.id].paths) for(let d=0;d<path.length;d+=20) {
+      const p=point(locate(path,d));
+      if(near(origin,p,range(t))&&!spots.some(q=>near(q,p,13)))spots.push(p);
+    }
+    return spots;
+  }
   function action(s,op,n,k) {
     if(s.mode!=='plan' && s.mode!=='run') return false;
     const t=s.towers[n], isLive=s.mode==='run';
@@ -131,8 +141,22 @@
         break;
       case 'swap':
         if(!t || n===k || s.towers[k]===undefined) return false;
+        delete t.seal;
+        if(s.towers[k])delete s.towers[k].seal;
         s.towers[n]=s.towers[k]; s.towers[k]=t;
         break;
+      case 'seal': {
+        if(!t)return false;
+        const pads=sites(s,n);
+        if(k===null||k&&t.seal&&near(t.seal,k,26)){delete t.seal;break}
+        const i=t.seal?pads.findIndex(p=>near(p,t.seal,1)):-1;
+        if(!k&&i===pads.length-1&&t.seal){delete t.seal;break}
+        const slot=k?pads.filter(p=>near(p,k,44)).sort((a,b)=>
+          Math.hypot(a.x-k.x,a.y-k.y)-Math.hypot(b.x-k.x,b.y-k.y))[0]:pads[i+1];
+        if(!slot)return false;
+        t.seal=slot;
+        break;
+      }
       case 'focus':
         if(!t) return false;
         t.focus=(t.focus+1)%3;
@@ -158,6 +182,7 @@
     let aim=null,best=-Infinity;
     for(const e of s.foes) {
       if(e.hp<=0 || !near(e,from,reach+(k===2&&e.ice?92:0))) continue;
+      if(t.seal && !near(e,t.seal,26)) continue;
       let value=-e.left;
       if(t.focus===2) value+=e.hp*100;
       if(t.focus===0) {
@@ -168,6 +193,7 @@
       if(value>best) { aim=e; best=value; }
     }
     if(!aim) return;
+    delete t.seal;
     t.cd+=wards[k].delay;
     emit('shot',from,point(aim),k,n);
     const power=wards[k].power[l];
@@ -264,6 +290,7 @@
       emit('kill',point(e)); return false;
     });
     if(s.spawn>=wave.list.length && !s.foes.length) {
+      for(const t of s.towers)if(t)delete t.seal;
       s.pulse=0;
       if(s.wave===m.waves.length-1) s.mode='won';
       else {
@@ -272,6 +299,6 @@
       }
     }
   }
-  root.WardGame={dt,life,levels,wards,monsters,create,action,step,price,range,worth,locate,
+  root.WardGame={sites,dt,life,levels,wards,monsters,create,action,step,price,range,worth,locate,
     stars:s=>s.mode!=='won'?0:s.life===life?3:s.life>=5?2:1};
 })(typeof window==='undefined'?module.exports:window);

@@ -9,6 +9,18 @@
 </head>
 <body>
 <link rel="stylesheet" href="../../assets/ink-play/turns.css?v=d6abb5e9cf80">
+<style>
+#bar #challenge {background:#f7e6bf;border:1px solid #c8995b;color:#724119;min-width:40px;padding-inline:8px}
+#bar #challenge[aria-pressed=true]{background:#805125;color:#fff7df}
+#bar #challenge span{display:inline-block;max-width:9em;vertical-align:bottom;overflow:hidden;text-overflow:ellipsis}
+#bar #challenge span:empty{display:none}
+.diagnosis{border:1px dashed #bd915e;border-radius:12px;background:#fcf2d9;padding:10px 8px;display:grid;gap:8px;place-items:center}
+.diagnosis p{font-weight:600;font-variant-numeric:tabular-nums;margin:0}
+@media(max-width:490px){#bar #challenge:not(:lang(zh-CN)) span{display:none}}
+@media(max-width:373px),(max-height:520px), (min-width:900px) and (max-height:735px){#bar #challenge span{display:none}#bar #challenge{padding-inline:5px;min-height:38px;line-height:1}}
+@media(max-height:520px) and (min-aspect-ratio:6/5),(min-width:900px) and (max-height:735px){#bar{gap:5px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center}#bar #counter{min-width:4em;text-align:center}#bar button{min-height:36px;padding-inline:6px}}
+@media(max-width:600px){#bar{gap:5px}#bar #challenge span{display:none}#bar button{padding-inline:6px}#counter{font-size:14px}}
+</style>
 <main>
   <header>
     <a id="home" class="icon" href="../../games.html" data-i18n-label="common.back"></a>
@@ -16,7 +28,7 @@
     <button id="audio" class="icon"></button>
     <button id="help" class="icon"></button>
   </header>
-  <div id="bar"><button id="levels"></button><button id="chapter"></button><div id="counter"></div></div>
+  <div id="bar"><button id="levels"></button><button id="chapter"></button><button id="challenge">✦ <span></span></button><div id="counter"></div></div>
   <div id="stage" data-drag-input="click"></div>
   <footer>
     <div id="note" aria-live="polite"></div>
@@ -29,10 +41,10 @@
   <div id="content"></div>
 </dialog>
 <script src="../../i18n.js?v=e0f0a0ef4720"></script>
-<script src="words.js?v=60280f3a273e"></script>
-<script src="levels.js"></script>
+<script src="words.js?v=526167b12453"></script>
+<script src="levels.js?v=8b597510cfdd"></script>
 <script src="../../assets/ink-play/sketch.js?v=c9bdb62874ad"></script>
 <script src="../../assets/ink-play/turns.js?v=0ae7cc287cf2"></script>
-<script src="game.js"></script>
+<script src="game.js?v=aefeb3c4fa54"></script>
 </body>
 </html>

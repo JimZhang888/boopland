@@ -1,5 +1,8 @@
 BooplandI18n.register('freeze-step', {
   "zh-CN": {
+    "fast": "快跑",
+    "slow": "慢走",
+    "advice": "按住爪印条左侧慢走、右侧快跑，也可按 ↓ 或 ↑。只有兔子改变速度。",
     "threeStars": "不掉心，暂停不超过 {n} 次，正中至少 {m} 次。",
     "statusPrimary": "通过",
     "statusSecondary": "停住次数",
@@ -50,6 +53,9 @@ BooplandI18n.register('freeze-step', {
     "millKey": "风车"
   },
   "en": {
+    "fast": "Run",
+    "slow": "Walk",
+    "advice": "Hold the paw bar on the left to walk, right to run, or use ↓ and ↑. Only the rabbit changes speed.",
     "threeStars": "Keep all hearts. Use at most {n} stops and hit dead center at least {m} times.",
     "statusPrimary": "Cleared",
     "statusSecondary": "Stops",
@@ -100,6 +106,9 @@ BooplandI18n.register('freeze-step', {
     "millKey": "Mill"
   },
   "ja": {
+    "fast": "走る",
+    "slow": "歩く",
+    "advice": "肉球バーの左で歩き、右で走る。↓・↑も使える。速さが変わるのはウサギだけ。",
     "threeStars": "ノーミスで停止は{n}回以内、ぴったりは{m}回以上。",
     "statusPrimary": "クリア",
     "statusSecondary": "停止回数",
@@ -150,6 +159,9 @@ BooplandI18n.register('freeze-step', {
     "millKey": "風車"
   },
   "ko": {
+    "fast": "달리기",
+    "slow": "걷기",
+    "advice": "발바닥 막대 왼쪽은 걷기, 오른쪽은 달리기예요. ↓와 ↑도 돼요. 토끼만 속도가 바뀌어요.",
     "threeStars": "하트를 잃지 마세요. 정지는 {n}회 이하, 정중앙은 {m}회 이상.",
     "statusPrimary": "통과",
     "statusSecondary": "정지 횟수",
@@ -200,6 +212,9 @@ BooplandI18n.register('freeze-step', {
     "millKey": "풍차"
   },
   "fr": {
+    "fast": "Courir",
+    "slow": "Marcher",
+    "advice": "Maintiens la barre à gauche pour marcher, à droite pour courir, ou utilise ↓ et ↑. Seul le lapin change de vitesse.",
     "threeStars": "Garde tous tes cœurs. Au plus {n} arrêts et au moins {m} passages pile au centre.",
     "statusPrimary": "Franchis",
     "statusSecondary": "Arrêts",
@@ -250,6 +265,9 @@ BooplandI18n.register('freeze-step', {
     "millKey": "Moulin"
   },
   "de": {
+    "fast": "Laufen",
+    "slow": "Gehen",
+    "advice": "Links auf der Leiste halten zum Gehen, rechts zum Rennen. Auch mit ↓ und ↑. Nur das Kaninchen ändert sein Tempo.",
     "threeStars": "Kein Herz verlieren. Höchstens {n} Stopps, mindestens {m} Volltreffer.",
     "statusPrimary": "Geschafft",
     "statusSecondary": "Stopps",
@@ -300,6 +318,9 @@ BooplandI18n.register('freeze-step', {
     "millKey": "Mühle"
   },
   "es": {
+    "fast": "Correr",
+    "slow": "Andar",
+    "advice": "Mantén la barra a la izquierda para andar o a la derecha para correr. También ↓ y ↑. Solo cambia la velocidad del conejo.",
     "threeStars": "Sin perder corazones, usa como máximo {n} pausas y acierta de pleno al menos {m} veces.",
     "statusPrimary": "Superados",
     "statusSecondary": "Paradas",
@@ -350,6 +371,9 @@ BooplandI18n.register('freeze-step', {
     "millKey": "Molino"
   },
   "pt-BR": {
+    "fast": "Correr",
+    "slow": "Andar",
+    "advice": "Segure a barra à esquerda para andar ou à direita para correr. Use também ↓ e ↑. Só o coelho muda de velocidade.",
     "threeStars": "Não perca corações. Use no máximo {n} pausas e acerte o centro pelo menos {m} vezes.",
     "statusPrimary": "Superados",
     "statusSecondary": "Paradas",
@@ -400,6 +424,9 @@ BooplandI18n.register('freeze-step', {
     "millKey": "Moinho"
   },
   "vi": {
+    "fast": "Chạy",
+    "slow": "Đi bộ",
+    "advice": "Giữ bên trái thanh để đi bộ, bên phải để chạy, hoặc dùng ↓ và ↑. Chỉ thỏ đổi tốc độ.",
     "threeStars": "Giữ đủ tim, dừng tối đa {n} lần và canh chính giữa ít nhất {m} lần.",
     "statusPrimary": "Đã vượt",
     "statusSecondary": "Lần dừng",
@@ -450,6 +477,9 @@ BooplandI18n.register('freeze-step', {
     "millKey": "Cối xay"
   },
   "tr": {
+    "fast": "Koş",
+    "slow": "Yürü",
+    "advice": "Yürümek için çubuğun solunu, koşmak için sağını basılı tut veya ↓ ve ↑ kullan. Yalnız tavşanın hızı değişir.",
     "threeStars": "Can kaybetme. En fazla {n} kez durdur ve tam ortayı en az {m} kez tuttur.",
     "statusPrimary": "Geçilen",
     "statusSecondary": "Duraklama",
@@ -500,6 +530,9 @@ BooplandI18n.register('freeze-step', {
     "millKey": "Değirmen"
   },
   "id": {
+    "fast": "Lari",
+    "slow": "Jalan",
+    "advice": "Tahan sisi kiri bilah untuk jalan, kanan untuk lari, atau tekan ↓ dan ↑. Hanya kelinci yang berubah kecepatan.",
     "threeStars": "Jaga semua nyawa. Hentikan maksimal {n} kali dan pas di tengah minimal {m} kali.",
     "statusPrimary": "Terlewati",
     "statusSecondary": "Berhenti",
@@ -550,6 +583,9 @@ BooplandI18n.register('freeze-step', {
     "millKey": "Kincir"
   },
   "zh-TW": {
+    "fast": "快跑",
+    "slow": "慢走",
+    "advice": "按住爪印條左側慢走、右側快跑，也可按 ↓ 或 ↑。只有兔子改變速度。",
     "threeStars": "不掉心，暫停不超過 {n} 次，正中至少 {m} 次。",
     "statusPrimary": "通過",
     "statusSecondary": "停住次數",
@@ -600,6 +636,9 @@ BooplandI18n.register('freeze-step', {
     "millKey": "風車"
   },
   "ru": {
+    "fast": "Бег",
+    "slow": "Шаг",
+    "advice": "Удерживай левую часть полоски для шага, правую для бега или жми ↓ и ↑. Скорость меняет только кролик.",
     "threeStars": "Сохрани все жизни. Не больше {n} остановок и хотя бы {m} точных попаданий.",
     "statusPrimary": "Пройдено",
     "statusSecondary": "Остановки",
@@ -650,6 +689,9 @@ BooplandI18n.register('freeze-step', {
     "millKey": "Мельница"
   },
   "it": {
+    "fast": "Corri",
+    "slow": "Passo",
+    "advice": "Tieni premuta la barra a sinistra per camminare, a destra per correre, oppure usa ↓ e ↑. Cambia solo la velocità del coniglio.",
     "threeStars": "Non perdere cuori. Al massimo {n} pause e almeno {m} centri perfetti.",
     "statusPrimary": "Superati",
     "statusSecondary": "Arresti",

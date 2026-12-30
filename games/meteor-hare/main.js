@@ -29,7 +29,7 @@
   function savedMatch(q){
     const point=p=>p&&[p.x,p.y,p.vx,p.vy].every(Number.isFinite)&&p.x>=0&&p.x<=W&&p.y>=0&&p.y<=H;
     return q&&q.id===initial&&q.tool===db.tool&&!q.result&&q.time>0&&q.lives>0&&
-      point(q.rabbit)&&point(q.ball)&&Array.isArray(q.history)&&q.history.length<=16&&
+      point(q.rabbit)&&point(q.ball)&&(q.ball.reelAt==null||Number.isFinite(q.ball.reelAt)&&q.ball.reelAt<=q.t)&&Array.isArray(q.history)&&q.history.length<=16&&
       q.history.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(Number.isFinite))&&
       Array.isArray(q.mobs)&&q.mobs.length>0&&q.mobs.length<=10&&
       q.mobs.every(e=>point(e)&&['P','G','A','K','D'].includes(e.k)&&
@@ -103,7 +103,7 @@
     if(s.combo>1)return t('sweep',s.combo);
     if(hotCount>1.55)return t('faster');
     if(s.mobs.some(e=>e.mode===1))return t('dash');
-    if(s.id===0&&s.kills===0&&s.t<noticeUntil)return t('lit');
+    if(HareField.canReel(s)||s.id===0&&s.kills===0&&s.t<noticeUntil)return t('lit');
     if(s.id===endless)return t('wave',s.round+1)+'  ·  '+s.score;
     if(s.mobs.some(e=>e.hp>1))return t('armor');
     if(s.mobs.some(e=>e.k==='G'||e.k==='A'))return t('guard');
@@ -256,7 +256,7 @@
     const p=pointer(e),now=performance.now();
     simulate(now);
     if(panel||s.result)return;
-    grab={id:e.pointerId,x:p.x,y:p.y,ax:s.rabbit.x,ay:s.rabbit.y,scale:e.pointerType==='touch'?1.28:1};
+    grab={id:e.pointerId,press:mode==='play'?now:-Infinity,x:p.x,y:p.y,ax:s.rabbit.x,ay:s.rabbit.y,scale:e.pointerType==='touch'?1.28:1};
     field.setPointerCapture(e.pointerId);
     aim={x:s.rabbit.x,y:s.rabbit.y};
   };
@@ -264,6 +264,7 @@
     if(!grab||e.pointerId!==grab.id)return;
     const p=pointer(e),now=performance.now();
     const x=(p.x-grab.x)*grab.scale,y=(p.y-grab.y)*grab.scale;
+    if(Math.hypot(x,y)>8)grab.press=-Infinity;
     if(mode!=='play'){
       if(Math.hypot(x,y)<4)return;
       mode='play';last=now;carry=0;wake();
@@ -276,7 +277,11 @@
     grab.ax+=aim.x-tx;grab.ay+=aim.y-ty;
   };
   field.onpointerup=e=>{
-    if(grab?.id===e.pointerId){simulate(performance.now());clearGrab()}
+    if(grab?.id!==e.pointerId)return;
+    const now=performance.now();
+    simulate(now);
+    if(grab&&mode==='play'&&now-grab.press<195&&HareField.reel(s))pop('hot');
+    clearGrab();
   };
   field.onpointercancel=field.onlostpointercapture=e=>{
     if(grab?.id===e.pointerId){clearGrab();pauseIfPlaying()}
@@ -417,6 +422,10 @@
   window.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey)return;
     if(e.repeat)return;
+    if(e.code==='KeyR'&&!panel&&mode==='play'){
+      simulate(performance.now());
+      if(mode==='play'&&HareField.reel(s))pop('hot');
+    }
     if(e.key==='Escape'){
       if(panel)back();else if(mode!=='done')show('pause');
     }

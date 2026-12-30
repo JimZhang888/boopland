@@ -97,7 +97,7 @@ const Press=(()=>{
       !valid(p.angle,free?-180:-18,free?180:18)||!valid(p.scale,35,180)||!Array.isArray(p.cuts)||p.cuts.length>maxCuts)return;
     if(!free&&(p.src!==src||p.id!==id||p.flip||p.scale!==100||p.cuts.length))return;
     for(const c of p.cuts){
-      if(!c||!['pen','cut'].includes(c.tool)||![3,7,14].includes(c.width)||!Array.isArray(c.points)||
+      if(!c||(c.reflect!==undefined&&!valid(c.reflect,0,3))||!['pen','cut'].includes(c.tool)||![3,7,14].includes(c.width)||!Array.isArray(c.points)||
         !valid(c.points.length,1,280)||!c.points.every(a=>Array.isArray(a)&&a.length===2&&a.every(n=>valid(n,0,280))))return;
     }
     return p;

@@ -1,6 +1,8 @@
 (() => {
 const languages = ['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
 const rows = {
+relay:'半拍磁轨|Half-beat rails|半拍レール|반 박자 레일|Rails à contretemps|Halbtakt-Schienen|Raíles a destiempo|Trilhos de meio tempo|Đường ray nửa nhịp|Yarım vuruş|Rel setengah ketukan|半拍磁軌|Рельсы с задержкой|Binari in levare',
+delay:'过半拍才换极，预览中的金钟标出换极位置。|Poles flip halfway. Preview marks the switch with a gold clock.|半拍後に反転。予測の金時計が切替地点。|반 박자 뒤 바뀌어요. 미리보기 금시계가 전환점이에요.|Les pôles changent à mi-temps, à la montre dorée dans l’aperçu.|Umschalten nach halbem Takt. Die goldene Uhr zeigt die Stelle.|Cambio a medio pulso. El reloj dorado marca dónde en la vista previa.|Os polos mudam no meio da batida. A prévia marca onde com um relógio.|Đổi cực sau nửa nhịp. Đồng hồ vàng đánh dấu điểm đổi.|Kutuplar yarım vuruş sonra değişir. Önizlemede altın saate bak.|Kutub berganti setelah setengah ketukan. Lihat jam emas di pratinjau.|過半拍才換極，預覽中的金鐘標出換極位置。|Смена полюсов через полтакта. В прогнозе её отмечают золотые часы.|Cambio a metà battito. L’orologio dorato indica dove nell’anteprima.',
 title:'磁铁总动员|Magnet Bots|マグネット大作戦|자석 대작전|Robots aimantés|Magnetroboter|Robots magnéticos|Robôs magnéticos|Biệt đội nam châm|Mıknatıs takımı|Pasukan Magnet|磁鐵總動員|Команда магнитов|Squadra di calamite',
 help:'怎么玩|How to play|遊び方|게임 방법|Comment jouer|Spielanleitung|Cómo jugar|Como jogar|Cách chơi|Nasıl oynanır|Cara bermain|怎麼玩|Как играть|Come si gioca',
 pause:'暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausar|Tạm dừng|Duraklat|Jeda|暫停|Пауза|Pausa',

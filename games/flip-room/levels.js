@@ -28,6 +28,22 @@
     {size:433,start:[122,222,320],fish:[12,321],rugs:[122],yarn:[2],rails:{1:2},water:[322],par:11},
     {size:434,start:[121,322,23],fish:[0,311],rugs:[121],yarn:[2],rails:{1:2},water:[12],par:12}
   ];
+  // A separate challenge set reuses the base rooms' walls and pieces.
+  // Each entry gives the original room, catch position, new fish and par.
+  rooms.magnetic = [
+    [0,121,[301],3],
+    [1,21,[220],4],
+    [3,222,[212],4],
+    [15,231,[233],4],
+    [13,323,[322],5],
+    [4,0,[101,10],6],
+    [5,0,[21,10],7],
+    [6,0,[310,100],8],
+    [7,2,[210,0],8],
+    [13,323,[313,2],9],
+    [9,101,[220,11],10],
+    [12,331,[301,10],12]
+  ].map(([base,cell,fish,par])=>({...rooms[base],magnets:[cell],fish,par}));
   if(typeof module!=='undefined'&&module.exports) module.exports=rooms;
   else root.FlipLevels=rooms;
 })(globalThis);

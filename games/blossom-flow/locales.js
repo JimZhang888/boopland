@@ -119,5 +119,13 @@
   "ru": ["Первые цветы","Извилистые клумбы","Луговое плетение","Сад у камней","Лесная излучина","Сад в цвету"],
   "it": ["I primi fiori","Aiuole sinuose","Intrecci nel prato","Giardino tra i sassi","Ansa nel bosco","Giardino in fiore"]};
  const messages={};for(const [lang,row] of Object.entries(rows)){if(row.length!==keys.length)throw Error('Locale length '+lang+' '+row.length+'/'+keys.length);messages[lang]=Object.fromEntries(keys.map((key,i)=>[key,row[i]]));books[lang].forEach((v,i)=>messages[lang]['book'+i]=v);}
+ const extradet = {
+   detour: "从溪流中段绕到下游虚线，松手接回尾段|Drag from midstream to the dotted line to keep the tail|途中から迂回し下流の点線に戻すと先を残せるよ|중간부터 돌아 점선에 닿으면 뒷길을 이어요|Détournez le cours puis rejoignez les pointillés|Aus der Mitte zur Punktlinie ziehen, um das Ende zu behalten|Desvía desde el centro y vuelve al tramo punteado|Desvie do meio e volte ao trecho pontilhado|Vẽ vòng từ giữa về nét đứt để giữ đoạn cuối|Ortadan sapıp noktalı çizgiye dön, sonu koru|Belok dari tengah lalu sambung ke garis putus|從溪流中段繞到下游虛線，放手接回尾段|Отведите ручей от середины и верните к пунктиру|Devia dal centro e torna sulla linea tratteggiata",
+   rejoin: "松手接回溪尾|Release to reconnect|離して再接続|놓아서 다시 연결|Relâchez pour relier|Zum Verbinden loslassen|Suelta para reconectar|Solte para reconectar|Thả để nối lại|Birleştirmek için bırak|Lepas untuk menyambung|放手接回溪尾|Отпустите, чтобы соединить|Rilascia per ricollegare",
+ };
+ for(const [key,line] of Object.entries(extradet)){
+   const values=line.split('|');
+   ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{messages[lang][key]=values[i]});
+ }
  window.BlossomLocales=messages;BooplandI18n.register('blossom',messages);
 })();

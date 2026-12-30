@@ -40,6 +40,8 @@ footer{text-align:center}
 #go>*{pointer-events:none}
 .green{background:#537656;border-color:#405d44;color:#fffced;box-shadow:inset 0 0 0 3px #f6f7cf24,0 3px #34452d30}
 .green:hover{background:#45684c}
+#go.brake{background:#396e88;border-color:#2f5c71}
+#go.brake svg{transform:rotate(180deg)}
 #go.fast{background:#af5d35;border-color:#935538}
 [hidden]{display:none!important}
 #veil{position:fixed;z-index:3;inset:var(--top,76px) 0 0;background:#efe7d5a8;display:flex;justify-content:center;align-items:center;padding:6px 10px max(9px,env(safe-area-inset-bottom));backdrop-filter:blur(3px)}

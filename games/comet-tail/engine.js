@@ -110,7 +110,32 @@
     }
     return points;
   }
+  const REACH=114;
+  function incoming(s){
+    if(!s.charged || s.dead || s.won)return null;
+    let closest=REACH,body=null;
+    for(const b of s.balls){
+      const d=dist(s.bunny,b);
+      if(!b.live||d>closest||d<=HIT)continue;
+      if((s.bunny.x-b.x)*b.dx+(s.bunny.y-b.y)*b.dy<=0)continue;
+      closest=d;body=b;
+    }
+    return body;
+  }
+  // Deflect only the nearest inbound star. Reflect its heading about
+  // the tangent to the rabbit's ring so the player's position matters.
+  function deflect(s){
+    const b=incoming(s);
+    if(!b)return false;
+    const d=dist(s.bunny,b);
+    reflect(b,{nx:(b.x-s.bunny.x)/d,ny:(b.y-s.bunny.y)/d});
+    b.path.push({...point(b),t:s.t});
+    if(b.path.length>14)b.path.shift();
+    s.charged=false;s.parry={...point(b),t:s.t};
+    return true;
+  }
   function launch(s,dx,dy,emit) {
+    s.charged=true;
     const p=s.stars.shift();
     s.count++;
     const b={...p,id:s.count,dx:dx*s.speed/RUN,dy:dy*s.speed/RUN,born:s.t,live:false,
@@ -181,5 +206,5 @@
       if(s.track.length>64)s.track.shift();
     }
   }
-  window.CometEngine={W,H,R,STEP,RUN,HIT,PICK,SAFE,clamp,dist,railDist,contact,step,start,impact,project};
+  window.CometEngine={W,H,R,REACH,incoming,deflect,STEP,RUN,HIT,PICK,SAFE,clamp,dist,railDist,contact,step,start,impact,project};
 })();

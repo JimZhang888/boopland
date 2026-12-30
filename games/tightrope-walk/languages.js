@@ -1,4 +1,5 @@
-BooplandI18n.register('tightrope', {
+{
+const lexicon = {
   "zh-CN": {
     "title": "一根钢丝",
     "help": "玩法",
@@ -1287,4 +1288,15 @@ BooplandI18n.register('tightrope', {
     "tour": "Sfida",
     "practiceAgain": "Allenati ancora"
   }
-});
+};
+  const extrapla = {
+    plantHint: "按住画面蓄步，松开快走（空格）|Hold scene or Space, release to dash|画面か空白キーを押し、離して速足|화면이나 스페이스를 꾹 눌렀다 떼면 질주|Maintiens la scène ou espace, relâche pour filer|Bild oder Leertaste halten, loslassen zum Sprint|Mantén la escena o espacio y suelta para correr|Segure a cena ou espaço e solte para correr|Giữ cảnh hoặc phím cách, thả để chạy|Ekrana veya boşluğa basılı tut, bırak ve koş|Tahan layar atau spasi, lepas untuk lari|按住畫面蓄步，鬆開快走（空格）|Зажми поле или пробел, отпусти для рывка|Tieni la scena o spazio e rilascia per correre",
+    stride: "快步中，留意侧风！|Dashing! Watch the wind|早足中、横風注意！|질주 중, 바람 조심!|Au pas de course, gare au vent !|Sprint! Vorsicht bei Seitenwind|¡Corriendo! Cuidado con el viento|Correndo! Cuidado com o vento|Chạy nhanh! Coi chừng gió|Hızlı adım! Rüzgâra dikkat|Lari! Awas angin|快步中，留意側風！|Рывок! Следи за ветром|Scatto! Occhio al vento",
+  };
+  for(const [key,line] of Object.entries(extrapla)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{lexicon[lang][key]=values[i]});
+  }
+for (const text of Object.values(lexicon)) text.rules+='\n'+text.plantHint;
+BooplandI18n.register('tightrope', lexicon);
+}

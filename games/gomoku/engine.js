@@ -40,7 +40,7 @@
     game.moves.push({ index, player });
     game.line = winningLine(game.board, index);
     game.winner = game.line.length ? player : 0;
-    game.over = !!game.winner || game.moves.length === SIZE * SIZE;
+    game.over = !!game.winner || game.moves.length + (game.initial || 0) === SIZE * SIZE;
     game.turn = 3 - player;
     return true;
   }
@@ -58,6 +58,28 @@
     game.line = [];
     game.over = false;
     return true;
+  }
+
+  // A variation owns its position. Its move list begins *after* the live position.
+  function variation(position) {
+    if (position.over) return null;
+    return { ...createGame(), board: position.board.slice(), turn: position.turn,
+      initial: position.moves.length };
+  }
+
+  function winPoints(position) {
+    const board = position.board.slice(), result = new Map();
+    if (position.over) return result;
+    for (const index of candidates(board)) {
+      let mask = 0;
+      for (const side of [1, 2]) {
+        board[index] = side;
+        if (winningLine(board, index).length) mask |= side;
+      }
+      board[index] = 0;
+      if (mask) result.set(index, mask);
+    }
+    return result;
   }
 
   function candidates(board) {
@@ -208,5 +230,5 @@
     return signal?.aborted ? null : bestIndex;
   }
 
-  return Object.freeze({ SIZE, createGame, play, undoTurn, winningLine, chooseMove });
+  return Object.freeze({ SIZE, createGame, play, undoTurn, winningLine, chooseMove, variation, winPoints });
 });

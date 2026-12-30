@@ -123,7 +123,8 @@
     par=target(i);
     history=[];
     for(const move of data.log) {
-      const next=Array.isArray(move) && move.length===2 && move.every(Number.isSafeInteger) && Sort.move(state,...move);
+      const next=Array.isArray(move)&&move.every(Number.isSafeInteger)&&
+        (move.length===2?Sort.move(state,...move):move.length===3&&move[2]===1&&Sort.exchange(state,move[0],move[1]));
       if(!next || done()) break;
       history.push(state);
       state=next;
@@ -138,9 +139,11 @@
   function setRoute() {
     route = Sort.solve(state);
     if(!route && !history.length) route=Sort.solve(state,10000);
+    if(!route)route=Sort.recovery(state);
   }
   function baseMessage() {
     if (done()) return t('win');
+    if(picked!=null&&$('.trade'))return t('trade');
     if (!route) return t('stuck');
     if (hint && (history.length || data.level)) return t('hintMove');
     if (picked!=null) return t('place');
@@ -216,6 +219,9 @@
       el.classList.toggle('suggest',pos===hint?.[0]);
       el.classList.toggle('target',pos===hint?.[1]);
       el.classList.toggle('ready',picked!=null && Math.floor(pos/3)!==Math.floor(picked/3) && Sort.at(state,pos)==='.');
+      const trade=picked!=null&&!!Sort.exchange(state,picked,pos);
+      el.classList.toggle('trade',trade);
+      el.title=trade?t('trade'):'';
       el.setAttribute('aria-pressed',String(pos===picked));
     }
     guide();
@@ -267,10 +273,11 @@
       {transform:`translate(${badge.x+badge.width/2-x-unit/2}px,${badge.y+badge.height/2-y-unit/2}px) scale(.44)`}],600);
   }
   function attempt(a,b) {
-    const next=Sort.move(state,a,b);
+    const trade=Sort.exchange(state,a,b);
+    const next=trade||Sort.move(state,a,b);
     if(!next) {message('full');sound([188]);return false;}
     const old=state;
-    history.push(old);data.log.push([a,b]);
+    history.push(old);data.log.push(trade?[a,b,1]:[a,b]);
     state=next;
     if(route && route[0]?.[0]===a && route[0][1]===b) route=route.slice(1);
     else setRoute();
@@ -280,6 +287,7 @@
       winTimer=setTimeout(()=>{if(!dialog.open) open('win');sound([523,659,784,1047]);},reduced.matches?90:660);
     }
     save();draw();pop(b,old,Sort.at(old,a));
+    if(trade&&state.packed-old.packed===2)pop(a,old,Sort.at(old,b));
     sound(old.packed===state.packed?[455,553]:[659,830,988]);
     return true;
   }
@@ -291,6 +299,7 @@
   }
   function tap(pos) {
     if(done()) return;
+    if(picked!=null&&Sort.exchange(state,picked,pos))return attempt(picked,pos);
     if(Sort.at(state,pos)==='.') {
       if(picked!=null) attempt(picked,pos);
       else message('space');
@@ -307,7 +316,9 @@
     $('.over')?.classList.remove('over');
   }
   function landing(x,y) {
-    const el=document.elementFromPoint(x,y)?.closest('.shelf');
+    const hit=document.elementFromPoint(x,y);
+    if(hit?.closest('.trade'))return hit.closest('.trade');
+    const el=hit?.closest('.shelf');
     if(!el || el.classList.contains('locked')) return;
     const i=+el.dataset.index;
     if(i===Math.floor(pointer.from/3)) return;
@@ -410,7 +421,7 @@
       ).join('')+'<p>'+t(lock>state.packed?'lock':'back',{n:lock-state.packed})+'</p>'+action('ok','ok');
     } else if(which==='help') {
       html=title('help')+'<div class="sample">'+Art('A').repeat(3)+icon('back')+Art('box')+'</div><ul class="rules">'+
-        ['drag','space','back','tray','seals','free','starRule'].map(k=>'<li>'+t(k,{n:1})+'</li>').join('')+'</ul>'+action('ok','ok');
+        ['drag','space','trade','back','tray','seals','free','starRule'].map(k=>'<li>'+t(k,{n:1})+'</li>').join('')+'</ul>'+action('ok','ok');
     } else if(which==='levels') {
       const f=frontier(), types=[...new Set(Levels.slice(0,f+1).join('').replace(/[^A-Z]/g,''))].sort();
       html=title('levels')+'<div class="pages">';

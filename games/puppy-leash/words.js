@@ -1,5 +1,6 @@
 BooplandI18n.register('puppy-leash', {
   "zh-CN": {
+    "plot": "点地排路线，点小狗清除。也可拖动",
     "threeStars": "不用脚印，路程小于 {n}，余绳至少 {m}。",
     "left": "余绳",
     "statusPrimary": "铃铛",
@@ -46,6 +47,7 @@ BooplandI18n.register('puppy-leash', {
     "rules": "绳子变短，铃也要碰得更准。路径越短得分越高。"
   },
   "en": {
+    "plot": "Tap waypoints or drag. Tap the pup to clear.",
     "threeStars": "No hints. Travel under {n} and leave at least {m} of rope.",
     "left": "Rope left",
     "statusPrimary": "Bells",
@@ -92,6 +94,7 @@ BooplandI18n.register('puppy-leash', {
     "rules": "Less rope and smaller targets. Shorter walks score higher."
   },
   "ja": {
+    "plot": "タップで道順を指定。犬をタップで消去。ドラッグも可",
     "threeStars": "ヒントなしで道のりは{n}未満、残りのロープは{m}以上。",
     "left": "残りのロープ",
     "statusPrimary": "鈴",
@@ -138,6 +141,7 @@ BooplandI18n.register('puppy-leash', {
     "rules": "リードも当たり幅も短いよ。短い道ほど高得点。"
   },
   "ko": {
+    "plot": "길을 찍고 강아지를 탭해 지워요. 드래그도 가능",
     "threeStars": "힌트 없이 이동 거리 {n} 미만, 남은 줄 {m} 이상.",
     "left": "남은 줄",
     "statusPrimary": "방울",
@@ -184,6 +188,7 @@ BooplandI18n.register('puppy-leash', {
     "rules": "줄도 짧고 방울 범위도 좁아요. 짧게 걸으면 고득점."
   },
   "fr": {
+    "plot": "Touchez pour tracer, le chiot pour effacer. Glisser marche aussi.",
     "threeStars": "Sans indice, parcours moins de {n} et garde au moins {m} de laisse.",
     "left": "Laisse restante",
     "statusPrimary": "Cloches",
@@ -230,6 +235,7 @@ BooplandI18n.register('puppy-leash', {
     "rules": "Moins de corde et cibles étroites. Trajet court, meilleur score."
   },
   "de": {
+    "plot": "Tippe Wegpunkte, zum Löschen den Hund. Oder ziehe.",
     "threeStars": "Ohne Tipp, Weg unter {n}, Restleine mindestens {m}.",
     "left": "Restleine",
     "statusPrimary": "Glöckchen",
@@ -276,6 +282,7 @@ BooplandI18n.register('puppy-leash', {
     "rules": "Weniger Leine und kleinere Ziele. Kurze Wege geben mehr Punkte."
   },
   "es": {
+    "plot": "Toca para trazar y al perro para borrar. O arrastra.",
     "threeStars": "Sin pistas, recorre menos de {n} y deja al menos {m} de correa.",
     "left": "Correa libre",
     "statusPrimary": "Campanas",
@@ -322,6 +329,7 @@ BooplandI18n.register('puppy-leash', {
     "rules": "Menos cuerda y objetivos pequeños. Caminar menos da más puntos."
   },
   "pt-BR": {
+    "plot": "Toque para traçar e no cão para apagar. Ou arraste.",
     "threeStars": "Sem dicas, percorra menos de {n} e deixe ao menos {m} de guia.",
     "left": "Guia restante",
     "statusPrimary": "Sinos",
@@ -368,6 +376,7 @@ BooplandI18n.register('puppy-leash', {
     "rules": "Menos corda e alvos menores. Caminhos curtos dão mais pontos."
   },
   "vi": {
+    "plot": "Chạm để vẽ đường, chạm chó để xóa. Hoặc kéo.",
     "threeStars": "Không dùng gợi ý, đi dưới {n} và để dư ít nhất {m} dây.",
     "left": "Dây còn lại",
     "statusPrimary": "Chuông",
@@ -414,6 +423,7 @@ BooplandI18n.register('puppy-leash', {
     "rules": "Dây ngắn hơn và phải chạm chuông chính xác hơn. Đường càng ngắn, điểm càng cao."
   },
   "tr": {
+    "plot": "Yol için yere, silmek için köpeğe dokun ya da sürükle.",
     "threeStars": "İpucu kullanma. {n} birimden az yürü, en az {m} ip bırak.",
     "left": "Kalan ip",
     "statusPrimary": "Çanlar",
@@ -460,6 +470,7 @@ BooplandI18n.register('puppy-leash', {
     "rules": "İp daha kısa. Çanlara daha isabetli dokunmalısın. Yol ne kadar kısaysa puanın o kadar yüksek olur."
   },
   "id": {
+    "plot": "Ketuk rute, ketuk anjing untuk hapus. Bisa juga seret.",
     "threeStars": "Tanpa petunjuk. Tempuh kurang dari {n} dan sisakan minimal {m} tali.",
     "left": "Sisa tali",
     "statusPrimary": "Lonceng",
@@ -506,6 +517,7 @@ BooplandI18n.register('puppy-leash', {
     "rules": "Talinya lebih pendek dan harus lebih tepat mengenai lonceng. Makin pendek rutenya, makin tinggi skornya."
   },
   "zh-TW": {
+    "plot": "點地排路線，點小狗清除。也可拖曳",
     "threeStars": "不用腳印，路程小於 {n}，餘繩至少 {m}。",
     "left": "餘繩",
     "statusPrimary": "鈴鐺",
@@ -552,6 +564,7 @@ BooplandI18n.register('puppy-leash', {
     "rules": "繩子變短，鈴也要碰得更準。路徑越短得分越高。"
   },
   "ru": {
+    "plot": "Наметь путь, коснись пса для сброса. Можно тянуть.",
     "threeStars": "Без подсказок. Пройди меньше {n} и оставь хотя бы {m} поводка.",
     "left": "Остаток поводка",
     "statusPrimary": "Колокольчики",
@@ -598,6 +611,7 @@ BooplandI18n.register('puppy-leash', {
     "rules": "Поводок короче, а задевать колокольчики нужно точнее. Чем короче маршрут, тем больше очков."
   },
   "it": {
+    "plot": "Tocca il percorso e il cane per cancellare. O trascina.",
     "threeStars": "Niente aiuti. Percorri meno di {n} e lascia almeno {m} di guinzaglio.",
     "left": "Guinzaglio rimasto",
     "statusPrimary": "Campane",

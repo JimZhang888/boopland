@@ -86,5 +86,13 @@
     if(keys.length!==values.length)throw Error(lang);
     messages[lang]=Object.fromEntries(keys.map((key,i)=>[key,values[i]]));
   }
+  const extrahov = {
+    hover: "按住可悬停|Hold to hover|長押しで浮く|길게 눌러 체공|Maintenir pour planer|Halten zum Schweben|Mantén para flotar|Segure para pairar|Giữ để lơ lửng|Basılı tut ve süzül|Tahan untuk melayang|按住可懸停|Удерживай для парения|Tieni per planare",
+    float: "长按翻转可在中线悬停，松开继续。落地才恢复，适合抢空中包裹或穿门。|Hold a flip to hover at mid-height. Release to continue. Recharge on landing to catch parcels or clear gates.|長押しで中央に浮き、離すと続行。着地で回復。空中の荷物やゲートを狙おう。|길게 누르면 중앙에 떠요. 떼면 계속 이동하고 착지 시 충전돼요. 공중 짐과 문을 노려요.|Maintenez pour planer au centre. Relâchez pour continuer. Se recharge à l’atterrissage pour les colis et les portes.|Halten zum Schweben in der Mitte. Loslassen zum Weiterflug. Landen lädt für Pakete und Tore auf.|Mantén para flotar en el centro y suelta para seguir. Aterriza para recargar y pasar puertas o recoger paquetes.|Segure para pairar no meio, solte para seguir. Pouse para recarregar e alcançar portões e caixas.|Giữ để lơ lửng ở giữa và thả để đi tiếp. Chạm đất để nạp lại khi cần qua cổng hay lấy kiện.|Ortada süzülmek için basılı tut, devam için bırak. Paket ve geçitler için yere inerek doldur.|Tahan untuk melayang di tengah dan lepas untuk lanjut. Mendarat untuk mengisi ulang bagi paket dan gerbang.|長按翻轉可在中線懸停，鬆開繼續。落地才恢復，適合搶空中包裹或穿門。|Удерживай для парения в центре, отпусти для продолжения. Касание дорожки вернёт заряд для ворот и посылок.|Tieni premuto per planare al centro, rilascia per ripartire. Atterra per ricaricare e raggiungere pacchi e varchi.",
+  };
+  for(const [key,line] of Object.entries(extrahov)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{messages[lang][key]=values[i]});
+  }
   BooplandI18n.register('ceiling-run',messages);
 })();

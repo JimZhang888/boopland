@@ -66,7 +66,7 @@ const RopeWalk = (() => {
     const r=kind==='endless'?endless(stage):routes[stage];
     return {stage,kind,route:r,angle:0,velocity:0,weight:0,distance:0,time:0,
       windTime:0,loss:0,status:'walking',energy,brace:0,spent:false,
-      trick:0,cool:0,tricks:0,hits:0,chain:0,bonus:0,passed:0,marks:[],
+      plant:0,stride:0,trick:0,cool:0,tricks:0,hits:0,chain:0,bonus:0,passed:0,marks:[],
       bounce:0,pole:0,notice:'',until:0,gain:0,peak:0};
   }
   function weather(s) {
@@ -88,7 +88,7 @@ const RopeWalk = (() => {
     s.notice=notice;s.gain=gain;s.until=s.time+1.25;
   }
   function stunt(s) {
-    if(s.status!=='walking'||s.cool>0||s.trick>0) return;
+    if(s.status!=='walking'||s.cool>0||s.trick>0||s.stride||s.plant) return;
     if(s.distance<safeLength) return tell(s,'after');
     if(s.energy<30) return tell(s,'tired');
     if(Math.abs(s.angle)>12) return tell(s,'level');
@@ -112,31 +112,41 @@ const RopeWalk = (() => {
       tell(s,m.side?'miss':'swing');
     }
   }
-  function step(s,input,brace=false) {
+  function step(s,input,brace=false,plant=false) {
     if(s.status!=='walking')return;
     const wind=weather(s),safe=wind.phase==='safe',wet=wind.rain&&wind.phase==='gust';
-    if(!brace&&s.energy>=18) s.spent=false;
+    if(!brace&&!plant&&s.energy>=18) s.spent=false;
+    // Planting stops progress, not the wind. It costs stamina, then gives
+    // longer strides with less margin for lateral gusts. Crouch cancels it.
+    if(brace){s.stride=0;s.plant=0;}
+    s.stride=Math.max(0,s.stride-dt);
+    const planting=plant&&!brace&&!s.spent&&!s.trick&&!s.stride;
+    if(planting)s.plant=Math.min(1.2,s.plant+dt);
+    else if(s.plant){
+      if(!s.spent&&s.plant>=.18)s.stride=s.plant*1.5;
+      s.plant=0;
+    }
     const low=brace&&!s.spent&&s.trick<=0;
     s.brace+=((low?1:0)-s.brace)*dt*12;
     s.weight+=(clamp(input,-1,1)-s.weight)*(1-Math.exp(-7*dt));
     const effort=Math.abs(s.weight);
     const regen=Math.abs(s.angle)<12?9:3;
-    const energyRate=low?-23:s.trick?0:regen-(regen+5)*effort;
+    const energyRate=planting?-15:low?-23:s.trick||s.stride?0:regen-(regen+5)*effort;
     s.energy=clamp(s.energy+dt*energyRate,0,100);
-    if(low&&s.energy===0){s.spent=true;tell(s,'tired');}
+    if((low||planting)&&s.energy===0){s.spent=true;tell(s,'tired');}
     const wobble=Math.sin(s.time*2.45+s.stage)*2.8+Math.sin(s.time*4.8)*1.5;
     const restoring=safe?-4.1*s.angle:-.43*s.angle+
       Math.sign(s.angle)*Math.max(0,Math.abs(s.angle)-16)*1.43;
     const resistance=(safe?3.4:wet?1.03:1.48)+2*s.brace;
     const control=(safe?31:66)*(.74+.26*Math.min(1,s.energy/18));
-    s.velocity+=(s.weight*control+wind.force*(1-.71*s.brace+(s.trick?.3:0))
+    s.velocity+=(s.weight*control+wind.force*(1-.71*s.brace+(s.trick?.3:s.stride?.35:0))
       +wobble+restoring-s.angle*s.brace*1.35-s.velocity*resistance)*dt;
     s.angle+=s.velocity*dt;
     s.peak=Math.max(s.peak,Math.abs(s.angle));
     s.pole+=(-.65*s.angle-15*s.weight-0.33*s.velocity-s.pole)*dt*9;
     s.bounce=Math.max(0,s.bounce-1.6*dt);
     const tilt=Math.min(1,Math.abs(s.angle)/limit);
-    const speed=s.route.speed*(1-.60*tilt-.09*effort)*(1-.42*s.brace)*(s.trick?1.15:1);
+    const speed=planting?0:s.route.speed*(1-.60*tilt-.09*effort)*(1-.42*s.brace)*(s.trick?1.15:s.stride?1.92:1);
     s.time+=dt;s.loss+=tilt*dt;
     if(!safe)s.windTime+=dt;
     s.distance=Math.min(s.route.length,s.distance+speed*dt);

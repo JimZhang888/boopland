@@ -363,6 +363,8 @@ kbd { position: absolute; top: 7px; left: 8px; color: var(--muted); font: 12px/1
 .recipe-steps .brewing::before { content: "…"; background: #f3dbab }
 #job { font-size: 14px; color: #84532c; padding-top: 8px; border-top: 1px dashed #c9bba3 }
 .extraction { display: grid; align-items: center; grid-template-columns: 21% 1fr 28%; grid-column: 1/-1; gap: 16px; padding: 8px 6px; font-size: 14px }
+#add-espresso { touch-action:none; user-select:none }
+#add-espresso.running { cursor:ew-resize }
 .meter-heading { display: flex; gap: 6px; align-items: center; justify-content: space-between }
 #extraction-value { color: var(--green); min-width: 5ch; text-align: right }
 .meter { position: relative; height: 18px; border-radius: 22px; background: #e4d5bb; box-shadow: inset 0 1px 3px #56381926; border: 1px solid #bba889 }

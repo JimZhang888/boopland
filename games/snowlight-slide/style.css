@@ -209,6 +209,8 @@ button.primary:enabled:hover, .chapter-tabs .active:enabled:hover { background-c
 .level-grid .current { border: 2px solid #628273; background-color: #e5eddf }
 .level-grid small { font: 13px "Segoe UI",sans-serif; letter-spacing: 2px; color: #ad6c25 }
 .journey-top { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+#ordered {width:100%;min-height:44px;color:#355973;border:1px dashed #5991a2;background:#eef5f3;font-size:14px}
+#ordered[aria-pressed=true] {color:#fff;background:#385f70}
 #daily { background-color: #ffefcc; font-size: 13px }
 .filter-label { display: flex; gap: 8px; align-items: center }
 .filter-label input { width: 18px; height: 18px; accent-color: var(--sage) }

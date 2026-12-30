@@ -27,7 +27,7 @@ h1:lang(zh){letter-spacing:.13em}
 #surface{position:relative}
 #game{width:100%;height:100%;display:block}
 #ends{position:absolute;inset:0;pointer-events:none}
-#ends button{position:absolute;pointer-events:auto;border-radius:50%;transform:translate(-50%,-50%);touch-action:manipulation}
+#ends button{position:absolute;pointer-events:auto;border-radius:50%;transform:translate(-50%,-50%);touch-action:none}
 .info{text-align:center;align-self:end}
 #level{font-size:clamp(20px,2vw,25px);color:var(--leaf);line-height:1.25}
 #message{display:grid;place-content:center;min-height:3em;font-size:16px;line-height:1.45;text-wrap:balance;margin-top:8px}

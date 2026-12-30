@@ -93,9 +93,11 @@
     let msg='',bad=false;
     if(complete()&&!anim) msg='finished';
     else if(anim?.match) msg='working';
-    else if(board.solve(state)===null) {msg='blocked';bad=true}
+    else if(board.plan(state)===null) {msg='blocked';bad=true}
     else if(announce && until>clock) msg=announce;
+    else if(thread||Array.isArray(hint)) msg='zip';
     else if(hint>=0) msg='tip';
+    else if(board.pairs(state).length&&state.balls.length!==1) msg='zip';
     else if(state.balls.length===2) msg='full';
     else if(state.balls.length===1 && board.available(state).some(e=>board.pieces[e.id].color===state.balls[0])) msg='pair';
     else msg='start';
@@ -107,7 +109,7 @@
   function refresh() {
     $('level').textContent=t('level',{n:board.level+1,name:name('shapes',board.kind)});
     $('gift').textContent=giftName();
-    const action=complete()&&!anim?'next':board.solve(state)===null?'rescue':'hint';
+    const action=complete()&&!anim?'next':board.plan(state)===null?'rescue':'hint';
     $('hint').lastElementChild.textContent=t(action);
     label($('hint'),t(action));
     $('hint').setAttribute('data-action',action);
@@ -136,7 +138,31 @@
       if(!b) {
         b=document.createElement('button');
         b.type='button';
-        b.onclick=event=>{focusId=event.detail===0?e.id:undefined;pull(e.id)};
+        b.onpointerdown=event=>{
+          if(event.isPrimary&&event.button===0&&!dialog.open){
+            b.setPointerCapture(event.pointerId);
+            thread={id:e.id,pointer:event.pointerId,x:event.clientX,y:event.clientY};
+          }
+        };
+        b.onpointermove=trace;
+        b.onpointerup=event=>{
+          if(thread?.pointer!==event.pointerId)return;
+          trace(event);
+          const drop=thread;
+          thread=null;message();wake();
+          if(drop.pair)stitch(drop.pair);
+          else if(!drop.tip)pull(e.id);
+        };
+        b.onpointercancel=b.onlostpointercapture=event=>{
+          if(thread?.pointer===event.pointerId){thread=null;message();wake()}
+        };
+        b.onkeydown=event=>{
+          if(event.key==='Enter'&&event.shiftKey){
+            event.preventDefault();
+            if(!event.repeat)stitch(board.pairs(state).find(p=>p.includes(e.id)));
+          }
+        };
+        b.onclick=event=>{if(event.detail===0){focusId=e.id;pull(e.id)}};
         buttons.set(e.id,b);$('ends').append(b);
       }
       if ($('ends').children[n]!==b) $('ends').insertBefore(b,$('ends').children[n]||null);
@@ -149,7 +175,7 @@
   function prepare(){
     board=puzzle(data.level);state=board.play(data.log);cloth=tailor(board);
     art=WoolGifts.picture(board.kind,state.knit,board.total);
-    anim=null;queue=null;hint=-1;announce='';bumper=-1;
+    thread=null;anim=null;queue=null;hint=-1;announce='';bumper=-1;
     if(complete())record(data,state,board);
     refresh();
     if(complete())open('win');
@@ -174,6 +200,31 @@
     updateEnds();paint();
   }
 
+  let thread=null;
+  function trace(event){
+    if(thread?.pointer!==event.pointerId||anim)return;
+    if(!thread.tip&&Math.hypot(event.clientX-thread.x,event.clientY-thread.y)<9)return;
+    const r=$('surface').getBoundingClientRect();
+    const x=(event.clientX-r.left)*440/r.width,y=(event.clientY-r.top)*(460+slack)/r.height;
+    thread.tip={x,y};
+    thread.pair=board.pairs(state).find(pair=>{
+      if(!pair.includes(thread.id))return false;
+      const to=buttons.get(pair.find(id=>id!==thread.id))?.getBoundingClientRect();
+      return to&&Math.hypot(event.clientX-to.left-to.width/2,event.clientY-to.top-to.height/2)<to.width*.62;
+    });
+    message();wake();
+  }
+  function stitch(pair){
+    if(!pair||anim||complete()||dialog.open||!board.legal(state,pair))return;
+    const ends=cloth.tails(state.mask).filter(e=>pair.includes(e.id));
+    anim={...ends[0],prev:state,start:clock,duration:reduce()?90:520,slot:-1,match:true,tick:0,ends};
+    data.log.push(pair);
+    state=board.take(state,pair);
+    record(data,state,board);persist();
+    art=WoolGifts.picture(board.kind,state.knit,board.total);
+    hint=-1;announce='';sound(.24,.095,2400);
+    refresh();
+  }
   function pull(id) {
     if(dialog.open||complete())return;
     if(anim) {
@@ -219,11 +270,11 @@
   }
   function back(solve) {
     if(!data.log.length||complete())return;
-    anim=null;queue=null;announce='';
+    thread=null;anim=null;queue=null;announce='';
     do {
       data.log.pop();state=board.play(data.log);
-    } while(solve && board.solve(state)===null && data.log.length);
-    hint=solve?board.solve(state):-1;
+    } while(solve && board.plan(state)===null && data.log.length);
+    hint=solve?board.plan(state):-1;
     data.helped=true;persist();
     art=WoolGifts.picture(board.kind,state.knit,board.total);
     refresh();sound(.14,.08);
@@ -233,7 +284,7 @@
     settle(false);
     if(dialog.open)return;
     if(complete()) {go(data.furthest);return}
-    const id=board.solve(state);
+    const id=board.plan(state);
     if(id===null) return back(true);
     hint=id;announce='';data.helped=true;persist();message();wake();
   };
@@ -292,21 +343,36 @@
       c.drawImage(art,39,28+slack*.15,362,281);
       return;
     }
-    const origin=cloth.draw(c,prev.mask,a?{id:a.id,top:a.top,f:wind}:null);
-    const tips=cloth.tails(prev.mask);
+    const origin=cloth.draw(c,a?.ends?state.mask:prev.mask,a&&!a.ends?{id:a.id,top:a.top,f:wind}:null);
+    const tips=cloth.tails(a?.ends?state.mask:prev.mask);
     for(const e of tips) {
       if(e.id===a?.id)continue;
-      const dim=state.balls.length===2&&!state.balls.includes(e.k);
-      const highlight=e.id===hint || e.id===queue || !dim && board.solve(state)!==null && state.balls.includes(e.k) && hint<0;
+      const zip=thread?.tip&&board.pairs(state).some(p=>p.includes(thread.id)&&p.includes(e.id))||
+        Array.isArray(hint)&&hint.includes(e.id);
+      const dim=!zip&&state.balls.length===2&&!state.balls.includes(e.k);
+      const highlight=zip||e.id===hint || e.id===queue || !dim && board.plan(state)!==null && state.balls.includes(e.k) && hint<0;
       loop(c,e,time,highlight,dim,bumper===e.id&&clock<bumpUntil&&!reduce()?Math.sin(clock*.055)*6:0);
     }
-    const x=a?225-107*a.slot:0,y=400+slack;
+    if(thread?.tip){
+      const from=tips.find(e=>e.id===thread.id),to=thread.tip;
+      if(from){
+        cord(c,`M${from.x} ${from.y}Q${(from.x+to.x)/2} ${to.y+22} ${to.x} ${to.y}`,from.k,6);
+        ellipse(c,to.x,to.y,21,21,null,thread.pair?'#447946':'#bc955a',3);
+      }
+    }
+    const x=a?.ends?190:a?225-107*a.slot:0,y=400+slack;
     const hp=pair>0?Math.sin(pair*Math.PI):0;
     const windUp=a&&!a.slot?wind:0;
     const reach=reduce()?0:(prev.balls.length?1:windUp)*(1-(a?.slot===0&&prev.balls.length===1?pair:0));
     cat(c,340-reach*43,389+slack-reach*9,time,origin?clamp(origin.x/350)-1:-.74,hp,1.04,reach);
     for(let i=0;i<2;i++)peg(c,118+i*107,y);
-    if(a&&f<1) {
+    if(a?.ends&&f<1) {
+      for(const end of a.ends){
+        const dx=end.x+(x-end.x)*wind,dy=end.y+(y-79-end.y)*wind;
+        cord(c,`M${dx} ${dy}Q${x} ${dy} ${x} ${y-79}`,a.k,5);
+        ball(c,dx,dy,17,a.k,wind*4);
+      }
+    }else if(a&&f<1) {
       const px=origin?.x??a.x,py=origin?.y??a.y;
       const wobble=reduce()?0:Math.sin(time*19)*15;
       const d=y-py;
@@ -328,16 +394,17 @@
       ball(c,225-107*(i-slide),y-2,34,k,-.22+slide*2);
     }
     if(a) {
+      const top=y-(a.ends?79:0);
       const r=(a.match?33+wind*10:7+Math.sqrt(wind)*27)*(1-pair*pair);
       if(pair>0){
-        if(!reduce() && pair<1) transfer(x,y,a.k,pair);
-        for(let i=0;i<10;i++)local(c,x,y,i*.628,()=>{
+        if(!reduce() && pair<1) transfer(x,top,a.k,pair);
+        for(let i=0;i<10;i++)local(c,x,top,i*.628,()=>{
           icon(c,i%2?1:3,0,29+pair*36,8*hp,i%2?'#e7a443':colors[a.k]);
         });
         WoolGifts.show(mini,art,(state.knit.length-1+pair)/board.total,480,372,pair);
         if(a.tick!==-1){sound(.31,.19,750);a.tick=-1}
       }
-      if(r>.4)ball(c,x,y-2-12*hp,r,a.k,reduce()?0:wind*6.06);
+      if(r>.4)ball(c,x,top-2-12*hp,r,a.k,reduce()?0:wind*6.06);
     }
   }
   function canvas(w,h) {
@@ -379,7 +446,7 @@
       ball(ctx,37,44,28,0,-.25);ball(ctx,129,44,28,0,.15);
       line(ctx,'M177 44h46m-10 -9l10 9l-10 9','#63805b',3.5);
       ctx.drawImage(WoolGifts.picture(0,'0101',4),236,0,113,88);content.append(pic);
-      for(const key of ['one','two','three'])info(t(key));
+      for(const key of ['one','two','zipRule','three'])info(t(key));
       if(!writable)info(t('storage'));
       action(buttons,t('again'),()=>go(data.level));
       action(buttons,t('ok'),close,true);

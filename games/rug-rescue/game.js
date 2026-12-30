@@ -1,3 +1,28 @@
+// Charge by tracing a curve, then spend the lather by distance, not time.
+function rugBrush() {
+  let vx=0,vy=0,turn=0,travel=0,left=0;
+  return (dx,dy)=>{
+    const len=Math.hypot(dx,dy);
+    left=Math.max(0,left-len);
+    if(vx||vy){
+      const a=Math.atan2(vx*dy-vy*dx,vx*dx+vy*dy);
+      if(Math.abs(a)>2.2){turn=0;travel=0}
+      else {
+        if(travel+len>560){turn*=.8;travel*=.8}
+        turn+=a;travel+=len;
+        // Several tiny loops in one spot should not add up to a full sweep.
+        if(Math.abs(turn)>Math.PI*2+.5){turn=travel=0;}
+        else if(Math.abs(turn)>4.55&&travel>125){
+          turn=travel=0;
+          left=430;
+        }
+      }
+    }
+    vx=dx;vy=dy;
+    return left/430;
+  };
+}
+
 (() => {
   'use strict';
   const localProgress = window.BooplandProgress({
@@ -27,7 +52,8 @@
   function restoreRug(r) {
     if(!r || ![0,1,2,3].includes(r.stage) || !Number.isInteger(r.seed) ||
        !Number.isSafeInteger(r.washes) || r.washes<0 || (r.stage===3 && !r.washes))return null;
-    if(!Array.isArray(r.strokes) || !r.strokes.every(s=>s===null || (Array.isArray(s) && s.length===3 &&
+    if(!Array.isArray(r.strokes) || !r.strokes.every(s=>s===null || (Array.isArray(s) &&
+       (s.length===3 || (r.stage===1&&s.length===4&&s[3]>0&&s[3]<=1)) &&
        s.every(Number.isFinite) && Math.abs(s[0])<=600 && Math.abs(s[1])<=600))) {
       // Keep completed washes even when the current brush history is damaged.
       return {stage:r.stage, strokes:[], seed:r.seed, washes:r.washes, percent:0};
@@ -56,6 +82,7 @@
 
   let current, clean, dirt, target, surface, tipSince=0, dirty=true;
   let pointer=null, last=null, lastTouch=-Infinity, lastTime=0, moving=null;
+  let brush=rugBrush();
   let shift=0, releaseTime=0, compare=0, found=false, friendUntil=0;
   let pieces=[], frameID=0, covered=0, reverse=false;
   const squares=60, marked=new Uint8Array(squares*squares);
@@ -81,7 +108,13 @@
     showPercent();
   }
   function showTip(){
-    $('tip').textContent=t(friendUntil>performance.now()?'friend'+index:'tip'+current.stage);
+    const charged=current.stage===1 && pointer!==null && !!moving?.[3];
+    const tip=$('tip');
+    // Preserve the board geometry if the short charge cue replaces a two-line hint.
+    if(charged&&!tip.style.minHeight)tip.style.minHeight=tip.getBoundingClientRect().height+'px';
+    if(!charged)tip.style.removeProperty('min-height');
+    tip.classList.toggle('charged',charged);
+    tip.textContent=t(charged?'wide':friendUntil>performance.now()?'friend'+index:'tip'+current.stage);
   }
   function showPercent(){
     if(meter.value!==current.percent||!$('pct').textContent){
@@ -194,7 +227,7 @@
   function stamp(pt,restoring=false) {
     const [tx,ty,ta]=pt,[x0,y0,a0]=last||pt;
     const n=current.stage,dist=Math.hypot(tx-x0,ty-y0);
-    const parts=Math.max(1,Math.ceil(dist/(n===2?12:21)),Math.ceil(Math.abs(ta-a0)*6));
+    const parts=Math.max(1,Math.ceil(dist/(n===2?12:21)),Math.min(16,Math.ceil(Math.abs(ta-a0)*6)));
     for(let j=1;j<=parts;j++){
       const k=j/parts,x=x0+(tx-x0)*k,y=y0+(ty-y0)*k,a=a0+(ta-a0)*k;
       surface.save();surface.translate(x,y);surface.rotate(a);
@@ -208,7 +241,10 @@
           }
         }
       } else {
-        const rx=n===0?86:91,ry=n===0?86:69;
+        // Sample remaining foam along sparse touch strokes just as on a high-rate mouse.
+        const left=Math.max(pt[3]||0,(last?.[3]||0)-k*dist/430);
+        const spread=n===1?Math.min(1,left*3):0;
+        const rx=n===0?86:91+23*spread,ry=n===0?86:69+45*spread;
         surface.beginPath();surface.ellipse(0,0,rx,ry,0,0,Math.PI*2);surface.fill();
         if(!n) {
           for(let i=0;i<11;i++) {
@@ -225,7 +261,8 @@
       const c=target.getContext('2d');c.save();
       c.beginPath();c.roundRect(0,0,600,600,22);c.clip();
       const ang=Math.atan2(tx-x0,ty-y0);
-      for(let j=-5;j<=5;j++) {
+      const width=pt[3]?Math.round(5+4*Math.min(1,pt[3]*3)):5;
+      for(let j=-width;j<=width;j++) {
         const du=j*11*Math.cos(ang),dv=-j*11*Math.sin(ang);
         c.beginPath();c.moveTo(x0+du,y0+dv);c.lineTo(tx+du,ty+dv);
         c.strokeStyle=j%2?'#ffffff8e':'#83b7bb35';c.lineWidth=2+(j%3===0?2:0);c.stroke();
@@ -280,8 +317,14 @@
       }else if(n===1)a=.26*Math.sin((x+y)/48);
     }
     const pt=[x,y,Math.round(a*100)/100];
+    if(n===1&&last){
+      const power=brush(x-last[0],y-last[1]);
+      if(power)pt.push(power);
+    }
     current.strokes.push(pt);stamp(pt);
+    const changed=n===1&&!!moving?.[3]!==!!pt[3];
     last=pt;moving=pt;lastTouch=now;
+    if(changed)showTip();
     sprinkle(x,y,n);
     current.percent=percentage();showPercent();
     if(current.percent===100) {
@@ -297,6 +340,7 @@
     if(current.stage===3){
       releaseTime=performance.now();lastTouch=compare; $('tags').hidden=true;
     } else {
+      if(current.stage===1&&moving?.[3])showTip();
       lastTouch=performance.now();save();
     }
     last=null;awake();
@@ -309,6 +353,7 @@
       if(Math.hypot(x-u,y-v)<49)friend();
       last=[x,y,0];
     }else {
+      brush=rugBrush();
       reverse=point(e)[0]>336;
       if(current.strokes.length)current.strokes.push(null);
     }
@@ -376,6 +421,17 @@
       for(let i=0;i<11;i++)fx.bubble(Math.sin(i*12)*48-5,Math.cos(i*21)*40-13,.26+i%5*.16);
       Loom.tool(f,0,ax,ay,angle,.89);f.restore();
     }else if(current.stage===1) {
+      const power=moving?.[3];
+      if(power){
+        const r=69+45*Math.min(1,power*3);
+        f.shadowBlur=f.shadowOffsetX=f.shadowOffsetY=0;
+        for(let i=0;i<12;i++){
+          const theta=i*Math.PI/6+power*4;
+          fx.bubble(x+(r-8)*Math.cos(theta),y+(r-8)*Math.sin(theta),.65+(i%3)*.18);
+        }
+        f.beginPath();f.arc(x,y,r+7,-Math.PI/2,Math.PI*(2*power-.5));
+        f.lineWidth=7;f.strokeStyle='#286958';f.stroke();
+      }
       Loom.tool(f,1,Math.max(44,Math.min(556,x)),y,a,1.04);
     }else{
       f.translate(x,y);f.rotate(a);
@@ -419,8 +475,8 @@
       const elapsed=now-tipSince;
       if(moving&&(pointer!==null||now-lastTouch<360)){
         const alpha=pointer!==null?1:Math.max(0,1-(now-lastTouch)/360);
-        if(shift)tool(...moving,true,Math.max(0,1-(now-shift)/260));
-        else tool(...moving,true,alpha);
+        if(shift)tool(...moving.slice(0,3),true,Math.max(0,1-(now-shift)/260));
+        else tool(...moving.slice(0,3),true,alpha);
         animate=pointer===null;
       } else if(!current.strokes.length) {
         const bob=reduced.matches?0:Math.sin(Math.min(2*Math.PI,elapsed/415))*12;

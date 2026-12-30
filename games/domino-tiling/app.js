@@ -219,6 +219,7 @@
     persist(); setMessage('solved'); render(); openDialog('win-dialog');
   }
   function apply(action) {
+    if(action.type==='join'&&!action.fromHint&&E.flipPair(puzzle,state,action.a,action.b))action={...action,type:'flipPair'};
     const result = E.act(puzzle, state, action);
     clearFocus();
     if (result.changed) {
@@ -230,7 +231,9 @@
       persist();
       const n = E.notebook(puzzle,state);
       if (action.type==='trial') setMessage('trialStart');
+      else if (action.type==='join' && lastEdge && [action.a,action.b].some(k=>[k-1,k+1,k-puzzle.cols,k+puzzle.cols].some(v=>E.flipPair(puzzle,state,k,v)))) setMessage('crossPair');
       else if (n.duplicates.length) setMessage('duplicate',{n:n.duplicates.length},true);
+      else if (action.type==='flipPair') setMessage('flipped');
       else if (action.type==='restart') { resetClock(); mode='join'; guide(); }
       else if (action.type==='undo' || action.type==='rollback') setMessage('undoDone');
       else if (action.fromHint) setMessage('hintDone');
@@ -398,6 +401,11 @@
     if(end===pointerStart.end) return;
     pointerStart.end=end; pointerStart.moved=true; $('preview').replaceChildren();
     if(!E.adjacent(puzzle,start,end)) return;
+    const flip=mode==='join'&&E.flipPair(puzzle,state,start,end);
+    if(flip){
+      for(const e of flip.joins)draw($('preview'),e,'outline stroke');
+      return;
+    }
     const erase=(mode==='join'?state.joins:state.walls).some(e=>E.edgeKey(...e)===E.edgeKey(start,end));
     const occupied=mode==='join' && state.joins.some(e=>e.includes(start)||e.includes(end));
     draw($('preview'),[start,end],erase?'cross erase':occupied?'cross':mode==='wall'?'wall-mark':'outline stroke');

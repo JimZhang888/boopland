@@ -160,9 +160,14 @@ const Meadow = (() => {
     const t=s.placed[i];
     if(t && ['bow','cone'].includes(t.type)) t.hold=!t.hold;
   }
+  function mark(s,id){
+    if(s.phase!=='run'||!s.units.some(u=>u.id===id&&u.hp>0&&!u.gone))return false;
+    s.focus=s.focus===id?null:id;
+    return true;
+  }
   function begin(s){
     if(s.phase!=='plan')return false;
-    s.phase='run';s.issued=0;s.clock=0;s.elapsed=0;s.paw=true;
+    s.phase='run';s.focus=null;s.issued=0;s.clock=0;s.elapsed=0;s.paw=true;
     for(const t of s.placed)if(t){t.cd=0;t.idle=0}
     return true;
   }
@@ -224,10 +229,10 @@ const Meadow = (() => {
     if(t.cd>0)return;
     const lure=t.type==='lure';
     let list=s.units.filter(u=>!u.gone&&u.hp>0&&dist(p,u)<=range&&
-      (lure?!u.back&&!u.bait:u.back||!t.hold));
+      (lure?!u.back&&!u.bait:u.back||!t.hold||u.id===s.focus));
     if(!list.length)return;
     list.sort((a,b)=>priority(s,a)-priority(s,b));
-    const target=list[0];
+    const target=(!lure&&list.find(u=>u.id===s.focus))||list[0];
     t.cd=spec.delay[r];
     t.face=target.x<p.x?-1:1;
     t.pitch=Math.atan2(target.y-p.y+30,Math.max(36,Math.abs(target.x-p.x)))*.34;
@@ -260,6 +265,7 @@ const Meadow = (() => {
       }
     }
     s.units=s.units.filter(u=>!u.gone&&u.hp>0);
+    if(s.focus&&!s.units.some(u=>u.id===s.focus))s.focus=null;
     if(s.honey===0){s.phase='lost';fx('end');return}
     if(!s.units.length&&s.issued===wave(s).ants.length){
       if(s.wave+1===level(s).waves.length){s.phase='won';fx('end')}
@@ -284,6 +290,6 @@ const Meadow = (() => {
     settle(s,fx);
   }
   const stars=s=>s.phase!=='won'?0:s.honey===stock?3:s.honey>=3?2:1;
-  return {D,stock,kinds,towers,boards,level,wave,point,dist,newGame,cost,refund,place,improve,sell,toggle,begin,step,paw,stars};
+  return {mark,D,stock,kinds,towers,boards,level,wave,point,dist,newGame,cost,refund,place,improve,sell,toggle,begin,step,paw,stars};
 })();
 

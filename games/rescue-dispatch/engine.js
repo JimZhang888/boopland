@@ -191,6 +191,7 @@
   function nextStop(s) {
     const stops = [DAY_LENGTH];
     for (const t of s.tasks) {
+      if(t.booking)stops.push(t.booking.tick);
       if (t.status === 'future') stops.push(t.open);
       if (t.status === 'active') stops.push(t.finishAt);
       if (t.returnAt > s.tick) stops.push(t.returnAt);
@@ -318,6 +319,16 @@
     else s.phase = s.trust > 0 ? 'night' : 'lost';
     note(s, 'shiftEnd', { successes });
   }
+  function sendTeam(s,action,p){
+    const t = s.tasks.find(t => t.id === action.task);
+    delete t.booking;
+    Object.assign(t, { status: 'active', team: [...action.team], startAt: s.tick, finishAt: p.finishAt, returnAt: p.returnAt, chance: p.chance, totals: p.totals });
+    action.team.forEach(id => {
+      const h = s.heroes.find(h => h.id === id);
+      h.busy = t.id; h.fatigue += p.effort;
+    });
+    note(s, 'sent', { kind: t.kind, chance: p.chance });
+  }
   function advance(s) {
     const wasBusy = new Set(s.heroes.filter(h => h.busy).map(h => h.id));
     s.tick++;
@@ -349,6 +360,17 @@
         note(s, 'missionMissed', { kind: t.kind });
       }
     });
+    // Future plans never hold a volunteer or roll a result early. Resolve
+    // returns first, then re-check simultaneous bookings in desk order.
+    for(const task of s.tasks){
+      if(!s.trust){delete task.booking;continue;}
+      if(task.booking?.tick!==s.tick)continue;
+      const {team}=task.booking;
+      delete task.booking;
+      const p=preview(s,task.id,team);
+      if(p.ok)sendTeam(s,{task:task.id,team},p);
+      else note(s,'unreserved',{kind:task.kind});
+    }
     if (s.tick === DAY_LENGTH) finishDay(s);
     else if (s.trust === 0) s.phase = 'lost';
   }
@@ -364,16 +386,23 @@
         if (s.phase !== 'ready') reason = 'notPlaying';
         else { s.phase = 'playing'; note(s, 'shiftStart'); }
         break;
+      case 'reserve': {
+        const t=s.tasks.find(t=>t.id===action.task);
+        if(!t||s.phase!=='playing'||!int(action.tick,s.tick+1,t.due-1)||
+           !Array.isArray(action.team)||!options(s,t).some(p=>p.tick===action.tick&&
+             p.ids.length===action.team.length&&p.ids.every((id,i)=>id===action.team[i]))){reason='invalid';break;}
+        t.booking={tick:action.tick,team:[...action.team]};
+        note(s,'reserved',{kind:t.kind});break;
+      }
+      case 'unreserve': {
+        const t=s.tasks.find(t=>t.id===action.task);
+        if(!t?.booking||s.phase!=='playing'){reason='invalid';break;}
+        delete t.booking;note(s,'unreserved',{kind:t.kind});break;
+      }
       case 'dispatch': {
         const p = preview(s, action.task, action.team);
         if (!p.ok) { reason = p.reason; break; }
-        const t = s.tasks.find(t => t.id === action.task);
-        Object.assign(t, { status: 'active', team: [...action.team], startAt: s.tick, finishAt: p.finishAt, returnAt: p.returnAt, chance: p.chance, totals: p.totals });
-        action.team.forEach(id => {
-          const h = s.heroes.find(h => h.id === id);
-          h.busy = t.id; h.fatigue += p.effort;
-        });
-        note(s, 'sent', { kind: t.kind, chance: p.chance });
+        sendTeam(s,action,p);
         break;
       }
       case 'advance':
@@ -392,7 +421,10 @@
         break;
       case 'schedule':
         if (!canSchedule(s) || !s.dawn || !SHIFTS.includes(action.shift)) reason = 'locked';
-        else { s.shift = action.shift; s.tasks = withShift(s, s.shift); }
+        else {
+          for(const t of s.tasks)if(t.booking)note(s,'unreserved',{kind:t.kind});
+          s.shift = action.shift; s.tasks = withShift(s, s.shift);
+        }
         break;
       case 'role': {
         const h = s.heroes.find(h => h.id === action.hero);
@@ -509,6 +541,12 @@
       for (const key of ['open', 'due', 'duration', 'distance', 'reward', 'effort', 'minTeam']) if (t[key] !== base[key]) return false;
       if (JSON.stringify(t.need) !== JSON.stringify(base.need) || JSON.stringify(t.depends) !== JSON.stringify(base.depends)) return false;
       if (!['future', 'waiting', 'active', 'success', 'failed', 'missed'].includes(t.status) || !Array.isArray(t.team) || new Set(t.team).size !== t.team.length || t.team.some(id => !s.heroes.some(h => h.id === id && h.hired))) return false;
+      if(t.booking!==undefined){
+        const b=t.booking;
+        if(!b||!['future','waiting'].includes(t.status)||!int(b.tick,Math.max(t.open,s.tick+1),t.due-1)||
+           !Array.isArray(b.team)||b.team.length<t.minTeam||new Set(b.team).size!==b.team.length||
+           b.team.some(id=>!s.heroes.some(h=>h.id===id&&h.hired)))return false;
+      }
       const assigned = ['active', 'success', 'failed'].includes(t.status);
       if (assigned) {
         if (t.team.length < t.minTeam || !int(t.startAt, t.open, s.tick) || !int(t.finishAt, t.startAt + t.duration + 1, t.due) || !int(t.returnAt, t.finishAt + 1, DAY_LENGTH) || t.finishAt - t.startAt - t.duration !== t.returnAt - t.finishAt || !int(t.chance, 0, 100) || !Array.isArray(t.totals) || t.totals.length !== 3 || t.totals.some(n => !int(n, 0, 60))) return false;

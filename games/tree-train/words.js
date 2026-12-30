@@ -64,7 +64,9 @@ BooplandI18n.register('tree-train', {
     "keys": "← → 转环 · ↑ ↓ 选环 · 空格发车 · Q E 转视角 · Z 撤回 · H 提示 · R 重来",
     "tailNext": "{r} 环 {dest} · 长 {n} 格，下一环 {tail} 会被车尾锁住。",
     "rescue": "换路",
-    "perfect": "全线三星！20 条路线都达到了最短步数。"
+    "manifest": "21–28 关按单卸货。取件不限顺序，卸货要从左到右。",
+    "priority": "依次卸货，下一件是 {n} 号。",
+    "perfect": "全线三星！28 条路线都达到了最短步数。"
   },
   "en": {
     "inProgress": "Resume",
@@ -131,7 +133,9 @@ BooplandI18n.register('tree-train', {
     "keys": "← → Turn · ↑ ↓ Select · Space Go · Q E Orbit · Z Undo · H Hint · R Retry",
     "tailNext": "{r} {dest} · {n} spaces. The tail will lock {tail} next.",
     "rescue": "Reroute",
-    "perfect": "Three stars on all 20 routes! Every trip took the fewest moves possible."
+    "manifest": "21–28 · Pick up in any order. Deliver left to right.",
+    "priority": "Deliver in order. Next is {n}.",
+    "perfect": "Three stars on all 28 routes! Every trip took the fewest moves possible."
   },
   "ja": {
     "inProgress": "つづきから",
@@ -198,7 +202,9 @@ BooplandI18n.register('tree-train', {
     "keys": "← → 回転 · ↑ ↓ 選択 · 空白 発車 · Q E 視点 · Z 戻す · H ヒント · R 再挑戦",
     "tailNext": "{r}環 {dest} · {n}マス進むと最後尾が{tail}環を固定。",
     "rescue": "別の道",
-    "perfect": "全20便が最短手数で星3つ！"
+    "manifest": "21〜28は集荷順自由。配達は左から順に。",
+    "priority": "左から順に配達。次は{n}番。",
+    "perfect": "全28便が最短手数で星3つ！"
   },
   "ko": {
     "inProgress": "이어하기",
@@ -265,7 +271,9 @@ BooplandI18n.register('tree-train', {
     "keys": "← → 회전 · ↑ ↓ 선택 · 스페이스 출발 · Q E 시점 · Z 취소 · H 힌트 · R 다시",
     "tailNext": "{r} 고리 {dest} · {n}칸 뒤 꼬리칸이 {tail} 고리를 잠가요.",
     "rescue": "길 변경",
-    "perfect": "20개 노선 모두 최소 횟수로 별 3개 달성!"
+    "manifest": "21–28 수거는 자유, 배달은 왼쪽부터.",
+    "priority": "순서대로 배달. 다음은 {n}번.",
+    "perfect": "28개 노선 모두 최소 횟수로 별 3개 달성!"
   },
   "fr": {
     "inProgress": "Reprendre",
@@ -332,7 +340,9 @@ BooplandI18n.register('tree-train', {
     "keys": "← → Tourner · ↑ ↓ Choisir · Espace Départ · Q E Vue · Z Annuler · H Indice · R Rejouer",
     "tailNext": "{r} {dest} · {n} cases. Le dernier wagon bloquera {tail}.",
     "rescue": "Dévier",
-    "perfect": "Trois étoiles sur les 20 trajets en un minimum de coups !"
+    "manifest": "21–28 · Collecte libre, livre de gauche à droite.",
+    "priority": "Livre dans l’ordre. Au tour du {n}.",
+    "perfect": "Trois étoiles sur les 28 trajets en un minimum de coups !"
   },
   "de": {
     "inProgress": "Fortsetzen",
@@ -399,7 +409,9 @@ BooplandI18n.register('tree-train', {
     "keys": "← → Drehen · ↑ ↓ Wählen · Leertaste Los · Q E Ansicht · Z Zurück · H Tipp · R Neustart",
     "tailNext": "{r} {dest} · Nach {n} Feldern blockiert der Zug {tail}.",
     "rescue": "Umweg",
-    "perfect": "Drei Sterne auf allen 20 Strecken mit der Mindestzahl an Zügen!"
+    "manifest": "21–28 · Beliebig abholen, von links nach rechts liefern.",
+    "priority": "Der Reihe nach. Als Nächstes Paket {n}.",
+    "perfect": "Drei Sterne auf allen 28 Strecken mit der Mindestzahl an Zügen!"
   },
   "es": {
     "inProgress": "Continuar",
@@ -466,7 +478,9 @@ BooplandI18n.register('tree-train', {
     "keys": "← → Girar · ↑ ↓ Elegir · Espacio Salir · Q E Vista · Z Deshacer · H Pista · R Repetir",
     "tailNext": "{r} {dest} · Tras {n} tramos el tren bloqueará {tail}.",
     "rescue": "Desviar",
-    "perfect": "¡Tres estrellas en las 20 rutas con el mínimo de movimientos!"
+    "manifest": "21–28 · Recoge como quieras. Entrega de izquierda a derecha.",
+    "priority": "Entrega en orden. Sigue el {n}.",
+    "perfect": "¡Tres estrellas en las 28 rutas con el mínimo de movimientos!"
   },
   "pt-BR": {
     "inProgress": "Continuar",
@@ -533,7 +547,9 @@ BooplandI18n.register('tree-train', {
     "keys": "← → Girar · ↑ ↓ Escolher · Espaço Partir · Q E Vista · Z Desfazer · H Dica · R Repetir",
     "tailNext": "{r} {dest} · Após {n} casas o trem vai prender {tail}.",
     "rescue": "Desviar",
-    "perfect": "Três estrelas nas 20 rotas com o mínimo de jogadas!"
+    "manifest": "21–28 · Coleta livre. Entregue da esquerda para a direita.",
+    "priority": "Entregue em ordem. Agora é o {n}.",
+    "perfect": "Três estrelas nas 28 rotas com o mínimo de jogadas!"
   },
   "vi": {
     "inProgress": "Có thể chơi tiếp",
@@ -600,7 +616,9 @@ BooplandI18n.register('tree-train', {
     "keys": "← → xoay · ↑ ↓ chọn vòng · Phím cách chạy · Q E đổi góc nhìn · Z hoàn tác · H gợi ý · R chơi lại",
     "tailNext": "Vòng {r} {dest} · Dài {n} ô. Đuôi tàu sẽ khóa vòng kế {tail}.",
     "rescue": "Đổi đường",
-    "perfect": "Ba sao trên cả 20 tuyến! Bạn đã hoàn thành mỗi tuyến với số bước ít nhất."
+    "manifest": "21–28 · Lấy tùy ý, giao từ trái sang phải.",
+    "priority": "Giao lần lượt. Tiếp theo là {n}.",
+    "perfect": "Ba sao trên cả 28 tuyến! Bạn đã hoàn thành mỗi tuyến với số bước ít nhất."
   },
   "tr": {
     "inProgress": "Devam edilebilir",
@@ -667,7 +685,9 @@ BooplandI18n.register('tree-train', {
     "keys": "← → çevir · ↑ ↓ halka seç · Boşluk hareket · Q E bakış açısı · Z geri al · H ipucu · R baştan",
     "tailNext": "{r} halkası {dest} · {n} kare. Son vagon sonraki {tail} halkasını kilitler.",
     "rescue": "Yol değiştir",
-    "perfect": "20 rotanın tümünde üç yıldız! Her birini en az hamleyle tamamladın."
+    "manifest": "21–28 · İstediğin sırayla al, soldan sağa teslim et.",
+    "priority": "Sırayla teslim et. Sırada {n} var.",
+    "perfect": "28 rotanın tümünde üç yıldız! Her birini en az hamleyle tamamladın."
   },
   "id": {
     "inProgress": "Bisa dilanjutkan",
@@ -734,7 +754,9 @@ BooplandI18n.register('tree-train', {
     "keys": "← → putar · ↑ ↓ pilih rel · Spasi jalan · Q E sudut pandang · Z urung · H petunjuk · R ulang",
     "tailNext": "Rel {r} {dest} · Panjang {n} petak. Gerbong terakhir akan mengunci rel {tail}.",
     "rescue": "Ganti rute",
-    "perfect": "Tiga bintang di semua 20 rute! Semuanya selesai dengan langkah minimum."
+    "manifest": "21–28 · Ambil bebas, kirim dari kiri ke kanan.",
+    "priority": "Kirim berurutan. Berikutnya {n}.",
+    "perfect": "Tiga bintang di semua 28 rute! Semuanya selesai dengan langkah minimum."
   },
   "zh-TW": {
     "inProgress": "可續玩",
@@ -801,7 +823,9 @@ BooplandI18n.register('tree-train', {
     "keys": "← → 轉環 · ↑ ↓ 選環 · 空格發車 · Q E 轉視角 · Z 撤回 · H 提示 · R 重來",
     "tailNext": "{r} 環 {dest} · 長 {n} 格，下一環 {tail} 會被車尾鎖住。",
     "rescue": "換路",
-    "perfect": "全線三星！20 條路線都達到了最短步數。"
+    "manifest": "21–28 關按單卸貨。取件不限順序，卸貨要從左到右。",
+    "priority": "依次卸貨，下一件是 {n} 號。",
+    "perfect": "全線三星！28 條路線都達到了最短步數。"
   },
   "ru": {
     "inProgress": "Можно продолжить",
@@ -868,7 +892,9 @@ BooplandI18n.register('tree-train', {
     "keys": "← → поворот · ↑ ↓ выбор кольца · Пробел отправление · Q E ракурс · Z отмена · H подсказка · R заново",
     "tailNext": "Кольцо {r} {dest} · Длина в клетках: {n}. Хвост заблокирует кольцо {tail}.",
     "rescue": "Сменить путь",
-    "perfect": "Три звезды на всех 20 маршрутах! Каждый пройден за минимум ходов."
+    "manifest": "21–28 · Забирай в любом порядке, доставляй слева направо.",
+    "priority": "Вези по порядку. Следующий груз {n}.",
+    "perfect": "Три звезды на всех 28 маршрутах! Каждый пройден за минимум ходов."
   },
   "it": {
     "inProgress": "Puoi riprendere",
@@ -935,6 +961,8 @@ BooplandI18n.register('tree-train', {
     "keys": "← → ruota · ↑ ↓ scegli anello · Spazio parti · Q E cambia vista · Z annulla · H aiuto · R ricomincia",
     "tailNext": "Anello {r} {dest} · Lunghezza {n} caselle. L’ultimo vagone bloccherà l’anello {tail}.",
     "rescue": "Cambia via",
-    "perfect": "Tre stelle su tutti e 20 i percorsi! Li hai completati nel minimo numero di mosse."
+    "manifest": "21–28 · Ritira in ordine libero, consegna da sinistra a destra.",
+    "priority": "Consegna in ordine. Ora tocca al {n}.",
+    "perfect": "Tre stelle su tutti e 28 i percorsi! Li hai completati nel minimo numero di mosse."
   }
 });

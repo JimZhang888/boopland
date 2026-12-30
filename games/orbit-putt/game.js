@@ -29,7 +29,7 @@
     try {
       const disk=read().best;
       best.forEach((n,i)=>{if(valid(disk?.[i])&&(!n||disk[i]<n))best[i]=disk[i]});
-      const state=mode==='won'?{index:(index+1)%plans.length}:mode==='ready'?{index,side,p,basis,strokes,undo:history.slice(-30)}:lastSave;
+      const state=mode==='won'?{index:(index+1)%plans.length}:mode==='ready'?{index,side,p,basis,strokes,curve,undo:history.slice(-30)}:lastSave;
       lastSave=state;
       (window.BooplandFeed?.storage??window.BooplandStorage??localStorage).setItem(key,JSON.stringify({...state,best,muted}));
       available=true;
@@ -61,6 +61,7 @@
     const src=audio.createBufferSource();src.buffer=buf;src.connect(audio.destination);src.start();
   }
   let index,worlds,w,p,side,strokes,history,rotation,basis,target,mode,lastSave,drag,aim,shot,panel;
+  let curve=0;
   let W,H,R,cx,cy,dpr,dirty=true,needed=true,origin,marker,goalMarker;
   let last=0,elapsed=0,pulse=0,message='',until=0;
   function setSide(s) {
@@ -86,6 +87,7 @@
     const keep=resume&&valid(saved.strokes)&&validSpot(saved);
     history=keep&&Array.isArray(saved.undo)?saved.undo.filter(validSpot).slice(-30):[];
     strokes=keep?saved.strokes:0;
+    curve=resume&&[-1,1].includes(saved.curve)?saved.curve:0;
     setSide(keep?saved.side:0);
     p=keep?saved.p:w.start;rotation=pose(0);
     mode='ready';shot=null;elapsed=0;pulse=0;panel=null;message='';
@@ -140,7 +142,10 @@
     $('sound').ariaLabel=$('sound').title=t(muted?'on':'off');
     $('sound').ariaPressed=String(!muted);
     $('sound').querySelector('use').setAttribute('href',muted?'#i-mute':'#i-sound');
-    $('focus').disabled=mode!=='ready';
+    $('focus').disabled=$('curve').disabled=mode!=='ready';
+    $('curve').dataset.spin=curve;
+    $('curve').textContent=['↱','↑','↰'][1+curve]+' '+t('curve');
+    $('curve').title=$('curve').ariaLabel=t(['right','straight','left'][1+curve])+' · '+t('spinHelp');
     $('undo').disabled=history.length===0||mode==='won';
     guide();if(panel)fillPanel();
   }
@@ -184,7 +189,7 @@
     $('close').hidden=panel==='win';
     if(panel==='rules') {
       $('rules').replaceChildren();
-      for(const [item,sym] of [['shot','drag'],['view','spin'],['star','flag'],[tip(),'help']]) {
+      for(const [item,sym] of [['shot','drag'],['view','spin'],['spinHelp','drag'],['star','flag'],[tip(),'help']]) {
         const el=document.createElement('p');el.innerHTML=icon(sym);el.append(t(item));$('rules').append(el);
       }
     }else if(panel==='map') {
@@ -263,7 +268,7 @@
       if(pt.warp)prev=null;
       const [x,y,z]=screen(pt.p,.018);
       if(z>.055&&(!prev||hypot(prev[0]-x,prev[1]-y)>r*2.7)) {
-        circle(x,y,r,'#fffee7','#49613e',max(1,R*.0055));prev=[x,y];
+        circle(x,y,r,curve?'#ffd474':'#fffee7',curve?'#844118':'#49613e',max(1,R*.0055));prev=[x,y];
       }
       d=pt.s+.076;
     }
@@ -384,7 +389,7 @@
     }
   }
   function putt(result) {
-    history.push({p,side,basis});if(history.length>99)history.shift();
+    history.push({p,side,basis,curve});if(history.length>99)history.shift();
     strokes++;mode='rolling';elapsed=0;shot={...result,cursor:0};
     message='';
     sound(920,185,.095,.135,'triangle');noise(.13,.047);update();
@@ -498,7 +503,7 @@
         // its projected direction parallel to the on-screen pull vector.
         const v=add(mul(basis[0],-dx),basis[1],dy);
         const dir=unit(add(v,basis[2],-dot(v,p)/max(.20,dot(p,basis[2]))));
-        aim={...shoot(w,p,dir,power),power};
+        aim={...shoot(w,p,dir,power,curve),power};
       }else aim=null;
     }else{
       const b=drag.basis[1];
@@ -518,10 +523,16 @@
   for(const name of ['pointercancel','lostpointercapture'])canvas.addEventListener(name,e=>{if(e.pointerId===drag?.id)cancel()});
   canvas.oncontextmenu=e=>e.preventDefault();
   $('focus').onclick=()=>{cancel();refocus(true,true)};
+  $('curve').onclick=()=>{
+    if(mode!=='ready'||drag||panel)return;
+    curve=curve===0?1:curve===1?-1:0;
+    update();save();note(['right','straight','left'][1+curve],2);
+  };
   $('reset').onclick=()=>start(index);
   $('undo').onclick=()=>{
     if(!history.length||mode==='won')return;
     cancel();let prev=history.pop();strokes--;
+    curve=[-1,1].includes(prev.curve)?prev.curve:0;
     setSide(prev.side);p=prev.p;rotation=pose(0);
     finish(prev.basis);
   };
@@ -538,6 +549,7 @@
   $('again').onclick=()=>start(index);
   $('next').onclick=()=>index===plans.length-1?openPanel('map'):start(index+1);
   window.addEventListener('keydown',e=>{
+    if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&e.code==='KeyC')$('curve').click();
     if(e.key==='Escape'&&!e.altKey&&!e.ctrlKey&&!e.metaKey){if(panel)closePanel();else cancel()}
   });
   window.addEventListener('boopland:languagechange',update);

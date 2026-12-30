@@ -593,3 +593,6 @@ summary { cursor:pointer; padding:12px 0; }
   [data-panel=win] #dialog-body { grid-template-columns:repeat(3,minmax(0,1fr)); }
   [data-panel=win] #dialog-body .dialog-action { grid-column:auto; padding-inline:5px; white-space:normal; overflow-wrap:anywhere; }
 }
+[data-panel=draft] div.leg{background:#efe9d4;color:var(--green)}
+[data-panel=draft] button.leg{border-left:3px solid var(--green)}
+[data-panel=draft] button.leg:hover{background:#e4eada}

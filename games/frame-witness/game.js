@@ -6,6 +6,8 @@
     count = 12,
     story = serial === 442 || serial === 466;
   const text = {
+    deduce:["拖线索到人像可配对。上划人像或按 Shift+5–8 排除，再做一次恢复。","Drag a clue to a portrait. Swipe a face up or press Shift+5–8 to cross it out or restore it.","証拠を顔へドラッグ。顔を上に払うか Shift+5–8 で候補を外す・戻す。","단서를 얼굴로 끌어요. 위로 쓸거나 Shift+5–8로 제외하거나 복구해요.","Glissez un indice sur un visage. Balayez vers le haut ou tapez Maj+5–8 pour barrer ou rétablir.","Ziehe Hinweise zum Bild. Nach oben wischen oder Umschalt+5–8 zum Streichen oder Zurückholen.","Lleva la pista al rostro. Desliza hacia arriba o usa Mayús+5–8 para tachar o recuperar.","Arraste a pista ao rosto. Deslize para cima ou use Shift+5–8 para riscar ou restaurar.","Kéo manh mối đến ảnh. Vuốt ảnh lên hoặc bấm Shift+5–8 để loại hay khôi phục.","İpucunu yüze sürükle. Ele veya geri al diye yukarı kaydır ya da Shift+5–8 tuşla.","Seret petunjuk ke wajah. Usap ke atas atau tekan Shift+5–8 untuk mencoret atau memulihkan.","拖線索到人像可配對。上劃人像或按 Shift+5–8 排除，再做一次恢復。","Тяни улику к портрету. Смахни лицо вверх или нажми Shift+5–8, чтобы вычеркнуть или вернуть.","Trascina l’indizio sul viso. Scorri in alto o premi Maiusc+5–8 per escluderlo o recuperarlo."],
+    linkClue:["上划排除人像，拖线索到人像配对","Swipe up to exclude. Drag a clue to a face.","上に払って除外、証拠を顔へ","위로 쓸어 제외하고 단서를 얼굴로 끌어요","Glissez vers le haut pour barrer, l’indice sur un visage.","Hochwischen zum Streichen. Spur aufs Bild ziehen.","Desliza arriba para tachar. Lleva la pista a una cara.","Suba para riscar. Arraste a pista ao rosto.","Vuốt lên để loại. Kéo manh mối đến ảnh.","Eleme için yukarı kaydır. İpucunu yüze sürükle.","Usap ke atas untuk mencoret. Seret petunjuk ke wajah.","上劃排除人像，拖線索到人像配對","Смахни вверх для отсева. Тяни улику к лицу.","Scorri in alto per escludere. Porta l’indizio sul viso."],
     title: [
       '谁在镜头后',
       'Behind the Lens',
@@ -1130,7 +1132,7 @@
   });
   function help() {
     panel(t('help'), help);
-    sheet.append(element('p', t('desc')), element('p', t('guide')));
+    sheet.append(element('p', t('desc')), element('p', t('guide')), element('p', t('deduce')));
     sheet.append(element('p', t('hintCost')));
     if (text.rules) sheet.append(element('h2', t('branch')), element('p', t('rules')));
     sheet.append(element('p', t('keys'), 'keys'), button(t('resume'), close, 'prime'));
@@ -1727,13 +1729,32 @@
           C.setLineDash([]);
         }
         choice(faceX(i), 391, S.pick === i, () => actor(i, 0, -3, 0.54), 102, 116);
+        if (S.out & (1 << i)) {
+          const a = faceX(i);
+          box(a - 50, 334, 100, 114, 10, '#f6ecd790', null);
+          line('M' + (a - 39) + ' 435l78 -86', '#a25541', 5);
+        }
       }
       if (U.hand) camera(...U.hand, 0.81, -0.12);
       else if (S.pick >= 0) camera(faceX(S.pick) + 30, 420, 0.51, -0.19);
       if (S.phase) watch(242, 37, 0.45);
       else camera(242, 36, 0.51);
-      if (U.lens || U.locked) lens(...(U.lens || U.locked));
+      if (U.lens && U.from >= 0 && U.lens[1] >= 325) {
+        const [x, y] = locations[U.from], a = faceX(faceAt(U.lens[0]));
+        line('M' + x + ' ' + y + 'Q' + x + ' 316 ' + a + ' 334', green, 4, [8, 5]);
+        box(a - 51, 333, 102, 116, 10, null, green, 5);
+      } else if (U.lens || U.locked) lens(...(U.lens || U.locked));
     }
+    function crossOut(s, i) {
+      s.out = (s.out || 0) ^ (1 << i);
+      if (s.pick === i) s.pick = -1;
+    }
+    function pairClue(s, i, clue) {
+      s.pick = i;
+      if (s.out) s.out &= ~(1 << i);
+      if (clue >= 0 && !s.marks.includes(clue)) s.marks = [...s.marks, clue].slice(-2);
+    }
+    const faceAt = x => clamp(round((x - 66) / 116), 0, 3);
     function grade() {
       if (S.marks.length !== 2 || S.pick < 0) return flash('proof');
       const p = plate();
@@ -1742,6 +1763,7 @@
       if (S.phase === 0)
         mutate(() => {
           S.phase = 1;
+          delete S.out;
           S.pick = -1;
           S.marks = [];
           U = {};
@@ -1791,7 +1813,10 @@
             U.locked = point;
             refresh();
           } else playAt(...point);
-        } else if (i >= 4 && i < 8) playAt(faceX(i - 4), 391);
+        } else if (i >= 4 && i < 8) {
+          if (shift) mutate(() => crossOut(S, i - 4));
+          else playAt(faceX(i - 4), 391);
+        }
         else if (k === 'h') useTool(1);
         else if (k === 'l') useTool(0);
         else if (k === 'escape' && U.locked) {
@@ -1811,11 +1836,12 @@
       down(x, y, time) {
         delete U.locked;
         if (y >= 325) {
-          let i = clamp(round((x - 66) / 116), 0, 3);
-          mutate(() => (S.pick = i));
+          U.face = faceAt(x);
+          U.fromY = y;
           U.hand = [x, y];
           return;
         }
+        U.from = locations.findIndex(([a, b]) => dist(a, b, x, y) < 68);
         U.lens = [x, y];
         U.started = time;
         U.duration = 0;
@@ -1832,13 +1858,15 @@
       },
       up(x, y, cancel, time) {
         if (U.hand) {
-          if (!cancel && y >= 325) S.pick = clamp(round((x - 66) / 116), 0, 3);
+          if (!cancel && y < 325 && U.fromY - y > 52) mutate(() => crossOut(S, U.face));
+          else if (!cancel && y >= 325) mutate(() => pairClue(S, faceAt(x)));
           delete U.hand;
           return;
         }
         if (!U.lens) return;
         delete U.lens;
         if (cancel) return;
+        if (U.from >= 0 && y >= 325) return mutate(() => pairClue(S, faceAt(x), U.from));
         // A slow drawing frame must not shorten a physical long press.
         const held = time >= U.started ? time - U.started : U.duration;
         if (held >= 440) {
@@ -1853,7 +1881,7 @@
           });
       },
       tip: () =>
-        t(U.locked ? 'loupe' : S.marks.length === 2 && S.pick < 0 ? 'select' : S.phase ? 'second' : 'first'),
+        t(U.locked ? 'loupe' : S.marks.length === 2 && S.pick < 0 ? 'select' : S.marks.length === 1 ? 'linkClue' : S.phase ? 'second' : 'first'),
       status: () => [S.phase + 1, '/ 2 ·', S.marks.length, '/ 2'].join(' ') + (S.used ? ' · 2★' : ''),
       button: () => 'give',
       go: grade,
@@ -1890,6 +1918,7 @@
         return (
           (s.attempt === undefined || (Number.isSafeInteger(s.attempt) && s.attempt >= 0)) &&
           (s.used === undefined || typeof s.used === 'boolean') &&
+          (s.out === undefined || (Number.isInteger(s.out) && s.out >= 0 && s.out <= 15 && !(s.out & (1 << s.pick)))) &&
           Number.isInteger(s.turn) &&
           s.turn >= 0 &&
           s.turn < 12 &&

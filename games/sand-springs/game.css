@@ -34,6 +34,9 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-linecap:round;st
 #stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-width:0;min-height:0;display:grid;place-items:center}
 canvas{display:block;touch-action:none;cursor:crosshair;-webkit-tap-highlight-color:transparent;border-radius:15px}
 aside{display:flex;flex-flow:column;align-items:center;padding-top:2px;gap:7px}
+.flow{display:flex;align-items:center;justify-content:center;gap:9px;width:100%}
+#weir{font-size:13px;padding:0 8px;max-width:38%;overflow-wrap:anywhere;flex-shrink:0}
+#weir.lit{background:#ffdf9b;border-color:#996333}
 #status{font-weight:600;min-height:clamp(39px,5.5vmin,48px);font-size:clamp(14px,2vmin,17px);display:grid;align-items:center;color:#65523e;text-align:center;text-wrap:balance}
 #status.win{color:#45714e;font-size:clamp(16px,2.3vmin,21px)}
 .tools{justify-content:center;gap:clamp(6px,1.7vmin,14px);width:100%}

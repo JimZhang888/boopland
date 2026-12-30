@@ -4,6 +4,8 @@
   const slug = 'hitch-seed',
     count = 30;
   const text = {
+    bud: "备用种|Spare|控え|예비|Réserve|Ersatz|Reserva|Reserva|Dự phòng|Yedek|Cadangan|備用種|Запас|Riserva".split("|"),
+    switchTip: "蓝圈是上代的另一种特征，点备用种或按 B 换入。全程一次。|Blue marks the other prior trait. Use Spare or B once per trip to swap.|青丸は前の世代のもう一つの特徴。控えか B で旅に一度交代。|파란 원은 지난 세대의 다른 특성이에요. 예비 또는 B로 한 번 교체해요.|Le bleu marque l’autre trait hérité. Réserve ou B pour échanger une fois.|Blau zeigt das andere Merkmal der Eltern. Einmal mit Ersatz oder B tauschen.|Azul indica el otro rasgo anterior. Usa Reserva o B una vez para cambiar.|Azul marca a outra característica anterior. Use Reserva ou B uma vez para trocar.|Vòng xanh là đặc tính kia của đời trước. Đổi một lần bằng Dự phòng hoặc B.|Mavi, önceki neslin diğer özelliği. Yedek veya B ile bir kez değiştir.|Biru artinya sifat lain generasi lalu. Tukar sekali dengan Cadangan atau B.|藍圈是上代的另一種特徵，點備用種或按 B 換入。全程一次。|Синий круг у второго признака прошлого поколения. «Запас» или B меняет его раз за путь.|Il blu indica l’altro tratto precedente. Riserva o B lo scambia una sola volta.".split("|"),
     recovered: [
       "已从最近一次有效操作恢复。",
       "Restored the last valid step.",
@@ -1357,6 +1359,11 @@
         (s.inherit < 0 || pair.includes(s.inherit))
       );
     }
+    function spare(s) {
+      if (s.swapped || !s.path.length || !index(s.reserve,3) || s.reserve === s.inherit) return;
+      const inherit = s.reserve;
+      return {...s, inherit, heir: inherit, pair:[inherit], reserve:null, swapped:true};
+    }
     function visitLand(d, s, k) {
       let pollen = s.pollen ?? -1,
         mask = s.mask;
@@ -1464,7 +1471,7 @@
       throw Error('no migration');
     }
     const adjacent = (a, b) => !!edge({ links: next }, a, b);
-    return { places, plan, route, allowed, edge, adjacent, carrier, season, visitLand };
+    return { places, plan, route, allowed, edge, adjacent, carrier, season, visitLand, spare };
   })();
   const app = (() => {
     let D;
@@ -1656,6 +1663,8 @@
           475,
           S.pair.includes(k),
           () => {
+            if (!U.busy && !U.done && S.reserve === k)
+              circle(-41,1,38,null,'#387c9d',4);
             if (S.heir === k) circle(-41, 1, 34, null, gold, 6);
             glyph(-41, 2, k, 1.26);
             fitText(30, 1, t(types[k]), 20, 79);
@@ -1716,8 +1725,18 @@
         });
       else flash('guide');
     }
+    function swap() {
+      const next = M.spare(S);
+      if (U.busy || U.future || done() || !next) return;
+      mutate(() => { S = next; });
+    }
     function hint() {
+      const alt = M.spare(S);
       let h = M.route(D, S)?.[0];
+      if (!h && alt && M.route(D,alt)?.length) {
+        flash('switchTip');
+        return;
+      }
       if (h)
         clue(() => {
           U.future = false;
@@ -1775,6 +1794,7 @@
         S.mask = result.mask;
         S.pollen = result.pollen;
         S.season = future();
+        if (!S.swapped) S.reserve = S.pair.find(k => k !== S.heir);
         S.inherit = S.heir;
         S.at = S.to;
         S.to = null;
@@ -1784,7 +1804,10 @@
       if (done()) {
         U.done = true;
         finish();
-      } else if (!M.route(D, S)) flash('dead');
+      } else if (!M.route(D, S)) {
+        const alt = M.spare(S);
+        flash(alt && M.route(D,alt) ? 'switchTip' : 'dead');
+      }
     }
     function seasonal() {
       panel(t('mode2'), seasonal);
@@ -1808,6 +1831,7 @@
           if (k !== 'escape' && k !== ' ' && k !== 'f') return false;
           forecast();
         } else if (k === 'f' && mode === 2) forecast();
+        else if (k === 'b') swap();
         else if (k === 'home') target = S.at;
         else if (k === 'h') {
           useTool(2);
@@ -1836,7 +1860,7 @@
         sheet.append(button(t('mode2'), seasonal));
       },
       help() {
-        sheet.append(element('p', t('seasonRule')));
+        sheet.append(element('p', t('seasonRule')), element('p', t('switchTip')));
       },
       initial: (i, m) => ({
         ...base(i, m),
@@ -1859,6 +1883,8 @@
             !(s.inherit === -1 || index(s.inherit, 3)) ||
             !(s.heir === -1 || index(s.heir, 3)) ||
             (s.pair.length ? !s.pair.includes(s.heir) : s.heir !== -1) ||
+            (s.swapped !== undefined && typeof s.swapped !== 'boolean') ||
+            (s.reserve != null && (!index(s.reserve,3) || s.reserve === s.inherit || !s.path.length || s.swapped)) ||
             (s.season !== undefined && !index(s.season, 3)) ||
             (s.pollen !== undefined && ![-1, 0, 1].includes(s.pollen)) ||
             (s.phases !== undefined && !(Array.isArray(s.phases) &&
@@ -1899,6 +1925,7 @@
         t(
           done()
             ? 'complete'
+            : !U.future && S.reserve != null && S.path.length === 1 && S.to === null ? 'switchTip'
             : mode === 3
               ? S.to !== null && S.pair.length === 2
                 ? 'keepOne'
@@ -1929,6 +1956,7 @@
               ],
               mode === 2 ? ['forecast', forecast, U.future, U.busy] : ['mode2', seasonal, false, U.busy],
               gainTool(),
+              ['bud',swap,S.reserve != null,U.busy || U.future || !M.spare(S)],
             ],
       busy: () => U.busy,
       disabled: () => U.busy,

@@ -1,5 +1,8 @@
 window.BooplandI18n?.register('vortex',{
   "zh-CN": {
+    "anchor": "留洞",
+    "recall": "折返",
+    "anchorHelp": "按留洞或 R 留下蓝环。6 秒内再按就能带着新尺寸折返。冷却 5 秒。",
     "title": "黑洞大吞噬",
     "maps": "换街区",
     "map0": "钟楼广场",
@@ -60,6 +63,9 @@ window.BooplandI18n?.register('vortex',{
     "cleanRoute2": "借金星扫空大街小巷"
   },
   "en": {
+    "anchor": "Mark",
+    "recall": "Return",
+    "anchorHelp": "Mark a blue ring with the button or R. Press again within 6 s to return at your new size. Cooldown 5 s.",
     "title": "Pocket Vortex",
     "maps": "Districts",
     "map0": "Clock Square",
@@ -120,6 +126,9 @@ window.BooplandI18n?.register('vortex',{
     "cleanRoute2": "Use stars to sweep the alleys"
   },
   "ja": {
+    "anchor": "印",
+    "recall": "戻る",
+    "anchorHelp": "印または R で青い輪を残す。6秒以内に再度押せば今の大きさで戻れる。再使用は5秒後。",
     "title": "ブラックホールの大食い",
     "maps": "街を選ぶ",
     "map0": "時計広場",
@@ -180,6 +189,9 @@ window.BooplandI18n?.register('vortex',{
     "cleanRoute2": "星で路地まで一掃"
   },
   "ko": {
+    "anchor": "표시",
+    "recall": "복귀",
+    "anchorHelp": "표시나 R로 파란 고리를 남겨요. 6초 안에 다시 누르면 커진 채 돌아와요. 대기 5초.",
     "title": "블랙홀 대작전",
     "maps": "지역 선택",
     "map0": "시계 광장",
@@ -240,6 +252,9 @@ window.BooplandI18n?.register('vortex',{
     "cleanRoute2": "별로 골목까지 싹쓸이"
   },
   "fr": {
+    "anchor": "Repère",
+    "recall": "Retour",
+    "anchorHelp": "Marquez un anneau bleu avec le bouton ou R. Revenez en 6 s en gardant votre taille. Recharge en 5 s.",
     "title": "Trou noir glouton",
     "maps": "Quartiers",
     "map0": "Place de l’Horloge",
@@ -300,6 +315,9 @@ window.BooplandI18n?.register('vortex',{
     "cleanRoute2": "Vide les rues grâce aux étoiles"
   },
   "de": {
+    "anchor": "Marke",
+    "recall": "Zurück",
+    "anchorHelp": "Mit Marke oder R einen blauen Ring setzen. Binnen 6 s erneut drücken und mit neuer Größe zurückkehren. 5 s Ladezeit.",
     "title": "Alles im Sog",
     "maps": "Viertel",
     "map0": "Uhrenplatz",
@@ -360,6 +378,9 @@ window.BooplandI18n?.register('vortex',{
     "cleanRoute2": "Mit Sternen durch die Gassen"
   },
   "es": {
+    "anchor": "Marca",
+    "recall": "Volver",
+    "anchorHelp": "Deja un aro azul con Marca o R. Pulsa otra vez en 6 s para volver con tu nuevo tamaño. Recarga de 5 s.",
     "title": "Agujero voraz",
     "maps": "Barrios",
     "map0": "Plaza del Reloj",
@@ -420,6 +441,9 @@ window.BooplandI18n?.register('vortex',{
     "cleanRoute2": "Barre las calles con estrellas"
   },
   "pt-BR": {
+    "anchor": "Marca",
+    "recall": "Voltar",
+    "anchorHelp": "Deixe um aro azul com Marca ou R. Aperte de novo em até 6 s para voltar no novo tamanho. Recarga de 5 s.",
     "title": "Buraco voraz",
     "maps": "Bairros",
     "map0": "Praça do Relógio",
@@ -480,6 +504,9 @@ window.BooplandI18n?.register('vortex',{
     "cleanRoute2": "Limpe as ruas com estrelas"
   },
   "vi": {
+    "anchor": "Đánh dấu",
+    "recall": "Trở lại",
+    "anchorHelp": "Nhấn đánh dấu hoặc R để đặt vòng xanh. Nhấn lại trong 6 giây để về với kích thước mới. Hồi sau 5 giây.",
     "title": "Vòng xoáy bỏ túi",
     "maps": "Quận",
     "map0": "Quảng trường đồng hồ",
@@ -540,6 +567,9 @@ window.BooplandI18n?.register('vortex',{
     "cleanRoute2": "Dùng sao vàng quét sạch mọi ngõ ngách"
   },
   "tr": {
+    "anchor": "İşaret",
+    "recall": "Dön",
+    "anchorHelp": "İşaret veya R ile mavi halka bırak. Yeni boyutunda dönmek için 6 sn içinde tekrar bas. Bekleme 5 sn.",
     "title": "Cep girdabı",
     "maps": "Bölgeler",
     "map0": "Saat Kulesi Meydanı",
@@ -600,6 +630,9 @@ window.BooplandI18n?.register('vortex',{
     "cleanRoute2": "Altın yıldızla sokakları temizle"
   },
   "id": {
+    "anchor": "Tandai",
+    "recall": "Kembali",
+    "anchorHelp": "Tandai cincin biru dengan tombol atau R. Tekan lagi dalam 6 dtk untuk kembali dengan ukuran baru. Jeda 5 dtk.",
     "title": "Pusaran Saku",
     "maps": "Distrik",
     "map0": "Alun-Alun Jam",
@@ -660,6 +693,9 @@ window.BooplandI18n?.register('vortex',{
     "cleanRoute2": "Bersihkan gang dengan bintang emas"
   },
   "zh-TW": {
+    "anchor": "留洞",
+    "recall": "折返",
+    "anchorHelp": "按留洞或 R 留下藍環。6 秒內再按就能帶著新尺寸折返。冷卻 5 秒。",
     "title": "黑洞大吞噬",
     "maps": "換街區",
     "map0": "鐘樓廣場",
@@ -720,6 +756,9 @@ window.BooplandI18n?.register('vortex',{
     "cleanRoute2": "借金星掃空大街小巷"
   },
   "ru": {
+    "anchor": "Метка",
+    "recall": "Назад",
+    "anchorHelp": "Оставьте синее кольцо кнопкой или R. Нажмите снова за 6 с, чтобы вернуться в новом размере. Перезарядка 5 с.",
     "title": "Карманный вихрь",
     "maps": "Районы",
     "map0": "Часовая площадь",
@@ -780,6 +819,9 @@ window.BooplandI18n?.register('vortex',{
     "cleanRoute2": "Очисти улицы с помощью золотой звезды"
   },
   "it": {
+    "anchor": "Segna",
+    "recall": "Torna",
+    "anchorHelp": "Segna un anello blu col pulsante o con R. Ripremi entro 6 s per tornare con la nuova dimensione. Ricarica di 5 s.",
     "title": "Vortice tascabile",
     "maps": "Distretti",
     "map0": "Piazza dell'Orologio",

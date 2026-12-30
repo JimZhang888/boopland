@@ -251,6 +251,16 @@
     return {...state,cells,history,moves:state.moves+1,hints:state.hints+Number(type==='h'),
       trail:[...trail(state),stamp(cells,type)].slice(-256),won:evaluate(p,cells).complete};
   }
+  // The player chooses the tent. Only the touching squares are implied grass.
+  function pitch(p,state,tree,tent) {
+    if (state.won || !p.trees.includes(tree) || !Number.isInteger(tent) || state.cells[tent] !== EMPTY ||
+        !inspect(p,state.cells).options[tree].includes(tent)) return state;
+    const cells = state.cells.map((v,i) => {
+      if (i === tent) return TENT;
+      return v === EMPTY && !p.trees.includes(i) && touching(tent,i,p.size) ? GRASS : v;
+    });
+    return commit(p,state,cells,'m');
+  }
   function meadow(p, state, indices) {
     if (state.won) return state;
     const cells = state.cells.slice();
@@ -338,5 +348,5 @@
     }
     return next;
   }
-  return Object.freeze({ pairings, revisit, inspect, advice, lineFit, meadow, daily, trail, EMPTY, TENT, GRASS, SAVE_VERSION, adjacent, touching, neighbors, assertPuzzle, validCells, match, evaluate, solve, createState, mark, undo, hint, restoreState, blankCampaign, restoreCampaign, record });
+  return Object.freeze({ pairings, revisit, inspect, advice, lineFit, pitch, meadow, daily, trail, EMPTY, TENT, GRASS, SAVE_VERSION, adjacent, touching, neighbors, assertPuzzle, validCells, match, evaluate, solve, createState, mark, undo, hint, restoreState, blankCampaign, restoreCampaign, record });
 });

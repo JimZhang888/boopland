@@ -174,6 +174,8 @@
   $('wait').onclick=()=>check(2,trip.zone,()=>{
     if(Tidepool.wait(trip)) update(selected()?'sign':'arrived');
   });
+  let releasing=null;
+  $('release').onclick=()=>{releasing=null;show('release')};
   $('return').onclick=()=>{
     if(trip.practice && trip.tutorialStep<2) {pulse(spots[0]);return;}
     if(!trip.result) {Tidepool.back(trip);update('home');}
@@ -283,6 +285,10 @@
     });
     $('return').classList.toggle('guided',practice?trip.tutorialStep===2:trip.bucket.length>=capacity||left<=zone().walk+1);
     document.querySelector('.tools-box h2').dataset.cost=practice?'':' −2';
+    const releasable=!practice&&!trip.result&&trip.bucket.length>0;
+    $('release').hidden=!releasable;
+    label($('release'),tr('bucket')+' · '+tr('release'));
+    document.querySelector('.bucket-box h2').textContent=releasable?tr('release')+' ↗':tr('bucket');
     $('bucket-count').textContent=trip.bucket.length+' / '+capacity;
     $('bucket-slots').replaceChildren(...Array.from({length:capacity},(_,i)=>{
       const id=trip.bucket[i],slot=el('div',id?'slot filled':'slot');
@@ -454,6 +460,26 @@
     } else if(modal==='jobs') {
       heading=tr('jobs')+' · '+totalSeals()+'/24 · ★ '+stars();
       directory(body);
+    } else if(modal==='release') {
+      heading=tr('release')+' · '+tr('time',{n:1});
+      body.append(el('p','sheet-copy',tr('freeTip')));
+      for(const id of trip.bucket){
+        const row=button('free-choice',()=>{
+          releasing=id;
+          drawSheet();
+          $('secondary').focus({preventScroll:true});
+        });
+        row.append(icon(id),el('b','',title(trip.season,id)));
+        if(target().includes(id))row.append(el('small','',tr('jobs')+' '+(trip.job+1)));
+        press(row,releasing===id);
+        body.append(row);
+      }
+      if(releasing)other('release',()=>{
+        dismiss();
+        check(1,trip.zone,()=>{
+          if(Tidepool.release(trip,releasing))update(selected()?'sign':'observe');
+        });
+      });
     } else if(modal==='pause') {
       heading=tr('pause');
       const row=el('div','key');

@@ -69,10 +69,19 @@
       close:k.close+slack+(bias===1?100:bias===-1?-90:0)
     };
   }
+  const otherHeight = zone=>(zone+3)%6;
+  function canReach(k,m,zone,t) {
+    return !!m.dive && m.turn==null && zone===otherHeight(m.dive.zone) &&
+      Number.isFinite(t) && t>=m.dive.delta && t<=Math.min(k.flight-150,m.dive.delta+380);
+  }
+  function diveAt(m,t) {
+    if(!m.dive || t<m.dive.delta) return null;
+    return m.turn!=null && t>=m.turn ? {zone:otherHeight(m.dive.zone),delta:m.dive.delta} : m.dive;
+  }
   function judge(k,move) {
     const {lean,dive}=move;
     if(!dive) return {type:'miss',reason:'stood'};
-    const {zone,delta}=dive;
+    const {zone,delta}=diveAt(move,k.flight);
     const {open,close}=band(k,lean);
     if(zone!==k.zone) {
       const reason=k.spin && zone===k.aim?'bendMiss':k.fake && zone===k.decoy?'tricked':
@@ -80,7 +89,7 @@
       return {type:'miss',reason};
     }
     const error=Math.max(open-delta,delta-close);
-    if(error<=0) return {type:'save',reason:Math.abs(delta-(open+close)/2)<=65?'perfect':'save'};
+    if(error<=0) return {type:'save',reason:move.turn==null&&Math.abs(delta-(open+close)/2)<=65?'perfect':'save'};
     return {type:error<=86?'tip':'miss',reason:delta<open?'early':'late'};
   }
   function ballAt(k,t) {
@@ -97,6 +106,18 @@
     const start=320+lean*47;
     const {dive}=move;
     if(!dive || t<dive.delta) return {x:start,y:182+3*Math.sin(t/135),angle:lean*6,face:1,pose:'stance'};
+    if(move.turn!=null && t>=move.turn) {
+      // Keep the original takeoff, bend the dive into the new reach.
+      const from=keeperAt(k,{...move,turn:null},t);
+      const to=keeperAt(k,{...move,turn:null,dive:diveAt(move,t)},t);
+      const blend=ease((t-move.turn)/150);
+      if(!blend)return from;
+      if(blend===1)return to;
+      const body=blend<.5?from:to;
+      const pose={...body};
+      for(const key of ['x','y','angle','gloveX','gloveY'])pose[key]=from[key]+(to[key]-from[key])*blend;
+      return pose;
+    }
     const {zone,delta}=dive;
     const s=side(zone), high=zone<3, dest=point(zone);
     const {open,close}=band(k,move.lean);
@@ -144,6 +165,7 @@
       typeof g.assisted!=='boolean' || (mode==='cup' && g.assisted) || !Array.isArray(g.moves) || g.moves.length>count(mode)) return false;
     const kicks=makeKicks(g);
     return g.moves.every((m,i)=>m && (m.lean===null || (integer(m.lean,5)&&Number.isFinite(m.step)&&m.step>=-kicks[i].strike&&m.step< -650)) &&
+      (m.turn==null||canReach(kicks[i],{...m,turn:null},otherHeight(m.dive?.zone),m.turn)) &&
       (m.dive===null || (integer(m.dive?.zone,5)&&Number.isFinite(m.dive.delta)&&m.dive.delta>=-650&&m.dive.delta<kicks[i].flight)));
   }
   function restore(raw) {
@@ -160,5 +182,5 @@
     for(const key of ['cups','played','streak']) if(integer(data[key],key==='streak'?10:1e8)) s[key]=data[key];
     return s;
   }
-  window.KeeperEngine={clamp,ease,side,point,count,modes,profiles,makeKicks,cue,advantage,band,judge,ballAt,keeperAt,summary,fresh,restore};
+  window.KeeperEngine={clamp,ease,side,point,count,modes,profiles,makeKicks,cue,advantage,band,canReach,otherHeight,diveAt,judge,ballAt,keeperAt,summary,fresh,restore};
 })();

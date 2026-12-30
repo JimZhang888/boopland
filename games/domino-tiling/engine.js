@@ -82,6 +82,18 @@
       history: [...state.history.slice(-199), { joins: cloneEdges(state.joins), walls: cloneEdges(state.walls) }],
       moves: state.moves + 1, hints: state.hints + (hinted ? 1 : 0) };
   }
+  // Flip two parallel dominoes by crossing their shared side. Both new
+  // joins must respect the player's pencil walls, including the far one.
+  function flipPair(p,state,a,b) {
+    if (!adjacent(p,a,b)) return null;
+    const first=state.joins.find(e=>e.includes(a)), second=state.joins.find(e=>e.includes(b));
+    if (!first || !second || first===second) return null;
+    const x=first.find(k=>k!==a), y=second.find(k=>k!==b);
+    if (!adjacent(p,x,y) || x-a!==y-b) return null;
+    const joins=[edge(a,b),edge(x,y)];
+    if (joins.some(e=>state.walls.some(w=>edgeKey(...e)===edgeKey(...w)))) return null;
+    return {first,second,joins};
+  }
   function act(p, state, action) {
     if (action.type === 'restart') return { state: createState(p), changed: true, reason: 'restart' };
     if (action.type === 'undo') {
@@ -90,6 +102,12 @@
       return { state: { ...state, joins: cloneEdges(prev.joins), walls: cloneEdges(prev.walls), history: state.history.slice(0, -1), moves: state.moves + 1 }, changed: true, reason: 'undo' };
     }
     if (analyze(p, state.joins).complete) return { state, changed: false, reason: 'complete' };
+    if (action.type === 'flipPair') {
+      const flip=flipPair(p,state,action.a,action.b);
+      if(!flip)return {state,changed:false,reason:'occupied'};
+      const rest=state.joins.filter(e=>e!==flip.first&&e!==flip.second);
+      return {state:changed(state,[...cloneEdges(rest),...flip.joins],cloneEdges(state.walls)),changed:true,reason:'flipped'};
+    }
     if (action.type === 'trial') {
       return {state:{...state,trial:{joins:cloneEdges(state.joins),walls:cloneEdges(state.walls)}},changed:true};
     }
@@ -276,5 +294,5 @@
     return {...p,id,grid:p.grid.map((_,k)=>labels[p.grid[map(k)]]),
       solution:p.solution.map(e=>edge(...e.map(map)))};
   }
-  return Object.freeze({ notebook, deduction, walkthrough, daily, kind, pairKey, allPairs, validPuzzle, adjacent, edgeKey, analyze, createState, restore, saveString, act, solve });
+  return Object.freeze({ flipPair, notebook, deduction, walkthrough, daily, kind, pairKey, allPairs, validPuzzle, adjacent, edgeKey, analyze, createState, restore, saveString, act, solve });
 });

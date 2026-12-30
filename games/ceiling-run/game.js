@@ -107,11 +107,11 @@
     ui();draw();
     last=performance.now();
   }
-  function flip(){
+  function flip(hold=null){
     if(modal||state==='over')return;
     unlock();
     if(state==='ready'){state='running';ui();last=performance.now();schedule();}
-    run.flip();note(run.to?298:564,.128,run.to?647:281);
+    run.flip(hold);note(run.to?298:564,.128,run.to?647:281);
     sprinkle(px,py(run.y)+(run.to?1:-1)*38*S,'#fff6cc',6,'dust');
     landing=0;hud();
   }
@@ -152,6 +152,7 @@
     let msg='';
     if(state==='ready')msg=mode==='practice'?t('slow'):endless?t('best')+'  '+saved.best+' m':t('prompt');
     else if(active){
+      if(run.hover||run.x<205)msg=t('hover');
       if(level===0&&!endless&&run.x>325&&run.x<620&&run.flips===1)msg=t('tip');
       const mark=run.level.items.find(a=>a.y===.5&&!a.hit&&a.x-run.x<325&&a.x-run.x>135);
       if(mark&&(mode==='practice'||(!endless&&[9,12].includes(level))||endless&&run.x<5000)){
@@ -280,6 +281,17 @@
       }
       ctx.restore();
     }
+    if(run.hover){
+      ctx.save();ctx.strokeStyle='#236954';ctx.lineCap='round';ctx.lineWidth=5*S;
+      ctx.beginPath();ctx.arc(px,y,61*S,-Math.PI/2,2*Math.PI*run.float/Streets.reserve-Math.PI/2);ctx.stroke();
+      ctx.restore();
+      for(const offset of [-1,1]){
+        local(px+offset*61*S,y+8*S,S);
+        ctx.scale(offset,1);
+        line('M-13 6Q17 5 30 -12L21 6L27 4Q19 22 -9 22','#fff7cd',5);
+        end();
+      }
+    }
     if(air&&!motion.matches){
       local(px,y,S);
       ctx.globalAlpha=tuck*.83;
@@ -406,6 +418,7 @@
   function show(which){
     if(which==='map'&&modal!=='map')returnTo=modal;
     if(which!=='map')returnTo='';
+    run.release(run.hold);
     modal=which;
     $('veil').hidden=false;
     for(const n of main.children)if(n!==$('veil'))n.inert=true;
@@ -428,7 +441,7 @@
       row(saved.stars.filter(Boolean).length+' / 24    ·    ★ '+saved.stars.reduce((a,b)=>a+b,0)+' / 72');
       atlas();
     }else if(which==='help'){
-      for(const k of ['hint','goal','gate'])row(t(k));
+      for(const k of ['hint','goal','gate','float'])row(t(k));
       row(t('practice')+' · '+t('slow'));
       action('go',state==='running'?'resume':'start',()=>{hide();if(state==='ready')flip();},true);
     }else if(which==='pause'){
@@ -469,8 +482,9 @@
   for(const n of [canvas,$('act')]){
     n.addEventListener('pointerdown',e=>{
       if(e.button!==0||!e.isPrimary)return;
-      e.preventDefault();flip();
+      e.preventDefault();n.setPointerCapture(e.pointerId);flip(e.pointerId);
     });
+    for(const type of ['pointerup','pointercancel','lostpointercapture'])n.addEventListener(type,e=>run.release(e.pointerId));
     n.addEventListener('click',e=>{if(!e.detail)flip();});
   }
   $('stop').onclick=pause;
@@ -492,8 +506,10 @@
     if(e.code!=='Space'&&e.code!=='ArrowUp'&&e.code!=='ArrowDown'&&e.code!=='Enter')return;
     if(modal||e.target.matches('button:not(#act),a'))return;
     e.preventDefault();
-    if(!e.repeat)flip();
+    if(!e.repeat)flip(e.code);
   });
+  document.addEventListener('keyup',e=>run.release(e.code));
+  window.addEventListener('blur',()=>run.release(run.hold));
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){pause();sound?.suspend().catch(()=>{});}
     else{last=performance.now();schedule();sound?.resume().catch(()=>{});}

@@ -1,5 +1,6 @@
 BooplandI18n.register('thaw-clues', {
   'zh-CN': {
+    separate: "≠ 表示能区分多少对口供。点两行或按 Shift+1–5 对照。",
     title: '证据会化掉',
     goal: '拓印轮纹会染花车票，融冰取票又会毁掉压纹。先比对口供，再决定牺牲哪条线索。',
     help: '玩法',
@@ -46,7 +47,7 @@ BooplandI18n.register('thaw-clues', {
     lab: '检验',
     destroy: '会毁掉',
     safe: '不会再破坏可用证物。',
-    compare: '先比口供，点底部证物预览代价。',
+    compare: "点两行找差异，点证物预看代价。",
     mark: '检验后须让每一行都能区分。',
     tied: '仍有相同口供，撤销换条线索。',
     who: '点选与冰块旁检验结果相符的头像。',
@@ -57,6 +58,7 @@ BooplandI18n.register('thaw-clues', {
     both: '点与整组检验结果相符的两行。',
   },
   en: {
+    separate: "≠ counts distinguishable pairs of statements. Tap two rows or use Shift+1–5.",
     title: 'Melting Evidence',
     goal: 'Casting a tyre track spoils the ticket. Thawing the ticket erases the track. Compare the statements before testing.',
     help: 'How to play',
@@ -103,7 +105,7 @@ BooplandI18n.register('thaw-clues', {
     lab: 'Test',
     destroy: 'Destroys',
     safe: 'No other intact clue at risk.',
-    compare: 'Compare statements. Tap evidence below to see the cost.',
+    compare: "Tap two rows to compare, then evidence for its cost.",
     mark: 'Test until every row is distinct.',
     tied: 'Rows still match. Undo and change clues.',
     who: 'Tap the face matching the symbols beside the ice.',
@@ -114,6 +116,7 @@ BooplandI18n.register('thaw-clues', {
     both: 'Tap two rows matching all tests.',
   },
   ja: {
+    separate: "≠ は区別できる証言の組数。2行をタップか Shift+1–5。",
     title: '溶ける証拠',
     goal: 'タイヤ跡を写せば切符がにじみ、氷を溶かせば跡が消える。証言を比べて選ぼう。',
     help: '遊び方',
@@ -160,7 +163,7 @@ BooplandI18n.register('thaw-clues', {
     lab: '検査',
     destroy: '壊れる',
     safe: '他の証拠は安全。',
-    compare: '証言を比べ、下の証拠で影響を確認。',
+    compare: "2行を比べ、証拠を選んで代償を確認。",
     mark: '全員を区別できるまで調べよう。',
     tied: '同じ証言がある。戻して別の証拠を。',
     who: '氷の隣の結果と同じ顔を選ぼう。',
@@ -171,6 +174,7 @@ BooplandI18n.register('thaw-clues', {
     both: '結果に合う2行を押そう。',
   },
   ko: {
+    separate: "≠는 구분 가능한 진술 쌍 수예요. 두 줄을 누르거나 Shift+1–5.",
     title: '녹아내리는 증거',
     goal: '바퀴 자국을 뜨면 표가 번지고 얼음을 녹이면 자국이 사라져요. 진술을 먼저 비교해요.',
     help: '게임 방법',
@@ -217,7 +221,7 @@ BooplandI18n.register('thaw-clues', {
     lab: '검사',
     destroy: '파괴',
     safe: '남은 단서는 안전해요.',
-    compare: '진술을 비교하고 아래 증거를 눌러 영향을 봐요.',
+    compare: "두 줄을 비교하고 증거를 눌러 대가를 봐요.",
     mark: '모든 줄을 구분하도록 검사해요.',
     tied: '겹치는 줄이 있어요. 되돌려요.',
     who: '얼음 옆 결과와 맞는 얼굴을 눌러요.',
@@ -228,6 +232,7 @@ BooplandI18n.register('thaw-clues', {
     both: '결과에 맞는 두 줄을 눌러요.',
   },
   fr: {
+    separate: "≠ compte les paires de récits distinctes. Touche deux lignes ou Maj+1–5.",
     title: 'Preuves sur glace',
     goal: 'Le moulage tache le billet et le dégel efface la trace. Compare les témoignages avant de choisir.',
     help: 'Comment jouer',
@@ -275,7 +280,7 @@ BooplandI18n.register('thaw-clues', {
     lab: 'Tester',
     destroy: 'Détruit',
     safe: 'Autres indices intacts.',
-    compare: 'Compare les récits. Touche une preuve pour voir les risques.',
+    compare: "Compare deux lignes puis touche un indice pour le coût.",
     mark: 'Distingue chaque ligne avec tes tests.',
     tied: 'Doublon. Annule et change d’indice.',
     who: 'Touche le visage qui correspond aux symboles près de la glace.',
@@ -286,6 +291,7 @@ BooplandI18n.register('thaw-clues', {
     both: 'Touche les deux lignes compatibles.',
   },
   de: {
+    separate: "≠ zählt unterscheidbare Aussagepaare. Zwei Zeilen antippen oder Umschalt+1–5.",
     title: 'Spuren im Eis',
     goal: 'Ein Abdruck ruiniert die Fahrkarte, Auftauen löscht die Spur. Vergleiche zuerst die Aussagen.',
     help: 'Spielregeln',
@@ -332,7 +338,7 @@ BooplandI18n.register('thaw-clues', {
     lab: 'Prüfen',
     destroy: 'Zerstört',
     safe: 'Keine weitere Spur in Gefahr.',
-    compare: 'Vergleiche Aussagen. Tippe unten für Folgen.',
+    compare: "Zwei Zeilen vergleichen, dann Kosten der Spur prüfen.",
     mark: 'Jede Zeile muss unterscheidbar sein.',
     tied: 'Noch gleich. Spur wechseln.',
     who: 'Wähle das Gesicht zu den Zeichen neben dem Eis.',
@@ -343,6 +349,7 @@ BooplandI18n.register('thaw-clues', {
     both: 'Tippe beide passenden Zeilen an.',
   },
   es: {
+    separate: "≠ cuenta pares de versiones distinguibles. Toca dos filas o usa Mayús+1–5.",
     title: 'Pruebas en el hielo',
     goal: 'Copiar la huella mancha el billete y el deshielo borra la huella. Compara las declaraciones antes de elegir.',
     help: 'Cómo jugar',
@@ -390,7 +397,7 @@ BooplandI18n.register('thaw-clues', {
     lab: 'Analizar',
     destroy: 'Destruye',
     safe: 'Sin riesgo para otras pistas.',
-    compare: 'Compara relatos. Toca pruebas para ver el riesgo.',
+    compare: "Compara dos filas. Toca una prueba para ver el coste.",
     mark: 'Distingue todas las filas con las pruebas.',
     tied: 'Hay empates. Deshaz y cambia de pista.',
     who: 'Elige la cara que coincide con los símbolos junto al hielo.',
@@ -401,6 +408,7 @@ BooplandI18n.register('thaw-clues', {
     both: 'Toca las dos filas que coinciden.',
   },
   'pt-BR': {
+    separate: "≠ conta pares de relatos distintos. Toque em duas linhas ou use Shift+1–5.",
     title: 'Pistas no gelo',
     goal: 'Copiar a marca mancha a passagem e o degelo apaga a marca. Compare os relatos antes de escolher.',
     help: 'Como jogar',
@@ -448,7 +456,7 @@ BooplandI18n.register('thaw-clues', {
     lab: 'Analisar',
     destroy: 'Destrói',
     safe: 'Outras pistas seguras.',
-    compare: 'Compare relatos. Toque nas provas para ver os riscos.',
+    compare: "Compare duas linhas. Toque na pista para ver o custo.",
     mark: 'Diferencie todas as linhas com os testes.',
     tied: 'Há empates. Desfaça e troque de pista.',
     who: 'Toque no rosto que combina com os símbolos junto ao gelo.',
@@ -459,6 +467,7 @@ BooplandI18n.register('thaw-clues', {
     both: 'Toque nas duas linhas certas.',
   },
   "vi": {
+    separate: "≠ đếm các cặp lời khai phân biệt được. Chạm hai hàng hoặc Shift+1–5.",
     "title": "Chứng cứ tan chảy",
     "goal": "Lấy dấu lốp xe sẽ làm nhòe vé. Làm tan băng để lấy vé lại xóa dấu lốp. So sánh lời khai trước khi chọn manh mối phải bỏ.",
     "help": "Cách chơi",
@@ -505,7 +514,7 @@ BooplandI18n.register('thaw-clues', {
     "lab": "Kiểm tra",
     "destroy": "Sẽ phá hủy",
     "safe": "Không làm hỏng vật chứng còn dùng được.",
-    "compare": "So sánh lời khai. Chạm vật chứng bên dưới để xem sẽ mất gì.",
+    compare: "Chọn hai hàng để so, chạm vật chứng để xem giá.",
     "mark": "Kiểm tra đến khi phân biệt được mọi hàng.",
     "tied": "Vẫn có hàng trùng nhau. Hoàn tác rồi chọn vật chứng khác.",
     "who": "Chạm vào ảnh khớp với các ký hiệu cạnh khối băng.",
@@ -516,6 +525,7 @@ BooplandI18n.register('thaw-clues', {
     "both": "Chạm hai hàng khớp với tất cả kết quả kiểm tra."
   },
   "tr": {
+    separate: "≠ ayırt edilen ifade çiftlerinin sayısı. İki satıra dokun veya Shift+1–5.",
     "title": "Eriyen kanıt",
     "goal": "Lastik izini kopyalarsan bilet lekelenir. Bileti çıkarmak için buzu eritirsen iz silinir. Hangi ipucundan vazgeçeceğine karar vermeden önce ifadeleri karşılaştır.",
     "help": "Nasıl oynanır",
@@ -562,7 +572,7 @@ BooplandI18n.register('thaw-clues', {
     "lab": "Test et",
     "destroy": "Yok olacak",
     "safe": "Kullanılabilir başka bir kanıt zarar görmez.",
-    "compare": "İfadeleri karşılaştır. Neyin yok olacağını görmek için alttaki kanıta dokun.",
+    compare: "İki satırı karşılaştır, bedel için kanıta dokun.",
     "mark": "Testler her satırı ayırt etmeye yetmeli.",
     "tied": "Hâlâ aynı satırlar var. Geri alıp başka kanıt seç.",
     "who": "Buzun yanındaki simgelere uyan yüze dokun.",
@@ -573,6 +583,7 @@ BooplandI18n.register('thaw-clues', {
     "both": "Tüm testlere birlikte uyan iki satıra dokun."
   },
   "id": {
+    separate: "≠ menghitung pasangan kesaksian yang bisa dibedakan. Pilih dua baris atau Shift+1–5.",
     "title": "Bukti yang Mencair",
     "goal": "Menyalin jejak ban menodai tiket. Mencairkan es untuk mengambil tiket menghapus jejak ban. Bandingkan kesaksian sebelum mengorbankan bukti.",
     "help": "Cara bermain",
@@ -619,7 +630,7 @@ BooplandI18n.register('thaw-clues', {
     "lab": "Uji",
     "destroy": "Akan merusak",
     "safe": "Tidak ada bukti lain yang akan rusak.",
-    "compare": "Bandingkan kesaksian. Ketuk bukti di bawah untuk melihat apa yang akan rusak.",
+    compare: "Pilih dua baris lalu ketuk bukti untuk melihat dampak.",
     "mark": "Uji sampai semua baris bisa dibedakan.",
     "tied": "Masih ada baris yang sama. Urungkan lalu pilih bukti lain.",
     "who": "Ketuk wajah yang sesuai dengan simbol di samping es.",
@@ -630,6 +641,7 @@ BooplandI18n.register('thaw-clues', {
     "both": "Ketuk dua baris yang bersama-sama sesuai dengan semua hasil uji."
   },
   "zh-TW": {
+    separate: "≠ 表示能區分多少對口供。點兩行或按 Shift+1–5 對照。",
     "title": "證據會化掉",
     "goal": "拓印輪紋會染花車票，融冰取票又會毀掉壓紋。先比對口供，再決定犧牲哪條線索。",
     "help": "玩法",
@@ -676,7 +688,7 @@ BooplandI18n.register('thaw-clues', {
     "lab": "檢驗",
     "destroy": "會毀掉",
     "safe": "不會再破壞可用證物。",
-    "compare": "先比口供，點底部證物預覽代價。",
+    compare: "點兩行找差異，點證物預看代價。",
     "mark": "檢驗後須讓每一行都能區分。",
     "tied": "仍有相同口供，復原換條線索。",
     "who": "點選與冰塊旁檢驗結果相符的頭像。",
@@ -687,6 +699,7 @@ BooplandI18n.register('thaw-clues', {
     "both": "點與整組檢驗結果相符的兩行。"
   },
   "ru": {
+    separate: "≠ считает различимые пары показаний. Выбери две строки или Shift+1–5.",
     "title": "Улики тают",
     "goal": "Оттиск шины испачкает билет. Растопите лёд ради билета — исчезнет след шины. Сравните показания и решите, какой уликой пожертвовать.",
     "help": "Как играть",
@@ -733,7 +746,7 @@ BooplandI18n.register('thaw-clues', {
     "lab": "Проверить",
     "destroy": "Под угрозой",
     "safe": "Другие доступные улики не пострадают.",
-    "compare": "Сравните показания. Нажмите на улику внизу, чтобы узнать, что исчезнет.",
+    compare: "Сравни два ряда, нажми улику для оценки потерь.",
     "mark": "Проверки должны различать все строки.",
     "tied": "Остались одинаковые строки. Отмените ход и выберите другую улику.",
     "who": "Выберите портрет по символам рядом со льдом.",
@@ -744,6 +757,7 @@ BooplandI18n.register('thaw-clues', {
     "both": "Выберите две строки, которые вместе совпадают со всеми результатами."
   },
   "it": {
+    separate: "≠ conta le coppie di versioni distinguibili. Tocca due righe o usa Maiusc+1–5.",
     "title": "Indizi che si sciolgono",
     "goal": "Il calco dello pneumatico macchia il biglietto. Sciogliere il ghiaccio per recuperare il biglietto cancella la traccia. Confronta le testimonianze prima di sacrificare un indizio.",
     "help": "Come si gioca",
@@ -790,7 +804,7 @@ BooplandI18n.register('thaw-clues', {
     "lab": "Esamina",
     "destroy": "A rischio",
     "safe": "Gli altri indizi disponibili sono al sicuro.",
-    "compare": "Confronta le testimonianze. Tocca un indizio in basso per vedere cosa perderai.",
+    compare: "Confronta due righe, tocca la prova per il costo.",
     "mark": "Esamina gli indizi finché tutte le righe si distinguono.",
     "tied": "Ci sono ancora righe uguali. Annulla e scegli un altro indizio.",
     "who": "Tocca il volto che corrisponde ai simboli accanto al ghiaccio.",

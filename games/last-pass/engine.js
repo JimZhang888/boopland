@@ -64,12 +64,32 @@
   function trajectory(a,b,curve,t){
     const p=lerp(a,b,t);p.x+=curve*4*t*(1-t);return p;
   }
+  // Side spin acts across the pass, including square passes and cutbacks.
+  function passPoint(a,b,curl,t){
+    const p=lerp(a,b,t),k=curl*4*t*(1-t)/(dist(a,b)||1);
+    return point(p.x-(b.y-a.y)*k,p.y+(b.x-a.x)*k)
+  }
+  function curvePass(a,b,points){
+    const len=dist(a,b);
+    if(len<40)return 0;
+    const dx=(b.x-a.x)/len,dy=(b.y-a.y)/len;
+    let offset=0;
+    for(const p of points){
+      const t=((p.x-a.x)*dx+(p.y-a.y)*dy)/len;
+      const side=(p.y-a.y)*dx-(p.x-a.x)*dy;
+      if(t>.18&&t<.82&&Math.abs(side)>Math.abs(offset))offset=side
+    }
+    const cap=Math.min(88,len*.56);
+    return Math.abs(offset)<12?0:clamp(offset,-cap,cap)
+  }
   function shootable(s){return s.us[s.owner].y-home<=range}
   function simulate(s,m) {
     const kick=m.to===-1, from=s.owner, a=s.us[from], paths=runs(s,m), lob=!kick&&m.lob;
     if(s.result!=='plan'||(kick?!shootable(s):(!paths[m.to]||m.to===from||s.passes>=4||(lob&&s.flags.loft))))return null;
     const b=kick?point(m.x,home):paths[m.to].path.at(-1), bend=kick?clamp(m.bend||0,-110,110):0;
-    const travel=dist(a,b), speed=(kick?509:lob?311:439)+s.rank*12;
+    const curl=kick||lob?0:m.curl??0;
+    if(!Number.isFinite(curl)||Math.abs(curl)>Math.min(88,dist(a,b)*.56)+1e-6)return null;
+    const travel=dist(a,b)+Math.abs(curl)*.72, speed=(kick?509:lob?311:439)+s.rank*12;
     const flight=Math.max(17,Math.ceil((travel+Math.abs(bend)*.5)*60/speed)), frames=[s];
     const runSpeed=2.58+s.rank*.08, long=Math.max(...paths.map(r=>r.len));
     // Move decoys before the kick. A through ball meets the receiver at the end.
@@ -78,7 +98,7 @@
     for(let k=1;k<=pre+flight;k++){
       const t=clamp((k-pre)/flight,0,1);
       const us=paths.map((r,i)=>along(r,Math.min(k*runSpeed,r.len*k/(pre+flight))));
-      const ball={...trajectory(a,b,bend,t),z:lob?Math.sin(t*Math.PI)*62:0};
+      const ball={...(curl?passPoint(a,b,curl,t):trajectory(a,b,bend,t)),z:lob?Math.sin(t*Math.PI)*62:0};
       const them=state.them.map((d,j)=>{
         // Each marker tracks a visible run, then reacts only to the current ball.
         const tracked=us.map((p,i)=>({p,i,weight:dist(p,d)+(i===from?65:0)-(paths[i].len>8?44:0)}))
@@ -94,7 +114,7 @@
       const g=clamp(state.g+clamp(gx-state.g,-step,step),139,261);
       let result='plan';
       if(k>pre){
-        if(ball.x<10||ball.x>390)result='wide';
+        if(ball.x<10||ball.x>390||(curl&&(ball.y<90||ball.y>465)))result='wide';
         else if(ball.z<21&&(them.some(d=>dist(d,ball)<19)))result='block';
         else if(k===pre+flight&&kick){
           if(Math.abs(b.x-200)>post-6)result='wide';
@@ -120,6 +140,6 @@
     state.flags=flags;
     return {frames,state,pre,bend,flight,stars:state.result==='goal'?1+Number(s.passes<=s.par)+Number(!!flags[s.task]):0};
   }
-  const api={level,boards,route,reach,runs,dist,point,clamp,field,simulate,trajectory,shootable,home,post,range};
+  const api={level,boards,route,reach,runs,dist,point,clamp,field,simulate,passPoint,curvePass,trajectory,shootable,home,post,range};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LastPass=api;
 })(globalThis);

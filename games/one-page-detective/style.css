@@ -301,3 +301,16 @@ dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(sa
   .result-profile .result-label { font-size:16px; line-height:1.2; overflow-wrap:anywhere }
 }
 @media(max-width:650px) { .tabs button { flex:1 1 auto } }
+.pencil-help{margin:0 0 4px}
+@media (max-height:620px) {
+  #notes-content:has(.pencil-grid){padding:4px 6px}
+  #notes-content .pencil-help{margin:0 0 2px;font-size:10px;line-height:1.15}
+  #notes-content .pencil-grid{gap:2px;font-size:11px}
+  #notes-content .pencil-grid button{min-height:29px;line-height:1}
+}
+.pencil-grid{display:grid;grid-template-columns:1.85fr repeat(6,minmax(0,1fr));gap:3px;align-items:center;text-align:center;font-size:12px}
+.pencil-grid b{min-width:0;overflow-wrap:anywhere}
+.pencil-grid button{min-width:0;min-height:34px;font:700 18px Georgia,serif;padding:0;border:1px dashed #b7a282;border-radius:7px;background:#fffaeb;color:#784529}
+.pencil-grid button[aria-pressed=true]{background:#fce1b5;border:2px solid #b66738}
+.pencil-grid button:disabled{background:#eeeadd;color:#427354}
+.pencil-quote{font-size:13px;line-height:1.5;border-left:3px solid #b77e4a;padding-left:8px;margin-block:7px}

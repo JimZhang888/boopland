@@ -65,8 +65,9 @@
   }
   const modes = ['all','low','high','drop'];
   const marks = {all:'',low:'↓',high:'↑',drop:'×'};
+  for(let f=1;f<=5;f++) marks['to'+f]='→'+f;
   function accepts(mode,to) {
-    return mode==='all' || (mode==='low' && to<=3) || (mode==='high' && to>=4);
+    return mode==='to'+to || mode==='all' || (mode==='low' && to<=3) || (mode==='high' && to>=4);
   }
   function planFor(index,date) {
     const p = index===count ? daily(date) : shifts[index];
@@ -118,7 +119,8 @@
     }
     event(at=this.now) { return this.plan.events.find(([a,b])=>a<=at&&at<b); }
     request(floor,mode='all') {
-      if(this.done||!Number.isInteger(floor)||floor<1||floor>5||!modes.includes(mode)) return false;
+      if(this.done||!Number.isInteger(floor)||floor<1||floor>5) return false;
+      if(!modes.includes(mode) && !(typeof mode==='string' && /^to[1-5]$/.test(mode) && +mode[2]!==floor)) return false;
       if(this.pending.length>=5 || (this.pending.at(-1)??this.trip?.to)===floor) return false;
       this.started=true;
       this.pending.push(floor);

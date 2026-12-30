@@ -344,7 +344,7 @@
     "wallMode": "경계 모드: 연결하지 않을 곳 표시",
     "join": "연결",
     "wall": "경계",
-    "undo": "되돌리기",
+    "undo": "무르기",
     "hint": "힌트",
     "check": "확인",
     "close": "닫기",
@@ -354,7 +354,7 @@
     "rule3": "연결 모드에서 이웃한 두 칸을 차례로 누르거나 한 칸에서 옆 칸으로 드래그하세요. 같은 두 칸을 다시 연결하면 지워집니다. 짝을 바꾸려면 기존 도미노부터 지우세요.",
     "rule4": "경계 모드에서는 이웃한 두 칸 사이에 “연결 금지” 선을 그립니다. 같은 곳을 다시 누르면 지워집니다. 경계를 그으면 그 위치의 도미노도 지워집니다.",
     "rule5": "빨간 점선은 중복입니다. 검사로 풀 수 있는지 확인하세요. 힌트는 단서, 위치(1회 사용), 자동 연결 순입니다.",
-    "keyboard": "키보드: 방향키로 이동, 스페이스 또는 Enter로 선택. P 연결, W 경계, Z 되돌리기, H 힌트. Esc로 선택을 취소하거나 창을 닫습니다.",
+    "keyboard": "키보드: 방향키로 이동, 스페이스 또는 Enter로 선택. P 연결, W 경계, Z 무르기, H 힌트. Esc로 선택을 취소하거나 창을 닫습니다.",
     "sessionNote": "6개씩 10묶음. 시간제한 없이 최근 7일의 문제도 풀 수 있어요.",
     "starsNote": "완성하면 별 하나, 힌트 2회 이하면 별 둘, 힌트 없이 풀면 별 셋입니다. 경계와 되돌리기는 별에 영향을 주지 않습니다.",
     "play": "그리기 시작",
@@ -1542,6 +1542,16 @@
       "assume": "Supponi di scegliere la croce rossa. Osserva le mosse obbligate che seguono."
     }
 };
+  const extracro = {
+    crossPair: "跨过两张并排骨牌的接缝，转成另一方向。|Cross the seam of two parallel tiles to turn both.|並んだ２枚の境をまたいで向きを変えよう。|나란한 두 패의 경계를 가로질러 돌리세요.|Traverse la jointure de deux dominos parallèles pour les tourner.|Quer über zwei parallele Steine ziehen, um beide zu drehen.|Cruza la unión de dos fichas paralelas para girarlas.|Cruze a divisão de duas peças paralelas para girar ambas.|Kéo qua mép chung của hai quân song song để xoay.|Yan yana iki taşın arasından geçerek ikisini döndür.|Lintasi batas dua keping sejajar untuk memutarnya.|跨過兩張並排骨牌的接縫，轉成另一方向。|Проведи поперёк стыка двух параллельных костей, чтобы повернуть их.|Attraversa la giunzione di due tessere parallele per ruotarle.",
+    flipped: "两张骨牌已转向。|Both tiles turned.|２枚を回転。|두 패를 돌렸어요.|Deux dominos tournés.|Beide Steine gedreht.|Dos fichas giradas.|Duas peças giradas.|Đã xoay cả hai quân.|İki taş döndü.|Dua keping diputar.|兩張骨牌已轉向。|Обе кости повёрнуты.|Due tessere ruotate.",
+    pairRule: "连牌时点选相邻两格或拖动相连，重复连接擦除。|Tap two neighbors or drag between them. Repeat to erase.|隣の２マスを選ぶかドラッグ。もう一度で消去。|두 이웃 칸을 누르거나 드래그해 잇고, 반복해 지워요.|Touche deux cases voisines ou relie-les en glissant. Répète pour effacer.|Zwei Nachbarn antippen oder verbinden. Zum Löschen wiederholen.|Toca dos casillas contiguas o arrastra entre ellas. Repite para borrar.|Toque em duas casas vizinhas ou arraste. Repita para apagar.|Chạm hai ô kề nhau hoặc kéo để nối. Lặp lại để xóa.|İki komşuya dokun veya sürükle. Silmek için tekrarla.|Ketuk dua petak tetangga atau seret untuk menyambung. Ulangi untuk menghapus.|連牌時點選相鄰兩格或拖動相連，重複連接擦除。|Нажми на соседние клетки или соедини их жестом. Повтори для удаления.|Tocca due caselle vicine o trascina per unirle. Ripeti per cancellare.",
+  };
+  for(const [key,line] of Object.entries(extracro)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{messages[lang][key]=values[i]});
+  }
+  for(const text of Object.values(messages))text.rule3=text.pairRule+' '+text.crossPair;
   if(typeof module==='object' && module.exports) module.exports=messages;
   else root.BooplandI18n.register('domino',messages);
 })(typeof globalThis==='object'?globalThis:this);

@@ -27,6 +27,25 @@
       }
     }return out;
   }
+  // Resolve blockers from the front of the row. A wide tile can press
+  // two columns at once. If either is jammed the whole shove is cancelled.
+  function pushLine(l,s,index,d) {
+    if(!dirs[d]||!l.pieces[index])return [];
+    const [dx,dy]=dirs[d], grid=occupancy(l,s), queue=[], seen=new Set();
+    function visit(i) {
+      if(seen.has(i))return true;
+      seen.add(i);
+      const [w,h]=l.pieces[i], x=s[i]%l.w+dx, y=Math.floor(s[i]/l.w)+dy;
+      if(x<0||y<0||x+w>l.w||y+h>l.h)return false;
+      for(let b=0;b<h;b++)for(let a=0;a<w;a++){
+        const front=grid[(y+b)*l.w+x+a];
+        if(front>=0&&!visit(front))return false;
+      }
+      queue.push({i,d,n:1,to:y*l.w+x});
+      return true;
+    }
+    return visit(index)&&queue.length>1?queue:[];
+  }
   const atGate=(l,s)=>s[0]===(l.h-2)*l.w+l.exit;
   function apply(l,s,m){if(!m||!Number.isInteger(m.i)||!Number.isInteger(m.to))return null;const found=moves(l,s,m.i).find(a=>a.to===m.to);if(!found)return null;const next=s.slice();next[m.i]=m.to;return next;}
   function groups(l){const g=[];l.pieces.forEach((p,i)=>{if(i===0){g.push([0]);return;}let n=g.find(a=>a[0]!==0&&l.pieces[a[0]][0]===p[0]&&l.pieces[a[0]][1]===p[1]);if(n)n.push(i);else g.push([i]);});return g;}
@@ -50,5 +69,5 @@
   async function solveAsync(l,s,options={}){const job=search(l,s,options),start=Date.now();let r;do{if(options.cancel?.())return {status:'cancelled'};r=job.tick(350);if(r.status!=='searching')return r;if(Date.now()-start>(options.ms??8000))return {status:'timeout',visited:r.visited};await new Promise(resolve=>setTimeout(resolve,0));}while(true);}
   function replay(l,history){let s=l.start.slice(),won=false;if(!Array.isArray(history))return null;for(const m of history){if(won)return null;if(m?.exit){if(m.i!==0||!atGate(l,s))return null;won=true;}else {s=apply(l,s,m);if(!s)return null;}}return {state:s,won};}
   const stars=(l,n)=>n<=l.optimal?3:n<=l.optimal+Math.max(3,Math.ceil(l.optimal*.18))?2:1;
-  return {dirs,valid,occupancy,moves,apply,atGate,groups,key,search,solve,solveAsync,replay,stars};
+  return {pushLine,dirs,valid,occupancy,moves,apply,atGate,groups,key,search,solve,solveAsync,replay,stars};
 });

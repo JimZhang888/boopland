@@ -1,5 +1,9 @@
 BooplandI18n.register('regatta', {
   "zh-CN": {
+    "mainSail": "主帆",
+    "kite": "球帆",
+    "reef": "缩帆",
+    "sailHelp": "点帆或 S 换帆：球帆顺风快、转向慢，缩帆易过弯。",
     "title": "借风帆船赛",
     "help": "航行手册",
     "pause": "暂停",
@@ -48,6 +52,10 @@ BooplandI18n.register('regatta', {
     "cupHelp": "连赛十二站，前三名各得 3、2、1 分。累计 28 分夺冠。单场练习不影响巡回赛积分。"
   },
   "en": {
+    "mainSail": "Main",
+    "kite": "Kite",
+    "reef": "Reef",
+    "sailHelp": "Tap sail or S. Kite runs fast downwind. Reef turns faster.",
     "title": "Windward Regatta",
     "help": "Sailing guide",
     "pause": "Pause",
@@ -96,6 +104,10 @@ BooplandI18n.register('regatta', {
     "cupHelp": "Race all twelve courses. Earn 3, 2 or 1 point per finish. Win with 28 points. Practice leaves tour scores unchanged."
   },
   "ja": {
+    "mainSail": "主帆",
+    "kite": "スピン",
+    "reef": "縮帆",
+    "sailHelp": "帆か S で切替。スピンは追い風で加速、縮帆は小回り。",
     "title": "風まかせヨットレース",
     "help": "航海の手引き",
     "pause": "一時停止",
@@ -144,6 +156,10 @@ BooplandI18n.register('regatta', {
     "cupHelp": "全12戦で順位順に3、2、1点。合計28点で優勝。練習は得点に影響しません。"
   },
   "ko": {
+    "mainSail": "주돛",
+    "kite": "큰돛",
+    "reef": "축범",
+    "sailHelp": "돛 또는 S로 전환. 큰돛은 순풍에 빠르고 축범은 회전에 유리해요.",
     "title": "바람 돛단배 경주",
     "help": "항해 안내",
     "pause": "일시 정지",
@@ -192,6 +208,10 @@ BooplandI18n.register('regatta', {
     "cupHelp": "12개 코스에서 순위별로 3, 2, 1점을 받아요. 28점이면 우승. 연습은 점수에 영향을 주지 않아요."
   },
   "fr": {
+    "mainSail": "Voile",
+    "kite": "Spi",
+    "reef": "Ris",
+    "sailHelp": "Voile ou S. Spi rapide au portant, ris pour tourner.",
     "title": "Régate au vent",
     "help": "Guide de voile",
     "pause": "Pause",
@@ -240,6 +260,10 @@ BooplandI18n.register('regatta', {
     "cupHelp": "Douze étapes, 3, 2 ou 1 point selon la place. Gagne avec 28 points. L’entraînement ne change pas le score."
   },
   "de": {
+    "mainSail": "Segel",
+    "kite": "Spi",
+    "reef": "Reff",
+    "sailHelp": "Segel oder S. Spi bei Rückenwind, Reff für enge Kurven.",
     "title": "Regatta im Wind",
     "help": "Segelhilfe",
     "pause": "Pause",
@@ -288,6 +312,10 @@ BooplandI18n.register('regatta', {
     "cupHelp": "Zwölf Rennen, pro Ziel 3, 2 oder 1 Punkt. Mit 28 Punkten gewinnst du. Training ändert den Punktestand nicht."
   },
   "es": {
+    "mainSail": "Mayor",
+    "kite": "Spi",
+    "reef": "Rizo",
+    "sailHelp": "Vela o S. Spi para viento a favor, rizo para girar.",
     "title": "Regata al viento",
     "help": "Guía de navegación",
     "pause": "Pausa",
@@ -336,6 +364,10 @@ BooplandI18n.register('regatta', {
     "cupHelp": "Doce etapas con 3, 2 o 1 punto según tu puesto. Ganas con 28 puntos. Practicar no afecta al total."
   },
   "pt-BR": {
+    "mainSail": "Mestra",
+    "kite": "Balão",
+    "reef": "Rizo",
+    "sailHelp": "Vela ou S. Balão a favor do vento, rizo para virar.",
     "title": "Regata ao vento",
     "help": "Guia de vela",
     "pause": "Pausa",
@@ -384,6 +416,10 @@ BooplandI18n.register('regatta', {
     "cupHelp": "Doze etapas valendo 3, 2 ou 1 ponto por colocação. Vença com 28 pontos. O treino não afeta o placar."
   },
   "vi": {
+    "mainSail": "Buồm",
+    "kite": "Buồm to",
+    "reef": "Thu",
+    "sailHelp": "Chạm buồm hoặc S. Buồm to xuôi gió, thu buồm để rẽ.",
     "title": "Đua thuyền buồm",
     "help": "Cẩm nang đua thuyền",
     "pause": "Tạm dừng",
@@ -432,6 +468,10 @@ BooplandI18n.register('regatta', {
     "cupHelp": "Đua 12 chặng. Ba hạng đầu được 3, 2, 1 điểm. Đạt 28 điểm để vô địch. Tập riêng không đổi điểm giải."
   },
   "tr": {
+    "mainSail": "Ana",
+    "kite": "Balon",
+    "reef": "Camadan",
+    "sailHelp": "Yelken veya S. Arkadan rüzgârda balon, dönüşte camadan.",
     "title": "Yelken yarışı",
     "help": "Yelken rehberi",
     "pause": "Duraklat",
@@ -480,6 +520,10 @@ BooplandI18n.register('regatta', {
     "cupHelp": "12 etapta ilk üç sıra 3, 2 ve 1 puan alır. Kupayı 28 puanla kazan. Tek yarış antrenmanı puanı etkilemez."
   },
   "id": {
+    "mainSail": "Layar",
+    "kite": "Balon",
+    "reef": "Lipat",
+    "sailHelp": "Ketuk layar atau S. Balon saat angin searah, lipat saat belok.",
     "title": "Lomba Layar",
     "help": "Panduan pelayaran",
     "pause": "Jeda",
@@ -528,6 +572,10 @@ BooplandI18n.register('regatta', {
     "cupHelp": "Ikuti 12 balapan. Tiga peringkat teratas mendapat 3, 2 dan 1 poin. Raih 28 poin untuk juara. Latihan tidak mengubah skor."
   },
   "zh-TW": {
+    "mainSail": "主帆",
+    "kite": "球帆",
+    "reef": "縮帆",
+    "sailHelp": "點帆或 S 換帆。球帆順風快、轉向慢，縮帆易過彎。",
     "title": "借風帆船賽",
     "help": "航行手冊",
     "pause": "暫停",
@@ -576,6 +624,10 @@ BooplandI18n.register('regatta', {
     "cupHelp": "連賽十二站，前三名各得 3、2、1 分。累計 28 分奪冠。單場練習不影響巡迴賽積分。"
   },
   "ru": {
+    "mainSail": "Грот",
+    "kite": "Спин.",
+    "reef": "Риф",
+    "sailHelp": "Парус или S. Спинакер по ветру, риф на повороте.",
     "title": "Парусная регата",
     "help": "Как управлять",
     "pause": "Пауза",
@@ -624,6 +676,10 @@ BooplandI18n.register('regatta', {
     "cupHelp": "На 12 этапах за первые три места дают 3, 2 и 1 очко. Набери 28 для победы. Тренировки не меняют счёт кубка."
   },
   "it": {
+    "mainSail": "Randa",
+    "kite": "Spi",
+    "reef": "Terza",
+    "sailHelp": "Vela o S. Spi col vento in poppa, terza per virare.",
     "title": "Regata a vela",
     "help": "Guida alla vela",
     "pause": "Pausa",

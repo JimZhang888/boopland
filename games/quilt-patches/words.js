@@ -47,5 +47,15 @@
   BooplandI18n.languages.forEach(({code},i)=>{
     messages[code]=Object.fromEntries(Object.entries(rows).map(([k,v])=>[k,v.split('|')[i]]));
   });
+  const extrarot = {
+    rotate: "转布片|Rotate|回転|회전|Tourner|Drehen|Girar|Girar|Xoay|Döndür|Putar|轉布片|Поворот|Ruota",
+    turnTip: "再点布片或按 R 可旋转|Tap again or press R to rotate|再タップか R で回転|다시 누르거나 R로 회전|Retouchez ou R pour tourner|Erneut tippen oder R zum Drehen|Toca otra vez o usa R para girar|Toque de novo ou R para girar|Chạm lại hoặc nhấn R để xoay|Tekrar dokun veya R ile döndür|Ketuk lagi atau tekan R untuk memutar|再點布片或按 R 可旋轉|Ещё раз или R для поворота|Tocca ancora o premi R per ruotare",
+    turnCost: "用一次换片机会，只转这一块，保留其他布片。|Use one swap to turn just this piece. Keep the others.|交換1回でこの布だけ回せます。|교체 1회로 이 조각만 돌려요.|Un échange pour tourner cette pièce et garder les autres.|Ein Tausch dreht nur dieses Teil. Die anderen bleiben.|Usa un cambio para girar solo esta pieza.|Use uma troca para girar só esta peça.|Dùng một lượt đổi để chỉ xoay mảnh này.|Bir değişimle sadece bu parçayı döndür.|Pakai satu tukaran untuk memutar bagian ini saja.|用一次換片機會，只轉這一塊，保留其他布片。|Один обмен, чтобы повернуть только этот лоскут.|Usa uno scambio per ruotare solo questa toppa.",
+    places: "{n} 处可放|{n} fits|{n}か所|{n}곳|{n} places|{n} Plätze|{n} sitios|{n} locais|{n} chỗ|{n} yer|{n} tempat|{n} 處可放|Мест {n}|{n} spazi",
+  };
+  for(const [key,line] of Object.entries(extrarot)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{messages[lang][key]=values[i]});
+  }
   BooplandI18n.register('quilt',messages);
 })();

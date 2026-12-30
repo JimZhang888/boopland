@@ -322,10 +322,10 @@
         }
       });
       const lit=[false,false];
-      for(const r of s.rings) if(!r.turn&&!r.jam)lit[r.axis]=true;
+      for(const r of s.rings) if(!r.turn&&!r.jam&&!r.winding)lit[r.axis]=true;
       panel(lit);
       const angles=s.rings.map((r,i)=>{
-        const x=r.turn?1-r.turn/E.duration(s,i):0;
+        const x=r.turn?1-r.turn/(r.quick?E.rapid(s,i):E.duration(s,i)):0;
         return (r.axis+x*x*(3-2*x))*pi/2;
       });
       for(let i=0;i<s.rings.length;i++)at(0,0,angles[i],1,()=>layer(grids[i]));
@@ -344,11 +344,17 @@
       }
       for(let i=s.rings.length-1;i>=0;i--){
         const r=s.rings[i],a=angles[i],R=radius(i);
+        if(r.spring||r.winding||r.quick){
+          const fraction=r.winding?1-r.winding/E.windTicks:1;
+          arc(0,0,R-9,-pi/2,tau*fraction-pi/2,'#996526',8);
+          arc(0,0,R-9,-pi/2,tau*fraction-pi/2,'#ffdb62',4);
+          if(r.spring)for(let j=0;j<8;j++)at(0,0,pi*(j+.5)/4,1,()=>star(0,R-9,10,'#ffe479','#a96f3d',1.6));
+        }
         if(r.jam)arc(0,0,R+6,-pi/2,tau*r.jam/132-pi/2,'#be563b',7);
         for(let j=0;j<2;j++)at(0,0,a+j*pi,1,()=>{
           const remaining=r.reload[r.axis+j*2], interval=E.guns[r.type][1];
           const kick=Math.max(0,remaining-interval+9);
-          at(0,-R+kick*.7,0,i?.83:1,()=>cannon(r.type,r.rank,i,!!(r.turn||r.jam)));
+          at(0,-R+kick*.7,0,i?.83:1,()=>cannon(r.type,r.rank,i,!!(r.turn||r.jam||r.winding)));
           if(remaining>0 && !r.jam && !r.turn){
             const lift=-R+kick*.7;
             arc(0,lift,i?25:31,pi*.25,pi*.75,'#775844',5.5);

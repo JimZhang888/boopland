@@ -76,6 +76,7 @@
   // Keep all nine native buttons stable as timers change, including during a tap.
   const plots=s.plots.map((_,i)=>{
     const b=document.createElement('button');
+    b.dataset.dragInput='click';
     b.dataset.plot=i; b.dataset.focus='plot-'+i; $('plots').append(b);
     return b;
   });
@@ -96,6 +97,7 @@
         if (!p.crop && (p.last||p.rich)) art+=`<span class="previous">${p.rich?A.icon('sprout'):A.icon(p.last)}</span>`;
         art+=`<span class="yield ${amount<3?'low':amount>3?'high':''}">×${amount}</span>`;
       }
+      if(cls==='ready'&&plots.some((_,j)=>E.canMulch(s,i,j))) hint+=' · '+t('mulchHint')+' (Shift + ↑↓←→)';
       b.className='plot '+cls;
       if (b.title!==hint) { b.title=hint; b.setAttribute('aria-label',hint); }
       html(b,art+`<span class="plot-label">${text}</span>`);
@@ -156,7 +158,7 @@
     if(!paused){
       const ripe=s.plots.filter(p=>p.crop&&!p.left);
       const missing=Object.entries(req.needs).find(([id,n])=>s.inventory[id]<n);
-      if(ripe.length)hint=t('harvest')+' ×'+ripe.length;
+      if(ripe.length)hint=plots.some((_,i)=>plots.some((_,j)=>E.canMulch(s,i,j)))?t('mulchHint'):t('harvest')+' ×'+ripe.length;
       else if(!missing)hint=t('deliver',{n:req.coins});
       else if(!s.plots.some(p=>p.left&&!p.watered)){
         const [id,n]=missing;
@@ -307,7 +309,7 @@
       case 'help':
         title('helpTitle');
         add('<div class="guide">'+A.icon('wheat')+' → '+A.icon('can')+' → '+A.icon('basket')+'</div>');
-        ['help1','help2','help3','help4','soil','seasonRule','restRule','queueRule','guestRule'].forEach(k=>p(k));
+        ['help1','help2','help3','help4','soil','mulchRule','seasonRule','restRule','queueRule','guestRule'].forEach(k=>p(k));
         if (!s.trial) p('help5'); else explain();
         button('gotIt',closeDialog,true); more(s.trial?'retry':'restart','reset'); break;
       case 'reset':
@@ -390,7 +392,49 @@
   }
   $('pause').onclick=togglePause; $('resume').onclick=togglePause;
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>chooseTab(b.dataset.tab));
+  let hauling=null, dragged=false;
+  const beds=$('plots');
+  function clearHaul(){
+    hauling=null;
+    for(const b of plots){delete b.dataset.fertile;delete b.dataset.aim;}
+  }
+  const under=e=>plots.indexOf(document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-plot]'));
+  beds.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0||limited())return;
+    dragged=false;
+    const i=plots.indexOf(e.target.closest('[data-plot]'));
+    if(!s.plots[i]?.crop||s.plots[i].left)return;
+    hauling={id:e.pointerId,i,x:e.clientX,y:e.clientY};
+    plots[i].setPointerCapture(e.pointerId);
+  };
+  beds.onpointermove=e=>{
+    if(hauling?.id!==e.pointerId)return;
+    const {i,x,y}=hauling;
+    if(!dragged&&Math.hypot(e.clientX-x,e.clientY-y)<10)return;
+    dragged=true;
+    const to=under(e);
+    plots.forEach((b,j)=>{
+      if(E.canMulch(s,i,j))b.dataset.fertile='1';
+      if(j===to)b.dataset.aim='1';else delete b.dataset.aim;
+    });
+  };
+  beds.onpointerup=e=>{
+    if(hauling?.id!==e.pointerId)return;
+    beds.onpointermove(e);
+    const {i}=hauling,to=under(e);
+    clearHaul();
+    if(dragged&&E.canMulch(s,i,to))perform('mulch',i,to);
+  };
+  beds.onpointercancel=beds.onlostpointercapture=e=>{if(hauling?.id===e.pointerId)clearHaul();};
+  beds.onkeydown=e=>{
+    const delta={ArrowUp:-3,ArrowDown:3,ArrowLeft:-1,ArrowRight:1}[e.key];
+    if(!e.shiftKey||!delta||e.repeat)return;
+    const i=plots.indexOf(e.target);
+    e.preventDefault();
+    if(E.canMulch(s,i,i+delta))perform('mulch',i,i+delta);
+  };
   $('plots').onclick=e=>{
+    if(dragged&&e.detail){dragged=false;return;}
     const b=e.target.closest('[data-plot]');
     if (!b || limited()) return;
     const id=Number(b.dataset.plot), p=s.plots[id];

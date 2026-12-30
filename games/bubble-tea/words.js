@@ -83,5 +83,7 @@
     ]
   };
   const entries = Object.entries(messages).map(([lang, row]) => [lang, Object.fromEntries(keys.map((key,i) => [key,row[i]]))]);
+  const drawMilk="按住倒奶 · 左右画纹，松手可换奶|Hold to pour · Slide to stripe, release to change milk|押して注ぐ · 左右で模様、離してミルク変更|꾹 눌러 붓고 좌우로 무늬, 떼면 우유 변경|Verse et glisse · Relâche pour changer de lait|Halten und malen · Loslassen zum Milchwechsel|Vierte y desliza · Suelta para cambiar la leche|Segure e deslize · Solte para trocar o leite|Giữ và vuốt để vẽ · Thả để đổi sữa|Basılı tutup çiz · Sütü değiştirmek için bırak|Tahan dan geser · Lepas untuk ganti susu|按住倒奶 · 左右畫紋，鬆手可換奶|Лей и рисуй · Отпусти для смены молока|Tieni e scorri · Rilascia per cambiare latte".split('|');
+  entries.forEach(([,row],i)=>row.drawMilk=drawMilk[i]);
   BooplandI18n.register('bubbleTea', Object.fromEntries(entries));
 })();

@@ -166,6 +166,13 @@
     shadow(c,p.x,p.y+23,30);
     shadow(c,q.x,q.y+g.radius*.93,g.radius*1.07);
     chain(c,p,q,g.length,b.hot);
+    if(s.t-b.reelAt<.21){
+      const u=1-(s.t-b.reelAt)/.21;
+      line(c,p.x,p.y,q.x,q.y,'rgba(25,141,130,'+u+')',5);
+      disc(c,q.x,q.y,g.radius+7,'','#358d84',3);
+    }else if(HareField.canReel(s)){
+      c.save();c.setLineDash([7,5]);disc(c,q.x,q.y,g.radius+11,'','#398d86',2.8);c.restore();
+    }
     if(s.inv>0){
       c.globalAlpha=s.inv<.45 ? 0.62+Math.sin(s.t*42)*.29:.98;
       disc(c,p.x,p.y,32,'#bde7df5e','#4e978a',2);

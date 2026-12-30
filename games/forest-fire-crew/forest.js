@@ -49,6 +49,11 @@
       const spots=[p,...directions.map((_,d)=>step(p,d))].filter(dry);
       return spots.some(i=>s.hot[i]||s.wet[i]<2)?spots:[];
     }
+    if(tool==='mist'&&!s.used&&s.water>0&&dry(p)&&!s.hot[p]){
+      // The spray fans out across the wind. It cannot put out a burning tile.
+      const d=(s.weather[s.turn].dir+1)%4;
+      return [-2,-1,0,1,2].map(n=>step(p,d,n)).filter(i=>dry(i)&&!s.hot[i]&&s.wet[i]<2);
+    }
     if(tool==='rescue')return s.map[p]==='deer'?[p]:[];
     return [];
   }
@@ -59,7 +64,8 @@
     if(tool==='rescue'){n.saved++;n.map[p]='grass';}
     else if(tool==='line'){n.map[p]='gap';n.wet[p]=0;}
     else {
-      if(tool==='truck')n.water--;else{n.planes--;n.used=2;}
+      if(tool==='truck'||tool==='mist')n.water--;else n.planes--;
+      if(tool!=='truck')n.used=2;
       for(const i of spots){n.hot[i]=0;n.wet[i]=2;}
     }
     settle(n);

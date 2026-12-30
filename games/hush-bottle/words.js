@@ -1,5 +1,7 @@
 BooplandI18n.register('hush-bottle', {
   "zh-CN": {
+    "echo": "放声时从一个落点拖到邻格，走一步后再响",
+    "echoNext": "下一步蓝圈回响，避开新警戒格",
     "threeStars": "拿到星星，{n} 步内到旗子旁。",
     "statusPrimary": "开门数",
     "statusSecondary": "步数",
@@ -68,6 +70,8 @@ BooplandI18n.register('hush-bottle', {
     "watch": "看守即将回岗，换条路或再引一次。"
   },
   "en": {
+    "echo": "Drag to an adjacent tile to echo after one step.",
+    "echoNext": "Blue echoes next step. Avoid new guards.",
     "threeStars": "Take the star and reach the flag in at most {n} steps.",
     "statusPrimary": "Doors opened",
     "statusSecondary": "Steps",
@@ -136,6 +140,8 @@ BooplandI18n.register('hush-bottle', {
     "watch": "Guard returning. Reroute or lure again."
   },
   "ja": {
+    "echo": "隣のマスへなぞると一歩後にもう一度鳴る",
+    "echoNext": "次の一歩で青い輪が鳴る。見張りに注意",
     "threeStars": "星を取り、{n}歩以内に旗へ。",
     "statusPrimary": "開いた扉",
     "statusSecondary": "歩数",
@@ -204,6 +210,8 @@ BooplandI18n.register('hush-bottle', {
     "watch": "見張りが戻る。迂回か再び誘導。"
   },
   "ko": {
+    "echo": "옆 칸까지 드래그하면 한 걸음 뒤 다시 울려요",
+    "echoNext": "다음 걸음에 파란 원이 울려요. 경비를 피해요",
     "threeStars": "별을 챙겨 {n}걸음 안에 깃발에 도착하세요.",
     "statusPrimary": "연 문",
     "statusSecondary": "걸음",
@@ -272,6 +280,8 @@ BooplandI18n.register('hush-bottle', {
     "watch": "경비가 돌아와요. 피하거나 유인해요."
   },
   "fr": {
+    "echo": "Glissez sur la case voisine pour un écho après un pas.",
+    "echoNext": "Le cercle bleu va sonner. Évitez les gardes.",
     "threeStars": "Prends l’étoile et rejoins le drapeau en {n} pas maximum.",
     "statusPrimary": "Portes",
     "statusSecondary": "Pas",
@@ -340,6 +350,8 @@ BooplandI18n.register('hush-bottle', {
     "watch": "Le garde revient. Dévie ou attire-le."
   },
   "de": {
+    "echo": "Zum Nachbarfeld ziehen. Nach einem Schritt ertönt das Echo.",
+    "echoNext": "Blau hallt beim nächsten Schritt. Wachen meiden.",
     "threeStars": "Hol den Stern und erreiche die Fahne in höchstens {n} Schritten.",
     "statusPrimary": "Offene Türen",
     "statusSecondary": "Schritte",
@@ -408,6 +420,8 @@ BooplandI18n.register('hush-bottle', {
     "watch": "Wache kehrt zurück. Umgehen oder locken."
   },
   "es": {
+    "echo": "Arrastra a la casilla vecina. Suena otra vez tras un paso.",
+    "echoNext": "El azul sonará al dar un paso. Evita guardias.",
     "threeStars": "Toma la estrella y llega a la bandera en {n} pasos o menos.",
     "statusPrimary": "Puertas",
     "statusSecondary": "Pasos",
@@ -476,6 +490,8 @@ BooplandI18n.register('hush-bottle', {
     "watch": "Vuelve el guardia. Desvíate o atráelo."
   },
   "pt-BR": {
+    "echo": "Arraste à casa vizinha para ecoar após um passo.",
+    "echoNext": "O azul soa no próximo passo. Evite os guardas.",
     "threeStars": "Pegue a estrela e chegue à bandeira em até {n} passos.",
     "statusPrimary": "Portas",
     "statusSecondary": "Passos",
@@ -544,6 +560,8 @@ BooplandI18n.register('hush-bottle', {
     "watch": "O guarda volta. Desvie ou atraia."
   },
   "vi": {
+    "echo": "Kéo sang ô bên để âm vang lại sau một bước.",
+    "echoNext": "Vòng xanh vang ở bước sau. Tránh lính canh.",
     "threeStars": "Lấy sao và đến cờ trong tối đa {n} bước.",
     "statusPrimary": "Mở cửa",
     "statusSecondary": "Bước",
@@ -612,6 +630,8 @@ BooplandI18n.register('hush-bottle', {
     "watch": "Lính canh sắp về. Đổi đường hoặc dụ đi lần nữa."
   },
   "tr": {
+    "echo": "Bitişik kareye sürükle. Bir adım sonra ses tekrarlanır.",
+    "echoNext": "Sonraki adımda mavi çalar. Nöbetçilere dikkat.",
     "threeStars": "Yıldızı al ve en fazla {n} adımda bayrağa ulaş.",
     "statusPrimary": "Açılan kapı",
     "statusSecondary": "Adım",
@@ -680,6 +700,8 @@ BooplandI18n.register('hush-bottle', {
     "watch": "Bekçiler dönmek üzere. Yolunu değiştir ya da yine ses bırak."
   },
   "id": {
+    "echo": "Seret ke petak sebelah agar bergema setelah selangkah.",
+    "echoNext": "Biru bergema di langkah berikut. Hindari penjaga.",
     "threeStars": "Ambil bintang dan capai bendera dalam maksimal {n} langkah.",
     "statusPrimary": "Pintu terbuka",
     "statusSecondary": "Langkah",
@@ -748,6 +770,8 @@ BooplandI18n.register('hush-bottle', {
     "watch": "Penjaga segera kembali. Ganti rute atau pancing lagi."
   },
   "zh-TW": {
+    "echo": "放聲時從落點拖到鄰格，走一步後再響",
+    "echoNext": "下一步藍圈回響，避開新警戒格",
     "threeStars": "拿到星星，{n} 步內到旗子旁。",
     "statusPrimary": "開門數",
     "statusSecondary": "步數",
@@ -816,6 +840,8 @@ BooplandI18n.register('hush-bottle', {
     "watch": "看守即將回崗，換條路或再引一次。"
   },
   "ru": {
+    "echo": "Проведи на соседнюю клетку для эха через шаг.",
+    "echoNext": "Синий круг зазвучит через шаг. Берегись стражи.",
     "threeStars": "Возьми звезду и доберись до флага за {n} шагов или меньше.",
     "statusPrimary": "Двери",
     "statusSecondary": "Шаги",
@@ -884,6 +910,8 @@ BooplandI18n.register('hush-bottle', {
     "watch": "Стража возвращается. Смени маршрут или снова отвлеки её."
   },
   "it": {
+    "echo": "Trascina alla casella vicina per un’eco dopo un passo.",
+    "echoNext": "Al prossimo passo suona il blu. Evita le guardie.",
     "threeStars": "Prendi la stella e raggiungi la bandiera in non più di {n} passi.",
     "statusPrimary": "Porte",
     "statusSecondary": "Passi",

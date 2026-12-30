@@ -163,7 +163,12 @@
         this.oval(tx,ty,4/s,4/s,'#ffbd59','#924621',1/s);
       }
       c.save(); c.translate(b.x,y); c.scale(r,r);
-      if(game.state==='ready') {
+      if(game.backspin) {
+        c.beginPath(); c.lineWidth=.54; c.strokeStyle='#337e77'; c.lineCap='round';
+        c.arc(0,0,2.55,-Math.PI/2,Math.PI*(2*game.backspin-.5)); c.stroke();
+        c.rotate(-game.time*24);
+        this.oval(1.68,0,.42,.42,'#dd8144');
+      } else if(game.state==='ready') {
         c.setLineDash([.28,.45]);
         this.oval(0,0,1.85,1.85,null,'#5a4a28',1.25/(s*r));
         c.setLineDash([]);

@@ -89,5 +89,14 @@ lv11|十二时|High Noon|正午|정오|Midi|Mittag|Mediodía|Meio-dia|Mười ha
     const [key,...row]=line.split('|');
     languages.forEach((code,i)=>messages[code][key]=row[i]);
   }
+  const extrawin = {
+    wind: "上发条|Wind up|巻く|감기|Remonter|Aufziehen|Dar cuerda|Dar corda|Lên cót|Kur|Putar|上發條|Завести|Carica",
+    wound: "已蓄力|Ready|蓄力済み|충전 완료|Chargé|Bereit|Listo|Pronto|Đã nạp|Hazır|Siap|已蓄力|Готово|Pronto",
+    spring: "开战后点炮牌或 Shift + A / D 上发条。该环停火 0.6 秒，换下一次快速转向。装填照常，换波清空。|During a wave, tap a gun card or Shift + A / D to wind it. Stop firing for 0.6 s for one fast turn. Reloads continue. Charge resets each wave.|戦闘中に砲か Shift + A / D で巻く。0.6秒休砲すると次の旋回が高速。装填は続き、次の波でリセット。|전투 중 포 또는 Shift + A / D로 감아요. 0.6초 멈추면 다음 회전이 빨라요. 장전은 계속되며 다음 웨이브에 초기화돼요.|En combat, touchez un canon ou Maj + A / D pour remonter. Le tir cesse 0,6 s pour un virage rapide. Recharge maintenue, réserve perdue à la vague suivante.|Im Kampf Kanone oder Umschalt + A / D zum Aufziehen. 0,6 s Feuerpause für eine schnelle Drehung. Nachladen läuft weiter. Ladung endet mit der Welle.|En combate toca el cañón o Mayús + A / D. Pausa 0,6 s para un giro rápido. La recarga continúa. Pierdes la carga al acabar la oleada.|Na batalha toque no canhão ou Shift + A / D. Pare 0,6 s para um giro rápido. A recarga continua. A carga zera a cada onda.|Trong trận chạm pháo hoặc Shift + A / D. Ngừng bắn 0,6 giây để xoay nhanh một lần. Nạp đạn tiếp tục. Mất cót sau mỗi đợt.|Savaşta topa dokun veya Shift + A / D. Bir hızlı dönüş için ateş 0,6 sn durur. Dolum sürer. Her dalgada sıfırlanır.|Saat bertempur ketuk meriam atau Shift + A / D. Berhenti 0,6 dtk untuk satu putaran cepat. Pengisian berlanjut. Tiap gelombang dimulai tanpa daya.|開戰後點炮牌或 Shift + A / D 上發條。該環停火 0.6 秒，換下一次快速轉向。裝填照常，換波清空。|В бою нажми на пушку или Shift + A / D. Пауза 0,6 с даёт быстрый поворот. Перезарядка продолжается, заряд сбрасывается после волны.|In battaglia tocca il cannone o Maiusc + A / D. Sospendi il fuoco per 0,6 s per una rotazione rapida. La ricarica prosegue. La carica scade a fine ondata.",
+  };
+  for(const [key,line] of Object.entries(extrawin)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{messages[lang][key]=values[i]});
+  }
   BooplandI18n.register('starhold',messages);
 })();

@@ -1,5 +1,7 @@
 BooplandI18n.register('key-bazaar', {
   "zh-CN": {
+    "loan": "每屋一次，点金框借回原键走一步",
+    "advice": "卖键后，每屋可以借回一个原键用一步。点金框或按 A 跳、D 右、L 左。撤回会还你这次机会。",
     "threeStars": "每间屋子的宝箱都要拿到。",
     "statusPrimary": "房间",
     "statusSecondary": "星星 · 卖键",
@@ -64,6 +66,8 @@ BooplandI18n.register('key-bazaar', {
     "expert2": "五间屋里有断桥。每间只能补一块，点虚线铺板，未铺板能直接走通也可省下拿奖励。交易星标已计入铺桥后的可达性。撤回可收回刚铺的板。"
   },
   "en": {
+    "loan": "Tap gold to reuse a sold key once per room.",
+    "advice": "Once per room, borrow one sold key for one move. Tap gold, or press A to jump, D for right, L for left. Undo restores the loan.",
     "threeStars": "Collect the chest in every room.",
     "statusPrimary": "Room",
     "statusSecondary": "Stars · Keys sold",
@@ -128,6 +132,8 @@ BooplandI18n.register('key-bazaar', {
     "expert2": "Five rooms with gaps. Tap a dashed space to bridge it, once per room. Save planks for bonus points. Trade stars account for bridges. Undo removes a new plank."
   },
   "ja": {
+    "loan": "金枠で売ったキーを部屋ごとに一度使える",
+    "advice": "各部屋で売ったキーを1回だけ借りられます。金枠をタップ、または A でジャンプ、D で右、L で左。戻すと再利用できます。",
     "threeStars": "全室で宝箱を取ろう。",
     "statusPrimary": "部屋",
     "statusSecondary": "星・売ったキー",
@@ -192,6 +198,8 @@ BooplandI18n.register('key-bazaar', {
     "expert2": "５部屋で板を１枚ずつ使える。点線をタップ。板を節約すると加点。取引の星は板を使う経路も含む。戻すと回収。"
   },
   "ko": {
+    "loan": "방마다 한 번 금색 칸을 눌러 판 키를 빌려요",
+    "advice": "방마다 판 키 하나를 한 번 빌려요. 금색 칸 또는 A 점프, D 오른쪽, L 왼쪽. 되돌리면 다시 쓸 수 있어요.",
     "threeStars": "모든 방에서 보물 상자를 챙기세요.",
     "statusPrimary": "방",
     "statusSecondary": "별 · 판 키",
@@ -256,6 +264,8 @@ BooplandI18n.register('key-bazaar', {
     "expert2": "다섯 방에 판자 하나씩 놓아요. 점선을 누르세요. 판자를 아끼면 보너스예요. 거래 별은 다리까지 고려해요. 되돌려 회수해요."
   },
   "fr": {
+    "loan": "Touchez l’or pour emprunter une touche par salle.",
+    "advice": "Empruntez une touche vendue pour un pas par salle. Touchez l’or ou appuyez sur A pour sauter, D pour la droite, L pour la gauche. Annuler rend cet usage.",
     "threeStars": "Récupère le coffre de chaque pièce.",
     "statusPrimary": "Salle",
     "statusSecondary": "Étoiles · Ventes",
@@ -320,6 +330,8 @@ BooplandI18n.register('key-bazaar', {
     "expert2": "Une planche par salle. Touche une case en pointillé. Économise pour marquer plus. Les étoiles tiennent compte des ponts. Annule pour récupérer."
   },
   "de": {
+    "loan": "Gold antippen. Einmal pro Raum alte Taste nutzen.",
+    "advice": "Leihe pro Raum eine verkaufte Taste für einen Zug. Tippe auf Gold oder drücke A zum Springen, D für rechts, L für links. Rückgängig erneuert die Leihe.",
     "threeStars": "Hol die Truhe in jedem Zimmer.",
     "statusPrimary": "Raum",
     "statusSecondary": "Sterne · Verkauf",
@@ -384,6 +396,8 @@ BooplandI18n.register('key-bazaar', {
     "expert2": "Je Raum ein Brett. Gestrichelte Stelle antippen. Sparen gibt Bonuspunkte. Die Sterne berücksichtigen Brücken. Rückgängig holt das Brett zurück."
   },
   "es": {
+    "loan": "Toca el dorado para recuperar una tecla por sala.",
+    "advice": "Usa una tecla vendida un turno por sala. Toca el marco dorado o pulsa A para saltar, D derecha, L izquierda. Deshacer devuelve el uso.",
     "threeStars": "Consigue el cofre de cada sala.",
     "statusPrimary": "Sala",
     "statusSecondary": "Estrellas · Ventas",
@@ -448,6 +462,8 @@ BooplandI18n.register('key-bazaar', {
     "expert2": "Una tabla por sala. Toca un hueco punteado. Ahorra para ganar puntos. Las estrellas cuentan puentes. Deshaz para recuperar."
   },
   "pt-BR": {
+    "loan": "Toque no dourado para usar uma tecla vendida por sala.",
+    "advice": "Use uma tecla vendida por um passo por sala. Toque na moldura dourada ou use A para pular, D para a direita, L para a esquerda. Desfazer devolve o uso.",
     "threeStars": "Pegue o baú de cada sala.",
     "statusPrimary": "Sala",
     "statusSecondary": "Estrelas · Vendas",
@@ -512,6 +528,8 @@ BooplandI18n.register('key-bazaar', {
     "expert2": "Uma tábua por sala. Toque no espaço pontilhado. Poupe para ganhar pontos. As estrelas incluem pontes. Desfaça para recuperar."
   },
   "vi": {
+    "loan": "Chạm ô vàng để mượn lại một phím mỗi phòng.",
+    "advice": "Mỗi phòng mượn được một phím đã bán trong một bước. Chạm khung vàng hoặc dùng A để nhảy, D sang phải, L sang trái. Hoàn tác sẽ trả lại lượt mượn.",
     "threeStars": "Lấy rương ở tất cả các phòng.",
     "statusPrimary": "Phòng",
     "statusSecondary": "Sao · Đã bán",
@@ -576,6 +594,8 @@ BooplandI18n.register('key-bazaar', {
     "expert2": "Cả 5 căn nhà đều có cầu gãy. Mỗi nhà được đặt 1 tấm ván vào ô nét đứt. Qua được mà không dùng ván thì có thưởng. Dấu ★ khi đổi nút đã tính cả việc vá cầu. Hoàn tác để thu lại ván vừa đặt."
   },
   "tr": {
+    "loan": "Her odada bir kez altına dokunup tuşunu ödünç al.",
+    "advice": "Oda başına bir hamleliğine satılmış bir tuşu ödünç al. Altın çerçeveye dokun veya A ile zıpla, D ile sağa, L ile sola git. Geri almak hakkı yeniler.",
     "threeStars": "Her odadaki sandığı al.",
     "statusPrimary": "Oda",
     "statusSecondary": "Yıldız · Satış",
@@ -640,6 +660,8 @@ BooplandI18n.register('key-bazaar', {
     "expert2": "Beş evde de kırık köprü var. Her evde kesikli bir boşluğa dokunup 1 tahta koyabilirsin. Kullanmadan geçersen bonus alırsın. Takas yıldızları onarılabilir yolları da hesaba katar. Geri alarak son tahtayı kaldırabilirsin."
   },
   "id": {
+    "loan": "Ketuk emas untuk pinjam satu tombol per ruang.",
+    "advice": "Pinjam satu tombol terjual untuk satu langkah tiap ruang. Ketuk bingkai emas atau tekan A untuk lompat, D untuk kanan, L untuk kiri. Urungkan untuk memulihkan kesempatan.",
     "threeStars": "Ambil peti di setiap ruangan.",
     "statusPrimary": "Ruangan",
     "statusSecondary": "Bintang · Terjual",
@@ -704,6 +726,8 @@ BooplandI18n.register('key-bazaar', {
     "expert2": "Di 5 rumah ada jembatan rusak. Ketuk celah putus-putus untuk memasang 1 papan per rumah. Lewati tanpa papan untuk bonus. Bintang pertukaran memperhitungkan jalur setelah diperbaiki. Batalkan untuk mengambil papan yang baru dipasang."
   },
   "zh-TW": {
+    "loan": "每屋一次，點金框借回原鍵走一步",
+    "advice": "賣鍵後，每屋可借回一個原鍵用一步。點金框或按 A 跳、D 右、L 左。復原會還你這次機會。",
     "threeStars": "每間屋子的寶箱都要拿到。",
     "statusPrimary": "房間",
     "statusSecondary": "星星 · 賣鍵",
@@ -768,6 +792,8 @@ BooplandI18n.register('key-bazaar', {
     "expert2": "五間屋裡有斷橋。每間只能補一塊，點虛線鋪板，未鋪板能直接走通也可省下拿獎勵。交易星標已計入鋪橋後的可達性。撤回可收回剛鋪的板。"
   },
   "ru": {
+    "loan": "Золотая рамка вернёт клавишу на ход раз за комнату.",
+    "advice": "Раз за комнату возьми проданную клавишу на ход. Нажми на золотую рамку или A для прыжка, D вправо, L влево. Отмена возвращает попытку.",
     "threeStars": "Собери сундуки во всех комнатах.",
     "statusPrimary": "Комната",
     "statusSecondary": "Звёзды · Продано",
@@ -832,6 +858,8 @@ BooplandI18n.register('key-bazaar', {
     "expert2": "В каждом из 5 домов есть разрыв. Нажмите на пунктирный проём, чтобы положить доску. На дом даётся одна доска. Если обойдётесь без неё, получите бонус. Звёзды в лавке учитывают возможный ремонт. Отмена вернёт только что уложенную доску."
   },
   "it": {
+    "loan": "Tocca l’oro per riusare un tasto una volta per stanza.",
+    "advice": "Riprendi un tasto venduto per un passo a stanza. Tocca la cornice dorata o usa A per saltare, D per destra, L per sinistra. Annulla per riavere il prestito.",
     "threeStars": "Raccogli il forziere di ogni stanza.",
     "statusPrimary": "Stanza",
     "statusSecondary": "Stelle · Vendite",

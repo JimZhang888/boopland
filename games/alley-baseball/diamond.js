@@ -55,6 +55,16 @@
    const dt=time-p.duration,dx=x-p.x,dy=y-p.y;
    const lenience=.185+p.duration*.038;
    const distance=Math.hypot(dx,dy*1.22),error=dt/lenience;
+   if(swing.bunt===true){
+     // A deadened tap is easier to time. Steering into the unguarded lane takes precision.
+     const angle=dx*68+error*11,loft=4;
+     let kind='sacrifice';
+     if(Math.abs(error)>1.04||distance>.95)kind='miss';
+     else if(Math.abs(angle)>45)kind='foul';
+     else if(Math.abs(dy)>.42)kind='out';
+     else if(Math.abs(error)<.54&&Math.abs(dx)>=.24&&Math.abs(dx)<=.54&&dx*p.shift<=0)kind='hit';
+     return {kind,dt,dx,dy,bases:1,sweet:0,metres:Math.round(19+9*Math.abs(dx)),angle,loft};
+   }
    const angle=error*59+dx*22;
    const sweet=clamp(1-Math.abs(error)*.52-distance*.64,0,1);
    const loft=19+dy*60-Math.abs(error)*9;
@@ -95,6 +105,14 @@
      let base=1;
      while(base<8&&(n.bases&base))base<<=1;
      if(base===8)n.scored=1;else n.bases|=base;
+   }
+   if(event==='sacrifice'){
+     if(n.bases&&n.outs<2){
+       n.scored=n.bases>>2;
+       n.bases=(n.bases<<1)&7;
+       n.strikes=n.balls=0;
+       n.outs++;
+     }else event='out';
    }
    if(event==='out'||event==='strikeout'){n.outs++;n.streak=0}
    if(event==='hit'||event==='homer'){

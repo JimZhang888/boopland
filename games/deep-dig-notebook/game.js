@@ -103,6 +103,7 @@
     }else inform(r.code,r.values,!r.ok||r.code==='dark');
     if(state.completed>before&&state.phase!=='won')inform('reward',{value:E.REWARDS.slice(before,state.completed).reduce((a,b)=>a+b,0)});
     if(prior!==state.flags.join()&&state.expedition&&state.y)inform(state.flags.includes(2)?'homeNow':'survey');
+    if(!y&&state.y&&E.pulsePlan(state).ok&&r.code==='dug')inform('pulseTip');
     if(state.y&&state.energy<=3&&r.ok)inform(state.cell?'danger':'surface',{},true);
     renderUI();
     if(state.phase==='stranded')openRescue();else if(state.phase==='won')openWin();
@@ -124,7 +125,15 @@
       if(edge){q.strokeStyle=edge;q.lineWidth=width;q.stroke(p);}
     };
     stroke('M5 37Q25 31 43 37Q40 43 11 41Z','#60452522',null);
-    if(kind==='root'){
+    if(kind==='stone'){
+      stroke('M5 18L19 6L39 13L44 31L24 42L9 36Z','#b49e87');
+      stroke('M6 18L19 7L38 13L25 24L12 26Z','#eddbb8');
+      stroke('M9 36L25 24L43 30L24 42Z','#90795d');
+      stroke('M13 20L21 13M25 24L29 14',null,'#fff2cd',1.4);
+    }else if(kind==='soil'){
+      stroke('M4 36Q8 21 17 25Q22 8 28 18Q42 15 44 37Q34 43 4 36Z','#b68855');
+      stroke('M13 29L16 27M23 22L27 23M25 34L34 31M34 24L36 27',null,'#ffe9be',2);
+    }else if(kind==='root'){
       stroke('M8 1Q22 9 23 19Q25 30 17 36L14 47L21 38L26 29L34 36L35 45L37 36Q24 20 28 18L34 11L45 9L35 8L25 14L15 1','#b9804d');
       stroke('M13 3Q25 14 24 22L22 30M27 27L34 34',null,'#ffe8aa',1.5);
       stroke('M17 23Q10 25 5 15Q15 12 17 23M30 24Q29 13 43 16Q40 25 30 24','#8aab69');
@@ -414,7 +423,7 @@
   function openHelp(welcome=false){
     modal(welcome?'welcome':'help','helpTitle');
     const intro=node('div',undefined,'intro'),img=node('img');img.src='cover-art-v2.webp';img.alt='';
-    const tips=node('div');tips.append(node('h3',t('title')),node('p',t('guide')),node('p',t('land')));
+    const tips=node('div');tips.append(node('h3',t('title')),node('p',t('guide')),node('p',t('land')),node('p',t('pulseTip')));
     intro.append(img,tips);body().append(intro);
     if(!restored.ok||!storageOK)body().prepend(node('p',t(!restored.ok?'saveBroken':'saveOff'),'save-note'));
     if(welcome&&raw&&restored.ok)body().append(node('p',t(state.expedition?'trip':'classic')+' · #'+state.seed+' · '+state.completed+'/12 · '+state.y+' m','end-stats'));
@@ -587,11 +596,31 @@
     b.append(node('p',t('seed',{value:state.seed})));
     modalButton('close',closeModal);focusModal();
   }
+  function openPulse(){
+    modal('pulse','pulseTitle');
+    const plan=E.pulsePlan(state);
+    const row=node('div',undefined,'pulse-faces');
+    for(const f of plan.faces){
+      const label=node('b','↑←→↓'[f.i]+' '+f.cost+' → 1');
+      const sample=node('canvas'),tile=state.map[f.id];sample.width=sample.height=80;
+      const q=sample.getContext('2d');
+      if(tile.kind==='relic')badge(q,40,40,76,tile.relic);
+      else specimen(q,tile.kind,0,0,80,tile.zone);
+      label.prepend(sample);row.append(label);
+    }
+    body().append(node('p',t('pulseHelp')),row);
+    modalButton('cancel',resume,false);
+    const fire=modalButton('pulseTitle',()=>{closeModal();act({type:'pulse'});});
+    fire.id='fire-pulse';fire.disabled=!plan.ok;
+    if(plan.ok)body().append(node('p',t('pulseSave',{n:plan.saved}),'end-stats'));
+    focusModal();
+  }
   function openRoutes(){
     modal('routes','review');
     const b=body(),plan=E.forecast(state),recent=state.history.slice();
     if(state.y){
       b.append(node('p',t('lift',plan)+' · '+t('safe',plan),'end-stats'));
+      b.append(button('✴ '+t('pulseTitle'),openPulse,'descend'));
       recent.unshift({track:state.track,number:state.trips,spent:state.spent,sale:plan.sale});
     }
     const tabs=node('div',undefined,'trips');
@@ -646,7 +675,7 @@
     const x=Math.floor((event.clientX-b.left)*camera.width/b.width/camera.tile+camera.x);
     const y=Math.floor((event.clientY-b.top)*camera.height/b.height/camera.tile+camera.y);
     const dx=x-state.x,dy=y-state.y;
-    if(!dx&&!dy)return;
+    if(!dx&&!dy)return state.y?openPulse():undefined;
     if(Math.abs(dx)+Math.abs(dy)===1){
       const action={type:'step',dx,dy};
       const result=act(action);
@@ -689,7 +718,8 @@
       event.preventDefault();if(event.repeat&&state.energy<=1)return;
       const [dx,dy]=dirs[k];act({type:'step',dx,dy});
     }else if(!event.repeat){
-      if(k==='r'){event.preventDefault();act({type:'return'});}
+      if(k==='f'&&state.y){event.preventDefault();openPulse();}
+      else if(k==='r'){event.preventDefault();act({type:'return'});}
       else if(k==='e'){event.preventDefault();act({type:'cell'});}
       else if(k==='p'||k==='escape'){event.preventDefault();openPause();}
     }
@@ -699,7 +729,7 @@
   window.addEventListener('boopland:languagechange',()=>{
     localize();
     const refresh={welcome:()=>openHelp(true),help:openHelp,pause:openPause,shop:openShop,journal:openJournal,
-      restart:openRestart,rescue:openRescue,win:openWin,seed:()=>openSeed(seedFrom,seedDraft),routes:openRoutes,classic:openRestart};
+      restart:openRestart,rescue:openRescue,win:openWin,seed:()=>openSeed(seedFrom,seedDraft),routes:openRoutes,pulse:openPulse,classic:openRestart};
     refresh[modalType]?.();
   });
   new ResizeObserver(draw).observe($('stage'));

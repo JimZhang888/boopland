@@ -9,6 +9,7 @@
   const icons={
     back:'M20 12H4L12 4M4 12l8 8',help:'M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0 M9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14M12 17v.2',
     album:'M12 6Q7 3 2 5v14q5-2 10 1q5-3 10-1V5q-4-2-10 1Z M12 6v14M6 8l2 .4M16 8l2-.4M6 12l2 .5',
+    trim:'M4 16a3 3 0 1 0 4 4a3 3 0 1 0 -4 -4M4 4a3 3 0 1 0 4 4a3 3 0 1 0 -4 -4M8 8l13 11M8 16L21 5',
     undo:'M9 4L3 10l6 6 M3 10q21-3 17 10Q18 15 13 15',
     reset:'M4 4v6h6 M4 10a8 8 0 1 1 1 7',rotate:'M14 3q6 1 7 8l-4-3M21 11l2-5M2 13l8-6 8 10-8 6Z',
     less:'M5 12h14',more:'M5 12h14M12 5v14',add:'M3 6Q3 3 6 3H18Q21 3 21 6V14L14 21H6Q3 21 3 18Z M14 21V14H21 M7 10H14 M10.5 6.5V13.5',
@@ -17,6 +18,7 @@
   };
   for(const el of document.querySelectorAll('[data-icon]'))el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[el.dataset.icon]+'"/></svg>';
   const key='boopland.magic-scrapbook.v1',copy=ps=>ps.map(p=>({...p}));
+  let trimming=false;
   let index=0,l,ps,undo=[],sel=-1,result,drag=null,knob=null,finished=0,pop=0,mode='',chosen,advice='',stored=true;
   const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
     levels: ['pages'],
@@ -43,6 +45,8 @@
     return !!q&&Array.isArray(v)&&(q.free?v.length<=24:v.length===q.items.length)&&v.every((p,i)=>
       p&&typeof p.id==='string'&&Object.hasOwn(Paper.shapes,p.id)&&(q.free||q.items[i][0]===p.id)
       &&[p.x,p.y,p.s,p.a,p.z].every(Number.isFinite)&&p.x>=0&&p.x<=W&&p.y>=0&&p.y<=H&&p.s>=lo&&p.s<=(q.limit||hi)
+      &&(p.cut===undefined||p.z&&Array.isArray(p.cut)&&p.cut.length===3&&p.cut.every(Number.isFinite)
+        &&Math.abs(Math.hypot(p.cut[0],p.cut[1])-1)<.001&&p.cut[2]>=0&&p.cut[2]<=180)
       &&p.z>=0&&p.z<100000&&Math.abs(p.a)<=360&&(p.z||JSON.stringify([p.x,p.y,p.a,p.s])===JSON.stringify([q.items[i]?.[1],q.items[i]?.[2],q.items[i]?.[3]||0,1])));
   }
   try{
@@ -94,10 +98,15 @@
   function update(){
     dirty=true;
     const win=result.ok;
+    if(sel<0||win)trimming=false;
+    $('trim').hidden=sel<0||win;
+    $('trim').setAttribute('aria-pressed',trimming);
+    board.classList.toggle('trimming',trimming);
     $('count').textContent=new Set(collection.filter(e=>e.n<free).map(e=>e.n)).size+'/'+free;
     $('page').textContent=l.free?'✎':String(index+1).padStart(2,'0');
     $('goal').textContent=t(l.free?'studio':'goal'+index);
     $('hint').textContent=t(win?(!stored?'volatile':isNew?'new':'win'):advice||(l.free?ps.length?'handle':'blank':sel>=0?'handle':ps.some(p=>p.z)?'adjust':'cut'));
+    if(trimming)$('hint').textContent=t('howTrim');
     $('edit').hidden=win;$('success').hidden=!win;
     $('next').textContent=t(index===free-1?'album':'next');
     $('backstep').disabled=$('undo').disabled=!undo.length;$('reset').disabled=!ps.some(p=>p.z);
@@ -132,8 +141,8 @@
     if(pop&&!glint&&now-pop>=220){dirty=true;pop=0}
     if(dirty||drag||u<1||glint||now-last>50){
       ctx.setTransform(board.width/W,0,0,board.height/H,0,0);
-      knob=drag?(drag.type==='size'?drag.point:null):findKnob(ps[sel]);
-      Scene.render(ctx,l,ps,result,{t,sel,grabbing:!!drag&&drag.type!=='trace',trace:drag?.type==='trace'?drag.points:undefined,knob,u,glint});
+      knob=trimming?null:drag?(drag.type==='size'?drag.point:null):findKnob(ps[sel]);
+      Scene.render(ctx,l,ps,result,{t,sel,grabbing:!!drag&&drag.type!=='trace',trace:drag?.type==='trim'?[drag.start,drag.point]:drag?.type==='trace'?drag.points:undefined,knob,u,glint});
       last=now;dirty=false;
     }
     if(!resizing&&motion&&(!l.free||u<1||pop||drag))repaint();
@@ -175,12 +184,20 @@
     board.setPointerCapture(e.pointerId);
     const q=point(e),resize=sel>=0&&knob&&dist(q,knob)<26,i=resize?sel:pick(q);
     drag={id:e.pointerId,start:q,before:copy(ps),previous:sel,type:resize?'size':i<0?'trace':'move',points:[q]};
-    if(i>=0)lift(i);
+    if(trimming){drag.type='trim';drag.point=q}
+    else if(i>=0)lift(i);
     result=evaluate(l,ps);dirty=true;repaint();
   });
   function move(e) {
     if(drag?.id!==e.pointerId)return;
     const q=point(e),from=drag.start;
+    if(drag.type==='trim'){
+      drag.point=q;
+      const cut=Scrap.trim(ps[sel],from,q);
+      ps[sel]={...drag.before[sel]};
+      if(cut)ps[sel].cut=cut;
+      result=evaluate(l,ps);dirty=true;repaint();return;
+    }
     if(drag.type!=='size'&&dist(q,drag.points.at(-1))>=3)drag.points.push(q);
     if(drag.type!=='trace'){
       const p=ps[sel],b=drag.before[sel];
@@ -223,6 +240,9 @@
     move(e);
     const {points,start,type,before}=drag,q=point(e);
     drag=null;
+    if(type==='trim'){
+      trimming=false;record(before);applied();return;
+    }
     // Starting a loop right on the dashed rim also counts, even though
     // the rim lies inside the enlarged touch target for a normal drag.
     const rim=type==='move'&&points.length>7&&dist(q,start)<55?circled(points,before):-1;
@@ -250,6 +270,7 @@
     if(sel<0||result.ok||drag)return;
     const before=copy(ps);f(ps[sel]);normalize(ps[sel],l);record(before);applied();
   }
+  $('trim').onclick=()=>{if(!drag&&sel>=0){trimming=!trimming;update()}};
   $('rotate').onclick=()=>tweak(p=>p.a+=15);
   $('less').onclick=()=>tweak(p=>p.s-=.12);
   $('more').onclick=()=>tweak(p=>p.s+=.12);
@@ -297,7 +318,7 @@
     cancel();mode=k;
     $('heading').textContent=t(k);content.replaceChildren();
     if(k==='help'){
-      for(const id of ['how','how2','how3'])el('p',content,t(id));
+      for(const id of ['how','how2','how3','howTrim'])el('p',content,t(id));
       button(content,t('album'),()=>panel('album'));
     }else if(k==='album'){
       const grid=el('div',content,'','grid');
@@ -366,6 +387,17 @@
     if(dialog.open||drag||e.altKey)return;
     if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){e.preventDefault();$('undo').click();return}
     if(sel<0||e.ctrlKey||e.metaKey)return;
+    if(e.code==='KeyC'&&!e.repeat){$('trim').click();return}
+    if(trimming&&e.key.startsWith('Arrow')){
+      e.preventDefault();
+      const p=ps[sel],a=Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft'),
+        b=Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp');
+      const cut=Scrap.trim(p,{x:p.x+12*a+40*b,y:p.y+12*b-40*a},{x:p.x+12*a-40*b,y:p.y+12*b+40*a});
+      trimming=false;
+      if(cut)tweak(p=>p.cut=cut);
+      else update();
+      return;
+    }
     const step=e.shiftKey?12:3;
     const keys={ArrowUp:p=>p.y-=step,ArrowDown:p=>p.y+=step,ArrowLeft:p=>p.x-=step,ArrowRight:p=>p.x+=step,r:p=>p.a+=15,'+':p=>p.s+=.12,'-':p=>p.s-=.12};
     if(Object.hasOwn(keys,e.key)){e.preventDefault();tweak(keys[e.key])}

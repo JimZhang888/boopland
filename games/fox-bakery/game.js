@@ -30,7 +30,7 @@ function msg(id){
 }
 function paint(time){
  const ratio=drag?.ratio||0;
- A.draw({o,w,bought:p.bought,ratio,t:(w.count+ratio)/B.count(o,stage),pointer:drag?.pos},time)
+ A.draw({o,w,bought:p.bought,ratio,t:(w.count+ratio)/B.count(o,stage,w),pointer:drag?.pos},time)
 }
 let lastDraw=0;
 function loop(time){
@@ -76,8 +76,9 @@ function process(){
  }else if(stage<4){
    if(stage===2)html=btn('undo',t('change'));
    else{
-     const n=B.count(o,stage);
+     const n=B.count(o,stage,w);
      html='<div id="strokes">'+Array.from({length:n},(_,j)=>'<i class="'+(w.count>j?'done':'')+'"></i>').join('')+'<b>'+w.count+' / '+n+'</b></div>'
+      if(stage===3)html+=btn('weave',t(w.weave?'plainCut':'weave'),'','aria-pressed="'+!!w.weave+'"');
    }
  }else if(stage<=5){
    html=band()+btn('time',t(stage===4?'hold':running?'out':'in'),'primary');
@@ -140,8 +141,8 @@ function gesture(e){
  drag.pos=[x,y];drag.ratio=Math.max(0,Math.min(1,along/length));paint();
  if(along>=length-14){
    w.count++;
-   if(w.count>=B.count(o,stage)){advance();return}
-   if(stage===3)drag=null;
+   if(w.count>=B.count(o,stage,w)){advance();return}
+   if(stage===3&&(!w.weave||Math.hypot(x-B.path(o,w)[0],y-B.path(o,w)[1])>30))drag=null;
    else drag={id:e.pointerId,ratio:0,pos:[x,y]};
    save();process();paint()
  }
@@ -164,7 +165,7 @@ window.addEventListener('pointerup',e=>{
  if(e.pointerId===hold){if(e.pointerType==='touch')lastTouch=e.pointerId;finish();return}
  if(drag?.id===e.pointerId){gesture(e);if(drag?.ratio>.15)msg('trace');drag=null;paint()}
 });
-window.addEventListener('pointercancel',e=>{
+for(const event of ['pointercancel','lostpointercapture'])window.addEventListener(event,e=>{
  if(e.pointerId===hold){halt();paint()}
  if(e.pointerId===drag?.id){drag=null;paint()}
 });
@@ -196,7 +197,7 @@ function sheet(s){
    const rows=[['sales',n],['gross',summary.gross],['tip',summary.tip],['cost',-summary.cost],['shop',-summary.decor],['net',coin(summary.net)]];
    body=pairs(rows)+'<div class="history">'+p.sales.map((sale,i)=>{
      const ord=B.order(i,p),b=B.bill(ord,sale,p.bought[0]>=0&&p.bought[0]<=i);
-     return '<div><small>'+ord.day+' · '+ord.num+'</small>'+img(B.breads[ord.r])+img(B.flavors[sale.fill])+star(b.stars)+'<b>'+b.gross+' − '+b.cost+' = '+b.net+'</b></div>'
+     return '<div><small>'+ord.day+' · '+ord.num+(sale.weave?' ✧':'')+'</small>'+img(B.breads[ord.r])+img(B.flavors[sale.fill])+star(b.stars)+'<b>'+b.gross+' − '+b.cost+' = '+b.net+'</b></div>'
    }).reverse().join('')+'</div>';
    foot=btn('album',t('album'))+(p.closed?'':btn('shop',t('shop')));
  }else if(s==='night'||s==='ending'){
@@ -246,12 +247,16 @@ function act(id,e){
    const f=Number(id.slice(-1));if(o.s&&o.f!==f){msg('must');return}
    w.fill=f;msg();save();render()
  }
+ if(id==='weave'&&stage===3&&!drag){
+   if(w.weave)delete w.weave;else w.weave=true;
+   w.count=0;msg();save();render()
+ }
  if(id==='undo'&&stage===2){w.fill=-1;drag=null;save();render()}
  if(id==='time'&&(stage===5||stage===4&&e.detail===0)){running?finish():begin()}
  if(id==='sell'&&stage===6){
    const {fill,rise,heat}=w;
    const recovering=!!p.held;
-   p=B.sell(p,{fill,rise,heat});save();
+   p=B.sell(p,{fill,rise,heat,...B.signature(w)});save();
    render();
    if(p.closed)show(closedSheet());
    else if(p.failed)show('fail');
@@ -287,7 +292,7 @@ window.addEventListener('keydown',e=>{
    if(stage===2&&w.fill<0)return;
    const [x,y,u,v]=B.path(o,w);
    const arrow=Math.abs(u-x)>Math.abs(v-y)?u>x?'ArrowRight':'ArrowLeft':v>y?'ArrowDown':'ArrowUp';
-   if(e.key===arrow&&!drag){e.preventDefault();if(++w.count===B.count(o,stage))advance();else{process();paint();save()}}
+   if(e.key===arrow&&!drag){e.preventDefault();if(++w.count===B.count(o,stage,w))advance();else{process();paint();save()}}
  }else if(stage<6&&(e.key===' '||e.key==='Enter')){e.preventDefault();running?finish():begin()}
 });
 function pause(){if(!ready)return;if(!screen&&running)show('pause');else halt()}

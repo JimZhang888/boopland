@@ -35,15 +35,29 @@ const PegPuzzles = (() => {
     }
     return {cells,byName,widths,jumps,codes,transforms};
   });
-  const legal=(state,m)=>Boolean(m && (state&m.mask)===m.pair);
-  const won=(board,state)=>board.goal ? state===board.goal.bit : state!==0n && (state&(state-1n))===0n;
+  // The low bits are the original occupancy. The optional upper copy tracks
+  // one protected pea, so two equal layouts can have different legal jumps.
+  const mask=(1n<<64n)-1n;
+  const gold=state=>state>>64n;
+  const legal=(state,m)=>Boolean(m && (state&m.mask)===m.pair && gold(state)!==m.over.bit);
+  function step(state,m){
+    const ends=m.from.bit|m.to.bit;
+    const shift=(gold(state)&ends)?ends<<64n:0n;
+    // Also self-inverse for drag retraction and decoding a puzzle backwards.
+    return state^m.mask^shift;
+  }
+  function won(board,state){
+    const peas=state&mask;
+    if(board.escort&&gold(state)!==board.goal.bit)return false;
+    return board.goal ? peas===board.goal.bit : peas!==0n && (peas&(peas-1n))===0n;
+  }
   function jump(board,state,from,to){
     const move=board.codes.get(from+to);
-    return legal(state,move)?state^move.mask:state;
+    return legal(state,move)?step(state,move):state;
   }
   function remaining(state){
     let n=0;
-    for(;state;state&=state-1n)n++;
+    for(state&=mask;state;state&=state-1n)n++;
     return n;
   }
   function stats(path){
@@ -55,29 +69,30 @@ const PegPuzzles = (() => {
     }
     return {turns,chain,longest};
   }
-  function puzzle(line){
+  function puzzle(line,escort=false){
     const [shape,finish,solution]=line.split(':'), form=forms[shape];
     const goal=finish==='-'?null:form.byName.get(finish);
     const route=solution.match(/.{4}/g).map(c=>form.codes.get(c));
     if(goal===undefined || (goal&&goal!==route.at(-1).to))throw Error('Invalid finish');
-    let initial=route.at(-1).to.bit;
+    const finishState=bit=>escort?bit|(bit<<64n):bit;
+    let initial=finishState(route.at(-1).to.bit);
     for(let i=route.length-1;i>=0;i--){
       const m=route[i];
       if((initial&m.mask)!==m.to.bit)throw Error('Invalid reverse jump '+m.code);
-      initial^=m.mask;
+      initial=step(initial,m);
     }
     // Symmetries may only be cached when they preserve both the board and the star.
     const known=new Map();
     for(const map of form.transforms){
       if(goal&&map.get(goal)!==goal)continue;
-      let state=map.get(route.at(-1).to).bit;
+      let state=finishState(map.get(route.at(-1).to).bit);
       for(let i=route.length-1;i>=0;i--){
         const m=route[i],move=form.codes.get(map.get(m.from).name+map.get(m.to).name);
-        state^=move.mask;
+        state=step(state,move);
         if(!known.has(state)) known.set(state,move);
       }
     }
-    return {...form,shape,goal,initial,route,known,par:stats(route).turns};
+    return {...form,shape,goal,escort,initial,route,known,par:stats(route).turns};
   }
   // A bounded search never treats an exhausted budget as proof of a dead end.
   function* search(board,start,budget=42000){
@@ -89,7 +104,7 @@ const PegPuzzles = (() => {
       if(visited.size%96===0)yield;
       for(const move of board.jumps){
         if(!legal(state,move))continue;
-        if(yield* visit(state^move.mask)){
+        if(yield* visit(step(state,move))){
           board.known.set(state,move);
           return true;
         }
@@ -590,8 +605,28 @@ const PegPuzzles = (() => {
 2:G4:E4E2E1E3A4C4C4C2C2E2E2E4E4G4
 6:C5:E1E3E4G4E3G3G3G5G5E5E5E7E7C7C7C5
 `.trim().split('\n').map(s=>s.trim());
-  const boards=lines.slice(0,order.length).map(puzzle);
-  const dailyCount=lines.length-order.length;
-  const daily=day=>puzzle(lines[order.length+((day%dailyCount)+dailyCount)%dailyCount]);
-  return {boards,order,daily,dailyCount,coordinate,legal,jump,remaining,won,stats,search};
+  const firstDaily=order.length;
+  const boards=lines.slice(0,firstDaily).map(line=>puzzle(line));
+  const dailyCount=lines.length-firstDaily;
+  const daily=day=>puzzle(lines[firstDaily+((day%dailyCount)+dailyCount)%dailyCount]);
+  // Append a chapter without shifting saved level IDs or the daily rotation.
+  const escortRoutes=`
+1:E4:D4D6C4C6C6E6E6E4
+1:C2:C3E3D6D4C4E4E4E2E2C2
+3:C2:D2D4C5E5E5E3E2E4E4C4C4C2
+5:D7:D3F3B3D3D3D5C5E5F3F5F5D5D5D7
+2:D1:F5D5C3E3E3E5G3E3D5F5F5F3F3D3D3D1
+7:B4:C3C5C6C4E5E3E3C3C3C5E6C6C6C4D4B4
+6:E3:C4E4B5B3B3D3C5E5E5E3E3C3C3C1C1E1E1E3
+4:B5:D5D7F5D5E7E5E5C5B7B5B5D5D4D6D6B6D7B7B7B5
+8:E4:F4F2F2D2B5D5B6D6D6D4E6E4E4C4C4C2C2E2E2E4
+5:E5:D4B4G4E4C6C4E3E5E5C5B4D4E6C6C6C4C4E4C3E3E3E5
+2:D1:C3E3C7C5C5C3E4C4D7D5D5F5F5F3F3D3B4D4D4D2B3D3D3D1
+6:B3:F2F4B5D5C3C5C6E6G4E4E4C4C4C6G5E5E5E7E7C7C7C5D5B5B5B3
+`.trim().split('\n');
+  for(const line of escortRoutes){
+    order.push(boards.length);
+    boards.push(puzzle(line,true));
+  }
+  return {boards,order,daily,dailyCount,coordinate,legal,jump,remaining,won,stats,search,step,gold};
 })();

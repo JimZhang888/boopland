@@ -256,18 +256,18 @@ const dict={
     "whitePlayer": "CPU · Trắng",
     "board": "Bảng Reversi 8x8",
     "legend": "Ô có thể đi",
-    "difficulty": "Tình trạng khó",
+    "difficulty": "Độ khó",
     "easy": "Nhập môn",
     "advanced": "Nâng cao",
     "restart": "Ván mới",
     "rulesMove": "Anh chơi đen và đi trước. Đặt một đĩa trên một chấm bút chì để bắt một chuỗi đĩa trắng giữa hai đĩa đen. Mỗi đường bị nhốt sẽ lật ngược, ngang, dọc hoặc chéo.",
-    "rulesPass": "Một bên không có động tác hợp lệ sẽ tự động đi tiếp. Khi không bên nào có thể di chuyển, đếm các đĩa, ngay cả khi các ô vẫn trống. Người có số điểm cao thắng. Một con số bằng nhau là hòa.",
+    "rulesPass": "Bên hết nước đi hợp lệ sẽ tự động bỏ lượt. Khi cả hai hết nước đi, ván đấu kết thúc dù còn ô trống. Thông thường, bên có nhiều quân hơn thắng. Số quân bằng nhau thì hòa.",
     "rulesKeys": "Để chơi trên bàn phím, Tab đến bảng, di chuyển bằng phím mũi tên và nhấn Enter hoặc Space để đặt đĩa.",
     "yourTurn": "Lượt bạn",
     "thinking": "Trắng đang suy nghĩ",
-    "win": "Anh thắng rồi",
+    "win": "Bạn thắng",
     "lose": "Trắng thắng",
-    "draw": "Bỏ cuộc",
+    "draw": "Hòa",
     "options": "Có thể đi · {n}",
     "computerHelp": "Đang chọn một hình vuông...",
     "passWhite": "Trắng hết nước, bạn đi tiếp.",
@@ -276,7 +276,7 @@ const dict={
     "lastMove": "Nước trước · {pos}",
     "black": "Đĩa đen",
     "white": "Đĩa trắng",
-    "empty": "Đường vuông rỗng",
+    "empty": "Ô trống",
     "legal": "Ô có thể đi"
   },
   "tr": {
@@ -298,7 +298,7 @@ const dict={
     "thinking": "Beyaz düşünüyor",
     "win": "Kazandın",
     "lose": "Beyaz kazanır",
-    "draw": "Tahmin et",
+    "draw": "Berabere",
     "options": "Olası hamleler · {n}",
     "computerHelp": "Bir kare seçiyor...",
     "passWhite": "Beyaz pas geçiyor, yine sen oyna.",
@@ -437,6 +437,11 @@ const dict={
 };
 const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
 const rows=`corners|角位|Corners|角|귀|Coins|Ecken|Esquinas|Cantos|Góc|Köşeler|Sudut|角位|Углы|Angoli
+few|少子|Fewer|少数勝|적게|Moins|Wenig|Menos|Menos|Ít quân|Az taş|Sedikit|少子|Меньше|Meno
+fewGoal|少子局 · 终局子少者胜。让对手多翻，别困在角上。|Fewer discs win. Let your rival flip more. Avoid corners.|最後に石が少ない方が勝ち。隅を避けて返させよう。|마지막에 돌이 적으면 승리. 귀를 피해 상대가 많이 뒤집게 해요.|Moins de pions pour gagner. Évitez les coins.|Weniger Steine gewinnen. Meide die Ecken.|Gana quien tenga menos fichas. Evita las esquinas.|Vence quem tiver menos peças. Evite os cantos.|Ít quân hơn sẽ thắng. Tránh góc, để đối thủ lật nhiều.|Az taş kazanır. Köşelerden kaçın.|Keping lebih sedikit menang. Hindari sudut.|少子局 · 終局子少者勝。讓對手多翻，別困在角上。|Победа за меньшим числом фишек. Избегайте углов.|Vince chi ha meno pezzi. Evita gli angoli.
+fewGreedy|惜子|Frugal|節約|절약|Sobre|Sparsam|Ahorro|Cautela|Dè sẻn|Tutumlu|Hemat|惜子|Эконом|Parsimonia
+fewDesc|避开角位，尽量少翻|Avoids corners and flips as few as possible|隅を避け、なるべく少なく返す|귀를 피해 적게 뒤집기|Évite les coins et les grandes prises|Meidet Ecken und dreht möglichst wenig um|Evita esquinas y gira pocas|Evita cantos e vira poucas peças|Tránh góc, lật ít nhất có thể|Köşelerden kaçınır, az çevirir|Hindari sudut dan balik sesedikit mungkin|避開角位，盡量少翻|Избегает углов и больших захватов|Evita gli angoli e le grandi prese
+fewHelp|少子局单独存盘。夹子、停着不变，少子方赢，同数和棋。提示与复盘也按少子推演，子差越小越有利。|Fewer has its own save. Flips and passes stay the same. Fewest discs wins, equal counts draw. Hints and review favor smaller margins.|少数勝は別保存。返し方とパスは同じです。石が少ない方が勝ち、同数は引き分け。ヒントと棋譜では石差が小さいほど有利です。|적게 모드는 따로 저장합니다. 뒤집기와 패스는 같아요. 돌이 적으면 승리, 같으면 무승부예요. 힌트와 복기도 작은 돌 차이를 목표로 해요.|Moins a sa propre sauvegarde. Mêmes prises et passes. Le plus petit nombre de pions gagne, sinon égalité. Conseils et analyse visent un écart plus faible.|Wenig speichert getrennt. Wenden und Passen wie gewohnt. Weniger Steine gewinnen, Gleichstand ist remis. Tipps und Analyse bevorzugen die kleinere Bilanz.|Menos guarda aparte. Mismas capturas y pases. Gana quien tenga menos fichas. Si hay igualdad, es empate. Pistas y análisis buscan el menor margen.|Menos salva à parte. Mesmas viradas e passes. Vence quem tiver menos peças. Quantidades iguais empatam. Dicas e análise favorecem o menor saldo.|Ít quân lưu riêng. Cách lật và bỏ lượt giữ nguyên. Ít quân thắng, bằng nhau hòa. Gợi ý và xem lại ưu tiên chênh lệch nhỏ hơn.|Az taş ayrı kaydedilir. Çevirme ve pas aynıdır. Taşı az olan kazanır. Eşitlik beraberedir. İpuçları ve analiz daha küçük farkı seçer.|Sedikit disimpan terpisah. Membalik dan melewati giliran tetap sama. Paling sedikit menang, jumlah sama seri. Petunjuk dan tinjauan mengutamakan selisih kecil.|少子局單獨存盤。夾子、停著不變，少子方贏，同數和棋。提示與覆盤也按少子推演，子差越小越有利。|У режима «Меньше» своя партия. Захваты и пропуск хода прежние. Побеждает тот, у кого меньше фишек. При равенстве ничья. Подсказки и разбор ищут меньшую разницу.|Meno si salva a parte. Prese e passaggi restano uguali. Vince chi ha meno pezzi, a parità si pareggia. Suggerimenti e analisi favoriscono il margine minore.
 solo|人机|Solo|対局|혼자|Solo|Solo|Solo|Solo|Đấu máy|Tek kişi|Solo|人機|С ИИ|Solo
 local|双人|Duo|二人|둘이|Duo|Duo|Dúo|Dupla|Hai người|İki kişi|Berdua|雙人|Вдвоём|In due
 lesson|棋课|Lessons|練習|연습|Cours|Kurs|Clases|Aulas|Bài học|Dersler|Pelajaran|棋課|Уроки|Lezioni

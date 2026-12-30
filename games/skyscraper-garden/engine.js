@@ -188,6 +188,17 @@
     if (action.type === 'tick') return state.status === 'won' || !Number.isFinite(action.seconds) || action.seconds <= 0 ? state : { ...state, elapsed: Math.min(31536000, state.elapsed + Math.min(2, action.seconds)) };
     if (action.type === 'check') return { ...state, status: analyze(level, state.board).complete ? 'won' : analyze(level, state.board).valid ? 'playing' : 'needs-work' };
     if (state.status === 'won') return state;
+    if (action.type === 'swap') {
+      const {from,to}=action;
+      const movable=i=>Number.isInteger(i)&&i>=0&&i<n*n&&!level.givens[i];
+      if(!movable(from)||!movable(to)||state.board[from]===state.board[to]||
+         (Math.floor(from/n)!==Math.floor(to/n)&&from%n!==to%n))return state;
+      const board=state.board.slice(),notes=state.notes.slice();
+      [board[from],board[to]]=[board[to],board[from]];
+      [notes[from],notes[to]]=[notes[to],notes[from]];
+      return {...state,board,notes,selected:to,history:[...state.history.slice(-159),snapshot(state)],
+        status:analyze(level,board).complete?'won':'playing'};
+    }
     if (action.type === 'pencil') {
       if (level.givens[cell] || state.board[cell]) return state;
       const mask = inspect(level,state.board,cell).common.reduce((m,v)=>m | 1<<v,0);

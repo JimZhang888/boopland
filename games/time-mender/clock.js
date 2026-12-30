@@ -106,7 +106,18 @@ const Mender = (() => {
     }
     return history;
   }
-  return {boards:boards.map(parse),parse,initial,key,shift,height,floor,danger,action,step,solve,replay};
+  // Rehearse up to four ticks without touching the live route.
+  function rehearse(b,from,ids){
+    if(!Array.isArray(ids)||ids.length>4)return null;
+    const states=[from];
+    for(const a of ids){
+      const next=step(b,states.at(-1),a);
+      if(!next)return null;
+      states.push(next);
+    }
+    return states;
+  }
+  return {rehearse,boards:boards.map(parse),parse,initial,key,shift,height,floor,danger,action,step,solve,replay};
 })();
 if(typeof module!=='undefined') module.exports=Mender;
 

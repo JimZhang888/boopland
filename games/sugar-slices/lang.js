@@ -237,6 +237,14 @@
     item.coats.split('|').forEach((name,i) => item['coat'+i] = name);
     item.cores.split('|').forEach((name,i) => item['core'+i] = name);
   }
+  for (const [i,lang] of ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].entries()) {
+    Object.assign(messages[lang],{
+      how2: "按星星切厚薄，按住糖条连切|Match the star or hold the roll to cut|星に合わせるか、長押しで連続切り|별을 따라 자르거나 꾹 눌러 연속 자르기|Suis l’étoile ou maintiens pour couper|Stern folgen oder zum Schneiden halten|Sigue la estrella o mantén pulsado|Siga a estrela ou segure para cortar|Cắt theo sao hoặc giữ để cắt liền|Yıldızı izle veya basılı tut|Ikuti bintang atau tekan lama|照星星切厚薄，按住糖條連切|Режь по звезде или зажми рулет|Segui la stella o tieni premuto".split('|')[i],
+      thin: "薄片|Thin|薄切り|얇게|Fine|Dünn|Fina|Fina|Mỏng|İnce|Tipis|薄片|Тонко|Fine".split('|')[i],
+      regular: "中片|Medium|普通|보통|Moyenne|Mittel|Media|Média|Vừa|Orta|Sedang|中片|Средне|Media".split('|')[i],
+      thick: "厚片|Thick|厚切り|두껍게|Épaisse|Dick|Gruesa|Grossa|Dày|Kalın|Tebal|厚片|Толсто|Spessa".split('|')[i]
+    });
+  }
   BooplandI18n.register('sugar-slices', messages);
 })();
 

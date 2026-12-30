@@ -112,6 +112,14 @@ function nextQuestion(game, random=game.random) {
     game.current=game.queue[0].cards[game.queue[0].slot];
     game.slot=game.queue[0].slot;
     game.questionLimit=0;
+  } else if(game.mode==='echo'){
+    // The displayed card is the next memory, even when this answer times out.
+    const next=draw(game.bags,random()<.5?'direction':'color',random,game.current?.next).id;
+    const previous=game.current?.next;
+    const id=previous || next;
+    game.level=Math.floor(game.correct/5)+1;
+    game.current={id,type:typeOf(id),next,first:!previous,same:!previous||random()<.5};
+    game.questionLimit=Math.max(2300,5600-(game.level-1)*300);
   } else {
     const type=game.mode==='mixed'?(random()<.5?'direction':'color'):game.mode;
     const chosen=draw(game.bags,type,random,game.current?.id);
@@ -208,9 +216,9 @@ function profile(raw){
   const misses=Array.isArray(data?.misses)?data.misses.slice(-12).map(readMiss).filter(Boolean):[];
   const scores={};
   for(const [key,value] of Object.entries(data?.scores||{}).slice(-72)){
-    if(/^\d{1,4}-(direction|color|mixed|[0-5])$/.test(key))scores[key]=number(value);
+    if(/^\d{1,4}-(direction|color|mixed|echo|[0-5])$/.test(key))scores[key]=number(value);
   }
-  return {records,stars,misses,scores,seed:Number.isInteger(data?.seed)&&data.seed>=0&&data.seed<10000?data.seed:null,sound:data?.sound===true,stage:number(data?.stage,5)};
+  return {records,echoBest:number(data?.echoBest),stars,misses,scores,seed:Number.isInteger(data?.seed)&&data.seed>=0&&data.seed<10000?data.seed:null,sound:data?.sound===true,stage:number(data?.stage,5)};
 }
 const api={DIRECTIONS,COLORS,MODES,STAGES,newGame,choose,togglePin,nextQuestion,answer,advanceClock,target,medals,profile,readMiss};
 if(typeof module!=='undefined'&&module.exports) module.exports=api;

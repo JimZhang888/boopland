@@ -155,5 +155,78 @@ es:[
     "Fragili {n}", "Macchine {n}", "Obiettivi", "Ammira il paesaggio", "Completate {n}/8"
   ]};
 window.RewildMessages=Object.fromEntries(Object.entries(data).map(([lang,values])=>{if(values.length!==keys.length)throw Error(lang+' translation count '+values.length+'/'+keys.length);return [lang,Object.fromEntries(keys.map((key,i)=>[key,values[i]]))];}));
+const moveLabels={
+  "zh-CN": {
+    "lift": "移栽",
+    "moveHint": "回收设施 +2，或选植被移栽 −1。",
+    "moveTo": "选两格内有水的净土，可换位。"
+  },
+  "en": {
+    "lift": "Replant",
+    "moveHint": "Salvage a device +2 or replant −1.",
+    "moveTo": "Pick watered clean soil within 2. Swaps allowed."
+  },
+  "ja": {
+    "lift": "移植",
+    "moveHint": "施設回収 +2、植物を選び移植 −1。",
+    "moveTo": "2マス内の水が届く浄土へ。交換可。"
+  },
+  "ko": {
+    "lift": "이식",
+    "moveHint": "시설 회수 +2, 식물 이식 −1.",
+    "moveTo": "두 칸 내 물이 닿는 정화된 땅으로. 교환 가능."
+  },
+  "fr": {
+    "lift": "Replanter",
+    "moveHint": "Retirer une machine +2 ou replanter −1.",
+    "moveTo": "Sol propre irrigué à 2 pas max. Échange possible."
+  },
+  "de": {
+    "lift": "Versetzen",
+    "moveHint": "Gerät bergen +2 oder Pflanze versetzen −1.",
+    "moveTo": "Sauber, bewässert, bis 2 Felder. Tausch möglich."
+  },
+  "es": {
+    "lift": "Trasplantar",
+    "moveHint": "Recupera equipos +2 o trasplanta −1.",
+    "moveTo": "Suelo limpio con agua a 2 pasos. Puedes cambiar plantas."
+  },
+  "pt-BR": {
+    "lift": "Replantar",
+    "moveHint": "Retire máquinas +2 ou replante −1.",
+    "moveTo": "Solo limpo e irrigado até 2 casas. Pode trocar."
+  },
+  "vi": {
+    "lift": "Trồng lại",
+    "moveHint": "Thu máy +2 hoặc trồng lại −1.",
+    "moveTo": "Chọn đất sạch có nước cách tối đa 2 ô. Có thể đổi chỗ."
+  },
+  "tr": {
+    "lift": "Taşı",
+    "moveHint": "Makineyi kaldır +2 ya da bitkiyi taşı −1.",
+    "moveTo": "2 kare içinde sulu temiz toprak seç. Takas da olur."
+  },
+  "id": {
+    "lift": "Pindah",
+    "moveHint": "Ambil mesin +2 atau pindah tanaman −1.",
+    "moveTo": "Pilih tanah bersih berair dalam 2 petak. Bisa ditukar."
+  },
+  "zh-TW": {
+    "lift": "移植",
+    "moveHint": "回收設施 +2，或選植被移植 −1。",
+    "moveTo": "選兩格內有水的淨土，可換位。"
+  },
+  "ru": {
+    "lift": "Пересадка",
+    "moveHint": "Снять технику +2 или пересадить −1.",
+    "moveTo": "Чистая почва с водой в 2 шагах. Можно менять местами."
+  },
+  "it": {
+    "lift": "Trapianto",
+    "moveHint": "Recupera un impianto +2 o trapianta −1.",
+    "moveTo": "Terra pulita e irrigata entro 2 passi. Puoi scambiare."
+  }
+};
+for(const lang of Object.keys(RewildMessages))Object.assign(RewildMessages[lang],moveLabels[lang]);
 BooplandI18n.register('rewild',RewildMessages);
 })();

@@ -287,3 +287,6 @@ dialog {inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-
   .shell { grid-template-columns:.9fr .84fr 1.16fr .96fr 1.14fr; column-gap:3px; }
   .locations [data-zone] { padding-inline:1px; font-size:11px; }
 }
+#noise{touch-action:none;cursor:grab}
+#noise:active{cursor:grabbing}
+#noise::after{content:' ↗';color:#805b35;font-weight:700}

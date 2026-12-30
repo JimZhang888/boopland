@@ -447,3 +447,5 @@ button.log-row:hover{background:#e8e3cf}
  #save-error{top:6px;left:12px;max-width:43vw;line-height:1.2}
 }
 :root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }
+.actions .jump{color:#884329;background:#f8e1bb;border-color:#ae7e51;min-width:48px;white-space:nowrap}
+@media(max-width:540px){.actions:has(.jump){gap:4px}.actions:has(.jump) button{padding-inline:6px;font-size:12px;min-height:44px}.actions:has(.jump) .icon{display:none}}

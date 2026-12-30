@@ -388,6 +388,11 @@ const HarborArt = (() => {
         });
       });
       for(const e of s.enemies) {
+        if(e.id===s.mark)at(e.x,e.y,e.kind==='k'?1.4:1,()=>{
+          const sight='M-32 -9 v-12 h12 M20 -21 h12 v12 M32 8 v12 h-12 M-20 20 h-12 v-12';
+          line(sight,chalk,8);line(sight,'#ac3c20',4);
+          path('M-10 -57 h20 L0 -43 Z','#ba452b',chalk,2);
+        });
         const k=e.kind==='k'?1.45:e.kind==='s'?.63:e.kind==='f'?.84:.89;
         at(e.x,e.y,k,()=>{
           shadow(0,14,24,7);

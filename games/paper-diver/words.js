@@ -65,5 +65,13 @@
   langs.forEach((lang,i)=>{
     messages[lang]=Object.fromEntries(Object.entries(strings).map(([k,v])=>[k,v.split('|')[i]]));
   });
+  const extratri = {
+    trim: "按住上滑可减速|Slide up to slow|上スワイプで減速|위로 밀어 감속|Glissez vers le haut pour freiner|Hochziehen bremst|Desliza arriba para frenar|Suba para reduzir|Vuốt lên để chậm lại|Yukarı sürükle, yavaşla|Geser naik untuk pelan|按住上滑可減速|Вверх для замедления|Scorri su per frenare",
+    adjust: "按住上滑可逐渐打开身体，减慢转速。滑回再次收紧，松手完全展体。按住空格时可加按 Shift 保持半团身。|While holding, slide up to open gradually and slow the spin. Slide back to tuck. Release to straighten. Hold Shift with Space for half tuck.|押したまま上に動かすと少しずつ開いて減速。戻すと抱え込み、離すと伸身。Space と Shift で半分に。|누른 채 위로 밀면 몸을 펴며 감속해요. 내리면 접고 놓으면 완전히 펴요. 스페이스와 Shift로 반만 접어요.|Glissez vers le haut pour vous déplier et ralentir. Revenez pour vous regrouper, relâchez pour vous tendre. Espace et Maj pour un demi-groupé.|Gedrückt nach oben ziehen zum Öffnen und Bremsen. Zurückziehen zum Hocken, loslassen zum Strecken. Leertaste und Umschalt für halbe Hocke.|Desliza arriba para abrir y frenar. Vuelve para encogerte, suelta para estirarte. Espacio y Mayús para medio giro agrupado.|Suba para abrir e frear. Volte para encolher, solte para esticar. Espaço e Shift para meia posição.|Giữ và vuốt lên để mở dần, quay chậm lại. Vuốt xuống để co, thả để duỗi. Nhấn Shift cùng phím cách để co một nửa.|Basılı tutup yukarı kaydırarak açıl ve yavaşla. Geri çekip kapan, bırakarak uzan. Boşluk ve Shift yarım kapanır.|Tahan dan geser naik untuk membuka tubuh dan melambat. Turunkan untuk menekuk, lepas untuk lurus. Spasi dan Shift untuk separuh tekuk.|按住上滑可逐漸打開身體，減慢轉速。滑回再次收緊，鬆手完全展體。按住空格時可加按 Shift 保持半團身。|Веди вверх, чтобы расправиться и замедлиться. Вернись для группировки, отпусти для выпрямления. Пробел и Shift для полугруппировки.|Scorri su per aprirti e rallentare. Torna giù per raccoglierti, rilascia per distenderti. Spazio e Maiusc per mezza raccolta.",
+  };
+  for(const [key,line] of Object.entries(extratri)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{messages[lang][key]=values[i]});
+  }
   window.BooplandI18n?.register('paper-diver',messages);
 })();

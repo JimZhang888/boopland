@@ -170,12 +170,14 @@ test('259 · 两日染布草稿同时保留，重载回到今天', () => {
 
 test('311 · 昨日完成不会替今日打勾，仍能接回今日的拼图', () => {
   const src = part(game(311),'function save(){','function resetGuide');
-  const ctx = {records:{},state:{seq:[1,2,3],won:true},index:3,current:()=> 'daily',daily:true,
+  const ctx = {records:{},undoOrders:{},state:{seq:[1,2,3],won:true},index:3,current:()=> 'daily',daily:true,
     dailyWon:false,done:new Set(),dailyDate:20818,today:()=>20819,read:()=>({day:20819,daily:true,games:{daily:[4]}}),
     key:'test',feed:null,window:{},mergeProgress(){},memoryOnly:false};
   let result;
   ctx.localStorage={setItem(k,s){result=JSON.parse(s)}};
-  vm.runInNewContext(src+'save()',ctx);
+  vm.runInNewContext(src+'order=[3,1,2];save()',ctx);
+  assert.deepEqual(Array.from(ctx.undoOrders.daily),[3,1,2]);
+  assert.equal(result.undoOrders.daily,undefined);
   assert.equal(ctx.dailyWon,true);
   assert.equal(result.dailyWon,false);
   assert.equal(result.day,20819);

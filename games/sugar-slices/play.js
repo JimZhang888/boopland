@@ -24,7 +24,25 @@
   const {t}=BooplandI18n, reduce=matchMedia('(prefers-reduced-motion:reduce)');
   const CORES=12, TOTAL=CORES*coats.length, N=12, FULL=(1<<N)-1, KEY='boopland.sugar-slices.v1';
   const valid=id=>Number.isInteger(id)&&id>=0&&id<TOTAL;
-  const batch=(id,known=false,chosen=false)=>({id,known,chosen,wrap:0,roll:0,turn:0,cuts:0,flips:0});
+  const batch=(id,known=false,chosen=false)=>({id,known,chosen,wrap:0,roll:0,turn:0,cuts:0,flips:0,widths:[]});
+  // Reserve enough dough to finish all twelve pieces, even after several thick cuts.
+  const used=(widths,n=widths.length)=>widths.slice(0,n).reduce((sum,d)=>sum+46+16*d,0);
+  function choices(widths){
+    const left=46*N-used(widths),after=N-widths.length-1;
+    return [-1,0,1].filter(d=>Math.abs(left-46-16*d-46*after)<=16*after);
+  }
+  function order(id,widths){
+    const ok=choices(widths);
+    return ok[(id+Math.floor(random(id*17+widths.length+7)*53))%ok.length];
+  }
+  function readWidths(widths,n){
+    const result=[];
+    for(let i=0;i<n;i++){
+      const ok=choices(result),v=widths?.[i];
+      result.push(ok.includes(v)?v:ok.includes(0)?0:ok[0]);
+    }
+    return result;
+  }
   const index=window.BooplandFeed?.pick(TOTAL) ?? 0;
   const collected=new Set();
   let state=batch(index),sound=true,canStore=true;
@@ -45,6 +63,7 @@
       state.wrap=s.wrap;state.turn=s.turn%5;
       if(s.wrap===1)state.roll=s.roll;
       if(state.roll===1)state.cuts=s.cuts;
+      state.widths=readWidths(s.widths,state.cuts);
       if(state.cuts===N)state.flips=s.flips&FULL;
     }
     sound=data?.sound!==false;
@@ -135,6 +154,17 @@
   function updateMeter(){
     $('#progress div').style.transform='scaleX('+progress()+')';
   }
+  const knives=['thin','regular','thick'].map((key,i)=>{
+    const b=document.createElement('button');
+    const depth=3+i*5;
+    b.innerHTML='<svg aria-hidden="true" width="37" height="36" viewBox="0 0 40 38">'+
+      '<path d="M4 12v'+depth+'a16 8 0 0 0 32 0V12Z" fill="var(--accent)" stroke="#935836"/>'+
+      '<ellipse cx="20" cy="12" rx="16" ry="8" fill="#fff8d9" stroke="#935836"/>'+
+      '<ellipse cx="20" cy="12" rx="11" ry="5" fill="none" stroke="var(--accent)" stroke-width="2"/></svg>';
+    b.onclick=()=>{if(!press&&step()===2){enableAudio();cut(i-1)}};
+    $('#knives').append(b);
+    return {b,key,width:i-1};
+  });
   function render() {
     const s=step(),name=visibleCore()?t('core'+core()):state.chosen?t('locked',{n:core()+1}):t('mystery');
     game.dataset.step=s;
@@ -151,6 +181,17 @@
     $('#hint').textContent=t(state.flips===FULL?'flipped':'how'+s,{name});
     $('#count').textContent=s===2?state.cuts+' / '+N:'';
     board.setAttribute('aria-label',$('#hint').textContent);
+    $('#undo').setAttribute('aria-label',t('reset'));
+    $('#knives').hidden=s!==2;$('#recipe').hidden=s===2;
+    if(s===2){
+      const target=order(state.id,state.widths);
+      for(const {b,key,width} of knives){
+        b.disabled=!choices(state.widths).includes(width);
+        b.classList.toggle('order',target===width);
+        b.title=(target===width?'★ ':'')+t(key);
+        b.setAttribute('aria-label',b.title);
+      }
+    }
     $('#recipe').textContent=name+' · '+t('coat'+coat());
     $('#choose span').textContent=name;
     $('#choose').setAttribute('aria-label',t('choose')+' · '+name);
@@ -235,6 +276,10 @@
     e.preventDefault();
     if(step()===1 && e.key.startsWith('Arrow')){enableAudio();roll(e.key==='ArrowLeft'?-86:86);wake();return}
     if(e.repeat)return;
+    if(step()===2&&e.key.startsWith('Arrow')){
+      if(!press){enableAudio();cut(e.key==='ArrowLeft'?-1:1)}
+      return;
+    }
     if(step()===3){
       let n=figures().find(n=>!(state.flips&(1<<n)))??0;enableAudio();flip(n);return;
     }
@@ -261,13 +306,17 @@
     if(state.roll===1){rollDone=time;pop();burst(375,H*.48,12);render();save()}
     else updateMeter();
   }
-  function cut() {
+  function cut(width) {
     if(step()!==2)return;
-    const n=state.cuts++;
+    const ok=choices(state.widths);
+    if(width===undefined)width=ok.includes(0)?0:ok[0];
+    if(!ok.includes(width))return;
+    const n=state.cuts++,matched=width===order(state.id,state.widths);
+    state.widths.push(width);
     knock=time;holdUntil=time+(n===0?680:238);
     if(!n)firstCut=time;
     cuts[n]=time;
-    snip();burst(657-46*n,H*.32, n===0?24:9);
+    snip();burst(657-used(state.widths,n),H*.32, n===0||matched?24:9);
     if(state.cuts===N){finished=time;collected.add(state.id)}
     render();save();
   }
@@ -355,14 +404,14 @@
     if(step()>=2&&ready===1) {
       const n=state.cuts;
       const bounce=reduce.matches?0:Math.sin(clamp((time-knock)/195)*Math.PI);
-      const right=676-46*n, left=124;
+      const right=676-used(state.widths), left=124;
       if(n<N){
         shade((right+left)/2,cutY+r*.85,(right-left)/2+60,r*.39,.31);
         at((right+left)/2,cutY,0,()=>rod(right-left,r,coat(),state.turn,1,n?core():-1,0),1,1-bounce*.05);
       }
       if(n<N||time-knock<165){
         const slide=reduce.matches?1:smooth((time-knock-72)/110);
-        const bx=right-41+(1-slide)*46;
+        const bx=right-41+(1-slide)*(46+16*(state.widths[n-1]||0));
         const size=Math.min(1.04,H/600);
         const by=Math.max(cutY-r-11,size*130+6)+bounce*r*1.23;
         blade(bx,by,-.32,size);
@@ -386,13 +435,16 @@
         landing[n]=true;tick(1020,.058,.06);
       }
       const flight=smooth(fly), arc=Math.sin(fly*Math.PI),roll=Math.abs(Math.cos(fly*Math.PI*1.23-.72));
-      const x=mix(665-46*n,p.x,flight), y=mix(Math.min(209,H*.322),p.y,flight)-arc*64-p.r*spin*.7;
+      const x=mix(665-used(state.widths,n),p.x,flight), y=mix(Math.min(209,H*.322),p.y,flight)-arc*64-p.r*spin*.7;
       const radius=mix(58,p.r,flight)+arc*(n?14:52)+spin*p.r*.19;
       const reveal=Boolean(state.flips&(1<<n))!==(hop<.5);
       const a=p.a+(1-flight)*(n?-3.1:-.93)+.17*spin;
       const sy=Math.max(.1,.94*(fly===1?Math.abs(Math.cos(hop*Math.PI)):.26+.74*roll));
       shade(x-1,mix(y,p.y,arc)+p.r*.3,radius*1.2,radius*.94,(1-spin*.8)*.29);
-      slice(x,y,radius,a,core(),coat(),reveal,sy);
+      slice(x,y,radius,a,core(),coat(),reveal,sy,state.widths[n]);
+      if(fly===1&&state.widths[n]===order(state.id,state.widths.slice(0,n))){
+        spark(x+radius*.66,y-radius*.68,radius*.021);
+      }
       if(fly<1&&!n){
         spark(x+radius*.83,y-radius*.92,1.22*arc);
         spark(x-radius*1.1,y+radius*.2,arc*.8);

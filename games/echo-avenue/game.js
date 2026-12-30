@@ -69,9 +69,11 @@ Folio({
     if (drag !== 'pin' || ended()) return;
     // The entire visible hint circle should select the tested waypoint. On a
     // phone, a single pixel of rounding can otherwise turn it into a collision.
+    const split=R.split(s.via[s.k]);
     s.via[s.k] = snapPoint && R.dist(p, snapPoint) <= 23
       ? snapPoint.slice()
       : [clamp(Math.round(p[0]), 40, 560), clamp(Math.round(p[1]), 40, 420)];
+    if(split!==.5)s.via[s.k][2]=split;
     s.hit = R.crash(l, s.via);
     tip = null;
     notice = 'clear';
@@ -91,6 +93,14 @@ Folio({
     if (p[1] > 544) {
       let j = s.via.findIndex((_, k) => Math.abs(X(k) - p[0]) < 50);
       if (j >= 0) {
+        if(j===s.k&&!ended()){
+          history.push(clone(s));if(history.length>64)history.shift();
+          const p=s.via[j],when=R.split(p);
+          const next=when===.5?.3:when===.3?.7:.5;
+          s.via[j]=next===.5?p.slice(0,2):[p[0],p[1],next];
+          s.time=next;
+          s.hit=R.crash(l,s.via);
+        }
         review();
         s.k = j;
         tip = null;
@@ -172,8 +182,8 @@ Folio({
         q && i === s.k ? [] : [9, 9],
       );
       if (q) {
-        circle(...q, i === s.k ? 20 : 7, paper, col, i === s.k ? 5 : 3);
-        if (i === s.k) circle(...q, 6, col);
+        circle(q[0],q[1], i === s.k ? 20 : 7, paper, col, i === s.k ? 5 : 3);
+        if (i === s.k) circle(q[0],q[1], 6, col);
       }
       circle(...a, 14, paper, col);
       text(i + 1, ...a, 19, col);
@@ -181,12 +191,12 @@ Folio({
       circle(...b, 7, col);
     });
     if (tip) {
-      circle(...tip, 23, '#ffe0a1', rust, 3, [7, 5]);
-      text('＋', ...tip, 23);
+      circle(tip[0],tip[1], 23, '#ffe0a1', rust, 3, [7, 5]);
+      text('＋', tip[0],tip[1], 23);
     }
     s.via.forEach((q, i) => {
       let coord = R.ride(lines[i], q, s.time),
-        [a, b] = s.time < 0.5 ? [lines[i][0], q] : [q, lines[i][1]];
+        [a, b] = s.time < R.split(q) ? [lines[i][0], q] : [q, lines[i][1]];
       circle(...coord, 18, '#fff6dd', palette[i], 3);
       local(...coord, Math.atan2(b[1] - a[1], b[0] - a[0]), () => {
         c.filter = 'hue-rotate(' + hues[i] + 'deg)';
@@ -230,6 +240,8 @@ Folio({
         rust,
         6,
       );
+    const waypoint=42+R.split(s.via[s.k])*516;
+    stroke([[waypoint-8,482],[waypoint,490],[waypoint+8,482]],palette[s.k],4);
     circle(42 + s.time * 516, 501, 19, paper, green, 5);
     if ((s.hit && !run) || drag === 'time' || drag === 'pin' || run) {
       const time = drag !== 'time' && !run && s.hit ? s.hit.t : s.time;
@@ -242,7 +254,9 @@ Folio({
       let x = X(i),
         col = palette[i];
       box(x - 45, 551, 90, 72, i === s.k ? col : paper, i < s.via.length ? col : line, 19, 3);
-      text(i + 1, x, 588, 33, i === s.k ? paper : i < s.via.length ? col : line);
+      const ink=i===s.k?paper:i<s.via.length?col:line;
+      text(i+1,x,s.via[i]?574:588,32,ink);
+      if(s.via[i])text(Math.round(R.split(s.via[i])*100)+'%',x,604,22,ink);
     }
   }
   function ui() {

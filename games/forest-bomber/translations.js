@@ -1,4 +1,5 @@
-window.BooplandI18n.register('forest',{
+{
+const lexicon = {
   "zh-CN": {
     "title": "森林炸弹人",
     "description": "种下果实，让波纹唤醒花苞、铺出浮叶桥。解开十二座花岛，或和森林伙伴来场限时对决。",
@@ -1875,4 +1876,13 @@ window.BooplandI18n.register('forest',{
     "limit": "Mosse esaurite. Annulla una mossa o riprova.",
     "memory": "I progressi durano solo fino alla chiusura della pagina."
   }
-});
+};
+  const extrakic = {
+    kick: "点相邻果实踢出，倒计时不变（K）|Tap a nearby fruit to kick. Fuse keeps ticking (K)|隣の実をタップして蹴る。残り時間は同じ（K）|옆 열매를 눌러 차기. 시간은 유지(K)|Touchez le fruit voisin pour le pousser, sans délai (K)|Frucht daneben antippen und kicken. Zeit läuft (K)|Toca el fruto vecino para patear. El tiempo sigue (K)|Toque a fruta ao lado para chutar. Tempo igual (K)|Chạm quả bên cạnh để đá, giờ vẫn chạy (K)|Yan meyveye dokunup vur. Süre değişmez (K)|Ketuk buah di dekatmu untuk menendang. Waktu tetap (K)|點相鄰果實踢出，倒數不變（K）|Коснитесь соседнего плода для удара. Таймер идёт (K)|Tocca il frutto vicino per calciarlo. Il tempo scorre (K)",
+  };
+  for(const [key,line] of Object.entries(extrakic)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{lexicon[lang][key]=values[i]});
+  }
+window.BooplandI18n.register('forest', lexicon);
+}

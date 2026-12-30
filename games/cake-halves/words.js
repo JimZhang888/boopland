@@ -94,6 +94,13 @@
       "Ultimo taglio", "Che precisione!"
     ]
   };
+  keys.push('aim','pinned','pinHelp');
+  const pinLabels= [
+    "划一刀，或轻点蛋糕插针|Slice, or tap to pin|なぞるか、タップでピン|긋거나 눌러 핀 놓기|Tracez, ou touchez pour épingler|Ziehen oder per Tipp fixieren|Traza o toca para fijar|Risque ou toque para fixar|Vạch hoặc chạm để ghim|Çiz veya dokunup sabitle|Iris atau ketuk untuk pin|劃一刀，或輕點蛋糕插針|Проведи или поставь булавку|Taglia o tocca per fissare".split('|'),
+    "再点切开 · 点针取消|Tap to slice · pin cancels|もう一度で切る・ピンで取消|다시 눌러 자르기 · 핀은 취소|Touchez pour couper · épingle annule|Tippen schneidet · Pin löst|Toca para cortar · pin cancela|Toque para cortar · pino cancela|Chạm để cắt · ghim để hủy|Dokun kes · pimle iptal|Ketuk untuk iris · pin batal|再點切開 · 點針取消|Касание режет · булавка отменяет|Tocca per tagliare · spillo annulla".split('|'),
+    "轻点蛋糕固定刀尖。再按住别处绕针调整，松开切。点针或 Esc 取消，左右键也能转刀。|Tap cake to pin. Hold elsewhere and pivot around the pin, then release to cut. Tap pin or Esc to cancel. ← → rotate too.|ケーキをタップしてピンを置き、別の場所を押して回し、離して切ります。ピンかEscで取消。← →でも回転。|케이크를 눌러 고정한 뒤 다른 곳에서 돌리고 떼어 잘라요. 핀이나 Esc로 취소, ← →로도 회전해요.|Touchez le gâteau pour le fixer. Maintenez ailleurs et pivotez, relâchez pour couper. Épingle ou Échap pour annuler. ← → pour tourner.|Kuchen antippen, anderswo halten und um den Pin drehen. Loslassen schneidet. Pin oder Esc bricht ab. ← → drehen auch.|Toca el pastel para fijar un punto. Mantén en otro sitio, gira y suelta para cortar. Pin o Esc cancela. ← → para girar.|Toque no bolo para fixar. Segure em outro ponto, gire e solte para cortar. Pino ou Esc cancela. ← → para girar.|Chạm bánh để ghim. Giữ chỗ khác, xoay rồi thả để cắt. Chạm ghim hoặc Esc để hủy. ← → để xoay.|Pastaya dokun ve sabitle. Başka yerde tut, çevir, kesmek için bırak. Pim veya Esc iptal eder. ← → döndürür.|Ketuk kue untuk memasang pin. Tahan di tempat lain, putar lalu lepas untuk memotong. Pin atau Esc membatalkan. ← → memutar.|輕點蛋糕固定刀尖。再按住別處繞針調整，鬆開切。點針或 Esc 取消，左右鍵也能轉刀。|Поставь булавку на торт. Зажми в другом месте, поверни и отпусти. Булавка или Esc отменяет. ← → поворачивают.|Tocca la torta per fissare un punto. Tieni altrove, ruota e rilascia per tagliare. Spillo o Esc annulla. ← → per ruotare.".split('|'),
+  ];
+  ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>messages[lang].push(...pinLabels.map(row=>row[i])));
   BooplandI18n.register('cake-halves', Object.fromEntries(Object.entries(messages).map(
     ([lang, list]) => [lang, Object.fromEntries(keys.map((key,i)=>[key,list[i]]))]
   )));

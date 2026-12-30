@@ -1,5 +1,9 @@
 BooplandI18n.register('mole-shortcut', {
   "zh-CN": {
+    "seal": "封洞",
+    "sealTip": "后车未到，封洞会耗掉本段加速。",
+    "sealed": "洞口已封，下圈要重新钻。",
+    "sealHelp": "领先开新洞时，赶在对手选路前点封洞或按 L。让后车绕路，代价是放弃这段加速、下圈重新钻。",
     "threeStars": "领先超过 1.45 秒冲线。",
     "statusPrimary": "圈数",
     "statusSecondary": "赛段 · 时差",
@@ -46,6 +50,10 @@ BooplandI18n.register('mole-shortcut', {
     "crack": "裂墙下圈合拢，可再次用冰采星"
   },
   "en": {
+    "seal": "Seal",
+    "sealTip": "Seal before the rival arrives. Costs your boost.",
+    "sealed": "Sealed. Dig again next lap.",
+    "sealHelp": "After digging in the lead, tap Seal or L before your rival chooses. They detour. You lose this boost and must dig again next lap.",
     "threeStars": "Finish more than 1.45 s ahead.",
     "statusPrimary": "Lap",
     "statusSecondary": "Leg · Gap",
@@ -92,6 +100,10 @@ BooplandI18n.register('mole-shortcut', {
     "crack": "Cracks reseal next lap. Score here again"
   },
   "ja": {
+    "seal": "封鎖",
+    "sealTip": "後続が来る前に封鎖。加速を消費。",
+    "sealed": "封鎖完了。次の周は掘り直し。",
+    "sealHelp": "先に掘ったら相手が道を選ぶ前に封鎖かL。相手は遠回り。この区間の加速を失い、次周は掘り直し。",
     "threeStars": "1.45秒を超える差で勝とう。",
     "statusPrimary": "周回",
     "statusSecondary": "区間・差",
@@ -138,6 +150,10 @@ BooplandI18n.register('mole-shortcut', {
     "crack": "ひびは次の周も星にできるよ"
   },
   "ko": {
+    "seal": "봉쇄",
+    "sealTip": "뒷차가 오기 전 봉쇄하면 가속을 써요.",
+    "sealed": "봉쇄 완료. 다음 바퀴에 다시 뚫어요.",
+    "sealHelp": "먼저 뚫으면 상대가 선택하기 전 봉쇄 또는 L로 우회시켜요. 가속을 잃고 다음 바퀴에 다시 뚫어요.",
     "threeStars": "1.45초 넘게 앞서서 도착하세요.",
     "statusPrimary": "바퀴",
     "statusSecondary": "구간 · 격차",
@@ -184,6 +200,10 @@ BooplandI18n.register('mole-shortcut', {
     "crack": "다음 바퀴에도 여기서 별을 얻어요"
   },
   "fr": {
+    "seal": "Boucher",
+    "sealTip": "Bouche avant son arrivée en sacrifiant le turbo.",
+    "sealed": "Bouché. Il faudra recreuser au prochain tour.",
+    "sealHelp": "Si tu creuses en tête, touche Boucher ou L avant son choix. Ton rival fait le détour, tu perds le turbo et tu devras recreuser.",
     "threeStars": "Gagne avec plus de 1,45 s d’avance.",
     "statusPrimary": "Tour",
     "statusSecondary": "Étape · Écart",
@@ -230,6 +250,10 @@ BooplandI18n.register('mole-shortcut', {
     "crack": "Mur fissuré, nouvelle étoile au tour suivant"
   },
   "de": {
+    "seal": "Zuschütten",
+    "sealTip": "Vor dem Rivalen schließen kostet den Schub.",
+    "sealed": "Zu. Nächste Runde neu bohren.",
+    "sealHelp": "In Führung gebohrt? Vor der Routenwahl des Gegners mit L zuschütten. Er fährt außen, dein Schub entfällt, nächste Runde neu bohren.",
     "threeStars": "Gewinne mit mehr als 1,45 s Vorsprung.",
     "statusPrimary": "Runde",
     "statusSecondary": "Etappe · Zeitabstand",
@@ -276,6 +300,10 @@ BooplandI18n.register('mole-shortcut', {
     "crack": "Riss schließt sich. Nächste Runde erneut punkten"
   },
   "es": {
+    "seal": "Tapar",
+    "sealTip": "Tapa antes de que llegue tu rival. Gastas el turbo.",
+    "sealed": "Tapado. Vuelve a cavar en la próxima vuelta.",
+    "sealHelp": "Tras cavar en cabeza, usa Tapar o L antes de que el rival elija. Da un rodeo. Pierdes el turbo y tendrás que volver a cavar.",
     "threeStars": "Gana por más de 1,45 s.",
     "statusPrimary": "Vuelta",
     "statusSecondary": "Tramo · Dif.",
@@ -322,6 +350,10 @@ BooplandI18n.register('mole-shortcut', {
     "crack": "Grieta. Otra estrella en la siguiente vuelta"
   },
   "pt-BR": {
+    "seal": "Fechar",
+    "sealTip": "Feche antes da chegada do rival. Gasta o turbo.",
+    "sealed": "Fechado. Cave de novo na próxima volta.",
+    "sealHelp": "Ao cavar na frente, toque em Fechar ou L antes da escolha do rival. Ele faz o desvio. Você perde o turbo e cava de novo na próxima volta.",
     "threeStars": "Vença com mais de 1,45 s de vantagem.",
     "statusPrimary": "Volta",
     "statusSecondary": "Trecho · Dif.",
@@ -368,6 +400,10 @@ BooplandI18n.register('mole-shortcut', {
     "crack": "Fenda. Mais uma estrela na próxima volta"
   },
   "vi": {
+    "seal": "Lấp hầm",
+    "sealTip": "Lấp trước khi đối thủ tới, tốn lượt tăng tốc.",
+    "sealed": "Đã lấp. Vòng sau phải đào lại.",
+    "sealHelp": "Khi đào trước, nhấn Lấp hầm hoặc L trước lúc đối thủ chọn. Họ phải đi vòng. Bạn mất tăng tốc và phải đào lại ở vòng sau.",
     "threeStars": "Về đích sớm hơn đối thủ trên 1,45 giây.",
     "statusPrimary": "Vòng",
     "statusSecondary": "Chặng · Chênh lệch",
@@ -414,6 +450,10 @@ BooplandI18n.register('mole-shortcut', {
     "crack": "Tường khép lại ở vòng sau. Dùng băng lấy sao lần nữa."
   },
   "tr": {
+    "seal": "Kapat",
+    "sealTip": "Rakip gelmeden kapat. Hızlanmayı harcar.",
+    "sealed": "Kapandı. Sonraki tur tekrar kaz.",
+    "sealHelp": "Öndeyken kazınca rakip seçmeden Kapat veya L ile onu dolandır. Hızlanma gider ve sonraki tur tekrar kazarsın.",
     "threeStars": "1,45 saniyeden fazla farkla kazan.",
     "statusPrimary": "Tur",
     "statusSecondary": "Etap · Fark",
@@ -460,6 +500,10 @@ BooplandI18n.register('mole-shortcut', {
     "crack": "Duvar sonraki turda kapanır. Buzla tekrar yıldız al."
   },
   "id": {
+    "seal": "Tutup",
+    "sealTip": "Tutup sebelum lawan tiba. Memakai turbo.",
+    "sealed": "Tertutup. Gali lagi di putaran depan.",
+    "sealHelp": "Saat menggali lebih dulu, tekan Tutup atau L sebelum lawan memilih. Lawan memutar, kamu kehilangan turbo dan perlu menggali lagi.",
     "threeStars": "Menang dengan selisih lebih dari 1,45 dtk.",
     "statusPrimary": "Putaran",
     "statusSecondary": "Etape · Selisih",
@@ -506,6 +550,10 @@ BooplandI18n.register('mole-shortcut', {
     "crack": "Dinding menutup di putaran berikutnya. Pakai es untuk bintang lagi."
   },
   "zh-TW": {
+    "seal": "封洞",
+    "sealTip": "後車未到，封洞會耗掉本段加速。",
+    "sealed": "洞口已封，下圈要重新鑽。",
+    "sealHelp": "領先開新洞時，趕在對手選路前點封洞或按 L。讓後車繞路，代價是放棄這段加速、下圈重新鑽。",
     "threeStars": "領先超過 1.45 秒衝線。",
     "statusPrimary": "圈數",
     "statusSecondary": "賽段 · 時差",
@@ -552,6 +600,10 @@ BooplandI18n.register('mole-shortcut', {
     "crack": "裂牆下圈合攏，可再次用冰採星"
   },
   "ru": {
+    "seal": "Закрыть",
+    "sealTip": "Закрой до приезда соперника ценой ускорения.",
+    "sealed": "Закрыто. На следующем круге копай заново.",
+    "sealHelp": "Если выкопал первым, нажми «Закрыть» или L до выбора соперника. Он поедет в объезд. Теряешь ускорение и копаешь заново на следующем круге.",
     "threeStars": "Опереди соперника больше чем на 1,45 с.",
     "statusPrimary": "Круг",
     "statusSecondary": "Этап · Отрыв",
@@ -598,6 +650,10 @@ BooplandI18n.register('mole-shortcut', {
     "crack": "На новом круге стена сомкнётся. За лёд можно получить ещё звезду."
   },
   "it": {
+    "seal": "Chiudi",
+    "sealTip": "Chiudi prima del rivale. Consuma il turbo.",
+    "sealed": "Chiuso. Scava di nuovo al prossimo giro.",
+    "sealHelp": "Se scavi in testa, premi Chiudi o L prima che il rivale scelga. Farà il giro lungo. Perdi il turbo e al prossimo giro devi scavare di nuovo.",
     "threeStars": "Vinci con oltre 1,45 s di vantaggio.",
     "statusPrimary": "Giro",
     "statusSecondary": "Tratto · Distacco",

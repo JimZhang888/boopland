@@ -58,6 +58,14 @@
     }
     return null;
   }
+  function shuttle(l,s,from,n,to){
+    if(from===to||n<=0)return;
+    const load=move(l,s,from,n);
+    if(!load)return;
+    // Pick where to split the new group. Leave earlier wagons on the train.
+    const drops=choices(l,load,to).filter(k=>k<0&&-k<=n);
+    return drops.length?{from,n,to,load,drops,drop:drops.at(-1)}:undefined;
+  }
   function random(seed) {
     return n => {
       seed=(Math.imul(seed,1664525)+1013904223)>>>0;
@@ -110,7 +118,7 @@
     l.par=best;
     return l;
   }
-  const api={initial,done,move,choices,solve,daily,random};
+  const api={initial,done,move,choices,shuttle,solve,daily,random};
   if (typeof module!=='undefined') module.exports=api;
   else root.Rail=api;
 })(globalThis);

@@ -2,6 +2,8 @@
 
 BooplandI18n.register('last-ferry', {
   "zh-CN": {
+    "draft": "连排航次（最多 5 趟）",
+    "dispatch": "按计划连发",
     "title": "最后一班渡船",
     "help": "玩法",
     "routes": "航海册",
@@ -129,6 +131,8 @@ BooplandI18n.register('last-ferry', {
     "backPlan": "改选"
   },
   "en": {
+    "draft": "Plan up to 5 trips",
+    "dispatch": "Sail as planned",
     "title": "The Last Ferry",
     "help": "How to play",
     "routes": "Logbook",
@@ -256,6 +260,8 @@ BooplandI18n.register('last-ferry', {
     "backPlan": "Change group"
   },
   "ja": {
+    "draft": "連続計画（最大5便）",
+    "dispatch": "計画どおり出航",
     "title": "最後の渡し舟",
     "help": "遊び方",
     "routes": "航海帳",
@@ -383,6 +389,8 @@ BooplandI18n.register('last-ferry', {
     "backPlan": "選び直す"
   },
   "ko": {
+    "draft": "연속 계획 (최대 5회)",
+    "dispatch": "계획대로 출항",
     "title": "마지막 나룻배",
     "help": "게임 방법",
     "routes": "항해 수첩",
@@ -510,6 +518,8 @@ BooplandI18n.register('last-ferry', {
     "backPlan": "다시 선택"
   },
   "fr": {
+    "draft": "Planifier jusqu’à 5 trajets",
+    "dispatch": "Suivre le plan",
     "title": "Le dernier bac",
     "help": "Règles",
     "routes": "Carnet",
@@ -637,6 +647,8 @@ BooplandI18n.register('last-ferry', {
     "backPlan": "Modifier"
   },
   "de": {
+    "draft": "Bis zu 5 Fahrten planen",
+    "dispatch": "Nach Plan fahren",
     "title": "Die letzte Fähre",
     "help": "Spielregeln",
     "routes": "Logbuch",
@@ -764,6 +776,8 @@ BooplandI18n.register('last-ferry', {
     "backPlan": "Ändern"
   },
   "es": {
+    "draft": "Planear hasta 5 viajes",
+    "dispatch": "Seguir el plan",
     "title": "La última barca",
     "help": "Cómo jugar",
     "routes": "Bitácora",
@@ -891,6 +905,8 @@ BooplandI18n.register('last-ferry', {
     "backPlan": "Cambiar grupo"
   },
   "pt-BR": {
+    "draft": "Planejar até 5 viagens",
+    "dispatch": "Seguir o plano",
     "title": "A última balsa",
     "help": "Como jogar",
     "routes": "Diário",
@@ -1018,6 +1034,8 @@ BooplandI18n.register('last-ferry', {
     "backPlan": "Trocar grupo"
   },
   "vi": {
+    "draft": "Xếp tối đa 5 lượt",
+    "dispatch": "Đi theo kế hoạch",
     "title": "Chuyến phà cuối",
     "help": "Cách chơi",
     "routes": "Bản ghi",
@@ -1145,6 +1163,8 @@ BooplandI18n.register('last-ferry', {
     "backPlan": "Đổi nhóm"
   },
   "tr": {
+    "draft": "En fazla 5 sefer planla",
+    "dispatch": "Planı uygula",
     "title": "Son vapur",
     "help": "Nasıl oynanır",
     "routes": "Günlük",
@@ -1272,6 +1292,8 @@ BooplandI18n.register('last-ferry', {
     "backPlan": "Grubu değiştir"
   },
   "id": {
+    "draft": "Rancang hingga 5 giliran",
+    "dispatch": "Jalankan rencana",
     "title": "Feri Terakhir",
     "help": "Cara bermain",
     "routes": "Jurnal",
@@ -1399,6 +1421,8 @@ BooplandI18n.register('last-ferry', {
     "backPlan": "Ubah grup"
   },
   "zh-TW": {
+    "draft": "連排航次（最多 5 趟）",
+    "dispatch": "按計畫連發",
     "title": "最後一班渡船",
     "help": "玩法",
     "routes": "航海冊",
@@ -1526,6 +1550,8 @@ BooplandI18n.register('last-ferry', {
     "backPlan": "改選"
   },
   "ru": {
+    "draft": "План до 5 рейсов",
+    "dispatch": "Плыть по плану",
     "title": "Последний паром",
     "help": "Как играть",
     "routes": "Журнал",
@@ -1653,6 +1679,8 @@ BooplandI18n.register('last-ferry', {
     "backPlan": "Изменить группу"
   },
   "it": {
+    "draft": "Pianifica fino a 5 corse",
+    "dispatch": "Esegui il piano",
     "title": "L’ultimo traghetto",
     "help": "Come si gioca",
     "routes": "Giornale di bordo",

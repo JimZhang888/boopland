@@ -121,6 +121,31 @@
       ['#e2ecea', '#7e9b9e']
     ][Math.floor(l / 3)];
     const ball = { x: 210, y: 291, r: 19, angle: 0, vx: 0, vy: 0 };
+    const thread = [], spool = 930;
+    let drafting = false, hold = 0, length = 0;
+    function unwind() {
+      drafting = false;
+      length = hold = 0;
+      thread.length = 0;
+    }
+    function trace(x, y) {
+      const a = thread.at(-1) || ball;
+      const pad = .74 * ball.r;
+      const dx = clamp(x, 22 + pad, 398 - pad) - a.x, dy = clamp(y, 45 + pad, 494 - pad) - a.y;
+      const d = Math.hypot(dx, dy);
+      if (d < 15 || length >= spool) return;
+      const step = Math.min(d, spool - length);
+      thread.push({ x: a.x + dx * step / d, y: a.y + dy * step / d });
+      length += step;
+    }
+    function prepare() {
+      unwind();
+      game.started = true;
+      target = null;
+      drafting = true;
+      ball.vx = ball.vy = 0;
+      tone(625, 0.14, 0.04, 840);
+    }
     let target = null,
       combo = 0,
       quiet = 0,
@@ -228,6 +253,7 @@
         tone(540, 0.4, 0.05, 1000);
       }
       if (o.type === 5) {
+        unwind();
         zoom = 0.86;
         target = null;
         tone(520, 0.7, 0.048, 156);
@@ -242,15 +268,42 @@
       staticStart: true,
       left: 48,
       feat: 0,
-      down: aim,
-      move: aim,
-      up: aim,
+      down(x, y) {
+        unwind();
+        aim(x, y);
+        if (Math.hypot(ball.x - x, ball.y - y) < ball.r + 10 && zoom <= 0) {
+          hold = 0.26;
+          target = null;
+        }
+      },
+      move(x, y) {
+        if (drafting) trace(x, y);
+        else if (hold <= 0 || Math.hypot(ball.x - x, ball.y - y) > ball.r + 12) {
+          hold = 0;
+          aim(x, y);
+        }
+      },
+      up(x, y) {
+        if (drafting) {
+          trace(x, y);
+          drafting = false;
+        } else aim(x, y);
+        hold = 0;
+      },
       cancel() {
+        unwind();
         target = null;
       },
       key(k) {
         const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k];
-        if (dir) aim(ball.x + dir[0] * 73, ball.y + dir[1] * 73);
+        if ((k === ' ' || k === 'Enter') && zoom <= 0) {
+          if (drafting) drafting = false;
+          else prepare();
+        } else if (dir) {
+          const p = drafting && thread.at(-1) || ball;
+          if (drafting) trace(p.x + dir[0] * 73, p.y + dir[1] * 73);
+          else { unwind(); aim(ball.x + dir[0] * 73, ball.y + dir[1] * 73); }
+        }
       },
       update(dt) {
         quiet += dt;
@@ -275,17 +328,30 @@
         ball.r += (radius - ball.r) * dt * 8;
         // Reaching a wall also ends the roll when the finger is beyond the ball’s travel limit.
         const pad = 0.74 * ball.r;
+        if (hold > 0 && (hold -= dt) <= 0) prepare();
+        const rolling = !drafting && thread.length > 0;
+        if (rolling) target = thread[0];
         const dx = target ? clamp(target.x, 22 + pad, 398 - pad) - ball.x : 0,
           dy = target ? clamp(target.y, 45 + pad, 494 - pad) - ball.y : 0,
           d = Math.hypot(dx, dy);
-        const speed = Math.min(290 + stuck.length * 2, d * 11);
+        const speed = rolling ? Math.min(485, d / dt) : Math.min(290 + stuck.length * 2, d * 11);
         const u = d ? speed / d : 0;
         ball.vx += (dx * u - ball.vx) * dt * 19;
         ball.vy += (dy * u - ball.vy) * dt * 19;
+        if (rolling) {
+          ball.vx = dx * u;
+          ball.vy = dy * u;
+          if (d <= speed * dt + 0.01) {
+            thread.shift();
+            target = null;
+          }
+        }
         const old = ball.x;
         ball.x = clamp(ball.x + ball.vx * dt, 22 + pad, 398 - pad);
         ball.y = clamp(ball.y + ball.vy * dt, 45 + pad, 494 - pad);
         ball.angle += (ball.x - old + ball.vy * dt * 0.6) / ball.r;
+        // Land on the marked end of a route. Only free rolling keeps momentum.
+        if (rolling && !thread.length) ball.vx = ball.vy = 0;
         if (speed < 20) ball.angle -= Math.sin(ball.angle) * dt * 6;
         if (target && d < 3) target = null;
         for (let i = trail.length - 1; i >= 0; i--) if ((trail[i].life -= dt) < 0) trail.splice(i, 1);
@@ -402,7 +468,30 @@
           }
         }
         for (const p of trail) oval(p.x, p.y, ball.r * p.life * 1.8, ball.r * p.life * 1.8, '#f4ae5422');
-        if (target) {
+        if (hold > 0) {
+          c.save();
+          c.beginPath();
+          c.arc(ball.x, ball.y, ball.r + 10, -Math.PI / 2, -Math.PI / 2 + TAU * (1 - hold / .26));
+          c.lineWidth = 5;
+          c.strokeStyle = '#c68423';
+          c.stroke();
+          c.restore();
+        }
+        if (drafting || thread.length) {
+          let from = ball;
+          for (const p of thread) {
+            line([from.x, from.y, p.x, p.y], '#fff8d8', 7);
+            line([from.x, from.y, p.x, p.y], '#a74b2b', 3);
+            from = p;
+          }
+          if (drafting) {
+            oval(ball.x, ball.y, ball.r + 10, ball.r + 10, null, '#c68423', 5);
+            box(111, 27, 198, 10, 5, '#fff9ec', outline, 1);
+            box(113, 29, Math.max(1, 194 * (1 - length / spool)), 6, 3, '#bd652e');
+          }
+          if (thread.length) star(from.x, from.y, 13, '#e9952b');
+        }
+        if (target && !thread.length) {
           c.setLineDash([3, 6]);
           line([ball.x, ball.y, target.x, target.y], '#bc733ca6', 2);
           c.setLineDash([]);

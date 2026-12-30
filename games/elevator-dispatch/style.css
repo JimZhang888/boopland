@@ -148,6 +148,8 @@ h2 { font:600 17px/1.18 var(--serif); }
 .report {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px;font-size:14px}
 .report div {align-items:center;gap:5px}
 summary,.step {cursor:pointer;line-height:38px;min-height:40px}
+.plan .express {grid-column:1/-1;display:flex;gap:8px;align-items:center;color:#355645;font-size:14px;line-height:1.25}
+.plan .express select {margin-left:auto;min-width:72px;min-height:42px;border:1px solid #87aa91;border-radius:7px;background:#f0f5e9;color:#305842;font:bold 16px Georgia}
 .plan .keys,.plan .zones {margin-block:7px}
 .plan .sub {font-size:12px;color:#656354}
 .step {display:flex;align-items:center;font-size:14px;gap:7px;line-height:1.3}

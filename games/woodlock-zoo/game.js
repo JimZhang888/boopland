@@ -29,7 +29,11 @@
   let gesture=null,hint=null,blocked=null,blockTimer,menu='',bookMode=0;
   let yaw,pitch,cut,transition=null,winTime=null,frame=0;
   let W=0,H=0,scale=1,focus,span,offsets=[],angleMove=null;
-  let previewID=0;
+  let previewID=0,request=null;
+  function remember(rail,to){
+    const plan=WoodLocks.loosen(level,state,rail,to);
+    request=plan.ready||plan.options.length?{i:rail,to,...plan}:null;
+  }
   const audio={};
   function tap(type='click'){
     if(document.hidden||mute)return;
@@ -78,7 +82,7 @@
   function resetView(){yaw=level.kind===1?.41:.51;pitch=level.kind===0?.277:.268}
   function enter(index,reverse=0,restore=null){
     cancelInput();clearNotice();transition=null;angleMove=null;winTime=null;cut=false;
-    level=levels[index];mode=reverse;mesh=create(level);
+    request=null;level=levels[index];mode=reverse;mesh=create(level);
     start=mode?level.goal:level.start;goal=mode?level.start:level.goal;
     route=routes(level,goal);state=start;history=[];steps=0;
     if(restore&&route.has(restore.state)&&Number.isSafeInteger(restore.steps)&&restore.steps>=0&&restore.steps<=999999){
@@ -125,6 +129,7 @@
   }
   function message(){
     if(solved())return mode?tr('locked'):tr('wake',{name:animal()});
+    if(request)return tr(request.ready?'freePath':'clearPath',{name:part(request.i)});
     if(blocked)return tr('blocked',{name:part(blocked.j)});
     if(hint)return tr('suggest',{piece:part(hint.i),n:hint.to+1});
     if(!mode&&level.index===0){
@@ -162,6 +167,7 @@
       row.classList.toggle('flash',blocked?.j===i);
       row.querySelectorAll('.stop').forEach((node,n)=>{
         node.classList.toggle('aim',n===+goal[i]);
+        node.classList.toggle('release',!!request?.options.some(o=>o.i===i&&o.to===n));
         node.classList.toggle('suggest',hint?.i===i&&hint.to===n);
       });
       row.setAttribute('aria-disabled',String(solved()));
@@ -202,12 +208,18 @@
       }
       save();
     }
-    if(!solved()&&result.hit)warn(result.hit);
+    if(solved())request=null;
+    else if(result.hit){remember(i,clamp(to,0,2));warn(result.hit)}
+    else if(request){
+      if(request.i===i)request=null;
+      else remember(request.i,request.to);
+    }
     sync();refresh();
   }
   function undo(){
     if(!history.length||solved())return;
     cancelInput();clearNotice();
+    request=null;
     const prev=history.pop(),i=level.rails.find(idx=>state[idx]!==prev[idx]);
     animate(i,+state[i],+prev[i]);selection=i;
     state=prev;steps--;tap();save();sync();refresh();
@@ -223,7 +235,7 @@
       if(!winTime)next();
       return;
     }
-    cancelInput();clearNotice();hint=route.get(state);selection=hint.i;
+    cancelInput();clearNotice();request=null;hint=route.get(state);selection=hint.i;
     if(!cut)face(selection===3||level.kind===3&&selection===2?2.55:selection%3===2?.84:.46,.29);
     tap();sync();refresh();
   }
@@ -278,7 +290,8 @@
     el.style.display='none';
     if(solved()||gesture||angleMove||blocked)return;
     const first=level.index===0&&!mode;
-    let n=hint;
+    if(request&&!request.ready)return;
+    let n=request||hint;
     if(!n&&first)n=state[0]==='1'?route.get(state):{i:0,to:1};
     if(!n)return;
     const i=n.i,d=Math.sign(n.to-state[i]),a=axisVector(i);
@@ -292,7 +305,7 @@
     const cx=W/2+x*scale+length*a.x*d,cy=H/2+y*scale+length*a.y*signY;
     el.style.transform='translate(-50%,-50%) rotate('+Math.atan2(d*a.y,d*a.x)+'rad)';
     el.style.left=clamp(cx,32,W-32)+'px';el.style.top=clamp(cy,23,H-23)+'px';
-    el.style.color=hint?'#467958':'#bf532d';el.style.display='block';
+    el.style.color=request?'#326a94':hint?'#467958':'#bf532d';el.style.display='block';
   }
   function drawTravel(){
     // Project the actual legal sweep through the grab point. A pair of red

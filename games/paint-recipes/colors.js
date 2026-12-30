@@ -48,5 +48,11 @@ const Paint = (() => {
     }
     return '-';
   }
-  return {recipes, count, color, match, guide};
+  // Replace the latest occurrence of one pigment, preserving all other drops.
+  function exchange(seq,from,to=-1) {
+    const i=seq.lastIndexOf(String(from));
+    if(i<0||from===to)return seq;
+    return seq.slice(0,i)+(to<0?'':to)+seq.slice(i+1);
+  }
+  return {recipes, count, color, match, guide, exchange};
 })();

@@ -274,3 +274,11 @@ button.clue[aria-pressed=true] i,button.clue.marked i{color:#99341e;font-weight:
 :root:lang(ru) :is(.masthead h1) { font-family: Georgia, serif; }
 :root:lang(vi) :is(.masthead h1, .dossier-heading h2, .dialog-header h2, .story, #letter),
 :root:lang(vi) .scene.stamped::after { font-family: "Palatino Linotype", "Times New Roman", serif; }
+.check-tools:has(#pair:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(46px,.58fr);gap:3px}
+.check-tools:has(#pair:not([hidden])) button{padding-inline:2px;line-height:1.12;overflow-wrap:anywhere}
+#pair{background:#f5e6c7;font-weight:600}
+#pair.paired{background:#dfe9d5}
+.pair-choice{display:flex;align-items:center;margin:5px 0;width:100%;min-height:48px;gap:12px;padding:3px 9px}
+.pair-choice img{width:40px;height:40px;object-fit:contain}
+.pair-choice span{margin-left:auto;font-size:13px}
+.pair-choice.chosen{background:#e5ebd8;opacity:1;color:#38513b}

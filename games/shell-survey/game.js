@@ -34,6 +34,7 @@ Folio({
     lens = false,
     focus = -1,
     bins = [],
+    branch = null,
     tip = -1,
     tiles = Array.from({ length: l.w * l.h }, (_, i) => i);
   let cursor = 0;
@@ -42,13 +43,24 @@ Folio({
       300 + ((i % l.w) - (l.w - 1) / 2) * size,
       318 + (Math.floor(i / l.w) - (l.h - 1) / 2) * size,
     ];
+  function project(d) {
+    if (!bins[d]) return false;
+    branch = branch?.distance === d ? null : { ...R.forecast(l.w, s.choices, focus, d), distance: d };
+    return true;
+  }
   function up(p) {
     if (ended()) return;
+    if (lens && bins.length && p[1] >= 633) {
+      const w = Math.min(90, 574 / bins.length);
+      project(Math.floor((p[0] - 300) / w + bins.length / 2));
+      return;
+    }
     let i = tiles.find((j) => xy(j).every((a, k) => Math.abs(a - p[k]) <= size * 0.49));
     if (i == null || l.rocks.includes(i)) return;
     cursor = i;
     if (lens) {
       if (s.found.includes(i) && !s.probes.includes(i)) return;
+      branch = null;
       focus = i;
       bins = s.probes.includes(i) ? [] : R.distribution(l.w, s.choices, i);
       return;
@@ -104,7 +116,14 @@ Folio({
         }
         continue;
       }
-      if (known) {
+      if (lens && branch && !known && k < 0 && !s.found.includes(i) && !out) {
+        const n = branch.counts[i] || 0;
+        const sure = n === branch.total;
+        if (n) {
+          circle(x, y, 0.81 * r, sure ? '#fff2be' : '#d9eff8', sure ? '#b17626' : '#397fa3', 3, [7, 5]);
+          text(sure ? '◆' : n, x, y, 33, sure ? '#b17626' : '#24617f', r * 1.36);
+        } else text('×', x, y, 44, '#397fa3');
+      } else if (known) {
         circle(x, y, r * 0.87, null, '#db8f1a', 5);
         pic('spade', x, y, r * 1.28);
         sparkle(x + r * 0.68, y - r * 0.73);
@@ -168,6 +187,7 @@ Folio({
             null,
             8,
           );
+          if (branch?.distance === j) box(x - w * 0.46, 641, w * 0.92, 79, null, '#24617f', 10, 5);
           text(j, x, 661, 24, ink);
           text(n, x, 696, 26, col, w * 0.8);
         });
@@ -204,7 +224,10 @@ Folio({
               : 'intro',
       s.certain.length ? 'good' : '',
     );
-    if (lens) say(focus < 0 ? 'compare' : bins.length ? 'bins' : 'ring', '', { n: Math.max(0, ...bins) });
+    if (lens) {
+      if (branch) say('branch', '', { d: branch.distance, n: branch.total });
+      else say(focus < 0 ? 'compare' : bins.length ? 'project' : 'ring', '', { n: Math.max(0, ...bins) });
+    }
     tools(
       [
         'undo',
@@ -224,6 +247,7 @@ Folio({
         () => {
           lens = !lens;
           focus = -1;
+          branch = null;
           bins = [];
           tip = -1;
         },
@@ -236,9 +260,10 @@ Folio({
     draw: paint,
     up,
     ui,
-    keys: [['← ↑ ↓ →', 'chooseKey'], ['Enter', 'confirmKey'], ['L', 'lens']],
+    keys: [['← ↑ ↓ →', 'chooseKey'], ['Enter', 'confirmKey'], ['L', 'lens'], ['0–9', 'projectKey']],
     key(code, { confirm }) {
       if (ended()) return;
+      if (lens && bins.length && /^(Digit|Numpad)\d$/.test(code)) return project(+code.slice(-1));
       if (F.direction(code)) cursor = F.choose(code, cursor, l.w, l.h);
       else if (code === 'KeyL') return F.activate('lens', 'closeLens');
       else if (confirm) up(xy(cursor));

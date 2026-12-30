@@ -29,6 +29,9 @@ body { background: var(--paper) url('../../assets/game-grain.svg'); }
 .die:not(.empty) { background:#fff8e8 url('../../assets/game-grain.svg'); border-color:#926d47; border-radius:21% 17% 20% 16%; box-shadow:inset 1px -3px 0 #edddbf,1px 2px 0 #81562633; }
 .die.selected:not(.empty) { background-color:#e4edc7; outline-color:#607b42; }
 .die[data-value="1"] .pip, .die[data-value="4"] .pip { background:#b24b32; }
+#dice-pool [data-die]{touch-action:none;position:relative;user-select:none}
+#dice-pool [data-delta]::after{content:attr(data-delta);position:absolute;right:-4px;top:-5px;padding:1px 4px;border:1px solid #fff7e4;border-radius:9px;background:#527541;color:white;font:700 14px/17px Georgia,serif}
+#dice-pool [data-delta="−1"]::after{background:#a45330}
 .die .pip { border-radius:47% 58% 52% 49%; }
 .lane.attack .lane-icon { color:#a85332; }
 .lane.active { border-color:#9e733f; background-color:#fff0c6; }

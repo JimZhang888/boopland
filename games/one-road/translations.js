@@ -1,5 +1,9 @@
 BooplandI18n.register('oneRoad', {
   "zh-CN": {
+    "onTime": "准点",
+    "clockRule": "钟表上的数字是必须经过该格的步数。太早或太晚都要换条路。",
+    "clockHint": "第 {count} 步要经过同号钟表。",
+    "offTime": "没赶上钟点，退几步绕路再来。",
     "complete": "36 村全通！这条路用了 {count} 步。",
     "pageTitle": "一笔修路 · Boopland",
     "name": "一笔修路",
@@ -94,6 +98,10 @@ BooplandI18n.register('oneRoad', {
     "playRule": "拖动进度条或逐步查看。关闭后回到自己的路线。"
   },
   "en": {
+    "onTime": "On time",
+    "clockRule": "Reach each clock exactly on the step it shows. Reroute if early or late.",
+    "clockHint": "Reach clock {count} on that step.",
+    "offTime": "Wrong step. Backtrack and change the route.",
     "complete": "All 36 linked! This road · {count} steps.",
     "pageTitle": "One Road · Boopland",
     "name": "One Road",
@@ -188,6 +196,10 @@ BooplandI18n.register('oneRoad', {
     "playRule": "Drag the slider or step through. Close to return to your own road."
   },
   "ja": {
+    "onTime": "定刻",
+    "clockRule": "時計の数字と同じ歩数でそのマスを通ろう。",
+    "clockHint": "{count}歩目に同じ数字の時計へ。",
+    "offTime": "時刻が違うよ。戻って道を変えよう。",
     "complete": "全36村開通！今回は{count}歩。",
     "pageTitle": "ひと筆の道 · Boopland",
     "name": "ひと筆の道",
@@ -282,6 +294,10 @@ BooplandI18n.register('oneRoad', {
     "playRule": "スライダーか矢印で確認。閉じると自分の道に戻ります。"
   },
   "ko": {
+    "onTime": "정시",
+    "clockRule": "시계 숫자와 같은 걸음 수에 그 칸을 지나세요.",
+    "clockHint": "{count}번째 걸음에 같은 숫자의 시계로 가세요.",
+    "offTime": "걸음이 맞지 않아요. 돌아가서 길을 바꿔요.",
     "complete": "36개 마을 완성! 이번 길은 {count}칸이에요.",
     "pageTitle": "한 줄 길 잇기 · Boopland",
     "name": "한 줄 길 잇기",
@@ -376,6 +392,10 @@ BooplandI18n.register('oneRoad', {
     "playRule": "슬라이더나 화살표로 살펴보세요. 닫으면 내 길로 돌아가요."
   },
   "fr": {
+    "onTime": "À l’heure",
+    "clockRule": "Passez sur chaque horloge au pas indiqué.",
+    "clockHint": "Au pas {count}, passez sur cette horloge.",
+    "offTime": "Mauvais pas. Revenez en arrière.",
     "complete": "36 villages reliés ! Ce trajet · {count} pas.",
     "pageTitle": "Un seul chemin · Boopland",
     "name": "Un seul chemin",
@@ -470,6 +490,10 @@ BooplandI18n.register('oneRoad', {
     "playRule": "Utilisez le curseur ou les flèches. Fermez pour retrouver votre route."
   },
   "de": {
+    "onTime": "Pünktlich",
+    "clockRule": "Jede Uhr genau mit dem angegebenen Schritt erreichen.",
+    "clockHint": "In Schritt {count} zur Uhr mit dieser Zahl.",
+    "offTime": "Falscher Schritt. Geh zurück.",
     "complete": "Alle 36 verbunden! Hier · {count} Schritte.",
     "pageTitle": "Ein Weg · Boopland",
     "name": "Ein Weg",
@@ -564,6 +588,10 @@ BooplandI18n.register('oneRoad', {
     "playRule": "Nutze Regler oder Pfeile. Schließen bringt dich zurück zu deinem Weg."
   },
   "es": {
+    "onTime": "A tiempo",
+    "clockRule": "Pasa por cada reloj en el paso indicado.",
+    "clockHint": "En el paso {count}, pisa su reloj.",
+    "offTime": "Paso incorrecto. Retrocede.",
     "complete": "¡36 aldeas unidas! Esta ruta · {count} pasos.",
     "pageTitle": "Un solo camino · Boopland",
     "name": "Un solo camino",
@@ -658,6 +686,10 @@ BooplandI18n.register('oneRoad', {
     "playRule": "Usa la barra o las flechas. Cierra para volver a tu ruta."
   },
   "pt-BR": {
+    "onTime": "Na hora",
+    "clockRule": "Passe por cada relógio no passo indicado.",
+    "clockHint": "No passo {count}, passe pelo relógio correspondente.",
+    "offTime": "Passo incorreto. Volte.",
     "complete": "36 vilas ligadas! Esta rota · {count} passos.",
     "pageTitle": "Um só caminho · Boopland",
     "name": "Um só caminho",
@@ -752,6 +784,10 @@ BooplandI18n.register('oneRoad', {
     "playRule": "Use a barra ou as setas. Feche para voltar à sua rota."
   },
   "vi": {
+    "onTime": "Đúng giờ",
+    "clockRule": "Đi qua từng đồng hồ đúng bước ghi trên mặt.",
+    "clockHint": "Bước {count} đến đồng hồ cùng số.",
+    "offTime": "Sai nhịp. Lùi lại đổi đường.",
     "complete": "Đã nối đủ 36 làng! Tuyến này dài {count} bước.",
     "pageTitle": "Vẽ đường một nét · Boopland",
     "name": "Vẽ đường một nét",
@@ -846,6 +882,10 @@ BooplandI18n.register('oneRoad', {
     "playRule": "Kéo thanh tiến độ hoặc xem từng bước. Đóng để trở lại đường của bạn."
   },
   "tr": {
+    "onTime": "Zamanlı",
+    "clockRule": "Her saate üzerindeki adımda ulaş.",
+    "clockHint": "{count}. adımda aynı sayılı saate git.",
+    "offTime": "Adım uymadı. Geri dön.",
     "complete": "36 köy de bağlandı! Bu yol {count} adım.",
     "pageTitle": "Tek çizgide yol · Boopland",
     "name": "Tek çizgide yol",
@@ -940,6 +980,10 @@ BooplandI18n.register('oneRoad', {
     "playRule": "Çubuğu sürükle veya adım adım izle. Kapatınca kendi yoluna dönersin."
   },
   "id": {
+    "onTime": "Tepat",
+    "clockRule": "Lewati setiap jam tepat pada langkah yang tertera.",
+    "clockHint": "Langkah {count} harus di jam bernomor sama.",
+    "offTime": "Langkah salah. Mundur dan ubah rute.",
     "complete": "Semua 36 desa terhubung! Rute ini {count} langkah.",
     "pageTitle": "Jalan Satu Garis · Boopland",
     "name": "Jalan Satu Garis",
@@ -1034,6 +1078,10 @@ BooplandI18n.register('oneRoad', {
     "playRule": "Seret penggeser atau lihat langkah demi langkah. Tutup untuk kembali ke jalurmu."
   },
   "zh-TW": {
+    "onTime": "準點",
+    "clockRule": "鐘錶上的數字是必須經過該格的步數。太早或太晚都要換條路。",
+    "clockHint": "第 {count} 步要經過同號鐘錶。",
+    "offTime": "沒趕上鐘點，退幾步繞路再來。",
     "complete": "36 村全通！這條路用了 {count} 步。",
     "pageTitle": "一筆修路 · Boopland",
     "name": "一筆修路",
@@ -1128,6 +1176,10 @@ BooplandI18n.register('oneRoad', {
     "playRule": "拖曳進度條或逐步檢視。關閉後回到自己的路線。"
   },
   "ru": {
+    "onTime": "В срок",
+    "clockRule": "Попадите на каждые часы на указанном шаге.",
+    "clockHint": "На шаге {count} зайдите на часы с этим числом.",
+    "offTime": "Не тот шаг. Вернитесь назад.",
     "complete": "Все 36 деревень соединены! Шагов на этом пути {count}.",
     "pageTitle": "Дорога одной линией · Boopland",
     "name": "Дорога одной линией",
@@ -1222,6 +1274,10 @@ BooplandI18n.register('oneRoad', {
     "playRule": "Передвигай ползунок или смотри по шагам. Закрой просмотр, чтобы вернуться к своему пути."
   },
   "it": {
+    "onTime": "In orario",
+    "clockRule": "Passa su ogni orologio al passo indicato.",
+    "clockHint": "Al passo {count} passa sull’orologio corrispondente.",
+    "offTime": "Passo sbagliato. Torna indietro.",
     "complete": "Tutti e 36 i villaggi collegati! Questo percorso conta {count} passi.",
     "pageTitle": "Strada in un tratto · Boopland",
     "name": "Strada in un tratto",

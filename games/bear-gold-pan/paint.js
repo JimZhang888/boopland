@@ -654,6 +654,20 @@ window.BearArt = (() => {
     const r = (inner + outer) / 2;
     const good = finger && Prospect.onTarget(p, z, finger.r);
     at(330, world.cy, 0, 1, world.ry / 299);
+    const turn = finger?.turn || 0;
+    if (!finger || finger.r < inner || turn) {
+      c.setLineDash([7, 12]);
+      oval(0, 0, 114, 114, null, '#fffbd0cf', 4);
+      c.setLineDash([]);
+      if (turn) {
+        const theta = Math.atan2(finger.y, finger.x);
+        const amount = Math.abs(turn);
+        const start = turn > 0 ? theta - 2 * amount : theta;
+        arc(0, 0, 114, start, start + 2 * amount, '#805423', 11);
+        arc(0, 0, 114, start, start + 2 * amount, '#ffdf78', 6);
+        if (amount >= pi) for(let i = 0; i < 6; i++) star(cos(i*pi/3)*114, sin(i*pi/3)*114, 13, '#ffdc6d', '#975e28');
+      }
+    }
     const ring = oval(0, 0, 299 * r, 299 * r);
     paint(ring, null, good ? '#a2ffb75c' : '#c3ffc535', 27);
     c.setLineDash([13, 12]);

@@ -166,6 +166,23 @@
     const notes = state.notes.slice(); notes[cell] = mask;
     return changed(p, state, state.values.slice(), notes);
   }
+  function placeRun(p,state,id,digits){
+    const run=p.runs[id];
+    if(state.status!=='playing'||!Number.isInteger(id)||!run||
+        !Array.isArray(digits)||digits.length!==run.cells.length)return state;
+    const values=state.values.slice(), notes=state.notes.slice();
+    const affected=new Set();
+    for(const [k,i] of run.cells.entries()){
+      const d=digits[k];
+      if(!Number.isInteger(d)||d<1||d>9||(values[i]&&values[i]!==d))return state;
+      if(!values[i]){
+        values[i]=d;notes[i]=0;
+        for(const clue of p.memberships[i])affected.add(clue);
+      }
+    }
+    if(!affected.size||[...affected].some(j=>!runInfo(p.runs[j],values).possible))return state;
+    return changed(p,state,values,notes);
+  }
   function undo(p, state) {
     if (!state.history.length || state.status === 'revealed') return state;
     const prev = state.history[state.history.length - 1];
@@ -316,5 +333,5 @@
     } catch { return null; }
   }
   return Object.freeze({ ALL, bit, digits, combinations, topology, buildPuzzle, validValues, runInfo, candidates, conflicts, isComplete, solve,
-    local, support, nextCell, checkpoint, rewind, dailyId, dailyPuzzle, newGame, setValue, toggleNote, writeCandidates, writeMask, undo, surrender, getHint, applyHint, restore });
+    local, support, nextCell, checkpoint, rewind, dailyId, dailyPuzzle, newGame, setValue, toggleNote, writeCandidates, writeMask, placeRun, undo, surrender, getHint, applyHint, restore });
 });

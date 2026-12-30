@@ -140,7 +140,7 @@
   function guide(ctx, game, x) {
     if (game.finalAt) return;
     const { rx, ry } = HEADS[game.current];
-    const { y, match, blocked, contact } = RabbitMerge.landing(game, x);
+    const { x:end, y, path, match, blocked, contact } = RabbitMerge.trajectory(game,x,game.velocity);
     ctx.save();
     // While the last drop is still in the mouth, keep just its own silhouette.
     if (blocked && game.cooldown > 0) { ctx.restore(); return; }
@@ -155,16 +155,21 @@
       if (match) {
         ctx.beginPath(); ctx.ellipse(contact.x,contact.y,contact.rx+3,contact.ry+3,0,0,Math.PI*2); ctx.stroke();
       }
-      if (y > SPAWN_Y + ry * 2) {
-        ctx.setLineDash([3,8]); ctx.beginPath(); ctx.moveTo(x, SPAWN_Y + ry + 4); ctx.lineTo(x,y-ry); ctx.stroke();
+      if(path){
+        ctx.setLineDash([4,7]);ctx.strokeStyle=match?'#507741':'#92502f';ctx.lineWidth=3;
+        ctx.beginPath();ctx.moveTo(x,SPAWN_Y);
+        for(const [u,v] of path)ctx.lineTo(u,v);
+        ctx.stroke();ctx.setLineDash([]);
+      } else if (y > SPAWN_Y + ry * 2) {
+        ctx.setLineDash([3,8]); ctx.beginPath(); ctx.moveTo(x, SPAWN_Y + ry + 4); ctx.lineTo(end,y-ry); ctx.stroke();
         ctx.setLineDash([]);
       }
-      ctx.beginPath(); ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+      ctx.beginPath(); ctx.ellipse(end,y,rx,ry,0,0,Math.PI*2);
       ctx.fillStyle = match ? '#c7dfaa88' : '#ead2a455'; ctx.fill(); ctx.stroke();
       ctx.beginPath();
-      ctx.moveTo(x-7,y); ctx.lineTo(x+7,y);
-      if (match) { ctx.moveTo(x,y-7); ctx.lineTo(x,y+7); }
-      else { ctx.moveTo(x-7,y); ctx.lineTo(x,y+6); ctx.lineTo(x+7,y); }
+      ctx.moveTo(end-7,y); ctx.lineTo(end+7,y);
+      if (match) { ctx.moveTo(end,y-7); ctx.lineTo(end,y+7); }
+      else { ctx.moveTo(end-7,y); ctx.lineTo(end,y+6); ctx.lineTo(end+7,y); }
       ctx.stroke();
     }
     rabbit(ctx, game.current, x, SPAWN_Y, rx, ry, 0, true);

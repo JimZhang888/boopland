@@ -239,7 +239,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("antPlan", {
     $('close').hidden=fixed;
     const title=type==='result'?s.result:type;
     set('heading',t(title));
-    const icon={build:'dig',guide:'queen',goals:'flag',economy:'food',new:'source',calendar:weather[C.weather(s)],perk:'amber',result:s.result==='win'?'queen':'frost'};
+    const icon={build:'dig',guide:'queen',goals:'flag',economy:'food',porters:'amber',new:'source',calendar:weather[C.weather(s)],perk:'amber',result:s.result==='win'?'queen':'frost'};
     P.badge($('illustration'),icon[type]||'ant');
     if(type==='build'){
       const wet=map.water.includes(i);
@@ -267,7 +267,21 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("antPlan", {
         const k=weather[w];line(k,(j===C.day(s)?'▶ ':'')+t('day',{n:j+1})+' · '+t(k)+'  '+t(k+'Info'))
       }
     }
+    if(type==='porters'){
+      paragraph(t('hauling'));
+      line('amber',s.relics.map(n=>n+' / 4').join('     ·     '));
+      const free=s.ants.length-(s.ants.length<C.limit(s)?s.nurses:0);
+      for(const cap of [0,1,2,3,4]){
+        const scout=Math.min(cap,free);
+        choice(cap?'amber':'source',t('amber')+' ≤ '+cap,
+          t('forage')+' ≥ '+(free-scout)+'   ·   '+t('ants')+' '+free,
+          ()=>{s.porters=cap;hide();say(cap?'hauling':'foodOnly',cap?'amber':'source');save();wake()},
+          cap===(s.porters??2));
+        body.lastElementChild.dataset.limit=cap;
+      }
+    }
     if(type==='economy'){
+      choice('amber',t('porters')+' ≤ '+(s.porters??2),t('hauling'),()=>open('porters'));
       line('food',t('food')+'  '+Math.floor(s.food)+' / '+C.storage(s)+'  ·  −'+C.eat(s).toFixed(1)+'/s');
       const {burn,balance,rate}=budget();
       line('frost',BooplandI18n.t('antPlan.stock')+'  '+Math.floor(s.food)+' − '+Math.ceil(burn)+' − '+C.targets(s)[s.track][1]+' ≈ '+balance);
@@ -349,7 +363,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("antPlan", {
       if(C.excavate(s,i)){
         const n=route.at(-1);
         announce(n,'−'+cost);
-        if(s.tiles[n]==='amber')say('transport','amber');
+        if(s.tiles[n]==='amber')say(s.porters===0?'foodOnly':'hauling','amber');
         else if(C.maps[s.level].water.includes(n))say('waterInfo','water');
         else say(C.mouths.includes(n)?'scent':'buildHere','dig');
         commit()
@@ -364,7 +378,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("antPlan", {
       C.mark(s,i);
       say(s.scent===null?'auto':before?'priority':'boost','source');commit()
     }else if(id==='queen')open('economy');
-    else if(id==='amber')say('transport','amber');
+    else if(id==='amber')open('porters');
     else open('build',i)
   }
   for(let i=0;i<23;i++){

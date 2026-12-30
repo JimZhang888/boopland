@@ -13,7 +13,7 @@
       default: return [x,y,z];
     }
   }
-  function create({size, start, fish, blocks=[], rugs=[], grips=rugs.length, water=[], rails={}, yarn=[]}) {
+  function create({size, start, fish, blocks=[], rugs=[], grips=rugs.length, water=[], rails={}, yarn=[], magnets=[]}) {
     const dims = xyz(size);
     const directions = {};
     const cells = [];
@@ -36,6 +36,9 @@
     const initial = () => ({p:start.slice(), frame:[1,2,3], held:false, grips, mask:0, wet:false});
     const canGrip = s => s.held || (s.grips>0 && rugs.includes(s.p[0]));
     const won = s => s.mask === goal;
+    // A cabinet that lands on a magnetic catch is fixed on subsequent turns.
+    // Yarn and the kitten pass through a vacant catch.
+    const latched=(s,i)=>i>0&&!yarn.includes(i)&&magnets.includes(s.p[i]);
     // Settle each gravity column from its bottom upwards. A latched cat or
     // transverse rail is an obstacle just like a fixed shelf.
     function move(s, a) {
@@ -50,12 +53,13 @@
       const {walls,step,axis} = directions[frame[1]];
       const p = s.p.slice();
       const direction = Math.sign(step);
+      const fixed=i=>(!i && held) || (rails[i] && rails[i]!==axis) || latched(s,i);
       for(let i=0; i<p.length; i++) {
-        if((!i && held) || (rails[i] && rails[i]!==axis)) continue;
+        if(fixed(i)) continue;
         let end = walls[p[i]];
         for(let j=0; j<p.length; j++) {
           if(i===j || walls[s.p[j]]!==walls[p[i]] || (s.p[j]-p[i])*direction<=0) continue;
-          if((!j && held) || (rails[j] && rails[j]!==axis)) {
+          if(fixed(j)) {
             if((s.p[j]-end)*direction<=0) end = s.p[j]-step;
           }
         }
@@ -101,7 +105,7 @@
       }
       return null;
     }
-    return {dims,cells,start,fish,blocks,rugs,grips,water,rails,yarn,initial,canGrip,won,move,solve,key};
+    return {dims,cells,start,fish,blocks,rugs,grips,water,rails,yarn,magnets,latched,initial,canGrip,won,move,solve,key};
   }
   const api = {create,turn,xyz,flips:path=>path.replace(/G/g,'').length};
   if(typeof module!=='undefined' && module.exports) module.exports=api;

@@ -170,6 +170,7 @@
     } else if (needs(task) && ['chooseTeam','minTeam','dependencies','notOpen'].includes(p.reason)) {
       forecast.textContent = needs(task);
     } else { forecast.textContent = t(p.reason); }
+    if(task.booking&&!p.ok)forecast.textContent='◷ '+time(task.booking.tick)+' · '+names(task.booking.team);
     $('dispatch').disabled = !p.ok;
     $('suggest').textContent = t('suggest')+' ›';
   }
@@ -233,12 +234,14 @@
     const lean = all.find(p => p.ids.length < (all[0]?.ids.length || 1) && p.chance);
     candidates = [...new Set([all[0],now,special,lean,...all].filter(Boolean))].slice(0,5);
     return `<p class="rule-note">${time(m.open)} – ${time(m.due)} · ${smallStats(m.need)} · ◇${m.reward}<br>${esc(needs(m))} ${esc(t('planHint'))}</p>
-      ${relay(m)}<p>${esc(t('timing'))}</p>`+(candidates.map((p,i)=>{
+      ${relay(m)}${m.booking?`<button class="choice" data-unreserve>${time(m.booking.tick)} · ${esc(names(m.booking.team))}<strong>${esc(t('cancel'))}</strong></button>`:''}
+      <p>${esc(t('timing'))}</p>${candidates.some(p=>p.tick>state.tick)?'<p>'+esc(t('reserveTip'))+'</p>':''}`+(candidates.map((p,i)=>{
       const ready = E.preview(state,m.id,p.ids).ok && p.tick === state.tick;
-      return `<button class="choice" data-pick="${i}" ${ready?'':'disabled'}><span><b>${state.pledged&&p.ids.includes(E.guest(state))?'★ ':''}${esc(names(p.ids))}</b>
+      const future=p.tick>state.tick;
+      return `<button class="choice" ${future?'data-reserve':'data-pick'}="${i}" ${ready||future?'':'disabled'}><span><b>${state.pledged&&p.ids.includes(E.guest(state))?'★ ':''}${esc(names(p.ids))}</b>
         <small>${time(p.tick)} → ${time(p.finishAt)} → ${time(p.returnAt)}</small>
         <small>${smallStats(p.totals)} · ${esc(t('effortForecast',{n:p.effort}))}</small></span>
-        <strong>${p.chance}%<small>${esc(ready?t('pick'):p.tick>state.tick?time(p.tick):needs(m))}</small></strong></button>`;
+        <strong>${p.chance}%<small>${esc(ready?t('pick'):future?t('reserve')+' '+time(p.tick):needs(m))}</small></strong></button>`;
     }).join('') || `<p>${esc(t('noWindow'))}</p>`);
   }
   function review(report) {
@@ -367,6 +370,11 @@
       tab='dispatch'; selectedTeam=[]; changeTask(+d.row);
       openModal(['waiting','future'].includes(state.tasks[selectedTask].status)?'compare':'details');
     }
+    if('reserve' in d){
+      const p=candidates[+d.reserve];closeModal();
+      act({type:'reserve',task:state.tasks[selectedTask].id,tick:p.tick,team:p.ids});
+    }
+    if('unreserve' in d){closeModal();act({type:'unreserve',task:state.tasks[selectedTask].id});}
     if ('pick' in d) { selectedTeam = candidates[+d.pick].ids; closeModal(); render(); $('dispatch').focus(); }
     if (d.job) { roleHero=d.job;openModal('role'); }
     if (d.role) { closeModal();act({type:'role',hero:roleHero,role:d.role}); }

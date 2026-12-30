@@ -1,5 +1,7 @@
 BooplandI18n.register('tidepool', {
   "zh-CN": {
+    "release": "放生",
+    "freeTip": "放生一只可腾出一格。本趟不能再捕回，也无法交付或收录。",
     "title": "赶海日记",
     "journal": "图鉴",
     "bucket": "随身小桶",
@@ -215,6 +217,8 @@ BooplandI18n.register('tidepool', {
     "dragonLook": "像叶片的裙摆"
   },
   "en": {
+    "release": "Release",
+    "freeTip": "Free one slot. You cannot recatch, deliver or record the animal this trip.",
     "title": "Tidepool Journal",
     "journal": "Field guide",
     "bucket": "My bucket",
@@ -430,6 +434,8 @@ BooplandI18n.register('tidepool', {
     "dragonLook": "Leafy fringes"
   },
   "ja": {
+    "release": "逃がす",
+    "freeTip": "1枠空きます。今回の再捕獲、納品、記録はできません。",
     "title": "潮干狩り日記",
     "journal": "図鑑",
     "bucket": "手持ちのバケツ",
@@ -645,6 +651,8 @@ BooplandI18n.register('tidepool', {
     "dragonLook": "葉のようなひらひら"
   },
   "ko": {
+    "release": "방생",
+    "freeTip": "한 칸을 비워요. 이번에는 다시 잡거나 납품·기록할 수 없어요.",
     "title": "갯벌 일기",
     "journal": "도감",
     "bucket": "내 양동이",
@@ -860,6 +868,8 @@ BooplandI18n.register('tidepool', {
     "dragonLook": "잎 모양 장식"
   },
   "fr": {
+    "release": "Relâcher",
+    "freeTip": "Libérez une place. Pas de nouvelle prise, livraison ni fiche pour cet animal cette sortie.",
     "title": "Carnet de l’estran",
     "journal": "Carnet",
     "bucket": "Mon seau",
@@ -1075,6 +1085,8 @@ BooplandI18n.register('tidepool', {
     "dragonLook": "Franges en feuilles"
   },
   "de": {
+    "release": "Freilassen",
+    "freeTip": "Einen Platz frei machen. Auf diesem Ausflug ist kein erneuter Fang, keine Abgabe und kein Eintrag möglich.",
     "title": "Watt-Tagebuch",
     "journal": "Artenbuch",
     "bucket": "Mein Eimer",
@@ -1290,6 +1302,8 @@ BooplandI18n.register('tidepool', {
     "dragonLook": "Blattförmige Säume"
   },
   "es": {
+    "release": "Liberar",
+    "freeTip": "Libera un espacio. No podrás recapturar, entregar ni registrar este animal en esta salida.",
     "title": "Diario de la bajamar",
     "journal": "Guía",
     "bucket": "Mi cubo",
@@ -1505,6 +1519,8 @@ BooplandI18n.register('tidepool', {
     "dragonLook": "Flecos de hojas"
   },
   "pt-BR": {
+    "release": "Soltar",
+    "freeTip": "Libere uma vaga. Nesta saída, não poderá recapturar, entregar nem registrar o animal.",
     "title": "Diário da maré",
     "journal": "Guia",
     "bucket": "Meu balde",
@@ -1720,6 +1736,8 @@ BooplandI18n.register('tidepool', {
     "dragonLook": "Franjas de folhas"
   },
   "vi": {
+    "release": "Thả",
+    "freeTip": "Thả để trống một ô. Chuyến này không thể bắt lại, giao hay ghi vào sổ.",
     "title": "Nhật ký thủy triều",
     "journal": "Cẩm nang",
     "bucket": "Xô nhỏ",
@@ -1935,6 +1953,8 @@ BooplandI18n.register('tidepool', {
     "dragonLook": "Viền thân như lá"
   },
   "tr": {
+    "release": "Bırak",
+    "freeTip": "Bir yer aç. Bu gezide onu tekrar yakalayamaz, teslim edemez veya kaydedemezsin.",
     "title": "Gelgit günlüğü",
     "journal": "Kılavuz",
     "bucket": "Kovam",
@@ -2150,6 +2170,8 @@ BooplandI18n.register('tidepool', {
     "dragonLook": "Yaprağa benzer saçaklar"
   },
   "id": {
+    "release": "Lepas",
+    "freeTip": "Kosongkan satu slot. Hewan ini tak bisa ditangkap lagi, diserahkan atau dicatat dalam perjalanan ini.",
     "title": "Jurnal Pasang Surut",
     "journal": "Panduan",
     "bucket": "Emberku",
@@ -2365,6 +2387,8 @@ BooplandI18n.register('tidepool', {
     "dragonLook": "Rumbai mirip daun"
   },
   "zh-TW": {
+    "release": "放生",
+    "freeTip": "放生一隻可騰出一格。本趟不能再捕回，也無法交付或收錄。",
     "title": "趕海日記",
     "journal": "圖鑑",
     "bucket": "隨身小桶",
@@ -2580,6 +2604,8 @@ BooplandI18n.register('tidepool', {
     "dragonLook": "像葉片的裙襬"
   },
   "ru": {
+    "release": "Отпустить",
+    "freeTip": "Освободи место. До конца вылазки нельзя снова поймать, сдать или записать этого обитателя.",
     "title": "Дневник отливов",
     "journal": "Справочник",
     "bucket": "Ведёрко",
@@ -2795,6 +2821,8 @@ BooplandI18n.register('tidepool', {
     "dragonLook": "Бахрома из листочков"
   },
   "it": {
+    "release": "Libera",
+    "freeTip": "Libera un posto. In questa uscita non potrai più catturare, consegnare o registrare questo animale.",
     "title": "Diario delle maree",
     "journal": "Guida",
     "bucket": "Secchio",

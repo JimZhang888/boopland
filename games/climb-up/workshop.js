@@ -19,6 +19,22 @@
     ['pass','34567K','78A','35'],
     ['plane','33344455xy','A22','KKA']
   ];
+  // Open-hand challenges. The two defenders share a goal until the first
+  // finisher. Hidden-hand games never call the search below.
+  const traps = [
+    ["338KK","668","9A"],
+    ["3352","66J","3T"],
+    ["477A","9T2","3Q"],
+    ["388K","6TJ","3T2"],
+    ["36682","77","55K"],
+    ["5666TQ","5Q","79K"],
+    ["33JJQ","99A","7K"],
+    ["335J","57A","9T"],
+    ["69QQ","59A","9TJ"],
+    ["5566KA","4JJ","6K"],
+    ["33349T","57Q","59T"],
+    ["4467Q2","57A","499"],
+  ];
   const codes = '...3456789TJQKA2xy';
   const deck = E.deck();
   function seeded(seed) {
@@ -33,7 +49,8 @@
     const s = E.create(seeded(seed));
     if (lesson != null) {
       const pool = [...deck];
-      s.hands = lessons[lesson].slice(1).map(row => Array.from(row, code => {
+      const rows=lesson>=100?traps[lesson-100]:lessons[lesson].slice(1);
+      s.hands = rows.map(row => Array.from(row, code => {
         const i = pool.findIndex(c => c.rank === codes.indexOf(code));
         if (i < 0) throw Error('Invalid lesson');
         return pool.splice(i,1)[0];
@@ -155,6 +172,30 @@
     }
     return search(s);
   }
+  function solveTrap(state) {
+    const cache=new Map();
+    function search(s) {
+      if(s.finished.length)return {score:s.finished[0]===0?100:-100};
+      const key=s.hands.map(h=>h.map(c=>c.rank).join(',')).join('/') +
+        '/' + [s.turn,s.owner,s.passed.length,s.target?.type,s.target?.rank,s.target?.size].join(',');
+      if(cache.has(key))return cache.get(key);
+      const sign=s.turn===0?1:-1;
+      const actions=E.moves(s.hands[s.turn],s.target).map(ids);
+      if(s.target)actions.push([]);
+      let best;
+      for(const action of actions){
+        const next={...s,hands:[...s.hands],played:[...s.played],finished:[],passed:[...s.passed]};
+        E.act(next,action);
+        const outcome=search(next).score;
+        const score=outcome-Math.sign(outcome);
+        const option={score,action};
+        if(!best || sign*score>sign*best.score)best=option;
+      }
+      cache.set(key,best);
+      return best;
+    }
+    return search(state);
+  }
   function totals(rounds) {
     const scores = [0,0,0];
     for (const r of rounds) {
@@ -163,7 +204,7 @@
     }
     return scores;
   }
-  const api = {initial, ids, replay, view, partition, choices, computer, solveLesson, lessons, levels, totals, points};
+  const api = {traps,solveTrap,initial, ids, replay, view, partition, choices, computer, solveLesson, lessons, levels, totals, points};
   if (typeof module === 'undefined') root.ClimbWorkshop = api;
   else module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);

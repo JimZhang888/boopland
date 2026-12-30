@@ -196,6 +196,10 @@
       );
       if (p.mirror != null) {
         let [a, b] = loc(rules.centers[p.mirror]);
+        if (s.twin === 3) {
+          art += inert(dash('M' + x + ' ' + y + 'L' + a + ' ' + b, cyan, 2.5) +
+            pen((x + a) / 2, (y + b) / 2 + 7, p.grass > 4 ? '↔' : '↕', 23, K));
+        }
         const badge = (x, y, i, col) => g(x - 61, y - 61, c(0, 0, 13, col, W, 1.5) + pen(0, 6, i, 17, W));
         art += inert(
           g(a, b, stitch(-80, -80, 160, 160, cyan) + c(0, 0, 14, '#edfaf593', cyan, 2.6)) +
@@ -244,9 +248,9 @@
       count: T('step') + ' ' + s.steps + '/' + (s.par + 3),
       note: p
         ? p.legal
-          ? T(s.twin ? 'trialTip' : 'preview')
+          ? T(s.twin === 3 ? 'tide' : s.twin ? 'trialTip' : 'preview')
           : T('blocked')
-        : T(s.stops?.length ? 'via' : s.locks.length ? 'newRule' : 'aim'),
+        : T(s.twin === 3 ? 'tide' : s.stops?.length ? 'via' : s.locks.length ? 'newRule' : 'aim'),
       buttons:
         tool('clear', T('select'), '', selected == null) +
         tool('apply', T('confirm'), 'strong', selected == null || !p?.legal),
@@ -257,22 +261,23 @@
     const values = [...code.slice(1)].map(Number);
     const locks = values.flatMap((v, i) => (v > 1 ? [i] : []));
     const k = values.map((v) => v % 2).join(''),
-      twin = 'LRM'.indexOf(code[0]);
+      twin = 'LRMV'.indexOf(code[0]);
     return [k, locks, rules.solve(k, locks, 5, [], twin)?.length || 0, [], twin];
   }
   const creator = {
     control(v, key, label) {
       const i = +key, word = k => label('lens', k);
+      if (i === 39) return [T('tide'), v[4] === 3];
       if (i >= 35) return [word(i - 33), i === 35 ? !!v.pin : v[4] === i - 36];
       const name = label('tile') + ' ' + (i + 1) + ' · ' + word(v[0][i] === '1' ? 0 : 1);
       return [name + (v[1].includes(i) ? ' · ' + word(2) : '')];
     },
     height: 407,
     open(code, strict) {
-      if (/^[LRM]1[0-3]{5}1[0-3]{21}0[0-3]{5}0$/.test(code)) return parse(code);
+      if (/^[LRMV]1[0-3]{5}1[0-3]{21}0[0-3]{5}0$/.test(code)) return parse(code);
       if (!strict) return parse('L' + book[0][0]);
     },
-    code: (v) => 'LRM'[v[4]] + [...v[0]].map((n, i) => +n + 2 * Number(v[1].includes(i))).join(''),
+    code: (v) => 'LRMV'[v[4]] + [...v[0]].map((n, i) => +n + 2 * Number(v[1].includes(i))).join(''),
     decode: parse,
     check: (v) => rules.solve(v[0], v[1], 5, [], v[4])?.length || 0,
     toggle(v, i) {
@@ -295,19 +300,19 @@
     },
     draw: (v) =>
       map(v[0], v[1], true) +
-      loop(4, (i) => {
+      loop(5, (i) => {
         const on = i === 0 ? v.pin : v[4] === i - 1;
         return choice(
           35 + i,
           g(
-            50 + 100 * i,
+            40 + 80 * i,
             363,
-            soft(-43, -26, 86, 52, on ? '#ffe1a5' : ivory, on ? R : L, 9, on ? 2.5 : 1.3) +
+            soft(-36, -26, 72, 52, on ? '#ffe1a5' : ivory, on ? R : L, 9, on ? 2.5 : 1.3) +
               (i === 0
                 ? c(0, 0, 15, Y, oak) + pen(0, 7, '+', 21)
-                : pen(0, 7, ['', '①', '① ⤢ ②', '① ↔ ②'][i], 19, on ? R : J)),
+                : pen(0, 7, ['', '①', '① ⤢ ②', '① ↔ ②', '↔ / ↕'][i], 17, on ? R : J)),
           ),
-          [T('chapter'), '1', '1 ↘ 2', '1 ↔ 2'][i],
+          [T('chapter'), '1', '1 ↘ 2', '1 ↔ 2', T('tide')][i],
         );
       }),
   };

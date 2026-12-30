@@ -66,6 +66,16 @@
     state.events.push({ type: 'cut', x: (rope.x + state.candy.x) / 2, y: (rope.y + state.candy.y) / 2, id });
     return true;
   }
+  // One free anchor catches the candy at its current distance. Its tangential
+  // speed is preserved by the same one-sided constraint as the original cords.
+  function pin(state,x,y) {
+    if (state.paused || state.status !== 'playing' || !state.ropes.every(r=>r.cut && !r.clip)) return false;
+    if (!Number.isFinite(x) || !Number.isFinite(y) || x<18 || x>WIDTH-18 || y<18 || y>HEIGHT-18) return false;
+    const length=Math.hypot(x-state.candy.x,y-state.candy.y);
+    if (length<45 || length>284) return false;
+    state.ropes.push({id:state.ropes.length,x,y,length,cut:false,clip:true});
+    return true;
+  }
   function swipe(state, from, to, tolerance = 9) {
     if (state.status !== 'playing' || state.paused) return 0;
     let count = 0;
@@ -141,5 +151,5 @@
     while (unlocked < LEVELS.length - 1 && best[unlocked] >= 0) unlocked++;
     return { best, current: clamp(Number.isInteger(record.current) ? record.current : 0, 0, unlocked), unlocked, sound: record.sound === true };
   }
-  return { WIDTH, HEIGHT, STEP, RADIUS, LEVELS, expertCourse, create, cut, swipe, pop, advance, score, cleanSave, obstacleAt, distanceToSegment };
+  return { WIDTH, HEIGHT, STEP, RADIUS, LEVELS, expertCourse, create, cut, pin, swipe, pop, advance, score, cleanSave, obstacleAt, distanceToSegment };
 });

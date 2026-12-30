@@ -36,13 +36,15 @@
   const fresh = (lesson=null) => ({seed: Math.floor(Math.random()*4294967296), lesson, seat:0, log:[]});
   const make = (level='normal',lesson=null) => ({level,rounds:[fresh(lesson)]});
   const validLesson = n => Number.isInteger(n) && n>=0 && n<W.lessons.length;
-  const modes = ['quick','cup','lesson','replay'];
+  const validTrap = n => Number.isInteger(n) && n>=100 && n<100+W.traps.length;
+  const challenge = n => validLesson(n)||validTrap(n);
+  const modes = ['quick','cup','lesson','trap','replay'];
   let record = {games:0,wins:0,active:'quick',slots:{},done:[],fast:false}, offline=false;
   const storage = window.BooplandProgress({
     settings:{fast:[false,true]},
     merge(next,other,before) {
       if (other.version!==2) return;
-      if (Array.isArray(other.done)) next.done = [...new Set([...next.done,...other.done.filter(validLesson)])];
+      if (Array.isArray(other.done)) next.done = [...new Set([...next.done,...other.done.filter(challenge)])];
       for (const mode of modes) {
         if (other.slots?.[mode] && JSON.stringify(next.slots[mode])===JSON.stringify(before.slots?.[mode]))
           next.slots[mode]=other.slots[mode];
@@ -57,7 +59,7 @@
         record.games=data.games; record.wins=data.wins;
       }
       if (data.version !== 2) return;
-      if (Array.isArray(data.done)) record.done = [...new Set(data.done.filter(validLesson))];
+      if (Array.isArray(data.done)) record.done = [...new Set(data.done.filter(challenge))];
       record.fast = data.fast === true;
       for (const mode of modes) {
         const slot = data.slots?.[mode];
@@ -67,14 +69,14 @@
           const rounds = slot.rounds.map((r,i)=>{
             if (!Number.isInteger(r.seed) || r.seed<0 || r.seed>4294967295 ||
                 ![0,1,2].includes(r.seat) || (mode!=='replay' && r.seat!==0) ||
-                !(mode==='lesson' ? validLesson(r.lesson) : r.lesson===null || mode==='replay' && validLesson(r.lesson)) ||
+                !(mode==='lesson' ? validLesson(r.lesson) : mode==='trap' ? validTrap(r.lesson) : r.lesson===null || mode==='replay' && challenge(r.lesson)) ||
                 !Array.isArray(r.log) || r.log.length>162) throw Error();
             const round = {seat:r.seat,seed:r.seed,lesson:r.lesson,log:r.log};
             const s = W.replay(round);
             if (!s.over && i<slot.rounds.length-1) throw Error();
             return round;
           });
-          record.slots[mode]={rounds,level:mode==='lesson'?'expert':slot.level};
+          record.slots[mode]={rounds,level:mode==='lesson'||mode==='trap'?'expert':slot.level};
         } catch { /* Isolate a corrupted deal from all other modes. */ }
       }
       if (modes.includes(data.active) && record.slots[data.active]) record.active=data.active;
@@ -98,7 +100,7 @@
   const compact = cards=>cards.length?ranks(cards):t('pass');
   const byId = new Map(E.deck().map(c=>[c.id,c]));
   const describe = (s,action) => t(names[s.turn])+' · '+compact(action.map(id=>byId.get(id)));
-  const courseName = n=>String(n+1).padStart(2,'0')+' · '+t(W.lessons[n][0]);
+  const courseName = n=>validTrap(n)?t('trap')+' '+String(n-99).padStart(2,'0'):String(n+1).padStart(2,'0')+' · '+t(W.lessons[n][0]);
   function avatar(i) {
     const shell = i===1 ? `
       <path fill="#b1c875" d="M49 27Q31 24 24 8Q43 5 49 21Q58 1 79 4Q74 19 54 22L53 31Z"/>
@@ -146,7 +148,7 @@
     let str=state.over ? t('over') : pending ? t('pending') : !state.hands[0].length ? t('watch') :
       state.turn ? t('waiting',{name:t(names[state.turn])}) :
       t(state.opening?'firstLead':state.target?'yourTurn':'freeLead');
-    if (mode()==='lesson' && !picked.length && canSelect() && !round().log.length)
+    if ((mode()==='lesson'||mode()==='trap') && !picked.length && canSelect() && !round().log.length)
       str=t('open')+' · '+courseName(round().lesson);
     if (error && canSelect()) {
       if (error==='tooSmall' && state.target.type!=='rocket')
@@ -162,7 +164,7 @@
   function render() {
     const lesson=round().lesson, current=mode(), target=state.target;
     txt('mode',t(current==='replay'?'replay':current==='quick'?slot().level:'quick')+' ▾');
-    txt('lessons',t('lesson')+' '+(current==='lesson'?lesson+1:record.done.length)+'/12');
+    txt('lessons',current==='trap'?courseName(lesson)+'/12':t('lesson')+' '+(current==='lesson'?lesson+1:record.done.filter(validLesson).length)+'/12');
     txt('cup',t('cup')+(current==='cup'?' '+slot().rounds.length+'/3':''));
     txt('log',t('log'));
     $('mode').setAttribute('aria-label',t('quick')+' · '+t(slot().level));
@@ -171,7 +173,7 @@
     txt('record',offline?t('offline'):t('record',record));
     txt('foot', offline?t('offline'):t('footer'));
     for(const [id,m] of [['mode','quick'],['lessons','lesson'],['cup','cup']])
-      $(id).classList.toggle('current',m===current);
+      $(id).classList.toggle('current',m===current||m==='lesson'&&current==='trap');
     for(let i=1;i<3;i++){
       const seat=$('seat-'+i),place=state.finished.indexOf(i);
       if (!seat.children.length) seat.innerHTML=`<span class="avatar" aria-hidden="true">${avatar(i)}</span><strong></strong><span class="seat-count"></span><span class="shown"></span>`;
@@ -195,8 +197,8 @@
     txt('table-note',state.lastAction?.pass && target ? t('passed',{name:t(names[state.lastAction.player])}) :
       !target ? (state.opening ? '♣ 3' : state.turn===0?t('fresh'):t('tableMotto')) : ranks(cards));
     txt('context',current==='cup'?W.totals(slot().rounds).map((n,i)=>t(names[i])+' '+n).join(' · '):
-      current==='lesson'?courseName(lesson):current==='replay'?t('training'):t('step',{n:round().log.length+1}));
-    txt('trail',current==='lesson'?t('open'):state.lastAction?.pass?t('passed',{name:t(names[state.lastAction.player])}):t('tableMotto'));
+      current==='lesson'||current==='trap'?courseName(lesson):current==='replay'?t('training'):t('step',{n:round().log.length+1}));
+    txt('trail',current==='lesson'||current==='trap'?t('open'):state.lastAction?.pass?t('passed',{name:t(names[state.lastAction.player])}):t('tableMotto'));
     $('pause').disabled=state.over;
     renderHand();renderSelection();
   }
@@ -204,7 +206,7 @@
     clearTimeout(timer);
     if (paused() || state.over) return;
     if (pending) timer=setTimeout(()=>perform(pending),record.fast?400:1200);
-    else if (state.turn) timer=setTimeout(()=>perform(W.computer(state,slot().level)),record.fast?135:state.hands[0].length?730:330);
+    else if (state.turn) timer=setTimeout(()=>perform(mode()==='trap'&&!state.finished.length?W.solveTrap(state).action:W.computer(state,slot().level)),record.fast?135:state.hands[0].length?730:330);
   }
   function resetInput() {
     selected.clear(); pending=null; gesture=null; message=null; hintIndex=0; undoStack=[]; anchor=null;
@@ -214,7 +216,7 @@
     round().log.push(action);
     resetInput();
     if(state.over) {
-      if (mode()==='lesson' && !state.finished[0] && !record.done.includes(round().lesson)) record.done.push(round().lesson);
+      if ((mode()==='lesson'||mode()==='trap') && !state.finished[0] && !record.done.includes(round().lesson)) record.done.push(round().lesson);
       if (['quick','cup'].includes(mode()) && record.games<Number.MAX_SAFE_INTEGER) {
         record.games++;
         if (!state.finished[0]) record.wins++;
@@ -250,7 +252,11 @@
     if (!canSelect()) return;
     const options=W.choices(W.view(state));
     let advice, lost=false;
-    if (mode()==='lesson' && !state.finished.length) {
+    if (mode()==='trap' && !state.finished.length) {
+      const plan=W.solveTrap(state);
+      advice=plan.action;
+      lost=plan.score<0;
+    } else if (mode()==='lesson' && !state.finished.length) {
       const path=W.solveLesson(state);
       if (!path) lost=true;
       else advice=path[0];
@@ -382,7 +388,7 @@
         const row=el('div',t(type),'result-row');
         row.append(el('b',[...codes].join(' ')));content.append(row);
       }
-      paragraphs('rules2','rules3','rules4','fair','cupRules');resume();
+      paragraphs('rules2','rules3','rules4','fair','trapRules','cupRules');resume();
     } else if(dialogKind==='mode') {
       heading('quick');paragraphs('fair');
       difficulty('quick');
@@ -399,10 +405,20 @@
       } else difficulty('cup');
     } else if(dialogKind==='lesson'){
       heading('lesson');paragraphs('open');
+      content.append(button(t('trap')+'  ·  '+record.done.filter(validTrap).length+'/12  →',()=>openDialog('trap'),'defenders'));
       const grid=el('div','','courses');
       W.lessons.forEach((l,n)=>grid.append(button(courseName(n)+(record.done.includes(n)?' ✓':''),()=>load('lesson',make('expert',n)),record.done.includes(n)?'current':'')));
       content.append(grid);
       if(record.slots.lesson) actions.append(action('resume',()=>load('lesson'),'primary'));
+    } else if(dialogKind==='trap'){
+      heading('trap');paragraphs('trapRules');
+      const grid=el('div','','courses');
+      W.traps.forEach((l,i)=>{
+        const id=i+100, done=record.done.includes(id);
+        grid.append(button(courseName(id)+(done?' ✓':''),()=>load('trap',make('expert',id)),done?'current':''));
+      });
+      content.append(grid);
+      if(record.slots.trap)actions.append(action('resume',()=>load('trap'),'primary'));
     } else if(dialogKind==='restart') {
       heading('restartTitle');paragraphs(mode()==='quick'?'restartCopy':'replace');
       actions.append(action('cancel',closeDialog),action('restart',startAgain,'primary'));
@@ -414,7 +430,7 @@
       podium.innerHTML=state.finished[0]?avatar(state.finished[0]):'<img src="./cover-art-v2.webp" alt="">';
       content.append(podium);
       const cup=mode()==='cup', n=slot().rounds.length;
-      content.append(el('p',t('results')+' · '+(cup?t('cup')+' '+n+'/3':mode()==='lesson'?courseName(round().lesson):mode()==='quick'?t('record',record):t('training'))));
+      content.append(el('p',t('results')+' · '+(cup?t('cup')+' '+n+'/3':mode()==='lesson'||mode()==='trap'?courseName(round().lesson):mode()==='quick'?t('record',record):t('training'))));
       state.finished.forEach((p,i)=>{
         const row=el('div',t('place',{rank:i+1})+' · '+t(names[p]),'result-row'+(i?'':' winner'));
         row.append(el('span',t('resultLeft',{count:state.hands[p].length})+(cup?' · +'+W.points[i]:'')));content.append(row);
@@ -423,7 +439,11 @@
         const score=W.totals(slot().rounds);
         content.append(el('p',t('stand')+' · '+score.map((v,i)=>t(names[i])+' '+v+(n===3 && v===Math.max(...score)?' ★':'')).join('   '),'winner'));
       }
-      if(mode()==='lesson') {
+      if(mode()==='trap') {
+        actions.append(action('retry',startAgain));
+        if(!state.finished[0]) actions.append(action('nextLesson',()=>validTrap(round().lesson+1)?
+          load('trap',make('expert',round().lesson+1)):openDialog('trap'),'primary'));
+      } else if(mode()==='lesson') {
         content.append(el('p',t('tip'+round().lesson)));
         actions.append(action('retry',startAgain));
         if(!state.finished[0]) actions.append(action('nextLesson',()=>round().lesson===11?openDialog('lesson'):load('lesson',make('expert',round().lesson+1)),'primary'));
@@ -437,7 +457,7 @@
       const check=el('input','');check.type='checkbox';check.checked=record.fast;
       check.addEventListener('change',()=>{record.fast=check.checked;save('fast');});
       const label=el('label',t('fast'));label.prepend(check);content.append(label);
-      paragraphs('fair');resume();
+      paragraphs(mode()==='trap'?'trapRules':'fair');resume();
     }
   }
   function openDialog(kind) {

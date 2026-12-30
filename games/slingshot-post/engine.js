@@ -140,6 +140,14 @@
       this.shots++; this.bounces = 0; this.switched = false; this.flightTime = 0; this.trailClock = 0;
       this.trail = [{ x: ORIGIN.x, y: ORIGIN.y }]; this.state = 'flying'; this.events.push('launch'); return true;
     }
+    dive() {
+      if (this.paused || this.state !== 'flying' || this.start.dive !== undefined) return false;
+      // Store the exact physics tick, so replay and seeking reproduce the strike.
+      this.start.dive = Math.round(this.flightTime / STEP);
+      this.ball.vx *= .62;
+      this.ball.vy = Math.max(0, this.ball.vy) + 178;
+      this.mark('dive'); return true;
+    }
     miss() {
       const l=this.level, marks=this.marks;
       let reason='short';
@@ -219,9 +227,14 @@
     }
     return points;
   }
-  function simulate(index,{angle,power,time},seconds=11) {
+  function simulate(index,{angle,power,time,dive},seconds=11) {
     const ghost=new Game(index); ghost.time=time; ghost.launch(angle,power);
-    for(let i=0;i<Math.round(Math.min(11,seconds)/STEP) && ghost.state==='flying';i++) ghost.step(STEP);
+    for(let i=0;i<Math.round(Math.min(11,seconds)/STEP) && ghost.state==='flying';i++) {
+      if (i === dive) ghost.dive();
+      ghost.step(STEP);
+    }
+    if (ghost.state === 'flying' && ghost.start.dive === undefined &&
+        Math.round(ghost.flightTime / STEP) === dive) ghost.dive();
     return ghost;
   }
   function cleanSave(raw) {
@@ -234,6 +247,8 @@
       const {angle,power,time}=shot;
       if(![angle,power,time].every(Number.isFinite) || angle<5 || angle>80 ||
           power<8 || power>100 || time<0 || time>1e8)return null;
+      if (Number.isInteger(shot.dive) && shot.dive >= 0 && shot.dive <= 10 / STEP)
+        return {angle,power,time,dive:shot.dive};
       return {angle,power,time};
     });
     let unlocked = 1;

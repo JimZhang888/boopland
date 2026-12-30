@@ -12,17 +12,17 @@
   const code=c=>({'-':'bridge','|':'bridge',K:'key',G:'gate',P:'parcel',N:'order'}[c]||'wind');
   const pointsFor=l=>l.special||[];
   const score=a=>E.levels.map((_,i)=>Array.isArray(a)&&[1,2,3].includes(a[i])?a[i]:0);
-  const recordKey=l=>l.date||(l.bonus?'b':'m')+l.id;
+  const recordKey=l=>l.date||(l.schedule?'t':l.bonus?'b':'m')+l.id;
   let saved={}, writable=true;
   try { saved=JSON.parse((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(storage))||{}; } catch { saved={}; }
   if (window.BooplandFeed) saved.level = window.BooplandFeed.pick(E.levels.length);
   let index=Number.isInteger(saved.level)&&E.levels[saved.level]?saved.level:0;
-  const stars=score(saved.stars), extras=score(saved.extras);
+  const stars=score(saved.stars), extras=score(saved.extras), timed=score(saved.timed);
   const dated=Object.fromEntries(Object.entries(saved.dated||{}).filter(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&[1,2,3].includes(v)).slice(-366));
   const records=Object.create(null);
   for(const [k,v] of Object.entries(saved.records||{})) {
-    if (/^[bm]([1-9]|[12]\d|3[0-6])$/.test(k)||k===day()) {
-      const l=k===day()?E.daily(k):k[0]==='b'?E.bonus(E.levels[+k.slice(1)-1]):E.levels[+k.slice(1)-1];
+    if (/^[bmt]([1-9]|[12]\d|3[0-6])$/.test(k)||k===day()) {
+      const l=k===day()?E.daily(k):k[0]==='t'?E.clockwork(E.levels[+k.slice(1)-1]):k[0]==='b'?E.bonus(E.levels[+k.slice(1)-1]):E.levels[+k.slice(1)-1];
       records[k]={ path:E.restore(l,v?.path)?.path };
       const best=E.restore(l,v?.best);
       if(best?.won) records[k].best=best.path;
@@ -31,7 +31,8 @@
   let state, showing, gesture, modal, hint=0, message='', bad=null, player=null, timer, tab='main';
   let atlasPage=0, routeIndex=0;
   const record=()=>records[recordKey(state.level)]??={};
-  const progress=()=>state.level.bonus?extras:stars;
+  const progress=()=>state.level.schedule?timed:state.level.bonus?extras:stars;
+  const modeOf=l=>l.date?'daily':l.schedule?'onTime':l.bonus?'bonus':'main';
   function persist() {
     const l=state.level;
     record().path=state.path;
@@ -47,13 +48,13 @@
           return;
         }
       }
-      store.setItem(storage,JSON.stringify({level:index,stars,extras,dated,records,bonus:!!l.bonus,date:l.date}));
+      store.setItem(storage,JSON.stringify({level:index,stars,extras,...(timed.some(Boolean)||l.schedule?{timed,onTime:!!l.schedule}:{}),dated,records,bonus:!!l.bonus,date:l.date}));
       writable=true;
     } catch { writable=false; }
   }
   function choose(i,mode,reset=false) {
     gesture=null; bad=null; hint=0; message=''; index=i;
-    const l=mode==='daily'?E.daily(day()):mode==='bonus'?E.bonus(E.levels[i]):E.levels[i];
+    const l=mode==='daily'?E.daily(day()):mode==='onTime'?E.clockwork(E.levels[i]):mode==='bonus'?E.bonus(E.levels[i]):E.levels[i];
     state=E.create(l);
     if (!reset) state=E.restore(l,record().path)||state;
     if (dialog.open) dialog.close();
@@ -87,7 +88,7 @@
   function reset() {
     if (state.level.date) {
       state=E.create(state.level); gesture=null; afterMove();
-    } else choose(index,state.level.bonus?'bonus':'main',true);
+    } else choose(index,modeOf(state.level),true);
   }
   function showHint() {
     if(state.won) return;
@@ -128,9 +129,13 @@
       shape.innerHTML=`<circle class="ring" r="${r}"/>`+(c?A.item(c):A.base[type]||'<circle class="dot" r="6"/>')+
         (n?A.number(n):'')+((c||type==='house')?'<g class="check"><circle cx="25" cy="-21" r="13" fill="#4f7448" stroke="#fffef7" stroke-width="2"/><path d="m18-21 5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none"/></g>':'')+
         '<path class="pointer" d="M-9-36Q0-34 9-36L0-23Z"/>';
+      const stop=l.schedule?.find(o=>E.same(o.position,p));
+      if(stop){
+        shape.innerHTML=`<g class="time-stop"><circle r="31" fill="#fff1c9" stroke="#975227" stroke-width="3"/><path d="M-8-36h16m-8 0v5M-23-23l-6-6M23-23l6-6" fill="none" stroke="#975227" stroke-width="5" stroke-linecap="round"/><text y="11" text-anchor="middle" fill="#7c4025" font-size="33" font-weight="bold">${stop.step}</text></g>`;
+      }
       cell.append(shape,svg('rect',{x:-spacing()/2,y:-spacing()/2,width:spacing(),height:spacing(),fill:'transparent'}));
       fragment.append(cell);
-      cells.push({cell,p,n,type,c});
+      cells.push({cell,p,n,type,c,stop});
     }
     board.replaceChildren(fragment);
   }
@@ -142,13 +147,13 @@
     const path=tip?.back?s.path.slice(-tip.back-1).reverse():tip?.route.slice(s.path.length-1)||[];
     guide.setAttribute('points',points(hint===1?path.slice(0,2):path));
     guide.classList.toggle('retreat',!!tip?.back);
-    for (const {cell,p,n,type,c} of cells) {
+    for (const {cell,p,n,type,c,stop} of cells) {
       const current=E.same(p,end), visited=E.isVisited(s,p);
       const next=!visited&&Math.abs(p[0]-end[0])+Math.abs(p[1]-end[1])===1&&E.reason(s,p)==='move';
       const name=['cell',type,visited?'visited':'',next?'next':'',current&&!s.won?'current':'',
         E.same(bad,p)&&!player?'bad':'',c==='G'&&gotKey?'open':'',E.same(path[1],p)?'suggest':''].join(' ');
       if(cell.getAttribute('class')!==name) cell.setAttribute('class',name);
-      const label=t('cell',{row:p[1]+1,col:p[0]+1,type:(visited&&type==='empty'?t('route'):t(type))+(n?' '+n:'')+(visited?' ✓':'')});
+      const label=t('cell',{row:p[1]+1,col:p[0]+1,type:stop?t('clockHint',{count:stop.step}):(visited&&type==='empty'?t('route'):t(type))+(n?' '+n:'')+(visited?' ✓':'')});
       if(cell.getAttribute('aria-label')!==label) cell.setAttribute('aria-label',label);
     }
   }
@@ -192,6 +197,8 @@
     }
     if(tip) return tip.back?t('retreat',{count:tip.back}):t(hint===1?'stepTip':'hintShown',{count:tip.best});
     if(dead) return t('dead');
+    const stop=l.schedule?.find(o=>o.step>=s.path.length);
+    if(stop)return t('clockHint',{count:stop.step});
     const pending=pointsFor(l).filter(o=>!E.isVisited(s,o.position));
     const remaining=l.numbers?.findIndex(p=>!E.isVisited(s,p));
     if(remaining>=0) return t('numberTip',{count:remaining+1});
@@ -210,7 +217,7 @@
     const tip=hint&&!player?info:null;
     const dead=!hint&&info?.back>0;
     const title=l.date?t('daily')+' · '+l.date.slice(5):t('levelTitle',{index:String(l.id).padStart(2,'0'),name:t(theme(l))});
-    $('level-title').textContent=title;
+    $('level-title').textContent=(l.schedule?'◷ ':'')+title;
     $('levels').setAttribute('aria-label',t('levels')+' · '+title);
     $('bonus').lastElementChild.textContent=t(l.date?'main':l.bonus?'main':'bonus');
     $('bonus').title=t(l.date||l.bonus?'main':'parcelRule');
@@ -344,10 +351,11 @@
     choose(i,mode); board.focus({preventScroll:true});
   }
   function atlas(content) {
-    const data=tab==='bonus'?extras:stars;
+    const data=tab==='onTime'?timed:tab==='bonus'?extras:stars;
     const tabs=element('div',undefined,'tabs');
-    for(const name of ['main','bonus','daily']) {
+    for(const name of ['main','bonus','daily','onTime']) {
       const btn=action(t(name),()=>{tab=name;fillDialog();});
+      btn.dataset.mode=name;
       btn.setAttribute('aria-pressed',String(tab===name)); tabs.append(btn);
     }
     content.append(tabs);
@@ -362,7 +370,7 @@
       content.append(history);
     } else {
       const count=data.filter(Boolean).length;
-      const note=tab==='main'&&writable?'atlasNote':tab==='main'?'ready':'parcelRule';
+      const note=tab==='onTime'?'clockRule':tab==='main'&&writable?'atlasNote':tab==='main'?'ready':'parcelRule';
       const summary=tab==='main' && window.BooplandFeed ? window.BooplandFeed.saveNote : t(note);
       content.append(element('p',summary+'   '+t('progress',{count,total:E.levels.length})+'   ★ '+data.reduce((a,b)=>a+b,0)+' / 108','atlas-note'));
       const pager=element('div',undefined,'pager');
@@ -377,7 +385,7 @@
         const base=chapter*4;
         content.append(element('h3',t(themes[chapter])));
         for(let i=base;i<base+4;i++) {
-          const key=(tab==='bonus'?'b':'m')+(i+1);
+          const key=(tab==='onTime'?'t':tab==='bonus'?'b':'m')+(i+1);
           const b=action('',()=>go(i,tab),'level-tile');
           b.setAttribute('aria-label',t('levelLabel',{index:i+1,stars:data[i]}));
           if (key===recordKey(state.level)) b.setAttribute('aria-current','true');
@@ -416,6 +424,7 @@
     if(modal==='replay') replayChoices(content);
     if(modal==='help') {
       content.append(element('p',t('rule1')),element('p',t('rule2')));
+      content.append(element('p',t('clockRule')));
       const active=marks(state.level);
       for(const k of [...active,...['order','key','wind','bridge','parcel'].filter(x=>!active.includes(x))]) {
         const rule=element('div',undefined,'symbol-rule'+(active.includes(k)?' active':''));
@@ -436,7 +445,7 @@
     gesture=null; modal=k; routeIndex=0;
     if(player) pausePlayer();
     if(k==='levels') {
-      tab=state.level.date?'daily':state.level.bonus?'bonus':'main';
+      tab=modeOf(state.level);
       atlasPage=Math.floor(index/12);
     }
     fillDialog(); dialog.showModal(); dialog.scrollTop=0;
@@ -450,7 +459,7 @@
   $('next').onclick=()=>{
     if(state.level.date) return go(index,'main');
     if(index+1===E.levels.length) return openDialog('levels');
-    go(index+1,state.level.bonus?'bonus':'main');
+    go(index+1,modeOf(state.level));
   };
   // Chrome can suppress the first synthetic click after a fast continuous
   // touch stroke. Commit only a short tap that also ends inside Next.
@@ -500,5 +509,5 @@
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden) pausePlayer();
   });
-  choose(index,saved.date===day()?'daily':saved.bonus===true?'bonus':'main');
+  choose(index,saved.date===day()?'daily':saved.onTime===true?'onTime':saved.bonus===true?'bonus':'main');
 })();

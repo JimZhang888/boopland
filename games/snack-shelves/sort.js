@@ -34,6 +34,26 @@ const Sort = (() => {
     return { shelves, total: state.total, packed };
   }
 
+  // Trade on a full shelf only when it closes the set immediately.
+  // Settle both fronts before checking locks; the second pack can open a seal.
+  function exchange(state,from,to){
+    if(!Number.isSafeInteger(from)||!Number.isSafeInteger(to))return;
+    const a=Math.floor(from/3),b=Math.floor(to/3);
+    const send=at(state,from),take=at(state,to);
+    if(a===b||!send||!take||send==='.'||take==='.'||send===take)return;
+    const dest=state.shelves[b].rows[0];
+    if(dest.replace(take,'')!==send.repeat(2))return;
+    const shelves=state.shelves.slice();
+    let packed=state.packed;
+    for(const [i,pos,item] of [[a,from,take],[b,to,send]]){
+      const {lock,rows}=shelves[i];
+      const front=[...rows[0]];front[pos%3]=item;
+      const complete=front.join('')===item.repeat(3);
+      if(complete)packed++;
+      shelves[i]={lock,rows:complete?rows.length>1?rows.slice(1):['...']:[front.join(''),...rows.slice(1)]};
+    }
+    return {shelves,total:state.total,packed};
+  }
   function options(state) {
     let spaces = 0;
     const counts = {}, dest = [], src = [];
@@ -102,6 +122,16 @@ const Sort = (() => {
     }
     return search(initial, 0) ? path : null;
   }
-  return {start, at, move, solve};
+  function recovery(state){
+    const n=state.shelves.length*3;
+    for(let from=0;from<n;from++)for(let to=0;to<n;to++){
+      const next=exchange(state,from,to);
+      if(!next)continue;
+      const path=solve(next,400);
+      if(path)return [[from,to],...path];
+    }
+    return null;
+  }
+  return {start, at, move, exchange, solve, recovery};
 })();
 if (typeof module !== 'undefined') module.exports = Sort;

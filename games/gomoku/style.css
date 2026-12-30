@@ -77,7 +77,27 @@ button svg, a svg {
   color: #4c5945;
 }
 .back { justify-self: start; }
-#help { justify-self: end; }
+.tools { justify-self: end; display: flex; align-items: center; }
+#trial { border: 1px dashed #93784e; background-color: #fff8e9; border-radius: 13px; }
+#trial[aria-pressed=true] { color: #fffdf1; background-color: var(--green); border-style: solid; }
+.workspace:has(.move-marker:not(:empty)) #new-game svg { display: none; }
+.intersection .move-marker:not(:empty) {
+  position: absolute; inset: 10%; display: grid; place-content: center;
+  color: #fff5e1; font: 700 clamp(9px, 2.7cqmin, 18px)/1 system-ui;
+  border: 1px dashed #f5ac49; border-radius: 50%; background: #0a0a0a52;
+}
+.intersection.white .move-marker:not(:empty) { background: #ffdd9988; color: #4a2a14; border-color: #9d4a1f; }
+.intersection .move-marker[data-win]:not([data-win=""]) {
+  position: absolute; inset: 16%; border: 2px solid #24261a; border-radius: 50%; box-shadow: 0 0 0 1px #8e5628;
+}
+.intersection .move-marker[data-win="2"]:not([data-win=""]) { border-color: #fff; }
+.intersection .move-marker[data-win="3"]:not([data-win=""]) { border-color: #fff #fff #24261a #24261a; }
+@media (max-width: 570px), (max-height: 420px) {
+  .topbar { display: flex; justify-content: space-between; }
+  .topbar h1 { font-size: clamp(19px, 6vw, 27px); }
+  .topbar .back span, #help span { display: none; }
+  #trial { font-size: 12px; padding-inline: 6px; }
+}
 #help svg { width: 24px; height: 24px; }
 h1 {
   display: flex;

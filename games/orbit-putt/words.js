@@ -129,9 +129,17 @@
     fr:['Balle en mouvement','Les 36 étoiles !'],de:['Der Ball rollt','Alle 36 Sterne!'],
     es:['Bola en movimiento','¡Las 36 estrellas!'],'pt-BR':['Bola em movimento','Todas as 36 estrelas!'], "vi": ["Bóng đang di chuyển","Tất cả 36 ngôi sao!"], "tr": ["Top hareket ediyor","Tüm 36 yıldız!"], "id": ["Bola bergerak","Semua 36 bintang!"], "zh-TW": ["白球滾動中","全場滿星！"], "ru": ["Мяч в движении","Все 36 звезд!"], "it": ["Palla in movimento","Tutte le 36 stelle!"]
   };
+  const extra={
+    curve: "侧旋|Spin|回転|회전|Effet|Drall|Efecto|Efeito|Xoáy|Falso|Putar|側旋|Спин|Effetto".split("|"),
+    straight: "直球|Straight shot|直球|직선|Tir droit|Gerade|Tiro recto|Reto|Đánh thẳng|Düz vuruş|Lurus|直球|Прямо|Dritto".split("|"),
+    left: "左旋弧线|Curve left|左カーブ|왼쪽 커브|À gauche|Linkskurve|Curva izquierda|Curva à esquerda|Xoáy trái|Sola falso|Lengkung kiri|左旋弧線|Дуга влево|Curva a sinistra".split("|"),
+    right: "右旋弧线|Curve right|右カーブ|오른쪽 커브|À droite|Rechtskurve|Curva derecha|Curva à direita|Xoáy phải|Sağa falso|Lengkung kanan|右旋弧線|Дуга вправо|Curva a destra".split("|"),
+    spinHelp: "点侧旋或按 C，切换左弯、右弯、直球。冰面旋得久，进沙坑就失去侧旋。|Tap Spin or press C for left, right or straight. Spin lasts longer on ice and stops in sand.|回転またはCで左、右、直球。氷上では長持ちし、砂で消える。|회전 또는 C로 좌회전, 우회전, 직선을 선택하세요. 얼음에서는 오래가고 모래에서는 사라져요.|Effet ou C alterne gauche, droite et tout droit. La glace prolonge l’effet, le sable l’annule.|Drall oder C für links, rechts oder gerade. Auf Eis hält der Drall länger, im Sand endet er.|Efecto o C alterna izquierda, derecha y recto. Dura más en hielo y se pierde en arena.|Efeito ou C alterna esquerda, direita e reto. Dura mais no gelo e acaba na areia.|Nhấn Xoáy hoặc C để chọn trái, phải, thẳng. Băng giữ xoáy lâu hơn, cát làm mất xoáy.|Falso veya C ile sol, sağ, düz seç. Falso buzda uzun sürer, kumda biter.|Ketuk Putar atau C untuk kiri, kanan atau lurus. Putaran bertahan di es dan hilang di pasir.|點側旋或按 C，切換左彎、右彎、直球。冰面旋得久，進沙坑就失去側旋。|Спин или C меняет траекторию. Влево, вправо или прямо. На льду вращение дольше, в песке пропадает.|Effetto o C alterna sinistra, destra e dritto. L’effetto dura sul ghiaccio e finisce sulla sabbia.".split("|")
+  };
   const words={};
   for(const [lang,list] of Object.entries(languages)) {
     const holes=list.pop().split('|'),dict=words[lang]={};
+    for(const [k,row] of Object.entries(extra))dict[k]=row[Object.keys(languages).indexOf(lang)];
     [dict.rolling,dict.perfect]=status[lang];
     keys.forEach((key,i)=>dict[key]=list[i]);
     holes.forEach((title,i)=>dict['name'+i]=title);

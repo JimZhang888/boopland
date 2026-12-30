@@ -28,6 +28,7 @@ try{
   }
 }catch{}
 const day=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+let transfer=null,gesture=null;
 let id,l,state,steps,track,n,advice,mode,chapter=0,anim=null,play=null,notice='',shape,paths,raf;
 const isDaily=()=>id>=72;
 const save=()=>{
@@ -72,13 +73,14 @@ function order(s){
 }
 const guided=()=>id<=2||id===12;
 function clearSelection(){
-  advice=false;notice='';track=-1;n=0;
+  transfer=null;gesture=null;advice=false;notice='';track=-1;n=0;
   if(guided()&&!Rail.done(l,state)){
     [track,n]=Rail.solve(l,state)[0];
   }
 }
 function select(i,k){
   if(anim||play||Rail.done(l,state))return;
+  transfer=null;
   const options=Rail.choices(l,state,i);
   track=i; advice=false;notice='';
   n=options.includes(k)?k:options[0]||0;
@@ -87,7 +89,7 @@ function select(i,k){
 }
 function hint(){
   if(anim||play||Rail.done(l,state))return;
-  [track,n]=Rail.solve(l,state)[0];
+  transfer=null;[track,n]=Rail.solve(l,state)[0];
   notice='';advice=true;render();
 }
 function pauseMotion(){
@@ -105,6 +107,7 @@ function stopMotion(){
 }
 function undo(){
   if(play)return;
+  if(transfer){clearSelection();render();return}
   if(anim){stopMotion();clearSelection();render();return}
   if(!steps.length)return;
   const [i,d]=steps.pop();state=Rail.move(l,state,i,-d);save();
@@ -116,9 +119,9 @@ function reset(){
 function go(){
   if(anim||play||!n)return;
   const next=Rail.move(l,state,track,n);
-  if(next)drive(state,track,n,next);
+  if(next){const follow=transfer;transfer=null;drive(state,track,n,next,follow)}
 }
-function drive(before,i,d,after){
+function drive(before,i,d,after,follow){
   anim={before,i,d,after,t:0,elapsed:0,stamp:0};
   render();
   const slow=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -144,6 +147,7 @@ function drive(before,i,d,after){
       state=after;steps.push([i,d]);
       if(Rail.done(l,state)) data.best[id]=Math.min(Number(data.best[id])||Infinity,steps.length);
       save();clearSelection();
+      if(follow){drive(state,follow.to,follow.drop,Rail.move(l,state,follow.to,follow.drop));return}
     }
     render();
     if(Rail.done(l,state))open('win');
@@ -153,7 +157,7 @@ function drive(before,i,d,after){
 function replay(){
   if(play){stopMotion();render();if(Rail.done(l,state))open('win');return}
   if(anim||!steps.length)return;
-  play={s:Rail.initial(l),index:0};
+  transfer=null;play={s:Rail.initial(l),index:0};
   const [i,k]=steps[0];drive(play.s,i,k,Rail.move(l,play.s,i,k));
 }
 
@@ -204,7 +208,7 @@ function build(){
   const selected=route===-1?'':style(trunk+' '+lines[route],accent,87,'opacity=".13"')+style(trunk+' '+lines[route],accent,10,'stroke-dasharray="13 18"');
   yard.innerHTML=`<g transform="${rotation}" stroke-linecap="round" stroke-linejoin="round" fill="none">
     ${style(lineAll,'#e8e1d1',77,'opacity=".63"')}${ties(lineAll)}${rails(lineAll)}
-    ${selected}${slots}
+    ${selected}${transfer?style(lines[transfer.to],'#db8239',12,'stroke-dasharray="22 14"'):''}${slots}
     <circle cy="${first}" r="17" fill="#f4c675" stroke="#8a6546" stroke-width="3"/>
     <circle cy="${first}" r="6" fill="#865639"/>
     ${signs}
@@ -243,6 +247,7 @@ function cars(){
   xs.forEach((x,i)=>{
     const rail=s[i+1], y=end+(l.caps[i]-rail.length)*100+50;
     [...rail].forEach((c,j)=>car(x,y+j*100,c,0,!anim&&i===track&&j<n));
+    if(!anim&&transfer?.to===i)[...transfer.load[0].slice(transfer.drop)].forEach((c,j)=>car(x,y+(transfer.drop+j)*100,c,0,false,true));
     if(!anim&&i===track&&n<0)[...s[0].slice(n)].forEach((c,j)=>car(x,y+(n+j)*100,c,0,false,true));
   });
   let shift=0, route;
@@ -262,7 +267,7 @@ function cars(){
   });
   if(points.length>1)html+=`<polyline points="${points.map(p=>p.slice(0,2).join(',')).join(' ')}" stroke="#755f47" stroke-width="10"/>`;
   points.forEach(p=>car(...p));
-  if(!anim&&n>0)[...state[track+1].slice(0,n)].forEach((c,k)=>car(0,165+100*(s[0].length+k),c,0,false,true));
+  if(!anim&&n>0)[...state[track+1].slice(0,n+(transfer?.drop||0))].forEach((c,k)=>car(0,165+100*(s[0].length+k),c,0,false,true));
   if(anim&&Math.abs(anim.t-.5)<.065){
     const i=anim.i, y=end+(l.caps[i]-anim.before[i+1].length)*100;
     html+=`<path d="M-44 -9l-16 -11M-47 2h-20M-42 10l-15 9M44 -9l16 -11M47 2h20M42 10l15 9" stroke="#bd7939" stroke-width="6" transform="translate(${xs[i]} ${y+(anim.d<0?anim.d*100:0)})"/>`;
@@ -289,14 +294,16 @@ function render(){
     if(id===36&&!steps.length)guide=T('ban');
     if(id===48&&!steps.length)guide=T('two');
   }
+  if(transfer)guide=T('fetch',{s:names[track],n})+' → '+T('leave',{s:names[transfer.to],n:-transfer.drop});
+  else if(!busy&&d>0&&!steps.length&&!advice)guide+=' · '+T('shuttle');
   $('guide').textContent=guide;$('guide').className=notice?'warn':'';
-  const options=i<0?[]:Rail.choices(l,s,i);
+  const options=transfer?transfer.drops:i<0?[]:Rail.choices(l,s,i);
   const old=document.activeElement?.dataset?.qty;
-  const selection=k=>[...(k>0?s[i+1].slice(0,k):s[0].slice(k))].map(wagon).join('');
-  $('actions').innerHTML=options.length?options.map(k=>`<button ${busy?'disabled':''} class="${d===k?'chosen':''}" data-qty="${k}" aria-pressed="${d===k}">${T(k>0?'take':'drop')} ${Math.abs(k)}${options.length===1?selection(k):''}</button>`).join(''):`<span>${T('load')}　${s[0].length} / ${l.limit}</span>`;
+  const selection=k=>[...(k>0?s[i+1].slice(0,k):(transfer?.load||s)[0].slice(k))].map(wagon).join('');
+  $('actions').innerHTML=options.length?options.map(k=>`<button ${busy?'disabled':''} class="${(transfer?.drop??d)===k?'chosen':''}" data-qty="${k}" aria-pressed="${(transfer?.drop??d)===k}">${T(k>0?'take':'drop')} ${Math.abs(k)}${options.length===1?selection(k):''}</button>`).join(''):`<span>${T('load')}　${s[0].length} / ${l.limit}</span>`;
   if(old)$('actions').querySelector('[data-qty="'+old+'"]')?.focus({preventScroll:true});
   $('go').disabled=!d||busy||won;
-  $('undo').disabled=!!play||!steps.length&&!busy;
+  $('undo').disabled=!!play||!transfer&&!steps.length&&!busy;
   $('hint').disabled=busy||won;
   $('replay').disabled=!play&&(!steps.length||busy);
   $('replay').className=play?'active':'';
@@ -327,7 +334,7 @@ function sheet(){
     html+=`</div><p class="center">✓ ${total} / 72　★ ${best} / 72</p><button id="daily" data-id="${day()}">${T('daily')} · ${day()} ${data.best[day()]?'✓':''}</button>`;
   }else if(mode==='help'){
     html+=`<div class="result">${order(state)}</div>`;
-    for (const k of ['rule1','rule2','rule3','ban','score']) html+=`<p>${T(k,{n:l.limit})}</p>`;
+    for (const k of ['rule1','rule2','shuttle','rule3','ban','score']) html+=`<p>${T(k,{n:l.limit})}</p>`;
     html+=`<div class="buttons">${btn('close',true)}</div>`;
   }else if(mode==='reset'){
     html+=`<p>${T('confirm')}</p><div class="buttons">${btn('close')}${btn('reset',true)}</div>`;
@@ -350,8 +357,46 @@ $('sheet').onclick=e=>{
   if(action==='replay')replay();
 };
 dialog.oncancel=()=>{mode=''};
-$('targets').onclick=e=>{const target=e.target.closest('button');if(target)select(+target.dataset.track)};
-$('actions').onclick=e=>{if(e.target.dataset.qty)select(track,+e.target.dataset.qty)};
+function arrange(from,to){
+  if(anim||play||Rail.done(l,state)||dialog.open)return;
+  const take=from===track&&n>0?n:Rail.choices(l,state,from).at(-1);
+  transfer=Rail.shuttle(l,state,from,take,to)||null;
+  advice=false;track=from;n=transfer?take:0;
+  notice=transfer?'':take>0?'blocked':state[0]?'full':'empty';
+  render()
+}
+const targets=$('targets');
+targets.onpointerdown=e=>{
+  const b=e.target.closest('[data-track]');
+  if(!b||e.button!==0||!e.isPrimary||gesture||anim||play||Rail.done(l,state))return;
+  gesture={from:+b.dataset.track,id:e.pointerId};
+  targets.setPointerCapture(e.pointerId)
+};
+const spot=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-track]');
+targets.onpointermove=e=>{
+  if(e.pointerId!==gesture?.id)return;
+  const over=spot(e);
+  for(const b of targets.children)b.classList.toggle('dropSpot',b===over&&+b.dataset.track!==gesture.from)
+};
+targets.onlostpointercapture=targets.onpointercancel=e=>{
+  if(e.pointerId!==gesture?.id)return;
+  gesture=null;
+  for(const b of targets.children)b.classList.remove('dropSpot')
+};
+targets.onpointerup=e=>{
+  if(e.pointerId!==gesture?.id)return;
+  const {from}=gesture,b=spot(e);
+  targets.onpointercancel(e);
+  if(!b)return;
+  const to=+b.dataset.track;
+  if(to===from)select(from);else arrange(from,to)
+};
+targets.onclick=e=>{const target=e.target.closest('button');if(target&&!e.detail)select(+target.dataset.track)};
+$('actions').onclick=e=>{
+  const k=+e.target.closest('[data-qty]')?.dataset.qty;
+  if(transfer?.drops.includes(k)){transfer.drop=k;render()}
+  else if(k)select(track,k)
+};
 $('go').onclick=go;$('undo').onclick=undo;$('hint').onclick=hint;
 $('replay').onclick=replay;$('help').onclick=()=>open('help');
 $('reset').onclick=()=>steps.length?open('reset'):reset();
@@ -370,7 +415,10 @@ document.addEventListener('keydown',e=>{
   if(k==='h')hint();
   if(k==='escape'&&play)replay();
   if(k===' '&&e.target===document.body){e.preventDefault();go()}
-  if(names.slice(0,l.caps.length).includes(k.toUpperCase()))select(names.indexOf(k.toUpperCase()));
+  if(names.slice(0,l.caps.length).includes(k.toUpperCase())){
+    const to=names.indexOf(k.toUpperCase());
+    if(e.shiftKey&&track>=0&&track!==to)arrange(track,to);else select(to)
+  }
 });
 window.addEventListener('boopland:languagechange',()=>{render();if(dialog.open)sheet()});
 new ResizeObserver(build).observe($('station'));

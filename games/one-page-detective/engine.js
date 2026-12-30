@@ -14,6 +14,10 @@
     if (!raw || typeof raw !== 'object') return s;
     s.found = unique(raw.found, 6);
     s.links = unique(raw.links, definition.pairs.length).filter(i => s.found.includes(definition.pairs[i].e));
+    if (Array.isArray(raw.pencil) && raw.pencil.length === 18) {
+      const marks = Array.from(raw.pencil,(v,i) => s.found.includes(i % 6) && integer(v,3) ? v : 0);
+      if (marks.some(Boolean)) s.pencil = marks;
+    }
     s.witness = integer(raw.witness, 3) ? raw.witness : null;
     s.evidence = s.found.includes(raw.evidence) ? raw.evidence : null;
     s.tab = ['witnesses','evidence','links'].includes(raw.tab) ? raw.tab : 'witnesses';
@@ -42,11 +46,25 @@
     s.tab = 'evidence';
     return true;
   }
+  // Personal hypotheses have no access to the case definition or verdict.
+  function annotate(s, id) {
+    if (!integer(id,18) || !s.found.includes(id % 6)) return false;
+    s.pencil ??= Array(18).fill(0);
+    s.pencil[id] = (s.pencil[id] + 1) % 3;
+    s.witness = Math.floor(id / 6);
+    s.evidence = id % 6;
+    if (!s.pencil.some(Boolean)) delete s.pencil;
+    return true;
+  }
   function challenge(s, definition) {
     if (!integer(s.witness,3) || !s.found.includes(s.evidence)) return 'incomplete';
     const match = definition.pairs.findIndex(p => p.w === s.witness && p.e === s.evidence);
     if (match < 0) return 'wrongPair';
     if (s.links.includes(match)) return 'alreadyLinked';
+    if (s.pencil) {
+      s.pencil[6*s.witness+s.evidence]=0;
+      if (!s.pencil.some(Boolean)) delete s.pencil;
+    }
     s.links.push(match);
     s.witness = null;
     s.evidence = null;
@@ -68,5 +86,5 @@
     s.star = !s.hints && !s.errors;
     return 'solved';
   }
-  return Object.freeze({fresh,restore,ready,collect,challenge,move,solve,check,startOrder});
+  return Object.freeze({fresh,restore,ready,collect,annotate,challenge,move,solve,check,startOrder});
 });

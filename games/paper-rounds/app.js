@@ -94,12 +94,20 @@ function render(){
   });
   $('event').textContent=eventText(state.event);$('next').textContent=state.status!=='playing'?t(state.status==='won'?'win':'loss'):state.event.key==='fired'?t(state.event.values.kept?'keep':'switch'):t('choose');
   for(const k of E.TOOLS){$(k+'-count').textContent='×'+v.items[k];$(k).disabled=!enabled||v.used||!v.items[k]||k==='peek'&&v.known!==null||k==='rotate'&&v.live+v.blank<2;}
+  $('peek').querySelector('b').textContent=t(v.mayFlip?'flip':'peek');
+  $('peek').querySelector('small').textContent=t(v.mayFlip?'flipHint':'peekShort');
+  if(v.mayFlip){
+    $('peek-count').textContent='⇄';
+    $('peek').disabled=!enabled;
+    $('peek').classList.add('flip-ready');
+  }else $('peek').classList.remove('flip-ready');
   // Derive both choices exclusively from the current player's information.
   const percent = p => Math.round(100 * p) + '%';
   const keep = $('self').querySelector('small'), hit = $('other').querySelector('small');
   keep.textContent = enabled ? percent(1-v.probability)+' · '+t('keepChance') : t('selfHint');
   hit.textContent = enabled ? percent(v.probability)+' · '+t('confetti') : t('otherHint');
   $('self').disabled=$('other').disabled=!enabled;$('tool-note').textContent=state.combo ? '◇ '+(2-state.spent)+'/2' : t(v.used?'toolUsed':'toolReady');
+  if(v.mayFlip)$('tool-note').textContent='F · '+t('flipHint')+' ×1';
 }
 function stopTimer(){clearTimeout(timer);timer=null;}
 function schedule(){stopTimer();if(paused||state.status!=='playing'||state.actor!==1)return;timer=setTimeout(()=>{if(!paused&&!document.hidden&&state.actor===1){const decision=E.choose(E.view(state,1));if(E.act(state,1,decision)){afterAction(decision);}}},1050);}
@@ -110,7 +118,8 @@ function award(){
   else progress.cleared=Math.max(progress.cleared,state.level);
 }
 function afterAction(action){award();save();render();if(action.type==='fire'){$('player-card').closest('.table').classList.remove('burst');void $('player-card').offsetWidth;$('player-card').closest('.table').classList.add('burst');}if(state.status!=='playing'){openModal('result');}else schedule();}
-function player(action){if(paused||state.actor!==0)return;if(E.act(state,0,action))afterAction(action);}
+function player(action){if(paused||state.actor!==0)return;
+if(E.act(state,0,action))afterAction(action);}
 function node(tag,text,className){const el=document.createElement(tag);if(text)el.textContent=text;if(className)el.className=className;return el;}
 function paragraph(key,values,className){$('modal-body').append(node('p',key==='saveOk' && window.BooplandFeed ? window.BooplandFeed.saveNote : t(key,values),className));}
 function action(label,fn,primary=false,id){const b=node('button',t(label),primary?'primary':'');if(id)b.id=id;b.addEventListener('click',fn);$('modal-actions').append(b);return b;}
@@ -126,7 +135,7 @@ function drawModal(){
   const titles={welcome:'welcome',help:'rulesTitle',pause:'paused',restart:'restartTitle',menu:'menu',history:'historyTitle',result:state.status==='won'?(state.mode==='campaign'&&state.level===9?'complete':'win'):'loss'};
   $('modal-title').textContent=t(titles[kind]);
   if(kind==='welcome'){$('modal-body').append(node('div','', 'intro-art'));paragraph('intro');paragraph('guide1');paragraph('guide2');if(state.combo)$('modal-body').append(node('p',PaperTrial.t('combo')));paragraph(!storageOk?'saveFail':recovered?'recovered':'saveOk',{},!storageOk||recovered?'notice':'');action(hadSave?'resume':'start',continueMatch,true,'begin');action('menu',()=>openModal('menu'));}
-  if(kind==='help'){PaperTrial.mount($('modal-body'),'combo');for(let i=1;i<=7;i++)if(i!==5||!state.combo)paragraph('guide'+i);for(let i=0;i<3;i++){$('modal-body').append(node('h2',t(names[i])));paragraph(names[i]+'Desc');}action('resume',hideModal,true,'resume');}
+  if(kind==='help'){PaperTrial.mount($('modal-body'),'combo');for(let i=1;i<=7;i++)if(i!==5||!state.combo)paragraph('guide'+i);paragraph('flipGuide');for(let i=0;i<3;i++){$('modal-body').append(node('h2',t(names[i])));paragraph(names[i]+'Desc');}action('resume',hideModal,true,'resume');}
   if(kind==='pause'){paragraph('pauseText');paragraph(!storageOk?'saveFail':'saveOk');action('resume',hideModal,true,'resume');action('menu',()=>openModal('menu'));}
   if(kind==='restart'){paragraph('restartText');action('restart',()=>start(state.level,state.mode),true,'confirm-restart');action('cancel',hideModal);}
   if(kind==='menu'){
@@ -153,10 +162,11 @@ function drawModal(){
     action('menu',()=>openModal('menu'));if(!storageOk)paragraph('saveFail',{},'notice');
   }
 }
-for(const type of E.TOOLS)$(type).onclick=()=>player({type});$('self').onclick=()=>player({type:'fire',target:0});$('other').onclick=()=>player({type:'fire',target:1});
+for(const type of E.TOOLS)$(type).onclick=()=>player({type:type==='peek'&&E.view(state,0).mayFlip?'flip':type});
+$('self').onclick=()=>player({type:'fire',target:0});$('other').onclick=()=>player({type:'fire',target:1});
 $('help').onclick=()=>openModal('help');$('pause').onclick=()=>openModal(state.status==='playing'?'pause':'result');$('journey').onclick=()=>openModal('menu');$('restart').onclick=()=>openModal('restart');$('history').onclick=()=>openModal('history');$('close').onclick=()=>state.status==='playing'?hideModal():openModal('result');
 $('modal').addEventListener('cancel',e=>{e.preventDefault();if(modalKind!=='welcome'&&modalKind!=='result')state.status==='playing'?hideModal():openModal('result');});
-document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='p'){e.preventDefault();if(modalKind==='pause')hideModal();else if(!modalKind)openModal('pause');return;}if(modalKind||['BUTTON','A'].includes(e.target.tagName)&&[' ','enter'].includes(k))return;const actions={'1':{type:'fire',target:0},'2':{type:'fire',target:1},q:{type:'peek'},w:{type:'rotate'},e:{type:'skip'}};if(actions[k]){e.preventDefault();player(actions[k]);}});
+document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='p'){e.preventDefault();if(modalKind==='pause')hideModal();else if(!modalKind)openModal('pause');return;}if(modalKind||['BUTTON','A'].includes(e.target.tagName)&&[' ','enter'].includes(k))return;const actions={'1':{type:'fire',target:0},'2':{type:'fire',target:1},f:{type:'flip'},q:{type:'peek'},w:{type:'rotate'},e:{type:'skip'}};if(actions[k]){e.preventDefault();player(actions[k]);}});
 function backgroundPause(){if(!paused&&state.status==='playing')openModal('pause');}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)backgroundPause();});window.addEventListener('blur',backgroundPause);
 window.addEventListener('boopland:languagechange',()=>{render();if(modalKind)drawModal();});

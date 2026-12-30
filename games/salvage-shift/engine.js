@@ -320,6 +320,21 @@
     for (const g of s.guards) if (distance(g, s.player) < 230 + s.upgrades.tool * 70) { g.stunned = 6 + s.upgrades.tool * 2; g.alert = 0; }
     emit(s, 'pulseUsed'); return true;
   }
+  // The same cartridge can send a false rattle instead of silencing the cart.
+  // Actual noise and close sightings still override the false trail.
+  function lure(s,x,y){
+    if(s.status!=='active'||s.pulseCooldown>0||!s.pulse||!Number.isFinite(x)||!Number.isFinite(y))return false;
+    const tile=cell(x,y);
+    if(!walkable(s,tile.x,tile.y))return false;
+    const target=center(tile);
+    const guards=s.guards.filter(g=>!g.stunned&&distance(g,target)<=180+s.upgrades.tool*36);
+    if(!guards.length)return false;
+    for(const g of guards){
+      g.target={...target};g.timer=7;g.rethink=0;g.alert=4;
+    }
+    s.pulse--;s.pulseCooldown=12-s.upgrades.tool*2;
+    emit(s,'lured');return true;
+  }
   function lineClear(s, a, b) {
     const steps = Math.ceil(distance(a, b) / 12);
     for (let i = 1; i < steps; i++) { const p = cell(a.x + (b.x - a.x) * i / steps, a.y + (b.y - a.y) * i / steps); if (!walkable(s, p.x, p.y)) return false; }
@@ -504,5 +519,5 @@
       s.status = d.status === 'active' ? 'paused' : d.status; return s;
     } catch { return null; }
   }
-  return { gears,dispatch,plan,go,protect,results,quietPath,TILE, COLS, ROWS, VERSION, MAX_DAMAGE, TYPES, create, start, pause, tick, path, walkable, cell, center, free, distance, cargo, weight, capacity, worth, atDock, nearby, interact, drop, hitCargo, setTarget, pulse, extract, cost, buy, next, restart, serialize, restore };
+  return { gears,dispatch,plan,go,lure,protect,results,quietPath,TILE, COLS, ROWS, VERSION, MAX_DAMAGE, TYPES, create, start, pause, tick, path, walkable, cell, center, free, distance, cargo, weight, capacity, worth, atDock, nearby, interact, drop, hitCargo, setTarget, pulse, extract, cost, buy, next, restart, serialize, restore };
 });

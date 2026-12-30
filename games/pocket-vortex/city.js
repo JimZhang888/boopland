@@ -83,7 +83,7 @@ const City = (() => {
   const zoneGoal=[12,14,16];
   function fresh(id,timed) {
     return {...build(id),id,timed,x:0,y:0,level:0,portion:0,r:radii[0],age:0,score:0,
-      chain:0,streak:0,chainTime:0,boost:0,count:0,clocks:0,zones:[0,0,0,0]};
+      anchor:null,cool:0,chain:0,streak:0,chainTime:0,boost:0,count:0,clocks:0,zones:[0,0,0,0]};
   }
 
   function eat(g,o) {
@@ -109,7 +109,21 @@ const City = (() => {
     }
     return points;
   }
+  // Remember only the road position: eaten objects, growth and elapsed
+  // time stay exactly where they were when the player came back.
+  function portal(g){
+    if(g.cool>0)return false;
+    if(!g.anchor){
+      g.anchor={x:g.x,y:g.y,left:6};
+      return 'anchor';
+    }
+    g.x=g.anchor.x;g.y=g.anchor.y;
+    g.anchor=null;g.cool=5;
+    return 'recall';
+  }
   function advance(g,dx,dy,dt,onEat) {
+    g.cool=Math.max(0,g.cool-dt);
+    if(g.anchor&&(g.anchor.left-=dt)<=0){g.anchor=null;g.cool=5;}
     g.age+=dt;
     g.chainTime=Math.max(0,g.chainTime-dt);
     if(!g.chainTime&&g.chain){
@@ -133,5 +147,5 @@ const City = (() => {
     if(g.timed?g.clocks===g.map.towers.length:g.count===g.objects.length) return 'win';
     if(g.timed&&g.age>=g.map.limit) return 'lost';
   }
-  return {fresh,zoneGoal,districts,icons,clamp,advance,radii};
+  return {fresh,zoneGoal,districts,icons,clamp,advance,portal,radii};
 })();

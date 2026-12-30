@@ -80,11 +80,38 @@
     };
   }
 
-  function replay(initial, history) {
+  function goal(level, i) {
+    // Rotate the paint labels and leave one or two clear bottles as buffers.
+    return level.board.map((_, j) => {
+      const key = (i + j + 1) % level.board.length;
+      return key < level.colors ? key : null;
+    });
+  }
+  function finished(board, labels) {
+    return won(board) && (!labels || board.every((b,i) => (b[0] ?? null) === labels[i]));
+  }
+  function align(initial, labels) {
+    if (!won(initial) || !labels) return [];
+    let board = clone(initial);
+    const path = [];
+    function transfer(from, to) {
+      path.push([from, to]);
+      board = pour(board, from, to).board;
+    }
+    // Fill a correctly labelled empty first. Otherwise break a cycle with a spare.
+    for (let k = 0; k < board.length * 2 && !finished(board, labels); k++) {
+      const slot = board.findIndex((b, i) => !b.length && labels[i] != null);
+      if (slot >= 0) transfer(board.findIndex(b => b[0] === labels[slot]), slot);
+      else transfer(board.findIndex((b,i) => b.length && b[0] !== labels[i]), board.findIndex(b => !b.length));
+    }
+    return path;
+  }
+
+  function replay(initial, history, labels) {
     if (!Array.isArray(history)) return null;
     let board = clone(initial);
     for (const move of history) {
-      if (!Array.isArray(move) || move.length !== 2 || won(board)) return null;
+      if (!Array.isArray(move) || move.length !== 2 || finished(board, labels)) return null;
       const result = pour(board, move[0], move[1]);
       if (!result) return null;
       board = result.board;
@@ -94,7 +121,7 @@
 
   // Version 2 changes levels 4–24. Keep unlocks, but never replay old moves
   // against a different puzzle or compare its best score with the new one.
-  function restoreProgress(saved, levels) {
+  function restoreProgress(saved, levels, labelled = false) {
     const valid = saved && (saved.version === 1 || saved.version === 2);
     const records = levels.map((_, i) => valid && Number.isSafeInteger(saved.best?.[i]) && saved.best[i] > 0 ? saved.best[i] : null);
     const earned = records.reduce((n, value, i) => value ? Math.max(n, i + 2) : n, 1);
@@ -102,7 +129,7 @@
     const unlocked = Math.min(levels.length, Math.max(1, earned, storedUnlock));
     const level = valid && Number.isInteger(saved.level) && saved.level >= 0 && saved.level < unlocked ? saved.level : 0;
     const samePuzzle = valid && (saved.version === 2 || level < 3);
-    const restored = samePuzzle ? replay(levels[level].board, saved.history) : null;
+    const restored = samePuzzle ? replay(levels[level].board, saved.history, labelled ? goal(levels[level], level) : null) : null;
     return {
       level, unlocked,
       best: records.map((value, i) => saved?.version === 1 && i >= 3 ? null : value),
@@ -112,7 +139,7 @@
     };
   }
 
-  const api = Object.freeze({ CAPACITY, clone, uniform, complete, won, inspect, pour, moves, createSolver, replay, restoreProgress });
+  const api = Object.freeze({ goal, finished, align, CAPACITY, clone, uniform, complete, won, inspect, pour, moves, createSolver, replay, restoreProgress });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.WaterSortEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

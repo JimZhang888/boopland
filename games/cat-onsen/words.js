@@ -10,6 +10,8 @@ pause|已暂停|Paused|一時停止|일시 정지|Pause|Pause|En pausa|Pausa|T�
 day|第 {n} 天|Day {n}|{n}日目|{n}일 차|Jour {n}|Tag {n}|Día {n}|Dia {n}|Ngày {n}|{n}. gün|Hari {n}|第 {n} 天|День {n}|Giorno {n}
 am|午|Noon|昼|낮|Midi|Mittag|Día|Dia|Trưa|Öğle|Siang|午|Полдень|Pranzo
 pm|晚|Night|夜|밤|Soir|Abend|Noche|Noite|Tối|Akşam|Malam|晚|Вечер|Sera
+booking|预订|Reserve|予約|예약|Réserver|Buchen|Reservar|Reservar|Đặt chỗ|Ayır|Pesan|預訂|Бронь|Prenota
+bookAhead|给下一轮客人选房和餐食，换班后还能调整。|Choose rooms and a meal for next shift. Adjust again on arrival.|次の組の部屋と食事を予約。来館後にも変更可能。|다음 손님의 방과 식사를 정해요. 도착 후 바꿀 수 있어요.|Prépare chambres et repas du prochain service. Modifiable à l’arrivée.|Zimmer und Essen für die nächste Schicht wählen. Änderungen bei Ankunft möglich.|Elige habitaciones y comida del próximo turno. Podrás cambiarlo al llegar.|Escolha quartos e refeição para o próximo turno. Ajuste na chegada.|Chọn phòng và bữa cho lượt tới. Có thể đổi khi khách đến.|Sonraki vardiya için oda ve yemek seç. Gelince değiştirebilirsin.|Pilih kamar dan makanan giliran berikut. Bisa diubah saat tamu tiba.|給下一輪客人選房和餐食，換班後還能調整。|Выбери комнаты и блюдо на следующую смену. По приезде их можно изменить.|Scegli camere e pasto del prossimo turno. Potrai modificarli all’arrivo.
 goal|第 8 天晚达成|By night 8|8日目の夜までに|8일 밤 목표|Au soir du 8ᵉ jour|Ziel am 8. Abend|Meta de la noche 8|Meta da 8ª noite|Tối ngày 8|8. gün akşamı|Malam hari ke-8|第 8 天晚達成|Вечер 8-го дня|Sera del giorno 8
 detail|本轮账本|Shift ledger|今回の帳簿|이번 장부|Comptes du service|Abrechnung|Cuentas del turno|Contas do turno|Sổ lượt này|Tur hesabı|Buku kas|本輪賬本|Счёт за смену|Conto del turno
 report|客人退房了|Check-out|お見送り|체크아웃|Départ des clients|Abreise|Salida de huéspedes|Despedida|Khách trả phòng|Misafirler ayrıldı|Tamu sudah pergi|客人退房了|Гости уехали|Ospiti partiti

@@ -57,6 +57,9 @@ h1 { font:normal 26px var(--serif); margin:0; position:absolute; left:50%; trans
 #water-all { background:#e2edf0; color:#3f6473; border-color:#b9cfd1 }
 .farm-scene { position:relative; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) 24%; grid-template-rows:repeat(2,minmax(0,1fr)); padding:4% 3%; gap:4% }
 .plots { grid-row:1/-1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); gap:5% 3%; min-height:0 }
+.plot.ready{touch-action:none;cursor:grab}
+.plot[data-fertile]{outline:2px dashed var(--green);outline-offset:-2px}
+.plot[data-fertile][data-aim]{outline:3px solid var(--green);background:#dbe6b0}
 .plot { position:relative; min-height:0; border-radius:8%; isolation:isolate; font-size:clamp(12px,1.55vh,15px) }
 .plot>* { pointer-events:none }
 .plot.locked { border:1px dashed #aea47c; color:#817750; background:#efead345 }

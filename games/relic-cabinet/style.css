@@ -103,3 +103,11 @@ dialog{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
   .modal-content:has(> .welcome-art + p) .welcome-art { margin:0; height:94px; }
 }
 :root:lang(vi) :is(h1, .brand strong, .entry h3, .modal-head h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+#balance{width:100%;margin:4px 0 12px}
+.balance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.balance-grid button{display:flex;flex-direction:column;padding:4px;align-items:center;font-weight:700}
+.balance-grid button[aria-pressed=true]{border-color:#4b684a;background:#d7e5c8}
+.balance-grid button svg{height:clamp(34px,7.6vh,64px);width:100%}
+.balance-grid label{display:grid;gap:3px;text-align:center;min-width:0}
+.balance-grid select{width:100%;min-width:0;min-height:44px;text-align:center}
+.balance-sums{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:5px;padding:10px 2px;margin:10px auto;font-variant-numeric:tabular-nums;color:#515832;background:#f4e7cb}

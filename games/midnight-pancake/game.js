@@ -104,11 +104,12 @@
     if (!game.active || help.open) return;
     const result = command();
     const key = {
-      pour: 'msgPour', perfectFlip: 'msgPerfectFlip', flip: 'msgFlip', wrap: 'msgWrap', serve: 'msgServe',
+      splitHeat: 'heatHint', pour: 'msgPour', perfectFlip: 'msgPerfectFlip', flip: 'msgFlip', wrap: 'msgWrap', serve: 'msgServe',
       wrongOrder: 'msgWrongOrder', needEgg: 'msgNeedEgg', discard: 'msgDiscard', tooEarly: 'msgTooEarly',
       needPair:'needPair', wrapFirst: 'msgWrapFirst', chooseGuest: 'wrappedTip', flipFirst: 'frontTip'
     }[result.event];
-    if (key) notify(key, result, result.ok ? 'positive' : 'warning');
+    if (game.sharing && result.event === 'pour' && !result.refill) notify('heatHint');
+    else if (key) notify(key, result, result.ok ? 'positive' : 'warning');
     if (result.refill) notify('refill', {}, 'warning');
     if (result.ok || result.event === 'wrongOrder') beep(result.event);
     if (campaign() && game.state === 'finished') return settle();
@@ -315,7 +316,14 @@
     write($('timer'), Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0'));
     document.querySelector('.timer-stat').classList.toggle('urgent', seconds <= 15);
     $('combo-fill').style.width = (game.combo ? Math.max(0, 1 - (game.elapsed - game.lastServe) / E.COMBO_WINDOW) * 100 : 0) + '%';
+    const heat = $('split-heat');
+    heat.hidden = !game.sharing;
+    disable(heat, !game.active);
+    attribute(heat, 'aria-pressed', game.flame === game.selected);
+    attribute(heat, 'title', t('heatGuide'));
+    write(heat.lastElementChild, ['↔','←','→'][game.flame + 1]);
     pans.forEach((view, index) => {
+      attribute(view.button, 'data-rate', game.heatRate(index));
       const pan = game.pans[index], statusKey = status(pan), isReady = ['frontReady', 'lateFlip', 'backReady', 'danger'].includes(statusKey);
       const ideal = (pan.stage === 'front' && pan.heat >= E.FRONT_READY && pan.heat <= E.FRONT_PERFECT) ||
         (pan.stage === 'back' && pan.perfect && pan.heat <= E.BACK_PERFECT) || (pan.stage === 'wrapped' && pan.perfect);
@@ -326,7 +334,7 @@
       attribute(view.button, 'aria-pressed', String(index === game.selected));
       disable(view.button, !game.active);
       write(view.name, t('panNumber', { n: index + 1 })); write(view.status, (ideal && isReady ? '★ ' : '')+t(statusKey));
-      attribute(view.button, 'aria-label', t('panLabel', { n: index + 1, status: t(statusKey) }));
+      attribute(view.button, 'aria-label', t('panLabel', { n: index + 1, status: t(statusKey) }) + (game.flame < 0 ? '' : ' ×' + game.heatRate(index)));
       const percent = pan.stage === 'burnt' ? 100 : Math.min(100, pan.heat / (pan.stage === 'front' ? E.FRONT_BURN : E.BACK_BURN) * 100);
       view.fill.style.width = percent + '%'; view.pin.style.left = 'calc(' + percent + '% - 1px)';
       view.toppings.forEach(node => {
@@ -444,6 +452,7 @@
     if (value && focus && !help.open) $('start').focus({ preventScroll: true });
     if (!value) { run(); $('action').focus({ preventScroll: true }); }
   }
+  $('split-heat').addEventListener('click', () => perform(() => input('shiftHeat')));
   $('action').addEventListener('click', () => perform(() => input('action')));
   $('discard').addEventListener('click', () => perform(() => input('discard')));
   $('start').addEventListener('click', proceed);
@@ -473,6 +482,7 @@
     if (ingredient >= 0) { event.preventDefault(); perform(() => input('ingredient', ingredient)); }
     const customer = ['Digit7', 'Digit8', 'Digit9'].indexOf(event.code);
     if (customer >= 0) { event.preventDefault(); perform(() => input('serve', customer)); }
+    if (event.code === 'KeyF') { event.preventDefault(); perform(() => input('shiftHeat')); }
     if (event.code === 'KeyX') { event.preventDefault(); perform(() => input('discard')); }
   });
   window.addEventListener('blur', () => { if (game.active) pause(true, false); });

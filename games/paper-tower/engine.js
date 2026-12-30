@@ -55,6 +55,27 @@
     if(cost(next)>L.budget) return {error:'over'};
     return {edges:next,delta:cost(next)-cost(edges)};
   }
+  // Rebuild the beams incident on one free joint as a single edit. A new
+  // intersection at an existing joint splits a span, never deletes a member.
+  function relocate(edges,from,to,L) {
+    const before=nodes(edges,L);
+    if(!from?.[1]||!before.has(key(...from))||!to?.[1])return {error:'anchor'};
+    if(before.has(key(...to)))return {error:'occupied'};
+    const shifted=edges.map(e=>{
+      const a=e.slice();
+      for(const i of [0,2])if(e[i]===from[0]&&e[i+1]===from[1]){
+        a[i]=to[0];a[i+1]=to[1];
+      }
+      return a;
+    });
+    if(!shifted.every(e=>valid(e,L)))return {error:'anchor'};
+    const pts=nodes(shifted,L);
+    const next=shifted.flatMap((e,i)=>at(e,...to)||at(edges[i],...from)?split(e,pts):[e]);
+    if(new Set(next.map(id)).size!==next.length)return {error:'occupied'};
+    if(next.length>limit)return {error:'full'};
+    if(cost(next)>L.budget)return {error:'over'};
+    return {edges:next,delta:cost(next)-cost(edges)};
+  }
   // The highest continuous rigid rail supports the test tray. Resolve ties
   // by span, distance from the centre and then left-to-right order.
   function deck(edges) {
@@ -463,7 +484,7 @@
     }
     return edges;
   }
-  const api={types,levels,width,limit,challengeLimit,dt,valid,nodes,add,id,cost,deck,footprint,beamSag,make,step,push,stars,example,loadExample,postExample};
+  const api={types,levels,width,limit,challengeLimit,dt,valid,nodes,add,relocate,id,cost,deck,footprint,beamSag,make,step,push,stars,example,loadExample,postExample};
   if(typeof module!=='undefined') module.exports=api;
   else root.Tower=api;
 })(globalThis);

@@ -151,6 +151,10 @@ const Tides = (() => {
         if(s.phase!=='ready'||!s.towers.some(Boolean))return false;
         s.phase='sail';
         break;
+      case 'mark':
+        if(s.phase!=='sail'||(type!==0&&!s.enemies.some(e=>e.id===type)))return false;
+        s.mark=s.mark===type?0:type;
+        break;
       case 'gate':
         if(s.phase!=='sail'||s.gate||!s.enemies.length)return false;
         s.gate=14;
@@ -219,6 +223,8 @@ const Tides = (() => {
       let target,least=Infinity;
       for(const e of s.enemies){
         if(e.hp<=0||e.x<16||Math.hypot(origin.x-e.x,origin.y-e.y)>range(t))continue;
+        // A marked target wins priority only inside this gun's reach.
+        if(e.id===s.mark){target=e;break;}
         const left=(paths[e.lane].length-e.d)/bestiary[e.kind].speed;
         if(left<least){target=e;least=left;}
       }
@@ -249,6 +255,7 @@ const Tides = (() => {
         if(e.kind==='j')for(const offset of [0,-32])spawn(s,'s',e.lane,Math.max(0,e.d+offset));
       }
     }
+    if(s.mark&&!s.enemies.some(e=>e.id===s.mark))s.mark=0;
     if(!s.enemies.length&&s.pack===groups.length-1&&s.spawned===g.units.length) {
       if(s.wave===maps[s.index].waves.length-1){s.phase='won';return;}
       s.phase='ready';

@@ -214,10 +214,10 @@ const CandyArt = (() => {
     }));
     return faces.get(key);
   }
-  function slice(x,y,r,angle,core,coat,flip=false,sy=.94) {
+  function slice(x,y,r,angle,core,coat,flip=false,sy=.94,thickness=0) {
     const colors=coats[coat];
     at(x,y,angle,()=>{
-      const depth=.14+.3*(1-sy);
+      const depth=.17+.12*thickness+.3*(1-sy);
       oval(0,depth,1,sy,colors[1],colors.at(-1),.027);
       for(let j=0;j<9;j++) {
         const t=.32+j*.316;

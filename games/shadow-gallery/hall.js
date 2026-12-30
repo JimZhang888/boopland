@@ -156,8 +156,13 @@ const Hall=(()=>{
           if(good){
             path('M-65 123 l5 5 11 -13',null,color,3.8);shine(55,122,9);
           }else{
-            path('M-97 121 L-51 121 M51 121 L97 121',null,'#bda57a',1.4);
+            if(!p.tilt)path('M-97 121 L-51 121 M51 121 L97 121',null,'#bda57a',1.4);
             diamond(-49,121,4.5,'#ae8459');diamond(49,121,4.5,'#ae8459');
+          }
+          if(p.tilt&&!win){
+            C.font='bold 24px Georgia, serif';
+            C.fillStyle='#754f86';C.fillText(Math.round(pose[3])+'°',105,121);
+            path('M-138 118H-76M-127 109L-138 118L-127 127M-87 109L-76 118L-87 127',null,'#754f86',3);
           }
           if(win){shine(-94,-65,13);shine(89,41,11);}
         }
@@ -232,6 +237,7 @@ const Hall=(()=>{
       C.fillRect(0,0,w,h);
     }
     C.restore();
+    return {panels,screen};
   }
   return {scene};
 })();

@@ -309,6 +309,12 @@
       if(a.length<2)return;
       c.save();
       this.path(a.map(p=>[p.x,p.y]),final?'#be825c96':'#947047ad',final?3:4);
+      const bend = g.marks?.find(m => m.kind === 'dive');
+      if (bend) {
+        const {x,y} = bend;
+        this.circle(x,y,16,'#fdf0d1','#8d5030',3);
+        this.path([[x-8,y-2],[x,y+6],[x+8,y-2]],'#a24625',4);
+      }
       if(final && g.last && g.last.reason!=='win'){
         const {x,y,closest}=g.last, X=Math.max(15,Math.min(985,x)),Y=Math.max(18,Math.min(489,y));
         this.circle(X,Y,15,'#fff5e1','#b55736',2);

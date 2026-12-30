@@ -219,10 +219,10 @@ const Paint=(()=>{
        oval(goal.x,goal.y,17,17,'#fff5d486','#a46a40',2.5);
        oval(goal.x,goal.y,6,6,'#975337');
      }
-     if(f.frames && !f.result){
-       const r=125;
+     if((f.frames||f.crouched)&&!f.result){
+       const r=f.crouched?94:125;
        c.beginPath();c.arc(d.x,d.y,r,0,7);
-       c.setLineDash([5,12]);c.lineWidth=2.2;c.strokeStyle='#b36b385e';c.stroke();c.setLineDash([]);
+       c.setLineDash([5,12]);c.lineWidth=f.crouched?3:2.2;c.strokeStyle=f.crouched?'#396348c7':'#b36b385e';c.stroke();c.setLineDash([]);
      }
      if(!reduced.matches && f.frames-this.step>=5 && goal){
        this.tracks.push({x:d.x,y:d.y,t:time});this.step=f.frames;
@@ -232,7 +232,10 @@ const Paint=(()=>{
        c.globalAlpha=(.46-time+p.t)*.6;
        oval(p.x+(i%2?6:-6),p.y,6,4,'#976d4f');
      });c.globalAlpha=1;
-     [...f.flock.filter(s=>!s.home),d].sort((a,b)=>a.y-b.y).forEach(s=>drawAnimal(s,s===d,time));
+     [...f.flock.filter(s=>!s.home),d].sort((a,b)=>a.y-b.y).forEach(s=>{
+       if(s!==d||!f.crouched)return drawAnimal(s,s===d,time);
+       c.save();c.translate(0,d.y*.27+6);c.scale(1,.73);drawAnimal(d,true,time);c.restore();
+     });
      for(const e of f.events.splice(0))if(e.kind==='entry')this.effects.push({...e,t:time});
      this.effects=this.effects.filter(e=>time-e.t<.83);
      for(const e of this.effects){

@@ -33,16 +33,19 @@
     }
     return best;
   }
-  function options(i, used) {
+  let sewing = false;
+  // Each needle alternates independently as it consumes its end of the thread.
+  const side = () => (s.reverse ? s.edges.length - 1 - s.back : s.used.length - s.back) & 1;
+  function options(i, used, color=side()) {
     return s.edges.filter(
-      ([a, b], j) => j % 2 === used.length % 2 && (a === i || b === i) && !used.includes(j),
+      ([a, b], j) => j % 2 === color && (a === i || b === i) && !used.includes(j),
     );
   }
-  function solve(i, used) {
-    if (used.length === s.edges.length) return [];
-    for (let [a, b] of options(i, used)) {
+  function solve(i, used, color=side()) {
+    if (used.length === s.edges.length) return s.pair && i!==s.other ? undefined : [];
+    for (let [a, b] of options(i, used, color)) {
       let j = a + b - i,
-        m = solve(j, used.concat(s.edges.findIndex((e) => e[0] === a && e[1] === b)));
+        m = solve(j, used.concat(s.edges.findIndex((e) => e[0] === a && e[1] === b)), 1-color);
       if (m) return [j, ...m];
     }
   }
@@ -65,10 +68,16 @@
       dot(x, y, 9, paper, oak);
       dot(x, y, 5, ink, null);
       if (s.tip === i) halo(x, y, 18);
+      if (s.pair && i===s.other) {
+        halo(x,y,14,pine);
+        line(x,y,x-15,y+21,ink,3);
+        token(x-17,y+16,11,s.reverse?'A':'B','#d2e8ce');
+      }
       if (i === s.i) {
-        halo(x, y, 17, colors[s.used.length % 2]);
+        halo(x, y, 17, colors[side()]);
         line(x, y, x + 18, y - 24, ink, 4);
         line(x, y, x + 18, y - 24, paper, 1);
+        if(s.pair) token(x+18,y-17,11,s.reverse?'B':'A',paper,colors[side()]);
       }
     });
   }
@@ -77,21 +86,49 @@
     undo: true,
     init() {
       let p = make();
+      sewing = false;
       s.i = p[0];
+      s.other = p.at(-1);
+      s.back = 0;
+      s.reverse = false;
       s.edges = p.slice(1).map((v, i) => [p[i], v]);
       s.used = [];
       s.hints = 0;
     },
-    help: () => t('hintStars'),
-    buttons: () => ['hint'],
-    act() {
+    help: () => t('hintStars') + ' ' + t('dual'),
+    tip: () => t(s.pair?'dual':'tip'),
+    buttons: () => ['hint',['needle',s.pair ? (s.reverse?'B → A':'A → B') : t('needle'), s.pair?'on':'']],
+    act(id) {
+      if(id==='needle'){
+        sewing=false;
+        [s.i,s.other]=[s.other,s.i];
+        s.pair=true;
+        s.reverse=!s.reverse;
+        s.tip=null;
+        return;
+      }
       let q = solve(s.i, s.used);
       if (q) {
         if (s.tip !== q[0]) s.hints++;
         s.tip = q[0];
       } else tell('undo');
     },
+    key(e) {
+      if(e.repeat)return;
+      if(e.code==='KeyB'){this.act('needle');return}
+      const d={ArrowRight:1,ArrowLeft:-1,ArrowDown:s.n,ArrowUp:-s.n}[e.key];
+      if(d){e.preventDefault();this.down(...xy(s.i+d));sewing=false}
+    },
+    restore(){sewing=false},
+    up(){sewing=false},
+    cancel(){sewing=false},
+    move(x,y) {
+      if(!sewing)return;
+      const edge=options(s.i,s.used).find(([a,b])=>near(x,y,...xy(a+b-s.i),24));
+      if(edge)this.down(...xy(edge[0]+edge[1]-s.i));
+    },
     down(x, y) {
+      if(near(x,y,...xy(s.i),25)){sewing=true;return}
       let pair = options(s.i, s.used).find(([a, b]) => near(x, y, ...xy(a + b - s.i), 32));
       if (!pair) {
         tell('wrong');
@@ -100,7 +137,8 @@
       const next = pair[0] + pair[1] - s.i;
       const used = s.used.concat(s.edges.indexOf(pair));
       // An adjacent stitch may isolate a different unfinished loop.
-      if (!solve(next, used)) {
+      if (!solve(next, used, 1-side())) {
+        sewing=false;
         flash(...xy(next), red);
         tell('trapped', '', 2.5);
         return;
@@ -109,15 +147,17 @@
       s.tip = null;
       s.i = next;
       s.used = used;
+      if(s.reverse)s.back++;
+      sewing = true;
       flash(...xy(s.i));
       if (s.edges.length === s.used.length) end(true, 3 - s.hints, '✓ ' + s.used.length);
     },
-    hud: () => s.used.length + ' / ' + s.edges.length + '   ·   ' + (s.used.length % 2 ? 'Ⅱ' : 'Ⅰ'),
+    hud: () => s.used.length + ' / ' + s.edges.length + '   ·   ' + (side() ? 'Ⅱ' : 'Ⅰ'),
     draw() {
       board();
       for (let j = 0; j < 2; j++) {
         let x = 125 + 170 * j;
-        rect(x - 71, 321, 142, 113, '#fffaed', colors[j], 16, s.used.length % 2 === j ? 3 : 1);
+        rect(x - 71, 321, 142, 113, '#fffaed', colors[j], 16, side() === j ? 3 : 1);
         txt(j ? 'Ⅱ' : 'Ⅰ', x - 52, 342, 17, colors[j]);
         at(x, 378, 0.37, 0, () => {
           c.translate(-210, -158);

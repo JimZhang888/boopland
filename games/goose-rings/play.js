@@ -22,6 +22,14 @@
   function target(x, y) {
     return [clamp(x, 31, 389), clamp(y, s.bar ? 150 : 55, 305)];
   }
+  function tug(direction) {
+    const f = s.fly;
+    if (!f || f.tug || f.t >= 0.48) return;
+    const x = f.p[0];
+    const shift = direction * (1 - f.t / 0.52) * (s.roll ? 72 : 100);
+    f.tug = { at: f.t, from: x };
+    f.p[0] = clamp(x + shift, 31, 389);
+  }
   const left = () => s.toys.filter((q) => q.need && !q.got).length;
   mount({
     count: 12,
@@ -51,7 +59,14 @@
       if (!s.fly) s.roll = !s.roll;
     },
     hud: () => '◎ ' + (s.limit - s.used) + '    ·    ★ ' + left(),
+    key(e) {
+      if (!e.repeat && s.fly && ['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+        e.preventDefault();
+        tug(e.key === 'ArrowRight' ? 1 : -1);
+      }
+    },
     down(x, y) {
+      if (s.fly) tug(x < 210 ? -1 : 1);
       if (!s.fly) aim = target(x, y);
     },
     move(x, y) {
@@ -126,11 +141,25 @@
         let {
             p: [x, y],
             t: u,
+            tug: pull,
           } = s.fly,
           k = clamp(u / 0.52),
           z = clamp((u - 0.52) / 0.29);
+        const landing = y - (s.roll ? 51 : 0);
+        dash(() => dot(x, landing, 46, null, pull ? pine : red, 2, 36));
+        let shift = 0;
+        if (pull) {
+          if (k < 1) {
+            const t = clamp((u - pull.at) / (0.52 - pull.at));
+            shift = (x - pull.from) * (t * t * (3 - 2 * t) - k);
+          }
+          if (abs(x - pull.from) > 5) arrow(pull.from, landing, x, landing, pine);
+        } else if (u < 0.48) {
+          arrow(165, 381, 95, 381, red, 3);
+          arrow(255, 381, 325, 381, red, 3);
+        }
         ring(
-          mix(210, x, k),
+          mix(210, x, k) + shift,
           mix(384, y, k) - sin(k * PI) * 63 - z * 51,
           46,
           s.roll ? mix(48, 28, z) : 24 + 12 * k,

@@ -130,6 +130,25 @@ const Rush = (() => {
     p.x=clamp(p.x,EDGE,N-EDGE);p.y=clamp(p.y,EDGE,N-EDGE);
     if(p.power)p.power--;
   }
+  // This is an input queue. Only move() advances the crayon and paint() claims pixels.
+  function trace(path,x,y){
+    const q={x:clamp(x,EDGE,N-EDGE),y:clamp(y,EDGE,N-EDGE)};
+    const last=path.at(-1),anchor=path.at(-2);
+    if(last&&Math.hypot(last.x-q.x,last.y-q.y)<.1)return;
+    if(anchor&&Math.hypot(anchor.x-q.x,anchor.y-q.y)<13)path[path.length-1]=q;
+    else if(path.length<88)path.push(q);
+    else path[path.length-1]=q;
+  }
+  function follow(p,path){
+    while(path.length){
+      const q=path[0],d=Math.hypot(q.x-p.x,q.y-p.y);
+      if(d<(path.length===1?2:10)){path.shift();continue;}
+      if(q.best==null||d<q.best-.25){q.best=d;q.blocked=0;}
+      else if(++q.blocked>20){path.shift();continue;}
+      return q;
+    }
+    return null;
+  }
   function step(g,target){
     if(!g.solo&&g.tick>=LIMIT)return;
     const targets=g.pens.map(p=>p.id?bot(g,p):target);
@@ -183,6 +202,6 @@ const Rush = (() => {
     Object.assign(g,{pixels,count,tick:s.tick,seed:s.seed,pens:s.pens,items:s.items});
     return true;
   }
-  return {N,FPS,LIMIT,SPEED,maps,courses,boostSpots,rank,points,start,step,paint,snapshot,restore};
+  return {N,FPS,LIMIT,SPEED,maps,courses,boostSpots,rank,points,start,step,trace,follow,paint,snapshot,restore};
 })();
 if(typeof module!=='undefined')module.exports=Rush;

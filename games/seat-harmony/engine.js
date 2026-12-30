@@ -82,6 +82,25 @@
     state.moves++;
     return true;
   }
+  // Translate a seated pair without rotating their arrangement. These are
+  // two ordinary seat exchanges in one history frame, including overlaps.
+  function pairDestination(level, state, first, second, to) {
+    const a=state.placements[first], b=state.placements[second];
+    const origin=level.seats[a], mate=level.seats[b], dest=level.seats[to];
+    if(!origin || !mate || !dest || first===second || a===to) return -1;
+    return level.seats.findIndex(s=>s.x===mate.x+dest.x-origin.x && s.y===mate.y+dest.y-origin.y);
+  }
+  function shiftPair(level,state,first,second,to) {
+    const mate=pairDestination(level,state,first,second,to);
+    if(mate<0 || !validPlacements(level,state.placements)) return false;
+    const plan={placements:state.placements.slice(),history:[],moves:0};
+    if(!move(level,plan,first,to)||!move(level,plan,second,mate))return false;
+    state.history.push(state.placements.slice());
+    if(state.history.length>128)state.history.shift();
+    state.placements=plan.placements;
+    state.moves+=plan.moves;
+    return true;
+  }
   function undo(state) {
     if (!state.history.length) return false;
     state.placements = state.history.pop();
@@ -199,5 +218,5 @@
       return { progress: clean, recovered: false };
     } catch (_) { return { progress: newProgress(levels), recovered: true }; }
   }
-  return { VERSION, remix, distance, createState, validPlacements, hazards, evaluateRule, evaluate, move, undo, restart, stars, solve, hint, newProgress, markWin, unlocked, openLevel, save, restore };
+  return { VERSION, remix, distance, createState, validPlacements, hazards, evaluateRule, evaluate, move, shiftPair, pairDestination, undo, restart, stars, solve, hint, newProgress, markWin, unlocked, openLevel, save, restore };
 });

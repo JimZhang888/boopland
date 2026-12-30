@@ -162,6 +162,14 @@ button:focus-visible,a:focus-visible { outline: 3px solid #3e757f; outline-offse
 }
 .seat.is-selected { outline: 3px solid #517b54; outline-offset: 1px }
 .seat.hint-seat { outline: 3px dashed #b46a19; outline-offset: 1px; background: #ffeaa2 }
+.seat.partner { outline:3px solid #99702d }
+.seat.pair-destination { outline:2px dashed #337b69 }
+.pair-tag { position:absolute;top:-8%;left:-5%;background:#235f55;color:#fffce9;line-height:1.25;min-width:2em;
+  padding:2px 4px;border-radius:8px;font-size:12px;pointer-events:none;z-index:4 }
+.inspector-head:has(#pair) { gap:4px }
+.inspector-head:has(#pair) #return-waiting { max-width:27%;padding:2px 4px;overflow-wrap:anywhere }
+.inspector-head:has(#pair) .portrait-frame { width:min(22cqw,18cqh,88px) }
+#pair {min-width:44px;min-height:44px;max-width:28%;font-size:13px;background:#e6edcf;padding:2px 4px;overflow-wrap:anywhere}
 .seat.drop-hover { outline: 3px solid #316c74; background: #daece4 }
 .seat-label,.seat-markers,.status-dot {
   position: absolute;

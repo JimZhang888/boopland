@@ -2,6 +2,9 @@
   'use strict';
   const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
   const rows={
+    reverse: "逆梳|Weave|逆梳き|엇빗|Tresse|Weber|Trama|Trama|Đan|Örgü|Anyam|逆梳|Коса|Trama".split("|"),
+    rakeTip: "拖出五道纹，再点羽毛梳切换逆梳|Drag five trails. Tap Rake again to weave|5本の線を引く。羽根櫛を再タップで逆梳き|다섯 결을 만들고 빗을 다시 눌러 엇빗|Tire cinq traits. Retouche le peigne pour tresser|Ziehe fünf Linien. Kamm erneut antippen zum Weben|Traza cinco líneas. Toca de nuevo para tramar|Faça cinco linhas. Toque no pente para tramar|Kéo năm vệt, chạm lại lược để đan|Beş iz çek. Örgü için tarağa tekrar dokun|Tarik lima garis. Ketuk sisir lagi untuk menganyam|拖出五道紋，再點羽毛梳切換逆梳|Веди пять полос. Нажми ещё раз для косы|Traccia cinque righe. Ritocca il pettine per intrecciare".split("|"),
+    reverseTip: "隔齿逆推墨水，再点还原羽毛梳|Alternate teeth push back. Tap again for Rake|一歯おきに逆方向。再タップで通常に戻る|빗살이 번갈아 밀어요. 다시 누르면 원래 빗|Une dent sur deux repousse. Retouche pour revenir|Jeder zweite Zinken schiebt zurück. Tippen zum Wechseln|Cada dos púas una va al revés. Toca para volver|Dentes alternados invertem. Toque para voltar|Răng xen kẽ đẩy ngược. Chạm để trở lại|Dişler sırayla ters iter. Dönmek için dokun|Gigi selang-seling mendorong balik. Ketuk untuk kembali|隔齒逆推墨水，再點還原羽毛梳|Каждый второй зубец тянет назад. Нажми для возврата|Denti alterni spingono indietro. Tocca per tornare".split("|"),
     title:['水上拓画铺','Marbling Studio','水染め工房','마블링 공방','Atelier marbré','Marmorieratelier','Taller de jaspeado','Ateliê marmorizado', "In tranh mặt nước", "Ebru atölyesi", "Seni Cetak Air", "水上拓畫鋪", "Узоры на воде", "Stampe sull’acqua"],
     album:['作品册','Album','作品帳','작품집','Album','Album','Álbum','Álbum', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help:['怎么玩','How to play','遊び方','놀이 방법','Mode d’emploi','Anleitung','Cómo jugar','Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "怎麼玩", "Как играть", "Come si gioca"],

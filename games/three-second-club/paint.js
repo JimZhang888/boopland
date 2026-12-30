@@ -121,6 +121,43 @@ const Paint=(()=>{
     const a=clamp(after/300,0,1),p=Math.sin(t*20),hint=!held&&!outcome;
     const ax=s.ax,ay=s.ay;
     switch(id){
+      case 20:{
+        Club.centers(s).forEach(([u,w],i)=>{
+          const k=s.order[i];
+          if(k<n)return check(u,w,true);
+          line([[u,w+43],[u-4,w+62],[u+4,w+72]],ink,2);
+          pic(19,u,w,116,p*.025);
+          label(s.ready&&!outcome?'?':k+1,u,w,39);
+          if(s.ready&&outcome&&k===n)check(u+37,w-27,false);
+        });
+        if(!s.ready)gauge(119,324,162,1-t/.38);
+        break;
+      }
+      case 21:
+        shade(s.goal,116,45);oval(s.goal,78,51,51,'#97bf7b42');
+        arc(s.goal,78,48,0,tau,mint,4,[8,6]);
+        line([[200,131],[200,224]],'#c8a887',2,[3,6]);
+        arc(200,s.beeY,54,0,tau,red,2,[5,6]);
+        pic(6,200,s.beeY,100,p*.19);
+        if(s.trace.length)line(s.trace,mint,4,[6,5]);
+        pic(37,x,y,87,.12*p);
+        if(hint)arrow(x,y-48,x,98);
+        if(win)beams(x,y);
+        break;
+      case 22:{
+        for(let i=0;i<2;i++) {
+          const y=110+137*i;
+          line([[52,y],[348,y]],'#ac9879',3,[8,6]);
+          if(i<n){check(goal,y,true);continue;}
+          const active=i===Math.min(1,Math.floor(t*2));
+          if(active&&s.ready)oval(goal,y,51,51,'#b2d7a380');
+          arc(goal,y,51,0,tau,active?mint:'#c3ab85',4);
+          const at=active?x:200+(i?1:-1)*side*148;
+          pic(37,at,y,84,.1*p,active?1:.4);
+          if(active&&s.ready)tap(goal,y+58,p);
+        }
+        break;
+      }
       case 0:{
         const u=x-33;
         shade(u,316,77);

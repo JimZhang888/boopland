@@ -6,6 +6,14 @@
     count = 12,
     story = serial === 442 || serial === 466;
   const text = {
+    sortLetters:["回信拼图","Sort replies","返事パズル","답장 퍼즐","Tri du courrier","Briefrätsel","Ordenar cartas","Ordenar cartas","Xếp thư","Mektup bulmacası","Pilah surat","回信拼圖","Письма","Ordina lettere"],
+    replyAim:["愿望成真","Wish granted","願いが叶う","소원 성취","Vœu exaucé","Wunsch erfüllt","Deseo cumplido","Desejo feito","Toại nguyện","Dilek oldu","Harapan terkabul","願望成真","Желание сбылось","Desiderio avverato"],
+    replyStock:["还能寄出","Can resend","また送れる","다시 보냄","Renvoi possible","Neu versendbar","Otro envío","Pode reenviar","Gửi lại được","Tekrar yollar","Bisa kirim lagi","還能寄出","Можно послать","Rispedibile"],
+    sortTip:["点两件礼物交换，让三行结局都成立","Swap two gifts to match all three endings","贈り物を入れ替え、3つの結末に合わせよう","선물 두 개를 바꿔 세 결말에 맞춰요","Échange deux cadeaux pour retrouver les trois fins","Tausche Geschenke passend zu allen drei Ausgängen","Intercambia regalos para lograr los tres finales","Troque presentes para acertar os três finais","Đổi hai món quà để khớp ba kết cục","Üç sonu eşlemek için iki hediyeyi değiştir","Tukar dua hadiah agar cocok dengan ketiga akhir","點兩件禮物交換，讓三行結局都成立","Меняй подарки под все три развязки","Scambia due doni per abbinarli ai tre finali"],
+    sortAgain:["还有结局没对上，可以回故事里找线索","A mismatch. Revisit the story for clues.","物語を見直して結末を確かめよう","결말이 달라요. 이야기에서 단서를 찾아봐요","Une erreur. Relis l’histoire pour trouver des indices.","Noch falsch. Suche Hinweise in der Geschichte.","Algo falla. Busca pistas en el cuento.","Ainda não. Procure pistas na história.","Chưa khớp. Tìm gợi ý trong truyện.","Uymadı. Öyküde ipucu ara.","Belum cocok. Baca kisahnya untuk mencari petunjuk.","還有結局沒對上，可以回故事裡找線索","Не совпало. Поищи подсказки в истории.","Non coincide. Cerca indizi nella storia."],
+    sorted:["三份回信都对上了！","All three replies match!","3通とも正解！","답장 세 개 모두 정답!","Trois réponses justes !","Alle drei passen!","¡Tres respuestas correctas!","As três cartas combinam!","Cả ba thư đều khớp!","Üçü de doğru!","Ketiga surat cocok!","三份回信都對上了！","Все три письма верны!","Tre risposte esatte!"],
+    toStory:["回故事","Story","物語へ","이야기로","Histoire","Geschichte","Historia","História","Truyện","Öykü","Kisah","回故事","К истории","Storia"],
+    checkMail:["核对回信","Check replies","答え合わせ","답장 확인","Vérifier","Prüfen","Comprobar","Conferir","Kiểm tra","Denetle","Periksa","核對回信","Проверить","Verifica"],
     title: [
       '寄给昨天的伞',
       'An Umbrella for Yesterday',
@@ -2125,6 +2133,56 @@
       spent = [0, 3, 8, 10, 12, 16];
     const paired = () => level >= 6,
       episode = () => level - 6;
+    function matchingLetters(person, items) {
+      return good[person] === 3 * person + items[0] && spent[person] === 3 * person + items[1];
+    }
+    function validMail(s, level) {
+      if (s.letters === undefined) return !s.sorting && !s.verified;
+      return level < 6 && Array.isArray(s.letters) && s.letters.length === 3 &&
+        [0, 1, 2].every(i => s.letters.includes(i)) && typeof s.sorting === 'boolean' &&
+        (!s.verified || (s.verified === true && matchingLetters(level, s.letters)));
+    }
+    function switchPage() {
+      mutate(() => {
+        S.letters ??= [0, 1, 2];
+        S.sorting = !S.sorting;
+        U = {};
+      });
+    }
+    function checkMail() {
+      if (S.verified) return switchPage();
+      if (!matchingLetters(level, S.letters)) return flash('sortAgain');
+      mutate(() => {
+        S.verified = true;
+        U = {};
+      });
+    }
+    function selectGift(i) {
+      if (S.verified) return;
+      if (U.row === undefined || U.row === i) {
+        U.row = U.row === i ? undefined : i;
+        request();
+      } else {
+        mutate(() => {
+          [S.letters[i], S.letters[U.row]] = [S.letters[U.row], S.letters[i]];
+          U = {};
+        });
+      }
+    }
+    function renderLetters() {
+      fitText(240, 32, t('w' + level), 25, 426);
+      write(238, 79, 129, 53, t('replyAim'), 18);
+      write(397, 79, 143, 53, t('replyStock'), 18);
+      S.letters.forEach((item, i) => {
+        const y = 159 + 114 * i;
+        box(12, y - 50, 456, 100, 14, S.verified ? '#e7edcf' : '#fff8e9', '#ba9a71', 2);
+        choice(88, y, U.row === i, () => gift(routes[level][item], 0, 0, 0.88), 130, 88);
+        mark(238, y, i !== 2, 23);
+        mark(397, y, i !== 1, 23);
+        line('M316 ' + (y - 38) + 'v76', '#cdb68f', 2, [4, 7]);
+        if (S.verified) shine(154, y - 26);
+      });
+    }
     function who(idx = S.page) {
       if (!paired()) return level;
       return partner[episode()][S.flip ? 1 - idx : idx];
@@ -2396,6 +2454,7 @@
     }
     function draw() {
       if (desk && !paintOnly) return renderDesk();
+      if (S.sorting && !paintOnly) return renderLetters();
       const pair = paired(),
         r = route(),
         a = who(),
@@ -2823,7 +2882,9 @@
           else if (k === 'x') useTool(0);
           else if (k === 'v') useTool(1);
           else return false;
-        } else if (i >= 0 && i < 3) playAt(93 + i * 147, 405);
+        } else if (!paired() && k === 'x') switchPage();
+        else if (S.sorting && i >= 0 && i < 3) selectGift(i);
+        else if (i >= 0 && i < 3) playAt(93 + i * 147, 405);
         else if (paired() && k === 'r') useTool(0);
         else return false;
         return true;
@@ -2834,12 +2895,14 @@
             for (let i = 0; i < 6; i++)
               keyMark(109 + (i % 3) * 128, i < 3 ? 120 : 237, i + 1, desk.picks[i < 3 ? 0 : 1] === i % 3);
           }
+        } else if (S.sorting) {
+          for (let i = 0; i < 3; i++) keyMark(38, 136 + 114 * i, i + 1, U.row === i);
         } else {
           for (let i = 0; i < 3; i++) keyMark(50 + i * 147, 431, i + 1, S.picks[S.page] === i);
         }
       },
       draw,
-      go: () => (desk ? confirmDesk() : next()),
+      go: () => (desk ? confirmDesk() : S.sorting ? checkMail() : next()),
       branch: () => (desk ? closeDesk() : journal()),
       deskBar,
       immediate: () => !!desk,
@@ -2886,6 +2949,11 @@
       up(x, y, cancel) {
         if (desk || cancel || !U.press || dist(...U.press, x, y) > 34) return;
         delete U.press;
+        if (S.sorting) {
+          const row = round((y - 159) / 114);
+          if (row >= 0 && row < 3) selectGift(row);
+          return;
+        }
         if (y > 349) {
           const i = round((x - 93) / 147);
           if (i >= 0 && i <= 2) take(i);
@@ -2920,6 +2988,7 @@
       tip: () =>
         desk
           ? deskTip()
+          : S.sorting ? t(S.verified ? 'sorted' : 'sortTip')
           : t(
               route() === -1
                 ? 'choose'
@@ -2970,13 +3039,13 @@
                     }),
                 ],
               ]
-            : [],
+            : [[S.sorting ? 'toStory' : 'sortLetters', switchPage, !!S.verified]],
       button: () =>
-        desk ? (desk.done ? 'againPost' : 'toPost') : paired() && S.page === 0 ? 'nextMail' : 'send',
+        desk ? (desk.done ? 'againPost' : 'toPost') : S.sorting ? (S.verified ? 'toStory' : 'checkMail') : paired() && S.page === 0 ? 'nextMail' : 'send',
       feedback: () => (paired() ? t('r' + route(0)).replace('/', ' ') + ' ' + t('a' + episode()) : t('loop')),
       valid(s, i) {
         return (
-          Array.isArray(s.picks) &&
+          validMail(s, i) && Array.isArray(s.picks) &&
           s.picks.length === 2 &&
           s.picks.every(v => [-1, 0, 1, 2].includes(v)) &&
           (s.page === 0 || (i >= 6 && s.page === 1 && s.picks[0] >= 0))

@@ -3,15 +3,19 @@
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const mix = (a, b, t) => a + (b - a) * t;
   const ease = t => t * t * (3 - 2 * t);
-  const pads = ['mud', 'gate', 'spring'];
-  const unit = { mud: '+1', gate: '−1', spring: '+2' };
+  const pads = ['mud', 'gate', 'spring', 'tunnel'];
+  const unit = { mud: '+1', gate: '−1', spring: '+2', tunnel: '↓' };
   const tones = {
-    mud: ['#ffe0af','#8a522b'], gate: ['#ffd9c8','#a34a38'], spring: ['#ceeadc','#2d6957']
+    tunnel: ['#d8e6fa','#415c96'], mud: ['#ffe0af','#8a522b'], gate: ['#ffd9c8','#a34a38'], spring: ['#ceeadc','#2d6957']
   };
   function pad(c, kind, x, y, w) {
     c.save(); c.translate(x, y); c.scale(w/100, w/100);
     const { shape, line, oval, dot } = Sketch.brushes(c, '#7f593d');
-    if (kind === 'mud') {
+    if (kind === 'tunnel') {
+      shape('M-41 0 Q-38 -35 0 -36 Q39 -35 41 0Z','#94b7d9','#4b5d83',2);
+      shape('M-28 0 Q-25 -23 0 -25 Q26 -23 28 0Z','#49597e','#4b5d83',2);
+      line('M0 -19 L0 -4 M-8 -11 L0 -3 L8 -11','#fff5d6',3.5);
+    } else if (kind === 'mud') {
       shape('M-43 2 Q-49 -6 -34 -7 Q-28 -16 -12 -10 Q-6 -19 18 -10 Q31 -12 34 -6 Q48 -5 45 2 Q43 7 -2 5 Q-31 9 -43 2Z','#b67848');
       line('M-37 -2 Q-31 -7 -26 -4 M-16 0 Q-6 -4 4 -3 M19 -6 l8 2','#f8cd8d',2.5);
       oval(-23,-14,6,4,'#cf8d50'); dot(-25,-15,2,1,'#fff0af');
@@ -69,7 +73,7 @@
     c.fillText(cell,x,y+h*(kind?.36:.5));
     if(kind){
       c.font='bold '+clamp(font*.64,11,18)+'px "Segoe UI", sans-serif';
-      c.fillText(unit[kind],x,y+h*.72);
+      c.fillText(unit[kind],x,y+h*(kind==='tunnel'?.77:.72));
       pad(c,kind,x,y,Math.min(w*.9,92));
     }
     c.restore();
@@ -161,7 +165,7 @@
         let pose=z?'ride':'idle';
         if (moving) {
           const seat=move.pack.indexOf(id);
-          const height=seat+(move.before[move.dest]?.length??0);
+          const height=move.effect==='tunnel'?seat:seat+(move.before[move.dest]?.length??0);
           const midLevel=via&&move.effect==='gate'?height+.2:height;
           const t=ease(leap);
           let arc=Math.sin(leap*Math.PI);
@@ -179,6 +183,9 @@
           }
           stretch=1-.1*Math.sin(Math.PI*clamp(progress/.1))-.09*Math.sin(bounce*Math.PI);
           pose=seat>0?'ride':(leap>.24 && leap<.77||via&&bounce<.85)?'fly':'run';
+        } else if (active && move.effect==='tunnel' && x===move.dest) {
+          const rise=clamp(leap*2);
+          z=mix(start.z,z,ease(rise)); dy=-.18*Math.sin(Math.PI*rise);
         } else if (id===leader && done) pose='win';
         else if(aim===id) { dy=-.08; pose='fly'; }
         else if(!z&&time>0&&(time+id*1200)%4580<150) pose='blink';

@@ -44,6 +44,17 @@
       if (k==='o')A.draw(c,'mat',0,0,1,false,Math.sin(i)*.03);
       if (k==='~')A.draw(c,E.hollow(l,s,i)?'broken':'frost',0,0);
       if ('^>v<'.includes(k))A.draw(c,'butter'+'^>v<'.indexOf(k),0,0);
+      if (k==='!'){
+        c.save();
+        circle(0,0,39,'#dde5b9','#598055',3);
+        c.setLineDash([4,7]);
+        circle(0,0,32,null,'#6e9158',5);
+        c.restore();
+        for(let n=0;n<8;n++){
+          c.rotate(Math.PI/4);
+          stroke('M-6 -35L0 -44L6 -35','#50724b',4);
+        }
+      }
       if (k==='U')A.draw(c,'gate',0,0);
       if(E.fruitAt(l,s,i))A.draw(c,'berry',0,k==='U'?3:0,k==='U'?.86:1.13,false,k==='U'?0:.21);
       c.restore()

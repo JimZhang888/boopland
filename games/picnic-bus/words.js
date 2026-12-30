@@ -89,5 +89,64 @@
     const values=parts.join('|').split('|');
     catalog[lang]=Object.fromEntries(keys.map((key,i)=>[key,values[i]]));
   }
+  const toolText = {
+  "zh-CN": {
+    "priority": "每班可让前六位中的一组同伴提前上车一次。要有车在等，只接能坐下的。",
+    "boardTip": "点上方队列，可让一组提前上车"
+  },
+  "en": {
+    "priority": "Once per trip, let a group among the first six board early. Only riders with seats on waiting buses can go.",
+    "boardTip": "Tap the queue to board one group early"
+  },
+  "ja": {
+    "priority": "1便に1回、先頭6人の同じ仲間を先に乗せられます。待機中のバスの空席分まで。",
+    "boardTip": "上の列を押して一組を先に乗せる"
+  },
+  "ko": {
+    "priority": "운행마다 한 번, 앞 여섯 명 중 한 무리를 먼저 태워요. 대기 중인 버스의 빈자리 수만큼만 가능해요.",
+    "boardTip": "위 대기열에서 한 무리 먼저 태우기"
+  },
+  "fr": {
+    "priority": "Une fois par trajet, faites passer un groupe des six premiers. Il faut des places dans les bus à quai.",
+    "boardTip": "Touchez la file pour avancer un groupe"
+  },
+  "de": {
+    "priority": "Pro Fahrt darf eine Gruppe unter den ersten sechs vor. Nur freie Plätze in wartenden Bussen zählen.",
+    "boardTip": "Tippe auf die Schlange für einen Vortritt"
+  },
+  "es": {
+    "priority": "Una vez por viaje, adelanta un grupo entre los seis primeros. Solo caben los que tengan asiento en los buses en espera.",
+    "boardTip": "Toca la fila para adelantar a un grupo"
+  },
+  "pt-BR": {
+    "priority": "Uma vez por viagem, antecipe um grupo entre os seis primeiros. Só embarca quem tiver lugar nos ônibus parados.",
+    "boardTip": "Toque na fila e adiante um grupo"
+  },
+  "vi": {
+    "priority": "Mỗi chuyến được cho một nhóm trong sáu bạn đầu lên trước, tối đa theo số ghế trống trên xe đang đợi.",
+    "boardTip": "Chạm hàng chờ để một nhóm lên trước"
+  },
+  "tr": {
+    "priority": "Her seferde bir kez ilk altıdan bir grubu öne al. Yalnızca bekleyen otobüslerdeki boş koltuklar kadar.",
+    "boardTip": "Bir grubu öne almak için sıraya dokun"
+  },
+  "id": {
+    "priority": "Sekali per perjalanan, dahulukan satu grup dari enam terdepan. Hanya sebanyak kursi kosong di bus yang menunggu.",
+    "boardTip": "Ketuk antrean untuk mendahulukan satu grup"
+  },
+  "zh-TW": {
+    "priority": "每班可讓前六位中的一組同伴提前上車一次。要有車在等，只接能坐下的。",
+    "boardTip": "點上方隊列，可讓一組提前上車"
+  },
+  "ru": {
+    "priority": "Раз за рейс можно пропустить группу из первой шестёрки. Нужны свободные места в ожидающих автобусах.",
+    "boardTip": "Нажмите на очередь и пропустите группу"
+  },
+  "it": {
+    "priority": "Una volta a corsa puoi anticipare un gruppo tra i primi sei. Servono posti liberi sugli autobus in attesa.",
+    "boardTip": "Tocca la fila per anticipare un gruppo"
+  }
+};
+  for (const code of Object.keys(catalog)) Object.assign(catalog[code],toolText[code]);
   BooplandI18n.register('picnic-bus',catalog);
 })();

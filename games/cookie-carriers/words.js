@@ -3,6 +3,8 @@
   const words=Object.fromEntries(langs.map(l=>[l,{}]));
   // Each entry follows the site's language order above.
   const entries=`
+chapter7|刺丛莓|Briar berries|茂みの実|가시 열매|Ronces|Dornbeeren|Zarzas|Amoras|Dâu gai|Dikenli meyve|Beri duri|刺叢莓|Колючки|More
+hedge|绿刺丛不能落脚，让饼干转弯扫过它摘莓|No steps on thorns. Sweep the corner to pick berries.|緑の茂みは踏めない。角をかすめて実を取ろう|초록 가시는 밟지 말고 회전 모서리로 쓸어 따요|Évite les ronces. Balaie le coin pour cueillir la baie|Nicht auf Dornen treten. Mit der Ecke die Beere streifen|No pises las zarzas. Roza la esquina para recoger|Não pise nos espinhos. Passe pelo canto para colher|Đừng giẫm bụi gai. Quét qua góc để hái dâu|Dikene basma. Dönerken köşeyi süpürüp meyveyi al|Jangan injak duri. Sapu sudut saat berputar|綠刺叢不能落腳，讓餅乾轉彎掃過它摘莓|Не наступай на шипы. Задень угол при повороте|Non calpestare i rovi. Sfiora l’angolo per raccogliere
 title|蚂蚁搬饼干|Cookie Carriers|アリのクッキー運び|개미의 쿠키 배달|Fourmis gourmandes|Keksameisen|Hormigas y galletas|Formigas e biscoitos|Kiến tha bánh|Kurabiye taşıyan karıncalar|Semut Angkut Biskuit|螞蟻搬餅乾|Муравьи и печенье|Formiche e biscotti
 help|怎么玩|How to play|遊び方|게임 방법|Règles|Spielregeln|Cómo jugar|Como jogar|Cách chơi|Nasıl oynanır|Cara bermain|怎麼玩|Как играть|Come si gioca
 pause|暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausa|Tạm dừng|Duraklat|Jeda|暫停|Пауза|Pausa
@@ -31,7 +33,7 @@ page|第 {n} 章|Chapter {n}|第 {n} 章|제{n}장|Chapitre {n}|Kapitel {n}|Cap�
 prevPage|上一章|Previous chapter|前の章|이전 장|Chapitre précédent|Vorheriges Kapitel|Capítulo anterior|Capítulo anterior|Chương trước|Önceki bölüm|Bab sebelumnya|上一章|Предыдущая глава|Capitolo precedente
 nextPage|下一章|Next chapter|次の章|다음 장|Chapitre suivant|Nächstes Kapitel|Capítulo siguiente|Próximo capítulo|Chương tiếp theo|Sonraki bölüm|Bab berikutnya|下一章|Следующая глава|Capitolo successivo
 stage|第 {n} 关|Level {n}|ステージ {n}|{n}단계|Niveau {n}|Level {n}|Nivel {n}|Fase {n}|Màn {n}|Bölüm {n}|Level {n}|第 {n} 關|Уровень {n}|Livello {n}
-record|已送达 {n} / 56 · 印章 {p}|Delivered {n} / 56 · Stamps {p}|配達 {n} / 56・スタンプ {p}|배달 {n} / 56 · 도장 {p}|Livrés {n} / 56 · Tampons {p}|Geliefert {n} / 56 · Stempel {p}|Entregas {n} / 56 · Sellos {p}|Entregas {n} / 56 · Selos {p}|Đã giao {n}/56 · Dấu {p}|Teslimat {n}/56 · Damga {p}|Terkirim {n}/56 · Cap {p}|已送達 {n} / 56 · 印章 {p}|Доставлено {n}/56 · Печатей {p}|Consegne {n}/56 · Timbri {p}
+record|已送达 {n} / 64 · 印章 {p}|Delivered {n} / 64 · Stamps {p}|配達 {n} / 64・スタンプ {p}|배달 {n} / 64 · 도장 {p}|Livrés {n} / 64 · Tampons {p}|Geliefert {n} / 64 · Stempel {p}|Entregas {n} / 64 · Sellos {p}|Entregas {n} / 64 · Selos {p}|Đã giao {n}/56 · Dấu {p}|Teslimat {n}/56 · Damga {p}|Terkirim {n}/56 · Cap {p}|已送達 {n} / 64 · 印章 {p}|Доставлено {n}/56 · Печатей {p}|Consegne {n}/56 · Timbri {p}
 chapter0|一起抬|Teamwork|力を合わせて|함께 들어요|En équipe|Teamarbeit|En equipo|Em equipe|Cùng khiêng bánh|Birlikte taşı|Angkat bersama|一起抬|Несём вместе|Insieme
 chapter1|换班啦|Taking turns|交代ごっこ|교대로|À tour de rôle|Abwechselnd|Por turnos|Revezamento|Đổi phiên|Sıra değişimi|Ganti giliran|換班啦|Меняемся|Cambio turno
 chapter2|草莓野餐|Berry picnic|いちごのピクニック|딸기 소풍|Pique-nique|Erdbeerzeit|Merienda de fresas|Piquenique|Dã ngoại dâu tây|Çilek pikniği|Piknik stroberi|草莓野餐|Пикник с клубникой|Picnic di fragole

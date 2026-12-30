@@ -38,7 +38,7 @@
     if(state!=='play')return;
     const {id,timed,x,y,level,portion,age,score,chain,chainTime,streak,boost}=g;
     save(storeKey,{id,timed,x,y,level,portion,age,score,chain,chainTime,streak,boost,
-      zones:g.zones,objects:g.objects.map(o=>o.gone?null:o.v?[o.x,o.v]:1)},true);
+      anchor:g.anchor,cool:g.cool,zones:g.zones,objects:g.objects.map(o=>o.gone?null:o.v?[o.x,o.v]:1)},true);
   }
   function resumeSaved(){
     const d=read(storeKey,true);
@@ -63,6 +63,12 @@
     for(const prop of ['x','y','age','score','level','portion','chain','streak','chainTime','boost'])m[prop]=d[prop];
     if(m.timed&&Array.isArray(d.zones)&&d.zones.length===4&&
        d.zones.every(n=>index(n,City.zoneGoal[d.id]))&&d.zones.reduce((a,b)=>a+b,0)<=m.count)m.zones=d.zones;
+    if(num(d.cool,5))m.cool=d.cool;
+    if(!m.cool&&num(d.anchor?.left,6)&&d.anchor.left>0&&
+        Number.isFinite(d.anchor.x)&&d.anchor.x>=m.left&&d.anchor.x<=m.right&&
+        Number.isFinite(d.anchor.y)&&d.anchor.y>=m.top&&d.anchor.y<=m.bottom){
+      m.anchor={x:d.anchor.x,y:d.anchor.y,left:d.anchor.left};
+    }
     const r=City.radii;m.r=r[m.level]+(m.level<6?(r[m.level+1]-r[m.level])*m.portion:0);
     return m;
   }
@@ -90,6 +96,11 @@
     return g.timed?t('towers',{n:g.clocks,m:g.map.towers.length}):t('all',{n:g.count,m:g.objects.length});
   }
   function hud(){
+    const ring=$('#portal');
+    ring.hidden=state!=='play';ring.disabled=!!(dialog||g.cool);
+    ring.setAttribute('aria-pressed',String(!!g.anchor));
+    const seconds=Math.ceil(g.anchor?.left||g.cool);
+    txt('#portal',t(g.anchor?'recall':'anchor')+(seconds?' '+seconds:''));
     txt('#score',g.score);
     txt('#timer',time(g.timed?Math.max(0,Math.ceil(g.map.limit-g.age)):g.age));
     $('#timer').classList.toggle('low',g.timed&&g.map.limit-g.age<=10);
@@ -163,7 +174,7 @@
     const k=key(g.id,g.timed),best=scores[k];
     if(page==='help'){
       body.className='rules';
-      for(const [i,l] of [[0,'control'],[7,'grow'],[3,'power'],[15,g.timed?'hunt':'clean']]){
+      for(const [i,l] of [[0,'control'],[7,'grow'],[3,'power'],[0,'anchorHelp'],[15,g.timed?'hunt':'clean']]){
         const row=el(body,'div','rule');row.append(icon(i));el(row,'span','',t(l));
       }
       if(g.timed)el(body,'div','note',t('zoneHelp',{n:City.zoneGoal[g.id]}));
@@ -227,6 +238,13 @@
       state='play';dirty=true;previous=0;hud();loop();
     }
   }
+  function markRoad(){
+    if(dialog||state!=='play')return;
+    const action=City.portal(g);
+    if(!action)return;
+    if(action==='recall'){cancelInput();art.reset(g);}
+    art.announce(action);dirty=true;hud();checkpoint();loop();
+  }
   function point(e){
     const box=street.getBoundingClientRect();
     return art.vector(e.clientX-box.left,e.clientY-box.top);
@@ -259,6 +277,7 @@
       if(dialog)close();else if(state==='play')open('pause');return;
     }
     if(dialog||!['ready','play'].includes(state))return;
+    if(e.code==='KeyR'&&!e.repeat){markRoad();return;}
     if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD'].includes(e.code))return;
     e.preventDefault();begin();goal=null;keys.add(e.code);
   });
@@ -314,6 +333,7 @@
     await art.ready;
     const m=resumeSaved();
     start(m?.id??(index(prefs?.id,2)?prefs.id:0),m?.timed??(prefs?.timed!==false),m);
+    $('#portal').onclick=markRoad;
     $('#pause').onclick=()=>open('pause');
     $('#help').onclick=()=>open('help');
     $('#maps').onclick=()=>open('maps');

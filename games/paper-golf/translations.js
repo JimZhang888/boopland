@@ -491,5 +491,15 @@
     }
   };
   for(const dictionary of Object.values(messages))for(const [array,prefix] of [['levels','level'],['tips','tip'],['chapters','chapter'],['scenes','scene']]){dictionary[array].forEach((text,i)=>dictionary[prefix+(i+1)]=text);delete dictionary[array];}
+  const extrache = {
+    check: "倒旋|Check|逆回転|백스핀|Rétro|Drall|Freno|Freio|Hãm|Fren|Rem|倒旋|Тормоз|Frena",
+    brake: "倒旋！绿圈越满，落地刹得越稳。|Backspin! A fuller ring brakes harder on landing.|逆回転！緑の輪が長いほど着地で止まる。|백스핀! 초록 고리가 길수록 착지 때 강하게 멈춰요.|Effet rétro ! Cercle plein, freinage fort au sol.|Rückdrall! Je voller der Ring, desto stärker die Bremse.|¡Efecto! Con el aro lleno frena más al caer.|Efeito! Quanto mais cheio o aro, mais forte o freio.|Xoáy ngược! Vòng càng đầy, hãm càng mạnh khi chạm đất.|Ters falso! Halka doluyken yerde daha çok yavaşlar.|Putaran balik! Lingkaran penuh mengerem lebih kuat.|倒旋！綠圈越滿，落地煞得越穩。|Вращение! Полное кольцо сильнее тормозит при посадке.|Effetto! Anello pieno, frenata forte a terra.",
+    bite: "每杆可在空中点一次画面或按空格施加倒旋。越接近落地越有力，沙地削弱效果，弹垫清除倒旋。|Tap or press Space once in flight for backspin. Later is stronger. Sand weakens it and springs remove it.|空中で１回タップかスペースで逆回転。着地直前が強く、砂で弱まり、ばねで消える。|공중에서 한 번 터치하거나 스페이스로 백스핀. 착지 직전이 강해요. 모래에서 약해지고 발판에서 사라져요.|Touche ou Espace une fois en vol pour l’effet rétro. Plus tard, plus fort. Le sable l’atténue, le ressort l’annule.|In der Luft einmal tippen oder Leertaste für Rückdrall. Später wirkt stärker. Sand schwächt, Federn löschen ihn.|Toca o pulsa espacio una vez en vuelo. Cuanto más tarde, más frena. La arena debilita el efecto y el resorte lo anula.|Toque ou aperte espaço uma vez no voo. Mais tarde freia mais. A areia reduz o efeito e a mola o anula.|Chạm hoặc ấn phím cách một lần khi bay để xoáy ngược. Càng muộn càng mạnh. Cát giảm lực, lò xo xóa xoáy.|Havada bir kez dokun veya boşluk tuşuna bas. Geç fren daha güçlü. Kum zayıflatır, yay iptal eder.|Ketuk atau tekan spasi sekali saat terbang. Makin lambat makin kuat. Pasir melemahkan, pegas menghapus efeknya.|每桿可在空中點一次畫面或按空格施加倒旋。越接近落地越有力，沙地削弱效果，彈墊清除倒旋。|В полёте коснись поля или нажми пробел один раз. Чем позже, тем сильнее. Песок ослабляет, пружина снимает эффект.|Tocca o premi spazio una volta in volo. Più tardi frena di più. La sabbia riduce l’effetto e la molla lo annulla.",
+  };
+  for(const [key,line] of Object.entries(extrache)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{messages[lang][key]=values[i]});
+  }
+  for(const line of Object.values(messages))line.help2+=' '+line.bite;
   BooplandI18n.register('paperGolf',messages);
 })();

@@ -85,7 +85,11 @@ test('fourteen complete dictionaries, valid relative resources, and one lobby en
   let dictionary;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), { BooplandI18n: { register(scope, messages) { dictionary = messages; } } });
   assert.equal(Object.keys(dictionary).length, 14);
-  for (const values of Object.values(dictionary)) { assert.equal(Object.keys(values).length, 106); assert.ok(Object.values(values).every(v => typeof v === 'string' && v.length > 0)); }
+  for (const values of Object.values(dictionary)) {
+    const { inner, outer, orbitHelp, ...original } = values;
+    assert.equal(Object.keys(original).length, 106);
+    assert.ok([inner, outer, orbitHelp, ...Object.values(original)].every(v => typeof v === 'string' && v.length > 0));
+  }
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, match[1].split('?')[0])), match[1]);
   const sandbox = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../gamelist.js'), 'utf8'), sandbox);

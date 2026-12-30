@@ -72,4 +72,5 @@ section{position:relative;text-align:center;padding:20px;max-height:100%;width:m
 }
 /* Keep the active touch on the button when the launch label changes. */
 #launch *{pointer-events:none}
+#launch{touch-action:none;user-select:none;-webkit-touch-callout:none}
 :root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

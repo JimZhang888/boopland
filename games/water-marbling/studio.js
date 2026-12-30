@@ -11,10 +11,11 @@
   const clamp=(v,max)=>Math.max(0,Math.min(v,max));
   const clone=obj=>JSON.parse(JSON.stringify(obj));
   const storage=()=>window.BooplandFeed?.storage??window.BooplandStorage??localStorage;
-  const validAction=a=>a && range(a.s,3)&&range(a.b,6)&&range(a.c,5)&&range(a.m,3)
+  const validWeave=a=>a.counter===undefined||(a.m===1&&a.counter===true);
+  const validAction=a=>a && validWeave(a) && range(a.s,3)&&range(a.b,6)&&range(a.c,5)&&range(a.m,3)
      && (a.d===1||a.d===-1)&&Array.isArray(a.p)&&a.p.length%2===0
      && a.p.length>=2&&a.p.length<=2*M.STEPS&&a.p.every((v,i)=>Number.isFinite(v)&&v>=0&&v<=(i%2?H:W));
-  const valid=w=>w && range(w.id,M.blank+1)&&range(w.b,6)&&range(w.c,5)&&range(w.s,3)&&range(w.m,3)
+  const valid=w=>w && validWeave(w) && range(w.id,M.blank+1)&&range(w.b,6)&&range(w.c,5)&&range(w.s,3)&&range(w.m,3)
      && Array.isArray(w.acts)&&w.acts.length<=M.LIMIT&&w.acts.every(validAction)&&range(w.pos,w.acts.length+1);
   function fresh(id){
     return {id,b:M.starters[id],c:[2,0,1,2,0,2,1,0,0][id],s:1,m:0,pos:0,acts:[]};
@@ -232,15 +233,18 @@
     $('hint').textContent=stage<0?t('tip0'):stage===2?t('ready'):t('q'+w.id+stage);
     $('order').title=t('new');
   }
+  const tip=i=>t(i===1?(w.counter?'reverseTip':'rakeTip'):'tip'+i);
   function sync(save=true){
     clearTimeout(tipTime);
     orderHint();
-    $('tip').textContent=t('tip'+w.m);
+    $('tip').textContent=tip(w.m);
+    $('tool1').querySelector('span').textContent=t(w.counter?'reverse':'feather');
+    $('tool1').classList.toggle('counter',!!w.counter);
     $('undo').disabled=!w.pos;$('redo').disabled=w.pos>=w.acts.length;
     $('print').disabled=w.id===M.blank&&!w.pos;
     const selected=M.palettes[w.b][w.c];
     document.documentElement.style.setProperty('--tone',selected);
-    buttons.forEach((b,i)=>{truth(b,i===w.m);label(b,t('tip'+i))});
+    buttons.forEach((b,i)=>{truth(b,i===w.m);label(b,tip(i))});
     $('size').querySelector('span').textContent=t(ui.sizes[w.s]);
     $('size').querySelector('circle').setAttribute('r',[5,9,14][w.s]);
     label($('size'),t('size')+' · '+t(ui.sizes[w.s]));
@@ -254,16 +258,18 @@
     if(!$('cursor').hidden) showCursor();
     if(save)persist();else saveLabel();
   }
-  const choose=(i)=>{if(gesture)return;w.c=i;w.m=0;sync()};
+  const choose=(i)=>{if(gesture)return;w.c=i;w.m=0;delete w.counter;sync()};
   for(let i=0;i<5;i++){
     const b=button('',()=>choose(i),'','color'+i);
     b.dataset.color=i;b.append(icon('pot','well'),icon('tick','tick'));$('inks').append(b);
   }
   function mode(m){
     if(gesture)return;
+    if(m===1&&w.m===1&&!w.counter)w.counter=true;
+    else delete w.counter;
     w.m=m;sync();
     if(getComputedStyle($('tip')).display==='none'){
-      $('hint').textContent=t('tip'+m);
+      $('hint').textContent=tip(m);
       tipTime=setTimeout(orderHint,2200);
     }
   }
@@ -292,7 +298,7 @@
   }
   function room(){if(w.pos<M.LIMIT)return true;notify('full');return false}
   function action(x,y){
-    return {m:w.m,c:w.c,b:w.b,s:w.s,d:1,p:[x,y]};
+    return {m:w.m,c:w.c,b:w.b,s:w.s,d:1,p:[x,y],...(w.counter?{counter:true}:{})};
   }
   function tap(x,y){
     if(!room())return;
@@ -437,7 +443,7 @@
   }
   function help(){
     const cap=elem('div','caption',t('how'));cap.prepend(icon('otter'));panel.append(cap);
-    for(const k of ['tip0','tip1','tip2','about','keyboard'])paragraph(k);
+    for(const k of ['tip0','rakeTip','reverseTip','tip2','about','keyboard'])paragraph(k);
     row(button('close',close,'solid'));
   }
   function proofs(){
@@ -458,7 +464,7 @@
   function schemes(){
     const div=elem('div','grid');
     M.palettes.forEach((colors,i)=>{
-      const b=button('',()=>{w.b=i;w.m=0;close();sync()},'cell scheme','palette'+i);
+      const b=button('',()=>{w.b=i;w.m=0;delete w.counter;close();sync()},'cell scheme','palette'+i);
       truth(b,i===w.b);
       for(const c of colors.slice(0,5)){const s=elem('i');s.style.background=c;b.append(s)}
       b.append(elem('span','',t('palette'+i)));div.append(b);

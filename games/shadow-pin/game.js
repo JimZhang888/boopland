@@ -1328,6 +1328,20 @@ function options(l, s) {
   }
   return a;
 }
+// Resolve every quarter independently, including stars and the final flag.
+function sweep(l, state, radians) {
+  const action = radians > 0 ? 'cw' : 'ccw';
+  const count = Math.min(3, Math.round(Math.abs(radians) * 2 / Math.PI));
+  const turns = [];
+  let s = state;
+  for (let i = 0; i < count && s.lock && !done(l, s); i++) {
+    const next = options(l, s)[action];
+    if (!next) break;
+    turns.push({ from: s, next, action });
+    s = next;
+  }
+  return turns;
+}
 const hasVariant = l => l.sky === true;
 
 const K = '#725239',
@@ -1873,6 +1887,28 @@ function motion(e, before, k, x, y) {
   });
   e.animate(frames, { duration: 280, easing: 'ease-out' });
   return true;
+}
+function beginOrbit(p) {
+  if (!S.lock || done(L,S)) return null;
+  const {pt,u} = fit(L), [x,y] = pt(shaft(L,S)), [a,b] = pt(S.p);
+  if (Math.hypot(p.x-a,p.y-b) > u*.58) return null;
+  return { state:S, x,y,u, previous:Math.atan2(b-y,a-x), radians:0, turns:[] };
+}
+function orbit(p, o) {
+  if (o.state!==S || Math.hypot(p.x-o.x,p.y-o.y)<o.u*.42) return;
+  const angle=Math.atan2(p.y-o.y,p.x-o.x), delta=angle-o.previous;
+  o.radians+=Math.atan2(Math.sin(delta),Math.cos(delta));
+  o.previous=angle;
+  if (Math.abs(o.radians)>Math.PI/4) o.traced=true;
+  if (!o.traced) return;
+  o.turns=sweep(L,S,o.radians);
+  board.querySelector('[data-ghost]')?.remove();
+  const art=o.turns.map(({from,next},i)=>{
+    const [x,y]=fit(L).pt(next.p);
+    return arc(L,from,next,true) + dot(x,y,Math.min(17,o.u*.27),M,W,2) +
+      label(x,y,i+1,Math.min(19,o.u*.35),W);
+  }).join('');
+  board.insertAdjacentHTML('beforeend',group(0,0,art,1,0,'data-ghost pointer-events="none"'));
 }
 function gesture(dx, dy, p) {
   if (!S.lock) return direction(dx, dy);
@@ -2561,18 +2597,21 @@ board.onpointerdown = e => {
     a: e.target.closest('[data-a]')?.dataset.a,
     id: e.pointerId,
   };
+  drag.orbit = beginOrbit(drag.p);
   board.setPointerCapture(e.pointerId);
 };
 function endDrag() {
   board.querySelector('[data-ghost]')?.remove();
   drag = null;
 }
-board.onpointercancel = endDrag;
+board.onpointercancel = board.onlostpointercapture = endDrag;
+window.addEventListener('blur',endDrag);
 board.onpointermove = e => {
   if (!drag || drag.id !== e.pointerId) return;
   const b = point(e),
     dx = b.x - drag.p.x,
     dy = b.y - drag.p.y;
+  if (drag.orbit) return orbit(b,drag.orbit);
   if (typeof dragGhost === 'function' && Math.hypot(dx, dy) > 16) {
     board.querySelector('[data-ghost]')?.remove();
     board.insertAdjacentHTML('beforeend', dragGhost(b, drag));
@@ -2597,7 +2636,13 @@ board.onpointerup = e => {
     b = point(e),
     dx = b.x - p.x,
     dy = b.y - p.y;
+  const o = drag.orbit;
+  if (o) orbit(b,o);
   endDrag();
+  if (o?.traced) {
+    if (o.state === S) for (const turn of o.turns) act(turn.action);
+    return;
+  }
   if (Math.hypot(dx, dy) > 24) {
     const k =
       typeof gesture === 'function'

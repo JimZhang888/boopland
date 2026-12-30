@@ -892,7 +892,13 @@
       sold = [],
       maps = [],
       warn = 0;
-    function trans(p, d, m) {
+    const directions = [0, 1, -1];
+    function trans(p, d, m, borrow = false) {
+      if (borrow) {
+        const bit = 1 << directions.indexOf(d);
+        if (p.borrowed || !(m & bit)) return null;
+        m ^= bit;
+      }
       let x = p.x,
         y = p.y;
       if (d === 0) {
@@ -905,17 +911,17 @@
         while (!area.floor[y][x]) y--;
       }
       if (area.trap?.x === x && area.trap.y === y) y = 0;
-      return { x, y, gold: p.gold || (x === area.gem.x && y === area.gem.y) };
+      return { x, y, borrowed: borrow || !!p.borrowed, gold: p.gold || (x === area.gem.x && y === area.gem.y) };
     }
     function reached(p) {
       return p.x === area.end && p.y === rows - 1;
     }
-    function check(m, from = { x: 0, y: 0, gold: false }) {
+    function check(m, from = { x: 0, y: 0, gold: false }, allowLoan = false) {
       let seen = new Set(),
         q = [from],
         ok = 0;
       for (let p of q) {
-        let k = p.x + 7 * p.y + (p.gold ? 50 : 0);
+        let k = p.x + 7 * p.y + (p.gold ? 50 : 0) + (p.borrowed ? 100 : 0);
         if (seen.has(k)) continue;
         seen.add(k);
         if (reached(p)) {
@@ -925,6 +931,10 @@
         for (let d of [-1, 0, 1]) {
           let v = trans(p, d, m);
           if (v) q.push(v);
+          if (allowLoan) {
+            const loan = trans(p,d,m,true);
+            if (loan) q.push(loan);
+          }
         }
       }
       return ok;
@@ -977,12 +987,12 @@
       }
     }
     function preview(m, p) {
-      let best = check(m, p),
+      let best = check(m, p, true),
         slot = null;
       if (!bridge)
         for (let s of area.slots) {
           area.floor[s.y][s.x] = true;
-          let k = check(m, p);
+          let k = check(m, p, true);
           area.floor[s.y][s.x] = false;
           if (k > best) {
             slot = s;
@@ -1016,9 +1026,9 @@
       shop = false;
       spark(X(0), Y(0) - 23);
     }
-    function step(d) {
+    function step(d, borrow = false) {
       if (shop || ani) return;
-      let v = trans(loc, d, mask);
+      let v = trans(loc, d, mask, borrow);
       if (!v) {
         warn = now + 0.7;
         return;
@@ -1114,6 +1124,21 @@
           txt(x + (w - 8) / 2, 493, t(bought ? 'buy' : ['climb', 'dash', 'leap'][i]), 22, ink, w - 15);
         }
       } else {
+        if (mask && !loc.borrowed && !ani) {
+          for (const [i,d] of directions.entries()) {
+            if (!(mask & (1 << i))) continue;
+            const x = quest ? 78 + 152*i : 118 + 221*i;
+            const w = quest ? 144 : 212;
+            const can = trans(loc,d,mask,true);
+            if (can) {
+              const px = X(can.x), py = Y(can.y)-24;
+              dash(() => oval(px, py, 25, 25, '#fff4b04d', '#ad661e', 3));
+              txt(px,py,['A','D','L'][i],21,'#8f501d');
+            }
+            box(x-w/2,434,w,85,13,can ? '#ffe6a4' : '#eee6d3',can ? '#b87428' : soft,2.6);
+            txt(x,quest ? 446 : 453, ['A','D','L'][i] + ' · ' + (can ? '×1' : '–'),17,ink);
+          }
+        }
         if (quest) {
           for (let i = 0; i < 3; i++) {
             let x = 78 + 152 * i;
@@ -1155,6 +1180,8 @@
           ? 'shop'
           : !ani && !preview(mask, loc).best
             ? 'stuck'
+            : mask && !loc.borrowed && directions.some(d=>trans(loc,d,mask,true))
+              ? 'loan'
             : builder && !bridge
               ? 'prime2'
               : mask & 4
@@ -1171,6 +1198,11 @@
         if (y >= 411) trade(quest ? clamp(Math.floor((x - 2) / 151), 0, 2) : x >= 230 ? 1 : 0);
         return;
       }
+      if (y > 430 && mask && !loc.borrowed) {
+        const d = directions[quest ? clamp(Math.floor((x - 2) / 151),0,2) : x >= 230 ? 1 : 0];
+        step(d, true);
+        return;
+      }
       if (y > 430 || y < 52) return;
       if (builder && !bridge && !ani) {
         let s = area.slots.find((v) => Math.abs(x - X(v.x)) < 33 && Math.abs(y - Y(v.y) - 10) < 23);
@@ -1185,8 +1217,15 @@
       }
       for (let d of [-1, 0, 1]) {
         let v = trans(loc, d, mask);
-        if (v && dist(x, y, X(v.x), Y(v.y) - 23) < 37) {
+        if (v && dist(x, y, X(v.x), Y(v.y) - 23) < (mask && !loc.borrowed ? 32 : 37)) {
           step(d);
+          return;
+        }
+      }
+      for (const d of directions) {
+        const v = trans(loc,d,mask,true);
+        if (v && dist(x,y,X(v.x),Y(v.y)-24) < 32) {
+          step(d,true);
           return;
         }
       }
@@ -1200,7 +1239,7 @@
             seen = new Set(),
             sol;
           for (let [p, way] of q) {
-            let tag = p.x + 7 * p.y + (p.gold ? 50 : 0);
+            let tag = p.x + 7 * p.y + (p.gold ? 50 : 0) + (p.borrowed ? 100 : 0);
             if (seen.has(tag)) continue;
             seen.add(tag);
             if (reached(p)) {
@@ -1208,9 +1247,11 @@
               if (p.gold) break;
               continue;
             }
-            for (let d of [-1, 1]) {
+            for (let d of directions) {
               let a = trans(p, d, mask);
               if (a) q.push([a, way.concat(a)]);
+              const loan = trans(p, d, mask, true);
+              if (loan) q.push([loan, way.concat(loan)]);
             }
           }
           if (sol?.length) {
@@ -1243,13 +1284,21 @@
       draw,
       down,
       update,
+      advice: true,
       actions: ['jump', 'undo'],
       action,
       key(code, h) {
         if (!h) return;
+        const index = ['KeyA','KeyD','KeyL'].indexOf(code);
+        if (index >= 0) {
+          if (shop) trade(index);
+          else step(directions[index], true);
+          return;
+        }
         if (code === 'ArrowLeft') step(-1);
         else if (code === 'ArrowRight') step(1);
         else if (code === 'ArrowUp') step(0);
+        else if (code === 'ArrowDown') action(1,true);
         else if (code === 'Space') action(0, h);
       },
       threeStars: () => t('threeStars'),

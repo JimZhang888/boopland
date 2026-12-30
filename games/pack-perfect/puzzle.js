@@ -146,6 +146,34 @@ const Packing = (() => {
     });
   }
 
+  // Lift the selected item and every item it supports, including bridges
+  // spanning two bases. Reinsert the group without shearing it or leaving
+  // air pockets. Independent items stay exactly where they were.
+  function shift(L,list,id,dx=0,dy=0,spin=false){
+    const base=list.find(p=>p.id===id);
+    if(!base||!Number.isInteger(dx)||!Number.isInteger(dy))return null;
+    const {map}=board(L,list),layer=L.w*L.d;
+    const stack=[],rest=[],moving=new Set([id]);
+    for(const p of list){
+      const shape=L.items[p.id].shapes[p.r];
+      if(shape.foot.some(([x,y,z])=>moving.has(map[p.x+x+(p.y+y)*L.w+(p.z+z-1)*layer])))moving.add(p.id);
+      (moving.has(p.id)?stack:rest).push(p);
+    }
+    const minX=Math.min(...stack.map(p=>p.x)),minY=Math.min(...stack.map(p=>p.y));
+    const maxY=Math.max(...stack.map(p=>p.y+L.items[p.id].shapes[p.r].d));
+    let lift;
+    for(const p of stack){
+      const x=dx+(spin?minX+maxY-p.y-L.items[p.id].shapes[p.r].d:p.x);
+      const y=dy+(spin?minY+p.x-minX:p.y);
+      const result=drop(L,board(L,rest),p.id,spin?rotate(p.r,'z'):p.r,x,y);
+      if(result.error)return null;
+      lift??=result.z-p.z;
+      if(result.z-p.z!==lift)return null;
+      rest.push(clean(result));
+    }
+    return rest;
+  }
+
   // Exact cover over cells and piece identities. Vertical insertion is checked
   // separately: some complete tilings cannot be assembled from the top.
   const cache=new Map();
@@ -230,6 +258,6 @@ const Packing = (() => {
     }
     return find();
   }
-  return {levels,firstMaster,rotations,unit,transform,mul,rotate,turn,drop,board,valid,blocked,solve,clean};
+  return {levels,firstMaster,rotations,unit,transform,mul,rotate,turn,drop,board,valid,blocked,shift,solve,clean};
 })();
 if(typeof module!=='undefined') module.exports=Packing;

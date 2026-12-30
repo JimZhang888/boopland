@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  const {bits,levels,challenge,history,witness,hint} = Burrows;
+  const levels = Burrows.levels.concat(Burrows.patrol);
+  const {bits,challenge,history,witness,hint} = Burrows;
   const $ = id => document.getElementById(id);
   const t = (key,values) => BooplandI18n.t('burrows.'+key,values);
   const icon = key => '<svg aria-hidden="true"><use href="#'+key+'"/></svg>';
@@ -182,10 +183,11 @@
   // A paw moves along each legal escape when only a few routes remain.
   // Keep the full belief set visible, including returns to the checked den.
   function showPrints(old, checked) {
-    const row=g.moves[(chain().length-1)%g.moves.length];
+    const row=Burrows.exitsFor(g,chain().length-1,checked);
     const paths=$('centerlines').children, moves=[];
     for (const a of bits(old & ~(1<<checked))) {
       for (const b of bits(row[a])) {
+        if (a===b) continue;
         const edge=g.edges.findIndex(e=>e.a===a && e.b===b || e.a===b && e.b===a);
         moves.push({path:paths[edge],reverse:g.edges[edge].a!==a});
       }
@@ -354,7 +356,7 @@
       if (!inSeries && complete()===levels.length) line=t('finishAll');
     } else if (mode === 'lost') {
       title=t('lost');
-      line=t('walk',{a:chain()[pos]+1,b:escape[pos]+1,c:escape[pos+1]+1});
+      line=t(escape[pos]===escape[pos+1]?'stay':'walk',{a:chain()[pos]+1,b:escape[pos]+1,c:escape[pos+1]+1});
     } else if (advice) {
       const k=advice.next+1;
       if (advice.at<n) {
@@ -370,10 +372,10 @@
       line=t('last',{k:bits(mask)[0]+1});
     } else if (n) {
       title=t('miss',{k:last});
-      line=t(g.gates?'fenced':g.arrows?'direction':n===1?'again':'possible');
+      line=t(g.seal?'patrol':g.gates?'fenced':g.arrows?'direction':n===1?'again':'possible');
     } else {
       title=t('start');
-      line=t(g.gates?'gateIntro':g.arrows?'arrowIntro':'intro',{n:g.cap});
+      line=t(g.seal?'patrol':g.gates?'gateIntro':g.arrows?'arrowIntro':'intro',{n:g.cap});
     }
     $('headline').textContent=title;
     $('message').textContent=line;
@@ -400,6 +402,7 @@
       btn.disabled=mode!=='play';
       btn.classList.toggle('off',!on&&!found);
       btn.classList.toggle('closed',closed);
+      btn.classList.toggle('seal',!!g.seal && !won && k===chain()[lost?turn:turn-1]);
       btn.classList.toggle('advice',advice?.at===n && advice.next===k);
       btn.classList.toggle('found',found);
       btn.classList.toggle('checked',lost&&k===chain()[pos]);
@@ -442,13 +445,13 @@
     $('sheetTitle').textContent=t(panel==='help'?'help':'levels');
     if (panel==='help') {
       $('content').innerHTML='<img class="helpArt" src="dash.webp" alt="">'+
-        ['aim','rules','special','tips'].map(s=>'<h3>'+t(s)+'</h3><p>'+t(s+'Text')+'</p>').join('')+
+        ['aim','rules','special','patrolRule','tips'].map(s=>'<h3>'+t(s)+'</h3><p>'+t(s==='patrolRule'?'patrol':s+'Text')+'</p>').join('')+
         '<button class="start">'+t('ok')+'</button>';
       $('content').querySelector('.start').onclick=()=>$('sheet').close();
     } else {
       const live = series && !(series.round===2 && series.data.grade);
       $('content').innerHTML='<div class="countline"><b>'+t('done',{n:complete()})+'</b><span>'+t('solo',{n:rounds.filter(r=>r.grade===2).length})+'</span></div>'+
-        Array.from({length:5},(_,j)=>'<h3>'+t('group'+j)+'</h3><div class="group">'+
+        Array.from({length:levels.length/4},(_,j)=>'<h3>'+t('group'+j)+'</h3><div class="group">'+
           rounds.slice(j*4,j*4+4).map((r,i)=>{
             const idx=j*4+i;
             const label=t('level',{n:number(idx)})+(r.grade?' · '+t('cleared'):'');

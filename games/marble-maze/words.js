@@ -62,5 +62,64 @@
  };
  const catalog={};
  for(const [code,lines] of Object.entries(text)) catalog[code]=Object.fromEntries(keys.map((key,i)=>[key,lines[i]]));
+ const toolText = {
+  "zh-CN": {
+    "jump": "轻跃",
+    "jumpHint": "轻跃或按 J，然后倾斜。跃过陷坑，空中不能转弯、压开关或穿墙。"
+  },
+  "en": {
+    "jump": "Hop",
+    "jumpHint": "Tap Hop or press J, then tilt. Clear pits, but you cannot steer, press plates or cross walls in the air."
+  },
+  "ja": {
+    "jump": "跳ぶ",
+    "jumpHint": "跳ぶボタンか J の後に傾ける。穴は越せるが、空中では曲がれず、スイッチや壁は通れない。"
+  },
+  "ko": {
+    "jump": "점프",
+    "jumpHint": "점프 또는 J를 누르고 기울이세요. 구멍을 넘지만 공중에서는 방향 조절, 스위치 누르기, 벽 통과가 안 돼요."
+  },
+  "fr": {
+    "jump": "Saut",
+    "jumpHint": "Touchez Saut ou J, puis inclinez. Sautez les trous. En vol, impossible de tourner, d’activer une dalle ou de traverser un mur."
+  },
+  "de": {
+    "jump": "Sprung",
+    "jumpHint": "Drücke Sprung oder J und kippe das Brett. Überspringe Löcher. Im Flug kannst du weder lenken noch Schalter drücken oder Wände überqueren."
+  },
+  "es": {
+    "jump": "Salto",
+    "jumpHint": "Toca Salto o pulsa J e inclina. Salta fosos. En el aire no puedes girar, pulsar placas ni cruzar muros."
+  },
+  "pt-BR": {
+    "jump": "Pulo",
+    "jumpHint": "Toque em Pulo ou J e incline. Salte buracos. No ar não dá para virar, acionar placas ou atravessar paredes."
+  },
+  "vi": {
+    "jump": "Nhảy",
+    "jumpHint": "Chạm Nhảy hoặc nhấn J rồi nghiêng để vượt hố. Trên không không thể rẽ, ấn công tắc hay qua tường."
+  },
+  "tr": {
+    "jump": "Zıpla",
+    "jumpHint": "Zıpla veya J’ye bas, sonra eğ. Çukurları aş. Havadayken dönemez, düğmeye basamaz veya duvar aşamazsın."
+  },
+  "id": {
+    "jump": "Lompat",
+    "jumpHint": "Ketuk Lompat atau tekan J lalu miringkan. Lewati lubang. Di udara tidak bisa berbelok, menginjak pelat atau menembus dinding."
+  },
+  "zh-TW": {
+    "jump": "輕躍",
+    "jumpHint": "輕躍或按 J，然後傾斜。躍過陷坑，空中不能轉彎、壓開關或穿牆。"
+  },
+  "ru": {
+    "jump": "Прыжок",
+    "jumpHint": "Нажмите «Прыжок» или J и наклоните поле. Перепрыгивайте ямы. В полёте нельзя рулить, нажимать плиты или проходить сквозь стены."
+  },
+  "it": {
+    "jump": "Salto",
+    "jumpHint": "Tocca Salto o premi J, poi inclina. Salta le buche. In aria non puoi sterzare, premere piastre o superare muri."
+  }
+};
+ for (const code of Object.keys(catalog)) Object.assign(catalog[code],toolText[code]);
  BooplandI18n.register('marble-maze',catalog);
 })();

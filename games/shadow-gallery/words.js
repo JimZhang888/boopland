@@ -139,5 +139,13 @@
   additions("it", "La prima luce|Laboratorio|Natura",
     "Mulino a vento|Fotocamera con flash|Sottomarino|Pianeta con anelli|Lampada da tavolo|Clessidra|Elicottero|Gramofono|Ponte sospeso|Annaffiatoio|Piccolo razzo|Orologio a cucù|Funghi|Ape|Granchio|Gufo|Pesce angelo|Cactus|Pinguino con sciarpa|Farfalla|Foca con palla|Dinosauro dal collo lungo|Scoiattolo e ghianda|Draghetto",
     "Allinea l’ombra sinistra ruotando, poi la destra con la luce|Allinea l’ombra destra ruotando, poi la sinistra con la luce|Le lampade ruotano in versi opposti. Controlla le due ombre.");
+  const extratil = {
+    tilt: "倾转|Roll|傾き|기울기|Roulis|Rollen|Giro|Giro|Nghiêng|Dönüş|Putar|傾轉|Крен|Rollio",
+    tiltTip: "左右拖影窗或按 Q / E 侧倾，拖雕塑转身|Drag shadow or Q/E to roll. Drag figure to turn.|影を横にドラッグか Q/E で傾け、像で回転|그림자나 Q/E로 기울이고 조각을 끌어 회전|Ombre ou Q/E pour incliner, sculpture pour tourner|Schatten oder Q/E zum Neigen, Figur zum Drehen|Arrastra sombra o Q/E para inclinar, figura para girar|Arraste a sombra ou Q/E para inclinar, figura para girar|Kéo bóng hoặc Q/E để nghiêng, kéo tượng để xoay|Gölgeyi sürükle veya Q/E ile eğ, heykeli döndür|Geser bayangan atau Q/E untuk miring, patung untuk berputar|左右拖影窗或按 Q / E 側傾，拖雕塑轉身|Тяни тень или Q/E для крена, фигуру для поворота|Ombra o Q/E per inclinare, figura per ruotare",
+  };
+  for(const [key,line] of Object.entries(extratil)){
+    const values=line.split('|');
+    ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((lang,i)=>{texts[lang][key]=values[i]});
+  }
   BooplandI18n.register('shadow-gallery',texts);
 })();

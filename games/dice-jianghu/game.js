@@ -111,6 +111,8 @@
     $('forecast').innerHTML = [['damage',plan ? Math.min(state.enemyHp,p.damage+p.riposte) : '—'],['incoming',plan ? p.counter : '—'],['healing',plan ? p.healing : '—']].map(([key,value]) => `<span class="${key==='incoming' && plan && p.nextHp===0 ? 'danger' : ''}">${escape(t(key))} <b>${value}</b>${key==='incoming' && plan && p.nextHp===0 ? `<small>${escape(t('lethal'))}</small>` : ''}</span>`).join('');
     $('commit').textContent = t(plan && left ? 'allocate' : 'commit', {n:left}); $('commit').disabled = !plan || left !== 0;
     $('battle-note').textContent = plan && p.combos.length ? p.combos.map(k=>t(k)).join(' · ')+(p.riposte?' ↶'+p.riposte:'') : !plan && state.last ? t('lastNote',state.last) : E.event(state)? t(E.event(state)) : state.last ? t('lastNote',state.last) : t(plan ? 'planNote' : 'readyNote');
+    if(plan && left===4 && state.dice.some((_,i)=>state.dice.some((_,j)=>E.canShift(state,i,j))))
+      $('battle-note').textContent=t('shiftHint');
     if (['won','lost'].includes(state.phase)) { best = Math.max(best,E.score(state)); write(BEST,String(best)); }
     if(E.medal(state)) { marks.add(state.school+state.trial); write(SAVE+'-seals',[...marks].join(',')); }
     $('best').textContent = t('best',{n:best}); write(SAVE,JSON.stringify(state));
@@ -187,7 +189,7 @@
     if(modalKind==='atlas') content=atlas();
     if(modalKind==='review') content=review();
     if(modalKind==='pause') content=heading(t('pause'))+'<p>'+t(stored?'autosave':'noSave')+'</p>'+button('close','continue',true)+button('setup','restart');
-    if(modalKind==='help') content=heading(t('help'))+'<p>'+t('routeHelp')+'</p>'+[1,2,3,4].map(i=>'<p class="rule">'+t('help'+i)+'</p>').join('')+'<p>'+t('keyboard')+'</p>'+button('close','continue',true);
+    if(modalKind==='help') content=heading(t('help'))+'<p>'+t('routeHelp')+'</p><p>'+t('shiftRule')+'</p>'+[1,2,3,4].map(i=>'<p class="rule">'+t('help'+i)+'</p>').join('')+'<p>'+t('keyboard')+'</p>'+button('close','continue',true);
     if(modalKind==='restart') content=heading(t('restartTitle'))+'<p>'+t('restartDesc')+'</p>'+button('new','restart',true)+button('close','cancel');
     if(modalKind==='reward') content=heading(t('rewardTitle')+' · ♥ '+s.hp+'/'+s.maxHp)+
       '<div class="reward-head"><p>'+t('rewardDesc')+'</p>'+(s.history.length?button('review','review'):'')+(s.school==='classic'?'':button('atlas','map'))+'</div>'+['blade','guard','heart'].map((kind,i)=>
@@ -248,6 +250,53 @@
     clearTimeout(effectTimer); effectTimer = setTimeout(() => { panel.classList.remove('hit'); $('battle-flash').textContent = ''; },500);
     if (state.phase === 'ready') $('roll').focus({preventScroll:true});
   }
+  const pool=$('dice-pool');
+  let passing=null, suppressClick=false;
+  pool.dataset.dragInput='click';
+  function clearShift(){
+    passing=null;
+    pool.querySelectorAll('[data-delta]').forEach(b=>delete b.dataset.delta);
+  }
+  function movePip(from,to){
+    if($('modal').open||!E.shift(state,from,to))return;
+    selected=to;
+    render();
+  }
+  pool.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    suppressClick=false;
+    const b=e.target.closest('[data-die]');
+    if(!b||!state.rerolls)return;
+    passing={id:e.pointerId,from:Number(b.dataset.die),x:e.clientX,y:e.clientY};
+    b.setPointerCapture(e.pointerId);
+  };
+  pool.onpointermove=e=>{
+    if(passing?.id!==e.pointerId)return;
+    const {from,x,y}=passing;
+    if(!suppressClick&&Math.hypot(e.clientX-x,e.clientY-y)<10)return;
+    suppressClick=true;
+    const over=document.elementFromPoint(e.clientX,e.clientY)?.closest('#dice-pool [data-die]');
+    const to=Number(over?.dataset.die);
+    passing.to=to;
+    const valid=E.canShift(state,from,to);
+    for(const b of pool.querySelectorAll('[data-die]')){
+      const i=Number(b.dataset.die);
+      if(valid && (i===from||i===to))b.dataset.delta=(i===from?'−1':'+1');
+      else delete b.dataset.delta;
+    }
+  };
+  pool.onpointerup=e=>{
+    if(passing?.id!==e.pointerId)return;
+    pool.onpointermove(e);
+    const {from,to}=passing;
+    clearShift();
+    if(suppressClick)movePip(from,to);
+  };
+  pool.onlostpointercapture=pool.onpointercancel=e=>{if(passing?.id===e.pointerId)clearShift();};
+  pool.addEventListener('click',e=>{
+    if(suppressClick&&e.detail){e.preventDefault();e.stopPropagation();}
+    suppressClick=false;
+  },true);
   document.querySelector('.play-layout').addEventListener('click',event => {
     const d = event.target.closest('[data-die]'), lane = event.target.closest('[data-lane]');
     if(event.target.closest('[data-roll]')) roll();
@@ -296,6 +345,9 @@
     if ($('modal').open || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
     const key=event.key.toLowerCase();
     if(key==='escape') { event.preventDefault(); showModal('pause'); return; }
+    if(event.shiftKey&&/^Digit[1-4]$/.test(event.code)){
+      event.preventDefault();movePip(selected,Number(event.code.slice(-1))-1);return;
+    }
     if (/^[1-4]$/.test(key)) { event.preventDefault(); selectDie(Number(key)-1); }
     else if ({a:'attack',d:'guard',h:'heal'}[key]) { event.preventDefault(); assign({a:'attack',d:'guard',h:'heal'}[key]); }
     else if (key==='r') { event.preventDefault(); roll(); }

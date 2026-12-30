@@ -30,8 +30,15 @@
     return level;
   }
 
+  // A scout blocks the den being searched for exactly this jump. If all
+  // exits are sealed, the fox has to wait in the same den instead.
+  function exitsFor(level, turn, check) {
+    const row = level.moves[turn % level.moves.length];
+    return level.seal ? row.map((exits,i) => (exits & ~(1 << check)) || (1 << i)) : row;
+  }
+
   function step(level, mask, check, turn) {
-    const move = level.moves[turn % level.moves.length];
+    const move = exitsFor(level, turn, check);
     let rest = mask & ~(1 << check), next = 0;
     while (rest) {
       const bit = rest & -rest;
@@ -81,7 +88,7 @@
     const path = [];
     path[checks.length] = bits(states[checks.length])[0];
     for (let t = checks.length - 1; t >= 0; t--) {
-      const row = level.moves[t % level.moves.length];
+      const row = exitsFor(level, t, checks[t]);
       const before = bits(states[t] & ~(1 << checks[t])).filter(k => row[k] & (1 << path[t+1]));
       path[t] = before.find(k => k !== path[t+2]) ?? before[0];
     }
@@ -169,5 +176,15 @@
     }
     return levels[[13,16,18][round]];
   }
-  globalThis.Burrows = {bits,graph,step,solve,history,witness,hint,levels,challenge};
+  // Keep the original indices and the seeded challenge independent.
+  const patrol = [
+    graph(ring(4),'12341'), levels[2], graph(ring(5),'123451'), levels[3],
+    levels[7], levels[11], levels[15], levels[18]
+  ].map(base => {
+    const level = {...base, seal:true};
+    level.cap = solve(level).length;
+    return level;
+  });
+
+  globalThis.Burrows = {patrol,exitsFor,bits,graph,step,solve,history,witness,hint,levels,challenge};
 })();

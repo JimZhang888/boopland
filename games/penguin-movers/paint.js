@@ -277,7 +277,16 @@ const Painter = (() => {
     }
     if(fx.turn!=null)p={...p,a:p.a-(1-fx.turn)*Math.PI/2};
     if(fx.rise!=null)c.globalAlpha=fx.rise;
-    team(room,p,fx.walk,fx.ouch,fx.rotation);
+    if(fx.pinned){
+      const pin=Movers.foot(room,p,fx.pinned);
+      c.save();c.translate(pin.x,pin.y);
+      oval(0,0,26,26,'#fef1c8','#417e74',3);
+      c.setLineDash([5,7]);
+      const start=p.a+(fx.pinned===1?Math.PI:0);
+      c.beginPath();c.arc(0,0,room.d*2,start-.84,start+.84);c.strokeStyle='#326957';c.lineWidth=2;c.stroke();
+      c.restore()
+    }
+    team(room,p,fx.walk,fx.ouch,!fx.pinned&&fx.rotation);
     c.globalAlpha=1;
     if(fx.spark>0){
       for(let j=0;j<14;j++){

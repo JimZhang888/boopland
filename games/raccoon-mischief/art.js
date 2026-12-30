@@ -378,6 +378,10 @@
       }
       for (const r of this.world.rings) {
         c.save();
+        if(r.from){
+          const t=Math.min(1,r.t*4);
+          ellipse(c,r.from.x+(r.x-r.from.x)*t,r.from.y+(r.y-r.from.y)*t-260*t*(1-t),6,5,'#d8bc81','#74472a',2);
+        }
         c.translate(r.x,r.y);
         c.globalAlpha=Math.max(0,1-r.t);
         for(let i=0;i<8;i++){
@@ -443,6 +447,25 @@
           }
           this.item(o);
         }
+      }
+      if(this.aim){
+        const a=this.aim,ink=a.invalid?'#9c4133':'#66472b';
+        c.save();
+        c.beginPath();c.moveTo(p.x,p.y-16);c.quadraticCurveTo((p.x+a.x)/2,(p.y+a.y)/2-120,a.x,a.y);
+        c.setLineDash([8,7]);c.strokeStyle=ink;c.lineWidth=3;c.stroke();
+        if(!a.invalid){
+          ellipse(c,a.x,a.y,a.range,a.range,'#ffd45621',ink,2);
+          if(a.chime)ellipse(c,a.x,a.y,31,31,'#fff4ad66','#956036',3);
+          c.setLineDash([]);
+          for(const n of a.listeners)ellipse(c,n.x,n.y+12,38,15,'#fbe48b72','#5c793d',3);
+          // The bell can reach beyond a phone's visible part of the street.
+          const heard=a.listeners.map(n=>this.t(n.id)).join(' + ');
+          this.label(heard || '∅',a.x,a.y>y+100?a.y-53:a.y+53,true);
+        }
+        c.setLineDash([]);ellipse(c,a.x,a.y,17,17,'#fff1b8cc',ink,3);
+        if(a.invalid)path(c,'M'+(a.x-7)+' '+(a.y-7)+'l14 14m0 -14l-14 14',ink,3);
+        else ellipse(c,a.x,a.y,6,6,ink);
+        c.restore();
       }
       if(this.find){
         const target=this.world.item(this.find);

@@ -94,6 +94,7 @@ input[type=range]::-moz-range-thumb{height:20px;width:20px;border-radius:46% 54%
 .primary:lang(zh){letter-spacing:.07em}
 #actions button:not(.primary),#stop,#speed,.outlined{background:#fffdf480;border:1px solid #c9c1ad}
 #actions button:not(.primary){min-width:calc(var(--click) + 10px)}
+#actions #hand[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fffdf2}
 #actions button.btn-next{background:#336e62}
 #player{display:grid;gap:var(--gap);grid-row:4 / span 2}
 #player output{font:600 16px/1 Georgia,serif;min-width:8ch}

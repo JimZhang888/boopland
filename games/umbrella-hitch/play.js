@@ -60,10 +60,12 @@
   const seconds=n=>n.toFixed(2);
   let m,overlay='',under='',lastFrame=0,req=0,dirty=true;
   let actions=[],win,firstResult=false;
-  let sprintId=null,held=null;
+  let sprintId=null,held=null,startY=0,dragBrake=false,keyBrake=false;
   function clear(){
     sprintId=held=null;
-    if(m){m.boost=false;m.target=null}
+    keyBrake=dragBrake=false;
+    if(m){m.boost=m.brake=false;m.target=null}
+    $('go').classList.remove('brake');
     $('go').classList.remove('fast');
     lastFrame=0;
   }
@@ -99,7 +101,7 @@
     const clocks=street.cars.map(()=>0);
     m={index,part,level,street,bank,cookies,clocks,final:part===level.streets.length-1,
       p:street.cars.map(c=>position(c,0)).concat(street.end),ride:0,elapsed:0,
-      ready:true,boost:false,got:false,target:null,jump:null,pop:null,miss:0};
+      ready:true,boost:false,brake:false,got:false,target:null,jump:null,pop:null,miss:0};
     Object.assign(progress,{index,part,bank,cookies});
     save();controls();dirty=true;refresh();schedule();
   }
@@ -118,6 +120,8 @@
     const pos=m.p[m.ride];
     if(pos.warning)return ['danger','red'];
     if(m.ready&&!m.index)return ['first'];
+    if(m.brake)return ['slow'];
+    if(m.boost&&m.target==null)return ['slide'];
     if(m.target!=null)return ['wait'];
     if(m.miss>m.elapsed)return ['gap','red'];
     if(m.arrived)return [m.final?'won':'save'];
@@ -139,8 +143,10 @@
     const [key,tone='']=message();
     put($('tip'),t(key));
     if($('tip').dataset.tone!==tone)$('tip').dataset.tone=tone;
-    put($('go').querySelector('span'),t(m.ready?'go':'dash'));
-    $('go').classList.toggle('fast',m.boost&&!m.p[m.ride].warning);
+    const slowing=m.brake&&!m.p[m.ride].warning;
+    put($('go').querySelector('span'),t(m.ready?'go':slowing?'brake':'dash'));
+    $('go').classList.toggle('brake',slowing);
+    $('go').classList.toggle('fast',m.boost&&!m.brake&&!m.p[m.ride].warning);
     actions.forEach((btn,i)=>{
       btn.classList.toggle('here',m.ride===i);
       const canTurn=!m.ready&&m.ride===i&&!m.arrived&&!m.street.cars[i]?.fold;
@@ -195,7 +201,7 @@
       return;
     }
     m.street.cars.forEach((car,i)=>{
-      m.clocks[i]+=dt*pace(m.p[i],m.boost&&i===m.ride);
+      m.clocks[i]+=dt*pace(m.p[i],m.boost&&i===m.ride,m.brake&&i===m.ride);
       m.p[i]=position(car,m.clocks[i]);
     });
     collect();
@@ -232,6 +238,7 @@
     const wasReady=m.ready;
     run();
     if(dest===-2){
+      if(sprintId!==null)return;
       sprintId=id;m.boost=true;
     }else if(dest>=0&&dest!==m.ride&&m.p[dest]){
       if(!jump(dest)){
@@ -253,7 +260,9 @@
   }
   function release(id){
     if(held===id){held=null;m.target=null}
-    if(sprintId===id){sprintId=null;m.boost=false}
+    if(sprintId===id){sprintId=null;m.boost=dragBrake=false}
+    if(id==='KeyB')keyBrake=false;
+    m.brake=dragBrake||keyBrake;
     dirty=true;
   }
   function down(e){
@@ -264,6 +273,7 @@
     e.preventDefault();
     if(e.currentTarget===$('actions')&&!btn)return;
     e.currentTarget.setPointerCapture(e.pointerId);
+    if(dest===-2&&sprintId===null)startY=e.clientY;
     press(dest,e.pointerId);
   }
   for(let el of [$('board'),$('actions')]){
@@ -271,6 +281,12 @@
     el.addEventListener('lostpointercapture',e=>release(e.pointerId));
     el.addEventListener('contextmenu',e=>e.preventDefault());
   }
+  // Separate thresholds allow a steady brake on a small touch screen.
+  $('actions').addEventListener('pointermove',e=>{
+    if(sprintId!==e.pointerId||overlay)return;
+    dragBrake=startY-e.clientY>(dragBrake?16:32);
+    m.brake=dragBrake||keyBrake;
+  });
   $('actions').addEventListener('click',e=>{
     const btn=e.target.closest('button');
     if(btn&&!e.detail){press(btn.id==='go'?-2:Number(btn.dataset.to),'click');release('click')}
@@ -357,6 +373,7 @@
         const p=node(el,'p',null,'step');icon(p,name);node(p,'span',t('how'+(i+1)));
       });
       note();
+      node(el,'p',t('slide')+' · B','note');
       node(el,'p',t('flip'),'note');
       node(el,'p',t('keys'),'note');
       options('resume',close,true);
@@ -386,6 +403,9 @@
       return;
     }
     if(overlay)return;
+    if(k==='KeyB'&&!m.arrived){
+      e.preventDefault();run();keyBrake=m.brake=true;
+    }
     if(k==='Space'){
       if(e.target.closest('button,a')&&e.target.matches(':focus-visible'))return;
       e.preventDefault();press(-2,k);
