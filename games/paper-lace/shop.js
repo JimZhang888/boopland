@@ -32,6 +32,7 @@ function load(initial=false){
   return initial?init:null;
 }
 const state=load(true);
+let stamping=false;
 let id,sheet,compare,progress,current,redo=[],pointer=null,stroke,folded,result,opened=false;
 let noticeTimer,frameId,burst=0,started=0,panelPage,selected,confirmAction,confirmKey;
 function notify(k){
@@ -63,7 +64,7 @@ function select(k,replacing=false){
   stopStroke();
   if(!replacing)syncAlbum(true);
   opened=false;started=burst=0;
-  state.id=id=k;redo=[];
+  state.id=id=k;redo=[];stamping=false;
   sheet=state.drafts[id]??=blank(free()?8:designs[id].n,sheet?.color||0);
   compare=free()?null:Lace.makeGoal(id);
   $('shop').classList.remove('reveal');
@@ -79,6 +80,9 @@ function refresh(){
   if(!free())Art.swatch($('target'),sheet.n,tone(),designs[id].lines);
   Art.swatch($('live'),sheet.n,tone(),sheet.lines);
   $('assist').hidden=free();
+  $('stamp').hidden=!free()||!sheet.lines.length;
+  if($('stamp').hidden)stamping=false;
+  $('stamp').setAttribute('aria-pressed',stamping);
   $('assist').setAttribute('aria-pressed',guided());
   $('assist').innerHTML=icon(guided()?'eye':'hide');
   $('undo').disabled=$('reset').disabled=$('open').disabled=!sheet.lines.length;
@@ -94,7 +98,8 @@ function labels(){
   for(const b of $('folds').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.textContent===sheet.n);
   const guide=guided()?designs[id].lines[progress.need]:null;
   const loop=guide&&dist(guide[0],guide.at(-1))<.01;
-  const hint=free()?'draw':progress.ok?'ready':progress.extra?'again':!guided()?'match':loop?'loop':sheet.lines.length?'more':'cut';
+  paper.setAttribute('aria-label',t(stamping?'place':free()?'draw':'cut'));
+  const hint=stamping?'place':free()?'draw':progress.ok?'ready':progress.extra?'again':!guided()?'match':loop?'loop':sheet.lines.length?'more':'cut';
   $('hint').textContent=t(hint)+(progress&&sheet.lines.length?'  ·  '+progress.score+'%':'');
   $('hint').classList.toggle('ready',!!progress?.ok);
   for(const k of ['edit','save','png','help','album','undo','redo','reset','assist','guide'])$(k).title=t(k);
@@ -202,11 +207,11 @@ function paint(now){
     if(points.length>1){
       Art.draw(c,Lace.path(points),null,'#74341e98',6);
       Art.draw(c,Lace.path(points),null,'#fff9df',3);
-      const nowLine=prepare(stroke,false);
+      const nowLine=stamping?stroke:prepare(stroke,false);
       Art.swatch($('live'),sheet.n,tone(),nowLine?[...sheet.lines,nowLine]:sheet.lines);
     }
     const side=points[0][0]<=x?1:-1;
-    const toggle=$('assist');
+    const toggle=$(free()?'stamp':'assist');
       const reserved=side>0&&!toggle.hidden&&b>toggle.offsetTop-r*.18?toggle.offsetLeft+toggle.offsetWidth:0;
       const room=(side>0?a:w-a)-12-reserved;
     const len=Math.min(room*.88,r*.34,(h-b-4)*1.3);
@@ -244,22 +249,32 @@ function stopStroke(){
   if(paper.hasPointerCapture(token))paper.releasePointerCapture(token);
   Art.swatch($('live'),sheet.n,tone(),sheet.lines);schedule();
 }
+const imprint=e=>Lace.imprint(sheet.lines.at(-1),sheet.n,position(e));
 paper.onpointerdown=e=>{
   if(opened||e.button!==0||pointer!==null||!e.isPrimary)return;
   e.preventDefault();
-  pointer=e.pointerId;paper.setPointerCapture(pointer);stroke=[position(e)];schedule();
+  pointer=e.pointerId;paper.setPointerCapture(pointer);stroke=stamping?imprint(e):[position(e)];schedule();
 };
 paper.onpointermove=e=>{
   if(pointer!==e.pointerId)return;
+  if(stamping){
+    stroke=imprint(e);
+    if(!stroke)Art.swatch($('live'),sheet.n,tone(),sheet.lines);
+    schedule();return;
+  }
   const p=position(e);
   if(dist(p,stroke.at(-1))>.004)stroke.push(p);
   schedule();
 };
 paper.onpointerup=e=>{
   if(pointer!==e.pointerId)return;
-  const points=[...stroke,position(e)];stopStroke();
-  if(points.every(p=>dist(p,points[0])<.032))return notify('miss');
-  const line=prepare(points,true);
+  let line;
+  if(stamping)line=imprint(e);
+  else {
+    const points=[...stroke,position(e)];
+    if(points.some(p=>dist(p,points[0])>=.032))line=prepare(points,true);
+  }
+  stopStroke();
   if(!line)return notify('miss');
   const next=mask(sheet.n,[...sheet.lines,line]);
   if(next.size-current.size<12||next.size>pi*240*240/sheet.n*.982)return notify('miss');
@@ -289,6 +304,7 @@ for(const n of [4,6,8,10,12]){
 }
 $('undo').onclick=()=>{stopStroke();redo.push(sheet.lines.pop());burst=0;refresh();store()};
 $('redo').onclick=()=>{stopStroke();sheet.lines.push(redo.pop());refresh();store()};
+$('stamp').onclick=()=>{stopStroke();stamping=!stamping;refresh();};
 $('assist').onclick=()=>{stopStroke();state.guides=!state.guides;refresh();store('guides')};
 $('free').onclick=()=>free()?show('patterns'):select(-1);
 $('patterns').onclick=()=>show('patterns');
@@ -411,7 +427,7 @@ function show(page){
     Art.scissors(c,112,74,112,-.44);
     Art.draw(c,'M270 115 Q300 106 332 114 M315 96 L332 114 311 128',null,'#936541',4);
     Art.show(c,Art.disk(d.n,Art.colors[0],d.lines,180),463,110,102);
-    for(const k of ['how1','how2','how3'])add('p').textContent=t(k);
+    for(const k of ['how1','how2','how3','howStamp'])add('p').textContent=t(k);
   }
   if(!panel.open)panel.showModal();body.scrollTop=0;
   $('close').focus({preventScroll:true});

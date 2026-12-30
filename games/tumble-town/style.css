@@ -33,6 +33,9 @@ h1{position:absolute;left:50%;transform:translateX(-50%);letter-spacing:.04em;wh
 .status strong{display:block;font:600 23px KaiTi,"Kaiti SC",Georgia,serif}
 .status strong:not(:empty)+span{font-size:.87rem}
 .action,.action:enabled:hover,nav .primary{background:#5b7551;color:#fffef4;border-color:#496541;padding-inline:18px}
+.status>div{max-width:100%;min-width:0}
+#scrub{display:block;width:min(360px,100%);min-width:0;height:38px;margin:0 auto;accent-color:var(--green);cursor:ew-resize;touch-action:none}
+.status:has(#scrub:not([hidden]))>div{width:100%;font-size:.88rem}
 .status.bad{color:#a54a33}
 nav{gap:clamp(6px,1.6vw,18px);padding-bottom:1.4vh}
 nav button{min-height:52px;min-width:110px;padding:7px 16px}

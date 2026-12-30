@@ -96,6 +96,23 @@ const NightSigns = (() => {
   }
 
 
+  // Retracing a wire erases its tail. A new wire toggles existing draft
+  // switches, preserving the play order of untouched ones.
+  function extend(grid, wire, i) {
+    if (!grid.cells.includes(i) || i===wire.at(-1)) return wire;
+    const at=wire.indexOf(i);
+    return at<0 ? wire.concat(i) : wire.slice(0,at+1);
+  }
+  function circuit(grid, lamps, draft, wire=[]) {
+    const moves=draft.filter(i=>!wire.includes(i)).concat(wire.filter(i=>!draft.includes(i)));
+    let touched=0, flips=0;
+    for (const i of moves) {
+      touched |= grid.links[i];
+      flips ^= grid.links[i];
+    }
+    return {moves, display:lamps ^ flips, unchanged:touched & ~flips, flips};
+  }
+
   // Stable chapter order. Values are the lit tiles, never a prescribed solution.
   const chapters = [
     [['square',186],['square',45],['step',42],['gate',38496],['loop',24591],['box',45300],['plus',10496996],['full',28453083]],
@@ -139,6 +156,6 @@ const NightSigns = (() => {
     }
     return best || sign('D'+day,grid,grid.links[grid.cells[0]]);
   }
-  return Object.freeze({rules, chapters, layout, guide, level, daily, today, classic});
+  return Object.freeze({rules, chapters, layout, guide, extend, circuit, level, daily, today, classic});
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = NightSigns;

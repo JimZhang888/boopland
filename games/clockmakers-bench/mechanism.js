@@ -139,7 +139,7 @@
     if (clash) result = 'jam';
     else if (!measured) result = 'gap';
     else if (Math.sign(measured.n) !== Math.sign(handTurns)) result = 'direction';
-    else if (!equal(measured, fraction(handTurns))) result = 'ratio';
+    else if (!equal(measured, asFraction(handTurns))) result = 'ratio';
     const readings = rates.map(rate=>rate && multiply(rate,inputTurns));
     const missed = nodes.findIndex((node,i)=>{
       const goal=order.targets?.[node.id];
@@ -224,5 +224,30 @@
     if(inspect(order,initial(order)).result==='ok')nodes.forEach(n=>{if(!n.fixed)n.initial=[]});
     return order;
   }
-  window.ClockBench={orders,daily,asFraction,initial,inspect,enumerate,hint,nearest,valid,same};
+  // Two settings of the same clock. The last column of each setting
+  // specifies its second hand, including an explicit stop at zero.
+  const shifts=[
+    [20,1,[-2,0],[-2,-9/2]],
+    [3,2,[-3],[3]],
+    [13,2,[2],[-3]],
+    [18,2,[-2],[2]],
+    [14,2,[-6/7],[2]],
+    [15,2,[-9/2],[6/7]],
+    [16,3,[-9/2],[-3]],
+    [21,3,[-3,3],[-9/7,0]],
+    [23,2,[3,0],[-2,4/3]],
+    [26,2,[3,9/2],[6/7,0]],
+    [27,2,[-9/2,-9/2],[-9/7,0]],
+    [30,1,[3,0],[3,-9/7]]
+  ].map(([number,limit,...goals])=>{
+    const base=orders[number-1],id=Object.keys(base.targets||{})[0];
+    const plans=goals.map(([handTurns,other])=>({
+      ...base,handTurns,targets:id?{[id]:other}:{}
+    }));
+    return {number,limit,plans};
+  });
+  function differences(a,b) {
+    return a.map((part,i)=>same(part,b[i])?-1:i).filter(i=>i>=0);
+  }
+  window.ClockBench={orders,shifts,differences,daily,asFraction,initial,inspect,enumerate,hint,nearest,valid,same};
 })();

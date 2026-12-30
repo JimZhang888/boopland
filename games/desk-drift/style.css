@@ -225,8 +225,11 @@ dialog{max-height:calc(100dvh - max(28px,env(safe-area-inset-top) + env(safe-are
 .jumps button{width:44px;min-height:44px;border-radius:7px;border:1px solid var(--pencil-edge);background:#f9efd7}
 .jumps button[aria-pressed=true]{background:#5b7352;color:white}
 @media(max-width:440px){.review .delta-clock{display:none}.review .jumps{gap:1px}}
+.drift small { font-size:11px; line-height:1.15; letter-spacing:0; margin-top:3px; white-space:nowrap; }
+.drift-drag { display:none; }
 @media(pointer:coarse) {
-  .drive small { display:none; }
+  .steering small,.drift-keys { display:none; }
+  .drift-drag { display:inline; }
   .drive span { line-height:1.2; }
 }
 :root:is(:lang(ru),:lang(tr),:lang(it),:lang(fr),:lang(de),:lang(es),:lang(pt-BR)) { --hand:Georgia,"Times New Roman",serif; }

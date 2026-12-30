@@ -65,6 +65,7 @@ class PaperPinball {
     this.pending=[];
     this.charge=0;
     this.charging=false;
+    this.nudged=false;
     this.gatesOpen=true;
     this.lights=this.doubleTime=this.combo=this.duet=0;
     this.chainUntil=this.practiceShot=0;
@@ -85,6 +86,25 @@ class PaperPinball {
       }
     }
     this.held[i]=down;
+  }
+
+  get canNudge() {
+    return !this.training && !this.nudged && this.phase==='playing' &&
+      this.balls.some(b=>!b.inChute && b.y<485);
+  }
+
+  nudge() {
+    if (!this.canNudge) return false;
+    this.nudged=true;
+    const side=Number(this.held[1])-Number(this.held[0]);
+    for (const b of this.balls) {
+      if (b.inChute || b.y>=485) continue;
+      b.vx+=145*side;
+      b.vy-=side?205:250;
+      this.limitSpeed(b);
+      this.effects.push({kind:'nudge',time:this.time,x:b.x,y:b.y,side});
+    }
+    return true;
   }
 
   pressSpring() {
@@ -192,8 +212,8 @@ class PaperPinball {
     this.limitSpeed();
   }
 
-  limitSpeed() {
-    const b=this.ball, speed=Math.hypot(b.vx,b.vy);
+  limitSpeed(b=this.ball) {
+    const speed=Math.hypot(b.vx,b.vy);
     if (speed > PinballField.maxSpeed) {
       b.vx *= PinballField.maxSpeed/speed;
       b.vy *= PinballField.maxSpeed/speed;

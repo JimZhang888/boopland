@@ -1,5 +1,6 @@
 BooplandI18n.register('roll-print', {
   "zh-CN": {
+    "draft": "透视时从印章沿格拖动，回拖改路，松手连滚。",
     "title": "滚滚印章",
     "levels": "选关",
     "moves": "步数",
@@ -60,6 +61,7 @@ BooplandI18n.register('roll-print', {
     "scores": "结算"
   },
   "en": {
+    "draft": "With X-ray on, drag from the stamp. Backtrack to edit. Release to roll.",
     "title": "Roll & Stamp",
     "levels": "Levels",
     "moves": "Moves",
@@ -120,6 +122,7 @@ BooplandI18n.register('roll-print', {
     "scores": "Results"
   },
   "ja": {
+    "draft": "透視中に印からマスをなぞる。戻って修正、離して回転。",
     "title": "ころころスタンプ",
     "levels": "ステージ選択",
     "moves": "手数",
@@ -180,6 +183,7 @@ BooplandI18n.register('roll-print', {
     "scores": "結果"
   },
   "ko": {
+    "draft": "투시 중 도장부터 칸을 이어요. 되짚어 고치고 놓으면 굴러요.",
     "title": "데굴데굴 도장",
     "levels": "단계 선택",
     "moves": "이동",
@@ -240,6 +244,7 @@ BooplandI18n.register('roll-print', {
     "scores": "결과"
   },
   "fr": {
+    "draft": "En transparence, trace depuis le tampon. Reviens pour corriger. Relâche pour rouler.",
     "title": "Tampon en balade",
     "levels": "Niveaux",
     "moves": "Coups",
@@ -300,6 +305,7 @@ BooplandI18n.register('roll-print', {
     "scores": "Bilan"
   },
   "de": {
+    "draft": "In Durchsicht ab dem Stempel ziehen. Zurück zum Ändern. Loslassen rollt.",
     "title": "Stempelwürfel",
     "levels": "Levelwahl",
     "moves": "Züge",
@@ -360,6 +366,7 @@ BooplandI18n.register('roll-print', {
     "scores": "Ergebnis"
   },
   "es": {
+    "draft": "En vista transparente, arrastra desde el sello. Retrocede para corregir y suelta para rodar.",
     "title": "Sello rodante",
     "levels": "Niveles",
     "moves": "Pasos",
@@ -420,6 +427,7 @@ BooplandI18n.register('roll-print', {
     "scores": "Resumen"
   },
   "pt-BR": {
+    "draft": "Na transparência, arraste do carimbo. Volte para corrigir. Solte para rolar.",
     "title": "Carimbo rolante",
     "levels": "Fases",
     "moves": "Passos",
@@ -480,6 +488,7 @@ BooplandI18n.register('roll-print', {
     "scores": "Resumo"
   },
   "vi": {
+    "draft": "Khi nhìn xuyên, kéo từ con dấu. Kéo ngược để sửa, thả để lăn.",
     "title": "Lăn con dấu",
     "levels": "Chọn màn",
     "moves": "Số bước",
@@ -540,6 +549,7 @@ BooplandI18n.register('roll-print', {
     "scores": "Kết quả"
   },
   "tr": {
+    "draft": "Şeffaf görünümde damgadan sürükle. Düzeltmek için geri dön, bırakınca yuvarlanır.",
     "title": "Yuvarlanan mühür",
     "levels": "Bölümler",
     "moves": "Hamle",
@@ -600,6 +610,7 @@ BooplandI18n.register('roll-print', {
     "scores": "Sonuçlar"
   },
   "id": {
+    "draft": "Saat tembus pandang, seret dari stempel. Mundur untuk mengubah, lepas untuk bergulir.",
     "title": "Cap Bergulir",
     "levels": "Level",
     "moves": "Langkah",
@@ -660,6 +671,7 @@ BooplandI18n.register('roll-print', {
     "scores": "Hasil"
   },
   "zh-TW": {
+    "draft": "透視時從印章沿格拖動，回拖改路，放手連滾。",
     "title": "滾滾印章",
     "levels": "選關",
     "moves": "步數",
@@ -720,6 +732,7 @@ BooplandI18n.register('roll-print', {
     "scores": "結算"
   },
   "ru": {
+    "draft": "В прозрачном режиме тяните от штампа. Вернитесь для правки. Отпустите, чтобы катить.",
     "title": "Катящаяся печать",
     "levels": "Уровни",
     "moves": "Ходы",
@@ -780,6 +793,7 @@ BooplandI18n.register('roll-print', {
     "scores": "Итоги"
   },
   "it": {
+    "draft": "In trasparenza trascina dal timbro. Torna per correggere e rilascia per rotolare.",
     "title": "Timbro a rullo",
     "levels": "Livelli",
     "moves": "Mosse",

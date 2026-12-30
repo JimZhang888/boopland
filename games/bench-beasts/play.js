@@ -61,11 +61,12 @@
       row.map((k) => ({ k, h: hp[k] + (j ? s.bonus : 1), attack: power[k] })),
     );
   }
-  function duel(b, turn) {
+  function duel(b, turn, entry = false) {
     let a = b[turn % 2],
       e = b[1 - (turn % 2)],
       m = a[0];
     let k = m.k;
+    if (entry && k === 1) e[0].h -= 3;
     if (k === 2 && a[1]) a[1].h = min(10, a[1].h + 2);
     if (k === 4 && e[1]) e[1].h -= 2;
     if (k === 5) m.attack++;
@@ -83,9 +84,27 @@
   }
   function play() {
     s.battle = create();
+    s.reserve = s.team[3];
+    s.swap = null;
     s.turn = 0;
     s.interval = 0.48;
     s.sel = -1;
+  }
+  function nominate(i) {
+    if (!s.battle || s.pick || s.reserve == null || !s.battle[1].length) return;
+    const selected = s.battle[0][i];
+    if (selected) s.swap = s.swap === selected ? null : selected;
+  }
+  function substitute() {
+    // Follow the actual fighter, even when a bear rotates or a rival hits
+    // the back row. A fallen target never spends this encounter's substitution.
+    const pos = s.battle[0].indexOf(s.swap);
+    if (pos < 0 || s.reserve == null) return false;
+    const k = s.reserve;
+    s.battle[0][pos] = { k, h: min(s.swap.h, hp[k] + 1), attack: power[k] };
+    s.swap = s.reserve = null;
+    flash(76 + 134 * pos, 300, pine);
+    return pos === 0;
   }
   function card(x, y, m, on) {
     let i = m.k;
@@ -104,7 +123,7 @@
       setup();
     },
     help: () => t('skills'),
-    tip: () => (s.pick ? t('recruit') : s.battle ? t('skills') : t('tip')),
+    tip: () => (s.pick ? t('recruit') : s.battle ? t(s.reserve == null ? 'skills' : 'sub') : t('tip')),
     buttons: () =>
       s.pick
         ? []
@@ -122,6 +141,9 @@
         rate = 1;
       } else play();
     },
+    key(e) {
+      if (!e.repeat && /^[1-3]$/.test(e.key)) nominate(+e.key - 1);
+    },
     down(x, y) {
       if (s.pick) {
         let i = [143, 277].findIndex((u) => near(x, y, u, 200, 68));
@@ -131,8 +153,8 @@
         }
         return;
       }
-      if (s.battle) return;
       let i = [76, 210, 344].findIndex((u) => abs(u - x) < 59 && abs(300 - y) < 72);
+      if (s.battle) return nominate(i);
       if (near(x, y, 210, 405, 42)) i = 3;
       if (i < 0) return;
       if (s.sel < 0) {
@@ -168,7 +190,9 @@
         ).slice(0, 2);
         return;
       }
-      duel(b, s.turn++);
+      const entry = s.turn % 2 === 0 && substitute();
+      duel(b, s.turn++, entry);
+      if (s.swap && !b[0].includes(s.swap)) s.swap = null;
       flash(76, s.turn % 2 ? 122 : 281, red);
     },
     hud: () => t('match') + ' ' + min(5, s.round + 1) + ' / 5    ·    × ' + s.loss,
@@ -187,7 +211,7 @@
                 ? (j ? 1 : -1) * sin(s.interval * 5) * 16
                 : 0),
             m,
-            j === 0 && i === s.sel,
+            j === 0 && (s.battle ? m === s.swap : i === s.sel),
           ),
         ),
       );
@@ -199,6 +223,12 @@
         if (s.sel === 3) halo(210, 407, 29);
         txt('↔', 158, 407, 26);
         txt(skill[s.team[3]], 265, 407, 16);
+      }
+      if (s.battle && s.reserve != null) {
+        sticker(210, 405, 25, species[s.reserve]);
+        txt(s.swap ? '↑' + (s.battle[0].indexOf(s.swap) + 1) : '↔', 157, 405, 22, pine);
+        txt(skill[s.reserve], 266, 405, 16);
+        if (s.swap) halo(210, 405, 29);
       }
       if (s.battle || !s.show) {
         if (s.battle && s.turn % 2 === 1) arrow(76, 214, 76, 172, pine, 5);

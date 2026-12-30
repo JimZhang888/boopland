@@ -170,7 +170,7 @@ function hud(){
   if(review>=0){
     title=t(practice?'train':'review')+'  '+(review+1)+'/'+shots.length;
     hint=t(diagnosis(shots[review]));
-    info=Math.round(shots[review].p*1200)+' ms · '+t('trace');
+    info=Math.round(shots[review].p*1200)+' ms · '+(shots[review].brake!=null?t('brake')+' '+Math.round(shots[review].brake*100)+'%':t('trace'));
     $('score').textContent='–';$('best').textContent='–';
   }
   $('chapter').textContent=title;$('first-hint').textContent=hint;
@@ -190,7 +190,11 @@ function resize() {
   if(platforms.length&&width>0&&height>0)draw();
 }
 new ResizeObserver(resize).observe(canvas);
-function updateChargeUI(charging){jumpButton.classList.toggle('charging',charging);$('jump-label').textContent=t(charging?'charging':'ready');}
+function updateChargeUI(charging){
+  const airborne=state==='jumping';
+  jumpButton.classList.toggle('charging',charging);
+  $('jump-label').textContent=airborne?(flight?.brake!=null?'✓ ':'')+t('brake'):t(charging?'charging':'ready');
+}
 function tone(freq,duration=.15,type='sine',volume=.035,delay=0) {
   if(!sound)return;
   try {audioContext ||= new (window.AudioContext||window.webkitAudioContext)();if(audioContext.state==='suspended')audioContext.resume();
@@ -208,10 +212,21 @@ function calculate(){
 function release(input) {
   if(state!=='charging'||activeInput!==input)return;
   // The last displayed pose and wind are authoritative between frames.
-  activeInput=null;state='jumping';updateChargeUI(false);jumpButton.disabled=true;
+  activeInput=null;state='jumping';jumpButton.disabled=false;
   const shot=calculate();
   flight={...shot,startTime:gameTime(),duration:660+power*190};
+  updateChargeUI(false);
   tone(390,.18,'sine',.035);tone(620,.2,'sine',.022,.07);
+}
+function brake() {
+  if(state!=='jumping'||!overlay.hidden||flight.brake!=null)return;
+  const when=(gameTime()-flight.startTime)/flight.duration;
+  if(when<0||when>=1)return;
+  const s=flight;
+  Object.assign(s,Post.resolve(s.start,s.here,s.course,s.p,s.wind,when));
+  jumpButton.disabled=true;
+  updateChargeUI(false);
+  wake();
 }
 function cancelCharge(){
   if(state==='charging'){state='ready';power=0;updateChargeUI(false);$('first-hint').style.opacity='1';}
@@ -229,6 +244,7 @@ function complete(){
   }else book.records[id]=Math.max(book.records[id],run.score);
 }
 function land() {
+  jumpButton.disabled=true;
   landingFacing=flight.end.x>=flight.start.x?1:-1;
   const shot=flight,{result,dest,back}=shot;
   lastResult=diagnosis(shot);
@@ -347,7 +363,7 @@ function renderModal() {
     heading(t('helpEyebrow'),t('helpTitle'),t('helpAction'),dismiss,t('keys'));
     const list=add('div','','help-steps');
     for(let i=1;i<=3;i++){const p=add('p','','',list);add('b',t('help'+i+'Title'),'',p);p.append(document.createElement('br'));p.append(document.createTextNode(t('help'+i)));}
-    for(const key of ['aim','windRules','cloudRules','fork','badges','tourRules','trace'])add('p',t(key),'',list);
+    for(const key of ['airHow','aim','windRules','cloudRules','fork','badges','tourRules','trace'])add('p',t(key),'',list);
   }else if(modalMode==='paused'){
     heading(t('pauseEyebrow'),t('pauseTitle'),t('resume'),dismiss,t('keys'));
     add('p',t('pauseBody'));button(t('book'),openBook);
@@ -384,7 +400,7 @@ $('next').addEventListener('click',()=>showShot(review+1));
 $('train').addEventListener('click',()=>showShot(review,true));
 
 for(const target of [canvas,jumpButton]) {
-  target.addEventListener('pointerdown',event=>{if(event.button!==0)return;event.preventDefault();if(state==='ready'&&overlay.hidden){target.setPointerCapture(event.pointerId);begin(event.pointerId);}});
+  target.addEventListener('pointerdown',event=>{if(event.button!==0)return;event.preventDefault();if(state==='jumping')return brake();if(state==='ready'&&overlay.hidden){target.setPointerCapture(event.pointerId);begin(event.pointerId);}});
   target.addEventListener('pointerup',event=>{event.preventDefault();release(event.pointerId);});
   for(const kind of ['pointercancel','lostpointercapture'])target.addEventListener(kind,e=>{if(e.pointerId===activeInput)cancelCharge();});
   target.addEventListener('contextmenu',event=>event.preventDefault());
@@ -402,7 +418,7 @@ document.addEventListener('keydown',event=>{
     else if(modalMode==='over'||modalMode==='delivered')openBook();
     else closeModal();}return;}
   if(event.code==='KeyR'&&!event.ctrlKey&&!event.metaKey){again();return;}
-  if(event.code==='Space'&&overlay.hidden&&(document.activeElement===document.body||document.activeElement===canvas||document.activeElement===jumpButton)){event.preventDefault();if(!event.repeat)begin('keyboard');}
+  if(event.code==='Space'&&overlay.hidden&&(document.activeElement===document.body||document.activeElement===canvas||document.activeElement===jumpButton)){event.preventDefault();if(!event.repeat){if(state==='jumping')brake();else begin('keyboard');}}
 });
 document.addEventListener('keyup',event=>{if(event.code==='Space'){if(activeInput==='keyboard')event.preventDefault();release('keyboard');}});
 function backgroundPause(){cancelCharge();if(overlay.hidden&&state!=='over')showModal('paused');if(audioContext)audioContext.suspend().catch(()=>{});}
@@ -596,10 +612,14 @@ function preview(){
     const s=shots[review],start=screen(s.start.x,s.start.y),end=screen(s.end.x,s.end.y);
     const v=reducedMotion ? .52 : Math.min(1,((now-ghostAt)%2200)/1500);
     const h=liftLimit(s)*scale/4;
-    const arc=u=>[start.x+(end.x-start.x)*u,start.y+(end.y-start.y)*u-4*h*u*(1-u)];
+    const arc=u=>{
+      const k=Post.fraction(u,s.brake);
+      return [start.x+(end.x-start.x)*k,start.y+(end.y-start.y)*k-4*h*u*(1-u)];
+    };
     ctx.save();ctx.globalAlpha=practice ? .38 : .75;ctx.setLineDash([3,6]);
     line(Array.from({length:41},(_,i)=>arc(i/40)),'#8b5b43',1.8);
     ctx.setLineDash([]);
+    if(s.brake!=null)ellipse(...arc(s.brake),5,5,'#53775c');
     const [x,y]=arc(v);
     if(xiaArt?.naturalWidth&&!practice){
       ctx.save();ctx.globalAlpha=.48;ctx.translate(x,y);ctx.scale(Math.sign(end.x-start.x)*scale*characterScale(),scale*characterScale());
@@ -616,6 +636,11 @@ function preview(){
     const dest=screen(goal.x+.66*goal.rx-8,goal.y-50);
     ctx.save();ctx.translate(from.x+(dest.x-from.x)*v,from.y-52*scale+(dest.y-from.y+52*scale)*v-scale*40*Math.sin(Math.PI*v));
     art.letter(0,0,scale*(1-.5*v),-.26*v);ctx.restore();
+  }
+  if(state==='jumping' && flight.brake!=null){
+    const p=screen(flight.end.x,flight.end.y);
+    ellipse(p.x,p.y,11*scale,5*scale,'#416a59');
+    ellipse(p.x,p.y,6*scale,2*scale,'#fff3d9');
   }
   if((run||practice)&&state==='charging'){
     const shot=calculate(),p=screen(shot.end.x,shot.end.y);
@@ -638,12 +663,16 @@ function update(dt) {
     state='over';showModal(practice?'over':'delivered');
   }
   if(state==='jumping'){
-    const t=clamp((now-flight.startTime)/flight.duration,0,1);player.x=flight.start.x+(flight.end.x-flight.start.x)*t;player.y=flight.start.y+(flight.end.y-flight.start.y)*t;if(t>=1)land();
+    const t=clamp((now-flight.startTime)/flight.duration,0,1);
+    const k=Post.fraction(t,flight.brake);
+    player.x=flight.start.x+(flight.end.x-flight.start.x)*k;
+    player.y=flight.start.y+(flight.end.y-flight.start.y)*k;
+    if(t>=1)land();
   }
   if(state==='falling'&&now-flight.fallStart>630){state='over';showModal('over');}
   if(state==='settling'||state==='ready'||state==='charging'){
     const desired=cameraTarget();const ease=reducedMotion?1:1-Math.exp(-dt*8);camera.x+=(desired.x-camera.x)*ease;camera.y+=(desired.y-camera.y)*ease;
-    if(state==='settling'&&Math.abs(camera.x-desired.x)<8&&Math.abs(camera.y-desired.y)<5){state='ready';jumpButton.disabled=false;if(run)$('first-hint').style.opacity='1';}
+    if(state==='settling'&&Math.abs(camera.x-desired.x)<8&&Math.abs(camera.y-desired.y)<5){state='ready';jumpButton.disabled=false;updateChargeUI(false);if(run)$('first-hint').style.opacity='1';}
   }
   landBounce=Math.max(0,landBounce-dt*3);
   for(const p of particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vz-=120*dt;}
@@ -653,7 +682,7 @@ function update(dt) {
 function liftLimit(shot) {
   const top=Math.max(chapterBottom,course?(height<460?46:88):0)+110*scale*characterScale();
   const clearance=point=>Math.max(0,(screen(point.x,point.y).y-top)/scale);
-  const limit=(Math.sqrt(clearance(shot.start))+Math.sqrt(clearance(shot.end)))**2;
+  const limit=(Math.sqrt(clearance(shot.start))+Math.sqrt(clearance(shot.full||shot.end)))**2;
   return Math.min(4*(100+shot.p*90+Post.lift(shot.here.cloud)),limit);
 }
 function jumpLift(t){return t*(1-t)*liftLimit(flight);}

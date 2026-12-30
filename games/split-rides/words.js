@@ -1,5 +1,6 @@
 BooplandI18n.register('split-rides', {
   "zh-CN": {
+    "spring": "同车蓄满，跨远后快并脚！",
     "threeStars": "不掉心，{n} 步内拿齐星星。",
     "statusPrimary": "星星",
     "statusSecondary": "排数 · 步数",
@@ -32,7 +33,7 @@ BooplandI18n.register('split-rides', {
     "cleared": "已通过",
     "wrong": "目标不对",
     "retryStep": "再看一次",
-    "detail": "拖一只鞋，圈内带脚印的车顶可以落脚。两脚能同车，挂太久或跨太大都会滑倒。集够星，两脚都到终点。",
+    "detail": "拖一只鞋，圈内带脚印的车顶可以落脚。两脚能同车，挂太久或跨太大都会滑倒。集够星，两脚都到终点。 同车蓄满，跨远后快并脚！ ← → 迈向前排，↓ 并到前脚的车上。",
     "cup": "搭车集星赛",
     "rules": "大部分星星都要拿。等车靠拢再换边，尽量两步过一排。",
     "intro": "等两车靠拢再换边摘星",
@@ -45,6 +46,7 @@ BooplandI18n.register('split-rides', {
     "moves": "步数"
   },
   "en": {
+    "spring": "Charge on one car. Step far, then bring feet together!",
     "threeStars": "Keep all hearts and collect every star in at most {n} moves.",
     "statusPrimary": "Stars",
     "statusSecondary": "Row · Steps",
@@ -77,7 +79,7 @@ BooplandI18n.register('split-rides', {
     "cleared": "Cleared",
     "wrong": "Wrong target",
     "retryStep": "Replay",
-    "detail": "Drag one shoe onto a roof with a paw. Both feet can share a ride. Hanging too long or stretching too far costs a heart. Get enough stars and finish with both feet.",
+    "detail": "Drag one shoe onto a roof with a paw. Both feet can share a ride. Hanging too long or stretching too far costs a heart. Get enough stars and finish with both feet. Charge on one car. Step far, then bring feet together! ← → step to the next row. ↓ brings both feet to the leading car.",
     "cup": "Star rides",
     "rules": "You need almost every star. Wait for the cars to meet before switching sides. Aim for two steps per row.",
     "intro": "Wait for a close pass to switch lanes",
@@ -90,6 +92,7 @@ BooplandI18n.register('split-rides', {
     "moves": "Steps"
   },
   "ja": {
+    "spring": "同じ車で力をため、大股の後は足をそろえよう！",
     "threeStars": "ハートを失わず、{n}手以内に星を全部集めよう。",
     "statusPrimary": "星",
     "statusSecondary": "列・歩数",
@@ -122,7 +125,7 @@ BooplandI18n.register('split-rides', {
     "cleared": "クリア数",
     "wrong": "狙いが違うよ",
     "retryStep": "もう一度見る",
-    "detail": "靴を肉球の屋根へ。両足を同じ車に置けるよ。宙づりや開脚が長いと滑る。星を集め両足でゴール。",
+    "detail": "靴を肉球の屋根へ。両足を同じ車に置けるよ。宙づりや開脚が長いと滑る。星を集め両足でゴール。 同じ車で力をため、大股の後は足をそろえよう！ ← →で次の列、↓で前足の車にそろえます。",
     "cup": "星集め便",
     "rules": "ほぼ全ての星が必要。車が近づいたら移ろう。各列は二歩が理想。",
     "intro": "近づいたら渡って星を取る",
@@ -135,6 +138,7 @@ BooplandI18n.register('split-rides', {
     "moves": "歩数"
   },
   "ko": {
+    "spring": "한 차에서 힘을 모아 멀리 딛고 발을 모아요!",
     "threeStars": "하트를 잃지 않고 {n}번 안에 별을 모두 모으세요.",
     "statusPrimary": "별",
     "statusSecondary": "줄 · 걸음",
@@ -167,7 +171,7 @@ BooplandI18n.register('split-rides', {
     "cleared": "완료",
     "wrong": "다른 목표예요",
     "retryStep": "다시 보기",
-    "detail": "신발을 발자국 지붕에 놓아요. 두 발이 함께 타도 돼요. 너무 오래 들거나 벌리면 넘어져요. 별을 모아 두 발로 도착해요.",
+    "detail": "신발을 발자국 지붕에 놓아요. 두 발이 함께 타도 돼요. 너무 오래 들거나 벌리면 넘어져요. 별을 모아 두 발로 도착해요. 한 차에서 힘을 모아 멀리 딛고 발을 모아요! ← →로 앞줄에 딛고 ↓로 앞발 차에 모아요.",
     "cup": "별 모으기",
     "rules": "별을 거의 다 모아요. 차가 가까워질 때 두 걸음으로 옮겨요.",
     "intro": "가까워지면 건너서 별 따기",
@@ -180,6 +184,7 @@ BooplandI18n.register('split-rides', {
     "moves": "걸음"
   },
   "fr": {
+    "spring": "Chargez sur un toit. Grand pas, puis pieds joints !",
     "threeStars": "Garde tous tes cœurs et prends toutes les étoiles en {n} pas maximum.",
     "statusPrimary": "Étoiles",
     "statusSecondary": "Rang · Pas",
@@ -212,7 +217,7 @@ BooplandI18n.register('split-rides', {
     "cleared": "Réussis",
     "wrong": "Mauvaise cible",
     "retryStep": "Revoir",
-    "detail": "Pose une chaussure sur une empreinte. Les deux pieds peuvent partager un toit. En restant suspendu ou écarté, tu glisses. Rassemble les étoiles et arrive à deux pieds.",
+    "detail": "Pose une chaussure sur une empreinte. Les deux pieds peuvent partager un toit. En restant suspendu ou écarté, tu glisses. Rassemble les étoiles et arrive à deux pieds. Chargez sur un toit. Grand pas, puis pieds joints ! ← → pour le rang suivant, ↓ pour se regrouper sur le toit de devant.",
     "cup": "Trajet étoilé",
     "rules": "Vise presque toutes les étoiles. Change de côté quand les voitures se rapprochent. Deux pas par rangée suffisent.",
     "intro": "Change de voie au plus près",
@@ -225,6 +230,7 @@ BooplandI18n.register('split-rides', {
     "moves": "Pas"
   },
   "de": {
+    "spring": "Auf einem Dach aufladen. Weit treten, Füße nachziehen!",
     "threeStars": "Behalte alle Herzen und sammle alle Sterne in höchstens {n} Zügen.",
     "statusPrimary": "Sterne",
     "statusSecondary": "Reihe · Schritte",
@@ -257,7 +263,7 @@ BooplandI18n.register('split-rides', {
     "cleared": "Gelöst",
     "wrong": "Falsches Ziel",
     "retryStep": "Ansehen",
-    "detail": "Schuh auf Pfoten setzen. Beide Füße passen aufs Dach. Zu langes Hängen oder Spreizen kostet ein Herz. Mit genug Sternen auf beiden Füßen ins Ziel.",
+    "detail": "Schuh auf Pfoten setzen. Beide Füße passen aufs Dach. Zu langes Hängen oder Spreizen kostet ein Herz. Mit genug Sternen auf beiden Füßen ins Ziel. Auf einem Dach aufladen. Weit treten, Füße nachziehen! ← → zur nächsten Reihe, ↓ zieht beide Füße aufs vordere Dach.",
     "cup": "Sternfahrt",
     "rules": "Hol fast alle Sterne. Wechsle bei kleinem Abstand. Zwei Schritte pro Reihe reichen.",
     "intro": "Bei kleinem Abstand wechseln",
@@ -270,6 +276,7 @@ BooplandI18n.register('split-rides', {
     "moves": "Schritte"
   },
   "es": {
+    "spring": "Carga en un techo. ¡Da un paso largo y junta los pies!",
     "threeStars": "Conserva todos los corazones y recoge las estrellas en {n} pasos o menos.",
     "statusPrimary": "Estrellas",
     "statusSecondary": "Fila · Pasos",
@@ -302,7 +309,7 @@ BooplandI18n.register('split-rides', {
     "cleared": "Superados",
     "wrong": "Otro objetivo",
     "retryStep": "Repetir",
-    "detail": "Lleva un pie a una huella. Caben dos en el techo. Si tardas o te estiras mucho, resbalas. Junta estrellas y llega con ambos pies.",
+    "detail": "Lleva un pie a una huella. Caben dos en el techo. Si tardas o te estiras mucho, resbalas. Junta estrellas y llega con ambos pies. Carga en un techo. ¡Da un paso largo y junta los pies! ← → para avanzar, ↓ junta los pies en el coche delantero.",
     "cup": "Ruta de estrellas",
     "rules": "Consigue casi todas las estrellas. Cambia de lado cuando se acerquen. Intenta dar dos pasos por fila.",
     "intro": "Cambia de carril al acercarse",
@@ -315,6 +322,7 @@ BooplandI18n.register('split-rides', {
     "moves": "Pasos"
   },
   "pt-BR": {
+    "spring": "Carregue no mesmo carro. Passo longo, depois junte os pés!",
     "threeStars": "Guarde todos os corações e pegue todas as estrelas em até {n} passos.",
     "statusPrimary": "Estrelas",
     "statusSecondary": "Fila · Passos",
@@ -347,7 +355,7 @@ BooplandI18n.register('split-rides', {
     "cleared": "Concluídas",
     "wrong": "Alvo errado",
     "retryStep": "Rever",
-    "detail": "Leve um pé até uma pegada. Cabem dois no teto. Se demorar ou se esticar demais, você cai. Junte estrelas e chegue com os dois pés.",
+    "detail": "Leve um pé até uma pegada. Cabem dois no teto. Se demorar ou se esticar demais, você cai. Junte estrelas e chegue com os dois pés. Carregue no mesmo carro. Passo longo, depois junte os pés! ← → avança, ↓ junta os pés no carro da frente.",
     "cup": "Rota estelar",
     "rules": "Pegue quase todas as estrelas. Troque de lado quando os carros se aproximarem. Tente dois passos por fila.",
     "intro": "Troque de lado ao se aproximarem",
@@ -360,6 +368,7 @@ BooplandI18n.register('split-rides', {
     "moves": "Passos"
   },
   "vi": {
+    "spring": "Lấy đà trên cùng xe, bước xa rồi khép chân!",
     "threeStars": "Giữ đủ tim và nhặt hết sao trong tối đa {n} bước.",
     "statusPrimary": "Sao",
     "statusSecondary": "Hàng · Bước",
@@ -392,7 +401,7 @@ BooplandI18n.register('split-rides', {
     "cleared": "Đã qua",
     "wrong": "Sai mục tiêu",
     "retryStep": "Xem lại",
-    "detail": "Kéo một chiếc giày đến nóc xe có dấu chân trong vòng tròn. Hai chân có thể đứng cùng xe. Nhấc chân quá lâu hoặc xoạc quá rộng sẽ trượt. Nhặt đủ sao và đưa cả hai chân về đích.",
+    "detail": "Kéo một chiếc giày đến nóc xe có dấu chân trong vòng tròn. Hai chân có thể đứng cùng xe. Nhấc chân quá lâu hoặc xoạc quá rộng sẽ trượt. Nhặt đủ sao và đưa cả hai chân về đích. Lấy đà trên cùng xe, bước xa rồi khép chân! ← → bước lên hàng trước, ↓ khép chân lên xe phía trước.",
     "cup": "Đi nhờ nhặt sao",
     "rules": "Cần nhặt gần hết sao. Đợi hai xe sát nhau rồi đổi bên. Cố qua mỗi hàng trong hai bước.",
     "intro": "Đợi hai xe lại gần rồi đổi bên nhặt sao.",
@@ -405,6 +414,7 @@ BooplandI18n.register('split-rides', {
     "moves": "Bước"
   },
   "tr": {
+    "spring": "Aynı araçta güç topla. Uzağa basıp ayaklarını birleştir!",
     "threeStars": "Can kaybetmeden en fazla {n} adımda tüm yıldızları topla.",
     "statusPrimary": "Yıldızlar",
     "statusSecondary": "Sıra · Adım",
@@ -437,7 +447,7 @@ BooplandI18n.register('split-rides', {
     "cleared": "Geçildi",
     "wrong": "Yanlış hedef",
     "retryStep": "Tekrar izle",
-    "detail": "Bir ayakkabıyı çember içindeki ayak izine sürükle. İki ayak aynı araçta durabilir. Ayağını uzun süre havada tutar veya çok açarsan kayarsın. Yeterli yıldızı topla ve iki ayağınla bitişe ulaş.",
+    "detail": "Bir ayakkabıyı çember içindeki ayak izine sürükle. İki ayak aynı araçta durabilir. Ayağını uzun süre havada tutar veya çok açarsan kayarsın. Yeterli yıldızı topla ve iki ayağınla bitişe ulaş. Aynı araçta güç topla. Uzağa basıp ayaklarını birleştir! ← → öne adım atar, ↓ iki ayağı öndeki araçta birleştirir.",
     "cup": "Yıldız yolculuğu",
     "rules": "Yıldızların çoğunu topla. Taraf değiştirmek için araçların yaklaşmasını bekle. Her sırayı iki adımda geçmeye çalış.",
     "intro": "Araçlar yaklaşınca diğer tarafa geçip yıldızı al.",
@@ -450,6 +460,7 @@ BooplandI18n.register('split-rides', {
     "moves": "Adım"
   },
   "id": {
+    "spring": "Isi tenaga di satu mobil. Melangkah jauh lalu rapatkan kaki!",
     "threeStars": "Ambil semua bintang dalam maksimal {n} langkah tanpa kehilangan nyawa.",
     "statusPrimary": "Bintang",
     "statusSecondary": "Baris · Langkah",
@@ -482,7 +493,7 @@ BooplandI18n.register('split-rides', {
     "cleared": "Selesai",
     "wrong": "Salah sasaran",
     "retryStep": "Lihat lagi",
-    "detail": "Seret satu sepatu ke jejak kaki dalam lingkaran di atap. Kedua kaki boleh di mobil yang sama. Terlalu lama mengangkat kaki atau melangkah terlalu lebar membuatmu tergelincir. Kumpulkan cukup bintang dan bawa kedua kaki ke garis akhir.",
+    "detail": "Seret satu sepatu ke jejak kaki dalam lingkaran di atap. Kedua kaki boleh di mobil yang sama. Terlalu lama mengangkat kaki atau melangkah terlalu lebar membuatmu tergelincir. Kumpulkan cukup bintang dan bawa kedua kaki ke garis akhir. Isi tenaga di satu mobil. Melangkah jauh lalu rapatkan kaki! ← → maju satu baris, ↓ rapatkan kaki di mobil depan.",
     "cup": "Kumpulkan bintang",
     "rules": "Ambil sebagian besar bintang. Tunggu mobil mendekat sebelum berpindah sisi. Coba lewati setiap baris dalam dua langkah.",
     "intro": "Saat mobil mendekat, pindah sisi untuk mengambil bintang.",
@@ -495,6 +506,7 @@ BooplandI18n.register('split-rides', {
     "moves": "Langkah"
   },
   "zh-TW": {
+    "spring": "同車蓄滿，跨遠後快併腳！",
     "threeStars": "不掉心，{n} 步內拿齊星星。",
     "statusPrimary": "星星",
     "statusSecondary": "排數 · 步數",
@@ -527,7 +539,7 @@ BooplandI18n.register('split-rides', {
     "cleared": "已透過",
     "wrong": "目標不對",
     "retryStep": "再看一次",
-    "detail": "拖一隻鞋，圈內帶腳印的車頂可以落腳。兩腳能同車，掛太久或跨太大都會滑倒。集夠星，兩腳都到終點。",
+    "detail": "拖一隻鞋，圈內帶腳印的車頂可以落腳。兩腳能同車，掛太久或跨太大都會滑倒。集夠星，兩腳都到終點。 同車蓄滿，跨遠後快併腳！ ← → 邁向前排，↓ 併到前腳的車上。",
     "cup": "搭車集星賽",
     "rules": "大部分星星都要拿。等車靠攏再換邊，儘量兩步過一排。",
     "intro": "等兩車靠攏再換邊摘星",
@@ -540,6 +552,7 @@ BooplandI18n.register('split-rides', {
     "moves": "步數"
   },
   "ru": {
+    "spring": "Копите силу на одной крыше. Шагните далеко и сведите ноги!",
     "threeStars": "Собери все звёзды за {n} ходов или меньше, не теряя жизней.",
     "statusPrimary": "Звёзды",
     "statusSecondary": "Ряд · Шаги",
@@ -572,7 +585,7 @@ BooplandI18n.register('split-rides', {
     "cleared": "Пройдено",
     "wrong": "Не та цель",
     "retryStep": "Ещё раз",
-    "detail": "Перенеси ботинок на крышу со следом внутри круга. Обе ноги могут стоять на одной машине. Если мешкать или слишком широко шагнуть, можно поскользнуться. Собери нужные звёзды и поставь обе ноги на финиш.",
+    "detail": "Перенеси ботинок на крышу со следом внутри круга. Обе ноги могут стоять на одной машине. Если мешкать или слишком широко шагнуть, можно поскользнуться. Собери нужные звёзды и поставь обе ноги на финиш. Копите силу на одной крыше. Шагните далеко и сведите ноги! ← → шаг вперёд, ↓ сводит ноги на передней машине.",
     "cup": "Гонка за звёздами",
     "rules": "Потребуются почти все звёзды. Когда машины сблизятся, смени сторону. Старайся проходить ряд за два шага.",
     "intro": "Дождись сближения машин и шагни за звездой на другую сторону.",
@@ -585,6 +598,7 @@ BooplandI18n.register('split-rides', {
     "moves": "Шаги"
   },
   "it": {
+    "spring": "Carica su un solo tetto. Passo lungo, poi piedi uniti!",
     "threeStars": "Conserva tutti i cuori e raccogli ogni stella in non più di {n} passi.",
     "statusPrimary": "Stelle",
     "statusSecondary": "Fila · Passi",
@@ -617,7 +631,7 @@ BooplandI18n.register('split-rides', {
     "cleared": "Superato",
     "wrong": "Bersaglio sbagliato",
     "retryStep": "Rivedi",
-    "detail": "Trascina una scarpa sull’impronta di un tetto nel cerchio. Puoi tenere entrambi i piedi sulla stessa auto. Se aspetti troppo o allarghi troppo le gambe, scivoli. Raccogli le stelle richieste e porta entrambi i piedi al traguardo.",
+    "detail": "Trascina una scarpa sull’impronta di un tetto nel cerchio. Puoi tenere entrambi i piedi sulla stessa auto. Se aspetti troppo o allarghi troppo le gambe, scivoli. Raccogli le stelle richieste e porta entrambi i piedi al traguardo. Carica su un solo tetto. Passo lungo, poi piedi uniti! ← → avanza, ↓ unisce i piedi sull’auto davanti.",
     "cup": "Corsa alle stelle",
     "rules": "Servono quasi tutte le stelle. Aspetta che le auto si avvicinino per cambiare lato. Cerca di superare ogni fila in due passi.",
     "intro": "Aspetta che le auto si avvicinino e cambia lato per prendere la stella.",

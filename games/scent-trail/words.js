@@ -1,5 +1,6 @@
 BooplandI18n.register("scent-trail", {
   "zh-CN": {
+    "share": "分香",
     "help": "玩法",
     "close": "关闭",
     "again": "重来",
@@ -57,7 +58,7 @@ BooplandI18n.register("scent-trail", {
     "redo": "重做",
     "title": "蚂蚁闻香路",
     "quick": "点路加香，再点擦除。工蚁跟浓香，搬到果子会给回程补香。",
-    "how": "每批可改一段或直接出发。加香 +3，最高 7。等香时按批次和队内顺序轮流探路，箭头预告真实路线。每批结束各段减 1，搬回一颗沿途加 2。星标是改路次数上限。 点下方带风的批次可查看那次吹哪段。只看风向不会改变这一批的路线。",
+    "how": "每批可改一段或直接出发。加香 +3，最高 7。等香时按批次和队内顺序轮流探路，箭头预告真实路线。每批结束各段减 1，搬回一颗沿途加 2。星标是改路次数上限。 点下方带风的批次可查看那次吹哪段。只看风向不会改变这一批的路线。 点 ⇄ 平分同一路口的香气，多出的一点给原来较淡的路，算一次改路。",
     "chapter": "穿堂风",
     "newRule": "蓝风吹过的路本轮散香 4 点，回巢再补香。",
     "erase": "擦除",
@@ -68,6 +69,7 @@ BooplandI18n.register("scent-trail", {
     "intro": "蓝风吹过的路本轮散香 4 点，回巢再补香。"
   },
   "en": {
+    "share": "Share",
     "help": "How to play",
     "close": "Close",
     "again": "Retry",
@@ -125,7 +127,7 @@ BooplandI18n.register("scent-trail", {
     "redo": "Redo",
     "title": "Follow the Scent",
     "quick": "Tap a path to scent it, again to erase. Ants follow stronger scents and reinforce successful routes.",
-    "how": "Edit one edge per wave or launch as is. Add 3 up to 7. On ties, scouts alternate by wave and order. Arrows preview paths. All edges fade by 1, then each fruit adds 2 along its path. Star counts edits. Tap a windy wave below to see the affected path. This leaves the current wave unchanged.",
+    "how": "Edit one edge per wave or launch as is. Add 3 up to 7. On ties, scouts alternate by wave and order. Arrows preview paths. All edges fade by 1, then each fruit adds 2 along its path. Star counts edits. Tap a windy wave below to see the affected path. This leaves the current wave unchanged. Tap ⇄ to split a fork’s scent evenly. The weaker path gets any odd point. This costs one edit.",
     "chapter": "Crosswind",
     "newRule": "Blue wind fades 4 scent before the return.",
     "erase": "Erase",
@@ -136,6 +138,7 @@ BooplandI18n.register("scent-trail", {
     "intro": "Blue wind fades 4 scent before the return."
   },
   "ja": {
+    "share": "分配",
     "help": "遊び方",
     "close": "閉じる",
     "again": "やり直す",
@@ -193,7 +196,7 @@ BooplandI18n.register("scent-trail", {
     "redo": "やり直す",
     "title": "香りの道しるべ",
     "quick": "道を押して香りを足し、もう一度で消す。アリは強い香りを追い、収穫で補う。",
-    "how": "毎回1本変更か出発。+3で上限7。同点なら順に交互に探索。矢印で予告。全道−1の後、果実1個につき道に+2。星は変更数。 下の風の印でその回に風が吹く道を確認。今の道は変わらない。",
+    "how": "毎回1本変更か出発。+3で上限7。同点なら順に交互に探索。矢印で予告。全道−1の後、果実1個につき道に+2。星は変更数。 下の風の印でその回に風が吹く道を確認。今の道は変わらない。 ⇄で分岐の香りを等分。余りは元の薄い道へ。変更1回分です。",
     "chapter": "風の谷",
     "newRule": "青い風の道は補充前に4減る。",
     "erase": "消す",
@@ -204,6 +207,7 @@ BooplandI18n.register("scent-trail", {
     "intro": "青い風の道は補充前に4減る。"
   },
   "ko": {
+    "share": "나누기",
     "help": "게임 방법",
     "close": "닫기",
     "again": "다시",
@@ -261,7 +265,7 @@ BooplandI18n.register("scent-trail", {
     "redo": "다시 실행",
     "title": "개미 향기 길",
     "quick": "길을 눌러 향을 더하고 다시 눌러 지워요. 개미는 진한 향을 따라가고 수확하면 보충해요.",
-    "how": "매번 길 하나를 바꾸거나 출발해요. +3 최대 7. 같으면 차례로 번갈아 탐색해요. 화살표가 길을 보여줘요. 모두 −1 후 과일마다 +2. 별은 변경 수예요. 아래 바람 표시로 해당 경로를 확인해요. 현재 경로는 바뀌지 않아요.",
+    "how": "매번 길 하나를 바꾸거나 출발해요. +3 최대 7. 같으면 차례로 번갈아 탐색해요. 화살표가 길을 보여줘요. 모두 −1 후 과일마다 +2. 별은 변경 수예요. 아래 바람 표시로 해당 경로를 확인해요. 현재 경로는 바뀌지 않아요. ⇄를 누르면 갈림길 향을 반씩 나눠요. 남는 1은 약했던 길로 가요. 변경 1회예요.",
     "chapter": "샛바람",
     "newRule": "파란 바람은 돌아오기 전 향을 4 줄여요.",
     "erase": "지우기",
@@ -272,6 +276,7 @@ BooplandI18n.register("scent-trail", {
     "intro": "파란 바람은 돌아오기 전 향을 4 줄여요."
   },
   "fr": {
+    "share": "Répartir",
     "help": "Règles",
     "close": "Fermer",
     "again": "Rejouer",
@@ -329,7 +334,7 @@ BooplandI18n.register("scent-trail", {
     "redo": "Rétablir",
     "title": "Sur la piste",
     "quick": "Touche pour parfumer, encore pour effacer. Les fourmis suivent et renforcent les pistes fructueuses.",
-    "how": "Une piste par vague ou départ direct. +3, maximum 7. À égalité alternance selon la vague et l’ordre. Flèches de prévision. Chaque piste perd 1 puis reçoit 2 par fruit. Étoile pour les modifications. Touche une vague venteuse pour voir le chemin touché. La vague en cours ne change pas.",
+    "how": "Une piste par vague ou départ direct. +3, maximum 7. À égalité alternance selon la vague et l’ordre. Flèches de prévision. Chaque piste perd 1 puis reçoit 2 par fruit. Étoile pour les modifications. Touche une vague venteuse pour voir le chemin touché. La vague en cours ne change pas. Touchez ⇄ pour partager l’odeur à la bifurcation. Le point restant va au côté le plus faible. Cela compte pour une action.",
     "chapter": "Courant d’air",
     "newRule": "Le vent bleu retire 4 avant le retour.",
     "erase": "Effacer",
@@ -340,6 +345,7 @@ BooplandI18n.register("scent-trail", {
     "intro": "Le vent bleu retire 4 avant le retour."
   },
   "de": {
+    "share": "Teilen",
     "help": "Anleitung",
     "close": "Schließen",
     "again": "Neustart",
@@ -397,7 +403,7 @@ BooplandI18n.register("scent-trail", {
     "redo": "Wiederholen",
     "title": "Duftspur",
     "quick": "Tippe für Duft, erneut zum Löschen. Ameisen folgen stärkeren Spuren und verstärken sie bei Erfolg.",
-    "how": "Pro Welle einen Weg ändern oder los. +3 bis 7. Bei Gleichstand abwechselnd je Welle und Reihe. Pfeile zeigen Wege. Alles verliert 1, dann +2 je Frucht entlang der Spur. Stern zählt Änderungen. Tippe unten auf Wind, um den betroffenen Weg zu sehen. Das ändert die aktuelle Welle nicht.",
+    "how": "Pro Welle einen Weg ändern oder los. +3 bis 7. Bei Gleichstand abwechselnd je Welle und Reihe. Pfeile zeigen Wege. Alles verliert 1, dann +2 je Frucht entlang der Spur. Stern zählt Änderungen. Tippe unten auf Wind, um den betroffenen Weg zu sehen. Das ändert die aktuelle Welle nicht. ⇄ teilt die Duftspur an einer Gabelung. Ein Restpunkt geht an die schwächere Spur. Das zählt als eine Änderung.",
     "chapter": "Seitenwind",
     "newRule": "Blauer Wind löscht 4 vor der Rückkehr.",
     "erase": "Löschen",
@@ -408,6 +414,7 @@ BooplandI18n.register("scent-trail", {
     "intro": "Blauer Wind löscht 4 vor der Rückkehr."
   },
   "es": {
+    "share": "Repartir",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "again": "Reiniciar",
@@ -465,7 +472,7 @@ BooplandI18n.register("scent-trail", {
     "redo": "Rehacer",
     "title": "Rastro de hormigas",
     "quick": "Toca para perfumar y otra vez para borrar. Siguen el olor más fuerte y lo refuerzan al recoger fruta.",
-    "how": "Un cambio por oleada o sal ya. +3 hasta 7. Empates alternan por turno y orden. Flechas de previsión. Todo pierde 1 y suma 2 por fruta en la ruta. Estrella por cambios. Toca el viento para ver la ruta afectada. No cambia la tanda actual.",
+    "how": "Un cambio por oleada o sal ya. +3 hasta 7. Empates alternan por turno y orden. Flechas de previsión. Todo pierde 1 y suma 2 por fruta en la ruta. Estrella por cambios. Toca el viento para ver la ruta afectada. No cambia la tanda actual. Toca ⇄ para repartir el olor en una bifurcación. El punto sobrante va a la ruta más débil. Cuenta como un cambio.",
     "chapter": "Viento cruzado",
     "newRule": "El viento azul resta 4 antes de volver.",
     "erase": "Borrar",
@@ -476,6 +483,7 @@ BooplandI18n.register("scent-trail", {
     "intro": "El viento azul resta 4 antes de volver."
   },
   "pt-BR": {
+    "share": "Dividir",
     "help": "Como jogar",
     "close": "Fechar",
     "again": "Reiniciar",
@@ -533,7 +541,7 @@ BooplandI18n.register("scent-trail", {
     "redo": "Refazer",
     "title": "Trilha de formigas",
     "quick": "Toque para perfumar e de novo para apagar. Seguem o cheiro forte e reforçam caminhos com fruta.",
-    "how": "Uma mudança por onda ou saída direta. +3 até 7. Empates alternam por onda e ordem. Setas mostram caminhos. Tudo perde 1 e soma 2 por fruta na trilha. Estrela conta mudanças. Toque no vento para ver o caminho afetado. A leva atual não muda.",
+    "how": "Uma mudança por onda ou saída direta. +3 até 7. Empates alternam por onda e ordem. Setas mostram caminhos. Tudo perde 1 e soma 2 por fruta na trilha. Estrela conta mudanças. Toque no vento para ver o caminho afetado. A leva atual não muda. Toque em ⇄ para dividir o cheiro da bifurcação. A sobra vai ao caminho mais fraco. Conta como uma alteração.",
     "chapter": "Vento cruzado",
     "newRule": "O vento azul tira 4 antes da volta.",
     "erase": "Apagar",
@@ -544,6 +552,7 @@ BooplandI18n.register("scent-trail", {
     "intro": "O vento azul tira 4 antes da volta."
   },
   "vi": {
+    "share": "Chia",
     "help": "Cách chơi",
     "close": "Đóng",
     "again": "Chơi lại",
@@ -601,7 +610,7 @@ BooplandI18n.register("scent-trail", {
     "redo": "Làm lại",
     "title": "Kiến theo mùi",
     "quick": "Chạm đường để thêm mùi, chạm nữa để xóa. Kiến đi theo mùi đậm hơn và để lại mùi khi tha quả về.",
-    "how": "Mỗi đợt, đổi một đoạn hoặc cho kiến đi ngay. Thêm 3 điểm mùi, tối đa 7. Nếu mùi bằng nhau, kiến luân phiên chọn đường theo đợt và thứ tự xuất phát. Mũi tên cho biết lộ trình. Hết đợt, mỗi đoạn mất 1 điểm, rồi mỗi quả mang về cộng 2 điểm trên đường đi. Ngôi sao cho biết số lần sửa tối đa để đạt ba sao. Chạm đợt có gió để xem đoạn bị thổi mà không đổi lộ trình.",
+    "how": "Mỗi đợt, đổi một đoạn hoặc cho kiến đi ngay. Thêm 3 điểm mùi, tối đa 7. Nếu mùi bằng nhau, kiến luân phiên chọn đường theo đợt và thứ tự xuất phát. Mũi tên cho biết lộ trình. Hết đợt, mỗi đoạn mất 1 điểm, rồi mỗi quả mang về cộng 2 điểm trên đường đi. Ngôi sao cho biết số lần sửa tối đa để đạt ba sao. Chạm đợt có gió để xem đoạn bị thổi mà không đổi lộ trình. Nhấn ⇄ để chia đều hương ở ngã rẽ. Điểm dư cho đường nhạt hơn. Tính một lần sửa.",
     "chapter": "Gió ngang",
     "newRule": "Đường có gió xanh mất 4 điểm mùi thay vì 1, rồi kiến tha quả về mới thêm mùi.",
     "erase": "Xóa",
@@ -612,6 +621,7 @@ BooplandI18n.register("scent-trail", {
     "intro": "Đường có gió xanh mất 4 điểm mùi thay vì 1, rồi kiến tha quả về mới thêm mùi."
   },
   "tr": {
+    "share": "Paylaş",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "again": "Baştan",
@@ -669,7 +679,7 @@ BooplandI18n.register("scent-trail", {
     "redo": "Yinele",
     "title": "Karıncanın koku izi",
     "quick": "Yola dokunup koku bırak, tekrar dokunup sil. Karıncalar yoğun kokuyu izler, meyveyle dönerken izi güçlendirir.",
-    "how": "Her tur bir yolu değiştir ya da karıncaları doğrudan gönder. Koku 3 artar, en çok 7 olur. Eşitlikte tur ve çıkış sırasına göre sırayla yol seçerler. Oklar gidecekleri yolu gösterir. Tur sonunda her yol 1 puan kaybeder. Getirilen her meyve kendi yoluna 2 puan ekler. Yıldız üç yıldız için değişiklik sınırını gösterir. Rüzgârlı tura dokunarak rotayı değiştirmeden hangi yolun etkilendiğini gör.",
+    "how": "Her tur bir yolu değiştir ya da karıncaları doğrudan gönder. Koku 3 artar, en çok 7 olur. Eşitlikte tur ve çıkış sırasına göre sırayla yol seçerler. Oklar gidecekleri yolu gösterir. Tur sonunda her yol 1 puan kaybeder. Getirilen her meyve kendi yoluna 2 puan ekler. Yıldız üç yıldız için değişiklik sınırını gösterir. Rüzgârlı tura dokunarak rotayı değiştirmeden hangi yolun etkilendiğini gör. ⇄ ile kavşaktaki kokuyu böl. Artan puan daha zayıf yola gider. Bir değişiklik sayılır.",
     "chapter": "Yan rüzgâr",
     "newRule": "Mavi rüzgârın estiği yol 1 yerine 4 puan kaybeder. Ardından meyveyle dönenler kokuyu artırır.",
     "erase": "Sil",
@@ -680,6 +690,7 @@ BooplandI18n.register("scent-trail", {
     "intro": "Mavi rüzgârın estiği yol 1 yerine 4 puan kaybeder. Ardından meyveyle dönenler kokuyu artırır."
   },
   "id": {
+    "share": "Bagi",
     "help": "Cara bermain",
     "close": "Tutup",
     "again": "Ulang",
@@ -737,7 +748,7 @@ BooplandI18n.register("scent-trail", {
     "redo": "Ulangi",
     "title": "Jalur Aroma Semut",
     "quick": "Ketuk jalur untuk menambah aroma, ketuk lagi untuk menghapusnya. Semut mengikuti aroma terkuat dan memperkuatnya saat membawa pulang buah.",
-    "how": "Tiap gelombang, ubah satu ruas atau langsung berangkat. Aroma bertambah 3 hingga batas 7. Jika sama kuat, semut bergantian memilih sesuai gelombang dan urutan berangkat. Panah menunjukkan rute. Setelah itu tiap ruas kehilangan 1 poin, lalu tiap buah yang dibawa pulang menambah 2 poin di sepanjang rutenya. Bintang menunjukkan batas perubahan untuk meraih tiga bintang. Ketuk gelombang berangin untuk melihat ruas yang terkena tanpa mengubah rute.",
+    "how": "Tiap gelombang, ubah satu ruas atau langsung berangkat. Aroma bertambah 3 hingga batas 7. Jika sama kuat, semut bergantian memilih sesuai gelombang dan urutan berangkat. Panah menunjukkan rute. Setelah itu tiap ruas kehilangan 1 poin, lalu tiap buah yang dibawa pulang menambah 2 poin di sepanjang rutenya. Bintang menunjukkan batas perubahan untuk meraih tiga bintang. Ketuk gelombang berangin untuk melihat ruas yang terkena tanpa mengubah rute. Ketuk ⇄ untuk membagi aroma di simpang. Sisa satu poin masuk ke jalur yang lebih lemah. Dihitung satu perubahan.",
     "chapter": "Angin silang",
     "newRule": "Jalur berangin biru kehilangan 4 poin aroma, bukan 1. Setelah itu semut yang membawa buah menambah aroma.",
     "erase": "Hapus",
@@ -748,6 +759,7 @@ BooplandI18n.register("scent-trail", {
     "intro": "Jalur berangin biru kehilangan 4 poin aroma, bukan 1. Setelah itu semut yang membawa buah menambah aroma."
   },
   "zh-TW": {
+    "share": "分香",
     "help": "玩法",
     "close": "關閉",
     "again": "重來",
@@ -805,7 +817,7 @@ BooplandI18n.register("scent-trail", {
     "redo": "重做",
     "title": "螞蟻聞香路",
     "quick": "點路加香，再點擦除。工蟻跟濃香，搬到果子會給回程補香。",
-    "how": "每批可改一段或直接出發。加香 +3，最高 7。等香時按批次和隊內順序輪流探路，箭頭預告真實路線。每批結束各段減 1，搬回一顆沿途加 2。星標是改路次數上限。 點下方帶風的批次可檢視那次吹哪段。只看風向不會改變這一批的路線。",
+    "how": "每批可改一段或直接出發。加香 +3，最高 7。等香時按批次和隊內順序輪流探路，箭頭預告真實路線。每批結束各段減 1，搬回一顆沿途加 2。星標是改路次數上限。 點下方帶風的批次可檢視那次吹哪段。只看風向不會改變這一批的路線。 點 ⇄ 平分同一路口的香氣，多出的一點給原來較淡的路，算一次改路。",
     "chapter": "穿堂風",
     "newRule": "藍風吹過的路本輪散香 4 點，回巢再補香。",
     "erase": "擦除",
@@ -816,6 +828,7 @@ BooplandI18n.register("scent-trail", {
     "intro": "藍風吹過的路本輪散香 4 點，回巢再補香。"
   },
   "ru": {
+    "share": "Делить",
     "help": "Как играть",
     "close": "Закрыть",
     "again": "Заново",
@@ -873,7 +886,7 @@ BooplandI18n.register("scent-trail", {
     "redo": "Вернуть",
     "title": "Муравьиный след",
     "quick": "Коснись тропы, чтобы усилить запах, и ещё раз, чтобы стереть его. Муравьи бегут туда, где пахнет сильнее, и усиливают след, когда несут плоды.",
-    "how": "Перед каждой отправкой измени один участок или оставь всё как есть. Запах усиливается на 3, максимум до 7. При равенстве муравьи чередуют пути с учётом номера группы и порядка выхода. Стрелки показывают маршрут. В конце хода запах везде слабеет на 1, а каждый плод на обратном пути прибавляет 2. У звезды указан предел правок для трёх звёзд. Коснись значка ветра внизу, чтобы увидеть участок. Текущий путь не изменится.",
+    "how": "Перед каждой отправкой измени один участок или оставь всё как есть. Запах усиливается на 3, максимум до 7. При равенстве муравьи чередуют пути с учётом номера группы и порядка выхода. Стрелки показывают маршрут. В конце хода запах везде слабеет на 1, а каждый плод на обратном пути прибавляет 2. У звезды указан предел правок для трёх звёзд. Коснись значка ветра внизу, чтобы увидеть участок. Текущий путь не изменится. Кнопка ⇄ делит запах на развилке поровну. Остаток идёт на более слабую тропу. Это одно изменение.",
     "chapter": "Сквозняк",
     "newRule": "Голубой ветер ослабит запах на 4 вместо 1. Затем муравьи с плодами усилят след.",
     "erase": "Стереть",
@@ -884,6 +897,7 @@ BooplandI18n.register("scent-trail", {
     "intro": "Голубой ветер ослабит запах на 4 вместо 1. Затем муравьи с плодами усилят след."
   },
   "it": {
+    "share": "Dividi",
     "help": "Come si gioca",
     "close": "Chiudi",
     "again": "Riavvia",
@@ -941,7 +955,7 @@ BooplandI18n.register("scent-trail", {
     "redo": "Ripristina",
     "title": "Pista delle formiche",
     "quick": "Tocca un sentiero per intensificare la scia, toccalo ancora per cancellarla. Le formiche seguono la scia più forte e la rinforzano tornando con la frutta.",
-    "how": "Prima di ogni partenza modifica un tratto o fai partire subito le formiche. La scia aumenta di 3 fino a 7. A parità, i percorsi si alternano in base al turno e all’ordine di uscita. Le frecce indicano la strada. A fine turno ogni tratto perde 1 punto. Poi ogni frutto riportato aggiunge 2 punti lungo il tragitto. La stella indica quante modifiche puoi fare per ottenere tre stelle. Tocca un turno ventoso per vedere il tratto esposto senza cambiare il percorso.",
+    "how": "Prima di ogni partenza modifica un tratto o fai partire subito le formiche. La scia aumenta di 3 fino a 7. A parità, i percorsi si alternano in base al turno e all’ordine di uscita. Le frecce indicano la strada. A fine turno ogni tratto perde 1 punto. Poi ogni frutto riportato aggiunge 2 punti lungo il tragitto. La stella indica quante modifiche puoi fare per ottenere tre stelle. Tocca un turno ventoso per vedere il tratto esposto senza cambiare il percorso. Tocca ⇄ per dividere il profumo al bivio. Il punto dispari va al ramo più debole. Conta come una modifica.",
     "chapter": "Vento di traverso",
     "newRule": "Sul tratto col vento blu la scia perde 4 punti anziché 1. Poi le formiche con la frutta la rinforzano.",
     "erase": "Cancella",

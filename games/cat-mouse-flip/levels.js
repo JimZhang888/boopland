@@ -77,6 +77,7 @@ window.FlipLevels = {
     [4, [-2,0,0,2,0,3,0,1,1,0,0,0,0,-2,0]]
   ],
   // Old scores and reviews use the original starting squares.
+  pawDuel: [0,2,0,0,-1, 2,2,3,-2,-2, 1,0,0,-2,0],
   legacyDuel: [0,2,0,-2,0, 1,0,3,0,-1, 0,2,0,-2,0],
   duel: [0,2,0,-2,0, 0,1,3,-1,0, 0,2,0,-2,0]
 }

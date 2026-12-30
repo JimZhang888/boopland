@@ -1,5 +1,7 @@
 BooplandI18n.register('arrow-ascent', {
   "zh-CN": {
+    "midair": "空中点对面高处，落脚就射",
+    "nocked": "已搭箭，再点准星取消",
     "threeStars": "不滑落，最多射 {n} 箭。准射、早跳和升降合计至少 {m} 次。",
     "statusPrimary": "星星",
     "statusSecondary": "高度",
@@ -33,7 +35,7 @@ BooplandI18n.register('arrow-ascent', {
     "wrong": "目标不对",
     "retryStep": "再看一次",
     "retreat": "搭绳梯回去补星",
-    "detail": "点对面木板射箭，再点箭尾跳过去。也可拖动瞄准。最多保留三支箭，旧箭先收。红布撑不久，灰石会弹开箭。",
+    "detail": "点对面木板射箭，再点箭尾跳过去。也可拖动瞄准。最多保留三支箭，旧箭先收。红布撑不久，灰石会弹开箭。 空中点对面高处，落脚就射 已搭箭，再点准星取消",
     "cup": "薄布高塔",
     "rules": "每隔一层就是薄布。要踩中四分之三的星，找准机会跳过危险的布层。",
     "hint": "点对面的星标木板射箭",
@@ -51,6 +53,8 @@ BooplandI18n.register('arrow-ascent', {
     "quick": "空中接箭！"
   },
   "en": {
+    "midair": "Tap high on the other wall to shoot on landing.",
+    "nocked": "Shot queued. Tap the sight to cancel.",
     "threeStars": "No slips. Use at most {n} arrows and get at least {m} precise hits, early jumps or lifts in total.",
     "statusPrimary": "Stars",
     "statusSecondary": "Height",
@@ -84,7 +88,7 @@ BooplandI18n.register('arrow-ascent', {
     "wrong": "Wrong target",
     "retryStep": "Replay",
     "retreat": "Lower me to a star",
-    "detail": "Tap wood across the gap to shoot, then tap the tail to jump. Drag to aim. Only three arrows stay. The oldest goes first. Red cloth tears and stone repels arrows.",
+    "detail": "Tap wood across the gap to shoot, then tap the tail to jump. Drag to aim. Only three arrows stay. The oldest goes first. Red cloth tears and stone repels arrows. Tap high on the other wall to shoot on landing. Shot queued. Tap the sight to cancel.",
     "cup": "Silk tower",
     "rules": "Every second ledge is cloth. Collect three quarters of the stars. Look for chances to skip cloth.",
     "hint": "Tap the starred board opposite",
@@ -102,6 +106,8 @@ BooplandI18n.register('arrow-ascent', {
     "quick": "Flying catch!"
   },
   "ja": {
+    "midair": "空中で向かいの上を押すと着地で発射",
+    "nocked": "発射予約。照準を再タップで解除",
     "threeStars": "落下なし、矢は{n}本まで。命中・早跳び・上昇の合計{m}回以上。",
     "statusPrimary": "星",
     "statusSecondary": "高さ",
@@ -135,7 +141,7 @@ BooplandI18n.register('arrow-ascent', {
     "wrong": "狙いが違うよ",
     "retryStep": "もう一度見る",
     "retreat": "ロープで星へ戻る",
-    "detail": "対岸の板を押して撃ち、矢羽で跳ぶ。ドラッグで狙える。古い順に消え、残る矢は三本。赤布は破れ、石には刺さらない。",
+    "detail": "対岸の板を押して撃ち、矢羽で跳ぶ。ドラッグで狙える。古い順に消え、残る矢は三本。赤布は破れ、石には刺さらない。 空中で向かいの上を押すと着地で発射 発射予約。照準を再タップで解除",
     "cup": "絹の塔",
     "rules": "一段おきに布がある。星を四分の三集め、布を飛ばす機会を狙おう。",
     "hint": "向かいの星の板を押す",
@@ -153,6 +159,8 @@ BooplandI18n.register('arrow-ascent', {
     "quick": "空中キャッチ！"
   },
   "ko": {
+    "midair": "공중에서 맞은편 위쪽을 누르면 착지 때 발사",
+    "nocked": "예약 완료. 조준점을 다시 누르면 취소",
     "threeStars": "미끄러지지 않고 화살 {n}개 이하로 명중, 빠른 점프, 상승을 합쳐 {m}회 이상.",
     "statusPrimary": "별",
     "statusSecondary": "높이",
@@ -186,7 +194,7 @@ BooplandI18n.register('arrow-ascent', {
     "wrong": "다른 목표예요",
     "retryStep": "다시 보기",
     "retreat": "밧줄로 별 찾으러 가기",
-    "detail": "반대편 나무를 눌러 쏘고 깃을 눌러 뛰어요. 끌어 조준해요. 오래된 화살부터 사라져 셋만 남아요. 붉은 천은 찢어지고 돌은 튕겨요.",
+    "detail": "반대편 나무를 눌러 쏘고 깃을 눌러 뛰어요. 끌어 조준해요. 오래된 화살부터 사라져 셋만 남아요. 붉은 천은 찢어지고 돌은 튕겨요. 공중에서 맞은편 위쪽을 누르면 착지 때 발사 예약 완료. 조준점을 다시 누르면 취소",
     "cup": "비단 탑",
     "rules": "한 층마다 천과 나무가 바뀌어요. 별을 4분의 3 모으고 위험한 천을 건너뛰어요.",
     "hint": "반대편 별판 누르기",
@@ -204,6 +212,8 @@ BooplandI18n.register('arrow-ascent', {
     "quick": "공중 잡기!"
   },
   "fr": {
+    "midair": "En vol, visez plus haut en face pour tirer à l’arrivée.",
+    "nocked": "Tir prêt. Touchez la mire pour annuler.",
     "threeStars": "Aucune chute. Au plus {n} flèches et au moins {m} tirs précis, sauts anticipés ou montées au total.",
     "statusPrimary": "Étoiles",
     "statusSecondary": "Hauteur",
@@ -237,7 +247,7 @@ BooplandI18n.register('arrow-ascent', {
     "wrong": "Mauvaise cible",
     "retryStep": "Revoir",
     "retreat": "Descendre à l’étoile",
-    "detail": "Touche le bois opposé pour tirer, puis la plume pour sauter. Glisse pour viser. Seules les trois dernières flèches restent. Le tissu rouge se déchire et la pierre résiste.",
+    "detail": "Touche le bois opposé pour tirer, puis la plume pour sauter. Glisse pour viser. Seules les trois dernières flèches restent. Le tissu rouge se déchire et la pierre résiste. En vol, visez plus haut en face pour tirer à l’arrivée. Tir prêt. Touchez la mire pour annuler.",
     "cup": "Tour de soie",
     "rules": "Un étage sur deux est en tissu. Prends trois quarts des étoiles et évite le tissu quand tu peux.",
     "hint": "Touche le bois étoilé en face",
@@ -255,6 +265,8 @@ BooplandI18n.register('arrow-ascent', {
     "quick": "En plein vol !"
   },
   "de": {
+    "midair": "Im Sprung höher gegenüber tippen, beim Landen schießen.",
+    "nocked": "Schuss bereit. Zum Abbrechen aufs Ziel tippen.",
     "threeStars": "Ohne Sturz, höchstens {n} Pfeile. Insgesamt mindestens {m} Volltreffer, frühe Sprünge oder Aufzüge.",
     "statusPrimary": "Sterne",
     "statusSecondary": "Höhe",
@@ -288,7 +300,7 @@ BooplandI18n.register('arrow-ascent', {
     "wrong": "Falsches Ziel",
     "retryStep": "Ansehen",
     "retreat": "Zum Stern abseilen",
-    "detail": "Holz gegenüber antippen, dann zum Sprung die Feder. Zum Zielen ziehen. Nur die letzten drei Pfeile bleiben. Roter Stoff reißt, Stein weist Pfeile ab.",
+    "detail": "Holz gegenüber antippen, dann zum Sprung die Feder. Zum Zielen ziehen. Nur die letzten drei Pfeile bleiben. Roter Stoff reißt, Stein weist Pfeile ab. Im Sprung höher gegenüber tippen, beim Landen schießen. Schuss bereit. Zum Abbrechen aufs Ziel tippen.",
     "cup": "Seidenturm",
     "rules": "Jede zweite Etage ist Stoff. Sammle drei Viertel der Sterne. Überspringe Stoff, wenn möglich.",
     "hint": "Sternbrett gegenüber antippen",
@@ -306,6 +318,8 @@ BooplandI18n.register('arrow-ascent', {
     "quick": "Im Flug gefangen!"
   },
   "es": {
+    "midair": "En el aire toca más arriba enfrente para disparar al caer.",
+    "nocked": "Tiro listo. Toca la mira para cancelar.",
     "threeStars": "Sin caídas y con {n} flechas o menos. Suma al menos {m} aciertos, saltos anticipados o subidas.",
     "statusPrimary": "Estrellas",
     "statusSecondary": "Altura",
@@ -339,7 +353,7 @@ BooplandI18n.register('arrow-ascent', {
     "wrong": "Otro objetivo",
     "retryStep": "Repetir",
     "retreat": "Bajar a la estrella",
-    "detail": "Toca madera enfrente para disparar y la pluma para saltar. Arrastra para apuntar. Solo quedan tres flechas. La tela roja se rasga y la piedra las rechaza.",
+    "detail": "Toca madera enfrente para disparar y la pluma para saltar. Arrastra para apuntar. Solo quedan tres flechas. La tela roja se rasga y la piedra las rechaza. En el aire toca más arriba enfrente para disparar al caer. Tiro listo. Toca la mira para cancelar.",
     "cup": "Torre de seda",
     "rules": "Hay tela cada dos pisos. Recoge tres cuartos de las estrellas y salta la tela cuando puedas.",
     "hint": "Toca la tabla con estrella",
@@ -357,6 +371,8 @@ BooplandI18n.register('arrow-ascent', {
     "quick": "¡En pleno vuelo!"
   },
   "pt-BR": {
+    "midair": "No ar, toque mais alto do outro lado para atirar ao pousar.",
+    "nocked": "Tiro pronto. Toque na mira para cancelar.",
     "threeStars": "Não caia. Use até {n} flechas e some pelo menos {m} acertos precisos, saltos antecipados ou subidas.",
     "statusPrimary": "Estrelas",
     "statusSecondary": "Altura",
@@ -390,7 +406,7 @@ BooplandI18n.register('arrow-ascent', {
     "wrong": "Alvo errado",
     "retryStep": "Rever",
     "retreat": "Descer até a estrela",
-    "detail": "Toque na madeira oposta para atirar e na pena para pular. Arraste para mirar. Só ficam três flechas. Pano vermelho rasga e pedra rebate.",
+    "detail": "Toque na madeira oposta para atirar e na pena para pular. Arraste para mirar. Só ficam três flechas. Pano vermelho rasga e pedra rebate. No ar, toque mais alto do outro lado para atirar ao pousar. Tiro pronto. Toque na mira para cancelar.",
     "cup": "Torre de seda",
     "rules": "Há tecido a cada dois andares. Pegue três quartos das estrelas e pule o tecido quando puder.",
     "hint": "Toque na tábua com estrela",
@@ -408,6 +424,8 @@ BooplandI18n.register('arrow-ascent', {
     "quick": "Em pleno voo!"
   },
   "vi": {
+    "midair": "Trên không, chạm cao hơn phía đối diện để bắn khi đáp.",
+    "nocked": "Đã ngắm. Chạm tâm để hủy.",
     "threeStars": "Không trượt, dùng tối đa {n} mũi tên. Bắn chuẩn, nhảy sớm và đi thang nâng tổng cộng ít nhất {m} lần.",
     "statusPrimary": "Sao",
     "statusSecondary": "Độ cao",
@@ -441,7 +459,7 @@ BooplandI18n.register('arrow-ascent', {
     "wrong": "Sai mục tiêu",
     "retryStep": "Xem lại",
     "retreat": "Thả thang dây xuống nhặt sao còn thiếu.",
-    "detail": "Chạm tấm ván đối diện để bắn rồi chạm đuôi tên để nhảy sang. Cũng có thể kéo để ngắm. Chỉ giữ được ba mũi tên, mũi cũ nhất rút trước. Vải đỏ nhanh rách, đá xám bật tên ra.",
+    "detail": "Chạm tấm ván đối diện để bắn rồi chạm đuôi tên để nhảy sang. Cũng có thể kéo để ngắm. Chỉ giữ được ba mũi tên, mũi cũ nhất rút trước. Vải đỏ nhanh rách, đá xám bật tên ra. Trên không, chạm cao hơn phía đối diện để bắn khi đáp. Đã ngắm. Chạm tâm để hủy.",
     "cup": "Tháp vải mỏng",
     "rules": "Cứ cách một tầng lại có vải mỏng. Thu ít nhất ba phần tư số sao và canh lúc nhảy qua các tầng vải nguy hiểm.",
     "hint": "Chạm tấm ván có sao phía đối diện để bắn tên.",
@@ -459,6 +477,8 @@ BooplandI18n.register('arrow-ascent', {
     "quick": "Đón tên giữa không trung!"
   },
   "tr": {
+    "midair": "Havadayken karşıda yukarı dokun, inerken ateş et.",
+    "nocked": "Ok hazır. İptal için hedefe dokun.",
     "threeStars": "Kayma, en fazla {n} ok kullan. Tam isabet, erken atlayış ve asansör toplamı en az {m} olsun.",
     "statusPrimary": "Yıldızlar",
     "statusSecondary": "Yükseklik",
@@ -492,7 +512,7 @@ BooplandI18n.register('arrow-ascent', {
     "wrong": "Yanlış hedef",
     "retryStep": "Tekrar izle",
     "retreat": "Eksik yıldızlar için ip merdivenle geri dön.",
-    "detail": "Ateş etmek için karşıdaki tahtaya, zıplamak için okun arkasına dokun. Sürükleyerek de nişan alabilirsin. En fazla üç ok kalır, önce en eskisi çekilir. Kırmızı kumaş çabuk yırtılır, gri taş okları sektirir.",
+    "detail": "Ateş etmek için karşıdaki tahtaya, zıplamak için okun arkasına dokun. Sürükleyerek de nişan alabilirsin. En fazla üç ok kalır, önce en eskisi çekilir. Kırmızı kumaş çabuk yırtılır, gri taş okları sektirir. Havadayken karşıda yukarı dokun, inerken ateş et. Ok hazır. İptal için hedefe dokun.",
     "cup": "İnce kumaş kulesi",
     "rules": "İki katta bir ince kumaş var. Yıldızların en az dörtte üçünü topla. Tehlikeli kumaş katlarını atlamak için doğru anı bekle.",
     "hint": "Ok atmak için karşıdaki yıldızlı tahtaya dokun.",
@@ -510,6 +530,8 @@ BooplandI18n.register('arrow-ascent', {
     "quick": "Oku havada yakaladın!"
   },
   "id": {
+    "midair": "Saat melompat, ketuk lebih tinggi di seberang untuk menembak saat mendarat.",
+    "nocked": "Siap. Ketuk bidikan untuk batal.",
     "threeStars": "Jangan tergelincir. Gunakan maksimal {n} panah, raih total minimal {m} tembakan tepat, lompatan awal atau kenaikan lift.",
     "statusPrimary": "Bintang",
     "statusSecondary": "Ketinggian",
@@ -543,7 +565,7 @@ BooplandI18n.register('arrow-ascent', {
     "wrong": "Salah sasaran",
     "retryStep": "Lihat lagi",
     "retreat": "Turun lewat tangga tali untuk mengambil bintang yang terlewat.",
-    "detail": "Ketuk papan di seberang untuk menembak, lalu ketuk ekor panah untuk melompat. Kamu juga bisa menyeret untuk membidik. Hanya tiga panah yang bisa terpasang, yang terlama ditarik lebih dulu. Kain merah cepat robek dan batu abu-abu memantulkan panah.",
+    "detail": "Ketuk papan di seberang untuk menembak, lalu ketuk ekor panah untuk melompat. Kamu juga bisa menyeret untuk membidik. Hanya tiga panah yang bisa terpasang, yang terlama ditarik lebih dulu. Kain merah cepat robek dan batu abu-abu memantulkan panah. Saat melompat, ketuk lebih tinggi di seberang untuk menembak saat mendarat. Siap. Ketuk bidikan untuk batal.",
     "cup": "Menara kain tipis",
     "rules": "Setiap dua lantai ada kain tipis. Ambil sedikitnya tiga perempat bintang dan cari saat yang tepat untuk melompati lantai kain yang berbahaya.",
     "hint": "Ketuk papan berbintang di seberang untuk menembak.",
@@ -561,6 +583,8 @@ BooplandI18n.register('arrow-ascent', {
     "quick": "Panah tersambut di udara!"
   },
   "zh-TW": {
+    "midair": "空中點對面高處，落腳就射",
+    "nocked": "已搭箭，再點準星取消",
     "threeStars": "不滑落，最多射 {n} 箭。準射、早跳和升降合計至少 {m} 次。",
     "statusPrimary": "星星",
     "statusSecondary": "高度",
@@ -594,7 +618,7 @@ BooplandI18n.register('arrow-ascent', {
     "wrong": "目標不對",
     "retryStep": "再看一次",
     "retreat": "搭繩梯回去補星",
-    "detail": "點對面木板射箭，再點箭尾跳過去。也可拖曳瞄準。最多保留三支箭，舊箭先收。紅布撐不久，灰石會彈開箭。",
+    "detail": "點對面木板射箭，再點箭尾跳過去。也可拖曳瞄準。最多保留三支箭，舊箭先收。紅布撐不久，灰石會彈開箭。 空中點對面高處，落腳就射 已搭箭，再點準星取消",
     "cup": "薄布高塔",
     "rules": "每隔一層就是薄布。要踩中四分之三的星，找準機會跳過危險的布層。",
     "hint": "點對面的星標木板射箭",
@@ -612,6 +636,8 @@ BooplandI18n.register('arrow-ascent', {
     "quick": "空中接箭！"
   },
   "ru": {
+    "midair": "В прыжке нажмите выше напротив, чтобы выстрелить при посадке.",
+    "nocked": "Выстрел готов. Нажмите на прицел для отмены.",
     "threeStars": "Не падай. Не больше {n} стрел и хотя бы {m} точных попаданий, ранних прыжков или подъёмов в сумме.",
     "statusPrimary": "Звёзды",
     "statusSecondary": "Высота",
@@ -645,7 +671,7 @@ BooplandI18n.register('arrow-ascent', {
     "wrong": "Не та цель",
     "retryStep": "Ещё раз",
     "retreat": "Спустись по верёвочной лестнице за звёздами.",
-    "detail": "Коснись доски напротив для выстрела, затем оперения для прыжка. Можно прицелиться и перетаскиванием. Одновременно остаётся до трёх стрел. Старая исчезает первой. Красная ткань быстро рвётся, от серого камня стрелы отскакивают.",
+    "detail": "Коснись доски напротив для выстрела, затем оперения для прыжка. Можно прицелиться и перетаскиванием. Одновременно остаётся до трёх стрел. Старая исчезает первой. Красная ткань быстро рвётся, от серого камня стрелы отскакивают. В прыжке нажмите выше напротив, чтобы выстрелить при посадке. Выстрел готов. Нажмите на прицел для отмены.",
     "cup": "Башня из ткани",
     "rules": "На каждом втором ярусе тонкая ткань. Собери не менее трёх четвертей звёзд и выбирай момент, чтобы перепрыгнуть ненадёжные ярусы.",
     "hint": "Стреляй, коснувшись доски со звездой напротив.",
@@ -663,6 +689,8 @@ BooplandI18n.register('arrow-ascent', {
     "quick": "Стрела поймана на лету!"
   },
   "it": {
+    "midair": "In volo tocca più in alto di fronte per tirare all’arrivo.",
+    "nocked": "Tiro pronto. Tocca il mirino per annullare.",
     "threeStars": "Non scivolare. Usa al massimo {n} frecce e totalizza almeno {m} centri, salti anticipati o risalite.",
     "statusPrimary": "Stelle",
     "statusSecondary": "Altezza",
@@ -696,7 +724,7 @@ BooplandI18n.register('arrow-ascent', {
     "wrong": "Bersaglio sbagliato",
     "retryStep": "Rivedi",
     "retreat": "Scendi dalla scala di corda per le stelle rimaste.",
-    "detail": "Tocca l’asse di fronte per tirare e la coda della freccia per saltare. Puoi anche trascinare per mirare. Restano solo tre frecce, a partire dalla più recente. La stoffa rossa cede presto, la pietra grigia respinge le frecce.",
+    "detail": "Tocca l’asse di fronte per tirare e la coda della freccia per saltare. Puoi anche trascinare per mirare. Restano solo tre frecce, a partire dalla più recente. La stoffa rossa cede presto, la pietra grigia respinge le frecce. In volo tocca più in alto di fronte per tirare all’arrivo. Tiro pronto. Tocca il mirino per annullare.",
     "cup": "Torre di stoffa",
     "rules": "Un piano su due è di stoffa sottile. Prendi almeno tre quarti delle stelle e scegli quando saltare i piani più fragili.",
     "hint": "Tocca l’asse con la stella di fronte per tirare.",

@@ -69,6 +69,7 @@
   const strokeLimit=()=>sugarRecipes[expressId()].length;
   const special=id=>calendar()%models.length===id && state.special!==calendar();
   let lines=state.drafts[draftId()]||[],redo=[],stick=null,pointer=null,pen=null,strokes=null;
+  let fragment=null,shifts=[];
   let warning='',flagged=[],poured=0,lastTime=0,cooling=0,peel=null,frame=0,modalPage=null,assessment=null;
   const cache=document.createElement('canvas');
   cache.width=cache.height=800;
@@ -100,7 +101,7 @@
     $('clean').disabled=!lines.length||!!peel;
     for(const button of document.querySelectorAll('nav button, .topbar button'))button.disabled=!!peel;
     $('tips').className=warning?'warn':'';
-    $('tips').textContent=warning?t(warning):stick?t('place'):free?t('pour'):!lines.length?t('draw'):(
+    $('tips').textContent=warning?t(warning):stick?t(flagged.length?'fuse':'place'):free?t('pour'):!lines.length?t('draw'):(
       t('outline')+' '+progress+'/'+(state.master?94:80)+'% · '+t('tidy')+' '+assessment.clean+'/'+(state.master?88:69)+'%');
     stone.setAttribute('aria-label',$('tips').textContent);
     Glaze.portrait($('sketch'),sugarRecipes[id],state.tone);
@@ -134,6 +135,18 @@
       return;
     }
     if(stick)Glaze.bamboo(c,stick);
+    if(fragment?.moved){
+      c.save();c.globalAlpha=.18;c.drawImage(cache,0,0,400,400);c.restore();
+      const {moved,group}=fragment;
+      moved.forEach((line,i)=>Glaze.thread(c,line,state.tone,group.has(i)));
+      const linked=Syrup.touching(moved,group,fragment.pinned);
+      for(const i of group){
+        const line=moved[i],[x,y]=line[Math.floor(line.length/2)];
+        c.beginPath();c.arc(x,y,14,0,Math.PI*2);
+        c.strokeStyle=linked?'#277550':'#af3d28';c.lineWidth=2.5;c.stroke();
+      }
+      return;
+    }
     c.drawImage(cache,0,0,400,400);
     if(flagged.length){
       c.save();c.strokeStyle='#af3d28';c.lineWidth=2;
@@ -184,12 +197,28 @@
     pen.push([...p,width]);lastTime=e.timeStamp;
     render();
   }
+  function markLoose(){
+    const held=Syrup.attached(strokes,stick);
+    flagged=Array.from(lines.keys()).filter(i=>!held.has(i));
+    status();render();
+  }
+  function positionFragment(e){
+    const p=point(e),dx=p[0]-fragment.at[0],dy=p[1]-fragment.at[1];
+    fragment.moved=Math.hypot(dx,dy)<5?null:Syrup.slide(lines,fragment.group,dx,dy);
+    render();
+  }
   function down(e){
     if(pointer!==null||peel||e.button!==0||modal.open)return;
     e.preventDefault();
     if(stick){
       const near=strokes.near(point(e),28);
-      if(near)stick=near.p.slice(0,2);
+      if(!near)return;
+      if(!flagged.includes(near.i)){
+        stick=near.p.slice(0,2);markLoose();return;
+      }
+      pointer=e.pointerId;stone.setPointerCapture(pointer);
+      fragment={at:point(e),root:near.p.slice(0,2),group:Syrup.attached(strokes,near.p),
+        pinned:Syrup.mesh(lines.filter((_,i)=>!flagged.includes(i)))};
       render();return;
     }
     poured=lines.reduce((n,l)=>n+Syrup.length(l),0);
@@ -201,11 +230,27 @@
   }
   function move(e){
     if(e.pointerId!==pointer)return;
+    if(fragment){positionFragment(e);return}
     const events=e.getCoalescedEvents?.();
     if(events?.length)events.forEach(ev=>add(ev));else add(e);
   }
   function release(e){
     if(pointer===null||(e && e.pointerId!==pointer))return;
+    if(fragment){
+      const id=pointer;pointer=null;
+      if(e?.type==='pointerup'){
+        positionFragment(e);
+        if(!fragment.moved)stick=fragment.root;
+        else if(fragment.moved!==lines){
+          shifts.push({before:lines.slice(),after:fragment.moved.slice()});
+          if(shifts.length>32)shifts.shift();
+          lines=fragment.moved;redo=[];
+        }
+      }
+      fragment=null;
+      if(stone.hasPointerCapture(id))stone.releasePointerCapture(id);
+      refresh();markLoose();return;
+    }
     if(e?.type==='pointerup')add(e);
     const id=pointer;pointer=null;
     if(stone.hasPointerCapture(id))stone.releasePointerCapture(id);
@@ -221,26 +266,34 @@
   window.addEventListener('pagehide',()=>{release();persist();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)release();});
   function reset(clearRedo=true){
-    lines=[];warning='';flagged=[];stick=null;peel=null;cooling=0;if(clearRedo)redo=[];
+    shifts=[];lines=[];warning='';flagged=[];stick=null;peel=null;cooling=0;if(clearRedo)redo=[];
   }
   function select(id,master=false){
     release();persist();reset();state.id=id;state.master=master;
     lines=state.drafts[draftId()]||[];modal.close();refresh();
   }
   $('undo').onclick=()=>{
-    if(pen||peel)return;
-    if(stick)stick=null;else if(lines.length)redo.push(lines.pop());
+    if(pen||peel||fragment)return;
+    if(stick)stick=null;
+    else if(shifts.at(-1)?.after.length===lines.length){
+      const change=shifts.pop();lines=change.before.slice();redo.push(change);
+    }else if(lines.length)redo.push(lines.pop());
     flagged=[];warning='';cooling=0;refresh();
   };
   $('again').onclick=()=>{
-    if(!pen&&!stick&&!peel&&redo.length){lines.push(redo.pop());flagged=[];warning='';refresh();}
+    if(!pen&&!stick&&!peel&&redo.length){
+      const edit=redo.pop();
+      if(edit.after){lines=edit.after.slice();shifts.push(edit)}
+      else lines.push(edit);
+      flagged=[];warning='';refresh();
+    }
   };
   $('clean').onclick=()=>{if(!pen&&!peel)show('clear');};
   $('lift').onclick=()=>{
-    if(pen||peel||!lines.length)return;
+    if(pen||peel||fragment||!lines.length)return;
     if(!stick){
       const bottom=strokes.pts.reduce((current,{p})=>p[1]-.18*Math.abs(p[0]-200)>current[1]-.18*Math.abs(current[0]-200)?p:current,strokes.pts[0].p);
-      stick=bottom.slice(0,2);warning='';flagged=[];
+      stick=bottom.slice(0,2);warning='';markLoose();
     } else {
       const check=Syrup.assess(lines,model(),stick,state.master);
       peel={time:performance.now(),check};
@@ -286,7 +339,7 @@
     title(which);
     const text=(s,cls)=>el('p',content,cls,s),row=()=>el('div',content,'actions');
     if(which==='help'){
-      text(t('guide'));text(t('rules'));
+      text(t('guide'));text(t('pieces'));text(t('rules'));
       for(const level of [false,true])text(t(level?'master':'normal')+' · '+goal(level));
     }else if(which==='clear'){
       const group=row();

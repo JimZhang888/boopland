@@ -439,10 +439,10 @@
   function closeDialog() { search=null; if (dialog.open) dialog.close(); dialogMode = null; }
   // A miniature always uses undeformed coordinates so that a failed joint
   // can be located again in the editor, even if its pieces have fallen away.
-  function miniature(edges,focus=-1,sim=null) {
+  function miniature(edges,focus=-1,sim=null,added=null) {
     const sheet=create('canvas','miniature');
     sheet.width=780;sheet.height=258;
-    const c=sheet.getContext('2d'), k=Math.min(710/(level.right-level.left),.94);
+    const c=sheet.getContext('2d'), k=Math.min(710/(level.right-level.left),added?2.15:.94);
     const ys=edges.flatMap(e=>[e.a.y,e.b.y]).concat(E.DECK);
     const sy=Math.min(k,210/(Math.max(...ys)-Math.min(...ys)||1));
     c.translate(390-k*480,129-sy*(Math.max(...ys)+Math.min(...ys))/2);
@@ -451,7 +451,15 @@
       const stress=sim?.edges[i].peak;
       c.strokeStyle=sim?(stress>.83?'#bf6550':stress>.56?'#d3a348':'#68855a'):e.type==='road'?'#97632c':e.type==='wood'?'#bc905b':'#567d82';
       c.lineWidth=e.type==='road'?8:4;
+      if(added){
+        c.lineWidth*=1.6;
+        if(added.includes(e)){
+          c.strokeStyle='#27796e';
+          c.setLineDash([22,26]);
+        }
+      }
       c.beginPath();c.moveTo(k*e.a.x,sy*e.a.y);c.lineTo(k*e.b.x,sy*e.b.y);c.stroke();
+      if(added)c.setLineDash([]);
     }
     for(const a of E.anchors(level)){
       c.beginPath();c.arc(k*a.x,sy*a.y,8,0,Math.PI*2);c.fillStyle='#f8da96';c.fill();c.lineWidth=3;c.strokeStyle='#67533e';c.stroke();
@@ -470,6 +478,22 @@
   }
   function renderPlans(content){
     content.append(title(t('plans')+' · '+nameOf()),create('p','',t(storageAvailable?'planNote':'noStorage')));
+    const mirror=E.mirrorPlan(level,design);
+    if(mirror){
+      const item=create('section','plan mirror-plan'), info=create('div','plan-detail');
+      info.append(create('strong','',t('mirror')));
+      if(mirror.error){
+        info.append(create('span','',t(mirror.error==='budget'?'overBudget':mirror.error)));
+      }else{
+        const row=create('div','plan-actions');
+        const apply=action(t('mirror'),()=>restore(mirror.design));
+        apply.id='mirror-bridge';
+        row.append(apply);
+        info.append(create('span','',t('spent')+' '+E.usage(mirror.design).spent+' ('+(mirror.cost>=0?'+':'')+mirror.cost+')'),row);
+      }
+      item.append(miniature(mirror.design || design,-1,null,mirror.pieces),info);
+      content.append(item,create('p','',t('mirrorNote')));
+    }
     const list=create('section','album');
     ['A','B',t('bestPlan')].forEach((label,i)=>{
       const item=create('div','plan');

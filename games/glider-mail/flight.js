@@ -118,7 +118,7 @@
     wall(268,-5,6.6,4,3.1),stamp(277,-5,5),wind(293,-4,6.3));
   function launch(level, race=false) {
     return {x:0, y:level.height, z:0, vx:0, vy:0, speed:11.3, tuck:0, lift:0,
-      time:0, stamp:0, cp:0, caught:-1, race, status:'fly', reason:'', perfect:false};
+      time:0, flare:0, stamp:0, cp:0, caught:-1, race, status:'fly', reason:'', perfect:false};
   }
   function hit(o,x,y) {
     const dx = Math.abs(x-o.x);
@@ -126,10 +126,18 @@
     return (o.sealed || dx < 7.2) && (dx*dx/(o.r*o.r) + ((y-o.y)/o.h)**2 > 1);
   }
   function fail(p,reason) {p.status='fail'; p.reason=reason}
+  const canFlare=p=>p.speed>=14&&!p.flare&&p.status==='fly';
   function tick(level,p,input) {
     if(p.status!=='fly') return;
     const dt=step, heavy=level.heavy, last=p.z;
     const steer=clamp(input.turn||0,-1,1), dive=!!input.dive;
+    // Spend the speed above cruise on a short upward arc. A fresh dive
+    // cancels the flare. Heavy mail retains less of the excess speed.
+    if(dive)p.flare=0;
+    if(input.flare&&!dive&&canFlare(p)){
+      p.flare=(p.speed-11.3)*(heavy?.76:.94);
+      p.speed=11.3;p.tuck=Math.min(.08,p.tuck);
+    }
     p.vx=approach(p.vx,steer*(heavy?9.5:10.4),10,dt);
     p.x=clamp(p.x+p.vx*dt,-limit,limit);
     if(Math.abs(p.x)===limit) p.vx=0;
@@ -148,6 +156,11 @@
     p.lift=rise;
     const glide=(heavy?-1.38:-.89)+Math.max(0,p.speed-11.3)*.145;
     p.vy=glide*(1-p.tuck) - (heavy?7.35:6.95)*p.tuck + rise*p.speed;
+    if(p.flare){
+      p.vy+=p.flare;
+      p.flare*=Math.exp(-3.25*dt);
+      if(p.flare<.13)p.flare=0;
+    }
     p.y=Math.min(top,p.y+p.vy*dt);
     if(p.y<.35) return fail(p,'ground');
     for(const o of level.objects) {
@@ -185,11 +198,11 @@
     const wind=target.kind==='wind',dy=target.kind==='stamp'?2.55:target.h||3.7;
     const lo=wind?0:Math.max(0,target.y-dy),hi=Math.min(top,wind?target.y:target.y+dy);
     const dist=target.z-p.z;
-    const overshoot=p.y-(level.heavy?.122:.079)*dist-hi-p.tuck*.6+Math.max(0,p.speed-11.3)*.27;
+    const overshoot=p.y-(level.heavy?.122:.079)*dist-hi-p.tuck*.6+Math.max(0,p.speed-11.3)*.27+(p.flare||0)*.3;
     const lower=overshoot>-.45&&dist<42&&(!wind||target.y<17)&&!p.lift&&p.y>3.4;
     return {target,lo,hi,dist,lower};
   }
-  const flight={levels,guidance,launch,tick,step,hit,clamp,next,medals,limit,top};
+  const flight={canFlare,levels,guidance,launch,tick,step,hit,clamp,next,medals,limit,top};
   if(typeof module!=='undefined' && module.exports) module.exports=flight;
   else root.MailFlight=flight;
 })(globalThis);

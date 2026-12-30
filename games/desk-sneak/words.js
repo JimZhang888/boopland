@@ -131,9 +131,25 @@
   "ru": ["Вверх","Вправо","Вниз","Влево"],
   "it": ["In alto","A destra","In basso","A sinistra"]
   };
+  const timing={
+    "zh-CN": ["长按箭头，左右滑选等待时机。","横滑选时机","← → · 回车","长按箭头，左右滑选等待次数。绿色预演落脚后的下一步，松手按计划走，每次等待都算一步。红色或上下划取消。也能用 Shift 加方向键预演，左右选时机，回车执行。"],
+    "en": ["Hold an arrow and slide sideways to time a move.","Slide to time","← → · Enter","Hold an arrow and slide sideways to choose how many turns to wait. Green shows the next choices after arrival. Release to go. Each wait costs one turn. Red or a vertical swipe cancels. Or use Shift + arrow, then ← → and Enter."],
+    "ja": ["矢印を長押しして左右に滑らせ、待つ回数を選ぼう。","横に滑らせる","← → · Enter","矢印を長押しして左右に滑らせて待つ回数を選びます。緑なら移動後の次の手が見え、離すと実行。待つたびに１手使います。赤か上下に滑らせると中止。Shift＋矢印、次に左右と Enter でも操作できます。"],
+    "ko": ["화살표를 길게 눌러 좌우로 밀면 대기 시간을 골라요.","좌우로 밀기","← → · Enter","화살표를 길게 누르고 좌우로 밀어 기다릴 횟수를 고르세요. 녹색은 도착 후의 상황이에요. 놓으면 이동하고 기다릴 때마다 한 턴이 들어요. 빨간색이거나 위아래로 밀면 취소돼요. Shift+방향키, 좌우, Enter로도 가능해요."],
+    "fr": ["Maintenez une flèche et glissez pour régler l’attente.","Glissez de côté","← → · Entrée","Maintenez une flèche et glissez de côté pour choisir le nombre de tours à attendre. Le vert montre les choix après le trajet. Relâchez pour partir. Chaque attente coûte un tour. Rouge ou geste vertical pour annuler. Ou Maj + flèche, puis ← → et Entrée."],
+    "de": ["Pfeil halten und seitlich ziehen, um zu warten.","Seitlich ziehen","← → · Eingabe","Pfeil halten und seitlich ziehen, um die Wartezeit zu wählen. Grün zeigt die Optionen nach der Ankunft. Loslassen zum Gehen. Jedes Warten kostet einen Zug. Rot oder senkrechtes Wischen bricht ab. Alternativ Umschalt + Pfeil, dann ← → und Eingabe."],
+    "es": ["Mantén una flecha y desliza a los lados para elegir la espera.","Desliza a los lados","← → · Intro","Mantén una flecha y desliza a los lados para elegir cuántos turnos esperar. En verde verás los movimientos al llegar. Suelta para ir. Cada espera cuesta un turno. El rojo o un gesto vertical cancela. También puedes usar Mayús + flecha y luego ← → e Intro."],
+    "pt-BR": ["Segure uma seta e deslize para os lados para escolher a espera.","Deslize de lado","← → · Enter","Segure uma seta e deslize para os lados para escolher quantos turnos esperar. Verde mostra as opções após a chegada. Solte para ir. Cada espera custa um turno. Vermelho ou gesto vertical cancela. Ou use Shift + seta, depois ← → e Enter."],
+    "vi": ["Giữ mũi tên rồi trượt ngang để chọn số lượt chờ.","Trượt ngang","← → · Enter","Giữ mũi tên, trượt ngang để chọn số lượt chờ. Màu xanh cho biết nước đi sau khi tới nơi. Thả ra để đi. Mỗi lần chờ mất một lượt. Màu đỏ hoặc vuốt dọc để hủy. Hoặc dùng Shift + mũi tên rồi ← → và Enter."],
+    "tr": ["Oku basılı tut, bekleme süresi için yana kaydır.","Yana kaydır","← → · Enter","Bir oku basılı tutup yana kaydırarak kaç tur bekleyeceğini seç. Yeşil, varıştan sonraki seçenekleri gösterir. Gitmek için bırak. Her bekleme bir tur sürer. Kırmızıda veya dikey kaydırınca iptal olur. Shift + ok, sonra ← → ve Enter da kullanılabilir."],
+    "id": ["Tahan panah dan geser ke samping untuk mengatur waktu tunggu.","Geser ke samping","← → · Enter","Tahan panah dan geser ke samping untuk memilih lama menunggu. Hijau menunjukkan pilihan setelah tiba. Lepaskan untuk pergi. Tiap kali menunggu perlu satu giliran. Merah atau usapan vertikal membatalkan. Bisa juga Shift + panah, lalu ← → dan Enter."],
+    "zh-TW": ["長按箭頭，左右滑選等待時機。","橫滑選時機","← → · 回車","長按箭頭，左右滑選等待次數。綠色預演落腳後的下一步，鬆手按計畫走，每次等待都算一步。紅色或上下劃取消。也能用 Shift 加方向鍵預演，左右選時機，回車執行。"],
+    "ru": ["Зажмите стрелку и ведите вбок, чтобы выбрать паузу.","Ведите вбок","← → · Enter","Зажмите стрелку и ведите вбок для выбора паузы. Зелёный показывает ходы после прибытия. Отпустите, чтобы идти. Каждое ожидание занимает ход. Красный или движение по вертикали отменяет план. Либо Shift + стрелка, затем ← → и Enter."],
+    "it": ["Tieni premuta una freccia e scorri di lato per scegliere l’attesa.","Scorri di lato","← → · Invio","Tieni premuta una freccia e scorri di lato per scegliere quanti turni attendere. Il verde mostra le mosse dopo l’arrivo. Rilascia per partire. Ogni attesa costa un turno. Il rosso o un gesto verticale annulla. Oppure usa Maiusc + freccia, poi ← → e Invio."]
+  };
   const catalog={};
   for (const [code,lines] of Object.entries(messages)) {
-    catalog[code]=Object.fromEntries(keys.concat(["up","right","down","left"]).map((key,i)=>[key,[...lines,...moves[code]][i]]));
+    catalog[code]=Object.fromEntries(keys.concat(["up","right","down","left","timing","slideTime","keyTime","timingGuide"]).map((key,i)=>[key,[...lines,...moves[code],...timing[code]][i]]));
   }
   BooplandI18n.register("desk-sneak",catalog);
 })();

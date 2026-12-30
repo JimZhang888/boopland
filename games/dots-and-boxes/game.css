@@ -339,3 +339,8 @@ dialog { width:445px; max-width:calc(100vw - 22px); padding:15px 19px; overscrol
 #mistake:enabled { background-color:#fff0ce; border-color:#c49258; }
 :root:lang(vi) :is(h1,h2) { font-family:"Palatino Linotype","Times New Roman",serif; }
 dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+
+#review .extras { grid-template-columns:1.28fr 1fr 1fr; gap:5px; }
+#review .extras button { padding-inline:3px; min-width:0; overflow-wrap:anywhere; }
+#review #branch[aria-pressed=true] { color:#fff; background:#63537d; }
+#review #branch:enabled[aria-pressed=false] { border-color:#8f7bad; color:#534267; }

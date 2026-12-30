@@ -4,7 +4,10 @@
   const { board, directions, step, hint, outOfOrder } = window.CandleRoute;
   const { svg, defs, star, moon, wax, gate, lantern, candle, icon, spark } = window.CandleArt;
   const levels = window.CandleLevels, chapters = levels.length / 12;
-  const detours = window.CandleDetours;
+  const flags = window.CandleDetours.length;
+  const detours = window.CandleDetours.concat(window.CandleWinds);
+  const gust = '<path d="M12 40h43q16 0 16-13a11 11 0 0 0-22 0M21 54h54q14 0 14-13a10 10 0 0 0-10-10M11 68h40q14 0 14 12a10 10 0 0 1-20 0" fill="none" stroke="#2f7281" stroke-width="7" stroke-linecap="round"/>';
+  let windPage = false;
   const makeBoard = (n, side) => side
     ? board(levels[detours[n][0]-1],detours[n])
     : board(levels[n]);
@@ -81,6 +84,7 @@
   const ribbon = n => `<span class="ribbon" aria-hidden="true">${n}</span>`;
   const flagNumber = () => puzzle.flag.last ? puzzle.lamps : 1;
   function objective() {
+    if (!puzzle.flag) return '<span class="goal gust"><i>'+svg(gust)+'</i>'+t('wind')+' −2</span>';
     const done = current.lit & puzzle.tiles[puzzle.flag.pos].lamp;
     return `<span class="goal ${done?'met':''}">${ribbon(flagNumber())}${t(orderKey())}${done?'<i>'+icon('check')+'</i>':''}</span>`;
   }
@@ -113,8 +117,8 @@
     $('hint').querySelector('span').textContent = trapped ? recoverLabel() : t('hint');
     $('note').classList.toggle('warn', trapped || !!warn);
     const guiding = !inDetour() && index===0 && ('URDRR'.startsWith(record.path) || 'UDRRR'.startsWith(record.path));
-    const orderPending = inDetour() && (puzzle.flag.last ? counter(current.lit)<puzzle.lamps-1 : !current.lit);
-    const regular = guiding && n<5 ? ['intro','intro2','intro3','intro4','intro5'][n] : orderPending ? 'flagRule' : 'play';
+    const orderPending = puzzle.flag && (puzzle.flag.last ? counter(current.lit)<puzzle.lamps-1 : !current.lit);
+    const regular = guiding && n<5 ? ['intro','intro2','intro3','intro4','intro5'][n] : orderPending ? 'flagRule' : inDetour() && !puzzle.flag ? 'windRule' : 'play';
     if (trapped && (!warn || note==='last' || note==='tooLow')) {
       const event = current.h===1 ? 'last' : note==='lit'?'deadLight':note==='grew'?'deadWax':'rewind';
       $('note').textContent = t(event,{n:advice.back,h:current.h});
@@ -149,7 +153,7 @@
       const near=dir>=0 && !finished;
       const hasWax=tile.pickup && !(current.taken & tile.pickup);
       const lit=!!(tile.lamp & current.lit);
-      const type=hasWax?'wax':tile.max?'gate':lit?'lit':tile.min?'lamp':'blank';
+      const type=hasWax?'wax':tile.max?'gate':lit?'lit':tile.min?'lamp':tile.gust?'wind':'blank';
       const preview=near ? step(puzzle,current,dir) : null;
       const height=preview?.h ?? current.h-1;
       const bad=near && (!preview || !height || (!lit && tile.min>height));
@@ -167,8 +171,8 @@
         el.querySelector('.ribbon')?.remove();
         if (marked) el.insertAdjacentHTML('beforeend',ribbon(flagNumber()));
         if (type!=='blank') {
-          const art=hasWax?wax:tile.max?gate:lantern(lit);
-          const tag=hasWax?'+3':tile.max?'≤'+tile.max:lit?'<i>'+icon('check')+'</i>':'≥'+tile.min;
+          const art=tile.gust?gust:hasWax?wax:tile.max?gate:lantern(lit);
+          const tag=tile.gust?'−2':hasWax?'+3':tile.max?'≤'+tile.max:lit?'<i>'+icon('check')+'</i>':'≥'+tile.min;
           el.insertAdjacentHTML('beforeend',`<span class="object ${type}">${svg(art)}</span><span class="tag ${type}">${tag}</span>`);
         }
       }
@@ -177,7 +181,7 @@
     }
     const pawn=$('pawn');
     pawn.style.cssText=posStyle(current.pos)+';--facing:'+face;
-    pawn.classList.toggle('onItem', !!(here.lamp || here.max));
+    pawn.classList.toggle('onItem', !!(here.lamp || here.max || here.gust));
     pawn.innerHTML=svg(candle(current.h, finished&&current.h?'joy':'idle'));
     $('undo').disabled=history.length===1;
     $('scale').innerHTML=Array.from({length:Math.max(8,current.h)},(_,i)=>
@@ -357,6 +361,7 @@
   function open(kind) {
     if (!dialog && atEnd() && kind!=='won' && kind!=='lost') return;
     if (kind==='map') chapter=Math.floor(index/12);
+    if (kind==='detours') windPage=branch>=flags;
     dialog=kind;
     renderSheet();
     if (!sheet.open) sheet.showModal();
@@ -386,10 +391,12 @@
         <button class="modeLink bare" data-do="detours"><i>${icon('pennant')}</i>${t('detours')} · ${bonus.filter(r=>r.best).length} / ${detours.length}</button>${feed}`;
     } else if (dialog==='detours') {
       panel.innerHTML=`
-        <p class="small">${t('variantRule')}</p>
+        <button class="modeLink bare gustLink" data-do="wind"><i>${windPage?icon('pennant'):svg(gust)}</i>${t(windPage?'detours':'wind')} · ${windPage?'1–'+flags:(flags+1)+'–'+detours.length}</button>
+        <p class="small">${t(windPage?'windRule':'variantRule')}</p>
         <div id="list" class="variants">${detours.map(([source,pos,order,par],n)=>{
+          if (windPage !== (n>=flags)) return '';
           const r=bonus[n];
-          const name=levelName(source-1)+' · '+t(order==='first'?'flagFirst':'flagLast');
+          const name=levelName(source-1)+' · '+t(order==='wind'?'wind':order==='first'?'flagFirst':'flagLast');
           return `<button data-branch="${n}" class="${n===branch?'current':''}" aria-label="${t('trial',{n:n+1})} · ${name}" title="${name} · ${t('par',{n:par})}">
             <b>${n+1}</b><small>${levelName(source-1)}</small>${r.star?'<i>'+svg(star)+'</i>':r.best?'<i>'+icon('check')+'</i>':r.path?'<i>·</i>':''}</button>`;
         }).join('')}</div>
@@ -398,7 +405,7 @@
     } else if (dialog==='help') {
       const rules=[['rules',candle(5)],['door',gate],['pickup',wax],['light',lantern(true)]];
       panel.innerHTML=rules.map(([k,art])=>`<p class="rule"><i>${svg(art)}</i>${t(k)}</p>`).join('')+
-        (inDetour()?objective()+'<p class="small">'+t('flagRule')+'</p>':'')+
+        (inDetour()?objective()+'<p class="small">'+t(puzzle.flag?'flagRule':'windRule')+'</p>':'')+
         '<p class="small">'+t('rescueHelp')+'</p><p class="small">'+t('controls')+'</p>'+feed+'<div class="row">'+button('retry','retry')+button('resume','resume',true)+'</div>';
     } else {
       const medal=won && !record.assisted && record.path.length===puzzle.par;
@@ -426,6 +433,9 @@
       case 'retry': restart(); break;
       case 'advance': advance(); break;
       case 'map': openMap();break;
+      case 'wind':
+        windPage=!windPage;
+        renderSheet();focusDefault();break;
       case 'detours': open('detours');break;
       case 'main': inDetour()?enter(index):open('map');break;
       case 'recover': undo(advice.back);break;

@@ -54,7 +54,7 @@
   let lastFlow=0,tail,needSwap,changed;
   const count=()=>store.games.filter(item=>item.best).length;
   // Targets are generated from the same maps, and checked by the external QA search.
-  const targets=[7,6,7,5,8,10,10,12,15,15,17,20,9,9,14,15,17,18,16,19,18,18,11,21,13,15,20,23,22,28,16,19,22,24,30,41];
+  const targets=[7,6,7,5,8,10,10,12,15,15,17,20,9,9,14,15,17,18,16,19,18,18,11,21,13,15,20,23,22,28,16,19,22,24,30,41,5,8,12,15,18,21,8,12,15,18,24,41];
   function save() {
     store.i=index;g.side=side;
     try{storage.setItem(storageKey,JSON.stringify(store));saveOK=true;}
@@ -121,6 +121,7 @@
       const msg=index===6?'tempt':index===1?'teachPull':chapter===3&&index%2?'twist':'intro'+chapter;
       return showLine(t(msg));
     }
+    if(r.stars.length && s.length>states.at(-2).length && r.grid[head(s,+g.trail.at(-1)>>2)]==='x')return showLine(t('swapped'),'tip');
     if(chapter===5){
       const excess=g.trail.length+solver.distance(s)-par;
       if(excess)return showLine(t('extra',{n:excess}),'warn','rewind');
@@ -150,7 +151,7 @@
       $('next').querySelector('span').textContent=t(index<total-1?'next':!all?'missing':allGold?'levels':'challenge');
     }else{
       ends.forEach((btn,k)=>{
-        const n=r.fruits.filter(i=>s.charCodeAt(0)&r.bits[i]&&r.grid[i]===(k?'b':'a')).length;
+        const n=r.fruits.filter(i=>s.charCodeAt(0)&r.bits[i]&&TwinPuzzle.fruit(r,s,i)===(k?'b':'a')).length;
         btn.setAttribute('aria-pressed',side===k);
         btn.classList.toggle('empty',!n);
         btn.querySelector('b').textContent=n||'✓';
@@ -164,6 +165,7 @@
       $('swap').title=t('swap')+' (X)';
     }
     const detail=[t('board'),t('level',{n:index+1}),t('moves')+' '+$('steps').textContent];
+    if(r.stars.length)detail.push(t('intro'+chapter));
     if(!replay&&!won){
       detail.push(...ends.map(btn=>btn.getAttribute('aria-label')),sideName(side),...available);
     }
@@ -311,9 +313,9 @@
     $('sheetTitle').textContent=t($('book').hidden?'help':'levels');
     if($('book').hidden)return;
     $('chapters').replaceChildren();$('previews').replaceChildren();
-    for(let j=0;j<6;j++){
+    for(let j=0;j<total/6;j++){
       const btn=document.createElement('button');
-      btn.textContent=['I','II','III','IV','V','VI'][j];
+      btn.textContent=['I','II','III','IV','V','VI','VII','VIII'][j];
       btn.setAttribute('aria-label',t('ch'+j));btn.setAttribute('aria-pressed',tab===j);
       btn.onclick=()=>{tab=j;fillSheet();$('chapters').children[j].focus({preventScroll:true})};
       $('chapters').append(btn);

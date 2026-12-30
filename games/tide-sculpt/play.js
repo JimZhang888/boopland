@@ -2,7 +2,8 @@
 (() => {
   const xy = (i) => [54 + (i % 5) * 78, 58 + floor(i / 5) * 79],
     ends = [10, 14, 2, 22];
-  let moving = false;
+  let moving = false, carry = null;
+  const cell = (x, y) => seq(25).find((i) => near(x, y, ...xy(i), 39));
   function route(high, map = s.map) {
     let a = high ? 2 : 10,
       b = high ? 22 : 14,
@@ -32,6 +33,34 @@
   }
   function minMoves(map = s.map) {
     return max(route(true, map).cost, route(false, map).cost);
+  }
+  function viable(map, needed) {
+    return needed <= min(...[0, 2].map((v) => map.filter((n) => n === v).length));
+  }
+  // Carry the shoal itself. The ground at its destination takes its place,
+  // conserving both the amount of soil and the remaining hill / sea pairs.
+  function coast(i) {
+    if (!carry || ![0, 2].includes(s.map[i])) return null;
+    const next = s.map.slice();
+    next[carry.from] = next[i];
+    next[i] = 1;
+    const needed = minMoves(next);
+    return { next, needed, ok: viable(next, needed) };
+  }
+  function transfer(a, i, next, needed) {
+    s.sel = -1;
+    s.hint = null;
+    if (!viable(next, needed)) {
+      flash(...xy(a), red);
+      flash(...xy(i), red);
+      tell('shortage', '', 2.5);
+      return;
+    }
+    mark();
+    s.map = next;
+    flash(...xy(i));
+    s.m++;
+    if (!needed) end(true, 3 - s.m + s.par, () => t('move') + ' ' + s.m + ' / ' + s.par);
   }
   function make() {
     let best = -1,
@@ -74,7 +103,12 @@
     count: 20,
     undo: true,
     animating: () => moving,
+    tip: () => s.m ? t('shift') : t('tip'),
+    restore() {
+      carry = null;
+    },
     init() {
+      carry = null;
       s.sel = -1;
       s.high = false;
       s.m = 0;
@@ -82,6 +116,7 @@
     },
     buttons: () => [['tide', s.high ? t('high') : t('low'), 'on'], 'hint'],
     act(id) {
+      carry = null;
       if (id === 'tide') {
         s.high = !s.high;
         return;
@@ -93,7 +128,12 @@
       else s.hint = [a, b];
     },
     down(x, y) {
-      let i = seq(25).find((i) => near(x, y, ...xy(i), 39));
+      let i = cell(x, y);
+      carry = null;
+      if (s.map[i] === 1 && !ends.includes(i)) {
+        carry = { from: i, to: i };
+        return;
+      }
       if (i == null) return;
       if (s.map[i] === 2) {
         s.sel = i === s.sel ? -1 : i;
@@ -103,30 +143,28 @@
         tell('wrong');
         return;
       }
-      let a = s.sel;
-      s.sel = -1;
-      s.hint = null;
-      // A move consumes one hill and one deep cell, both becoming passable
-      // at either tide. Both shortest routes must fit the remaining pairs.
       const next = s.map.slice();
-      next[a] = next[i] = 1;
-      const needed = minMoves(next);
-      if (needed > min(next.filter((v) => v === 2).length, next.filter((v) => v === 0).length)) {
-        flash(...xy(a), red);
-        flash(...xy(i), red);
-        tell('shortage', '', 2.5);
-        return;
-      }
-      mark();
-      s.map = next;
-      flash(...xy(i));
-      s.m++;
-      if (!needed) end(true, 3 - s.m + s.par, () => t('move') + ' ' + s.m + ' / ' + s.par);
+      next[s.sel] = next[i] = 1;
+      transfer(s.sel, i, next, minMoves(next));
+    },
+    move(x, y) {
+      if (carry) carry.to = cell(x, y);
+    },
+    cancel() {
+      carry = null;
+    },
+    up(x, y) {
+      if (!carry) return;
+      const a = carry.from, i = cell(x, y), trial = coast(i);
+      carry = null;
+      if (trial) transfer(a, i, trial.next, trial.needed);
     },
     hud: () => t('move') + ' ' + s.m + '   ·   ★★★ ≤ ' + s.par,
     draw() {
       moving = false;
-      s.map.forEach((v, i) => {
+      const trial = carry && coast(carry.to);
+      const map = trial ? trial.next : s.map;
+      map.forEach((v, i) => {
         let [x, y] = xy(i);
         land(x, y, v);
         if (v === 1 && s.high) rect(x - 35, y - 33, 70, 65, '#6db2d1a1', null, 10);
@@ -134,8 +172,8 @@
           fade(0.33, () => rect(x - 35, y - 33, 70, 65, paper, null, 10));
       });
       for (let h of [false, true]) {
-        let r = route(h);
-        fade(s.high === h || !r.cost ? 0.95 : 0.25, () => {
+        let r = route(h, map);
+        fade(s.high === h || !r.cost ? 0.95 : trial ? 0.7 : 0.25, () => {
           for (let i = 1; i < r.cells.length; i++) {
             let a = xy(r.cells[i - 1]),
               b = xy(r.cells[i]);
@@ -145,7 +183,7 @@
           }
           if (h === s.high) {
             if (r.cost) {
-              for (let a of r.cells) if (s.map[a] === (h ? 2 : 0)) token(...xy(a), 13, '×', '#ffdbba', red);
+              for (let a of r.cells) if (map[a] === (h ? 2 : 0)) token(...xy(a), 13, '×', '#ffdbba', red);
             } else {
               moving = true;
               let pos = (T * 1.3) % (r.cells.length - 1),
@@ -164,9 +202,20 @@
         line(x - 10, y + 20, x - 10, y - 20);
         path('M' + (x - 9) + ' ' + (y - 20) + 'l31 11 -31 9Z', i === 14 ? pink : blue);
       }
-      if (s.sel >= 0) halo(...xy(s.sel), 33);
-      if (s.hint) arrow(...xy(s.hint[0]), ...xy(s.hint[1]), red, 5);
-      txt((route(false).cost ? '○' : '✓') + '    ·    ' + (route(true).cost ? '○' : '✓'), 210, 424, 20, pine);
+      if (carry) {
+        const from = xy(carry.from);
+        halo(...from, 32);
+        if (trial) {
+          const to = xy(carry.to), color = trial.ok ? pine : red;
+          halo(...to, 32, color);
+          dash(() => arrow(...from, ...to, color, 4));
+          if (!trial.ok) token(...to, 14, '×', paper, red);
+        }
+      } else {
+        if (s.sel >= 0) halo(...xy(s.sel), 33);
+        if (s.hint) arrow(...xy(s.hint[0]), ...xy(s.hint[1]), red, 5);
+      }
+      txt((route(false, map).cost ? '○' : '✓') + '    ·    ' + (route(true, map).cost ? '○' : '✓'), 210, 424, 20, pine);
     },
     cover() {
       at(210, 227, 1.28, 0, () => {

@@ -1,5 +1,10 @@
 BooplandI18n.register('fruitTempo', {
   "zh-CN": {
+    "classic": "切回经典",
+    "relay": "邻盘接力",
+    "linked": "只能挑相邻亮盘",
+    "freePick": "接力 · 任挑一盘",
+    "relayInfo": "邻盘接力中，每次都要挑上一盘上下左右的水果，连吃也一样。没有相邻水果就能任选。两种玩法分别存档。",
     "title": "谁快谁再挑",
     "solo": "对战狐狸",
     "end": "四果残局",
@@ -62,6 +67,11 @@ BooplandI18n.register('fruitTempo', {
     "return": "返回"
   },
   "en": {
+    "classic": "Classic",
+    "relay": "Plate trail",
+    "linked": "Pick a lit neighbor",
+    "freePick": "Trail · pick any",
+    "relayInfo": "On a plate trail, pick next to the last plate, even on extra turns. No diagonals. If no neighbors remain, pick anywhere. Each variant saves separately.",
     "title": "Quick Picks",
     "solo": "Vs Fox",
     "end": "Last four",
@@ -124,6 +134,11 @@ BooplandI18n.register('fruitTempo', {
     "return": "Back"
   },
   "ja": {
+    "classic": "通常に戻る",
+    "relay": "お隣リレー",
+    "linked": "光る隣の皿を選ぶ",
+    "freePick": "リレー · どれでも",
+    "relayInfo": "お隣リレーでは連続手番でも直前の皿の上下左右から選ぶ。隣に果物がなければ自由。記録は別々。",
     "title": "早いほうがもう一口",
     "solo": "キツネ戦",
     "end": "残り4個",
@@ -186,6 +201,11 @@ BooplandI18n.register('fruitTempo', {
     "return": "戻る"
   },
   "ko": {
+    "classic": "기본으로",
+    "relay": "이웃 접시",
+    "linked": "빛나는 옆 접시 선택",
+    "freePick": "릴레이 · 자유 선택",
+    "relayInfo": "이웃 접시에서는 연속 차례에도 직전 접시의 상하좌우에서 골라요. 없으면 자유 선택해요. 따로 저장돼요.",
     "title": "빠르면 한 입 더",
     "solo": "여우 대결",
     "end": "마지막 넷",
@@ -248,6 +268,11 @@ BooplandI18n.register('fruitTempo', {
     "return": "돌아가기"
   },
   "fr": {
+    "classic": "Classique",
+    "relay": "Relais",
+    "linked": "Choisis un voisin éclairé",
+    "freePick": "Relais · choix libre",
+    "relayInfo": "En relais, même si tu rejoues, choisis à côté du dernier plat, sans diagonale. Aucun voisin ? Choix libre. Sauvegardes séparées.",
     "title": "À toi de croquer",
     "solo": "Contre Renard",
     "end": "4 derniers",
@@ -310,6 +335,11 @@ BooplandI18n.register('fruitTempo', {
     "return": "Retour"
   },
   "de": {
+    "classic": "Klassisch",
+    "relay": "Tellerpfad",
+    "linked": "Hellen Nachbarn wählen",
+    "freePick": "Pfad · freie Wahl",
+    "relayInfo": "Auf dem Tellerpfad zählt immer ein direkter Nachbar des letzten Tellers, auch bei Extrazügen. Keine Diagonalen. Ohne Nachbarn ist die Wahl frei. Separate Spielstände.",
     "title": "Schnell geschnappt",
     "solo": "Gegen Fuchs",
     "end": "Letzte 4",
@@ -372,6 +402,11 @@ BooplandI18n.register('fruitTempo', {
     "return": "Zurück"
   },
   "es": {
+    "classic": "Clásico",
+    "relay": "Relevo",
+    "linked": "Elige un vecino iluminado",
+    "freePick": "Relevo · elige libre",
+    "relayInfo": "En relevo, elige junto al último plato, sin diagonales, incluso si repites turno. Sin vecinos puedes elegir cualquiera. Guardado separado.",
     "title": "El más rápido repite",
     "solo": "Contra Zorro",
     "end": "Últimas 4",
@@ -434,6 +469,11 @@ BooplandI18n.register('fruitTempo', {
     "return": "Volver"
   },
   "pt-BR": {
+    "classic": "Clássico",
+    "relay": "Revezamento",
+    "linked": "Escolha um vizinho aceso",
+    "freePick": "Revezamento · livre",
+    "relayInfo": "No revezamento escolha ao lado do último prato, sem diagonais, mesmo se jogar de novo. Sem vizinhos, escolha livre. Progresso separado.",
     "title": "Quem é rápido repete",
     "solo": "Contra Raposa",
     "end": "Últimas 4",
@@ -496,6 +536,11 @@ BooplandI18n.register('fruitTempo', {
     "return": "Voltar"
   },
   "vi": {
+    "classic": "Cổ điển",
+    "relay": "Tiếp sức",
+    "linked": "Chọn đĩa sáng bên cạnh",
+    "freePick": "Tiếp sức · tùy chọn",
+    "relayInfo": "Trong tiếp sức, luôn chọn đĩa kề đĩa trước theo hàng hoặc cột, kể cả khi đi tiếp. Hết đĩa kề thì chọn tùy ý. Lưu riêng.",
     "title": "Nhanh tay chọn tiếp",
     "solo": "Đấu Cáo",
     "end": "Còn 4 quả",
@@ -558,6 +603,11 @@ BooplandI18n.register('fruitTempo', {
     "return": "Về"
   },
   "tr": {
+    "classic": "Klasik",
+    "relay": "Komşu tabak",
+    "linked": "Parlak komşuyu seç",
+    "freePick": "Serbest seçim",
+    "relayInfo": "Son tabağın üst, alt, sağ veya solundan seç. Ek turda da geçerli. Komşu kalmazsa istediğini seç. Ayrı kaydedilir.",
     "title": "Hızlı olan seçer",
     "solo": "Tilkiye karşı",
     "end": "Son 4 meyve",
@@ -620,6 +670,11 @@ BooplandI18n.register('fruitTempo', {
     "return": "Geri"
   },
   "id": {
+    "classic": "Klasik",
+    "relay": "Estafet",
+    "linked": "Pilih tetangga terang",
+    "freePick": "Estafet · bebas pilih",
+    "relayInfo": "Saat estafet, pilih di kiri, kanan, atas atau bawah piring terakhir, termasuk giliran tambahan. Tanpa tetangga, pilih bebas. Disimpan terpisah.",
     "title": "Tercepat Memilih",
     "solo": "Lawan Rubah",
     "end": "Sisa 4 buah",
@@ -682,6 +737,11 @@ BooplandI18n.register('fruitTempo', {
     "return": "Kembali"
   },
   "zh-TW": {
+    "classic": "切回經典",
+    "relay": "鄰盤接力",
+    "linked": "只能挑相鄰亮盤",
+    "freePick": "接力 · 任挑一盤",
+    "relayInfo": "鄰盤接力中，每次都要挑上一盤上下左右的水果，連吃也一樣。沒有相鄰水果就能任選。兩種玩法分別存檔。",
     "title": "誰快誰再挑",
     "solo": "對戰狐狸",
     "end": "四果殘局",
@@ -744,6 +804,11 @@ BooplandI18n.register('fruitTempo', {
     "return": "返回"
   },
   "ru": {
+    "classic": "Классика",
+    "relay": "Эстафета",
+    "linked": "Выберите соседнюю тарелку",
+    "freePick": "Эстафета · любая",
+    "relayInfo": "В эстафете даже при повторном ходе берите по соседству с прошлой тарелкой, без диагоналей. Нет соседей — выбор свободный. Прогресс отдельный.",
     "title": "Быстрый выбирает",
     "solo": "Против лисы",
     "end": "Четыре фрукта",
@@ -806,6 +871,11 @@ BooplandI18n.register('fruitTempo', {
     "return": "Назад"
   },
   "it": {
+    "classic": "Classica",
+    "relay": "Staffetta",
+    "linked": "Scegli un vicino acceso",
+    "freePick": "Staffetta · scelta libera",
+    "relayInfo": "In staffetta scegli accanto all’ultimo piatto, senza diagonali, anche nei turni extra. Senza vicini scegli liberamente. Salvataggi separati.",
     "title": "Sceglie il più veloce",
     "solo": "Contro la volpe",
     "end": "Ultimi 4 frutti",

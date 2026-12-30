@@ -33,9 +33,11 @@
   "ru": "Рисовать кистью|Выбери цвет и рисуй по стеклу. Для возврата к узорам нажми на карандаш.|Сохранить фото колокольчика|Места нет. Убери последний штрих или привяжи полоску.|Чернила {n}|Вернуться к узорам",
   "it": "Disegno libero|Scegli un colore e disegna sul vetro. Tocca la matita per tornare ai motivi.|Salva l’immagine del campanello|Spazio esaurito. Annulla un tratto o passa alla striscia di carta.|Inchiostro {n}|Torna ai motivi"
  };
- for(const [lang,text] of Object.entries(messages)){
+ const turnGlass=["点一下转 60°，左右拖动可转到任意一面。","Tap to turn 60°. Drag left or right to rotate the glass.","タップで60度。左右にドラッグしてガラスを回せます。","탭하면 60° 돌아요. 좌우로 끌어 유리를 돌려 보세요.","Touchez pour tourner de 60°. Glissez pour ajuster.","Tippe für 60°. Ziehe seitlich, um das Glas zu drehen.","Toca para girar 60°. Arrastra a los lados para ajustar.","Toque para girar 60°. Arraste para os lados para ajustar.","Chạm để xoay 60°. Kéo ngang để xoay tùy ý.","60° için dokun. Camı döndürmek için yana sürükle.","Ketuk untuk memutar 60°. Seret ke samping untuk menyesuaikan.","點一下轉 60°，左右拖動可轉到任意一面。","Нажмите для поворота на 60°. Тяните вбок для точной настройки.","Tocca per ruotare di 60°. Trascina di lato per regolare."];
+ for(const [i,[lang,text]] of Object.entries(messages).entries()){
   const values=(text+'|'+craft[lang]).split('|');
   messages[lang]=Object.fromEntries(keys.map((key,i)=>[key,values[i]]));
+  messages[lang].turnGlass=turnGlass[i];
  }
  window.BooplandI18n.register('glass-chime',messages);
 })();

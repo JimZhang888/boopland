@@ -188,3 +188,9 @@ body.fly #mode{display:none}
 .flags svg{width:17px;height:17px}
 .flags button.selected{border-color:#43694d;color:#315639;background:#e1e9cf}
 :root:lang(vi) { --serif: "Palatino Linotype", "Times New Roman", serif; }
+
+#flare{margin-left:auto;margin-right:8px;max-width:58px;border-color:#497657;background:#c4eec9;color:#254f38}
+#flare svg{transform:rotate(180deg)}
+#flare:disabled{background:#fff8e8;opacity:.63}
+#flare.climbing{opacity:1;background:#f8dd83}
+@media(max-width:380px){#flare{width:45px;margin-right:5px}#turn{gap:4px}#dive{padding:0 6px;min-width:69px;overflow-wrap:anywhere}}

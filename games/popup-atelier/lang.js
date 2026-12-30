@@ -119,5 +119,12 @@ Combine as figuras. O + aceita qualquer peça. Coloque todas e feche o livro sem
     ["Chiudi il libro entro il limite di mosse per ottenere la stella d’oro. Posare, scambiare, invertire la piega o usare il fermaglio conta una mossa. Annullarla restituisce la mossa.","Mosse {x} · Per la stella {y} · Record {z}"]
   ];
   Object.values(messages).forEach((m,i)=>[m.star,m.record]=awards[i]);
+  const sideLabels={
+    cross: ["横折","Side fold","横折り","가로 접기","Pli latéral","Quer falten","Pliegue lateral","Dobra lateral","Gấp ngang","Yana katla","Lipat samping","橫折","Боковой сгиб","Piega laterale"],
+    left: ["向左折","Fold left","左折り","왼쪽 접기","Pli à gauche","Nach links","Doblar a la izquierda","Dobrar à esquerda","Gấp trái","Sola katla","Lipat kiri","向左折","Сгиб влево","Piega a sinistra"],
+    right: ["向右折","Fold right","右折り","오른쪽 접기","Pli à droite","Nach rechts","Doblar a la derecha","Dobrar à direita","Gấp phải","Sağa katla","Lipat kanan","向右折","Сгиб вправо","Piega a destra"],
+    crossRule: ["自由搭建时点 ↔ 或按 X 切换横折。反转箭头决定左右，留意书脊。","In free mode, tap ↔ or press X for side folds. Reverse to switch sides. Mind the spine.","自由制作で ↔ か X で横折り。矢印で左右を変えよう。背表紙に注意。","자유 모드에서 ↔ 또는 X로 가로 접기. 화살표로 좌우를 바꿔요. 책등을 조심해요.","En mode libre, ↔ ou X active le pli latéral. Inverse la flèche pour changer de côté. Attention au dos.","Im freien Bau mit ↔ oder X quer falten. Pfeil umkehren für links oder rechts. Achte auf den Buchrücken.","En modo libre, pulsa ↔ o X para plegar de lado. Invierte la flecha para cambiar de lado. Cuida el lomo.","No modo livre, use ↔ ou X para dobrar de lado. Inverta a seta para trocar o lado. Cuidado com a lombada.","Ở chế độ tự do, nhấn ↔ hoặc X để gấp ngang. Đảo mũi tên để đổi bên. Chú ý gáy sách.","Serbest yapımda ↔ veya X ile yana katla. Tarafı değiştirmek için oku çevir. Sırta dikkat.","Di mode bebas, ↔ atau X melipat ke samping. Balik panah untuk berganti sisi. Awas punggung buku.","自由搭建時點 ↔ 或按 X 切換橫折。反轉箭頭決定左右，留意書脊。","В свободном режиме ↔ или X поворачивает сгиб. Меняй сторону стрелкой. Береги корешок.","In modalità libera, ↔ o X attiva la piega laterale. Inverti la freccia per cambiare lato. Attento al dorso."],
+  };
+  Object.values(messages).forEach((m,i)=>{for(const k of Object.keys(sideLabels))m[k]=sideLabels[k][i];});
   BooplandI18n.register('popup-atelier',messages);
 })();

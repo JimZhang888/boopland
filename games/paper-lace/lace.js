@@ -208,5 +208,18 @@ const Lace = (() => {
     if(best>reach)return line;
     return l.map((p,i)=>mix(p,match[i],i===0||i===95?1:clamp(.90-best/ reach*.20)));
   }
-  return {point,angle,trim,dist,path,sample,smooth,shape,punch,designs,mask,makeGoal,assist,clamp};
+  // Stamp the last cut into a new ring. Rotation and uniform scale preserve
+  // the drawn curve. Clamp the whole motif, never individual vertices.
+  function imprint(line,n,at){
+    const radius=Math.hypot(...at);
+    if(radius<.05||radius>1.055||nearest(at,n).d>.045&&(angle(at,n)<0||angle(at,n)>1))return null;
+    const radii=line.map(p=>Math.hypot(...p)),outer=Math.max(...radii);
+    if(outer<.01)return null;
+    const angles=line.filter((_,i)=>radii[i]>.001).map(p=>clamp(angle(p,n)));
+    const low=Math.min(...angles),high=Math.max(...angles),mid=(low+high)/2;
+    const scale=Math.min(1/outer,2*radius/(outer+Math.min(...radii)));
+    const turn=clamp(angle(at,n)-mid,-low,1-high);
+    return line.map((p,i)=>point(n,radii[i]*scale,clamp(angle(p,n))+turn).map(v=>+v.toFixed(5)));
+  }
+  return {imprint,point,angle,trim,dist,path,sample,smooth,shape,punch,designs,mask,makeGoal,assist,clamp};
 })();

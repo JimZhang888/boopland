@@ -1,5 +1,7 @@
 BooplandI18n.register('curling-cues', {
   "zh-CN": {
+    "curl": "点闪圈壶切换右弧、左弧、直线。",
+    "advice": "瞄准后点闪圈壶换弧线，或按 A、D、↓。重壶弧度更小，碰撞后结束弯转。",
     "threeStars": "赢下比赛，最近的红壶距圆心小于 29。",
     "seriesGoal": "三局总分领先至少 3 分。",
     "statusPrimary": "出手",
@@ -65,6 +67,8 @@ BooplandI18n.register('curling-cues', {
     "aggregate": "绿色圈计分。继续下一局或复盘。"
   },
   "en": {
+    "curl": "Tap the ringed stone for right, left or straight.",
+    "advice": "After aiming, tap your ringed stone or press A, D or ↓. Heavy stones curl less. Impacts end the curl.",
     "threeStars": "Win with your closest red stone less than 29 from the center.",
     "seriesGoal": "Win by at least 3 points over three ends.",
     "statusPrimary": "Turn",
@@ -130,6 +134,8 @@ BooplandI18n.register('curling-cues', {
     "aggregate": "Green rings score. Continue or replay."
   },
   "ja": {
+    "curl": "輪の石を押して右・左・直進。",
+    "advice": "狙った後に輪の石を押すかA・D・↓。重い石は曲がりにくく、衝突で曲がりが止まる。",
     "threeStars": "中心から一番近い赤のストーンを距離29未満にして勝とう。",
     "seriesGoal": "3エンドの合計で3点差以上の勝利。",
     "statusPrimary": "手番",
@@ -195,6 +201,8 @@ BooplandI18n.register('curling-cues', {
     "aggregate": "緑の輪は得点。次の局か再生へ。"
   },
   "ko": {
+    "curl": "표시된 돌을 눌러 오른쪽, 왼쪽, 직진을 골라요.",
+    "advice": "조준 후 표시된 돌 또는 A, D, ↓를 눌러요. 무거운 돌은 덜 휘며 충돌하면 휨이 끝나요.",
     "threeStars": "가장 가까운 빨간 스톤과 중심 사이의 거리를 29 미만으로 줄이고 이기세요.",
     "seriesGoal": "3엔드 합계에서 3점 이상 앞서세요.",
     "statusPrimary": "순서",
@@ -260,6 +268,8 @@ BooplandI18n.register('curling-cues', {
     "aggregate": "초록 테두리가 득점해요. 계속하거나 다시 봐요."
   },
   "fr": {
+    "curl": "Touche la pierre cerclée pour courber ou revenir droit.",
+    "advice": "Après la visée, touche la pierre cerclée ou A, D, ↓. La lourde dévie moins. Un choc coupe la courbe.",
     "threeStars": "Gagne avec ta meilleure pierre rouge à moins de 29 du centre.",
     "seriesGoal": "Gagne avec au moins 3 points d’avance sur trois manches.",
     "statusPrimary": "Tour",
@@ -325,6 +335,8 @@ BooplandI18n.register('curling-cues', {
     "aggregate": "Cercles verts gagnants. Suite ou reprise."
   },
   "de": {
+    "curl": "Stein im Ring antippen für Rechts-, Linkskurve oder Gerade.",
+    "advice": "Nach dem Zielen den Stein im Ring oder A, D, ↓ drücken. Schwere Steine drehen weniger. Kontakt beendet die Kurve.",
     "threeStars": "Gewinne mit deinem besten roten Stein weniger als 29 vom Zentrum entfernt.",
     "seriesGoal": "Gewinne nach drei Ends mit mindestens 3 Punkten Vorsprung.",
     "statusPrimary": "Am Zug",
@@ -390,6 +402,8 @@ BooplandI18n.register('curling-cues', {
     "aggregate": "Grüne Ringe zählen. Weiter oder Wiederholung."
   },
   "es": {
+    "curl": "Toca la piedra marcada para curva derecha, izquierda o recta.",
+    "advice": "Tras apuntar, toca la piedra marcada o pulsa A, D o ↓. La pesada gira menos. Un choque corta la curva.",
     "threeStars": "Gana con tu piedra roja más cercana a menos de 29 del centro.",
     "seriesGoal": "Gana por al menos 3 puntos tras las tres entradas.",
     "statusPrimary": "Turno",
@@ -455,6 +469,8 @@ BooplandI18n.register('curling-cues', {
     "aggregate": "Puntúan los aros verdes. Sigue o repite."
   },
   "pt-BR": {
+    "curl": "Toque a pedra marcada para direita, esquerda ou reto.",
+    "advice": "Após mirar, toque a pedra marcada ou A, D, ↓. A pesada curva menos. A colisão encerra a curva.",
     "threeStars": "Vença com a pedra vermelha mais próxima a menos de 29 do centro.",
     "seriesGoal": "Vença por pelo menos 3 pontos no total das três rodadas.",
     "statusPrimary": "Vez",
@@ -520,6 +536,8 @@ BooplandI18n.register('curling-cues', {
     "aggregate": "Aros verdes pontuam. Siga ou reveja."
   },
   "vi": {
+    "curl": "Chạm viên có vòng để cong phải, trái hoặc đi thẳng.",
+    "advice": "Sau khi nhắm, chạm viên có vòng hoặc nhấn A, D, ↓. Viên nặng cong ít hơn. Va chạm dừng đường cong.",
     "threeStars": "Thắng với viên đỏ gần nhất cách tâm dưới 29.",
     "seriesGoal": "Thắng với cách biệt ít nhất 3 điểm sau ba lượt.",
     "statusPrimary": "Lượt",
@@ -585,6 +603,8 @@ BooplandI18n.register('curling-cues', {
     "aggregate": "Vòng xanh lá đánh dấu đá ghi điểm. Sang lượt sau hoặc xem lại."
   },
   "tr": {
+    "curl": "Halkalı taşa dokun. Sağa, sola veya düz.",
+    "advice": "Nişan alınca halkalı taşa veya A, D, ↓ tuşlarına bas. Ağır taş daha az kıvrılır. Çarpınca kavis biter.",
     "threeStars": "En yakın kırmızı taş merkezden 29 birimden daha yakınken kazan.",
     "seriesGoal": "Üç tur sonunda en az 3 puan farkla kazan.",
     "statusPrimary": "Sıra",
@@ -650,6 +670,8 @@ BooplandI18n.register('curling-cues', {
     "aggregate": "Yeşil halkalar puan alan taşları gösterir. Sonraki devreye geç veya tekrar izle."
   },
   "id": {
+    "curl": "Ketuk batu bercincin untuk kanan, kiri, atau lurus.",
+    "advice": "Setelah membidik, ketuk batu bercincin atau A, D, ↓. Batu berat kurang melengkung. Benturan mengakhiri lengkungan.",
     "threeStars": "Menang dengan jarak batu merah terdekat ke pusat kurang dari 29.",
     "seriesGoal": "Unggul minimal 3 poin setelah tiga ronde.",
     "statusPrimary": "Giliran",
@@ -715,6 +737,8 @@ BooplandI18n.register('curling-cues', {
     "aggregate": "Lingkaran hijau menandai batu yang mencetak poin. Lanjutkan atau putar ulang."
   },
   "zh-TW": {
+    "curl": "點閃圈壺切換右弧、左弧、直線。",
+    "advice": "瞄準後點閃圈壺換弧線，或按 A、D、↓。重壺弧度更小，碰撞後結束彎轉。",
     "threeStars": "贏得比賽，最近的紅壺距圓心小於 29。",
     "seriesGoal": "三局總分領先至少 3 分。",
     "statusPrimary": "出手",
@@ -780,6 +804,8 @@ BooplandI18n.register('curling-cues', {
     "aggregate": "綠色圈計分。繼續下一局或覆盤。"
   },
   "ru": {
+    "curl": "Нажимайте камень в круге для правой, левой или прямой траектории.",
+    "advice": "После прицела нажмите камень в круге или A, D, ↓. Тяжёлый камень отклоняется меньше. Удар прерывает дугу.",
     "threeStars": "Победи, поставив ближайший красный камень на расстоянии меньше 29 от центра.",
     "seriesGoal": "Победи с отрывом хотя бы в 3 очка по сумме трёх эндов.",
     "statusPrimary": "Ход",
@@ -845,6 +871,8 @@ BooplandI18n.register('curling-cues', {
     "aggregate": "Зелёным отмечены зачётные камни. Перейди к следующему энду или посмотри повтор."
   },
   "it": {
+    "curl": "Tocca la pietra cerchiata per destra, sinistra o linea retta.",
+    "advice": "Dopo la mira tocca la pietra cerchiata o premi A, D, ↓. Le pietre pesanti curvano meno. Gli urti fermano la curva.",
     "threeStars": "Vinci con la pietra rossa più vicina a meno di 29 dal centro.",
     "seriesGoal": "Vinci con almeno 3 punti di vantaggio dopo tre mani.",
     "statusPrimary": "Turno",

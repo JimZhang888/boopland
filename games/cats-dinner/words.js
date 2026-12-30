@@ -129,6 +129,64 @@
       "Gatto addormentato, riga {r}, colonna {c}", "Sazi {n} / {all}", "Livello precedente"
     ]
   };
+  const delivered={
+    "zh-CN": {
+      "delivery": "送到家",
+      "homeRule": "蓝罐送到猫面前，猫在原地睡。"
+    },
+    "en": {
+      "delivery": "Delivery",
+      "homeRule": "Blue tins go to the cat. It sleeps in place."
+    },
+    "ja": {
+      "delivery": "出前",
+      "homeRule": "青い缶は配達。猫は動かず寝るよ。"
+    },
+    "ko": {
+      "delivery": "배달",
+      "homeRule": "파란 캔은 배달돼요. 고양이는 제자리에서 자요."
+    },
+    "fr": {
+      "delivery": "Livraison",
+      "homeRule": "La boîte bleue va au chat. Il dort sur place."
+    },
+    "de": {
+      "delivery": "Lieferung",
+      "homeRule": "Blaue Dosen kommen zur Katze. Sie schläft am Platz."
+    },
+    "es": {
+      "delivery": "Reparto",
+      "homeRule": "La lata azul va al gato. Duerme donde está."
+    },
+    "pt-BR": {
+      "delivery": "Entrega",
+      "homeRule": "A lata azul vai até o gato. Ele dorme ali mesmo."
+    },
+    "vi": {
+      "delivery": "Giao tận nhà",
+      "homeRule": "Lon xanh đến tận nơi. Mèo ngủ tại chỗ."
+    },
+    "tr": {
+      "delivery": "Teslimat",
+      "homeRule": "Mavi kutu kediye gider. Kedi yerinde uyur."
+    },
+    "id": {
+      "delivery": "Antar",
+      "homeRule": "Kaleng biru diantar ke kucing. Ia tidur di tempat."
+    },
+    "zh-TW": {
+      "delivery": "送到家",
+      "homeRule": "藍罐送到貓面前，貓在原地睡。"
+    },
+    "ru": {
+      "delivery": "Доставка",
+      "homeRule": "Синюю банку доставят. Кот уснёт на месте."
+    },
+    "it": {
+      "delivery": "Consegna",
+      "homeRule": "La scatola blu arriva al gatto. Lui dorme dov’è."
+    }
+  };
   const extraKeys=['swap','main','pair','pairProgress','firstTable','swapRule','moved','newOrder','firstDone','second','pairWin','orders','changed','numberRule','rewound','backSteps','levelMap'];
   const extra={
     'zh-CN':['换一罐','主线','第 {n} 组','已完成 {n} / {all} 组','第一桌，先喂饱全家','第二桌猫不变，只挪动星标罐。','第二桌，星标罐换位置了','同一群猫，要换个开罐顺序。','第一桌吃饱啦！','第二桌','两桌都吃饱啦！','两桌的开罐顺序，金色是换位罐','猫一动，视线也变了','数字是看见它的醒猫数，只有 1 才能开。','已退回 {n} 步','退回 {n} 步', "选关"],
@@ -169,6 +227,6 @@
   };
   BooplandI18n.register('cats-dinner', Object.fromEntries(Object.entries(rows).map(([code, row])=>{
     const values=row.concat(extra[code]);
-    return [code, Object.fromEntries(keys.concat(extraKeys).map((key,i)=>[key,values[i]]))];
+    return [code, {...delivered[code],...Object.fromEntries(keys.concat(extraKeys).map((key,i)=>[key,values[i]]))}];
   })));
 })();

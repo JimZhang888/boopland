@@ -121,5 +121,12 @@
     "Gira intorno all’armadio.|Non c’è spazio dietro l’armadio. Spingi da un altro lato.|La porta non si sposta. Prova dall’angolo accanto.|Sei al bordo della mappa.|Ferma la casa accanto alla bandiera e fai uscire il topolino.|Apri il cancello spingendo l’armadio verde sul tappeto stellato.|Una roccia ti blocca. Spingi in un’altra direzione.|Vicolo cieco. Tocca «Indietro» per tornare all’ultima mossa risolvibile.|Ricomincia da qui. «Annulla» ripristina il percorso.",
     "Vai {d} · Mosse rimaste {n}|Spingi il muro {d} · Mosse rimaste {n}|Spingi l’armadio {d} · Mosse rimaste {n}|Esci {d} · Ultima mossa"
   ]);
+  const iceFloor={
+    skid: ["冰屋","Ice floor","氷の床","얼음 바닥","Sol gelé","Eisboden","Hielo","Gelo","Sàn băng","Buz","Lantai es","冰屋","Лёд","Ghiaccio"],
+    skidTip: ["每次推房子，小鼠都会反向滑到墙或柜子前。","Push the house and the mouse slides back to a wall or cupboard.","家を押すと、ネズミは壁か棚まで後ろに滑るよ。","집을 밀면 쥐가 벽이나 장에 닿을 때까지 뒤로 미끄러져요.","En poussant la maison, la souris recule en glissant jusqu’au mur ou au meuble.","Beim Schieben rutscht die Maus bis zur Wand oder zum Schrank zurück.","Al empujar la casa, el ratón se desliza hacia atrás hasta la pared o el armario.","Ao empurrar a casa, o rato desliza para trás até a parede ou o armário.","Đẩy nhà, chuột trượt lùi đến tường hoặc tủ.","Evi itince fare duvara ya da dolaba kadar geri kayar.","Saat mendorong rumah, tikus meluncur mundur hingga tembok atau lemari.","每次推房子，小鼠都會反向滑到牆或櫃子前。","Толкнув дом, мышка скользит назад до стены или шкафа.","Se spingi la casa, il topo scivola indietro fino al muro o all’armadio."],
+  };
+  ["zh-CN","en","ja","ko","fr","de","es","pt-BR","vi","tr","id","zh-TW","ru","it"].forEach((code,i)=>{
+    for(const [key,line] of Object.entries(iceFloor))messages[code][key]=line[i];
+  });
   BooplandI18n.register('walking-cottage',messages);
 })();

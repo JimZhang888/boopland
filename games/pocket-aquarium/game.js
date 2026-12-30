@@ -110,7 +110,9 @@ function show(name,i=0,keep=false){
    body+='<small>'+t('netTip')+'</small>';foot=btn('ledger',t('ledger'));break}
  case 'temp':
    body='<div class="row">'+btn('tempSet:-1','−')+'<span style="text-align:center"><b>'+s.temp+' °C</b></span>'+btn('tempSet:1','+')+'</div>'+box(row(t('cost'),money(q.cost))+t('tempTip'))+
-     R.kinds.map((k,j)=>R.count(s,j)?row(t(k.name)+' · '+k.lo+'–'+k.hi+'°C',R.fit(s,j)?'<span class="warn">'+t(R.fit(s,j))+'</span>':'✓'):'').join('');
+     btn('zones',checked(s.zones)+t('zones')+' · +4 ◉',s.zones?'chosen':'')+
+     (s.zones?box(row(t('temp'),[0,.5,1].map(x=>R.zone(s,x)+'°').join('  |  '))+t('zoneTip')):'')+
+     R.kinds.map((k,j)=>R.count(s,j)?row(t(k.name)+' · '+k.lo+'–'+k.hi+'°C'+(s.zones?' · '+habitat(j)+' '+R.localTemp(s,j)+'°':''),R.fit(s,j)?'<span class="warn">'+t(R.fit(s,j))+'</span>':'✓'):'').join('');
    break;
  case 'fish':case 'album':
    h=t(name)+' · '+(name==='album'?s.seen.length+'/12':s.fish.length+'/'+R.cap[s.stage]);
@@ -143,7 +145,7 @@ function show(name,i=0,keep=false){
    if(s.stage<2)foot=btn('expand',t('build')+' · '+money(R.projects[s.stage+1][0]),'primary');
    break;
  case 'help':
-   body=box(t('objective'))+['touch','careTip','trade','tempTip','breedTip','move','rules','aid','storageTip'].map(x=>'<p>'+t(x)+'</p>').join('');
+   body=box(t('objective'))+['touch','careTip','trade','tempTip','zoneTip','breedTip','move','rules','aid','storageTip'].map(x=>'<p>'+t(x)+'</p>').join('');
    foot=btn('reset',t('new'))+btn('goal',t('goal'),'primary');break;
  case 'reset':
    h=t('new');body='<p>'+t('confirm')+'</p>';foot=btn('close',t('cancel'))+btn('start',t('new'),'primary');break;
@@ -204,6 +206,7 @@ function press(raw){
  }
  if(k==='feed'||k==='clean'){care(k);return}
  if(k==='priceSet'){if(change('price',i))hide();return}
+ if(k==='zones'){if(change('zones'))show('temp',0,true);return}
  if(k==='tempSet'){if(change('temp',i))show('temp',0,true);return}
  if(k==='expand'){if(change('build')){hide();tank.clean();toast('✓ '+t(R.stages[s.stage])+(s.stage===2?' · '+t('moon')+' +1':''))}return}
  if(k==='place'){
@@ -249,7 +252,7 @@ canvas.onpointermove=e=>{
 canvas.onpointerup=e=>{
  if(!drag||drag.id!==e.pointerId)return;
  const a=drag,p=point(e);drag=null;
- if(a.moved){save();return}
+ if(a.moved){save();paint();return}
  if(p.x<0||p.y<0||p.x>1||p.y>1)return;
  tank.tap(p.x,p.y);
  if(place){if(change('place',place.type,pos(p)))cancel();return}
@@ -257,7 +260,7 @@ canvas.onpointerup=e=>{
  else if(a.j>=0)show('decor');
  else care('feed',p.x)
 };
-canvas.onpointercancel=()=>{drag=null;save()};
+canvas.onpointercancel=()=>{drag=null;save();paint()};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let last=0,raf=0,swimTimer=0;
 function wake(){

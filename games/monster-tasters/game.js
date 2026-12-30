@@ -2,7 +2,7 @@
   'use strict';
   const localProgress = window.BooplandProgress({
     merge(next, other, before) {
-      for (let i=0;i<count;i++) {
+      for (let i=0;i<2*count;i++) {
         const old=other.rounds?.[i], current=next.rounds[i];
         if (!valid(old,i)) continue;
         if (!current || JSON.stringify(current)===JSON.stringify(before.rounds?.[i])) next.rounds[i]=old;
@@ -12,7 +12,9 @@
   });
   const $ = id => document.getElementById(id);
   const t = (key, args) => BooplandI18n.t('monster-tasters.' + key, args);
-  const {count, types, variants, table} = TasterRecipes;
+  const {count, types} = TasterRecipes;
+  const variants = i => TasterRecipes.variants(i%count);
+  const table = (i,variant) => TasterRecipes.table(i%count,variant,i>=count);
   const svg = id => '<svg class="icon" aria-hidden="true"><use href="#i-'+id+'"/></svg>';
   document.querySelectorAll('[data-icon]').forEach(node => node.innerHTML = svg(node.dataset.icon));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -41,13 +43,13 @@
       subset(r.order,p.ids) && r.order.length === p.ids.length &&
       subset(r.samples,p.tray) && r.samples.length === p.tray.length &&
       typeof r.done === 'boolean' && integer(r.wins,1000000) &&
-      (!r.done || (r.wins > 0 && p.remaining(r.secret,r.tests).length === 1));
+      (!r.done || (r.wins > 0 && (!p.batch || (r.tests.length===p.limit && !p.batch.collision(r.tests))) && p.remaining(r.secret,r.tests).length === 1));
   }
   try {
     const data = JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(KEY));
     if (data) {
-      if (integer(data.at,count)) shelf.at = data.at;
-      for (let i=0;i<count;i++) if (valid(data.rounds?.[i],i)) shelf.rounds[i] = data.rounds[i];
+      if (integer(data.at,2*count)) shelf.at = data.at;
+      for (let i=0;i<2*count;i++) if (valid(data.rounds?.[i],i)) shelf.rounds[i] = data.rounds[i];
     }
   } catch { /* A fresh table also works without storage. */ }
   function save() {
@@ -57,7 +59,8 @@
       storageIssue = false;
     } catch { storageIssue = true; }
   }
-  const solved = () => Object.values(shelf.rounds).filter(r => r.wins > 0).length;
+  const group = () => shelf.at>=count ? count : 0;
+  const solved = (start=group()) => Array.from({length:count},(_,i)=>shelf.rounds[i+start]).filter(r=>r?.wins>0).length;
   function fresh(i,old) {
     const first = !old && i === 0;
     const variant = first ? 0 : pick(variants(i).length);
@@ -72,7 +75,7 @@
     };
   }
   function enter(i,newGame=false) {
-    if (!integer(i,count)) return;
+    if (!integer(i,2*count)) return;
     cancelBite();
     close();
     crossed.clear();
@@ -101,7 +104,8 @@
   }
 
   const result = food => puzzle.read(round.secret,food);
-  const viable = () => puzzle.remaining(round.secret,round.tests);
+  const packing = () => puzzle.batch && (round.tests.length<puzzle.limit || puzzle.batch.collision(round.tests));
+  const viable = () => packing() ? puzzle.ids : puzzle.remaining(round.secret,round.tests);
   const log = () => [...puzzle.starters,...round.tests];
   const traits = [1,2,4,8];
   const desc = v => [v&1 ? t('f1') : t('yellow'),v&2 ? t('f2') : t('square'),
@@ -153,26 +157,28 @@
     const {twin,limit,type} = puzzle;
     const used = tests.length, active = viable(), ready = active.length === 1;
     const stuck = used === limit && !ready;
-    const enabled = !ready && !stuck;
+    const enabled = !ready && !stuck, hidden = packing();
+    document.body.classList.toggle('batch',!!puzzle.batch);
     const currentFocus = document.activeElement?.dataset?.key;
     document.body.classList.toggle('dual',twin);
     document.body.classList.toggle('ready',ready);
     document.body.classList.toggle('stuck',stuck);
-    $('pageNum').textContent = (shelf.at+1)+' / '+count;
+    $('pageNum').textContent = (shelf.at%count+1)+' / '+count;
     $('book').title = t('book');
-    $('book').setAttribute('aria-label',t('book')+' '+$('pageNum').textContent);
-    $('scene').innerHTML = scene(used ? result(tests.at(-1)) : null,done);
+    $('book').setAttribute('aria-label',t(puzzle.batch?'batch':'book')+' '+$('pageNum').textContent);
+    $('scene').innerHTML = scene(used && !hidden ? result(tests.at(-1)) : null,done);
     $('records').style.setProperty('--n',limit+2);
-    $('records').innerHTML = log().map((v,i) => '<button class="record '+(i<2?'given':'tried')+
+    $('records').innerHTML = log().map((v,i) => hidden && i>=2 ?
+      '<span class="record waiting">'+foodArt(v)+'<b>?</b></span>' : '<button class="record '+(i<2?'given':'tried')+
       '" data-do="inspect" data-value="'+v+'" data-key="r'+i+'" aria-label="'+desc(v)+' · '+
       reactionText(result(v))+'" title="'+t('look')+'">'+foodArt(v)+marks(result(v))+'</button>').join('')+
       '<span class="vacant" aria-hidden="true">?</span>'.repeat(limit-used);
     $('count').textContent = used+' / '+limit;
     $('undo').disabled = !used || done;
     const previous = used ? puzzle.remaining(round.secret,tests.slice(0,-1)) : active;
-    const prompt = done?'won':ready?'ready':stuck?'stuck':used && previous.length===active.length ? 'same' :used?'more':twin?'pairFeed':'feed';
+    const prompt = done?'won':ready?'ready':stuck?'stuck':hidden?'pack':used && previous.length===active.length ? 'same' :used?'more':twin?'pairFeed':'feed';
     $('proceed').hidden = !done;
-    $('proceed').textContent = t(shelf.at===count-1?'book':'next');
+    $('proceed').textContent = t(shelf.at%count===count-1?'book':'next');
     $('call').textContent = t(prompt);
     $('question').textContent = t(type);
     $('tray').style.setProperty('--cols',samples.length===8?4:3);
@@ -181,19 +187,19 @@
     $('tray').innerHTML = samples.map((v,i) => {
       const fed = tests.includes(v);
       return '<button data-do="feed" data-value="'+v+'" data-key="f'+v+'" aria-label="'+desc(v)+
-        (fed||done?' · '+reactionText(result(v)):'')+'" title="'+desc(v)+'" class="sample'+
-        (fed?' fed':'')+(suggested===v?' suggested':'')+'"'+(!enabled||fed?' disabled':'')+'>'+
-        '<kbd>'+(i+1)+'</kbd>'+foodArt(v,true)+(fed||done ? marks(result(v)) : '')+'</button>';
+        ((fed&&!hidden)||done?' · '+reactionText(result(v)):'')+'" title="'+desc(v)+'" class="sample'+
+        (fed?(hidden?' packed':' fed'):'')+(suggested===v?' suggested':'')+'"'+(fed&&hidden?' aria-pressed="true"':!enabled||fed?' disabled':'')+'>'+
+        '<kbd>'+(i+1)+'</kbd>'+foodArt(v,true)+((fed&&!hidden)||done ? marks(result(v)) : '')+'</button>';
     }).join('');
     $('options').style.setProperty('--cols', order.length===4 && type!=='one' ? 2 : order.length===4 ? 4 : 3);
     $('options').style.setProperty('--rows',order.length>3 && type!=='one'?2:1);
     $('options').className = type;
     $('options').innerHTML = order.map((k,i) =>
-      '<button data-do="answer" data-key="a'+k+'" data-value="'+k+'" aria-label="'+ruleName(k)+'" title="'+ruleName(k)+'"'+
+      '<button '+(hidden?'disabled ':'')+'data-do="answer" data-key="a'+k+'" data-value="'+k+'" aria-label="'+ruleName(k)+'" title="'+ruleName(k)+'"'+
         (done && k===round.secret?' class="right"':crossed.has(k)?' class="crossed"':'')+'><kbd>'+String.fromCharCode(65+i)+'</kbd>'+
         ruleArt(k,true)+'</button>').join('');
     if (currentFocus) document.querySelector('[data-key="'+currentFocus+'"]')?.focus({preventScroll:true});
-    $('status').textContent = (used?desc(tests.at(-1))+' '+reactionText(result(tests.at(-1)))+'. ':'')+
+    $('status').textContent = (used&&!hidden?desc(tests.at(-1))+' '+reactionText(result(tests.at(-1)))+'. ':'')+
       t(prompt)+' '+used+' / '+limit+'. '+t(type);
   }
   function cancelBite() {
@@ -250,10 +256,21 @@
     }
   }
   function feed(v,button) {
+    if (!busy && !round.done && packing() && round.tests.includes(v)) {
+      round.tests.splice(round.tests.indexOf(v),1);
+      suggested=null;save();draw();return;
+    }
     if (busy || round.done || !puzzle.tray.includes(v) || round.tests.includes(v) ||
         round.tests.length>=puzzle.limit || viable().length===1) return;
-    busy = true;
     suggested = null;
+    if(puzzle.batch){
+      round.tests.push(v);
+      save();
+      draw();
+      if(round.tests.length===puzzle.limit && packing()) show('conflict');
+      return;
+    }
+    busy = true;
     animateBite(button,v);
     $('scene').innerHTML = scene(null);
     button.classList.add('leaving');
@@ -278,7 +295,7 @@
     },reduced.matches ? 0 : 300);
   }
   function answer(k) {
-    if (!puzzle.ids.includes(k) || busy) return;
+    if (!puzzle.ids.includes(k) || busy || packing()) return;
     if (round.done) return show('won');
     const bad = log().find(v => result(v) !== puzzle.read(k,v));
     if (bad != null) {
@@ -302,24 +319,25 @@
   const moodLine = (label,value) => '<div class="line"><span>'+t(label)+'</span>'+marks(value)+'</div>';
   const sampleLine = v => '<div class="example">'+foodArt(v,true)+'<b>'+desc(v)+'</b></div>';
   const preview = (k,v) => '<div class="line">'+ruleArt(k)+marks(puzzle.read(k,v))+'</div>';
-  const total = () => '<div class="score">'+svg('book')+t('collected',{n:solved(),total:count})+'</div>';
+  const total = (start=group()) => '<div class="score">'+svg('book')+t('collected',{n:solved(start),total:count})+'</div>';
   const saveNote = () => '<small>'+(window.BooplandFeed?.saveNote ?? t(storageIssue?'temporary':'autosave'))+'</small>';
-  function bodyOf({kind,k,v}) {
+  function bodyOf({kind,k,v,start=group()}) {
     const live = viable();
     const remain = puzzle.limit-round.tests.length;
     const short = puzzle.plan(live).depth > remain;
     const again = footer(action('close','retry',true));
     if (kind==='book') {
-      return total()+'<div class="pages">'+types.map((name,j) =>
+      return '<div class="modes">'+action('bookSet','single',!start,0)+action('bookSet','batch',!!start,count)+'</div>'+
+        (start?note('batchRule'):'')+total(start)+'<div class="pages">'+types.map((name,j) =>
         '<div><span>'+t(name)+'</span>'+Array.from({length:4},(_,x) => {
-          const n = j*4+x, earned = shelf.rounds[n]?.wins > 0;
+          const n = start+j*4+x, earned = shelf.rounds[n]?.wins > 0;
           return '<button data-do="jump" data-value="'+n+'" class="'+(earned?'earned':'')+
-            (n===shelf.at?' current':'')+'" aria-label="'+t('table',{n:n+1})+(earned?' · '+t('won'):'')+'">'+
-            (n+1)+(earned?svg('check'):shelf.rounds[n]?.tests.length?'•':'')+'</button>';
+            (n===shelf.at?' current':'')+'" aria-label="'+t('table',{n:n%count+1})+(earned?' · '+t('won'):'')+'">'+
+            (n%count+1)+(earned?svg('check'):shelf.rounds[n]?.tests.length?'•':'')+'</button>';
         }).join('')+'</div>').join('')+'</div>'+saveNote();
     }
     if (kind==='help') {
-      return '<div class="legend">'+traits.map(b => '<span>'+trait(b)+t('f'+b)+'</span>').join('')+
+      return (puzzle.batch?note('batchRule'):'')+'<div class="legend">'+traits.map(b => '<span>'+trait(b)+t('f'+b)+'</span>').join('')+
         '</div><div class="instructions"><p>'+t('how1')+'</p><p>'+t('how2')+'</p><p>'+t('how3')+'</p></div>'+
         '<div class="tip">'+t(puzzle.type)+' '+t('ex_'+puzzle.type)+'</div>'+
         '<small class="keyhelp">'+t('keys')+'</small>'+saveNote()+footer(action('close','go',true));
@@ -340,6 +358,17 @@
         note('twoFit')+(short ? note('backUp')+footer(action('close','go'),action('undo','undo',true)) :
         footer(action('hint','hint'),action('close','more',true)));
     }
+    if (kind==='conflict') {
+      const [a,b]=puzzle.batch.collision(round.tests);
+      return '<div class="pair">'+ruleArt(a)+'<b>&</b>'+ruleArt(b)+'</div>'+note('samePair')+
+        footer(action('close','go'),action('undo','undo',true));
+    }
+    if (kind==='hint' && packing()) {
+      const v=puzzle.batch.next(round.tests);
+      if(v==null)return note('backUp')+footer(action('close','go'),action('undo','undo',true));
+      return note('batchRule')+sampleLine(v)+'<div class="compare">'+round.order.map(i=>preview(i,v)).join('')+'</div>'+
+        footer(action('close','go'),action('spot','mark',true,v));
+    }
     if (kind==='hint') {
       if (live.length===1) return note('deduce')+note('ex_'+puzzle.type)+footer(action('close','go',true));
       if (short) return note('backUp')+footer(action('close','go'), action('undo','undo',true));
@@ -359,22 +388,22 @@
         '<div class="picked">'+ruleArt(round.secret,true)+'</div>'+
         '<p>'+t('ex_'+puzzle.type)+'</p><div class="proof">'+example(start)+
         '<span>'+svg('back')+'<span>+ '+t('f'+change)+'</span></span>'+example(start|change)+'</div>'+
-        total()+footer(action('fresh','fresh'),action('next',shelf.at===count-1?'book':'next',true));
+        total()+footer(action('fresh','fresh'),action('next',shelf.at%count===count-1?'book':'next',true));
     }
     return '';
   }
   function show(kind,args={}) {
     if (round.done && kind==='hint') kind='won';
     panel = {kind,...args};
-    const title = kind==='won' && solved()===count ? 'complete' : kind;
+    const title = kind==='won' && solved()===count ? 'complete' : kind==='conflict'?'batch':kind;
     popup.className = 'modal '+kind;
     popup.innerHTML = '<header><h2 id="heading">'+t(title)+'</h2>'+
       '<button data-do="close" aria-label="'+t('close')+'">'+svg('cross')+'</button></header>'+
       '<div class="scroll">'+bodyOf(panel)+'</div>';
     if (!popup.open) popup.showModal();
-    const target = popup.querySelector('.current') ?? popup.querySelector('button');
+    const target = popup.querySelector('.modes .primary') ?? popup.querySelector('.current') ?? popup.querySelector('button');
     target.focus({preventScroll:true});
-    if (kind==='book') target.scrollIntoView({block:'nearest'});
+    if (kind==='book') popup.querySelector('.scroll').scrollTop=0;
   }
   function close() {
     panel = null;
@@ -428,11 +457,12 @@
         draw();
         return $('tray').querySelector('.suggested')?.focus({preventScroll:true});
       case 'inspect': return show('inspect',{v});
+      case 'bookSet': return show('book',{start:v});
       case 'jump': return enter(v);
       case 'fresh': return enter(shelf.at,true);
       case 'next':
         if (!round.done) return;
-        if (shelf.at===count-1) return show('book');
+        if (shelf.at%count===count-1) return show('book');
         return enter(shelf.at+1);
     }
   }

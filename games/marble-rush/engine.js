@@ -84,7 +84,7 @@
       return this.seed/4294967296;
     }
     reset(mode='classic',level=0,day=dateKey()){
-      this.trace=null;this.lead=null;this.mode=mode;this.level=level;this.day=day;
+      this.trace=null;this.lead=null;this.fan=false;this.mode=mode;this.level=level;this.day=day;
       this.seed=mode==='classic'?(Math.random()*4294967296)>>>0:seedFor(mode==='daily'?day:mode+level);
       this.state='intro';this.previous='aim';this.wave=1;this.score=0;this.energy=45;this.count=30;
       this.combo=0;this.bestCombo=0;this.armed=false;this.fury=false;this.angle=-Math.PI/2+.18;
@@ -137,6 +137,23 @@
     }
     aim(x,y){if(this.state==='aim')this.angle=clamp(Math.atan2(Math.min(-1,y-FLOOR),x-this.origin),-Math.PI+.14,-.14);}
     turn(delta){if(this.state==='aim')this.angle=clamp(this.angle+delta,-Math.PI+.14,-.14);}
+    toggleFan(){
+      if(this.state!=='aim')return false;
+      this.fan=!this.fan;this.emit('change');return true;
+    }
+    aimFor(index){
+      if(!this.fan || index%3===0)return this.angle;
+      return clamp(this.angle+(index%3===1?-1:1)*Math.PI/20,-Math.PI+.14,-.14);
+    }
+    edges(){
+      if(!this.fan)return [];
+      return [1,2].map(index=>{
+        const angle=this.aimFor(index),dx=Math.cos(angle)*900,dy=Math.sin(angle)*900;
+        const b={x:this.origin,y:FLOOR-1,r:R,hits:new Map()};
+        const h=sweep(b,dx,dy,this);
+        return {x:b.x+dx*h.t,y:b.y+dy*h.t};
+      });
+    }
     toggleFury(){if(this.state!=='aim'||this.energy<100)return false;this.armed=!this.armed;this.emit('change');return true;}
     fire(){
       if(this.state!=='aim')return false;
@@ -259,7 +276,9 @@
       this.time+=dt;this.tick++;this.shotTime=this.tick*STEP;this.fireClock-=dt;
       if(this.current)this.current.ticks=this.tick;
       while(this.queued>0&&this.fireClock<=0){
-        const b={x:this.origin,y:FLOOR-1,px:this.origin,py:FLOOR-1,vx:Math.cos(this.angle)*670,vy:Math.sin(this.angle)*670,r:R,age:0,hits:new Map()};
+        // Bonus pickups count toward the next wave, never this volley's cadence.
+        const angle=this.aimFor(this.current.before.count-this.queued);
+        const b={x:this.origin,y:FLOOR-1,px:this.origin,py:FLOOR-1,vx:Math.cos(angle)*670,vy:Math.sin(angle)*670,r:R,age:0,hits:new Map()};
         if(this.tick===1){b.path=[];this.trace=b.path;this.lead=b;point(b,'start');}
         this.balls.push(b);this.queued--;this.fireClock+=.026;
       }
@@ -290,7 +309,7 @@
     }
     snapshot(){
       const {mode,level,day,seed,wave,count,score,energy,armed,angle,origin,combo,bestCombo,chain,peak,pearls,tiles,pickups,machines,id}=this;
-      return copy({mode,level,day,seed,wave,count,score,energy,armed,angle,origin,combo,bestCombo,chain,peak,pearls,tiles,pickups,machines,id});
+      return copy({mode,level,day,seed,wave,count,score,energy,armed,...(this.fan?{fan:true}:{}),angle,origin,combo,bestCombo,chain,peak,pearls,tiles,pickups,machines,id});
     }
     static from(s){
       const g=new Game();g.reset(s.mode,s.level,s.day);
@@ -332,6 +351,8 @@
       !Array.isArray(s.tiles)||!s.tiles.length||s.tiles.length>49||!Array.isArray(s.pickups)||s.pickups.length>49||
       !Array.isArray(s.machines)||s.machines.length>8)return false;
     const ref=new Game();ref.reset(s.mode,s.level,s.day);
+    if('fan' in s && s.fan!==true)return false;
+    ref.fan=s.fan===true;
     if(Object.keys(s).sort().join()!==Object.keys(ref.snapshot()).sort().join()||
       JSON.stringify(s.machines)!==JSON.stringify(ref.machines)||ref.limit&&s.wave>ref.limit)return false;
     const cells=new Set(),ids=new Set();

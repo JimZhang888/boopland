@@ -30,7 +30,7 @@
   } catch {temporary=true;}
   const valid=i=>Number.isInteger(i)&&i>=0&&i<=count;
   const validMove=m=>Array.isArray(m)&&m.length===3&&m.every(Number.isInteger)&&
-    m[0]>=0&&m[0]<=5&&Math.abs(m[1])<=4&&m[2]%2===1&&m[2]>=3&&m[2]<=(m[0]===5?19:17);
+    m[0]>=0&&m[0]<=7&&Math.abs(m[1])<=4&&m[2]%2===1&&m[2]>=3&&m[2]<=(m[0]===5?19:17);
   function readStage(a,i){
     const max=i===count?free.limit:list[i].limit;
     const clean=m=>Array.isArray(m)&&m.length<=max&&m.every(p=>validMove(p)&&(i===count||p[0]<3));
@@ -66,7 +66,7 @@
   const same=(a,b)=>a.length===b.length&&a.every((m,i)=>m.join()===b[i].join());
   const note=()=>window.BooplandFeed?.saveNote||(temporary?tr('temporary'):'');
   function setTool(n){
-    if(n<0||n>(course.free?5:2))return;
+    if(n<0||n>(course.free?6:2))return;
     state.tool=n;state.cursor=null;
   }
   function plan(edits){
@@ -108,7 +108,7 @@
       if(course.pools)return tr('wet');
     }
     if(state.edits.length>=course.limit)return tr('full');
-    return tr(['bankTip','digTip','jumpTip','fishTip','waterTip','gateTip'][state.tool]);
+    return tr(['bankTip','digTip','jumpTip','fishTip','waterTip','gateTip','windTip'][state.tool]);
   }
   function countUp(){
     const total=state.world.fish.length;
@@ -139,7 +139,7 @@
     buttons.forEach((b,i)=>{
       b.hidden=i>=3&&!course.free;
       b.setAttribute('aria-pressed',i===state.tool);
-      b.title=tr(['bankTip','digTip','jumpTip','fishTip','waterTip','gateTip'][i]);
+      b.title=tr(['bankTip','digTip','jumpTip','fishTip','waterTip','gateTip','windTip'][i]);
     });
     $('undo').disabled=!undo.length&&!state.edits.length;
     $('reset').disabled=!state.edits.length;
@@ -249,6 +249,16 @@
     next.push([k,tile.x,k===5?19:tile.s]);
     return next;
   }
+  function tapEdit(tile,index){
+    const edit=record.edits[index];
+    if(edit&&state.tool===6&&edit[0]===6){
+      const next=record.edits.slice();
+      next[index]=[7,edit[1],edit[2]];
+      return next;
+    }
+    const remove=edit&&(edit[0]===state.tool||state.tool===6&&edit[0]===7);
+    return sculpt(tile,remove?index:-1,!!remove);
+  }
   function pos(e){const b=canvas.getBoundingClientRect();return {u:e.clientX-b.left,v:e.clientY-b.top};}
   function target(u,v,tool,grid) {
     const g=state.guide;
@@ -296,8 +306,8 @@
     if(drag?.id!==e.pointerId)return;
     const {u,v}=pos(e),{a,from,moved}=drag;
     if(u<0||u>canvas.clientWidth||v<0||v>canvas.clientHeight){cancel();return;}
-    const remove=from>=0&&!moved&&record.edits[from][0]===state.tool;
-    const next=sculpt(a,moved||remove?from:-1,remove);
+    const next=moved?sculpt(a,from):tapEdit(a,from);
+    const remove=next&&next.length<record.edits.length;
     drag=null;state.pressing=null;state.cursor=null;
     if(next){change(next);state.puff={...a,at:clock};sound(remove?220:380,.09,remove?.7:1.25);}
     else {plan(record.edits);refresh();toast(tr('full'));}
@@ -310,6 +320,7 @@
     setTool(n);failure='';
     if(course.guide.length&&state.guide&&state.guide[0]!==n)showGuide=false;
     sound(490,.065,1.14,.027);refresh();
+    if(n===6&&course.free&&!$('tip').offsetHeight)toast(tr('windTip'));
   }
   buttons.forEach((b,i)=>b.onclick=()=>choose(i));
   $('undo').onclick=undoLast;
@@ -347,7 +358,7 @@
       });
       $('note').textContent=wins+' / '+count+'  ·  '+tr('award')+' '+note();
     }else {
-      for(const [id,k] of [['fish','how'],['raise','bankTip'],['dig','digTip'],['jump','jumpTip'],['track','lines'],['spade','move'],['free','create']]){
+      for(const [id,k] of [['fish','how'],['raise','bankTip'],['dig','digTip'],['jump','jumpTip'],['track','lines'],['spade','move'],['free','create'],['breeze','windTip']]){
         const p=document.createElement('p');
         p.innerHTML='<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
         p.append(document.createTextNode(tr(k)));pages.append(p);
@@ -372,7 +383,7 @@
     if(k==='p'){if(state.mode==='running')pause();else if(state.mode==='paused')slide();return;}
     if(state.mode!=='edit'||drag)return;
     if(k==='z')undoLast();
-    if(/^[1-6]$/.test(k))choose(Number(k)-1);
+    if(/^[1-7]$/.test(k))choose(Number(k)-1);
     if(k.startsWith('arrow')){
       e.preventDefault();canvas.focus();
       const wide=scene.cam.wide;
@@ -385,7 +396,7 @@
     }
     if(k==='enter'&&e.target===canvas){
       const a=state.cursor||{x:0,s:9},idx=at(record.edits,a);
-      const next=sculpt(a,idx,idx>=0&&record.edits[idx][0]===state.tool);
+      const next=tapEdit(a,idx);
       if(next)change(next);else toast(tr('full'));
     }
   });

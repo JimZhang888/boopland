@@ -52,7 +52,12 @@
  const data=()=>state.ten?state.game:state.challenge;
  const done=()=>state.ten?score(state.game.rolls).done:!data().left.length||data().used>=level().balls;
  let w,h,s,top,origin,depth,wide,raf,time=0,prev=0,flight=null,drag=null,bend=0,aim=0,power=.85,guide=null,panel='',message='',record=false,ghost=null;
- let audio;
+ let audio, offset=0;
+ const starts=[-128,-64,0,64,128];
+ function setStart(value,keyboard=false){
+   offset=clamp(Math.round(value/64)*64,-128,128);
+   aim=0;power=.85;preview(keyboard)
+ }
  function unlock(){
    if(!state.sound)return;
    try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume()}catch{}
@@ -93,7 +98,7 @@
    let l=level(),a=data(),ten=state.ten,sc=score(state.game.rolls);
    const wind=ten&&!sc.done?l.wind:null;
    const breeze=wind?t(wind.early?'earlyWind':'lateWind')+' '+(wind.force>0?'→':'←').repeat(Math.abs(wind.force)):'';
-   if(wind&&!guide&&!flight&&!drag)guide={...roll(l,a.left,aim,bend,power,true),idle:true};
+   if(wind&&!guide&&!flight&&!drag)guide={...roll(l,a.left,aim,bend,power,true,offset),idle:true};
    $('puzzle').setAttribute('aria-pressed',!ten);$('ten').setAttribute('aria-pressed',ten);
    $('number').textContent=ten?sc.frame+' / 10':(state.index+1)+' / '+levels.length;
    $('objective').textContent=ten?t(sc.done?'score':'shot',{n:sc.shot}):a.used?t('more',{n:l.balls-a.used}):t(l.balls===1?'single':'goal',{n:l.balls});
@@ -109,8 +114,9 @@
      let n=Number(b.value);b.disabled=!!flight;b.setAttribute('aria-pressed',bend===n);
      label(b,t(n===0?'straight':n>0?'right':'left')+(n?' '+Math.abs(n)/50:''))
    }
-   const aiming=guide&&(drag||guide.keyboard);
-   const hint=aiming?Math.round(power*100)+'% · '+t(drag?'aim':'keyRoll'):t('swipe');
+   const aiming=guide&&(drag&&!drag.shift||guide.keyboard);
+   field.dataset.offset=offset;
+   const hint=aiming?Math.round(power*100)+'% · '+t(drag?'aim':'keyRoll'):t('stance');
    $('cue').textContent=flight?'':done()?t('results'):breeze&&!drag?breeze+' · '+hint:hint;
    $('message').textContent=message;
    for(let id of ['ten','puzzle','reset','status','help'])$(id).disabled=!!flight;
@@ -124,13 +130,13 @@
      lane=classicLane(state.game)
    }
    else {state.index=challenge;state.challenge=fresh(challenge)}
-   record=false;ghost=null;bend=0;message='';clearAim();save();hud();draw();focusLane()
+   record=false;ghost=null;offset=0;bend=0;message='';clearAim();save();hud();draw();focusLane()
  }
  function switchMode(ten){
    if(flight)return;
    if(state.ten!==ten){
      readLanes();lane=classicLane(state.game);
-     state.ten=ten;clearAim();record=false;ghost=null;message='';bend=0;save();hud();draw();
+     state.ten=ten;clearAim();record=false;ghost=null;offset=0;message='';bend=0;save();hud();draw();
      if(done())open('result');else focusLane()
    }else open(ten?'score':'levels')
  }
@@ -162,7 +168,7 @@
      let b=node('button',actions,t(id),primary?'primary':'');b.onclick=()=>{close();fn()}
    };
    if(name==='help'){
-     for(const id of ['guide',...ten?['wind','scoring']:['star','obstacles'],'keys'])node('p',content,t(id),'guide')
+     for(const id of ['guide','approach',...ten?['wind','scoring']:['star','obstacles'],'keys'])node('p',content,t(id),'guide')
    }else if(name==='restart'){
      action('cancel',()=>{});action('reset',()=>reset(),true)
    }else if(name==='levels'){
@@ -190,7 +196,7 @@
      node('div',content,(a.star?'★':'☆')+'　'+(level().pins.length-a.left.length)+' / '+level().pins.length+'　·　'+(state.index+1)+' / 24');
      if(!win&&level().blocks.length)node('p',content,t('obstacles'));
      if(!win)action('levels',()=>open('levels'));
-     action('retry',()=>{let last=ghost,curve=bend;reset();ghost=last;bend=curve;hud()},!win);
+     action('retry',()=>{let last=ghost,curve=bend,start=offset;reset();ghost=last;bend=curve;offset=start;hud()},!win);
      if(win){
        if(state.index+1===levels.length)action('levels',()=>open('levels'),true);
        else action('next',()=>reset(state.index+1),true)
@@ -241,13 +247,17 @@
    }
  }
  function preview(keyboard=false){
-   guide=roll(level(),data().left,aim,bend,power,true);
+   guide=roll(level(),data().left,aim,bend,power,true,offset);
    guide.keyboard=keyboard;
    hud()
  }
  function move(e){
    if(!drag||e.pointerId!==drag.id)return;
    let dz=(drag.y-e.clientY)/depth,dx=(e.clientX-drag.x)/s;
+   // A sideways gesture moves the ball but can never spend a throw.
+   if(!drag.rolling&&Math.abs(e.clientX-drag.x)>18&&Math.abs(dz)<36)drag.shift=true;
+   if(drag.shift){setStart(drag.start+dx);return}
+   if(dz>=36)drag.rolling=true;
    if(dz<24||drag.y-e.clientY<11){guide=null;hud();return}
    aim=clamp(dx*470/(Math.max(132,dz)*(1-Math.min(550,dz)*.00051)),-285,285);
    power=clamp(dz/270,.12,1);
@@ -257,20 +267,31 @@
    if(flight||drag||e.button!==0||panel)return;
    if(done())return open('result');
    unlock();field.setPointerCapture(e.pointerId);
-   drag={x:e.clientX,y:e.clientY,id:e.pointerId};guide=null;schedule();
+   drag={x:e.clientX,y:e.clientY,id:e.pointerId,start:offset};guide=null;schedule();
  };
  field.onpointermove=move;
  field.onpointerup=e=>{
    if(e.pointerId!==drag?.id)return;
    move(e);
-   if(guide)launch();else cancel()
+   if(drag.shift){drag=null;hud();return}
+   if(guide)launch();
+   else {
+     const box=field.getBoundingClientRect(),x=(e.clientX-box.left-w/2)/s,y=e.clientY-box.top;
+     const tap=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<10;
+     if(tap&&Math.abs(x)<161&&Math.abs(y-origin+20*s)<Math.max(20,36*s)){
+       drag=null;setStart(x)
+     }else cancel()
+   }
  };
- field.onlostpointercapture=field.onpointercancel=e=>{if(e.pointerId===drag?.id)cancel()};
+ field.onlostpointercapture=field.onpointercancel=e=>{if(e.pointerId===drag?.id){offset=drag.start;cancel()}};
  document.addEventListener('keydown',e=>{
    if(panel||flight||drag||e.altKey||e.ctrlKey||e.metaKey)return;
    // Tab + Space/Enter still activates controls. An aim key explicitly
    // returns control to the lane, so the next Space rolls the ball.
    if(e.key===' '&&e.target.closest('button,a'))return;
+   if(['a','d'].includes(e.key.toLowerCase())&&!done()){
+     e.preventDefault();focusLane();setStart(offset+(e.key.toLowerCase()==='a'?-64:64),true);return
+   }
    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','Escape'].includes(e.key))return;
    e.preventDefault();
    if(done())return open('result');
@@ -282,7 +303,7 @@
    power=clamp(power+(e.key==='ArrowUp'?.05:e.key==='ArrowDown'?-.05:0),.12,1);preview(true)
  });
  function launch(){
-   const a=data(),sim=roll(level(),a.left,aim,bend,power);
+   const a=data(),sim=roll(level(),a.left,aim,bend,power,false,offset);
    if(a.star)sim.events=sim.events.filter(e=>e.type!=='star');
    const count=a.left.length-sim.left.length;
    const frames=state.ten?score([...a.rolls,count]).rows:[];
@@ -367,6 +388,16 @@
      group(x,y,-d*k,()=>squirrel(!!hit),Math.sin(clock*2+d)*.034,k);
    }
    if(l.wind)Grove.windBand(l.wind,point,clock);
+   if(!f&&!done()){
+     for(const x of starts){
+       if(x===offset)continue;
+       const p=point(x,0);
+       group(p.x,p.y-20*s,s,()=>{
+         oval(0,0,18,12,'#fff5cfba','#795b43',1.8);
+         path('M-7 0H7 M-3 -4L-7 0L-3 4 M3 -4L7 0L3 4',null,'#795b43',2);
+       })
+     }
+   }
    if(!f&&ghost&&!done())trace(ghost,.28);
    if(l.star&&!a.star&&!f?.events.some(e=>e.type==='star'&&e.t<=f.t)){
      let p=point(...l.star);
@@ -396,7 +427,7 @@
    }
    if(f)trace(f.path.slice(Math.max(0,Math.floor(f.t*50)-7),Math.floor(f.t*50)),.28,true);
    let items=f?[...f.frames[Math.min(f.frames.length-1,Math.floor(f.t*75))]]:[
-     {x:0,z:0,id:-1,angle:0},...a.left.map(id=>({x:l.pins[id][0],z:l.pins[id][1],id}))
+     {x:offset,z:0,id:-1,angle:0},...a.left.map(id=>({x:l.pins[id][0],z:l.pins[id][1],id}))
    ];
    for(let [x,z,r] of l.blocks)items.push({x,z,r,id:-2});
    for(const item of items.sort((a,b)=>b.z-a.z)){

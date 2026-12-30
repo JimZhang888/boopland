@@ -339,6 +339,6 @@ html:not(:lang(zh-CN),:lang(ja),:lang(ko)) .primary{font-family:Georgia,serif;fo
 }
 :root:lang(vi) { --pen: "Palatino Linotype", "Times New Roman", serif; }
 :root:lang(vi) .primary { font-family: "Palatino Linotype", "Times New Roman", serif; }
-@container cut-tools (max-width: 315px) {
+@container cut-tools (max-width: 388px) {
   #press:lang(ru) svg, #press:lang(de) svg, #press:lang(fr) svg { display:none; }
 }

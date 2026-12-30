@@ -297,6 +297,7 @@
       node(b,'b',t(m));
       node(b,'span',t(m+'Style'));
     }
+    btn(modes,'open-reels','↕ '+t('reels')+' · '+DiceStrategy.reels.length,()=>showDialog('reels'));
     para(t('fair'),'note');
     const label = node(body,'label',t('seed'),'section');
     label.htmlFor = 'code';
@@ -315,7 +316,59 @@
     para(t('seedInfo'),'note');
     if (!stored) para(t('offline'),'warn');
   }
+  let reelIndex=0, offsets=[0,0,0,0,0];
+  function placeReel(index) {
+    reelIndex=index;
+    offsets.fill(0);
+    showDialog('reels');
+  }
+  function turnColumn(col,dir) {
+    offsets[col]=(offsets[col]+dir+3)%3;
+    renderDialog();
+    for(const die of body.querySelectorAll('[data-col="'+col+'"]')){
+      bounce(die,[{transform:'translateY('+(-dir*10)+'px)',opacity:.5},{transform:'none',opacity:1}],155);
+    }
+    get('down'+col)?.focus({preventScroll:true});
+  }
+  function reels() {
+    const tasks=DiceStrategy.reels;
+    const rows=DiceStrategy.align(tasks[reelIndex],offsets);
+    const solved=rows.every(r=>r.met);
+    const bar=node(body,'div',undefined,'reel-bar');
+    btn(bar,'previous-reel','‹',()=>placeReel(reelIndex-1)).disabled=reelIndex===0;
+    node(bar,'b',pad(reelIndex+1)+' / '+tasks.length+(solved?'  ✓ '+t('cleared'):''));
+    btn(bar,'next-reel','›',()=>placeReel(reelIndex+1)).disabled=reelIndex===tasks.length-1;
+    para(t('reelRule'),'note');
+    const grid=node(body,'div',undefined,'reel-grid');
+    for(const {line,dice,met} of rows) {
+      const title=t(line)+(faceLines[line]?' ×3+':'');
+      const heading=node(grid,'strong',(met?'✓ ':'○ ')+title,met?'matched':'');
+      heading.title=scoreRule(line);
+      dice.forEach((n,i)=>{
+        const die=node(grid,'span',undefined,met?'matched':'');
+        die.dataset.col=i;
+        die.innerHTML=dieArt(n);
+        die.setAttribute('aria-label',t('die',{i:i+1,n}));
+        die.setAttribute('role','img');
+        die.onclick=()=>turnColumn(i,1);
+      });
+    }
+    for(let i=0;i<5;i++) {
+      const b=btn(grid,'down'+i,'↓ '+(i+1),e=>turnColumn(i,e.shiftKey?-1:1));
+      b.oncontextmenu=e=>{e.preventDefault();turnColumn(i,-1);};
+      b.onkeydown=e=>{
+        if(['ArrowUp','ArrowDown'].includes(e.key)){
+          e.preventDefault();turnColumn(i,e.key==='ArrowUp'?-1:1);
+        }
+      };
+    }
+    const row=node(body,'div',undefined,'choices');
+    btn(row,'reset-reel',t('restart'),()=>placeReel(reelIndex));
+    if(solved && reelIndex+1<tasks.length)btn(row,'advance-reel',t('next'),()=>placeReel(reelIndex+1),'primary');
+    else btn(row,'reel-back',t('modes'),()=>showDialog('modes'));
+  }
   function tasks() {
+    btn(body,'reels-from-tasks','↕ '+t('reels')+' · '+DiceStrategy.reels.length,()=>showDialog('reels'));
     para(t('taskRule'));
     const list = node(body,'div',undefined,'tasks');
     puzzles.forEach((p,i)=>{
@@ -484,6 +537,7 @@
       btn(body,'got-it',t('close'),close,'primary');
     } else if (m==='modes') menu();
     else if (m==='tasks') tasks();
+    else if (m==='reels') reels();
     else if (m==='forecast') forecast();
     else if (m==='compare') compare();
     else if (m==='history') recap();
@@ -548,6 +602,9 @@
   get('dismiss').onclick = close;
   dialog.oncancel = () => { dialogMode = null; };
   document.addEventListener('keydown', e=>{
+    if(dialog.open && dialogMode==='reels' && /^[1-5]$/.test(e.key) && !e.ctrlKey && !e.altKey && !e.metaKey){
+      e.preventDefault();if(!e.repeat)turnColumn(+e.key-1,1);return;
+    }
     if (dialog.open || e.altKey || e.ctrlKey || e.metaKey || e.repeat || document.hidden) return;
     const k = e.key.toLowerCase();
     if (/^[1-5]$/.test(k)) get('dice').children[+k-1].click();

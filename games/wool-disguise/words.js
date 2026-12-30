@@ -1,5 +1,6 @@
 BooplandI18n.register('wool-disguise', {
   "zh-CN": {
+    "graze": "松手吃草，或从圈内拖动低头慢走（L＋方向键）。",
     "threeStars": "最高怀疑低于 36%，用时少于 {n} 秒。",
     "statusPrimary": "铃铛",
     "statusSecondary": "剩余时间",
@@ -42,7 +43,7 @@ BooplandI18n.register('wool-disguise', {
     "show": "提示",
     "againShot": "再来一次",
     "hint": "按住往目标走。羊群吃草时，松手一起低头。",
-    "detail": "收齐铃铛。犬按速度差、姿势和离群距离累积怀疑。亮起的图案是它最关注的特征。踢苹果能让全群跑起来。结束时可回看最可疑的三秒。",
+    "detail": "收齐铃铛。犬按速度差、姿势和离群距离累积怀疑。亮起的图案是它最关注的特征。踢苹果能让全群跑起来。结束时可回看最可疑的三秒。 松手吃草，或从圈内拖动低头慢走（L＋方向键）。",
     "cup": "巡夜",
     "rules": "犬轮换重点，牧笛节奏也会变化。",
     "intro": "留意顶部轮换的观察重点。",
@@ -66,6 +67,7 @@ BooplandI18n.register('wool-disguise', {
     "tuft": "先去一处长高的草丛。"
   },
   "en": {
+    "graze": "Release to graze or drag from the ring to creep (L + arrows).",
     "threeStars": "Keep suspicion below 36% and finish in under {n} s.",
     "statusPrimary": "Bells",
     "statusSecondary": "Time left",
@@ -108,7 +110,7 @@ BooplandI18n.register('wool-disguise', {
     "show": "Hint",
     "againShot": "Retry",
     "hint": "Hold to move. Release when the sheep graze.",
-    "detail": "Collect all bells. The dog watches pace, posture and distance from the flock. The highlighted factor counts most. Kick an apple to make everyone run. Review your riskiest three seconds at the end.",
+    "detail": "Collect all bells. The dog watches pace, posture and distance from the flock. The highlighted factor counts most. Kick an apple to make everyone run. Review your riskiest three seconds at the end. Release to graze or drag from the ring to creep (L + arrows).",
     "cup": "Watch",
     "rules": "The dog switches focus as the rhythm changes.",
     "intro": "Watch the changing focus above.",
@@ -132,6 +134,7 @@ BooplandI18n.register('wool-disguise', {
     "tuft": "Go to a tall tuft first."
   },
   "ja": {
+    "graze": "離して草を食べるか、輪からドラッグで忍び歩き（L＋矢印）。",
     "threeStars": "疑いは36%未満、タイムは{n}秒未満。",
     "statusPrimary": "鈴",
     "statusSecondary": "残り時間",
@@ -174,7 +177,7 @@ BooplandI18n.register('wool-disguise', {
     "show": "ヒント",
     "againShot": "もう一度",
     "hint": "長押しで移動。食べる時は離そう。",
-    "detail": "鈴を集めよう。犬は速さ、姿勢、群れとの距離を見る。光る項目は特に注意。りんごを蹴ると全員が走る。最後に危険な３秒を再生できる。",
+    "detail": "鈴を集めよう。犬は速さ、姿勢、群れとの距離を見る。光る項目は特に注意。りんごを蹴ると全員が走る。最後に危険な３秒を再生できる。 離して草を食べるか、輪からドラッグで忍び歩き（L＋矢印）。",
     "cup": "見回り",
     "rules": "犬の注目点も笛の間隔も変わる。",
     "intro": "上の注目点を見よう。",
@@ -198,6 +201,7 @@ BooplandI18n.register('wool-disguise', {
     "tuft": "背の高い草へ。"
   },
   "ko": {
+    "graze": "놓아서 풀을 먹거나 원에서 끌어 살금살금 이동해요(L+방향키).",
     "threeStars": "최고 의심도 36% 미만, 기록 {n}초 미만.",
     "statusPrimary": "방울",
     "statusSecondary": "남은 시간",
@@ -240,7 +244,7 @@ BooplandI18n.register('wool-disguise', {
     "show": "힌트",
     "againShot": "재도전",
     "hint": "누르면 이동, 풀을 뜯을 때 놓아요.",
-    "detail": "방울을 모아요. 개는 속도, 자세, 거리를 보고 밝은 항목을 특히 살펴요. 사과를 차면 모두 달려요. 마지막에 위험한 3초를 볼 수 있어요.",
+    "detail": "방울을 모아요. 개는 속도, 자세, 거리를 보고 밝은 항목을 특히 살펴요. 사과를 차면 모두 달려요. 마지막에 위험한 3초를 볼 수 있어요. 놓아서 풀을 먹거나 원에서 끌어 살금살금 이동해요(L+방향키).",
     "cup": "순찰",
     "rules": "개가 보는 항목과 박자가 바뀌어요.",
     "intro": "위쪽 강조를 확인해요.",
@@ -264,6 +268,7 @@ BooplandI18n.register('wool-disguise', {
     "tuft": "먼저 큰 풀로 가요."
   },
   "fr": {
+    "graze": "Relâchez pour brouter ou glissez depuis le cercle pour avancer tête basse (L + flèches).",
     "threeStars": "Reste sous 36 % de soupçon et termine en moins de {n} s.",
     "statusPrimary": "Cloches",
     "statusSecondary": "Temps restant",
@@ -306,7 +311,7 @@ BooplandI18n.register('wool-disguise', {
     "show": "Indice",
     "againShot": "Réessayer",
     "hint": "Maintiens pour marcher. Relâche au pâturage.",
-    "detail": "Ramasse les cloches. Le chien surveille allure, posture et distance, surtout le facteur éclairé. Une pomme fait courir tout le monde. Revois les trois secondes les plus risquées.",
+    "detail": "Ramasse les cloches. Le chien surveille allure, posture et distance, surtout le facteur éclairé. Une pomme fait courir tout le monde. Revois les trois secondes les plus risquées. Relâchez pour brouter ou glissez depuis le cercle pour avancer tête basse (L + flèches).",
     "cup": "Ronde",
     "rules": "Priorité du chien et rythme variables.",
     "intro": "Suis la priorité en haut.",
@@ -330,6 +335,7 @@ BooplandI18n.register('wool-disguise', {
     "tuft": "Va vers une touffe haute."
   },
   "de": {
+    "graze": "Zum Grasen loslassen oder vom Ring aus ziehen und schleichen (L + Pfeile).",
     "threeStars": "Bleib unter 36 % Verdacht und unter {n} s.",
     "statusPrimary": "Glöckchen",
     "statusSecondary": "Restzeit",
@@ -372,7 +378,7 @@ BooplandI18n.register('wool-disguise', {
     "show": "Tipp",
     "againShot": "Nochmal",
     "hint": "Halten zum Laufen. Beim Grasen loslassen.",
-    "detail": "Sammle Glocken. Der Hund achtet auf Tempo, Haltung und Abstand, besonders den markierten Wert. Äpfel lassen alle rennen. Sieh die riskantesten drei Sekunden erneut.",
+    "detail": "Sammle Glocken. Der Hund achtet auf Tempo, Haltung und Abstand, besonders den markierten Wert. Äpfel lassen alle rennen. Sieh die riskantesten drei Sekunden erneut. Zum Grasen loslassen oder vom Ring aus ziehen und schleichen (L + Pfeile).",
     "cup": "Wache",
     "rules": "Fokus und Rhythmus wechseln.",
     "intro": "Achte auf den Fokus oben.",
@@ -396,6 +402,7 @@ BooplandI18n.register('wool-disguise', {
     "tuft": "Zuerst zum hohen Gras."
   },
   "es": {
+    "graze": "Suelta para pastar o arrastra desde el aro para andar agachado (L + flechas).",
     "threeStars": "Mantén la sospecha por debajo del 36 % y termina en menos de {n} s.",
     "statusPrimary": "Campanas",
     "statusSecondary": "Tiempo",
@@ -438,7 +445,7 @@ BooplandI18n.register('wool-disguise', {
     "show": "Pista",
     "againShot": "Repetir",
     "hint": "Mantén para andar. Suelta al pastar.",
-    "detail": "Recoge campanas. El perro vigila ritmo, postura y distancia, sobre todo lo resaltado. Una manzana hace correr a todos. Revisa los tres segundos más arriesgados.",
+    "detail": "Recoge campanas. El perro vigila ritmo, postura y distancia, sobre todo lo resaltado. Una manzana hace correr a todos. Revisa los tres segundos más arriesgados. Suelta para pastar o arrastra desde el aro para andar agachado (L + flechas).",
     "cup": "Ronda",
     "rules": "Cambian ritmo y atención del perro.",
     "intro": "Mira el cambio de atención.",
@@ -462,6 +469,7 @@ BooplandI18n.register('wool-disguise', {
     "tuft": "Ve al pasto alto."
   },
   "pt-BR": {
+    "graze": "Solte para pastar ou arraste do círculo para andar abaixado (L + setas).",
     "threeStars": "Mantenha a suspeita abaixo de 36% e termine em menos de {n} s.",
     "statusPrimary": "Sinos",
     "statusSecondary": "Tempo restante",
@@ -504,7 +512,7 @@ BooplandI18n.register('wool-disguise', {
     "show": "Dica",
     "againShot": "Repetir",
     "hint": "Segure para andar. Solte ao pastar.",
-    "detail": "Pegue sinos. O cão vigia ritmo, postura e distância, sobretudo o item marcado. Uma maçã faz todos correrem. Reveja os três segundos mais arriscados.",
+    "detail": "Pegue sinos. O cão vigia ritmo, postura e distância, sobretudo o item marcado. Uma maçã faz todos correrem. Reveja os três segundos mais arriscados. Solte para pastar ou arraste do círculo para andar abaixado (L + setas).",
     "cup": "Vigia",
     "rules": "Ritmo e foco do cão variam.",
     "intro": "Veja o foco acima.",
@@ -528,6 +536,7 @@ BooplandI18n.register('wool-disguise', {
     "tuft": "Vá ao capim alto."
   },
   "vi": {
+    "graze": "Thả để gặm cỏ hoặc kéo từ vòng để đi khom (L + mũi tên).",
     "threeStars": "Giữ mức nghi ngờ dưới 36% và hoàn thành trong chưa đầy {n} giây.",
     "statusPrimary": "Chuông",
     "statusSecondary": "Còn lại",
@@ -570,7 +579,7 @@ BooplandI18n.register('wool-disguise', {
     "show": "Gợi ý",
     "againShot": "Thử lại",
     "hint": "Nhấn giữ để đi về đích. Khi đàn cừu gặm cỏ, thả tay để cúi đầu.",
-    "detail": "Thu đủ chuông. Chó sẽ nghi ngờ nếu bạn đi khác tốc độ, khác tư thế hoặc cách đàn quá xa. Biểu tượng sáng cho biết nó đang chú ý điều gì nhất. Đá táo khiến cả đàn chạy. Cuối màn có thể xem lại ba giây đáng ngờ nhất.",
+    "detail": "Thu đủ chuông. Chó sẽ nghi ngờ nếu bạn đi khác tốc độ, khác tư thế hoặc cách đàn quá xa. Biểu tượng sáng cho biết nó đang chú ý điều gì nhất. Đá táo khiến cả đàn chạy. Cuối màn có thể xem lại ba giây đáng ngờ nhất. Thả để gặm cỏ hoặc kéo từ vòng để đi khom (L + mũi tên).",
     "cup": "Tuần đêm",
     "rules": "Chó lần lượt đổi điều nó chú ý. Nhịp sáo cũng thay đổi.",
     "intro": "Nhìn biểu tượng trên cùng để biết chó đang chú ý điều gì.",
@@ -594,6 +603,7 @@ BooplandI18n.register('wool-disguise', {
     "tuft": "Đến bụi cỏ đã mọc cao trước."
   },
   "tr": {
+    "graze": "Otlamak için bırak, gizlice yürümek için halkadan sürükle (L + oklar).",
     "threeStars": "Şüpheyi %36'nın altında tut ve {n} saniyeden kısa sürede bitir.",
     "statusPrimary": "Çanlar",
     "statusSecondary": "Kalan süre",
@@ -636,7 +646,7 @@ BooplandI18n.register('wool-disguise', {
     "show": "İpucu",
     "againShot": "Tekrar dene",
     "hint": "Hedefe yürümek için basılı tut. Sürü otlarken bırakıp başını eğ.",
-    "detail": "Tüm çanları topla. Hız ve duruş farkı veya sürüden uzaklaşmak köpeği şüphelendirir. Yanan simge en çok neye baktığını gösterir. Elmaya vurursan bütün sürü koşar. Sonunda en şüpheli üç saniyeyi tekrar izleyebilirsin.",
+    "detail": "Tüm çanları topla. Hız ve duruş farkı veya sürüden uzaklaşmak köpeği şüphelendirir. Yanan simge en çok neye baktığını gösterir. Elmaya vurursan bütün sürü koşar. Sonunda en şüpheli üç saniyeyi tekrar izleyebilirsin. Otlamak için bırak, gizlice yürümek için halkadan sürükle (L + oklar).",
     "cup": "Gece devriyesi",
     "rules": "Köpeğin odak noktası ve çoban kavalının ritmi değişir.",
     "intro": "Köpeğin odağını üstteki simgeden izle.",
@@ -660,6 +670,7 @@ BooplandI18n.register('wool-disguise', {
     "tuft": "Önce uzamış çimlere git."
   },
   "id": {
+    "graze": "Lepas untuk merumput atau seret dari lingkaran untuk mengendap (L + panah).",
     "threeStars": "Jaga kecurigaan di bawah 36% dan selesaikan kurang dari {n} detik.",
     "statusPrimary": "Lonceng",
     "statusSecondary": "Sisa waktu",
@@ -702,7 +713,7 @@ BooplandI18n.register('wool-disguise', {
     "show": "Tips",
     "againShot": "Coba lagi",
     "hint": "Tahan untuk berjalan ke tujuan. Lepaskan agar ikut menunduk saat kawanan merumput.",
-    "detail": "Kumpulkan semua lonceng. Anjing makin curiga jika kecepatan atau posturmu berbeda, atau kamu terlalu jauh dari kawanan. Ikon yang menyala menunjukkan fokusnya. Tendang apel agar semua berlari. Tiga detik paling mencurigakan bisa diputar ulang di akhir.",
+    "detail": "Kumpulkan semua lonceng. Anjing makin curiga jika kecepatan atau posturmu berbeda, atau kamu terlalu jauh dari kawanan. Ikon yang menyala menunjukkan fokusnya. Tendang apel agar semua berlari. Tiga detik paling mencurigakan bisa diputar ulang di akhir. Lepas untuk merumput atau seret dari lingkaran untuk mengendap (L + panah).",
     "cup": "Patroli malam",
     "rules": "Fokus anjing berganti dan irama seruling pun berubah.",
     "intro": "Perhatikan ikon di atas untuk melihat fokus anjing.",
@@ -726,6 +737,7 @@ BooplandI18n.register('wool-disguise', {
     "tuft": "Datangi rumput yang sudah tinggi dulu."
   },
   "zh-TW": {
+    "graze": "鬆手吃草，或從圈內拖動低頭慢走（L＋方向鍵）。",
     "threeStars": "最高懷疑低於 36%，用時少於 {n} 秒。",
     "statusPrimary": "鈴鐺",
     "statusSecondary": "剩餘時間",
@@ -768,7 +780,7 @@ BooplandI18n.register('wool-disguise', {
     "show": "提示",
     "againShot": "再來一次",
     "hint": "按住往目標走。羊群吃草時，鬆手一起低頭。",
-    "detail": "收齊鈴鐺。犬按速度差、姿勢和離群距離累積懷疑。亮起的圖案是它最關注的特徵。踢蘋果能讓全群跑起來。結束時可回看最可疑的三秒。",
+    "detail": "收齊鈴鐺。犬按速度差、姿勢和離群距離累積懷疑。亮起的圖案是它最關注的特徵。踢蘋果能讓全群跑起來。結束時可回看最可疑的三秒。 鬆手吃草，或從圈內拖動低頭慢走（L＋方向鍵）。",
     "cup": "巡夜",
     "rules": "犬輪換重點，牧笛節奏也會變化。",
     "intro": "留意頂部輪換的觀察重點。",
@@ -792,6 +804,7 @@ BooplandI18n.register('wool-disguise', {
     "tuft": "先去一處長高的草叢。"
   },
   "ru": {
+    "graze": "Отпустите, чтобы пастись, или тяните из круга, чтобы красться (L + стрелки).",
     "threeStars": "Удержи подозрение ниже 36 % и финишируй быстрее чем за {n} с.",
     "statusPrimary": "Колокольчики",
     "statusSecondary": "Осталось",
@@ -834,7 +847,7 @@ BooplandI18n.register('wool-disguise', {
     "show": "Совет",
     "againShot": "Ещё раз",
     "hint": "Удерживай палец на цели, чтобы идти. Когда овцы пасутся, отпусти и опусти голову.",
-    "detail": "Собери все колокольчики. Различия в скорости и позе, а также удаление от стада вызывают подозрение. Подсвеченный значок показывает, за чем овчарка следит особенно внимательно. Пни яблоко, чтобы стадо побежало. В конце можно пересмотреть три самых подозрительных секунды.",
+    "detail": "Собери все колокольчики. Различия в скорости и позе, а также удаление от стада вызывают подозрение. Подсвеченный значок показывает, за чем овчарка следит особенно внимательно. Пни яблоко, чтобы стадо побежало. В конце можно пересмотреть три самых подозрительных секунды. Отпустите, чтобы пастись, или тяните из круга, чтобы красться (L + стрелки).",
     "cup": "Ночной дозор",
     "rules": "Овчарка меняет объект наблюдения, а дудочка пастуха меняет ритм.",
     "intro": "Следи за сменой значков внимания наверху.",
@@ -858,6 +871,7 @@ BooplandI18n.register('wool-disguise', {
     "tuft": "Сначала найди высокую траву."
   },
   "it": {
+    "graze": "Rilascia per brucare o trascina dal cerchio per camminare a testa bassa (L + frecce).",
     "threeStars": "Mantieni il sospetto sotto il 36% e termina in meno di {n} s.",
     "statusPrimary": "Campane",
     "statusSecondary": "Tempo rimasto",
@@ -900,7 +914,7 @@ BooplandI18n.register('wool-disguise', {
     "show": "Aiuto",
     "againShot": "Riprova",
     "hint": "Tieni premuto per muoverti. Rilascia per chinarti quando le pecore brucano.",
-    "detail": "Raccogli tutti i campanelli. Il cane si insospettisce se cambi velocità, assumi una posa diversa o ti allontani dal gregge. Il simbolo acceso mostra a cosa presta più attenzione. Calcia la mela per far correre il gregge. Alla fine puoi rivedere i tre secondi più sospetti.",
+    "detail": "Raccogli tutti i campanelli. Il cane si insospettisce se cambi velocità, assumi una posa diversa o ti allontani dal gregge. Il simbolo acceso mostra a cosa presta più attenzione. Calcia la mela per far correre il gregge. Alla fine puoi rivedere i tre secondi più sospetti. Rilascia per brucare o trascina dal cerchio per camminare a testa bassa (L + frecce).",
     "cup": "Ronda notturna",
     "rules": "Il cane sposta l’attenzione da un dettaglio all’altro e cambia anche il ritmo del flauto.",
     "intro": "Segui l’icona in alto per capire cosa osserva il cane.",

@@ -92,7 +92,11 @@
     label($('feedback'),msg?t(msg):'');
     if($('feedback').dataset.kind!==msg)$('feedback').dataset.kind=msg;
     label($('forecast'),cue());
-    const status=run.brake?'Ⅱ ':run.boost?'★ ':run.ice?'❄ ':'';
+    const hop=$('jump');
+    const blocked=!active||run.recover>0||run.slow>0;
+    if (hop.disabled!==blocked) hop.disabled=blocked;
+    hop.style.setProperty('--ready',100*(1-Math.max(run.recover/Slalom.RECOVER,run.slow/1.25))+'%');
+    const status=run.air?'↟ ':run.brake?'Ⅱ ':run.boost?'★ ':run.ice?'❄ ':'';
     label($('velocity'),active?status+Math.round(run.velocity)+' m/s':run.course.finish+' m');
     const n=run.splits.length;
     let info='';
@@ -178,7 +182,7 @@
     label($('restart'),t(practice&&done?'full':'retry'));
     label($('secondary'),t('choose'));
     if(isHelp){
-      for(const key of ['steer','lesson','controlTip','iceTip','goldTip','splitTip','cupTip','dailyTip','keys']){
+      for(const key of ['steer','lesson','controlTip','jumpTip','iceTip','goldTip','splitTip','cupTip','dailyTip','keys']){
         const row=node('p',t(key));if(['steer','iceTip','goldTip'].includes(key))row.className='good';
         content.append(row);
       }
@@ -187,6 +191,7 @@
       if(done){
         const cs=run.splits.at(-1).cs,total=node('strong',format(cs));total.id='total';
         const breakdown=node('p',t('sum',{time:format(cs-run.penalty*100),penalty:seconds(run.penalty*100)}));breakdown.id='breakdown';
+        if(run.clear.size)breakdown.append(' · ↑ '+t('jump')+' ×'+run.clear.size);
         content.append(total,breakdown);
         if(!practice){
           const report=medal(cs,par(c))+' · '+(prior.cs?delta(cs-prior.cs)+' · ':'')+t('best')+' '+format(book.best(c).cs);
@@ -328,6 +333,19 @@
     for(const ev of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,release);
     el.addEventListener('contextmenu',e=>e.preventDefault());
   }
+  let swipe;
+  function hop(){
+    if(mode==='running'&&Slalom.jump(run)) hud();
+  }
+  $('jump').onclick=hop;
+  canvas.addEventListener('pointerdown',e=>{
+    if(mode==='running'&&e.button===0)swipe={id:e.pointerId,x:e.clientX,y:e.clientY};
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if(!fingers.has(e.pointerId)||swipe?.id!==e.pointerId)return;
+    const up=swipe.y-e.clientY;
+    if(up>34 && up>Math.abs(swipe.x-e.clientX)*1.5){swipe=null;hop();}
+  });
   bindSteering(canvas,e=>e.clientX<canvas.getBoundingClientRect().left+canvas.clientWidth/2?-1:1);
   edges.forEach(b=>bindSteering(b,()=>Number(b.dataset.dir)));
   const steerKeys=['ArrowLeft','ArrowRight','ArrowDown','KeyA','KeyD','KeyS'];
@@ -342,6 +360,7 @@
     }
     if(e.code==='KeyR'&&mode!=='ready'&&!e.repeat){e.preventDefault();start();return;}
     if(mode!=='running')return;
+    if(e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();if(!e.repeat)hop();return;}
     if(steerKeys.includes(e.code)){e.preventDefault();keys.add(e.code);inputStyle();}
     else if((e.code==='Space'||e.code==='Enter')&&edges.includes(e.target)){
       e.preventDefault();fingers.set('keyboard',Number(e.target.dataset.dir));inputStyle();

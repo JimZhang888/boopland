@@ -44,6 +44,8 @@ const Swing = (() => {
     }
     get remaining(){return LIMIT+4*this.s.bells-this.s.elapsed}
     get slack(){return this.ring.kind==='b'||this.ring.kind==='r'}
+    get canBrace(){return !this.end&&!this.slack&&this.ring.kind!=='p'&&(this.s.n!==0||this.s.step>0)}
+    get bracing(){return this.canBrace&&this.held&&this.reserve>0}
     get sync(){return this.ring.kind==='p' && this.s.duo}
     get anchor(){return this.s.step%2}
     prepare(){
@@ -51,6 +53,7 @@ const Swing = (() => {
       this.ring=this.course[s.step];
       this.previous=this.course[s.step-1];
       this.t=0;this.passes=0;this.pull=0;this.held=false;
+      this.reserve=.62;this.tension=0;
       this.pressTime=-10;this.buffer=-1;this.cool=0;this.grace=-1;
       this.amp=-s.from;this.phase=-Math.PI/2;
       this.vel=s.kick;
@@ -139,7 +142,18 @@ const Swing = (() => {
       const speed=Math.abs(c)<.002 ? Math.sqrt(g*Math.sin(amp)/amp) :
          Math.sqrt(Math.max(0,2*g*(Math.cos(this.a)-Math.cos(amp))))/(amp*Math.abs(c));
       const push=this.phase<0 ? s.kick*Math.exp(-this.t*4) : 0;
-      const rate=(speed+push)*this.speed;
+      // Borrow motion from this part of the swing. Release pays back the
+      // same time, while targets and the relay clock keep moving normally.
+      let pace=1;
+      if(this.bracing&&dt>0){
+        const held=Math.min(dt,this.reserve);
+        this.reserve-=held;this.tension+=held*.54;
+        pace-=held*.54/dt;
+      }else if(this.tension>0&&dt>0){
+        const boost=Math.min(dt*.62,this.tension);
+        this.tension-=boost;pace+=boost/dt;
+      }
+      const rate=(speed+push)*this.speed*pace;
       const old=this.phase;
       this.phase+=dt*rate;
       if(old<0&&this.phase>=0){
@@ -148,6 +162,7 @@ const Swing = (() => {
       if(old<Math.PI&&this.phase>=Math.PI){
         this.phase-=Math.PI*2;
         this.amp=1.39;this.passes++;s.streak=0;
+        this.reserve=.62;this.tension=0;if(this.canBrace)this.held=false;
       }
       this.a=this.amp*Math.sin(this.phase);
       this.vel=this.amp*Math.cos(this.phase)*rate;

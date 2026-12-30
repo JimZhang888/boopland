@@ -7,6 +7,38 @@
     story = serial === 435;
   const extraCount = 18;
   const text = {
+    pivot: [
+      "拼转",
+      "Turn 2×2",
+      "4枚回転",
+      "4칸 회전",
+      "Bloc 2×2",
+      "2×2 drehen",
+      "Gira 2×2",
+      "Girar 2×2",
+      "Xoay 2×2",
+      "2×2 çevir",
+      "Putar 2×2",
+      "拼轉",
+      "Блок 2×2",
+      "Ruota 2×2",
+    ],
+    spin: [
+      "按住圆箭头预览四片同转，松手落下。",
+      "Hold a curved arrow to preview a 2×2 turn. Release to set.",
+      "丸い矢印を押すと4枚の回転を試せます。離して決定。",
+      "원형 화살표를 눌러 네 조각의 회전을 보고 놓아 확정해요.",
+      "Maintenez une flèche pour voir tourner le bloc. Relâchez pour valider.",
+      "Pfeil halten für die 2×2-Vorschau. Zum Drehen loslassen.",
+      "Mantén la flecha para ver el giro de cuatro piezas. Suelta para fijar.",
+      "Segure a seta para ver o giro das quatro peças. Solte para aplicar.",
+      "Giữ mũi tên để xem trước khi xoay 4 mảnh. Thả để đặt.",
+      "Dört parçanın dönüşünü görmek için oka basılı tut, bırakınca yerleşir.",
+      "Tahan panah untuk melihat putaran empat keping. Lepas untuk memasang.",
+      "按住圓箭頭預覽四片同轉，鬆手落下。",
+      "Удерживайте стрелку для просмотра поворота 2×2. Отпустите для хода.",
+      "Tieni premuta una freccia per vedere il giro di quattro pezzi. Rilascia per fissarli.",
+    ],
     album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
@@ -934,6 +966,7 @@
     body.setAttribute('role', 'region');
     body.setAttribute('aria-label', t('help'));
     body.append(element('p', t('desc')), element('p', t('guide')));
+    body.append(element('h2', t('pivot') + ' · R'), element('p', t('spin')));
     if (text.extra) body.append(element('p', t('extra')));
     body.append(element('h2', t('branch')), element('p', t('rules')), element('p', t('keys'), 'keys'));
     sheet.append(body, button(t('resume'), close, 'prime'));
@@ -1429,6 +1462,32 @@
         0.9,
       );
     }
+    // Turn the four pieces as one. Their internal joints stay intact while
+    // the four outer edges meet a different set of neighbours.
+    function turnBlock(tiles, n, corner) {
+      if (corner < 0 || corner >= n * (n - 1) || corner % n === n - 1) return tiles;
+      const cells = [corner, corner + 1, corner + n + 1, corner + n];
+      const next = tiles.slice();
+      cells.forEach((from, i) => next[cells[(i + 1) % 4]] = rot(tiles[from]));
+      return next;
+    }
+    function jointAt(x, y) {
+      const { n, width } = bowl();
+      const c = round((x - 104) / width), r = round((y - 94) / width);
+      return c < 1 || r < 1 || c >= n || r >= n ? -1 : (r - 1) * n + c - 1;
+    }
+    function previewJoint(j) {
+      S.tiles = j < 0 ? U.original : turnBlock(U.original, bowl().n, j);
+      U.joint = j;
+      S.gilt = j < 0 && U.wasGilt;
+    }
+    function toggleBlocks() {
+      if (U.grow) return;
+      lastFlash = '';
+      U = U.blocks ? {} : { blocks: true };
+      refresh();
+      request();
+    }
     let tileIndex = 0;
     return {
       init: () => ({ tiles: [...bowl().start], gilt: false }),
@@ -1600,7 +1659,18 @@
           if (hits >= 3) swallow(sx > 280 ? 140 : 332, 398, -1);
         }
         if (U.drag) tile(U.j, U.x, U.y, true);
-        if (!special && !paintOnly && level === 0 && !honey && !hits) {
+        if (U.blocks && !paintOnly) {
+          for (let r = 0; r < n - 1; r++) for (let c = 0; c < n - 1; c++) {
+            const j = r * n + c, [x, y] = xy(j);
+            const chosen = U.joint === j;
+            at(x + w / 2, y + w / 2, () => {
+              if (chosen) box(-w + 1, -w + 1, 2 * w - 2, 2 * w - 2, 8, null, green, 4);
+              circle(0, 0, chosen ? 14 : 17, chosen ? '#ffe69a' : white, green, 2);
+              line('M7 5A9 9 0 1 1 7 -5L7 -11M7 -5L1 -5', green, 2.5);
+            });
+          }
+        }
+        if (!U.blocks && !special && !paintOnly && level === 0 && !honey && !hits) {
           let [x, y] = xy(p);
           at(x, y, () => line('M-25 -17A30 30 0 0 1 25 -17L23 -29M25 -17L13 -13', red, 3.4));
         }
@@ -1610,7 +1680,16 @@
         const { n, xy } = bowl();
         const last = n * n - 1;
         tileIndex = clamp(tileIndex, 0, last);
-        if (k === 'home') tileIndex = 0;
+        if (k === 'r' || (U.blocks && k === 'escape')) toggleBlocks();
+        else if (U.blocks && k === ' ') {
+          const j = min(n - 2, Math.floor(tileIndex / n)) * n + min(n - 2, tileIndex % n);
+          mutate(() => {
+            S.tiles = turnBlock(S.tiles, n, j);
+            S.gilt = false;
+            U = {};
+          });
+        } else if (U.blocks && k === 'x') return false;
+        else if (k === 'home') tileIndex = 0;
         else if (k === 'end') tileIndex = last;
         else if (k === 'arrowleft') tileIndex = max(0, tileIndex - 1);
         else if (k === 'arrowright') tileIndex = min(last, tileIndex + 1);
@@ -1632,6 +1711,12 @@
         tileIndex = min(n * n - 1, tileIndex);
         for (const [i, selected] of [[U.swapFrom, true], [tileIndex, false]]) {
           if (i == null) continue;
+          if (U.blocks) {
+            const j = min(n - 2, Math.floor(i / n)) * n + min(n - 2, i % n);
+            const [x, y] = xy(j);
+            box(x - width / 2, y - width / 2, width * 2, width * 2, 8, null, ink, 2.8);
+            continue;
+          }
           const [x, y] = xy(i), r = width / 2 - (selected ? 10 : 4);
           box(x - r, y - r, r * 2, r * 2, 8, null, '#fff9e6', 6);
           box(x - r, y - r, r * 2, r * 2, 8, null, selected ? red : ink, 2.6);
@@ -1639,9 +1724,16 @@
       },
       down(x, y) {
         if (U.grow) return;
+        if (U.blocks) {
+          U.original = S.tiles;
+          U.wasGilt = S.gilt;
+          previewJoint(jointAt(x, y));
+          return;
+        }
         U = { x, y, ox: x, oy: y, j: bowl().get(x, y) };
       },
       move(x, y) {
+        if (U.blocks) return previewJoint(jointAt(x, y));
         if (U.j >= 0) {
           U.drag = dist(x, y, U.ox, U.oy) > 12;
           U.x = x;
@@ -1650,6 +1742,11 @@
       },
       up(x, y, cancel) {
         if (U.grow) return;
+        if (U.blocks) {
+          previewJoint(cancel ? -1 : jointAt(x, y));
+          U = U.joint < 0 ? { blocks: true } : {};
+          return;
+        }
         const { j, drag } = U,
           k = bowl().get(x, y);
         U = {};
@@ -1683,6 +1780,7 @@
         return '✿ ' + hits + ' / 3' + (!free && level >= 18 ? '  ♦ ' + q.length + ' / ' + bowl().cost : '');
       },
       tip() {
+        if (U.blocks && !(U.joint >= 0)) return t('spin');
         const { short, hits, mixed, grade } = flow();
         if (special) {
           if (mixed) return t('mixed');
@@ -1694,6 +1792,7 @@
       tools: () => [
         ['hint', hint, false, !!U.grow],
         ['style', cycle],
+        ['pivot', toggleBlocks, !!U.blocks, !!U.grow],
       ],
       button: () => 'gild',
       go() {

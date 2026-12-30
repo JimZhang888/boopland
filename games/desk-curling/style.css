@@ -142,3 +142,6 @@ dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 @media(max-width:365px) {
   #flick:lang(de){padding-inline:1px; font-size:.9rem}
 }
+
+/* Keep the order legible when the playing surface is vertical. */
+#world[transform*="rotate(-90)"] .relay-order { transform: rotate(90deg); }

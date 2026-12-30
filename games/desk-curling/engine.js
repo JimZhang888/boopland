@@ -169,11 +169,43 @@
     puzzle(0,3,[[48,-17],[-31,63]],[[3,3],[-102,31],[62,67]]),
     puzzle(1,3,[[-57,-2],[13,52]],[[0,0],[68,-69],[95,28]],'chain')
   ];
+  // Mark the target by identity, even when an unnumbered cap ends up closer.
+  const relay = [
+    [0,672,202,32,[[379,202],[463,202]],[]],
+    [1,712,114,32,[[344,155],[422,145]],[]],
+    [2,707,70,32,[[355,152],[416,142]],[]],
+    [0,699,170,32,[[365,199],[433,193]],[]],
+    [1,779,133,27,[[363,215],[419,209]],[[275,157]]],
+    [2,633,119,27,[[378,178],[460,164]],[[290,233]]],
+    [0,698,209,27,[[367,147],[423,147],[493,156]],[[279,96]]],
+    [1,761,177,27,[[393,222],[451,220],[516,214]],[[305,270]]],
+    [2,674,137,27,[[342,212],[422,215],[509,194]],[[254,153]]],
+    [0,678,289,27,[[347,194],[433,212],[505,233]],[[259,244],[489,174]]],
+    [1,722,139,25,[[356,143],[432,128],[498,124]],[[268,96],[482,182]]],
+    [2,600,119,25,[[342,223],[431,205],[481,181]],[[254,281],[465,124]]],
+    [0,711,141,25,[[401,199],[477,202],[537,187],[627,160]],[[313,145],[611,216]]],
+    [1,725,201,25,[[337,240],[401,252],[494,264],[565,251]],[[249,287],[549,192]]],
+    [2,658,284,25,[[352,207],[440,206],[516,220],[599,253]],[[264,154],[583,313]]]
+  ].map(([surface,x,y,radius,chain,blocks])=>({
+    surface,x,y,radius,rule:'relay',length:chain.length,
+    initial:[chain,blocks].flatMap((caps,team)=>caps.map(([x,y])=>createStone(team,0,0,{x,y})))
+  }));
+  function relayProgress(level,shot,tick=Infinity) {
+    const last=shot.stones.length-1;
+    let n=0;
+    for(const hit of shot.trace.hits) {
+      if(hit.tick>tick || n===level.length) break;
+      const from=n ? n-1 : last;
+      if(hit.i!==Math.min(n,from) || hit.j!==Math.max(n,from)) break;
+      n++;
+    }
+    return n;
+  }
   const books = {train, puzzle:puzzleBook};
   function judge(level, shot) {
     const {stones, trace} = shot;
     const last = stones.length-1;
-    const target = level.rule === 'raise' || (level.rule==='chain' && !level.count) ? last-1 : last;
+    const target = level.rule==='relay' ? level.length-1 : level.rule === 'raise' || (level.rule==='chain' && !level.count) ? last-1 : last;
     const miss = distance(stones[target],level.x,level.y);
     const limit = Math.min(...stones.filter(s=>s.team===1).map(s=>distance(s)));
     const counted = stones.filter(s=>s.team===0 && distance(s)<=103 && distance(s)+.001<limit);
@@ -181,7 +213,7 @@
     const touched = trace.edges.has(last) && !stones[last].removed;
     const hits = trace.hits.length;
     const checks = {edge:touched,clear:knocked>0,clean:hits===0,chain:hits>=2,bank:hits>=1,raise:hits>=1};
-    const extra = checks[level.rule] ?? true;
+    const extra = level.rule==='relay' ? relayProgress(level,shot)===level.length : checks[level.rule] ?? true;
     const success = extra && (level.count ? counted.length >= level.count : miss<=level.radius);
     return {success, miss, counted, extra, knocked, hits, touched};
   }
@@ -238,5 +270,5 @@
   }
 
   window.DeskCurling = { rink, clamp, launchPoint, createStone, step, measure, distance,
-    surfaces, travel, hz, guide, shoot, books, judge, choose, settle };
+    surfaces, travel, hz, guide, shoot, books, relay, relayProgress, judge, choose, settle };
 })();

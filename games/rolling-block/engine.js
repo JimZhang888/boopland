@@ -81,6 +81,16 @@
     if (next.o === 'U' && !gems(level,next.mask).length && next.x === level.goal[0] && next.y === level.goal[1]) next.status = 'won';
     return next;
   }
+  // An L gesture consists of two ordinary landings. Re-evaluate support
+  // after the first switch, portal, tide or gem. Never jump over a gap.
+  function corner(level, state, first, second) {
+    if (state.status !== 'playing' || !DIRECTIONS.includes(first) || !DIRECTIONS.includes(second) ||
+        !!VECTORS[first][0] === !!VECTORS[second][0]) return null;
+    const via=step(level,state,first);
+    if (via.status==='won') return null;
+    const to=step(level,via,second);
+    return {first,second,via,to,safe:to.status!=='failed'};
+  }
   function key(s) { return `${s.x},${s.y},${s.o},${s.mask}`; }
   function solve(level, from = initial(level), limit = 100000) {
     if (from.status === 'failed') return null;
@@ -130,5 +140,5 @@
       return { ...run, hinted: raw.hinted };
     } catch { return null; }
   }
-  return Object.freeze({ DIRECTIONS, gems, footprint, roll, tile, supported, activeSwitches, initial, step, key, solve, createRun, move, undo, restart, pack, restore });
+  return Object.freeze({ DIRECTIONS, gems, footprint, roll, tile, supported, activeSwitches, initial, step, corner, key, solve, createRun, move, undo, restart, pack, restore });
 });

@@ -924,7 +924,19 @@
       returns++;
     }
     function down(x, y, k) {
-      if (jump || selected || descent) return;
+      if (selected || descent) return;
+      if (jump) {
+        // Aim back across the shaft while airborne. Firing still uses a real slot on landing.
+        const side = 1 - jump.to.side, h = 423 + cam - y;
+        if (Math.abs(x - wall(side)) > 64 || jump.to.h >= goal - 36) return;
+        if (h <= jump.to.h || h - jump.to.h > 239 || material(side, h) === 'stone') {
+          tip('far');
+          return;
+        }
+        jump.next = jump.next && Math.abs(jump.next.h - h) < 15 ? null : { side, h };
+        flash = 0;
+        return;
+      }
       if (shortAtTop() && Math.abs(x - 230) < 138 && Math.abs(y - 149) < 40) {
         retreat();
         return;
@@ -1016,7 +1028,7 @@
             fail();
             return;
           }
-          let early = jump.early;
+          const { early, next } = jump;
           hero = p;
           jump = null;
           let seg = p.sec;
@@ -1043,6 +1055,7 @@
             }
             spark(p.x, height(p.h));
           }
+          if (next) fire(next);
           if (p.h >= goal - 36) {
             if (starsWon >= quota)
               complete(
@@ -1133,6 +1146,13 @@
         u = mix(u, jump.to.x, jump.t);
         y = mix(y, height(jump.to.h), jump.t) - 86 * Math.sin(jump.t * Math.PI);
       }
+      if (jump?.next) {
+        const target = jump.next;
+        const tx = wall(target.side), ty = height(target.h);
+        dash(() => line(jump.to.x, height(jump.to.h) - 31, tx, ty, pine, 2.6), [7, 6]);
+        oval(tx, ty, 15, 15, '#fff6d899', pine, 2.4);
+        dot(tx, ty, 4, pine);
+      }
       if (aim || shot) {
         let p = aim || shot,
           cy = height(p.h),
@@ -1176,7 +1196,9 @@
         Math.round(hero.h / 97) + ' / ' + total,
         shortAtTop()
           ? 'more'
-          : flash
+          : jump && jump.to.h < goal - 36
+            ? jump.next ? 'nocked' : 'midair'
+            : flash
             ? alert
             : grace >= 0
               ? 'hurry'
@@ -1208,6 +1230,7 @@
       },
       cancel() {
         aim = selected = null;
+        if (jump) jump.next = null;
       },
       key(k, h) {
         if (descent) return;

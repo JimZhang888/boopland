@@ -33,7 +33,7 @@
   }
   function validSwap(board, a, b) {
     if (adjacent(a,b) && board[a]!=null && board[b]!=null &&
-        (board[a].special==='rainbow'||board[b].special==='rainbow')) return true;
+        (board[a].special==='rainbow'||board[b].special==='rainbow'||(board[a].special && board[b].special))) return true;
     if (!adjacent(a, b) || kind(board[a]) < 0 || kind(board[a]) === kind(board[b])) return false;
     const found = matches(swapped(board, a, b));
     return found.includes(a) || found.includes(b);
@@ -96,7 +96,7 @@
   function wave(board, swap = []) {
     const hits = new Set(matches(board)), [a,b]=swap;
     const wild=swap.find(i=>board[i]?.special==='rainbow');
-    if(wild!==undefined){hits.add(a);hits.add(b);}
+    if(wild!==undefined || (board[a]?.special && board[b]?.special)){hits.add(a);hits.add(b);}
     const groups=[];
     for(const step of [1,SIZE]){
       const same=(i,j)=>hits.has(j)&&kind(board[i])===kind(board[j])&&
@@ -132,6 +132,9 @@
     }
     return {hits:[...hits],prize};
   }
+  function preview(board,a,b) {
+    return validSwap(board,a,b) ? wave(swapped(board,a,b),[a,b]) : null;
+  }
   function picnic(level) {
     const type=['mat','ice','crate','collect'][(level-2)%4]||'none';
     const cells=[18,21,42,45,27,36,10,53,14,49,35,28];
@@ -160,7 +163,7 @@
     }
     return best;
   }
-  const api = Object.freeze({ wave, picnic, left, advanceGoal, suggest, SIZE, TYPES, matches, adjacent, swapped, validSwap, moves, create, shuffle, collapse, points, target, stars });
+  const api = Object.freeze({ preview, wave, picnic, left, advanceGoal, suggest, SIZE, TYPES, matches, adjacent, swapped, validSwap, moves, create, shuffle, collapse, points, target, stars });
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.AnimalMatch = api;
 })(typeof globalThis === 'undefined' ? this : globalThis);

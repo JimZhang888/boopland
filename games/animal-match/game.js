@@ -1,6 +1,8 @@
 (() => {
   'use strict';
   const extraText = {
+    forecast: ["首轮消除 {n} 格","First clear ×{n}","初回 {n} マス","첫 제거 {n}칸","Premier coup ×{n}","Erste Welle ×{n}","Primera ola ×{n}","Primeira onda ×{n}","Đợt đầu ×{n}","İlk dalga ×{n}","Gelombang awal ×{n}","首輪消除 {n} 格","Сразу уйдёт {n}","Prima ondata ×{n}"],
+    partner: ["拖住预看第一轮，退回原格取消。相邻的两块特技砖可以直接交换，在各自落点发动。","Drag to preview the first clear. Return to cancel. Swap two adjacent specials to trigger both where they land.","ドラッグ中に最初に消えるマスを確認。元に戻すと中止。隣の特殊ピース同士を入れ替えると移動先で両方発動。","끌어서 첫 제거를 확인하고 제자리로 돌아와 취소하세요. 인접한 특수 블록끼리 바꾸면 새 위치에서 둘 다 발동해요.","Faites glisser pour voir la première vague. Revenez pour annuler. Échangez deux pièces spéciales voisines pour les activer à leur arrivée.","Ziehe für die Vorschau der ersten Welle. Zurückziehen bricht ab. Tausche benachbarte Spezialsteine, um beide am Ziel auszulösen.","Arrastra para ver la primera ola. Vuelve para cancelar. Intercambia dos especiales vecinos y activa ambos donde caigan.","Arraste para prever a primeira onda. Volte para cancelar. Troque duas peças especiais vizinhas para ativá-las no destino.","Kéo để xem đợt đầu, trở lại để hủy. Đổi hai ô đặc biệt kề nhau để kích hoạt cả hai ở ô mới.","İlk dalgayı görmek için sürükle. İptal için geri dön. İki komşu özel taşı değiştirip ikisini yeni yerlerinde çalıştır.","Seret untuk melihat gelombang awal. Kembalikan untuk batal. Tukar dua keping khusus yang bersebelahan untuk mengaktifkan keduanya di posisi baru.","拖住預看第一輪，退回原格取消。相鄰的兩塊特技磚可直接交換，在各自落點發動。","Потяните для прогноза первой волны. Верните для отмены. Поменяйте местами две соседние особые фишки, чтобы обе сработали на новых местах.","Trascina per vedere la prima ondata. Torna indietro per annullare. Scambia due tessere speciali adiacenti per attivarle nelle nuove posizioni."],
     mat: ["翻野餐垫","Mats","マット","돗자리","Nappes","Decken","Manteles","Toalhas","Thảm","Örtüler","Tikar","翻野餐墊","Коврики","Teli"],
     ice: ["碎冰","Ice","氷","얼음","Glace","Eis","Hielo","Gelo", "Băng", "Buz", "Es", "碎冰", "Лед", "Ghiaccio"],
     crate: ["开木箱","Crates","木箱","나무 상자","Caisses","Kisten","Cajas","Caixas","Thùng gỗ","Sandıklar","Peti kayu","開木箱","Ящики","Casse"],
@@ -52,7 +54,35 @@
     statusKey = key; statusValues = values;
     $('status').textContent = t(key, values);
   }
+  let forecastPair = '';
+  function clearForecast() {
+    if (!forecastPair) return;
+    forecastPair = '';
+    nodes.forEach(node => node.classList.remove('forecast','destination','prize'));
+    $('status').textContent = t(statusKey,statusValues);
+  }
+  function preview(a, b) {
+    if (forecastPair === a + ':' + b) return;
+    clearForecast();
+    if (busy || ended || !E.adjacent(a,b)) return;
+    forecastPair = a + ':' + b;
+    const effect = E.preview(board,a,b);
+    const mark = (index, cls) => nodes.get(board[index].id).classList.add(cls);
+    mark(a,'destination'); mark(b,'destination');
+    if (!effect) {
+      $('status').textContent = t('invalid');
+      return;
+    }
+    effect.hits.forEach(i => mark(i,'forecast'));
+    let label = plus('forecast',{n:effect.hits.length});
+    if (level >= 3 && effect.prize) {
+      mark(effect.prize.index,'prize');
+      label += ' · ' + badges[effect.prize.special];
+    }
+    $('status').textContent = label;
+  }
   function clearHints() {
+    clearForecast();
     clearTimeout(hintTimer);
     nodes.forEach(node => node.classList.remove('hinted'));
   }
@@ -235,7 +265,7 @@
   function renderDialog() {
     const mode = dialogMode;
     $('mission-help').textContent=plus('missions');
-    $('special-help').textContent=plus('specials');
+    $('special-help').textContent=plus('specials')+' '+plus('partner');
     $('chapter-picks').hidden=mode!=='help';
     $('chapter-picks').replaceChildren();
     if(mode==='help'){
@@ -269,6 +299,7 @@
     }
   }
   function showDialog(mode) {
+    pointer = null; clearForecast();
     returnFocus = document.activeElement;
     dialogMode = mode; renderDialog();
     const dialog = $('dialog');
@@ -285,7 +316,7 @@
   function localize() {
     document.title = t('pageTitle');
     $('friend-list').innerHTML = animalKeys.map((key, i) => `<div class="friend">${A.portrait(i)}<span>${t(key)}</span></div>`).join('');
-    updateStats(); render(); setStatus(statusKey, statusValues); if ($('dialog').open) renderDialog();
+    clearForecast(); updateStats(); render(); setStatus(statusKey, statusValues); if ($('dialog').open) renderDialog();
   }
   function resize() {
     const rect = $('board-slot').getBoundingClientRect(), style = getComputedStyle($('board-slot'));
@@ -311,22 +342,35 @@
     // Capture to the pressed button so taps still synthesize a button click.
     node.setPointerCapture?.(event.pointerId);
   });
+  function swipeTarget(event) {
+    const { index, x, y } = pointer, dx = event.clientX - x, dy = event.clientY - y;
+    const threshold = Math.max(10, $('board').clientWidth / 8 * .27);
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < threshold) return null;
+    return index + (Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : Math.sign(dy) * 8);
+  }
+  $('board').addEventListener('pointermove', event => {
+    if (!pointer || pointer.id !== event.pointerId) return;
+    const next = swipeTarget(event);
+    if (next === null) return clearForecast();
+    pointer.dragged = true;
+    preview(pointer.index,next);
+  });
   $('board').addEventListener('pointerup', event => {
     if (!pointer || pointer.id !== event.pointerId) return;
-    const { x, y, index } = pointer; pointer = null;
-    const dx = event.clientX - x, dy = event.clientY - y;
-    const threshold = Math.max(10, $('board').clientWidth / 8 * .27);
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < threshold) return;
-    swipeId = event.pointerId;
-    const next = index + (Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : Math.sign(dy) * 8);
-    if (E.adjacent(index, next)) attemptSwap(index, next);
+    const next = swipeTarget(event);
+    const { index, dragged } = pointer;
+    pointer = null; clearForecast();
+    if (dragged || next !== null) swipeId = event.pointerId;
+    if (E.adjacent(index,next)) attemptSwap(index, next);
   });
-  $('board').addEventListener('pointercancel', event => { if (pointer?.id === event.pointerId) pointer = null; });
+  $('board').addEventListener('pointercancel', event => {
+    if (pointer?.id === event.pointerId) { pointer = null; clearForecast(); }
+  });
   $('board').addEventListener('keydown', event => {
     const node = event.target.closest('.tile'); if (!node || busy || ended) return;
     const index = Number(node.dataset.index), row = Math.floor(index / 8), col = index % 8;
     const destinations = { ArrowLeft: row * 8 + Math.max(0, col - 1), ArrowRight: row * 8 + Math.min(7, col + 1), ArrowUp: Math.max(0, row - 1) * 8 + col, ArrowDown: Math.min(7, row + 1) * 8 + col };
-    if (event.key in destinations) { event.preventDefault(); focusCell(destinations[event.key]); }
+    if (event.key in destinations) { event.preventDefault(); focusCell(destinations[event.key]); if (selected !== null) preview(selected,focused); }
     if (event.key === 'Escape') { selected = null; clearHints(); render(); setStatus('ready'); }
   });
   $('hint').addEventListener('click', () => {
@@ -358,7 +402,7 @@
     if (dialogMode === 'restart') { closeDialog(); return; }
     $('dialog').close(); newRound(level);
   });
-  document.addEventListener('visibilitychange', () => { pointer = null; if (document.hidden) audio?.suspend().catch(() => {}); });
+  document.addEventListener('visibilitychange', () => { pointer = null; clearForecast(); if (document.hidden) audio?.suspend().catch(() => {}); });
   window.addEventListener('pagehide', () => { pointer = null; audio?.suspend().catch(() => {}); });
   window.addEventListener('boopland:languagechange', localize);
   new ResizeObserver(resize).observe($('board-slot'));

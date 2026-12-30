@@ -8,6 +8,7 @@
     const width = rows[0].length;
     const cells = [...rows.join('')];
     const start = cells.indexOf('S');
+    const wind = detour?.[2] === 'wind' ? detour[1] : null;
     let wax = 0, lamps = 0;
     const tiles = cells.map((c, i) => {
       if (c === '#') return null;
@@ -16,12 +17,12 @@
         .map(p => !cells[p] || cells[p] === '#' ? -1 : p);
       const min = /[A-Z]/.test(c) && c !== 'S' ? c.charCodeAt(0) - 64 : 0;
       return {
-        near, min, max: Number(c) || 0,
+        near, min, max: Number(c) || 0, gust: !!wind?.includes(i),
         pickup: c === '+' ? 1 << wax++ : 0,
         lamp: min ? 1 << lamps++ : 0
       };
     });
-    const flag = detour && { pos: detour[1], last: detour[2] === 'last' };
+    const flag = detour && !wind && { pos: detour[1], last: detour[2] === 'last' };
     return { width, rows: rows.length, tiles, flag, par: detour?.[3] ?? par, lamps, all: (1 << lamps) - 1,
       initial: { pos: start, h: height, taken: 0, lit: 0 } };
   }
@@ -41,7 +42,7 @@
     const pos = b.tiles[state.pos].near[dir];
     if (pos == null || pos < 0) return null;
     const tile = b.tiles[pos];
-    const h = state.h - 1;
+    const h = Math.max(0, state.h - (tile.gust ? 2 : 1));
     if ((tile.max && h > tile.max) || outOfOrder(b,state,pos)) return null;
     // At zero the flame is already out, even on a wax tile.
     const gain = h && (tile.pickup & ~state.taken) ? 3 : 0;

@@ -137,3 +137,18 @@ dialog img{width:33%;float:left;margin-right:14px;border-radius:8px}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 @media (max-width:540px) { .topbar .back:lang(ru) { max-width:none } }
 dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+
+#pivot[aria-pressed=true]{background:#d8e5d2}
+#kit {min-width:0}
+#kit button span{overflow-wrap:anywhere}
+@media(max-width:980px),(max-height:520px){
+  #kit button{min-width:44px;min-height:44px;flex-direction:column;gap:1px;font-size:11px;line-height:1.1;padding:3px}
+  #kit svg{width:18px;height:18px}
+}
+@media(max-width:380px),(max-height:520px) and (min-width:500px){
+  #kit{gap:3px}
+  .supplies{max-width:34px;text-align:center;overflow-wrap:anywhere}
+  #kit button{flex:1 1 44px}
+  #kit button span{font-size:10px}
+  #kit:not([hidden])~.primary{overflow-wrap:anywhere}
+}

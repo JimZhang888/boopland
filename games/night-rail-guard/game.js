@@ -96,6 +96,7 @@
     if(valid(v)) {
       checkpoint=JSON.stringify(v);lastTick=v.time;
       state=v;
+      if(!Number.isSafeInteger(v.focus)||!R.candidates(v).some(u=>u.id===v.focus))state.focus=null;
     }
   }catch{}
   function save(reason='action'){
@@ -177,6 +178,9 @@
       if(kind && (s.w===0||kind==='k'))return t(kind);
       return t('ready');
     }
+    const focused=s.units.find(u=>u.id===s.focus);
+    if(focused)return t(focused.d<=R.range(s)?'target':'waiting');
+    if(R.candidates(s).length>1)return t('aim');
     const first=s.units.slice().sort((a,b)=>a.d/R.types[a.kind].speed-b.d/R.types[b.kind].speed)[0];
     const l=first?.lane??R.wave(s).list[s.cursor]?.lane;
     if(l!==undefined&&l!==s.lane&&!s.units.some(u=>u.lane===s.lane))return t('send',{lane:laneName(l)});
@@ -248,7 +252,7 @@
     sheet.replaceChildren(); $('actions').replaceChildren();
     let title=t(page);
     if(page==='guide'){
-      paragraph(t('goal'));paragraph(t('auto'));paragraph(t('rules'));paragraph(t('eta'));paragraph(t('fixReady'));paragraph(t('fixTip'));
+      paragraph(t('goal'));paragraph(t('auto'));paragraph(t('priority'));paragraph(t('rules'));paragraph(t('eta'));paragraph(t('fixReady'));paragraph(t('fixTip'));
       for(const kind of Object.keys(R.types))item(kind,t(kind));
       paragraph(t('rank'));paragraph(t('keys'),'notice');
       if(note())paragraph(note(),'notice');
@@ -341,7 +345,17 @@
   $('close').onclick=closeMenu;
   $('veil').onclick=e=>{if(e.target===$('veil')&&!stages.includes(modal))closeMenu();};
   $('audio').onclick=()=>{muted=!muted;enableSound();sound('tap');save('audio');update();};
-  for(const btn of $('tracks').children)btn.onclick=()=>dispatch(Number(btn.dataset.lane));
+  function focus(id){
+    if(!modal&&R.focus(state,id)){sound('tap');update();save();}
+  }
+  for(const btn of $('tracks').children)btn.onclick=e=>{
+    const lane=Number(btn.dataset.lane);
+    if(e.detail && state.status==='run' && lane===(state.move?.to??state.lane)){
+      const id=A.pick(board,state,e);
+      if(id!==null){focus(id);return;}
+    }
+    dispatch(lane);
+  };
   document.addEventListener('pointerdown',e=>{
     enableSound(); if(e.target.closest('button')&&!e.target.closest('#audio,#tracks'))sound('tap');
   });
@@ -353,6 +367,7 @@
     if(modal)return;
     if(e.key===' '){e.preventDefault();go();}
     if(['1','2','3'].includes(e.key))dispatch(Number(e.key)-1);
+    if(e.code==='KeyT')focus();
     if(e.code==='KeyR')repair();
     if(e.code==='KeyF')faster();
   });

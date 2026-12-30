@@ -8,6 +8,7 @@
   const book=EchoBook(), prefs=book.data;
   let game=book.resume(window.BooplandFeed?.pick(60) ?? prefs.level), solution, review, comparing=false, playing=0;
   let message='ready', lit=0, muted=prefs.muted, audioContext, voices=[];
+  let aiming;
   let bump, flight, pauseTime=null, view='', tab=0, lastKey=-Infinity, frame=0, timer=0;
   const points=['n','ne','e','se','s','sw','w','nw'];
   const cardinal={up:'n',right:'e',down:'s',left:'w'};
@@ -70,6 +71,7 @@
     setText($('direction'),heading);
     $('needle').setAttribute('transform','rotate('+angle+' 50 50)');
     setText($('count'),g.charges+' / 3');
+    label($('ping'),t('ping')+' · '+t('beamTip'));
     cards.forEach((card,i)=>card.classList.toggle('spent',i>=g.charges));
     setText($('steps'),steps(g.steps));
     $('ping').setAttribute('aria-disabled',String(!g.charges || !!g.pulse || ended()));
@@ -111,7 +113,7 @@
     const age=game.pulse?Math.max(0,now-game.pulse.time):0;
     if(game.pulse && age>=M.duration) {
       game.pulse=null;
-      if(['listening','lit','miss'].includes(message)) message=idleMessage();
+      if(['listening','beamed','lit','miss'].includes(message)) message=idleMessage();
       sync();
     }
     if(bump && now>=bump.until) bump=null;
@@ -119,7 +121,7 @@
     const still=muted || reduced.matches || prefs.aid;
     $('meter').style.width=!review && game.pulse?100*(1-age/M.duration)+'%':'0';
     chart.draw(review || game,review?0:age,still,review?null:bump,{
-      walk,aid:prefs.aid,review:!!review,reveal:!!review && game.won,optimal:comparing,
+      walk,aim:review?null:aiming?.dir,aid:prefs.aid,review:!!review,reveal:!!review && game.won,optimal:comparing,
       flight:!reduced.matches && !review && flight?{...flight,t:1-(flight.until-now)/155}:null
     });
     if(pauseTime!==null) return;
@@ -158,6 +160,7 @@
   function pauseIfNeeded() {
     const paused=document.hidden || sheet.open || review;
     const now=performance.now();
+    if(paused) aiming=null;
     if(paused && pauseTime===null) {
       pauseTime=now;stopDrawing();silence();
     } else if(!paused && pauseTime!==null) {
@@ -234,6 +237,7 @@
     } else if(view==='help') {
       body.append(document.querySelector('.plate .legends').cloneNode(true));
       node(body,'p',t('instructions'));
+      node(body,'p',t('beamTip'));
       for(const line of rules(game)) node(body,'b',line);
       node(body,'p',t('guide'));
       node(body,'p',t('hint')+' · '+t('aidOn'));
@@ -277,7 +281,7 @@
   }
   function restart(level,resume=false) {
     stopWalk();stopPlay();review=solution=null;comparing=false;
-    game=resume?book.resume(level):M.start(level);
+    aiming=null;game=resume?book.resume(level):M.start(level);
     flight=bump=null;lastKey=-Infinity;message=resume?'ready':'again';
     silence();closeSheet();book.save(game);sync();paint();focusMap();
   }
@@ -313,16 +317,16 @@
     if(game.mask===game.all && result==='caught') message='opened';
     commit();
   }
-  function ping() {
-    stopWalk();
+  function ping(dir) {
+    aiming=null;stopWalk();
     if(blocked()) return;
     const remaining=M.pending(game,'+').length;
-    if(!M.emit(game,performance.now())) {
+    if(!M.emit(game,performance.now(),dir)) {
       if(!game.charges && !game.pulse) message='empty';
       sync();paint();return;
     }
     lit=remaining-M.pending(game,'+').length;
-    message=remaining?(lit?'lit':'miss'):'listening';
+    message=remaining?(lit?'lit':'miss'):dir?'beamed':'listening';
     playEcho();commit();
   }
   function mark() {
@@ -384,7 +388,37 @@
   $('aid').onclick=()=>{
     prefs.aid=!prefs.aid;message=prefs.aid?'aidOn':'ready';book.save(game,solution,'aid');sync();paint();focusMap();
   };
-  $('ping').onclick=()=>{ping();if(!sheet.open) focusMap();};
+  function fire(dir){
+    ping(dir);if(!sheet.open)focusMap();
+  }
+  const horn=$('ping');
+  horn.onclick=e=>{if(!e.detail)fire();};
+  horn.onpointerdown=e=>{
+    if(e.button || !e.isPrimary || blocked())return;
+    stopWalk();
+    aiming={id:e.pointerId,x:e.clientX,y:e.clientY};
+    horn.setPointerCapture(e.pointerId);
+  };
+  horn.onpointermove=e=>{
+    if(aiming?.id!==e.pointerId || blocked())return;
+    const dx=e.clientX-aiming.x,dy=e.clientY-aiming.y;
+    const dir=Math.max(Math.abs(dx),Math.abs(dy))<16?undefined:
+      Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
+    if(dir===aiming.dir)return;
+    aiming.dir=dir;
+    aiming.moved=true;
+    if(!game.pulse && game.charges)paint();
+  };
+  horn.onpointerup=e=>{
+    if(aiming?.id!==e.pointerId)return;
+    horn.onpointermove(e);
+    const {dir,moved}=aiming;
+    aiming=null;
+    if(!dir && moved)paint();else fire(dir);
+  };
+  horn.onpointercancel=horn.onlostpointercapture=e=>{
+    if(aiming?.id===e.pointerId){aiming=null;paint();}
+  };
 
   let pointer;
   $('map').onpointerdown=e=>{
@@ -423,7 +457,9 @@
     if(!e.repeat && (key==='p' || key==='Escape')) return openSheet('pause');
     if(review) return;
     if(Object.hasOwn(keyDirections,key)) {
-      e.preventDefault();if(e.repeat && performance.now()-lastKey<95) return;
+      e.preventDefault();
+      if(e.shiftKey){if(!e.repeat)ping(keyDirections[key]);return;}
+      if(e.repeat && performance.now()-lastKey<95) return;
       lastKey=performance.now();move(keyDirections[key]);
     } else if(e.code==='Space' && (!e.target.closest('a,button') || e.target.id==='ping')) {
       e.preventDefault();if(!e.repeat) ping();

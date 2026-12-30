@@ -179,7 +179,7 @@
           ? (tour ? t('cup') + ' · ' + t('rules') + '\n\n' : '') +
             t('guide') +
             '\n\n' +
-            t('detail') +
+            t('detail') + '\n\n' + t('rescue') +
             (game.advice && (tour || ID === 'bread-brake') ? '\n\n' + t('advice') : '')
           : t('title') + '　' + el('levels').textContent;
       if (kind === 'help' && !pair) BooplandResult.goal(box, game.threeStars());
@@ -793,6 +793,7 @@
         held: 0,
         stun: 0,
         fatigue: 0,
+        rescue: false,
         wait: 0,
         queued: false,
       }));
@@ -803,11 +804,23 @@
       paused = 0;
     };
     reset();
+    const canCatch = a => a.rescue && a.stun <= .9 && a.stun >= .39;
     function set(i, pull) {
       if ((!duo && i === 1 && !bot) || paused) return;
       let a = arms[i],
         b = arms[1 - i],
         side = i === 0 ? 1 : -1;
+      // The first new press after a feint commits the catch. Keeping the
+      // button down or mashing it before the circle opens cannot rescue you.
+      if (pull && a.stun > 0 && a.rescue) {
+        const caught = canCatch(a);
+        a.rescue = false;
+        if (caught) {
+          a.stun = 0;
+          a.fatigue = Math.max(.68, a.fatigue);
+          spark(i ? 448 : 112, 148);
+        }
+      }
       if (a.stun > 0 || a.wait > 0 || pull === a.grab) return;
       if (pull) {
         a.grab = true;
@@ -830,6 +843,7 @@
         b.queued = false;
         b.held = 0;
         b.stun = 1.07;
+        b.rescue = true;
         falls[i]++;
         brisk = 1;
         pos -= side * 9;
@@ -864,6 +878,14 @@
         if (tour && remain < 0.37 && cue() === 'H' && arms[1].grab && lv > 5) brain = 0;
         brain -= dt;
         let ai = arms[1];
+        if (canCatch(ai) && ai.stun < .67 && lv >= 5) {
+          if (rnd() < lv * .045) {
+            bot = true;
+            set(1, true);
+            bot = false;
+            brain = .43;
+          } else ai.rescue = false;
+        }
         if (brain <= 0 && !ai.wait && !ai.stun) {
           bot = true;
           set(1, !ai.grab);
@@ -879,6 +901,7 @@
         let a = arms[i];
         a.wait = Math.max(0, a.wait - dt);
         a.stun = Math.max(0, a.stun - dt);
+        if (a.stun < .39) a.rescue = false;
         if (a.grab) {
           a.touched = roundClock;
           a.held += dt;
@@ -930,6 +953,17 @@
           if (j < wins[i]) diamond(sx, 58, 8, red);
         }
         let p = arms[i];
+        if (p.rescue && !paused) {
+          const x = i ? 448 : 112, y = 154;
+          const active = canCatch(p);
+          oval(x, y, 25, 25, cream, active ? pine : soft, 3);
+          paws(x, y, 1.36, active ? pine : soft);
+          ctx.beginPath();
+          ctx.arc(x, y, 31, -Math.PI / 2, -Math.PI / 2 + TAU * clamp((p.stun - .39) / .51, 0, 1));
+          ctx.lineWidth = 6;
+          ctx.strokeStyle = active ? green : salmon;
+          ctx.stroke();
+        }
         dial(i ? 380 : 48, 381, 132, clamp(p.held / 1.5, 0, 1), 0.47, 0.71);
         tugger((i ? 438 : 122) + pos * 0.55, base, i, ...signs[i]);
       }
@@ -995,14 +1029,20 @@
                     ? 'stun'
                     : 'hint',
       );
-      for (let i = 0; i < (duo ? 2 : 1); i++) el(i ? 'act2' : 'act').classList.toggle('held', arms[i].grab);
+      for (let i = 0; i < (duo ? 2 : 1); i++) {
+        const id = i ? 'act2' : 'act', active = !paused && canCatch(arms[i]);
+        el(id).classList.toggle('held', arms[i].grab);
+        el(id).classList.toggle('rescue', active);
+        put(id, t(active ? 'catchRope' : controls[i]));
+      }
     }
     // The pad, the canvas and keyboard shortcuts can hold the same end of the rope.
     const held = new Map();
     function pull(i, down, source = 'button' + i) {
       if (down) {
+        const alreadyHeld = [...held.values()].includes(i);
         held.set(source, i);
-        set(i, true);
+        if (!alreadyHeld) set(i, true);
       } else if (held.delete(source) && ![...held.values()].includes(i)) set(i, false);
     }
     const controls = duo ? ['left', 'right'] : ['act'];

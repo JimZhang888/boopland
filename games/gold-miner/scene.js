@@ -185,7 +185,7 @@
       }
       return { x, y:Math.min(y+r+hh, HEIGHT-hh), hw };
     }
-    claw(c, hook, tip) {
+    claw(c, hook, tip, closed) {
       // Use the engine's tip as the hinge. The load and the two jaws share its axis.
       const r = hook.cargo?.radius || 0, reach = r ? r * .9 + 3 : 24;
       const center = r ? r * .73 + 9 : 24;
@@ -198,7 +198,7 @@
         c.save(); c.scale(side, 1);
         const jaw = r
           ? `M6 1 Q${reach+8} ${center*.35} ${reach*.91} ${center+3} L${reach*.62} ${center+r*.48}`
-          : 'M6 1Q27 10 24 24L19 32';
+          : closed ? 'M6 1Q12 12 8 24L3 32' : 'M6 1Q27 10 24 24L19 32';
         this.line(c, jaw, '#704527', 9);
         this.line(c, jaw, '#dda253', 5);
         this.line(c, jaw, '#ffdb8a', 1.6);
@@ -251,6 +251,11 @@
         c.globalAlpha = shot.id === item.id ? 1 : .52;
         this.ore(c,item,p.x,p.y,false);
         c.globalAlpha = 1;
+        if (shot.skipped===item.id) {
+          const crossing=GoldMiner.position(item,shot.passAt);
+          c.save(); c.setLineDash([8,5]); c.strokeStyle='#705180'; c.lineWidth=5;
+          c.beginPath(); c.arc(crossing.x,crossing.y,item.radius+8,0,Math.PI*2); c.stroke(); c.restore();
+        }
         if (shot.id !== item.id) continue;
         const q = GoldMiner.position(item,shot.at + (distance - GoldMiner.REST)/500);
         c.setLineDash([8,5]); this.line(c,'M'+p.x+' '+p.y+'L'+q.x+' '+q.y,'#694c37',5); c.setLineDash([]);
@@ -326,7 +331,13 @@
       this.line(c, 'M-13 0h26M0-13v26', '#9b8a66', 2); this.ellipse(c, 0, 0, 4, 4, '#8b7f5f'); c.restore();
       this.line(c,'M389 119L414 121L432 124','#816843',4);
       this.ellipse(c,415,121,7,7,'#e5bb73','#876439');
-      this.claw(c, hook, tip);
+      const shot=game.last;
+      this.claw(c, hook, tip, hook.mode==='extend' && shot.slip && shot.skipped===undefined);
+      if (hook.mode!=='swing' && shot?.skipped!==undefined) {
+        const ore=game.items[shot.skipped];
+        c.save(); c.setLineDash([6,5]); c.strokeStyle='#705180'; c.lineWidth=3;
+        c.beginPath(); c.arc(ore.x,ore.y,ore.radius+8,0,Math.PI*2); c.stroke(); c.restore();
+      }
       if (game.phase === 'playing' && !game.paused && hook.mode === 'swing') {
         this.guide(c,game);
       }

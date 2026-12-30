@@ -62,7 +62,7 @@
   }
   function score(){
     $('home').textContent=game.goals[0];$('away').textContent=game.practice?game.shots:game.goals[1];
-    $('tip').textContent=game.last===-1?t('drag'):game.practice?t('solo'):field?t('rule'+field):t('rally')+' · '+game.best;
+    $('tip').textContent=game.last===-1?t('drag'):game.slices&&!game.scored?t('slice')+' ×'+game.slices+' · '+t('rally')+' '+game.best:game.practice?t('solo'):field?t('rule'+field):t('rally')+' · '+game.best;
   }
   function refresh(){
     faces[0].nextElementSibling.textContent=t('you');
@@ -188,6 +188,14 @@
       if(flash>0&&after===i&&!still)A.oval(c,b.x,b.y,44-flash*90,44-flash*90,null,i?'#dd765588':'#49968988',2);
     }
     piece(disc,p,38,wait||still?0:m.time*2.6,4);
+    if(Math.abs(m.spin)>.12&&!m.scored){
+      // The hook always points along the upcoming turn, including after a bank.
+      c.save();c.translate(p.x,p.y);c.rotate(Math.atan2(p.vy,p.vx)+Math.PI/2);
+      c.scale(Math.sign(m.spin),1);
+      const arrow='M-15 -16 Q-3 -30 18 -21 M11 -29 L18 -21 L8 -18';
+      A.line(c,arrow,'#fff8da',6);A.line(c,arrow,'#99602e',3);
+      c.restore();
+    }
     for(let item of sparks){
       c.globalAlpha=Math.min(1,item.time*5);
       A.at(c,item.x,item.y,item.spin,item.r/9,()=>A.sparkle(c,0,0,1,item.col,'#83634080'));
@@ -349,7 +357,7 @@
         art(d,g=>i===0?A.paw(g,0):i===1?A.at(g,0,0,0,2,()=>A.puck(g)):A.cat(g,0));
         node('span',d,'',t(k));
       });
-      details(t('keys'));btn('resume',dismiss,'go');
+      details(t('sliceTip'));details(t('keys'));btn('resume',dismiss,'go');
     }else if(screen==='pause'){
       heading.textContent=t('pause');
       art(panel,g=>mode==='cup'?A.cup(g):A.cat(g,0,1));

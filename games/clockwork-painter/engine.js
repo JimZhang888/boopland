@@ -137,8 +137,46 @@
     if(!issue&&drawn.size<board.target.size)issue='short';
     return {frames,issue,ok:!issue};
   }
+  const inventory=code=>[...code].sort().join('');
+  function reorder(level,index) {
+    // Introduce the puzzle with rotations, then mix the strip. Try several
+    // arrangements so later pages cannot all be solved by the same shift.
+    const text=level.solution;
+    let seed=text,initial=level.repeats;
+    if(index>=chapterSize){
+      let state=index+1, best=0;
+      for(let pass=0;pass<6;pass++){
+        const strip=[...text];
+        for(let i=strip.length-1;i>0;i--){
+          state=(Math.imul(state,1664525)+1013904223)>>>0;
+          const j=Math.floor(state/4294967296*(i+1));
+          [strip[i],strip[j]]=[strip[j],strip[i]];
+        }
+        const distance=strip.filter((c,i)=>c!==text[i]).length;
+        if(distance>best && !run(level,strip.join(''),initial).ok){
+          seed=strip.join('');best=distance;
+        }
+      }
+    }
+    if(seed===text)for(let i=0;i<text.length-1;i++){
+      const at=1+(index+i)%(text.length-1);
+      seed=text.slice(at)+text.slice(0,at);
+      if(!run(level,seed,initial).ok)break;
+    }
+    // A cyclic star turn can also work at the front. Make the loop count
+    // part of the puzzle in that case.
+    if(run(level,seed,initial).ok)initial=1;
+    return {...level,seed,initial,limit:text.length,inventory:inventory(text)};
+  }
+  function swapSlots(text,a,b) {
+    if(!Number.isInteger(a)||!Number.isInteger(b)||!text[a]||!text[b])return text;
+    const strip=[...text];
+    [strip[a],strip[b]]=[strip[b],strip[a]];
+    return strip.join('');
+  }
   function valid(level,code,n){
     return typeof code==='string'&&code.length<=level.limit&&[...code].every(c=>level.tools.includes(c))
+      &&(!level.inventory||level.inventory===inventory(code))
       &&Number.isInteger(n)&&n>=1&&n<=9;
   }
   function run(level,code,n){
@@ -151,6 +189,7 @@
     for(let m=1;m<=9;m++){
       if(m!==n&&run(level,code,m).ok)return {rounds:true,n:m};
     }
+    if(level.inventory)return null;
     const slots=[];
     for(let i=0;i<code.length;i++){
       for(const k of level.tools){
@@ -161,7 +200,7 @@
     }
     return slots.length===1?{pos:slots[0]}:null;
   }
-  const api={levels,run,valid,repair,chapterSize,sheet};
+  const api={levels,run,valid,repair,chapterSize,sheet,reorder,swapSlots};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.ClockworkBook=api;
 })(globalThis);

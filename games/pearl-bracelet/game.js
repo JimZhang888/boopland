@@ -169,6 +169,28 @@
     const toShell=p=>({x:Math.round(p.x),y:Math.round((p.y-originY)/.91)});
     wipe(toShell(a),toShell(b));
   }
+  // During collection order is chronological for undo. On the open loop and
+  // in the jewelry box it is physical, so older drafts and works keep their shape.
+  const pairSlot=i=>i%2?count-1-(i>>1):i>>1;
+  function folded(order){
+    const line=[];
+    order.forEach((bead,i)=>{line[pairSlot(i)]=bead;});
+    return line;
+  }
+  const unfolded=order=>order.map((_,i)=>order[pairSlot(i)]);
+  function exchange(order,a,b,pairs){
+    const other=count-1-a;
+    [order[a],order[b]]=[order[b],order[a]];
+    if(pairs&&other!==b)[order[other],order[count-1-b]]=[order[count-1-b],order[other]];
+  }
+  function togglePair(){
+    if(phase()!==2)return;
+    s.pair=!s.pair;
+    if(!reduced.matches)s.order.forEach((bead,i)=>{
+      flights.set(bead,{src:slot(s.pair?i:pairSlot(i),0),start:performance.now()});
+    });
+    tap();save();sync();
+  }
   function collect(a,b) {
     const hits=[];
     for(let i=0;i<count;i++){
@@ -184,7 +206,7 @@
       if(!reduced.matches) flights.set(i,{src,start:performance.now()});
     }
     if(!hits.length) return;
-    if(s.order.length===count) {s.phase=3; sync()}
+    if(s.order.length===count) {if(s.pair)s.order=folded(s.order);s.phase=3;sync()}
     else {setLabel(); $('undo').disabled=false}
     save(); wake();
   }
@@ -196,7 +218,10 @@
   }
   function unthread(){
     if(phase()===4) {s.order=[]; s.phase=2; angle=spin=0; lift=1; curl=closed=0}
-    else if(s.order.length) {flights.delete(s.order.pop()); s.phase=2}
+    else if(s.order.length) {
+      if(s.phase===3&&s.pair)s.order=unfolded(s.order);
+      flights.delete(s.order.pop());s.phase=2;
+    }
     focus=-1; hover=-1; tap(620); save(); sync();
   }
   function finish() {
@@ -221,6 +246,8 @@
   }
   function progressHint(){
     if(phase()===2&&s.order.length===count-1) return t('last');
+    if(s.pair&&phase()===2)return t('weaving');
+    if(s.pair&&phase()===3)return t('pairSwap');
     return t('hint'+phase());
   }
   function setLabel() {
@@ -280,7 +307,9 @@
     setLabel(); choices(); audioLabel();
     action('undo',[null,null,'undo','undo','redo','box'][p],p===5?openAlbum:unthread);
     $('undo').disabled=p===2&&!s.order.length;
-    action('ok',[null,null,null,'clasp','again','resume'][p],p===3?finish:p===4?again:()=>{
+    if(p===2)$('ok').setAttribute('aria-pressed',String(!!s.pair));
+    else $('ok').removeAttribute('aria-pressed');
+    action('ok',[null,null,'weave','clasp','again','resume'][p],p===2?togglePair:p===3?finish:p===4?again:()=>{
       view=null; resetArt(); sync();
     });
     if(album.open) showWorks();
@@ -356,9 +385,15 @@
       const p=knot(i/count,k,lock,rotation);
       A.gold(c,p.x,p.y,mix(4.2,8.6,k));
     }
+    const weaving=!thumb&&!view&&s.phase===2&&s.pair;
+    if(weaving){
+      const target=slot(pairSlot(s.order.length),k);
+      A.oval(c,target.x,target.y,18,18,'#fff8e0','#287e71',2.8);
+      A.glint(c,target.x,target.y,10);
+    }
     const drawBead=i=>{
       const token=work.pearls[i];
-      const p=slot(i,k,lock,rotation);
+      const p=slot(weaving?pairSlot(i):i,k,lock,rotation);
       let x=p.x,y=p.y,r=mix(16,34.5,k)*(token>=10?1.055:1);
       if(!thumb&&!view) {
         const fl=flights.get(s.order[i]);
@@ -369,7 +404,7 @@
           if(t===1) flights.delete(s.order[i]);
         }
         if(render&&pointer?.bead===i&&pointer.moved) {x=pointer.last.x; y=pointer.last.y; r+=4}
-        if(render&&(hover===i||focus===i)) A.oval(c,x,y,r+4,r+4,null,'#3d7f72',2.6);
+        if(render&&(hover===i||focus===i||s.pair&&pointer?.moved&&count-1-i===hover)) A.oval(c,x,y,r+4,r+4,null,'#3d7f72',2.6);
       }
       A.pearl(c,token,x,y,r);
     };
@@ -475,9 +510,12 @@
     }
     return -1;
   }
-  function swap(a,b) {
+  function swap(a,b,pairs=false) {
     if(a<0||b<0||a===b)return;
-    [s.order[a],s.order[b]]=[s.order[b],s.order[a]];
+    exchange(s.order,a,b,pairs);
+    if(pairs&&count-1-a!==b){
+      const mate=slot(count-1-b);burst(mate.x,mate.y,6);
+    }
     const p=slot(b);
     burst(p.x,p.y,7); clink(s.pearls[s.order[b]]); save();
   }
@@ -537,7 +575,7 @@
         if(grip.phase===3){
           if(grip.clasp&&!grip.moved)finish();
           else if(grip.bead>=0){
-            if(grip.moved) {swap(grip.bead,hover); focus=-1}
+            if(grip.moved) {swap(grip.bead,hover,s.pair); focus=-1}
             else if(focus>=0){swap(focus,grip.bead); focus=-1}
             else {focus=grip.bead; tap(790)}
           }

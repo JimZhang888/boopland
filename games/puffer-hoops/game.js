@@ -52,7 +52,14 @@
     if(p.phase==='ready')return p.tick===0;
     return p.phase==='miss'?p.tick===route[p.passed].tick:p.tick<route[p.passed].tick;
   }
-  if(valid(initial.s)) s=initial.s;
+  function cleanTrail(p) {
+    for (const k of ['trace','echo']) {
+      if (!Array.isArray(p[k]) || p[k].length>50 || !p[k].every(r=>r && Number.isFinite(r.tick) &&
+        Number.isFinite(r.y) && r.y>=Tide.roof && r.y<=Tide.bed)) p[k]=[];
+    }
+    return p;
+  }
+  if(valid(initial.s)) s=cleanTrail(initial.s);
   function save() {
     const failed=noStorage;
     const state={index,slow:activeSlow,practiced,s};
@@ -100,16 +107,18 @@
     progress();
     $('slow').setAttribute('aria-pressed',String(activeSlow));
     $('hold').classList.toggle('retry',s.phase==='miss');
-    text($('special'),s.phase==='miss'?t('retry'):'');
-    $('hold').setAttribute('aria-label',t(s.phase==='miss'?'retry':'controls'));
-    $('sea').setAttribute('aria-label',t(s.phase==='miss'?'retry':'controls'));
+    const again=activeSlow&&Tide.canLoop(s,route)?'againHoop':'retry';
+    text($('special'),s.phase==='miss'?t(again):'');
+    $('hold').setAttribute('aria-label',t(s.phase==='miss'?again:'controls'));
+    $('sea').setAttribute('aria-label',t(s.phase==='miss'?again:'controls'));
     const note=window.BooplandFeed?.saveNote||(noStorage?t('volatile'):'');
     let tip='';
     if(s.phase==='ready') tip=note||t('tip');
     if(racing&&s.phase==='ready')tip=note||t(activeSlow?'practice':'target');
     if(s.phase==='swim'&&s.ghost) tip=t('ghost');
-    if(s.phase==='miss') tip=t('retry');
-    if(activeSlow&&s.phase==='swim'&&!s.ghost)tip=t('practice')+'  ×0.65';
+    if(s.phase==='miss') tip=t(again);
+    if(s.phase==='swim'&&s.echo?.length) tip=t('trace');
+    if(activeSlow&&s.phase==='swim'&&!s.ghost&&!s.echo?.length)tip=t('practice')+'  ×0.65';
     text($('info'),tip);
     redraw();
   }
@@ -158,7 +167,7 @@
     index=n; route=(racing?tides:charts)[index]; s=Tide.start(); practiced=activeSlow;
     const stored=racing?race:main;
     if(resume&&index===stored.index&&valid(stored.s)){
-      s=stored.s;
+      s=cleanTrail(stored.s);
       practiced=activeSlow||stored.practiced;
     }
     burst=null; acc=0;
@@ -180,7 +189,7 @@
     }
     clearFocus();
     if(s.phase==='miss') {
-      Tide.retry(s,route);
+      Tide.retry(s,route,activeSlow);
       last=performance.now();
       burst=null;
       acc=0;
@@ -206,7 +215,7 @@
     const result=Tide.step(s,route,!!source);
     if(s.ghost && s.tick>s.ghost.tick+30 && s.phase==='swim') {
       s.ghost=null;
-      text($('info'),activeSlow?t('practice')+'  ×0.65':'');
+      text($('info'),s.echo?.length?t('trace'):activeSlow?t('practice')+'  ×0.65':'');
     }
     if(!result)return;
     if(result==='miss') {
@@ -293,7 +302,7 @@
     }else if(name==='help'){
       details.append(Sea.picture(false));
       if(racing)note(t('raceTip'));
-      for(const k of ['how','aim','score','keys'])details.append(element('p','',t(k)));
+      for(const k of ['how','aim','loopRule','score','keys'])details.append(element('p','',t(k)));
       add('close',closePanel);
     }else if(name==='pause'){
       note(summary);
@@ -352,6 +361,7 @@
     if(s.phase==='swim')openPanel('pause');
     toggleSlow();
     if(panel)openPanel('pause');
+    else if(!manualFocus)clearFocus();
   };
   for(const el of [$('field'),$('hold')]){
     el.addEventListener('pointerdown',e=>{

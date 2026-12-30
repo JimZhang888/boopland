@@ -1,5 +1,11 @@
 BooplandI18n.register("pearl-loop", {
   "zh-CN": {
+    "cutOff": "两端都锁住了，换颗试试。",
+    "challenge": "线头接力",
+    "trialHow": "第一颗任选。连消停止后，只能抽缺口两端带绿圈的珠子。小珠是背面，两端先翻面再配对。点一次预览，绿圈会移到下一对线头。",
+    "endStart": "先点一颗预览，再点确认。",
+    "endNow": "这次只抽带绿圈的线头。",
+    "endNext": "绿圈是下一手可抽的珠。",
     "help": "玩法",
     "close": "关闭",
     "again": "重来",
@@ -79,6 +85,12 @@ BooplandI18n.register("pearl-loop", {
     "makeHow": "点大珠换色，点小圈换背面，点下方菱形上锁或解锁。"
   },
   "en": {
+    "cutOff": "Both ends lock. Try another bead.",
+    "challenge": "Loose ends",
+    "trialHow": "Start anywhere. After each cascade, pick only a green-ringed end. Beads with small backs flip before matching. Tap once to see the next ends.",
+    "endStart": "Tap any free bead twice to pull.",
+    "endNow": "Pick a green-ringed end.",
+    "endNext": "Green rings show the next moves.",
     "help": "How to play",
     "close": "Close",
     "again": "Retry",
@@ -158,6 +170,12 @@ BooplandI18n.register("pearl-loop", {
     "makeHow": "Tap a bead for color, its small circle for the back and its diamond for the lock."
   },
   "ja": {
+    "cutOff": "両端がロック。別の珠を試そう。",
+    "challenge": "糸の端",
+    "trialHow": "最初の一粒は自由。連鎖の後は緑の輪がついた糸の端だけ取れます。小玉は裏の色で、照合前に反転。タップで次の端を確認。",
+    "endStart": "最初の一粒を2回タップ。",
+    "endNow": "緑の輪の端を選ぼう。",
+    "endNext": "次に取れる珠に緑の輪。",
     "help": "遊び方",
     "close": "閉じる",
     "again": "やり直す",
@@ -237,6 +255,12 @@ BooplandI18n.register("pearl-loop", {
     "makeHow": "大玉で表色、小円で裏色、ひし形で鍵を切替。"
   },
   "ko": {
+    "cutOff": "양 끝이 잠겨요. 다른 구슬을 고르세요.",
+    "challenge": "실 끝",
+    "trialHow": "처음엔 아무 구슬이나 고르세요. 연쇄 후 초록 테가 있는 양 끝만 뽑을 수 있어요. 작은 구슬은 뒷면이며 짝을 맞추기 전에 뒤집힙니다. 한 번 눌러 다음 끝을 확인하세요.",
+    "endStart": "첫 구슬을 두 번 눌러요.",
+    "endNow": "초록 테가 있는 끝을 골라요.",
+    "endNext": "초록 테는 다음 차례예요.",
     "help": "게임 방법",
     "close": "닫기",
     "again": "다시",
@@ -316,6 +340,12 @@ BooplandI18n.register("pearl-loop", {
     "makeHow": "큰 구슬은 앞면, 작은 원은 뒷면, 마름모는 잠금이에요."
   },
   "fr": {
+    "cutOff": "Bouts bloqués. Essayez une autre perle.",
+    "challenge": "Deux bouts",
+    "trialHow": "Commencez où vous voulez. Après chaque cascade, choisissez un bout cerclé de vert. Les perles à deux faces se retournent avant la comparaison. Touchez pour voir les prochains bouts.",
+    "endStart": "Touchez une perle libre deux fois.",
+    "endNow": "Choisissez un bout cerclé de vert.",
+    "endNext": "En vert, les prochains choix.",
     "help": "Règles",
     "close": "Fermer",
     "again": "Rejouer",
@@ -395,6 +425,12 @@ BooplandI18n.register("pearl-loop", {
     "makeHow": "Grande perle pour la face, petit rond pour le dos, losange pour le verrou."
   },
   "de": {
+    "cutOff": "Beide Enden zu. Andere Perle wählen.",
+    "challenge": "Fadenenden",
+    "trialHow": "Starte beliebig. Nach der Kette kannst du nur grün umrandete Enden ziehen. Kleine Perlen zeigen die Rückseite. Vor dem Vergleich wenden sie sich. Tippe für die Vorschau.",
+    "endStart": "Freie Perle zweimal antippen.",
+    "endNow": "Ein grünes Ende wählen.",
+    "endNext": "Grün zeigt die nächsten Züge.",
     "help": "Anleitung",
     "close": "Schließen",
     "again": "Neustart",
@@ -474,6 +510,12 @@ BooplandI18n.register("pearl-loop", {
     "makeHow": "Groß für Farbe, Kreis für Rückseite, Raute für Schloss."
   },
   "es": {
+    "cutOff": "Extremos cerrados. Prueba otra perla.",
+    "challenge": "Dos cabos",
+    "trialHow": "Empieza donde quieras. Tras cada cadena, elige un extremo marcado en verde. Las perlas dobles se giran antes de comparar. Toca para ver los próximos extremos.",
+    "endStart": "Toca dos veces una perla libre.",
+    "endNow": "Elige un extremo con aro verde.",
+    "endNext": "En verde, las próximas jugadas.",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "again": "Reiniciar",
@@ -553,6 +595,12 @@ BooplandI18n.register("pearl-loop", {
     "makeHow": "Grande para color, círculo para dorso, rombo para bloqueo."
   },
   "pt-BR": {
+    "cutOff": "Pontas presas. Tente outra pérola.",
+    "challenge": "Duas pontas",
+    "trialHow": "Comece onde quiser. Após cada sequência, escolha uma ponta com aro verde. Pérolas duplas viram antes da comparação. Toque para ver as próximas pontas.",
+    "endStart": "Toque duas vezes numa pérola livre.",
+    "endNow": "Escolha uma ponta de aro verde.",
+    "endNext": "Em verde, as próximas opções.",
     "help": "Como jogar",
     "close": "Fechar",
     "again": "Reiniciar",
@@ -632,6 +680,12 @@ BooplandI18n.register("pearl-loop", {
     "makeHow": "Grande para cor, círculo para verso, losango para travar."
   },
   "vi": {
+    "cutOff": "Hai đầu bị khóa. Thử viên khác.",
+    "challenge": "Đầu dây",
+    "trialHow": "Chọn viên đầu tùy ý. Sau chuỗi ghép chỉ rút được hạt đầu dây có viền xanh. Hạt kép lật trước khi so màu. Chạm để xem hai đầu tiếp theo.",
+    "endStart": "Chạm hai lần vào hạt tự do.",
+    "endNow": "Chọn đầu dây có viền xanh.",
+    "endNext": "Viền xanh chỉ lượt sau.",
     "help": "Cách chơi",
     "close": "Đóng",
     "again": "Chơi lại",
@@ -711,6 +765,12 @@ BooplandI18n.register("pearl-loop", {
     "makeHow": "Chạm hạt lớn để đổi màu, vòng nhỏ để đổi mặt sau và hình thoi bên dưới để khóa hoặc mở khóa."
   },
   "tr": {
+    "cutOff": "İki uç da kilitli. Başkasını seç.",
+    "challenge": "İki uç",
+    "trialHow": "İlk boncuğu serbestçe seç. Zincir bitince yalnızca yeşil halkalı uçlar çekilebilir. Çift yüzlüler eşleşmeden önce döner. Sonraki uçları görmek için dokun.",
+    "endStart": "Bir serbest boncuğa iki kez dokun.",
+    "endNow": "Yeşil halkalı bir uç seç.",
+    "endNext": "Yeşil, sonraki hamleleri gösterir.",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "again": "Baştan",
@@ -790,6 +850,12 @@ BooplandI18n.register("pearl-loop", {
     "makeHow": "Ön renk için boncuğa, arka renk için küçük daireye dokun. Kilidi alttaki baklava dilimiyle açıp kapat."
   },
   "id": {
+    "cutOff": "Ujung terkunci. Coba manik lain.",
+    "challenge": "Ujung tali",
+    "trialHow": "Mulai dari mana saja. Setelah rangkaian, pilih hanya ujung berlingkar hijau. Manik ganda berbalik sebelum dipasangkan. Ketuk untuk melihat ujung berikutnya.",
+    "endStart": "Ketuk dua kali manik bebas.",
+    "endNow": "Pilih ujung berlingkar hijau.",
+    "endNext": "Hijau menandai langkah berikutnya.",
     "help": "Cara bermain",
     "close": "Tutup",
     "again": "Ulang",
@@ -869,6 +935,12 @@ BooplandI18n.register("pearl-loop", {
     "makeHow": "Ketuk manik besar untuk mengubah warna depan dan lingkaran kecil untuk bagian belakang. Ketuk belah ketupat di bawah untuk mengunci atau membuka."
   },
   "zh-TW": {
+    "cutOff": "兩端都鎖住了，換顆試試。",
+    "challenge": "線頭接力",
+    "trialHow": "第一顆任選。連消停止後，只能抽缺口兩端帶綠圈的珠子。小珠是背面，兩端先翻面再配對。點一下預覽下一對線頭。",
+    "endStart": "先點一顆預覽，再點確認。",
+    "endNow": "這次只抽帶綠圈的線頭。",
+    "endNext": "綠圈是下一手可抽的珠。",
     "help": "玩法",
     "close": "關閉",
     "again": "重來",
@@ -948,6 +1020,12 @@ BooplandI18n.register("pearl-loop", {
     "makeHow": "點大珠換色，點小圈換背面，點下方菱形上鎖或解鎖。"
   },
   "ru": {
+    "cutOff": "Оба конца заперты. Попробуйте другую.",
+    "challenge": "Концы нити",
+    "trialHow": "Начните с любой бусины. После цепочки берите только крайние бусины с зелёным ободком. Двойные переворачиваются перед сравнением. Нажмите для просмотра новых концов.",
+    "endStart": "Дважды нажмите на бусину без замка.",
+    "endNow": "Выберите конец с зелёным ободком.",
+    "endNext": "Зелёным показаны следующие ходы.",
     "help": "Как играть",
     "close": "Закрыть",
     "again": "Заново",
@@ -1027,6 +1105,12 @@ BooplandI18n.register("pearl-loop", {
     "makeHow": "Коснись бусины, чтобы сменить цвет, или кружка, чтобы сменить цвет оборота. Ромб внизу ставит или снимает замок."
   },
   "it": {
+    "cutOff": "Capi bloccati. Prova un’altra perla.",
+    "challenge": "Due capi",
+    "trialHow": "Inizia dove vuoi. Dopo ogni cascata, scegli solo un capo cerchiato in verde. Le perle doppie si girano prima del confronto. Tocca per vedere i prossimi capi.",
+    "endStart": "Tocca due volte una perla libera.",
+    "endNow": "Scegli un capo col cerchio verde.",
+    "endNext": "In verde le prossime mosse.",
     "help": "Come si gioca",
     "close": "Chiudi",
     "again": "Riavvia",

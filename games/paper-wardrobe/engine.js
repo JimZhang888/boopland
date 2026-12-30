@@ -330,6 +330,19 @@
     {dress:'linenDress',shoes:'sandals',hair:'chestnutWaves',hat:'strawHat',background:'meadow',prop:'daisies'}
   ];
   function inspiration(index,skin=0){const look={...defaultOutfit,coat:null,socks:null,hat:null,neck:null,bag:null,prop:null,...inspirations[index%inspirations.length],skin};if(look.dress){look.top=null;look.bottom=null;}return look;}
+  function mixSources(state) {
+    return state.album.map(item => cleanOutfit(item.outfit, state))
+      .concat(inspirations.map((_, i) => cleanOutfit(inspiration(i, state.outfit.skin), state)));
+  }
+  function mixPiece(state, outfit, id) {
+    const item = byId[id];
+    if (!item || !slots.includes(item.slot) || item.category === 'scene') return null;
+    if (state.mode === 'series') {
+      const top = seriesPlan(state.series.day).top;
+      if (item.slot === 'dress' || (item.slot === 'top' && id !== top)) return null;
+    }
+    return equip(outfit, id, state);
+  }
   function saveLook(state, replaceIndex = null) {
     if (state.album.some(look => Object.keys(defaultOutfit).every(slot => look.outfit[slot] === state.outfit[slot]))) return 'duplicateLook';
     if (replaceIndex === null && state.album.length >= 24) return 'albumFull';
@@ -373,5 +386,5 @@
     const best=Number.isInteger(raw?.best)&&raw.best>=0&&raw.best<=300?raw.best:0;
     return {ids,started,looks,best};
   }
-  window.PaperWardrobe = {tripTasks,travelItems,canPack,tripLook,suitcase,items,byId,tasks,categories,slots,defaultOutfit,freshState,sanitize,cleanOutfit,equip,evaluate,complete,unlocked,inspiration,saveLook,localDay,seriesPlan,seriesResult,completeSeries,suggest,cycleChecks};
+  window.PaperWardrobe = {mixSources,mixPiece,tripTasks,travelItems,canPack,tripLook,suitcase,items,byId,tasks,categories,slots,defaultOutfit,freshState,sanitize,cleanOutfit,equip,evaluate,complete,unlocked,inspiration,saveLook,localDay,seriesPlan,seriesResult,completeSeries,suggest,cycleChecks};
 })();

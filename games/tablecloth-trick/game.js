@@ -8,6 +8,7 @@
   const modal=document.querySelector('dialog');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const key='boopland:tablecloth-trick:1';
+  let grip=null;
   let s, mode='ready', drag, checkpoint, history=[], mark=0, replay=0, playing=false;
   let scale,cx,cy,dpr,last=0,carry=0,ambient=0,painted=0,hold=0;
   const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({ scores: { best: 'max' } });
@@ -25,7 +26,7 @@
       left:round.left, pulls:round.pulls, hits:round.hits, x:round.x,y:round.y,a:round.a,
       dishes:round.dishes.map(({x,y,drift,peak,spin,fall})=>[x,y,drift,peak,spin,fall])
     }:null;
-    try { tabSave.setItem(key,JSON.stringify({id:s.id,best,pending})) } catch {}
+    try { tabSave.setItem(key,JSON.stringify({id:s.id,best,pending,...(grip?{grip}:{})})) } catch {}
   }
   function restore() {
     const id=window.BooplandFeed?.pick(count) ?? (Number.isInteger(data.id)&&data.id>=0&&data.id<count?data.id:0);
@@ -97,7 +98,7 @@
       const jam=s.dishes.find(p=>p.k==='jam');
       const target=jam?.fall?(has('cat')?'savedJar':has('cake')?'tier':'keep'):jam?(has('cat')?'both':'prank'):
         has('cat')?'sleep':has('cake')?'tier':'keep';
-      status.textContent=t(idle?(s.x||s.y?'partial':'gesture'):'moving');
+      status.textContent=t(idle?(grip?'paired':s.x||s.y?'partial':'gesture'):'moving');
       goal.textContent=t(target)+(T.layers[s.id]>1?' · '+t('more',{n:s.left}):'');
     }
     if(modal.open) {
@@ -106,7 +107,7 @@
     }
   }
   function reset(id=s.id) {
-    drag=null; checkpoint=null; history=[]; s=T.create(id); mode='ready';
+    grip=null;drag=null; checkpoint=null; history=[]; s=T.create(id); mode='ready';
     carry=0; playing=false; refresh(); save(); draw();
   }
   function draw() {
@@ -117,7 +118,7 @@
     const frame=mode==='watch'?history[Math.floor(replay)]:s;
     const idle=mode==='ready'&&!drag;
     art.draw(ctx,frame,frame.time+(idle&&!reduced.matches?ambient:0),
-      idle && !s.pulls && !best[0] && s.id===0);
+      idle && !grip && !s.pulls && !best[0] && s.id===0,idle?grip:null);
     if((frame.x||frame.y)&&(!frame.clear||frame.fade<.16)) {
       ctx.save();ctx.setTransform(1,0,0,1,0,0);
       ctx.globalCompositeOperation='destination-out';
@@ -167,7 +168,7 @@
     checkpoint=snapshot(); mark=history.length;
     s.time+=ambient;ambient=0;
     drag={id:e.pointerId,x,y,at:e.timeStamp,move:e.timeStamp,debt:0,recent:[]};
-    T.start(s,x,y); record(); draw();wake();
+    T.start(s,x,y,grip); record(); draw();wake();
   });
   // Resample event intervals on the physics clock. A stationary release
   // retains the last flick only briefly. Waiting on the cloth stops it.
@@ -197,7 +198,13 @@
     if(e.pointerId!==drag?.id) return;
     const [x,y]=pos(e);
     if(Math.hypot(x-drag.x,y-drag.y)>.25) segment(x,y,e.timeStamp,true);
-    if(s.path<5) {cancel();return}
+    if(s.path<5) {
+      cancel();
+      if(!T.grab(s,x,y))return;
+      grip=grip&&Math.hypot(grip.x-x,grip.y-y)<33?null:{x,y};
+      refresh();save();draw();return;
+    }
+    grip=null;
     const delay=e.timeStamp-drag.move;
     if(delay>55) segment(x,y,e.timeStamp,true);
     if(!s.clear) {
@@ -286,5 +293,9 @@
   window.addEventListener('pagehide',()=>{ interrupt(); save() });
   window.addEventListener('pageshow',()=>{last=0;resize()});
   new ResizeObserver(resize).observe(canvas);
-  s=restore(); refresh(); resize();
+  s=restore();
+  const saved=data.grip;
+  if(saved&&[saved.x,saved.y].every(Number.isFinite)&&T.grab(s,saved.x,saved.y))
+    grip={x:saved.x,y:saved.y};
+  refresh(); resize();
 })();

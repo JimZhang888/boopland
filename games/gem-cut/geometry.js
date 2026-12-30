@@ -175,7 +175,22 @@
       stars:state.stars.filter(p=>dot(n,p)+starRadius<=d+EPS)};
     return {...next,...status(level,next)};
   }
-  const api={add,sub,mul,dot,cross,norm,unit,lerp,clamp,mean,basis,I,transform,transpose,product,rotate,toward,blade,onScreen,
+  // A radial pass uses the viewer's axis as its arbor. Each part is a real
+  // slice, so material, flaws, stars, the cut budget and undo stay per cut.
+  function radial(level,state,pose,d,copies) {
+    if(!Number.isInteger(copies)||copies<1||copies>8||state.count+copies>level.limit)return [];
+    const parts=[];
+    for(let i=0;i<copies;i++){
+      if(state.failure||(!level.free&&state.ready))return [];
+      const view=i?product(rotate([0,0,1],i*2*Math.PI/copies),pose):pose;
+      const next=slice(level,state,onScreen(view,blade),d);
+      if(!next)return [];
+      parts.push({pose:view,depth:d,state:next});
+      state=next;
+    }
+    return parts;
+  }
+  const api={radial,add,sub,mul,dot,cross,norm,unit,lerp,clamp,mean,basis,I,transform,transpose,product,rotate,toward,blade,onScreen,
     area,volume,extent,clip,rough,fracture,trim,starRadius,tolerance,start,slice};
   if(typeof module==='object' && module.exports) module.exports=api;
   else root.GemMath=api;

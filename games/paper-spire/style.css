@@ -371,3 +371,24 @@ body:has([data-kind="welcome"]) :where(.brand, .topbar button, #stage, .statusba
   .brand { gap:7px; align-items:center; }
   .brand strong { font-size:clamp(15px,2.9vw,19px); line-height:1.1; white-space:normal; text-wrap:balance; }
 }
+.hand-caption > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hand-caption .fold-turn {
+  flex: none; min-height: 0; height: 27px; padding: 1px 10px; font-size: 12px;
+  display: inline-flex; align-items: center; gap: 3px; line-height: 1; color: #65461a;
+  background: #fff3cd; border: 1px solid #c29e63; box-shadow: none;
+}
+.fold-turn svg { height: 16px; width: 16px; }
+.fold-choice { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.fold-choice p { max-width: 26em; }
+.fold-choice .card { width: 145px; }
+@media (max-height:430px) {
+  .hand-caption .fold-turn { height: 21px; padding-inline: 6px; font-size: 11px; }
+}
+/* Reserve the touch row before selection so the hand stays under the finger. */
+@media (pointer:coarse) and (min-height:540px) {
+  .hand-caption, .hand-caption .fold-turn { min-height:44px }
+}
+@media (pointer:coarse) and (max-height:430px) {
+  .hand-area { grid-template-rows:clamp(30px,100dvh - 286px,44px) minmax(0,1fr) }
+  .hand-caption .fold-turn { height:100% }
+}

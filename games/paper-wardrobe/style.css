@@ -461,3 +461,34 @@ dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(sa
   #beauty { inset:5px auto auto 52px; }
 }
 @media(max-height:365px){#outfit-caption:is(:lang(ru),:lang(tr),:lang(fr),:lang(de)){padding-inline:0;font-size:12px}#outfit-caption:is(:lang(fr),:lang(de),:lang(tr)){font-family:Arial,sans-serif;font-weight:500}}
+
+.mix-start{width:100%;margin-bottom:12px;background:var(--leaf);border:1px dashed var(--green);font-weight:600}
+.mix-start svg,.mix-nav svg{width:24px;height:24px}
+dialog[data-kind=mix]{width:min(640px,96vw)}
+dialog[data-kind=mix] #dialog-content{padding:10px}
+.mix-layout,.mix-studio{display:grid;gap:10px;min-width:0}
+.mix-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center}
+.mix-photos>div>svg{display:block;width:100%;height:auto;max-height:41dvh;cursor:pointer}
+.mix-photos b{display:block;font-size:14px;overflow-wrap:anywhere;padding-top:4px;color:var(--green)}
+.mix-studio{align-content:center;text-align:center}
+.mix-nav,.mix-tools{display:flex;align-items:center;gap:6px}
+.mix-nav span{flex:1;font-size:14px;overflow-wrap:anywhere}
+.mix-nav button{width:42px;padding:3px;flex:none;background:var(--leaf)}
+.mix-tools button{flex:1;border:1px solid var(--edge)}
+.mix-tools .primary{flex:2}
+.mix-pieces{display:grid;grid-template-columns:repeat(auto-fit,minmax(50px,1fr));gap:5px}
+.mix-pieces button{padding:2px;border-color:var(--edge);background:var(--linen)}
+.mix-pieces button[aria-pressed=true]{border:2px solid var(--green);padding:1px;background:var(--leaf)}
+.mix-pieces .thumb{width:100%;height:clamp(38px,7dvh,62px)}
+@media (orientation:landscape) and (max-height:620px){
+  dialog[data-kind=mix]{width:min(890px,96vw)}
+  dialog[data-kind=mix] #dialog-content{padding:6px}
+  .mix-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;align-items:start}
+  .mix-photos{position:sticky;top:0;gap:4px}
+  .mix-photos>div>svg{max-height:51dvh}
+  .mix-photos b,.mix-nav span,.mix-tools button{font-size:12px}
+  .mix-pieces{grid-template-columns:repeat(auto-fit,minmax(38px,1fr));gap:3px}
+  .mix-studio{gap:5px}
+  .mix-nav button{width:33px}
+  .mix-tools button,.mix-nav button{min-height:36px}
+}

@@ -472,6 +472,12 @@ const Atelier=(()=>{
             c.setLineDash([6,4]);
             top(0,0,20+(p?.h??b.high[i])*56,91,91,15,null,i===error?'#bc4330':i===focus?'#336697':jade,2.8);c.setLineDash([]);
           }
+          if(p&&!p.f&&b.gears&&!trial){
+            const [x,y]=pos(-28,-25,39+p.h*56);
+            oval(x,y,18,18,'#216461','#fff6da',2.6);
+            c.fillStyle='#fffbdf';c.font='bold 24px sans-serif';c.textAlign='center';
+            c.fillText('ABCDE'[b.gears.indexOf(i)],x,y+8);
+          }
           if(p&&!p.f&&!b.free&&!trial&&!ghost){
             const q=pos(-34,-34,5+p.h*56);
             oval(...q,9,9,jade,'#fff3d3',1);

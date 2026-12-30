@@ -1,5 +1,9 @@
 BooplandI18n.register('clockmakers-bench', {
   "zh-CN": {
+    "shift": "双档",
+    "shiftRule": "两档都要试转。橙线标出两档不同的轴位，不能超过 ⇄ 限额。",
+    "overLimit": "两档都准了，再减少几处不同轴位。",
+    "shiftGuide": "分别装好并试转 α 和 β，完成两种目标。点顶部 ⇄ 换档，首次会复制当前装配。橙线标出不同的轴，虚线框是另一档的零件。两档间更换的轴数不能超过 ⇄ 右侧限额。练习不记星，不存档。",
     "title": "机械钟表铺",
     "orders": "维修单",
     "bench": "工作台",
@@ -117,6 +121,10 @@ BooplandI18n.register('clockmakers-bench', {
     "crank": "点钥匙上弦，主动轮每次转 ¼ 圈，可接着试转。"
   },
   "en": {
+    "shift": "Two gears",
+    "shiftRule": "Test both settings. Shafts marked in amber differ and count toward ⇄.",
+    "overLimit": "Both work. Match more shafts.",
+    "shiftGuide": "Build and test α and β for their own targets. Switch with ⇄ at the top. The first switch copies your build. Amber lines mark different shafts. Dashes show the other setting’s part. Keep differences within the ⇄ limit. No stars or saves.",
     "title": "Clockmaker’s Bench",
     "orders": "Repair orders",
     "bench": "Workbench",
@@ -234,6 +242,10 @@ BooplandI18n.register('clockmakers-bench', {
     "crank": "Tap the key to wind the driver by ¼ turn. Resume to finish the test."
   },
   "ja": {
+    "shift": "二段切替",
+    "shiftRule": "両方を試運転。橙線の軸の数を⇄の上限以内に。",
+    "overLimit": "両方正解。違う軸を減らそう。",
+    "shiftGuide": "αとβをそれぞれの目標に合わせ試運転。上の⇄で切替、初回は今の部品をコピー。橙線は違う軸、点線は反対側の部品。違う軸は⇄の上限以内に。星・保存なし。",
     "title": "からくり時計店",
     "orders": "修理伝票",
     "bench": "作業台",
@@ -351,6 +363,10 @@ BooplandI18n.register('clockmakers-bench', {
     "crank": "鍵を押すと駆動輪が¼回転。再開で最後まで回せます。"
   },
   "ko": {
+    "shift": "두 단",
+    "shiftRule": "두 단 모두 시험하세요. 다른 축은 주황색이며 ⇄ 한도 내여야 해요.",
+    "overLimit": "둘 다 맞아요. 다른 축을 줄여요.",
+    "shiftGuide": "α와 β를 각 목표에 맞추고 둘 다 시험하세요. 위 ⇄로 전환하며 처음은 현재 조립을 복사해요. 주황선은 다른 축, 점선은 반대쪽 부품이에요. 서로 다른 축은 ⇄ 제한 이내로 맞춰요. 별과 저장 없음.",
     "title": "태엽 시계 공방",
     "orders": "수리 주문",
     "bench": "작업대",
@@ -468,6 +484,10 @@ BooplandI18n.register('clockmakers-bench', {
     "crank": "열쇠를 누르면 구동 기어가 ¼바퀴 돌아요. 재개하면 끝까지 돌아요."
   },
   "fr": {
+    "shift": "Deux modes",
+    "shiftRule": "Testez les deux modes. Les axes orange diffèrent, respectez la limite ⇄.",
+    "overLimit": "Les deux marchent. Réduisez les écarts.",
+    "shiftGuide": "Réglez et testez α et β. Passez de l’un à l’autre avec ⇄ en haut. Le premier changement copie le montage. Les traits orange indiquent les axes différents, les pointillés la pièce de l’autre mode. Respectez la limite ⇄. Sans étoile ni sauvegarde.",
     "title": "L’atelier d’horlogerie",
     "orders": "Commandes",
     "bench": "Établi",
@@ -585,6 +605,10 @@ BooplandI18n.register('clockmakers-bench', {
     "crank": "La clé fait avancer la roue motrice de ¼ de tour. Reprenez pour finir le test."
   },
   "de": {
+    "shift": "Zwei Gänge",
+    "shiftRule": "Beide Gänge testen. Orange Achsen unterscheiden sich und zählen für ⇄.",
+    "overLimit": "Beide laufen. Mehr Achsen angleichen.",
+    "shiftGuide": "α und β passend bauen und testen. Oben mit ⇄ wechseln. Beim ersten Wechsel wird der Aufbau kopiert. Orange markiert andere Achsen, Striche das Teil im anderen Gang. Höchstens so viele Unterschiede wie bei ⇄. Keine Sterne oder Speicherstände.",
     "title": "Die Uhrmacherwerkstatt",
     "orders": "Aufträge",
     "bench": "Werkbank",
@@ -702,6 +726,10 @@ BooplandI18n.register('clockmakers-bench', {
     "crank": "Ein Klick auf den Schlüssel dreht den Antrieb um ¼ Umdrehung. Setze den Test danach fort."
   },
   "es": {
+    "shift": "Dos modos",
+    "shiftRule": "Prueba ambos modos. Los ejes naranja distintos cuentan para el límite ⇄.",
+    "overLimit": "Funcionan. Iguala más ejes.",
+    "shiftGuide": "Monta y prueba α y β según sus metas. Cambia con ⇄ arriba. La primera vez se copia el montaje. La línea naranja marca ejes distintos y el contorno discontinuo la pieza del otro modo. Respeta el límite ⇄. Sin estrellas ni guardado.",
     "title": "El taller de relojería",
     "orders": "Encargos",
     "bench": "Banco de trabajo",
@@ -819,6 +847,10 @@ BooplandI18n.register('clockmakers-bench', {
     "crank": "Toca la llave para avanzar ¼ de vuelta. Reanuda para terminar la prueba."
   },
   "pt-BR": {
+    "shift": "Dois modos",
+    "shiftRule": "Teste os dois modos. Eixos laranja são diferentes e contam para o limite ⇄.",
+    "overLimit": "Funcionam. Iguale mais eixos.",
+    "shiftGuide": "Monte e teste α e β para cada meta. Troque com ⇄ no topo. A primeira troca copia a montagem. O traço laranja mostra eixos diferentes e o pontilhado mostra a peça do outro modo. Respeite o limite ⇄. Sem estrelas nem salvamento.",
     "title": "Oficina de relojoaria",
     "orders": "Encomendas",
     "bench": "Bancada",
@@ -936,6 +968,10 @@ BooplandI18n.register('clockmakers-bench', {
     "crank": "Toque na chave para avançar ¼ de volta. Retome para concluir o teste."
   },
   "vi": {
+    "shift": "Hai số",
+    "shiftRule": "Thử cả hai số. Trục màu cam khác nhau, không vượt giới hạn ⇄.",
+    "overLimit": "Đều đúng. Cần bớt trục khác nhau.",
+    "shiftGuide": "Lắp và thử α, β theo từng mục tiêu. Đổi bằng ⇄ ở trên. Lần đầu sẽ sao chép bộ đang lắp. Gạch cam chỉ trục khác nhau, nét đứt chỉ linh kiện của số kia. Số trục khác không vượt giới hạn ⇄. Không tính sao hay lưu.",
     "title": "Tiệm đồng hồ",
     "orders": "Phiếu sửa",
     "bench": "Bàn sửa",
@@ -1053,6 +1089,10 @@ BooplandI18n.register('clockmakers-bench', {
     "crank": "Chạm chìa khóa để quay bánh dẫn ¼ vòng. Chạy tiếp để thử hết."
   },
   "tr": {
+    "shift": "İki ayar",
+    "shiftRule": "İki ayarı da dene. Turuncu miller farklıdır ve ⇄ sınırını aşmamalı.",
+    "overLimit": "İkisi de çalışıyor. Daha fazla mili eşleştir.",
+    "shiftGuide": "α ve β ayarlarını hedefe göre kurup dene. Üstteki ⇄ ile değiştir. İlk geçiş kurulumu kopyalar. Turuncu çizgi farklı milleri, kesikli çizgi diğer ayardaki parçayı gösterir. Farklar ⇄ sınırını aşmasın. Yıldız ve kayıt yok.",
     "title": "Saatçi dükkânı",
     "orders": "Siparişler",
     "bench": "Tezgâh",
@@ -1170,6 +1210,10 @@ BooplandI18n.register('clockmakers-bench', {
     "crank": "Anahtara dokunarak tahrik dişlisini ¼ tur çevir. Bitirmek için devam et."
   },
   "id": {
+    "shift": "Dua setelan",
+    "shiftRule": "Uji keduanya. Poros jingga berbeda dan dihitung dalam batas ⇄.",
+    "overLimit": "Keduanya benar. Samakan lebih banyak poros.",
+    "shiftGuide": "Rakit dan uji α dan β sesuai sasaran. Pindah lewat ⇄ di atas. Perpindahan pertama menyalin rakitan. Garis jingga menandai poros berbeda, garis putus-putus menandai komponen setelan lain. Patuhi batas ⇄. Tanpa bintang atau simpan.",
     "title": "Bengkel Jam",
     "orders": "Pesanan",
     "bench": "Meja kerja",
@@ -1287,6 +1331,10 @@ BooplandI18n.register('clockmakers-bench', {
     "crank": "Ketuk kunci untuk memutar penggerak ¼ putaran. Lanjutkan untuk menuntaskan uji."
   },
   "zh-TW": {
+    "shift": "雙檔",
+    "shiftRule": "兩檔都要試轉。橙線標出兩檔不同的軸位，不能超過 ⇄ 限額。",
+    "overLimit": "兩檔都準了，再減少幾處不同軸位。",
+    "shiftGuide": "分別裝好並試轉 α 和 β，完成兩種目標。點頂部 ⇄ 換檔，首次會複製目前裝配。橙線標出不同的軸，虛線框是另一檔的零件。兩檔間更換的軸數不能超過 ⇄ 右側限額。練習不記星，不存檔。",
     "title": "機械鐘錶鋪",
     "orders": "維修單",
     "bench": "工作臺",
@@ -1404,6 +1452,10 @@ BooplandI18n.register('clockmakers-bench', {
     "crank": "點鑰匙上弦，主動輪每次轉 ¼ 圈，可接著試轉。"
   },
   "ru": {
+    "shift": "Два режима",
+    "shiftRule": "Проверьте оба режима. Разные оси отмечены оранжевым. Их лимит указан у ⇄.",
+    "overLimit": "Оба верны. Уменьшите число различий.",
+    "shiftGuide": "Соберите и испытайте α и β по их целям. Кнопка ⇄ вверху меняет режим и в первый раз копирует сборку. Оранжевые линии отмечают разные оси, пунктир показывает деталь второго режима. Уложитесь в лимит ⇄. Без звёзд и сохранений.",
     "title": "Часовая мастерская",
     "orders": "Заказы",
     "bench": "Верстак",
@@ -1521,6 +1573,10 @@ BooplandI18n.register('clockmakers-bench', {
     "crank": "Нажмите ключ, чтобы повернуть привод на ¼ оборота. Продолжите для полной проверки."
   },
   "it": {
+    "shift": "Due marce",
+    "shiftRule": "Prova entrambe. Gli assi arancioni sono diversi e contano per il limite ⇄.",
+    "overLimit": "Funzionano. Allinea altri assi.",
+    "shiftGuide": "Monta e prova α e β secondo i rispettivi obiettivi. Cambia con ⇄ in alto. Il primo cambio copia il montaggio. Le linee arancioni indicano gli assi diversi, i tratteggi il pezzo dell’altra marcia. Rispetta il limite ⇄. Nessuna stella o salvataggio.",
     "title": "Bottega dell’orologiaio",
     "orders": "Ordini",
     "bench": "Banco di lavoro",

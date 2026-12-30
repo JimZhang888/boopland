@@ -1560,6 +1560,64 @@ function paint(l, s) {
     },
   );
 }
+// Each projected quarter turn is an ordinary move, including linked doors.
+// Backtracking restores its precise predecessor, even after sweeping cheese.
+function planSweep(l, s, door) {
+  const steps = [{ state: s }];
+  const target = next => arm(l, next, door);
+  function choices() {
+    const last = steps.at(-1).state;
+    const paths = [];
+    if (steps.length > 1) paths.push({ state: steps.at(-2).state, back: true });
+    if (steps.length <= 4 && !done(l, last)) {
+      const opts = options(l, last);
+      for (const dir of ['l', 'r']) {
+        const key = 'd' + door + dir;
+        const state = opts[key];
+        if (state && !paths.some(item => target(item.state) === target(state))) paths.push({ key, state });
+      }
+    }
+    return paths;
+  }
+  function visit(tile) {
+    if (target(steps.at(-1).state) === tile) return true;
+    const next = choices().find(item => target(item.state) === tile);
+    if (!next) return false;
+    if (next.back) steps.pop();
+    else steps.push(next);
+    return true;
+  }
+  return { door, steps, target, visit, choices };
+}
+function swingPoint(tile) {
+  const u = Math.min(400 / L.w, 353 / L.h);
+  return [210 + ((tile % L.w) - (L.w - 1) / 2) * u, 189 + (Math.floor(tile / L.w) - (L.h - 1) / 2) * u, u];
+}
+function overTile(cursor, tile, radius) {
+  const [x, y, unit] = swingPoint(tile);
+  return Math.hypot(cursor.x - x, cursor.y - y) < unit * radius;
+}
+function sweepPreview(plan, cursor) {
+  const { steps, target, visit, choices, door } = plan;
+  const near = item => overTile(cursor, target(item.state), 0.55);
+  const next = choices().find(near);
+  if (next) visit(target(next.state));
+  let svg = '';
+  for (let i = 1; i < steps.length; i++) {
+    svg += forecast(L, steps[i - 1].state, steps[i].state);
+  }
+  for (const item of choices()) {
+    const [x, y] = swingPoint(target(item.state));
+    svg += dot(x, y, 11, item.back ? I : colors[door], I) +
+      label(x, y, item.back ? '↩' : item.key.endsWith('r') ? '↷' : '↶', 16, item.back ? K : W);
+  }
+  const [x, y] = swingPoint(target(steps.at(-1).state));
+  svg += dot(x, y, 15, M, I) + label(x, y, steps.length - 1, 19, W);
+  preview(null);
+  board.querySelector('[data-ghost]')?.remove();
+  board.insertAdjacentHTML('beforeend', group(0, 0, svg, 1, 0, 'pointer-events="none" data-ghost'));
+  return near(steps.at(-1));
+}
 const controls = l =>
   l.hinges.flatMap((_, i) => ['l', 'r'].map((k, j) => cmd('d' + i + k, j ? '↷' : '↶', false, i + 1 + ' ')));
 function message(l, s) {
@@ -1972,7 +2030,7 @@ function draw(k) {
         : t(
             mode && hasVariant(L) && moves.length === 0 && catalogId !== 424 && catalogId !== 423
               ? 'challenge'
-              : message(L, S),
+              : message(L, S) === 'go' ? 'swingGo' : message(L, S),
           );
   el('undo').disabled = historyStack.length === 0;
   el('redo').disabled = !redoMoves.length;
@@ -2037,7 +2095,7 @@ function show(kind) {
             `<article><svg class="lesson" viewBox="-42 -42 84 84" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${lessons()[i]}</svg><p>${t(k)}</p></article>`,
         )
         .join('') +
-      `<p class="muted">${t('rule')}</p>`;
+      `<p class="tipLine">${t('swingGuide')}</p><p class="muted">${t('rule')}</p>`;
   } else {
     detail.innerHTML = `<div class="reward">${rating(stars())}</div><div class="tally">${t('moves')} <b>${moves.length}</b> <i>★</i> ${L.par} · ${t('best')} <b>${records[index]?.best || moves.length}</b></div><div class="muted">${t('rule')}</div><button id="review" ${records[index]?.route ? '' : 'disabled'}>▷ ${t('record')}</button><div class="tools"><button id="replay">${t('again')}</button><button id="advance" class="primary">${index + 1 < pack.length ? t('next') : t('map')} →</button></div>`;
   }
@@ -2116,6 +2174,8 @@ board.onpointerdown = e => {
     id: e.pointerId,
     split: !!e.target.closest('[data-split]'),
   };
+  const door = L.hinges.findIndex((_, i) => overTile(drag.p, arm(L, S, i), 0.37));
+  if (door !== -1 && !done(L, S)) drag.sweep = planSweep(L, S, door);
   board.setPointerCapture(e.pointerId);
 };
 function endDrag() {
@@ -2128,6 +2188,11 @@ board.onpointermove = e => {
   const b = point(e),
     dx = b.x - drag.p.x,
     dy = b.y - drag.p.y;
+  if (drag.sweep && (drag.tracing || Math.hypot(dx, dy) > 20)) {
+    drag.tracing = true;
+    sweepPreview(drag.sweep, b);
+    return;
+  }
   if (drag.split && Math.abs(dx) >= 25 && typeof shiftDivider === 'function') {
     const prev = S.x;
     shiftDivider(dx);
@@ -2152,6 +2217,13 @@ board.onpointerup = e => {
     b = point(e),
     dx = b.x - p.x,
     dy = b.y - p.y;
+  if (drag.sweep && (drag.tracing || Math.hypot(dx, dy) > 20)) {
+    const { steps } = drag.sweep;
+    const commit = steps[0].state === S && sweepPreview(drag.sweep, b);
+    endDrag();
+    if (commit) for (const { key } of steps.slice(1)) act(key);
+    return;
+  }
   endDrag();
   if (notch && typeof shiftDivider === 'function') return shiftDivider((notch - S.x) * 50);
   if (Math.hypot(dx, dy) > 24) {

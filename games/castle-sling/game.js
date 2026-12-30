@@ -4,6 +4,9 @@
   const slug = 'castle-sling',
     count = 24;
   const text = {
+    split: ["分弹","Split","分割","분할","Scinder","Teilen","Partir","Dividir","Tách","Böl","Belah","分彈","Раскол","Dividi"],
+    splitTip: ["回收石砖可分弹，低射 2 点，高射 1 点。","Split a captured stone into low (2) and high (1) shots.","回収した石を低い弾（2）と高い弾（1）に分割。","회수한 돌을 낮은 탄(2)과 높은 탄(1)으로 나눠요.","Séparez la pierre récupérée en tirs bas (2) et haut (1).","Spalte den erbeuteten Stein in einen flachen (2) und einen hohen Schuss (1).","Divide la piedra recogida en dos tiros, bajo (2) y alto (1).","Divida a pedra recuperada em tiros baixo (2) e alto (1).","Tách đá thu hồi thành đạn thấp (2) và cao (1).","Geri alınan taşı alçak (2) ve yüksek (1) atışlara böl.","Belah batu rampasan menjadi tembakan rendah (2) dan tinggi (1).","回收石磚可分彈，低射 2 點，高射 1 點。","Разделите трофейный камень на низкий (2) и высокий (1) выстрелы.","Dividi la pietra raccolta in un tiro basso (2) e uno alto (1)."],
+    splitHelp: ["对战中选回收槽里的石砖，点「分弹」或按 B。同一瞄点的上下两条路线一起结算，碎弹无法再回收。打开「受力」可预看哪些支柱会倒。","In a duel, pick a captured stone and tap Split or press B. Both shots land together around your aim. Neither shard can be reused. Show loads to preview falling supports.","対戦で回収した石を選び、分割かB。照準の上下に同時着弾。破片は再利用できません。荷重表示で崩れる柱を確認。","대전에서 회수한 돌을 선택하고 분할 또는 B를 누르세요. 조준점 위아래에 동시에 맞고 조각은 회수할 수 없어요. 하중 표시로 무너질 기둥을 보세요.","En duel, choisissez une pierre récupérée puis Scinder ou B. Les éclats frappent ensemble autour de la cible et ne sont pas récupérables. Affichez les charges pour prévoir les chutes.","Im Duell einen erbeuteten Stein wählen und Teilen oder B drücken. Beide Splitter treffen zugleich und sind verbraucht. Die Lastanzeige zeigt einstürzende Stützen.","En duelo elige una piedra recogida y pulsa Partir o B. Los fragmentos impactan juntos y no se recuperan. Muestra las cargas para prever derrumbes.","No duelo, selecione a pedra recuperada e toque em Dividir ou B. As partes atingem juntas e não podem ser recolhidas. Veja as cargas para prever quedas.","Trong đấu tay đôi, chọn đá thu hồi, bấm Tách hoặc B. Hai mảnh chạm cùng lúc quanh tâm ngắm và không thể thu lại. Bật tải trọng để xem cột nào sẽ đổ.","Düelloda ele geçen taşı seçip Böl veya B tuşuna bas. Parçalar aynı anda çarpar, geri alınamaz. Yıkılacak destekleri görmek için yükleri aç.","Saat duel, pilih batu rampasan lalu tekan Belah atau B. Pecahan menghantam bersamaan dan tak bisa dipakai lagi. Tampilkan beban untuk melihat penyangga yang runtuh.","對戰中選回收槽裡的石磚，點「分彈」或按 B。同一瞄點的上下兩條路線一起結算，碎彈無法再回收。開承重圖可預看哪些支柱會倒。","В дуэли выберите трофейный камень и нажмите «Раскол» или B. Осколки ударят одновременно и исчезнут. Включите нагрузку для прогноза обрушения.","In duello seleziona la pietra raccolta e premi Dividi o B. I frammenti colpiscono insieme e non si recuperano. Attiva i carichi per vedere i crolli."],
     recovered: [
       "已从最近一次有效操作恢复。",
       "Restored the last valid step.",
@@ -1655,7 +1658,16 @@
     function target(s, x, y) {
       return [clamp(x, s.turn ? 13 : 331, s.turn ? 289 : 607), clamp(y, 104, floorY - 5)];
     }
+    function canSplit(s, id) {
+      return s.mode > 0 && id < 0 && source(s, id)?.m === 's';
+    }
     function flight(s, brick, aim, high) {
+      if (high === 'split') {
+        // The two fragments hit the same undisturbed wall before either support can fall.
+        const low = flight(s, brick, [aim[0], aim[1] + rise / 2], false);
+        const upper = flight(s, brick, [aim[0], aim[1] - rise / 2], true);
+        return { ...low, upper, goal: target(s, ...aim), end: max(low.end, upper.end) };
+      }
       const p = s.turn,
         [x, y] = launcher(p, high),
         [u, v] = target(s, ...aim);
@@ -1691,11 +1703,12 @@
         o = 1 - p,
         pull = extract(s, id);
       if (!pull || s.winner >= 0) return null;
+      if (high === 'split' && (!canSplit(s, id) || (aim[0] - 310) * dir[p] <= 0)) return null;
       const next = {
         ...s,
         castles: s.castles.slice(),
         bins: s.bins.map(v => v.slice()),
-        shots: [...s.shots, [id, ...aim, !!high]],
+        shots: [...s.shots, [id, ...aim, high]],
         pick: null,
         high: false,
         aim: null,
@@ -1717,12 +1730,20 @@
       const arc = flight(s, pull.b, aim, high),
         b = arc.hit,
         power = material[pull.b.m].power;
+      const impacts = [];
+      if (b) impacts.push({ block: b, damage: arc.upper ? power - 1 : power });
+      if (arc.upper?.hit) impacts.push({ block: arc.upper.hit, damage: 1 });
       let left = s.castles[o];
-      if (b) left = left.map(k => (k !== b ? k : { ...b, hp: b.hp - power })).filter(k => k.hp > 0);
+      for (const { block, damage } of impacts) {
+        left = left.map(piece => piece.id === block.id ? { ...piece, hp: piece.hp - damage } : piece);
+      }
+      const broken = left.filter(piece => piece.hp <= 0).map(piece => piece.id);
+      left = left.filter(piece => piece.hp > 0);
       const shake = balance(left);
       next.castles[o] = shake.pieces;
       const X = arc.points.at(-1)[0];
       const intact =
+        !arc.upper &&
         pull.b.m !== 'g' &&
         (pull.b.m !== 'w' || !b || b.m === 'w' || b.m === 'g') &&
         X >= 0 &&
@@ -1732,8 +1753,8 @@
         next.bins[o].push({ m: pull.b.m, hp: pull.b.hp });
         if (next.bins[o].length > 3) next.bins[o].shift();
       }
-      const gone = b && b.hp <= power;
-      let reason = !b ? 'miss' : gone ? 'crash' : 'dent';
+      const gone = broken.length > 0;
+      let reason = !impacts.length ? 'miss' : gone ? 'crash' : 'dent';
       if (shake.lost) {
         next.winner = p;
         reason = 'dropped';
@@ -1747,7 +1768,7 @@
           reason = 'drawn';
         }
       }
-      return { next, pull, arc, shake, intact, gone, reason };
+      return { next, pull, arc, shake, impacts, broken, intact, gone, reason };
     }
     function options(s) {
       const list = [...s.bins[s.turn].map((b, i) => -i - 1), ...s.castles[s.turn].map(b => b.id)];
@@ -1766,13 +1787,16 @@
       for (const { id, cost } of options(s)) {
         const seen = new Set();
         for (const b of enemy)
-          for (const high of [false, true])
+          for (const high of canSplit(s, id) ? [false, true, 'split'] : [false, true])
             for (let edge of [0, 1]) {
               const v = attempt(s, id, [round(b.x - dir[s.turn] * b.w * 0.33 * edge), b.y + 8 * edge], high);
-              if (!v?.arc?.hit || seen.has(v.arc.hit.id)) continue;
-              seen.add(v.arc.hit.id);
-              const h = v.arc.hit,
-                damage = min(h.hp, material[v.pull.b.m].power);
+              if (!v?.impacts?.length) continue;
+              const key = v.impacts.map(a => a.block.id + ':' + a.damage).join('/');
+              if (seen.has(key)) continue;
+              seen.add(key);
+              const h = v.impacts[0].block;
+              const damage = v.impacts[1]?.block === h ? min(h.hp, 3) :
+                v.impacts.reduce((n, a) => n + min(a.block.hp, a.damage), 0);
               const value = v.shake.lost
                 ? 200
                 : damage * 3 +
@@ -1818,7 +1842,7 @@
           !Number.isInteger(a[0]) ||
           !Number.isFinite(a[1]) ||
           !Number.isFinite(a[2]) ||
-          typeof a[3] !== 'boolean'
+          (typeof a[3] !== 'boolean' && a[3] !== 'split')
         )
           return null;
         const action = attempt(state, a[0], [a[1], a[2]], a[3]);
@@ -1843,6 +1867,7 @@
       balance,
       launcher,
       target,
+      canSplit,
       flight,
       attempt,
       options,
@@ -1944,9 +1969,14 @@
               line(chain(arc.points), '#ffffeb', 6);
               line(chain(arc.points), h ? green : red, 3, [5, 5]);
               mark(...arc.points.at(-1), !!h, 10);
+              if (arc.upper) {
+                line(chain(arc.upper.points), '#ffffeb', 6);
+                line(chain(arc.upper.points), arc.upper.hit ? blue : red, 3, [6, 4]);
+                mark(...arc.upper.points.at(-1), !!arc.upper.hit, 10);
+              }
               circle(x, y, 14, null, red, 2);
               line('M' + (x - 20) + ' ' + y + 'h40m-20 -20v40', red, 1.8);
-              msg = h ? 'readyAim' : 'miss';
+              msg = arc.upper ? 'splitTip' : h ? 'readyAim' : 'miss';
             }
           }
           caption.textContent = t(msg);
@@ -1963,6 +1993,7 @@
           const id = select(x, y);
           if (id !== null) {
             S.pick = id;
+            if (S.high === 'split' && !M.canSplit(S, id)) S.high = false;
             S.aim = null;
           }
         } else aim(x, y);
@@ -2029,10 +2060,12 @@
     const state = () => (film() ? U.scene : S);
     const busy = () => !!(U.flight || U.bot || film());
     function valid(s, i, m) {
-      if ((m >= 3 && i >= 12) || s.i !== i || s.mode !== m || typeof s.high !== 'boolean') return false;
+      if ((m >= 3 && i >= 12) || s.i !== i || s.mode !== m) return false;
+      if (typeof s.high !== 'boolean' && !(s.high === 'split' && s.pick < 0)) return false;
       const expected = M.replay(i, m, s.shots);
       return (
         expected &&
+        (s.high !== 'split' || M.canSplit(expected, s.pick)) &&
         s.turn === expected.turn &&
         s.winner === expected.winner &&
         JSON.stringify(s.castles) === JSON.stringify(expected.castles) &&
@@ -2149,8 +2182,9 @@
         310,
         83,
         () => {
-          const strike = arc?.hit,
-            damage = M.material[b.m].power;
+          const strike = arc?.hit || arc?.upper?.hit,
+            damage = !arc?.upper ? M.material[b.m].power :
+              (strike && arc.hit === strike ? 2 : 0) + (strike && arc.upper.hit === strike ? 1 : 0);
           const act =
             target && !plucked.lost ? M.attempt(s, b.id !== undefined ? b.id : s.pick, target, s.high) : null;
           const lost = act?.shake?.lost;
@@ -2189,6 +2223,8 @@
       const demo = !paintOnly && !an && !s.i && !s.mode && !s.shots.length && s.pick === null;
       const pick = an ? an.id : demo ? 41 : s.pick;
       const plucked = an?.act.pull || M.extract(s, pick);
+      const forecast = !an && !paintOnly && (U.loads || s.high === 'split') &&
+        plucked && !plucked.lost && s.aim && !mending(s) ? M.attempt(s, pick, s.aim, s.high) : null;
       const localTime = an ? an.t : 0,
         hitTime = an ? an.arrive : 0;
       const hit = an && localTime >= hitTime && !!an.act.arc;
@@ -2216,7 +2252,7 @@
           const isPicked = p === side && pick === b.id;
           if (an && isPicked) continue;
           const fallen = collapse?.fallen.some(k => k.id === b.id);
-          const shattered = hit && p === other && an.act.gone && b.id === an.act.arc.hit?.id;
+          const shattered = hit && p === other && an.act.broken.includes(b.id);
           let x = b.x,
             y = b.y,
             a = 0;
@@ -2239,6 +2275,14 @@
                 const danger = M.extract(s, b.id).danger;
                 if (danger !== 1) mark(-b.w / 2 + 7, -14, danger === 0, 10);
                 else badge(-b.w / 2 + 7, -14, '!', '#b47524');
+              }
+              if (forecast && p === other) {
+                const fallen = forecast.shake?.fallen.some(piece => piece.id === b.id);
+                const loss = forecast.impacts.reduce((n, a) => n + (a.block === b ? a.damage : 0), 0);
+                if (loss || fallen) {
+                  box(-b.w / 2 + 2, -b.h / 2 + 2, b.w - 4, b.h - 4, 5, fallen ? '#e69b1c66' : '#da694b55', red, 2);
+                  badge(0, 0, loss ? '−' + loss : '↓', loss ? red : '#99571d');
+                }
               }
               if (!paintOnly && !an && p === side && plucked?.fallen.some(k => k.id === b.id))
                 box(-b.w / 2 + 2, -b.h / 2 + 2, b.w - 4, b.h - 4, 5, '#da694b55', red, 2);
@@ -2272,13 +2316,29 @@
       }
       if (s.mode >= 3) paintMend(s, an);
       const high = an ? an.high : s.high;
-      const [X, Y] = M.launcher(side, high);
-      launcher(side, high, !an && plucked?.b);
+      const [X, Y] = M.launcher(side, high === true);
+      if (high === 'split') launcher(side, true, !an && plucked?.b);
+      launcher(side, high === true, !an && plucked?.b);
       const target = demo ? [450, 401] : mending(s) ? null : s.aim;
       const arc =
         an?.act.arc ||
         (!an && plucked && target && !plucked.lost ? M.flight(s, plucked.b, target, high) : null);
       if (!an && !paintOnly && !mending(s)) preview(s, plucked, target, arc, demo);
+      if (arc?.upper && !paintOnly) {
+        const upper = arc.upper;
+        const ratio = an ? clamp((localTime - 420) / max(1, an.arrive - 420), 0, 1) : 1;
+        const k = round(ratio * (upper.points.length - 1));
+        const trail = chain(upper.points.slice(0, k + 1));
+        line(trail, '#fffbe9d9', 7);
+        line(trail, upper.hit ? '#376d91' : red, 3.2, [8, 6]);
+        const [x, y] = upper.points[k];
+        if (!an) mark(x, y, !!upper.hit, 11);
+        else if (!hit) {
+          const r = ease(localTime / 420);
+          at(ammoX(side, -an.id - 1) * (1-r) + x*r, 490*(1-r) + y*r - 42*sin(r*pi),
+            () => brick({ ...plucked.b, w: 24, h: 20 }, false, false), -localTime * 0.008);
+        } else shine(x, y, 1.5 * (1-clamp((localTime-hitTime)/390,0,1)), gold);
+      }
       if (arc) {
         let k = an
           ? round(clamp((localTime - 420) / max(1, an.arrive - 420), 0, 1) * (arc.points.length - 1))
@@ -2307,7 +2367,7 @@
           at(
             x0 * (1 - r) + x * r,
             y0 * (1 - r) + y * r - 42 * sin(r * pi),
-            () => brick({ ...b, w: 40, h: 34 }, false, false),
+            () => brick({ ...b, w: arc.upper ? 31 : 40, h: arc.upper ? 27 : 34 }, false, false),
             localTime * 0.009,
           );
         }
@@ -2520,6 +2580,7 @@
       if (S.mode >= 3 && S.pick < 0) {
         const r = M.patchAt(S, S.pick, [x, y]);
         if (r) {
+          if (S.high === 'split') S.high = false;
           S.aim = [r.piece.x, r.piece.y];
           return;
         }
@@ -2584,9 +2645,18 @@
       }
       return !reduce.matches && !S.i && !S.mode && !S.shots.length && S.pick === null;
     }
+    function split() {
+      if (busy() || S.winner !== -1 || !M.canSplit(S, S.pick)) return;
+      if (mending(S)) S.aim = null;
+      S.high = S.high === 'split' ? false : 'split';
+      U.confirm = false;
+      lastFlash = '';
+      commit();
+    }
     function chooseBrick(id) {
       if (!M.source(S, id)) return;
       S.pick = id;
+      if (S.high === 'split' && !M.canSplit(S, id)) S.high = false;
       S.aim = null;
       U.confirm = U.loads = false;
       lastFlash = '';
@@ -2603,11 +2673,13 @@
         const pieces = S.castles[S.turn], n = pieces.length;
         if (k === 'escape' && S.pick !== null) {
           S.aim = S.pick = null;
+          if (S.high === 'split') S.high = false;
           lastFlash = '';
           U.confirm = false;
           commit();
         } else if (k === 'h' && !mode) useTool(3);
         else if (k === 'a') useTool(0);
+        else if (k === 'b' && M.canSplit(S, S.pick)) split();
         else if (k === 'l') useTool(1);
         else if (k === 'v') useTool(2);
         else if (/^[1-3]$/.test(k) && mode) chooseBrick(-Number(k));
@@ -2654,7 +2726,7 @@
       modes: 5,
       limit: m => (m >= 3 ? 12 : count),
       help() {
-        sheet.append(element('p', t('forgeRules')));
+        sheet.append(element('p', t('forgeRules')), element('p', t('splitHelp')));
       },
       restore() {
         if (versusBot(S.mode) && S.turn === 1 && S.winner === -1) U.bot = 700;
@@ -2673,6 +2745,7 @@
         const id = select(x, y);
         if (id !== null) {
           S.pick = id;
+          if (S.high === 'split' && !M.canSplit(S, id)) S.high = false;
           S.aim = null;
           U.loads = false;
         } else aim(x, y);
@@ -2717,6 +2790,7 @@
                   ? 'dropped'
                   : 'out',
           );
+        if (M.canSplit(S, S.pick) && !mending(S)) return t('splitTip');
         if (S.pick < 0 && mode >= 3 && M.repairSites(S, S.pick).length) return t('mendTip');
         if (U.loads) return t('loadHint');
         if (!level && !mode && S.pick === null && !S.shots.length) return t('tutorial');
@@ -2735,7 +2809,7 @@
                   U.confirm = false;
                   commit();
                 },
-                S.high,
+                S.high === true,
                 busy() || S.winner !== -1,
               ],
               [
@@ -2749,6 +2823,7 @@
                 busy(),
               ],
               ['scope', () => magnify(), false, busy() || S.winner !== -1],
+              ...(M.canSplit(S, S.pick) ? [['split', split, S.high === 'split', busy() || S.winner !== -1]] : []),
               ...(!mode ? [['hint', hint, false, busy() || S.winner !== -1]] : []),
             ],
       menu(m = mode, refocus = false) {

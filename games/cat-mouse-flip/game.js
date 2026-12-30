@@ -1,6 +1,6 @@
 (() => {
   'use strict'
-  const R = window.FlipRules, {levels,calendar,duel,legacyDuel} = window.FlipLevels
+  const R = window.FlipRules, {levels,calendar,duel,legacyDuel,pawDuel} = window.FlipLevels
   const $ = id => document.getElementById(id)
   const t = (key,vars) => BooplandI18n.t('cat-mouse-flip.'+key,vars)
   const icon = id => '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#'+id+'"/></svg>'
@@ -24,9 +24,10 @@
   }
   const validLine = v => Array.isArray(v) && v.length<=R.cap &&
     v.every(x=>Number.isInteger(x)&&x>=0&&x<225)
-  const isMatch = k=>/^(a[012]|local)$/.test(k)
+  const isMatch = k=>/^s?(a[012]|local)$/.test(k)
   // A saved move needs its own starting position, including after undo.
   function opening(data,k) {
+    if (k.startsWith('s')) return 2
     const v=data?.openings?.[k]
     if (v===1 || v===2) return v
     return data?.lines?.[k]?.length ? 1 : 2
@@ -44,7 +45,7 @@
         else delete next.lines.daily
       } else if (other.day === next.day && other.dailyDone === true) next.dailyDone = true
       for (const [k,v] of Object.entries(other.lines || {})) {
-        if (!/^(p\d{1,2}|a[012]|daily|local)$/.test(k) || k === 'daily' && (newDaily || next.day !== other.day)) continue
+        if (!/^(p\d{1,2}|s?a[012]|daily|s?local)$/.test(k) || k === 'daily' && (newDaily || next.day !== other.day)) continue
         if (!validLine(v) || !next.lines) continue
         if (isMatch(k) && opening(next,k)!==opening(before,k)) continue
         if (JSON.stringify(next.lines[k] || []) === JSON.stringify(before.lines?.[k] || [])) {
@@ -62,14 +63,14 @@
     const index = window.BooplandFeed?.pick(levels.length) ?? (valid(raw?.level)?raw.level:0)
     const lines = {}, openings = {}
     for (const [k,v] of Object.entries(raw?.lines||{})) {
-      if (/^(p\d{1,2}|a[012]|daily|local)$/.test(k) && validLine(v)) {
+      if (/^(p\d{1,2}|s?a[012]|daily|s?local)$/.test(k) && validLine(v)) {
         lines[k]=v
         if (isMatch(k)) openings[k]=opening(raw,k)
       }
     }
     const day=dayNumber()
     if (raw?.day!==day) delete lines.daily
-    return {level:index,day,lines,openings,mode:modes.includes(raw?.mode)?raw.mode:'puzzle',
+    return {level:index,day,lines,openings,paws:raw?.paws===true,mode:modes.includes(raw?.mode)?raw.mode:'puzzle',
       skill:[0,1,2].includes(raw?.skill)?raw.skill:1,sound:raw?.sound!==false,
       done:Array.isArray(raw?.done)?[...new Set(raw.done.filter(valid))]:[],
       dailyDone:raw?.dailyDone===true&&raw?.day===day}
@@ -85,6 +86,8 @@
     $('tiles').append(button)
     return button
   })
+  const paws=()=>!limit&&save.paws
+  const onPaw=i=>paws()&&R.paw(i)
   const currentLine=()=>trial?.line || line
   const position=()=>review!==null && !trial ? line[review] : currentLine().at(-1)
   const watching=()=>review!==null&&!trial
@@ -129,9 +132,9 @@
       ;[limit,a]=calendar[save.day%calendar.length]
       if (Math.floor(save.day/calendar.length)%2) a=a.slice().reverse()
     } else {
-      key=mode==='ai'?'a'+save.skill:'local'
+      key=(save.paws?'s':'')+(mode==='ai'?'a'+save.skill:'local')
       save.openings[key]=retry?2:opening(save,key)
-      a=save.openings[key]===1?legacyDuel:duel
+      a=save.paws?pawDuel:save.openings[key]===1?legacyDuel:duel
       limit=0
     }
     // Reconstruct only legal prefixes. No arbitrary board or result is trusted.
@@ -139,7 +142,7 @@
     for (const id of save.lines[key]||[]) {
       const f=line.at(-1)
       if (f.end) break
-      const m=R.moves(f.a,f.side).find(m=>m.i*15+m.j===id)
+      const m=R.moves(f.a,f.side,paws()).find(m=>m.i*15+m.j===id)
       if (!m) break
       line.push(frame(m,history()))
     }
@@ -187,7 +190,7 @@
       timer=setTimeout(()=>{
         if (document.hidden||panel.open||!machine()) return
         const f=position()
-        const move=limit?R.solve(f.a,f.side,depth())[0]:R.duel(f.a,f.side,history(),save.skill)
+        const move=limit?R.solve(f.a,f.side,depth())[0]:R.duel(f.a,f.side,history(),save.skill,paws())
         if (move) play(move)
       },slow.matches?340:510)
     }
@@ -210,7 +213,7 @@
     animateElement(from.querySelector('.man'),[
       {transform:'translate(0,-4%) scale(1.04)'},
       {transform:'translate('+dx*.65+'%,'+(dy*.65-23)+'%) rotate(-10deg) scale(1.12)',offset:.40},
-      {transform:'translate('+dx/.82+'%,'+dy*(to.clientHeight/face.offsetHeight)+'%) scaleX(.035)',offset:1}
+      {transform:'translate('+dx/.82+'%,'+dy*(to.clientHeight/face.offsetHeight)+ '%) scaleX('+(onPaw(m.j)?1:.035)+')',offset:1}
     ],236)
     const captured=to.querySelector('.man,.cheddar')
     if (captured) animateElement(captured,[{opacity:1},{opacity:1,offset:.5},{opacity:0,transform:'scale(.45) rotate(17deg)'}],236)
@@ -226,7 +229,7 @@
       const landed=to.querySelector('.man')
       tap(m.reason?'win':m.hit?'hit':'land')
       animateElement(landed,[
-        {transform:'translateY(-6%) scale(.04,1.06)'},
+        {transform:onPaw(m.j)?'translateY(-6%)':'translateY(-6%) scale(.04,1.06)'},
         {transform:'translateY(3%) scale(1.08,.93)',offset:.64},
         {transform:'none'}
       ],166)
@@ -261,7 +264,7 @@
   }
   function pick(i) {
     if (busy||watching()||machine()||panel.open||position().end) return
-    const {a,side}=position(), options=R.moves(a,side)
+    const {a,side}=position(), options=R.moves(a,side,paws())
     const m=options.find(v=>v.i===selected&&v.j===i)
     if (m) {play(m);return}
     note=''
@@ -288,7 +291,7 @@
     if (busy||position().end||machine()||review!==null) return
     const {a,side}=position()
     clearSelection()
-    const m=limit?R.solve(a,side,depth())[0]:R.duel(a,side,history(),2)
+    const m=limit?R.solve(a,side,depth())[0]:R.duel(a,side,history(),2,paws())
     if (limit&&m.score<=0) note='noWin'
     else {hint=m;selected=m.i}
     tap()
@@ -339,7 +342,7 @@
     const {a,side,m,end}=position()
     $('cols').innerHTML=Array.from({length:5},(_,i)=>'<span>'+col(i)+'</span>').join('')
     const active=!watching()&&!end&&!machine()
-    const options=active?R.moves(a,side):[]
+    const options=active?R.moves(a,side,paws()):[]
     tiles.forEach((el,i)=>{
       const v=a[i], owner=Math.sign(v), move=options.find(n=>n.i===selected&&n.j===i)
       const style=v&&v!==3?team(owner):team(side)
@@ -353,11 +356,15 @@
         html='<span class="man '+kind(v)+'">'+pic(kind(v))+'<b>'+marker(owner)+'</b></span>'
       }
       label+=t(kind(v))
+      if (onPaw(i)) {
+        label+=' · '+t('pawRule')
+      }
       if (move) {
         const name=kind(move.b[i])
-        label+=' · '+t('target',{animal:t(name)})
+        label+=' · '+(onPaw(i)?t(name):t('target',{animal:t(name)}))
         html+='<span class="ghost">'+pic(name)+'</span><span class="plus">+</span>'
       }
+      if (onPaw(i)) html+=icon('paw').replace('<svg','<svg class="print"')
       el.setAttribute('aria-label',label)
       el.setAttribute('aria-pressed',marked)
       el.tabIndex=focus===i?0:-1
@@ -370,14 +377,14 @@
   function drawStatus(){
     const {side,m,end,a}=position(), current=$('current')
     const mode=save.mode, ply=watching()?review:currentLine().length-1
-    current.disabled=review!==null||mode==='daily'||mode==='local'
+    current.disabled=review!==null||mode==='daily'
     const done=mode==='daily'?save.dailyDone:mode==='puzzle'&&save.done.includes(save.level)
     const date=new Intl.DateTimeFormat(BooplandI18n.language,{month:'short',day:'numeric',timeZone:'UTC'})
     const title={puzzle:t('level',{n:save.level+1,total:levels.length}),daily:date.format(new Date(save.day*86400000)),
-      ai:t('ai')+' · '+t(skills[save.skill]),local:t('local')}[mode]
+      ai:t('ai')+' · '+t(skills[save.skill]),local:t(paws()?'paws':'classic')}[mode]
     current.innerHTML=review!==null?t(trial?'practice':'review'):
-      (done?icon('tick'):'')+title+(current.disabled?'':'<svg viewBox="0 0 24 24" class="down"><use href="#right"/></svg>')
-    current.title=mode==='puzzle'?t('choose'):mode==='ai'?t('difficulty'):title
+      (done?icon('tick'):paws()?icon('paw'):'')+title+(current.disabled?'':'<svg viewBox="0 0 24 24" class="down"><use href="#right"/></svg>')
+    current.title=mode==='puzzle'?t('choose'):mode==='ai'?t('difficulty'):mode==='local'?t('board'):title
     $('scrub').hidden=!watching()
     if (watching()) {
       $('scrub').max=line.length-1
@@ -395,12 +402,22 @@
     else if (machine()) message.textContent=t('thinking')
     else if (note) message.textContent=t(note)
     else if (hint) message.textContent=t('recommend',{path:path(hint),animal:t(kind(hint.b[hint.j]))})
+    else if (selected>=0&&paws()) {
+      const targets=R.moves(a,side,true).filter(v=>v.i===selected)
+      const faces=['mouse','cat'].map(face=>{
+        const cells=targets.filter(v=>kind(v.b[v.j])===face).map(v=>cell(v.j))
+        return cells.length?t(face)+' '+cells.join(' '):''
+      })
+      message.textContent=faces.filter(Boolean).join(' · ')||t('stuck')
+    }
     else if (selected>=0) message.textContent=t('select',{animal:t(kind(3*side-a[selected]))})
+    else if (m&&onPaw(m.j)) message.textContent=path(m)+' · '+t(kind(m.b[m.j]))+' · '+t('paws')
     else if (m) message.textContent=t(m.hit?'caught':'flipped',{team:t(team(m.side)),path:path(m),animal:t(kind(m.b[m.j]))})
     else message.textContent=t(watching()?'original':mode==='local'||trial?'pass':'tap')
   }
   function paint() {
     drawStatus()
+    document.querySelector('.swap').innerHTML=icon(paws()?'paw':'flip')+'<span>'+t(paws()?'pawRule':'swap')+'</span>'
     drawBoard()
     for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed',b.dataset.mode===save.mode)
     $('sound').innerHTML=icon(save.sound?'volume':'silence')
@@ -434,7 +451,7 @@
     if (which==='help') {
       title=t('help')
       html=pictures+'<div class="long"><p><b>'+t('straight')+' · '+t('pounce')+'</b></p><p><b>'+t('diagonal')+' · '+t('collect')+
-        '</b></p><p><b>'+t('swap')+'</b></p>'+['goal','limits','controls'].map(k=>'<p>'+t(k)+'</p>').join('')+'</div>'
+        '</b></p><p><b>'+t(paws()?'pawRule':'swap')+'</b></p>'+['goal','limits','controls'].map(k=>'<p>'+t(k)+'</p>').join('')+'</div>'
     } else if (which==='levels') {
       title=t('choose')
       html='<p>'+progress()+'</p><div class="levels">'+levels.map(([limit],i)=>{
@@ -442,9 +459,11 @@
         const label=t('level',{n:i+1,total:levels.length})+' · '+t('group',{n:limit})+(done?' · '+t('solved'):'')
         return '<button aria-label="'+label+'" data-level="'+i+'" class="'+(i===save.level?'chosen ':'')+(done?'solved':'')+'">'+(i+1)+(done?icon('tick'):'')+'</button>'
       }).join('')+'</div><div class="limits">'+[3,4,5].map(n=>'<small>'+(1+(n-3)*12)+'–'+((n-2)*12)+'<br>'+t('group',{n})+'</small>').join('')+'</div>'
-    } else if (which==='skill') {
-      title=t('difficulty')
-      html=skills.map((k,i)=>'<button data-skill="'+i+'" class="difficulty '+(i===save.skill?'chosen':'')+'"><b>'+t(k)+'</b><span>'+t(k+'Info')+'</span></button>').join('')
+    } else if (which==='skill'||which==='local') {
+      title=t(which==='local'?'board':'difficulty')
+      html=row(btn('classic',t('classic'),!save.paws), btn('paws',icon('paw')+t('paws'),save.paws))+
+        '<p>'+t('paws')+' · '+t('pawRule')+'</p>'
+      if (which==='skill') html+=skills.map((k,i)=>'<button data-skill="'+i+'" class="difficulty '+(i===save.skill?'chosen':'')+'"><b>'+t(k)+'</b><span>'+t(k+'Info')+'</span></button>').join('')
     } else if (which==='reset') {
       title=t('resetAsk')
       html=pictures+row(btn('reset',t('reset')),btn('keep',t('keep'),true))
@@ -484,6 +503,13 @@
     const b=e.target.closest('button')
     if (!b) return
     const {level,skill,do:action}=b.dataset
+    if (action==='classic'||action==='paws') {
+      const mode=dialogKind==='local'?'local':'ai'
+      closePanel()
+      save.paws=action==='paws'
+      start(mode)
+      return
+    }
     closePanel()
     if (level!==undefined) {
       save.level=Number(level)
@@ -518,7 +544,7 @@
     else if (mode==='puzzle'&&save.mode==='puzzle'&&review===null) show('levels')
     else start(mode)
   }
-  $('current').onclick=()=>show(save.mode==='puzzle'?'levels':'skill')
+  $('current').onclick=()=>show(save.mode==='puzzle'?'levels':save.mode==='local'?'local':'skill')
   $('hint').onclick=suggest
   $('undo').onclick=undo
   $('reset').onclick=()=>{

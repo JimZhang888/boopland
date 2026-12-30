@@ -879,3 +879,17 @@ dialog .modal:has(#craft) #detail {
     margin-top: 4px;
   }
 }
+
+#twins {
+  margin: 8px 0;
+  padding: 6px;
+  border: 1px solid #c9a377;
+  border-radius: 12px;
+  background: #fff4d9;
+}
+#twins summary {
+  color: #7d4e32;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 5px;
+}

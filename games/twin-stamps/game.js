@@ -2674,6 +2674,40 @@ function sequence(l, prev, s, a) {
   );
 }
 
+// Compare two specific sightings on the recipient's map. Do not consult
+// the sender's destination, even if this particular placement is impossible.
+function tracePins(l, s, pins) {
+  if (s.relay || s.phase !== 2 || pins.length !== 2 || pins[0] === pins[1] ||
+      pins.some((p, i) => !Number.isInteger(p) || p < 0 || p >= 16 ||
+        l.hidden.includes(p) || l.map[p] !== s.stamps[i])) return [];
+  const adjacent = toward(pins[0]).filter(i => !l.hidden.includes(i));
+  return l.anchor ? adjacent.filter(i => toward(pins[1]).includes(i)) : adjacent.filter(i => i === pins[1]);
+}
+let tracing = false, pins = [-1, -1], activePin = 0;
+function clearPins() {
+  tracing = false;
+  pins = [-1, -1];
+  activePin = 0;
+}
+function widget(a) {
+  if (state.phase !== 2 || state.relay) return false;
+  if (a === 'tracePins') tracing = !tracing;
+  else if (inside(a, 'q', 2)) {
+    activePin = number(a);
+    tracing = true;
+  } else if (a === 'clearPins') {
+    pins = [-1, -1];
+    activePin = 0;
+  } else if (tracing && inside(a, 'w', 16)) {
+    const i = number(a);
+    if (l.hidden.includes(i) || l.map[i] !== state.stamps[activePin]) return true;
+    if (pins[1 - activePin] === i) pins[1 - activePin] = -1;
+    pins[activePin] = pins[activePin] === i ? -1 : i;
+    if (pins[activePin] >= 0) activePin = 1 - activePin;
+  } else return false;
+  draw();
+  return true;
+}
 function render(l, s) {
   if (s.relay) return relayRender(l, s);
   if (s.phase === 1 || s.phase === -1) {
@@ -2693,6 +2727,7 @@ function render(l, s) {
     at = receive ? 65 + extension * 0.5 : 5 + extension * 0.35,
     goal = done(l, s);
   const size = receive ? 72 : 61;
+  const matches = tracePins(l, s, pins);
 
   let v = loop(16, i => {
     const j = rotate(i, s.rot),
@@ -2721,6 +2756,16 @@ function render(l, s) {
     if (goal && options(l, s).includes(i))
       body += rect(-size / 2 + 4, -size / 2 + 4, size - 8, size - 8, N, 6, M, 3, 'stroke-dasharray="4 5"');
     if (s.guess === i) body += sign(18, -19, goal);
+    if (!hidden && s.phase === 2) {
+      if (pins.includes(i)) {
+        const m = pins.indexOf(i);
+        body += dot(-22, -21, 12, m ? A : M, W, 1.5) + label(-22, -21, m + 1, 16, W);
+      }
+      if (matches.includes(i)) body += rect(-31, -31, 62, 62, N, 8, M, 3, 'stroke-dasharray="6 4"');
+      if (tracing) return l.map[i] === s.stamps[activePin]
+        ? tap('w' + i, x, y, size, size, t('place' + l.map[i]), body + dot(24, 23, 5, M))
+        : group(x, y, body);
+    }
     return receive && !hidden && s.phase === 2
       ? tap('m' + i, x, y, size, size, t('place' + l.map[i]), body)
       : group(x, y, body);
@@ -2738,6 +2783,10 @@ function render(l, s) {
       (l.anchor ? label(0, 0, '+', 22) : arrow(0, 0)) +
       stamp(s.stamps[1], 54, 0, 0.95),
   );
+  if (s.phase === 2) v += loop(2, i =>
+    tap('q' + i, 156 + i * 108, 33 + extension * 0.19, 72, 60, t('tracePins') + ' ' + (i + 1),
+      (tracing && activePin === i ? rect(-32, -28, 64, 56, N, 10, i ? A : M, 2.7) : '') +
+      dot(-26, -16, 10, i ? A : M) + label(-26, -16, i + 1, 15, W)));
   return v;
 }
 function commands(l, s) {
@@ -2752,9 +2801,12 @@ function commands(l, s) {
         ? action('go', 'open')
         : s.phase === 3
           ? action('go', 'retry')
-          : action('help', 'help', false);
+          : action('tracePins', tracing ? 'findSpot' : 'tracePins', tracing) +
+            (pins.some(i => i >= 0) ? action('clearPins', 'clearPins', false) : action('help', 'help', false));
 }
 const statusLine = (l, s) =>
+  tracing && s.phase === 2 && !s.relay ? t('traceRule') +
+    (pins.every(i => i >= 0) ? '  ◇ × ' + tracePins(l, s, pins).length : '') :
   l.anchor && (s.phase === 0 || s.phase === -1 || s.phase === 2)
     ? report(s, s.phase === 2 ? 'readPair' : 'extraRules') + '\n' + t('gray')
     : s.relay
@@ -3026,6 +3078,7 @@ function save() {
   }
 }
 function enter(c, i, reset = false) {
+  clearPins();
   cancel();
   dialog.close();
   code = validCode(c) ? c : -1;
@@ -3105,6 +3158,7 @@ function showMove(a) {
   const prev = state,
     s = play(l, prev, a);
   if (!s) return;
+  clearPins();
   if (record.cursor >= 250) {
     // Compact loops only. A prefix without loops remains recoverable after reload.
     const seen = new Map();
@@ -3143,6 +3197,7 @@ function seek(d) {
   const k = record.cursor + d;
   if (!canUndo(l, state) || k < 0 || k >= record.states.length) return;
   cancel();
+  clearPins();
   state = record.states[(record.cursor = k)];
   cue = '';
   view = -1;
@@ -3315,6 +3370,7 @@ function act(a) {
   if (a === 'replay') return review();
   if (a === 'hint') {
     if (complete()) return;
+    clearPins();
     record.hint = true;
     cue = hint(l, state);
     save();

@@ -57,7 +57,8 @@
     const period = 2.38 - level * 0.048;
     let inPlay = false,
       aim = 210,
-      hold = false,
+      hold = null,
+      bankAngle = 0,
       delay = 0,
       lip = 133,
       cheer = 0,
@@ -96,15 +97,35 @@
     function move(x) {
       aim = clamp(x, 64, 356);
     }
-    function drop(x) {
-      move(x);
-      hold = false;
+    // A diagonal pull keeps the slot where the player first aimed.
+    // The coin may bank once along the polished rails before touching down.
+    function deflect(x, y) {
+      if (hold && y - hold.y >= 42 && Math.abs(x - hold.x) > 13) {
+        move(hold.x);
+        bankAngle = clamp((x - hold.x) * 95 / (y - hold.y), -150, 150);
+      } else {
+        bankAngle = 0;
+        move(x);
+      }
+    }
+    function flight(x, offset) {
+      const u = x + offset;
+      if (u < 60) return 120 - u;
+      if (u > 360) return 720 - u;
+      return u;
+    }
+    function drop(x, y) {
+      if (hold) deflect(x, y);
+      else move(x);
+      const offset = bankAngle;
+      hold = null;
+      bankAngle = 0;
       if (delay > 0 || !game.left) return;
       const id = next();
       game.left--;
       game.started = true;
       delay = 0.21;
-      air.push({ ...make(aim, 88, id), age: 0 });
+      air.push({ ...make(aim, 88, id), age: 0, offset });
       if (Math.abs(aim - gate) <= 25) {
         hits++;
         chime(hits + 1);
@@ -170,18 +191,22 @@
     const game = {
       left: limit,
       feat: 0,
-      down(x) {
-        hold = true;
+      down(x, y) {
+        hold = { x, y };
+        bankAngle = 0;
         move(x);
       },
-      move,
+      move: deflect,
       hover: move,
       up: drop,
       cancel() {
-        hold = false;
+        hold = null;
+        bankAngle = 0;
       },
       key(k) {
         if (k === 'ArrowLeft' || k === 'ArrowRight') move(aim + (k === 'ArrowLeft' ? -15 : 15));
+        else if (k === 'ArrowUp' || k === 'ArrowDown')
+          bankAngle = clamp(bankAngle + (k === 'ArrowUp' ? -30 : 30), -150, 150);
         else if (k === ' ' || k === 'Enter') drop(aim);
       },
       update(dt, time) {
@@ -199,6 +224,13 @@
             inPlay = true;
             o.y = lip + 18;
             o.vy = 75;
+            if (o.offset) {
+              const wall = o.x + o.offset < 60 || o.x + o.offset > 360;
+              const angle = Math.atan2(o.offset, 155);
+              o.x = flight(o.x, o.offset);
+              o.vx = 75 * Math.sin(angle) * (wall ? -0.82 : 1);
+              o.vy = 75 * Math.cos(angle);
+            }
             pieces.push(o);
             air.splice(i, 1);
             J.sparks(o.x, o.y, 4);
@@ -206,6 +238,11 @@
           }
         }
         for (const p of pieces) {
+          if (p.vx) {
+            p.x += p.vx * dt;
+            p.vx *= 0.93;
+            if (Math.abs(p.vx) < 0.01) p.vx = 0;
+          }
           p.y += p.vy * dt;
           p.vy *= 0.93;
         }
@@ -249,7 +286,11 @@
         box(40, 419, 340, 30, 10, '#5d4535', '#e6b574', 2);
         for (let x = 75; x < 365; x += 45) line([x - 6, 429, x, 435, x + 6, 429], '#e4b579', 2);
         for (const p of won) coin(p, 418 + p.life * 155, 1 - p.life * 1.28);
-        for (const p of air) if (p.age > 0) coin(p, 77 + (lip - 59) * Math.pow(p.age / 0.29, 1.5));
+        for (const p of air) if (p.age > 0) {
+          const f = p.age / 0.29;
+          const flying = p.offset ? { ...p, x: flight(p.x, p.offset * f), a: p.a + f * p.offset / 32 } : p;
+          coin(flying, 77 + (lip - 59) * Math.pow(f, 1.5));
+        }
         box(35, 33, 350, 56, 22, '#b46b42', edge);
         box(35, 26, 350, 56, 22, wash('#fff1c1', '#f8cc81', 27, 88), edge, 2);
         box(61, 46, 298, 15, 8, '#7d5136', '#f9e6a5', 2);
@@ -257,7 +298,19 @@
         if (game.left) {
           c.save();
           c.setLineDash([4, 6]);
-          line([aim, 80, aim, lip + 11], hold ? '#fffcce' : '#fff4ceaa', 2);
+          if (bankAngle) {
+            const points = [];
+            for (let i = 0; i <= 16; i++) {
+              const f = i / 16;
+              points.push(flight(aim, bankAngle * f), 77 + (lip - 59) * Math.pow(f, 1.5));
+            }
+            line(points, '#704333', 6);
+            line(points, '#fff4be', 3);
+            const x = flight(aim, bankAngle);
+            oval(x, lip + 18, 18, 18, '#ffefae66', '#fffcdd', 3);
+            c.setLineDash([]);
+            oval(x, lip + 18, 4, 4, '#fffad8', edge, 1.5);
+          } else line([aim, 80, aim, lip + 11], hold ? '#fffcce' : '#fff4ceaa', 2);
           c.restore();
           box(aim - 29, 13, 58, 72, 18, delay > 0 ? '#c98258' : '#78ac99', '#6a6347', 2);
           line([aim - 11, 84, aim, 95, aim + 11, 84], edge, 1, '#ffda89');

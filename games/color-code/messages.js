@@ -1,5 +1,9 @@
 BooplandI18n.register("color-code", {
   "zh-CN": {
+    "compare": "比较试猜",
+    "probeTip": "点 B 的印章换色。下表按已有公开线索计算每种反馈会留下几个候选。修改草稿不消耗次数。",
+    "risk": "最多剩 {max} · 平均 {mean}",
+    "useB": "采用 B 草稿",
     "title": "猜色密码",
     "history": "推理记录",
     "clues": "线索",
@@ -79,6 +83,10 @@ BooplandI18n.register("color-code", {
     "first": "首局"
   },
   "en": {
+    "compare": "Compare guesses",
+    "probeTip": "Tap stamps in B to change them. Based on public clues, the table shows how many candidates each response would leave. Editing uses no turns.",
+    "risk": "At most {max} left · Mean {mean}",
+    "useB": "Use draft B",
     "title": "Color Code",
     "history": "Guess sheet",
     "clues": "Clues",
@@ -158,6 +166,10 @@ BooplandI18n.register("color-code", {
     "first": "First try"
   },
   "ja": {
+    "compare": "予想を比較",
+    "probeTip": "B の印をタップして変更。公開ヒントから各結果で残る候補数を表示。編集で回数は減りません。",
+    "risk": "最大 {max} 通り・平均 {mean}",
+    "useB": "B を下書きに",
     "title": "色の暗号",
     "history": "推理ノート",
     "clues": "手がかり",
@@ -237,6 +249,10 @@ BooplandI18n.register("color-code", {
     "first": "初回"
   },
   "ko": {
+    "compare": "추측 비교",
+    "probeTip": "B의 도장을 눌러 바꿔 보세요. 공개 단서에 따라 각 결과에서 남는 후보 수를 표시해요. 편집은 횟수를 쓰지 않아요.",
+    "risk": "최대 {max}개 · 평균 {mean}",
+    "useB": "초안 B 사용",
     "title": "색 암호",
     "history": "추리 기록",
     "clues": "단서",
@@ -316,6 +332,10 @@ BooplandI18n.register("color-code", {
     "first": "첫 판"
   },
   "fr": {
+    "compare": "Comparer les essais",
+    "probeTip": "Touchez les tampons B pour les changer. Les indices publics donnent le nombre de candidats restants par réponse. Modifier ne coûte aucun essai.",
+    "risk": "Au plus {max} · Moyenne {mean}",
+    "useB": "Adopter B",
     "title": "Code couleur",
     "history": "Carnet d’essais",
     "clues": "Indices",
@@ -395,6 +415,10 @@ BooplandI18n.register("color-code", {
     "first": "1re partie"
   },
   "de": {
+    "compare": "Versuche vergleichen",
+    "probeTip": "Tippe auf die Stempel in B. Die Tabelle zeigt anhand der offenen Hinweise, wie viele Möglichkeiten je Antwort bleiben. Änderungen kosten keinen Versuch.",
+    "risk": "Max. {max} übrig · Ø {mean}",
+    "useB": "Entwurf B nutzen",
     "title": "Farbcode",
     "history": "Ratebogen",
     "clues": "Hinweise",
@@ -474,6 +498,10 @@ BooplandI18n.register("color-code", {
     "first": "Erste Runde"
   },
   "es": {
+    "compare": "Comparar intentos",
+    "probeTip": "Toca los sellos de B para cambiarlos. Según las pistas públicas, la tabla muestra cuántas opciones quedarían por respuesta. Editar no gasta intentos.",
+    "risk": "Máximo {max} · Media {mean}",
+    "useB": "Usar borrador B",
     "title": "Código de colores",
     "history": "Hoja de intentos",
     "clues": "Pistas",
@@ -553,6 +581,10 @@ BooplandI18n.register("color-code", {
     "first": "1.ª partida"
   },
   "pt-BR": {
+    "compare": "Comparar palpites",
+    "probeTip": "Toque nos carimbos de B para mudar. A tabela mostra quantas opções restariam por resposta com as pistas públicas. Editar não gasta tentativas.",
+    "risk": "Máx. {max} · Média {mean}",
+    "useB": "Usar rascunho B",
     "title": "Código de cores",
     "history": "Folha de tentativas",
     "clues": "Pistas",
@@ -632,6 +664,10 @@ BooplandI18n.register("color-code", {
     "first": "1ª partida"
   },
   "vi": {
+    "compare": "So sánh lượt đoán",
+    "probeTip": "Chạm dấu ở B để đổi. Theo gợi ý công khai, bảng cho biết còn bao nhiêu khả năng sau mỗi phản hồi. Chỉnh sửa không tốn lượt.",
+    "risk": "Còn tối đa {max} · TB {mean}",
+    "useB": "Dùng bản B",
     "title": "Mật mã màu",
     "history": "Lịch sử suy luận",
     "clues": "Manh mối",
@@ -711,6 +747,10 @@ BooplandI18n.register("color-code", {
     "first": "Ván đầu"
   },
   "tr": {
+    "compare": "Tahminleri karşılaştır",
+    "probeTip": "B damgalarına dokunarak değiştir. Tablo açık ipuçlarından her yanıt için kalan aday sayısını gösterir. Düzenleme hak harcamaz.",
+    "risk": "En çok {max} · Ort. {mean}",
+    "useB": "B taslağını kullan",
     "title": "Renk şifresi",
     "history": "Tahmin geçmişi",
     "clues": "İpuçları",
@@ -790,6 +830,10 @@ BooplandI18n.register("color-code", {
     "first": "İlk oyun"
   },
   "id": {
+    "compare": "Bandingkan tebakan",
+    "probeTip": "Ketuk cap di B untuk mengubahnya. Tabel menampilkan sisa kemungkinan tiap tanggapan berdasarkan petunjuk terbuka. Mengedit tidak memakai giliran.",
+    "risk": "Maks. {max} · Rata-rata {mean}",
+    "useB": "Pakai draf B",
     "title": "Kode Warna",
     "history": "Riwayat tebakan",
     "clues": "Petunjuk",
@@ -869,6 +913,10 @@ BooplandI18n.register("color-code", {
     "first": "Gim pertama"
   },
   "zh-TW": {
+    "compare": "比較試猜",
+    "probeTip": "點 B 的印章換色。下表按已有公開線索計算每種回饋會留下幾個候選。修改草稿不消耗次數。",
+    "risk": "最多剩 {max} · 平均 {mean}",
+    "useB": "採用 B 草稿",
     "title": "猜色密碼",
     "history": "推理記錄",
     "clues": "線索",
@@ -948,6 +996,10 @@ BooplandI18n.register("color-code", {
     "first": "首局"
   },
   "ru": {
+    "compare": "Сравнить варианты",
+    "probeTip": "Меняй печати в B касанием. Таблица показывает, сколько вариантов останется при каждом отклике по открытым подсказкам. Правки не тратят ход.",
+    "risk": "Макс. {max} · В среднем {mean}",
+    "useB": "Выбрать B",
     "title": "Цветовой код",
     "history": "История попыток",
     "clues": "Подсказки",
@@ -1027,6 +1079,10 @@ BooplandI18n.register("color-code", {
     "first": "Первая игра"
   },
   "it": {
+    "compare": "Confronta tentativi",
+    "probeTip": "Tocca i timbri B per cambiarli. La tabella indica quante possibilità restano per ogni esito in base agli indizi pubblici. Modificare non costa tentativi.",
+    "risk": "Massimo {max} · Media {mean}",
+    "useB": "Usa bozza B",
     "title": "Codice a colori",
     "history": "Tentativi",
     "clues": "Indizi",

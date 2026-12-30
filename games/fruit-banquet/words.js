@@ -1,5 +1,7 @@
 BooplandI18n.register('fruit-banquet', {
   "zh-CN": {
+    "cycle": "三桌轮换",
+    "cycleRule": "原来每桌各点一席。小圆点是原桌，大底色预演新桌。↔ 反转方向。",
     "help": "玩法",
     "close": "关闭",
     "again": "重来",
@@ -78,6 +80,8 @@ BooplandI18n.register('fruit-banquet', {
     "intro": "点选或划过空位。每桌连起五人，三票定菜。"
   },
   "en": {
+    "cycle": "Three-way swap",
+    "cycleRule": "Pick one per table. Dots show old tables, backgrounds preview new ones. ↔ reverses.",
     "help": "How to play",
     "close": "Close",
     "again": "Retry",
@@ -156,6 +160,8 @@ BooplandI18n.register('fruit-banquet', {
     "intro": "Tap or sweep empty seats. Connect five, three votes win."
   },
   "ja": {
+    "cycle": "3卓交換",
+    "cycleRule": "各卓から1席選ぶ。丸は元の卓、背景は新しい卓。↔で逆順。",
     "help": "遊び方",
     "close": "閉じる",
     "again": "やり直す",
@@ -234,6 +240,8 @@ BooplandI18n.register('fruit-banquet', {
     "intro": "空席をタップかスワイプ。5人をつなぎ3票で決定。"
   },
   "ko": {
+    "cycle": "세 탁자 교환",
+    "cycleRule": "탁자마다 한 자리씩 골라요. 원은 원래 탁자, 배경은 새 탁자예요. ↔로 반전해요.",
     "help": "게임 방법",
     "close": "닫기",
     "again": "다시",
@@ -312,6 +320,8 @@ BooplandI18n.register('fruit-banquet', {
     "intro": "빈자리를 누르거나 훑어요. 다섯 명을 잇고 세 표로 결정해요."
   },
   "fr": {
+    "cycle": "Échange à trois",
+    "cycleRule": "Une place par table. Rond pour la table initiale, fond pour la nouvelle. ↔ inverse.",
     "help": "Règles",
     "close": "Fermer",
     "again": "Rejouer",
@@ -390,6 +400,8 @@ BooplandI18n.register('fruit-banquet', {
     "intro": "Touche ou glisse sur cinq places. Trois voix gagnent."
   },
   "de": {
+    "cycle": "Ringtausch",
+    "cycleRule": "Je Tisch ein Platz. Punkte zeigen alte Tische, Flächen die neuen. ↔ kehrt um.",
     "help": "Anleitung",
     "close": "Schließen",
     "again": "Neustart",
@@ -468,6 +480,8 @@ BooplandI18n.register('fruit-banquet', {
     "intro": "Tippe oder wische über fünf Plätze. Drei Stimmen siegen."
   },
   "es": {
+    "cycle": "Rotar tres",
+    "cycleRule": "Elige un sitio por mesa. Punto anterior, fondo nuevo. ↔ invierte el giro.",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "again": "Reiniciar",
@@ -546,6 +560,8 @@ BooplandI18n.register('fruit-banquet', {
     "intro": "Toca o desliza por cinco sitios. Ganan tres votos."
   },
   "pt-BR": {
+    "cycle": "Troca tripla",
+    "cycleRule": "Escolha um lugar por mesa. Ponto é mesa antiga, fundo é nova. ↔ inverte.",
     "help": "Como jogar",
     "close": "Fechar",
     "again": "Reiniciar",
@@ -624,6 +640,8 @@ BooplandI18n.register('fruit-banquet', {
     "intro": "Toque ou arraste por cinco lugares. Três votos vencem."
   },
   "vi": {
+    "cycle": "Đổi ba bên",
+    "cycleRule": "Chọn một chỗ mỗi bàn. Chấm là bàn cũ, nền là bàn mới. ↔ để đảo.",
     "help": "Cách chơi",
     "close": "Đóng",
     "again": "Chơi lại",
@@ -702,6 +720,8 @@ BooplandI18n.register('fruit-banquet', {
     "intro": "Chạm hoặc vuốt qua ghế trống. Nối năm ghế mỗi bàn, ba phiếu quyết định món."
   },
   "tr": {
+    "cycle": "Üçlü değişim",
+    "cycleRule": "Her masadan bir yer seç. Nokta eski, zemin yeni masadır. ↔ yönü değiştirir.",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "again": "Baştan",
@@ -780,6 +800,8 @@ BooplandI18n.register('fruit-banquet', {
     "intro": "Boş yerlere dokun ya da parmağını sürükle. Beş yeri bağla, üç oyla meyveyi seç."
   },
   "id": {
+    "cycle": "Tukar tiga",
+    "cycleRule": "Pilih satu kursi tiap meja. Titik untuk meja lama, latar untuk yang baru. ↔ membalik arah.",
     "help": "Cara bermain",
     "close": "Tutup",
     "again": "Ulang",
@@ -858,6 +880,8 @@ BooplandI18n.register('fruit-banquet', {
     "intro": "Ketuk atau usap kursi kosong. Hubungkan lima kursi per meja. Tiga suara menentukan buah."
   },
   "zh-TW": {
+    "cycle": "三桌輪換",
+    "cycleRule": "原來每桌各點一席。小圓點是原桌，大底色預演新桌。↔ 反轉方向。",
     "help": "玩法",
     "close": "關閉",
     "again": "重來",
@@ -936,6 +960,8 @@ BooplandI18n.register('fruit-banquet', {
     "intro": "點選或劃過空位。每桌連起五人，三票定菜。"
   },
   "ru": {
+    "cycle": "Обмен втроём",
+    "cycleRule": "По месту с каждого стола. Круг — старый стол, фон — новый. ↔ меняет направление.",
     "help": "Как играть",
     "close": "Закрыть",
     "again": "Заново",
@@ -1014,6 +1040,8 @@ BooplandI18n.register('fruit-banquet', {
     "intro": "Касайся свободных мест или веди по ним. За столом пять гостей, три голоса решают выбор."
   },
   "it": {
+    "cycle": "Scambio a tre",
+    "cycleRule": "Scegli un posto per tavolo. Punto per il vecchio tavolo, sfondo per il nuovo. ↔ inverte.",
     "help": "Come si gioca",
     "close": "Chiudi",
     "again": "Riavvia",

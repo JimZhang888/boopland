@@ -8,7 +8,7 @@
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css?v=64fccf8bd545">
+<link rel="stylesheet" href="style.css?v=7edfaa04ad3f">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="back" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M3 12q11-.5 18 0"/></symbol>
   <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
@@ -58,6 +58,7 @@
         <button id="stop"><svg><use href="#pause"/></svg><span></span><kbd>P</kbd></button>
         <button id="frame"><svg><use href="#step"/></svg><span data-i18n="frame"></span><kbd>→</kbd></button>
       </div>
+      <div id="retakes" hidden><span data-i18n="retake"></span></div>
       <div id="actions">
         <button id="undo"><svg><use href="#rewind"/></svg><span data-i18n="undo"></span><kbd>Z</kbd></button>
         <button id="shutter"><svg><use href="#snap"/></svg><span data-i18n="shoot"></span></button>
@@ -81,6 +82,7 @@
     <div id="rules">
       <canvas width="560" height="122" id="lesson"></canvas>
       <p data-i18n="rule1"></p><p data-i18n="rule2"></p><p data-i18n="rule3"></p><p class="starRule" data-i18n="starRule"></p><p class="medal" data-i18n="medal"></p>
+      <p data-i18n="reRule"></p>
       <p class="controls" data-i18n="keys"></p><p class="controls" data-i18n="pad"></p>
       <button class="primary" id="ok" data-i18n="close"></button>
     </div>
@@ -94,9 +96,9 @@
   </div>
 </div>
 <script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
-<script src="./words.js?v=ef73c3799eb1"></script>
-<script src="./river.js"></script>
+<script src="./words.js?v=a99025d80da9"></script>
+<script src="./river.js?v=047abb891278"></script>
 <script src="./paint.js"></script>
-<script src="./game.js?v=3ce5168c70ed"></script>
+<script src="./game.js?v=752e4c56cde7"></script>
 </body>
 </html>

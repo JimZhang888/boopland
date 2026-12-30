@@ -50,6 +50,19 @@ window.Rally = (() => {
     const spin = clamp(x) * (cut?.25:1-drive*.86);
     return { spin, aim:clamp(x*1.23)*drive, drive, cut };
   }
+  // A diagonal backswing sets the initial lane. A distinct sideways reversal
+  // before release brushes the opposite face, trading some drive for spin.
+  function brush(path,x,y) {
+    if(y>-.22)path.corner=null;
+    const old=path.corner;
+    if(y<=-.32&&Math.abs(x)>=.22&&(!old||Math.sign(x)===Math.sign(old.x)&&Math.abs(x)>=Math.abs(old.x))){
+      path.corner={x,y};
+    }
+    const a=path.corner;
+    if(!a||Math.sign(a.x)*(a.x-x)<.19||Math.abs(y-a.y)>.14)return gesture(x,y);
+    const lane=gesture(a.x,a.y),drive=lane.drive*.72;
+    return {...lane,drive,spin:clamp((x-a.x)*1.28)*(1-.29*drive),hook:true};
+  }
   function inside(x,y) { return Math.abs(x)<=1+1e-9 && y>=-1e-9 && y<=1+1e-9; }
   // Closed-form flight. A faint pre-bounce drift changes into a sideways
   // impulse and a shorter, lower parabola on contact with the paper surface.
@@ -78,6 +91,7 @@ window.Rally = (() => {
     const s=flight(true,from,{...stroke,spin,drive,carry:residual},
       cut?1.17:1.004-.235*drive+(1-quality)*.19+(first?.07:0));
     s.quality=quality;
+    if(stroke.hook)s.hook=true;
     return s;
   }
   function opponent(cpu,from,turn,rule,rand=Math.random) {
@@ -156,5 +170,5 @@ window.Rally = (() => {
     }
     return state.result;
   }
-  return {clamp,rivals,cups,lessons,spec,fresh,ring,gesture,inside,position,player,opponent,footwork,study,serveByCpu,resolve};
+  return {clamp,rivals,cups,lessons,spec,fresh,ring,gesture,brush,inside,position,player,opponent,footwork,study,serveByCpu,resolve};
 })();

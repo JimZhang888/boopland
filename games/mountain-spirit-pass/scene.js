@@ -238,6 +238,16 @@ class Scene{
       c.restore();
     }
     if(king)monster(c,king,time);
+    if(chosen&&chosen.type!==1){
+      const aim=b.target(chosen);
+      if(aim){
+        c.save();c.setLineDash([6,6]);c.strokeStyle='#953a25';c.lineWidth=2.8;
+        c.beginPath();c.moveTo(chosen.x,chosen.y-10);c.lineTo(aim.x,aim.y-10);c.stroke();c.restore();
+        const area=stats(chosen).area;
+        const radius=area&&!(chosen.type===2&&chosen.branch===2)?area:22;
+        ring(c,aim,radius,'#af4c28','#ffde711f',false);
+      }
+    }
     this.fx=this.fx.filter(f=>(f.life-=elapsed)>0);
     for(const f of this.fx)effect(c,f);
     if(ui.aim&&ui.mode){

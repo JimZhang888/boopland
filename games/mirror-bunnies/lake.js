@@ -4,7 +4,7 @@
   const width=6, height=4, n=width*height;
   const dx=[0,1,0,-1], dy=[-1,0,1,0];
   function start(level) {return {a:level.start[0],b:level.start[1],open:false,flip:false}}
-  const won=(level,s)=>s.a===level.home[0] && s.b===level.home[1];
+  const won=(level,s)=>s.a===level.home[0] && s.b===level.home[1] && (!level.flowers || s.picked===3);
   function reflect(d,flip) {return (d%2===+flip) ? d^2 : d}
   function hop(ground,from,d,open) {
     let p=from, events=0;
@@ -35,12 +35,13 @@
     const b=hop(level.tiles[1],s.b,reflect(d,s.flip),s.open);
     const events=a.events|b.events;
     if(a.p===s.a && b.p===s.b && !events) return null;
-    return {a:a.p,b:b.p,open:s.open||!!(events&4),flip:s.flip!==!!(events&8),events,paths:[a.route,b.route]}
+    const picked=(s.picked||0)|(level.flowers?.[0]===a.p?1:0)|(level.flowers?.[1]===b.p?2:0);
+    return {a:a.p,b:b.p,...(level.flowers?{picked}:{}),open:s.open||!!(events&4),flip:s.flip!==!!(events&8),events,paths:[a.route,b.route]}
   }
   function search(level,s=start(level),targets=false,forbidden=0) {
-    const seen=new Uint8Array(n*n*4), queue=[], solutions=[];
+    const seen=new Uint8Array(n*n*(level.flowers?16:4)), queue=[], solutions=[];
     function add(p,path,events) {
-      const id=((p.a*n+p.b)*2+(+p.open))*2+(+p.flip);
+      const id=((p.a*n+p.b)*2+(+p.open))*2+(+p.flip)+(p.picked||0)*n*n*4;
       if(!seen[id]) {seen[id]=1;queue.push({s:p,path,events})}
     }
     add(s,'',0);
@@ -107,8 +108,25 @@
     const curated={24:2751506,30:3077732,48:4056410,60:4708862,63:7922331,83:5959395,84:6013766,85:6068137,86:6122508,95:9662203,96:9716574,97:8245767,98:7537549,99:16742988};
     return generate(curated[k]||684013+k*54371, Math.floor((k-1)/20),(k-1)%20)
   }
+  // One flower on each bank. Fixed positions keep old paths reproducible.
+  // Each pair forces a detour beyond the ordinary shortest path.
+  const gardens=[
+    [16,2], [19,9], [17,9], [3,11], [15,11], [12,9], [6,5], [7,19], [17,10], [21,21],
+    [14,21], [1,21], [4,11], [11,2], [16,21], [6,16], [11,23], [19,1], [13,3], [20,16],
+    [8,5], [6,0], [15,4], [4,17], [17,9], [17,18], [17,8], [9,19], [19,23], [18,4],
+    [4,9], [7,6], [11,17], [22,17], [13,11], [17,7], [5,23], [6,22], [6,21], [5,9],
+    [13,20], [20,21], [7,17], [7,22], [20,10], [5,8], [6,23], [0,14], [5,16], [2,9],
+    [4,1], [19,23], [18,11], [6,14], [3,20], [23,20], [19,14], [0,16], [18,21], [2,20],
+    [21,23], [8,3], [22,20], [4,9], [18,23], [3,23], [20,0], [17,1], [5,11], [9,3],
+    [11,1], [23,15], [22,21], [18,17], [21,12], [8,17], [17,11], [23,4], [21,18], [21,5],
+    [21,18], [12,4], [3,11], [6,9], [15,0], [7,20], [11,5], [23,23], [0,17], [7,2],
+    [0,11], [19,23], [3,11], [2,5], [11,11], [3,6], [22,6], [5,20], [12,8], [1,19]
+  ];
+  function garden(k, level=campaign(k)) {
+    return {...level,flowers:gardens[k-1].slice()};
+  }
   function daily(day) {return generate(day*5701,1+day%4,8+(day%12))}
-  const api={width,height,n,reflect,start,step,won,search,valid,blank,campaign,daily,generate};
+  const api={width,height,n,reflect,start,step,won,search,valid,blank,campaign,garden,daily,generate};
   if(typeof module!=='undefined') module.exports=api;
   else root.MirrorLake=api;
 })(globalThis);

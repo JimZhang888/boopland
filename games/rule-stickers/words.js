@@ -1,5 +1,7 @@
 BooplandI18n.register('rule-stickers', {
   'zh-CN': {
+    peel: "再点刚移的贴纸，借用一步（每局一次）。",
+    returning: "迈步后回到虚线框。再点 ↶ 可取消。",
     title: '禁令贴到哪儿好',
     goal: '把禁令贴给一整类物件。让苹果浮成桥，又要让另一头的苹果落下压住开关。',
     help: '玩法',
@@ -52,6 +54,8 @@ BooplandI18n.register('rule-stickers', {
     flipped: '禁令已换位，本步还能改一张。',
   },
   en: {
+    peel: "Tap the moved sticker again to borrow it for one step, once per round.",
+    returning: "Returns to the dashed box after stepping. Tap ↶ to cancel.",
     title: 'No Falling, Please',
     goal: 'A sticker affects every matching object. Keep apples afloat to cross, then let one fall onto a switch.',
     help: 'How to play',
@@ -105,6 +109,8 @@ BooplandI18n.register('rule-stickers', {
     flipped: 'Swapped. You may change one sticker.',
   },
   ja: {
+    peel: "移した札を再タップで1歩だけ借りる。1局1回。",
+    returning: "進むと点線の枠へ戻る。↶で解除。",
     title: '落ちるの禁止！',
     goal: '同じ物に全部効く禁止シール。リンゴを浮かせて渡り、今度は落としてスイッチを押そう。',
     help: '遊び方',
@@ -157,6 +163,8 @@ BooplandI18n.register('rule-stickers', {
     flipped: '交換済み。1枚変更できる。',
   },
   ko: {
+    peel: "옮긴 스티커를 다시 눌러 한 걸음만 빌려요. 판당 한 번이에요.",
+    returning: "한 걸음 후 점선 칸으로 돌아와요. ↶로 취소해요.",
     title: '떨어지면 안 돼',
     goal: '같은 종류 모두에게 적용되는 금지 딱지로 사과 다리를 건너고 사과를 떨어뜨려 스위치를 눌러요.',
     help: '게임 방법',
@@ -209,6 +217,8 @@ BooplandI18n.register('rule-stickers', {
     flipped: '교환 완료. 하나 바꿀 수 있어요.',
   },
   fr: {
+    peel: "Retouchez la vignette déplacée pour un prêt d’un pas, une fois par partie.",
+    returning: "Après le pas, retour au cadre pointillé. Touchez ↶ pour annuler.",
     title: 'Défense de tomber',
     goal: 'Un autocollant agit sur toute une famille. Fais flotter les pommes pour traverser puis tomber l’une d’elles sur le bouton.',
     help: 'Comment jouer',
@@ -263,6 +273,8 @@ BooplandI18n.register('rule-stickers', {
     flipped: 'Inversé. Change une règle.',
   },
   de: {
+    peel: "Tippe erneut auf den versetzten Sticker, um ihn einmal pro Runde für einen Schritt zu leihen.",
+    returning: "Nach dem Schritt zurück zum gestrichelten Feld. ↶ bricht ab.",
     title: 'Fallen verboten',
     goal: 'Ein Verbot gilt für alle Objekte einer Art. Lass Äpfel als Brücke schweben und dann einen auf den Schalter fallen.',
     help: 'Spielregeln',
@@ -316,6 +328,8 @@ BooplandI18n.register('rule-stickers', {
     flipped: 'Getauscht. Eine Änderung möglich.',
   },
   es: {
+    peel: "Toca de nuevo la pegatina movida para tomarla prestada un paso, una vez por partida.",
+    returning: "Volverá al recuadro punteado tras el paso. Toca ↶ para cancelar.",
     title: 'Prohibido caer',
     goal: 'Una pegatina afecta a toda una clase. Cruza sobre manzanas flotantes y deja caer una en el botón.',
     help: 'Cómo jugar',
@@ -370,6 +384,8 @@ BooplandI18n.register('rule-stickers', {
     flipped: 'Cambiados. Puedes cambiar una regla.',
   },
   'pt-BR': {
+    peel: "Toque de novo no adesivo movido para pegá-lo por um passo, uma vez por partida.",
+    returning: "Após o passo, volta ao quadro tracejado. Toque em ↶ para cancelar.",
     title: 'Proibido cair',
     goal: 'Um adesivo afeta toda uma categoria. Atravesse sobre maçãs flutuantes e solte uma no botão.',
     help: 'Como jogar',
@@ -423,6 +439,8 @@ BooplandI18n.register('rule-stickers', {
     flipped: 'Troca feita. Pode mudar uma regra.',
   },
   "vi": {
+    peel: "Chạm lại nhãn vừa dời để mượn một bước, mỗi ván một lần.",
+    returning: "Sau bước đi, nhãn về ô nét đứt. Chạm ↶ để hủy.",
     "title": "Dán lệnh cấm ở đâu?",
     "goal": "Mỗi nhãn cấm áp dụng cho mọi vật cùng loại. Cho táo lơ lửng làm cầu, rồi thả táo ở đầu kia xuống công tắc.",
     "help": "Cách chơi",
@@ -475,6 +493,8 @@ BooplandI18n.register('rule-stickers', {
     "flipped": "Đã đổi chỗ. Bạn vẫn có thể đổi một nhãn."
   },
   "tr": {
+    peel: "Taşıdığın etikete tekrar dokunup bir adım ödünç al. Turda bir kez.",
+    returning: "Adımdan sonra kesik çizgili kutuya döner. Vazgeçmek için ↶.",
     "title": "Yasağı nereye yapıştırmalı?",
     "goal": "Bir etiket aynı türdeki tüm nesneleri etkiler. Elmaları havada tutup köprü kur, sonra karşıdaki elmayı düğmenin üstüne düşür.",
     "help": "Nasıl oynanır",
@@ -527,6 +547,8 @@ BooplandI18n.register('rule-stickers', {
     "flipped": "Yerleri değişti. Bir etiketi taşıyabilirsin."
   },
   "id": {
+    peel: "Ketuk lagi stiker yang dipindah untuk meminjamnya satu langkah, sekali per ronde.",
+    returning: "Kembali ke kotak putus-putus setelah melangkah. Ketuk ↶ untuk batal.",
     "title": "Tempel Larangan di Mana?",
     "goal": "Satu stiker berlaku untuk semua benda sejenis. Biarkan apel melayang membentuk jembatan, lalu jatuhkan apel di seberang ke tombol.",
     "help": "Cara bermain",
@@ -579,6 +601,8 @@ BooplandI18n.register('rule-stickers', {
     "flipped": "Sudah bertukar. Kamu masih bisa mengubah satu stiker."
   },
   "zh-TW": {
+    peel: "再點剛移的貼紙，借用一步（每局一次）。",
+    returning: "邁步後回到虛線框。再點 ↶ 可取消。",
     "title": "禁令貼到哪兒好",
     "goal": "把禁令貼給一整類物件。讓蘋果浮成橋，又要讓另一頭的蘋果落下壓住開關。",
     "help": "玩法",
@@ -631,6 +655,8 @@ BooplandI18n.register('rule-stickers', {
     "flipped": "禁令已換位，本步還能改一張。"
   },
   "ru": {
+    peel: "Нажмите на перенесённую наклейку ещё раз, чтобы одолжить её на шаг. Один раз за раунд.",
+    returning: "После шага вернётся в пунктирную рамку. Нажмите ↶ для отмены.",
     "title": "Куда наклеить запрет?",
     "goal": "Наклейка действует на все предметы одного вида. Подвесьте яблоки в воздухе, чтобы пройти по ним, а затем уроните дальнее яблоко на кнопку.",
     "help": "Как играть",
@@ -683,6 +709,8 @@ BooplandI18n.register('rule-stickers', {
     "flipped": "Наклейки поменялись. Можно перенести одну из них."
   },
   "it": {
+    peel: "Tocca di nuovo l’adesivo spostato per prenderlo per un passo, una volta a partita.",
+    returning: "Torna nel riquadro tratteggiato dopo il passo. Tocca ↶ per annullare.",
     "title": "Dove metto il divieto?",
     "goal": "Ogni adesivo vale per tutti gli oggetti dello stesso tipo. Fai fluttuare le mele per creare un ponte, poi lascia cadere quella in fondo sull’interruttore.",
     "help": "Come si gioca",

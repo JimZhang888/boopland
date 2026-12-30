@@ -17,7 +17,7 @@
     const previousHP=state.battle?.enemies.map(e=>e.hp);
     const result=E.dispatch(state,action);
     if(!result.ok){toast(t(result.error==='energy'?'notEnough':'choose'));return false;}
-    selected=null;rewardChoice=null;
+    selected=state.phase==='battle'&&action.type==='endTurn'?(action.keep??null):null;rewardChoice=null;
     if(state.phase==='battle'&&!state.battle.enemies[target]?.hp)target=state.battle.enemies.findIndex(e=>e.hp>0);
     if(prev!==state.phase)target=0;
     save();render();
@@ -74,12 +74,22 @@
     }).join('')}</div><div class="map-legend">${['combat','elite','camp','shop','event','boss'].map(k=>`<span>${A.icon(k==='combat'?'attack':k)}${h(t(k))}</span>`).join('')}</div></section>`;
   }
   function intent(e){const parts=[];if(e.intent.hits)parts.push(t('intent_attack',{n:E.intentDamage(state,e),h:e.intent.hits}));for(const k of ['block','weak','poison','strength'])if(e.intent[k])parts.push(t('intent_'+k,{n:e.intent[k]}));return parts.join(' · ');}
+  function foldButton(energy){
+    return `<button class="fold-turn" data-action="fold" aria-keyshortcuts="B" title="${h(t('foldRule'))}" ${energy<1?'disabled':''}>${h(t('foldKeep'))} · 1 ${A.icon('lantern')}</button>`;
+  }
+  function foldChoice(){
+    const chosen=state.deck.find(c=>c.uid===selected);
+    if(!chosen||state.player.energy<1||!state.battle.hand.includes(selected))return;
+    openModal(t('foldKeep'),
+      `<div class="fold-choice">${cardHTML(chosen)}<p>${h(t('foldRule'))}</p></div>`,
+      `<button data-modal="close">${h(t('cancel'))}</button><button class="primary" data-modal="keep-end">${h(t('endTurn'))}</button>`,'fold');
+  }
   function renderBattle(){
     const focus=$('stage').contains(document.activeElement)?document.activeElement.closest('[data-action]'):null;
     const focusSelector=focus?`[data-action="${CSS.escape(focus.dataset.action)}"]${focus.hasAttribute('data-value')?`[data-value="${CSS.escape(focus.dataset.value)}"]`:''}`:null;
     const scroll=$('hand')?.scrollLeft||0,b=state.battle,p=state.player;
     const chosen=state.deck.find(c=>c.uid===selected),can=selected!==null&&!E.canPlay(state,selected,target);
-    $('stage').innerHTML=`<section class="battle-page"><div class="battle-top"><span>${h(t('turn',{n:b.turn}))}</span><div class="pile-counts">${['draw','discard','exhaust'].map(k=>`<button data-action="pile" data-value="${k}" title="${h(t(k))}">${h(t(k))} <b>${b[k].length}</b></button>`).join('')}</div></div><div class="arena act-${state.act}"><div class="fighter player"><div class="fighter-art">${A.actor('player')}</div><div class="block-value">${A.icon('skill')} ${p.block}</div><div class="status-list">${statuses(p)}</div></div><div class="opponents">${b.enemies.map((e,i)=>`<button class="fighter enemy ${i===target?'targeted':''}${e.hp<=0?' defeated':''}" data-action="target" data-value="${i}" ${e.hp<=0?'disabled':''} aria-label="${h(t('enemy_'+e.key)+', '+t('health')+' '+e.hp+', '+intent(e))}" aria-pressed="${i===target}"><div class="intent ${e.intent.hits?'danger':''}">${e.hp>0?h(intent(e)):'✓'}</div><div class="fighter-art">${A.actor(e.key)}</div><span class="enemy-name">${h(t('enemy_'+e.key))}</span><div class="enemy-meter"><i style="width:${e.hp/e.maxHp*100}%"></i><span>${e.hp}/${e.maxHp}${e.block?' · ◇ '+e.block:''}</span></div><div class="status-list">${statuses(e)}</div></button>`).join('')}</div></div><div class="hand-area"><div class="hand-caption"><span>${h(chosen?(E.getCard(chosen.id).target==='enemy'?t('selectTarget'):name(chosen)):t('selectCard'))}</span><strong class="energy-orb">${A.icon('lantern')} ${p.energy}</strong></div><div id="hand" class="hand">${b.hand.map(uid=>cardHTML(state.deck.find(c=>c.uid===uid),{action:'select',hand:true,selected:uid===selected})).join('')}</div></div><div class="battle-controls"><div class="player-resources"><span title="${h(t('health'))}">${A.icon('heal')} ${p.hp}</span><span title="${h(t('block'))}">${A.icon('skill')} ${p.block}</span></div><button class="primary" data-action="play" ${can?'':'disabled'}>${h(chosen&&p.energy<E.getCard(chosen.id).cost?t('notEnough'):t('play'))}</button><button data-action="endTurn">${h(t('endTurn'))}</button></div></section>`;
+    $('stage').innerHTML=`<section class="battle-page"><div class="battle-top"><span>${h(t('turn',{n:b.turn}))}</span><div class="pile-counts">${['draw','discard','exhaust'].map(k=>`<button data-action="pile" data-value="${k}" title="${h(t(k))}">${h(t(k))} <b>${b[k].length}</b></button>`).join('')}</div></div><div class="arena act-${state.act}"><div class="fighter player"><div class="fighter-art">${A.actor('player')}</div><div class="block-value">${A.icon('skill')} ${p.block}</div><div class="status-list">${statuses(p)}</div></div><div class="opponents">${b.enemies.map((e,i)=>`<button class="fighter enemy ${i===target?'targeted':''}${e.hp<=0?' defeated':''}" data-action="target" data-value="${i}" ${e.hp<=0?'disabled':''} aria-label="${h(t('enemy_'+e.key)+', '+t('health')+' '+e.hp+', '+intent(e))}" aria-pressed="${i===target}"><div class="intent ${e.intent.hits?'danger':''}">${e.hp>0?h(intent(e)):'✓'}</div><div class="fighter-art">${A.actor(e.key)}</div><span class="enemy-name">${h(t('enemy_'+e.key))}</span><div class="enemy-meter"><i style="width:${e.hp/e.maxHp*100}%"></i><span>${e.hp}/${e.maxHp}${e.block?' · ◇ '+e.block:''}</span></div><div class="status-list">${statuses(e)}</div></button>`).join('')}</div></div><div class="hand-area"><div class="hand-caption"><span>${h(chosen?(E.getCard(chosen.id).target==='enemy'?t('selectTarget'):name(chosen)):t('selectCard'))}</span>${chosen?foldButton(p.energy):''}<strong class="energy-orb">${A.icon('lantern')} ${p.energy}</strong></div><div id="hand" class="hand">${b.hand.map(uid=>cardHTML(state.deck.find(c=>c.uid===uid),{action:'select',hand:true,selected:uid===selected})).join('')}</div></div><div class="battle-controls"><div class="player-resources"><span title="${h(t('health'))}">${A.icon('heal')} ${p.hp}</span><span title="${h(t('block'))}">${A.icon('skill')} ${p.block}</span></div><button class="primary" data-action="play" ${can?'':'disabled'}>${h(chosen&&p.energy<E.getCard(chosen.id).cost?t('notEnough'):t('play'))}</button><button data-action="endTurn">${h(t('endTurn'))}</button></div></section>`;
     $('hand').scrollLeft=scroll;
     if(focusSelector)$('stage').querySelector(focusSelector+':not(:disabled)')?.focus({preventScroll:true});
   }
@@ -111,8 +121,8 @@
   function guide(first=false){
     const rules = numbers => numbers.map(n => `<li>${h(t('guide'+n))}</li>`).join('');
     const instructions = first
-      ? `<p>${h(t('guide1'))}</p><details class="guide-details"><summary>${h(t('rules'))}</summary><ol class="guide-list" start="2">${rules([2,3,4,5,6])}</ol></details>`
-      : `<ol class="guide-list">${rules([1,2,3,4,5,6])}</ol>`;
+      ? `<p>${h(t('guide1'))}</p><details class="guide-details"><summary>${h(t('rules'))}</summary><ol class="guide-list" start="2">${rules([2,3,4,5,6])}</ol><p>${h(t('foldRule'))}</p></details>`
+      : `<ol class="guide-list">${rules([1,2,3,4,5,6])}</ol><p>${h(t('foldRule'))}</p>`;
     const seedField = first ? `<label class="seed-field">${h(t('seed'))}<input id="seed-input" type="text" maxlength="40" value="${h(state.seed)}"/><small>${h(t('seedLabel'))}</small></label>` : '';
     const body = `<div class="guide-spread"><figure class="guide-plate"><img class="guide-cover" src="cover-play.webp" alt=""/><figcaption>${h(t('subtitle'))}</figcaption></figure><div class="guide-copy"><p class="guide-lead">${h(t('guideLead'))}</p>${instructions}${seedField}</div></div>`;
     openModal(t(first?'title':'rules'),body,`<button class="primary" data-modal="${first?'start':'close'}">${h(t(first?'start':'close'))}</button>`,first?'welcome':'guide');
@@ -136,6 +146,7 @@
     if(action==='select'){selected=value;renderBattle();}
     if(action==='target'){target=value;renderBattle();}
     if(action==='play'&&selected!==null)act({type:'play',uid:selected,target});
+    if(action==='fold')foldChoice();
     if(action==='endTurn')act({type:'endTurn'});
     if(action==='rewardSelect'){rewardChoice=value;renderReward();}
     if(action==='takeReward'&&rewardChoice!==null)act({type:'reward',index:rewardChoice});
@@ -154,6 +165,7 @@
     const card=event.target.closest('[data-action="modalCard"]');
     if(card){modalChoice=Number(card.dataset.value);$('modal').querySelectorAll('[data-action="modalCard"]').forEach(n=>{n.classList.toggle('selected',n===card);n.setAttribute('aria-pressed',String(n===card));});$('confirm-card').disabled=false;return;}
     const b=event.target.closest('[data-modal]');if(!b||b.disabled)return;
+    if(b.dataset.modal==='keep-end'&&modalKind==='fold'){closeModal();act({type:'endTurn',keep:selected});}
     if(b.dataset.modal==='close')closeModal();
     if(b.dataset.modal==='tab')deckModal(b.dataset.value);
     if(b.dataset.modal==='start'){
@@ -172,10 +184,11 @@
       }return;
     }
     if(state.phase!=='battle'||event.repeat||event.ctrlKey||event.altKey||event.metaKey||/INPUT|TEXTAREA|SELECT/.test(event.target.tagName))return;
+    if(event.key.toLowerCase()==='b'){event.preventDefault();foldChoice();}
     if(/^[1-9]$/.test(event.key)){event.preventDefault();selected=state.battle.hand[Number(event.key)-1]??null;document.activeElement?.blur?.();renderBattle();}
     if(event.key==='Enter'&&event.target===document.body&&selected!==null&&!E.canPlay(state,selected,target)){event.preventDefault();act({type:'play',uid:selected,target});}
   });
-  window.addEventListener('boopland:languagechange',()=>{const kind=modalKind;render();if(kind==='welcome')guide(true);else if(kind==='guide')guide();else if(kind==='new')newJourney();else if(kind&&kind!=='pile')deckModal(kind);else if(kind)closeModal();});
+  window.addEventListener('boopland:languagechange',()=>{const kind=modalKind;render();if(kind==='welcome')guide(true);else if(kind==='guide')guide();else if(kind==='new')newJourney();else if(kind==='fold')foldChoice();else if(kind&&kind!=='pile')deckModal(kind);else if(kind)closeModal();});
   window.PaperSpireApp=Object.freeze({snapshot:()=>E.clone(state),storageKey:KEY});
   render();if(!hadSave)guide(true);
 })();

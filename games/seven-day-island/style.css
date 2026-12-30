@@ -105,6 +105,12 @@ summary{font-weight:bold;color:#46634b;padding:8px 0}
 #setup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 label{display:flex;flex-direction:column;gap:4px}
 select,input{width:100%;border:1px solid #baa981;border-radius:5px;padding:8px;background:#fffcf4;min-height:44px;font-size:16px}
+#shifts { background:#e6eddc;padding:10px;border-radius:8px }
+#shifts p {font-size:14px;margin:6px 0}
+#shifts>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#shifts button {font-size:14px;min-width:0;padding:3px}
+#shifts button[aria-pressed=true] {background:#40634b;color:#fff}
+#shifts button:disabled {opacity:.55}
 #week{list-style:none}
 #week li,#badges>div,#collection>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 5px;border-bottom:1px dashed var(--rule)}
 #week li[aria-current]{background:#e2eddc}

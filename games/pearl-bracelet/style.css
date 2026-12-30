@@ -106,3 +106,7 @@ p {font-size:clamp(14px,2vmin,17px); line-height:1.55; text-align:center; text-w
   #tools {gap:3px}
 }
 
+
+#studio[data-phase="2"] #ok svg{display:none}
+#studio[data-phase="2"] #ok[aria-pressed=false]{background:#fffaf1;color:#784734}
+#studio[data-phase="2"] #ok[aria-pressed=true]::before{content:'✓'}

@@ -38,6 +38,8 @@ main {display:grid; grid-template-rows: minmax(0,1fr) auto; min-height:0; justif
 .pick canvas {width:calc(var(--side) * .61); height:calc(var(--side) * .61); max-width:90%; object-fit:contain}
 .pick[aria-pressed="true"] {background-color:#f3f3da; border-color:#789562; box-shadow:inset 0 0 0 1px #789562,0 2px 0 #70866025; color:#405838; font-weight:600}
 .pick[aria-pressed="true"]::after {content:""; position:absolute; right:7px; top:6px; width:7px; height:4px; border:solid #658455; border-width:0 0 2px 2px; transform:rotate(-48deg)}
+.pick.half::before {content:"½"; position:absolute; left:4px; top:3px; border-radius:50%; font-size:13px; font-weight:bold; color:#fff; background:#537259; width:17px; height:17px; line-height:17px}
+.pick[data-row="1"] {-webkit-touch-callout:none; touch-action:manipulation}
 .pick:disabled {opacity:1; background:transparent; box-shadow:none; border-color:transparent}
 .label {align-self:center; justify-self:center; color:#826d57; font-size:15px}
 .pair {display:flex; gap:10px; justify-content:center; align-items:center; min-height:var(--side)}

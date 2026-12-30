@@ -92,7 +92,7 @@ function fieldDrawing(board, callbacks) {
     cellNodes.forEach(({wash,circle,number,tick},i)=>{
       const cell=grid.cells[i];
       const inside=state.solved && grid.cells.slice(i-cell.col,i+1).filter(c=>marks[c.edges[3]]===1).length%2;
-      const style=rule?.cell===i?'look':inside?'inside':'';
+      const style=drag?.plots?.includes(i)?drag.blocked?'blocked':'patch':rule?.cell===i?'look':inside?'inside':'';
       if (wash.last!==style) { wash.setAttribute('class','wash '+style); wash.last=style; }
       if (!number) return;
       const bad=state.badCells.has(i), ok=cell.edges.filter(e=>marks[e]===1).length===cell.clue;
@@ -129,7 +129,18 @@ function fieldDrawing(board, callbacks) {
     edgeNodes[id].group.tabIndex=0;
     if (focus) edgeNodes[id].group.focus({preventScroll:true});
   }
+  function plot(id) {
+    const {edges,width,height}=get().grid, {row,col}=edges[id];
+    return Math.min(row,height-1)*width+Math.min(col,width-1);
+  }
   function move(key) {
+    if (callbacks.tool()===3) {
+      const {width,height,cells}=get().grid, {col,row}=cells[plot(cursor)];
+      const x=col+Number(key==='ArrowRight')-Number(key==='ArrowLeft');
+      const y=row+Number(key==='ArrowDown')-Number(key==='ArrowUp');
+      if (x>=0 && y>=0 && x<width && y<height) select(cells[y*width+x].edges[0],true);
+      return;
+    }
     const {edges}=get().grid, [x,y]=xy(edges[cursor]);
     const dy=key==='ArrowDown'?.5:key==='ArrowUp'?-.5:0, dx=key==='ArrowRight'?1:-1;
     let best=cursor, distance=Infinity;
@@ -186,7 +197,34 @@ function fieldDrawing(board, callbacks) {
     light(id);
     return true;
   }
+  function plotAt([x,y]) {
+    const {width,height}=get().grid;
+    return x>=0 && y>=0 && x<width && y<height?Math.floor(y)*width+Math.floor(x):-1;
+  }
+  function spread(point) {
+    const {plots,before}=drag, field=get(), {grid}=field;
+    const target=grid.cells[plotAt(point)];
+    if (!target) return;
+    // Fill dropped pointer samples along rows or columns. Do not
+    // guess a turn from a diagonal jump or a graze along a grid line.
+    const [x,y]=point;
+    if (Math.abs(x-target.col-.5)>.4 || Math.abs(y-target.row-.5)>.4) return;
+    const last=grid.cells[plots.at(-1)];
+    const dx=target.col-last.col,dy=target.row-last.row;
+    if (!!dx===!!dy) return;
+    const step=Math.sign(dx)+Math.sign(dy)*grid.width;
+    for (let i=0;i<Math.abs(dx+dy);i++) {
+      const n=plots.at(-1)+step;
+      if (plots.at(-2)===n) plots.pop();
+      else plots.push(n);
+    }
+    const next=PencilFences.flipPlots(grid,before,plots);
+    drag.blocked=!next;
+    field.marks=next || before.slice();
+    preview();
+  }
   function extend(p,ending=false) {
+    if (drag.plots) { spread(p); return; }
     const {grid}=get();
     const [x,y]=p;
     if (!drag.anchor) {
@@ -214,6 +252,19 @@ function fieldDrawing(board, callbacks) {
     if (drag || !e.isPrimary) return;
     if (callbacks.locked() || ![0,2].includes(e.button)) return;
     const start=point(e), {id,post}=hit(start);
+    if (e.button===0 && callbacks.tool()===3) {
+      const cell=plotAt(start);
+      if (cell<0) return;
+      e.preventDefault();
+      board.setPointerCapture(e.pointerId);
+      callbacks.start(); light();
+      const field=get(), before=field.marks.slice();
+      const next=PencilFences.flipPlots(field.grid,before,[cell]);
+      drag={pointer:e.pointerId,before,plots:[cell],blocked:!next,path:[]};
+      field.marks=next || before.slice();
+      preview();
+      return;
+    }
     if (id==null && !post) return;
     e.preventDefault();
     board.setPointerCapture(e.pointerId);
@@ -235,9 +286,15 @@ function fieldDrawing(board, callbacks) {
     if (!drag || drag.pointer!==e.pointerId) return;
     const end=point(e);
     extend(end,true);
-    const {before,start,id,path,value,anchor}=drag;
+    const {before,start,id,path,value,anchor,plots,blocked}=drag;
     drag=null;
     light();
+    if (plots) {
+      select(get().grid.cells[plots.at(-1)].edges[0]);
+      write(before);
+      if (blocked) callbacks.blocked();
+      return;
+    }
     if (id!=null && !anchor && Math.hypot(end[0]-start[0],end[1]-start[1])<.32) {
       get().marks[id]=value;
       select(id);
@@ -267,5 +324,5 @@ function fieldDrawing(board, callbacks) {
   });
   window.addEventListener('blur',cancel);
   window.addEventListener('resize',cancel);
-  return {buildMap,paint,cancel,select,get dragging(){return !!drag;}};
+  return {buildMap,paint,cancel,select,plot,get dragging(){return !!drag;}};
 }

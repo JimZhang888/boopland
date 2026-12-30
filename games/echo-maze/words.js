@@ -1,5 +1,7 @@
 BooplandI18n.register('echo-maze', {
   "zh-CN": {
+    "beamed": "定向回声照出前方两倍远的扇区。",
+    "beamTip": "从回声键上下左右拖动瞄准，松手发出 90° 扇形回声，能看两倍远；拉回取消。晶石仍要在扇区内的虚线以内。键盘 Shift + 方向键。",
     "title": "回声迷宫",
     "sub": "循着回声，带小蝙蝠飞出黑暗。",
     "bat": "小蝙蝠",
@@ -89,6 +91,8 @@ BooplandI18n.register('echo-maze', {
     "stamp": "✓ 通关　★ 最短路线　⚑ 进行中"
   },
   "en": {
+    "beamed": "A focused echo reaches twice as far in a fan.",
+    "beamTip": "Drag from the echo button in a cardinal direction, then release for a 90° fan with double sight range. Slide back to cancel. Crystals must lie inside the fan and the dotted arc. Shift + arrows.",
     "title": "Echo Maze",
     "sub": "Guide a little bat out of the dark by echo.",
     "bat": "Bat",
@@ -178,6 +182,8 @@ BooplandI18n.register('echo-maze', {
     "stamp": "✓ Cleared　★ Shortest　⚑ In progress"
   },
   "ja": {
+    "beamed": "扇状の反響で前方が2倍遠くまで見えます。",
+    "beamTip": "反響ボタンから上下左右にドラッグし、離すと90°の扇状に2倍先まで照らします。戻すと中止。結晶は扇形の点線内だけ。Shift＋矢印でも発射。",
     "title": "こだまの迷路",
     "sub": "こだまを頼りに、小さなコウモリを出口へ。",
     "bat": "コウモリ",
@@ -267,6 +273,8 @@ BooplandI18n.register('echo-maze', {
     "stamp": "✓ クリア　★ 最短　⚑ 途中"
   },
   "ko": {
+    "beamed": "부채꼴 반향으로 두 배 멀리 보여요.",
+    "beamTip": "반향 버튼을 상하좌우로 끌었다 놓으면 90° 부채꼴로 두 배 멀리 보여요. 되돌리면 취소. 수정은 부채꼴 점선 안에서만 켜져요. Shift + 방향키.",
     "title": "메아리 미로",
     "sub": "메아리를 따라 작은 박쥐를 동굴 밖으로 이끌어 주세요.",
     "bat": "박쥐",
@@ -356,6 +364,8 @@ BooplandI18n.register('echo-maze', {
     "stamp": "✓ 완료　★ 최단　⚑ 진행 중"
   },
   "fr": {
+    "beamed": "Cet écho porte deux fois plus loin en éventail.",
+    "beamTip": "Glissez depuis l’écho dans une des quatre directions et relâchez. Portée double sur 90°. Revenez pour annuler. Seuls les cristaux du cône avant les pointillés résonnent. Maj + flèches.",
     "title": "Le labyrinthe des échos",
     "sub": "Guidez une petite chauve-souris vers la lumière.",
     "bat": "Chauve-souris",
@@ -445,6 +455,8 @@ BooplandI18n.register('echo-maze', {
     "stamp": "✓ Fini　★ Optimal　⚑ En cours"
   },
   "de": {
+    "beamed": "Das gebündelte Echo reicht im Kegel doppelt so weit.",
+    "beamTip": "Vom Echoknopf in eine der vier Richtungen ziehen und loslassen. Im 90°-Kegel siehst du doppelt so weit. Zurückziehen bricht ab. Kristalle müssen im Kegel vor der gestrichelten Linie liegen. Umschalt + Pfeile.",
     "title": "Echolabyrinth",
     "sub": "Führe eine kleine Fledermaus aus der Dunkelheit.",
     "bat": "Fledermaus",
@@ -534,6 +546,8 @@ BooplandI18n.register('echo-maze', {
     "stamp": "✓ Fertig　★ Optimal　⚑ Aktiv"
   },
   "es": {
+    "beamed": "El eco en abanico llega el doble de lejos.",
+    "beamTip": "Arrastra el botón de eco en una de las cuatro direcciones y suelta. Alcance visual doble en 90°. Vuelve al centro para cancelar. Los cristales deben estar dentro del cono y del arco de puntos. Mayús + flechas.",
     "title": "El laberinto de los ecos",
     "sub": "Guía a un pequeño murciélago hacia la luz.",
     "bat": "Murciélago",
@@ -623,6 +637,8 @@ BooplandI18n.register('echo-maze', {
     "stamp": "✓ Hecho　★ Mínimo　⚑ En curso"
   },
   "pt-BR": {
+    "beamed": "O eco em leque alcança o dobro da distância.",
+    "beamTip": "Arraste do botão de eco em uma das quatro direções e solte. Visão dupla em um leque de 90°. Volte para cancelar. Cristais precisam estar no leque e dentro do arco pontilhado. Shift + setas.",
     "title": "Labirinto dos Ecos",
     "sub": "Guie um pequeno morcego de volta à luz.",
     "bat": "Morcego",
@@ -712,6 +728,8 @@ BooplandI18n.register('echo-maze', {
     "stamp": "✓ Feito　★ Mínimo　⚑ Em jogo"
   },
   "vi": {
+    "beamed": "Tiếng vang hình quạt vươn xa gấp đôi.",
+    "beamTip": "Kéo từ nút vang theo một trong bốn hướng rồi thả. Vùng quạt 90° cho tầm nhìn gấp đôi. Kéo về để hủy. Pha lê phải nằm trong quạt, bên trong nét đứt. Shift + phím mũi tên.",
     "title": "Mê cung vọng âm",
     "sub": "Theo tiếng vọng, dẫn dơi nhỏ ra khỏi bóng tối.",
     "bat": "Dơi",
@@ -801,6 +819,8 @@ BooplandI18n.register('echo-maze', {
     "stamp": "✓ Đã qua ★ Ngắn nhất ⚑ Đang chơi"
   },
   "tr": {
+    "beamed": "Yelpaze biçimli yankı iki kat uzağa gider.",
+    "beamTip": "Yankı düğmesinden dört yönden birine sürükleyip bırak. 90° içinde iki kat uzağı görürsün. Geri çekerek iptal et. Kristaller açının ve kesikli yayın içinde olmalı. Shift + yön tuşları.",
     "title": "Yankı labirenti",
     "sub": "Yankıları izle ve küçük yarasayı karanlıktan çıkar.",
     "bat": "Yarasa",
@@ -890,6 +910,8 @@ BooplandI18n.register('echo-maze', {
     "stamp": "✓ Geçildi ★ En kısa ⚑ Sürüyor"
   },
   "id": {
+    "beamed": "Gema terarah menjangkau dua kali lebih jauh.",
+    "beamTip": "Tarik tombol gema ke salah satu dari empat arah lalu lepaskan. Kipas 90° menampilkan dua kali lebih jauh. Tarik balik untuk batal. Kristal harus di dalam kipas dan busur putus-putus. Shift + panah.",
     "title": "Labirin Gema",
     "sub": "Ikuti gema dan tuntun kelelawar kecil keluar dari kegelapan.",
     "bat": "Kelelawar",
@@ -979,6 +1001,8 @@ BooplandI18n.register('echo-maze', {
     "stamp": "✓ Selesai ★ Terpendek ⚑ Berlangsung"
   },
   "zh-TW": {
+    "beamed": "定向回聲照出前方兩倍遠的扇區。",
+    "beamTip": "從回聲鍵上下左右拖動瞄準，鬆手發出 90° 扇形回聲，能看兩倍遠；拉回取消。晶石仍要在扇區內的虛線以內。鍵盤 Shift + 方向鍵。",
     "title": "回聲迷宮",
     "sub": "循著回聲，帶小蝙蝠飛出黑暗。",
     "bat": "小蝙蝠",
@@ -1068,6 +1092,8 @@ BooplandI18n.register('echo-maze', {
     "stamp": "✓ 通關　★ 最短路線　⚑ 進行中"
   },
   "ru": {
+    "beamed": "Направленное эхо бьёт вдвое дальше.",
+    "beamTip": "Потяните кнопку эха в одну из четырёх сторон и отпустите. Обзор в секторе 90° вдвое дальше. Верните для отмены. Кристаллы должны попасть в сектор до пунктира. Shift + стрелки.",
     "title": "Лабиринт эха",
     "sub": "Следуйте за эхом и выведите летучую мышку из темноты.",
     "bat": "Летучая мышь",
@@ -1157,6 +1183,8 @@ BooplandI18n.register('echo-maze', {
     "stamp": "✓ Пройдено ★ Кратчайший путь ⚑ В игре"
   },
   "it": {
+    "beamed": "L’eco a ventaglio arriva al doppio della distanza.",
+    "beamTip": "Trascina dal tasto eco in una delle quattro direzioni e rilascia. Vista doppia in un settore di 90°. Torna indietro per annullare. I cristalli devono stare nel settore entro l’arco tratteggiato. Maiusc + frecce.",
     "title": "Labirinto degli echi",
     "sub": "Segui l’eco e guida il pipistrellino fuori dal buio.",
     "bat": "Pipistrello",

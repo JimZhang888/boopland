@@ -1,5 +1,7 @@
 (() => {
   const lexicon = {
+    slice:"侧旋球|Slice|カーブ|회전 슛|Effet|Drall|Efecto|Efeito|Xoáy|Falso|Putaran|側旋球|Подкрутка|Effetto",
+    sliceTip:"触球时横向擦过，球会跟着弯箭头转向。反弹后反向弯。|Brush sideways at contact to curve the puck along the arrow. It curves the other way after a bank.|横にこすって打つと矢印通りに曲がり、跳ね返ると逆に曲がります。|옆으로 스치듯 치면 화살표 방향으로 휘고 튕긴 뒤에는 반대로 휘어요.|Frottez le palet de côté pour le courber selon la flèche. Le rebond inverse l’effet.|Seitlich streifen, um den Puck in Pfeilrichtung zu drehen. Beim Abprall kehrt sich der Drall um.|Roza el disco de lado para curvarlo según la flecha. Al rebotar, se invierte la curva.|Raspe o disco de lado para curvá-lo no sentido da seta. No rebote, a curva se inverte.|Quẹt ngang khi chạm đĩa để đĩa cong theo mũi tên. Khi bật lại, đĩa cong ngược hướng.|Diske yandan sürtünce ok yönünde kıvrılır. Sekince ters yöne kıvrılır.|Gesek menyamping saat memukul agar keping berbelok mengikuti panah. Setelah memantul arahnya berbalik.|觸球時橫向擦過，球會跟著彎箭頭轉向。反彈後反向彎。|Скользните лапкой вбок при ударе. Шайба повернёт по стрелке, а после отскока в другую сторону.|Sfiora il disco di lato per curvare nella direzione della freccia. Dopo il rimbalzo la curva si inverte.",
     title:'猫爪冰球|Ice Paws|肉球ホッケー|냥발 하키|Pattes sur glace|Pfotenhockey|Hockey gatuno|Hóquei felino|Khúc côn cầu mèo|Pati hokeyi|Hoki Kucing|貓爪冰球|Хоккей лапками|Hockey felino',
     you:'你|You|あなた|나|Vous|Du|Tú|Você|Bạn|Sen|Kamu|你|Вы|Tu',
     cat0:'泡芙|Puff|パフ|퍼프|Chou|Puff|Puf|Puff|Su Kem|Profiterol|Sus|泡芙|Пуфик|Bignè',

@@ -1,5 +1,7 @@
 BooplandI18n.register('pole-raft', {
   "zh-CN": {
+    "grip": "上拖急弯，下拖缓弯，对准松手",
+    "lever": "落竿后上拖或按 ↑ 收短竿身，下拖或按 ↓ 伸长。在同一处浅滩调整转弯半径，看虚线对准再松手。",
     "threeStars": "穿过所有浮标，最多撞岸 1 次、落竿 {n} 次。",
     "crashes": "撞岸",
     "statusPrimary": "浮标",
@@ -45,6 +47,8 @@ BooplandI18n.register('pole-raft', {
     "rules": "浮标移到外侧，间距缩小。减少落竿，守住连穿奖励。"
   },
   "en": {
+    "grip": "Drag up for tight turns, down for wide. Release to glide.",
+    "lever": "With the pole planted, drag up or press ↑ to shorten it. Drag down or press ↓ to extend it. Change your turning radius without replanting, then release when the dotted line lines up.",
     "threeStars": "Pass every gate with at most one crash and {n} pole plants.",
     "crashes": "Crashes",
     "statusPrimary": "Buoys",
@@ -90,6 +94,8 @@ BooplandI18n.register('pole-raft', {
     "rules": "Narrow gates sit outside each bend. Save strokes and keep a streak."
   },
   "ja": {
+    "grip": "上で小回り、下で大回り。離して滑走",
+    "lever": "竿を立てたまま上にドラッグか ↑ で短く、下か ↓ で長く。差し直さずに弧を調整し、点線を合わせて離そう。",
     "threeStars": "全ゲートを通過。衝突は1回、さおを突くのは{n}回まで。",
     "crashes": "衝突",
     "statusPrimary": "ブイ",
@@ -135,6 +141,8 @@ BooplandI18n.register('pole-raft', {
     "rules": "外側の狭いゲートを少ない竿で連続通過。"
   },
   "ko": {
+    "grip": "위로 끌면 급회전, 아래로 끌면 큰 회전. 놓으면 활주",
+    "lever": "장대를 꽂고 위로 끌거나 ↑를 눌러 줄이고 아래로 끌거나 ↓로 늘리세요. 다시 꽂지 않고 회전 반경을 바꾼 뒤 점선을 맞춰 놓으세요.",
     "threeStars": "모든 부표를 지나세요. 충돌은 1회, 장대 짚기는 {n}회까지.",
     "crashes": "충돌",
     "statusPrimary": "부표",
@@ -180,6 +188,8 @@ BooplandI18n.register('pole-raft', {
     "rules": "좁은 바깥쪽 관문을 연속 통과하고 장대를 아껴요."
   },
   "fr": {
+    "grip": "Glissez vers le haut pour serrer, vers le bas pour élargir. Lâchez.",
+    "lever": "Une fois la perche plantée, glissez vers le haut ou pressez ↑ pour la raccourcir, vers le bas ou ↓ pour l’allonger. Ajustez la courbe sans la replanter et relâchez en visant avec les pointillés.",
     "threeStars": "Passe toutes les portes avec au plus un choc et {n} coups de perche.",
     "crashes": "Chocs",
     "statusPrimary": "Bouées",
@@ -225,6 +235,8 @@ BooplandI18n.register('pole-raft', {
     "rules": "Enchaîne les portes étroites extérieures en peu de coups."
   },
   "de": {
+    "grip": "Hochziehen für enge, runter für weite Kurven. Loslassen!",
+    "lever": "Zieh nach dem Einstechen nach oben oder drücke ↑ für eine kürzere Stange, nach unten oder ↓ für eine längere. Passe den Bogen an und lass los, wenn die Punktlinie passt.",
     "threeStars": "Durch alle Tore mit höchstens einem Aufprall und {n} Stößen.",
     "crashes": "Aufpralle",
     "statusPrimary": "Bojen",
@@ -270,6 +282,8 @@ BooplandI18n.register('pole-raft', {
     "rules": "Enge Außentore mit wenigen Stößen in Serie treffen."
   },
   "es": {
+    "grip": "Sube para cerrar el giro, baja para abrirlo. Suelta.",
+    "lever": "Con la pértiga clavada, arrastra hacia arriba o pulsa ↑ para acortarla, hacia abajo o ↓ para alargarla. Ajusta el giro sin volver a clavarla y suelta al alinear la línea de puntos.",
     "threeStars": "Pasa por todas las boyas con un choque y {n} apoyos como máximo.",
     "crashes": "Choques",
     "statusPrimary": "Boyas",
@@ -315,6 +329,8 @@ BooplandI18n.register('pole-raft', {
     "rules": "Encadena puertas estrechas exteriores con pocos impulsos."
   },
   "pt-BR": {
+    "grip": "Arraste para cima para fechar a curva, para baixo para abrir. Solte.",
+    "lever": "Com a vara fincada, arraste para cima ou use ↑ para encurtar, para baixo ou ↓ para alongar. Ajuste a curva sem tirar a vara e solte ao alinhar o pontilhado.",
     "threeStars": "Passe por todas as boias com no máximo uma batida e {n} apoios da vara.",
     "crashes": "Batidas",
     "statusPrimary": "Boias",
@@ -360,6 +376,8 @@ BooplandI18n.register('pole-raft', {
     "rules": "Passe por portões estreitos externos com poucas manobras."
   },
   "vi": {
+    "grip": "Kéo lên để cua gắt, xuống để cua rộng. Thả để lướt.",
+    "lever": "Khi đã cắm sào, kéo lên hoặc nhấn ↑ để thu ngắn, kéo xuống hoặc nhấn ↓ để kéo dài. Chỉnh bán kính cua mà không cần cắm lại, rồi thả khi đường chấm đã thẳng hướng.",
     "threeStars": "Qua đủ phao, va bờ tối đa 1 lần và chống sào tối đa {n} lần.",
     "crashes": "Va bờ",
     "statusPrimary": "Phao",
@@ -405,6 +423,8 @@ BooplandI18n.register('pole-raft', {
     "rules": "Các cặp phao dịch ra ngoài khúc cua và gần nhau hơn. Hạn chế chống sào và qua phao liên tiếp để giữ điểm thưởng."
   },
   "tr": {
+    "grip": "Dar dönüş için yukarı, geniş için aşağı sürükle. Bırak.",
+    "lever": "Sırık saplıyken kısaltmak için yukarı sürükle veya ↑ tuşuna bas. Uzatmak için aşağı sürükle veya ↓ tuşuna bas. Yeniden saplamadan dönüşü ayarla ve noktalı çizgi hedefe gelince bırak.",
     "threeStars": "Tüm kapılardan geç. En fazla bir kez çarp ve sırığı en çok {n} kez kullan.",
     "crashes": "Çarpma",
     "statusPrimary": "Şamandıra",
@@ -450,6 +470,8 @@ BooplandI18n.register('pole-raft', {
     "rules": "Şamandıralar virajın dışına taşındı ve araları daraldı. Sırığı az kullan, kapıları art arda geçerek seri bonusunu koru."
   },
   "id": {
+    "grip": "Geser ke atas untuk belok tajam, ke bawah untuk melebar. Lepas.",
+    "lever": "Saat galah tertancap, geser ke atas atau tekan ↑ untuk memendekkan, ke bawah atau ↓ untuk memanjangkan. Atur radius belokan tanpa mencabutnya, lalu lepas saat garis putus-putus mengarah ke sasaran.",
     "threeStars": "Lewati semua gerbang. Maksimal satu benturan dan {n} tancapan galah.",
     "crashes": "Benturan",
     "statusPrimary": "Pelampung",
@@ -495,6 +517,8 @@ BooplandI18n.register('pole-raft', {
     "rules": "Pelampung bergeser ke sisi luar dan celahnya menyempit. Hemat tancapan galah dan lewati gerbang berturut-turut agar bonus berlanjut."
   },
   "zh-TW": {
+    "grip": "上拖急彎，下拖緩彎，對準鬆手",
+    "lever": "落竿後上拖或按 ↑ 收短竿身，下拖或按 ↓ 伸長。在同一處淺灘調整轉彎半徑，看虛線對準再鬆手。",
     "threeStars": "穿過所有浮標，最多撞岸 1 次、落竿 {n} 次。",
     "crashes": "撞岸",
     "statusPrimary": "浮標",
@@ -540,6 +564,8 @@ BooplandI18n.register('pole-raft', {
     "rules": "浮標移到外側，間距縮小。減少落竿，守住連穿獎勵。"
   },
   "ru": {
+    "grip": "Вверх — крутой поворот, вниз — плавный. Отпустите.",
+    "lever": "Упритесь шестом и тяните вверх или жмите ↑, чтобы укоротить его, вниз или ↓, чтобы удлинить. Меняйте радиус поворота, не вынимая шест. Наведите пунктир и отпустите.",
     "threeStars": "Пройди все ворота. Не больше одного удара о берег и {n} толчков шестом.",
     "crashes": "Удары о берег",
     "statusPrimary": "Буйки",
@@ -585,6 +611,8 @@ BooplandI18n.register('pole-raft', {
     "rules": "Буи сдвинулись к внешнему берегу, проход стал уже. Реже ставь шест и проходи ворота подряд, чтобы сохранить бонус."
   },
   "it": {
+    "grip": "Trascina in alto per stringere, in basso per allargare. Rilascia.",
+    "lever": "Asta piantata, trascina in alto o premi ↑ per accorciarla, in basso o ↓ per allungarla. Regola il raggio della curva senza ripiantarla e rilascia quando la linea tratteggiata punta al bersaglio.",
     "threeStars": "Passa tra tutte le boe con al massimo un urto e {n} spinte.",
     "crashes": "Urti",
     "statusPrimary": "Boe",

@@ -276,3 +276,20 @@
  .battle-screen .action-preview{max-height:48px}
  .action-preview strong .damage-preview{display:none}
 }
+
+.hand-heading .link-open {
+  flex:none; white-space:nowrap; min-width:44px; min-height:26px; height:26px;
+  padding:1px 8px; color:#355d55; background:#e0efde; border:1px solid #7d9881; font-size:12px;
+}
+.link-cards { display:grid; gap:8px; }
+.link-cards button { display:flex; align-items:center; gap:10px; padding:7px; text-align:left; }
+.link-cards svg { width:54px; height:54px; flex:none; }
+.link-cards small,.link-cards strong { display:block; line-height:1.4; }
+.link-cards [aria-pressed=true] { background:#dfedda; box-shadow:inset 0 0 0 2px #57764e; }
+@media (max-width:480px), (max-height:440px) {
+  .hand-heading:has(.link-open) .energy-dot { display:none; }
+  .hand-heading .link-open { font-size:11px; padding-inline:5px; }
+}
+@media (pointer:coarse) and (min-height:540px), (pointer:coarse) and (max-height:440px) and (min-width:510px) {
+  .hand-heading, .hand-heading .link-open { min-height:clamp(32px,100dvh - 282px,44px) }
+}

@@ -186,6 +186,11 @@ const Art = (() => {
       if(phase==='aim'){
         b.drawImage(ghost,0,0,W,H);
         const y=g.y+s.h+1;
+        if(g.tilt&&preview.y>y+8){
+          b.save();b.translate(center,y+1);b.scale(g.tilt,1);
+          ink(b,'M1 0Q4 3 7 4M6 1L7 4 4 5','#90562b',.65);
+          b.restore();
+        }
         if(preview.y>y+3){
           b.setLineDash([.75,1.7]);
           ink(b,`M${center} ${y}V${preview.y-.5}`,palette[p[0]][2]+'64',.35);

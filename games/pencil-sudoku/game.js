@@ -80,6 +80,14 @@
   let game, state, selected, noteMode, started, elapsed, since = null, ticker = null;
   let dialogType = '', newBest = false, firstUnlock = false;
   let answer, assistance, misses, feedback, view = {}, timer;
+  let group = [], heldCell, holdTimer;
+  function stopHold() { clearTimeout(holdTimer); }
+  function chooseMark(i) {
+    if (state.solved || !game.notes[i]) return;
+    if (group.includes(i)) group = group.filter(j => i !== j);
+    else if (group.length < Math.min(4,game.puzzle.size-1)) group.push(i);
+    selectCell(i);
+  }
   const elapsedNow = () => elapsed + (since === null ? 0 : performance.now() - since);
   function stopClock() {
     elapsed = elapsedNow();
@@ -141,6 +149,7 @@
     if (game) { stopClock(); keep(true); }
     if (dialog.open) dialog.close();
     dialogType = '';
+    stopHold(); group = [];
     game = newGame(puzzle);
     feedback = '';
     assistance = misses = 0;
@@ -184,6 +193,12 @@
 
   function render() {
     const { puzzle, values, notes } = game, n = puzzle.size;
+    const plan = window.PencilSudoku.subset(game,group);
+    const action = byId('smart').querySelector('span');
+    const label = group.length ? (plan ? 'cutGroup' : 'endGroup') : 'smart';
+    action.dataset.i18n = 'pencil-sudoku.' + label;
+    action.textContent = t(label);
+    byId('smart').classList.toggle('cut-ready', !!plan);
     byId('page-number').textContent = puzzle.day !== undefined ? dateLabel(puzzle.day) : t('page', { n: String(puzzle.number||'•').padStart(2, '0') });
     byId('level').textContent = t(puzzle.group);
     byId('dimension').textContent = n + ' × ' + n;
@@ -198,11 +213,12 @@
       const cell = board.children[i], v = values[i], mask = notes[i];
       const chosen = i === selected, bad = state.conflicts.has(i);
       cell.classList.toggle('selected', chosen);
+      cell.classList.toggle('ringed',group.includes(i));
       cell.classList.toggle('peer', game.peers[selected].has(i));
       cell.classList.toggle('same', !!v && values[selected] === v);
       cell.classList.toggle('bad', bad);
       cell.tabIndex = chosen ? 0 : -1;
-      cell.setAttribute('aria-pressed', String(chosen));
+      cell.setAttribute('aria-pressed', String(group.length ? group.includes(i) : chosen));
       let description = v ? String(v) : t('empty');
       if (puzzle.givens[i]) description += ', ' + t('given');
       if (bad) description += ', ' + t('duplicate');
@@ -229,6 +245,12 @@
         cell.append(marks);
       }
     }
+    board.querySelectorAll('.crossed').forEach(node=>node.classList.remove('crossed'));
+    if (plan) for (const i of plan.targets) {
+      for (const mark of board.children[i].querySelectorAll('[data-digit]')) {
+        if (!(plan.notes[i] & (1 << +mark.dataset.digit))) mark.classList.add('crossed');
+      }
+    }
     const match = values[selected];
     if (board.dataset.match !== String(match)) {
       board.dataset.match = match;
@@ -249,6 +271,7 @@
     }
     let message = 'rules';
     if (state.solved) message = 'solved';
+    else if (group.length) message = plan ? 'groupReady' : 'groupPick';
     else if (feedback) message = feedback;
     else if (state.conflicts.size) message = 'conflict';
     else if (puzzle.givens[selected]) message = 'fixed';
@@ -269,6 +292,7 @@
   }
   function enter(digit) {
     if (state.solved || !edit(game, selected, digit, noteMode)) return;
+    group = [];
     feedback = '';
     if (digit && !noteMode && answer[selected] !== digit) {
       misses++;
@@ -304,6 +328,7 @@
     if (state.solved) return;
     const i = undo(game);
     if (i === null) return;
+    group = [];
     selected = i;
     feedback = '';
     touchClock();
@@ -313,6 +338,7 @@
   }
   function toggleNotes() {
     if (state.solved) return;
+    group = [];
     noteMode = !noteMode;
     feedback = '';
     touchClock();
@@ -333,6 +359,8 @@
   function action(key, handler) { body.append(button(t(key), handler,'paper-button', 'go-'+key)); }
   function paragraph(key, values, cls) { body.append(element('p',cls,t(key,values))); }
   function showDialog(type, data = {}) {
+    stopHold();
+    if (group.length) { group = []; render(); }
     clearInterval(timer);
     stopClock();
     keep(true);
@@ -370,14 +398,18 @@
   function smart() {
     if (state.solved) return;
     touchClock();
-    if (writeNotes(game,candidates(game))) assistance++;
-    feedback = state.conflicts.size ? 'conflict' : 'noted';
+    const plan = window.PencilSudoku.subset(game,group);
+    if (group.length && !plan) { group = []; feedback = ''; render(); return; }
+    if (writeNotes(game,plan ? plan.notes : candidates(game))) assistance++;
+    feedback = state.conflicts.size ? 'conflict' : plan ? 'noted' : 'groupStart';
+    group = [];
     if (game.history.length>5000) game.history.shift();
     keep(); render();
   }
   function check(hint) {
     if (state.solved) return;
     touchClock();
+    group = [];
     const bad = game.values.findIndex((v,i)=>v && v !== answer[i]);
     if (bad>=0) {
       selected = bad;
@@ -758,7 +790,7 @@
     if (dialogType==='custom') editor();
     if (dialogType==='help') {
       paragraph('rules',{n:game.puzzle.size});
-      for (const key of ['touchHelp','how','keyboard','unlockHint']) paragraph(key);
+      for (const key of ['touchHelp','groupTip','how','keyboard','unlockHint']) paragraph(key);
       action('learn',()=>showDialog('learn'));
     }
     if (dialogType==='pause') {
@@ -797,9 +829,28 @@
     if (pendingWrites.size) paragraph('temporary',{},'warning');
   }
 
+  board.addEventListener('pointerdown', event => {
+    stopHold();
+    heldCell = null;
+    const cell = event.target.closest('.cell');
+    if (!cell || group.length || event.button !== 0 || !event.isPrimary || !game.notes[+cell.dataset.index]) return;
+    holdTimer = setTimeout(() => {
+      heldCell = cell;
+      chooseMark(+cell.dataset.index);
+    },390);
+    const end = () => {
+      stopHold();
+      for (const name of ['pointerup','pointercancel','pointerleave']) cell.removeEventListener(name,end);
+    };
+    for (const name of ['pointerup','pointercancel','pointerleave']) cell.addEventListener(name,end);
+  });
+  window.addEventListener('blur',stopHold);
+  board.addEventListener('contextmenu', event => event.preventDefault());
   board.addEventListener('click', event => {
     const cell = event.target.closest('.cell');
-    if (cell) selectCell(Number(cell.dataset.index));
+    if (!cell || (cell === heldCell && event.detail)) return;
+    if (group.length && game.notes[+cell.dataset.index]) chooseMark(+cell.dataset.index);
+    else { group = []; selectCell(+cell.dataset.index); }
   });
   pad.addEventListener('click', event => {
     const key = event.target.closest('.key');
@@ -828,7 +879,13 @@
       return;
     }
     const n = game.puzzle.size;
-    if (/^[1-9]$/.test(key) && Number(key) <= n) { event.preventDefault(); if (!event.repeat) enter(Number(key)); }
+    if (key === 'g') { event.preventDefault(); if (!event.repeat) chooseMark(selected); }
+    else if (key === 'escape' && group.length) { group = []; render(); }
+    else if (key === 'enter' && group.length && board.contains(event.target)) {
+      event.preventDefault();
+      if (!event.repeat) smart();
+    }
+    else if (/^[1-9]$/.test(key) && Number(key) <= n) { event.preventDefault(); if (!event.repeat) enter(Number(key)); }
     else if (key === 'backspace' || key === 'delete') { event.preventDefault(); enter(0); }
     else if (key === 'n') { event.preventDefault(); if (!event.repeat) toggleNotes(); }
     else if (['arrowup','arrowdown','arrowleft','arrowright'].includes(key)) {

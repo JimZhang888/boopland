@@ -388,6 +388,35 @@
     return null;
   }
 
+  // A group of k blanks confined to k digits reserves those digits in all
+  // shared units. Verify against the board, never an incomplete pencil mark.
+  function subset(game, cells) {
+    const n = game.puzzle.size;
+    if (!Array.isArray(cells) || cells.length < 2 || cells.length > Math.min(n-1,4) ||
+        new Set(cells).size !== cells.length) return null;
+    const shared = units[n].filter(unit => cells.every(i => unit.includes(i)));
+    if (!shared.length) return null;
+    const masks = candidates(game);
+    if (cells.some(i => !masks[i] || game.notes[i] !== masks[i])) return null;
+    const bits = cells.reduce((m,i) => m | masks[i],0);
+    if (digits(bits).length !== cells.length || inspect(game).conflicts.size) return null;
+    function fits(index, left) {
+      if (index === cells.length) return true;
+      for (let m = masks[cells[index]] & left; m; m &= m-1) {
+        if (fits(index+1, left ^ (m & -m))) return true;
+      }
+      return false;
+    }
+    if (!fits(0,bits)) return null;
+    const other = [...new Set(shared.flat())].filter(i => !game.values[i] && !cells.includes(i));
+    if (other.some(i => !(masks[i] & ~bits))) return null;
+    const targets = other.filter(i => masks[i] & bits & game.notes[i]);
+    if (!targets.length) return null;
+    const notes = game.notes.slice();
+    for (const i of targets) notes[i] &= ~(bits & masks[i]);
+    return {bits, targets, notes};
+  }
+
   function writeNotes(game, masks) {
     const changes = [];
     masks.forEach((mask,i) => {
@@ -433,7 +462,7 @@
       !inspect({puzzle,values:draft.values}).solved) return null;
     return draft.elapsed;
   }
-  const api = { validTime, completedTime, puzzles, days, drills, daily, units, newGame, inspect, edit, undo, solve, candidates, digits, step, explain, writeNotes };
+  const api = { validTime, completedTime, puzzles, days, drills, daily, units, newGame, inspect, edit, undo, solve, candidates, digits, step, explain, writeNotes, subset };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.PencilSudoku = api;

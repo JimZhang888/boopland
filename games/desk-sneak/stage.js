@@ -211,6 +211,38 @@ function Stage(canvas) {
     }
     g.restore();
   }
+  // The robot and the arrows are the position *after* a safe departure.
+  // A broken line ties the forecast to the real departure cell.
+  function forecast({origin,slots,choice,cancel,dir}) {
+    const spot=slots[choice],goal=origin.moves[dir];
+    const [x,y]=project(origin.x,origin.y,origin.z);
+    const [u,v]=project(goal.x,goal.y,goal.z);
+    const safe=spot.safe&&!cancel,ink=safe?"#286957":"#ac3b28";
+    g.save();
+    g.setLineDash([4,4]);
+    poly([[x,y],[u,v]],null,"#fff7d9",5);
+    poly([[x,y],[u,v]],null,ink,2.8);
+    g.setLineDash([]);
+    if(spot.safe)oval(x,y,6,6,"#fff6d5",ink,2);
+    else marker(u,v,dir,true,false,true);
+    const unit=Math.min(39,(width-12)/slots.length);
+    const top=y>height*.5?22:height-22;
+    g.translate(width/2,top);
+    box(-unit*slots.length/2,-19,unit*slots.length,38,18,"#fff8e9ed","#9d7749",1.5);
+    g.font="bold 14px system-ui,sans-serif";
+    g.textAlign="center";g.textBaseline="middle";
+    for(const s of slots){
+      const x=(s.delay-(slots.length-1)*.5)*unit;
+      const selected=s.delay===choice;
+      const color=s.safe&&(!selected||!cancel)?"#316658":"#b04330";
+      oval(x,0,14,14,selected?color:"#fff9e7",color,1.45);
+      g.fillStyle=selected?"#fff9e7":color;
+      g.fillText(s.delay,x,-2);
+      const mark=s.safe&&(!selected||!cancel)?[[-3,6],[-1,8],[3,5]]:[[-3,6],[3,6]];
+      poly(mark.map(([u,v])=>[x+u,v]),null,g.fillStyle,1.9);
+    }
+    g.restore();
+  }
   function draw(b,s,a,opts) {
     const {time,prev,fraction,hint,hover,look}=opts;
     if(!canvas.clientWidth||!canvas.clientHeight)return;
@@ -316,6 +348,7 @@ function Stage(canvas) {
       oval(-33,-77,11,12,"#bf472d","#fff9da",1.7);
       poly([[-33,-84],[-33,-76]],null,"#fffbea",3.7);oval(-33,-71,1.9,1.9,"#fffbea");
     });
+    if(opts.preview)forecast(opts.preview);
     if(anim && s.mask!==prev.mask) {
       upright(current.x,current.y,current.z,()=>{
         for(let i=0;i<8;i++){

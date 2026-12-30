@@ -335,3 +335,10 @@ aside:has(#actions[hidden]) #bottom{grid-column:1/-1}
 }
 :root:is(:lang(ru), :lang(tr), :lang(fr), :lang(de), :lang(es)){--hand:Georgia,serif}
 :root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }
+
+#pages .repairLink{color:#22594e;background:#daeee2;padding:6px 16px;margin:6px auto;min-height:42px;display:flex;justify-content:center}
+#pages .grid.gears{grid-template-columns:repeat(4,1fr);margin-top:14px}
+#tray .gear{padding:2px;min-width:0;background:#e0f0e9;color:#245449;border:1px solid #7b9582;min-height:44px;border-radius:13px;font-weight:bold;gap:2px;font-size:clamp(14px,2.3vmin,18px)}
+#tray .gear:active{background:#f9d68e}
+#tray[data-list^="gear"]{grid-template-columns:repeat(var(--n),minmax(0,1fr));min-height:0}
+@media(min-aspect-ratio:6/5){#tray[data-list^="gear"]{grid-template-columns:repeat(3,minmax(0,1fr))}}

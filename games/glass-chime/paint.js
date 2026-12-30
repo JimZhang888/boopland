@@ -102,6 +102,14 @@ const ChimePaint = (() => {
   dot(x,y,z,z,gradient(x-z,y-z,x+z,y+z,'#fff9cc','#eaa545','#9b5527','#efbf54'),ink,1.4);
   dot(x-z*.29,y-z*.38,z*.28,z*.21,'#fff7cd')
  }
+ // Marks remember the face seen by the artist. Project onto the curved wall.
+ function projection(x,delta){
+  if(!delta)return {x,scale:1,back:false};
+  const a=Math.asin(Math.max(-1,Math.min(1,x/166)));
+  const b=a+delta*Math.PI/180;
+  const scale=Math.cos(b)/Math.max(.45,Math.cos(a));
+  return {x:166*Math.sin(b),scale:Math.max(-1.3,Math.min(1.3,scale)),back:scale<0};
+ }
  // Surface coordinates stay normalized so a resized bell keeps the whole drawing.
  function shell(piece,show,t,ghost){
   const [wash,hue,edge]=tints[piece.glass];
@@ -119,21 +127,27 @@ const ChimePaint = (() => {
   if(show){
    brass(0,33,6)
   }
-  function decal(item){
+  function decal(item,back){
+   const delta=(item.face||0)-(piece.face||0);
    if(item.dots){
     const trace=new Path2D(),p=item.dots;
-    trace.moveTo(p[0][0],p[0][1]);
-    for(let i=1;i<p.length;i++) trace.lineTo(p[i][0],p[i][1]);
-    const inkColor=paper[item.m];
-    paint(trace,null,inkColor,5);
-    dot(p[0][0],p[0][1],2.6,2.6,inkColor);
+    let active=false;
+    for(const [x,y] of p){
+     const q=projection(x,delta);
+     if(q.back!==back){active=false;continue}
+     if(active)trace.lineTo(q.x,y);
+     else{trace.moveTo(q.x,y);dot(q.x,y,2.6,2.6,paper[item.m]);active=true}
+    }
+    paint(trace,null,paper[item.m],5);
     return
    }
-   const {x,y,m,z,r}=item;
-   at(x,y,r,z*(1-.23*Math.abs(x/144))*(item.flip?-1:1),()=>motif(m),z);
+   const {x,y,m,z,r}=item,q=projection(x,delta);
+   if(q.back!==back)return;
+   at(q.x,y,q.back?-r:r,q.scale*z*(1-.23*Math.abs(x/144))*(item.flip?-1:1),()=>motif(m),z);
   }
-  piece.marks.forEach(decal);
-  if(ghost){c.globalAlpha=.74;decal(ghost);c.globalAlpha=1}
+  c.save();c.globalAlpha=.19;piece.marks.forEach(item=>decal(item,true));c.restore();
+  piece.marks.forEach(item=>decal(item,false));
+  if(ghost){c.save();c.globalAlpha=.74;decal(ghost,false);c.restore()}
   line('M-151 161C-162 94 -126 38 -59 24','#fffbe88e',21);
   line('M-147 131Q-141 79 -112 60M-104 52Q-87 39 -68 36','#fffef4ee',7);
   line('M114 44Q167 97 146 175M-143 181l4 15','#fffbd5ca',5);
@@ -217,5 +231,5 @@ const ChimePaint = (() => {
   }else if(phase===1){at(36,36,0,.51,()=>motif(index))}
   else at(36,3,.08,.52,()=>ribbon({tag:index}))
  }
- return {scene,chip,setup,bell,motif};
+ return {scene,chip,setup,bell,motif,projection};
 })();

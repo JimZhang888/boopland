@@ -101,11 +101,13 @@
       goal=s.done?'✓ '+t('won'):t(s.mode+'Goal',{n:count});
       if(s.mode==='fleet' && !s.done) goal+=' · '+(Math.min(s.hold/120,g.seconds)).toFixed(1)+' / '+g.seconds+' s';
     }
-    if($('result').hidden===s.done) {
-      $('result').hidden=!s.done;
-      $('goal').hidden=s.done;
+    const duet=s.mode==='paint' && s.bodies.length===2;
+    const interactive=s.done || duet;
+    if($('result').hidden===interactive) {
+      $('result').hidden=!interactive;
+      $('goal').hidden=interactive;
     }
-    write($(s.done?'result':'goal'),goal);
+    write($(interactive?'result':'goal'),duet?'✿ '+t('duet'):goal);
     if(aim) {
       const result=aim.guess.result;
       color=result==='orbit'?'good':result==='drift'?'gold':'bad';
@@ -444,6 +446,36 @@
         add('small',t(mode+'Tip'),'',text);
       }
       add('p',t(noStorage?'offline':'saved'),'note');
+    } else if(which==='duet') {
+      add('p',t('tune'),'note');
+      const row=add('div','','ratios');
+      for(const laps of [1,2,3]) {
+        const pair=Cosmos.duet(s,laps);
+        if(!pair)continue;
+        const button=action((laps+1)+' ∶ '+laps,()=>{
+          checkpoint();
+          s.bodies=pair; s.inkBreak=true; s.near.clear(); s.help=false;
+          message=''; sync(); save(true);
+        },'ratio');
+        button.dataset.laps=laps;
+        const sample=art.make(160,160),pen=sample.getContext('2d');
+        pen.translate(80,80);pen.lineWidth=3;pen.lineJoin='round';
+        pen.strokeStyle=['#97633a','#49786d','#835581'][laps-1];
+        const radius=pair.map(p=>Math.hypot(p.x,p.y));
+        const size=72/(radius[0]+radius[1]);
+        pen.beginPath();
+        for(let i=0;i<=320;i++){
+          let x=0,y=0;
+          for(const [j,p] of pair.entries()){
+            const cycles=radius[j]>radius[1-j]?laps:-(laps+1);
+            const angle=Math.atan2(p.y,p.x)+cycles*TAU*i/320;
+            x+=radius[j]*Math.cos(angle);y+=radius[j]*Math.sin(angle);
+          }
+          pen.lineTo(x*size,y*size);
+        }
+        pen.stroke();button.prepend(sample);row.append(button);
+      }
+      action(t('resume'),null);
     } else if(which==='guide') {
       for(const [name,tip] of [['play','how'],['fleet','steer'],['life','grow']]) {
         const row=add('div','','explain');
@@ -512,7 +544,7 @@
   $('close').onclick=close;
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
   dialog.addEventListener('click',e=>{if(e.target===dialog) close();});
-  $('result').onclick=()=>show('won');
+  $('result').onclick=()=>show(s.mode==='paint'?'duet':'won');
   $('pause').onclick=pause;
   $('speed').onclick=()=>{speed=speeds[(speeds.indexOf(speed)+1)%speeds.length];sync();save(true);};
   $('undo').onclick=rewind;

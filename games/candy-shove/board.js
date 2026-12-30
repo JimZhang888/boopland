@@ -9,6 +9,8 @@ window.CandyBoard = function (actions) {
   const smooth=x=>.5-.5*Math.cos(Math.PI*clamp(x));
   let state,w,h,u,ox,oy,width,height,bg,rows=[],scene,raf;
   let pointer=null,hover=-1,suggest=-1,key=-1;
+  let startX=0, rightInlet=false, reverse=false, hintReverse=false;
+  const backward=()=>key<0&&(hover>=0?reverse:suggest>=0&&hintReverse);
   function setup(ctx) {
     ctx.imageSmoothingEnabled=true;
     ctx.imageSmoothingQuality='high';
@@ -26,7 +28,9 @@ window.CandyBoard = function (actions) {
       const line=state.board.slice(r*w,r*w+w);
       const last=line[w-1];
       button.setAttribute('aria-label',t('row',{n:r+1})+' · '+t('hand')+' '+t(state.hand)+' · '+
-        [...line].map(id=>t(id==='.'?'empty':id)).join(', ')+' · '+t('next')+' '+t(last==='.'?state.bag[0]:last));
+        [...line].map(id=>t(id==='.'?'empty':id)).join(', ')+' · '+t('next')+' '+
+        (state.seed?'→ ':'')+t(last==='.'?state.bag[0]:last)+
+        (state.seed?' · ← '+t(line[0]==='.'?state.bag[0]:line[0]):''));
     });
   }
   function rack() {
@@ -50,7 +54,7 @@ window.CandyBoard = function (actions) {
     const r=active();
     $('preview').hidden=r<0||!!scene;
     if(!$('preview').hidden) {
-      const id=state.board[(r+1)*w-1];
+      const id=state.board[backward()?r*w:(r+1)*w-1];
       mini($('coming'),id==='.'?state.bag[0]:id);
     }
   }
@@ -90,7 +94,7 @@ window.CandyBoard = function (actions) {
       accent?'#fcd6744f':'#becf834d',accent?'#cf8236':'#8d9d60',.024*u);
     if(accent) {
       c.save();c.setLineDash([.058*u,.047*u]);
-      A.pill(c,-u*.99,y+.035*u,.78*u,.93*u,.17*u,null,'#c88036',.022*u);
+      A.pill(c,hintReverse?w*u:-u*.99,y+.035*u,.78*u,.93*u,.17*u,null,'#c88036',.022*u);
       c.restore();
     }
   }
@@ -101,25 +105,31 @@ window.CandyBoard = function (actions) {
     c.drawImage(bg,0,0);
     c.scale(canvas.width/width,canvas.height/height);
     c.translate(ox,oy);setup(c);
-    const chosen=scene?scene.row:active();
+    const chosen=scene?scene.row:active(), left=scene?scene.move.reverse:backward();
     if(!scene&&suggest>=0)markRow(suggest,true);
     if(chosen>=0&&chosen!==suggest&&(!scene||scene.kind==='slide'))markRow(chosen);
     for(let r=0;r<h;r++) {
       const y=(r+.5)*u, selected=r===chosen;
+      c.save();
+      if(selected&&left){c.translate((w-.24)*u,0);c.scale(-1,1);}
       if(!selected)A.arrow(c,-u*.645,y,.765*u,true);
       else if(!scene) {
         A.sweet(c,state.hand,-.645*u,y,.858*u,-.11,'wink');
         A.arrow(c,-.163*u,y,.375*u,true);
       }
-      const last=state.board[(r+1)*w-1];
+      const last=state.board[left?r*w:(r+1)*w-1];
       if(selected&&!scene) {
         const x=(w+.487)*u;
         A.sweet(c,last==='.'?state.bag[0]:last,x,y,.61*u,.11);
         A.arrow(c,(w+.153)*u,y,.29*u,false);
+      } else if(!selected && state.seed) {
+        c.translate(w*u,0);c.scale(-1,1);
+        A.arrow(c,-u*.413,y,.7*u,true);
       } else if(!selected || scene.kind!=='slide') {
         const x=(w+.411)*u;
         A.path(c,'M'+(x-u*.07)+' '+(y-u*.104)+'l'+(u*.14)+' '+(u*.104)+' l'+(-u*.14)+' '+(u*.119),null,'#ae956e',.036*u);
       }
+      c.restore();
     }
     if(!scene) {
       for(let i=0;i<w*h;i++) {
@@ -127,7 +137,7 @@ window.CandyBoard = function (actions) {
         else A.sweet(c,state.board[i],X(i),Y(i),.945*u,tilt(i));
       }
       if(chosen>=0) {
-        const x=(w-.5)*u,y=(chosen+.5)*u;
+        const x=(left ? .5 : w-.5)*u,y=(chosen+.5)*u;
         c.save(); c.setLineDash([u*.065,u*.043]);
         A.pill(c,x-u*.46,y-u*.46,u*.92,u*.92,u*.19,null,'#a37745',.024*u);
         c.restore();
@@ -144,9 +154,10 @@ window.CandyBoard = function (actions) {
         A.sweet(c,before.board[i],X(i),Y(i),.945*u,tilt(i));
       }
       for(let j=-1;j<w;j++) {
-        const i=row*w+j;
+        const i=row*w+(move.reverse?w-1-j:j);
         const out=j===w-1;
-        const x=(j+.5+f-(j===-1?.14*(1-f):0))*u;
+        const pos=j+.5+f-(j===-1?.14*(1-f):0);
+        const x=(move.reverse?w-pos:pos)*u;
         const y=(row+.5-(out?.12*Math.sin(f*Math.PI):0))*u;
         const id=j===-1?before.hand:before.board[i];
         const size=(out?.94-.44*f:.945)*u;
@@ -229,7 +240,7 @@ window.CandyBoard = function (actions) {
   }
   function resetAim() {
     if(pointer!==null&&$('rows').hasPointerCapture(pointer))$('rows').releasePointerCapture(pointer);
-    hover=key=suggest=-1;pointer=null;
+    hover=key=suggest=-1;pointer=null;reverse=hintReverse=false;
   }
   function show(s) {
     cancelAnimationFrame(raf);
@@ -257,8 +268,15 @@ window.CandyBoard = function (actions) {
     if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)return -1;
     return Math.max(0,Math.min(h-1,Math.floor((e.clientY-box.top-oy)/u)));
   }
-  function aim(r) {
-    if(hover!==r||key!==-1) {
+  function fromRight(e) {
+    if(!state.seed)return false;
+    const box=canvas.getBoundingClientRect();
+    if(pointer===null)return e.clientX-box.left>=ox+w*u;
+    return rightInlet||e.clientX<startX-Math.max(16,.45*u);
+  }
+  function aim(r,left=false) {
+    if(hover!==r||key!==-1||left!==reverse) {
+      reverse=left;
       key=-1; hover=r;preview();draw();
     }
   }
@@ -267,16 +285,17 @@ window.CandyBoard = function (actions) {
     if(e.button!==0||scene||pointer!==null||!actions.canPlay())return;
     e.preventDefault();
     if(target.contains(document.activeElement))document.activeElement.blur();
-    pointer=e.pointerId;target.setPointerCapture(pointer);aim(hit(e));
+    startX=e.clientX;rightInlet=fromRight(e);
+    pointer=e.pointerId;target.setPointerCapture(pointer);aim(hit(e),rightInlet);
   });
   target.addEventListener('pointermove',e=>{
-    if(!scene&&(pointer===e.pointerId||pointer===null&&e.pointerType==='mouse'))aim(hit(e));
+    if(!scene&&(pointer===e.pointerId||pointer===null&&e.pointerType==='mouse'))aim(hit(e),fromRight(e));
   });
   target.addEventListener('pointerleave',()=>{if(pointer===null&&!scene)aim(-1);});
   target.addEventListener('pointerup',e=>{
     if(pointer!==e.pointerId)return;
-    pointer=null;const row=hit(e);
-    aim(-1);if(row>=0)actions.push(row);
+    const row=hit(e),left=fromRight(e);
+    pointer=null;aim(-1);if(row>=0)actions.push(row,left);
   });
   for(const type of ['pointercancel','lostpointercapture'])target.addEventListener(type,e=>{
     if(pointer===e.pointerId){pointer=null;aim(-1);}
@@ -284,7 +303,7 @@ window.CandyBoard = function (actions) {
   new ResizeObserver(resize).observe($('field'));
   window.addEventListener('resize',resize);
   return {show,animate,refresh(){rack();resize();},
-    suggest(row){key=hover=-1;suggest=row;preview();draw();},
+    suggest(row){key=hover=-1;suggest=row%5;hintReverse=row>=5;preview();draw();},
     cycle(d){rows[key<0?(d>0?0:h-1):(key+d+h)%h].focus();},
-    submit(){actions.push(active()>=0?active():0);}};
+    submit(left=backward()){actions.push(active()>=0?active():0,left);}};
 };

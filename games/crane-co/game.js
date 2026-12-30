@@ -105,11 +105,11 @@
     text(time,'0:'+fmt(remaining));
     timer.classList.toggle('late',!remaining);
     lives.forEach((el,i)=>el.classList.toggle('out',i>=3-m.misses));
-    const ready=m.waiting && !!g.ok;
-    const hint=warning&&m.clock<until?warning:m.request?'wait':m.phase==='free'?g.msg:
+    const ready=m.waiting && !!g.ok,plan=m.swingPlan();
+    const hint=warning&&m.clock<until?warning:m.request?'wait':plan?.ok&&!ready?'swingNow':m.phase==='free'?g.msg:
       m.phase==='lower'?(m.load?'placing':'lifting'):m.load?'lifting':'done';
     const warn=warning&&m.clock<until||['wrong','needClaw','needMagnet'].includes(hint);
-    const state=warn?'warn':ready||hint==='done'?'ok':'';
+    const state=warn?'warn':ready||hint==='done'||hint==='swingNow'?'ok':'';
     if(cue.className!==state)cue.className=state;
     const need=hint==='needClaw'||hint==='needMagnet';
     icon(cue,need?(m.tool?'claw':'magnet'):hint==='done'?'box':hint==='wait'?'clock':'target');
@@ -118,12 +118,18 @@
     text(verb,t(m.waiting?(m.load?'drop':'grab'):'busy'));
     act.classList.toggle('ready',ready);
     act.disabled=!m.waiting;
-    if(m.hasMagnet){
-      tool.disabled=!m.waiting||!!m.load;
-      tool.classList.toggle('lit',m.tool);
-      tool.classList.toggle('need',need);
-      icon(tool,m.tool?'claw':'magnet');
-      text(toolLabel,t(m.tool?'claw':'magnet'));
+    const carrying=!!m.load;
+    tool.hidden=!m.hasMagnet&&!carrying;
+    $('controls').classList.toggle('magnet',!tool.hidden);
+    if(!tool.hidden){
+      tool.disabled=!m.waiting;
+      tool.classList.toggle('lit',!carrying&&m.tool);
+      tool.classList.toggle('need',!carrying&&need);
+      tool.classList.toggle('swing',!!plan?.ok);
+      icon(tool,carrying?'target':m.tool?'claw':'magnet');
+      text(toolLabel,t(carrying?'swingDrop':m.tool?'claw':'magnet'));
+      const title=t(carrying?'swingHelp':'tool');
+      if(tool.title!==title)tool.title=tool.ariaLabel=title;
     }
     $('height').style.bottom=(m.y/top*90)+'%';
     icon($('sound'),muted?'silent':'speaker');
@@ -155,7 +161,7 @@
       ['target','claw','box','star'].forEach((name,i)=>{
         const row=node('div','','info');row.append(svg(name),node('span',t('info'+(i+1))));content.append(row);
       });
-      content.append(node('p',t('keys'),'keys'));
+      content.append(node('p',t('swingHelp')),node('p',t('keys'),'keys'));
       button('play',close,true);
     }else if(next==='jobs'){
       const total=node('div','','total');
@@ -226,7 +232,7 @@
     greenPress=null;
     m.action();hud();wake();
   };
-  tool.onclick=()=>{prime();warning='';m.change();hud();wake()};
+  tool.onclick=()=>{prime();warning='';if(m.load)m.swingDrop();else m.change();hud();wake()};
   const local=e=>{
     const r=canvas.getBoundingClientRect();
     return {x:e.clientX-r.left,y:e.clientY-r.top};
@@ -283,7 +289,7 @@
     b.onlostpointercapture=e=>{hoists.delete(e.pointerId);b.classList.remove('pressed')};
     b.onclick=e=>{if(e.detail===0&&m.waiting){m.start();m.y=CraneYard.clamp(m.y+dir*.48,m.clearance,top)}};
   }
-  const actions=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyS','KeyA','KeyD','KeyQ','KeyE','KeyM','Space'];
+  const actions=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyS','KeyA','KeyD','KeyQ','KeyE','KeyM','KeyF','Space'];
   window.addEventListener('keydown',e=>{
     if(mode||e.altKey||e.ctrlKey||e.metaKey)return;
     if(e.key==='Escape'){e.preventDefault();show('help');return}
@@ -294,6 +300,7 @@
     prime();warning='';
     if(e.code==='Space')m.action();
     else if(e.code==='KeyM')m.change();
+    else if(e.code==='KeyF')m.swingDrop();
     else held.add(e.code);
     wake();
   });

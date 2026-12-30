@@ -1,5 +1,7 @@
 BooplandI18n.register('cookie-path', {
   'zh-CN': {
+    reverse: "倒推练习",
+    restoreTrail: "从牛奶杯开始，点能跳到红圈的饼干，最后补回旗子格。",
     title: '我把路吃掉了',
     help: '玩法',
     map: '选关',
@@ -69,6 +71,8 @@ BooplandI18n.register('cookie-path', {
     recipe: '从小鼠出发，依次点绿点，最后到杯子。数字会自动倒推。',
   },
   en: {
+    reverse: "Reverse",
+    restoreTrail: "Start at the cup. Restore a biscuit that jumps to the ring. Finish at the flag.",
     title: 'I Ate the Path',
     help: 'How to play',
     map: 'Levels',
@@ -138,6 +142,8 @@ BooplandI18n.register('cookie-path', {
     recipe: 'Tap green stops from the mouse to the cup. Numbers are calculated for you.',
   },
   ja: {
+    reverse: "逆算練習",
+    restoreTrail: "カップから逆算。丸に跳べるクッキーを戻し、旗で終わります。",
     title: '道を食べちゃった',
     help: '遊び方',
     map: 'ステージ',
@@ -207,6 +213,8 @@ BooplandI18n.register('cookie-path', {
     recipe: 'ネズミから緑の点をたどり最後にカップへ。数字は自動計算。',
   },
   ko: {
+    reverse: "역순 연습",
+    restoreTrail: "컵에서 시작해 원으로 뛸 수 있는 과자를 놓고 깃발에서 끝내요.",
     title: '길을 먹어 버렸어',
     help: '게임 방법',
     map: '단계',
@@ -276,6 +284,8 @@ BooplandI18n.register('cookie-path', {
     recipe: '쥐부터 초록 점을 따라 마지막에 컵으로 가요. 숫자는 자동으로 나와요.',
   },
   fr: {
+    reverse: "À rebours",
+    restoreTrail: "Partez du lait. Replacez un biscuit qui rejoint le cercle. Finissez au drapeau.",
     title: 'J’ai mangé le chemin',
     help: 'Comment jouer',
     map: 'Niveaux',
@@ -345,6 +355,8 @@ BooplandI18n.register('cookie-path', {
     recipe: 'Pars de la souris, touche les points verts et finis à la tasse. Les nombres sont calculés.',
   },
   de: {
+    reverse: "Rückwärts",
+    restoreTrail: "Starte am Becher. Setze Kekse ein, die zum Ring springen. Die Fahne zuletzt.",
     title: 'Weggeknabbert',
     help: 'Spielregeln',
     map: 'Level',
@@ -414,6 +426,8 @@ BooplandI18n.register('cookie-path', {
     recipe: 'Folge grünen Punkten von der Maus bis zum Becher. Zahlen werden berechnet.',
   },
   es: {
+    reverse: "Al revés",
+    restoreTrail: "Desde la leche, repón la galleta que salta al aro. Termina en la bandera.",
     title: 'Me comí el camino',
     help: 'Cómo jugar',
     map: 'Niveles',
@@ -483,6 +497,8 @@ BooplandI18n.register('cookie-path', {
     recipe: 'Toca puntos verdes del ratón a la taza. Los números se calculan solos.',
   },
   'pt-BR': {
+    reverse: "Ao inverso",
+    restoreTrail: "Parta do leite. Reponha o biscoito que pula até o aro. Termine na bandeira.",
     title: 'Comi o caminho',
     help: 'Como jogar',
     map: 'Fases',
@@ -552,6 +568,8 @@ BooplandI18n.register('cookie-path', {
     recipe: 'Toque nos pontos verdes do rato à caneca. Os números são calculados.',
   },
   "vi": {
+    reverse: "Tập đi ngược",
+    restoreTrail: "Từ cốc sữa, đặt lại bánh có thể nhảy tới vòng. Cờ là ô cuối.",
     "title": "Tôi ăn mất con đường",
     "help": "Cách chơi",
     "map": "Chọn màn",
@@ -621,6 +639,8 @@ BooplandI18n.register('cookie-path', {
     "recipe": "Bắt đầu từ chuột, chạm lần lượt các chấm xanh lá đến cốc. Số sẽ được tính tự động."
   },
   "tr": {
+    reverse: "Tersten",
+    restoreTrail: "Bardaktan başla. Halkaya sıçrayan kurabiyeyi geri koy. Bayrak en son.",
     "title": "Yolu yedim",
     "help": "Nasıl oynanır",
     "map": "Bölümler",
@@ -690,6 +710,8 @@ BooplandI18n.register('cookie-path', {
     "recipe": "Fareden başlayıp yeşil noktalara sırayla dokunarak bardağa ulaş. Sayılar kendiliğinden hesaplanır."
   },
   "id": {
+    reverse: "Latihan balik",
+    restoreTrail: "Dari gelas, kembalikan biskuit yang melompat ke lingkaran. Bendera terakhir.",
     "title": "Jalannya Kumakan",
     "help": "Cara bermain",
     "map": "Level",
@@ -759,6 +781,8 @@ BooplandI18n.register('cookie-path', {
     "recipe": "Mulai dari tikus, ketuk titik hijau berurutan hingga gelas. Angka akan dihitung otomatis."
   },
   "zh-TW": {
+    reverse: "倒推練習",
+    restoreTrail: "從牛奶杯開始，點能跳到紅圈的餅乾，最後補回旗子格。",
     "title": "我把路吃掉了",
     "help": "玩法",
     "map": "選關",
@@ -828,6 +852,8 @@ BooplandI18n.register('cookie-path', {
     "recipe": "從小鼠出發，依次點綠點，最後到杯子。數字會自動倒推。"
   },
   "ru": {
+    reverse: "Назад",
+    restoreTrail: "Начните от молока. Верните печенье, с которого можно прыгнуть в кольцо. Флаг — последний.",
     "title": "Я съел дорогу",
     "help": "Как играть",
     "map": "Уровни",
@@ -897,6 +923,8 @@ BooplandI18n.register('cookie-path', {
     "recipe": "Начиная от мышонка, нажимайте по очереди на зелёные точки и закончите у стакана. Числа рассчитаются автоматически."
   },
   "it": {
+    reverse: "A ritroso",
+    restoreTrail: "Dal latte rimetti il biscotto da cui salti nel cerchio. Finisci alla bandiera.",
     "title": "Ho mangiato la strada",
     "help": "Come si gioca",
     "map": "Livelli",

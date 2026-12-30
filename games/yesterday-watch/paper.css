@@ -243,3 +243,22 @@ h2{font-size:23px;line-height:1.1}
  #dialog .report{padding:7px 10px;margin:2px 0 7px;line-height:1.27}
  #dialog .report canvas{width:74px}
 }
+
+.shiftMap{position:relative;width:min(100%,320px);margin:auto;background:#fbf5e5;border-radius:16px}
+.shiftMap canvas{display:block;width:100%}
+.shiftButton,.shiftMap button{background:#fff9e7;border:1px solid #928568;color:#674527}
+.shiftButton{min-height:37px;margin-left:auto;padding:4px 12px}
+.shiftMap button{position:absolute;margin:-16.5px;min-width:0;min-height:0;width:33px;height:33px;font-size:16px;font-weight:bold;border-radius:50%;box-shadow:0 2px 2px #7567444d}
+.shiftMap .origin{border:2px dashed #95512e}
+.shiftMap [aria-pressed=true]{background:#39634e;color:white;border:2px solid #f9c777}
+.shiftReport>div{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px;background:#e3ebdf;border-radius:10px;margin:4px 0;padding:5px 9px;font-size:14px;color:#285947}
+.shiftReport>div.unsafe{color:#903d28;background:#ffe5d3}
+
+#applyShift:disabled{opacity:.48;cursor:default}
+@media (max-height:520px) and (orientation:landscape){
+ #dialog:has(.shiftMap){width:min(100%,720px);padding:7px 12px;gap:5px}
+ #content:has(.shiftMap){display:grid;grid-template-columns:minmax(185px,40%) 1fr;align-items:center;gap:3px 10px}
+ .shiftMap{grid-row:1/3;max-width:225px}
+ .shiftReport>div{font-size:12px;padding:2px 6px;margin:2px 0}
+ .shiftMap + div + .note{font-size:12px;margin:0}
+}

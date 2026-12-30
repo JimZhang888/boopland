@@ -879,3 +879,12 @@ dialog .modal:has(#craft) #detail {
     margin-top: 4px;
   }
 }
+
+#spring {
+  width: 100%;
+  margin: 0 0 9px;
+  border-color: #a28bbd;
+  color: #6d498f;
+  background: #f4edff;
+  overflow-wrap: anywhere;
+}

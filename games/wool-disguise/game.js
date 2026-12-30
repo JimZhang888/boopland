@@ -924,6 +924,7 @@
       replay = -1,
       ended = false,
       walk = false,
+      sneak = false,
       way = null,
       fruit = null,
       player = { x: 129, y: 295, left: false },
@@ -984,6 +985,7 @@
         center: { ...center },
         run,
         walk,
+        sneak,
         risk,
         focus,
         parts: [...parts],
@@ -1002,6 +1004,7 @@
       time += dt;
       if (time >= phaseEnd) {
         run = !run;
+        if (way) way.low = false;
         phaseEnd = time + (run ? 2.16 : 1.93) + (tour ? rng() - 0.5 : 0);
         if (tour) focus = (focus + 1) % 3;
       }
@@ -1009,15 +1012,23 @@
         dy = way ? way.y - player.y : +keys.has('ArrowDown') - keys.has('ArrowUp'),
         d = Math.hypot(dx, dy);
       walk = d > (way ? 6 : 0);
+      // Move with a grazing head only under cover of the flock. The beam sees motion either way.
+      sneak = walk && !run && (way ? way.low : keys.has('KeyL')) &&
+        dist(player.x, player.y, center.x, center.y) < 73;
       if (walk) {
-        player.x = clamp(player.x + (dx / d) * (carry ? 107 : 134) * dt, 31, 429);
-        player.y = clamp(player.y + (dy / d) * (carry ? 107 : 134) * dt, 136, 487);
+        const pace = (carry ? 107 : 134) * (sneak ? 0.34 : 1);
+        player.x = clamp(player.x + (dx / d) * pace * dt, 31, 429);
+        player.y = clamp(player.y + (dy / d) * pace * dt, 136, 487);
         if (Math.abs(dx) > 0.15) player.left = dx < 0;
       }
       center.x += (player.x - center.x) * dt * (run ? 1.73 : 0.52);
       center.y += (player.y - center.y) * dt * (run ? 1.73 : 0.52);
       let gap = Math.hypot(player.x - center.x, player.y - center.y);
-      parts = [run !== walk ? (walk ? 1 : 0.57) : 0, !run && walk ? 1 : 0, clamp((gap - 73) / 46, 0, 1)];
+      parts = [
+        sneak ? 0.3 : run !== walk ? (walk ? 1 : 0.57) : 0,
+        !run && walk && !sneak ? 1 : 0,
+        clamp((gap - 73) / 46, 0, 1),
+      ];
       let extra = parts[0] * 21 + parts[1] * 12 + parts[2] * 18 + parts[focus] * 11;
       if (quest && scan(time).exposed) extra = walk ? 69 : 0;
       risk = clamp(risk + (extra ? extra * (lv === 0 ? 0.62 : 1 + lv * 0.018) : -15) * dt, 0, 100);
@@ -1150,7 +1161,13 @@
         oval(fruit.x + 64 * u, fruit.y - 86 * Math.sin(Math.PI * u), 12, 12, salmon);
       }
       if (!ended && time < 2 && !a.carry) pin(a.x, a.y - 31);
-      sheep(a.x, a.y + (a.walk ? bounce * 3 : 0), 1.04, true, !a.walk, a.walk ? bounce * 0.44 : 0, a.left);
+      if (!a.run && dist(a.x, a.y, a.center.x, a.center.y) < 73) {
+        const ring = () => oval(a.x, a.y + 5, 36, 27, null, pine, a.sneak ? 3 : 1.8);
+        if (a.sneak) ring();
+        else dash(ring);
+      }
+      const trot = a.walk && !a.sneak;
+      sheep(a.x, a.y + (trot ? bounce * 3 : 0), 1.04, true, !trot, trot ? bounce * 0.44 : 0, a.left);
       if (a.carry) {
         if (a.wrapped) oval(a.x + 15, a.y - 28, 22, 22, '#b6d792', pine);
         bell(a.x + 15, a.y - 28, 0.8);
@@ -1187,7 +1204,7 @@
                   ? 'hint'
                   : run
                     ? 'run'
-                    : 'stop',
+                    : dist(a.x, a.y, a.center.x, a.center.y) < 73 ? 'graze' : 'stop',
       );
     }
     return {
@@ -1196,10 +1213,11 @@
       actions: ['kick', 'retryStep'],
       action,
       down(x, y, id) {
-        way = { x, y, id };
+        if (way || ended) return;
+        way = { x, y, id, low: !run && dist(x, y, player.x, player.y) <= 34 };
       },
       move(x, y, id) {
-        if (way?.id === id) way = { x, y, id };
+        if (way?.id === id) Object.assign(way, { x, y });
       },
       up(x, y, id) {
         if (way?.id === id) way = null;

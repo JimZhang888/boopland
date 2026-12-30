@@ -20,6 +20,8 @@
     return s&&Number.isInteger(s.step)&&s.step>=0&&s.step<=4&&Number.isFinite(s.seed)&&
       [s.theme,s.stamp,s.paper,s.color,s.foil].every(validIndex)&&Array.isArray(s.beads)&&(!s.step||s.beads.length>0)&&
       s.beads.length<=14&&s.beads.every(b=>Array.isArray(b)&&b.length===4&&validIndex(b[2])&&b.every(Number.isFinite))&&
+      (!s.pulls||Array.isArray(s.pulls)&&s.pulls.length<=8&&s.pulls.every(path=>
+        Array.isArray(path)&&path.length>=4&&path.length<=36&&path.length%2===0&&path.every(v=>Number.isFinite(v)&&Math.abs(v)<=120)))&&
       Array.isArray(s.strokes)&&s.strokes.every(b=>Array.isArray(b)&&validIndex(b[0])&&b.length%2===1&&b.every(Number.isFinite));
   }
   let s=fresh(window.BooplandFeed?.pick(themes.length)??0),album=[],viewing=null;
@@ -44,6 +46,7 @@
     const b=document.createElement('button'),icon=A.surface(152);
     b.append(icon);b.onclick=()=>choose(i);$('options').append(b);options.push(b);
   }
+  let marbling=false;
   let undo=[],gesture=null,meltAt=0,liftAt=0,fallAt=0,frame=0,light=0,tip=null;
   let dust=[],scale=1,ratio=1,width=1,height=1,zoomStart=0,zoomFrom=1,zoomTarget=1;
   const board=()=>viewing??s;
@@ -66,13 +69,16 @@
     const rect=game.getBoundingClientRect();
     width=rect.width;height=rect.height;ratio=Math.min(2,window.devicePixelRatio||1);
     game.width=Math.round(width*ratio);game.height=Math.round(height*ratio);
-    scale=zoomTarget=displayScale();zoomStart=0;request();
+    scale=zoomTarget=displayScale();zoomStart=0;
+    // Resizing a canvas clears it immediately. Repaint before this frame is shown.
+    cancelAnimationFrame(frame);frame=0;
+    if(!document.hidden)draw(performance.now());
   }
   function language(){
     const state=board(),step=state.step;
     $('label').textContent=t('s'+step);
     $('go').firstElementChild.textContent=t(viewing?'return':'g'+step);
-    $('hint').textContent=meltAt?t('melting'):gesture?.type==='stamp'?t('release'):t('h'+step);
+    $('hint').textContent=meltAt?t('melting'):gesture?.type==='stamp'?t('release'):step===1&&marbling?t('swirl'):t('h'+step);
     game.setAttribute('aria-label',$('hint').textContent);
     $('options').setAttribute('aria-label',$('label').textContent);
     if(step<4)options.forEach((b,i)=>{
@@ -86,8 +92,11 @@
     $('number').textContent=album.length||'';
     Array.from($('dots').children).forEach((d,i)=>d.className=i===step?'current':i<step?'past':'');
     $('prev').hidden=step===0||!!viewing;
-    $('undo').hidden=step!==0&&step!==2;
-    $('undo').disabled=step===0?!undo.length&&!s.beads.length:!s.strokes.length;
+    $('marble').hidden=step!==1;
+    $('marble').disabled=locked();
+    $('marble').setAttribute('aria-pressed',String(marbling));
+    $('undo').hidden=step>2;
+    $('undo').disabled=step===0?!undo.length&&!s.beads.length:step===1?!s.pulls?.length:!s.strokes.length;
     $('clear').hidden=step!==0;
     $('clear').disabled=!s.beads.length;
     $('full').hidden=step!==2;
@@ -107,6 +116,7 @@
     language();request();
   }
   function moveTo(step){
+    marbling=false;
     s.step=step;light=0;tip=null;gesture=null;fallAt=0;
     update();save();zoom();
   }
@@ -168,13 +178,30 @@
     if(s.step===0){
       if(undo.length)s.beads=undo.pop();
       else s.beads.pop();
-    }else if(s.step===2)s.strokes.pop();
+    }else if(s.step===1)s.pulls?.pop();
+    else if(s.step===2)s.strokes.pop();
     save();update();
   };
   $('clear').onclick=()=>{
     if(gesture)return;
     undo.push(s.beads);s.beads=[];s.strokes=[];save();update();
   };
+  $('marble').onclick=()=>{
+    if(locked()||gesture)return;
+    marbling=!marbling;update();
+  };
+  function needle(path,x,y){
+    const k=Math.min(1,109/Math.max(1,Math.hypot(x,y)*.93));
+    x=Math.round(x*k);y=Math.round(y*k);
+    if(path.length&&Math.hypot(x-path.at(-2),y-path.at(-1))<7)return;
+    if(path.length>=36)path.splice(32,2);
+    path.push(x,y);request();
+  }
+  function pull(path){
+    if(path.length<4)return;
+    s.pulls=[...(s.pulls||[]).slice(-7),path];
+    save();update();
+  }
   $('full').onclick=()=>{
     if(gesture)return;
     s.strokes.push([s.foil]);sparkle(0,0,14,true);save();update();
@@ -209,7 +236,9 @@
     game.setPointerCapture(id);
     const step=board().step;
     if(step===0){gesture={id,x,y,type:'bead'};place(x,y);}
-    else if(step===1)startPress(id);
+    else if(step===1&&marbling){
+      gesture={id,type:'needle',path:[]};needle(gesture.path,x,y);
+    }else if(step===1)startPress(id);
     else if(step===2){
       gesture={id,type:'gild'};s.strokes.push([s.foil]);brush(x,y);update();
     }else{gesture={id,type:'shine'};light=x;request();}
@@ -219,11 +248,18 @@
     const [x,y]=position(e);
     if(gesture.type==='bead'&&Math.hypot(x-gesture.x,y-gesture.y)>36){
       gesture.x=x;gesture.y=y;place(x,y);
-    }else if(gesture.type==='gild')brush(x,y);
+    }else if(gesture.type==='needle')needle(gesture.path,x,y);
+    else if(gesture.type==='gild')brush(x,y);
     else if(gesture.type==='shine'){light=x;request();}
   };
   function end(e){
     if(gesture?.id!==e.pointerId)return;
+    if(gesture.type==='needle'){
+      if(e.type==='pointerup'){
+        needle(gesture.path,...position(e));pull(gesture.path);
+      }
+      gesture=null;request();return;
+    }
     if(gesture.type==='stamp')release();
     else{gesture=null;tip=null;save();request();}
   }
@@ -233,6 +269,10 @@
     if(e.repeat||!['Enter',' '].includes(e.key)||locked()||gesture)return;
     e.preventDefault();
     if(board().step===0)place();
+    else if(board().step===1&&marbling){
+      const y=-54+(s.pulls?.length||0)%4*36;
+      pull([95,y,32,y+15,-32,y-15,-95,y]);
+    }
     else if(board().step===1)next();
     else if(board().step===2)$('full').click();
     else{light=light>0?-50:50;request();}
@@ -272,6 +312,12 @@
     ctx.resetTransform();ctx.clearRect(0,0,game.width,game.height);
     ctx.translate(game.width/2,game.height/2);ctx.scale(ratio*scale,ratio*scale);
     A.scene(ctx,board(),fx);
+    if(gesture?.type==='needle'){
+      const p=gesture.path;ctx.save();ctx.strokeStyle='#fff8d9';ctx.lineWidth=4;
+      ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(p[0],p[1]);
+      for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);
+      ctx.stroke();ctx.restore();A.diamond(ctx,p.at(-2),p.at(-1),9,'#f9c965');
+    }
     if(dust.length){
       dust=dust.filter(d=>now-d.at<d.life);
       for(const d of dust){

@@ -26,7 +26,9 @@
   let speed=1,frame=0;
   const ui=$("dialog"),map=$("#map");
   $("#art").innerHTML=defs;
-  const path=()=>s.bees[active].path;
+  let second=!s.bees[0].path.length&&!!s.bees[0].second?.path.length;
+  const route=()=>second?s.bees[active].second:s.bees[active];
+  const path=()=>route().path;
   const timeLabel=m=>t("day",{n:m.day})+" · "+season(G.season(m));
   function weatherIcon(j) {
     const paths=[
@@ -49,7 +51,7 @@
     const g=1-f;
     return [g*g*ax+2*g*f*cx+f*f*bx,g*g*ay+2*g*f*cy+f*f*by];
   }
-  function trail(points,id) {
+  function trail(points,id,alternate=false) {
     let d="";
     let prev=8;
     const route=points.length?[...points,8]:[];
@@ -58,8 +60,9 @@
       d+="M"+ax+" "+ay+"Q"+cx+" "+cy+" "+bx+" "+by;
       prev=next;
     }
-    const width=id===active?3:2,opacity=id===active||flight?1:.52;
-    return '<path d="'+d+'" fill="none" stroke="'+colors[id]+'" stroke-width="'+width+'" stroke-dasharray="5 6" stroke-linecap="round" opacity="'+opacity+'"/>';
+    const editing=id===active&&second===alternate;
+    const width=editing?3:2,opacity=editing||flight?1:.34;
+    return '<path d="'+d+'" fill="none" stroke="'+colors[id]+'" stroke-width="'+width+'" stroke-dasharray="'+(alternate?'2 6':'6 5')+'" stroke-linecap="round" opacity="'+opacity+'"/>';
   }
   function flowers(stock) {
     $("#plants").innerHTML=s.beds.map((type,i)=>{
@@ -102,7 +105,7 @@
     }
   }
   function refreshMap() {
-    $("#lines").innerHTML=s.bees.map((b,id)=>trail(b.path,id)).join("");
+    $("#lines").innerHTML=s.bees.map((b,id)=>trail(b.path,id)+(b.second?.path.length?trail(b.second.path,id,true):"")).join("");
     flowers(flight?flight.stockNow:G.supply(s));
     bees();if(flight)positions(flight.time);
   }
@@ -115,7 +118,9 @@
     let html="";
     if(seed>=0)html=flower(seed,30)+t("replace");
     else if(note)html=t(note,{n:active===2?4:3});
+    else if(second&&!path().length)html=t("drawB");
     else if(!path().length)html=t("tap");
+    else if(!forecast.trips.some(l=>l.id===active&&l.second===second))html=t("tooLate");
     else if(path().length===1&&!s.win&&s.day===1)html=t("more");
     else {
       html=(forecast.seal&&!(forecast.seal&s.seals)?"✿ +1 · ":"")+t("predict")+drop()+forecast.nectar+" → "+jar()+"+"+forecast.jars;
@@ -138,9 +143,15 @@
     }
     $("#plan").hidden=!!flight;
     $("#flying").hidden=!flight;
-    $("#team").innerHTML=s.bees.map((bee,id)=>'<button aria-label="'+t("crew")+' '+(id+1)+'" aria-pressed="'+(active===id)+'" class="'+(active===id?'active':'')+'" data-choose="'+id+'">'+portrait(id,38)+'<small>'+bee.path.length+'</small></button>').join("")+
+    $("#team").innerHTML=s.bees.map((bee,id)=>'<button aria-label="'+t("crew")+' '+(id+1)+'" aria-pressed="'+(active===id)+'" class="'+(active===id?'active':'')+'" data-choose="'+id+'">'+portrait(id,38)+'<small>'+(bee.path.length+(bee.second?.path.length||0))+'</small></button>').join("")+
       (s.bees.length<3?'<button class="add" data-shop aria-label="'+t("team")+'">+</button>':"");
-    $("#job").innerHTML=(s.bees[active].pollen?flower(0,23):drop())+t("job"+Number(s.bees[active].pollen))+" ⇄";
+    const toggle=$("#route");
+    toggle.innerHTML=second?'A ⇄ <b>B</b>':'<b>A</b> ⇄ B';
+    toggle.classList.toggle("active",!!s.bees[active].second?.path.length);
+    toggle.setAttribute("aria-pressed",String(second));
+    toggle.setAttribute("aria-label",t("routes")+" · "+(second?'B':'A'));
+    toggle.disabled=seed>=0;
+    $("#job").innerHTML=(route().pollen?flower(0,23):drop())+t("job"+Number(route().pollen))+" ⇄";
     $("#book").innerHTML=seed>=0?t("cancel"):flower(1,25)+t("book");
     $("#go").innerHTML=t("go")+" ▸";
     $("#undo").disabled=seed>=0||!path().length;
@@ -169,7 +180,7 @@
     if(seed>=0||(!drag.moved&&Math.hypot(p.x-prior.x,p.y-prior.y)<9))return;
     if(!drag.moved){
       drag.moved=true;
-      s.bees[active].path=drag.first>=0&&drag.first!==8?[drag.first]:[];
+      route().path=drag.first>=0&&drag.first!==8?[drag.first]:[];
     }
     const distance=Math.hypot(p.x-prior.x,p.y-prior.y),steps=Math.max(1,Math.ceil(distance/7));
     for(let j=1;j<=steps;j++) {
@@ -180,7 +191,7 @@
     if(drag.last!==path().join()){drag.last=path().join();draw()}
   }
   function cancelDrag(){
-    if(drag){s.bees[active].path=drag.old;drag=null;draw();}
+    if(drag){route().path=drag.old;drag=null;draw();}
   }
   map.addEventListener("pointerdown",e=>{
     if(flight||drag||e.button!==0)return;
@@ -197,7 +208,7 @@
       if(first===8&&seed<0)open("shop");
       if(first>=0&&first<8)chooseBed(first);
     }else{
-      if(!path().length)s.bees[active].path=old;
+      if(!path().length)route().path=old;
       save();draw();
     }
   });
@@ -214,10 +225,16 @@
     const button=e.target.closest("button");if(!button)return;
     cancelDrag();
     if(button.hasAttribute("data-shop"))return open("shop");
-    active=+button.dataset.choose;seed=-1;note="";draw();
+    active=+button.dataset.choose;
+    second=!s.bees[active].path.length&&!!s.bees[active].second?.path.length;seed=-1;note="";draw();
+  };
+  $("#route").onclick=()=>{
+    cancelDrag();second=!second;
+    if(second)s.bees[active].second??={path:[],pollen:false};
+    note="";draw();
   };
   $("#job").onclick=()=>{
-    cancelDrag();const b=s.bees[active];b.pollen=!b.pollen;
+    cancelDrag();const b=route();b.pollen=!b.pollen;
     seed=-1;save();draw();hint(b.pollen?"switch1":"switch0");
   };
   $("#undo").onclick=()=>{cancelDrag();path().pop();note="";save();draw()};
@@ -257,7 +274,7 @@
       html+=full("close","data-dismiss");
     }else if(modal==="guide"){
       html='<p><b>'+t("win")+'</b></p>'+stamps+'<p>'+t("how1")+'</p>'+
-       line(drop(),t("switch0",{n:3}))+line(flower(0),t("switch1"))+
+       '<p>'+t("routes")+'</p>'+line(drop(),t("switch0",{n:3}))+line(flower(0),t("switch1"))+
        '<p>'+t("hints")+'</p><p>'+t("how2")+'</p><p>'+t("how3")+'</p>'+wallet+record+
        full("close","data-dismiss")+(flight?"":'<button class="full" data-reset>'+t("reset")+'</button>');
     }else if(modal==="reset"){
@@ -267,7 +284,11 @@
       html='<div class="harvest">';
       if(s.win===p.day)html+='<div class="prize">★ '+t("earn")+' · '+t("day",{n:p.day})+'</div>';
       html+='<div class="shopline"><span>'+drop()+' '+p.nectar+'</span>→<span>'+jar()+' +'+p.jars+'</span><span>'+drop()+' '+s.wax+'/'+G.rate(s)+'</span></div>';
-      for(const [id,n] of p.honey.entries())html+=line(portrait(id),t("job"+Number(s.bees[id].pollen)),drop()+' +'+n);
+      for(const [id,n] of p.honey.entries()){
+        const bee=s.bees[id];
+        const jobs=[bee,bee.second].flatMap((r,j)=>r&&p.events.some(e=>e.id===id&&e.to===8&&e.second===!!j)?[t("job"+Number(r.pollen))]:[]);
+        html+=line(portrait(id),jobs.join(' ⇄ ')||'—',drop()+' +'+n);
+      }
       if(p.pair)html+=line(flower(p.pair[0])+"→"+flower(p.pair[1]),t("order"),jar()+" +"+p.bonus);
       html+='</div><div class="outlook">';
       if(p.unlocked.length)html+='<div class="flowers"><b>'+t("new")+'</b>'+p.unlocked.map(k=>'<span>'+flower(k)+name(k)+'</span>').join("")+'</div>';
@@ -291,11 +312,11 @@
     if(b.hasAttribute("data-openbook"))open("book");
     if(b.hasAttribute("data-dismiss"))ui.close();
     if(b.dataset.buy&&G.buy(s,b.dataset.buy)){
-      if(b.dataset.buy==="bee")active=s.bees.length-1;
+      if(b.dataset.buy==="bee"){active=s.bees.length-1;second=false}
       seed=-1;note="";save();draw();ui.close();
     }
     if(b.hasAttribute("data-reset"))open("reset");
-    if(b.hasAttribute("data-confirm")){s=G.fresh();seed=-1;note="";active=0;save();draw();ui.close()}
+    if(b.hasAttribute("data-confirm")){s=G.fresh();seed=-1;note="";active=0;second=false;save();draw();ui.close()}
   };
   $("#close").onclick=()=>ui.close();
   function end(){

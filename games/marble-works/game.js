@@ -1,7 +1,9 @@
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s), lang=window.BooplandI18n,t=(key,v)=>lang.t('marble.'+key,v);
-const {levels,turns,tile,fit,run}=Marble,total=levels.length-1;
+const {turns,tile,fit,run,repairs}=Marble,total=Marble.levels.length-1;
+const levels=Marble.levels.concat(repairs);
+const letters='ABCDE';
 const board=$('#board'), scene=Atelier.scene(board),book=$('#book');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const paths={
@@ -57,7 +59,7 @@ const key='boopland:marble-works:1:';
 let canSave=true;
 const recovery=new Map();
 // Version 1 placed the sandbox in slot 20. Keep that slot reserved forever.
-const slot=n=>n===total?20:n<20?n:n+1;
+const slot=n=>n>total?'gear-'+(n-total):n===total?20:n<20?n:n+1;
 function load(k){if(recovery.has(k))return recovery.get(k);try{return JSON.parse((window.BooplandFeed?.storage??window.BooplandStorage??localStorage).getItem(key+k))}catch{return null}}
 function save(k,v){try{(window.BooplandFeed?.storage??window.BooplandStorage??localStorage).setItem(key+k,JSON.stringify(v))}catch{canSave=false;recovery.set(k,v);return}recovery.delete(k);canSave=recovery.size===0}
 let id,b,a,delay,history=[],future=[],picked,usesHint,angle=0,topView=false,page=0,high=0,mode='edit',
@@ -91,6 +93,11 @@ function left(k,arr=a,board=b){
 }
 function goodDraft(v,index=id){
   const board=levels[index];
+  if(board.gears)return Array.isArray(v?.a)&&v.a.length===board.a.length&&
+    Number.isInteger(v.delay)&&v.delay>=0&&v.delay<=5&&v.a.every((p,i)=>{
+      const base=board.a[i];
+      return base ? p?.k===base.k&&p.h===base.h&&Number.isInteger(p.d)&&p.d>=0&&p.d<turns(p.k) : !p;
+    });
   return v&&Array.isArray(v.a)&&v.a.length===board.a.length&&Number.isInteger(v.delay)&&v.delay>=0&&v.delay<=5&&
     v.a.every((p,i)=>board.a[i]?.f?true:p===null||p&&!p.f&&typeof p.k==='string'&&Object.hasOwn(board.stock,p.k)&&
     Number.isInteger(p.d)&&p.d>=0&&p.d<turns(p.k)&&[0,1].includes(p.h)&&
@@ -258,7 +265,7 @@ function message(){
     if(pop){s=t(pop.msg,pop.values?.part?{name:t(pop.values.part)}:pop.values);tone=pop.bad?'bad':''}
   }else if(mode==='win'){
     const n=a.filter(p=>p&&!p.f).length;
-    s=(!b.free&&!usesHint&&n<=b.guide.length?'★ ':'')+t(b.free?'built':'won',{n});tone='good';
+    s=b.gears?t('repaired'):(!b.free&&!usesHint&&n<=b.guide.length?'★ ':'')+t(b.free?'built':'won',{n});tone='good';
   }else if(mode==='fail'){
     s=t(trial.why,{n:trial.diff});tone='bad';
   }else{
@@ -281,6 +288,18 @@ function counts(){
 }
 function tray(){
   const el=$('#tray'),list=options();
+  if(b.gears){
+    const n=b.gears.length;
+    if(el.dataset.list==='gear'+id)return;
+    el.replaceChildren();el.dataset.list='gear'+id;el.dataset.n=n;
+    el.style.setProperty('--n',n);
+    b.gears.forEach((i,j)=>{
+      const pair=button(el,letters[j]+'↷'+letters[(j+1)%n],()=>put(i));
+      pair.dataset.gear=j;pair.className='gear';
+      label(pair,t(a[i].k)+' · '+pair.textContent);
+    });
+    return;
+  }
   const rebuild=el.dataset.list!==list.join('');
   if(rebuild){el.replaceChildren();el.dataset.list=list.join('')}
   el.dataset.n=list.length;el.style.setProperty('--n',list.length);
@@ -303,8 +322,8 @@ function tray(){
 function refresh(){
   choose();
   const editing=mode==='edit',moving=mode==='run',hasBlue=a.some(p=>p?.k==='U');
-  $('#levels b').textContent=b.free?'∞':(id+1)+' / '+total;
-  $('#name').textContent=t(b.free?'free':'n'+id);
+  $('#levels b').textContent=b.gears?(id-total)+' / '+repairs.length:b.free?'∞':(id+1)+' / '+total;
+  $('#name').textContent=t(b.gears?'repairs':b.free?'free':'n'+id);
   label($('#free'),t(b.free?'levels':'free'));
   $('#free span').textContent=t(b.free?'levels':'free');icon($('#free'),b.free?'grid':'free');
   icon($('#sound'),muted?'mute':'sound');label($('#sound'),t(muted?'unmute':'sound'));
@@ -313,25 +332,26 @@ function refresh(){
   const hintLabel=t(hint?'apply':'hint');
   $('#hint').hidden=b.free;$('#hint span').textContent=hintLabel;label($('#hint'),hintLabel);
   pressed($('#hint'),!!hint);pressed($('#erase'),picked==='erase');pressed($('#view'),topView);
+  $('#erase').hidden=!!b.gears;
   $('#erase').disabled=!a.some(p=>p&&!p.f)&&picked!=='erase';
   $('#actions').hidden=$('#railbox').hidden=!editing;
   const par=$('#par'),used=a.filter(p=>p&&!p.f).length;
   par.dataset.caption=b.free?'':t('score');
-  par.textContent=b.free?t('album'):(usesHint?'☆':'★')+' '+used+' / '+b.guide.length;
+  par.textContent=b.gears?(load('fixed'+id)?'✓ ':'')+'⚙ '+(id-total):b.free?t('album'):(usesHint?'☆':'★')+' '+used+' / '+b.guide.length;
   if(best)tag(par,'b',best.grade+' '+best.points);
   par.classList.toggle('over',usesHint||used>b.guide.length);
-  label(par,b.free?t('album'):t('score')+' · '+par.textContent);
+  label(par,b.gears?t('repairs'):b.free?t('album'):t('score')+' · '+par.textContent);
   pressed($('#trace'),traceOn);
   $('#transport').hidden=editing;$('#earlier').hidden=$('#clock').hidden=!hasBlue;
   $('#earlier').disabled=!delay;
   $('#clock span').textContent='+'+delay+' / 5';
   if(hasBlue)label($('#clock'),t('timed',{n:delay})+' '+t('clockHelp'));
-  $('#rise').hidden=$('#more').hidden=!b.free;
+  $('#rise').hidden=$('#more').hidden=!b.free||!!b.gears;
   $('#rise b').textContent=high?'Ⅱ':'Ⅰ';pressed($('#rise'),high);
   $('#more b').textContent=(page+1)+'/2';
   $('#toolname').hidden=b.free;
-  const next=mode==='win'&&!b.free;
-  const main=moving||mode==='fail'?'stop':b.free&&mode==='win'?'rerun':next?id===total-1?'levels':'next':'run';
+  const next=mode==='win'&&(!b.free||b.gears);
+  const main=moving||mode==='fail'?'stop':b.free&&!b.gears&&mode==='win'?'rerun':next?id===total-1||id===levels.length-1?'levels':'next':'run';
   $('#run span').textContent=t(main);icon($('#run'),mode==='fail'?'edit':main==='rerun'?'reset':main==='levels'?'grid':main);
   $('#edit').hidden=mode!=='win';
   $('#speed').textContent=speed+'×';
@@ -424,6 +444,7 @@ function finish(){
     mode='fail';picked=picked==='erase'?null:picked;sound('bad');spark(trial.i,false);
   }else{
     mode='win';
+    if(b.gears)save('fixed'+id,true);
     if(!b.free&&!trial.score){
       const rank=!usesHint&&a.filter(p=>p&&!p.f).length<=b.guide.length?2:1;
       save('done'+id,Math.max(rank,load('done'+id)===2?2:0));
@@ -477,6 +498,11 @@ function put(i,remove=false){
     if(p.k==='U'){clock();return}
     tell('fixed',{part:p.k});return;
   }
+  if(b.gears){
+    if(remove||!p){tell('pairRule');return}
+    change(Marble.rotatePair(b,a,i),delay,false,i);
+    return;
+  }
   if(remove||picked==='erase'){
     if(!p)return;arr[i]=null;
   }else if(p){
@@ -497,11 +523,23 @@ function open(kind){
   const el=$('#pages');el.replaceChildren();
   if(kind==='score')scorePage(el);
   else if(kind==='album')albumPage(el);
+  else if(kind==='repairs'){
+    tag(el,'p',t('pairRule'));
+    const grid=tag(el,'div');grid.className='grid gears';
+    repairs.forEach((_,j)=>{
+      const n=total+1+j,btn=button(grid,String(j+1),()=>enter(n));
+      btn.dataset.repair=j;pressed(btn,id===n);
+      if(load('fixed'+n))tag(btn,'small','✓');
+    });
+    button(el,t('levels'),()=>open('levels')).className='repairLink';
+  }
   else if(kind==='levels'){
     const row=tag(el,'div');row.className='row summary';
     const sb=button(row,t('free'),()=>enter(total));icon(sb,'free');
     const ranks=Array.from({length:total},(_,j)=>load('done'+j));
     tag(row,'strong','✓ '+ranks.filter(v=>v===1||v===2).length+' / '+total+'　★ '+ranks.filter(v=>v===2).length);
+    const gears=button(el,'⚙ '+t('repairs')+' · '+repairs.length,()=>open('repairs'));
+    gears.className='repairLink';
     const points=levels.slice(0,total).map((_,i)=>pointsFor(i));
     const totalRow=tag(el,'div');totalRow.className='totalRow';
     const sum=points.reduce((s,v)=>s+v,0),mastered=sum===total*100;
@@ -566,8 +604,8 @@ function rotate(top){
   refresh();
 }
 const actions={
-  run(){if(mode==='run'||mode==='fail')edit(true);else if(mode==='win'&&!b.free){if(id===total-1)open('levels');else enter(id+1)}else launch()},
-  par:()=>open(b.free?'album':'score'),result:()=>open('score'),
+  run(){if(mode==='run'||mode==='fail')edit(true);else if(mode==='win'&&b.gears){if(id===levels.length-1)open('repairs');else enter(id+1)}else if(mode==='win'&&!b.free){if(id===total-1)open('levels');else enter(id+1)}else launch()},
+  par:()=>open(b.gears?'repairs':b.free?'album':'score'),result:()=>open('score'),
   previousBeat:()=>seek(Math.ceil(time)-1),nextBeat:()=>seek(Math.floor(time)+1),
   trace(){traceOn=!traceOn;pop=null;refresh()},
   pause,rerun:launch,edit,clock:()=>clock(),earlier:()=>clock(-1),speed(){speed=speed===1?2:speed===2 ? .5 : 1;refresh()},
@@ -628,7 +666,7 @@ function dragPreview(e,preview){
 }
 board.addEventListener('pointerdown',e=>{
   const i=pick(e);
-  if(i>=0)startDrag(e,i,a[i]?.f||picked==='erase'?null:a[i]?.k);
+  if(i>=0)startDrag(e,i,b.gears||a[i]?.f||picked==='erase'?null:a[i]?.k);
 });
 window.addEventListener('pointermove',e=>{
   if(!drag){
@@ -699,7 +737,7 @@ window.addEventListener('focus',visibility);
 window.addEventListener('pageshow',visibility);
 document.addEventListener('visibilitychange',visibility);
 const last=load('last');
-const resume=last===20?total:last>20?last-1:last;
-enter(window.BooplandFeed?.pick(total)??(Number.isInteger(resume)&&resume>=0&&resume<=total?resume:0));
+const resume=typeof last==='string'&&/^gear-\d+$/.test(last)?total+Number(last.slice(5)):last===20?total:last>20?last-1:last;
+enter(window.BooplandFeed?.pick(total)??(Number.isInteger(resume)&&resume>=0&&resume<levels.length?resume:0));
 new ResizeObserver(()=>{scene.setup(b,angle,topView);draw()}).observe(board);
 })();

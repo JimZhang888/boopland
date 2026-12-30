@@ -124,7 +124,7 @@
   function choose(i) {
     if(done)return;
     choice=i;
-    if(pick)select(pick);
+    if(pick)select(pick,preview?.to);
     else refresh();
     tap();
   }
@@ -150,15 +150,18 @@
     updateBoard();
     if(done)show('finish');
   }
-  function select(id){
+  function select(id,to=null){
     if(inspect || done || dialog)return;
-    const next=G.place(board,id,choice===-1?-1:hand[choice]);
+    const moves=choice===-1?[]:G.slides(board,id);
+    if(moves.length&&board.map.get(id).h<board.limit)moves.unshift(null);
+    if(!moves.includes(to))to=moves[0]??null;
+    const next=G.place(board,id,choice===-1?-1:hand[choice],to);
     if(!next && choice===-1){
       cancelPreview();toast(board.map.has(id)?t('solid'):t('dig'));return;
     }
     if(!next){cancelPreview();toast(t('limit',{n:board.limit}));return}
     const after=G.assess(next);
-    pick=id;preview={next,after,...G.diff(res,after)};
+    pick=id;preview={next,after,to,moves,...G.diff(res,after)};
     grow=null;floatUntil=0;
     refresh();
   }
@@ -166,7 +169,9 @@
     if(done)return show('finish');
     if(!pick || !preview || dialog || inspect)return;
     const id=pick,delta=preview.delta,combo=preview.added.length;
-    run().moves.push([pick,choice===-1?-1:hand[choice]]);
+    const move=[pick,choice===-1?-1:hand[choice]];
+    if(preview.to)move.push(preview.to);
+    run().moves.push(move);
     grow=choice===-1?null:{id,start:clock}; floatUntil=clock+.82;
     updateBoard();tap(combo?2:1);
     showScore(id,delta);
@@ -190,7 +195,13 @@
   function feedback(){
     const buildBtn=$('build'),box=$('feedback');
     buildBtn.disabled=!preview&&!done;
-    buildBtn.textContent=t(done?'finish':choice===-1?'spade':board.map.has(pick)?'stack':'build');
+    buildBtn.textContent=t(done?'finish':choice===-1?'spade':preview?.to?'shift':board.map.has(pick)?'stack':'build');
+    const slide=$('slide');
+    slide.hidden=!(preview?.moves.length>1);
+    slide.textContent=preview?.to?'↻ '+(preview.moves.indexOf(preview.to)+1)+'/'+preview.moves.length:'↻ '+t('shift');
+    slide.setAttribute('aria-pressed',String(!!preview?.to));
+    slide.title=t('shiftHelp');
+    slide.setAttribute('aria-label',t('shiftHelp'));
     if(done){
       box.innerHTML='<b>'+t(n===free||G.stars(n,res)?'win':'fail')+'</b>';
     }else if(preview){
@@ -297,11 +308,24 @@
     ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
     const selected=inspect?.board??preview?.next??board;
     const progressing=grow && !reduced.matches && clock<grow.start+.44;
-    const linked=preview?.added.map(e=>e.a===pick?e.b:e.a);
+    const linked=preview?.added.flatMap(e=>[e.a,e.b])||[];
+    if(preview?.to)linked.push(preview.to);
     frame=Art.draw(ctx,w,h,selected,{flat,time:reduced.matches?.5:clock,
       angle:yaw,tilt:h>w*.86?.66:.57,clean:inspect||done,frame:preview?board:null,
       pick,linked,hint:hints(),grow:progressing?grow.id:null,
       progress:progressing?(clock-grow.start)/.44:1});
+    if(preview?.to){
+      const center=id=>frame.hits.find(x=>x.id===id)?.center;
+      const a=center(pick),b=center(preview.to);
+      if(a&&b){
+        const len=Math.hypot(a[0]-b[0],a[1]-b[1]);
+        ctx.save();ctx.translate(a[0],a[1]);ctx.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));
+        ctx.beginPath();ctx.moveTo(len*.18,0);ctx.lineTo(len*.76,0);ctx.lineTo(len*.61,-len*.12);
+        ctx.moveTo(len*.76,0);ctx.lineTo(len*.61,len*.12);
+        ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#fffae5';ctx.lineWidth=7;ctx.stroke();
+        ctx.strokeStyle='#a34b25';ctx.lineWidth=3;ctx.stroke();ctx.restore();
+      }
+    }
     if(preview)showScore(pick,preview.delta);
     else if(floatUntil<=clock || inspect)$('float').hidden=true;
   }
@@ -456,7 +480,7 @@
           '<b>+'+value+'<br><small>× '+(stats.counts[k]||0)+(q?' / '+q:'')+'</small></b></div>';
       }).join('');
       const threshold=levels[visible.n];
-      pages.innerHTML='<p>'+t('help1')+'</p><p class="note">'+t('help2',{n:visible.limit})+'</p><p>'+t('help3')+'</p>'+
+      pages.innerHTML='<p>'+t('help1')+'</p><p class="note">'+t('help2',{n:visible.limit})+'</p><p>'+t('shiftHelp')+'</p><p>'+t('help3')+'</p>'+
         (threshold?'<b class="stars">'+[0,1,2].map(i=>'★'.repeat(i+1)+' '+G.ratings(visible.n)[i]).join('　')+'</b>':'')+
         '<div>'+items+'</div>';
     }else if(kind==='album'){
@@ -523,6 +547,11 @@
   $('right').onclick=()=>rotate(1);
   $('undo').onclick=undo;
   $('retry').onclick=()=>show('retry');
+  $('slide').onclick=()=>{
+    const list=preview?.moves;
+    if(!list?.length)return;
+    select(pick,list[(list.indexOf(preview.to)+1)%list.length]);tap();
+  };
   $('build').onclick=()=>{build();wake()};
   document.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;

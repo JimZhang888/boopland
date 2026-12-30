@@ -268,3 +268,23 @@ html body, body .modal, body button.primary:enabled:not(.paused) {background-ima
 }
 :root:is(:lang(ru), :lang(tr), :lang(fr), :lang(pt-BR), :lang(de), :lang(es), :lang(it)) :is(h1, h2, h3) { font-family: Georgia, serif; }
 :root:lang(vi) :is(h1, h2, h3) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+
+.pair-open { flex: none; padding: 5px; min-width:44px; color:#72522b; font-weight:bold; background:#fff0c8; border:1px dashed #b28755; }
+.pair-options { display:flex; gap: 6px; flex-wrap:wrap; margin-bottom:10px; }
+.pair-options [aria-pressed="true"] { background:#5f744c; color:#fff; }
+.pair-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.pair-cards section { display:grid; gap:6px; justify-items:center; text-align:center; background:#f4efdf; padding:10px 4px; border-radius:10px; }
+.pair-cards svg { width: clamp(36px,10vh,84px); }
+.pair-cards section>div { display:flex; justify-content:center; align-items:center; }
+.pair-cards button { width:42px; padding:4px; font-size:18px; }
+.pair-cards b { min-width:30px; }
+.pair-result { border-block:1px dashed #aca88e; padding:9px 0; font-weight:600; color:#4e6b46; }
+.pair-result[data-over="true"] { color:#953c2e; }
+@media (max-width:360px) { .pair-cards button { width:36px; min-width:36px; } }
+
+@media (max-height:450px) and (min-width:500px) {
+  .product-heading:has(.pair-open) { display:flex; }
+  .product-heading:has(.pair-open) > div { min-width:0; }
+  .product-heading:has(.pair-open) p { margin:0; line-height:1.15; }
+  .pair-open { height:40px; min-height:40px; padding-inline:3px; font-size:13px; }
+}

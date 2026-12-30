@@ -28,6 +28,7 @@
   class Expedition extends Game {
     reset(){
       super.reset();
+      this.flex=0;this.lean=0;
       this.area=0; this.weather=0; this.spot=0; this.rig=0; this.held=false;
     }
     get ready(){return this.state==='idle'||this.state==='result';}
@@ -59,11 +60,16 @@
       if(this.state!=='bite')return null;
       this.perfect=this.elapsed<=PERFECT_WINDOW;
       this.state='fight';this.elapsed=0;this.held=true;
+      this.lean=this.flex=0;
       this.tension=37;this.progress=this.perfect?12:4;this.strain=0;
       this.clean=0;this.surf=0;
       return 'hook';
     }
-    release(){this.held=false;}
+    tilt(amount) {
+      if(this.state!=='fight'||this.paused||!this.held||!Number.isFinite(amount))return;
+      this.lean=clamp(amount,-1,1);
+    }
+    release(){this.held=false;this.lean=0;}
     tick(delta){
       if(this.state!=='fight')return super.tick(delta);
       if(this.paused||!Number.isFinite(delta)||delta<=0)return null;
@@ -73,7 +79,13 @@
         this.clock+=dt*1000;this.elapsed+=dt*1000;
         const surge=this.pulse===2;
         const pull=surge?[12,33,46,23][this.habit]+this.tier*4:0;
-        this.tension=clamp(this.tension+dt*(pull+(this.held?37+this.tier*6+this.rig*10:-(31+this.tier*5))-(this.weather===1?7:0)),0,100);
+        const load=clamp(this.tension-this.flex+dt*(pull+(this.held?37+this.tier*6+this.rig*10:-(31+this.tier*5))-(this.weather===1?7:0)),0,100);
+        // Store the deflection separately. Moving the rod does not change
+        // how much line is out, and letting go returns its stored tension.
+        const target=this.lean*(this.rig?11:19);
+        const bend=target+(this.flex-target)*Math.exp(-dt*(this.lean?15:8));
+        this.tension=clamp(load+bend,0,100);
+        this.flex=this.tension-load;
         const safe=Math.abs(this.tension-this.center)<=this.radius;
         const edge=this.tension<10||this.tension>90;
         this.strain=clamp(this.strain+dt*(edge?1:-1.7),0,1);

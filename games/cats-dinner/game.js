@@ -39,7 +39,7 @@
     });
     return {set,scores,runs,level:valid(raw.level,set)?raw.level:0};
   }
-  const main=book(data,DinnerLevels,false), pairs=book(bonus,DinnerPairs,true);
+  const main=book(data,DinnerLevels.concat(DinnerDelivery),false), pairs=book(bonus,DinnerPairs,true);
   main.level=feed?.pick(DinnerLevels.length) ?? main.level;
   let paired=!feed && bonus.active===true;
   let {set:levels,scores,runs,level}=paired?pairs:main;
@@ -122,6 +122,7 @@
     if (intermission()) tell('firstDone','moved','good');
     else if (won()) tell('win','better','good');
     else if (stuck()) tell('stuck','blocked','bad');
+    else if (board.delivery?.some(p=>board.tins.includes(p))) tell('goal','homeRule');
     else if (paired) tell(run.first?'moved':'firstTable',run.first?'newOrder':'swapRule');
     else tell('goal',level===1 || level>2 && level%3===0 ? 'inspect':'rule');
   }
@@ -148,6 +149,7 @@
   function pieceText(p,food,asleep) {
     const [x,y]=xy(p);
     const special=paired && p===(run.first?levels[level].to:levels[level].from);
+    if(food && board.delivery?.includes(p))return {special:false,label:'⌂',alt:t('tin',{r:y+1,c:x+1})+' · '+t('homeRule')};
     const label=special?'★':!paired && level===0 && food?t('labels')[levels[0][2].indexOf(p)]:'';
     const alt=t(food?'tin':asleep?'nap':'cat',{r:y+1,c:x+1})+(label?' '+label:'');
     return {special,label,alt};
@@ -164,9 +166,9 @@
     $('#lines').innerHTML='';
     $('#pieces').innerHTML=[...board.cats,...board.tins].sort((a,b)=>a-b).map(p=>{
       const [x,y]=xy(p), id=board.cats.indexOf(p);
-      const asleep=board.route.includes(p), food=id<0;
+      const asleep=(board.sleeping||board.route).includes(p), food=id<0;
       const {special,label,alt}=pieceText(p,food,asleep);
-      const badge=special?'<b class="star">★</b>':label?'<b>'+label+'</b>':'';
+      const badge=label==='⌂'?'<b class="house">⌂</b>':special?'<b class="star">★</b>':label?'<b>'+label+'</b>':'';
       return `<button id="p${p}" class="piece ${food?'tin':asleep?'sleep':'kitty'}" data-pos="${p}" style="--x:${x};--y:${y};--lag:-${(id+1)*.73}s" aria-label="${alt}">${food?tin():cat(id,asleep)}${badge}</button>`;
     }).join('');
     hud();status();
@@ -247,7 +249,7 @@
     clear();selection=pos;
     const el=piece(pos);
     el.classList.add('active');
-    if(board.route.includes(pos)) {tell('sleep','rule');tone(230,123,.23);return;}
+    if((board.sleeping||board.route).includes(pos)) {tell('sleep','rule');tone(230,123,.23);return;}
     trace(pos,true);
     const visible=board.tins.filter(p=>watchers(board,p).some(w=>w.pos===pos));
     visible.forEach(p=>markTin(p,watchers(board,p).length));
@@ -291,11 +293,19 @@
     await pause(175);if(!safe())return;
     const far=Math.max(0,...seen.map(w=>Math.hypot(xy(pos)[0]-xy(w.pos)[0],xy(pos)[1]-xy(w.pos)[1])));
     const travel=far ? 174+far*46 : 95;
+    const delivery=ok&&board.delivery?.includes(pos);
     const movers=seen.map(w=>{
       const el=piece(w.pos),[x,y]=xy(w.pos),[tx,ty]=xy(pos);
       const gap=ok ? 0 : seen.length>2 ? .405 : .345;
       const dx=tx-x+w.dx*gap,dy=ty-y+w.dy*gap;
       const frame=(f,lift,s)=>({transform:`translate(${dx*f*100}%,${dy*f*100+lift}%) scale(${s})`});
+      if(delivery) {
+        target.classList.add('move');
+        const movement=animate(target,[0,.5,1].map(f=>({
+          transform:`translate(${-dx*f*100}%,${-dy*f*100+(f===.5?-9:12*f)}%) scale(${1-.36*f})`
+        })),travel,{fill:'forwards'});
+        return {el,movement};
+      }
       el.classList.add('move'); el.classList.remove('active');
       const path=[frame(0,0,1),frame(.48,-10,1.06),frame(1,ok?-8:0,ok ? .95 : seen.length>2 ? .7 : .8)];
       const movement=animate(el,path,travel,{fill:'forwards'});
@@ -327,7 +337,7 @@
     await pause(390);if(!safe())return;
     const before=board;
     board=next;draw();showChanges(before);
-    const sleeper=piece(pos);
+    const sleeper=piece(delivery?seen[0].pos:pos);
     animate(sleeper,[{transform:'scale(1.04,.89)'},{transform:'scale(.97,1.05)'},{transform:'none'}],265);
     tone(555,290,.28,.032,0,'triangle');
     if(won() || stuck()) {
@@ -412,18 +422,18 @@
     let content='';
     if (kind==='help') {
       content=`<div class="rules">${[tin(),cat(0),cat(2,true),icon('heart')].map((art,i)=>'<div>'+art+'<span>'+t('help'+(i+1))+'</span></div>').join('')}</div>
-        <small>★ ${t('swapRule')} ${t('newOrder')}</small><small>${t('medals')}</small><small>${t('keys')}</small>
+        <small>⌂ ${t('homeRule')}</small><small>★ ${t('swapRule')} ${t('newOrder')}</small><small>${t('medals')}</small><small>${t('keys')}</small>
         <div class="actions">${act('map','select')}${act('close','back',true)}</div>`;
     } else if(kind==='map') {
       if(!keepPage) page=Math.floor(level/12);
       const list=Array.from({length:12},(_,i)=>{
         const n=page*12+i;
         const markers=icon('fish').repeat(scores[n]);
-        return `<button data-index="${n}" aria-label="${t(paired?'pair':'level',{n:n+1})} · ${scores[n]} / 3" class="${level===n?'current':''}">${n+1}<span>${markers || (runs[n]?.first?'Ⅱ':runs[n]?.route.length?'·':'')}</span></button>`;
+        return `<button data-index="${n}" aria-label="${t(paired?'pair':'level',{n:n+1})} · ${scores[n]} / 3" class="${!paired&&n>=DinnerLevels.length?'delivery ':''}${level===n?'current':''}">${n+1}<span>${markers || (runs[n]?.first?'Ⅱ':runs[n]?.route.length?'·':'')}</span></button>`;
       }).join('');
       content=`<div class="status">${done}${feed?' · '+feed.saveNote:''}</div><div class="stage-list">${list}</div>
         <div id="paging" ${paired?'hidden':''}><button data-act="less" class="circle" aria-label="${t('less')}" ${page?'':'disabled'}>${icon('prev')}</button>
-        <strong>${page+1} / ${levels.length/12}</strong>
+        <button class="deliveryJump" data-act="delivery">${page===DinnerLevels.length/12?t('main'):'⌂ '+t('delivery')} · ${page+1}/${levels.length/12}</button>
         <button data-act="more" class="circle" aria-label="${t('more')}" ${page<levels.length/12-1?'':'disabled'}>${icon('next')}</button></div>`;
     } else if(kind==='win' && paired) {
       const more=intermission();
@@ -440,8 +450,8 @@
         <div class="actions">${act('restart','again')}${act('next',afterWin(),true)}</div>`;
     } else {
       // A sleeping cat cannot move again. A cat without any aligned tin ahead is stranded.
-      const lonely=board.cats.findIndex(p=>!board.route.includes(p) &&
-        !board.tins.some(q=>watchers({...board,cats:board.cats.filter(x=>x===p || board.route.includes(x))},q).length));
+      const lonely=board.cats.findIndex(p=>!(board.sleeping||board.route).includes(p) &&
+        !board.tins.some(q=>watchers({...board,cats:board.cats.filter(x=>x===p || (board.sleeping||board.route).includes(x))},q).length));
       const {steps}=recovery(puzzle(),run.route);
       content=`<div class="illustration">${cat(Math.max(0,lonely))}</div>
         <p>${t(lonely<0?'blocked':'stranded')}</p>
@@ -465,7 +475,10 @@
       return;
     }
     const act=button.dataset.act;
-    if(act==='more'||act==='less'){
+    if(act==='delivery'){
+      page=page===DinnerLevels.length/12?0:DinnerLevels.length/12;
+      modal('map',true);
+    } else if(act==='more'||act==='less'){
       page+=act==='more'?1:-1;
       modal('map',true);
     } else if(act==='next')advance();

@@ -1,5 +1,7 @@
 BooplandI18n.register('tangram', {
   "zh-CN": {
+    "group": "联动 {n} 块 · 再点拆开",
+    "jointRule": "长按共边的纸片，或选中后按 G，可整组拖动、绕选中片旋转。再点一次拆开。九步挑战中仍需逐片移动。",
     "title": "七巧山河",
     "desc": "七块拼出二十四景，也能自创剪影，收藏再解。",
     "atlas": "山河图谱",
@@ -103,6 +105,8 @@ BooplandI18n.register('tangram', {
     "sessionFree": "在方框内摆好七块，不能重叠。收藏后可编辑或挑战自己的剪影。"
   },
   "en": {
+    "group": "{n} linked · Tap to split",
+    "jointRule": "Hold a piece sharing an edge or select it and press G to drag and rotate the whole group around it. Tap it again to split. The nine-move challenge uses single pieces.",
     "title": "Tangram Landscapes",
     "desc": "Piece together 24 scenes or save your own silhouettes to solve again.",
     "atlas": "Landscape atlas",
@@ -206,6 +210,8 @@ BooplandI18n.register('tangram', {
     "sessionFree": "Fit all seven pieces in the frame without overlap. Collect your silhouette to edit or solve it."
   },
   "ja": {
+    "group": "{n}枚連結・タップで解除",
+    "jointRule": "辺を共有するピースを長押し（または選択後 G）すると、一緒に移動・回転できる。もう一度タップで解除。9手チャレンジは1枚ずつ。",
     "title": "七巧山水",
     "desc": "七枚で24の景色を完成。自作の影絵も保存して遊べます。",
     "atlas": "山水図譜",
@@ -309,6 +315,8 @@ BooplandI18n.register('tangram', {
     "sessionFree": "枠内に7枚を重ねずに並べましょう。作品集に入れると、編集やパズルに使えます。"
   },
   "ko": {
+    "group": "{n}개 연결 · 눌러 분리",
+    "jointRule": "변이 맞닿은 조각을 길게 누르거나 선택 후 G를 누르면 함께 옮기고 회전할 수 있어요. 다시 눌러 분리하세요. 9수 도전에서는 하나씩만 움직여요.",
     "title": "칠교 산수",
     "desc": "일곱 조각으로 풍경 24개를 맞추고 직접 만든 그림도 저장해 보세요.",
     "atlas": "산수 도감",
@@ -412,6 +420,8 @@ BooplandI18n.register('tangram', {
     "sessionFree": "일곱 조각을 틀 안에 겹치지 않게 놓아요. 내 작품에 추가하면 편집하거나 풀 수 있어요."
   },
   "fr": {
+    "group": "{n} liées · Toucher pour séparer",
+    "jointRule": "Maintenez une pièce qui partage un côté (ou sélectionnez-la puis G) pour déplacer le groupe et le tourner autour de cette pièce. Retouchez pour séparer. Une seule pièce à la fois en neuf coups.",
     "title": "Paysages en tangram",
     "desc": "Reconstituez 24 paysages ou créez vos propres silhouettes à résoudre.",
     "atlas": "Atlas des paysages",
@@ -515,6 +525,8 @@ BooplandI18n.register('tangram', {
     "sessionFree": "Placez les sept pièces dans le cadre sans les superposer. Ajoutez la silhouette à votre collection pour la modifier ou la résoudre."
   },
   "de": {
+    "group": "{n} verbunden · Tippen löst",
+    "jointRule": "Halte ein Teil mit gemeinsamer Kante oder wähle es und drücke G. Bewege die Gruppe oder drehe sie um dieses Teil. Erneutes Tippen trennt sie. Bei neun Zügen nur Einzelteile.",
     "title": "Tangram-Landschaften",
     "desc": "Lege 24 Motive oder speichere eigene Umrisse als Rätsel.",
     "atlas": "Landschaftsatlas",
@@ -618,6 +630,8 @@ BooplandI18n.register('tangram', {
     "sessionFree": "Lege alle sieben Teile ohne Überlappung in den Rahmen. Füge den Umriss deiner Sammlung hinzu, um ihn zu bearbeiten oder zu lösen."
   },
   "es": {
+    "group": "{n} unidas · Toca para soltar",
+    "jointRule": "Mantén una pieza con un borde compartido o selecciónala y pulsa G. Mueve el grupo o gíralo en torno a ella. Toca de nuevo para separar. En nueve movimientos se mueve una pieza a la vez.",
     "title": "Paisajes de tangram",
     "desc": "Monta 24 escenas o guarda tus propias siluetas para resolverlas.",
     "atlas": "Atlas de paisajes",
@@ -721,6 +735,8 @@ BooplandI18n.register('tangram', {
     "sessionFree": "Coloca las siete piezas en el marco sin solaparlas. Añade la silueta a la colección para editarla o resolverla."
   },
   "pt-BR": {
+    "group": "{n} unidas · Toque para soltar",
+    "jointRule": "Segure uma peça com borda compartilhada ou selecione e aperte G. Arraste o grupo ou gire ao redor dela. Toque de novo para separar. No desafio de nove jogadas, mova uma por vez.",
     "title": "Paisagens em tangram",
     "desc": "Monte 24 cenas ou salve suas próprias silhuetas como desafios.",
     "atlas": "Atlas de paisagens",
@@ -824,6 +840,8 @@ BooplandI18n.register('tangram', {
     "sessionFree": "Coloque as sete peças na moldura sem sobreposição. Adicione a silhueta à coleção para editá-la ou resolvê-la."
   },
   "vi": {
+    "group": "Ghép {n} · Chạm để tách",
+    "jointRule": "Giữ mảnh chung cạnh hoặc chọn rồi nhấn G để kéo cả nhóm và xoay quanh mảnh đó. Chạm lại để tách. Thử thách chín lượt chỉ di chuyển từng mảnh.",
     "title": "Tranh ghép tangram",
     "desc": "Dùng bảy mảnh ghép 24 cảnh, hoặc tự tạo hình, lưu lại rồi ghép thử.",
     "atlas": "Atlas phong cảnh",
@@ -927,6 +945,8 @@ BooplandI18n.register('tangram', {
     "sessionFree": "Xếp bảy mảnh vào khung sao cho không chồng lên nhau. Thêm hình vào bộ sưu tập để chỉnh sửa hoặc tự giải."
   },
   "tr": {
+    "group": "{n} bağlı · Ayırmak için dokun",
+    "jointRule": "Kenarı ortak parçaya basılı tut veya seçip G’ye bas. Grubu sürükle veya bu parça etrafında döndür. Ayırmak için tekrar dokun. Dokuz hamlede tek tek taşı.",
     "title": "Tangram manzaraları",
     "desc": "Yedi parçayla 24 sahneyi tamamla ya da kendi siluetini oluşturup daha sonra çözmek için kaydet.",
     "atlas": "Atlas Atlas",
@@ -1030,6 +1050,8 @@ BooplandI18n.register('tangram', {
     "sessionFree": "Yedi parçayı üst üste gelmeden çerçeveye yerleştir. Silüeti düzenlemek veya çözmek için koleksiyonuna ekle."
   },
   "id": {
+    "group": "{n} terhubung · Ketuk untuk lepas",
+    "jointRule": "Tahan keping yang tepinya bersentuhan atau pilih dan tekan G. Seret kelompok atau putar mengitari keping itu. Ketuk lagi untuk memisahkan. Dalam tantangan sembilan langkah, pindahkan satu per satu.",
     "title": "Panorama Tangram",
     "desc": "Susun 24 pemandangan dengan tujuh keping atau simpan siluet buatanmu untuk dimainkan lagi.",
     "atlas": "Atlas Landscape",
@@ -1133,6 +1155,8 @@ BooplandI18n.register('tangram', {
     "sessionFree": "Susun tujuh keping di dalam bingkai tanpa tumpang tindih. Tambahkan siluet ke koleksi untuk mengedit atau menyelesaikannya."
   },
   "zh-TW": {
+    "group": "聯動 {n} 塊 · 再點拆開",
+    "jointRule": "長按共邊的紙片，或選中後按 G，可整組拖曳、繞選中片旋轉。再點一次拆開。九步挑戰中仍需逐片移動。",
     "title": "七巧山河",
     "desc": "七塊拼出二十四景，也能自創剪影，收藏再解。",
     "atlas": "山河圖譜",
@@ -1236,6 +1260,8 @@ BooplandI18n.register('tangram', {
     "sessionFree": "在方框內擺好七塊，不能重疊。收藏後可編輯或挑戰自己的剪影。"
   },
   "ru": {
+    "group": "Вместе {n} · Нажми для разъёма",
+    "jointRule": "Удерживай деталь с общим краем или выбери её и нажми G. Перемещай группу и вращай вокруг этой детали. Ещё раз нажми для разделения. В режиме девяти ходов двигай по одной.",
     "title": "Пейзажи танграма",
     "desc": "Соберите 24 картины из семи деталей или сохраните свой силуэт, чтобы собрать его позже.",
     "atlas": "Атлас ландшафтов",
@@ -1339,6 +1365,8 @@ BooplandI18n.register('tangram', {
     "sessionFree": "Разместите семь деталей внутри рамки без наложений. Добавьте силуэт в коллекцию, чтобы изменить или собрать его."
   },
   "it": {
+    "group": "{n} unite · Tocca per separare",
+    "jointRule": "Tieni premuto un pezzo con un lato in comune o selezionalo e premi G. Trascina il gruppo o ruotalo attorno al pezzo. Tocca ancora per separare. Nella sfida in nove mosse sposta un pezzo alla volta.",
     "title": "Paesaggi tangram",
     "desc": "Componi 24 scene con sette pezzi o crea una sagoma e salvala per ricomporla.",
     "atlas": "Atlante del paesaggio",

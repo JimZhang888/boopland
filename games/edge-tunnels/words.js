@@ -1,5 +1,8 @@
 BooplandI18n.register('edge-tunnels', {
   'zh-CN': {
+    special: "双鼠齐拍",
+    specialRule: "紫色双鼠盘要两只小鼠在同一拍从该层出洞。先后到达不算。后面几关还要算上灰鼠的回声延迟。",
+    duetTip: "紫盘要两只小鼠同一拍出洞。",
     help: '玩法',
     map: '选关',
     moves: '步数',
@@ -60,6 +63,9 @@ BooplandI18n.register('edge-tunnels', {
     recipe: '点左边的盘子切换奶酪颜色，点数字改变走廊长度。',
   },
   en: {
+    special: "Duets",
+    specialRule: "To take a violet tray, both mice must emerge on that floor on the same beat. Later, allow for the grey mouse’s echo delay.",
+    duetTip: "Both must emerge together for violet trays.",
     help: 'How to play',
     map: 'Levels',
     moves: 'Moves',
@@ -122,6 +128,9 @@ BooplandI18n.register('edge-tunnels', {
     recipe: 'Tap a tray on the left to change its color. Tap numbers to change corridor length.',
   },
   ja: {
+    special: "息を合わせて",
+    specialRule: "紫のお皿は同じ階に同時に出ると取れるよ。後半は灰色のネズミのこだまも計算しよう。",
+    duetTip: "紫は二匹同時に出よう。",
     help: '遊び方',
     map: 'ステージ',
     moves: '手数',
@@ -182,6 +191,9 @@ BooplandI18n.register('edge-tunnels', {
     recipe: '左の皿をタップして色を変更。数字で通路の長さを調整。',
   },
   ko: {
+    special: "동시 도착",
+    specialRule: "보라색 접시는 두 쥐가 같은 박자에 그 층으로 나와야 해요. 뒤에는 회색 쥐의 메아리도 생각해요.",
+    duetTip: "보라색은 동시에 나와야 해요.",
     help: '게임 방법',
     map: '단계',
     moves: '이동',
@@ -242,6 +254,9 @@ BooplandI18n.register('edge-tunnels', {
     recipe: '왼쪽 접시를 눌러 색을 바꾸고 숫자로 길이를 바꿔요.',
   },
   fr: {
+    special: "Duo",
+    specialRule: "Pour le plateau violet, les deux souris doivent sortir à cet étage au même instant. Plus tard, tiens compte de l’écho de la souris grise.",
+    duetTip: "Plateau violet, sortez ensemble.",
     help: 'Comment jouer',
     map: 'Niveaux',
     moves: 'Coups',
@@ -304,6 +319,9 @@ BooplandI18n.register('edge-tunnels', {
     recipe: 'Touche les plateaux pour leur couleur et les chiffres pour la longueur du couloir.',
   },
   de: {
+    special: "Duett",
+    specialRule: "Für ein lila Tablett müssen beide Mäuse im selben Zug auf dieser Etage herauskommen. Beachte später das Echo der grauen Maus.",
+    duetTip: "Bei Violett gleichzeitig raus.",
     help: 'Spielregeln',
     map: 'Level',
     moves: 'Züge',
@@ -366,6 +384,9 @@ BooplandI18n.register('edge-tunnels', {
     recipe: 'Tippe links für die Tellerfarbe und auf die Zahl für die Ganglänge.',
   },
   es: {
+    special: "Dúo",
+    specialRule: "Para la bandeja violeta, ambos ratones deben salir a esa planta en el mismo turno. Luego cuenta el retraso del eco del ratón gris.",
+    duetTip: "Para el morado, salid a la vez.",
     help: 'Cómo jugar',
     map: 'Niveles',
     moves: 'Pasos',
@@ -428,6 +449,9 @@ BooplandI18n.register('edge-tunnels', {
     recipe: 'Toca los platos para cambiar de color y los números para ajustar la longitud.',
   },
   'pt-BR': {
+    special: "Dupla",
+    specialRule: "Na bandeja roxa, os dois ratos devem sair no mesmo andar no mesmo turno. Depois, considere o atraso do eco do rato cinza.",
+    duetTip: "No roxo, saiam juntos.",
     help: 'Como jogar',
     map: 'Fases',
     moves: 'Jogadas',
@@ -490,6 +514,9 @@ BooplandI18n.register('edge-tunnels', {
     recipe: 'Toque nos pratos para mudar a cor e nos números para ajustar o comprimento.',
   },
   "vi": {
+    special: "Đồng nhịp",
+    specialRule: "Hai chuột phải ra đúng tầng có đĩa tím trong cùng một nhịp. Về sau nhớ tính độ trễ của chuột xám.",
+    duetTip: "Ra cùng nhịp để lấy đĩa tím.",
     "help": "Cách chơi",
     "map": "Chọn màn",
     "moves": "Số bước",
@@ -550,6 +577,9 @@ BooplandI18n.register('edge-tunnels', {
     "recipe": "Chạm khay bên trái để đổi màu, chạm số để chỉnh độ dài hành lang."
   },
   "tr": {
+    special: "İkili",
+    specialRule: "Mor tepsi için iki fare aynı turda o kata çıkmalı. Sonra gri farenin yankı gecikmesini de hesaba kat.",
+    duetTip: "Mor için aynı anda çıkın.",
     "help": "Nasıl oynanır",
     "map": "Bölümler",
     "moves": "Hamle",
@@ -610,6 +640,9 @@ BooplandI18n.register('edge-tunnels', {
     "recipe": "Rengini değiştirmek için soldaki tepsiye dokun. Koridorun uzunluğunu değiştirmek için sayıya dokun."
   },
   "id": {
+    special: "Serentak",
+    specialRule: "Kedua tikus harus keluar di lantai baki ungu pada ketukan yang sama. Nanti perhitungkan jeda gema tikus abu-abu.",
+    duetTip: "Untuk ungu, keluar serentak.",
     "help": "Cara bermain",
     "map": "Level",
     "moves": "Langkah",
@@ -670,6 +703,9 @@ BooplandI18n.register('edge-tunnels', {
     "recipe": "Ketuk nampan di kiri untuk mengganti warna. Ketuk angka untuk mengubah panjang lorong."
   },
   "zh-TW": {
+    special: "雙鼠齊拍",
+    specialRule: "紫色雙鼠盤要兩隻小鼠在同一拍從該層出洞。先後到達不算。後面幾關還要算上灰鼠的回聲延遲。",
+    duetTip: "紫盤要兩隻小鼠同一拍出洞。",
     "help": "玩法",
     "map": "選關",
     "moves": "步數",
@@ -730,6 +766,9 @@ BooplandI18n.register('edge-tunnels', {
     "recipe": "點左邊的盤子切換乳酪顏色，點數字改變走廊長度。"
   },
   "ru": {
+    special: "Дуэт",
+    specialRule: "Чтобы взять фиолетовый поднос, обе мыши должны выйти на этом этаже за один ход. Дальше учитывай задержку эха серой мыши.",
+    duetTip: "На фиолетовом выйдите вместе.",
     "help": "Как играть",
     "map": "Уровни",
     "moves": "Ходы",
@@ -790,6 +829,9 @@ BooplandI18n.register('edge-tunnels', {
     "recipe": "Нажмите на поднос слева, чтобы сменить цвет, или на число, чтобы изменить длину коридора."
   },
   "it": {
+    special: "Duetto",
+    specialRule: "Per il vassoio viola entrambi i topi devono uscire al suo piano nello stesso turno. Poi calcola il ritardo dell’eco del topo grigio.",
+    duetTip: "Per il viola uscite insieme.",
     "help": "Come si gioca",
     "map": "Livelli",
     "moves": "Mosse",

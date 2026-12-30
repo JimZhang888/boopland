@@ -124,9 +124,61 @@
     "it": "Fiore celadon|Fiore di lillà|Fiore di miele|Fiore stellato|Fiore di pesco|Fiore di marea"
   };
   keys.push('rare3','rare4','rare5','rare6','rare7','rare8');
-  const entries=Object.entries(words).map(([locale,groups])=>{
+  const pairText={
+  "weave": [
+    "双头串",
+    "Pair ends",
+    "両端から",
+    "양끝 꿰기",
+    "Deux bouts",
+    "Beidseitig",
+    "Dos cabos",
+    "Duas pontas",
+    "Hai đầu",
+    "İki uç",
+    "Dua ujung",
+    "雙頭串",
+    "С двух концов",
+    "Due capi"
+  ],
+  "weaving": [
+    "每对珠子从两端向中间穿，光圈标出下一颗的位置。",
+    "Thread pairs from both ends. The ring shows the next slot.",
+    "両端から２粒ずつ中央へ。次の位置は光る輪です。",
+    "양끝에서 가운데로 두 알씩 꿰어요. 빛나는 고리가 다음 자리예요.",
+    "Enfilez par paires depuis les deux bouts. Le cercle indique la prochaine place.",
+    "Fädle paarweise von beiden Enden. Der Ring zeigt den nächsten Platz.",
+    "Ensarta pares desde ambos extremos. El aro marca el próximo lugar.",
+    "Monte pares das pontas para o meio. O aro mostra o próximo lugar.",
+    "Xâu từng cặp từ hai đầu. Vòng sáng chỉ vị trí tiếp theo.",
+    "İki uçtan çiftler diz. Halka sıradaki yeri gösterir.",
+    "Rangkai berpasangan dari kedua ujung. Lingkaran menandai tempat berikutnya.",
+    "每對珠子從兩端向中間穿，光圈標出下一顆的位置。",
+    "Нанизывайте парами с двух концов. Кольцо укажет следующее место.",
+    "Infila coppie dai due capi. Il cerchio indica il prossimo posto."
+  ],
+  "pairSwap": [
+    "拖一颗可整对换位。依次点两颗只换单珠。",
+    "Drag to swap pairs. Tap two beads to swap just those two.",
+    "ドラッグで対ごと交換。２粒をタップするとその２粒だけ交換。",
+    "끌면 쌍이 바뀌고 두 알을 누르면 둘만 바뀌어요.",
+    "Glissez pour échanger des paires. Touchez deux perles pour les échanger seules.",
+    "Ziehen tauscht Paare. Tippe zwei Perlen an, um nur diese zu tauschen.",
+    "Arrastra para intercambiar pares. Toca dos perlas para cambiar solo esas dos.",
+    "Arraste para trocar pares. Toque em duas pérolas para trocar só elas.",
+    "Kéo để đổi cả cặp. Chạm hai hạt để đổi riêng hai hạt đó.",
+    "Sürükle ve çiftleri değiştir. Yalnız iki inciyi değiştirmek için onlara dokun.",
+    "Seret untuk menukar pasangan. Ketuk dua mutiara untuk menukar keduanya saja.",
+    "拖一顆可整對換位。依次點兩顆只換單珠。",
+    "Тяните, чтобы поменять пары. Нажмите на две жемчужины, чтобы поменять только их.",
+    "Trascina per scambiare coppie. Tocca due perle per scambiare solo quelle."
+  ]
+};
+  const entries=Object.entries(words).map(([locale,groups],index)=>{
     const values=[...groups,discoveries[locale]].join('|').split('|');
-    return [locale,Object.fromEntries(keys.map((key,i)=>[key,values[i]]))];
+    const messages=Object.fromEntries(keys.map((key,i)=>[key,values[i]]));
+    for(const [key,row] of Object.entries(pairText))messages[key]=row[index];
+    return [locale,messages];
   });
   BooplandI18n.register('pearl-bracelet',Object.fromEntries(entries));
 })();

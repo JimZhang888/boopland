@@ -144,3 +144,15 @@ footer:has(#restart[hidden]){grid-template-columns:1fr}
  #overlay[data-page=over] #content p{margin:0;font-size:12px}
  #overlay[data-page=over] #content .links{grid-column:1/-1}
 }
+
+#dock #aimbar {
+  grid-template-columns: 44px 44px minmax(0,1fr) 44px;
+  gap: 5px;
+}
+#fan { color:#527454; }
+#fan svg { width:26px; height:26px; display:block; margin:auto; }
+#fan[aria-pressed=true] { color:#fff6d8; background:#38654b; border-color:#36583d; }
+@media(max-height:490px) and (orientation:landscape) {
+  #dock #aimbar { gap:3px; }
+  #dock #fire { font-size:12px; padding:2px; }
+}

@@ -21,8 +21,8 @@
   const dateLabel = date => date.slice(0,4)+'-'+date.slice(4,6)+'-'+date.slice(6);
   const bookId = index => 'p' + index;
   const inBook = id => /^p\d+$/.test(id) && +id.slice(1) < E.total;
-  const mode = id => inBook(id) || id === 'daily' ? 'book' : id;
-  const boardAt = (game, moves = game.moves) => E.position(game.piles, game.start, moves);
+  const mode = id => inBook(id) || id === 'daily' ? 'book' : id.replace(/Shift$/,'');
+  const boardAt = (game, moves = game.moves) => E.position(game.piles, game.start, moves, game.shift);
 
   let unavailable = false;
   const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
@@ -36,7 +36,7 @@
           if (v?.date === today() && Array.isArray(v.moves) && Array.isArray(v.piles)) next.slots.daily = v;
           continue;
         }
-        if ((inBook(k) || ['bot','duo','daily'].includes(k)) &&
+        if ((inBook(k) || ['bot','duo','daily','botShift','duoShift'].includes(k)) &&
             JSON.stringify(next.slots[k]) === JSON.stringify(before.slots?.[k])) next.slots[k] = v;
       }
     }
@@ -49,7 +49,8 @@
       data.sound = file.sound !== false;
       if (Array.isArray(file.wins)) data.wins = [...new Set(file.wins.filter(id => typeof id === 'string' && inBook(id)))];
       for (const [id, game] of Object.entries(file.slots || {})) {
-        if (!inBook(id) && !['daily','bot','duo'].includes(id)) continue;
+        if (!inBook(id) && !['daily','bot','duo','botShift','duoShift'].includes(id)) continue;
+        if ((game?.shift ?? false) !== id.endsWith('Shift')) continue;
         if (!game || !Array.isArray(game.moves) || game.moves.length > 25 || !Array.isArray(game.piles)) continue;
         const n = Math.sqrt(game.piles.length);
         if (![3,4,5].includes(n) || !game.piles.every(v => Number.isInteger(v) && v >= 0 && v <= 6)) continue;
@@ -73,17 +74,17 @@
   };
   const newGame = (id, n, skill = 2) => {
     const date = today();
-    const board = inBook(id) ? E.puzzle(+id.slice(1)) : id === 'daily' ? E.daily(date) : E.match(n, id === 'duo');
-    return {...board, date, skill, moves:[]};
+    const board = inBook(id) ? E.puzzle(+id.slice(1)) : id === 'daily' ? E.daily(date) : E.match(n, mode(id) === 'duo', id.endsWith('Shift'));
+    return {...board, date, skill, moves:[], ...(id.endsWith('Shift') ? {shift:true} : {})};
   };
   let id = bookId(feed?.pick(E.total) ?? 0);
   if (!feed) id = data.active;
   let game = data.slots[id] ?? newGame(id);
   let review = -1, hint = false, focus = -1, timer, joyTimer, busy = false;
-  let tab, panel, skill, size, state, over, thinking, invalid = false;
+  let tab, arrows, panel, skill, size, state, over, thinking, invalid = false;
   let followTurn = false;
   const players = $$('#scores section');
-  const isDuo = () => id === 'duo';
+  const isDuo = () => mode(id) === 'duo';
   const name = side => t(isDuo() ? side ? 'p2' : 'p1' : side ? 'them' : 'you');
   const label = () => {
     if (inBook(id)) return t('book') + '  ' + pad(+id.slice(1)+1) + ' / ' + E.total;
@@ -93,7 +94,7 @@
         date.toLocaleDateString(I.language,{month:'numeric',day:'numeric'});
       return t('daily') + ' · ' + short;
     }
-    return (isDuo() ? t('duo') : t('bot') + ' · ' + t(levels[game.skill])) + ' · ' + state.n + '×' + state.n;
+    return (game.shift?'↷ ':'') + (isDuo() ? t('duo') : t('bot') + ' · ' + t(levels[game.skill])) + ' · ' + state.n + '×' + state.n;
   };
   const commit = () => {
     data.active = id;
@@ -182,6 +183,12 @@
         el.style.setProperty('--tilt', ((i*17 + v*5)%13-6)+'deg');
         el.innerHTML = '<img alt="" draggable="false" class="pile" src="pile'+v+'.webp"><b>'+v+'</b>';
         info = t('pile',{v});
+        if (game.shift && E.arrowPile(n,i)) {
+          const arrow=state.side?'↓':'→';
+          el.innerHTML+='<span class="lane-jump" aria-hidden="true">'+arrow+'</span>';
+          const lane=state.next[i+state.side*piles.length]%n+1;
+          info+=' · '+t('shift')+' · '+t(state.side?'giveH':'giveV',{n:lane});
+        }
         if (legal) info += ' · ' + t('take');
         if (i === shown || i === actual?.i) {
           el.classList.add('marked');
@@ -232,6 +239,7 @@
       message = thinking ? t('thinking',axis) : isDuo() ? t(side?'duoV':'duoH',axis) : t('row',axis);
       const last = game.moves.at(-1);
       if (invalid) detail = t('invalid');
+      else if (game.shift) detail=t('shiftIntro');
       else if (!game.moves.length) detail = t(isDuo()?'duoIntro':'intro');
       else detail = name(1-side)+'  +'+piles[last]+'   ·   '+t(thinking?'thenH':side?'vertical':'horizontal');
     }
@@ -472,6 +480,7 @@
         line.append(image,words);
       });
       part('p','',t('read'));
+      if(game.shift) part('p','',t('shiftRule'));
       part('p','small',t('keys'));
       button(contents,t('ok'),'primary',() => sheet.close());
     } else if (panel === 'reset') {
@@ -482,7 +491,7 @@
       const modes = ['book','bot','duo'];
       group('tabs',modes.map(k=>t(k)),modes.indexOf(tab),i => {
         tab = modes[i];
-        size = Math.sqrt(data.slots[tab]?.piles.length || 16);
+        size = Math.sqrt(data.slots[tab+(arrows?'Shift':'')]?.piles.length || 16);
       });
       if (tab === 'book') {
         part('p','',t('cleared',{k:data.wins.length,total:E.total}));
@@ -504,6 +513,9 @@
         clock.id = 'daily';
         dailyEntry(clock);
       } else {
+        const target = tab+(arrows?'Shift':'');
+        group('variant',[t('classic'),'↷ '+t('shift')],+arrows,i=>arrows=!!i);
+        if (arrows) part('p','small',t('shiftRule'));
         part('p','',t('size'));
         group('size',['3 × 3','4 × 4','5 × 5'],size-3,i=>size=i+3);
         if (tab === 'bot') {
@@ -511,11 +523,11 @@
           group('strength',levels.map(k=>t(k)),skill,i=>skill=i);
           part('p','small',t(['easyRule','normalRule','hardRule'][skill]));
         } else part('p','small',t('duoRule'));
-        button(contents,t('new'),'primary',()=>update(tab,newGame(tab,size,tab==='bot'?skill:2))).id='deal';
-        const slot = data.slots[tab];
+        button(contents,t('new'),'primary',()=>update(target,newGame(target,size,tab==='bot'?skill:2))).id='deal';
+        const slot = data.slots[target];
         if (slot?.moves.length && boardAt(slot).options.length) {
           const n = Math.sqrt(slot.piles.length);
-          button(contents,t('resume')+' · '+n+'×'+n+(tab==='bot'?' · '+t(levels[slot.skill]):''),'',()=>update(tab,slot)).id='resume';
+          button(contents,t('resume')+' · '+n+'×'+n+(tab==='bot'?' · '+t(levels[slot.skill]):''),'',()=>update(target,slot)).id='resume';
         }
       }
       part('p','small',feed?.saveNote || t(unavailable?'noSave':tab==='book'?'saved':'savedMatch'));
@@ -525,6 +537,7 @@
     clearTimeout(timer);
     panel = key;
     tab = mode(id);
+    arrows = !!game.shift;
     skill = data.slots.bot?.skill ?? 1;
     size = state.n;
     fillSheet();

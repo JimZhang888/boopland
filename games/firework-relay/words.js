@@ -1,6 +1,8 @@
 (()=>{
  const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
  const rows={
+    sector:"扇形点火|Fan ignition|扇形点火|부채꼴 점화|Départ en éventail|Fächerstart|Inicio en abanico|Início em leque|Mồi hình quạt|Yelpaze ateşi|Pemantik kipas|扇形點火|Веерный старт|Innesco a ventaglio",
+    cast:"扇形点火更远。按住起点，拖定方向或用 Q / E 转向。|Fan reaches farther. Drag from the start or aim with Q / E.|扇形は遠くへ届きます。起点からドラッグか Q / E で向きを調節。|부채꼴은 더 멀리 닿아요. 시작점에서 끌거나 Q / E로 조준해요.|L’éventail va plus loin. Glissez depuis le départ ou visez avec Q / E.|Fächer reichen weiter. Vom Start aus ziehen oder mit Q / E zielen.|El abanico llega más lejos. Arrastra desde el inicio o apunta con Q / E.|O leque vai mais longe. Arraste do início ou mire com Q / E.|Quạt vươn xa hơn. Kéo từ điểm đầu hoặc xoay bằng Q / E.|Yelpaze daha uzağa gider. Başlangıçtan sürükle veya Q / E ile yön ver.|Kipas menjangkau lebih jauh. Seret dari awal atau arahkan dengan Q / E.|扇形點火更遠。按住起點，拖定方向或用 Q / E 轉向。|Веер бьёт дальше. Ведите от старта или цельтесь клавишами Q / E.|Il ventaglio arriva più lontano. Trascina dalla partenza o mira con Q / E.",
  title:'花火接力|Firework Relay|花火リレー|불꽃 릴레이|Feux en chaîne|Funkenstaffel|Relevo de luces|Fogos em cadeia|Tiếp sức pháo hoa|Havai fişek yarışı|Estafet Kembang Api|花火接力|Эстафета огней|Staffetta di scintille',
  help:'玩法|How to play|遊び方|게임 방법|Comment jouer|Spielregeln|Cómo jugar|Como jogar|Cách chơi|Nasıl oynanır|Cara bermain|玩法|Как играть|Come si gioca',
  pause:'暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausa|Tạm dừng|Duraklat|Jeda|暫停|Пауза|Pausa',

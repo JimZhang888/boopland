@@ -125,12 +125,27 @@ const Tide = (() => {
     }));
   });
 
+  const checkpoint = ({tick,y,v,r}) => ({tick,y,v,r});
   function start() {
     return {tick:0,y:278,v:0,r:28,passed:0,stars:0,checkpoint:0,bank:0,
-      misses:0,release:null,ghost:null,phase:'ready'};
+      misses:0,release:null,ghost:null,phase:'ready',
+      entry:{tick:0,y:278,v:0,r:28},trace:[],echo:[]};
   }
 
-  function retry(s,route) {
+  function canLoop(s,route) {
+    const e=s.entry;
+    return !!e && e.tick===(route[s.passed-1]?.tick||0) && [e.y,e.v,e.r].every(Number.isFinite)
+      && e.y>=roof && e.y<=bed && Math.abs(e.v)<=170 && e.r>=small && e.r<=full;
+  }
+
+  function retry(s,route,practice=false) {
+    // In practice, replay the exact approach from the previous plane.
+    // Keep momentum, size and the failed line, with no change to the flag.
+    if (practice && canLoop(s,route)) {
+      Object.assign(s,checkpoint(s.entry),{echo:s.trace||[],trace:[],phase:'swim',release:null});
+      return;
+    }
+    s.trace=[]; s.echo=[];
     const p = route[s.checkpoint-1];
     s.tick = p?.tick || 0;
     s.y = p?.y ?? 278;
@@ -138,6 +153,7 @@ const Tide = (() => {
     s.r = small;
     s.passed = s.checkpoint;
     s.stars = s.bank;
+    s.entry = checkpoint(s);
     s.release = null;
     s.phase = 'swim';
   }
@@ -172,6 +188,7 @@ const Tide = (() => {
   function step(s,route,held) {
     const g = route[s.passed];
     move(s,held);
+    if (s.tick%12===0 || s.tick===g.tick) (s.trace??=[]).push({tick:s.tick,y:s.y});
     if (s.tick < g.tick) return;
     const offset = s.y-g.y;
     if (!fits(s,g)) {
@@ -183,6 +200,8 @@ const Tide = (() => {
     const star = Math.abs(offset)<=bullseye(g);
     if (star) s.stars++;
     s.passed++;
+    s.entry = checkpoint(s);
+    s.trace = []; s.echo = [];
     if (s.ghost && s.tick >= s.ghost.tick) s.ghost = null;
     if (g.end) {
       s.checkpoint = s.passed;
@@ -212,5 +231,5 @@ const Tide = (() => {
     const d=Math.max(0,(g.tick-s.tick)/hz-.22);
     return s.y-168*d+(s.v+168)*.28*(1-Math.exp(-d/.28))>g.y-40;
   }
-  return {hz,small,full,roof,bed,charts,tides,start,retry,move,step,fits,bullseye,rating,forecast,climb,correction};
+  return {hz,small,full,roof,bed,charts,tides,start,retry,canLoop,move,step,fits,bullseye,rating,forecast,climb,correction};
 })();

@@ -615,6 +615,22 @@
     }
   };
   const extra = {
+    reroute: [
+      "拖桥到别的邻岛可改接一座。拖到矩形对边的桥可同时换向两座。先拆后接，逐笔撤销。",
+      "Drag a span to another neighbor to reroute one bridge, or onto the opposite span of a rectangle to rotate two. Undo one edit at a time.",
+      "橋を別の隣島にドラッグすると1本つなぎ替え。長方形の対辺の橋に重ねると2本を方向転換。元に戻すのは1手ずつ。",
+      "다리를 다른 이웃 섬으로 끌면 하나를 옮겨요. 직사각형 맞은편 다리로 끌면 두 다리의 방향을 바꿔요. 취소는 한 수씩 해요.",
+      "Glissez un pont vers une autre île voisine pour le déplacer, ou sur le pont opposé d’un rectangle pour en tourner deux. Annulez pas à pas.",
+      "Brücke auf eine andere Nachbarinsel ziehen zum Umlegen. Auf die gegenüberliegende Brücke eines Rechtecks ziehen zum Drehen beider. Einzeln rückgängig machen.",
+      "Arrastra un puente a otra isla vecina para moverlo o al puente opuesto de un rectángulo para girar dos. Deshaz paso a paso.",
+      "Arraste a ponte até outra ilha vizinha para movê-la ou até a ponte oposta de um retângulo para girar duas. Desfaça passo a passo.",
+      "Kéo cầu đến đảo kề khác để chuyển một cầu, hoặc đến cầu đối diện của hình chữ nhật để xoay hai cầu. Hoàn tác từng bước.",
+      "Köprüyü komşu başka bir adaya sürükleyerek taşı. Dikdörtgenin karşı köprüsüne sürükleyerek iki köprüyü döndür. Adım adım geri al.",
+      "Seret jembatan ke pulau tetangga lain untuk memindahkannya, atau ke sisi seberang persegi panjang untuk memutar dua jembatan. Urungkan satu per satu.",
+      "拖橋到別的鄰島可改接一座。拖到矩形對邊的橋可同時換向兩座。先拆後接，逐筆撤銷。",
+      "Перетащите мост на другой соседний остров. Чтобы повернуть два, тяните на противоположный мост прямоугольника. Отмена по одному ходу.",
+      "Trascina un ponte su un’altra isola vicina per spostarlo, o su quello opposto di un rettangolo per ruotarne due. Annulla una mossa per volta.",
+    ],
     daily: ["每日一题","Daily","今日の一問","오늘의 문제","Du jour","Täglich","Del día","Do dia", "Hằng ngày", "Günlük", "Harian", "每日一題", "На сегодня", "Giornaliera"],
     design: ["设计","Design","作問","만들기","Créer","Entwurf","Crear","Criar", "Thiết kế", "Tasarım", "Desain", "設計", "Дизайн", "Crea"],
     review: ["复盘","Replay","再生","복기","Revoir","Rückblick","Repasar","Rever", "Xem lại", "İzle", "Tinjau", "覆盤", "Повтор", "Rivedi"],

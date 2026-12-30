@@ -1,5 +1,7 @@
 BooplandI18n.register('cross-slash', {
   "zh-CN": {
+    "recall": "点虚线换底刀，或按空格",
+    "armed": "已换回前一道，划过绿线",
     "threeStars": "击中所有狐狸。",
     "statusPrimary": "命中",
     "statusSecondary": "连击 · 波次",
@@ -45,6 +47,8 @@ BooplandI18n.register('cross-slash', {
     "watch": "剑花会碰灯，等一等"
   },
   "en": {
+    "recall": "Tap the dashed line or press Space to switch",
+    "armed": "Previous cut ready. Cross the green line.",
     "threeStars": "Hit every fox.",
     "statusPrimary": "Hits",
     "statusSecondary": "Combo · Wave",
@@ -90,6 +94,8 @@ BooplandI18n.register('cross-slash', {
     "watch": "Wait! The bloom will hit the lamp"
   },
   "ja": {
+    "recall": "破線をタップかスペースで切替",
+    "armed": "前の線に切替。緑線を横切ろう",
     "threeStars": "すべてのキツネに当てよう。",
     "statusPrimary": "命中",
     "statusSecondary": "連続・ウェーブ",
@@ -135,6 +141,8 @@ BooplandI18n.register('cross-slash', {
     "watch": "待って、灯に当たる"
   },
   "ko": {
+    "recall": "점선이나 스페이스로 기준선 교체",
+    "armed": "이전 선 선택. 녹색 선을 가르세요",
     "threeStars": "여우를 모두 맞히세요.",
     "statusPrimary": "명중",
     "statusSecondary": "연속 · 웨이브",
@@ -180,6 +188,8 @@ BooplandI18n.register('cross-slash', {
     "watch": "기다려요! 등불에 닿아요"
   },
   "fr": {
+    "recall": "Touche le pointillé ou Espace pour changer",
+    "armed": "Ancien trait choisi. Coupe la ligne verte.",
     "threeStars": "Touche tous les renards.",
     "statusPrimary": "Touches",
     "statusSecondary": "Série · Vague",
@@ -225,6 +235,8 @@ BooplandI18n.register('cross-slash', {
     "watch": "Attends, la lampe est proche"
   },
   "de": {
+    "recall": "Gestrichelte Linie oder Leertaste zum Wechseln",
+    "armed": "Vorige Spur aktiv. Die grüne Linie kreuzen.",
     "threeStars": "Triff alle Füchse.",
     "statusPrimary": "Treffer",
     "statusSecondary": "Serie · Welle",
@@ -270,6 +282,8 @@ BooplandI18n.register('cross-slash', {
     "watch": "Warte, die Lampe ist im Kreis"
   },
   "es": {
+    "recall": "Toca la línea discontinua o pulsa Espacio",
+    "armed": "Trazo anterior activo. Cruza la línea verde.",
     "threeStars": "Golpea a todos los zorros.",
     "statusPrimary": "Aciertos",
     "statusSecondary": "Racha · Oleada",
@@ -315,6 +329,8 @@ BooplandI18n.register('cross-slash', {
     "watch": "Espera, tocarás el farol"
   },
   "pt-BR": {
+    "recall": "Toque no pontilhado ou use Espaço para trocar",
+    "armed": "Traço anterior ativo. Cruze a linha verde.",
     "threeStars": "Acerte todas as raposas.",
     "statusPrimary": "Acertos",
     "statusSecondary": "Série · Onda",
@@ -360,6 +376,8 @@ BooplandI18n.register('cross-slash', {
     "watch": "Espere, vai atingir a lanterna"
   },
   "vi": {
+    "recall": "Chạm nét đứt hoặc nhấn phím cách để đổi",
+    "armed": "Đã chọn nét trước. Cắt qua đường xanh.",
     "threeStars": "Đánh trúng mọi con cáo.",
     "statusPrimary": "Trúng",
     "statusSecondary": "Chuỗi · Đợt",
@@ -405,6 +423,8 @@ BooplandI18n.register('cross-slash', {
     "watch": "Hoa sẽ chạm đèn. Chờ chút!"
   },
   "tr": {
+    "recall": "Kesik çizgiye dokun veya Boşluk ile değiştir",
+    "armed": "Önceki iz seçildi. Yeşil çizgiyi kes.",
     "threeStars": "Bütün tilkileri vur.",
     "statusPrimary": "İsabet",
     "statusSecondary": "Seri · Dalga",
@@ -450,6 +470,8 @@ BooplandI18n.register('cross-slash', {
     "watch": "Çiçek fenere değecek. Bekle!"
   },
   "id": {
+    "recall": "Ketuk garis putus-putus atau tekan Spasi",
+    "armed": "Garis lama aktif. Silangi garis hijau.",
     "threeStars": "Kenai semua rubah.",
     "statusPrimary": "Kena",
     "statusSecondary": "Kombo · Gelombang",
@@ -495,6 +517,8 @@ BooplandI18n.register('cross-slash', {
     "watch": "Bunga akan mengenai lentera. Tunggu!"
   },
   "zh-TW": {
+    "recall": "點虛線換底刀，或按空格",
+    "armed": "已換回前一道，劃過綠線",
     "threeStars": "擊中所有狐狸。",
     "statusPrimary": "命中",
     "statusSecondary": "連擊 · 波次",
@@ -540,6 +564,8 @@ BooplandI18n.register('cross-slash', {
     "watch": "劍花會碰燈，等一等"
   },
   "ru": {
+    "recall": "Коснись пунктира или нажми пробел для смены",
+    "armed": "Выбран прошлый след. Пересеки зелёную линию.",
     "threeStars": "Порази всех лис.",
     "statusPrimary": "Попадания",
     "statusSecondary": "Серия · Волна",
@@ -585,6 +611,8 @@ BooplandI18n.register('cross-slash', {
     "watch": "Цветок заденет фонарь. Подождите!"
   },
   "it": {
+    "recall": "Tocca il tratteggio o premi Spazio per cambiare",
+    "armed": "Tratto precedente attivo. Incrocia la linea verde.",
     "threeStars": "Colpisci tutte le volpi.",
     "statusPrimary": "A segno",
     "statusSecondary": "Serie · Ondata",

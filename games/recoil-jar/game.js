@@ -203,7 +203,7 @@
             t('guide') +
             '\n\n' +
             t('detail') +
-            (game.advice ? '\n\n' + t('advice') : '')
+            (game.advice ? '\n\n' + t('advice') + '\n\n' + t('portion') : '')
           : t('title') + '　' + el('levels').textContent;
       btn(phase === 'ready' ? 'close' : 'resume', closeModal, true);
       if (phase !== 'ready') btn('retry', () => boot(stage, pair, true));
@@ -411,7 +411,8 @@
     }
     if (dialog || e.target.closest?.('a')) return;
     if (
-      !['Space', 'KeyA', 'KeyD', 'KeyL', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter'].includes(
+      !['Space', 'KeyA', 'KeyD', 'KeyL', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter',
+        'Digit1', 'Digit2', 'Digit3'].includes(
         e.code,
       )
     )
@@ -893,6 +894,8 @@
       player = { x: platforms[0].x, y: platforms[0].y - 23, vx: 0, vy: 0 },
       aim = null,
       shots = [],
+      locked = 0,
+      pulse = null,
       spent = 0,
       mark = 0,
       drops = 0,
@@ -981,7 +984,7 @@
       return a;
     }
     function update(dt) {
-      if (aim) return;
+      if (aim || pulse) return;
       motion += dt;
       for (let b of bolts) {
         b.x += Math.cos(b.a) * dt * 795;
@@ -1002,6 +1005,7 @@
         spark(player.x, player.y, false);
         mark = now + 1.7;
         drops++;
+        locked = 0;
         shots = [];
         receipts = [];
       } else {
@@ -1070,7 +1074,7 @@
           oval(v.x, v.y, 19, 19, '#ffdd7f45', null);
           jewel(v.x, v.y, 15);
         }
-      let arr = shots.slice();
+      let arr = pulse ? [shots[pulse.slot]] : shots.slice();
       if (aim && dist(player.x, player.y, aim.x, aim.y) > 23 && arr.length < 3) {
         angle = precise(unit(aim.x, aim.y));
         arr.push(angle);
@@ -1128,17 +1132,25 @@
       }
       for (let i = 0; i < 3; i++) {
         let x = 174 + i * 56;
-        box(x - 22, 481, 44, 42, 11, arr.length > i ? '#f7df9f' : paper, soft, 1.4);
-        if (i < arr.length) arrow(x, 502, arr[i] + Math.PI, i === shots.length ? soft : pine);
+        const chosen = pulse?.slot === i;
+        const stored = pulse ? shots : arr;
+        box(x - 22, 481, 44, 42, 11, chosen ? '#fed16c' : i < locked ? '#c7e8ee'
+          : stored.length > i ? '#f7df9f' : paper, chosen ? pine : soft, chosen ? 3.5 : 1.4);
+        if (i < stored.length) arrow(x, 502, stored[i] + Math.PI, i === shots.length ? soft : pine);
+        if (shots.length > 1 && i < shots.length) txt(x - 15, 488, i + 1, 12, ink, 12);
       }
-      control(0, 'blast', !!shots.length);
-      control(1, 'undo', !!shots.length);
+      control(0, 'blast', !!shots.length && !pulse);
+      control(1, 'undo', shots.length > locked && !pulse);
       bar(
         '◎ ' + tally(targets.filter((v) => v.done).length, n),
         '★ ' + tally(coins.filter((v) => v.done).length, n),
         phase === 'ready'
           ? 'hint'
-          : aim
+          : pulse
+            ? 'single'
+            : !aim && locked && shots.length === locked
+              ? 'stored'
+              : aim
             ? shots.length === 2 && r > index + 1
               ? 'fine'
               : 'focus'
@@ -1151,12 +1163,31 @@
                 : r > index + 1
                   ? 'goNow'
                   : shots.length === 3
-                    ? 'redo'
+                    ? 'portionShort'
                     : 'more',
       );
     }
+    function burst(slot = -1) {
+      const impulses = slot < 0 ? shots.splice(0) : shots.splice(slot, 1);
+      if (!impulses.length) return;
+      player = launch(impulses);
+      // All corks already hit their targets. A saved impulse must not be
+      // refunded after a jump or undo a wind reversal used in flight.
+      receipts = [];
+      locked = shots.length;
+      air = true;
+      mark = 0;
+      aim = null;
+      spark(player.x, player.y);
+    }
+    const slotAt = (x, y) => y < 474 ? -1 : Math.round((x - 174) / 56);
+    function hold(slot, id) {
+      if (aim || pulse || shots.length < 2 || slot < 0 || slot >= shots.length) return false;
+      pulse = { slot, id };
+      return true;
+    }
     function action(i, h) {
-      if (!h || !shots.length) return;
+      if (!h || !shots.length || pulse || (i && shots.length <= locked)) return;
       if (i) {
         shots.pop();
         let v = receipts.pop();
@@ -1165,15 +1196,7 @@
           v.hit.reverse = v.reverse;
         }
         spent--;
-      } else {
-        player = launch(shots);
-        shots = [];
-        receipts = [];
-        air = true;
-        mark = 0;
-        aim = null;
-        spark(player.x, player.y);
-      }
+      } else burst();
     }
     return {
       advice: true,
@@ -1181,17 +1204,35 @@
       update,
       actions: ['blast', 'undo'],
       down(x, y, id) {
+        if (hold(slotAt(x, y), id) || pulse) return;
         if (!aim && shots.length < 3) aim = { x, y, id };
       },
       move(x, y, id) {
         if (aim?.id === id) aim = { x, y, id };
       },
       up(x, y, id) {
+        if (pulse?.id === id) {
+          const { slot } = pulse;
+          pulse = null;
+          if (slotAt(x, y) === slot) burst(slot);
+          return;
+        }
         if (aim?.id !== id) return;
         aim = null;
         if (dist(x, y, player.x, player.y) > 23) fire(precise(unit(x, y)));
       },
+      key(code, down) {
+        if (code === 'Space' || code === 'Enter') return action(0, down);
+        if (!code.startsWith('Digit')) return;
+        const slot = Number(code.at(-1)) - 1;
+        if (down) hold(slot, code);
+        else if (pulse?.id === code) {
+          pulse = null;
+          burst(slot);
+        }
+      },
       cancel() {
+        pulse = null;
         aim = null;
       },
       action,

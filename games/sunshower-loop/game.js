@@ -343,6 +343,38 @@
       "Пустить дождь",
       "Fai piovere",
     ],
+    drawStream: [
+      "描线",
+      "Draw",
+      "なぞる",
+      "그리기",
+      "Tracer",
+      "Pfad",
+      "Trazar",
+      "Traçar",
+      "Vẽ",
+      "Çiz",
+      "Garis",
+      "描線",
+      "Путь",
+      "Traccia",
+    ],
+    streamRule: [
+      "拖过相邻格，让箭头顺着线转向。回拖可收回。键盘按 4，空格起笔和收笔。",
+      "Drag through neighbors to align arrows. Retrace to erase. Press 4 and use Space to start or finish.",
+      "隣のマスへなぞって矢印を回す。戻ると消せる。4で選びスペースで開始・終了。",
+      "이웃 칸을 이어 화살표를 돌려요. 되짚으면 지워져요. 4를 누르고 스페이스로 시작·종료해요.",
+      "Relie les cases pour orienter les flèches. Reviens pour effacer. 4 puis Espace pour commencer ou finir.",
+      "Ziehe über Nachbarfelder, um Pfeile zu drehen. Zurück löscht. 4 wählen, mit Leertaste starten und beenden.",
+      "Traza por casillas vecinas para girar flechas. Retrocede para borrar. Pulsa 4 y usa Espacio para empezar o acabar.",
+      "Ligue casas vizinhas para girar setas. Volte para apagar. Aperte 4 e use Espaço para iniciar ou terminar.",
+      "Kéo qua ô kề để xoay mũi tên. Kéo ngược để xóa. Nhấn 4 rồi phím cách để bắt đầu hoặc kết thúc.",
+      "Okları çevirmek için komşu kareleri birleştir. Geri dönerek sil. 4, sonra başlamak ve bitirmek için Boşluk.",
+      "Seret melalui petak tetangga untuk memutar panah. Mundur untuk menghapus. Tekan 4 lalu Spasi untuk mulai atau selesai.",
+      "拖過相鄰格，讓箭頭順著線轉向。回拖可收回。鍵盤按 4，空格起筆和收筆。",
+      "Ведите по соседним клеткам, поворачивая стрелки. Назад — стереть. Нажмите 4, пробелом начните и закончите.",
+      "Unisci caselle vicine per ruotare le frecce. Torna indietro per cancellare. Premi 4 e usa Spazio per iniziare o finire.",
+    ],
     rotate: ['旋转', 'Turn', '回転', '회전', 'Tourner', 'Drehen', 'Girar', 'Girar', "Xoay", "Döndür", "Putar", "旋轉", "Поворот", "Ruota"],
     swap: ['换位', 'Swap', '交換', '교환', 'Échanger', 'Tauschen', 'Cambiar', 'Trocar', "Đổi", "Değiştir", "Tukar", "換位", "Обмен", "Scambia"],
     pick: [
@@ -1690,6 +1722,39 @@
       s.moves++;
       return true;
     }
+    // Do not move tiles. Every bend is a sequence of ordinary quarter-turns.
+    function extendStream(s, path, dest) {
+      const from = path.at(-1);
+      if (from === undefined || !s.cells[dest] || dest === from || s.cells[dest].k === 'E') return;
+      const dx = dest % s.cols - from % s.cols;
+      const dy = Math.floor(dest / s.cols) - Math.floor(from / s.cols);
+      if (dx && dy) return;
+      const step = dx ? Math.sign(dx) : Math.sign(dy) * s.cols;
+      for (let p = from; p !== dest; p += step) {
+        const next = p + step;
+        if (next === path.at(-2)) {
+          path.pop();
+          continue;
+        }
+        const tile = s.cells[p];
+        if (s.cells[next].k === 'E' || (path.length > 1 && path[0] === p)) return;
+        if (path.includes(next) && next !== path[0]) return;
+        const dir = directions[tile.d];
+        if (!turns(tile) && dir[0] + dir[1] * s.cols !== step) return;
+        path.push(next);
+      }
+    }
+    function bendStream(s, path) {
+      const draft = clone(s);
+      for (let j = 1; j < path.length; j++) {
+        const p = path[j - 1], step = path[j] - p;
+        const target = directions.findIndex(([x, y]) => x + y * s.cols === step);
+        if (target < 0) return null;
+        const count = (target - draft.cells[p].d + 4) % 4;
+        for (let i = 0; i < count; i++) if (!run(draft, p, p)) return null;
+      }
+      return draft;
+    }
     function hint(s) {
       if (s.m === 1 || s.m === 4) return null;
       const target = s.m === 3 ? twilight(s.i).cells : s.m === 2 ? decode(s.code) : solution(s.i).cells;
@@ -1702,6 +1767,8 @@
     }
     return {
       twilight,
+      extendStream,
+      bendStream,
       kinds,
       tile,
       trace,
@@ -2251,7 +2318,13 @@
         line(d, white, 6);
         line(d, col || (f.night ? '#76639e' : f.out ? green : '#4486ab'), 3.4, [4, 6]);
       }
-      if (U.fail) {
+      if (U.stream) {
+        for (let j = 1; j < U.stream.length; j++) {
+          const dest = U.stream[j];
+          showLine({ p: U.stream[j - 1], x: dest % s.cols, y: Math.floor(dest / s.cols) });
+        }
+        circle(...center(U.stream.at(-1)), size * 0.42, null, '#4486ab', 4);
+      } else if (U.fail) {
         for (let f of v.steps) if (f.x !== undefined) showLine(f, 0.97, f === v.steps.at(-1) ? red : null);
       } else if (a) {
         let f = v.steps[k],
@@ -2302,6 +2375,7 @@
     }
     function begin(s, instant = false) {
       const trace = M.trace(s.cells, s.cols);
+      delete U.stream;
       U.anim = {
         trace,
         ms: 0,
@@ -2387,18 +2461,39 @@
         S.closed = false;
       });
     }
+    function startStream(c) {
+      if (S.cells[c]?.k === 'E') return;
+      stop();
+      U.stream = [c];
+      U.spin = null;
+      request();
+    }
+    function finishStream() {
+      const next = M.bendStream(S, U.stream);
+      delete U.stream;
+      if (next && next.moves !== S.moves) mutate(() => { S = next; });
+      else request();
+    }
     function select(x, y) {
       const c = checks(S).cell(x, y);
       if (c < 0 || viewing()) return;
+      if (U.tool === 3) return startStream(c);
       if (S.cells[c].pin) return flash('fixed');
       U.start = c;
       U.pointer = [x, y];
     }
     function move(x, y) {
+      if (U.stream) return M.extendStream(S, U.stream, checks(S).cell(x, y));
       if (U.start == null || !U.pointer || (!U.drag && dist(x, y, ...U.pointer) < 13)) return;
       U.drag = { x, y, over: checks(S).cell(x, y) };
     }
     function up(x, y) {
+      if (U.stream) {
+        move(x, y);
+        if (checks(S).cell(x, y) < 0) delete U.stream;
+        else finishStream();
+        return;
+      }
       const c = checks(S).cell(x, y),
         from = U.start,
         drag = !!U.drag;
@@ -2419,6 +2514,7 @@
       } else applyMove(c, c);
     }
     function hint() {
+      delete U.stream;
       const pair = M.hint(S);
       if (!pair) return;
       if (!pair.length) return begin(S);
@@ -2619,6 +2715,8 @@
     }
     function setTool(j) {
       if (j === 2 && U.tool === 2) return brushes();
+      delete U.stream;
+      if (j === 3 && S.closed) stop();
       U.tool = j;
       U.chosen = null;
       U.hint = null;
@@ -2642,10 +2740,13 @@
         else if (k === 'arrowright') cursor += Number(cursor % S.cols < S.cols - 1);
         else if (k === 'arrowup') cursor -= cursor >= S.cols ? S.cols : 0;
         else if (k === 'arrowdown') cursor += cursor + S.cols < S.cells.length ? S.cols : 0;
+        else if (k === '4') useTool(3);
+        else if (k === ' ' && U.tool === 3) U.stream ? finishStream() : startStream(cursor);
         else if (k === ' ') keys.playAt(...checks(S).center(cursor));
         else if (k === '1' || k === '2' || (k === '3' && editor(mode))) useTool(Number(k) - 1);
         else if (k === 'h' && !editor(mode)) useTool(2);
         else return false;
+        if (U.stream && k.startsWith('arrow')) M.extendStream(S, U.stream, cursor);
         return true;
       },
       keyArt() {
@@ -2666,16 +2767,17 @@
         sheet.children[0].after(button(t('double'), twins));
       },
       help() {
-        sheet.append(element('p', t('doubleRules')), element('p', t('brushTip')));
+        sheet.append(element('p', t('streamRule')), element('p', t('doubleRules')), element('p', t('brushTip')));
       },
       busy: () => viewing() || (playing() && !S.closed),
       draw(ts) {
-        boardView(U.preview || S, reduce.matches ? 0 : ts);
+        boardView(U.preview || (U.stream && M.bendStream(S, U.stream)) || S, reduce.matches ? 0 : ts);
       },
       restore() {
         if (S.closed && !reduce.matches) begin(S, true);
       },
       go() {
+        if (U.stream) finishStream();
         if (viewing()) {
           restore();
           return;
@@ -2698,6 +2800,7 @@
                     playing() && !S.closed,
                   ]
                 : ['hint', hint, !!U.hint, playing() && !S.closed],
+              ['drawStream', () => setTool(3), U.tool === 3, playing() && !S.closed],
             ],
       button: () => (viewing() ? 'exit' : S.closed ? 'done' : playing() ? 'stop' : 'pour'),
       label: () =>
@@ -2717,6 +2820,7 @@
       secondary: () => mode && mode !== 3 ? '' : null,
       tip() {
         if (viewing()) return t('album');
+        if (U.tool === 3 && !playing() && !U.fail && !S.closed) return t('streamRule');
         if (U.chosen != null) return t('pick');
         if (U.tool === 2 && !playing())
           return U.pen ? t(paintName(U.pen)) + ' · ' + t('editTip') : t('brushTip');

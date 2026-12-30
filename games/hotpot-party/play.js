@@ -21,14 +21,14 @@ const foodIcon=i=>'<i class="food" style="background-position:'+i*100/3+'% 0" ro
 const prices=()=>RECIPES.map(({points},i)=>'<span>'+foodIcon(i)+(points>0?'+':'')+points+'</span>').join('');
 function hud(){
   const k=kitchen,s=Math.ceil(k.left);
-  const label=[s,k.double,preview,players,series,k.round,k.time<3].join();
+  const label=[s,k.double,preview,players,series,k.round,k.time<3,k.time<6].join();
   if(label===lastLabel)return;
   lastLabel=label;
   $('#seconds').textContent=s;
   $('#status').classList.toggle('warn',s<=6);
   $('#boost').textContent=k.double?'×2':'';
   $('#round').textContent=series?t('round',{n:k.round+1}):'';
-  $('#hint').textContent=(!preview&&series&&k.time<3)?t('rule'+(k.round+1)):players===2?(matchMedia('(pointer:fine)').matches?'P1  WASD + ␣　·　P2  ←↑↓→ + ↵':t('split')):t('guide');
+  $('#hint').textContent=(!preview&&series&&k.time<3)?t('rule'+(k.round+1)):!preview&&k.time>=3&&k.time<6?t('dipCue'):players===2?(matchMedia('(pointer:fine)').matches?'P1  WASD + ␣　·　P2  ←↑↓→ + ↵':t('split')):t('guide');
   $('#legend').innerHTML=prices()+'<span>♥ +'+k.bonus+'</span><span>3 ✓ +4</span>';
 }
 function refresh(){
@@ -44,7 +44,7 @@ function refresh(){
 function stopControls(){
   for(const id of pointers.keys())if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);
   pointers.clear();keys.clear();
-  for(const g of kitchen.guests.slice(0,players))g.aim=null;
+  for(const g of kitchen.guests.slice(0,players)){g.aim=g.dip=null;g.press=false}
 }
 function go(next){
   stopControls();
@@ -93,7 +93,7 @@ function present(which){
   if(which==='help'){
     heading=t('help');
     content='<p><strong>'+t('goal')+'</strong></p><p>'+t('guide')+'</p><p>'+t('split')+'</p><div class="foodrow">'+prices()+'</div>'+
-      ['timing','taste','bonus','tie','keys'].map(key=>'<p>'+t(key)+'</p>').join('');
+      ['timing','dipRule','taste','bonus','tie','keys'].map(key=>'<p>'+t(key)+'</p>').join('');
     buttons=[[preview?'close':'resume',dismiss]];
   }else if(which==='pause'){
     heading=t('paused');
@@ -150,7 +150,7 @@ canvas.onpointerdown=e=>{
   canvas.focus({preventScroll:true});
   canvas.setPointerCapture(e.pointerId);
   pointers.set(e.pointerId,i);
-  kitchen.guests[i].aim=p;
+  kitchen.guests[i].aim=p;kitchen.guests[i].press=true;
 };
 canvas.onpointermove=e=>{
   const i=pointers.get(e.pointerId);
@@ -160,7 +160,7 @@ function drop(e){
   const i=pointers.get(e.pointerId);
   if(i===undefined)return;
   pointers.delete(e.pointerId);
-  kitchen.guests[i].aim=null;
+  kitchen.guests[i].aim=kitchen.guests[i].dip=null;kitchen.guests[i].press=false;
   if(e.type==='pointerup'&&playing())kitchen.tryGrab(i,point(e));
 }
 canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=drop;
@@ -170,6 +170,11 @@ window.addEventListener('keydown',e=>{
   if(e.repeat&&panel&&['Space','Enter'].includes(e.code)){e.preventDefault();return}
   if(!playing()||e.altKey||e.metaKey||e.ctrlKey)return;
   if(e.code==='Escape'){e.preventDefault();present('pause');return}
+  if(e.code==='ShiftLeft'||e.code==='ShiftRight'){
+    const i=e.code==='ShiftRight'?1:0;
+    if(i<players)kitchen.guests[i].press=true;
+    return;
+  }
   const i=controls.findIndex(list=>list.includes(e.code));
   if(i<0||i>=players||[...pointers.values()].includes(i)||e.target.closest('a,button'))return;
   e.preventDefault();
@@ -179,7 +184,15 @@ window.addEventListener('keydown',e=>{
   if(e.code===controls[i][4])kitchen.tryGrab(i,g.aim);
   else keys.add(e.code);
 });
-window.addEventListener('keyup',e=>keys.delete(e.code));
+window.addEventListener('keyup',e=>{
+  keys.delete(e.code);
+  if(e.code==='ShiftLeft'||e.code==='ShiftRight'){
+    const i=e.code==='ShiftRight'?1:0;
+    if(i<players&&![...pointers.values()].includes(i)){
+      kitchen.guests[i].press=false;kitchen.guests[i].dip=null;
+    }
+  }
+});
 function steer(dt){
   for(let i=0;i<players;i++){
     const p=kitchen.guests[i].aim;

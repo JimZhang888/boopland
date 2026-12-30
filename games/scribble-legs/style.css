@@ -128,3 +128,8 @@ h2{color:var(--leaf);font-size:25px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :root:is(:lang(ru), :lang(es)) :is(h1,h2,#cue,#tip){font-family:Georgia,serif}
 :root:lang(vi) :is(h1, h2, #cue, #tip) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+
+#pair{position:absolute;z-index:1;right:47px;top:3px;min-height:37px;padding:2px 8px;font-size:13px;border:1px solid #90a499;border-radius:13px;background:#e6f1ed;color:#315352}
+#pair[aria-pressed=true]{background:#357070;color:white}
+.sheet:has(#pair:not([hidden])) #cue{max-width:calc(100% - 141px);font-size:13px}
+.sheet:has(#pair:not([hidden])) #cue svg{display:none}

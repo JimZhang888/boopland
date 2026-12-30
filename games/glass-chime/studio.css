@@ -67,3 +67,6 @@ main{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,3
 @media(max-width:380px){.topbar h1{max-width:47%;left:40%;font-size:16px}.tools{gap:0}#hint{font-size:13px}#options canvas{width:37px;height:37px}.panel{padding:0 8px 6px}.actions{padding-top:4px}}
 @media(prefers-reduced-motion:reduce){button:active,a:active{transform:none}}
 :root:is(:lang(ru),:lang(vi),:lang(tr),:lang(id),:lang(it)){--paper-title:Georgia,"Times New Roman",serif}
+
+#turn{color:#416855;border:1px solid #9aad95;background:#eff6e8;min-width:84px;touch-action:none;font-variant-numeric:tabular-nums;padding-inline:6px;cursor:ew-resize}
+#turn:active{transform:none}

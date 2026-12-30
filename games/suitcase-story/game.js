@@ -112,7 +112,7 @@
     if(closing||!item(id))return;
     clearSelection();selected=id;rotation=game.placements[id]?.rotation||0;
     const mark=Art.badge(game.level,id);
-    render();setStatus(mark==='1'?'top':Number(mark)?'depth':mark==='■'?'separate':mark?'cushion':'selected',{itemId:id});
+    render();setStatus(mark==='1'?'top':Number(mark)?'depth':mark==='■'?'separate':mark?'cushion':game.placements[id]&&Object.keys(game.placements).length>1?'push':'selected',{itemId:id});
     if(mark)$('status').classList.remove('error');
   }
   function change(){clearSelection();save();render();}
@@ -120,11 +120,12 @@
     if(!selected||closing)return false;
     const id=selected,p={x:candidate.x,y:candidate.y,rotation:candidate.rotation??rotation};
     const before=game.placements[id];
-    if(!game.place(id,p)){
+    const shifted=game.push(id,p);
+    if(!shifted&&!game.place(id,p)){
       setStatus(E.reason(game.level,game.placements,id,p));sound('error');
       preview=p;drawPreview();return false;
     }
-    if(before!==game.placements[id])run.moves++;
+    if(before!==game.placements[id])run.moves+=shifted||1;
     change();
     $('board').querySelector(`[data-item="${id}"]`)?.classList.add('popped');
     $('buddy').classList.remove('cheer');void $('buddy').offsetWidth;$('buddy').classList.add('cheer');
@@ -260,7 +261,23 @@
   function drawPreview() {
     $('board').querySelectorAll('.preview-cell').forEach(node=>node.remove());
     if(!selected||!preview)return;
-    const candidate={x:preview.x,y:preview.y,rotation:preview.rotation??rotation},valid=E.canPlace(game.level,game.placements,selected,candidate);
+    const candidate={x:preview.x,y:preview.y,rotation:preview.rotation??rotation};
+    const shift=E.shove(game.level,game.placements,selected,candidate);
+    const valid=!!shift||E.canPlace(game.level,game.placements,selected,candidate);
+    if(shift){
+      const origin=game.placements[selected];
+      const arrow=candidate.y<origin.y?'↑':candidate.y>origin.y?'↓':candidate.x<origin.x?'←':'→';
+      for(const id of shift.moved){
+        if(id===selected)continue;
+        E.cellsFor(game.level,id,shift.next[id]).forEach(([x,y],i)=>{
+          const node=document.createElement('span');
+          node.className='preview-cell push-cell';node.setAttribute('aria-hidden','true');
+          Object.assign(node.style,{left:x*cell+'px',top:y*cell+'px',width:cell+'px',height:cell+'px'});
+          if(!i)node.textContent=arrow;
+          $('board').append(node);
+        });
+      }
+    }
     const cells=E.cellsFor(game.level,selected,candidate).filter(([x,y])=>x>=0&&y>=0&&x<game.level.width&&y<game.level.height);
     cells.forEach(([x,y],i)=>{
       const node=document.createElement('span');node.className='preview-cell'+(valid?'':' invalid')+(hintTarget?' hint-cell':'');node.setAttribute('aria-hidden','true');
@@ -279,7 +296,8 @@
     preview=null;
     if(inBoard(x,y)){
       const point=gridPoint(x,y);
-      preview=E.snap(game.level,game.placements,selected,{x:point.x-anchor.x,y:point.y-anchor.y,rotation},point);
+      const raw={x:point.x-anchor.x,y:point.y-anchor.y,rotation};
+      preview=E.shove(game.level,game.placements,selected,raw)?raw:E.snap(game.level,game.placements,selected,raw,point);
     }
     const angle=preview?.rotation??rotation;
     const b=angle===rotation?bounds:E.size(E.rotate(item(selected).cells,angle));
@@ -403,7 +421,7 @@
       if(pair)details.push(`<b>${pair}</b><br>${t('cushion',{n:w.need})} ${w.hard?t('separate'):''}`);
       if(l.blocked.length)details.push(t('wheel'));
       content.innerHTML=`${details.length?`<div class="guide">${details.map(s=>'<p>'+s+'</p>').join('')}</div>`:''}
-        <ol class="help-list">${['help1','help2','snapRule','help3','clueRule','help4'].map(key=>'<li>'+t(key)+'</li>').join('')}</ol>`;
+        <ol class="help-list">${['help1','help2','snapRule','push','help3','clueRule','help4'].map(key=>'<li>'+t(key)+'</li>').join('')}</ol>`;
       content.append(button(t('gotIt'),closeDialog,'','primary-button'));
     }else if(dialogMode==='pause'){
       title.textContent=t('pause');

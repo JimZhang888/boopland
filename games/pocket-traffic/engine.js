@@ -7,6 +7,13 @@
   'use strict';
   const SIZE = 6;
 
+  // [original layout, opposite pair, shortest move count], verified by breadth-first search.
+  function paired(levels) {
+    return [[0,'AB',2],[2,'AC',5],[3,'CG',6],[5,'AG',8],[9,'CH',11],[15,'BD',11],
+      [8,'DF',13],[16,'CD',14],[17,'BJ',16],[21,'BF',19],[22,'DE',20],[34,'EJ',22],
+      [42,'AF',23],[52,'GK',24],[28,'GK',27],[32,'DH',28],[62,'BE',33],[94,'AF',34]]
+      .map(([index,pair,optimal],i)=>({vehicles:levels[index].vehicles, chapter:Math.floor(i/6), id:'paired-'+i, pair, optimal}));
+  }
   function initial(level) { return level.vehicles.map(v => v.position); }
   function won(level, state) { return state[0] === SIZE; }
   function occupancy(level, state) {
@@ -41,6 +48,24 @@
     });
     return true;
   }
+  // A pair runs on parallel lanes. Both complete the same distance, in opposite directions.
+  function mate(level, id) {
+    const pair = level.pair;
+    return pair && (id === pair[0] ? pair[1] : id === pair[1] ? pair[0] : null);
+  }
+  function slidePair(level, state, cells, index, delta) {
+    const v = level.vehicles[index], id = mate(level, v.id);
+    if (!id) return null;
+    const j = level.vehicles.findIndex(car => car.id === id), other = level.vehicles[j];
+    if (!other || other.axis !== v.axis || other.lane === v.lane || other.id === 'X') return false;
+    const to = state[j] - delta;
+    if (to < 0 || to + other.length > SIZE) return false;
+    for (let p = Math.min(state[j],to); p < Math.max(state[j],to)+other.length; p++) {
+      const cell = other.axis === 'h' ? other.lane * SIZE + p : p * SIZE + other.lane;
+      if (cells[cell] !== -1 && cells[cell] !== j) return false;
+    }
+    return { j, to };
+  }
   function move(level, state, action) {
     if (!action || (level.fixed && level.fixed === action.id) || won(level, state)) return null;
     const i = level.vehicles.findIndex(v => v.id === action.id);
@@ -58,7 +83,10 @@
       const at = v.axis === 'h' ? v.lane * SIZE + p : p * SIZE + v.lane;
       if (cells[at] !== -1 && cells[at] !== i) return null;
     }
+    const partner = slidePair(level,state,cells,i,to-state[i]);
+    if (partner === false) return null;
     const next = state.slice();
+    if (partner) next[partner.j] = partner.to;
     next[i] = to;
     return next;
   }
@@ -72,7 +100,10 @@
           const edge = direction < 0 ? to : to + v.length - 1;
           const at = v.axis === 'h' ? v.lane * SIZE + edge : edge * SIZE + v.lane;
           if (cells[at] !== -1 && cells[at] !== i) break;
+          const partner = slidePair(level,state,cells,i,to-state[i]);
+          if (partner === false) break;
           const next = state.slice(); next[i] = to;
+          if (partner) next[partner.j] = partner.to;
           result.push({ state: next, action: { id: v.id, dx: v.axis === 'h' ? to - state[i] : 0, dy: v.axis === 'v' ? to - state[i] : 0 } });
         }
       }
@@ -146,5 +177,5 @@
     return session;
   }
   function stars(moves, optimal) { return moves <= optimal ? 3 : moves <= optimal + 3 ? 2 : 1; }
-  return Object.freeze({ SIZE, initial, won, validate, occupancy, move, legalMoves, createSolver, solve, newSession, play, undo, restoreSession, stars });
+  return Object.freeze({ SIZE, paired, mate, initial, won, validate, occupancy, move, legalMoves, createSolver, solve, newSession, play, undo, restoreSession, stars });
 });

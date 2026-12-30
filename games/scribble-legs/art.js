@@ -145,7 +145,7 @@
       if(Stride.at(x).type==='tunnel') g.scale(1,Math.min(1,(Stride.CLEAR-3)/leg.radius));
       g.rotate(s.angle);
       const p=leg.data.p;
-      if(!leg.data.loop){g.rotate(Math.PI);pencil(p,5,true);g.rotate(-Math.PI);}
+      if(!leg.data.loop){g.rotate(Math.PI);pencil(leg.data.mate||p,5,true);g.rotate(-Math.PI);}
       else {
         line(0,0,...p[0],'#457480',3);
         line(0,0,...p[Math.floor(p.length*.53)],'#457480',3);

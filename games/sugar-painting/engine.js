@@ -51,6 +51,24 @@ const Syrup = (() => {
    group.forEach(i=>adj[i].forEach(j=>group.add(j)));
    return group;
  }
+ // A cold fragment moves as a rigid body. Constrain its total motion
+ // once, so its edges, crossings and widths survive contact with the rim.
+ function touching(lines,group,anchorGrid){
+   for(const i of group)for(const p of samples(lines[i])){
+     const hit=anchorGrid.near(p,18,({p:q},d)=>d<=((p[2]+q[2])/2+2)**2);
+     if(hit)return true;
+   }
+   return false;
+ }
+ function slide(lines,group,dx,dy){
+   if(!group?.size)return lines;
+   for(const i of group)for(const [x,y] of lines[i]){
+     dx=Math.max(-x,Math.min(400-x,dx));
+     dy=Math.max(-y,Math.min(400-y,dy));
+   }
+   if(!dx&&!dy)return lines;
+   return lines.map((line,i)=>group.has(i)?line.map(([x,y,w])=>[x+dx,y+dy,w]):line);
+ }
  function length(line){
    return line.slice(1).reduce((s,p,i)=>s+dist(p,line[i]),0)+8;
  }
@@ -76,6 +94,6 @@ const Syrup = (() => {
    const win=loose===0 && cover>=(master?94:80) && clean>=(master?88:69);
    return {held,loose,cover,clean,score,win};
  }
- return {mesh,recipe,dist,length,assess};
+ return {mesh,recipe,dist,length,assess,attached,slide,touching};
 })();
 if(typeof module!=='undefined')module.exports=Syrup;

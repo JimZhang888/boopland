@@ -3,6 +3,9 @@
   const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
   const dict=Object.fromEntries(langs.map(lang=>[lang,{}]));
   const rows={
+    shift:"换位|Move|配置替え|이동|Déplacer|Umsetzen|Mover|Mover|Đổi chỗ|Taşı|Pindah|換位|Перенести|Sposta",
+    shiftRule:"换一个塔位，预演它在各天的回响。守住的日子都安全才能替换。|Try a new socket and compare each recorded day. All defended days must stay safe.|場所を変えて各日の結果を比較。守れた日はすべて守り切ろう。|자리를 바꿔 기록된 날들을 비교하세요. 지켰던 날은 모두 지켜야 해요.|Teste un emplacement et compare chaque jour. Les jours défendus doivent le rester.|Teste eine Position. Alle bisher verteidigten Tage müssen sicher bleiben.|Prueba otra posición. Todos los días defendidos deben seguir a salvo.|Teste outra posição. Todos os dias defendidos precisam continuar seguros.|Thử vị trí mới và so sánh từng ngày. Phải giữ được mọi ngày đã bảo vệ.|Başka bir konum dene. Savunulan tüm günler güvende kalmalı.|Coba posisi lain. Semua hari yang telah dijaga harus tetap aman.|換一個塔位，預演它在各天的回響。守住的日子都安全才能替換。|Проверь новое место. Все защищённые дни должны остаться в безопасности.|Prova un altro posto. Tutti i giorni già difesi devono restare al sicuro.",
+    apply:"采用换位|Apply|反映|적용|Appliquer|Übernehmen|Aplicar|Aplicar|Áp dụng|Uygula|Terapkan|採用換位|Применить|Applica",
     title:'昨日防线|Yesterday’s Watch|昨日の防衛線|어제의 방어선|La garde d’hier|Die Wache von gestern|La guardia de ayer|A guarda de ontem|Phòng tuyến hôm qua|Dünün savunması|Pertahanan Kemarin|昨日防線|Вчерашний рубеж|Difese di ieri',
     help:'守钟手册|How to play|守り方|게임 방법|Guide de jeu|Spielanleitung|Cómo jugar|Como jogar|Cách chơi|Nasıl oynanır|Cara bermain|守鍾手冊|Как играть|Come si gioca',
     maps:'选择关卡|Choose a map|ステージ選択|지도 선택|Choix du terrain|Karte wählen|Elige un mapa|Escolha um mapa|Chọn màn|Bölüm seç|Pilih level|選擇關卡|Выбор уровня|Scegli livello',

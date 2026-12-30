@@ -122,12 +122,38 @@
     return {blocks,mat:plan.mat,ordered:!!plan.order,batch:!!plan.batch,quota:plan.moves,
       turn:0,tick:0,quiet:0,hit:[],broken:false,fault:'',events:[]};
   }
-  function pull(w,id) {
+  // Slide the post beneath its load for an instant. Apply friction once per
+  // supported body, at the centroid of its actual contact patch. Side faces,
+  // gaps and stationary vases do not transmit the tug.
+  function slide(w,post,tug) {
+    const amount=Math.hypot(...tug);
+    if(!Number.isFinite(amount)||!amount)return;
+    const along=unit([tug[0],0,tug[1]]);
+    for(const b of w.blocks){
+      if(b===post||b.out||b.kind==='vase')continue;
+      let count=0,normal;
+      const center=V();
+      collide(post,b,(a,other,n,p)=>{
+        const up=a===post?n:mul(n,-1);
+        if(up[1]<.65)return;
+        add(center,p,1);count++;normal=up;
+      });
+      if(!count)continue;
+      const tangent=sub(along,mul(normal,dot(normal,along)));
+      const lever=sub(mul(center,1/count),b.p);
+      const k=jacobian(floor,b,V(),lever,unit(tangent));
+      const impulse=2.6*Math.min(amount,1)*norm(tangent)*normal[1]*k.scale;
+      add(b.v,k.n,impulse*b.im);add(b.o,k.j,impulse);
+    }
+  }
+  function pull(w,id,tug=null) {
     const b=w.blocks[id];
     if(!b||b.out||b.kind!=='wood')return false;
+    if(w.batch||!Array.isArray(tug)||tug.length!==2||!tug.every(Number.isFinite))tug=null;
+    if(tug)slide(w,b,tug);
     b.out=true;
     w.tick=w.quiet=w.lastImpact=0;w.turn++;
-    w.events=[{kind:'wood',p:b.p,b,force:4}];
+    w.events=[{kind:'wood',p:b.p,b,force:4,tug}];
     return true;
   }
   // A simultaneous cut is atomic. The solver never sees a partially removed group.

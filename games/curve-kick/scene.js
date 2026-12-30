@@ -627,6 +627,18 @@
         hoop(arr,ev?.type==='ring' && (t>ev.t || (m.guide && m.preview)));
       }));
       if(c.skill)item(k.head,()=>person(k,0,!!when('save')||clock%4.53<.109));
+      if(!run && c.patrol && c.n){
+        const a=P(wallX(c),0,wallZ(c)+.86),r=a.s;
+        const left=a.x-E.reach*r,right=a.x+E.reach*r;
+        g.save();g.setLineDash([.2*r,.16*r]);
+        line([left,a.y],[right,a.y],'#fff4bf',r*.064);
+        g.restore();
+        for(const d of [-1,1]){
+          const x=d<0?left:right;
+          path([[x-d*r*.18,a.y-.13*r],[x,a.y],[x-d*r*.18,a.y+.13*r]],null,'#fffbda',r*.075);
+        }
+        oval(a.x+(E.sweepX(c,0)-wallX(c))*r,a.y,r*.11,r*.11,'#fff4b5','#764827',1.2);
+      }
       if(!run && c.jump && c.n){
         const h=P(wallX(c),0,wallZ(c)),r=h.s;
         const dy=.12*Math.sin(clock*5);

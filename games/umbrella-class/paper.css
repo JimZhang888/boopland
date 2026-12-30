@@ -900,3 +900,23 @@ article svg {
     padding-inline: 1px;
   }
 }
+
+#detail .bench .tools button {
+  padding: 1px;
+}
+#detail .bench [aria-pressed='true'] {
+  background: #fcedba;
+  border: 2px solid var(--accent);
+}
+#actions [data-do='craft'] svg {
+  flex-shrink: 0;
+  max-width: 44%;
+}
+@media (max-height: 520px) and (min-width: 490px) {
+  .modal:has(.bench) { padding: 8px; }
+  #detail:has(.bench), #detail .bench { padding-top: 0; }
+  #detail:has(.bench) .tools { margin-top: 3px; }
+  #detail:has(.bench) .tools button { min-height: 36px; }
+  .bench { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: center; font-size: 14px; }
+  #detail .bench .tools svg { height: 32px; }
+}

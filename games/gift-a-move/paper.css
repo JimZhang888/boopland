@@ -304,3 +304,7 @@ dialog[data-screen=help] .scroll{display:grid;grid-template-rows:minmax(0,1fr) a
 dialog[data-screen=help] .row{margin:0}
 :root:is(:lang(ru), :lang(it), :lang(fr), :lang(es), :lang(pt-BR)){--pen:Georgia,serif}
 :root:lang(vi) { --pen: "Palatino Linotype", "Times New Roman", serif; }
+
+.card.resting{background:#eeeadc;color:#67604e;--edge:#9d9274;border-style:dashed}
+.card.resting i{background:#714a31;color:#fff4d8;min-width:21px;line-height:16px;font-weight:700}
+[data-act=seal]{background:#f4e3b7;border-color:#baa371}

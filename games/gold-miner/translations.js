@@ -1,5 +1,7 @@
 BooplandI18n.register('miner', {
   "zh-CN": {
+    "slip": "越过一块",
+    "slipRule": "非经典矿场中，出钩后在碰到矿物前再按一次，合爪越过第一块，抓后面的矿。越过的矿留在原处，这一钩不能提速。",
     "pageTitle": "黄金矿工 · Boopland",
     "name": "黄金矿工",
     "mine": "小小矿场",
@@ -120,6 +122,8 @@ BooplandI18n.register('miner', {
     "nextLayer": "下一关"
   },
   "en": {
+    "slip": "Skip one",
+    "slipRule": "Outside Classic, press again before contact to pass the first ore and grab the next one. The first ore stays in play, but this haul cannot be boosted.",
     "pageTitle": "Gold Miner · Boopland",
     "name": "Gold Miner",
     "mine": "Little mine",
@@ -240,6 +244,8 @@ BooplandI18n.register('miner', {
     "nextLayer": "Next mine"
   },
   "ja": {
+    "slip": "1個通過",
+    "slipRule": "クラシック以外では、鉱石に触れる前にもう一度押すと、最初の鉱石を残して奥の鉱石を狙える。この回は加速できない。",
     "pageTitle": "金鉱ほり · Boopland",
     "name": "金鉱ほり",
     "mine": "小さな鉱山",
@@ -360,6 +366,8 @@ BooplandI18n.register('miner', {
     "nextLayer": "次の鉱区"
   },
   "ko": {
+    "slip": "하나 통과",
+    "slipRule": "클래식 외에는 닿기 전 다시 눌러 첫 광석을 남겨 두고 뒤의 광석을 잡을 수 있어요. 이번에는 가속할 수 없어요.",
     "pageTitle": "황금 광부 · Boopland",
     "name": "황금 광부",
     "mine": "작은 광산",
@@ -480,6 +488,8 @@ BooplandI18n.register('miner', {
     "nextLayer": "다음 광구"
   },
   "fr": {
+    "slip": "Passer un bloc",
+    "slipRule": "Hors classique, rappuyez avant le contact pour laisser le premier bloc en place et attraper le suivant. Pas de turbo sur ce tir.",
     "pageTitle": "Chercheur d’or · Boopland",
     "name": "Chercheur d’or",
     "mine": "Petite mine",
@@ -600,6 +610,8 @@ BooplandI18n.register('miner', {
     "nextLayer": "Mine suivante"
   },
   "de": {
+    "slip": "Überspringen",
+    "slipRule": "Außer im klassischen Modus vor dem Kontakt erneut drücken, um den ersten Brocken liegen zu lassen und den nächsten zu greifen. Diesmal kein Turbo.",
     "pageTitle": "Goldgräber · Boopland",
     "name": "Goldgräber",
     "mine": "Kleine Mine",
@@ -720,6 +732,8 @@ BooplandI18n.register('miner', {
     "nextLayer": "Nächste Mine"
   },
   "es": {
+    "slip": "Saltar uno",
+    "slipRule": "Fuera del clásico, pulsa otra vez antes del contacto para dejar el primer mineral y atrapar el siguiente. No podrás acelerar ese tiro.",
     "pageTitle": "Minero de oro · Boopland",
     "name": "Minero de oro",
     "mine": "Pequeña mina",
@@ -840,6 +854,8 @@ BooplandI18n.register('miner', {
     "nextLayer": "Próxima mina"
   },
   "pt-BR": {
+    "slip": "Pular uma",
+    "slipRule": "Fora do clássico, toque de novo antes do contato para deixar o primeiro minério e pegar o seguinte. Não dá para acelerar essa puxada.",
     "pageTitle": "Garimpeiro · Boopland",
     "name": "Garimpeiro",
     "mine": "Pequena mina",
@@ -960,6 +976,8 @@ BooplandI18n.register('miner', {
     "nextLayer": "Próxima mina"
   },
   "vi": {
+    "slip": "Bỏ qua một",
+    "slipRule": "Ngoài chế độ cổ điển, nhấn lần nữa trước khi chạm để bỏ qua khối đầu và gắp khối sau. Khối đầu vẫn còn, lượt này không thể tăng tốc.",
     "pageTitle": "Thợ đào vàng · Boopland",
     "name": "Thợ đào vàng",
     "mine": "Mỏ vàng",
@@ -1080,6 +1098,8 @@ BooplandI18n.register('miner', {
     "nextLayer": "Mỏ sau"
   },
   "tr": {
+    "slip": "Birini geç",
+    "slipRule": "Klasik dışında, temastan önce tekrar basarak ilk madeni yerinde bırak ve sıradakini yakala. Bu çekişte hızlanamazsın.",
     "pageTitle": "Altın madencisi · Boopland",
     "name": "Altın madencisi",
     "mine": "Altın madeni",
@@ -1200,6 +1220,8 @@ BooplandI18n.register('miner', {
     "nextLayer": "Sonraki maden"
   },
   "id": {
+    "slip": "Lewati satu",
+    "slipRule": "Di luar mode klasik, tekan lagi sebelum menyentuh untuk melewati bijih pertama dan meraih yang berikutnya. Bijih pertama tetap di tempat. Tarikan ini tak bisa dipercepat.",
     "pageTitle": "Penambang Emas · Boopland",
     "name": "Penambang Emas",
     "mine": "Tambang emas",
@@ -1320,6 +1342,8 @@ BooplandI18n.register('miner', {
     "nextLayer": "Tambang berikut"
   },
   "zh-TW": {
+    "slip": "越過一塊",
+    "slipRule": "非經典礦場中，出鉤後在碰到礦物前再按一次，合爪越過第一塊，抓後面的礦。越過的礦留在原處，這一鉤不能提速。",
     "pageTitle": "黃金礦工 · Boopland",
     "name": "黃金礦工",
     "mine": "小小礦場",
@@ -1440,6 +1464,8 @@ BooplandI18n.register('miner', {
     "nextLayer": "下一關"
   },
   "ru": {
+    "slip": "Пропустить",
+    "slipRule": "Вне классического режима нажми ещё раз до касания, чтобы оставить первый камень на месте и схватить следующий. Это вытягивание нельзя ускорить.",
     "pageTitle": "Золотоискатель · Boopland",
     "name": "Золото\u00adискатель",
     "mine": "Золотой рудник",
@@ -1560,6 +1586,8 @@ BooplandI18n.register('miner', {
     "nextLayer": "Далее"
   },
   "it": {
+    "slip": "Salta uno",
+    "slipRule": "Fuori dalla modalità classica, premi ancora prima del contatto per lasciare il primo minerale e afferrare il successivo. Non potrai accelerare il recupero.",
     "pageTitle": "Cercatore d’oro · Boopland",
     "name": "Cercatore d’oro",
     "mine": "Miniera d’oro",

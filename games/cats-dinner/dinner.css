@@ -340,3 +340,8 @@ button.toggle {color:#81502b; font-size:15px; margin:-5px auto; padding:0 16px; 
   #card:has(.recap) .actions {grid-area:5/1/6/-1}
   #card:has(.recap) .back {grid-area:6/1/7/-1;margin:0 auto}
 }
+
+.tin:has(.house)>svg{filter:hue-rotate(174deg) saturate(1.2)}
+.piece .house{bottom:0;right:0;width:38%;height:38%;border-color:#fff9ea;color:white;background:#245e7f;font:bold clamp(14px,calc(var(--mat)/var(--n)*.26),25px)/1 "Segoe UI Symbol",sans-serif}
+#card .deliveryJump,#card .stage-list .delivery:not(.current){color:#225274;background:#eaf3f4;border:1px solid #80a3b6}
+#card .deliveryJump{border-radius:12px;padding:4px 12px;font-size:14px;min-height:40px}

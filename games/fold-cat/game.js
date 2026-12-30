@@ -71,7 +71,7 @@
     if (index===1 && state.mask) return tr('open');
     if (!history.length && page.key) return tr('key');
     if (index===5 && state.pos==='10') return tr('pair');
-    if (index===2 && !history.length) return tr('hold');
+    if (index===2 && !history.length) return tr('relay');
     return tr('stuck');
   }
   function paint(fresh=false) {
@@ -151,12 +151,39 @@
       openDialog('win');
     } else {
       phase='idle';
-      paint();
+      if (queued != null) {
+        const id=queued;
+        queued=null;
+        toggle(id);
+      } else paint();
     }
   }
   // A long press projects the route on a temporary copy. No journal
-  // entries, pickups or scores are committed until a separate short tap.
-  let hold=null;
+  // entries, pickups or scores change until a tap or a two-fold release.
+  let hold=null, queued=null;
+  function secondFold(id) {
+    if (!hold?.shown || id === hold.over) return;
+    hold.over=id;
+    buttons.forEach(({button})=>button.classList.remove('relay'));
+    const pair=P.relay(page,state,hold.id,id);
+    hold.next=pair ? id : null;
+    const trail=pair ? pair.two : hold.trail;
+    map.render({...trail.at(-1),phase:'preview',trail,
+      controls:controls().map(c=>({...c,enabled:false})),hint:hold.next ?? hold.id});
+    if (pair) {
+      buttons[id].button.classList.add('relay');
+      $('message').textContent=letter(hold.id)+' → '+letter(id)+' · '+tr('release');
+    } else $('message').textContent=id>=0 && id!==hold.id ? tr('singleOnly') : tr('preview',{id:letter(hold.id)});
+  }
+  const foldAt=e=>buttons.findIndex(({button})=>button.contains(document.elementFromPoint(e.clientX,e.clientY)));
+  window.addEventListener('pointermove',e=>{
+    if (hold?.shown && hold.pointer===e.pointerId) secondFold(foldAt(e));
+  });
+  function chain(active) {
+    if (active.next==null || modal || phase!=='idle') return;
+    toggle(active.id);
+    if (phase==='folding') queued=active.next;
+  }
   function stopPreview(event) {
     if(!hold || event?.pointerId!=null && event.pointerId!==hold.pointer) return;
     const active=hold;
@@ -164,7 +191,9 @@
     hold=null;
     if(active.shown) {
       active.button.classList.remove('previewing');
+      buttons.forEach(({button})=>button.classList.remove('relay'));
       paint();
+      if (active.next!=null && event?.type==='pointerup' && foldAt(event)===active.next) chain(active);
     }
   }
   function bindPreview(button,id) {
@@ -179,12 +208,13 @@
         const frames=P.turn(page,state,id);
         if(!frames || modal || phase!=='idle')return;
         hold.shown=suppress=true;
+        hold.trail=frames;
         button.classList.add('previewing');
         map.render({...frames.at(-1), phase:'preview', trail:frames,
           controls:controls().map(c=>({...c,enabled:false})),hint:id});
         $('message').textContent=tr('preview',{id:letter(id)});
       },390);
-      hold={timer,button,pointer};
+      hold={timer,button,pointer,id};
     };
     button.onpointerdown=e=>{
       if(e.button===0 && e.isPrimary)begin(e.pointerId);
@@ -201,9 +231,10 @@
     button.onkeyup=e=>{
       if(e.code!=='Space' || hold?.button!==button || hold.pointer!=='keyboard')return;
       e.preventDefault();
-      const shown=hold.shown;
+      const active=hold;
       stopPreview();
-      if(!shown)toggle(id);
+      if(!active.shown)toggle(id);
+      else chain(active);
     };
     button.addEventListener('blur',()=>{
       if(hold?.button===button && hold.pointer==='keyboard')stopPreview();
@@ -238,6 +269,7 @@
     schedule(reduce.matches?45:315);
   }
   function undo() {
+    queued=null;
     stopPreview();
     if (!history.length) return;
     clearTimeout(timer);
@@ -254,6 +286,7 @@
     clearTimeout(timer);
     timer=null;
     stopPreview();
+    queued=null;
     index=n;
     page=pages[n];
     rescue=mode;
@@ -325,7 +358,7 @@
     if (modal==='help' || modal==='pause') {
       $('modalTitle').textContent=tr(modal);
       if (modal==='help') {
-        for (const k of ['guide','hold','targets','find','mechanics','keys']) paragraph(tr(k));
+        for (const k of ['guide','hold','relay','targets','find','mechanics','keys']) paragraph(tr(k));
       } else {
         body.innerHTML=cats.stamp(index,true);
         paragraph(tr('p'+(index+1))+' · '+tr('moves',{n:history.length}));
@@ -406,7 +439,10 @@
   });
   window.addEventListener('keydown',e=>{
     if(modal || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
-    if(/^[1234]$/.test(e.key))toggle(Number(e.key)-1);
+    if(/^[1234]$/.test(e.key)){
+      if(hold?.shown && hold.pointer==='keyboard')secondFold(Number(e.key)-1);
+      else toggle(Number(e.key)-1);
+    }
     if(e.key.toLowerCase()==='z')undo();
     if(e.key==='Escape'){e.preventDefault();openDialog('pause');}
   });

@@ -368,6 +368,50 @@
     if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
     lastFocus=null;invalidate();
   }
+  function previewShift({d,j},area,act){
+    const [tick,old,bird]=book.tapes[d][j];
+    const variants=s.map.pads.map((_,pad)=>E.relocate(index(),book.tapes,d,j,pad));
+    const map=make('div','shiftMap',area);
+    const canvas=make('canvas','',map);
+    canvas.width=640;canvas.height=520;
+    const report=make('div','shiftReport',area);
+    report.setAttribute('aria-live','polite');
+    make('p','note',area,tr('shiftRule'));
+    let selected=null;
+    act(tr('back'),()=>show('day',d));
+    const apply=act(tr('apply'),()=>{
+      if(!selected?.safe)return;
+      book.tapes[d]=selected.revised[d];
+      validate();
+      enter(book.d);
+    },true);
+    apply.id='applyShift';
+    const render=pad=>{
+      selected=variants[pad];
+      apply.disabled=!selected?.safe;
+      const trial=selected?.revised||book.tapes;
+      const moment=E.replay(index(),d,trial,tick);
+      A.scene(canvas.getContext('2d'),moment,{type:bird,hover:pad,motion:false,now:0,view:true});
+      [...map.querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===pad)));
+      report.replaceChildren();
+      for(let k=d;k<3;k++) if(checks[k]){
+        const a=checks[k],b=selected?.days[k]||a;
+        const line=make('div',b.hp?'':'unsafe',report);
+        make('strong','',line,dayName(k));
+        make('span','',line,'♥ '+a.hp+' → '+b.hp);
+        make('span','',line,tr('kills',{x:b.kills,n:b.events.length}));
+      }
+    };
+    s.map.pads.forEach(({x,y},i)=>{
+      const b=make('button',i===old?'origin':'',map,i+1);
+      label(b,tr('pad',{n:i+1}));
+      b.dataset.socket=i;
+      b.style.left=x/6.4+'%';b.style.top=y/5.2+'%';
+      b.disabled=i!==old&&!variants[i];
+      b.onclick=()=>render(i);
+    });
+    render(old);
+  }
   function show(name,param=0){
     if(mode==='play'){mode='pause';persist();update()}
     if(!pane)lastFocus=document.activeElement;
@@ -409,6 +453,10 @@
     } else if(name==='reset'){
       heading(tr('retry'));p(tr('reset'));
       act(tr('back'),hide);act(tr('retry'),()=>enter(s.day,true),true);
+    } else if(name==='shift'){
+      const [tick,,bird]=book.tapes[param.d][param.j];
+      heading(tr('shift')+' · '+tr('gun'+bird)+' · '+(tick/E.HZ).toFixed(2)+' s');
+      previewShift(param,area,act);
     } else if(name==='day'){
       const d=param;
       heading(dayName(d)+' · '+tr('log'));
@@ -429,16 +477,21 @@
           if(band.offset) make('small','',group,' +'+band.offset/E.HZ+'s');
         }
       }
+      const canEdit=nextDay()<0||d<=nextDay();
       if(book.tapes[d]){
         p(tr('recorded'),'accent');
-        for(const [tick,pad,t] of book.tapes[d]){
+        for(const [j,[tick,pad,t]] of book.tapes[d].entries()){
           const row=make('div','line',area);A.icon(make('canvas','',row),'tower',t);
           row.append((tick/E.HZ).toFixed(2)+' s · '+tr('gun'+t)+' · '+tr('pad',{n:pad+1}));
+          if(canEdit){
+            const b=make('button','shiftButton',row,tr('shift'));
+            b.dataset.shift=j;
+            b.onclick=()=>show('shift',{d,j});
+          }
         }
         p(tr(checks[d].result==='won'?'keep':'invalid'),'note');
         act(tr('view'),()=>enter(d,false,true));
       }
-      const canEdit=nextDay()<0||d<=nextDay();
       if(canEdit&&(book.tapes[d]||d!==s.day))act(tr(book.tapes[d]?'record':'start'),()=>enter(d,!!book.tapes[d]),true);
     } else if(name==='result'){
       const ok=mode==='won',next=nextDay(),clear=ok&&next<0;

@@ -36,6 +36,16 @@ const rules = (() => {
     }
     return out;
   }
+  // The low three bits are today's actual loans. Upper bits hold a revisable
+  // plan for tomorrow. No shields change hands until that day is confirmed.
+  function withPlan(s) {
+    const legal = moves(s);
+    if (s.day + 1 >= s.days.length) return legal;
+    return legal.flatMap(m => {
+      const tomorrow = apply(s, m);
+      return tomorrow.end ? [m] : moves(tomorrow).map(next => m | (next << 3));
+    });
+  }
   function award(need, home) {
     return need?.length && need.every((t) => home.some((job) => job.type === t)) ? 6 : 0;
   }
@@ -60,7 +70,10 @@ const rules = (() => {
     if (s.storm.includes(day)) supply = Math.max(0, supply - 1);
     jobs = jobs.filter((a) => a.due > day);
     const end = day >= s.days.length || (supply === 0 && !jobs.length) ? (cash >= s.goal ? 1 : -1) : 0;
-    return { ...s, supply, cash, road, day, jobs, end, home, bonus };
+    const out = { ...s, supply, cash, road, day, jobs, end, home, bonus };
+    if (m >> 3) out.reserved = m >> 3;
+    else delete out.reserved;
+    return out;
   }
   const memo = new WeakMap();
   function best(s) {
@@ -87,7 +100,8 @@ const rules = (() => {
     quality: (s) => s.cash + best(s).value,
     award,
     start,
-    moves,
+    moves: withPlan,
+    dispatches: moves,
     apply,
     plan,
     transfer,

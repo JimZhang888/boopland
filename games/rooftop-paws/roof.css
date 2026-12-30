@@ -323,3 +323,10 @@ dialog::backdrop {background:#343b3357}
   .side .count {font-size:12px;letter-spacing:-.25px}
 }
 :root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }
+
+.cell.doubled::before{filter:drop-shadow(0 3px 0 #457589) drop-shadow(0 2px 1px #59483944)}
+.cell .layer{position:absolute;left:3%;bottom:4%;z-index:4;pointer-events:none;color:#fffced;font:700 clamp(13px,4.9vmin,23px)/1.22 Georgia,serif;padding:0 .28em;border-radius:35%;background:#22637d;border:1px solid #fff8dd}
+.cell .layer::before{content:'2'}
+.cell.peeling .layer{background:#8a4d28}
+.cell.peeling .layer::before{content:'2→1'}
+#panel .thickness{margin:0 auto 8px;color:#225871;background:#e4f2ee;grid-column:1/-1;min-height:39px}

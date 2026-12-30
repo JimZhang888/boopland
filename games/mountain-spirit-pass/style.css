@@ -233,3 +233,5 @@ th:first-child,td:first-child{width:26%}
 @media(max-width:450px),(max-height:450px) and (orientation:landscape){
   #cards:not(.up):lang(it) b{font:700 clamp(12px,3.86vw,13px) "Segoe UI",sans-serif;letter-spacing:-.45px}
 }
+
+#cards #priority{font-size:clamp(12px,1.5vw,15px);color:#1b6053;font-weight:700;line-height:1}

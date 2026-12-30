@@ -193,7 +193,13 @@ function go(){
 function getHint(){
   const u=s.towers[ui.site];
   if(ui.mode)return t(({rally:'rally',move:'road',cast:'thunder'})[ui.mode]);
-  if(u)return t('unit'+u.type)+'  '+['','I','II','III'][u.level]+'  ·  '+(u.level===1?t('info'+u.type):t((u.branch===1?'a':'b')+u.type)+'  ·  '+t((u.branch===1?'aa':'bb')+u.type));
+  if(u){
+    const caption=t('unit'+u.type)+'  '+['','I','II','III'][u.level]+'  ·  ';
+    if(u.type!==1&&u.priority&&u.priority!=='smart'&&b.priorities(u).includes(u.priority)){
+      return caption+'↻ '+t(u.priority)+(u.branch?'  ·  '+t((u.branch===1?'a':'b')+u.type):'');
+    }
+    return caption+(u.level===1?t('info'+u.type):t((u.branch===1?'a':'b')+u.type)+'  ·  '+t((u.branch===1?'aa':'bb')+u.type));
+  }
   if(ui.card>=0)return t('info'+ui.card)+'  → ＋';
   if(ui.site>=0)return t('place');
   if(ended())return t(s.phase);
@@ -220,7 +226,7 @@ function cardButton(text,price,fn,cls=''){
 }
 function cards(){
   const grid=$('#cards'),u=s.towers[ui.site];
-  const state=[ui.site,ui.card,u?.level,u?.branch,prices.map(v=>Number(v<=s.gold)),u&&costs[u.type][u.level-1]<=s.gold].join('|');
+  const state=[ui.site,ui.card,u?.level,u?.branch,u?.priority,prices.map(v=>Number(v<=s.gold)),u&&costs[u.type][u.level-1]<=s.gold].join('|');
   if(selection===state)return;
   selection=state;grid.replaceChildren();grid.className=u?'up':'';
   if(!u){
@@ -246,8 +252,14 @@ function cards(){
     }
     if(u.type===1){
       const post=btn(t('repost'),()=>action('rally'),'half');post.id='post';grid.append(post);
+    }else{
+      const mode=b.priorities(u).includes(u.priority)?u.priority:'smart';
+      const target=btn('↻ '+t(mode),()=>{
+        if(b.retarget(ui.site)){change();$('#priority')?.focus({preventScroll:true});}
+      },'half');
+      target.id='priority';target.title=t('priorityHelp');grid.append(target);
     }
-    const sell=cardButton(t('sell'),'+ '+Math.floor(u.cost*.75),()=>show('sell'),'sell '+(u.type===1?'half':'wide'));
+    const sell=cardButton(t('sell'),'+ '+Math.floor(u.cost*.75),()=>show('sell'),'sell half');
     sell.id='sell';grid.append(sell);
   }
 }
@@ -314,7 +326,7 @@ function stars(n){return '★'.repeat(n)+'☆'.repeat(3-n);}
 function show(name){
   view=name;sheet.replaceChildren();sheet.className='';sheet.scrollTop=0;
   if(view==='guide'){
-    header(t('guide'));para(t('goal'));para(t('build'));para(t('rules'));
+    header(t('guide'));para(t('goal'));para(t('build'));para(t('rules'));para(t('priorityHelp'));
     for(let i=0;i<4;i++){
       unit(i,t('unit'+i),t('info'+i));
       const details=node('details');

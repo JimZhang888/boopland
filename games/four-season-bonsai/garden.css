@@ -46,6 +46,8 @@ h1{position:absolute;left:50%;transform:translateX(-50%);text-align:center;max-w
 #controls span{max-width:310px}
 #controls .row{gap:4px}
 #controls .row button{font-size:23px;font-family:system-ui}
+#controls .row [data-action=focus]{max-width:78px;font-size:13px;font-weight:600;line-height:1.15;background:#fff1c7;color:#834719;padding:4px 6px}
+#controls .row [data-action=focus][aria-pressed=true]{background:#bd7629;color:#fff}
 #toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.52fr);gap:6px}
 #toolbar button{padding:7px 2px;flex-direction:column;font-size:14px;gap:4px;background-color:var(--panel);border-color:var(--faint);box-shadow:0 2px #67532d11}
 #toolbar button[aria-pressed=true]{background-color:#e4ecd4;border-color:#789163}

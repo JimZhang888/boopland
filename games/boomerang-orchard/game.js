@@ -34,8 +34,12 @@
     $('points').textContent=points;
     $('details').textContent=(mode?words('wave',{n:wave}):words('par')+' ≤ '+board.par)+'   ·   '+words('best')+' '+(mode?save.best:save.scores[level]||0);
     $('hint').textContent=hint();
-    $('gearname').textContent=words(models[kind]);
-    $('gear').disabled=$('guide').disabled=!!flight||!!aim;
+    const incoming=flight&&flight.i>=N;
+    $('gearname').textContent=words(flight?'recall':models[kind]);
+    $('gear').classList.toggle('recall',!!flight&&!incoming);
+    $('gear').querySelector('.cycle').textContent=flight?'↩':'⇄';
+    $('gear').disabled=!!incoming||!!aim;
+    $('guide').disabled=!!flight||!!aim;
     $('guide').setAttribute('aria-pressed',guided);
     $('map').setAttribute('aria-label',words('levels')+' '+$('level').textContent);
     const c=$('icon').getContext('2d');
@@ -110,7 +114,8 @@
       f.i++;
       const step=1200*total/(2*N);
       fox+=clamp(goal-fox,-step,step);
-      const p=f.i<=N?f.out[f.i]:E.back(f.shot,f.out[N],f.i-N,fox);
+      const p=f.i<=N?f.out[f.i]:E.back(f.shot,f.tip||f.out[N],f.i-N,fox);
+      if(f.i===N)hud();
       if(p.bounce)ripple(p,'↗','#9d6746');
       const hive=E.sweep(board,f.p,p,f.shot,collect);
       f.p=p;history.push(p);
@@ -187,6 +192,11 @@
       ctx.fillStyle='#776740';ctx.font='bold 16px system-ui';ctx.textAlign='left';
       ctx.fillText('★★★  ≤ '+board.par,20,29);
       ctx.textAlign='right';ctx.fillText('♕ '+(save.scores[level]||0),460,29);
+    }
+    if(flight&&flight.i<N){
+      const arc=[flight.p];
+      for(let j=4;j<=N;j+=4)arc.push(E.back(flight.shot,flight.p,j,fox));
+      trace(arc,0,arc.length-1,'#b16b35a8',2,[3,7]);
     }
     board.logs.forEach(art.trunk);
     if(history.length>1&&!flight&&!line)trace(history,0,history.length-1,'#a58f693d',2,[3,8]);
@@ -270,7 +280,7 @@
     if(which==='help'){
       const text=el('div','','rules-text');
       text.tabIndex=0;
-      for(const rule of ['rule1','rule2','rule3'])el('p',words(rule),'rules',text);
+      for(const rule of ['rule1','recallTip','rule2','rule3'])el('p',words(rule),'rules',text);
       el('p',words('par')+' · '+board.par,'',text);
       button('back',lastSheet,'primary');
     }else if(which==='levels'){
@@ -312,7 +322,13 @@
   $('map').onclick=()=>open('levels');$('help').onclick=()=>open('help');
   $('retry').onclick=()=>play(level,mode);$('pause').onclick=()=>open('pause');
   $('guide').onclick=toggleGuide;
-  $('gear').onclick=()=>{kind=(kind+1)%3;guided=false;hud()};
+  function recall(){
+    if(!modal&&E.recall(flight)){ripple(flight.p,'↩','#896031');hud()}
+  }
+  $('gear').onclick=()=>{
+    if(flight)return recall();
+    kind=(kind+1)%3;guided=false;hud();
+  };
   sheet.oncancel=e=>{e.preventDefault();lastSheet()};
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&!modal)open('pause');else wake()});
   addEventListener('blur',()=>{if(!modal&&(flight||aim))open('pause')});
@@ -320,6 +336,7 @@
   addEventListener('keydown',e=>{
     if(modal||e.altKey||e.ctrlKey||e.metaKey)return;
     if(e.key==='Escape'||e.key==='p'){e.preventDefault();open('pause')}
+    if(flight&&!e.repeat&&e.code==='KeyR'){e.preventDefault();recall()}
     if(flight&&['ArrowLeft','ArrowRight'].includes(e.key))goal=clamp(goal+(e.key==='ArrowLeft'?-32:32),52,428);
   });
   addEventListener('boopland:languagechange',()=>{hud();if(modal)open(modal)});

@@ -96,7 +96,9 @@
     if(dialog)show(dialog,false);
     hud();
   }
+  let flarePending=false;
   function resetInput(){
+    flarePending=false;
     intent=null;drag=null;pointers.clear();keys.clear();
     for(const b of document.querySelectorAll('.held'))b.classList.remove('held')
   }
@@ -182,7 +184,7 @@
       practice.onclick=()=>rebuild(false);timed.onclick=()=>rebuild(true);rebuild(race);
       add('p','★ '+total+' / '+F.levels.length*3);
     }else if(type==='help'){
-      for(const msg of ['objective','tuck','tunnel','gauge','lowWind','weight','starsRule'])add('p',tr(msg),'rule');
+      for(const msg of ['objective','tuck','flareRule','tunnel','gauge','lowWind','weight','starsRule'])add('p',tr(msg),'rule');
       add('p',tr(p.race?'raceRule':'cpRule'));
       action('close',close,true)
     }else if(type==='pause'){
@@ -244,7 +246,8 @@
     if(intent!==null&&!left&&!right) turn=F.clamp((intent-p.x-p.vx*.08)*1.75,-1,1);
     $('left').classList.toggle('held',turn<-.1);$('right').classList.toggle('held',turn>.1);
     $('dive').classList.toggle('held',dive);
-    return {turn,dive}
+    const flare=flarePending;flarePending=false;
+    return {turn,dive,flare}
   }
   function simulate(){
     const prev=p.stamp,lift=p.lift,old=p.cp;
@@ -265,6 +268,8 @@
     text($('stamps'),count()+'/3');text($('clock'),p.time.toFixed(2)+' s');
     $('bar').style.transform='scaleX('+F.clamp(p.z/level.goal.z,0,1)+')';
     if(scene!=='fly')return;
+    $('flare').disabled=!F.canFlare(p);
+    $('flare').classList.toggle('climbing',p.flare>1.1);
     text($('height'),Math.floor(p.y*10)/10+' m');text($('speed'),Math.round(p.speed)+' m/s');
     $('alt').classList.toggle('low',p.y<2.5);
     document.querySelector('#rail i').style.transform='translateY(calc(50% - var(--rail-height) * '+F.clamp(p.y/F.top,0,1)+'))';
@@ -279,14 +284,14 @@
     $('band').style.bottom=lo*100/F.top+'%';$('band').style.height=(hi-lo)*100/F.top+'%';
     const dx=target.x-p.x,arrow=Math.abs(dx)>2?(dx>0?' →':' ←'):'';
     const obstacle=level.objects.find(o=>o.kind==='tree'&&o.z>p.z&&o.z-p.z<22&&F.hit(o,p.x+p.vx*.1,p.y-.08*(o.z-p.z)));
-    let msg=p.lift?'rising':p.tuck>.5&&p.y<3.4?'glide':obstacle?'avoid':
+    let msg=p.flare>1.1?'flare':p.lift?'rising':p.tuck>.5&&p.y<3.4?'glide':obstacle?'avoid':
       lower?'lower':
       p.tuck>.52?'glide':({arch:'gate',goal:'aim',wind:'warm',stamp:'stamps'})[target.kind];
     const warning=msg==='lower'||msg==='avoid';
     $('advice').classList.toggle('warn',warning);
     const prefix=tr(msg);
     text($('advice'),flash&&p.time<flashUntil&&!warning?tr(flash)+(flash==='stamps'?' +1':''):
-      prefix+(['rising','avoid','glide'].includes(msg)?'':arrow+'  ·  '+Math.ceil(dist)+' m'));
+      prefix+(['rising','avoid','glide','flare'].includes(msg)?'':arrow+'  ·  '+Math.ceil(dist)+' m'));
   }
   function ghost(){
     const a=record().trace;
@@ -326,6 +331,11 @@
     if(document.hidden&&ac?.state==='running')ac.suspend().catch(()=>{});
   }
   $('go').onclick=fly;
+  function flare(){
+    if(scene==='fly'&&!dialog&&F.canFlare(p))flarePending=true;
+  }
+  $('flare').onpointerdown=e=>{if(e.button===0){e.preventDefault();flare()}};
+  $('flare').onclick=e=>{if(!e.detail)flare()};
   $('close').onclick=close;
   $('routes').onclick=()=>menu('routes');
   $('help').onclick=()=>menu('help');
@@ -373,6 +383,7 @@
     if(dialog)return;
     const field=e.target.closest?.('button,a');
     if(scene==='ready'&&['Space','Enter'].includes(e.code)&&!e.repeat&&!field){e.preventDefault();fly();return}
+    if(scene==='fly'&&['ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(!e.repeat)flare();return}
     if(scene==='fly'&&['ArrowLeft','KeyA','ArrowRight','KeyD','ArrowDown','KeyS','Space'].includes(e.code)){
       // A held takeoff key or an input released on pause needs a fresh press.
       if(e.repeat&&!keys.has(e.code))return;

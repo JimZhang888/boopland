@@ -1,5 +1,7 @@
 BooplandI18n.register('spin-pong', {
   "zh-CN": {
+    "hook": "回勾球 · 落台后反拐",
+    "h5": "斜上划定落点，再往反方向横擦，打出回勾球。也可调旋后按 Shift + ↑。",
     "title": "拐弯乒乓球",
     "lesson": "训练",
     "duel": "对战",
@@ -109,6 +111,8 @@ BooplandI18n.register('spin-pong', {
     "scoreRule": "对战每两分换发。平分后轮流发球，领先两分或先到封顶分获胜。"
   },
   "en": {
+    "hook": "Hook · reverse kick",
+    "h5": "Swipe diagonally up, then brush back sideways for a reverse bounce. Or set spin and press Shift + ↑.",
     "title": "Spin Pong",
     "lesson": "Practice",
     "duel": "Duel",
@@ -218,6 +222,8 @@ BooplandI18n.register('spin-pong', {
     "scoreRule": "Serve changes every two points, then every point at deuce. Win by two or reach the cap."
   },
   "ja": {
+    "hook": "フック・逆に曲がる",
+    "h5": "斜め上に引き、逆へ横に払うと逆側に曲がる。回転を選び Shift + ↑ でも可。",
     "title": "カーブ卓球",
     "lesson": "練習",
     "duel": "対戦",
@@ -327,6 +333,8 @@ BooplandI18n.register('spin-pong', {
     "scoreRule": "2点ごとにサーブ交代。デュース後は1点ごと。2点差をつけるか上限で勝利。"
   },
   "ko": {
+    "hook": "반대쪽으로 꺾이는 훅",
+    "h5": "대각선 위로 밀고 반대쪽으로 쓸면 훅이 돼요. 회전을 고른 뒤 Shift + ↑도 가능해요.",
     "title": "커브 탁구",
     "lesson": "연습",
     "duel": "대결",
@@ -436,6 +444,8 @@ BooplandI18n.register('spin-pong', {
     "scoreRule": "두 점마다 서브가 바뀌고 듀스부터는 한 점마다 바뀌어요. 두 점 앞서거나 최대 점수에 도달하면 이겨요."
   },
   "fr": {
+    "hook": "Crochet à effet inverse",
+    "h5": "Glisse en diagonale vers le haut puis frotte en sens inverse. Ou règle l’effet et appuie sur Shift + ↑.",
     "title": "Ping à effet",
     "lesson": "École",
     "duel": "Duel",
@@ -545,6 +555,8 @@ BooplandI18n.register('spin-pong', {
     "scoreRule": "Le service alterne tous les deux points, puis à chaque point à égalité en fin de partie. Gagnez avec deux points d’avance ou au plafond."
   },
   "de": {
+    "hook": "Haken mit Gegendrall",
+    "h5": "Erst schräg nach oben, dann seitlich zurück für Gegendrall. Oder Drall einstellen und Shift + ↑ drücken.",
     "title": "Drall-Pong",
     "lesson": "Üben",
     "duel": "Duell",
@@ -654,6 +666,8 @@ BooplandI18n.register('spin-pong', {
     "scoreRule": "Aufschlagwechsel alle zwei Punkte, ab Einstand nach jedem Punkt. Zwei Punkte Vorsprung oder das Limit bringen den Sieg."
   },
   "es": {
+    "hook": "Gancho de giro inverso",
+    "h5": "Desliza en diagonal hacia arriba y vuelve de lado para invertir el bote. O ajusta el giro y pulsa Shift + ↑.",
     "title": "Ping con efecto",
     "lesson": "Práctica",
     "duel": "Duelo",
@@ -763,6 +777,8 @@ BooplandI18n.register('spin-pong', {
     "scoreRule": "El saque cambia cada dos puntos y en el desempate cambia en cada punto. Gana por dos o al llegar al límite."
   },
   "pt-BR": {
+    "hook": "Gancho com giro inverso",
+    "h5": "Deslize na diagonal para cima e volte de lado para inverter o quique. Ou ajuste o giro e pressione Shift + ↑.",
     "title": "Pingue-pongue",
     "lesson": "Treino",
     "duel": "Duelo",
@@ -872,6 +888,8 @@ BooplandI18n.register('spin-pong', {
     "scoreRule": "O saque muda a cada dois pontos e no desempate muda a cada ponto. Vença por dois ou chegue ao limite."
   },
   "vi": {
+    "hook": "Cú móc đổi hướng",
+    "h5": "Vuốt chéo lên, rồi quét ngang ngược lại để bóng nảy ngược. Hoặc chỉnh xoáy rồi nhấn Shift + ↑.",
     "title": "Bóng bàn xoáy",
     "lesson": "Luyện tập",
     "duel": "Đấu",
@@ -981,6 +999,8 @@ BooplandI18n.register('spin-pong', {
     "scoreRule": "Trong đối kháng, đổi giao bóng mỗi hai điểm. Khi hòa sát nút, đổi sau từng điểm. Thắng khi dẫn hai điểm hoặc đạt mức trần trước."
   },
   "tr": {
+    "hook": "Ters falso",
+    "h5": "Çapraz yukarı kaydırıp ters yana sürt. Ya da falso ayarla ve Shift + ↑ tuşlarına bas.",
     "title": "Falsolu masa tenisi",
     "lesson": "Antrenman",
     "duel": "Düello",
@@ -1090,6 +1110,8 @@ BooplandI18n.register('spin-pong', {
     "scoreRule": "Düelloda servis iki sayıda bir değişir. Beraberlik uzatmasında her sayıdan sonra değişir. İki farkla öne geçen veya üst sınıra ilk ulaşan kazanır."
   },
   "id": {
+    "hook": "Pukulan kait balik",
+    "h5": "Geser serong ke atas lalu sapu ke arah sebaliknya untuk pantulan balik. Atau atur putaran dan tekan Shift + ↑.",
     "title": "Pingpong Putar",
     "lesson": "Latihan",
     "duel": "Duel",
@@ -1199,6 +1221,8 @@ BooplandI18n.register('spin-pong', {
     "scoreRule": "Dalam duel, servis berganti tiap dua poin. Saat deuce, berganti setiap poin. Menang dengan unggul dua poin atau mencapai batas lebih dulu."
   },
   "zh-TW": {
+    "hook": "回鉤球 · 落檯後反拐",
+    "h5": "斜上劃定落點，再往反方向橫擦，打出回鉤球。也可調旋後按 Shift + ↑。",
     "title": "拐彎乒乓球",
     "lesson": "訓練",
     "duel": "對戰",
@@ -1308,6 +1332,8 @@ BooplandI18n.register('spin-pong', {
     "scoreRule": "對戰每兩分換髮。平分後輪流發球，領先兩分或先到封頂分獲勝。"
   },
   "ru": {
+    "hook": "Крюк с обратным отскоком",
+    "h5": "Проведите вверх по диагонали, затем вбок в обратную сторону. Можно задать вращение и нажать Shift + ↑.",
     "title": "Кручёный пинг-понг",
     "lesson": "Тренировка",
     "duel": "Дуэль",
@@ -1417,6 +1443,8 @@ BooplandI18n.register('spin-pong', {
     "scoreRule": "В дуэли подача переходит каждые два очка, а после «ровно» — каждое очко. Для победы нужен перевес в два очка или достижение предела."
   },
   "it": {
+    "hook": "Gancio a effetto inverso",
+    "h5": "Scorri in diagonale verso l’alto, poi di lato al contrario. O regola l’effetto e premi Shift + ↑.",
     "title": "Ping pong a effetto",
     "lesson": "Allenamento",
     "duel": "Duello",

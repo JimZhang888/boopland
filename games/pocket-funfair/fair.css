@@ -158,3 +158,8 @@ canvas{max-width:100%;max-height:100%}
   #tools .art{width:62px;height:62px}
 }
 .sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+
+.signs summary{padding:12px 5px;color:#355c5e;font-weight:600;cursor:pointer;min-height:44px}
+.signs .action[aria-pressed=true]{background:#dce9da;border-color:#41695b}
+.signs .action[aria-pressed=true]::after{content:'✓'}
+.signs .action .art{height:34px;width:34px;flex:none}

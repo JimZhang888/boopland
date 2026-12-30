@@ -944,7 +944,23 @@
         !boats.some((v) => dist(v.x, v.y, x, y) < 29)
       );
     }
-    function add(x, y) {
+    const halfFan = Math.PI / 5;
+    // Dragging from a boat aims a softer fan back toward its starting position.
+    // A moving boat can still outrun this arc, and side echoes mirror its heading.
+    function makeWaves(x, y, from) {
+      const angle = from && dist(x, y, from.x, from.y) > 12 ? Math.atan2(from.y - y, from.x - x) : null;
+      return (tour ? [x, 20 - x, 900 - x] : [x]).map((u, i) => ({
+        x: u, y, r: 0, power: (i ? 0.51 : 1) * (angle === null ? 1 : 0.58), hit: [], pull,
+        angle: i && angle !== null ? Math.PI - angle : angle,
+      }));
+    }
+    function ring(w, r, color, width) {
+      if (w.angle == null) return oval(w.x, w.y, r, r, null, color, width);
+      const arc = new Path2D();
+      arc.arc(w.x, w.y, r, w.angle - halfFan, w.angle + halfFan);
+      fillStroke(arc, null, color, width);
+    }
+    function add(x, y, from) {
       if (!valid(x, y)) {
         warning = now + 1;
         spark(x, y, false);
@@ -956,8 +972,7 @@
         charges--;
         uses++;
       }
-      waves.push({ x, y, r: 0, power: 1, hit: [], pull });
-      if (tour) for (let u of [20 - x, 900 - x]) waves.push({ x: u, y, r: 0, power: 0.51, hit: [], pull });
+      waves.push(...makeWaves(x, y, from));
       pull = false;
       total++;
       warning = -1;
@@ -1010,6 +1025,10 @@
       if (b.docked || w.hit[b.i]) return;
       let d = dist(b.x, b.y, w.x, w.y) || 1;
       if (d > w.r) return;
+      if (w.angle != null && Math.cos(w.angle - Math.atan2(b.y - w.y, b.x - w.x)) < Math.cos(halfFan)) {
+        w.hit[b.i] = 'outside';
+        return;
+      }
       w.hit[b.i] = true;
       if (w.pull && dist(b.x, b.y, b.parcel.x, b.parcel.y) < 57) b.full = true;
       let force =
@@ -1023,6 +1042,25 @@
       let m = Math.min(1, 335 / (speedOf(b) || 1));
       b.vx *= m;
       b.vy *= m;
+    }
+    function preview(b, q) {
+      const boat = { ...b }, fresh = makeWaves(q.x, q.y, q.from);
+      const pond = waves.map(w => ({ ...w, hit: [...w.hit] })).concat(fresh);
+      const rings = [], path = [];
+      // Match the fixed physics step. Model waves already travelling as well as reflections.
+      for (let frame = 0; frame < 300 && !boat.docked; frame++) {
+        if (frame < 104) for (const w of pond) {
+          if (w.r >= 330) continue;
+          w.r += 387 / 120;
+          if (w.hit[b.i]) continue;
+          collide(w, boat);
+          if (w.hit[b.i] === true && fresh.includes(w)) rings.push({ ...w });
+        }
+        if (frame >= 104 && !rings.length) break;
+        step(boat, 1 / 120);
+        if (rings.length && (frame % 10 === 0 || boat.docked)) path.push([boat.x, boat.y]);
+      }
+      return { boat, rings, path };
     }
     function update(dt) {
       for (let w of waves) {
@@ -1100,9 +1138,9 @@
         }
       }
       for (let w of waves) {
-        ctx.globalAlpha = (1 - w.r / 330) * w.power;
-        oval(w.x, w.y, w.r, w.r, null, w.pull ? gold : paper, 5);
-        oval(w.x, w.y, w.r + 2, w.r + 2, null, '#417e85', 1.8);
+        ctx.globalAlpha = (1 - w.r / 330) * (w.angle == null ? w.power : w.power / 0.58);
+        ring(w, w.r, w.pull ? gold : paper, 5);
+        ring(w, w.r + 2, '#417e85', 1.8);
       }
       ctx.globalAlpha = 1;
       for (let v of rocks)
@@ -1123,32 +1161,23 @@
       let q = aim || (phase === 'ready' ? { x: boats[0].x - 43, y: boats[0].y } : null);
       if (q && valid(q.x, q.y)) {
         dot(q.x, q.y, 6, pine);
-        for (let b of boats)
-          if (!b.docked) {
-            let c = { ...b },
-              w = { ...q, r: 0, hit: [], power: 1, pull };
-            for (let i = 0; i < 55; i++) {
-              w.r += 387 / 60;
-              collide(w, c);
-              if (w.hit[b.i] || c.docked) break;
-              step(c, 1 / 60);
-            }
-            if (!w.hit[b.i] || w.r > 330) continue;
-            dash(() => oval(w.x, w.y, w.r, w.r, null, '#44766c', 2));
-            if (!b.full && c.full) settle(b.parcel.x, b.parcel.y, pine);
-            for (let i = 0; i < 99; i++) {
-              step(c, 1 / 60);
-              if (i % 5 === 0) dot(c.x, c.y, 3, pine);
-              if (c.docked) break;
-            }
-            if (tour) {
-              for (let u of [20 - q.x, 900 - q.x]) {
-                let d = dist(u, q.y, b.x, b.y);
-                if (d > 330) continue;
-                dash(() => oval(u, q.y, d, d, null, '#548b84', 1.6), [3, 8]);
-              }
+        if (q.from) {
+          const w = makeWaves(q.x, q.y, q.from)[0];
+          if (w.angle != null) {
+            ring(w, 42, pine, 3);
+            for (const side of [-1, 1]) {
+              const a = w.angle + side * halfFan;
+              dash(() => line(w.x, w.y, w.x + 100 * Math.cos(a), w.y + 100 * Math.sin(a), pine, 1.6));
             }
           }
+        }
+        for (const b of boats) {
+          if (b.docked) continue;
+          const { rings, boat, path } = preview(b, q);
+          for (const w of rings) dash(() => ring(w, w.r, '#44766c', 2));
+          if (rings.length && !b.full && boat.full) settle(b.parcel.x, b.parcel.y, pine);
+          for (const [x, y] of path) dot(x, y, 3, pine);
+        }
       }
       for (let b of boats)
         if (b.docked) {
@@ -1186,7 +1215,7 @@
       bar(
         '≈ ' + total,
         '⚑ ' + tally(boats.filter((v) => v.docked).length, n),
-        warning > now
+        aim?.from ? 'fan' : warning > now
           ? 'avoid'
           : vortex && boats.some((b) => !b.full && dist(b.x, b.y, b.parcel.x, b.parcel.y) < 68)
             ? 'prime2'
@@ -1196,22 +1225,25 @@
                 ? boats.every((b) => b.full)
                   ? 'loaded'
                   : 'prime'
-                : 'hint',
+                : twin && total === 0 ? 'fan' : 'hint',
       );
     }
     return {
       draw,
       update,
       down(x, y, id) {
-        aim = { x, y, id };
+        if (aim) return;
+        const b = boats.find(b => !b.docked && dist(x, y, b.x, b.y) < 29);
+        aim = { x, y, id, from: b ? { x: b.x, y: b.y } : null };
       },
       move(x, y, id) {
-        if (aim?.id === id) aim = { x, y, id };
+        if (aim?.id === id) Object.assign(aim, { x, y });
       },
       up(x, y, id) {
         if (aim?.id === id) {
+          const { from } = aim;
           aim = null;
-          add(x, y);
+          add(x, y, from);
         }
       },
       actions: vortex ? ['undo', 'pull'] : ['undo'],

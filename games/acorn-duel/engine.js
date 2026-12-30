@@ -3,7 +3,10 @@
 (function (root) {
   'use strict';
 
-  function position(piles, start, moves = []) {
+  // Arrow piles consume one edge as usual, but send the opposite player
+  // to the next parallel lane. Hint search and replays share this same map.
+  const arrowPile = (n, i) => (Math.floor(i / n) + i % n) % 3 === 0;
+  function position(piles, start, moves = [], shift = false) {
     const n = Math.sqrt(piles.length);
     const lines = Array.from({length: n * 2}, () => 0);
     let mask = 0, line = start, count = 0;
@@ -11,8 +14,9 @@
     const next = new Uint8Array(2 * n * n);
     piles.forEach((v, i) => {
       const row = Math.floor(i / n), col = n + i % n;
-      next[i] = col;
-      next[i + piles.length] = row;
+      const step = shift && arrowPile(n,i) ? 1 : 0;
+      next[i] = n + (col - n + step) % n;
+      next[i + piles.length] = (row + step) % n;
       if (v) {
         count++;
         mask |= 1 << i;
@@ -133,18 +137,18 @@
     return puzzle(8 + Math.floor(rng()*8));
   }
 
-  function match(n, human) {
+  function match(n, human, shift = false) {
     let candidate, penalty = Infinity;
     for (let t = 0; t < 6; t++) {
       const board = deal(n);
-      const best = rank(position(board.piles, board.start)).choices[0].margin;
+      const best = rank(position(board.piles, board.start, [], shift)).choices[0].margin;
       const p = Math.abs(best) + (human || best > 0 ? 0 : 10);
       if (p < penalty) { candidate = board; penalty = p; }
       if (penalty <= 2) break;
     }
     return candidate;
   }
-  const api = {position, rank, deal, random, puzzle, daily, match, total: book.length};
+  const api = {position, arrowPile, rank, deal, random, puzzle, daily, match, total: book.length};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.AcornDuel = api;
 })(globalThis);

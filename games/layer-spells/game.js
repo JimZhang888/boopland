@@ -240,7 +240,42 @@
     const chain = s.wet && (spell === '1' || spell === '11');
     return T('spell' + spell + (chain ? 'Wet' : ''));
   };
+  function compare(s, tool, pick) {
+    const samples = rules.recipes(s);
+    const left = s.right === null ? [T('pour'), T('mix'), T('pull')] : ['A', 'A+B', 'B'];
+    const art = flat(samples, ({ moves, frames, result }, i) => {
+      const text = moves.map(m => left[m]).join(' → ');
+      // The icons already show the sequence. Keep the first action legible in narrow views.
+      const caption = s.right === null ? left[moves[0]] : text;
+      const spells = flat(frames, (frame, j) => {
+        const x = frames.length === 1 ? 77 : 44 + j * 64;
+        return flat([...frame.act], (v, k) => symbol(+v, x + (k - (frame.act.length - 1) / 2) * 31, 8, 0.83));
+      });
+      const enemyRow = (frame, y) => flat(frame.crew, ([hp, fire, id], j) =>
+        g(178 + j * 55, y,
+          c(0, 0, 21, fire ? '#fac39d' : '#e2edc4', fire ? R : L, 1.6) +
+          pen(0, 6, hp, 18, J) + pen(-16, -12, String.fromCharCode(97 + id), 13, K)));
+      return choice('line' + i, g(0, 69 + i * 138,
+        soft(8, -61, 384, 123, pick === i ? '#fff1bc' : ivory, pick === i ? J : L, 15, pick === i ? 3.2 : 1.5) +
+        pen(77, -27, caption, Math.min(17, 200 / caption.length)) + spells +
+        (frames.length > 1 ? arr(76, 9, 0, J, 0.45) + enemyRow(frames[0], -26) : '') +
+        enemyRow(result, frames.length > 1 ? 28 : 0) +
+        (result.end > 0 ? Ink.tick(258, frames.length > 1 ? 29 : 0, 1.35) : '') +
+        (result.end < 0 ? Ink.cross(138, 41, 0.85) : '') +
+        (frames[0].wet ? ripple(frames.length > 1 ? 39 : 29, 39, 0.75) : '') +
+        (frames.length > 1 && result.wet ? ripple(110, 39, 0.75) : '') +
+        pen(75, 46, '+' + moves.length, 16, J)
+      ), text);
+    });
+    return {
+      art, h: samples.length * 138,
+      count: T('step') + ' ' + s.steps + '/' + s.turns,
+      buttons: tool('backMix', '↶ ' + T('select')) + tool('ok', T('firstCast'), 'strong'),
+      note: T('splitTip'),
+    };
+  }
   const draw = (s, { selected, tool, fx }) => {
+    if (!fx && selected?.line != null) return compare(s, tool, selected.line);
     const m = fx?.m ?? selected,
       post = m != null ? rules.apply(s, m) : null;
     const v = fx ? post : s;
@@ -335,6 +370,7 @@
       count: T('step') + ' ' + v.steps + '/' + v.turns,
       buttons:
         tool('clear', T('select'), '', selected == null) +
+        (m === 1 && !fx ? tool('split', T('split')) : '') +
         tool('ok', T('confirm'), 'strong', !post),
       note: post ? castNote(s, post) : T(s.ember ? 'rekindle' : dual ? 'trialTip' : 'quick'),
     };
@@ -344,6 +380,12 @@
     creator: recipe,
     draw,
     select(s, m, a) {
+      if (m === 'split' && a === 1) return { selected: { line: 0 } };
+      if (a?.line != null) {
+        if (m === 'backMix') return { selected: 1 };
+        if (m === 'ok') return { move: rules.recipes(s)[a.line].moves[0] };
+        if (typeof m === 'string' && m.startsWith('line')) return { selected: { line: +m.at(-1) } };
+      }
       return m === 'ok' && a != null ? { move: a } : { selected: typeof m === 'number' ? m : null };
     },
     animate: (s, u, m) => [{ m, ms: 265, text: castNote(s, u) }],

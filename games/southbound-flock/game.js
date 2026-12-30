@@ -8,7 +8,7 @@ const tabSave = window.BooplandProgress({
   merge(next, other, before) {
     // Keep today's journey resumable while an older flight finishes in another tab.
     if (next.s.daily && next.s.seed !== today() && other.s?.daily && other.s.seed === today() && F.valid(other.s))
-      next.s = other.s;
+      { next.s = other.s; next.relay = other.relay; }
     const a = next.stats, b = other.stats;
     if (!b || !Object.keys(a).every(k => Number.isSafeInteger(b[k]) && b[k] >= 0)) return;
     for (const k of ['wins','miles']) a[k] = b[k] + Math.max(0, a[k] - (before.stats?.[k] || 0));
@@ -22,17 +22,31 @@ const tabSave = window.BooplandProgress({
 let stats={miles:0,record:0,wins:0,daily:0,best:0};
 let s, selected=-1, feeding=false, note='', modal='', pending='', lock=0, noSave=false;
 let drag=null, ignoreClick=false;
+let relay={},live=null,initial='';
+const instructions=()=>({order:s.order.slice(),meal:s.meal,soar:s.soar});
 try{
   const old=JSON.parse(tabSave.getItem(key));
   for(const k of Object.keys(stats)){
     const v=old?.stats?.[k];
     if(Number.isSafeInteger(v)&&v>=0)stats[k]=v;
   }
-  if(F.valid(old?.s))s=old.s;
+  if(F.valid(old?.s)){
+    s=old.s;
+    if(s.phase==='plan')for(let n=s.leg+1;n<3*s.roads.length;n++){
+      const choice=old.relay?.[n];
+      if(F.validRelay(choice))relay[n]={order:choice.order.slice(),meal:choice.meal,soar:choice.soar};
+    }
+  }
 }catch{}
 s??=F.fresh(random());
 function save(){
-  try {tabSave.setItem(key,JSON.stringify({s,stats}));noSave=false}
+  if(live&&JSON.stringify(instructions())!==initial){
+    relay[s.leg]=instructions();
+    initial=JSON.stringify(instructions());
+  }
+  const data={s:live||s,stats};
+  if(Object.keys(relay).length)data.relay=relay;
+  try {tabSave.setItem(key,JSON.stringify(data));noSave=false}
   catch{noSave=true}
 }
 function clear(){selected=-1;feeding=false;note=''}
@@ -97,6 +111,26 @@ function end(e){
   }
 }
 for(const ev of ['pointerup','pointercancel','blur','resize'])window.addEventListener(ev,end);
+function returnToFlight(){
+  if(!live)return;
+  s=live;live=null;initial='';clear();
+}
+function inspect(n){
+  if(drag||dialog.open||s.phase!=='plan'||n===s.leg)return;
+  returnToFlight();
+  if(n!==s.leg){
+    const projection=F.project(s,relay,n);
+    if(!projection){note='blockedRelay';render();return}
+    live=s;s=projection.trial;
+    initial=JSON.stringify(instructions());clear();
+    if(projection.skipped)note='readjust';
+  }
+  render();
+}
+$('skies').onclick=e=>{
+  const button=e.target.closest('[data-leg]');
+  if(button&&!button.disabled)inspect(Number(button.dataset.leg));
+};
 function wind(w){
   const signature=w.sky+w.side+'-'+s.leg;
   if($('breeze').dataset.sky===signature)return;
@@ -115,13 +149,17 @@ function wind(w){
 }
 function render(){
   save();
+  const current=live||s;
   const plan=s.phase==='plan',p=F.preview(s),w=p.weather;
-  $('status').innerHTML=`<b>${t('road'+s.roads.at(-1))}</b><span>${s.daily?'☼ ':''}${s.leg}/12</span><b>${s.km} km</b>`;
-  $('track').innerHTML=Array.from({length:12},(_,i)=>`<i class="${i<s.leg?'done':i===s.leg?'now':''}"></i>`).join('');
+  $('status').innerHTML=`<b>${t('road'+s.roads.at(-1))}</b><span>${s.daily?'☼ ':''}${current.leg}/12</span><b>${current.km} km</b>`;
+  $('track').innerHTML=Array.from({length:12},(_,i)=>`<i class="${i<current.leg?'done':i===current.leg?'now':''}"></i>`).join('');
   $('skies').innerHTML=F.sky(s).map((v,i)=>{
     const n=i+(s.roads.length-1)*3;
-    const status=n<s.leg?'finished':n===s.leg?'active':'';
-    return `<div class="sky ${status}" title="${t(v.sky)} ${v.side?t(v.side===1?'left':'right'):''}">${n<s.leg?'✓ ':''}${weather(v)}<span>${t(v.sky)}</span></div>`;
+    const past=n<current.leg;
+    const status=past?'finished':n===s.leg?'active':'';
+    const label=n===current.leg?t('present'):t('arrange',{n:n+1});
+    return `<button class="sky ${status}" data-leg="${n}" ${past||!plan?'disabled':''} aria-pressed="${n===s.leg}" title="${label} · ${t(v.sky)} ${v.side?t(v.side===1?'left':'right'):''}">
+      ${past?'✓ ':relay[n]?'✎ ':''}${weather(v)}<span>${t(v.sky)}</span></button>`;
   }).join('');
   wind(w);
   s.order.forEach((id,slot)=>{
@@ -145,6 +183,7 @@ function render(){
   else if(s.leg===1)bottom=t('teach');
   else if(s.soar||s.lift>=2&&s.leg===2)bottom=t('useLift');
   else if(s.leg>2)bottom=t('bird'+s.order[0])+' · '+t('perk'+s.order[0]);
+  if(live){top=t('arrange',{n:s.leg+1})+' · '+top;bottom=t('draft')}
   if(noSave&&s.leg===0)bottom=t('nosave');
   if(issue){top=t('danger',{names:names(p.failed)});bottom=t('save')}
   if(selected>=0){top=t('bird'+selected)+' · '+t('perk'+selected);bottom=t('choose')}
@@ -156,7 +195,7 @@ function render(){
   for(const [id,type,label,value,enabled,pressed] of [
     ['meal','seed',feeding||s.meal>=0?'cancel':'feed',s.supply+(s.meal>=0?'→'+(s.supply-1):''),s.supply,feeding||s.meal>=0],
     ['up','lift','glide',s.lift+(s.lift!==p.nextLift?'→'+p.nextLift:''),s.lift>=2,s.soar],
-    ['aid','aid','rescue',s.kit,s.kit,false]
+    live?['aid','back','unplan','',!!relay[s.leg],false]:['aid','aid','rescue',s.kit,s.kit,false]
   ]){
     const b=$(id);
     b.innerHTML=`<b>${icon(type)}${value}</b><span>${t(label)}${id==='up'?' · 2':''}</span>`;
@@ -164,7 +203,7 @@ function render(){
     b.setAttribute('aria-pressed',pressed);
   }
   $('go').classList.toggle('risk',!!issue);
-  $('go').innerHTML=feeding?t('cancel'):plan?`${icon('send')} ${t('fly')} · ${p.km} km`:t(s.phase);
+  $('go').innerHTML=live&&!feeding?t('present'):feeding?t('cancel'):plan?`${icon('send')} ${t('fly')} · ${p.km} km`:t(s.phase);
   if(dialog.open)show(modal);
 }
 function btn(id,label,primary=false){
@@ -181,7 +220,7 @@ function show(type){
   modal=type;
   let title=t(type),html='';
   if(type==='guide'){
-    html=`<p><b>${t('first')}</b></p><p>${t('tap')}</p><p>${t('rules')}</p><p>${t('how')}</p><p>${t('useLift')}</p><p>${icon('aid')} ${t('rest')}</p>
+    html=`<p><b>${t('first')}</b></p><p>${t('tap')}</p><p>${t('relay')}</p><p>${t('rules')}</p><p>${t('how')}</p><p>${t('useLift')}</p><p>${icon('aid')} ${t('rest')}</p>
     <h3>${t('book')}</h3>
     ${F.max.map((max,id)=>`<div class="row">${goose(id,false)}<div><b>${t('bird'+id)}</b> · ${s.energy[id]}/${max}<small>${t('kind'+id)}</small>${t('perk'+id)}</div></div>`).join('')}
     <h3>${t('base')}</h3>
@@ -219,8 +258,13 @@ function show(type){
 }
 function close(){dialog.close();modal='';pending=''}
 function finish(force=false){
-  if(!F.fly(s,force))return;
+  if(live||!F.fly(s,force))return;
   clear();
+  if(s.phase!=='plan')relay={};
+  else if(relay[s.leg]){
+    if(!F.handoff(s,relay[s.leg]))note='readjust';
+    delete relay[s.leg];
+  }
   lock=performance.now()+350;
   if(s.phase!=='lost'){
     stats.miles+=F.roads[s.roads.at(-1)].km;
@@ -240,7 +284,7 @@ function finish(force=false){
   if(s.phase!=='plan')show(s.phase);
 }
 function start(which){
-  lock=0;
+  lock=0;relay={};live=null;initial='';
   s=which==='retry'?F.fresh(s.seed,s.daily):which==='daily'?F.fresh(today(),true):F.fresh(random());
   close();clear();render();
 }
@@ -273,19 +317,23 @@ $('meal').onclick=()=>{
   render();
 };
 $('up').onclick=()=>{clear();F.lift(s);render()};
-$('aid').onclick=()=>show('rescue');
+$('aid').onclick=()=>{
+  if(!live)return show('rescue');
+  const n=s.leg;delete relay[n];returnToFlight();inspect(n);
+};
 $('guide').onclick=()=>show('guide');
 window.BooplandDay?.onChange(()=>{
   const number=$('dailyScore');
   if(number)number.textContent=stats.daily===today()?stats.best:0;
 });
-$('log').onclick=()=>show('log');
+$('log').onclick=()=>{if(live){returnToFlight();render()}show('log')};
 $('close').onclick=close;
 dialog.oncancel=e=>{e.preventDefault();close()};
 $('go').onclick=()=>{
   if(s.phase!=='plan')return show(s.phase);
   if(performance.now()<lock)return;
   if(feeding){clear();render();return}
+  if(live){returnToFlight();render();return}
   if(F.preview(s).failed.length)return show('danger');
   finish();
 };

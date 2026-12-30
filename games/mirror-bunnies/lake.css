@@ -73,3 +73,8 @@ small{font-size:10px;color:#99541c;letter-spacing:1px}
  #score{margin:0;line-height:1.45}
  #inside:has(.portraits) .line{grid-column:1/-1;margin-top:10px}
 }
+
+.variants{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.variants button{font-size:14px;line-height:1.12;padding:4px;overflow-wrap:anywhere}
+.variants button[aria-pressed="true"]{background:#e1ecd4;border-color:#73885a;box-shadow:inset 0 -3px #9fb481}
+#flowers[aria-pressed="true"]{background:#f9e0cc;border-color:#ab6348;box-shadow:inset 0 -3px #dea88e}

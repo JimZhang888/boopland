@@ -4,7 +4,7 @@
   const {W,H,FLOOR,DANGER,clamp}=MarbleRush;
   const board=document.getElementById('game'), buddy=document.getElementById('buddy');
   const base=board.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let c=base,particles=[],labels=[],ripples=[],pull=[],cache,aimPath,spin=0,pop=0;
+  let c=base,particles=[],labels=[],ripples=[],pull=[],cache,aimPath,edges,spin=0,pop=0;
   const ink='#504331',colors=['#abc772','#eeab78','#8cc8d1','#ebbc5a','#e28369'];
   const glass=new Image();glass.src='glass.webp';
   window.BooplandLoader?.waitFor(glass.decode());
@@ -178,8 +178,12 @@
     for(const p of g.pickups)icon('pickup',p.x,p.y);
     c.save();c.beginPath();c.rect(0,0,W,566);c.rect(0,597,W,63);c.clip();
     if(g.state==='aim'&&!info.review){
-      const key=[g.mode,g.day,g.level,g.wave,g.angle,g.origin,g.armed,g.seed].join();
-      if(cache!==key){aimPath=g.trajectory();cache=key;}
+      const key=[g.mode,g.day,g.level,g.wave,g.angle,g.origin,g.armed,g.fan,g.seed].join();
+      if(cache!==key){aimPath=g.trajectory();edges=g.edges();cache=key;}
+      for(const p of edges){
+        c.setLineDash([5,8]);line(g.origin,FLOOR-1,p.x,p.y,'#3a7663',2.6);c.setLineDash([]);
+        dot(p.x,p.y,6,'#fffae3','#3a7663',2);
+      }
       path(aimPath,false,g.armed);
     }else if(info.review&&g.trace)path([...g.trace,g.lead],true,g.fury);
     c.restore();

@@ -151,10 +151,11 @@
     if (phase === 'shop') store.shop();
     else if (phase !== 'play') ending();
   }
-  function turn(action) {
+  function turn(action, keep = []) {
     if (session.state.phase !== 'play') return resume();
     const result = session.commit(action,session.selected);
     if (!result.ok) return render(t(result.error));
+    if (session.state.phase==='play') for(const id of keep)session.toggle(id);
     render();
     if (action === E.play && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       $('score').animate([{transform:'scale(1.19)',color:'#bb542d'},{transform:'scale(1)'}],{duration:420});
@@ -203,7 +204,7 @@
         nodes.push(el('h3','',t('help' + i + 'Title')),para(t('help' + i)));
         if (i === 2) nodes.push(para(t('selection') + ' ' + t('change'),'tip'));
       }
-      nodes.push(para(t('traceOrder'),'fine'),para(t('autosave'),'fine'));
+      nodes.push(para(t('sequenceTip'),'fine'),para(t('traceOrder'),'fine'),para(t('autosave'),'fine'));
       return {title:t('guide'),nodes,actions:[button(t('hint'),() => journal()),closeButton()]};
     });
   }
@@ -232,6 +233,63 @@
     });
   }
 
+  const canPlan=s=>s.phase==='play' && s.handsLeft>=2 && s.hand.length>=2 && E.boss(s)!=='full';
+  function planSheet() {
+    const hands=[session.selected,[]];
+    let active=1;
+    sheets.open('sequence',()=>{
+      const s=session.state;
+      const check=InkSession.planHands(s,...hands);
+      const blocks=div('lineup');
+      const shown=[check.first,check.second||E.preview(s,hands[1])];
+      hands.forEach((ids,i)=>{
+        const p=shown[i];
+        const action=button('',()=>{active=i;sheets.refresh();},'assignment');
+        action.id='hand-side-'+i;
+        action.setAttribute('aria-pressed',String(i===active));
+        const title=el('b','', (i?'B':'A')+' · '+(p.ok?t('hand_'+p.type):t('selectHint')));
+        const score=span('',p.ok && (!i || check.second)?number(p.score):'—');
+        const tags=div('sequence-tags');
+        for(const c of E.cardsFor(s,ids))tags.append(mini(short(c),red(c)));
+        action.append(title,score,tags);
+        blocks.append(action);
+      });
+      const reverse=button('A ⇄ B',()=>{hands.reverse();active=1-active;sheets.refresh();});
+      reverse.id='reverse-hands';blocks.append(reverse);
+      const rack=div('sequence-deck');
+      for(const c of session.hand){
+        const side=hands.findIndex(ids=>ids.includes(c.id));
+        const mark=side<0?'':side?'B':'A';
+        const tile=button('',()=>{
+          if(side!==active && hands[active].length===5)return;
+          if(side>=0)hands[side].splice(hands[side].indexOf(c.id),1);
+          if(side!==active)hands[active].push(c.id);
+          sheets.refresh();
+        },'plan-tile');
+        tile.dataset.card=c.id;
+        tile.setAttribute('aria-pressed',String(side===active));
+        describe(tile,mark+' '+label(c));
+        tile.append(mini(short(c),red(c)),span('',mark||'·'));
+        rack.append(tile);
+      }
+      const nodes=[para(t('assignHands'),'fine'),blocks,rack];
+      const preview=check.total??(check.first?.ok?s.score+check.first.score:s.score);
+      const order=check.second?.ok?'A + B':check.first?.ok?'A':'—';
+      const balance=preview>=E.target(s)?'✓ '+order:t('remaining',{n:number(E.target(s)-preview)});
+      nodes.push(div('summary',el('strong','',t('proofScore')+' · '+number(preview)+' / '+number(E.target(s))),
+        span('',balance)));
+      if(check.draws)nodes.push(para(t('sequenceOdds',{n:check.draws,p:number(check.probability*100)})+' · '+check.better+'/'+check.count,'fine'));
+      const go=button('A · '+t('play'),()=>{
+        if(!check.second?.ok&&!check.done)return;
+        session.clear();
+        for(const id of hands[0])session.toggle(id);
+        sheets.exit();
+        turn(E.play,hands[1]);
+      },'primary',!check.second?.ok&&!check.done);
+      go.id='print-first';
+      return {title:t('sequence'),nodes,actions:[go]};
+    });
+  }
   function details() {
     sheets.open('details', () => {
       const current = session.proof, p = current.ok ? current : session.state.last;
@@ -247,7 +305,13 @@
         else name = t('cardLine',{card:short(v),mark:t(row.key === 'glass' ? 'glass' : v.mark || 'plain')});
         trace.append(div('trace-row',span('',name),el('b','',number(row.chips) + ' × ' + multiplier(row.mult))));
       }
-      return {title:t('details'),nodes:[sum,trace,para(t('traceOrder'),'fine'),para(t('precisionNote'),'fine')],actions:[closeButton()]};
+      const nodes=[sum,trace,para(t('traceOrder'),'fine'),para(t('precisionNote'),'fine')];
+      if(current.ok && canPlan(session.state)){
+        const b=button('A → B · '+t('sequence'),planSheet);
+        b.id='plan-sequence';
+        nodes.splice(1,0,b);
+      }
+      return {title:t('details'),nodes,actions:[closeButton()]};
     });
   }
   const examples = {

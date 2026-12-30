@@ -1,5 +1,10 @@
 BooplandI18n.register('monster-tasters', {
   "zh-CN": {
+    "batch": "整盘试吃",
+    "single": "逐口试吃",
+    "pack": "先选齐一盘",
+    "batchRule": "先选齐点心，再一起试吃。每种口味的反应组合都要不同。",
+    "samePair": "这两种口味对整盘的反应都一样，换一份吧。",
     "title": "怪兽试吃会",
     "book": "试吃手册",
     "restart": "重来",
@@ -69,6 +74,11 @@ BooplandI18n.register('monster-tasters', {
     "pairFeed": "喂两只尝尝"
   },
   "en": {
+    "batch": "Full tray",
+    "single": "One by one",
+    "pack": "Fill the tray",
+    "batchRule": "Choose all treats before tasting. Each possible taste must give a different pattern of reactions.",
+    "samePair": "These two tastes react alike to every treat on this tray. Swap one out.",
     "title": "Monster Tasters",
     "book": "Tasting book",
     "restart": "Restart",
@@ -138,6 +148,11 @@ BooplandI18n.register('monster-tasters', {
     "pairFeed": "Feed both"
   },
   "ja": {
+    "batch": "まとめて試食",
+    "single": "一口ずつ",
+    "pack": "全部選ぼう",
+    "batchRule": "先に全部の菓子を決めよう。どの好みも反応の組み合わせで見分けられるようにね。",
+    "samePair": "この二つはどのお菓子にも同じ反応だよ。一つ替えてみよう。",
     "title": "モンスターの試食会",
     "book": "試食ノート",
     "restart": "やり直す",
@@ -207,6 +222,11 @@ BooplandI18n.register('monster-tasters', {
     "pairFeed": "２匹にあげよう"
   },
   "ko": {
+    "batch": "한꺼번에",
+    "single": "한 입씩",
+    "pack": "먼저 담기",
+    "batchRule": "간식을 모두 고른 다음 맛봐요. 각 입맛의 반응 조합이 달라야 해요.",
+    "samePair": "두 입맛이 모든 간식에 똑같이 반응해요. 하나를 바꿔 봐요.",
     "title": "몬스터 시식회",
     "book": "시식 수첩",
     "restart": "다시 시작",
@@ -276,6 +296,11 @@ BooplandI18n.register('monster-tasters', {
     "pairFeed": "둘 다 먹여 봐요"
   },
   "fr": {
+    "batch": "Plateau",
+    "single": "Un par un",
+    "pack": "Garnis le plateau",
+    "batchRule": "Choisis tout avant la dégustation. Chaque goût doit donner une combinaison de réactions différente.",
+    "samePair": "Ces deux goûts réagissent pareil à chaque gâteau. Changes-en un.",
     "title": "Monstres gourmands",
     "book": "Carnet",
     "restart": "Recommencer",
@@ -345,6 +370,11 @@ BooplandI18n.register('monster-tasters', {
     "pairFeed": "Nourris les deux"
   },
   "de": {
+    "batch": "Ganzes Tablett",
+    "single": "Einzeln",
+    "pack": "Alles wählen",
+    "batchRule": "Wähle alle Häppchen vor der Probe. Jede Vorliebe muss ein anderes Reaktionsmuster ergeben.",
+    "samePair": "Diese beiden Vorlieben reagieren auf alle Häppchen gleich. Tausche eins aus.",
     "title": "Naschmonster",
     "book": "Probierbuch",
     "restart": "Neustart",
@@ -414,6 +444,11 @@ BooplandI18n.register('monster-tasters', {
     "pairFeed": "Beide füttern"
   },
   "es": {
+    "batch": "Bandeja",
+    "single": "Uno a uno",
+    "pack": "Llena la bandeja",
+    "batchRule": "Elige todos los dulces antes de probarlos. Cada gusto debe dar una combinación de respuestas distinta.",
+    "samePair": "Estos dos gustos reaccionan igual a toda la bandeja. Cambia un dulce.",
     "title": "Monstruos golosos",
     "book": "Cuaderno",
     "restart": "Reiniciar",
@@ -483,6 +518,11 @@ BooplandI18n.register('monster-tasters', {
     "pairFeed": "Da a los dos"
   },
   "pt-BR": {
+    "batch": "Bandeja",
+    "single": "Um por vez",
+    "pack": "Monte a bandeja",
+    "batchRule": "Escolha todos os doces antes da prova. Cada gosto deve gerar uma combinação de reações diferente.",
+    "samePair": "Estes dois gostos reagem igual a todos os doces. Troque um.",
     "title": "Monstrinhos gulosos",
     "book": "Caderno",
     "restart": "Recomeçar",
@@ -552,6 +592,11 @@ BooplandI18n.register('monster-tasters', {
     "pairFeed": "Dê aos dois"
   },
   "vi": {
+    "batch": "Cả khay",
+    "single": "Từng miếng",
+    "pack": "Xếp đủ khay",
+    "batchRule": "Chọn đủ bánh trước khi nếm. Mỗi khẩu vị phải cho một tổ hợp phản ứng khác nhau.",
+    "samePair": "Hai khẩu vị này phản ứng giống nhau với cả khay. Hãy đổi một chiếc bánh.",
     "title": "Quái thú nếm thử",
     "book": "Sổ nếm thử",
     "restart": "Chơi lại",
@@ -621,6 +666,11 @@ BooplandI18n.register('monster-tasters', {
     "pairFeed": "Cho cả hai ăn"
   },
   "tr": {
+    "batch": "Tüm tepsi",
+    "single": "Tek tek",
+    "pack": "Tepsiyi doldur",
+    "batchRule": "Tattırmadan önce tüm tatlıları seç. Her damak tadı farklı bir tepki dizisi vermeli.",
+    "samePair": "Bu ikisi her tatlıya aynı tepkiyi veriyor. Birini değiştir.",
     "title": "Tadımcı canavarlar",
     "book": "Tadım rehberi",
     "restart": "Baştan",
@@ -690,6 +740,11 @@ BooplandI18n.register('monster-tasters', {
     "pairFeed": "İkisini de besle"
   },
   "id": {
+    "batch": "Senampan",
+    "single": "Satu-satu",
+    "pack": "Isi nampan",
+    "batchRule": "Pilih semua kue sebelum dicicipi. Setiap selera harus memberi pola reaksi yang berbeda.",
+    "samePair": "Kedua selera ini bereaksi sama pada setiap kue. Tukar satu kue.",
     "title": "Monster Pencicip",
     "book": "Buku cicip",
     "restart": "Ulang",
@@ -759,6 +814,11 @@ BooplandI18n.register('monster-tasters', {
     "pairFeed": "Suapi keduanya"
   },
   "zh-TW": {
+    "batch": "整盤試吃",
+    "single": "逐口試吃",
+    "pack": "先選齊一盤",
+    "batchRule": "先選齊點心，再一起試吃。每種口味的反應組合都要不同。",
+    "samePair": "這兩種口味對整盤的反應都一樣，換一份吧。",
     "title": "怪獸試吃會",
     "book": "試吃手冊",
     "restart": "重來",
@@ -828,6 +888,11 @@ BooplandI18n.register('monster-tasters', {
     "pairFeed": "喂兩隻嚐嚐"
   },
   "ru": {
+    "batch": "Весь поднос",
+    "single": "По одному",
+    "pack": "Заполни поднос",
+    "batchRule": "Выбери все сладости до пробы. У каждого вкуса должна быть своя комбинация реакций.",
+    "samePair": "Эти два вкуса одинаково реагируют на все угощения. Замени одно.",
     "title": "Монстры-дегустаторы",
     "book": "Книга вкусов",
     "restart": "Заново",
@@ -897,6 +962,11 @@ BooplandI18n.register('monster-tasters', {
     "pairFeed": "Угостить обоих"
   },
   "it": {
+    "batch": "Vassoio",
+    "single": "Uno per volta",
+    "pack": "Riempi il vassoio",
+    "batchRule": "Scegli tutti i dolci prima dell’assaggio. Ogni gusto deve dare una sequenza di reazioni diversa.",
+    "samePair": "Questi due gusti reagiscono allo stesso modo a tutti i dolci. Cambiane uno.",
     "title": "Mostri golosi",
     "book": "Libro dei gusti",
     "restart": "Riavvia",

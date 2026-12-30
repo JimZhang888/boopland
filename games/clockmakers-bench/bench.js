@@ -36,13 +36,19 @@
   const last=Number.isInteger(draft?.last) && draft.last>=0 && (draft.last<N || (draft.last===N && pool[N].date===draft.date))?draft.last:0;
   let index=last, selected=1, turns=0, mode='ready', frame=0, stepTarget=null, previous=null, dialogMode='';
   let analysis, moving=[], needles=[], layout, speed=1, clue=0, par=0;
-  const job = () => jobs[index], order = () => pool[index];
+  let shift=null;
+  const job = () => shift?shift.work[shift.side]:jobs[index];
+  const order = () => shift?shift.plans[shift.side]:pool[index];
+  const changes = () => shift?.work[1]?ClockBench.differences(shift.work[0].parts,shift.work[1].parts):[];
+  const paired = () => shift && shift.work.every(w=>w?.tested) && changes().length<=shift.limit;
+  const sideName = i => 'αβ'[i]+(shift.work[i]?.tested?'✓':'');
   const activeNode = () => order().nodes[selected];
   const meshes = () => inspect(order(), job().parts);
   const extra=()=>Object.keys(order().targets||{})[0];
   const goal=id=>order().targets?.[id];
   const secondary=()=>order().nodes.findIndex(n=>n.id===extra());
   function save(success=false){
+    if(shift)return;
     if(pool[N].date!==today()){
       if(index!==N)checkDate();
       else if(read(draftKey)?.date===today())return;
@@ -53,7 +59,7 @@
       storage=true;
     } catch { storage=false }
   }
-  const note=()=>index<6?t('note'+(index+1)):extra()?t(goal(extra())?'twin':'brake',{id:extra()}):t(index<12?'layers':'branch');
+  const note=()=>shift?t('shiftRule'):index<6?t('note'+(index+1)):extra()?t(goal(extra())?'twin':'brake',{id:extra()}):t(index<12?'layers':'branch');
   const title=i=>i===N?t('daily'):t('name'+(i+1));
   const partLabel=p=>!p.length?'–':p.length===1?String(p[0]):p[0]?p.join('/'):'↑'+p[1];
   const partName=p=>!p.length?t('empty'):p.length===1?t('teeth',{n:p[0]}):p[0]?t('pair',{a:p[0],b:p[1]}):t('upperTeeth',{n:p[1]});
@@ -202,6 +208,7 @@
       if(n.fixed)return;
       const b=document.createElement('button');
       b.textContent=n.id; b.dataset.shaft=i;
+      if(shift && changes().includes(i)) b.classList.add('shifted');
       b.title=t('select',{id:n.id})+' · '+partName(job().parts[i]);
       b.setAttribute('aria-label',b.title);
       b.setAttribute('aria-pressed',String(i===selected));
@@ -217,6 +224,12 @@
       b.setAttribute('aria-label',b.title);
       b.setAttribute('aria-pressed',String(same(job().parts[selected],part)));
       b.dataset.part=i; $('parts').append(b);
+    }
+    $('remove').classList.remove('peer-part');
+    if(shift && changes().includes(selected)){
+      const peer=shift.work[1-shift.side].parts[selected];
+      const i=activeNode().choices.findIndex(p=>same(p,peer));
+      (i<0?$('remove'):$('parts').children[i]).classList.add('peer-part');
     }
     $('undo').disabled=!job().history.length;
     $('trayHint').textContent='Σ '+spans(selected).join('   ');
@@ -240,7 +253,8 @@
     document.body.dataset.mode=mode;
     document.body.dataset.mood=analysis.clash || warn?'oops':success?'happy':mode==='running'?'watch':'idle';
     $('quality-hint').textContent=t('clue')+(clue?' '+clue+'/3':'');
-    $('quality-hint').disabled=success;
+    $('quality-hint').disabled=success&&!shift;
+    if(shift)$('quality-hint').textContent='⇄ '+sideName(1-shift.side);
     $('crank').querySelector('span').textContent=arrow(order().inputTurns)+' ¼';
     const prior=job().star?'★ ':job().solution?'✓ ':'';
     $('steps').textContent=prior+t('steps',{n:job().moves,par})+(job().helped?' · ?':'');
@@ -266,17 +280,35 @@
         }
       }
     }
+    if(shift) {
+      $('orderName').textContent=t('shift')+' '+sideName(shift.side);
+      const count=changes().length;
+      const both=shift.work.every(w=>w?.tested);
+      $('steps').textContent='⇄ '+count+' / '+shift.limit;
+      $('steps').title=t('shiftRule');
+      $('steps').classList.toggle('over',count>shift.limit);
+      detail='';
+      if(success) {
+        $('readout').className=paired()?'good':both?'warn':'';
+        caption=paired()?'α✓ β✓ · '+t('fixed'):both?t('overLimit'):'✓ '+sideName(shift.side)[0]+' → ⇄ '+sideName(1-shift.side);
+      }
+    } else $('steps').classList.remove('over');
     $('status').textContent=caption;
     $('detail').textContent=storage?detail:t('unsaved');
     $('run').querySelector('span').textContent=t(mode==='running'?'pause':mode==='paused'?'resume':tested?'again':'test');
     $('run').querySelector('use').setAttribute('href',mode==='running'?'#i-pause':'#i-play');
     $('next').hidden=!success; $('run').classList.toggle('secondary',success);
     $('next').querySelector('span').textContent=t(index>=N-1?'view':'next');
+    if(shift) {
+      $('next').hidden=!paired();
+      $('run').classList.toggle('secondary',!!paired());
+      $('next').querySelector('span').textContent=t(shift.id+1===ClockBench.shifts.length?'view':'next');
+    }
     $('completed').textContent=t('count',{n:done});
     $('completed').dataset.short=done+'/'+N;
     $('orders').title=t('choose')+' · '+t('count',{n:done});
     $('orders').setAttribute('aria-label',$('orders').title);
-    $('daily').setAttribute('aria-pressed',String(index===N));
+    $('daily').setAttribute('aria-pressed',String(!shift && index===N));
     $('daily').classList.toggle('delivered',!!jobs[N].solution);
     $('speed').setAttribute('aria-label',t('speed')+' '+speed+'×');
     $('reading').dataset.tested=String(tested);
@@ -289,7 +321,9 @@
   }
   function render() {
     $('serial').textContent=index===N?order().date:'№ '+two(index+1)+' / '+N;
-    $('orderName').textContent=title(index); $('brief').textContent=note();
+    if(shift)$('serial').textContent='⇄ '+two(shift.id+1)+' / '+ClockBench.shifts.length;
+    $('orderName').textContent=shift?t('shift')+' '+sideName(shift.side):title(index);
+    $('brief').textContent=note();
     setGoal($('driveGoal'),order().inputTurns);setGoal($('handGoal'),order().handTurns);
     $('driveDir').textContent=direction(order().inputTurns);$('handDir').textContent=direction(order().handTurns);
     $('extra').hidden=!extra();
@@ -312,8 +346,27 @@
   function loadOrder(i) {
     stopFrame();
     if(i===N)checkDate();
-    index=i; selected=order().nodes.findIndex(n=>!n.fixed);
-    clue=0;analysis=meshes();layout=fitLayout();par=nearest(order(),initial(order())).changed.length;
+    shift=null;index=i;
+    showOrder();
+  }
+  function startShift(id){
+    stopFrame();
+    const task=ClockBench.shifts[id];
+    shift={...task,id,side:0,work:[fresh(task.plans[0]),null]};
+    showOrder();
+  }
+  function swapShift(){
+    stopFrame();
+    if(!shift.work[1]){
+      shift.work[1]={...fresh(shift.plans[1]),parts:job().parts.map(p=>p.slice())};
+    }
+    const focus=selected;
+    shift.side=1-shift.side;
+    showOrder(focus);
+  }
+  function showOrder(focus) {
+    selected=focus??order().nodes.findIndex(n=>!n.fixed);
+    clue=0;analysis=meshes();layout=fitLayout();par=shift?shift.limit:nearest(order(),initial(order())).changed.length;
     mode=job().tested && analysis.result==='ok'?'finished':'ready';
     turns=mode==='finished'?order().inputTurns:0;
     save();render();
@@ -341,7 +394,9 @@
   function finish() {
     stopFrame();mode='finished';
     if(analysis.result==='ok') {
-      job().tested=true;job().solution=job().parts.slice();
+      job().tested=true;
+      if(shift){renderStatus();return;}
+      job().solution=job().parts.slice();
       if(job().moves===par && !job().helped)job().star=true;
       save(true);
     }
@@ -386,11 +441,30 @@
     function line(tag,value){
       const p=document.createElement(tag);p.textContent=value;body.append(p);return p;
     }
-    if(dialogMode==='help'){
-      line('h3',title(index));line('p',note());
-      for(const key of ['guide','crank','rule2','meshRule','rateRule','testRule','rule3'])line('p',t(key));
+    if(dialogMode==='shift'){
+      line('p',t('shiftGuide'));
+      ClockBench.shifts.forEach(({number,limit},i)=>{
+        const b=line('button',two(i+1)+' · '+title(number-1));
+        b.className='order-link';
+        b.dataset.shift=i;
+        const detail=document.createElement('i');
+        detail.textContent='⇄ '+limit;
+        b.append(detail);
+        b.setAttribute('aria-current',String(shift?.id===i));
+      });
+    } else if(dialogMode==='help'){
+      line('h3',shift?t('shift'):title(index));line('p',shift?t('shiftGuide'):note());
+      for(const key of ['guide','crank','rule2','meshRule','rateRule','testRule',shift?'shiftRule':'rule3'])line('p',t(key));
     } else if(dialogMode==='lens'){
-      line('h3',title(index));line('b',t(mode==='finished'?'observed':'predict')+' / '+t('goal'));
+      if(shift){
+        line('h3',t('shift')+' · '+$('steps').textContent);
+        shift.plans.forEach((p,i)=>{
+          const target=extra()?'   '+extra()+' '+signed(asFraction(p.targets[extra()])):'';
+          line('div',sideName(i)+' · H '+signed(asFraction(p.handTurns))+target);
+        });
+        for(const i of changes())line('div',order().nodes[i].id+' · '+shift.work.map(j=>partLabel(j.parts[i])).join(' ⇄ '));
+      }
+      line('h3',title(shift?shift.number-1:index));line('b',t(mode==='finished'?'observed':'predict')+' / '+t('goal'));
       order().nodes.forEach((n,i)=>{
         const target=n.id==='H'?order().handTurns:goal(n.id);
         const row=line('div',n.id+'   '+partName(job().parts[i]));
@@ -408,10 +482,12 @@
       order().nodes.forEach((n,i)=>{if(!n.fixed)line('div',n.id+'   '+spans(i).join('   '))});
       line('p',t('rule2'));line('p',t('rateRule'));
     } else {
+      const shifts=line('button','⇄ '+t('shift')+' · '+ClockBench.shifts.length+' ›');
+      shifts.className='order-link';shifts.id='shift-list';
       for(const i of [N,...orders.keys()]){
         if(i%6===0 && i<N)line('h3',t('chapter'+(i/6)));
         const b=document.createElement('button');b.className='order-link';b.dataset.order=i;
-        b.setAttribute('aria-current',String(i===index));
+        b.setAttribute('aria-current',String(!shift&&i===index));
         const num=document.createElement('small');num.textContent=i===N?today().slice(5):two(i+1);
         const mark=document.createElement('i');mark.textContent=jobs[i].star?'★':jobs[i].solution?'✓':jobs[i].moves?'◌':'';
         b.append(num,title(i),mark);
@@ -427,6 +503,7 @@
     fillDialog();$('sheet').showModal();$('dialogBody').scrollTop=0;
   }
   const hintButton=GameQuality.button('quality-hint','hint',()=>{
+    if(shift){swapShift();return;}
     pause();
     const move=ClockBench.hint(order(),job().parts);
     clue=move?Math.min(3,clue+1):1;
@@ -441,6 +518,7 @@
     selected=edit.selected;install(edit.part,true);
   };
   $('reset').onclick=()=>{
+    if(shift){stopFrame();shift.work[shift.side]=fresh(order());showOrder();return;}
     const {solution,star}=job();jobs[index]={...fresh(order()),solution,star};
     loadOrder(index);
   };
@@ -455,10 +533,21 @@
   $('parts').addEventListener('click',e=>{const b=e.target.closest('[data-part]');if(b)install(activeNode().choices[+b.dataset.part]);});
   $('shafts').addEventListener('click',e=>{const b=e.target.closest('[data-shaft]');if(b)selectShaft(+b.dataset.shaft);});
   $('remove').addEventListener('click',()=>install([])); $('run').addEventListener('click',toggleRun);
-  $('next').addEventListener('click',()=>{if(index>=N-1)openDialog('orders');else loadOrder(index+1);});
+  $('next').addEventListener('click',()=>{
+    if(shift){
+      if(shift.id+1<ClockBench.shifts.length)startShift(shift.id+1);else openDialog('shift');
+      return;
+    }
+    if(index>=N-1)openDialog('orders');else loadOrder(index+1);});
   $('orders').addEventListener('click',()=>openDialog('orders')); $('help').addEventListener('click',()=>openDialog('help'));
   $('close').addEventListener('click',()=>$('sheet').close());
-  $('dialogBody').addEventListener('click',e=>{const b=e.target.closest('[data-order]');if(b){$('sheet').close();loadOrder(+b.dataset.order);}});
+  $('dialogBody').addEventListener('click',e=>{
+    if(e.target.closest('#shift-list')){
+      dialogMode='shift';fillDialog();$('sheet').scrollTop=0;return;
+    }
+    const target=e.target.closest('[data-shift]');
+    if(target){$('sheet').close();startShift(+target.dataset.shift);return;}
+    const b=e.target.closest('[data-order]');if(b){$('sheet').close();loadOrder(+b.dataset.order);}});
   $('sheet').addEventListener('click',e=>{
     if(e.target!==$('sheet'))return;
     const r=$('sheet').getBoundingClientRect();

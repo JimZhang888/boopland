@@ -1,5 +1,9 @@
 BooplandI18n.register('lying-chair', {
   'zh-CN': {
+    evidence: "最少证词",
+    fewest: "⇄ 选两把椅子换座。再点 ? 行的 {n} 把椅子，让每张纸条的勾叉都不同。",
+    difference: "能分成 {n} / {m} 组",
+    selectPair: "选这两把",
     title: '哪把椅子在撒谎',
     goal: '只换一次座，让每种猜想都得到不同的回答，找出栗子和说反话的椅子。',
     help: '玩法',
@@ -70,6 +74,10 @@ BooplandI18n.register('lying-chair', {
     reopen: '再审',
   },
   en: {
+    evidence: "Fewest witnesses",
+    fewest: "Pick two seats in ⇄, then {n} in ? so every row gives different answers.",
+    difference: "{n} / {m} patterns",
+    selectPair: "Select pair",
     title: 'The Lying Chair',
     goal: 'Swap two animals so each theory gives a different answer. Find the chestnut and the lying chair.',
     help: 'How to play',
@@ -144,6 +152,10 @@ BooplandI18n.register('lying-chair', {
     reopen: 'Reopen',
   },
   ja: {
+    evidence: "最少の証言",
+    fewest: "⇄で席を2つ選び、? で{n}席の答えを聞いて全行を見分けよう。",
+    difference: "{n} / {m} 通り",
+    selectPair: "この席を選ぶ",
     title: 'うそつきの椅子はどれ？',
     goal: '席替えは一度だけ。どの仮説でも答えが違うように動物を入れ替え、栗とうそつきの椅子を見つけよう。',
     help: '遊び方',
@@ -214,6 +226,10 @@ BooplandI18n.register('lying-chair', {
     reopen: '再調査',
   },
   ko: {
+    evidence: "최소 증언",
+    fewest: "⇄에서 두 자리를 바꾸고 ?에서 {n}개를 골라 모든 줄을 구분하세요.",
+    difference: "{n} / {m} 유형",
+    selectPair: "이 두 자리",
     title: '거짓말하는 의자',
     goal: '누구를 바꾸면 모든 가설의 대답이 달라질까요? 한 번의 자리 바꾸기로 밤과 거짓말하는 의자를 찾아요.',
     help: '게임 방법',
@@ -285,6 +301,10 @@ BooplandI18n.register('lying-chair', {
     reopen: '재조사',
   },
   fr: {
+    evidence: "Témoins clés",
+    fewest: "Échangez deux places en ⇄ puis choisissez {n} sièges en ? pour distinguer toutes les lignes.",
+    difference: "{n} / {m} groupes",
+    selectPair: "Choisir",
     title: 'La chaise qui ment',
     goal: 'Échange deux animaux pour obtenir une réponse différente par hypothèse. Retrouve la châtaigne et la chaise qui ment.',
     help: 'Comment jouer',
@@ -359,6 +379,10 @@ BooplandI18n.register('lying-chair', {
     reopen: 'Rouvrir',
   },
   de: {
+    evidence: "So wenig Zeugen wie möglich",
+    fewest: "Wähle in ⇄ zwei Plätze zum Tauschen und in ? dann {n} Plätze, um alle Zeilen zu unterscheiden.",
+    difference: "{n} / {m} Muster",
+    selectPair: "Übernehmen",
     title: 'Welcher Stuhl lügt?',
     goal: 'Tausche zwei Tiere, damit jede Vermutung andere Antworten ergibt. Finde die Kastanie und den Lügenstuhl.',
     help: 'Spielregeln',
@@ -433,6 +457,10 @@ BooplandI18n.register('lying-chair', {
     reopen: 'Neu lösen',
   },
   es: {
+    evidence: "Testigos clave",
+    fewest: "Elige dos asientos en ⇄ y luego {n} en ? para distinguir todas las filas.",
+    difference: "{n} / {m} grupos",
+    selectPair: "Elegir par",
     title: '¿Qué silla miente?',
     goal: 'Intercambia dos animales para que cada hipótesis dé respuestas distintas. Encuentra la castaña y la silla que miente.',
     help: 'Cómo jugar',
@@ -507,6 +535,10 @@ BooplandI18n.register('lying-chair', {
     reopen: 'Reabrir',
   },
   'pt-BR': {
+    evidence: "Testemunhas-chave",
+    fewest: "Escolha dois lugares em ⇄ e depois {n} em ? para distinguir todas as linhas.",
+    difference: "{n} / {m} grupos",
+    selectPair: "Escolher",
     title: 'Qual cadeira mente?',
     goal: 'Troque dois bichos de lugar para que as respostas distingam cada hipótese. Ache a castanha e a cadeira mentirosa.',
     help: 'Como jogar',
@@ -580,6 +612,10 @@ BooplandI18n.register('lying-chair', {
     reopen: 'Reabrir',
   },
   "vi": {
+    evidence: "Ít lời khai nhất",
+    fewest: "Chọn hai ghế ở ⇄ để đổi, rồi chọn {n} ghế ở ? sao cho các hàng đều khác nhau.",
+    difference: "{n} / {m} nhóm",
+    selectPair: "Chọn cặp",
     "title": "Ghế nào nói dối?",
     "goal": "Đổi chỗ một lần để mỗi giả thuyết cho một dãy trả lời khác nhau. Tìm hộp có hạt dẻ và ghế nói dối.",
     "help": "Cách chơi",
@@ -650,6 +686,10 @@ BooplandI18n.register('lying-chair', {
     "reopen": "Xét lại"
   },
   "tr": {
+    evidence: "En az tanık",
+    fewest: "⇄ ile iki koltuğu değiştir, sonra ? satırından {n} koltuk seçip tüm satırları ayırt et.",
+    difference: "{n} / {m} grup",
+    selectPair: "İkiliyi seç",
     "title": "Hangi sandalye yalan söylüyor?",
     "goal": "Tek yer değişimiyle her olasılık için farklı cevaplar al. Kestaneyi ve yalan söyleten sandalyeyi bul.",
     "help": "Nasıl oynanır",
@@ -720,6 +760,10 @@ BooplandI18n.register('lying-chair', {
     "reopen": "Yeniden aç"
   },
   "id": {
+    evidence: "Saksi tersedikit",
+    fewest: "Pilih dua kursi di ⇄, lalu {n} di ? agar jawaban setiap baris berbeda.",
+    difference: "{n} / {m} pola",
+    selectPair: "Pilih kursi",
     "title": "Kursi Mana yang Berbohong?",
     "goal": "Tukar tempat sekali agar setiap dugaan memberi deretan jawaban berbeda. Temukan kastanye dan kursi pembohong.",
     "help": "Cara bermain",
@@ -790,6 +834,10 @@ BooplandI18n.register('lying-chair', {
     "reopen": "Buka lagi"
   },
   "zh-TW": {
+    evidence: "最少證詞",
+    fewest: "⇄ 選兩把椅子換座。再點 ? 列的 {n} 把椅子，讓每張紙條的勾叉都不同。",
+    difference: "能分成 {n} / {m} 組",
+    selectPair: "選這兩把",
     "title": "哪把椅子在撒謊",
     "goal": "只換一次座，讓每種猜想都得到不同的回答，找出栗子和說反話的椅子。",
     "help": "玩法",
@@ -860,6 +908,10 @@ BooplandI18n.register('lying-chair', {
     "reopen": "再審"
   },
   "ru": {
+    evidence: "Минимум свидетелей",
+    fewest: "Выберите два места в ⇄ для обмена и ещё {n} в строке ?, чтобы различить все ряды.",
+    difference: "Группы {n} / {m}",
+    selectPair: "Выбрать",
     "title": "Какой стул врёт?",
     "goal": "Одна перестановка должна дать разные ответы для всех версий. Найдите каштан и стул, на котором лгут.",
     "help": "Как играть",
@@ -930,6 +982,10 @@ BooplandI18n.register('lying-chair', {
     "reopen": "Новое дело"
   },
   "it": {
+    evidence: "Testimoni essenziali",
+    fewest: "Scambia due posti in ⇄, poi scegline {n} in ? per distinguere tutte le righe.",
+    difference: "{n} / {m} gruppi",
+    selectPair: "Scegli",
     "title": "Quale sedia mente?",
     "goal": "Un solo scambio deve dare risposte diverse per ogni ipotesi. Trova la castagna e la sedia bugiarda.",
     "help": "Come si gioca",

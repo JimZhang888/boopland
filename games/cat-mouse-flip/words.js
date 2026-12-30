@@ -1,6 +1,9 @@
 // Columns follow BooplandI18n.languages.
 (() => {
   const messages = {
+    classic:"经典|Classic|通常|기본|Classique|Klassisch|Clásico|Clássico|Cổ điển|Klasik|Klasik|經典|Обычная|Classica",
+    paws:"爪印棋|Pawprints|足あと|발자국|Empreintes|Pfoten|Huellas|Pegadas|Dấu chân|Patiler|Jejak|爪印棋|Следы|Impronte",
+    pawRule:"踩到爪印不翻面，其余格照常翻面|Flip unless you land on a paw|足あとだけ裏返らない|발자국 칸에서만 뒤집지 않아요|On se retourne sauf sur une patte|Nur auf Pfoten bleibt das Tier gleich|Gira salvo al pisar una huella|Vire, exceto nas pegadas|Chỉ ô dấu chân không lật quân|Yalnız patide taş dönmez|Bidak berbalik kecuali di jejak|踩到爪印不翻面，其餘格照常翻面|На следах фишки не меняются|La pedina si gira salvo sulle impronte",
     title: '猫鼠翻翻棋|Cat & Mouse Flip|ねことねずみ将棋|고양이와 쥐 뒤집기|Chat et souris|Katz und Maus|Gato y ratón|Gato e rato|Cờ lật mèo chuột|Kedi fare oyunu|Kucing & Tikus|貓鼠翻翻棋|Кошки-мышки|Gatto e topo',
     help: '玩法说明|How to play|遊び方|게임 방법|Règles|Spielregeln|Cómo jugar|Como jogar|Cách chơi|Nasıl oynanır|Cara bermain|玩法說明|Как играть|Come si gioca',
     mode: '游戏模式|Mode|モード|모드|Mode|Modus|Modo|Modo|Chế độ|Oyun modu|Mode permainan|遊戲模式|Режим|Modalità',

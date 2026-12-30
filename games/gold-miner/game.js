@@ -84,9 +84,9 @@
     if (h.cargo) {
       const value = number(h.cargo.value + (game.paired ? 300 : 0));
       if (game.classic) return t('hauling',{ ore:t(h.cargo.kind), value });
-      return t(h.cargo.kind) + ' +' + value + '  ·  ' + t(h.boost ? (h.boost > 0 ? 'lift' : 'offbeat') : 'zone');
+      return t(h.cargo.kind) + ' +' + value + '  ·  ' + t(game.last.slip ? 'slip' : h.boost ? (h.boost > 0 ? 'lift' : 'offbeat') : 'zone');
     }
-    if (h.mode === 'extend') return t('extending');
+    if (h.mode === 'extend') return t(game.last.slip ? 'slip' : 'extending');
     if (recent && performance.now() < recentUntil) {
       if (recent.type === 'blast') return t('blasted');
       return t('collected',{ ore:t(recent.kind), value:number(recent.value) }) +
@@ -198,10 +198,10 @@
     $('progress-fill').style.width = Math.min(100,game.score/game.target*100)+'%';
     $('progress').setAttribute('aria-valuenow',Math.min(game.score,game.target)); $('progress').setAttribute('aria-valuemax',game.target);
     $('time').parentElement.parentElement.classList.toggle('urgent',!game.practice && game.remaining <= 10);
-    $('fire').disabled = game.phase !== 'playing' || game.paused || (game.hook.mode !== 'swing' && !game.canBoost);
+    $('fire').disabled = game.phase !== 'playing' || game.paused || (game.hook.mode !== 'swing' && !game.canBoost && !game.canSlip);
     $('bomb').disabled = !game.canBomb;
     $('meter').hidden = !game.canBoost;
-    setText('fire-text',t(game.canBoost ? 'boost' : game.hook.cargo && game.hook.boost ? (game.hook.boost === 1 ? 'lift' : 'offbeat') : 'fire'));
+    setText('fire-text',t(game.canSlip || game.hook.mode!=='swing' && game.last?.slip ? 'slip' : game.canBoost ? 'boost' : game.hook.cargo && game.hook.boost ? (game.hook.boost === 1 ? 'lift' : 'offbeat') : 'fire'));
     $('pause').disabled = game.phase !== 'playing'; $('pause').setAttribute('aria-pressed', String(game.paused)); $('pause').setAttribute('aria-label', t(game.paused ? 'resume' : 'pause'));
     $('pause-mark').setAttribute('d', game.paused ? 'm8 5 10 7-10 7Z' : 'M8 5v14M16 5v14');
     $('sound').setAttribute('aria-pressed', String(sound)); $('sound').setAttribute('aria-label', t(sound ? 'soundOff' : 'soundOn'));
@@ -293,7 +293,7 @@
         const row = el('button'); row.append(el('small',pad(i+1)),kind ? entry(kind) : el('span','—'));
         const info = el('div',kind ? t(kind) : t('miss'));
         info.append(el('small',Math.round(s.angle*180/Math.PI)+'°  ·  '+ (s.duration ?? game.elapsed-s.at).toFixed(1)+'s' +
-          (s.drop ? ' · '+t('bomb') : s.boost ? ' · '+t(s.boost>0?'lift':'offbeat') : '')));
+          (s.slip ? ' · '+t('slip') : '') + (s.drop ? ' · '+t('bomb') : s.boost ? ' · '+t(s.boost>0?'lift':'offbeat') : '')));
         row.append(info,el('b','+'+s.value+(s.bonus?' ◆':kind==='amber'&&s.value&&!game.practice?'  +4s':'')));
         log.append(row);
       }
@@ -323,7 +323,7 @@
   function fire() {
     if (logPage()) return;
     soundReady();
-    if (game.canBoost) game.boost(); else if (!game.fire()) return;
+    if (game.canBoost) game.boost(); else if (game.canSlip) game.slip(); else if (!game.fire()) return;
     events(); update(); scene.draw(game);
   }
   function blast() { if (logPage()) return; soundReady(); if (game.bomb()) { events(); update(); scene.draw(game); } }

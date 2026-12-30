@@ -9,8 +9,8 @@
   const marks = ['↑','→','↓','←'];
   const reduce = matchMedia('(prefers-reduced-motion:reduce)');
   const unsavedBooks=new Set();
-  function book(levels,id) {
-    // The classic and homecoming books use separate keys and action histories.
+  function book(levels,id,tracksSelection=false) {
+    // The original save has no active flag. Only the two extra books need one.
     const storage = window.BooplandFeed?.storage ?? window.BooplandProgress({
       scores: {best:'min'}, levels:['trails']
     });
@@ -23,16 +23,17 @@
       return Number.isInteger(n) && n>=par && n<=ink+8 ? n : 0;
     });
     const trails=levels.map((_,i)=>/^[0-3]{1,24}$/.test(String(saved?.trails?.[i])) ? String(saved.trails[i]) : '');
-    return {id,levels,lvl,best,trails,storage,active:saved?.active===true};
+    return {id,levels,lvl,best,trails,storage,tracksSelection,active:tracksSelection && saved?.active===true};
   }
-  const classic=book(InkLevels,key), voyages=book(InkVoyages,key+'-shell');
+  const classic=book(InkLevels,key), voyages=book(InkVoyages,key+'-shell',true);
+  const currents=book(InkCurrents,key+'-flow',true);
   classic.lvl=window.BooplandFeed?.pick(InkLevels.length) ?? classic.lvl;
-  let active=voyages.active && !window.BooplandFeed ? voyages : classic, shelf=active, lvl=active.lvl;
+  let active=window.BooplandFeed ? classic : currents.active ? currents : voyages.active ? voyages : classic, shelf=active, lvl=active.lvl;
   let map, states, s, path, menu = '', previousMenu = '', chapter = 0;
   let anim, frameId, press, hover, hint, warning = 0, ready = false, padUsed = false;
   const inkLeft = () => count(s.b);
   const result = () => InkLogic.result(map,s);
-  const titleFor = (book,i) => t(book===voyages?'voyage':'level',{n:i+1});
+  const titleFor = (book,i) => t(book===currents?'current':book===voyages?'voyage':'level',{n:i+1});
   const wonCount = book => book.best.filter(Boolean).length;
   const badgeCount = book => book.best.filter((n,i)=>n===book.levels[i][1]).length;
   const routes=new WeakMap();
@@ -49,7 +50,7 @@
   function save(book) {
     const {lvl,best,trails}=book;
     const data={lvl,best,trails};
-    if(book===voyages)data.active=book===active;
+    if(book.tracksSelection)data.active=book===active;
     try { book.storage.setItem(book.id, JSON.stringify(data)); unsavedBooks.delete(book.id); }
     catch { unsavedBooks.add(book.id); }
   }
@@ -59,9 +60,9 @@
   }
   function load(i,restart=false,book=active) {
     clearAim();
-    const switched=book!==active;
+    const previous=active;
     active=book;
-    if(switched && active===classic)save(voyages);
+    if(previous!==active && previous!==classic)save(previous);
     lvl = active.lvl = i; map = board(active.levels[lvl]);
     s = map.initial; path = ''; states = [s];
     if (!restart) {
@@ -135,10 +136,12 @@
     if (anim) {
       if (anim.eat) { icon='fruit'; note=t('refill'); style='good'; }
       else note=t(anim.hit>=0?'hit':'empty');
+      if(anim.landing!==anim.next.p)note+=' · '+marks[map.flow[anim.landing]]+' +1';
     } else if (forecast) {
-      const {next,hit,eat,crossed}=forecast, steps=distance(next.p,s.p);
+      const {next,hit,eat,crossed,landing}=forecast, steps=distance(landing,s.p);
       const outcome=InkLogic.result(map,next);
       note=marks[d]+' '+t(hit<0?'empty':'hit')+' · '+(steps?t('slide',{n:steps}):t('stay'));
+      if(landing!==next.p)note+=' · '+marks[map.flow[landing]]+' +1';
       if (active===voyages && !next.b) {
         note+=' · '+t(outcome==='win'?'land':'off');
         style=outcome==='win'?'good':'bad';
@@ -150,6 +153,8 @@
       if (outcome==='lost' || (!steps && hit<0))style='bad';
     } else if (warning) {
       note=t('stuck',{n:warning});style='bad';
+    } else if (active===currents){
+      note=t('flowRule')+' · ★ '+map.par;
     } else if (active===voyages) {
       note=t('dockRule');icon='shell';
     } else if (guide()!=null) {
@@ -172,7 +177,8 @@
       [t('bubbles')+' '+map.bubbles.filter(i=>s.b & map.bubbleAt[i]).map(xy).join(' / '),
        t('fruit')+' '+map.fruit.filter(i=>s.f & map.fruitAt[i]).map(xy).join(' / '),
        t('rocks')+' '+map.walls.map(xy).join(' / ')].join(' · ')+
-      (active===voyages?' · '+t('shell')+' '+xy(map.dock):''));
+      (active===currents?' · '+t('stream')+' '+map.flow.map((d,i)=>d>=0?xy(i)+marks[d]:'').filter(Boolean).join(' / '):
+         active===voyages?' · '+t('shell')+' '+xy(map.dock):''));
     draw(performance.now());
   }
 
@@ -235,22 +241,27 @@
   }
   const DX=[0,1,0,-1], DY=[-1,0,1,0];
   function preview(d) {
-    const {next,hit,end,eat,crossed}=move(map,s,d);
+    const {next,hit,end,eat,crossed,landing}=move(map,s,d);
     const x=X(s.p),y=Y(s.p),dx=DX[d],dy=DY[d],a=X(next.p),b=Y(next.p);
     const dist = distance(s.p,end)+(hit<0?.47:-.31);
     const red='#cc5945', green='#237c62';
     if(hit>=0) dot(X(hit),Y(hit),.406,null,red,.035);
-    if(next.p!==s.p) {
+    if(landing!==s.p) {
+      const landingX=X(landing),landingY=Y(landing);
+      if(landing!==next.p){
+        const flow=map.flow[landing],vx=DX[flow],vy=DY[flow];
+        stroke(landingX+vy*.24,landingY-vx*.24,a-vx*.3+vy*.24,b-vy*.3-vx*.24,.07,'#176e98',[.11,.06]);
+      }
       rounded(ctx,a-.45,b-.45,.90,.90,.2,'#8de7ab26',green,.038);
       if(crossed>=0) {
         // Leave the crossed fruit intact. Only the framed landing cell counts.
         const u=X(crossed),v=Y(crossed);
         stroke(x,y,u+dx*.31,v+dy*.31,.061,green,[.09,.075]);
-        stroke(u-dx*.31,v-dy*.31,a+dx*.32,b+dy*.32,.061,green,[.09,.075]);
+        stroke(u-dx*.31,v-dy*.31,landingX+dx*.32,landingY+dy*.32,.061,green,[.09,.075]);
         const signX=u+dy*.31,signY=v-dx*.31;
         dot(signX,signY,.14,'#fff6e9','#b5623a',.027);
         stroke(signX-.072,signY,signX+.072,signY,.043,'#a45235');
-      } else stroke(x,y,a+dx*.32,b+dy*.32,.066,green,[.096,.105]);
+      } else stroke(x,y,landingX+dx*.32,landingY+dy*.32,.066,green,[.096,.105]);
       if (!eat && next.p!==map.dock) dot(a,b,.108,'#e3fae5',green,.044);
     } else {
       rounded(ctx,x-.466,y-.465,.932,.93,.2,null,hit>=0?green:'#bd623b',.041);
@@ -289,6 +300,17 @@
       g.setLineDash([]);
       g.drawImage($('shell'),x-.394,y-.392,.788,.788);
     }
+    map.flow.forEach((dir,i)=>{
+      if(dir<0)return;
+      const x=X(i),y=Y(i);
+      g.save();g.translate(x,y);g.rotate(dir*Math.PI/2);
+      dot(0,0,.39,'#caece9','#589cb2',.023);
+      for(const v of [-.08,.15]){
+        stroke(-.21,v+.08,0,v-.09,.069,'#226c91');
+        stroke(0,v-.09,.21,v+.08,.069,'#226c91');
+      }
+      g.restore();
+    });
     for(const i of map.walls) stamp(9,X(i),Y(i),.98,i%2?1:-1);
     for(const i of map.bubbles) {
       const popping=i===a?.hit;
@@ -306,7 +328,13 @@
     if(a && !reduce.matches){
       const from=a.from.p,dx=DX[a.dir],dy=DY[a.dir],u=X(from),v=Y(from);
       const back=Math.min(1,Math.max(0,(f-.07)/.83)),slide=1-(1-back)**2;
-      x=u+(x-u)*slide;y=v+(y-v)*slide;
+      if(a.landing!==s.p){
+        const first=Math.min(1,back/.6),last=Math.max(0,(back-.6)/.4);
+        const m=X(a.landing),n=Y(a.landing);
+        x=u+(m-u)*first+(x-m)*last;y=v+(n-v)*first+(y-n)*last;
+      }else{
+        x=u+(x-u)*slide;y=v+(y-v)*slide;
+      }
       const to=distance(from,a.end)+(a.hit<0?.44:0);
       for(let i=0;i<10;i++){
         const p=(f-i*.023)/.405;
@@ -361,7 +389,7 @@
     let html='', focus='resume';
     const again=button('again','restart');
     const total=active.levels.length;
-    const swap='<button id="swap">'+(active===voyages?icon('map')+t('classic'):art('shell')+t('challenge'))+'</button>';
+    const swap='<button id="swap">'+(active!==classic?icon('map')+t('classic'):art('shell')+t('challenge'))+'</button>';
     const levels=button('levels','levels');
     if (kind==='pause'){
       const memo = window.BooplandFeed?.saveNote || t(unsavedBooks.size?'temporary':'saved');
@@ -375,24 +403,25 @@
       const ruleArt=['bubble','jet','fruit',active===voyages?'shell':'star'];
       html = close()+heading(t('help'))+'<div class="rules">'+
         ruleArt.map((artwork,i)=>'<p>'+art(artwork)+t(artwork==='shell'?'dockRule':'rule'+i)+'</p>').join('')+
-        '</div><p class="muted">'+t('keys')+'</p><p class="muted">'+t('pad')+'</p>'+
+        '<p>⇈ '+t('flowRule')+'</p></div><p class="muted">'+t('keys')+'</p><p class="muted">'+t('pad')+'</p>'+
         group(button('return','resume','primary'));
     } else if(kind==='levels'){
       const start=chapter*12, number=shelf.levels.length;
       const isVoyage=shelf===voyages;
       focus='stage'+(shelf.lvl>=start && shelf.lvl<start+12?shelf.lvl:start);
       html=close()+heading(t('levels'))+
-        '<div id="modes"><button id="classic" aria-pressed="'+(!isVoyage)+'">'+t('classic')+'</button>'+
-        '<button id="voyages" aria-pressed="'+isVoyage+'">'+art('shell')+t('challenge')+'</button></div>'+
+        '<div id="modes"><button id="classic" aria-pressed="'+(shelf===classic)+'">'+t('classic')+'</button>'+
+        '<button id="voyages" aria-pressed="'+isVoyage+'">'+art('shell')+t('challenge')+'</button>'+
+        '<button id="currents" aria-pressed="'+(shelf===currents)+'">⇈ '+t('stream')+'</button></div>'+
         '<div class="medals">'+t('solved',{n:wonCount(shelf),total:number})+' · '+art('star')+badgeCount(shelf)+' / '+number+'</div>'+
         '<div id="pages"><button id="prev" class="round" aria-label="'+t('prev')+'">'+icon('next')+
-        '</button><span>'+t((isVoyage?'bay':'chapter')+chapter)+'</span><button id="nextPage" class="round" aria-label="'+t('nextPage')+'">'+icon('next')+'</button></div><div id="grid">';
+        '</button><span>'+(shelf===currents?t('stream')+' '+(chapter+1):t((isVoyage?'bay':'chapter')+chapter))+'</span><button id="nextPage" class="round" aria-label="'+t('nextPage')+'">'+icon('next')+'</button></div><div id="grid">';
       for(let i=start;i<start+12;i++){
         const perfect=shelf.best[i]===shelf.levels[i][1];
         const label=titleFor(shelf,i)+(shelf.best[i]?' · '+t('record',{n:shelf.best[i]}):'');
         html+='<button id="stage'+i+'" class="'+(i===shelf.lvl?'current ':'')+(shelf.best[i]?'done':'')+'" aria-label="'+label+'" title="'+label+'">'+(i+1)+(perfect?art('star'):'')+'</button>';
       }
-      html+='</div><p class="muted">'+t(isVoyage?'dockRule':'starNote')+'</p>';
+      html+='</div><p class="muted">'+t(shelf===currents?'flowRule':isVoyage?'dockRule':'starNote')+'</p>';
     } else {
       const win=kind==='win', miss=kind==='miss', perfect=path.length===map.par, all=wonCount(active)===total;
       const shell=active===voyages;
@@ -453,12 +482,12 @@
     }
     switch(id) {
       case 'close':closeMenu();break;
-      case 'classic':case 'voyages':
-        shelf=id==='classic'?classic:voyages;
+      case 'classic':case 'voyages':case 'currents':
+        shelf=id==='currents'?currents:id==='classic'?classic:voyages;
         chapter=Math.floor(shelf.lvl/12);show('levels',true);
         break;
       case 'swap': {
-        const other=active===voyages?classic:voyages;
+        const other=active!==classic?classic:voyages;
         load(other.lvl,boardComplete(other.lvl,other),other);
         break;
       }

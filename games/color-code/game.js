@@ -9,6 +9,7 @@
   const digits = '123456';
   let data = {current:classic, games:{}, best:{}, first:{}, numbers:false};
   let game, spec, panelName, status, step, advice, reduction, highlighted = [], noSave = false;
+  let probe;
   let length = 4, repeats = true, showClues=false, stack = [];
   function rules(id) {
     if (id[0]==='p') return {...E.puzzle(+id.slice(1)), limit:2};
@@ -276,7 +277,7 @@
     const focus=Array.from(panel.querySelectorAll('button')).indexOf(document.activeElement);
     const top=panel.scrollTop;
     panel.replaceChildren();$('heading').textContent=t(panelName);
-    ({modes,notes,rules:help,review,pause,confirm})[panelName]();
+    ({modes,notes,rules:help,review,pause,confirm,compare})[panelName]();
     if(focus>=0) {
       const target=panel.querySelectorAll('button')[focus];
       (panelName==='review'&&target?.disabled ? panel.querySelector('button:enabled') : target)?.focus({preventScroll:true});
@@ -414,6 +415,52 @@
     });
     check.disabled=!list.length||game.draft.includes('0');
     line(hint,check);
+    if(!puzzle() && viable.length>1){
+      const tryBoth=button(t('compare')+' · A/B',()=>{probe=game.draft;open('compare');});
+      tryBoth.id='compare-probes';
+      tryBoth.disabled=game.draft.includes('0');
+      if(tryBoth.disabled)tryBoth.textContent+=' · '+t('incomplete',{n:spec.n});
+      line(tryBoth);
+    }
+  }
+  function compare() {
+    const bank=E.narrow(pool(),rows());
+    const a=E.branches(bank,game.draft), b=E.branches(bank,probe);
+    explain(t('probeTip'));
+    const summary=values=>t('risk',{max:values.worst,mean:values.mean.toFixed(1)});
+    line(el('strong','','A'),strip(game.draft)).classList.add('compare');
+    panel.append(el('p','risk',summary(a)));
+    const options=el('div','strip alternate');
+    [...probe].forEach((d,i)=>{
+      const slot=button('',()=>{
+        let j=+d;
+        do {j=j%6+1;}while(!spec.repeat&&probe.includes(String(j)));
+        probe=probe.slice(0,i)+j+probe.slice(i+1);
+        draw();
+      });
+      slot.setAttribute('aria-label',t('place',{n:i+1})+' · '+t(names[d]));
+      slot.append(token(d)); options.append(slot);
+    });
+    line(el('strong','','B'),options);
+    panel.append(el('p','risk',summary(b)));
+    const use=button(t('useB'),()=>{copy(probe);close();},'primary');
+    use.disabled=probe===game.draft;
+    line(button(t('notes'),()=>open('notes')),use);
+    caption(t('remain')+' · '+bank.length);
+    const table=el('table','branches');
+    const head=table.insertRow();
+    for(const title of ['●  ◇','A','B'])head.append(el('th','',title));
+    const keys=new Set([...a.outcomes.keys(),...b.outcomes.keys()]);
+    for(const key of [...keys].sort((x,y)=>y-x)){
+      const row=table.insertRow();
+      row.insertCell().append(feedback({exact:Math.floor(key/10),near:key%10}));
+      for(const values of [a,b]){
+        const n=values.outcomes.get(key);
+        const v=row.insertCell();v.textContent=n||'—';
+        if(n)v.style.setProperty('--width',(100*n/bank.length)+'%');
+      }
+    }
+    panel.append(table);
   }
   function review() {
     const list=rows(),r=list[step];

@@ -73,11 +73,70 @@
     "ru": ["Вместе {n}! Убери за один ход и получи +{p}!","До следующей звезды ещё {n} очк."],
     "it": ["Un gruppo di {n}! Eliminali insieme per +{p} punti!","Ancora {n} punti per la prossima stella"]
   };
+  const seams = {
+    "zh-CN": {
+      "seam": "滑向虚线圈可连消，移出棋盘取消",
+      "chain": "按住后，虚线圈标出落下后新拼成的团。滑过去松手就连消两团，也可留着继续拼大。键盘用 Shift + Enter 预览，方向键选第二团，回车确认，Esc 取消。"
+    },
+    "en": {
+      "seam": "Slide to dashes to pop twice. Leave board to cancel.",
+      "chain": "Hold to see newly joined groups in dashed rings. Slide to one and release to pop both, or save it for later. Shift + Enter previews, arrows aim, Enter confirms, Esc cancels."
+    },
+    "ja": {
+      "seam": "点線へ滑らせて連消し。盤外で中止",
+      "chain": "長押しで落下後につながる組を点線で表示。そこへ滑らせて離すと連消し。残して育ててもOK。Shift + Enter で予測、矢印で選び Enter で確定、Esc で中止。"
+    },
+    "ko": {
+      "seam": "점선으로 밀어 연쇄 제거, 보드 밖으로 취소",
+      "chain": "길게 누르면 새로 합쳐질 무리에 점선이 떠요. 그쪽으로 밀어 놓으면 두 무리를 터뜨려요. 남겨서 키워도 돼요. Shift + Enter 미리보기, 방향키 선택, Enter 확인, Esc 취소."
+    },
+    "fr": {
+      "seam": "Glisse vers les pointillés pour enchaîner. Sors pour annuler.",
+      "chain": "Maintiens pour voir en pointillés les groupes formés après la chute. Glisse sur un groupe et relâche pour l’éclater aussi, ou garde-le. Maj + Entrée pour prévoir, flèches pour viser, Entrée pour valider, Échap pour annuler."
+    },
+    "de": {
+      "seam": "Zu den Strichen ziehen für zwei Züge. Außerhalb abbrechen.",
+      "chain": "Halte gedrückt. Neue Gruppen sind gestrichelt markiert. Ziehe zu einer und lasse los, um beide zu entfernen, oder hebe sie auf. Umschalt + Enter zeigt die Vorschau, Pfeile wählen, Enter bestätigt, Esc bricht ab."
+    },
+    "es": {
+      "seam": "Desliza al punteado para encadenar. Sal para cancelar.",
+      "chain": "Mantén pulsado para ver en líneas de puntos los grupos que se formarán. Desliza hasta uno y suelta para eliminar ambos, o guárdalo. Mayús + Intro para prever, flechas para elegir, Intro para confirmar y Esc para cancelar."
+    },
+    "pt-BR": {
+      "seam": "Arraste ao pontilhado para encadear. Saia para cancelar.",
+      "chain": "Segure para ver os novos grupos pontilhados. Arraste até um e solte para estourar os dois, ou guarde-o. Shift + Enter mostra a prévia, setas escolhem, Enter confirma e Esc cancela."
+    },
+    "vi": {
+      "seam": "Kéo đến nét đứt để nối, ra ngoài để hủy",
+      "chain": "Giữ để xem nhóm mới nối có vòng nét đứt. Kéo đến đó và thả để xóa cả hai, hoặc giữ lại. Shift + Enter xem trước, phím mũi tên chọn, Enter xác nhận, Esc hủy."
+    },
+    "tr": {
+      "seam": "İkinci grup için kesikli çizgiye sürükle. Dışarıda iptal.",
+      "chain": "Yeni grupları kesikli halkalarda görmek için basılı tut. İkisini de patlatmak için birine sürükleyip bırak veya beklet. Shift + Enter önizleme, oklar seçim, Enter onay, Esc iptal."
+    },
+    "id": {
+      "seam": "Geser ke garis putus untuk lanjut. Keluar untuk batal.",
+      "chain": "Tahan untuk melihat kelompok baru dalam garis putus-putus. Geser lalu lepas di sana untuk meletuskan keduanya, atau simpan. Shift + Enter untuk pratinjau, panah memilih, Enter konfirmasi, Esc batal."
+    },
+    "zh-TW": {
+      "seam": "滑向虛線圈可連消，移出棋盤取消",
+      "chain": "按住後，虛線圈標出落下後新拼成的團。滑過去放開就連消兩團，也可留著繼續拼大。鍵盤用 Shift + Enter 預覽，方向鍵選第二團，Enter 確認，Esc 取消。"
+    },
+    "ru": {
+      "seam": "К пунктиру — вторая группа. За поле — отмена.",
+      "chain": "Удерживайте, чтобы увидеть новые группы в пунктирных кольцах. Переведите палец на одну и отпустите, чтобы убрать обе, или оставьте её. Shift + Enter — просмотр, стрелки — выбор, Enter — подтвердить, Esc — отменить."
+    },
+    "it": {
+      "seam": "Scorri ai tratteggi per concatenare. Esci per annullare.",
+      "chain": "Tieni premuto per vedere i gruppi nuovi tratteggiati. Scorri su uno e rilascia per eliminarli entrambi, oppure conservalo. Maiusc + Invio per l’anteprima, frecce per scegliere, Invio per confermare, Esc per annullare."
+    }
+  };
   const messages = {};
   for (const [lang, lines] of Object.entries(rows)) {
     const parts = lines.join('|').split('|');
     messages[lang] = Object.fromEntries(keys.map((k,i) => [k,parts[i]]));
     [messages[lang].joined,messages[lang].more] = feedback[lang];
+    Object.assign(messages[lang],seams[lang]);
   }
   BooplandI18n.register('puff-pops',messages);
 })();

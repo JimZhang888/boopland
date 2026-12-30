@@ -254,5 +254,11 @@
     if (values.length !== keys.length) throw new Error(`Cloud Leap translation mismatch: ${language}`);
     messages[language] = Object.fromEntries(keys.map((key, index) => [key, values[index]]));
   }
+  const air = {
+    brake: ["空中减速","Brake","減速","감속","Freiner","Bremsen","Frenar","Frear","Hãm","Fren","Rem","空中減速","Тормоз","Frena"],
+    airHow: ["蓄力太久时，起跳后再点一次画面或按空格。每跳只能减速一次，点得越早，落点越近。","Overcharged? Tap or press Space once in midair. Brake earlier to land closer.","溜めすぎたら空中でもう一度タップかスペース。1回だけ減速でき、早いほど手前に着地。","너무 오래 눌렀다면 공중에서 한 번 더 누르거나 스페이스를 눌러요. 일찍 감속할수록 가까이 착지해요.","Trop d’élan ? Touchez ou appuyez sur Espace en vol. Un freinage par saut, plus tôt pour atterrir plus près.","Zu viel Schwung? Im Flug einmal tippen oder die Leertaste drücken. Frühes Bremsen verkürzt den Sprung stärker.","¿Demasiada fuerza? Toca o pulsa Espacio en el aire. Frena una vez por salto. Cuanto antes, más cerca aterrizas.","Força demais? Toque ou aperte Espaço no ar. Freie uma vez por salto. Quanto antes, mais perto você cai.","Tích lực quá lâu? Chạm hoặc nhấn phím cách một lần khi bay. Hãm càng sớm, đáp càng gần.","Çok güç topladıysan havada bir kez dokun veya boşluğa bas. Ne kadar erken frenlersen o kadar yakına inersin.","Terlalu kuat? Ketuk atau tekan spasi sekali saat di udara. Makin awal mengerem, makin dekat mendarat.","蓄力太久時，起跳後再點一次畫面或按空格。每跳只能減速一次，點得越早，落點越近。","Перебрали силу? Коснитесь экрана или нажмите пробел в воздухе. Одно торможение за прыжок. Чем раньше, тем ближе посадка.","Troppa spinta? Tocca o premi Spazio una volta in volo. Prima freni, più vicino atterri."],  };
+  for (const [i,language] of Object.keys(rows).entries()) {
+    for (const [key,labels] of Object.entries(air)) messages[language][key]=labels[i];
+  }
   window.BooplandI18n.register('cloudLeap', messages);
 })();

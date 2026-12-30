@@ -127,6 +127,42 @@ const CraneYard = (() => {
       if(!pad.span && distance(this.target,pad)<this.tolerance)return {msg:'wait'};
       return {msg:pad.span?'cart':pad.count?'stack':'aimPad'};
     }
+    // Brake the trolley now. The cable keeps its velocity as the winch unwinds.
+    // Preview and descent evaluate the same damped pendulum, even on moving rails.
+    swingPoint(plan,t){
+      const {damp,w,origin,v}=plan,out={};
+      for(const axis of ['x','z']){
+        const offset=origin[axis]-this.tip[axis];
+        out[axis]=this.tip[axis]+Math.exp(-damp*t)*(offset*Math.cos(w*t)+
+          (v[axis]+damp*offset)/w*Math.sin(w*t));
+      }
+      return out;
+    }
+    swingPlan(){
+      if(!this.waiting||!this.load)return null;
+      const pad=this.currentPad,duration=this.duration(pad);
+      if(this.bottom<this.surface(pad))return null;
+      const damp=this.load.type===1?2.35:2.85;
+      const w=Math.sqrt(118/(6.5-(this.y+this.surface(pad)+height)/2)-damp*damp);
+      const plan={origin:{...this.hook},v:{...this.swing},damp,w,duration};
+      const end=this.swingPoint(plan,duration);
+      const receiver={x:railX(pad,this.clock+duration),z:pad.z};
+      const error=distance(end,receiver);
+      return {...plan,end,receiver,near:error<1.85,ok:error<this.tolerance-.025};
+    }
+    swingDrop(){
+      const plan=this.swingPlan();
+      if(!plan?.near){
+        if(plan)this.notify('warn',this.currentPad.span?'cart':'aimPad');
+        return false;
+      }
+      this.start();
+      this.target={...this.tip};
+      this.lower(this.currentPad);
+      this.assist=false;
+      this.swinging=plan;
+      return true;
+    }
     action() {
       if(this.phase!=='free'||this.request)return;
       this.start();
@@ -151,6 +187,7 @@ const CraneYard = (() => {
       }
     }
     lower(obj) {
+      this.swinging=null;
       this.phase='lower';
       this.request=null;
       this.focus=obj;
@@ -164,6 +201,7 @@ const CraneYard = (() => {
       this.notify('whirr');
     }
     arrive() {
+      this.swinging=null;
       const obj=this.focus;
       if(this.load){
         if(distance(this.hook,obj)>this.tolerance) {
@@ -226,6 +264,7 @@ const CraneYard = (() => {
         const p=Math.min(1,this.time/this.durationNow);
         if(this.phase==='lower'){
           this.y=this.from+(this.to-this.from)*p;
+          if(this.swinging)this.hook=this.swingPoint(this.swinging,p*this.durationNow);
           if(this.assist){
             const expected=railX(this.focus,this.clock+this.durationNow-this.time);
             this.hook.x+=(expected-this.hook.x)*Math.min(1,dt*10);

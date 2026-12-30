@@ -21,9 +21,10 @@
     const p=(t+s.phase)*Math.PI/4;
     return {x:s.x+s.ax*Math.sin(p),y:s.y+s.ay*Math.cos(2*p)};
   }
-  function newRun(seeds,x,y,t=0){
+  function newRun(seeds,x,y,t=0,angle){
     const marked=Array(seeds.length).fill(null);
-    return {seeds,t0:t,t,marked,bursts:[{x,y,t,kind:'match',depth:0,id:-1}],done:false,count:0,depth:0};
+    const spark=Number.isFinite(angle)?{kind:'fan',dir:angle}:{kind:'match'};
+    return {seeds,t0:t,t,marked,bursts:[{x,y,t,...spark,depth:0,id:-1}],done:false,count:0,depth:0};
   }
   function advance(s){
     if(s.done)return;
@@ -60,8 +61,8 @@
     s.bursts.push(...sparks);
     s.done=!live;
   }
-  function run(seeds,x,y,t){
-    const s=newRun(seeds,x,y,t);
+  function run(seeds,x,y,t,angle){
+    const s=newRun(seeds,x,y,t,angle);
     while(!s.done)advance(s);
     return s;
   }

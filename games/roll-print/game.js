@@ -30,7 +30,7 @@
   const runs=levels.map((_,i)=>validRun(saveData.runs?.[i])?saveData.runs[i]:'');
   let L,state,marks,history,muted=saveData.muted===true,hover=-1,hint=-1,ghost=false,dead=false;
   let feedback='',tone='',dialogName='',animation=null,request=0,queued=-1,winTimer=0,fxClock=0;
-  let drag=null,ctx,noise,locked=false;
+  let drag=null,ctx,noise,locked=false,pending=[];
   const won=()=>state.done===L.full;
   // Save each action immediately. A second tab may be playing a different
   // board, so only replace our own run and keep the better score on each.
@@ -127,7 +127,7 @@
     return 'basics';
   }
   function message(){
-    const key=won()?'result':dead?'dead':ghost?'view':hint>=0?'guide':feedback||tipKey();
+    const key=won()?'result':dead?'dead':ghost?'draft':hint>=0?'guide':feedback||tipKey();
     $('tip').textContent=tr(key,{dir:hint<0?'':tr('d'+hint)});
     $('advice').dataset.kind=won()?'ok':dead?'warn':ghost?'':hint>=0?'hint':tone;
   }
@@ -158,10 +158,21 @@
     message();
   }
   function paint(){
+    if(drag?.drawing){
+      const draft=drag.draft, last=draft.at(-1), proof=marks.slice();
+      for(let i=1;i<draft.length;i++)stamp(draft[i-1],draft[i],proof);
+      $('tip').textContent='+'+(draft.length-1)+' · '+faceLabel(faces[last.r][5],last.ink)+
+        ' · '+tr('goals')+' '+L.goals.filter(t=>last.done&t.flag).length+' / '+L.goals.length;
+      $('advice').dataset.kind=last.done!==state.done?'ok':'hint';
+      scene.paint(L,last,proof,null,performance.now(),-1,-1,true,draft);
+      return;
+    }
+    if(ghost)message();
     scene.paint(L,state,marks,animation,performance.now(),hover,hint,ghost);
   }
   function fit(){scene.fit(L);paint()}
-  function clearMotion(){
+  function clearMotion(keep=false){
+    if(!keep){pending=[];drag=null;}
     cancelAnimationFrame(request);request=0;
     clearTimeout(winTimer);winTimer=0;
     animation=null;queued=-1;locked=false;
@@ -183,13 +194,14 @@
         const d=queued;queued=-1;
         move(d);return;
       }
+      if(pending.length&&!popup.open&&!won()){move(pending.shift(),true);return;}
     }
     if(elapsed>=animation.end)animation=null;
     paint();
     if(animation)request=requestAnimationFrame(tick);
   }
   function motion(fx){
-    clearMotion();
+    clearMotion(true);
     if(reduced.matches){sound(fx.audio);paint();return}
     locked=!fx.bump;
     animation={...fx,time:performance.now()};
@@ -199,12 +211,16 @@
   function clearFeedback(){
     hover=hint=-1;ghost=false;feedback=tone='';
   }
-  function commit(d,next){
-    const t=L.tiles[next.id], before=state, lastMark=marks[next.id];
-    history.push({before,lastMark});
+  function stamp(before,next,page){
+    const t=L.tiles[next.id];
     if((!t.flag && (t.type==='.'||t.type==='@')) || next.done!==before.done){
-      marks[t.id]={face:faces[next.r][5],ink:next.ink,angle:PrintScene.printAngle(next.r)};
+      page[t.id]={face:faces[next.r][5],ink:next.ink,angle:PrintScene.printAngle(next.r)};
     }
+  }
+  function commit(d,next){
+    const before=state, lastMark=marks[next.id];
+    history.push({before,lastMark});
+    stamp(before,next,marks);
     state=next;
     runs[index]+=d;
   }
@@ -223,8 +239,10 @@
     checkTrap();refresh();fit();persist();
     if(won())open('result');
   }
-  function move(d){
+  function move(d,planned=false){
     if(popup.open||won())return;
+    if(!planned)pending=[];
+    drag=null;
     if(locked){queued=d;return}
     startSound();clearFeedback();
     const next=roll(L,state,d);
@@ -278,7 +296,7 @@
     const all=best.every(Boolean);
     $('heading').textContent=tr(dialogName==='result'&&all?'complete':dialogName);
     if(dialogName==='help'){
-      for(const key of ['how','keys'])box.append(node('p','',tr(key)));
+      for(const key of ['how','keys','draft'])box.append(node('p','',tr(key)));
       for(const [tile,key] of [['b','ink'],['w','wash'],['r','spin'],['x','bridge']]){
         const row=node('div','rule'),img=node('canvas');
         img.width=img.height=112;
@@ -375,21 +393,55 @@
     if(!e.isPrimary||e.button!==0||won())return;
     startSound();
     canvas.setPointerCapture(e.pointerId);
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+    const box=canvas.getBoundingClientRect();
+    const plan=ghost&&scene.overCube(e.clientX-box.left,e.clientY-box.top,L.tiles[state.id]);
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,draft:plan?[state]:null};
+    if(plan&&tapAt(e)===-1){drag.px=e.clientX-box.left;drag.py=e.clientY-box.top;}
   });
+  function sketch(e){
+    if(!drag?.draft||drag.id!==e.pointerId)return;
+    if(!drag.drawing&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<12)return;
+    const box=canvas.getBoundingClientRect(), draft=drag.draft;
+    const x=e.clientX-box.left,y=e.clientY-box.top;
+    const dx=x-(drag.px??x),dy=y-(drag.py??y);
+    const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/8));
+    drag.px=x;drag.py=y;
+    let changed=false;
+    for(let j=1;j<=n;j++){
+      const dir=scene.hit(x-dx*(1-j/n),y-dy*(1-j/n),L.tiles[draft.at(-1).id]);
+      if(dir>=0 && Press.trace(L,draft,dir))changed=true;
+    }
+    if(changed){drag.drawing=true;paint();}
+  }
   canvas.addEventListener('pointerup',e=>{
     if(!drag||drag.id!==e.pointerId)return;
+    sketch(e);
+    const {draft,drawing}=drag;
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag=null;
-    const d=Math.hypot(dx,dy)>=18?scene.direction(dx,dy):tapAt(e);
+    if(drawing){
+      const b=canvas.getBoundingClientRect();
+      if(draft.length<=1||scene.hit(e.clientX-b.left,e.clientY-b.top,L.tiles[draft.at(-1).id])!==-1){
+        paint();return;
+      }
+      pending=draft.slice(1).map((step,k)=>L.tiles[draft[k].id].adj.indexOf(L.tiles[step.id]));
+      // A non-reduced move locks until the landing animation. The same loop
+      // drains immediately when motion is reduced. Every move remains undoable.
+      while(pending.length&&!locked&&!won())move(pending.shift(),true);
+      return;
+    }
+    const d=Math.hypot(dx,dy)>=18?scene.direction(dx,dy):draft?-1:tapAt(e);
     if(d>=0)move(d);
     else if(d===-1)$('peek').click();
   });
-  canvas.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)drag=null});
+  for(const type of ['pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{
+    if(drag?.id===e.pointerId){drag=null;paint();}
+  });
   function point(d){
     if(d===hover)return;
     hover=d;paint();
   }
   canvas.addEventListener('pointermove',e=>{
+    if(drag?.draft){sketch(e);return;}
     if(e.pointerType!=='mouse'||drag||won()||locked)return;
     const d=tapAt(e);point(d>=0&&roll(L,state,d)?d:-1);
   });
@@ -413,13 +465,13 @@
   new ResizeObserver(fit).observe(canvas);
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){
-      fxClock=performance.now();drag=null;queued=-1;
+      fxClock=performance.now();drag=null;queued=-1;pending=[];
       ctx?.suspend().catch(()=>{});cancelAnimationFrame(request);
     }else if(animation){
       animation.time+=performance.now()-fxClock;tick();
     }
   });
-  window.addEventListener('pagehide',()=>{drag=null;queued=-1});
+  window.addEventListener('pagehide',()=>{drag=null;queued=-1;pending=[]});
   window.addEventListener('pageshow',e=>{if(e.persisted){sync();fit()}});
   load(index);
 })();

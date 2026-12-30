@@ -51,7 +51,15 @@
   function deltaText(el, value) { el.textContent = value === null ? '—' : delta(value); el.classList.toggle('ahead', value !== null && value < -.005); el.classList.toggle('behind', value !== null && value > .005); }
   function el(tag, className, content) { const node = document.createElement(tag); if (className) node.className = className; if (content !== undefined) node.textContent = content; return node; }
   function control(name) { return [...pointers.values()].includes(name) || (name === 'left' ? keys.has('ArrowLeft') || keys.has('KeyA') : name === 'right' ? keys.has('ArrowRight') || keys.has('KeyD') : keys.has('Space') || swipe.size>0); }
-  function input() { return { steer:Number(control('right')) - Number(control('left')), drift:control('drift') }; }
+  function input() {
+    let brake = keys.has('ArrowDown') ? 1 : 0;
+    let steer = Number(control('right')) - Number(control('left'));
+    for (const drag of origins.values()) {
+      brake = Math.max(brake, drag.brake);
+      if (!steer) steer = drag.steer;
+    }
+    return { steer, brake, drift:control('drift') };
+  }
   function clearInput() { keys.clear(); pointers.clear();swipe.clear();origins.clear(); updateButtons(); }
   function updateButtons() { document.querySelectorAll('[data-control]').forEach(button => button.classList.toggle('active', control(button.dataset.control))); }
   function initAudio() {
@@ -201,7 +209,7 @@
       text('dialog-description',t('helpDesc'));
       const car=el('img','mini-car');car.src='./roadster.webp';car.alt='';
       content.append(car);
-      for(const key of ['strips','driftRules','cupRules','ghostHint'])content.append(el('p','rule',t(key)));
+      for(const key of ['brakeTip','strips','driftRules','cupRules','ghostHint'])content.append(el('p','rule',t(key)));
     }else if(mode==='warning'){
       text('dialog-title',t('garage'));text('dialog-description',t('storageFail'));
     }else if(mode==='summary'){
@@ -299,7 +307,8 @@
     if(state==='racing'&&!wrongWay){
       const goal=goals().find(v=>run.score<v);
       const prefix=slide? (goal?'★ '+goal:'★★★') : run.nextGate+'/3 · '+stars(E.medals(track,false,run.time));
-      text('status',prefix+' · '+$('status').textContent);
+      const info = run.brake ? t('brake')+' '+Math.round(run.brake*100)+'%' : $('status').textContent;
+      text('status',prefix+' · '+info);
     }
     $('pause').disabled = !['racing','paused'].includes(state); $('pause').textContent = state === 'paused' ? '▷' : 'Ⅱ'; $('pause').setAttribute('aria-label',t(state === 'paused' ? 'resume' : 'pause'));
     $('sound').setAttribute('aria-label',t(soundEnabled ? 'soundOff' : 'soundOn'));
@@ -576,6 +585,14 @@
       ctx.restore();
     }
     drawCar(ctx,pose);
+    if (state === 'racing' && run.brake) {
+      ctx.save(); ctx.translate(pose.x,pose.y); ctx.rotate(pose.angle);
+      for (const side of [-1,1]) {
+        line(ctx,-17,side*6,-17,side*10,'#ff5542',4);
+        line(ctx,-21,side*8,-21-run.brake*14,side*8,'#bd4337',2);
+      }
+      ctx.restore();
+    }
     for(const p of particles){ctx.globalAlpha=Math.max(0,p.life*2);line(ctx,p.x,p.y,p.x-p.vx*.04,p.y-p.vy*.04,p.color,1.7);}ctx.globalAlpha=1;
     ctx.restore();
   }
@@ -618,7 +635,7 @@
     }
     if(state==='racing'||(state==='review'&&playing))raf=requestAnimationFrame(frame);
   }
-  const drivingKeys=['ArrowLeft','ArrowRight','KeyA','KeyD','Space'];
+  const drivingKeys=['ArrowLeft','ArrowRight','KeyA','KeyD','Space','ArrowDown'];
   window.addEventListener('keydown',event=>{
     if(event.ctrlKey||event.metaKey||event.altKey||event.target.matches('input,textarea,select'))return;
     if(state==='review'&&!mode&&event.code==='Escape'){garage();return;}
@@ -628,10 +645,16 @@
   });
   window.addEventListener('keyup',event=>{keys.delete(event.code);updateButtons();});
   document.querySelectorAll('[data-control]').forEach(button=>{
-    button.addEventListener('pointerdown',event=>{if(state!=='racing')return;event.preventDefault();button.setPointerCapture(event.pointerId);pointers.set(event.pointerId,button.dataset.control);origins.set(event.pointerId,event.clientY);initAudio();updateButtons();});
+    button.addEventListener('pointerdown',event=>{if(state!=='racing')return;event.preventDefault();button.setPointerCapture(event.pointerId);pointers.set(event.pointerId,button.dataset.control);origins.set(event.pointerId,{x:event.clientX,y:event.clientY,steer:0,brake:0});initAudio();updateButtons();});
     button.addEventListener('pointermove',event=>{
-      if(!pointers.has(event.pointerId)||button.dataset.control==='drift')return;
-      if(origins.get(event.pointerId)-event.clientY>18)swipe.add(event.pointerId);
+      const drag = origins.get(event.pointerId);
+      if (!drag) return;
+      const lift = drag.y - event.clientY;
+      if (button.dataset.control === 'drift') {
+        const dx = event.clientX - drag.x;
+        drag.steer = Math.sign(dx) * E.clamp((Math.abs(dx) - 7) / 42, 0, 1);
+        drag.brake = E.clamp((lift - 12) / 55, 0, 1);
+      } else if(lift>18)swipe.add(event.pointerId);
       else swipe.delete(event.pointerId);
       updateButtons();
     });

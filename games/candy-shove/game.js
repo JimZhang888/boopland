@@ -15,8 +15,10 @@
     const states=[index===null?E.run(record.seed):E.puzzle(levels[index])];
     for(const ch of record.moves) {
       const s=states[states.length-1];
-      if(E.ended(s)||Number(ch)>=s.board.length/s.w)break;
-      states.push(E.play(s,Number(ch)).state);
+      // 0–4 are the original left inlets. 5–9 record right inlets for runs.
+      const reverse=index===null && Number(ch)>=5, row=Number(ch)-(reverse?5:0);
+      if(E.ended(s)||row>=s.board.length/s.w)break;
+      states.push(E.play(s,row,false,reverse).state);
     }
     record.moves=record.moves.slice(0,states.length-1);
     return states;
@@ -28,7 +30,7 @@
   }
   function arcadeRecord(r) {
     if(!r||!validInt(r.seed,4294967296)||r.seed===0||typeof r.moves!=='string'||
-       r.moves.length>=10000||/[^0-4]/.test(r.moves))return null;
+       r.moves.length>=10000||/[^0-9]/.test(r.moves))return null;
     return {moves:r.moves,seed:r.seed,helped:false};
   }
   const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
@@ -130,8 +132,9 @@
       b.className='summary';
       return;
     }
-    if(hint>=0)return message(t('row',{n:hint+1}),true);
+    if(hint>=0)return message((hint>=5?'← ':'')+t('row',{n:hint%5+1}),true);
     if(undoCount)return message(t('goBack',{n:undoCount}),true);
+    if(data.arcade&&record.moves.length<3)return message(t('reverse'));
     if(!data.arcade) {
       if(data.index===0)return message(t('first'));
       if(data.index===1)return message(t('vertical'));
@@ -181,13 +184,13 @@
     history=replay(record,data.arcade?null:data.index);
     save();render();
   }
-  function move(row) {
+  function move(row,reverse=false) {
     if(dialog.open||animating||E.ended(state)||row<0||row>=state.board.length/state.w)return;
     sound('push');
     hint=-1;undoCount=0;
     $('undo').classList.remove('prompt');
-    const change=E.play(state,row,true);
-    record.moves+=row;
+    const change=E.play(state,row,true,reverse);
+    record.moves+=row+(change.move.reverse?5:0);
     history.push(change.state);
     animating=true;
     if(data.arcade)data.best=Math.max(data.best,change.state.score);
@@ -195,7 +198,7 @@
     save();
     $('undo').disabled=false;
     $('left').querySelector('b').textContent=state.left-1;
-    message(t('exit'));
+    message(t(change.move.reverse?'reverse':'exit'));
     board.animate(row,change.state,change.move,()=>render());
   }
   function undo() {
@@ -208,7 +211,7 @@
     if(animating||dialog.open||E.ended(state))return;
     sound('tap');
     let j=history.length-1;
-    let row=E.hint(history[j]);
+    let row=E.hint(history[j],data.arcade);
     while(row<0&&j>0)row=E.hint(history[--j]);
     undoCount=history.length-1-j;
     hint=undoCount?-1:row;
@@ -323,6 +326,7 @@
       node('span','',row).textContent=t('rule'+i);
     }
     para(t('rule4'),true);
+    para(t('reverse'),true);
     if(matchMedia('(pointer:fine)').matches)para('↑ ↓  +  Enter　·　Z '+t('undo')+'　·　H '+t('hint'),true);
     action(t('resume'),close,true);
   }
@@ -373,9 +377,11 @@
     if(k>='1'&&k<='5'&&k.length===1)move(Number(k)-1);
     else if(k==='arrowup'||k==='arrowdown') {
       e.preventDefault();board.cycle(k==='arrowup'?-1:1);
+    }else if(data.arcade&&(k==='arrowleft'||k==='arrowright')) {
+      e.preventDefault();board.submit(k==='arrowleft');
     }else if((k===' '||k==='enter'||k==='arrowright')&&
         (e.target===document.body||$('rows').contains(e.target))) {
-      e.preventDefault();board.submit();
+      e.preventDefault();board.submit(k==='arrowright'?false:undefined);
     }
   });
   function suspend() {

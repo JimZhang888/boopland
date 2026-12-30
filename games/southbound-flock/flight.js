@@ -123,6 +123,30 @@ const Flight = (() => {
     s.phase='plan';
     return true;
   }
+  // Store only formation choices, never projected energy or resources.
+  // The forecast and the actual handoff both obey the normal flight rules.
+  function validRelay(choice){
+    return !!choice&&Array.isArray(choice.order)&&choice.order.length===5&&
+      max.every((_,id)=>choice.order.includes(id))&&Number.isInteger(choice.meal)&&
+      choice.meal>=-1&&choice.meal<5&&typeof choice.soar==='boolean';
+  }
+  function handoff(s,choice){
+    if(s.phase!=='plan'||!validRelay(choice))return false;
+    s.order=choice.order.slice();
+    const fed=choice.meal<0||feed(s,choice.meal);
+    const gliding=!choice.soar||lift(s);
+    return fed&&gliding;
+  }
+  function project(s,relay,leg){
+    if(s.phase!=='plan'||!Number.isInteger(leg)||leg<=s.leg||Math.floor(leg/3)!==Math.floor(s.leg/3))return;
+    const trial={...s,order:s.order.slice(),leads:s.leads.slice()};
+    let skipped=false;
+    while(trial.leg<leg){
+      if(!fly(trial))return;
+      if(relay[trial.leg]&&!handoff(trial,relay[trial.leg]))skipped=true;
+    }
+    return {trial,skipped};
+  }
   function badges(s) {
     return [s.km>=1470,s.kit===1,s.energy[4]>=5,[0,1,2,3].every(i=>s.leads.includes(i))];
   }
@@ -143,6 +167,6 @@ const Flight = (() => {
     if(s.km!==s.leads.reduce((n,_,i)=>n+roads[s.roads[Math.floor(i/3)]].km,0))return false;
     return s.phase==='lost'?s.failed.length>0&&s.failed.join()===preview(s).failed.join():s.failed.length===0;
   }
-  return { max,costs,roads,forecast,choices,fresh,sky,preview,swap,feed,lift,recover,fly,stop,camp,badges,valid };
+  return { max,costs,roads,forecast,choices,fresh,sky,preview,swap,feed,lift,recover,fly,stop,camp,badges,valid,project,handoff,validRelay };
 })();
 if(typeof module==='object')module.exports=Flight;

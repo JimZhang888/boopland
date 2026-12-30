@@ -87,6 +87,8 @@ function createTank(canvas, R, read) {
       ax=dx*1.22;ay=dy*1.7;
       if(d<w*.55&&p.y>.13){pellets.splice(pellets.indexOf(p),1);ripples.push({x:p.x,y:p.y,t:0})}
     }else{
+      const site=R.home(read(),i);
+      if(site&&Math.abs(site.x-a.x)>.16)direction=Math.sign(site.x-a.x);
       ax=direction*(.052+.018*sin(phase*.46))*(jelly?.48:1);
       ay=(a.ty-a.y)*.6+.034*sin(.66*phase);
       if(jelly)ay-=.085*sin(phase);
@@ -189,6 +191,16 @@ function createTank(canvas, R, read) {
     bounds=[];
     s.sites.map((a,j)=>({a,j})).sort((a,b)=>a.a.y-b.a.y).forEach(({a,j})=>{bounds[j]=site(a)});
     if(ghost)site(ghost,true);
+    if(s.zones){
+      c.save();c.textAlign='center';c.textBaseline='middle';
+      c.font='bold 13px "Segoe UI", sans-serif';
+      for(let j=0;j<3;j++){
+        const x=W*(j+.5)/3;
+        c.fillStyle='#fffbebeb';c.beginPath();c.roundRect(x-23,H-22,46,19,8);c.fill();
+        c.fillStyle=['#275e7e','#436356','#8f422c'][j];c.fillText(R.zone(s,x/W)+'°C',x,H-12);
+      }
+      c.restore();
+    }
     for(let p of pellets){p.y+=dt*.175;p.x+=sin(p.y*20)*dt*.013;ellipse(c,p.x*W,p.y*H,4,3.7,'#d48343','#875731')}
     pellets=pellets.filter(p=>p.y<.83);
     for(const a of swarm)swim(a,dt,swarm.length);

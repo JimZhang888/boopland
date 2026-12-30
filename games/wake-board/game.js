@@ -182,7 +182,7 @@
           ? (tour ? t('cup') + ' · ' + t('rules') + '\n\n' : '') +
             t('guide') +
             '\n\n' +
-            t('detail') +
+            t('detail') + '\n\n' + t('sling') +
             (game.advice && (tour || ID === 'bread-brake') ? '\n\n' + t('advice') : '')
           : t('title') + '　' + el('levels').textContent;
       if (kind === 'help' && !pair) BooplandResult.goal(box, game.threeStars());
@@ -822,16 +822,38 @@
     function separation(X, Y, time) {
       return Math.abs(X - center(time - 0.004 * (Y - 120))) - 0.32 * (Y - 120);
     }
+    let pull = 0, grip = 0, held = false, released = 0, carving = 0;
+    function slingTarget() {
+      if (pull < 0.48 || air > 0 || separation(x, y, now) <= 7) return null;
+      const inward = x < center(now - 0.004 * (y - 120)) ? 1 : -1;
+      return clamp(x + inward * (92 + 128 * pull), 49, 411);
+    }
+    function unwind() {
+      const aim = slingTarget();
+      if (aim !== null) {
+        // Release only changes speed and aim. A jump still requires a real
+        // crossing of the boat's moving wake at the usual threshold.
+        tx = aim;
+        vx = Math.sign(aim - x) * (145 + pull * 180);
+        released = 0.58;
+      }
+      pull = 0;
+    }
     function update(dt) {
+      if (held) pull = Math.min(1, pull + dt * 1.8);
+      released = Math.max(0, released - dt);
+      carving = Math.max(0, carving - dt);
       let start = separation(x, y, now - dt);
       if (stick && !down) tx = clamp(tx + stick * dt * 285, 49, 411);
-      tow = mix(tow, down || stick ? 1 : 0, dt * 6);
+      tow = mix(tow, down || stick || held ? 1 : 0, dt * 6);
       y = 431 - 70 * tow;
       vx += ((tx - x) * 36 - vx * 10) * dt;
       x = clamp(x + vx * dt, 42, 418);
       let after = separation(x, y, now);
       if (air <= 0 && start > 0 && after <= 0 && Math.abs(vx) > 115) {
         manual = false;
+        if (released) carving = 0.56;
+        released = 0;
         air = 0.98;
         flips++;
         spark(x, y);
@@ -912,7 +934,16 @@
           arrow(bx, y - 73, side * (outside ? -1 : 1) > 0 ? 0 : Math.PI, pine, 1.05);
         }
         let bx = center(now);
-        line(bx, 137, x, y - flight - 18, ink, 2.2);
+        const aim = slingTarget();
+        line(bx, 137, x, y - flight - 18, aim === null ? ink : '#9a4e22', 2.2 + pull * 2);
+        if (pull > 0.05) {
+          box(x - 29, y - 85, 58, 7, 3, cream, ink, 1);
+          box(x - 29, y - 85, 58 * pull, 7, 3, aim === null ? sand : gold, null);
+        }
+        if (aim !== null) {
+          dash(() => line(x, y - 12, aim, 426, '#7d5429', 2));
+          diamond(aim, 426, 13, gold);
+        }
         boat(bx, 86, 0.23 * Math.cos(now * 0.86), 0.88);
         for (let o of items) {
           let yy = height(o);
@@ -941,7 +972,10 @@
       bar(
         hits >= target ? '✓ ' + hits : '◎ ' + tally(hits, target),
         tally(count, total),
-        flash
+        slingTarget() !== null ? 'slingReady' :
+          carving ? 'carve' :
+          !air && separation(x, y, now) > 7 && (down || stick || held) ? 'sling' :
+          flash
           ? lastGood
             ? 'hit'
             : 'miss'
@@ -952,14 +986,16 @@
               : 'hint',
       );
     }
-    function move(a) {
+    function move(a, b = grip) {
       tx = clamp(a, 49, 411);
+      if (!held) pull = clamp((b - grip) / 115, 0, 1);
     }
-    function press(a) {
-      down = true;
-      move(a);
+    function press(a, b = 0) {
+      down = true; grip = b;
+      move(a, b);
     }
     function release() {
+      if (!held) unwind();
       down = false;
     }
     return {
@@ -977,10 +1013,15 @@
       up: release,
       key(k, h) {
         if (k === 'Space' && h) launch();
+        if (k === 'ArrowDown') {
+          if (held && !h) unwind();
+          held = h;
+        }
         const direction = [...keys].reverse().find(code => ['ArrowLeft', 'KeyA', 'ArrowRight', 'KeyD'].includes(code));
         stick = direction ? (['ArrowLeft', 'KeyA'].includes(direction) ? -1 : 1) : 0;
       },
       cancel() {
+        pull = 0; held = false;
         release();
         stick = 0;
       },

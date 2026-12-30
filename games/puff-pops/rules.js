@@ -39,6 +39,13 @@ const PuffRules = (() => {
     return next;
   }
 
+  // A seam forms only where the fall or the column slide joins
+  // previously separate groups. Singletons can also join this way.
+  function connections(previous, moves, after) {
+    const origin = new Map();
+    for (const m of moves) origin.set(m.x * 10 + m.y, previous.find(g => g.includes(m.id)));
+    return after.filter(g => g.some(id => origin.get(id) !== origin.get(g[0])));
+  }
   // An exhaustive search with a hard work limit for candidate boards.
   // Negative scores denote dead ends. A single remaining puff of a kind
   // can never be removed, even after columns slide together.
@@ -102,5 +109,5 @@ const PuffRules = (() => {
     const b = '0011.0021.2222.0021.0011'.replace(/\d/g, d => (+d + 1) % 3);
     return [b, ...targets(search(b.split('.')), .8)];
   }
-  return { groups, remove, count, search, targets, roll, shuffle };
+  return { groups, remove, connections, count, search, targets, roll, shuffle };
 })();

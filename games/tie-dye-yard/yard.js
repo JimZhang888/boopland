@@ -79,6 +79,8 @@ try{
 }catch{}
 let d,goal,score,tool='tie',color=1,scale={tie:1,drop:0},snap,hints,step,revealed;
 let undo=[],redo=[],point=null,drag=null,notice,noticeText,modal=null,exporting=false;
+let brushStart=null;
+const brush=()=>!goal&&!revealed&&tool==='drop';
 const isDaily=()=>data.id.startsWith('d');
 function toast(message){
  noticeText=typeof message==='string'?()=>t(message):()=>instruction(message);
@@ -147,7 +149,7 @@ function dragPreview(){
  if(previewFrame||!shapes.includes(tool))return;
  previewFrame=requestAnimationFrame(()=>{
    previewFrame=0;
-   if(drag&&point)drawLive(putMark(point,drag.hit,drag.moved)??d);
+   if(drag&&point)drawLive(putMark(point,drag.hit,drag.moved,drag.start)??d);
  });
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),progress=$('#progress');
@@ -267,7 +269,14 @@ function overlay(){
    }
  }
  if(point&&(!step||drag)){
-   if(shapes.includes(tool))guideRing(point,D.radii[tool][scale[tool]]);
+   const from=brush()&&(brushStart||(drag?.moved&&!drag.hit&&drag.start));
+   if(from){
+     const origin=D.place(d.fold,from.x,from.y,snap);
+     ctx.beginPath();ctx.moveTo(origin.x,origin.y);ctx.lineTo(point.x,point.y);
+     stroke('#fff9da',.025);stroke(D.palette[color],.014,[.03,.018]);
+     guideRing(origin,.042);
+   }
+   if(shapes.includes(tool))guideRing(point,D.radii[tool][scale[tool]]*(from ? .3 : 1));
    guideRing(point,.027);
  }
  ctx.restore();
@@ -321,6 +330,7 @@ function instruction(s){
    if(s.tool==='fold')return t('choose',{n:s.id+1});
    return t(s.tool)+' · '+t('at');
  }
+ if(brush())return t('trail');
  return previewing()?t('scrub'):t('use'+tool[0].toUpperCase()+tool.slice(1));
 }
 function status(){
@@ -413,6 +423,7 @@ function controls(){
  if(focusId&&index>=0)$('#'+focusId).querySelectorAll('button')[index]?.focus({preventScroll:true});
 }
 function refresh(){
+ brushStart=null;
  stopFold();useHint();$('main').classList.toggle('done',revealed);
  $('main').classList.toggle('guided',!!step);
  if(!revealed)drawLive(d);
@@ -452,22 +463,23 @@ function target(p){
  }
  return best;
 }
-function putMark(p,hit,moved){
+function putMark(p,hit,moved,from){
+ if(brush()&&from&&moved&&!hit)return D.trail(d,from,p,D.radii.drop[scale.drop],color,snap);
  const k=tool==='tie'?'ties':'drops';
  const obj=hit&&moved?{...d[k][hit.i],x:p.x,y:p.y}:{x:p.x,y:p.y,r:D.radii[tool][scale[tool]]};
  if(k==='drops'&&obj.c===undefined)obj.c=color;
  const list=d[k].filter((q,i)=>i!==hit?.i&&!D.equal(p,q));
  if(list.length<20)return {...d,[k]:[...list,obj]};
 }
-function apply(p,hit,moved=false){
+function apply(p,hit,moved=false,from){
  if(revealed)return;
  if(tool==='erase'){
    if(hit)commit({...d,[hit.k]:d[hit.k].filter((q,i)=>i!==hit.i)});
    return;
  }
  if(!shapes.includes(tool)){toast(step);return}
- const next=putMark(p,hit,moved);
- if(next)commit(next);else toast('cap');
+ const next=putMark(p,hit,moved,from);
+ if(next)commit(next);else{drawLive(d);toast('cap')}
 }
 $('#finger').onclick=()=>{
  if(step?.p&&!drag)apply(step.p,target(step.p));
@@ -487,6 +499,7 @@ marks.onpointerdown=e=>{
  const onRing=step?.p&&Math.hypot((pos.x-step.p.x)*marks.clientWidth/marks.clientHeight,pos.y-step.p.y)<.105;
  const hit=target(onRing?step.p:pos);
  if(!onRing&&!hit&&!D.inside(d.fold,pos.x,pos.y)&&Math.hypot(pos.x-D.place(d.fold,pos.x,pos.y,false).x,pos.y-D.place(d.fold,pos.x,pos.y,false).y)>.055)return;
+ brushStart=null;
  drag={id:e.pointerId,hit,start:pos,moved:false};
  marks.setPointerCapture(e.pointerId);point=hit?d[hit.k][hit.i]:onRing?step.p:D.place(d.fold,pos.x,pos.y,snap);overlay();dragPreview();
 };
@@ -497,7 +510,7 @@ marks.onpointermove=e=>{
    if(scrub.moved)seek(scrub.t+dx/(marks.clientWidth*.66));
    return;
  }
- if(revealed||drag&&drag.id!==e.pointerId)return;
+ if(revealed||brushStart||drag&&drag.id!==e.pointerId)return;
  if(!drag&&(step||e.pointerType!=='mouse'||!shapes.includes(tool)&&tool!=='erase'))return;
  const pos=xy(e);
  if(drag){
@@ -513,17 +526,19 @@ marks.onpointerup=e=>{
    return;
  }
  if(drag?.id!==e.pointerId)return;
- const p=point,{hit,moved}=drag;
+ const p=point,{hit,moved,start}=drag;
  drag=null;point=null;
- if(p)apply({x:p.x,y:p.y},hit,moved);overlay();
+ if(p)apply({x:p.x,y:p.y},hit,moved,start);overlay();
 };
-marks.onpointerleave=marks.onblur=()=>{if(!drag){point=null;overlay()}};
+marks.onpointerleave=()=>{if(!drag&&!brushStart){point=null;overlay()}};
+marks.onblur=()=>{if(brushStart){brushStart=null;drawLive(d)}marks.onpointerleave()};
 marks.onlostpointercapture=marks.onpointercancel=e=>{
  if(scrub?.id===e.pointerId)scrub=null;
  if(drag?.id===e.pointerId){point=drag=null;overlay();drawLive(d)}
 };
 marks.onkeydown=e=>{
- if(revealed||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(revealed||drag||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='Escape'&&brushStart){brushStart=null;overlay();drawLive(d);return}
  if(step?.tool==='ready'){
    if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}
    return;
@@ -537,9 +552,13 @@ marks.onkeydown=e=>{
  const delta=snap?.3:.025;
  if(e.key.startsWith('Arrow')){
    e.preventDefault();
+   if(brush()&&e.shiftKey&&!brushStart)brushStart=p;
    point=D.place(d.fold,p.x+delta*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),p.y+delta*((e.key==='ArrowDown')-(e.key==='ArrowUp')),snap);overlay();
+   if(brushStart)drawLive(putMark(point,null,true,brushStart)??d);
  }else if(e.key==='Enter'||e.key===' '){
-   e.preventDefault();const q=point||step?.p||p;apply({x:q.x,y:q.y},target(q));
+   e.preventDefault();const q=point||step?.p||p;
+   const from=brushStart;brushStart=null;
+   apply({x:q.x,y:q.y},from?null:target(q),!!from,from);
  }
 };
 $('#undo').onclick=()=>historyStep(undo,redo);
@@ -585,6 +604,7 @@ function show(kind,index=0){
    }
  }else if(kind==='help'){
    for(const k of ['rules','tips','scores'])el(article,'p').textContent=t(k);
+   el(article,'p').textContent=t('free')+' · '+t('drop')+' · '+t('trail')+'  Shift + ← ↑ → ↓ · Enter / Esc';
  }else if(kind==='sample'){
    const pair=el(article,'div','compare');
    function swatch(obj,label){

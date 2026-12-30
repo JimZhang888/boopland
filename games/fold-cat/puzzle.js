@@ -112,6 +112,14 @@ const FoldCatPuzzle = (() => {
     if (state.pos === page.goal || !page.folds[id] || onStrip(page.folds[id],state.pos)) return null;
     return walk(page,{...state,mask:state.mask ^ (1<<id)});
   }
+  function relay(page, state, a, b) {
+    if (a === b || !Number.isInteger(a) || !Number.isInteger(b)) return null;
+    const one = turn(page, state, a);
+    if (!one) return null;
+    // The second strip is tested where the cat actually stops after the first.
+    const two = turn(page, one.at(-1), b);
+    return two ? { one, two } : null;
+  }
   const signature = s => s.pos + '/' + s.heading + '/' + s.mask + '/' + +s.key + '/' + +s.cat;
   // Every edge costs one fold (or unfold), regardless of the walk length.
   // Ties prefer a crossing over moving an unrelated strip.
@@ -152,5 +160,5 @@ const FoldCatPuzzle = (() => {
     return page;
   }
   const pages = designs.map(compile);
-  return { pages, onStrip, enter, turn, solve, matches, ahead, signature, compile, trigger };
+  return { pages, relay, onStrip, enter, turn, solve, matches, ahead, signature, compile, trigger };
 })();

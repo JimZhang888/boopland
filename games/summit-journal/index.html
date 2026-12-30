@@ -10,14 +10,14 @@
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css?v=6d13c92fb0b5">
+  <link rel="stylesheet" href="./style.css?v=eb1f29ba5a9e">
   <script defer src="../../i18n.js?v=e0f0a0ef4720"></script>
-  <script defer src="./locales.js?v=8bc5dd4280e2"></script>
-  <script defer src="./engine.js"></script>
+  <script defer src="./locales.js?v=8fa434f3685f"></script>
+  <script defer src="./engine.js?v=9f06b1a34c72"></script>
   <script defer src="../../assets/game-progress.js?v=0e5e654076b3"></script>
   <script defer src="../../assets/game-book.js?v=ead58a2472f9"></script>
   <script defer src="./journal.js?v=f9d228722677"></script>
-  <script defer src="./game.js?v=cd0107231bac"></script>
+  <script defer src="./game.js?v=beb5879f2aeb"></script>
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
     <symbol id="mountain" viewBox="0 0 32 32"><path d="m2 27 10-18 5 8 6-13 8 23zM8 16l4 2 3-4m4-2 4 3 3-4M22 5V1l6 2-6 2"/></symbol>
     <symbol id="rest" viewBox="0 0 32 32"><path d="M4 26h24M8 25v-7h16v7M12 17l3-7 7 4M15 11l-5 3-5-1M22 14l4-2"/><circle cx="17" cy="6" r="3"/></symbol>
@@ -51,7 +51,7 @@
         <div class="stage-heading"><div><strong id="regionName"></strong><span id="routeNumber"></span></div><div class="weather-box"><span id="weatherName"></span><small id="weatherNext"></small></div></div>
         <div class="stage-status"><span id="pace"></span><span id="ropeStatus"></span><span id="warmthStatus"></span></div>
         <p id="notice" role="status" aria-live="polite"></p>
-        <div class="climb-guide"><div><strong id="modeLabel"></strong><small id="stanceLabel"></small></div><button id="descent" data-i18n-label="summit.descent" data-i18n-title="summit.descent" aria-pressed="false" hidden>↓</button><button id="hintButton" data-i18n="summit.hint"></button><button id="cancelButton" data-i18n="summit.cancel" hidden></button></div>
+        <div class="climb-guide"><div><strong id="modeLabel"></strong><small id="stanceLabel"></small></div><button id="swapBoot" data-i18n-label="summit.swapBoot" data-i18n-title="summit.swapBoot" aria-keyshortcuts="F" hidden>⇄</button><button id="descent" data-i18n-label="summit.descent" data-i18n-title="summit.descent" aria-pressed="false" hidden>↓</button><button id="hintButton" data-i18n="summit.hint"></button><button id="cancelButton" data-i18n="summit.cancel" hidden></button></div>
       </section>
       <aside class="notebook">
         <div class="notebook-title"><svg aria-hidden="true"><use href="#note"/></svg><h2 data-i18n="summit.journal"></h2></div>

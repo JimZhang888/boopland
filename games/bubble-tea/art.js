@@ -158,13 +158,13 @@ window.BobaArt = (() => {
       }
     });
   }
-  function trayIcon(el,row,n) {
+  function trayIcon(el,row,n,second=-1) {
     c=el.getContext('2d'); c.setTransform(el.width/100,0,0,el.width/100,el.width/2,el.height/2);
     c.lineCap=c.lineJoin='round'; c.clearRect(-50,-50,100,100);
     if(row===3) return withPen(0,n===0?9:1,0,.94,()=>face(n));
     shade(-1,32,43,9);
     if(row===1) {
-      pearl(-17,7,n,1.71,-.2); pearl(10,-12,n,1.7,.1); pearl(16,15,n,1.78,.24);
+      pearl(-17,7,n,1.71,-.2); pearl(10,-12,n,1.7,.1); pearl(16,15,second>=0?second:n,1.78,.24);
     } else if(row===2) {
       withPen(-43,-9,0,.72,()=>jug(n));
     } else if(n===0) {
@@ -313,11 +313,11 @@ window.BobaArt = (() => {
     if(phase>=4 && s.seal>.42) straw(s,false);
     for(const p of s.balls) {
       if(!p.gone && !p.sucked && p.y>=144) {
-        pearl(p.x,p.y,r[1],p.size,p.spin);
+        pearl(p.x,p.y,p.kind??r[1],p.size,p.spin);
       }
     }
     c.restore();
-    for(const p of s.balls) if(!p.gone&&!p.sucked&&p.y<144) pearl(p.x,p.y,r[1],p.size,p.spin);
+    for(const p of s.balls) if(!p.gone&&!p.sucked&&p.y<144) pearl(p.x,p.y,p.kind??r[1],p.size,p.spin);
     return y;
   }
   function spoon(s) {
@@ -334,7 +334,7 @@ window.BobaArt = (() => {
       oval(-5,-1,67,19,grad(0,-20,0,19,'#b76d3e','#ebb26c'),'#99623d',1.8);
       for(let i=0;i<13;i++){
         if(i<Math.floor(q*25))continue;
-        pearl((i%5-2)*21-(i<10?3:14),i<10?-3-17*Math.floor(i/5):-32,s.r[1],1,(i-2)*.2);
+        pearl((i%5-2)*21-(i<10?3:14),i<10?-3-17*Math.floor(i/5):-32,i%2&&s.second>=0?s.second:s.r[1],1,(i-2)*.2);
       }
       line('M-70 3Q-51 26 26 15Q46 13 58 5','#815132',3);
       line('M-68 3Q-51 24 26 14Q46 12 58 4','#ffdf9c',2.5);
@@ -358,13 +358,21 @@ window.BobaArt = (() => {
     }
     withPen(x,lip,on?-.46:-.22,.9,()=>jug(s.r[2]));
   }
+  // Both the painted tube and moving pearls pivot at the hole in the lid.
+  function tube(x=18) {
+    const y=436-x*x*.002;
+    const angle=Math.atan2(63-x,y-146);
+    const len=Math.hypot(63-x,y-146)+104;
+    return {x,y,angle,len,dx:len*Math.sin(angle),dy:-len*Math.cos(angle)};
+  }
   function straw(s,over) {
     const hue=animals[s.r[3]][2], w=clamp((s.seal-.42)/.54);
     c.save();
     const clip = new Path2D();clip.rect(-133,over?-400:144,266,over?546:305);c.clip(clip);
     c.globalAlpha=over?1:.63;
-    const off=(1-w)*402;
-    withPen(18+off*.154,436-off,.153,1,()=>{
+    const {x,y,angle,len,dx,dy}=tube(s.tip);
+    withPen(x+(1-w)*dx,y+(1-w)*dy,angle,1,()=>{
+      c.scale(1,len/396);
       draw('M-12 0L-12 -396L12 -396L12 0Z',grad(-12,0,12,0,hue,mix(hue,cream,.4),hue,mix(hue,ink,.4)),'#86533a',1.65);
       for(let j=0;j<11;j++){
         withPen(0,-26-j*35,0,1,()=>draw('M-11 7 L11 -6L11 4L-11 17Z','#fff8e3e8'));
@@ -372,7 +380,7 @@ window.BobaArt = (() => {
       line('M-7 -392L-7 -4','#fffceb99',1.75);
       oval(0,-396,12.1,4.4,'#895139','#75432f',1.2);oval(0,-396,10,2.8,null,'#ffddad',1.2);
     });
-    for(const b of s.balls) if(b.sucked&&!b.gone)pearl(b.x,b.y,s.r[1],.87,b.spin);
+    for(const b of s.balls) if(b.sucked&&!b.gone)pearl(b.x,b.y,b.kind??s.r[1],.87,b.spin);
     c.restore();
   }
   function lid(s) {
@@ -401,6 +409,19 @@ window.BobaArt = (() => {
       if(s.phase===0)spoon(s);
       if(s.phase>=3)lid(s);
     });
+    if(s.phase===4&&s.seal===1){
+      for(const dir of [-1,1])withPen(137*dir,419,0,dir,()=>{
+        line('M-9 0L13 0M4 -8L13 0L4 8','#a26239',3);
+      });
+    }
+    if(s.second>=0&&s.sips?.length){
+      // The coaster keeps the last six flavours that reached the mouth.
+      const tasted=s.sips.filter(i=>s.phase===5||s.balls[i]?.gone).slice(-6);
+      for(const [j,i] of tasted.entries()){
+        const x=(j-(tasted.length-1)/2)*19;
+        pearl(x,471-.001*x*x,i%2?s.second:s.r[1],.72,0);
+      }
+    }
     if(s.phase===2) {
       for(const dir of [-1,1]){
         c.save(); c.translate(dir*181,258);c.scale(dir,1);
@@ -428,5 +449,5 @@ window.BobaArt = (() => {
       c.restore();
     }
   }
-  return {paint,texture,trayIcon};
+  return {paint,texture,trayIcon,tube};
 })();

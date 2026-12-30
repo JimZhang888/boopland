@@ -7,7 +7,7 @@
     [[-1,2],[1,2]], [[-2,1],[2,1]]
   ];
   const LIMIT = 24;
-  function board([n, rabbit, fox, hand, other, holes=[], bridges=[]]) {
+  function board([n, rabbit, fox, hand, other, holes=[], bridges=[]], sealed=false) {
     const deck = hand | other;
     const water = new Set(holes);
     const plank = Array(n*n).fill(0);
@@ -22,16 +22,27 @@
         });
       })
     ));
-    function state(a,b,h,t,w) {
-      return {pos:[a,b],h,t,w,key:((((w*64+h)*2+t)*36+b)*36+a)};
+    function state(a,b,h,t,w,received=-1) {
+      const key=(((w*64+h)*2+t)*36+b)*36+a;
+      return {pos:[a,b],h,t,w,received,key:sealed?key*7+received+1:key};
     }
     const start=state(rabbit,fox,hand,0,0);
     const owns=(s,side)=>side ? deck^s.h : s.h;
-    const legal=s=>targets[s.t][s.pos[s.t]].filter(m=>
+    const available=s=>targets[s.t][s.pos[s.t]].filter(m=>
       (owns(s,s.t)&(1<<m.c)) && !(plank[m.to]&s.w));
+    // A sealed gift opens on the following turn, or immediately if forced.
+    // The recipient is encoded in the hand, even when inspecting the rival.
+    function sleeping(s) {
+      if(!sealed||s.received<0||!(owns(s,s.t)&(1<<s.received)))return -1;
+      return available(s).some(m=>m.c!==s.received)?s.received:-1;
+    }
+    function legal(s) {
+      const rest=sleeping(s);
+      return available(s).filter(m=>m.c!==rest);
+    }
     function step(s,m) {
       const {t,pos}=s, w=s.w | plank[m.from];
-      const next=state(t?pos[0]:m.to,t?m.to:pos[1],s.h^(1<<m.c),1-t,w);
+      const next=state(t?pos[0]:m.to,t?m.to:pos[1],s.h^(1<<m.c),1-t,w,sealed?m.c:-1);
       const why=m.to===pos[1-t] ? 'catch'
         : (t ? m.to>=n*(n-1) : m.to<n) ? 'shore'
         : legal(next).length===0 ? 'lock' : '';
@@ -111,7 +122,7 @@
       if (!pool.length) pool=list;
       return pool[Math.floor(random()*pool.length)].m;
     }
-    return {n,start,deck,owns,plank,water,legal,step,apply,rank,choose};
+    return {n,start,deck,owns,plank,water,sealed,sleeping,legal,step,apply,rank,choose};
   }
   host.GiftRules={board,cards,LIMIT};
 })(globalThis);

@@ -85,7 +85,7 @@
     }, 520);
   }
   function clearHands() {
-    if (ptr.size || keys.size) game?.cancel?.();
+    game?.cancel?.();
     ptr.clear();
     keys.clear();
     el('act').classList.remove('held');
@@ -177,7 +177,7 @@
           ? (tour ? t('cup') + ' · ' + t('rules') + '\n\n' : '') +
             t('guide') +
             '\n\n' +
-            t('detail') +
+            t('detail') + '\n\n' + t('moveRule') +
             (game.advice && (tour || ID === 'bread-brake') ? '\n\n' + t('advice') : '')
           : t('title') + '　' + el('levels').textContent;
       if (kind === 'help' && !pair) BooplandResult.goal(box, game.threeStars());
@@ -369,7 +369,7 @@
     }
     if (dialog || e.target.closest?.('a')) return;
     if (
-      !['Space', 'KeyA', 'KeyD', 'KeyL', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter'].includes(
+      !['Digit0', 'Digit1', 'Digit2', 'Space', 'KeyA', 'KeyD', 'KeyL', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter'].includes(
         e.code,
       )
     )
@@ -381,7 +381,7 @@
     )
       return;
     e.preventDefault();
-    if (e.repeat) return;
+    if (e.repeat && (phase !== 'live' || !/^(Arrow|Key[AD])/.test(e.code))) return;
     if (phase === 'ready') {
       begin(false);
       return;
@@ -714,6 +714,8 @@
       round = 0,
       from = null,
       ghost = null,
+      replacing = -1,
+      blocked = false,
       warn = 0,
       id = null;
     const sets = [
@@ -767,6 +769,8 @@
       turn = i;
       active = true;
       delay = 0.79;
+      replacing = -1;
+      blocked = false;
       ghost = null;
       from = null;
       id = null;
@@ -791,9 +795,15 @@
       commit(p);
     }
     function commit(p) {
-      if (pads[turn].length === 2) pads[turn].shift();
       p.owner = turn;
-      pads[turn].push(p);
+      if (replacing >= 0) {
+        pads[turn][replacing] = p;
+      } else {
+        if (pads[turn].length === 2) pads[turn].shift();
+        pads[turn].push(p);
+      }
+      replacing = -1;
+      blocked = false;
       active = false;
       ghost = null;
       from = null;
@@ -912,8 +922,12 @@
       }
     }
     function forecast() {
-      let q = { ...orb },
-        lines = [...pads[1 - turn], ...pads[turn].slice(ghost ? -1 : 0), ...(ghost ? [ghost] : [])];
+      const q = { ...orb }, copy = pads[turn].slice();
+      if (ghost && !blocked) {
+        if (replacing >= 0) copy[replacing] = ghost;
+        else { if (copy.length === 2) copy.shift(); copy.push(ghost); }
+      }
+      const lines = turn ? [...pads[0], ...copy] : [...copy, ...pads[1]];
       let b = 0;
       for (let n = 1; n < 700; n++) {
         let r = sim(q, lines, 2, false);
@@ -941,7 +955,17 @@
           line(x - 4, y - 3, x + 4, y - 3, cream, 2);
         }
         animal(58, i ? 25 : 507, i ? 'bear' : 'rabbit', 0.73, i ? 0.1 : 0, won === i ? 1 : 0);
-        for (let j = 0; j < pads[i].length; j++) paddle(pads[i][j], colors[i], pads[i].length === 2 && !j);
+        for (let j = 0; j < pads[i].length; j++) {
+          const rail = pads[i][j], selectable = active && allowed() && i === turn;
+          ctx.save();
+          if (selectable && ghost && (replacing === j || (replacing < 0 && !j && pads[i].length === 2))) ctx.globalAlpha = .29;
+          paddle(rail, colors[i], pads[i].length === 2 && !j);
+          if (selectable) {
+            oval(rail.x, rail.y, 12, 12, cream, ink);
+            txt(rail.x, rail.y, j + 1, 16, ink);
+          }
+          ctx.restore();
+        }
       }
       for (let [x, y] of posts) {
         shadow(x, y + 20, 20, 4);
@@ -952,7 +976,7 @@
       }
       if (active && allowed()) {
         forecast();
-        if (ghost) paddle(ghost, colors[turn]);
+        if (ghost) paddle(ghost, blocked ? red : colors[turn]);
         else if (!pads[turn].length) {
           let x = clamp(orb.x + ((turn ? -1 : 1) * 115 * orb.dx) / orb.dy, 93, 367),
             y = turn ? 150 : 380;
@@ -989,11 +1013,11 @@
           : active
             ? !allowed()
               ? 'cpu'
-              : warn
+              : warn || blocked
                 ? 'no'
                 : ghost
-                  ? 'drop'
-                  : turn
+                  ? id === null ? 'keyAim' : replacing >= 0 ? 'slide' : 'drop'
+                  : pads[turn].length ? 'reuse' : turn
                     ? 'above'
                     : tour && !duo
                       ? 'intro'
@@ -1006,8 +1030,52 @@
     function pt(x, y) {
       return { x: clamp(x, 39, 421), y: turn ? clamp(y, 77, 232) : clamp(y, 298, 453) };
     }
+    // Keep both endpoints inside the player's half. Star posts exclude the
+    // entire segment, including its tips, for mouse and keyboard alike.
+    function position(p) {
+      const u = Math.cos(p.a), v = Math.sin(p.a);
+      const rx = Math.abs(u) * p.w, ry = Math.abs(v) * p.w;
+      p.x = clamp(p.x, 39 + rx, 421 - rx);
+      p.y = turn ? clamp(p.y, 77 + ry, 232 - ry) : clamp(p.y, 298 + ry, 453 - ry);
+      blocked = posts.some(([x,y]) => {
+        const k = clamp((x-p.x)*u + (y-p.y)*v, -p.w, p.w);
+        return dist(x,y,p.x+k*u,p.y+k*v) < 27;
+      });
+      ghost = p;
+    }
+    function steer(k, down) {
+      if (!down || !active || !allowed() || id !== null || k === 'KeyL') return;
+      warn = 0;
+      if (k === 'Digit1' || k === 'Digit2') {
+        const i = k === 'Digit1' ? 0 : 1;
+        if (!pads[turn][i]) return;
+        replacing = i;
+        position({ ...pads[turn][i] });
+        return;
+      }
+      if (k === 'Digit0' || !ghost) {
+        replacing = -1;
+        const y = turn ? 150 : 380;
+        position({x: orb.x + (y - orb.y) * orb.dx / orb.dy, y, w: max / 2, a: 0, owner: turn});
+        if (k === 'Digit0') return;
+      }
+      if (k === 'Enter' || k === 'Space') {
+        if (!blocked) commit(ghost);
+        return;
+      }
+      const dx = k === 'ArrowLeft' ? -9 : k === 'ArrowRight' ? 9 : 0;
+      const dy = k === 'ArrowUp' ? -9 : k === 'ArrowDown' ? 9 : 0;
+      const da = k === 'KeyA' ? -.055 : k === 'KeyD' ? .055 : 0;
+      position({ ...ghost, x: ghost.x + dx, y: ghost.y + dy, a: ghost.a + da });
+    }
     function move(x, y, k) {
       if (k !== id || !from) return;
+      if (replacing >= 0) {
+        const old = pads[turn][replacing];
+        if (dist(x,y,from.x,from.y)<9) { ghost = null; blocked = false; return; }
+        position({ ...old, x: old.x + x - from.x, y: old.y + y - from.y });
+        return;
+      }
       let p = pt(x, y),
         a = Math.atan2(p.y - from.y, p.x - from.x),
         w = Math.min(max, dist(p.x, p.y, from.x, from.y)) / 2;
@@ -1029,12 +1097,16 @@
     return {
       draw,
       update,
+      key: steer,
       down(x, y, k) {
         if (!active || !allowed() || id !== null) return;
         if (turn ? y > 247 : y < 283) {
           warn = 1;
           return;
         }
+        ghost = null;
+        blocked = false;
+        replacing = pads[turn].findIndex(p => dist(x, y, p.x, p.y) <= 23);
         from = pt(x, y);
         id = k;
         warn = 0;
@@ -1043,8 +1115,14 @@
       up(x, y, k) {
         if (k !== id) return;
         move(x, y, k);
+        if (blocked) {
+          from = ghost = id = null;
+          replacing = -1;blocked = false;warn = 1;
+          return;
+        }
         if (ghost) commit(ghost);
         else {
+          replacing = -1;
           if (dist(x, y, from.x, from.y) > 22) {
             warn = 1;
             from = null;
@@ -1071,6 +1149,7 @@
         }
       },
       cancel() {
+        replacing = -1;blocked = false;
         from = null;
         id = null;
         ghost = null;

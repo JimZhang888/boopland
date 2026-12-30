@@ -1,5 +1,8 @@
 BooplandI18n.register('glow-ricochet', {
   "zh-CN": {
+    "gears": "转蟹接力",
+    "pivot": "先点螃蟹转箭头，再发射（1 / 2）",
+    "turnNext": "再点 {n} 号螃蟹 {k} 次",
     "title": "萤火弹弹队",
     "sound": "音效",
     "help": "玩法",
@@ -59,6 +62,9 @@ BooplandI18n.register('glow-ricochet', {
     "total": "结算"
   },
   "en": {
+    "gears": "Crab relay",
+    "pivot": "Tap crabs to turn arrows, then shoot (1 / 2)",
+    "turnNext": "Tap crab {n} another {k}×",
     "title": "Firefly Bounce",
     "sound": "Sound",
     "help": "How to play",
@@ -118,6 +124,9 @@ BooplandI18n.register('glow-ricochet', {
     "total": "Results"
   },
   "ja": {
+    "gears": "カニリレー",
+    "pivot": "カニをタップして矢印を回そう（1 / 2）",
+    "turnNext": "カニ {n} をあと {k} 回タップ",
     "title": "ホタルはね隊",
     "sound": "効果音",
     "help": "遊び方",
@@ -177,6 +186,9 @@ BooplandI18n.register('glow-ricochet', {
     "total": "結果"
   },
   "ko": {
+    "gears": "게 릴레이",
+    "pivot": "게를 눌러 화살표를 돌리고 발사 (1 / 2)",
+    "turnNext": "{n}번 게를 {k}번 더 눌러요",
     "title": "반딧불 튕기기",
     "sound": "효과음",
     "help": "게임 방법",
@@ -236,6 +248,9 @@ BooplandI18n.register('glow-ricochet', {
     "total": "결과"
   },
   "fr": {
+    "gears": "Relais des crabes",
+    "pivot": "Touche les crabes pour tourner les flèches (1 / 2)",
+    "turnNext": "Touche encore le crabe {n} {k} fois",
     "title": "Ricochet luciole",
     "sound": "Sons",
     "help": "Comment jouer",
@@ -295,6 +310,9 @@ BooplandI18n.register('glow-ricochet', {
     "total": "Bilan"
   },
   "de": {
+    "gears": "Krabbenstaffel",
+    "pivot": "Krabben antippen, Pfeile drehen (1 / 2)",
+    "turnNext": "Krabbe {n} noch {k}× antippen",
     "title": "Leuchtflug",
     "sound": "Ton",
     "help": "Spielregeln",
@@ -354,6 +372,9 @@ BooplandI18n.register('glow-ricochet', {
     "total": "Bilanz"
   },
   "es": {
+    "gears": "Relevo de cangrejos",
+    "pivot": "Toca los cangrejos para girar las flechas (1 / 2)",
+    "turnNext": "Toca el cangrejo {n} otras {k} veces",
     "title": "Rebote de luz",
     "sound": "Sonido",
     "help": "Cómo jugar",
@@ -413,6 +434,9 @@ BooplandI18n.register('glow-ricochet', {
     "total": "Total"
   },
   "pt-BR": {
+    "gears": "Revezamento de siris",
+    "pivot": "Toque nos siris para girar as setas (1 / 2)",
+    "turnNext": "Toque no siri {n} mais {k} vezes",
     "title": "Salto de Luz",
     "sound": "Som",
     "help": "Como jogar",
@@ -472,6 +496,9 @@ BooplandI18n.register('glow-ricochet', {
     "total": "Total"
   },
   "vi": {
+    "gears": "Cua tiếp sức",
+    "pivot": "Chạm cua để xoay mũi tên rồi bắn (1 / 2)",
+    "turnNext": "Chạm cua {n} thêm {k} lần",
     "title": "Đội đom đóm",
     "sound": "Âm thanh",
     "help": "Cách chơi",
@@ -531,6 +558,9 @@ BooplandI18n.register('glow-ricochet', {
     "total": "Kết quả"
   },
   "tr": {
+    "gears": "Yengeç yarışı",
+    "pivot": "Oku çevirmek için yengece dokun (1 / 2)",
+    "turnNext": "{n}. yengece {k} kez daha dokun",
     "title": "Ateş böceği takımı",
     "sound": "Ses",
     "help": "Nasıl oynanır",
@@ -590,6 +620,9 @@ BooplandI18n.register('glow-ricochet', {
     "total": "Sonuçlar"
   },
   "id": {
+    "gears": "Estafet kepiting",
+    "pivot": "Ketuk kepiting untuk memutar panah (1 / 2)",
+    "turnNext": "Ketuk kepiting {n} {k} kali lagi",
     "title": "Tim Kunang-Kunang",
     "sound": "Suara",
     "help": "Cara bermain",
@@ -649,6 +682,9 @@ BooplandI18n.register('glow-ricochet', {
     "total": "Hasil"
   },
   "zh-TW": {
+    "gears": "轉蟹接力",
+    "pivot": "先點螃蟹轉箭頭，再發射（1 / 2）",
+    "turnNext": "再點 {n} 號螃蟹 {k} 次",
     "title": "螢火彈彈隊",
     "sound": "音效",
     "help": "玩法",
@@ -708,6 +744,9 @@ BooplandI18n.register('glow-ricochet', {
     "total": "結算"
   },
   "ru": {
+    "gears": "Крабовая эстафета",
+    "pivot": "Нажми на краба, чтобы повернуть стрелку (1 / 2)",
+    "turnNext": "Нажми на краба {n} ещё {k} раз",
     "title": "Команда светлячков",
     "sound": "Звук",
     "help": "Как играть",
@@ -767,6 +806,9 @@ BooplandI18n.register('glow-ricochet', {
     "total": "Итоги"
   },
   "it": {
+    "gears": "Staffetta dei granchi",
+    "pivot": "Tocca i granchi per girare le frecce (1 / 2)",
+    "turnNext": "Tocca il granchio {n} altre {k} volte",
     "title": "Squadra lucciole",
     "sound": "Audio",
     "help": "Come si gioca",

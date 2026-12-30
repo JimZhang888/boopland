@@ -34,6 +34,10 @@
       if (!s || !inRange(s.at, elapsed, prev?.at || 0) || !inRange(s.angle,LIMIT,-LIMIT) ||
           (s.span !== undefined && !inRange(s.span,700,1)) || !integer(s.id,game.items.length - 1,-1) || !integer(s.value,700) || ![-1,0,1].includes(s.boost) ||
           (s.duration !== undefined && !inRange(s.duration,elapsed + .001))) return null;
+      if (s.slip!==undefined && (s.slip!==true || mode==='classic' || s.boost)) return null;
+      if (s.skipped!==undefined && (!s.slip || !integer(s.skipped,game.items.length-1) ||
+          game.items[s.skipped].taken || s.skipped===s.id || !inRange(s.passAt,elapsed,s.at))) return null;
+      if (s.slip && s.id!==-1 && s.skipped===undefined) return null;
       const item = game.items[s.id];
       const bonus = item?.kind === 'violet' && prev?.value && game.items[prev.id].kind === 'violet' ? 300 : 0;
       if (item?.taken || (s.value && (s.drop || s.value !== item?.value + bonus || s.bonus !== bonus))) return null;

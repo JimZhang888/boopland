@@ -50,7 +50,7 @@ const Lane = (() => {
 
   // Positions are in lane coordinates. Integrate a fixed step, recording snapshots
   // so the preview, low frame rate playback and actual pin counts always agree.
-  function roll(level,left,aim,bend,power,preview=false) {
+  function roll(level,left,aim,bend,power,preview=false,offset=0) {
     const dt=1/150,speed=625+power*400;
     // A lateral force changes heading across the band. Retain that heading
     // on exit. At a given distance, drift scales with time of travel squared.
@@ -58,7 +58,8 @@ const Lane = (() => {
     // At the default speed of 965, each chevron adds 0.18 to the exit slope.
     const deflection=wind?wind.force*.18*(965/speed)**2:0;
     const body=(x,z,r,m,id)=>({x,z,r,m,id,u:0,v:0,angle:0,spin:0,hit:false,out:false});
-    const ball=body(0,0,32,4.8,-1);
+    // The approach lane shifts the whole trajectory, including any hook and crosswind.
+    const ball=body(clamp(offset,-128,128),0,32,4.8,-1);
     const pieces=[ball,...left.map(i=>body(...level.pins[i],19,1,i))];
     const frames=[],events=[],path=[];
     let free=true,star=false,last=0,first=-1,impact,slowed=false;

@@ -3,6 +3,9 @@
   // Columns follow the shared site language selector.
   const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
   const strings={
+    current:"洋流 {n}|Tide {n}|潮流 {n}|해류 {n}|Flux {n}|Strom {n}|Marea {n}|Maré {n}|Dòng {n}|Akıntı {n}|Arus {n}|洋流 {n}|Поток {n}|Marea {n}",
+    stream:"洋流|Currents|潮流|해류|Courants|Strömung|Corrientes|Correntes|Hải lưu|Akıntılar|Arus|洋流|Течения|Correnti",
+    flowRule:"退到箭头格，顺流再走一格|Land on an arrow to drift one more tile.|矢印で止まると流れに乗ってもう1マス。|화살표에 멈추면 한 칸 더 흘러가요.|Sur une flèche, avancez encore d’une case.|Auf dem Pfeil treibst du ein Feld weiter.|Cae en la flecha y avanza una casilla más.|Pare na seta e avance mais uma casa.|Dừng trên mũi tên để trôi thêm một ô.|Okta durursan bir kare daha kayarsın.|Berhenti di panah, hanyut satu petak lagi.|退到箭頭格，順流再走一格|На стрелке вас снесёт ещё на клетку.|Sulla freccia scivoli di un’altra casella.",
     classic:'经典关卡|Classic|通常|기본|Classique|Klassik|Clásico|Clássico|Cổ điển|Klasik|Klasik|經典關卡|Классика|Classico',
     challenge:'归航挑战|Shell challenge|貝がらチャレンジ|조개 도전|Défi coquillage|Muschelziel|Reto de la concha|Desafio da concha|Về vỏ sò|Eve dönüş|Pulang ke kerang|歸航挑戰|Возвращение|Rientro',
     voyage:'归航 {n}|Bay {n}|帰港 {n}|귀항 {n}|Baie {n}|Bucht {n}|Bahía {n}|Baía {n}|Về bến {n}|Dönüş {n}|Pulang {n}|歸航 {n}|Возврат {n}|Rientro {n}',

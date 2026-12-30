@@ -26,7 +26,7 @@
   }
   // Each frame is one simultaneous step. Crossing paths are legal. Two visitors
   // reading one flip sign on the same beat take turns in portrait order.
-  function trace(l, board) {
+  function trace(l, board, stamp=null) {
     const paths = l.starts.map(([pos, dir]) => ({
       cells: [pos], dirs: [dir], steps: 0, result: '', end: pos
     }));
@@ -78,7 +78,31 @@
         p.end = q;
       });
     }
-    return {paths, flips, tick, won:paths.every(p => p.result === 'home')};
+    const home=paths.every(p=>p.result==='home');
+    if(!stamp)return {paths,flips,tick,won:home};
+    const hit=paths[stamp.who].cells[stamp.tick]===stamp.cell;
+    return {paths,flips,tick,stamp,hit,won:home&&hit};
+  }
+
+  // Derive a timed checkpoint from each distinct solution, preferring cells
+  // that force a real detour. Equivalent sets of valid routes share a ticket.
+  function stamps(l,groups) {
+    if(groups.length<2)return [];
+    const routes=groups.map(([b])=>trace(l,b).paths);
+    const reserved=setup(l),issued=new Set(),list=[];
+    routes.forEach(paths=>{
+      let best;
+      paths.forEach((path,who)=>path.cells.forEach((cell,tick)=>{
+        if(reserved[cell]<0)return;
+        const allowed=[];
+        routes.forEach((r,i)=>{if(r[who].cells[tick]===cell)allowed.push(i)});
+        if(allowed.length===routes.length||issued.has(allowed.join()))return;
+        if(!best||allowed.length<best.allowed.length||
+          (allowed.length===best.allowed.length&&tick>best.tick))best={cell,tick,who,allowed};
+      }));
+      if(best){issued.add(best.allowed.join());list.push(best)}
+    });
+    return list;
   }
   function signature(run) {
     return run.paths.map(p => p.cells.map(cell => cell.toString(36)).join('')).join('.');
@@ -146,5 +170,5 @@
     }
     return null;
   }
-  root.SignRoutes = {dx, dy, face, adjacent, setup, moved, trace, signature, layouts, distance, suggest};
+  root.SignRoutes = {dx, dy, face, adjacent, setup, moved, trace, signature, layouts, stamps, distance, suggest};
 })(typeof window === 'undefined' ? globalThis : window);

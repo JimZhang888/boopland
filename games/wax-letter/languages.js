@@ -135,10 +135,68 @@
     'g0 g1 g2 g3 g4', 'melting release stored empty temporary return',
     ...[0,1,2,3].map(step=>[0,1,2,3,4,5].map(item=>'opt'+step+item).join(' '))
   ].join(' ').split(' ');
+  const patterns={
+    "zh-CN": {
+      "marble": "拉花",
+      "swirl": "划过蜡面拉出纹路，满意后点压印。"
+    },
+    "en": {
+      "marble": "Marble",
+      "swirl": "Drag through the wax, then press the seal."
+    },
+    "ja": {
+      "marble": "マーブル",
+      "swirl": "ろうをなぞって模様を作り、押印しよう。"
+    },
+    "ko": {
+      "marble": "마블링",
+      "swirl": "밀랍을 끌어 무늬를 내고 눌러요."
+    },
+    "fr": {
+      "marble": "Marbrer",
+      "swirl": "Trace des veines, puis presse le sceau."
+    },
+    "de": {
+      "marble": "Marmor",
+      "swirl": "Ziehe Muster durchs Wachs und stemple."
+    },
+    "es": {
+      "marble": "Vetas",
+      "swirl": "Traza vetas en la cera y estampa."
+    },
+    "pt-BR": {
+      "marble": "Mesclar",
+      "swirl": "Arraste na cera e carimbe."
+    },
+    "vi": {
+      "marble": "Vân sáp",
+      "swirl": "Kéo qua sáp để tạo vân rồi đóng dấu."
+    },
+    "tr": {
+      "marble": "Desen",
+      "swirl": "Mumda desen çiz ve mühürle."
+    },
+    "id": {
+      "marble": "Corak",
+      "swirl": "Tarik pada lilin, lalu tekan cap."
+    },
+    "zh-TW": {
+      "marble": "拉花",
+      "swirl": "劃過蠟面拉出紋路，滿意後點壓印。"
+    },
+    "ru": {
+      "marble": "Разводы",
+      "swirl": "Проведи по воску и поставь печать."
+    },
+    "it": {
+      "marble": "Venature",
+      "swirl": "Traccia venature e premi il sigillo."
+    }
+  };
   const dictionaries = {};
   for(const [language,rows] of Object.entries(words)){
     const messages=rows.join('|').split('|');
-    dictionaries[language]=Object.fromEntries(keys.map((key,i)=>[key,messages[i]]));
+    dictionaries[language]={...patterns[language],...Object.fromEntries(keys.map((key,i)=>[key,messages[i]]))};
   }
   BooplandI18n.register('wax-letter',dictionaries);
 })();

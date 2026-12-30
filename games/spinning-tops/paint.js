@@ -207,7 +207,19 @@ const TopPaint=(()=>{
       if(ready&&!aim)pointer(0,192,0,-245+(small?0:12*sin(t*3)),teal);
       list.forEach((p,i)=>{
         const x=p.x*500,y=p.y*425,r=SpinArena.tops[p.type].r*500,color=i?red:teal;
-        const boost=p.ready-g.tick/120>.98;
+        const stance=SpinArena.stance(p,g.tick/120);
+        const boost=stance==='dash';
+        if(stance==='parry'&&!out){
+          c.save();c.translate(x,y);c.scale(1,.85);
+          oval(c,0,0,r+34,r+34,'#f4cf7959','#af6825',6);
+          c.rotate(small?0:p.angle*.17);c.scale(1,p.dir);
+          for(let j=0;j<3;j++){
+            c.rotate(TAU/3);
+            c.save();c.translate(r+33,0);
+            line(c,'M-18 -15L0 1L18 -15L0 22Z','#fbcc59','#905624',4);c.restore();
+          }
+          c.restore();
+        }
         if(!ready){
           const trail=history.slice(-16);
           c.save();

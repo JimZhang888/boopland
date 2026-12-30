@@ -17,7 +17,7 @@
       if(!next.own&&!before.own&&other.own&&L.valid(other.own))next.own=other.own;
       for(const [id,r] of Object.entries(other.best||{})){
         const custom=id==='-1'&&next.own&&JSON.stringify(next.own)===JSON.stringify(other.own);
-        if(!custom&&!validIndex(Number(id))&&id!==idFor(0))continue;
+        if(!custom&&!/^f(?:[1-9]\d?|100)$/.test(id)&&!validIndex(Number(id))&&id!==idFor(0))continue;
         if(!Number.isSafeInteger(r?.moves)||r.moves<1||![1,2,3].includes(r.stars))continue;
         if(!next.best[id]||r.moves<next.best[id].moves)next.best[id]=r;
       }
@@ -34,6 +34,7 @@
   const dateKey=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
   const idFor=k=>k===0?'d'+dateKey():String(k);
   const validIndex=k=>Number.isInteger(k) && k>=1 && k<=100;
+  let browseFlowers=false;
   let mode,level,par,stageID,history,route,dialogType='',chapter=0,tool='#',draft=null,action=null,preview=null;
   let timer=0,playTimer=0,replaying=false;
   function persist(){
@@ -48,7 +49,10 @@
     if (draft || replaying) return;
     saveData.paths[stageID]=route;
     saveData.last=mode;
-    if(mode>0)saveData.lastMain=mode;
+    if(mode>0) {
+      saveData.lastMain=mode;
+      saveData.flowers=!!level.flowers;
+    }
     if(mode===0) {
       saveData.day=stageID;
       if(stageID===idFor(0)){
@@ -58,14 +62,15 @@
     persist();
   }
   function cancelTimers(){clearTimeout(timer);clearTimeout(playTimer);replaying=false}
-  function openLevel(k,resume=true) {
+  function openLevel(k,resume=true,flowers=!!level?.flowers) {
     cancelTimers();closeSheet();draft=null;action=null;
     if(k===-1 && !L.valid(saveData.own))k=1;
     if(k!==-1 && k!==0 && !validIndex(k))k=1;
     mode=k;
     // Retry keeps the current board even when its calendar date has passed.
-    if(k!==0||resume)stageID=idFor(k);
+    if(k!==0||resume)stageID=k>0&&flowers?'f'+k:idFor(k);
     level=k===0?L.daily(Number(stageID.slice(1))):k===-1?saveData.own:L.campaign(k);
+    if(k>0 && flowers) level=L.garden(k,level);
     par=L.search(level)?.length;
     if(!par && k===-1){delete saveData.own;openLevel(1);return}
     route='';history=[L.start(level)];
@@ -92,6 +97,12 @@
   function position(i,p){return [p%6*100,Math.floor(p/6)*100+i*449]}
   function at(i,p,content,attr=''){const [x,y]=position(i,p);return `<g transform="translate(${x} ${y})" ${attr}>${content}</g>`}
   const icon=(piece,i=0,joy=false)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${A.part(piece,i,joy)}</svg>`;
+  const flower=i=>`<g class="bloom" transform="translate(50 49)" stroke-linejoin="round">
+    <path d="M0 5Q-10 27 3 37M-2 28Q-28 35-30 13Q-9 11-2 28M0 34Q29 30 27 13Q3 10 0 34" stroke="#467144" stroke-width="3" fill="#81a35a"/>
+    <g transform="translate(0 -9)" stroke="${i?'#986325':'#a55147'}" stroke-width="3" fill="${i?'#ffcf66':'#f19281'}">
+      ${Array.from({length:5},(_,k)=>'<ellipse cy="-17" rx="13" ry="18" transform="rotate('+k*72+')"/>').join('')}
+      <circle r="10" fill="#fff3b6"/>
+    </g></g>`;
   function boardBase() {
     const l=draft||level, s=draft?L.start(draft):current();
     const screen=[];
@@ -104,7 +115,8 @@
         const ground=`<g transform="rotate(${r} 50 50)"><path d="M4 15 Q4 5 17 5 L81 4 Q96 4 96 16 L95 84 Q95 96 84 96 L16 96 Q3 96 4 83Z" stroke="${edge}" stroke-width="1.65" fill="${fill}"/><path d="M9 18 Q9 10 18 10L79 9" fill="none" stroke="#fffbef" stroke-width="3" opacity=".72"/><path d="M82 93L16 93Q9 93 8 87" fill="none" stroke="${edge}" stroke-width="3" opacity=".45"/></g>`;
         const item=home?'H':kind==='G'&&s.open?'O':kind;
         const detail=item==='.'?'':`<g transform="translate(3 2) scale(.94)">${A.part(item,i)}</g>`;
-        tiles.push(at(i,p,ground+detail));
+        const bloom=l.flowers?.[i]===p && !(s.picked&(1<<i))?flower(i):'';
+        tiles.push(at(i,p,ground+detail+bloom));
       }
       screen.push(tiles.join(''));
     }
@@ -125,7 +137,7 @@
       return at(i,p,`<g fill="${color[i]}" opacity=".36" transform="rotate(${(i?L.reflect(+route.at(-1),prior.flip):+route.at(-1))*90} 50 50)"><ellipse cx="37" cy="36" rx="6" ry="14"/><ellipse cx="61" cy="36" rx="6" ry="14"/><ellipse cx="41" cy="62" rx="5" ry="7"/><ellipse cx="58" cy="62" rx="5" ry="7"/></g>`);
     }).join(''):'';
     $('rabbits').innerHTML=[s.a,s.b].map((p,i)=>{
-      const joy=p===data.home[i];
+      const joy=p===data.home[i] && (!data.flowers || (s.picked&(1<<i)));
       const face=joy||data.home[i]%6>=p%6?'':'translate(100 0) scale(-1 1)';
       const bunny=`<ellipse cx="50" cy="91" rx="37" ry="6" fill="#493322" opacity=".18"/><g id="jump${i}"><g transform="${face}"><g transform="translate(1 1) scale(.97)">${A.part('B',i,joy)}</g></g></g>`;
       const heart=joy?`<path d="M75 21C55 8 70 0 75 8C81 0 96 7 75 21Z" fill="${color[i]}" stroke="#fff7df" stroke-width="2.2"/>`:'';
@@ -167,6 +179,10 @@
     if(draft)return t('draw')+' · '+t(keyName(tool));
     if(replaying)return t('replay');
     if(isWin())return t('done');
+    if(level.flowers){
+      const count=Number(!!(current().picked&1))+Number(!!(current().picked&2));
+      return '✿ '+count+'/2 · '+t(count===2?(current().flip?'flipped':'mirror'):'flowerRule');
+    }
     if(mode===0&&!route.length) {
       const day=stageID.slice(1);
       return day.slice(0,4)+' · '+day.slice(4,6)+' · '+day.slice(6)+'    '+t(current().flip?'flipped':'mirror');
@@ -184,11 +200,11 @@
   }
   function paint(prev,d){
     aim(null);
-    if(!prev||current().open!==prev.open||current().flip!==prev.flip)boardBase();
+    if(!prev||current().open!==prev.open||current().flip!==prev.flip||current().picked!==prev.picked)boardBase();
     if(prev)drawBunnies(prev,d);
     $('message').textContent=instruction();
     $('stats').textContent=draft?t('edit'):t('stats',{x:route.length,y:par});
-    $('badge').textContent=draft?t('custom'):mode>0?String(mode).padStart(2,'0')+' / 100':mode===0?t('today'):t('custom');
+    $('badge').textContent=draft?t('custom'):mode>0?(level.flowers?'✿ ':'')+String(mode).padStart(2,'0')+' / 100':mode===0?t('today'):t('custom');
     $('levels').disabled=!!draft;
     $('pad').hidden=$('bar').hidden=!!draft;$('tools').hidden=!draft;
     $('undo').disabled=!route.length||replaying;
@@ -251,9 +267,11 @@
       if(primary)b.classList.add('primary');target.append(b);return b;
     };
     const group=(cls='line')=>{const el=document.createElement('div');el.className=cls;inside.append(el);return el};
-    const completed=Array.from({length:100},(_,k)=>saveData.best[k+1]).filter(Boolean);
+    const picking=type==='levels'?browseFlowers:!!level.flowers;
+    const entry=n=>saveData.best[picking?'f'+n:n];
+    const completed=Array.from({length:100},(_,k)=>entry(k+1)).filter(Boolean);
     if(type==='win'){
-      $('caption').textContent=t(mode===100&&completed.length===100?'all':'done');
+      $('caption').textContent=(picking?'✿ ':'')+t(mode===100&&completed.length===100?'all':'done');
       const rating=stars(route.length,par);
       inside.innerHTML=`<svg class="portraits" viewBox="0 0 200 100">${A.part('B',0,true)}<g transform="translate(200 0) scale(-1 1)">${A.part('B',1,true)}</g></svg><div id="stars">${'★'.repeat(rating)+'☆'.repeat(3-rating)}</div><div id="score">${t('stats',{x:route.length,y:par})}<br>${t('best')} &nbsp;${saveData.best[stageID]?.moves||route.length}</div>`;
       const row=group();
@@ -267,7 +285,7 @@
     if(type==='help'){
       $('caption').textContent=t('help');
       const items=[['B','swipe'],['H','mirror'],['#','rock'],['I','ice'],['P','portal'],['S','gate'],['M','turn']];
-      inside.innerHTML=items.map(([tile,k])=>`<div class="legend">${icon(tile)}<span>${t(k)}</span></div>`).join('')+'<p>'+t('controls')+'</p>'+(keep?'':'<p>'+t('temp')+'</p>');
+      inside.innerHTML=items.map(([tile,k])=>`<div class="legend">${icon(tile)}<span>${t(k)}</span></div>`).join('')+'<p>✿ '+t('flowerRule')+'</p><p>'+t('controls')+'</p>'+(keep?'':'<p>'+t('temp')+'</p>');
       if(!draft)button(t('levels'),pages);
       return
     }
@@ -278,12 +296,22 @@
     const name=document.createElement('strong');name.textContent=(chapter+1)+'  ·  '+t(chapterNames[chapter]);bar.append(name);
     const right=button('›',()=>{chapter++;openSheet('levels')},bar);
     right.disabled=chapter===4;right.setAttribute('aria-label',t('more'));
+    const variants=group('variants');
+    for(const enabled of [false,true]){
+      const tab=button(enabled?'✿ '+t('flowers'):t('classic'),()=>{
+        browseFlowers=enabled;
+        openSheet('levels');
+        $(enabled?'flowers':'classic').focus({preventScroll:true});
+      },variants);
+      tab.id=enabled?'flowers':'classic';
+      tab.setAttribute('aria-pressed',String(picking===enabled));
+    }
     const pagesGrid=group('');pagesGrid.id='pages';
     for(let j=1;j<=20;j++){
-      const n=chapter*20+j,r=saveData.best[n];
-      const b=button(n,()=>openLevel(n),pagesGrid);
+      const n=chapter*20+j,r=entry(n);
+      const b=button(n,()=>openLevel(n,true,picking),pagesGrid);
       b.dataset.level=n;
-      if(n===mode)b.classList.add('current');
+      if(n===mode&&picking===!!level.flowers)b.classList.add('current');
       if(r){
         const small=document.createElement('small');
         small.textContent='★'.repeat(Math.min(3,Math.max(0,Number(r.stars)||0)));b.append(small);
@@ -296,6 +324,7 @@
     button(t('edit'),()=>{closeSheet();enterEditor()},row);
   }
   function pages(){
+    browseFlowers=mode>0?!!level.flowers:saveData.flowers===true;
     chapter=Math.floor(((mode>0?mode:saveData.lastMain||1)-1)/20);
     if(!Number.isInteger(chapter)||chapter<0||chapter>4)chapter=0;
     openSheet('levels');
@@ -398,5 +427,5 @@
   window.addEventListener('boopland:languagechange',()=>{paint();if(sheet.open)openSheet(dialogType)});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){action=null;aim(null)}});
   if(saveData.last===0&&saveData.day!==idFor(0))saveData.last=saveData.lastMain||1;
-  openLevel(window.BooplandFeed ? window.BooplandFeed.pick(100) + 1 : (saveData.last??1));
+  openLevel(window.BooplandFeed ? window.BooplandFeed.pick(100) + 1 : (saveData.last??1),true,!window.BooplandFeed && saveData.flowers===true);
 })();

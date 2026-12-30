@@ -1,5 +1,7 @@
 BooplandI18n.register('sandglass-mouse', {
   "zh-CN": {
+    "shovel": "从脚下砂粒向左或右划，或按 A/D，把砂抛出两格，自己降一格。",
+    "thrown": "砂已抛出，留意新的落点。",
     "threeStars": "救出伙伴，翻面不超过 {n} 次。",
     "statusPrimary": "翻转",
     "statusSecondary": "钥匙 · 伙伴",
@@ -65,6 +67,8 @@ BooplandI18n.register('sandglass-mouse', {
     "full": "砂已装满，取齐钥匙，到旗子旁。"
   },
   "en": {
+    "shovel": "Swipe the grain underfoot or press A/D to toss it two spaces sideways and drop one step.",
+    "thrown": "Watch where the grain lands.",
     "threeStars": "Rescue your friend and flip at most {n} times.",
     "statusPrimary": "Flips",
     "statusSecondary": "Key · Friend",
@@ -130,6 +134,8 @@ BooplandI18n.register('sandglass-mouse', {
     "full": "Carts full. Get the keys and reach the flag."
   },
   "ja": {
+    "shovel": "足元の砂を左右にスワイプかA/D。横に2マス投げ、1段降りる。",
+    "thrown": "砂の着地点を見よう。",
     "threeStars": "仲間を助けて、反転は{n}回以内。",
     "statusPrimary": "反転",
     "statusSecondary": "鍵・仲間",
@@ -195,6 +201,8 @@ BooplandI18n.register('sandglass-mouse', {
     "full": "砂は満杯。鍵を取って旗へ。"
   },
   "ko": {
+    "shovel": "발밑 모래를 좌우로 밀거나 A/D를 누르면 두 칸 옆으로 던지고 한 칸 내려가요.",
+    "thrown": "모래가 쌓일 곳을 살펴봐요.",
     "threeStars": "친구를 구하고 {n}번 이하로 뒤집으세요.",
     "statusPrimary": "뒤집기",
     "statusSecondary": "열쇠 · 친구",
@@ -260,6 +268,8 @@ BooplandI18n.register('sandglass-mouse', {
     "full": "다 채웠어요. 열쇠를 모아 깃발로 가요."
   },
   "fr": {
+    "shovel": "Balaye le grain sous tes pieds ou utilise A/D pour le lancer de deux cases et descendre.",
+    "thrown": "Regarde où tombe le grain.",
     "threeStars": "Sauve ton ami en {n} retournements maximum.",
     "statusPrimary": "Retournements",
     "statusSecondary": "Clé · Ami",
@@ -325,6 +335,8 @@ BooplandI18n.register('sandglass-mouse', {
     "full": "Chariots pleins. Prends les clés et rejoins le drapeau."
   },
   "de": {
+    "shovel": "Wische das Korn unter dir seitlich oder drücke A/D. Es fliegt zwei Felder, du sinkst eins.",
+    "thrown": "Achte auf die Landung des Korns.",
     "threeStars": "Rette deinen Freund mit höchstens {n} Drehungen.",
     "statusPrimary": "Drehungen",
     "statusSecondary": "Schlüssel · Freund",
@@ -390,6 +402,8 @@ BooplandI18n.register('sandglass-mouse', {
     "full": "Wagen voll. Schlüssel holen und zur Fahne."
   },
   "es": {
+    "shovel": "Desliza el grano bajo tus pies o pulsa A/D. Lánzalo dos casillas de lado y baja una.",
+    "thrown": "Mira dónde cae el grano.",
     "threeStars": "Rescata a tu amigo con un máximo de {n} giros.",
     "statusPrimary": "Giros",
     "statusSecondary": "Llave · Amigo",
@@ -455,6 +469,8 @@ BooplandI18n.register('sandglass-mouse', {
     "full": "Carros llenos. Recoge las llaves y llega a la bandera."
   },
   "pt-BR": {
+    "shovel": "Deslize o grão sob os pés ou use A/D. Jogue duas casas de lado e desça uma.",
+    "thrown": "Veja onde o grão cai.",
     "threeStars": "Salve seu amigo virando a ampulheta no máximo {n} vezes.",
     "statusPrimary": "Viradas",
     "statusSecondary": "Chave · Amigo",
@@ -520,6 +536,8 @@ BooplandI18n.register('sandglass-mouse', {
     "full": "Carrinhos cheios. Pegue as chaves e vá à bandeira."
   },
   "vi": {
+    "shovel": "Vuốt hạt dưới chân hoặc nhấn A/D để ném ngang hai ô và hạ xuống một ô.",
+    "thrown": "Xem hạt rơi ở đâu.",
     "threeStars": "Cứu bạn và lật đồng hồ tối đa {n} lần.",
     "statusPrimary": "Lật",
     "statusSecondary": "Khóa · Bạn",
@@ -585,6 +603,8 @@ BooplandI18n.register('sandglass-mouse', {
     "full": "Xe đầy rồi. Lấy hết chìa và tới cờ."
   },
   "tr": {
+    "shovel": "Alttaki kumu yana kaydır veya A/D ile iki kare yana at ve bir kare in.",
+    "thrown": "Kumun nereye düştüğüne bak.",
     "threeStars": "Arkadaşını kurtar ve en fazla {n} kez çevir.",
     "statusPrimary": "Çevirme",
     "statusSecondary": "Anahtar · Dost",
@@ -650,6 +670,8 @@ BooplandI18n.register('sandglass-mouse', {
     "full": "Arabalar doldu. Anahtarları al ve bayrağa git."
   },
   "id": {
+    "shovel": "Geser pasir di bawah kaki atau tekan A/D. Lempar dua petak ke samping dan turun satu.",
+    "thrown": "Lihat di mana pasir jatuh.",
     "threeStars": "Selamatkan temanmu dengan maksimal {n} kali membalik jam pasir.",
     "statusPrimary": "Balikan",
     "statusSecondary": "Kunci · Teman",
@@ -715,6 +737,8 @@ BooplandI18n.register('sandglass-mouse', {
     "full": "Gerobak penuh. Ambil semua kunci dan capai bendera."
   },
   "zh-TW": {
+    "shovel": "從腳下砂粒向左或右劃，或按 A/D，把砂拋出兩格，自己降一格。",
+    "thrown": "砂已拋出，留意新的落點。",
     "threeStars": "救出夥伴，翻面不超過 {n} 次。",
     "statusPrimary": "翻轉",
     "statusSecondary": "鑰匙 · 夥伴",
@@ -780,6 +804,8 @@ BooplandI18n.register('sandglass-mouse', {
     "full": "砂已裝滿，取齊鑰匙，到旗子旁。"
   },
   "ru": {
+    "shovel": "Смахните песчинку под лапами или нажмите A/D. Она сдвинется на две клетки, мышь опустится на одну.",
+    "thrown": "Следите за падением песчинки.",
     "threeStars": "Спаси друга, перевернув часы не больше {n} раз.",
     "statusPrimary": "Перевороты",
     "statusSecondary": "Ключ · Друг",
@@ -845,6 +871,8 @@ BooplandI18n.register('sandglass-mouse', {
     "full": "Вагонетки полны. Собери ключи и иди к флажку."
   },
   "it": {
+    "shovel": "Scorri il granello sotto i piedi o premi A/D per lanciarlo di due caselle e scendere di una.",
+    "thrown": "Guarda dove cade il granello.",
     "threeStars": "Salva il tuo amico con al massimo {n} capovolgimenti.",
     "statusPrimary": "Giri",
     "statusSecondary": "Chiave · Amico",

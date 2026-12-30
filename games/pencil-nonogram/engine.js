@@ -59,6 +59,17 @@
   function compatible(board, line) {
     return line.options.filter(row => line.indices.every((index,i) => !board[index] || (board[index] === 1) === !!row[i]));
   }
+  // Test one player-chosen arrangement against each crossing line. The
+  // candidate can be locally consistent and still fail later in the puzzle.
+  function tryLine(board, lines, line, row) {
+    const size = line.indices.length;
+    if (!lines.includes(line) || !compatible(board, line).includes(row)) return null;
+    const preview = board.slice();
+    line.indices.forEach((index, j) => { preview[index] = row[j] || -1; });
+    const offset = line.axis === 'rows' ? size : 0;
+    const counts = row.map((_, j) => compatible(preview,lines[offset+j]).length);
+    return {preview, counts};
+  }
   function forced(board, line, choices) {
     if (!choices.length) return [];
     return line.indices.flatMap((index, i) => {
@@ -101,6 +112,6 @@
     }
     return best;
   }
-  root.PencilEngine = Object.freeze({ runs, equal, clues, options, solved, mistakes, linesFor, compatible, forced, deduce, hint });
+  root.PencilEngine = Object.freeze({ runs, equal, clues, options, solved, mistakes, linesFor, compatible, tryLine, forced, deduce, hint });
   if (typeof module !== 'undefined' && module.exports) module.exports = root.PencilEngine;
 })(typeof window === 'undefined' ? globalThis : window);

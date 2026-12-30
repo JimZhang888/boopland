@@ -1,5 +1,9 @@
 BooplandI18n.register('twin-stamps', {
   'zh-CN': {
+    clearPins: "清除标记",
+    tracePins: "比章",
+    findSpot: "去投递",
+    traceRule: "点上方印章，再点地图上的同图案。虚框只按你选的两处推断。",
     title: '只寄两枚图章',
     goal: '同桌两人只靠两枚图章传递目的地。换手后地图旋转，少了标记，还能看懂暗号吗？',
     help: '玩法',
@@ -69,6 +73,10 @@ BooplandI18n.register('twin-stamps', {
     no: '没有',
   },
   en: {
+    clearPins: "Clear marks",
+    tracePins: "Match",
+    findSpot: "Deliver",
+    traceRule: "Pick a stamp above, then a matching spot. Dashes use only your two marks.",
     title: 'Two Stamps Only',
     goal: 'Send a secret destination with two stamps. Pass the screen. Can your partner read a rotated map with missing landmarks?',
     help: 'How to play',
@@ -138,6 +146,10 @@ BooplandI18n.register('twin-stamps', {
     no: 'No',
   },
   ja: {
+    clearPins: "印を消す",
+    tracePins: "照合",
+    findSpot: "届ける",
+    traceRule: "上の印を選び同じ絵を押す。点線は選んだ2点だけから推定。",
     title: 'はんこは二つだけ',
     goal: 'はんこ二つで目的地を伝えよう。交代すると地図が回転し、目印も減るよ。',
     help: '遊び方',
@@ -207,6 +219,10 @@ BooplandI18n.register('twin-stamps', {
     no: 'なし',
   },
   ko: {
+    clearPins: "표시 지우기",
+    tracePins: "대조",
+    findSpot: "배달",
+    traceRule: "위 도장과 같은 그림을 눌러요. 점선은 고른 두 곳만 기준으로 해요.",
     title: '도장은 두 개만',
     goal: '도장 두 개로 목적지를 알려요. 기기를 넘기면 지도가 돌고 표식이 줄어요.',
     help: '게임 방법',
@@ -276,6 +292,10 @@ BooplandI18n.register('twin-stamps', {
     no: '없음',
   },
   fr: {
+    clearPins: "Effacer les repères",
+    tracePins: "Comparer",
+    findSpot: "Livrer",
+    traceRule: "Choisis un timbre puis son motif. Les pointillés suivent tes deux repères.",
     title: 'Deux timbres seulement',
     goal: 'Indique un lieu avec deux timbres. Passe l’écran à ton partenaire qui verra une carte tournée avec moins de repères.',
     help: 'Comment jouer',
@@ -346,6 +366,10 @@ BooplandI18n.register('twin-stamps', {
     no: 'Non',
   },
   de: {
+    clearPins: "Marken löschen",
+    tracePins: "Abgleich",
+    findSpot: "Zustellen",
+    traceRule: "Wähle Stempel und passendes Bild. Die Striche beruhen nur auf deinen zwei Markierungen.",
     title: 'Nur zwei Stempel',
     goal: 'Übermittle dein Ziel mit zwei Stempeln. Dein Gegenüber bekommt eine gedrehte Karte mit weniger Merkmalen.',
     help: 'Spielregeln',
@@ -415,6 +439,10 @@ BooplandI18n.register('twin-stamps', {
     no: 'Nein',
   },
   es: {
+    clearPins: "Borrar marcas",
+    tracePins: "Comparar",
+    findSpot: "Entregar",
+    traceRule: "Elige sello y dibujo. Las líneas usan solo tus dos marcas.",
     title: 'Solo dos sellos',
     goal: 'Indica un destino con dos sellos. Pasa la pantalla. El mapa gira y pierde algunas señales.',
     help: 'Cómo jugar',
@@ -485,6 +513,10 @@ BooplandI18n.register('twin-stamps', {
     no: 'No',
   },
   'pt-BR': {
+    clearPins: "Apagar marcas",
+    tracePins: "Comparar",
+    findSpot: "Entregar",
+    traceRule: "Escolha selo e desenho. O tracejado só usa suas duas marcas.",
     title: 'Só dois carimbos',
     goal: 'Indique o destino com dois carimbos. Passe a tela. O mapa gira e perde algumas referências.',
     help: 'Como jogar',
@@ -555,6 +587,10 @@ BooplandI18n.register('twin-stamps', {
     no: 'Não',
   },
   "vi": {
+    clearPins: "Xóa dấu",
+    tracePins: "Đối chiếu",
+    findSpot: "Giao thư",
+    traceRule: "Chọn dấu rồi chạm hình khớp. Khung nét đứt chỉ dựa trên hai điểm đã chọn.",
     "title": "Chỉ hai con dấu",
     "goal": "Hai người chỉ dùng hai con dấu để báo điểm đến. Chuyền màn hình cho nhau. Khi bản đồ xoay và vài mốc biến mất, bạn còn đọc được mật mã không?",
     "help": "Cách chơi",
@@ -624,6 +660,10 @@ BooplandI18n.register('twin-stamps', {
     "no": "Không"
   },
   "tr": {
+    clearPins: "İşaretleri sil",
+    tracePins: "Eşleştir",
+    findSpot: "Teslim et",
+    traceRule: "Pulu ve eşleşen resmi seç. Kesikler yalnızca iki işaretine göre çizilir.",
     "title": "Sadece iki damga",
     "goal": "Gideceğin yeri iki damgayla anlat, sonra ekranı arkadaşına ver. Harita dönüp bazı işaretler kaybolunca şifreni çözebilecek mi?",
     "help": "Nasıl oynanır",
@@ -693,6 +733,10 @@ BooplandI18n.register('twin-stamps', {
     "no": "Hayır"
   },
   "id": {
+    clearPins: "Hapus tanda",
+    tracePins: "Cocokkan",
+    findSpot: "Kirim",
+    traceRule: "Pilih cap dan gambar yang sama. Garis putus hanya memakai dua tandamu.",
     "title": "Dua Cap Saja",
     "goal": "Beri tahu temanmu tempat tujuan dengan dua cap, lalu serahkan layar. Bisakah ia memecahkan sandimu setelah peta berputar dan beberapa penanda hilang?",
     "help": "Cara bermain",
@@ -762,6 +806,10 @@ BooplandI18n.register('twin-stamps', {
     "no": "Tidak"
   },
   "zh-TW": {
+    clearPins: "清除標記",
+    tracePins: "比章",
+    findSpot: "去投遞",
+    traceRule: "點上方印章，再點地圖上的同圖案。虛框只按你選的兩處推斷。",
     "title": "只寄兩枚圖章",
     "goal": "同桌兩人只靠兩枚圖章傳遞目的地。換手後地圖旋轉，少了標記，還能看懂暗號嗎？",
     "help": "玩法",
@@ -831,6 +879,10 @@ BooplandI18n.register('twin-stamps', {
     "no": "沒有"
   },
   "ru": {
+    clearPins: "Снять метки",
+    tracePins: "Сверить",
+    findSpot: "Доставить",
+    traceRule: "Выберите марку и такой же знак. Пунктир опирается только на две ваши отметки.",
     "title": "Всего две печати",
     "goal": "Зашифруйте место двумя печатями и передайте устройство напарнику. Карта повернётся, часть ориентиров исчезнет. Удастся ли прочесть послание?",
     "help": "Как играть",
@@ -900,6 +952,10 @@ BooplandI18n.register('twin-stamps', {
     "no": "Нет"
   },
   "it": {
+    clearPins: "Togli i segni",
+    tracePins: "Confronta",
+    findSpot: "Consegna",
+    traceRule: "Scegli timbro e figura uguale. Il tratteggio usa solo i tuoi due segni.",
     "title": "Solo due timbri",
     "goal": "Indica la meta con due timbri e passa il dispositivo all’altra persona. Saprà decifrare il messaggio quando la mappa ruota e alcuni riferimenti spariscono?",
     "help": "Come si gioca",

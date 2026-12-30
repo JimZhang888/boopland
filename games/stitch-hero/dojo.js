@@ -27,10 +27,10 @@ const Dojo = (() => {
   const rewards={2:['odd','twins'],5:['any','fan'],9:['forge','shell']};
   function deck(i,picks) {
     const when=['block','hit'], what=['pin','mend','maul'];
-    if(i>=2){when.push('first');what.push('focus')}
+    if(i>=2){when.push('first','bare');what.push('focus')}
     if(i>=3)when.push('gain');
     if(i>=4)when.push('last');
-    if(i>=5){when.push('even');what.push('kick')}
+    if(i>=5){when.push('even','deflect');what.push('kick')}
     for(const code of picks){
       if(['odd','any'].includes(code))when.push(code);
       if(['twins','fan'].includes(code))what.push(code);
@@ -82,8 +82,8 @@ const Dojo = (() => {
           }else{
             if(what==='maul')hammers--;
             if(what==='kick')shield--;
-            if((what==='pin'&&ban==='n')||(what==='maul'&&ban==='h')||(what==='kick'&&ban==='k')){add('repel',j);continue}
-            if(!room){add('capped',j);continue}
+            if((what==='pin'&&ban==='n')||(what==='maul'&&ban==='h')||(what==='kick'&&ban==='k')){add('repel',j);trigger('deflect');continue}
+            if(!room){add('capped',j);trigger('deflect');continue}
             const power=(what==='kick'?3:what==='pin'?1:2)+charge;
             const n=Math.min(hp,power,room);
             hp-=n;
@@ -94,6 +94,9 @@ const Dojo = (() => {
           }
         }
       }
+      // The last shield opens a reaction window before the regular row order.
+      // Spending a shield on a kick does not cause a second block.
+      if(!shield)trigger('bare');
       trigger('base');
       if(hp===0){add('win');break}
       if(turn===beats.length-1)add('survive',-1,hp);

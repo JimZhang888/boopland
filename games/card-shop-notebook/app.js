@@ -98,10 +98,41 @@
   function tabs() {
     $('tabs').innerHTML = ['shop', 'album', 'upgrades', 'ledger'].map(k => btn(text('tab' + k[0].toUpperCase() + k.slice(1)), 'tab', 'data-tab="' + k + '" aria-pressed="' + (tab === k) + '"', false, tab === k ? 'selected' : '')).join('');
   }
+  function pairOptions() {
+    if(E.currentGuest(state)?.quantity!==2 || !state.shelf[selected])return [];
+    return E.SETS.filter(x=>x.id!==selected && E.unlocked(state,x.id) && state.shelf[x.id]);
+  }
+  function pairTag() {
+    if(!pairOptions().length)return '<div class="product-art">'+A.card(selected*12+[0,1,7,9][selected])+'</div>';
+    return btn('1＋1','mix','aria-label="'+text('mix')+'" title="'+text('mix')+'"',false,'pair-open');
+  }
+  function pairQuote() {
+    const guest=E.currentGuest(state);
+    const prices=state.prices.map((p,i)=>Math.min(p,i===selected?Math.floor(guest.budget/2):Math.ceil(guest.budget/2)));
+    showModal('mix',{pair:pairOptions()[0].id,prices});
+  }
+  function pairArgs() {
+    const {pair,prices}=modalData;
+    return {set:selected,pair,price:prices[selected],second:prices[pair]};
+  }
+  function pairPanel(quote) {
+    const g=E.currentGuest(state), {pair,prices}=modalData;
+    const tag=id=>{
+      const price=prices[id],limit=4*E.SETS[id].price;
+      const step=(n,key,label,blocked)=>btn(label,'mixPrice','aria-label="'+escape(series(id))+' '+text(key)+'" data-set="'+id+'" data-delta="'+n+'"',blocked);
+      return '<section>'+A.card(id*12+[0,1,7,9][id])+'<strong>'+(id===g.set?'♥ ':'')+escape(series(id))+'</strong><small>'+text('list')+' '+E.SETS[id].price+' · '+Math.round(E.demand(state,id,price)*100)+'%</small>'+
+        '<div>'+step(-1,'decrease','−',price<=1)+'<b>'+price+'</b>'+step(1,'increase','+',price>=limit)+'</div></section>';
+    };
+    const list=pairOptions();
+    const choices=list.length>1?'<div class="pair-options">'+list.map(x=>btn(escape(series(x.id)),'mixSet','data-set="'+x.id+'" aria-pressed="'+(x.id===pair)+'"')).join('')+'</div>':'';
+    return choices+'<div class="pair-cards">'+tag(selected)+tag(pair)+'</div>'+
+      '<p class="pair-result" data-over="'+!quote.probability+'">'+text('budgetShort')+' '+quote.amount+'/'+g.budget+' · '+text('margin')+' '+quote.margin+' · '+text('demand',{n:Math.round(quote.probability*1000)/10})+'</p>'+
+      '<p>'+text('mixInfo')+'</p><small>'+text('marginNote')+'</small>';
+  }
   function shopPanel() {
     const isOpen = E.unlocked(state, selected), manageable = canManage() && isOpen, p = state.prices[selected];
     const chances = E.currentGuest(state) ? Math.round(E.demand(state, selected) * 100) : null;
-    return '<div class="product"><div class="product-heading"><div class="product-art">' + A.card(selected * 12+[0,1,7,9][selected]) + '</div><div><h3>' + escape(series(selected)) + '</h3><p>' + (isOpen ? text('wholesale', { n: E.cost(state, selected) }) : text('locked', { n: E.SETS[selected].unlock })) + '</p></div></div>'
+    return '<div class="product"><div class="product-heading">' + pairTag() + '<div><h3>' + escape(series(selected)) + '</h3><p>' + (isOpen ? text('wholesale', { n: E.cost(state, selected) }) : text('locked', { n: E.SETS[selected].unlock })) + '</p></div></div>'
       + '<div class="inventory-row"><span>' + text('stock') + ' <b>' + state.stock[selected] + '</b></span><span>' + text('shelf') + ' <b>' + state.shelf[selected] + '/' + E.capacity(state) + '</b></span></div>'
       + '<div class="price-row">' + btn('−', 'price', 'data-delta="-1" aria-label="' + text('decrease') + '"', !manageable || p <= 1)
       + btn('<span>'+text('price')+' · '+text('list')+' '+E.SETS[selected].price+'</span><strong>'+p+'</strong>','resetPrice','',!manageable,'price-value') + btn('+', 'price', 'data-delta="1" aria-label="' + text('increase') + '"', !manageable || p >= E.SETS[selected].price * 4) + '</div>'
@@ -156,7 +187,7 @@
   function goalChoices() {
     return '<p>' + text('chooseGoal') + '</p><div class="goal-options">' + ['shop','album','club'].map(goal => '<button class="goal-option ' + (draftGoal === goal ? 'selected' : '') + '" data-action="goal" data-goal="' + goal + '" aria-pressed="' + (draftGoal === goal) + '"><strong>' + A.seal(['shop','album','club'].indexOf(goal)+1)+text('goal'+goalKey(goal)) + '</strong><span>' + text('target'+goalKey(goal)) + '</span></button>').join('') + '</div>';
   }
-  function rules() { return ['how1','how2','how3','how4','how5','how6','planInfo','heartInfo','motifInfo','swapInfo','marathon'].map(i => '<p class="rule">' + text(i) + '</p>').join(''); }
+  function rules() { return ['how1','how2','how3','how4','how5','how6','planInfo','heartInfo','motifInfo','swapInfo','mixInfo','marathon'].map(i => '<p class="rule">' + text(i) + '</p>').join(''); }
   function showModal(kind, data = null) {
     if ($('modal-wrap').hidden) previousFocus = document.activeElement;
     $('modal-body').scrollTop=0;
@@ -168,7 +199,13 @@
   function drawModal() {
     let title = '', body = '', footer = '';
     $('modal').dataset.kind=modalKind;
-    if (modalKind === 'pause') {
+    if (modalKind === 'mix') {
+      const quote=E.bundle(state,pairArgs());
+      if(!quote)return hideModal();
+      title=t('mix');
+      body=pairPanel(quote);
+      footer=btn(text('cancel'),'dismiss')+btn(text('offer'),'bundle','',!quote.probability,'primary');
+    } else if (modalKind === 'pause') {
       title=t('pause');
       body='<div class="receipt">'+A.seal(state.daily.plan)+'<div><h3>'+text(goalTitle())+'</h3>'+text(state.long?'day28':'day',{n:state.day})+' · '+text(storageAvailable?'saved':'cannotSave')+'</div></div>';
       footer=btn(text('restart'),'restartAsk')+btn(text('continue'),'dismiss','',false,'primary');
@@ -214,20 +251,20 @@
     const hearts = state.daily.hearts, ink = state.ink;
     const result = E.act(state, action, args);
     if (!result.ok) { toast(t('err' + result.error)); return; }
-    if (['start','serve','swap','skip','next','extend'].includes(action)) {
+    if (['start','serve','bundle','swap','skip','next','extend'].includes(action)) {
       selected = E.currentGuest(state)?.set ?? (['extend','next'].includes(action)?E.trend(state):selected);
       tab='shop'; $('panel').scrollTop=0;
     }
     persist(); render();
-    if (['start','serve','swap','skip'].includes(action)) $('scene').classList.add('arrive');
+    if (['start','serve','bundle','swap','skip'].includes(action)) $('scene').classList.add('arrive');
     if (action === 'open') showModal('pack', result);
     else if (action === 'close') showModal(state.phase === 'ended' ? 'ending' : 'report', result.report);
     else if (action==='next'||action==='extend'||action==='plan'||action==='wish') { hideModal(); if (action==='plan') toast(t(planKeys[state.daily.plan])+' −12'); }
     else if (action === 'start') return;
     else if (action === 'craft') { drawModal(); toast(t('fresh')); }
     else if (action === 'showcase') { hideModal(); toast(t('displayed')); }
-    else if (action==='serve'||action==='skip'||action==='swap') {
-      if (action==='swap') hideModal();
+    else if (action==='serve'||action==='skip'||action==='swap'||action==='bundle') {
+      if (action==='swap'||action==='bundle') hideModal();
       const diff = state.daily.hearts-hearts;
       const note = action==='swap' ? '☆ '+cardName(result.take) : result.sold ? t('soldToast',{n:result.sold,amount:result.amount}) : t('noSale');
       toast(note);
@@ -246,6 +283,16 @@
     if (!button || button.disabled) return;
     const action = button.dataset.action;
     if (['club','pause','exchange'].includes(action)) showModal(action);
+    else if (action==='mix' && pairOptions().length) pairQuote();
+    else if ((action==='mixSet'||action==='mixPrice') && modalKind==='mix') {
+      const {set,delta}=button.dataset,scroll=$('modal-body').scrollTop;
+      if(action==='mixSet') modalData.pair=Number(set);
+      else modalData.prices[set]+=Number(delta);
+      drawModal();
+      $('modal-body').scrollTop=scroll;
+      $('modal-body').querySelector('[data-action="'+action+'"][data-set="'+set+'"]'+(delta?'[data-delta="'+delta+'"]':''))?.focus({preventScroll:true});
+    }
+    else if (action==='bundle' && modalKind==='mix') execute('bundle',pairArgs());
     else if (action==='toAlbum') {hideModal();tab='album';render();$('panel').scrollTop=0;}
     else if (action==='plan') execute('plan',{plan:Number(button.dataset.plan)});
     else if (action==='swap') execute('swap',{card:Number(button.dataset.card),take:Number(button.dataset.take)});

@@ -235,6 +235,7 @@
   }
   function intent(n) {
     const k = r.intent(n);
+    if (k.mirror) return (n % 10) + ' ⇄';
     return k.double
       ? (n % 10) + '×2'
       : k.armor
@@ -246,6 +247,18 @@
             : String(n);
   }
   function paint(s, p, tr, i, mood = 0) {
+    if (p?.test != null) {
+      const future = r.play(s, p.test);
+      const sample = paint(future, p.tryPick, tr, i);
+      const m = p.tryPick?.m;
+      return {
+        ...sample,
+        cue: '↳ ' + tr('drill') + (m == null ? '' : ' · ' + sample.cue),
+        actions: m == null
+          ? [...sample.actions, ['undrill', '↩', false, false, tr('now')]]
+          : [['clear',tr('clear')],['undrill',tr('now'),true]],
+      };
+    }
     const x = s.relay ? (s.phase ? 1 : 5) : i < 0 ? 0 : Math.floor((i % 72) / 12),
       last = s.end ? s.row[4 + Math.max(0, s.turn - 1)] : s.row[s.turn + 4],
       rule = r.intent(last);
@@ -381,7 +394,7 @@
         ),
       )
       .join('');
-    const special = rule.double
+    const special = rule.mirror ? 'mirror' : rule.double
       ? 'double'
       : rule.exact
         ? 'exact'
@@ -391,7 +404,8 @@
             ? 'lock'
             : 'first';
     const cue = choice
-      ? tr('preview', { d: Math.min(s.hp, lost), a: s.hp > lost ? strike : 0 })
+      ? tr('preview', { d: Math.min(s.hp, lost), a: s.hp > lost ? strike : 0 }) +
+        (rule.mirror && !after.end ? ' · ⇄ ' + tr('blade') + ' ' + after.sword : '')
       : tr(special);
     const labels = hot.map((k, i) => {
       const col = Math.floor(k / 7);
@@ -425,12 +439,20 @@
       actions: choice
         ? [
             ['clear', tr('clear')],
+            ...(!after.end ? [['drill', tr('drill')]] : []),
             ['fight', tr('fight'), true],
           ]
         : labels.concat(src >= 0 ? [['clear', '×']] : []),
     };
   }
   function select(s, p, k, to) {
+    if (p?.test != null) {
+      if (k === 'undrill') return { pick: suggest(p.test) };
+      if (k === 'fight' || k === 'drill') return null;
+      const next = select(r.play(s, p.test), p.tryPick, k, to);
+      return next && { pick: { ...p, tryPick: next.pick } };
+    }
+    if (k === 'drill' && p?.m != null && !r.play(s,p.m).end) return { pick: { test: p.m } };
     if (k === 'clear') return {};
     if (k === 'fight') return { m: p?.m };
     const opts = r.options(s),
@@ -489,7 +511,7 @@
           g(278, 66, digit(1, [0])) +
           sword(337, 71, 0.88),
         '0 0 384 130',
-      ) + ['steps', 'sample', 'more'].map((k) => '<p>' + tr(k) + '</p>').join('')
+      ) + ['steps', 'sample', 'more', 'drillRule'].map((k) => '<p>' + tr(k) + '</p>').join('')
     );
   }
   function outcome(s, ok) {
@@ -528,8 +550,9 @@
       part(2, tr('shield'), list(10)),
       part(3, tr('blade'), list(10)),
     ];
-    const attacks = list(70).map((i) => {
+    const attacks = list(80).map((i) => {
       const u = r.intent(i);
+      if (u.mirror) return intent(i) + ' ' + tr('mirror');
       return u.lock < 0 ? intent(i) : (i % 10) + ' ◈ ' + tr(cols[u.lock]);
     });
     return pieces.concat(row.slice(4).map((_, j) => part(j + 4, tr('bite') + ' ' + (j + 1), attacks)));

@@ -22,7 +22,7 @@ class Kitchen {
     this.priority=priority;
     this.guests=[0,1,2,3].map(i=>({
       i,fav:([0,2,1,0][i]+round)%3,score:0,streak:0,good:0,bad:0,likes:0,
-      wait:i*.21+.42,aim:null,plan:null,flight:null,notice:null,cool:0
+      wait:i*.21+.42,aim:null,press:false,dip:null,plan:null,flight:null,notice:null,cool:0
     }));
     this.id=0;
     this.food=[];
@@ -66,6 +66,19 @@ class Kitchen {
       if(gap>best){best=gap;x=p.x;y=p.y}
     }
     this.add(type,x,y,0);
+  }
+  simmer(dt){
+    for(const food of this.food)food.dipping=false;
+    for(let i=0;i<this.humans;i++){
+      const g=this.guests[i];
+      const f=g.press&&g.aim&&!g.cool?this.nearest(g.aim):null;
+      if(!f||f.type===3||this.queue.some(c=>c.f===f)){g.dip=null;continue}
+      if(g.dip?.id!==f.id)g.dip={id:f.id,start:this.time};
+      if(this.time-g.dip.start<.12||f.dipping)continue;
+      // A submerged bite cooks faster for everyone. Even two chopsticks
+      // together cannot double the heat or reserve it against a rival.
+      f.dipping=true;f.age+=dt*1.8;
+    }
   }
   move(dt){
     const flow=(this.round===2?-.62:.295)*(this.double?1.32:1);
@@ -179,7 +192,7 @@ class Kitchen {
     this.time+=dt;
     this.left=Math.max(0,(this.series?20:30)-this.time);
     if(this.left<1e-7)this.left=0;
-    this.move(dt);
+    this.simmer(dt);this.move(dt);
     for(const g of this.guests){
       g.cool=Math.max(0,g.cool-dt);
       if(g.i>=this.humans)this.think(g,dt);

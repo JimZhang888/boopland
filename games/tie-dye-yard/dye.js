@@ -148,6 +148,21 @@
  const blank=()=>({fold:0,base:-1,ties:[],drops:[]});
  const equal=(p,q)=>p.x===q.x&&p.y===q.y;
  const radii={tie:[.13,.23,.32],drop:[.28,.45]};
+ // A brush stroke is made of ordinary drops. Each can be moved or lifted
+ // later. Keep the whole stroke within the fold and the 20-drop limit.
+ function trail(d,from,to,r,c,snap=false){
+   const distance=Math.hypot(to.x-from.x,to.y-from.y);
+   const intervals=distance<.05?0:Math.ceil(distance/(r*.34));
+   const drops=d.drops.slice();
+   for(let i=0;i<=intervals;i++){
+     const t=intervals?i/intervals:1;
+     const p=place(d.fold,from.x+(to.x-from.x)*t,from.y+(to.y-from.y)*t,snap);
+     if(drops.some(q=>equal(q,p)))continue;
+     if(drops.length>=20)return null;
+     drops.push({...p,r:r*(intervals?1-.7*t:1),c});
+   }
+   return {...d,drops};
+ }
  function refold(d,fold){
    const result={...d,fold};
    for(const k of ['ties','drops']){
@@ -172,5 +187,5 @@
    }
    return {tool:'ready'};
  }
- return {palette,foldXY,inside,place,render,grade,recipe,valid,total:36,blank,radii,refold,guide,equal};
+ return {palette,foldXY,inside,place,render,grade,recipe,valid,total:36,blank,radii,refold,guide,equal,trail};
 });

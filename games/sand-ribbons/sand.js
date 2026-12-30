@@ -23,7 +23,7 @@ const Sand = (() => {
 
   // Each row is visited after the row below it. A grain can only fall once
   // per step. Alternate scan directions and randomise equal downhill choices.
-  function flow(a, start, seed) {
+  function flow(a, start, seed, tilt=0) {
     let parity = 0, top = start;
     const random = rand(seed);
     return () => {
@@ -42,9 +42,13 @@ const Sand = (() => {
             const l = x>0 && !a[j-1] && j+W<N && !a[j+W-1];
             const r = x<W-1 && !a[j+1] && j+W<N && !a[j+W+1];
             if (!(l || r)) { first = y; continue; }
-            const d = l && r ? (random() < .5 ? -1 : 1) : l ? -1 : 1;
+            const d = l && r ? tilt || (random() < .5 ? -1 : 1) : l ? -1 : 1;
             j+=d;
             if (x+2*d>=0 && x+2*d<W && !a[j+d] && !a[j-W] && random()<.76) j+=d;
+          } else if(tilt && x+tilt>=0 && x+tilt<W && !a[j+tilt] && !a[i+tilt] && random()<.52) {
+            // Lean only falling grains into open space. A resting layer
+            // cannot slide sideways forever or pass through a wall.
+            j+=tilt;
           }
           a[j]=c; a[i]=0;
           moved=true;
@@ -55,8 +59,8 @@ const Sand = (() => {
       return moved;
     };
   }
-  function settle(a,start,seed) {
-    const step=flow(a,start,seed);
+  function settle(a,start,seed,tilt=0) {
+    const step=flow(a,start,seed,tilt);
     while(step()) { /* Every move strictly decreases potential energy. */ }
     return a;
   }
@@ -206,7 +210,7 @@ const Sand = (() => {
       g.q.push(next);
     }
     const s=shape(g.q[0]);
-    g.x=Math.floor((W-s.w)/2); g.y=0; g.swapped=false;
+    g.x=Math.floor((W-s.w)/2); g.y=0; g.swapped=false; g.tilt=0;
   }
   function create(id, seed) {
     const g={a:base(Math.max(0,id-1)), id, seed, turn:0, score:0, ribbons:0, bestChain:0,

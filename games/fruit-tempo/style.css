@@ -335,3 +335,12 @@ h2{font-size:clamp(21px,4vmin,28px);padding:0 43px;overflow-wrap:anywhere}
   .mistake{font-size:14px}
 }
 :root:lang(vi) { --sketch: "Palatino Linotype", "Times New Roman", serif; }
+
+#match.relay #level{color:#355b40;background-color:#e5efdd}
+#match.relay #plates[data-count="8"]{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+#match.relay #plates[data-count="8"] .plate{grid-column:auto}
+.relay .plate.off-path{opacity:.54;filter:grayscale(.58);border-style:dashed}
+.relay .plate:not(.off-path):not(.taken):not(.hint){box-shadow:inset 0 0 0 2px var(--green)}
+@media(max-width:400px){
+  .relay #plates[data-count="8"] .price,.relay #plates[data-count="8"] .price b{font-size:13px;gap:2px}
+}

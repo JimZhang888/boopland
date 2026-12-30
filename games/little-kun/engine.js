@@ -18,7 +18,7 @@
       this.combo = 0; this.comboTime = 0; this.pearlTime = 15; this.surge = 0; this.won = false;
       this.player = { x: 2400, y: 1800, vx: 0, vy: 0, radius: 18, angle: 0 };
       this.fish = []; this.pearls = []; this.events = []; this.nextId = 0;
-      this.traits = []; this.shell = false; this.echo = 0; this.tide = 0;
+      this.eddy = null; this.traits = []; this.shell = false; this.echo = 0; this.tide = 0;
       this.seals = 0; this.rushMeals = 0; this.rareTime = 2; this.route = 0;
       this.leaderMeal = false; this.breathMeals = 0; this.twinMeals = 0; this.inStream = false;
       this.crossing = 0; this.caughtRay = false; this.returnTime = 0;
@@ -89,7 +89,7 @@
       this.fish = this.fish.filter(f => f.rare === undefined);
       this.rareTime = this.won ? .65 : 1.1;
       this.tide = this.player.y + (this.won ? 200 : 115);
-      this.inStream = false;
+      this.inStream = false; this.eddy = null;
     }
     streamY(x) { return this.tide + Math.sin(x / 225) * 50; }
     streamAt(x, y) {
@@ -165,6 +165,14 @@
       f.x += (Math.cos(f.angle) * speed + this.streamAt(f.x, f.y) * 85) * dt;
       f.y += Math.sin(f.angle) * speed * dt;
       if (relation !== 'food') return;
+      if (this.eddy) {
+        const dx = this.eddy.x - f.x, dy = this.eddy.y - f.y;
+        if (dx * dx + dy * dy < this.eddy.radius ** 2) {
+          // A fixed feeding spot, carried along by the current. Bites still require contact.
+          f.x += (dx * 3.2 - dy * 2.4) * dt;
+          f.y += (dy * 3.2 + dx * 2.4) * dt;
+        }
+      }
       const pull = this.pull();
       if (dist < pull.range) {
         f.x += (p.x - f.x) * dt * pull.rate;
@@ -178,6 +186,14 @@
       if (this.traits.includes(0) && Math.hypot(this.player.vx, this.player.vy) < 130)
         return {range:this.player.radius + 105, rate:3};
       return {range:0, rate:0};
+    }
+    brake() {
+      if (this.status !== 'playing' || this.won || this.dash <= 0) return false;
+      const p = this.player;
+      p.vx = p.vy = this.dash = 0;
+      if (this.traits.includes(3)) this.echo = .4;
+      this.eddy = { x:p.x, y:p.y, life:1.45, radius:p.radius + 138 };
+      return true;
     }
     ability() {
       if (this.status !== 'playing' || this.cooldown > 0 || this.energy < (this.won ? 50 : 30)) return false;
@@ -227,6 +243,11 @@
     update(dt, input) {
       const p = this.player;
       this.time += dt;
+      if (this.eddy) {
+        this.eddy.x += this.streamAt(this.eddy.x, this.eddy.y) * 85 * dt;
+        this.eddy.life -= dt;
+        if (this.eddy.life <= 0) this.eddy = null;
+      }
       if (this.won && this.route < 3) this.returnTime += dt;
       this.echo = Math.max(0, this.echo - dt);
       if (this.dash > 0 && this.dash <= dt && this.traits.includes(3)) this.echo = .4;

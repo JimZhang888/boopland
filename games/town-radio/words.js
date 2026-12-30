@@ -1,5 +1,7 @@
 BooplandI18n.register("town-radio", {
   "zh-CN": {
+    "zone": "定向",
+    "targetTip": "点最后一位听众，再点铺子。只播给这排队首到绿框末端。",
     "radio": "广播",
     "help": "玩法",
     "close": "关闭",
@@ -58,7 +60,7 @@ BooplandI18n.register("town-radio", {
     "title": "小镇广播站",
     "description": "等第一位走过路口，再广播叫余下几位去喝茶，别让小店挤满。",
     "quick": "先看最右边的客人。点店铺广播，或直接放行一位。",
-    "how": "大图案是当前去处，下方小图案是愿去的店。广播会把队中所有愿意的人一起改道，再放行一位。每个座位只用一次，送完就赢。开市后自动逐个放行，随时可暂停。",
+    "how": "大图案是当前去处，下方小图案是愿去的店。广播会把队中所有愿意的人一起改道，再放行一位。每个座位只用一次，送完就赢。开市后自动逐个放行，随时可暂停。 剩余至少两次广播时可选定向。点同一排的末位听众，再点店铺。只改道从队首到他之间愿意去的人，消耗两次并放行这一排的第一位。",
     "main": "主线",
     "extra": "番外",
     "review": "本局复盘",
@@ -79,6 +81,8 @@ BooplandI18n.register("town-radio", {
     "newRule": "先点一排，绿勾标出本回合放行的街道。广播会同时改变两排的去处，但只有选中街道最右边的人进店。"
   },
   "en": {
+    "zone": "Focus",
+    "targetTip": "Pick the last listener, then a shop. Only the green stretch hears the call.",
     "radio": "Calls",
     "help": "How to play",
     "close": "Close",
@@ -137,7 +141,7 @@ BooplandI18n.register("town-radio", {
     "title": "Town Radio",
     "description": "Let one guest pass, then redirect the crowd before the shops fill.",
     "quick": "Rightmost goes first. Tap a shop to broadcast or let one pass.",
-    "how": "Big symbols show destinations, small ones are acceptable shops. A broadcast redirects everyone willing, then sends one guest. Seat everyone once. Start lets guests pass automatically. Pause anytime.",
+    "how": "Big symbols show destinations, small ones are acceptable shops. A broadcast redirects everyone willing, then sends one guest. Seat everyone once. Start lets guests pass automatically. Pause anytime. With at least two calls left, use Focus. Tap the last listener and then a shop. Willing guests from the front through that listener change plans. This costs two calls and admits the front guest in that queue.",
     "main": "Main",
     "extra": "Extra",
     "review": "Replay",
@@ -158,6 +162,8 @@ BooplandI18n.register("town-radio", {
     "newRule": "Tap a row to mark it with the green check. Both rows change destinations on a call. Only the rightmost guest on the marked street enters."
   },
   "ja": {
+    "zone": "範囲",
+    "targetTip": "最後の客を選んでから店を選ぶ。緑の範囲だけに放送。",
     "radio": "放送",
     "help": "遊び方",
     "close": "閉じる",
@@ -216,7 +222,7 @@ BooplandI18n.register("town-radio", {
     "title": "町の放送局",
     "description": "一人通してから放送。行列を満席になる前に誘導しよう。",
     "quick": "右端から出発。店をタップして放送、または一人通そう。",
-    "how": "大きな印は行き先、小さな印は行ける店。放送で希望者全員の行き先が変わり、一人通る。全員に席を。開始で自動進行、いつでも停止。",
+    "how": "大きな印は行き先、小さな印は行ける店。放送で希望者全員の行き先が変わり、一人通る。全員に席を。開始で自動進行、いつでも停止。 放送が2回以上残っていれば範囲を選べる。最後の客と店をタップ。先頭からそこまでの希望者だけ行き先を変更。放送2回でその列の先頭を通す。",
     "main": "本編",
     "extra": "外伝",
     "review": "振り返る",
@@ -237,6 +243,8 @@ BooplandI18n.register("town-radio", {
     "newRule": "列を選ぶと緑の印が付く。放送は両方の列に届くが店に入るのは選んだ列の右端だけ。"
   },
   "ko": {
+    "zone": "범위",
+    "targetTip": "끝 손님을 누르고 가게를 골라요. 초록 범위에만 들려요.",
     "radio": "방송",
     "help": "게임 방법",
     "close": "닫기",
@@ -295,7 +303,7 @@ BooplandI18n.register("town-radio", {
     "title": "마을 방송국",
     "description": "한 명이 지난 뒤 방송으로 손님들을 빈 가게에 보내요.",
     "quick": "맨 오른쪽부터 가요. 가게를 눌러 방송하거나 한 명을 보내요.",
-    "how": "큰 그림은 목적지, 작은 그림은 가능한 가게예요. 방송하면 원하는 손님 모두가 바꾸고 한 명이 가요. 모두 앉히세요. 시작하면 자동 진행하며 정지할 수 있어요.",
+    "how": "큰 그림은 목적지, 작은 그림은 가능한 가게예요. 방송하면 원하는 손님 모두가 바꾸고 한 명이 가요. 모두 앉히세요. 시작하면 자동 진행하며 정지할 수 있어요. 방송이 2번 이상 남으면 범위를 골라요. 마지막 손님과 가게를 누르면 그 줄 맨 앞부터 거기까지 원하는 사람만 바뀌어요. 2회를 쓰고 맨 앞 손님이 들어가요.",
     "main": "본편",
     "extra": "외전",
     "review": "다시 보기",
@@ -316,6 +324,8 @@ BooplandI18n.register("town-radio", {
     "newRule": "행을 고르면 초록 체크가 생겨요. 방송은 양쪽 행에 적용되지만 선택한 행의 맨 오른쪽만 들어가요."
   },
   "fr": {
+    "zone": "Cibler",
+    "targetTip": "Touche le dernier auditeur, puis la boutique. Seule la zone verte entend.",
     "radio": "Appels",
     "help": "Règles",
     "close": "Fermer",
@@ -374,7 +384,7 @@ BooplandI18n.register("town-radio", {
     "title": "Radio du bourg",
     "description": "Laisse passer un client puis annonce où aller pour éviter la foule.",
     "quick": "À droite d’abord. Touche une boutique ou laisse passer un client.",
-    "how": "Grand symbole pour la destination, petits pour les choix. Une annonce redirige tous les intéressés puis envoie un client. Une place par personne. Début lance le défilé automatique. Pause à volonté.",
+    "how": "Grand symbole pour la destination, petits pour les choix. Une annonce redirige tous les intéressés puis envoie un client. Une place par personne. Début lance le défilé automatique. Pause à volonté. Avec deux appels disponibles, cible une file. Touche le dernier auditeur puis une boutique. Seuls les volontaires du début de la file jusque-là changent. Le premier entre et tu dépenses deux appels.",
     "main": "Base",
     "extra": "Bonus",
     "review": "Revoir",
@@ -395,6 +405,8 @@ BooplandI18n.register("town-radio", {
     "newRule": "La coche verte marque la rue choisie. L’annonce change les deux files. Seul le client tout à droite de la rue cochée entre."
   },
   "de": {
+    "zone": "Gezielt",
+    "targetTip": "Tippe den letzten Gast und dann einen Laden an. Nur der grüne Bereich hört zu.",
     "radio": "Rufe",
     "help": "Anleitung",
     "close": "Schließen",
@@ -453,7 +465,7 @@ BooplandI18n.register("town-radio", {
     "title": "Stadtradio",
     "description": "Lass einen Gast vorbei und lenke dann die Menge um.",
     "quick": "Rechts beginnt. Tippe einen Laden an oder lass einen Gast durch.",
-    "how": "Großes Symbol zeigt das Ziel, kleine die Optionen. Der Ruf lenkt alle Interessierten um und schickt einen los. Für jeden einen Sitz. Start schickt automatisch, jederzeit anhalten.",
+    "how": "Großes Symbol zeigt das Ziel, kleine die Optionen. Der Ruf lenkt alle Interessierten um und schickt einen los. Für jeden einen Sitz. Start schickt automatisch, jederzeit anhalten. Ab zwei übrigen Durchsagen kannst du gezielt senden. Wähle den letzten Gast und einen Laden. Nur Interessierte bis dahin wechseln. Das kostet zwei Durchsagen und lässt den ersten Gast der Reihe ein.",
     "main": "Basis",
     "extra": "Extra",
     "review": "Rückblick",
@@ -474,6 +486,8 @@ BooplandI18n.register("town-radio", {
     "newRule": "Grüner Haken markiert die Straße. Durchsagen erreichen beide Reihen. Nur der Gast ganz rechts in der gewählten Reihe geht hinein."
   },
   "es": {
+    "zone": "Dirigir",
+    "targetTip": "Elige al último oyente y luego una tienda. Solo oye la zona verde.",
     "radio": "Avisos",
     "help": "Cómo jugar",
     "close": "Cerrar",
@@ -532,7 +546,7 @@ BooplandI18n.register("town-radio", {
     "title": "Radio del pueblo",
     "description": "Deja pasar a uno y anuncia el destino antes de llenar las tiendas.",
     "quick": "Empieza por la derecha. Toca una tienda o deja pasar a uno.",
-    "how": "Icono grande para el destino, pequeños para las opciones. El anuncio cambia a todos los interesados y pasa uno. Sienta a todos. Abrir activa el paso automático. Pausa cuando quieras.",
+    "how": "Icono grande para el destino, pequeños para las opciones. El anuncio cambia a todos los interesados y pasa uno. Sienta a todos. Abrir activa el paso automático. Pausa cuando quieras. Con dos avisos disponibles, pulsa Dirigir. Elige al último oyente y una tienda. Solo cambian los interesados desde el primero hasta él. Entra el primero de esa fila y gastas dos avisos.",
     "main": "Base",
     "extra": "Extra",
     "review": "Repasar",
@@ -553,6 +567,8 @@ BooplandI18n.register("town-radio", {
     "newRule": "La marca verde indica la calle elegida. El aviso cambia ambas filas. Solo entra el de la derecha de la calle elegida."
   },
   "pt-BR": {
+    "zone": "Focar",
+    "targetTip": "Toque no último ouvinte e depois na loja. Só a faixa verde ouve.",
     "radio": "Avisos",
     "help": "Como jogar",
     "close": "Fechar",
@@ -611,7 +627,7 @@ BooplandI18n.register("town-radio", {
     "title": "Rádio da vila",
     "description": "Deixe um passar e anuncie o destino antes que as lojas lotem.",
     "quick": "Comece pela direita. Toque em uma loja ou deixe passar alguém.",
-    "how": "Símbolo grande é o destino, pequenos são as opções. O anúncio muda todos os interessados e libera um. Dê um lugar a cada um. Iniciar libera automaticamente. Pause quando quiser.",
+    "how": "Símbolo grande é o destino, pequenos são as opções. O anúncio muda todos os interessados e libera um. Dê um lugar a cada um. Iniciar libera automaticamente. Pause quando quiser. Com duas chamadas disponíveis, toque em Focar. Escolha o último ouvinte e a loja. Só os interessados do primeiro até ele mudam. O primeiro da fila entra e você gasta duas chamadas.",
     "main": "Base",
     "extra": "Extra",
     "review": "Rever",
@@ -632,6 +648,8 @@ BooplandI18n.register("town-radio", {
     "newRule": "A marca verde indica a rua. O anúncio atinge ambas as filas. Só entra o cliente mais à direita da rua marcada."
   },
   "vi": {
+    "zone": "Phạm vi",
+    "targetTip": "Chọn người nghe cuối rồi chọn quán. Chỉ nhóm màu xanh nghe được.",
     "radio": "Phát tin",
     "help": "Cách chơi",
     "close": "Đóng",
@@ -690,7 +708,7 @@ BooplandI18n.register("town-radio", {
     "title": "Đài phát thanh thị trấn",
     "description": "Đợi vị khách đầu tiên qua ngã tư rồi mời những người còn lại đi uống trà qua loa. Đừng để quán quá đông!",
     "quick": "Nhìn khách ngoài cùng bên phải trước. Chạm một quán để phát tin hoặc cho một người đi thẳng.",
-    "how": "Hình lớn là nơi khách đang đến. Các hình nhỏ bên dưới là những quán họ sẵn lòng ghé. Phát tin sẽ chuyển hướng tất cả khách muốn đến quán đó rồi cho một người đi. Mỗi ghế chỉ dùng một lần. Xếp chỗ cho tất cả để thắng. Khi mở cửa, khách sẽ tự đi lần lượt. Có thể tạm dừng bất cứ lúc nào.",
+    "how": "Hình lớn là nơi khách đang đến. Các hình nhỏ bên dưới là những quán họ sẵn lòng ghé. Phát tin sẽ chuyển hướng tất cả khách muốn đến quán đó rồi cho một người đi. Mỗi ghế chỉ dùng một lần. Xếp chỗ cho tất cả để thắng. Khi mở cửa, khách sẽ tự đi lần lượt. Có thể tạm dừng bất cứ lúc nào. Khi còn hai lượt, chọn phạm vi. Chạm người nghe cuối rồi quán. Chỉ những ai muốn từ đầu hàng đến đó đổi quán. Tốn hai lượt và người đầu hàng được vào.",
     "main": "Màn chính",
     "extra": "Chơi thêm",
     "review": "Xem lại ván",
@@ -711,6 +729,8 @@ BooplandI18n.register("town-radio", {
     "newRule": "Chạm một hàng. Dấu tích xanh đánh dấu phố sẽ có khách đi lượt này. Tin phát cho cả hai hàng nhưng chỉ người ngoài cùng bên phải của phố được chọn vào quán."
   },
   "tr": {
+    "zone": "Hedef",
+    "targetTip": "Son dinleyiciyi, sonra dükkânı seç. Yalnızca yeşil alan duyar.",
     "radio": "Anons",
     "help": "Nasıl oynanır",
     "close": "Kapat",
@@ -769,7 +789,7 @@ BooplandI18n.register("town-radio", {
     "title": "Kasaba radyosu",
     "description": "İlk müşteri kavşağı geçsin, sonra diğerlerini anonsla çaya çağır. Dükkânlar dolup taşmasın.",
     "quick": "En sağdaki müşteriye bak. Anons için bir dükkâna dokun ya da bir kişiyi doğrudan geçir.",
-    "how": "Büyük simge müşterinin hedefini, alttaki küçükler gidebileceği dükkânları gösterir. Anons sıradaki tüm istekli müşterileri yönlendirir, sonra birini geçirir. Her koltuk bir kez kullanılır. Herkese yer bulunca kazanırsın. Dükkânları açınca müşteriler sırayla ilerler. İstediğin an duraklatabilirsin.",
+    "how": "Büyük simge müşterinin hedefini, alttaki küçükler gidebileceği dükkânları gösterir. Anons sıradaki tüm istekli müşterileri yönlendirir, sonra birini geçirir. Her koltuk bir kez kullanılır. Herkese yer bulunca kazanırsın. Dükkânları açınca müşteriler sırayla ilerler. İstediğin an duraklatabilirsin. En az iki anons kaldığında Hedef seç. Son dinleyiciye ve dükkâna dokun. Sıranın başından oraya kadar ilgilenenler yön değiştirir. İki anons harcanır ve ilk kişi girer.",
     "main": "Ana oyun",
     "extra": "Ek oyunlar",
     "review": "Tekrar izle",
@@ -790,6 +810,8 @@ BooplandI18n.register("town-radio", {
     "newRule": "Bir sıraya dokun. Yeşil onay işareti bu tur geçiş olan sokağı gösterir. Anons iki sırayı da etkiler ama sadece seçilen sokağın en sağındaki kişi içeri girer."
   },
   "id": {
+    "zone": "Fokus",
+    "targetTip": "Pilih pendengar terakhir, lalu toko. Hanya bagian hijau yang mendengar.",
     "radio": "Siaran",
     "help": "Cara bermain",
     "close": "Tutup",
@@ -848,7 +870,7 @@ BooplandI18n.register("town-radio", {
     "title": "Radio Kota",
     "description": "Tunggu tamu pertama melewati simpang, lalu ajak yang lain minum teh lewat siaran. Jangan sampai tokonya sesak.",
     "quick": "Lihat tamu paling kanan dulu. Ketuk toko untuk menyiarkan pengumuman atau langsung lewatkan satu tamu.",
-    "how": "Ikon besar menunjukkan tujuan saat ini. Ikon kecil di bawah menunjukkan toko yang mau dikunjungi. Siaran mengalihkan semua peminat di antrean, lalu meloloskan satu tamu. Setiap kursi hanya dipakai sekali. Menangkan permainan dengan memberi tempat kepada semua tamu. Saat toko dibuka, tamu lewat otomatis satu per satu. Jeda kapan saja.",
+    "how": "Ikon besar menunjukkan tujuan saat ini. Ikon kecil di bawah menunjukkan toko yang mau dikunjungi. Siaran mengalihkan semua peminat di antrean, lalu meloloskan satu tamu. Setiap kursi hanya dipakai sekali. Menangkan permainan dengan memberi tempat kepada semua tamu. Saat toko dibuka, tamu lewat otomatis satu per satu. Jeda kapan saja. Jika tersisa dua siaran, pilih Fokus. Ketuk pendengar terakhir lalu toko. Hanya yang berminat dari depan hingga batas itu yang berubah arah. Biayanya dua siaran dan orang pertama masuk.",
     "main": "Utama",
     "extra": "Ekstra",
     "review": "Putar ulang",
@@ -869,6 +891,8 @@ BooplandI18n.register("town-radio", {
     "newRule": "Ketuk satu baris. Centang hijau menandai jalan yang mendapat giliran. Siaran memengaruhi kedua baris, tetapi hanya tamu paling kanan di jalan terpilih yang masuk."
   },
   "zh-TW": {
+    "zone": "定向",
+    "targetTip": "點最後一位聽眾，再點舖子。只播給這排隊首到綠框末端。",
     "radio": "廣播",
     "help": "玩法",
     "close": "關閉",
@@ -927,7 +951,7 @@ BooplandI18n.register("town-radio", {
     "title": "小鎮廣播站",
     "description": "等第一位走過路口，再廣播叫餘下幾位去喝茶，別讓小店擠滿。",
     "quick": "先看最右邊的客人。點店鋪廣播，或直接放行一位。",
-    "how": "大圖案是當前去處，下方小圖案是願去的店。廣播會把隊中所有願意的人一起改道，再放行一位。每個座位只用一次，送完就贏。開市後自動逐個放行，隨時可暫停。",
+    "how": "大圖案是當前去處，下方小圖案是願去的店。廣播會把隊中所有願意的人一起改道，再放行一位。每個座位只用一次，送完就贏。開市後自動逐個放行，隨時可暫停。 剩餘至少兩次廣播時可選定向。點同一排的末位聽眾，再點店舖。只改道從隊首到他之間願意去的人，消耗兩次並放行這一排的第一位。",
     "main": "主線",
     "extra": "番外",
     "review": "本局覆盤",
@@ -948,6 +972,8 @@ BooplandI18n.register("town-radio", {
     "newRule": "先點一排，綠勾標出本回合放行的街道。廣播會同時改變兩排的去處，但只有選中街道最右邊的人進店。"
   },
   "ru": {
+    "zone": "Прицел",
+    "targetTip": "Выберите последнего слушателя и магазин. Слышит лишь зелёная группа.",
     "radio": "Объявления",
     "help": "Как играть",
     "close": "Закрыть",
@@ -1006,7 +1032,7 @@ BooplandI18n.register("town-radio", {
     "title": "Городское радио",
     "description": "Пропусти первого гостя через перекрёсток и позови остальных на чай по радио. Проследи, чтобы всем хватило мест.",
     "quick": "Первым идёт гость справа. Коснись лавки для объявления или просто пропусти одного гостя.",
-    "how": "Крупный значок показывает, куда идёт гость, а маленькие снизу — куда он согласен пойти. Объявление меняет путь всех желающих в очереди, затем проходит один гость. Каждое место используется один раз. Рассади всех для победы. После открытия лавок гости идут по одному автоматически. Паузу можно включить в любой момент.",
+    "how": "Крупный значок показывает, куда идёт гость, а маленькие снизу — куда он согласен пойти. Объявление меняет путь всех желающих в очереди, затем проходит один гость. Каждое место используется один раз. Рассади всех для победы. После открытия лавок гости идут по одному автоматически. Паузу можно включить в любой момент. Если осталось два объявления, выберите прицел. Нажмите последнего слушателя и магазин. Изменят путь только желающие от первого до него включительно. Войдёт первый, расход составит два объявления.",
     "main": "Основные",
     "extra": "Бонус",
     "review": "Повтор партии",
@@ -1027,6 +1053,8 @@ BooplandI18n.register("town-radio", {
     "newRule": "Коснись ряда. Зелёная галочка отметит улицу для этого хода. Объявление действует на оба ряда, но в лавку войдёт только крайний справа гость с выбранной улицы."
   },
   "it": {
+    "zone": "Zona",
+    "targetTip": "Scegli l’ultimo ascoltatore e poi il negozio. Sente solo la zona verde.",
     "radio": "Annunci",
     "help": "Come si gioca",
     "close": "Chiudi",
@@ -1085,7 +1113,7 @@ BooplandI18n.register("town-radio", {
     "title": "Radio in città",
     "description": "Lascia passare il primo cliente, poi invita gli altri a prendere il tè via radio. Non affollare le botteghe.",
     "quick": "Guarda il cliente più a destra. Tocca una bottega per fare un annuncio o fai passare una persona.",
-    "how": "L’icona grande indica la meta attuale, le piccole sotto le botteghe gradite. L’annuncio cambia la meta di tutti gli interessati in coda, poi passa una persona. Ogni posto si usa una volta sola. Fai sedere tutti per vincere. Aprendo i negozi i clienti avanzano da soli, uno per volta. Puoi mettere in pausa quando vuoi.",
+    "how": "L’icona grande indica la meta attuale, le piccole sotto le botteghe gradite. L’annuncio cambia la meta di tutti gli interessati in coda, poi passa una persona. Ogni posto si usa una volta sola. Fai sedere tutti per vincere. Aprendo i negozi i clienti avanzano da soli, uno per volta. Puoi mettere in pausa quando vuoi. Con due annunci disponibili, scegli Zona. Tocca l’ultimo ascoltatore e poi il negozio. Cambiano solo gli interessati dal primo fino a lui. Entra il primo della fila e spendi due annunci.",
     "main": "Principali",
     "extra": "Extra",
     "review": "Rivedi partita",

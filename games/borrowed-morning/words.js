@@ -1,5 +1,6 @@
 BooplandI18n.register("borrowed-morning", {
   "zh-CN": {
+    "reserve": "绿卡用加班券提前筹备下场，可选刷漆或缝衣，二选一。",
     "help": "玩法",
     "close": "关闭",
     "again": "重来",
@@ -57,7 +58,7 @@ BooplandI18n.register("borrowed-morning", {
     "redo": "重做",
     "title": "明天借我半天",
     "quick": "刷漆过夜、缝好戏服，晴天排练，下午演出。加班可借明早。",
-    "how": "色点表示所需工时。每演完一场重新备景和戏服。下午先点加班券，再选工作，明早移到今晚，仍按今天的天气。加班也能演出。点月亮可休息。",
+    "how": "色点表示所需工时。每演完一场重新备景和戏服。下午先点加班券，再选工作，明早移到今晚，仍按今天的天气。加班也能演出。点月亮可休息。 绿卡用加班券提前筹备下场，可选刷漆或缝衣，二选一。",
     "chapter": "暴风剧场",
     "newRule": "闪电日不排练也不开演，赶工仍可继续。",
     "ticket": "借明早",
@@ -72,6 +73,7 @@ BooplandI18n.register("borrowed-morning", {
     "intro": "闪电日不排练也不开演，赶工仍可继续。"
   },
   "en": {
+    "reserve": "Spend your overtime ticket on a green card to prep sets or costumes for the next show. Choose one.",
     "help": "How to play",
     "close": "Close",
     "again": "Retry",
@@ -129,7 +131,7 @@ BooplandI18n.register("borrowed-morning", {
     "redo": "Redo",
     "title": "Borrow Tomorrow",
     "quick": "Dry paint overnight, sew, rehearse in sun and perform in the afternoon. Borrow tomorrow’s morning once.",
-    "how": "Dots show work needed. Each show uses the set and costume. In the afternoon toggle the ticket before choosing work to move tomorrow morning to tonight under today’s weather. Shows are allowed then. Moon rests.",
+    "how": "Dots show work needed. Each show uses the set and costume. In the afternoon toggle the ticket before choosing work to move tomorrow morning to tonight under today’s weather. Shows are allowed then. Moon rests. Spend your overtime ticket on a green card to prep sets or costumes for the next show. Choose one.",
     "chapter": "Storm season",
     "newRule": "No rehearsal or show in lightning. Keep crafting.",
     "ticket": "Borrow",
@@ -144,6 +146,7 @@ BooplandI18n.register("borrowed-morning", {
     "intro": "No rehearsal or show in lightning. Keep crafting."
   },
   "ja": {
+    "reserve": "緑の札で残業券を使い、次の背景か衣装のどちらかを先に作れます。",
     "help": "遊び方",
     "close": "閉じる",
     "again": "やり直す",
@@ -201,7 +204,7 @@ BooplandI18n.register("borrowed-morning", {
     "redo": "やり直す",
     "title": "明日を半日貸して",
     "quick": "塗って一晩乾かし、服を縫い、晴れに稽古、午後に公演。明朝を一度借りよう。",
-    "how": "点は必要な作業。公演ごとに準備し直す。午後に券を選んで作業すると明朝を今夜に移せる。今日の天気で公演も可。月で休む。",
+    "how": "点は必要な作業。公演ごとに準備し直す。午後に券を選んで作業すると明朝を今夜に移せる。今日の天気で公演も可。月で休む。 緑の札で残業券を使い、次の背景か衣装のどちらかを先に作れます。",
     "chapter": "嵐の劇場",
     "newRule": "雷の日は稽古も公演も休み。準備はできる。",
     "ticket": "明朝を借りる",
@@ -216,6 +219,7 @@ BooplandI18n.register("borrowed-morning", {
     "intro": "雷の日は稽古も公演も休み。準備はできる。"
   },
   "ko": {
+    "reserve": "초록 카드에 야근권을 써서 다음 공연의 배경이나 의상 중 하나를 미리 준비해요.",
     "help": "게임 방법",
     "close": "닫기",
     "again": "다시",
@@ -273,7 +277,7 @@ BooplandI18n.register("borrowed-morning", {
     "redo": "다시 실행",
     "title": "내일을 빌려줘",
     "quick": "칠하고 밤새 말려요. 의상을 짓고 맑을 때 연습 후 오후에 공연해요. 내일 아침도 빌릴 수 있어요.",
-    "how": "점은 작업량. 공연 후 다시 준비해요. 오후에 표를 켜고 일하면 내일 아침을 오늘 밤에 써요. 오늘 날씨로 공연도 돼요. 달은 휴식.",
+    "how": "점은 작업량. 공연 후 다시 준비해요. 오후에 표를 켜고 일하면 내일 아침을 오늘 밤에 써요. 오늘 날씨로 공연도 돼요. 달은 휴식. 초록 카드에 야근권을 써서 다음 공연의 배경이나 의상 중 하나를 미리 준비해요.",
     "chapter": "폭풍 극장",
     "newRule": "번개 날에는 연습과 공연이 없어요. 제작은 가능해요.",
     "ticket": "빌리기",
@@ -288,6 +292,7 @@ BooplandI18n.register("borrowed-morning", {
     "intro": "번개 날에는 연습과 공연이 없어요. 제작은 가능해요."
   },
   "fr": {
+    "reserve": "Une carte verte dépense le billet pour préparer les décors ou les costumes de la prochaine pièce.",
     "help": "Règles",
     "close": "Fermer",
     "again": "Rejouer",
@@ -345,7 +350,7 @@ BooplandI18n.register("borrowed-morning", {
     "redo": "Rétablir",
     "title": "Emprunter demain",
     "quick": "Peins, laisse sécher la nuit, couds, répète au soleil et joue après midi. Emprunte un matin.",
-    "how": "Les points indiquent le travail. Recommence après chaque spectacle. L’après-midi active le billet avant le travail pour déplacer demain matin à ce soir avec la météo du jour. Lune pour dormir.",
+    "how": "Les points indiquent le travail. Recommence après chaque spectacle. L’après-midi active le billet avant le travail pour déplacer demain matin à ce soir avec la météo du jour. Lune pour dormir. Une carte verte dépense le billet pour préparer les décors ou les costumes de la prochaine pièce.",
     "chapter": "Saison des orages",
     "newRule": "Ni répétition ni spectacle les jours d’orage. Prépare le reste.",
     "ticket": "Emprunt",
@@ -360,6 +365,7 @@ BooplandI18n.register("borrowed-morning", {
     "intro": "Ni répétition ni spectacle les jours d’orage. Prépare le reste."
   },
   "de": {
+    "reserve": "Gib den Überstundenschein für eine grüne Karte aus. Bereite Kulissen oder Kostüme für die nächste Show vor.",
     "help": "Anleitung",
     "close": "Schließen",
     "again": "Neustart",
@@ -417,7 +423,7 @@ BooplandI18n.register("borrowed-morning", {
     "redo": "Wiederholen",
     "title": "Morgen ausleihen",
     "quick": "Farbe über Nacht trocknen, nähen, bei Sonne proben, nachmittags spielen. Leihe einen Morgen.",
-    "how": "Punkte zeigen Aufwand. Nach jeder Show neu beginnen. Nachmittags erst Ticket wählen, dann Arbeit. Der nächste Morgen wird zum Abend mit heutigem Wetter. Aufführung erlaubt. Mond pausiert.",
+    "how": "Punkte zeigen Aufwand. Nach jeder Show neu beginnen. Nachmittags erst Ticket wählen, dann Arbeit. Der nächste Morgen wird zum Abend mit heutigem Wetter. Aufführung erlaubt. Mond pausiert. Gib den Überstundenschein für eine grüne Karte aus. Bereite Kulissen oder Kostüme für die nächste Show vor.",
     "chapter": "Sturmbühne",
     "newRule": "Bei Gewitter keine Probe oder Show. Arbeiten geht.",
     "ticket": "Leihen",
@@ -432,6 +438,7 @@ BooplandI18n.register("borrowed-morning", {
     "intro": "Bei Gewitter keine Probe oder Show. Arbeiten geht."
   },
   "es": {
+    "reserve": "Gasta el vale en una carta verde para adelantar decorados o vestuario de la próxima función.",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "again": "Reiniciar",
@@ -489,7 +496,7 @@ BooplandI18n.register("borrowed-morning", {
     "redo": "Rehacer",
     "title": "Préstame mañana",
     "quick": "Pinta y seca de noche, cose, ensaya al sol y actúa por la tarde. Pide una mañana.",
-    "how": "Los puntos indican trabajo. Prepara todo de nuevo tras cada función. Por la tarde activa el billete antes de trabajar para mover mañana a esta noche con el clima de hoy. Luna para descansar.",
+    "how": "Los puntos indican trabajo. Prepara todo de nuevo tras cada función. Por la tarde activa el billete antes de trabajar para mover mañana a esta noche con el clima de hoy. Luna para descansar. Gasta el vale en una carta verde para adelantar decorados o vestuario de la próxima función.",
     "chapter": "Temporada de rayos",
     "newRule": "Sin ensayo ni función con rayos. Sigue preparando.",
     "ticket": "Pedir",
@@ -504,6 +511,7 @@ BooplandI18n.register("borrowed-morning", {
     "intro": "Sin ensayo ni función con rayos. Sigue preparando."
   },
   "pt-BR": {
+    "reserve": "Use o vale numa carta verde para adiantar cenários ou figurinos da próxima peça.",
     "help": "Como jogar",
     "close": "Fechar",
     "again": "Reiniciar",
@@ -561,7 +569,7 @@ BooplandI18n.register("borrowed-morning", {
     "redo": "Refazer",
     "title": "Empreste amanhã",
     "quick": "Pinte e seque à noite, costure, ensaie ao sol e atue à tarde. Tome uma manhã emprestada.",
-    "how": "Pontos indicam trabalho. Recomece após cada show. À tarde ative o bilhete antes da tarefa para mover a manhã para hoje à noite com o tempo de hoje. Lua para descansar.",
+    "how": "Pontos indicam trabalho. Recomece após cada show. À tarde ative o bilhete antes da tarefa para mover a manhã para hoje à noite com o tempo de hoje. Lua para descansar. Use o vale numa carta verde para adiantar cenários ou figurinos da próxima peça.",
     "chapter": "Palco de tempestade",
     "newRule": "Raios impedem ensaios e shows. Continue preparando.",
     "ticket": "Pedir",
@@ -576,6 +584,7 @@ BooplandI18n.register("borrowed-morning", {
     "intro": "Raios impedem ensaios e shows. Continue preparando."
   },
   "vi": {
+    "reserve": "Dùng vé tăng ca cho thẻ xanh để chuẩn bị phông hoặc đồ diễn cho suất sau.",
     "help": "Cách chơi",
     "close": "Đóng",
     "again": "Chơi lại",
@@ -633,7 +642,7 @@ BooplandI18n.register("borrowed-morning", {
     "redo": "Làm lại",
     "title": "Mượn nửa ngày mai",
     "quick": "Để sơn khô qua đêm, may xong trang phục, tập lúc trời nắng và diễn buổi chiều. Có thể mượn sáng mai làm thêm tối nay.",
-    "how": "Chấm màu là số buổi cần làm. Sau mỗi buổi diễn, chuẩn bị lại cảnh và trang phục. Buổi chiều, chạm vé làm thêm rồi chọn việc để chuyển sáng mai sang tối nay. Thời tiết vẫn theo hôm nay. Có thể diễn lúc làm thêm. Chạm mặt trăng để nghỉ.",
+    "how": "Chấm màu là số buổi cần làm. Sau mỗi buổi diễn, chuẩn bị lại cảnh và trang phục. Buổi chiều, chạm vé làm thêm rồi chọn việc để chuyển sáng mai sang tối nay. Thời tiết vẫn theo hôm nay. Có thể diễn lúc làm thêm. Chạm mặt trăng để nghỉ. Dùng vé tăng ca cho thẻ xanh để chuẩn bị phông hoặc đồ diễn cho suất sau.",
     "chapter": "Sân khấu giông bão",
     "newRule": "Ngày có sét không thể tập hay diễn, nhưng vẫn làm thêm được.",
     "ticket": "Mượn sáng mai",
@@ -648,6 +657,7 @@ BooplandI18n.register("borrowed-morning", {
     "intro": "Ngày có sét không thể tập hay diễn, nhưng vẫn làm thêm được."
   },
   "tr": {
+    "reserve": "Yeşil kartla mesai biletini harca. Sonraki oyunun ya dekorunu ya kostümünü hazırla.",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "again": "Baştan",
@@ -705,7 +715,7 @@ BooplandI18n.register("borrowed-morning", {
     "redo": "Yinele",
     "title": "Yarından yarım gün",
     "quick": "Boya gece kurusun. Kostümleri dik, güneşte prova yap, öğleden sonra sahneye çık. Yarın sabahı bu geceye alabilirsin.",
-    "how": "Renkli noktalar gereken çalışma süresini gösterir. Her gösteriden sonra dekor ve kostümleri yeniden hazırla. Öğleden sonra önce mesai biletine, sonra işe dokun. Yarın sabahki süre bu geceye geçer ve bugünkü hava geçerli kalır. Mesaide de sahneye çıkabilirsin. Dinlenmek için aya dokun.",
+    "how": "Renkli noktalar gereken çalışma süresini gösterir. Her gösteriden sonra dekor ve kostümleri yeniden hazırla. Öğleden sonra önce mesai biletine, sonra işe dokun. Yarın sabahki süre bu geceye geçer ve bugünkü hava geçerli kalır. Mesaide de sahneye çıkabilirsin. Dinlenmek için aya dokun. Yeşil kartla mesai biletini harca. Sonraki oyunun ya dekorunu ya kostümünü hazırla.",
     "chapter": "Fırtınalı sahne",
     "newRule": "Şimşekli günlerde prova ve gösteri yok. Fazla mesai yapabilirsin.",
     "ticket": "Sabahı al",
@@ -720,6 +730,7 @@ BooplandI18n.register("borrowed-morning", {
     "intro": "Şimşekli günlerde prova ve gösteri yok. Fazla mesai yapabilirsin."
   },
   "id": {
+    "reserve": "Tukar tiket lembur di kartu hijau untuk menyiapkan dekor atau kostum pentas berikutnya.",
     "help": "Cara bermain",
     "close": "Tutup",
     "again": "Ulang",
@@ -777,7 +788,7 @@ BooplandI18n.register("borrowed-morning", {
     "redo": "Ulangi",
     "title": "Pinjam Setengah Hari",
     "quick": "Biarkan cat kering semalaman, jahit kostum, latihan saat cerah dan pentas sore hari. Pinjam waktu besok pagi untuk lembur.",
-    "how": "Titik berwarna menunjukkan waktu kerja yang dibutuhkan. Siapkan ulang dekor dan kostum seusai pentas. Sore hari, ketuk tiket lembur lalu pilih pekerjaan. Waktu besok pagi pindah ke malam ini dengan cuaca hari ini. Kamu juga bisa pentas saat lembur. Ketuk bulan untuk istirahat.",
+    "how": "Titik berwarna menunjukkan waktu kerja yang dibutuhkan. Siapkan ulang dekor dan kostum seusai pentas. Sore hari, ketuk tiket lembur lalu pilih pekerjaan. Waktu besok pagi pindah ke malam ini dengan cuaca hari ini. Kamu juga bisa pentas saat lembur. Ketuk bulan untuk istirahat. Tukar tiket lembur di kartu hijau untuk menyiapkan dekor atau kostum pentas berikutnya.",
     "chapter": "Pentas badai",
     "newRule": "Saat ada petir, tak bisa latihan atau pentas. Kamu tetap boleh lembur.",
     "ticket": "Pinjam pagi",
@@ -792,6 +803,7 @@ BooplandI18n.register("borrowed-morning", {
     "intro": "Saat ada petir, tak bisa latihan atau pentas. Kamu tetap boleh lembur."
   },
   "zh-TW": {
+    "reserve": "綠卡用加班券提前籌備下場，可選刷漆或縫衣，二選一。",
     "help": "玩法",
     "close": "關閉",
     "again": "重來",
@@ -849,7 +861,7 @@ BooplandI18n.register("borrowed-morning", {
     "redo": "重做",
     "title": "明天借我半天",
     "quick": "刷漆過夜、縫好戲服，晴天排練，下午演出。加班可借明早。",
-    "how": "色點表示所需工時。每演完一場重新備景和戲服。下午先點加班券，再選工作，明早移到今晚，仍按今天的天氣。加班也能演出。點月亮可休息。",
+    "how": "色點表示所需工時。每演完一場重新備景和戲服。下午先點加班券，再選工作，明早移到今晚，仍按今天的天氣。加班也能演出。點月亮可休息。 綠卡用加班券提前籌備下場，可選刷漆或縫衣，二選一。",
     "chapter": "暴風劇場",
     "newRule": "閃電日不排練也不開演，趕工仍可繼續。",
     "ticket": "借明早",
@@ -864,6 +876,7 @@ BooplandI18n.register("borrowed-morning", {
     "intro": "閃電日不排練也不開演，趕工仍可繼續。"
   },
   "ru": {
+    "reserve": "Обменяйте талон на зелёную карту, чтобы готовить декорации либо костюмы к следующей пьесе.",
     "help": "Как играть",
     "close": "Закрыть",
     "again": "Заново",
@@ -921,7 +934,7 @@ BooplandI18n.register("borrowed-morning", {
     "redo": "Вернуть",
     "title": "Полдня взаймы",
     "quick": "Дай краске высохнуть за ночь, сшей костюмы, репетируй в солнечную погоду и выступи после обеда. Завтрашнее утро можно перенести на вечер.",
-    "how": "Цветные точки показывают, сколько времени нужно. После каждого спектакля заново готовь декорации и костюмы. После обеда выбери талон на переработку, затем дело. Завтрашнее утро перенесётся на сегодняшний вечер с той же погодой. Вечером тоже можно выступить. Для отдыха коснись луны.",
+    "how": "Цветные точки показывают, сколько времени нужно. После каждого спектакля заново готовь декорации и костюмы. После обеда выбери талон на переработку, затем дело. Завтрашнее утро перенесётся на сегодняшний вечер с той же погодой. Вечером тоже можно выступить. Для отдыха коснись луны. Обменяйте талон на зелёную карту, чтобы готовить декорации либо костюмы к следующей пьесе.",
     "chapter": "Гроза в театре",
     "newRule": "В грозу нет репетиций и спектаклей, но можно работать вечером.",
     "ticket": "Взять утро",
@@ -936,6 +949,7 @@ BooplandI18n.register("borrowed-morning", {
     "intro": "В грозу нет репетиций и спектаклей, но можно работать вечером."
   },
   "it": {
+    "reserve": "Usa il buono straordinari su una carta verde per anticipare scene o costumi del prossimo spettacolo.",
     "help": "Come si gioca",
     "close": "Chiudi",
     "again": "Riavvia",
@@ -993,7 +1007,7 @@ BooplandI18n.register("borrowed-morning", {
     "redo": "Ripristina",
     "title": "Mezza giornata in prestito",
     "quick": "Lascia asciugare la vernice di notte, cuci i costumi, prova col sole e vai in scena di pomeriggio. Puoi anticipare a stasera il lavoro di domattina.",
-    "how": "I pallini colorati indicano il tempo richiesto. Dopo ogni spettacolo prepara di nuovo scene e costumi. Nel pomeriggio tocca prima il buono per gli straordinari, poi il lavoro. Il turno di domattina passa a stasera col meteo di oggi. Puoi anche andare in scena la sera. Tocca la luna per riposare.",
+    "how": "I pallini colorati indicano il tempo richiesto. Dopo ogni spettacolo prepara di nuovo scene e costumi. Nel pomeriggio tocca prima il buono per gli straordinari, poi il lavoro. Il turno di domattina passa a stasera col meteo di oggi. Puoi anche andare in scena la sera. Tocca la luna per riposare. Usa il buono straordinari su una carta verde per anticipare scene o costumi del prossimo spettacolo.",
     "chapter": "Teatro in tempesta",
     "newRule": "Con i fulmini niente prove o spettacoli. Puoi comunque fare gli straordinari.",
     "ticket": "Anticipa",

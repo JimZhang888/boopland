@@ -46,6 +46,8 @@
     }
     if(s.drill) return t('drillHint',{n:Math.min(3,1+Math.floor((s.history?.length||0)/2))});
     if(s.score===5) return s.mode==='pair'?t('pair')+' '+t('point'):t('point');
+    if(s.mode==='pair' && s.weak!==-1) return t('weakSpot');
+    if(s.mode==='pair' && b?.count===1) return t('cross');
     if(e && s.time-e.at<1.5) {
       if(e.kind==='miss') return t('lostOne');
       if(e.kind==='interrupt') return t('weak');
@@ -216,7 +218,7 @@
     } else if(kind==='help') {
       headline(t('help'));
       const rules=add('div','','rules');
-      ['goal','rule1','meterHint','lockRule','rule2','rule3','rule4','point','three','drillNote','keys'].forEach(k=>rules.append(el('p',t(k),'rule')));
+      ['goal','rule1','meterHint','lockRule','rule2','rule3','cross','rule4','point','three','drillNote','keys'].forEach(k=>rules.append(el('p',t(k),'rule')));
       const row=add('div','','actions');
       first=button(t('back'),back,row,'primary');
       if(!s.drill) trainingButton(row);

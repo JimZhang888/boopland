@@ -2,6 +2,11 @@
   'use strict';
   const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
   const extraText = {
+    prevLook: ["上一套","Previous look","前の服装","이전 코디","Tenue précédente","Vorheriger Look","Look anterior","Look anterior","Bộ trước","Önceki kombin","Gaya sebelumnya","上一套","Предыдущий образ","Look precedente"],
+    nextLook: ["下一套","Next look","次の服装","다음 코디","Tenue suivante","Nächster Look","Siguiente look","Próximo look","Bộ sau","Sonraki kombin","Gaya berikutnya","下一套","Следующий образ","Look successivo"],
+    mix: ["拆件拼搭","Mix looks","着回し","코디 조합","Mixer les tenues","Looks mischen","Mezclar looks","Misturar looks","Phối lại","Kombinle","Padu padan","拆件拼搭","Сочетания","Combina look"],
+    mixGuide: ["点右图或下方单品试穿，翻页可继续借衣。点左图收起配饰。","Tap the right look or a piece to try it. Browse for more. Tap accessories on the left to remove them.","右の服や下のアイテムをタップ。別のページの服も借りられます。左で小物を外します。","오른쪽 옷이나 아래 아이템을 눌러 입어 보세요. 다른 페이지에서도 골라요. 왼쪽 액세서리는 눌러 벗어요.","Touchez la tenue de droite ou une pièce pour l’essayer. Changez de page pour continuer. À gauche, touchez un accessoire pour le retirer.","Tippe rechts aufs Outfit oder unten auf ein Teil. Blättere für mehr. Tippe links auf Accessoires zum Ablegen.","Toca el look derecho o una prenda para probarla. Cambia de página para combinar más. Toca los accesorios de la izquierda para quitarlos.","Toque na roupa da direita ou numa peça para provar. Vire a página para combinar mais. Toque nos acessórios à esquerda para removê-los.","Chạm trang phục bên phải hoặc món bên dưới để thử. Lật trang để phối thêm. Chạm phụ kiện bên trái để tháo.","Sağdaki giysiye ya da aşağıdaki parçaya dokun. Başka sayfalardan da seç. Soldaki aksesuara dokunarak çıkar.","Ketuk busana kanan atau item di bawah untuk mencoba. Buka halaman lain untuk memadukan lagi. Ketuk aksesori kiri untuk melepas.","點右圖或下方單品試穿，翻頁可繼續借衣。點左圖收起配飾。","Примеряйте вещи с фото справа или из списка. Листайте, чтобы добавить другие. Нажмите на аксессуар слева, чтобы его снять.","Tocca il look a destra o un capo per provarlo. Sfoglia le pagine per altri capi. Tocca gli accessori a sinistra per toglierli."],
+    wearMix: ["穿上这套","Wear this look","これを着る","이대로 입기","Porter cette tenue","Anziehen","Usar este look","Vestir este look","Mặc bộ này","Bunu giy","Pakai gaya ini","穿上這套","Надеть","Indossa"],
     trip: ["旅行衣箱","Travel trunk","旅のトランク","여행 가방","Valise de voyage","Reisekoffer","Maleta de viaje","Mala de viagem", "Vali du lịch", "Seyahat valizi", "Koper perjalanan", "旅行衣箱", "Чемодан", "Valigia da viaggio"],
     pack: ["点单品取出，再从列表补齐 8 件。带鞋和连衣裙或上下装。出发后只能重复搭配箱内衣物。","Tap to remove, then pack 8 items including shoes and a dress or separates. Reuse only these pieces on the road.","タップで外し、靴とワンピースか上下を含む8点を選択。旅行中はこの8点を着回します。","눌러 빼고 신발과 원피스 또는 상하의를 포함해 8개를 담으세요. 여행 중에는 이 옷만 입습니다.","Retirez au toucher. Prenez 8 pièces dont chaussures et robe ou haut et bas. Réutilisez-les en voyage.","Antippen zum Entfernen. Packe 8 Teile mit Schuhen und Kleid oder Ober- und Unterteil. Nur diese sind unterwegs verfügbar.","Toca para quitar. Lleva 8 prendas con zapatos y vestido o conjunto. Reutiliza solo esas prendas.","Toque para tirar. Leve 8 peças com sapatos e vestido ou conjunto. Use apenas essas peças na viagem.", "Chạm để lấy món đồ ra, rồi chọn từ danh sách cho đủ 8 món. Nhớ mang giày và váy liền hoặc cả áo lẫn quần hay chân váy. Trên đường chỉ dùng đồ trong vali.", "Çıkarmak için dokun, sonra listeden seçerek 8 parçayı tamamla. Ayakkabı ve elbise ya da ayakkabıyla birlikte bir üst ve bir alt gerekli. Yolculukta yalnızca valizdekileri kullanabilirsin.", "Ketuk untuk mengeluarkan barang, lalu pilih dari daftar hingga ada 8 barang. Bawa sepatu serta gaun atau sepasang atasan dan bawahan. Selama perjalanan, hanya isi koper yang bisa dipakai.", "點單品取出，再從列表補齊 8 件。帶鞋和連衣裙或上下裝。出發後只能重複搭配箱內衣物。", "Нажми на вещь, чтобы убрать её, и выбери из списка ровно 8 вещей. Нужны обувь и платье либо обувь, верх и низ. В поездке можно носить только вещи из чемодана.", "Tocca un capo per toglierlo, poi scegline altri fino ad averne 8. Porta scarpe e un vestito oppure scarpe, un top e una gonna o un paio di pantaloni. Potrai usare solo questi capi."],
     depart: ["出发","Depart","出発","출발","Partir","Los","Salir","Partir", "Lên đường", "Yola çık", "Berangkat", "出發", "В путь", "Parti"],
@@ -387,7 +392,72 @@
       ${replacing ? `<button data-replace="${index}">${A.escape(t('replaceLook'))}</button>` : `<button data-restore="${A.escape(look.id)}">${A.escape(t('wearAgain'))}</button><button data-delete="${index}">${A.escape(t('deleteLook'))}</button>`}
     </article>`).join('');
     const body=cards ? `${replacing?'<p>'+A.escape(t('albumFull'))+'</p>':''}<div class="album-grid">${cards}</div>` : `<div class="empty-album"><span aria-hidden="true">${A.icon("album")}</span><p>${A.escape(t('albumEmpty'))}</p></div>`;
-    openModal(t('album')+' · '+state.album.length+'/24',body,{type:'album',replacing});
+    const mix=replacing?'':'<button class="mix-start" data-mix-start>'+A.icon('wand')+escape(plus('mix'))+'</button>';
+    openModal(t('album')+' · '+state.album.length+'/24',mix+body,{type:'album',replacing});
+  }
+
+  function showMix(view){
+    const sources=E.mixSources(state);
+    if(!view){
+      const index=sources.findIndex(o=>E.slots.some(k=>o[k]!==state.outfit[k]&&E.byId[o[k]]?.category!=='scene'));
+      view={type:'mix',index:Math.max(0,index),stack:[{...state.outfit}]};
+    }
+    const draft=view.stack.at(-1),donor=sources[view.index],size=state.album.length;
+    const sourceLabel=view.index<size?t('album')+' '+(view.index+1)+'/'+size:
+      t('inspire')+' '+(view.index-size+1)+'/'+(sources.length-size);
+    const items=E.slots.map(slot=>E.byId[donor[slot]]).filter(item=>item&&item.category!=='scene');
+    const pieces=items.map(item=>{
+      const selected=draft[item.slot]===item.id,allowed=E.mixPiece(state,draft,item.id);
+      return '<button data-borrow="'+item.id+'" aria-pressed="'+selected+'" title="'+escape(name(item.id))+
+        '" aria-label="'+escape(name(item.id))+'" '+(allowed?'':'disabled')+'>'+A.thumbnail(item)+'</button>';
+    }).join('');
+    let check='';
+    if(state.mode!=='free'){
+      const result=inSeries()?E.seriesResult(state.series,draft,currentTask()):E.evaluate(draft,currentTask());
+      check='<strong aria-live="polite">'+escape(result.issue?seriesHint(result):taskName(state.task)+' · '+result.score+'/100')+'</strong>';
+    }
+    const same=Object.keys(E.defaultOutfit).every(k=>state.outfit[k]===draft[k]);
+    openModal(plus('mix'),
+      '<div class="mix-layout"><div class="mix-photos">'+
+        '<div data-draft>'+A.render(draft)+'<b>'+escape(t('preview'))+'</b></div>'+
+        '<div data-donor>'+A.render(donor)+'<b>'+escape(sourceLabel)+'</b></div></div>'+
+      '<div class="mix-studio"><div class="mix-nav">'+
+        '<button data-source="-1" aria-label="'+escape(plus('prevLook'))+'">'+A.icon('left')+'</button>'+
+        '<span>'+escape(plus('mixGuide'))+'</span>'+
+        '<button data-source="1" aria-label="'+escape(plus('nextLook'))+'">'+A.icon('right')+'</button></div>'+
+      '<div class="mix-pieces">'+pieces+'</div>'+check+
+      '<div class="mix-tools"><button data-mix-undo '+(view.stack.length<2?'disabled':'')+'>'+escape(t('undo'))+'</button>'+
+        '<button class="primary" data-mix-apply '+(same?'disabled':'')+'>'+escape(plus('wearMix'))+'</button>'+
+      '</div></div></div>',view);
+  }
+  function mixClick(event){
+    const view=modal,btn=event.target.closest('button'),draft=view.stack.at(-1);
+    const focus=btn?.matches(':focus-visible');
+    const jump=btn?.dataset.source;
+    const layer=event.target.closest('[data-worn]')?.dataset.worn;
+    const id=btn?.dataset.borrow||layer;
+    if(btn?.hasAttribute('data-mix-apply')){
+      if(inSeries()&&state.series.day!==E.localDay())return showSeries();
+      closeModal();
+      changeOutfit({...draft});
+      return;
+    }
+    if(btn?.hasAttribute('data-mix-undo')&&view.stack.length>1)view.stack.pop();
+    else if(jump){
+      const n=E.mixSources(state).length;
+      view.index=(view.index+Number(jump)+n)%n;
+    }else if(id){
+      if(event.target.closest('[data-draft]')&&['hair','shoes','top','bottom','dress'].includes(E.byId[id]?.slot))return;
+      const next=E.mixPiece(state,draft,id);
+      if(!next||Object.keys(E.defaultOutfit).every(k=>draft[k]===next[k]))return;
+      view.stack.push(next);
+      if(view.stack.length>26)view.stack.splice(1,1);
+    }else return;
+    showMix(view);
+    if(focus){
+      const selector=jump?'[data-source="'+jump+'"]':id?'[data-borrow="'+id+'"]':'[data-mix-undo]';
+      $('dialog-content').querySelector(selector)?.focus({preventScroll:true});
+    }
   }
 
   function showHelp(){
@@ -549,6 +619,8 @@
   $('dialog').addEventListener('close',()=>{if(!$('dialog').open)modal=null;});
   $('dialog').addEventListener('click',event=>{if(event.target===$('dialog')){const rect=$('dialog').getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeModal();}});
   $('dialog-content').addEventListener('click',event=>{
+    if(event.target.closest('[data-mix-start]'))return showMix();
+    if(modal?.type==='mix')return mixClick(event);
     if(event.target.closest('[data-trip]'))return showTrip();
     if(modal?.type==='trip'){
       if(exportPending)return;
@@ -629,6 +701,7 @@
       case 'zoom':showZoom();break;
       case 'help':showHelp();break;
       case 'album':showAlbum(modal.replacing);break;
+      case 'mix':showMix(modal);break;
       case 'trip':case 'tripPrint':showTrip();break;
       case 'tasks':showTasks(modal.mode);break;
       case 'series':showSeries();break;

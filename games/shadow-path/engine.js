@@ -132,6 +132,22 @@ const Shade = (() => {
     return {at:j,lamp:s.lamp,phase:s.phase^Number(kind.includes('s')),
       taken:s.taken|(kind.includes('*')?1<<j:0),broken:s.broken|(prev.includes('x')?1<<s.at:0)};
   }
+  // Project two ordinary actions without touching the current position.
+  // The next routes use the landing's switch, stars and broken stones.
+  function aim(l,s,pad,lamp){
+    if(!Number.isInteger(pad)||pad<0||pad>=l.pads.length||
+      !Number.isInteger(lamp)||lamp<0||lamp>=count)return;
+    const lit=lamp===s.lamp?s:act(l,s,lamp);
+    if(!lit)return;
+    const land=act(l,lit,count+pad);
+    if(!land)return;
+    const next=board(l,land.lamp,land.phase);
+    return {
+      path:board(l,lamp,s.phase).route(s.at,pad),
+      actions:lamp===s.lamp?[count+pad]:[lamp,count+pad],
+      land,exits:l.pads.map((_,i)=>act(l,land,count+i)&&next.route(pad,i))
+    };
+  }
   const key=s=>[s.at,s.lamp,s.phase,s.taken,s.broken].join('/');
   function solve(l,initial=start(l)){
     const queue=[[initial,[]]],seen=new Set([key(initial)]);
@@ -146,6 +162,6 @@ const Shade = (() => {
     return null;
   }
   return {rail,radius,pad,foot,count,pos,dist,mix,ring,clip,joint,covered,shadows,layout,board,
-    start,won,ice,act,solve,starMask,key};
+    start,won,ice,act,aim,solve,starMask,key};
 })();
 if(typeof module!=='undefined')module.exports=Shade;

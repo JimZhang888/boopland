@@ -94,7 +94,29 @@
     }
     return { move, value: best };
   }
-  const rules = { start, moves, apply, evaluate, match, hint: s => evaluate(s).move };
+  // The other seat can be tested without drawing from the bag or
+  // asking the solver for a reply. The real turn still ends at the gift.
+  function choice(s, k, j) {
+    const trial = j !== null && typeof j === 'object';
+    if (k === 'rehearse') return { selected: { place: j, gift: null, reply: null } };
+    if (k === 'cancel') return { selected: j.place };
+    if (k === 'ok') return { move: trial ? 10 * j.place + j.gift : 10 * j + 3 };
+    if (trial) {
+      if (k >= 10) return { selected: { ...j, gift: k - 10 } };
+      if (k === j.place) return { selected: j.place };
+      return { selected: { ...j, reply: j.reply === k ? null : k } };
+    }
+    if (k >= 10) return j != null ? { move: 10 * j + k - 10 } : { selected: null };
+    return { selected: k === j ? null : k };
+  }
+  function replyLine(s, j) {
+    if (j.gift == null || j.reply == null || s.a[j.reply] !== -1 || j.place === j.reply) return null;
+    const a = s.a.slice();
+    a[j.place] = s.gift;
+    a[j.reply] = s.basket[j.gift];
+    return match(a, j.reply, s.star);
+  }
+  const rules = { choice, replyLine, start, moves, apply, evaluate, match, hint: s => evaluate(s).move };
 
   if (typeof module === 'object' && module.exports) {
     module.exports = rules;
@@ -167,15 +189,13 @@
   const view = {
     duo: true,
     result: s => (s.win ? tr(['ears', 'scarf', 'rainbow'][s.win.trait]) : '9 / 9'),
-    select(s, k, j) {
-      if (k === 'ok') return { move: 10 * j + 3 };
-      if (k >= 10) return j != null ? { move: 10 * j + k - 10 } : { selected: null };
-      return { selected: k === j ? null : k };
-    },
+    select: choice,
     guide: m => [Math.floor(m / 10), m % 10 === 3 ? 'ok' : (m % 10) + 10],
     animate: (s, b, m) => [{ b, ms: 255 }],
     draw(s, { T, fx, tool, selected: j }) {
       s = fx?.b || s;
+      const trial = j !== null && typeof j === 'object' ? j : null;
+      if (trial) j = trial.place;
       const tint = s.end ? (s.end === 1 ? J : s.end === 2 ? L : R) : s.turn ? R : J,
         spot = i => [112 + 88 * (i % 3), 47 + 88 * Math.floor(i / 3)];
       let art = q(64, 2, 272, 270, '#e4c28c', 19) + q(66, 4, 268, 264, '#f4d9a5', 17, L);
@@ -183,6 +203,8 @@
       if (j != null) a[j] = s.gift;
       const win = s.win || (j != null ? match(a, j, s.star) : null),
         done = j != null && (win || !a.includes(-1));
+      const answer = trial && replyLine(s, trial);
+      if (trial?.gift != null && trial.reply != null) a[trial.reply] = s.basket[trial.gift];
       for (let i = 0; i < 9; i++) {
         const [x, y] = spot(i),
           sel = j === i || s.last === i;
@@ -192,19 +214,26 @@
             y - 40,
             80,
             80,
-            win?.line.includes(i) ? '#ffe384' : sel ? '#fce8b5' : W,
+            answer?.line.includes(i) ? '#f6cfb8' : win?.line.includes(i) ? '#ffe384' : sel ? '#fce8b5' : W,
             12,
             sel ? tint : L,
             sel ? 3 : 1.2,
           ) +
           (a[i] >= 0 ? pet(a[i], x, y + 6, 0.94, win?.line.includes(i)) : dot(x, y, 3, L)) +
           (s.star === i ? star(x - 27, y - 26, 0.68) : '');
+        if (trial?.reply === i)
+          cell += g(x, y, dash('M-34 -34H34V34H-34Z', s.turn ? J : R, 3) +
+            (trial.gift == null ? t(0, 8, '?', 22) : ''));
         art += s.a[i] < 0 ? hit(i, cell, String(i + 1)) : cell;
       }
       if (win) {
         let [x, y] = spot(win.line[0]),
           [u, v] = spot(win.line[2]);
         art += li(`M${x} ${y}L${u} ${v}`, '#dd841864', 9) + glint(x - 29, y - 2) + glint(u + 30, v - 3);
+      }
+      if (answer) {
+        const [x, y] = spot(answer.line[0]), [u, v] = spot(answer.line[2]);
+        art += '<g pointer-events="none">' + dash('M' + x + ' ' + y + 'L' + u + ' ' + v, R, 5) + '</g>';
       }
       if (s.bag.length) art += pet(s.bag[0], 369, 49, 0.68) + arr(369, 90, 90, L, 0.55);
       art += g(
@@ -221,22 +250,26 @@
                   -42,
                   76,
                   89,
-                  j != null && !done ? '#ffebac' : '#f7eed9',
+                  trial?.gift === i ? '#ffce73' : trial ? W : j != null && !done ? '#ffebac' : '#f7eed9',
                   15,
                   j != null && !done ? O : L,
-                ) + pet(s.basket[i], x, 7, 0.94);
+                ) + pet(s.basket[i], x, 7, 0.94) + (trial?.gift === i ? tick(x + 23, -26, 0.58) : '');
             return j != null && !done ? hit(10 + i, tag, T('give') + (i + 1)) : tag;
           }),
       );
       return {
         art,
-        buttons: done ? tool('ok', T('confirm'), 'strong') : '',
+        buttons: done ? tool('ok', T('confirm'), 'strong')
+          : trial ? tool('cancel', T('close')) + tool('ok', T('confirm'), 'strong', trial.gift == null)
+          : j != null ? tool('rehearse', T('rehearse')) : '',
         count:
           T(s.end ? (s.end === 2 ? 'tie' : s.end === 1 ? 'green' : 'red') : s.turn ? 'red' : 'green') +
           ' · ' +
           (9 - s.a.filter(v => v === -1).length) +
           '/9',
-        note: win
+        note: trial
+          ? answer ? T('rehearse') + ' · ' + T(['ears', 'scarf', 'rainbow'][answer.trait]) : T('testReply')
+          : win
           ? T(['ears', 'scarf', 'rainbow'][win.trait])
           : T(done ? 'confirm' : j != null ? 'give' : s.star >= 0 ? 'newRule' : 'quick'),
       };

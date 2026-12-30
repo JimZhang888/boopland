@@ -2,6 +2,12 @@
 (() => {
   const X = (i) => 64 + 97 * i,
     Y = (j) => 61 + j * 59;
+  const land = 1.58;
+  const progress = () => clamp((s.play ? s.u : 0) / land) * (s.rows + 1);
+  // A link is a single mechanism. Freeze both pins as soon as either row
+  // has been reached, so recomputing the tracks never changes a traversed edge.
+  const linked = (i) => s.pair.includes(i) ? s.pair : [i];
+  const open = (i) => linked(i).every((j) => progress() < floor(j / 4) + 1);
   function options(x) {
     return [x, x > 0 ? x - 1 : x + 1, ...(x > 0 && x < 3 ? [x + 1] : [])];
   }
@@ -24,7 +30,7 @@
   }
   function rotate(a, j) {
     let b = a.slice();
-    for (let k of s.pair.includes(j) ? s.pair : [j]) b[k] = (b[k] + 1) % options(k % 4).length;
+    for (let k of linked(j)) b[k] = (b[k] + 1) % options(k % 4).length;
     return b;
   }
   function solve(a) {
@@ -123,7 +129,12 @@
         : s.play
           ? ['edit', ['slow', t('slow'), rate < 1 ? 'on' : '']]
           : ['play', 'hint', 'album'],
-    tip: () => (s.balls ? t('balls') : t('tip')),
+    tip: () => s.play && !finished ? t('liveTurn') : s.balls ? t('balls') : t('tip'),
+    restore() {
+      // Undo of a live turn returns to the editable layout, never a running animation.
+      s.play = false;
+      s.u = 0;
+    },
     act(id) {
       if (id === 'print') {
         souvenir();
@@ -149,9 +160,13 @@
       if (id === 'slow') rate = rate === 1 ? 0.38 : 1;
     },
     down(x, y) {
-      if (s.album || s.play) return;
+      if (s.album || finished) return;
       let j = s.a.findIndex((_, i) => near(x, y, X(i % 4), Y(floor(i / 4)), 27));
       if (j < 0) return;
+      if (s.play && !open(j)) {
+        for (let i of linked(j)) flash(X(i % 4), Y(floor(i / 4)), red);
+        return;
+      }
       s.hint = null;
       mark();
       s.a = rotate(s.a, j);
@@ -207,8 +222,7 @@
       }
       let q = tracks(s.a),
         u = s.play ? s.u : 0,
-        land = 1.58,
-        p = clamp(u / land) * (s.rows + 1),
+        p = progress(),
         z = floor(p),
         d = p - z;
       s.a.forEach((v, i) => {
@@ -223,8 +237,13 @@
         let x = i % 4,
           y = Y(floor(i / 4)),
           k = options(x)[v] - x;
-        token(X(x), y, 21, ['↙', '↓', '↘'][k + 1], s.pair.includes(i) ? '#c8dfde' : paper);
-        if (s.pair.includes(i)) dot(X(x) + 16, y - 15, 5, blue);
+        const toggle = !s.play || open(i);
+        fade(toggle ? 1 : 0.42, () => {
+          token(X(x), y, 21, ['↙', '↓', '↘'][k + 1], s.pair.includes(i) ? '#c8dfde' : paper);
+          if (s.pair.includes(i)) dot(X(x) + 16, y - 15, 5, blue);
+        });
+        if (s.play && toggle && floor(i / 4) === z && q.some((track) => track[z] === x))
+          dot(X(x), y, 25, null, pine, 3);
         if (i === s.hint) halo(X(x), y, 25, red);
       });
       let done = good(s.a) && u > land,

@@ -39,7 +39,10 @@ aside:before,dialog:before{content:"";height:26px;width:94px;background-color:#a
 #palette button[aria-pressed=true]::after{content:"";border:solid #fff9e4;border-width:0 0 3px 3px;width:15px;height:8px;position:absolute;transform:rotate(-48deg) translateY(-2px)}
 #stage{position:relative;grid-column:1;grid-row:1;min-height:0;min-width:0}
 #paper{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;position:absolute}
-#assist{position:absolute;left:1%;bottom:0;background:#fffbec9e;border-color:#d7c7a7;box-shadow:none}
+#stamp,#assist{position:absolute;left:1%;bottom:0;background:#fffbec9e;border-color:#d7c7a7;box-shadow:none}
+#stamp{padding:4px 10px;font-size:14px}
+#stamp[aria-pressed=true]{color:#fffef6;background:#4b715a;border-color:#48624b}
+.reveal #stamp{display:none}
 #hint{font:600 clamp(16px,1.7vw,22px) var(--hand);min-height:44px;gap:12px;text-align:center;padding:3px 1%;color:#68452e}
 #hint:before,#hint:after{content:"";width:21px;height:1px;background:#b5875b;transform:rotate(-4deg);flex-shrink:0}
 #hint.ready{color:var(--green)}

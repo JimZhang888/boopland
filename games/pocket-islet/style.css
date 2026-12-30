@@ -167,3 +167,11 @@
  #pages:has(>.result)>.row{grid-column:2}
  #pages:has(>.result) small{grid-column:1/-1;text-align:center}
 }
+
+#actions #slide{font-size:14px;gap:2px;padding-inline:7px;color:#753b1c;border-color:#bd935a}
+#actions #slide[aria-pressed=true]{background:#ffe2b6}
+#actions:has(#slide:not([hidden])) #undo{min-width:40px;flex:0;padding:0}
+#actions:has(#slide:not([hidden])) #undo span{display:none}
+@media(max-height:500px),(max-width:380px){
+  #actions #slide,#actions #build{padding-inline:3px;overflow-wrap:anywhere;font-size:12px;line-height:1.1}
+}

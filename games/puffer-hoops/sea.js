@@ -115,6 +115,13 @@ const Sea = (() => {
       Ink.hoop(c,x,y,r,g.narrow,false);
       c.globalAlpha=1;
     }
+    if(playing && s.echo?.length) {
+      for(const dot of s.echo) {
+        if(dot.tick<s.tick)continue;
+        const px=xOf(dot.tick),py=yOf(dot.y);
+        oval(px,py,3.2*S,3.2*S,'#fff2d4','#b4552f',1.4);
+      }
+    }
     if(preview) {
       let n=0;
       for(const p of preview.dots) {

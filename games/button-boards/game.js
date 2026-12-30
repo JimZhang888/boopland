@@ -45,6 +45,7 @@
   }
   let puzzle,state,steps,used,peek=false,tip=-1,warning='',noticeTimer,winTimer;
   let focus=-1,stack=[],sprites=[],mat,screen='',chapter=0;
+  let thread=[];
   let falling=[],flights=[],swap=null,spark=[],wobble=null,clock=0;
   const icons=()=>t('icons').split(',');
   const chip=(i)=>puzzle.pins[i], now=()=>performance.now();
@@ -114,8 +115,7 @@
     context.setLineDash([3,4]);path(d,null,'#b44a38',3.8);context.setLineDash([])
   }
   // Fan the stack radially. Each row is a physical sheet, even after partial removal.
-  function inspect(){
-    context.globalAlpha=.16;sprite(sprites[0]);context.globalAlpha=1;
+  function fanPoints(){
     const depths=Array(8).fill(0),points=[];
     for(let b=puzzle.boards.length-1;b>=0;b--){
       const board=puzzle.boards[b];if(!(board.mask&~state.done))continue;
@@ -124,6 +124,11 @@
         points[i]=[180+Math.sin(a)*r,181-Math.cos(a)*r]
       }
     }
+    return points;
+  }
+  function inspect(){
+    context.globalAlpha=.16;sprite(sprites[0]);context.globalAlpha=1;
+    const points=fanPoints();
     for(const board of puzzle.boards){
       if(!(board.mask&~state.done))continue;
       const line='M'+board.ids.map(i=>points[i].join(' ')).join(' L');
@@ -138,6 +143,17 @@
           if(type&&type!=='tie')at(14,-15,0,()=>badge(type))
         },.72)
       }
+    }
+    if(thread.length>1){
+      context.setLineDash([4,4]);
+      for(let k=1;k<thread.length;k++){
+        const [x,y]=points[thread[k-1]], [u,v]=points[thread[k]];
+        const d=Math.hypot(u-x,v-y);
+        if(d<36)continue;
+        const dx=(u-x)*17/d,dy=(v-y)*17/d;
+        path('M'+(x+dx)+' '+(y+dy)+' L'+(u-dx)+' '+(v-dy),null,'#275843',3.5);
+      }
+      context.setLineDash([]);
     }
   }
   function drawToy(ts){
@@ -304,7 +320,7 @@
   }
   function clear(){
     falling=[];flights=[];spark=[];wobble=swap=null;focus=tip=-1;
-    clearTimeout(noticeTimer);clearTimeout(winTimer);warning='';peek=false;
+    clearTimeout(noticeTimer);clearTimeout(winTimer);warning='';peek=false;thread=[];
   }
   function info(){
     const names=icons(),n=data.n;
@@ -327,8 +343,11 @@
     $('#undo').classList.toggle('attention',stuck);
     $('#status').classList.toggle('warn',!!warning||stuck&&!peek);
     let msg='';
-    if(peek)msg=t('peek');
-    else if(warning)msg=t(warning);
+    if(warning)msg=t(warning);
+    else if(peek){
+      const {projected}=puzzle.thread(state,thread);
+      msg=thread.length?thread.length+'/3 · '+t('stash',{a:projected.count,b:puzzle.cap})+' · ✓ '+t('pull'):t('threadTip');
+    }
     else if(stuck)msg=t('stuck');
     else if(tip>=0)msg=t('tap');
     else if(a===b)msg=t('win');
@@ -346,12 +365,57 @@
     warning=msg;info();
     noticeTimer=setTimeout(()=>{warning='';info()},2200)
   }
+  function stitchControls(buttons,names){
+    const points=fanPoints(), {projected}=puzzle.thread(state,thread);
+    for(const p of puzzle.pins){
+      if(state.done&1<<p.i)continue;
+      const [x,y]=points[p.i],el=document.createElement('button');
+      const k=thread.findIndex(i=>p.i===i||p.twin===i);
+      el.className='stitch';
+      el.style.left=x/3.6+'%';el.style.top=y/3.6+'%';
+      el.dataset.stitch=p.i;
+      const why=puzzle.reason(p,projected);
+      el.classList.toggle('reachable',!why&&thread.length<3);
+      if(k>=0)el.dataset.order=k+1;
+      el.setAttribute('aria-pressed',String(k>=0));
+      const detail=k>=0?k+1:why?t(why):p.twin>=0?t('pair'):t('pull');
+      el.setAttribute('aria-label',names[p.c]+' · '+detail);
+      el.onclick=e=>{
+        if(k>=0)thread=thread.slice(0,k);
+        else {
+          const next=thread.concat(p.i);
+          const check=puzzle.thread(state,next);
+          if(check.why)return tell(check.why);
+          thread=next;
+        }
+        clearTimeout(noticeTimer);warning='';
+        sync();
+        if(!e.detail)$('#pins [data-stitch="'+p.i+'"]')?.focus({preventScroll:true});
+      };
+      buttons.push(el);
+    }
+    if(thread.length){
+      const pull=document.createElement('button');
+      pull.id='pull';pull.textContent='✓';
+      pull.setAttribute('aria-label',t('pull')+' × '+thread.length);
+      pull.onclick=e=>{
+        const picks=thread.slice();
+        if(!peek||panel.open||puzzle.thread(state,picks).why)return;
+        peek=false;thread=[];
+        for(const id of picks)take(id,false);
+        if(!e.detail)$('#pins .pin')?.focus({preventScroll:true});
+      };
+      buttons.push(pull);
+    }
+  }
   function sync(){
     const pins=$('#pins'),names=icons(),buttons=[];
-    if(!peek)for(const p of puzzle.pins){
+    if(peek)stitchControls(buttons,names);
+    else for(const p of puzzle.pins){
       if(!puzzle.free(p,state.done))continue;
       const el=document.createElement('button'),[x,y]=socket(p.s);
       const mark=marker(p,state.done);
+      el.dataset.pin=p.i;
       el.className='pin'+((p.i===tip||(!steps.length&&!data.n&&p.c===0))?' flash':'');
       el.style.left=x/3.6+'%';el.style.top=y/3.6+'%';
       el.setAttribute('aria-label',names[p.c]+(mark==='lock'?' · '+t('locked'):mark==='key'?' · '+t('key'):p.twin>=0?' · '+t('pair'):''));
@@ -432,7 +496,7 @@
     info();chime([523,659]);save('sound')
   }
   $('#undo').onclick=undo;$('#hint').onclick=hint;$('#sound').onclick=sound;
-  $('#look').onclick=()=>{peek=!peek;focus=-1;warning='';sync()};
+  $('#look').onclick=()=>{peek=!peek;thread=[];focus=-1;warning='';sync()};
   $('#again').onclick=()=>steps.length&&state.done!==puzzle.full?show('again'):load(data.n,true);
   $('#level').onclick=()=>{chapter=Math.floor(data.n/8);show('album')};
   $('#help').onclick=()=>show('help');
@@ -492,6 +556,7 @@
     line('key',()=>{at(-12,0,0,()=>badge('key'));at(12,0,0,()=>badge('lock'))});
     line('pair',()=>{path('M-12 0H12',null,ink,5);for(const k of [-1,1])at(k*15,0,0,()=>button(k>0?2:3),.55)});
     line('peek',()=>{for(let i=0;i<3;i++)at(i*12-12,10-i*10,0,()=>button(i),.46)});
+    line('threadHelp',()=>{path('M-18 9 L1 -7 L18 7',null,'#275843',3);at(-16,8,0,()=>button(0),.52);at(16,7,0,()=>button(1),.52)});
     line('perfect',()=>star(0,0,18,'#ffca59',ink));
     action(node('div','row'),'resume',()=>panel.close(),true)
   }
@@ -521,7 +586,7 @@
   window.addEventListener('boopland:languagechange',()=>{sync();if(panel.open)show(screen)});
   window.addEventListener('keydown',e=>{
     if(panel.open||e.ctrlKey||e.metaKey||e.altKey)return;
-    if(e.key==='Escape'&&peek){peek=false;sync()}
+    if(e.key==='Escape'&&peek){peek=false;thread=[];warning='';sync()}
     if(e.key.toLowerCase()==='z')undo()
   });
   document.addEventListener('visibilitychange',()=>{

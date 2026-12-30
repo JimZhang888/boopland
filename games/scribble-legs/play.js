@@ -13,6 +13,7 @@
   const blank=()=>({v:1,free:0,timed:0,race:0,track:[]});
   let mode=0, run=E.start(), prev=null, ghost, guide, nextChange, log=[], saved=blank();
   let dialog='', pending=0, effect='', until=0, particles=[], view=0, time=2, last=0, debt=0;
+  let pairing=false;
   let drag=null, padSize={}, sceneSize={}, bestBefore=0, locked=false;
   const seed=[[0,E.legs[0].data],[428,E.legs[1].data],[720,E.legs[2].data],[1063,E.legs[0].data],[1336,E.legs[3].data]];
   const validNum=(a,b)=>Number.isFinite(a) && a>=0 && a<=b;
@@ -99,19 +100,31 @@
     open('saved');
   }
   function newRun(id) {
-    keep(); mode=id;run=E.start();locked=false;log=[];prev=null;effect='';particles.length=0;view=0;
+    pairing=false;keep(); mode=id;run=E.start();locked=false;log=[];prev=null;effect='';particles.length=0;view=0;
     if(mode===2) initGhost();
     keep();close();
   }
   const seconds=ticks=>(ticks/HZ).toFixed(2)+' s';
   const metres=x=>(Math.floor(x/M*10)/10).toFixed(1)+' m';
   const score=(k,n)=>k===2?seconds(n):metres(n);
+  function togglePair(){
+    if(dialog||drag||locked||!run.leg||run.leg.data.loop)return;
+    pairing=!pairing;refresh();
+  }
+  function chooseLeg(leg){
+    if(pairing){
+      const mixed=E.pair(run.leg,leg);
+      if(!mixed){effect='openOnly';until=run.t+210;refresh();return;}
+      leg=mixed;
+    }
+    change(leg);
+  }
   function change(leg) {
     if(dialog||drag||locked) return;
     if(!run.leg) {last=performance.now();records();if(mode===2)initGhost();}
     // Drawing or choosing new legs is an explicit change of the active run.
     try { lastResume = (window.BooplandStorage??localStorage).getItem(resumeKey); } catch {}
-    prev=run.leg;
+    pairing=false;prev=run.leg;
     E.equip(run,leg);effect='';
     if(mode===2) {
       log.push([run.t,leg.data]);
@@ -148,7 +161,7 @@
   function panel() {
     let title=dialog, confirm='resume', other='restart', lines=[];
     if(dialog==='help') {
-      lines=[t('guide1'),t('guide2'),t('guide3')]; confirm='ok';other='';
+      lines=[t('guide1'),t('pairTip'),t('guide2'),t('guide3')]; confirm='ok';other='';
     } else if(dialog==='change') {
       lines=[t(tips[pending])];other='start';
     } else if(dialog==='result') {
@@ -183,14 +196,16 @@
   $('#pause').onclick=()=>open('pause');
   $('#help').onclick=()=>open('help');
   $('#reset').onclick=()=>request(mode);
+  $('#pair').onclick=togglePair;
   $('#undo').onclick=()=>{if(prev)change(prev);};
   modes.forEach((b,i)=>b.onclick=()=>{if(i!==mode)request(i);});
-  samples.forEach((b,i)=>b.onclick=()=>change(E.legs[i]));
+  samples.forEach((b,i)=>b.onclick=()=>chooseLeg(E.legs[i]));
   window.addEventListener('keydown',e=>{
     if(e.altKey||e.metaKey||e.ctrlKey||e.repeat) return;
     if(e.key==='Escape'||e.key.toLowerCase()==='p') {
       if(dialog) accept();else if(run.leg)open('pause');
-    } else if(!dialog && /^[1-4]$/.test(e.key)) change(E.legs[+e.key-1]);
+    } else if(!dialog && /^[1-4]$/.test(e.key)) chooseLeg(E.legs[+e.key-1]);
+    else if(e.code==='KeyM')togglePair();
   });
   function interrupt() {
     if(drag){drag=null;drawPad();wake()}
@@ -210,7 +225,10 @@
     $('#reset').disabled=!run.leg && !drag;
     $('#undo').disabled=!prev;
     $('#world').classList.toggle('busy',mode>0);
-    text($('#cue span'),t(run.leg?'redraw':'draw'));
+    $('#pair').hidden=!run.leg||run.leg.data.loop;
+    $('#pair').setAttribute('aria-pressed',pairing);
+    text($('#pair'),t('pair'));
+    text($('#cue span'),t(pairing?'addLeg':run.leg?'redraw':'draw'));
     if(dialog) panel();
     hud();drawPad();wake();
   }
@@ -278,7 +296,7 @@
   pad.onpointerup=e=>{
     if(drag?.id!==e.pointerId)return;
     const p=drag.p;p.push(point(e));drag=null;
-    change(penLeg(p));
+    chooseLeg(penLeg(p));
   };
   pad.onlostpointercapture=pad.onpointercancel=e=>{
     if(drag?.id===e.pointerId){drag=null;drawPad();wake();}
@@ -293,10 +311,13 @@
       return;
     }
     if(run.leg) {
-      const {p,loop}=run.leg.data,b=E.bounds(p);
+      const {p,loop,mate}=run.leg.data;
+      const rear=mate?.map(([x,y])=>[-x,-y]);
+      const b=E.bounds(rear?p.concat(rear):p);
       const k=Math.min((h-53)/Math.max(98,b.h),(w-30)/Math.max(98,b.w),1.7);
       g.save();g.translate(w/2-b.x*k,(h+35)/2-b.y*k);
       g.scale(k,k);
+      if(rear) A.pencil(rear,clamp(5/k,2.8,8),true);
       A.pencil(p,clamp(5/k,2.8,8));
       const r=4/k;
       A.oval(0,0,r,r,'#ffc657','#9d6634',1.4/k);
@@ -384,7 +405,7 @@
     g.globalAlpha=1;
     if(drag?.leg) {
       const preview={...run};
-      E.equip(preview,drag.leg);
+      E.equip(preview,pairing?E.pair(run.leg,drag.leg)||run.leg:drag.leg);
       A.runner(preview,time,false,1);
     } else A.runner(run,time,false,idle?1.36:1);
     if(!drag&&run.contact)A.oval(run.contact.x,run.contact.y,4,1.6,'#584c304d');

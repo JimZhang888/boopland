@@ -147,12 +147,12 @@
        g.beginPath();g.rect(s<0?-X:0,-Z,X,2*Z);g.clip();
        for(const a of cards)if(a.pg.s===s){
          const x=s*F.lane(a.p.slot),y=F.row(a.p.slot);
-         const dx=.21*a.h*Math.cos(a.b),dy=a.h*(a.v[2]+.24*Math.cos(a.b));
+         const dx=(a.p.cross?-.24:.21)*a.h*Math.cos(a.b),dy=a.h*((a.p.cross?a.p.dir*Math.sin(a.b):a.v[2])+(a.p.cross?.21:.24)*Math.cos(a.b));
          // Contact and cast shadows share the moving crease.
-         const shadow=[[-a.w*.48,0],[a.w*.48,0],[dx+a.w*.4,dy*.74],[dx+a.w*.18,dy],[dx-a.w*.28,dy],[dx-a.w*.4,dy*.74]].map(([u,v])=>[x+u,y+v]);
+         const shadow=[[-a.w*.48,0],[a.w*.48,0],[dx+a.w*.4,dy*.74],[dx+a.w*.18,dy],[dx-a.w*.28,dy],[dx-a.w*.4,dy*.74]].map(([u,v])=>a.p.cross?[x+v,y-u]:[x+u,y+v]);
          g.save();g.shadowColor='#442e1f4d';g.shadowBlur=9*dpi;
          path(shadow,'#67482b22');g.restore();
-         g.save();g.translate(x,y);g.scale(1,.38);
+         g.save();g.translate(x,y);if(a.p.cross)g.rotate(Math.PI/2);g.scale(1,.38);
          const shade=g.createRadialGradient(0,0,.07,0,0,a.w*.65);
          shade.addColorStop(0,'#60351263');shade.addColorStop(1,'#93501f00');
          circle(0,0,a.w*.65,shade);g.restore();
@@ -163,23 +163,26 @@
            // The laid-flat die is a ruler for the next fold. It previews only
            // overhang, leaving intervening collisions for the player to test.
            const x=F.lane(curr.slot)*s,y=F.row(curr.slot),d=F.dies[curr.id];
-           const end=y+curr.dir*d.h,unsafe=Math.abs(end)>Z;
+           const end=curr.dir*d.h;
+           const along=curr.cross?x:y,low=curr.cross?(s===1?0:-X):-Z,high=curr.cross?(s===1?X:0):Z;
+           const unsafe=along+end<low||along+end>high;
+           const atFold=(u,v)=>curr.cross?[x+v,y-u]:[x+u,y+v];
            const color=unsafe?'#bd4a37':'#98702f';
            const out=[],back=[];
            let base=0;
            for(const [top,wide] of d.strips){
              const width=d.w*wide/2;
              for(const value of [base,top]){
-               out.push([x+width,y+curr.dir*d.h*value]);
-               back.unshift([x-width,y+curr.dir*d.h*value]);
+               out.push(atFold(width,end*value));
+               back.unshift(atFold(-width,end*value));
              }
              base=top;
            }
            g.setLineDash([.105,.094]);
            path([...out,...back],unsafe?'#c7422e1f':'#e9b54824',color,Math.max(1/k,.023));
            g.setLineDash([]);
-           const m=Math.abs(end)>Z?curr.dir*(Z-.12):end;
-           path([[x-.15,m-.27*curr.dir],[x,m],[x+.15,m-.27*curr.dir]],color);
+           const m=Math.max(low+.12,Math.min(high-.12,along+end))-along;
+           path([atFold(-.15,m-.27*curr.dir),atFold(0,m),atFold(.15,m-.27*curr.dir)],color);
          }
          for(const key of Object.keys(slots)){
            const i=+key;
@@ -218,7 +221,7 @@
      const view=F.dot(a.n,look);
      const shade=bad(a)?'#bf3824':chosen?'#a75d25':'#674630';
      const foot=F.lane(p.slot),z=F.row(p.slot);
-     const tab=(x,y)=>project(pg.at(foot+s*x,z+y,.03));
+     const tab=(x,y)=>project(p.cross?pg.at(foot+s*y,z-x,.03):pg.at(foot+s*x,z+y,.03));
      path([tab(-.54,0),tab(-.49,.24),tab(.49,.24),tab(.54,0)],p.fast?'#eca645':'#f6d8a4','#916842',.92);
      // A folded triangular easel along the back, with a collapsing knee.
      const on=screen(0,height*.37),tail=tab(0,-.48*Math.cos(a.b));
@@ -269,7 +272,7 @@
        const p=a.p,i=pieces.indexOf(p);
        const chosen=i===selected&&!p.lock, warn=(slots[p.slot]>=0&&slots[p.slot]!==p.id);
        const [x,y]=project(a.at(0,0));
-       const r=Math.max(8.5,Math.min(15,k*.265)),angle=Math.atan2(cx*sy,-sx)+(p.dir<0?Math.PI:0);
+       const r=Math.max(8.5,Math.min(15,k*.265)),angle=(p.cross?Math.atan2(sx*sy,cx):Math.atan2(cx*sy,-sx))+(p.dir<0?Math.PI:0);
        const col=warn?'#bb4934':chosen?'#ae5a26':p.lock?'#6c694e':'#3e7160';
        const cy=y+r*.66;
        circle(x,cy,r+.6,'#fff6dd','#b9a077',1);

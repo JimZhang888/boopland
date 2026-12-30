@@ -1,5 +1,7 @@
 BooplandI18n.register('seven-day-island', {
   "zh-CN": {
+    "trade": "换班",
+    "tradeTip": "建营次日起，可在预报中用换班代替今日技能。交换今明同一位置的一对骰子，两天的总点数不变。再点撤销。",
     "title": "荒岛七日",
     "aim": "七天内造好木筏，或点亮三次信火。食水都要有余。",
     "days": "七天航程",
@@ -112,6 +114,8 @@ BooplandI18n.register('seven-day-island', {
     "limit": "木筏最多{n}/24，点岛回看重排。"
   },
   "en": {
+    "trade": "Swap shifts",
+    "tradeTip": "From the day after building camp, swap one die with tomorrow’s in the same slot instead of using a skill. Open the forecast to trade. Tap again to undo.",
     "title": "Seven Days Ashore",
     "aim": "Finish the raft or light three fires in seven days. Keep both supplies above zero.",
     "days": "Seven days at sea",
@@ -224,6 +228,8 @@ BooplandI18n.register('seven-day-island', {
     "limit": "Raft at most {n}/24. Tap island to rewind."
   },
   "ja": {
+    "trade": "交代",
+    "tradeTip": "設営の翌日から、技能の代わりに予報で今日と明日の同じ位置のサイコロを1組交換できます。再タップで戻します。",
     "title": "孤島の七日間",
     "aim": "7日以内にいかだを完成させるか、のろしを3回。水と食料を残そう。",
     "days": "七日間の航程",
@@ -336,6 +342,8 @@ BooplandI18n.register('seven-day-island', {
     "limit": "いかだ最大{n}/24。島を押して戻ろう。"
   },
   "ko": {
+    "trade": "교대",
+    "tradeTip": "캠프를 지은 다음 날부터 예보에서 기술 대신 오늘과 내일의 같은 자리 주사위 한 쌍을 바꿔요. 다시 누르면 취소돼요.",
     "title": "무인도에서의 7일",
     "aim": "7일 안에 뗏목을 완성하거나 봉화를 세 번 올리세요. 물과 식량은 남겨야 해요.",
     "days": "7일간의 여정",
@@ -448,6 +456,8 @@ BooplandI18n.register('seven-day-island', {
     "limit": "뗏목 최대 {n}/24. 섬을 눌러 되돌리세요."
   },
   "fr": {
+    "trade": "Relève",
+    "tradeTip": "Dès le lendemain du camp, échangez dans les prévisions un dé avec celui de demain au même rang, à la place du talent. Retouchez pour annuler.",
     "title": "Sept jours sur l’île",
     "aim": "En sept jours, terminez le radeau ou allumez trois feux. Gardez de l’eau et des vivres.",
     "days": "Sept jours sur l’île",
@@ -560,6 +570,8 @@ BooplandI18n.register('seven-day-island', {
     "limit": "Radeau limité à {n}/24. Touchez l’île pour revenir."
   },
   "de": {
+    "trade": "Tausch",
+    "tradeTip": "Ab dem Tag nach dem Lagerbau kannst du in der Vorhersage statt der Fähigkeit einen Würfel mit dem von morgen an gleicher Stelle tauschen. Erneut tippen zum Widerrufen.",
     "title": "Sieben Tage auf der Insel",
     "aim": "Baue in sieben Tagen ein Floß oder entzünde drei Feuer. Behalte Wasser und Proviant.",
     "days": "Sieben Inseltage",
@@ -672,6 +684,8 @@ BooplandI18n.register('seven-day-island', {
     "limit": "Floß höchstens {n}/24. Insel antippen und zurück."
   },
   "es": {
+    "trade": "Relevo",
+    "tradeTip": "Desde el día siguiente al campamento, en el pronóstico cambia un dado por el de mañana en la misma posición en lugar de usar la habilidad. Pulsa otra vez para deshacer.",
     "title": "Siete días en la isla",
     "aim": "En siete días termina la balsa o enciende tres hogueras. Guarda agua y comida.",
     "days": "Siete días en la isla",
@@ -784,6 +798,8 @@ BooplandI18n.register('seven-day-island', {
     "limit": "Balsa hasta {n}/24. Toca la isla para volver."
   },
   "pt-BR": {
+    "trade": "Troca",
+    "tradeTip": "No dia seguinte à montagem do acampamento, troque um dado pelo de amanhã na mesma posição, em vez de usar a habilidade. Use a previsão e toque de novo para desfazer.",
     "title": "Sete dias na ilha",
     "aim": "Em sete dias, faça a jangada ou acenda três fogueiras. Guarde água e comida.",
     "days": "Sete dias na ilha",
@@ -896,6 +912,8 @@ BooplandI18n.register('seven-day-island', {
     "limit": "Jangada até {n}/24. Toque na ilha para voltar."
   },
   "vi": {
+    "trade": "Đổi ca",
+    "tradeTip": "Từ ngày sau khi dựng trại, thay kỹ năng bằng việc đổi một cặp xúc xắc cùng vị trí hôm nay và ngày mai trong dự báo. Chạm lại để hủy.",
     "title": "Bảy ngày trên đảo",
     "aim": "Đóng bè hoặc đốt lửa ba lần trong bảy ngày. Luôn giữ dư nước và thức ăn.",
     "days": "Hành trình bảy ngày",
@@ -1008,6 +1026,8 @@ BooplandI18n.register('seven-day-island', {
     "limit": "Bè tối đa {n}/24. Chạm đảo để quay lại."
   },
   "tr": {
+    "trade": "Değişim",
+    "tradeTip": "Kampı kurduktan sonraki günden itibaren tahminde beceri yerine bugünkü zarlardan birini yarının aynı konumdaki zarıyla değiştir. Geri almak için tekrar dokun.",
     "title": "Adada yedi gün",
     "aim": "Yedi gün içinde salı tamamla veya üç kez işaret ateşi yak. Suyun ve yiyeceğin tükenmesin.",
     "days": "Yedi günlük rota",
@@ -1120,6 +1140,8 @@ BooplandI18n.register('seven-day-island', {
     "limit": "Sal en çok {n}/24. Geri dönmek için adaya dokun."
   },
   "id": {
+    "trade": "Tukar",
+    "tradeTip": "Mulai sehari setelah membangun kemah, di prakiraan kamu bisa menukar satu dadu dengan dadu besok di posisi sama sebagai ganti keahlian. Ketuk lagi untuk batal.",
     "title": "Tujuh Hari di Pulau",
     "aim": "Buat rakit atau nyalakan tiga api sinyal dalam tujuh hari. Sisakan air dan makanan.",
     "days": "Pelayaran tujuh hari",
@@ -1232,6 +1254,8 @@ BooplandI18n.register('seven-day-island', {
     "limit": "Rakit maksimal {n}/24. Ketuk pulau untuk kembali."
   },
   "zh-TW": {
+    "trade": "換班",
+    "tradeTip": "建營次日起，可在預報中用換班代替今日技能。交換今明同一位置的一對骰子，兩天的總點數不變。再點撤銷。",
     "title": "荒島七日",
     "aim": "七天內造好木筏，或點亮三次信火。食水都要有餘。",
     "days": "七天航程",
@@ -1344,6 +1368,8 @@ BooplandI18n.register('seven-day-island', {
     "limit": "木筏最多{n}/24，點島回看重排。"
   },
   "ru": {
+    "trade": "Обмен",
+    "tradeTip": "Со следующего дня после постройки лагеря в прогнозе вместо навыка можно поменять один кубик с завтрашним на том же месте. Нажмите ещё раз для отмены.",
     "title": "Семь дней на острове",
     "aim": "За семь дней постройте плот или трижды разожгите сигнальный костёр. Не дайте воде и еде закончиться.",
     "days": "Семь дней пути",
@@ -1456,6 +1482,8 @@ BooplandI18n.register('seven-day-island', {
     "limit": "Плот до {n}/24. Нажмите на остров для повтора."
   },
   "it": {
+    "trade": "Scambio",
+    "tradeTip": "Dal giorno dopo l’allestimento del campo puoi usare le previsioni per scambiare un dado con quello di domani nella stessa posizione al posto dell’abilità. Tocca ancora per annullare.",
     "title": "Sette giorni sull’isola",
     "aim": "Entro sette giorni completa la zattera o accendi tre fuochi di segnalazione. Conserva sempre acqua e cibo.",
     "days": "Viaggio di sette giorni",

@@ -1,5 +1,8 @@
 BooplandI18n.register('foldCat', {
   "zh-CN": {
+    "relay": "长按一折，滑到另一折再松手可连走两步。键盘长按空格预览时按第二折数字。",
+    "release": "松手连折两步",
+    "singleOnly": "第二折不可用，松手取消",
     "title": "折页寻猫",
     "board": "屋檐地图，点击虚线处折起或展开纸页。",
     "folds": "纸页折痕",
@@ -78,6 +81,9 @@ BooplandI18n.register('foldCat', {
     "preview": "预览 {id} · 松手还原，不计步"
   },
   "en": {
+    "relay": "Hold a fold, slide to another and release for two moves. During a Space preview, press the next fold’s number.",
+    "release": "Release for two moves",
+    "singleOnly": "Second fold blocked. Release to cancel.",
     "title": "Fold & Find the Cat",
     "board": "Rooftop map. Tap a dashed strip to fold or unfold it.",
     "folds": "Paper folds",
@@ -156,6 +162,9 @@ BooplandI18n.register('foldCat', {
     "preview": "Preview {id} · Release to cancel at no cost"
   },
   "ja": {
+    "relay": "長押しから別の折り目へ滑らせて離すと2手続けます。スペース長押し中に次の数字でも可。",
+    "release": "離すと2手",
+    "singleOnly": "2手目は不可。離すと中止",
     "title": "折り紙の猫さがし",
     "board": "屋根の地図。点線の帯を押して折ったり開いたりします。",
     "folds": "折り目",
@@ -234,6 +243,9 @@ BooplandI18n.register('foldCat', {
     "preview": "{id} の確認中 · 離すと元に戻ります"
   },
   "ko": {
+    "relay": "한 접기를 길게 누르고 다음으로 밀어 놓으면 두 수를 둬요. 스페이스를 누른 채 다음 숫자를 눌러도 돼요.",
+    "release": "놓으면 두 수",
+    "singleOnly": "두 번째 접기 불가. 놓아서 취소",
     "title": "종이를 접어 고양이 찾기",
     "board": "지붕 지도. 점선 사이를 눌러 종이를 접거나 펴세요.",
     "folds": "접는 선",
@@ -312,6 +324,9 @@ BooplandI18n.register('foldCat', {
     "preview": "{id} 미리 보기 · 놓으면 돌아가요"
   },
   "fr": {
+    "relay": "Maintenez un pli, glissez sur un autre et relâchez pour deux coups. Avec Espace maintenu, tapez le numéro du second pli.",
+    "release": "Relâcher pour deux coups",
+    "singleOnly": "Deuxième pli bloqué. Relâcher pour annuler.",
     "title": "Plis et petit chat",
     "board": "Carte des toits. Touchez une bande en pointillés pour la plier ou la déplier.",
     "folds": "Plis du papier",
@@ -390,6 +405,9 @@ BooplandI18n.register('foldCat', {
     "preview": "Aperçu {id} · Relâchez pour annuler"
   },
   "de": {
+    "relay": "Falte halten, zur zweiten ziehen und für zwei Züge loslassen. Bei gehaltener Leertaste die zweite Nummer drücken.",
+    "release": "Loslassen für zwei Züge",
+    "singleOnly": "Zweite Falte blockiert. Loslassen zum Abbrechen.",
     "title": "Faltpfade für die Katze",
     "board": "Dachkarte. Tippe auf einen gestrichelten Streifen, um ihn zu falten oder zu öffnen.",
     "folds": "Papierfalten",
@@ -468,6 +486,9 @@ BooplandI18n.register('foldCat', {
     "preview": "Vorschau {id} · Loslassen zum Abbrechen"
   },
   "es": {
+    "relay": "Mantén un pliegue, desliza a otro y suelta para jugar dos pasos. Con Espacio pulsado, indica el número del segundo.",
+    "release": "Suelta para dos pasos",
+    "singleOnly": "Segundo pliegue bloqueado. Suelta para cancelar.",
     "title": "Pliega y encuentra al gato",
     "board": "Mapa de tejados. Toca una franja discontinua para plegarla o abrirla.",
     "folds": "Pliegues",
@@ -546,6 +567,9 @@ BooplandI18n.register('foldCat', {
     "preview": "Vista previa {id} · Suelta para cancelar"
   },
   "pt-BR": {
+    "relay": "Segure uma dobra, deslize até outra e solte para duas jogadas. Segure Espaço e tecle o número da segunda dobra.",
+    "release": "Solte para duas jogadas",
+    "singleOnly": "Segunda dobra bloqueada. Solte para cancelar.",
     "title": "Dobre e encontre o gato",
     "board": "Mapa dos telhados. Toque numa faixa pontilhada para dobrá-la ou abri-la.",
     "folds": "Dobras",
@@ -624,6 +648,9 @@ BooplandI18n.register('foldCat', {
     "preview": "Prévia {id} · Solte para cancelar"
   },
   "vi": {
+    "relay": "Giữ một nếp, kéo qua nếp khác rồi thả để đi hai lượt. Giữ phím cách rồi bấm số nếp tiếp theo.",
+    "release": "Thả để đi hai lượt",
+    "singleOnly": "Nếp sau bị chặn. Thả để hủy.",
     "title": "Gấp giấy tìm mèo",
     "board": "Bản đồ trên mái nhà. Nhấn vào một dải chấm để gấp hoặc mở nó ra.",
     "folds": "Gấp giấy",
@@ -702,6 +729,9 @@ BooplandI18n.register('foldCat', {
     "preview": "Xem thử {id} · Thả để về, không tính lượt"
   },
   "tr": {
+    "relay": "Bir katı basılı tut, diğerine kaydırıp bırak. İki hamle yapar. Boşluk tuşunu tutarken diğerinin sayısını gir.",
+    "release": "İki hamle için bırak",
+    "singleOnly": "İkinci kat kapalı. İptal için bırak.",
     "title": "Katla ve kediyi bul",
     "board": "Çatı haritası. Katlamak veya açmak için noktalı bir şeride dokun.",
     "folds": "Kağıt katları",
@@ -780,6 +810,9 @@ BooplandI18n.register('foldCat', {
     "preview": "Önizleme {id} · Bırakınca hamle sayılmaz"
   },
   "id": {
+    "relay": "Tahan satu lipatan, geser ke lipatan lain lalu lepas untuk dua langkah. Sambil menahan Spasi, tekan nomor berikutnya.",
+    "release": "Lepas untuk dua langkah",
+    "singleOnly": "Lipatan kedua terhalang. Lepas untuk batal.",
     "title": "Lipat dan Cari Kucing",
     "board": "Peta atap. Ketuk jalur di antara garis putus-putus untuk melipat atau membuka lipatan.",
     "folds": "Lipatan kertas",
@@ -858,6 +891,9 @@ BooplandI18n.register('foldCat', {
     "preview": "Pratinjau {id} · Lepas tanpa memakai langkah"
   },
   "zh-TW": {
+    "relay": "長按一折，滑到另一折再鬆手可連走兩步。鍵盤長按空格預覽時按第二折數字。",
+    "release": "鬆手連折兩步",
+    "singleOnly": "第二折不可用，鬆手取消",
     "title": "摺頁尋貓",
     "board": "屋簷地圖，點選虛線處折起或展開紙頁。",
     "folds": "紙頁摺痕",
@@ -936,6 +972,9 @@ BooplandI18n.register('foldCat', {
     "preview": "預覽 {id} · 鬆手還原，不計步"
   },
   "ru": {
+    "relay": "Удерживайте сгиб, проведите ко второму и отпустите для двух ходов. Зажав пробел, нажмите номер второго сгиба.",
+    "release": "Отпустите для двух ходов",
+    "singleOnly": "Второй сгиб недоступен. Отпустите для отмены.",
     "title": "Сложи и найди кота",
     "board": "Карта крыши. Нажмите пунктирную полосу, чтобы сложить или развернуть его.",
     "folds": "Бумажные складки",
@@ -1014,6 +1053,9 @@ BooplandI18n.register('foldCat', {
     "preview": "Просмотр {id} · Отпустите, ход не тратится"
   },
   "it": {
+    "relay": "Tieni premuta una piega, scorri su un’altra e rilascia per due mosse. Con Spazio premuto digita il numero della seconda piega.",
+    "release": "Rilascia per due mosse",
+    "singleOnly": "Seconda piega bloccata. Rilascia per annullare.",
     "title": "Piega e trova il gatto",
     "board": "Mappa del tetto. Tocca una striscia tratteggiata per ripiegarla o aprirla.",
     "folds": "Pieghe di carta",

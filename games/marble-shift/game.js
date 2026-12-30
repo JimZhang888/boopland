@@ -36,8 +36,8 @@
   }
   function readTrace(t,data,done) {
     if (!data || data.v!==1 || data.index!==t.index) return null;
-    const runner=E.replay(t,data.moves,data.ticks);
-    return runner && runner.finished===done ? {car:runner,trace:data.moves}:null;
+    const runner=E.replay(t,data.moves,data.ticks,data.depths);
+    return runner && runner.finished===done ? {car:runner,trace:data.moves,depths:data.depths||[]}:null;
   }
   const tracks=E.tracks.map(t=>{
     const ai=E.run(t,E.pilot);
@@ -47,12 +47,13 @@
     t.best=readTrace(t,load('best.'+t.index),true);
     return t;
   });
-  let t,r,ai,ghost,oldBest,ghostIndex,moves,mode,panel,won,newBest,splits;
+  let t,r,ai,ghost,oldBest,advanceGhost,moves,mode,panel,won,newBest,splits;
+  let depths, trim=-1, startY=0;
   let keyboard=false, finger=null, accumulator=0,last=0, clock=0, finishClock=0;
   let fx, width,height,mw,mh,needPaint=true,frameHandle=0,lastSave=0;
   const stars=(course,n)=>n===undefined?0:1+(n<course.aiTime)+(n<=course.gold);
   const badges=n=>'★'.repeat(n)+'☆'.repeat(3-n);
-  function pack(){return {v:1,index:t.index,moves,ticks:r.tick};}
+  function pack(){return {v:1,index:t.index,moves,ticks:r.tick,...(depths.length?{depths}:{})};}
   function persist() {
     // The track picker may have been opened in a second tab since this race began.
     if(!r.finished && r.tick>0) {
@@ -61,14 +62,16 @@
     }
     else store('race',null);
   }
-  function release(){keyboard=false;finger=null;}
+  function release(){keyboard=false;finger=null;trim=-1;}
   function init(index,saved) {
     t=tracks[index];
     oldBest=t.best;
     r=saved?.car || E.create();
     moves=saved?.trace || [];
-    ai=E.create(); ghost=oldBest?E.create():null; ghostIndex=0;
-    splits=reference(oldBest?.trace || t.aiTrace);
+    depths=saved?.depths || [];
+    ai=E.create(); ghost=oldBest?E.create():null;
+    advanceGhost=oldBest?E.playback(oldBest.trace,oldBest.depths):null;
+    splits=reference(oldBest?.trace || t.aiTrace,oldBest?.depths);
     for(let i=0;i<r.tick;i++) advanceRivals();
     mode=saved?'paused':'ready';
     fx={pop:0,kick:0,dust:[],ring:0,message:null,timer:0};
@@ -80,13 +83,13 @@
   }
   // First passing time at each unit, including any delay at a missed gate.
   // This keeps the live split accurate through boosts and slow water.
-  function reference(sequence) {
+  function reference(sequence,depths) {
     const table=new Float64Array(t.length+1), car=E.create();
-    let at=0, next=1;
+    const advance=E.playback(sequence,depths);
+    let next=1;
     while(!car.finished) {
       const before=car.x, start=car.time;
-      if (sequence[at]===car.tick) at++;
-      E.step(t,car,!!(at%2));
+      advance(t,car);
       while (next<=car.x) {
         table[next]=start+(car.time-start)*(next-before)/(car.x-before);
         next++;
@@ -96,10 +99,7 @@
   }
   function advanceRivals(){
     if(!ai.finished) E.step(t,ai,E.pilot(t,ai));
-    if(ghost && !ghost.finished) {
-      if (oldBest.trace[ghostIndex]===ghost.tick) ghostIndex++;
-      E.step(t,ghost,!!(ghostIndex%2));
-    }
+    if(ghost && !ghost.finished) advanceGhost(t,ghost);
   }
   function openMenu() {
     if (mode==='running') pause();
@@ -198,7 +198,8 @@
   function refresh() {
     const key=mode==='ready'?'ready':E.hint(t,r), glyph=({dive:'↘',gate:'➜',roll:'↘',climb:'↗',float:'↗',bonk:'↻',finish:'»'})[key];
     set($('mark'),glyph || '');
-    set($('tip'),tr(key));
+    const aiming=mode==='running'&&r.trim>=0;
+    set($('tip'),aiming?tr('depth',{n:r.trim}):r.wet&&r.iron&&key==='float'?tr('trim'):tr(key));
     $('mark').hidden=!glyph;
     set($('feedback'),fx.timer>0?tr(fx.message):'');
     const started=mode!=='ready';
@@ -228,7 +229,7 @@
     if(latest && (!t.best || latest.car.time<t.best.car.time)) t.best=latest;
     newBest=!t.best||r.time<t.best.car.time;
     if(newBest) {
-      t.best={car:{...r},trace:moves.slice()};
+      t.best={car:{...r},trace:moves.slice(),depths:depths.slice()};
       store('best.'+t.index,pack());
     }
     store('race',null); updateLabels();
@@ -268,7 +269,9 @@
       while(accumulator>=1/E.HZ && !r.finished) {
         const down=finger!==null||keyboard;
         if(r.iron!==down) moves.push(r.tick);
-        advanceRivals();E.step(t,r,down,event);
+        const depth=down?trim:-1;
+        if (depth!==r.trim) depths.push([r.tick,depth]);
+        advanceRivals();E.step(t,r,down,event,depth);
         accumulator-=1/E.HZ;
       }
       if (r.tick-lastSave>600 && !r.finished) {lastSave=r.tick;persist();}
@@ -358,10 +361,18 @@
     if(panel || !e.isPrimary || e.button!==0 || finger!==null) return;
     if(mode==='ready') resume();
     if(mode!=='running') return;
-    e.preventDefault();finger=e.pointerId;
+    e.preventDefault();finger=e.pointerId;startY=e.clientY;trim=-1;
     play.setPointerCapture(e.pointerId);
   });
-  function up(e){if(finger===e.pointerId) finger=null;}
+  play.addEventListener('pointermove',e=>{
+    if (finger!==e.pointerId || mode!=='running') return;
+    const lift=startY-e.clientY;
+    const range=E.clamp(height*.4,60,125);
+    trim=lift<14?-1:Math.max(0,95-5*Math.floor((lift-14)*19/range));
+  });
+  function up(e){
+    if(finger===e.pointerId){finger=null;trim=-1;}
+  }
   play.addEventListener('lostpointercapture',up);
   window.addEventListener('pointerup',up);
   window.addEventListener('pointercancel',up);
@@ -390,6 +401,12 @@
     if (e.code==='KeyR'&&!e.repeat && !['tracks','help'].includes(panel)) {
       e.preventDefault();restart();return;
     }
+    if (!panel && keyboard && (e.code==='ArrowUp'||e.code==='ArrowDown')) {
+      e.preventDefault();
+      const n=(trim<0?100:trim)+(e.code==='ArrowUp'?-10:10);
+      trim=n>=100?-1:Math.max(0,n);
+      return;
+    }
     if (panel || e.code!=='Space') return;
     if (e.target.closest?.('button,a') && e.target!==$('start')) return;
     e.preventDefault();
@@ -397,7 +414,9 @@
     if (mode==='ready') resume();
     if(mode==='running') keyboard=true;
   });
-  window.addEventListener('keyup',e=>{if(e.code==='Space') keyboard=false;});
+  window.addEventListener('keyup',e=>{
+    if(e.code==='Space'){keyboard=false;if(finger===null)trim=-1;}
+  });
   window.addEventListener('blur',pause);
   function leave() {
     pause();

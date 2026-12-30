@@ -338,3 +338,11 @@ dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(sa
   #content:has(#route) p { margin:0; }
   #content:has(#route) p:last-child { grid-column:1/-1; }
 }
+
+.draft #board,.draft .lamp { touch-action:none; -webkit-touch-callout:none; }
+.lamp.wire .face::before { box-shadow:inset 0 0 0 max(3px,4cqmin) #c95924; }
+.lamp.unchanged::after {
+  content:"="; position:absolute; bottom:4%; left:4%; display:grid; place-items:center;
+  font:bold max(15px,24cqmin)/1 Arial,sans-serif; width:29%; height:24%; min-width:15px;
+  background:#f8fcdd; color:#285651; border:1px solid #224c44; border-radius:4px; pointer-events:none;
+}

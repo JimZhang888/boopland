@@ -4,6 +4,22 @@
   const slug = 'rain-wash',
     count = 20;
   const text = {
+    wick: [
+      "按住墨滴沿湿路拖出渐淡的色尾。遇干处停，仍只用一滴。",
+      "Drag a drop along a wet line to leave a fading tail. Dry paper stops it. It uses one drop.",
+      "湿った線に沿ってしずくを引くと、1滴で薄れる尾ができる。乾いた所で止まる。",
+      "젖은 길을 따라 한 방울을 끌면 옅어지는 꼬리가 생겨요. 마른 곳에서 멈춰요.",
+      "Étirez une goutte sur une ligne humide pour créer un dégradé. Le papier sec l’arrête.",
+      "Ziehe einen Tropfen auf der nassen Spur zu einem Verlauf. Trockenes Papier stoppt ihn.",
+      "Arrastra una gota por una línea húmeda para dejar un degradado. El papel seco la detiene.",
+      "Arraste uma gota na linha molhada para criar um degradê. O papel seco a detém.",
+      "Kéo một giọt theo đường ướt để tạo vệt nhạt dần. Giấy khô sẽ chặn lại.",
+      "Bir damlayı ıslak çizgi boyunca sürükleyip solan bir iz bırak. Kuru kâğıt izi durdurur.",
+      "Seret setetes tinta di garis basah untuk membuat jejak memudar. Kertas kering menghentikannya.",
+      "按住墨滴沿濕路拖出漸淡的色尾。遇乾處停，仍只用一滴。",
+      "Растяните каплю вдоль влажной линии. След бледнеет и останавливается на сухой бумаге.",
+      "Trascina una goccia lungo la linea bagnata per lasciare una scia sfumata. Si ferma sulla carta asciutta.",
+    ],
     recovered: [
       "已从最近一次有效操作恢复。",
       "Restored the last valid step.",
@@ -1590,7 +1606,41 @@
           if (d <= r * r) f(j * w + i, 1 - sqrt(d) / r);
         }
     }
-    function stroke(a, [k, width, points]) {
+    // Split one drop along a still-wet fibre. Each line in the drop stops at its
+    // own dry edge; unused pigment stays at the source. Do not moisten the tail.
+    function wick(a, k, [[x, y], [tx, ty]]) {
+      const span = max(abs(tx - x), abs(ty - y));
+      const shifts = [];
+      if (a.water[y * w + x] >= 8) for (let i = 1; i <= min(30, span); i++) {
+        const dx = round((tx - x) * i / span), dy = round((ty - y) * i / span);
+        if (a.water[(y + dy) * w + x + dx] < 8) break;
+        shifts.push([dx, dy]);
+      }
+      const put = (j, v) => {
+        a.tone[k - 2][j] += v;
+        a.paint[j] += v;
+      };
+      dab(a, x, y, 3, (j, t) => {
+        const wet = [];
+        if (a.water[j] >= 8) for (const [dx, dy] of shifts) {
+          const p = j + dy * w + dx;
+          if (j % w + dx < 0 || j % w + dx >= w || !(a.water[p] >= 8)) break;
+          wet.push(p);
+        }
+        const amount = 2 + 3 * t;
+        put(j, wet.length ? amount * 0.4 : amount);
+        wet.forEach((p, i) => put(p, 1.2 * amount * (wet.length - i) / (wet.length * (wet.length + 1))));
+      });
+      dab(a, x, y, 3, j => {
+        a.texture[j] = max(a.texture[j], 194);
+        a.water[j] = max(a.water[j], 168);
+      });
+      a.wet = true;
+      const [dx, dy] = shifts.at(-1) || [0, 0];
+      return [x + dx, y + dy];
+    }
+    function stroke(a, [k, width, points, pull]) {
+      if (pull === 1) return wick(a, k, points);
       const f = (x, y) =>
         dab(a, x, y, k === 0 || k === 1 ? width : 3, (j, t) => {
           if (k === 0) {
@@ -2079,7 +2129,11 @@
         });
       if (U.brush) {
         const [x, y] = U.brush;
-        circle(22 + x * 4, 18 + y * 4, S.width * 4, null, ink, 1.5);
+        if (U.trace) {
+          const [[x0, y0]] = S.ops.at(-1)[2];
+          dotDash([[22 + x0 * 4, 18 + y0 * 4], [22 + x * 4, 18 + y * 4]], green, 2);
+        }
+        circle(22 + x * 4, 18 + y * 4, S.tool >= 2 ? 12 : S.width * 4, null, ink, 1.5);
       }
       if (mode === 2) {
         D.sources.forEach(([x, y], j) => {
@@ -2142,6 +2196,7 @@
         const n = clamp(round((x - 68) / 97), 0, 5);
         if (n === 0 && S.tool === 0) S.width = S.width === 7 ? 3 : S.width + 2;
         S.tool = n;
+        if (n >= 2) flash('wick');
         return;
       }
       if (mode === 3 && atPaper(x, y)[0] >= 64) {
@@ -2156,16 +2211,40 @@
       remember();
       let p = atPaper(x, y),
         op = [S.tool, S.width, [p]];
+      if (S.tool >= 2) {
+        U.trace = {
+          water: A.water.slice(), texture: A.texture.slice(),
+          paint: A.paint.slice(), tone: A.tone[S.tool - 2].slice(),
+        };
+      }
       M.stroke(A, op);
       S.ops.push(op);
       U.brush = p;
     }
     function move(x, y) {
-      if (!U.brush || S.tool >= 2) return;
+      if (!U.brush) return;
       if (mode === 3 && atPaper(x, y)[0] >= 64) return;
       let p = atPaper(x, y),
         old = U.brush,
         op = S.ops.at(-1);
+      if (U.trace) {
+        const origin = op[2][0];
+        A.water.set(U.trace.water);
+        A.texture.set(U.trace.texture);
+        A.paint.set(U.trace.paint);
+        A.tone[S.tool - 2].set(U.trace.tone);
+        if (abs(origin[0] - p[0]) + abs(origin[1] - p[1]) < 3) {
+          op[2] = [origin];
+          op.length = 3;
+          M.stroke(A, op);
+          U.brush = origin;
+        } else {
+          op[2] = [origin, p];
+          op[3] = 1;
+          U.brush = M.stroke(A, op);
+        }
+        return;
+      }
       if ((old[0] === p[0] && old[1] === p[1]) || op[2].length >= 240) return;
       M.stroke(A, [S.tool, S.width, [old, p]]);
       op[2].push(p);
@@ -2342,7 +2421,7 @@
           else if (U.anchor) U.anchor = null;
           else return false;
         } else if (app.busy()) return false;
-        else if (k === 'x' && S.tool < 2) {
+        else if (k === 'x') {
           const pt = keys.point();
           if (U.anchor && (pt[0] !== U.anchor[0] || pt[1] !== U.anchor[1])) keys.playAt(...U.anchor, ...pt);
           U.anchor = pt;
@@ -2375,7 +2454,7 @@
         sheet.append(button(t('mode2'), dual));
       },
       help() {
-        sheet.append(element('p', t('two')), element('p', t('cut')), element('p', t('angle')));
+        sheet.append(element('p', t('wick')), element('p', t('two')), element('p', t('cut')), element('p', t('angle')));
       },
       initial: (i, m) => {
         const bridge = m === 2 ? M.tides(i).bridge : null;
@@ -2401,7 +2480,8 @@
         [3, 5, 7].includes(s.width) &&
         Array.isArray(s.ops) &&
         s.ops.length <= 166 &&
-        s.ops.every(([k, w, p]) =>
+        s.ops.every(([k, w, p, pull]) =>
+          pull !== undefined && (pull !== 1 || k < 2 || m === 2 || p?.length !== 2) ? false :
           k === -2
             ? [68, 72, 76].includes(w) && (p === undefined || [-1, 0, 1].includes(p))
             : k === -1
@@ -2430,7 +2510,7 @@
       down,
       move,
       up() {
-        U.brush = null;
+        U.brush = U.trace = null;
       },
       busy: () => !!U.replay || !!S.remain || !!U.fold,
       disabled: () => !!S.remain || !!U.fold,

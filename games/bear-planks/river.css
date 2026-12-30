@@ -33,7 +33,9 @@ b{font:600 20px/1.15 Georgia,serif}
 #status.warn{color:var(--red)}
 #controls,#extras,#tools,#playback{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
 #controls button{flex-direction:column;gap:3px;font-size:13px}
-#extras,#playback{grid-template-columns:1fr 1fr}
+#playback{grid-template-columns:1fr 1fr}
+#extras{grid-template-columns:repeat(3,minmax(0,1fr))}
+#extras #honey{background:#fff1c8;color:#774619;border-color:#b8914e}
 #tools{grid-template-columns:repeat(3,1fr)}
 #tools button,#playback button,#extras button{font-size:14px}
 #extras button{background:transparent;border:1px dashed #abb7a0;color:#4c634d;box-shadow:none}

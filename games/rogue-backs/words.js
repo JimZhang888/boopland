@@ -1,5 +1,8 @@
 BooplandI18n.register("rogue-backs", {
   "zh-CN": {
+    "flank": "插第二",
+    "flankNow": "插在前两只之间，爆栗可同时炸两侧。",
+    "flankWait": "留两只敌人，出牌后点插队，可改插第二位。",
     "help": "玩法",
     "close": "关闭",
     "undo": "退一步",
@@ -91,7 +94,7 @@ BooplandI18n.register("rogue-backs", {
     "restoreReset": "撤销重来",
     "fan": "看牌",
     "side": "抢先登场",
-    "sideRule": "每场可让第一张等候的牌背立刻插到敌人最前面，只有一次。点上箭头试排，再确认。插队不补石子，也不退还出牌次数。试试把爆栗叫到铁甲前面。",
+    "sideRule": "每场可让第一张等候的牌背立刻插到敌人最前面，只有一次。点上箭头试排，再确认。插队不补石子，也不退还出牌次数。试试把爆栗叫到铁甲前面。 37–54 · 留两只敌人，出牌后点插队，可改插第二位。",
     "rush": "插队",
     "rushNow": "第一只插到队首。石子和出牌次数照旧。",
     "rushWait": "出牌后可叫牌背提前登场，全场限一次。",
@@ -100,6 +103,9 @@ BooplandI18n.register("rogue-backs", {
     "burst": "爆栗连爆"
   },
   "en": {
+    "flank": "Slot 2",
+    "flankNow": "Slip between the first two. A chestnut can hit both sides.",
+    "flankWait": "Leave two foes. Play a card, then rush to slot 1 or 2.",
     "help": "How to play",
     "close": "Close",
     "undo": "Undo",
@@ -191,7 +197,7 @@ BooplandI18n.register("rogue-backs", {
     "restoreReset": "Undo restart",
     "fan": "Hand",
     "side": "Early call",
-    "sideRule": "Once per battle, bring the first waiting creature to the front now. Tap the up arrow and confirm. You get no extra stone or card play. Try calling a chestnut in front of a guard.",
+    "sideRule": "Once per battle, bring the first waiting creature to the front now. Tap the up arrow and confirm. You get no extra stone or card play. Try calling a chestnut in front of a guard. 37–54 · Leave two foes. Play a card, then rush to slot 1 or 2.",
     "rush": "Call",
     "rushNow": "Call the first to the front. No extra plays.",
     "rushWait": "Play a card to call its back early once.",
@@ -200,6 +206,9 @@ BooplandI18n.register("rogue-backs", {
     "burst": "Bursts"
   },
   "ja": {
+    "flank": "2番目",
+    "flankNow": "先頭の2体の間へ。栗で両側を攻撃。",
+    "flankWait": "敵を2体残し、カードを出してから1番か2番に割り込もう。",
     "help": "遊び方",
     "close": "閉じる",
     "undo": "戻す",
@@ -291,7 +300,7 @@ BooplandI18n.register("rogue-backs", {
     "restoreReset": "やり直しを取り消す",
     "fan": "手札",
     "side": "先取り",
-    "sideRule": "一戦に一度、待機中の先頭を今の敵の列の先頭に呼べます。上矢印で確認。石もカードの使用回数も戻りません。鎧の前に栗を呼ぼう。",
+    "sideRule": "一戦に一度、待機中の先頭を今の敵の列の先頭に呼べます。上矢印で確認。石もカードの使用回数も戻りません。鎧の前に栗を呼ぼう。 37–54 · 敵を2体残し、カードを出してから1番か2番に割り込もう。",
     "rush": "呼ぶ",
     "rushNow": "先頭に呼ぶ。石と手数は戻らない。",
     "rushWait": "一度だけ裏の敵を先に呼べる。",
@@ -300,6 +309,9 @@ BooplandI18n.register("rogue-backs", {
     "burst": "栗の爆発"
   },
   "ko": {
+    "flank": "둘째 칸",
+    "flankNow": "앞의 두 적 사이에 넣어 밤으로 양쪽을 공격하세요.",
+    "flankWait": "적 둘을 남기고 카드 사용 후 첫째나 둘째 칸에 끼워요.",
     "help": "게임 방법",
     "close": "닫기",
     "undo": "되돌리기",
@@ -391,7 +403,7 @@ BooplandI18n.register("rogue-backs", {
     "restoreReset": "다시 시작 취소",
     "fan": "손패",
     "side": "앞당기기",
-    "sideRule": "한 전투에 한 번, 대기 중인 첫 괴물을 적 맨 앞에 부를 수 있어요. 위쪽 화살표를 눌러 확인하세요. 돌과 카드 횟수는 그대로예요. 갑옷 앞에 밤을 불러 보세요.",
+    "sideRule": "한 전투에 한 번, 대기 중인 첫 괴물을 적 맨 앞에 부를 수 있어요. 위쪽 화살표를 눌러 확인하세요. 돌과 카드 횟수는 그대로예요. 갑옷 앞에 밤을 불러 보세요. 37–54 · 적 둘을 남기고 카드 사용 후 첫째나 둘째 칸에 끼워요.",
     "rush": "소환",
     "rushNow": "맨 앞으로 불러요. 추가 행동은 없어요.",
     "rushWait": "한 번만 뒷면의 적을 미리 불러요.",
@@ -400,6 +412,9 @@ BooplandI18n.register("rogue-backs", {
     "burst": "밤 폭발"
   },
   "fr": {
+    "flank": "2ᵉ place",
+    "flankNow": "Insérez entre les deux premiers pour frapper des deux côtés.",
+    "flankWait": "Laissez deux ennemis. Jouez et insérez en 1 ou 2.",
     "help": "Règles",
     "close": "Fermer",
     "undo": "Annuler",
@@ -491,7 +506,7 @@ BooplandI18n.register("rogue-backs", {
     "restoreReset": "Annuler le redémarrage",
     "fan": "Main",
     "side": "En avance",
-    "sideRule": "Une fois par combat, fais passer la première créature en attente en tête de file. Touche la flèche et confirme. Aucun caillou ni coup rendu. Essaie la châtaigne devant le garde.",
+    "sideRule": "Une fois par combat, fais passer la première créature en attente en tête de file. Touche la flèche et confirme. Aucun caillou ni coup rendu. Essaie la châtaigne devant le garde. 37–54 · Laissez deux ennemis. Jouez et insérez en 1 ou 2.",
     "rush": "Appel",
     "rushNow": "En tête de file, sans coup en plus.",
     "rushWait": "Joue une carte pour appeler son dos une fois.",
@@ -500,6 +515,9 @@ BooplandI18n.register("rogue-backs", {
     "burst": "Explosions"
   },
   "de": {
+    "flank": "Platz 2",
+    "flankNow": "Zwischen die ersten zwei setzen. Die Kastanie trifft beide Seiten.",
+    "flankWait": "Lass zwei Gegner übrig. Spiele eine Karte und wähle Platz 1 oder 2.",
     "help": "Anleitung",
     "close": "Schließen",
     "undo": "Zurück",
@@ -591,7 +609,7 @@ BooplandI18n.register("rogue-backs", {
     "restoreReset": "Neustart zurücknehmen",
     "fan": "Hand",
     "side": "Vorruf",
-    "sideRule": "Rufe einmal pro Kampf das erste wartende Wesen ganz nach vorn. Tippe auf den Pfeil und bestätige. Kein neuer Stein und kein zusätzlicher Zug. Hole die Kastanie vor die Wache.",
+    "sideRule": "Rufe einmal pro Kampf das erste wartende Wesen ganz nach vorn. Tippe auf den Pfeil und bestätige. Kein neuer Stein und kein zusätzlicher Zug. Hole die Kastanie vor die Wache. 37–54 · Lass zwei Gegner übrig. Spiele eine Karte und wähle Platz 1 oder 2.",
     "rush": "Ruf",
     "rushNow": "Ganz nach vorn, ohne Extrazug.",
     "rushWait": "Rufe eine Rückseite einmal früher.",
@@ -600,6 +618,9 @@ BooplandI18n.register("rogue-backs", {
     "burst": "Explosionen"
   },
   "es": {
+    "flank": "Lugar 2",
+    "flankNow": "Entra entre los dos primeros para dañar ambos lados.",
+    "flankWait": "Deja dos rivales. Juega y entra en el lugar 1 o 2.",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "undo": "Deshacer",
@@ -691,7 +712,7 @@ BooplandI18n.register("rogue-backs", {
     "restoreReset": "Deshacer reinicio",
     "fan": "Mano",
     "side": "Adelanto",
-    "sideRule": "Una vez por batalla, trae a la primera criatura en espera al frente. Toca la flecha y confirma. No recuperas piedra ni jugada. Prueba la castaña frente al guardia.",
+    "sideRule": "Una vez por batalla, trae a la primera criatura en espera al frente. Toca la flecha y confirma. No recuperas piedra ni jugada. Prueba la castaña frente al guardia. 37–54 · Deja dos rivales. Juega y entra en el lugar 1 o 2.",
     "rush": "Llamar",
     "rushNow": "Al frente, sin jugada extra.",
     "rushWait": "Juega y adelanta un reverso una vez.",
@@ -700,6 +721,9 @@ BooplandI18n.register("rogue-backs", {
     "burst": "Estallidos"
   },
   "pt-BR": {
+    "flank": "Lugar 2",
+    "flankNow": "Entre os dois primeiros. A castanha atinge os dois lados.",
+    "flankWait": "Deixe dois inimigos. Jogue e escolha a posição 1 ou 2.",
     "help": "Como jogar",
     "close": "Fechar",
     "undo": "Desfazer",
@@ -791,7 +815,7 @@ BooplandI18n.register("rogue-backs", {
     "restoreReset": "Desfazer reinício",
     "fan": "Mão",
     "side": "Adiante",
-    "sideRule": "Uma vez por batalha, traga a primeira criatura da espera para a frente. Toque na seta e confirme. Não recupera pedra nem jogada. Tente pôr a castanha na frente do guarda.",
+    "sideRule": "Uma vez por batalha, traga a primeira criatura da espera para a frente. Toque na seta e confirme. Não recupera pedra nem jogada. Tente pôr a castanha na frente do guarda. 37–54 · Deixe dois inimigos. Jogue e escolha a posição 1 ou 2.",
     "rush": "Chamar",
     "rushNow": "À frente, sem jogada extra.",
     "rushWait": "Jogue e adiante um verso uma vez.",
@@ -800,6 +824,9 @@ BooplandI18n.register("rogue-backs", {
     "burst": "Explosões"
   },
   "vi": {
+    "flank": "Ô 2",
+    "flankNow": "Chèn giữa hai quái đầu. Hạt dẻ có thể nổ cả hai bên.",
+    "flankWait": "Chừa hai quái. Đánh bài rồi chen vào ô 1 hoặc 2.",
     "help": "Cách chơi",
     "close": "Đóng",
     "undo": "Lùi bước",
@@ -891,7 +918,7 @@ BooplandI18n.register("rogue-backs", {
     "restoreReset": "Hoàn tác chơi lại",
     "fan": "Xem bài",
     "side": "Ra sớm",
-    "sideRule": "Mỗi trận một lần, đưa quái đầu hàng chờ ra đầu hàng địch ngay. Chạm mũi tên lên để xem trước rồi xác nhận. Không được thêm sỏi hay lượt ra bài. Thử gọi Hạt Nổ lên trước Giáp Sắt.",
+    "sideRule": "Mỗi trận một lần, đưa quái đầu hàng chờ ra đầu hàng địch ngay. Chạm mũi tên lên để xem trước rồi xác nhận. Không được thêm sỏi hay lượt ra bài. Thử gọi Hạt Nổ lên trước Giáp Sắt. 37–54 · Chừa hai quái. Đánh bài rồi chen vào ô 1 hoặc 2.",
     "rush": "Gọi lên",
     "rushNow": "Đưa con đầu lên trước. Không thêm sỏi hay lượt bài.",
     "rushWait": "Ra bài rồi gọi quái mặt sau lên sớm, một lần mỗi trận.",
@@ -900,6 +927,9 @@ BooplandI18n.register("rogue-backs", {
     "burst": "Hạt nổ liên tiếp"
   },
   "tr": {
+    "flank": "2. sıra",
+    "flankNow": "İlk ikisinin arasına gir. Kestane iki yana da vurabilir.",
+    "flankWait": "İki rakip bırak. Kart oyna ve 1. veya 2. sıraya gir.",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "undo": "Geri al",
@@ -991,7 +1021,7 @@ BooplandI18n.register("rogue-backs", {
     "restoreReset": "Yeniden başlatmayı geri al",
     "fan": "Elim",
     "side": "Erken çağrı",
-    "sideRule": "Her savaşta bir kez, bekleyen ilk canavarı hemen düşman sırasının başına alabilirsin. Yukarı oka dokun, sonucu gör ve onayla. Ek taş ya da kart hakkı gelmez. Patlayan kestaneyi zırhlının önüne çağırmayı dene.",
+    "sideRule": "Her savaşta bir kez, bekleyen ilk canavarı hemen düşman sırasının başına alabilirsin. Yukarı oka dokun, sonucu gör ve onayla. Ek taş ya da kart hakkı gelmez. Patlayan kestaneyi zırhlının önüne çağırmayı dene. 37–54 · İki rakip bırak. Kart oyna ve 1. veya 2. sıraya gir.",
     "rush": "Çağır",
     "rushNow": "İlkini öne çağır. Taş ve kart hakkın değişmez.",
     "rushWait": "Bir kart oyna, sonra arkasındaki canavarı erken çağır. Savaşta bir kez.",
@@ -1000,6 +1030,9 @@ BooplandI18n.register("rogue-backs", {
     "burst": "Zincirleme patlama"
   },
   "id": {
+    "flank": "Posisi 2",
+    "flankNow": "Sisipkan di antara dua musuh depan. Kastanya bisa mengenai keduanya.",
+    "flankWait": "Sisakan dua musuh. Mainkan kartu, lalu pilih posisi 1 atau 2.",
     "help": "Cara bermain",
     "close": "Tutup",
     "undo": "Mundur",
@@ -1091,7 +1124,7 @@ BooplandI18n.register("rogue-backs", {
     "restoreReset": "Batalkan mulai ulang",
     "fan": "Lihat kartu",
     "side": "Panggil dulu",
-    "sideRule": "Sekali per laga, panggil monster pertama yang menunggu ke baris paling depan. Ketuk panah atas untuk melihat posisi, lalu konfirmasi. Kerikil dan jatah kartu tak bertambah. Coba panggil Kacang Ledak di depan Baja.",
+    "sideRule": "Sekali per laga, panggil monster pertama yang menunggu ke baris paling depan. Ketuk panah atas untuk melihat posisi, lalu konfirmasi. Kerikil dan jatah kartu tak bertambah. Coba panggil Kacang Ledak di depan Baja. 37–54 · Sisakan dua musuh. Mainkan kartu, lalu pilih posisi 1 atau 2.",
     "rush": "Panggil",
     "rushNow": "Panggil yang pertama ke depan. Jatah batu dan kartu tetap.",
     "rushWait": "Mainkan kartu lalu panggil lebih awal monster di baliknya. Sekali per laga.",
@@ -1100,6 +1133,9 @@ BooplandI18n.register("rogue-backs", {
     "burst": "Ledakan beruntun"
   },
   "zh-TW": {
+    "flank": "插第二",
+    "flankNow": "插在前兩隻之間，爆栗可同時炸兩側。",
+    "flankWait": "留兩隻敵人，出牌後點插隊，可改插第二位。",
     "help": "玩法",
     "close": "關閉",
     "undo": "退一步",
@@ -1191,7 +1227,7 @@ BooplandI18n.register("rogue-backs", {
     "restoreReset": "復原重來",
     "fan": "看牌",
     "side": "搶先登場",
-    "sideRule": "每場可讓第一張等候的牌背立刻插到敵人最前面，只有一次。點上箭頭試排，再確認。插隊不補石子，也不退還出牌次數。試試把爆慄叫到鐵甲前面。",
+    "sideRule": "每場可讓第一張等候的牌背立刻插到敵人最前面，只有一次。點上箭頭試排，再確認。插隊不補石子，也不退還出牌次數。試試把爆慄叫到鐵甲前面。 37–54 · 留兩隻敵人，出牌後點插隊，可改插第二位。",
     "rush": "插隊",
     "rushNow": "第一只插到隊首。石子和出牌次數照舊。",
     "rushWait": "出牌後可叫牌背提前登場，全場限一次。",
@@ -1200,6 +1236,9 @@ BooplandI18n.register("rogue-backs", {
     "burst": "爆慄連爆"
   },
   "ru": {
+    "flank": "Место 2",
+    "flankNow": "Встаньте между первыми двумя. Каштан бьёт в обе стороны.",
+    "flankWait": "Оставьте двух врагов. Сыграйте карту и выберите место 1 или 2.",
     "help": "Как играть",
     "close": "Закрыть",
     "undo": "Отменить",
@@ -1291,7 +1330,7 @@ BooplandI18n.register("rogue-backs", {
     "restoreReset": "Отменить перезапуск",
     "fan": "Карты",
     "side": "Вне очереди",
-    "sideRule": "Один раз за бой можно вызвать первого из ожидающих врагов в начало ряда. Нажмите стрелку вверх для просмотра и подтвердите. Камень и ходы при этом не вернутся. Попробуйте вызвать орех перед латником.",
+    "sideRule": "Один раз за бой можно вызвать первого из ожидающих врагов в начало ряда. Нажмите стрелку вверх для просмотра и подтвердите. Камень и ходы при этом не вернутся. Попробуйте вызвать орех перед латником. 37–54 · Оставьте двух врагов. Сыграйте карту и выберите место 1 или 2.",
     "rush": "Вызвать",
     "rushNow": "Первый враг выйдет вперёд. Камень и ходы не вернутся.",
     "rushWait": "Сыграйте карту, чтобы вызвать врага с рубашки досрочно. Один раз за бой.",
@@ -1300,6 +1339,9 @@ BooplandI18n.register("rogue-backs", {
     "burst": "Цепь взрывов"
   },
   "it": {
+    "flank": "Posto 2",
+    "flankNow": "Inserisci tra i primi due. La castagna colpisce entrambi i lati.",
+    "flankWait": "Lascia due nemici. Gioca una carta, poi scegli il posto 1 o 2.",
     "help": "Come si gioca",
     "close": "Chiudi",
     "undo": "Annulla",
@@ -1391,7 +1433,7 @@ BooplandI18n.register("rogue-backs", {
     "restoreReset": "Annulla riavvio",
     "fan": "Mano",
     "side": "Anticipo",
-    "sideRule": "Una volta per scontro puoi portare subito in testa il primo mostro in attesa. Tocca la freccia in su per vedere l’effetto e conferma. Non recuperi né il sasso né le giocate. Prova a chiamare la noce davanti alla guardia.",
+    "sideRule": "Una volta per scontro puoi portare subito in testa il primo mostro in attesa. Tocca la freccia in su per vedere l’effetto e conferma. Non recuperi né il sasso né le giocate. Prova a chiamare la noce davanti alla guardia. 37–54 · Lascia due nemici. Gioca una carta, poi scegli il posto 1 o 2.",
     "rush": "Chiama",
     "rushNow": "Il primo passa in testa. Sasso e giocate non si ricaricano.",
     "rushWait": "Gioca una carta per chiamare in anticipo il mostro sul dorso. Una volta per scontro.",

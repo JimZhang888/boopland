@@ -123,7 +123,7 @@
   function makeRun(track=0,setup=0) {
     const {at}=tracks[track];
     const p = at(0), speed = 74;
-    return {track,setup,score:0,zones:[0,0,0],combo:0,furthest:0,stuck:0,surface:0,boost:0,offset:0,car: { x: p.x, y: p.y, angle: p.angle, vx: Math.cos(p.angle) * speed, vy: Math.sin(p.angle) * speed, steer: 0 }, time: 0, progress: 0, lastS: 0, nextGate: 1, splits: [], hits: 0, drift: 0, cooldown: 0, finished: false, expired: false, samples: [[0, p.x, p.y, p.angle, 0]], sampleClock: 0, impact: null };
+    return {track,setup,brake:0,score:0,zones:[0,0,0],combo:0,furthest:0,stuck:0,surface:0,boost:0,offset:0,car: { x: p.x, y: p.y, angle: p.angle, vx: Math.cos(p.angle) * speed, vy: Math.sin(p.angle) * speed, steer: 0 }, time: 0, progress: 0, lastS: 0, nextGate: 1, splits: [], hits: 0, drift: 0, cooldown: 0, finished: false, expired: false, samples: [[0, p.x, p.y, p.angle, 0]], sampleClock: 0, impact: null };
   }
   function step(run, input, dt) {
     if (run.finished || run.expired || dt <= 0) return;
@@ -132,6 +132,7 @@
     const car = run.car, before = run.progress, previousTime = run.time;
     run.time += dt; run.cooldown = Math.max(0, run.cooldown - dt); run.impact = null;
     const steer = clamp(input.steer || 0, -1, 1), drifting = !!input.drift;
+    run.brake = Number.isFinite(input.brake) ? clamp(input.brake, 0, 1) : 0;
     car.steer += (steer - car.steer) * (1 - Math.exp(-dt * tune.response));
     const strip=tracks[run.track].strips.find(o=>Math.abs(run.lastS-o.s)<49 && run.offset*o.side>2);
     run.surface=strip?.type||0;
@@ -143,6 +144,13 @@
     let forward = car.vx * fx + car.vy * fy, lateral = -car.vx * fy + car.vy * fx;
     forward += ((drifting ? tune.slide : tune.speed + (run.boost ? 25 : 0)) - forward) * (drifting ? 2 : 1.5) * dt;
     lateral *= Math.exp(-(drifting ? tune.loose : tune.grip) * (run.surface<0?.44:1) * dt);
+    // Feather the brake into a bend. Reducing slip tightens the line, but
+    // staying on the pedal too long costs speed and ultimately steering authority.
+    if (run.brake) {
+      const traction = run.brake * (run.surface < 0 ? .44 : 1);
+      forward *= Math.exp(-2.4 * traction * dt);
+      lateral *= Math.exp(-tune.grip * traction * dt);
+    }
     car.vx = fx * forward - fy * lateral; car.vy = fy * forward + fx * lateral;
     car.x += car.vx * dt; car.y += car.vy * dt;
     if (drifting && Math.abs(car.steer) > .18 && speed > 60) run.drift += dt;

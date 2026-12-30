@@ -117,7 +117,43 @@
     } catch { return null; }
   }
   const stars = g => g.done ? 1 + Number(!g.peeked && !g.hints) + Number(g.flips<=g.par) : 0;
-  const api = { ids,pages,sizes,day,validDay,create,act,groups,restore,stars };
+  // Four exposures in reading order. On a miss the player decides which
+  // way the four prints travel, so even a miss can set up the next spread.
+  function weaveMove(s,action) {
+    if(s.left===0||!Number.isInteger(action))return false;
+    if(s.picks.length<4){
+      if(action<0||!s.deck[action]||s.picks.includes(action))return false;
+      s.picks.push(action);
+      if(s.picks.length===4){
+        const [a,b,c,d]=s.picks.map(i=>s.deck[i]);
+        s.match=a===c&&b===d;
+      }
+    }else{
+      if(s.match){
+        if(action!==-3)return false;
+        for(const i of s.picks)s.deck[i]=null;
+        s.left-=2;
+      }else{
+        if(action!==-1&&action!==-2)return false;
+        const photos=s.picks.map(i=>s.deck[i]);
+        const shift=action===-1?1:3;
+        s.picks.forEach((i,j)=>s.deck[i]=photos[(j+shift)%4]);
+      }
+      s.picks=[];s.match=false;s.turns++;
+    }
+    s.log.push(action);
+    return true;
+  }
+  function weave(key,log=[]) {
+    if(typeof key!=='string'||!/^f6-\d{1,10}$/.test(key)||!Array.isArray(log)||log.length>4096)return null;
+    try{
+      const deck=create(key).deck.map(c=>c.id);
+      const s={key,deck,picks:[],log:[],match:false,left:6,turns:0};
+      for(const action of log)if(!weaveMove(s,action))return null;
+      return s;
+    }catch{return null;}
+  }
+  const api = { weave,weaveMove,ids,pages,sizes,day,validDay,create,act,groups,restore,stars };
   if (typeof module !== 'undefined') module.exports = api;
   else window.AlbumEngine = api;
 })();

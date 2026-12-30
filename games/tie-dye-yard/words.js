@@ -160,5 +160,20 @@
     "照著小樣染一方布，點小樣可放大。折法決定圖案怎樣重複。扎繩擋住染料，浸染鋪底色，點染疊加區域性顏色。|拖曳繩結或色點可移位。同一位置再點可換大小或顏色。格點鍵切換吸附，燈泡會幫你選好下一步的工具。各訂單與自由創作分別續存。|展開後比較花紋、折法和底色。相似度達到 72%、84%、94% 分別得一、二、三星。可反覆調整，提示不扣星。自由創作不限樣稿。",
     "Повтори узор на образце. Коснись его для увеличения. Сгибы определяют повторы узора. Узлы не пропускают краску. Окуни ткань для фона и добавь цветные капли.|Перетаскивай узлы и капли. Коснись того же места для смены размера или цвета. Кнопка сетки переключает привязку. Лампочка подбирает следующий инструмент. У каждого заказа и студии отдельный черновик.|Разверни ткань, чтобы сравнить узор, сгиб и фон. За сходство 72%, 84% и 94% дают 1, 2 и 3 звезды. Меняй узор сколько угодно. Подсказки бесплатны. В студии образец не нужен.",
     "Riproduci il modello. Toccalo per ingrandirlo. Le pieghe determinano le ripetizioni del motivo. I nodi bloccano la tinta. Immergi il tessuto per il fondo e aggiungi gocce di colore.|Trascina nodi o gocce per spostarli. Tocca di nuovo lo stesso punto per cambiare dimensione o colore. Il tasto griglia attiva o disattiva l’allineamento. La lampadina sceglie lo strumento successivo. Ogni ordine e la modalità libera hanno una bozza separata.|Apri la tela per confrontare motivo, piega e fondo. Ottieni 1, 2 o 3 stelle al 72%, 84% o 94% di somiglianza. Modifica quanto vuoi. Gli aiuti non tolgono stelle. In modalità libera il modello non serve.");
+  line('trail',
+    "轻点落色，空处拖出渐细的染痕。",
+    "Tap to dab. Drag from a blank spot for a tapered stroke.",
+    "タップで一滴。空白からドラッグで細くなる線。",
+    "톡 찍거나 빈 곳에서 끌어 가는 선을 그려요.",
+    "Touchez pour une goutte. Tirez depuis un espace vide pour un trait effilé.",
+    "Tupfen oder von einer freien Stelle aus einen feinen Strich ziehen.",
+    "Toca para teñir o arrastra desde un hueco para afinar el trazo.",
+    "Toque para pingar ou arraste de um espaço vazio para afinar o traço.",
+    "Chạm để chấm, kéo từ chỗ trống để vẽ nét thon.",
+    "Damlatmak için dokun. Boş yerden sürükleyerek ucu ince bir çizgi çek.",
+    "Ketuk untuk meneteskan. Tarik dari ruang kosong untuk guratan meruncing.",
+    "輕點落色，空處拖出漸細的染痕。",
+    "Коснитесь для капли. Проведите от пустого места для тонкого штриха.",
+    "Tocca per una goccia. Trascina dal vuoto per un tratto a punta.");
   BooplandI18n.register('tie-dye-yard',messages);
 })();

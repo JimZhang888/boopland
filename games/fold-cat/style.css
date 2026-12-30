@@ -275,3 +275,6 @@ dialog h2 {font-size:clamp(20px,3.4vw,26px);line-height:1.2;margin:0 0 6px}
 @media (prefers-reduced-motion:reduce){#actor.pat .heart{opacity:0}#actor.pat .cat-pose{filter:drop-shadow(0 0 3px #cc7548)}}
 :root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }
 dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+
+.fold{touch-action:none}
+.fold.relay{background:#fbe0a8;outline:2px double #a57535;outline-offset:-3px}

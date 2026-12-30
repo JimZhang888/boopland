@@ -26,20 +26,21 @@
   const safe=(n,lo,hi,init=lo)=>Number.isFinite(n)?clamp(n,lo,hi):init;
   function validShot(v){
     if(!v || ![v.aim,v.lift,v.power,v.spin].every(Number.isFinite))return null;
-    return {aim:safe(v.aim,-8,8),lift:safe(v.lift,0,1.45),spin:safe(v.spin,-1,1),power:safe(v.power,0,1)};
+    return {aim:safe(v.aim,-8,8),lift:safe(v.lift,0,1.45),spin:safe(v.spin,-1,1),power:safe(v.power,0,1),startAt:safe(v.startAt,0,E.period)};
   }
   const raw=read();
   const best=courses.map((_,i)=>Math.floor(safe(raw.best?.[i],0,3)));
   const opt={mute:!!raw.mute,guide:raw.guide!==false,compare:raw.compare!==false};
   const settings={d:[14,28,20,'distance'],x:[-4,4,0,'offset'],wind:[-6,6,0,'wind'],n:[0,4,3,'count'],skill:[0,3,2,'keeper']};
-  let practice={jump:!!raw.practice?.jump};
+  let practice={jump:!!raw.practice?.jump,patrol:raw.practice?.patrol===true};
   for(const [name,[min,max,init]] of Object.entries(settings)) practice[name]=Math.round(safe(raw.practice?.[name],min,max,init));
-  const newDuel=()=>({turn:0,score:[0,0],shift:0,jump:false});
+  const newDuel=()=>({turn:0,score:[0,0],shift:0,jump:false,patrol:false});
   let duel=newDuel();
   if(raw.duel){
     duel.turn=Math.floor(safe(raw.duel.turn,0,5));
     duel.shift=safe(raw.duel.shift,-2.35,2.35,0);
     duel.jump=!!raw.duel.jump;
+    duel.patrol=raw.duel.patrol===true;
     duel.score=duel.score.map((_,i)=>Math.floor(safe(raw.duel.score?.[i],0,3)));
   }
   let index=feed?.pick(courses.length)??Math.floor(safe(raw.index,0,19));
@@ -71,13 +72,14 @@
     if(mode==='duel'){
       const round=duel.turn>>1;
       course={...courses[0],d:[19,21,23][round],x:[0,-3,3][round],wind:[0,3,-4][round],
-        skill:2,kx:clamp(-duel.shift*.68,-1.36,1.36),shift:duel.shift,jump:duel.jump,n:3};
+        skill:2,kx:clamp(-duel.shift*.68,-1.36,1.36),shift:duel.shift,jump:duel.jump,patrol:duel.patrol,n:3};
     }
     dirty=true;
   }
   configure();
   currentShot=validShot(raw.shot);otherShot=validShot(raw.other);
   if(raw.phase==='result' && currentShot){
+    if(course.patrol)course.startAt=currentShot.startAt;
     run=E.simulate(course,currentShot);time=run.duration;phase='result';
   }else if(mode==='duel' && raw.phase!=='aim')phase='place';
   if(cup){
@@ -85,7 +87,7 @@
     if(run)cup.scores.push(run.stars);
   }
   boost=!!raw.boost;
-  if(otherShot && mode!=='duel')ghost=E.simulate(course,otherShot);
+  if(otherShot && mode!=='duel')ghost=E.simulate({...course,startAt:otherShot.startAt},otherShot);
   function persist(setting){
     try{
       store().setItem(storageKey,JSON.stringify({...opt,best,mode,index,practice,duel,boost,record,cup:mode==='cup'?cup:null,
@@ -150,6 +152,7 @@
     return t(rule)+(gates.length && rule!=='gate'?' + '+t('ring'):'')+(gates.length>1?' ×'+gates.length:'');
   }
   function tip(){
+    if(course.patrol&&course.n)return t('waitGap');
     if(mode==='campaign' && index===0)return t('first');
     if(mode==='campaign' && index===1)return t('dodge');
     if(course.rule==='power' && !boost)return t('charge');
@@ -225,7 +228,8 @@
       $('compare').innerHTML=ghost?btn('ghost',t('compare'),'small'+(opt.compare?' primary':'')):'';
     }else if(phase==='place'){
       msg=t('place');
-      actions=btn('jump',(duel.jump?'↑ ':'— ')+t(duel.jump?'jump':'stand'))+btn('confirm',t('confirm',{p:shooter()}),'primary');
+      actions=btn('jump',(duel.jump?'↑ ':'— ')+t(duel.jump?'jump':'stand'))+
+        btn('patrol','↔ '+t('patrol'),duel.patrol?'primary':'')+btn('confirm',t('confirm',{p:shooter()}),'primary');
     }else if(phase==='fly'){
       msg=mode==='duel'?t('attack',{p:shooter()}):objective();stats=meters(currentShot);
     }else if(phase==='result'){
@@ -264,6 +268,7 @@
     $('status').innerHTML=msg;
     $('meter').innerHTML=stats;
     $('actions').innerHTML=actions;
+    if(phase==='place')$('actions').querySelector('[data-act=patrol]').setAttribute('aria-pressed',duel.patrol);
     if(phase==='aim')updateAim();
     if(modal)populate();
   }
@@ -292,6 +297,7 @@
     if(phase!=='aim'||modal)return;
     unlock();
     currentShot={...shot};
+    if(course.patrol)currentShot.startAt=course.startAt||0;
     run=E.simulate(course,currentShot);
     phase='fly';drag=preview=edit=null;
     sound('kick');
@@ -341,7 +347,7 @@
     }else if(modal==='practice'){
       content=Object.entries(settings).map(([name,[min,max,,label]])=>
         '<label>'+t(label)+'<input type="range" name="'+name+'" min="'+min+'" max="'+max+'" value="'+draft[name]+'"><output>'+draft[name]+'</output></label>').join('')+
-        check('jump','jump',draft.jump);
+        check('jump','jump',draft.jump)+check('patrol','patrol',draft.patrol);
       actions=btn('start',t('start'),'primary');
     }else if(modal==='cup'){
       content='<p class="note">'+t('record',{n:record})+'</p><p>'+t('cupHelp')+'</p>';
@@ -382,7 +388,7 @@
     const target=e.target;
     const k=target.name;
     if(k==='guide'||k==='compare'){opt[k]=target.checked;persist(k);}
-    else if(k==='jump')draft.jump=target.checked;
+    else if(k==='jump'||k==='patrol')draft[k]=target.checked;
     else if(k in settings){
       draft[k]=+target.value;target.nextElementSibling.textContent=target.value;
     }
@@ -406,9 +412,10 @@
         if(modal==='practice')practice={...draft};
         close();mode=chosen;restart();break;
       case 'retry':retry();break;
+      case 'patrol':duel.patrol=!duel.patrol;configure();persist();refresh();break;
       case 'jump':duel.jump=!duel.jump;configure();persist();refresh();break;
       case 'confirm':resetPhase('aim');break;
-      case 'swap':duel.turn++;duel.jump=boost=false;duel.shift=0;resetPhase('place');break;
+      case 'swap':duel.turn++;duel.patrol=duel.jump=boost=false;duel.shift=0;resetPhase('place');break;
       case 'ghost':opt.compare=!opt.compare;persist('compare');refresh();break;
       case 'replay':
         phase='replay';camera=0;playing=true;tempo=.55;time=0;refresh();break;
@@ -555,6 +562,16 @@
     if(document.hidden||modal){then=0;return;}
     const dt=then?clamp((now-then)*.001,0,.06):0;then=now;
     if(!reduced.matches)clock+=dt;
+    // Freeze the wall clock on release, so every camera and reload sees
+    // the same moving collision. In aiming, recalculate the actual shot.
+    const moving=phase==='aim'&&course.patrol&&course.n;
+    if(moving){
+      course.startAt=((course.startAt||0)+dt)%E.period;
+      if(now-drawn>30){
+        if(preview)aim(preview.shot);
+        dirty=true;
+      }
+    }
     if(phase==='fly'){
       elapsed+=dt;
       time=Math.min(run.duration,elapsed*.82);
@@ -573,7 +590,7 @@
     if(!reduced.matches && now-drawn>75 && ['aim','place'].includes(phase))dirty=true;
     if(dirty){paint();drawn=now;}
     const active=phase==='fly'||(phase==='replay'&&playing);
-    if(active||(!reduced.matches&&(phase==='aim'||phase==='place')))schedule();
+    if(moving||active||(!reduced.matches&&(phase==='aim'||phase==='place')))schedule();
     else then=0;
   }
   let layout='';

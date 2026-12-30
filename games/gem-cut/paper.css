@@ -315,3 +315,6 @@ button svg,button span,button b,a svg,a span,button canvas{pointer-events:none}
 }
 :root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }
 .dialog-actions button{flex-basis:min-content;overflow-wrap:break-word}
+
+#ring{color:#75538c;white-space:nowrap}
+#ring[aria-pressed=true]{background:#e9dbf2;border-color:#7a528e}

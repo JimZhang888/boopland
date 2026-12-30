@@ -1,5 +1,9 @@
 BooplandI18n.register("first-strike", {
   "zh-CN": {
+    "challenge": "回身盾",
+    "trialHow": "点两张牌翻转整段顺序，只留下小兔和星友。两颗心的角色挨第一拳会转身，若还没出手，就会朝反方向打。用逐击预演看箭头变化。",
+    "shieldTurn": "两颗心挨第一拳会转身。",
+    "turned": "盾破了，箭头已反转！",
     "help": "玩法",
     "close": "关闭",
     "again": "重来",
@@ -78,6 +82,10 @@ BooplandI18n.register("first-strike", {
     "newRule": "点第一张和最后一张，两张之间的行动牌也一起翻转。带星的伙伴照常出拳，也会误伤。可逐击预演目前的顺序，不消耗翻转次数。"
   },
   "en": {
+    "challenge": "Turn shield",
+    "trialHow": "Reverse a run of cards to save only the rabbit and star friend. A two-heart fighter turns when first hit. If their turn is still ahead, they strike the other way. Step through to check the arrows.",
+    "shieldTurn": "Two hearts turn on the first hit.",
+    "turned": "Shield down! Direction reversed.",
     "help": "How to play",
     "close": "Close",
     "again": "Retry",
@@ -156,6 +164,10 @@ BooplandI18n.register("first-strike", {
     "newRule": "Tap two cards to reverse them and all cards between them. The starred friend attacks too, even allies. Simulate the current order free of charge."
   },
   "ja": {
+    "challenge": "反転盾",
+    "trialHow": "区間を反転し、ウサギと星の仲間だけを残そう。ハート2つの戦士は最初の一撃で向きが逆に。行動前なら逆方向に攻撃します。予演で矢印を確認。",
+    "shieldTurn": "ハート2つは被弾で反転。",
+    "turned": "盾が割れて向きが逆に！",
     "help": "遊び方",
     "close": "閉じる",
     "again": "やり直す",
@@ -234,6 +246,10 @@ BooplandI18n.register("first-strike", {
     "newRule": "両端の札を選ぶと間もすべて逆順。星の仲間も攻撃し誤射もする。模擬戦は回数を消費しない。"
   },
   "ko": {
+    "challenge": "반전 방패",
+    "trialHow": "카드 구간을 뒤집어 토끼와 별 친구만 남기세요. 하트 둘인 캐릭터는 첫 타격에 돌아서고, 아직 공격 전이면 반대로 쳐요. 미리보기로 확인하세요.",
+    "shieldTurn": "하트 둘은 첫 타격에 돌아서요.",
+    "turned": "방패가 깨져 방향이 바뀌었어요!",
     "help": "게임 방법",
     "close": "닫기",
     "again": "다시",
@@ -312,6 +328,10 @@ BooplandI18n.register("first-strike", {
     "newRule": "두 카드를 고르면 사이도 모두 뒤집혀요. 별 동료도 공격하며 아군을 칠 수 있어요. 모의 전투는 무료예요."
   },
   "fr": {
+    "challenge": "Bouclier",
+    "trialHow": "Inversez une suite de cartes. Seuls le lapin et son ami étoilé doivent rester. Au premier coup, les combattants à deux cœurs se retournent. S’ils n’ont pas encore joué, ils frapperont dans l’autre sens.",
+    "shieldTurn": "Deux cœurs tournent au premier coup.",
+    "turned": "Bouclier brisé, sens inversé !",
     "help": "Règles",
     "close": "Fermer",
     "again": "Rejouer",
@@ -390,6 +410,10 @@ BooplandI18n.register("first-strike", {
     "newRule": "Inverse les cartes choisies et toutes celles entre elles. L’allié étoilé peut aussi te frapper. La simulation est gratuite."
   },
   "de": {
+    "challenge": "Kehrschild",
+    "trialHow": "Kehre eine Kartenfolge um. Nur Hase und Sternfreund sollen bleiben. Figuren mit zwei Herzen drehen sich beim ersten Treffer um. Wer noch am Zug ist, schlägt dann in die andere Richtung.",
+    "shieldTurn": "Zwei Herzen? Erster Treffer dreht um.",
+    "turned": "Schild weg, Richtung gedreht!",
     "help": "Anleitung",
     "close": "Schließen",
     "again": "Neustart",
@@ -468,6 +492,10 @@ BooplandI18n.register("first-strike", {
     "newRule": "Die gewählten Karten und alle dazwischen kehren sich um. Der Sternfreund kann auch dich treffen. Die Vorschau kostet keinen Zug."
   },
   "es": {
+    "challenge": "Escudo",
+    "trialHow": "Invierte un tramo de cartas para salvar solo al conejo y su amigo con estrella. El primer golpe gira a quien tiene dos corazones. Si aún no ha actuado, atacará en sentido opuesto.",
+    "shieldTurn": "Dos corazones giran al primer golpe.",
+    "turned": "¡Escudo roto! Dirección invertida.",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "again": "Reiniciar",
@@ -546,6 +574,10 @@ BooplandI18n.register("first-strike", {
     "newRule": "Invierte las dos cartas y todas las intermedias. El aliado con estrella también puede golpearte. Simular no cuesta turnos."
   },
   "pt-BR": {
+    "challenge": "Escudo",
+    "trialHow": "Inverta uma sequência de cartas. Deixe só o coelho e o amigo com estrela. Quem tem dois corações se vira ao primeiro golpe. Se ainda não agiu, vai atacar no sentido oposto.",
+    "shieldTurn": "Dois corações viram no primeiro golpe.",
+    "turned": "Escudo quebrado! Direção invertida.",
     "help": "Como jogar",
     "close": "Fechar",
     "again": "Reiniciar",
@@ -624,6 +656,10 @@ BooplandI18n.register("first-strike", {
     "newRule": "Inverta as duas cartas e as do meio. O aliado com estrela também pode te atingir. Simular não gasta turno."
   },
   "vi": {
+    "challenge": "Khiên xoay",
+    "trialHow": "Đảo một đoạn thẻ để chỉ còn thỏ và bạn có sao. Nhân vật có hai tim sẽ quay lại khi bị đánh lần đầu. Nếu chưa ra tay, họ sẽ đánh hướng ngược.",
+    "shieldTurn": "Hai tim quay khi bị đánh lần đầu.",
+    "turned": "Vỡ khiên, đổi hướng!",
     "help": "Cách chơi",
     "close": "Đóng",
     "again": "Chơi lại",
@@ -702,6 +738,10 @@ BooplandI18n.register("first-strike", {
     "newRule": "Chạm lá đầu và lá cuối để đảo thứ tự cả đoạn, gồm hai lá vừa chạm. Bạn mang sao cũng ra đòn và có thể đánh trúng đồng đội. Bạn có thể xem thử từng đòn theo thứ tự hiện tại mà không tốn lượt đảo."
   },
   "tr": {
+    "challenge": "Kalkan",
+    "trialHow": "Bir kart dizisini ters çevirip yalnız tavşanı ve yıldızlı dostunu kurtar. İki kalpli dövüşçü ilk darbede döner. Sırası gelmediyse ters yöne vurur.",
+    "shieldTurn": "İki kalpli ilk darbede döner.",
+    "turned": "Kalkan kırıldı, yön değişti!",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "again": "Baştan",
@@ -780,6 +820,10 @@ BooplandI18n.register("first-strike", {
     "newRule": "İlk ve son karta dokun. İkisi de aralarındaki kartlarla birlikte ters sıraya girer. Yıldızlı dost da saldırır ve bir arkadaşına vurabilir. Sırayı değiştirmeden her vuruşu önceden izleyebilirsin. Bu işlem hakkını tüketmez."
   },
   "id": {
+    "challenge": "Perisai",
+    "trialHow": "Balik urutan kartu agar hanya kelinci dan teman berbintang yang tersisa. Petarung dua hati berbalik saat pertama terkena pukulan. Jika belum menyerang, ia akan memukul ke arah sebaliknya.",
+    "shieldTurn": "Dua hati berbalik saat terkena.",
+    "turned": "Perisai pecah, arah berbalik!",
     "help": "Cara bermain",
     "close": "Tutup",
     "again": "Ulang",
@@ -858,6 +902,10 @@ BooplandI18n.register("first-strike", {
     "newRule": "Ketuk kartu pertama dan terakhir untuk membalik seluruh urutan itu, termasuk kedua ujungnya. Teman berbintang juga menyerang dan bisa mengenai kawan. Simulasikan tiap pukulan tanpa menghabiskan jatah pembalikan."
   },
   "zh-TW": {
+    "challenge": "回身盾",
+    "trialHow": "點兩張牌翻轉整段順序，只留下小兔和星友。兩顆心的角色挨第一拳會轉身，若還沒出手，就會朝反方向打。用逐擊預演看箭頭變化。",
+    "shieldTurn": "兩顆心挨第一拳會轉身。",
+    "turned": "盾破了，箭頭已反轉！",
     "help": "玩法",
     "close": "關閉",
     "again": "重來",
@@ -936,6 +984,10 @@ BooplandI18n.register("first-strike", {
     "newRule": "點第一張和最後一張，兩張之間的行動牌也一起翻轉。帶星的夥伴照常出拳，也會誤傷。可逐擊預演目前的順序，不消耗翻轉次數。"
   },
   "ru": {
+    "challenge": "Разворот",
+    "trialHow": "Разверните ряд карт, чтобы остались только кролик и друг со звездой. Боец с двумя сердцами разворачивается после первого удара. Если он ещё не ходил, то ударит в другую сторону.",
+    "shieldTurn": "Два сердца — разворот при ударе.",
+    "turned": "Щит разбит, боец развернулся!",
     "help": "Как играть",
     "close": "Закрыть",
     "again": "Заново",
@@ -1014,6 +1066,10 @@ BooplandI18n.register("first-strike", {
     "newRule": "Коснись первой и последней карты. Весь отрезок вместе с ними развернётся. Друг со звездой тоже атакует и может задеть союзника. Просмотри удары по одному в текущем порядке, не тратя попыток разворота."
   },
   "it": {
+    "challenge": "Scudo",
+    "trialHow": "Inverti una serie di carte per salvare solo il coniglio e l’amico con la stella. Al primo colpo chi ha due cuori si gira. Se deve ancora attaccare, colpirà nel verso opposto.",
+    "shieldTurn": "Due cuori si girano al primo colpo.",
+    "turned": "Scudo rotto, verso invertito!",
     "help": "Come si gioca",
     "close": "Chiudi",
     "again": "Riavvia",

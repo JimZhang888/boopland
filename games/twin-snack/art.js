@@ -143,6 +143,16 @@ const TwinArt = (() => {
       oval(-6,-22,2.6,3,'#dc6951');oval(1,-18,2.4,2.85,'#d76751');oval(6,-24,2.1,2.4,'#d96857');
     }
   }
+  function candy(){
+    shade(32,29,7);
+    const d='M-8 -26Q0 -49 8 -26L14 -14 30 -12Q48 -9 32 5L23 13 26 28Q28 45 11 34L0 28 -12 34Q-29 43 -26 26L-23 13 -34 3Q-48 -11 -27 -13L-14 -14Z';
+    p(d,wash(-9,-19,58,'#fff8b5','#ffd15a','#ed873c'),'#955830',2.6);
+    l('M-29 -7Q-12 -7 -8 -12L0 -28','#fff8ce',3.8);
+    oval(-10,3,2.7,4,ink);oval(10,3,2.7,4,ink);
+    l('M-5 10Q1 17 6 10',ink,2.3);
+    sparkle(27,-26,.89);
+  }
+  const treat=(r,s,i)=>({a:apple,b:berry,x:candy})[TwinPuzzle.fruit(r,s,i)];
   function gold(){
     p('M-25 21C-40 0 -16 -27 33 -35C21 -11 36 35 -19 28Z',wash(8,-28,58,'#ffe894','#fac660','#e69d36'),'#975832',2.6);
     l('M-36 37Q-27 15 19 -19M-6 6l1 -18M-17 17l20 1M7 -7l13 -2','#a56b35',2.6);
@@ -183,7 +193,7 @@ const TwinArt = (() => {
       place(170,62,1,()=>face(1,-1,0),.14);
     } else {
       fit(canvas,100,100);place(50,51,1,()=>({
-        apple,berry,gold,red:()=>face(0,.8,0,'hungry'),blue:()=>face(1,.8,0,'hungry')
+        apple,berry,candy,gold,red:()=>face(0,.8,0,'hungry'),blue:()=>face(1,.8,0,'hungry')
       })[key]());
     }
   }
@@ -216,7 +226,7 @@ const TwinArt = (() => {
     r.fruits.forEach(i=>{
       if(!(s.charCodeAt(0)&r.bits[i])||skip===i)return;
       const [x,y]=point(r,i);
-      place(x,y,1.04,r.grid[i]==='a'?apple:berry,.05*(i%4-2));
+      place(x,y,1.04,treat(r,s,i),.05*(i%4-2));
     });
   }
   function smooth(points) {
@@ -291,7 +301,7 @@ const TwinArt = (() => {
   function gaze(r,s,side,x,y) {
     let best=Infinity,dx=0,dy=0;
     for(let i of r.fruits){
-      if(!(s.charCodeAt(0)&r.bits[i])||side!==+(r.grid[i]==='b'))continue;
+      if(!(s.charCodeAt(0)&r.bits[i])||(r.grid[i]!=='x'&&side!==+(TwinPuzzle.fruit(r,s,i)==='b')))continue;
       const [a,b]=point(r,i),d=Math.hypot(a-x,b-y);
       if(d<best){dx=(a-x)/d;dy=(b-y)/d;best=d}
     }
@@ -336,7 +346,7 @@ const TwinArt = (() => {
     c.save();c.resetTransform();c.drawImage(layers.get(key),0,0);c.restore();
     if(anim&&anim.from.length<anim.to.length) {
       const j=TwinPuzzle.head(anim.to,anim.move>>2);
-      place(...point(r,j),1.04*(1-anim.t),r.grid[j]==='a'?apple:berry);
+      place(...point(r,j),1.04*(1-anim.t),treat(r,anim.from,j));
     }
   }
   const pad=22;

@@ -5,6 +5,9 @@
 help|玩法|How to play|遊び方|게임 방법|Règles|Spielregeln|Cómo jugar|Como jogar|Cách chơi|Nasıl oynanır|Cara bermain|玩法|Как играть|Come si gioca
 close|关闭|Close|閉じる|닫기|Fermer|Schließen|Cerrar|Fechar|Đóng|Kapat|Tutup|關閉|Закрыть|Chiudi
 swipe|滑动或点箭头，让两只兔子同时到家。|Swipe or tap arrows to get both bunnies home together.|スワイプか矢印で2匹を同時に家へ。|밀거나 화살표를 눌러 두 토끼를 동시에 집으로 보내세요.|Glissez ou touchez les flèches pour faire rentrer les deux lapins ensemble.|Wische oder tippe Pfeile, bis beide Häschen im Haus sind.|Desliza o toca las flechas para que ambos lleguen a casa a la vez.|Deslize ou toque nas setas para os dois chegarem juntos em casa.|Vuốt hoặc chạm mũi tên để cả hai thỏ về nhà cùng lúc.|Kaydırarak veya oklara dokunarak iki tavşanı aynı anda eve götür.|Usap atau ketuk panah agar kedua kelinci pulang bersamaan.|滑動或點箭頭，讓兩隻兔子同時到家。|Смахивай или нажимай на стрелки, чтобы оба кролика пришли домой одновременно.|Scorri o tocca le frecce per portare a casa i due conigli insieme.
+classic|归家|Home|帰り道|귀가|Retour|Heimweg|A casa|Voltar|Về nhà|Eve dön|Pulang|歸家|Домой|A casa
+flowers|采花归家|Flower trail|花摘み|꽃길|Cueillette|Blütenpfad|Recoger flores|Colher flores|Hái hoa|Çiçek yolu|Petik bunga|採花歸家|За цветами|Raccogli fiori
+flowerRule|各采一朵，再一起到家|Pick one each, then get home together|1輪ずつ摘んで一緒に帰ろう|한 송이씩 따고 함께 귀가해요|Une fleur chacun, puis rentrez ensemble|Je eine Blume pflücken, dann gemeinsam heim|Una flor por conejo y juntos a casa|Uma flor por coelho e juntos para casa|Mỗi bạn hái một bông rồi cùng về|Birer çiçek toplayıp birlikte dönün|Petik satu tiap kelinci, lalu pulang bersama|各採一朵，再一起到家|По цветку каждому, затем вместе домой|Un fiore a testa, poi a casa insieme
 levels|选关|Levels|ステージ|단계|Niveaux|Level|Niveles|Fases|Chọn màn|Bölümler|Level|選關|Уровни|Livelli
 today|每日挑战|Daily|今日の問題|오늘의 도전|Du jour|Tagesrätsel|Reto diario|Diário|Hằng ngày|Günlük|Harian|每日挑戰|На сегодня|Giornaliera
 edit|自制关卡|Create|作る|만들기|Créer|Bauen|Crear|Criar|Tạo|Yarat|Buat|自制關卡|Создать|Crea

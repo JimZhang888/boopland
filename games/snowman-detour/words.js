@@ -1,5 +1,8 @@
 BooplandI18n.register('snowman-detour', {
   'zh-CN': {
+    "spring": "弹板工坊",
+    "springTip": "紫箭头抛顶球跳过一列。绿箭头只推到邻列。",
+    "springEdit": "点中间列号切换弹板。紫色列只弹过抛来的顶球，落点仍限三颗。",
     help: '玩法',
     map: '选关',
     moves: '步数',
@@ -74,6 +77,9 @@ BooplandI18n.register('snowman-detour', {
     picked: '斜箭头抛顶球，平箭头推底层。再点雪人可收起。',
   },
   en: {
+    "spring": "Spring workshop",
+    "springTip": "Purple throws skip one column. Green slides stop next door.",
+    "springEdit": "Tap an inner column number to toggle a spring. Top throws skip purple columns. Up to three balls can land.",
     help: 'How to play',
     map: 'Levels',
     moves: 'Moves',
@@ -149,6 +155,9 @@ BooplandI18n.register('snowman-detour', {
     picked: 'Diagonal tosses. Straight slides. Tap the snowman again to close.',
   },
   ja: {
+    "spring": "バネ工房",
+    "springTip": "紫の矢印は1列飛ばして投げ、緑は隣に押す。",
+    "springEdit": "中央の列番号でバネを切替。投げた球は紫の列を飛び越え、着地は3段まで。",
     help: '遊び方',
     map: 'ステージ',
     moves: '手数',
@@ -223,6 +232,9 @@ BooplandI18n.register('snowman-detour', {
     picked: '斜めは投げる、横は押す。再タップで閉じる。',
   },
   ko: {
+    "spring": "스프링 공방",
+    "springTip": "보라색은 한 칸을 건너 던지고 초록색은 옆 칸으로 밀어요.",
+    "springEdit": "가운데 열 번호를 눌러 스프링을 켜요. 위 공은 보라색 열을 건너고 세 개까지만 쌓여요.",
     help: '게임 방법',
     map: '단계',
     moves: '이동',
@@ -297,6 +309,9 @@ BooplandI18n.register('snowman-detour', {
     picked: '대각선은 던지기, 수평은 밀기예요. 다시 눌러 닫아요.',
   },
   fr: {
+    "spring": "Atelier à ressorts",
+    "springTip": "Le violet saute une colonne. Le vert glisse jusqu’à la voisine.",
+    "springEdit": "Touche un numéro intérieur pour activer un ressort. Les lancers sautent la colonne violette. Trois boules maximum à l’arrivée.",
     help: 'Comment jouer',
     map: 'Niveaux',
     moves: 'Coups',
@@ -372,6 +387,9 @@ BooplandI18n.register('snowman-detour', {
     picked: 'Diagonale pour lancer, droite pour glisser. Retouche pour fermer.',
   },
   de: {
+    "spring": "Federwerkstatt",
+    "springTip": "Violett wirft über eine Spalte. Grün schiebt zur nächsten.",
+    "springEdit": "Tippe auf eine innere Spaltennummer für eine Feder. Würfe überspringen Violett. Am Ziel sind drei Kugeln erlaubt.",
     help: 'Spielregeln',
     map: 'Level',
     moves: 'Züge',
@@ -447,6 +465,9 @@ BooplandI18n.register('snowman-detour', {
     picked: 'Schräg wirft, gerade schiebt. Nochmals tippen zum Schließen.',
   },
   es: {
+    "spring": "Taller de muelles",
+    "springTip": "El morado salta una columna. El verde empuja a la siguiente.",
+    "springEdit": "Toca el número de una columna interior para activar el muelle. Los lanzamientos saltan la morada. Máximo tres bolas al caer.",
     help: 'Cómo jugar',
     map: 'Niveles',
     moves: 'Pasos',
@@ -522,6 +543,9 @@ BooplandI18n.register('snowman-detour', {
     picked: 'Diagonal lanza, horizontal empuja. Toca otra vez para cerrar.',
   },
   'pt-BR': {
+    "spring": "Oficina de molas",
+    "springTip": "Roxo pula uma coluna. Verde desliza para a vizinha.",
+    "springEdit": "Toque no número de uma coluna interna para ativar a mola. Os arremessos pulam o roxo. Máximo de três bolas ao cair.",
     help: 'Como jogar',
     map: 'Fases',
     moves: 'Jogadas',
@@ -597,6 +621,9 @@ BooplandI18n.register('snowman-detour', {
     picked: 'Diagonal lança, horizontal empurra. Toque novamente para fechar.',
   },
   "vi": {
+    "spring": "Xưởng lò xo",
+    "springTip": "Mũi tên tím ném qua một cột, xanh đẩy sang cột bên.",
+    "springEdit": "Chạm số cột giữa để bật lò xo. Bóng ném nhảy qua cột tím. Cột đích chứa tối đa ba bóng.",
     "help": "Cách chơi",
     "map": "Chọn màn",
     "moves": "Số bước",
@@ -671,6 +698,9 @@ BooplandI18n.register('snowman-detour', {
     "picked": "Mũi tên chéo ném quả cầu trên, mũi tên ngang đẩy phần dưới. Chạm lại người tuyết để ẩn."
   },
   "tr": {
+    "spring": "Yay atölyesi",
+    "springTip": "Mor ok bir sütun atlar. Yeşil ok komşu sütuna iter.",
+    "springEdit": "Yay için bir iç sütunun numarasına dokun. Atışlar mor sütunu aşar. Hedefte en fazla üç top olabilir.",
     "help": "Nasıl oynanır",
     "map": "Bölümler",
     "moves": "Hamle",
@@ -745,6 +775,9 @@ BooplandI18n.register('snowman-detour', {
     "picked": "Çapraz ok üstteki topu fırlatır, yatay ok tabanı iter. Gizlemek için kardan adama tekrar dokun."
   },
   "id": {
+    "spring": "Bengkel pegas",
+    "springTip": "Ungu melompati satu kolom. Hijau mendorong ke sebelah.",
+    "springEdit": "Ketuk nomor kolom tengah untuk mengatur pegas. Lemparan melompati kolom ungu. Maksimal tiga bola saat mendarat.",
     "help": "Cara bermain",
     "map": "Level",
     "moves": "Langkah",
@@ -819,6 +852,9 @@ BooplandI18n.register('snowman-detour', {
     "picked": "Panah miring melempar bola teratas, panah mendatar menggeser bagian bawah. Ketuk lagi untuk menutup."
   },
   "zh-TW": {
+    "spring": "彈板工坊",
+    "springTip": "紫箭頭拋頂球跳過一列。綠箭頭只推到鄰列。",
+    "springEdit": "點中間欄號切換彈板。紫色欄只彈過拋來的頂球，落點仍限三顆。",
     "help": "玩法",
     "map": "選關",
     "moves": "步數",
@@ -893,6 +929,9 @@ BooplandI18n.register('snowman-detour', {
     "picked": "斜箭頭拋頂球，平箭頭推底層。再點雪人可收起。"
   },
   "ru": {
+    "spring": "Мастерская пружин",
+    "springTip": "Фиолетовая стрелка бросает через столбец. Зелёная сдвигает в соседний.",
+    "springEdit": "Нажмите номер внутреннего столбца для установки пружины. Бросок перескочит фиолетовый столбец. На финише до трёх шаров.",
     "help": "Как играть",
     "map": "Уровни",
     "moves": "Ходы",
@@ -967,6 +1006,9 @@ BooplandI18n.register('snowman-detour', {
     "picked": "Стрелка наискосок подбрасывает верхний ком, горизонтальная сдвигает низ. Нажмите на снеговика ещё раз, чтобы скрыть стрелки."
   },
   "it": {
+    "spring": "Officina a molle",
+    "springTip": "La freccia viola salta una colonna. La verde spinge in quella vicina.",
+    "springEdit": "Tocca il numero di una colonna interna per attivare la molla. I lanci saltano la colonna viola. Massimo tre palle all’arrivo.",
     "help": "Come si gioca",
     "map": "Livelli",
     "moves": "Mosse",

@@ -1,5 +1,8 @@
 BooplandI18n.register("spare-the-wing", {
   "zh-CN": {
+    "challenge": "逆转发条",
+    "trialHow": "敲翼或尾锤，本次反击后发条倒转。敲核心、举盾保持方向。先试着选一个零件，看看下四次反击怎么变。",
+    "turnSpring": "敲翼或尾锤可逆转后续反击",
     "help": "玩法",
     "close": "关闭",
     "again": "重来",
@@ -108,6 +111,9 @@ BooplandI18n.register("spare-the-wing", {
     "smashed": "你用尾锤砸开了石墙！"
   },
   "en": {
+    "challenge": "Backwind",
+    "trialHow": "Hit a wing or hammer to reverse the spring after this counter. Core hits and blocks keep the direction. Select a part to preview the next four counters.",
+    "turnSpring": "Wing or hammer reverses the next attacks",
     "help": "How to play",
     "close": "Close",
     "again": "Retry",
@@ -216,6 +222,9 @@ BooplandI18n.register("spare-the-wing", {
     "smashed": "You smashed the wall with the hammer!"
   },
   "ja": {
+    "challenge": "逆巻き",
+    "trialHow": "翼か槌を叩くと今回の反撃後に順番が逆転。核と盾では変化なし。部品を選んで次の反撃を4回分確認しよう。",
+    "turnSpring": "翼か槌で次の反撃から逆転",
     "help": "遊び方",
     "close": "閉じる",
     "again": "やり直す",
@@ -324,6 +333,9 @@ BooplandI18n.register("spare-the-wing", {
     "smashed": "槌で壁を壊したよ！"
   },
   "ko": {
+    "challenge": "역회전",
+    "trialHow": "날개나 망치를 치면 이번 반격 뒤에 순서가 뒤집혀요. 핵 공격과 방어는 방향을 유지해요. 부품을 골라 다음 네 반격을 확인하세요.",
+    "turnSpring": "날개나 망치로 다음 반격 순서 반전",
     "help": "게임 방법",
     "close": "닫기",
     "again": "다시",
@@ -432,6 +444,9 @@ BooplandI18n.register("spare-the-wing", {
     "smashed": "망치로 벽을 부쉈어요!"
   },
   "fr": {
+    "challenge": "Contresens",
+    "trialHow": "Frappez l’aile ou le marteau pour inverser le sens après la riposte. Le noyau et le bouclier gardent le sens. Choisissez une pièce pour voir les quatre ripostes suivantes.",
+    "turnSpring": "Aile ou marteau pour inverser le tour",
     "help": "Règles",
     "close": "Fermer",
     "again": "Rejouer",
@@ -540,6 +555,9 @@ BooplandI18n.register("spare-the-wing", {
     "smashed": "Tu as brisé le mur avec le marteau !"
   },
   "de": {
+    "challenge": "Rücklauf",
+    "trialHow": "Ein Schlag auf Flügel oder Hammer kehrt nach diesem Konter die Richtung um. Kern und Schild ändern sie nicht. Wähle ein Teil, um die nächsten vier Konter zu sehen.",
+    "turnSpring": "Flügel oder Hammer kehrt die Folge um",
     "help": "Anleitung",
     "close": "Schließen",
     "again": "Neustart",
@@ -648,6 +666,9 @@ BooplandI18n.register("spare-the-wing", {
     "smashed": "Du hast die Mauer mit dem Hammer zertrümmert!"
   },
   "es": {
+    "challenge": "Reversa",
+    "trialHow": "Golpea el ala o el martillo para invertir el giro tras esta réplica. El núcleo y el escudo mantienen el sentido. Elige una pieza para ver las cuatro próximas réplicas.",
+    "turnSpring": "Ala o martillo invierten el giro",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "again": "Reiniciar",
@@ -756,6 +777,9 @@ BooplandI18n.register("spare-the-wing", {
     "smashed": "¡Derribaste el muro con el martillo!"
   },
   "pt-BR": {
+    "challenge": "Inversão",
+    "trialHow": "Acerte a asa ou o martelo para inverter o giro após este revide. Núcleo e escudo mantêm o sentido. Selecione uma peça para ver os quatro próximos revides.",
+    "turnSpring": "Asa ou martelo invertem o giro",
     "help": "Como jogar",
     "close": "Fechar",
     "again": "Reiniciar",
@@ -864,6 +888,9 @@ BooplandI18n.register("spare-the-wing", {
     "smashed": "Você derrubou o muro com o martelo!"
   },
   "vi": {
+    "challenge": "Đảo cót",
+    "trialHow": "Đánh cánh hoặc búa để đảo chiều sau đòn phản công này. Đánh lõi hay đỡ giữ nguyên chiều. Chọn bộ phận để xem bốn đòn kế.",
+    "turnSpring": "Cánh hoặc búa đảo chiều phản công",
     "help": "Cách chơi",
     "close": "Đóng",
     "again": "Chơi lại",
@@ -972,6 +999,9 @@ BooplandI18n.register("spare-the-wing", {
     "smashed": "Bạn đã dùng búa đuôi đập vỡ tường đá!"
   },
   "tr": {
+    "challenge": "Ters yay",
+    "trialHow": "Kanada veya çekice vurursan bu karşı saldırıdan sonra yön değişir. Çekirdek ve kalkan yönü korur. Bir parça seçerek sonraki dört saldırıyı gör.",
+    "turnSpring": "Kanat veya çekiç yönü değiştirir",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "again": "Baştan",
@@ -1080,6 +1110,9 @@ BooplandI18n.register("spare-the-wing", {
     "smashed": "Kuyruk çekiciyle taş duvarı yıktın!"
   },
   "id": {
+    "challenge": "Putar balik",
+    "trialHow": "Pukul sayap atau palu untuk membalik arah setelah serangan balik ini. Inti dan perisai tetap searah. Pilih bagian untuk melihat empat serangan berikutnya.",
+    "turnSpring": "Sayap atau palu membalik arah",
     "help": "Cara bermain",
     "close": "Tutup",
     "again": "Ulang",
@@ -1188,6 +1221,9 @@ BooplandI18n.register("spare-the-wing", {
     "smashed": "Kamu merobohkan tembok batu dengan palu ekor!"
   },
   "zh-TW": {
+    "challenge": "逆轉發條",
+    "trialHow": "敲翼或尾錘，本次反擊後發條倒轉。敲核心、舉盾保持方向。先選一個零件，看看下四次反擊怎麼變。",
+    "turnSpring": "敲翼或尾錘可逆轉後續反擊",
     "help": "玩法",
     "close": "關閉",
     "again": "重來",
@@ -1296,6 +1332,9 @@ BooplandI18n.register("spare-the-wing", {
     "smashed": "你用尾錘砸開了石牆！"
   },
   "ru": {
+    "challenge": "Реверс",
+    "trialHow": "Удар по крылу или молоту меняет направление после этого ответа. Ядро и щит сохраняют ход. Выберите деталь, чтобы увидеть четыре следующих ответа.",
+    "turnSpring": "Крыло или молот меняют ход",
     "help": "Как играть",
     "close": "Закрыть",
     "again": "Заново",
@@ -1404,6 +1443,9 @@ BooplandI18n.register("spare-the-wing", {
     "smashed": "Ударом молота ты разбил каменную стену!"
   },
   "it": {
+    "challenge": "Inversione",
+    "trialHow": "Colpisci ala o martello per invertire il giro dopo questa risposta. Nucleo e scudo mantengono il verso. Scegli un pezzo per vedere le prossime quattro risposte.",
+    "turnSpring": "Ala o martello invertono il giro",
     "help": "Come si gioca",
     "close": "Chiudi",
     "again": "Riavvia",

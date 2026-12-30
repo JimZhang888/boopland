@@ -849,7 +849,9 @@
       lamps = 0,
       along = 0,
       best = 0,
-      focus = 0;
+      focus = 0,
+      burst = 0;
+    const strokes = [];
     const load = lv < 2 ? 3.04 : 2.35 - 0.035 * lv,
       shSpeed = 333 + lv * 10;
     function move(x, y, k) {
@@ -860,6 +862,9 @@
     function down(x, y, k) {
       if (id !== null || immune > 0.82) return;
       id = k;
+      burst = 0;
+      strokes.length = 0;
+      strokes.push({ x, y, time: now });
       heat = 0;
       lamps++;
       along = 0;
@@ -878,12 +883,22 @@
       b.aim = 0;
     }
     function off(x, y, k) {
-      if (k !== id) return;
+      if (k == null || k !== id) return;
+      // Once the hunter commits, a flick changes only the lantern fish's dark glide.
+      const sample = strokes.find(p => now - p.time <= 0.18);
+      const escape = sample && immune <= 0 && hunter.mode === 'aim' && hunter.aim >= load * 0.5;
+      const length = escape ? dist(x, y, sample.x, sample.y) : 0;
       id = null;
       heat = 0;
       player.tx = clamp(player.x + player.vx * 0.56, 33, 427);
       player.ty = clamp(player.y + player.vy * 0.56, 34, 482);
       if (hunter.mode === 'aim' && hunter.aim >= load * 0.5) charge();
+      if (length >= 55) {
+        burst = 0.24;
+        player.tx = clamp(player.x + (x - sample.x) * 122 / length, 33, 427);
+        player.ty = clamp(player.y + (y - sample.y) * 122 / length, 34, 482);
+      }
+      strokes.length = 0;
     }
     function hunt(dt) {
       const b = hunter,
@@ -935,9 +950,14 @@
       immune = Math.max(0, immune - dt);
       const p = player,
         lit = id !== null,
-        vel = lit ? 232 : 195;
+        vel = lit ? 232 : burst > 0 ? 490 : 195;
+      burst = Math.max(0, burst - dt);
+      if (lit && now - strokes.at(-1).time >= 0.03) {
+        strokes.push({ x: p.tx, y: p.ty, time: now });
+        if (strokes.length > 8) strokes.shift();
+      }
       heat = lit ? Math.min(1, heat + dt * 3.15) : 0;
-      if (!lit) {
+      if (!lit && !burst) {
         p.tx = mix(p.tx, p.x, 1 - Math.exp(-dt * 1.6));
         p.ty = mix(p.ty, p.y, 1 - Math.exp(-dt * 1.6));
       }
@@ -1027,6 +1047,12 @@
         oval(p.x, p.y, reach, reach, glow, null);
         dash(() => oval(p.x, p.y, reach * heat, reach * heat, null, '#bc942f', 2));
       }
+      if (burst > 0) {
+        const a = Math.atan2(p.vy, p.vx);
+        group(p.x, p.y, () => {
+          for (const y of [-9, 0, 9]) line(-20, y, -20 - burst * (y ? 130 : 200), y, paper, 3);
+        }, 1, a);
+      }
       if (b.mode === 'aim' || b.mode === 'dash') {
         dash(() => line(b.x, b.y, b.tx, b.ty, red, 2));
         oval(b.tx, b.ty, 48, 48, null, red, 1.5);
@@ -1085,8 +1111,8 @@
             ? 'all'
             : b.mode === 'dash'
               ? 'dodge'
-              : b.mode === 'aim' && b.aim > 0.72 * load
-                ? 'off'
+              : b.mode === 'aim' && b.aim >= 0.5 * load
+                ? 'flick'
                 : tour
                   ? 'intro'
                   : focus
@@ -1107,6 +1133,7 @@
         player.tx = player.x;
         player.ty = player.y;
         player.vx = player.vy = 0;
+        strokes.length = 0;
         if (hunter.mode === 'aim') hunter.mode = 'watch';
       },
       actions: ['bank'],

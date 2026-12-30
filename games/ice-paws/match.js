@@ -47,7 +47,7 @@ const Hockey = (() => {
       const i=this.goals[0]+this.goals[1];
       const sx=this.practice?[210,170,250,125,295][this.goals[0]]:210;
       this.me=body(sx,545);this.aim=body(sx,545);
-      this.p=body(sx,439);
+      this.p=body(sx,439);this.spin=0;this.slices=0;
       const offset=this.level===0? (i===0?104:68+Math.random()*10):this.level===1?54:24;
       this.bot=body(210+offset*(i%2?-1:1),120);
       this.focus=body(this.bot.x,120);
@@ -88,7 +88,7 @@ const Hockey = (() => {
       if(closing<=0)return;
       const bat=side>=0;
       const impulse=closing*(bat?1.88:kind==='pin'?2.12:1.965);
-      const brush=bat?(-b.vx*ny+b.vy*nx)*.16:0;
+      const sweep=bat?-b.vx*ny+b.vy*nx:0,brush=sweep*.16;
       const save=side===0&&p.vy>195&&p.y>495&&Math.abs(p.x+(642-p.y)*p.vx/p.vy-210)<this.layout.goal;
       p.vx+=nx*impulse-ny*brush;p.vy+=ny*impulse+nx*brush;
       this.limit(this.max);
@@ -97,6 +97,10 @@ const Hockey = (() => {
       if(bat){
         const old=this.touchTime[side];this.touchTime[side]=this.time;
         if(this.last===side&&this.time-old<.075)return;
+        // A fast sideways brush cuts the puck. A square block cancels spin.
+        // Measure it only on a new contact, not while pinning the puck.
+        this.spin=Math.sign(sweep)*clamp((Math.abs(sweep)-130)/285,0,1.8);
+        if(side===0&&Math.abs(this.spin)>.12)this.slices++;
         if(this.last!==side||this.practice){
           this.combo++;this.best=Math.max(this.best,this.combo);
         }
@@ -106,6 +110,8 @@ const Hockey = (() => {
         this.bounces++;
         if(closing<32||this.time-this.pinTime<.026)return;
         this.pinTime=this.time;
+        // On a bank the opposite edge catches the ice.
+        this.spin*=(kind==='pin'?-.92:-.62);
       }
       this.emit(save?'save':kind,p.x-PR*nx,p.y-PR*ny,side,closing);
     }
@@ -157,6 +163,12 @@ const Hockey = (() => {
         move(this.bot,this.focus,this.speed,true,this.layout);
       }
       const p=this.p;
+      if(Math.abs(this.spin)>.015){
+        const turn=this.spin*STEP,cos=Math.cos(turn),sin=Math.sin(turn);
+        const u=p.vx*cos-p.vy*sin;
+        p.vy=p.vx*sin+p.vy*cos;p.vx=u;
+        this.spin*=Math.exp(-2.15*STEP);
+      }else this.spin=0;
       p.x+=p.vx*STEP;p.y+=p.vy*STEP;
       p.vx*=.99968;p.vy*=.99968;
       this.boundary();

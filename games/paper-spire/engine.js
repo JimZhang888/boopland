@@ -137,7 +137,8 @@
     p.energy=3+(has(s,'clip')&&b.turn===1?1:0)+(has(s,'key')&&b.turn>=3?1:0);
     if(has(s,'compass'))p.block+=2;
     if(has(s,'seal')&&b.turn===1)p.block+=8;
-    draw(s,5+(has(s,'lens')?1:0));
+    // A folded card occupies a normal opening-hand slot.
+    draw(s,5+(has(s,'lens')?1:0)-b.hand.length);
   }
   function beginBattle(s,type) {
     s.phase='battle';const p=s.player;
@@ -230,9 +231,11 @@
   }
   // Preview the next enemy action after the player's end-of-turn durations expire.
   function intentDamage(s,e) {return statusDamage(e.intent.damage,e,{status:{...s.player.status,vulnerable:Math.max(0,s.player.status.vulnerable-1)}});}
-  function endTurn(s) {
+  function endTurn(s,keep) {
     const b=s.battle,p=s.player;
-    b.discard.push(...b.hand);b.hand=[];
+    if(keep!==undefined)p.energy--;
+    b.discard.push(...b.hand.filter(uid=>uid!==keep));
+    b.hand=keep===undefined?[]:[keep];
     for(const k of ['weak','vulnerable'])p.status[k]=Math.max(0,p.status[k]-1);
     for(const e of b.enemies){
       if(e.hp<=0)continue;e.block=0;
@@ -266,7 +269,13 @@
     const card=integer(a.uid,1)?s.deck.find(c=>validCard(c)&&c.uid===a.uid):null;
     if(a.type==='enter')err=s.phase==='map'?enter(s,a.lane):'phase';
     else if(a.type==='play')err=play(s,a.uid,a.target??0);
-    else if(a.type==='endTurn'){if(s.phase!=='battle')err='phase';else endTurn(s);}
+    else if(a.type==='endTurn'){
+      if(s.phase!=='battle')err='phase';
+      else if(!Object.hasOwn(a,'keep'))endTurn(s);
+      else if(!integer(a.keep,1)||!s.battle.hand.includes(a.keep))err='card';
+      else if(s.player.energy<1)err='energy';
+      else endTurn(s,a.keep);
+    }
     else if(a.type==='reward'){
       if(s.phase!=='reward')err='phase';
       else if(a.index!==-1&&(!record(s.reward)||!Array.isArray(s.reward.cards)||!integer(a.index,0,s.reward.cards.length-1)||!getCard(s.reward.cards[a.index])))err='choice';

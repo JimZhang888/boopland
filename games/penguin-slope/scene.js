@@ -2,7 +2,7 @@
   'use strict';
   const {clamp,finish}=Snow;
   const TAU=2*Math.PI;
-  const colors=['#b34f32','#23768a','#967028','#c66d1e','#2f7b95','#be4439'];
+  const colors=['#b34f32','#23768a','#967028','#c66d1e','#2f7b95','#be4439','#685793'];
   function scene(canvas) {
     const c=canvas.getContext('2d'),art=Illustrate(c);
     const section=document.getElementById('profile'),pen=section.getContext('2d');
@@ -212,6 +212,24 @@
             c.save();c.translate(0,-l*.047);c.strokeStyle='#ffffffce';c.stroke();c.restore();
           }
         }
+      }
+      for(const [k,x,s] of world.winds){
+        const [u,v]=spot(x,s,world),dir=k===6?1:-1;
+        if(editing){
+          c.beginPath();
+          for(let j=0;j<=36;j++){
+            const a=TAU*j/36;
+            c.lineTo(...spot(x+1.75*Math.cos(a),s+1.35*Math.sin(a),world));
+          }
+          c.strokeStyle='#68579391';c.lineWidth=Math.max(1,l*.047);
+          c.setLineDash([l*.17,l*.14]);c.stroke();c.setLineDash([]);
+        }
+        const shift=reduced?0:Math.sin(t0*5)*l*.07;
+        art.oval(u,v,l*.54,l*.54,'#f8f3ffea',colors[6],1.5);
+        art.place(u,v,l/37,Math.atan2(-cam.C*cam.B*dir,cam.A*dir));
+        c.translate(shift*37/l,0);
+        art.draw('M-13 0H12M4 -8L12 0L4 8M-12 -8H-4M-12 8H-4',null,colors[6],3.2);
+        c.restore();
       }
       const things=[];
       const put=(depth,fn)=>things.push({depth,fn});

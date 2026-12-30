@@ -101,12 +101,14 @@
     if(!active())return;
     const hit=impact&&g.tick-impact.tick<72;
     const action=$('action');
-    const text=a.spin<=6?'low':left>.98?'guard':left>1e-8?'wait':'ready';
+    const stance=SpinArena.stance(a,g.tick*dt);
+    const text=a.spin<=6?'low':stance==='parry'?'parry':stance?'guard':left>1e-8?'wait':'ready';
     const eventText=hit?tr(impact.type)+'   ▲ −'+impact.a+'  /  ● −'+impact.b:tr(text);
     set('event',eventText);
     set('stats',tr('hits')+' × '+a.hits+'    ·    '+tr('wall')+' × '+a.wall);
     if(mode==='battle'){
       const disabled=left>1e-8||a.spin<=6;
+      $('counter').disabled=disabled;
       if(action.getAttribute('aria-disabled')!==String(disabled))action.setAttribute('aria-disabled',disabled);
       action.style.setProperty('--fill',100*(1-left/1.4)+'%');
       set('action',a.spin<=6?tr('low'):disabled?tr(text)+'  '+(Math.ceil(left*10)/10).toFixed(1)+' s':tr('dash'));
@@ -120,6 +122,7 @@
     set('player','▲ '+tr('player')+' · '+tr('t'+a.type));
     set('opponent','● #'+(g.level+1)+' · '+tr('t'+b.type));
     $('action').removeAttribute('aria-disabled');
+    $('counter').hidden=mode!=='battle';
     if(ready){
       for(let i=0;i<4;i++){
         $('model'+i).setAttribute('aria-pressed',data.type===i);
@@ -167,6 +170,14 @@
     if(mode!=='battle'||panel||!boost(g,0,x,y))return;
     data.run.dashes.push([g.tick,x,y]);update();viz();
   }
+  function counter(){
+    if(mode!=='battle'||panel||!SpinArena.parry(g))return;
+    data.run.dashes.push([g.tick,0,0,1]);update();viz();
+  }
+  function replayMove([,x,y,guard]){
+    if(guard===1)SpinArena.parry(g);
+    else boost(g,0,x,y);
+  }
   function finish(){
     const run=data.run;
     run.tick=g.tick;run.done=true;
@@ -192,7 +203,7 @@
     const run=data.run;
     if(g.tick%6===0)samples.push([g.tick,g.a.spin,g.b.spin]);
     if(playback&&seen<run.dashes.length&&run.dashes[seen][0]===g.tick){
-      const [,x,y]=run.dashes[seen++];boost(g,0,x,y);
+      replayMove(run.dashes[seen++]);
     }
     const oldA=g.a.spin,oldB=g.b.spin;
     if(g.tick%2===0){
@@ -268,7 +279,7 @@
       if(isReplay())button('end',tr('end'),()=>{endReplay();dismiss()},content);
       else button('restart',tr('restart'),()=>{prepare();dismiss()},content);
     }else if(name==='guide'){
-      for(const k of ['swipe','rule','tip','cost','build','slope','cupTip'])node('p',tr(k));
+      for(const k of ['swipe','rule','tip','counterTip','cost','build','slope','cupTip'])node('p',tr(k));
     }else if(name==='album'){
       for(const k of ['plays','wins','best','cups']){
         const row=node('div',tr(k),'row');node('strong',String(data[k]),'',row);
@@ -316,6 +327,7 @@
     else endReplay();
   }
   $('action').onclick=action;
+  $('counter').onclick=counter;
   board.addEventListener('pointerdown',e=>{
     if(panel||drag||e.button!==0||(mode!=='setup'&&mode!=='battle'))return;
     board.setPointerCapture(e.pointerId);
@@ -359,6 +371,7 @@
     if(e.code==='KeyP'&&panel==='pause'){dismiss();return}
     if(panel)return;
     if(active()&&(e.code==='KeyP'||e.code==='Escape')){e.preventDefault();show('pause');return}
+    if(e.code==='KeyG'&&mode==='battle'){e.preventDefault();counter();return}
     if(e.code==='Space'&&!e.target.matches('button,a')){
       e.preventDefault();action();
     }
@@ -379,7 +392,8 @@
     const c=r?.cfg;
     return c&&has(c.type,3)&&has(c.level,7)&&has(c.seed,1e9)&&has(c.bowl,3)&&Number.isFinite(c.angle)&&c.power>0&&c.power<=1
       &&[-1,0,1].includes(c.balance)&&[-1,1].includes(c.dir)&&has(r.tick,3600)&&has(r.peakTick,r.tick)
-      &&Array.isArray(r.dashes)&&r.dashes.length<=23&&r.dashes.every(v=>Array.isArray(v)&&has(v[0],r.tick)&&Number.isFinite(v[1]+v[2]))
+      &&Array.isArray(r.dashes)&&r.dashes.length<=23&&r.dashes.every(v=>Array.isArray(v)&&has(v[0],r.tick)&&Number.isFinite(v[1]+v[2])&&
+        (v.length===3||(v.length===4&&v[3]===1&&v[1]===0&&v[2]===0)))
       &&(!r.done||(Array.isArray(r.score)&&r.score.length===2&&r.score.every(s=>has(s,2))));
   }
   if(validRun(run)){
@@ -387,7 +401,7 @@
     if(g.winner!==null&&run.done){mode='result';info()}
     else if(!run.done&&g.winner===null){
       // A page can be hidden between the input and its first simulation tick.
-      if(run.dashes[seen]?.[0]===g.tick)boost(g,0,...run.dashes[seen].slice(1));
+      if(run.dashes[seen]?.[0]===g.tick)replayMove(run.dashes[seen++]);
       mode='battle';info();show('pause');
     }else prepare();
   }else prepare();

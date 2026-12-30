@@ -15,6 +15,7 @@
     link:'link-art', port:'port-art', buoy:'buoy-art', gate:'gate-art' };
   let current, map, slot, mask, result, par, paths;
   let tier = 0, planning = false, suggestion = null, future = null;
+  let bearing = null;
   const controls = byId('mirror-controls');
   const pos = cell => 'translate(' + point(cell.x) + ' ' + point(cell.y) + ')';
   function svg(tag, attributes = {}) {
@@ -74,13 +75,19 @@
     for (const cell of map.cells) {
       if ('.#po'.includes(cell.kind)) continue;
       shores.append(symbol('isle', { transform: pos(cell) + ' translate(0 5) scale(' + (cell.id % 2 ? 1 : -1) + ' 1)' }));
-      if (cell.index === undefined) continue;
+      if (cell.index === undefined && cell.kind !== 'T') continue;
       const button = document.createElement('button');
       button.className = 'turn';
       button.style.left = cell.x * 100 / map.width + '%';
       button.style.top = cell.y * 100 / map.height + '%';
       button.dataset.pos = coord(cell);
       button.dataset.cell = cell.id;
+      if (cell.kind==='T') {
+        button.className='bearing';
+        button.onclick=()=>selectTower(cell);
+        controls.append(button);
+        continue;
+      }
       button.addEventListener('click', event => {
         if (result.complete) return;
         if (planning && suggestion !== cell) {
@@ -98,6 +105,13 @@
     }
   }
 
+  function selectTower(cell) {
+    if (result.complete) return;
+    bearing=bearing===cell ? null : cell;
+    drawRoute();
+    renderText();
+  }
+
   function rayPath(ray) {
     return ray.segments.map(([x,y,u,v]) => 'M' + point(x) + ' ' + point(y) + 'L' + point(u) + ' ' + point(v)).join(' ');
   }
@@ -106,6 +120,13 @@
     const d = rayPath(ray);
     const rays = byId('rays');
     rays.replaceChildren();
+    if (bearing && !result.complete) {
+      const survey=trace(map,showMask,{tower:bearing,open:ray.open});
+      const guide=rayPath(survey);
+      rays.append(svg('path',{d:guide,stroke:'#fff9f2','stroke-width':8,opacity:.8}));
+      rays.append(svg('path',{class:'return-path',d:guide,stroke:'#674789',
+        'stroke-width':4.5,'stroke-dasharray':'10 9.2'}));
+    }
     if (future) {
       rays.append(svg('path',{d:rayPath(result),stroke:'#aa6a2e','stroke-width':3,opacity:.44}));
     }
@@ -185,6 +206,7 @@
     if (future) return tr('forecast',{pos:coord(suggestion),n:future.lit.size,total:map.targets.length});
     if (tier === 2) return tr('point',{pos:coord(suggestion)}) + ' ' + tr('left',{n:remaining(map,mask)});
     if (tier === 1) return clue() + ' ' + tr('left',{n:remaining(map,mask)});
+    if (bearing) return coord(bearing)+' · '+tr('survey');
     if (planning) return tr('planning');
     if (slot.turns.length && (result.repeats || result.stops[0]?.kind === 'gate')) return clue();
     if (surveying() && slot.routes.length < paths.length && !slot.turns.length) return tr('pins');
@@ -223,7 +245,14 @@
     byId('action-icon').setAttribute('href',result.complete?'#i-next':(tier === 3||planning)?'#i-close':'#i-hint');
     for (const button of controls.children) {
       const cell = map.cells[+button.dataset.cell];
-      const angle = tr(falls(cell,mask)?'fall':'rise');
+      if (cell.kind==='T') {
+        button.disabled=result.complete;
+        button.setAttribute('aria-pressed',String(bearing===cell));
+        button.title=coord(cell)+' · '+tr('survey');
+        button.setAttribute('aria-label',button.title);
+        continue;
+      }
+      const angle = tr(falls(cell,future ? mask ^ (1 << suggestion.index) : mask)?'fall':'rise');
       const marked = surveying() && slot.routes.length < paths.length && !result.complete &&
         ((slot.routes.at(-1) ^ map.start) & (1 << cell.index));
       button.classList.toggle('marked',Boolean(marked));
@@ -296,6 +325,7 @@
     clearTip();
     const previous = changed && result;
     result=trace(map,mask);
+    if (result.complete) bearing=null;
     if (current !== dailyId && result.complete && !slot.assisted && slot.turns.length === par &&
         !slot.routes.includes(mask)) slot.routes.push(mask);
     log.record(result.complete);
@@ -303,6 +333,7 @@
     renderText();
   }
   function openChart(i) {
+    bearing=null;
     log.select(i);
     current=i;
     map=i===dailyId?log.tide:maps[i];
@@ -317,6 +348,7 @@
     updateRoute();
   }
   byId('restart').onclick=()=>{
+    bearing=null;
     mask=map.start;
     slot.turns='';
     slot.assisted=false;
@@ -381,6 +413,8 @@
       return;
     }
     if (event.key==='Escape' && (planning||tier)) { clearTip(); drawRoute(); renderText(); }
+    else if (event.key==='Escape' && bearing) selectTower(null);
+    else if (event.key.toLowerCase()==='t') selectTower(map.targets[map.targets.indexOf(bearing)+1] || null);
     else if (event.key.toLowerCase()==='p') byId('pause').click();
   });
   document.addEventListener('visibilitychange',()=>{

@@ -298,3 +298,8 @@ dialog p{margin:13px 0;font-size:15px;line-height:1.5}
 }
 :root:lang(ru){--hand:Georgia,serif}
 :root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }
+
+.tile.flat:not(.can,.mark){background:#dbf2fd;border-color:#5493ac;box-shadow:0 3px 0 #77a7bd}
+.tile.flat .shovel{position:absolute;left:1%;top:1%;pointer-events:none;background:#236480;color:white;font:700 17px/1.15 Arial;border-radius:35%;padding:0 3px;z-index:2}
+#panel .slideBook{margin:6px auto 0;padding:4px 18px;min-height:40px;color:#225573;border-color:#5598ad;background:#def3fa}
+#panel .slideRule{color:#225573}

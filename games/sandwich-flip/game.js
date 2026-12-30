@@ -6,14 +6,16 @@ const {neighbors,reverse,flip,connected,solver} = window.FlipKitchen;
 const {svg,defs,chef,tower} = window.KitchenArt;
 const classic = window.SandwichOrders;
 const regularCount=classic.length;
-const remix=window.SandwichRemix||[];
-const orders=classic.concat(remix.map(([id,g])=>[classic[id-1][0],classic[id-1][1],g]));
+const slideStart=regularCount+window.SandwichRemix.length;
+const slide=i=>i>=slideStart;
+const remix=window.SandwichRemix.concat(window.SandwichSlide);
+const orders=classic.concat(remix.map(([id,g,pos])=>[classic[id-1][0],classic[id-1][1],g,pos]));
 const total = orders.length;
 const special=i=>i>=regularCount;
 const numberOf=i=>special(i)?remix[i-regularCount][0]:i+1;
 const entryNumber=i=>String(numberOf(i)).padStart(2,'0');
-const section=i=>special(i)?regularCount:0;
-const limit=i=>special(i)?total:regularCount;
+const section=i=>slide(i)?slideStart:special(i)?regularCount:0;
+const limit=i=>slide(i)?total:special(i)?slideStart:regularCount;
 const grades=i=>ratings.slice(section(i),limit(i));
 const storeKey = 'boopland:sandwich-flip:v1';
 const t = (k,vars) => BooplandI18n.t('sandwich-flip.'+k,vars);
@@ -76,7 +78,7 @@ let previewAt=-1, keyMode=false;
 let fromFocus = null;
 function stateFor(i,record) {
   const [w,layout,target]=orders[i], grid=[...layout].map(k=>k==='.'?'':k);
-  const links=neighbors(grid.length,w), states=[grid], log=[];
+  const links=neighbors(grid.length,w,orders[i][3]), states=[grid], log=[];
   if(Array.isArray(record?.moves)) {
     for(const m of record.moves.slice(0,target.length-1)){
       if(!Array.isArray(m)||m.length!==2) break;
@@ -106,7 +108,7 @@ function save(setting){
   }
   const entry={level:standardIndex,saved:mainSave,ratings:grades(0),sounds};
   if(Object.keys(altSave).length){
-    entry.remix={active:special(level)?level-regularCount:null,saved:altSave,ratings:grades(regularCount)};
+    entry.remix={active:special(level)?level-regularCount:null,saved:altSave,ratings:ratings.slice(regularCount)};
   }
   try{ storage?.setItem(storeKey,JSON.stringify(entry),setting); }catch{}
 }
@@ -150,9 +152,9 @@ function start(i,reset=false) {
   if(finished()) end();
 }
 function translate(){
-  $('number').textContent=special(level)?'↻ '+entryNumber(level):entryNumber(level)+' / '+regularCount;
+  $('number').textContent=special(level)?(slide(level)?'⇉ ':'↻ ')+entryNumber(level):entryNumber(level)+' / '+regularCount;
   const label=document.querySelector('.host strong');
-  label.dataset.i18n='sandwich-flip.'+(special(level)?'remix':'order');
+  label.dataset.i18n='sandwich-flip.'+(slide(level)?'slide':special(level)?'remix':'order');
   label.textContent=BooplandI18n.t(label.dataset.i18n);
   $('targetLabel').textContent=t('target');
   $('audio').innerHTML=icon(sounds?'sound':'mute');
@@ -194,20 +196,21 @@ function compare(a,b){
   }
   const from=stack[a],to=stack[b];
   const dir=b===a+width?'↓':b===a-width?'↑':b>a?'→':'←';
-  const key=[from,to,goal,dir,BooplandI18n.language].join('/');
+  const flat=a===edges.flatCell;
+  const key=[from,to,goal,dir,flat,BooplandI18n.language].join('/');
   if(key===view.dataset.key)return;
   view.dataset.key=key;
   const turned=flip(stack,edges,a,b)[b];
   const column=(kind,s,heading)=>{
     const list=[...reverse(s)].map((k,i)=>{
       const group=kind==='order'?'':i<from.length?'moving':'still';
-      const dot=(kind==='before'&&i===0)||(kind==='after'&&i===from.length-1);
+      const dot=(kind==='before'&&i===0)||(kind==='after'&&i===(flat?0:from.length-1));
       const seam=kind!=='order'&&i===from.length;
       return '<div class="strip '+group+(dot?' pin':'')+(seam?' seam':'')+'" data-food="'+k+'">'+slice(k)+'<span>'+t(k)+'</span></div>';
     }).join('');
     return '<div class="profile '+kind+'" aria-label="'+t('stack',{items:names(s)})+'"><b>'+heading+'</b><div class="fill" style="--layers:'+s.length+'">'+list+'</div></div>';
   };
-  view.innerHTML=column('before',to+from,t('before')+' '+dir)+column('after',turned,t('after'))+
+  view.innerHTML=column('before',to+from,t(flat?'preSlide':'before')+' '+dir)+column('after',turned,t(flat?'slide':'after'))+
     column('order',goal,'')+'<div class="spine">'+t('top')+'<i></i>'+t('bottom')+'</div>';
 }
 function aim(i) {
@@ -231,10 +234,10 @@ function message(){
   const problem=explain();
   const looking=legal(selected,previewAt);
   const detail=looking && (dragged?.preview || (keyMode && focusAt===previewAt));
-  const initial=!level?(moves.length?'second':'first'):special(level)&&!moves.length?'remixStart':'start';
-  const key=info?.key || (tip?'choose':(looking?(detail?'join':keyMode?'inspectPad':'inspect'):problem||initial));
+  const initial=slide(level)&&stack[edges.flatCell]?'slideRule':!level?(moves.length?'second':'first'):special(level)&&!moves.length?'remixStart':'start';
+  const key=info?.key || (tip?(selected===edges.flatCell?'slideRule':'choose'):(looking?(detail?'join':selected===edges.flatCell?'slideRule':keyMode?'inspectPad':'inspect'):problem||initial));
   status.classList.toggle('bad',['invalid','dead','pair','stuck','backtrack'].includes(key));
-  const value=t(key,key==='join'?{a:t(stack[selected].at(-1)),b:t(stack[previewAt].at(-1))}:info?.vars);
+  const value=t(key,key==='join'?{a:t(stack[selected].at(selected===edges.flatCell?0:-1)),b:t(stack[previewAt].at(-1))}:info?.vars);
   if(status.textContent!==value)status.textContent=value;
 }
 function draw() {
@@ -245,7 +248,7 @@ function draw() {
     const btn=boardEl.children[i];
     const dest=selected>=0 && !!s && edges[selected].includes(i);
     const guided=tip?i===tip[1]:!level&&!moves.length&&i===3&&selected===-1;
-    btn.className='tile'+(!s?spec[1][i]==='.'?' gap':' empty':'')+
+    btn.className='tile'+(i===edges.flatCell&&s?' flat':'')+(!s?spec[1][i]==='.'?' gap':' empty':'')+
       (selected===i?' mark':dest?' can':problem==='pair'&&!solverNow.fits(s)?' wrong':'')+
       (guided?' point':'')+(i===previewAt?' aim':'')+(padMode&&i===focusAt&&!modal?' pad':'');
     if(dest) {
@@ -255,12 +258,12 @@ function draw() {
     }
     btn.disabled=!s;
     btn.setAttribute('aria-pressed',selected===i?'true':'false');
-    btn.setAttribute('aria-label',(i+1)+' · '+(s?t('stack',{items:names(s)}):t('empty')));
+    btn.setAttribute('aria-label',(i+1)+' · '+(i===edges.flatCell&&s?t('slide')+' · ':'')+(s?t('stack',{items:names(s)}):t('empty')));
     btn.tabIndex=i===focusAt?0:-1;
     const single=s.length===1;
     const markup=s?'<div class="piece'+(single?' solo':'')+'">'+tower(s)+'</div>'+(single?'<span>'+t(s)+'</span>':''):'';
     if(btn.dataset.stack!==s||btn.lang!==BooplandI18n.language){
-      btn.dataset.stack=s;btn.lang=BooplandI18n.language;btn.innerHTML=markup;
+      btn.dataset.stack=s;btn.lang=BooplandI18n.language;btn.innerHTML=markup+(i===edges.flatCell&&s?'<b class="shovel" aria-hidden="true">⇉</b>':'');
     }
   });
   $('rewind').disabled=!moves.length;
@@ -280,7 +283,7 @@ function animate(a,b,s) {
   const w=old.offsetWidth, h=old.offsetHeight;
   el.style.cssText='width:'+w+'px;height:'+h+'px;left:'+x+'px;top:'+y+'px';
   el.innerHTML=tower(s);boardEl.append(el);
-  const angle=dx?Math.sign(dx)*180:dy>0?-180:180;
+  const angle=a===edges.flatCell?0:dx?Math.sign(dx)*180:dy>0?-180:180;
   const bump=Math.min(h*.43,56);
   const turn=el.animate([
     {transform:'translate(0,0) rotate(0deg) scale(.93)'},
@@ -383,7 +386,7 @@ function openPanel(kind) {
   modal=kind;
   const won=kind==='win', result=won||kind==='fail', all=grades(level).every(Boolean);
   const altPage=special(page*12);
-  const heading=kind==='help'?t('help'):kind==='orders'?t(altPage?'remix':'orders'):won?all?t('cleared'):t('won'):t('lost');
+  const heading=kind==='help'?t('help'):kind==='orders'?t(slide(page*12)?'slide':altPage?'remix':'orders'):won?all?t('cleared'):t('won'):t('lost');
   const back='<a class="round" href="../../games.html" aria-label="'+BooplandI18n.t('common.back')+'">'+icon('back')+'</a>';
   let html='<div class="dialogHead">'+back+'<h2 id="heading">'+heading+'</h2>'+
     (result?round('orders','book','orders'):round('close','close','close'))+'</div>';
@@ -391,14 +394,14 @@ function openPanel(kind) {
     const got=reverse(stack.find(Boolean)), want=reverse(goal);
     const index=[...got].findIndex((k,i)=>want[i]!==k);
     const challenge=remix.findIndex(([id])=>id===level+1);
-    const other=won && challenge>=0?btn('remix','remix'):'';
+    const other=won && challenge>=0?btn('remix',slide(regularCount+challenge)?'slide':'remix'):'';
     html+='<div class="chefMini">'+chef+'</div>'+cutResult(index)+'<p class="resultLine">'+(won?
       icon(usedHelp?'check':'star',usedHelp?'ok':'')+t(usedHelp?'done':'gold',{n:moves.length}):
       t('mismatch',{n:index+1,got:t(got[index]),want:t(want[index])}))+'</p>';
-    if(won)html+='<div class="served">'+(special(level)?t('remix')+' ':'')+'#'+entryNumber(level)+' · '+t('matched',{n:goal.length})+'</div>';
+    if(won)html+='<div class="served">'+(special(level)?t(slide(level)?'slide':'remix')+' ':'')+'#'+entryNumber(level)+' · '+t('matched',{n:goal.length})+'</div>';
     html+='<div class="line">'+btn('retry','retry')+other+(won?(level+1<limit(level)?btn('next','next',true):btn('orders','orders',true)):btn('undo','undo',true))+'</div>';
   }else if(kind==='help'){
-    html+='<div class="preview">'+tower('BE')+icon('next')+tower('EB')+'</div><p class="blurb">'+t('how')+'</p><p class="blurb">'+t('why')+'</p><p>'+t('star')+'</p>'+
+    html+='<div class="preview">'+tower('BE')+icon('next')+tower('EB')+'</div><p class="blurb">'+t('how')+'</p><p class="blurb">'+t('why')+'</p>'+(slide(level)?'<p>'+t('slideRule')+'</p>':'')+'<p>'+t('star')+'</p>'+
       '<p class="keys">↑↓←→ · '+t('move')+'　↵ / A · '+t('pick')+'　Z / X · '+t('undo')+'　H / Y · '+t('hint')+'　R / RB · '+t('retry')+'　L / LB · '+t('orders')+'</p>'+
       '<div class="line">'+btn('orders','orders')+btn('close','resume',true)+'</div>';
   }else{
@@ -410,9 +413,11 @@ function openPanel(kind) {
       html+='<button data-level="'+i+'" class="'+(i===level?'selected ':'')+(grade===2?'gold':'')+'" aria-label="'+numberOf(i)+(grade?' · '+t(grade===2?'gold':'done',{n:orders[i][2].length-1}):'')+'">'+numberOf(i)+(grade?icon(grade===2?'star':'check'):'')+'</button>';
     }
     html+='</div><p>'+t('count',{n:scores.filter(Boolean).length,total:scores.length})+'　★ '+scores.filter(v=>v===2).length+'</p>';
+    html+=slide(page*12)?'<p class="slideRule">'+t('slideRule')+'</p>':'<button class="slideBook" data-action="slide">⇉ '+t('slide')+' · '+(total-slideStart)+'</button>';
     if(window.BooplandFeed)html+='<p>'+window.BooplandFeed.saveNote+'</p>';
   }
   panel.className=kind;panel.innerHTML=html;
+  if(kind==='orders' && slide(page*12)) panel.querySelectorAll('#chapter .round').forEach(el=>el.remove());
   if(!panel.open)panel.showModal();
   panel.scrollTop=0;
   const first=panel.querySelector('.primary,.selected')||panel.querySelector('[data-level]');
@@ -433,7 +438,7 @@ function changePage(dir){
   openPanel('orders');
 }
 function switchBook(){
-  const index=remix.findIndex(([id])=>id===numberOf(level));
+  const index=window.SandwichRemix.findIndex(([id])=>id===numberOf(level));
   page=special(page*12)?Math.floor((numberOf(level)-1)/12):Math.floor((regularCount+Math.max(index,0))/12);
   openPanel('orders');
 }
@@ -446,7 +451,7 @@ panel.onclick=e=>{
     return;
   }
   const action={close:dismiss,retry,undo,next,orders:showOrders,previous:()=>changePage(-1),more:()=>changePage(1),
-    switch:switchBook,remix:()=>enterOrder(regularCount+remix.findIndex(([id])=>id===level+1))};
+    slide:()=>{page=slideStart/12;openPanel('orders')},switch:switchBook,remix:()=>enterOrder(regularCount+remix.findIndex(([id])=>id===level+1))};
   action[el.dataset.action]?.();
 };
 $('guide').onclick=()=>openPanel('help');

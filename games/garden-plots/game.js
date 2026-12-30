@@ -111,7 +111,7 @@
     }else if(plots.length&&!puzzle.narrow(puzzle.filled(plots))?.opts.length){
       a=t('blocked');b=t('tap');style='warn';
     }else{
-      a=t('start');b=t('sub');
+      a=t('start');b=t(plots.length?'moveBed':'sub');
     }
     $('#note').className=style;
     $('#bloom').hidden=!won||hinted;
@@ -169,19 +169,24 @@
   }
   function preview(a,b,corner=false){
     clearFlash();
-    hover={...puzzle.check(a,b,plots),corner};
+    hover={...puzzle.plant(a,b,plots),corner};
     if(a===b&&hover.error==='overlap')hover={msg:'tap',r:plots.find(r=>r.cells.includes(a))};
     info();render();
   }
   function finish(a,b,second){
     const occupied=plots.find(r=>r.cells.includes(a));
     if(a===b){
+      if(occupied&&second){cancelInput();refresh();return}
       if(occupied){update(plots.filter(r=>r!==occupied));return}
       if(second){cancelInput();refresh();return}
       anchor=a;preview(a,a,true);refresh();return;
     }
-    const move=puzzle.check(a,b,plots);
+    const move=puzzle.plant(a,b,plots);
     cancelInput();
+    if(move.old){
+      update(plots.map(p=>p===move.old?move.r:p===move.other?move.slide:p),move.r);
+      return;
+    }
     if(!move.error){update([...plots,move.r],move.r);return}
     board.classList.remove('shake');
     void board.offsetWidth;
@@ -210,7 +215,7 @@
     if(!drag||drag.pointer!==e.pointerId)return;
     const i=indexAt(e,true);
     if(i===drag.last)return;
-    drag.last=i;
+    drag.last=i;drag.moved=true;
     if(i==null){hover=null;info();render();return}
     if(drag.second&&i!==drag.from){
       drag.first=drag.from;drag.second=false;
@@ -219,9 +224,9 @@
   });
   board.addEventListener('pointerup',e=>{
     if(!drag||drag.pointer!==e.pointerId)return;
-    const i=indexAt(e,true),{first,second}=drag;
+    const i=indexAt(e,true),{first,second,moved}=drag;
     drag=null;
-    if(i==null){cancelInput();refresh();return}
+    if(i==null||(moved&&i===first)){cancelInput();refresh();return}
     finish(first,i,second);
   });
   function interrupt(e){
@@ -243,7 +248,10 @@
       case 'ArrowLeft':x--;break;
       case 'ArrowRight':x++;break;
       case 'Enter':case ' ':
-        e.preventDefault();if(!e.repeat)finish(anchor??selected,selected,anchor!=null);return;
+        e.preventDefault();
+        if(e.repeat)return;
+        if(e.shiftKey&&anchor==null){anchor=selected;preview(selected,selected,true);refresh();return}
+        finish(anchor??selected,selected,anchor!=null);return;
       default:return;
     }
     e.preventDefault();

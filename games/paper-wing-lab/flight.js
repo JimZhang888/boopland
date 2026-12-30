@@ -33,7 +33,7 @@
     const lift=thermal?thermal[2]*Math.exp(-(((x-thermal[0])/thermal[1])**2)):0;
     return [horizontal*clamp(y/.65,0,1),lift*clamp(y/.32,0,1)];
   }
-  function fly(design,speed,angle,environment=air[0]){
+  function fly(design,speed,angle,environment=air[0],brake=Infinity){
     const {area,mass,slope,drag,aspect,trim}=spec(design);
     const v=clamp(speed,2.5,10),theta=clamp(angle,-12,47)*rad;
     let x=0,y=1.55,t=0,vx=v*Math.cos(theta),vy=v*Math.sin(theta),pitch=theta+trim;
@@ -43,12 +43,14 @@
       const [wx,wy]=gustAt(environment,x,y,t),ax=vx-wx,ay=vy-wy;
       const speed=Math.hypot(ax,ay),gamma=Math.atan2(ay,ax);
       // The wing relaxes toward its trim angle. At low speed the nose drops.
-      const target=clamp(gamma+trim,-1.18,1.02)-Math.max(0,2.35-speed)*.22;
+      // Raised tail tabs stay up after deployment. They pitch up and shed speed.
+      const deployed=Number.isFinite(brake)&&brake>=0&&t+1e-10>=brake;
+      const target=clamp(gamma+trim+(deployed?rad*1.8:0),-1.18,1.02)-Math.max(0,2.35-speed)*.22;
       pitch+=(target-pitch)*(1-Math.exp(-dt*(11+design.clip*1.8+design.fold)));
       const alpha=clamp(pitch-gamma,-.7,.7),inc=Math.abs(alpha);
       const separated=clamp((inc-.29)/.34,0,1);
       const cl=slope*alpha*(1-.82*separated);
-      const cd=drag+cl*cl/(Math.PI*aspect*.78)+.56*separated;
+      const cd=drag+(deployed?.055:0)+cl*cl/(Math.PI*aspect*.78)+.56*separated;
       const k=.5*1.2*speed*area/mass;
       if(separated>.18)stall+=dt;
       vx+=(-cd*ax-cl*ay)*k*dt;

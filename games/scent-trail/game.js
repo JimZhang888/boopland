@@ -3,14 +3,28 @@
   function start([fruit, roads, waves, wind, target, par]) {
     return { fruit, roads, waves, wind, target, par, round: 0, used: 0, food: 0 };
   }
+  const forks = [0, 2, 4];
+  const canShare = (s, left) => Math.abs(s.roads[left] - s.roads[left + 1]) >= 2;
   function moves(s) {
-    return s.end ? [] : [...s.roads.map((v, i) => i), ...s.roads.flatMap((v, i) => (v ? [6 + i] : [])), 12];
+    if (s.end) return [];
+    return [
+      ...s.roads.map((v, i) => i),
+      ...s.roads.flatMap((v, i) => (v ? [6 + i] : [])),
+      ...forks.flatMap((left, i) => canShare(s, left) ? [13 + i] : []),
+      12,
+    ];
   }
   function apply(s, m) {
     const roads = s.roads.slice(),
       fruit = s.fruit.slice(),
       round = s.round + 1;
     if (m < 12) roads[m % 6] = m < 6 ? Math.min(7, roads[m] + 3) : 0;
+    if (m > 12) {
+      // Share the fork's existing scent. If the sum is odd, favour the formerly weaker trail.
+      const i = forks[m - 13], total = roads[i] + roads[i + 1];
+      roads[i] = roads[i] < roads[i + 1] ? Math.ceil(total / 2) : Math.floor(total / 2);
+      roads[i + 1] = total - roads[i];
+    }
     const initial = roads.slice(),
       trail = [],
       wind = s.wind[s.round];
@@ -173,7 +187,7 @@
       art += hit(
         i,
         road +
-          (m % 6 === i && m !== 12 ? halo(xx, yy, 17) : '') +
+          ((m < 12 && m % 6 === i) || (m > 12 && Math.floor(i / 2) === m - 13) ? halo(xx, yy, 17) : '') +
           (wind === i && look != null ? halo(xx, yy, 21) : '') +
           num(xx, yy, val, m === i ? J : m === i + 6 ? R : K) +
           (wind === i
@@ -182,6 +196,14 @@
         String(i + 1) + ' · ' + val,
       );
     }
+    if (!s.end) forks.forEach((left, i) => {
+      if (!canShare(s, left)) return;
+      const chosen = m === 13 + i;
+      const base = g([200, 101, 299][i], i ? 91 : 230,
+        pad(-22, -22, 44, 44) + q(-19, -16, 38, 32, chosen ? J : W, 11, J, 2) +
+        li('M-11 -4H11l-5 -5M11 4H-11l5 5', chosen ? W : J, 2.5));
+      art += hit(13 + i, base, tr('share') + ' ' + (left + 1) + ' ↔ ' + (left + 2));
+    });
     // Food, shadows and ants are drawn over the selectable roads.
     art += '<g pointer-events="none">';
     art += loop(4, i =>
@@ -269,10 +291,10 @@
   const view = {
     select(s, k, j) {
       if (k === 'go') return { move: j >= 20 ? 12 : (j ?? 12) };
-      if (k >= 20) return { selected: j === k ? null : k };
+      if (k > 12) return { selected: j === k ? null : k };
       return { selected: j === k ? (s.roads[k] ? k + 6 : null) : j === k + 6 ? null : k };
     },
-    guide: m => (m === 12 ? ['go'] : [m % 6, m >= 6 ? 'erase' : 'scent']),
+    guide: m => (m === 12 ? ['go'] : m > 12 ? [m, 'go'] : [m % 6, m >= 6 ? 'erase' : 'scent']),
     result: s => tr('target') + ' ' + s.food + ' / ' + s.target + ' · ★ ' + s.used + ' / ' + s.par,
     value: s => -s.used,
     study: (s, m) =>
@@ -292,13 +314,17 @@
         count: T('target') + ' ' + s.food + '/' + s.target,
         buttons:
           tool('study', T('study')) +
-          tool('go', (m === 12 ? '' : T(m < 6 ? 'scent' : 'erase') + ' · ') + T('go'), 'strong'),
+          tool('go', (m === 12 ? '' : T(m > 12 ? 'share' : m < 6 ? 'scent' : 'erase') + ' · ') + T('go'), 'strong'),
         note:
           look != null
             ? '◷ ' + (look + 1) + ' / ' + s.waves.length + ' · ' + T('newRule')
             : m === 12
               ? T(s.wind.some(v => v >= 0) ? 'breeze' : 'quick')
-              : T(m >= 6 ? 'erase' : 'scent') +
+              : m > 12
+                ? T('share') + ' · ' + s.roads.slice(2 * (m - 13), 2 * (m - 12)).join(' / ') +
+                  ' → ' + apply(s, m).initial.slice(2 * (m - 13), 2 * (m - 12)).join(' / ') +
+                  '    ' + T('target') + ' ' + apply(s, m).food + '/' + s.target
+                : T(m >= 6 ? 'erase' : 'scent') +
                 ' · ' +
                 s.roads[m % 6] +
                 ' → ' +

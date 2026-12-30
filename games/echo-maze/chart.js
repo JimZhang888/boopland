@@ -221,7 +221,8 @@ class CaveChart {
     g.drawImage(this.paper,0,0,this.w,this.h);
     const {aid,review,reveal,optimal,flight}=options;
     const pulse=game.pulse;
-    const reach=still?EchoMaze.radius:Math.min(1,Math.max(0,age)/620)*EchoMaze.radius;
+    const extent=pulse?.dir?2*EchoMaze.radius:EchoMaze.radius;
+    const reach=still?extent:Math.min(1,Math.max(0,age)/620)*extent;
     this.reach=reach;
     const fade=still?1:Math.min(1,(EchoMaze.duration-age)/430);
     const {x,y}=game.player;
@@ -257,16 +258,26 @@ class CaveChart {
       g.setLineDash([k*.12,k*.13]);g.stroke();g.setLineDash([]);
       g.beginPath();g.arc(...center(options.walk.at(-1)),k*.38,0,Math.PI*2);g.stroke();g.restore();
     }
+    const aim=options.aim||pulse?.dir;
+    const [dx,dy]=EchoMaze.directions[aim]||[1,0];
+    const angle=Math.atan2(dy,dx), half=aim?Math.PI/4:Math.PI;
+    if(aim && !review){
+      const origin=center(pulse||game.player);
+      g.save();g.beginPath();g.moveTo(...origin);
+      g.arc(...origin,k*EchoMaze.radius*2,angle-half,angle+half);
+      g.closePath();g.fillStyle='#86fce51b';g.fill();
+      g.strokeStyle='#acf7e4a4';g.lineWidth=1.6;g.stroke();g.restore();
+    }
     if(EchoMaze.pending(game,'+').length && !review) {
       g.save();g.strokeStyle='#c6efee';g.lineWidth=Math.max(1,k*.034);g.setLineDash([k*.14,k*.12]);
-      g.beginPath();g.arc(...center(game.player),EchoMaze.radius*k,0,Math.PI*2);g.stroke();g.restore();
+      g.beginPath();g.arc(...center(pulse||game.player),EchoMaze.radius*k,angle-half,angle+half);g.stroke();g.restore();
     }
     if(pulse && !still && age<950) {
       for(let i=0;i<3;i++) {
         const frac=(age-i*95)/700;
         if(frac<=0 || frac>=1.05) continue;
         g.strokeStyle='rgba(145,249,226,'+Math.max(0,.8-frac*.68)+')';g.lineWidth=i===0?1.8:1;
-        g.beginPath();g.arc(...center(pulse),frac*EchoMaze.radius*k,0,Math.PI*2);g.stroke();
+        g.beginPath();g.arc(...center(pulse),frac*extent*k,angle-half,angle+half);g.stroke();
       }
     }
     if(bump) {
@@ -279,7 +290,15 @@ class CaveChart {
     for(const p of game.items) if(p.v==='+' || !(p.bit&game.mask)) this.symbol(p,p.v,p.bit&game.mask);
     this.gate(game.exit.x,game.exit.y);
     if(game.mask!==game.all) this.symbol(game.exit,'lock');
-    if(review) for(const p of game.casts) this.symbol(p,'cast');
+    if(review) for(const p of game.casts) {
+      this.symbol(p,'cast');
+      if(p.dir){
+        const [dx,dy]=EchoMaze.directions[p.dir];
+        g.save();g.translate(...center(p));g.rotate(Math.atan2(dy,dx));
+        g.strokeStyle='#ffedab';g.lineWidth=Math.max(1.6,k*.055);
+        g.beginPath();g.moveTo(.28*k,-.15*k);g.lineTo(.5*k,0);g.lineTo(.28*k,.15*k);g.stroke();g.restore();
+      }
+    }
     const previous=game.trail.at(-2);
     const lift=flight?Math.sin(Math.PI*flight.t):0;
     const slide=flight && !flight.warp?(1-flight.t)**2:0;

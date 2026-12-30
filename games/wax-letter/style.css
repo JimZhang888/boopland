@@ -71,3 +71,7 @@ dialog::backdrop{background:#49302a66}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :root:lang(vi) :is(h1, h2, #label) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+
+#marble{font-size:14px;color:#246254}
+#marble[aria-pressed=true]{color:#fffefa;background:#3e796a;border-color:#285848}
+@media(max-width:380px),(max-height:400px){body[data-step="1"] #actions{gap:5px}body[data-step="1"] #actions button{font-size:13px;padding:0 6px}}

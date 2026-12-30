@@ -156,6 +156,20 @@
     }
     return {path, result:p.hit || (Math.abs(p.turns) >= 1 ? 'orbit' : 'drift')};
   }
+  // In paint mode, choose an integer ratio of periods. Kepler's third
+  // law gives the radii. Keep both phases and leave clearance at conjunction.
+  function duet(s, laps) {
+    if (s.mode!=='paint' || s.bodies.length!==2 || ![1,2,3].includes(laps)) return null;
+    const list=s.bodies, radii=list.map(p=>Math.hypot(p.x,p.y));
+    const outer=radii[0]>=radii[1]?0:1;
+    const ratio=(laps/(laps+1))**(2/3);
+    const size=clamp(Math.max(...radii),Math.max(80/ratio,(list[0].r+list[1].r+6)/(1-ratio)),325);
+    return list.map((p,i)=>{
+      const angle=Math.atan2(p.y,p.x), r=size*(i===outer?1:ratio);
+      const x=r*Math.cos(angle),y=r*Math.sin(angle);
+      return {...p,x,y,...circular(x,y,i===outer?1:-1),trail:[],turns:0};
+    });
+  }
   function pack(s) {
     const {mode,ticks,color,level,hold,done,help,ink,inkBreak} = s;
     return {mode,ticks,color,level,hold,done,help,ink:[...ink],inkBreak,
@@ -185,5 +199,5 @@
     }
     return s;
   }
-  root.Cosmos = {stars, circular, planet, create, step, predict, progress, pack, restore, clamp, TAU, DT, stages, growth, MODES, LIMIT, EDGE, RADII, MAX_INK};
+  root.Cosmos = {stars, circular, planet, create, step, predict, progress, duet, pack, restore, clamp, TAU, DT, stages, growth, MODES, LIMIT, EDGE, RADII, MAX_INK};
 })(typeof window === 'object' ? window : module.exports);

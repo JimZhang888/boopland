@@ -1,6 +1,8 @@
 'use strict';
 BooplandI18n.register('paper-pinball', {
   "zh-CN": {
+    "nudge": "推台",
+    "nudgeHelp": "正式球局每轮可推台一次。球离开发射道后点弹簧或按空格，给台上的球向上推力。同时按一侧挡板可斜推。",
     "soundOn": "开启音效",
     "soundOff": "关闭音效",
     "title": "纸上弹珠台",
@@ -76,6 +78,8 @@ BooplandI18n.register('paper-pinball', {
     "detail": "3 秒内换目标得分可连击，最多 12 连。三连起，用挡板主动打回球，额外得连击数 × 50 分。拨动挡板还可移动亮灯。P 暂停。"
   },
   "en": {
+    "nudge": "Nudge",
+    "nudgeHelp": "Once per round outside practice, tap the plunger or press Space to bump every ball out on the table upward. Hold one flipper to angle the push.",
     "soundOn": "Turn sound on",
     "soundOff": "Mute sound",
     "title": "Paper Pinball",
@@ -151,6 +155,8 @@ BooplandI18n.register('paper-pinball', {
     "detail": "Score on a different target within 3s to chain up to 12. From 3 hits, flip the ball back to bank 50 per hit. Flippers shift lit letters. P pauses."
   },
   "ja": {
+    "nudge": "揺らす",
+    "nudgeHelp": "練習以外は各ラウンド1回、発射路を出た球をばねかスペースで上に押せます。片方のフリッパーを押しながら斜めに。",
     "soundOn": "音をオンにする",
     "soundOff": "音をミュートする",
     "title": "紙のピンボール",
@@ -226,6 +232,8 @@ BooplandI18n.register('paper-pinball', {
     "detail": "3秒以内に別の的で得点すると最大12連。3連以上で打ち返すと連続数×50点。フリッパーで点灯を移動。Pで停止。"
   },
   "ko": {
+    "nudge": "밀기",
+    "nudgeHelp": "연습 외에는 라운드당 한 번, 스프링이나 스페이스로 발사로를 나온 공을 위로 밀어요. 한쪽 플리퍼를 누르면 대각선으로 밀어요.",
     "soundOn": "소리 켜기",
     "soundOff": "소리 끄기",
     "title": "종이 핀볼",
@@ -301,6 +309,8 @@ BooplandI18n.register('paper-pinball', {
     "detail": "3초 안에 다른 표적으로 득점하면 최대 12연속. 3연속부터 받아치면 횟수당 50점. 플리퍼로 불빛 이동. P로 일시 정지."
   },
   "fr": {
+    "nudge": "Secouer",
+    "nudgeHelp": "Hors entraînement, une fois par manche, touchez le lanceur ou appuyez sur Espace pour pousser les billes en jeu vers le haut. Maintenez un batteur pour viser en diagonale.",
     "soundOn": "Activer le son",
     "soundOff": "Couper le son",
     "title": "Flipper de papier",
@@ -376,6 +386,8 @@ BooplandI18n.register('paper-pinball', {
     "detail": "Touchez une autre cible en 3 s pour enchaîner jusqu’à 12 coups. Dès 3, renvoyez pour gagner 50 par coup. Les batteurs décalent les lettres. P pour la pause."
   },
   "de": {
+    "nudge": "Stoß",
+    "nudgeHelp": "Einmal pro Runde außerhalb des Trainings alle Kugeln im Feld mit Feder oder Leertaste nach oben stoßen. Einen Flipper halten, um schräg zu stoßen.",
     "soundOn": "Ton einschalten",
     "soundOff": "Ton stummschalten",
     "title": "Papierflipper",
@@ -451,6 +463,8 @@ BooplandI18n.register('paper-pinball', {
     "detail": "Triff in 3 s ein anderes Punkteziel für Ketten bis 12. Ab 3 bringt ein Rückschlag 50 pro Treffer. Flipper verschieben Lichter. P pausiert."
   },
   "es": {
+    "nudge": "Empujón",
+    "nudgeHelp": "Fuera de las prácticas, toca el muelle o pulsa Espacio una vez por ronda para empujar hacia arriba las bolas en juego. Mantén una paleta para empujar en diagonal.",
     "soundOn": "Activar sonido",
     "soundOff": "Silenciar",
     "title": "Pinball de papel",
@@ -526,6 +540,8 @@ BooplandI18n.register('paper-pinball', {
     "detail": "Puntúa en otro blanco en 3 s para encadenar hasta 12. Desde 3, devuelve para sumar 50 por acierto. Las aletas mueven las luces. P pausa."
   },
   "pt-BR": {
+    "nudge": "Impulso",
+    "nudgeHelp": "Fora do treino, toque na mola ou pressione Espaço uma vez por rodada para empurrar as bolas em campo para cima. Segure um rebatedor para empurrar na diagonal.",
     "soundOn": "Ativar som",
     "soundOff": "Silenciar",
     "title": "Pinball de papel",
@@ -601,6 +617,8 @@ BooplandI18n.register('paper-pinball', {
     "detail": "Pontue em outro alvo em 3 s para encadear até 12. A partir de 3, rebata para ganhar 50 por acerto. As palhetas movem as luzes. P pausa."
   },
   "vi": {
+    "nudge": "Đẩy",
+    "nudgeHelp": "Ngoài luyện tập, mỗi lượt chạm lò xo hoặc nhấn phím cách một lần để đẩy các viên bi trên bàn lên. Giữ một cần để đẩy chéo.",
     "soundOn": "Bật âm",
     "soundOff": "Tắt âm",
     "title": "Pinball trên giấy",
@@ -676,6 +694,8 @@ BooplandI18n.register('paper-pinball', {
     "detail": "Ghi điểm ở mục tiêu khác trong 3 giây để nối chuỗi, tối đa 12. Từ chuỗi 3, chủ động đỡ bi để nhận thêm 50 điểm cho mỗi mắt xích. Gạt cần còn dịch được đèn sáng. Nhấn P để tạm dừng."
   },
   "tr": {
+    "nudge": "İt",
+    "nudgeHelp": "Antrenman dışında her turda bir kez yay veya boşluk tuşuyla masadaki topları yukarı it. Çapraz itmek için tek paleti basılı tut.",
     "soundOn": "Sesi aç",
     "soundOff": "Sesi kapat",
     "title": "Kâğıt Pinball",
@@ -751,6 +771,8 @@ BooplandI18n.register('paper-pinball', {
     "detail": "3 saniye içinde farklı bir hedeften puan alarak seriyi 12’ye kadar uzat. Seri 3’e ulaşınca topu kolla geri vurarak seri uzunluğu × 50 ek puan kazan. Kollar yanan ışıkları da kaydırır. P ile duraklat."
   },
   "id": {
+    "nudge": "Dorong",
+    "nudgeHelp": "Di luar latihan, sekali per ronde ketuk pegas atau tekan Spasi untuk mendorong semua bola di meja ke atas. Tahan satu pemukul agar miring.",
     "soundOn": "Aktifkan suara",
     "soundOff": "Matikan suara",
     "title": "Pinball Kertas",
@@ -826,6 +848,8 @@ BooplandI18n.register('paper-pinball', {
     "detail": "Cetak poin pada sasaran berbeda dalam 3 detik untuk merangkai kombo hingga 12. Saat kombo mencapai 3, pantulkan bola dengan tuas untuk mendapat bonus panjang kombo × 50 poin. Tuas juga menggeser lampu yang menyala. Tekan P untuk jeda."
   },
   "zh-TW": {
+    "nudge": "推檯",
+    "nudgeHelp": "正式球局每輪可推檯一次。球離開發射道後點彈簧或按空白鍵，給檯上的球向上推力。同時按一側擋板可斜推。",
     "soundOn": "開啟音效",
     "soundOff": "關閉音效",
     "title": "紙上彈珠檯",
@@ -901,6 +925,8 @@ BooplandI18n.register('paper-pinball', {
     "detail": "3 秒內換目標得分可連擊，最多 12 連。三連起，用擋板主動打回球，額外得連擊數 × 50 分。撥動擋板還可移動亮燈。P 暫停。"
   },
   "ru": {
+    "nudge": "Толчок",
+    "nudgeHelp": "Раз за раунд вне тренировки нажмите на пружину или пробел, чтобы толкнуть все шары на поле вверх. Зажмите один рычаг для толчка по диагонали.",
     "soundOn": "Включить звук",
     "soundOff": "Выключить звук",
     "title": "Бумажный пинбол",
@@ -976,6 +1002,8 @@ BooplandI18n.register('paper-pinball', {
     "detail": "Попадите в другую цель за 3 секунды, чтобы продлить серию до 12. Начиная с трёх попаданий отбейте шар рычагом и получите по 50 очков за каждое попадание в серии. Рычаги также сдвигают зажжённые буквы. Пауза — P."
   },
   "it": {
+    "nudge": "Spinta",
+    "nudgeHelp": "Fuori dall’allenamento, una volta per turno tocca la molla o premi Spazio per spingere le palline in campo verso l’alto. Tieni una leva per una spinta obliqua.",
     "soundOn": "Attiva audio",
     "soundOff": "Disattiva audio",
     "title": "Flipper di carta",

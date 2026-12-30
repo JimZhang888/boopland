@@ -1,5 +1,7 @@
 window.BooplandI18n.register('yarn', {
   "zh-CN": {
+    "swapTip": "拖到另一颗自由线团上可对调，计 2 步。",
+    "swapReady": "⇄ 松开对调 · 2 步",
     "name": "毛线解结",
     "pageTitle": "毛线解结 · Boopland",
     "help": "玩法说明",
@@ -77,6 +79,8 @@ window.BooplandI18n.register('yarn', {
     "one": "挪 1 步就绣上了金星！"
   },
   "en": {
+    "swapTip": "Drag onto a free ball to swap for 2 moves.",
+    "swapReady": "⇄ Release to swap · 2 moves",
     "name": "Yarn Untangle",
     "pageTitle": "Yarn Untangle · Boopland",
     "help": "How to play",
@@ -154,6 +158,8 @@ window.BooplandI18n.register('yarn', {
     "one": "A gold star in one move!"
   },
   "ja": {
+    "swapTip": "自由な玉に重ねて交換（2手）。",
+    "swapReady": "⇄ 離して交換 · 2手",
     "name": "毛糸ほどき",
     "pageTitle": "毛糸ほどき · Boopland",
     "help": "遊び方",
@@ -231,6 +237,8 @@ window.BooplandI18n.register('yarn', {
     "one": "1回で金の星を獲得！"
   },
   "ko": {
+    "swapTip": "자유 실뭉치에 겹치면 교환해요 (2수).",
+    "swapReady": "⇄ 놓아 교환 · 2수",
     "name": "실타래 풀기",
     "pageTitle": "실타래 풀기 · Boopland",
     "help": "게임 방법",
@@ -308,6 +316,8 @@ window.BooplandI18n.register('yarn', {
     "one": "한 번에 금별을 얻었어요!"
   },
   "fr": {
+    "swapTip": "Glissez sur une pelote libre pour échanger (2 coups).",
+    "swapReady": "⇄ Lâcher pour échanger · 2 coups",
     "name": "Fils emmêlés",
     "pageTitle": "Fils emmêlés · Boopland",
     "help": "Comment jouer",
@@ -385,6 +395,8 @@ window.BooplandI18n.register('yarn', {
     "one": "Une étoile en un coup !"
   },
   "de": {
+    "swapTip": "Auf ein freies Knäuel ziehen und tauschen (2 Züge).",
+    "swapReady": "⇄ Loslassen zum Tauschen · 2 Züge",
     "name": "Wolle entwirren",
     "pageTitle": "Wolle entwirren · Boopland",
     "help": "Spielanleitung",
@@ -462,6 +474,8 @@ window.BooplandI18n.register('yarn', {
     "one": "Ein Goldstern in einem Zug!"
   },
   "es": {
+    "swapTip": "Arrastra a otro ovillo libre para cambiar (2 pasos).",
+    "swapReady": "⇄ Suelta para cambiar · 2 pasos",
     "name": "Desenredar lana",
     "pageTitle": "Desenredar lana · Boopland",
     "help": "Cómo jugar",
@@ -539,6 +553,8 @@ window.BooplandI18n.register('yarn', {
     "one": "¡Estrella en un paso!"
   },
   "pt-BR": {
+    "swapTip": "Arraste a outro novelo livre para trocar (2 ações).",
+    "swapReady": "⇄ Solte para trocar · 2 ações",
     "name": "Desenrolar lã",
     "pageTitle": "Desenrolar lã · Boopland",
     "help": "Como jogar",
@@ -616,6 +632,8 @@ window.BooplandI18n.register('yarn', {
     "one": "Estrela em um passo!"
   },
   "vi": {
+    "swapTip": "Kéo lên cuộn tự do để đổi chỗ (2 lượt).",
+    "swapReady": "⇄ Thả đổi chỗ · 2 lượt",
     "name": "Gỡ rối len",
     "pageTitle": "Gỡ rối len · Boopland",
     "help": "Cách chơi",
@@ -693,6 +711,8 @@ window.BooplandI18n.register('yarn', {
     "one": "Chỉ 1 bước đã thêu được sao vàng!"
   },
   "tr": {
+    "swapTip": "Boş yumağa sürükleyip takas et (2 hamle).",
+    "swapReady": "⇄ Takas için bırak · 2 hamle",
     "name": "Yumak çözme",
     "pageTitle": "Yumak çözme · Boopland",
     "help": "Nasıl oynanır",
@@ -770,6 +790,8 @@ window.BooplandI18n.register('yarn', {
     "one": "Tek hamlede altın yıldız!"
   },
   "id": {
+    "swapTip": "Seret ke gulungan bebas untuk bertukar (2 langkah).",
+    "swapReady": "⇄ Lepas untuk tukar · 2 langkah",
     "name": "Urai Benang",
     "pageTitle": "Urai Benang · Boopland",
     "help": "Cara bermain",
@@ -847,6 +869,8 @@ window.BooplandI18n.register('yarn', {
     "one": "Satu langkah, satu bintang emas!"
   },
   "zh-TW": {
+    "swapTip": "拖到另一顆自由線團上可對調，計 2 步。",
+    "swapReady": "⇄ 放開對調 · 2 步",
     "name": "毛線解結",
     "pageTitle": "毛線解結 · Boopland",
     "help": "玩法說明",
@@ -924,6 +948,8 @@ window.BooplandI18n.register('yarn', {
     "one": "挪 1 步就繡上了金星！"
   },
   "ru": {
+    "swapTip": "Тяните на свободный клубок для обмена (2 хода).",
+    "swapReady": "⇄ Отпустите для обмена · 2 хода",
     "name": "Распутай пряжу",
     "pageTitle": "Распутай пряжу · Boopland",
     "help": "Как играть",
@@ -1001,6 +1027,8 @@ window.BooplandI18n.register('yarn', {
     "one": "Золотая звезда за один ход!"
   },
   "it": {
+    "swapTip": "Trascina su un gomitolo libero per scambiarli (2 mosse).",
+    "swapReady": "⇄ Rilascia per scambiare · 2 mosse",
     "name": "Sciogli i fili",
     "pageTitle": "Sciogli i fili · Boopland",
     "help": "Come si gioca",

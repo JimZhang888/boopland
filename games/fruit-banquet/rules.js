@@ -63,6 +63,13 @@ const rules = (() => {
       s.stars,
       s.arrows,
     );
+  // Encode a three-table cycle once, starting at the smallest seat number.
+  // The opposite direction has a distinct code. Existing pair codes end at 269.
+  function cycleCode(group) {
+    const i = group.indexOf(Math.min(...group));
+    const [a, b, c] = group.slice(i).concat(group.slice(0, i));
+    return 300 + a * 225 + b * 15 + c;
+  }
   function moves(s) {
     if (s.end) return [];
     let v = [];
@@ -85,6 +92,12 @@ const rules = (() => {
       v.push(45);
       for (let i = 0; i < 15; i++)
         for (let j = i + 1; j < 15; j++) if (s.d[i] !== s.d[j]) v.push(60 + i * 15 + j);
+      for (let i = 0; i < 13; i++) for (let j = i + 1; j < 14; j++) {
+        if (s.d[i] === s.d[j]) continue;
+        for (let k = j + 1; k < 15; k++)
+          if (s.d[i] !== s.d[k] && s.d[j] !== s.d[k])
+            v.push(cycleCode([i, j, k]), cycleCode([i, k, j]));
+      }
     }
     return v;
   }
@@ -99,6 +112,12 @@ const rules = (() => {
         u.end = Math.sign(v[0].score - v[1].score) || 2;
       }
       return u;
+    }
+    if (m >= 300) {
+      const d = s.d.slice(), code = m - 300;
+      const i = Math.floor(code / 225), j = Math.floor(code / 15) % 15, k = code % 15;
+      [d[i], d[j], d[k]] = [d[j], d[k], d[i]];
+      return { ...s, d };
     }
     if (m >= 60) {
       let d = s.d.slice(),
@@ -156,6 +175,7 @@ const rules = (() => {
     quality,
     start,
     moves,
+    cycleCode,
     apply,
     choices,
     stats,

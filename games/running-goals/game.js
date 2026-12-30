@@ -182,7 +182,7 @@
           ? (tour ? t('cup') + ' · ' + t('rules') + '\n\n' : '') +
             t('guide') +
             '\n\n' +
-            t('detail') +
+            t('detail') + '\n\n' + t('curveHelp') +
             (game.advice ? '\n\n' + t('advice') : '')
           : t('title') + '　' + el('levels').textContent;
       if (kind === 'help' && !pair) BooplandResult.goal(box, game.threeStars());
@@ -379,7 +379,7 @@
     }
     if (dialog || e.target.closest?.('a')) return;
     if (
-      !['Space', 'KeyA', 'KeyD', 'KeyL', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter'].includes(
+      !['Space', 'KeyA', 'KeyD', 'KeyL', 'KeyS', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter'].includes(
         e.code,
       )
     )
@@ -835,6 +835,7 @@
         score: 0,
         stop: 0,
         moved: 0,
+        cut: 0,
       })),
       rocks = tour
         ? [
@@ -910,13 +911,19 @@
       p.ty = p.i ? clamp(y, 83, 206) : clamp(y, 324, 447);
     }
     function point(x, y, id) {
-      for (let p of teams) if (id === p.hand) control(p, x, y + p.grab);
+      for (let p of teams) if (id === p.hand) {
+        control(p, x, y + p.grab);
+        const dx = x - p.startX, advance = (y - p.startY) * (p.i ? 1 : -1);
+        p.cut = advance >= 32 && Math.abs(dx) >= 27 ? Math.sign(dx) : 0;
+      }
     }
     function down(x, y, id) {
       let p = teams[y > 265 ? 0 : 1];
       if (p.hand !== null || (p.i && !duo)) return;
       let diff = (y - p.y) * (p.i ? -1 : 1);
       p.grab = diff > 8 && diff < 71 && Math.abs(p.x - x) < 75 ? p.y - y : 0;
+      p.startX = x;
+      p.startY = y;
       p.hand = id;
       p.armed = true;
       point(x, y, id);
@@ -926,6 +933,7 @@
       for (let p of teams)
         if (id === p.hand) {
           p.hand = null;
+          p.cut = 0;
           p.closed = false;
           p.tx = p.x;
           p.ty = p.y;
@@ -955,6 +963,7 @@
         const left = held.has(p.i ? 'KeyA' : 'ArrowLeft'),
           right = held.has(p.i ? 'KeyD' : 'ArrowRight');
         let dx = +right - +left;
+        if (p.hand === null) p.cut = held.has(p.i ? 'KeyS' : 'ArrowUp') ? dx : 0;
         if (left || right) p.armed = true;
         p.closed = !p.armed || p.hand !== null || left || right;
         if (dx) control(p, p.x + dx * dt * 340, p.y);
@@ -971,6 +980,18 @@
       p.x += dx * t;
       p.y += dy * t;
     }
+    // Integrate a short arc at constant speed. The angle is measured
+    // relative to the defending goal, so either half can curve to screen right.
+    function curveStep(b, dt) {
+      if (!b.spin) return;
+      const end = Math.max(0, b.spin.time - dt);
+      const a = b.spin.side * 0.85 * (b.spin.time ** 2 - end ** 2);
+      const c = Math.cos(a), s = Math.sin(a), vx = b.vx;
+      b.vx = c * vx - s * b.vy;
+      b.vy = s * vx + c * b.vy;
+      if (end) b.spin.time = end;
+      else b.spin = null;
+    }
     function rebound(p) {
       let b = ball,
         speed = Math.min(398, Math.hypot(b.vx, b.vy) * 1.061 + 6);
@@ -978,6 +999,8 @@
       b.vx = Math.sin(a) * speed;
       b.vy = Math.cos(a) * speed * (p.i ? 1 : -1);
       b.y = p.y + (p.i ? 24 : -24);
+      if (p.cut) b.spin = { side: p.cut * (p.i ? -1 : 1), time: 0.62 };
+      else if (b.spin) b.spin = null;
       lastHit = p.i;
       banked = false;
       if (!p.i && p.armed) blocks++;
@@ -997,6 +1020,7 @@
       b.y = y + r * dy;
       let s = b.vx * dx + b.vy * dy;
       if (s >= 0) return;
+      if (b.spin) b.spin = null;
       if (rail) banked = true;
       b.vx -= 2 * s * dx;
       b.vy -= 2 * s * dy;
@@ -1016,11 +1040,13 @@
         return;
       }
       goalTime += dt;
+      curveStep(b, dt);
       let prev = b.y;
       b.x += dt * b.vx;
       b.y += dt * b.vy;
       b.a += (dt * (b.vx + b.vy * 0.63)) / 15;
       if (b.x < 31 || b.x > 429) {
+        if (b.spin) b.spin = null;
         b.x = clamp(b.x, 31, 429);
         b.vx = -b.vx;
         banked = true;
@@ -1034,6 +1060,7 @@
             b.y -= j * d * 0.5;
             if (v > 0) {
               banked = true;
+              if (b.spin) b.spin = null;
               b.vx -= i * v;
               b.vy -= j * v;
               if (Math.abs(b.vy) < 84) b.vy = -j * 84;
@@ -1042,6 +1069,7 @@
           }
         }
       if (b.y < 31 || b.y > 499) {
+        if (b.spin) b.spin = null;
         b.y = clamp(b.y, 31, 499);
         b.vy = -b.vy;
         banked = true;
@@ -1091,7 +1119,7 @@
         let eta = (p.y - ball.y) / ball.vy,
           forecast = ball.x + ball.vx * eta;
         if (
-          wait <= 0 &&
+          wait <= 0 && !ball.spin &&
           eta > 0 &&
           eta < 0.39 &&
           (p.i ? -1 : 1) * ball.vy > 0 &&
@@ -1107,6 +1135,13 @@
         }
         if (p.hand !== null) dash(() => line(p.x, p.y, p.tx, p.ty, cc, 1.8));
         sneakerGoal(p.x, p.y, p.i, p.closed, p.moved ? Math.sin(now * 21) : 0);
+        if (p.cut) {
+          const angle = p.i ? Math.PI : 0;
+          group(p.x, p.y, () => {
+            path('M0 -28 Q3 -65 43 -73 M32 -82 L45 -73 L36 -60', null, cream, 8);
+            path('M0 -28 Q3 -65 43 -73 M32 -82 L45 -73 L36 -60', null, cc, 4);
+          }, 0.92, angle, p.i ? p.cut > 0 : p.cut < 0);
+        }
       }
       for (let r of rocks) {
         oval(r.x, r.y, 22, 22, blue);
@@ -1114,7 +1149,12 @@
         jewel(r.x, r.y, 12);
       }
       const b = ball;
-      if (wait > 0 || lv < 3) {
+      if (b.spin) {
+        for (let j = 1; j <= 4; j++) {
+          const a = Math.atan2(b.vy, b.vx) - b.spin.side * j * 0.043;
+          dot(b.x - Math.cos(a) * (16 + j * 7), b.y - Math.sin(a) * (16 + j * 7), 5 - j * 0.7, pine);
+        }
+      } else if (wait > 0 || lv < 3) {
         let a = Math.atan2(b.vy, b.vx);
         arrow(b.x + Math.cos(a) * 46, b.y + Math.sin(a) * 46, a, green, 1);
       }
@@ -1125,10 +1165,12 @@
         (duo ? '2' : 'CPU') + '   ·   ' + tally(teams[1].score, 3),
         bankFlash
           ? 'bankShot'
+          : ball.spin ? 'curve'
           : flashes
             ? notice
             : duo
               ? 'duotip'
+              : rebounds === 1 && ball.vy < 0 ? 'angleHint'
               : teams[0].closed && teams[0].armed
                 ? 'open'
                 : tour

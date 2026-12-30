@@ -217,7 +217,9 @@
     for (const u of s.units) if(u.birth<=s.time&&u.hp>0) damage(s,u,3,emit);
     return true;
   }
-  function step(s,emit) {
+  // A hand can lift either strand while a cutter passes. The missed
+  // crossing is consumed, so dropping the strand never deals a late hit.
+  function step(s,emit,lifted=0) {
     if(s.phase!=='fight') return;
     const l=levels[s.id];
     s.time+=dt;
@@ -233,7 +235,7 @@
         for(const d of l.table[u.lane][i][s.posts[i]]) if(before<d && d<=u.d) hits.push({d,i});
       }
       for(const {i} of hits.sort((a,b)=>a.d-b.d)){
-        if(s.down[i]>0||u.hp<=0) continue;
+        if((lifted & (1<<i))||s.down[i]>0||u.hp<=0) continue;
         const type=s.silk[i];
         const n=[2,1,4][type]+s.plus[i]+(u.wet>0?3:0);
         u.wet=type===1?2.6:0;

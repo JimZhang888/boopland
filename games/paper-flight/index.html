@@ -9,7 +9,7 @@
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css?v=a2fff8b30851">
+  <link rel="stylesheet" href="style.css?v=97810f0699f6">
   <main class="game-shell">
     <header class="topbar">
       <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
@@ -75,6 +75,7 @@
                 <p><span aria-hidden="true">↔</span><span data-i18n="paperFlight.move">鼠标移动 / 手指拖动 / 方向键或 WASD</span></p>
                 <p><span aria-hidden="true">✧</span><span data-i18n="paperFlight.fire">自动射击 · 躲开敌机与弹幕</span></p>
                 <p><span aria-hidden="true">▱</span><span data-i18n="paperFlight.eraseHelp">橡皮擦清屏 · 按空格或点按钮 · 每局 2 次</span></p>
+            <p data-i18n="paperFlight.foldGuide"></p>
             <p data-i18n="paperFlight.pickups"></p>
             <p data-i18n="paperFlight.gateGuide"></p>
             <p data-i18n="paperFlight.windGuide"></p>
@@ -84,6 +85,7 @@
         <footer class="controls">
           <button id="sound" class="icon-button" aria-pressed="false" data-i18n-label="paperFlight.soundOn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4ZM17 9l5 6m0-6-5 6"/></svg></button>
           <div class="mission"><b id="objective"></b><span id="detail"></span></div>
+          <button id="fold" class="icon-button" aria-pressed="false" hidden disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 20l10-5 10 5Z M12 2v13M8 17l4-15 4 15" fill="none" stroke="currentColor" stroke-linejoin="round"/></svg></button>
           <button id="erase" class="erase-button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 14 9-10 9 8-8 9H9Zm4-5 9 8M9 21h13"/></svg><span data-i18n="paperFlight.eraser">橡皮擦</span><b id="erasers">2</b></button>
         </footer>
       </div>
@@ -97,9 +99,9 @@
     <p class="page-foot" data-i18n="paperFlight.footnote">小小的飞机，也有大大的天空。</p>
   </main>
   <script src="../../i18n.js?v=e0f0a0ef4720"></script>
-  <script src="translations.js?v=d1c6823035c1"></script>
-  <script src="engine.js?v=fold3"></script>
+  <script src="translations.js?v=dc71fe95ba25"></script>
+  <script src="engine.js?v=13534abb2215"></script>
   <script src="./notes.js"></script>
-  <script src="game.js?v=759ecf708bdd"></script>
+  <script src="game.js?v=e4ad0ea1e44e"></script>
 </body>
 </html>

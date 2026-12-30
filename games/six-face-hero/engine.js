@@ -42,6 +42,7 @@ const Six = (() => {
   }
   function begin(s,bonus=0) {
     s.held = [false,false,false];
+    s.flipped = false;
     s.used = 0;
     s.rolls = (intent(s).kind===6?1:2)+bonus;
     roll(s);
@@ -68,6 +69,20 @@ const Six = (() => {
     s.used++;
     s.rolls--;
     roll(s);
+    return true;
+  }
+  // A deterministic reroll. Opposite slots always sum to five (zero-based),
+  // so the forge changes both the current face and what its partner can become.
+  function previewFlip(s,k) {
+    if(s.phase!=='battle'||s.flipped||s.rolls<=0||!Number.isInteger(k)||k<0||k>2)return null;
+    const dice=s.dice.slice(),held=s.held.slice();
+    dice[k]=5-dice[k];held[k]=true;
+    return {...s,dice,held,rolls:s.rolls-1,used:s.used+1,flipped:true};
+  }
+  function flip(s,k) {
+    const result=previewFlip(s,k);
+    if(!result)return false;
+    Object.assign(s,result);
     return true;
   }
   function forecast(s) {
@@ -194,11 +209,12 @@ const Six = (() => {
     if(!Number.isSafeInteger(s.bias)||s.bias<0||s.bias>5||s.turn<1||s.stage<1)return false;
     if(['face','relic'].includes(s.phase)&&(!Number.isSafeInteger(s.rest)||!validLog(s.last)))return false;
     if(s.phase==='battle'&&(!s.hp||!s.enemy))return false;
+    if(s.flipped!==undefined&&(typeof s.flipped!=='boolean'||(s.flipped&&!s.used)))return false;
     return s.max===40&&s.hp<=40&&s.stage>=1&&s.turn>=1&&s.foe<9&&s.rolls+s.used<=3&&
       ids(s.deck,66)&&s.deck.length===6&&ids(s.bag,66)&&ids(s.relics,36)&&ids(s.dice,6)&&s.dice.length===3&&ids(s.path,9)&&
       ids(s.loot,s.phase==='relic'?36:66)&&Array.isArray(s.held)&&s.held.length===3&&Array.isArray(s.log)&&
       s.log.every(validLog)&&(!s.last||validLog(s.last));
   }
-  return {create,hold,reroll,forecast,play,route,next,take,swap,range,form,family,intent,bars,valid};
+  return {create,hold,reroll,previewFlip,flip,forecast,play,route,next,take,swap,range,form,family,intent,bars,valid};
 })();
 if(typeof module==='object')module.exports=Six;

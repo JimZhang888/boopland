@@ -68,6 +68,7 @@
     reset(level = -1, frame = 0) {
       this.mission = missions[level] || null;
       this.frame = frames[frame] ? frame : 0;
+      this.folded = false;
       this.gates = this.charge = this.used = this.damage = this.drafts = this.chain = this.draft = 0;
       this.index = -1; this.fields = []; this.schedule = []; this.ribbon = null; this.wind = 0; this.cause = '';
       this.mode = 'playing'; this.combo = 0; this.comboTime = 0; this.score = 0; this.kills = 0; this.time = 0; this.wave = 1; this.erasers = 2;
@@ -85,9 +86,16 @@
       this.width = width; this.height = height;
       this.player.x = clamp(this.player.x, 24, width - 24); this.player.y = clamp(this.player.y, 32, height - 28);
     }
+    fold() {
+      if (this.mode !== 'playing') return false;
+      this.folded = !this.folded;
+      this.player.r = frames[this.frame].r * (this.folded ? .58 : 1);
+      return true;
+    }
+    get speed() { return frames[this.frame].speed * (this.folded ? .53 : 1); }
     moveTo(x, y, dt) {
       const p = this.player, dx = x - p.x, dy = y - p.y, distance = Math.hypot(dx, dy);
-      const step = Math.min(this.windAt(p.y) ? distance * Math.min(1,dt*15) : distance, frames[this.frame].speed * 1.8125 * dt);
+      const step = Math.min(this.windAt(p.y) ? distance * Math.min(1,dt*15) : distance, this.speed * 1.8125 * dt);
       if (distance) { p.x += dx / distance * step; p.y += dy / distance * step; }
     }
     get progress() { return this[this.mission?.goal || 'score']; }
@@ -264,14 +272,14 @@
       }
       const previousX = p.x;
       if (input.target) this.moveTo(input.target.x, input.target.y, dt);
-      else { const length = Math.hypot(input.x || 0, input.y || 0) || 1; p.x += (input.x || 0) / length * frame.speed * dt; p.y += (input.y || 0) / length * frame.speed * dt; }
-      p.x += wind * frame.drag * dt;
+      else { const length = Math.hypot(input.x || 0, input.y || 0) || 1; p.x += (input.x || 0) / length * this.speed * dt; p.y += (input.y || 0) / length * this.speed * dt; }
+      p.x += wind * frame.drag * (this.folded ? .38 : 1) * dt;
       p.tilt = clamp((p.x-previousX)/dt * .00056,-.23,.23);
       p.x = clamp(p.x, 24, this.width - 24); p.y = clamp(p.y, 32, this.height - 28);
       this.crossRibbon();
       if (this.mode !== 'playing') return;
-      this.fireClock -= dt;
-      if (this.fireClock <= 0) {
+      if (!this.folded) this.fireClock -= dt;
+      if (!this.folded && this.fireClock <= 0) {
         this.fireClock += (p.power > 0 ? .14 : .19) * [1,1.27,1.45][this.frame];
         const offsets = p.power > 0 ? [-.16, 0, .16] : this.frame === 2 ? [-.22,0,.22] : [0];
         for (const angle of offsets) this.bullets.push({ x: p.x, y: p.y - 25, vx: Math.sin(angle) * 470, vy: -Math.cos(angle) * 470, r: 4, pierce:this.frame === 1 });

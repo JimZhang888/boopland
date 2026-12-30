@@ -657,3 +657,11 @@ button#daily { background:#f9df99 url("../../assets/game-grain.svg"); color:#6f4
 .level-advice {font-size:13px;color:var(--muted);margin:0 0 8px}
 #levels-dialog .dialog-heading {position:sticky;top:0;z-index:1;background:var(--paper) url("../../assets/game-grain.svg");box-shadow:0 -28px var(--paper)}
 :root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }
+
+.cell:is(.orbit-cw,.orbit-ccw)::before {
+  content:"↻"; position:absolute; inset:auto auto 3% 3%; width:49%; height:49%;
+  display:grid; place-items:center; border-radius:50%; background:#205972; color:#fffae8;
+  font:700 clamp(11px,calc(var(--board-size) / var(--cols) * .4),36px)/1 system-ui,sans-serif;
+  box-shadow:0 0 0 1px #fff9df; pointer-events:none;
+}
+.cell.orbit-ccw::before { content:"↺"; background:#824227; }

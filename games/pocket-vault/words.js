@@ -1,5 +1,8 @@
 BooplandI18n.register('pocket-vault', {
   'zh-CN': {
+    eraseRoute: "擦掉归路",
+    route: "画归路",
+    routeRule: "从家往宝箱逐格点，点旧格回退。× 是断路。带宝箱时按 ↶ 1 沿线走一步。",
     title: '背包里有座地下城',
     goal: '用剑和盾铺一条寻宝路。药瓶桥只能过一次，别把回家的路喝掉了。',
     help: '玩法',
@@ -45,6 +48,9 @@ BooplandI18n.register('pocket-vault', {
     trigger: '钥匙触发机关，注意返程路口！',
   },
   en: {
+    eraseRoute: "Clear path",
+    route: "Trail",
+    routeRule: "Tap from home toward the chest. Tap back to trim. × marks a gap. With loot, ↶ 1 walks one step back.",
     title: 'Dungeon in a Backpack',
     goal: 'Make a path of swords and shields. A potion bridge lasts one crossing. Leave a way home with the treasure.',
     help: 'How to play',
@@ -90,6 +96,9 @@ BooplandI18n.register('pocket-vault', {
     trigger: 'Key turned a tile. Check the return path!',
   },
   ja: {
+    eraseRoute: "経路を消す",
+    route: "帰り道",
+    routeRule: "家から宝箱まで順にタップ。前のマスで短縮。×は切れ目。宝箱を持ち↶ 1で一歩戻る。",
     title: 'リュックの中の迷宮',
     goal: '剣と盾を並べて宝を取ろう。薬の橋は一度だけ。帰り道を残してね。',
     help: '遊び方',
@@ -135,6 +144,9 @@ BooplandI18n.register('pocket-vault', {
     trigger: '鍵で回転。帰り道を確認！',
   },
   ko: {
+    eraseRoute: "경로 지우기",
+    route: "귀로",
+    routeRule: "집에서 상자까지 한 칸씩 탭해요. 이전 칸으로 줄여요. ×는 끊긴 길, 상자를 얻으면 ↶ 1로 한 걸음 돌아가요.",
     title: '배낭 속 던전',
     goal: '검과 방패로 보물길을 놓아요. 물약 다리는 한 번뿐이니 돌아올 길도 남겨요.',
     help: '게임 방법',
@@ -180,6 +192,9 @@ BooplandI18n.register('pocket-vault', {
     trigger: '열쇠로 회전했어요. 돌아올 길을 확인해요!',
   },
   fr: {
+    eraseRoute: "Effacer le tracé",
+    route: "Retour",
+    routeRule: "Trace depuis la maison. Retouche pour raccourcir. × indique une coupure. Avec le coffre, ↶ 1 fait un pas retour.",
     title: 'Donjon de poche',
     goal: 'Fais un chemin d’épées et de boucliers. La potion ne sert de pont qu’une fois. Prévois le retour.',
     help: 'Comment jouer',
@@ -226,6 +241,9 @@ BooplandI18n.register('pocket-vault', {
     trigger: 'Clé activée. Vérifie le retour !',
   },
   de: {
+    eraseRoute: "Weg löschen",
+    route: "Rückweg",
+    routeRule: "Tippe vom Haus zur Truhe. Zurücktippen kürzt. × zeigt Lücken. Mit Beute geht ↶ 1 einen Schritt zurück.",
     title: 'Das Rucksackverlies',
     goal: 'Baue einen Weg aus Schwertern und Schilden. Der Trank trägt nur einmal. Plane auch den Rückweg.',
     help: 'Spielregeln',
@@ -271,6 +289,9 @@ BooplandI18n.register('pocket-vault', {
     trigger: 'Schlüssel gedreht. Rückweg prüfen!',
   },
   es: {
+    eraseRoute: "Borrar ruta",
+    route: "Ruta",
+    routeRule: "Traza desde casa. Toca atrás para acortar. × marca un corte. Con el cofre, ↶ 1 vuelve un paso.",
     title: 'Mazmorra de mochila',
     goal: 'Traza un camino con espadas y escudos. La poción solo sirve de puente una vez. Prevé la vuelta.',
     help: 'Cómo jugar',
@@ -317,6 +338,9 @@ BooplandI18n.register('pocket-vault', {
     trigger: '¡Giro activado! Revisa la vuelta.',
   },
   'pt-BR': {
+    eraseRoute: "Apagar rota",
+    route: "Trilha",
+    routeRule: "Marque da casa ao baú. Volte para encurtar. × indica falha. Com o baú, ↶ 1 volta um passo.",
     title: 'Masmorra na mochila',
     goal: 'Monte um caminho com espadas e escudos. A ponte de poção só dura uma travessia. Planeje a volta.',
     help: 'Como jogar',
@@ -363,6 +387,9 @@ BooplandI18n.register('pocket-vault', {
     trigger: 'Giro ativado. Confira a volta!',
   },
   "vi": {
+    eraseRoute: "Xóa đường",
+    route: "Đường về",
+    routeRule: "Chạm từ nhà tới rương. Chạm ô trước để rút ngắn. × báo đứt đường. Có rương, nhấn ↶ 1 để về một bước.",
     "title": "Hầm ngục trong ba lô",
     "goal": "Dùng kiếm và khiên nối đường đến kho báu. Cầu bình thuốc chỉ qua được một lần. Nhớ chừa đường về!",
     "help": "Cách chơi",
@@ -408,6 +435,9 @@ BooplandI18n.register('pocket-vault', {
     "trigger": "Chìa khóa đã xoay ô. Xem lại đường về!"
   },
   "tr": {
+    eraseRoute: "Yolu sil",
+    route: "Dönüş",
+    routeRule: "Evden sandığa dokunarak çiz. Önceki kareyle kısalt. × kopuk yol. Sandıkla ↶ 1 bir adım döner.",
     "title": "Sırt çantasındaki zindan",
     "goal": "Kılıç ve kalkanlarla hazineye yol aç. İksir köprüsünden sadece bir kez geçebilirsin. Eve dönüş yolunu açık bırak!",
     "help": "Nasıl oynanır",
@@ -453,6 +483,9 @@ BooplandI18n.register('pocket-vault', {
     "trigger": "Anahtar bir taşı döndürdü. Dönüş yolunu kontrol et!"
   },
   "id": {
+    eraseRoute: "Hapus jalur",
+    route: "Rute",
+    routeRule: "Ketuk dari rumah ke peti. Ketuk kembali untuk memotong. × artinya putus. Dengan peti, ↶ 1 mundur selangkah.",
     "title": "Labirin dalam Ransel",
     "goal": "Susun pedang dan perisai jadi jalan menuju harta. Jembatan ramuan hanya bisa dilalui sekali. Sisakan jalan pulang!",
     "help": "Cara bermain",
@@ -498,6 +531,9 @@ BooplandI18n.register('pocket-vault', {
     "trigger": "Kunci memutar petak. Cek lagi jalan pulang!"
   },
   "zh-TW": {
+    eraseRoute: "擦掉歸路",
+    route: "畫歸路",
+    routeRule: "從家往寶箱逐格點，點舊格回退。× 是斷路。帶寶箱時按 ↶ 1 沿線走一步。",
     "title": "揹包裡有座地下城",
     "goal": "用劍和盾鋪一條尋寶路。藥瓶橋只能過一次，別把回家的路喝掉了。",
     "help": "玩法",
@@ -543,6 +579,9 @@ BooplandI18n.register('pocket-vault', {
     "trigger": "鑰匙觸發機關，注意返程路口！"
   },
   "ru": {
+    eraseRoute: "Стереть путь",
+    route: "Путь",
+    routeRule: "Наметьте путь от дома к сундуку. Нажмите раньше, чтобы сократить. × — обрыв. С сундуком ↶ 1 идёт назад на шаг.",
     "title": "Подземелье в рюкзаке",
     "goal": "Проложите путь к кладу из мечей и щитов. Мост из зелий выдержит один переход. Оставьте путь домой!",
     "help": "Как играть",
@@ -588,6 +627,9 @@ BooplandI18n.register('pocket-vault', {
     "trigger": "Ключ повернул плитку. Проверьте обратный путь!"
   },
   "it": {
+    eraseRoute: "Cancella traccia",
+    route: "Ritorno",
+    routeRule: "Tocca da casa al forziere. Torna a una casella per accorciare. × indica un taglio. Col bottino, ↶ 1 torna di un passo.",
     "title": "Un dungeon nello zaino",
     "goal": "Crea un sentiero di spade e scudi fino al tesoro. Sul ponte di pozioni puoi passare una volta sola. Lascia una via di ritorno!",
     "help": "Come si gioca",

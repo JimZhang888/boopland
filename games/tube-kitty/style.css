@@ -175,3 +175,7 @@ h2{font:700 clamp(22px,2.2vw,30px)/1.2 var(--hand)}
 }
 :root:is(:lang(ru), :lang(tr), :lang(fr), :lang(es), :lang(pt-BR)){--hand:Georgia,serif}
 :root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }
+
+.turn.nudge{background:#dcf4df;border-color:#20685e;color:#20685e;box-shadow:0 3px #537f6a}
+.turn.nudge.risk{background:#ffded1;border-color:#a53923;color:#933828;box-shadow:0 3px #a25440}
+.turn.nudge.risk::after{content:'×';font-size:1.1em}

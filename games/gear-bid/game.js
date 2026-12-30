@@ -114,6 +114,12 @@
   }
   const draw = (s, { tool, selected, fx, vs, focus }) => {
     if (fx) s = fx.state;
+    const draft = selected?.reply && rules.quoteTrial(s, (selected.side || 0) * 10 + selected.price,
+      selected.reply, selected.counter);
+    if (draft) {
+      s = { ...draft.account, price: -1, turn: s.turn };
+      selected = { price: draft.price };
+    }
     const speed = s.turn,
       first = s.price < 0,
       sel = selected || {},
@@ -216,7 +222,7 @@
     }
     let fy = y + (first ? 5 : 70);
     if ((first || side) && !last) {
-      art += pageNote(T('quote'), 200, fy - 5);
+      art += pageNote(T(draft ? 'counterBid' : 'quote'), 200, fy - 5);
       art += loop(cap || 1, (i) => {
         const m = cap ? i + 1 : 0,
           hot = sel.price === m || (!cap && !last),
@@ -238,16 +244,31 @@
     if (sel.price != null && !last) {
       const response = { ...v, price: sel.price, turn: 1 - s.turn };
       art += loop(2, (j) => {
-        const tail = forecast(response, j + 1),
+        const tail = draft ? draft.results[1 - j] : forecast(response, j + 1),
           a = rules.net(tail) * (s.turn ? -1 : 1);
-        return g(
+        const label = T(j ? 'buy' : 'sell');
+        const line = g(
           101 + j * 197,
           fy + 88,
           soft(-92, -20, 184, 38, a >= 0 ? '#e7efd5' : '#ffe4ce', L) +
-            pen(-28, 5, T(j ? 'buy' : 'sell'), 16) +
-            pen(49, 6, plus(a), 18, a >= 0 ? J : R),
+            pen(-32, 5, label, 16) +
+            pen(42, 6, plus(a), 18, a >= 0 ? J : R) +
+            (draft ? (tail.built ? Ink.tick : Ink.cross)(73, 0, 0.63) : pen(74, 6, '›', 21, J)),
         );
+        return draft ? line : choice('q' + (j + 1), line, label + ' ' + plus(a));
       });
+    }
+    if (draft) {
+      const amount = rules.net(s) * (speed ? -1 : 1);
+      const marker = s.built ? Ink.tick : Ink.cross;
+      art += marker(177 + s.buyer * 204, 21, 0.78);
+      if (last) art += pageNote(T('result') + '  ' + plus(amount), 200, fy + 42);
+      return {
+        art, h: Math.max(337, y + 152),
+        count: '↳ ' + T(speed ? 'red' : 'green') + ' · ' + plus(amount),
+        note: last ? T('balance') : T('counterRule'),
+        buttons: tool('returnBid', '↶ ' + T('returnBid'), 'strong'),
+      };
     }
     let ready = (first || side) && (last || !cap || sel.price != null);
     buttons =
@@ -262,7 +283,7 @@
           : last
             ? T('finish')
             : T('nextAsk');
-    if (sel.price != null && !last) note = T('balance');
+    if (sel.price != null && !last) note = T('probe');
     return {
       art,
       h: Math.max(337, y + 182),
@@ -277,6 +298,9 @@
     duo: true,
     select(s, m, u) {
       if (m === 'clear') return { selected: null };
+      if (m === 'returnBid') return { selected: { side: u.side, price: u.price } };
+      if (m[0] === 'q') return { selected: { ...u, reply: +m[1] } };
+      if (u?.reply) return { selected: m[0] === 'p' ? { ...u, counter: +m[1] } : u };
       if (m[0] === 's') return { selected: { side: +m[1] } };
       if (m[0] === 'p') return { selected: { ...u, price: +m[1] } };
       if (m === 'ok') {

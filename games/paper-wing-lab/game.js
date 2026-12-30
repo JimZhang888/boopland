@@ -55,18 +55,27 @@
   if (window.BooplandFeed) data.id = window.BooplandFeed.pick(data.scores.length);
   const free=()=>data.id>=24;
   const mission=id=>id<24?Flight.mission(id):{...Flight.mission((id-24)*4),mode:'free',goal:0};
-  const forecast=design=>Flight.fly(design,design.speed,design.angle,m.env);
+  const forecast=(design,brake)=>Flight.fly(design,design.speed,design.angle,m.env,brake);
+  function project(brake){
+    const baseline=run;
+    run=forecast(d,brake);
+    if(brake!==undefined){run.brake=brake;run.baseline=baseline}
+    mark=free()?{stars:0,hits:[]}:Flight.judge(m,run);
+  }
+  function deploy(){
+    if(phase!=='flying'||run.baseline||dialog.open)return;
+    project(elapsed);render()
+  }
   function reset(){
     cancelAnimationFrame(raf);
     phase='ready';elapsed=0;drag=null;
     m=mission(data.id);
-    run=forecast(d);
-    mark=free()?{stars:0,hits:[]}:Flight.judge(m,run);
+    project();
     data.design=d;save();render();
   }
   function compare(){
     const model=ghost===-1?last:data.slots[ghost];
-    ref=model?forecast(model):null
+    ref=model?forecast(model,ghost===-1?model.brake:undefined):null
   }
   function updateRanges(){
     for(const [k,[min,max,,unit]] of Object.entries(settings)){
@@ -114,7 +123,9 @@
     $('edit').disabled=flying();
     $('log').disabled=flying();
     $('task').disabled=flying();
-    $('hint').disabled=flying();
+    $('brake').hidden=!flying();$('hint').hidden=flying();
+    $('brake').disabled=phase!=='flying'||!!run.baseline;
+    text('brake',run.baseline?'✓ '+fmt(run.brake)+' s':t('brake')+' · B');
     text('tip',feedback());$('tip').classList.toggle('win',phase==='done'&&!!mark.stars);
     updateRanges();WingArt.sample($('mini'),d);draw()
   }
@@ -123,7 +134,7 @@
     if(prev)elapsed=Math.min(run.time,elapsed+Math.min(.08,(stamp-prev)/1000)*1.65);
     prev=stamp;
     if(elapsed>=run.time){
-      phase='done';last={...d};
+      phase='done';last={...d,brake:run.brake};
       if(!free())data.scores[data.id]=Math.max(mark.stars,data.scores[data.id]);
       data.records[m.field]=Math.max(data.records[m.field],run.x);
       save();render()
@@ -133,7 +144,7 @@
     if(dialog.open||drag)return;
     if(phase==='flying'){cancelAnimationFrame(raf);phase='paused';render();return}
     if(phase!=='paused'){
-      elapsed=0;
+      elapsed=0;project();
       compare();
       if(ghost===-1&&last&&JSON.stringify(last)===JSON.stringify(d))ref=null;
       data.design=d;save();
@@ -198,9 +209,9 @@
       }
       html='<p>'+['distance','time','rings','land'].map(t).join(' · ')+' · ∞ '+t('free')+'</p>'+html;
     }else if(sheet==='help'){
-      html='<p>'+t('manual')+'</p>'+threshold()+'<h3>'+t('fold')+'</h3><p>'+t('guide')+'</p><h3>'+t('hangar')+'</h3><p>'+t('memory')+'</p>'
+      html='<p>'+t('manual')+'</p><p>'+t('brakeTip')+'</p>'+threshold()+'<h3>'+t('fold')+'</h3><p>'+t('guide')+'</p><h3>'+t('hangar')+'</h3><p>'+t('memory')+'</p>'
     }else if(sheet==='hint'){
-      html=threshold()+'<p>'+t('guide')+'</p>';
+      html=threshold()+'<p>'+t('brakeTip')+'</p><p>'+t('guide')+'</p>';
       if(!free()){
         const [[paper,wing,tail,fold,clip],speed,angle]=examples[data.id];
         html+='<details><summary>'+t('example')+'</summary><p>'+describe({paper,wing,tail,fold,clip,speed,angle})+'</p></details>'
@@ -278,6 +289,7 @@
   dialog.oncancel=e=>{e.preventDefault();close()};
   $('task').onclick=()=>open('tasks');
   $('help').onclick=()=>open('help');
+  $('brake').onclick=deploy;
   $('hint').onclick=()=>open('hint');
   $('log').onclick=()=>{if(!flying())open('hangar')};
   $('edit').onclick=()=>open('fold');
@@ -299,7 +311,8 @@
   }
   captureSwipe(board);
   board.onpointerdown=e=>{
-    if(flying()||e.button!==0||!e.isPrimary||drag)return;
+    if(e.button!==0||!e.isPrimary||drag)return;
+    if(flying()){deploy();return}
     drag={id:e.pointerId,x:e.offsetX,y:e.offsetY,before:{...d},phase,elapsed};
     board.setPointerCapture(e.pointerId)
   };
@@ -330,7 +343,9 @@
   window.addEventListener('blur',suspend);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});
   document.addEventListener('keydown',e=>{
-    if(dialog.open||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('button,input,a'))return;
+    if(dialog.open||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.code==='KeyB'&&phase==='flying'){e.preventDefault();deploy();return}
+    if(e.target.closest('button,input,a'))return;
     if(e.code==='Space'){e.preventDefault();launch()}
   });
   window.addEventListener('boopland:languagechange',()=>{labels();render();if(sheet)displaySheet()});

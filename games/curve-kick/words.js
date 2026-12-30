@@ -2,6 +2,8 @@
   'use strict';
   const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
   const strings={
+    patrol:"移动人墙|Roaming wall|動く壁|이동 벽|Mur mobile|Laufende Mauer|Barrera móvil|Barreira móvel|Rào di động|Hareketli baraj|Pagar bergerak|移動人牆|Подвижная стенка|Barriera mobile",
+    waitGap:"看准人墙移开的时机松手|Release as the wall moves aside|壁が動く瞬間に指を離そう|벽이 비킬 때 놓으세요|Lâche quand le mur s’écarte|Loslassen, wenn die Mauer weicht|Suelta al apartarse la barrera|Solte quando a barreira se afastar|Thả khi hàng rào dịch sang bên|Baraj çekilince bırak|Lepas saat pagar bergeser|看準人牆移開的時機鬆手|Отпусти, когда стенка отойдёт|Rilascia quando la barriera si sposta",
     total:'本场 {n} 分|Total {n} pts|合計 {n}点|총 {n}점|Total {n} pts|Gesamt {n} Pkt.|Total {n} pts|Total {n} pts|Trận này: {n} điểm|Bu maç: {n} puan|Skor laga: {n}|本場 {n} 分|Счёт в матче: {n}|Punti in partita: {n}',
     withdraw:'松手取消，或重新向上划|Release to cancel or swipe up again|離して取消、もう一度上へ滑らせて狙い直す|놓으면 취소, 다시 위로 밀면 조준|Relâchez pour annuler ou glissez à nouveau|Loslassen zum Abbrechen oder neu zielen|Suelta para cancelar o vuelve a deslizar|Solte para cancelar ou deslize de novo|Thả để hủy hoặc vuốt lên lần nữa.|İptal etmek için bırak veya tekrar yukarı kaydır.|Lepaskan untuk batal atau usap ke atas lagi.|鬆手取消，或重新向上劃|Отпусти для отмены или снова проведи вверх.|Rilascia per annullare o scorri di nuovo verso l’alto.',
     boost:'大力|Boost|強打|강슛|Boost|Power|Potencia|Força|Sút mạnh|Sert şut|Bertenaga|大力|Усилить|Potenzia',

@@ -15,9 +15,10 @@ const Roof = (() => {
     return geometry.get(n);
   }
 
-  function make(n, a, b, holes = []) {
+  function make(n, a, b, holes = [], doubled = []) {
     const tiles = new Uint8Array(n*n).fill(1);
     for (const i of holes) tiles[i] = 0;
+    for (const i of doubled) if (tiles[i]) tiles[i] = 2;
     return { ...grid(n), tiles, cats:[a,b], turn:0, count:n*n-holes.length };
   }
 
@@ -51,7 +52,7 @@ const Roof = (() => {
   // Only called with a legal destination. Keep earlier boards immutable for replay.
   function play(s, to) {
     const next = {...s, turn:1-s.turn, tiles:s.tiles.slice(), cats:s.cats.slice()};
-    for (const i of path(s,to)) { next.tiles[i] = 0; next.count--; }
+    for (const i of path(s,to)) if (--next.tiles[i] === 0) next.count--;
     next.cats[s.turn] = to;
     return next;
   }
@@ -64,7 +65,7 @@ const Roof = (() => {
       const before=moves(s,k), after=moves(next,k);
       return {before,after,lost:before.filter(i=>!after.includes(i))};
     });
-    return {next,sides,fallen:path(s,to)};
+    return {next,sides,fallen:path(s,to).filter(i=>!next.tiles[i])};
   }
 
   // Review only. A large roof is called a mistake only for a provably avoidable
@@ -89,7 +90,8 @@ const Roof = (() => {
     const memo = new Map();
     function search(p) {
       let id = 0;
-      if (p.n <= 6) {
+      // Only one-layer roofs have a binary representation.
+      if (p.n <= 6 && !p.tiles.includes(2)) {
         for (const tile of p.tiles) id = id*2+tile;
         id = id*1296+p.cats[p.turn]*36+p.cats[1-p.turn];
       } else {

@@ -4116,6 +4116,40 @@ function keyArt(j, x, y, z = 1) {
     z,
   );
 }
+// The return trail is a pencil mark. It can cross a closed edge, but
+// following the trail still consumes a real step and rechecks the board.
+let route = [], tracing = false;
+function sketchRoute(l, chain, cell) {
+  if (!Number.isInteger(cell) || cell < 0 || cell > 15) return chain;
+  const previous = chain.indexOf(cell);
+  if (previous >= 0) return chain.slice(0, previous + 1);
+  const end = chain.at(-1);
+  if (end === l.chest || Math.abs(cell % 4 - end % 4) + Math.abs((cell >> 2) - (end >> 2)) !== 1)
+    return chain;
+  return chain.concat(cell);
+}
+function homeStep(l, s, chain) {
+  const i = chain.indexOf(s.at);
+  if (!s.loot || i < 1) return '';
+  const move = 'm' + chain[i - 1];
+  return play(l, s, move) ? move : '';
+}
+function returnInk(l, s) {
+  if (!route.length || done(l, s)) return '';
+  const limit = s.loot && !tracing && route.includes(s.at) ? route.indexOf(s.at) : route.length - 1;
+  let out = '';
+  for (let j = 1; j <= limit; j++) {
+    const from = route[j], to = route[j - 1];
+    const ok = paths(l, { ...s, at: from }).includes(to);
+    const x = xx(from), y = yy(from), dx = xx(to) - x, dy = yy(to) - y;
+    const d = 'M' + (x + dx * 0.18) + ' ' + (y + dy * 0.18) + 'l' + dx * 0.64 + ' ' + dy * 0.64;
+    out += line(d, W, 6) + dashed(d, ok ? '#33769c' : A, 3.5) +
+      (ok ? arrow(x + dx / 2, y + dy / 2, Math.atan2(dy, dx) * 180 / Math.PI, '#33769c', 0.54)
+          : sign(x + dx / 2, y + dy / 2, false, 0.77));
+  }
+  if (tracing) out += dot(xx(route.at(-1)), yy(route.at(-1)), 33, N, '#33769c', 3.8);
+  return group(0, 0, out, 1, 0, 'pointer-events="none" data-return-path=""');
+}
 const walk = s => !(s.prep || s.wrench) || view === 1;
 const xx = i => 84 + (i % 4) * 84,
   yy = i => 72 + extension / 2 + Math.floor(i / 4) * 80;
@@ -4137,8 +4171,8 @@ function render(l, s, hide = false) {
     );
   pic += loop(16, i => {
     const burned = s.burned & (1 << i),
-      go = walk(s) && paths(l, s).includes(i) && canEnter(l, s, i),
-      flex = !walk(s) && l.flex.includes(i),
+      go = !tracing && walk(s) && paths(l, s).includes(i) && canEnter(l, s, i),
+      flex = !tracing && !walk(s) && l.flex.includes(i),
       active = !done(l, s) && !isWrong(l, s) && (go || flex),
       x = xx(i),
       y = yy(i);
@@ -4158,20 +4192,30 @@ function render(l, s, hide = false) {
     if (flex) v += dot(24, -22, 13, M) + label(24, -22, '↻', 20, W);
     if (go)
       v += dot(23, -24, 11, M) + arrow(23, -24, { 1: 0, '-1': 180, 4: 90, '-4': -90 }[i - s.at], I, 0.52);
+    if (tracing) {
+      if (route.includes(i) || sketchRoute(l, route, i) !== route)
+        return tap('p' + i, x, y, 82, 79, t('route') + ' ' + (i + 1), v);
+      return group(x, y, v);
+    }
     if (l.keys && i === l.chest && !canEnter(l, s, i)) return tap('z0', x, y, 82, 79, t('extraRules'), v);
     return active
       ? tap((go ? 'm' : 'a') + i, x, y, 82, 79, t(go ? 'move' : 'rotate') + ' ' + (i + 1), v)
       : group(x, y, v);
   });
-  return pic;
+  return pic + returnInk(l, s);
 }
 function commands(l, s) {
+  if (tracing) return action('eraseRoute', 'eraseRoute', false, route.length < 2) +
+    (s.loot ? control('follow', '↶ 1', false, !homeStep(l, s, route)) : '') + action('route', 'back');
+
   return isWrong(l, s)
     ? retry()
-    : (s.prep || s.wrench ? action('toggle', walk(s) ? 'rotate' : 'move') : '') +
-        action('inspect', 'review', false);
+    : (s.prep || s.wrench ? action('toggle', walk(s) ? 'rotate' : 'move') :
+        homeStep(l, s, route) ? control('follow', '↶ 1', true) : '') +
+        action('route', 'route', false) + action('inspect', 'review', false);
 }
 function statusLine(l, s) {
+  if (tracing) return t('routeRule');
   return (
     report(
       s,
@@ -4182,6 +4226,24 @@ function statusLine(l, s) {
   );
 }
 function widget(a) {
+  if (a === 'route' || a === 'eraseRoute' || (tracing && inside(a, 'p', 16))) {
+    if (a === 'route') tracing = !tracing;
+    if (a === 'eraseRoute' || !route.length) route = [l.home];
+    if (a[0] === 'p') route = sketchRoute(l, route, number(a));
+    if (!tracing && route.length < 2) route = [];
+    cue = '';
+    draw();
+    return true;
+  }
+  if (a === 'follow') {
+    const step = homeStep(l, state, route);
+    if (step) {
+      tracing = false;
+      showMove(step);
+    }
+    return true;
+  }
+  if (tracing) return true;
   if (a === 'z0' && l.keys) {
     el('message').textContent =
       t('extraRules') +
@@ -4234,6 +4296,7 @@ function rules(l) {
     [tile(3, 0, 0, 0.95, true), t('arrange')],
     [gearIcon(9), t('step') + ' ' + t('home')],
     [gearIcon(4), t('potion')],
+    [arrow(0, 0, 180, '#33769c', 1.1), t('routeRule')],
     ...(l.tool ? [[tile(1, 0, 0, 0.88), t('wrench')]] : []),
   ];
 }
@@ -4350,6 +4413,8 @@ function save() {
   }
 }
 function enter(c, i, reset = false) {
+  tracing = false;
+  route = [];
   cancel();
   dialog.close();
   code = validCode(c) ? c : -1;
@@ -4466,6 +4531,7 @@ function seek(d) {
   const k = record.cursor + d;
   if (!canUndo(l, state) || k < 0 || k >= record.states.length) return;
   cancel();
+  tracing = false;
   state = record.states[(record.cursor = k)];
   cue = '';
   view = -1;
@@ -4638,6 +4704,7 @@ function act(a) {
   if (a === 'replay') return review();
   if (a === 'hint') {
     if (complete()) return;
+    tracing = false;
     record.hint = true;
     cue = hint(l, state);
     save();

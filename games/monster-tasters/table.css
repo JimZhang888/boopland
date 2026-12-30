@@ -89,7 +89,7 @@ small [data-icon] { margin:0 2px 0 6px }
 #tray { display:grid; grid-template-columns:repeat(var(--cols),minmax(0,1fr)); grid-template-rows:repeat(var(--rows),minmax(0,1fr)); container-type:size; position:relative; gap:5px; border-radius:28px 23px 30px 19px; padding:clamp(8px,1.7vmin,18px); border:1.5px solid #bf9163; background:url(../../assets/game-grain.svg),repeating-linear-gradient(178deg,#c8904e0d,#fcdea324 3px,transparent 6px,transparent 9px),#f4d3a3; box-shadow:inset 0 0 0 3px #ffe5bd,0 3px #cca270,0 5px #97755058,0 9px 14px #82643c10 }
 #tray:before { content:""; position:absolute; inset:clamp(6px,1.2vmin,13px); border:1px solid #d4b184; border-radius:18px 15px 21px 13px; background:url(../../assets/game-grain.svg),repeating-linear-gradient(0deg,#e0b27817 0 11px,transparent 11px 21px),repeating-linear-gradient(90deg,#e0b27817 0 11px,transparent 11px 21px),#fff3d8; box-shadow:inset 1px 2px 5px #926d4329 }
 .sample { position:relative; min-width:0; min-height:0; border-radius:28px; container-type:size }
-.sample .food { width:min(102cqw,111cqh,210px); transform:translateY(-1%); transition:transform .18s ease-out; pointer-events:none }
+.sample .food { width:min(100cqw,111cqh,210px); transform:translateY(-1%); transition:transform .18s ease-out; pointer-events:none }
 .food,.sprite,.trait,.piece { position:relative; display:inline-block; flex:none; vertical-align:middle; aspect-ratio:1; width:100%; line-height:0 }
 .sprite,.piece,.choco { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
 .sprite { background-image:url(./sweets.webp); background-size:300% 200%; background-repeat:no-repeat }
@@ -354,3 +354,10 @@ dialog footer button { flex:1; background:#fcf3e0; border:1px solid var(--line);
   :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(#options button, .food) { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 }
 :root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }
+
+.modes { display:flex; gap:8px; justify-content:center; margin-bottom:10px }
+.modes button { padding:5px 10px; flex:1; background:#f6ecd6; border:1px solid #cdb897; font-weight:600 }
+.modes button.primary,body.batch #book { color:#fffef7; background:#507353; border-color:#36543b }
+.batch #tray .sample.packed { background:#cfe5bfb0; box-shadow:inset 0 0 0 2px #56825d }
+#records .waiting { background:#f6edd9; border:1px dashed #b79a65; color:#815328; line-height:1 }
+.batch #options button:disabled { opacity:.81 }

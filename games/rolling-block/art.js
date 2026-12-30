@@ -224,7 +224,7 @@ window.StoneArt = function (canvas, redraw) {
     }
     ctx.restore();
   }
-  function draw(l,p,preview,hint,anim){
+  function draw(l,p,preview,hint,anim,corner){
     const {width,height}=canvas.getBoundingClientRect();
     if(!width||!height)return;
     const dpr=Math.min(devicePixelRatio||1,2);
@@ -269,8 +269,23 @@ window.StoneArt = function (canvas, redraw) {
         label('★',a,b,size*.48,'#ffde86','Arial');
       }else{
         block(p,null,0,false);
-        for(const d of E.DIRECTIONS)if(d!==active)previewMove(d,preview==='block',false);
-        if(active)previewMove(active,true,active===hint);
+        if(corner){
+          previewMove(corner.first,true,true);
+          if(corner.via.status==='playing'){
+            state=corner.via;
+            previewMove(corner.second,true,false);
+            state=p;
+          }
+          [corner.via,corner.to].forEach((at,i)=>{
+            if(at.status==='failed')return;
+            const [a,b]=project(at.x+(at.o==='X'?1:.5),at.y+(at.o==='Y'?1:.5));
+            oval(a,b,size*.21,size*.21,i?'#335c42':'#93501d','#fff2cf',1.5);
+            label(i+1,a,b,size*.29,'#fffdf2','Arial');
+          });
+        }else{
+          for(const d of E.DIRECTIONS)if(d!==active)previewMove(d,preview==='block',false);
+          if(active)previewMove(active,true,active===hint);
+        }
       }
       if(anim&&u<1){
         const [a,b]=project(p.x+(p.o==='X'?1:.5),p.y+(p.o==='Y'?2:1));

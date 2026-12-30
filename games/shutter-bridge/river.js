@@ -110,6 +110,12 @@
         id:f.id,dir:f.span>1?Math.sign(Math.cos(angle)):f.id%2?-1:1,vy:q};
     });
   }
+  // Remove one exposure, retaining the original order of the others.
+  function retake(round,index){
+    if (round.won || !Number.isInteger(index) || index<0 || index>=round.shots.length) return null;
+    return {...round,time:round.shots[index],paused:true,undos:round.undos+1,
+      shots:round.shots.filter((_,i)=>i!==index)};
+  }
   function snap(level,time,shot){
     return fishAt(level,time).map(p=>({...p,shot}));
   }
@@ -307,5 +313,5 @@
     for(let k=1;k<=count&&!best;k++)trySet(prints,[],k);
     return best?.map(i=>i/resolution);
   }
-  globalThis.ShutterRiver={decks,challenge,hits,courses,variants,build,fishAt,snap,route,canCross,suggestion,reaches,distance,L,R,WATER,frac};
+  globalThis.ShutterRiver={decks,challenge,hits,courses,variants,build,fishAt,snap,retake,route,canCross,suggestion,reaches,distance,L,R,WATER,frac};
 })();

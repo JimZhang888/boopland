@@ -177,7 +177,7 @@
           ? (tour ? t('cup') + ' · ' + t('rules') + '\n\n' : '') +
             t('guide') +
             '\n\n' +
-            t('detail') +
+            t('detail') + '\n\n' + t('recall') +
             (game.advice && (tour || ID === 'bread-brake') ? '\n\n' + t('advice') : '')
           : t('title') + '　' + el('levels').textContent;
       if (kind === 'help' && !pair) BooplandResult.goal(box, game.threeStars());
@@ -734,6 +734,8 @@
     }
     const burns = (r) => tour && r?.ix !== undefined && dist(r.ix, r.iy, ...lantern()) < radius + 18;
     let prev = { x: 230, y: 260, u: 1, v: 0 },
+      echo = null,
+      recalled = false,
       active = null,
       slash = null,
       fx,
@@ -812,6 +814,14 @@
         complete(points + (tour ? lanterns * 75 : 0), stars(kills, target, all));
       }
     }
+    const edge = () => recalled ? echo : prev;
+    const spare = () => recalled ? prev : echo;
+    function swap(x, y) {
+      const b = spare();
+      if (!b || slash) return;
+      if (x !== undefined && Math.abs((x - b.x) * b.v - (y - b.y) * b.u) > 27) return;
+      recalled = !recalled;
+    }
     function resolve() {
       if (!slash) return null;
       const [x, y, X, Y] = slash,
@@ -819,9 +829,10 @@
       if (d < 16) return null;
       let u = (X - x) / d,
         v = (Y - y) / d,
-        det = u * prev.v - v * prev.u;
+        base = edge(),
+        det = u * base.v - v * base.u;
       if (Math.abs(det) < 0.075) return { x, y, u, v };
-      let t = ((prev.x - x) * prev.v - (prev.y - y) * prev.u) / det,
+      let t = ((base.x - x) * base.v - (base.y - y) * base.u) / det,
         ix = x + u * t,
         iy = y + v * t;
       if (ix < 0 || iy < 0 || ix > W || iy > H) return { x, y, u, v };
@@ -840,7 +851,8 @@
         else diamond(x, y, 10, sand);
       }
       for (let f of foes) dash(() => line(...at(f), f.x, f.y, soft, 1.7));
-      mark(prev, '#476560', 4);
+      if (echo) dash(() => mark(spare(), '#98612caa', 3), [9, 8]);
+      mark(edge(), '#37685f', 4);
       for (let f of foes) {
         let [x, y] = at(f),
           ratio = clamp(1 - f.t / f.life, 0, 1);
@@ -902,7 +914,7 @@
           burst * 0.6,
         );
       }
-      if (!kills && count === 1 && !slash) {
+      if (!kills && count === 1 && !slash && !n) {
         const cx = at(foes[0] || { x: 220, y: 0, t: 0, life: 2, dx: 0, dy: 0 })[0];
         dash(() => line(cx, 198, cx, 343, red, 3));
         arrow(cx, 343, Math.PI / 2, salmon);
@@ -922,17 +934,24 @@
                   ? r.ix !== undefined
                     ? 'cut'
                     : 'aim'
-                  : tour
-                    ? 'intro'
-                    : kills
-                      ? 'combo'
-                      : 'hint',
+                  : recalled
+                    ? 'armed'
+                    : echo && n <= 2
+                      ? 'recall'
+                      : tour
+                        ? 'intro'
+                        : kills
+                          ? 'combo'
+                          : 'hint',
       );
     }
     return {
       advice: true,
       draw,
       update,
+      key(code, down) {
+        if (down && (code === 'Space' || code === 'Enter')) swap();
+      },
       down(x, y, id) {
         if (!slash && !cool && (!tour || inkLeft)) {
           active = id;
@@ -952,8 +971,10 @@
         const r = resolve();
         slash = null;
         active = null;
-        if (!r) return;
+        if (!r) { swap(x, y); return; }
+        echo = prev;
         prev = r;
+        recalled = false;
         cool = 0.135;
         n++;
         if (tour) inkLeft--;

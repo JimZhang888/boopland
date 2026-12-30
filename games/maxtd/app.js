@@ -1,6 +1,22 @@
 (function () {
   'use strict';
   const extraText = {
+    focusHelp: [
+      "从攻击单位拖到射程内的格子，优先攻击标记周围一格的敌人，圈内无人时照常瞄准。再拖到同处取消。也可选中单位，移动光标后按 F。",
+      "Drag from an attacker to a cell in range. It prioritizes enemies within one cell of the mark, then aims normally. Repeat to clear, or select a unit, move the cursor and press F.",
+      "攻撃役から射程内のマスへドラッグ。印から1マス以内の敵を優先し、いなければ通常どおり。同じ所へ再度ドラッグで解除。選択してカーソルを動かし F でも可。",
+      "공격 유닛에서 사거리 안 칸까지 끌면 표시 주변 한 칸의 적을 우선 공격해요. 없으면 평소대로 공격해요. 반복하면 해제돼요. 선택 후 커서를 옮기고 F를 눌러도 돼요.",
+      "Glissez depuis une unité offensive vers une case à portée. Priorité aux ennemis à une case de la marque, sinon visée normale. Répétez pour effacer, ou sélectionnez, déplacez le curseur et appuyez sur F.",
+      "Ziehe vom Angreifer auf ein Feld in Reichweite. Gegner im Umkreis eines Feldes haben Vorrang, sonst gilt das normale Ziel. Zum Löschen wiederholen. Alternativ Einheit wählen, Cursor bewegen und F drücken.",
+      "Arrastra desde un atacante a una casilla a su alcance. Prioriza a enemigos a una casilla de la marca. Si no hay, apunta como siempre. Repite para borrar, o selecciona, mueve el cursor y pulsa F.",
+      "Arraste de um atacante até uma casa ao alcance. Prioriza inimigos a até uma casa da marca. Sem eles, a mira é normal. Repita para limpar ou selecione, mova o cursor e aperte F.",
+      "Kéo từ đơn vị tấn công tới ô trong tầm. Ưu tiên địch cách dấu tối đa một ô, nếu không thì ngắm như cũ. Lặp lại để xóa hoặc chọn quân, di chuyển con trỏ rồi nhấn F.",
+      "Saldırandan menzildeki bir kareye sürükle. İşarete en fazla bir kare uzaklıktaki düşmanlar önceliklidir. Yoksa normal nişan alır. Silmek için tekrarla veya birimi seçip imleci taşı ve F’ye bas.",
+      "Seret dari penyerang ke petak dalam jangkauan. Musuh dalam satu petak dari tanda diprioritaskan. Jika kosong, bidikan normal. Ulangi untuk menghapus, atau pilih unit, gerakkan kursor, lalu tekan F.",
+      "從攻擊單位拖到射程內的格子，優先攻擊標記周圍一格的敵人，圈內無人時照常瞄準。再拖到同處取消。也可選中單位，移動游標後按 F。",
+      "Протяни от бойца к клетке в радиусе огня. Приоритет у врагов в пределах одной клетки от метки. Если их нет, прицел обычный. Повтори для отмены или выбери бойца, перемести курсор и нажми F.",
+      "Trascina da un attaccante a una casella a tiro. Hanno priorità i nemici entro una casella dal segno, altrimenti la mira è normale. Ripeti per togliere il segno, o seleziona, sposta il cursore e premi F.",
+    ],
     tactic: ["⚑ 战术挑战","⚑ Tactical waves","⚑ 戦術モード","⚑ 전술 도전","⚑ Défi tactique","⚑ Taktikmodus","⚑ Desafío táctico","⚑ Desafio tático", "⚑ Sóng chiến thuật", "Taktik dalgalar", "⚑ Gelombang Taktis", "⚑ 戰術挑戰", "⚑ Тактические волны", "⚑ onde tattiche"],
     rule: ["开战前可选。第 3 波起交替穿插和领队阵，每 5 波大甲虫领队且生命 +50%。","Choose before battle. From wave 3, alternating formations. Every fifth wave, big beetles lead with +50% HP.","開戦前に選択。第3波から混成と先頭を交互に。5波ごとに大型が先頭でHP+50%。","전투 전 선택. 3파부터 교차와 선봉 교대. 5파마다 대형이 체력 +50%로 앞장섭니다.","Avant le combat. Dès la vague 3, formations alternées. Toutes les 5 vagues, les gros mènent avec +50 % de PV.","Vor dem Start wählen. Ab Welle 3 wechselnde Reihen. Jede 5. Welle führen große Käfer mit +50 % LP.","Elige antes de empezar. Desde la ola 3 alternan formaciones. Cada 5 olas, los grandes van delante con +50 % de vida.","Escolha antes de começar. Formações alternadas desde a onda 3. A cada 5 ondas, os grandes lideram com +50% de vida.", "Chọn trước khi chiến đấu. Từ làn sóng 3, hình thành lặp lại. Mỗi đợt thứ năm, bọ lớn dẫn đầu với +50% HP.", "Savaştan önce seçim yap. 3. dalgadan, alternatif formasyonlar. Her beş dalgada, büyük böcekler %50 HP ile önde gidiyor.", "Pilih sebelum pertempuran. Dari gelombang 3, formasi berulang. Setiap gelombang kelima, kumbang besar memimpin dengan + 50% HP.", "開戰前可選。第 3 波起交替穿插和領隊陣，每 5 波大甲蟲領隊且生命 +50%。", "Выбирай перед битвой. От волны 3, чередующиеся формации. Каждую пятую волну ведут большие жуки с +50% HP.", "Scegli prima della battaglia. Dall'onda 3, formazioni alternate. Ogni quinta ondata, i grandi coleotteri guidano con +50% di HP."],
     line: ["纵队","Column","縦隊","종대","Colonne","Kolonne","Columna","Coluna", "Cột", "Sütun", "Kolom", "縱隊", "Колонка", "Colonna"],
@@ -298,7 +314,7 @@
     const canUpgrade = b && b.type !== 'wall' && b.level < 3, cost = b ? game.upgradeCost(b) : 0;
     const actions = b ? `${canUpgrade ? `<button class="upgrade-button" id="note-upgrade" ${game.money < cost || game.status === 'over' ? 'disabled' : ''}>${Art.icon('upgrade')}${tr('upgradeCost', { cost })}</button>` : ''}<button class="sell-button" id="note-sell" ${game.status === 'over' ? 'disabled' : ''}>${Art.icon('sell')}${tr('sellRefund', { cost: game.sellValue(b) })}</button>` : `<button id="note-info">${Art.icon('info')}${tr('details')}</button><button id="note-cancel">${tr('cancel')}</button>`;
     const subtitle = b ? (type === 'wall' ? tr('basic') : tr('level', { level: b.level }) + (b.level === 3 ? ' · ' + tr('maxLevel') : '')) : tr('deployCost', { cost: t.cost });
-    note.innerHTML = `${undo}<span class="note-art">${Art.portrait(type)}</span><p><strong><span class="long-name">${escapeHTML(t.name)}</span><span class="short-name">${escapeHTML(tr('unit.' + type + '.short'))}</span> <small>${subtitle}</small></strong><span class="note-stats">${escapeHTML(describeStats(type, b))}</span></p><div class="note-actions">${actions}</div>`;
+    note.innerHTML = `${undo}<span class="note-art">${Art.portrait(type)}</span><p><strong><span class="long-name">${escapeHTML(t.name)}</span><span class="short-name">${escapeHTML(tr('unit.' + type + '.short'))}</span> <small>${subtitle}${b && TYPES[type].damage ? (b.focus ? ` · ⌖ ${b.focus.x+1},${b.focus.y+1}` : ' · ↗⌖') : ''}</small></strong><span class="note-stats">${escapeHTML(describeStats(type, b))}</span></p><div class="note-actions">${actions}</div>`;
     $('note-undo').addEventListener('click', undoEdit);
     $('note-upgrade')?.addEventListener('click', upgradeSelected);
     $('note-sell')?.addEventListener('click', sellSelected);
@@ -324,6 +340,7 @@
     $('tactical').disabled=game.wave>0;
     $('tactical-title').textContent=plus('tactic');
     $('formation-note').textContent=plus('rule');
+    $('focus-help').textContent=plus('focusHelp');
     $('planning-mode').checked = !game.autoWaves;
     $('planning-mode').disabled = game.status === 'over';
     $('tools-btn').classList.toggle('planning-active', !game.autoWaves);
@@ -383,7 +400,13 @@
       return result.ok;
     } else { selectedId = null; noteSignature = ''; updateUI(true); }
   }
-  let buildPointer = null;
+  let buildPointer = null, aiming = null;
+  function focusCell(id, cell) {
+    if (editBattle(()=>game.setFocus(id, cell)).ok) {
+      noteSignature = '';
+      updateUI(true);
+    }
+  }
   canvas.addEventListener('pointerdown', e => {
     if (e.button !== 0 || e.isPrimary === false || pointerDown) return;
     buildPointer = e.pointerId;
@@ -391,6 +414,8 @@
     if (e.pointerType !== 'touch') e.preventDefault();
     canvas.focus({ preventScroll: true }); keyboardCell = null;
     requestFrame(); hover = pointerCell(e); pointerDown = true; lastDragCell = hover; dragRecorded = false;
+    const unit = hover && game.buildingAt(hover.x,hover.y);
+    aiming = unit && TYPES[unit.type].damage ? unit.id : null;
     canvas.setPointerCapture(e.pointerId); actOnCell(hover);
   });
   function traceBuild(e) {
@@ -408,6 +433,8 @@
     if (!pointerDown || e.pointerId !== buildPointer) return;
     // A fast swipe may end beyond the last coalesced pointermove event.
     if (e.type === 'pointerup' && lastDragCell) traceBuild(e);
+    if (e.type === 'pointerup' && aiming && aiming===selectedId) focusCell(aiming, pointerCell(e));
+    aiming = null;
     pointerDown = false; buildPointer = null; lastDragCell = null;
     if (e.pointerType === 'touch' || e.type !== 'pointerup') { requestFrame(); hover = null; hoverCheck = null; }
     saveBattle();
@@ -425,6 +452,7 @@
     else if (e.key === 'Escape') clearSelection();
     else if (e.key.toLowerCase() === 'q') togglePath();
     else if (e.key.toLowerCase() === 'u') upgradeSelected();
+    else if (e.key.toLowerCase() === 'f' && selectedId && !pointerDown) focusCell(selectedId,keyboardCell || hover);
     else if (e.key.toLowerCase() === 'z') { e.preventDefault(); undoEdit(); }
     else if (e.key === 'Delete') sellSelected();
     else if (e.key.startsWith('Arrow') && document.activeElement === canvas) {
@@ -583,6 +611,20 @@
       ctx.beginPath(); ctx.moveTo(-10, -10); ctx.lineTo(10, 10); ctx.moveTo(-10, 10); ctx.lineTo(10, -10);
       ctx.lineCap = 'round'; ctx.strokeStyle = '#fff5df'; ctx.lineWidth = 9; ctx.stroke();
       ctx.strokeStyle = '#b44c34'; ctx.lineWidth = 5; ctx.stroke(); ctx.restore();
+    }
+    if (selected && TYPES[selected.type].damage) {
+      const preview=pointerDown && aiming===selected.id && hover && (hover.x!==selected.x || hover.y!==selected.y);
+      const mark=preview ? hover : selected.focus;
+      if (mark) {
+        const x=(mark.x+.5)*CELL, y=(mark.y+.5)*CELL;
+        ctx.save(); ctx.strokeStyle=game.canFocus(selected,mark)?'#286251':'#b44c34';
+        ctx.lineWidth=3; ctx.setLineDash([7,5]); ctx.beginPath();
+        ctx.moveTo((selected.x+.5)*CELL,(selected.y+.5)*CELL); ctx.lineTo(x,y); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x,y,CELL,0,Math.PI*2); ctx.stroke();
+        ctx.setLineDash([]); ctx.beginPath(); ctx.arc(x,y,12,0,Math.PI*2);
+        ctx.moveTo(x-19,y);ctx.lineTo(x+19,y);ctx.moveTo(x,y-19);ctx.lineTo(x,y+19);ctx.stroke();
+        ctx.restore();
+      }
     }
     drawEffects();
     if (keyboardCell && document.activeElement === canvas) { ctx.strokeStyle = '#aa8254'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.strokeRect(keyboardCell.x * CELL + 3, keyboardCell.y * CELL + 3, CELL - 6, CELL - 6); ctx.setLineDash([]); }

@@ -17,9 +17,23 @@ const Reef = (() => {
   }
   const count=(s,i)=>s.fish.filter(f=>f%6===i).length;
   const has=(s,i)=>s.sites.some(a=>a.type===i);
+  const zone=(s,x)=>s.temp+(!s.zones?0:x<1/3?-2:x>2/3?2:0);
+  function home(s,i){
+    if(!s.zones)return;
+    const k=kinds[i],mid=(k.lo+k.hi)/2;
+    let best,delta=Infinity;
+    for(const a of s.sites){
+      if(a.type!==k.nest)continue;
+      const d=Math.abs(zone(s,a.x)-mid);
+      if(d<delta){best=a;delta=d}
+    }
+    return best;
+  }
+  const localTemp=(s,i)=>zone(s,home(s,i)?.x??.5);
   function fit(s,i){
     const k=kinds[i];
-    if(s.temp<k.lo||s.temp>k.hi)return 'climate';
+    const temp=localTemp(s,i);
+    if(temp<k.lo||temp>k.hi)return 'climate';
     if(i===1&&count(s,1)<2&&!has(s,0))return 'lonely';
     if((i===3||i===4)&&count(s,7-i)&&!has(s,2))return 'rival';
     return '';
@@ -43,7 +57,7 @@ const Reef = (() => {
     const bonus=[s.food>=75,s.price===3,s.water>=85,types(s)>=4,stars(s)>0,has(s,2)][event(s)];
     const guests=Math.max(1,Math.round((appeal*comfort+(bonus?8:0))*
       ({3:1.24,4:1,6:.72}[s.price])*(s.aid?.65:1)));
-    const cost=10+s.stage*12+n*2+Math.abs(s.temp-25)*2;
+    const cost=10+s.stage*12+n*2+Math.abs(s.temp-25)*2+(s.zones?4:0);
     const gross=guests*s.price;
     const loss=Math.max(9,14+2*n-4*s.sites.filter(a=>!a.type).length);
     return {guests,cost,gross,net:gross-cost,bad,bonus,loss};
@@ -98,6 +112,7 @@ const Reef = (() => {
         break;
       }
       case 'temp':s.temp=Math.max(21,Math.min(29,s.temp+i));break;
+      case 'zones':s.zones=!s.zones;break;
       case 'price':s.price=i;break;
       case 'open':s.phase='run';s.time=0;break;
       default:return 'missing';
@@ -134,7 +149,7 @@ const Reef = (() => {
   function valid(s){
     const int=(n,lo=0,hi=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=lo&&n<=hi;
     const list=(a,n,fn)=>Array.isArray(a)&&a.length<=n&&a.every(fn);
-    if(!s||s.v!==1||!int(s.stage,0,2)||!int(s.day,1)||!int(s.limit,16)||!int(s.win,0,s.day)||
+    if(!s||s.zones!==undefined&&typeof s.zones!=='boolean'||s.v!==1||!int(s.stage,0,2)||!int(s.day,1)||!int(s.limit,16)||!int(s.win,0,s.day)||
       !int(s.water,0,100)||!int(s.food,0,100)||!int(s.temp,21,29)||!int(s.eggs,0,1)||
       !int(s.nest,0,5)||!int(s.warning,0,2)||![3,4,6].includes(s.price)||![1,2,4].includes(s.speed)||
       ![s.cash,s.visits,s.spent,s.sales].every(n=>int(n))||typeof s.aid!=='boolean'||
@@ -147,6 +162,6 @@ const Reef = (() => {
     return ['won','loss','report'].includes(s.phase)&&!!r&&int(r.born,-1,11)&&
       ['guests','cost','gross','net','bad','loss','subsidy','balance'].every(k=>Number.isSafeInteger(r[k]))&&typeof r.bonus==='boolean';
   }
-  return {fresh,kinds,decor,prices,stages,cap,slots,projects,goal,duration,count,has,fit,breed,types,stars,event,quote,danger,fees,refund,qualified,action,close,next,valid};
+  return {fresh,kinds,decor,prices,stages,cap,slots,projects,goal,duration,count,has,zone,home,localTemp,fit,breed,types,stars,event,quote,danger,fees,refund,qualified,action,close,next,valid};
 })();
 if(typeof module!=='undefined')module.exports=Reef;

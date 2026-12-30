@@ -186,3 +186,17 @@ h3{font-size:1.06em;margin:12px auto 3px}
   *,*::after,*::before{animation:none!important;transition:none!important}
 }
 :root:lang(vi) :is(h1, h2, h3) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+
+#stamp[hidden]{display:none}
+#stamp{background:#fff0c7;border-color:#debd81;color:#774423;font-size:.84em;padding:4px 7px}
+#stamp[aria-pressed=true],.stamps [aria-pressed=true]{background:#e0ebd2;color:var(--green);border-color:var(--green)}
+.maps .post::after{content:'◈';position:absolute;top:2px;right:4px;color:var(--rust);font-size:11px}
+.stamps{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:6px}
+.stamps button{font-size:.92em;padding:4px}
+.stamps .sprite{font-size:32px}
+@media(max-width:660px),(min-aspect-ratio:11/10){
+  .summary:has(#stamp:not([hidden])) #chapter{display:none}
+  .summary:has(#stamp:not([hidden])) #budget span{display:none}
+  .summary:has(#stamp:not([hidden])) #book{padding:4px}
+  #stamp{font-size:.8em;line-height:1.05}
+}

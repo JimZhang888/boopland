@@ -37,12 +37,17 @@
   function adjusted(p,wind,cloud) {
     return p + 4*p*(1-p)*(wind+lift(cloud))/420;
   }
-  function resolve(start,here,leg,p,wind) {
-    const end=P.landingPoint(start,leg.target,adjusted(p,wind,here.cloud));
+  // One midair tap reduces only the remaining forward velocity.
+  const progress = (time,brake) => brake==null ? time : time-.32*Math.max(0,time-brake);
+  const fraction = (time,brake) => progress(time,brake)/progress(1,brake);
+  function resolve(start,here,leg,p,wind,brake) {
+    const full=P.landingPoint(start,leg.target,adjusted(p,wind,here.cloud));
+    const k=progress(1,brake);
+    const end=brake==null?full:{x:start.x+(full.x-start.x)*k,y:start.y+(full.y-start.y)*k};
     const dest=leg.shelter && P.classifyLanding(end,leg.shelter)!=='miss' ? leg.shelter : leg.target;
     const result=P.classifyLanding(end,dest);
     const back=result==='miss' && P.classifyLanding(end,here)!=='miss';
-    return {end,dest,result,back};
+    return brake==null?{end,dest,result,back}:{end,dest,result,back,brake,full};
   }
   const points = (perfect,combo,stamp) => (perfect?2+Math.min(combo,3):1)+(stamp?3:0);
   function startRun(id,tour) {
@@ -55,7 +60,7 @@
   const routeId = run => run.ids.at(-1);
   const finished = run => run.step===routes[routeId(run)].length;
   function advance(run,shot) {
-    run.moves.push([shot.p,shot.wind]);
+    run.moves.push(shot.brake==null?[shot.p,shot.wind]:[shot.p,shot.wind,shot.brake]);
     run.player=shot.end;
     if (shot.back) {run.combo=0;return 0;}
     const perfect=shot.result==='perfect';
@@ -78,11 +83,12 @@
         if(run.ids.length===data.ids.length)return null;
         next(run,data.ids[run.ids.length]);
       }
-      if(!Array.isArray(move)||move.length!==2)return null;
-      const [p,wind]=move, course=leg(routeId(run),run.step,run.here,run.player);
+      if(!Array.isArray(move)||![2,3].includes(move.length))return null;
+      if(move.length===3&&(!Number.isFinite(move[2])||move[2]<0||move[2]>=1))return null;
+      const [p,wind,brake]=move, course=leg(routeId(run),run.step,run.here,run.player);
       if(!Number.isFinite(p)||p<0||p>1||!Number.isFinite(wind)||
          (course.wind==='*'?Math.abs(wind)>48:wind!==course.wind))return null;
-      const shot={...resolve(run.player,run.here,course,p,wind),start:run.player,here:run.here,course,p,wind};
+      const shot={...resolve(run.player,run.here,course,p,wind,brake),start:run.player,here:run.here,course,p,wind};
       if(!shot.back&&shot.result==='miss')return null;
       history.push(shot);
       advance(run,shot);
@@ -91,7 +97,7 @@
     if(run.ids.length!==data.ids.length || (finished(run)&&(!tour||run.ids.length===3)))return null;
     return {run,history:history.slice(-32)};
   }
-  const api={routes,quota,stamps,leg,windAt,lift,adjusted,resolve,points,startRun,next,routeId,finished,advance,pack,restore};
+  const api={routes,quota,stamps,leg,windAt,lift,adjusted,resolve,fraction,points,startRun,next,routeId,finished,advance,pack,restore};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CloudPost=api;
 })(typeof window!=='undefined'?window:globalThis);
 

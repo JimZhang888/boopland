@@ -139,7 +139,8 @@
     $('pause-symbol').setAttribute('d',mode==='paused'?'m8 5 11 7-11 7Z':'M8 5v14M16 5v14');
     $('restart').hidden=mode!=='paused';$('kit').hidden=!['playing','ending'].includes(mode);
     $('tape').textContent=game.tape+'/3';
-    for(const tool of ['patch','slow']){$(tool).disabled=!E.canUse(game,tool);$(tool).title=t('tools');}
+    for(const tool of ['patch','slow','pivot']){$(tool).disabled=!E.canUse(game,tool);$(tool).title=t(tool==='pivot'?'pivotHelp':'tools');}
+    $('pivot').setAttribute('aria-pressed',String(!!game.active?.pivoted));
     $('slow').setAttribute('aria-pressed',String(!!game.active?.slow));
     $('keyboard-hint').hidden=!['ready','over'].includes(mode);
     $('sound').setAttribute('aria-pressed',String(sound));$('sound').setAttribute('aria-label',t(sound?'soundOff':'soundOn'));
@@ -186,7 +187,7 @@
   }
   function tool(name){
     if(mode!=='playing'||!E.use(game,name))return;
-    flash(name==='slow'?'slowed':'patched');updateUI();render();focus();
+    flash(name==='pivot'?'pivot':name==='slow'?'slowed':'patched');updateUI();render();focus();
   }
   function place(){
     if(mode!=='playing'||settle>0)return;
@@ -393,7 +394,7 @@
   }
   $('action').addEventListener('click',act);$('restart').addEventListener('click',start);
   $('next').addEventListener('click',()=>{selectPlan((id+1)%E.plans.length);start();});
-  for(const name of ['patch','slow'])$(name).addEventListener('click',()=>tool(name));
+  for(const name of ['patch','slow','pivot'])$(name).addEventListener('click',()=>tool(name));
   $('choose').addEventListener('click',()=>{pause();$('plans').showModal();updateMenus();});
   canvas.addEventListener('pointerdown',event=>{if(!event.isPrimary||event.button!==0)return;event.preventDefault();focus();act();});
   $('pause').addEventListener('click',()=>mode==='paused'?resume():pause());
@@ -406,6 +407,7 @@
     if(event.code==='Space'||event.code==='Enter'){
       if(event.target.closest('button,a,input,select,textarea'))return;event.preventDefault();act();
     }else if(event.code==='KeyP'||event.code==='Escape'){event.preventDefault();if(mode==='paused')resume();else pause();}
+    else if(event.code==='KeyT')tool('pivot');
     else if(event.code==='KeyR'||event.code==='KeyS')tool(event.code==='KeyR'?'patch':'slow');
   });
   document.addEventListener('visibilitychange',()=>{

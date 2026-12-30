@@ -1,6 +1,10 @@
 (function () {
   'use strict';
   const extraText = {
+    exchange: ["管件换位","Swap pipes","管の入れ替え","관 맞바꾸기","Échanger","Rohrtausch","Cambiar piezas","Trocar canos","Đổi ống","Boru takası","Tukar pipa","管件換位","Обмен труб","Scambia tubi"],
+    exchangeRule: ["点 ⇄ 后选两个橙框管件换位，再旋转接通。","Tap ⇄ and pick two amber pipes to swap. Then rotate.","⇄ を押し橙枠の管を２本交換してから回そう。","⇄를 누르고 주황색 관 두 개를 바꾼 뒤 돌려요.","⇄ puis deux tuyaux orange pour les échanger. Faites-les pivoter.","⇄ und zwei orange Rohre zum Tauschen wählen. Dann drehen.","Pulsa ⇄ y elige dos tubos naranjas para cambiarlos. Luego gira.","Toque ⇄ e escolha dois canos laranja para trocar. Depois gire.","Chọn ⇄ rồi đổi hai ống viền cam. Xoay để nối.","⇄ ile iki turuncu boruyu takas et, sonra döndür.","Pilih ⇄ dan dua pipa jingga untuk ditukar. Lalu putar.","點 ⇄ 後選兩個橙框管件換位，再旋轉接通。","Нажмите ⇄, поменяйте две оранжевые трубы, затем поверните.","Tocca ⇄ e due tubi arancioni per scambiarli, poi ruota."],
+    swapPick: ["选两个未锁的橙框，重复点选可取消。","Choose two unlocked amber tiles. Tap again to cancel.","未固定の橙枠を２つ選ぶ。再タップで取消。","잠기지 않은 주황색 두 칸을 고르세요. 다시 눌러 취소해요.","Deux cases orange libres. Retouchez pour annuler.","Zwei freie orange Felder wählen. Erneut tippen zum Abbrechen.","Elige dos casillas naranjas sin bloquear. Repite para cancelar.","Escolha dois quadros laranja livres. Toque de novo para cancelar.","Chọn hai ô cam chưa khóa. Chạm lại để hủy.","İki açık turuncu hücre seç. İptal için tekrar dokun.","Pilih dua kotak jingga yang terbuka. Ketuk lagi untuk batal.","選兩個未鎖的橙框，重複點選可取消。","Выберите две открытые оранжевые клетки. Ещё раз — отмена.","Scegli due caselle arancioni libere. Ritocca per annullare."],
+    swapHint: ["再点提示将这两件换位并解锁。","Tap Hint again to swap and unlock these two.","再びヒントでこの２本を交換して固定解除。","힌트를 다시 누르면 둘을 바꾸고 잠금을 풀어요.","Encore un indice pour les échanger et déverrouiller.","Noch ein Tipp tauscht und entsperrt beide.","Otra pista para intercambiarlos y desbloquearlos.","Mais uma dica troca e destrava os dois.","Nhấn gợi ý lần nữa để đổi và mở khóa cả hai.","Tekrar ipucu ile ikisini değiştir ve kilitleri aç.","Ketuk petunjuk lagi untuk menukar dan membuka keduanya.","再點提示將這兩件換位並解鎖。","Повторная подсказка поменяет и разблокирует обе трубы.","Un altro aiuto per scambiarli e sbloccarli."],
     gear: ["齿轮联动","Geared pipes","連動ギア","연동 기어","Engrenages","Zahnräder","Engranajes","Engrenagens", "Bánh răng", "Dişliler", "Roda gigi", "齒輪聯動", "Шестерёнки", "Ingranaggi"],
     rule: ["同字母的管件反向联动，一起锁定。两个模式进度分开。","Matching letters turn in opposite directions and lock together. Progress is separate.","同じ文字は逆回転し、一緒にロック。記録は別です。","같은 글자는 반대로 돌고 함께 잠깁니다. 진행은 별도 저장됩니다.","Les mêmes lettres tournent en sens inverse et se bloquent ensemble. Suivi séparé.","Gleiche Buchstaben drehen gegenläufig und rasten zusammen ein. Getrennte Spielstände.","Letras iguales giran al revés entre sí y se fijan juntas. Progreso separado.","Letras iguais giram em sentidos opostos e travam juntas. Progresso separado.", "Các ống cùng chữ xoay ngược chiều nhau và khóa cùng nhau. Hai chế độ lưu riêng.", "Aynı harfli borular ters yönlerde döner ve birlikte kilitlenir. Modlar ayrı kaydedilir.", "Pipa berhuruf sama berputar berlawanan arah dan terkunci bersama. Kedua mode disimpan terpisah.", "同字母的管件反向聯動，一起鎖定。兩個模式進度分開。", "Трубы с одной буквой вращаются в противоположных направлениях и закрепляются вместе. Режимы сохраняются отдельно.", "I tubi con la stessa lettera ruotano in versi opposti e si bloccano insieme. Le modalità si salvano separatamente."],
     classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico", "Quay lại cổ điển", "Klasik'e dön", "Kembali ke klasik", "返回經典模式", "Вернуться к классическому", "Torna al classico"]
@@ -27,14 +31,18 @@
     }
   });
   const baseKey = 'boopland-pipe-workshop-v1', books = new Map();
-  let geared = false;
-  try { geared = (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(baseKey+'-mode') === 'gears'; } catch {}
-  const bookKey = () => baseKey + (geared ? '-gears' : '');
+  let geared = false, exchange = false, swapping = false, held = -1;
+  try {
+    const mode=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(baseKey+'-mode');
+    geared = mode==='gears'; exchange = mode==='exchange';
+  } catch {}
+  const bookKey = () => baseKey + (exchange ? '-exchange' : geared ? '-gears' : '');
+  const matchesBook = book => !!book?.state.pairs===geared && !!book?.state.exchange===exchange;
   const board = $('board'), stage = $('board-stage');
   let raw = null, storageAvailable = true, restored = null;
   try { raw = saves.getItem(bookKey()); restored = E.decode(raw);
-    if (!!restored?.state.pairs !== geared) restored = null; } catch { storageAvailable = false; }
-  let state = restored ? restored.state : E.create(window.BooplandFeed?.pick(E.LEVELS.length) ?? 0,geared);
+    if (!matchesBook(restored)) restored = null; } catch { storageAvailable = false; }
+  let state = restored ? restored.state : E.create(window.BooplandFeed?.pick(E.LEVELS.length) ?? 0,geared,exchange);
   let completed = restored ? restored.completed : {};
   let selected = E.puzzle(state.level).source, lockMode = false, showErrors = false, highlighted = -1;
   let pendingHint = -1, reverseMode = false;
@@ -73,7 +81,7 @@
     });
     if (focus) board.children[selected]?.focus({ preventScroll: true });
   }
-  function drawTile(button, index, report, p) {
+  function drawTile(button, index, report, p, slots, trade) {
     const mask = state.cells[index];
     const isSource = index === p.source, isTerminal = E.degree(mask) === 1 && !isSource;
     const errors = showErrors ? report.leaks.filter(l => l.index === index).map(l => {
@@ -97,10 +105,14 @@
       tag.textContent = mark + (reverseMode ? '↺' : '↻');
       button.append(tag);
       button.dataset.gear = mark;
-      button.setAttribute('aria-label', button.getAttribute('aria-label')+' · '+plus('gear')+' '+mark);
       button.setAttribute('aria-label', button.getAttribute('aria-label') + ' · ' + plus('gear') + ' ' + mark);
     } else delete button.dataset.gear;
-    button.setAttribute('aria-pressed', String(state.locks[index]));
+    if(slots.includes(index)){
+      button.classList.add('exchangeable');
+      if(held===index || (trade && (trade.index===index||trade.other===index)))button.classList.add('swap-focus');
+      button.setAttribute('aria-label',button.getAttribute('aria-label')+' · '+plus('exchange'));
+    }
+    button.setAttribute('aria-pressed', String(swapping ? held===index : state.locks[index]));
   }
   function render() {
     const p = E.puzzle(state.level), report = E.report(state);
@@ -113,9 +125,14 @@
     }
     board.style.setProperty('--size', p.size);
     board.classList.toggle('solved', state.status === 'solved');
-    [...board.children].forEach((button, index) => drawTile(button, index, report, p));
+    const slots=exchange ? E.exchangeSlots(p) : [];
+    const trade=exchange && pendingHint>=0 && E.misplaced(state);
+    [...board.children].forEach((button, index) => drawTile(button, index, report, p, slots, trade));
+    $('swap-switch').hidden=!exchange;
+    $('swap-switch').disabled=state.status==='solved';
+    $('swap-switch').setAttribute('aria-pressed',String(swapping));
     if (geared) previewPair(selected);
-    $('level-caption').textContent = (geared ? '⚙ ' : '') + t('levelCaption', { n: state.level + 1 });
+    $('level-caption').textContent = (exchange?'⇄ ':geared ? '⚙ ' : '') + t('levelCaption', { n: state.level + 1 });
     $('size-caption').textContent = t('sizeCaption', { size: p.size });
     $('chapter-caption').textContent = t('chapter' + E.LEVELS[state.level].chapter);
     $('connected-value').textContent = report.connected + '/' + report.total;
@@ -132,7 +149,9 @@
     $('lock-mode').setAttribute('aria-pressed', String(lockMode));
     const display = state.status === 'solved' ? { key: 'won' } : showErrors && ['turnStatus','undoStatus'].includes(message.key) ? { key: 'checkStatus' } : message;
     const values = { on: report.terminalsConnected, total: report.terminals, leaks: report.leaks.length, missing: report.total - report.connected, ...display.values };
-    $('status').textContent = geared && display.key==='ready' ? plus('gear') : t(display.key, values);
+    $('status').textContent = trade ? plus('swapHint') : swapping ? plus('swapPick') :
+      exchange && ['ready','resumed'].includes(display.key) ? plus('exchangeRule') :
+      geared && display.key==='ready' ? plus('gear') : t(display.key, values);
     $('status').classList.toggle('warning', ['checkStatus','allConnected','tileLocked','saveFailed'].includes(display.key));
     $('save-note').textContent = (window.BooplandFeed?.saveNote ?? t(storageAvailable ? 'saved' : 'saveFailed'));
     document.title = t('pageTitle');
@@ -162,6 +181,17 @@
     const keyboardOnBoard = board.contains(document.activeElement);
     accountTime();
     const before = state, p = E.puzzle(state.level);
+    if(swapping && action.type==='rotate' && state.status!=='solved'){
+      if (!E.exchangeSlots(p).includes(action.index) || state.locks[action.index]) {
+        if(state.locks[action.index]) {swapping=false;held=-1;message={key:'tileLocked'};}
+        render();return;
+      }
+      if(held===-1 || held===action.index){
+        held=held===-1?action.index:-1;render();return;
+      }
+      action={type:'exchange',index:held,other:action.index};
+    }
+    held=-1;swapping=false;
     if (action.type === 'hint' && state.status !== 'solved' && pendingHint < 0) {
       pendingHint = E.hintIndex(state);
       if (pendingHint < 0) return;
@@ -180,7 +210,9 @@
     pendingHint = -1;
     if (action.type === 'check') showErrors = !showErrors;
     state = E.act(state, action);
-    if (action.type === 'hint' && highlighted >= 0) {
+    if (action.type === 'hint' && exchange && E.misplaced(before)) {
+      message={key:'turnStatus'};
+    } else if (action.type === 'hint' && highlighted >= 0) {
       selected = highlighted;
       message = { key: 'hintStatus', values: { row: Math.floor(highlighted / p.size) + 1, col: highlighted % p.size + 1 } };
     } else if (action.type === 'check') {
@@ -205,11 +237,12 @@
     }
   }
   function loadLevel(level) {
-    closeDialogs(); state = E.create(level,geared); selected = E.puzzle(level).source;
+    closeDialogs(); swapping=false;held=-1; state = E.create(level,geared,exchange); selected = E.puzzle(level).source;
     lockMode = false; showErrors = false; highlighted = -1; pendingHint = -1; message = { key: 'ready' };
     lastTick = performance.now(); render(); save();
   }
   function renderLevels() {
+    $('exchange-mode').textContent = exchange ? plus('classic') : '⇄ '+plus('exchange')+' · 99';
     $('gear-mode').textContent = geared ? plus('classic') : '⚙ '+plus('gear')+' · 99';
     $('progress-caption').textContent = t('progress', { count: Object.keys(completed).length });
     $('chapter-select').replaceChildren();
@@ -238,22 +271,25 @@
       section.append(grid); $('level-list').append(section);
     }
   }
-  $('gear-mode').onclick = () => {
-    save(); books.set(geared,{state,completed,saved:storageAvailable}); geared = !geared;
-    let book = books.get(geared);
+  $('gear-mode').onclick = () => changeBook(geared?'classic':'gears');
+  $('exchange-mode').onclick = () => changeBook(exchange?'classic':'exchange');
+  function changeBook(mode) {
+    save(); books.set(bookKey(),{state,completed,saved:storageAvailable});
+    geared=mode==='gears';exchange=mode==='exchange';swapping=false;held=-1;
+    let book = books.get(bookKey());
     try {
-      (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(baseKey+'-mode',geared?'gears':'classic');
+      (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(baseKey+'-mode',mode);
     } catch {}
     try {
       if (!book || (book.saved && !window.BooplandFeed)) book=E.decode(saves.getItem(bookKey()));
     } catch {}
-    if (!!book?.state.pairs !== geared) book = null;
+    if (!matchesBook(book)) book = null;
     completed = book?.completed || {};
-    state = book?.state || E.create(0,geared);
+    state = book?.state || E.create(0,geared,exchange);
     selected = E.puzzle(state.level).source;
     pendingHint = highlighted = -1; showErrors = lockMode = reverseMode = false;
     message = {key:state.moves?'resumed':'ready'}; closeDialogs(); render(); save();
-  };
+  }
   function previewPair(index) {
     index = Number(index);
     for (const tile of board.children) {
@@ -292,6 +328,9 @@
       setSelected(Math.max(0, Math.min(p.size - 1, r)) * p.size + Math.max(0, Math.min(p.size - 1, c)), true); return;
     }
     const key = event.key.toLowerCase();
+    if(exchange && (key==='x'||(swapping&&key==='escape'))){
+      event.preventDefault();if(!event.repeat) $('swap-switch').click();return;
+    }
     if (['enter',' ','q','f','u','z','h'].includes(key)) {
       event.preventDefault(); if (event.repeat) return;
       if (key === 'f') perform({ type: 'lock', index: selected });
@@ -300,10 +339,16 @@
       else perform({ type: 'rotate', index: selected, turns: key === 'q' || event.shiftKey ? -1 : 1 });
     }
   });
+  $('swap-switch').addEventListener('click',()=>{
+    swapping=!swapping;held=pendingHint=highlighted=-1;lockMode=reverseMode=false;
+    message={key:'turnStatus'};render();
+  });
   $('lock-mode').addEventListener('click', () => {
+    held=-1;swapping=false;
     lockMode = !lockMode; highlighted = -1; pendingHint = -1; message = { key: lockMode ? 'lockOn' : 'lockOff' }; render();
   });
   $('reverse-mode').addEventListener('click', () => {
+    held=-1;swapping=false;
     reverseMode = !reverseMode; lockMode = false; pendingHint = -1; highlighted = -1;
     message = { key: reverseMode ? 'reverseOn' : 'reverseOff' }; render();
   });

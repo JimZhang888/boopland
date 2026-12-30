@@ -1,5 +1,6 @@
 BooplandI18n.register('window-deck', {
   'zh-CN': {
+    fit: "把底牌的一招拖到大牌同列。有 ↻ 时可跨列，会带动整排。",
     title: '这张牌有个洞',
     goal: '剪开招式牌，让底牌补位。保留空格给下一击蓄力，还是挖洞换弓挡住远敌？',
     help: '玩法',
@@ -53,6 +54,7 @@ BooplandI18n.register('window-deck', {
     excess: '出招过重。等号目标不能超过。',
   },
   en: {
+    fit: "Drag a lower move to its column. With ↻, cross columns to shift the whole row.",
     title: 'Cutout Cards',
     goal: 'Cut windows to reveal moves underneath. Keep a blank to charge your next hit or make room for a bow?',
     help: 'How to play',
@@ -108,6 +110,7 @@ BooplandI18n.register('window-deck', {
     excess: 'Too strong. Match the exact target.',
   },
   ja: {
+    fit: "下の技を同じ列へドラッグ。↻があれば別の列へ動かすと列全体が回る。",
     title: '穴あきカード',
     goal: '技のカードを切って下の技を使おう。空白で力をためる？ 弓に替える？',
     help: '遊び方',
@@ -161,6 +164,7 @@ BooplandI18n.register('window-deck', {
     excess: '強すぎ。目標を超えないで。',
   },
   ko: {
+    fit: "아래 기술을 같은 칸으로 끌어요. ↻가 있으면 다른 칸으로 끌어 줄 전체를 돌려요.",
     title: '구멍 난 카드',
     goal: '카드에 창을 내면 아래 기술이 나와요. 빈칸으로 힘을 모을까요, 활로 바꿀까요?',
     help: '게임 방법',
@@ -214,6 +218,7 @@ BooplandI18n.register('window-deck', {
     excess: '너무 세요. 목표를 넘지 마세요.',
   },
   fr: {
+    fit: "Glisse un coup du bas dans sa colonne. Avec ↻, change de colonne pour décaler toute la rangée.",
     title: 'Cartes à découper',
     goal: 'Découpe une fenêtre pour révéler un coup. Garde une case vide pour charger ou découvre un arc.',
     help: 'Comment jouer',
@@ -268,6 +273,7 @@ BooplandI18n.register('window-deck', {
     excess: 'Trop fort. Vise la valeur exacte.',
   },
   de: {
+    fit: "Zieh einen Zug in seine Spalte. Mit ↻ verschiebt ein Spaltenwechsel die ganze Reihe.",
     title: 'Karten mit Durchblick',
     goal: 'Schneide Fenster für neue Züge. Lässt du ein Feld zum Aufladen frei oder legst du den Bogen frei?',
     help: 'Spielregeln',
@@ -322,6 +328,7 @@ BooplandI18n.register('window-deck', {
     excess: 'Zu stark. Genau treffen.',
   },
   es: {
+    fit: "Arrastra una jugada inferior a su columna. Con ↻, cambia de columna para girar la fila.",
     title: 'Cartas con ventana',
     goal: 'Recorta para revelar ataques. ¿Guardas un hueco para cargar o descubres un arco?',
     help: 'Cómo jugar',
@@ -377,6 +384,7 @@ BooplandI18n.register('window-deck', {
     excess: 'Demasiado fuerte. Iguala el valor.',
   },
   'pt-BR': {
+    fit: "Arraste o golpe de baixo para sua coluna. Com ↻, troque de coluna para girar a fileira.",
     title: 'Cartas com janelas',
     goal: 'Recorte para revelar golpes. Guarde um espaço para carregar ou abra uma janela para o arco.',
     help: 'Como jogar',
@@ -431,6 +439,7 @@ BooplandI18n.register('window-deck', {
     excess: 'Forte demais. Iguale o valor.',
   },
   "vi": {
+    fit: "Kéo chiêu dưới lên cùng cột. Có ↻ thì kéo sang cột khác để xoay cả hàng.",
     "title": "Lá bài có lỗ",
     "goal": "Cắt ô trên lá bài để lộ chiêu bên dưới. Giữ ô trống để tích lực hay cắt lấy cung bắn địch ở xa?",
     "help": "Cách chơi",
@@ -484,6 +493,7 @@ BooplandI18n.register('window-deck', {
     "excess": "Quá mạnh. Đừng vượt mức có dấu =."
   },
   "tr": {
+    fit: "Alttaki hamleyi kendi sütununa sürükle. ↻ varsa sütun değiştirerek tüm sırayı döndür.",
     "title": "Delikli kart",
     "goal": "Kartta delik açıp alttaki hamleyi kullan. Boş kareyi güç toplamak için mi bırakacaksın, uzaktaki düşman için yayı mı çıkaracaksın?",
     "help": "Nasıl oynanır",
@@ -537,6 +547,7 @@ BooplandI18n.register('window-deck', {
     "excess": "Fazla hasar. = işaretli hedefi aşma."
   },
   "id": {
+    fit: "Seret jurus bawah ke kolomnya. Jika ada ↻, pindah kolom untuk memutar seluruh baris.",
     "title": "Kartu Berlubang",
     "goal": "Lubangi kartu untuk memakai jurus di bawahnya. Biarkan petak kosong untuk mengisi tenaga atau ambil busur untuk musuh jauh?",
     "help": "Cara bermain",
@@ -590,6 +601,7 @@ BooplandI18n.register('window-deck', {
     "excess": "Terlalu kuat. Jangan melebihi target bertanda =."
   },
   "zh-TW": {
+    fit: "把底牌的一招拖到大牌同欄。有 ↻ 時可跨欄，會帶動整排。",
     "title": "這張牌有個洞",
     "goal": "剪開招式牌，讓底牌補位。保留空格給下一擊蓄力，還是挖洞換弓擋住遠敵？",
     "help": "玩法",
@@ -643,6 +655,7 @@ BooplandI18n.register('window-deck', {
     "excess": "出招過重。等號目標不能超過。"
   },
   "ru": {
+    fit: "Тяните ход снизу в свой столбец. При ↻ можно сменить столбец и сдвинуть весь ряд.",
     "title": "Карта с дыркой",
     "goal": "Вырежьте окошко в карте, чтобы открыть приём под ней. Оставить пустую клетку для усиления удара или достать лук для дальнего боя?",
     "help": "Как играть",
@@ -696,6 +709,7 @@ BooplandI18n.register('window-deck', {
     "excess": "Слишком сильно. Не превышайте число у знака =."
   },
   "it": {
+    fit: "Trascina la mossa sotto nella sua colonna. Con ↻, cambia colonna per ruotare la fila.",
     "title": "La carta col buco",
     "goal": "Ritaglia la carta per scoprire la mossa sottostante. Lasci uno spazio vuoto per caricare il colpo o scopri l’arco per colpire da lontano?",
     "help": "Come si gioca",

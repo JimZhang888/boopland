@@ -183,3 +183,8 @@ h2{font:700 24px var(--hand);margin:0}
   #map .drop{display:none}
 }
 :root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }
+
+#inside .decks{display:flex;gap:6px;margin-bottom:10px}
+.decks button{flex:1;padding:5px 9px;color:var(--moss);background:#f4ead9;font-weight:600;border:1px solid var(--stroke)}
+.decks [aria-pressed=true]{color:#fffdf2;background:var(--moss)}
+#app.gears #map{color:#29685e}

@@ -143,12 +143,12 @@
     hide($('traits'), !game.traits.length);
     write('log-count', count()+' ↗');
     disable($('pause'), !['playing', 'paused'].includes(game.status)); write('pause', game.status === 'paused' ? '▷' : 'Ⅱ'); attribute($('pause'), 'aria-label', t(game.status === 'paused' ? 'resume' : 'pause'));
-    disable($('ability'), !active || game.energy < (game.won ? 50 : 30) || game.cooldown > 0);
+    disable($('ability'), !active || (!game.dash && (game.energy < (game.won ? 50 : 30) || game.cooldown > 0)));
     const touch = stick || coarsePointer.matches;
     const effect = t(game.won ? 'surgeHint' : 'dashHint');
-    write('ability-name', t(game.won ? 'surge' : 'dash'));
-    write('ability-hint', touch ? effect.split(' · ')[0] : effect);
-    write('ability-symbol', game.won ? '◎' : '↝');
+    write('ability-name', t(game.dash ? 'brake' : game.won ? 'surge' : 'dash'));
+    write('ability-hint', game.dash ? '↺' : touch ? effect.split(' · ')[0] : effect);
+    write('ability-symbol', game.dash ? '↺' : game.won ? '◎' : '↝');
     write('energy-text', Math.floor(game.energy) + '%'); $('energy-fill').style.width = game.energy + '%'; attribute($('energy'), 'aria-valuenow', Math.floor(game.energy));
     attribute($('sound'), 'aria-pressed', String(sound)); attribute($('sound'), 'aria-label', t(sound ? 'soundOff' : 'soundOn'));
     attribute($('sound-mark'), 'd', sound ? 'M17 8q5 4 0 8m3-11q7 7 0 14' : 'm17 9 5 6m0-6-5 6');
@@ -218,7 +218,7 @@
     if (audioContext?.state === 'running') audioContext.suspend().catch(() => {});
     updateUI(); scene.draw(0);
   }
-  function ability() { unlockAudio(); if (game.ability()) { events(); updateUI(); } }
+  function ability() { unlockAudio(); if (game.brake() || game.ability()) { events(); updateUI(); } }
   function pick(index){
     if (!game.choose(index)) return;
     clearInput(); toast('trait'+game.traits.at(-1));

@@ -655,6 +655,13 @@ function solve(L, state, limit = 22000) {
 const boot = l => l.stacks.slice();
 const stamp = s => s.join('/');
 const done = (l, s) => s.every((a, i) => a === l.goal[i]);
+// A workshop spring redirects incoming top throws, in either direction.
+// Bottom slides still stop directly under the spring.
+function landing(l, key) {
+  const right = key[2] === 'r';
+  const next = Number(key[1]) + Number(right);
+  return key[3] === 't' && l.springs?.includes(next) ? next + (right ? 1 : -1) : next;
+}
 function options(l, s) {
   const tumble = (v, j) => {
     if (l.invert?.includes(j) && v[j].length > 1) v[j] = [...v[j]].reverse().join('');
@@ -676,11 +683,13 @@ function options(l, s) {
         v[src] = t.slice(height);
         a[key + 'b'] = tumble(v, dst);
       }
-      if (u.length < 3 && l.ramps[i] && (t.length > 1 || !l.high)) {
+      const land = landing(l, key + 't');
+      const base = floor[land];
+      if (base.length < 3 && l.ramps[i] && (t.length > 1 || !l.high)) {
         const v = floor.slice();
-        v[dst] = u || t.length === 1 ? u + t.slice(-1) : t.slice(-1).toUpperCase();
+        v[land] = base || t.length === 1 ? base + t.slice(-1) : t.slice(-1).toUpperCase();
         v[src] = t.slice(0, -1);
-        a[key + 't'] = tumble(v, dst);
+        a[key + 't'] = tumble(v, land);
       }
     }
   });
@@ -911,11 +920,20 @@ function stone(x, y, z = 1) {
   );
 }
 const movable = (id, x, y, art) => group(x, y, art, 1, 0, `data-key="${id}" data-x="${x}" data-y="${y}"`);
+const springInk = '#76559b';
+function actionLabel(a) {
+  if (a?.endsWith('t') && L.springs?.length) {
+    const start = Number(a[1]) + Number(a[2] === 'l');
+    const end = landing(L, a);
+    if (Math.abs(end - start) > 1) return t('spring') + ' · ' + (start + 1) + ' → ' + (end + 1);
+  }
+  return t(a);
+}
 function button(a, x, y, w, h, art, visible = false) {
   const on = a && a in valid;
   const marked = a === cue && cue;
   const f = visible ? (on ? '#fff9e9' : '#e6ddc9') : 'transparent';
-  let attrs = on ? `data-a="${a}" role="button" tabindex="0" aria-label="${t(a)}"` : '';
+  let attrs = on ? `data-a="${a}" role="button" tabindex="0" aria-label="${actionLabel(a)}"` : '';
   return group(
     x,
     y,
@@ -1002,6 +1020,8 @@ function paint(l, s) {
       label(x(i), 10, i + 1, 16, '#8c6547') +
       shadow(x(i), 235, 42) +
       snowStack(v.toLowerCase(), x(i), flying ? 128 : 236, z, true);
+    if (l.springs?.includes(i))
+      a += group(x(i), 80, rect(-15, -8, 30, 16, springInk, 6, I) + line('M-8 3l8 -6 8 6', I, 2.8));
     if (l.invert?.includes(i))
       a +=
         rect(x(i) - dx * 0.42, 233, dx * 0.84, 17, wash('apple'), 6, '#964925') +
@@ -1034,6 +1054,7 @@ function paint(l, s) {
     for (let j of [0, 1]) {
       let key = 'g' + i + (j ? 'r' : 'l'),
         offset = (j ? 1 : -1) * dx * 0.235;
+      const spring = l.springs?.includes(i + j);
       const make = (top, act) =>
         button(
           act,
@@ -1041,7 +1062,9 @@ function paint(l, s) {
           top ? 43 : 276,
           dx * 0.465,
           50,
-          arrow(0, 0, j ? 0 : 180, act in valid ? (top ? A : M) : '#baaf9d', 0.83),
+          top && spring
+            ? group(0, 0, line('M-10 -7l8 7 -8 7M0 -7l8 7 -8 7', act in valid ? springInk : '#baaf9d', 3.5), 1, j ? 0 : 180)
+            : arrow(0, 0, j ? 0 : 180, act in valid ? (top ? A : M) : '#baaf9d', 0.83),
           true,
         );
       if (l.ramps[i]) a += make(true, key + 't');
@@ -1077,7 +1100,7 @@ function controls(l, s) {
           activeStack +
             1 +
             (high ? (direction === 1 ? ' ↗ ' : ' ↖ ') : direction === 1 ? ' → ' : ' ← ') +
-            (activeStack + 1 + direction),
+            (landing(l, a) + 1),
         ),
       );
     }
@@ -1091,6 +1114,7 @@ function gesture(dx, dy, p) {
   return key + (p.y < 173 || dy < -24 ? 't' : 'b');
 }
 function message(l, s) {
+  if (l.springs?.length && !s.some(v => v.toLowerCase() !== v)) return 'springTip';
   return activeStack >= 0
     ? 'picked'
     : s.some(v => v.toLowerCase() !== v)
@@ -1113,7 +1137,7 @@ function lessons() {
 }
 
 function forecast(l, s, next, key) {
-  const j = Number(key[1]) + Number(key[2] === 'r');
+  const j = landing(l, key);
   const dx = 400 / s.length,
     x = 10 + dx * (j + 0.5);
   return group(
@@ -1126,7 +1150,18 @@ function forecast(l, s, next, key) {
 
 const hasVariant = l => !!l.invert,
   isPair = a => a < 18;
+function canSpring(l, i) {
+  return i > 0 && i < l.gates.length && (l.ramps[i - 1] || l.ramps[i]);
+}
 function applyEdit(l, a, b) {
+  if (a === b && canSpring(l, a - 24)) {
+    const i = a - 24;
+    if (l.springs?.includes(i)) {
+      l.springs = l.springs.filter(item => item !== i);
+      if (!l.springs.length) delete l.springs;
+    } else l.springs = [...(l.springs || []), i];
+    return true;
+  }
   if (a >= 20 && a < 20 + l.gates.length && a === b) {
     l.gates[a - 20] = 3 - l.gates[a - 20];
     return true;
@@ -1145,7 +1180,11 @@ function editorArt(l) {
   for (let i = 0; i < l.stacks.length; i++) {
     const x = 12 + dx * (i + 0.5),
       p = l.stacks[i];
-    svg += label(x, 29, i + 1, 19, K);
+    const spring = l.springs?.includes(i);
+    svg += canSpring(l, i)
+      ? editHit(24 + i, x, 26, 64, 50, rect(-31, -20, 62, 40, spring ? springInk : W, 9, springInk) +
+          label(-12, 0, i + 1, 22, spring ? W : K) + label(13, 1, '⇈', 22, spring ? W : springInk))
+      : label(x, 29, i + 1, 19, K);
     svg += loop(p.length, j => editHit(3 * i + j, x, 208 - j * 61, dx * 0.73, 61, ball(p[j], 0, 0, 0.91)));
     svg += rect(x - dx * 0.43, 239, dx * 0.86, 11, l.invert?.includes(i) ? A : B, 4, Line);
     if (l.invert?.includes(i)) svg += label(x, 265, '↻', 23, A);
@@ -1175,7 +1214,7 @@ function editHit(id, x, y, w, h, content = '') {
       rect(-w / 2, -h / 2, w, h, hot ? '#ffc76744' : 'transparent', 8, hot ? A : '#a877441c', hot ? 3.6 : 1.2),
     1,
     0,
-    `data-part="${id}" tabindex="0" role="button" aria-label="${t('piece')} ${id + 1}"`,
+    `data-part="${id}" tabindex="0" role="button" aria-label="${id >= 24 ? t('spring') + ' ' + (id - 23) : t('piece') + ' ' + (id + 1)}"`,
   );
 }
 function workshopImage(l) {
@@ -1210,9 +1249,9 @@ function newRecipe(set = mode, number = index) {
   return catalogId + '-' + (set ? 'A' : 'C') + tileCode(number + 1).padStart(2, '0') + '-';
 }
 let tab = 0, workshop;
-function beginStudio() {
+function beginStudio(initial = newRecipe()) {
   workshop = window.BooplandPuzzleWorkshop({
-    initial: newRecipe(),
+    initial,
     templates: [levels, extraLevels].map((list, set) => list.map((_, i) => newRecipe(set, i))),
     t: (key, values) => BooplandI18n.t(scope + '.' + key, values),
     applyRecipe, editorArt, tileCode, isPair,
@@ -1255,7 +1294,7 @@ function drawShelf(detail) {
     )
     .join('');
   const tally = `<div class="tally">✓ <b>${count} / ${all.length}</b><i>★</i> <b>${total} / ${all.length * 3}</b></div>`;
-  detail.innerHTML = `<div id="tabs">${tabs}</div>${info}${tab === 2 ? `<button class="primary" id="create">✎ ${t('edit')}</button>` : ''}${all.length ? tally : ''}<div class="pages">${pages}</div>`;
+  detail.innerHTML = `<div id="tabs">${tabs}</div><button id="spring">⇈ ${t('spring')}</button>${info}${tab === 2 ? `<button class="primary" id="create">✎ ${t('edit')}</button>` : ''}${all.length ? tally : ''}<div class="pages">${pages}</div>`;
 }
 function enter(which, i, resume = 'map') {
   mode = which;
@@ -1492,7 +1531,7 @@ function draw(k) {
     : cue === 'undo'
       ? t('stuck')
       : cue
-        ? t('show') + ' · ' + t(cue)
+        ? t('show') + ' · ' + actionLabel(cue)
         : t(
             mode && hasVariant(L) && moves.length === 0 && catalogId !== 424 && catalogId !== 423
               ? 'challenge'
@@ -1507,7 +1546,7 @@ function draw(k) {
     : controls(L, S)
         .map(
           ({ a, icon, lead, caption }) =>
-            `<button data-a="${a}" class="${a === cue ? 'cue' : a in valid ? (lead ? 'lead' : '') : 'dim'} ${icon ? 'arrow' : ''}" aria-label="${t(a)}" title="${t(a)}" ${a in valid ? '' : 'disabled'}>${caption ?? (icon ? '' : t(a))}${icon || ''}</button>`,
+            `<button data-a="${a}" class="${a === cue ? 'cue' : a in valid ? (lead ? 'lead' : '') : 'dim'} ${icon ? 'arrow' : ''}" aria-label="${actionLabel(a)}" title="${actionLabel(a)}" ${a in valid ? '' : 'disabled'}>${caption ?? (icon ? '' : t(a))}${icon || ''}</button>`,
         )
         .join('');
 }
@@ -1542,6 +1581,7 @@ function show(kind) {
     drawShelf(detail);
   } else if (kind === 'studio') {
     workshop.mount(detail);
+    detail.querySelector('.muted').textContent = t('springEdit') + ' ' + t('share');
   } else if (kind === 'record') {
     detail.innerHTML = `<svg id="mini" aria-hidden="true" viewBox="0 0 420 380" stroke-linecap="round" stroke-linejoin="round"></svg>
   <div class="tally"><button id="previous" aria-label="${t('previous')}">←</button><input type="range" id="playhead" min="0" max="${records[index].route.length}" value="${frame}" aria-label="${t('position')}"><button id="forward" aria-label="${t('forward')}">→</button></div><b id="moveLabel"></b>`;
@@ -1555,6 +1595,7 @@ function show(kind) {
       (mode && hasVariant(L)
         ? `<h3>${t('chapter')}</h3><p class="tipLine">${t(L.echo?.length === 2 ? 'echo2' : 'challenge')} ${t('extra')}</p>`
         : '') +
+      `<p class="tipLine">⇈ ${t('spring')} · ${t('springTip')}</p>` +
       ['go', 'guide', 'tip']
         .map(
           (k, i) =>
@@ -1590,6 +1631,7 @@ el('detail').onclick = e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.tab !== undefined) openShelf(Number(b.dataset.tab));
+  else if (b.id === 'spring') beginStudio('424-C07-PP');
   else if (b.id === 'create') beginStudio();
   else if (b.id === 'advance') next();
   else if (b.id === 'review') {

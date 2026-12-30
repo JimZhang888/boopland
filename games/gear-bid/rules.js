@@ -49,6 +49,22 @@ const rules = (() => {
       end = u.index === s.orders.length ? Math.sign(net(u)) || 2 : 0;
     return { ...u, turn: 1 - s.turn, price: m % 10, end };
   }
+  // A quote is binding only on confirmation. Explore one response, then
+  // price the following lot from the other side of the trade.
+  function quoteTrial(s, move, reply, counter) {
+    if (![1, 2].includes(reply) || !moves(s).includes(move)) return null;
+    const order = apply(s, move);
+    if (order.end) return null;
+    const account = settle(order, reply);
+    const limit = account.index === s.orders.length ? -1 : cap(account);
+    if (limit === 0) counter = 0;
+    const valid = limit >= 0 && Number.isInteger(counter) && counter >= (limit ? 1 : 0) && counter <= limit;
+    const price = valid ? counter : null;
+    const results = valid
+      ? [1, 2].map((side) => settle(apply(order, reply * 10 + price), side))
+      : [];
+    return { account, limit, price, results };
+  }
   const memo = new WeakMap();
   function evalTurn(s) {
     if (s.end) return [null, 0];
@@ -77,6 +93,7 @@ const rules = (() => {
     apply,
     net,
     settle,
+    quoteTrial,
     cap,
     best,
     quality: best,

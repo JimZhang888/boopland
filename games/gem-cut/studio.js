@@ -71,6 +71,7 @@
     return {level,stack,state:stack.at(-1)};
   }
   let level,state,stack,pose,depth,cuts,target,preview,hits,drag,spin=0;
+  let copies=1,plan=[];
   let inspect=false,inspected=0,burst=null,turn=null,frame=0,changed=false,assisted=false;
   let panel='',work,setting=0,displayPose,pendingVariant;
   const snapshot=()=>({cuts,pose,depth,variant:level.variant});
@@ -83,7 +84,7 @@
     pose=item?.pose||level.pose;depth=clamp(item?.depth??level.depth,-.44,1);
     book.index=i;
     target=0;changed=cuts.length>0 || Math.abs(depth-level.depth)>.0001 || pose.some((row,j)=>norm(sub(row,level.pose[j]))>.0001);
-    spin=0;
+    spin=0;copies=1;
     save(); refresh();
   }
   function cancelMotion(){
@@ -94,12 +95,22 @@
   function active() {return !state.failure&&!actionReady()}
   function project() {
     if(state.matches[target]!==0)target=state.matches.indexOf(0);
-    preview=active()?G.slice(level,state,onScreen(pose,blade),depth):null;
+    plan=active()?G.radial(level,state,pose,depth,copies):[];
+    preview=plan.at(-1)?.state||null;
+    if(plan.length>1){
+      const caps=preview.faces.filter(f=>f.id>=100+state.count);
+      preview={...preview,cap:caps[0],caps};
+    }
     if(!preview){inspect=false;inspected=0}
   }
   function message() {
     if(state.failure)return ['failed'+state.failure,'bad'];
     if(actionReady())return [level.free?'polish':'ready','good'];
+    if(copies>1){
+      if(!preview)return ['ringMiss','bad'];
+      if(preview.failure)return [preview.failure,'bad'];
+      return ['ringRule',preview.ready?'good':''];
+    }
     if(!preview)return [depth<0?'empty':state.count&&!changed&&!level.free?(target>=0?'target':'move'):'miss',changed?'bad':''];
     if(inspect && !preview.failure)return ['section',''];
     if(level.free)return [state.ready?'freeGo':'freeTip',''];
@@ -130,6 +141,12 @@
     text($('name'),name(index));label($('choose'),t('orders')+' · '+name(index));
     text($('mode').lastElementChild,t(free?'orders':'free'));
     $('mode').firstElementChild.firstElementChild.setAttribute('href',free?'#i-list':'#i-gem');
+    const canRepeat=!blocked&&level.limit-state.count>=2&&(free||index>=3);
+    $('dragText').hidden=canRepeat;
+    $('ring').hidden=!canRepeat;
+    $('ring').setAttribute('aria-pressed',String(copies>1));
+    text($('ring').lastElementChild,'×'+copies);
+    label($('ring'),t('radial')+' ×'+copies+' · '+t('ringRule'));
     const next=preview||state;
     function metric(id,from,to,fine,danger,suffix='') {
       const b=$(id).querySelector('strong');
@@ -243,8 +260,11 @@
     if(!preview||!active())return;
     const removed=G.trim(state.cracks,mul(onScreen(pose,blade),-1),-depth);
     const piece=G.clip(state.faces,mul(onScreen(pose,blade),-1),-depth,-1).faces;
-    cuts.push({pose,depth});
-    state=preview;stack.push(state);
+    for(const part of plan){
+      cuts.push({pose:part.pose,depth:part.depth});
+      stack.push(part.state);
+    }
+    state=stack.at(-1);copies=1;
     const oldDepth=depth;
     cancelMotion();
     if(!reduce.matches)burst={time:performance.now(),t:0,piece,removed,depth:oldDepth};
@@ -256,7 +276,7 @@
   function undo() {
     if(!cuts.length)return;
     cancelMotion();
-    ({pose,depth}=cuts.pop());stack.pop();state=stack.at(-1);target=0;
+    copies=1;({pose,depth}=cuts.pop());stack.pop();state=stack.at(-1);target=0;
     changed=true;save();refresh();sfx('move');
   }
   function spinView(axis,a) {
@@ -317,6 +337,11 @@
   $('preview').onclick=()=>{
     if(!preview)return;
     burst=null;inspect=!inspect;refresh();animate();sfx('move');
+  };
+  $('ring').onclick=()=>{
+    const sizes=[1,2,3,4,6,8].filter(n=>state.count+n<=level.limit);
+    copies=sizes[(sizes.indexOf(copies)+1)%sizes.length];
+    burst=null;changed=true;refresh();sfx('move');
   };
   $('cut').onclick=cut;
   $('undo').onclick=undo;
@@ -407,9 +432,9 @@
       button(a,t('close'),close);
       button(a,t('restart'),()=>load(level.index,true,pendingVariant),'primary');
     }else if(kind==='help'){
-      for(const [i,id] of ['spin','crack','target','star'].entries()){
+      for(const [i,id] of ['spin','crack','target','star','spin'].entries()){
         const row=append(body,'div','help-row');row.innerHTML=icon(id);
-        append(row,'span','',t('help'+(i+1)));
+        append(row,'span','',t(i===4?'ringRule':'help'+(i+1)));
       }
       if(matchMedia('(pointer:fine)').matches)noteLine(t('keys'));
       noteLine(note());

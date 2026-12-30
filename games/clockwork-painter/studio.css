@@ -299,3 +299,14 @@ main{padding-top:max(env(safe-area-inset-top),var(--top,0px),min(2dvh,15px));pad
 @media(max-width:360px){
   .pages:is(:lang(de),:lang(ru)) button{padding-inline:1px;letter-spacing:-.15px}
 }
+
+#erase[hidden]{display:none}
+#keys.sorting button{min-width:0;flex-direction:row;gap:5px;overflow-wrap:anywhere}
+#keys.sorting b{font-size:20px}
+#desk:has(.sorting) #goal{white-space:normal;text-wrap:balance;line-height:1.1}
+#book-mode{width:100%;min-height:44px;background:#f4e4c7;color:#754420;font-weight:700}
+@media(max-height:550px),(max-width:400px){
+  #desk:has(.sorting) #goal{font-size:11px}
+  #desk:has(.sorting) #clear span{display:none}
+  #desk:has(.sorting) #clear .ico{display:block}
+}

@@ -150,7 +150,14 @@
     power.replaceChildren(skill===null?t(powerKey):'↶ '+t(powerKey),el('b',f.dice[p]+'→'+(skill===null?changes[p]:f.cost.dice[p])));
     if (role!=='wright') power.append(pair(role==='skipper'?'water':'food',skill===null?'−1':'+1'));
     power.title = t(role+'Info');
-    $('role').textContent = t(role)+' ?';
+    $('role').textContent = t(role)+(camp&&state.day<7?' ⇄':' ?');
+    if(state.trade!==null) {
+      const k=state.trade;
+      power.disabled=false;
+      power.setAttribute('aria-pressed',true);
+      power.replaceChildren('↶ '+t('trade'),el('b',f.dice[k]+'→'+f.cost.dice[k]));
+      power.title=t('tradeTip');
+    }
     jobs.forEach(btn=>{
       const job=btn.dataset.job, toggle = job==='camp' && camp;
       const sim = {...state,tasks:tasks.slice()};
@@ -182,7 +189,7 @@
     $('hint').className = f.issue || f.result==='depleted' || late || (count===3 && f.result==='stranded')?'warning':'';
     $('commit').disabled = count!==3;
     $('commit').querySelector('span').textContent = t('commit');
-    $('clear').disabled = !history.length && !count && skill===null;
+    $('clear').disabled = !history.length && !count && skill===null && state.trade===null;
   }
   function renderEnd() {
     const {result,day,stock,survived} = state;
@@ -232,11 +239,36 @@
     }
     if (panel==='chart') {
       $('report').textContent=(state.guided?t('guide')+' · ':'')+'#'+state.seed+' · '+t(state.land)+' · '+t(state.land+'Info')+' '+t(state.role)+' · '+t(state.role+'Info');
+      const shifts=$('shifts');
+      shifts.hidden=!!state.result || state.day>=game.DAYS;
+      shifts.replaceChildren();
+      if(!shifts.hidden) {
+        shifts.append(el('b',t('trade')),el('p',t('tradeTip')));
+        const choices=el('div');
+        const now=game.conditions(state).dice,tomorrow=state.chart[state.day].dice;
+        for(let i=0;i<3;i++) {
+          const chosen=state.trade===i;
+          const swap=el('button',(i+1)+' · '+now[i]+' ⇄ '+tomorrow[i]);
+          swap.dataset.slot=i;
+          swap.className='secondary';
+          swap.disabled=!game.canTrade(state,i);
+          swap.setAttribute('aria-pressed',chosen);
+          swap.onclick=()=>{
+            if(!game.canTrade(state,i))return;
+            push(i);game.trade(state,i);selected=i;
+            saveAndRender();
+            shifts.querySelector('[data-slot="'+i+'"]').focus({preventScroll:true});
+          };
+          choices.append(swap);
+        }
+        shifts.append(choices);
+      }
       $('week').replaceChildren(...state.chart.map((d,i)=>{
         const c=game.conditions(state,i+1);
         const past=state.log[i], previous=game.restore(game.save(state),i);
-        const roll=past?game.hand(previous,past.skill):i+1===state.day?game.hand(state):d.dice;
+        const roll=past?game.hand({...previous,trade:past.trade},past.skill):i+1===state.day?game.hand(state):c.dice;
         const li=el('li',el('b',String(i+1)),icon(c.weather),el('strong',roll.join(' · ')),pair('water','−'+c.water),pair('food','−'+c.food));
+        if((past?.trade??(i+1===state.day?state.trade:null))!=null)li.append('⇄');
         if(c.wood) li.append(pair('wood','+1'));
         if (past) {
           const next=game.restore(game.save(state),i+1);
@@ -347,14 +379,15 @@
   };
   $('skill').onclick=()=>{
     push(selected);
-    state.skill=state.skill===null?selected:null;
+    if(state.trade!==null)state.trade=null;
+    else state.skill=state.skill===null?selected:null;
     saveAndRender();
   };
   $('clear').onclick=()=>{
     announce();
     const undo=history.pop();
     selected=undo?.index??0;
-    Object.assign(state,undo?.plan??{tasks:[null,null,null],skill:null,supply:'water'});
+    Object.assign(state,undo?.plan??{tasks:[null,null,null],skill:null,trade:null,supply:'water'});
     saveAndRender();
   };
   jobs.forEach(btn=>btn.onclick=()=>assign(selected,btn.dataset.job));

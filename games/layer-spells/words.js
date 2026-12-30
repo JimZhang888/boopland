@@ -1,5 +1,8 @@
 BooplandI18n.register('layer-spells', {
   "zh-CN": {
+    "split": "拆招",
+    "firstCast": "出首招",
+    "splitTip": "选混合或分次。字母跟着敌人，数字是每招后体力。只执行首招。",
     "help": "玩法",
     "close": "关闭",
     "again": "重来",
@@ -95,6 +98,9 @@ BooplandI18n.register('layer-spells', {
     "makeHow": "左边是瓶口。点液层换色，点敌人改体力，点火焰换盾，箭头切换轮转。"
   },
   "en": {
+    "split": "Split",
+    "firstCast": "Cast first",
+    "splitTip": "Choose mixed or separate. Letters track foes, numbers show health after each spell. Only the first casts.",
     "help": "How to play",
     "close": "Close",
     "again": "Retry",
@@ -190,6 +196,9 @@ BooplandI18n.register('layer-spells', {
     "makeHow": "Left pours first. Tap layers, enemies and flames for colour, HP and shields. Arrow toggles rotation."
   },
   "ja": {
+    "split": "分ける",
+    "firstCast": "初手発動",
+    "splitTip": "混合か別々か選択。文字は敵、数字は各技後の体力。初手のみ発動。",
     "help": "遊び方",
     "close": "閉じる",
     "again": "やり直す",
@@ -285,6 +294,9 @@ BooplandI18n.register('layer-spells', {
     "makeHow": "左から注ぐ。層、敵、炎で色、体力、盾を変更。矢印で回転。"
   },
   "ko": {
+    "split": "나누기",
+    "firstCast": "첫 수",
+    "splitTip": "혼합 또는 분리를 골라요. 글자는 적, 숫자는 매 턴 체력. 첫 수만 써요.",
     "help": "게임 방법",
     "close": "닫기",
     "again": "다시",
@@ -380,6 +392,9 @@ BooplandI18n.register('layer-spells', {
     "makeHow": "왼쪽부터 부어요. 층과 적, 불로 색과 체력, 방패를 바꿔요. 화살표로 회전해요."
   },
   "fr": {
+    "split": "Diviser",
+    "firstCast": "1er sort",
+    "splitTip": "Mélange ou sépare. Lettres pour les ennemis, chiffres pour la vie après chaque sort. Seul le premier part.",
     "help": "Règles",
     "close": "Fermer",
     "again": "Rejouer",
@@ -475,6 +490,9 @@ BooplandI18n.register('layer-spells', {
     "makeHow": "Gauche en premier. Touche couche, ennemi, feu pour couleur, PV, bouclier. Flèche pour tourner."
   },
   "de": {
+    "split": "Teilen",
+    "firstCast": "1. Zauber",
+    "splitTip": "Mischen oder trennen. Buchstaben markieren Gegner, Zahlen das Leben nach jedem Zauber. Nur der erste wird gewirkt.",
     "help": "Anleitung",
     "close": "Schließen",
     "again": "Neustart",
@@ -570,6 +588,9 @@ BooplandI18n.register('layer-spells', {
     "makeHow": "Links zuerst. Schicht, Gegner, Feuer ändern Farbe, LP, Schild. Pfeil dreht."
   },
   "es": {
+    "split": "Dividir",
+    "firstCast": "1.ª jugada",
+    "splitTip": "Mezcla o separa. Las letras siguen enemigos, los números indican vida tras cada hechizo. Solo lanzas el primero.",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "again": "Reiniciar",
@@ -665,6 +686,9 @@ BooplandI18n.register('layer-spells', {
     "makeHow": "Izquierda primero. Capa, enemigo y fuego cambian color, vida y escudo. Flecha para rotar."
   },
   "pt-BR": {
+    "split": "Separar",
+    "firstCast": "1º golpe",
+    "splitTip": "Misture ou separe. Letras seguem inimigos, números mostram vida após cada golpe. Só o primeiro é lançado.",
     "help": "Como jogar",
     "close": "Fechar",
     "again": "Reiniciar",
@@ -760,6 +784,9 @@ BooplandI18n.register('layer-spells', {
     "makeHow": "Esquerda primeiro. Camada, inimigo e fogo mudam cor, vida e escudo. Seta gira."
   },
   "vi": {
+    "split": "Tách",
+    "firstCast": "Ra chiêu đầu",
+    "splitTip": "Chọn trộn hay tách. Chữ theo địch, số là máu sau mỗi chiêu. Chỉ tung chiêu đầu.",
     "help": "Cách chơi",
     "close": "Đóng",
     "again": "Chơi lại",
@@ -855,6 +882,9 @@ BooplandI18n.register('layer-spells', {
     "makeHow": "Bên trái là miệng bình. Chạm lớp thuốc để đổi màu, chạm địch để đổi máu, chạm lửa để bật tắt khiên. Mũi tên bật tắt đổi hàng."
   },
   "tr": {
+    "split": "Ayır",
+    "firstCast": "İlk hamle",
+    "splitTip": "Karıştır ya da ayır. Harfler düşmanı, sayılar her büyü sonrası canı gösterir. Sadece ilkini yaparsın.",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "again": "Baştan",
@@ -950,6 +980,9 @@ BooplandI18n.register('layer-spells', {
     "makeHow": "Şişenin ağzı solda. Renk için katmana, can için düşmana, kalkanı açıp kapatmak için aleve dokun. Okla sıra dönüşünü aç veya kapat."
   },
   "id": {
+    "split": "Pisah",
+    "firstCast": "Jurus awal",
+    "splitTip": "Campur atau pisahkan. Huruf menandai musuh, angka menunjukkan nyawa setelah tiap jurus. Hanya jurus pertama dipakai.",
     "help": "Cara bermain",
     "close": "Tutup",
     "again": "Ulang",
@@ -1045,6 +1078,9 @@ BooplandI18n.register('layer-spells', {
     "makeHow": "Mulut botol di kiri. Ketuk lapisan untuk mengubah warna, musuh untuk mengubah HP, dan api untuk mengatur perisai. Panah mengaktifkan atau mematikan rotasi."
   },
   "zh-TW": {
+    "split": "拆招",
+    "firstCast": "出首招",
+    "splitTip": "選混合或分次。字母跟著敵人，數字是每招後體力。只執行首招。",
     "help": "玩法",
     "close": "關閉",
     "again": "重來",
@@ -1140,6 +1176,9 @@ BooplandI18n.register('layer-spells', {
     "makeHow": "左邊是瓶口。點液層換色，點敵人改體力，點火焰換盾，箭頭切換輪轉。"
   },
   "ru": {
+    "split": "Разделить",
+    "firstCast": "Первый ход",
+    "splitTip": "Смешать или разделить. Буквы — враги, числа — здоровье после каждого хода. Играется лишь первый.",
     "help": "Как играть",
     "close": "Закрыть",
     "again": "Заново",
@@ -1235,6 +1274,9 @@ BooplandI18n.register('layer-spells', {
     "makeHow": "Горлышко слева. Коснись слоя, чтобы изменить цвет, врага — чтобы настроить здоровье, огня — чтобы включить или убрать щит. Стрелка меняет порядок движения."
   },
   "it": {
+    "split": "Dividi",
+    "firstCast": "Prima mossa",
+    "splitTip": "Mescola o separa. Le lettere seguono i nemici, i numeri mostrano la vita dopo ogni mossa. Esegui solo la prima.",
     "help": "Come si gioca",
     "close": "Chiudi",
     "again": "Riavvia",

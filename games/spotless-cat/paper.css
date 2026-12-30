@@ -839,3 +839,8 @@ dialog .modal:has(#craft) #detail {
 #detail > .reward + .tally i {
   margin-inline: 6px;
 }
+
+@media (max-width: 430px) {
+  #detail #tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+}
+#tabs button[data-tab="3"]::before { content: "✦ "; }

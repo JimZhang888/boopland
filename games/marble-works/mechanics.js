@@ -317,5 +317,30 @@ const Marble = (() => {
     const points=values.reduce((s,v)=>s+v,0);
     return {parts,beats,values,points,grade:points===100?'S':points>=90?'A':points>=80?'B':'C'};
   }
-  return {levels,dx,dz,step,tile,turns,fit,port,run,position,trace,score};
+  // A linked knob advances its own track and the next marked track.
+  // Generate a scrambled, already-built board separate from level records.
+  function rotatePair(b,a,index){
+    const next=a.slice(),n=b.gears.indexOf(index);
+    if(n<0)return a;
+    for(const i of [index,b.gears[(n+1)%b.gears.length]]){
+      const p=a[i];next[i]={...p,d:(p.d+1)%turns(p.k)};
+    }
+    return next;
+  }
+  function repair([source,count,mix]){
+    const level=levels[source-1],grid=level.a.slice();
+    for(const [i,p] of level.guide)grid[i]=p;
+    const gears=level.guide.filter(([,p])=>turns(p.k)>1)
+      .sort((a,b)=>turns(b[1].k)-turns(a[1].k)).slice(0,count).map(([i])=>i);
+    const b={...level,gears,source,free:true,stock:{},tip:'pairRule',guide:[],
+      a:grid.map((p,i)=>p&&({...p,f:!gears.includes(i)}))};
+    for(const letter of mix)b.a=rotatePair(b,b.a,gears[Number(letter)]);
+    return b;
+  }
+  const repairs=[
+    [3,3,'1022'], [4,3,'01'], [7,3,'11'], [8,3,'01'],
+    [12,3,'01'], [23,4,'0131'], [31,4,'012'], [14,4,'01'],
+    [29,4,'012'], [35,5,'014'], [38,5,'3122'], [40,5,'132']
+  ].map(repair);
+  return {repairs,rotatePair,levels,dx,dz,step,tile,turns,fit,port,run,position,trace,score};
 })();

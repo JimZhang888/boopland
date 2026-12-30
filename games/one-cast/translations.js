@@ -1,5 +1,7 @@
 BooplandI18n.register('fishing', {
   "zh-CN": {
+    "flexTip": "松开回弹到虚线",
+    "flexRule": "收线时左右拖动按钮（或按 ← →）压竿或提竿，暂时改变张力。松开后指针会向虚线回弹。软竿的调节幅度更大。",
     "pageTitle": "一键钓鱼 · Boopland",
     "name": "一键钓鱼",
     "lake": "慢慢湖",
@@ -141,6 +143,8 @@ BooplandI18n.register('fishing', {
     "flags": "钓到旗标鱼额外加 250 分。"
   },
   "en": {
+    "flexTip": "Release to rebound to the dashed mark",
+    "flexRule": "While reeling, drag the button left to ease tension or right to raise it (or press ← →). Release and the needle springs toward the dashed mark. Soft rods bend further.",
     "pageTitle": "One Cast · Boopland",
     "name": "One Cast",
     "lake": "Slowwater Lake",
@@ -282,6 +286,8 @@ BooplandI18n.register('fishing', {
     "flags": "A flagged catch earns 250 extra."
   },
   "ja": {
+    "flexTip": "離すと破線に戻る",
+    "flexRule": "巻きながらボタンを左右にドラッグ（← →）すると、左で張力が下がり右で上がる。離すと針が破線に戻る。柔らかい竿ほど大きく曲がる。",
     "pageTitle": "ひと押し釣り · Boopland",
     "name": "ひと押し釣り",
     "lake": "のんびり湖",
@@ -423,6 +429,8 @@ BooplandI18n.register('fishing', {
     "flags": "旗の魚なら250点追加。"
   },
   "ko": {
+    "flexTip": "놓으면 점선으로 복귀",
+    "flexRule": "감을 때 버튼을 왼쪽으로 끌어 장력을 낮추거나 오른쪽으로 끌어 높여요(← →). 놓으면 바늘이 점선으로 돌아와요. 부드러운 낚싯대가 더 많이 휘어요.",
     "pageTitle": "원터치 낚시 · Boopland",
     "name": "원터치 낚시",
     "lake": "느긋한 호수",
@@ -564,6 +572,8 @@ BooplandI18n.register('fishing', {
     "flags": "깃발 물고기는 250점 추가."
   },
   "fr": {
+    "flexTip": "Relâchez pour revenir aux pointillés",
+    "flexRule": "En moulinant, glissez le bouton à gauche pour détendre ou à droite pour tendre (← →). Relâchez pour revenir aux pointillés. La canne souple plie davantage.",
     "pageTitle": "Un lancer · Boopland",
     "name": "Un lancer",
     "lake": "Lac tranquille",
@@ -705,6 +715,8 @@ BooplandI18n.register('fishing', {
     "flags": "Une prise au drapeau rapporte 250 points de plus."
   },
   "de": {
+    "flexTip": "Loslassen für Rückkehr zum Strich",
+    "flexRule": "Ziehe beim Einholen die Taste nach links für weniger Spannung, nach rechts für mehr (← →). Beim Loslassen federt der Zeiger zur gestrichelten Linie. Die weiche Rute biegt sich stärker.",
     "pageTitle": "Ein Wurf · Boopland",
     "name": "Ein Wurf",
     "lake": "Der stille See",
@@ -846,6 +858,8 @@ BooplandI18n.register('fishing', {
     "flags": "Ein Fang am Fähnchen bringt 250 Extrapunkte."
   },
   "es": {
+    "flexTip": "Suelta para volver a la marca",
+    "flexRule": "Al recoger, arrastra el botón a la izquierda para aflojar o a la derecha para tensar (← →). Al soltar, la aguja vuelve a la línea discontinua. La caña flexible se dobla más.",
     "pageTitle": "Un lance · Boopland",
     "name": "Un lance",
     "lake": "Lago tranquilo",
@@ -987,6 +1001,8 @@ BooplandI18n.register('fishing', {
     "flags": "Pesca en la bandera para sumar 250 puntos extra."
   },
   "pt-BR": {
+    "flexTip": "Solte para voltar à marca",
+    "flexRule": "Ao recolher, arraste o botão para a esquerda para aliviar ou à direita para tensionar (← →). Ao soltar, a agulha volta à linha tracejada. A vara flexível dobra mais.",
     "pageTitle": "Uma fisgada · Boopland",
     "name": "Uma fisgada",
     "lake": "Lago tranquilo",
@@ -1128,6 +1144,8 @@ BooplandI18n.register('fishing', {
     "flags": "Pesque na bandeira para ganhar mais 250 pontos."
   },
   "vi": {
+    "flexTip": "Thả để về vạch đứt",
+    "flexRule": "Khi thu dây, kéo nút sang trái để giảm lực căng hoặc sang phải để tăng (← →). Thả ra, kim bật về vạch đứt. Cần mềm uốn nhiều hơn.",
     "pageTitle": "Câu cá một chạm · Boopland",
     "name": "Câu cá một chạm",
     "lake": "Hồ Êm",
@@ -1269,6 +1287,8 @@ BooplandI18n.register('fishing', {
     "flags": "Câu cá có cờ được thêm 250 điểm."
   },
   "tr": {
+    "flexTip": "Bırakınca kesikli çizgiye döner",
+    "flexRule": "Sararken düğmeyi sola sürükleyerek gerilimi azalt, sağa sürükleyerek artır (← →). Bırakınca ibre kesikli çizgiye döner. Yumuşak kamış daha çok esner.",
     "pageTitle": "Tek dokunuşla balık · Boopland",
     "name": "Tek dokunuşla balık",
     "lake": "Sakin Göl",
@@ -1410,6 +1430,8 @@ BooplandI18n.register('fishing', {
     "flags": "Bayraklı balığı yakalarsan 250 ek puan alırsın."
   },
   "id": {
+    "flexTip": "Lepas untuk kembali ke garis putus",
+    "flexRule": "Saat menggulung, seret tombol ke kiri untuk mengendurkan atau ke kanan untuk menegangkan (← →). Saat dilepas, jarum kembali ke garis putus. Joran lentur lebih melengkung.",
     "pageTitle": "Sekali Pancing · Boopland",
     "name": "Sekali Pancing",
     "lake": "Danau Tenang",
@@ -1551,6 +1573,8 @@ BooplandI18n.register('fishing', {
     "flags": "Tangkap ikan bertanda bendera untuk tambahan 250 poin."
   },
   "zh-TW": {
+    "flexTip": "鬆開回彈到虛線",
+    "flexRule": "收線時左右拖曳按鈕（或按 ← →）壓竿或提竿，暫時改變張力。鬆開後指針會向虛線回彈。軟竿的調節幅度更大。",
     "pageTitle": "一鍵釣魚 · Boopland",
     "name": "一鍵釣魚",
     "lake": "慢慢湖",
@@ -1692,6 +1716,8 @@ BooplandI18n.register('fishing', {
     "flags": "釣到旗標魚額外加 250 分。"
   },
   "ru": {
+    "flexTip": "Отпусти для возврата к пунктиру",
+    "flexRule": "Подматывая леску, тяни кнопку влево, чтобы ослабить её, или вправо, чтобы натянуть (← →). Отпусти, и стрелка вернётся к пунктиру. Мягкая удочка гнётся сильнее.",
     "pageTitle": "Рыбалка в одно касание · Boopland",
     "name": "Рыбалка в одно касание",
     "lake": "Тихое озеро",
@@ -1833,6 +1859,8 @@ BooplandI18n.register('fishing', {
     "flags": "Рыба с флажком даёт 250 дополнительных очков."
   },
   "it": {
+    "flexTip": "Rilascia per tornare al tratteggio",
+    "flexRule": "Mentre recuperi, trascina il pulsante a sinistra per allentare o a destra per tendere (← →). Al rilascio la lancetta torna al tratteggio. La canna morbida si piega di più.",
     "pageTitle": "Pesca in un tocco · Boopland",
     "name": "Pesca in un tocco",
     "lake": "Lago quieto",

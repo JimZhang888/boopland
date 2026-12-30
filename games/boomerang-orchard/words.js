@@ -1,5 +1,7 @@
 BooplandI18n.register('orchard',{
   "zh-CN": {
+    "recall": "提前召回",
+    "recallTip": "去程时点「提前召回」或按 R，让飞镖从当前位置折返。橙色虚线预演立刻召回的路线，拖动狐狸还能变线。",
     "title": "回旋镖果园",
     "fruit": "果子",
     "throws": "剩余投数",
@@ -35,6 +37,8 @@ BooplandI18n.register('orchard',{
     "go": "出发"
   },
   "en": {
+    "recall": "Recall",
+    "recallTip": "Tap Recall or press R on the way out to turn back early. The orange dots show the return if you recall now. Drag the fox to steer.",
     "title": "Boomerang Orchard",
     "fruit": "Fruit",
     "throws": "Throws left",
@@ -70,6 +74,8 @@ BooplandI18n.register('orchard',{
     "go": "Play"
   },
   "ja": {
+    "recall": "呼び戻す",
+    "recallTip": "行きに「呼び戻す」か R で早めに折り返せます。オレンジの点線は今戻した時の道。キツネを動かして調整しよう。",
     "title": "ブーメラン果樹園",
     "fruit": "果物",
     "throws": "残り投数",
@@ -105,6 +111,8 @@ BooplandI18n.register('orchard',{
     "go": "開始"
   },
   "ko": {
+    "recall": "회수",
+    "recallTip": "날아갈 때 회수나 R을 누르면 바로 돌아와요. 주황 점선은 지금 돌아올 길이에요. 여우를 끌어 조절하세요.",
     "title": "부메랑 과수원",
     "fruit": "열매",
     "throws": "남은 횟수",
@@ -140,6 +148,8 @@ BooplandI18n.register('orchard',{
     "go": "시작"
   },
   "fr": {
+    "recall": "Rappel",
+    "recallTip": "À l’aller, touchez Rappel ou R pour revenir plus tôt. Les points orange montrent le retour immédiat. Déplacez le renard pour ajuster.",
     "title": "Verger boomerang",
     "fruit": "Fruits",
     "throws": "Lancers",
@@ -175,6 +185,8 @@ BooplandI18n.register('orchard',{
     "go": "Jouer"
   },
   "de": {
+    "recall": "Zurückholen",
+    "recallTip": "Beim Hinflug Zurückholen oder R drücken. Orange Punkte zeigen den sofortigen Rückweg. Ziehe den Fuchs zum Lenken.",
     "title": "Bumerang-Garten",
     "fruit": "Obst",
     "throws": "Würfe",
@@ -210,6 +222,8 @@ BooplandI18n.register('orchard',{
     "go": "Spielen"
   },
   "es": {
+    "recall": "Recuperar",
+    "recallTip": "Toca Recuperar o pulsa R a la ida para volver antes. Los puntos naranjas muestran el regreso inmediato. Mueve al zorro para dirigirlo.",
     "title": "Huerto bumerán",
     "fruit": "Fruta",
     "throws": "Tiros",
@@ -245,6 +259,8 @@ BooplandI18n.register('orchard',{
     "go": "Jugar"
   },
   "pt-BR": {
+    "recall": "Chamar",
+    "recallTip": "Toque em Chamar ou pressione R na ida para voltar antes. Os pontos laranja mostram a volta imediata. Arraste a raposa para ajustar.",
     "title": "Pomar de bumerangues",
     "fruit": "Frutas",
     "throws": "Lances",
@@ -280,6 +296,8 @@ BooplandI18n.register('orchard',{
     "go": "Jogar"
   },
   "vi": {
+    "recall": "Gọi về",
+    "recallTip": "Khi đang bay đi, chạm Gọi về hoặc nhấn R để quay lại ngay theo nét cam. Kéo cáo để chỉnh đường.",
     "title": "Vườn cây boomerang",
     "fruit": "Trái cây",
     "throws": "Lượt ném còn lại",
@@ -315,6 +333,8 @@ BooplandI18n.register('orchard',{
     "go": "Chơi"
   },
   "tr": {
+    "recall": "Geri çağır",
+    "recallTip": "Giderken Geri çağır veya R ile erken döndür. Turuncu noktalar anında dönüşü gösterir. Tilkiyi sürükleyerek yönlendir.",
     "title": "Bumerang bahçesi",
     "fruit": "Meyve",
     "throws": "Kalan atış",
@@ -350,6 +370,8 @@ BooplandI18n.register('orchard',{
     "go": "Oyna"
   },
   "id": {
+    "recall": "Panggil",
+    "recallTip": "Saat terbang keluar, ketuk Panggil atau tekan R untuk kembali lebih awal. Titik jingga menunjukkan jalur kembali saat ini. Seret rubah untuk mengarahkannya.",
     "title": "Kebun Bumerang",
     "fruit": "Buah",
     "throws": "Sisa lemparan",
@@ -385,6 +407,8 @@ BooplandI18n.register('orchard',{
     "go": "Main"
   },
   "zh-TW": {
+    "recall": "提前召回",
+    "recallTip": "去程時點「提前召回」或按 R，讓飛鏢從當前位置折返。橙色虛線預演立刻召回的路線，拖動狐狸還能變線。",
     "title": "迴旋鏢果園",
     "fruit": "果子",
     "throws": "剩餘投數",
@@ -420,6 +444,8 @@ BooplandI18n.register('orchard',{
     "go": "出發"
   },
   "ru": {
+    "recall": "Вернуть",
+    "recallTip": "Нажмите «Вернуть» или R на пути туда. Оранжевый пунктир покажет обратный путь при возврате сейчас. Перетащите лису для управления.",
     "title": "Сад бумерангов",
     "fruit": "Фрукты",
     "throws": "Бросков осталось",
@@ -455,6 +481,8 @@ BooplandI18n.register('orchard',{
     "go": "Играть"
   },
   "it": {
+    "recall": "Richiama",
+    "recallTip": "Tocca Richiama o premi R all’andata per tornare prima. I punti arancioni mostrano la via del ritorno immediato. Trascina la volpe per guidarlo.",
     "title": "Frutteto boomerang",
     "fruit": "Frutta",
     "throws": "Lanci rimasti",

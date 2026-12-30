@@ -1,5 +1,6 @@
 BooplandI18n.register('beaver-locks', {
   'zh-CN': {
+    relay: "从闸轮或水滴拖到亮起的码头或另一闸轮，连做两步。",
     title: '河狸开闸',
     help: '玩法',
     map: '选关',
@@ -81,6 +82,7 @@ BooplandI18n.register('beaver-locks', {
     recipe: '点水池或上方码头，循环改变各自高度。',
   },
   en: {
+    relay: "Drag a valve or drop to a highlighted dock or another valve for two moves.",
     title: 'Beaver Locks',
     help: 'How to play',
     map: 'Levels',
@@ -164,6 +166,7 @@ BooplandI18n.register('beaver-locks', {
     recipe: 'Tap a pool or dock to cycle its height.',
   },
   ja: {
+    relay: "弁や水滴から光る船着き場か別の弁へドラッグすると、2手続けて動かせます。",
     title: 'ビーバーの水門',
     help: '遊び方',
     map: 'ステージ',
@@ -245,6 +248,7 @@ BooplandI18n.register('beaver-locks', {
     recipe: '池か岸をタップして高さを変更。',
   },
   ko: {
+    relay: "밸브나 물방울에서 표시된 부두나 다른 밸브로 끌어 두 수를 이어요.",
     title: '비버의 수문',
     help: '게임 방법',
     map: '단계',
@@ -326,6 +330,7 @@ BooplandI18n.register('beaver-locks', {
     recipe: '수로나 부두를 눌러 높이를 바꿔요.',
   },
   fr: {
+    relay: "Glissez une vanne ou une goutte vers un quai marqué ou une autre vanne pour jouer deux coups.",
     title: 'Écluses du castor',
     help: 'Comment jouer',
     map: 'Niveaux',
@@ -407,6 +412,7 @@ BooplandI18n.register('beaver-locks', {
     recipe: 'Touche bassin ou quai pour changer sa hauteur.',
   },
   de: {
+    relay: "Ziehe Ventil oder Tropfen zum markierten Steg oder anderen Ventil für zwei Züge.",
     title: 'Biberschleusen',
     help: 'Spielregeln',
     map: 'Level',
@@ -490,6 +496,7 @@ BooplandI18n.register('beaver-locks', {
     recipe: 'Tippe auf Becken oder Kai, um die Höhe zu ändern.',
   },
   es: {
+    relay: "Arrastra una válvula o gota al muelle marcado u otra válvula para hacer dos jugadas.",
     title: 'Esclusas del castor',
     help: 'Cómo jugar',
     map: 'Niveles',
@@ -571,6 +578,7 @@ BooplandI18n.register('beaver-locks', {
     recipe: 'Toca piscina o muelle para cambiar su altura.',
   },
   'pt-BR': {
+    relay: "Arraste a válvula ou gota até a doca marcada ou outra válvula para fazer duas jogadas.",
     title: 'Eclusas do castor',
     help: 'Como jogar',
     map: 'Fases',
@@ -652,6 +660,7 @@ BooplandI18n.register('beaver-locks', {
     recipe: 'Toque na câmara ou no cais para mudar a altura.',
   },
   "vi": {
+    relay: "Kéo van hoặc giọt nước tới bến sáng hay van khác để đi hai bước.",
     "title": "Hải ly mở cống",
     "help": "Cách chơi",
     "map": "Chọn màn",
@@ -733,6 +742,7 @@ BooplandI18n.register('beaver-locks', {
     "recipe": "Chạm bể hoặc bến bên trên để lần lượt đổi độ cao."
   },
   "tr": {
+    relay: "İki hamle için vanayı veya damlayı işaretli iskeleye ya da başka vanaya sürükle.",
     "title": "Kunduz ve savaklar",
     "help": "Nasıl oynanır",
     "map": "Bölümler",
@@ -814,6 +824,7 @@ BooplandI18n.register('beaver-locks', {
     "recipe": "Yüksekliği sırayla değiştirmek için havuza veya üzerindeki iskeleye dokun."
   },
   "id": {
+    relay: "Tarik katup atau tetes ke dermaga yang ditandai atau katup lain untuk dua langkah.",
     "title": "Berang-berang Buka Pintu Air",
     "help": "Cara bermain",
     "map": "Level",
@@ -895,6 +906,7 @@ BooplandI18n.register('beaver-locks', {
     "recipe": "Ketuk kolam atau dermaga di atasnya untuk mengganti ketinggiannya secara bergilir."
   },
   "zh-TW": {
+    relay: "從閘輪或水滴拖到亮起的碼頭或另一閘輪，連做兩步。",
     "title": "河狸開閘",
     "help": "玩法",
     "map": "選關",
@@ -976,6 +988,7 @@ BooplandI18n.register('beaver-locks', {
     "recipe": "點水池或上方碼頭，迴圈改變各自高度。"
   },
   "ru": {
+    relay: "Ведите от вентиля или капли к выделенной пристани или другому вентилю для двух ходов.",
     "title": "Бобр открывает шлюз",
     "help": "Как играть",
     "map": "Уровни",
@@ -1057,6 +1070,7 @@ BooplandI18n.register('beaver-locks', {
     "recipe": "Нажимайте на камеру или причал сверху, чтобы по кругу менять их высоту."
   },
   "it": {
+    relay: "Trascina valvola o goccia su un molo evidenziato o un’altra valvola per due mosse.",
     "title": "Il castoro apre la chiusa",
     "help": "Come si gioca",
     "map": "Livelli",

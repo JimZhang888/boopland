@@ -207,7 +207,21 @@
     while (!s.result && s.tick<until) step(s);
     return s;
   }
-  const api={HZ,LIFE,guns,mice,levels,types,at,keys,wave,allowed,cast,step,replay,dist};
+  // Try one relocation. All other recordings, timings and types stay fixed.
+  function relocate(index,tapes,day,entry,pad) {
+    const row=tapes[day], order=row?.[entry];
+    if (!order || !Number.isInteger(pad) || !levels[index]?.pads[pad]) return null;
+    const [tick,old,type]=order;
+    if (old===pad || row.some(([at,p],j)=>j!==entry && p===pad && Math.abs(at-tick)<LIFE)) return null;
+    const revised=tapes.slice();
+    revised[day]=row.map((item,j)=>j===entry?[tick,pad,type]:item.slice());
+    const days=revised.map((record,d)=>record && d>=day ? replay(index,d,revised) : null);
+    if (days[day].tick<=tick) return null;
+    const safe=days[day].result==='won' && days.every((v,d)=>
+      !v || v.result==='won' || replay(index,d,tapes).result!=='won');
+    return {revised,days,safe};
+  }
+  const api={relocate,HZ,LIFE,guns,mice,levels,types,at,keys,wave,allowed,cast,step,replay,dist};
   if (typeof module!=='undefined') module.exports=api;
   else root.Yesterday=api;
 })(globalThis);

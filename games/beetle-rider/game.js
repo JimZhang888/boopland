@@ -201,7 +201,7 @@
             '\n\n' +
             t('detail') +
             '\n\n' +
-            t('accurate') +
+            t('accurate') + '\n\n' + t('focusRule') +
             (game.advice ? '\n\n' + t('advice') : '')
           : t('title') + '　' + el('levels').textContent;
       btn(phase === 'ready' ? 'close' : 'resume', closeModal, true);
@@ -422,6 +422,7 @@
         'KeyZ',
         'KeyH',
         'KeyC',
+        'KeyF',
         'ArrowLeft',
         'ArrowRight',
         'ArrowUp',
@@ -804,9 +805,16 @@
   const carries = (a, b, jumps) =>
     !a || a.id === b.id || (jumps > 0 && Math.abs(a.col - b.col) <= 1 && Math.abs(a.lane - b.lane) === 1);
   const behind = (a, b) => b.col < a.col && a.col - b.col <= 2 && Math.abs(a.lane - b.lane) <= 1;
-  function plan(herd, horse, brake) {
+  function focusOptions(herd, mount) {
+    const group = herd.filter(v => behind(mount, v));
+    return group.length >= 2 ? group.map(v => v.id) : [];
+  }
+  function plan(herd, horse, brake, focused = null) {
     const old = herd.find((v) => v.id === horse);
-    const next = herd.map((v) => ({ ...v, hp: v.hp - Number(behind(old, v)) }));
+    const point = focused != null && focusOptions(herd, old).includes(focused);
+    const next = herd.map((v) => ({
+      ...v, hp: Math.max(0, v.hp - (point ? 2 * Number(v.id === focused) : Number(behind(old, v)))),
+    }));
 
     const powder = next.filter((b) => b.burst && b.hp === 0);
     for (const hit of powder)
@@ -827,13 +835,16 @@
   }
 
   // The same lookahead powers the one-move hint and checks mixed convoys.
-  function nextOrder(herd, jumps, brakes, rider, protect = null) {
+  function nextOrder(herd, jumps, brakes, rider, protect = null, focusMemo = null) {
+    const key = focusMemo && [jumps, brakes, rider?.id, ...herd.map(v => '' + v.id + v.col + v.hp)].join('/');
+    if (focusMemo?.has(key)) return focusMemo.get(key);
     let best = null;
     for (const b of herd) {
       if (!carries(rider, b, jumps)) continue;
       let left = jumps - Number(!!rider && rider.id !== b.id);
-      for (let hold = 0; hold <= Number(brakes > 0); hold++) {
-        let pack = plan(herd, b.id, hold).filter((v) => v.hp > 0);
+      const shots = focusMemo ? [null, ...focusOptions(herd, b)] : [null];
+      for (const focus of shots) for (let hold = 0; hold <= Number(brakes > 0); hold++) {
+        let pack = plan(herd, b.id, hold, focus).filter((v) => v.hp > 0);
         if (protect !== null && !pack.some((v) => v.id === protect)) continue;
         let next =
           pack.length === 1
@@ -846,11 +857,13 @@
                   brakes - hold,
                   pack.find((v) => v.id === b.id),
                   protect,
+                  focusMemo,
                 );
         let cost = 1 + hold * 0.1 + (left < jumps ? 0.03 : 0) + (next?.cost || 0);
-        if (next && (!best || cost < best.cost)) best = { id: b.id, hold: !!hold, cost };
+        if (next && (!best || cost < best.cost)) best = { id: b.id, hold: !!hold, cost, focus };
       }
     }
+    focusMemo?.set(key, best);
     return best;
   }
   function relaySeries(value) {
@@ -1038,6 +1051,8 @@
       brakes,
       rider,
       chosen,
+      focused = null,
+      aimHand = null,
       guide,
       during,
       score = 0,
@@ -1063,6 +1078,7 @@
       jumps = j;
       brakes = b;
       rider = null;
+      focused = aimHand = null;
       guide = null;
       during = null;
       caught = false;
@@ -1097,7 +1113,8 @@
         return;
       }
       if (during || !history.length) return;
-      [herd, jumps, brakes, rider, chosen, score, tally] = history.pop();
+      [herd, jumps, brakes, rider, chosen, score, tally, focused] = history.pop();
+      aimHand = null;
       caught = false;
       undos++;
       guide = null;
@@ -1107,9 +1124,11 @@
     function advise() {
       if (during || caught || shopping) return;
       hints++;
-      guide = nextOrder(herd, jumps, brakes, active(rider), protect);
+      guide = nextOrder(herd, jumps, brakes, active(rider), protect) ||
+        nextOrder(herd, jumps, brakes, active(rider), protect, new Map());
       if (guide) {
         chosen = guide.id;
+        focused = guide.focus;
         expire = 0;
       } else tell('stuck', 4);
     }
@@ -1119,12 +1138,17 @@
         tell(jumps ? 'bridge' : 'noRide');
         return;
       }
-      if (chosen !== id) guide = null;
+      if (chosen !== id || focused !== null) guide = null;
+      focused = aimHand = null;
       chosen = id;
       expire = 0;
     }
     function cancelSwap() {
       if (during || caught || shopping) return;
+      if (focused !== null) {
+        focused = guide = null;
+        return;
+      }
       if (chosen !== (rider ?? initial)) {
         chosen = rider ?? initial;
         guide = null;
@@ -1133,7 +1157,7 @@
     }
     function risk() {
       if (!escort || caught || during || ended) return false;
-      return !plan(herd, chosen, false).some((v) => v.id === protect && v.hp > 0);
+      return !plan(herd, chosen, false, focused).some((v) => v.id === protect && v.hp > 0);
     }
     function shoot(brake) {
       if (during || ended || caught || shopping) return;
@@ -1141,15 +1165,16 @@
         tell('empty');
         return;
       }
-      history.push([herd, jumps, brakes, rider, chosen, score, tally]);
+      history.push([herd, jumps, brakes, rider, chosen, score, tally, focused]);
       if (rider !== null && rider !== chosen) jumps--;
       if (brake) brakes--;
-      let next = plan(herd, chosen, brake);
+      let next = plan(herd, chosen, brake, focused);
       let survivors = next.filter((b) => b.hp > 0);
       let broken = !!escort && !survivors.some((v) => v.id === protect);
       let gate = !broken && (survivors.length === 1 || survivors.some((b) => b.col >= 6));
       if (!broken && survivors.length === 1) survivors[0].col = 6;
-      during = { brake, next, survivors, gate, broken, t: 0 };
+      during = { brake, next, survivors, gate, broken, t: 0, focused };
+      focused = aimHand = null;
       guide = null;
       expire = 0;
       tally++;
@@ -1209,7 +1234,9 @@
         return during.gate && during.survivors.length === 1 ? 'trap' : during.brake ? 'braking' : 'firing';
       if (risk()) return 'risk';
       if (now < expire) return flash;
+      if (focused !== null) return 'focusShot';
       if (guide) return guide.hold ? 'holdHint' : 'normalHint';
+      if (!shopping && lv >= 3 && focusOptions(herd,active(chosen)).length) return 'focusRule';
       if (rider === null) {
         if (!tour && lv < 1) return 'hint';
         if (!tour && lv === 1) return 'orange';
@@ -1292,7 +1319,8 @@
         dash(() => line(p.x, p.y, q.x, q.y, pine, 3.5));
         arrow(mix(q.x, p.x, 0.53), mix(q.y, p.y, 0.53), Math.atan2(p.y - q.y, p.x - q.x), pine, 0.92);
       }
-      let targets = herd.filter((v) => behind(b, v));
+      const point = a?.focused ?? focused;
+      let targets = herd.filter((v) => point === null ? behind(b, v) : v.id === point);
       if (live) {
         for (let l = Math.max(0, b.lane - 1); l <= Math.min(2, b.lane + 1); l++)
           for (let i = Math.max(0, b.col - 2); i < b.col; i++) {
@@ -1320,7 +1348,14 @@
           if (v === b) oval(q.x, q.y, 34, 32, '#fff6d399', pine, 3.8);
           else if (mount && carries(mount, v, jumps))
             dash(() => oval(q.x, q.y, 33, 31, null, pine, 3), [7, 4]);
-          if (targets.includes(v)) mark(q.x, q.y, v, salmon);
+          if (targets.includes(v)) {
+            if (point == null) mark(q.x, q.y, v, salmon);
+            else {
+              mark(q.x, q.y, null, red);
+              box(q.x - 20, q.y - 55, 40, 23, 8, red, cream, 1.4);
+              txt(q.x, q.y - 43, '×2', 17, paper);
+            }
+          }
         }
         if (a && tween > 0.49 && !dst(v).hp) continue;
         scarab(
@@ -1431,7 +1466,7 @@
         let options = available(),
           position = options.indexOf(b) + 1,
           loc = (v) => 'ABC'[v.lane] + (v.col + 1);
-        let armed = chosen !== (rider ?? initial);
+        let armed = focused !== null || chosen !== (rider ?? initial);
         put(
           'stay',
           caught
@@ -1494,7 +1529,7 @@
       turns: true,
       advice: true,
       action,
-      down(x, y) {
+      down(x, y, id) {
         if (shopping && y > 419) claim(Number(x >= 264));
         else if (y > 415 && x < 147) undo();
         else if (y > 415 && x > 375) advise();
@@ -1509,14 +1544,36 @@
               pick = b;
             }
           }
-          if (pick) select(pick.id);
+          if (pick) {
+            select(pick.id);
+            if (!during && !caught && !shopping && chosen === pick.id) aimHand = id;
+          }
         }
       },
+      up(x, y, id) {
+        if (aimHand !== id || during || caught || shopping) return;
+        aimHand = null;
+        const targets = focusOptions(herd, active(chosen));
+        for (const i of targets) {
+          const p = spot(active(i));
+          if (dist(x,y,p.x,p.y) <= 36) {
+            focused = i;
+            guide = null;
+            return;
+          }
+        }
+      },
+      cancel() { aimHand = null; },
       key(k, h) {
         if (!h || during) return;
         if (['KeyH'].includes(k)) advise();
         if (k === 'KeyZ') undo();
         if (k === 'KeyC') cancelSwap();
+        if (k === 'KeyF' && !caught && !shopping) {
+          const targets = focusOptions(herd,active(chosen));
+          focused = targets[targets.indexOf(focused) + 1] ?? null;
+          guide = null;
+        }
         if (k === 'Space' || k === 'Enter') action(0, true);
         if (k === 'KeyB') action(1, true);
         if (['ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight', 'KeyA', 'KeyD'].includes(k)) {

@@ -226,8 +226,38 @@ const WaxArt = (() => {
       for(let i=-4;i<=4;i++)line(c,'M'+i*3+' -46Q'+i*6+' -26 '+i*5+' -4',i%2?'#77391c47':'#fff7d788',1.3);
     });
   }
+  // Follow the needle backwards through the wax. Sample the displacement
+  // on a coarse grid and interpolate so brushwork also works at print size.
+  function pullField(pulls){
+    if(!pulls?.length)return null;
+    const n=65,field=new Float32Array(n*n*2);
+    const moves=[];
+    for(const path of pulls)for(let i=2;i<path.length;i+=2){
+      const x=path[i-2],y=path[i-1],dx=path[i]-x,dy=path[i+1]-y;
+      const d=Math.hypot(dx,dy),steps=Math.ceil(d/10);
+      for(let k=1;k<=steps;k++) moves.push([x+dx*k/steps,y+dy*k/steps,dx/steps,dy/steps]);
+    }
+    moves.reverse();
+    for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+      const a=(i-32)*5,b=(j-32)*5,id=(j*n+i)*2;
+      let x=a,y=b;
+      for(let k=0;k<moves.length;k++){
+        const m=moves[k],d=(x-m[0])**2+(y-m[1])**2;
+        if(d>3600)continue;
+        const weight=.89*(1-d/3600)**6;
+        x-=weight*m[2];y-=weight*m[3];
+      }
+      field[id]=x-a;field[id+1]=y-b;
+    }
+    return (x,y,k)=>{
+      const q=x/5+32,r=y/5+32,i=Math.floor(q),j=Math.floor(r);
+      const base=(j*n+i)*2+k,a=q-i,b=r-j;
+      return (1-b)*(field[base]*(1-a)+field[base+2]*a)+b*(field[base+2*n]*(1-a)+field[base+2*n+2]*a);
+    }
+  }
   function coloredWax(s){
     const canvas=surface(520),ctx=canvas.getContext('2d');
+    const warp=pullField(s.pulls);
     const data=ctx.createImageData(520,520),pixels=data.data;
     const colors=s.beads.map(([x,y,idx])=>{
       const n=parseInt(wax[idx].slice(1),16);
@@ -236,10 +266,12 @@ const WaxArt = (() => {
     const seed=s.seed*.001,rand=rng(s.seed);
     // Backward flow through the heated wax. The two closest beads supply each vein.
     for(let j=0;j<520;j++){
-      const y=(j-260)*.59;
+      const sy=(j-260)*.59;
       for(let i=0;i<520;i++){
-        const x=(i-260)*.59,rad=Math.sqrt(x*x+y*y);
-        if(rad>151)continue;
+        const sx=(i-260)*.59;
+        if(sx*sx+sy*sy>151*151)continue;
+        const x=warp?sx+warp(sx,sy,0):sx,y=warp?sy+warp(sx,sy,1):sy;
+        const rad=Math.sqrt(x*x+y*y);
         const a=.13+sin(seed)*.42+(2.4+.52*sin(seed))*(1-rad/148)+.15*sin(x*.08+seed+y*.05)+.08*cos(rad*.19+seed);
         const u=x*cos(a)-y*sin(a)+8*cos(y*.09+x*.047),v=y*cos(a)+x*sin(a)+8*sin(x*.053-y*.08);
         let d1=Infinity,d2=Infinity,p,q;
@@ -280,7 +312,7 @@ const WaxArt = (() => {
   const cache=new WeakMap();
   function layers(s,impressed){
     let l=cache.get(s);
-    const key=JSON.stringify(s.beads);
+    const key=JSON.stringify([s.beads,s.pulls]);
     if(!l||l.key!==key){
       const pool=surface(620),c=pool.getContext('2d'),path=waxShape(s);
       c.translate(310,310);c.scale(2,2);

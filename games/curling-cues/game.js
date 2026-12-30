@@ -965,17 +965,43 @@
           pins.push({ x: cx + (i ? 1 : -1) * (76 + rng() * 44), y: cy + (i ? 1 : -1) * (60 + rng() * 38) });
     }
     setup();
+    // A spin bends the path without changing the chosen stop on open ice.
+    // Use the same circular arc for the guide and the friction integrator.
+    function curveOf(b, distance) {
+      const angle = (b.spin || 0) * (b.side ? -1 : 1) * Math.min(1.25, distance / 180) / Math.sqrt(b.mass);
+      const length = angle ? distance * angle / (2 * Math.sin(angle / 2)) : distance;
+      return { angle, length };
+    }
+    function guideStone(b, color, width) {
+      const r = Math.hypot(b.tx - b.x, b.ty - b.y);
+      const { angle, length } = curveOf(b, r);
+      if (!angle) return line(b.x, b.y, b.tx, b.ty, color, width);
+      const start = Math.atan2(b.ty - b.y, b.tx - b.x) + angle / 2;
+      ctx.beginPath();
+      ctx.moveTo(b.x, b.y);
+      for (let i = 1; i <= 24; i++) {
+        const half = angle * i / 48;
+        const chord = length * 2 * Math.sin(half) / angle;
+        ctx.lineTo(b.x + chord * Math.cos(start - half), b.y + chord * Math.sin(start - half));
+      }
+      ctx.lineWidth = width;
+      ctx.strokeStyle = color;
+      ctx.stroke();
+    }
     function start(arr, c) {
       return arr.map((b) => {
         let u = b.tx - b.x,
           v = b.ty - b.y,
           r = Math.hypot(u, v) || 1,
-          k = Math.sqrt((2 * friction) / r),
+          { angle, length } = curveOf(b, r),
+          k = angle ? Math.sqrt(2 * friction * length) / r : Math.sqrt((2 * friction) / r),
+          ca = Math.cos(angle / 2), sa = Math.sin(angle / 2),
           delay = c[b.side];
         return {
           ...b,
-          vx: u * k,
-          vy: v * k,
+          vx: (u * ca - v * sa) * k,
+          vy: (u * sa + v * ca) * k,
+          bend: -angle / length,
           wait: late + (Math.abs(delay) - 1 === b.id >> 1 ? Math.sign(delay) * late : 0),
         };
       });
@@ -995,16 +1021,29 @@
         }
         alive = true;
         let coeff = Math.max(0, 1 - (dt * friction) / speed);
-        b.x += b.vx * dt * (1 + coeff) * 0.5;
-        b.y += b.vy * dt * (1 + coeff) * 0.5;
-        b.vx *= coeff;
-        b.vy *= coeff;
+        if (b.bend) {
+          const distance = speed * dt * (1 + coeff) * 0.5;
+          const turn = distance * b.bend, mid = turn / 2;
+          const chord = 2 * Math.sin(mid) / (b.bend * speed);
+          const { vx, vy } = b;
+          b.x += (vx * Math.cos(mid) - vy * Math.sin(mid)) * chord;
+          b.y += (vx * Math.sin(mid) + vy * Math.cos(mid)) * chord;
+          b.vx = (vx * Math.cos(turn) - vy * Math.sin(turn)) * coeff;
+          b.vy = (vx * Math.sin(turn) + vy * Math.cos(turn)) * coeff;
+        } else {
+          b.x += b.vx * dt * (1 + coeff) * 0.5;
+          b.y += b.vy * dt * (1 + coeff) * 0.5;
+          b.vx *= coeff;
+          b.vy *= coeff;
+        }
         if (b.x < 34 || b.x > 426) {
           b.x = clamp(b.x, 34, 426);
+          b.bend = 0;
           b.vx *= -0.76;
         }
         if (b.y < 30 || b.y > 500) {
           b.y = clamp(b.y, 30, 500);
+          b.bend = 0;
           b.vy *= -0.76;
         }
         for (let v of pins) {
@@ -1013,6 +1052,7 @@
           let u = (b.x - v.x) / d,
             w = (b.y - v.y) / d,
             f = 1.93 * Math.min(0, u * b.vx + w * b.vy);
+          b.bend = 0;
           b.vx -= u * f;
           b.vy -= w * f;
           b.x = v.x + 44 * u;
@@ -1039,6 +1079,7 @@
             ball.y = clamp(ball.y, 30, 500);
           }
           if (rv >= 0) continue;
+          a.bend = b.bend = 0;
           let k = (1.86 * rv) / (1 / a.mass + 1 / b.mass);
           a.vx -= (nx * k) / a.mass;
           a.vy -= (ny * k) / a.mass;
@@ -1134,7 +1175,7 @@
       }
       const event =
         state === 'plan'
-          ? [i, balls[turn].tx, balls[turn].ty]
+          ? [i, balls[turn].tx, balls[turn].ty, ...(balls[turn].spin ? [balls[turn].spin] : [])]
           : state === 'secret'
             ? [i, choices[turn - 6]]
             : [i];
@@ -1156,7 +1197,7 @@
         }
         if (state === 'plan') {
           if (
-            event.length !== 3 ||
+            (event.length !== 3 && (event.length !== 4 || ![-1, 1].includes(event[3]))) ||
             !Number.isFinite(a) ||
             !Number.isFinite(b) ||
             a < 35 ||
@@ -1166,7 +1207,10 @@
             (i && turn === 0)
           )
             throw Error();
-          if (!i) choose(a, b);
+          if (!i) {
+            balls[turn].spin = event[3] || 0;
+            choose(a, b);
+          }
         } else if (state === 'secret') {
           if (event.length !== 2 || !Number.isInteger(a) || Math.abs(a) > 3) throw Error();
           choices[turn - 6] = a;
@@ -1283,6 +1327,12 @@
         }
         return;
       }
+      const b = balls[turn];
+      if (state === 'plan' && b.aimed && dist(x, y, b.x, b.y) < 35) {
+        b.spin = b.spin === 1 ? -1 : b.spin === -1 ? 0 : 1;
+        plan();
+        return;
+      }
       cursor = id;
       choose(x, y);
     }
@@ -1307,7 +1357,9 @@
           if (b.id > turn) continue;
           let c = cols[b.side],
             active = b.id === turn;
-          dash(() => line(b.x, b.y, b.tx, b.ty, c, active ? 4 : 2));
+          dash(() => guideStone(b, c, active ? 4 : 2));
+          if (active && b.aimed)
+            txt(b.x + 41, b.y, b.spin > 0 ? '↷' : b.spin < 0 ? '↶' : '↕', 27, pine, 30);
           oval(b.tx, b.ty, 9, 9, active ? c : paper, c, 2);
         }
       if (hide) {
@@ -1392,7 +1444,7 @@
                   ? spent[side]
                     ? 'secret'
                     : 'wager'
-                  : 'hint',
+                  : balls[turn]?.aimed ? 'curl' : 'hint',
         );
         return;
       }
@@ -1407,7 +1459,7 @@
               ? 'glide'
               : state === 'secret'
                 ? 'secret'
-                : 'hint',
+                : balls[turn]?.aimed ? 'curl' : 'hint',
       );
     }
     return {
@@ -1416,6 +1468,16 @@
       update,
       down,
       actions: ['ready', 'undo'],
+      advice: true,
+      key(code, held) {
+        if (!held) return;
+        if (code === 'Space' || code === 'Enter') return action(0, true);
+        if (state !== 'plan' || !balls[turn].aimed) return;
+        if (code === 'KeyA' || code === 'KeyD' || code === 'ArrowDown') {
+          balls[turn].spin = code === 'KeyA' ? -1 : code === 'KeyD' ? 1 : 0;
+          plan();
+        }
+      },
       action,
       move(x, y, id) {
         if (cursor === id) choose(x, y);

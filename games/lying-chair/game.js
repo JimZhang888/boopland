@@ -297,6 +297,27 @@ function solve(l) {
     )
     .filter(pair => forecast(l, pair).unique);
 }
+// Only the proposed exchange matters. Never consult the hidden answer here.
+function testimony(l, pair, mask, table = forecast(l, pair).table) {
+  const positions = seats(l).filter(i => i !== l.mute && (mask & (1 << i)));
+  const rows = table.map(bits => positions.map(i => bits[i]).join(''));
+  return { table, positions, groups: new Set(rows).size, sameAs: rows.map((r, i) =>
+    rows.findIndex((v, j) => i !== j && v === r)) };
+}
+function fewestWitnesses(l) {
+  // Each answer is binary. Start with this bound, then test the available columns.
+  const bound = Math.ceil(Math.log2(options(l).length));
+  const choices = solve(l).map(pair => ({ pair, table: forecast(l, pair).table }));
+  for (let n = bound; n <= l.q.length; n++) {
+    for (const { pair, table } of choices) {
+      for (let mask = 1; mask < 1 << l.q.length; mask++) {
+        const result = testimony(l, pair, mask, table);
+        if (result.positions.length === n && result.groups === table.length) return n;
+      }
+    }
+  }
+  return null;
+}
 const boot = l => ({
   pair: [],
   reveal: false,
@@ -808,6 +829,60 @@ function render(l, s) {
   }
   return h + nodes + touch;
 }
+let exercise;
+function evidenceBoard(l) {
+  const { pair, mask, limit } = exercise;
+  const ready = pair.length === 2;
+  const report = ready && testimony(l, pair, mask);
+  const solved = ready && report.groups === report.table.length && report.positions.length === limit;
+  const pick = (kind, i, pressed, off = false) =>
+    '<button type="button" data-' + kind + '="' + i + '" aria-pressed="' + !!pressed +
+    '" aria-label="' + attr(t('chair') + ' ' + (i + 1)) + '"' +
+    (off ? ' disabled' : '') + '>' + (i + 1) + '</button>';
+  const selectors = seats(l).map(i => pick('switch', i, pair.includes(i))).join('');
+  const grid = seats(l).map(i => {
+    const on = ready && report.positions.includes(i);
+    return pick('listen', i, on, !ready || i === l.mute);
+  }).join('');
+  const worlds = options(l);
+  const body = worlds.map((w, row) => {
+    const line = seats(l).map(i => !ready || !report.positions.includes(i)
+      ? '<span>' + (i === l.mute ? '×' : '·') + '</span>'
+      : report.table[row][i] === '1' ? '<b class="yes" aria-label="' + t('yes') + '">✓</b>'
+      : '<b class="no" aria-label="' + t('no') + '">✕</b>').join('');
+    const duplicate = ready && report.sameAs[row] >= 0;
+    return '<div class="witness-row' + (duplicate ? ' duplicate' : '') + '"><b title="' +
+      attr(t('answer', { a:w[0]+1, b:w[1]+1 })) + '">' + 'ABCD'[row] + '</b>' + line + '</div>';
+  }).join('');
+  return '<strong>' + t('evidence') + '</strong><p>' + t('fewest', { n: limit }) + '</p>' +
+    '<div class="witness-row"><b aria-label="' + t('swap') + '">⇄</b>' + selectors + '</div>' +
+    '<div class="witness-row"><b>?</b>' + grid + '</div>' + body +
+    '<div class="witness-end"><span role="status">' + (solved ? '✓ ' : '') +
+    t('difference', { n: ready ? report.groups : 1, m: worlds.length }) + '</span>' +
+    control('usePair', t('selectPair'), true, !solved) + '</div>';
+}
+function editEvidence(d) {
+  const part = d.switch != null ? 'switch' : 'listen';
+  const i = +d[part];
+  if (!seats(l).includes(i)) return;
+  if (part === 'switch') {
+    const { pair } = exercise;
+    exercise.pair = pair.includes(i) ? pair.filter(j => j !== i) :
+      pair.length === 2 ? [i] : [...pair, i].sort();
+    exercise.mask = 0;
+    exercise.selected = [];
+  } else if (i !== l.mute && exercise.pair.length === 2) {
+    const { selected, limit } = exercise;
+    if (selected.includes(i)) selected.splice(selected.indexOf(i), 1);
+    else {
+      if (selected.length === limit) selected.shift();
+      selected.push(i);
+    }
+    exercise.mask = selected.reduce((mask, n) => mask | (1 << n), 0);
+  }
+  el('evidence').innerHTML = evidenceBoard(l);
+  el('evidence').querySelector('[data-' + part + '="' + i + '"]')?.focus({preventScroll:true});
+}
 function inspect(l, s) {
   const worlds = options(l);
   let h =
@@ -816,6 +891,9 @@ function inspect(l, s) {
     '</p><div class="panel">' +
     mini(182, 33, stripBits(l.bits, 91, 17, 1.38)) +
     '</div>';
+  if (!s.reveal && exercise.limit) {
+    h = '<section id="evidence" style="--seats:' + l.q.length + '">' + evidenceBoard(l) + '</section>' + h;
+  }
   const groups = [...(s.pair.length === 2 ? [s.pair] : []), ...s.log.filter(() => !s.reveal)];
   for (let pair of new Map(groups.map(p => [p.join(''), p])).values()) {
     const u = forecast(l, pair);
@@ -1293,6 +1371,9 @@ function openPanel(which, refresh = false) {
     suggestToday = code < 0;
     padCode = suggestToday ? today() : code;
   }
+  if (which === 'inspect' && !refresh) {
+    exercise = { pair: state.pair.slice(), mask: 0, selected: [], limit: fewestWitnesses(l) };
+  }
   popup = which;
   el('headline').textContent = t(which === 'inspect' ? 'review' : which);
   el('detail').innerHTML =
@@ -1339,6 +1420,14 @@ function act(a) {
     openPanel('series', true);
     return;
   }
+  if (a === 'usePair' && dialog.open && exercise?.pair.length === 2 && !state.reveal) {
+    const result = testimony(l, exercise.pair, exercise.mask);
+    if (result.groups !== result.table.length || result.positions.length !== exercise.limit) return;
+    dialog.close();
+    if (!same(state.pair, exercise.pair)) showMove('p' + exercise.pair.join(''));
+    el('actions').querySelector('[data-do=go]')?.focus();
+    return;
+  }
   if (['map', 'help', 'inspect', 'series'].includes(a)) return openPanel(a);
   if (a === 'next') return index + 1 === deck.length ? openPanel('map') : enter(code, index + 1);
   if (a === 'replay') return review();
@@ -1364,6 +1453,7 @@ el('detail').addEventListener('input', e => {
 el('detail').addEventListener('click', e => {
   const d = e.target.closest('button')?.dataset;
   if (!d) return;
+  if (d.switch != null || d.listen != null) return editEvidence(d);
   if (d.chapter) {
     bookPage = +d.chapter;
     openPanel('map', true);

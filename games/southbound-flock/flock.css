@@ -71,10 +71,11 @@ aside{display:contents}
 #track i.done{background:#6c9479}
 #track i.now{background:#cd8046}
 #skies{grid-area:skies;background:#f9f5e9;border:1px solid var(--line);border-radius:14px 12px 13px 16px;padding:4px;gap:2px}
-.sky{flex:1;text-align:center;color:#5c6259;font-size:13px;padding:6px 0;border:1px solid transparent;border-radius:10px}
+.sky{display:block;flex:1;min-width:0;background:transparent;box-shadow:none;line-height:1.15;text-align:center;color:#5c6259;font-size:13px;padding:6px 0;border:1px solid transparent;border-radius:10px}
 .sky span{display:block}
 .sky.active{font-weight:bold;color:#374f46;background:#e0e9dc;border-color:#a8b699}
 .sky.finished{opacity:.56}
+.sky:not(:disabled):not(.active){border-color:#d6c9ac;background:#fffdf7;border-style:dashed}
 #hints{grid-area:hint;text-align:center;align-self:center;font-size:14px;min-height:2.7em;display:grid;align-content:center;text-wrap:balance}
 #hints strong{color:#3c664f}
 #hints.red strong{color:#9c422e}

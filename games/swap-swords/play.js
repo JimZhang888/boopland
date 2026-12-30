@@ -45,6 +45,30 @@
     [q[0], q[j]] = [q[j], q[0]];
     return q;
   }
+  // A drag links two ordinary exchanges. Check the intermediate attack first:
+  // the second exchange can neither dodge a hit nor undo a gong strike.
+  function follow(j) {
+    if (s.hold <= 0 || j <= 0 || j === s.hold) return null;
+    const mid = swap(s.p, s.hold);
+    const first = trace(mid);
+    if (first.win || first.hit) return { p: mid, stop: true };
+    const p = swap(mid, j);
+    return { p, stop: trace(p).hit };
+  }
+  function exchange(j) {
+    mark();
+    s.m++;
+    s.from = [s.p[0], s.p[j], j];
+    s.p = swap(s.p, j);
+    s.fire = T;
+    let r = trace(s.p);
+    flash(...pt(s.p[0]));
+    if (r.hit || r.win)
+      end(r.win, 3 - max(0, s.m - s.par), () =>
+        r.hit ? '×  ' + t('undo') : t('move') + ' ' + s.m + ' / ' + s.par,
+      );
+  }
+  const target = (x, y) => s.p.findIndex((a) => near(x, y, ...pt(a), 37));
   function solve(p, cap = 4) {
     let q = [[p, []]],
       seen = new Set([p.join()]);
@@ -119,7 +143,7 @@
     animating: () => !!s.from && T - s.fire < 0.6,
     init() {
       s.m = 0;
-      s.hold = -1;
+      s.hold = s.second = -1;
       setup();
       s.par = s.plan.length;
     },
@@ -132,31 +156,28 @@
       else tell('undo');
     },
     down(x, y) {
-      s.hold = s.p.findIndex((a) => near(x, y, ...pt(a), 37));
+      s.hold = target(x, y);
+      s.second = -1;
+    },
+    move(x, y) {
+      s.second = target(x, y);
     },
     cancel() {
-      s.hold = -1;
+      s.hold = s.second = -1;
     },
     up(x, y) {
-      let j = s.hold;
-      s.hold = -1;
-      if (j <= 0 || !near(x, y, ...pt(s.p[j]), 39)) return;
+      const j = s.hold, k = target(x, y);
+      const pair = follow(k);
+      s.hold = s.second = -1;
+      if (j <= 0 || (pair ? pair.stop : !near(x, y, ...pt(s.p[j]), 39))) return;
       s.tip = 0;
-      mark();
-      s.m++;
-      s.from = [s.p[0], s.p[j], j];
-      s.p = swap(s.p, j);
-      s.fire = T;
-      let r = trace(s.p);
-      flash(...pt(s.p[0]));
-      if (r.hit || r.win)
-        end(r.win, 3 - max(0, s.m - s.par), () =>
-          r.hit ? '×  ' + t('undo') : t('move') + ' ' + s.m + ' / ' + s.par,
-        );
+      exchange(j);
+      if (pair) exchange(k);
     },
     hud: () => t('move') + ' ' + s.m + '    ·    ★★★ ≤ ' + s.par,
     draw() {
-      let p = s.hold > 0 ? swap(s.p, s.hold) : s.p;
+      const chain = follow(s.second);
+      let p = chain ? chain.p : s.hold > 0 ? swap(s.p, s.hold) : s.p;
       seq(25, (i) => {
         let [x, y] = pt(i);
         rect(
@@ -171,6 +192,13 @@
         );
       });
       gong(...pt(s.gong));
+      if (chain) {
+        const via = pt(s.p[s.hold]);
+        dash(() => {
+          line(...pt(s.p[0]), ...via, oak, 4);
+          line(...via, ...pt(s.p[s.second]), chain.stop ? red : pine, 4);
+        });
+      }
       p.forEach((a, i) => piece(i, a));
       if (s.from && T - s.fire < 0.42) {
         let [i, j] = s.from,
@@ -196,7 +224,14 @@
           else dot(mix(A[0], B[0], r), mix(A[1], B[1], r), 6, honey);
         }
       }
-      if (s.hold > 0) txt(r.hit ? '×' : r.win ? '✓' : '↔', 210, 423, 23, r.hit ? red : pine);
+      if (chain) {
+        [s.hold, s.second].forEach((idx, i) => {
+          let [x, y] = pt(s.p[idx]);
+          dot(x - 24, y - 24, 13, chain.stop && i ? red : pine, paper, 2);
+          txt(chain.stop && i ? '×' : i + 1, x - 24, y - 24, 18, paper);
+        });
+        txt(chain.stop ? '1 → ×' : r.win ? '1 → 2  ✓' : '1 → 2', 210, 423, 20, chain.stop ? red : pine);
+      } else if (s.hold > 0) txt(r.hit ? '×' : r.win ? '✓' : '↔', 210, 423, 23, r.hit ? red : pine);
     },
     cover() {
       at(115, 212, 2, 0, () => animal(0, 0, 32, 'bun'));

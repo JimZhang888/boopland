@@ -21,6 +21,7 @@
   let current = 0, records = {}, state, cat, crates = [], statusKey = 'ready';
   let dialogMode = '', winTimer = 0, newBest = false, pointer = null, lastKeyMove = 0, selectedChapter = 0;
   let walkTimer = 0, walkQueue = [];
+  let selection = null, holdTimer = 0;
   const total = maps.length, chapters = total / 6;
   const icons = ['paw','crate','tunnel','bell','ice','arrow','tunnel','bell','arrow','ice','tunnel','cat'];
   const names = { U:'up', R:'right', D:'down', L:'left' }, symbols = { U:'↑', R:'→', D:'↓', L:'←' };
@@ -243,12 +244,29 @@
       position(ring,clue.pos); signals.append(ring);
     }
     if (guide) drawGuide(signals);
+    if (selection) {
+      signals.replaceChildren();
+      const ring = (cell, r, color) => {
+        const marker = svg('g', {}, [svg('circle', {cx:32,cy:32,r,fill:'none',stroke:color,'stroke-width':3.5,'stroke-dasharray':'6 3'})]);
+        position(marker,cell); signals.append(marker);
+      };
+      ring(selection.box, 30, '#9a5722');
+      for (const {end,arrow,direction} of selection.options) {
+        ring(end, 25, '#34715a');
+        const marker = svg('g', {'data-side':direction}, [
+          svg('circle',{cx:32,cy:32,r:19,fill:'#37684f',stroke:'#fcf6e6','stroke-width':2}),
+          svg('path',{d:'M32 42V22M23 31l9-9 9 9',stroke:'#fffaf0','stroke-linecap':'round','stroke-width':4,fill:'none',
+            transform:'rotate('+Object.keys(E.DIRECTIONS).indexOf(direction)*90+' 32 32)'})
+        ]);
+        position(marker,arrow); signals.append(marker);
+      }
+    }
     const hint = clue ? t('remaining',{count:clue.pushes}) : guide ? t('follow') + ' ' + [...guide].map(c => symbols[c]).join(' ') : '';
     const msg = state.won ? 'solved' : risks.length ? 'risk' : statusKey === 'ready' ? rule() : statusKey;
     const icon = {fishRule:'fish', transferred:'fish', exitFull:'fish', bellRule:'bell', gateOpened:'bell', tunnelRule:'tunnel', iceRule:'ice', brakeRule:'ice', bothRule:'ice', arrowRule:'arrow', risk:'warning', stuck:'warning', blocked:'warning'};
     $('status-icon').setAttribute('href','#'+(hint?'crate':icon[msg] || 'goal')+'-art');
-    $('status').textContent = hint || t(msg);
-    $('status').parentElement.classList.toggle('warning', !guide && !clue && !state.won && (statusKey === 'stuck' || risks.length > 0));
+    $('status').textContent = selection ? t(selection.options.length ? 'chooseSide' : 'blocked') : hint || t(msg);
+    $('status').parentElement.classList.toggle('warning', !selection && !guide && !clue && !state.won && (statusKey === 'stuck' || risks.length > 0));
     board.setAttribute('aria-label', t('boardLabel', { level: story() ? current + 1 : roomName(), row: Math.floor(state.player / state.level.width) + 1, col: state.player % state.level.width + 1, placed, total: state.boxes.length }));
     board.dataset.won = String(state.won);
     board.dataset.open = String(state.gateOpen);
@@ -307,7 +325,7 @@
   function loadLevel(index, route = '') {
     stopWalking(); clearTimeout(poseTimer);
     clearTimeout(winTimer); pointer = null; newBest = false;
-    current = index; guide = ''; clue = null;
+    current = index; guide = ''; clue = null; selection = null;
     if (story()) suspended = undefined;
     state = E.replay(levels[current],route); statusKey = E.deadlocked(state) ? 'stuck' : 'ready';
     buildBoard(); saveProgress();
@@ -331,17 +349,35 @@
     $('trail')?.replaceChildren();
   }
 
-  function walkTo(cell) {
+  function selectBox(box) {
+    stopWalking(); guide=''; clue=null;
+    selection = {box, options:E.sides(state,box)};
+    update();
+  }
+
+  function commitSide(option) {
+    selection = null; update();
+    if (option) walkTo(option.behind, option);
+  }
+
+  function walkTo(cell, option = null) {
     stopWalking();
     if (dialog.open || document.hidden || state.won) return;
     const adjacent = Object.keys(E.DIRECTIONS).find(name => E.neighbor(state.level, state.player, name) === cell);
-    if (adjacent) { move(adjacent); return; }
-    const path = E.walkPath(state, cell);
+    if (!option && adjacent) { move(adjacent); return; }
+    if (!option && state.boxes.includes(cell)) { selectBox(cell); return; }
+    const path = option ? option.path.slice() : E.walkPath(state, cell);
     if (!path) { statusKey = E.deadlocked(state) ? 'stuck' : 'blocked'; update(); return; }
     walkQueue = path;
     function step() {
       const direction = walkQueue.shift();
-      if (!direction || !move(direction, true) || state.won || !walkQueue.length) { stopWalking(); return; }
+      if (!direction) {
+        stopWalking();
+        if (option && state.player === cell && E.neighbor(state.level,cell,option.direction) === option.box &&
+            state.boxes.includes(option.box) && E.landing(state,option.box,option.direction) === option.end) move(option.direction);
+        return;
+      }
+      if (!move(direction, true) || state.won || (!option && !walkQueue.length)) { stopWalking(); return; }
       const trail = $('trail');
       trail.replaceChildren();
       let p = state.player;
@@ -358,7 +394,7 @@
   }
 
   function move(direction, automatic = false) {
-    if (!automatic) stopWalking();
+    if (!automatic) { stopWalking(); selection = null; }
     if (dialog.open || document.hidden || state.won) return false;
     // Never turn an automatic walking step into an unintended push.
     if (automatic && state.boxes.includes(E.neighbor(state.level, state.player, direction))) return false;
@@ -407,8 +443,8 @@
   function undo() {
     stopWalking();
     clearTimeout(winTimer);
-    guide = ''; clue = null;
-    if (!E.undo(state)) return;
+    guide = ''; clue = null; selection = null;
+    if (!E.undo(state)) { update(); return; }
     resetPose();
     cat.dataset.facing = state.history.at(-1)?.direction || (current === 0 ? 'right' : 'down');
     crates.forEach(c=>{ c.getAnimations().forEach(a=>a.cancel()); c.classList.remove('settled'); c.style.transitionDuration='0s'; });
@@ -499,7 +535,7 @@
     if (!state.won) actions.append(action('showBox','showBox'),action('step','step',true));
     if (state.moves) actions.append(action('review','current'));
     if (state.won) actions.append(action('gotIt','close'));
-    content.append(node('p','dialog-copy',t('hintNote')),actions);
+    content.append(node('p','dialog-copy',t('hintNote')),actions,node('p','dialog-copy',t('sideHelp')));
   }
 
   function suggest(boxOnly) {
@@ -649,6 +685,7 @@
       content.append(sketch, node('p', 'dialog-copy', t('helpGoal')));
       const list = node('ol', 'help-list');
       ['helpMove', 'helpPush', 'tunnelRule', 'bellHelp','fishHelp','iceRule','arrowRule','risk','reviewHelp','helpUndo','medalHelp'].forEach(key => list.append(node('li', '', t(key))));
+      list.insertBefore(node('li','',t('sideHelp')),list.children[2]);
       const saveNote = window.BooplandFeed?.saveNote ?? t('helpSave');
       content.append(list, node('p', 'dialog-copy', saveNote + ' ' + t('helpRestart')));
       const actions = node('div', 'dialog-actions'); actions.append(action('gotIt', 'close', true)); content.append(actions);
@@ -724,6 +761,7 @@
 
   function openDialog(mode) {
     stopWalking();
+    if (selection) {selection = null; update();}
     clearTimeout(winTimer); pointer = null; dialogMode = mode;
     if (mode === 'levels') browsingClassic = classic;
     if (mode === 'levels') selectedChapter = story() ? map().chapter : Math.floor((suspended?.level || 0)/6);
@@ -773,40 +811,68 @@
   document.addEventListener('keydown', event => {
     if (event.ctrlKey || event.altKey || event.metaKey || dialog.open || document.hidden || event.target.closest?.('input,textarea,select,[contenteditable="true"]')) return;
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-    if (keyDirections[key]) {
+    if (key === 'b' && !event.repeat && !state.won) {
+      event.preventDefault(); pointer = null;
+      selectBox(state.boxes[(state.boxes.indexOf(selection?.box)+1)%state.boxes.length]);
+    } else if (keyDirections[key]) {
       event.preventDefault();
       const now = performance.now();
       if (event.repeat && now - lastKeyMove < 110) return;
-      lastKeyMove = now; move(keyDirections[key]);
+      lastKeyMove = now;
+      if (selection) {
+        const choice=selection.options.find(item=>item.direction===keyDirections[key]);
+        if (choice) commitSide(choice);
+        return;
+      }
+      move(keyDirections[key]);
     } else if (key === 'z') { event.preventDefault(); undo(); }
     else if (key === 'r' && !event.repeat) { event.preventDefault(); loadLevel(current); }
     else if (key === '?' && !event.repeat) { event.preventDefault(); openDialog('help'); }
     else if (key === 'h' && !event.repeat) { event.preventDefault(); openDialog('hint'); }
     else if (key === 'p' && !event.repeat) { event.preventDefault(); openDialog('pause'); }
-    else if (key === 'Escape') { event.preventDefault(); stopWalking(); guide = ''; clue = null; update(); }
+    else if (key === 'Escape') { event.preventDefault(); stopWalking(); selection = null; guide = ''; clue = null; update(); }
   });
 
+  function boardCell(event) {
+    const matrix = board.getScreenCTM();
+    if (!matrix) return -1;
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    const x = Math.floor(point.x / 64), y = Math.floor(point.y / 64);
+    return x < 0 || y < 0 || x >= state.level.width || y >= state.level.height ? -1 : y * state.level.width + x;
+  }
+  board.addEventListener('pointermove', event => {
+    if (pointer?.id === event.pointerId && Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y)>12) clearTimeout(holdTimer);
+  });
   board.addEventListener('pointerdown', event => {
     if (event.button !== 0 || dialog.open || !event.isPrimary) return;
     stopWalking();
     pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    const cell=boardCell(event), start=pointer, moves=state.moves;
+    clearTimeout(holdTimer);
+    if (!state.won && !selection && state.boxes.includes(cell)) holdTimer=setTimeout(()=>{
+      if (pointer!==start || state.moves!==moves || dialog.open || document.hidden) return;
+      pointer.held=true; selectBox(cell);
+    },340);
     board.setPointerCapture(event.pointerId);
     board.focus({ preventScroll: true });
   });
   board.addEventListener('pointerup', event => {
     if (!pointer || pointer.id !== event.pointerId) return;
-    const dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
+    clearTimeout(holdTimer);
+    const held=pointer.held, dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
     pointer = null;
     if (board.hasPointerCapture(event.pointerId)) board.releasePointerCapture(event.pointerId);
+    if (selection) {
+      const cell=boardCell(event);
+      if (held && cell === selection.box) return;
+      const choices = selection.options;
+      commitSide(choices.find(o=>o.arrow===cell) || choices.find(o=>o.end===cell));
+      return;
+    }
     if (Math.max(Math.abs(dx), Math.abs(dy)) > 18) move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
     else {
-      const matrix = board.getScreenCTM();
-      if (!matrix) return;
-      const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
-      const x = Math.floor(point.x / 64), y = Math.floor(point.y / 64);
-      if (x < 0 || y < 0 || x >= state.level.width || y >= state.level.height) return;
-      const cell = y * state.level.width + x;
-      walkTo(cell);
+      const cell=boardCell(event);
+      if (cell >= 0) walkTo(cell);
     }
   });
   board.addEventListener('pointercancel', () => { pointer = null; });

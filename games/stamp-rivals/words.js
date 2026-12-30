@@ -1,5 +1,7 @@
 BooplandI18n.register("stamp-rivals", {
   "zh-CN": {
+    "probe": "试剪",
+    "probeNote": "替双方试剪，退回第一刀后才能确认。",
     "help": "玩法",
     "close": "关闭",
     "again": "重来",
@@ -57,7 +59,7 @@ BooplandI18n.register("stamp-rivals", {
     "redo": "重做",
     "title": "邮票别撕散",
     "quick": "点剪刀预演。小块归你，大块留给对手继续撕。平分时对方选。",
-    "how": "每枚 1 分，集齐四色一套加 5 分。同一刀收下金环相连的两枚加 4 分。平分时点选要继续撕的半块，另一半归上家。最后一枚归下一手。青方先走，选关可双人。",
+    "how": "每枚 1 分，集齐四色一套加 5 分。同一刀收下金环相连的两枚加 4 分。平分时点选要继续撕的半块，另一半归上家。最后一枚归下一手。青方先走，选关可双人。 替双方试剪，退回第一刀后才能确认。",
     "chapter": "连票珍藏",
     "newRule": "每版至少三对金环。拆开就不再有连票分。",
     "choose": "点选留给自己继续撕的半张。另一半归对方。",
@@ -70,6 +72,8 @@ BooplandI18n.register("stamp-rivals", {
     "intro": "每版至少三对金环。拆开就不再有连票分。"
   },
   "en": {
+    "probe": "Try cut",
+    "probeNote": "Try both sides. Rewind to the first cut to confirm.",
     "help": "How to play",
     "close": "Close",
     "again": "Retry",
@@ -127,7 +131,7 @@ BooplandI18n.register("stamp-rivals", {
     "redo": "Redo",
     "title": "Keep the Pair",
     "quick": "Tap scissors to preview. Take the smaller piece. Your rival keeps cutting the larger one and chooses on ties.",
-    "how": "Each stamp scores 1. Each four-color set adds 5. Take both linked stamps at once for 4 extra. On a tie choose which half to cut. Give the other away. Next player takes the final stamp. Green starts. Duo in Levels.",
+    "how": "Each stamp scores 1. Each four-color set adds 5. Take both linked stamps at once for 4 extra. On a tie choose which half to cut. Give the other away. Next player takes the final stamp. Green starts. Duo in Levels. Try both sides. Rewind to the first cut to confirm.",
     "chapter": "Linked edition",
     "newRule": "At least three gold links. Broken pairs never earn a bonus.",
     "choose": "Tap the half to play on. The other goes to your rival.",
@@ -140,6 +144,8 @@ BooplandI18n.register("stamp-rivals", {
     "intro": "At least three gold links. Broken pairs never earn a bonus."
   },
   "ja": {
+    "probe": "試し切り",
+    "probeNote": "両方の手を試そう。最初の一手に戻ると確定できます。",
     "help": "遊び方",
     "close": "閉じる",
     "again": "やり直す",
@@ -197,7 +203,7 @@ BooplandI18n.register("stamp-rivals", {
     "redo": "やり直す",
     "title": "切手を離さないで",
     "quick": "はさみで予告。小さい方をもらう。同じなら相手が選び、残りを切る。",
-    "how": "1枚1点。4色で+5、金のペアを一度に取ると+4。等分なら続ける側を選び、残りは相手に。最後は次の人。緑先手。選択で二人対戦。",
+    "how": "1枚1点。4色で+5、金のペアを一度に取ると+4。等分なら続ける側を選び、残りは相手に。最後は次の人。緑先手。選択で二人対戦。 両方の手を試そう。最初の一手に戻ると確定できます。",
     "chapter": "連刷切手",
     "newRule": "金のペアは3組以上。離すと加点なし。",
     "choose": "続ける側を選ぶ。残りは相手に。",
@@ -210,6 +216,8 @@ BooplandI18n.register("stamp-rivals", {
     "intro": "金のペアは3組以上。離すと加点なし。"
   },
   "ko": {
+    "probe": "시험 자르기",
+    "probeNote": "양쪽을 시험해 보고 첫 수로 돌아가서 확정해요.",
     "help": "게임 방법",
     "close": "닫기",
     "again": "다시",
@@ -267,7 +275,7 @@ BooplandI18n.register("stamp-rivals", {
     "redo": "다시 실행",
     "title": "붙어 있는 우표",
     "quick": "가위로 미리 봐요. 작은 쪽은 내 것, 큰 쪽은 상대가 계속 잘라요. 같으면 상대가 골라요.",
-    "how": "한 장 1점, 네 색 한 세트 +5, 연결된 두 장을 함께 얻으면 +4. 반씩이면 계속 자를 쪽을 골라요. 마지막은 다음 사람 것. 초록부터, 단계에서 2인 전환.",
+    "how": "한 장 1점, 네 색 한 세트 +5, 연결된 두 장을 함께 얻으면 +4. 반씩이면 계속 자를 쪽을 골라요. 마지막은 다음 사람 것. 초록부터, 단계에서 2인 전환. 양쪽을 시험해 보고 첫 수로 돌아가서 확정해요.",
     "chapter": "연결 우표",
     "newRule": "금 고리 세 쌍 이상. 끊으면 추가 점수가 없어요.",
     "choose": "계속 자를 쪽을 골라요. 나머지는 상대에게 가요.",
@@ -280,6 +288,8 @@ BooplandI18n.register("stamp-rivals", {
     "intro": "금 고리 세 쌍 이상. 끊으면 추가 점수가 없어요."
   },
   "fr": {
+    "probe": "Essai",
+    "probeNote": "Jouez les deux côtés. Revenez au premier coup pour confirmer.",
     "help": "Règles",
     "close": "Fermer",
     "again": "Rejouer",
@@ -337,7 +347,7 @@ BooplandI18n.register("stamp-rivals", {
     "redo": "Rétablir",
     "title": "Timbres en duo",
     "quick": "Touche les ciseaux. Prends le petit bloc. L’autre joue sur le grand et choisit en cas d’égalité.",
-    "how": "1 par timbre, +5 par série de 4 couleurs, +4 par paire liée prise en une fois. À égalité choisis où couper, donne le reste. Dernier au suivant. Vert commence. Duo dans les niveaux.",
+    "how": "1 par timbre, +5 par série de 4 couleurs, +4 par paire liée prise en une fois. À égalité choisis où couper, donne le reste. Dernier au suivant. Vert commence. Duo dans les niveaux. Jouez les deux côtés. Revenez au premier coup pour confirmer.",
     "chapter": "Paires rares",
     "newRule": "Au moins trois liens. Séparer annule le bonus.",
     "choose": "Choisis où continuer. Donne l’autre moitié.",
@@ -350,6 +360,8 @@ BooplandI18n.register("stamp-rivals", {
     "intro": "Au moins trois liens. Séparer annule le bonus."
   },
   "de": {
+    "probe": "Testzug",
+    "probeNote": "Teste beide Seiten. Gehe zum ersten Schnitt zurück, um zu bestätigen.",
     "help": "Anleitung",
     "close": "Schließen",
     "again": "Neustart",
@@ -407,7 +419,7 @@ BooplandI18n.register("stamp-rivals", {
     "redo": "Wiederholen",
     "title": "Marken im Paar",
     "quick": "Schere antippen. Du nimmst das kleinere Stück. Dein Gegenüber spielt am größeren weiter und wählt bei Gleichstand.",
-    "how": "1 je Marke, +5 je Farbset, +4 je zusammen genommenem Paar. Wähle bei Hälften die zum Weiterspielen. Letzte Marke für den nächsten Spieler. Grün beginnt. Duell in der Auswahl.",
+    "how": "1 je Marke, +5 je Farbset, +4 je zusammen genommenem Paar. Wähle bei Hälften die zum Weiterspielen. Letzte Marke für den nächsten Spieler. Grün beginnt. Duell in der Auswahl. Teste beide Seiten. Gehe zum ersten Schnitt zurück, um zu bestätigen.",
     "chapter": "Paaralbum",
     "newRule": "Mindestens drei Paare. Getrennte Paare geben keinen Bonus.",
     "choose": "Wähle deine Hälfte. Die andere geht weg.",
@@ -420,6 +432,8 @@ BooplandI18n.register("stamp-rivals", {
     "intro": "Mindestens drei Paare. Getrennte Paare geben keinen Bonus."
   },
   "es": {
+    "probe": "Probar",
+    "probeNote": "Prueba ambos lados. Vuelve al primer corte para confirmar.",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "again": "Reiniciar",
@@ -477,7 +491,7 @@ BooplandI18n.register("stamp-rivals", {
     "redo": "Rehacer",
     "title": "Sellos en pareja",
     "quick": "Toca tijeras. Toma el trozo menor. El rival sigue con el mayor y elige si empatan.",
-    "how": "1 por sello, +5 por cuatro colores, +4 por pareja unida tomada junta. En empate elige dónde cortar y cede el resto. El último va al siguiente. Empieza verde. Dúo en niveles.",
+    "how": "1 por sello, +5 por cuatro colores, +4 por pareja unida tomada junta. En empate elige dónde cortar y cede el resto. El último va al siguiente. Empieza verde. Dúo en niveles. Prueba ambos lados. Vuelve al primer corte para confirmar.",
     "chapter": "Serie enlazada",
     "newRule": "Al menos tres pares. Si se separan no hay bono.",
     "choose": "Elige dónde seguir. Cede la otra mitad.",
@@ -490,6 +504,8 @@ BooplandI18n.register("stamp-rivals", {
     "intro": "Al menos tres pares. Si se separan no hay bono."
   },
   "pt-BR": {
+    "probe": "Testar",
+    "probeNote": "Teste os dois lados. Volte ao primeiro corte para confirmar.",
     "help": "Como jogar",
     "close": "Fechar",
     "again": "Reiniciar",
@@ -547,7 +563,7 @@ BooplandI18n.register("stamp-rivals", {
     "redo": "Refazer",
     "title": "Selos em dupla",
     "quick": "Toque na tesoura. Pegue a parte menor. O rival segue na maior e escolhe se empatar.",
-    "how": "1 por selo, +5 por quatro cores, +4 por par unido levado junto. Em empate escolha onde cortar e dê o resto. O último vai para o próximo. Verde começa. Dupla nos níveis.",
+    "how": "1 por selo, +5 por quatro cores, +4 por par unido levado junto. Em empate escolha onde cortar e dê o resto. O último vai para o próximo. Verde começa. Dupla nos níveis. Teste os dois lados. Volte ao primeiro corte para confirmar.",
     "chapter": "Série ligada",
     "newRule": "Ao menos três pares. Se separados não dão bônus.",
     "choose": "Escolha onde seguir e ceda a outra parte.",
@@ -560,6 +576,8 @@ BooplandI18n.register("stamp-rivals", {
     "intro": "Ao menos três pares. Se separados não dão bônus."
   },
   "vi": {
+    "probe": "Cắt thử",
+    "probeNote": "Thử cả hai bên. Lùi về nhát cắt đầu để xác nhận.",
     "help": "Cách chơi",
     "close": "Đóng",
     "again": "Chơi lại",
@@ -617,7 +635,7 @@ BooplandI18n.register("stamp-rivals", {
     "redo": "Làm lại",
     "title": "Đừng xé rời tem",
     "quick": "Chạm kéo để xem trước. Bạn lấy mảnh nhỏ, đối thủ xé tiếp mảnh lớn. Nếu hai mảnh bằng nhau, đối thủ chọn.",
-    "how": "Mỗi tem được 1 điểm, mỗi bộ bốn màu thêm 5 điểm. Lấy cả cặp nối bằng vòng vàng trong một lần xé được thêm 4 điểm. Khi chia đều, chọn nửa bạn muốn xé tiếp, nửa kia thuộc người vừa xé. Tem cuối cùng thuộc người sắp đi. Xanh đi trước. Có thể chơi hai người ở phần chọn màn.",
+    "how": "Mỗi tem được 1 điểm, mỗi bộ bốn màu thêm 5 điểm. Lấy cả cặp nối bằng vòng vàng trong một lần xé được thêm 4 điểm. Khi chia đều, chọn nửa bạn muốn xé tiếp, nửa kia thuộc người vừa xé. Tem cuối cùng thuộc người sắp đi. Xanh đi trước. Có thể chơi hai người ở phần chọn màn. Thử cả hai bên. Lùi về nhát cắt đầu để xác nhận.",
     "chapter": "Tem liền đôi",
     "newRule": "Mỗi tờ có ít nhất ba cặp nối vòng vàng. Tách đôi thì mất điểm thưởng của cặp đó.",
     "choose": "Chọn nửa bạn muốn xé tiếp. Đối thủ lấy nửa kia.",
@@ -630,6 +648,8 @@ BooplandI18n.register("stamp-rivals", {
     "intro": "Mỗi tờ có ít nhất ba cặp nối vòng vàng. Tách đôi thì mất điểm thưởng của cặp đó."
   },
   "tr": {
+    "probe": "Dene",
+    "probeNote": "İki tarafı da dene. Onay için ilk kesime dön.",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "again": "Baştan",
@@ -687,7 +707,7 @@ BooplandI18n.register("stamp-rivals", {
     "redo": "Yinele",
     "title": "Pulları ayırma",
     "quick": "Ön izlemek için makasa dokun. Küçük parça senin, rakibin büyük parçayla devam eder. Eşitse rakibin seçer.",
-    "how": "Her pul 1 puan, dört renkli her tam set 5 ek puan. Altın halkayla bağlı iki pulu tek seferde alırsan 4 puan daha kazanırsın. İki yarı eşitse oynamaya devam edeceğin yarıyı seç. Diğeri son kesimi yapana gider. Son pul sıradaki oyuncuya kalır. Yeşil başlar. Bölümlerden iki kişilik oyuna geçebilirsin.",
+    "how": "Her pul 1 puan, dört renkli her tam set 5 ek puan. Altın halkayla bağlı iki pulu tek seferde alırsan 4 puan daha kazanırsın. İki yarı eşitse oynamaya devam edeceğin yarıyı seç. Diğeri son kesimi yapana gider. Son pul sıradaki oyuncuya kalır. Yeşil başlar. Bölümlerden iki kişilik oyuna geçebilirsin. İki tarafı da dene. Onay için ilk kesime dön.",
     "chapter": "Bağlı pullar",
     "newRule": "Her sayfada en az üç altın halkalı çift var. Ayrılan çift bonus vermez.",
     "choose": "Devam edeceğin yarıyı seç. Diğer yarı rakibine gider.",
@@ -700,6 +720,8 @@ BooplandI18n.register("stamp-rivals", {
     "intro": "Her sayfada en az üç altın halkalı çift var. Ayrılan çift bonus vermez."
   },
   "id": {
+    "probe": "Coba",
+    "probeNote": "Coba kedua sisi. Kembali ke potongan awal untuk konfirmasi.",
     "help": "Cara bermain",
     "close": "Tutup",
     "again": "Ulang",
@@ -757,7 +779,7 @@ BooplandI18n.register("stamp-rivals", {
     "redo": "Ulangi",
     "title": "Jangan Pisahkan Prangko",
     "quick": "Ketuk gunting untuk melihat hasilnya. Ambil potongan kecil. Lawan melanjutkan dengan potongan besar. Jika sama, lawan memilih.",
-    "how": "Tiap prangko bernilai 1 poin, tiap set empat warna memberi bonus 5. Ambil dua prangko yang terhubung cincin emas sekaligus untuk 4 poin ekstra. Jika dibagi sama rata, pilih separuh untuk dimainkan. Sisanya untuk pemain yang baru merobek. Prangko terakhir untuk pemain berikutnya. Hijau mulai dulu. Mode dua pemain tersedia di menu level.",
+    "how": "Tiap prangko bernilai 1 poin, tiap set empat warna memberi bonus 5. Ambil dua prangko yang terhubung cincin emas sekaligus untuk 4 poin ekstra. Jika dibagi sama rata, pilih separuh untuk dimainkan. Sisanya untuk pemain yang baru merobek. Prangko terakhir untuk pemain berikutnya. Hijau mulai dulu. Mode dua pemain tersedia di menu level. Coba kedua sisi. Kembali ke potongan awal untuk konfirmasi.",
     "chapter": "Prangko berpasangan",
     "newRule": "Tiap lembar punya setidaknya tiga pasang cincin emas. Pasangan yang terpisah tak lagi memberi bonus.",
     "choose": "Pilih separuh untuk dimainkan. Sisanya untuk lawan.",
@@ -770,6 +792,8 @@ BooplandI18n.register("stamp-rivals", {
     "intro": "Tiap lembar punya setidaknya tiga pasang cincin emas. Pasangan yang terpisah tak lagi memberi bonus."
   },
   "zh-TW": {
+    "probe": "試剪",
+    "probeNote": "替雙方試剪，退回第一刀後才能確認。",
     "help": "玩法",
     "close": "關閉",
     "again": "重來",
@@ -827,7 +851,7 @@ BooplandI18n.register("stamp-rivals", {
     "redo": "重做",
     "title": "郵票別撕散",
     "quick": "點剪刀預演。小塊歸你，大塊留給對手繼續撕。平分時對方選。",
-    "how": "每枚 1 分，集齊四色一套加 5 分。同一刀收下金環相連的兩枚加 4 分。平分時點選要繼續撕的半塊，另一半歸上家。最後一枚歸下一手。青方先走，選關可雙人。",
+    "how": "每枚 1 分，集齊四色一套加 5 分。同一刀收下金環相連的兩枚加 4 分。平分時點選要繼續撕的半塊，另一半歸上家。最後一枚歸下一手。青方先走，選關可雙人。 替雙方試剪，退回第一刀後才能確認。",
     "chapter": "連票珍藏",
     "newRule": "每版至少三對金環。拆開就不再有連票分。",
     "choose": "點選留給自己繼續撕的半張。另一半歸對方。",
@@ -840,6 +864,8 @@ BooplandI18n.register("stamp-rivals", {
     "intro": "每版至少三對金環。拆開就不再有連票分。"
   },
   "ru": {
+    "probe": "Проба",
+    "probeNote": "Пробуйте за обоих. Для подтверждения вернитесь к первому срезу.",
     "help": "Как играть",
     "close": "Закрыть",
     "again": "Заново",
@@ -897,7 +923,7 @@ BooplandI18n.register("stamp-rivals", {
     "redo": "Вернуть",
     "title": "Не разорви марки",
     "quick": "Коснись ножниц для просмотра. Меньшая часть твоя, большую продолжит делить соперник. При равных частях он выбирает сам.",
-    "how": "Марка даёт 1 очко, каждый набор из четырёх цветов — ещё 5. Забери обе марки с золотым кольцом одним разрезом и получи ещё 4. При равных частях выбери половину для своего хода, вторая достанется тому, кто резал. Последнюю марку забирает следующий игрок. Зелёные начинают. В меню уровней можно сыграть вдвоём.",
+    "how": "Марка даёт 1 очко, каждый набор из четырёх цветов — ещё 5. Забери обе марки с золотым кольцом одним разрезом и получи ещё 4. При равных частях выбери половину для своего хода, вторая достанется тому, кто резал. Последнюю марку забирает следующий игрок. Зелёные начинают. В меню уровней можно сыграть вдвоём. Пробуйте за обоих. Для подтверждения вернитесь к первому срезу.",
     "chapter": "Парные марки",
     "newRule": "На листе не меньше трёх пар с золотыми кольцами. Разделённая пара больше не приносит бонус.",
     "choose": "Выбери половину для своего хода. Другую получит соперник.",
@@ -910,6 +936,8 @@ BooplandI18n.register("stamp-rivals", {
     "intro": "На листе не меньше трёх пар с золотыми кольцами. Разделённая пара больше не приносит бонус."
   },
   "it": {
+    "probe": "Prova",
+    "probeNote": "Prova entrambi i lati. Torna al primo taglio per confermare.",
     "help": "Come si gioca",
     "close": "Chiudi",
     "again": "Riavvia",
@@ -967,7 +995,7 @@ BooplandI18n.register("stamp-rivals", {
     "redo": "Ripristina",
     "title": "Non separare i francobolli",
     "quick": "Tocca le forbici per l’anteprima. Prendi il pezzo più piccolo. L’avversario continua con quello grande e sceglie se sono uguali.",
-    "how": "Ogni francobollo vale 1 punto e ogni serie di quattro colori ne dà altri 5. Prendi insieme i due francobolli uniti dall’anello dorato per altri 4 punti. A metà uguali scegli quella su cui continuare. L’altra va a chi ha tagliato. L’ultimo francobollo spetta al prossimo giocatore. Inizia il verde. Dal menu dei livelli puoi giocare in due.",
+    "how": "Ogni francobollo vale 1 punto e ogni serie di quattro colori ne dà altri 5. Prendi insieme i due francobolli uniti dall’anello dorato per altri 4 punti. A metà uguali scegli quella su cui continuare. L’altra va a chi ha tagliato. L’ultimo francobollo spetta al prossimo giocatore. Inizia il verde. Dal menu dei livelli puoi giocare in due. Prova entrambi i lati. Torna al primo taglio per confermare.",
     "chapter": "Coppie da collezione",
     "newRule": "Ogni foglio ha almeno tre coppie con anelli d’oro. Separando una coppia perdi il suo bonus.",
     "choose": "Scegli la metà su cui continuare. L’altra va all’avversario.",

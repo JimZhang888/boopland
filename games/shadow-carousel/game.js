@@ -6,6 +6,38 @@
     count = 24,
     story = serial === 442 || serial === 466;
   const text = {
+    bounce: [
+      "折返",
+      "Turn",
+      "往復",
+      "왕복",
+      "Retour",
+      "Kehrt",
+      "Volver",
+      "Volta",
+      "Quay",
+      "Dön",
+      "Balik",
+      "折返",
+      "Назад",
+      "Volta",
+    ],
+    reverseHow: [
+      "点折返（R）把当前拍设成折返点，兔子每隔 12 拍调头，月亮和云照常转。再点取消。",
+      "Turn (R) makes the rabbit reverse now and every 12 beats. The moon and cloud keep moving. Tap again to cancel.",
+      "往復（R）で今の拍から12拍ごとにうさぎが折り返します。月と雲はそのまま。もう一度で解除。",
+      "왕복(R)을 누르면 토끼가 지금부터 12박마다 방향을 바꿔요. 달과 구름은 그대로예요. 다시 눌러 해제해요.",
+      "Retour (R) fait changer le lapin de sens maintenant et tous les 12 temps. Lune et nuage continuent. Retouchez pour annuler.",
+      "Kehrt (R) lässt den Hasen jetzt und alle 12 Takte umkehren. Mond und Wolke ziehen weiter. Erneut tippen zum Ausschalten.",
+      "Volver (R) invierte el sentido del conejo ahora y cada 12 pulsos. La luna y la nube siguen. Pulsa otra vez para cancelar.",
+      "Volta (R) inverte o coelho agora e a cada 12 batidas. A lua e a nuvem continuam. Toque de novo para cancelar.",
+      "Quay (R) cho thỏ đổi hướng ngay và mỗi 12 nhịp. Trăng và mây đi tiếp. Nhấn lại để hủy.",
+      "Dön (R) tavşanı şimdi ve her 12 vuruşta geri döndürür. Ay ve bulut ilerler. İptal için yeniden dokun.",
+      "Balik (R) membalik arah kelinci sekarang dan tiap 12 ketukan. Bulan dan awan terus bergerak. Ketuk lagi untuk batal.",
+      "點折返（R）把當前拍設成折返點，兔子每隔 12 拍調頭，月亮和雲照常轉。再點取消。",
+      "«Назад» (R) разворачивает зайца сейчас и каждые 12 тактов. Луна и облако продолжают путь. Нажмите ещё раз для отмены.",
+      "Volta (R) inverte il coniglio ora e ogni 12 battiti. Luna e nuvola proseguono. Tocca ancora per annullare.",
+    ],
     title: [
       '一盏走马灯',
       'Paper Moon Lantern',
@@ -704,6 +736,10 @@
     tools.forEach(([key, _, on, disabled], i) => {
       let b = wrap.children[i];
       b.textContent = t(key);
+      if (key === 'bounce') {
+        b.title = t('reverseHow');
+        b.setAttribute('aria-pressed', String(on));
+      }
       b.className = on ? 'on' : '';
       b.disabled = !!disabled;
     });
@@ -924,7 +960,7 @@
     }
     panel(t('help'), help);
     sheet.append(element('p', t('desc')), element('p', t('guide')));
-    if (text.extra) sheet.append(element('p', t('extra')));
+    if (text.extra) sheet.append(element('p', t('extra')), element('p', t('reverseHow')));
     if (text.rules) sheet.append(element('h2', t('branch')), element('p', t('rules')));
     sheet.append(element('p', t('keys'), 'keys'), button(t('resume'), close, 'prime'));
   }
@@ -1161,7 +1197,24 @@
       return { plan, speed };
     }
     const acts = () => (free ? [] : script(level).plan);
-    const pos = (i, t) => slot(S.stickers[i] + t * (i ? 1 : gears[S.gear] / 2));
+    // Fold the inner drum's timeline at opposite beats. Its phase stays continuous at 23 → 0.
+    function offset(i, t) {
+      if (i) return t;
+      if (S.pivot != null) {
+        const phase = (t - S.pivot + 24) % 24;
+        t = S.pivot - Math.min(phase, 24 - phase);
+      }
+      return t * gears[S.gear] / 2;
+    }
+    const pos = (i, t) => slot(S.stickers[i] + offset(i, t));
+    function retime(change) {
+      mutate(() => {
+        freeze();
+        const x = pos(0, S.tick);
+        change();
+        S.stickers[0] = slot(round(x - offset(0, S.tick)));
+      });
+    }
     const atTime = ({ t, x, want }) => {
       const show = range(pieces(), i => (pos(i, t) === x ? 1 << i : 0)).reduce((a, b) => a + b);
       return (show & 4 ? 4 : show) === want;
@@ -1314,6 +1367,13 @@
           at(66 + (348 * j) / 23, 322, () => line('M0 0v' + (j % 4 === 0 ? 13 : 7), ink, 2));
       if (!paintOnly) {
         let x = 66 + (348 * min(23, t)) / 23;
+        if (S.pivot != null) {
+          for (const beat of [S.pivot, (S.pivot + 12) % 24]) {
+            const stop = 66 + (348 * beat) / 23;
+            line('M' + stop + ' 316v22', red, 4);
+            label(stop, 307, '↶', 23, white);
+          }
+        }
         circle(x, 333, 11, gold, ink);
         label(240, 358, '◷ ' + Math.floor(t) + ' / 23', 16);
       }
@@ -1327,7 +1387,7 @@
     }
     function placeSticker(x) {
       const v = clamp(round((x - 42) / 36), 0, 11);
-      S.stickers[S.selected] = slot(round(v - S.tick * (S.selected ? 1 : gears[S.gear] / 2)));
+      S.stickers[S.selected] = slot(round(v - offset(S.selected, S.tick)));
     }
     function seek(x) {
       S.tick = round(clamp(((x - 66) / 348) * 23, 0, 23));
@@ -1384,6 +1444,7 @@
         else if (k === 't') useTool(0);
         else if (k === 'g') useTool(1);
         else if (k === 'p') useTool(2);
+        else if (k === 'r') useTool(3);
         else return false;
         return true;
       },
@@ -1479,13 +1540,7 @@
               ],
               [
                 'v' + S.gear,
-                () =>
-                  mutate(() => {
-                    freeze();
-                    let x = pos(0, S.tick);
-                    S.gear = (S.gear + 1) % 4;
-                    S.stickers[0] = slot(round(x - (S.tick * gears[S.gear]) / 2));
-                  }),
+                () => retime(() => { S.gear = (S.gear + 1) % 4; }),
               ],
               [
                 U.play ? 'pause' : 'play',
@@ -1498,6 +1553,11 @@
                   commit();
                 },
                 U.play,
+              ],
+              [
+                'bounce',
+                () => retime(() => { S.pivot = S.pivot == null ? S.tick : null; }),
+                S.pivot != null,
               ],
             ],
       button: () => (U.show != null ? 'exit' : 'done'),
@@ -1527,6 +1587,7 @@
       valid(s, i, blank) {
         return (
           [0, 1, 2, 3].includes(s.gear) &&
+          (s.pivot == null || (Number.isInteger(s.pivot) && s.pivot >= 0 && s.pivot < 24)) &&
           Number.isInteger(s.selected) &&
           s.selected >= 0 &&
           s.selected < (blank || i >= 5 ? 3 : 2) &&

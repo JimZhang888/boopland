@@ -228,6 +228,9 @@
     setText('restInfo',t(state.rested.includes(state.hold)?'spentRest':'restHint'));
     setText('restCount',gain && state.stamina<100?'+'+Math.min(gain,Math.ceil(100-state.stamina)):'');
     $('cancelButton').hidden = !state.pending;
+    const boot=E.otherBoot(state);
+    $('swapBoot').hidden = !boot;
+    if(boot)setText('swapBoot',boot.launch?'⇄ ↑2':'⇄');
     setText('pitonCount', state.inventory.pitons); setText('foodCount', state.inventory.food); setText('teaCount', state.inventory.tea);
     setText('notesCount', t('notesCount', { n:E.notes(state),max:E.length(state) })+' · '+t(state.kit));
     const inactive = !started || state.phase !== 'climbing' || state.paused;
@@ -251,7 +254,7 @@
       if(leap && state.hold===dest) {
         lastLeap=[previous,E.hand(state)];jumpUntil=performance.now()+750;
       }
-      book.record(state,frames,state.phase==='fallen'||state.last==='caught'?state.last:action);
+      book.record(state,frames,state.phase==='fallen'||state.last==='caught'?state.last:action==='pivot'?'step':action);
       if (['pitchEnd','won'].includes(state.phase)) book.finish(state,frames);
       if(hint.length) hint=hint.length>1?E.guide(state,bySupplies):hint[0].hold===state.pending?E.guide(state,bySupplies).slice(0,1):[];
       persist();
@@ -511,6 +514,37 @@
     }else body.append(node('p',t(state.pending?'cancel':'pitonHint')));
     body.append(goals);
   }
+  function bootReview(body,footer) {
+    const before={...state,paused:false}, boot=E.otherBoot(before);
+    if(!boot) return closeExtra();
+    const after={...before};
+    const available=state.stamina>boot.cost;
+    // Project the reach at the actual weather boundary used by the action.
+    if(available)E.pivot(after,boot.id);
+    setText('dialogTitle',t('swapBoot')+' · −'+boot.cost);
+    body.append(node('p', t('bootTip')));
+    const group=node('div',undefined,'boot-review');
+    for(const s of available?[before,after]:[before]){
+      const panel=node('section');
+      const row=E.hand(s).row;
+      panel.append(node('strong',(s.foot.endsWith('L')?'◀':'▶')+' '+t('stamina')+' '+Math.ceil(s.stamina)));
+      const holds=E.targets(s).filter(p=>p.row>=row).sort((a,b)=>b.y-a.y || a.x-b.x);
+      for(const p of holds){
+        const dx=p.x-E.hand(s).x;
+        const arrow=p.leap?'↑2':p.row===row?(dx<0?'←':'→'):Math.abs(dx)<24?'↑':dx<0?'↖':'↗';
+        const fresh=p.reward&&!s.collected.includes(s.pitch+':'+p.id);
+        const kind=fresh?(p.reward==='note'?'journal':p.reward==='pitons'?'piton':p.reward):p.kind;
+        panel.append(node('div',arrow+' '+t(kind)+' −'+p.cost,p.leap?'boot-leap':''));
+      }
+      if(!holds.length)panel.append(node('div','—'));
+      group.append(panel);
+    }
+    body.append(group);
+    if(!available)body.append(node('p',t('low'),'error-note'));
+    const confirm=button('swapBoot',()=>{resumePlay();act('pivot',boot.id);},true);
+    confirm.disabled=!available;
+    footer.append(confirm,button('close',closeExtra));
+  }
   function quickLinks(body){
     const links=node('div',undefined,'quick');
     links.append(button('atlas',openAtlas));
@@ -535,7 +569,7 @@
     clearInterval(replayTimer);replayTimer=null;
     if (state.phase === 'climbing') E.pause(state, true);
     dialogKind = kind; $('dialogBody').replaceChildren(); $('dialogFooter').replaceChildren();
-    $('dialogClose').hidden = !['pause','help','map','restart','hint','replay'].includes(kind);
+    $('dialogClose').hidden = !['pause','help','map','restart','hint','replay','boot'].includes(kind);
     dialog.dataset.kind=kind;
     $('dialog').querySelector('.dialog-kicker').textContent=kind==='intro'?t('journey')+' · '+t('lines'):t(state.line)+' · '+(state.pitch+1)+'/'+E.length(state);
     const body = $('dialogBody'), footer = $('dialogFooter');
@@ -557,8 +591,10 @@
       if (saved) footer.append(button('restart', () => { returnDialog = 'intro'; showDialog('restart'); }));
     } else if (kind === 'help') {
       setText('dialogTitle', t('help')); appendTutorial();
-      for(const key of ['switchInfo','glacierInfo','chalkInfo','bootsInfo','folioInfo','stamps'])body.append(node('p',t(key)));
+      for(const key of ['bootTip','switchInfo','glacierInfo','chalkInfo','bootsInfo','folioInfo','stamps'])body.append(node('p',t(key)));
       footer.append(button('close', closeExtra, true));
+    } else if(kind==='boot'){
+      bootReview(body,footer);
     } else if(kind==='hint'){
       setText('dialogTitle',t('hint'));hints(body);footer.append(button('close',closeExtra,true));
     } else if(kind==='replay'){
@@ -979,6 +1015,7 @@
     if(started&&now-lastSave>2500){persist();lastSave=now;}
     if (!dialog.open) scheduleFrame();
   }
+  $('swapBoot').addEventListener('click',()=>{if(E.otherBoot(state))showDialog('boot');});
   $('descent').addEventListener('click',()=>{
     descending=!descending;hint=[];noticeUntil=0;render(true);
   });
@@ -999,6 +1036,7 @@
     if(dialog.open)return;
     const key=event.key.toLowerCase();
     if(key==='escape'){event.preventDefault();showDialog('pause');return;}
+    if(key==='f'){event.preventDefault();$('swapBoot').click();return;}
     const actions={r:'rest',p:'piton',e:'food',t:'tea'};
     if(actions[key]){event.preventDefault();act(actions[key]);}
     else if(/^[1-9]$/.test(key)){const button=$('holds').querySelector('[data-number="'+key+'"]');if(button){event.preventDefault();button.click();}}

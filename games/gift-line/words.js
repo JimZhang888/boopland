@@ -1,5 +1,7 @@
 BooplandI18n.register("gift-line", {
   "zh-CN": {
+    "rehearse": "试送",
+    "testReply": "挑礼物，再点空格试对方的落子。确认才送出。",
     "help": "玩法",
     "close": "关闭",
     "again": "重来",
@@ -71,6 +73,8 @@ BooplandI18n.register("gift-line", {
     "intro": "经过星格的线，三种耳形和三种围巾都不同也算赢。"
   },
   "en": {
+    "rehearse": "Try a gift",
+    "testReply": "Pick a gift and tap an empty cell to try their reply. Confirm to give.",
     "help": "How to play",
     "close": "Close",
     "again": "Retry",
@@ -142,6 +146,8 @@ BooplandI18n.register("gift-line", {
     "intro": "Across the star, all three ears AND all three scarves different also wins."
   },
   "ja": {
+    "rehearse": "お試し",
+    "testReply": "贈り物を選び、空きマスで相手の手を試せます。決定で渡します。",
     "help": "遊び方",
     "close": "閉じる",
     "again": "やり直す",
@@ -213,6 +219,8 @@ BooplandI18n.register("gift-line", {
     "intro": "星を通る列では耳もマフラーも全種類で勝ち。"
   },
   "ko": {
+    "rehearse": "선물 시험",
+    "testReply": "선물과 빈칸을 눌러 상대 수를 시험해요. 확인하면 선물해요.",
     "help": "게임 방법",
     "close": "닫기",
     "again": "다시",
@@ -284,6 +292,8 @@ BooplandI18n.register("gift-line", {
     "intro": "별을 지나면 귀도 목도리도 모두 달라도 이겨요."
   },
   "fr": {
+    "rehearse": "Simuler",
+    "testReply": "Choisissez un cadeau puis une case pour simuler la réponse. Confirmez pour offrir.",
     "help": "Règles",
     "close": "Fermer",
     "again": "Rejouer",
@@ -355,6 +365,8 @@ BooplandI18n.register("gift-line", {
     "intro": "Sur l’étoile, trois oreilles ET trois écharpes différentes gagnent aussi."
   },
   "de": {
+    "rehearse": "Testen",
+    "testReply": "Geschenk und Feld wählen, um die Antwort zu testen. Bestätigen zum Schenken.",
     "help": "Anleitung",
     "close": "Schließen",
     "again": "Neustart",
@@ -426,6 +438,8 @@ BooplandI18n.register("gift-line", {
     "intro": "Über den Stern gewinnen auch drei verschiedene Ohren UND Schals."
   },
   "es": {
+    "rehearse": "Probar",
+    "testReply": "Elige un regalo y una casilla para probar su respuesta. Confirma para darlo.",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "again": "Reiniciar",
@@ -497,6 +511,8 @@ BooplandI18n.register("gift-line", {
     "intro": "Al cruzar la estrella también ganan tres orejas y tres bufandas distintas."
   },
   "pt-BR": {
+    "rehearse": "Testar",
+    "testReply": "Escolha um presente e uma casa para testar a resposta. Confirme para dar.",
     "help": "Como jogar",
     "close": "Fechar",
     "again": "Reiniciar",
@@ -568,6 +584,8 @@ BooplandI18n.register("gift-line", {
     "intro": "Na estrela também valem três orelhas E três cachecóis diferentes."
   },
   "vi": {
+    "rehearse": "Thử tặng",
+    "testReply": "Chọn quà và ô trống để thử nước đối phương. Xác nhận để tặng.",
     "help": "Cách chơi",
     "close": "Đóng",
     "again": "Chơi lại",
@@ -639,6 +657,8 @@ BooplandI18n.register("gift-line", {
     "intro": "Hàng đi qua ô sao cũng thắng nếu cả ba kiểu tai khác nhau và cả ba hoa văn khăn cũng khác nhau."
   },
   "tr": {
+    "rehearse": "Dene",
+    "testReply": "Hediye ve boş kare seçip rakibi dene. Vermek için onayla.",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "again": "Baştan",
@@ -710,6 +730,8 @@ BooplandI18n.register("gift-line", {
     "intro": "Yıldızdan geçen bir sırada üç farklı kulak biçimi ve üç farklı atkı deseni de kazandırır."
   },
   "id": {
+    "rehearse": "Coba beri",
+    "testReply": "Pilih hadiah dan petak untuk mencoba balasan. Konfirmasi untuk memberi.",
     "help": "Cara bermain",
     "close": "Tutup",
     "again": "Ulang",
@@ -781,6 +803,8 @@ BooplandI18n.register("gift-line", {
     "intro": "Di garis yang melewati bintang, tiga bentuk telinga berbeda sekaligus tiga motif syal berbeda juga menang."
   },
   "zh-TW": {
+    "rehearse": "試送",
+    "testReply": "挑禮物，再點空格試對方的落子。確認才送出。",
     "help": "玩法",
     "close": "關閉",
     "again": "重來",
@@ -852,6 +876,8 @@ BooplandI18n.register("gift-line", {
     "intro": "經過星格的線，三種耳形和三種圍巾都不同也算贏。"
   },
   "ru": {
+    "rehearse": "Примерка",
+    "testReply": "Выберите подарок и клетку для пробы ответа. Подтвердите, чтобы подарить.",
     "help": "Как играть",
     "close": "Закрыть",
     "again": "Заново",
@@ -923,6 +949,8 @@ BooplandI18n.register("gift-line", {
     "intro": "В ряду через звезду можно победить и с тремя разными формами ушей, если все три узора на шарфах тоже разные."
   },
   "it": {
+    "rehearse": "Prova",
+    "testReply": "Scegli dono e casella per provare la risposta. Conferma per donare.",
     "help": "Come si gioca",
     "close": "Chiudi",
     "again": "Riavvia",

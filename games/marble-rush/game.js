@@ -70,6 +70,7 @@
   const objective=g=>g.mode==='goals'?t('target')+'  '+g.pearls+' / '+g.goal:g.limit?t('score')+'  '+g.score+' / '+g.goal:t('safe');
   const danger=g=>g.mode!=='goals'&&g.tiles.some(b=>b.hp>0&&b.y+b.h+68>=DANGER);
   function hint(g){
+    if(g.fan&&g.state==='aim')return 'fanHelp';
     if(g.mode==='classic')return g.wave%3===0?'relay':g.wave===1?'bombHelp':'hint';
     if(g.mode!=='goals')return g.wave===1?'fixed':g.wave%2?'gate':'spring';
     if(g.wave>1)return g.wave===2?'hint':'precision';
@@ -163,7 +164,8 @@
     label('sound',sound?'♪':'♩');attr('sound','aria-pressed',String(sound));
     attr('sound','aria-label',t(sound?'mute':'unmute'));
     hide('aimbar',active);hide('scrub',!active);
-    for(const id of ['minus','plus','fire'])disable(id,!aim);
+    attr('fan','aria-pressed',String(g.fan));
+    for(const id of ['minus','plus','fire','fan'])disable(id,!aim);
     const deg=(g.angle+Math.PI/2)*180/Math.PI;
     label('fire',shot?t('returning',{n:g.balls.length+g.queued}):g.state==='settle'?'+'+(g.score-(g.last?.before.score||0)):t('launch')+'  '+(deg>0?'+':'')+deg.toFixed(1)+'°');
     canvas.classList.toggle('warm',g.fury||g.armed);
@@ -225,7 +227,7 @@
       for(const [kind,key] of [['bomb','bombHelp'],['row','relay'],['spring','spring'],['gate','gate'],['pearl','pearl']]){
         const row=el('div','','guide');row.append(art.guide(kind),el('span',t(key)));body.append(row);
       }
-      add(t('fixed'));add(t('more'));add(t('keyboard'));
+      add(t('fanHelp'));add(t('fixed'));add(t('more'));add(t('keyboard'));
     }else{
       if(over){
         body.append(art.badge(game));
@@ -304,6 +306,10 @@
     if(modal||replay||game.state!=='aim')return;
     cancelInput();unlock();canvas.focus({preventScroll:true});game.fire();
   }
+  $('fan').onclick=()=>{
+    if(modal||replay||!game.toggleFan())return;
+    notice='';persist();sync();canvas.focus({preventScroll:true});
+  };
   $('fire').onclick=launch;
   function cancelInput(){pointer=null;hold=null;cancel=false;invalidate();}
   function aim(e){
@@ -360,7 +366,7 @@
   window.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input')&&e.code!=='Escape')return;
     if(e.code==='Space'&&e.target.closest('button,a'))return;
-    if(!['Space','KeyP','Escape','KeyF','ArrowLeft','ArrowRight'].includes(e.code))return;
+    if(!['Space','KeyP','Escape','KeyF','KeyV','ArrowLeft','ArrowRight'].includes(e.code))return;
     e.preventDefault();if(e.repeat)return;
     if(e.code==='Escape'){
       if(pointer!==null)cancelInput();else if(replay)stopReplay();else if(modal&&modal!=='over')close();else togglePause();return;
@@ -369,7 +375,8 @@
     if(modal)return;
     if(e.code==='Space'){if(replay)togglePlay();else launch();return;}
     if(replay||game.state!=='aim')return;
-    if(e.code==='KeyF')$('fury').click();
+    if(e.code==='KeyV')$('fan').click();
+    else if(e.code==='KeyF')$('fury').click();
     else begin(e.code==='ArrowLeft'?-1:1);
   });
   window.addEventListener('keyup',e=>{if(e.code.startsWith('Arrow'))hold=null;});

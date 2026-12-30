@@ -117,6 +117,20 @@
     return state.level.portals.get(tile) ?? tile;
   }
 
+  // Each option walks around stationary crates, then makes exactly one legal push.
+  function sides(state, box) {
+    if (state.won || !state.boxes.includes(box)) return [];
+    const result = [], directions = Object.keys(DIRECTIONS);
+    for (const [i, direction] of directions.entries()) {
+      const end = landing(state, box, direction);
+      if (end < 0) continue;
+      const behind = neighbor(state.level, box, directions[(i + 2) % 4]);
+      const path = walkPath(state, behind);
+      if (path) result.push({ box, direction, behind, path, end, arrow: neighbor(state.level, box, direction) });
+    }
+    return result;
+  }
+
   function move(state, direction) {
     if (state.won || !DIRECTIONS[direction]) return { moved: false };
     const target = neighbor(state.level, state.player, direction);
@@ -266,7 +280,7 @@
     if(route&&(!result.won||api.serialize(result)!==route))return {error:'invalid'};
     return {room,rival:result?{id:room.id,pushes:result.pushes}:null};
   }
-  const api = Object.freeze({ pattern, custom, importRoom, entry, landing, solve, risks, DIRECTIONS, LETTERS, parse, neighbor, create, move, undo, deadlocked, replay, passable, walkPath,
+  const api = Object.freeze({ pattern, custom, importRoom, entry, landing, solve, risks, DIRECTIONS, LETTERS, parse, neighbor, create, move, undo, deadlocked, replay, passable, walkPath, sides,
     serialize: state => state.history.map(step => LETTERS[step.direction]).join(''),
     placed: state => state.boxes.filter(position => state.level.goals.has(position)).length
   });

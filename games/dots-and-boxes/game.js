@@ -31,6 +31,7 @@
   let pendingTimer,selectedDot=null,focusedEdge=0,invalidPick=false,dialogMode,draft;
   let keyboardBoard=false,edgeViews,dotViews,boxViews,latest,route;
   let cursor=null,guide=null,feedback=null,drag=null,highlights=[];
+  let trial=null;
   const duo=()=>config.mode==='match' && config.level==='duo';
   const level=()=>config.mode==='match' ? config.level : 'expert';
   const label=p=>t(duo() ? p ? 'two' : 'one' : p ? 'cpu' : 'you');
@@ -153,7 +154,7 @@
 
 
   function hasHumanTurn() {
-    return cursor===null && !outcome(board) && (!board.turn || duo());
+    return !outcome(board) && (trial!==null || (cursor===null && (!board.turn || duo())));
   }
 
   function future(b,rank) {
@@ -181,6 +182,11 @@
   }
   function paintRoute() {
     route.replaceChildren();
+    if (trial) trial.line.slice(0,trial.step).forEach((id,k)=>{
+      const [a,b]=center(board.edges[id]),x=100*a,y=100*b;
+      make(route,'circle',{class:'trial-edge',cx:x,cy:y,r:11,fill:'#fff8e9',stroke:'#68527d','stroke-width':2});
+      make(route,'text',{x,y:y+5,fill:'#513a6d','font-size':14,'font-weight':700,'text-anchor':'middle'}).textContent=k+1;
+    });
     if (!guide) return;
     guide.cells.forEach((i,k)=>{
       const b=board.boxes[i],x=b.x*100+50,y=b.y*100+50;
@@ -191,7 +197,11 @@
   function copy(result,hint) {
     const p=label(board.turn),n=board.last?.closed.length;
     let title=duo()?t('turn',{p}):t(board.turn?'cpuTurn':'yourTurn'),msg;
-    if (cursor!==null) {
+    if (trial) {
+      title=t('branch')+' '+trial.step+'/'+trial.line.length+' · '+(result ?
+        label(0)+' '+board.score[0]+' – '+board.score[1]+' '+label(1) : t('turn',{p}));
+      msg=invalidPick ? t('invalid') : selectedDot!==null ? t('neighbor') : t('branchTip');
+    } else if (cursor!==null) {
       title=t('replay')+' · '+cursor+' / '+moves.length;
       msg=feedback?.risk ? t('avoid',{n:feedback.risk}) : feedback?.loss ? t('better',feedback)
         : feedback ? feedback.p+'  +'+n+(feedback.m!==undefined?' · '+t('predict',{n:feedback.m}):'')
@@ -224,7 +234,7 @@
 
   function render() {
     const human=hasHumanTurn(), result=outcome(board);
-    const hint=human && level()==='easy' && !guide && board.size===3 ?
+    const hint=human && !trial && level()==='easy' && !guide && board.size===3 ?
       board.edges.find(e=>legal(board,e.id) && captures(board,e)) : null;
     if (!legal(board,focusedEdge)) focusedEdge=board.edges.find(e=>legal(board,e.id))?.id ?? -1;
     for (const edge of board.edges) {
@@ -270,11 +280,16 @@
     $('ink-fill').style.width=(100*(board.moves-board.base)/(board.edges.length-board.base))+'%';
     $('normal').hidden=cursor!==null;
     $('review').hidden=cursor===null;
-    $('prev').disabled=!cursor;
-    $('next').disabled=cursor===moves.length;
-    $('mistake').disabled=!highlights.some(i=>i!==cursor);
-    $('seek').max=moves.length;
-    $('seek').value=cursor || 0;
+    const step=trial ? trial.step : cursor || 0;
+    const total=trial ? trial.line.length : moves.length;
+    $('prev').disabled=!step;
+    $('next').disabled=step===total;
+    $('mistake').disabled=!!trial || !highlights.some(i=>i!==cursor);
+    $('branch').textContent=t(trial?'original':'branch');
+    $('branch').setAttribute('aria-pressed',!!trial);
+    $('branch').disabled=!trial && !!result;
+    $('seek').max=total;
+    $('seek').value=step;
     $('hint').disabled=!human;
     $('hint').setAttribute('aria-pressed',!!guide);
     $('undo').disabled=!!result || undoIndex()<0;
@@ -302,6 +317,13 @@
     },board.last?.closed.length?520:600);
   }
   function move(id) {
+    if (trial) {
+      if (!legal(board,id)) return;
+      trial.line=trial.line.slice(0,trial.step).concat(id);
+      seekTrial(trial.step+1);
+      if (keyboardBoard) (outcome(board)?$('prev'):edgeViews[focusedEdge].hit).focus({preventScroll:true});
+      return;
+    }
     const played=draw(board,id);
     if (!played) return;
     moves.push(id);
@@ -376,7 +398,20 @@
     }
     return stat;
   }
+  function seekTrial(step) {
+    if (!trial) return;
+    const next=window.DotsPractice.variation(config,moves,cursor,trial.line,step);
+    if (!next) return;
+    cancelDrag();
+    board=next;
+    trial.step=step;
+    selectedDot=guide=null;
+    invalidPick=false;
+    render();
+  }
   function review(index) {
+    cancelDrag();
+    trial=null;
     haltComputer();
     cursor=index;
     invalidPick=false;
@@ -411,9 +446,16 @@
   $('undo').onclick=undo;
   $('replay').onclick=()=>{critical();$('seek').focus({preventScroll:true});};
   $('exit').onclick=()=>{review(null);$('replay').focus({preventScroll:true});};
-  $('prev').onclick=()=>review(cursor-1);
-  $('next').onclick=()=>review(cursor+1);
-  $('seek').oninput=()=>review(Number($('seek').value));
+  $('branch').onclick=()=>{
+    if (trial) return review(cursor);
+    if (cursor===null || outcome(board)) return;
+    trial={line:[],step:0};
+    seekTrial(0);
+    if ($('branch').matches(':focus-visible')) edgeViews[focusedEdge].hit.focus({preventScroll:true});
+  };
+  $('prev').onclick=()=>trial?seekTrial(trial.step-1):review(cursor-1);
+  $('next').onclick=()=>trial?seekTrial(trial.step+1):review(cursor+1);
+  $('seek').oninput=()=> (trial?seekTrial:review)(Number($('seek').value));
   $('mistake').onclick=critical;
   $('hint').onclick=()=>{
     if (!hasHumanTurn()) return;
@@ -525,7 +567,7 @@
     if (c.mode==='match') match=c;
     board=start(c);
     moves=[];
-    cursor=null;
+    cursor=trial=null;
     keyboardBoard=false;
     buildBoard();
     save();
@@ -645,7 +687,8 @@
   document.addEventListener('keydown',e=>{
     if (e.key==='Escape'&&!e.altKey&&!e.ctrlKey&&!e.metaKey && !dialog.open) {
       e.preventDefault();
-      if (cursor!==null) review(null);
+      if (trial) review(cursor);
+      else if (cursor!==null) review(null);
       else if (selectedDot!==null || guide) {
         selectedDot=guide=null;
         invalidPick=false;
@@ -664,7 +707,7 @@
       renderDialog();
     }
   });
-  window.addEventListener('boopland:languagechange',()=>cursor!==null?review(cursor):render());
+  window.addEventListener('boopland:languagechange',()=>!trial && cursor!==null?review(cursor):render());
   buildBoard();
   render();
   queueComputer();

@@ -142,6 +142,12 @@ const Dough = (() => {
     });
     return {piece,score,angle,index,hit:index>=0 && score>=threshold,empty:piece.area<.015};
   }
+  function twinTarget(entry) {
+    if(!Array.isArray(entry?.holes)||entry.holes.length>80||
+      !entry.holes.every(p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&Math.hypot(p.x,p.y)<2))return null;
+    const piece=shape(entry.holes);
+    return piece.parts===1 && piece.area>=.015 ? piece : null;
+  }
   // Each missing bite supplies a radial constraint around ANY existing hole.
   // A second bite suggests intersections of two such circles. The raw cursor
   // stays independent so the player can leave a snap in either direction.
@@ -221,6 +227,6 @@ const Dough = (() => {
     roundEdges(sheet,test);
     return best;
   }
-  return {W,H,edge,TAU,dist,inside,near,clamp,crossings,shape,judge,snap,similarity,
+  return {W,H,edge,TAU,dist,inside,near,clamp,crossings,shape,judge,twinTarget,snap,similarity,
     clearRound,hasRound,roundSnap};
 })();

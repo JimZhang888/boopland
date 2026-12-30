@@ -1,5 +1,7 @@
 BooplandI18n.register('slalom', {
   "zh-CN": {
+    "jump": "跳跃",
+    "jumpTip": "上划或按 ↑ 跳过雪堆，空中不能转向、刹车，旗门照常判定。落地太早仍会撞雪。",
     "title": "山道速降",
     "discipline": "单人滑雪计时赛",
     "time": "滑行用时",
@@ -78,6 +80,8 @@ BooplandI18n.register('slalom', {
     "offPodium": "未获牌"
   },
   "en": {
+    "jump": "Jump",
+    "jumpTip": "Swipe up or press ↑ to jump a snowdrift. No steering or braking in the air. Gates still count and a short jump can land in snow.",
     "title": "Slalom Sketch",
     "discipline": "Solo ski time trial",
     "time": "Run time",
@@ -156,6 +160,8 @@ BooplandI18n.register('slalom', {
     "offPodium": "No medal"
   },
   "ja": {
+    "jump": "跳ぶ",
+    "jumpTip": "上にスワイプか↑で雪山を飛び越そう。空中は旋回も制動もできず、旗門の判定も同じ。着地に注意。",
     "title": "山道スラローム",
     "discipline": "ひとりスキータイムアタック",
     "time": "滑走タイム",
@@ -234,6 +240,8 @@ BooplandI18n.register('slalom', {
     "offPodium": "メダルなし"
   },
   "ko": {
+    "jump": "점프",
+    "jumpTip": "위로 밀거나 ↑로 눈더미를 넘어요. 공중에서는 회전과 제동이 안 돼요. 깃문을 지나고 눈더미 너머에 착지하세요.",
     "title": "산길 슬라럼",
     "discipline": "싱글 스키 타임 트라이얼",
     "time": "활주 시간",
@@ -312,6 +320,8 @@ BooplandI18n.register('slalom', {
     "offPodium": "메달 없음"
   },
   "fr": {
+    "jump": "Saut",
+    "jumpTip": "Glissez vers le haut ou appuyez sur ↑ pour sauter. En l’air, ni virage ni frein. Passez les portes et atterrissez après la bosse.",
     "title": "Slalom alpin",
     "discipline": "Ski · Contre-la-montre solo",
     "time": "Temps de ski",
@@ -390,6 +400,8 @@ BooplandI18n.register('slalom', {
     "offPodium": "Sans médaille"
   },
   "de": {
+    "jump": "Sprung",
+    "jumpTip": "Nach oben wischen oder ↑ drücken. Im Sprung kannst du weder lenken noch bremsen. Tore zählen weiter. Lande hinter der Schneewehe.",
     "title": "Bergslalom",
     "discipline": "Ski-Zeitfahren für eine Person",
     "time": "Fahrzeit",
@@ -468,6 +480,8 @@ BooplandI18n.register('slalom', {
     "offPodium": "Keine Medaille"
   },
   "es": {
+    "jump": "Salto",
+    "jumpTip": "Desliza arriba o pulsa ↑ para saltar. En el aire no giras ni frenas. Pasa las puertas y aterriza tras el montón de nieve.",
     "title": "Eslalon de montaña",
     "discipline": "Esquí · Contrarreloj individual",
     "time": "Tiempo en pista",
@@ -546,6 +560,8 @@ BooplandI18n.register('slalom', {
     "offPodium": "Sin medalla"
   },
   "pt-BR": {
+    "jump": "Pulo",
+    "jumpTip": "Deslize para cima ou pressione ↑ para saltar. No ar não dá para virar nem frear. Passe pelos portões e pouse depois da neve.",
     "title": "Slalom na serra",
     "discipline": "Esqui · Contra o relógio",
     "time": "Tempo na pista",
@@ -624,6 +640,8 @@ BooplandI18n.register('slalom', {
     "offPodium": "Sem medalha"
   },
   "vi": {
+    "jump": "Nhảy",
+    "jumpTip": "Vuốt lên hoặc nhấn ↑ để nhảy. Trên không không thể lái hay phanh. Vẫn phải qua cổng và đáp sau đụn tuyết.",
     "title": "Trượt dốc núi",
     "discipline": "Thử thách thời gian trượt tuyết đơn",
     "time": "Thời gian",
@@ -702,6 +720,8 @@ BooplandI18n.register('slalom', {
     "offPodium": "Không huy chương"
   },
   "tr": {
+    "jump": "Atla",
+    "jumpTip": "Atlamak için yukarı kaydır veya ↑ tuşuna bas. Havada dönüş ve fren yok. Kapıları geçip kar yığınının ötesine in.",
     "title": "Dağda slalom",
     "discipline": "Tek kişilik kayak zaman yarışı",
     "time": "Süre",
@@ -780,6 +800,8 @@ BooplandI18n.register('slalom', {
     "offPodium": "Madalya yok"
   },
   "id": {
+    "jump": "Loncat",
+    "jumpTip": "Usap ke atas atau tekan ↑ untuk melompat. Di udara tak bisa belok atau mengerem. Tetap lewati gerbang dan mendarat setelah gundukan.",
     "title": "Slalom Gunung",
     "discipline": "Ski Individual",
     "time": "Waktu",
@@ -858,6 +880,8 @@ BooplandI18n.register('slalom', {
     "offPodium": "Tidak ada medali"
   },
   "zh-TW": {
+    "jump": "跳躍",
+    "jumpTip": "上劃或按 ↑ 跳過雪堆，空中不能轉向、煞車，旗門照常判定。落地太早仍會撞雪。",
     "title": "山道速降",
     "discipline": "單人滑雪計時賽",
     "time": "滑行用時",
@@ -936,6 +960,8 @@ BooplandI18n.register('slalom', {
     "offPodium": "未獲牌"
   },
   "ru": {
+    "jump": "Прыжок",
+    "jumpTip": "Смахните вверх или нажмите ↑ для прыжка. В воздухе нельзя повернуть или затормозить. Пройдите ворота и приземлитесь за сугробом.",
     "title": "Горный слалом",
     "discipline": "Лыжные гонки на время",
     "time": "Время",
@@ -1014,6 +1040,8 @@ BooplandI18n.register('slalom', {
     "offPodium": "Без медали"
   },
   "it": {
+    "jump": "Salta",
+    "jumpTip": "Scorri in su o premi ↑ per saltare. In aria non puoi curvare o frenare. Passa le porte e atterra oltre il cumulo di neve.",
     "title": "Slalom in discesa",
     "discipline": "Cronometro su sci in solitaria",
     "time": "Tempo",

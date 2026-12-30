@@ -110,6 +110,8 @@ footer:empty{display:none}
 }
 @media(max-width:380px){
   #kit,#repair{font-size:13px}
+  #deck #go:lang(ru){font-size:14px;gap:3px;padding-inline:3px}
+  #go:lang(ru) :is(i,svg){width:17px;height:17px}
   #cars canvas{width:23px;height:23px}
   #cars canvas:last-child{width:41px;height:31px}
   h1{font-size:17px}
@@ -199,6 +201,11 @@ footer:empty{display:none}
   #deck #kit i{display:none}
 }
 :root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+:root:lang(vi) h1 { line-height:1.35 }
+@media (min-aspect-ratio:6/5) and (max-width:1160px){
+  :root:lang(ru) #deck #kit{padding-inline:3px}
+  :root:lang(ru) #deck #kit i{display:none}
+}
 @media (max-width:370px){
  .nights{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

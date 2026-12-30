@@ -104,3 +104,6 @@ dialog[open] > #content{min-height:0;overflow:auto;overscroll-behavior:contain;s
 @media(max-height:560px) and (orientation:landscape){
   #models:lang(it){grid-template-columns:repeat(3,minmax(0,1fr)) minmax(5.25em,1fr)}
 }
+
+#counter{flex:.62;align-self:stretch;color:#734827;background:#fff2c7;border-color:#bc9150}
+#counter:disabled{background:#e7e4d8;color:#736f62;border-color:#c9c4b3;cursor:default}

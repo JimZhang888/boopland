@@ -12,6 +12,7 @@
     const pools = (course.pools || []).concat(edits.filter(m=>m[0]===4).map(([,x,s])=>[x,s,1.45,.85]));
     const fish = course.fish.concat(edits.filter(m=>m[0]===3).map(([,x,s])=>[x,s]));
     const rocks = course.rocks || [];
+    const winds = course.free?edits.filter(m=>m[0]===6||m[0]===7):[];
     let end = course.end;
     for (const [type,x] of edits) if (type===5) end = x;
     function field(x,s) {
@@ -35,14 +36,14 @@
     function water(x,s) {
       return pools.some(([u,v,w,h]) => ((x-u)/w)**2 + ((s-v)/h)**2 < 1);
     }
-    return {field,fish,pools,rocks,end,water,course};
+    return {field,fish,pools,rocks,end,water,course,winds};
   }
 
   // R = contact reaction / mass. Differentiate y = field(x,s) twice.
   // Curvature can reduce R to zero at a crest. In flight only gravity and
   // air drag act until the next downward intersection with the surface.
   function simulate(world) {
-    const {field,course,end,fish,rocks,water} = world;
+    const {field,course,end,fish,rocks,water,winds=[]} = world;
     let x = course.start || 0, s = 0, y = field(x,s);
     let vx = course.push || 0, vs = 3.55, vy = -vs*slope;
     let maxAir=0, caught=0, result='stuck', grounded=true, air=0;
@@ -53,13 +54,20 @@
     record(0);
     for (let i=1; i<=1800; i++) {
       const t=i*dt;
-      let ax=-.035*vx, as=-.035*vs, ay=-gravity;
+      // Local crosswinds overlap and also steer a jump. At ground contact
+      // project the force onto the same surface tangent as snow friction.
+      let gust=0;
+      for(const [kind,u,v] of winds){
+        const r=((x-u)/1.75)**2+((s-v)/1.35)**2;
+        if(r<1)gust+=(kind===6?8:-8)*(1-r)**2;
+      }
+      let ax=gust-.035*vx, as=-.035*vs, ay=-gravity;
       if (grounded) {
         const e=.008;
         const dx=(field(x+e,s)-field(x-e,s))/(2*e);
         const ds=(field(x,s+e)-field(x,s-e))/(2*e);
         const bend=(field(x+vx*dt,s+vs*dt)+field(x-vx*dt,s-vs*dt)-2*y)/(dt*dt);
-        const dragX=-.56*vx, dragS=-.19*vs;
+        const dragX=gust-.56*vx, dragS=-.19*vs;
         const normal=(gravity+bend+dx*dragX+ds*dragS)/(1+dx*dx+ds*ds);
         vy = dx*vx+ds*vs;
         if (normal>0) {

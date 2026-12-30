@@ -19,7 +19,9 @@
   const storageKey='boopland-gift-a-move-v1';
   const count=GiftMaps.levels.length;
   const practice=GiftMaps.free.concat(GiftMaps.daily.slice(0,90));
-  const source=mode=>mode==='ai'?practice:GiftMaps[mode]||GiftMaps.free;
+  // These 27 otherwise drawn tables give the rabbit a forced win with sealed gifts.
+  const sealed=[3,8,9,12,14,15,16,18,21,25,27,28,30,31,32,33,36,38,42,45,46,47,48,52,54,55,57].map(i=>GiftMaps.free[i]);
+  const source=mode=>mode==='seal'?sealed:mode==='ai'?practice:GiftMaps[mode]||GiftMaps.free;
   const pickDay=()=>{
     const now=new Date();
     return Math.round(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
@@ -51,7 +53,7 @@
   function enter(m,i,record) {
     cancel();
     mode=m; index=i; day=record?.day??pickDay();
-    game=GiftRules.board(source(mode)[i]);
+    game=GiftRules.board(source(mode)[i],mode==='seal');
     states=[game.start]; moves=[]; end=null; assisted=!!record?.assisted;
     for (const to of record?.moves||[]) {
       const move=game.legal(state()).find(x=>x.to===to);
@@ -76,7 +78,7 @@
         if([0,1,2].includes(data.level)) memory.level=data.level;
         memory.sound=data.sound!==false;
         const c=data.current;
-        if(c&&modes.includes(c.mode)&&Number.isInteger(c.index)&&source(c.mode)[c.index]&&
+        if(c&&(modes.includes(c.mode)||c.mode==='seal')&&Number.isInteger(c.index)&&source(c.mode)[c.index]&&
           Array.isArray(c.moves)&&c.moves.length<=24&&Number.isInteger(c.day)) {
           enter(c.mode,c.index,c);
           return;
@@ -119,7 +121,7 @@
     if(screen||review>=0||document.hidden)return;
     if(end) timer=setTimeout(()=>open('result'),reduced.matches?120:580);
     else if(bot()) timer=setTimeout(()=>{
-      const ai=mode==='ai'?memory.level:2;
+      const ai=(mode==='ai'||mode==='seal')?memory.level:2;
       // In the first lesson these replies are equally strong. Teach the hop.
       const pick=mode==='levels'&&index===0?()=>.99:Math.random;
       play(game.choose(states,ai,pick));
@@ -219,6 +221,7 @@
     if(end)return t(end.why);
     if(hint)return icon('hint')+(hint.value<0?t('lost'):cardText(hint.m)+' · '+(hint.value>0?t('winIn',{n:(hint.d+1)/2}):t('hold')));
     if(preview) {
+      if(game.sleeping(s)===preview.c)return t('wait');
       const targets=inspect(s,preview.side,preview.c);
       return label(preview.side)+' · '+t('how'+preview.c)+(targets.length?(s.t!==preview.side?' · '+t('threat'):''):' · '+t('no'));
     }
@@ -226,6 +229,7 @@
       const pass=t('gift',{a:label(1-s.t),b:label(s.t),c:suit(last.c)});
       return icon('gift')+'<span>'+pass+(bot()?'<br>'+t('thinking'):'')+'</span>';
     }
+    if(mode==='seal')return t('wait');
     if(mode==='pair')return t('pairInfo');
     if(mode==='levels'){
       if(index===0)return '<span>'+t('first')+'<br><b>'+t('giftRule')+'</b></span>';
@@ -243,8 +247,8 @@
     let html=`<div class="who"><img alt="" src="${names[side]}.webp"><span>${label(side)} ${side?'↓':'↑'}</span>${activeSide?'<b class="turn"><span>'+t('turn')+'</span></b>':''}</div><div class="cards">`;
     for(let c=0;c<6;c++){
       if(!(game.owns(s,side)&(1<<c)))continue;
-      const give=last?.c===c,chosen=!forecast&&(preview?.c===c||(hint?.value>=0&&hint.m.c===c));
-      html+=`<button data-c="${c}" data-side="${side}" aria-label="${label(side)} · ${suit(c)} · ${t('how'+c)}" aria-pressed="${chosen}" class="card${give?' incoming':''}${chosen?' chosen':''}" ${review>=0||finished||bot()?'disabled':''}>${glyph(c,side)}<span>${suit(c)}</span>${give?'<i>'+icon('gift')+'</i>':''}</button>`;
+      const resting=game.sleeping(s)===c,give=last?.c===c,chosen=!forecast&&(preview?.c===c||(hint?.value>=0&&hint.m.c===c));
+      html+=`<button data-c="${c}" data-side="${side}" aria-label="${label(side)} · ${suit(c)} · ${resting?t('wait'):t('how'+c)}" aria-pressed="${chosen}" class="card${resting?' resting':''}${give?' incoming':''}${chosen?' chosen':''}" ${review>=0||finished||bot()?'disabled':''}>${glyph(c,side)}<span>${suit(c)}</span>${give?'<i>'+(resting?'Ⅱ':icon('gift'))+'</i>':''}</button>`;
     }
     const el=$('.hand.'+names[side]);
     el.classList.toggle('active',activeSide);
@@ -266,7 +270,7 @@
     const round=finished||review>=0 ? Math.max(1,Math.ceil(at/2)) : 1+Math.floor(at/2);
     $('#counter').textContent=t('round',{n:Math.min(12,round)});
     $('#mode span').textContent=mode==='levels'?t(mode)+' '+(index+1)+' / '+count:
-      mode==='ai'?t('ai')+' · '+t(strengths[memory.level]):t(mode);
+      (mode==='ai'||mode==='seal')?t(mode)+' · '+t(strengths[memory.level]):t(mode);
     $('#sound').innerHTML=icon(memory.sound?'sound':'mute');
     $('#sound').setAttribute('aria-label',t(memory.sound?'mute':'sound'));
     const paths=$('#paths');
@@ -369,6 +373,7 @@
       html+='<p>'+t(menuTab+'Info')+'</p>';
       if(menuTab==='ai')html+=row(...strengths.map((x,i)=>button('strength',t(x),i===nextStrength?'chosen':'',`data-skill="${i}"`)));
       html+=row(button('start',t('start'),'main'));
+      if(menuTab==='ai')html+='<p>'+t('wait')+'</p>'+row(button('seal','Ⅱ '+t('seal')));
     }
     return html;
   }
@@ -386,7 +391,7 @@
     if(fault)html+=row(button('again',t('again'),'main'));
     html+=row(button('review',icon('review')+t('review')),button('retry',t('retry'),!success&&!fault?'main':''));
     if(mode==='levels'&&success&&index<count-1)html+=row(button('advance',t('nextLevel'),'main'));
-    else if(mode==='ai'||mode==='pair')html+=row(button('new',t('new'),success||mode==='pair'?'main':''));
+    else if(mode==='ai'||mode==='seal'||mode==='pair')html+=row(button('new',t('new'),success||mode==='pair'?'main':''));
     else html+=row(button('menu',t('modes')));
     return html+'</div>';
   }
@@ -395,7 +400,7 @@
     let title='',html='';
     if(screen==='menu'){title=t('modes');html=menu();}
     else if(screen==='help'){
-      html=`<p>${t('rules1')}</p><p>${t('rules2')} ${t('holdHelp')}</p><div class="helpgrid">`;
+      html=`<p>${t('rules1')}</p><p>${t('rules2')} ${t('holdHelp')}${game.sealed?' '+t('wait'):''}</p><div class="helpgrid">`;
       for(let c=0;c<6;c++)html+=`<div>${glyph(c)}<span><b>${suit(c)}</b><br>${t('how'+c)}</span></div>`;
       html='<div class="manual" tabindex="0">'+html+'</div><p>'+t('rules3')+'</p></div>'+row(goBack());
     }else if(screen==='retry'){
@@ -407,7 +412,7 @@
     }else{
       html=`<p>${$('#mode span').textContent} · ${$('#counter').textContent}</p><p>${saveLabel()}</p>`+
         row(goBack())+row(button('menu',t('modes')),button('retry',t('retry')));
-      if(mode==='ai'||mode==='pair')html+=row(button('new',t('new')));
+      if(mode==='ai'||mode==='seal'||mode==='pair')html+=row(button('new',t('new')));
     }
     if(feed&&['result','menu'].includes(screen))html+='<div class="feed">'+feed.saveNote+'</div>';
     $('#heading').textContent=title||t(screen);
@@ -419,7 +424,7 @@
   }
   function open(id){
     cancel();screen=id;
-    if(id==='menu'){menuTab=mode;nextStrength=memory.level;}
+    if(id==='menu'){menuTab=mode==='seal'?'ai':mode;nextStrength=memory.level;}
     save();popup();
   }
   function resume(){
@@ -453,6 +458,7 @@
       case 'level':enter('levels',Number(el.dataset.index));break;
       case 'advance':enter('levels',index+1);break;
       case 'new':enter(mode,pickFree(mode));break;
+      case 'seal':memory.level=nextStrength;enter('seal',pickFree('seal'));break;
       case 'start':
         if(menuTab==='daily')enter('daily',pickDay()%GiftMaps.daily.length);
         else{if(menuTab==='ai')memory.level=nextStrength;enter(menuTab,pickFree(menuTab));}

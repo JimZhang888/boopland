@@ -119,6 +119,25 @@ const Desk = (() => {
       const mask=s.mask | (!hit && cell.bit || 0);
       return {cell,t:s.t+1,mask,hit,win:!hit && cell===exit && mask===all};
     }
+    // Each column is a real sequence of waits followed by one move. Stop
+    // advancing the clock at the first unsafe wait, even if the route later
+    // clears. Moving through a drawer uses its actual exit.
+    function departures(s,d) {
+      if(!Number.isInteger(d)||d<0||d>3||!s.cell.moves[d]||s.win||s.hit)return [];
+      const slots=[];
+      let ready=s,blocked=false;
+      for(let delay=0;delay<Math.min(6,period);delay++){
+        const landing=blocked?null:move(ready,d);
+        const safe=!!landing&&!landing.hit;
+        slots.push({delay,safe,preview:safe?landing:ready});
+        if(!blocked){
+          const wait=move(ready,4);
+          if(!wait||wait.hit)blocked=true;
+          else ready=wait;
+        }
+      }
+      return slots;
+    }
     // Turn modulo the joint patrol period makes waiting loops finite.
     function solve(start=initial) {
       const seen=new Set();
@@ -136,7 +155,7 @@ const Desk = (() => {
       }
       return null;
     }
-    return {w,h,cells,at,stars,exit,all,initial,period,view,move,solve,par:solve()?.length};
+    return {w,h,cells,at,stars,exit,all,initial,period,view,move,departures,solve,par:solve()?.length};
   }
   return {dir,count,clear,lift,board,total:plans.length};
 })();

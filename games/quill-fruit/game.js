@@ -183,7 +183,7 @@
           ? (tour ? t('cup') + ' · ' + t('rules') + '\n\n' : '') +
             t('guide') +
             '\n\n' +
-            t('detail') +
+            t('detail') + '\n\n' + t('relay') +
             (game.advice ? '\n\n' + t('advice') : '')
           : t('title') + '　' + el('levels').textContent;
       if (kind === 'help' && !pair) BooplandResult.goal(box, game.threeStars());
@@ -851,17 +851,26 @@
       drag = null,
       queued = null,
       n = 0,
-      bonus = 0;
+      bonus = 0,
+      lastBasket = -1;
     const basketPeriod = 2.88 - lv * 0.042,
       finish = waves.at(-1).at + (tour ? 16 : 10);
     function basket() {
       let f = time / basketPeriod + 0.5,
         index = Math.floor(f),
         rich = index % 3 === 2;
-      return { x: -62 + (f - index) * 584, k: tour ? index % (lv >= 5 ? 3 : 2) : -1, rich };
+      return { index, x: -62 + (f - index) * 584, k: tour ? index % (lv >= 5 ? 3 : 2) : -1, rich };
+    }
+    // Reserve only a neighbour that can reach the bottom before this
+    // basket passes. A late tap still turns, but never spills into the next one.
+    function canRelay(k, b) {
+      if (lastBasket !== b.index || Math.abs(k) !== 1 || Math.abs(turn - step) > 0.05) return false;
+      const next = slots[(atBottom() - k + 6) % 6];
+      return next !== null && (b.k === -1 || next === b.k) &&
+        b.x >= 169 && b.x + 584 * 0.125 / basketPeriod <= 291;
     }
     function spin(k) {
-      queued = null;
+      queued = canRelay(k, basket()) ? step + k : null;
       step += k;
     }
     function atBottom() {
@@ -892,6 +901,7 @@
         return;
       }
       queued = null;
+      lastBasket = b.index;
       slots[i] = null;
       sent++;
       streak++;
@@ -957,6 +967,13 @@
         );
       }
       quill(230, 245, 1, a, slots, flash && tip === 'hit' ? 1 : 0);
+      const links = [-1, 1].filter(direction => canRelay(direction, b));
+      for (const direction of links) {
+        const x = 230 + direction * 83;
+        oval(x, 293, 30, 30, null, pine, 3);
+        oval(x, 293, 26, 26, null, gold, 2);
+        arrow(230 + direction * 58, 328, direction > 0 ? 2.56 : 0.58, pine, 0.72);
+      }
       if (!n && b.x > 360) arrow(45, 416, 0, green, 0.8);
       if (
         slots.some((q) => q !== null) &&
@@ -987,7 +1004,7 @@
       bar(
         sent >= target ? '✓ ' + sent : '◎ ' + tally(sent, target),
         tally(n, total),
-        flash
+        links.length ? 'link' : flash
           ? tip
           : valid
             ? 'drop'

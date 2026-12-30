@@ -140,5 +140,21 @@
         Number.isInteger(entry[0]) && entry[0]>=0 && entry[0]<END &&
         (!j||commands[j-1][0]<=entry[0]) && [0,1,2,4,5].includes(entry[1])));
   }
-  root.Breakfast={HZ,END,MAX,names,menu,plans,order,open,step,simulate,validTracks};
+  // Reorder stops without changing the clock, or slide a suffix of the
+  // recording as a unit. A preview never mutates a live chef's command queue.
+  function tune(commands,index,op) {
+    if(!validTracks([commands])||!Number.isInteger(index)||index<0||index>=commands.length)return null;
+    const list=commands.map(entry=>entry.slice());
+    if(op==='swap'){
+      if(!index||list[index-1][1]===list[index][1])return null;
+      [list[index-1][1],list[index][1]]=[list[index][1],list[index-1][1]];
+    }else{
+      const gap=list[index][0]-(list[index-1]?.[0]||0);
+      const delta=op==='later'?Math.min(10,END-1-list.at(-1)[0]):op==='earlier'?-Math.min(10,gap):0;
+      if(!delta)return null;
+      for(let i=index;i<list.length;i++)list[i][0]+=delta;
+    }
+    return list;
+  }
+  root.Breakfast={tune,HZ,END,MAX,names,menu,plans,order,open,step,simulate,validTracks};
 })(typeof window==='undefined'?module.exports:window);

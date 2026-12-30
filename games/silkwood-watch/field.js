@@ -48,9 +48,22 @@
     });
     A.grain(W,H,16);
   }
-  function strand(a,b,type,down,t,amount=0,active=true) {
+  function strand(a,b,type,down,t,amount=0,active=true,lifted=false) {
     const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy), col=silk[type];
     place(...a,1,Math.atan2(dy,dx));
+    if(lifted) {
+      // A loose bow and its old line of contact distinguish a lifted
+      // strand from a cut one (which has a repair countdown).
+      c.setLineDash([5,10]);
+      line('M0 0H'+len,col,2);
+      c.setLineDash([]);
+      const bow=new Path2D();
+      bow.moveTo(0,0);bow.quadraticCurveTo(len*.47,a[0]<320?74:-74,len,0);
+      draw(bow,null,'#fffdf0',8);
+      draw(bow,null,col,4);
+      done();
+      return;
+    }
     const p=new Path2D();
     for(let j=0;j<len+5;j+=5) {
       const x=Math.min(len,j);
@@ -104,7 +117,7 @@
     const end=i=>drag&&drag.peg<0&&i===active?drag.pos:E.pegs[posts[i]];
     for(const i of [1-active,active]) {
       const pluck=fx.find(f=>f.kind==='pluck'&&f.n===i);
-      strand(E.anchors[i],end(i),s.silk[i],s.down[i],t,pluck?6*(1-pluck.age/.38):0,E.cost(i,posts[i])<=l.limits[i]);
+      strand(E.anchors[i],end(i),s.silk[i],s.down[i],t,pluck?6*(1-pluck.age/.38):0,E.cost(i,posts[i])<=l.limits[i],!!(ui.lifted&(1<<i)));
     }
     if(s.phase==='plan') {
       if(s.id===0&&s.w===0&&s.posts[0]===0&&s.posts[1]===3&&!drag){
@@ -141,6 +154,11 @@
         halo(x,y-4,53,tags[i]);
       }
       spider(i,x,y-5,.98,t,(end(i)[0]-x)/150,(end(i)[0]-x)/80);
+      if(ui.lifted&(1<<i)) {
+        const dx=x+(i?-1:1)*72;
+        oval(dx,y-32,17,17,'#fff5d7',tags[i],2);
+        label('↑',dx,y-32,23,tags[i]);
+      }
       if(s.down[i]>0)label(s.down[i].toFixed(1),x+(i?-1:1)*93,y,26,'#a14734',6);
     });
     if(drag&&drag.peg<0)peg(...drag.pos,1,[active]);

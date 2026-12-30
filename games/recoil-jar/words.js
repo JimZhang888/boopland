@@ -1,5 +1,9 @@
 BooplandI18n.register('recoil-jar', {
   "zh-CN": {
+    "portion": "存两发后，按住下方一格或数字键 1–3 单看反冲，松开只放这发。蓝格留到空中用，不能退还。",
+    "portionShort": "可按住下方一格单放，或撤回调整。",
+    "single": "松开只放这一格。拖出格子取消。",
+    "stored": "蓝格已锁定。开罐可继续加速。",
     "threeStars": "击中全部红靶，收齐空中的星星。",
     "statusPrimary": "击中靶子",
     "statusSecondary": "星星",
@@ -59,6 +63,10 @@ BooplandI18n.register('recoil-jar', {
     "expert": "风箱只在条纹区内持续推你。点亮同色靶子就能切换吹向，按住瞄准会定格并预测新风向的落点。"
   },
   "en": {
+    "portion": "With two or more shots, hold a slot or 1–3 to preview one impulse. Release it alone. Blue slots stay loaded and cannot be refunded.",
+    "portionShort": "Hold one slot for a single boost, or undo.",
+    "single": "Release this boost alone. Drag out to cancel.",
+    "stored": "Blue boosts are locked in. Blast again to accelerate.",
     "threeStars": "Hit every red target and collect every star.",
     "statusPrimary": "Targets hit",
     "statusSecondary": "Stars",
@@ -118,6 +126,10 @@ BooplandI18n.register('recoil-jar', {
     "expert": "Fans push you in striped zones. Hit a matching target to reverse the flow. Hold to preview the resulting landing."
   },
   "ja": {
+    "portion": "2発以上で枠か1～3を長押しし、離すと1発分だけ飛ぶ。青枠は空中で使え、取り消せない。",
+    "portionShort": "枠を長押しで単発。取り消しも可。",
+    "single": "離して1発。枠外で取消。",
+    "stored": "青枠は確定。もう一度開けて加速。",
     "threeStars": "赤い的を全部当て、空の星をすべて集めよう。",
     "statusPrimary": "命中した的",
     "statusSecondary": "星",
@@ -177,6 +189,10 @@ BooplandI18n.register('recoil-jar', {
     "expert": "縞の中で風を受ける。同色の的で向きを逆転。長押しで新しい風の着地予測。"
   },
   "ko": {
+    "portion": "두 발 이상일 때 칸이나 1~3을 길게 눌러 보고 떼면 하나만 써요. 파란 칸은 공중에서 쓰며 취소할 수 없어요.",
+    "portionShort": "칸을 길게 눌러 하나만 쓰거나 취소해요.",
+    "single": "떼면 하나만 사용해요. 밖으로 끌면 취소해요.",
+    "stored": "파란 힘은 고정돼요. 다시 열어 가속해요.",
     "threeStars": "빨간 과녁을 모두 맞히고 별을 전부 모으세요.",
     "statusPrimary": "맞힌 표적",
     "statusSecondary": "별",
@@ -236,6 +252,10 @@ BooplandI18n.register('recoil-jar', {
     "expert": "줄무늬 구역에서 바람이 불어요. 같은 색 과녁으로 방향을 바꿔요. 길게 눌러 예측해요."
   },
   "fr": {
+    "portion": "Avec au moins deux tirs, maintiens une case ou 1–3 et relâche pour une seule poussée. Les cases bleues restent chargées, sans annulation.",
+    "portionShort": "Maintiens une case pour un seul élan, ou annule.",
+    "single": "Relâche pour cet élan. Sors pour annuler.",
+    "stored": "Élans bleus réservés. Relance pour accélérer.",
     "threeStars": "Touche toutes les cibles rouges et prends toutes les étoiles.",
     "statusPrimary": "Cibles",
     "statusSecondary": "Étoiles",
@@ -295,6 +315,10 @@ BooplandI18n.register('recoil-jar', {
     "expert": "Les bandes indiquent le vent. Touche la cible assortie pour le retourner. Maintiens pour voir le saut."
   },
   "de": {
+    "portion": "Ab zwei Schüssen Feld oder 1–3 halten und für einen Schub loslassen. Blaue Felder bleiben geladen, ohne Rückgabe.",
+    "portionShort": "Feld halten für Einzelschub oder rückgängig machen.",
+    "single": "Loslassen für einen Schub. Herausziehen zum Abbruch.",
+    "stored": "Blau ist reserviert. Erneut zünden zum Beschleunigen.",
     "threeStars": "Triff alle roten Ziele und sammle alle Sterne.",
     "statusPrimary": "Treffer",
     "statusSecondary": "Sterne",
@@ -354,6 +378,10 @@ BooplandI18n.register('recoil-jar', {
     "expert": "Streifen zeigen Wind. Passendes Ziel treffen zum Umkehren. Halten für Vorschau."
   },
   "es": {
+    "portion": "Con dos disparos o más, mantén una casilla o 1–3 y suelta para usar un impulso. Los azules se guardan sin devolución.",
+    "portionShort": "Mantén una casilla para un impulso o deshaz.",
+    "single": "Suelta para un impulso. Arrastra fuera para cancelar.",
+    "stored": "Los azules quedan guardados. Impúlsate de nuevo.",
     "threeStars": "Acierta en todas las dianas rojas y recoge cada estrella.",
     "statusPrimary": "Blancos",
     "statusSecondary": "Estrellas",
@@ -413,6 +441,10 @@ BooplandI18n.register('recoil-jar', {
     "expert": "El viento sopla entre rayas. Da al blanco a juego para invertirlo. Mantén para prever."
   },
   "pt-BR": {
+    "portion": "Com dois disparos ou mais, segure uma casa ou 1–3 e solte para usar um impulso. Os azuis ficam guardados sem devolução.",
+    "portionShort": "Segure uma casa para um impulso ou desfaça.",
+    "single": "Solte para um impulso. Arraste para fora para cancelar.",
+    "stored": "Azuis reservados. Dispare de novo para acelerar.",
     "threeStars": "Acerte todos os alvos vermelhos e pegue todas as estrelas.",
     "statusPrimary": "Alvos",
     "statusSecondary": "Estrelas",
@@ -472,6 +504,10 @@ BooplandI18n.register('recoil-jar', {
     "expert": "O vento sopra nas faixas. Acerte o alvo para inverter. Segure para prever."
   },
   "vi": {
+    "portion": "Khi có từ hai phát, giữ ô hoặc phím 1–3 để xem rồi thả để dùng một lực. Ô xanh giữ lại, không hoàn.",
+    "portionShort": "Giữ một ô để dùng riêng hoặc hoàn tác.",
+    "single": "Thả để dùng một lực. Kéo ra ngoài để hủy.",
+    "stored": "Ô xanh đã khóa. Bật nữa để tăng tốc.",
     "threeStars": "Bắn trúng mọi bia đỏ và thu đủ sao.",
     "statusPrimary": "Trúng đích",
     "statusSecondary": "Sao",
@@ -531,6 +567,10 @@ BooplandI18n.register('recoil-jar', {
     "expert": "Ống bễ chỉ đẩy liên tục trong vùng sọc. Thắp sáng bia cùng màu để đổi hướng gió. Nhấn giữ khi ngắm để dừng mọi chuyển động và xem chỗ đáp theo hướng gió mới."
   },
   "tr": {
+    "portion": "İki atıştan sonra bir kutuyu veya 1–3 tuşunu basılı tutup bırakınca tek itiş kullanılır. Maviler saklanır, geri alınmaz.",
+    "portionShort": "Tek itiş için kutuyu tut veya geri al.",
+    "single": "Tek itiş için bırak. İptal için dışarı sürükle.",
+    "stored": "Maviler ayrıldı. Hızlanmak için yine ateşle.",
     "threeStars": "Tüm kırmızı hedefleri vur ve bütün yıldızları topla.",
     "statusPrimary": "Vurulan hedef",
     "statusSecondary": "Yıldızlar",
@@ -590,6 +630,10 @@ BooplandI18n.register('recoil-jar', {
     "expert": "Körük seni yalnızca çizgili bölgede sürekli iter. Aynı renkteki hedefi yakarak rüzgârı tersine çevir. Nişan alırken basılı tutunca hareket durur ve yeni rüzgâra göre iniş yeri görünür."
   },
   "id": {
+    "portion": "Setelah dua tembakan, tahan slot atau 1–3 lalu lepas untuk satu dorongan. Slot biru disimpan dan tidak bisa dibatalkan.",
+    "portionShort": "Tahan slot untuk satu dorongan atau batalkan.",
+    "single": "Lepas untuk satu dorongan. Seret keluar untuk batal.",
+    "stored": "Biru tersimpan. Luncurkan lagi untuk mempercepat.",
     "threeStars": "Kenai semua sasaran merah dan kumpulkan semua bintang.",
     "statusPrimary": "Sasaran",
     "statusSecondary": "Bintang",
@@ -649,6 +693,10 @@ BooplandI18n.register('recoil-jar', {
     "expert": "Embusan terus mendorongmu hanya di area bergaris. Nyalakan sasaran sewarna untuk membalik arah angin. Tahan saat membidik untuk menjeda gerakan dan melihat titik mendarat dengan arah angin baru."
   },
   "zh-TW": {
+    "portion": "存兩發後，按住下方一格或數字鍵 1–3 單看反衝，鬆開只放這發。藍格留到空中用，不能退還。",
+    "portionShort": "可按住下方一格單放，或撤回調整。",
+    "single": "鬆開只放這一格。拖出格子取消。",
+    "stored": "藍格已鎖定。開罐可繼續加速。",
     "threeStars": "擊中全部紅靶，收齊空中的星星。",
     "statusPrimary": "擊中靶子",
     "statusSecondary": "星星",
@@ -708,6 +756,10 @@ BooplandI18n.register('recoil-jar', {
     "expert": "風箱只在條紋區內持續推你。點亮同色靶子就能切換吹向，按住瞄準會定格並預測新風向的落點。"
   },
   "ru": {
+    "portion": "Накопив два выстрела, удерживайте ячейку или 1–3. Отпустите для одного толчка. Синие остаются без возврата.",
+    "portionShort": "Удерживайте ячейку для одного толчка или отмените.",
+    "single": "Отпустите для толчка. Выйдите за край для отмены.",
+    "stored": "Синие сохранены. Новый толчок ускорит полёт.",
     "threeStars": "Порази все красные мишени и собери все звёзды.",
     "statusPrimary": "Мишени",
     "statusSecondary": "Звёзды",
@@ -767,6 +819,10 @@ BooplandI18n.register('recoil-jar', {
     "expert": "Мехи постоянно толкают тебя только в полосатой зоне. Зажги мишень такого же цвета, чтобы развернуть поток. Удерживай прицел, чтобы остановить движение и увидеть место посадки при новом ветре."
   },
   "it": {
+    "portion": "Con almeno due colpi, tieni uno spazio o 1–3 e rilascia per una sola spinta. Le spinte blu restano senza rimborso.",
+    "portionShort": "Tieni uno spazio per una spinta o annulla.",
+    "single": "Rilascia per una spinta. Trascina fuori per annullare.",
+    "stored": "Spinte blu riservate. Rilancia per accelerare.",
     "threeStars": "Colpisci tutti i bersagli rossi e raccogli tutte le stelle.",
     "statusPrimary": "Bersagli",
     "statusSecondary": "Stelle",

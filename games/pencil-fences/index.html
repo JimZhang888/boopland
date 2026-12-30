@@ -9,13 +9,13 @@
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css?v=16aa49b01b27">
+  <link rel="stylesheet" href="./style.css?v=51eb5e3f22ad">
   <script src="../../i18n.js?v=e0f0a0ef4720"></script>
-  <script defer src="./locales.js?v=860330a53a60"></script>
+  <script defer src="./locales.js?v=434a10bf0cff"></script>
   <script defer src="./maps.js"></script>
-  <script defer src="./puzzle.js"></script>
-  <script defer src="./drawing.js?v=540467d6fce3"></script><script defer src="../../assets/game-progress.js?v=0e5e654076b3"></script><script defer src="./journal.js?v=388ce1a0bdfb"></script>
-  <script defer src="./game.js?v=7c1bad8c6059"></script>
+  <script defer src="./puzzle.js?v=9b89950c6e0a"></script>
+  <script defer src="./drawing.js?v=b0c1f490402b"></script><script defer src="../../assets/game-progress.js?v=0e5e654076b3"></script><script defer src="./journal.js?v=388ce1a0bdfb"></script>
+  <script defer src="./game.js?v=fbf0346bb1fc"></script>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7m-7-7h18"/></symbol>
@@ -111,6 +111,7 @@
       <button data-tool="1"><svg class="icon"><use href="#i-fence"/></svg><span data-i18n="pencil-fences.fence"></span><kbd>1</kbd></button>
       <button data-tool="2"><svg class="icon"><use href="#i-cross"/></svg><span data-i18n="pencil-fences.cross"></span><kbd>2</kbd></button>
       <button data-tool="0"><svg class="icon"><use href="#i-erase"/></svg><span data-i18n="pencil-fences.erase"></span><kbd>3</kbd></button>
+      <button data-tool="3" data-i18n-title="pencil-fences.perimeter"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3H21V12H12V21H3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3V12H3" stroke="currentColor" stroke-dasharray="2 2" fill="none"/></svg><span data-i18n="pencil-fences.flip"></span><kbd>4</kbd></button>
       <button id="undo" data-i18n-label="pencil-fences.undo" data-i18n-title="pencil-fences.undo"><svg class="icon"><use href="#i-undo"/></svg><span data-i18n="pencil-fences.undo"></span></button>
       <button id="redo" data-i18n-label="pencil-fences.redo" data-i18n-title="pencil-fences.redo"><svg class="icon"><use href="#i-undo"/></svg><span data-i18n="pencil-fences.redo"></span></button>
     </div>
@@ -135,7 +136,7 @@
   <section id="rest" hidden><img src="field.webp" alt=""><button id="resume" class="primary" data-i18n="pencil-fences.resume"></button></section>
 <div id="guide">
     <figure class="example"><svg viewBox="0 0 168 83" aria-hidden="true"><rect x="52" y="10" width="63" height="63" fill="#e9e7ce"/><path d="M52 10h63v63H52Z" fill="none" stroke="#a7a993" stroke-dasharray="3 4"/><path d="M53 73 52 10l63 .5" fill="none" stroke="#536e52" stroke-width="5" stroke-linecap="round"/><g fill="#555e48"><circle cx="52" cy="10" r="3"/><circle cx="115" cy="10" r="3"/><circle cx="115" cy="73" r="3"/><circle cx="52" cy="73" r="3"/></g><text x="84" y="53" text-anchor="middle" font-family="Georgia,serif" font-size="29" fill="#44523e">2</text></svg></figure>
-    <p data-i18n="pencil-fences.rule1"></p><p data-i18n="pencil-fences.rule2"></p><p data-i18n="pencil-fences.rule3"></p><p data-i18n="pencil-fences.drag"></p><p data-i18n="pencil-fences.record"></p><p class="keyboard-note" data-i18n="pencil-fences.keys"></p>
+    <p data-i18n="pencil-fences.rule1"></p><p data-i18n="pencil-fences.rule2"></p><p data-i18n="pencil-fences.rule3"></p><p data-i18n="pencil-fences.drag"></p><p data-i18n="pencil-fences.perimeter"></p><p data-i18n="pencil-fences.record"></p><p class="keyboard-note" data-i18n="pencil-fences.keys"></p>
   </div>
 </dialog>
 </body></html>

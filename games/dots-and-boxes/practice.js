@@ -78,6 +78,18 @@
     return b;
   }
 
+  // Reconstruct both sides at any point of a scratch line. The actual
+  // match record, including moves after the chosen anchor, stays intact.
+  function variation(config, moves, anchor, line, step) {
+    if (!Number.isInteger(anchor) || anchor<0 || anchor>moves.length ||
+        !Number.isInteger(step) || step<0 || step>line.length) return null;
+    const board=start(config);
+    for (const edge of moves.slice(0,anchor).concat(line.slice(0,step))) {
+      if (!draw(board,edge)) return null;
+    }
+    return board;
+  }
+
   function validDate(s) {
     return typeof s==='string' && /^20\d\d-\d\d-\d\d$/.test(s) && !isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
   }
@@ -95,7 +107,7 @@
     return {board,config:c,moves:data.moves};
   }
 
-  const api={lessons,lesson,daily,today,standard,start,restore,validDate};
+  const api={lessons,lesson,daily,today,standard,start,restore,validDate,variation};
   if (node) module.exports=api;
   else window.DotsPractice=api;
 })();

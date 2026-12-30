@@ -203,6 +203,7 @@
             t('guide') +
             '\n\n' +
             t('detail') +
+            '\n\n' + t('shovel') +
             (game.advice ? '\n\n' + t('advice') : '')
           : t('title') + '　' + el('levels').textContent;
       if (kind === 'help' && !pair) BooplandResult.goal(box, game.threeStars());
@@ -919,7 +920,8 @@
       clock = 0,
       plug = false,
       spin = 0,
-      dir = 1;
+      dir = 1,
+      shoveled = 0;
     const routes = [
       [
         [1, 1],
@@ -982,6 +984,29 @@
     function blocked(x, y) {
       return y < 0 || y >= Ht || x < edge[y] || x >= N - edge[y] || !!grid[y][x] || (plug && y === 6);
     }
+    // Move one real grain out from under the mouse. Both cells in its
+    // horizontal arc must be clear. Gravity handles its landing normally.
+    function scoopTarget(d) {
+      const { x, y } = mouse;
+      if (spin > 0 || ![-1, 1].includes(d) || !grid[y + 1]?.[x] ||
+          (plug && y + 1 === 6) || blocked(x + d, y) || blocked(x + 2 * d, y)) return null;
+      return { x: x + 2 * d, y };
+    }
+    function scoop(d) {
+      const dest = scoopTarget(d);
+      if (!dest) return;
+      const { x, y } = mouse;
+      previous = { ...mouse };
+      grid[dest.y][dest.x] = grid[y + 1][x];
+      grid[y + 1][x] = 0;
+      falling.delete((y + 1) * N + x);
+      falling.set(dest.y * N + dest.x, { x, y: y + 1 });
+      mouse.y++;
+      mouse.left = d < 0;
+      latch = null;
+      shoveled = now + 1.1;
+      spark(X(dest.x), Y(dest.y));
+    }
     function turn() {
       if (spin > 0) return;
       if (saved.length > 20) saved.shift();
@@ -1004,6 +1029,7 @@
         }),
       );
       flips++;
+      shoveled = 0;
       hold = null;
       latch = null;
       loaded = [];
@@ -1163,7 +1189,15 @@
             ay = mix(Y(previous?.y ?? mouse.y), Y(mouse.y), stride) - jump;
           if (rescue) mouseArt(ax + (mouse.left ? 30 : -30), ay + 5, 0.5, mouse.left, '#d9a55e');
           mouseArt(ax, ay, 0.9, mouse.left);
-          if (hold || latch) pin(X((hold || latch).x), clamp(Y(mouse.y) - 26, 65, 480));
+          if (hold?.grain && hold.atX === mouse.x && hold.atY === mouse.y) {
+            for (const dir of [-1, 1]) {
+              const dest = scoopTarget(dir);
+              if (!dest) continue;
+              const hot = hold.side === dir;
+              dash(() => line(ax, ay + 34, X(dest.x), Y(dest.y), hot ? pine : soft, hot ? 4 : 2));
+              arrow(X(dest.x), Y(dest.y), dir > 0 ? 0 : Math.PI, hot ? pine : soft, hot ? 1.2 : 0.85);
+            }
+          } else if (hold || latch) pin(X((hold || latch).x), clamp(Y(mouse.y) - 26, 65, 480));
           if (chute) {
             for (let i = 0; i < wanted.length; i++) {
               let x = 230 + (i - (wanted.length - 1) / 2) * 41;
@@ -1263,7 +1297,8 @@
       bar(
         '↻ ' + flips,
         (got ? '✓' : '○') + '   ★ ' + Number(rescue),
-        grid[target.y][target.x] ? 'drain' : got && exit.y < 6 ? 'againFlip' : 'hint',
+        shoveled > now ? 'thrown' : grid[target.y][target.x] ? 'drain' :
+          got && exit.y < 6 ? 'againFlip' : scoopTarget(1) || scoopTarget(-1) ? 'shovel' : 'hint',
       );
     }
     function action(i, h) {
@@ -1273,6 +1308,7 @@
         ({ lane, caught, queue, collected, mouse, key, exit, friend, grid, got, rescue, clock, plug, timer } =
           JSON.parse(saved.pop()));
         flips--;
+        shoveled = 0;
         hold = null;
         falling.clear();
         previous = latch = null;
@@ -1293,6 +1329,10 @@
       if (hold) return;
       latch = null;
       hold = { x: clamp(Math.round((x - 50) / 36), 0, 10), id, at: clock };
+      if (Math.abs(x - X(mouse.x)) < 24 && Math.abs(y - Y(mouse.y + 1)) < 22 &&
+          (scoopTarget(1) || scoopTarget(-1))) {
+        hold = { ...hold, grain: true, x: mouse.x, atX: mouse.x, atY: mouse.y, origin: x, side: 0 };
+      }
     }
     return {
       draw,
@@ -1301,13 +1341,22 @@
       action,
       down,
       move(x, y, id) {
-        if (hold?.id === id) hold.x = clamp(Math.round((x - 50) / 36), 0, 10);
+        if (hold?.id !== id) return;
+        if (hold.grain) hold.side = Math.abs(x - hold.origin) > 24 ? Math.sign(x - hold.origin) : 0;
+        else hold.x = clamp(Math.round((x - 50) / 36), 0, 10);
       },
       up(x, y, id) {
         if (hold?.id === id) {
-          if (hold.at === clock) latch = { x: hold.x, until: now + 2.6 };
+          if (hold.grain) {
+            if (Math.abs(x - hold.origin) > 24 && hold.atX === mouse.x && hold.atY === mouse.y)
+              scoop(Math.sign(x - hold.origin));
+          } else if (hold.at === clock) latch = { x: hold.x, until: now + 2.6 };
           hold = null;
         }
+      },
+      key(code, down) {
+        if (code === 'Space' || code === 'Enter') return action(0, down);
+        if (down && !hold && (code === 'KeyA' || code === 'KeyD')) scoop(code === 'KeyA' ? -1 : 1);
       },
       cancel() {
         hold = null;

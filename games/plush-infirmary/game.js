@@ -6,6 +6,22 @@
     count = 24,
     story = serial === 442 || serial === 466;
   const text = {
+    link: [
+      "针脚模式拖过两处或更多布缝，整份棉花顺次换位。",
+      "Drag Stitch across seams to cycle whole bundles.",
+      "縫うモードで縫い目をなぞると綿を順に入れ替えます。",
+      "바늘로 솔기를 이어 솜뭉치를 차례로 바꿔요.",
+      "Avec Couture, reliez des coutures pour permuter la ouate.",
+      "Mit Stich über Nähte ziehen, um ganze Füllungen zu tauschen.",
+      "Arrastra Puntada por las costuras para rotar todo el relleno.",
+      "Arraste o ponto pelas costuras para trocar o enchimento em ciclo.",
+      "Kéo chỉ qua các đường may để luân chuyển từng bó bông.",
+      "Dikişle ek yerlerini birleştir, dolgu sırayla yer değiştirsin.",
+      "Tarik jahitan melewati sambungan untuk menukar seluruh isian.",
+      "針腳模式拖過兩處或更多布縫，整份棉花順次換位。",
+      "Соедините швы иглой, чтобы переместить набивку по кругу.",
+      "Trascina il punto tra cuciture per scambiare le imbottiture a turno.",
+    ],
     title: [
       '布偶小诊所',
       'Plush Toy Clinic',
@@ -794,7 +810,7 @@
     tools = app.tools?.() || [];
     const wrap = $('extras');
     if (wrap.children.length !== tools.length)
-      wrap.replaceChildren(...tools.map((_, i) => button('', () => tools[i]?.[1]())));
+      wrap.replaceChildren(...tools.map((_, i) => button('', () => { if (active === null) tools[i]?.[1](); })));
     tools.forEach(([key, _, on, disabled], i) => {
       let b = wrap.children[i];
       b.textContent = t(key);
@@ -1018,6 +1034,7 @@
     }
     panel(t('help'), help);
     sheet.append(element('p', t('desc')), element('p', t('guide')));
+    sheet.append(element('p', t('link')));
     if (text.extra) sheet.append(element('p', t('extra')));
     if (text.rules) sheet.append(element('h2', t('branch')), element('p', t('rules')));
     sheet.append(element('p', t('keys'), 'keys'), button(t('resume'), close, 'prime'));
@@ -1377,8 +1394,8 @@
               3.8,
             );
           });
-        if ((S.tried && i >= 2) || (S.tried && S.mode > 0)) {
-          const err = issue(i, S.mode);
+        if (s.tried && (i >= 2 || s.mode > 0)) {
+          const err = issue(i, s.mode, s);
           if (err) badge(i % 2 === 0 ? -30 : 30, 20, err, red);
           else mark(i % 2 === 0 ? -30 : 30, 20, true, 12);
         }
@@ -1497,6 +1514,16 @@
       S.tried = false;
       S.proved = S.proved.map((v, m) => v && !range(4, j => issue(j, m)).some(Boolean));
     }
+    function threadThrough(path, j) {
+      if (j < 0 || j === path.at(-1)) return;
+      if (j === path.at(-2)) path.pop();
+      else if (!path.includes(j)) path.push(j);
+    }
+    function rotateStuffing(fill, path) {
+      const next = fill.slice();
+      path.forEach((from, i) => next[path[(i + 1) % path.length]] = fill[from]);
+      return next;
+    }
     function render() {
       if (U.pair) {
         C.save();
@@ -1547,7 +1574,18 @@
       const p = paintOnly ? S.mode : S.tried ? S.mode : -1;
       doll(S, p < 0 ? 0 : p, p < 0 ? 0 : J);
       if (paintOnly) return;
-      for (let [i, [x, y]] of joints.entries()) seam(x, y, i, S);
+      const projected = U.path?.length > 1 ? { ...S, fill: rotateStuffing(S.fill, U.path) } : S;
+      if (U.path) {
+        const points = U.path.map(i => joints[i]);
+        const thread = chain([...points, [U.x, U.y]]);
+        line(thread, '#fff8e7', 6);
+        line(thread, red, 3, [6, 5]);
+        if (points.length > 2) line(chain([points.at(-1), points[0]]), green, 3, [4, 7]);
+      }
+      for (let [i, [x, y]] of joints.entries()) {
+        seam(x, y, i, projected);
+        if (U.path?.includes(i)) badge(x, y + 22, U.path.indexOf(i) + 1, green);
+      }
       for (let i = 0; i < (waving() ? 3 : 2); i++) {
         const x = (waving() ? 169 : 206) + i * 71;
         choice(
@@ -1672,10 +1710,18 @@
           return;
         }
         U = { index: part(x, y), x, y, ox: x, oy: y };
+        if (S.tool === 2 && U.index >= 0) U.path = [U.index];
         if (free && y < 180) mutate(() => (S.animal = (S.animal + 1) % 5));
         else if (free && dist(x, y, 240, 204) < 47) mutate(() => (S.ribbon = (S.ribbon + 1) % 5));
       },
       move(x, y) {
+        if (U.path) {
+          U.x = x;
+          U.y = y;
+          U.stitched ||= dist(x, y, U.ox, U.oy) > 17;
+          threadThrough(U.path, part(x, y));
+          return;
+        }
         if (U.index >= 0 && S.tool !== 2 && S.fill[U.index] > 0) {
           U.x = x;
           U.y = y;
@@ -1685,6 +1731,18 @@
       up(x, y) {
         if (U.index == null) return;
         if (!U.drag) this.move(x, y);
+        if (U.path && U.stitched) {
+          const path = U.path;
+          U = {};
+          if (path.length > 1 && part(x, y) === path.at(-1)) {
+            const next = rotateStuffing(S.fill, path);
+            if (next.some((v, i) => v !== S.fill[i])) mutate(() => {
+              S.fill = next;
+              recheck();
+            });
+          }
+          return;
+        }
         const i = U.index,
           j = part(x, y),
           drag = U.drag,
@@ -1710,6 +1768,8 @@
             ? together()
               ? 'happy'
               : 'copair'
+            : S.tool === 2 && !S.tried
+              ? 'link'
             : free
               ? 'choosePet'
               : S.tried && problem()

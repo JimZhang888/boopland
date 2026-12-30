@@ -178,6 +178,18 @@
           ? Ink.tick(0, 0, 0.71)
           : c(0, 2, 8, rose, K, 1.2) + li('M0 -3Q-2 -12 7 -10', J, 3) + glint(-4, -1, 0.32)),
     );
+  // Key pencil marks by the current answer sheet, not the level. Undo can
+  // restore its marks, but a fresh start and replays have clean sheets.
+  const refuges = new WeakMap();
+  function choose(s, m, a) {
+    if (m >= 50) {
+      const i = m - 50, marked = refuges.get(s.ans) || [];
+      refuges.set(s.ans, marked.includes(i) ? marked.filter((k) => k !== i) : marked.concat(i).slice(-2));
+      return { selected: a };
+    }
+    if (m >= 30) return { selected: m === a ? null : m };
+    return a != null ? { selected: null } : { move: m };
+  }
   const draw = (s, { tool, focus, fx, selected }) => {
     if (fx) s = fx.state;
     let j = s.ans.length,
@@ -185,7 +197,8 @@
       group = s.regions[j] || [],
       left = rules.avail(s),
       ends = new Set(left.map((p) => p.at(-1))),
-      moves = rules.moves(s);
+      moves = rules.moves(s),
+      marked = refuges.get(s.ans) || [];
     const peek = selected != null && selected >= 30 ? selected - 30 : null,
       idx = peek ?? j,
       crossing = group.includes(-1);
@@ -257,6 +270,15 @@
           (ok ? star(28, -25, 0.57) : '') +
           (s.berries.includes(i) ? berry(-26, -22, path >= 0) : ''),
       );
+      if (marked.includes(i)) {
+        const { remaining, tally } = rules.refuge(s, left, i, idx);
+        const color = remaining ? cyan : R;
+        body += g(x, y, soft(-38, 11, 76, 29, ivory, color, 10, 2) +
+          pen(0, 32, tally.length ? '●' + tally[0] + ' ○' + tally[1] : '⚑ ' + remaining, 14, color) +
+          li('M15 -9V-34', color, 2.5) + d('M15 -34L34 -28L15 -21Z', color, color));
+      }
+      if (!night && (ends.has(i) || marked.includes(i)))
+        return choice(50 + i, body, '⚑ ' + (i + 1));
       return ok ? choice(i + 2, body, i + 1) : body;
     });
     if (s.track.length > 1) art += inert(dash('M' + s.track.map((i) => at(i).join(' ')).join('L'), K, 2.3));
@@ -301,16 +323,20 @@
           ? T('viewNight') + ' ' + (peek + 1) + ' / ' + s.regions.length
           : night
             ? T('walk')
-            : T(crossing ? 'trialTip' : 'quick'),
+            : marked.length
+              ? T('watch')
+              : T(crossing ? 'trialTip' : 'quick') + ' ' + T('markTree'),
     };
   };
   finish({
-    select: (s, m, a) =>
-      m >= 30 ? { selected: m === a ? null : m } : a != null ? { selected: null } : { move: m },
+    select: choose,
     describe: (n) => Math.floor(n / 10) + ' / ' + (n % 10),
     creator: patrol,
     draw,
-    animate: (s, u, m) => [{ state: u, ms: m >= 2 ? 105 : 182 }],
+    animate: (s, u, m) => {
+      if (refuges.has(s.ans)) refuges.set(u.ans, refuges.get(s.ans));
+      return [{ state: u, ms: m >= 2 ? 105 : 182 }];
+    },
     value: rules.quality,
     result: (s) =>
       T('hide') +

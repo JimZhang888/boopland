@@ -25,6 +25,7 @@
     let last=null;
     for(const p of list){
       if(!p||![p.x,p.y,p.angle,p.time].every(Number.isFinite)||Math.abs(p.x)>185||
+          (p.lift!=null&&(!Number.isFinite(p.lift)||p.lift<0||p.lift>1))||
           Math.abs(p.angle)>1.01||p.y>c.finish||p.time>cs/100+.01||
           (last?(p.time<=last.time||p.y<=last.y||p.y-last.y>5):(p.x!==0||p.y!==0||p.time!==0)))return [];
       last=p;
@@ -69,7 +70,7 @@
       if(!late&&pending.has(field))write(field,prev);
       return false;
     }
-    const trail=run.trail.map(p=>({x:+p.x.toFixed(3),y:p.y,angle:+p.angle.toFixed(4),time:p.time}));
+    const trail=run.trail.map(p=>({x:+p.x.toFixed(3),y:p.y,angle:+p.angle.toFixed(4),time:p.time,...(p.lift?{lift:+p.lift.toFixed(3)}:{})}));
     const entry={id:c.id,cs,trail,splits};
     cache.set(key,entry);
     if(!late)write(field,entry);

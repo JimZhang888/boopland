@@ -84,7 +84,7 @@
   function prepare(base) {
     const {n,w,hp,lost,kills} = base;
     const s = { n,w,hp,lost,kills, kit:base.kit.slice(), mods:base.mods.slice(), status:'ready',
-      time:0, lane:0, move:null, repair:false, used:false, cd:0, burst:3, units:[], bullets:[],
+      time:0, lane:0, move:null, focus:null, repair:false, used:false, cd:0, burst:3, units:[], bullets:[],
       cursor:0, traps:[false,false,false], brakes:[0,0,0], moves:0, cleared:0 };
     s.lane = wave(s).packs[0].lane;
     s.start = {hp,lost,kills};
@@ -98,10 +98,25 @@
     return next;
   }
   const rating = s => s.status==='won' ? (s.lost===0?3:s.hp>=3?2:1) : 0;
+  function candidates(s) {
+    const lane=s.move?.to??s.lane;
+    return s.units.filter(u=>u.lane===lane&&u.hp>0).sort((a,b)=>a.d-b.d);
+  }
+  function focus(s,id) {
+    if(s.status!=='run')return false;
+    const list=candidates(s);
+    if(id===undefined) {
+      const at=list.findIndex(u=>u.id===s.focus);
+      id=list[at+1]?.id??null;
+    } else if(!list.some(u=>u.id===id))return false;
+    s.focus=s.focus===id?null:id;
+    return true;
+  }
   function order(s,lane) {
     if (s.move || ![0,1,2].includes(lane) || s.lane===lane) return false;
     if (s.status==='ready') { s.lane=lane; return true; }
     if (s.status!=='run') return false;
+    s.focus=null;
     if (s.kit[0]===2) s.brakes[s.lane]=s.time+155;
     if (has(s,3)) s.traps[s.lane]=true;
     s.move={ to:lane, from:s.time, duration:transit(s,lane), repair:s.repair };
@@ -190,13 +205,17 @@
       fx('leak',u.lane,u);
       return false;
     });
+    if (s.focus!=null && !s.units.some(u=>u.id===s.focus)) s.focus=null;
     if (s.hp<=0) { s.status='lost'; fx('lost'); return; }
     if (s.cursor===list.length && !s.units.length && !s.move) {
       s.status=s.w===nights[s.n].waves.length-1?'won':'break';
       fx(s.status); return;
     }
     if (s.move || --s.cd>0) return;
-    const target=s.units.filter(u=>u.lane===s.lane && u.d<=range(s)).sort((a,b)=>a.d-b.d)[0];
+    // A marked foe can be queued beyond range. Continue defending the
+    // front until it enters range. In-flight shots keep their original IDs.
+    const reach=range(s), near=candidates(s).filter(u=>u.d<=reach);
+    const target=near.find(u=>u.id===s.focus) || near[0];
     if (target) {
       s.bullets.push({id:target.id,lane:s.lane,start:t,due:t+Math.ceil(target.d/42)+2});
       s.cd=has(s,4) && s.burst>0?Math.round(cycle(s)*.45):cycle(s);
@@ -204,7 +223,7 @@
       fx('shot',s.lane,target);
     }
   }
-  const model={types,engines,nights,wave,engine,range,has,cycle,power,transit,clamp,fresh,retry,improve,rating,arm,order,progress,tick};
+  const model={types,engines,nights,wave,engine,range,has,cycle,power,transit,clamp,fresh,retry,improve,rating,arm,order,candidates,focus,progress,tick};
   if (typeof module!=='undefined') module.exports=model;
   else root.NightRail=model;
 })(globalThis);

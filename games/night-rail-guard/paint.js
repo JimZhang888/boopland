@@ -362,6 +362,35 @@
       at(229,y-76,1,s.move.to>s.lane?Math.PI:0,()=>line('M-13 -3L0 -12L13 -3M-12 -13L0 -22L12 -13','#b77628',3));
     }
   }
+  function aim(s,u,h) {
+    const lift=u.kind==='f'?15:0;
+    const half=u.kind==='k'?37:u.kind==='m'?14:22;
+    return {x:X+u.d, y:road(s,u.lane,u.d,h)+5+((u.id%2)*2-1)*6-half-lift, half};
+  }
+  function pick(canvas,s,e) {
+    const box=canvas.getBoundingClientRect(), scale=640/box.width;
+    const x=(e.clientX-box.left)*scale,y=(e.clientY-box.top)*scale;
+    let dist=Infinity, target=null;
+    for(const u of R.candidates(s)) {
+      const a=aim(s,u,box.height*scale/3);
+      const d=Math.hypot(x-a.x,y-a.y);
+      if(d<=Math.max(a.half+10,22*scale)&&d<dist) {
+        target=u.id;
+        dist=d;
+      }
+    }
+    return target;
+  }
+  function reticle(s,u,h) {
+    const a=aim(s,u,h);
+    const active=!s.move && u.d<=R.range(s);
+    at(a.x,a.y,(a.half+9)/30,0,()=>{
+      const marks='M-31 -16V-28H-19M19 -28H31V-16M31 16V28H19M-19 28H-31V16';
+      line(marks,light,7);
+      line(marks,active?'#b53220':'#486278',3);
+      p('M-8 32L0 23L8 32Z',active?'#fb6845':'#91cad4',ink,1.5);
+    });
+  }
   function unit(s,u,h,reduced) {
     const {kind,lane,d}=u, king=kind==='k', width=king?63:33;
     const walk=reduced?0:(s.time-u.born)/3;
@@ -465,6 +494,8 @@
     c.drawImage(land,0,0,640,3*h);
     for(let l=0;l<3;l++)station(s,l,h,t,now,reduced);
     s.units.slice().sort((a,b)=>b.d-a.d).forEach(u=>unit(s,u,h,reduced));
+    const target=s.units.find(u=>u.id===s.focus);
+    if(target)reticle(s,target,h);
     train(s,h,now,reduced);
     sparks(s,h,fx);
   }
@@ -477,5 +508,5 @@
     else if(name==='star')star(w/2,h/2,w/24);
     else at(w*.5,h*.87,Math.min(w/59,h/54),0,()=>sprite(name));
   }
-  window.RailArt={board,icon,pen,at,engine,wagon,puff,star,sprite,rail,segment,bend,glow,shade,line,p,laneColors};
+  window.RailArt={board,pick,icon,pen,at,engine,wagon,puff,star,sprite,rail,segment,bend,glow,shade,line,p,laneColors};
 })();

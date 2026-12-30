@@ -51,7 +51,38 @@
       }
     }
   }
+  // Rehearsals are disposable. Only an individual legal swap ever enters
+  // the original move log, so saved games and review still use one move per turn.
+  function forecast(s, plan) {
+    let at = s;
+    const steps = [];
+    for (const m of plan?.swaps || []) {
+      if (at.end || !at.left || !pairs.includes(m)) break;
+      steps.push([at.a[Math.floor(m / 10)], at.a[m % 10]]);
+      at = apply(at, m);
+    }
+    return { at, steps };
+  }
+  function select(s, k, j) {
+    const swaps = j?.swaps || [];
+    if (k === 'ok' && swaps.length) return { move: swaps[0] };
+    if (k === 'trim') {
+      const kept = j.from != null ? swaps : swaps.slice(0, -1);
+      return { selected: kept.length ? { swaps: kept } : null };
+    }
+    if (!Number.isInteger(k) || k < 0 || k >= 8) return { selected: j };
+    if (swaps.length && forecast(s, j).at.end) return { selected: k };
+    const from = typeof j === 'number' ? j : j?.from;
+    if (from != null && from >> 1 !== k >> 1) {
+      const m = Math.min(k, from) * 10 + Math.max(k, from);
+      return { selected: { swaps: [...swaps, m] } };
+    }
+    const next = from === k ? null : k;
+    return { selected: swaps.length ? { swaps, from: next } : next };
+  }
   const rules = {
+    forecast,
+    select,
     start,
     moves: s => (s.end ? [] : pairs),
     apply,
@@ -156,8 +187,8 @@
       z,
     );
   function bracket(s, j, editing = false, round = 3) {
-    const a = Array.isArray(j) ? flip(s.a, j[0] * 10 + j[1]) : s.a,
-      b = finals(a, s.cost);
+    const { at, steps } = forecast(s, j);
+    const a = at.a, b = finals(a, s.cost);
     let art =
       q(103, 3, 194, 51, '#ffefc6', 21, L) +
       crown(130, 31, 0.76) +
@@ -169,13 +200,14 @@
     if (!s.other && !editing)
       art = q(143, 3, 114, 51, '#ffefc6', 21, L) + crown(175, 31, 0.85) + face(s.goal, 219, 31, 0.78);
     if (!editing) art = art.replaceAll(/ role="button".*? data-choice="8[12]"/g, '');
+    const recent = j?.swaps?.at(-1);
     for (let i = 0; i < 8; i++) {
       const y = 98 + 81 * (i % 4),
         x = i < 4 ? 42 : 358,
         X = i < 4 ? 116 : 284,
         dir = i < 4 ? 1 : -1,
         v = a[i],
-        sel = j === i || (Array.isArray(j) && j.includes(i));
+        sel = j === i || (j?.from != null ? j.from === i : Math.floor(recent / 10) === i || recent % 10 === i);
       art += li(`M${x} ${y}h${dir * 51}v${i % 2 ? -41 : 41}h${dir * 24}`, b[1][i >> 1][0] === v ? G : L, 3);
       art += hit(
         i,
@@ -212,12 +244,18 @@
             (r === 3 ? crown(0, -36, 0.78) : ''),
         );
       }
-    if (round === 3) art += face(4, 162, 353, 0.59) + t(200, 359, '>', 20) + face(8, 238, 353, 0.59);
+    if (steps.length) {
+      steps.forEach(([first, second], i) => {
+        const x = 200 + (i - (steps.length - 1) / 2) * 74;
+        art += g(x, 358,
+          q(-34, -17, 68, 34, i ? '#f4efd8' : '#ffe5a2', 10, i ? L : O) +
+          t(0, 6, first + '↔' + second, 17));
+      });
+    } else if (round === 3) art += face(4, 162, 353, 0.59) + t(200, 359, '>', 20) + face(8, 238, 353, 0.59);
     return art;
   }
   function gamesheet(s, j) {
-    const a = Array.isArray(j) ? flip(s.a, j[0] * 10 + j[1]) : s.a,
-      b = finals(a, s.cost);
+    const a = forecast(s, j).at.a, b = finals(a, s.cost);
     return b.slice(1).flatMap((round, r) =>
       round.map(([id, hp, tax, loser], i) => {
         const p = b[r].slice(2 * i, 2 * i + 2),
@@ -264,20 +302,20 @@
 
   const view = {
     study: gamesheet,
-    select(s, k, j) {
-      if (k === 'ok') return { move: j[0] * 10 + j[1] };
-      if (typeof j === 'number' && j >> 1 !== k >> 1) return { selected: [Math.min(k, j), Math.max(k, j)] };
-      return { selected: k === j ? null : k };
-    },
+    select,
     guide: m => [Math.floor(m / 10), m % 10],
     animate: (s, b) => [1, 2, 3].map(round => ({ ms: 210, round, b })),
     draw(s, { T, fx, tool, selected: j }) {
       if (s.detail) return matchCard(s, T);
+      const plan = j?.swaps?.length || 0;
+      const chained = plan && s.left > 1;
       return {
         art: bracket(fx?.b || s, j, false, fx?.round),
         count: T('swap') + ' ' + s.left,
-        note: !Array.isArray(j) ? T(s.other ? 'newRule' : 'quick') : T('power'),
-        buttons: tool('study', T('study')) + (Array.isArray(j) ? tool('ok', T('swap'), 'strong') : ''),
+        note: chained ? T('rehearse') : !plan ? T(s.other ? 'newRule' : 'quick') : T('power'),
+        buttons: tool('study', T('study')) +
+          (chained ? tool('trim', '↶ ' + T('trim')) : '') +
+          (plan ? tool('ok', T('swap') + (chained ? ' ①' : ''), 'strong') : ''),
       };
     },
     tutorial: () =>

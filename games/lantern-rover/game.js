@@ -4,6 +4,38 @@
   const slug = 'lantern-rover',
     count = 24;
   const text = {
+    steer: [
+      "从走过的路牌向想去的方向拖（WASD），三张图共用这条规则。",
+      "Drag from a visited sign to steer (WASD). All three maps share the rule.",
+      "通った標識から進みたい方向へドラッグ（WASD）。3面共通の規則です。",
+      "지나온 표지에서 원하는 방향으로 끌어요(WASD). 세 지도에 함께 적용돼요.",
+      "Glissez depuis un panneau visité pour tourner (WASD). Règle commune aux trois cartes.",
+      "Ziehe von einem besuchten Schild in die gewünschte Richtung (WASD). Gilt für alle drei Karten.",
+      "Arrastra desde una señal visitada para girar (WASD). La regla vale en los tres mapas.",
+      "Arraste de uma placa visitada para virar (WASD). A regra vale nos três mapas.",
+      "Kéo từ biển đã qua theo hướng muốn đi (WASD). Cả ba bản đồ dùng chung quy tắc.",
+      "Geçtiğin tabeladan istediğin yöne sürükle (WASD). Kural üç haritada da geçerli.",
+      "Seret dari rambu yang dilewati untuk berbelok (WASD). Aturan berlaku di ketiga peta.",
+      "從走過的路牌向想去的方向拖（WASD），三張圖共用這條規則。",
+      "Тяните от пройденного знака в нужную сторону (WASD). Правило общее для трёх карт.",
+      "Trascina da un cartello già superato per girare (WASD). La regola vale su tutte e tre le mappe.",
+    ],
+    earlier: [
+      "前面也用过这条规则，小车回到第一次变化的位置。",
+      "The route changed earlier too. The car is at the first changed turn.",
+      "前の分岐も変わったので、最初に変わる所まで戻りました。",
+      "앞에서도 같은 규칙을 썼어요. 처음 바뀐 곳으로 돌아왔어요.",
+      "Le trajet a changé plus tôt. Retour au premier virage modifié.",
+      "Die Route ändert sich schon früher. Zurück zur ersten geänderten Kurve.",
+      "La ruta cambió antes. Vuelve al primer giro que ha cambiado.",
+      "O trajeto mudou antes. O carro voltou à primeira curva alterada.",
+      "Đường đi đổi từ trước. Xe về chỗ rẽ đầu tiên bị đổi.",
+      "Yol daha önce değişti. Araç ilk değişen dönüşe döndü.",
+      "Rute berubah lebih awal. Mobil kembali ke belokan pertama yang berubah.",
+      "前面也用過這條規則，小車回到第一次變化的位置。",
+      "Маршрут изменился раньше. Машина вернулась к первому изменённому повороту.",
+      "Il percorso è cambiato prima. L’auto è tornata alla prima svolta modificata.",
+    ],
     recovered: [
       "已从最近一次有效操作恢复。",
       "Restored the last valid step.",
@@ -1431,7 +1463,18 @@
       frames.at(-1).error = 'loop';
       return frames;
     }
-    return { plan, run, xy, noSwitchRoute };
+    function retarget(board, rules, flip, switches, path, i, d) {
+      const f = path?.[i];
+      if (!f || f.id < 0 || !i || !index(d, 4)) return null;
+      const turn = (d - path[i - 1].d + 5) % 4;
+      if (turn === 3 || turn === f.turn) return null;
+      const next = rules.map(row => row.slice());
+      next[f.before][f.id] = turn;
+      // A matching sign may already have been read earlier on this trip.
+      const first = path.findIndex(v => v.id === f.id && v.before === f.before);
+      return { rules: next, path: run(board, next, flip, switches), first };
+    }
+    return { plan, run, xy, noSwitchRoute, retarget };
   })();
   const app = (() => {
     let D;
@@ -1542,6 +1585,20 @@
           3.5,
         );
       const [x, y] = coords(f.n);
+      if (f.id >= 0 && !U.busy) {
+        const d = U.drag?.d ?? f.d;
+        for (const u of U.path.slice(0, U.index))
+          if (u.id === f.id && u.before === f.before) circle(...coords(u.n), 27, null, blue, 2.7);
+        const angle = d * pi / 2;
+        const dx = Math.cos(angle), dy = Math.sin(angle);
+        arrow(x + 29 * dx, y + 29 * dy, angle, 0.72, U.drag?.d != null ? green : blue);
+        if (U.drag?.d != null) {
+          const good = d !== (U.path[U.index - 1].d + 2) % 4;
+          circle(x + dx * 64, y + dy * 64, 22, '#fff4d582', good ? green : red, 3);
+          if (good) arrow(x + dx * 64, y + dy * 64, angle, 1, green);
+          else mark(x + dx * 64, y + dy * 64, false);
+        }
+      }
       const prev = U.path?.[U.index - 1] || f,
         [a, before] = coords(prev.n),
         p = U.busy ? ease(U.tick / (book.slow ? 320 : 114)) : 1;
@@ -1616,11 +1673,12 @@
       if (y < 332 && x < 487) {
         if (U.path) {
           const n = clamp(round((x - 52) / 66), 0, 6) + 7 * clamp(round((y - 42) / 65), 0, 4);
-          const k = U.path.findIndex((v, j) => v.n === n && j <= U.index);
+          U.shown = max(U.shown || 0, U.index);
+          const k = U.path.findLastIndex((v, j) => v.n === n && j <= U.shown);
           if (k >= 0) {
-            U.index = k;
+            U.index = U.path[U.index].n === n ? U.index : k;
             lastFlash = '';
-            commit();
+            if (U.path[U.index].id >= 0) U.drag = { x, y };
           }
         }
         return;
@@ -1639,7 +1697,18 @@
         }
       });
     }
+    function direct(d) {
+      const change = M.retarget(D.boards[S.map], S.rules, S.flip, S.switches, U.path, U.index, d);
+      if (!change) return;
+      const earlier = change.first < U.index;
+      mutate(() => {
+        S.rules = change.rules;
+        U = { path: change.path, index: change.first, tick: 0 };
+      });
+      if (earlier) flash('earlier');
+    }
     function begin() {
+      U.shown = 0;
       U.path = M.run(D.boards[S.map], S.rules, S.flip, S.switches);
       U.index = 0;
       U.tick = 0;
@@ -1711,8 +1780,10 @@
           if (k !== 'escape') return false;
           $('main').click();
         } else if (k === 'h') useTool(2);
+        else if (/^[daws]$/.test(k) && U.path?.[U.index]?.id >= 0) direct('dsaw'.indexOf(k));
         else if (k === ' ' || k === 'arrowright') single();
         else if (k === 'arrowleft' && U.path) {
+          U.shown = max(U.shown || 0, U.index);
           U.index = max(0, U.index - 1);
           lastFlash = '';
           refresh();
@@ -1755,6 +1826,20 @@
       },
       draw,
       down,
+      move(x, y) {
+        if (!U.drag) return;
+        const dx = x - U.drag.x, dy = y - U.drag.y;
+        U.drag.d = max(abs(dx), abs(dy)) < 32 ? null :
+          abs(dx) > abs(dy) ? (dx < 0 ? 2 : 0) : (dy < 0 ? 3 : 1);
+      },
+      up() {
+        const d = U.drag?.d;
+        U.drag = null;
+        if (d != null) direct(d);
+      },
+      help() {
+        sheet.append(element('p', t('steer')), element('p', t('earlier')));
+      },
       hint,
       go() {
         if (U.busy) {
@@ -1781,6 +1866,7 @@
       tip: () =>
         t(
           U.path?.[U.index]?.error ||
+            (!U.busy && U.path?.[U.index]?.id >= 0 && 'steer') ||
             (mode === 2
               ? U.path
                 ? 'deepRules'

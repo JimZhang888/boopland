@@ -1,5 +1,10 @@
 window.BooplandI18n?.register('tether-bears', {
   "zh-CN": {
+    "brace": "按住缓摆",
+    "bracing": "蓄力中",
+    "spring": "回弹",
+    "braceTip": "松手回弹，瞄准正在靠近的环",
+    "braceGuide": "出现「按住缓摆」时，按住支点熊可短暂减速。松开或蓄满后回弹，移动环与计时照常。",
     "title": "拉我一把！",
     "solo": "单人",
     "duo": "双人",
@@ -64,6 +69,11 @@ window.BooplandI18n?.register('tether-bears', {
     "precise": "星环要对准，爪到环心再抓"
   },
   "en": {
+    "brace": "Hold back",
+    "bracing": "Bracing",
+    "spring": "Spring",
+    "braceTip": "Release to spring toward the ring",
+    "braceGuide": "When Hold back appears, hold the anchor bear to slow the swing. Release or fill the bar to spring back. Rings and time keep moving.",
     "title": "Give Me a Paw!",
     "solo": "Solo",
     "duo": "Duo",
@@ -128,6 +138,11 @@ window.BooplandI18n?.register('tether-bears', {
     "precise": "Star ring! Line up the paw before grabbing."
   },
   "ja": {
+    "brace": "押して減速",
+    "bracing": "ためる",
+    "spring": "反動",
+    "braceTip": "離して反動で輪を狙おう",
+    "braceGuide": "「押して減速」が出たら支点のクマを長押し。離すか満タンで加速。輪と時間は止まりません。",
     "title": "ひっぱって！",
     "solo": "ひとり",
     "duo": "ふたり",
@@ -192,6 +207,11 @@ window.BooplandI18n?.register('tether-bears', {
     "precise": "星の輪！ 手をぴったり合わせてね。"
   },
   "ko": {
+    "brace": "꾹 눌러 감속",
+    "bracing": "힘 모으기",
+    "spring": "반동",
+    "braceTip": "놓으면 반동으로 고리에 접근해요",
+    "braceGuide": "감속 표시가 나오면 지지하는 곰을 꾹 눌러요. 놓거나 게이지가 차면 다시 빨라져요. 고리와 시간은 계속 움직여요.",
     "title": "당겨 줘!",
     "solo": "혼자",
     "duo": "둘이",
@@ -256,6 +276,11 @@ window.BooplandI18n?.register('tether-bears', {
     "precise": "별 고리! 발이 딱 맞을 때 잡아요."
   },
   "fr": {
+    "brace": "Freiner",
+    "bracing": "En tension",
+    "spring": "Rebond",
+    "braceTip": "Relâchez pour bondir vers l’anneau",
+    "braceGuide": "Maintenez l’ours d’appui pour freiner si proposé. Relâchez ou remplissez la jauge pour rebondir. Anneaux et temps continuent.",
     "title": "La patte, vite !",
     "solo": "Solo",
     "duo": "Duo",
@@ -320,6 +345,11 @@ window.BooplandI18n?.register('tether-bears', {
     "precise": "Anneau étoilé ! Visez le centre avec la patte."
   },
   "de": {
+    "brace": "Bremsen",
+    "bracing": "Spannen",
+    "spring": "Schub",
+    "braceTip": "Loslassen für Schwung zum Ring",
+    "braceGuide": "Halte bei „Bremsen“ den Stützbären gedrückt. Loslassen oder ein voller Balken geben Schub. Ringe und Zeit laufen weiter.",
     "title": "Gib mir die Tatze!",
     "solo": "Solo",
     "duo": "Zu zweit",
@@ -384,6 +414,11 @@ window.BooplandI18n?.register('tether-bears', {
     "precise": "Sternring! Greife genau in der Mitte."
   },
   "es": {
+    "brace": "Frenar",
+    "bracing": "Tensando",
+    "spring": "Impulso",
+    "braceTip": "Suelta para impulsarte al aro",
+    "braceGuide": "Cuando veas Frenar, mantén pulsado al oso de apoyo. Suelta o llena la barra para impulsarte. Los aros y el tiempo siguen.",
     "title": "¡Dame la pata!",
     "solo": "Solo",
     "duo": "Dúo",
@@ -448,6 +483,11 @@ window.BooplandI18n?.register('tether-bears', {
     "precise": "¡Aro de estrella! Apunta al centro con la pata."
   },
   "pt-BR": {
+    "brace": "Frear",
+    "bracing": "Tensão",
+    "spring": "Impulso",
+    "braceTip": "Solte para ganhar impulso até a argola",
+    "braceGuide": "Quando vir Frear, segure o urso de apoio. Solte ou encha a barra para ganhar impulso. As argolas e o tempo continuam.",
     "title": "Me dá a pata!",
     "solo": "Solo",
     "duo": "Dupla",
@@ -512,6 +552,11 @@ window.BooplandI18n?.register('tether-bears', {
     "precise": "Aro de estrela! Mire a pata bem no centro."
   },
   "vi": {
+    "brace": "Giữ hãm",
+    "bracing": "Lên lực",
+    "spring": "Bật",
+    "braceTip": "Thả để bật về phía vòng",
+    "braceGuide": "Khi có nút Giữ hãm, giữ gấu trụ để chậm lại. Thả hoặc đợi thanh đầy để bật. Vòng và giờ vẫn chạy.",
     "title": "Kéo tôi với!",
     "solo": "Một người",
     "duo": "Hai người",
@@ -576,6 +621,11 @@ window.BooplandI18n?.register('tether-bears', {
     "precise": "Vòng sao! Chờ chân gấu đúng tâm rồi bám."
   },
   "tr": {
+    "brace": "Fren",
+    "bracing": "Geriliyor",
+    "spring": "İtme",
+    "braceTip": "Halkaya hızlanmak için bırak",
+    "braceGuide": "Fren çıkınca sabit ayıya basılı tut. Bırakınca ya da çubuk dolunca hızlanırsın. Halkalar ve süre durmaz.",
     "title": "Beni çek!",
     "solo": "Tek kişi",
     "duo": "İki kişi",
@@ -640,6 +690,11 @@ window.BooplandI18n?.register('tether-bears', {
     "precise": "Yıldızlı halkada pati tam merkeze gelince yakala."
   },
   "id": {
+    "brace": "Tahan",
+    "bracing": "Menegang",
+    "spring": "Lenting",
+    "braceTip": "Lepas untuk melesat ke cincin",
+    "braceGuide": "Saat Tahan muncul, tekan beruang tumpuan untuk melambat. Lepas atau isi bilah untuk melesat. Cincin dan waktu tetap bergerak.",
     "title": "Tarik Aku!",
     "solo": "Solo",
     "duo": "Berdua",
@@ -704,6 +759,11 @@ window.BooplandI18n?.register('tether-bears', {
     "precise": "Cincin bintang! Raih saat telapak tepat di tengah."
   },
   "zh-TW": {
+    "brace": "按住緩擺",
+    "bracing": "蓄力中",
+    "spring": "回彈",
+    "braceTip": "鬆手回彈，瞄準正在靠近的環",
+    "braceGuide": "出現「按住緩擺」時，按住支點熊可短暫減速。鬆開或蓄滿後回彈，移動環與計時照常。",
     "title": "拉我一把！",
     "solo": "單人",
     "duo": "雙人",
@@ -768,6 +828,11 @@ window.BooplandI18n?.register('tether-bears', {
     "precise": "星環要對準，爪到環心再抓"
   },
   "ru": {
+    "brace": "Тормоз",
+    "bracing": "Натяжение",
+    "spring": "Толчок",
+    "braceTip": "Отпустите, чтобы рвануть к кольцу",
+    "braceGuide": "Когда виден тормоз, держите опорного медведя. Отпустите или заполните шкалу для рывка. Время и кольца не останавливаются.",
     "title": "Подтяни меня!",
     "solo": "Один",
     "duo": "Вдвоём",
@@ -832,6 +897,11 @@ window.BooplandI18n?.register('tether-bears', {
     "precise": "Кольцо со звездой! Хватай, когда лапка в центре."
   },
   "it": {
+    "brace": "Frena",
+    "bracing": "In tensione",
+    "spring": "Slancio",
+    "braceTip": "Rilascia per lo slancio verso l’anello",
+    "braceGuide": "Quando appare Frena, tieni premuto l’orso fermo. Rilascia o riempi la barra per lo slancio. Gli anelli e il tempo continuano.",
     "title": "Tirami su!",
     "solo": "Solo",
     "duo": "In due",

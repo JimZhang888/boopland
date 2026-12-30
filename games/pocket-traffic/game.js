@@ -1,6 +1,8 @@
 (function () {
   'use strict';
   const extraText = {
+    link: ["反向联动车","Paired cars","逆連動車","반대 연동차","Voitures liées","Gekoppelte Autos","Coches enlazados","Carros ligados","Xe liên kết","Bağlı araçlar","Mobil berpasangan","反向聯動車","Парные машины","Auto abbinate"],
+    rule: ["两辆带 ◆ 的车反向同移，任意一辆受阻都会停下。","Cars marked ◆ move the same distance in opposite directions. Block either and both stop.","◆ の車は逆方向に同じだけ進みます。片方が詰まると両方止まります。","◆ 두 차량은 반대 방향으로 같은 거리만큼 움직여요. 한쪽이 막히면 둘 다 멈춰요.","Les ◆ avancent en sens opposés sur la même distance. Si l’une bloque, les deux s’arrêtent.","◆ fahren gleich weit in Gegenrichtung. Steht eine fest, stehen beide.","Los ◆ recorren la misma distancia en sentidos opuestos. Si uno se atasca, ambos paran.","Os ◆ andam o mesmo tanto em sentidos opostos. Se um trava, os dois param.","Hai xe ◆ đi ngược chiều cùng số ô. Một xe bị chặn thì cả hai dừng.","◆ araçlar eşit mesafeyi zıt yönde gider. Biri takılırsa ikisi de durur.","Kedua ◆ bergerak sama jauh ke arah berlawanan. Jika satu terhalang, keduanya berhenti.","兩輛帶 ◆ 的車反向同移，任意一輛受阻都會停下。","Машины ◆ едут на равное число клеток в разные стороны. Препятствие остановит обе.","Le auto ◆ si muovono della stessa distanza in versi opposti. Se una è bloccata, si fermano entrambe."],
     classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico", "Quay lại cổ điển", "Klasik'e dön", "Kembali ke klasik", "返回經典模式", "Вернуться к классическому", "Torna al classico"],
     workshop: ["维修限行","Repair zone","修理中の車","수리 구역","En réparation","Werkstatt","En reparación","Em manutenção", "Khu vực sửa chữa", "Tamir bölgesi", "Zona perbaikan", "維修限行", "Ремонтная зона", "Zona di riparazione"],
     stuck: ["{id} 车维修中，不能移动","Car {id} is out of service","{id} は修理中で動かせません","{id} 차량 수리 중 · 이동 불가","Voiture {id} immobilisée","Auto {id} ist gesperrt","Vehículo {id} inmovilizado","Carro {id} imobilizado", "Xe {id} đang sửa, không thể di chuyển", "{id} aracı tamirde, hareket edemez", "Mobil {id} sedang diperbaiki dan tak bisa bergerak", "{id} 車維修中，不能移動", "Машина {id} в ремонте и не двигается", "Auto {id} in riparazione, non si muove"],
@@ -20,14 +22,19 @@
   const repairs = [[1,"B",8],[1,"F",8],[11,"H",15],[18,"A",15],[18,"K",15],[18,"D",15],[19,"E",18],[39,"E",25],[54,"E",26],[42,"A",27],[50,"A",28],[36,"E",29],[36,"K",29],[62,"E",31],[62,"J",32]].map(([index,fixed,optimal],i) => ({
     vehicles:classic[index].vehicles, chapter:classic[index].chapter, id:'repair-'+i, fixed, optimal
   }));
+  const linked=E.paired(classic);
   let levels=classic;
-  try { if((window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(Save.KEY+'-mode')==='repair') levels=repairs; } catch {}
+  try {
+    const mode=(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).getItem(Save.KEY+'-mode');
+    levels=mode==='linked'?linked:mode==='repair'?repairs:classic;
+  } catch {}
   const books=new Map();
   function readBook(refresh=false){
     if(!books.has(levels)){
+      const suffix=levels===linked?'-linked':'-repair';
       const book=levels===classic ? storage : {
-        getItem:key=>storage.getItem(key+'-repair'),
-        setItem:(key,data)=>storage.setItem(key+'-repair',data)
+        getItem:key=>storage.getItem(key+suffix),
+        setItem:(key,data)=>storage.setItem(key+suffix,data)
       };
       books.set(levels,{...Save.read(book,levels),book});
     }else if(refresh && !window.BooplandFeed){
@@ -39,10 +46,10 @@
     }
     return books.get(levels);
   }
-  function switchBook(){
+  function switchBook(next){
     persist(); closeDialog(); cancelHint(); drag=selected=previewTo=null;
-    levels=levels===classic?repairs:classic;
-    try {(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(Save.KEY+'-mode', levels===classic?'classic':'repair');} catch {}
+    levels=next;
+    try {(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(Save.KEY+'-mode', levels===linked?'linked':levels===classic?'classic':'repair');} catch {}
     progress=readBook(true).progress; levelFilter='all';
     say(progress.session.trail.length?'resumed':'welcome'); buildCars(); persist(); resizeBoard(); render();
   }
@@ -94,6 +101,11 @@
       node.append(window.PocketTrafficArt.drawing(v,modelNumber));
       const label=document.createElement('span'); label.className='car-label'; label.textContent=v.id; label.setAttribute('aria-hidden','true');
       node.append(label);
+      const companion=E.mate(level(),v.id);
+      if(companion) {
+        node.classList.add('tethered');
+        node.setAttribute('aria-description',plus('rule'));
+      }
       node.addEventListener('focus',()=>{if(selected!==v.id&&!E.won(level(),session().positions))select(v.id);});
       node.addEventListener('click',event=>{
         if (event.detail && handledPointer !== null && (!event.pointerId || event.pointerId === handledPointer || event.pointerType === 'mouse' || event.sourceCapabilities?.firesTouchEvents)) { handledPointer = null; return; }
@@ -126,7 +138,7 @@
     const l=level(), s=session(), done=E.won(l,s.positions), i=selectedIndex(), v=l.vehicles[i];
     $('level-stat').textContent=`${String(progress.current+1).padStart(2,'0')} / ${levels.length}`;
     $('moves').textContent=s.trail.length; $('minimum').textContent=l.optimal; $('best').textContent=progress.records[l.id]??'—';
-    $('chapter').textContent=l.fixed?plus('stuck',{id:l.fixed}):t(`chapter${l.chapter}`);
+    $('chapter').textContent=l.pair?'◆ '+l.pair[0]+' ⇄ '+l.pair[1]+' · '+plus('link'):l.fixed?plus('stuck',{id:l.fixed}):t(`chapter${l.chapter}`);
     $('progress-note').textContent=t('progress',{done:Object.keys(progress.records).length,total:levels.length});
     l.vehicles.forEach((car,j)=>{
       const node=$(`car-${car.id}`), p=s.positions[j];
@@ -135,9 +147,10 @@
       setGeometry(node,car,p);
       node.setAttribute('aria-pressed',String(car.id===selected));
       node.setAttribute('aria-label',car.id===l.fixed?plus('stuck',{id:car.id}):t('vehicleLabel',{name:carName(car.id),axis:t(car.axis==='h'?'horizontal':'vertical'),length:car.length,row:(car.axis==='h'?car.lane:p)+1,col:(car.axis==='v'?car.lane:p)+1}));
-      const moving=drag?.id===car.id;
+      const follower=drag && E.mate(l,drag.id)===car.id;
+      const moving=drag?.id===car.id || !!follower;
       node.classList.toggle('dragging',moving);
-      const d=moving&&previewTo!==null?previewTo-p:0, cell=$('board').clientWidth/6;
+      const d=moving&&previewTo!==null?(follower?drag.from-previewTo:previewTo-p):0, cell=$('board').clientWidth/6;
       node.style.transform=moving?`translate(${car.axis==='h'?d*cell:0}px,${car.axis==='v'?d*cell:0}px)`:'';
     });
     const a=selectedAction();
@@ -152,9 +165,16 @@
     $('hint-label').textContent=t(searching?'thinking':hintAction?'hintApply':'hint');
     $('ghost').hidden=!a||previewTo===6||done||!!drag;
     if(a&&previewTo!==6&&v)setGeometry($('ghost'),v,previewTo);
+    const twin=$('twin-ghost');
+    const partner=a&&E.mate(l,a.id);
+    twin.hidden=!partner || done || !!drag;
+    if(!twin.hidden){
+      const j=l.vehicles.findIndex(v=>v.id===partner);
+      setGeometry(twin,l.vehicles[j],s.positions[j]-a.dx-a.dy);
+    }
     const canExit=selected==='X'&&opts.includes(6)&&!done;
     $('exit').disabled=!canExit; $('exit').classList.toggle('preview',a&&previewTo===6);
-    $('status').textContent=l.fixed&&['welcome','resumed','reset'].includes(message.key)?plus('stuck',{id:l.fixed}):t(message.key,message.values);
+    $('status').textContent=l.pair&&['welcome','resumed','reset','selectHelp','checkpointRestored'].includes(message.key)?plus('rule'):l.fixed&&['welcome','resumed','reset'].includes(message.key)?plus('stuck',{id:l.fixed}):t(message.key,message.values);
     $('save-status').textContent=window.BooplandFeed?.saveNote ?? t(storageAvailable?'saved':'saveOff');
     renderDestinations();
   }
@@ -295,7 +315,9 @@
       const body=element('div',undefined,'help-body');
       [['goalTitle','ruleGoal','ruleAxis','ruleMoves'],['controlsTitle','touchHelp','keyboardHelp'],['scoreTitle','scoreHelp'],['saveTitle','saveHelp']].forEach(group=>{
         body.append(element('h3',t(group[0])));group.slice(1).forEach(key=>body.append(element('p',t(key,{ total:levels.length }))));
-      });content.append(body);
+      });
+      if(level().pair)body.prepend(element('p',plus('rule')));
+      content.append(body);
     }else if(view==='route'){
       $('dialog-title').textContent=t('routeTitle');
       content.append(element('p',t('routeHelp')));
@@ -322,9 +344,13 @@
       const confirm=button(t('restart'),()=>{closeDialog();restart();},'primary');
       confirm.id='confirm-restart';content.append(confirm);
     }else if(view==='levels'){
-      $('dialog-title').textContent=levels===classic?t('levels'):plus('workshop');
-      const mode=button(levels===classic?'⚒ '+plus('workshop')+' · 15':plus('classic'),switchBook,'primary');
-      mode.id='repair-mode'; content.append(mode,element('p',plus('note'),'repair-note'));
+      $('dialog-title').textContent=levels===classic?t('levels'):plus(levels===linked?'link':'workshop');
+      const mode=button(levels===classic?'⚒ '+plus('workshop')+' · 15':plus('classic'),()=>switchBook(levels===classic?repairs:classic),'primary');
+      mode.id='repair-mode';
+      const other=button(levels===linked?'⚒ '+plus('workshop')+' · 15':'◆ '+plus('link')+' · 18',()=>switchBook(levels===linked?repairs:linked));
+      other.id='paired-mode';
+      const tabs=element('div',undefined,'book-modes');tabs.append(mode,other);
+      content.append(tabs,element('p',levels===linked?plus('rule'):plus('note'),'repair-note'));
       content.append(element('p',`${t('progress',{done:Object.keys(progress.records).length,total:levels.length})} · ${t('starsTotal',{stars:totalStars(),max:levels.length*3})}`,'level-overview'));
       const filter=document.createElement('select');filter.id='level-filter';filter.setAttribute('aria-label',t('filterLabel'));
       for(const key of ['all','unplayed','improve']){const option=element('option',t('filter'+key));option.value=key;filter.append(option);}
@@ -410,6 +436,8 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(drag)cancelDrag();persist();}});
   window.addEventListener('pagehide',persist);
   window.addEventListener('resize',resizeBoard);
+  const twinGhost=$('ghost').cloneNode(false); twinGhost.id='twin-ghost'; twinGhost.hidden=true;
+  $('ghost').after(twinGhost);
   buildCars();new ResizeObserver(resizeBoard).observe($('arena'));resizeBoard();render();persist();
   if(E.won(level(),session().positions))openDialog('win');
 })();

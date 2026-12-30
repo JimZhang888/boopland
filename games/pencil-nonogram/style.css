@@ -154,6 +154,10 @@ dialog{color:var(--ink);background:var(--sheet);font-family:var(--sans);width:mi
 #samples div{display:flex;justify-content:center;margin:7px 0}
 #samples i{flex:0 1 26px;aspect-ratio:1;background:#fffaea;border:1px solid #d7c9a8;display:grid;place-items:center;font:14px Georgia;color:#517365}
 #samples i.inked{background:#d46d49 url(hatching.svg) center/cover}
+#samples button{display:flex;justify-content:center;align-items:center;width:100%;min-height:44px;padding:4px;background:#f8f3e6;border:1px dashed #c6b595;border-radius:6px}
+#samples button[aria-pressed=true]{background:#e2eddc;border:2px solid #487255}
+#samples button:focus-visible{outline:2px solid #487255;outline-offset:1px}
+#samples button[aria-pressed=true] i.impossible{outline:2px solid #b13822;outline-offset:1px;z-index:1}
 #samples i.shared{outline:2px dashed #345943;outline-offset:1px;z-index:1}
 #conclusion{background:#e9efdf;color:#4a623a;padding:10px;text-align:center}
 .nap{display:block;height:min(24dvh,165px);margin:auto auto 15px}

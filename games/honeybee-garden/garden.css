@@ -132,3 +132,15 @@ dialog[open]{animation:open .15s ease-out}
 @media(max-height:550px) and (orientation:landscape){
   #book:lang(tr){flex-basis:18px}
 }
+
+#route{min-width:52px;min-height:44px;font-size:13px;gap:2px;padding:2px 5px}
+#route b{font-size:16px;border-bottom:2px solid #87541d}
+#route.active{background:#e2efdd}
+#job{min-width:0;overflow-wrap:anywhere;line-height:1.13}
+@media(max-width:360px),(max-height:460px){
+  #route{min-width:45px;padding:2px}
+  #team button{min-width:41px}
+  #job{font-size:12px;padding:2px 4px;gap:1px}
+  #job svg{display:none}
+  .toolbar,#team{gap:3px}
+}

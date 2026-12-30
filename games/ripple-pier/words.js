@@ -1,5 +1,6 @@
 BooplandI18n.register('ripple-pier', {
   "zh-CN": {
+    "fan": "从船拖到水面，发较轻的扇形波。",
     "threeStars": "用不超过 {n} 圈波纹让小船靠岸。",
     "statusPrimary": "波纹",
     "statusSecondary": "靠岸",
@@ -42,7 +43,7 @@ BooplandI18n.register('ripple-pier', {
     "show": "提示",
     "againShot": "再来一次",
     "hint": "点船后方推船。按住看波纹，松手发波。",
-    "detail": "靠近同色码头时，速度条降到绿线内自动停靠。波纹越近推力越强，一圈能推两船。最少波数挑战三星，撞石头会反弹。",
+    "detail": "靠近同色码头时，速度条降到绿线内自动停靠。波纹越近推力越强，一圈能推两船。最少波数挑战三星，撞石头会反弹。 从船拖到水面，发较轻的扇形波。",
     "cup": "回声湾",
     "rules": "侧岸反射余波。蓝船更重。",
     "intro": "留意侧岸反射的浅色波纹。",
@@ -60,6 +61,7 @@ BooplandI18n.register('ripple-pier', {
     "push": "推波"
   },
   "en": {
+    "fan": "Drag from a boat to water for a gentler fan wave.",
     "threeStars": "Dock using at most {n} ripples.",
     "statusPrimary": "Ripples",
     "statusSecondary": "Docked",
@@ -102,7 +104,7 @@ BooplandI18n.register('ripple-pier', {
     "show": "Hint",
     "againShot": "Retry",
     "hint": "Tap behind the boat. Hold to preview.",
-    "detail": "Match flags. Dock below the green speed mark. Nearer ripples push harder and can reach both boats. Use few waves for three stars. Rocks bounce you back.",
+    "detail": "Match flags. Dock below the green speed mark. Nearer ripples push harder and can reach both boats. Use few waves for three stars. Rocks bounce you back. Drag from a boat to water for a gentler fan wave.",
     "cup": "Echo bay",
     "rules": "Side walls echo waves. Blue is heavier.",
     "intro": "Watch for pale echoes off the banks.",
@@ -120,6 +122,7 @@ BooplandI18n.register('ripple-pier', {
     "push": "Push"
   },
   "ja": {
+    "fan": "船から水面にドラッグすると弱い扇形の波。",
     "threeStars": "波紋{n}回以内で船を着けよう。",
     "statusPrimary": "波紋",
     "statusSecondary": "到着",
@@ -162,7 +165,7 @@ BooplandI18n.register('ripple-pier', {
     "show": "ヒント",
     "againShot": "もう一度",
     "hint": "舟の後ろをタップ。長押しで予測。",
-    "detail": "同色の港で速さを緑まで落とそう。近い波ほど強く二隻とも押せる。少ない波で星３。岩で反射。",
+    "detail": "同色の港で速さを緑まで落とそう。近い波ほど強く二隻とも押せる。少ない波で星３。岩で反射。 船から水面にドラッグすると弱い扇形の波。",
     "cup": "こだま湾",
     "rules": "両岸で波が反射。青い舟は重い。",
     "intro": "岸からの薄い波に注意。",
@@ -180,6 +183,7 @@ BooplandI18n.register('ripple-pier', {
     "push": "押す"
   },
   "ko": {
+    "fan": "배에서 물로 끌면 약한 부채꼴 물결이 생겨요.",
     "threeStars": "물결 {n}번 이내에 배를 정박시키세요.",
     "statusPrimary": "물결",
     "statusSecondary": "도착",
@@ -222,7 +226,7 @@ BooplandI18n.register('ripple-pier', {
     "show": "힌트",
     "againShot": "재도전",
     "hint": "배 뒤를 눌러요. 길게 눌러 미리 봐요.",
-    "detail": "같은 깃발에 녹색 속도로 도착해요. 가까운 파도가 더 세고 배 두 척을 밀 수 있어요. 적은 파도로 별 셋. 바위에 튕겨요.",
+    "detail": "같은 깃발에 녹색 속도로 도착해요. 가까운 파도가 더 세고 배 두 척을 밀 수 있어요. 적은 파도로 별 셋. 바위에 튕겨요. 배에서 물로 끌면 약한 부채꼴 물결이 생겨요.",
     "cup": "메아리만",
     "rules": "양쪽 벽에서 반사돼요. 파란 배는 무거워요.",
     "intro": "옅은 반사파를 조심해요.",
@@ -240,6 +244,7 @@ BooplandI18n.register('ripple-pier', {
     "push": "밀기"
   },
   "fr": {
+    "fan": "Glissez du bateau vers l’eau pour une onde en éventail plus douce.",
     "threeStars": "Accoste en créant au maximum {n} vagues.",
     "statusPrimary": "Ondes",
     "statusSecondary": "À quai",
@@ -282,7 +287,7 @@ BooplandI18n.register('ripple-pier', {
     "show": "Indice",
     "againShot": "Réessayer",
     "hint": "Touche derrière. Maintiens pour prévoir.",
-    "detail": "Accoste au même fanion sous le repère vert. Une onde proche pousse plus fort et peut toucher les deux bateaux. Moins de vagues, plus d’étoiles. Attention aux rochers.",
+    "detail": "Accoste au même fanion sous le repère vert. Une onde proche pousse plus fort et peut toucher les deux bateaux. Moins de vagues, plus d’étoiles. Attention aux rochers. Glissez du bateau vers l’eau pour une onde en éventail plus douce.",
     "cup": "Baie écho",
     "rules": "Les bords renvoient les vagues. Bleu est plus lourd.",
     "intro": "Attention aux reflets clairs.",
@@ -300,6 +305,7 @@ BooplandI18n.register('ripple-pier', {
     "push": "Pousser"
   },
   "de": {
+    "fan": "Ziehe vom Boot ins Wasser für eine sanfte Fächerwelle.",
     "threeStars": "Lege mit höchstens {n} Wellen an.",
     "statusPrimary": "Wellen",
     "statusSecondary": "Am Ziel",
@@ -342,7 +348,7 @@ BooplandI18n.register('ripple-pier', {
     "show": "Tipp",
     "againShot": "Nochmal",
     "hint": "Hinter das Boot tippen. Halten für Vorschau.",
-    "detail": "Gleiche Flaggen, Tempo im Grünen. Nahe Wellen wirken stärker und treffen beide Boote. Wenige Wellen bringen drei Sterne. Felsen stoßen ab.",
+    "detail": "Gleiche Flaggen, Tempo im Grünen. Nahe Wellen wirken stärker und treffen beide Boote. Wenige Wellen bringen drei Sterne. Felsen stoßen ab. Ziehe vom Boot ins Wasser für eine sanfte Fächerwelle.",
     "cup": "Echobucht",
     "rules": "Die Seiten werfen Wellen zurück. Blau ist schwerer.",
     "intro": "Achte auf helle Rückwellen.",
@@ -360,6 +366,7 @@ BooplandI18n.register('ripple-pier', {
     "push": "Schub"
   },
   "es": {
+    "fan": "Arrastra del barco al agua para crear una onda suave en abanico.",
     "threeStars": "Atraca usando como máximo {n} ondas.",
     "statusPrimary": "Ondas",
     "statusSecondary": "Atracados",
@@ -402,7 +409,7 @@ BooplandI18n.register('ripple-pier', {
     "show": "Pista",
     "againShot": "Repetir",
     "hint": "Toca detrás. Mantén para prever.",
-    "detail": "Llega al mismo color a velocidad verde. Las ondas cercanas empujan más y alcanzan dos barcos. Usa pocas para tres estrellas. Las rocas te hacen rebotar.",
+    "detail": "Llega al mismo color a velocidad verde. Las ondas cercanas empujan más y alcanzan dos barcos. Usa pocas para tres estrellas. Las rocas te hacen rebotar. Arrastra del barco al agua para crear una onda suave en abanico.",
     "cup": "Bahía eco",
     "rules": "Los lados reflejan las ondas. El azul pesa más.",
     "intro": "Cuidado con los ecos claros.",
@@ -420,6 +427,7 @@ BooplandI18n.register('ripple-pier', {
     "push": "Empujar"
   },
   "pt-BR": {
+    "fan": "Arraste do barco à água para criar uma onda suave em leque.",
     "threeStars": "Atraque com no máximo {n} ondas.",
     "statusPrimary": "Ondas",
     "statusSecondary": "Atracados",
@@ -462,7 +470,7 @@ BooplandI18n.register('ripple-pier', {
     "show": "Dica",
     "againShot": "Repetir",
     "hint": "Toque atrás. Segure para prever.",
-    "detail": "Chegue à mesma cor em velocidade verde. Ondas próximas empurram mais e atingem os dois barcos. Use poucas para três estrelas. As pedras fazem rebater.",
+    "detail": "Chegue à mesma cor em velocidade verde. Ondas próximas empurram mais e atingem os dois barcos. Use poucas para três estrelas. As pedras fazem rebater. Arraste do barco à água para criar uma onda suave em leque.",
     "cup": "Baía eco",
     "rules": "As margens refletem as ondas. O azul pesa mais.",
     "intro": "Cuidado com os ecos claros.",
@@ -480,6 +488,7 @@ BooplandI18n.register('ripple-pier', {
     "push": "Empurrar"
   },
   "vi": {
+    "fan": "Kéo từ thuyền ra mặt nước để tạo sóng hình quạt nhẹ hơn.",
     "threeStars": "Đưa thuyền vào bến với tối đa {n} gợn sóng.",
     "statusPrimary": "Gợn sóng",
     "statusSecondary": "Đã cập bến",
@@ -522,7 +531,7 @@ BooplandI18n.register('ripple-pier', {
     "show": "Gợi ý",
     "againShot": "Thử lại",
     "hint": "Chạm phía sau thuyền để đẩy. Giữ để xem trước, thả tay để tạo sóng.",
-    "detail": "Gần bến cùng màu, thuyền tự cập bến khi tốc độ xuống vùng xanh. Sóng càng gần càng mạnh, một vòng sóng có thể đẩy hai thuyền. Dùng ít sóng để được ba sao. Thuyền sẽ bật lại nếu đụng đá.",
+    "detail": "Gần bến cùng màu, thuyền tự cập bến khi tốc độ xuống vùng xanh. Sóng càng gần càng mạnh, một vòng sóng có thể đẩy hai thuyền. Dùng ít sóng để được ba sao. Thuyền sẽ bật lại nếu đụng đá. Kéo từ thuyền ra mặt nước để tạo sóng hình quạt nhẹ hơn.",
     "cup": "Vịnh vọng sóng",
     "rules": "Hai bờ bên phản xạ sóng. Thuyền xanh dương nặng hơn.",
     "intro": "Để ý vòng sóng nhạt phản xạ từ bờ bên.",
@@ -540,6 +549,7 @@ BooplandI18n.register('ripple-pier', {
     "push": "Sóng đẩy"
   },
   "tr": {
+    "fan": "Yumuşak bir yelpaze dalgası için tekneden suya sürükle.",
     "threeStars": "En fazla {n} dalgayla yanaş.",
     "statusPrimary": "Dalga",
     "statusSecondary": "Yanaşan",
@@ -582,7 +592,7 @@ BooplandI18n.register('ripple-pier', {
     "show": "İpucu",
     "againShot": "Tekrar dene",
     "hint": "Tekneyi itmek için arkasına dokun. Önizleme için basılı tut, dalga için bırak.",
-    "detail": "Tekne aynı renkteki iskeleye yaklaşır ve hızı yeşil bölgeye düşerse kendiliğinden yanaşır. Yakındaki dalga daha güçlü iter. Bir dalgayla iki tekne sürebilirsin. Üç yıldız için dalgaları idareli kullan. Kayalar tekneyi sektirir.",
+    "detail": "Tekne aynı renkteki iskeleye yaklaşır ve hızı yeşil bölgeye düşerse kendiliğinden yanaşır. Yakındaki dalga daha güçlü iter. Bir dalgayla iki tekne sürebilirsin. Üç yıldız için dalgaları idareli kullan. Kayalar tekneyi sektirir. Yumuşak bir yelpaze dalgası için tekneden suya sürükle.",
     "cup": "Yankı koyu",
     "rules": "Yan kıyılar dalgaları yansıtır. Mavi tekne daha ağırdır.",
     "intro": "Yanlardan yansıyan soluk dalgalara dikkat et.",
@@ -600,6 +610,7 @@ BooplandI18n.register('ripple-pier', {
     "push": "İt"
   },
   "id": {
+    "fan": "Seret dari perahu ke air untuk riak kipas yang lembut.",
     "threeStars": "Berlabuhlah dengan maksimal {n} riak.",
     "statusPrimary": "Riak",
     "statusSecondary": "Berlabuh",
@@ -642,7 +653,7 @@ BooplandI18n.register('ripple-pier', {
     "show": "Tips",
     "againShot": "Coba lagi",
     "hint": "Ketuk di belakang perahu untuk mendorong. Tahan untuk pratinjau, lepaskan untuk membuat riak.",
-    "detail": "Di dekat dermaga sewarna, perahu berlabuh otomatis saat kecepatannya masuk zona hijau. Riak yang lebih dekat mendorong lebih kuat, dan satu riak bisa menggerakkan dua perahu. Hemat riak untuk tiga bintang. Perahu memantul jika menabrak batu.",
+    "detail": "Di dekat dermaga sewarna, perahu berlabuh otomatis saat kecepatannya masuk zona hijau. Riak yang lebih dekat mendorong lebih kuat, dan satu riak bisa menggerakkan dua perahu. Hemat riak untuk tiga bintang. Perahu memantul jika menabrak batu. Seret dari perahu ke air untuk riak kipas yang lembut.",
     "cup": "Teluk gema",
     "rules": "Riak dipantulkan tepi kiri dan kanan. Perahu biru lebih berat.",
     "intro": "Perhatikan riak samar yang memantul dari sisi teluk.",
@@ -660,6 +671,7 @@ BooplandI18n.register('ripple-pier', {
     "push": "Dorong"
   },
   "zh-TW": {
+    "fan": "從船拖到水面，發較輕的扇形波。",
     "threeStars": "用不超過 {n} 圈波紋讓小船靠岸。",
     "statusPrimary": "波紋",
     "statusSecondary": "靠岸",
@@ -702,7 +714,7 @@ BooplandI18n.register('ripple-pier', {
     "show": "提示",
     "againShot": "再來一次",
     "hint": "點船後方推船。按住看波紋，鬆手發波。",
-    "detail": "靠近同色碼頭時，速度條降到綠線內自動停靠。波紋越近推力越強，一圈能推兩船。最少波數挑戰三星，撞石頭會反彈。",
+    "detail": "靠近同色碼頭時，速度條降到綠線內自動停靠。波紋越近推力越強，一圈能推兩船。最少波數挑戰三星，撞石頭會反彈。 從船拖到水面，發較輕的扇形波。",
     "cup": "回聲灣",
     "rules": "側岸反射餘波。藍船更重。",
     "intro": "留意側岸反射的淺色波紋。",
@@ -720,6 +732,7 @@ BooplandI18n.register('ripple-pier', {
     "push": "推波"
   },
   "ru": {
+    "fan": "Тяните от лодки к воде, чтобы создать слабую веерную волну.",
     "threeStars": "Пришвартуйся, создав не больше {n} волн.",
     "statusPrimary": "Волны",
     "statusSecondary": "У причала",
@@ -762,7 +775,7 @@ BooplandI18n.register('ripple-pier', {
     "show": "Совет",
     "againShot": "Ещё раз",
     "hint": "Толкни кораблик волной сзади. Удерживай для просмотра, отпусти для волны.",
-    "detail": "У причала своего цвета кораблик остановится сам, когда скорость упадёт до зелёной зоны. Чем ближе волна, тем сильнее толчок. Одной волной можно толкнуть два кораблика. Для трёх звёзд экономь волны. От камней кораблики отскакивают.",
+    "detail": "У причала своего цвета кораблик остановится сам, когда скорость упадёт до зелёной зоны. Чем ближе волна, тем сильнее толчок. Одной волной можно толкнуть два кораблика. Для трёх звёзд экономь волны. От камней кораблики отскакивают. Тяните от лодки к воде, чтобы создать слабую веерную волну.",
     "cup": "Бухта эха",
     "rules": "Волны отражаются от боковых берегов. Синий кораблик тяжелее.",
     "intro": "Следи за бледными волнами, отражёнными от берегов.",
@@ -780,6 +793,7 @@ BooplandI18n.register('ripple-pier', {
     "push": "Толкнуть"
   },
   "it": {
+    "fan": "Trascina dalla barca all’acqua per un’onda a ventaglio più lieve.",
     "threeStars": "Attracca con al massimo {n} onde.",
     "statusPrimary": "Onde",
     "statusSecondary": "In porto",
@@ -822,7 +836,7 @@ BooplandI18n.register('ripple-pier', {
     "show": "Aiuto",
     "againShot": "Riprova",
     "hint": "Tocca dietro la barca per spingerla. Tieni premuto per l’anteprima e rilascia per creare l’onda.",
-    "detail": "Vicino al molo dello stesso colore la barca attracca da sola se la velocità scende nella zona verde. Un’onda vicina spinge di più e può muovere due barche. Usa poche onde per tre stelle. Le barche rimbalzano sulle rocce.",
+    "detail": "Vicino al molo dello stesso colore la barca attracca da sola se la velocità scende nella zona verde. Un’onda vicina spinge di più e può muovere due barche. Usa poche onde per tre stelle. Le barche rimbalzano sulle rocce. Trascina dalla barca all’acqua per un’onda a ventaglio più lieve.",
     "cup": "Baia dell’eco",
     "rules": "Le rive laterali riflettono le onde. La barca blu è più pesante.",
     "intro": "Guarda le onde chiare riflesse dalle rive laterali.",

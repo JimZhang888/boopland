@@ -1,5 +1,7 @@
 BooplandI18n.register('beetle-rider', {
   "zh-CN": {
+    "focusShot": "集火 ×2 · 再点坐骑恢复扫射",
+    "focusRule": "后方有多只时，从炮座拖向一只，集中两炮。F 切换。",
     "threeStars": "全程不用提示或撤销。",
     "guardGoal": "{n} 回合内完成，不用提示或撤销。",
     "statusPrimary": "波次",
@@ -79,6 +81,8 @@ BooplandI18n.register('beetle-rider', {
     "target": "目标回合"
   },
   "en": {
+    "focusShot": "Focus ×2 · tap the mount to spread fire",
+    "focusRule": "With several targets, drag from your mount to one for a double hit. F cycles.",
     "threeStars": "Finish without hints or undos.",
     "guardGoal": "Finish in at most {n} turns with no hints or undos.",
     "statusPrimary": "Wave",
@@ -158,6 +162,8 @@ BooplandI18n.register('beetle-rider', {
     "target": "Target turns"
   },
   "ja": {
+    "focusShot": "集中 ×2・乗り虫を再タップで拡散",
+    "focusRule": "複数の標的がいれば乗り虫から1匹へドラッグして2発集中。Fで切替。",
     "threeStars": "ヒントも「戻す」も使わずにクリア。",
     "guardGoal": "ヒントも「戻す」も使わず{n}手以内にクリア。",
     "statusPrimary": "ウェーブ",
@@ -237,6 +243,8 @@ BooplandI18n.register('beetle-rider', {
     "target": "目標手数"
   },
   "ko": {
+    "focusShot": "집중 ×2 · 탄 벌레를 누르면 분산",
+    "focusRule": "표적이 여럿이면 탄 벌레에서 한 마리로 끌어 두 발을 집중해요. F로 전환.",
     "threeStars": "힌트와 되돌리기 없이 완료하세요.",
     "guardGoal": "힌트와 되돌리기 없이 {n}턴 안에 완료하세요.",
     "statusPrimary": "웨이브",
@@ -316,6 +324,8 @@ BooplandI18n.register('beetle-rider', {
     "target": "목표 턴"
   },
   "fr": {
+    "focusShot": "Concentré ×2 · retouchez la monture pour balayer",
+    "focusRule": "Cibles multiples ? Glissez de la monture vers une cible pour tirer deux fois. F alterne.",
     "threeStars": "Termine sans indice ni retour en arrière.",
     "guardGoal": "Termine en {n} tours maximum sans indice ni retour en arrière.",
     "statusPrimary": "Vague",
@@ -395,6 +405,8 @@ BooplandI18n.register('beetle-rider', {
     "target": "Tours visés"
   },
   "de": {
+    "focusShot": "Fokus ×2 · für Streuung Reittier antippen",
+    "focusRule": "Bei mehreren Zielen vom Reittier zum Ziel ziehen für zwei Treffer. F wechselt.",
     "threeStars": "Schaffe es ohne Tipps und Zurücknehmen.",
     "guardGoal": "Höchstens {n} Züge, ohne Tipps und Zurücknehmen.",
     "statusPrimary": "Welle",
@@ -474,6 +486,8 @@ BooplandI18n.register('beetle-rider', {
     "target": "Zugziel"
   },
   "es": {
+    "focusShot": "Foco ×2 · toca la montura para dispersar",
+    "focusRule": "Con varios blancos, arrastra desde la montura a uno para darle dos veces. F cambia.",
     "threeStars": "Completa sin pistas ni deshacer jugadas.",
     "guardGoal": "Completa en {n} turnos o menos sin pistas ni deshacer jugadas.",
     "statusPrimary": "Oleada",
@@ -553,6 +567,8 @@ BooplandI18n.register('beetle-rider', {
     "target": "Turnos meta"
   },
   "pt-BR": {
+    "focusShot": "Foco ×2 · toque a montaria para espalhar",
+    "focusRule": "Com vários alvos, arraste da montaria até um para acertar duas vezes. F alterna.",
     "threeStars": "Conclua sem dicas e sem desfazer jogadas.",
     "guardGoal": "Conclua em até {n} turnos sem dicas nem desfazer jogadas.",
     "statusPrimary": "Onda",
@@ -632,6 +648,8 @@ BooplandI18n.register('beetle-rider', {
     "target": "Meta de turnos"
   },
   "vi": {
+    "focusShot": "Tập trung ×2 · chạm thú cưỡi để bắn quét",
+    "focusRule": "Nhiều mục tiêu thì kéo từ thú cưỡi tới một con để bắn hai lần. F để đổi.",
     "threeStars": "Hoàn thành mà không gợi ý hay hoàn tác.",
     "guardGoal": "Hoàn thành trong tối đa {n} lượt mà không gợi ý hay hoàn tác.",
     "statusPrimary": "Đợt",
@@ -711,6 +729,8 @@ BooplandI18n.register('beetle-rider', {
     "target": "Số lượt mục tiêu"
   },
   "tr": {
+    "focusShot": "Odak ×2 · yaylım için bineğe dokun",
+    "focusRule": "Çok hedef varsa binekten tek hedefe sürükle, iki kez vur. F ile değiştir.",
     "threeStars": "İpucu almadan ve hamle geri almadan bitir.",
     "guardGoal": "İpucu ve geri alma kullanmadan en fazla {n} turda bitir.",
     "statusPrimary": "Dalga",
@@ -790,6 +810,8 @@ BooplandI18n.register('beetle-rider', {
     "target": "Tur hedefi"
   },
   "id": {
+    "focusShot": "Fokus ×2 · ketuk tunggangan untuk menyebar",
+    "focusRule": "Bila banyak sasaran, tarik dari tunggangan ke satu sasaran untuk dua tembakan. F untuk ganti.",
     "threeStars": "Selesaikan tanpa petunjuk atau membatalkan langkah.",
     "guardGoal": "Selesaikan dalam maksimal {n} giliran tanpa petunjuk atau membatalkan langkah.",
     "statusPrimary": "Gelombang",
@@ -869,6 +891,8 @@ BooplandI18n.register('beetle-rider', {
     "target": "Target giliran"
   },
   "zh-TW": {
+    "focusShot": "集火 ×2 · 再點坐騎恢復掃射",
+    "focusRule": "後方有多隻時，從炮座拖向一隻，集中兩炮。F 切換。",
     "threeStars": "全程不用提示或復原。",
     "guardGoal": "{n} 回合內完成，不用提示或復原。",
     "statusPrimary": "波次",
@@ -948,6 +972,8 @@ BooplandI18n.register('beetle-rider', {
     "target": "目標回合"
   },
   "ru": {
+    "focusShot": "Фокус ×2 · нажмите на скакуна для залпа",
+    "focusRule": "Если целей несколько, ведите от скакуна к одной для двух попаданий. F меняет цель.",
     "threeStars": "Пройди без подсказок и отмены ходов.",
     "guardGoal": "Уложись в {n} ходов без подсказок и отмен.",
     "statusPrimary": "Волна",
@@ -1027,6 +1053,8 @@ BooplandI18n.register('beetle-rider', {
     "target": "Цель по ходам"
   },
   "it": {
+    "focusShot": "Fuoco ×2 · tocca la cavalcatura per la raffica",
+    "focusRule": "Con più bersagli trascina dalla cavalcatura a uno per due colpi. F per cambiare.",
     "threeStars": "Completa senza aiuti e senza annullare mosse.",
     "guardGoal": "Concludi in non più di {n} turni senza aiuti e senza annullare mosse.",
     "statusPrimary": "Ondata",

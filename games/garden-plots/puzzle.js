@@ -37,6 +37,27 @@ function gardenPuzzle(data, offset) {
     r.clue=labels.length===1?labels[0]:null;
     return {r:error?r:rows[a].find(o=>o.cells[0]===r.cells[0]&&o.cells.at(-1)===r.cells.at(-1)),error};
   }
+  // The new rectangle must keep its own sign. One other bed may slide
+  // straight out of the way if there is exactly one nearest legal position.
+  // Only local geometry matters: a poor move can still block the garden.
+  function plant(a,b,plots){
+    const move=check(a,b,plots);
+    if(move.error!=='overlap'||a===b)return move;
+    const fresh=check(a,b,[]);
+    if(fresh.error)return move;
+    const r=fresh.r,old=plots.find(p=>p.clue===r.clue);
+    if(!old||old===r)return move;
+    const hits=plots.filter(p=>p!==old&&p.cells.some(i=>r.cells.includes(i)));
+    if(!hits.length)return {r,old,msg:'reshape'};
+    if(hits.length!==1)return move;
+    const other=hits[0];
+    const taken=filled([...plots.filter(p=>p!==old&&p!==other),r]);
+    const dist=p=>Math.abs(p.x-other.x)+Math.abs(p.y-other.y);
+    const choices=rows[other.clue.p].filter(p=>p.w===other.w&&(p.x===other.x||p.y===other.y)
+      &&!p.cells.some(i=>taken.has(i))).sort((a,b)=>dist(a)-dist(b));
+    if(!choices.length||(choices[1]&&dist(choices[0])===dist(choices[1])))return move;
+    return {r,old,other,slide:choices[0],msg:'slide'};
+  }
   function narrow(used){
     let candidates;
     for(let i=0;i<rows.length;i++)if(!used.has(i)){
@@ -85,5 +106,5 @@ function gardenPuzzle(data, offset) {
     }
     return {r,spot:r.clue.p,reason:'try'};
   }
-  return {n,clues,rows,rect,check,solve,guide,filled,narrow};
+  return {n,clues,rows,rect,check,plant,solve,guide,filled,narrow};
 }

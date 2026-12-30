@@ -1,5 +1,9 @@
 BooplandI18n.register('gear-bid', {
   "zh-CN": {
+    "returnBid": "返回原报价",
+    "probe": "下方是两种成交后的领先值。点其中一格，试算对手的下一口价。",
+    "counterBid": "模拟对方开价",
+    "counterRule": "替对方开价，比较自己买卖后的分差。✓ 表示买家装得起。试算不成交。",
     "help": "玩法",
     "close": "关闭",
     "again": "重来",
@@ -80,6 +84,10 @@ BooplandI18n.register('gear-bid', {
     "fairHow": "双方现金相同，最优应对会打平。轮流定价，找出对方留下的机会。"
   },
   "en": {
+    "returnBid": "Back to my price",
+    "probe": "Tap either lead below to test the opponent’s next quote.",
+    "counterBid": "Test rival’s price",
+    "counterRule": "Set their price. Compare your lead if you buy or sell. ✓ means the buyer can build. No trade is made.",
     "help": "How to play",
     "close": "Close",
     "again": "Retry",
@@ -160,6 +168,10 @@ BooplandI18n.register('gear-bid', {
     "fairHow": "Equal cash. Perfect play draws. Alternate prices and watch for mistakes."
   },
   "ja": {
+    "returnBid": "元の値段に戻る",
+    "probe": "下の点差を押し、相手の次の値を試算。",
+    "counterBid": "相手の仮の値段",
+    "counterRule": "相手の価格を決めて売買後の差を比べる。✓は組立可能。試算のみ。",
     "help": "遊び方",
     "close": "閉じる",
     "again": "やり直す",
@@ -240,6 +252,10 @@ BooplandI18n.register('gear-bid', {
     "fairHow": "同じ所持金。最善なら引き分け。交互に値付け。"
   },
   "ko": {
+    "returnBid": "내 가격으로",
+    "probe": "아래 점수 차를 눌러 상대의 다음 가격을 시험해요.",
+    "counterBid": "상대 가격 시험",
+    "counterRule": "상대 가격을 정해 매매 후 격차를 비교해요. ✓는 조립 가능. 거래는 없어요.",
     "help": "게임 방법",
     "close": "닫기",
     "again": "다시",
@@ -320,6 +336,10 @@ BooplandI18n.register('gear-bid', {
     "fairHow": "현금은 같아요. 최선은 무승부예요. 교대로 가격을 정해요."
   },
   "fr": {
+    "returnBid": "Revoir mon prix",
+    "probe": "Touche un écart pour tester le prochain prix adverse.",
+    "counterBid": "Simuler le prix adverse",
+    "counterRule": "Fixe son prix. Compare tes écarts après achat ou vente. ✓ indique un montage possible. Simulation seule.",
     "help": "Règles",
     "close": "Fermer",
     "again": "Rejouer",
@@ -400,6 +420,10 @@ BooplandI18n.register('gear-bid', {
     "fairHow": "Même budget. Jeu parfait, match nul. Fixez les prix à tour de rôle."
   },
   "de": {
+    "returnBid": "Zurück zu meinem Preis",
+    "probe": "Tippe auf einen Vorsprung, um den nächsten Gegenpreis zu testen.",
+    "counterBid": "Gegenpreis testen",
+    "counterRule": "Setze ihren Preis und vergleiche den Vorsprung bei Kauf und Verkauf. ✓ heißt Montage möglich. Nur ein Test.",
     "help": "Anleitung",
     "close": "Schließen",
     "again": "Neustart",
@@ -480,6 +504,10 @@ BooplandI18n.register('gear-bid', {
     "fairHow": "Gleiches Geld. Bei perfektem Spiel remis. Abwechselnd bieten."
   },
   "es": {
+    "returnBid": "Volver a mi precio",
+    "probe": "Toca una ventaja abajo para probar el siguiente precio rival.",
+    "counterBid": "Probar precio rival",
+    "counterRule": "Fija su precio y compara tu ventaja al comprar o vender. ✓ permite montar. Solo una prueba.",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "again": "Reiniciar",
@@ -560,6 +588,10 @@ BooplandI18n.register('gear-bid', {
     "fairHow": "Mismo saldo. El juego perfecto empata. Alternad precios."
   },
   "pt-BR": {
+    "returnBid": "Voltar ao meu preço",
+    "probe": "Toque numa vantagem abaixo para testar o próximo preço rival.",
+    "counterBid": "Testar preço rival",
+    "counterRule": "Defina o preço rival e compare a vantagem ao comprar ou vender. ✓ indica montagem possível. Só um teste.",
     "help": "Como jogar",
     "close": "Fechar",
     "again": "Reiniciar",
@@ -640,6 +672,10 @@ BooplandI18n.register('gear-bid', {
     "fairHow": "Mesmo saldo. Jogo perfeito empata. Alternem preços."
   },
   "vi": {
+    "returnBid": "Về giá đã đặt",
+    "probe": "Chạm mức dẫn trước bên dưới để thử giá tiếp của đối thủ.",
+    "counterBid": "Thử giá đối thủ",
+    "counterRule": "Đặt giá đối thủ và so chênh lệch khi mua hoặc bán. ✓ là đủ tiền lắp. Không giao dịch.",
     "help": "Cách chơi",
     "close": "Đóng",
     "again": "Chơi lại",
@@ -720,6 +756,10 @@ BooplandI18n.register('gear-bid', {
     "fairHow": "Hai bên có tiền mặt bằng nhau. Nếu cả hai đi tối ưu sẽ hòa. Luân phiên ra giá và tìm cơ hội từ nước đi của đối thủ."
   },
   "tr": {
+    "returnBid": "Teklifime dön",
+    "probe": "Rakibin sonraki fiyatını denemek için alttaki farklardan birine dokun.",
+    "counterBid": "Rakip fiyatını dene",
+    "counterRule": "Rakibin fiyatını seç, alım ve satım farklarını karşılaştır. ✓ montaj mümkün. İşlem yapılmaz.",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "again": "Baştan",
@@ -800,6 +840,10 @@ BooplandI18n.register('gear-bid', {
     "fairHow": "Eşit nakitle başlayın. Kusursuz oyun beraberlikle biter. Sırayla fiyat koyun ve rakibin bıraktığı fırsatı yakalayın."
   },
   "id": {
+    "returnBid": "Kembali ke harga saya",
+    "probe": "Ketuk selisih di bawah untuk mencoba harga lawan berikutnya.",
+    "counterBid": "Coba harga lawan",
+    "counterRule": "Atur harga lawan, bandingkan selisih jika beli atau jual. ✓ artinya bisa merakit. Hanya simulasi.",
     "help": "Cara bermain",
     "close": "Tutup",
     "again": "Ulang",
@@ -880,6 +924,10 @@ BooplandI18n.register('gear-bid', {
     "fairHow": "Kedua pemain mulai dengan uang tunai yang sama. Permainan sempurna berakhir seri. Bergantian pasang harga dan cari peluang dari lawan."
   },
   "zh-TW": {
+    "returnBid": "返回原報價",
+    "probe": "下方是兩種成交後的領先值。點其中一格，試算對手的下一口價。",
+    "counterBid": "模擬對方開價",
+    "counterRule": "替對方開價，比較自己買賣後的分差。✓ 表示買家裝得起。試算不成交。",
     "help": "玩法",
     "close": "關閉",
     "again": "重來",
@@ -960,6 +1008,10 @@ BooplandI18n.register('gear-bid', {
     "fairHow": "雙方現金相同，最優應對會打平。輪流定價，找出對方留下的機會。"
   },
   "ru": {
+    "returnBid": "Назад к моей цене",
+    "probe": "Нажмите на разницу внизу, чтобы проверить следующую цену соперника.",
+    "counterBid": "Пробная цена соперника",
+    "counterRule": "Задайте цену соперника и сравните разницу при покупке и продаже. ✓ — хватит на сборку. Сделки не будет.",
     "help": "Как играть",
     "close": "Закрыть",
     "again": "Заново",
@@ -1040,6 +1092,10 @@ BooplandI18n.register('gear-bid', {
     "fairHow": "Начальные суммы равны. При идеальной игре будет ничья. Назначайте цены по очереди и пользуйтесь ошибками соперника."
   },
   "it": {
+    "returnBid": "Torna al mio prezzo",
+    "probe": "Tocca un vantaggio in basso per provare il prossimo prezzo rivale.",
+    "counterBid": "Prova il prezzo rivale",
+    "counterRule": "Imposta il prezzo rivale e confronta il vantaggio se compri o vendi. ✓ indica che puoi assemblare. Solo una prova.",
     "help": "Come si gioca",
     "close": "Chiudi",
     "again": "Riavvia",

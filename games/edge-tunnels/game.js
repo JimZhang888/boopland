@@ -1233,6 +1233,20 @@ const extraLevels = [
     par: 10,
   },
 ];
+const specials = [
+  {initial: [2,1],delays: [2,1,2],targets: [[2,3],[1,0],[0,1]],flat: true,slow: 1,meet: 0,echo: "",duet: true,par: 4},
+  {initial: [3,0],delays: [2,1,2,1],targets: [[2,3],[0,1],[3,0]],flat: true,slow: 1,meet: 0,echo: "",duet: true,par: 6},
+  {initial: [1,0],delays: [1,2,1,2],targets: [[3,3],[0,0],[1,1],[2,1]],flat: true,slow: 1,meet: 0,echo: "",duet: true,par: 8},
+  {initial: [3,1],delays: [2,1,1,2],targets: [[0,3],[1,0],[3,0],[2,1]],flat: true,slow: 1,meet: 0,echo: "",duet: true,par: 9},
+  {initial: [1,4],delays: [1,1,1,2,1],targets: [[0,3],[1,1],[4,0],[3,0],[2,0]],flat: true,slow: 0,meet: 0,echo: "1",duet: true,par: 7},
+  {initial: [3,4],delays: [2,2,2,1,2],targets: [[2,3],[3,1],[4,0],[0,1]],flat: true,slow: 0,meet: 2,echo: "1",duet: true,par: 10},
+  {initial: [1,3],delays: [1,1,2,1,2],targets: [[0,3],[4,1],[2,0],[1,0],[3,0]],flat: true,slow: 1,meet: 4,echo: "1",duet: true,par: 11},
+  {initial: [4,0],delays: [2,2,2,2,2],targets: [[4,3],[1,0],[2,0],[0,0],[3,0]],flat: true,slow: 1,meet: 1,echo: "1",duet: true,par: 13},
+  {initial: [3,4],delays: [2,1,1,2,1],targets: [[4,3],[3,1],[1,0],[0,3],[2,0]],flat: true,slow: 1,meet: 2,echo: "11",duet: true,par: 11},
+  {initial: [3,1],delays: [1,1,2,1,2],targets: [[2,3],[1,1],[3,0],[0,3],[4,1]],flat: true,slow: 1,meet: 5,echo: "11",duet: true,par: 12},
+  {initial: [1,2],delays: [2,1,2,1,2],targets: [[0,3],[2,1],[1,1],[3,3],[4,1]],flat: true,slow: 1,meet: 1,echo: "11",duet: true,par: 14},
+  {initial: [4,1],delays: [1,1,2,2,2],targets: [[1,3],[2,1],[0,0],[4,3]],flat: true,slow: 1,meet: 4,echo: "11",duet: true,par: 15},
+];
 const dirs = ['up', 'right', 'down', 'left'];
 function step(l, p, d) {
   let x = (p % l.w) + [0, 1, 0, -1][d],
@@ -1285,6 +1299,13 @@ function options(l, s) {
           if (rows[i] === row && (col === i || col === 2)) mask |= 1 << k;
         });
       }
+    }
+    // A violet tray opens only when both mice emerge on this beat.
+    // Simply sharing a floor while one mouse waits is not enough.
+    if (l.duet && s.clock[0] === 1 && s.clock[1] === 1 && rows[0] === rows[1]) {
+      l.targets.forEach(([row, col], k) => {
+        if (row === rows[0] && col === 3) mask |= 1 << k;
+      });
     }
     a[d] = { rows, clock, mask, echo: s.echo ? s.echo.slice(1) + (dy + 1) : '' };
   }
@@ -1612,11 +1633,18 @@ function paint(l, s) {
             129,
             y,
             29,
-            full ? '#dae4c6' : k === 0 ? '#fffef8' : k === 1 ? '#94becd' : '#ffdc85',
-            k === 1 ? '#548392' : Line,
+            full ? '#dae4c6' : k === 0 ? '#fffef8' : k === 1 ? '#94becd' : k === 3 ? '#d9b6df' : '#ffdc85',
+            k === 1 ? '#548392' : k === 3 ? '#764d84' : Line,
             1.9,
           ) + (full ? label(129, y, '✓', 26, M) : cheese(127, y, 0.84));
-        if (!full && k !== 2)
+        if (!full && k === 3) {
+          a += group(129, y + 17,
+            rect(-21, -6, 42, 18, '#815289', 8, '#633c6c', 1.4) +
+            loop(2, n => group(n ? 9 : -9, 3,
+              dot(-5, -5, 3.5, n ? B : W, K, 1.1) + dot(5, -5, 3.5, n ? B : W, K, 1.1) +
+              dot(0, 1, 6.5, n ? B : W, K, 1.1) + dot(-2, 1, 1) + dot(2, 1, 1))),
+            1, 0, 'data-duet');
+        } else if (!full && k !== 2)
           a += group(
             153,
             y + 12,
@@ -1658,6 +1686,7 @@ function controls(l) {
   return [cmd('raise'), ...(l.flat ? [cmd('level')] : []), cmd('lower')];
 }
 function message(l, s) {
+  if (l.duet && l.targets.some(([, col], i) => col === 3 && !(s.mask & (1 << i)))) return 'duetTip';
   return l.echo
     ? s.mask === (1 << l.targets.length) - 1
       ? 'meet'
@@ -1705,7 +1734,7 @@ function applyEdit(l, a, b) {
   if (a < l.delays.length) {
     const i = l.targets.findIndex(([p]) => p === a);
     if (i < 0) l.targets.push([a, 0]);
-    else if (l.targets[i][1] === 2) l.targets.splice(i, 1);
+    else if (l.targets[i][1] === (l.duet ? 3 : 2)) l.targets.splice(i, 1);
     else l.targets[i][1]++;
     return true;
   }
@@ -1776,7 +1805,7 @@ function applyRecipe(code) {
   const re = new RegExp('^' + catalogId + '-([AC])([0-9A-Z]{2})-([0-9A-Z]{0,128})$');
   const match = re.exec(code);
   if (!match || match[3].length % 2) return null;
-  const source = match[1] === 'A' ? extraLevels : levels;
+  const source = match[1] === 'A' ? [...extraLevels, ...specials] : levels;
   const l = source[parseInt(match[2], 36) - 1];
   if (!l) return null;
   const board = JSON.parse(JSON.stringify(l));
@@ -1795,7 +1824,7 @@ let tab = 0, workshop;
 function beginStudio() {
   workshop = window.BooplandPuzzleWorkshop({
     initial: newRecipe(),
-    templates: [levels, extraLevels].map((list, set) => list.map((_, i) => newRecipe(set, i))),
+    templates: [levels, [...extraLevels, ...specials]].map((list, set) => list.map((_, i) => newRecipe(set, i))),
     t: (key, values) => BooplandI18n.t(scope + '.' + key, values),
     applyRecipe, editorArt, tileCode, isPair,
     solvePath: l => solve(l, boot(l), 70000),
@@ -1812,20 +1841,49 @@ function beginStudio() {
   });
   show('studio');
 }
-function openShelf(which = mode) {
+// Special layouts use workshop codes, so they can be remixed and shared.
+// The shelf below is a view of those same drafts and replays, not a copy.
+const specialCode = i => newRecipe(1, extraLevels.length + i);
+const specialIndex = () => mode === 2 ? specials.findIndex((_, i) => specialCode(i) === library[index]?.code) : -1;
+function specialShelf() {
+  const view = { levels: specials, drafts: {}, records: {} };
+  specials.forEach((_, i) => {
+    const key = library.findIndex(entry => entry.code === specialCode(i));
+    if (key < 0) return;
+    for (const field of ['drafts', 'records']) {
+      if (shelves[2][field][key]) view[field][i] = shelves[2][field][key];
+    }
+  });
+  return view;
+}
+function playSpecial(i) {
+  const code = specialCode(i), level = specials[i];
+  let key = library.findIndex(entry => entry.code === code);
+  if (key < 0) {
+    key = library.length;
+    library.push({ code, par: level.par });
+    shelves[2].levels.push(level);
+  }
+  enter(2, key);
+}
+function hasNext() {
+  const i = specialIndex();
+  return i >= 0 ? i + 1 < specials.length : index + 1 < pack.length;
+}
+function openShelf(which = specialIndex() >= 0 ? 3 : mode) {
   tab = which;
   show('map');
 }
 function drawShelf(detail) {
-  const shelf = shelves[tab],
+  const shelf = tab === 3 ? specialShelf() : shelves[tab],
     all = shelf.levels;
   const count = Object.keys(shelf.records).length,
     total = Object.values(shelf.records).reduce((n, r) => n + r.stars, 0);
-  const tabs = ['classic', 'advanced', 'studio']
+  const tabs = ['classic', 'advanced', 'studio', 'special']
     .map((k, i) => `<button data-tab="${i}" aria-pressed="${tab === i}">${t(k)}</button>`)
     .join('');
   const info =
-    tab === 1
+    tab === 3 ? `<p class="tipLine">${t('specialRule')}</p>` : tab === 1
       ? `<p class="tipLine"><b>${t('chapter')}</b> · ${t('challenge')}</p>`
       : tab === 2
         ? `<p class="tipLine">${t('share')}</p>`
@@ -1833,7 +1891,7 @@ function drawShelf(detail) {
   const pages = all
     .map(
       (l, i) =>
-        `<button data-i="${i}" aria-current="${mode === tab && index === i}">${i + 1}<small>${shelf.drafts[i] ? (shelf.drafts[i].used && !shelf.drafts[i].moves.length ? '✧' : '↻ ' + shelf.drafts[i].moves.length) : shelf.records[i] ? rating(shelf.records[i].stars) : '·'}</small></button>`,
+        `<button data-i="${i}" aria-current="${tab === 3 ? specialIndex() === i : mode === tab && index === i}">${i + 1}<small>${shelf.drafts[i] ? (shelf.drafts[i].used && !shelf.drafts[i].moves.length ? '✧' : '↻ ' + shelf.drafts[i].moves.length) : shelf.records[i] ? rating(shelf.records[i].stars) : '·'}</small></button>`,
     )
     .join('');
   const tally = `<div class="tally">✓ <b>${count} / ${all.length}</b><i>★</i> <b>${total} / ${all.length * 3}</b></div>`;
@@ -2001,7 +2059,8 @@ function warn(k) {
 }
 function draw(k) {
   valid = done(L, S) ? {} : options(L, S);
-  el('page').textContent = (mode === 1 ? '◆ ' : mode === 2 ? '✎ ' : '') + (index + 1) + ' / ' + pack.length;
+  const special = specialIndex();
+  el('page').textContent = special >= 0 ? '✦ ' + (special + 1) + ' / ' + specials.length : (mode === 1 ? '◆ ' : mode === 2 ? '✎ ' : '') + (index + 1) + ' / ' + pack.length;
   el('packs').textContent = t(mode === 2 ? 'studio' : mode ? 'chapter' : 'advanced');
   el('packs').classList.toggle('active', mode !== 0);
   el('moves').textContent = moves.length;
@@ -2085,7 +2144,7 @@ function draw(k) {
   el('undo').className = cue === 'undo' ? 'cue' : '';
   el('hint').disabled = finished;
   el('actions').innerHTML = finished
-    ? `<button id="continue" class="lead">${index + 1 < pack.length ? t('next') : t('map')} →</button>`
+    ? `<button id="continue" class="lead">${hasNext() ? t('next') : t('map')} →</button>`
     : controls(L, S)
         .map(
           ({ a, icon, lead, caption }) =>
@@ -2133,7 +2192,7 @@ function show(kind) {
     };
     drawFrame();
   } else if (kind === 'help') {
-    detail.innerHTML =
+    detail.innerHTML = (L.duet ? `<p class="tipLine">${t('specialRule')}</p>` : '') +
       (mode && hasVariant(L)
         ? `<h3>${t('chapter')}</h3><p class="tipLine">${t(L.echo?.length === 2 ? 'echo2' : 'challenge')} ${t('extra')}</p>`
         : '') +
@@ -2145,7 +2204,7 @@ function show(kind) {
         .join('') +
       `<p class="muted">${t('rule')}</p>`;
   } else {
-    detail.innerHTML = `<div class="reward">${rating(stars())}</div><div class="tally">${t('moves')} <b>${moves.length}</b> <i>★</i> ${L.par} · ${t('best')} <b>${records[index]?.best || moves.length}</b></div><div class="muted">${t('rule')}</div><button id="review" ${records[index]?.route ? '' : 'disabled'}>▷ ${t('record')}</button><div class="tools"><button id="replay">${t('again')}</button><button id="advance" class="primary">${index + 1 < pack.length ? t('next') : t('map')} →</button></div>`;
+    detail.innerHTML = `<div class="reward">${rating(stars())}</div><div class="tally">${t('moves')} <b>${moves.length}</b> <i>★</i> ${L.par} · ${t('best')} <b>${records[index]?.best || moves.length}</b></div><div class="muted">${t('rule')}</div><button id="review" ${records[index]?.route ? '' : 'disabled'}>▷ ${t('record')}</button><div class="tools"><button id="replay">${t('again')}</button><button id="advance" class="primary">${hasNext() ? t('next') : t('map')} →</button></div>`;
   }
   if (note) detail.insertAdjacentHTML('beforeend', `<p class="muted">${note}</p>`);
   if (!dialog.open) dialog.showModal();
@@ -2154,7 +2213,10 @@ function show(kind) {
     detail.querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest' });
 }
 function next() {
-  index + 1 < pack.length ? go(index + 1, 'map') : openShelf();
+  if (!hasNext()) return openShelf();
+  const i = specialIndex();
+  if (i >= 0) playSpecial(i + 1);
+  else go(index + 1, 'map');
 }
 el('close').onclick = () => dialog.close();
 el('help').onclick = () => show('help');
@@ -2186,6 +2248,7 @@ el('detail').onclick = e => {
   } else if (b.id === 'replay') go(index);
   else if (b.dataset.i !== undefined) {
     const v = Number(b.dataset.i);
+    if (tab === 3) return playSpecial(v);
     if (index === v && mode === tab) dialog.close();
     else enter(tab, v);
   }

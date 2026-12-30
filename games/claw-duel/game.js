@@ -1803,6 +1803,41 @@ function clash(w, k, hp) {
   }
   return { hp, foe, beats, win: hp > 0 && foe === 0 };
 }
+// Each training row admits just one pick and order that survives both
+// enemy orders. Resolve both lines with the same simultaneous hit rules.
+const feints = [
+  [[4, 0, 1, 3], 2, 1, 4],
+  [[1, 3, 4, 2], 4, 1, 3],
+  [[-2, 3, 5, 4], 1, 2, 5],
+  [["R", 4, -2, 5], 2, 2, 2],
+  [[5, 4, "R", -1], 3, 1, 4],
+  [[0, "R", 5, 4], 4, 1, 3],
+  [[-1, 2, "R", 5], 2, 2, 3],
+  [[3, "R", 1, 2], 1, 2, 3],
+  [[4, "R", 0, 5], 2, 1, 5],
+  [[-1, "R", 5, 3], 2, 1, 3],
+  [[4, 2, 1, 5], 4, 2, 5],
+  [[5, 1, 0, 3], 3, 2, 4],
+  [[5, "R", 0, 4], 2, 1, 2],
+  [[4, 5, 1, "R"], 4, 1, 4],
+  [[-2, 5, "R", 4], 1, 2, 3],
+  [[5, 3, 1, 2], 2, 2, 4],
+  [["R", -2, 1, 5], 1, 1, 2],
+  [[5, -3, "R", 4], 2, 1, 2],
+  [[-3, 5, "R", 3], 3, 2, 2],
+  [[2, "R", 1, 3], 1, 2, 2],
+  [[4, 5, "R", -3], 4, 1, 2],
+  [[4, 0, "R", 5], 1, 1, 4],
+  [[3, 1, 5, "R"], 2, 2, 3],
+  [[4, 2, 0, 3], 3, 2, 4],
+];
+function doubleDuel(w, pick, reverse) {
+  const [mine, other] = split(w, pick);
+  if (reverse) mine.reverse();
+  return [other, [...other].reverse()].map(theirs =>
+    clash([[...mine, ...theirs], w[1], 1], 0, w[3]),
+  );
+}
 // Exchange one aligned pair before grasping, once in the whole fight.
 function swapRow(l, row, col) {
   const waves = l.waves.map(([cards, ...rest]) => [[...cards], ...rest]);
@@ -2350,6 +2385,8 @@ function layout(l, s, flight = false) {
   if (!flight && l.waves.length === 1) {
     const y = 325 + extension * 0.89;
     base += label(210, y, t(w[2] === 2 ? 'gapTitle' : 'pairTitle'), 20, M);
+    if (!trial) taps += tap('feint', 360, y, 88, 53, t('feint'),
+      rect(-37, -20, 74, 40, I, 14, M) + label(0, 0, '⇄ ?', 21, M));
   }
   base += line('M197 42H222M207 34L198 42 207 50M213 34L222 42 213 50', K, 2.5);
   const head =
@@ -2361,6 +2398,44 @@ function layout(l, s, flight = false) {
 const render = (l, s) => (l.trade ? tradeScene(l, s) : layout(l, s));
 function beats(r) {
   return r.beats.map(([a, b], i) => (i ? '②' : '①') + ' ' + a + ' ∶ ' + b).join('  ');
+}
+let drill = { row: 0, pick: -1, reverse: false, played: false };
+function feintView() {
+  const { row, pick, reverse, played } = drill;
+  const w = feints[row];
+  const output = played ? doubleDuel(w, pick, reverse) : null;
+  const victory = output?.every(result => result.win);
+  const chosen = [pick, pick + w[2]];
+  const art = loop(4, i =>
+    card(w[0][i], 59 + i * 70, 68, 0.86, pick < 0 ? null : chosen.includes(i)) +
+    label(59 + i * 70, 117, i + 1, 18));
+  const order = reverse ? '② → ①' : '① → ②';
+  const mine = pick < 0 ? [] : split(w, pick)[0];
+  if (reverse) mine.reverse();
+  const result = output ? output.map((r, i) =>
+    '<p>' + (i ? '② → ①' : '① → ②') + '　' + beats(r) + (r.win ? ' ✓' : ' ×') + '</p>').join('') : '';
+  return (
+    '<strong>' + (row + 1) + ' / ' + feints.length + ' · ' + t(w[2] === 2 ? 'gapTitle' : 'pairTitle') + '</strong>' +
+    '<p>' + t('feintRules') + '</p>' +
+    '<div>' + mini(328, 132, art + hpBadge(58, 14, w[3], 0.9) + hpBadge(270, 14, w[1], 0.9)) + '</div>' +
+    '<div class="fold">' + loop(4 - w[2], k => '<button data-do="feint' + k + '" aria-pressed="' +
+      (k === pick) + '">' + pair(k, w) + '</button>') + '</div>' +
+    '<div class="tools">' + control('feintFlip', order + ' ⇄', false, pick < 0) +
+    control(victory ? 'feintNext' : 'feintGo', t(victory ? 'next' : 'grab'), true, pick < 0) + '</div>' +
+    '<div role="status"><p>' + mine.map(cardName).join(' → ') + '</p>' + result + '</div>'
+  );
+}
+function practice(a) {
+  if (trial || motion || !a.startsWith('feint')) return false;
+  if (a === 'feintNext') drill = { row: (drill.row + 1) % feints.length, pick: -1, reverse: false, played: false };
+  else if (a === 'feintGo') drill.played = drill.pick >= 0;
+  else if (a !== 'feint') {
+    drill.played = false;
+    if (a === 'feintFlip') drill.reverse = !drill.reverse;
+    else drill.pick = Number(a.at(-1));
+  }
+  openPanel('feint', true);
+  return true;
 }
 function guide(l) {
   const parts = [
@@ -2989,7 +3064,9 @@ function openPanel(which, refresh = false) {
     el('headline').textContent = t('night');
   }
   el('detail').innerHTML =
-    (which === 'night'
+    (which === 'feint'
+      ? feintView()
+      : which === 'night'
       ? runDetails()
       : which === 'map'
         ? mapView()
@@ -2999,6 +3076,7 @@ function openPanel(which, refresh = false) {
             ? bookIntro()
             : which === 'help'
               ? (code === -2 ? extraGuide(l) : '') +
+                (trial ? '' : control('feint', '⇄ ' + t('feint'))) +
                 guide(l, state) +
                 '<p class="muted">' +
                 t(trial ? 'hardRule' : 'stars') +
@@ -3010,7 +3088,7 @@ function openPanel(which, refresh = false) {
 }
 function act(a) {
   if (!a) return;
-  if (runAction(a)) return;
+  if (practice(a) || runAction(a)) return;
   if (a === 'undo' || a === 'redo') return seek(a === 'undo' ? -1 : 1);
   if (a === 'reset') return enter(code, index, true);
   if (a === 'skip') return finish();

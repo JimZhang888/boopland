@@ -1,5 +1,7 @@
 BooplandI18n.register('paperStack', {
   "zh-CN": {
+    "pivot": "换轴",
+    "pivotHelp": "换轴（T）花 1 卷胶带，让本层沿另一条边滑动，节奏不变。每层限一次，可把金票的切口留在长边。",
     "pageTitle": "叠叠高 · Boopland",
     "name": "叠叠高",
     "rule1": "看准时机，点击落下方块。",
@@ -69,6 +71,8 @@ BooplandI18n.register('paperStack', {
     "tools": "每次用 1 卷。补边（R）给塔顶两边各加 36，上限 160。半速（S）让本层慢一半，放宽完美判定。限层结束时检查所有目标，短边取整。"
   },
   "en": {
+    "pivot": "Pivot",
+    "pivotHelp": "Pivot (T) spends one roll to slide along the other edge without losing the beat. Once per layer. Cut the longer edge for a ticket.",
     "pageTitle": "Paper Stack · Boopland",
     "name": "Paper Stack",
     "rule1": "Time your tap to place the moving block.",
@@ -138,6 +142,8 @@ BooplandI18n.register('paperStack', {
     "tools": "One roll per use. Patch (R) adds 36 to each side of the top, up to 160. Slow (S) halves speed and widens the perfect zone for one floor. Meet all goals at the final floor. Side lengths round down."
   },
   "ja": {
+    "pivot": "軸変更",
+    "pivotHelp": "軸変更（T）は各段1回、テープ1本でリズムを保ったまま別の辺に沿って移動。長い辺を切って券を狙おう。",
     "pageTitle": "つみつみタワー · Boopland",
     "name": "つみつみタワー",
     "rule1": "タイミングを合わせて、タップでブロックを置こう。",
@@ -207,6 +213,8 @@ BooplandI18n.register('paperStack', {
     "tools": "テープ1個で補修（R）は両辺を36ずつ、最大160まで回復。半速（S）は今の段の速さを半分にして判定を広げます。最終段で全目標を達成しましょう。辺の長さは小数点以下切り捨てです。"
   },
   "ko": {
+    "pivot": "축 전환",
+    "pivotHelp": "축 전환(T)은 층마다 한 번, 테이프 한 롤로 박자를 유지하며 다른 축으로 바꿔요. 긴 쪽을 잘라 표를 노려요.",
     "pageTitle": "차곡차곡 탑 · Boopland",
     "name": "차곡차곡 탑",
     "rule1": "타이밍에 맞춰 눌러 블록을 놓아요.",
@@ -276,6 +284,8 @@ BooplandI18n.register('paperStack', {
     "tools": "한 번에 1개를 써요. 보강(R)은 두 변을 36씩 최대 160까지 늘려요. 반속(S)은 이번 층의 속도를 절반으로 줄이고 판정 범위를 넓혀요. 마지막 층에서 모든 목표를 달성하세요. 길이는 소수점 아래를 버려요."
   },
   "fr": {
+    "pivot": "Pivoter",
+    "pivotHelp": "Pivoter (T) coûte un rouleau et change d’axe sans changer le rythme. Une fois par étage. Rognez le grand côté pour un ticket.",
     "pageTitle": "Tour de papier · Boopland",
     "name": "Tour de papier",
     "rule1": "Touchez au bon moment pour poser le bloc.",
@@ -345,6 +355,8 @@ BooplandI18n.register('paperStack', {
     "tools": "Un rouleau par action. Élargir (R) ajoute 36 à chaque côté, jusqu’à 160. Ralentir (S) divise la vitesse par deux et élargit la cible pour cet étage. Tous les objectifs sont vérifiés au dernier étage. Les longueurs sont arrondies vers le bas."
   },
   "de": {
+    "pivot": "Drehen",
+    "pivotHelp": "Drehen (T) wechselt die Achse im Takt. Einmal pro Etage für eine Rolle. Schneide für das Ticket an der langen Seite.",
     "pageTitle": "Papierturm · Boopland",
     "name": "Papierturm",
     "rule1": "Tippe im richtigen Moment, um den Block abzulegen.",
@@ -414,6 +426,8 @@ BooplandI18n.register('paperStack', {
     "tools": "Eine Rolle je Einsatz. Breiter (R) verlängert beide Seiten um 36 auf maximal 160. Zeitlupe (S) halbiert das Tempo und erweitert die perfekte Zone für diese Etage. Alle Ziele zählen am Ende. Seitenlängen werden abgerundet."
   },
   "es": {
+    "pivot": "Girar",
+    "pivotHelp": "Gira (T) con un rollo para cambiar de eje sin perder el ritmo. Una vez por piso. Recorta el lado largo para ganar el boleto.",
     "pageTitle": "Torre de papel · Boopland",
     "name": "Torre de papel",
     "rule1": "Toca en el momento justo para colocar el bloque.",
@@ -483,6 +497,8 @@ BooplandI18n.register('paperStack', {
     "tools": "Cada uso cuesta un rollo. Ampliar (R) suma 36 a cada lado, hasta 160. Frenar (S) reduce la velocidad a la mitad y amplía la zona perfecta en este piso. Cumple todas las metas al terminar. Las medidas se redondean hacia abajo."
   },
   "pt-BR": {
+    "pivot": "Girar",
+    "pivotHelp": "Gire (T) com um rolo para mudar de eixo sem perder o ritmo. Uma vez por andar. Corte o lado maior para ganhar um bilhete.",
     "pageTitle": "Torre de papel · Boopland",
     "name": "Torre de papel",
     "rule1": "Toque na hora certa para colocar o bloco.",
@@ -552,6 +568,8 @@ BooplandI18n.register('paperStack', {
     "tools": "Cada uso custa um rolo. Ampliar (R) soma 36 a cada lado, até 160. Frear (S) reduz a velocidade pela metade e amplia a zona perfeita neste andar. Cumpra todas as metas no fim. As medidas são arredondadas para baixo."
   },
   "vi": {
+    "pivot": "Đổi trục",
+    "pivotHelp": "Đổi trục (T) tốn một cuộn, giữ nguyên nhịp. Mỗi tầng một lần. Cắt cạnh dài để lấy vé.",
     "pageTitle": "Xếp chồng · Boopland",
     "name": "Xếp chồng",
     "rule1": "Canh đúng lúc rồi chạm để thả khối.",
@@ -621,6 +639,8 @@ BooplandI18n.register('paperStack', {
     "tools": "Mỗi lần dùng tốn 1 cuộn. Vá cạnh (R) tăng chiều dài và chiều rộng thêm 36, tối đa 160. Chậm ½ (S) giảm một nửa tốc độ và mở rộng vùng hoàn hảo trong tầng này. Đủ số tầng mới xét mục tiêu. Cạnh ngắn được làm tròn xuống."
   },
   "tr": {
+    "pivot": "Döndür",
+    "pivotHelp": "Her katta bir kez, bir ruloyla ritmi bozmadan ekseni değiştir (T). Bilet için uzun kenarı kes.",
     "pageTitle": "Üst üste · Boopland",
     "name": "Üst üste",
     "rule1": "Hareket eden bloğu doğru anda dokunarak bırak.",
@@ -690,6 +710,8 @@ BooplandI18n.register('paperStack', {
     "tools": "Her kullanım 1 rulo harcar. Onar (R) tepenin enini ve boyunu 36 artırır, üst sınır 160. Yarı hız (S) bu katta hızı yarıya indirir ve kusursuz alanı genişletir. Son katta tüm hedefler kontrol edilir. Kısa kenar aşağı yuvarlanır."
   },
   "id": {
+    "pivot": "Putar",
+    "pivotHelp": "Putar (T) memakai satu gulung untuk berganti sumbu tanpa mengubah irama. Sekali per lantai. Potong sisi panjang untuk tiket.",
     "pageTitle": "Tumpuk Tinggi · Boopland",
     "name": "Tumpuk Tinggi",
     "rule1": "Ketuk pada saat yang tepat untuk menjatuhkan blok.",
@@ -759,6 +781,8 @@ BooplandI18n.register('paperStack', {
     "tools": "Tiap alat memakai 1 gulung. Tambal (R) menambah panjang dan lebar masing-masing 36, hingga 160. Laju ½ (S) memangkas laju menjadi separuh dan melebarkan zona sempurna di lantai ini. Semua target diperiksa di lantai terakhir. Panjang sisi pendek dibulatkan ke bawah."
   },
   "zh-TW": {
+    "pivot": "換軸",
+    "pivotHelp": "換軸（T）花 1 捲膠帶，讓本層沿另一條邊滑動，節奏不變。每層限一次，可把金票的切口留在長邊。",
     "pageTitle": "疊疊高 · Boopland",
     "name": "疊疊高",
     "rule1": "看準時機，點選落下方塊。",
@@ -828,6 +852,8 @@ BooplandI18n.register('paperStack', {
     "tools": "每次用 1 卷。補邊（R）給塔頂兩邊各加 36，上限 160。半速（S）讓本層慢一半，放寬完美判定。限層結束時檢查所有目標，短邊取整。"
   },
   "ru": {
+    "pivot": "Смена",
+    "pivotHelp": "Раз за этаж можно за один рулон сменить ось (T), сохранив ритм. За билетом срезайте длинную сторону.",
     "pageTitle": "Башня из блоков · Boopland",
     "name": "Башня из блоков",
     "rule1": "Нажми в нужный момент, чтобы опустить блок.",
@@ -897,6 +923,8 @@ BooplandI18n.register('paperStack', {
     "tools": "Каждое действие тратит 1 рулон. Ремонт (R) увеличивает длину и ширину на 36, но не выше 160. Темп ½ (S) вдвое замедляет блок и расширяет зону идеального попадания на этом этаже. Все цели проверяются на последнем этаже. Длина меньшей стороны округляется вниз."
   },
   "it": {
+    "pivot": "Ruota",
+    "pivotHelp": "Ruota (T) cambia asse senza perdere il ritmo. Una volta per piano, al costo di un rotolo. Taglia il lato lungo per un biglietto.",
     "pageTitle": "Pila di blocchi · Boopland",
     "name": "Pila di blocchi",
     "rule1": "Tocca al momento giusto per posare il blocco.",

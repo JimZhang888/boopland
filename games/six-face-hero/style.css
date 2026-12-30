@@ -234,3 +234,8 @@ html:not(:lang(zh),:lang(ja),:lang(ko)) :is(h1,h2,h3,.turn){font-family:Georgia,
 @media(max-width:400px){
   .tabs button{flex:1 1 min-content;min-width:44px;overflow-wrap:break-word}
 }
+
+.tray .controls{gap:6px}
+.tray .controls button{padding:2px 4px;overflow-wrap:anywhere;line-height:1.12}
+.tray .controls .turnover{flex:.78;background:#e8ebde;color:#425943;border-color:#8e9c75}
+[data-do^="turnover:"] small{display:block}

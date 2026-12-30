@@ -170,7 +170,11 @@
   }
 
   function press(action,token) {
-    if (dialog || table.phase==='over' || (run.source ? action!==2 : action===2 && table.phase!=='ready')) return;
+    if (dialog || table.phase==='over' || (run.source && action!==2)) return;
+    if (!run.source && action===2 && table.phase!=='ready') {
+      if (table.canNudge) { run.input(7); render(); requestFrame(); }
+      return;
+    }
     const group=held[action];
     if (group.has(token)) return;
     group.add(token);
@@ -193,7 +197,7 @@
     el.addEventListener('pointerdown',e=>{
       if (e.button!==0 || dialog || table.phase==='over') return;
       const i=actionAt(e);
-      if (i<0 || (!run.source && i===2 && table.phase!=='ready')) return;
+      if (i<0 || (!run.source && i===2 && table.phase!=='ready' && !table.canNudge)) return;
       e.preventDefault();
       el.setPointerCapture(e.pointerId);
       owners.set(e.pointerId,i);
@@ -286,7 +290,7 @@
     };
     main.onclick=closeSheet;
     if (dialog==='help') {
-      text.textContent=tr('rules')+'\n\n'+tr('detail')+'\n\n'+tip(m);
+      text.textContent=tr('nudgeHelp')+'\n\n'+tr('rules')+'\n\n'+tr('detail')+'\n\n'+tip(m);
     } else if (menu) {
       PinballModes.forEach((mode,i)=>{
         if (i===3) row('h3','',list,tr('train'));
@@ -416,7 +420,7 @@
         label=document.createElementNS(svgNS,'text');
         label.setAttribute('x',event.x);label.setAttribute('text-anchor','middle');
         label.setAttribute('class','gain '+event.kind);
-        label.textContent=event.kind==='rescue'?'↺':(event.kind==='bank'?'★ ':'')+'+'+event.gain;
+        label.textContent=event.kind==='nudge'?['↖','↑','↗'][1+event.side]:event.kind==='rescue'?'↺':(event.kind==='bank'?'★ ':'')+'+'+event.gain;
         $('effects').appendChild(label);effects.set(event,label);
       }
       const age=(table.time-event.time)/.64;
@@ -520,12 +524,14 @@
     setText($('stamps'),stamps(m,earned()));
     attr($('mission'),'aria-label',tr('goals')+' · '+mission);
     const label=replay?tr('speed')+' ×'+speed:ready || over?(drill?tr('feed'):tr('launch')):
+      table.canNudge?tr('nudge')+' '+(table.held[0]===table.held[1]?'↑':table.held[0]?'↖':'↗'):
       drill?(cue?tr('now'):tr('wait')):combo>=3?tr('cash')+' +'+50*combo*(double?2:1):m.gates && !table.gatesOpen?tr('closed'):tr('shift');
     setText($('spring-label'),label);
     attr($('spring'),'aria-label',label);
+    attr($('spring'),'title',!replay && table.canNudge?tr('nudgeHelp'):label);
     $('spring').classList.toggle('ready-shot',!!(aiming && level || combo>=3 || cue));
     controls.forEach((el,i)=>{
-      const disabled=!!dialog || over || (replay?i!==2:i===2&&!ready);
+      const disabled=!!dialog || over || (replay?i!==2:i===2&&!ready&&!table.canNudge);
       if (el.disabled!==disabled) el.disabled=disabled;
       if (replay && i<2) el.classList.toggle('active',table.held[i] || table.stroke[i]>0);
       else if (force && !held[i].size) el.classList.remove('active');

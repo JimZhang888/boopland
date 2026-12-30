@@ -52,6 +52,7 @@ class Battle {
     if(s.gold<amount)return false;
     t.cost+=amount;s.gold-=amount;
     t.level++;t.branch||=choice;
+    if(t.priority==='crowd'&&t.type===2&&t.branch===2)t.priority='weak';
     if(t.type===1){t.guard=stats(t).guard;t.rest=0;}
     this.emit('build',t);return true;
   }
@@ -175,18 +176,40 @@ class Battle {
       this.emit('loss',e,{value:e.loss});
     }
   }
-  attack(t){
-    if(t.cd>0)return;
+  priorities(t){
+    return ['smart','front',t.type===0?'air':t.type===2&&t.branch===2?'weak':'crowd'];
+  }
+  retarget(i){
+    const t=this.s.towers[i];
+    if(!t||t.type===1||!['ready','active'].includes(this.s.phase))return false;
+    const modes=this.priorities(t);
+    t.priority=modes[(modes.indexOf(t.priority||'smart')+1)%modes.length];
+    return true;
+  }
+  target(t){
     const s=this.s,a=stats(t),bow=t.type===0,blade=t.type===2,pierce=bow&&t.branch===2;
     const reach=a.range*(bow&&s.fog>0&&!pierce?.66:1);
-    let pick=null,rank=-Infinity;
+    let pick=null,rank=-Infinity,priority=-Infinity;
     for(const e of s.enemies){
       if(e.hp<=0||dist(t,e)>reach||blade&&e.key==='w')continue;
-      const score=e.d-this.map.paths[e.lane].length+
-        (bow&&e.key==='s'?1800:0)+(bow&&e.bound?600:0);
-      if(score>rank){rank=score;pick=e;}
+      let proximity=e.d-this.map.paths[e.lane].length,tier=0;
+      if(t.priority==='air'&&bow){
+        tier=Number(e.key==='w');
+      }else if(t.priority==='crowd'&&a.area){
+        for(const other of s.enemies)if(other.hp>0&&(!blade||other.key!=='w')&&dist(other,e)<=a.area)tier++;
+      }else if(t.priority==='weak'&&blade)tier=-e.hp;
+      else if(t.priority!=='front')proximity+=(bow&&e.key==='s'?1800:0)+(bow&&e.bound?600:0);
+      if(tier>priority||(tier===priority&&proximity>rank)){
+        priority=tier;rank=proximity;pick=e;
+      }
     }
+    return pick;
+  }
+  attack(t){
+    if(t.cd>0)return;
+    const pick=this.target(t);
     if(!pick)return;
+    const s=this.s,a=stats(t),bow=t.type===0,blade=t.type===2,pierce=bow&&t.branch===2;
     t.cd=a.delay;t.facing=pick.x<t.x?-1:1;
     const to={x:pick.x,y:pick.y};
     if(bow){

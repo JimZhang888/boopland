@@ -72,3 +72,11 @@ window.SandwichRemix = [
   [51,'BTHTOCLUCB'], [52,'BOEOLTCUHB'], [55,'BHTHCETULB'], [56,'BUOHOECULUB'],
   [57,'BTUOTCTUELB'], [58,'BEUHEUCUTOB'], [59,'BHULHCOELOB'], [60,'BOLOCEUOETB']
 ];
+
+// Source counter, bottom-up order, slide cell. These recipes require
+// a stack of at least two layers to leave the marked cell right side up.
+window.SandwichSlide = [
+  [5,'BECTB',0], [11,'BLCELB',1], [12,'BTLCCB',5], [15,'BLEHLTB',7],
+  [19,'BLTLECB',3], [22,'BLTEHEB',3], [24,'BTCTEHLB',0], [30,'BHTUHCLB',1],
+  [35,'BULTHUTEB',3], [38,'BEHTEULB',2], [49,'BCHLLUOTB',2], [53,'BHCCETLCOB',0]
+];

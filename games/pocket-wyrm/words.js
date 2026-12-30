@@ -1,5 +1,9 @@
 BooplandI18n.register("pocket-wyrm", {
   "zh-CN": {
+    "challenge": "头尾对调",
+    "trialHow": "苹果让龙身长一格。吃紫果则不长，头和尾互换，朝向不变。紫色双箭头标着尾巴。蓝口袋仍然相通，挪行李前先看看下一口从哪里吃。",
+    "tailMeal": "吃紫果，龙头会换到紫色双箭头处。",
+    "flipMeal": "这口换头尾，朝向不变。",
     "how": "每回合只能转头或挪一件。小龙沿箭头吞掉最近的东西，能跨过空格。吃苹果向前长一格，紫果只吃不长。不能吃行李、身体或皇冠。所有水果吃完就赢。",
     "help": "玩法",
     "close": "关闭",
@@ -82,6 +86,10 @@ BooplandI18n.register("pocket-wyrm", {
     "newRule": "蓝口袋固定不动。小龙的视线从另一端继续，方向不变。吃苹果后长到路上第一个非口袋格，紫果不长。虚线连起入口与出口。"
   },
   "en": {
+    "challenge": "Tail swap",
+    "trialHow": "Apples add a segment. Purple fruit swaps head and tail without growing or changing direction. Purple arrows mark the tail. The blue pockets still connect. Plan where your next bite starts.",
+    "tailMeal": "Purple fruit moves the head to the purple arrows.",
+    "flipMeal": "Swap ends, keep direction.",
     "how": "Turn or move one item each turn. The dragon bites the nearest object along the arrow, across gaps. Apples grow its body one step. Purple berries do not. Avoid parcels, body and crown. Eat all fruit.",
     "help": "How to play",
     "close": "Close",
@@ -164,6 +172,10 @@ BooplandI18n.register("pocket-wyrm", {
     "newRule": "Blue pockets stay fixed. The gaze continues from the other pocket in the same direction. An apple grows the head to the first non-pocket square along the path. Purple fruit never grows it."
   },
   "ja": {
+    "challenge": "しっぽ交換",
+    "trialHow": "リンゴで体が伸び、紫の実で頭と尾が入れ替わります。向きは変わりません。紫の矢印が尾。青いポケットも使って次の一口を考えよう。",
+    "tailMeal": "紫の実で矢印の位置に頭が移る。",
+    "flipMeal": "向きはそのまま頭と尾を交換。",
     "how": "毎回向きか荷物を1つ変更。矢印方向の一番近い物を空きを越えて食べる。リンゴは1マス成長、紫の実は成長なし。荷物と体と王冠を避け全部の果物を食べよう。",
     "help": "遊び方",
     "close": "閉じる",
@@ -246,6 +258,10 @@ BooplandI18n.register("pocket-wyrm", {
     "newRule": "青いポケットは固定。相方から同じ向きに進む。リンゴで最初のポケット以外のマスまで伸び、紫の実では伸びない。"
   },
   "ko": {
+    "challenge": "꼬리 바꾸기",
+    "trialHow": "사과를 먹으면 한 칸 자라요. 보라 열매는 자라지 않고 머리와 꼬리만 바꿔요. 방향은 그대로예요. 보라 화살표가 꼬리이고 파란 주머니는 연결돼요.",
+    "tailMeal": "보라 열매를 먹으면 머리가 화살표로 이동해요.",
+    "flipMeal": "머리와 꼬리 교체, 방향은 그대로.",
     "how": "턴마다 방향이나 짐 하나만 바꿔요. 빈칸을 넘어 화살표 방향 첫 물건을 먹어요. 사과는 한 칸 자라고 보라 열매는 자라지 않아요. 짐, 몸, 왕관을 피해 과일을 모두 먹어요.",
     "help": "게임 방법",
     "close": "닫기",
@@ -328,6 +344,10 @@ BooplandI18n.register("pocket-wyrm", {
     "newRule": "주머니는 고정돼요. 반대편부터 같은 방향으로 보고 사과를 먹으면 경로에서 주머니가 아닌 첫 칸으로 자라요. 보라 열매는 그대로예요."
   },
   "fr": {
+    "challenge": "Volte-face",
+    "trialHow": "La pomme fait grandir. Le fruit violet échange tête et queue sans changer la direction ni la longueur. Les flèches violettes indiquent la queue. Les poches bleues restent reliées.",
+    "tailMeal": "Fruit violet → tête aux flèches violettes.",
+    "flipMeal": "Échange sans changer de sens.",
     "how": "Tourne ou déplace un objet. Le dragon avale le premier objet devant lui en sautant les vides. Pomme pour grandir d’une case, baie violette pour rester sur place. Évite colis, corps et couronne. Mange tous les fruits.",
     "help": "Règles",
     "close": "Fermer",
@@ -410,6 +430,10 @@ BooplandI18n.register("pocket-wyrm", {
     "newRule": "Les poches sont fixes. La direction est conservée. Une pomme fait avancer vers la première case hors poche sur le trajet. Le fruit violet ne fait pas grandir."
   },
   "de": {
+    "challenge": "Kopfwechsel",
+    "trialHow": "Ein Apfel lässt den Drachen wachsen. Lila Obst tauscht Kopf und Schwanz, Länge und Richtung bleiben gleich. Lila Pfeile zeigen den Schwanz. Die blauen Taschen sind verbunden.",
+    "tailMeal": "Lila Obst versetzt den Kopf zu den Pfeilen.",
+    "flipMeal": "Kopf und Schwanz tauschen, Richtung bleibt.",
     "how": "Pro Zug drehen oder ein Teil versetzen. Der Drache frisst das erste Objekt in Pfeilrichtung über Lücken hinweg. Apfel verlängert um eins, Beeren nicht. Gepäck, Körper und Krone meiden. Friss alle Früchte.",
     "help": "Anleitung",
     "close": "Schließen",
@@ -492,6 +516,10 @@ BooplandI18n.register("pocket-wyrm", {
     "newRule": "Taschen bleiben fest. Die Richtung bleibt gleich. Ein Apfel verlängert bis zum ersten Feld ohne Tasche auf dem Weg. Lila Früchte verlängern nicht."
   },
   "es": {
+    "challenge": "Giro",
+    "trialHow": "La manzana alarga al dragón. La fruta morada cambia cabeza y cola sin alterar el largo ni la dirección. Las flechas moradas marcan la cola. Los bolsillos azules siguen conectados.",
+    "tailMeal": "Fruta morada → cabeza a las flechas.",
+    "flipMeal": "Cambia los extremos, conserva el rumbo.",
     "how": "Gira o mueve un objeto por turno. Muerde lo primero en la flecha saltando huecos. La manzana alarga un paso, la baya morada no. Evita paquetes, cuerpo y corona. Come todas las frutas.",
     "help": "Cómo jugar",
     "close": "Cerrar",
@@ -574,6 +602,10 @@ BooplandI18n.register("pocket-wyrm", {
     "newRule": "Bolsillos fijos. Sale en la misma dirección. Con manzana avanza a la primera casilla sin bolsillo del camino. La fruta morada no hace crecer."
   },
   "pt-BR": {
+    "challenge": "Inversão",
+    "trialHow": "A maçã faz crescer. A fruta roxa troca a cabeça e a cauda sem mudar a direção ou o tamanho. Setas roxas marcam a cauda. Os bolsos azuis continuam ligados.",
+    "tailMeal": "Fruta roxa → cabeça nas setas.",
+    "flipMeal": "Troca as pontas, mantém a direção.",
     "how": "Vire ou mova um item por vez. Come o primeiro objeto na direção da seta, pulando espaços. Maçã faz crescer uma casa, fruta roxa não. Evite pacotes, corpo e coroa. Coma todas as frutas.",
     "help": "Como jogar",
     "close": "Fechar",
@@ -656,6 +688,10 @@ BooplandI18n.register("pocket-wyrm", {
     "newRule": "Bolsos fixos. Sai na mesma direção. A maçã faz crescer até a primeira casa sem bolso no caminho. A fruta roxa não faz crescer."
   },
   "vi": {
+    "challenge": "Đổi đuôi",
+    "trialHow": "Táo giúp rồng dài thêm. Quả tím đổi đầu và đuôi, giữ nguyên hướng và chiều dài. Mũi tên tím đánh dấu đuôi. Hai túi xanh vẫn thông nhau.",
+    "tailMeal": "Quả tím chuyển đầu tới mũi tên.",
+    "flipMeal": "Đổi đầu đuôi, giữ nguyên hướng.",
     "how": "Mỗi lượt chỉ được xoay đầu hoặc dời một món. Rồng nuốt thứ gần nhất theo mũi tên, bỏ qua ô trống. Ăn táo thì dài thêm một ô về phía trước, quả tím không làm rồng dài thêm. Tránh hành lý, thân rồng và vương miện. Ăn hết trái cây để thắng.",
     "help": "Cách chơi",
     "close": "Đóng",
@@ -738,6 +774,10 @@ BooplandI18n.register("pocket-wyrm", {
     "newRule": "Hai túi xanh đứng yên. Rồng nhìn từ túi bên kia theo hướng cũ. Ăn táo, đầu rồng tiến tới ô đầu tiên trên đường không phải túi. Quả tím không làm rồng dài thêm. Đường nét đứt nối lối vào và lối ra."
   },
   "tr": {
+    "challenge": "Kuyruk",
+    "trialHow": "Elma ejderhayı uzatır. Mor meyve yönü ve boyu değiştirmeden başla kuyruğu değiştirir. Mor oklar kuyruğu gösterir. Mavi cepler hâlâ bağlantılı.",
+    "tailMeal": "Mor meyve başı oklara taşır.",
+    "flipMeal": "Baş ve kuyruk değişir, yön aynı.",
     "how": "Her tur başını çevir ya da bir eşya taşı. Ejderha boşlukları atlayıp ok yönündeki en yakın nesneyi yutar. Elma onu bir kare uzatır, mor meyve uzatmaz. Bagajı, kendi gövdesini ve tacı yemesin. Tüm meyveleri yedirerek kazan.",
     "help": "Nasıl oynanır",
     "close": "Kapat",
@@ -820,6 +860,10 @@ BooplandI18n.register("pocket-wyrm", {
     "newRule": "Mavi cepler sabittir. Ejderhanın bakışı diğer cepten aynı yönde sürer. Elma yiyince başı yoldaki cep olmayan ilk kareye uzanır. Mor meyve uzatmaz. Kesik çizgi girişle çıkışı birleştirir."
   },
   "id": {
+    "challenge": "Tukar ekor",
+    "trialHow": "Apel menambah panjang. Buah ungu menukar kepala dan ekor tanpa mengubah arah atau panjang. Panah ungu menandai ekor. Kantong biru tetap terhubung.",
+    "tailMeal": "Buah ungu memindahkan kepala ke panah.",
+    "flipMeal": "Kepala dan ekor bertukar, arah tetap.",
     "how": "Tiap giliran, putar kepala atau geser satu benda. Naga menelan benda terdekat searah panah, melewati petak kosong. Apel membuatnya tumbuh satu petak ke depan, buah ungu tidak. Hindari barang bawaan, tubuh naga dan mahkota. Habiskan semua buah untuk menang.",
     "help": "Cara bermain",
     "close": "Tutup",
@@ -902,6 +946,10 @@ BooplandI18n.register("pocket-wyrm", {
     "newRule": "Saku biru tidak bergerak. Pandangan naga berlanjut dari saku satunya tanpa berbelok. Setelah makan apel, kepalanya maju ke petak pertama yang bukan saku. Buah ungu tidak membuatnya tumbuh. Garis putus-putus menghubungkan pintu masuk dan keluar."
   },
   "zh-TW": {
+    "challenge": "頭尾對調",
+    "trialHow": "蘋果讓龍身長一格。吃紫果則不長，頭和尾互換，朝向不變。紫色雙箭頭標著尾巴。藍口袋仍然相通，挪行李前先看看下一口從哪裡吃。",
+    "tailMeal": "吃紫果，龍頭會換到紫色雙箭頭處。",
+    "flipMeal": "這口換頭尾，朝向不變。",
     "how": "每回合只能轉頭或挪一件。小龍沿箭頭吞掉最近的東西，能跨過空格。吃蘋果向前長一格，紫果只吃不長。不能吃行李、身體或皇冠。所有水果吃完就贏。",
     "help": "玩法",
     "close": "關閉",
@@ -984,6 +1032,10 @@ BooplandI18n.register("pocket-wyrm", {
     "newRule": "藍口袋固定不動。小龍的視線從另一端繼續，方向不變。吃蘋果後長到路上第一個非口袋格，紫果不長。虛線連起入口與出口。"
   },
   "ru": {
+    "challenge": "Смена головы",
+    "trialHow": "Яблоко удлиняет дракона. Фиолетовый плод меняет голову и хвост местами, сохраняя длину и направление. Хвост отмечен фиолетовыми стрелками. Синие карманы связаны.",
+    "tailMeal": "Фиолетовый плод перенесёт голову к стрелкам.",
+    "flipMeal": "Смена концов без смены направления.",
     "how": "За ход можно повернуть голову или сдвинуть один предмет. Дракончик глотает ближайший предмет по стрелке, минуя пустые клетки. От яблока он вырастает на клетку вперёд, от фиолетового плода не растёт. Береги багаж, тело дракончика и корону. Для победы съешь все фрукты.",
     "help": "Как играть",
     "close": "Закрыть",
@@ -1066,6 +1118,10 @@ BooplandI18n.register("pocket-wyrm", {
     "newRule": "Синие карманы неподвижны. Дракончик смотрит из другого кармана в том же направлении. Съев яблоко, он вытягивает голову до первой клетки на пути без кармана. От фиолетового плода он не растёт. Пунктир соединяет вход и выход."
   },
   "it": {
+    "challenge": "Scambio",
+    "trialHow": "La mela allunga il drago. Il frutto viola scambia testa e coda senza cambiare lunghezza o direzione. Le frecce viola indicano la coda. Le tasche blu sono collegate.",
+    "tailMeal": "Frutto viola → testa alle frecce.",
+    "flipMeal": "Scambia le estremità, stessa direzione.",
     "how": "A ogni turno gira la testa o sposta un oggetto. Il draghetto ingoia la prima cosa lungo la freccia, saltando gli spazi vuoti. Una mela lo allunga di una casella, un frutto viola no. Evita i bagagli, il corpo del drago e la corona. Fagli mangiare tutta la frutta per vincere.",
     "help": "Come si gioca",
     "close": "Chiudi",

@@ -2,14 +2,16 @@
 (() => {
   'use strict';
   const reverse = s => [...s].reverse().join('');
-  function neighbors(n, w) {
-    return Array.from({length:n}, (_, i) =>
+  function neighbors(n, w, flat = -1) {
+    const links = Array.from({length:n}, (_, i) =>
       [i >= w ? i-w : -1, (i+1)%w ? i+1 : -1, i+w, i%w ? i-1 : -1].filter(j => j>=0 && j<n));
+    if (flat >= 0) links.flatCell = flat;
+    return links;
   }
   function flip(board, edges, a, b) {
     if (!Number.isInteger(a) || !Number.isInteger(b) || !board[a] || !board[b] || !edges[a].includes(b)) return null;
     const next = board.slice();
-    next[b] += reverse(board[a]);
+    next[b] += a === edges.flatCell ? board[a] : reverse(board[a]);
     next[a] = '';
     return next;
   }
@@ -30,7 +32,7 @@
       if (board.filter(Boolean).length === 1) return board.includes(goal) ? [] : null;
       if (board.every(fits) && connected(board,edges)) {
         outer: for (let a=0; a<board.length; ++a) if (board[a]) {
-          const turned = reverse(board[a]);
+          const turned = a === edges.flatCell ? board[a] : reverse(board[a]);
           for (const b of edges[a]) if (board[b] && fits(board[b]+turned)) {
             const rest = search(flip(board,edges,a,b));
             if (rest) { path = [[a,b],...rest]; break outer; }

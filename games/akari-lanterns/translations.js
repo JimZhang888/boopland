@@ -2,6 +2,9 @@
   'use strict';
   const messages={
   "zh-CN": {
+    "orbit": "绕墙转灯",
+    "orbitInfo": "相邻灯 {count}/{n}。点弯箭头转灯，灯数不变。",
+    "orbitHelp": "放灯时点数字墙，再点弯箭头转动周围的灯。跳过笔记，每个改动的格子各计一步，可一次撤销。",
     "title": "灯影方格",
     "pageTitle": "灯影方格 · Boopland",
     "help": "玩法说明",
@@ -134,6 +137,9 @@
     "results": "结算"
   },
   "en": {
+    "orbit": "Rotate lamps",
+    "orbitInfo": "Adjacent lamps {count}/{n}. Tap a curved arrow to rotate them.",
+    "orbitHelp": "In lamp mode, tap a number then a curved arrow to rotate nearby lamps. Notes stay put. Each changed cell counts. Undo restores the group.",
     "title": "Lantern Squares",
     "pageTitle": "Lantern Squares · Boopland",
     "help": "How to play",
@@ -266,6 +272,9 @@
     "results": "Result"
   },
   "ja": {
+    "orbit": "灯りを回す",
+    "orbitInfo": "隣の灯り {count}/{n}。曲がった矢印で位置を回します。",
+    "orbitHelp": "ランプのモードで数字と曲がった矢印をタップ。メモを飛ばして周りの灯りを回します。変更はマスごとに数え、まとめて戻せます。",
     "title": "灯りのマス目",
     "pageTitle": "灯りのマス目 · Boopland",
     "help": "遊び方",
@@ -398,6 +407,9 @@
     "results": "結果"
   },
   "ko": {
+    "orbit": "등 회전",
+    "orbitInfo": "인접한 등 {count}/{n}. 굽은 화살표로 회전해요.",
+    "orbitHelp": "등 모드에서 숫자를 누른 뒤 굽은 화살표로 등 위치를 돌리세요. 메모는 유지돼요. 바뀐 칸마다 한 수이며 한 번에 되돌려요.",
     "title": "등불 격자",
     "pageTitle": "등불 격자 · Boopland",
     "help": "게임 방법",
@@ -530,6 +542,9 @@
     "results": "결과"
   },
   "fr": {
+    "orbit": "Tourner",
+    "orbitInfo": "Lampes voisines {count}/{n}. Touchez une flèche courbe pour les tourner.",
+    "orbitHelp": "En mode lampe, touchez un chiffre puis une flèche courbe. Les notes restent en place. Chaque case modifiée compte. Annulez en une fois.",
     "title": "Cases lumineuses",
     "pageTitle": "Cases lumineuses · Boopland",
     "help": "Règles du jeu",
@@ -662,6 +677,9 @@
     "results": "Résultat"
   },
   "de": {
+    "orbit": "Lampen drehen",
+    "orbitInfo": "Benachbarte Lampen {count}/{n}. Mit einem runden Pfeil drehen.",
+    "orbitHelp": "Im Lampenmodus Zahl und gebogenen Pfeil antippen. Die Lampen drehen sich, Notizen bleiben. Jedes geänderte Feld zählt. Zusammen rückgängig machen.",
     "title": "Laternenraster",
     "pageTitle": "Laternenraster · Boopland",
     "help": "Spielregeln",
@@ -794,6 +812,9 @@
     "results": "Ergebnis"
   },
   "es": {
+    "orbit": "Girar luces",
+    "orbitInfo": "Luces vecinas {count}/{n}. Toca una flecha curva para girar.",
+    "orbitHelp": "En modo luz toca un número y la flecha curva para girar las luces. Se saltan las notas. Cuenta cada casilla que cambia. Deshaz todo de una vez.",
     "title": "Cuadrícula de faroles",
     "pageTitle": "Cuadrícula de faroles · Boopland",
     "help": "Cómo jugar",
@@ -926,6 +947,9 @@
     "results": "Resultado"
   },
   "pt-BR": {
+    "orbit": "Girar luzes",
+    "orbitInfo": "Luzes vizinhas {count}/{n}. Toque na seta curva para girar.",
+    "orbitHelp": "No modo de luz, toque num número e na seta curva para girar as luzes. As notas ficam. Cada casa alterada conta. Desfaça o grupo de uma vez.",
     "title": "Grade de lanternas",
     "pageTitle": "Grade de lanternas · Boopland",
     "help": "Como jogar",
@@ -1058,6 +1082,9 @@
     "results": "Resultado"
   },
   "vi": {
+    "orbit": "Xoay đèn",
+    "orbitInfo": "Đèn kề {count}/{n}. Chạm mũi tên cong để xoay.",
+    "orbitHelp": "Ở chế độ đèn, chạm số rồi chạm mũi tên cong để xoay đèn. Bỏ qua ghi chú. Mỗi ô đổi tính một bước. Hoàn tác cả nhóm cùng lúc.",
       "title": "Ô đèn lồng",
       "pageTitle": "Ô đèn lồng · Boopland",
       "help": "Cách chơi",
@@ -1190,6 +1217,9 @@
       "results": "Kết quả"
     },
   "tr": {
+    "orbit": "Döndür",
+    "orbitInfo": "Komşu lamba {count}/{n}. Döndürmek için kıvrık oka dokun.",
+    "orbitHelp": "Lamba modunda sayıya ve kıvrık oka dokunarak lambaları döndür. Notlar yerinde kalır. Her değişen kare sayılır. Tek seferde geri al.",
       "title": "Fener kareleri",
       "pageTitle": "Fener kareleri · Boopland",
       "help": "Nasıl oynanır",
@@ -1322,6 +1352,9 @@
       "results": "Sonuçlar"
     },
   "id": {
+    "orbit": "Putar lampu",
+    "orbitInfo": "Lampu sekitar {count}/{n}. Ketuk panah melengkung untuk memutar.",
+    "orbitHelp": "Dalam mode lampu, ketuk angka lalu panah melengkung untuk memutar lampu. Catatan tetap. Setiap sel berubah dihitung. Urungkan sekaligus.",
       "title": "Petak Lentera",
       "pageTitle": "Petak Lentera · Boopland",
       "help": "Cara bermain",
@@ -1454,6 +1487,9 @@
       "results": "Hasil"
     },
   "zh-TW": {
+    "orbit": "繞牆轉燈",
+    "orbitInfo": "相鄰燈 {count}/{n}。點彎箭頭轉燈，燈數不變。",
+    "orbitHelp": "放燈時點數字牆，再點彎箭頭轉動周圍的燈。跳過筆記，每個改動的格子各計一步，可一次復原。",
       "title": "燈影方格",
       "pageTitle": "燈影方格 · Boopland",
       "help": "玩法說明",
@@ -1586,6 +1622,9 @@
       "results": "結算"
     },
   "ru": {
+    "orbit": "Поворот ламп",
+    "orbitInfo": "Соседние лампы {count}/{n}. Нажмите на изогнутую стрелку для поворота.",
+    "orbitHelp": "В режиме ламп нажмите число и изогнутую стрелку. Лампы повернутся в обход пометок. Каждая изменённая клетка считается ходом. Отмена сразу для всех.",
       "title": "Клетки с фонарями",
       "pageTitle": "Клетки с фонарями · Boopland",
       "help": "Как играть",
@@ -1718,6 +1757,9 @@
       "results": "Итоги"
     },
   "it": {
+    "orbit": "Ruota le luci",
+    "orbitInfo": "Luci adiacenti {count}/{n}. Tocca una freccia curva per ruotare.",
+    "orbitHelp": "In modalità lampada tocca un numero e una freccia curva per ruotare le luci. Le note restano. Ogni casella cambiata conta. Annulla il gruppo in un colpo.",
       "title": "Griglia di lanterne",
       "pageTitle": "Griglia di lanterne · Boopland",
       "help": "Come si gioca",

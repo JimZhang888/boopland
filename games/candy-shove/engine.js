@@ -19,10 +19,11 @@
   }
 
   // Clear simultaneous runs as a union. Each fall may start the next wave.
-  function push(board, w, hand, row, record = false) {
+  function push(board, w, hand, row, record = false, reverse = false) {
     const start = row*w, end = start+w;
-    const out = board[end-1];
-    board = board.slice(0,start) + hand + board.slice(start,end-1) + board.slice(end);
+    const out = board[reverse ? start : end-1];
+    const line = reverse ? board.slice(start+1,end)+hand : hand+board.slice(start,end-1);
+    board = board.slice(0,start) + line + board.slice(end);
     const shifted = board;
     let count = 0, waves = 0, points = 0;
     const frames = record && [];
@@ -83,8 +84,12 @@
     return {board:rows.join(''), w:rows[0].length, hand, bag, left, goal, cleared:0, score:0, peak:0};
   }
   const ended = s => !s.left || s.cleared >= s.goal;
-  function play(s,row,record=false) {
-    const move = push(s.board,s.w,s.hand,row,record);
+  function play(s,row,record=false,reverse=false) {
+    // Only the score run has an inlet on both sides. Keep the authored
+    // puzzles, their move alphabet and their solutions unchanged.
+    reverse = !!s.seed && reverse;
+    const move = push(s.board,s.w,s.hand,row,record,reverse);
+    if(reverse)move.reverse=true;
     const fromBag = move.out === blank;
     const state = {...s, board:move.board, hand:fromBag?s.bag[0]:move.out,
       bag:fromBag?s.bag.slice(1):s.bag, left:s.left-1, cleared:s.cleared+move.count,
@@ -100,15 +105,16 @@
     return {state,move};
   }
   // Look ahead from the current position, including the visible reserve.
-  function hint(s) {
+  function hint(s,both=false) {
     const height = s.board.length/s.w;
     if (s.seed) {
       let best = -1, choice = 0;
-      for (let i=0;i<height;i++) {
-        const {state,move} = play(s,i);
+      const choices=both?2*height:height;
+      for (let i=0;i<choices;i++) {
+        const {state,move} = play(s,i%height,false,i>=height);
         let future = 0;
-        if (state.left) for (let j=0;j<height;j++) {
-          const follow = play(state,j).move;
+        if (state.left) for (let j=0;j<choices;j++) {
+          const follow = play(state,j%height,false,j>=height).move;
           future = Math.max(future,follow.points+Math.max(0,follow.waves-1)*40);
         }
         const value = move.points+Math.max(0,move.waves-1)*40 + .85*future;

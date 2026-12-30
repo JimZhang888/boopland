@@ -458,7 +458,7 @@ const LinenArt = (() => {
     }
     end();
   }
-  function draw(ctx,s,t,hint) {
+  function draw(ctx,s,t,hint,grip) {
     c=ctx; c.lineJoin=c.lineCap='round';
     table(s);
     for(const p of s.dishes.slice().sort((a,b)=>a.y-b.y)) item(p,s,t);
@@ -478,15 +478,31 @@ const LinenArt = (() => {
         end();
       }
     }
-    if(s.hand && !s.clear) {
-      // The hand follows the actual contact point, including during replays.
-      group(s.hx,s.hy*.8,-.28,1.25);
+    function hand(x,y,flip){
+      group(x,y*.8,flip?.28:-.28,flip?-1.25:1.25,1.25);
       shade(7,13,32,16,.25);
       path('M-4 24 C-19 15 -21 -3 -12 -7 Q-6 -14 0 -8 Q7 -14 13 -5 Q23 -7 24 4 Q34 8 24 25 L21 32 H-1Z','#ffdfb4',ink,2.1);
       path('M-6 17 Q-16 12 -11 5 Q-8 1 1 8 L10 8 Q18 15 8 22','#ffdfb4',ink,1.65);
       line('M0 -7l-1 9 M12 -5l-1 8 M23 3l-2 6','#a26746',1.7);
       box(-4,27,30,12,3,'#84a887',sage,1.8);
       line('M-1 31h23','#f5eac9',1);end();
+    }
+    if(grip){
+      group(grip.x,grip.y*.8);
+      oval(0,0,36,33,'#fff9e2c9','#497665',3);
+      c.setLineDash([7,5]);oval(0,0,43,40,null,'#497665',3);c.setLineDash([]);
+      end();
+      hand(grip.x,grip.y,true);
+    }
+    if(s.hand&&!s.clear){
+      if(s.pairX||s.pairY){
+        const x=s.hx+s.pairX,y=s.hy+s.pairY;
+        c.setLineDash([7,6]);
+        line('M'+s.hx+' '+s.hy*.8+'L'+x+' '+y*.8,'#fff7d7',5);c.setLineDash([]);
+        oval((x+s.hx)/2,(y+s.hy)*.4,7,7,sage,'#fff3ca',2.8);
+        hand(x,y,true);
+      }
+      hand(s.hx,s.hy,false);
     }
     if(hint) {
       const a=(t*.48)%1, d=clamp((a-.2)*2.6), f=d*d;

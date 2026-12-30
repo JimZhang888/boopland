@@ -1,4 +1,4 @@
-// Ephemeral loopback server, serving only this game and its three shared scripts.
+// Ephemeral loopback server, serving only this game and its shared scripts.
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright-core');
 const {createServer}=require('node:http'),path=require('node:path'),fs=require('node:fs');
 const assert=require('node:assert/strict');
@@ -6,9 +6,9 @@ const host='127.0.0.1';
 const server=createServer((req,res)=>{
  const pathname=new URL(req.url,'http://localhost/').pathname;
  const file=path.basename(pathname);
- const shared=['/analytics.js','/i18n.js','/game-loader.js'];
+ const shared=['/assets/game-progress.js','/analytics.js','/i18n.js','/game-loader.js'];
  const local=['index.html','arena.js','words.js','paint.js','play.js','style.css','cover.webp'];
- const src=shared.includes(pathname)?path.resolve(__dirname,'../../',file):
+ const src=shared.includes(pathname)?path.resolve(__dirname,'../../',pathname.slice(1)):
     local.includes(file)&&pathname==='/games/spinning-tops/'+file?path.resolve(__dirname,file):null;
  if(!src){res.writeHead(404);res.end();return}
  res.writeHead(200,{'Content-Type':({js:'text/javascript',html:'text/html',css:'text/css',webp:'image/webp'})[file.split('.').pop()]+';charset=utf-8'});

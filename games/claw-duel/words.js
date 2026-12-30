@@ -1,5 +1,7 @@
 BooplandI18n.register('claw-duel', {
   'zh-CN': {
+    feint: "两面应战",
+    feintRules: "兔子在左。夹两招，可调换出招顺序。怪物可能顺打或倒打，两种都要赢。练习不记星。",
     title: '夹走它的下一招',
     goal: '夹走相邻两招，剩下的全归怪物。双方从左到右同时出招，算准盾牌该挡哪一拍。',
     help: '玩法',
@@ -76,6 +78,8 @@ BooplandI18n.register('claw-duel', {
       '两颗心连闯五题。任一排失手扣一心，从该题第一排再战。换题会回满小兔生命，挑战爱心不补。不能撤销、无提示。每过一题记一星，单独保存最高纪录。',
   },
   en: {
+    feint: "Both ways",
+    feintRules: "The rabbit is on the left. Pick two moves and set their order. Beat the monster in both orders. Practice gives no stars.",
     title: 'Claw Duel',
     goal: 'Grab two adjacent moves and leave the rest to the monster. Both sides act left to right, one beat at a time.',
     help: 'How to play',
@@ -153,6 +157,8 @@ BooplandI18n.register('claw-duel', {
       'Two lives for five puzzles. Lose a row and spend a life to restart that puzzle. Rabbit HP resets on a new puzzle, lives don’t. No hints or undo. One star per clear, separate best.',
   },
   ja: {
+    feint: "両面勝負",
+    feintRules: "左がウサギ。2枚を選んで順番を決めよう。敵が順でも逆でも勝てば成功。練習は星なし。",
     title: 'はさんで次の一手',
     goal: '隣り合う技を二つはさみ、残りは魔物に。左から同時に技を出すので、盾のタイミングが勝負。',
     help: '遊び方',
@@ -229,6 +235,8 @@ BooplandI18n.register('claw-duel', {
       'ハート2つで5連戦。負けると1つ失い、その問題の最初から。問題ごとにウサギの体力だけ回復。ヒント・戻すなし。クリア数を星で別記録。',
   },
   ko: {
+    feint: "양방향 대결",
+    feintRules: "왼쪽이 토끼예요. 두 기술과 순서를 골라요. 적이 어느 순서로 나와도 이겨야 해요. 별 없는 연습이에요.",
     title: '다음 수를 집어라',
     goal: '이웃한 기술 두 개를 집고 나머지는 괴물에게 줘요. 왼쪽부터 동시에 쓰니 방패 타이밍을 잘 맞춰요.',
     help: '게임 방법',
@@ -305,6 +313,8 @@ BooplandI18n.register('claw-duel', {
       '목숨 두 개로 다섯 문제에 도전해요. 실패하면 목숨 하나를 잃고 그 문제부터 다시 해요. 새 문제는 토끼 체력만 회복돼요. 힌트와 무르기 없이 성공마다 별을 따로 기록해요.',
   },
   fr: {
+    feint: "Double duel",
+    feintRules: "Le lapin est à gauche. Choisis deux coups et leur ordre. Bats le monstre dans ses deux ordres possibles. Sans étoiles.",
     title: 'La pince du duel',
     goal: 'Saisis deux coups voisins et laisse le reste au monstre. Les deux camps jouent en même temps, de gauche à droite.',
     help: 'Comment jouer',
@@ -383,6 +393,8 @@ BooplandI18n.register('claw-duel', {
       'Deux vies pour cinq énigmes. Perdre coûte une vie et fait reprendre l’énigme. Seuls les PV du lapin reviennent à chaque énigme. Sans indice ni retour. Une étoile par victoire, record séparé.',
   },
   de: {
+    feint: "Doppelduell",
+    feintRules: "Der Hase ist links. Wähle zwei Züge und ihre Reihenfolge. Gewinne gegen beide Abfolgen des Monsters. Übung ohne Sterne.",
     title: 'Greifduell',
     goal: 'Greife zwei benachbarte Züge. Die übrigen bekommt das Monster. Beide spielen gleichzeitig von links nach rechts.',
     help: 'Spielregeln',
@@ -460,6 +472,8 @@ BooplandI18n.register('claw-duel', {
       'Zwei Leben für fünf Rätsel. Bei einer Niederlage verlierst du ein Leben und startest das Rätsel neu. Nur die Hasen-LP erholen sich. Keine Tipps, kein Zurück. Ein Stern pro Sieg, eigener Rekord.',
   },
   es: {
+    feint: "Duelo doble",
+    feintRules: "El conejo está a la izquierda. Elige dos jugadas y su orden. Vence al monstruo en los dos órdenes posibles. Sin estrellas.",
     title: 'Duelo de pinzas',
     goal: 'Toma dos movimientos contiguos y deja el resto al monstruo. Ambos juegan a la vez de izquierda a derecha.',
     help: 'Cómo jugar',
@@ -538,6 +552,8 @@ BooplandI18n.register('claw-duel', {
       'Dos vidas para cinco pruebas. Perder una fila gasta una vida y reinicia la prueba. Solo se recupera la salud del conejo. Sin pistas ni deshacer. Una estrella por victoria, récord separado.',
   },
   'pt-BR': {
+    feint: "Duelo duplo",
+    feintRules: "O coelho está à esquerda. Escolha dois golpes e a ordem. Vença o monstro nas duas ordens possíveis. Treino sem estrelas.",
     title: 'Duelo de garras',
     goal: 'Pegue dois golpes vizinhos e deixe o resto para o monstro. Os dois agem ao mesmo tempo, da esquerda para a direita.',
     help: 'Como jogar',
@@ -616,6 +632,8 @@ BooplandI18n.register('claw-duel', {
       'Duas vidas para cinco fases. Perder custa uma vida e reinicia a fase. Só a saúde do coelho é restaurada. Sem dicas nem desfazer. Uma estrela por vitória, recorde separado.',
   },
   "vi": {
+    feint: "Đấu hai chiều",
+    feintRules: "Thỏ bên trái. Chọn hai chiêu và thứ tự. Phải thắng dù quái đánh xuôi hay ngược. Luyện tập không nhận sao.",
     "title": "Gắp chiêu tiếp theo",
     "goal": "Gắp hai chiêu kề nhau, để phần còn lại cho quái vật. Hai bên cùng ra chiêu từ trái sang phải. Chọn đúng nhịp dùng khiên.",
     "help": "Cách chơi",
@@ -690,6 +708,8 @@ BooplandI18n.register('claw-duel', {
     "hardRule": "Dùng hai tim vượt năm câu. Thua một hàng mất một tim và phải chơi lại câu đó từ hàng đầu. Sang câu mới, thỏ hồi đầy máu nhưng không hồi tim. Không hoàn tác, không gợi ý. Mỗi câu được một sao, kỷ lục lưu riêng."
   },
   "tr": {
+    feint: "Çift düello",
+    feintRules: "Tavşan solda. İki hamle ve sırasını seç. Canavarı her iki sırada da yen. Alıştırma yıldız vermez.",
     "title": "Hamlesini kap",
     "goal": "Yan yana iki hamle al. Kalanlar canavara gider. İkiniz de soldan sağa aynı anda oynarsınız. Kalkanın zamanını iyi seç.",
     "help": "Nasıl oynanır",
@@ -764,6 +784,8 @@ BooplandI18n.register('claw-duel', {
     "hardRule": "Beş bulmaca için iki kalbin var. Bir sırayı kaybedersen bir kalp harcar ve o bulmacanın ilk sırasından başlarsın. Yeni bulmacada tavşanın sağlığı dolar, kalpler yenilenmez. Geri alma ve ipucu yok. Her çözüm bir yıldız getirir, rekor ayrı kaydedilir."
   },
   "id": {
+    feint: "Duel ganda",
+    feintRules: "Kelinci di kiri. Pilih dua jurus dan urutannya. Menanglah melawan kedua urutan monster. Latihan tanpa bintang.",
     "title": "Capit Jurus Lawan",
     "goal": "Capit dua jurus bersebelahan, sisanya milik monster. Keduanya beraksi bersamaan dari kiri ke kanan. Pilih ketukan yang tepat untuk perisai.",
     "help": "Cara bermain",
@@ -838,6 +860,8 @@ BooplandI18n.register('claw-duel', {
     "hardRule": "Dua hati untuk lima soal. Kalah di baris mana pun menghabiskan satu hati dan kamu mengulang soal itu dari baris pertama. HP kelinci pulih pada soal baru, tetapi hati tidak. Tanpa urung atau petunjuk. Setiap soal bernilai satu bintang dan rekor disimpan terpisah."
   },
   "zh-TW": {
+    feint: "兩面應戰",
+    feintRules: "兔子在左。夾兩招，可調換出招順序。怪物可能順打或倒打，兩種都要贏。練習不記星。",
     "title": "夾走它的下一招",
     "goal": "夾走相鄰兩招，剩下的全歸怪物。雙方從左到右同時出招，算準盾牌該擋哪一拍。",
     "help": "玩法",
@@ -912,6 +936,8 @@ BooplandI18n.register('claw-duel', {
     "hardRule": "兩顆心連闖五題。任一排失手扣一心，從該題第一排再戰。換題會回滿小兔生命，挑戰愛心不補。不能復原、無提示。每過一題記一星，單獨儲存最高紀錄。"
   },
   "ru": {
+    feint: "Двойная дуэль",
+    feintRules: "Кролик слева. Выберите два хода и их порядок. Победите при обоих порядках ходов монстра. Тренировка без звёзд.",
     "title": "Перехвати ход",
     "goal": "Заберите два соседних хода, остальные получит монстр. Оба действуют одновременно слева направо. Рассчитайте, когда нужен щит.",
     "help": "Как играть",
@@ -986,6 +1012,8 @@ BooplandI18n.register('claw-duel', {
     "hardRule": "На пять задач даётся два сердца. Проигрыш в ряду стоит одного сердца и возвращает к первому ряду этой задачи. В новой задаче здоровье зайчонка восстановится, а сердца нет. Без отмены и подсказок. За решение — звезда. Рекорд хранится отдельно."
   },
   "it": {
+    feint: "Doppio duello",
+    feintRules: "Il coniglio è a sinistra. Scegli due mosse e il loro ordine. Batti il mostro in entrambi gli ordini. Esercizio senza stelle.",
     "title": "Ruba la sua mossa",
     "goal": "Prendi due mosse vicine. Le altre vanno al mostro. Entrambi agite insieme da sinistra a destra. Scegli il momento per lo scudo.",
     "help": "Come si gioca",

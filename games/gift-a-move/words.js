@@ -1,5 +1,7 @@
 BooplandI18n.register('gift',{
   'zh-CN': {
+    "seal": "封礼棋",
+    "wait": "刚收到的牌要等一回合，除非只能靠它走。",
     title: "这招送你了",
     help: "怎么玩",
     pause: "暂停",
@@ -84,6 +86,8 @@ BooplandI18n.register('gift',{
     trialEnd: "试走 · {why}",
   },
   'en': {
+    "seal": "Sealed gifts",
+    "wait": "A new gift waits one turn unless it is your only legal card.",
     title: "This Move Is Yours",
     help: "How to play",
     pause: "Pause",
@@ -168,6 +172,8 @@ BooplandI18n.register('gift',{
     trialEnd: "Preview · {why}",
   },
   'ja': {
+    "seal": "封印対局",
+    "wait": "受け取った札は、他に手がない場合を除き、次の番まで使えません。",
     title: "この技あげる",
     help: "遊び方",
     pause: "一時停止",
@@ -252,6 +258,8 @@ BooplandI18n.register('gift',{
     trialEnd: "仮の一手 · {why}",
   },
   'ko': {
+    "seal": "봉인 대국",
+    "wait": "새 카드는 다른 수가 없다면 바로 쓰고, 아니면 한 턴 기다려요.",
     title: "이 수는 네 거야",
     help: "게임 방법",
     pause: "일시 정지",
@@ -336,6 +344,8 @@ BooplandI18n.register('gift',{
     trialEnd: "미리 보기 · {why}",
   },
   'fr': {
+    "seal": "Don scellé",
+    "wait": "Le don attend un tour, sauf si lui seul permet de jouer.",
     title: "À toi ce coup",
     help: "Règles",
     pause: "Pause",
@@ -420,6 +430,8 @@ BooplandI18n.register('gift',{
     trialEnd: "Aperçu · {why}",
   },
   'de': {
+    "seal": "Versiegelt",
+    "wait": "Die neue Karte ruht einen Zug, außer wenn nur sie spielbar ist.",
     title: "Dein Zug, mein Zug",
     help: "Spielregeln",
     pause: "Pause",
@@ -504,6 +516,8 @@ BooplandI18n.register('gift',{
     trialEnd: "Vorschau · {why}",
   },
   'es': {
+    "seal": "Regalo sellado",
+    "wait": "La carta recibida espera un turno, salvo que sea la única jugable.",
     title: "Te regalo la jugada",
     help: "Cómo jugar",
     pause: "Pausa",
@@ -588,6 +602,8 @@ BooplandI18n.register('gift',{
     trialEnd: "Ensayo · {why}",
   },
   'pt-BR': {
+    "seal": "Presente lacrado",
+    "wait": "O presente espera um turno, exceto se for a única carta jogável.",
     title: "Essa jogada é sua",
     help: "Como jogar",
     pause: "Pausa",
@@ -672,6 +688,8 @@ BooplandI18n.register('gift',{
     trialEnd: "Prévia · {why}",
   },
   "vi": {
+    "seal": "Quà niêm phong",
+    "wait": "Lá vừa nhận phải chờ một lượt, trừ khi chỉ có thể đi bằng lá đó.",
     "title": "Tặng bạn chiêu này",
     "help": "Cách chơi",
     "pause": "Tạm dừng",
@@ -756,6 +774,8 @@ BooplandI18n.register('gift',{
     "trialEnd": "Xem trước · {why}"
   },
   "tr": {
+    "seal": "Mühürlü hediye",
+    "wait": "Yeni kart tek geçerli hamle değilse bir tur bekler.",
     "title": "Bu hamle senin",
     "help": "Nasıl oynanır",
     "pause": "Duraklat",
@@ -840,6 +860,8 @@ BooplandI18n.register('gift',{
     "trialEnd": "Ön izleme · {why}"
   },
   "id": {
+    "seal": "Hadiah tersegel",
+    "wait": "Kartu baru menunggu satu giliran kecuali hanya kartu itu yang bisa dimainkan.",
     "title": "Jurus untukmu",
     "help": "Cara bermain",
     "pause": "Jeda",
@@ -924,6 +946,8 @@ BooplandI18n.register('gift',{
     "trialEnd": "Pratinjau · {why}"
   },
   "zh-TW": {
+    "seal": "封禮棋",
+    "wait": "剛收到的牌要等一回合，除非只能靠它走。",
     "title": "這招送你了",
     "help": "怎麼玩",
     "pause": "暫停",
@@ -1008,6 +1032,8 @@ BooplandI18n.register('gift',{
     "trialEnd": "試走 · {why}"
   },
   "ru": {
+    "seal": "С печатью",
+    "wait": "Подарок ждёт один ход, если можно сыграть другой картой.",
     "title": "Приём в подарок",
     "help": "Как играть",
     "pause": "Пауза",
@@ -1092,6 +1118,8 @@ BooplandI18n.register('gift',{
     "trialEnd": "Просмотр · {why}"
   },
   "it": {
+    "seal": "Dono sigillato",
+    "wait": "Il dono attende un turno, a meno che sia l’unica carta giocabile.",
     "title": "Questa mossa è tua",
     "help": "Come si gioca",
     "pause": "Pausa",

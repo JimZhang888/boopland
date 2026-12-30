@@ -70,6 +70,34 @@
     const previous = {cells:state.cells.slice(),moves:state.moves};
     return {...state,cells,history:[...state.history,previous].slice(-200),moves:state.moves+1};
   }
+  // Rotate around a numbered wall in compass order, skipping pencil
+  // marks. Each changed square still counts, with one undo for the ring.
+  function orbits(level,cells,index) {
+    if (!Number.isInteger(index) || !level.clues.some(c=>c.index===index && c.target>0)) return [];
+    const ring=[...new Set([index-level.w,index+1,index+level.w,index-1])].filter(i=>
+      level.neighbors[index].includes(i) && level.rays[i] && cells[i]!==NOTE);
+    const count=ring.filter(i=>cells[i]===LAMP).length;
+    if (!count || count===ring.length) return [];
+    const options=[];
+    for (const dir of [1,-1]) {
+      const next=cells.slice();
+      ring.forEach((i,k)=>{next[ring[(k+dir+ring.length)%ring.length]]=cells[i];});
+      if (options.some(o=>ring.every(i=>o.cells[i]===next[i]))) continue;
+      const add=ring.filter(i=>next[i]===LAMP && cells[i]!==LAMP);
+      const drop=ring.filter(i=>next[i]!==LAMP && cells[i]===LAMP);
+      // With only one gap both rotations fill it, so choose by departure.
+      options.push({dir,add,drop,handles:count*2>ring.length?drop:add,cells:next});
+    }
+    return options;
+  }
+  function revolve(level,state,index,handle) {
+    const plan=orbits(level,state.cells,index).find(o=>o.handles.includes(handle));
+    if (!plan || analyze(level,state.cells).solved) return state;
+    const previous={cells:state.cells.slice(),moves:state.moves};
+    return {...state,cells:plan.cells,moves:state.moves+plan.add.length+plan.drop.length,
+      history:[...state.history,previous].slice(-200)};
+  }
+
   function toggle(level,state,index,mode = LAMP) {
     if (![LAMP,NOTE].includes(mode)) return state;
     return setCell(level,state,index,state.cells[index] === mode ? EMPTY : mode);
@@ -119,5 +147,5 @@
     base.completed=Array.isArray(data.completed) ? [...new Set(data.completed.filter(id => levels.some(level => level.id === id)))] : [];
     return base;
   }
-  return Object.freeze({EMPTY,LAMP,NOTE,parse,analyze,validCells,validateSolution,createState,setCell,toggle,undo,restart,hint,restoreState,restoreSession,restoreProgress});
+  return Object.freeze({EMPTY,LAMP,NOTE,parse,analyze,validCells,validateSolution,createState,setCell,toggle,orbits,revolve,undo,restart,hint,restoreState,restoreSession,restoreProgress});
 });

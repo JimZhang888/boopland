@@ -78,10 +78,10 @@
   }
   let index,track,s,ghost,tape,history,lastBest,mode='ready',modal='',stack=[],practice,record,
     clock=1,acc=0,last=0,lean=0,face=1,fx=[],drawn=-1,queue=0,drag=null,steering=0;
-  let raf=0,returnFocus=null;
+  let raf=0,returnFocus=null,nudge=0;
   const directions=new Map();
   function resetInput(){
-    directions.clear();drag=null;queue=steering=0;
+    directions.clear();drag=null;queue=steering=nudge=0;
     $('right').classList.remove('down');$('left').classList.remove('down');
   }
   function openCourse(i,go=false){
@@ -251,7 +251,8 @@
     const jump=!!(queue&&!s.air&&!s.lock);
     if(jump){queue=0;drag=null;sound('flip')}
     if(queue)queue--;
-    if(s.air||jump)steering=0;
+    if(s.air||jump)steering=R.canTrim(s)?nudge:0;
+    nudge=0;
     if(steering)face=Math.sign(steering);
     lean+=.14*(steering-lean);
     const boost=s.boost,stars=s.stars,flying=s.air;
@@ -259,7 +260,7 @@
     R.step(track,s,turn,jump);
     if(flying===1)sound('land');
     if(s.stars>stars){
-      sound('star');if(!motion.matches)fx.push({at:clock,a:s.a+(R.pose(s).r<0?6:0),colors:['#e49123','#ffc01f','#fff2bb']});
+      sound('star');if(!motion.matches)fx.push({at:clock,a:R.pose(s).a+(R.pose(s).r<0?6:0),colors:['#e49123','#ffc01f','#fff2bb']});
     }
     if(s.boost>boost){
       sound('boost');if(!motion.matches)fx.push({at:clock,a:s.a,colors:['#317868','#6ab8ac','#fff2bb']});
@@ -280,7 +281,7 @@
     if(g)dot.style.left=(100*g.z/track.distance)+'%';
     put($('meters'),Math.floor(s.z)+' / '+Math.round(track.distance)+' m');
     put($('time'),fmt(s.tick));
-    put($('speed'),(s.boost?'» ':'')+Math.round(R.speed(track,s,steering)*3.6)+' km/h');
+    put($('speed'),(s.boost?'» ':'')+Math.round(R.speed(track,s,s.air?0:steering)*3.6)+' km/h');
     const margin=$('margin');
     const hideMargin=!g||!playing;
     if(margin.hidden!==hideMargin)margin.hidden=hideMargin;
@@ -292,7 +293,7 @@
     let cue=t(tutorial()),style='';
     if(playing){
       cue=practice?t('practice'):s.boost?t('fly'):t('play');
-      if(s.air)cue=t('air');
+      if(s.air)cue=R.canTrim(s)?t('nudge'):(s.trim?(s.trim>0?'→ ':'← '):'')+t('air');
       if(warn&&warn.t<2.45){
         const ring=warn.e.w===6;
         style='alarm';
@@ -306,6 +307,11 @@
       ghost:g,warn,pred,signal:style==='now',motion:playing&&!modal});
     put($('tip'),cue);
     if($('tip').className!==style)$('tip').className=style;
+    for(const dir of [-1,1]){
+      const el=$(dir<0?'left':'right'),available=playing&&R.canTrim(s);
+      el.classList.toggle('nudge',available);
+      el.classList.toggle('risk',available&&R.landing(track,s,dir).unsafe);
+    }
     $('jump').classList.toggle('air',!!(s.air||s.lock));
     $('jump').classList.toggle('now',style==='now');
   }
@@ -334,6 +340,7 @@
   function turnStart(id,d){
     if(modal)return;
     if(mode==='ready')action('start');
+    if(R.canTrim(s)&&!nudge)nudge=d;
     directions.set(id,{d,tick:s.tick});
     $(d>0?'right':'left').classList.add('down');
   }
@@ -383,6 +390,7 @@
     if(drag?.id!==e.pointerId)return;
     const dx=e.clientX-drag.x;
     if(Math.abs(dx)>6){
+      if(!drag.moved&&R.canTrim(s)&&!nudge)nudge=Math.sign(dx);
       drag.moved=true;
       if(mode==='ready')action('start');
     }

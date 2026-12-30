@@ -1,6 +1,8 @@
 (() => {
   'use strict';
   const extraText = {
+    tilt: ["斜投","Toss","斜め投げ","빗겨 던지기","Lancer oblique","Schrägwurf","Tiro oblicuo","Lançar de lado","Ném xiên","Eğik atış","Lempar miring","斜投","Бросок под углом","Lancio obliquo"],
+    tiltHow: ["点箭头切换左斜、右斜或直落，也可按 Q、E、W。小猫越轻，横向滑得越远。虚线估算首次碰到猫堆的位置，投完恢复直落。","Cycle the arrow or press Q, E or W for left, right or straight. Lighter cats drift farther. The line estimates first contact. Each new drop starts straight.","矢印かQ・E・Wで左・右・真下を選択。軽い猫ほど横に飛びます。点線は接触の目安。投げると真下に戻ります。","화살표나 Q, E, W로 왼쪽, 오른쪽, 수직을 골라요. 가벼울수록 멀리 날아가요. 점선은 첫 접촉 예상이며 던지면 수직으로 돌아와요.","Touchez la flèche ou utilisez Q, E, W pour gauche, droite ou bas. Les chats légers vont plus loin. Le trait estime le contact. Chaque lancer repart à la verticale.","Pfeil antippen oder Q, E, W für links, rechts oder unten drücken. Leichte Katzen fliegen weiter. Die Linie schätzt den ersten Kontakt. Danach geht es wieder gerade abwärts.","Toca la flecha o usa Q, E, W para izquierda, derecha o abajo. Los ligeros llegan más lejos. La línea estima el contacto. Tras lanzar vuelve a la vertical.","Toque na seta ou use Q, E, W para esquerda, direita ou baixo. Gatos leves vão mais longe. A linha estima o contato. Depois volta à vertical.","Chạm mũi tên hoặc nhấn Q, E, W để ném trái, phải hay thẳng. Mèo nhẹ đi xa hơn. Nét đứt dự đoán lần chạm đầu. Sau đó lại thả thẳng.","Sol, sağ veya aşağı için oka ya da Q, E, W tuşlarına bas. Hafif kediler daha uzağa gider. Çizgi ilk teması gösterir. Sonra dikey atışa döner.","Ketuk panah atau tekan Q, E, W untuk kiri, kanan atau lurus. Kucing ringan meluncur lebih jauh. Garis memperkirakan sentuhan pertama. Setelah itu kembali lurus.","點箭頭切換左斜、右斜或直落，也可按 Q、E、W。小貓越輕，橫向滑得越遠。虛線估算首次碰到貓堆的位置，投完恢復直落。","Стрелка или Q, E, W задают бросок влево, вправо или вниз. Лёгкие котята летят дальше. Пунктир показывает первое касание. Затем направление снова вниз.","Tocca la freccia o usa Q, E, W per sinistra, destra o giù. I gatti leggeri vanno più lontano. La linea stima il contatto. Poi si torna in verticale."],
     classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico", "Về chế độ cổ điển", "Klasik moda dön", "Kembali ke mode klasik", "返回經典模式", "В классический режим", "Modalità classica"],
     paw: ["猫爪挑战","Paw challenge","肉球チャレンジ","냥발 도전","Défi patte","Pfotenmodus","Reto patita","Desafio da pata", "Thử thách chân mèo", "Pati mücadelesi", "Tantangan cakar", "貓爪挑戰", "Лапки", "Sfida delle zampe di gatto"],
     replay: ["最佳连锁回放","Best chain","連鎖再生","최고 연쇄","Revoir la série","Beste Kette","Ver cadena","Ver sequência", "Chuỗi tốt nhất", "En iyi zincir", "Rantai terbaik", "最佳連鎖回放", "Лучшая цепь", "La migliore catena"],
@@ -19,6 +21,7 @@
   const t = (key, values) => BooplandI18n.t('catMerge.' + key, values);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const game = E.createGame(), keys = new Set(), growth = [];
+  let tilt=0;
   let pawMode=false,seed=0,clip=null,frames=[],highlight=[],longest=0,until=0,lastSnap=-1;
   const bestKey=()=>pawMode?'boopland-cat-merge-paw-best':'boopland-cat-merge-best';
   const pendingScores = new Map();
@@ -95,7 +98,7 @@
   function updateUI(force = false) {
     const mode = game.mode, cooling = game.cooldown > 0;
     const warning = game.danger > .08 ? Math.max(1, Math.ceil(E.DANGER_TIME - game.danger)) : 0;
-    const signature = [mode, game.charge, pawMode, !!highlight.length, !!clip, game.score, best, game.highest, game.current, game.next, cooling, warning, sound, BooplandI18n.language].join('|');
+    const signature = [mode, tilt, game.charge, pawMode, !!highlight.length, !!clip, game.score, best, game.highest, game.current, game.next, cooling, warning, sound, BooplandI18n.language].join('|');
     if (!force && signature === uiSignature) return;
     uiSignature = signature;
     setText('score', game.score); setText('best', best);
@@ -114,6 +117,13 @@
     $('paw-start').hidden=mode==='paused';
     setText('repeat',plus('again'));setText('replay',plus('replay')+' ×'+longest);
     setText('paw-start',pawMode?plus('classic'):plus('paw'));
+    const arrow = tilt < 0 ? '↙' : tilt > 0 ? '↘' : '↓';
+    $('tilt').hidden = mode !== 'playing';
+    $('tilt').dataset.tilt = String(!!tilt);
+    $('tilt').title = plus('tilt') + ' · Q / E / W';
+    $('tilt').setAttribute('aria-label', plus('tilt') + ' ' + arrow);
+    setText('tilt', '↻ ' + arrow);
+    $('drop').firstElementChild.textContent = mode === 'playing' ? arrow : '↓';
     $('paws').hidden=!pawMode||mode!=='playing';
     for(const dir of ['left','right']){
       const b=$('paw-'+dir);b.disabled=!game.charge;
@@ -182,6 +192,7 @@
     clip=null;frames=[];highlight=[];longest=0;until=0;lastSnap=-1;
     if (pendingScores.has(bestKey())) saveBest();
     unlockAudio(); best = Math.max(best, readBest()); startBest = best; E.start(game);
+    tilt=0;
     game.paws=pawMode;game.charge=0;game.unlockedPaw=false;game.dropMerges=0;
     aim = E.WIDTH / 2; pointer = null; keys.clear(); particles = []; rings = []; labels = [];
     feedback = null; feedbackTime = 0; updateUI(true); canvas.focus({ preventScroll: true }); wake();
@@ -199,7 +210,9 @@
   }
   function place() {
     if ($('help-dialog').open) return;
-    unlockAudio(); E.drop(game, aim); aim = E.aimX(game, aim); handleEvents(); updateUI(); wake();
+    unlockAudio();
+    if (E.drop(game, aim, tilt)) tilt = 0;
+    aim = E.aimX(game, aim); handleEvents(); updateUI(); wake();
   }
   function act() {
     if(clip){stopClip();return;}
@@ -317,7 +330,13 @@
     landing = Math.max(E.SPAWN_Y, landing);
     ctx.globalAlpha = game.cooldown > 0 ? .28 : .84;
     const start = E.SPAWN_Y + radius + 5, contact = landing + radius - 2;
-    if (start < contact) {
+    if (tilt) {
+      const path = E.traceDrop(game,x,tilt);
+      const [endX,endY] = path.at(-1);
+      pencil(path, '#9e532a', 2.2, [4,5]);
+      ctx.fillStyle = '#efbc5840'; ctx.strokeStyle = '#9e532a'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(endX,endY,radius,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    } else if (start < contact) {
       pencil([[x,start],[x,contact-3]], '#667f59', 1.6, [3,6]);
       ctx.fillStyle = '#80955442'; ctx.strokeStyle = '#5e754c'; ctx.lineWidth = 1.35;
       ctx.beginPath(); ctx.ellipse(x,contact,radius*.74,3,0,0,Math.PI*2);
@@ -426,6 +445,14 @@
   function releasePointer(event) { if (pointer === event.pointerId) pointer = null; }
   canvas.addEventListener('pointercancel', releasePointer);
   canvas.addEventListener('lostpointercapture', releasePointer);
+  function lean(dir) {
+    if (game.mode !== 'playing' || clip || $('help-dialog').open) return;
+    tilt = dir;
+    updateUI();
+    canvas.focus({preventScroll:true});
+    wake();
+  }
+  $('tilt').onclick = () => lean(!tilt ? -1 : tilt < 0 ? 1 : 0);
   $('paw-start').onclick=()=>{pawMode=!pawMode;best=readBest();start();};
   $('repeat').onclick=()=>start(true);
   $('replay').onclick=()=>{clip={elapsed:0};updateUI(true);$('end-clip').focus({preventScroll:true});wake();};
@@ -448,6 +475,9 @@
   document.addEventListener('keydown',event=>{
     if($('help-dialog').open||event.ctrlKey||event.altKey||event.metaKey||event.target.closest('input,select,textarea'))return;
     if(clip){if(event.key==='Escape')stopClip();return;}
+    if(game.mode==='playing' && !event.repeat && ['KeyQ','KeyW','KeyE'].includes(event.code)){
+      event.preventDefault();lean(event.code==='KeyQ'?-1:event.code==='KeyE'?1:0);return;
+    }
     if(game.mode==='playing'&&game.charge&&!event.repeat&&['KeyA','KeyD'].includes(event.code)){push(event.code==='KeyA'?-1:1);return;}
     if(event.code==='ArrowLeft'||event.code==='ArrowRight'){
       if(game.mode==='playing'&&!event.target.closest('button,a')){event.preventDefault();keys.add(event.code);}return;

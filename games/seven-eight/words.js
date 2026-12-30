@@ -1,5 +1,7 @@
 BooplandI18n.register('seven-eight', {
   'zh-CN': {
+    jam: "自由拍",
+    jamRule: "用同一手牌逐拍走、挡、打（1/2/3）。每圈补回七张。独立练习，不记星。",
     title: '七拍撞八拍',
     goal: '七拍走挡打，对手八拍落锤。每圈换一次位置，抢先打中还能推迟下一锤。',
     help: '玩法',
@@ -49,6 +51,8 @@ BooplandI18n.register('seven-eight', {
     hitBoth: '红叉标出失误拍。箭锤撞拍时先推迟锤。',
   },
   en: {
+    jam: "Freestyle",
+    jamRule: "Play each beat with 1/2/3. Seven cards refill each loop. Practice gives no stars.",
     title: 'Seven Meets Eight',
     goal: 'Your seven beats meet an eight-beat hammer. Swap once per loop or strike early to delay the blow.',
     help: 'How to play',
@@ -99,6 +103,8 @@ BooplandI18n.register('seven-eight', {
     hitBoth: 'Red crosses mark misses. Delay the hammer to avoid a clash.',
   },
   ja: {
+    jam: "自由拍",
+    jamRule: "1/2/3で1拍ずつ。毎周7枚を補充。練習は星なし。",
     title: '7拍と8拍',
     goal: '7拍の技で8拍のハンマーに挑もう。毎周1回入れ替え、先に打てばハンマーが遅れる。',
     help: '遊び方',
@@ -148,6 +154,8 @@ BooplandI18n.register('seven-eight', {
     hitBoth: '赤印がミス。同時なら槌を遅らせよう。',
   },
   ko: {
+    jam: "자유 박자",
+    jamRule: "1/2/3으로 한 박씩 써요. 매 바퀴 일곱 장을 다시 받아요. 연습은 별이 없어요.",
     title: '일곱 박자와 여덟 박자',
     goal: '일곱 박자로 여덟 박자 망치에 맞서요. 한 바퀴에 한 번 바꾸고 먼저 치면 망치가 늦어져요.',
     help: '게임 방법',
@@ -197,6 +205,8 @@ BooplandI18n.register('seven-eight', {
     hitBoth: '빨간 표시가 실수예요. 겹치면 망치를 늦춰요.',
   },
   fr: {
+    jam: "Impro",
+    jamRule: "Joue chaque temps avec 1/2/3. Sept cartes par tour. Entraînement sans étoiles.",
     title: 'Sept contre huit',
     goal: 'Sept temps contre un marteau à huit temps. Permute une fois par tour ou frappe en avance pour le retarder.',
     help: 'Comment jouer',
@@ -247,6 +257,8 @@ BooplandI18n.register('seven-eight', {
     hitBoth: 'Croix rouges pour les ratés. Décale le marteau en cas de conflit.',
   },
   de: {
+    jam: "Freispiel",
+    jamRule: "Mit 1/2/3 jeden Schlag spielen. Pro Runde sieben Karten. Übung ohne Sterne.",
     title: 'Sieben gegen acht',
     goal: 'Sieben Schläge gegen den Achtertakt. Tausche einmal pro Runde oder verzögere den Hammer mit einem frühen Treffer.',
     help: 'Spielregeln',
@@ -297,6 +309,8 @@ BooplandI18n.register('seven-eight', {
     hitBoth: 'Rot zeigt Fehler. Bei Kollision Hammer verzögern.',
   },
   es: {
+    jam: "Libre",
+    jamRule: "Usa 1/2/3 en cada pulso. Recibes siete cartas por vuelta. Práctica sin estrellas.",
     title: 'Siete contra ocho',
     goal: 'Siete tiempos contra un martillo de ocho. Cambia una vez por vuelta o golpea antes para retrasarlo.',
     help: 'Cómo jugar',
@@ -347,6 +361,8 @@ BooplandI18n.register('seven-eight', {
     hitBoth: 'Las cruces indican fallos. Retrasa el martillo si coinciden.',
   },
   'pt-BR': {
+    jam: "Livre",
+    jamRule: "Use 1/2/3 por batida. Sete cartas a cada volta. Treino sem estrelas.",
     title: 'Sete contra oito',
     goal: 'Sete tempos contra um martelo de oito. Troque uma vez por volta ou ataque antes para atrasá-lo.',
     help: 'Como jogar',
@@ -397,6 +413,8 @@ BooplandI18n.register('seven-eight', {
     hitBoth: 'Cruzes mostram falhas. Atrase o martelo se coincidirem.',
   },
   "vi": {
+    jam: "Tự do",
+    jamRule: "Dùng 1/2/3 mỗi nhịp. Mỗi vòng lại đủ bảy lá. Tập không nhận sao.",
     "title": "Bảy nhịp gặp tám nhịp",
     "goal": "Bạn đi, đỡ và đánh theo vòng 7 nhịp, đối thủ nện búa mỗi 8 nhịp. Đổi chỗ hai thẻ một lần mỗi vòng. Đánh sớm một nhịp để làm chậm búa.",
     "help": "Cách chơi",
@@ -446,6 +464,8 @@ BooplandI18n.register('seven-eight', {
     "hitBoth": "Dấu × đỏ chỉ nhịp sai. Nếu tên và búa trùng nhịp, hãy làm chậm búa trước."
   },
   "tr": {
+    jam: "Serbest",
+    jamRule: "Her vuruşta 1/2/3 kullan. Her tur yedi kart yenilenir. Yıldızsız alıştırma.",
     "title": "Yediye karşı sekiz",
     "goal": "Senin adım, savunma ve saldırı düzenin 7 vuruşta, rakibin çekici 8 vuruşta tekrar eder. Her turda bir kez kartları değiştir. Bir vuruş erken saldırıp çekici geciktir.",
     "help": "Nasıl oynanır",
@@ -495,6 +515,8 @@ BooplandI18n.register('seven-eight', {
     "hitBoth": "Kırmızı × hatalı vuruşu gösterir. Okla çekiç çakışıyorsa önce çekici geciktir."
   },
   "id": {
+    jam: "Bebas",
+    jamRule: "Pilih 1/2/3 tiap ketukan. Tujuh kartu diisi tiap putaran. Latihan tanpa bintang.",
     "title": "Tujuh Lawan Delapan",
     "goal": "Kamu melangkah, menangkis, dan menyerang dalam 7 ketukan. Lawan mengayun palu tiap 8 ketukan. Tukar kartu sekali per putaran dan serang lebih awal untuk menunda palu.",
     "help": "Cara bermain",
@@ -544,6 +566,8 @@ BooplandI18n.register('seven-eight', {
     "hitBoth": "Tanda × merah menunjukkan ketukan yang salah. Jika panah dan palu bersamaan, tunda palu lebih dulu."
   },
   "zh-TW": {
+    jam: "自由拍",
+    jamRule: "用同一手牌逐拍走、擋、打（1/2/3）。每圈補回七張。獨立練習，不記星。",
     "title": "七拍撞八拍",
     "goal": "七拍走擋打，對手八拍落錘。每圈換一次位置，搶先打中還能推遲下一錘。",
     "help": "玩法",
@@ -593,6 +617,8 @@ BooplandI18n.register('seven-eight', {
     "hitBoth": "紅叉標出失誤拍。箭錘撞拍時先推遲錘。"
   },
   "ru": {
+    jam: "Экспромт",
+    jamRule: "Выбирайте 1/2/3 на каждый такт. Семь карт на круг. Тренировка без звёзд.",
     "title": "Семь против восьми",
     "goal": "Вы ходите, защищаетесь и бьёте в ритме из 7 долей. Молот бьёт каждую 8-ю. За круг можно один раз поменять карты местами. Ударьте раньше, чтобы задержать молот.",
     "help": "Как играть",
@@ -642,6 +668,8 @@ BooplandI18n.register('seven-eight', {
     "hitBoth": "Красным × отмечены ошибки. Если стрела и молот совпадут, заранее задержите молот."
   },
   "it": {
+    jam: "Libero",
+    jamRule: "Gioca ogni battito con 1/2/3. Sette carte per giro. Esercizio senza stelle.",
     "title": "Sette contro otto",
     "goal": "Passo, parata e attacco si ripetono in 7 tempi. Il martello colpisce ogni 8. Scambia due carte una volta per giro e anticipa il colpo per ritardare il martello.",
     "help": "Come si gioca",

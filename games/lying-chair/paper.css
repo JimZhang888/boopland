@@ -925,3 +925,48 @@ body.inRun #folio {
     padding-inline: 1px;
   }
 }
+
+#evidence {
+  --mint: #32644d;
+  padding: 10px;
+  background: #f7eed7;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin: 10px auto;
+  font-size: 15px;
+}
+#evidence .witness-row {
+  display: grid;
+  grid-template-columns: 22px repeat(var(--seats), minmax(0, 1fr));
+  gap: 3px;
+  align-items: center;
+  text-align: center;
+  border-radius: 6px;
+  margin: 3px 0;
+  min-height: 24px;
+}
+#evidence .duplicate { background: #efdcc3; }
+#evidence .yes { color: var(--mint); }
+#evidence .no { color: #a13e28; }
+#evidence button { padding: 4px 2px; min-width: 0; min-height: 44px; }
+#evidence button[aria-pressed="true"] { background: #efbc61; color: #583a28; }
+#evidence button[data-listen][aria-pressed="true"], #evidence .primary {
+  background: var(--mint);
+  color: white;
+}
+#evidence .witness-end {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+#evidence .primary { padding-inline: 10px; }
+@media(max-width:360px) {
+  #evidence { margin-inline: -5px; padding-inline: 5px; }
+}
+@media(max-height:415px) and (orientation:landscape) {
+  #evidence { font-size: 14px; padding: 4px 10px; }
+  #evidence .witness-row { margin-block: 2px; min-height: 20px; }
+  #evidence p { margin: 3px 0; }
+}

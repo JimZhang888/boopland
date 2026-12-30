@@ -1,5 +1,11 @@
 BooplandI18n.register('pencil-sudoku', {
   "zh-CN": {
+    "cutGroup": "划去",
+    "endGroup": "取消",
+    "groupStart": "已补候选。长按有笔记的格子或按 G 圈组选数。",
+    "groupPick": "同一行、列或宫内，圈出的格数要等于候选数的种数。",
+    "groupReady": "这组数字已被占用。点划去确认红线，点圈内格可改选。",
+    "groupTip": "补候选后，长按首格，再点同一行、列或宫的其他空格。若两格只有相同的两种候选，便能从其他格划去这两个数。也可圈三格或四格。用 G 选格，回车确认，Esc 取消。",
     "title": "铅笔数独",
     "intro": "两分钟入门",
     "easy": "初级",
@@ -96,6 +102,12 @@ BooplandI18n.register('pencil-sudoku', {
     "how": "补候选会按当前行列宫重写全盘笔记。提示可逐步排除，检查会定位错填。回放只看当前未撤销的步骤。题本里可自定义题面。"
   },
   "en": {
+    "cutGroup": "Cross off",
+    "endGroup": "Cancel",
+    "groupStart": "Notes filled. Hold a marked cell or press G to group cells.",
+    "groupPick": "In a row, column or box, match the number of cells to distinct candidates.",
+    "groupReady": "Digits reserved. Cross off red marks or tap a grouped cell to revise.",
+    "groupTip": "Fill notes, hold a cell, then tap others in its row, column or box. Two cells limited to two digits let you cross those digits off elsewhere. Try triples or quads too. G selects, Enter applies, Esc cancels.",
     "title": "Pencil Sudoku",
     "intro": "Two-minute warm-up",
     "easy": "Easy",
@@ -192,6 +204,12 @@ BooplandI18n.register('pencil-sudoku', {
     "how": "Auto notes replaces all notes from the current grid. Hint explains deductions. Check locates errors. Replay shows steps still in effect. Create grids in the puzzle book."
   },
   "ja": {
+    "cutGroup": "消去",
+    "endGroup": "取消",
+    "groupStart": "候補を記入。候補のあるマスを長押し、または G でグループ化。",
+    "groupPick": "同じ行・列・ブロックでマス数と候補の種類数をそろえます。",
+    "groupReady": "数字を確保しました。消去で赤線を確定。選択マスをタップで修正。",
+    "groupTip": "候補を記入後、最初のマスを長押しし、同じ行・列・ブロックをタップ。2 マスで候補が 2 種類なら他のマスから消せます。3、4 マスでも可能。G で選択、Enter で確定、Esc で取消。",
     "title": "えんぴつ数独",
     "intro": "2分で入門",
     "easy": "初級",
@@ -288,6 +306,12 @@ BooplandI18n.register('pencil-sudoku', {
     "how": "候補一括で全メモを更新。ヒントは除外の手順、確認は誤りを示します。再生は取り消し前の手を除きます。問題帳で自作できます。"
   },
   "ko": {
+    "cutGroup": "지우기",
+    "endGroup": "취소",
+    "groupStart": "후보를 채웠어요. 메모 칸을 길게 누르거나 G로 묶으세요.",
+    "groupPick": "같은 행·열·구역에서 칸 수와 후보의 종류 수를 맞추세요.",
+    "groupReady": "숫자가 묶였어요. 빨간 표시를 지우거나 선택한 칸을 다시 누르세요.",
+    "groupTip": "후보를 채운 뒤 한 칸을 길게 누르고 같은 행·열·구역의 칸을 누르세요. 두 칸의 후보가 두 종류면 다른 칸에서 지울 수 있어요. 세 칸, 네 칸도 가능해요. G 선택, Enter 적용, Esc 취소.",
     "title": "연필 스도쿠",
     "intro": "2분 입문",
     "easy": "초급",
@@ -384,6 +408,12 @@ BooplandI18n.register('pencil-sudoku', {
     "how": "자동 메모는 현재 판에 따라 모든 메모를 바꿔요. 힌트는 추론, 검사는 오답을 보여 줘요. 되돌린 수는 재생되지 않아요. 문제집에서 직접 만들 수 있어요."
   },
   "fr": {
+    "cutGroup": "Barrer",
+    "endGroup": "Annuler",
+    "groupStart": "Notes remplies. Appui long sur une note ou G pour grouper.",
+    "groupPick": "Même ligne, colonne ou bloc : autant de cases que de candidats distincts.",
+    "groupReady": "Chiffres réservés. Barrez les marques rouges ou touchez une case pour ajuster.",
+    "groupTip": "Remplissez les notes, maintenez une case puis touchez les autres dans la même ligne, colonne ou région. Deux cases limitées à deux chiffres les excluent ailleurs. Essayez aussi avec trois ou quatre cases. G sélectionne, Entrée valide, Échap annule.",
     "title": "Sudoku au crayon",
     "intro": "Échauffement en 2 min",
     "easy": "Facile",
@@ -480,6 +510,12 @@ BooplandI18n.register('pencil-sudoku', {
     "how": "Auto remplace les notes selon la grille. Indice explique les déductions. Vérifier repère les erreurs. Revoir exclut les coups annulés. Créez une grille dans le carnet."
   },
   "de": {
+    "cutGroup": "Streichen",
+    "endGroup": "Zurück",
+    "groupStart": "Notizen ergänzt. Feld mit Notizen halten oder G drücken.",
+    "groupPick": "In Reihe, Spalte oder Block genauso viele Felder wie verschiedene Kandidaten wählen.",
+    "groupReady": "Ziffern belegt. Rote Markierungen streichen oder Auswahl antippen und ändern.",
+    "groupTip": "Nach dem Ausfüllen ein Feld halten, dann weitere in Reihe, Spalte oder Block antippen. Haben zwei Felder nur zwei mögliche Ziffern, können diese anderswo gestrichen werden. Auch mit drei oder vier Feldern. G wählt, Enter bestätigt, Esc bricht ab.",
     "title": "Bleistift-Sudoku",
     "intro": "Zwei-Minuten-Einstieg",
     "easy": "Leicht",
@@ -576,6 +612,12 @@ BooplandI18n.register('pencil-sudoku', {
     "how": "Automatik ersetzt alle Notizen anhand des Rasters. Tipps erklären Schritte. Prüfen findet Fehler. Der Rückblick lässt widerrufene Züge aus. Eigene Rätsel gibt es im Heft."
   },
   "es": {
+    "cutGroup": "Tachar",
+    "endGroup": "Cancelar",
+    "groupStart": "Notas listas. Mantén pulsada una casilla con notas o pulsa G.",
+    "groupPick": "En fila, columna o bloque elige tantas casillas como candidatos distintos.",
+    "groupReady": "Cifras reservadas. Tacha las marcas rojas o toca una casilla para ajustar.",
+    "groupTip": "Rellena las notas, mantén una casilla y toca otras de su fila, columna o bloque. Si dos casillas solo admiten dos cifras, táchalas en las demás. Prueba también con tres o cuatro. G selecciona, Intro aplica y Esc cancela.",
     "title": "Sudoku a lápiz",
     "intro": "Inicio en dos minutos",
     "easy": "Fácil",
@@ -672,6 +714,12 @@ BooplandI18n.register('pencil-sudoku', {
     "how": "Autonotas reemplaza las notas según el tablero. Pista explica deducciones. Revisar localiza errores. Repaso omite jugadas deshechas. Crea sudokus en el cuaderno."
   },
   "pt-BR": {
+    "cutGroup": "Riscar",
+    "endGroup": "Cancelar",
+    "groupStart": "Notas prontas. Segure uma casa com notas ou pressione G.",
+    "groupPick": "Na linha, coluna ou bloco, escolha tantas casas quantos candidatos distintos.",
+    "groupReady": "Dígitos reservados. Risque as marcas vermelhas ou toque em uma casa para ajustar.",
+    "groupTip": "Preencha as notas, segure uma casa e toque em outras na mesma linha, coluna ou bloco. Se duas casas admitem só dois dígitos, risque-os nas outras. Tente também com três ou quatro. G seleciona, Enter aplica e Esc cancela.",
     "title": "Sudoku a lápis",
     "intro": "Aquecimento de 2 min",
     "easy": "Fácil",
@@ -768,6 +816,12 @@ BooplandI18n.register('pencil-sudoku', {
     "how": "Auto substitui todas as notas conforme a grade. Dica explica deduções. Conferir localiza erros. Rever ignora jogadas desfeitas. Crie grades no caderno."
   },
   "vi": {
+    "cutGroup": "Gạch",
+    "endGroup": "Hủy",
+    "groupStart": "Đã điền ghi chú. Giữ ô có ghi chú hoặc nhấn G để nhóm ô.",
+    "groupPick": "Trong hàng, cột hoặc khối, chọn số ô bằng số ứng viên khác nhau.",
+    "groupReady": "Đã giữ số. Gạch các dấu đỏ hoặc chạm ô đã chọn để sửa.",
+    "groupTip": "Điền ghi chú, giữ một ô rồi chạm các ô cùng hàng, cột hoặc khối. Nếu hai ô chỉ có hai số khả dĩ, hãy gạch chúng ở các ô khác. Thử cả nhóm ba hoặc bốn ô. G chọn, Enter áp dụng, Esc hủy.",
     "title": "Sudoku bút chì",
     "intro": "Khởi động 2 phút",
     "easy": "Dễ",
@@ -864,6 +918,12 @@ BooplandI18n.register('pencil-sudoku', {
     "how": "Bổ sung ứng viên viết lại toàn bộ ghi chú theo hàng, cột và khối. Gợi ý chỉ cách loại từng bước. Kiểm tra tìm ô điền sai. Xem lại bỏ qua các bước đã hoàn tác. Bạn có thể tự tạo đề trong bộ đề."
   },
   "tr": {
+    "cutGroup": "Çiz",
+    "endGroup": "İptal",
+    "groupStart": "Notlar doldu. Notlu hücreyi basılı tut ya da G ile grupla.",
+    "groupPick": "Bir satır, sütun veya kutuda farklı aday sayısı kadar hücre seç.",
+    "groupReady": "Sayılar ayrıldı. Kırmızıları çiz veya seçili hücreye dokunup değiştir.",
+    "groupTip": "Notları doldur. Bir hücreyi basılı tut, aynı satır, sütun veya kutudakilere dokun. İki hücrede yalnız iki aday varsa diğerlerinden sil. Üçlü ve dörtlü grupları da dene. G seçer, Enter uygular, Esc iptal eder.",
     "title": "Kalemle sudoku",
     "intro": "İki dakikalık ısınma",
     "easy": "Kolay",
@@ -960,6 +1020,12 @@ BooplandI18n.register('pencil-sudoku', {
     "how": "Otomatik notlar satır, sütun ve bloklara göre tüm notları yeniden yazar. İpucu adım adım elemeyi gösterir. Kontrol et hatalı hücreyi bulur. İzle yalnızca geri alınmamış hamleleri gösterir. Kitapta kendi bulmacanı oluşturabilirsin."
   },
   "id": {
+    "cutGroup": "Coret",
+    "endGroup": "Batal",
+    "groupStart": "Catatan terisi. Tahan sel bercatatan atau tekan G untuk mengelompokkan.",
+    "groupPick": "Dalam satu baris, kolom, atau kotak, pilih sel sebanyak angka kandidat unik.",
+    "groupReady": "Angka sudah terpakai. Coret tanda merah atau ketuk sel terpilih untuk mengubah.",
+    "groupTip": "Isi catatan, tahan satu sel lalu ketuk sel lain di baris, kolom, atau kotak yang sama. Jika dua sel hanya memiliki dua kandidat, coret keduanya di sel lain. Coba juga kelompok tiga atau empat. G memilih, Enter menerapkan, Esc membatalkan.",
     "title": "Sudoku Pensil",
     "intro": "Pemanasan 2 menit",
     "easy": "Mudah",
@@ -1056,6 +1122,12 @@ BooplandI18n.register('pencil-sudoku', {
     "how": "Catatan otomatis menulis ulang semua catatan sesuai baris, kolom, dan blok. Petunjuk menunjukkan cara mencoret kandidat bertahap. Periksa menemukan isian yang salah. Putar hanya menampilkan langkah yang belum dibatalkan. Buat soal sendiri di buku."
   },
   "zh-TW": {
+    "cutGroup": "劃去",
+    "endGroup": "取消",
+    "groupStart": "已補候選。長按有筆記的格子或按 G 圈選一組。",
+    "groupPick": "同一行、列或宮內，圈出的格數要等於候選數的種類數。",
+    "groupReady": "這組數字已被占用。點劃去確認紅線，點圈內格可改選。",
+    "groupTip": "補候選後，長按首格，再點同一行、列或宮的其他空格。若兩格只有相同的兩種候選，便能從其他格劃去這兩個數。也可圈三格或四格。用 G 選格，Enter 確認，Esc 取消。",
     "title": "鉛筆數獨",
     "intro": "兩分鐘入門",
     "easy": "初級",
@@ -1152,6 +1224,12 @@ BooplandI18n.register('pencil-sudoku', {
     "how": "補候選會按當前行列宮重寫全盤筆記。提示可逐步排除，檢查會定位錯填。回放只看當前未復原的步驟。題本里可自定義題面。"
   },
   "ru": {
+    "cutGroup": "Убрать",
+    "endGroup": "Отмена",
+    "groupStart": "Пометки готовы. Удерживайте клетку с пометками или нажмите G.",
+    "groupPick": "В ряду, столбце или блоке число клеток должно совпасть с числом разных кандидатов.",
+    "groupReady": "Цифры заняты. Уберите красные пометки или измените выбор касанием.",
+    "groupTip": "Заполните пометки, удерживайте клетку и выберите другие в том же ряду, столбце или блоке. Если двум клеткам подходят лишь две цифры, уберите их из остальных. Можно выбрать три или четыре клетки. G выбирает, Enter применяет, Esc отменяет.",
     "title": "Судоку карандашом",
     "intro": "Разминка за 2 минуты",
     "easy": "Легко",
@@ -1248,6 +1326,12 @@ BooplandI18n.register('pencil-sudoku', {
     "how": "Автозаметки заменяют все пометки с учётом строк, столбцов и блоков. Подсказка объясняет исключения по шагам. Проверка находит ошибку. Повтор пропускает отменённые ходы. В сборнике можно создать свою задачу."
   },
   "it": {
+    "cutGroup": "Barra",
+    "endGroup": "Annulla",
+    "groupStart": "Note pronte. Tieni premuta una casella con note o premi G.",
+    "groupPick": "In riga, colonna o blocco scegli tante caselle quanti sono i candidati distinti.",
+    "groupReady": "Cifre riservate. Barra i segni rossi o tocca una casella scelta per cambiare.",
+    "groupTip": "Compila le note, tieni premuta una casella e toccane altre nella stessa riga, colonna o blocco. Se due caselle ammettono solo due cifre, barrale nelle altre. Prova anche con tre o quattro. G seleziona, Invio applica, Esc annulla.",
     "title": "Sudoku a matita",
     "intro": "Riscaldamento di 2 minuti",
     "easy": "Facile",

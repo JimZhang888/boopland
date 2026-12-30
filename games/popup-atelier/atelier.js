@@ -15,6 +15,8 @@
   on:'M2 9h4l6-5v16l-6-5H2Z M16 8q4 4 0 8 M19 5q6 7 0 14',
   off:'M2 9h4l6-5v16l-6-5H2Z M16 9l6 6M16 15l6-6',
   down:'M6 9L12 15L18 9',view:'M2 12Q12-3 22 12Q12 27 2 12Z M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+  cross:'M3 12H21M8 7L3 12L8 17M16 7L21 12L16 17M12 3V7M12 17V21',
+  right:'M3 12H21M15 6L21 12L15 18',left:'M21 12H3M9 6L3 12L9 18',
   clip:'M14 2L4 14H11L10 22L20 9H13Z',
   remove:'M3 6H21 M6 6L7 21H17L18 6 M9 6V3H15V6 M10 10V17 M14 10V17',
   undo:'M10 5L4 11L10 17 M4 11H14Q21 11 21 19',
@@ -78,7 +80,7 @@
    for(let i=0;i<p.length;i++){
      const a=p[i],q=l?.pieces[i];
      if(!a||!Number.isInteger(a.id)||!F.dies[a.id]||![1,-1].includes(a.dir)||typeof a.fast!=='boolean'||
-       a.lock!==(q?.lock??false)||(q&&q.id!==a.id)||!Number.isInteger(a.slot)||a.slot< -1||a.slot>=12||
+       (a.cross!==undefined&&(l||a.cross!==true))||a.lock!==(q?.lock??false)||(q&&q.id!==a.id)||!Number.isInteger(a.slot)||a.slot< -1||a.slot>=12||
        (q?.lock&&(a.slot!==q.slot||a.dir!==q.dir||a.fast))||
        (a.slot>=0&&(used.has(a.slot)||(l&&!(a.slot in l.slots)))))return false;
      used.add(a.slot);if(a.fast)count++;
@@ -184,6 +186,15 @@
    pieces=old.pieces;theme=old.theme;selected=old.selected;if(!free)steps[n]=old.count;tap();refresh();
  }
  function flip(){if(active()&&!active().lock)change(()=>{active().dir*=-1;});}
+ const direction=q=>q?.cross?(q.dir===1?'right':'left'):(q?.dir===-1?'rear':'front');
+ function cross(){
+   const q=active();
+   if(!free||!q||q.lock)return;
+   change(()=>{
+     if(q.cross)delete q.cross;else q.cross=true;
+     tip=[direction(q)];
+   });
+ }
  function clip(){
    if(!fastMode()||!active()||active().lock)return;
    change(()=>{const a=!active().fast;pieces.forEach(p=>p.fast=false);active().fast=a;});
@@ -271,7 +282,7 @@
    for(const i of display){
      const p=pieces[i],b=button('',()=>select(i),p.lock?'fixed':'');
      b.setAttribute('aria-pressed',i===selected);b.dataset.piece=i;
-     label(b,name(p)+' · '+t(p.lock?'fixed':p.dir===1?'front':'rear'));
+     label(b,name(p)+' · '+t(p.lock?'fixed':direction(p)));
      b.append(pic(p.id));
      if(p.slot>=0){const mark=document.createElement('em');mark.textContent=p.lock?'•':p.fast?'ϟ':'✓';b.append(mark);}
      $('pieces').append(b);
@@ -297,7 +308,10 @@
    $('clip').classList.toggle('point',guide?.key==='fast'||!free&&n===4&&q?.id===1&&q?.slot>=0&&!q?.fast);
    $('flip').disabled=locked;
    $('flip').classList.toggle('point',guide?.key==='dir'||!free&&((n===1&&pieces[0].dir<0)||(n===2&&q===pieces[1]&&q.dir<0)));
-   const d=q?.dir===-1?'rear':'front';
+   $('cross').hidden=!free;$('cross').disabled=locked;
+   $('cross').setAttribute('aria-pressed',String(!!q?.cross));
+   label($('cross'),t('cross')+' · '+t('crossRule'));
+   const d=direction(q);
    $('flip').querySelector('i').innerHTML=icon(d);
    $('flip').querySelector('span').textContent=t('flip');
    label($('flip'),t('flip')+' · '+t(d));
@@ -412,7 +426,7 @@
      }
      box('actions').append(button(t(free?'resume':'free'),()=>enter(n,!free),'primary'));
    }else if(type==='help'){
-     for(const k of ['how','how2','how3','how4','star','keys'])paragraph(t(k),k==='keys');
+     for(const k of ['how','how2','how3','how4','crossRule','star','keys'])paragraph(t(k),k==='keys');
      box('actions').append(button(t('hint'),()=>{closeModal();hint();}),button(t(free?'resume':'free'),()=>enter(n,!free),'primary'));
      if(free)el.lastChild.firstChild.remove();
    }else if(type==='palette'){
@@ -562,6 +576,7 @@
  $('hint').onclick=hint;$('undo').onclick=undo;$('reset').onclick=reset;
  $('flip').onclick=flip;$('clip').onclick=clip;$('try').onclick=play;
  $('paper').onclick=()=>change(()=>theme=(theme+1)%4);
+ $('cross').onclick=cross;
  $('view').onclick=toggleView;$('remove').onclick=remove;
  slider.oninput=scrub;
  slider.onchange=()=>{if(progress===1&&!animation)finish();};
@@ -571,7 +586,7 @@
    if(e.target===slider&&['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
    if(e.key===' '&&e.target.closest('a,button'))return;
    if((e.ctrlKey||e.metaKey)&&(e.shiftKey||e.key.toLowerCase()!=='z'))return;
-   const codes={f:flip,z:undo,r:reset,h:hint,c:clip,v:toggleView,' ':play};
+   const codes={x:cross,f:flip,z:undo,r:reset,h:hint,c:clip,v:toggleView,' ':play};
    const key=e.key.toLowerCase();
    if(codes[key]){e.preventDefault();codes[key]();}
    else if(/^[1-9]$/.test(key))select(+key-1);

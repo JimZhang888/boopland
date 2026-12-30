@@ -7,7 +7,7 @@
   const $=selector=>document.querySelector(selector);
   const t=(key,values)=>BooplandI18n.t("tumble."+key,values);
   const P=ToyPhysics, L=ToyLevels, mode=matchMedia("(prefers-reduced-motion: reduce)");
-  const table=$("#table"),ctx=table.getContext("2d"),dialog=$("dialog");
+  const scrub=$("#scrub"),table=$("#table"),ctx=table.getContext("2d"),dialog=$("dialog");
   if(!window.BooplandProgress)return;
   const localProgress=window.BooplandProgress({
     merge(next,other){
@@ -96,26 +96,68 @@
     motion={steps,replay,i:0,elapsed:0,last:0};
     refresh();
   }
+  // A replay can branch at any recorded frame. The experiment never
+  // reaches commit(), changes the original steps, or writes to the book.
+  const replayStep=()=>motion.steps[motion.i];
+  const lastFrame=()=>Math.max(0,Math.floor((Math.round(replayStep().turn.time*120)-1)/2));
+  function pose(){
+    const m=motion,{turn,id,from}=replayStep();
+    if(m.trial){
+      const {turn:result}=m.trial;
+      paint(result.state,"",result.hit,{from,id,pos:result.time+2,speed:1,captures:result.captures});
+      updateCounts(result.state,"–");
+      return;
+    }
+    const frames=turn.frames,view=frames[m.seek];
+    paint(view,"",false,{from,id,pos:m.seek/60,speed:1,captures:turn.captures});
+    for(const p of pieces(view)){
+      halo(p,"#4e713d",true);
+      const x=X(p.x),y=Y(p.y),size=Math.max(12,unit*.32);
+      oval(x,y,size*.75,size*.75,"#fff8df");ctx.fillStyle="#40582f";
+      ctx.textAlign="center";ctx.font="bold "+size+"px Georgia";ctx.fillText(p.id,x,y+size*.34);ctx.textAlign="start";
+    }
+    updateCounts(view,"–");
+  }
+  function seek(frame){
+    if(!watching())return;
+    motion.seek=Math.min(lastFrame(),Math.max(0,frame));
+    motion.trial=null;motion.hold=true;
+    scrub.value=motion.seek;refresh();
+  }
+  function split(id){
+    if(!motion?.hold||motion.trial)return;
+    const {from,id:first,turn}=replayStep(),frame=motion.seek;
+    if(!pieces(turn.frames[frame]).some(p=>p.id===id))return;
+    const revised=P.turn(level,from,first,true,{id,frame});
+    motion.trial={turn:revised,id,frame};
+    motion.hold=false;motion.elapsed=0;motion.last=0;
+    refresh();
+  }
+  scrub.onpointerdown=()=>seek(Number(scrub.value));
+  scrub.oninput=()=>seek(Number(scrub.value));
   let away=false;
   window.addEventListener("blur",()=>{away=true;press=null});
   window.addEventListener("focus",()=>{away=false;if(motion)motion.last=0;schedule()});
   function tick(time){
     frame=0;
-    if(!motion || away || document.hidden || dialog.open)return;
-    const m=motion,step=m.steps[m.i],{turn,from,id}=step;
+    if(!motion || motion.hold || away || document.hidden || dialog.open)return;
+    const m=motion,step=m.steps[m.i],{from,id}=step,turn=m.trial?.turn??step.turn;
     const dt=m.last?Math.min((time-m.last)/1000,.05):0;
     m.last=time;m.elapsed+=dt;
-    const lead=m.replay ? .34 : 0;
+    const lead=m.replay&&!m.trial ? .34 : 0;
     const speed=mode.matches?4:m.replay?Math.max(1.18,turn.time/1.65):Math.max(1.42,turn.time/1.85);
-    const pos=(m.elapsed-lead)*speed;
+    const pos=(m.elapsed-lead)*speed+(m.trial?.frame||0)/60;
+    if(m.replay&&!m.trial)scrub.value=Math.min(lastFrame(),Math.max(0,Math.floor(pos*60)));
     if(pos<0)paint(from,id);
     else{
       const n=Math.min(turn.frames.length-1,Math.floor(pos*60));
       const visible=turn.frames[n];
       paint(visible,"",pos>=turn.time && turn.hit,{from,id,pos,speed,captures:turn.captures});
-      updateCounts(visible, level.limit-(m.replay?m.i:history.length)-1);
+      if(m.trial)paperBits(step.turn.frames[m.trial.frame].find(p=>p.id===m.trial.id),m.elapsed/.36,false);
+      updateCounts(visible,m.trial?"–":level.limit-(m.replay?m.i:history.length)-1);
     }
     if(pos>turn.time+(turn.hit ? .2 : .12)*speed){
+      if(m.trial){m.hold=true;refresh();return}
       if(m.i+1<m.steps.length){m.i++;m.elapsed=0;refresh();return}
       motion=null;
       if(!m.replay){commit(id,turn);save()}
@@ -124,7 +166,7 @@
     schedule();
   }
   function schedule(){
-    if(running() && !frame && !document.hidden && !dialog.open)frame=requestAnimationFrame(tick);
+    if(running() && !motion.hold && !frame && !document.hidden && !dialog.open)frame=requestAnimationFrame(tick);
   }
   function resize(){
     ({width,height}=table.getBoundingClientRect());
@@ -137,7 +179,7 @@
     unit=Math.min(width/(avail+.45),height/(top+1.42),125);
     centerX=width/2-(level.right+level.left)*unit/2;
     ground=height/2+unit*(top-.32)/2;
-    if(!running()){paint();targets()}else if(dialog.open)paint();else schedule();
+    if(!running()){paint();targets()}else if(motion.hold)pose();else if(dialog.open)paint();else schedule();
   }
   const X=x=>centerX+x*unit,Y=y=>ground-y*unit;
   function stroke(points,color,width,dash=[]){
@@ -264,10 +306,10 @@
     const rect=table.getBoundingClientRect();
     return [(e.clientX-rect.left-centerX)/unit,(ground-e.clientY+rect.top)/unit];
   }
-  function pick(e){
+  function pick(e,view=state){
     const [x,y]=point(e);
     let nearest,score=Infinity,solid=false;
-    for(const p of state){
+    for(const p of view){
       const dx=x-p.x,dy=y-p.y,c=Math.cos(p.a),s=Math.sin(p.a);
       const a=Math.abs(dx*c+dy*s)-p.w/2,b=Math.abs(dy*c-dx*s)-p.h/2;
       const d=Math.max(a,b);
@@ -277,7 +319,13 @@
     return !solid && score<Math.min(.2,8/unit)?nearest:"";
   }
   table.addEventListener("pointerdown",e=>{
-    if(phase || running() || !e.isPrimary || e.button!==0)return;
+    if(!e.isPrimary || e.button!==0)return;
+    if(watching()){
+      if(!motion.hold||motion.trial)seek(Number(scrub.value));
+      else split(pick(e,replayStep().turn.frames[motion.seek]));
+      return;
+    }
+    if(phase || running())return;
     table.setPointerCapture(e.pointerId);
     press={id:pick(e),x:e.clientX,y:e.clientY};
     const held=press;
@@ -335,6 +383,18 @@
     const helper=index===0?"intro":index===3?"preview":index===6?"rolling":index===18?"weight":P.count(level.blocks)>1?"many":"protect";
     $("#note").textContent=run?(watch?t("watch",{n:motion.i+1,m:motion.steps.length}):t("fall")):
       win?(special?progress():t("summary",{n:history.length,p:level.par})):failed?t("try"):t(note || helper,{id:hint});
+    scrub.hidden=!watch;
+    if(watch){
+      scrub.max=lastFrame();
+      if(!motion.hold&&!motion.trial)scrub.value=0;
+      if(motion.trial){
+        const tr=motion.trial.turn;
+        const outcome=motion.hold?(tr.hit?"ouch":tr.win?"win":"seek"):"fall";
+        $("#note").textContent=t("study")+" · "+t(outcome);
+      }else if(motion.hold){
+        $("#note").textContent=(motion.seek/60).toFixed(2)+" s · "+t("branch");
+      }else $("#note").textContent+=" · "+t("seek");
+    }
     $("#next").hidden=!win || run;
     $("#next").textContent=t(index===L.length-1?"levels":"next");
     $("#reset").classList.toggle("primary",!!failed && !run);
@@ -343,7 +403,7 @@
     $("#replay").disabled=!watch && (run || (!history.length && !best[index]));
     $("#replay use").setAttribute("href",watch?"#stop":"#film");
     $("#replay span").textContent=$("#replay").title=t(watch?"stop":!history.length && best[index]?"best":"replay");
-    if(!run)paint();
+    if(!run)paint();else if(motion.hold)pose();
     targets();schedule();
     if(keyboard && phase && !run){(win?$("#next"):$("#reset")).focus({preventScroll:true});keyboard=false}
   }
@@ -358,7 +418,7 @@
         const line=document.createElement("div"),canvas=document.createElement("canvas"),label=document.createElement("span");
         canvas.width=144;canvas.height=132;canvas.ariaHidden="true";
         ToyPaint.draw(canvas.getContext("2d"),{kind,w:kind==="mat"?2.1:1.1,h:1.1,id:"A"},72,kind==="mat"?57:66,[95,104,78,64][i]);
-        label.textContent=t("rule"+(i+1));line.append(canvas,label);$("#helpBody").appendChild(line);
+        label.textContent=t("rule"+(i+1))+(i===3?" "+t("practice"):"");line.append(canvas,label);$("#helpBody").appendChild(line);
       });
     }else{
       $("#selection").replaceChildren();
@@ -392,6 +452,12 @@
   $("#next").onclick=()=>index<L.length-1?load(index+1):open("levels");
   window.addEventListener("keydown",e=>{
     if(dialog.open || e.repeat || e.altKey || e.ctrlKey || e.metaKey)return;
+    if(watching()){
+      if(e.key==="Escape"){e.preventDefault();replay();return}
+      const delta=e.key==="ArrowLeft"?-3:e.key==="ArrowRight"?3:0;
+      if(delta){e.preventDefault();seek(Number(scrub.value)+delta);return}
+      if(/^[a-g]$/i.test(e.key)){split(e.key.toUpperCase());return}
+    }
     if(e.key==="r" || e.key==="R")load(index);
     if(e.key==="z" || e.key==="Z")undo();
     if(e.key.toLowerCase()==="h" && !phase && !running())showHint();

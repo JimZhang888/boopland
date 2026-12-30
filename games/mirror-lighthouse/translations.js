@@ -1,5 +1,6 @@
 BooplandI18n.register('mirror-lighthouse', {
   "zh-CN": {
+    "survey": "点塔或按 T 倒推紫线。转镜接上光束，再点该塔收线。",
     "title": "镜面灯塔",
     "guide": "航海手册",
     "close": "关闭",
@@ -91,6 +92,7 @@ BooplandI18n.register('mirror-lighthouse', {
     "forks": "◇ 有多条最短路线。独立找齐后变成 ◆，改变转动顺序算同一条。"
   },
   "en": {
+    "survey": "Tap a tower or press T to trace back in purple. Turn mirrors to meet the beam. Tap again to hide.",
     "title": "Mirror Lighthouse",
     "guide": "Field guide",
     "close": "Close",
@@ -182,6 +184,7 @@ BooplandI18n.register('mirror-lighthouse', {
     "forks": "◇ marks multiple shortest routes. Find all without guidance for ◆. Reordering the same turns counts once."
   },
   "ja": {
+    "survey": "塔をタップか T で紫の逆光路を表示。鏡を回して光をつなぎ、再タップで解除。",
     "title": "鏡の灯台",
     "guide": "航海手帳",
     "close": "閉じる",
@@ -273,6 +276,7 @@ BooplandI18n.register('mirror-lighthouse', {
     "forks": "◇ は最短航路が複数。ガイドなしで全部見つけると ◆。順番だけの違いは数えません。"
   },
   "ko": {
+    "survey": "탑을 누르거나 T로 보라색 역경로를 보세요. 거울을 돌려 빛을 잇고 다시 눌러 숨겨요.",
     "title": "거울 등대",
     "guide": "항해 수첩",
     "close": "닫기",
@@ -364,6 +368,7 @@ BooplandI18n.register('mirror-lighthouse', {
     "forks": "◇는 최단 항로가 여러 개예요. 도움 없이 다 찾으면 ◆. 순서만 바꾼 경우는 하나로 세요."
   },
   "fr": {
+    "survey": "Touchez une tour ou T pour remonter le trajet violet. Tournez les miroirs puis retouchez pour masquer.",
     "title": "Le phare aux miroirs",
     "guide": "Carnet de bord",
     "close": "Fermer",
@@ -455,6 +460,7 @@ BooplandI18n.register('mirror-lighthouse', {
     "forks": "◇ indique plusieurs trajets minimaux. Trouvez-les tous sans aide pour ◆. Changer uniquement l’ordre ne compte pas."
   },
   "de": {
+    "survey": "Turm antippen oder T für den violetten Rückweg. Spiegel zum Strahl drehen. Erneut tippen zum Ausblenden.",
     "title": "Der Spiegelleuchtturm",
     "guide": "Bordbuch",
     "close": "Schließen",
@@ -546,6 +552,7 @@ BooplandI18n.register('mirror-lighthouse', {
     "forks": "◇ bedeutet mehrere kürzeste Wege. Finde alle ohne Hilfe für ◆. Eine andere Reihenfolge zählt nicht."
   },
   "es": {
+    "survey": "Toca la torre o pulsa T para trazar en violeta el camino inverso. Gira espejos y toca de nuevo para ocultar.",
     "title": "El faro de los espejos",
     "guide": "Cuaderno de a bordo",
     "close": "Cerrar",
@@ -637,6 +644,7 @@ BooplandI18n.register('mirror-lighthouse', {
     "forks": "◇ indica varias rutas mínimas. Encuéntralas todas sin ayuda para obtener ◆. Cambiar solo el orden no cuenta."
   },
   "pt-BR": {
+    "survey": "Toque na torre ou use T para ver a rota inversa roxa. Gire espelhos para unir o feixe. Toque de novo para ocultar.",
     "title": "O farol dos espelhos",
     "guide": "Diário de bordo",
     "close": "Fechar",
@@ -728,6 +736,7 @@ BooplandI18n.register('mirror-lighthouse', {
     "forks": "◇ indica várias rotas mínimas. Ache todas sem ajuda para ganhar ◆. Mudar apenas a ordem não conta."
   },
   "vi": {
+    "survey": "Chạm tháp hoặc nhấn T để dò ngược đường tím. Xoay gương nối tia. Chạm lại để ẩn.",
     "title": "Hải đăng gương",
     "guide": "Cẩm nang",
     "close": "Đóng",
@@ -819,6 +828,7 @@ BooplandI18n.register('mirror-lighthouse', {
     "forks": "◇ Có nhiều đường ngắn nhất. Tự tìm đủ để đổi thành ◆. Đổi thứ tự xoay không tạo đường mới."
   },
   "tr": {
+    "survey": "Kuleye dokun veya T ile mor yolu geriye izle. Aynaları çevirip ışını bağla. Gizlemek için tekrar dokun.",
     "title": "Aynalı deniz feneri",
     "guide": "Kılavuz",
     "close": "Kapat",
@@ -910,6 +920,7 @@ BooplandI18n.register('mirror-lighthouse', {
     "forks": "◇ Birden çok en kısa rota var. Hepsini kendin bulunca ◆ olur. Dönüş sırasını değiştirmek yeni rota sayılmaz."
   },
   "id": {
+    "survey": "Ketuk menara atau tekan T untuk menelusuri balik garis ungu. Putar cermin dan ketuk lagi untuk menyembunyikan.",
     "title": "Mercusuar Cermin",
     "guide": "Panduan",
     "close": "Tutup",
@@ -1001,6 +1012,7 @@ BooplandI18n.register('mirror-lighthouse', {
     "forks": "◇ Ada beberapa rute terpendek. Temukan semua tanpa bantuan agar menjadi ◆. Urutan putaran tidak membedakan rute."
   },
   "zh-TW": {
+    "survey": "點塔或按 T 倒推紫線。轉鏡接上光束，再點該塔收線。",
     "title": "鏡面燈塔",
     "guide": "航海手冊",
     "close": "關閉",
@@ -1092,6 +1104,7 @@ BooplandI18n.register('mirror-lighthouse', {
     "forks": "◇ 有多條最短路線。獨立找齊後變成 ◆，改變轉動順序算同一條。"
   },
   "ru": {
+    "survey": "Нажмите на башню или T для обратного пути. Поворачивайте зеркала к лучу. Нажмите ещё раз, чтобы скрыть.",
     "title": "Зеркальный маяк",
     "guide": "Справочник",
     "close": "Закрыть",
@@ -1183,6 +1196,7 @@ BooplandI18n.register('mirror-lighthouse', {
     "forks": "◇ Есть несколько кратчайших путей. Найдите их все сами, чтобы получить ◆. Порядок поворотов значения не имеет."
   },
   "it": {
+    "survey": "Tocca una torre o premi T per tracciare il percorso inverso viola. Ruota gli specchi e ritocca per nasconderlo.",
     "title": "Faro di specchi",
     "guide": "Guida",
     "close": "Chiudi",

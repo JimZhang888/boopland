@@ -1310,6 +1310,34 @@ function paint(l, s) {
     label(258, 363, l === L ? reserveGoal : (l.spare ?? '–'), 19)
   );
 }
+// A single drag can open a second valve or moor a boat. Derive the
+// destinations from the intermediate water levels, never from the old board.
+function lockChain(l, s, first) {
+  if (!/^[vf]\d$/.test(first)) return [];
+  const middle = options(l, s)[first];
+  if (!middle) return [];
+  return Object.entries(options(l, middle)).flatMap(([key, end]) => {
+    if (key === first || !/^[vd]/.test(key)) return [];
+    const dock = key[0] === 'd', i = +key[1];
+    if (dock && s.h[i] === middle.h[i]) return [];
+    return [{ key, end, x: center(l, i) + (dock ? 0 : 64), y: dock ? 42 : 328, w: dock ? 55 : 31 }];
+  });
+}
+function aimLock(targets, p) {
+  return targets.find(o => Math.abs(o.x - p.x) <= o.w && Math.abs(o.y - p.y) <= 32);
+}
+function dragGhost(p, drag) {
+  const targets = lockChain(L, S, drag.a);
+  if (!targets.length) return '';
+  const selected = aimLock(targets, p);
+  const dest = selected || p;
+  const rings = targets.map(o => ring(o.x, o.y, 2 * o.w, 61, o === selected ? A : M)).join('');
+  return group(0, 0,
+    dashed('M' + drag.p.x + ' ' + drag.p.y + 'L' + dest.x + ' ' + dest.y, M, 3) +
+    rings + (selected ? badge(selected.x + selected.w - 7, selected.y - 21, '✓', M) : '') +
+    forecast(L, S, selected?.end || valid[drag.a], drag.a),
+    1, 0, 'data-ghost pointer-events="none"');
+}
 function forecast(l, s, next, k) {
   const x = i => center(l, i);
   if (k[0] === 'd') return badge(x(+k[1]), 91, s.boats.includes(+k[1]) ? '↑' : '↓', M);
@@ -1438,6 +1466,7 @@ function message(l, s) {
   if (saveWater && s.fuel < reserveGoal) return 'over';
   if (saveWater) return 'saving';
   if (hasDual(l) && !moves.length) return 'faster';
+  if (!moves.length && Object.keys(valid).some(k => lockChain(l, s, k).length)) return 'relay';
   if (Object.keys(valid).some(a => a.startsWith('d'))) return 'berth';
   if (Object.keys(valid).some(a => a.startsWith('b'))) return 'level';
   return 'moveWater';
@@ -2068,7 +2097,7 @@ function show(kind) {
             `<article><svg class="lesson" viewBox="-42 -42 84 84" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${lessons()[i]}</svg><p>${t(k)}</p></article>`,
         )
         .join('') +
-      `<p class="tipLine">${t('choice')}</p><p class="muted">${t('rule')}</p>`;
+      `<p class="tipLine">${t('relay')} ${t('choice')}</p><p class="muted">${t('rule')}</p>`;
   } else {
     detail.innerHTML = `<div class="reward">${rating(stars())}</div><div class="tally">${t('moves')} <b>${moves.length}</b> <i>★</i> ${L.par} · ${t('best')} <b>${records[index]?.best || moves.length}</b></div>${typeof payout === 'function' ? payout() : ''}<div class="muted">${t('rule')}</div><div class="tools"><button id="replay">${t('again')}</button><button id="advance" class="primary">${index + 1 < pack.length ? t('next') : t('map')} →</button></div>`;
   }
@@ -2157,6 +2186,7 @@ board.onpointerdown = e => {
   drag = {
     origin: e.target.closest('[data-stack]')?.dataset.stack,
     p: point(e),
+    start: S,
     a: e.target.closest('[data-a]')?.dataset.a,
     id: e.pointerId,
   };
@@ -2166,7 +2196,7 @@ function endDrag() {
   board.querySelector('[data-ghost]')?.remove();
   drag = null;
 }
-board.onpointercancel = endDrag;
+board.onlostpointercapture = board.onpointercancel = endDrag;
 board.onpointermove = e => {
   if (!drag || drag.id !== e.pointerId) return;
   const b = point(e),
@@ -2174,6 +2204,7 @@ board.onpointermove = e => {
     dy = b.y - drag.p.y;
   if (typeof dragGhost === 'function' && Math.hypot(dx, dy) > 16) {
     board.querySelector('[data-ghost]')?.remove();
+    board.querySelector('[data-trace]')?.remove();
     board.insertAdjacentHTML('beforeend', dragGhost(b, drag));
   }
 };
@@ -2192,12 +2223,21 @@ board.addEventListener('keydown', e => {
 });
 board.onpointerup = e => {
   if (!drag || e.pointerId !== drag.id) return;
-  const { p, a, origin } = drag,
+  const { p, a, origin, start } = drag,
     b = point(e),
     dx = b.x - p.x,
     dy = b.y - p.y;
   endDrag();
+  if (start !== S || dialog.open) return;
   if (Math.hypot(dx, dy) > 24) {
+    if (/^[vf]/.test(a)) {
+      const target = aimLock(lockChain(L, S, a), b);
+      if (target) {
+        act(a);
+        act(target.key);
+      }
+      return;
+    }
     const k =
       typeof gesture === 'function'
         ? gesture(dx, dy, p, origin, b)

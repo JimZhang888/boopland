@@ -242,7 +242,7 @@
               : tour
                 ? t('cup') + ' · ' + t('rules') + '\n\n'
                 : '') +
-            t('guide') +
+            t('guide') + '\n\n' + t('flip') + ' (F) · ' + t('flipTip') +
             '\n\n' +
             t('detail') +
             (game.advice ? '\n\n' + t('advice') : '')
@@ -355,7 +355,9 @@
     last = 0;
     request();
   }
+  let compactPanel = false;
   function resize() {
+    compactPanel = el('actions').clientWidth < 224;
     let z = Math.min(field.clientWidth / W, field.clientHeight / H),
       d = Math.min(2.4, devicePixelRatio || 1);
     if (z <= 0) return;
@@ -420,6 +422,12 @@
       paint(0);
       checkpoint();
     }
+  };
+  el('flip').onclick = () => {
+    if (dialog || phase !== 'live') return;
+    game.key('KeyF', true);
+    paint(0);
+    checkpoint();
   };
   el('go').onclick = begin;
   if (lastSlot > free) el('relay').onclick = () => show('relay');
@@ -487,6 +495,7 @@
         'KeyD',
         'KeyL',
         'KeyB',
+        'KeyF',
         'KeyZ',
         'KeyH',
         'ArrowLeft',
@@ -807,6 +816,7 @@
   }
   // The ball's center selects the slot before the surface is sampled.
   // A seam belongs to the wing. Contacts resolve only during downward travel.
+  const wedge = kind => kind === 'L' || kind === 'R';
   function contact(slots, x) {
     const i = catchZone(x),
       kind = slots[i],
@@ -1590,8 +1600,18 @@
         else aiming = false;
       }
     }
+    function flipWedges() {
+      if ((mode !== 'aim' && mode !== 'fly') || !slots.some(wedge)) return;
+      if (mode === 'fly') {
+        if (!focus) return;
+        focus--;
+      }
+      slots = slots.map(kind => !wedge(kind) ? kind : kind === 'L' ? 'R' : 'L');
+      notice('flipTip', 2.5);
+    }
     function key(k, h) {
       if (!h) return;
+      if (k === 'KeyF') return flipWedges();
       if (mode === 'shop' && k === 'KeyL') {
         toggleWager();
         return;
@@ -1851,7 +1871,8 @@
     function guide() {
       if (mode === 'shop') return wager ? 'riskTip' : 'shopTip';
       if (mode === 'throw') return 'targetBrick';
-      if (mode === 'aim') return hp < 3 && now < expires ? 'miss' : lv === 0 ? 'first' : 'serveTip';
+      if (now < expires && tip === 'flipTip') return tip;
+      if (mode === 'aim') return hp < 3 && now < expires ? 'miss' : lv === 0 && slots[0] === 'L' ? 'first' : 'serveTip';
       if (now < expires) return tip;
       if (narrow && flight < 0.9) return 'fastTip';
       if (loose.length) return 'catch';
@@ -1903,6 +1924,9 @@
         0,
         narrow || (mode === 'shop' && wager),
       );
+      if (mode === 'aim') slots.forEach((kind, i) => {
+        if (wedge(kind)) arrow(px + 58 * (i - 1), paddleY - 43, kind === 'L' ? -0.78 : -2.36, red, 0.79);
+      });
       for (let [i, v] of trail.entries()) dot(v.x, v.y, 1 + i * 0.64, ball.power ? '#6ab0c07a' : '#ecaa4777');
       if (mode !== 'shop') ballArt(ball.x, ball.y, 1, ball.power);
       if (mode === 'shop') workshop();
@@ -1952,6 +1976,19 @@
         String(points),
         guide(),
       );
+      const flip = el('flip');
+      flip.hidden = phase !== 'live' || !['aim', 'fly'].includes(mode);
+      if (!flip.hidden) {
+        const compact = compactPanel && t('flip').length > 5;
+        put('flip', (compact ? '⇄' : t('flip')) + (mode === 'fly' ? ' −1' : ''));
+        const label = t('flip') + ' (F) · ' + t('flipTip');
+        if (flip.title !== label) {
+          flip.title = label;
+          flip.setAttribute('aria-label', label);
+        }
+        const disabled = !slots.some(wedge) || (mode === 'fly' && !focus);
+        if (disabled !== flip.disabled) flip.disabled = disabled;
+      }
       el('riskButton').toggleAttribute('hidden', mode !== 'shop' || phase !== 'live');
       if (mode === 'shop') {
         put('riskButton', (wager ? '✓ ' : '○ ') + t('fast') + '  +' + bonus());

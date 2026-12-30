@@ -105,10 +105,17 @@
       if(target<0)return;
       pen={target,id:e.pointerId,prior:JSON.stringify(L)}
     }else{
-      if(x<0||x>210||y<L.start-135||y>L.start+115){notice='origin';paintUI();return}
-      pen={id:e.pointerId,prev:{phase,raw,R,trip,frame,oldTrip},x,y};
+      const line=trip&&x>=X+52&&x<R.tip&&R.at(x);
+      const grip=line&&Math.abs(line.y-y)<Math.max(24,14/unit);
+      if(!grip&&(x<0||x>210||y<L.start-135||y>L.start+115)){notice='origin';paintUI();return}
+      pen={id:e.pointerId,prev:{phase,raw,R,trip,frame,oldTrip,notice},x,y};
       if(trip)oldTrip=trip;
-      trip=null;raw=[];phase='draw';frame=0;notice='';R=rail(L,raw);paintUI()
+      trip=null;phase='draw';frame=0;notice='';
+      if(grip){
+        pen.grip=Math.round(x);pen.radius=110;
+        pen.trial=oldTrip;
+      }else{raw=[];R=rail(L,raw)}
+      paintUI()
     }
     field.setPointerCapture(e.pointerId);requestPaint()
   }
@@ -118,6 +125,12 @@
       if(pen.target===3)L.start=clamp(y,110,382);
       else if(pen.target===4)L.end=clamp(y,125,382);
       else L.stars[pen.target]=[clamp(x,141,585),clamp(y,61,415)];
+      return
+    }
+    if(pen.grip){
+      pen.radius=110+Math.min(155,Math.abs(x-pen.grip));
+      pen.delta=Math.abs(b-pen.y)*unit>3?Math.round(b-pen.y):0;
+      raw=Track.bend(L,pen.prev.raw,pen.grip,pen.delta,pen.radius);
       return
     }
     if(!raw.length && Math.hypot(pen.x-a,pen.y-b)*unit<4)return;
@@ -131,11 +144,12 @@
     if(points?.length)for(const p of points)sample(p);
     else sample(e);
     R=rail(L,raw);supply();
+    if(pen.grip)pen.trial=ride(L,R);
     if(!editor)status()
   }
   function cancel(){
     if(!pen)return;
-    if(pen.prev)({phase,raw,R,trip,frame,oldTrip}=pen.prev);
+    if(pen.prev)({phase,raw,R,trip,frame,oldTrip,notice}=pen.prev);
     else{
       Object.assign(L,JSON.parse(pen.prior),{ink:Infinity});R=rail(L,raw)
     }
@@ -153,6 +167,10 @@
   function up(e){
     if(pen?.id!==e.pointerId)return;
     sample(e);
+    if(pen.grip){
+      if(!pen.delta){cancel();return}
+      pen=null;run();return
+    }
     if(!editor && (!raw.length||raw.at(-1)[0]<X+19)){
       cancel();notice='origin';paintUI();return
     }
@@ -201,7 +219,7 @@
     let k=notice;
     if(!k){
       if(editor)k='shift';
-      else if(phase==='draw')k=R.empty?'empty':hint===3?'trace':'release';
+      else if(phase==='draw')k=R.empty?'empty':pen?.grip?'bend':hint===3?'trace':'release';
       else if(phase==='run')k='ride';
       else if(phase==='replay')k='scrub';
       else if(phase==='end')k=trip.reason==='win'&&id===free-1&&best.every(Boolean)?'all':trip.reason;
@@ -284,7 +302,7 @@
         a.star(267,40,21,.13);a.transform(326,87,.71,0,()=>a.deck(0,0,true,1))
       });
       if(panel==='help'){
-        for(const k of ['how','tips','tools','assist'])add('p',t(k))
+        for(const k of ['how','shape','tips','tools','assist'])add('p',t(k))
       }
       if(id<free&&best[id])add('p',t('record',{ink:Math.ceil(rail(L,best[id]).length)}),'stats');
       add('button',t('continue'),'key primary',close);
@@ -386,8 +404,16 @@
     for(const [a,b] of L.gaps)A.gap(a,b);
     const ready=phase==='ready'||phase==='draw';
     if(ready&&!editor&&(hint>=2||id===0&&!oldTrip&&!trip))guide();
-    if(ready&&oldTrip&&!hint)trace(oldTrip,oldTrip.frames.length-1);
+    if(ready&&oldTrip&&!hint&&!pen?.grip)trace(oldTrip,oldTrip.frames.length-1);
     if(trip&&!ready)trace(trip,idx);
+    if(pen?.grip){
+      const path=new Path2D();
+      const {frames}=pen.trial;
+      for(let i=0;i<frames.length;i+=4)path.lineTo(frames[i].x,frames[i].y-29);
+      stroke(path,'#347891',3.5,[6,9]);
+      const last=frames.at(-1);
+      A.oval(last.x,last.y-29,9,9,pen.trial.reason==='win'?'#52966d':'#b86941','#fff9dc',2.5);
+    }
     drawRail();
     A.deck(0,L.start,false,t);A.deck(GOAL,L.end,true,t);
     for(const [x,y,r] of L.balls)A.yarn(x,y,r);
@@ -415,12 +441,27 @@
         A.oval(x+Math.cos(a)*r,y-65-Math.abs(Math.sin(a))*r+extra*extra*145,3,7,['#dd774e','#6da692','#e8b647'][i%3],null,0,a+t*6);ctx.restore()
       }
     }
+    if(pen?.grip||trip&&(phase==='end'||phase==='ready')){
+      const grips=pen?.grip?[pen.grip]:[X+96, X+248, X+404];
+      for(const u of grips){
+        const h=R.at(u)?.y;
+        if(h==null)continue;
+        A.transform(u,h,1,0,()=>{
+          A.oval(0,0,15,15,'#fffce4','#407b68',2.2);
+          A.line('M0 -10V10 M-5 -5L0 -10L5 -5 M-5 5L0 10L5 5','#407b68',2.7);
+        });
+      }
+      if(pen?.grip)for(const side of [-1,1]){
+        const a=clamp(pen.grip+side*pen.radius,X,R.tip-1),b=R.at(a);
+        if(b)A.oval(a,b.y,6,6,'#fcdf8d','#734e37',2);
+      }
+    }
     if(editor){
       for(const [u,v] of [[54,L.start],[659,L.end]])A.transform(u,v+52,1,0,()=>{
         A.oval(0,0,25,25,'#fffcdf','#64856b',2.5);A.line('M0 -15 V15 M-9 -6 L0 -15 L9 -6 M-9 6 L0 15 L9 6','#52735d',3)
       })
     }else if(phase==='draw'){
-      const a=raw.at(-1)||[X,L.start];
+      const a=pen?.grip?[pen.grip,clamp(pen.y+(pen.delta||0),60,464)]:raw.at(-1)||[X,L.start];
       A.pencil(a[0],a[1],.9,a[0]>580?-.45:.57);
       if(R.empty)A.oval(R.tip,R.heights.at(-1),8,8,'#df8358','#97502f',2)
     }else if(ready||phase==='end'&&!won){

@@ -27,7 +27,7 @@
   if (window.BooplandFeed) main.run = E.createRun(levels[window.BooplandFeed.pick(levels.length)]);
   let session=main,daily=null,level,run;
   let notice=null,preview=null,pointer=null,hinted=null,animation=null,frame=0;
-  let mode,opener,player=null,timer=null;
+  let mode,opener,player=null,timer=null,bend=null,held=null;
   const current=()=>player?player.states[player.index]:run.state;
   const finished=()=>Object.keys(main.best).length;
   const best=()=>session.best[level.id];
@@ -37,7 +37,7 @@
     session.run=run;session.available=S.writeSave(storage,run,session.best,session.key);
   }
   function resetView(){
-    notice=preview=pointer=hinted=animation=null;
+    bend=held=notice=preview=pointer=hinted=animation=null;
     canvas.style.cursor='';
     endPlayer();
   }
@@ -122,7 +122,7 @@
     $('result-title').textContent=t(all?'allWon':'won');
     $('result-detail').textContent=t('winDetail',{moves:run.state.moves,par:level.par,stars:'★'.repeat(stars())+'☆'.repeat(3-stars())});
     $('next').textContent=t(isDaily?'book':all||level.id===levels.length?'review':'next');
-    $('tip').textContent=t('footer');
+    $('tip').textContent=t(s.moves?'footer':'cornerTip');
     $('save-status').textContent=window.BooplandFeed?.saveNote ?? t(session.available?'saved':'noSave');
     const description=t('description',{pose:pose(s),row:s.y+1,col:s.x+1,goalRow:level.goal[1]+1,goalCol:level.goal[0]+1,bridgeState:level.switches.length?(level.rows.some(r=>r.includes('b'))?t('bridgeDescription',bridges(s)):'A '+bridges(s).a):t('noBridges'),status:t({playing:'playing',failed:'failed',won:'complete'}[s.status])});
     canvas.setAttribute('aria-label',[description,...parts].join(' · '));
@@ -144,11 +144,16 @@
       if(animation.u===1)animation=null;
       else if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw();});
     }
-    art.draw(level,current(),preview,player?null:hinted?.dir,animation);
+    if(animation?.bend){
+      const {via,second}=animation.bend,first=animation.u<.5;
+      art.draw(level,first?via:current(),null,null,{
+        from:first?animation.from:via,dir:first?animation.dir:second,u:animation.u*2-(first?0:1)
+      });
+    } else art.draw(level,current(),preview,player?null:hinted?.dir,animation,bend);
     if(modal.open&&mode==='help')art.demo();
   }
   function animate(from,dir,reverse=false){
-    preview=pointer=null;canvas.style.cursor='';
+    bend=held=preview=pointer=null;canvas.style.cursor='';
     // Logical inputs commit immediately. Fast chains replace the tail of the previous motion.
     animation=media.matches?null:{from,dir,reverse,start:performance.now(),duration:animation?108:reverse?150:214};
   }
@@ -199,7 +204,7 @@
     }else{
       run={...run,hinted:true};hinted={dir:path[0],n:path.length};persist();
     }
-    preview=animation=null;render();
+    bend=held=pointer=preview=animation=null;render();
   }
 
   // Replay reads a snapshot of the run. Scrubbing and pausing never write a save.
@@ -227,7 +232,7 @@
     if(!path?.length)return;
     const states=[E.initial(level)];
     for(const dir of path)states.push(E.step(level,states.at(-1),dir));
-    player={states,path,index:0};preview=animation=null;toggle();
+    player={states,path,index:0};bend=held=pointer=preview=animation=null;toggle();
   };
   $('play').onclick=toggle;
   $('scrub').oninput=e=>{freeze();seek(+e.target.value);};
@@ -260,7 +265,7 @@
     }
   }
   function openModal(name,source){
-    mode=name;opener=source;pointer=preview=animation=null;freeze();render();
+    mode=name;opener=source;bend=held=pointer=preview=animation=null;freeze();render();
     refreshModal();modal.showModal();$('close').focus();
     if(mode==='levels')document.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
     if(mode==='help')$('help-content').scrollTop=0;
@@ -283,6 +288,15 @@
     if(modal.open){if(mode==='pause'&&key==='p'&&!e.repeat)closeModal();return;}
     if(key==='p'){if(!e.repeat)openModal('pause',$('pause'));return;}
     if(player){if(key==='Escape')$('stop').click();return;}
+    if(key==='Escape'&&(held||pointer)){held=pointer=null;show(null);return;}
+    if(e.shiftKey && keys[key] && !pointer && run.state.status==='playing'){
+      e.preventDefault();
+      if(!e.repeat){
+        held=held||keys[key];
+        show(held,keys[key]);
+      }
+      return;
+    }
     if(keys[key]||['z','Backspace','y','r','h'].includes(key)){
       e.preventDefault();if(e.repeat)return;
       if(keys[key])advance(keys[key]);
@@ -292,6 +306,10 @@
       else hint();
     }
   });
+  document.addEventListener('keyup',e=>{
+    if(e.key==='Shift' && held)perform(held);
+  });
+  window.addEventListener('blur',()=>{held=pointer=null;show(null);});
   // A fast swipe sequence can suppress Chrome's next compatibility click.
   // Commit primary touch releases inside game buttons, retaining native keyboard clicks.
   let committed=-Infinity;
@@ -323,41 +341,72 @@
     if(['.',' '].includes(E.tile(level,x,y)))return null;
     return E.DIRECTIONS.find(d=>E.footprint(E.roll(run.state,d)).some(hit))||null;
   }
-  function show(target){
-    if(target===preview||modal.open||player||run.state.status!=='playing')return;
-    preview=target;
+  function show(target,second){
+    if(!run||modal.open||player||run.state.status!=='playing')return;
+    const next=second?E.corner(level,run.state,target,second):null;
+    if(target===preview && bend?.second===next?.second)return;
+    preview=target;bend=next;
     canvas.style.cursor=target==='block'?'grab':target?'pointer':'';
     if(target)animation=null;
-    if(!hinted)$('status').textContent=target&&target!=='block'?previewLabel(run.state,target):feedback(run.state);
+    $('status').dataset.tone=bend&&!bend.safe?'error':'';
+    $('status').textContent=bend?icons[target]+' '+icons[second]+' · '+
+      (bend.safe?pose(bend.to):'× '+t(bend.to.reason)):
+      !hinted&&target&&target!=='block'?previewLabel(run.state,target):feedback(run.state);
+    draw();
+  }
+  function perform(first){
+    const corner=bend,from=run.state;
+    held=null;
+    if(!corner)return advance(first);
+    if(!corner.safe){show(null);return;}
+    advance(first);
+    advance(corner.second);
+    if(!media.matches)animation={from,dir:first,bend:corner,start:performance.now(),duration:410};
     draw();
   }
   function drag(e){
     const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;
-    if(Math.max(Math.abs(dx),Math.abs(dy))<22)return null;
-    if(Math.abs(dx)>Math.abs(dy))return dx>0?'right':'left';
-    return dy>0?'down':'up';
+    if(Math.max(Math.abs(dx),Math.abs(dy))<22){pointer.first=pointer.second=null;return null;}
+    const horizontal=Math.abs(dx)>Math.abs(dy);
+    const dir=horizontal?(dx>0?'right':'left'):(dy>0?'down':'up');
+    if(!pointer.first&&Math.max(Math.abs(dx),Math.abs(dy))>1.7*Math.min(Math.abs(dx),Math.abs(dy))){
+      pointer.first=dir;pointer.horizontal=horizontal;
+      pointer.cross=horizontal?dy:dx;
+    }
+    pointer.second=null;
+    if(pointer.first){
+      const cross=(pointer.horizontal?dy:dx)-pointer.cross;
+      const forward=(pointer.horizontal?dx:dy)*(['right','down'].includes(pointer.first)?1:-1);
+      if(forward<16)pointer.first=null;
+      else if(Math.abs(cross)>=30){
+        pointer.second=pointer.horizontal?(cross>0?'down':'up'):(cross>0?'right':'left');
+        return pointer.first;
+      }
+    }
+    return dir;
   }
   canvas.onpointerdown=e=>{
     if(modal.open||player||!e.isPrimary||e.button!==0||run.state.status!=='playing')return;
+    held=null;
     pointer={id:e.pointerId,x:e.clientX,y:e.clientY,target:boardTarget(e)};
     canvas.setPointerCapture(e.pointerId);show(pointer.target);
   };
   canvas.onpointermove=e=>{
-    if(pointer?.id===e.pointerId)show(drag(e)||pointer.target);
-    else if(!pointer&&e.pointerType==='mouse')show(boardTarget(e));
+    if(pointer?.id===e.pointerId)show(drag(e)||pointer.target,pointer.second);
+    else if(!pointer&&!held&&e.pointerType==='mouse')show(boardTarget(e));
   };
-  canvas.onpointerleave=()=>{if(!pointer)show(null);};
+  canvas.onpointerleave=()=>{if(!pointer&&!held)show(null);};
   canvas.onpointerup=e=>{
     if(pointer?.id!==e.pointerId)return;
-    const d=drag(e),target=pointer.target;pointer=null;
-    if(d)advance(d);
+    const d=drag(e),{target,second}=pointer;pointer=null;
+    if(d){show(d,second);perform(d);}
     else if(target&&target!=='block'&&target===boardTarget(e))advance(target);
     else show(target==='block'?'block':null);
   };
-  canvas.onpointercancel=e=>{if(pointer?.id===e.pointerId){pointer=null;show(null);}};
+  canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(pointer?.id===e.pointerId){pointer=null;show(null);}};
   window.addEventListener('boopland:languagechange',render);
   function suspend(){
-    freeze();pointer=preview=animation=null;render();
+    freeze();bend=held=pointer=preview=animation=null;render();
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});
   document.addEventListener('freeze',suspend);

@@ -228,3 +228,5 @@ svg.earned,.total svg{color:#ae6c21;fill:#ffcd58}
   #buttons button{padding-inline:9px;font-size:14px}
 }
 :root:lang(vi) :is(h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+
+#tool.swing{background:#c4ebc6;color:#1e5b3e;box-shadow:0 3px #679670;border-color:#507e53}

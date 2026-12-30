@@ -51,6 +51,15 @@ const rules = (() => {
   }
   const rest = (s) => avail(s).filter((p) => s.track.every((v, j) => p[j] === v));
   const fruit = (s, p) => s.berries.reduce((n, i) => n + Number(p.includes(i)), 0);
+  // Personal waypoints never narrow the real set of alibis. Count routes
+  // to the chosen tree separately for the two possible patrol answers.
+  function refuge(s, pool, dest, night = s.ans.length) {
+    const paths = pool.filter((p) => p.at(-1) === dest && s.track.every((x, j) => x === p[j]));
+    const tally = s.regions[night]
+      ? [1, 0].map((answer) => filter(paths, s.regions[night], night, answer).length)
+      : [];
+    return { remaining: paths.length, tally };
+  }
   function value(s, paths) {
     return count(paths) * 10 + paths.reduce((a, p) => Math.max(a, fruit(s, p)), 0);
   }
@@ -86,6 +95,7 @@ const rules = (() => {
   }
   return {
     quality: evaluate,
+    refuge,
     fruit,
     start,
     moves,

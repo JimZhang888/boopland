@@ -50,6 +50,8 @@ function valid(v){
     (['open','plan'].includes(v.phase))!==(v.tick<600))return false;
   if(!v.grid.every((b,i)=>b===null||integer(b.k,8)&&!P.locked(v,i)&&typeof b.up==='boolean'&&
     num(b,'sales price served paid until start boost')&&(!P.shop(b)||b.price>=1&&b.price<=regular(b)+4)))return false;
+  if(v.grid.some(b=>b&&(b.guided!==undefined&&!integer(b.guided,1000)||b.sign!==undefined&&
+    (!integer(b.sign,48)||!P.shop(b)||!P.shop(v.grid[b.sign])||b.k===v.grid[b.sign].k))))return false;
   const reachable=P.map(v,P.gate).cost;
   if(v.phase!=='open'&&v.people.length)return false;
   return v.people.every(g=>integer(g.type,2)&&integer(g.pos,48)&&isFinite(reachable[g.pos])&&
@@ -217,7 +219,7 @@ function panel(){
   const button=(op,t,primary=true)=>{buttons+='<button data-act="'+op+'" class="'+(primary?'primary':'')+'">'+t+'</button>'};
   if(popup==='help'){
     body=center(A.icon(8)+A.icon(0)+A.icon(1))+para(T('guide'))+para(T('goal'))+para(T('rules'))+
-      para(T('smiles'))+para(T('tips'))+para(T('traffic'))+para(T('shade'))+para(T('bell')+' · '+T('bellinfo'));
+      para(T('smiles'))+para(T('tips'))+para(T('traffic'))+para(T('shade'))+para(T('bell')+' · '+T('bellinfo'))+para(T('signRule'));
     button('album',T('album'),false);
   }else if(popup==='album'){
     body=row(T('orders')+' · '+T('best'),s.orders+' · '+s.best)+center(P.favorite.map((pair,i)=>'<div role="img" aria-label="'+T(['bear','bunny','kitty'][i])+' · '+pair.map(name).join(' · ')+ '" class="row">'+A.icon(i+10)+svg('happy')+pair.map(k=>A.icon(k)).join('')+'</div>').join(''))+para(T('smiles'))+
@@ -241,6 +243,15 @@ function panel(){
       body+='<div class="row price">'+T('price')+'<button data-act="minus" aria-label="'+T('price')+' −">−</button><b>'+b.price+'</b><button data-act="plus" aria-label="'+T('price')+' +">+</button>'+T('base')+' '+regular(b)+'</div>'+
         row(T('seats')+' · '+T('queue'),P.seats(b)+' · '+s.people.filter(g=>g.dest===tile&&g.mode==='queue').length)+
         row(T('income')+' · '+T('fees'),b.sales+' · '+P.fee(b));
+      const paths=P.map(s,P.gate).cost;
+      const options=s.grid.map((d,i)=>{
+        if(!P.shop(d)||d.k===b.k||i!==b.sign&&(!P.linked(s,i,paths)||!P.linked(s,tile,paths)))return '';
+        const line=s.people.filter(g=>g.dest===i&&g.mode!=='ride').length;
+        return '<button class="action" data-act="sign'+i+'" aria-pressed="'+(b.sign===i)+'">'+
+          A.icon(d.k)+' '+name(d.k)+' '+(i%7+1)+','+(1+Math.floor(i/7))+' · '+T('queue')+' '+line+'</button>';
+      }).join('');
+      if(options)body+='<details class="signs"><summary>'+T('sign')+(b.sign==null?'':' → '+name(s.grid[b.sign].k))+
+        ' · '+T('guided')+' '+(b.guided||0)+'</summary>'+para(T('signRule'))+options+'</details>';
       if(s.phase==='open'&&P.linked(s,tile)&&s.bells&&b.boost<=s.tick)body+=action('bell',T('bell')+' ×'+s.bells,'primary')+para(T('bellinfo'));
     }else body+=para(T(k===3?'shade':'traffic'))+row(T('fees'),P.fee(b));
     if(!b.up&&k!==3)body+=action('up',T(k===0?'wide':'up')+' '+P.seats(b)+' → '+P.seats({...b,up:true})+'　−'+P.upgradeCost(b));
@@ -285,6 +296,12 @@ modal.onclick=e=>{
   const b=s.grid[tile];let err;
   if(['album','help','sell','new','invite'].includes(op))return show(op,tile);
   if(op==='retry'||op==='confirm'&&popup==='new')return restart();
+  if(op.startsWith('sign')){
+    err=P.sign(s,tile,Number(op.slice(4)));
+    if(err){hide();note(err);return}
+    const top=article.scrollTop;update();panel();
+    $('.signs').open=true;article.scrollTop=top;$('[data-act="'+op+'"]')?.focus({preventScroll:true});return;
+  }
   if(op.startsWith('group')){
     err=P.invite(s,+op.slice(-1));if(err){hide();note(err)}else{update();panel()}
     return;

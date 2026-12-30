@@ -65,6 +65,18 @@
   function plane(x, y, size, enemy = false, type = 'dart', tilt = 0, flash = false) {
     context.save(); context.translate(x, y); context.rotate((enemy ? Math.PI : 0) + tilt); context.scale(size / 26, size / 26);
     const color = enemy ? graphite : sage;
+    if (!enemy && flight.folded) {
+      // Fold along the two creases, keeping the visible hub at the collision center.
+      const paper = ['#8db4a5','#e3a675','#8f9fc4'][flight.frame];
+      line([[0,-35],[-13,21],[-4,16],[0,25],[13,21]], graphite,1.5,true,'#fff8df');
+      line([[0,-35],[-5,13],[-13,21]], graphite,1,true,paper);
+      line([[0,-35],[5,13],[13,21]], graphite,1,true,paper);
+      line([[0,-35],[0,24]],'#8c775a',1);
+      line([[-7,26],[-5,45]],sage,1.2);
+      line([[7,26],[5,45]],sage,1.2);
+      context.restore();
+      return;
+    }
     const points = type === 'heavy' ? [[0, -34], [-36, 20], [-15, 15], [0, 26], [15, 15], [36, 20]] : type === 'wing' ? [[0, -31], [-35, 15], [-12, 10], [0, 25], [12, 10], [35, 15]] : [[0, -32], [-25, 24], [0, 13], [25, 24]];
     const image = airframes[enemy ? type : ['player','swallow','crane'][flight.frame]];
     if (image?.naturalWidth) {
@@ -278,7 +290,7 @@
     const p = flight.player;
     const m=flight.mission, active=flight.mode!=='ready';
     $('run').style.transform='scaleX('+(m?flight.time/m.seconds:flight.time%18/18)+')';
-    const snapshot = [flight.score, best, flight.wave, p.lives, flight.erasers, flight.mode, Math.ceil(p.power), Math.ceil(p.shield), Math.ceil(flight.time),flight.progress, flight.charge, Math.floor(flight.draft*10/3),flight.combo, flight.comboTime>0, soundEnabled, i18n.language].join('|');
+    const snapshot = [flight.folded, flight.score, best, flight.wave, p.lives, flight.erasers, flight.mode, Math.ceil(p.power), Math.ceil(p.shield), Math.ceil(flight.time),flight.progress, flight.charge, Math.floor(flight.draft*10/3),flight.combo, flight.comboTime>0, soundEnabled, i18n.language].join('|');
     if (!force && snapshot === previousHUD) return; previousHUD = snapshot;
     $('objective').textContent=(m && active && flight.progress>=m.need?'✓ ':'')+goal(m,active)+(m?' · '+Math.ceil(m.seconds-flight.time)+'s':'');
     $('detail').textContent=temporary && flight.mode!=='playing'?t('temporary'):active?
@@ -288,6 +300,11 @@
     $('score').textContent = String(flight.score).padStart(5, '0'); $('best').textContent = String(Math.max(best, flight.score)).padStart(5, '0');
     $('wave').textContent = t('wave', { value: flight.wave })+(flight.comboTime>0&&flight.combo>=5?' ×'+Math.min(3,1+Math.floor(flight.combo/5)):''); $('lives').textContent = '♡ '.repeat(p.lives).trim() + (p.lives < 3 ? ' ·'.repeat(3 - p.lives) : '');
     $('lives').setAttribute('aria-label', t('lives', { value: p.lives }));
+    $('fold').hidden = !['playing','paused'].includes(flight.mode);
+    $('fold').disabled = flight.mode !== 'playing';
+    $('fold').setAttribute('aria-pressed', String(flight.folded));
+    $('fold').setAttribute('aria-label', t(flight.folded ? 'openWings' : 'fold'));
+    $('fold').title = t('foldGuide');
     $('erasers').textContent = flight.erasers; $('erase').disabled = flight.mode !== 'playing' || !flight.erasers;
     $('erase').setAttribute('aria-label', t('eraseLabel', { value: flight.erasers }));
     $('pause').disabled = !['playing', 'paused'].includes(flight.mode);
@@ -453,6 +470,12 @@
     flight.mode = 'paused'; clearInput(); cancelAnimationFrame(frameId); frameId = 0; lastTime = 0;
     updateOverlay(); render();
   }
+  function changeWings() {
+    if (!flight.fold()) return;
+    canvas.focus({ preventScroll: true });
+    showToast(flight.folded ? 'fold' : 'openWings');
+    updateHUD(); render();
+  }
   function useEraser() { enableAudio(); if (flight.erase()) { canvas.focus({preventScroll:true}); handleEvents(); updateHUD(); render(); } }
   function resize() {
     const bounds = $('stage').getBoundingClientRect();
@@ -487,6 +510,7 @@
     if (movementKeys.includes(event.code) && flight.mode === 'playing') { event.preventDefault(); keys.add(event.code); target = null; }
     if (event.repeat) return;
     if (event.code === 'KeyP' || event.code === 'Escape') { if (flight.mode === 'playing') { event.preventDefault(); pause(); $('start').focus({ preventScroll: true }); } else if (flight.mode === 'paused') { event.preventDefault(); start(); } }
+    if (event.code === 'KeyF' && flight.mode === 'playing') { event.preventDefault(); changeWings(); }
     if (event.code === 'Space' && flight.mode === 'playing' && !event.target.closest('button, a')) { event.preventDefault(); useEraser(); }
   });
   document.addEventListener('keyup', event => keys.delete(event.code));
@@ -499,6 +523,7 @@
   $('close').onclick=closePanel;
   $('restart').addEventListener('click', () => { flight.mode='ready';start(); });
   $('pause').addEventListener('click', () => flight.mode === 'paused' ? start() : pause());
+  $('fold').addEventListener('click', changeWings);
   $('erase').addEventListener('click', useEraser);
   $('sound').addEventListener('click', () => { soundEnabled = !soundEnabled; enableAudio(); if (!soundEnabled && audio) audio.suspend().catch(() => {}); tone(680, .08, .04); updateHUD(true); });
   window.addEventListener('blur', pause);

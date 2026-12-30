@@ -1,5 +1,63 @@
 (() => {
   'use strict';
+  const retakes={
+    "zh-CN": {
+      "retake": "重拍",
+      "reRule": "没过河时，点底片小图或按 1–3，只撤回那一张。"
+    },
+    "en": {
+      "retake": "Retake",
+      "reRule": "If the crossing fails, tap a thumbnail or press 1–3 to undo only that shot."
+    },
+    "ja": {
+      "retake": "撮り直し",
+      "reRule": "渡れなければ写真か1～3でその1枚だけ戻せるよ。"
+    },
+    "ko": {
+      "retake": "다시 찍기",
+      "reRule": "실패하면 작은 사진이나 1–3을 눌러 그 사진만 취소해요."
+    },
+    "fr": {
+      "retake": "Reprise",
+      "reRule": "En cas d’échec, touche une photo ou tape 1 à 3 pour annuler ce seul cliché."
+    },
+    "de": {
+      "retake": "Neu",
+      "reRule": "Wenn es nicht klappt, tippe auf ein Bild oder drücke 1–3, um nur dieses Foto zu entfernen."
+    },
+    "es": {
+      "retake": "Repetir",
+      "reRule": "Si fallas, toca una foto o pulsa 1–3 para deshacer solo esa toma."
+    },
+    "pt-BR": {
+      "retake": "Refazer",
+      "reRule": "Se não conseguir, toque na miniatura ou pressione 1–3 para desfazer só essa foto."
+    },
+    "vi": {
+      "retake": "Chụp lại",
+      "reRule": "Nếu chưa qua sông, chạm ảnh nhỏ hoặc nhấn 1–3 để hoàn tác riêng ảnh đó."
+    },
+    "tr": {
+      "retake": "Tekrar",
+      "reRule": "Geçemezsen yalnızca o kareyi geri almak için fotoğrafa dokun veya 1–3 tuşuna bas."
+    },
+    "id": {
+      "retake": "Ulangi",
+      "reRule": "Jika gagal, ketuk foto kecil atau tekan 1–3 untuk membatalkan foto itu saja."
+    },
+    "zh-TW": {
+      "retake": "重拍",
+      "reRule": "沒過河時，點底片小圖或按 1–3，只撤回那一張。"
+    },
+    "ru": {
+      "retake": "Переснять",
+      "reRule": "Если не получилось, нажми на снимок или клавишу 1–3, чтобы отменить только этот кадр."
+    },
+    "it": {
+      "retake": "Ripeti",
+      "reRule": "Se non passi, tocca una miniatura o premi 1–3 per annullare solo quello scatto."
+    }
+  };
   const keys='title restart help levels height scene slow pause resume frame undo shoot hint close next replay film level c0 c1 c2 c3 c4 c5 intro double move triple partial guide stuck high low far walk win done score progress clean clear rule1 rule2 rule3 medal keys pad'.split(' ');
   const lines={
     'zh-CN':[
@@ -241,5 +299,5 @@
     "it": "Vinci una stella d'oro senza suggerimenti o disfare."
   };
   BooplandI18n.register('shutter-bridge',Object.fromEntries(Object.entries(lines).map(([lang,values])=>
-    [lang,Object.fromEntries([...keys.map((key,i)=>[key,values[i]]),...extra.map((key,i)=>[key,starLines[lang][i]]),['starMedal',starMedal[lang]],['aligned',aligned[lang]]])])));
+    [lang,Object.fromEntries([...Object.entries(retakes[lang]),...keys.map((key,i)=>[key,values[i]]),...extra.map((key,i)=>[key,starLines[lang][i]]),['starMedal',starMedal[lang]],['aligned',aligned[lang]]])])));
 })();

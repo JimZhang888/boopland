@@ -432,6 +432,25 @@ function play(l, s, a) {
     return { ...s, row: swap(s.row, s.pick, j), moved: true, pick: -1 };
   }
 }
+// Improvisation spends the same hand in any order each round. Resolve
+// every prefix with beats() so carry, delays and volleys cannot diverge.
+function improvise(l, history) {
+  const supply = [0, 1, 2].map(k => l.row.filter(v => v === k).length);
+  let avail = supply.slice(), row = [], base = boot(l), state = base, log = [];
+  for (const k of history) {
+    if (state.hp < 1 || !avail[k] || done(l, base) || isWrong(l, base)) return null;
+    if (row.length === 7) row = [];
+    avail[k]--;
+    row.push(k);
+    log = beats(l, { ...base, row: row.concat(l.row.slice(row.length)) }).slice(0, row.length);
+    state = log.at(-1);
+    if (row.length === 7) {
+      base = state;
+      avail = supply.slice();
+    }
+  }
+  return { avail, log, state, won: done(l, base), over: state.hp < 1 || done(l, base) || isWrong(l, base) };
+}
 function solve(l, s, memo = new Set()) {
   if (done(l, s)) return [];
   if (isWrong(l, s) || (s.hits + 6 * (l.waves - s.i) < l.goal && s.row.filter(x => x === 2).length <= 2))
@@ -942,7 +961,8 @@ function render(l, s) {
   );
 }
 const commands = (l, s) =>
-  isWrong(l, s) ? retry() : (l.volley ? action('inspect', 'review', false) : '') + action('go', 'run');
+  isWrong(l, s) ? retry() : action('jam', 'jam', false) +
+    (l.volley ? action('inspect', 'review', false) : '') + action('go', 'run');
 const statusLine = (l, s) =>
   report(
     s,
@@ -1328,6 +1348,37 @@ window.BooplandDay?.onChange(() => {
   el('code').value = packCode(padCode);
   el('packStars').textContent = tally(padCode);
 });
+let freeBeats = [];
+function jamPanel() {
+  const { avail, log, state: current, won, over } = improvise(l, freeBeats);
+  const step = freeBeats.length;
+  const start = !over && log.length === 7 ? step : step - log.length;
+  const volley = l.volley && l.volley[0] + Math.max(0, Math.ceil((step + 1 - l.volley[0]) / l.volley[1])) * l.volley[1];
+  const title = mini(318, 79,
+    gearIcon(1, 26, 18, 0.7, 19) + label(82, 18, current.hits + ' / ' + l.goal, 20) +
+    gearIcon(2, 176, 18, 0.68) + label(208, 18, '+' + current.charge, 20) +
+    gearIcon(6, 261, 18, 0.64) + label(292, 18, Math.max(0, current.hp), 19) +
+    label(57, 58, '↻ ' + (start / 7 + 1) + ' / ' + l.waves, 20) +
+    gearIcon(7, 141, 58, 0.68) + label(185, 58, '#' + current.next, 20, A) +
+    (volley ? dart(237, 58, 0.66, 165) + label(284, 58, '#' + volley, 20, M) : ''));
+  const strip = mini(315, 104, loop(7, j => {
+    const now = start + j + 1, v = log.find(a => a.now === now);
+    const hit = v?.hammer || now === current.next;
+    const shot = v?.dart || (l.volley && now >= l.volley[0] && (now - l.volley[0]) % l.volley[1] === 0);
+    return group(23 + j * 45, 52,
+      rect(-20, -23, 40, 46, !over && now === step + 1 ? '#ffdb91' : I, 8, Line, 1.6) +
+      (v ? beat(v.k, 0, 0, 0.72) : '') +
+      (hit ? gearIcon(7, shot ? -8 : 0, -38, 0.5) : v?.delay ? label(0, -38, '+1', 15, M) : '') +
+      (shot ? dart(hit ? 8 : 0, -38, 0.49, 145) : '') +
+      label(0, 38, now, 17, v && v.hp < 1 ? A : K));
+  }));
+  const keys = loop(3, i => control('jam' + i, t(['step', 'shield', 'strike'][i]) + ' ×' + avail[i], false,
+    over || !avail[i]));
+  const status = over ? t(won ? 'clear' : current.hp < 1 ? (l.volley ? 'hitBoth' : 'hammer') : 'short') : t('jamRule');
+  return '<div>' + title + strip + '</div><div class="tools">' + keys +
+    '</div><div class="tools">' + action('jamUndo', 'undo', false, !step) +
+    action('jamReset', 'again', false, !step) + '</div><p role="status">' + status + '</p>';
+}
 function openPanel(which, refresh = false) {
   if (motion) finish();
   if (!refresh && which === 'map') bookPage = Math.floor(index / 15);
@@ -1339,7 +1390,9 @@ function openPanel(which, refresh = false) {
   el('headline').textContent =
     (advanced ? t('expertName') + ' · ' : '') + t(which === 'inspect' ? 'review' : which);
   el('detail').innerHTML =
-    (which === 'map'
+    (which === 'jam'
+      ? jamPanel()
+      : which === 'map'
       ? mapView()
       : which === 'series'
         ? seriesView()
@@ -1356,6 +1409,16 @@ function act(a) {
   if (a === 'reset') return enter(code, index, true);
   if (a === 'skip') return finish();
   if (motion) return;
+  if (a.startsWith('jam')) {
+    if (a === 'jam' || a === 'jamReset') freeBeats = [];
+    else if (a === 'jamUndo') freeBeats.pop();
+    else {
+      const next = freeBeats.concat(Number(a.at(-1)));
+      if (!improvise(l, next)) return;
+      freeBeats = next;
+    }
+    return openPanel('jam', true);
+  }
   if (a === 'main')
     return enter(
       -1,
@@ -1417,6 +1480,10 @@ el('actions').addEventListener('click', e => act(e.target.closest('button')?.dat
 board.addEventListener('click', e => act(e.target.closest('[data-a]')?.dataset.a));
 window.addEventListener('keydown', e => {
   if (dialog.open) {
+    if (popup === 'jam' && /^[123z]$/i.test(e.key) && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      act(e.key.toLowerCase() === 'z' ? 'jamUndo' : 'jam' + (Number(e.key) - 1));
+    }
     if (e.target.id === 'code' && e.key === 'Enter' && !e.repeat) act('play');
     return;
   }

@@ -11,7 +11,7 @@ const assert=require('node:assert/strict');
     const entry='http://localhost/boop/games/six-face-hero/index.html?lang=fr';
     await p.route('**/*',async r=>{
       const file=new URL(r.request().url()).pathname;
-      const known=['/boop/i18n.js','/boop/analytics.js','/boop/game-loader.js','/boop/games.html'];
+      const known=['/boop/assets/game-progress.js','/boop/i18n.js','/boop/analytics.js','/boop/game-loader.js','/boop/games.html'];
       if(!known.includes(file)&&!/^\/boop\/games\/six-face-hero\/(index.html|style.css|game.js|words.js|engine.js|art.js)$/.test(file))return r.abort();
       if(file.endsWith('/engine.js')){
         if(mode==='slow')await new Promise(resolve=>setTimeout(resolve,1400));

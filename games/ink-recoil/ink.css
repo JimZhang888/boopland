@@ -186,8 +186,9 @@ dialog::backdrop { background:#283e3b5c }
 #choose.voyage {padding-inline:7px}
 #notice .shell {font-size:1.85em}
 #result .shell { font-size:.4em; position:absolute; left:calc(50% - 91px); top:18px; transform:rotate(-21deg) }
-#modes { display:grid; grid-template-columns:2fr 3fr; align-items:stretch; gap:5px; margin:14px auto 10px }
-#modes button { background:#f8f8ed; border:1px solid #c2c8ba; font-size:14px; font-weight:600; padding:3px 5px; line-height:1.24; gap:4px }
+#modes #currents[aria-pressed=true] { background:#caece9;color:#195574;border-color:#4d98a9 }
+#modes { display:grid; grid-template-columns:1fr 1.4fr 1.15fr; align-items:stretch; gap:5px; margin:14px auto 10px }
+#modes button { min-width:0;overflow-wrap:anywhere;background:#f8f8ed; border:1px solid #c2c8ba; font-size:14px; font-weight:600; padding:3px 5px; line-height:1.24; gap:4px }
 #modes .shell,#swap .shell,.voyage-rule .shell { font-size:24px }
 #modes #classic[aria-pressed="true"] { background:#d7ebdb; border-color:#528071 }
 #modes #voyages[aria-pressed="true"] { background:#ffe6b6; border-color:#b6813a; color:#79452b }

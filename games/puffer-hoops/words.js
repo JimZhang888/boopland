@@ -1,5 +1,8 @@
 window.BooplandI18n?.register('puffer-hoops',{
   "zh-CN": {
+    "againHoop": "按住重试此圈",
+    "trace": "棕色圆点是上次的轨迹",
+    "loopRule": "慢速练习碰边后，从上个圈原速起步。对照棕色轨迹调整松手时机。本局不计星级。",
     "title": "河豚过圈",
     "silver": "两星目标 · 摘星 10 次",
     "race": "潮汐赛",
@@ -62,6 +65,9 @@ window.BooplandI18n?.register('puffer-hoops',{
     "keys": "空格 / A 上浮，P / Start 暂停，R / X 重开。方向键选菜单。"
   },
   "en": {
+    "againHoop": "Hold to retry hoop",
+    "trace": "Brown dots show your last swim",
+    "loopRule": "In slow practice, retry from the previous hoop with the same momentum. Compare the brown trail and change your release. No medals.",
     "title": "Puffer Hoops",
     "silver": "Two medals · 10 stars",
     "race": "Tides",
@@ -124,6 +130,9 @@ window.BooplandI18n?.register('puffer-hoops',{
     "keys": "Space / A to rise, P / Start to pause, R / X to restart. Arrows for menus."
   },
   "ja": {
+    "againHoop": "長押しでこの輪へ",
+    "trace": "茶色の点は前の泳ぎ方",
+    "loopRule": "低速練習は前の輪から同じ勢いで再開。茶色の軌跡と比べて手を離そう。星はつきません。",
     "title": "ふぐの輪くぐり",
     "silver": "評価2つ · 星10個",
     "race": "潮の挑戦",
@@ -186,6 +195,9 @@ window.BooplandI18n?.register('puffer-hoops',{
     "keys": "空白キー / A で上昇、P / Start で停止、R / X でやり直し。方向キーで選択。"
   },
   "ko": {
+    "againHoop": "꾹 눌러 이 링 재시도",
+    "trace": "갈색 점은 지난 경로예요",
+    "loopRule": "느린 연습은 직전 링에서 같은 속도로 재개해요. 갈색 경로를 보고 손을 떼세요. 별은 없어요.",
     "title": "복어 링 통과",
     "silver": "2점 목표 · 별 10개",
     "race": "조류전",
@@ -248,6 +260,9 @@ window.BooplandI18n?.register('puffer-hoops',{
     "keys": "스페이스 / A 상승, P / Start 일시 정지, R / X 재시작. 방향키로 메뉴 이동."
   },
   "fr": {
+    "againHoop": "Maintiens pour réessayer",
+    "trace": "Points bruns, trajet précédent",
+    "loopRule": "En mode lent, repars du dernier anneau avec le même élan. Compare ta trace brune pour choisir quand lâcher. Pas d’étoiles.",
     "title": "Poisson-globe",
     "silver": "Deux étoiles · Visez 10 centres",
     "race": "Marées",
@@ -310,6 +325,9 @@ window.BooplandI18n?.register('puffer-hoops',{
     "keys": "Espace / A pour monter, P / Start pour la pause, R / X pour rejouer. Flèches pour les menus."
   },
   "de": {
+    "againHoop": "Halten zum Üben",
+    "trace": "Braune Punkte zeigen den letzten Weg",
+    "loopRule": "Im langsamen Training startest du mit gleichem Schwung am letzten Ring. Vergleiche die braune Spur. Keine Sterne.",
     "title": "Kugelfisch",
     "silver": "Zwei Sterne · 10 Treffer mittig",
     "race": "Gezeiten",
@@ -372,6 +390,9 @@ window.BooplandI18n?.register('puffer-hoops',{
     "keys": "Leertaste / A zum Steigen, P / Start für Pause, R / X für Neustart. Pfeile im Menü."
   },
   "es": {
+    "againHoop": "Mantén para repetir",
+    "trace": "En marrón, el intento anterior",
+    "loopRule": "En práctica lenta, retoma el impulso del aro anterior. Compara la ruta marrón para ajustar cuándo soltar. Sin estrellas.",
     "title": "Pez globo",
     "silver": "Dos estrellas · 10 aciertos al centro",
     "race": "Mareas",
@@ -434,6 +455,9 @@ window.BooplandI18n?.register('puffer-hoops',{
     "keys": "Espacio / A para subir, P / Start para pausa, R / X para reiniciar. Flechas para el menú."
   },
   "pt-BR": {
+    "againHoop": "Segure para repetir",
+    "trace": "Pontos marrons mostram o trajeto anterior",
+    "loopRule": "No treino lento, volte ao último aro com o mesmo impulso. Compare o trajeto marrom para ajustar a hora de soltar. Sem estrelas.",
     "title": "Baiacu",
     "silver": "Duas estrelas · 10 no centro",
     "race": "Marés",
@@ -496,6 +520,9 @@ window.BooplandI18n?.register('puffer-hoops',{
     "keys": "Espaço / A para subir, P / Start para pausar, R / X para reiniciar. Setas nos menus."
   },
   "vi": {
+    "againHoop": "Giữ để thử lại vòng",
+    "trace": "Chấm nâu là đường bơi trước",
+    "loopRule": "Tập chậm bắt đầu lại ở vòng trước với đà cũ. Xem đường nâu để đổi lúc thả. Không tính sao.",
     "title": "Cá nóc qua vòng",
     "silver": "Mục tiêu 2 sao · Nhặt 10 sao",
     "race": "Đua thủy triều",
@@ -558,6 +585,9 @@ window.BooplandI18n?.register('puffer-hoops',{
     "keys": "Phím cách / A nổi lên, P / Start tạm dừng, R / X chơi lại. Dùng phím hướng chọn mục."
   },
   "tr": {
+    "againHoop": "Halkayı tekrar dene",
+    "trace": "Kahverengi noktalar önceki yolun",
+    "loopRule": "Yavaş alıştırmada önceki halkadan aynı ivmeyle başla. Kahverengi izi izleyip bırakma anını değiştir. Yıldız yok.",
     "title": "Balon balığı ve halkalar",
     "silver": "2 yıldız için 10 yıldız topla",
     "race": "Gelgit yarışı",
@@ -620,6 +650,9 @@ window.BooplandI18n?.register('puffer-hoops',{
     "keys": "Boşluk / A yüksel, P / Start duraklat, R / X baştan. Menüyü yön tuşlarıyla kullan."
   },
   "id": {
+    "againHoop": "Tahan untuk ulang",
+    "trace": "Titik cokelat menandai jalur tadi",
+    "loopRule": "Latihan lambat dimulai lagi dari lingkaran sebelumnya dengan laju yang sama. Lihat jejak cokelat untuk mengatur waktu lepas. Tanpa bintang.",
     "title": "Ikan Buntal dan Cincin",
     "silver": "Target 2 bintang · Ambil 10",
     "race": "Balap pasang surut",
@@ -682,6 +715,9 @@ window.BooplandI18n?.register('puffer-hoops',{
     "keys": "Spasi / A naik, P / Start jeda, R / X ulang. Pilih menu dengan panah."
   },
   "zh-TW": {
+    "againHoop": "按住重試此圈",
+    "trace": "棕色圓點是上次的軌跡",
+    "loopRule": "慢速練習碰邊後，從上個圈原速起步。對照棕色軌跡調整鬆手時機。本局不計星級。",
     "title": "河豚過圈",
     "silver": "兩星目標 · 摘星 10 次",
     "race": "潮汐賽",
@@ -744,6 +780,9 @@ window.BooplandI18n?.register('puffer-hoops',{
     "keys": "空格 / A 上浮，P / Start 暫停，R / X 重開。方向鍵選選單。"
   },
   "ru": {
+    "againHoop": "Зажми для повтора",
+    "trace": "Коричневые точки — прошлый путь",
+    "loopRule": "В тренировке начни с прошлого кольца с прежней скоростью. Сверься с коричневой линией и измени момент отпускания. Без звёзд.",
     "title": "Рыбка и кольца",
     "silver": "Для 2 звёзд собери 10",
     "race": "Гонка приливов",
@@ -806,6 +845,9 @@ window.BooplandI18n?.register('puffer-hoops',{
     "keys": "Пробел / A — вверх, P / Start — пауза, R / X — заново. В меню выбирай стрелками."
   },
   "it": {
+    "againHoop": "Tieni per riprovare",
+    "trace": "Punti marroni, percorso precedente",
+    "loopRule": "In allenamento lento riparti dall’anello precedente con la stessa spinta. Confronta la traccia marrone e cambia il rilascio. Niente stelle.",
     "title": "Pesce palla nei cerchi",
     "silver": "Per 2 stelle raccogline 10",
     "race": "Gara di marea",

@@ -1,5 +1,8 @@
 BooplandI18n.register("matchstick-quest", {
   "zh-CN": {
+    "drill": "试下一招",
+    "mirror": "换刃 · 交锋后余盾与剑互换",
+    "drillRule": "迎战前可以试挪下一招，不消耗火柴。回到本局才正式迎战。自编战局可选 ⇄ 换刃，反击后互换余盾和剑。",
     "help": "玩法",
     "close": "关闭",
     "undo": "退一步",
@@ -79,6 +82,9 @@ BooplandI18n.register("matchstick-quest", {
     "sideRule": "连续打倒两位魔王。左边三招属于第一位，右边三招属于第二位。打倒第一位时，剩下的血、盾和剑会带到下一战。先看第二位的招，再决定留哪一笔。"
   },
   "en": {
+    "drill": "Try next",
+    "mirror": "Mirror · swap remaining shield and sword after combat",
+    "drillRule": "Rehearse the next transfer before fighting. Return to commit your first move. In custom battles ⇄ swaps leftover shield and sword after a strike.",
     "help": "How to play",
     "close": "Close",
     "undo": "Undo",
@@ -158,6 +164,9 @@ BooplandI18n.register("matchstick-quest", {
     "sideRule": "Beat both kings. The left three attacks belong to the first, the right three to the second. Your health, remaining shield and sword carry over. Check the second king’s moves before you strike."
   },
   "ja": {
+    "drill": "次を試す",
+    "mirror": "反転・戦闘後に残った盾と剣を交換",
+    "drillRule": "次の手を試してから現在の手を確定できます。自作の⇄は反撃後に残った盾と剣を交換。",
     "help": "遊び方",
     "close": "閉じる",
     "undo": "戻す",
@@ -237,6 +246,9 @@ BooplandI18n.register("matchstick-quest", {
     "sideRule": "左の3手は一人目、右の3手は二人目。残った体力・盾・剣を引き継いで二人を倒そう。まず二人目の攻撃を見よう。"
   },
   "ko": {
+    "drill": "다음 수",
+    "mirror": "반전 · 전투 후 남은 방패와 검 교환",
+    "drillRule": "다음 수를 연습한 뒤 돌아와 확정해요. 직접 만든 전투의 ⇄는 반격 후 남은 방패와 검을 바꿔요.",
     "help": "게임 방법",
     "close": "닫기",
     "undo": "되돌리기",
@@ -316,6 +328,9 @@ BooplandI18n.register("matchstick-quest", {
     "sideRule": "왼쪽 세 수는 첫 왕, 오른쪽 세 수는 둘째 왕의 공격입니다. 체력과 남은 방패, 검이 이어집니다. 둘째 왕의 공격도 미리 보세요."
   },
   "fr": {
+    "drill": "Simuler",
+    "mirror": "Miroir · échange du bouclier restant et de l’épée après le combat",
+    "drillRule": "Simulez le coup suivant, puis revenez pour jouer. En création, ⇄ échange le bouclier restant et l’épée après la riposte.",
     "help": "Règles",
     "close": "Fermer",
     "undo": "Annuler",
@@ -395,6 +410,9 @@ BooplandI18n.register("matchstick-quest", {
     "sideRule": "Bats les deux rois. Les trois attaques de gauche sont au premier, celles de droite au second. Tu gardes ta vie, ton bouclier restant et ton épée. Prévois le deuxième combat."
   },
   "de": {
+    "drill": "Proberunde",
+    "mirror": "Spiegel · danach Restschild und Schwert tauschen",
+    "drillRule": "Probiere den nächsten Zug und kehre zum Bestätigen zurück. Im Editor tauscht ⇄ nach dem Konter Restschild und Schwert.",
     "help": "Anleitung",
     "close": "Schließen",
     "undo": "Zurück",
@@ -474,6 +492,9 @@ BooplandI18n.register("matchstick-quest", {
     "sideRule": "Links stehen die drei Angriffe des ersten Königs, rechts die des zweiten. Leben, Schildrest und Schwert bleiben erhalten. Plane beide Kämpfe im Voraus."
   },
   "es": {
+    "drill": "Probar",
+    "mirror": "Espejo · intercambia escudo restante y espada tras luchar",
+    "drillRule": "Prueba el siguiente turno y vuelve para confirmar. En el editor, ⇄ intercambia el escudo restante y la espada tras responder.",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "undo": "Deshacer",
@@ -553,6 +574,9 @@ BooplandI18n.register("matchstick-quest", {
     "sideRule": "Vence a ambos reyes. Los tres ataques de la izquierda son del primero y los de la derecha del segundo. Conservas la vida, el escudo restante y la espada. Planea las dos peleas."
   },
   "pt-BR": {
+    "drill": "Simular",
+    "mirror": "Espelho · troca a sobra do escudo pela espada após lutar",
+    "drillRule": "Simule a próxima jogada e volte para confirmar. No editor, ⇄ troca o escudo restante pela espada após o contra-ataque.",
     "help": "Como jogar",
     "close": "Fechar",
     "undo": "Desfazer",
@@ -632,6 +656,9 @@ BooplandI18n.register("matchstick-quest", {
     "sideRule": "Derrote os dois reis. Os três ataques à esquerda são do primeiro e os da direita são do segundo. Você mantém a vida, a defesa restante e a espada. Planeje as duas lutas."
   },
   "vi": {
+    "drill": "Thử tiếp",
+    "mirror": "Gương · đổi khiên còn lại với kiếm sau giao chiến",
+    "drillRule": "Thử nước tiếp theo rồi quay về xác nhận. Khi tự tạo, ⇄ đổi khiên còn lại với kiếm sau phản đòn.",
     "help": "Cách chơi",
     "close": "Đóng",
     "undo": "Lùi bước",
@@ -711,6 +738,9 @@ BooplandI18n.register("matchstick-quest", {
     "sideRule": "Hạ liên tiếp hai vua rồng. Ba đòn trái là của vua thứ nhất, ba đòn phải là của vua thứ hai. Máu, khiên và kiếm còn lại được mang sang trận sau. Xem trước đòn của vua thứ hai rồi chọn que cần giữ."
   },
   "tr": {
+    "drill": "Sonraki",
+    "mirror": "Ayna · dövüşten sonra kalan kalkanla kılıcı değiştir",
+    "drillRule": "Sonraki hamleyi dene, onaylamak için dön. Özel savaşlarda ⇄ karşı saldırıdan sonra kalan kalkanla kılıcı değiştirir.",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "undo": "Geri al",
@@ -790,6 +820,9 @@ BooplandI18n.register("matchstick-quest", {
     "sideRule": "İki kralı art arda yen. Soldaki üç saldırı ilk kralın, sağdaki üçü ikincinin. Kalan canın, kalkanın ve kılıcın ikinci savaşa taşınır. Hangi kibriti saklayacağına karar vermeden önce ikincinin saldırılarına bak."
   },
   "id": {
+    "drill": "Coba lagi",
+    "mirror": "Cermin · tukar sisa perisai dan pedang setelah bertarung",
+    "drillRule": "Coba langkah berikut lalu kembali untuk memastikan. Dalam kreasi, ⇄ menukar sisa perisai dan pedang setelah membalas.",
     "help": "Cara bermain",
     "close": "Tutup",
     "undo": "Mundur",
@@ -869,6 +902,9 @@ BooplandI18n.register("matchstick-quest", {
     "sideRule": "Kalahkan dua raja berturut-turut. Tiga serangan kiri milik raja pertama, tiga di kanan milik raja kedua. Sisa nyawa, perisai dan pedang dibawa ke laga kedua. Lihat serangannya sebelum memilih korek yang ingin disimpan."
   },
   "zh-TW": {
+    "drill": "試下一招",
+    "mirror": "換刃 · 交鋒後餘盾與劍互換",
+    "drillRule": "迎戰前可以試挪下一招，不消耗火柴。回到本局才正式迎戰。自編戰局可選 ⇄ 換刃，反擊後互換餘盾和劍。",
     "help": "玩法",
     "close": "關閉",
     "undo": "退一步",
@@ -948,6 +984,9 @@ BooplandI18n.register("matchstick-quest", {
     "sideRule": "連續打倒兩位魔王。左邊三招屬於第一位，右邊三招屬於第二位。打倒第一位時，剩下的血、盾和劍會帶到下一戰。先看第二位的招，再決定留哪一筆。"
   },
   "ru": {
+    "drill": "Проба",
+    "mirror": "Зеркало · после боя остаток щита и меч меняются местами",
+    "drillRule": "Примерьте следующий ход, затем вернитесь для подтверждения. В редакторе ⇄ меняет остаток щита и меч после ответа.",
     "help": "Как играть",
     "close": "Закрыть",
     "undo": "Отменить",
@@ -1027,6 +1066,9 @@ BooplandI18n.register("matchstick-quest", {
     "sideRule": "Победите двух королей подряд. Три удара слева принадлежат первому, три справа — второму. Во второй бой вы возьмёте оставшиеся здоровье, щит и меч. Сначала изучите удары второго короля, затем решайте, какую спичку сохранить."
   },
   "it": {
+    "drill": "Simula",
+    "mirror": "Specchio · scambia scudo residuo e spada dopo il colpo",
+    "drillRule": "Prova la prossima mossa e torna per confermare. Nell’editor ⇄ scambia scudo residuo e spada dopo il contrattacco.",
     "help": "Come si gioca",
     "close": "Chiudi",
     "undo": "Annulla",

@@ -22,7 +22,7 @@ const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
       delete next.sessions.user;
     }
     if (same(next.draft, before.draft) && other.draft) next.draft = other.draft;
-    const known = k => /^(s\d{1,2}|d\d{1,6})$/.test(k) ||
+    const known = k => /^([sh]\d{1,2}|d\d{1,6})$/.test(k) ||
       (k === 'user' && same(next.custom, other.custom));
     for (const [k,v] of Object.entries(other.best || {})) {
       if (known(k) && Number.isSafeInteger(v) && v >= 0) next.best[k] = Math.min(next.best[k] ?? Infinity, v);
@@ -39,7 +39,7 @@ try{
   if(data && typeof data==='object' && !Array.isArray(data)){
     db=data;
     const records=(items,valid)=>Object.fromEntries(Object.entries(items||{}).filter(([k,v])=>
-      /^(s[0-9]{1,2}|d[0-9]{1,6}|user)$/.test(k)&&valid(v)));
+      /^([sh][0-9]{1,2}|d[0-9]{1,6}|user)$/.test(k)&&valid(v)));
     db.sessions=records(data.sessions,Array.isArray);
     db.best=records(data.best,n=>Number.isSafeInteger(n)&&n>=0);
   }
@@ -47,12 +47,13 @@ try{
 db.sessions??={};db.best??={};
 let b,s,mode,tag,log=[],editing=false,draft,edits=[],tool='posts',points=[],hint=null,note='',timer,winTimer;
 let page=0,modal='',movie=null,movieTimer,solution=null,targets=[],available=[],tutorial=false;
+if(!Number.isInteger(db.trail)||!R.trails[db.trail])db.trail=0;
 let stageNumber=Number.isInteger(db.level)&&db.level>=0&&db.level<100?db.level:0;
 if (window.BooplandFeed) stageNumber = window.BooplandFeed.pick(100);
   const pos=n=>landscape.matches?[68+100*(6-R.y(n)),90+100*R.x(n)]:[56+100*R.x(n),90+100*R.y(n)];
 const dims=()=>landscape.matches?[754,552]:[512,752];
 const cost=()=>log.reduce((a,k)=>a+Number(k.startsWith('lay')),0);
-const mapId=()=>mode==='daily'?t('daily'):mode==='custom'?t('custom'):(stageNumber+1)+'/100';
+const mapId=()=>mode==='honey'?(s.honey?'✓ ':'⬡ ')+(db.trail+1)+'/'+R.trails.length:mode==='daily'?t('daily'):mode==='custom'?t('custom'):(stageNumber+1)+'/100';
 const perfect=i=>db.best['s'+i]===Crossings[i].par;
 const save=()=>{
   db.mode=editing?'editor':mode;
@@ -80,7 +81,7 @@ function status(){
   else if(s.hand) text=t('carry',{n:s.hand});
   else if(b.float?.[s.raft]===s.p) text=t('unmoor');
   else if(available.some(a=>a.kind==='turn')) text=t('turn');
-  else text=t('goal');
+  else text=t(mode==='honey'&&!s.honey?'honeyFirst':'goal');
   $('msg').textContent=text;
   $('status').className=(note||!solution&&!editing&&!movie)?'warn':'';
 }
@@ -121,7 +122,7 @@ function resetUI(){
 }
 function load(which='story',index=stageNumber,fresh=false,previous=''){
   resetUI(); editing=false;mode=which;stageNumber=index;
-  const target=which==='story'?'s'+index:which==='daily'?(previous||'d'+day()):'user';
+  const target=which==='honey'?'h'+db.trail:which==='story'?'s'+index:which==='daily'?(previous||'d'+day()):'user';
   if(which==='daily'&&!fresh&&target!==tag){
     try{
       const latest=JSON.parse(tabSave.getItem(storeKey));
@@ -131,7 +132,7 @@ function load(which='story',index=stageNumber,fresh=false,previous=''){
     }catch{}
   }
   tag=target;
-  const level=which==='story'?Crossings[index]:which==='daily'?Crossings[100+(Number(tag.slice(1))%96)]:db.custom;
+  const level=which==='honey'?R.trail(Crossings,db.trail):which==='story'?Crossings[index]:which==='daily'?Crossings[100+(Number(tag.slice(1))%96)]:db.custom;
   b=R.build(level);s=b.initial;log=[];
   if(!fresh && Array.isArray(db.sessions[tag])) {
     for(const id of db.sessions[tag]){
@@ -262,7 +263,16 @@ function show(key){
   function group(...els){
     const row=document.createElement('div');row.className='group';row.append(...els);body.append(row);
   }
-  if(key==='levels'){
+  if(key==='honey'){
+    p(t('honeyRules'));
+    const grid=document.createElement('div');grid.className='stamps';
+    R.trails.forEach(([, ,par],i)=>{
+      const best=db.best['h'+i],mark=best===par?'perfect':best!=null?'cleared':'';
+      const el=makeBtn('',()=>loadTrail(i),mark+(mode==='honey'&&db.trail===i?' current':''),String(i+1)+(mark==='perfect'?'★':mark?'✓':''));
+      el.dataset.trail=i;grid.append(el);
+    });
+    body.append(grid);group(makeBtn('story',()=>load('story')));
+  }else if(key==='levels'){
     const count=Crossings.slice(0,100).filter((_,i)=>db.best['s'+i]!=null).length;
     p(t('won')+' '+count+'/100 · '+t('perfect')+' '+Crossings.slice(0,100).filter((_,i)=>perfect(i)).length);
     const nav=(symbol,d)=>makeBtn('',()=>{page=(page+d+5)%5;show('levels')},'',symbol);
@@ -276,6 +286,7 @@ function show(key){
     body.append(grid);group(makeBtn('daily',()=>load('daily')),makeBtn('editor',startEditor));
   }else if(key==='help'){
     p(t(editing?'editRules':'rules'));
+    if(!editing)p(t('honeyRules'));
     for(const [icon,k] of [[I.stump(true),'raftRules'],[I.beam(74,'turn'),'pivotRules'],[I.beam(74,'weak'),'weakRules']]){
       const el=document.createElement('div');el.className='legend';
       el.innerHTML='<svg viewBox="'+(k==='raftRules'?'-42 -26':'-5 -32')+' 84 66">'+icon+'</svg>';
@@ -286,7 +297,8 @@ function show(key){
     art.innerHTML=`<svg viewBox="0 0 260 160"><g transform="translate(107 125)">${I.stump()}${I.bear()}</g><g transform="translate(170 121)">${I.flag}</g><g stroke="#cd9648" stroke-width="3" fill="none" stroke-linecap="round"><path d="M40 30l10 7m-20 7 14 3m116-12 4-12m6 17 9-7M68 98l-9 10"/></g></svg>`;
     body.append(art);
     p((mode==='daily'?stamp():mapId())+' · '+t('moves')+' '+cost()+' / '+t('par')+' '+b.level.par,'result');
-    if(mode==='story'&&stageNumber<99)group(makeBtn('next',()=>load('story',stageNumber+1),'primary'));
+    if(mode==='honey')group(db.trail+1<R.trails.length?makeBtn('next',()=>loadTrail(db.trail+1),'primary'):makeBtn('honey',()=>show('honey'),'primary'));
+    else if(mode==='story'&&stageNumber<99)group(makeBtn('next',()=>load('story',stageNumber+1),'primary'));
     else if(mode==='custom')group(makeBtn('modify',startEditor,'primary'));
     else group(makeBtn('levels',openLevels,'primary'));
     group(makeBtn('replay',replay),makeBtn('reset',()=>load(mode,stageNumber,true,tag)));
@@ -296,6 +308,8 @@ function show(key){
   if(!sheet.open)sheet.showModal();
   body.scrollTop=0;
 }
+function loadTrail(index){db.trail=index;load('honey')}
+$('honey').onclick=()=>show('honey');
 function openLevels(){page=Math.floor(stageNumber/20);show('levels')}
 function close(){sheet.close();modal='';schedule()}
 sheet.oncancel=e=>{e.preventDefault();close()};
@@ -369,6 +383,10 @@ function render(motion){
       <circle r="17" fill="${col}" stroke="#fff8e2" stroke-width="2"/>
       <path d="${icon}" fill="none" stroke="#fffaed" stroke-width="4"/>`;
     }
+    if(!editing&&n===b.level.honey&&!s.honey){
+      piece+=`<g transform="translate(0 -33)" data-comb="${n}"><path d="M-20 -3L-10 -20H10L20 -3L10 14H-10Z" fill="#ffcd49" stroke="#95501a" stroke-width="3"/>
+      <path d="M-12 -3l6 -10H6L12 -3L6 7H-6Z" fill="#e88320" stroke="#fff1ab" stroke-width="3"/></g>`;
+    }
     posts+=at(x,y,piece);
   }
   for(const id of used){
@@ -441,6 +459,7 @@ function activate(g){
   if(editing){editCell(g.n);return}
   if(s.p===b.goal){show('won');return}
   if(g.a){move(g.a);return}
+  if(mode==='honey'&&!s.honey&&g.n===b.goal){message('honeyFirst');return}
   if(g.what==='weak'){message('weakRules');return}
   if(g.what==='turn'){message('pivotRules');return}
   if(g.n===b.float?.[1-s.raft]){message('unmoor');return}
@@ -486,7 +505,7 @@ landscape.addEventListener('change',()=>render());
 window.addEventListener('boopland:languagechange',()=>{render();if(sheet.open)show(modal)});
 try{
   if(db.mode==='editor')startEditor();
-  else load(db.mode==='daily'?'daily':db.mode==='custom'&&db.custom?'custom':'story');
+  else load(db.mode==='honey'?'honey':db.mode==='daily'?'daily':db.mode==='custom'&&db.custom?'custom':'story');
 }catch{db={best:{},sessions:{}};load('story',0)}
 })();
 

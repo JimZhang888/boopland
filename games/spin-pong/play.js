@@ -300,10 +300,12 @@
       if(shot.out)return t('outside');
       if(shot.cut)return t('cut');
       if(shot.quality<1)return t('weak');
+      if(shot.hook)return t('hook');
       return t(Math.abs(shot.spin)>.25?'bend':'flat');
     }
     if(phase==='in'){
       if(queued)return t('armed');
+      if(stroke.hook)return t('hook');
       const rel=elapsed/shot.duration;
       if(rule.kind==='chop')return t('down');
       if(cpu===2&&game.streak>=2&&rel>=.36)return t(game.memory>0?'openL':'openR');
@@ -314,6 +316,7 @@
     if(drag||stroke.spin||stroke.cut||stroke.drive){
       if(drag?.cancel)return t('cancelled');
       if(out)return t('outside');
+      if(stroke.hook)return t('hook');
       return t(stroke.cut?'cut':stroke.drive>.3?'drive':drag?'release':'press');
     }
     if(!success&&feedback&&!R.serveByCpu(rule,game))return t(feedback);
@@ -425,7 +428,7 @@
         b.append(el('span','badge',String(i+1)),span);
       }
     }else if(type==='help'){
-      ['↔','↗','↘','◎','⌨'].forEach((icon,i)=>{
+      ['↔','↗','↘','◎','⌨','⤺'].forEach((icon,i)=>{
         const row=el('p','guide');row.append(el('b','',icon),el('span','',t('h'+i)));details.append(row);
       });
       p(t('scoreRule'),'summary');
@@ -473,7 +476,7 @@
     if(len>.09)drag.moved=true;
     if(!drag.moved)return;
     drag.cancel=len<.065;
-    stroke=R.gesture(x,y);
+    stroke=R.brush(drag,x,y);
     syncStroke();
   }
   $('table').addEventListener('pointerdown',e=>{
@@ -519,7 +522,13 @@
       const n=Number($('spin').value)+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?1:10);
       $('spin').value=n;stroke=R.gesture(Number($('spin').value)/100,0);feedback='';syncStroke();
     }else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
-      e.preventDefault();stroke=R.gesture(Number($('spin').value)/100,e.key==='ArrowUp'?-.85:.95);syncStroke();
+      e.preventDefault();
+      const x=Number($('spin').value)/100;
+      if(e.key==='ArrowUp'&&e.shiftKey&&x){
+        const corner={x:-Math.sign(x)*.32,y:-.60};
+        stroke=R.brush({corner},corner.x+Math.sign(x)*Math.max(.20,Math.abs(x)*.8),corner.y);
+      }else stroke=R.gesture(x,e.key==='ArrowUp'?-.85:.95);
+      syncStroke();
     }else if(e.code==='KeyR'&&!e.repeat&&clip)replay();
   });
   window.addEventListener('boopland:languagechange',()=>{sync();if(popup)openPanel(popup);});

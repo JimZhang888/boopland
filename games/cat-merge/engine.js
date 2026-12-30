@@ -56,7 +56,31 @@
     return clamp(Number.isFinite(x) ? x : WIDTH / 2, LEFT + r + 1, RIGHT - r - 1);
   }
 
-  function drop(game, x) {
+  function sideways(level, dir) {
+    return dir === -1 || dir === 1 ? dir * 252 * RADII[0] / RADII[level] : 0;
+  }
+  // Reuse the live integration step. The pile stays still for this aiming guide.
+  function fall(cat) {
+    cat.vy = Math.min(1320, cat.vy + GRAVITY * STEP);
+    cat.vx *= .999;
+    cat.x += cat.vx * STEP; cat.y += cat.vy * STEP;
+    cat.angle = clamp(cat.angle + cat.vx * STEP / cat.r * .18, -.45, .45);
+    constrain(cat);
+  }
+  function traceDrop(game, x, dir) {
+    const r = RADII[game.current];
+    const cat = { x:aimX(game,x), y:SPAWN_Y, r, rx:r, ry:r, angle:0, mass:1,
+      vx:sideways(game.current,dir), vy:45, loadImpulse:0 };
+    const path = [[cat.x,cat.y]];
+    for (let n = 0; n < 120 && cat.y < FLOOR - r; n++) {
+      fall(cat);
+      path.push([cat.x,cat.y]);
+      if (game.cats.some(o => Math.abs(cat.x-o.x) <= r+o.rx &&
+        ((cat.x-o.x)/(r+o.rx))**2 + ((cat.y-o.y)/(r+o.ry))**2 <= 1)) break;
+    }
+    return path;
+  }
+  function drop(game, x, dir = 0) {
     if (game.mode !== 'playing' || game.cooldown > 0) return null;
     const target = aimX(game, x), radius = RADII[game.current];
     // Do not insert a cat inside an existing one at the mouth of the box.
@@ -65,7 +89,7 @@
       game.events.push({ type: 'blocked' });
       return null;
     }
-    const cat = makeCat(game, game.current, target, SPAWN_Y, { vy: 45 });
+    const cat = makeCat(game, game.current, target, SPAWN_Y, { vy: 45, vx: sideways(game.current,dir) });
     game.cats.push(cat);
     game.drops++; game.dropMerges=0;
     game.highest = Math.max(game.highest, game.current);
@@ -157,11 +181,7 @@
       cat.rx = cat.r * (1 + .45 * compression);
       if (onFloor) cat.y = FLOOR - cat.ry;
       cat.loadImpulse = 0;
-      cat.vy = Math.min(1320, cat.vy + GRAVITY * STEP);
-      cat.vx *= .999;
-      cat.x += cat.vx * STEP; cat.y += cat.vy * STEP;
-      cat.angle = clamp(cat.angle + cat.vx * STEP / cat.r * .18, -.45, .45);
-      constrain(cat);
+      fall(cat);
     }
 
     const removed = new Set(), pairs = [];
@@ -215,5 +235,5 @@
   function drainEvents(game) { return game.events.splice(0); }
 
   return { WIDTH, HEIGHT, LEFT, RIGHT, FLOOR, DANGER, SPAWN_Y, RADII, DROP_DELAY,
-    DANGER_TIME, nudge, pawTarget, createGame, start, drop, aimX, makeCat, advance, pause, resume, drainEvents };
+    DANGER_TIME, nudge, pawTarget, createGame, start, drop, traceDrop, aimX, makeCat, advance, pause, resume, drainEvents };
 });

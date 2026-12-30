@@ -830,6 +830,7 @@
       held = -1,
       hand,
       grip = 0,
+      spring = 0,
       tension = 0,
       life = 3,
       starsWon = 0,
@@ -859,11 +860,13 @@
       c.y -= 19;
       return c;
     }
+    const together = () => feet[0].i === feet[1].i && feet[0].j === feet[1].j;
+    const stride = () => reach + (spring >= 1 ? 68 : 0);
     function roof(k, i, j) {
       let p = at(1 - k),
         c = car(i, j);
       return (
-        i >= Math.max(0, p.i) && i <= p.i + 1 && dist(p.x, p.y, c.x + (k ? 17 : -17), c.y - 19) <= reach + 2
+        i >= Math.max(0, p.i) && i <= p.i + 1 && dist(p.x, p.y, c.x + (k ? 17 : -17), c.y - 19) <= stride() + 2
       );
     }
     function target(x, y) {
@@ -926,7 +929,16 @@
         q = target(x, y);
       }
       if (q) {
-        if (q.i !== feet[held].i || q.j !== feet[held].j) moves++;
+        if (q.i !== feet[held].i || q.j !== feet[held].j) {
+          if (spring >= 1 && dist(at(1 - held).x, at(1 - held).y,
+            car(q.i, q.j).x + (held ? 17 : -17), car(q.i, q.j).y - 19) > reach) {
+            spark(x, y);
+            tip = 'split';
+            flash = 0.45;
+          }
+          moves++;
+          spring = 0;
+        }
         feet[held] = q;
         tension = 0;
         let r = rows[q.i];
@@ -946,6 +958,7 @@
     function fail() {
       life--;
       drops++;
+      spring = 0;
       tension = 0;
       flash = 0.86;
       tip = held < 0 ? 'split' : 'timeout';
@@ -957,6 +970,14 @@
       spark(230, 392, false);
     }
     function update(dt) {
+      // Both feet must stay on the same moving roof. Carry the stored push through the drag.
+      if (held < 0 && together() && spring < 1) {
+        spring = Math.min(1, spring + dt / 0.48);
+        if (spring >= 1) {
+          tip = 'spring';
+          flash = 0.95;
+        }
+      }
       if (held !== -1) {
         grip += dt;
         if (grip > 1.35) fail();
@@ -1021,12 +1042,18 @@
       if (hang) {
         let support = p[1 - held],
           d = dist(hand.x, hand.y, support.x, support.y),
-          f = Math.min(1, reach / (d || 1));
+          f = Math.min(1, stride() / (d || 1));
+        if (spring >= 1) dash(() => oval(support.x, support.y, stride(), stride(), null, pine, 2.7));
         dash(() => oval(support.x, support.y, reach, reach, null, '#63906c99', 1.5));
         p[held] = { x: mix(support.x, hand.x, f), y: mix(support.y, hand.y, f) };
       }
       let mid = (p[0].x + p[1].x) / 2;
       if (!moves && !hang) for (let f of p) dash(() => oval(f.x, f.y, 29, 24, null, pine, 2.4));
+      if (spring && !hang) {
+        const y = a.y + 25;
+        track(mid - 28, y, 56, spring, pine, 7);
+        if (spring >= 1) arrow(mid, y + 5, -Math.PI / 2, pine, 0.62);
+      }
       splitBear(mid, Math.min(p[0].y, p[1].y) - 45, p, Math.min(1, tension * 2));
       track(68, 492, 324, hang ? 1 - grip / 1.35 : 1 - tension / 0.91, hang || tension ? salmon : green);
       hearts(29, 20, life, 3);
@@ -1038,7 +1065,9 @@
           ? tip
           : hang
             ? 'place'
-            : tension
+            : spring > 0
+              ? 'spring'
+              : tension
               ? 'split'
               : best === total && starsWon < need
                 ? 'collect'
@@ -1055,6 +1084,20 @@
         if (idx === k) hand = { x, y };
       },
       up: release,
+      key(code, downKey) {
+        if (!downKey || held >= 0 || tapped) return;
+        let landing;
+        if (code === 'ArrowDown') {
+          const high = feet[0].i >= feet[1].i ? 0 : 1;
+          landing = car(feet[high].i, feet[high].j);
+        } else if (code === 'ArrowLeft' || code === 'ArrowRight') {
+          landing = car(Math.min(total, Math.min(feet[0].i, feet[1].i) + 1), Number(code === 'ArrowRight'));
+        } else return;
+        const q = suggested(landing.x, landing.y + 14);
+        if (!q) return;
+        tapped = { ...q, x: landing.x, y: landing.y, k: code };
+        release(landing.x, landing.y, code);
+      },
       cancel() {
         held = -1;
         idx = null;

@@ -90,8 +90,9 @@ dialog::backdrop{background:#4f503e57}
 .topline,.subline,.totals{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 0}
 .topline{position:sticky;top:0;background:var(--paper) url("../../assets/game-grain.svg");z-index:2;padding:9px 0}
 .topline h2{padding-left:4px}
-#chapters{display:flex;gap:6px}
-#chapters button{flex:1;font:700 17px Georgia,serif}
+#chapters{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+@media(max-width:480px){#chapters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#chapters button{min-width:0;padding-inline:0;font:700 17px Georgia,serif}
 #chapters [aria-pressed=true]{background-color:#607854;color:#fff}
 .subline{color:#586e46}
 #previews{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}

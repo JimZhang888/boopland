@@ -6,6 +6,22 @@
     count = 48,
     story = serial === 442 || serial === 466;
   const text = {
+    relay: [
+      "拖到远齿可连锤送一格铁。跨几齿就算几锤。",
+      "Drag to a far tooth. One strike per gap moves one unit of metal.",
+      "離れた歯まで引くと、1段の鉄を間隔ごとに1打で運べます。",
+      "먼 톱니까지 끌면 칸마다 한 번씩 쳐서 쇠 한 조각을 옮겨요.",
+      "Glissez vers une dent éloignée pour déplacer une unité, un coup par cran.",
+      "Zu einem entfernten Zahn ziehen. Eine Einheit wandert pro Schlag einen Zahn.",
+      "Arrastra a otro diente para mover una unidad. Un golpe por espacio.",
+      "Arraste até um dente distante. Um golpe por espaço move uma unidade.",
+      "Kéo đến răng xa để đẩy một phần sắt, mỗi khoảng một nhát.",
+      "Uzak dişe sürükleyerek bir parça aktar. Her aralık bir vuruş.",
+      "Tarik ke gigi jauh untuk menggeser satu unit. Satu pukulan per celah.",
+      "拖到遠齒可連錘送一格鐵。跨幾齒就算幾錘。",
+      "Ведите к дальнему зубцу. Один удар за каждый промежуток переместит кусочек металла.",
+      "Trascina a un dente lontano. Sposti un pezzo con un colpo per intervallo.",
+    ],
     title: [
       '小熊打铁铺',
       'Cub’s Key Forge',
@@ -942,7 +958,7 @@
   });
   function help() {
     panel(t('help'), help);
-    sheet.append(element('p', t('desc')), element('p', t('guide')));
+    sheet.append(element('p', t('desc')), element('p', t('guide')), element('p', t('relay')));
     if (text.extra) sheet.append(element('p', t('extra')));
     if (text.rules) sheet.append(element('h2', t('branch')), element('p', t('rules')));
     sheet.append(element('p', t('keys'), 'keys'), button(t('resume'), close, 'prime'));
@@ -1221,17 +1237,37 @@
     function possible(a, i, j) {
       return i >= 0 && j >= 0 && i < a.length && j < a.length && a[i] > 1 && a[j] < 5;
     }
+    // A full intermediate tooth must push its own top piece forward
+    // first. Every strike still moves one piece across one adjacent gap.
+    function hammerRoute(profile, from, to) {
+      if (from === to || !possible(profile, from, to)) return [];
+      const a = profile.slice(), dir = Math.sign(to - from), blows = [];
+      function pass(i) {
+        if (i === to) return;
+        const j = i + dir;
+        const full = a[j] === 5;
+        if (full) pass(j);
+        a[i]--;
+        a[j]++;
+        blows.push({ from: i, to: j, a: a.slice() });
+        if (!full) pass(j);
+      }
+      pass(from);
+      return blows;
+    }
     function strike(i, j) {
-      const a = front(S.a);
-      if (abs(i - j) !== 1 || !possible(a, i, j)) return flash('blocked');
+      const blows = hammerRoute(front(S.a), i, j);
+      if (!blows.length) return flash('blocked');
       remember();
-      const start = ty(a[i]);
-      a[i]--;
-      a[j]++;
-      S.a = front(a);
-      S.moves++;
-      U = { from: i, to: j, t: reduce.matches ? 0 : 370, start, finish: ty(a[j]) };
+      S.a = front(blows.at(-1).a);
+      S.moves += blows.length;
+      const beat = blows.length === 1 ? 370 : max(125, 450 / blows.length);
+      U = { blows, beat, t: reduce.matches ? 0 : beat * blows.length };
       commit();
+    }
+    function destination(i, x) {
+      const j = clamp(Math.floor((x - 73) / pitch()), 0, S.a.length - 1);
+      return i === j ? i + Math.sign(x - tx(i)) : j;
     }
     function clue() {
       const a = front(S.a),
@@ -1293,11 +1329,12 @@
       line('M' + (x - w * 0.35) + ' ' + (y + 5) + 'h' + w * 0.53, '#fff9cb', 2.6);
     }
     function render() {
+      const blow = !paintOnly && U.t > 0 ? U.blows[U.blows.length - Math.ceil(U.t / U.beat)] : null;
       const w = pitch(),
-        a = front(S.a),
+        a = blow ? blow.a : front(S.a),
         g = front(S.target),
         done = match().ready && !S.edit;
-      const swing = (U.t || 0) / 370,
+      const swing = blow ? U.t / U.beat - Math.ceil(U.t / U.beat) + 1 : 0,
         open = (paintOnly && done) || (U.test && done);
       shadow(237, 358, 190, 16);
       at(105, 74, () => bear(done), -0.07);
@@ -1334,7 +1371,7 @@
         circle(45, 329, 17, white);
         for (let [i, v] of a.entries()) {
           for (let j = 1; j <= v; j++) {
-            if (swing && U.to === i && j === v) continue;
+            if (swing && blow.to === i && j === v) continue;
             tooth(tx(i), ty(j), w - 8, 29, j > 3 ? '#e9834c' : '#d7a04e');
           }
           if (!paintOnly) {
@@ -1391,27 +1428,28 @@
         fitText(240, 439, t('remaining') + ' ' + rest, 18, 310, optimal ? green : red);
       }
       if (swing) {
-        const q = ease(1 - swing);
+        const q = ease(1 - swing), start = ty(a[blow.from] + 1);
         tooth(
-          tx(U.from) * (1 - q) + tx(U.to) * q,
-          U.start * (1 - q) + U.finish * q - 75 * sin(pi * q),
+          tx(blow.from) * (1 - q) + tx(blow.to) * q,
+          start * (1 - q) + ty(a[blow.to]) * q - 75 * sin(pi * q),
           w - 9,
           28,
           '#fc8851',
         );
         for (let i = 0; i < 5; i++)
-          shine(tx(U.from) + sin(i * 4) * 28, U.start - 22 - 32 * (1 - swing), swing * 0.8);
+          shine(tx(blow.from) + sin(i * 4) * 28, start - 22 - 32 * (1 - swing), swing * 0.8);
       }
-      if (!paintOnly && U.from == null && U.start != null && U.cursor != null) {
-        line(
-          chain([
-            [tx(U.start), 302],
-            [U.cursor, 302],
-          ]),
-          green,
-          5,
-          [6, 5],
-        );
+      if (!paintOnly && U.start != null && U.cursor != null && abs(U.cursor - tx(U.start)) >= 13) {
+        const j = destination(U.start, U.cursor);
+        const cost = hammerRoute(a, U.start, j).length, color = cost ? green : red;
+        if (j >= 0 && j < a.length) {
+          const x = tx(j), y = ty(a[j] + (cost ? 1 : 0));
+          const trace = chain([[tx(U.start), ty(a[U.start]) + 13], [x, y + 13]]);
+          line(trace, white, 6);
+          line(trace, color, 4, [7, 5]);
+          box(x - w / 2 + 4, y, w - 8, 28, 5, '#fff9dbcc', color, 2);
+          label(x, y + 14, cost ? '⚒ ' + cost : '×', 17, color);
+        }
       }
       if (!paintOnly && S.edit === false && level === 0 && !free && !S.moves)
         line('M103 248H183L173 238M183 248L173 258', red, 4);
@@ -1546,7 +1584,7 @@
         if (U.start != null && U.from == null) {
           let i = U.start;
           U = {};
-          if (abs(x - tx(i)) >= 13) strike(i, i + (x > tx(i) ? 1 : -1));
+          if (abs(x - tx(i)) >= 13) strike(i, destination(i, x));
         }
       },
       step(dt) {
@@ -1565,7 +1603,7 @@
         }
       },
       tip: () =>
-        t(S.edit ? 'forge' : match().ready ? 'ready' : U.test ? 'stuck' : match().face ? 'dual' : 'tap'),
+        t(S.edit ? 'forge' : match().ready ? 'ready' : U.test ? 'stuck' : match().face ? 'dual' : S.moves || level ? 'relay' : 'tap'),
       feedback: () => t('hammerCount') + ' ' + S.moves + ' · ' + t('minimum') + ' ' + S.par,
       status: () => (S.edit ? S.a.join(' ') : '⚒ ' + S.moves + ' / ' + S.par),
       tools: () => [

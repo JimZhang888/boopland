@@ -29,7 +29,7 @@
   function foes(s){return [s.battle,...(s.battle.escort?[s.battle.escort]:[])];}
   function intent(s,target=0){const b=s.battle,f=foe(s,target),e=D.enemies[f.enemy],p=e.pattern[(b.turn-1)%e.pattern.length];let n=p[1];if(['attack','breach'].includes(p[0]))n+=s.act*2+f.strength+(s.act===2?Math.floor((b.turn-1)/4):0);return {type:p[0],value:n,hits:p[2]||1};}
   function draw(s,n){const b=s.battle;for(let i=0;i<n&&b.hand.length<8;i++){if(!b.draw.length){b.draw=shuffle(s,b.discard.splice(0));if(!b.draw.length)break;}b.hand.push(b.draw.pop());}}
-  function startTurn(s){const b=s.battle;b.energy=3+(b.turn===1&&s.ship==='swift'?1:0)+(b.turn===1&&has(s,'kettle')?1:0);b.block=b.retain?Math.floor(b.block/2):0;b.retain=0;b.reflect=0;b.evade=0;b.attacks=0;b.wind=0;b.guard=0;b.enemyBlock=b.turn===1?(s.act===2?6:0):b.enemyBlock;b.weak=Math.max(0,b.weak-1);draw(s,5+(b.turn===1&&s.act===0?1:0)+(b.turn===1&&has(s,'chart')?1:0));if(has(s,'thimble'))b.block+=3;if(has(s,'feather')&&b.turn===1)b.evade++;}
+  function startTurn(s){const b=s.battle;b.linked=false;b.energy=3+(b.turn===1&&s.ship==='swift'?1:0)+(b.turn===1&&has(s,'kettle')?1:0);b.block=b.retain?Math.floor(b.block/2):0;b.retain=0;b.reflect=0;b.evade=0;b.attacks=0;b.wind=0;b.guard=0;b.enemyBlock=b.turn===1?(s.act===2?6:0):b.enemyBlock;b.weak=Math.max(0,b.weak-1);draw(s,5+(b.turn===1&&s.act===0?1:0)+(b.turn===1&&has(s,'chart')?1:0));if(has(s,'thimble'))b.block+=3;if(has(s,'feather')&&b.turn===1)b.evade++;}
   function startBattle(s,node){const id=node.kind==='boss'?'boss'+s.act:node.kind==='elite'?'sentinel':node.kind==='storm'?'storm':node.foe;const e=D.enemies[id],hp=e.hp+s.act*(e.boss?0:14);
     s.phase='battle';s.battle={enemy:id,hp,maxHp:hp,enemyBlock:0,armor:e.armor||0,strength:0,burn:0,expose:0,enemyWeak:0,weak:0,turn:1,energy:0,block:0,evade:0,reflect:0,retain:0,attacks:0,wind:0,guard:0,playedAttacks:0,target:0,escort:null,draw:shuffle(s,deck(s)),hand:[],discard:[],exhaust:[],last:[]};
     if(s.act>0&&node.kind!=='storm'){const other=pick(s,['raider','wasp','corsair'].filter(x=>x!==id)),ehp=24+s.act*8;s.battle.escort={enemy:other,hp:ehp,maxHp:ehp,enemyBlock:s.act===2?6:0,armor:0,strength:0,burn:0,expose:0,enemyWeak:0};}startTurn(s);if(has(s,'spool'))s.battle.retain=1;
@@ -43,6 +43,18 @@
     return p;
   }
   function preview(s,index){if(s.phase!=='battle'||!s.battle.hand[index])return null;const p=effects(s,s.battle.hand[index]),b=foe(s);let damage=0,shield=b.enemyBlock;for(let k=0;k<(p.hits||1);k++){let n=Math.max(0,(p.attack||0)-(p.pierce?0:b.armor));let v=p.pierce?0:Math.min(shield,n);shield-=v;damage+=n-v;}return {...p,damage:Math.min(b.hp,damage)};}
+  // The hold layout determines the available links. Return candidates in
+  // module order so inspecting a link never discloses the next draw.
+  function linkedCards(s,index){
+    if(s.phase!=='battle'||!Number.isInteger(index)||s.battle.linked)return [];
+    const b=s.battle,from=b.hand[index];
+    if(!from?.module)return [];
+    const part=s.modules.find(m=>m.uid===from.module);
+    if(!part?.placed)return [];
+    const connected=new Set(neighbors(s,part).map(m=>m.uid));
+    return b.draw.filter(c=>connected.has(c.module))
+      .sort((a,b)=>a.module-b.module||a.uid.localeCompare(b.uid));
+  }
   function incoming(s){if(s.phase!=='battle')return 0;const next=copy(s);dispatch(next,{type:'end'});return Math.max(0,s.hp-next.hp);}
   function winBattle(s){const b=s.battle,node=s.routes[s.act][s.row][s.lane];s.stats.battles++;s.gold+=22+s.act*7+(node.kind==='elite'?14:0)+(has(s,'coin')?5:0);s.hp=Math.min(s.maxHp,s.hp+(has(s,'seed')?4:0));s.lastBattle={turns:b.turn,enemy:b.enemy};delete s.battle;if(node.kind==='boss'&&s.act===2){s.phase='won';log(s,'arrived');return;}s.phase='reward';const ids=Object.keys(D.modules);s.reward={modules:shuffle(s,ids.slice()).slice(0,3),relic:node.kind==='boss'||node.kind==='elite'?pick(s,D.relics.filter(r=>!has(s,r))):null,boss:node.kind==='boss'};}
   function advance(s){if(s.row===8){if(s.act===2){s.phase='won';log(s,'arrived');return;}s.act++;s.row=-1;s.lane=1;s.fuel=Math.max(s.fuel,5);s.hp=Math.min(s.maxHp,s.hp+16);}s.phase='map';delete s.port;delete s.reward;delete s.event;}
@@ -57,6 +69,18 @@
       if(['battle','elite','boss','storm'].includes(node.kind))startBattle(s,node);else if(node.kind==='port'){s.phase='port';makePort(s);}else if(node.kind==='event'){s.phase='event';s.event=node.event;}else s.phase='rest';return {ok:true};
     }
     if(a.type==='target'){if(phase!=='battle'||![0,1].includes(a.index)||a.index===1&&!s.battle.escort||!foe(s,a.index).hp)return {ok:false,error:'target'};s.battle.target=a.index;return {ok:true};}
+    if(a.type==='link'){
+      if(phase!=='battle')return {ok:false,error:'phase'};
+      const card=linkedCards(s,a.index).find(c=>c.uid===a.uid);
+      if(!card)return {ok:false,error:'card'};
+      const b=s.battle;
+      b.draw.splice(b.draw.indexOf(card),1);
+      b.exhaust.push(b.hand[a.index]);
+      b.hand[a.index]=card;
+      b.linked=true;
+      b.last=[];
+      return {ok:true};
+    }
     if(a.type==='play'){
       const b=s.battle;if(phase!=='battle'||!Number.isInteger(a.index)||!b.hand[a.index])return {ok:false,error:'card'};const card=b.hand[a.index],p=effects(s,card);if(b.energy<p.cost)return {ok:false,error:'energy'};
       b.energy-=p.cost;b.hand.splice(a.index,1);b.last=[];if(p.block){b.block+=p.block;b.guard++;b.last.push(['block',p.block]);}if(p.attack){let n=0;for(let k=0;k<(p.hits||1);k++)n+=damageEnemy(s,p.attack,p.pierce);b.attacks++;b.playedAttacks++;b.last.push(['attack',n]);}if(card.module&&D.modules[D.cards[card.id].module].family==='wind')b.wind++;
@@ -126,7 +150,9 @@
     if(s.phase==='battle'){
       const b=s.battle;if(!b||!own(D.enemies,b.enemy)||!['hp','maxHp','enemyBlock','armor','strength','burn','expose','enemyWeak','weak','turn','energy','block','evade','reflect','retain','attacks','wind','guard','playedAttacks'].every(k=>Number.isInteger(b[k])&&b[k]>=0&&b[k]<100000)||b.turn<1||b.hp>b.maxHp||b.energy>10)return false;
       if(![0,1].includes(b.target)||b.target===1&&!b.escort||b.escort&&(!own(D.enemies,b.escort.enemy)||!['hp','maxHp','enemyBlock','armor','strength','burn','expose','enemyWeak'].every(k=>Number.isInteger(b.escort[k])&&b.escort[k]>=0&&b.escort[k]<100000)||b.escort.hp>b.escort.maxHp)||!foe(s).hp)return false;
+      if(Object.hasOwn(b,'linked')&&typeof b.linked!=='boolean')return false;
       const allCards=[];for(const pile of ['draw','hand','discard','exhaust']){if(!Array.isArray(b[pile])||b[pile].length>500)return false;allCards.push(...b[pile]);}const expected=deck(s);if(allCards.length!==expected.length||new Set(allCards.map(c=>c?.uid)).size!==allCards.length||!allCards.every(c=>expected.some(e=>JSON.stringify(e)===JSON.stringify(c)))||b.hand.length>8||!Array.isArray(b.last))return false;
+      if(b.linked&&!b.exhaust.some(c=>c.module))return false;
     }
     if(s.phase==='reward'&&(!s.reward||!Array.isArray(s.reward.modules)||s.reward.modules.length!==3||!s.reward.modules.every(id=>own(D.modules,id))||s.reward.relic!=null&&!D.relics.includes(s.reward.relic)))return false;
     if(s.phase==='event'&&(!Number.isInteger(s.event)||!D.events[s.event]))return false;
@@ -136,6 +162,6 @@
   }
   function encode(s){const payload=JSON.stringify(s);return JSON.stringify({payload,checksum:hash(payload)});}
   function decode(raw){try{if(typeof raw!=='string'||raw.length>1000000)return null;const e=JSON.parse(raw);if(typeof e.payload!=='string'||hash(e.payload)!==e.checksum)return null;const s=JSON.parse(e.payload);return valid(s)?s:null;}catch{return null;}}
-  const api={D,create,dispatch,deck,cells,neighbors,legal,occupied,preview,intent,incoming,effects,foe,foes,copy,hash,valid,encode,decode};
+  const api={D,create,dispatch,deck,cells,neighbors,legal,occupied,preview,linkedCards,intent,incoming,effects,foe,foes,copy,hash,valid,encode,decode};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;root.SkyEngine=api;
 })(typeof window!=='undefined'?window:globalThis);

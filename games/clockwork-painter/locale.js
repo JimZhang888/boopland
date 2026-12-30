@@ -1,5 +1,11 @@
 (() => {
   const rows=`title|发条小画家|Clockwork Painter|ぜんまい画家|태엽 화가|Peintre à ressort|Aufziehmaler|Pintor de cuerda|Pintor de corda|Họa sĩ dây cót|Kurmalı ressam|Pelukis Pegas|發條小畫家|Заводной художник|Pittore a molla
+sortMode|换序挑战|Reorder|並べ替え|순서 바꾸기|Remettre en ordre|Umsortieren|Reordenar|Reordenar|Xếp lại|Sırala|Susun ulang|換序挑戰|Перестановка|Riordina
+writeMode|自由编程|Write code|プログラム|직접 작성|Programmer|Programmieren|Programar|Programar|Lập trình|Programla|Buat kode|自由編程|Программа|Programma
+sortRule|点两格互换，只能调整顺序和循环次数。|Tap two slots to swap. Only the order and loops can change.|2マスを選んで交換。順番と回数だけ変えられます。|두 칸을 눌러 교환해요. 순서와 반복 횟수만 바꿔요.|Touchez deux cases pour les échanger. Modifiez uniquement l’ordre et les tours.|Zwei Felder zum Tauschen antippen. Ändere nur Reihenfolge und Rundenzahl.|Toca dos casillas para intercambiarlas. Solo cambia el orden y las vueltas.|Toque em duas casas para trocá-las. Só mude a ordem e as voltas.|Chạm hai ô để đổi chỗ. Chỉ đổi thứ tự và số vòng.|İki kareye dokunup yer değiştir. Yalnızca sıra ve tur sayısı değişir.|Ketuk dua slot untuk menukarnya. Hanya urutan dan putaran yang bisa diubah.|點兩格互換，只能調整順序和循環次數。|Нажмите две ячейки для обмена. Меняйте только порядок и число циклов.|Tocca due caselle per scambiarle. Cambia solo ordine e giri.
+shiftLeft|左移|Move left|左へ|왼쪽으로|À gauche|Nach links|Izquierda|Esquerda|Sang trái|Sola|Ke kiri|左移|Влево|A sinistra
+shiftRight|右移|Move right|右へ|오른쪽으로|À droite|Nach rechts|Derecha|Direita|Sang phải|Sağa|Ke kanan|右移|Вправо|A destra
+againSort|还原顺序|Reset order|元の順番|순서 복원|Rétablir|Zurück|Restaurar|Restaurar|Khôi phục|Sıfırla|Atur ulang|還原順序|Сброс|Ripristina
 levels|画册|Sketchbook|スケッチ帳|스케치북|Carnet|Skizzenbuch|Cuaderno|Caderno|Sổ vẽ|Albüm|Buku sketsa|畫冊|Альбом|Album
 help|玩法|How to draw|遊び方|그리는 법|Mode d’emploi|Anleitung|Cómo dibujar|Como desenhar|Làm sao vẽ|Nasıl çizilir|Bagaimana menggambar|玩法|Как рисовать|Come disegnare
 tip|提示|Hint|ヒント|힌트|Indice|Tipp|Pista|Dica|Gợi ý|İpucu|Tips|提示|Совет|Aiuto

@@ -22,7 +22,7 @@ const Park = (() => {
   }
   const weather=d=>days[d<=10?d-1:(d*7+Math.floor(d/4))%10];
   function morning(s) {
-    for(const b of s.grid) if(b) Object.assign(b,{paid:0,served:0,sales:0,start:0,until:0,boost:0});
+    for(const b of s.grid) if(b) Object.assign(b,{paid:0,served:0,sales:0,start:0,until:0,boost:0,guided:0});
     return Object.assign(s,{phase:'plan',tick:0,people:[],scheduled:[],dayStart:s.money,
       income:0,fees:0,bonus:0,happy:0,miss:0,quit:0,traffic:0,bells:2,invite:-1,arrived:0,spent:0,
       weather:weather(s.day),counts:Array(9).fill(0)});
@@ -66,6 +66,14 @@ const Park = (() => {
     const b=s.grid[i];
     if(!b||b.k===8||s.phase!=='plan')return 'invalid';
     pay(s,-sellPrice(b));s.grid[i]=null;
+    for(const shop of s.grid)if(shop?.sign===i)delete shop.sign;
+  }
+  function sign(s,i,dest){
+    const b=s.grid[i],next=s.grid[dest];
+    if(!canChange(s)||!shop(b)||!Number.isInteger(dest))return 'invalid';
+    if(b.sign===dest){delete b.sign;return}
+    if(!shop(next)||next.k===b.k||!linked(s,i)||!linked(s,dest))return 'invalid';
+    b.sign=dest;
   }
   function ring(s,i){
     const b=s.grid[i];
@@ -137,6 +145,8 @@ const Park = (() => {
   }
   function choose(s,g,a){
     const {cost,prev}=map(s,g.pos,a);
+    // Read the sign on disembarking, never when recovering from a long queue.
+    const from=g.mode==='ride'?s.grid[g.dest]:null;
     let goal=-1,to=gate,best=Infinity,refused=false;
     if(g.done.length<g.limit&&g.patience>0&&s.tick<521){
       s.grid.forEach((b,i)=>{
@@ -150,9 +160,12 @@ const Park = (() => {
         const score=cost[p]*.75+(b.price-defs[k].fare)*1.15+q*2/seats(b)
           +Math.max(0,b.until-s.tick)/22-(favorite[g.type].includes(k)?5:0)
           -(s.weather==='hot'&&k===2?7:0)-(b.boost>s.tick?4:0)+((g.id*17+i*7)%11)/6;
-        if(score<best){best=score;goal=i;to=p}
+        // A sign only redirects willing visitors. Their budget, route,
+        // available seats, patience and one-visit-per-kind rule still apply.
+        if(i===from?.sign||score<best){best=i===from?.sign?-Infinity:score;goal=i;to=p}
       });
     }
+    if(goal===from?.sign)from.guided=(from.guided||0)+1;
     if(goal<0&&refused)s.miss++;
     g.dest=goal;g.mode='walk';g.route=[];g.step=0;
     g.price=goal<0?0:s.grid[goal].price;
@@ -224,7 +237,7 @@ const Park = (() => {
     s.day++;morning(s);
   }
   return {invite,nextWeather:s=>weather(s.day+1),defs,near,gate,end,medals,hearts,fresh,build,locked,expand,landCost,upgradeCost,sellPrice,improve,
-    sell,open,step,linked,map,shop,seats,fee,headcount,bill,order,orderMet,aim,target,earned,loads,jammed,next,ring,favorite};
+    sell,open,step,linked,map,shop,seats,fee,headcount,bill,order,orderMet,aim,target,earned,loads,jammed,next,ring,sign,favorite};
 })();
 
 

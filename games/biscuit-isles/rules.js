@@ -1,7 +1,7 @@
 /* Cells are bits 0..29. The live mask always includes both occupied biscuits. */
 (function(root) {
   'use strict';
-  function board(layout) {
+  function board(layout,leap=false) {
     const rows = layout.split('/'), w = rows[0].length, h = rows.length;
     const links = [], pos = [];
     let live = 0, chocolate = 0;
@@ -15,7 +15,7 @@
       links.push((i >= w ? b >>> w : 0) | (i % w ? b >>> 1 : 0) |
         (i % w < w - 1 ? b << 1 : 0) | (i < w*(h-1) ? b << w : 0));
     });
-    return {layout,w,h,links,live,chocolate,pos};
+    return {layout,w,h,links,live,chocolate,pos,leap};
   }
   const first = m => 31 - Math.clz32(m & -m);
   function size(m) {
@@ -35,10 +35,19 @@
   }
   // A split is immediate, even if one island is a single square. Only an
   // unsplit position can end by the player on turn being unable to move.
+  function options(b,m,x,y) {
+    let mask=b.links[x]&m&~(1<<y);
+    if(b.leap&&(b.links[x]&(1<<y))){
+      const landing=2*y-x;
+      // Check both edges to exclude horizontal wrap and invalid bit shifts.
+      if(landing>=0&&landing<b.links.length&&(b.links[y]&(1<<landing)))mask|=m&(1<<landing);
+    }
+    return mask;
+  }
   function inspect(b,m,pos,turn) {
     const a = area(b,m,pos[0]), split = !(a & (1<<pos[1]));
     const c = split ? area(b,m,pos[1]) : 0;
-    const moves = split ? 0 : b.links[pos[turn]] & m & ~(1<<pos[1-turn]);
+    const moves = split ? 0 : options(b,m,pos[turn],pos[1-turn]);
     const points = split ? [score(b,a),score(b,c)] : [0,0];
     const reason = split ? 'split' : moves ? '' : 'blocked';
     const winner = split ? (points[0]===points[1] ? -1 : +(points[0]<points[1])) : moves ? -1 : 1-turn;
@@ -82,7 +91,7 @@
       nodes++;
       const a = area(b,m,x);
       if (!(a & (1<<y))) return score(b,a)-score(b,area(b,m,y));
-      let mask = b.links[x] & m & ~(1<<y);
+      let mask = options(b,m,x,y);
       if (!mask) return -100;
       if (!d) return estimate(b,m,x,y);
       let best = -101;

@@ -100,9 +100,33 @@
     if(finished()){s.paused=false;beginWalk()}
     refresh();store();
   }
-  function undo(){
-    if(!s.shots.length||s.won)return;
-    s.time=s.shots.pop();s.undos++;s.paused=true;
+  function strip(){
+    const row=$('retakes');
+    const replace=finished()&&!bridge.win&&s.shots.length>1;
+    row.hidden=!replace;$('transport').hidden=replace;
+    if(!replace)return;
+    row.replaceChildren(row.firstElementChild);
+    // Position the marks on the same axes across all exposures.
+    s.shots.forEach((time,i)=>{
+      const button=document.createElement('button');
+      button.dataset.shot=i;
+      button.setAttribute('aria-label',t('retake')+' '+(i+1));
+      button.title=t('reRule');
+      const marks=R.fishAt(l,time).map(f=>{
+        const x=4+54*(f.x-R.L)/(R.R-R.L), y=3+24*(f.y-100)/310;
+        return '<path d="M'+(x-3.5)+' '+y+'h7"/>';
+      }).join('');
+      button.innerHTML='<b>'+(i+1)+'</b><svg aria-hidden="true" viewBox="0 0 62 32">'+marks+'</svg>';
+      button.onclick=()=>replaceShot(i);
+      row.append(button)
+    });
+  }
+  function undo(){replaceShot(s.shots.length-1)}
+  function replaceShot(index){
+    const next=R.retake(s,index);
+    if(!next)return;
+    s=next;
+    clearFocus();
     walk=null;guide=null;flash=0;
     updateRoute();refresh();store()
   }
@@ -141,6 +165,7 @@
     $('switch').querySelector('use').setAttribute('href',stars?'#back':'#prize');
     $('switch').title=t('toggle');
     $('chapter').textContent=stars?t('stars')+' '+l.targets.filter(g=>prints.some(f=>R.hits(f,g))).length+'/'+l.targets.length:t('c'+Math.floor(s.index/6));
+    strip();
     $('left').textContent=t('film',{n:l.film-s.shots.length,m:l.film});
     $('film').innerHTML=Array.from({length:l.film},(_,i)=>'<svg class="'+(i<l.film-s.shots.length?'':'used')+'"><use href="#photo"/></svg>').join('');
     const value=(Math.ceil(bridge.excess*10)/10).toLocaleString(I.language,{minimumFractionDigits:1});
@@ -286,6 +311,11 @@
     const k=event.code;
     if((k==='Enter'||k==='Space')&&!selection&&document.activeElement?.matches('a,button')){
       if(event.repeat)event.preventDefault();return
+    }
+    if(!menu&&!$('retakes').hidden&&/^(Digit|Numpad)[123]$/.test(k)){
+      event.preventDefault();
+      if(!event.repeat)replaceShot(Number(k.at(-1))-1);
+      return
     }
     const shortcuts={KeyC:'switch',KeyR:'reset',KeyL:'levels',KeyS:'slow',KeyP:'stop',KeyH:'hint',KeyZ:'undo',Backspace:'undo',Slash:'help',ArrowRight:'frame',Period:'frame'};
     const arrows={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowRight:[1,0],ArrowLeft:[-1,0]};
@@ -479,7 +509,7 @@
       A.line(x,j,g.x,y(g.y),'#b64a29',3,[6,6]);
       A.dot(x,j,9,9,'#fff6db','#b64a29',2);
       A.line(x-4,j-4,x+4,j+4,'#b34b28',2.5);A.line(x-4,j+4,x+4,j-4,'#b34b28',2.5)
-    }else if(finished()&&!bridge.win){
+    }else if(finished()&&!bridge.win&&bridge.block){
       const a=bridge.last,b=bridge.block,mid=(a.x+b.x)/2;
       // Keep the gauge beside Bunny when two prints from one fish overlap.
       const stack=b.x-a.x<82;

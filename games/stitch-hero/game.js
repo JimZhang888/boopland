@@ -347,6 +347,7 @@ function open(kind,id=0){
       '<div class="row">'+(hintDepth<deck.size?btn('more','more','hint'):'')+btn('close','ok','check','cta pass')+'</div>';
   }else if(kind==='help'){
     body=['goal','how','order','limits','swapHelp','controls'].map((key,j)=>'<p><span class="datum">'+ico(['goal','block','hit','focus','book','step'][j])+' '+t(key)+'</span></p>').join('');
+    for(const code of ['bare','deflect'])if(deck.when.includes(code))body+=caption(tag(code)+' · '+info(code));
   }
   sheet.innerHTML='<div class="dialogTop"><h2 id="dialogTitle">'+(title||t(kind))+'</h2>'+btn('close','','close','dismiss','aria-label="'+t('ok')+'"')+'</div>'+body;
   $('veil').hidden=false;

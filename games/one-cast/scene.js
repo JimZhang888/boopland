@@ -122,7 +122,7 @@
       const expedition=g instanceof Waters.Expedition,spot=expedition?g.spot:1;
       const hooked=g.state==='fight',bite=g.state==='bite',caught=g.result?.type==='catch',surge=hooked&&g.pulse===2;
       const pull=hooked?g.tension/95:caught?.8:.1;
-      const [tx,ty]=this.dock(t,pull,still?0:(hooked?-.08*pull:caught?-.055:0)+.011*Math.sin(t*2));
+      const [tx,ty]=this.dock(t,pull,still?0:(hooked?-.08*pull-g.flex*.006:caught?-.055:0)+.011*Math.sin(t*2));
       const size=Math.max(46,Math.min(w*.17,h*.28,143));
       let [x,y]=this.pos[spot];
       if(expedition&&g.ready&&!g.finishedStop){

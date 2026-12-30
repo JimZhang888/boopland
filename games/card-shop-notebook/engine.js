@@ -118,6 +118,37 @@
     if (s.showcase >= 0 && CARDS[s.showcase].set === set) p += 0.03 * (CARDS[s.showcase].rarity + 1);
     return clamp(p, 0.03, 0.98);
   }
+  // A mixed offer is a one-customer quote. Neither price changes the
+  // shelf label and the customer must accept both packs together.
+  function bundle(s, arg) {
+    const guest = currentGuest(s);
+    if (!guest || guest.quantity !== 2 || !arg || Array.isArray(arg)) return null;
+    const {set, pair, price, second} = arg;
+    if (set === pair || !unlocked(s,set) || !unlocked(s,pair) || !s.shelf[set] || !s.shelf[pair]) return null;
+    if (!integer(price,1,4*SETS[set].price) || !integer(second,1,4*SETS[pair].price)) return null;
+    const amount = price + second;
+    const probability = amount > guest.budget ? 0 : demand(s,set,price) * demand(s,pair,second);
+    return { amount, probability, margin: amount - SETS[set].cost - SETS[pair].cost };
+  }
+  function sell(s, guest, set, price, sold) {
+    const amount = sold * price;
+    s.stock[set] -= sold; s.shelf[set] -= sold;
+    s.cash += amount; s.ledger.saleIncome += amount; s.ledger.sold[set] += sold;
+    s.daily.revenue += amount; s.daily.sold += sold;
+    s.daily.margin += sold * (price - SETS[set].cost);
+    if (guest.set === set && price <= SETS[set].price) {
+      s.daily.fair += sold;
+      if (guest.regular) {
+        bond(s,guest,1);
+        if (s.showcase >= 0 && s.showcase%6 === guest.face) {
+          s.ink += 2;
+          s.ledger.inkGained += 2;
+        }
+      }
+    }
+    if (s.daily.exhibit >= 0 && CARDS[s.daily.exhibit].set === set) s.daily.shown += sold;
+    return amount;
+  }
   function objectives(s) {
     const business = netWorth(s) >= 850 && sum(s.ledger.sold) >= 160;
     const collection = unique(s) >= 36 && SETS.every(x => setUnique(s, x.id) >= 7) && netWorth(s) >= 180;
@@ -267,28 +298,22 @@
       });
       s.guest = 0; s.phase = 'trade'; return { ok: true };
     }
-    if (type === 'serve' || type === 'skip') {
+    if (type === 'serve' || type === 'skip' || type === 'bundle') {
       const guest = currentGuest(s);
       if (!guest) return fail('phase');
       if (type === 'serve' && (!unlocked(s, set) || s.shelf[set] === 0)) return fail('shelf');
+      const quote = type === 'bundle' ? bundle(s,arg) : null;
+      if (type === 'bundle' && !quote?.probability) return fail('invalid');
       let sold = 0, amount = 0;
-      const probability = type === 'serve' ? demand(s, set) : 0;
+      const probability = quote ? quote.probability : type === 'serve' ? demand(s, set) : 0;
       if (random(s) < probability) {
-        sold = Math.min(s.shelf[set], guest.quantity, Math.floor(guest.budget / s.prices[set]));
-        amount = sold * s.prices[set]; s.stock[set] -= sold; s.shelf[set] -= sold;
-        s.cash += amount; s.ledger.saleIncome += amount; s.ledger.sold[set] += sold; s.daily.revenue += amount; s.daily.sold += sold;
-        s.daily.margin += sold * (s.prices[set] - SETS[set].cost);
-        if (guest.set === set && s.prices[set] <= SETS[set].price) {
-          s.daily.fair += sold;
-          if (guest.regular) {
-            bond(s,guest,1);
-            if (s.showcase >= 0 && s.showcase%6 === guest.face) {
-              s.ink += 2;
-              s.ledger.inkGained += 2;
-            }
-          }
+        if (quote) {
+          sold = 2;
+          amount = sell(s,guest,set,arg.price,1) + sell(s,guest,arg.pair,arg.second,1);
+        } else {
+          sold = Math.min(s.shelf[set], guest.quantity, Math.floor(guest.budget / s.prices[set]));
+          amount = sell(s,guest,set,s.prices[set],sold);
         }
-        if (s.daily.exhibit >= 0 && CARDS[s.daily.exhibit].set === set) s.daily.shown += sold;
         s.reputation = Math.min(100, s.reputation + 1);
       } else { s.daily.missed++; s.reputation = Math.max(0, s.reputation - 1); }
       advance(s);
@@ -381,5 +406,5 @@
   function load(text) {
     try { if (typeof text !== 'string' || text.length > 200000) return null; const data = JSON.parse(text); if (![1,VERSION].includes(data.version) || typeof data.payload !== 'string' || data.checksum !== checksum(data.payload)) return null; const s = JSON.parse(data.payload); if (s?.version !== data.version) return null; if (data.version===1 && !migrate(s)) return null; return valid(s) ? s : null; } catch { return null; }
   }
-  return Object.freeze({ VERSION, SETS, CARDS, UPGRADE_COSTS, create, act, valid, save, load, trend, market, cost, capacity, fee, unlocked, currentGuest, demand, unique, setUnique, netWorth, totalStock, objectives, upgradeCost, craftCost, duplicateValue, canRescue, host, canPlan, eventReady, offer, swapCost, week, finalDay });
+  return Object.freeze({ VERSION, SETS, CARDS, UPGRADE_COSTS, create, act, valid, save, load, trend, market, cost, capacity, fee, unlocked, currentGuest, demand, bundle, unique, setUnique, netWorth, totalStock, objectives, upgradeCost, craftCost, duplicateValue, canRescue, host, canPlan, eventReady, offer, swapCost, week, finalDay });
 });

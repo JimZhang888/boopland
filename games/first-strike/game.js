@@ -1,8 +1,8 @@
 (function () {
   'use strict';
   // Positive attacks go right, negative attacks go left. 2 = one shield, 3 = jump over one unit.
-  function start([team, order, limit, hero, friend]) {
-    return { team, order: [...order].map(Number), limit, used: 0, friend };
+  function start([team, order, limit, hero, friend, pivot]) {
+    return { team, order: [...order].map(Number), limit, used: 0, friend, ...(pivot ? { pivot } : {}) };
   }
   function moves(s) {
     const result = [];
@@ -11,12 +11,17 @@
     });
     return result;
   }
+  // The second heart is the shield. A hit changes the future attack, not its slot.
+  function facing(s, id, hp) {
+    const n = s.team[id];
+    return s.pivot && Math.abs(n) === 2 && hp?.[id] <= 1 ? -n : n;
+  }
   function battle(s) {
     const hp = s.team.map(n => (Math.abs(n) === 2 ? 2 : 1)),
       frames = [];
     for (const [turn, id] of s.order.entries()) {
       if (!hp[id]) continue;
-      const p = s.team[id],
+      const p = facing(s, id, hp),
         step = Math.sign(p);
       let skip = Math.abs(p) === 3 ? 1 : 0,
         target = -1;
@@ -26,7 +31,8 @@
           break;
         }
       if (target !== -1) hp[target]--;
-      frames.push({ turn, id, target, hp: hp.slice() });
+      const pivoted = s.pivot && target >= 0 && hp[target] === 1;
+      frames.push({ turn, id, target, hp: hp.slice(), ...(pivoted ? { pivoted: true } : {}) });
       if (
         !hp[s.hero] ||
         (s.friend != null && !hp[s.friend]) ||
@@ -116,7 +122,7 @@
 
   const badges = ['#e7a56a', '#75b6b5', '#d97866', '#ac8fc1', '#b8bc83', '#e6c65c'];
   function unit(s, id, x, y, z, fx) {
-    const n = s.team[id],
+    const n = facing(s, id, fx?.hp),
       hero = s.hero === id,
       k = hero ? 0 : (id % 6) + 1,
       life = fx?.hp?.[id] ?? (Math.abs(n) === 2 ? 2 : 1);
@@ -134,6 +140,12 @@
       shade(0, 47, 32) +
         g(0, 0, figure, n < 0 ? '-1 1' : 1, 0, life ? 1 : 0.23) +
         loop(life, j => heart((j - (life - 1) / 2) * 20, -63, 0.63)) +
+        (s.pivot && Math.abs(n) === 2 && life
+          ? g(0, -93,
+              q(-20, -14, 40, 26, life === 2 ? '#d5edf0' : '#fce0bd', 11, K, 1.6) +
+              li('M-12 7V4C-12 -10 10 -11 10 1', K, 2.5) + d('M4 0L10 8 16 0Z', K, K, 1),
+              n < 0 ? 1 : '-1 1', 0, 1, 'class="pivot-mark" data-facing="' + Math.sign(n) + '"')
+          : '') +
         g(
           0,
           69,
@@ -184,6 +196,7 @@
         .join('');
       return {
         art: field,
+        note: s.pivot ? h.T(fx?.pivoted ? 'turned' : 'shieldTurn') : null,
         buttons: h.tool('study', h.T('study')),
         count: h.T(s.friend == null ? 'swap' : 'reverse') + '  ' + s.used + ' / ' + s.limit,
         h: 380,

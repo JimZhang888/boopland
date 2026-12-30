@@ -189,7 +189,7 @@
           ? (tour ? t('cup') + ' · ' + t('rules') + '\n\n' : '') +
             t('guide') +
             '\n\n' +
-            t('detail') +
+            t('detail') + '\n\n' + t('lever') +
             (game.advice ? '\n\n' + t('advice') : '')
           : t('title') + '　' + el('levels').textContent;
       if (kind === 'help' && !pair) BooplandResult.goal(box, game.threeStars());
@@ -849,7 +849,10 @@
         cue('deep');
         return;
       }
-      peg = { x: px, s: ps, a, r, side, speed: clamp(Math.hypot(vx, vy), unit, unit * 1.35), rotation: 0 };
+      peg = {
+        x: px, s: ps, a, r, side, speed: clamp(Math.hypot(vx, vy), unit, unit * 1.35), rotation: 0,
+        reach: r, neutral: r, short: Math.max(28, r - 39), long: Math.min(154, r + 39),
+      };
       id = key;
       plants++;
       spark(px, 350 + s - ps);
@@ -878,8 +881,13 @@
       hint = Math.max(0, hint - dt);
       safe = Math.max(0, safe - dt);
       if (peg) {
-        let p = peg,
-          da = (dt * p.speed) / p.r;
+        const p = peg;
+        const pull = Number(keys.has('ArrowDown')) - Number(keys.has('ArrowUp'));
+        if (pull) p.reach = clamp(p.reach + pull * dt * 113, p.short, p.long);
+        // Slide the grip gradually. Limit inward travel so a tight turn cannot reverse the current.
+        const step = Math.min(p.speed * 0.85, Math.max(0, p.side * p.speed * Math.cos(p.a) * 0.85)) * dt;
+        p.r += clamp(p.reach - p.r, -step, step);
+        const da = (dt * p.speed) / p.r;
         p.a += p.side * da;
         p.rotation += da;
         x = p.x + p.r * Math.cos(p.a);
@@ -1005,6 +1013,13 @@
         oval(peg.x, py, 12, 7, null, paper, 3);
         line(peg.x, py, x, 350, ink, 7);
         line(peg.x, py, x, 350, gold, 4);
+        group(peg.x, py, () => {
+          for (let i = 12; i < peg.r - 19; i += 12) line(i, -2.5, i, 2.5, soft, 2);
+          if (Math.abs(peg.reach - peg.neutral) > 1) {
+            const color = peg.reach < peg.neutral ? salmon : pine;
+            arrow(peg.r * 0.45, -11, peg.reach < peg.neutral ? Math.PI : 0, color, 0.66);
+          }
+        }, 1, -peg.a);
         let fx = x,
           fy = s,
           dx = vx,
@@ -1048,7 +1063,7 @@
       box(320, 10, 129, 35, 12, cream, sand, 1.25);
       txt(383, 28, '↻ ' + plants + '  ×' + chain, 18);
       track(18, 498, 424, s / length);
-      bar('✦ ' + tally(flags, need), '♥ ' + (hull - dents), hint ? tip : peg ? 'release' : 'hint');
+      bar('✦ ' + tally(flags, need), '♥ ' + (hull - dents), hint ? tip : peg ? 'grip' : 'hint');
     }
     return {
       draw,
@@ -1057,6 +1072,13 @@
         let mx = marker(px > x ? 1 : -1);
         if (mx !== null && dist(px, y, mx, 350) < 21) plant(mx, s, k);
         else plant(px, s + 350 - y, k);
+        if (peg && id === k) peg.startY = y;
+      },
+      move(px, y, k) {
+        if (!peg || id !== k) return;
+        const delta = y - peg.startY;
+        peg.reach = clamp(peg.neutral + Math.sign(delta) * Math.max(0, Math.abs(delta) - 6) * 0.7,
+          peg.short, peg.long);
       },
       up(px, y, k) {
         if (k === id) lift();

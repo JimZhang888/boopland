@@ -7,6 +7,10 @@
     story = serial === 435;
   const extraCount = 18;
   const text = {
+    flexGuide: ["主线按住枝条空处上下拖，可弯枝移动交点。轻点仍会取下。按 B 选枝，再按上下键调弧。","Drag a twig vertically away from knots to shift its crossings. A tap still removes it. Press B to select a twig, then use ↑ or ↓.","主線では結び目以外の枝を上下にドラッグして交点を移動。タップで外す。Bで枝を選び↑↓で調整。","기본 모드에서 매듭을 피해 가지를 위아래로 끌어 교차점을 옮겨요. 탭하면 제거돼요. B로 선택하고 ↑↓로 조절해요.","Hors des nœuds, fais glisser une branche verticalement pour déplacer les croisements. Touche pour retirer. Sélectionne avec B et règle avec ↑↓.","Ziehe einen Zweig abseits der Knoten hoch oder runter, um Kreuzungen zu verschieben. Tippen entfernt ihn. Mit B wählen, mit ↑↓ biegen.","Arrastra una rama arriba o abajo lejos de los nudos para mover los cruces. Toca para quitarla. Elige con B y ajusta con ↑↓.","Arraste o galho para cima ou para baixo longe dos nós para mudar os cruzamentos. Toque para retirar. Escolha com B e ajuste com ↑↓.","Kéo cành lên xuống ở chỗ không có nút để dời giao điểm. Chạm để gỡ. Nhấn B chọn cành rồi dùng ↑↓.","Kesişimi taşımak için dalı düğümden uzakta yukarı aşağı sürükle. Dokunarak kaldır. B ile seç, ↑↓ ile ayarla.","Seret ranting naik turun di luar simpul untuk memindahkan persilangan. Ketuk untuk melepas. Pilih dengan B dan atur dengan ↑↓.","主線按住枝條空處上下拖，可彎枝移動交點。輕點仍會取下。按 B 選枝，再按上下鍵調弧。","Тяните ветку вверх или вниз вдали от узла, чтобы сдвинуть пересечение. Касание убирает её. Выбор по B, изгиб по ↑↓.","Trascina il ramo in verticale lontano dai nodi per spostare gli incroci. Tocca per rimuoverlo. Scegli con B e regola con ↑↓."],
+    pairGuide: ["调弧时点滑块左边的树枝图或按 L 联动。拖另一条滑块，两枝弧度一增一减，总值不变。再点解除。","Tap the twig left of a slider or press L to link it. Move a different slider to trade bend between the two while keeping their sum. Tap again to unlink.","調整で左の枝の絵をタップ、またはLで連動。他のスライダーを動かすと合計を保って曲がりを移す。再タップで解除。","조절 중 왼쪽 가지 그림을 누르거나 L로 연결해요. 다른 막대를 움직이면 두 가지의 굽힘 합이 유지돼요. 다시 누르면 해제돼요.","Touche la branche à gauche du curseur ou appuie sur L pour la lier. Déplace un autre curseur pour répartir la courbure sans changer le total. Retouche pour délier.","Tippe links auf den Zweig oder drücke L zum Koppeln. Ein anderer Regler verteilt die Biegung auf beide Zweige, die Summe bleibt gleich. Erneutes Tippen löst die Kopplung.","Toca la rama a la izquierda del control o pulsa L para vincular. Mueve otro control para repartir la curvatura sin cambiar la suma. Toca de nuevo para soltar.","Toque no galho à esquerda do controle ou use L para vincular. Mova outro controle para redistribuir a curvatura sem mudar a soma. Toque de novo para soltar.","Chạm cành bên trái thanh trượt hoặc nhấn L để liên kết. Kéo thanh khác để chuyển độ cong giữa hai cành mà không đổi tổng. Chạm lại để tách.","Bağlamak için soldaki dala dokun veya L tuşuna bas. Başka bir sürgüyü kaydırarak toplamı değiştirmeden eğimi iki dala dağıt. Tekrar dokunarak ayır.","Ketuk ranting di kiri penggeser atau tekan L untuk menautkan. Geser yang lain untuk membagi lengkungan tanpa mengubah jumlahnya. Ketuk lagi untuk memutus.","調弧時點滑塊左邊的樹枝圖或按 L 聯動。拖另一條滑塊，兩枝弧度一增一減，總值不變。再點解除。","Нажмите ветку слева от ползунка или клавишу L. Двигайте другой ползунок, чтобы перераспределить изгиб без изменения суммы. Нажмите снова для отмены.","Tocca il ramo a sinistra del cursore o premi L per collegarlo. Muovi un altro cursore per redistribuire la curvatura a somma costante. Tocca di nuovo per scollegare."],
+    pairTip: ["拖另一枝，一紧一松。再点枝图可解除。","Slide a second twig to trade bend. Tap the twig to unlink.","別の枝を動かして曲がりを移す。枝をタップして解除。","다른 가지를 움직여 굽힘을 나눠요. 가지를 누르면 해제돼요.","Ajuste une autre branche. Retouche la première pour délier.","Verschiebe einen anderen Regler. Zum Lösen den Zweig antippen.","Ajusta otra rama. Toca la primera para soltar.","Ajuste outro galho. Toque no primeiro para soltar.","Chỉnh cành khác để chia độ cong. Chạm lại để tách.","Başka dalı ayarla. Ayırmak için ilk dala dokun.","Atur ranting lain. Ketuk lagi untuk memutus.","拖另一枝，一緊一鬆。再點枝圖可解除。","Сдвиньте другой ползунок. Нажмите ветку для отмены.","Regola un altro ramo. Tocca il primo per scollegare."],
+    linkTip: ["拖滑块对准绿带。点左侧枝图可联动。","Aim for green. Tap a twig on the left to link.","緑に合わせる。左の枝をタップで連動。","초록 띠에 맞춰요. 왼쪽 가지를 눌러 연결해요.","Vise la bande verte. Touche une branche à gauche pour la lier.","Ziele auf Grün. Tippe links zum Koppeln auf einen Zweig.","Apunta al verde. Toca una rama a la izquierda para vincular.","Mire no verde. Toque num galho à esquerda para vincular.","Nhắm dải xanh. Chạm cành bên trái để liên kết.","Yeşili hedefle. Bağlamak için soldaki dala dokun.","Bidik hijau. Ketuk ranting kiri untuk menautkan.","拖滑塊對準綠帶。點左側枝圖可聯動。","Цель — зелёная зона. Нажмите ветку слева для связи.","Mira al verde. Tocca un ramo a sinistra per collegarlo."],
     album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
@@ -734,7 +738,7 @@
     $('points').textContent = free ? '✧' : stars((special ? book.extra : book.stars)[level] || 0);
     const note = F?.saveNote || (blocked ? window.BooplandI18n.t('common.sessionOnly') : '');
     if ($('session').textContent !== note) $('session').textContent = note;
-    canvas.setAttribute('aria-description', t('keys'));
+    canvas.setAttribute('aria-description', t('keys') + ' ' + t(special ? 'pairGuide' : 'flexGuide'));
     $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
     $('progress').textContent = app.status?.() || '';
     const preview = app.busy();
@@ -984,7 +988,8 @@
     body.setAttribute('aria-label', t('help'));
     body.append(element('p', t('desc')), element('p', t('guide')));
     if (text.extra) body.append(element('p', t('extra')));
-    body.append(element('h2', t('branch')), element('p', t('rules')), element('p', t('keys'), 'keys'));
+    body.append(element('p', t('flexGuide')));
+    body.append(element('h2', t('branch')), element('p', t('rules')), element('p', t('pairGuide')), element('p', t('keys'), 'keys'));
     sheet.append(body, button(t('resume'), close, 'prime'));
     if (reading) body.focus({ preventScroll: true });
     body.scrollTop = progress * (body.scrollHeight - body.clientHeight);
@@ -1502,6 +1507,17 @@
         precise: seats.every(s => abs(s.delta) <= tolerance * 0.59),
       };
     }
+    // Link two live sliders by conserving their combined bend. Clamp the
+    // pair together so reversing a drag never loses bend at either limit.
+    function shareBend(sum, wanted) {
+      const value = clamp(round(wanted), max(3, sum - 50), min(50, sum - 3));
+      return [value, sum - value];
+    }
+    function flexBend(initial, fraction, dy) {
+      const weight = 4 * fraction * (1 - fraction);
+      return clamp(round(initial + dy / max(weight, 0.35)), 3, 41);
+    }
+    let anchor = -1;
     const sliderY = j => 223 + j * 62;
     function panelDraw() {
       const st = structure(),
@@ -1547,6 +1563,11 @@
           x = 130 + ((s - 3) / 47) * 273;
         const o = pigments[j];
         at(64, y, () => {
+          box(-43, -26, 86, 52, 11, anchor === j ? '#dcecc5' : '#fff7df', anchor === j ? green : '#d1ba91', 1.6);
+          if (anchor === j) {
+            circle(34, -17, 11, green, white, 1.4);
+            label(34, -17, '⇄', 15, white);
+          }
           const v = [
             [-36, (a - 1) * 14],
             [0, (a + b - 2) * 7 + (s - 25) * 0.54],
@@ -1560,6 +1581,7 @@
         line('M130 ' + y + 'H403', '#80644e', 8);
         line('M130 ' + y + 'H403', '#e1c38f', 4);
         for (let i = 0; i < 6; i++) line('M' + (130 + i * 54.6) + ' ' + (y + 5) + 'v5', ink, 1.5);
+        if (anchor === j) circle(x, y, 25, null, green, 3.4);
         circle(x, y, 19, o, ink, 2.2);
         line('M' + (x - 7) + ' ' + y + 'h14M' + x + ' ' + (y - 7) + 'v14', white, 2.5);
         label(445, y, s, 18);
@@ -1567,9 +1589,14 @@
     }
     function pull(x) {
       if (U.slider == null) return;
-      S.arms[U.slider][2] = clamp(round(3 + ((x - 130) * 47) / 273), 3, 50);
+      const value = clamp(round(3 + ((x - 130) * 47) / 273), 3, 50);
+      if (anchor < 0) S.arms[U.slider][2] = value;
+      else if (anchor !== U.slider) {
+        [S.arms[U.slider][2], S.arms[anchor][2]] = shareBend(U.sum, value);
+      }
     }
     function switchPanel() {
+      anchor = -1;
       U = {};
       S.panel = !S.panel;
       commit();
@@ -1608,6 +1635,13 @@
           circle(68 + 344 * pos, height(a, pos), 9, pigments[i], ink, 1.7);
         }
       });
+      const focused = U.bend?.index ?? U.flex;
+      if (focused != null && !test && S.arms[focused]) {
+        const f = U.bend?.fraction ?? 0.23;
+        const x = 68 + f * 344, y = height(S.arms[focused], f);
+        circle(x, y, 14, white, green, 2.5);
+        label(x, y, '↕', 18, green);
+      }
       if (U.start !== undefined && U.x !== undefined) {
         const [x, y] = U.start;
         line(`M${x} ${y}Q${(x + U.x) / 2} ${(y + U.y) / 2 + 36} ${U.x} ${U.y}`, '#bf864b', 9);
@@ -1695,6 +1729,7 @@
     }
     return {
       init: () => startNest(),
+      resume() { anchor = -1; },
       draw: render,
       busy: () => !!(U.test),
       key(k, shift) {
@@ -1704,14 +1739,21 @@
         else if (special && (k === 't' || (S.panel && k === 'escape'))) useTool(1);
         else if (S.panel) {
           tension = min(tension, S.arms.length - 1);
-          if (i >= 0 && i < S.arms.length) tension = i;
+          if (k === 'l') keys.playAt(64, sliderY(tension));
+          else if (i >= 0 && i < S.arms.length) tension = i;
           else if (k === 'arrowup') tension = max(0, tension - 1);
           else if (k === 'arrowdown') tension = min(S.arms.length - 1, tension + 1);
           else if (dir) {
-            const next = S.arms[tension][2] + dir * (shift ? 5 : 1);
+            const next = clamp(S.arms[tension][2] + dir * (shift ? 5 : 1), 3, 50);
             keys.playAt(130 + ((next - 3) * 273) / 47, sliderY(tension));
           } else return false;
-        } else if (!special && shift && i >= 0 && i < S.arms.length) removeArm(i);
+        } else if (!special && k === 'b' && S.arms.length) {
+          U = { flex: ((U.flex ?? -1) + 1) % S.arms.length };
+        } else if (!special && U.flex != null && (k === 'arrowup' || k === 'arrowdown')) {
+          const arm = S.arms[U.flex];
+          mutate(() => { arm[2] = clamp(arm[2] + (k === 'arrowup' ? -1 : 1) * (shift ? 5 : 1), 3, 41); });
+        } else if (k === 'escape' && U.flex != null) U = {};
+        else if (!special && shift && i >= 0 && i < S.arms.length) removeArm(i);
         else if (!special && i >= 0 && i < 6) {
           if (U.post === i) U = {};
           else if (U.post == null || (U.post < 3) === (i < 3)) U = { post: i };
@@ -1757,9 +1799,14 @@
         U = {};
         if (S.panel) {
           const i = round((y - 223) / 62);
-          if (i >= 0 && i < S.arms.length && x > 100) {
+          if (i >= 0 && i < S.arms.length) {
+            if (x <= 107) {
+              anchor = anchor === i ? -1 : i;
+              return;
+            }
             remember();
-            U.slider = i;
+            tension = U.slider = i;
+            if (anchor >= 0) U.sum = S.arms[anchor][2] + S.arms[i][2];
             pull(x);
           }
           return;
@@ -1799,11 +1846,26 @@
           return;
         }
         const f = (x - 68) / 344;
-        let i = S.arms.findIndex(a => f > 0 && f < 1 && abs(height(a, f) - y) < 16);
-        if (i >= 0) removeArm(i);
+        if (special || f <= 0 || f >= 1) return;
+        let nearest = 16;
+        S.arms.forEach((arm, index) => {
+          const gap = abs(height(arm, f) - y);
+          if (gap < nearest) {
+            nearest = gap;
+            U.bend = { index, y, fraction: f, initial: arm[2] };
+          }
+        });
       },
       move(x, y) {
         if (S.panel) return pull(x);
+        if (U.bend) {
+          const v = U.bend;
+          if (v.dragged || abs(y - v.y) >= 7) {
+            v.dragged = true;
+            S.arms[v.index][2] = flexBend(v.initial, v.fraction, y - v.y);
+          }
+          return;
+        }
         if (!U.start) return;
         U.x = x;
         U.y = y;
@@ -1816,6 +1878,13 @@
         if (S.panel) {
           pull(x);
           U.slider = null;
+          return;
+        }
+        if (U.bend) {
+          const { index, initial, fraction, dragged, y: startY } = U.bend;
+          U = {};
+          if (dragged || abs(y - startY) >= 7) S.arms[index][2] = flexBend(initial, fraction, y - startY);
+          else if (abs(x - (68 + fraction * 344)) < 16) removeArm(index);
           return;
         }
         if (!U.start) return;
@@ -1880,7 +1949,8 @@
       },
       tip() {
         const st = structure();
-        return t(st.fail || (special && !measure(st).solid ? (S.panel ? 'tune' : 'seat') : 'ready'));
+        if (S.panel) return t(anchor >= 0 ? 'pairTip' : 'linkTip');
+        return t(st.fail || (special && !measure(st).solid ? 'seat' : 'ready'));
       },
       tools: () => [
         ['style', cycle],

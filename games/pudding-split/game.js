@@ -1252,6 +1252,20 @@ function options(l, s) {
   }
   return a;
 }
+// A push is a pair of ordinary moves, checked in order so gates and pads never get bypassed.
+// The solver, saved paths, undo and move counter all see the very same two steps.
+function withPushes(l, s) {
+  const legal = options(l, s);
+  if (s.n === 4) return legal;
+  const bars = pieces(l, s);
+  for (const j of [0, 1]) dirs.forEach((dir, i) => {
+    const back = (j ? 'b' : 'a') + dir, front = (j ? 'a' : 'b') + dir;
+    if (legal[back] || !legal[front] || !bars[j].some(x => bars[1 - j].includes(step(l, x, i)))) return;
+    const last = options(l, legal[front])[back];
+    if (last) legal['push' + back] = last;
+  });
+  return legal;
+}
 const hasVariant = l => l.vertical === 1;
 
 const K = '#725239',
@@ -1716,16 +1730,21 @@ function paint(l, s) {
   } else {
     const prefix = selected ? 'b' : 'a';
     dirs.forEach((k, i) => {
-      const key = prefix + k;
+      const single = prefix + k;
+      const key = valid[single] ? single : 'push' + single;
       if (!valid[key]) return;
-      const dest = pieces(l, valid[key])[selected].filter(x => !bars[selected].includes(x));
+      const j = key === single ? selected : 1 - selected;
+      const dest = pieces(l, valid[key])[j].filter(x => !bars[j].includes(x));
       for (let id of dest)
         v += button(
           key,
           ...pt(id),
           u * 0.87,
           u * 0.87,
-          group(0, 0, group(-21, 0, dirMark(0, 0, 1, M, 0.85)), z, (i - 1) * 90),
+          group(0, 0, key === single
+            ? group(-21, 0, dirMark(0, 0, 1, M, 0.85))
+            : group(-27, 0, dirMark(0, 0, 1, A, 0.62)) + group(-4, 0, dirMark(0, 0, 1, A, 0.62)),
+            z, (i - 1) * 90),
         );
     });
   }
@@ -1733,6 +1752,8 @@ function paint(l, s) {
 }
 function forecast(l, s, next, k) {
   const { pt, u, z } = fit(l);
+  if (k.startsWith('push'))
+    return ['a', 'b'].map(id => forecast(l, s, next, id + k.slice(5))).join('');
   if (k.startsWith('cut'))
     return pieces(l, next)
       .map((b, j) => fade(pudding(...pt(b[0]), b.length, z, j === 1, true, s.v), 0.79))
@@ -1761,10 +1782,18 @@ function gesture(dx, dy, p, origin) {
   if (S.n === 4) return false;
   return ((origin === undefined ? selected : Number(origin)) ? 'b' : 'a') + direction(dx, dy);
 }
+function dragGhost(b, drag) {
+  if (S.n === 4) return '';
+  const key = gesture(b.x - drag.p.x, b.y - drag.p.y, drag.p, drag.origin);
+  const choice = valid[key] ? key : 'push' + key;
+  if (!valid[choice]) return '';
+  return group(0, 0, forecast(L, S, valid[choice], choice), 1, 0, 'pointer-events="none" data-ghost');
+}
 function keyDir(i) {
   return S.n === 4 ? null : (selected ? 'b' : 'a') + dirs[i];
 }
 function actionName(k) {
+  if (/^push[ab]/.test(k)) return 'A+B · ' + t(k.slice(5)) + ' ×2';
   if (/^[ab](up|right|down|left|rotate)$/.test(k)) return k[0].toUpperCase() + ' · ' + t(k.slice(1));
   if (/^cut\d/.test(k)) return '✂ ' + k.slice(3) + ' + ' + (4 - k.slice(3));
 }
@@ -1773,7 +1802,6 @@ function controls(l, s) {
   const a = selected ? 'b' : 'a';
   return [
     ui('change', selected ? 'B' : 'A', true),
-    ...dirs.map((d, i) => cmd(a + d, ['↑', '→', '↓', '←'][i])),
     ...(l.turns.length ? [cmd(a + 'rotate', '↻')] : []),
     cmd('join', '', true),
   ];
@@ -1791,6 +1819,7 @@ function message(l, s) {
   if (!Object.keys(valid).some(k => k.startsWith(prefix))) return 'switchPart';
   if (valid[prefix + 'rotate']) return 'canRotate';
   if (holding(l, s)) return 'open';
+  if (dirs.some(dir => valid['push' + prefix + dir])) return 'push';
   return l.gate >= 0 ? 'press' : 'slide';
 }
 const lessons = () => [
@@ -2206,8 +2235,13 @@ function act(k, reapply = false) {
   if (typeof beforeStep === 'function') beforeStep(k);
   if (typeof clearSelection === 'function') clearSelection(k);
   historyStack.push(S);
+  if (k.startsWith('push')) {
+    const rear = k.slice(4), lead = (rear[0] === 'a' ? 'b' : 'a') + rear.slice(1);
+    historyStack.push(valid[lead]);
+    moves.push(lead, rear);
+    selected = Number(rear[0] === 'b');
+  } else moves.push(k);
   S = valid[k];
-  moves.push(k);
   cue = null;
   if (done(L, S)) {
     const old = records[index];
@@ -2267,7 +2301,7 @@ function warn(k) {
   }
 }
 function draw(k, before) {
-  valid = done(L, S) ? {} : options(L, S);
+  valid = done(L, S) ? {} : withPushes(L, S);
   el('page').textContent = (mode === 1 ? '◆ ' : mode === 2 ? '✎ ' : '') + (index + 1) + ' / ' + pack.length;
   el('packs').textContent = t(mode === 2 ? 'studio' : mode ? 'chapter' : 'advanced');
   el('packs').classList.toggle('active', mode !== 0);
@@ -2395,7 +2429,7 @@ function show(kind) {
       ['go', 'guide', 'tip']
         .map(
           (k, i) =>
-            `<article><svg class="lesson" viewBox="-42 -42 84 84" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${lessons()[i]}</svg><p>${t(k)}</p></article>`,
+            `<article><svg class="lesson" viewBox="-42 -42 84 84" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${lessons()[i]}</svg><p>${t(k)}${i ? '' : ' ' + t('push')}</p></article>`,
         )
         .join('') +
       `<p class="muted">${t('rule')}</p>`;
@@ -2451,6 +2485,7 @@ el('actions').onclick = e => {
   else if (b?.dataset.a) trigger(b.dataset.a);
 };
 function trigger(k) {
+  if (valid['push' + k]) k = 'push' + k;
   if (typeof handleTool === 'function' && handleTool(k)) return;
   act(k);
 }
@@ -2563,7 +2598,9 @@ document.addEventListener('keydown', e => {
   else if (c === '?') show('help');
   else if (c === 'm') openShelf();
   else if (/^[1-8]$/.test(c)) {
-    const key = controls(L, S)[Number(c) - 1]?.a;
+    const slots = controls(L, S);
+    if (S.n !== 4) slots.splice(1, 0, ...dirs.map((_, i) => cmd(keyDir(i))));
+    const key = slots[Number(c) - 1]?.a;
     if (key) trigger(key);
   }
 });

@@ -561,3 +561,18 @@ h1:lang(de) { font-size:clamp(17px,1.95vw,24px); }
 @media (min-width:1051px) {
   .back:lang(ru) { flex-shrink:0; font-family:"Segoe UI", sans-serif; }
 }
+
+#bundle { background:#f6e7c0; color:#794526; border-color:#b58a52; }
+.bundle-options { display:grid; gap:5px; margin:10px 0; }
+.bundle-options button { display:grid; grid-template-columns:25px 36px minmax(0,1fr); align-items:center; text-align:start; gap:5px; padding:7px; }
+.bundle-options button[aria-pressed=true] { background:#edefd3; border-color:#77935f; }
+.bundle-options b { text-align:center; font-size:18px; color:#39572f; }
+.bundle-options img { width:32px; height:32px; object-fit:contain; }
+.bundle-options small { display:block; margin-top:2px; color:#745438; }
+.bundle-summary { padding:10px; background:#f7ebce; border-radius:8px; }
+.bundle-summary p { margin:3px 0; }
+#load-bundle { width:100%; margin-top:10px; }
+@media(max-width:440px) {
+  .work-row #bundle { padding-inline:7px; }
+  .work-row:has(#bundle:not([hidden])) .hint { font-size:11px; line-height:1.15; }
+}

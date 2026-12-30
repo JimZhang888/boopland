@@ -94,10 +94,84 @@
     "ru": "Банка варенья соскользнула. Удержи остальное и не буди кота.",
     "it": "Il barattolo è scivolato via. Salva gli altri oggetti e non svegliare il gatto."
   };
+  const grips={
+    "zh-CN": [
+      "快抽桌布，轻点可预放另一只手",
+      "从另一处快抽，再点手取消",
+      "先轻点放下一只手，再从另一处抽，双手会一起拉。中点决定扭转，横向分得越开，布面越绷紧。"
+    ],
+    "en": [
+      "Flick the cloth. Tap to set a second grip.",
+      "Flick elsewhere. Tap the hand to cancel.",
+      "Tap first, then flick elsewhere to pull with both hands. The midpoint controls twist. Spread across the pull to keep the cloth taut."
+    ],
+    "ja": [
+      "素早く引く。タップでもう片手を置く",
+      "別の場所から引く。手をタップで解除",
+      "先にタップし別の場所から引くと両手で引けます。中点でねじれが変わり、横に広げると布が張ります。"
+    ],
+    "ko": [
+      "빠르게 당겨요. 탭으로 다른 손 배치",
+      "다른 곳을 당겨요. 손을 누르면 취소",
+      "먼저 탭한 뒤 다른 곳에서 당기면 양손이 함께 움직여요. 중점이 회전을 정하고 양옆으로 벌리면 천이 팽팽해져요."
+    ],
+    "fr": [
+      "Tire vite. Touche pour placer une autre main.",
+      "Tire ailleurs. Touche la main pour annuler.",
+      "Touche puis tire ailleurs pour tirer à deux mains. Le centre des prises règle la rotation. Écarte les mains de côté pour tendre le tissu."
+    ],
+    "de": [
+      "Schnell ziehen. Tippen für zweiten Griff.",
+      "Anderswo ziehen. Hand antippen zum Lösen.",
+      "Tippe zuerst und ziehe an anderer Stelle mit beiden Händen. Die Mitte der Griffe bestimmt die Drehung. Seitlicher Abstand spannt das Tuch."
+    ],
+    "es": [
+      "Tira rápido. Toca para poner otra mano.",
+      "Tira desde otro sitio. Toca la mano para cancelar.",
+      "Toca y tira de otro punto para usar ambas manos. El punto medio determina el giro. Sepáralas de lado para tensar el mantel."
+    ],
+    "pt-BR": [
+      "Puxe rápido. Toque para pôr outra mão.",
+      "Puxe de outro ponto. Toque na mão para cancelar.",
+      "Toque e puxe de outro ponto para usar as duas mãos. O ponto médio define o giro. Afaste-as de lado para esticar a toalha."
+    ],
+    "vi": [
+      "Kéo nhanh. Chạm để đặt tay thứ hai.",
+      "Kéo từ chỗ khác. Chạm tay để hủy.",
+      "Chạm rồi kéo ở nơi khác để dùng hai tay. Trung điểm quyết định độ xoay. Đặt hai tay xa nhau theo chiều ngang để căng khăn."
+    ],
+    "tr": [
+      "Hızla çek. İkinci el için dokun.",
+      "Başka yerden çek. İptal için ele dokun.",
+      "Önce dokunup başka yerden çekerek iki elini kullan. Orta nokta dönüşü belirler. Örtüyü germek için elleri yana aç."
+    ],
+    "id": [
+      "Tarik cepat. Ketuk untuk tangan kedua.",
+      "Tarik dari tempat lain. Ketuk tangan untuk batal.",
+      "Ketuk lalu tarik di tempat lain dengan kedua tangan. Titik tengah menentukan putaran. Rentangkan ke samping agar kain tegang."
+    ],
+    "zh-TW": [
+      "快抽桌布，輕點可預放另一隻手",
+      "從另一處快抽，再點手取消",
+      "先輕點放下一隻手，再從另一處抽，雙手會一起拉。中點決定扭轉，橫向分得越開，布面越繃緊。"
+    ],
+    "ru": [
+      "Дёрните. Касание ставит вторую руку.",
+      "Тяните в другом месте. Нажмите на руку для отмены.",
+      "Коснитесь ткани и потяните в другом месте обеими руками. Вращение зависит от средней точки. Разведите руки в стороны, чтобы натянуть ткань."
+    ],
+    "it": [
+      "Tira veloce. Tocca per la seconda presa.",
+      "Tira altrove. Tocca la mano per annullare.",
+      "Tocca e tira da un altro punto per usare entrambe le mani. Il punto medio determina la rotazione. Allarga le mani di lato per tendere la stoffa."
+    ]
+  };
   const dictionary={};
   for(const [code,lines] of Object.entries(rows)) {
     const values=lines.join('|').split('|');
     dictionary[code]=Object.fromEntries(keys.map((k,i)=>[k,values[i]]));
+    const [gesture,paired,grip]=grips[code];
+    Object.assign(dictionary[code],{gesture,paired,grip});
     dictionary[code].drift=drift[code];
     dictionary[code].savedJar=savedJar[code];
   }

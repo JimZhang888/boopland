@@ -489,3 +489,9 @@ dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(sa
   [data-page="replay"] .chapter { font-size:15px; }
   [data-page="replay"] .seek { min-width:0; height:42px; }
 }
+
+#board .cell { -webkit-touch-callout:none; user-select:none; }
+#board .cell.ringed { background:#c0e5d4; box-shadow:inset 0 0 0 2px #257767; }
+#board .cell.ringed .marks { color:#135244; font-weight:700; }
+#board .marks .crossed { color:#a3392c; font-weight:700; background:#ffddd0; text-decoration:line-through 2px; }
+.tools button#smart.cut-ready:not(:disabled) { background:#257767; color:#fff; }

@@ -1,5 +1,9 @@
 BooplandI18n.register("wind-duel", {
   "zh-CN": {
+    "challenge": "回头潮",
+    "trialHow": "蓝涡把风转向右侧，紫涡转向左侧。若只有一艘船移动，所有涡流从下一手起反转。点方向预览，再点一次出航。",
+    "tideNow": "单船移动会让涡流反转。",
+    "tideFlip": "下一手涡流反转",
     "help": "玩法",
     "close": "关闭",
     "again": "重来",
@@ -79,6 +83,10 @@ BooplandI18n.register("wind-duel", {
     "makeHow": "点空格切换礁石、涡流和水面。选下方船或旗后点格子移动它。显示绿帆必胜所需回合。"
   },
   "en": {
+    "challenge": "Turn tide",
+    "trialHow": "Blue currents turn wind right, violet ones left. Move just one boat to reverse all currents from the next turn. Tap to preview, tap again to sail.",
+    "tideNow": "Move one boat to flip the currents.",
+    "tideFlip": "Currents reverse next turn",
     "help": "How to play",
     "close": "Close",
     "again": "Retry",
@@ -158,6 +166,10 @@ BooplandI18n.register("wind-duel", {
     "makeHow": "Tap water to cycle reef, swirl and sea. Pick a boat or flag below then tap a cell to place it. The count shows a forced green win."
   },
   "ja": {
+    "challenge": "返し潮",
+    "trialHow": "青の渦は右へ、紫は左へ風を曲げます。一隻だけ動くと、次の手からすべての渦が反転。方向をタップして確認、もう一度で出航。",
+    "tideNow": "一隻だけ動くと渦が反転。",
+    "tideFlip": "次の手で渦が反転",
     "help": "遊び方",
     "close": "閉じる",
     "again": "やり直す",
@@ -237,6 +249,10 @@ BooplandI18n.register("wind-duel", {
     "makeHow": "海を押して岩、渦、海。下の船か旗を選び置く。緑の必勝手数を表示。"
   },
   "ko": {
+    "challenge": "반전 조류",
+    "trialHow": "파란 소용돌이는 바람을 오른쪽으로, 보라는 왼쪽으로 돌려요. 한 배만 움직이면 다음 차례부터 모든 소용돌이가 뒤집혀요. 방향을 두 번 눌러 출항하세요.",
+    "tideNow": "한 배만 움직이면 소용돌이 반전.",
+    "tideFlip": "다음 차례에 반전",
     "help": "게임 방법",
     "close": "닫기",
     "again": "다시",
@@ -316,6 +332,10 @@ BooplandI18n.register("wind-duel", {
     "makeHow": "바다를 눌러 암초, 소용돌이, 바다를 바꿔요. 아래 배나 깃발을 골라 칸에 놓아요. 초록 필승 수 표시."
   },
   "fr": {
+    "challenge": "Marée",
+    "trialHow": "Les tourbillons bleus tournent le vent à droite, les violets à gauche. Si un seul bateau bouge, ils changent tous de sens au tour suivant. Touchez deux fois pour partir.",
+    "tideNow": "Un seul bateau inverse les courants.",
+    "tideFlip": "Inversion au prochain tour",
     "help": "Règles",
     "close": "Fermer",
     "again": "Rejouer",
@@ -395,6 +415,10 @@ BooplandI18n.register("wind-duel", {
     "makeHow": "Touche la mer pour changer récif, spirale et eau. Choisis un bateau ou drapeau puis sa case. Compte des coups gagnants verts."
   },
   "de": {
+    "challenge": "Gezeiten",
+    "trialHow": "Blau dreht den Wind nach rechts, Violett nach links. Fährt nur ein Boot, drehen sich ab dem nächsten Zug alle Wirbel andersherum. Tippen zeigt den Kurs, erneut tippen fährt los.",
+    "tideNow": "Nur ein Boot fährt? Wirbel kehren um.",
+    "tideFlip": "Nächster Zug dreht um",
     "help": "Anleitung",
     "close": "Schließen",
     "again": "Neustart",
@@ -474,6 +498,10 @@ BooplandI18n.register("wind-duel", {
     "makeHow": "Tippe für Riff, Strudel oder Meer. Wähle unten Boot oder Flagge und tippe das Ziel an. Angezeigt wird der erzwungene Sieg für Grün."
   },
   "es": {
+    "challenge": "Marea",
+    "trialHow": "El azul gira el viento a la derecha, el violeta a la izquierda. Si solo se mueve un barco, todos los remolinos se invierten desde el próximo turno. Toca para prever y otra vez para zarpar.",
+    "tideNow": "Un solo barco invierte los giros.",
+    "tideFlip": "Cambio el próximo turno",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "again": "Reiniciar",
@@ -553,6 +581,10 @@ BooplandI18n.register("wind-duel", {
     "makeHow": "Toca el mar para rotar roca, remolino y agua. Elige barco o bandera y toca su casilla. Se muestran jugadas para victoria verde segura."
   },
   "pt-BR": {
+    "challenge": "Maré",
+    "trialHow": "Azul vira o vento à direita, roxo à esquerda. Se só um barco se mover, todos os redemoinhos se invertem a partir do próximo turno. Toque para prever e de novo para partir.",
+    "tideNow": "Um só barco inverte os giros.",
+    "tideFlip": "Inverte no próximo turno",
     "help": "Como jogar",
     "close": "Fechar",
     "again": "Reiniciar",
@@ -632,6 +664,10 @@ BooplandI18n.register("wind-duel", {
     "makeHow": "Toque no mar para alternar rocha, redemoinho e água. Escolha barco ou bandeira e toque na casa. Mostra passos para vitória verde certa."
   },
   "vi": {
+    "challenge": "Đổi triều",
+    "trialHow": "Xoáy xanh bẻ gió sang phải, tím sang trái. Khi chỉ một thuyền di chuyển, mọi xoáy đảo chiều từ lượt sau. Chạm để xem trước, chạm lại để đi.",
+    "tideNow": "Một thuyền đi sẽ đảo xoáy.",
+    "tideFlip": "Lượt sau đảo chiều",
     "help": "Cách chơi",
     "close": "Đóng",
     "again": "Chơi lại",
@@ -711,6 +747,10 @@ BooplandI18n.register("wind-duel", {
     "makeHow": "Chạm ô trống để chuyển giữa đá ngầm, xoáy và nước. Chọn thuyền hoặc cờ bên dưới rồi chạm ô muốn đặt. Số hiện ra là số lượt cần để thuyền xanh chắc thắng."
   },
   "tr": {
+    "challenge": "Gelgit",
+    "trialHow": "Mavi girdap rüzgârı sağa, mor sola çevirir. Yalnız bir tekne ilerlerse sonraki turdan itibaren tüm girdaplar tersine döner. Ön izleme için dokun, yelken açmak için tekrar dokun.",
+    "tideNow": "Tek tekne giderse akıntı döner.",
+    "tideFlip": "Sonraki tur tersine",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "again": "Baştan",
@@ -790,6 +830,10 @@ BooplandI18n.register("wind-duel", {
     "makeHow": "Bir kareye dokunarak kayalık, girdap ve su arasında geçiş yap. Alttan bir tekne ya da bayrak seçip koyacağın kareye dokun. Sayı, yeşilin kesin galibiyet için gereken hamlelerini gösterir."
   },
   "id": {
+    "challenge": "Pasang",
+    "trialHow": "Pusaran biru membelokkan angin ke kanan, ungu ke kiri. Jika hanya satu perahu bergerak, semua pusaran berbalik mulai giliran berikutnya. Ketuk untuk melihat, ketuk lagi untuk berlayar.",
+    "tideNow": "Satu perahu membalik arus.",
+    "tideFlip": "Arus akan berbalik",
     "help": "Cara bermain",
     "close": "Tutup",
     "again": "Ulang",
@@ -869,6 +913,10 @@ BooplandI18n.register("wind-duel", {
     "makeHow": "Ketuk petak kosong untuk memilih karang, pusaran atau air. Pilih perahu atau bendera di bawah dan ketuk petak tujuannya. Angka menunjukkan jumlah giliran untuk menjamin kemenangan hijau."
   },
   "zh-TW": {
+    "challenge": "回頭潮",
+    "trialHow": "藍渦把風轉向右側，紫渦轉向左側。若只有一艘船移動，所有渦流從下一手起反轉。點方向預覽，再點一次出航。",
+    "tideNow": "單船移動會讓渦流反轉。",
+    "tideFlip": "下一手渦流反轉",
     "help": "玩法",
     "close": "關閉",
     "again": "重來",
@@ -948,6 +996,10 @@ BooplandI18n.register("wind-duel", {
     "makeHow": "點空格切換礁石、渦流和水面。選下方船或旗後點格子移動它。顯示綠帆必勝所需回合。"
   },
   "ru": {
+    "challenge": "Прилив",
+    "trialHow": "Синие вихри поворачивают ветер вправо, фиолетовые влево. Если сдвинется лишь одна лодка, со следующего хода все вихри сменят направление. Нажмите дважды, чтобы плыть.",
+    "tideNow": "Одна лодка меняет ход вихрей.",
+    "tideFlip": "Далее вихри развернутся",
     "help": "Как играть",
     "close": "Закрыть",
     "again": "Заново",
@@ -1027,6 +1079,10 @@ BooplandI18n.register("wind-duel", {
     "makeHow": "Касайся пустой клетки, чтобы выбрать риф, водоворот или воду. Выбери внизу лодку или флаг и коснись нужной клетки. Число показывает, за сколько ходов зелёные гарантированно победят."
   },
   "it": {
+    "challenge": "Marea",
+    "trialHow": "Il blu gira il vento a destra, il viola a sinistra. Se si muove una sola barca, tutti i vortici si invertono dal turno successivo. Tocca per l’anteprima, poi di nuovo per partire.",
+    "tideNow": "Una sola barca inverte i vortici.",
+    "tideFlip": "Inversione al prossimo turno",
     "help": "Come si gioca",
     "close": "Chiudi",
     "again": "Riavvia",

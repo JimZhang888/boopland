@@ -362,7 +362,7 @@ const Paint = (() => {
           shape('M0 -8L-8 1L0 9',null,k.band,3.6);c.restore();
         }
       }
-      const pull=r.held&&r.slack;
+      const pull=r.held&&r.slack||r.bracing;
       let reach=clamp((r.a+.45)*.8,0,1);
       let swing=end?through:free;
       let direction=(swing.x>pivot.x?1:-1);
@@ -371,6 +371,13 @@ const Paint = (() => {
       const fx=swing.x-33*Math.cos(tilt)-Math.sin(tilt)*70,fy=swing.y-33*Math.sin(tilt)+Math.cos(tilt)*70;
       let tension=clamp(Math.abs(r.vel)/3+r.pull+.14,0,1);
       string({x:bx,y:by},{x:fx,y:fy},(1-tension)*29,r.pull);
+      if(!end&&r.tension>0){
+        // Display stored motion along the tether.
+        const dx=fx-bx,dy=fy-by,k=r.tension/(.62*.54);
+        local(bx+dx*.5,by+dy*.5+(1-tension)*14,Math.atan2(dy,dx),1);
+        line(-24,0,24,0,'#624634',11);line(-23,0,23,0,'#fff4d3',7);
+        line(-23,0,-23+46*k,0,r.bracing?'#368369':'#d26534',6);c.restore()
+      }
       let grip=end||ui.flash>0?'joy':pull?'pull':now%4.5>4.36?'blink':'smile';
       let airborne=end?'joy':ui.ouch>0?'oops':r.near?'joy':r.vel>1?'fly':r.vel<-2?'squeeze':'smile';
       bear(end?other:anchor,pivot,.04*direction+Math.sin(now*2)*.035,-.49,grip,0,pull,1,now);

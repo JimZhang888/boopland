@@ -254,6 +254,21 @@
           for (let b = 0; b < 2; b++) { c.beginPath(); c.arc(x + b * 21, y - 65 + Math.sin(g.time * .4 + seed + b) * 5, 2.5 + b, 0, TAU); c.stroke(); }
         }
       }
+      if (g.eddy) {
+        const { x, y, radius, life } = g.eddy;
+        c.save(); c.translate(x,y); c.rotate(life * 2.4);
+        c.globalAlpha = Math.min(1, life * 3);
+        c.strokeStyle = '#32777d9a'; c.fillStyle = '#e4ffef40';
+        c.lineWidth = 1.4 / this.scale; c.setLineDash([6,5]);
+        c.beginPath(); c.arc(0,0,radius,0,TAU); c.fill(); c.stroke();
+        c.setLineDash([]); c.strokeStyle = '#fffae5ec';
+        c.lineWidth = 2 / this.scale;
+        for (let i = 0; i < 4; i++) {
+          c.rotate(TAU / 4); c.beginPath(); c.moveTo(radius * .88, 0);
+          c.quadraticCurveTo(radius * .35, radius * .58, 0, radius * .16); c.stroke();
+        }
+        c.restore();
+      }
       for (const pearl of g.pearls) {
         c.save(); c.translate(pearl.x, pearl.y); c.strokeStyle = '#8a6430'; c.fillStyle = '#fff9dc'; c.lineWidth = 1.4;
         c.beginPath(); c.arc(0, 0, 12 + Math.sin(g.time * 2) * 1.5, 0, TAU); c.fill(); c.stroke();

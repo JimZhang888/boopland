@@ -57,12 +57,29 @@
     const ink={loop,p:p.map(a=>a.map(v=>Math.round(v*10)/10))};
     return build(validInk(ink)?ink:{loop:false,p:[[0,0],[0,16]]});
   }
+  function validPath(p) {
+    return Array.isArray(p) && p.length>=2 && p.length<=121 &&
+      p.every(a => Array.isArray(a) && a.length===2 && a.every(Number.isFinite) && Math.hypot(...a)<81) &&
+      p.some(a => Math.hypot(...a)>4);
+  }
   function validInk(d) {
-    return d && typeof d.loop==='boolean' && Array.isArray(d.p) && d.p.length>=2 && d.p.length<=121 &&
-      d.p.every(a => Array.isArray(a) && a.length===2 && a.every(Number.isFinite) && Math.hypot(...a)<81) &&
-      d.p.some(a => Math.hypot(...a)>4);
+    return d && typeof d.loop==='boolean' && validPath(d.p) &&
+      (d.mate===undefined || (!d.loop && validPath(d.mate)));
+  }
+  // A second open stroke replaces just the near leg. The other keeps its
+  // original geometry and runs half a turn behind on the same axle.
+  function pair(first,second) {
+    if(!first || !second || first.data.loop || second.data.loop) return null;
+    return build({loop:false,p:second.data.p,mate:first.data.p});
   }
   function build(data) {
+    if(data.mate){
+      const near=build({loop:false,p:data.p}), far=build({loop:false,p:data.mate});
+      const rear=far.cloud.slice(far.cloud.length/2);
+      const cloud=near.cloud.slice(0,near.cloud.length/2).concat(rear);
+      return {data,cloud,radius:Math.max(near.radius,far.radius),
+        angle:near.radius>=far.radius?near.angle:far.angle+Math.PI,drag:(near.drag+far.drag)/2};
+    }
     const points = sample(data.p, 3, 180);
     let radius = 0, angle = 0, perimeter = 0;
     for (let i=0;i<points.length;i++) {
@@ -207,7 +224,7 @@
       if(s.stars%3===0) {s.boost=Math.round(1.35*HZ); s.event='boost';}
     } else if (s.x>prize.x+30) s.nextStar++;
   }
-  const api={HZ,M,FINISH,LIMIT,ROOF,CLEAR,TAU,clamp,at,star,sections,bounds,stroke,sample,legs,build,validInk,start,equip,step};
+  const api={HZ,M,FINISH,LIMIT,ROOF,CLEAR,TAU,clamp,at,star,sections,bounds,stroke,sample,legs,build,pair,validInk,start,equip,step};
   if(typeof module==='object') module.exports=api; else root.Stride=api;
 })(globalThis);
 

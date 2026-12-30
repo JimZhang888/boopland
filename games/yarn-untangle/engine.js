@@ -203,6 +203,18 @@
     }
     return next;
   }
+  // A swap is two ordinary moves, committed together. Pins, tracks and
+  // paired pieces keep their constraints even if both endpoints look free.
+  function exchange(level, nodes, a, b) {
+    if (a === b || !nodes[a] || !nodes[b] || distance(nodes[a],nodes[b]) < GAP) return null;
+    for (const i of [a,b]) {
+      const g = piece(level,i);
+      if (g.fixed || g.axis || g.ids.length !== 1) return null;
+    }
+    const next = clone(nodes);
+    [next[a], next[b]] = [next[b], next[a]];
+    return next;
+  }
   function validNodes(level, nodes) {
     if (!inBounds(level,nodes)) return false;
     return !level.pieces || level.pieces.every(g => {
@@ -325,7 +337,7 @@
     return {id, point:level.solution[id]};
   }
   const api = { levels, analyze, contact, clone, distance, hint, spread, clamp, validNodes, inBounds,
-    SIZE, GAP, MOVE_EPS, piece, move, railEnds, daily, dayKey };
+    SIZE, GAP, MOVE_EPS, piece, move, exchange, railEnds, daily, dayKey };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.YarnUntangle = Object.freeze(api);
 })(typeof window !== 'undefined' ? window : globalThis);

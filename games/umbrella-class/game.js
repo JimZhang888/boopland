@@ -2485,8 +2485,14 @@ function predict(l, r, x) {
       return yes;
   }
 }
+// Keep old deck indices intact. A single made-to-order example takes one teaching slot.
+const handmade = s => s.picks.find(i => i >= 48);
+const lessonCard = (l, i) => i >= 48 ? i - 48 : l.cards[i];
 const surviving = (l, s) =>
-  l.rules.filter(r => s.picks.every(i => predict(l, r, l.cards[i]) === predict(l, 9, l.cards[i])));
+  l.rules.filter(r => s.picks.every(i => {
+    const x = lessonCard(l, i);
+    return predict(l, r, x) === predict(l, 9, x);
+  }));
 const votes = (l, p, x) => p.reduce((n, r) => n + Number(predict(l, r, x)), 0);
 function pairPool(l, s) {
   const all = [];
@@ -2543,6 +2549,13 @@ function play(l, s, a) {
   if (a === 'k0' && same(s, boot(l)))
     return { ...s, alt: true, guess: -1, limit: split(learners(l), learners(l).rules).cost };
   if (a === 'go' && !s.tried) return { ...s, tried: true };
+  if (inside(a, 'c', 48)) {
+    const x = number(a), old = handmade(s);
+    if (x === l.first || l.cards.includes(x)) return;
+    const picks = s.picks.filter(i => i !== old);
+    if (picks.length >= l.limit) return;
+    return { tried: false, picks: old === 48 + x ? picks : [...picks, 48 + x] };
+  }
   if (inside(a, 'a', l.cards.length)) {
     const i = number(a);
     if (s.picks.includes(i)) return { tried: false, picks: s.picks.filter(j => j !== i) };
@@ -3020,7 +3033,7 @@ function render(l, s) {
     good = done(l, s);
   if (s.tried) {
     ex = good
-      ? seq(48).find(i => kind(i) === kind(l.first) && !dome(i) && !l.cards.includes(i))
+      ? seq(48).find(i => kind(i) === kind(l.first) && !dome(i) && !l.cards.includes(i) && !s.picks.includes(48 + i))
       : seq(48).find(i => predict(l, live[0], i) !== predict(l, 9, i));
   }
   const y = 50 + extension * 0.1,
@@ -3126,8 +3139,60 @@ function statusLine(l, s) {
     (s.tried ? t('rule' + surviving(l, s)[0]) : t('logic'))
   );
 }
+let draft;
+function craftButton(l, s) {
+  if (l.duo || s.alt) return '';
+  const old = handmade(s);
+  return old === undefined
+    ? action('craft', 'craft', false, s.picks.length >= l.limit)
+    : control('craft', mini(40, 34, sample(old - 48, 17, 17, 0.62) +
+      sign(33, 25, kind(old - 48) === kind(l.first), 0.6)) + t('craft'), false, false, 'active');
+}
+function cardBench() {
+  const old = handmade(state), picks = state.picks.length - Number(old !== undefined);
+  const traits = [[1, 4], [4, 3], [12, 2], [24, 2]];
+  const duplicate = l.cards.includes(draft) || draft === l.first;
+  const rows = traits.map(([unit, n], row) => {
+    const active = Math.floor(draft / unit) % n;
+    return '<div class="tools">' + seq(n, i => {
+      const x = draft + (i - active) * unit;
+      const name = t(['sample', 'rule0', 'rule1', 'rule2'][row]) + ' ' + (i + 1);
+      return '<button data-do="trait' + x + '" data-row="' + row + '" aria-label="' + attr(name) +
+        '" aria-pressed="' + (i === active) + '">' + mini(48, 40, sample(x, 24, 20, 0.73)) + '</button>';
+    }).join('') + '</div>';
+  }).join('');
+  return '<div class="bench"><div>' + mini(205, 85,
+    sample(l.first, 45, 41, 1.36) + arrow(100, 41) + sample(draft, 153, 41, 1.42) +
+    sign(190, 64, kind(draft) === kind(l.first))) +
+    '<div>' + t('craftTip') + '</div></div><div>' + rows + '</div></div><div class="tools">' +
+    (old !== undefined ? control('remove', '− ' + t('sample')) : '') +
+    control('teachCard', '+ ' + t('sample') + ' · ' + (picks + 1) + '/' + l.limit,
+      true, duplicate || old === draft + 48) + '</div>';
+}
+function widget(a) {
+  if (l.duo || state.alt || complete()) return false;
+  const old = handmade(state);
+  if (a === 'craft') {
+    draft = old !== undefined ? old - 48 : l.first;
+    openPanel('craft');
+    return true;
+  }
+  if (!dialog.open || popup !== 'craft') return false;
+  if (a.startsWith('trait')) {
+    const row = document.activeElement?.dataset.row;
+    draft = Number(a.slice(5));
+    el('detail').innerHTML = cardBench();
+    if (row != null)
+      el('detail').querySelector('[data-row="' + row + '"][aria-pressed=true]')?.focus({ preventScroll: true });
+  } else if (a === 'teachCard' || a === 'remove') {
+    dialog.close();
+    showMove('c' + (a === 'remove' ? old - 48 : draft));
+  }
+  return true;
+}
 const commands = (l, s) =>
   action('inspect', l.duo ? 'pairCount' : 'reason', false) +
+  craftButton(l, s) +
   (s.alt || l.duo ? '' : action(s.tried ? 'undo' : 'go', s.tried ? 'back' : 'testNow'));
 const numberKey = i => 'a' + i;
 const outcome = (l, s) =>
@@ -3188,6 +3253,7 @@ function rules(l) {
     [sample(l.first), t('teach')],
     [pupil(0, 0, 0.9), t('logic')],
     [sample(l.first, 0, 0, 1.3), t('traits')],
+    [sample(l.first ^ 24), t('craftTip')],
   ];
 }
 
@@ -3530,7 +3596,7 @@ function openPanel(which, refresh = false) {
         ? seriesView()
         : which === 'help'
           ? guide(l, state) + '<p class="muted">' + t('stars') + '</p>'
-          : inspect(l, state)) +
+          : which === 'craft' ? cardBench() : inspect(l, state)) +
     (feed || !local ? '<p class="muted">' + (feed?.saveNote || t('session')) + '</p>' : '');
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;

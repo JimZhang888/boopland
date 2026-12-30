@@ -513,3 +513,12 @@ dialog::backdrop {
 }
 :root:is(:lang(ru), :lang(tr), :lang(it), :lang(fr), :lang(de), :lang(es), :lang(pt-BR)){--face:Georgia,serif}
 :root:lang(vi) { --face: "Palatino Linotype", "Times New Roman", serif; }
+
+#extras button {
+  padding-inline: 6px;
+  line-height: 1.1;
+}
+@media (max-width: 380px), (max-height: 530px) {
+  #extras { gap: 4px; }
+  #extras button { padding-inline: 2px; font-size: 13px; }
+}

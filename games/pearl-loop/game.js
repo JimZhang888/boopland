@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   // Keep each pearl’s identity as the two sides of the cut close.
-  function start([colors, locked = 0, par = 0, backs = '']) {
+  function start([colors, locked = 0, par = 0, backs = '', ends = false]) {
     return {
       ring: [...colors].map((c, i) => [
         +c,
@@ -10,11 +10,16 @@
         backs[i] && backs[i] !== '.' ? +backs[i] : null,
       ]),
       par,
-      twins: !!backs,
+      ...(ends ? { ends } : {}),
+      twins: !!backs || ends,
       used: 0,
     };
   }
-  const moves = s => s.ring.flatMap(([c, i, lock]) => (lock ? [] : [i]));
+  // remove() leaves the ends of the thread at the first and last position, even after cascades.
+  const moves = s =>
+    s.ring.flatMap(([, id, lock], i) =>
+      lock || (s.ends && s.used && i !== 0 && i !== s.ring.length - 1) ? [] : [id],
+    );
   function remove(ring, id) {
     const i = ring.findIndex(row => row[1] === id);
     const out = ring.slice(i + 1).concat(ring.slice(0, i));
@@ -32,12 +37,13 @@
   const memo = new Map();
   function solve(s) {
     if (!s.ring.length) return 0;
-    const key = s.ring.map(([c, i, l, b]) => String(c + (l ? 5 : 0)) + (b ?? '.')).join('');
+    const scope = s.ends ? (s.used ? 'ends:' : 'start:') : '';
+    const key = scope + s.ring.map(([c, i, l, b]) => String(c + (l ? 5 : 0)) + (b ?? '.')).join('');
     if (memo.has(key)) return memo.get(key);
     let best = 99;
     for (const m of moves(s)) {
       const tail = remove(s.ring, m);
-      best = Math.min(best, 1 + solve({ ring: tail }));
+      best = Math.min(best, 1 + solve({ ring: tail, ends: s.ends, used: 1 }));
       if (best <= 1 + (s.ring.length % 2 === 0 ? 1 : 0)) break;
     }
     if (memo.size > 60000) memo.clear();
@@ -53,7 +59,7 @@
       used,
       last: m,
       gone: s.ring.length - ring.length,
-      end: !ring.length ? 1 : !moves({ ring }).length ? -1 : 0,
+      end: !ring.length ? 1 : !moves({ ring, used, ends: s.ends }).length ? -1 : 0,
     };
   }
   function hint(s) {
@@ -142,6 +148,8 @@
       sz = Math.min(1.69, (rr * Math.PI) / Math.max(n, 1) / 25.4),
       spot = i => [200 + rr * Math.sin(angle(i, n)), 197 - rr * Math.cos(angle(i, n))];
     const preview = h.selected == null ? null : rules.apply(s, h.selected);
+    const playable = moves(s);
+    const tips = s.ends && !h.fx && (preview || s.used) ? moves(preview || s) : null;
     const drop = h.fx?.remove || [],
       closing = h.fx?.closing;
     return (
@@ -153,6 +161,12 @@
             face = pred?.[0] ?? k,
             reverse = pred?.[3] ?? back,
             shape =
+              (tips?.includes(id)
+                ? g(x, y,
+                    c(0, 0, 26, N, '#147566', 4) +
+                    g(0, -25, dot(0, 0, 8, '#147566') + li('M-4 -1L0 3 4 -1', W, 2.5)),
+                    sz, (360 * i) / n + 180, 1, 'class="thread-end"')
+                : '') +
               (preview && !pred ? c(x, y, 25 * sz, N, id === h.selected ? R : J, 4) : '') +
               pearl(x, y, face, sz, lock) +
               (reverse != null
@@ -179,7 +193,7 @@
                   'class="stamp"',
                 )
               : ''
-            : lock
+            : !playable.includes(id)
               ? shape
               : hit(id, shape, h.T('title') + ' ' + (id + 1));
         })
@@ -194,8 +208,11 @@
   const view = {
     select: (s, k, j) => (!s.twins ? { move: k } : k === 'ok' || k === j ? { move: j } : { selected: k }),
     draw(s, h) {
+      const cutOff = s.ends && h.selected != null && rules.apply(s, h.selected).end === -1;
       return {
         art: chain(s, h),
+        note: cutOff ? h.T('cutOff') : s.ends ? h.T(h.selected != null ? 'endNext' : s.used ? 'endNow' : 'endStart') : null,
+        warning: cutOff,
         h: 397,
         buttons: s.twins
           ? h.selected == null

@@ -1,5 +1,9 @@
 window.BooplandI18n?.register("tumble", {
   "zh-CN": {
+    "seek": "拖动时间线试拆",
+    "branch": "点一块试拆，不计成绩",
+    "study": "试拆",
+    "practice": "复盘中拖时间线（或按左右键），再点彩块或按对应字母，在倾倒途中试拆。拖回去可重试，停止后回原局。试拆不计成绩。",
     "title": "拆楼大师",
     "levels": "选关",
     "level": "第 {n} 关",
@@ -45,6 +49,10 @@ window.BooplandI18n?.register("tumble", {
     "medal": "金牌目标 {n} 步"
   },
   "en": {
+    "seek": "Drag time to try a cut",
+    "branch": "Tap a tile to test. No score.",
+    "study": "Trial",
+    "practice": "Drag the replay slider or use ← →, then tap a tile or press its letter to test a second cut mid-fall. Scrub to try again. Stop returns to your original game. Trials are unscored.",
     "title": "Tumble Town",
     "levels": "Levels",
     "level": "Level {n}",
@@ -90,6 +98,10 @@ window.BooplandI18n?.register("tumble", {
     "medal": "Gold in {n} moves or fewer"
   },
   "ja": {
+    "seek": "時間を動かして試す",
+    "branch": "タップで試し抜き。記録外",
+    "study": "試し抜き",
+    "practice": "リプレイの時間をスライダーか左右キーで動かし、色ブロックをタップするか文字キーで落下中に試し抜き。時間を動かせば再挑戦。停止で本番に戻ります。記録には残りません。",
     "title": "つみき名人",
     "levels": "ステージ選択",
     "level": "ステージ {n}",
@@ -135,6 +147,10 @@ window.BooplandI18n?.register("tumble", {
     "medal": "金メダルは {n} 手以内"
   },
   "ko": {
+    "seek": "시간 막대로 시험",
+    "branch": "블록을 눌러 연습, 기록 없음",
+    "study": "연습",
+    "practice": "복기 중 시간 막대나 좌우 키로 시간을 맞추고 블록이나 해당 알파벳을 눌러 낙하 중에 하나 더 빼 보세요. 시간을 되돌려 재시도하고 정지하면 원래 판으로 돌아와요. 연습은 기록되지 않아요.",
     "title": "블록 정리왕",
     "levels": "단계 선택",
     "level": "{n}단계",
@@ -180,6 +196,10 @@ window.BooplandI18n?.register("tumble", {
     "medal": "금메달 {n}수 이내"
   },
   "fr": {
+    "seek": "Glisse pour essayer",
+    "branch": "Touche un bloc. Essai sans score.",
+    "study": "Essai",
+    "practice": "Pendant la rediffusion, règle le temps avec le curseur ou ← →, puis touche un bloc ou tape sa lettre pour le retirer en pleine chute. Déplace le curseur pour réessayer. Arrête pour retrouver ta partie. Essai sans score.",
     "title": "Tour de blocs",
     "levels": "Niveaux",
     "level": "Niveau {n}",
@@ -225,6 +245,10 @@ window.BooplandI18n?.register("tumble", {
     "medal": "Or en {n} coups maximum"
   },
   "de": {
+    "seek": "Zeit ziehen und testen",
+    "branch": "Stein antippen. Ohne Wertung.",
+    "study": "Probe",
+    "practice": "Bewege im Rückblick den Regler oder nutze ← →. Tippe einen Stein an oder drücke seinen Buchstaben, um ihn im Fall zu entfernen. Spule zum erneuten Versuch zurück. Stopp bringt dich zum Spiel zurück. Ohne Wertung.",
     "title": "Klotzmeister",
     "levels": "Levelauswahl",
     "level": "Level {n}",
@@ -270,6 +294,10 @@ window.BooplandI18n?.register("tumble", {
     "medal": "Gold in höchstens {n} Zügen"
   },
   "es": {
+    "seek": "Arrastra para probar",
+    "branch": "Toca un bloque. Sin puntos.",
+    "study": "Prueba",
+    "practice": "En la repetición, usa el deslizador o ← → y toca un bloque o pulsa su letra para quitarlo durante la caída. Rebobina para probar de nuevo. Detén para volver al juego. Sin puntos.",
     "title": "Torres de cartón",
     "levels": "Niveles",
     "level": "Nivel {n}",
@@ -315,6 +343,10 @@ window.BooplandI18n?.register("tumble", {
     "medal": "Oro en {n} jugadas o menos"
   },
   "pt-BR": {
+    "seek": "Arraste para testar",
+    "branch": "Toque em um bloco. Sem pontos.",
+    "study": "Teste",
+    "practice": "Na reprise, use o controle de tempo ou ← → e toque no bloco ou pressione a letra para tirá-lo durante a queda. Volte para tentar de novo. Pare para voltar ao jogo. Sem pontos.",
     "title": "Torres de papelão",
     "levels": "Fases",
     "level": "Fase {n}",
@@ -360,6 +392,10 @@ window.BooplandI18n?.register("tumble", {
     "medal": "Ouro em até {n} jogadas"
   },
   "vi": {
+    "seek": "Kéo thời gian để thử",
+    "branch": "Chạm khối để thử, không tính điểm",
+    "study": "Thử",
+    "practice": "Khi xem lại, kéo thanh thời gian hoặc dùng ← → rồi chạm khối hay nhấn chữ tương ứng để tháo thêm giữa lúc rơi. Tua lại để thử nữa. Dừng để về ván cũ. Không tính điểm.",
     "title": "Cao thủ phá dỡ",
     "levels": "Chọn màn",
     "level": "Màn {n}",
@@ -405,6 +441,10 @@ window.BooplandI18n?.register("tumble", {
     "medal": "Vàng trong tối đa {n} bước"
   },
   "tr": {
+    "seek": "Denemek için zamanı sürükle",
+    "branch": "Deneme için dokun. Puansız.",
+    "study": "Deneme",
+    "practice": "Tekrarda süreyi kaydır veya ← → kullan. Düşüşte bir blok daha çıkarmak için dokun ya da harfine bas. Geri sarıp tekrar dene. Durdurunca oyuna dönersin. Puan verilmez.",
     "title": "Yıkım ustası",
     "levels": "Bölümler",
     "level": "Bölüm {n}",
@@ -450,6 +490,10 @@ window.BooplandI18n?.register("tumble", {
     "medal": "{n} veya daha az hamlede altın"
   },
   "id": {
+    "seek": "Geser waktu untuk mencoba",
+    "branch": "Ketuk balok. Tanpa skor.",
+    "study": "Uji coba",
+    "practice": "Saat memutar ulang, geser waktu atau tekan ← →, lalu ketuk balok atau tekan hurufnya untuk mencabutnya saat jatuh. Mundurkan untuk mencoba lagi. Hentikan untuk kembali ke permainan. Tanpa skor.",
     "title": "Ahli Bongkar",
     "levels": "Level",
     "level": "Level {n}",
@@ -495,6 +539,10 @@ window.BooplandI18n?.register("tumble", {
     "medal": "Emas dalam {n} gerakan atau kurang"
   },
   "zh-TW": {
+    "seek": "拖曳時間軸試拆",
+    "branch": "點一塊試拆，不計成績",
+    "study": "試拆",
+    "practice": "復盤中拖曳時間軸（或按左右鍵），再點彩塊或按對應字母，在傾倒途中試拆。拖回去可重試，停止後回原局。試拆不計成績。",
     "title": "拆樓大師",
     "levels": "選關",
     "level": "第 {n} 關",
@@ -540,6 +588,10 @@ window.BooplandI18n?.register("tumble", {
     "medal": "金牌目標 {n} 步"
   },
   "ru": {
+    "seek": "Сдвиньте ползунок для пробы",
+    "branch": "Нажмите на блок. Без очков.",
+    "study": "Проба",
+    "practice": "При повторе выберите время ползунком или ← →. Нажмите на блок или его букву, чтобы убрать во время падения. Перемотайте для новой пробы. Остановите для возврата в игру. Без очков.",
     "title": "Мастер сноса",
     "levels": "Уровни",
     "level": "Уровень {n}",
@@ -585,6 +637,10 @@ window.BooplandI18n?.register("tumble", {
     "medal": "Золото за {n} хода или меньше"
   },
   "it": {
+    "seek": "Scorri il tempo per provare",
+    "branch": "Tocca un blocco. Senza punti.",
+    "study": "Prova",
+    "practice": "Nel replay sposta il cursore o usa ← →. Tocca un blocco o premi la sua lettera per toglierlo durante la caduta. Riavvolgi per riprovare. Ferma per tornare alla partita. Senza punti.",
     "title": "Maestro di demolizioni",
     "levels": "Livelli",
     "level": "Livello {n}",

@@ -405,7 +405,56 @@
     }
     return row;
   }
+  const weaveKey=saveKey+'-weave';
+  let weave;
+  try{
+    const old=JSON.parse(pageStorage().getItem(weaveKey));
+    if(old)weave=E.weave(old.key,old.log);
+  }catch{}
+  function takeFour(){
+    weave ||= E.weave(newFree(6));
+    const s=weave;
+    function move(action){
+      if(action==='new')weave=E.weave(newFree(6));
+      else if(!E.weaveMove(s,action))return;
+      try{
+        if(weave.log.length>4096)pageStorage().removeItem(weaveKey);
+        else pageStorage().setItem(weaveKey,JSON.stringify({key:weave.key,log:weave.log}));
+      }catch{memoryOnly=true;}
+      paintPanel();
+      const next=content.querySelector('.weave button:enabled')||footer.querySelector('button.primary');
+      if(next)next.focus({preventScroll:true});
+    }
+    const grid=part('div','weave');
+    s.deck.forEach((id,i)=>{
+      const j=s.picks.indexOf(i);
+      const b=action('',()=>move(i),'tile');
+      b.dataset.photo=i;
+      b.disabled=!id||j>=0||s.picks.length===4;
+      b.setAttribute('aria-label',t(!id?'empty':j>=0?'open':'card',{n:i+1,item:id&&j>=0?t(id):''}));
+      if(!id)b.textContent='✓';
+      else if(j>=0)b.append(imageFor(id),part('b','',j+1+' · '+'ABAB'[j]));
+      else b.append(part('span','back-number',String(i+1)));
+      grid.append(b);
+    });
+    const count=part('p','ledger',(6-s.left)+' / 6  ·  '+t('flips')+' '+(s.turns*4+s.picks.length));
+    count.setAttribute('role','status');
+    content.append(part('p','weave-copy',tr('weaveRule')),grid,count);
+    footer.append(action('‹ '+tr('journey'),()=>openPanel('journey')));
+    if(!s.left){
+      count.prepend('✓  ');
+      footer.append(action(tr('retry'),()=>move('new'),'new-game primary'));
+    }else if(s.picks.length===4){
+      if(s.match)footer.append(action('✓  A B A B',()=>move(-3),'new-game primary'));
+      else {
+        footer.append(action('1 ← 2',()=>move(-1),'new-game primary'),
+          action('1 → 2',()=>move(-2),'new-game primary'));
+      }
+    }
+  }
   function journey() {
+    const practice=action('A B A B  ·  '+tr('weave'),()=>openPanel('weave'),'new-game');
+    practice.id='weave-start';content.append(practice);
     const n = completePages();
     const stars = E.pages.reduce((total,_,i)=>total+(album.stars['p'+i]||0),0);
     content.append(part('p','ledger',(n===12 ? tr('all')+' · ' : '')+n+'/12   ·   ★ '+stars+'/36'));
@@ -512,6 +561,7 @@
     footer.replaceChildren();
     const launch = key => footer.append(action(tr('play'),()=>request(key),'new-game primary'));
     if (panel==='journey') journey();
+    if (panel==='weave') takeFour();
     if (panel==='page') {
       const g=E.create('p'+selected);
       content.append(summary(g),part('p','',tr('medals')));

@@ -320,7 +320,7 @@
     }
     function rider(s,isGhost,face){
       const {a,r,f}=R.pose(s),z=s.z-state.z;
-      if(isGhost && (z<-2.6 || z>39 || abs(z)<1.1 && R.diff(s.a,state.a)<.5 && abs(r-R.pose(state).r)<.3))return;
+      if(isGhost && (z<-2.6 || z>39 || abs(z)<1.1 && R.diff(a,R.pose(state).a)<.5 && abs(r-R.pose(state).r)<.3))return;
       const spot=pt(a,z,1-r);
       c.save();
       if(isGhost)c.globalAlpha=.36;

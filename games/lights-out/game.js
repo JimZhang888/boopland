@@ -14,6 +14,7 @@
   let stage = 0, difficulty = 3;
   let puzzle, game, grid, lamps, cursor, hint, shuffling;
   let dialog, chapter, review, preview = -1;
+  let wire = null, ignoreTap = false;
   const cells = new Map();
   const mode = () => puzzle.id[0];
   const path = () => game.moves;
@@ -110,6 +111,7 @@
   }
   function openSign(p, fresh=false) {
     if (panel.open) panel.close();
+    wire=null;
     puzzle = p;
     grid = p.grid;
     if (mode()==='L') stage = +p.id.slice(1);
@@ -150,11 +152,15 @@
   }
   function render(notice='') {
     const won = !lamps, plan = drafting();
-    const display = plan ? grid.apply(lamps,game.plan) : lamps;
+    const draft = plan && S.circuit(grid,lamps,game.plan,wire?.steps);
+    const display = plan ? draft.display : lamps;
     const moves = path().length, lit=count(display);
     for (const [i,cell] of cells) {
       const on = !!(display & 1<<i), marked = hint?.index===i;
-      const order = plan ? game.plan.indexOf(i)+1 : 0;
+      const order = plan ? draft.moves.indexOf(i)+1 : 0;
+      const held = plan && !!(draft.unchanged & 1<<i);
+      cell.classList.toggle('unchanged',held);
+      cell.classList.toggle('wire',!!wire?.steps.includes(i));
       cell.classList.toggle('lit',on);
       cell.classList.toggle('hinted',marked);
       cell.classList.toggle('marked',!!order);
@@ -163,6 +169,7 @@
       const info=[t('cell',{...coords(i),state:t(on?'on':'off')})];
       if (grid.rule==='mixed') info.push(t(grid.kinds[i]));
       if (marked) info.push(t('marked'));
+      if (held) info.push('=');
       if (order) info.push(t('plan')+' '+order);
       cell.setAttribute('aria-label',info.join(' · '));
       cell.setAttribute('aria-pressed',on);
@@ -204,8 +211,8 @@
       title=t(hint.required?'required':'possible')+' · '+t('par')+' '+hint.distance+' → '+(hint.distance-1);
       detail=t('effect',{...hint,...coords(hint.index)});
     } else if (plan) {
-      title=t('plan')+' · '+game.plan.length+' → '+t('lit')+' '+lit;
-      detail=t('draftHelp');
+      title=t('plan')+' · '+draft.moves.length+' → '+t('lit')+' '+lit;
+      detail=t('wireHelp');
     } else if (won) {
       const perfect=moves===puzzle.par;
       title=t('win');
@@ -220,7 +227,7 @@
   }
 
   function highlight() {
-    const origin=hint?.index ?? preview;
+    const origin=wire?.steps.at(-1) ?? hint?.index ?? preview;
     for (const [i,cell] of cells) {
       cell.classList.toggle('linked', !!(grid.links[origin] & 1<<i));
       cell.classList.toggle('origin',i===origin);
@@ -254,7 +261,7 @@
     if (!lamps) $('next').focus({preventScroll:true});
   }
   function commit(moves, redo=false) {
-    if (!lamps || !moves.length) return;
+    if (!lamps || !moves.length || wire) return;
     const old = lamps;
     game.plan=null;
     if (!redo) game.redo=[];
@@ -277,6 +284,7 @@
     store();
   }
   function undo() {
+    if (wire) return finishWire(false);
     if (drafting()) {
       if (game.plan.length) pick(game.plan.at(-1));
       return;
@@ -295,10 +303,67 @@
     refresh(grid.cells[0],old,'restarted');
   }
   function focusCell() { cells.get(cursor).focus({preventScroll:true}); }
+  function finishWire(keep) {
+    if (!wire) return;
+    const {steps} = wire;
+    wire=null;
+    if (!drafting()) return;
+    if (keep) {
+      const draft=S.circuit(grid,lamps,game.plan,steps);
+      const before=grid.apply(lamps,game.plan);
+      game.plan=draft.moves;
+      cursor=steps.at(-1);
+      store();
+      pulse(before ^ draft.display);
+    }
+    render();
+  }
+  function extendWire(index) {
+    const next=S.extend(grid,wire.steps,index);
+    if (next===wire.steps) return;
+    wire.steps=next;
+    render();
+  }
   board.onclick=e=>{
     const el=e.target.closest('.lamp');
-    if (el) pick(+el.dataset.index);
+    if (el && !wire && !(ignoreTap && e.detail)) pick(+el.dataset.index);
   };
+  board.addEventListener('pointerdown',e=>{
+    if (!e.isPrimary || e.button!==0) return;
+    ignoreTap=false;
+    const el=e.target.closest('.lamp');
+    if (!el || !drafting() || wire) return;
+    el.setPointerCapture(e.pointerId);
+    ignoreTap=true;
+    wire={id:e.pointerId,steps:[+el.dataset.index],x:e.clientX,y:e.clientY};
+    render();
+  });
+  board.onpointermove=board.onpointerup=e=>{
+    if (wire?.id!==e.pointerId) return;
+    const dx=e.clientX-wire.x,dy=e.clientY-wire.y;
+    const spacing=Math.max(8,board.clientWidth/grid.size/3);
+    const n=Math.min(32,Math.ceil(Math.hypot(dx,dy)/spacing));
+    for (let k=1;k<n;k++) {
+      const over=document.elementFromPoint(wire.x+dx*k/n,wire.y+dy*k/n)?.closest('.lamp');
+      if (over && board.contains(over)) extendWire(+over.dataset.index);
+    }
+    wire.x=e.clientX; wire.y=e.clientY;
+    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.lamp');
+    const inside=target && board.contains(target);
+    if (inside) extendWire(+target.dataset.index);
+    if (e.type==='pointerup') {
+      preview=inside ? +target.dataset.index : -1;
+      finishWire(inside);
+    }
+  };
+  board.oncontextmenu=e=>{if(drafting()) e.preventDefault();};
+  board.addEventListener('lostpointercapture',e=>{
+    if (wire?.id===e.pointerId) finishWire(false);
+  });
+  window.addEventListener('blur',()=>finishWire(false));
+  window.addEventListener('keyup',e=>{
+    if (e.key==='Shift' && wire?.keyboard) finishWire(true);
+  });
   function point(e) {
     const target=e.target.closest('.lamp');
     preview=target ? +target.dataset.index : -1;
@@ -321,6 +386,8 @@
       if (row<1||row>grid.size||col<1||col>grid.size) break;
       const next=(row-1)*grid.size+col-1;
       if (!cells.has(next)) continue;
+      if (drafting() && e.shiftKey && !wire) wire={keyboard:true,steps:[cursor]};
+      if (wire?.keyboard) extendWire(next);
       cells.get(cursor).tabIndex=-1;
       cursor=next;
       cells.get(cursor).tabIndex=0;
@@ -337,6 +404,7 @@
     render(); store(); focusCell();
   };
   $('plan').onclick=()=>{
+    wire=null;
     hint=null;
     game.plan=drafting()?null:[];
     render(); store();
@@ -460,7 +528,7 @@
     for (const origin of origins) diagram(grid,grid.links[origin],origin,example,true);
     el('p',t(grid.rule+'Tip'));
     el('p',t('helpHint'));
-    el('p',t('draftHelp')+' '+t('parity'));
+    el('p',t('wireHelp')+' '+t('draftHelp')+' '+t('parity'));
     el('p',t('medals'));
     el('p',t('keys'));
   }
@@ -483,6 +551,7 @@
     }
   }
   function show(name) {
+    finishWire(false);
     dialog=name;
     paintDialog();
     panel.showModal();
@@ -499,6 +568,7 @@
   window.addEventListener('keydown',e=>{
     if (panel.open || e.repeat || e.altKey || (e.key==='Escape' && (e.ctrlKey||e.metaKey))) return;
     if (e.key==='Escape') e.preventDefault();
+    if (e.key==='Escape' && wire) return finishWire(false);
     if (e.key==='Escape' && (drafting()||hint)) {
       game.plan=null; hint=null; render(); store();
     } else if (e.key==='Escape') show('pause');

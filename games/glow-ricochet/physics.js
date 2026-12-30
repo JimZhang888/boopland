@@ -97,7 +97,21 @@
     return {degree,steps,events,dist,glow,star,walls,target,stored,beams,bursts,arrivals,win,reason,
       duration:Math.max(0,...arrivals.values(),...beams.map(b=>b.end))};
   }
-  const api={W,H,edge,rad,limit,clamp,trace,prepare};
+  // Two bits per crab. Turning a crab must not alter a stored shot or map.
+  function geared(data,turns=0) {
+    const level=prepare(data);
+    level.crabs=level.objects.filter(o=>o.kind==='crab');
+    level.crabs.forEach((o,i)=>{
+      o.knob=i+1;
+      o.dir+=90*((turns>>(2*i))&3);
+    });
+    return level;
+  }
+  function quarter(turns,i) {
+    const shift=2*i, mask=3<<shift;
+    return (turns & ~mask) | ((turns+(1<<shift)) & mask);
+  }
+  const api={W,H,edge,rad,limit,clamp,trace,prepare,geared,quarter};
   if(typeof module!=='undefined') module.exports=api;
   else window.GlowPhysics=api;
 })();

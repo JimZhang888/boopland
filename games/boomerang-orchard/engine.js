@@ -57,6 +57,13 @@ const Orchard = (() => {
     if(x<20||x>460)x=x<20?40-x:920-x;
     return point(x,BASE-(BASE-tip.y)*Math.cos(t*Math.PI/2));
   }
+  function recall(f){
+    if(!f||f.i>=N)return false;
+    // Start the normal return at this exact sample. Do not sweep the skipped arc.
+    f.tip=f.p;
+    f.i=N;f.elapsed=types[f.shot.type].speed/2;f.target=null;
+    return true;
+  }
   function path(shot,logs,fox=shot.catch??240) {
     const out=outbound(shot,logs),tip=out[N];
     for(let i=1;i<=N;i++) out.push(back(shot,tip,i,fox));
@@ -125,6 +132,6 @@ const Orchard = (() => {
     }
     return null;
   }
-  return {W,H,BASE,N,clamp,distance,types,make,path,back,outbound,sweep};
+  return {W,H,BASE,N,clamp,distance,types,make,path,back,outbound,sweep,recall};
 })();
 if(typeof module!=='undefined')module.exports=Orchard;

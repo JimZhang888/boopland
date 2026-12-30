@@ -1,5 +1,6 @@
 BooplandI18n.register('summit-chest', {
   'zh-CN': {
+    trace: "从角色拖画路线，回划退格，松手走到落点。",
     title: '宝箱还得背下山',
     help: '玩法',
     map: '选关',
@@ -73,6 +74,7 @@ BooplandI18n.register('summit-chest', {
     recipe: '点两张地形牌交换位置，山顶和营地固定。',
   },
   en: {
+    trace: "Trace from the hiker. Backtrack to erase, release to walk.",
     title: 'The Treasure Trek',
     help: 'How to play',
     map: 'Levels',
@@ -147,6 +149,7 @@ BooplandI18n.register('summit-chest', {
     recipe: 'Swap terrain cards. Camp and summit stay put.',
   },
   ja: {
+    trace: "登山者から道を描きます。なぞり戻して消し、離して出発。",
     title: '宝箱を背負って下山',
     help: '遊び方',
     map: 'ステージ',
@@ -220,6 +223,7 @@ BooplandI18n.register('summit-chest', {
     recipe: '地形を2枚交換。山頂とテントは固定。',
   },
   ko: {
+    trace: "등산객부터 길을 그리고, 거꾸로 지워요. 놓으면 걸어요.",
     title: '보물 상자를 메고 하산',
     help: '게임 방법',
     map: '단계',
@@ -293,6 +297,7 @@ BooplandI18n.register('summit-chest', {
     recipe: '지형 두 장을 바꿔요. 정상과 캠프는 고정이에요.',
   },
   fr: {
+    trace: "Tracez depuis le marcheur. Revenez pour effacer, relâchez pour partir.",
     title: 'Le retour du trésor',
     help: 'Comment jouer',
     map: 'Niveaux',
@@ -367,6 +372,7 @@ BooplandI18n.register('summit-chest', {
     recipe: 'Échange les terrains. Camp et sommet restent fixes.',
   },
   de: {
+    trace: "Vom Wanderer ziehen, zum Löschen zurückziehen, loslassen zum Gehen.",
     title: 'Mit Schatz ins Tal',
     help: 'Spielregeln',
     map: 'Level',
@@ -441,6 +447,7 @@ BooplandI18n.register('summit-chest', {
     recipe: 'Tausche Geländekarten. Lager und Gipfel bleiben fest.',
   },
   es: {
+    trace: "Traza desde el viajero. Retrocede para borrar y suelta para andar.",
     title: 'El tesoro de vuelta',
     help: 'Cómo jugar',
     map: 'Niveles',
@@ -515,6 +522,7 @@ BooplandI18n.register('summit-chest', {
     recipe: 'Intercambia terrenos. Campamento y cima fijos.',
   },
   'pt-BR': {
+    trace: "Trace a partir do viajante. Volte para apagar e solte para andar.",
     title: 'O tesouro na volta',
     help: 'Como jogar',
     map: 'Fases',
@@ -589,6 +597,7 @@ BooplandI18n.register('summit-chest', {
     recipe: 'Troque terrenos. Acampamento e cume ficam fixos.',
   },
   "vi": {
+    trace: "Vẽ từ nhân vật, kéo ngược để xoá, thả để đi.",
     "title": "Vác rương xuống núi",
     "help": "Cách chơi",
     "map": "Chọn màn",
@@ -662,6 +671,7 @@ BooplandI18n.register('summit-chest', {
     "recipe": "Chạm hai thẻ địa hình để đổi chỗ. Đỉnh núi và trại cố định."
   },
   "tr": {
+    trace: "Yolcudan başlayıp çiz. Silmek için geri git, yürümek için bırak.",
     "title": "Sandığı dağdan indir",
     "help": "Nasıl oynanır",
     "map": "Bölümler",
@@ -735,6 +745,7 @@ BooplandI18n.register('summit-chest', {
     "recipe": "İki arazi kartına dokunup yerlerini değiştir. Kamp ve zirve sabittir."
   },
   "id": {
+    trace: "Gambar dari pendaki. Mundur untuk hapus, lepas untuk berjalan.",
     "title": "Bawa Peti Turun Gunung",
     "help": "Cara bermain",
     "map": "Level",
@@ -808,6 +819,7 @@ BooplandI18n.register('summit-chest', {
     "recipe": "Ketuk dua kartu medan untuk menukarnya. Puncak dan kemah tetap di tempat."
   },
   "zh-TW": {
+    trace: "從角色拖畫路線，回劃退格，鬆手走到落點。",
     "title": "寶箱還得背下山",
     "help": "玩法",
     "map": "選關",
@@ -881,6 +893,7 @@ BooplandI18n.register('summit-chest', {
     "recipe": "點兩張地形牌交換位置，山頂和營地固定。"
   },
   "ru": {
+    trace: "Ведите путь от героя. Назад — стереть, отпустить — идти.",
     "title": "Спусти сундук с горы",
     "help": "Как играть",
     "map": "Уровни",
@@ -954,6 +967,7 @@ BooplandI18n.register('summit-chest', {
     "recipe": "Выберите две карты местности для обмена. Вершина и лагерь остаются на месте."
   },
   "it": {
+    trace: "Traccia dal viandante. Torna indietro per cancellare, rilascia per partire.",
     "title": "Porta il forziere a valle",
     "help": "Come si gioca",
     "map": "Livelli",

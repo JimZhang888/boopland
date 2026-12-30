@@ -61,6 +61,7 @@ const Bonsai = (() => {
     if(!target) return false;
     const ids=subtree(t,id);
     t.nodes=t.nodes.filter(n=>!ids.has(n.id));
+    if(ids.has(t.focus))delete t.focus;
     let parent=t.nodes.find(n=>n.id===target.p);
     parent.bud=Math.sign(target.a+target.wire)||1;
     t.cuts++;
@@ -85,15 +86,16 @@ const Bonsai = (() => {
     const {branches,tips}=shape(t);
     t.time++;
     if(t.time%4===3) return;
+    const focus=t.focus;delete t.focus;
     const rnd=random(t.seed+Math.imul(t.time,125639));
     const used=branches.slice();
     // Back buds grow first. Only the best-lit, uncrowded shoots elongate in a dense crown.
-    const ranking=v=> (v.bud?100:0) + light*v.x*.026 - v.y*.009 - v.depth*.22 + rnd()*1.7;
-    const queue=[...tips,...branches.filter(v=>v.children.length && v.bud)]
-      .map(v=>[v,ranking(v)]).sort((a,b)=>b[1]-a[1]).slice(0,9);
+    const ranking=v=> (v.id===focus?200:v.bud?100:0) + light*v.x*.026 - v.y*.009 - v.depth*.22 + rnd()*1.7;
+    const queue=[...tips,...branches.filter(v=>v.children.length && (v.bud||v.id===focus))]
+      .map(v=>[v,ranking(v)]).sort((a,b)=>b[1]-a[1]).slice(0,focus?4:9);
     for(const [v] of queue) {
       if(t.nodes.length>=maxNodes) break;
-      const forks=v.bud || (tips.length<12 && rnd()<(tips.length<5?.85:.5));
+      const forks=v.id===focus || v.bud || (tips.length<12 && rnd()<(tips.length<5?.85:.5));
       const count=v.children.length ? 1 : forks ? 2 : 1;
       const sign=v.bud || ((v.x>0?1:-1)*(rnd()>.25?1:-1));
       const spread=[34,42,28][t.species];
@@ -146,6 +148,12 @@ const Bonsai = (() => {
   function apply(tree,command){
     const [verb,id,value]=command;
     if(verb==='light' && [-1,0,1].includes(id)) { grow(tree,id); return true; }
+    if(verb==='focus'){
+      if(!tree.nodes.some(n=>n.id===id))return false;
+      if(tree.focus===id)delete tree.focus;
+      else tree.focus=id;
+      return true;
+    }
     if(verb==='cut') return prune(tree,id);
     if(verb==='wire') return wire(tree,id,value);
     if(verb==='pot' && [0,1,2,3].includes(id) && tree.pot!==id) {tree.pot=id; return true;}

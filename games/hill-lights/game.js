@@ -4,6 +4,38 @@
   const slug = 'hill-lights',
     count = 30;
   const text = {
+    cable: [
+      "从车身拖到另一轨的蓝圈站，两车反向走同样远。",
+      "Drag a cart to a blue stop on another rail. Both move equally far in opposite directions.",
+      "車両を別の線の青い駅へドラッグ。2台が同じ距離を逆向きに進む。",
+      "다른 선로의 파란 역으로 차를 끌면 두 차가 반대로 같은 거리만큼 가요.",
+      "Glissez un wagon vers un arrêt bleu d’une autre voie. Les deux font le même trajet en sens inverse.",
+      "Zieh einen Wagen zum blauen Halt eines anderen Gleises. Beide fahren gleich weit in Gegenrichtung.",
+      "Arrastra un carro a una parada azul de otra vía. Ambos recorren lo mismo en sentidos opuestos.",
+      "Arraste um carro à parada azul de outra via. Os dois andam a mesma distância em sentidos opostos.",
+      "Kéo xe đến trạm xanh trên ray khác. Hai xe đi cùng khoảng cách theo hai hướng ngược nhau.",
+      "Arabayı başka hattaki mavi durağa sürükle. İkisi zıt yönde eşit yol alır.",
+      "Seret kereta ke halte biru di jalur lain. Keduanya melaju sama jauh ke arah berlawanan.",
+      "從車身拖到另一軌的藍圈站，兩車反向走同樣遠。",
+      "Тяните вагон к синей станции другого пути. Оба проедут поровну в разные стороны.",
+      "Trascina un vagone alla fermata blu di un altro binario. Entrambi si muovono della stessa distanza in versi opposti.",
+    ],
+    pairKeys: [
+      "按 C 选配重车，再换轨选站。每辆车仍按载客情况独立发电或耗电。",
+      "C picks the counterweight cart. Switch rail and pick a stop. Each cart’s power depends on its own load.",
+      "Cで重り側の車両を選び、別の線で駅を指定。発電・消費は各車の乗客次第。",
+      "C로 균형추 차량을 고르고 다른 선로의 역을 고르세요. 전력은 각 차량의 승객 수에 따라 달라요.",
+      "C choisit le contrepoids. Changez de voie et choisissez un arrêt. L’énergie dépend de la charge de chaque wagon.",
+      "C wählt das Gegengewicht. Wähle dann Gleis und Halt. Die Energie hängt von der Last jedes Wagens ab.",
+      "C elige el contrapeso. Cambia de vía y elige parada. La energía depende de la carga de cada carro.",
+      "C escolhe o contrapeso. Mude de via e escolha a parada. A energia depende da carga de cada carro.",
+      "Nhấn C chọn xe đối trọng, đổi ray và chọn trạm. Điện tùy vào tải của mỗi xe.",
+      "C ile denge arabasını seç. Hat değiştirip durak seç. Enerji her arabanın kendi yüküne bağlı.",
+      "C memilih kereta penyeimbang. Ganti jalur dan pilih halte. Energi tergantung muatan masing-masing.",
+      "按 C 選配重車，再換軌選站。每輛車仍按載客情況獨立發電或耗電。",
+      "Нажмите C для выбора противовеса, затем смените путь и выберите станцию. Энергия зависит от груза каждого вагона.",
+      "C sceglie il contrappeso. Cambia binario e scegli la fermata. L’energia dipende dal carico di ciascun vagone.",
+    ],
     recovered: [
       "已从最近一次有效操作恢复。",
       "Restored the last valid step.",
@@ -1404,7 +1436,19 @@
       }
       throw Error('No night route');
     }
-    return { height, full, ride, plan, dispatch, solve };
+    // A cable coordinates the endpoints only. Each car still supplies or draws
+    // energy according to its own passengers, and the timetable is checked as usual.
+    function pair(cars, to, source, target, station) {
+      if (![source, target, station].every(n => index(n, 3)) || source === target) return null;
+      const travel = station - height(cars[target]);
+      const opposite = height(cars[source]) - travel;
+      if (!travel || !index(opposite, 3)) return null;
+      const next = to.slice();
+      next[source] = opposite;
+      next[target] = station;
+      return next;
+    }
+    return { height, full, ride, plan, dispatch, solve, pair };
   })();
   const app = (() => {
     let D;
@@ -1478,7 +1522,7 @@
       return M.dispatch(S.cars, S.to, ...D.rounds[min(S.round, D.rounds.length - 1)]);
     }
     function draw() {
-      const v = U.demo || S,
+      const v = U.demo || (U.preview ? { ...S, to: U.preview } : S),
         done = v.round === D.rounds.length,
         p = M.dispatch(v.cars, v.to, ...D.rounds[min(v.round, D.rounds.length - 1)]),
         length = D.rounds.length,
@@ -1563,6 +1607,18 @@
           if (p.served) mark(x + 81, 375, true, 11);
         }
       }
+      if (!U.busy && U.anchor != null) {
+        const a = U.anchor, height = M.height(v.cars[a]);
+        const x = xPos(a, height), y = yPos(height);
+        circle(x, y, 39, null, blue, 3.2);
+        for (let b = 0; b < 3; b++) for (let h = 0; h <= 2; h++) {
+          if (M.pair(v.cars, S.to, a, b, h)) circle(xPos(b, h), yPos(h), 26, null, blue, 2.6);
+        }
+        if (U.preview && U.target != null) {
+          const b = U.target;
+          dotDash([[xPos(a, v.to[a]), yPos(v.to[a])], [xPos(b, v.to[b]), yPos(v.to[b])]], blue, 3.2);
+        }
+      }
       const demand = D.rounds[min(v.round, length - 1)][1];
       const lit = done ? demand : clamp(p.supply - p.cost, 0, demand);
       const span = min(56, 437 / demand);
@@ -1575,13 +1631,38 @@
       label(310, 512, done ? '✓' : p.supply - p.cost + ' / ' + demand, 28, p.spare < 0 ? red : green);
       fitText(519, 513, t('loss') + ' ' + (done ? v.loss : max(0, p.spare)), 21, 165);
     }
+    function stationAt(x, y) {
+      const h = clamp(round((387 - y) / 102), 0, 2);
+      const j = clamp(round((x - 61 - 49 * h) / 196), 0, 2);
+      return [j, h];
+    }
     function down(x, y) {
       if (U.busy || finished() || y < 130 || y > 425) return;
-      const u = clamp(round((387 - y) / 102), 0, 2),
-        j = clamp(round((x - 61 - 49 * u) / 196), 0, 2);
-      mutate(() => {
-        S.to[j] = u;
-      });
+      const [j, h] = stationAt(x, y);
+      U.pressed = true;
+      if (U.anchor == null && M.height(S.cars[j]) === h) U.anchor = j;
+      move(x, y);
+    }
+    function move(x, y) {
+      if (!U.pressed) return;
+      const [j, h] = stationAt(x, y);
+      U.target = j;
+      if (y < 130 || y > 425) U.preview = null;
+      else if (U.anchor != null && j !== U.anchor) U.preview = M.pair(S.cars, S.to, U.anchor, j, h);
+      else {
+        U.preview = S.to.slice();
+        U.preview[j] = h;
+      }
+    }
+    function up() {
+      if (!U.pressed) return;
+      const next = U.preview;
+      U = {};
+      if (!next) flash('cable');
+      else if (next.some((h, j) => h !== S.to[j])) {
+        remember();
+        S.to = next;
+      }
     }
     function resultScreen() {
       const stars = S.people === D.par ? (S.loss <= D.spare ? 3 : 2) : 1;
@@ -1606,6 +1687,7 @@
       });
     }
     function go() {
+      U.anchor = null;
       if (finished()) {
         resultScreen();
         return;
@@ -1678,6 +1760,9 @@
         if (finished()) {
           if (k !== ' ') return false;
           useTool(0);
+        } else if (k === 'c' || (k === 'escape' && U.anchor != null)) {
+          U.anchor = k === 'escape' || U.anchor === track ? null : track;
+          refresh();
         } else if (k === 'h') useTool(0);
         else if (/^[1-3]$/.test(k)) track = Number(k) - 1;
         else if (k === 'arrowleft' || k === 'arrowright') track = (track + (k === 'arrowleft' ? 2 : 1)) % 3;
@@ -1734,6 +1819,9 @@
       },
       draw,
       down,
+      move,
+      up,
+      help() { sheet.append(element('p', t('cable')), element('p', t('pairKeys'))); },
       go,
       step,
       hint,
@@ -1746,6 +1834,7 @@
         t(
           finished()
             ? 'complete'
+            : U.anchor != null ? 'cable'
             : mode === 2
               ? preview().served
                 ? 'deepGuide'
@@ -1754,7 +1843,7 @@
                 ? 'guide'
                 : S.round
                   ? 'extra'
-                  : 'ready',
+                  : 'cable',
         ),
     };
   })();

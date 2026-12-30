@@ -100,6 +100,9 @@
       this.down = [false,false];
       this.at = this.age = this.paw = this.prep = this.slap = this.stun = this.rest = 0;
       this.reaching = false;
+      this.reversed = this.cancelled = false;
+      this.recover = 0;
+      this.trick = null;
       this.winner = null;
       this.reason = '';
       this.brain = this.id < 0 ? null : new Rival(this.id, this.level, this.rand);
@@ -107,6 +110,12 @@
     }
     get done() { return this.score.some(n => n >= 3); }
     get live() { return this.age - this.signal; }
+    get canReverse() {
+      return this.phase==='play' && !this.reversed && !this.reaching && this.paw>.035;
+    }
+    get canCancel() {
+      return this.phase==='play' && !this.cancelled && this.slap>0 && this.slap<hit;
+    }
     press(i, down) {
       if ((this.phase === 'point') || this.down[i] === down) return;
       this.down[i] = down;
@@ -123,11 +132,23 @@
           if (this.reaching) this.rest = .1;
           this.reaching = false;
           this.prep = 0;
+        } else if (this.canReverse) {
+          // Recommit at the current visible extension, not the old high point.
+          this.reversed = this.reaching = true;
+          this.prep = windup + this.paw * reach;
+          this.rest = 0;
+          this.trick = {key:'reverse',until:this.at+.42};
+          this.fx.push('reach');
         } else if (!this.paw && !this.rest) {
           this.reaching = true;
           this.fx.push('reach');
         }
-      } else if (down && !this.stun && !this.slap) {
+      } else if (down && this.canCancel) {
+        this.cancelled = true;
+        this.slap = 0;
+        this.recover = .34;
+        this.trick = {key:'check',until:this.at+.34};
+      } else if (down && !this.stun && !this.slap && !this.recover) {
         this.slap = .00001;
         this.fx.push('swat');
       }
@@ -181,6 +202,8 @@
       }
       this.at += dt;
       this.rest = Math.max(0,this.rest - dt);
+      this.recover = Math.max(0,this.recover - dt);
+      if (this.trick && this.at>=this.trick.until) this.trick=null;
       this.stun = Math.max(0,this.stun - dt);
       if (this.reaching) {
         this.prep += dt;

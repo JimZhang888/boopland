@@ -247,3 +247,6 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
   .pages>.preview{grid-row:1/4;align-self:center;max-height:34vh}
   #content .pages:has(>.preview) p{line-height:1.4;margin:4px 0}
 }
+
+#cross{position:absolute;bottom:3px;left:1px;border-radius:50%;background:#fffaf0e8;color:var(--cloth);border-color:#d9c9b3}
+#cross[aria-pressed=true]{background:#fff0c5;border-color:#b1682b;color:#84461c}

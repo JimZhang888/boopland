@@ -17,7 +17,8 @@
   const key='boopland.biscuit-isles.1';
   let storage, saved=false, written='';
   try {storage=window.BooplandFeed?.storage ?? localProgress;}catch {}
-  const state={mode:0,map:0,level:0,skill:1,first:null,path:[],done:[],sound:true};
+  const arena=(i,leap)=>leap&&Isles.leapStarts[i]||arenas[i];
+  const state={leap:false,mode:0,map:0,level:0,skill:1,first:null,path:[],done:[],sound:true};
   function restore(){
     try {
       const data=JSON.parse(storage?.getItem(key));
@@ -28,6 +29,7 @@
       if(!valid(data.mode,3)||!valid(data.level,puzzles.length)||!valid(data.map,arenas.length)||
         !valid(data.skill,3)||!Array.isArray(data.path)||data.path.length>30||
         !(data.first===null || data.mode && [-1,0,1].includes(data.first)))return;
+      state.leap=!!data.mode&&data.leap===true;
       for(const k of ['mode','level','map','skill','path','first'])state[k]=data[k];
     } catch {}
   }
@@ -52,7 +54,9 @@
   const ended=()=>s.reason && clock>=1250;
   const split=()=>s.reason==='split';
   const directions=()=>[-b.w,1,b.w,-1];
-  const dir=(i,from=s)=>t('d'+directions().indexOf(i-from.pos[from.turn]));
+  const hopping=(i,from=s)=>!(b.links[from.pos[from.turn]]&(1<<i));
+  const direction=(i,from=s)=>directions().indexOf((i-from.pos[from.turn])/(hopping(i,from)?2:1));
+  const dir=(i,from=s)=>(hopping(i,from)?t('leap')+' · ':'')+t('d'+direction(i,from));
   const label=i=>t('move',{dir:dir(i),value:score(b,1<<i)});
   let audio;
   function enableAudio() {
@@ -89,7 +93,7 @@
   sprite('#logo',Pantry.cakes[0]);sprite('#plain',Pantry.cakes[1]);sprite('#cocoa',Pantry.cakes[3]);
   sprite('#rabbit',Pantry.actors[0][0]);sprite('#fox',Pantry.actors[1][0]);
   function resumeBoard(){
-    b=board(state.mode ? arenas[state.map] : puzzles[state.level]);
+    b=state.mode?board(arena(state.map,state.leap),state.leap):board(puzzles[state.level]);
     const initial=start(b,+!!(state.mode && state.first!==null));
     s=initial;history=[s];
     for(const to of state.path){
@@ -208,7 +212,7 @@
     modeBtns.forEach((btn,i)=>btn.setAttribute('aria-pressed',state.mode===i?'true':'false'));
     const desc=state.mode ? t('map',{n:pad(state.map+1)})+(state.mode===1?' · '+t('skill'+state.skill):'') :
       t('chapter'+Math.floor(state.level/8))+' · '+pad(state.level+1)+' / 32';
-    text('#pick span',desc);
+    text('#pick span',(b.leap?'» ':'')+desc);
     $('#pick').title=t(['puzzle','solo','duo'][state.mode]);
   }
   function match(){
@@ -234,6 +238,7 @@
     } else if(candidate?.reason==='split')line=t('predict',{a:candidate.points[0],b:candidate.points[1]});
     else if(candidate?.reason==='blocked')line=t('trap',{name:t('p'+candidate.turn)});
     else if(hint)line=t(hint,{dir:dir(advice)});
+    else if(b.leap&&(!state.path.length||s.moves&~b.links[s.pos[s.turn]]))line=t('leapRule');
     else if(!state.mode&&!state.level)line=t('intro');
     else line=t('tip'+(state.mode?(b.chocolate?1:0):Math.floor(state.level/8)));
     $('#msg').classList.toggle('warn',hint==='lost');
@@ -286,7 +291,7 @@
   }
   function open(type){
     stop();hover=-1;blink=-1;panel=type;
-    setup={page:Math.floor(state.level/8),skill:state.skill,map:state.map};
+    setup={page:Math.floor(state.level/8),skill:state.skill,map:state.map,leap:state.leap};
     renderPanel();if(!sheet.open)sheet.showModal();
     sheet.scrollTop=0;
   }
@@ -310,6 +315,7 @@
       for(let i=0;i<8;i++)Pantry.oval(179+Math.cos(i*2.4)*(i+5)*3,58+Math.sin(i*2.4)*(i+6)*2,5,3.5,'#eeba6a','#a16736',1);
       Pantry.mark('M170 20l6 16 M200 26l-7 11 M152 38l7 6','#b87538',4);
       for(let i=1;i<=3;i++)make('p',t('how'+i));
+      if(b.leap)make('p',t('leapRule'));
       if(state.mode)make('p',t('fair'));
       action(dialogPanel,t('continue'),dismiss,'wide primary');
     }else if(panel==='puzzle') {
@@ -325,7 +331,7 @@
         const i=setup.page*8+j, won=state.done.includes(i);
         const btn=action(grid,pad(i+1),()=>{
           if(!state.mode&&i===state.level){dismiss();return;}
-          state.mode=0;state.level=i;state.first=null;fresh();
+          state.mode=0;state.leap=false;state.level=i;state.first=null;fresh();
         },'level'+(i===state.level?' current':'')+(won?' done':''));
         btn.dataset.level=i;btn.setAttribute('aria-label',t('level',{n:i+1})+(won?' ✓':''));
       }
@@ -343,6 +349,12 @@
         }
         if(setup.skill===2)make('p',t('expert'),'note expert',config);
       }
+      const hop=action(config,(setup.leap?'✓ ':'')+'» '+t('leap'),()=>{
+        setup.leap=!setup.leap;renderPanel();$('#leap').focus({preventScroll:true});
+      },'wide');
+      hop.id='leap';hop.setAttribute('aria-pressed',String(setup.leap));
+      hop.title=t('leapRule');
+      if(setup.leap)make('p',t('leapRule'),'note',config);
       const menu=make('div','','menu',maps);
       make('h3',t('map',{n:pad(setup.map+1)}),'',menu);
       action(menu,t('random'),()=>{setup.map=randomMap(setup.map);renderPanel();});
@@ -350,7 +362,7 @@
       arenas.forEach((layout,i)=>{
         const btn=action(grid,'',()=>{setup.map=i;renderPanel();$('#panel .mini.current').focus({preventScroll:true});},'level mini'+(i===setup.map?' current':''));
         btn.dataset.map=i;btn.setAttribute('aria-label',t('map',{n:i+1}));btn.setAttribute('aria-pressed',String(i===setup.map));
-        const map=board(layout), c=make('canvas','','',btn);
+        const map=board(arena(i,setup.leap)), c=make('canvas','','',btn);
         c.width=map.w*22;c.height=map.h*22;
         const g=c.getContext('2d');
         for(let tile of cells(map.live)){
@@ -360,7 +372,7 @@
       });
       make('p',t('fair'),'note fair');
       action(dialogPanel,t('play'),()=>{
-        state.mode=solo?1:2;state.skill=setup.skill;state.map=setup.map;state.first=null;fresh();
+        state.mode=solo?1:2;state.leap=setup.leap;state.skill=setup.skill;state.map=setup.map;state.first=null;fresh();
       },'wide primary');
     }
   }
@@ -383,8 +395,8 @@
     const d=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key);
     if(d<0||!active())return;
     e.preventDefault();
-    const i=s.pos[s.turn]+directions()[d];
-    if(s.moves&(1<<i))go(i);
+    const i=cells(s.moves).find(i=>direction(i)===d);
+    if(i!=null)go(i);
   });
   window.addEventListener('boopland:languagechange',()=>{refresh();if(panel)renderPanel();});
   document.addEventListener('visibilitychange',()=>{

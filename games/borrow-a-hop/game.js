@@ -817,6 +817,22 @@
       "Высота не подходит. Отмените перехват и подстройте змея.",
       "Altezza sbagliata. Annulla la presa e regola l’aquilone.",
     ],
+    joinHop: [
+      "点接力标记 ↗ 或按 Q 试接下一跳。第 4 次取消。",
+      "Tap ↗ or press Q to plan the second hop. Four taps clear it.",
+      "↗かQで次の跳び方を試す。4回目で解除。",
+      "↗ 또는 Q로 다음 점프를 골라요. 네 번째는 취소예요.",
+      "Touchez ↗ ou Q pour prévoir le second saut. 4e fois pour annuler.",
+      "↗ oder Q plant den zweiten Sprung. Beim 4. Mal löschen.",
+      "Toca ↗ o Q para probar el segundo salto. El cuarto toque lo borra.",
+      "Toque em ↗ ou Q para planejar o segundo salto. O quarto toque cancela.",
+      "Chạm ↗ hoặc Q để thử bước nhảy tiếp. Lần thứ 4 để hủy.",
+      "İkinci sıçrayışı denemek için ↗ veya Q. 4. dokunuş siler.",
+      "Ketuk ↗ atau Q untuk mencoba lompatan kedua. Ketukan ke-4 membatalkan.",
+      "點接力標記 ↗ 或按 Q 試接下一跳。第 4 次取消。",
+      "Нажмите ↗ или Q для второго прыжка. Четвёртое нажатие сбросит выбор.",
+      "Tocca ↗ o Q per provare il secondo salto. Al quarto tocco annulli.",
+    ],
     shiftCatch: [
       '拖下方滑块或篮子，微调下一跳的起点。',
       'Slide the knob or basket to fine-tune the next takeoff.',
@@ -1641,6 +1657,14 @@
       }
       return after;
     }
+    // Predict from the actual catch point, including kite height and moving gates.
+    // The second recording is staged only. Its launch still needs confirmation.
+    function joinHop(s, arc, k) {
+      if (!arc?.mid || !arc.ok || ![0, 1, 2].includes(k)) return null;
+      const next = advance(s, arc);
+      next.k = k;
+      return segment(next);
+    }
     function assist(s) {
       const b = setup(s),
         mid = b.relay && !s.p;
@@ -1799,6 +1823,7 @@
       place,
       segment,
       advance,
+      joinHop,
       assist,
       film,
     };
@@ -1812,6 +1837,15 @@
       const v = clamp(round(d), -36, 36);
       if (v) S.shift = v;
       else delete S.shift;
+    }
+    function takeLink(arc) {
+      if (arc.mid && arc.ok && U.link != null && !tripEnded()) S.k = U.link;
+      delete U.link;
+    }
+    function cycleLink() {
+      U.link = U.link === 2 ? null : (U.link ?? -1) + 1;
+      refresh();
+      request();
     }
     function selectToss(x) {
       S.toss = clamp(round(24 + ((x - 451) * 52) / 137), 24, 76);
@@ -1892,6 +1926,7 @@
     }
     function sailEnd(arc) {
       S = M.sail(S, arc);
+      takeLink(arc);
       if (tripEnded()) {
         book.high = max(Number.isSafeInteger(book.high) ? book.high : 0, S.trip.points);
         commit();
@@ -2274,6 +2309,18 @@
           line('M' + (x - 34) + ' 422h52', '#ffe6b3', 3);
         }
         if (arc) {
+          if (!ani && mid && arc.ok) {
+            const follow = M.joinHop(s, arc, U.link);
+            if (follow) {
+              line(chain(follow.points), '#fffce2', 5);
+              line(chain(follow.points), follow.ok ? '#3675a0' : red, 3.6, [10, 6]);
+              mark(...follow.points.at(-1), follow.ok, 12);
+            }
+            const [cx, cy] = arc.land;
+            line('M' + cx + ' ' + (cy - 22) + 'v16', ink, 2);
+            circle(cx, cy - 47, 26, '#fff6ce', ink, 2);
+            label(cx, cy - 47, '↗' + (follow ? U.link + 1 : ''), follow ? 20 : 27);
+          }
           const cut = ani ? i : arc.chimed || arc.points.length - 1;
           const path = chain(arc.points.slice(0, cut + 1));
           line(path, '#fffce2', 6);
@@ -2413,6 +2460,7 @@
         }
         remember();
         S = M.advance(S, a.arc);
+        takeLink(a.arc);
         if (S.end) {
           const film = { i: S.i, m: S.m, steps: S.steps, guided: !!S.guided };
           book.films = [
@@ -2464,6 +2512,7 @@
           $('main').click();
         } else if (k === ' ') $('main').click();
         else if (S.end || tripEnded()) return false;
+        else if (k === 'q' && S.k !== null && !S.p && M.setup(S).relay && M.segment(S).ok) cycleLink();
         else if (/^[1-3]$/.test(k)) keys.playAt(105 + 205 * (Number(k) - 1), 70);
         else if ((k === 'h' && mode !== 2) || (k === 'r' && mode === 2)) useTool(2);
         else if (k === 'arrowleft' || k === 'arrowright') {
@@ -2505,6 +2554,7 @@
       },
       help() {
         sheet.append(
+          element('p', t('joinHop')),
           element('p', t('shiftCatch')),
           element('p', t('fineClock')),
           element('p', t('airGuide')),
@@ -2522,6 +2572,11 @@
           S.k = clamp(Math.floor(x / 206.67), 0, 2);
           U.fromCard = true;
           return;
+        }
+        if (!S.p && S.k !== null && M.setup(S).relay) {
+          const arc = M.segment(S);
+          if (arc.ok && dist(x, y, 310 + scale * (arc.land[0] - 310), 450 + scale * (arc.land[1] - 497)) < 39)
+            return cycleLink();
         }
         if (y >= 448 && x >= 430 && mode === 3 && !S.p) {
           U.toss = true;
@@ -2650,6 +2705,8 @@
         if (tripEnded()) return t(S.end ? 'tripWin' : 'tripLoss');
         if (S.end) return t('landed');
         if (S.trip?.risk && S.k !== null) return t('riskTip');
+        if (!busy() && !S.p && b.relay && S.k !== null && M.segment(S).ok)
+          return t('joinHop') + (U.link != null ? '  ↗ ' + t(sourceNames[U.link]) : '');
         if (mode === 3 && !S.p) return t('airTip');
         if (mode === 3 && S.p && abs(S.catchY - b.cy) > 19) return t('wrongHeight');
         if (S.p && S.k === null) return t('shiftCatch');

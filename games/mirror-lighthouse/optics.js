@@ -135,11 +135,15 @@ const MirrorOptics = (() => {
   const falls = (cell, mask) => Boolean(mask & (1 << cell.index)) !== Boolean(cell.inverted);
   // One visit per (cell,incoming heading). The buoy only opens the gate for
   // this trace. Rays that arrived early continue once, in their old direction.
-  function trace(map, mask) {
+  // The selected tower can also be traced backwards. Mirrors and tunnels
+  // are reciprocal. A splitter has two possible inputs. Only real light,
+  // never the survey line, can lift a gate by reaching a buoy.
+  function trace(map, mask, survey = null) {
     const { width, height, source, ports } = map;
-    const queue = [[source,source.direction]], waiting = [], seen = new Set();
+    const queue = survey ? directions.map((_,d)=>[survey.tower,d]) : [[source,source.direction]];
+    const waiting = [], seen = new Set();
     const lit = new Set(), active = new Set(), segments = [], stops = [], hits = [];
-    let repeats = 0, open = false, tidal = false;
+    let repeats = 0, open = !!survey?.open, tidal = false;
     for (let i = 0; i < queue.length; i++) {
       const [from, d] = queue[i];
       const [dx,dy] = directions[d], x = from.x + dx, y = from.y + dy;
@@ -162,7 +166,7 @@ const MirrorOptics = (() => {
         queue.push([ports[0] === cell ? ports[1] : ports[0], d]);
       } else if (cell.kind === 'G' && !open) waiting.push([cell,d]);
       else if (cell.kind === 'o' || cell.kind === 'G' || cell.kind === '.') {
-        if (cell.kind === 'o' && !open) {
+        if (cell.kind === 'o' && !open && !survey) {
           open = true;
           queue.push(...waiting);
         }

@@ -44,7 +44,9 @@
   function blank(mode, index=0) {
     return {mode,index,n:8,level:0,human:0,history:[]};
   }
-  const initial = match => match.mode==='puzzle' ? R.make(...Endgames[match.index]) : R.opening(match.n);
+  const puzzles = Endgames.concat(DoubleTiles);
+  let showDouble = false;
+  const initial = match => match.mode==='puzzle' ? R.make(...puzzles[match.index]) : R.opening(match.n);
   function buildHistory(match) {
     const positions = [initial(match)];
     for (const to of match.history) {
@@ -56,7 +58,7 @@
   }
   const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
     merge(next, other, before) {
-      const won = Array.isArray(other.solved) ? other.solved.filter(i => Number.isInteger(i) && Endgames[i]) : [];
+      const won = Array.isArray(other.solved) ? other.solved.filter(i => Number.isInteger(i) && puzzles[i]) : [];
       next.solved = [...new Set([...won,...next.solved])];
       for (const m of modes) {
         const incoming = other.slots?.[m];
@@ -66,17 +68,17 @@
     }
   });
   function load() {
-    const feedIndex = window.BooplandFeed?.pick(Endgames.length);
+    const feedIndex = window.BooplandFeed?.pick(puzzles.length);
     const data = {mode:feedIndex == null ? 'ai' : 'puzzle', solved:[], slots:{}};
     for (const m of modes) data.slots[m] = blank(m,feedIndex ?? 0);
     try {
       const raw = JSON.parse(tabSave.getItem(storeKey));
       if (!raw) return data;
       if (modes.includes(raw.mode)) data.mode = raw.mode;
-      if (Array.isArray(raw.solved)) data.solved = [...new Set(raw.solved.filter(i=>Number.isInteger(i) && Endgames[i]))];
+      if (Array.isArray(raw.solved)) data.solved = [...new Set(raw.solved.filter(i=>Number.isInteger(i) && puzzles[i]))];
       for (const m of modes) {
         const s = raw.slots?.[m];
-        if (s?.mode !== m || ![7,8,9].includes(s.n) || !Number.isInteger(s.index) || !Endgames[s.index] ||
+        if (s?.mode !== m || ![7,8,9].includes(s.n) || !Number.isInteger(s.index) || !puzzles[s.index] ||
             ![0,1,2].includes(s.level) || ![0,1].includes(s.human) || (m==='puzzle' && s.human!==0) ||
             !Array.isArray(s.history) || s.history.length > 80) continue;
         try {buildHistory(s);data.slots[m]=s} catch { /* Discard an invalid slot only. */ }
@@ -167,11 +169,15 @@
   function preview(to, isHint=false) {
     selected = to; suggested = isHint; error = false;
     forecast=to===null?null:R.forecast(state(),to);
-    board.querySelectorAll('.preview,.target').forEach(c=>c.classList.remove('preview','target'));
+    board.querySelectorAll('.preview,.target,.peeling').forEach(c=>c.classList.remove('preview','target','peeling'));
     board.querySelectorAll('.fracture').forEach(c=>c.remove());
     if (to !== null) {
       for (const i of R.path(state(),to)) {
         const el=board.children[i];
+        if (state().tiles[i]===2) {
+          el.classList.add('peeling');
+          continue;
+        }
         el.classList.add('preview');
         el.insertAdjacentHTML('beforeend',cracks);
       }
@@ -208,6 +214,11 @@
             c.setAttribute('role','button');
             c.setAttribute('aria-label',destination(i));
           }
+        }
+        if (tile===2) {
+          c.classList.add('doubled');
+          c.insertAdjacentHTML('beforeend','<b class="layer" aria-hidden="true"></b>');
+          c.setAttribute('aria-label',(c.getAttribute('aria-label')||'')+' '+t('double'));
         }
         if (i===p.cats[p.turn] && !ended) c.classList.add('home');
       }
@@ -271,13 +282,14 @@
       a=(suggested ? t('hint')+' · ' : '')+destination(selected);
       if (aiming && reviewing) a+='  ·  '+t('original')+' '+notation(p,match.history[cursor]);
       b=!R.moves(q).length ? t('cut') : !R.moves(q,p.turn).length ? t('danger') : t('legend');
+      if (R.path(p,selected).some(i=>p.tiles[i]===2)) b=t('durable');
       if (suggested && match.mode==='puzzle' && R.moves(q).length) b=t(R.solve(p)[0].score>0?'forced':'behind');
     } else if (aiming) {
       a=t('choose');
       b=t('adjust');
     } else {
       a=t('tap');
-      b=match.mode==='puzzle' && !match.index && !cursor ? t('riddle') : cursor ? t('inspect') : t('ground');
+      b=p.tiles.includes(2)?t('durable'):match.mode==='puzzle' && !match.index && !cursor ? t('riddle') : cursor ? t('inspect') : t('ground');
     }
     $('plan').hidden=ended || !human(p.turn) || (reviewing && cursor>=match.history.length) || (aiming&&!reviewing);
     $('plan').querySelector('span').textContent=t(aiming?'original':'plan');
@@ -371,6 +383,10 @@
     ],{duration,fill:'forwards',easing:'ease-in-out'});
     route.forEach((i,k)=>{
       const c=board.children[i];
+      if (p.tiles[i]===2) {
+        c.animate([{transform:'scale(1)'},{transform:'scale(.87)'},{transform:'scale(1)'}],{duration});
+        return;
+      }
       c.animate([{opacity:1,transform:'translateY(0)'},{opacity:.82,transform:'translateY(14%) rotate(7deg) scale(.86)'},{opacity:0,transform:'translateY(55%) rotate(15deg) scale(.42)'}],{duration:duration*.58,delay:duration*(.08+.45*k/route.length),fill:'forwards'});
     });
     return duration;
@@ -525,7 +541,7 @@
       const fig=add('div','rules-fig');
       fig.innerHTML='<div><img alt="" src="ginger.webp"></div><div>'+cracks+'</div><div>'+paw+'</div>';
       const body=add('div','helpText');
-      for (const k of ['rule','block','drop','press','planning','marks','objective']) add('p','',t(k),body);
+      for (const k of ['rule','block','drop','durable','press','planning','marks','objective']) add('p','',t(k),body);
       add('p','hint',t('keys'));
       add('p','hint',t('pad'));
       primary=button('continue',()=>close(),'primary');
@@ -540,15 +556,21 @@
       if (match.history.length) add('p','hint',t('replace'));
       primary=button('new',()=>start(match.mode,{...draft,history:[]}),'primary');
     } else if (kind==='puzzle') {
-      add('p','hint',t('solved',{n:data.solved.length,m:Endgames.length}));
+      add('p','hint',t('solved',{n:data.solved.length,m:puzzles.length}));
+      const toggle=button('double',()=>{showDouble=!showDouble;showSheet()},'paper thickness',panel,
+        showDouble ? t('puzzle')+' · 1–'+Endgames.length : t('double')+' · '+(Endgames.length+1)+'–'+puzzles.length);
+      toggle.dataset.book='toggle';
       const grid=add('div','levels');
-      Endgames.forEach((_,i)=>{
+      puzzles.forEach((_,i)=>{
+        if (showDouble !== (i>=Endgames.length)) return;
         const b=button('level',()=>goPuzzle(i),'paper',grid,String(i+1));
+        b.dataset.puzzle=i;
+        if (!primary) primary=b;
         b.setAttribute('aria-label',t('number',{n:i+1})+(data.solved.includes(i)?' · '+t('complete'):''));
         if (data.solved.includes(i)) b.classList.add('done');
         if (match.index===i) {b.setAttribute('aria-current','true');primary=b}
       });
-      add('p','hint',t('puzzleRule'));
+      add('p','hint',t(showDouble?'durable':'puzzleRule'));
     } else if (kind==='pause') {
       add('p','hint',!saved?t('noSave'):(window.BooplandFeed?.saveNote ?? t('saved')));
       primary=button('continue',()=>close(),'primary');
@@ -575,10 +597,10 @@
       add('strong',skins[p.turn],symbol(p.turn)+' '+portrait(p.turn)+' '+count+'→0',finish);
       add('p','',count?t('shut',{name:portrait(p.turn),n:count}):t('selfTrap',{name:portrait(p.turn)}));
       const lost=positions[0].count-p.count;
-      add('p','hint',t('summary',{n:cursor,m:lost})+(puzzle?' · '+t('solved',{n:data.solved.length,m:Endgames.length}):''));
+      add('p','hint',t('summary',{n:cursor,m:lost})+(puzzle?' · '+t('solved',{n:data.solved.length,m:puzzles.length}):''));
       if (puzzle && !match.index) add('p','hint',t(won?'explain':'clue'));
       if (puzzle && won) {
-        const more=match.index<Endgames.length-1;
+        const more=match.index<puzzles.length-1;
         primary=button(more?'advance':'puzzle',()=>more?goPuzzle(match.index+1):open('puzzle'),'primary');
       } else primary=button(won?'again':'retry',restart,'primary');
       const row=add('div','pair');
@@ -602,6 +624,7 @@
     panel.parentNode.scrollTop=0;
   }
   function open(kind) {
+    if (kind==='puzzle') showDouble=match.index>=Endgames.length;
     stop();
     render();
     currentSheet=kind;

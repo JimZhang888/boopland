@@ -41,7 +41,10 @@
     // Slotted link. A fast clip pulls the tab farther at equal book angles.
     const a=t*Math.PI/2, b=deflection+Math.atan2((p.fast?2.75:1.02)*Math.sin(a), Math.cos(a));
     const o=pg.at(lane(p.slot),row(p.slot),.025);
-    const u=pg.u,v=add([0,0,p.dir*Math.sin(b)],pg.n,Math.cos(b)), n=cross(u,v);
+    // Rotate the hinge and its entire paper body a quarter turn in the page.
+    const u=p.cross?[0,0,-1]:pg.u;
+    const axis=p.cross?pg.u:[0,0,1];
+    const v=add(add([0,0,0],axis,p.dir*Math.sin(b)),pg.n,Math.cos(b)), n=cross(u,v);
     const at=(x,y,z=0)=>add(add(add(o,u,x),v,y),n,z);
     let low=0;
     const boxes=strips.map(([top,wide])=>{
@@ -67,6 +70,11 @@
     for(const a of cards){
       const opp=pages[+(a.pg.s<0)];
       for(const box of a.boxes){
+        if(a.p.cross){
+          const d=a.pg.s*dot(add(box.o,a.pg.o,-1),a.pg.u);
+          const reach=extent(box,a.pg.u);
+          if(d+reach>X+1e-7||d-reach< -1e-7)return {kind:'edge',a:a.p,point:a.at(0,a.h)};
+        }
         if(Math.abs(box.o[2])+extent(box,[0,0,1])>Z+1e-7)
           return {kind:'edge',a:a.p,point:a.at(0,a.h)};
         // Signed distance to the opposite page, including the flexible spine.
@@ -78,7 +86,7 @@
     }
     for(let i=0;i<cards.length;i++) for(let j=0;j<i;j++){
       const a=cards[i],b=cards[j];
-      if(a.pg.s===b.pg.s && lane(a.p.slot)!==lane(b.p.slot)) continue;
+      if(!a.p.cross&&!b.p.cross&&a.pg.s===b.pg.s && lane(a.p.slot)!==lane(b.p.slot)) continue;
       for(const A of a.boxes) for(const B of b.boxes) if(touch(A,B)){
         // Alternate nearest points on the two strips to locate the contact mark.
         let point=add(A.o,add(B.o,A.o,-1),.5);

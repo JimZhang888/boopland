@@ -51,6 +51,19 @@ const Press = (() => {
       done:match ? s.done|to.flag : s.done, lost:s.lost|from.bridge};
   }
 
+  // Dragging back one cell erases a draft step. This restores the exact
+  // previous ink, orientation and bridges instead of simulating a reverse roll.
+  function trace(level, draft, d) {
+    const last=draft.at(-1), to=level.tiles[last.id].adj[d];
+    if(!to)return false;
+    if(draft.at(-2)?.id===to.id){draft.pop();return true;}
+    if(last.done===level.full)return false;
+    const next=roll(level,last,d);
+    if(!next)return false;
+    draft.push(next);
+    return true;
+  }
+
   // Tracks are cosmetic. Positions, rotations, ink, goals and bridges suffice to
   // identify a puzzle state. BFS gives an exact par and adapts to every detour.
   function solve(level, start=level.start) {
@@ -101,5 +114,5 @@ const Press = (() => {
     '.r#F./L.x../.#@#b/.w..k/.P#rc',
     'F..xk/.#r#./wP@.b/.#.#c/L.x.r'
   ].map(parse);
-  return {dirs, shapes, faces, rotations, parse, roll, solve, levels};
+  return {dirs, shapes, faces, rotations, parse, roll, trace, solve, levels};
 })();

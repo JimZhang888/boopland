@@ -3,7 +3,7 @@
   // Solve the joint moves on pairs of positions. A score of zero includes perpetual play.
   const vectors = [-4, 1, 4, -1];
   function sail(s, x, d) {
-    if (s.swirls?.includes(x)) d = (d + 1) % 4;
+    if (s.swirls?.includes(x)) d = (d + (s.ebb ? 3 : 1)) % 4;
     const y = x + vectors[d];
     return y < 0 || y >= s.size || Math.abs((y % 4) - (x % 4)) > 1 || s.rocks.includes(y) ? x : y;
   }
@@ -21,34 +21,46 @@
   function start([a, b, A, B, size, ...rocks]) {
     const plan = Array.isArray(rocks[0]),
       swirls = plan ? rocks.shift() : [];
-    return { plan, swirls, pos: [a, b], flags: [A, B], rocks, size, turn: 0, ply: 0, visited: [] };
+    const tides = rocks[0] === 'tide';
+    if (tides) rocks.shift();
+    return { plan, swirls, ...(tides ? { tides, ebb: false } : {}), pos: [a, b], flags: [A, B], rocks, size, turn: 0, ply: 0, visited: [] };
   }
-  const key = s => s.pos[0] * 64 + s.pos[1] * 2 + s.turn;
+  // A becalmed boat reverses every current for the next turn. Distinguish
+  // both phases when counting repeated positions and solving the endgame.
+  const key = s => s.pos[0] * 64 + s.pos[1] * 2 + s.turn + (s.ebb ? 2048 : 0);
+  function next(s, m) {
+    const pos = shift(s, m);
+    if (!s.tides) return { ...s, pos };
+    const held = pos.some((p, i) => p === s.pos[i]);
+    return { ...s, pos, ebb: held ? !s.ebb : s.ebb };
+  }
   function apply(s, m) {
-    const a = { ...s, pos: shift(s, m), turn: 1 - s.turn, ply: s.ply + 1, visited: [...s.visited, key(s)] };
+    const a = { ...next(s, m), turn: 1 - s.turn, ply: s.ply + 1, visited: [...s.visited, key(s)] };
     a.end =
       goal(a) || (!moves(a).length || a.visited.filter(x => x === key(a)).length >= 2 || a.ply >= 80 ? 2 : 0);
     return a;
   }
   let cached, cache;
   function policy(s) {
-    const id = [s.size, ...s.flags, -1, ...(s.swirls || []), -1, ...s.rocks].join();
+    const id = [s.tides ? 1 : 0, s.size, ...s.flags, -1, ...(s.swirls || []), -1, ...s.rocks].join();
     if (id === cached) return cache;
     const todo = [],
-      scores = new Int16Array(2048);
-    for (let i = 0; i < s.size; i++)
-      for (let j = 0; j < s.size; j++) {
-        if (i === j || s.rocks.includes(i) || s.rocks.includes(j)) continue;
-        const p = { ...s, pos: [i, j], turn: 0 };
-        if (goal(p)) {
-          const v = goal(p) === 2 ? 0 : goal(p) * 512;
-          scores[key(p)] = v;
-          scores[key(p) + 1] = -v;
-          continue;
+      scores = new Int16Array(s.tides ? 4096 : 2048);
+    for (const ebb of s.tides ? [false, true] : [false]) {
+      for (let i = 0; i < s.size; i++)
+        for (let j = 0; j < s.size; j++) {
+          if (i === j || s.rocks.includes(i) || s.rocks.includes(j)) continue;
+          const p = { ...s, ebb, pos: [i, j], turn: 0 };
+          if (goal(p)) {
+            const v = goal(p) === 2 ? 0 : goal(p) * 512;
+            scores[key(p)] = v;
+            scores[key(p) + 1] = -v;
+            continue;
+          }
+          const dest = moves(p).map(m => key(next(p, m)));
+          if (dest.length) todo.push([key(p), dest]);
         }
-        const dest = moves(p).map(m => key({ ...p, pos: shift(p, m) }));
-        if (dest.length) todo.push([key(p), dest]);
-      }
+    }
     // Assign forced mates in increasing distance so a known loss is delayed as long as possible.
     let pending = true;
     for (let depth = 1; pending && depth < 511; depth++) {
@@ -129,7 +141,7 @@
     gear,
     defs,
   } = Ink;
-  function swirl(x, y, z) {
+  function swirl(x, y, z, ebb = false, tidal = false) {
     const curl =
       li('M-29 7A30 30 0 1 1 9 30M-23 -18l6 2M24 -15l5 3', '#548ca3', 2.3) +
       d('M12 24L0 29 12 35Z', '#487c91', '#487c91') +
@@ -137,10 +149,10 @@
     return g(
       x,
       y,
-      c(0, 0, 38, '#b1d5da', B, 1) +
-        curl +
-        g(26, -26, c(0, 0, 13, W, J) + li('M-8 1Q-8 -10 2 -8Q10 -6 6 5', J, 2.5) + d('M1 2L4 9 10 3Z', J, J, 1)),
-      z,
+      c(0, 0, 38, ebb ? '#d3cced' : '#b1d5da', B, 1) +
+        (ebb ? '<g transform="scale(-1,1)">' : '<g>') + curl +
+        g(26, -26, c(0, 0, 13, W, J) + li('M-8 1Q-8 -10 2 -8Q10 -6 6 5', J, 2.5) + d('M1 2L4 9 10 3Z', J, J, 1)) + '</g>',
+      z, 0, 1, tidal ? 'data-tide="' + (ebb ? 'ccw' : 'cw') + '"' : '',
     );
   }
   function preview(s, m, x, y, z) {
@@ -213,7 +225,7 @@
           z,
         ),
       );
-      for (const p of s.swirls || []) art += swirl(x(p), y(p), z);
+      for (const p of s.swirls || []) art += swirl(x(p), y(p), z, s.ebb, s.tides);
       s.flags.forEach((p, k) => {
         art += harbor(x(p), y(p), k, z);
       });
@@ -225,12 +237,16 @@
         art += g(x(b), y(b), boat);
       });
       if (h.selected != null) art += preview(s, h.selected, x, y, z);
+      const tide = s.ebb ? '↶' : '↷';
+      const flip = s.tides && h.selected != null && next(s, h.selected).ebb !== s.ebb;
       return {
         art,
         h: (step * s.size) / 4 + 16,
         count: h.T('turn') + ' ' + h.T(s.turn ? 'red' : 'green') + '  ·  ' + s.ply + ' / 80',
         buttons: arrows(h, rules.moves(s), h.selected),
-        note: h.vs ? h.T('duo') + ' · ' + h.T('turn') + ' ' + h.T(s.turn ? 'red' : 'green') : '',
+        note: s.tides
+          ? (flip ? tide + ' → ' + (s.ebb ? '↷' : '↶') + '  ' + h.T('tideFlip') : tide + '  ' + h.T('tideNow'))
+          : h.vs ? h.T('duo') + ' · ' + h.T('turn') + ' ' + h.T(s.turn ? 'red' : 'green') : '',
       };
     },
     select: (s, k, j) => ((s.swirls?.length || s.plan) && j !== k ? { selected: k } : { move: k }),

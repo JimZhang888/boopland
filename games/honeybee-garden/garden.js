@@ -41,19 +41,28 @@ const Garden = (() => {
   function plan(s) {
     const skyId=sky(s),stock=supply(s),genes=s.genes.slice(),trips=[],events=[],honey=s.bees.map(()=>0);
     for(const [id,bee] of s.bees.entries()){
-      const path=bee.path;
-      if(!path.length)continue;
+      const routes=[bee,bee.second].filter(r=>r?.path.length);
+      if(!routes.length)continue;
       const speed=(id===2?226:177)*(skyId===1&&id!==2?.74:skyId===2?1.14:1);
-      const cycle=[]; let t=0,from=8;
-      for(const to of [...path,8]) {
-        const p=places[from],q=places[to],time=Math.hypot(q[0]-p[0],q[1]-p[1])/speed;
-        cycle.push({from,to,t,d:time}); t+=time+(to===8?.23:.27);from=to;
-      }
-      for(let base=id*.1;base+t-.23<=dayLength;base+=t){
-        for(const [index,leg] of cycle.entries()){
-          const flight={...leg,id,t:base+leg.t};trips.push(flight);
-          events.push({id,to:leg.to,t:flight.t+leg.d,prev:index?leg.from:8});
+      // Changing task requires a return to the hive. Never carry a pollen
+      // pair across that boundary, or start a route that cannot finish.
+      const cycles=routes.map(route=>{
+        const legs=[];let t=0,from=8;
+        for(const to of [...route.path,8]){
+          const p=places[from],q=places[to],d=Math.hypot(q[0]-p[0],q[1]-p[1])/speed;
+          legs.push({from,to,t,d});t+=d+(to===8?.23:.27);from=to;
         }
+        return {legs,t,second:route===bee.second};
+      });
+      let base=id*.1,lap=0;
+      while(base<dayLength){
+        const {legs,t,second}=cycles[lap++%cycles.length];
+        if(base+t-.23>dayLength)break;
+        for(const leg of legs){
+          const flight={...leg,id,t:base+leg.t,second};trips.push(flight);
+          events.push({id,to:leg.to,t:flight.t+leg.d,prev:leg.from,second});
+        }
+        base+=t;
       }
     }
     events.sort((a,b)=>a.t-b.t||a.id-b.id);
@@ -64,7 +73,7 @@ const Garden = (() => {
         e.deposit=bags[id];nectar+=e.deposit;honey[id]+=e.deposit;bags[id]=0;
         continue;
       }
-      const pollen=s.bees[id].pollen;
+      const pollen=(e.second?s.bees[id].second:s.bees[id]).pollen;
       e.take=Math.min(stock[to],pollen?1:id===2?4:3);
       stock[to]-=e.take;bags[id]+=e.take;
       // Even a drained blossom carries pollen. Only consecutive stops count.
@@ -115,8 +124,13 @@ const Garden = (() => {
         s.bees=Array(spent===14?3:spent===4?2:1).fill(null);
       }
       // A route is a daily draft. Keep the garden and the purchased bees.
-      s.bees=s.bees.map(b=>b&&typeof b.pollen==='boolean'&&Array.isArray(b.path)&&b.path.length<=4&&
-        b.path.every(i=>ok(i,7))&&new Set(b.path).size===b.path.length?b:{path:[],pollen:false});
+      const valid=b=>b&&typeof b.pollen==='boolean'&&Array.isArray(b.path)&&b.path.length<=4&&
+        b.path.every(i=>ok(i,7))&&new Set(b.path).size===b.path.length;
+      s.bees=s.bees.map(b=>{
+        const bee=valid(b)?{path:b.path,pollen:b.pollen}:{path:[],pollen:false};
+        if(valid(b?.second))bee.second={path:b.second.path,pollen:b.second.pollen};
+        return bee;
+      });
       if(!ok(s.seals,15))s.seals=0;
       return s;
     }catch{return fresh();}

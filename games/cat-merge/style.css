@@ -100,3 +100,25 @@ dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(sa
   .hud .next>span{min-width:0;overflow-wrap:anywhere}
   .overlay-card:has(#result:not([hidden])){padding:6px 8px;gap:4px 6px}
 }
+
+#tilt {
+  flex: none;
+  width: 49px;
+  min-height: 44px; padding-inline:1px; white-space:nowrap;
+  border: 1px solid #b0b9a4;
+  border-radius: 13px;
+  font: bold 18px/1 sans-serif;
+  color: #3a5e4a;
+  background: #f8f8e9;
+}
+#tilt[data-tilt="true"] { color:#89451f; background:#ffe0a8; border-color:#c28444; }
+.controls:has(#tilt:not([hidden])) { gap: 5px; }
+.controls:has(#tilt:not([hidden])) #drop { min-width: 62px; padding-inline: 7px; }
+@media(max-width:390px) and (orientation:portrait) {
+  .controls:has(#paws:not([hidden])) { padding-inline: 5px; }
+  .controls:has(#paws:not([hidden])) p { line-height:1.16; overflow-wrap:anywhere; }
+}
+@media (max-height:480px) and (min-width:480px), (max-height:650px) and (min-width:640px) {
+  .controls:has(#tilt:not([hidden])) #tilt { width:100%; }
+  .controls:has(#tilt:not([hidden])) { padding-block: 5px; }
+}

@@ -115,6 +115,11 @@
         }else words=[t('cellWall')];
       }
       const f=frame()||inspect;
+      const turn=f?.orbits?.find(o=>o.handles.includes(index));
+      if(turn) {
+        classes.push(turn.dir>0?'orbit-cw':'orbit-ccw');
+        words.push(t('orbit')+' '+(turn.dir>0?'↻':'↺'));
+      }
       if(f?.group?.includes(index))classes.push('scope');
       if(f?.index===index)classes.push('source');
       if(f?.at?.includes(index))classes.push('deduced');
@@ -247,9 +252,19 @@
   function act(index,selectedMode=mode){
     if(study)return;
     setFocus(index,false);
+    const turn=selectedMode===E.LAMP && inspect?.orbits?.find(o=>o.handles.includes(index));
+    if(turn){
+      move(E.revolve(level(),state(),inspect.index,index),turn.add[0]);
+      return;
+    }
     if(!level().rays[index]||selectedMode===RAY||analysis().solved){
       if(inspect?.index!==index){
-        resetView();inspect=L.inspect(level(),state().cells,index);render();return;
+        resetView();inspect=L.inspect(level(),state().cells,index);
+        if(selectedMode===E.LAMP && !analysis().solved){
+          inspect.orbits=E.orbits(level(),state().cells,index);
+          if(inspect.orbits.length) inspect.key='orbitInfo';
+        }
+        render();return;
       }
       resetView();
       if(!level().rays[index]||analysis().solved){render();return;}
@@ -295,6 +310,8 @@
     const frames=snapshots.map(({cells,moves},n)=>{
       const i=n?cells.findIndex((x,j)=>x!==snapshots[n-1].cells[j]):-1;
       if(i<0)return {cells,moves,key:'moves',values:{n:moves}};
+      const changed=level().white.filter(j=>cells[j]!==snapshots[n-1].cells[j]);
+      if(changed.length>1)return {cells,moves,key:'orbit',at:changed};
       const key=['cellEmpty','cellLamp','cellNote'][cells[i]];
       return {cells,moves,index:i,at:[i],key:'played',values:{r:Math.floor(i/level().w)+1,c:i%level().w+1,kind:key}};
     });

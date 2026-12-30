@@ -151,7 +151,8 @@
    const a=L.inside,z=L.outside;
    let room=floor(a), yard=garden(z);
    [...a.cells].forEach((c,i)=>{
-     if(c==='#')room+=at(a,i,wardrobe(),'data-in="'+i+'"');
+     if(L.skid&&c!=='#')room+=at(a,i,pond,'opacity=".69"');
+      if(c==='#')room+=at(a,i,wardrobe(),'data-in="'+i+'"');
      if(c==='o')room+=at(a,i,mat,'id="mat"');
    });
    [...z.cells].forEach((c,i)=>{
@@ -191,6 +192,14 @@
    for(let i=0;i<sequence.length;i++){
      const d=sequence[i],v=L.move(u,d);
      if(v.h!==u.h){
+       if(L.skid&&v.m!==u.m){
+         const back=(d+2)%4;
+         for(let m=u.m;m!==v.m;){
+           m=L.inside.near[m][back];
+           room+=dot(L.inside,m,back,22);
+         }
+         room+=at(L.inside,v.m,g(18,18,mouse(),.64,'opacity=".5" data-landing=""'));
+       }
        const dir=d===0?-L.outside.w:d===2?L.outside.w:d===1?1:-1;
        for(let h=u.h;h!==v.h;h+=dir){
          if(h!==u.h)yard+=dot(L.outside,h,d,49)+dot(L.outside,h,d,76);

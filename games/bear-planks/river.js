@@ -7,6 +7,19 @@ const River = (() => {
   const touches = (e,p) => e.a === p || e.b === p;
   const other = (e,p) => e.a + e.b - p;
 
+  // A detour always takes at least one more plank placement than its
+  // original crossing. Each triple is [story index, honey post, minimum lays].
+  const trails=[
+    [4,6,3],[5,24,3],[3,18,4],[19,7,9],
+    [32,12,5],[36,21,6],[38,15,8],[43,25,10],
+    [46,21,3],[47,12,4],[51,27,7],[58,23,5],
+    [62,15,4],[65,20,5],[66,7,6],[71,16,9],
+    [75,14,4],[80,26,9],[90,21,4],[96,27,16]
+  ];
+  function trail(levels,index) {
+    const [source,honey,par]=trails[index];
+    return {...levels[source],honey,par};
+  }
   function build(level) {
     const {posts, planks, float, pivot, weak} = level;
     const all = [], edges = {}, near = {};
@@ -45,7 +58,14 @@ const River = (() => {
   function actions(b,s) {
     if (s.p===b.goal) return [];
     const out=[], used=occupied(b,s), p=s.p;
-    const add=(kind,to,patch)=>out.push({kind,to,state:{...s,...patch}});
+    const add=(kind,to,patch)=>{
+      const state={...s,...patch};
+      if (b.level.honey!==undefined) {
+        if (state.p===b.goal&&!s.honey) return;
+        if (state.p===b.level.honey) state.honey=true;
+      }
+      out.push({kind,to,state});
+    };
     const ghost=b.float?.[1-s.raft];
     for (const e of b.near[p]) {
       const to=other(e,p);
@@ -67,7 +87,7 @@ const River = (() => {
     }
     return out;
   }
-  const key = s => [s.p,s.hand,s.raft,s.side,+s.broken,...s.wood].join('.');
+  const key = s => (s.honey?'h':'')+[s.p,s.hand,s.raft,s.side,+s.broken,...s.wood].join('.');
   const id = a => a.kind+a.to;
 
   // Dijkstra ordered by (placements, taps). Positive tap cost prevents cyclic hints.
@@ -117,7 +137,7 @@ const River = (() => {
     }
     return null;
   }
-  return {x,y,length,pair,touches,other,build,occupied,actions,key,id,solve};
+  return {trails,trail,x,y,length,pair,touches,other,build,occupied,actions,key,id,solve};
 })();
 if (typeof module!=='undefined') module.exports=River;
 

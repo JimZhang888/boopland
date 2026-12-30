@@ -3,16 +3,16 @@
   if (!window.BooplandProgress) return;
   const localProgress = window.BooplandProgress({
     merge(next, other, before, slots) {
-      for (const kind of ['solo','duo','end']) {
+      for (const kind of ['solo','duo','end','walksolo','walkduo','walkend']) {
         const group = next[kind], old = other[kind];
         if (!Array.isArray(old?.games)) continue;
-        if (next.mode !== kind && Number.isInteger(old.index) && group.games[old.index]) group.index = old.index;
-        slots(group.games, old.games, before[kind]?.games);
+        if ((next.relay?'walk':'')+next.mode !== kind && Number.isInteger(old.index) && group.games[old.index]) group.index = old.index;
+        slots(group.games, old.games, before?.[kind]?.games);
         group.games.forEach((g, i) => { if (g && old.games[i]?.done === true) g.done = true; });
       }
     }
   });
-  const {table, start, take, solver} = FruitTempo;
+  const {table, start, take, solver, available, mirror, columns} = FruitTempo;
   const tables = window.TempoTables;
   const fruits = ['apple','peach','pear','grapes','berry','melon'];
   const names = ['hare','fox'];
@@ -28,16 +28,20 @@
 
   // Store only choices. Replaying them on restore makes scores, turns and pockets
   // derive from exactly the same rule as a live pick, even after an interruption.
-  const data = {mode:'solo'};
+  const data = {mode:'solo',relay:false};
+  const slotKey=kind=>(data.relay?'walk':'')+kind;
+  const relaySlots=(kind,index,n)=>window.TempoRelay[kind+index]||'012345678'.slice(0,n);
   let storage, saved;
   try {
     storage = window.BooplandFeed?.storage ?? localProgress;
     saved = JSON.parse(storage.getItem(key));
   } catch { /* A private session can play in memory. */ }
   if (Object.keys(tables).includes(saved?.mode)) data.mode = saved.mode;
-  for (const [kind, boards] of Object.entries(tables)) {
-    const old = saved?.[kind];
-    const group = data[kind] = {index: Number.isInteger(old?.index) && boards[old.index] ? old.index : 0, games:[]};
+  data.relay=saved?.relay===true;
+  for(const relay of [false,true])for(const [kind,boards] of Object.entries(tables)){
+    const section=(relay?'walk':'')+kind;
+    const old = saved?.[section];
+    const group = data[section] = {index: Number.isInteger(old?.index) && boards[old.index] ? old.index : 0, games:[]};
     boards.forEach(([row], i) => {
       const g = old?.games?.[i];
       const count = row.split(' ').length;
@@ -45,7 +49,8 @@
         g.history.every((m,j,a) => Number.isInteger(m) && m>=0 && m<count && a.indexOf(m)===j) ? g.history : [];
       const valid = (order,len) => typeof order==='string' && order.length===len &&
         order.split('').sort().join('')==='012345678'.slice(0,len);
-      const mix = valid(g?.mix?.slots,count) && valid(g?.mix?.kinds,6) ? g.mix : null;
+      let mix = valid(g?.mix?.slots,count) && valid(g?.mix?.kinds,6) ? g.mix : null;
+      if(relay&&mix&&![0,1,2,3].some(axis=>mirror(relaySlots(kind,i,count),axis)===mix.slots))mix=null;
       group.games.push({history,mix,first:kind==='duo' && g?.first===1 ? 1 : 0,done:g?.done===true});
     });
   }
@@ -81,10 +86,12 @@
   function loadTable() {
     stop();
     mode = data.mode;
-    group = data[mode];
+    group = data[slotKey(mode)];
     game = group.games[group.index];
     board = table(tables[mode][group.index]);
+    board.relay=data.relay;
     if (game.mix) rearrange(game.mix);
+    else if(data.relay)rearrange({slots:relaySlots(mode,group.index,board.cards.length),kinds:'012345'});
     ai = solver(board);
     hint = null;
     restore();
@@ -93,11 +100,14 @@
   }
   function restore() {
     state = firstPlayer();
-    line = game.history.map(i => {
-      const before = state;
-      state = take(board,state,i);
-      return {i, before, after:state};
-    });
+    line=[];
+    for(const i of game.history){
+      if(!(available(board,state)&(1<<i)))break;
+      const before=state;
+      state=take(board,state,i);
+      line.push({i,before,after:state});
+    }
+    game.history.length=line.length;
   }
   function stop() {
     clearTimeout(timer);
@@ -148,6 +158,7 @@
     if (!prev && mode==='solo' && group.index===0) note = t('first');
     if (prev && state.time[0]===state.time[1]) note = t('equal');
     if (prev && state.bonus) note = t(names[prev.before.turn])+' · '+t('paired');
+    if(board.relay)note=t(available(board,state)===state.left?'freePick':'linked');
     if (state.left && !(state.left & (state.left-1))) note = t('last');
     if (hint) {
       const block = state.stock[1] & (1<<hint.card.fruit);
@@ -161,7 +172,7 @@
   function drawPlates() {
     const grid = $('#plates');
     const count = board.cards.length;
-    grid.style.setProperty('--cols',count===8?4:count===4?2:3);
+    grid.style.setProperty('--cols',columns(count));
     grid.style.setProperty('--rows',count===9?3:2);
     grid.dataset.count = count;
     if (grid.children.length!==count) {
@@ -175,12 +186,14 @@
     board.cards.forEach(({fruit,points,cost},i) => {
       const el = grid.children[i];
       const picked = line.find(m=>m.i===i);
-      const next = picked ? null : take(board,state,i);
+      const offPath=!picked&&!(available(board,state)&(1<<i));
+      const next = picked||offPath ? null : take(board,state,i);
       const extra = next?.bonus;
       const again = next && next.left && state.turn===next.turn;
       const name = fruits[fruit];
       el.className='plate'+(hint?.i===i?' hint':'')+(picked?' taken side'+picked.before.turn+(line.at(-1)===picked?' last':''):'');
-      el.disabled = !!picked || automated();
+      el.disabled = !!picked || automated() || offPath;
+      el.classList.toggle('off-path',offPath);
       let label = t('plate',{fruit:t(name),s:points,t:cost});
       let top='', detail='';
       if (picked) {
@@ -191,19 +204,20 @@
         if (extra) {top+='<em>+5</em>'; label+=' · '+t('paired');}
         if (again) {top+='<i>'+icon('again')+'</i>'; label+=' · '+t('keep');}
       }
-      el.setAttribute('aria-label',label);
+      el.setAttribute('aria-label',label+(offPath?' · '+t('linked'):''));
       el.innerHTML='<span class="dish">'+art(name,'fruit')+'</span><span class="price">'+detail+'</span>'+top;
     });
   }
   function render() {
     match.dataset.turn = state.left ? state.turn : winner();
     match.dataset.mode = mode;
+    match.classList.toggle('relay',board.relay);
     match.classList.toggle('busy',!!automated());
     for (const el of document.querySelectorAll('.modes button')) {
       el.setAttribute('aria-pressed',String(el.dataset.mode===mode));
     }
     const num=pad(group.index+1)+' / '+group.games.length;
-    $('#level span').textContent=num;
+    $('#level span').textContent=(board.relay?'↝ ':'')+num;
     $('#level').setAttribute('aria-label',t('levels')+' '+num);
     drawPlayer(0);
     drawPlayer(1);
@@ -245,7 +259,7 @@
     $('#p'+p+' .portrait').animate([{transform:'translateY(0)'},{transform:'translateY(-5px) rotate(-3deg)'},{transform:'translateY(0)'}],{delay:260,duration:240});
   }
   function move(i) {
-    if (modal || document.hidden || !(state.left & 1<<i)) return;
+    if (modal || document.hidden || !(available(board,state) & 1<<i)) return;
     hint=null;
     const before=state;
     state=take(board,state,i);
@@ -279,7 +293,7 @@
     if (miss) { hint=miss.choice; render(); }
   }
   function choose(kind,index,newDeal=false,shuffle=false) {
-    const target=data[kind];
+    const target=data[slotKey(kind)];
     const nextGame=target.games[index];
     if (newDeal && nextGame.history.length && !nextGame.done) newDeal=false;
     if (newDeal || (!nextGame.history.length && kind==='duo' && mode==='duo' && index!==group.index)) {
@@ -288,7 +302,7 @@
     const count=tables[kind][index][0].split(' ').length;
     if (newDeal || nextGame.history.length===count) nextGame.history=[];
     if (!nextGame.history.length) {
-      nextGame.mix=shuffle?{slots:permutation(count),kinds:permutation(fruits.length)}:null;
+      nextGame.mix=shuffle?{slots:data.relay?mirror(relaySlots(kind,index,count),1+Math.floor(Math.random()*3)):permutation(count),kinds:permutation(fruits.length)}:null;
     }
     target.index=index;
     data.mode=kind;
@@ -328,9 +342,11 @@
         return '<button data-index="'+i+'" class="'+(group.index===i?'selected ':'')+(g.done?'done':'')+'" aria-label="'+
           (i+1)+(g.done?' '+t('done'):'')+'">'+pad(i+1)+checked+'</button>';
       }).join('')+'</div>';
-      actions=button('mix','mix',true);
+      info+='<p>'+t('relayInfo')+'</p>';
+      actions=button('relay',data.relay?'classic':'relay')+button('mix','mix',true);
     } else if (type==='help') {
       const rows=[[icon('star'),'ex1'],[art('watch'),'ex2'],[icon('again'),'ex3'],[art('apple')+art('apple'),'ex4']];
+      rows.push([icon('grid'),'relayInfo']);
       if (mode!=='solo') rows.push([icon(mode==='duo'?'swap':'grid'),mode==='duo'?'ex5':'ex6']);
       info=rows.map(([symbol,key])=>'<div class="rule"><b>'+symbol+'</b><p>'+t(key)+'</p></div>').join('');
       actions=button('close','resume',true);
@@ -391,7 +407,7 @@
       return;
     }
     if (el.dataset.mode) {
-      if (el.dataset.mode!==mode) choose(el.dataset.mode,data[el.dataset.mode].index);
+      if (el.dataset.mode!==mode) choose(el.dataset.mode,data[slotKey(el.dataset.mode)].index);
       else show('levels');
       return;
     }
@@ -410,6 +426,7 @@
     }
     if (modal) close();
     switch(action) {
+      case 'relay': data.relay=!data.relay;loadTable();schedule();break;
       case 'retry': game.history=[]; loadTable(); break;
       case 'undo': rewind(); break;
       case 'replay': rewind(true); break;

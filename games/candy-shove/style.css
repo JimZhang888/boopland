@@ -119,6 +119,10 @@ button:not(:disabled):active,a:active{transform:scale(.96)}
  nav{padding:0 2%}
  #game{grid-template-rows:auto minmax(0,1fr) auto auto;gap:1vh}
 }
+@media(max-width:440px){
+ :lang(id) h1{font-size:clamp(16px,5vw,20px);left:44%}
+ :lang(id) h1 .wrap{display:none}
+}
 @media(max-width:395px){
  main{padding-left:max(7px,env(safe-area-inset-left));padding-right:max(7px,env(safe-area-inset-right))}
  h1{font-size:18px;left:45%}

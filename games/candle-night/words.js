@@ -1,5 +1,7 @@
 BooplandI18n.register('candle-night', {
   "zh-CN": {
+    "wind": "风口",
+    "windRule": "每次踏上蓝色风口烧掉两截，借风变矮再过门。",
     "title": "小蜡烛走夜路",
     "chapters": "初火|矮檐|蜡铺|岔巷|长明",
     "help": "玩法与暂停",
@@ -72,6 +74,8 @@ BooplandI18n.register('candle-night', {
     "rescueHelp": "走不通时，提示变成回退。按一下退回最近有解的位置，不影响星章。"
   },
   "en": {
+    "wind": "Gusts",
+    "windRule": "Each blue gust burns two segments. Shrink to fit under gates.",
     "title": "Candlelit Walk",
     "chapters": "First spark|Low eaves|Wax shop|Forks|Everglow",
     "help": "How to play · Pause",
@@ -144,6 +148,8 @@ BooplandI18n.register('candle-night', {
     "rescueHelp": "At a dead end, Hint becomes Back. Return to the last solvable tile without losing your star chance."
   },
   "ja": {
+    "wind": "風の道",
+    "windRule": "青い風のマスは毎回2段減るよ。低くなって門をくぐろう。",
     "title": "小さなろうそくの夜道",
     "chapters": "最初の火|低い軒|ろうの店|分かれ道|消えない灯",
     "help": "遊び方・一時停止",
@@ -216,6 +222,8 @@ BooplandI18n.register('candle-night', {
     "rescueHelp": "行き止まりではヒントが戻るボタンに変わるよ。解ける所まで戻っても星を狙えるよ。"
   },
   "ko": {
+    "wind": "바람길",
+    "windRule": "파란 바람 칸은 매번 두 칸 줄어요. 낮아져서 문을 통과해요.",
     "title": "꼬마 양초의 밤길",
     "chapters": "첫 불꽃|낮은 처마|밀랍 가게|갈림길|영원한 빛",
     "help": "게임 방법 · 일시 정지",
@@ -288,6 +296,8 @@ BooplandI18n.register('candle-night', {
     "rescueHelp": "막히면 힌트가 복귀로 바뀌어요. 풀 수 있던 지점까지 돌아가도 별을 받을 수 있어요."
   },
   "fr": {
+    "wind": "Vent",
+    "windRule": "Chaque case bleue brûle deux crans. Profite du vent pour passer sous les portes.",
     "title": "Bougie de nuit",
     "chapters": "Étincelle|Porches|Cirerie|Détours|Lueur éternelle",
     "help": "Règles · Pause",
@@ -360,6 +370,8 @@ BooplandI18n.register('candle-night', {
     "rescueHelp": "En impasse, Indice devient Reculer. Revenez au dernier point viable sans perdre votre chance d’étoile."
   },
   "de": {
+    "wind": "Wind",
+    "windRule": "Blaue Felder kosten je zwei Stufen. So passt du unter Tore.",
     "title": "Kleine Nachtkerze",
     "chapters": "Funke|Torbögen|Wachsladen|Abzweige|Dauerlicht",
     "help": "Regeln · Pause",
@@ -432,6 +444,8 @@ BooplandI18n.register('candle-night', {
     "rescueHelp": "In einer Sackgasse wird Tipp zu Zurück. So findest du zum letzten lösbaren Stand und kannst noch den Stern holen."
   },
   "es": {
+    "wind": "Viento",
+    "windRule": "Cada ráfaga azul quema dos tramos. Úsala para pasar bajo las puertas.",
     "title": "Velita nocturna",
     "chapters": "Chispa|Arcos bajos|Cerería|Desvíos|Luz eterna",
     "help": "Reglas · Pausa",
@@ -504,6 +518,8 @@ BooplandI18n.register('candle-night', {
     "rescueHelp": "Si no hay salida, Pista cambia a Volver. Regresa al último punto con solución sin perder la opción de estrella."
   },
   "pt-BR": {
+    "wind": "Vento",
+    "windRule": "Cada rajada azul queima dois níveis. Use o vento para passar sob os portões.",
     "title": "Velinha da noite",
     "chapters": "Faísca|Arcos baixos|Ceraria|Desvios|Luz eterna",
     "help": "Regras · Pausa",
@@ -576,6 +592,8 @@ BooplandI18n.register('candle-night', {
     "rescueHelp": "Sem saída, Dica vira Voltar. Retorne ao último ponto com solução sem perder a chance de estrela."
   },
   "vi": {
+    "wind": "Gió",
+    "windRule": "Mỗi lần bước vào ô gió xanh mất hai nấc. Nhờ gió để thấp vừa qua cửa.",
     "title": "Nến nhỏ đi đêm",
     "chapters": "Lửa đầu|Mái thấp|Tiệm sáp|Ngã rẽ|Ánh sáng mãi",
     "help": "Cách chơi · Tạm dừng",
@@ -648,6 +666,8 @@ BooplandI18n.register('candle-night', {
     "rescueHelp": "Khi vào đường cụt, Gợi ý đổi thành Lùi. Chạm để về vị trí gần nhất còn lời giải mà vẫn có thể nhận sao."
   },
   "tr": {
+    "wind": "Rüzgâr",
+    "windRule": "Mavi rüzgâra her adımda iki birim yanar. Kısalıp kapıdan geç.",
     "title": "Gece mumu",
     "chapters": "İlk kıvılcım|Alçak saçaklar|Mum dükkânı|Yol ayrımı|Sonsuz ışık",
     "help": "Nasıl oynanır · Duraklat",
@@ -720,6 +740,8 @@ BooplandI18n.register('candle-night', {
     "rescueHelp": "Çıkmazda İpucu geri alma düğmesine dönüşür. Tek dokunuşla çözümü olan son konuma dönersin. Yıldız hakkın korunur."
   },
   "id": {
+    "wind": "Angin",
+    "windRule": "Setiap kali menginjak angin biru, dua ruas terbakar. Gunakan agar muat lewat gerbang.",
     "title": "Lilin di Malam Hari",
     "chapters": "Nyala awal|Atap rendah|Toko lilin|Simpang jalan|Cahaya abadi",
     "help": "Cara bermain · Jeda",
@@ -792,6 +814,8 @@ BooplandI18n.register('candle-night', {
     "rescueHelp": "Di jalan buntu, Tips berubah menjadi Mundur. Ketuk sekali untuk kembali ke posisi terakhir yang masih bisa diselesaikan. Kamu tetap bisa meraih bintang."
   },
   "zh-TW": {
+    "wind": "風口",
+    "windRule": "每次踏上藍色風口燒掉兩截，借風變矮再過門。",
     "title": "小蠟燭走夜路",
     "chapters": "初火|矮簷|蠟鋪|岔巷|長明",
     "help": "玩法與暫停",
@@ -864,6 +888,8 @@ BooplandI18n.register('candle-night', {
     "rescueHelp": "走不通時，提示變成回退。按一下退回最近有解的位置，不影響星章。"
   },
   "ru": {
+    "wind": "Ветер",
+    "windRule": "На синей клетке сгорают две секции. Стань ниже и пройди под воротами.",
     "title": "Свечка в ночи",
     "chapters": "Искра|Низкие своды|Свечная лавка|Развилки|Вечный свет",
     "help": "Как играть · Пауза",
@@ -936,6 +962,8 @@ BooplandI18n.register('candle-night', {
     "rescueHelp": "В тупике вместо совета появится кнопка возврата. Она вернёт в ближайшую позицию с решением. Звезду всё ещё можно получить."
   },
   "it": {
+    "wind": "Vento",
+    "windRule": "Ogni folata blu brucia due segmenti. Sfrutta il vento per passare sotto le porte.",
     "title": "Candela nella notte",
     "chapters": "Prima scintilla|Tetti bassi|Bottega della cera|Bivi|Luce eterna",
     "help": "Come si gioca · Pausa",

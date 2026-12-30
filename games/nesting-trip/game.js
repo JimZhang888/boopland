@@ -1281,11 +1281,21 @@ function solve(L, state, limit = 22000) {
   return null;
 }
 
+// Independent workshop recipes preserve the classic and delivery shelves.
+// [template, second pad, shortest route] use zero-based cells and template indices.
+const twinLevels = [
+  [0, 0, 18], [7, 1, 18], [2, 10, 20], [41, 5, 20],
+  [3, 10, 22], [17, 15, 24], [12, 1, 26], [27, 15, 30],
+  [49, 0, 21], [55, 1, 22], [48, 10, 24], [50, 10, 27],
+  [80, 11, 29], [82, 5, 29], [75, 10, 32], [67, 0, 34],
+].map(([template, pad2, par]) => ({ ...[...levels, ...extraLevels][template], pad2, par }));
+
 // Inner doll always moves. A stored shell acts as a weight, even when empty.
 const boot = l => ({ p: l.start, b: -1, m: -1, key: false, post: l.letter !== undefined ? 0 : 2 });
 const size = s => (s.b < 0 ? 3 : s.m < 0 ? 2 : 1);
-const openGate = (l, s) => s.key || s.b === l.pad || s.m === l.pad;
-const done = (l, s) => s.p === l.home && s.b < 0 && s.post === 2;
+const holds = (s, p) => s.b === p || s.m === p;
+const openGate = (l, s) => s.key || (holds(s, l.pad) && (l.pad2 === undefined || holds(s, l.pad2)));
+const done = (l, s) => s.p === l.home && s.b < 0 && s.post === 2 && (l.pad2 === undefined || s.key);
 const stamp = s => ((((s.b + 1) * 32 + s.m + 1) * 32 + s.p) * 2 + Number(s.key)) * 3 + s.post;
 function options(l, s) {
   let a = {},
@@ -1630,11 +1640,14 @@ function paint(l, s) {
           label(22, -21, 2, 17, K) +
           (s.post === 2 ? label(0, 9, '✓', 26, M) : '');
       if (l.home === p) r = flag(-14, 21, 0.89);
-      if (l.pad === p)
-        r =
-          rect(-31, -22, 62, 44, openGate(l, s) ? '#adc994' : '#f0a268', 8) +
+      if (l.pad === p || l.pad2 === p) {
+        const lit = s.key || holds(s, p);
+        r = rect(-31, -22, 62, 44, lit ? '#adc994' : '#f0a268', 8) +
           rect(-26, -17, 52, 34, N, 5, I) +
-          label(0, 0, openGate(l, s) ? '✓' : '↓', 28, K);
+          label(0, 0, lit ? '✓' : '↓', 28, K);
+        if (l.pad2 !== undefined)
+          r += group(22, -20, dot(0, 0, 12, lit ? M : A, I) + label(0, 0, lit ? '✓' : 'Ⅱ', 16, I));
+      }
       if (l.wedge === p)
         r =
           path('M-23 13L17 -18 22 13Z', wash('cheddar')) +
@@ -1711,6 +1724,7 @@ function controls() {
   return [cmd('peel'), cmd('join', null, true)];
 }
 function message(l, s) {
+  if (l.pad2 !== undefined && !s.key) return openGate(l, s) ? 'lock' : 'twinRule';
   if (s.post === 0) return 'parcel';
   if (s.post === 1) return 'post';
   return s.key
@@ -1760,6 +1774,7 @@ const hasVariant = l => l.letter !== undefined,
     'water',
     'gate',
     'pad',
+    'pad2',
     'letter',
     'mailbox',
     'wedge',
@@ -1823,10 +1838,10 @@ function workshopImage(l) {
   }
 }
 function applyRecipe(code) {
-  const re = new RegExp('^' + catalogId + '-([AC])([0-9A-Z]{2})-([0-9A-Z]{0,128})$');
+  const re = new RegExp('^' + catalogId + '-([ACD])([0-9A-Z]{2})-([0-9A-Z]{0,128})$');
   const match = re.exec(code);
   if (!match || match[3].length % 2) return null;
-  const source = match[1] === 'A' ? extraLevels : levels;
+  const source = { A: extraLevels, C: levels, D: twinLevels }[match[1]];
   const l = source[parseInt(match[2], 36) - 1];
   if (!l) return null;
   const board = JSON.parse(JSON.stringify(l));
@@ -1839,26 +1854,34 @@ function applyRecipe(code) {
 }
 function newRecipe(set = mode, number = index) {
   if (set === 2) return library[number].code;
-  return catalogId + '-' + (set ? 'A' : 'C') + tileCode(number + 1).padStart(2, '0') + '-';
+  return catalogId + '-' + (set === 3 ? 'D' : set ? 'A' : 'C') + tileCode(number + 1).padStart(2, '0') + '-';
 }
 let tab = 0, workshop;
+function playRecipe({ code, par }) {
+  let v = library.findIndex(entry => entry.code === code);
+  if (v === -1) {
+    v = library.length;
+    library.push({ code, par });
+    shelves[2].levels.push({ ...applyRecipe(code), par });
+  }
+  enter(2, v);
+}
+function twinIndex() {
+  if (mode !== 2 || L.pad2 === undefined) return -1;
+  return twinLevels.findIndex((_, i) => newRecipe(3, i) === library[index].code);
+}
+function playTwin(i) {
+  playRecipe({ code: newRecipe(3, i), par: twinLevels[i].par });
+}
 function beginStudio() {
   workshop = window.BooplandPuzzleWorkshop({
     initial: newRecipe(),
-    templates: [levels, extraLevels].map((list, set) => list.map((_, i) => newRecipe(set, i))),
+    templates: [levels, extraLevels, twinLevels].map((list, set) => list.map((_, i) => newRecipe(set === 2 ? 3 : set, i))),
     t: (key, values) => BooplandI18n.t(scope + '.' + key, values),
     applyRecipe, editorArt, tileCode, isPair,
     solvePath: l => solve(l, boot(l), 70000),
     describe: typeof editorResult === 'function' ? editorResult : null,
-    play({ code, par }) {
-      let v = library.findIndex(entry => entry.code === code);
-      if (v === -1) {
-        v = library.length;
-        library.push({ code, par });
-        shelves[2].levels.push({ ...applyRecipe(code), par });
-      }
-      enter(2, v);
-    },
+    play: playRecipe,
   });
   show('studio');
 }
@@ -1880,6 +1903,15 @@ function drawShelf(detail) {
       : tab === 2
         ? `<p class="tipLine">${t('share')}</p>`
         : '';
+  const currentTwin = twinIndex();
+  const twinPages = twinLevels.map((l, i) => {
+    const slot = library.findIndex(entry => entry.code === newRecipe(3, i));
+    const saved = shelves[2].drafts[slot], best = shelves[2].records[slot];
+    const badge = saved ? '↻ ' + saved.moves.length : best ? rating(best.stars) : l.letter !== undefined ? '✉' : 'Ⅱ';
+    return `<button data-twin="${i}" aria-current="${currentTwin === i}">${i + 1}<small>${badge}</small></button>`;
+  }).join('');
+  const twins = `<details id="twins" ${currentTwin >= 0 && tab === 2 ? 'open' : ''}><summary>Ⅱ · ${t('twin')} · ${twinLevels.length}</summary>
+    <p class="tipLine">${t('twinRule')} ✉ ${t('challenge')}</p><div class="pages">${twinPages}</div></details>`;
   const pages = all
     .map(
       (l, i) =>
@@ -1887,7 +1919,7 @@ function drawShelf(detail) {
     )
     .join('');
   const tally = `<div class="tally">✓ <b>${count} / ${all.length}</b><i>★</i> <b>${total} / ${all.length * 3}</b></div>`;
-  detail.innerHTML = `<div id="tabs">${tabs}</div>${info}${tab === 2 ? `<button class="primary" id="create">✎ ${t('edit')}</button>` : ''}${all.length ? tally : ''}<div class="pages">${pages}</div>`;
+  detail.innerHTML = `<div id="tabs">${tabs}</div>${twins}${info}${tab === 2 ? `<button class="primary" id="create">✎ ${t('edit')}</button>` : ''}${all.length ? tally : ''}<div class="pages">${pages}</div>`;
 }
 function enter(which, i, resume = 'map') {
   mode = which;
@@ -2051,8 +2083,8 @@ function warn(k) {
 }
 function draw(k) {
   valid = done(L, S) ? {} : options(L, S);
-  el('page').textContent = (mode === 1 ? '◆ ' : mode === 2 ? '✎ ' : '') + (index + 1) + ' / ' + pack.length;
-  el('packs').textContent = t(mode === 2 ? 'studio' : mode ? 'chapter' : 'advanced');
+  el('page').textContent = twinIndex() >= 0 ? 'Ⅱ ' + (twinIndex() + 1) + ' / ' + twinLevels.length : (mode === 1 ? '◆ ' : mode === 2 ? '✎ ' : '') + (index + 1) + ' / ' + pack.length;
+  el('packs').textContent = t(L.pad2 !== undefined ? 'twin' : mode === 2 ? 'studio' : mode ? 'chapter' : 'advanced');
   el('packs').classList.toggle('active', mode !== 0);
   el('moves').textContent = moves.length;
   el('par').textContent = L.par;
@@ -2126,7 +2158,7 @@ function draw(k) {
       : cue
         ? t('show') + ' · ' + t(cue)
         : t(
-            mode && hasVariant(L) && moves.length === 0 && catalogId !== 424 && catalogId !== 423
+            L.pad2 === undefined && mode && hasVariant(L) && moves.length === 0 && catalogId !== 424 && catalogId !== 423
               ? 'challenge'
               : message(L, S),
           );
@@ -2135,7 +2167,7 @@ function draw(k) {
   el('undo').className = cue === 'undo' ? 'cue' : '';
   el('hint').disabled = finished;
   el('actions').innerHTML = finished
-    ? `<button id="continue" class="lead">${index + 1 < pack.length ? t('next') : t('map')} →</button>`
+    ? `<button id="continue" class="lead">${hasNext() ? t('next') : t('map')} →</button>`
     : controls(L, S)
         .map(
           ({ a, icon, lead, caption }) =>
@@ -2174,6 +2206,7 @@ function show(kind) {
     drawShelf(detail);
   } else if (kind === 'studio') {
     workshop.mount(detail);
+    el('template').querySelector('optgroup:last-child').label = t('twin');
   } else if (kind === 'record') {
     detail.innerHTML = `<svg id="mini" aria-hidden="true" viewBox="0 0 420 380" stroke-linecap="round" stroke-linejoin="round"></svg>
   <div class="tally"><button id="previous" aria-label="${t('previous')}">←</button><input type="range" id="playhead" min="0" max="${records[index].route.length}" value="${frame}" aria-label="${t('position')}"><button id="forward" aria-label="${t('forward')}">→</button></div><b id="moveLabel"></b>`;
@@ -2184,6 +2217,7 @@ function show(kind) {
     drawFrame();
   } else if (kind === 'help') {
     detail.innerHTML =
+      (L.pad2 !== undefined ? `<p class="tipLine">${t('twinRule')}</p>` : '') +
       (mode && hasVariant(L)
         ? `<h3>${t('chapter')}</h3><p class="tipLine">${t(L.echo?.length === 2 ? 'echo2' : 'challenge')} ${t('extra')}</p>`
         : '') +
@@ -2195,7 +2229,7 @@ function show(kind) {
         .join('') +
       `<p class="muted">${t('rule')}</p>`;
   } else {
-    detail.innerHTML = `<div class="reward">${rating(stars())}</div><div class="tally">${t('moves')} <b>${moves.length}</b> <i>★</i> ${L.par} · ${t('best')} <b>${records[index]?.best || moves.length}</b></div><div class="muted">${t('rule')}</div><button id="review" ${records[index]?.route ? '' : 'disabled'}>▷ ${t('record')}</button><div class="tools"><button id="replay">${t('again')}</button><button id="advance" class="primary">${index + 1 < pack.length ? t('next') : t('map')} →</button></div>`;
+    detail.innerHTML = `<div class="reward">${rating(stars())}</div><div class="tally">${t('moves')} <b>${moves.length}</b> <i>★</i> ${L.par} · ${t('best')} <b>${records[index]?.best || moves.length}</b></div><div class="muted">${t('rule')}</div><button id="review" ${records[index]?.route ? '' : 'disabled'}>▷ ${t('record')}</button><div class="tools"><button id="replay">${t('again')}</button><button id="advance" class="primary">${hasNext() ? t('next') : t('map')} →</button></div>`;
   }
   if (note) detail.insertAdjacentHTML('beforeend', `<p class="muted">${note}</p>`);
   if (!dialog.open) dialog.showModal();
@@ -2203,8 +2237,15 @@ function show(kind) {
   if (kind === 'map' && tab === mode && index > 11)
     detail.querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest' });
 }
+function hasNext() {
+  const i = twinIndex();
+  return i >= 0 ? i + 1 < twinLevels.length : index + 1 < pack.length;
+}
 function next() {
-  index + 1 < pack.length ? go(index + 1, 'map') : openShelf();
+  if (!hasNext()) return openShelf();
+  const i = twinIndex();
+  if (i >= 0) playTwin(i + 1);
+  else go(index + 1, 'map');
 }
 el('close').onclick = () => dialog.close();
 el('help').onclick = () => show('help');
@@ -2222,6 +2263,11 @@ el('detail').onclick = e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.tab !== undefined) openShelf(Number(b.dataset.tab));
+  else if (b.dataset.twin !== undefined) {
+    const i = Number(b.dataset.twin);
+    if (twinIndex() === i) dialog.close();
+    else if (twinLevels[i]) playTwin(i);
+  }
   else if (b.id === 'create') beginStudio();
   else if (b.id === 'advance') next();
   else if (b.id === 'review') {

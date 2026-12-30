@@ -1,5 +1,7 @@
 BooplandI18n.register('trip', {
   "zh-CN": {
+    "weave": "四张轮换",
+    "weaveRule": "依次翻出 A B A B 两对图。失误时选方向让四张图沿翻牌顺序轮换一格，再盖回去。独立练习，不计星。",
     "journey": "旅程",
     "daily": "每日",
     "shelf": "收藏",
@@ -59,6 +61,8 @@ BooplandI18n.register('trip', {
     "expose": "预览"
   },
   "en": {
+    "weave": "Four in rotation",
+    "weaveRule": "Reveal two pairs in A B A B order. On a miss, choose which way to shift the four photos one place in reveal order before hiding them. Separate practice, no stars.",
     "journey": "Journey",
     "daily": "Daily",
     "shelf": "Album",
@@ -118,6 +122,8 @@ BooplandI18n.register('trip', {
     "expose": "Preview"
   },
   "ja": {
+    "weave": "4枚の入れ替え",
+    "weaveRule": "A B A B の順に2組をめくろう。外れたら、めくった順に4枚を1つずらす方向を選んで伏せる。星のない別練習。",
     "journey": "旅路",
     "daily": "今日",
     "shelf": "図鑑",
@@ -177,6 +183,8 @@ BooplandI18n.register('trip', {
     "expose": "確認"
   },
   "ko": {
+    "weave": "네 장 회전",
+    "weaveRule": "A B A B 순서로 두 쌍을 뒤집어요. 실패하면 뒤집은 순서대로 네 장을 한 칸씩 옮길 방향을 고르고 다시 덮어요. 별 없는 별도 연습이에요.",
     "journey": "여정",
     "daily": "오늘",
     "shelf": "수집",
@@ -236,6 +244,8 @@ BooplandI18n.register('trip', {
     "expose": "미리 보기"
   },
   "fr": {
+    "weave": "Quatre en rotation",
+    "weaveRule": "Révélez deux paires dans l’ordre A B A B. En cas d’erreur, décalez les quatre photos d’un cran dans le sens choisi, selon l’ordre de tirage, puis cachez-les. Exercice sans étoile.",
     "journey": "Voyage",
     "daily": "Du jour",
     "shelf": "Album",
@@ -295,6 +305,8 @@ BooplandI18n.register('trip', {
     "expose": "Aperçu"
   },
   "de": {
+    "weave": "Vier im Wechsel",
+    "weaveRule": "Decke zwei Paare als A B A B auf. Bei einem Fehler verschiebst du die vier Fotos vor dem Umdrehen um einen Platz in Aufdeckreihenfolge. Wähle die Richtung. Übung ohne Sterne.",
     "journey": "Reise",
     "daily": "Heute",
     "shelf": "Album",
@@ -354,6 +366,8 @@ BooplandI18n.register('trip', {
     "expose": "Vorschau"
   },
   "es": {
+    "weave": "Cuatro en rotación",
+    "weaveRule": "Destapa dos parejas en orden A B A B. Si fallas, elige el sentido para mover las cuatro fotos un puesto según el orden de apertura antes de taparlas. Práctica sin estrellas.",
     "journey": "Viaje",
     "daily": "Diario",
     "shelf": "Álbum",
@@ -413,6 +427,8 @@ BooplandI18n.register('trip', {
     "expose": "Vista previa"
   },
   "pt-BR": {
+    "weave": "Rodízio de quatro",
+    "weaveRule": "Revele dois pares na ordem A B A B. Se errar, escolha o sentido e mova as quatro fotos uma posição na ordem em que foram viradas antes de cobri-las. Treino sem estrelas.",
     "journey": "Viagem",
     "daily": "Diário",
     "shelf": "Álbum",
@@ -472,6 +488,8 @@ BooplandI18n.register('trip', {
     "expose": "Prévia"
   },
   "vi": {
+    "weave": "Đảo bốn ảnh",
+    "weaveRule": "Lật hai cặp theo thứ tự A B A B. Nếu sai, chọn hướng dịch bốn ảnh một vị trí theo thứ tự lật rồi úp lại. Luyện tập riêng, không tính sao.",
     "journey": "Hành trình",
     "daily": "Hằng ngày",
     "shelf": "Bộ sưu tập",
@@ -531,6 +549,8 @@ BooplandI18n.register('trip', {
     "expose": "Xem trước"
   },
   "tr": {
+    "weave": "Dörtlü dönüş",
+    "weaveRule": "İki çifti A B A B sırasıyla aç. Yanılırsan dört resmi kapatmadan önce açılış sırasına göre bir adım kaydıracağın yönü seç. Yıldızsız alıştırma.",
     "journey": "Yolculuk",
     "daily": "Günlük",
     "shelf": "Albüm",
@@ -590,6 +610,8 @@ BooplandI18n.register('trip', {
     "expose": "Ön izleme"
   },
   "id": {
+    "weave": "Rotasi empat foto",
+    "weaveRule": "Buka dua pasang dengan urutan A B A B. Jika salah, pilih arah geser empat foto satu posisi menurut urutan pembukaan sebelum ditutup. Latihan tanpa bintang.",
     "journey": "Rute",
     "daily": "Harian",
     "shelf": "Album",
@@ -649,6 +671,8 @@ BooplandI18n.register('trip', {
     "expose": "Pratinjau"
   },
   "zh-TW": {
+    "weave": "四張輪換",
+    "weaveRule": "依序翻出 A B A B 兩對圖。失誤時選方向讓四張圖沿翻牌順序輪換一格，再蓋回去。獨立練習，不計星。",
     "journey": "旅程",
     "daily": "每日",
     "shelf": "收藏",
@@ -708,6 +732,8 @@ BooplandI18n.register('trip', {
     "expose": "預覽"
   },
   "ru": {
+    "weave": "Четыре по кругу",
+    "weaveRule": "Открой две пары в порядке А Б А Б. При ошибке сдвинь четыре фото на шаг по порядку открытия до закрытия. Направление выбираешь ты. Тренировка без звёзд.",
     "journey": "Путь",
     "daily": "На сегодня",
     "shelf": "Альбом",
@@ -767,6 +793,8 @@ BooplandI18n.register('trip', {
     "expose": "Просмотр"
   },
   "it": {
+    "weave": "Quattro a rotazione",
+    "weaveRule": "Scopri due coppie in ordine A B A B. Se sbagli, scegli in che direzione spostare le quattro foto di un posto, seguendo l’ordine di scoperta, prima di coprirle. Esercizio senza stelle.",
     "journey": "Viaggio",
     "daily": "Giornaliera",
     "shelf": "Album",

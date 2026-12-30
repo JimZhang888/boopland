@@ -6,6 +6,54 @@
     count = 20,
     story = serial === 442 || serial === 466;
   const text = {
+    shape: [
+      "修花",
+      "Shape",
+      "整形",
+      "다듬기",
+      "Ajuster",
+      "Formen",
+      "Moldear",
+      "Moldar",
+      "Nắn",
+      "Şekil",
+      "Bentuk",
+      "修花",
+      "Форма",
+      "Forma",
+    ],
+    shapeHelp: [
+      "点修花（E），拖动已有奶油调整局部弧度。← → 选点，↑ ↓ 推拉，再点修花继续挤。",
+      "Shape (E) lets you drag icing in or out locally. Use ← → to pick a spot and ↑ ↓ to bend. Tap again to pipe.",
+      "整形（E）でクリームを引いて曲線を調整。← →で点を選び↑ ↓で動かし、再度押して絞ります。",
+      "다듬기(E)를 눌러 크림을 밀고 당겨요. ← →로 위치, ↑ ↓로 곡선을 조절하고 다시 눌러 짜세요.",
+      "Ajuster (E) permet de tirer la crème. Choisissez un point avec ← → et modelez avec ↑ ↓. Retouchez pour pocher.",
+      "Mit Formen (E) ziehst du die Creme in Form. ← → wählt den Punkt, ↑ ↓ biegt die Kurve. Erneut tippen zum Spritzen.",
+      "Moldear (E) permite arrastrar la crema. Elige el punto con ← → y ajusta con ↑ ↓. Pulsa otra vez para decorar.",
+      "Moldar (E) permite arrastar o creme. Escolha o ponto com ← → e ajuste com ↑ ↓. Toque de novo para confeitar.",
+      "Nắn (E) để kéo chỉnh đường kem. Dùng ← → chọn điểm, ↑ ↓ uốn cong. Nhấn lại để bóp kem.",
+      "Şekil (E) ile kremayı çekip düzelt. ← → ile nokta seç, ↑ ↓ ile bük. Sıkmak için tekrar dokun.",
+      "Bentuk (E) untuk menarik krim. Pilih titik dengan ← → dan atur lengkungnya dengan ↑ ↓. Ketuk lagi untuk menghias.",
+      "點修花（E），拖動已有奶油調整局部弧度。← → 選點，↑ ↓ 推拉，再點修花繼續擠。",
+      "«Форма» (E) позволяет тянуть крем. ← → выбирают точку, ↑ ↓ меняют изгиб. Нажмите снова для отсадки.",
+      "Con Forma (E) trascina la crema. Scegli un punto con ← → e curva con ↑ ↓. Tocca ancora per decorare.",
+    ],
+    shapeNow: [
+      "拖动奶油拉出花瓣，再点修花退出。",
+      "Drag the icing. Tap Shape again to exit.",
+      "クリームを引いて整形。再度押すと終了。",
+      "크림을 당기세요. 다시 누르면 끝나요.",
+      "Tirez la crème. Retouchez Ajuster pour sortir.",
+      "Ziehe die Creme. Erneut Formen zum Beenden.",
+      "Arrastra la crema. Toca Moldear para salir.",
+      "Arraste o creme. Toque Moldar para sair.",
+      "Kéo kem. Nhấn Nắn lần nữa để thoát.",
+      "Kremayı çek. Çıkmak için tekrar Şekil.",
+      "Tarik krim. Ketuk Bentuk lagi untuk keluar.",
+      "拖動奶油拉出花瓣，再點修花退出。",
+      "Тяните крем. «Форма» ещё раз — выход.",
+      "Trascina la crema. Tocca Forma per uscire.",
+    ],
     title: [
       '奶油转一圈',
       'Icing in Bloom',
@@ -983,7 +1031,7 @@
     }
     panel(t('help'), help);
     sheet.append(element('p', t('desc')), element('p', t('guide')));
-    if (text.extra) sheet.append(element('p', t('extra')));
+    if (text.extra) sheet.append(element('p', t('extra')), element('p', t('shapeHelp')));
     if (text.rules) sheet.append(element('h2', t('branch')), element('p', t('rules')));
     sheet.append(element('p', t('keys'), 'keys'), button(t('resume'), close, 'prime'));
   }
@@ -1323,6 +1371,30 @@
         paintOnly ? 0 : -S.phase,
       );
     }
+    // A soft radial brush deforms the player's actual bead samples, including across a closed seam.
+    function bend(index, bead, original, amount) {
+      const wrap = original.length === 221 && abs(original[0][1] - original.at(-1)[1]) <= 9;
+      S.lines[index].dots = original.map(([a, r], i) => {
+        let gap = abs(i - bead);
+        if (wrap) gap = min(gap, 220 - gap);
+        const weight = gap >= 18 ? 0 : 0.5 + 0.5 * cos(pi * gap / 18);
+        return weight && Math.abs(amount) >= 0.5 ? [a, clamp(round(r + amount * weight), 24, 154)] : [a, r];
+      });
+      U.metrics = grade();
+    }
+    function grip(x, y) {
+      let near = 26;
+      S.lines.forEach(({ dots }, index) => dots.forEach(([a, r], bead) => {
+        const [dx, dy] = xy(a - S.phase, r);
+        const d = dist(x, y, center[0] + dx, center[1] + dy);
+        if (d > near) return;
+        near = d;
+        U.index = index;
+        U.bead = bead;
+        U.pull = { dots, radius: dist(x, y, ...center) };
+      }));
+      if (U.pull) remember();
+    }
     function draw() {
       if (U.movie != null && !paintOnly) return demonstrator();
       cake();
@@ -1350,8 +1422,16 @@
       if (paintOnly) return;
       const rr = U.hold ? S.lines.at(-1).dots.at(-1)[1] : (tail()?.r ?? U.radius ?? 114);
       const color = colors[S.color];
-      if (!free) circle(x + radial(a, pass), y, 15, '#fffde1a8', green, 3.2);
-      if (!U.replay)
+      if (U.shape) {
+        const [a, r] = S.lines[U.index].dots[U.bead];
+        const [dx, dy] = xy(a - S.phase, r);
+        at(x + dx, y + dy, () => {
+          circle(0, 0, 12, '#fff4c866', green, 3);
+          line('M-15 -5l-6 5 6 5M15 -5l6 5 -6 5', green, 3);
+        }, a - S.phase);
+      }
+      if (!free && !U.shape) circle(x + radial(a, pass), y, 15, '#fffde1a8', green, 3.2);
+      if (!U.replay && !U.shape)
         at(
           x + rr,
           y,
@@ -1390,7 +1470,12 @@
       if (working) line('M20 12H' + (20 + 440 * clamp(U.t / U.end, 0, 1)), green, 5);
     }
     const radius = x => round(clamp(114 + (x - 354) * 0.99, 34, 154));
-    function up() {
+    function up(x, y) {
+      if (U.pull) {
+        if (Number.isFinite(x) && Number.isFinite(y)) app.move(x, y);
+        U.pull = null;
+        return;
+      }
       if (!U.hold) return;
       U.hold = false;
       S.paused = true;
@@ -1430,6 +1515,24 @@
           return true;
         }
         if (U.replay) return false;
+        if (active == null && k === 'e') {
+          useTool(3);
+          return true;
+        }
+        if (U.shape) {
+          const dots = S.lines[U.index].dots;
+          if (k === 'arrowup' || k === 'arrowdown') {
+            mutate(() => bend(U.index, U.bead, dots, (shift ? 1 : 6) * (k === 'arrowup' ? 1 : -1)));
+          } else if (k === 'arrowleft' || k === 'arrowright') {
+            U.bead += (k === 'arrowright' ? 1 : -1) * (shift ? 1 : 5);
+            if (U.bead < 0 || U.bead >= dots.length) {
+              const back = U.bead < 0;
+              U.index = (U.index + (back ? -1 : 1) + S.lines.length) % S.lines.length;
+              U.bead = back ? S.lines[U.index].dots.length - 1 : 0;
+            }
+          } else return false;
+          return true;
+        }
         if (k === 'arrowleft' || k === 'arrowright') {
           if (slide?.key === k) return true;
           const dir = k === 'arrowright' ? 1 : -1;
@@ -1456,7 +1559,7 @@
         return true;
       },
       keyArt() {
-        if (U.movie != null) return;
+        if (U.movie != null || U.shape) return;
         const x = center[0] + radius(nozzle);
         for (let i = 0; i < 6; i++) keyMark(90 + i * 60, 445, i + 1, S.color === i);
         line('M' + (x - 7) + ' 184l7 9l7 -9', '#fff9e6', 7);
@@ -1470,6 +1573,7 @@
           return;
         }
         if (U.replay) return;
+        if (U.shape) return grip(x, y);
         if (free && dist(x, y, ...center) < 30) return mutate(() => (S.gaps = ((S.gaps || 4) % 8) + 1));
         if (y >= 399) {
           S.color = clamp(round((x - 90) / 60), 0, 5);
@@ -1496,7 +1600,8 @@
         S.paused = false;
         if (!source) S.lines.push({ dots: [[S.phase, r]], color: S.color });
       },
-      move(x) {
+      move(x, y) {
+        if (U.pull) return bend(U.index, U.bead, U.pull.dots, dist(x, y, ...center) - U.pull.radius);
         if (U.hold) U.desired = radius(x);
         if (U.movie != null) U.percent = clamp((x - 66) / 348, 0, 1) * book.list[U.movie].S.lines.length;
       },
@@ -1562,6 +1667,7 @@
         t(
           U.movie != null
             ? 'reviewGuide'
+            : U.shape ? 'shapeNow'
             : free
               ? 'petalTip'
               : tail() && !U.hold
@@ -1611,9 +1717,16 @@
                   commit();
                 },
                 S.paused,
-                !!U.replay,
+                !!U.replay || !!U.shape,
               ],
               ['repeat', repeat, false, !S.lines.length || !!U.replay],
+              ['shape', () => {
+                if (active != null || !S.lines.length || U.replay) return;
+                slide = null;
+                S.paused = true;
+                U = U.shape ? {} : { shape: true, index: S.lines.length - 1, bead: 0 };
+                commit();
+              }, !!U.shape, !S.lines.length || !!U.replay],
             ],
       feedback: () => (free ? '' : metrics()),
       go() {

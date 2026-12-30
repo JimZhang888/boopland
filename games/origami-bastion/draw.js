@@ -132,13 +132,23 @@ const Stage=(()=>{
         drawBug({...p,k:scout,armor:0,hp:1,max:1,d:0},clock);
       }
       const hover=ui.tower??ui.hover,active=b.towers.find(t=>t.pad===hover);
-      if(hover!=null&&l.pads[hover]&&(active||a&&!aim)){
+      const moving=ui.mode==='refold'&&b.towers.find(t=>t.pad===ui.refold);
+      if(moving){
+        const origin=l.pads[moving.pad],dest=l.pads[hover];
+        range(origin,stats(r.deck[moving.i]).r,'#ad4d34');
+        if(dest&&origin!==dest){
+          line([origin.x,origin.y,dest.x,dest.y],'#bd7036',2);
+          range(dest,stats(r.deck[moving.i]).r);
+          if(active)range(origin,stats(r.deck[active.i]).r);
+        }
+      }else if(hover!=null&&l.pads[hover]&&(active||a&&!aim)){
         range(l.pads[hover],active?stats(r.deck[active.i]).r:a.r);
       }
       l.pads.forEach((p,i)=>{
         const t=b.towers.find(t=>t.pad===i);
-        const can=!aim&&a&&b.ink>=a.fee;
+        const can=!!moving||!aim&&a&&b.ink>=a.fee;
         pad(p.x,p.y,!!t,can);
+        if(moving)range(p,31,moving===t?'#ba442f':'#41866e');
         if(!t&&can&&i===ui.suggest){
           const rad=calm.matches?30:30+2*Math.sin(clock*4);
           ctx.setLineDash([4,3]);oval(p.x,p.y,rad,rad*.85,null,'#41866e',1.8);ctx.setLineDash([]);

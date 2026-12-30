@@ -1,5 +1,7 @@
 BooplandI18n.register('fox-alibi', {
   "zh-CN": {
+    "markTree": "点树可标两个藏身处。",
+    "watch": "旗子下是答 ● 或 ○ 后能到这棵树的路线数。再点树可取消。",
     "help": "玩法",
     "close": "关闭",
     "again": "重来",
@@ -79,6 +81,8 @@ BooplandI18n.register('fox-alibi', {
     "makeHow": "点上排选夜晚，点树开关搜查区。每天都有圈内外，最佳至少三个终点。"
   },
   "en": {
+    "markTree": "Tap two trees to mark refuges.",
+    "watch": "Flags show routes to each tree after ● or ○. Tap again to unmark.",
     "help": "How to play",
     "close": "Close",
     "again": "Retry",
@@ -158,6 +162,8 @@ BooplandI18n.register('fox-alibi', {
     "makeHow": "Choose a night, toggle trees. Each needs both zones. Aim for at least three ends."
   },
   "ja": {
+    "markTree": "木を2本までタップして目印に。",
+    "watch": "旗の下は●と○でその木に着ける経路数。再タップで解除。",
     "help": "遊び方",
     "close": "閉じる",
     "again": "やり直す",
@@ -237,6 +243,8 @@ BooplandI18n.register('fox-alibi', {
     "makeHow": "夜を選んで木を切り替える。内外を作り、終点は最低3つ。"
   },
   "ko": {
+    "markTree": "나무 두 곳에 표시해요.",
+    "watch": "깃발 아래는 ● 또는 ○로 답할 때 이 나무에 도착하는 길 수예요. 다시 눌러 해제해요.",
     "help": "게임 방법",
     "close": "닫기",
     "again": "다시",
@@ -316,6 +324,8 @@ BooplandI18n.register('fox-alibi', {
     "makeHow": "밤을 골라 나무를 바꿔요. 안팎을 나누고 종점 셋 이상을 만들어요."
   },
   "fr": {
+    "markTree": "Marque deux arbres refuges.",
+    "watch": "Chaque drapeau indique les trajets vers cet arbre après ● ou ○. Retouche pour retirer.",
     "help": "Règles",
     "close": "Fermer",
     "again": "Rejouer",
@@ -395,6 +405,8 @@ BooplandI18n.register('fox-alibi', {
     "makeHow": "Choisis la nuit et les arbres. Deux zones et trois fins au moins."
   },
   "de": {
+    "markTree": "Markiere zwei Verstecke.",
+    "watch": "Die Fahne zeigt Wege zum Baum nach ● oder ○. Erneut tippen zum Löschen.",
     "help": "Anleitung",
     "close": "Schließen",
     "again": "Neustart",
@@ -474,6 +486,8 @@ BooplandI18n.register('fox-alibi', {
     "makeHow": "Nacht wählen, Bäume markieren. Beide Zonen, mindestens drei Ziele."
   },
   "es": {
+    "markTree": "Marca dos árboles de refugio.",
+    "watch": "La bandera cuenta rutas al árbol tras ● o ○. Toca otra vez para quitarla.",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "again": "Reiniciar",
@@ -553,6 +567,8 @@ BooplandI18n.register('fox-alibi', {
     "makeHow": "Elige noche y árboles. Ambas zonas y al menos tres metas."
   },
   "pt-BR": {
+    "markTree": "Marque duas árvores de abrigo.",
+    "watch": "A bandeira conta rotas até a árvore após ● ou ○. Toque de novo para tirar.",
     "help": "Como jogar",
     "close": "Fechar",
     "again": "Reiniciar",
@@ -632,6 +648,8 @@ BooplandI18n.register('fox-alibi', {
     "makeHow": "Escolha noite e árvores. Duas áreas e ao menos três destinos."
   },
   "vi": {
+    "markTree": "Chạm hai cây để đánh dấu.",
+    "watch": "Cờ cho biết số đường tới cây sau ● hoặc ○. Chạm lần nữa để bỏ.",
     "help": "Cách chơi",
     "close": "Đóng",
     "again": "Chơi lại",
@@ -711,6 +729,8 @@ BooplandI18n.register('fox-alibi', {
     "makeHow": "Chọn đêm ở hàng trên, rồi chạm cây để thêm vào hoặc bỏ khỏi vùng tìm kiếm. Mỗi đêm cần cả cây trong lẫn ngoài. Mức tốt nhất phải có ít nhất ba điểm đến."
   },
   "tr": {
+    "markTree": "İki saklanma ağacı seç.",
+    "watch": "Bayrak ● veya ○ sonrası ağaca giden yolları sayar. Kaldırmak için tekrar dokun.",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "again": "Baştan",
@@ -790,6 +810,8 @@ BooplandI18n.register('fox-alibi', {
     "makeHow": "Üstten geceyi seç, ağaçlara dokunarak arama alanına ekle ya da çıkar. Her gece içeride ve dışarıda ağaç olmalı. En iyi sonuç en az üç hedef bırakmalı."
   },
   "id": {
+    "markTree": "Tandai dua pohon tempat sembunyi.",
+    "watch": "Bendera menghitung rute ke pohon setelah ● atau ○. Ketuk lagi untuk menghapus.",
     "help": "Cara bermain",
     "close": "Tutup",
     "again": "Ulang",
@@ -869,6 +891,8 @@ BooplandI18n.register('fox-alibi', {
     "makeHow": "Pilih malam di atas, lalu ketuk pohon untuk menambah atau mengeluarkannya dari area pencarian. Tiap malam perlu pohon di dalam dan di luar. Hasil terbaik harus menyisakan minimal tiga tujuan."
   },
   "zh-TW": {
+    "markTree": "點樹可標兩個藏身處。",
+    "watch": "旗子下是答 ● 或 ○ 後能到這棵樹的路線數。再點樹可取消。",
     "help": "玩法",
     "close": "關閉",
     "again": "重來",
@@ -948,6 +972,8 @@ BooplandI18n.register('fox-alibi', {
     "makeHow": "點上排選夜晚，點樹開關搜查區。每天都有圈內外，最佳至少三個終點。"
   },
   "ru": {
+    "markTree": "Отметьте два дерева-укрытия.",
+    "watch": "Флажок показывает число путей к дереву при ● или ○. Нажмите ещё раз, чтобы снять.",
     "help": "Как играть",
     "close": "Закрыть",
     "again": "Заново",
@@ -1027,6 +1053,8 @@ BooplandI18n.register('fox-alibi', {
     "makeHow": "Выбери ночь вверху. Касаясь деревьев, добавляй их в зону поиска или убирай из неё. Каждую ночь нужны деревья внутри и снаружи. Лучший результат должен оставлять хотя бы три укрытия."
   },
   "it": {
+    "markTree": "Segna due alberi come rifugi.",
+    "watch": "La bandiera conta i percorsi verso l’albero dopo ● o ○. Tocca ancora per rimuoverla.",
     "help": "Come si gioca",
     "close": "Chiudi",
     "again": "Riavvia",

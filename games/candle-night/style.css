@@ -230,3 +230,9 @@ body>svg{width:0;height:0;pointer-events:none}
   #levels i:last-child{display:none}
 }
 :root:lang(vi) { --title: "Palatino Linotype", "Times New Roman", serif; }
+
+.cell.wind::before{background:#d7f0e8}
+.cell.wind .tag{background:#296977}
+.goal.gust,.gustLink{color:#266874}
+.gustLink{background:#e1eee7;padding:3px 12px}
+.gustLink i{width:1.4em;height:1.4em}

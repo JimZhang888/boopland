@@ -262,4 +262,8 @@ dialog[open]{display:flex;flex-direction:column;max-height:90dvh;padding:16px 18
   .stage #crank{min-height:36px;font-size:14px;padding:3px 6px}
   #crank svg{width:19px;height:19px}
 }
+#shift-list{font-weight:700;color:#345d5a;background:#e9eee1}
+#shafts button.shifted{box-shadow:inset 0 -4px #b97338}
+#remove.peer-part,#parts .peer-part{outline:2px dashed #286668;outline-offset:-4px}
+.tools #steps.over{color:#a03022}
 :root:lang(vi) { --serif:"Palatino Linotype","Times New Roman",serif; }

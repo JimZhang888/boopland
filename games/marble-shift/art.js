@@ -396,6 +396,22 @@ window.MarbleArt=(()=>{
     for (const g of t.gates) {
       if (g.id>=r.gate && g.x<right+30 && g.x>left-55) gate(g.x,g.y+R);
     }
+    if(r.trim>=0 && r.wet) {
+      const pool=waters.find(s=>s.x<=r.x&&r.x<s.end);
+      if(pool) {
+        const x=r.x+50,y=pool.depth*r.trim/100;
+        c.save();
+        line(x,0,x,pool.depth,'#fffce4',5);
+        line(x,0,x,pool.depth,'#4e7f83',2);
+        for(let i=0;i<=4;i++)line(x-5,pool.depth*i/4,x+5,pool.depth*i/4,'#4e7f83',2);
+        c.setLineDash([6,5]);
+        line(r.x-35,y,x,y,'#fff5cd',3);
+        c.setLineDash([]);
+        oval(x,y,8,8,'#ffcd58','#895328',2);
+        oval(x-2,y-2,3,3,'#fff5cd');
+        c.restore();
+      }
+    }
     rider(r,0,clock,0,0,fx,reduce);
     for(const s of waters) surface(s,left,right,clock);
     for(const p of fx.dust) particle(p);

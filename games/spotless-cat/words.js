@@ -1,5 +1,8 @@
 BooplandI18n.register('spotless-cat', {
   'zh-CN': {
+    special: "滚球",
+    specialRule: "猫走一步，线球左右反向、上下同向，一路滚到墙边。经过的地毯都会翻转，最后让球回蓝窝。",
+    rolling: "球滚到墙边，沿途地毯都会翻面。",
     help: '玩法',
     map: '选关',
     moves: '步数',
@@ -61,6 +64,9 @@ BooplandI18n.register('spotless-cat', {
     yarnHome: '地毯已干净，球回蓝窝，猫回粉窝。',
   },
   en: {
+    special: "Rolling yarn",
+    specialRule: "The ball rolls to a wall, mirroring left and right but following up and down. Flip every rug it crosses and bring it back to the blue bed.",
+    rolling: "Yarn flips every rug on the way to the wall.",
     help: 'How to play',
     map: 'Levels',
     moves: 'Moves',
@@ -122,6 +128,9 @@ BooplandI18n.register('spotless-cat', {
     yarnHome: 'Rugs clean. Yarn to blue, cat to pink.',
   },
   ja: {
+    special: "転がる毛糸",
+    specialRule: "毛糸は左右が逆、上下は同じ向きで壁まで転がるよ。通ったマットを全部めくり、青い寝床に戻そう。",
+    rolling: "壁まで転がり、通ったマットをめくるよ。",
     help: '遊び方',
     map: 'ステージ',
     moves: '手数',
@@ -183,6 +192,9 @@ BooplandI18n.register('spotless-cat', {
     yarnHome: 'きれいになった！毛糸は青、猫はピンクへ。',
   },
   ko: {
+    special: "굴러가는 실",
+    specialRule: "실은 좌우로는 반대, 위아래로는 같은 쪽 벽까지 굴러요. 지나는 매트를 뒤집고 파란 집으로 돌려보내요.",
+    rolling: "벽까지 구르며 지나는 매트를 뒤집어요.",
     help: '게임 방법',
     map: '단계',
     moves: '이동',
@@ -244,6 +256,9 @@ BooplandI18n.register('spotless-cat', {
     yarnHome: '깨끗해요. 실은 파랑, 고양이는 분홍으로.',
   },
   fr: {
+    special: "Pelote",
+    specialRule: "La pelote suit les pas verticaux et inverse les pas horizontaux. Elle roule jusqu’au mur et retourne chaque tapis. Ramène-la au lit bleu.",
+    rolling: "Elle roule jusqu’au mur et inverse les tapis.",
     help: 'Comment jouer',
     map: 'Niveaux',
     moves: 'Coups',
@@ -306,6 +321,9 @@ BooplandI18n.register('spotless-cat', {
     yarnHome: 'Tout propre. Pelote sur bleu, chat sur rose.',
   },
   de: {
+    special: "Rollknäuel",
+    specialRule: "Das Knäuel rollt bis zur Wand. Links und rechts sind vertauscht. Es dreht jeden Teppich auf dem Weg um und muss zurück ins blaue Bett.",
+    rolling: "Bis zur Wand kippt jeder Teppich um.",
     help: 'Spielregeln',
     map: 'Level',
     moves: 'Züge',
@@ -368,6 +386,9 @@ BooplandI18n.register('spotless-cat', {
     yarnHome: 'Sauber! Wolle ins blaue, Katze ins rosa Bett.',
   },
   es: {
+    special: "Ovillo",
+    specialRule: "El ovillo rueda hasta la pared e invierte izquierda y derecha. Da la vuelta a cada alfombra que cruza. Devuélvelo a la cama azul.",
+    rolling: "Gira cada alfombra hasta la pared.",
     help: 'Cómo jugar',
     map: 'Niveles',
     moves: 'Pasos',
@@ -430,6 +451,9 @@ BooplandI18n.register('spotless-cat', {
     yarnHome: 'Todo limpio. Ovillo al azul, gato al rosa.',
   },
   'pt-BR': {
+    special: "Novelo",
+    specialRule: "O novelo rola até a parede, com esquerda e direita invertidas. Vira cada tapete no caminho. Leve-o à cama azul.",
+    rolling: "Vira cada tapete até a parede.",
     help: 'Como jogar',
     map: 'Fases',
     moves: 'Jogadas',
@@ -492,6 +516,9 @@ BooplandI18n.register('spotless-cat', {
     yarnHome: 'Tudo limpo. Novelo no azul, gato no rosa.',
   },
   "vi": {
+    special: "Cuộn len",
+    specialRule: "Cuộn len lăn đến tường, đi ngược trái phải nhưng cùng chiều lên xuống. Nó lật mọi tấm thảm đi qua. Đưa len về ổ xanh.",
+    rolling: "Len lật từng thảm đến sát tường.",
     "help": "Cách chơi",
     "map": "Chọn màn",
     "moves": "Số bước",
@@ -553,6 +580,9 @@ BooplandI18n.register('spotless-cat', {
     "yarnHome": "Thảm sạch rồi. Đưa len về ổ xanh, mèo về ổ hồng."
   },
   "tr": {
+    special: "Yumak",
+    specialRule: "Yumak sağla solu ters izler ve duvara kadar yuvarlanır. Geçtiği her halıyı çevirir. Onu mavi yatağa döndür.",
+    rolling: "Duvara dek her halıyı çevirir.",
     "help": "Nasıl oynanır",
     "map": "Bölümler",
     "moves": "Hamle",
@@ -614,6 +644,9 @@ BooplandI18n.register('spotless-cat', {
     "yarnHome": "Halılar temiz. Yumak mavi yuvaya, kedi pembe yuvaya."
   },
   "id": {
+    special: "Bola benang",
+    specialRule: "Benang bergulir sampai dinding. Kiri dan kanan terbalik. Tiap karpet yang dilewati dibalik. Kembalikan ke ranjang biru.",
+    rolling: "Benang membalik karpet hingga dinding.",
     "help": "Cara bermain",
     "map": "Level",
     "moves": "Langkah",
@@ -675,6 +708,9 @@ BooplandI18n.register('spotless-cat', {
     "yarnHome": "Karpet bersih. Bola ke kasur biru, kucing ke kasur merah muda."
   },
   "zh-TW": {
+    special: "滾球",
+    specialRule: "貓走一步，線球左右反向、上下同向，一路滾到牆邊。經過的地毯都會翻轉，最後讓球回藍窩。",
+    rolling: "球滾到牆邊，沿途地毯都會翻面。",
     "help": "玩法",
     "map": "選關",
     "moves": "步數",
@@ -736,6 +772,9 @@ BooplandI18n.register('spotless-cat', {
     "yarnHome": "地毯已乾淨，球回藍窩，貓回粉窩。"
   },
   "ru": {
+    special: "Клубок",
+    specialRule: "Клубок катится до стены, меняя лево и право местами. Он переворачивает все коврики на пути. Верни его в синюю лежанку.",
+    rolling: "До стены клубок перевернёт все коврики.",
     "help": "Как играть",
     "map": "Уровни",
     "moves": "Ходы",
@@ -797,6 +836,9 @@ BooplandI18n.register('spotless-cat', {
     "yarnHome": "Коврики чистые. Клубок — на синюю лежанку, кот — на розовую."
   },
   "it": {
+    special: "Gomitolo",
+    specialRule: "Il gomitolo rotola fino al muro, invertendo destra e sinistra. Gira ogni tappeto che attraversa. Riportalo al letto blu.",
+    rolling: "Gira ogni tappeto fino al muro.",
     "help": "Come si gioca",
     "map": "Livelli",
     "moves": "Mosse",

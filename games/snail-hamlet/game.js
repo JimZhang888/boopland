@@ -35,6 +35,32 @@
       end: p.error ? -1 : i === s.road.length ? 1 : 0,
     };
   }
+  // Project only the legs the player asked about. Route and gear are
+  // recalculated from the real departure, including cumulative bridge times.
+  function itinerary(s, plan) {
+    const legs = {};
+    let at = s;
+    for (let i = s.i; i <= plan.last && !at.end; i++) {
+      const move = plan.moves[i] ?? 0;
+      legs[i] = { gear: at.gear, move, arrival: apply(at, move) };
+      at = legs[i].arrival;
+    }
+    return legs;
+  }
+  function amend(s, plan, key) {
+    let cursor = plan?.cursor ?? s.i;
+    const choices = { ...plan?.moves };
+    if (typeof key === 'string') {
+      const [kind, leg] = key.split('-');
+      cursor = leg === undefined ? s.i : Number(leg);
+      const prev = choices[cursor] ?? 0;
+      if (kind === 'up' || kind === 'down') choices[cursor] = (kind === 'down' ? 5 : 0) + prev % 5;
+    } else {
+      const prev = choices[cursor] ?? 0;
+      choices[cursor] = (prev >= 5 ? 5 : 0) + (prev % 5 === key ? 0 : key);
+    }
+    return { cursor, last: Math.max(plan?.last ?? s.i, cursor), moves: choices };
+  }
   function value(s, memo = new Map()) {
     if (s.end) return s.end === 1 ? s.fruit * 100 + 99 - s.days : -1;
     const key = [s.i, s.gear, s.days, s.fruit].join();
@@ -46,7 +72,7 @@
       val = value(s, cache);
     return val < 0 ? null : moves(s).find(m => value(apply(s, m), cache) === val);
   }
-  const rules = { start, moves, apply, value, hint, estimate, stars: s => (s.fruit >= s.par ? 3 : 2) };
+  const rules = { start, moves, apply, value, hint, estimate, itinerary, amend, stars: s => (s.fruit >= s.par ? 3 : 2) };
 
   if (typeof module === 'object' && module.exports) {
     module.exports = rules;
@@ -90,7 +116,7 @@
     gear,
     defs,
   } = Ink;
-  function forkMap(s, sel, i, w, h) {
+  function forkMap(s, plan, i, w, h) {
     const top = g(0, 0, li('M22 35H378M22 100H378', L, 3));
     return (
       top +
@@ -98,7 +124,7 @@
         const x = 200 + (j - (s.road.length - 1) / 2) * w;
         let art = loop(2, k => {
           const [dist, sky, due, apple] = (k ? s.forks : s.road)[j],
-            chosen = (j === i && !s.end ? Number(sel >= 5) : s.route?.[j]) === k;
+            chosen = (j >= i && j <= plan.last && !s.end ? Number((plan.moves[j] ?? 0) >= 5) : s.route?.[j]) === k;
           let tag = g(
             x,
             34 + k * 66,
@@ -111,7 +137,9 @@
             0,
             j < i && !chosen ? 0.38 : 1,
           );
-          return j === i ? hit(k ? 'down' : 'up', tag, (k ? 'B' : 'A') + ' ' + dist) : tag;
+          const side = k ? 'down' : 'up';
+          return j >= i ? hit(j === i ? side : side + '-' + j, tag,
+            h.T('step') + ' ' + (j + 1) + (k ? ' B ' : ' A ') + dist, chosen) : tag;
         });
         return art + g(x, 143, li('M-14 -6h9l-9 11h9Z', K, 1.4) + t(6, 5, s.road[j][2], 15));
       })
@@ -183,21 +211,30 @@
       d('M-13 12V0C-13 -19 13 -19 13 0V12Z', L) + d('M-7 12V1Q0 -16 7 1V12Z', K),
     ][k];
   }
+  // Tentative choices follow the live trip only. Saves, redos and replays
+  // continue to contain exactly the confirmed actions.
+  const queued = new WeakMap();
+  let departure;
   const view = {
     draw(s, h) {
-      const sel = h.fx?.choice ?? h.selected ?? 0,
-        i = Math.min(s.i, s.road.length - 1),
+      const i = Math.min(s.i, s.road.length - 1),
         n = s.road.length,
         w = 380 / n,
-        pr = s.end ? s : rules.estimate(s, sel);
+        selected = !h.fx && !s.end && (h.selected || queued.get(s)),
+        plan = selected || { cursor: i, last: i, moves: { [i]: h.fx?.choice || 0 } },
+        legs = itinerary(s, plan),
+        stop = legs[plan.cursor] ? plan.cursor : Number(Object.keys(legs).at(-1) ?? i),
+        sel = plan.moves[stop] ?? 0,
+        pr = s.end ? s : legs[stop].arrival,
+        issue = Object.values(legs).find(leg => leg.arrival.error);
       let art = s.forks
-        ? forkMap(s, sel, i, w, h)
+        ? forkMap(s, plan, i, w, h)
         : s.road
-            .map(([dist, sky, due], j) =>
-              g(
+            .map(([dist, sky, due], j) => {
+              const tag = g(
                 200 + (j - (n - 1) / 2) * w,
                 48,
-                q(-21, -44, 42, 90, j === i ? '#fae39f' : W, 12, j === i ? K : L) +
+                q(-21, -44, 42, 90, j === plan.cursor ? '#fae39f' : W, 12, j === i ? K : L) +
                   t(0, -22, dist, 18) +
                   forecast(sky) +
                   g(-12, 28, li('M-5 -7H5L-5 7H5Z'), 0.75) +
@@ -206,14 +243,23 @@
                 1,
                 0,
                 j < i ? 0.52 : 1,
-              ),
-            )
+              );
+              return j >= i ? hit('leg-' + j, tag, h.T('step') + ' ' + (j + 1), j === plan.cursor) : tag;
+            })
             .join('');
-      art += town(h.fx ? 222 : 200, s.forks ? 240 : 208, pr.gear, s.forks ? 0.7 : 0.87, h.fx ? -3 : 0);
+      if (selected) art += Object.entries(legs).map(([index, leg]) => {
+        const j = Number(index), m = leg.move % 5;
+        const active = j === stop, bad = leg.arrival.error;
+        return g(200 + (j - (n - 1) / 2) * w, s.forks ? 168 : 116,
+          q(-22, -13, 44, 26, active ? '#fff1ac' : W, 8, bad ? R : active ? J : L, active ? 2.6 : 1.4) +
+          (m ? cabin(m - 1, -10, 0, 0.37) : '') +
+          t(m ? 9 : 0, 5, bad ? '!' : leg.arrival.days, 15, bad ? R : J));
+      }).join('');
+      art += town(h.fx ? 222 : 200, s.forks ? 264 : 228, pr.gear, s.forks ? 0.67 : 0.8, h.fx ? -3 : 0);
       art += t(
         200,
-        s.forks ? 309 : 289,
-        h.T('speed') +
+        s.forks ? 328 : 308,
+        (selected ? (stop + 1) + ' · ' : '') + h.T('speed') +
           ' ' +
           pr.speed +
           '    ·    ' +
@@ -221,22 +267,22 @@
           ' ' +
           pr.water +
           '    ·    ' +
-          (s.end ? s.days : s.days + pr.days) +
+          pr.days +
           ' / ' +
-          s.road[i][2] +
+          s.road[stop][2] +
           ' ' +
           h.T('day'),
         17,
         pr.error ? R : J,
       );
       art += loop(4, j => {
-        const have = !!((s.gear >> j) & 1),
+        const have = !!(((legs[stop]?.gear ?? s.gear) >> j) & 1),
           on = sel % 5 === j + 1;
         return hit(
           j + 1,
           g(
             56 + 96 * j,
-            s.forks ? 366 : 346,
+            s.forks ? 383 : 363,
             q(-40, -37, 80, 74, on ? '#fae29f' : have ? '#d9ead1' : W, 15, on ? K : L, on ? 2.5 : 1.6) +
               cabin(j, 0, 3, 0.91) +
               (have ? tick(30, -26, 0.88) : '') +
@@ -247,11 +293,11 @@
       });
       return {
         art,
-        h: s.forks ? 413 : 390,
+        h: s.forks ? 430 : 410,
         count:
           h.T('apple') +
           ' ' +
-          (s.forks && sel !== 0 && !s.end ? s.fruit + '→' + pr.fruit : s.fruit) +
+          (selected ? s.fruit + '→' + pr.fruit : s.fruit) +
           ' / ' +
           s.par +
           '   ·   ' +
@@ -260,19 +306,37 @@
           s.limit +
           ' ' +
           h.T('day'),
-        note: pr.error && h.selected != null ? h.T(pr.error) : '',
+        note: issue && selected ? issue.arrival.i + ' · ' + h.T(issue.arrival.error) :
+          !s.end && i < n - 1 && !s.forks ? h.T('plan') : '',
+        warning: !!(issue && selected),
         buttons:
-          h.tool(0, h.T('hold'), sel % 5 ? '' : 'strong') + h.tool('ok', h.T('go'), sel % 5 ? 'strong' : ''),
+          h.tool(0, h.T('hold'), sel % 5 ? '' : 'strong') + h.tool('ok', (i + 1) + ' · ' + h.T('go'), 'strong'),
       };
     },
     select(s, k, j) {
-      const route = j >= 5 ? 5 : 0;
-      if (k === 'ok') return { move: j ?? 0 };
-      if (k === 'up' || k === 'down') return { selected: (k === 'down' ? 5 : 0) + ((j ?? 0) % 5) };
-      return { selected: route + (k === j % 5 ? 0 : k) };
+      const plan = j || queued.get(s);
+      if (k === 'ok') {
+        departure = plan;
+        return { move: plan?.moves[s.i] ?? 0 };
+      }
+      const next = amend(s, plan, k);
+      // A rejected leg must be fixed before editing stations beyond it.
+      const legs = itinerary(s, next);
+      if (!legs[next.cursor]) {
+        const path = Object.keys(legs);
+        next.cursor = Number(path.at(-1));
+      }
+      return { selected: next };
     },
-    guide: (m, s) => (s.forks ? [m >= 5 ? 'down' : 'up', m % 5] : [m]),
-    animate: (s, a, m) => [{ ms: 290, choice: m }],
+    guide(m, s) {
+      queued.delete(s);
+      return s.forks ? [m >= 5 ? 'down' : 'up', m % 5] : [m];
+    },
+    animate(s, a, m) {
+      if (!a.end && departure?.last >= a.i) queued.set(a, { ...departure, cursor: a.i });
+      departure = null;
+      return [{ ms: 290, choice: m }];
+    },
     tutorial: () => town(129, 91, 1, 0.56) + arr(246, 69) + cabin(1, 312, 70, 1.55),
     cover: () => town(321, 228, 7, 1.52, -3) + glint(501, 85, 1.38) + glint(121, 102, 1.04),
   };

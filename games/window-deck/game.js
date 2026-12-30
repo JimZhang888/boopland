@@ -5940,6 +5940,20 @@ function play(l, s, a) {
     };
   }
 }
+// Drag an actual printed symbol into a window. The whole backing sheet
+// follows it, so a good fit in one window can spoil another one.
+function fitPaper(l, s, card, symbol, slot) {
+  if (done(l, s) || s.bad || s.spent === card || ![0, 1].includes(card) ||
+      ![0, 1, 2].includes(symbol) || ![0, 1, 2].includes(slot)) return null;
+  const printed = (symbol + 3 - (card === s.card ? s.r : 0)) % 3;
+  const turns = (slot - printed - s.r + 6) % 3;
+  if (turns && !l.turn) return null;
+  const actions = card === s.card ? [] : ['b' + card];
+  actions.push(...Array(turns).fill('r0'));
+  if (!(holes(s) & (1 << slot))) actions.push('a' + slot);
+  const draft = actions.reduce((v, a) => v && play(l, v, a), s);
+  return draft && (holes(draft) & (1 << slot)) ? { actions, draft } : null;
+}
 function solve(l, s, memo = new Map()) {
   if (done(l, s)) return [];
   if (s.bad) return null;
@@ -6476,7 +6490,7 @@ function statusLine(l, s) {
             ? l.patch
               ? 'patch'
               : 'snip'
-            : 'paper'),
+            : 'fit'),
     ) +
     '\n' +
     (l.exact && s.i === 0 ? t('extraRules') : t('stats'))
@@ -6486,6 +6500,7 @@ const numberKey = i => (i < 3 ? 'a' + i : i < 5 ? 'b' + (i - 3) : 'r0');
 function rules(l) {
   return [
     [scissors(0, 0, 1.4), t('cutRule')],
+    [arrow(0, 0, -90, M, 1.4), t('fit')],
     [gearIcon(1, -18, 0, 0.9, 28) + gearIcon(5, 18, 0, 0.86), t('stats')],
     [gearIcon(2, 0, 0, 1.4), t('power')],
     [gearIcon(0, -18, 0, 0.84) + gearIcon(4, 19, 0, 0.84), t('block')],
@@ -6954,7 +6969,61 @@ el('help').onclick = () => openPanel('help');
 el('series').onclick = () => openPanel('series');
 for (let k of ['undo', 'redo', 'reset', 'hint']) el(k).onclick = () => act(k);
 el('actions').addEventListener('click', e => act(e.target.closest('button')?.dataset.do));
-board.addEventListener('click', e => act(e.target.closest('[data-a]')?.dataset.a));
+let held = null, slipped = false;
+function paperPoint(e) {
+  const matrix = board.getScreenCTM();
+  return matrix && new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
+}
+board.addEventListener('pointerdown', e => {
+  if (!e.isPrimary || e.button !== 0) return;
+  slipped = false;
+  const a = e.target.closest('[data-a]')?.dataset.a;
+  if (motion || complete() || state.bad || !a || a[0] !== 'b' || dialog.open) return;
+  const card = number(a), p = paperPoint(e);
+  if (!p || card === state.spent) return;
+  const symbol = Math.max(0, Math.min(2, 1 + Math.round((p.x - 112 - card * 196) / 52)));
+  held = { p, card, symbol, start: state, id: e.pointerId };
+});
+function alignSheet(e) {
+  if (!held || held.id !== e.pointerId || held.start !== state || motion) return;
+  const p = paperPoint(e);
+  if (!p || (!slipped && Math.hypot(p.x - held.p.x, p.y - held.p.y) < 11)) return;
+  slipped = true;
+  if (e.type === 'pointermove' && !board.hasPointerCapture(e.pointerId)) board.setPointerCapture(e.pointerId);
+  const y = 197 + extension * 0.6, slot = Math.round((p.x - 105) / 105);
+  const plan = Math.abs(p.y - y) < 60 && fitPaper(l, state, held.card, held.symbol, slot);
+  const value = under(l, { ...state, card: held.card, r: held.card === state.card ? state.r : 0 })[held.symbol];
+  let preview = moveCard(p.x, p.y - 31, value, false, 0.7);
+  if (plan) {
+    const res = battle(l, plan.draft);
+    preview = loop(3, j => {
+      const x = 105 + j * 105;
+      return rect(x - 48, y - 52, 96, 104, I, 12, slot === j ? M : Line, slot === j ? 3 : 1.5) +
+        moveCard(x, y, face(l, plan.draft)[j], !!(holes(plan.draft) & (1 << j)), 1.02);
+    });
+    el('message').textContent = '♥ ' + Math.max(0, res.nextHP) + '   ⚡ +' + res.nextCharge +
+      '   ⚔ ' + res.log[2].dmg + ' / ' + l.foes[state.i][1] + (res.bad ? ' · ' + t(res.bad) : ' ✓');
+  } else el('message').textContent = t('fit');
+  board.querySelector('[data-fit]')?.remove();
+  board.insertAdjacentHTML('beforeend', group(0, 0, preview, 1, 0,
+    'data-fit="" pointer-events="none" aria-hidden="true"'));
+  return plan;
+}
+board.addEventListener('pointermove', alignSheet);
+function releasePaper(e) {
+  if (!held || held.id !== e.pointerId) return;
+  const plan = e.type === 'pointerup' && !dialog.open && alignSheet(e);
+  held = null;
+  if (!slipped) return;
+  if (plan && plan.actions.length) for (const a of plan.actions) showMove(a);
+  else if (!motion) draw();
+}
+board.addEventListener('pointerup', releasePaper);
+board.addEventListener('pointercancel', releasePaper);
+board.addEventListener('click', e => {
+  if (slipped && e.detail) { slipped = false; return; }
+  act(e.target.closest('[data-a]')?.dataset.a);
+});
 window.addEventListener('keydown', e => {
   if (dialog.open) {
     if (e.target.id === 'code' && e.key === 'Enter' && !e.repeat) act('play');

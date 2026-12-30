@@ -189,16 +189,22 @@
     flag(ctx,x1,y,-1,finish?ink:pine);flag(ctx,x2,y,1,finish?ink:pine);
   }
   function skier(ctx,s) {
-    ctx.save();ctx.translate(s.x,s.y);ctx.rotate(-s.angle);
+    ctx.save();ctx.translate(s.x,s.y);
+    if(s.lift){
+      oval(ctx,-1,5,14,5,'#50727577',-s.angle);
+      const h=reduced.matches?4:s.lift*15;
+      ctx.translate(0,-h);ctx.scale(1+h/100,1+h/100);
+    }
+    ctx.rotate(-s.angle);
     if (racer?.naturalWidth) {
-      oval(ctx,-3,9,14,5,'#536a6640',-.15);
+      if (!s.lift) oval(ctx,-3,9,14,5,'#536a6640',-.15);
       // Keep the skis on the track centre while giving the face room above it.
       for (const side of [-1,1]) {
         path(ctx,[[side*6,-6],[side*10,-9],[side*15,-16]],'#ffffffdc',null,3);
         oval(ctx,side*12,-8,2.2,1.2,'#fff',-.3);
       }
       const turn=Math.abs(s.angle);
-      if(!reduced.matches&&s.elapsed&&s.velocity&&turn+s.slow+Number(s.brake)>.14){
+      if(!s.air&&!reduced.matches&&s.elapsed&&s.velocity&&turn+s.slow+Number(s.brake)>.14){
         for(let j=0;j<15;j++){
           const f=(s.elapsed*2.2+j/15)%1;
           const side=s.brake||s.slow?(j%2?1:-1):-Math.sign(s.angle);
@@ -237,8 +243,8 @@
     for(const side of [-1,1]){
       const p0=s.trail[0];
       ctx.beginPath();ctx.moveTo(p0.x-78,p0.y-136);ctx.bezierCurveTo(p0.x-94,p0.y-92,p0.x+side*3.6,p0.y-62,p0.x+side*3.6,p0.y);
-      for(const p of s.trail)ctx.lineTo(p.x+side*3.6*Math.cos(p.angle),p.y-side*3.6*Math.sin(p.angle));
-      ctx.lineTo(s.x+side*3.6*Math.cos(s.angle),s.y-side*3.6*Math.sin(s.angle));
+      for(const p of s.trail)ctx[p.lift?'moveTo':'lineTo'](p.x+side*3.6*Math.cos(p.angle),p.y-side*3.6*Math.sin(p.angle));
+      if (!s.air) ctx.lineTo(s.x+side*3.6*Math.cos(s.angle),s.y-side*3.6*Math.sin(s.angle));
       ctx.strokeStyle='#879f979c';ctx.lineWidth=1.15;ctx.stroke();
     }
   }
@@ -309,7 +315,15 @@
         if(i>=s.first&&i<s.end&&g.y>=top-12&&g.y<bottom+24)
           gate(ctx,g,i,s.results[i],i===s.next,false,s.lines[i-s.first]?.gold);
       });
-      if(mode==='running'){
+      if(mode==='running'&&s.air){
+        const dy=Math.min(s.finish-s.y,s.velocity*s.air);
+        const [l,r]=edges(c,s.y+dy);
+        const x=Math.min(r-5,Math.max(l+5,s.x+Math.tan(s.angle)*dy));
+        ctx.save();ctx.setLineDash([2,3]);
+        path(ctx,[[s.x,s.y],[x,s.y+dy]],'#225971',null,1.6);
+        ctx.restore();
+        oval(ctx,x,s.y+dy,6,3,'#18628a');oval(ctx,x,s.y+dy,4,1.6,'#fff');
+      }else if(mode==='running'){
         const g=c.gates[s.next],dy=Math.min(51,(s.next<s.end?g.y:s.finish)-s.y);
         const dx=Math.sin(s.angle)*c.speed*(s.brake?.06:s.ice?.34:.16);
         ctx.save();ctx.beginPath();ctx.moveTo(s.x,s.y);

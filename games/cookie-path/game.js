@@ -137,6 +137,29 @@ function options(l, s) {
   return a;
 }
 const hasVariant = l => l.twist.length > 0;
+// In reverse, row is the set of biscuits still present at that point
+// in a forward run. Recover one legal predecessor, testing the original
+// jump rule and the turn required by the next square's icing.
+function emptyPlate(l) {
+  return { p: l.cup, row: l.digits.replace(/[0-9]/g, '.'), out: -1 };
+}
+function precursors(l, end) {
+  const starts = [];
+  if (end.p === l.start) return starts;
+  for (let p = 0; p < end.row.length; p++) {
+    if (end.row[p] !== '.' || l.digits[p] === '.') continue;
+    const row = end.row.slice(0, p) + l.digits[p] + end.row.slice(p + 1);
+    if (p === l.start && row !== l.digits) continue;
+    const before = { p, row, last: -1 };
+    for (const [d, after] of Object.entries(options(l, before))) {
+      if (after.p !== end.p) continue;
+      const out = dirs.indexOf(d);
+      if (l.twist.includes(end.p) && end.out >= 0 && out % 2 === end.out % 2) continue;
+      starts.push({ p, row, out });
+    }
+  }
+  return starts;
+}
 function enumerate(l, s, limit = 10) {
   if (done(l, s)) return 1;
   let n = 0;
@@ -623,13 +646,74 @@ function forecast(l, s, next, k) {
   return v + ring(...pt(p), u * 0.97, u * 0.97, A);
 }
 const flourish = (l, b, s, k) => rising(...fit(l).pt(b.p), crumbs(0, 0, 1.6));
+// Practice lives outside the normal move tape and never awards records.
+let backwards = null;
+function resetPlate() {
+  backwards = { path: [emptyPlate(L)], future: [] };
+  draw();
+}
+function rebuild(p) {
+  const next = precursors(L, backwards.path.at(-1)).find(s => s.p === p);
+  if (!next) return warn('blocked');
+  backwards.path.push(next);
+  backwards.future.length = 0;
+  draw();
+}
+function drawPlate() {
+  const {path, future} = backwards, end = path.at(-1);
+  const {pt, each, u, z} = fit(L);
+  const choices = precursors(L, end);
+  valid = {};
+  const closed = end.p === L.start && end.row === L.digits;
+  let art = each(p => {
+    if (L.digits[p] === '.') return '';
+    const piece = p === L.cup ? milk(0,0) : biscuit(0,0,L.digits[p],1,L.twist.includes(p));
+    const pick = choices.some(c => c.p === p);
+    return (end.row[p] !== '.' ? piece : fade(piece, pick ? 0.78 : 0.31)) +
+      (p === L.start ? flag(21,-4,0.47) : '') +
+      (pick ? ring(0,0,77,77,M) : '');
+  });
+  for (let i = 1; i < path.length; i++) {
+    const [x,y] = pt(path[i].p), [X,Y] = pt(path[i-1].p);
+    const angle = (path[i].out - 1) * 90;
+    art += group((x+X)/2, (y+Y)/2, dirMark(0,0,1,M,0.85), z, angle);
+  }
+  for (const c of choices) {
+    art += focusBox(c.p,...pt(c.p),u*0.95,u*0.95,'',t('piece')+' '+(c.p+1));
+  }
+  art += dot(...pt(end.p),u*0.49,N,A,3);
+  board.innerHTML = defs + art;
+  el('moves').textContent = path.length-1;
+  el('message').className = '';
+  el('message').textContent = t(closed ? 'clear' : choices.length ? 'restoreTrail' : 'stuck');
+  el('undo').disabled = path.length <= 1;
+  el('undo').querySelector('em').textContent = el('undo').title = t('undo');
+  el('undo').className = '';
+  el('redo').disabled = !future.length;
+  el('route').disabled = el('hint').disabled = true;
+  el('actions').innerHTML = '<button data-a="reverse" class="lead">↩ ' + t('close') + '</button>';
+}
 function selectStack(p) {
+  if (backwards) return rebuild(p);
   const entry = Object.entries(valid).find(([k, s]) => s.p === p);
   if (entry) act(entry[0]);
   else warn('blocked');
 }
-const controls = () => [ui('lines', '', aids)];
+const controls = () => [ui('lines', '', aids), ...(aids ? [ui('reverse')] : [])];
 function handleTool(k) {
+  if (k === 'reverse' && aids && !done(L,S)) {
+    if (backwards) {
+      backwards = null;
+      draw();
+    } else resetPlate();
+    return true;
+  }
+  if (backwards) {
+    const candidates = precursors(L, backwards.path.at(-1)).filter(c => (c.out + 2) % 4 === dirs.indexOf(k));
+    if (candidates.length === 1) rebuild(candidates[0].p);
+    else warn('restoreTrail');
+    return true;
+  }
   if (k !== 'lines') return false;
   aids = !aids;
   if (aids && moves.length) seenPaths = true;
@@ -1051,6 +1135,7 @@ function store() {
   }
 }
 function go(i, resume = false) {
+  backwards = null;
   if (dialog.open) dialog.close();
   clearTimeout(delay);
   endDrag();
@@ -1116,6 +1201,10 @@ function act(k, reapply = false) {
   store();
 }
 function undo() {
+  if (backwards) {
+    if (backwards.path.length > 1) backwards.future.push(backwards.path.pop());
+    return draw();
+  }
   if (!historyStack.length) {
     restoreRun();
     return;
@@ -1130,9 +1219,14 @@ function undo() {
   store();
 }
 function redo() {
+  if (backwards) {
+    if (backwards.future.length) backwards.path.push(backwards.future.pop());
+    return draw();
+  }
   if (redoMoves.length && !dialog.open) act(redoMoves.pop(), true);
 }
 function hint() {
+  if (backwards) return;
   if (done(L, S)) {
     show('clear');
     return;
@@ -1158,10 +1252,11 @@ function warn(k) {
   }
 }
 function draw(k, before) {
-  valid = done(L, S) ? {} : options(L, S);
-  el('page').textContent = (mode === 1 ? '◆ ' : mode === 2 ? '✎ ' : '') + (index + 1) + ' / ' + pack.length;
   el('packs').textContent = t(mode === 2 ? 'studio' : mode ? 'chapter' : 'advanced');
   el('packs').classList.toggle('active', mode !== 0);
+  if (backwards) return drawPlate();
+  valid = done(L, S) ? {} : options(L, S);
+  el('page').textContent = (mode === 1 ? '◆ ' : mode === 2 ? '✎ ' : '') + (index + 1) + ' / ' + pack.length;
   el('moves').textContent = moves.length;
   el('par').textContent = L.par;
   el('best').textContent = records[index]?.best || '–';
@@ -1289,7 +1384,7 @@ function show(kind) {
             `<article><svg class="lesson" viewBox="-42 -42 84 84" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${lessons()[i]}</svg><p>${t(k)}</p></article>`,
         )
         .join('') +
-      `<p class="muted">${t('rule')}</p>`;
+      `<p class="tipLine">${t('reverse')} · ${t('restoreTrail')}</p><p class="muted">${t('rule')}</p>`;
   } else {
     detail.innerHTML = `<div class="reward">${rating(stars())}</div><div class="tally">${t('moves')} <b>${moves.length}</b> <i>★</i> ${L.par} · ${t('best')} <b>${records[index]?.best || moves.length}</b></div>${typeof payout === 'function' ? payout() : ''}<div class="muted">${t('rule')}</div><button id="review" ${records[index]?.route ? '' : 'disabled'}>▷ ${t('record')}</button><div class="tools"><button id="replay">${t('again')}</button><button id="advance" class="primary">${index + 1 < pack.length ? t('next') : t('map')} →</button></div>`;
   }
@@ -1309,7 +1404,7 @@ el('levels').onclick = () => openShelf();
 el('packs').onclick = () => openShelf(mode === 2 ? 2 : 1);
 el('undo').onclick = undo;
 el('redo').onclick = redo;
-el('reset').onclick = () => restartRun();
+el('reset').onclick = () => backwards ? resetPlate() : restartRun();
 el('hint').onclick = hint;
 el('detail').onclick = e => {
   const b = e.target.closest('button');
@@ -1450,7 +1545,8 @@ document.addEventListener('keydown', e => {
     undo();
   } else if (c === 'y') redo();
   else if (c === 'h') hint();
-  else if (c === 'r') restartRun();
+  else if (c === 'r') backwards ? resetPlate() : restartRun();
+  else if (c === '6') handleTool('reverse');
   else if (c === '?') show('help');
   else if (c === 'm') openShelf();
   else if (/^[1-8]$/.test(c)) {

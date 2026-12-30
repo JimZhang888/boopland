@@ -1,5 +1,6 @@
 BooplandI18n.register('sideways-orchard', {
   'zh-CN': {
+    steer: "从果子往下拖，在沿途的贴纸上向左或向右划。往上拖可收回。",
     title: '这块地往右掉',
     goal: '翻转重力贴，让水果横着落，离开贴纸就往下掉。把每颗果子都送进自己的篮子。',
     help: '玩法',
@@ -76,6 +77,7 @@ BooplandI18n.register('sideways-orchard', {
       '路线隐藏，只给最少翻转次数。无提示、不能撤销。每题只有一次投放机会，失手从头再来。每连过一题记一星，单独保存最高纪录。',
   },
   en: {
+    steer: "Drag a fruit down. Steer left or right on each strip. Move back up to erase.",
     title: 'Sideways Orchard',
     goal: 'Flip gravity strips to send fruit sideways. It drops again at the edge. Land every fruit in its basket.',
     help: 'How to play',
@@ -152,6 +154,7 @@ BooplandI18n.register('sideways-orchard', {
       'Routes hidden. Use only the minimum flips. No hints or undo. One drop per puzzle. A miss ends the run. Each clear earns a star toward a separate best.',
   },
   ja: {
+    steer: "果物を下へドラッグ。シールで左右に動かし、上に戻して取り消そう。",
     title: '横に落ちる果樹園',
     goal: '重力シールで果物を横に落とそう。端を越えたらまた下へ。全部の果物をおそろいのかごに届けよう。',
     help: '遊び方',
@@ -227,6 +230,7 @@ BooplandI18n.register('sideways-orchard', {
       '経路を隠して最少手数で反転。ヒント・戻すなし。各問1回だけ落とせる。失敗で最初から。連続クリア数を星で別記録。',
   },
   ko: {
+    steer: "과일을 아래로 끌고 스티커에서 좌우로 움직여요. 위로 되돌리면 취소돼요.",
     title: '옆으로 떨어지는 과수원',
     goal: '중력 스티커로 과일을 옆으로 보내요. 끝에서 다시 아래로 떨어지는 과일을 알맞은 바구니에 담아요.',
     help: '게임 방법',
@@ -303,6 +307,7 @@ BooplandI18n.register('sideways-orchard', {
       '경로 없이 최소 횟수로 뒤집어요. 힌트와 무르기 없이 한 번만 떨어뜨려요. 실패하면 처음부터. 연속 성공은 별로 따로 기록해요.',
   },
   fr: {
+    steer: "Fais descendre un fruit. Glisse à gauche ou à droite sur les bandes. Remonte pour effacer.",
     title: 'Le verger de travers',
     goal: 'Oriente les bandes de gravité pour dévier les fruits. Au bord, ils retombent. À chacun son panier !',
     help: 'Comment jouer',
@@ -381,6 +386,7 @@ BooplandI18n.register('sideways-orchard', {
       'Trajets cachés, minimum de tours. Sans indice ni retour. Un seul lâcher par énigme. Un raté et tout recommence. Chaque réussite ajoute une étoile au record séparé.',
   },
   de: {
+    steer: "Zieh Obst nach unten. Wische auf Streifen nach links oder rechts. Zurück nach oben zum Löschen.",
     title: 'Obst fällt seitwärts',
     goal: 'Wende die Streifen, damit Obst seitwärts fällt. Am Rand geht es wieder abwärts. Triff jeden Korb!',
     help: 'Spielregeln',
@@ -457,6 +463,7 @@ BooplandI18n.register('sideways-orchard', {
       'Verdeckte Wege, minimale Züge. Keine Tipps, kein Zurück. Ein Abwurf pro Rätsel. Bei einem Fehler von vorn. Jede Lösung gibt einen Stern für den eigenen Rekord.',
   },
   es: {
+    steer: "Arrastra una fruta abajo. Desliza a un lado en cada tira. Sube para borrar.",
     title: 'El huerto de lado',
     goal: 'Gira las tiras de gravedad. La fruta cae de lado y vuelve a bajar al salir. Lleva cada fruta a su cesta.',
     help: 'Cómo jugar',
@@ -535,6 +542,7 @@ BooplandI18n.register('sideways-orchard', {
       'Sin rutas, pistas ni deshacer. Usa el mínimo de giros. Un intento por prueba. Si fallas, vuelves al inicio. Cada acierto suma una estrella para tu récord aparte.',
   },
   'pt-BR': {
+    steer: "Arraste a fruta para baixo e deslize para os lados nas faixas. Suba para apagar.",
     title: 'Pomar de lado',
     goal: 'Vire as faixas de gravidade. As frutas caem de lado e voltam a descer ao sair. Acerte cada cesta.',
     help: 'Como jogar',
@@ -612,6 +620,7 @@ BooplandI18n.register('sideways-orchard', {
       'Sem rotas, dicas ou desfazer. Use o mínimo de giros. Uma queda por fase. Errou, volta ao início. Cada acerto vale uma estrela no recorde separado.',
   },
   "vi": {
+    steer: "Kéo quả xuống, vuốt trái hoặc phải trên từng dải. Kéo ngược lên để xóa.",
     "title": "Vườn quả rơi ngang",
     "goal": "Lật dải trọng lực để quả trượt ngang. Qua mép dải, quả lại rơi xuống. Đưa từng quả vào đúng giỏ.",
     "help": "Cách chơi",
@@ -686,6 +695,7 @@ BooplandI18n.register('sideways-orchard', {
     "hardRule": "Ẩn đường đi, chỉ cho đúng số lần lật tối thiểu. Không gợi ý, không hoàn tác. Mỗi câu chỉ được thả quả một lần. Trượt thì làm lại từ đầu. Qua mỗi câu được một sao, kỷ lục lưu riêng."
   },
   "tr": {
+    steer: "Meyveyi aşağı sürükle. Şeritlerde sağa veya sola kaydır. Silmek için yukarı dön.",
     "title": "Yana düşen meyveler",
     "goal": "Yer çekimi şeritlerini ters çevirerek meyveyi yana kaydır. Kenardan çıkınca tekrar aşağı düşer. Her meyveyi kendi sepetine indir.",
     "help": "Nasıl oynanır",
@@ -760,6 +770,7 @@ BooplandI18n.register('sideways-orchard', {
     "hardRule": "Yollar gizli. Yalnızca gereken en az çevirme hakkın var. İpucu ve geri alma yok. Her bulmacada tek bırakış hakkın var. Hata yaparsan başa dönersin. Her başarı bir yıldız getirir, rekor ayrı kaydedilir."
   },
   "id": {
+    steer: "Seret buah ke bawah. Geser ke kiri atau kanan di tiap pita. Naik untuk menghapus.",
     "title": "Buah Jatuh ke Samping",
     "goal": "Balik pita gravitasi agar buah meluncur ke samping. Di ujung pita, buah jatuh lagi. Masukkan setiap buah ke keranjangnya.",
     "help": "Cara bermain",
@@ -834,6 +845,7 @@ BooplandI18n.register('sideways-orchard', {
     "hardRule": "Jalur disembunyikan. Jatah membalik hanya sebanyak jumlah minimum. Tanpa petunjuk atau urung. Tiap soal hanya boleh menjatuhkan buah sekali. Jika gagal, mulai dari awal. Setiap soal bernilai satu bintang dan rekor disimpan terpisah."
   },
   "zh-TW": {
+    steer: "從果子往下拖，在沿途的貼紙上向左或向右劃。往上拖可收回。",
     "title": "這塊地往右掉",
     "goal": "翻轉重力貼，讓水果橫著落，離開貼紙就往下掉。把每顆果子都送進自己的籃子。",
     "help": "玩法",
@@ -908,6 +920,7 @@ BooplandI18n.register('sideways-orchard', {
     "hardRule": "路線隱藏，只給最少翻轉次數。無提示、不能復原。每題只有一次投放機會，失手從頭再來。每連過一題記一星，單獨儲存最高紀錄。"
   },
   "ru": {
+    steer: "Тяните фрукт вниз. На полосках ведите влево или вправо. Вернитесь вверх, чтобы стереть.",
     "title": "Фрукты падают вбок",
     "goal": "Переворачивайте полоски гравитации. По ним фрукты скользят вбок, а за краем снова падают вниз. Направьте каждый фрукт в свою корзину.",
     "help": "Как играть",
@@ -982,6 +995,7 @@ BooplandI18n.register('sideways-orchard', {
     "hardRule": "Пути скрыты, переворотов ровно столько, сколько нужно для решения. Подсказок и отмены нет. На каждую задачу даётся один сброс фруктов. При промахе серия начинается заново. За каждое решение вы получаете звезду. Рекорд хранится отдельно."
   },
   "it": {
+    steer: "Trascina un frutto in basso e spostalo a destra o sinistra sui nastri. Risali per cancellare.",
     "title": "Frutta di lato",
     "goal": "Gira le strisce di gravità per far scivolare la frutta di lato. Oltre il bordo cade di nuovo. Porta ogni frutto nel suo cesto.",
     "help": "Come si gioca",

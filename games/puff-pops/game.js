@@ -80,6 +80,10 @@
       else if(data.id===1&&!current().length)msg='plan';
       else msg=current().length%3===0?'hold':current().length%3===1?'bigger':'plan';
     }
+    if(press?.target){
+      $('#note').textContent='+'+press.cells.length**2+'  →  +'+press.target.length**2;
+      return;
+    }
     const n=joined?.cells.length||0;
     $('#note').textContent=t(msg,{n,p:n*n});
   }
@@ -168,7 +172,7 @@
     if(!solution||solution.score<0){status('bad',4000);tones([210]);return;}
     hint=group(solution.move);status('try');tones([510,690]);draw(now());
   }
-  function pop(id){
+  function pop(id,follow){
     if(transition||dialog.open||finished)return;
     const cells=group(id);
     if(!cells)return;
@@ -182,12 +186,10 @@
     const drop=moves.some(m=>m.y!==m.id%10);
     const fallEnd=100+(drop?174:0);
     const duration=reduce.matches?75:!board.length?555:fallEnd+(shift?153:0)+45;
-    transition={old,cells,moves,at:now(),fallEnd,duration,drop,shift};
+    transition={old,cells,moves,follow,at:now(),fallEnd,duration,drop,shift};
     // A true join connects survivors of two or more former groups.
-    const origin=new Map(moves.map(m=>[m.x*10+m.y,previous.find(g=>g.includes(m.id))]));
-    for(const next of options){
-      if(next.length<4||next.length<=(joined?.cells.length||0))continue;
-      if(next.some(id=>origin.get(id)!==origin.get(next[0])))joined={cells:next,at:transition.at+duration};
+    for(const next of R.connections(previous,moves,options)){
+      if(next.length>=4&&next.length>(joined?.cells.length||0))joined={cells:next,at:transition.at+duration};
     }
     effect={at:now(),cells,id,color};schedule();
     finished=!options.some(g=>g.length>1);
@@ -264,7 +266,9 @@
       A.oval(c,u,v,size*.029,size*.029,'#b3966738');
     }
     if(transition&&time-transition.at>=transition.duration){
+      const {follow}=transition;
       transition=null;
+      if(follow!=null&&!dialog.open&&!finished){pop(follow);return}
       if(finished&&!dialog.open){
         tones(board.length?[307,235]:[523,659,784,1046]);
         show('result');
@@ -276,6 +280,7 @@
       for(const id of press.cells){
         c.save();c.globalAlpha=.16;actor(board,id,...center(id),time);c.restore();
       }
+      if(press.target)highlight(press.target,time);
       for(const m of preview){
         const [x,y]=center(m.id),[u,v]=center(m.x*10+m.y);
         if(y!==v||x!==u){
@@ -283,9 +288,19 @@
           A.path(c,`M${x} ${y}V${v}H${u}`,null,'#ae7145',2);
           c.restore();
         }
-        actor(board,m.id,u,v,time);
+        const pos=m.x*10+m.y;
+        const linked=press.links.some(g=>g.includes(pos));
+        actor(board,m.id,u,v,time,press.target?.includes(pos)?'joy':'');
+        if(linked&&!press.target?.includes(pos)){
+          c.save();
+          c.strokeStyle='#237674';c.lineWidth=Math.max(1.7,size*.04);c.setLineDash([size*.08,size*.06]);
+          c.beginPath();c.arc(u,v,size*.467,0,Math.PI*2);c.stroke();c.restore();
+        }
+        if(press.keyboard&&pos===focus){
+          c.strokeStyle='#3c6585';c.lineWidth=2;c.beginPath();c.roundRect(u-size*.49,v-size*.49,size*.98,size*.98,size*.23);c.stroke();
+        }
       }
-      labelScore(press.id,press.cells.length**2);
+      if(!press.target)labelScore(press.id,press.cells.length**2);
     } else {
       const select=press?.cells||group(hover) || group(focus) || hint;
       if(select?.length>1)highlight(select,time);
@@ -316,24 +331,33 @@
     }
     if(transition||effect||!reduce.matches)schedule();
   }
+  function preview(held){
+    if(press!==held)return;
+    held.preview=[];
+    held.next=R.remove(board,held.cells,held.preview);
+    held.links=R.connections(options,held.preview,R.groups(held.next));
+    status(held.links.length?'seam':'preview');draw(now());
+  }
+  function aim(id){
+    press.target=(id!==press.id||press.keyboard)&&press.links.find(g=>g.includes(id));
+    renderNote();draw(now());
+  }
   function hit(e){
     const rect=game.getBoundingClientRect();
     const x=Math.floor((e.clientX-rect.left)/rect.width*(cols+.52)-.26);
     const y=Math.floor((rect.bottom-e.clientY)/rect.height*(rows+.52)-.26);
-    if(x>=0&&y>=0&&y<board[x]?.length)return x*10+y;
+    if(x>=0&&y>=0&&y<Math.max(board[x]?.length||0,press?.next?.[x]?.length||0))return x*10+y;
   }
   game.onpointerdown=e=>{
     if(e.button!==0||!e.isPrimary||transition||finished)return;
+    if(press?.keyboard)cancel();
+    if(press)return;
     const id=hit(e);
     if(id==null)return;
     game.setPointerCapture(e.pointerId);
     focus=hover=null;
     const held=press={id,cells:group(id),pointer:e.pointerId};
-    if(press.cells.length>1)setTimeout(()=>{
-      if(press!==held)return;
-      press.preview=[];
-      R.remove(board,press.cells,press.preview);status('preview');draw(now());
-    },330);
+    if(press.cells.length>1)setTimeout(()=>preview(held),330);
     draw(now());
   };
   function cancel(){
@@ -343,31 +367,51 @@
   game.onpointermove=e=>{
     if(!e.isPrimary||transition||finished)return;
     const id=hit(e);
+    if(press?.keyboard)return;
+    if(press?.links?.length){aim(id);return}
     if(press){if(!press.cells.includes(id))cancel();return;}
     if(e.pointerType==='mouse'&&hover!==id){hover=id;focus=null;draw(now());}
   };
   game.onpointerleave=()=>{if(!press)cancel();};
+  game.onlostpointercapture=e=>{if(press?.pointer===e.pointerId)cancel()};
   game.onpointercancel=cancel;
   game.onpointerup=e=>{
     if(press?.pointer!==e.pointerId)return;
-    const {id,cells}=press;
-    cancel();if(cells.includes(hit(e)))pop(id);
+    const {id,cells}=press,end=hit(e);
+    if(press.links?.length)aim(end);
+    const follow=press.target?.[0];
+    cancel();if(follow!=null||cells.includes(end))pop(id,follow);
   };
   game.onkeydown=e=>{
   if(e.ctrlKey||e.altKey||e.metaKey)return;
-    if(transition||finished)return;
+    if(transition||finished||(press&&!press.keyboard))return;
+    if(e.key==='Escape'){cancel();return}
     let x=Math.floor((focus??0)/10),y=(focus??0)%10;
     switch(e.key){
       case 'ArrowLeft':x--;break;
       case 'ArrowRight':x++;break;
       case 'ArrowUp':y++;break;
       case 'ArrowDown':y--;break;
-      case ' ':case 'Enter':e.preventDefault();if(!e.repeat)pop(focus??0);return;
+      case ' ':case 'Enter':{
+        e.preventDefault();if(e.repeat)return;
+        if(press){
+          const {id,target}=press;
+          cancel();if(target)pop(id,target[0]);
+        }else{
+          const id=focus??0,cells=group(id);
+          if(e.shiftKey&&cells?.length>1)preview(press={id,cells,keyboard:true});
+          else pop(id);
+        }
+        return;
+      }
       default:return;
     }
     e.preventDefault();
-    x=Math.max(0,Math.min(board.length-1,x));
-    focus=x*10+Math.max(0,Math.min(board[x].length-1,y));
+    const view=press?.next||board;
+    if(!view.length)return;
+    x=Math.max(0,Math.min(view.length-1,x));
+    focus=x*10+Math.max(0,Math.min(view[x].length-1,y));
+    if(press){aim(focus);return}
     hover=null;draw(now());
   };
   game.onfocus=()=>{if(!press&&game.matches(':focus-visible')){focus=0;draw(now());}};
@@ -449,7 +493,7 @@
         A.puff(ctx,0,206,72,49,'joy');A.puff(ctx,0,251,72,49,'joy');
       });
       pic.className='art';panel.append(pic);
-      for(const key of ['tap','plan','bigger','hold','points'])panel.append(el('p',t(key,{n:5,p:25}),'rules'));
+      for(const key of ['tap','plan','bigger','hold','chain','points'])panel.append(el('p',t(key,{n:5,p:25}),'rules'));
       actions.append(btn(t('close'),hide,true));
     }else if(mode==='result'){
       const pic=picture(won);pic.className='art';

@@ -256,3 +256,11 @@ dialog{max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,en
 }
 :root:is(:lang(ru), :lang(fr)){--hand:Georgia,serif}
 :root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }
+
+#leap{margin-block:5px 0}
+#leap[aria-pressed=true]{background:var(--pale);border-color:var(--green);color:var(--green)}
+
+@media (min-width:901px) and (max-width:1180px) and (min-aspect-ratio:11/10) {
+  :root:lang(ru) .actions button { flex-direction:column; gap:2px; font-size:14px; }
+  :root:lang(ru) .actions svg { height:18px; }
+}

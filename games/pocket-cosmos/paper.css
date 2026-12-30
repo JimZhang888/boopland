@@ -169,3 +169,7 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
 dialog[open] .sheet{display:flex;flex-direction:column;min-height:0;overflow:hidden}
 dialog[open] .sheet > .top{flex:none}
 dialog[open] .sheet > #content{min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:6px;margin:0 -4px -4px;padding:0 4px 4px}
+
+#content .ratios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#content .ratio{display:flex;flex-direction:column;min-width:0;padding:6px 2px;font-variant-numeric:tabular-nums}
+.ratio canvas{width:min(100%,92px,18dvh);height:auto;aspect-ratio:1}

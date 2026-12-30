@@ -715,7 +715,21 @@ const extraLevels = [
   room(30, '#Yr.#', '#F#..', '.o.H.', 'p.p+r', 'p..p.'),
   room(32, 'Hr..r', '...pY', 'o.p+#', '.#.##', 'p...F'),
 ];
-const templates = { C: originalLevels, A: originalExtraLevels, P: levels, Y: extraLevels };
+const specials = [
+  room(8, 'F.pr', '...p', 'HrpY', '#r#.'),
+  room(10, 'Yr#.', '.#F.', 'r#.H', 'ppp.'),
+  room(12, '.rp.', 'r#HF', 'p.pr', '..Y#'),
+  room(14, 'YrF#', 'ppp.', '.#H.', 'r#r.'),
+  room(12, '#FopY', '..H..', 'rr.##', 'pr...'),
+  room(14, 'Yr.Hr', '..p.F', '..#r#', 'p.#op'),
+  room(16, '.pYH#', '.#o.r', '..p#r', '.Fr#.'),
+  room(18, 'Y.poF', 'p##..', '.#.H.', '#r..r', '.r...'),
+  room(16, '#p#.+', 'rH#p.', '#.orp', 'F...Y'),
+  room(18, '...rF', '#.ro#', 'Hp.Y#', '+.#p#'),
+  room(20, '+..#.', '.rp.Y', '.###F', 'prp.o', '..H..'),
+  room(24, 'p.r#r', '.+roF', 'p##..', 'Yp.#H'),
+].map(l => ({ ...l, rolling: true }));
+const templates = { C: originalLevels, A: originalExtraLevels, P: levels, Y: [...extraLevels, ...specials] };
 
 const dirs = ['up', 'right', 'down', 'left'];
 function step(l, p, d) {
@@ -769,11 +783,13 @@ function options(l, s) {
     };
     let yarn = s.yarn;
     if (yarn >= 0) {
-      const next = step(l, yarn, (4 - i) % 4);
-      if (next >= 0 && !l.walls.includes(next)) {
+      // On polished floors the ball flips every mat it crosses, even flour.
+      do {
+        const next = step(l, yarn, (4 - i) % 4);
+        if (next < 0 || l.walls.includes(next)) break;
         yarn = next;
         land(yarn);
-      }
+      } while (l.rolling);
     }
     land(p);
     a[d] = { p, marks, yarn, full: s.full || p === l.fish };
@@ -1150,6 +1166,10 @@ function paint(l, s) {
           v + (offset ? 13 * z : 0),
           wool((offset ? 0.8 : 1.04) * z),
         );
+        if (l.rolling) {
+          r += group(u - 23 * z, v - 23 * z,
+            dot(0, 0, 11, '#386475', I) + line('M-6 -4L-2 0 -6 4 M0 -4L4 0 0 4', I, 2), z);
+        }
         if (cue && valid[cue]) {
           const [tx, ty] = point(valid[cue].yarn);
           r += ellipse(tx, ty, 27 * z, 27 * z, N, '#367e97', 3.4);
@@ -1163,6 +1183,7 @@ function paint(l, s) {
   );
 }
 function message(l, s) {
+  if (l.rolling && !s.full) return 'rolling';
   return s.yarn >= 0
     ? !s.full
       ? 'challenge'
@@ -1198,6 +1219,14 @@ function forecast(l, s, next) {
     [tx, ty] = point(next.yarn);
   let r = ellipse(tx, ty, 28 * z, 28 * z, N, '#337685', 3.4);
   if (s.yarn !== next.yarn) {
+    if (l.rolling) {
+      const delta = next.yarn - s.yarn;
+      const stride = Math.sign(delta) * (Math.abs(delta) < l.w ? 1 : l.w);
+      for (let i = s.yarn + stride; i !== next.yarn; i += stride) {
+        const [a, b] = point(i);
+        if (l.rugs.includes(i) || l.flour === i) r += ellipse(a, b, 30 * z, 30 * z, '#ffc55635', '#ad652a', 2.5);
+      }
+    }
     r +=
       dashed(`M${x} ${y}L${tx} ${ty}`, '#337685', 2.6) +
       arrow((x + tx) / 2, (y + ty) / 2, (Math.atan2(ty - y, tx - x) * 180) / Math.PI, '#337685', 0.78 * z);
@@ -1287,7 +1316,7 @@ let tab = 0, workshop;
 function beginStudio() {
   workshop = window.BooplandPuzzleWorkshop({
     initial: newRecipe(),
-    templates: [levels, extraLevels].map((list, set) => list.map((_, i) => newRecipe(set, i))),
+    templates: [levels, [...extraLevels, ...specials]].map((list, set) => list.map((_, i) => newRecipe(set, i))),
     t: (key, values) => BooplandI18n.t(scope + '.' + key, values),
     applyRecipe, editorArt, tileCode, isPair,
     solvePath: l => solve(l, boot(l), 70000),
@@ -1304,20 +1333,49 @@ function beginStudio() {
   });
   show('studio');
 }
-function openShelf(which = mode) {
+// Special layouts use workshop codes, so they can be remixed and shared.
+// The shelf below is a view of those same drafts and replays, not a copy.
+const specialCode = i => newRecipe(1, extraLevels.length + i);
+const specialIndex = () => mode === 2 ? specials.findIndex((_, i) => specialCode(i) === library[index]?.code) : -1;
+function specialShelf() {
+  const view = { levels: specials, drafts: {}, records: {} };
+  specials.forEach((_, i) => {
+    const key = library.findIndex(entry => entry.code === specialCode(i));
+    if (key < 0) return;
+    for (const field of ['drafts', 'records']) {
+      if (shelves[2][field][key]) view[field][i] = shelves[2][field][key];
+    }
+  });
+  return view;
+}
+function playSpecial(i) {
+  const code = specialCode(i), level = specials[i];
+  let key = library.findIndex(entry => entry.code === code);
+  if (key < 0) {
+    key = library.length;
+    library.push({ code, par: level.par });
+    shelves[2].levels.push(level);
+  }
+  enter(2, key);
+}
+function hasNext() {
+  const i = specialIndex();
+  return i >= 0 ? i + 1 < specials.length : index + 1 < pack.length;
+}
+function openShelf(which = specialIndex() >= 0 ? 3 : mode) {
   tab = which;
   show('map');
 }
 function drawShelf(detail) {
-  const shelf = shelves[tab],
+  const shelf = tab === 3 ? specialShelf() : shelves[tab],
     all = shelf.levels;
   const count = Object.keys(shelf.records).length,
     total = Object.values(shelf.records).reduce((n, r) => n + r.stars, 0);
-  const tabs = ['classic', 'advanced', 'studio']
+  const tabs = ['classic', 'advanced', 'studio', 'special']
     .map((k, i) => `<button data-tab="${i}" aria-pressed="${tab === i}">${t(k)}</button>`)
     .join('');
   const info =
-    tab === 1
+    tab === 3 ? `<p class="tipLine">${t('specialRule')}</p>` : tab === 1
       ? `<p class="tipLine"><b>${t('chapter')}</b> · ${t('challenge')}</p>`
       : tab === 2
         ? `<p class="tipLine">${t('share')}</p>`
@@ -1325,7 +1383,7 @@ function drawShelf(detail) {
   const pages = all
     .map(
       (l, i) =>
-        `<button data-i="${i}" aria-current="${mode === tab && index === i}">${i + 1}<small>${shelf.drafts[i] ? (shelf.drafts[i].used && !shelf.drafts[i].moves.length ? '✧' : '↻ ' + shelf.drafts[i].moves.length) : shelf.records[i] ? rating(shelf.records[i].stars) : '·'}</small></button>`,
+        `<button data-i="${i}" aria-current="${tab === 3 ? specialIndex() === i : mode === tab && index === i}">${i + 1}<small>${shelf.drafts[i] ? (shelf.drafts[i].used && !shelf.drafts[i].moves.length ? '✧' : '↻ ' + shelf.drafts[i].moves.length) : shelf.records[i] ? rating(shelf.records[i].stars) : '·'}</small></button>`,
     )
     .join('');
   const tally = `<div class="tally">✓ <b>${count} / ${all.length}</b><i>★</i> <b>${total} / ${all.length * 3}</b></div>`;
@@ -1512,7 +1570,8 @@ function draw(k) {
   prints.querySelector('b').textContent = count;
   prints.classList.toggle('clean', count === 0);
   prints.setAttribute('aria-label', t('prints', { count }));
-  el('page').textContent = (mode === 1 ? '◆ ' : mode === 2 ? '✎ ' : '') + (index + 1) + ' / ' + pack.length;
+  const special = specialIndex();
+  el('page').textContent = special >= 0 ? '✦ ' + (special + 1) + ' / ' + specials.length : (mode === 1 ? '◆ ' : mode === 2 ? '✎ ' : '') + (index + 1) + ' / ' + pack.length;
   el('packs').textContent = t(mode === 2 ? 'studio' : mode ? 'chapter' : 'advanced');
   el('packs').classList.toggle('active', mode !== 0);
   el('moves').textContent = moves.length;
@@ -1572,7 +1631,7 @@ function draw(k) {
             { translate: x * 0.44 + 'px ' + (y * 0.44 + rise) + 'px' },
             { translate: '0px 0px' },
           ],
-          { duration: rise !== -6 ? 290 : 165, easing: 'ease-out' },
+          { duration: rise !== -6 || (b.key === 'wool' && L.rolling) ? 290 : 165, easing: 'ease-out' },
         );
       }
     }
@@ -1591,7 +1650,7 @@ function draw(k) {
   el('undo').className = tooSoon || cue === 'undo' ? 'cue' : '';
   el('hint').disabled = finished;
   el('continue').hidden = !finished;
-  if (finished) el('continue').textContent = (index + 1 < pack.length ? t('next') : t('map')) + ' →';
+  if (finished) el('continue').textContent = (hasNext() ? t('next') : t('map')) + ' →';
 }
 const rating = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 function drawFrame() {
@@ -1633,7 +1692,7 @@ function show(kind) {
     };
     drawFrame();
   } else if (kind === 'help') {
-    detail.innerHTML =
+    detail.innerHTML = (L.rolling ? `<p class="tipLine">${t('specialRule')}</p>` : '') +
       (mode && hasVariant(L)
         ? `<h3>${t('chapter')}</h3><p class="tipLine">${t(L.echo?.length === 2 ? 'echo2' : 'challenge')} ${t('extra')}</p>`
         : '') +
@@ -1645,7 +1704,7 @@ function show(kind) {
         .join('') +
       `<p class="muted">${t('rule')}</p>`;
   } else {
-    detail.innerHTML = `<div class="reward">${rating(stars())}</div><div class="tally">${t('moves')} <b>${moves.length}</b> <i>★</i> ${L.par} · ${t('best')} <b>${records[index]?.best || moves.length}</b></div><div class="muted">${t('rule')}</div><button id="review" ${records[index]?.route ? '' : 'disabled'}>▷ ${t('record')}</button><div class="tools"><button id="replay">${t('again')}</button><button id="advance" class="primary">${index + 1 < pack.length ? t('next') : t('map')} →</button></div>`;
+    detail.innerHTML = `<div class="reward">${rating(stars())}</div><div class="tally">${t('moves')} <b>${moves.length}</b> <i>★</i> ${L.par} · ${t('best')} <b>${records[index]?.best || moves.length}</b></div><div class="muted">${t('rule')}</div><button id="review" ${records[index]?.route ? '' : 'disabled'}>▷ ${t('record')}</button><div class="tools"><button id="replay">${t('again')}</button><button id="advance" class="primary">${hasNext() ? t('next') : t('map')} →</button></div>`;
   }
   if (note) detail.insertAdjacentHTML('beforeend', `<p class="muted">${note}</p>`);
   if (!dialog.open) dialog.showModal();
@@ -1654,7 +1713,10 @@ function show(kind) {
     detail.querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest' });
 }
 function next() {
-  index + 1 < pack.length ? go(index + 1, 'map') : openShelf();
+  if (!hasNext()) return openShelf();
+  const i = specialIndex();
+  if (i >= 0) playSpecial(i + 1);
+  else go(index + 1, 'map');
 }
 el('close').onclick = () => dialog.close();
 el('help').onclick = () => show('help');
@@ -1686,6 +1748,7 @@ el('detail').onclick = e => {
   } else if (b.id === 'replay') go(index);
   else if (b.dataset.i !== undefined) {
     const v = Number(b.dataset.i);
+    if (tab === 3) return playSpecial(v);
     if (index === v && mode === tab) dialog.close();
     else enter(tab, v);
   }

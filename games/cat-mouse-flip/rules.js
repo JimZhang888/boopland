@@ -15,14 +15,15 @@
     }
     return false
   }
-  function moves(a, side) {
+  const paw = i => i===1 || i===3 || i===11 || i===13
+  function moves(a, side, paws=false) {
     const options = []
     for (let i=0; i<15; i++) if (ours(a[i],side)) {
       for (const j of steps[Math.abs(a[i])][i]) {
         if (!legal(a[i],a[j],side)) continue
         const b = a.slice(), hit = a[j]
         b[i] = 0
-        b[j] = 3*side-a[i]
+        b[j] = paws && paw(j) ? a[i] : 3*side-a[i]
         const reason = hit === 3 ? 'cheese' : hit && !b.some(v=>ours(v,-side)) ? 'clear' :
           !mobile(b,-side) ? 'blocked' : ''
         options.push({i,j,b,hit,side,reason})
@@ -80,8 +81,8 @@
     }
     return score
   }
-  function duel(a,side,past,skill) {
-    const options=moves(a,side)
+  function duel(a,side,past,skill,paws=false) {
+    const options=moves(a,side,paws)
     if (!options.length || options[0].reason) return options[0]
     const pick=arr=>arr[Math.floor(Math.random()*arr.length)]
     if (skill===0) return pick(options)
@@ -96,7 +97,7 @@
       if (d===1) return -rate(m.b,-m.side)
       history.push(key(m.b,-m.side))
       let reply=-Infinity
-      for (const r of moves(m.b,-m.side)) {
+      for (const r of moves(m.b,-m.side,paws)) {
         reply=Math.max(reply,score(r,d-1,-beta,-alpha))
         beta=Math.min(beta,-reply)
         if (alpha>=beta || nodes>cutoff) break
@@ -113,5 +114,5 @@
     }
     return best
   }
-  root.FlipRules={ours, moves, result, key, solve, duel, cap}
+  root.FlipRules={paw, ours, moves, result, key, solve, duel, cap}
 })(typeof window==='undefined' ? module.exports : window)

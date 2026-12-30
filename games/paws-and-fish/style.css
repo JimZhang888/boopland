@@ -188,3 +188,5 @@ h2 {font-size:25px}
   .duo .pad {align-self:stretch}
 }
 
+
+.pad.maneuver::after{border:3px solid #ffdb83;box-shadow:0 0 9px #ffd97488 inset}

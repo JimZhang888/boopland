@@ -192,6 +192,23 @@ const PencilFences = (() => {
     trace.push({reason:result.fail,rule:result.rule});
     return trace;
   }
-  return { build, inspect, hint, solve, mistake, explain, EMPTY, FENCE, CROSS };
+  // Adjacent plots share an edge. Toggling just the perimeter moves bends
+  // without changing which posts have an odd number of rails.
+  function flipPlots(grid, marks, plots) {
+    const perimeter = new Set();
+    for (const i of new Set(plots)) {
+      if (!grid.cells[i]) return null;
+      for (const id of grid.cells[i].edges) {
+        if (!perimeter.delete(id)) perimeter.add(id);
+      }
+    }
+    const next = marks.slice();
+    for (const id of perimeter) {
+      if (marks[id] === CROSS) return null;
+      next[id] = marks[id] === FENCE ? EMPTY : FENCE;
+    }
+    return next;
+  }
+  return { build, flipPlots, inspect, hint, solve, mistake, explain, EMPTY, FENCE, CROSS };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PencilFences;

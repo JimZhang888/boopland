@@ -47,9 +47,17 @@
     }
     return out;
   }
+  // Legacy orders are square numbers. A delayed move spends one beat and
+  // one wind at its starting square, where the toy can still block or be tagged.
+  const target=order=>order?.delay===1?order.to:order;
   function read(s,side,dest) {
     if(!Array.isArray(dest)||dest.length!==3) return null;
-    const moves=dest.map((to,j)=>options(s,j+3*side).find(m=>m.to===to));
+    const moves=Array.from(dest,(order,j)=>{
+      const i=j+3*side,m=options(s,i).find(q=>q.to===target(order));
+      if(!m||order?.delay!==1)return m;
+      if(!m.cost||m.cost>=3)return null;
+      return {cost:m.cost+1,path:[s.at[i],...m.path]};
+    });
     if(moves.some(m=>!m))return null;
     const cost=moves.reduce((a,m)=>a+m.cost,0);
     return cost<=budget ? {cost,paths:moves.map(m=>m.path)} : null;
@@ -184,5 +192,5 @@
     }
     return order;
   }
-  return {start,options,read,play,ai,budget,rounds,toys,layouts};
+  return {start,options,read,target,play,ai,budget,rounds,toys,layouts};
 });

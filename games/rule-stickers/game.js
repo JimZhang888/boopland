@@ -4590,20 +4590,32 @@ function play(l, s, a) {
   if (a === 'go') {
     const bad = error(l, s);
     if (bad) return { ...s, bad };
+    // Test the bridge, bell and switches with this turn's stickers first.
+    const { sticker, ...next } = s;
+    if (sticker?.peel) {
+      next[sticker.row] = sticker.home;
+      next.used = true;
+    }
     const reverse = !!l.flip?.includes(s.i);
     return {
-      ...s,
+      ...next,
       i: s.i + 1,
       keys: falls(l, s),
       fixed: false,
-      air: reverse ? s.hush : s.air,
-      hush: reverse ? s.air : s.hush,
+      air: reverse ? next.hush : next.air,
+      hush: reverse ? next.air : next.hush,
     };
   }
+  if (a === 'p0' && s.sticker)
+    return { ...s, sticker: { ...s.sticker, peel: !s.sticker.peel } };
   if (s.fixed) return;
-  if (inside(a, 'a', 3) && s.air !== number(a)) return { ...s, air: number(a), fixed: true };
-  if (inside(a, 'b', 3) && l.sound)
-    return { ...s, hush: s.hush === number(a) ? -1 : number(a), fixed: true };
+  const row = inside(a, 'a', 3) ? 'air' : l.sound && inside(a, 'b', 3) ? 'hush' : '';
+  if (!row || (row === 'air' && s.air === number(a))) return;
+  const now = s[row] === number(a) ? -1 : number(a);
+  const next = { ...s, [row]: now, fixed: true };
+  if (!s.used && s[row] >= 0 && now >= 0 && s.i + 1 < l.steps.length && !l.flip?.includes(s.i))
+    next.sticker = { target: a, row, home: s[row], peel: false };
+  return next;
 }
 function solve(l, s) {
   if (done(l, s)) return [];
@@ -4871,7 +4883,8 @@ function guide(l, s) {
   );
 }
 function hint(l, s) {
-  const a = solve(l, s)?.[0] ?? 'undo';
+  let a = solve(l, s)?.[0] ?? 'undo';
+  if (a === 'undo' && !s.bad && s.sticker && solve(l, play(l, s, 'p0'))) a = s.sticker.target;
   if (typeof hintFocus === 'function') hintFocus(a);
   return a;
 }
@@ -5024,6 +5037,16 @@ function render(l, s, before = null, f = 1) {
       )
     );
   });
+  if (s.sticker && !s.bad) {
+    const { row, home, peel } = s.sticker;
+    const y = extension + (l.sound ? (row === 'hush' ? 334 : 267) : 296);
+    const x = 138 + 103 * s[row], back = 138 + 103 * home;
+    let mark = dot(x - 30, y - 15, 12, peel ? M : I, M) + label(x - 30, y - 15, '↶', 20, peel ? I : M);
+    if (peel)
+      mark += rect(back - 43, y - 28, 86, 56, N, 11, M, 3, 'stroke-dasharray="6 4"') +
+        arrow(back + (x > back ? 29 : -29), y, x > back ? 180 : 0, M, 0.53);
+    v += group(0, 0, mark, 1, 0, 'pointer-events="none"');
+  }
   if (l.flip?.includes(s.i) && !s.bad) {
     v += group(
       88,
@@ -5051,7 +5074,8 @@ const statusLine = (l, s) => {
       : l.flip && s.i === 0
         ? t('extraRules')
         : text;
-  return report(s, s.bad || (s.fixed ? 'locked' : l.sound ? 'sound' : 'guide')) + '\n' + foresight;
+  const ready = s.sticker ? (s.sticker.peel ? 'returning' : 'peel') : 'locked';
+  return report(s, s.bad || (s.fixed ? ready : l.sound ? 'sound' : 'guide')) + '\n' + foresight;
 };
 function legend(l, s, j) {
   const [parts, bell] = l.steps[j];
@@ -5078,6 +5102,10 @@ function commands(l, s) {
 }
 function widget(a) {
   if ((a[0] === 'a' || a[0] === 'b') && state.fixed && !complete() && !state.bad) {
+    if (state.sticker?.target === a) {
+      showMove('p0');
+      return true;
+    }
     el('message').textContent = t('locked');
     el('message').className = 'warn';
     return true;
@@ -5147,6 +5175,7 @@ function rules(l) {
   return [
     [ban(0, 0), t('guide')],
     [gong(0, 0, 1.55), t('zoomTip')],
+    [fruit(0, -17, 0) + label(0, -20, '↶', 24, M) + fruit(1, 17, 0), t('peel') + ' ' + t('returning')],
     [fruit(0, 0, -6, 1.28) + plinth(0, 22, 59), t('switch')],
     ...(l.sound ? [[ban(0, 0, 1, true), t('sound') + ' ' + t('quiet')]] : []),
   ];

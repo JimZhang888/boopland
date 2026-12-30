@@ -52,6 +52,9 @@
         state.order=tray(s.order,Recipes[s.level].budget);
       }
       state.studio=tray(s.studio,80);
+      if(validPiece(s.study?.target)&&D.twinTarget(s.study.target)){
+        state.study={...tray(s.study,80),target:s.study.target};
+      }
       state.free=s.free===true;
       if(Number.isInteger(s.flavor)&&A.flavors[s.flavor])state.flavor=s.flavor;
       if(Array.isArray(s.box))state.box=s.box.filter(validPiece).slice(0,36);
@@ -84,19 +87,20 @@
   const fine=$('fine'),lens=$('loupe'),lensCtx=lens.getContext('2d');
   const left=()=>recipe.budget-run.cuts.length;
   const need=()=>targets.filter(Boolean).length;
+  const copying=()=>state.free&&!!state.study;
   const bonus=()=>!state.free&&run.extra===true;
-  const good=()=>!match.empty&&match.piece.parts===1&&(state.free||match.hit);
+  const good=()=>!match.empty&&match.piece.parts===1&&(state.free&&!copying()||match.hit);
   const flavor=()=>state.free?state.flavor:0;
   const stars=n=>[1,2,3].map(i=>icon('moon',i<=n?'':'faded')).join('');
   const biscuit=e=>A.biscuit(e,e.f);
   function readBoard(){
-    run=state.free?state.studio:state.order;
+    run=copying()?state.study:state.free?state.studio:state.order;
     recipe=Recipes[state.level];
     sheet=state.free?[]:[...recipe.start];
-    targets=state.free?[]:recipe.goals.slice();
+    targets=copying()?[D.twinTarget(run.target)]:state.free?[]:recipe.goals.slice();
     served=[];slots=[];
     for(const p of run.cuts){
-      const m=D.judge(p,sheet,targets,recipe.threshold);
+      const m=D.judge(p,sheet,targets,copying() ? .93 : recipe.threshold);
       sheet.push(p);
       const e={...m.piece,f:p.f,angle:m.angle,score:m.score,pos:p};
       if(state.free){if(!m.empty&&e.parts===1)served.push(e);}
@@ -129,6 +133,7 @@
     return 1+Number(efficient)+Number(precise&&!run.hinted);
   }
   function outcome(){
+    if(copying()&&served.at(-1)?.score>=.93&&served.at(-1).pos===run.cuts.at(-1))return 'twin';
     if(state.free||bonus())return '';
     if(!need())return 'win';
     if(left()<need())return 'lose';
@@ -137,7 +142,8 @@
   function say(){
     let k=message || helpKey;
     if(!k) {
-      if(bonus())k='extraGuide';
+      if(copying())k='copyHelp';
+      else if(bonus())k='extraGuide';
       else if(state.free)k=!sheet.length?'create':served.length?'collect':'whole';
       else if(state.level>=4&&state.level<7&&!run.cuts.length)k='peek';
       else if(!run.cuts.length)k=state.level===0?'begin':!sheet.length?'start':state.level<4?'overlap':'turn';
@@ -165,7 +171,7 @@
       ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(-.14,0);ctx.lineTo(.14,0);
       ctx.moveTo(0,-.14);ctx.lineTo(0,.14);ctx.stroke();ctx.restore();
     }
-    A.live(ctx,cursor,match,state.free);
+    A.live(ctx,cursor,match,state.free&&!copying());
     if(guide){
       ctx.save();
       ctx.fillStyle='#fffef2';ctx.strokeStyle='#326044';ctx.lineWidth=.048;
@@ -176,7 +182,7 @@
     const open=!screen&&(pointer!==null||pinned||shiftLens||padLens);
     lens.hidden=!open;
     fine.setAttribute('aria-pressed',String(open));
-    const tip=T(open&&!state.free&&(match.index>=0||bonus())?'guideLine':'adjust');
+    const tip=T(open&&(!state.free||copying())&&(match.index>=0||bonus())?'guideLine':'adjust');
     const label=$('zoomLabel').lastElementChild;
     if(label.textContent!==tip)label.textContent=tip;
     if(!open){corner=null;return;}
@@ -201,17 +207,17 @@
     else if(guide&&snap&&D.dist(raw,guide)<.18)cursor=guide;
     else cursor=snap&&!state.free?D.snap(raw,sheet,targets,recipe.threshold,touchRadius):raw;
     run.aim=cursor;
-    match=D.judge(cursor,sheet,targets,recipe.threshold);
+    match=D.judge(cursor,sheet,targets,copying() ? .93 : recipe.threshold);
     if(bonus())match.hit=D.clearRound(cursor,sheet);
     const sample=$('sample').getContext('2d');
     sample.clearRect(0,0,160,160);
     if(!match.empty)sample.drawImage(A.biscuit(match.piece,flavor(),160),0,0);
     const percent=(match.hit?Math.round:Math.floor)(match.score*100);
     const ok=good();
-    const label=match.empty?'empty':bonus()?(match.hit?'round':'bite'):match.piece.parts!==1?'split':state.free?'whole':match.hit?'fits':'fit';
+    const label=match.empty?'empty':bonus()?(match.hit?'round':'bite'):match.piece.parts!==1?'split':state.free&&!copying()?'whole':match.hit?'fits':'fit';
     $('status').innerHTML=ok?icon('check'):'';
     $('status').append(T(label,{n:percent}));
-    $('gauge').hidden=state.free||bonus();
+    $('gauge').hidden=state.free&&!copying()||bonus();
     $('gauge').firstChild.style.width=percent+'%';
     document.querySelector('.readout').classList.toggle('off',!ok);
     $('press').disabled=match.empty||pointer!==null||(bonus()&&!match.hit);
@@ -261,12 +267,19 @@
       }
       $('count').textContent='× '+run.rounds.length;
     }else if(state.free){
-      const last=served.slice(-5);
-      for(let i=0;i<5;i++){
+      if(copying()){
+        const reference=document.createElement('button');
+        reference.id='model';reference.className='slot current';reference.title=T('copyHelp');
+        reference.setAttribute('aria-label',T('copyHelp'));
+        reference.append(A.biscuit(targets[0],run.target.f));
+        reference.onclick=()=>notice('copyHelp');list.append(reference);
+      }
+      const slots=copying()?4:5,last=served.slice(-slots);
+      for(let i=0;i<slots;i++){
         const cell=document.createElement(last[i]?'button':'div');cell.className='slot';
         drawSlot(cell,last[i],true);list.append(cell);
       }
-      $('count').textContent=state.box.length+' / 36';
+      $('count').textContent=copying()?'× '+run.cuts.length:state.box.length+' / 36';
     }else{
       targets.forEach((t,i)=>{
         const cell=document.createElement(t?'button':'div');cell.className='slot';
@@ -290,7 +303,8 @@
     $('stamps').innerHTML=free?'':stars(state.best[state.level]||0);
     $('stamps').setAttribute('aria-label',free?'':T('best',{n:state.best[state.level]||0}));
     buttonText('assist',bonus()?'finish':free?'keep':'hint',bonus()?'check':free?'heart':'hint');
-    $('assist').disabled=free&&!served.length;
+    if(copying())buttonText('assist','free','back');
+    $('assist').disabled=!copying()&&free&&!served.length;
     $('revert').disabled=bonus()?!run.rounds.length:!run.cuts.length;
     const stock=$('stock');stock.classList.toggle('flavors',free);stock.replaceChildren();
     if(bonus()){
@@ -339,7 +353,8 @@
   function restart(){
     if(bonus()){beginBonus();return;}
     close();clearGuide();
-    if(state.free)state.studio=emptyBoard();else state.order=emptyBoard();
+    if(copying())state.study={...emptyBoard(),target:run.target};
+    else if(state.free)state.studio=emptyBoard();else state.order=emptyBoard();
     refresh();
   }
   function choose(i){
@@ -362,7 +377,7 @@
   }
   function fly(m,p){
     if(motion.matches)return;
-    const tile=bonus()?$('rail').children[run.rounds.length-1]:state.free?$('rail').children[Math.min(4,served.length-1)]:$('rail').children[m.index];
+    const tile=bonus()?$('rail').children[run.rounds.length-1]:state.free?$('rail').children[Math.min(4,served.length-(copying()?0:1))]:$('rail').children[m.index];
     const ok=m.piece.parts===1&&(state.free||m.hit);
     const r=board.getBoundingClientRect(),d=r.width/4;
     const x=r.left+p.x*d/2-d/2,y=r.top+p.y*d/2-d/2;
@@ -404,7 +419,11 @@
   }
   // A worked layout is a fallback. When players made their own holes, look
   // for a useful cut around those holes or at an intersection of constraints.
+  function leaveStudy(){
+    close();clearGuide();delete state.study;refresh();
+  }
   function hint(){
+    if(copying()){leaveStudy();return;}
     if(bonus()){run.extra=false;clearGuide();refresh();return;}
     if(state.free){
       if(served.length)favorite(served.at(-1));
@@ -418,7 +437,7 @@
       let value=0;
       const test=p=>{
         if(!D.inside(p))return;
-        const j=D.judge(p,sheet,targets,recipe.threshold);
+        const j=D.judge(p,sheet,targets,copying() ? .93 : recipe.threshold);
         if(!j.hit)return;
         const rank=j.score+(targets[j.index].holes.length>1?.12:0);
         if(rank>value){value=rank;guide=p;}
@@ -483,6 +502,7 @@
       act('resume',close,true);
     }else if(type==='help'){
       tag(body,'div','platter').append(...[Recipes[0].goals[0],Recipes[0].goals[1],Recipes[4].goals[2],Recipes[24].goals[0]].map(v=>A.biscuit(v)));
+      if(copying())line(T('copyHelp'),'rules');
       if(bonus())line(T('extraRules'),'rules');
       for(const k of [bonus()?'extraGuide':state.free?'freeRules':'rules','drag','detailHelp','keys','pad'])line(T(k,{n:Math.round(recipe.threshold*100)}),'rules',k==='pad'?'small':'p');
       if(!state.free&&!bonus()){line(T('inspect'),'rules','small');line(T('par',{n:recipe.path.length})+' · '+T('medals'),'rules','small');}
@@ -550,9 +570,21 @@
         });
       }
       act('resume',close,true);
+    }else if(type==='twin'){
+      const piece=served.at(-1);
+      tag(body,'div','platter').append(A.biscuit(targets[0],run.target.f),biscuit(piece));
+      line(T('fits',{n:Math.round(piece.score*100)})+' · '+T('cut')+' × '+run.cuts.length);
+      act('free',leaveStudy,true);
+      act('retry',restart);
+      act('undo',undo);
     }else if(type==='detail'){
       const e=state.box[detail],c=A.biscuit(D.shape(e.holes),e.f,560);
       c.className='large';body.append(c);title.textContent=T('flavor'+e.f);
+      if(D.twinTarget(e)){
+        line(T('copyHelp'));
+        act('copy',()=>{close();clearGuide();state.study={...emptyBoard(),target:e};refresh();});
+        actions.lastElementChild.id='copy-biscuit';
+      }
       act('remove',()=>{state.box.splice(detail,1);save();rail();show('album');});
       act('album',()=>show('album'),true);
       $('dismiss').onclick=()=>show('album');

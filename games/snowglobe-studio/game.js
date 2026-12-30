@@ -6,6 +6,38 @@
     count = 24,
     story = serial === 442 || serial === 466;
   const text = {
+    ventTip: [
+      "点左边风口换向，上下拖动调高度。",
+      "Tap the left vent to turn it. Drag up or down to set its height.",
+      "左の送風口を押して向きを変え、上下にドラッグで高さを調整。",
+      "왼쪽 바람구멍을 눌러 방향을 바꾸고 위아래로 끌어 높이를 맞춰요.",
+      "Touchez l’aération à gauche pour changer le sens, glissez pour la hauteur.",
+      "Linke Düse antippen, nach oben oder unten verschieben.",
+      "Toca la boquilla izquierda para girarla. Arrastra para subir o bajar.",
+      "Toque na saída esquerda para girar. Arraste para ajustar a altura.",
+      "Chạm cửa gió trái để đổi hướng, kéo lên xuống để chỉnh độ cao.",
+      "Soldaki ağza dokunarak yönü, sürükleyerek yüksekliği ayarla.",
+      "Ketuk lubang kiri untuk mengubah arah. Geser untuk mengatur tinggi.",
+      "點左邊風口換向，上下拖動調高度。",
+      "Нажмите на сопло слева для смены направления. Тяните вверх или вниз.",
+      "Tocca il getto a sinistra per invertirlo. Trascina per alzarlo o abbassarlo.",
+    ],
+    ventHelp: [
+      "雪花越过虚线时会被横风吹偏。V 可切换右吹、左吹或关闭，↑ ↓ 移动风口。",
+      "Flakes get a sideways push when they cross the dashed line. V cycles right, left and off. ↑ ↓ move the vent.",
+      "点線を越えると横風が吹きます。Vで右・左・切、↑ ↓で高さを変更。",
+      "점선을 지나면 눈이 옆으로 밀려요. V로 오른쪽, 왼쪽, 끄기를 바꾸고 ↑ ↓로 높이를 맞춰요.",
+      "Les flocons dévient en passant les pointillés. V alterne droite, gauche et arrêt. ↑ ↓ pour la hauteur.",
+      "An der gestrichelten Linie lenkt ein Luftstoß den Schnee ab. V schaltet rechts, links, aus. ↑ ↓ für die Höhe.",
+      "Los copos se desvían al cruzar la línea discontinua. V alterna derecha, izquierda y apagado. ↑ ↓ ajustan la altura.",
+      "Os flocos desviam ao cruzar a linha tracejada. V alterna direita, esquerda e desligado. ↑ ↓ ajustam a altura.",
+      "Tuyết bị đẩy ngang khi qua đường đứt nét. V đổi phải, trái và tắt. ↑ ↓ chỉnh độ cao.",
+      "Kar taneleri kesikli çizgiyi geçince yana savrulur. V sağ, sol ve kapalı arasında geçiş yapar. ↑ ↓ yükseklik ayarı.",
+      "Salju terdorong ke samping saat melintasi garis putus-putus. V berganti kanan, kiri, mati. ↑ ↓ mengatur tinggi.",
+      "雪花越過虛線時會被橫風吹偏。V 可切換右吹、左吹或關閉，↑ ↓ 移動風口。",
+      "За пунктиром снег сдувает в сторону. V переключает вправо, влево и выкл. ↑ ↓ меняют высоту.",
+      "I fiocchi deviano superando la linea tratteggiata. V alterna destra, sinistra e spento. ↑ ↓ per l’altezza.",
+    ],
     title: [
       '摇一场小雪',
       'A Little Snowfall',
@@ -925,7 +957,7 @@
   function help() {
     panel(t('help'), help);
     sheet.append(element('p', t('desc')), element('p', t('guide')));
-    if (text.extra) sheet.append(element('p', t('extra')));
+    if (text.extra) sheet.append(element('p', t('extra')), element('p', t('ventTip') + ' ' + t('ventHelp')));
     if (text.rules) sheet.append(element('h2', t('branch')), element('p', t('rules')));
     sheet.append(element('p', t('keys'), 'keys'), button(t('resume'), close, 'prime'));
   }
@@ -1253,10 +1285,19 @@
           if (record) points.push([x, y, elapsed]);
         }
         to(x, y);
-        let held = false;
+        // Apply a single gust on crossing the vent. Snow already caught on a roof stays there.
+        let held = false, gust = s.vent || 0;
+        function drift(bottom) {
+          const h = s.ventY ?? 220;
+          if (gust && bottom >= h) {
+            if (y < h) to(clamp(x + v * (h - y), 69, 411), h);
+            v += gust * 0.37;
+            gust = 0;
+          }
+          return x + v * (bottom - y);
+        }
         for (const p of layers) {
-          let d = p.y - y,
-            xx = clamp(x + v * d, 69, 411);
+          let xx = clamp(drift(p.y), 69, 411);
           if (abs(xx - p.ox) > p.r) {
             to(xx, p.y);
             continue;
@@ -1271,7 +1312,7 @@
           v = v * 0.47 + sign * 0.14;
         }
         if (!held) {
-          let X = clamp(x + v * (320 - y), 84, 396),
+          let X = clamp(drift(320), 84, 396),
             k = X < 158 ? 0 : X > 322 ? 2 : 1;
           if (k === 1 && (X < 201 || X > 279)) k = -1;
           if (k >= 0) result[k]++;
@@ -1342,7 +1383,7 @@
       U.flakes = f.flakes;
     }
     function setup() {
-      return { pos: [...S.pos], dir: [...S.dir], wind: S.wind };
+      return { pos: [...S.pos], dir: [...S.dir], wind: S.wind, vent: S.vent || 0, ventY: S.ventY ?? 220 };
     }
     function beforeEdit() {
       if (S.shaken) S.prior = setup();
@@ -1352,7 +1393,7 @@
       if (!S.shaken || !S.prior || U.storm) return;
       mutate(() => {
         let old = setup();
-        Object.assign(S, S.prior);
+        Object.assign(S, { vent: 0, ventY: 220 }, S.prior);
         S.prior = old;
         U = {};
         settle();
@@ -1454,7 +1495,7 @@
       }
     }
     function trajectories() {
-      const signature = JSON.stringify([S.pos, S.dir, S.wind]);
+      const signature = JSON.stringify([S.pos, S.dir, S.wind, S.vent, S.ventY]);
       if (U.signature !== signature) {
         U.preview = fall(S, true).flakes.filter((_, i) => i % 19 === 1);
         U.signature = signature;
@@ -1486,6 +1527,12 @@
       }
       path('M39 356Q123 334 220 347Q315 329 462 352V434H10Z', '#fffbea', null);
       house();
+      if (S.vent && !paintOnly) {
+        const h = S.ventY ?? 220;
+        line('M45 ' + h + 'H435', '#43727cc4', 2, [7, 8]);
+        for (const x of [92, 240, 388])
+          at(x, h, () => line('M-5 -5L3 0L-5 5', '#346770', 3), S.vent < 0 ? pi : 0);
+      }
       for (let p of parts(S)) limb(p);
       if (S.shaken) {
         if (!U.flakes) settle();
@@ -1496,6 +1543,15 @@
       C.restore();
       circle(240, 212, 197, null, '#fff8daac', 3);
       circle(240, 212, 201, null, '#67878b', 1.8);
+      if (!paintOnly) {
+        line('M28 140V290', '#adc5bf', 4);
+        at(28, S.ventY ?? 220, () => {
+          circle(0, 0, 22, S.vent ? '#e1f3eb' : white, '#346770', 2.2);
+          line('M-12 -6H2Q11 -6 5 -11M-14 0H12M-10 6H5Q13 7 6 12', '#346770', 2.5);
+          if (S.vent) line('M5 -6L12 0L5 6', '#346770', 2.6);
+          else line('M-12 13L12 -13', red, 2.7);
+        }, S.vent < 0 ? pi : 0);
+      }
       line('M67 156Q76 104 123 72', '#fffef3ad', 10);
       ellipse(139, 61, 8, 7, '#fffef3bc', null);
       line('M412 159Q424 196 418 225', '#fffef389', 7);
@@ -1567,6 +1623,9 @@
         else if (k === 'arrowleft' || k === 'arrowright')
           playAt(ox, y, ox + (k === 'arrowright' ? 23 : -23), y);
         else if (k === ' ') playAt(ox, y);
+        else if (k === 'v') playAt(28, S.ventY ?? 220);
+        else if (k === 'arrowup' || k === 'arrowdown')
+          playAt(28, S.ventY ?? 220, 28, (S.ventY ?? 220) + (k === 'arrowup' ? -10 : 10));
         else if (k === 'w') useTool(0);
         else if (k === 't') useTool(1);
         else if (k === 'c') useTool(2);
@@ -1581,12 +1640,29 @@
       down(x, y) {
         if (U.storm) return;
         if (y >= 382 && S.shaken && S.prior) return swap();
+        if (x <= 54 && abs(y - (S.ventY ?? 220)) <= 31) {
+          U.ventDrag = { start: y, orig: S.ventY ?? 220 };
+          return;
+        }
         let hit = find(x, y);
         U.start = x;
         U.hold = hit?.i;
         U.orig = S.pos[U.hold];
       },
-      move(x) {
+      move(x, y) {
+        if (U.ventDrag) {
+          const d = U.ventDrag;
+          if (abs(y - d.start) < 6 && !d.moved) return;
+          d.moved = true;
+          const h = clamp(d.orig + round((y - d.start) / 10) * 10, 140, 290);
+          if (h !== (S.ventY ?? 220)) {
+            remember();
+            beforeEdit();
+            S.ventY = h;
+            if (!S.vent) S.vent = 1;
+          }
+          return;
+        }
         if (U.hold == null) return;
         if (abs(x - U.start) >= 11.5) U.dragged = true;
         let i = U.hold,
@@ -1598,6 +1674,20 @@
         U.moved = true;
       },
       up(x, y, cancel) {
+        if (U.ventDrag) {
+          if (!cancel) {
+            this.move(x, y);
+            if (!U.ventDrag.moved) {
+              remember();
+              beforeEdit();
+              S.vent = S.vent === 1 ? -1 : S.vent === -1 ? 0 : 1;
+            }
+          }
+          U = {};
+          if (S.shaken) settle();
+          commit();
+          return;
+        }
         if (U.storm || U.start == null) return;
         if (!cancel) this.move(x);
         const i = U.hold;
@@ -1619,7 +1709,7 @@
         }
       },
       tip: () =>
-        t(U.storm ? 'drift' : S.trace ? 'traceTip' : ready() ? 'keep' : S.shaken ? 'redirect' : 'arrange'),
+        t(U.storm ? 'drift' : U.ventDrag || (S.vent && !S.shaken && !S.trace) ? 'ventTip' : S.trace ? 'traceTip' : ready() ? 'keep' : S.shaken ? 'redirect' : 'arrange'),
       status: () => t('direction') + ' ' + ['←', '↓', '→'][S.wind + 1],
       tools: () => [
         [
@@ -1649,6 +1739,8 @@
         const n = blank ? 3 : i < 3 ? 1 : i < 10 ? 2 : 3;
         const ok = s =>
           [-1, 0, 1].includes(s.wind) &&
+          (s.vent == null || [-1, 0, 1].includes(s.vent)) &&
+          (s.ventY == null || (Number.isInteger(s.ventY) && s.ventY >= 140 && s.ventY <= 290 && s.ventY % 10 === 0)) &&
           Array.isArray(s.dir) &&
           Array.isArray(s.pos) &&
           s.pos.length === n &&

@@ -97,3 +97,16 @@ h1{min-width:0;overflow-wrap:anywhere}
 @media(min-aspect-ratio:11/10) and (max-width:760px){header{gap:1px}h1{font-size:16px}}
 @media(min-aspect-ratio:11/10) and (max-width:620px){h1{font-size:14px}}
 :root:lang(vi) { --display: "Palatino Linotype", "Times New Roman", serif; }
+
+#pins .stitch,#pins #pull {
+  position:absolute; translate:-50% -50%; min-width:0; min-height:0; width:9.4%; height:9.4%;
+  border-radius:50%; color:#fff; background:transparent;
+}
+#pins .stitch.reachable { border:1px dashed #37664b; box-shadow:0 0 0 1px #fff8ce; }
+#pins .stitch[aria-pressed=true] { box-shadow:0 0 0 2px #235843,inset 0 0 0 1px #fff9d5; }
+.stitch[data-order]::after {
+  content:attr(data-order); position:absolute; bottom:-8%; left:-8%;
+  background:#235843; border-radius:50%; padding-inline:3px;
+  font:bold clamp(10px,3.6cqmin,16px)/1.16 system-ui; border:1px solid #fff7d0; pointer-events:none;
+}
+#pins #pull { left:50%; top:50%; width:11%; height:11%; background:#235843; font:bold clamp(16px,6cqmin,28px)/1 system-ui; box-shadow:0 0 0 2px #fff7d0; }

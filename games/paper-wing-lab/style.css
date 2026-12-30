@@ -125,3 +125,6 @@ dialog::backdrop{background:#36352466}
  .slot .actions{gap:5px}
  .slot .actions button{flex:1 1 auto;padding-inline:3px;font-size:14px}
 }
+
+#brake{flex-shrink:0;min-height:34px;padding:3px 9px;color:white;background:#a24726;border-radius:11px;font-size:14px;font-weight:700}
+#brake:disabled{color:#803918;background:#f8e3c3;opacity:1}

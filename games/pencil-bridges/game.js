@@ -445,17 +445,53 @@
     svg.querySelector('.ghost')?.remove();
     renderStatus();
   }
+  function propose(event) {
+    const target=document.elementFromPoint(event.clientX,event.clientY);
+    if(!target || !svg.contains(target))return null;
+    const island=target.closest('[data-node]'),span=target.closest('[data-edge]');
+    if(!island && !span)return null;
+    const toIsland=island?Number(island.dataset.node):null;
+    const toSpan=span?Number(span.dataset.edge):null;
+    if(toSpan===pointer.span)return null;
+    return E.reroute(puzzle(),session(),pointer.span,toIsland,toSpan);
+  }
+  function movingSpan(event) {
+    const check=propose(event), p=puzzle();
+    const g=svgElement('g',{class:'ghost','pointer-events':'none'});
+    function highlight(id,label,color) {
+      const e=p.edges[id], a=points[e.a], b=points[e.b];
+      const x=(a.x+b.x)/2,y=(a.y+b.y)/2;
+      g.append(svgElement('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:color,'stroke-dasharray':'6 3','stroke-width':4}));
+      g.append(svgElement('circle',{cx:x,cy:y,r:11,fill:color}));
+      g.append(svgElement('text',{x,y:y+4,'font-size':12,fill:'white','text-anchor':'middle'},label));
+    }
+    for(const id of check?.remove||[pointer.span])highlight(id,'−1','#ab4f31');
+    if(check?.ok) {
+      for(const id of check.add)highlight(id,'+1','#176654');
+      $('status').textContent=t('groups',{n:check.analysis.components})+' · '+
+        t('islandCount',{count:check.analysis.satisfied,total:p.islands.length});
+    }else {
+      const target=cursor(event), span=p.edges[pointer.span], a=points[span.a], b=points[span.b];
+      g.append(svgElement('line',{x1:(a.x+b.x)/2,y1:(a.y+b.y)/2,x2:target.x,y2:target.y,
+        stroke:'#ad5827','stroke-width':2,'stroke-dasharray':'3 4'}));
+      $('status').textContent=check?t(check.error):t('reroute');
+    }
+    svg.insertBefore(g,svg.querySelector('[data-node]'));
+  }
   svg.addEventListener('pointerdown',event=>{
     if (reviewing || event.button!==0 || !event.isPrimary || pointer) return;
     const node=event.target.closest('[data-node]');
     pointer={id:event.pointerId,node:node?Number(node.dataset.node):null,x:event.clientX,y:event.clientY};
+    const span=!node && !erasing && event.target.closest('[data-edge]');
+    if(span)pointer.span=Number(span.dataset.edge);
     svg.setPointerCapture(event.pointerId);
   });
   svg.addEventListener('pointermove',event=>{
-    if (!pointer || pointer.id!==event.pointerId || pointer.node===null) return;
+    if (!pointer || pointer.id!==event.pointerId || (pointer.node===null && pointer.span==null)) return;
     if (!pointer.drag && Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y)<7) return;
     pointer.drag=true;
     svg.querySelector('.ghost')?.remove();
+    if(pointer.span!=null){movingSpan(event);return;}
     const a=pointer.node,b=snap(event), start=points[a], end=points[b] || cursor(event);
     const check=b!==null && b!==a?E.connect(puzzle(),session(),a,b,erasing):null;
     const group=svgElement('g',{class:'ghost','pointer-events':'none'});
@@ -478,6 +514,12 @@
   });
   svg.addEventListener('pointerup',event=>{
     if (!pointer || pointer.id!==event.pointerId) return;
+    if(pointer.span!=null && pointer.drag) {
+      const proposal=propose(event);
+      cancelPointer();
+      if(proposal)accept(proposal);
+      return;
+    }
     const old=pointer, b=old.node===null?null:snap(event);
     cancelPointer();
     if (old.node!==null) {

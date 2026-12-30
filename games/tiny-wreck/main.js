@@ -84,7 +84,7 @@
   function board() {
     marked.clear();cam.overhead=false;
     cam.hover=cam.hint=focus=-1;
-    drag=null;canvas.style.cursor='grab';
+    release();
     view.clear();
     playing=alive=false;delay=acc=0;notice='';noticeTime=0;
   }
@@ -169,6 +169,7 @@
     else if(outcome)status(outcome,'','',{n:w.failed,next:w.hit.length+1});
     else if(film)status('replay','',plan.batch?'':'  ·  '+w.turn+' / '+film.ids.length);
     else if(playing)status(w.broken?'broken':w.fault||'settle','','',{n:w.failed,next:w.hit.length+1});
+    else if(cam.tug)status('aim');
     else if(notice)status(notice);
     else if(cam.hint!==-1)status(focus===-1?'hinted':'point');
     else if(staging)status(marked.size===plan.moves?'armed':'select','','',{n:plan.moves-marked.size});
@@ -176,7 +177,7 @@
     else if(plan.pads)status(plan.clocks>1?'firstPad':'firstLand');
     else if(w.turn&&plan.mat&&w.blocks.some(b=>b.kind==='clock'&&!w.hit.includes(b.id)&&b.p[1]<1.22))status('outside');
     else if(w.turn&&w.hit.length===0)status('keep');
-    else status('drag','tap');
+    else status('hold','tap');
     if(modal)sheet();
   }
   function sheet() {
@@ -210,7 +211,7 @@
   }
   function show(mode,page=Math.floor(index/perPage)) {
     chapter=page;
-    modal=mode;drag=null;
+    cancelDrag();modal=mode;
     $('veil').hidden=false;$('levels').setAttribute('aria-expanded',String(mode==='levels'));
     document.querySelector('main').inert=true;
     sheet();$('sheet').scrollTop=0;$('close').focus({preventScroll:true});
@@ -239,12 +240,13 @@
     cam.hint=cam.hover=focus=-1;notice='';noticeTime=0;
     fx('tick');refresh();paint();
   }
-  function extract(id) {
+  function extract(id,tug=null) {
     if(playing||outcome||modal)return;
     if(!plan.batch&&(!w.blocks[id]||w.blocks[id].out||w.blocks[id].kind!=='wood'))return;
+    release();
     const snapshot=film?null:JSON.parse(JSON.stringify(w));
-    if(!(plan.batch?cut(w,id):pull(w,id)))return;
-    if(!film)history.push({snapshot,id});
+    if(!(plan.batch?cut(w,id):pull(w,id,tug)))return;
+    if(!film)history.push({snapshot,id,tug});
     marked.clear();
     if(cam.overhead){cam.overhead=false;paint()}
     notice='';noticeTime=0;acc=0;playing=true;
@@ -269,7 +271,7 @@
   }
   function replay() {
     if(!outcome||!history.length)return;
-    film={ids:history.map(a=>a.id),w,result:outcome};
+    film={ids:history.map(a=>a.id),tugs:history.map(a=>a.tug),w,result:outcome};
     board();outcome='';w=world(plan);view.reset(w);
     delay=.23;refresh();paint();schedule();
   }
@@ -292,7 +294,7 @@
     const rate=slow?.4:1;
     if(noticeTime>0&&(noticeTime-=delta)<=0){notice='';refresh()}
     if(delay>0&&(delay-=delta)<=0&&film){
-      if(w.turn>=film.ids.length)endFilm();else extract(film.ids[w.turn]);
+      if(w.turn>=film.ids.length)endFilm();else extract(film.ids[w.turn],film.tugs[w.turn]);
     }
     if(playing){
       // Skip through quiet residual rocking while keeping every physics step.
@@ -313,6 +315,7 @@
     if(playing||alive||delay>0||noticeTime>0)schedule();else last=0;
   }
   function rotate(a,b=0) {
+    if(drag&&!drag.turn)cancelDrag();
     cam.yaw=(cam.yaw+a)%360;if(!cam.overhead)cam.pitch=clamp(cam.pitch+b,9,69);
     cam.hover=focus=-1;
     if(cam.hint!==-1){cam.hint=-1;refresh()}
@@ -330,20 +333,48 @@
   }
   function hint() {
     if(playing||film||outcome)return;
+    cancelDrag();
     if(cam.hint>=0){cam.hint=focus=-1;refresh();paint();return}
     if(index>=perPage){
       if(history.length||marked.has(plan.path[0])){say('firstHint');return}
-    }else if(!history.every((h,i)=>h.id===plan.path[i])){say('backHint');return}
+    }else if(!history.every((h,i)=>!h.tug&&h.id===plan.path[i])){say('backHint');return}
     assisted=true;notice='';focus=-1;reveal(plan.path[history.length]);
   }
   function point(e) {
     const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];
   }
   function aiming() {return !playing&&!film&&!outcome&&!modal}
+  function release() {
+    clearTimeout(drag?.timer);
+    drag=cam.tug=null;
+    cam.hover=-1;canvas.style.cursor='grab';
+  }
+  function cancelDrag() {
+    if(!drag)return;
+    release();refresh();paint();
+  }
+  // Screen right and screen down map to right and near on the ground plane.
+  // Store the world direction so another viewing angle never changes a replay.
+  function aim(dx,dy,reach) {
+    const d=Math.hypot(dx,dy);
+    if(d<13)return null;
+    const strength=clamp((d-10)/(reach-10),0,1)/d;
+    const a=cam.yaw*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+    return [(c*dx+s*dy)*strength,(-s*dx+c*dy)*strength];
+  }
   canvas.onpointerdown=e=>{
     if(drag||e.button!==0||modal)return;
     wake();canvas.setPointerCapture(e.pointerId);
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY,turn:false};
+    const contact=drag={id:e.pointerId,x:e.clientX,y:e.clientY,turn:false};
+    if(plan.batch||!aiming())return;
+    const [x,y]=point(e),beam=view.pick(x,y);
+    if(w.blocks[beam]?.kind!=='wood')return;
+    contact.timer=setTimeout(()=>{
+      if(drag!==contact||contact.turn||!aiming())return;
+      cam.hover=beam;
+      cam.tug={beam,x,y,dx:0,dy:0,reach:clamp(canvas.clientWidth*.2,54,88)};
+      canvas.style.cursor='crosshair';fx('tick');refresh();paint();
+    },280);
   };
   canvas.onpointermove=e=>{
     if(!drag){
@@ -355,14 +386,23 @@
     }
     if(e.pointerId!==drag.id)return;
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(cam.tug){cam.tug.dx=dx;cam.tug.dy=dy;paint();return}
     if(!drag.turn&&Math.hypot(dx,dy)<6)return;
+    clearTimeout(drag.timer);
     drag.turn=true;canvas.style.cursor='grabbing';
     rotate(-dx*.52,dy*.34);
     drag.x=e.clientX;drag.y=e.clientY;
   };
   canvas.onpointerup=e=>{
     if(!drag||e.pointerId!==drag.id)return;
-    const turn=drag.turn;drag=null;canvas.style.cursor='grab';
+    const {turn,x:startX,y:startY}=drag,held=cam.tug;
+    release();
+    if(held){
+      const tug=aim(e.clientX-startX,e.clientY-startY,held.reach);
+      if(tug&&aiming())extract(held.beam,tug);
+      else {refresh();paint()}
+      return;
+    }
     if(turn||!aiming())return;
     const [x,y]=point(e);
     let id=view.pick(x,y);
@@ -374,11 +414,11 @@
     if(id>=0&&w.blocks[id].kind==='wood')choose(id);
     else say(id<0?'drag':'wrong');
   };
-  canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(drag?.id===e.pointerId){drag=null;canvas.style.cursor='grab'}};
+  canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(drag?.id===e.pointerId)cancelDrag()};
   canvas.onpointerleave=()=>{if(!drag&&cam.hover!==-1){cam.hover=-1;paint()}};
   $('overhead').onclick=()=>{
     if(!aiming())return;
-    cam.overhead=!cam.overhead;cam.hint=cam.hover=focus=-1;notice='';
+    cancelDrag();cam.overhead=!cam.overhead;cam.hint=cam.hover=focus=-1;notice='';
     refresh();paint();
   };
   $('quick').onclick=()=>show('levels',1);
@@ -406,9 +446,21 @@
   document.addEventListener('keydown',e=>{
     if(e.altKey||e.metaKey||e.ctrlKey)return;
     if(modal){if(e.key==='Escape')hide();return}
+    if(e.key==='Escape'&&drag){cancelDrag();return}
     if(e.key==='Escape'&&film){endFilm();return}
+    if(drag&&(e.key===' '||e.key==='Enter'))return;
     if(e.key.toLowerCase()==='r'){enter(index,true);return}
     if(e.key.startsWith('Arrow')){
+      if(e.shiftKey&&!plan.batch){
+        e.preventDefault();
+        if(!e.repeat&&!drag&&aiming()&&cam.hint>=0){
+          wake();
+          const dx={ArrowLeft:-80,ArrowRight:80}[e.key]||0;
+          const dy={ArrowUp:-80,ArrowDown:80}[e.key]||0;
+          extract(cam.hint,aim(dx,dy,80));
+        }
+        return;
+      }
       e.preventDefault();
       rotate(({ArrowLeft:-15,ArrowRight:15})[e.key]||0,({ArrowUp:6,ArrowDown:-6})[e.key]||0);
     }
@@ -427,10 +479,11 @@
   });
   function pause() {
     if(raf)cancelAnimationFrame(raf);
-    raf=last=0;drag=null;
+    raf=last=0;cancelDrag();
     audio?.suspend().catch(()=>{});
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else schedule()});
+  window.addEventListener('resize',cancelDrag);
   window.addEventListener('blur',pause);
   window.addEventListener('focus',schedule);
   window.addEventListener('pagehide',pause);

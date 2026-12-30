@@ -124,6 +124,11 @@
     const until = Math.min(s.time + returnTime, (s.balls[0]?.open ?? Infinity) - .04);
     s.hit = {target, at:s.time, until, kind:s.drill?'drill':action(s,target), p,
       precise:precise && !s.ready, first:s.ready, count:ball.count};
+    // A centred opener sends a fissure across to the opposite wall.
+    // Telegraph it during the return flight, even on the fastest court.
+    if (!s.drill && s.mode==='pair' && ball.count===1 && precise && s.wall[1-target]>0) {
+      s.weak=1-target;
+    }
     s.ready = false;
     return true;
   }

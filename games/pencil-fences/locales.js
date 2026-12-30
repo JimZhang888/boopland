@@ -1,6 +1,9 @@
 'use strict';
 BooplandI18n.register('pencil-fences', {
   "zh-CN": {
+    "flip": "翻边",
+    "perimeter": "点格或连划几格，外沿有栏就拆、无栏就补。遇叉不落笔。",
+    "protected": "外沿有叉，换块田或先擦掉叉。",
     "reset": "重画当前田图",
     "title": "一笔围栏",
     "help": "玩法",
@@ -85,6 +88,9 @@ BooplandI18n.register('pencil-fences', {
     "focus": "大棋盘"
   },
   "en": {
+    "flip": "Flip",
+    "perimeter": "Tap or sweep cells to toggle the rim. A cross on it blocks the move.",
+    "protected": "A cross blocks this rim. Erase it or reshape the patch.",
     "reset": "Clear this field",
     "title": "Pencil Fences",
     "help": "How to play",
@@ -169,6 +175,9 @@ BooplandI18n.register('pencil-fences', {
     "focus": "Large board"
   },
   "ja": {
+    "flip": "反転",
+    "perimeter": "マスをタップかドラッグ。外周の柵を反転し、×があれば中止。",
+    "protected": "外周に×があります。×を消すか範囲を変えてください。",
     "reset": "この畑を描き直す",
     "title": "ひと筆の柵",
     "help": "遊び方",
@@ -253,6 +262,9 @@ BooplandI18n.register('pencil-fences', {
     "focus": "盤面を拡大"
   },
   "ko": {
+    "flip": "반전",
+    "perimeter": "칸을 누르거나 쓸어 바깥 울타리를 뒤집어요. ×가 있으면 취소돼요.",
+    "protected": "경계의 ×를 지우거나 다른 칸을 골라요.",
     "reset": "이 밭 다시 그리기",
     "title": "한 줄 울타리",
     "help": "게임 방법",
@@ -337,6 +349,9 @@ BooplandI18n.register('pencil-fences', {
     "focus": "큰 보드"
   },
   "fr": {
+    "flip": "Inverser",
+    "perimeter": "Touchez ou glissez sur des cases pour inverser le contour. Une croix le bloque.",
+    "protected": "Effacez la croix du contour ou changez de zone.",
     "reset": "Effacer cette parcelle",
     "title": "Clôtures au crayon",
     "help": "Règles",
@@ -421,6 +436,9 @@ BooplandI18n.register('pencil-fences', {
     "focus": "Grande grille"
   },
   "de": {
+    "flip": "Kippen",
+    "perimeter": "Felder antippen oder überstreichen. Der Rand kehrt sich um, außer bei ×.",
+    "protected": "Kreuz am Rand löschen oder andere Felder wählen.",
     "reset": "Dieses Feld leeren",
     "title": "Bleistiftzäune",
     "help": "Spielregeln",
@@ -505,6 +523,9 @@ BooplandI18n.register('pencil-fences', {
     "focus": "Großes Raster"
   },
   "es": {
+    "flip": "Invertir",
+    "perimeter": "Toca o arrastra por casillas para invertir el borde. Una cruz lo impide.",
+    "protected": "Borra la cruz del borde o cambia la zona.",
     "reset": "Borrar este campo",
     "title": "Cercas a lápiz",
     "help": "Cómo jugar",
@@ -589,6 +610,9 @@ BooplandI18n.register('pencil-fences', {
     "focus": "Tablero grande"
   },
   "pt-BR": {
+    "flip": "Virar",
+    "perimeter": "Toque ou arraste nas casas para inverter a borda. Um × impede a troca.",
+    "protected": "Apague o × da borda ou mude a área.",
     "reset": "Limpar este campo",
     "title": "Cercas a lápis",
     "help": "Como jogar",
@@ -673,6 +697,9 @@ BooplandI18n.register('pencil-fences', {
     "focus": "Tabuleiro grande"
   },
   "vi": {
+    "flip": "Đảo",
+    "perimeter": "Chạm hoặc quét qua ô để đảo hàng rào quanh vùng. Dấu × chặn thao tác.",
+    "protected": "Xóa dấu × ở viền hoặc đổi vùng.",
     "reset": "Xoá trường này",
     "title": "Vẽ rào một nét",
     "help": "Cách chơi",
@@ -757,6 +784,9 @@ BooplandI18n.register('pencil-fences', {
     "focus": "Bảng lớn"
   },
   "tr": {
+    "flip": "Çevir",
+    "perimeter": "Karelere dokun veya sürükle. Dış çitler tersine döner, × varsa değişmez.",
+    "protected": "Kenardaki × işaretini sil veya bölgeyi değiştir.",
     "reset": "Bu alanı temizle",
     "title": "Tek çizgide çit",
     "help": "Nasıl oynanır",
@@ -841,6 +871,9 @@ BooplandI18n.register('pencil-fences', {
     "focus": "Büyük tahta"
   },
   "id": {
+    "flip": "Balik",
+    "perimeter": "Ketuk atau sapu petak untuk membalik pagarnya. Tanda × di tepi menghalangi.",
+    "protected": "Hapus × di tepi atau ubah area.",
     "reset": "Kosongkan medan ini",
     "title": "Pagar Satu Garis",
     "help": "Cara bermain",
@@ -925,6 +958,9 @@ BooplandI18n.register('pencil-fences', {
     "focus": "Papan besar"
   },
   "zh-TW": {
+    "flip": "翻邊",
+    "perimeter": "點格或連劃幾格，外沿有欄就拆、無欄就補。遇叉不落筆。",
+    "protected": "外沿有叉，換塊田或先擦掉叉。",
     "reset": "重畫當前田圖",
     "title": "一筆圍欄",
     "help": "玩法",
@@ -1009,6 +1045,9 @@ BooplandI18n.register('pencil-fences', {
     "focus": "大棋盤"
   },
   "ru": {
+    "flip": "Сдвиг",
+    "perimeter": "Коснитесь клетки или проведите по ним, чтобы сменить контур. Крестик мешает.",
+    "protected": "Сотрите крестик на границе или смените участок.",
     "reset": "Очистить это поле",
     "title": "Забор одной линией",
     "help": "Как играть",
@@ -1093,6 +1132,9 @@ BooplandI18n.register('pencil-fences', {
     "focus": "Крупное поле"
   },
   "it": {
+    "flip": "Inverti",
+    "perimeter": "Tocca o scorri sulle celle per invertire il bordo. Una × lo impedisce.",
+    "protected": "Cancella la × sul bordo o cambia zona.",
     "reset": "Cancella questo campo",
     "title": "Recinto in un tratto",
     "help": "Come si gioca",

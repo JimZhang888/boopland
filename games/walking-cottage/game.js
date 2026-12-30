@@ -2,7 +2,7 @@
  'use strict';
   const localProgress = window.BooplandProgress({
     merge(next, other, before) {
-      for (let i=0; i<2*N; i++) {
+      for (let i=0; i<3*N; i++) {
         const path=other.paths?.[i], best=other.best?.[i];
         if (path!=null && next.paths[i]===before.paths?.[i] && replay(make(i),path)) next.paths[i]=path;
         if (best && (!next.best[i] || best.length<next.best[i].length) && replay(make(i),best)?.at(-1)?.won) next.best[i]=best;
@@ -29,13 +29,15 @@
    }
    return states;
  }
- const make=n=>E.level(E.levels[n%N],n>=N);
+ const sets=['base','picnic','skid'],marks=['house','cheese','pond'];
+ const make=n=>E.level(E.levels[n%N],n>=N&&n<2*N,n>=2*N);
+ const current=()=>Math.floor(save.cur/N);
  try {
    storage=window.BooplandFeed?.storage ?? localProgress;
    const raw=JSON.parse(storage.getItem(storeKey));
    if(raw){
-     if(Number.isInteger(raw.cur)&&raw.cur>=0&&raw.cur<2*N) save.cur=raw.cur;
-     for(let n=0;n<2*N;n++){
+     if(Number.isInteger(raw.cur)&&raw.cur>=0&&raw.cur<3*N) save.cur=raw.cur;
+     for(let n=0;n<3*N;n++){
        const l=make(n);
        for(const field of ['paths','best']){
          const v=raw[field]?.[n], p=replay(l,v);
@@ -106,7 +108,7 @@
  }
  function suggest(){
    if(cue>=0) return cue;
-   if(level()!==0||L.picnic||past()||s.won) return -1;
+   if(level()!==0||L.picnic||L.skid||past()||s.won) return -1;
    return S.hint(s);
  }
  function message(){
@@ -118,10 +120,11 @@
      return say(key,'good',{d:'↑→↓←'[cue],n:S.left(s)});
    }
    if(!path && backup) return say('reset','',{},3000);
+   if(L.skid&&!path)return say('skidTip');
    if(L.ready(s))return say(s.m===L.aligned(s).m?'cross':'aligned','good',{d:'↑→↓←'[L.aligned(s).d]});
    if(L.aligned(s))return say(L.missing(s).some(i=>i.c==='K')?'needKey':'needCheese');
    if(L.picnic&&L.missing(s).some(i=>i.c==='C')&&!path)return say('picnicTip');
-   if(!level()&&!past()&&!L.picnic){
+   if(!level()&&!past()&&!L.picnic&&!L.skid){
      if(!path)return say('first');
      if(s.m===8&&s.h===L.start.h)return say('again');
      if(s.h===L.start.h+1&&s.m===8)return say('pushed','good');
@@ -137,9 +140,9 @@
  }
  function render(push=false){
    $('num').textContent=number(save.cur)+' / '+N;
-   $('levels').firstElementChild.innerHTML=A.svg(L.picnic?A.icons.cheese:A.icons.grid);
+   $('levels').firstElementChild.innerHTML=A.svg(L.skid?A.icons.pond:L.picnic?A.icons.cheese:A.icons.grid);
    $('chapter').textContent=chapter();
-   $('levels').setAttribute('aria-label',t('levels')+' '+(L.picnic?t('picnic')+' ':'')+number(save.cur)+' · '+chapter());
+   $('levels').setAttribute('aria-label',t('levels')+' '+(current()?t(sets[current()])+' ':'')+number(save.cur)+' · '+chapter());
    $('count').textContent=moves(path.length);
    $('par').textContent=t('par',{n:S.par});
    $('best').textContent=past()?t('best',{n:past()}):'';
@@ -187,7 +190,7 @@
    }else if(d!=null){
      if(s.h!==old.h){
        bump($('inside'),d,4);
-       bump($('mouse'),d,8);
+       if(s.m===old.m)bump($('mouse'),d,8);
        const pushed=s;
        setTimeout(()=>{
          if($('mouse')&&s===pushed&&$('inside').querySelector('.pop')){
@@ -278,8 +281,8 @@
    $('heading').textContent=t(type);
    if(type==='levels'){
      const set=i=>()=>{tab=i;show('levels');};
-     buttons([['base',set(0),!tab?'picked':'','house'],['picnic',set(1),tab?'picked':'','cheese']]);
-     c.insertAdjacentHTML('beforeend','<small>'+t(tab?'picnicTip':'goal')+'</small>');
+     buttons(sets.map((key,i)=>[key,set(i),tab===i?'picked':'',marks[i]]));
+     c.insertAdjacentHTML('beforeend','<small>'+t(['goal','picnicTip','skidTip'][tab])+'</small>');
      const box=document.createElement('div');box.className='tiles';
      for(let i=0;i<N;i++){
        const n=tab*N+i,b=document.createElement('button'),best=save.best[n]?.length;
@@ -298,6 +301,7 @@
    }else if(type==='help'){
      const lines=[['mouse','control'],['house','rule'],['flag','exit'],['star','starHelp']];
      if(L.items.some(i=>i.c==='K'))lines.push(['key','keyTip']);
+     if(L.skid)lines.unshift(['pond','skidTip']);
      if(L.picnic)lines.push(['cheese','picnicTip']);
      if(s.b>=0)lines.push(['cart','cartTip']);
      if(L.latch)lines.push(['mat','matTip']);
@@ -306,21 +310,21 @@
      c.insertAdjacentHTML('beforeend','<p class="keys">WASD / ↑↓←→　Z · '+t('undo')+'　H · '+t('hint')+'　R · '+t('restart')+'</p>');
      buttons([['play',()=>sheet.close(),'primary']]);
    }else{
-     const page=+L.picnic, done=total(page),all=done===N;
+     const page=current(),other=(page+1)%sets.length,done=total(page),all=done===N;
      $('heading').textContent=t(all?'all':path.length===S.par?'perfect':'won');
      c.innerHTML='<div class="finish">'+A.finish(L.picnic)+'</div><p class="result">'+icon(path.length===S.par?'star':'check')+moves(path.length)+'　·　'+t('par',{n:S.par})+'</p><small>'+t('best',{n:past()})+'　·　'+t('cleared',{n:done,m:N})+'</small>';
      let next=save.cur+1;
      if(level()===N-1||all){
        const first=Array.from({length:N},(_,i)=>page*N+i).find(n=>!save.best[n]);
-       next=first??(1-page)*N;
+       next=first??other*N;
      }
-     buttons([['retry',restart],[all?(page?'base':'picnic'):'next',()=>switchTo(next),'primary']]);
-     buttons([...(all?[]:[[page?'base':'picnic',()=>switchTo(level()+(1-page)*N),'',page?'house':'cheese']]),['levels',openLevels,'','grid']]);
+     buttons([['retry',restart],[all?sets[other]:'next',()=>switchTo(next),'primary']]);
+     buttons([...(all?[]:[[sets[other],()=>switchTo(level()+other*N),'',marks[other]]]),['levels',openLevels,'','grid']]);
    }
    if(!sheet.open)sheet.showModal();
    sheet.querySelector('#content').scrollTop=0;
  }
- function openLevels(){tab=+L.picnic;show('levels');}
+ function openLevels(){tab=current();show('levels');}
  $('close').onclick=()=>sheet.close();
  $('levels').onclick=openLevels;
  $('help').onclick=()=>show('help');

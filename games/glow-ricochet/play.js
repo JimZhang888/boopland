@@ -5,9 +5,14 @@
       boards.forEach((_,i) => {
         const best=other.best?.[i];
         if ([1,2].includes(best)) next.best[i]=Math.max(next.best[i],best);
+        if(i>=regular && validTurns(i,other.turns?.[i]) &&
+           ['turns','shots','angles'].every(k=>next[k][i]===before[k]?.[i])){
+          next.turns[i]=other.turns[i];
+          for(const name of ['shots','angles'])next[name][i]=valid(other[name]?.[i])?other[name][i]:null;
+        }
         for (const field of ['shots','angles']) {
           const value=other[field]?.[i];
-          if (valid(value) && next[field][i]===before[field]?.[i]) next[field][i]=value;
+          if (i<regular && valid(value) && next[field][i]===before[field]?.[i]) next[field][i]=value;
         }
       });
       if (Number.isInteger(other.record) && other.record<=12) next.record=Math.max(next.record,other.record);
@@ -17,10 +22,15 @@
   const {trace,prepare,rad,clamp}=GlowPhysics;
   const {paint,logicalPos,resize}=GlowPaint;
   const tr=(key,args)=>BooplandI18n.t('glow-ricochet.'+key,args);
-  const boards=GlowBoards.map(prepare);
+  const regular=GlowBoards.length;
+  const relay=(i,turns=0)=>GlowPhysics.geared(GlowRelays[i-regular],turns);
+  const boards=[...GlowBoards.map(prepare),...GlowRelays.map((_,j)=>relay(regular+j))];
+  const validTurns=(i,v)=>i>=regular && Number.isInteger(v) && v>=0 && v<4**boards[i].crabs.length;
+  const goals=new Map();
+  let relayTab=false;
   const storageKey='boopland:glow-ricochet:1';
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const saved={best:boards.map(()=>0),index:0,sound:true,shots:[],angles:[],record:0};
+  const saved={best:boards.map(()=>0),index:0,sound:true,shots:[],angles:[],turns:[],record:0};
   const valid=a=>Number.isFinite(a)&&Math.abs(a)<=80;
   let store,unavailable=false;
   try {
@@ -31,13 +41,14 @@
       saved.sound=data.sound!==false;
       if(Number.isInteger(data.record)&&data.record>=0&&data.record<=12)saved.record=data.record;
       if(Array.isArray(data.run?.ids)&&data.run.ids.length===6&&
-         data.run.ids.every(n=>Number.isInteger(n)&&n!==0&&Math.abs(n)<=boards.length)&&
+         data.run.ids.every(n=>Number.isInteger(n)&&n!==0&&Math.abs(n)<=regular)&&
          Array.isArray(data.run.shots)&&data.run.shots.length<=6&&data.run.shots.every(valid)){
         saved.run=data.run;
         saved.inRun=data.inRun===true;
       }
       boards.forEach((_,i)=>{
         if([1,2].includes(data.best?.[i]))saved.best[i]=data.best[i];
+        if(validTurns(i,data.turns?.[i]))saved.turns[i]=data.turns[i];
         if(valid(data.shots?.[i]))saved.shots[i]=data.shots[i];
         if(valid(data.angles?.[i]))saved.angles[i]=data.angles[i];
       });
@@ -128,6 +139,8 @@
     const n=String(saved.index+1).padStart(2,'0');
     const small=tight||app.classList.contains('compact')&&innerWidth<680;
     app.classList.toggle('run',!!state.run);
+    app.classList.toggle('gears',!!state.level.crabs);
+    board.setAttribute('aria-label',tr('board')+(state.level.crabs?' · '+tr('pivot'):''));
     $('last').hidden=!state.previous;
     if(state.previous)$('last').style.setProperty('--mark','calc(10px + (100% - 20px) * '+((state.previous.degree+80)/160)+')');
     const ended=state.run&&(won||state.mode==='miss');
@@ -152,7 +165,8 @@
     invalidate();
   }
   function initialNote(){
-    if(state.hint)setNote('hint',{a:state.hintDeg});
+    if(state.adjust)setNote('turnNext',state.adjust);
+    else if(state.hint)setNote('hint',{a:state.hintDeg});
     else if(state.mode==='miss'&&state.previous)setNote(state.previous.reason);
     else setNote(state.level.tip);
   }
@@ -172,7 +186,7 @@
   }
   function restart(remember=true){
     cancelInput();
-    state.mode='ready';state.shot=null;state.hint=false;state.count=0;
+    state.mode='ready';state.shot=null;state.hint=false;state.adjust=null;state.count=0;
     state.distance=0;state.after=-1;initialNote();
     aim(remember?state.degree:state.level.angle);refresh();save();
   }
@@ -191,7 +205,7 @@
   }
   function nextLeg(){
     const run=saved.run;
-    if(run.shots.length===6){openPanel('map');return}
+    if(run.shots.length===6){relayTab=false;openPanel('map');return}
     state.run=saved.inRun=true;
     state.leg=run.shots.length+1;state.points=points();
     state.level=challengeBoard(run.ids[state.leg-1]);
@@ -206,27 +220,57 @@
   }
   function start(i){
     state.run=saved.inRun=false;
-    saved.index=i;state.level=boards[i];
+    saved.index=i;
+    if(i>=regular)saved.turns[i]??=0;
+    state.level=i<regular?boards[i]:relay(i,saved.turns[i]);
     state.previous=valid(saved.shots[i])?trace(state.level,saved.shots[i]):null;
     state.degree=saved.angles[i]??state.level.angle;
     $('chain').dataset.mode='';
     restart(); 
   }
   // Find the centre of a broad successful interval, never a grazing hit.
-  function hintAngle(){
+  function hintAngle(level=state.level){
     let length=0,best=0,angle=0;
     for(let a=-80;a<=80;a+=.5){
-      const z=trace(state.level,a);
+      const z=trace(level,a);
       length=z.win&&z.star?length+1:0;
       if(length>best){best=length;angle=a-Math.floor(length/2)*.5}
     }
-    return angle;
+    return best?angle:null;
+  }
+  function updateHint(){
+    state.adjust=null;
+    if(!state.hint)return;
+    if(!state.level.crabs){state.hintDeg=hintAngle();return}
+    const i=saved.index;
+    if(!goals.has(i)){
+      for(let code=0;validTurns(i,code);code++){
+        const angle=hintAngle(relay(i,code));
+        if(angle!=null){goals.set(i,{code,angle});break}
+      }
+    }
+    const solution=goals.get(i);
+    if(!solution){state.hint=false;return}
+    for(let j=0;j<state.level.crabs.length;j++){
+      const k=((solution.code>>(2*j))-(saved.turns[i]>>(2*j)))&3;
+      if(k){state.adjust={n:j+1,k};return}
+    }
+    state.hintDeg=solution.angle;
+  }
+  function pivot(j){
+    if(!state.level.crabs?.[j]||state.drag||state.mode==='flying'||state.mode==='win')return;
+    const i=saved.index;
+    saved.turns[i]=GlowPhysics.quarter(saved.turns[i],j);
+    state.level=relay(i,saved.turns[i]);
+    state.mode='ready';state.shot=null;state.previous=null;saved.shots[i]=null;
+    state.count=0;state.distance=0;state.after=-1;
+    aim(state.degree);updateHint();initialNote();refresh();save();
   }
   function shoot(){
     if(state.drag||$('panel').open)return;
     if(state.run&&(state.mode==='miss'||state.mode==='win')){nextLeg();return}
     if(state.mode==='win'){
-      if(saved.index===boards.length-1)openPanel('map');
+      if(saved.index===boards.length-1){relayTab=true;openPanel('map')}
       else start(saved.index+1);
       return;
     }
@@ -266,8 +310,9 @@
       const first=!saved.best[i];
       saved.best[i]=Math.max(saved.best[i],z.star?2:1);
       state.mode='win';
-      const all=saved.best.every(Boolean);
-      setNote(saved.best.every(b=>b===2)?'full':all&&first?'all':z.star?'gold':'win');
+      const group=i<regular?saved.best.slice(0,regular):saved.best.slice(regular);
+      const all=group.every(Boolean);
+      setNote(i<regular&&group.every(b=>b===2)?'full':all&&first?'all':z.star?'gold':'win');
     }else{
       state.mode='miss';setNote(z.reason);tick(200,125,.035,.18);
     }
@@ -318,13 +363,24 @@
     $('heading').textContent=tr(name);
     function notice(text){const p=document.createElement('p');p.textContent=text;body.append(p)}
     if(name==='map'){
-      const stars=saved.best.filter(x=>x===2).length,done=saved.best.filter(Boolean).length;
+      const toggles=document.createElement('div');toggles.className='decks';
+      for(const tab of [false,true]){
+        const btn=document.createElement('button');btn.textContent=tr(tab?'gears':'levels');
+        btn.setAttribute('aria-pressed',tab===relayTab);
+        btn.onclick=()=>{relayTab=tab;openPanel('map');$('inside').querySelector('.decks [aria-pressed=true]').focus({preventScroll:true})};
+        toggles.append(btn);
+      }
+      body.append(toggles);
+      const offset=relayTab?regular:0,group=relayTab?saved.best.slice(regular):saved.best.slice(0,regular);
+      if(relayTab)notice(tr('pivot'));
+      const stars=group.filter(x=>x===2).length,done=group.filter(Boolean).length;
       const total=document.createElement('div');
       total.className='total';
-      total.innerHTML='<i class="sprite lamp"></i>'+done+' / '+boards.length+'<svg class="star earned"><use href="#award"/></svg>'+stars+' / '+boards.length;
+      total.innerHTML='<i class="sprite lamp"></i>'+done+' / '+group.length+'<svg class="star earned"><use href="#award"/></svg>'+stars+' / '+group.length;
       body.append(total);
       const grid=document.createElement('div');grid.className='levels';
-      for(const [i,b] of saved.best.entries()){
+      for(const [n,b] of group.entries()){
+        const i=n+offset;
         const btn=document.createElement('button');btn.textContent=i+1;
         btn.setAttribute('aria-label',tr('level',{n:i+1}));
         if(b)btn.className='done';
@@ -335,7 +391,7 @@
         grid.append(btn);
       }
       body.append(grid);
-      if(done===boards.length)notice(tr(stars===done?'full':'all'));
+      if(done===group.length)notice(tr(!relayTab&&stars===done?'full':'all'));
       const runButton=document.createElement('button');
       runButton.className='runButton';
       const finished=saved.run?.shots.length===6;
@@ -354,7 +410,7 @@
         row.innerHTML=icon==='star'?'<svg class="star earned"><use href="#award"/></svg>':'<i class="sprite '+icon+'"></i>';
         row.append(document.createTextNode(tr(msg)));body.append(row);
       }
-      notice(tr('rain'));notice(tr('keys'));
+      notice(tr('rain'));notice(tr('pivot'));notice(tr('keys'));
     }
     if(!$('panel').open)$('panel').showModal();
     $('panel').scrollTop=0;
@@ -375,6 +431,11 @@
   }
   board.onpointerdown=e=>{
     if(e.button!==0||!e.isPrimary||state.drag||(state.run&&state.mode==='miss')||['win','flying'].includes(state.mode))return;
+    if(state.level.crabs){
+      const pos=logicalPos(e);
+      const j=state.level.crabs.findIndex(o=>Math.hypot(pos.x-o.x,pos.y-o.y)<=53);
+      if(j>=0){pivot(j);return}
+    }
     soundOn();board.setPointerCapture(e.pointerId);
     state.drag={id:e.pointerId,initial:state.degree};point(e);
   };
@@ -406,14 +467,14 @@
     if(state.drag)return;
     if(state.mode==='miss'){state.shot=null;state.count=0}
     state.hint=!state.hint;
-    if(state.hint)state.hintDeg=hintAngle();
+    updateHint();
     initialNote();refresh();
   };
   $('reset').onclick=()=>{if(!state.run)restart()};
   $('go').onclick=shoot;
   $('close').onclick=()=>$('panel').close();
   $('panel').onclick=e=>{if(e.target===$('panel'))$('panel').close()};
-  $('map').onclick=()=>openPanel('map');
+  $('map').onclick=()=>{relayTab=!!state.level.crabs;openPanel('map')};
   $('help').onclick=()=>openPanel('help');
   $('sound').onclick=()=>{
     saved.sound=!saved.sound;
@@ -426,6 +487,7 @@
     if(e.key==='Escape'){cancelInput();return}
     if(e.code==='Space'&&e.repeat){e.preventDefault();return}
     if(state.drag)return;
+    if(!e.repeat&&['1','2'].includes(e.key)&&state.level.crabs){e.preventDefault();pivot(+e.key-1);return}
     const signs={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1};
     if(signs[e.key]){
       e.preventDefault();

@@ -7,6 +7,10 @@
     story = serial === 435;
   const extraCount = 12;
   const text = {
+    needle: ["挑花针","Stylus","ピック","라테펜","Pointe","Stift","Aguja","Agulha","Que vẽ","İğne","Jarum","挑花針","Игла","Ago"],
+    dip: ["先铺奶泡或点咖啡，再从颜色里起针。","Start in foam or coffee you’ve drawn.","描いた泡やコーヒーから始めよう。","그려 둔 거품이나 커피에서 시작해요.","Partez de la mousse ou du café déjà tracé.","In Schaum oder Kaffee ansetzen.","Empieza en la espuma o el café que dibujaste.","Comece na espuma ou no café desenhado.","Bắt đầu trên bọt hoặc cà phê đã vẽ.","Önce çizdiğin köpüğe veya kahveye dokun.","Mulai di busa atau kopi yang sudah digambar.","先鋪奶泡或點咖啡，再從顏色裡起針。","Начните на нарисованной пенке или кофе.","Parti dalla schiuma o dal caffè già disegnato."],
+    pointTip: ["从画好的颜色里往外挑，越靠中心，拉得越长。","Pull from a painted spot. Its center gives a longer tip.","描いた色から外へ。中心ほど長く伸びます。","그린 색에서 바깥으로 당겨요. 중앙일수록 길어져요.","Étirez une touche de couleur. Le centre donne une pointe plus longue.","Farbe herausziehen. Die Mitte ergibt längere Spitzen.","Arrastra desde una mancha. Del centro sale una punta más larga.","Puxe a cor já pintada. O centro dá uma ponta mais longa.","Kéo từ màu đã vẽ. Càng gần tâm, nét càng dài.","Boyadığın yerden çek. Ortadan daha uzun bir uç çıkar.","Tarik dari warna yang digambar. Dari tengah, ujung lebih panjang.","從畫好的顏色裡往外挑，越靠中心，拉得越長。","Вытяните цвет. Из центра штрих получится длиннее.","Trascina il colore. Dal centro ottieni una punta più lunga."],
+    needleHelp: ["按 4 或选挑花针，从已有笔触里向外拖。针会带走表层的颜色，粗线能拉出长耳朵，细点适合挑胡须。拉出奶泡也消耗奶量。","Choose the stylus or press 4. Drag the surface color out from a stroke. Pull ears from thick foam or whiskers from coffee dots. Pulling foam uses milk.","4かピックを選び、描いた表面の色を引き出します。厚い泡は耳に、小さな点はひげに。泡を引くとミルクを使います。","4나 라테펜을 선택하고 맨 위 색을 끌어내요. 두꺼운 거품으로 귀를, 커피 점으로 수염을 만들어요. 거품을 당기면 우유가 줄어요.","Choisissez la pointe ou appuyez sur 4. Étirez la couleur du dessus pour former des oreilles avec la mousse et des moustaches avec les points de café. La mousse consomme du lait.","Mit 4 oder dem Stift die oberste Farbe ziehen. Aus dicker Schaumfläche entstehen Ohren, aus Kaffeepunkten Schnurrhaare. Schaum verbraucht Milch.","Elige la aguja o pulsa 4. Arrastra el color de la superficie. Forma orejas con espuma densa o bigotes con puntos de café. Estirar la espuma gasta leche.","Escolha a agulha ou aperte 4. Puxe a cor da superfície. Faça orelhas com espuma espessa ou bigodes com pontos de café. Puxar espuma gasta leite.","Nhấn 4 hoặc chọn que vẽ để kéo lớp màu trên cùng. Dùng bọt dày làm tai, chấm cà phê làm râu. Kéo bọt sẽ tốn sữa.","4’e bas veya iğneyi seç. Üstteki rengi çek. Kalın köpükten kulak, kahve noktalarından bıyık yap. Köpük çekmek süt harcar.","Tekan 4 atau pilih jarum untuk menarik warna teratas. Buat telinga dari busa tebal atau kumis dari titik kopi. Menarik busa memakai susu.","按 4 或選挑花針，從已有筆觸裡向外拖。針會帶走表層的顏色，粗線能拉出長耳朵，細點適合挑鬍鬚。拉出奶泡也消耗奶量。","Нажмите 4 или выберите иглу. Вытяните верхний цвет. Из густой пенки получатся ушки, из капель кофе — усы. На пенку уходит молоко.","Premi 4 o scegli l’ago. Trascina il colore in superficie. Crea orecchie dalla schiuma densa o baffi dalle gocce di caffè. Allungare la schiuma consuma latte."],
     album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria', "Bộ sưu tập", "Albüm", "Galeri", "作品冊", "Альбом", "Album"],
     help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "玩法", "Как играть", "Come si gioca"],
     undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer', "Hoàn tác", "Geri al", "Urung", "復原", "Отмена", "Annulla"],
@@ -185,20 +189,20 @@
       "Tieni premuto per versare la schiuma e scorri in fretta per disegnare le orecchie a punta. Riproduci i dodici modelli o inventa la tua decorazione.",
     ],
     keys: [
-      "方向键移动，按住空格落笔，Shift 慢移。Home 回杯心，1–3 切换下方工具。 回车确认，Z 撤销，Y 重做，Esc 取消。",
-      "Move with arrows and hold Space to pour or draw. Shift takes smaller steps. Home centers the pen. 1–3 choose the tools below. Enter confirms. Z undoes, Y redoes and Esc cancels.",
-      "矢印で移動、スペースを押しながら注ぐ・描く。Shiftで微調整、Homeで中央へ。1〜3で下の道具を選択。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
-      "방향키로 옮기고 스페이스를 누른 채 그려요. Shift로 조금씩 움직여요. Home은 컵 중앙, 1–3은 아래 도구예요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
-      "Déplacez le curseur avec les flèches et maintenez Espace pour verser. Maj affine le geste. Début recentre et 1–3 choisissent les outils du bas. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
-      "Pfeile bewegen die Spitze, Leertaste zum Zeichnen halten. Umschalt für kleine Schritte. Pos1 zentriert, 1–3 wählen die Werkzeuge unten. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
-      "Muévete con las flechas y mantén Espacio para dibujar. Mayús afina el trazo, Inicio vuelve al centro y 1–3 eligen las herramientas de abajo. Intro confirma, Z deshace, Y rehace y Esc cancela.",
-      "Use as setas e segure Espaço para desenhar. Shift ajusta o passo. Home volta ao centro e 1–3 escolhem as ferramentas abaixo. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
-      "Dùng phím mũi tên để di chuyển, giữ phím cách để vẽ và Shift để đi chậm. Home trở về giữa tách. 1–3 chọn dụng cụ bên dưới. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
-      "Oklarla ilerle ve çizmek için boşluk tuşunu basılı tut. Shift adımı küçültür. Home fincanın ortasına döner. 1–3 alttaki araçları seçer. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
-      "Gerakkan dengan panah dan tahan Spasi untuk menggambar. Shift memperkecil langkah. Home kembali ke tengah cangkir. 1–3 memilih alat di bawah. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
-      "方向鍵移動，按住空白鍵落筆，Shift 慢移。Home 回杯心，1–3 切換下方工具。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
-      "Перемещайте перо стрелками и удерживайте пробел для рисования. Shift уменьшает шаг. Home возвращает в центр чашки. 1–3 выбирают инструменты внизу. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
-      "Usa le frecce e tieni premuta la barra spaziatrice per disegnare. Maiusc riduce il passo. Home torna al centro, 1–3 scelgono gli strumenti in basso. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
+      "方向键移动，按住空格落笔，Shift 慢移。Home 回杯心，1–4 切换下方工具。 回车确认，Z 撤销，Y 重做，Esc 取消。",
+      "Move with arrows and hold Space to pour or draw. Shift takes smaller steps. Home centers the pen. 1–4 choose the tools below. Enter confirms. Z undoes, Y redoes and Esc cancels.",
+      "矢印で移動、スペースを押しながら注ぐ・描く。Shiftで微調整、Homeで中央へ。1〜4で下の道具を選択。 Enterで決定、Zで戻す、Yでやり直す、Escで中止。",
+      "방향키로 옮기고 스페이스를 누른 채 그려요. Shift로 조금씩 움직여요. Home은 컵 중앙, 1–4은 아래 도구예요. Enter로 확인, Z로 실행 취소, Y로 다시 실행, Esc로 취소해요.",
+      "Déplacez le curseur avec les flèches et maintenez Espace pour verser. Maj affine le geste. Début recentre et 1–4 choisissent les outils du bas. Entrée valide, Z annule, Y rétablit et Échap interrompt le geste.",
+      "Pfeile bewegen die Spitze, Leertaste zum Zeichnen halten. Umschalt für kleine Schritte. Pos1 zentriert, 1–4 wählen die Werkzeuge unten. Enter bestätigt, Z macht rückgängig, Y stellt wieder her, Esc bricht ab.",
+      "Muévete con las flechas y mantén Espacio para dibujar. Mayús afina el trazo, Inicio vuelve al centro y 1–4 eligen las herramientas de abajo. Intro confirma, Z deshace, Y rehace y Esc cancela.",
+      "Use as setas e segure Espaço para desenhar. Shift ajusta o passo. Home volta ao centro e 1–4 escolhem as ferramentas abaixo. Enter confirma, Z desfaz, Y refaz e Esc cancela.",
+      "Dùng phím mũi tên để di chuyển, giữ phím cách để vẽ và Shift để đi chậm. Home trở về giữa tách. 1–4 chọn dụng cụ bên dưới. Enter xác nhận, Z hoàn tác, Y làm lại, Esc hủy thao tác.",
+      "Oklarla ilerle ve çizmek için boşluk tuşunu basılı tut. Shift adımı küçültür. Home fincanın ortasına döner. 1–4 alttaki araçları seçer. Enter onaylar, Z geri alır, Y yineler, Esc iptal eder.",
+      "Gerakkan dengan panah dan tahan Spasi untuk menggambar. Shift memperkecil langkah. Home kembali ke tengah cangkir. 1–4 memilih alat di bawah. Enter untuk konfirmasi, Z untuk urung, Y untuk ulangi, Esc untuk batal.",
+      "方向鍵移動，按住空白鍵落筆，Shift 慢移。Home 回杯心，1–4 切換下方工具。 Enter 確認，Z 復原，Y 重做，Esc 取消。",
+      "Перемещайте перо стрелками и удерживайте пробел для рисования. Shift уменьшает шаг. Home возвращает в центр чашки. 1–4 выбирают инструменты внизу. Enter подтверждает, Z отменяет, Y возвращает, Esc прерывает действие.",
+      "Usa le frecce e tieni premuta la barra spaziatrice per disegnare. Maiusc riduce il passo. Home torna al centro, 1–4 scelgono gli strumenti in basso. Invio conferma, Z annulla, Y ripristina ed Esc interrompe.",
     ],
     guide: [
       '照小样填白，切换咖啡笔点眼睛。慢移或停留会加粗，快划会收尖。虚线可随时开关。',
@@ -689,6 +693,7 @@
       let b = wrap.children[i];
       b.textContent = t(key);
       b.className = on ? 'on' : '';
+      b.setAttribute('aria-pressed', String(!!on));
       b.disabled = !!disabled;
     });
   }
@@ -922,6 +927,7 @@
     body.setAttribute('role', 'region');
     body.setAttribute('aria-label', t('help'));
     body.append(element('p', t('desc')), element('p', t('guide')));
+    body.append(element('p', t('needleHelp')));
     if (text.extra) body.append(element('p', t('extra')));
     body.append(element('h2', t('branch')), element('p', t('rules')), element('p', t('keys'), 'keys'));
     sheet.append(body, button(t('resume'), close, 'prime'));
@@ -1532,7 +1538,52 @@
       }
       return hit / occupied;
     }
+    // The surface is a stack of discs joined by straight, tapered bands.
+    // Sample the topmost band, ignoring guides and the printed reference cup.
+    function pigmentAt(lines, x, y) {
+      for (let j = lines.length - 1; j >= 0; j--) {
+        const [pigment, points] = lines[j];
+        let depth = 0;
+        points.forEach(([px, py, radius], i) => {
+          depth = max(depth, radius - dist(x, y, px, py));
+          if (!i) return;
+          const [a, b, start] = points[i - 1], dx = px - a, dy = py - b;
+          const length = dx * dx + dy * dy;
+          if (!length) return;
+          const u = ((x - a) * dx + (y - b) * dy) / length;
+          if (u > 0 && u < 1) {
+            depth = max(depth, start + u * (radius - start) - dist(x, y, a + u * dx, b + u * dy));
+          }
+        });
+        if (depth > 0) return { pigment, width: min(depth, 16) };
+      }
+      return null;
+    }
+    function beginPull(x, y) {
+      const sample = pigmentAt(S.lines, x, y);
+      if (!sample || dist(x, y, 0, 0) > r) return flash('dip');
+      const reach = min(28 + 4 * sample.width, sample.pigment ? Infinity : (limit() - S.used) / 0.78);
+      if (reach < 1) return flash('short');
+      U.pull = { ...sample, reach, used: S.used, route: [[x, y, 0]] };
+    }
+    function pull(x, y) {
+      const a = U.pull;
+      const [px, py, length] = a.route.at(-1);
+      const step = dist(x, y, px, py);
+      if (step < 1 || length >= a.reach) return;
+      const next = min(a.reach, length + step);
+      const part = (next - length) / step;
+      a.route.push([px + (x - px) * part, py + (y - py) * part, next]);
+      if (a.route.length === 2) S.lines.push([a.pigment, []]);
+      // Keep the tip sharp for short curls too. The stored stroke is also the
+      // stroke used by replay, PNG export and the existing silhouette test.
+      S.lines.at(-1)[1] = a.route.map(([u, v, d]) => [
+        round(u), round(v), max(0.55, round(10 * a.width * (1 - d / next)) / 10),
+      ]);
+      if (!a.pigment) S.used = min(limit(), a.used + next * 0.78);
+    }
     function add(x, y) {
+      if (U.pull) return pull(x - cx, y - cy);
       if (!U.hold || (S.used >= limit() && !S.pen)) return;
       let list = S.lines.at(-1)[1],
         p = list.at(-1),
@@ -1647,6 +1698,20 @@
             label(17, 1, round(stats[j] * 100) + '%', 18, ink, 'left');
           });
       }
+      if (U.pull) {
+        const [x, y, d] = U.pull.route.at(-1);
+        const color = U.pull.pigment === 2 ? caramel : U.pull.pigment ? bean : foam;
+        at(cx + x, cy + y, () => {
+          circle(0, 0, 7, color, ink, 1.4);
+          line('M0 0L39 -59', ink, 5);
+          line('M0 0L39 -59', '#d0dfdc', 2.3);
+          line('M24 -37L52 -79', ink, 13);
+          line('M24 -37L52 -79', '#cf8c5d', 9);
+          line('M23 -40L48 -77', '#ffe6b8', 2.1);
+          line('M-18 14H18', '#725443', 6);
+          if (d < U.pull.reach) line('M-18 14h' + (36 * (1 - d / U.pull.reach)), '#fff5cb', 3);
+        }, 0, x > 115 ? -1 : 1, 1);
+      }
       if (U.hold) {
         const p = S.lines.at(-1)?.[1]?.at(-1);
         if (p) {
@@ -1728,13 +1793,14 @@
       cursor: () => ({ point: [cx, cy] }),
       key(k) {
         const i = Number(k) - 1;
-        if (i < 0 || i > 2 || !Number.isInteger(i)) return false;
+        if (i < 0 || i > 3 || !Number.isInteger(i)) return false;
         useTool(i);
         return true;
       },
       down(x, y) {
         if (U.replay) return;
         if (dist(x, y, cx, cy) > r + 4) return;
+        if (S.needle) return beginPull(x - cx, y - cy);
         if (!S.pen && S.used >= limit()) return flash('short');
         remember();
         S.lines.push([S.pen, []]);
@@ -1744,16 +1810,17 @@
       },
       move: add,
       up(x, y) {
-        if (U.hold) {
+        if (U.hold || U.pull) {
           add(x, y);
           U.hold = false;
+          U.pull = null;
           U.grade = score();
           if (special) U.notes = report();
         }
       },
       feedback: () => (special ? marksText() : ''),
       tip: () =>
-        t(
+        S.needle && !U.replay ? t('pointTip') : t(
           U.replay
             ? 'playback'
             : special
@@ -1782,28 +1849,34 @@
               [
                 'milk',
                 () => {
+                  lastFlash = '';
+                  delete S.needle;
                   S.pen = false;
                   commit();
                 },
-                !S.pen,
+                !S.needle && !S.pen,
               ],
               [
                 'coffee',
                 () => {
+                  lastFlash = '';
+                  delete S.needle;
                   S.pen = true;
                   commit();
                 },
-                S.pen === true,
+                !S.needle && S.pen === true,
               ],
               ...(special || free
                 ? [
                     [
                       'syrup',
                       () => {
+                        lastFlash = '';
+                        delete S.needle;
                         S.pen = 2;
                         commit();
                       },
-                      S.pen === 2,
+                      !S.needle && S.pen === 2,
                     ],
                   ]
                 : [
@@ -1816,6 +1889,15 @@
                       S.guides,
                     ],
                   ]),
+              [
+                'needle',
+                () => {
+                  lastFlash = '';
+                  S.needle = true;
+                  commit();
+                },
+                S.needle,
+              ],
             ],
       go() {
         if (U.replay) {

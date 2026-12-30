@@ -1,7 +1,7 @@
 (() => {
  'use strict';
  const $=id=>document.getElementById(id);
- const {start,play,read,options,ai,toys}=Windup;
+ const {start,play,read,target,options,ai,toys}=Windup;
  const {defs,colors,icon}=Tin;
  const T=(key,args)=>BooplandI18n.t('windup.'+key,args);
  const dialog=document.querySelector('dialog'),sets=['duck','crab','frog','bear','fox'],locks=[0,0,1,3,5];
@@ -93,13 +93,14 @@
        const from=s.at[i],to=route.at(-1),color=colors[enemy(i)];
        const [a,b]=xy(from),[x,y]=xy(to),angle=Math.atan2(y-b,x-a)*180/Math.PI;
        lines+=`<path d="${path(from,to)}" fill="none" stroke="${color}" stroke-width="7" stroke-dasharray="${i<3?'12 5':'6 11'}" stroke-linecap="round" opacity=".86"/>`;
+       if(route[0]===from)tags+=`<g transform="translate(${a-29} ${b-29})"><circle r="17" fill="#ffdd92" stroke="#7c542c" stroke-width="2"/><path d="M-5 -8V8M5 -8V8" stroke="#67431d" stroke-width="5"/></g>`;
        const d=s.at.includes(to)||to===s.flag?42:22;
        tags+=`<g transform="translate(${x} ${y}) rotate(${angle})"><path transform="translate(-${d} 0)" d="M-17 -12L1 0L-17 12Z" fill="${color}" stroke="#fffaf0" stroke-width="2"/></g>`;
        if(i!==focus||i>=3)tags+=`<g transform="translate(${x+(i<3?-30:30)} ${y+(i<3?30:-30)})"><circle r="16" fill="${color}" stroke="#fffaf0" stroke-width="2"/><text y="8" fill="white" font-size="23">${i%3+1}</text></g>`;
      });
      for(const m of options(s,focus)){
        if(!m.cost||mine.cost-mine.paths[focus].length+m.cost>5)continue;
-       const [a,b]=xy(m.to),used=m.to===blue[focus],occupied=s.at.includes(m.to)||m.to===s.flag;
+       const [a,b]=xy(m.to),used=m.to===target(blue[focus]),occupied=s.at.includes(m.to)||m.to===s.flag;
        const at=occupied?[a+27,b+26]:[a,b];
        tags+=`<g transform="translate(${at})"><circle r="${occupied?19:23}" stroke="#365f77" stroke-width="3" fill="${used?'#365f77':'#f4f9f6'}"/><text y="10" font-size="29" fill="${used?'white':'#365f77'}">${m.cost}</text></g>`;
      }
@@ -112,7 +113,9 @@
    const c=s.carrier;
    if(s.winner!==null)return ['won','lost','draw'][s.winner];
    if(tip)return tip;
-   const cost=read(s,0,blue).cost;
+   const {cost,paths}=read(s,0,blue);
+   if(blue[focus]?.delay)return 'delayed';
+   if(cost<5&&paths[focus].length>0&&paths[focus].length<3)return 'later';
    if(cost)return cost===5?'ready':'planned';
    if(c>=0)return c<3?'bring':'steal';
    return s.level===0&&s.round===1&&focus===1&&s.types[1]==='duck'?'first':'plan';
@@ -129,8 +132,9 @@
    $('spring').setAttribute('aria-label',T('left')+' '+(5-choice.cost));
    for(let i=0;i<3;i++){
      const el=$('p'+i),k=s.types[i],n=choice.paths[i].length;
-     el.innerHTML=icon(k)+'<span>'+symbol(state.at[i],orders[i])+' '+n+'</span>';
-     el.setAttribute('aria-label',(i+1)+' '+T(k)+' '+symbol(state.at[i],orders[i])+' '+n);
+     const plan=symbol(state.at[i],target(orders[i]))+' '+n,hold=orders[i]?.delay;
+     el.innerHTML=icon(k)+'<span>'+(hold?'Ⅱ ':'')+plan+'</span>';
+     el.setAttribute('aria-label',(i+1)+' '+T(k)+' '+plan+(hold?' '+T('delayed'):''));
      el.className=i===focus?'picked':'';
      el.setAttribute('aria-pressed',String(i===focus));
      el.disabled=busy||s.winner!==null;
@@ -147,8 +151,19 @@
    if(!busy)paint();
    hud();save();
  }
+ function plan(trial){
+   history.push({blue,focus});if(history.length>30)history.shift();
+   blue=trial;tip=extra='';cursor=null;
+ }
+ function delay(){
+   const order=blue[focus],trial=blue.slice();
+   trial[focus]=order?.delay?order.to:{to:order,delay:1};
+   if(!read(s,0,trial))return false;
+   plan(trial);update();return true;
+ }
  function select(i){
    if(busy||s.winner!==null)return;
+   if(i===focus&&delay())return;
    focus=i;cursor=null;extra=tip='';update();
  }
  function assign(to){
@@ -157,10 +172,9 @@
    const trial=blue.slice();trial[focus]=to;
    tip=extra='';
    if(m&&read(s,0,trial)){
-     if(blue[focus]===to)trial[focus]=s.at[focus];
+     if(target(blue[focus])===to)trial[focus]=s.at[focus];
      if(blue[focus]!==trial[focus]){
-       history.push({blue,focus});if(history.length>30)history.shift();
-       blue=trial;
+       plan(trial);
      }else tip='plan';
    }else if(i>=0&&i<3){select(i);return;}
    else tip=m?'over':'invalid';
@@ -249,7 +263,7 @@
    const page=$('page');
    document.querySelector('h2').textContent=T(title);
    if(name==='help'){
-     page.innerHTML=p('rules1')+p('rules2')+p('rules3')+p('rules4')+
+     page.innerHTML=p('rules1')+p('rules2')+p('later')+p('rules3')+p('rules4')+
        sets.map(k=>`<div class="toy" style="display:flex;align-items:center;gap:12px;margin-bottom:6px">${icon(k)}<span><b>${T(k)}</b>${T(k+'Info')}</span></div>`).join('')+
        p('keys')+btn('close',T('close'),'primary');
    }else if(name==='cup'){
@@ -312,6 +326,7 @@
  $('go').onclick=go;
  window.addEventListener('keydown',e=>{
    if(dialog.open||e.ctrlKey||e.altKey||e.metaKey||busy||s.winner!==null)return;
+   if(e.code==='KeyD'&&!e.repeat){delay();return;}
    const d={ArrowUp:-7,ArrowRight:1,ArrowDown:7,ArrowLeft:-1}[e.key];
    if(d){
      e.preventDefault();$('board').focus();

@@ -1,5 +1,63 @@
 (() => {
   const keys='title undo album close new edit save next spin ear face deco eat start spinning pinch dots adjust decorate bite finished empty open temporary flavors animals expressions sweets'.split(' ');
+  const garland={
+    "zh-CN": {
+      "strand": "串糖",
+      "stringRule": "再选一种，划出交替的糖串"
+    },
+    "en": {
+      "strand": "Garland",
+      "stringRule": "Choose another sweet and draw a garland."
+    },
+    "ja": {
+      "strand": "つなぐ",
+      "stringRule": "もう1種類選んで交互につなごう"
+    },
+    "ko": {
+      "strand": "꾸미기",
+      "stringRule": "하나 더 골라 번갈아 이어 그려요"
+    },
+    "fr": {
+      "strand": "Guirlande",
+      "stringRule": "Choisis un autre bonbon et trace une guirlande."
+    },
+    "de": {
+      "strand": "Kette",
+      "stringRule": "Wähle eine zweite Sorte und ziehe eine Kette."
+    },
+    "es": {
+      "strand": "Guirnalda",
+      "stringRule": "Elige otro dulce y traza una guirnalda."
+    },
+    "pt-BR": {
+      "strand": "Cordão",
+      "stringRule": "Escolha outro doce e desenhe um cordão."
+    },
+    "vi": {
+      "strand": "Xâu kẹo",
+      "stringRule": "Chọn thêm một loại rồi kéo thành chuỗi."
+    },
+    "tr": {
+      "strand": "Dizi",
+      "stringRule": "Bir şeker daha seç ve bir dizi çiz."
+    },
+    "id": {
+      "strand": "Ronce",
+      "stringRule": "Pilih satu permen lagi, lalu tarik untuk meronce."
+    },
+    "zh-TW": {
+      "strand": "串糖",
+      "stringRule": "再選一種，劃出交替的糖串"
+    },
+    "ru": {
+      "strand": "Гирлянда",
+      "stringRule": "Выбери ещё одну сладость и проведи линию."
+    },
+    "it": {
+      "strand": "Collana",
+      "stringRule": "Scegli un altro dolce e traccia una collana."
+    }
+  };
   const strings={
     'zh-CN':[
       '云朵棉花糖','撤销','我的糖果相册','关闭','再卷一支','再装饰','收藏，开吃','下一步',
@@ -111,5 +169,5 @@
     ]
   };
   BooplandI18n.register('cotton',Object.fromEntries(Object.entries(strings).map(([lang,words])=>
-    [lang,Object.fromEntries(keys.map((key,i)=>[key,words[i]]))])));
+    [lang,{...garland[lang],...Object.fromEntries(keys.map((key,i)=>[key,words[i]]))}])));
 })();

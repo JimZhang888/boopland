@@ -1,5 +1,8 @@
 if (window.BooplandI18n) BooplandI18n.register('deskCurling', {
   "zh-CN": {
+    "relay": "接力碰",
+    "relayInfo": "先撞 1 号，让它撞 2 号，依次传到最后一枚。最后一枚要停进绿圈。",
+    "relayEnd": "按序撞击，{n} 号入圈",
     "newCup": "再战一届",
     "title": "课桌冰壶",
     "rules": "玩法",
@@ -88,6 +91,9 @@ if (window.BooplandI18n) BooplandI18n.register('deskCurling', {
     "cupGoal": "本站先得 2 分"
   },
   "en": {
+    "relay": "Relay",
+    "relayInfo": "Hit 1 first. Let 1 knock 2, and so on. The last numbered cap must stop in the green ring.",
+    "relayEnd": "In order. Land #{n} in the ring",
     "newCup": "New cup",
     "title": "Desk Curling",
     "rules": "How to play",
@@ -176,6 +182,9 @@ if (window.BooplandI18n) BooplandI18n.register('deskCurling', {
     "cupGoal": "First to 2 points"
   },
   "ja": {
+    "relay": "リレー",
+    "relayInfo": "まず1番を弾き、1番で2番を押す。番号順に当てて最後の駒を緑の輪で止めよう。",
+    "relayEnd": "順に当てて{n}番を輪へ",
     "newCup": "再挑戦",
     "title": "机の上のカーリング",
     "rules": "遊び方",
@@ -264,6 +273,9 @@ if (window.BooplandI18n) BooplandI18n.register('deskCurling', {
     "cupGoal": "この試合は2点先取"
   },
   "ko": {
+    "relay": "릴레이",
+    "relayInfo": "1번을 먼저 쳐서 2번에 부딪치게 하세요. 순서대로 이어 마지막 뚜껑을 초록 원 안에 멈추세요.",
+    "relayEnd": "순서대로 쳐서 {n}번을 원 안에",
     "newCup": "새 대회",
     "title": "책상 컬링",
     "rules": "게임 방법",
@@ -352,6 +364,9 @@ if (window.BooplandI18n) BooplandI18n.register('deskCurling', {
     "cupGoal": "먼저 2점 획득"
   },
   "fr": {
+    "relay": "Relais",
+    "relayInfo": "Touchez le 1, qui doit pousser le 2, et ainsi de suite. Le dernier numéro doit s’arrêter dans le cercle vert.",
+    "relayEnd": "Dans l’ordre, n° {n} dans le cercle",
     "newCup": "Nouvelle coupe",
     "title": "Curling de bureau",
     "rules": "Règles",
@@ -440,6 +455,9 @@ if (window.BooplandI18n) BooplandI18n.register('deskCurling', {
     "cupGoal": "Premier à 2 points"
   },
   "de": {
+    "relay": "Staffel",
+    "relayInfo": "Triff 1, damit 1 die 2 trifft, und so weiter. Der letzte nummerierte Deckel muss im grünen Kreis stoppen.",
+    "relayEnd": "Der Reihe nach. Nr. {n} ins Ziel",
     "newCup": "Neuer Pokal",
     "title": "Tischcurling",
     "rules": "Spielregeln",
@@ -528,6 +546,9 @@ if (window.BooplandI18n) BooplandI18n.register('deskCurling', {
     "cupGoal": "Zuerst 2 Punkte"
   },
   "es": {
+    "relay": "Relevo",
+    "relayInfo": "Golpea el 1 para que toque el 2 y así sucesivamente. La última tapa numerada debe quedar en el círculo verde.",
+    "relayEnd": "En orden. Nº {n} al círculo",
     "newCup": "Otra copa",
     "title": "Curling de escritorio",
     "rules": "Cómo jugar",
@@ -616,6 +637,9 @@ if (window.BooplandI18n) BooplandI18n.register('deskCurling', {
     "cupGoal": "Gana con 2 puntos"
   },
   "pt-BR": {
+    "relay": "Revezamento",
+    "relayInfo": "Acerte a 1 para empurrar a 2 e assim por diante. A última tampa numerada deve parar no círculo verde.",
+    "relayEnd": "Em ordem. Nº {n} no círculo",
     "newCup": "Nova copa",
     "title": "Curling de mesa",
     "rules": "Como jogar",
@@ -704,6 +728,9 @@ if (window.BooplandI18n) BooplandI18n.register('deskCurling', {
     "cupGoal": "Faça 2 pontos"
   },
   "vi": {
+    "relay": "Tiếp sức",
+    "relayInfo": "Đánh nắp 1 cho nó đẩy nắp 2 và tiếp tục theo thứ tự. Nắp cuối phải dừng trong vòng xanh.",
+    "relayEnd": "Theo thứ tự, đưa số {n} vào vòng",
     "newCup": "Cúp mới",
     "title": "Curling trên bàn",
     "rules": "Cách chơi",
@@ -792,6 +819,9 @@ if (window.BooplandI18n) BooplandI18n.register('deskCurling', {
     "cupGoal": "Đạt 2 điểm trước"
   },
   "tr": {
+    "relay": "Bayrak",
+    "relayInfo": "Önce 1’e vur. 1, 2’ye çarpsın ve sıra devam etsin. Son numaralı kapak yeşil çemberde durmalı.",
+    "relayEnd": "Sırayla vur, {n} çembere",
     "newCup": "Yeni kupa",
     "title": "Masa körlingi",
     "rules": "Nasıl oynanır",
@@ -880,6 +910,9 @@ if (window.BooplandI18n) BooplandI18n.register('deskCurling', {
     "cupGoal": "Önce 2 puana ulaş"
   },
   "id": {
+    "relay": "Estafet",
+    "relayInfo": "Pukul 1 agar menabrak 2, lalu lanjutkan berurutan. Tutup bernomor terakhir harus berhenti di lingkaran hijau.",
+    "relayEnd": "Sesuai urutan, no. {n} masuk lingkaran",
     "newCup": "Piala baru",
     "title": "Curling Meja",
     "rules": "Cara bermain",
@@ -968,6 +1001,9 @@ if (window.BooplandI18n) BooplandI18n.register('deskCurling', {
     "cupGoal": "Raih 2 poin lebih dulu"
   },
   "zh-TW": {
+    "relay": "接力碰",
+    "relayInfo": "先撞 1 號，讓它撞 2 號，依次傳到最後一枚。最後一枚要停進綠圈。",
+    "relayEnd": "按序撞擊，{n} 號入圈",
     "newCup": "再戰一屆",
     "title": "課桌冰壺",
     "rules": "玩法",
@@ -1056,6 +1092,9 @@ if (window.BooplandI18n) BooplandI18n.register('deskCurling', {
     "cupGoal": "本站先得 2 分"
   },
   "ru": {
+    "relay": "Эстафета",
+    "relayInfo": "Ударьте по 1, чтобы она толкнула 2, и так далее. Последняя крышка должна остановиться в зелёном круге.",
+    "relayEnd": "По порядку. № {n} в круг",
     "newCup": "Новый кубок",
     "title": "Кёрлинг на столе",
     "rules": "Как играть",
@@ -1144,6 +1183,9 @@ if (window.BooplandI18n) BooplandI18n.register('deskCurling', {
     "cupGoal": "Кто первым наберёт 2 очка"
   },
   "it": {
+    "relay": "Staffetta",
+    "relayInfo": "Colpisci l’1 affinché urti il 2 e così via. L’ultimo tappo numerato deve fermarsi nel cerchio verde.",
+    "relayEnd": "In ordine, il n. {n} nel cerchio",
     "newCup": "Nuova coppa",
     "title": "Curling da tavolo",
     "rules": "Come si gioca",

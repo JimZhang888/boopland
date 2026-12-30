@@ -152,6 +152,19 @@ const Workshop = (() => {
     function moves(st) {
       return pins.filter(p=>(p.twin<0||p.i<p.twin)&&!reason(p,st)).map(p=>p.i);
     }
+    // A thread can reach a lower pin only after its covering board drops.
+    // Recompute tray changes, ties, locks and stash space after each pull.
+    function thread(start, sequence) {
+      if (!Array.isArray(sequence) || sequence.length>3) return {why:'threadTip'};
+      let projected=start;
+      for (const i of sequence) {
+        if (!Number.isInteger(i) || !pins[i]) return {why:'cover'};
+        const why=reason(pins[i],projected);
+        if (why) return {why};
+        projected=state(take(i,projected.done));
+      }
+      return {projected};
+    }
     const memo=new Map([[full,-1]]);
     function solve(d) {
       if(memo.has(d)) return memo.get(d);
@@ -163,7 +176,7 @@ const Workshop = (() => {
       }
       memo.set(d,null); return null;
     }
-    return {n,pins,boards,order,open,cap,full,key,lock,free,state,reason,take,moves,solve};
+    return {n,pins,boards,order,open,cap,full,key,lock,free,state,reason,take,moves,solve,thread};
   }
   return {plans,make};
 })();

@@ -3,6 +3,7 @@
   if(!window.BooplandI18n)return;
   const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
   const text={
+    reverse: ["连续高分可左滑或点右侧箭头反推，键盘按 ←。","In Score Run, swipe left or tap the right inlet to push back (←).","スコア戦は左スワイプか右の矢印で逆押し（←）。","점수 모드에서 왼쪽으로 밀거나 오른쪽 화살표를 눌러 반대로 밀어요 (←).","En mode score, glisse à gauche ou touche la flèche de droite (←).","Im Punktelauf nach links wischen oder rechten Pfeil antippen (←).","En modo récord, desliza a la izquierda o toca la flecha derecha (←).","No modo de pontos, deslize à esquerda ou toque na seta à direita (←).","Ở chế độ điểm, vuốt trái hoặc chạm mũi tên bên phải để đẩy ngược (←).","Puan turunda sola kaydır veya sağdaki oka dokun (←).","Di mode skor, geser ke kiri atau ketuk panah kanan untuk mendorong balik (←).","連續高分可左滑或點右側箭頭反推，鍵盤按 ←。","В игре на очки смахните влево или нажмите стрелку справа (←).","In modalità punti, scorri a sinistra o tocca la freccia a destra (←)."],
     title: ['糖豆挤挤消','Candy Shove','ぎゅっとゼリー','젤리 밀기','Bonbons en ligne','Bonbonschub','Empuja dulces','Empurra-doces', "Ghép kẹo đậu", "Şeker eşleştir", "Cocokkan Permen", "糖豆擠擠消", "Конфеты в ряд", "Confetti in fila"],
     help: ['怎么玩','How to play','遊び方','게임 방법','Comment jouer','Spielregeln','Cómo jugar','Como jogar', "Cách chơi", "Nasıl oynanır", "Cara bermain", "怎麼玩", "Как играть", "Come si gioca"],
     mute: ['关闭音效','Mute','効果音をオフ','효과음 끄기','Couper le son','Ton aus','Silenciar','Desativar som', "Tắt âm", "Sesi kapat", "Matikan suara", "關閉音效", "Выключить звук", "Disattiva audio"],

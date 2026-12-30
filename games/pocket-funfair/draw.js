@@ -170,6 +170,14 @@ const FairArt=(()=>{
         });
         else if(r.length)r.forEach((g,j)=>animal(c,g.type,1,x+24-j*44,y+37,44,j===0));
       }
+      if(b.sign!=null&&Park.linked(s,i,cost)&&Park.linked(s,b.sign,cost)){
+        const [u,v]=xy(b.sign);
+        c.save();c.translate(x+26,y-30);c.rotate(Math.atan2(v-y,u-x));
+        dot(0,0,15,15,'#386870','#fff4d6',2);
+        line(-8,0,8,0,'#fff9e6',3);
+        for(const dy of [-6,6])line(2,dy,8,0,'#fff9e6',3);
+        c.restore();
+      }
       if(q)tags.push([x-30,y+32,''+q,'#975728']);
       if(b.up)tags.push([x+32,y+32,'↑']);
       if(b.boost>s.tick)tags.push([x-25,y-32,'×2','#396e83']);

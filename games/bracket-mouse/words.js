@@ -1,5 +1,7 @@
 BooplandI18n.register("bracket-mouse", {
   "zh-CN": {
+    "trim": "撤预排",
+    "rehearse": "按顺序预排多对签。确认只交换金框里的第一对。",
     "help": "玩法",
     "close": "关闭",
     "again": "重来",
@@ -69,6 +71,8 @@ BooplandI18n.register("bracket-mouse", {
     "intro": "皇冠左将要夺冠，右边的银牌选手也必须进入决赛。"
   },
   "en": {
+    "trim": "Unplan",
+    "rehearse": "Plan pairs in order. Confirm swaps only the first pair in gold.",
     "help": "How to play",
     "close": "Close",
     "again": "Retry",
@@ -138,6 +142,8 @@ BooplandI18n.register("bracket-mouse", {
     "intro": "The crowned pick must beat the silver pick in the final."
   },
   "ja": {
+    "trim": "仮戻し",
+    "rehearse": "順に何組か試せます。決定で金枠の最初の組だけ交換。",
     "help": "遊び方",
     "close": "閉じる",
     "again": "やり直す",
@@ -207,6 +213,8 @@ BooplandI18n.register("bracket-mouse", {
     "intro": "王冠の選手が銀の選手と決勝で戦って勝つ。"
   },
   "ko": {
+    "trim": "예행 취소",
+    "rehearse": "순서대로 여러 쌍을 시험해요. 확정하면 금빛 첫 쌍만 바뀌어요.",
     "help": "게임 방법",
     "close": "닫기",
     "again": "다시",
@@ -276,6 +284,8 @@ BooplandI18n.register("bracket-mouse", {
     "intro": "왕관 선수가 은메달 선수와 결승에서 만나 이겨야 해요."
   },
   "fr": {
+    "trim": "Retirer",
+    "rehearse": "Essayez plusieurs échanges. Seule la première paire dorée sera échangée.",
     "help": "Règles",
     "close": "Fermer",
     "again": "Rejouer",
@@ -345,6 +355,8 @@ BooplandI18n.register("bracket-mouse", {
     "intro": "La couronne doit battre la médaille d’argent en finale."
   },
   "de": {
+    "trim": "Zurück",
+    "rehearse": "Plane mehrere Paare. Bestätigen tauscht nur das erste goldene Paar.",
     "help": "Anleitung",
     "close": "Schließen",
     "again": "Neustart",
@@ -414,6 +426,8 @@ BooplandI18n.register("bracket-mouse", {
     "intro": "Die Krone muss Silber im Finale schlagen."
   },
   "es": {
+    "trim": "Quitar",
+    "rehearse": "Prueba varios cambios. Solo se confirma el primer par dorado.",
     "help": "Cómo jugar",
     "close": "Cerrar",
     "again": "Reiniciar",
@@ -483,6 +497,8 @@ BooplandI18n.register("bracket-mouse", {
     "intro": "La corona debe vencer a la plata en la final."
   },
   "pt-BR": {
+    "trim": "Retirar",
+    "rehearse": "Planeje várias trocas. Só o primeiro par dourado será trocado.",
     "help": "Como jogar",
     "close": "Fechar",
     "again": "Reiniciar",
@@ -552,6 +568,8 @@ BooplandI18n.register("bracket-mouse", {
     "intro": "A coroa deve vencer a prata na final."
   },
   "vi": {
+    "trim": "Bỏ cặp",
+    "rehearse": "Thử nhiều cặp theo thứ tự. Xác nhận chỉ đổi cặp đầu viền vàng.",
     "help": "Cách chơi",
     "close": "Đóng",
     "again": "Chơi lại",
@@ -621,6 +639,8 @@ BooplandI18n.register("bracket-mouse", {
     "intro": "Đấu thủ bên trái có vương miện phải thắng, đấu thủ có huy chương bạc bên phải phải vào chung kết."
   },
   "tr": {
+    "trim": "Geri al",
+    "rehearse": "Çiftleri sırayla dene. Onay sadece ilk altın çifti değiştirir.",
     "help": "Nasıl oynanır",
     "close": "Kapat",
     "again": "Baştan",
@@ -690,6 +710,8 @@ BooplandI18n.register("bracket-mouse", {
     "intro": "Soldaki taçlı yarışmacı kazanmalı, sağdaki gümüş madalyalı da finale çıkmalı."
   },
   "id": {
+    "trim": "Batalkan",
+    "rehearse": "Coba beberapa pasangan. Hanya pasangan emas pertama yang ditukar.",
     "help": "Cara bermain",
     "close": "Tutup",
     "again": "Ulang",
@@ -759,6 +781,8 @@ BooplandI18n.register("bracket-mouse", {
     "intro": "Peserta bermahkota di kiri harus menang. Peserta bermedali perak di kanan juga harus masuk final."
   },
   "zh-TW": {
+    "trim": "撤預排",
+    "rehearse": "按順序預排多對籤。確認只交換金框裡的第一對。",
     "help": "玩法",
     "close": "關閉",
     "again": "重來",
@@ -828,6 +852,8 @@ BooplandI18n.register("bracket-mouse", {
     "intro": "皇冠左將要奪冠，右邊的銀牌選手也必須進入決賽。"
   },
   "ru": {
+    "trim": "Убрать",
+    "rehearse": "Наметьте обмены. Подтверждение меняет лишь первую золотую пару.",
     "help": "Как играть",
     "close": "Закрыть",
     "again": "Заново",
@@ -897,6 +923,8 @@ BooplandI18n.register("bracket-mouse", {
     "intro": "Участник с короной слева должен победить, а участник с серебряной медалью справа — выйти в финал."
   },
   "it": {
+    "trim": "Togli",
+    "rehearse": "Prova più scambi in sequenza. Confermi solo la prima coppia dorata.",
     "help": "Come si gioca",
     "close": "Chiudi",
     "again": "Riavvia",

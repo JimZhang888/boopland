@@ -11,7 +11,8 @@ class PinballTape {
     this.full=false;
   }
   apply(action) {
-    if (action===2) this.game.pressSpring();
+    if (action===7) this.game.nudge();
+    else if (action===2) this.game.pressSpring();
     else if (action===5 || action===6) this.game.releaseSpring(action===6);
     else this.game.flip(action%3,action<3);
   }
@@ -51,7 +52,7 @@ class PinballTape {
       !Array.isArray(events) || events.length>24000 || events.length%2) return false;
     for (let i=0;i<events.length;i+=2) {
       if (!Number.isInteger(events[i]) || events[i]<(i?events[i-2]:0) || events[i]>tick ||
-          !Number.isInteger(events[i+1]) || events[i+1]<0 || events[i+1]>6) return false;
+          !Number.isInteger(events[i+1]) || events[i+1]<0 || events[i+1]>7) return false;
     }
     return data.hash===PinballTape.hash(data);
   }

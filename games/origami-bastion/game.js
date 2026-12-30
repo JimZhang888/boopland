@@ -124,14 +124,14 @@
     if(!muted)try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume().catch(()=>{});}catch{}
   }
   function fx(...args){Stage.fx(...args);if(args[0]!=='pop')sound(args[0]);}
-  const ui={slot:0,mode:'build',cursor:null,hover:null,suggest:null,tower:null,clock:0};
+  const ui={slot:0,refold:null,mode:'build',cursor:null,hover:null,suggest:null,tower:null,clock:0};
   let paused=r.b.status==='active',notice='',noticeTimer=0,stack=[],pick=0,review=0,inspect=0;
   const chapter=()=>levels[r.b.id].chapter;
   const sel=()=>r.deck[r.b.hand[ui.slot]];
   const current=()=>stack.at(-1)||(r.step==='battle'?(r.b.status==='lost'?'lost':null):r.step);
   const busy=()=>!!current();
-  const playing=()=>!paused&&!busy()&&ui.mode!=='spell'&&r.b.status==='active';
-  const stopAim=()=>{ui.mode='build';ui.cursor=null;};
+  const playing=()=>!paused&&!busy()&&ui.mode==='build'&&r.b.status==='active';
+  const stopAim=()=>{ui.mode='build';ui.cursor=null;ui.refold=null;};
   function choose(slot){
     stopAim();
     ui.slot=slot>=0?slot:Math.max(0,r.b.hand.findIndex(i=>i!=null));
@@ -148,13 +148,14 @@
   function hint(){
     const b=r.b;
     const msg=notice||(
+      ui.mode==='refold'?'moveTo':
       !sel()?'out':
       ui.mode==='spell'?(sel()[0]==='H'?'aimH':'aim'):
       paused?'pauseTip':
       !b.towers.length?(b.id===0&&sel()[0]==='C'?'first':'place'):
       b.status==='ready'?(b.w?'ready':'go'):
       (b.units.some(u=>u.armor>=5)&&b.hand.some(i=>r.deck[i]?.[0]==='H')&&b.id===0)?'armortip':'live');
-    const el=$('#hint');el.classList.toggle('warn',!!notice||ui.mode==='spell');
+    const el=$('#hint');el.classList.toggle('warn',!!notice||ui.mode!=='build');
     if(el.textContent!==tr(msg))el.textContent=tr(msg);
   }
   function encounter(){
@@ -211,7 +212,7 @@
     $('#swap').ariaLabel=tr('swap');
     $('#speed').textContent=speed+'×';
     $('#start').classList.toggle('running',playing());
-    $('#start').innerHTML=icon(playing()?'pause':'play')+tr(ui.mode==='spell'?'cancel':ready?'launch':paused?'resume':'pause');
+    $('#start').innerHTML=icon(playing()?'pause':'play')+tr(ui.mode!=='build'?'cancel':ready?'launch':paused?'resume':'pause');
     const soundKey=muted?'sound':'mute';
     $('#sound').innerHTML=icon(muted?'off':'on');$('#sound').ariaLabel=$('#sound').title=tr(soundKey);
     ui.suggest=!b.towers.length&&b.id===0?1:null;
@@ -276,7 +277,7 @@
         return h2(tr(part==='ask'?'retry':part==='hard'?'hard':'again'))+txt(tr(part==='ask'?'confirm':'reset'))+
           row(button('close',tr('cancel')),button('reset',tr(part==='ask'?'retry':'again'),'primary'));
       case 'help':
-        return h2(tr('help'))+'<div class="text">'+['rule1','rule2','rule3','keys'].map(k=>txt(tr(k))).join('')+'</div>'+
+        return h2(tr('help'))+'<div class="text">'+['rule1','rule2','rule3','refoldRule','keys'].map(k=>txt(tr(k))).join('')+'</div>'+
           '<div class="legend">'+icon('ink')+tr('ink')+icon('deck')+tr('deck')+icon('swap')+tr('swap')+'</div>'+
           Object.keys(E.bugs).map(k=>info(k,tr(k),tr('e'+k))).join('')+full('close','close',true);
       case 'deck':
@@ -292,6 +293,7 @@
           summary([['hit',a.p],['range',a.r],['second',a.cd]])+
           row(...['front','strong'].map((k,i)=>button('priority-'+i,tr(k),Number(t.strong)===i?'marked':'')))+
           (t.lv<3?button('upgrade',tr('upgrade')+' '+a.p+' → '+next.p+' · '+icon('ink')+(2+t.lv),'full primary',b.ink<2+t.lv):'')+
+          button('refold',tr('refold')+' · '+tr('swap')+' −1','full',b.swaps!==1)+
           (b.status==='ready'?button('recall',tr('recall')+' · +'+(b.w?1:a.fee+[0,0,3,7][t.lv])+icon('ink'),'full',!E.canRecall(r,t)):'')+
           full('close','close');
       }
@@ -370,6 +372,7 @@
       case 'build':stopAim();if(!b.towers.length&&sel()?.[0]!=='C')warn('place');break;
       case 'spell':
         if(ui.mode==='spell'){stopAim();break;}
+        if(ui.mode==='refold'){stopAim();refresh();}
         if(b.status!=='active')return warn('wait');
         if(!sel())return;
         if(stats(sel()).cast>b.ink)return warn('noInk');
@@ -379,14 +382,25 @@
         if(E.swap(b,ui.slot))choose(ui.slot);
         break;
       case 'start':
-        if(ui.mode==='spell'){stopAim();break;}
+        if(ui.mode!=='build'){stopAim();break;}
         if(b.status==='ready'){
           if(!E.launch(b))return warn('place');
           paused=false;
         }else if(b.status==='active')paused=!paused;
         break;
+      case 'refold':
+        if(current()!=='tower'||b.swaps!==1)return;
+        ui.mode='refold';ui.refold=ui.tower;return close();
       case 'pad':{
         if(ui.mode==='spell')return;
+        if(ui.mode==='refold'){
+          if(E.refold(b,ui.refold,n)){
+            Stage.fold(n);
+            if(b.towers.some(t=>t.pad===ui.refold))Stage.fold(ui.refold);
+            sound('build');
+          }
+          stopAim();ui.hover=null;break;
+        }
         const t=b.towers.find(t=>t.pad===n);
         if(t){ui.tower=n;return open('tower');}
         if(!sel())return warn('out');
@@ -444,7 +458,7 @@
     if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
     if(e.key==='Escape'){
       if(stack.length)close();
-      else if(!busy()&&(ui.mode==='spell'||r.b.status==='active'))action('start');
+      else if(!busy()&&(ui.mode!=='build'||r.b.status==='active'))action('start');
       return;
     }
     if(busy())return;
@@ -488,10 +502,10 @@
       }
       meta();hint();
     }
-    if(!paused&&ui.mode!=='spell')ui.clock+=elapsed;
+    if(!paused&&ui.mode==='build')ui.clock+=elapsed;
     Stage.paint(r,ui,Math.min(.08,(now-paintAt)/1000));paintAt=now;
     if(playing())wake();
-    else if(Stage.busy()||(!Stage.calm.matches&&!paused&&ui.mode!=='spell'))idleTimer=setTimeout(wake,29);
+    else if(Stage.busy()||(!Stage.calm.matches&&!paused&&ui.mode==='build'))idleTimer=setTimeout(wake,29);
     else last=0;
   }
   function suspend(){

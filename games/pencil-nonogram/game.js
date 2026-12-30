@@ -489,27 +489,51 @@
     if(mistakes.size)reveal([...mistakes][0]);
     setStatus(mistakes.size ? 'errors' : 'correct', { n: mistakes.size }); renderCells();
   });
+  function compareChoice(choice) {
+    const {line,choices}=pending;
+    const test=E.tryLine(page.board,lines,line,choices[choice]);
+    if(!test)return;
+    pending.choice=choice;
+    const selected=$('samples').children[choice].firstElementChild;
+    $('samples').querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed','false');
+    selected.setAttribute('aria-pressed','true');
+    Array.from(selected.children).forEach((cell,i)=>cell.classList.toggle('impossible',!test.counts[i]));
+    const conflicts=test.counts.flatMap((count,i)=>count?[]:[i+1]);
+    $('conclusion').textContent=conflicts.length ?
+      t(line.axis==='rows'?'crossColumns':'crossRows',{n:conflicts.join(', ')}) : t('tryLine');
+    $('apply').hidden=!!conflicts.length;
+    $('apply').textContent=t('writeLine');
+  }
   function explain(){
     const {line,choices,value,index:i,pos,correction}=pending;
     const host=$('samples');host.replaceChildren();
     $('logic-title').removeAttribute('data-i18n');
     $('logic-title').textContent=t(pending.inspect?'compare':'hint');
     $('apply').hidden=!!pending.inspect;
+    $('apply').textContent=t('apply');
     $('reason').textContent=pending.inspect?t(line.axis==='rows'?'rowLabel':'colLabel',{n:line.line+1,clues:line.numbers.join(' · ')})+'  × '+choices.length:correction?t('hintError'):t(line.axis==='rows'?'rowLabel':'colLabel',{n:line.line+1,clues:line.numbers.join(' · ')})+' · '+t('ways',{n:choices.length});
     if(!correction){
       // Each strip is one legal placement, in reading order. Highlight the common cell.
-      for(const option of choices){
-        const strip=document.createElement('div');
+      for(const [choice,option] of choices.entries()){
+        const box=document.createElement('div');
+        const strip=pending.inspect?document.createElement('button'):box;
+        if(pending.inspect){
+          strip.setAttribute('aria-pressed','false');
+          strip.setAttribute('aria-label',(choice+1)+' · '+option.map(v=>t(v?'filled':'crossed')).join(', '));
+          strip.onclick=()=>compareChoice(choice);
+          box.append(strip);
+        }
         option.forEach((v,j)=>{
           const cell=document.createElement('i');
           cell.className=(v?'inked':'')+(j===pos?' shared':'');
           cell.textContent=v?'':'×';strip.append(cell);
         });
-        host.append(strip);
+        host.append(box);
       }
     }
     $('samples').scrollTop=0;
-    $('conclusion').textContent=pending.inspect?t('compareInfo'):t('cellLabel',{r:Math.floor(i/puzzle.size)+1,c:i%puzzle.size+1,state:t(value===1?'fill':'cross')});
+    $('conclusion').textContent=pending.inspect?t('testLine'):t('cellLabel',{r:Math.floor(i/puzzle.size)+1,c:i%puzzle.size+1,state:t(value===1?'fill':'cross')});
+    if(pending.inspect && Number.isInteger(pending.choice))compareChoice(pending.choice);
   }
   $('hint').onclick=()=>{
     if(finished||stroke)return;
@@ -520,7 +544,15 @@
     page.hints++;persist();openDialog('logic-dialog');
   };
   $('apply').onclick=()=>{
-    if(pending.inspect)return;
+    if(pending.inspect){
+      const {line,choices,choice}=pending;
+      const test=E.tryLine(page.board,lines,line,choices[choice]);
+      if(!test||test.counts.includes(0)||finished)return;
+      $('logic-dialog').close();
+      markHistory(page.board);
+      page.board=test.preview;mistakes.clear();hintIndex=-1;
+      setStatus('inProgress');afterEdit();return;
+    }
     $('logic-dialog').close();
     markHistory(page.board.slice());page.board[pending.index]=pending.value;
     focusCell(pending.index,false);

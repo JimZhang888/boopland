@@ -71,3 +71,14 @@ window.TempoTables = {
     ["285 554 141 241 544 352 372 131 362",5,[8,8]]
   ]
 };
+
+// A permutation changes only geometry. Each relay puzzle has a winning line
+// and each two-player layout has a draw under best play by both sides.
+window.TempoRelay={
+  solo0:'102345',solo17:'10234567',solo20:'102345678',
+  end1:'1023',end2:'1023',end5:'1023',end6:'2103',end10:'1023',end15:'1023',
+  duo0:'210345',duo1:'312045',duo2:'210345',duo3:'312045',duo4:'102345',
+  duo6:'31204567',duo7:'21034567',duo9:'41230567',duo11:'71234560',
+  duo12:'21034567',duo14:'71234560',duo18:'412305678',duo19:'012375648',
+  duo20:'210345678',duo21:'012365478',duo22:'843016527',duo23:'102345678'
+};

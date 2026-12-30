@@ -151,8 +151,13 @@
   );
   const draw = (s, { selected, tool, focus, fx, auto }) => {
     if (fx) s = fx.state;
+    const ring = selected?.ring;
+    // Show votes and table links on the tentative layout. Touches still
+    // select from the original tables until the player confirms.
+    const before = s;
+    if (ring?.length === 3) s = rules.apply(s, rules.cycleCode(ring));
     const swap = selected?.swap,
-      a = swap != null ? s.d[swap] : (selected ?? s.f),
+      a = ring ? -1 : swap != null ? s.d[swap] : (selected ?? s.f),
       { win, score, v, actual } = rules.stats(s),
       full = !s.d.includes(-1),
       duel = s.duel;
@@ -192,7 +197,9 @@
           (s.k[i] !== actual[i] ? g(-24, -22, c(0, 0, 12, ivory, J, 1.5) + fruit(0, 0, s.k[i], 0.5)) : '') +
           (s.stars.includes(i) ? star(-24, -23, 0.64) : '') +
           (cl ? c(24, 24, 12, cl) + pen(24, 30, seats[f], 16) : '') +
-          (duel && ok ? dot(26, -25, 4, J) : ''),
+          (duel && ok ? dot(26, -25, 4, J) : '') +
+          (ring?.includes(i) ? g(21, -21, c(0, 0, 13, tableCols[before.d[i]], K, 2.3) +
+            pen(0, 5, 1 + ring.indexOf(i), 16, K)) : ''),
       );
       return ok ? choice(i, body, i + 1) : body;
     });
@@ -218,7 +225,7 @@
         pen(130, 377, T('total') + '  ' + score, 18, J) +
         target(267, 370, s.par);
     const msg =
-      swap != null
+      ring ? T('cycleRule') : swap != null
         ? T('swap')
         : !full
           ? T(s.arrows.length ? 'trialTip' : 'quick')
@@ -232,8 +239,11 @@
       h: 400,
       buttons: duel
         ? ''
+        : ring
+          ? tool('abort', T('close')) + tool('flip', '↔', '', ring.length < 3) +
+            tool('commitCycle', T('confirm'), 'strong', ring.length < 3)
         : full
-          ? tool(45, T('finish'), win ? 'strong' : '')
+          ? tool('cycle', T('cycle')) + tool(45, T('finish'), win ? 'strong' : '')
           : seats.map((v, j) => tool(50 + j, v, a === j ? 'strong' : '')).join(''),
       note: duel ? T('duel') : msg,
       count: duel
@@ -270,6 +280,20 @@
     guide: (m, s) => (m === 45 ? [m] : [m % 15, 50 + Math.floor(m / 15)]),
     select(s, m, a) {
       if (s.duel || m === 45) return { move: m };
+      if (m === 'cycle') return { selected: { ring: [] } };
+      if (a?.ring) {
+        const ring = a.ring.slice();
+        if (m === 'abort') return { selected: null };
+        if (m === 'commitCycle' && ring.length === 3) return { move: rules.cycleCode(ring) };
+        if (m === 'flip' && ring.length === 3) [ring[1], ring[2]] = [ring[2], ring[1]];
+        if (typeof m === 'number' && m < 15) {
+          const j = ring.findIndex(i => s.d[i] === s.d[m]);
+          if (j < 0) ring.push(m);
+          else if (ring[j] === m) ring.splice(j, 1);
+          else ring[j] = m;
+        }
+        return { selected: { ring } };
+      }
       if (m >= 50) return { selected: m - 50 };
       if (!s.d.includes(-1) && typeof a !== 'number') {
         if (a?.swap == null) return { selected: { swap: m } };

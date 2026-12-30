@@ -161,7 +161,7 @@
   function crystal(c,faces,M,dye,scale,polish,section) {
     const {path,poly,line,grad,glow,shine,oval}=brush(c);
     const [light,a,b,d,ink]=dyes[dye];
-    const facets=faces.map(f=>({...f,ps:f.ps.map(p=>transform(M,p)),n:transform(M,f.n),section:f===section}));
+    const facets=faces.map(f=>({...f,ps:f.ps.map(p=>transform(M,p)),n:transform(M,f.n),section:Array.isArray(section)?section.includes(f):f===section}));
     const outline=boundary(facets.flatMap(f=>f.ps));
     c.save(); path(outline); c.clip();
     poly(outline,grad(-.3,-.93,.24,.98,light,a,b,d));
@@ -398,7 +398,7 @@
     drawBase(c,spin||0);
     const section=inspect&&preview;
     const solid=section||state;
-    const outline=crystal(c,solid.faces,M,level.dye,scale,polish,section?.cap);
+    const outline=crystal(c,solid.faces,M,level.dye,scale,polish,section?.caps||section?.cap);
     const hits={cx,cy,scale,cracks:[],marks:[]};
     if(!section && !polish && !state.failure && level.targets.length) {
       // A dashed loop is the exact intersection with the requested plane.
@@ -413,6 +413,12 @@
           for (const p of pts)oval(p[0],p[1],w,w,'#704593');
           hits.marks=pts;
         }
+      }
+    }
+    if(!section&&preview?.caps&&!polish){
+      for(const cap of preview.caps.slice(1)){
+        const pts=cap.ps.map(p=>transform(pose,p));
+        poly(pts,null,'#fff8dc',.04);poly(pts,null,'#8b4c36',.019);
       }
     }
     if (!section && preview && !polish)hits.guide=guide(c,preview.cap.ps.map(p=>transform(pose,p)),depth,outline,scale);

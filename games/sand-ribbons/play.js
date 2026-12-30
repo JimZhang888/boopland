@@ -28,7 +28,9 @@
     if(left<1||s.q.length!==Math.min(left,3))return null;
     const a=Uint8Array.from(s.a,Number);
     if (a.subarray(0,W*LINE).some(Boolean) || hit(a,s.q[0],s.x,s.y) || links(a).length || flow(a,0,1)()) return null;
-    return {...s,a};
+    const tilt=s.tilt===undefined?0:s.tilt;
+    if(![-1,0,1].includes(tilt)||tilt&&s.swapped)return null;
+    return {...s,a,tilt};
   }
   let saved={}, memoryOnly=false;
   try { saved=JSON.parse((window.BooplandFeed?.storage ?? localProgress).getItem(key))||{}; } catch { /* A fresh tray is always playable. */ }
@@ -55,7 +57,12 @@
   const goalText=()=>goal(given())+'  '+game.progress+' / '+given().n;
   const describe=p=>p?t('color'+p[0])+(p[3]?' + '+t('color'+p[3]):'')+' · '+t('shape'+p[1]):'—';
   const ready=()=>phase==='aim'&&!dialog.open;
-  const swappable=()=>!game.swapped&&game.q.length>1;
+  const swappable=()=>!game.swapped&&!game.tilt&&game.q.length>1;
+  function lean(){
+    if(!ready()||game.swapped)return;
+    game.tilt=game.tilt===0?-1:game.tilt===-1?1:0;
+    begin();predict();hud();draw();
+  }
   function save(){
     // Animations keep the pre-impact checkpoint until the whole cascade
     // commits. Score, queue and sand can never come from different turns.
@@ -79,7 +86,7 @@
   function predict(){
     const {q,x,y,a,turn}=game;
     const dest=landing(a,q[0],x,y), sim=a.slice();
-    pour(sim,q[0],x,dest); settle(sim,dest,turn+17);
+    pour(sim,q[0],x,dest); settle(sim,dest,turn+17,game.tilt);
     preview={y:dest,links:links(sim)};previewDirty=false;
     Art.forecast(a,sim,preview.links.length>0);
     labelBoard();
@@ -102,6 +109,12 @@
     $('#next').setAttribute('aria-label',t('next')+' · '+(game.q.slice(1).map(describe).join(', ')||'—'));
     Art.queue(game.q);
     for(const id of ['rotate','swap','fall'])$('#'+id).setAttribute('aria-disabled',String(phase!=='aim'||(id==='swap'&&!swappable())));
+    const tilt=$('#tilt');
+    tilt.dataset.lean=game.tilt;
+    tilt.setAttribute('aria-pressed',String(!!game.tilt));
+    tilt.setAttribute('aria-disabled',String(phase!=='aim'||game.swapped));
+    tilt.title=t('tilt')+' · '+['↙','↓','↘'][game.tilt+1];
+    tilt.setAttribute('aria-label',tilt.title);
     $('#tip').textContent=phase!=='aim'?'':!game.started?t('aim')+'\n'+t('rule'):
       game.turn===1&&!game.id&&!game.swapped&&!burst&&time<2600?t('swapTip'):'';
   }
@@ -132,7 +145,7 @@
       const [u,v]=s.cells[i%s.cells.length];
       return {x:x+u*10+Math.random()*10,y:y+v*10+9,c:Sand.color(p,i%s.cells.length)};
     });
-    step=flow(a,y,turn+17);phase='flow';time=0;clock=0;gesture=null;hud();
+    step=flow(a,y,turn+17,game.tilt);phase='flow';time=0;clock=0;gesture=null;hud();
   }
   function finishTurn(){
     result=Sand.advance(game,depth);
@@ -189,7 +202,7 @@
         for(const i of grains)game.a[i]=0;
       }
       phase='flow'; time=clock=0;
-      step=flow(game.a,0,game.turn+17+depth);
+      step=flow(game.a,0,game.turn+17+depth,game.tilt);
       Art.paintSand(game.a);
     }
   }
@@ -256,6 +269,7 @@
     gesture=null;
   });
   board.addEventListener('lostpointercapture',()=>{gesture=null;});
+  $('#tilt').onclick=lean;
   $('#rotate').onclick=()=>change(false);
   $('#swap').onclick=()=>change(true);
   $('#fall').onclick=drop;
@@ -292,7 +306,7 @@
     $('#close').style.visibility=menu==='end'?'hidden':'';
     const again=()=>start(game.id);
     if(menu==='help'){
-      for(const k of ['guide','physics','control','scoring','keys'])node('p',t(k));
+      for(const k of ['guide','physics','control','lean','scoring','keys'])node('p',t(k));
       action('resume',closeMenu,'main');
     }else if(menu==='choose'){
       const resume=id=>{
@@ -355,12 +369,13 @@
     }
     if(k==='p'||k==='escape'){e.preventDefault();if(!e.repeat)openMenu('pause');return;}
     if(k===' '&&e.target.closest('a,button'))return;
-    if(!['arrowleft','arrowright','arrowdown','arrowup',' ','r','c'].includes(k))return;
+    if(!['arrowleft','arrowright','arrowdown','arrowup',' ','r','c','t'].includes(k))return;
     e.preventDefault();
     if(!ready())return;
     if(k==='arrowleft'||k==='arrowright')steer(game.x+(k==='arrowleft'?-1:1)*(e.shiftKey?1:5));
     else if(!e.repeat){
       if(k===' '||k==='arrowdown')drop();
+      else if(k==='t')lean();
       else change(k==='c');
     }
   });

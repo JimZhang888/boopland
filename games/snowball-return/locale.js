@@ -1,5 +1,6 @@
 BooplandI18n.register('snowball-return', {
   'zh-CN': {
+    cross: "双球首颗接正中，另一边会裂开",
     drill:"双球练习",
     leave:"回到正赛",
     review:"练习复盘",
@@ -48,6 +49,7 @@ BooplandI18n.register('snowball-return', {
     keys:'键盘 ← → 回击，P 暂停。手柄左右或肩键回击，菜单用方向键和 A，B 返回，Start 暂停。'
   },
   en: {
+    cross: "Center the first of two to crack the other wall.",
     drill:"Pair drill",
     leave:"Back to match",
     review:"Practice recap",
@@ -96,6 +98,7 @@ BooplandI18n.register('snowball-return', {
     keys:'← → to throw, P to pause. Gamepad: left/right or bumpers to throw, directions and A for menus, B to go back, Start to pause.'
   },
   ja: {
+    cross: "連投の1球目を真ん中で取ると逆の壁にひび！",
     drill:"連投練習",
     leave:"試合へ戻る",
     review:"練習の記録",
@@ -144,6 +147,7 @@ BooplandI18n.register('snowball-return', {
     keys:'← → で投げ返し、Pで一時停止。パッドは左右かL・Rで投げ、方向とAで選択、Bで戻り、Startで一時停止。'
   },
   ko: {
+    cross: "두 공 중 첫 공을 정중앙에서 받으면 반대 벽에 금이 가요.",
     drill:"두 발 연습",
     leave:"경기로 복귀",
     review:"연습 결과",
@@ -192,6 +196,7 @@ BooplandI18n.register('snowball-return', {
     keys:'← → 반격, P 일시 정지. 게임패드는 좌우 또는 어깨 버튼으로 던지고 방향과 A로 선택, B로 뒤로, Start로 일시 정지해요.'
   },
   fr: {
+    cross: "Double tir, 1re prise au centre → fissure en face.",
     drill:"Duo",
     leave:"Au match",
     review:"Bilan du duo",
@@ -240,6 +245,7 @@ BooplandI18n.register('snowball-return', {
     keys:'← → pour lancer, P pour la pause. Manette : gauche/droite ou gâchettes hautes pour lancer, directions et A pour choisir, B pour revenir, Start pour la pause.'
   },
   de: {
+    cross: "Doppelwurf mittig fangen → Riss auf der Gegenseite.",
     drill:"Doppel üben",
     leave:"Zum Spiel",
     review:"Übungsbilanz",
@@ -288,6 +294,7 @@ BooplandI18n.register('snowball-return', {
     keys:'← → werfen, P pausieren. Gamepad: links/rechts oder Schultertasten zum Werfen, Richtung und A im Menü, B zurück, Start für Pause.'
   },
   es: {
+    cross: "Doble tiro, 1.ª al centro → grieta al otro lado.",
     drill:"Practicar",
     leave:"Volver al juego",
     review:"Resultados",
@@ -336,6 +343,7 @@ BooplandI18n.register('snowball-return', {
     keys:'← → para lanzar y P para pausar. Mando: izquierda/derecha o botones superiores para lanzar, direcciones y A para elegir, B para volver y Start para pausar.'
   },
   'pt-BR': {
+    cross: "Dupla, 1ª no centro → rachadura no outro muro.",
     drill:"Treinar",
     leave:"Voltar ao jogo",
     review:"Resumo do treino",
@@ -384,6 +392,7 @@ BooplandI18n.register('snowball-return', {
     keys:'← → para lançar e P para pausar. Controle: esquerda/direita ou botões superiores para lançar, direções e A para escolher, B para voltar e Start para pausar.'
   },
   "vi": {
+    cross: "Bắt chuẩn quả đầu của cặp để làm nứt tường bên kia.",
     "drill": "Tập bắt hai bóng",
     "leave": "Quay lại trận đấu",
     "review": "Xem lại buổi tập",
@@ -473,6 +482,7 @@ BooplandI18n.register('snowball-return', {
     "keys": "← → ném trả, P tạm dừng. Tay cầm dùng trái, phải hoặc nút vai để ném trả. Trong menu dùng phím hướng và A, B quay lại, Start tạm dừng."
   },
   "tr": {
+    cross: "Çift atışta ilki ortadaysa karşı duvar çatlar.",
     "drill": "Çift top idmanı",
     "leave": "Maça dön",
     "review": "İdman özeti",
@@ -562,6 +572,7 @@ BooplandI18n.register('snowball-return', {
     "keys": "← → karşılık ver, P duraklat. Kumandada sol, sağ veya omuz tuşlarıyla at. Menüde yön tuşları ve A, B geri, Start duraklat."
   },
   "id": {
+    cross: "Bola ganda pertama tepat di tengah → tembok lain retak.",
     "drill": "Latihan dua bola",
     "leave": "Kembali ke pertandingan",
     "review": "Ringkasan latihan",
@@ -651,6 +662,7 @@ BooplandI18n.register('snowball-return', {
     "keys": "← → membalas, P jeda. Di kontroler gunakan kiri, kanan, atau tombol bahu. Menu memakai D-pad dan A, B kembali, Start jeda."
   },
   "zh-TW": {
+    cross: "雙球首顆接正中，另一邊會裂開",
     "drill": "雙球練習",
     "leave": "回到正賽",
     "review": "練習覆盤",
@@ -740,6 +752,7 @@ BooplandI18n.register('snowball-return', {
     "keys": "鍵盤 ← → 回擊，P 暫停。手柄左右或肩鍵回擊，選單用方向鍵和 A，B 返回，Start 暫停。"
   },
   "ru": {
+    cross: "Первый из пары в центр → трещина на другой стене.",
     "drill": "Тренировка с парой",
     "leave": "Вернуться к матчу",
     "review": "Итоги тренировки",
@@ -829,6 +842,7 @@ BooplandI18n.register('snowball-return', {
     "keys": "← → — ответный бросок, P — пауза. На геймпаде бросай влево или вправо крестовиной или бамперами. В меню — крестовина и A, B — назад, Start — пауза."
   },
   "it": {
+    cross: "Doppio tiro, prima al centro → crepa sull’altro muro.",
     "drill": "Allenati con due palle",
     "leave": "Torna alla partita",
     "review": "Riepilogo allenamento",

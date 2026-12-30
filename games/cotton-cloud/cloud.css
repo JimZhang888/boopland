@@ -116,3 +116,9 @@ dialog p{font-size:14px;line-height:1.45;margin:6px 0 12px;text-wrap:balance}
  #new{margin:6px auto 2px;padding-inline:12px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){button,a{transition:none}}
+
+#strand{background:#fff9ea;color:#86533b;border:1px solid #caa98a;font-weight:600;max-width:43%;padding:0 15px;line-height:1.12}
+#strand[aria-pressed=true]{background:#ffdda7;border-color:#9b652c}
+#choices .mate::after{content:'';position:absolute;width:10px;height:10px;border-radius:50%;background:#ad572c;right:0;bottom:0;box-shadow:0 0 0 2px #fff9ea}
+body[data-phase=deco] #actions button{min-width:0;line-height:1.15}
+@media(max-width:380px),(max-height:450px){body[data-phase=deco] #actions button{font-size:13px;padding:1px 9px}}

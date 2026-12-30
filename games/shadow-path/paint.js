@@ -171,6 +171,19 @@ const Paper = (() => {
       ps[0]=adjust(r[0],r[1]);ps[ps.length-1]=adjust(r.at(-1),r.at(-2));
       path(ps,tip===12+i);
     });
+    if(view.aim){
+      for(const [i,route] of view.aim.exits.entries()){
+        if(!route||i===s.at)continue;
+        const [x,y]=l.pads[i];
+        const trail=route.map(p=>p.slice());
+        const inset=(a,b)=>mix(a,b,Math.min(.8,37/dist(a,b)));
+        trail[0]=inset(route[0],route[1]);
+        trail[trail.length-1]=inset(route.at(-1),route.at(-2));
+        trace(trail,null,'#fff5d1',6);
+        trace(trail,null,'#bf632c',4,[9,7]);
+        spot(x,y,39,null,'#fffbe1',7);spot(x,y,39,null,'#bd602b',4,[8,7]);
+      }
+    }
     const [x,y]=at,leap=walking?Math.abs(Math.sin(t/74)):0;
     if(!E.won(s)){
       spot(x,y+4,19-leap*3,'#29344a88',null,0,[],7);

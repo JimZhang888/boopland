@@ -213,3 +213,12 @@ h2:lang(zh-CN) { font-family:var(--paper-title); letter-spacing:.08em; }
 }
 :root:is(:lang(tr),:lang(it),:lang(fr),:lang(de),:lang(es),:lang(pt-BR)) { --hand:"Palatino Linotype","Times New Roman",serif; }
 :root:lang(vi) { --hand:"Palatino Linotype","Times New Roman",serif; }
+
+#fold { flex:0 0 44px; }
+#fold[aria-pressed="true"] { background:#3f6250; color:#fff8df; }
+#fold[aria-pressed="true"] svg { transform:scaleX(.65); }
+@media(max-width:440px), (orientation:landscape) and (max-height:510px) {
+  .controls #erase span { display:none; }
+  .controls:has(#fold:not([hidden])) { gap:3px; }
+  #fold, #erase { min-height:44px; }
+}

@@ -192,7 +192,30 @@ const PrintScene = (() => {
       if(Math.max(ax,ay)>1.53 || Math.min(ax,ay)>.54)return -2;
       return Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0);
     }
-    function paint(L,s,marks,fx,now,hover,hint,ghost) {
+    function overCube(x,y,t) {
+      const center=placed(t,.43);
+      return Math.hypot((x-left)/z-center[0],(y-top)/z-center[1])<.61;
+    }
+    function trail(g,L,draft) {
+      g.save();
+      g.lineWidth=.045;g.lineCap='round';g.setLineDash([.095,.083]);
+      for(let j=1;j<draft.length;j++){
+        const [x,y]=placed(L.tiles[draft[j-1].id]), [a,b]=placed(L.tiles[draft[j].id]);
+        g.strokeStyle=draft[j].ink?'#38638e':'#b94a32';
+        g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke();
+      }
+      g.setLineDash([]);
+      for(let j=1;j<draft.length;j++){
+        const point=draft[j], [x,y]=placed(L.tiles[point.id]);
+        g.save();g.translate(x+.3,y-.17);
+        oval(g,0,0,.165,.165,point.done!==draft[j-1].done?'#e0f6d6':'#fff6dd','#785438',.016);
+        g.scale(.0034,.0034);
+        PrintArt.glyph(g,Press.faces[point.r][5],PrintArt.ink[point.ink],'#fffaf0');
+        g.restore();
+      }
+      g.restore();
+    }
+    function paint(L,s,marks,fx,now,hover,hint,ghost,draft) {
       if(!z)return;
       g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height);
       g.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
@@ -210,6 +233,7 @@ const PrintScene = (() => {
         const marker=rolling&&t===a?fx.lastMark:marks[a.id];
         tile(g,a,rolling?fx.from:s,marker,d>=0&&d===hover,d>=0&&d===hint,d,scale);
       }
+      if(draft)trail(g,L,draft);
       if(rolling){
         cube(g,old,fx.from,fx.dir,progress);
       }else{
@@ -244,7 +268,7 @@ const PrintScene = (() => {
       }
       if(hint>=0)pointer(g,t.adj[hint],hint);
     }
-    return {fit,paint,hit,direction};
+    return {fit,paint,hit,direction,overCube};
   }
   return {create,printAngle,arrows};
 })();

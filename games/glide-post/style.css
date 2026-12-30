@@ -366,3 +366,16 @@ dialog[data-kind="help"] .dialog-actions {
   :root:lang(ru) .tools { grid-template-columns:1fr 1.18fr 1fr; }
   :root:lang(id) header .brand h1 { font-size:14px; letter-spacing:0; }
 }
+
+/* The wax seal follows the courier who holds the mailbag. */
+.courier.carrier::before {
+  content: ""; position: absolute; top: 8%; left: 4%; width: 30%; height: 23%;
+  background: radial-gradient(circle, #a44731 18%, transparent 20%),
+    linear-gradient(32deg,transparent 47%,#966f46 48% 52%,transparent 53%) left top/51% 100% no-repeat,
+    linear-gradient(-32deg,transparent 47%,#966f46 48% 52%,transparent 53%) right top/51% 100% no-repeat,#fff2bf;
+  border: 1px solid #965e33; transform:rotate(-12deg); border-radius:3px; z-index:2;
+}
+.landing .pass {
+  position:absolute; left:1%; bottom:2%; padding:1% 4%; color:#733a23; border:1px solid #995843;
+  background:#fff1c5; border-radius:6px; font-size:clamp(10px,1.9vmin,16px); line-height:1.1;
+}

@@ -150,14 +150,17 @@
           g.translate(0,-2);
           const [u,v]=pos(b,s.pos[s.turn]);g.rotate(Math.atan2(y-v,x-u));
           if(picked)g.scale(1.29,1.29);
-          if(s.turn) {
+          if(!(b.links[s.pos[s.turn]]&bit)){
+            oval(0,0,30,30,c,'#fffce6',3);
+            mark('M-14 -12L-2 0 -14 12 M2 -12L14 0 2 12','#fffdeb',5);
+          } else if(s.turn) {
             oval(0,0,26,26,'#ae4b26','#fffce6',2.3);
             mark('M-13 0Q1 -1 12 0 M2 -11L13 0 2 11','#fffdeb',5);
           } else arrow();
         }
         g.restore();
       }
-      for(const who of [0,1]) {
+      for(const who of last?.who===0?[1,0]:[0,1]) {
         const at=s.pos[who], [x,y]=pos(b,at), [u]=pos(b,s.pos[1-who]);
         const moving=last?.who===who && jump<1;
         const [ox,oy]=moving?pos(b,last.from):[x,y];
@@ -166,7 +169,8 @@
         g.save();g.translate(dx,dy);
         oval(0,38,43,12,'#783a2460');
         const bounce=moving?Math.sin(jump*Math.PI):0;
-        g.save();g.translate(0,-5-32*bounce);
+        const leaping=moving&&!(b.links[last.from]&(1<<last.to));
+        g.save();g.translate(0,-5-(leaping?65:32)*bounce);
         g.scale(face*(1+bounce*.04),1+bounce*.07);
         g.drawImage(actors[who][+(blink===who&&!moving)],-60,-60,120,120);
         g.restore();

@@ -1,5 +1,7 @@
 BooplandI18n.register('umbrella-class', {
   'zh-CN': {
+    craft: "制卡",
+    craftTip: "组合四种特征，做一张牌组里没有的示范卡。占一个名额，可替换。",
     title: '教外星人认雨伞',
     goal: '小外星人把红蘑菇当成了伞。挑几张正反例，看看它能不能认出陌生街区的伞。',
     help: '玩法',
@@ -58,6 +60,8 @@ BooplandI18n.register('umbrella-class', {
     pickTwo: '只剩一种组合，点上方两条规则。',
   },
   en: {
+    craft: "Build",
+    craftTip: "Mix four traits for one example missing from the deck. It uses one slot and can be replaced.",
     title: 'Umbrella Lessons',
     goal: 'A little alien bought a red mushroom. Pick examples and counterexamples so it can find an umbrella in a new town.',
     help: 'How to play',
@@ -116,6 +120,8 @@ BooplandI18n.register('umbrella-class', {
     pickTwo: 'One pair left. Tap both rules above.',
   },
   ja: {
+    craft: "作る",
+    craftTip: "4つの特徴を組み合わせて手札にない見本を1枚作ろう。1枠使い、交換もできる。",
     title: '宇宙人の傘教室',
     goal: '赤いキノコを傘だと思った宇宙人に、正例と反例を見せて傘を教えよう。',
     help: '遊び方',
@@ -174,6 +180,8 @@ BooplandI18n.register('umbrella-class', {
     pickTwo: '残り1組。上の規則を2つ押そう。',
   },
   ko: {
+    craft: "제작",
+    craftTip: "네 특징을 조합해 덱에 없는 예시를 만드세요. 한 칸을 쓰며 교체할 수 있어요.",
     title: '외계인의 우산 수업',
     goal: '빨간 버섯을 사 온 외계인에게 맞는 예와 틀린 예를 보여 우산을 가르쳐요.',
     help: '게임 방법',
@@ -232,6 +240,8 @@ BooplandI18n.register('umbrella-class', {
     pickTwo: '한 쌍 남았어요. 위 규칙 둘을 눌러요.',
   },
   fr: {
+    craft: "Créer",
+    craftTip: "Combinez quatre traits pour créer un exemple absent du jeu. Il prend une place et peut être remplacé.",
     title: 'Leçon de parapluies',
     goal: 'Il a acheté un champignon rouge. Choisis des exemples et des contre-exemples pour lui apprendre à reconnaître un parapluie.',
     help: 'Comment jouer',
@@ -291,6 +301,8 @@ BooplandI18n.register('umbrella-class', {
     pickTwo: 'Une paire. Touche les deux règles.',
   },
   de: {
+    craft: "Bauen",
+    craftTip: "Kombiniere vier Merkmale für ein neues Beispiel. Es belegt einen Platz und ist austauschbar.",
     title: 'Schirmkunde fürs All',
     goal: 'Das kleine Alien hat einen roten Pilz gekauft. Zeige ihm mit Beispielen und Gegenbeispielen, wie man einen Schirm erkennt.',
     help: 'Spielregeln',
@@ -349,6 +361,8 @@ BooplandI18n.register('umbrella-class', {
     pickTwo: 'Ein Paar. Beide Regeln antippen.',
   },
   es: {
+    craft: "Crear",
+    craftTip: "Combina cuatro rasgos para crear un ejemplo que no esté en el mazo. Ocupa un espacio y se puede cambiar.",
     title: 'Lección de paraguas',
     goal: 'El extraterrestre compró una seta roja. Enséñale a reconocer un paraguas con ejemplos y contraejemplos.',
     help: 'Cómo jugar',
@@ -408,6 +422,8 @@ BooplandI18n.register('umbrella-class', {
     pickTwo: 'Queda un par. Toca sus dos reglas.',
   },
   'pt-BR': {
+    craft: "Criar",
+    craftTip: "Combine quatro traços para criar um exemplo fora do baralho. Ocupa uma vaga e pode ser trocado.",
     title: 'Aula de guarda-chuvas',
     goal: 'O alienígena comprou um cogumelo vermelho. Ensine a reconhecer um guarda-chuva com exemplos e contraexemplos.',
     help: 'Como jogar',
@@ -467,6 +483,8 @@ BooplandI18n.register('umbrella-class', {
     pickTwo: 'Um par. Toque nas duas regras.',
   },
   "vi": {
+    craft: "Tạo thẻ",
+    craftTip: "Ghép bốn đặc điểm để tạo ví dụ chưa có trong bộ bài. Tốn một ô và có thể thay.",
     "title": "Dạy người ngoài hành tinh nhận ra ô",
     "goal": "Bạn nhỏ ngoài hành tinh nhầm nấm đỏ với ô. Chọn cả ví dụ đúng lẫn sai để giúp bạn ấy nhận ra ô ở khu phố mới.",
     "help": "Cách chơi",
@@ -525,6 +543,8 @@ BooplandI18n.register('umbrella-class', {
     "pickTwo": "Chỉ còn một cặp. Chạm cả hai quy tắc ở trên."
   },
   "tr": {
+    craft: "Tasarla",
+    craftTip: "Dört özelliği birleştirip destede olmayan bir örnek yap. Bir yer tutar ve değiştirilebilir.",
     "title": "Uzaylıya şemsiye dersi",
     "goal": "Minik uzaylı kırmızı mantarı şemsiye sandı. Şemsiye olan ve olmayan örnekler seç. Bakalım yeni bir sokakta şemsiyeyi tanıyabilecek mi?",
     "help": "Nasıl oynanır",
@@ -583,6 +603,8 @@ BooplandI18n.register('umbrella-class', {
     "pickTwo": "Tek çift kaldı. Yukarıdaki iki kurala da dokun."
   },
   "id": {
+    craft: "Buat",
+    craftTip: "Gabungkan empat ciri untuk membuat contoh yang belum ada. Memakai satu slot dan bisa diganti.",
     "title": "Alien Belajar Mengenali Payung",
     "goal": "Alien kecil mengira jamur merah itu payung. Pilih contoh payung dan benda lain agar ia bisa mengenali payung di tempat baru.",
     "help": "Cara bermain",
@@ -641,6 +663,8 @@ BooplandI18n.register('umbrella-class', {
     "pickTwo": "Tinggal satu pasangan. Ketuk kedua aturan di atas."
   },
   "zh-TW": {
+    craft: "製卡",
+    craftTip: "組合四種特徵，做一張牌組裡沒有的示範卡。佔一個名額，可替換。",
     "title": "教外星人認雨傘",
     "goal": "小外星人把紅蘑菇當成了傘。挑幾張正反例，看看它能不能認出陌生街區的傘。",
     "help": "玩法",
@@ -699,6 +723,8 @@ BooplandI18n.register('umbrella-class', {
     "pickTwo": "只剩一種組合，點上方兩條規則。"
   },
   "ru": {
+    craft: "Создать",
+    craftTip: "Сочетайте четыре признака и создайте пример, которого нет в колоде. Он занимает одно место и его можно заменить.",
     "title": "Зонт для пришельца",
     "goal": "Пришелец принял красный гриб за зонт. Покажите ему, что зонт, а что нет. Узнает ли он зонты в незнакомом квартале?",
     "help": "Как играть",
@@ -757,6 +783,8 @@ BooplandI18n.register('umbrella-class', {
     "pickTwo": "Осталась одна пара. Нажмите на два подходящих правила вверху."
   },
   "it": {
+    craft: "Crea",
+    craftTip: "Combina quattro tratti per creare un esempio assente dal mazzo. Occupa un posto e puoi sostituirlo.",
     "title": "Lezioni di ombrello",
     "goal": "L’alieno scambia un fungo rosso per un ombrello. Scegli esempi e controesempi. Saprà riconoscere gli ombrelli in un quartiere nuovo?",
     "help": "Come si gioca",

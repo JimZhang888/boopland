@@ -1,5 +1,5 @@
 /* A room is a row-major map. Digits mark the snake from red to blue.
-   # is a rock, - is outside, a/b are the two fruits. */
+   # is a rock, - is outside, a/b are the two fruits. A star (x) swaps all remaining fruits. */
 const TwinPuzzle = (() => {
   'use strict';
   const code = String.fromCharCode;
@@ -8,14 +8,23 @@ const TwinPuzzle = (() => {
     const grid = rows.join(''), snake = [], fruits = [], bits = [];
     const near = Array.from(grid, (c, i) => {
       if (/\d/.test(c)) snake[+c] = code(i);
-      if (c === 'a' || c === 'b') {
+      if (c === 'a' || c === 'b' || c === 'x') {
         bits[i] = 1 << fruits.length;
         fruits.push(i);
       }
       return [i - w, i % w ? i - 1 : -1, i + w, i % w === w - 1 ? -1 : i + 1];
     });
     const start = code((1 << fruits.length) - 1) + snake.join('');
-    return { w,h,grid,near,fruits,bits,start };
+    const stars = fruits.filter(i=>grid[i]==='x');
+    return { w,h,grid,near,fruits,bits,start,stars };
+  }
+  function fruit(r,s,i) {
+    // The fruit mask already tells us how many stars were eaten.
+    const original=r.grid[i];
+    if(original==='x'||!r.stars.length)return original;
+    let flipped=false;
+    for(const j of r.stars)if(!(s.charCodeAt(0)&r.bits[j]))flipped=!flipped;
+    return flipped ? (original==='a'?'b':'a') : original;
   }
 
   // First character = remaining fruit mask, followed by ordered occupied cells.
@@ -27,7 +36,7 @@ const TwinPuzzle = (() => {
     const cell = code(i);
     if (s.includes(cell,1)) return 1;
     const mask = s.charCodeAt(0), bite = mask & r.bits[i];
-    if (bite && r.grid[i] !== (side ? 'b' : 'a')) return side ? 3 : 2;
+    if (bite && r.grid[i] !== 'x' && fruit(r,s,i) !== (side ? 'b' : 'a')) return side ? 3 : 2;
     const body = side ? s.slice(bite ? 1 : 2) + cell : cell + s.slice(1,bite ? undefined : -1);
     return code(mask ^ bite) + body;
   }
@@ -81,6 +90,6 @@ const TwinPuzzle = (() => {
       switches:(s,side)=>flips[ids.get(s)]?.[side] ?? Infinity
     };
   }
-  return {room,head,step,legal,solve};
+  return {room,fruit,head,step,legal,solve};
 })();
 if (typeof module !== 'undefined') module.exports = TwinPuzzle;

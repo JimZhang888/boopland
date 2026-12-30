@@ -85,3 +85,20 @@ window.CandleDetours = [
   [42, 27, 'first', 26],
   [60,  6, 'last',  31]
 ];
+
+// Each gust costs two segments on every visit. All listed wind stones
+// are needed on every shortest route, including the longer detours.
+window.CandleWinds = [
+  [4,  [1],     'wind',  8],
+  [7,  [6],     'wind', 11],
+  [8,  [23],    'wind', 17],
+  [3,  [16,21], 'wind', 11],
+  [9,  [7,8],   'wind', 15],
+  [13, [2,3],   'wind', 17],
+  [28, [10,14], 'wind', 15],
+  [30, [13,17], 'wind', 20],
+  [47, [18,19], 'wind', 20],
+  [45, [7,19],  'wind', 26],
+  [41, [18,22], 'wind', 28],
+  [57, [26],    'wind', 30]
+];

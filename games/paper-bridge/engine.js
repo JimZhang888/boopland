@@ -305,6 +305,23 @@
     if (!plan.error) plan.cost = plan.base === edges ? usage(plan.pieces).spent : usage(plan.design).spent - usage(edges).spent;
     return plan;
   }
+  // Copy only missing members. New endpoints must form real joints, and
+  // the entire edit must fit the same budget, stock and zones as a stroke.
+  function mirrorPlan(level, edges) {
+    if (level.parts) return {error:'onePatch'};
+    const reflect = p => ({x:level.left+level.right-p.x, y:p.y});
+    const strokes = [];
+    for (const e of edges) {
+      const a = reflect(e.a), b = reflect(e.b);
+      if (edges.some(other => other.type === e.type &&
+        ((same(other.a,a) && same(other.b,b)) || (same(other.b,a) && same(other.a,b))))) continue;
+      strokes.push({type:e.type, a, b});
+    }
+    if (!strokes.length) return null;
+    const edit = planEdit(level, edges, strokes, strokes.flatMap(e => [e.a,e.b]));
+    if (!edit.error) edit.cost = usage(edit.design).spent - usage(edges).spent;
+    return edit;
+  }
   // Move a whole joint atomically: all incident members remain connected.
   function moveNode(level, edges, from, to) {
     if (anchors(level).some(a => same(a, from))) return { error: 'fixed' };
@@ -528,5 +545,5 @@
     }
     return result;
   }
-  return { WIDTH, HEIGHT, GRID, DECK, DT, MAX_MEMBERS, MATERIALS, guide, repair, daily, obstructed, LEVELS, REPAIRS, snap, freeLevel, testLoads, windAt, anchors, allowedPoint, cost, usage, validate, planConnection, moveNode, example, connected, createSimulation, advance, stars, sanitizeDesign, distance };
+  return { WIDTH, HEIGHT, GRID, DECK, DT, MAX_MEMBERS, MATERIALS, guide, repair, daily, obstructed, LEVELS, REPAIRS, snap, freeLevel, testLoads, windAt, anchors, allowedPoint, cost, usage, validate, planConnection, mirrorPlan, moveNode, example, connected, createSimulation, advance, stars, sanitizeDesign, distance };
 });

@@ -1,6 +1,7 @@
 // The order of cards is persistent. Only the queue advances when the bell rings.
 (function (root) {
-  const RUSH = 7,
+  const FLANK = 6,
+    RUSH = 7,
     ROCK = 8,
     BELL = 9,
     SWAP = 10,
@@ -11,7 +12,7 @@
   const spawn = (k) => k * 10 + life[k];
   const damage = (queue) => queue.reduce((v, id) => v + (front(id) === 3 ? 2 : 1), 0);
   function begin(row) {
-    const [hp, rounds, hand, queue, swaps, rush = 0] = row;
+    const [hp, rounds, hand, queue, swaps, rush = 0, flank = false] = row;
     return {
       hp,
       rounds,
@@ -19,6 +20,7 @@
       queue,
       swaps,
       rush,
+      ...(flank ? { flank: true } : {}),
       played: 0,
       next: [],
       turn: 0,
@@ -42,7 +44,10 @@
         for (let j = i + 1; j < s.hand.length; j++)
           if (s.hand[i] >= 0 && s.hand[j] >= 0 && back(s.hand[i]) !== back(s.hand[j]))
             out.push(SWAP + 8 * i + j);
-    if (s.rush && s.next.length) out.push(RUSH);
+    if (s.rush && s.next.length) {
+      out.push(RUSH);
+      if (s.flank && s.queue.length >= 2) out.push(FLANK);
+    }
     if (s.played || !s.rock) out.push(BELL);
     return out;
   }
@@ -123,9 +128,10 @@
       a.rock = true;
       a.next = [];
       a.played = 0;
-    } else if (m === RUSH) {
+    } else if (m === RUSH || m === FLANK) {
       // Bringing a debt forward never refunds a play or refreshes the stone.
-      a.queue = [s.next[0], ...s.queue];
+      a.queue = s.queue.slice();
+      a.queue.splice(m === FLANK ? 1 : 0, 0, s.next[0]);
       a.next = s.next.slice(1);
       a.rush--;
     } else {
@@ -192,6 +198,7 @@
     return visit(s);
   }
   const api = {
+    FLANK,
     RUSH,
     ROCK,
     BELL,

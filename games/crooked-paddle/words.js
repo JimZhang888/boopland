@@ -1,5 +1,7 @@
 BooplandI18n.register('crooked-paddle', {
   "zh-CN": {
+    "flip": "翻斜面",
+    "flipTip": "发球前翻斜面免费。飞行中消耗 1 格，攒 3 格能召回。",
     "clearBonus": "过关奖励",
     "threeStars": "用过槽里的砖，过关时保有 3 颗心。",
     "runGoal": "连续通过至少 3 场。",
@@ -74,6 +76,8 @@ BooplandI18n.register('crooked-paddle', {
     "fastTip": "窄拍挑战中，跟紧下方的落点箭头。"
   },
   "en": {
+    "flip": "Flip",
+    "flipTip": "Flip wedges free before serving. In flight spend 1 bar to flip or save 3 to recall.",
     "clearBonus": "Clear bonus",
     "threeStars": "Use a slotted brick and finish with all 3 hearts.",
     "runGoal": "Clear at least 3 rounds in one run.",
@@ -148,6 +152,8 @@ BooplandI18n.register('crooked-paddle', {
     "fastTip": "Narrow paddle. Follow the landing arrow."
   },
   "ja": {
+    "flip": "反転",
+    "flipTip": "サーブ前の反転は無料。飛行中は1目盛で反転、3目盛で回収。",
     "clearBonus": "クリアボーナス",
     "threeStars": "装着したブロックを使い、ハート3個でクリア。",
     "runGoal": "1回の挑戦で3面以上クリア。",
@@ -222,6 +228,8 @@ BooplandI18n.register('crooked-paddle', {
     "fastTip": "細ラケット使用中。着地点の矢印に注目。"
   },
   "ko": {
+    "flip": "뒤집기",
+    "flipTip": "서브 전 뒤집기는 무료예요. 비행 중 1칸으로 뒤집거나 3칸을 모아 회수하세요.",
     "clearBonus": "클리어 보너스",
     "threeStars": "장착한 벽돌을 쓰고 하트 3개로 마치세요.",
     "runGoal": "한 번에 3판 이상 통과하세요.",
@@ -296,6 +304,8 @@ BooplandI18n.register('crooked-paddle', {
     "fastTip": "좁은 라켓이에요. 착지 화살표를 따라가요."
   },
   "fr": {
+    "flip": "Retourner",
+    "flipTip": "Avant le service, retournez gratuitement. En vol, dépensez 1 barre ou gardez-en 3 pour rappeler.",
     "clearBonus": "Bonus de fin",
     "threeStars": "Utilise une brique équipée et termine avec 3 cœurs.",
     "runGoal": "Réussis au moins 3 manches de suite.",
@@ -370,6 +380,8 @@ BooplandI18n.register('crooked-paddle', {
     "fastTip": "Raquette fine. Suis la flèche de réception."
   },
   "de": {
+    "flip": "Kippen",
+    "flipTip": "Vor dem Aufschlag gratis kippen. Im Flug 1 Balken zum Kippen oder 3 für den Rückruf.",
     "clearBonus": "Abschlussbonus",
     "threeStars": "Nutze einen eingesetzten Stein und schließe mit 3 Herzen ab.",
     "runGoal": "Schaffe mindestens 3 Runden in Folge.",
@@ -444,6 +456,8 @@ BooplandI18n.register('crooked-paddle', {
     "fastTip": "Schmaler Schläger. Achte auf den Landepfeil."
   },
   "es": {
+    "flip": "Girar",
+    "flipTip": "Gira gratis antes del saque. En vuelo, gasta 1 barra para girar o guarda 3 para recuperar.",
     "clearBonus": "Bono final",
     "threeStars": "Usa un ladrillo de la pala y termina con 3 corazones.",
     "runGoal": "Supera al menos 3 rondas seguidas.",
@@ -518,6 +532,8 @@ BooplandI18n.register('crooked-paddle', {
     "fastTip": "Raqueta corta. Sigue la flecha de llegada."
   },
   "pt-BR": {
+    "flip": "Virar",
+    "flipTip": "Vire grátis antes do saque. Em voo gaste 1 barra para virar ou guarde 3 para chamar.",
     "clearBonus": "Bônus final",
     "threeStars": "Use um tijolo encaixado e termine com 3 corações.",
     "runGoal": "Vença no mínimo 3 rodadas seguidas.",
@@ -592,6 +608,8 @@ BooplandI18n.register('crooked-paddle', {
     "fastTip": "Raquete curta. Siga a seta de chegada."
   },
   "vi": {
+    "flip": "Lật",
+    "flipTip": "Lật miễn phí trước khi giao. Khi bóng bay, tốn 1 vạch để lật hoặc để dành 3 vạch gọi bóng.",
     "clearBonus": "Thưởng qua màn",
     "threeStars": "Dùng gạch trong khe và hoàn thành với đủ 3 tim.",
     "runGoal": "Vượt qua ít nhất 3 màn liên tiếp.",
@@ -666,6 +684,8 @@ BooplandI18n.register('crooked-paddle', {
     "fastTip": "Đang dùng vợt hẹp. Bám theo mũi tên nơi bóng rơi."
   },
   "tr": {
+    "flip": "Çevir",
+    "flipTip": "Servisten önce ücretsiz çevir. Uçuşta 1 çubukla çevir veya 3 biriktirip geri çağır.",
     "clearBonus": "Bölüm bonusu",
     "threeStars": "Yuvadaki bir tuğlayı kullan ve 3 canla bitir.",
     "runGoal": "Üst üste en az 3 tur geç.",
@@ -740,6 +760,8 @@ BooplandI18n.register('crooked-paddle', {
     "fastTip": "Dar raket etkin. Alttaki iniş okunu takip et."
   },
   "id": {
+    "flip": "Balik",
+    "flipTip": "Balik gratis sebelum servis. Saat melayang pakai 1 bar atau simpan 3 untuk memanggil bola.",
     "clearBonus": "Bonus selesai",
     "threeStars": "Gunakan bata di slot dan selesaikan dengan 3 nyawa.",
     "runGoal": "Tuntaskan minimal 3 ronde berturut-turut.",
@@ -814,6 +836,8 @@ BooplandI18n.register('crooked-paddle', {
     "fastTip": "Raket kecil aktif. Ikuti panah titik jatuh di bawah."
   },
   "zh-TW": {
+    "flip": "翻斜面",
+    "flipTip": "發球前翻斜面免費。飛行中消耗 1 格，攢 3 格能召回。",
     "clearBonus": "過關獎勵",
     "threeStars": "用過槽裡的磚，過關時保有 3 顆心。",
     "runGoal": "連續通過至少 3 場。",
@@ -888,6 +912,8 @@ BooplandI18n.register('crooked-paddle', {
     "fastTip": "窄拍挑戰中，跟緊下方的落點箭頭。"
   },
   "ru": {
+    "flip": "Поворот",
+    "flipTip": "До подачи поворот бесплатный. В полёте тратьте 1 деление или копите 3 для возврата.",
     "clearBonus": "Бонус за победу",
     "threeStars": "Используй кирпич в слоте и закончи с тремя жизнями.",
     "runGoal": "Пройди хотя бы 3 раунда подряд.",
@@ -962,6 +988,8 @@ BooplandI18n.register('crooked-paddle', {
     "fastTip": "Узкая ракетка. Следите за стрелкой внизу, она покажет место отскока."
   },
   "it": {
+    "flip": "Gira",
+    "flipTip": "Gira gratis prima del servizio. In volo usa 1 barra o tienine 3 per il richiamo.",
     "clearBonus": "Bonus finale",
     "threeStars": "Usa un mattone inserito e finisci con 3 cuori.",
     "runGoal": "Supera almeno 3 round di fila.",

@@ -116,7 +116,28 @@
     const values = moves(s).map(move => ({ move, value: -score(apply(s, move)) }));
     return values.sort((a, b) => b.value - a.value)[0];
   }
-  const rules = { start, moves, apply, evaluate, hint: s => evaluate(s).move, options, cuts, split, area };
+  // Try both seats on the same board. A line is transient and never enters the real move log.
+  function preview(s, selection) {
+    const line = selection?.line || [];
+    const at = line.reduce((board, m) => apply(board, m), s);
+    const pick = line.length ? selection.pick : selection;
+    return { at, line, pick };
+  }
+  function select(s, key, selection) {
+    const { at, line, pick } = preview(s, selection);
+    const chose = n => ({ selected: line.length ? { line, pick: n } : n });
+    if (key === 'rewind' && line.length) {
+      const n = line.at(-1);
+      return { selected: line.length === 1 ? n : { line: line.slice(0, -1), pick: n } };
+    }
+    if (key === 'test' && moves(at).includes(pick))
+      return { selected: { line: [...line, pick], pick: null } };
+    if (key === 'ok' && !line.length && moves(at).includes(pick)) return { move: pick };
+    if (at.pending && (key === 50 || key === 51))
+      return chose(area(at.pending[0]) === 1 ? (key - 50) * 20 : key - 50 + 100);
+    return moves(at).includes(key) ? chose(key) : { selected: selection };
+  }
+  const rules = { select, preview, start, moves, apply, evaluate, hint: s => evaluate(s).move, options, cuts, split, area };
 
   if (typeof module === 'object' && module.exports) {
     module.exports = rules;
@@ -217,19 +238,16 @@
       ' ' +
       s.points[1] +
       (s.komi ? ' · ' + tr('bonus') + ' +' + s.komi : ''),
-    select(s, k, j) {
-      if (k === 'ok') return { move: j };
-      if (k >= 50) return { selected: area(s.pending[0]) === 1 ? (k - 50) * 20 : k - 50 + 100 };
-      return { selected: k };
-    },
+    select,
     guide: (m, s) => (s.pending ? [50 + Math.floor(m / 20), m] : [m]),
     animate: (s, b, m) => [
       { ms: 190, m },
       { ms: 270, b },
     ],
     draw(s, { T, fx, selected, tool }) {
-      s = fx?.b || s;
-      const m = fx?.m ?? selected,
+      const { at, line, pick } = preview(s, fx ? null : selected);
+      s = fx?.b || at;
+      const m = fx?.m ?? pick,
         z = Math.min(66, 319 / s.w, 260 / s.h),
         ox = 221 - (s.w * z) / 2,
         oy = 218 - (s.h * z) / 2;
@@ -248,7 +266,7 @@
                 owners: s.owners.slice(),
               };
       if (index >= 0 && !ready) collect(b, s.pending[1 - index], 1 - s.turn);
-      let art = '';
+      let art = line.length ? q(2, 51, 396, 307, '#fff2d4', 13, O, 2) : '';
       for (let u = 0; u < 2; u++)
         art += g(
           6 + u * 199,
@@ -379,9 +397,15 @@
       return {
         art,
         count: T(s.end ? (s.end === 2 ? 'tie' : s.end === 1 ? 'green' : 'red') : s.turn ? 'red' : 'green'),
-        buttons: ready ? tool('ok', T('confirm'), 'strong') : '',
+        buttons:
+          (line.length ? tool('rewind', '↶ ' + T('step') + ' ' + line.length) : '') +
+          (ready ? tool('test', T('probe')) : '') +
+          (ready && !line.length ? tool('ok', T('confirm'), 'strong') : ''),
         note:
-          s.komi && !s.last && m == null
+          line.length
+            ? T('probe') + ' ' + line.length + ' · ' +
+              T(s.end ? (s.end === 2 ? 'tie' : s.end === 1 ? 'greenWin' : 'redWin') : picking ? 'choose' : 'probeNote')
+            : s.komi && !s.last && m == null
             ? T('bonus') + ' +' + s.komi + ' · ' + T('quick')
             : T(picking ? 'choose' : ready && b.pending ? 'equal' : 'quick'),
       };

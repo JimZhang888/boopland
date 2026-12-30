@@ -132,6 +132,38 @@ const Tangram = (() => {
     }
     return true;
   }
+  // An edge joint can be partial. A shared corner or overlapping paper
+  // is not a joint, even when two of the outlines happen to be collinear.
+  function joined(a,b){
+    if(intersects(a,b))return false;
+    for(const [p,q] of edges(a)){
+      const dx=q[0]-p[0], dy=q[1]-p[1], len=Math.hypot(dx,dy);
+      for(const [r,s] of edges(b)){
+        if([r,s].some(v=>Math.abs(cross(dx,dy,v[0]-p[0],v[1]-p[1]))>eps))continue;
+        const projection=v=>((v[0]-p[0])*dx+(v[1]-p[1])*dy)/len;
+        const u=projection(r),v=projection(s);
+        if(Math.min(len,Math.max(u,v))-Math.max(0,Math.min(u,v))>eps)return true;
+      }
+    }
+    return false;
+  }
+  function assembly(pieces,id){
+    const lead=pieces.find(p=>p.id===id&&p.space==='target');
+    if(!lead)return [];
+    const list=[lead],placed=pieces.filter(p=>p.space==='target');
+    for(const p of list)for(const q of placed){
+      if(!list.includes(q)&&joined(polygon(p),polygon(q)))list.push(q);
+    }
+    return list.length>1?list.map(p=>({...p})):[];
+  }
+  function rigid(list,x,y,turn=0){
+    const [lead]=list;
+    const c=Math.cos(turn*Math.PI/4),s=Math.sin(turn*Math.PI/4);
+    return list.map(p=>{
+      const a=p.x-lead.x,b=p.y-lead.y;
+      return {...p,turn:(p.turn+turn+8)%8,x:x+a*c-b*s,y:y+a*s+b*c};
+    });
+  }
   const size=[2,2,1,1,1,.5,.5];
   const signature=poly=>poly.map(p=>p.map(v=>Math.round(v*1e6)).join(',')).sort().join('|');
   const pieceType=[0,0,2,3,4,5,5];
@@ -197,7 +229,7 @@ const Tangram = (() => {
     }
     return best;
   }
-  return {blocks, polygon, center, bounds, edges, outline, measure, alignment,
+  return {blocks, polygon, center, bounds, edges, outline, measure, alignment, joined, assembly, rigid,
     size,intersects,signature,pieceType,poseKey,solve,continuation,magnet};
 })();
 if (typeof module !== 'undefined') module.exports=Tangram;

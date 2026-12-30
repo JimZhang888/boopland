@@ -148,7 +148,16 @@
     get canBomb() { return this.phase === 'playing' && !this.paused && this.hook.mode === 'retract' && !!this.hook.cargo && (this.bombs > 0 || this.practice); }
     get progress() { return this.hook.cargo ? 1 - (this.hook.length - REST) / this.hook.span : 0; }
     get inZone() { return this.progress >= .22 && this.progress <= .68; }
-    get canBoost() { return !this.classic && this.phase === 'playing' && !this.paused && !!this.hook.cargo && !this.hook.boost; }
+    get canSlip() {
+      return !this.classic && this.phase==='playing' && !this.paused &&
+        this.hook.mode==='extend' && !this.last.slip;
+    }
+    slip() {
+      if (!this.canSlip) return false;
+      this.last.slip=true;
+      return true;
+    }
+    get canBoost() { return !this.classic && !this.last?.slip && this.phase === 'playing' && !this.paused && !!this.hook.cargo && !this.hook.boost; }
     get last() { return this.shots.at(-1); }
     get hits() { return this.shots.filter(s => s.value > 0); }
     get taskProgress() {
@@ -267,13 +276,24 @@
         const before = this.tip;
         hook.length += 500 * dt;
         const after = this.tip;
-        let first = null, distance = Infinity;
+        let first = null, distance = Infinity, second = null, next = Infinity;
         for (const item of this.items) {
-          if (item.taken) continue;
+          if (item.taken || this.last.skipped === item.id) continue;
           // Translate the previous endpoint into the moving target's new frame.
           const hit = contact(before.x + (item.motion ? item.x - item.oldX : 0),
             before.y + (item.motion ? item.y - item.oldY : 0), after.x, after.y, item);
-          if (hit !== null && hit < distance) { first = item; distance = hit; }
+          if (hit === null) continue;
+          if (hit < distance) {
+            second = first; next = distance;
+            first = item; distance = hit;
+          } else if (hit < next) { second = item; next = hit; }
+        }
+        if (first && this.last.slip && this.last.skipped === undefined) {
+          // Ignore this body for the entire sweep, even while a moving ore
+          // overlaps the hinge. It remains available to later casts.
+          this.last.skipped = first.id;
+          this.last.passAt = this.elapsed - dt * (1 - distance);
+          first = second; distance = next;
         }
         if (first) {
           hook.length -= 500 * dt * (1 - distance); first.taken = true;

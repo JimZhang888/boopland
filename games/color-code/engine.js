@@ -46,6 +46,19 @@
   function narrow(bank, rows) {
     return bank.filter(code => rows.every(row => fits(code, row)));
   }
+  // Partition public candidates by all possible feedback, before the player
+  // commits either probe. No current answer, pencil marks or private rows.
+  function branches(bank, guess) {
+    const outcomes=new Map();
+    for(const candidate of bank) {
+      const {exact,near}=score(candidate,guess);
+      const key=exact*10+near;
+      outcomes.set(key,(outcomes.get(key)||0)+1);
+    }
+    const counts=[...outcomes.values()];
+    return {outcomes, worst:Math.max(0,...counts),
+      mean:bank.length?counts.reduce((s,n)=>s+n*n,0)/bank.length:0};
+  }
   function day(date = new Date()) {
     return [date.getFullYear(), date.getMonth()+1, date.getDate()].map(x => String(x).padStart(2,'0')).join('-');
   }
@@ -108,6 +121,6 @@
     });
     return {n: answer.length, repeat, answer, rows};
   }
-  globalThis.InkCode = {codes,score,clue,fits,narrow,day,daily,proof,puzzle,count: files.length};
+  globalThis.InkCode = {codes,score,clue,fits,narrow,branches,day,daily,proof,puzzle,count: files.length};
 })();
 

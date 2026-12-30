@@ -11,17 +11,19 @@
       damage: [0, wing, hammer],
       parts: [core, a, b],
       time: 0,
+      ...(s.reversible ? { phase: 0, step: 1 } : {}),
       toll,
       guard,
       pick: false,
       end: 0,
     };
   }
-  function start([hp, route, blocks, par]) {
-    return machine({ hp, route, blocks, par }, 0);
+  function start([hp, route, blocks, par, reversible]) {
+    return machine({ hp, route, blocks, par, ...(reversible ? { reversible: true } : {}) }, 0);
   }
   function attack(s, offset = 0) {
-    return +s.cycle[(s.time + offset) % s.cycle.length];
+    const n=s.cycle.length, index=s.reversible ? s.phase + s.step * offset : s.time+offset;
+    return +s.cycle[(index % n+n)%n];
   }
   // Resolve the counterattack after the player's strike, including the last rivet.
   function counter(s, offset = 0, parts = s.parts) {
@@ -45,11 +47,14 @@
     if (m !== 3) parts[m]--;
     const loss = m === 3 ? 0 : counter(s, 0, parts);
     const hp = Math.max(0, s.hp - loss);
+    // A strike on an appendage reverses the spring after the current retaliation.
+    const step = s.reversible && (m === 1 || m === 2) ? -s.step : s.step;
     return {
       ...s,
       parts,
       hp,
       time: s.time + 1,
+      ...(s.reversible ? {step, phase:(s.phase+step+s.cycle.length)%s.cycle.length} : {}),
       pick: !parts[0],
       blocks: s.blocks - Number(m === 3),
       end: hp ? 0 : -1,
@@ -67,7 +72,7 @@
     const memo = new Map();
     function best(s) {
       if (s.end) return { value: s.end === 1 ? s.hp * 1000 + s.blocks * 10 : -1, path: [] };
-      const key = [s.i, s.hp, ...s.parts, s.guard, s.blocks, s.time % s.cycle.length].join(',');
+      const key = [s.i, s.hp, ...s.parts, s.guard, s.blocks, s.reversible ? s.phase : s.time % s.cycle.length, s.step].join(',');
       if (memo.has(key)) return memo.get(key);
       let result = { value: -1 };
       for (const m of moves(s)) {
@@ -312,17 +317,18 @@
         t(133, 357, '−' + loss, 20, inkRed)
       : t(81, 356, tr('safe'), 17, J);
     art +=
-      t(277, 323, tr('coming'), 15, '#655d4e') + li('M171 318h42M341 318h48l-6 -5m6 5l-6 5', '#b5a486', 1.5);
+      t(277, 323, (s.reversible ? ((next || s).step < 0 ? '↶ ' : '↷ ') : '')+tr('coming'), 15, '#655d4e') + li('M171 318h42M341 318h48l-6 -5m6 5l-6 5', '#b5a486', 1.5);
     return (
       art +
       loop(4, i => {
-        const n = counter(s, i + 1, parts);
+        const forecast=next || s, offset=next ? i : i+1;
+        const n = counter(forecast, offset, parts);
         return g(
           196 + 57 * i,
           352,
           q(-26, -20, 52, 40, n ? '#fffaf0' : '#edeedd', 11, n ? L : '#cccdb6', 1.2) +
             (n
-              ? badge(attack(s, i + 1), -13, 0, 0.49) + t(12, 5, '−' + n, 14, inkRed)
+              ? badge(attack(forecast, offset), -13, 0, 0.49) + t(12, 5, '−' + n, 14, inkRed)
               : li('M-6 0h12', J, 2.4)),
         );
       })
@@ -370,6 +376,7 @@
     if (!s.parts[s.goal] && s.hp <= s.toll) return tr('stuck');
     if (s.pick) return tr(s.route[s.i + 1] ? 'guard' : 'loot');
     if (s.parts[0] === 1) return tr('lastHit');
+    if (s.reversible) return tr('turnSpring');
     if (attack(s) && s.parts[attack(s)] > 1) return tr('armour');
     if (s.blocks && counter(s)) return tr('useShield');
     return tr('keepGoing', { n: s.parts[0] });

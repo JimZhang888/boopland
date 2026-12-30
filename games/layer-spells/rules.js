@@ -75,6 +75,24 @@ const rules = (() => {
       act,
     };
   }
+  // Compare the same two layers. A split consumes a real turn per spell:
+  // wind, puddles, empty bottles and ember shields all resolve between pours.
+  function recipes(s) {
+    if (!moves(s).includes(1)) return [];
+    const orders = s.right === null ? [[1], [0, 0]] : [[1], [0, 2], [2, 0]];
+    if (s.right === null && s.layers.length === 2 && s.pipettes) orders.push([2, 0]);
+    return orders.map((order) => {
+      const movesUsed = [], frames = [];
+      let at = s;
+      for (const move of order) {
+        if (!moves(at).includes(move)) break;
+        at = apply(at, move);
+        movesUsed.push(move);
+        frames.push(at);
+      }
+      return { moves: movesUsed, frames, result: at };
+    });
+  }
   function solve(s) {
     if (s.end) return s.end === 1 ? [] : null;
     let best = null;
@@ -93,6 +111,7 @@ const rules = (() => {
     moves,
     apply,
     spell,
+    recipes,
     solve,
     quality,
     hint: (s) => solve(s)?.[0],

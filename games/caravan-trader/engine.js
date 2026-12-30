@@ -305,7 +305,12 @@
       // Copy known fields only. No imported prototype or arbitrary object is executed.
       const result = clone(value.state);
       const keys = Object.keys(create());
+      const manifest = result.manifest;
       for (const k of Object.keys(result)) if (!keys.includes(k)) delete result[k];
+      if (Array.isArray(manifest?.ids) && manifest.ids.length<=3 && STYLES.includes(manifest.style)) {
+        const ids=[...new Set(manifest.ids.filter(id=>result.orders.some(o=>o.id===id)))];
+        if (ids.length) result.manifest={ids,style:manifest.style};
+      }
       return result;
     } catch { return null; }
   }

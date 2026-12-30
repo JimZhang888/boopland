@@ -224,6 +224,31 @@
     }
     return raw;
   }
+  function shove(level, placed, id, point) {
+    const source = placed[id];
+    if (!source || !validPoint(point) || point.rotation !== source.rotation) return null;
+    const dx = point.x - source.x, dy = point.y - source.y;
+    if (Math.abs(dx) + Math.abs(dy) !== 1 || reason(level, placed, id, point) !== 'overlap') return null;
+    const owner = new Map();
+    for (const [key, p] of Object.entries(placed))
+      for (const cell of cellsFor(level, key, p)) owner.set(cell.join(), key);
+    const group = new Set([id]), next = { ...placed };
+    for (const key of group) {
+      const p = placed[key];
+      const moved = next[key] = { ...p, x: p.x + dx, y: p.y + dy };
+      for (const cell of cellsFor(level, key, moved)) {
+        const touch = owner.get(cell.join());
+        if (touch) group.add(touch);
+      }
+      // Keep an already packed fragile pair together while sliding the train.
+      const w = level.wrap;
+      if (w && placed[w.pad] && placed[w.glass] && (key === w.pad || key === w.glass)) {
+        group.add(w.glass);
+        group.add(w.pad);
+      }
+    }
+    return validate(level, next) ? { next, moved: [...group] } : null;
+  }
   class Game {
     constructor(level, placements = {}) {
       this.level = level; this.placements = validate(level, placements) ? clone(placements) : {}; this.history = [];
@@ -233,6 +258,13 @@
       if (!canPlace(this.level, this.placements, id, placement)) return false;
       if (JSON.stringify(this.placements[id]) === JSON.stringify(placement)) return true;
       this.remember(); this.placements[id] = clone(placement); return true;
+    }
+    push(id, point) {
+      const shift = shove(this.level, this.placements, id, point);
+      if (!shift) return 0;
+      this.remember();
+      this.placements = shift.next;
+      return shift.moved.length;
     }
     remove(id) { if (!this.placements[id]) return false; this.remember(); delete this.placements[id]; return true; }
     undo() { if (!this.history.length) return false; this.placements = this.history.pop(); return true; }
@@ -326,7 +358,7 @@
     const p=level.pieces.find(p=>!placed[p.id]);
     return p&&{id:p.id,...p.home};
   }
-  const api = {levels,normalize,rotate,size,cellsFor,canPlace,validate,complete,Game,solve,stranded,reason,snap,hint,daily};
+  const api = {shove,levels,normalize,rotate,size,cellsFor,canPlace,validate,complete,Game,solve,stranded,reason,snap,hint,daily};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.SuitcaseEngine=api;
 })(typeof window!=='undefined'?window:globalThis);

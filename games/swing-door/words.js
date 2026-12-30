@@ -1,5 +1,7 @@
 BooplandI18n.register('swing-door', {
   'zh-CN': {
+    "swingGo": "拖门牌连转，送奶酪入框，小鼠回窝。",
+    "swingGuide": "沿门轴周围的圆点拖动门牌数字，最多连转一圈。原路退回可改线，松开执行，每转九十度算一步。",
     help: '玩法',
     map: '选关',
     moves: '步数',
@@ -62,6 +64,8 @@ BooplandI18n.register('swing-door', {
     solo: '离合已断开。可以单独转一扇门。',
   },
   en: {
+    "swingGo": "Drag a door number to swing. Cheese to square, mouse to nest.",
+    "swingGuide": "Drag the door number from dot to dot around the hinge, up to a full circle. Backtrack to revise. Release to play one move per quarter turn.",
     help: 'How to play',
     map: 'Levels',
     moves: 'Moves',
@@ -124,6 +128,8 @@ BooplandI18n.register('swing-door', {
     solo: 'Clutch released. Turn one door at a time.',
   },
   ja: {
+    "swingGo": "番号をドラッグして扉を連続回転。チーズは枠へ、ネズミは巣へ。",
+    "swingGuide": "扉の番号を軸の周りの点に沿って一周までドラッグ。逆にたどって修正し、離して実行。90度ごとに1手。",
     help: '遊び方',
     map: 'ステージ',
     moves: '手数',
@@ -186,6 +192,8 @@ BooplandI18n.register('swing-door', {
     solo: '連動解除。扉を1枚ずつ回せるよ。',
   },
   ko: {
+    "swingGo": "번호를 끌어 문을 연속 회전해요. 치즈는 칸에, 쥐는 집에!",
+    "swingGuide": "문 번호를 축 주변의 점을 따라 한 바퀴까지 끌어요. 되짚어서 고치고 놓으면 90도마다 한 수씩 움직여요.",
     help: '게임 방법',
     map: '단계',
     moves: '이동',
@@ -248,6 +256,8 @@ BooplandI18n.register('swing-door', {
     solo: '연동 해제. 문을 하나씩 돌려요.',
   },
   fr: {
+    "swingGo": "Fais pivoter le numéro. Fromage au carré, souris au nid.",
+    "swingGuide": "Fais glisser le numéro de point en point autour du pivot, jusqu’à un tour. Reviens en arrière pour corriger. Relâche pour jouer un coup par quart de tour.",
     help: 'Comment jouer',
     map: 'Niveaux',
     moves: 'Coups',
@@ -311,6 +321,8 @@ BooplandI18n.register('swing-door', {
     solo: 'Portes séparées. Tourne une seule porte.',
   },
   de: {
+    "swingGo": "Ziehe die Nummer. Käse ins Quadrat, Maus ins Nest.",
+    "swingGuide": "Ziehe die Nummer von Punkt zu Punkt um die Achse, bis zu einer Runde. Ziehe zum Korrigieren zurück. Loslassen spielt einen Zug je Vierteldrehung.",
     help: 'Spielregeln',
     map: 'Level',
     moves: 'Züge',
@@ -373,6 +385,8 @@ BooplandI18n.register('swing-door', {
     solo: 'Entkoppelt. Dreh nur eine Tür.',
   },
   es: {
+    "swingGo": "Arrastra el número. Queso al cuadro, ratón al nido.",
+    "swingGuide": "Arrastra el número de punto en punto alrededor del eje hasta una vuelta. Retrocede para corregir. Suelta para jugar un paso por cuarto de vuelta.",
     help: 'Cómo jugar',
     map: 'Niveles',
     moves: 'Pasos',
@@ -435,6 +449,8 @@ BooplandI18n.register('swing-door', {
     solo: 'Puertas separadas. Gira una a la vez.',
   },
   'pt-BR': {
+    "swingGo": "Arraste o número. Queijo no quadrado, rato no ninho.",
+    "swingGuide": "Arraste o número pelos pontos em torno do eixo até uma volta. Volte para corrigir. Solte para jogar um passo a cada quarto de volta.",
     help: 'Como jogar',
     map: 'Fases',
     moves: 'Jogadas',
@@ -497,6 +513,8 @@ BooplandI18n.register('swing-door', {
     solo: 'Portas separadas. Gire uma de cada vez.',
   },
   "vi": {
+    "swingGo": "Kéo số trên cửa. Đưa phô mai vào ô, chuột về ổ.",
+    "swingGuide": "Kéo số qua các chấm quanh trục tối đa một vòng. Kéo ngược để sửa rồi thả. Mỗi góc 90° là một bước.",
     "help": "Cách chơi",
     "map": "Chọn màn",
     "moves": "Số bước",
@@ -559,6 +577,8 @@ BooplandI18n.register('swing-door', {
     "solo": "Đã tách cửa. Có thể xoay riêng từng cửa."
   },
   "tr": {
+    "swingGo": "Numarayı sürükle. Peyniri kareye, fareyi yuvaya götür.",
+    "swingGuide": "Numarayı menteşe çevresindeki noktalardan geçirerek bir tura kadar döndür. Düzeltmek için geri dön. Bıraktığında her çeyrek tur bir hamle sayılır.",
     "help": "Nasıl oynanır",
     "map": "Bölümler",
     "moves": "Hamle",
@@ -621,6 +641,8 @@ BooplandI18n.register('swing-door', {
     "solo": "Kapılar ayrıldı. Tek tek döndürebilirsin."
   },
   "id": {
+    "swingGo": "Seret nomor pintu. Keju ke kotak, tikus ke sarang.",
+    "swingGuide": "Seret nomor melewati titik di sekitar engsel hingga satu putaran. Telusuri kembali untuk mengoreksi. Lepas untuk menjalankan satu langkah per 90°.",
     "help": "Cara bermain",
     "map": "Level",
     "moves": "Langkah",
@@ -683,6 +705,8 @@ BooplandI18n.register('swing-door', {
     "solo": "Kopling lepas. Putar satu pintu saja."
   },
   "zh-TW": {
+    "swingGo": "拖門牌連轉，送乳酪入框，小鼠回窩。",
+    "swingGuide": "沿門軸周圍的圓點拖動門牌數字，最多連轉一圈。原路退回可改線，鬆開執行，每轉九十度算一步。",
     "help": "玩法",
     "map": "選關",
     "moves": "步數",
@@ -745,6 +769,8 @@ BooplandI18n.register('swing-door', {
     "solo": "離合已斷開。可以單獨轉一扇門。"
   },
   "ru": {
+    "swingGo": "Тяните номер по дуге. Сыр в квадрат, мышь в гнездо.",
+    "swingGuide": "Ведите номер по точкам вокруг оси до полного оборота. Вернитесь по следу для правки. Отпустите, чтобы сыграть по ходу за каждые 90°.",
     "help": "Как играть",
     "map": "Уровни",
     "moves": "Ходы",
@@ -807,6 +833,8 @@ BooplandI18n.register('swing-door', {
     "solo": "Сцепление снято. Двери можно поворачивать по одной."
   },
   "it": {
+    "swingGo": "Trascina il numero. Formaggio nel quadrato, topo nel nido.",
+    "swingGuide": "Trascina il numero sui punti intorno al perno fino a un giro. Torna indietro per correggere. Rilascia per giocare una mossa ogni quarto di giro.",
     "help": "Come si gioca",
     "map": "Livelli",
     "moves": "Mosse",

@@ -1329,6 +1329,62 @@ function paint(l, s) {
     }
   return v;
 }
+// Follow the player's strokes only. The same transitions drive individual
+// taps, ice slides, supply use, the route overlay and the saved expedition.
+function traceMove(l, trail, p) {
+  const s = trail.at(-1).state;
+  if (p < 0 || p === s.p) return;
+  if (trail.at(-2)?.state.p === p) {
+    trail.pop();
+    return;
+  }
+  if (done(l, s) || (s.p === l.summit && trail.length > 1) || trail.length > 48) return;
+  for (const [key, state] of Object.entries(options(l, s))) {
+    if (state.p === p) {
+      trail.push({ key, state });
+      break;
+    }
+  }
+}
+function mapCell(l, p) {
+  const { pt, u } = fit(l);
+  const [x, y] = pt(0);
+  const c = Math.round((p.x - x) / u), r = Math.round((p.y - y) / u);
+  return c < 0 || c >= l.w || r < 0 || r >= l.h ? -1 : r * l.w + c;
+}
+function followStroke(l, drag, b) {
+  const a = drag.last, { u } = fit(l);
+  // Fast swipes may skip pointer events. Only interpolate along the segment.
+  const pieces = Math.min(100, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / (u * 0.35)));
+  for (let i = 1; i <= pieces; i++) {
+    const p = { x: a.x + (b.x - a.x) * i / pieces, y: a.y + (b.y - a.y) * i / pieces };
+    traceMove(l, drag.trail, mapCell(l, p));
+    if (drag.trail.length > 1) drag.extended = true;
+  }
+  drag.last = b;
+}
+function dragGhost(p, drag) {
+  if (!drag.trail) return '';
+  followStroke(L, drag, p);
+  const { pt, u, z } = fit(L);
+  const path = drag.trail, end = path.at(-1).state;
+  const positions = path.map(o => pt(o.state.p));
+  const ink = mapCell(L, p) === end.p ? M : A;
+  const changes = [...new Set(path.map(o => o.state.p))].map(i => {
+    const kind = card(L, end, i);
+    if (kind === card(L, S, i)) return '';
+    return group(...pt(i), tile(0, 0, 80, true) + landArt(kind), z);
+  }).join('');
+  const route = positions.length < 2 ? '' : 'M' + positions.map(q => q.join(' ')).join('L');
+  return group(0, 0, changes +
+    (route ? line(route, I, 8) + dashed(route, ink, 4) : '') +
+    ring(...pt(end.p), u * 0.86, u * 0.86, ink) +
+    group(...pt(end.p), badge(22, -22, path.length - 1, ink), z) +
+    [end.wood, end.fire, end.chest].map((v, i) => {
+      const x = [104, 223, 342][i];
+      return rect(x - 20, 12, 40, 32, I, 8, ink) + label(x, 28, '×' + v, 20, ink);
+    }).join(''), 1, 0, 'data-ghost pointer-events="none"');
+}
 function forecast(l, s, next, k) {
   if (flip) return '';
   const { pt, u, z } = fit(l);
@@ -1343,6 +1399,7 @@ function flourish(l, b, s, k) {
 }
 function message(l, s) {
   if (flip) return 'inspect';
+  if (moves.length === 1 && !s.chest) return 'trace';
   if (extraGold && !s.chest && s.p === l.camp) return 'extra';
   if (!Object.keys(valid).length) return 'stuck';
   const near = Object.values(valid).find(q => q.p === l.summit);
@@ -1821,7 +1878,7 @@ function go(i, resume = false) {
 function stars() {
   return 1 + Number(!used) + Number(moves.length <= L.par);
 }
-function act(k, reapply = false) {
+function act(k, reapply = false, tracing = false) {
   if (dialog.open) return;
   if (done(L, S)) {
     show('clear');
@@ -1850,6 +1907,10 @@ function act(k, reapply = false) {
     delay = setTimeout(() => {
       if (!dialog.open) show('clear');
     }, 430);
+  }
+  if (tracing && !done(L, S)) {
+    valid = options(L, S);
+    return;
   }
   draw(k, oldState);
   store();
@@ -2028,7 +2089,7 @@ function show(kind) {
             `<article><svg class="lesson" viewBox="-42 -42 84 84" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${lessons()[i]}</svg><p>${t(k)}</p></article>`,
         )
         .join('') +
-      `<p class="muted">${t('rule')}</p>`;
+      `<p class="tipLine">${t('trace')}</p><p class="muted">${t('rule')}</p>`;
   } else {
     detail.innerHTML = `<div class="reward">${rating(stars())}</div><div class="tally">${t('moves')} <b>${moves.length}</b> <i>★</i> ${L.par} · ${t('best')} <b>${records[index]?.best || moves.length}</b></div>${typeof payout === 'function' ? payout() : ''}<div class="muted">${t('rule')}</div><button id="review" ${records[index]?.route ? '' : 'disabled'}>▷ ${t('record')}</button><div class="tools"><button id="replay">${t('again')}</button><button id="advance" class="primary">${index + 1 < pack.length ? t('next') : t('map')} →</button></div>`;
   }
@@ -2115,19 +2176,23 @@ board.onpointerdown = e => {
     a: e.target.closest('[data-a]')?.dataset.a,
     id: e.pointerId,
   };
+  if (!flip && !done(L, S) && mapCell(L, drag.p) === S.p) {
+    drag.trail = [{ state: S }];
+    drag.last = drag.p;
+  }
   board.setPointerCapture(e.pointerId);
 };
 function endDrag() {
   board.querySelector('[data-ghost]')?.remove();
   drag = null;
 }
-board.onpointercancel = endDrag;
+board.onlostpointercapture = board.onpointercancel = endDrag;
 board.onpointermove = e => {
   if (!drag || drag.id !== e.pointerId) return;
   const b = point(e),
     dx = b.x - drag.p.x,
     dy = b.y - drag.p.y;
-  if (typeof dragGhost === 'function' && Math.hypot(dx, dy) > 16) {
+  if (drag.trail && (drag.trail.length > 1 || Math.hypot(dx, dy) > 16)) {
     board.querySelector('[data-ghost]')?.remove();
     board.insertAdjacentHTML('beforeend', dragGhost(b, drag));
   }
@@ -2147,10 +2212,20 @@ board.addEventListener('keydown', e => {
 });
 board.onpointerup = e => {
   if (!drag || e.pointerId !== drag.id) return;
-  const { p, a, origin } = drag,
+  const { p, a, origin, trail, extended } = drag,
     b = point(e),
     dx = b.x - p.x,
     dy = b.y - p.y;
+  if (trail) {
+    followStroke(L, drag, b);
+    endDrag();
+    if (flip || dialog.open || trail[0].state !== S || mapCell(L, b) !== trail.at(-1).state.p) return;
+    if (trail.length > 1) {
+      for (let i = 1; i < trail.length; i++) act(trail[i].key, false, i < trail.length - 1);
+      return;
+    }
+    if (extended || Math.hypot(dx, dy) <= 24) return;
+  }
   endDrag();
   if (Math.hypot(dx, dy) > 24) {
     const k =

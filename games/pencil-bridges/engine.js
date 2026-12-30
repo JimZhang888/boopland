@@ -70,6 +70,44 @@
     const value = session.values[edge.id];
     return change(puzzle, session, edge.id, erase ? Math.max(0, value - 1) : (value + 1) % 3);
   }
+  // Drag a span to another island, or trade opposite sides of a
+  // rectangle. Judge the whole proposal before publishing any step.
+  function reroute(p,session,from,toIsland,toSpan) {
+    const original=p.edges[from], other=p.edges[toSpan];
+    const reject=(error='neighbor')=>({ok:false,error,session});
+    if(!original || !session.values[from])return reject();
+    const ends=[original.a,original.b];
+    const remove=[from], add=[];
+    if(other) {
+      if(!session.values[toSpan] || original.horizontal!==other.horizontal ||
+        ends.includes(other.a) || ends.includes(other.b))return reject();
+      remove.push(toSpan);
+      for(const a of ends) {
+        const edge=p.incident[a].find(id=>{
+          const e=p.edges[id], b=e.a+e.b-a;
+          return e.horizontal!==original.horizontal && (b===other.a || b===other.b);
+        });
+        if(edge===undefined)return reject();
+        add.push(edge);
+      }
+    } else {
+      if(!p.islands[toIsland] || ends.includes(toIsland))return reject();
+      const target=p.incident[toIsland].find(id=>{
+        const e=p.edges[id];
+        return ends.includes(e.a+e.b-toIsland);
+      });
+      if(target===undefined)return reject();
+      add.push(target);
+    }
+    let result={session};
+    for(const id of [...remove,...add]) {
+      const n=result.session.values[id]+(remove.includes(id)?-1:1);
+      if(n>2)return reject('degree');
+      result=change(p,result.session,id,n);
+      if(!result.ok)return reject(result.error);
+    }
+    return {...result,remove,add};
+  }
   function undo(puzzle, session) {
     if (!session.history.length) return { ok: false, error: 'empty', session };
     const values = clone(session.history[session.history.length - 1]);
@@ -242,5 +280,5 @@
     const id = values.findIndex((v,i)=>v<solution[i]);
     return {id, target:values[id]+1, rule:'trial'};
   }
-  return Object.freeze({ network, survey, inspect, teach, build, analyze, createSession, change, connect, undo, hint, restoreSession, restoreProgress });
+  return Object.freeze({ network, survey, inspect, teach, reroute, build, analyze, createSession, change, connect, undo, hint, restoreSession, restoreProgress });
 });

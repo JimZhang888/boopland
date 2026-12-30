@@ -9,8 +9,9 @@
  const isIndex=n=>Number.isInteger(n)&&n>=0&&n<8;
  const validStroke=p=>Array.isArray(p)&&p.length>0&&p.length<=220&&p.every(pair=>
   Array.isArray(pair)&&pair.length===2&&pair.every(n=>Number.isFinite(n)&&Math.abs(n)<250));
- const isPiece=o=>o&&isIndex(o.tag)&&isIndex(o.glass)&&Number.isFinite(o.size)&&o.size>=0&&o.size<=1&&
-  Array.isArray(o.marks)&&o.marks.length<=12&&o.marks.every(a=>a&&isIndex(a.m)&&(a.dots?validStroke(a.dots):
+ const isFace=n=>n===undefined||Number.isInteger(n)&&n>=0&&n<360;
+ const isPiece=o=>o&&isFace(o.face)&&isIndex(o.tag)&&isIndex(o.glass)&&Number.isFinite(o.size)&&o.size>=0&&o.size<=1&&
+  Array.isArray(o.marks)&&o.marks.length<=12&&o.marks.every(a=>a&&isFace(a.face)&&isIndex(a.m)&&(a.dots?validStroke(a.dots):
   [a.x,a.y,a.z,a.r].every(Number.isFinite)&&Math.abs(a.x)<=146&&a.y>=10&&a.y<=220&&a.z>0&&a.z<=1.45));
  const fresh=n=>({glass:n%8,tag:(n*3)%8,size:0,marks:[]});
  let piece=fresh(feed?.pick(8)??0), phase=0, stamp=piece.glass, pieces=[], sound=true, temporary=false;
@@ -106,6 +107,8 @@
   $('sound').setAttribute('aria-pressed',String(sound));iconLabel($('sound'),t(sound?'soundOff':'soundOn'));
  }
  function options(){
+  $('turn').hidden=phase!==1&&phase!==3;
+  angleLabel();
   $('pen').hidden=phase!==1;$('photo').hidden=phase!==3;
   $('pen').setAttribute('aria-pressed',String(pen));
   iconLabel($('pen'),t(pen?'pattern':'pen'));
@@ -186,7 +189,7 @@
   if(phase===2)piece.tag=vary(piece.tag);
   render();save()
  }
- function mark(x,y,z,r,flip=false){return {x,y,z,r,flip,m:stamp}}
+ function mark(x,y,z,r,flip=false){return {x,y,z,r,flip,m:stamp,face:piece.face||0}}
  function pos(e){
   const b=board.getBoundingClientRect(),{x,y,z}=transform;
   return {x:((e.clientX-b.left)*board.width/b.width-x)/z,y:((e.clientY-b.top)*board.height/b.height-y)/z}
@@ -214,12 +217,12 @@
  // the next tap on the controls after the work area changes size.
  board.addEventListener('touchmove',event=>{if(event.cancelable)event.preventDefault()},{passive:false});
  board.onpointerdown=e=>{
-  if(e.button!==0||drag)return;prime();board.setPointerCapture(e.pointerId);
+  if(e.button!==0||drag||turning)return;prime();board.setPointerCapture(e.pointerId);
   const p=pos(e);drag={...p,id:e.pointerId,moved:0,prev:p.x,speed:0};
   if(phase===0){autoBlow=false;piece.size=power=Math.min(1,power+.055);render()}
   if(phase===1&&piece.marks.length<12){
    ghost=stampAt(p);
-   if(pen){ghost={m:stamp,dots:[[Math.round(ghost.x),Math.round(ghost.y)]]}}
+   if(pen){ghost={m:stamp,face:piece.face||0,dots:[[Math.round(ghost.x),Math.round(ghost.y)]]}}
   }
   if(phase===3)clapper=limit((p.x-320)*-.0025,-.36,.36);
   wake()
@@ -253,8 +256,44 @@
   save();render()
  }
  board.onpointerup=e=>release(e);board.onlostpointercapture=board.onpointercancel=e=>release(e,true);
+ const wheel=$('turn');
+ let turning=null;
+ function angleLabel(){
+  wheel.querySelector('span').textContent=(piece.face||0)+'°';
+  iconLabel(wheel,t('turnGlass')+' '+(piece.face||0)+'°');
+ }
+ function rotateTo(degrees){
+  piece.face=(Math.round(degrees)%360+360)%360;
+  angleLabel();draw();
+ }
+ wheel.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+ wheel.onpointerdown=e=>{
+  if(drag||turning||e.button!==0)return;
+  wheel.setPointerCapture(e.pointerId);
+  turning={id:e.pointerId,x:e.clientX,start:piece.face||0,moved:false};
+  $('hint').textContent=t('turnGlass');
+ };
+ wheel.onpointermove=e=>{
+  if(e.pointerId!==turning?.id)return;
+  const dx=e.clientX-turning.x;
+  if(Math.abs(dx)>4)turning.moved=true;
+  if(turning.moved)rotateTo(turning.start+dx*1.35);
+ };
+ wheel.onpointerup=e=>{
+  if(e.pointerId!==turning?.id)return;
+  if(!turning.moved)rotateTo(turning.start+60);
+  turning=null;save();render();
+ };
+ wheel.onpointercancel=wheel.onlostpointercapture=e=>{
+  if(e.pointerId!==turning?.id)return;
+  rotateTo(turning.start);turning=null;render();
+ };
+ wheel.onclick=e=>{if(!e.detail&&!drag&&!turning){rotateTo((piece.face||0)+60);save();}};
  board.onkeydown=e=>{
   if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(!wheel.hidden&&!drag&&!turning&&['ArrowLeft','ArrowRight'].includes(e.key)){
+   e.preventDefault();rotateTo((piece.face||0)+(e.key==='ArrowLeft'?-15:15));save();return;
+  }
   if(![' ','Enter'].includes(e.key))return;
   e.preventDefault();if(e.repeat)return;prime();
   if(!phase)autoBlow=true;
@@ -296,7 +335,7 @@
  $('sound').onclick=()=>{sound=!sound;if(!sound)audio?.suspend();else{prime();ring(.47);wake()}badge();save('sound')};
  function visibility(e){
   if(document.hidden||e.type==='blur'){
-   drag=null;ghost=null;autoBlow=false;audio?.suspend();cancelAnimationFrame(raf);raf=null;save()
+   drag=null;ghost=null;turning=null;autoBlow=false;audio?.suspend();cancelAnimationFrame(raf);raf=null;save()
   }else{if(sound&&audio)prime();wake()}
  }
  window.addEventListener('blur',visibility);

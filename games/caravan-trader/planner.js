@@ -43,6 +43,47 @@
     return best;
   }
 
+  // Consolidate orders before pricing. Crates already on the wagon can
+  // satisfy just one order each. Only purchases are real transactions.
+  function bundle(s, ids, style='normal') {
+    const reject = code => ({ok:false,code,state:s});
+    if (!Array.isArray(ids) || !ids.length || ids.length>s.orders.length ||
+        new Set(ids).size!==ids.length || !E.STYLES.includes(style)) return reject('invalid');
+    if (s.status!=='active') return reject('finished');
+    const stops=ids.map(id=>s.orders.find(o=>o.id===id));
+    if (stops.includes(undefined)) return reject('invalid');
+    const purchases=[], legs=[];
+    let packed=s;
+    for (const good of goods) {
+      const qty=stops.reduce((n,o)=>n+(o.good===good?o.qty:0),0)-s.cargo[good];
+      if (qty<=0) continue;
+      const buy=E.act(packed,{type:'buy',good,qty});
+      if (!buy.ok) return reject(buy.code);
+      packed=buy.state;
+      purchases.push(buy.detail);
+    }
+    // Dry run using public fares only. A route is a suggestion, never a
+    // promise of safe passage or a look ahead into the next random event.
+    const trip={...packed,cargo:[...packed.cargo]};
+    for (const stop of stops) {
+      const leg=E.route(trip,stop.city,style);
+      if (leg) {
+        if (++trip.turn>stop.due || trip.turn>(s.mode==='free'?1000000:40)) return reject('bundleLate');
+        if (trip.cash<leg.fee) return reject('reserve');
+        trip.cash-=leg.fee;
+        trip.city=stop.city;
+        const r=trip.relay;
+        if (r?.accepted && r.city===stop.city && trip.turn<=r.due) trip.cash+=r.reward;
+        if (r && (trip.turn>=r.due || r.city===stop.city)) trip.relay=null;
+      }
+      trip.cash+=stop.reward;
+      trip.cargo[stop.good]-=stop.qty;
+      legs.push({stop,leg,cash:trip.cash});
+    }
+    const state={...packed,manifest:{ids:ids.slice(),style}};
+    return {ok:true,state,legs,purchases,cost:s.cash-packed.cash,cash:trip.cash};
+  }
+
   function routeForLoad(s, style) {
     if (s.relay?.accepted) return s.relay.city;
     const order = s.orders.find(o => o.city !== s.city && o.due > s.turn && s.cargo[o.good] >= o.qty);
@@ -98,5 +139,5 @@
     const net = sale + change - travel.data.money - purchase.data.money;
     return Number.isFinite(net) ? net : null;
   }
-  return Object.freeze({ pick, purchase, preview, routeForLoad, localOrder, tripProfit });
+  return Object.freeze({ pick, purchase, bundle, preview, routeForLoad, localOrder, tripProfit });
 });

@@ -362,6 +362,25 @@
       if(camera.hint>=0)ring(w.blocks[camera.hint]);
       c.restore();
     }
+    function pointer() {
+      if(!camera.tug)return;
+      const {x,y,dx,dy,reach}=camera.tug;
+      const amount=Math.min(reach,Math.hypot(dx,dy));
+      c.save();c.translate(x,y);
+      c.setLineDash([4,4]);
+      oval(0,0,reach,reach,'#ffecad24','#89552da8',1.8);
+      c.setLineDash([]);
+      oval(0,0,12,12,'#fffbdeac','#ad5b2a',2);
+      if(amount>=13){
+        c.rotate(Math.atan2(dy,dx));
+        const len=Math.min(10,amount*.45);
+        const arrow=[[amount-len,-len*.7],[amount,0],[amount-len,len*.7]];
+        for(const [color,lw] of [['#fff8df',8],['#af4b21',4]]){
+          path([[0,0],[amount,0]],color,lw);path(arrow,color,lw);
+        }
+      }
+      c.restore();
+    }
     function draw(w,delta=0) {
       world=w;
       c.clearRect(0,0,width,height);
@@ -375,7 +394,7 @@
         const [x,z]=b.pad;
         badge(...project([x,0,z]),b.mark,false,w.hit.includes(b.id),.29);
       }
-      if(camera.overhead){blueprint(w,blocks);c.restore();return}
+      if(camera.overhead){blueprint(w,blocks);pointer();c.restore();return}
       for(const b of blocks) {
         const selected=camera.selected.has(b.id);
         renderBlock(b,selected||b.id===camera.hover||b.id===camera.hint);
@@ -418,6 +437,7 @@
         c.restore();
       }
       if(camera.hint>=0&&w.blocks[camera.hint]&&!w.blocks[camera.hint].out&&pick(...project(w.blocks[camera.hint].p))===camera.hint)ring(w.blocks[camera.hint]);
+      pointer();
       c.restore();
     }
     function pick(x,y) {
@@ -433,7 +453,8 @@
       const {kind,p,b,force}=e, breaking=kind==='break',woody=kind==='wood',hit=kind==='hit';
       if(woody){
         const dir=dot(b.p,right)>=0?1:-1;
-        ghosts.push({age:0,life:reduced?.15:.42,b,dir:add(mul(right,(reduced?.36:2.24)*dir),eye,.44),spin:-.58*dir});
+        const travel=e.tug?mul(unit([e.tug[0],0,e.tug[1]]),reduced?.36:2.24):add(mul(right,(reduced?.36:2.24)*dir),eye,.44);
+        ghosts.push({age:0,life:reduced?.15:.42,b,dir:travel,spin:-.58*dir});
       }
       if(!reduced&&kind==='thud'&&force>3.6)shake=Math.min(3.5,force*.51);
       if(breaking||hit||kind==='fault')wave.push({age:0,life:.62,p:[...p],color:hit?'#dfa238':breaking?'#5585a9':'#bd4025'});

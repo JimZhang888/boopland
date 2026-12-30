@@ -79,13 +79,14 @@
     return s.y + (s.h-s.y)*ease((x-s.x)/s.w);
   }
   function create() {
-    return {x:0,y:0, vx:62,vy:0, rot:0, iron:false, time:0, tick:0,
+    return {x:0,y:0, vx:62,vy:0, rot:0, iron:false, trim:-1, time:0, tick:0,
       gate:0, pad:-1, cue:0, hits:0, caught:0, misses:0,
       recoil:0, retryGate:-1, boost:0, wet:false, grounded:true, finished:false};
   }
   function current(t,r) {return t.cues[r.cue];}
-  function step(t,r,down,emit) {
+  function step(t,r,down,emit,trim=-1) {
     if (r.finished) return;
+    r.trim=down?trim:-1;
     r.tick++;
     r.time=r.tick*dt;
     const oldX=r.x, oldY=r.y;
@@ -136,7 +137,13 @@
     if (next.depth) {
       if (!r.wet && emit) emit('splash');
       r.wet=true;
-      if (down) r.vy = Math.min(341, r.vy + 1100*dt);
+      // Trim changes vertical acceleration, never position or forward speed.
+      // Brake near the selected depth. The bank and pad tests still use y.
+      if (down && trim>=0) {
+        const targetY=next.depth*trim/100;
+        const acceleration=clamp((targetY-r.y)*56-r.vy*13,-1100,1100);
+        r.vy=clamp(r.vy+acceleration*dt,-308,341);
+      } else if (down) r.vy = Math.min(341, r.vy + 1100*dt);
       else if (r.y>0) r.vy = Math.max(-308, r.vy - 1130*dt);
       else r.vy += (-r.y*155-r.vy*16)*dt;
       r.y+=r.vy*dt;
@@ -227,15 +234,22 @@
     return {car,trace};
   }
   // The transition list is indexed by the frame BEFORE a change.
-  function replay(t,changes,ticks) {
+  function playback(changes,depths=[]) {
+    let at=0, index=0, trim=-1;
+    return (t,r)=>{
+      if (r.tick===changes[at]) at++;
+      if (r.tick===depths[index]?.[0]) trim=depths[index++][1];
+      step(t,r,!!(at%2),null,trim);
+    };
+  }
+  function replay(t,changes,ticks,depths=[]) {
     if (!Number.isInteger(ticks) || ticks<0 || ticks>18000 || !Array.isArray(changes) ||
         changes.length>ticks || changes.some((v,i)=>!Number.isInteger(v)||v<0||v>=ticks||i>0&&v<=changes[i-1])) return null;
-    const r=create();
-    let at=0;
-    while(r.tick<ticks && !r.finished) {
-      if (r.tick===changes[at]) at++;
-      step(t,r,!!(at%2));
-    }
+    if (!Array.isArray(depths) || depths.length>ticks || depths.some((p,i)=>
+      !Array.isArray(p)||p.length!==2||!Number.isInteger(p[0])||p[0]<0||p[0]>=ticks||
+      (i>0&&p[0]<=depths[i-1][0])||!Number.isInteger(p[1])||p[1]<-1||p[1]>100)) return null;
+    const r=create(), advance=playback(changes,depths);
+    while(r.tick<ticks && !r.finished) advance(t,r);
     return r.tick===ticks ? r : null;
   }
   function hint(t,r) {
@@ -253,7 +267,7 @@
     if(upcoming.h<upcoming.y) return 'climb';
     return 'coast';
   }
-  const api={hint,tracks,create,step,run,replay,pilot,current,tileAt,floorAt,clamp,HZ,R};
+  const api={hint,tracks,create,step,run,replay,playback,pilot,current,tileAt,floorAt,clamp,HZ,R};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   else root.MarbleRace=api;
 })(globalThis);

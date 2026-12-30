@@ -33,7 +33,7 @@
     return {
       seed: seed >>> 0, land, role, guided, chart: deal(seed), day:1,
       stock: {water:5, food:5, wood:2, raft:0},
-      tasks:[null,null,null], skill:null, supply:'water',
+      tasks:[null,null,null], skill:null, trade:null, supply:'water',
       camp:false, fires:0, nextFire:1, result:null, survived:0, log:[]
     };
   }
@@ -42,8 +42,25 @@
     state.tasks[i] = job;
     return true;
   }
+  // Follow a carried die back through consecutive shifts. Never modify
+  // the seed chart or trust a stored die value during replay.
+  function dealt(state,day=state.day) {
+    const roll=state.chart[day-1].dice.slice();
+    const slot=day===state.day+1&&!state.result?state.trade:state.log[day-2]?.trade;
+    if(day>1 && index(slot))roll[slot]=dealt(state,day-1)[slot];
+    return roll;
+  }
+  function canTrade(state,i) {
+    return index(i) && state.camp && !state.result && state.day<DAYS && state.skill===null &&
+      dealt(state)[i]!==state.chart[state.day].dice[i];
+  }
+  function trade(state,i) {
+    if(!canTrade(state,i))return false;
+    state.trade=state.trade===i?null:i;
+    return true;
+  }
   function conditions(state, day = state.day) {
-    const {weather, dice} = state.chart[day-1];
+    const {weather} = state.chart[day-1], dice=dealt(state,day);
     // Chart 93's guided itinerary keeps its original rations.
     const chain = state.guided ? null : state.chart[day-2]?.weather;
     return {weather, dice, chain,
@@ -52,7 +69,11 @@
       wood:Number(chain === 'wind')};
   }
   function hand(state, skill = state.skill) {
-    const dice = state.chart[state.day-1].dice.slice();
+    const dice = dealt(state);
+    if(index(state.trade)) {
+      dice[state.trade]=state.chart[state.day].dice[state.trade];
+      return dice;
+    }
     if (index(skill)) {
       const next = (skill + 1) % 3;
       if (state.role === 'skipper') dice[skill] = 7 - dice[skill];
@@ -121,13 +142,13 @@
     }
     return Math.min(TARGET,future.stock.raft+Math.min(pips,Math.floor((pips+timber)/2)));
   }
-  const plan = state => ({tasks:state.tasks.slice(),skill:state.skill,supply:state.supply});
+  const plan = state => ({tasks:state.tasks.slice(),skill:state.skill,trade:state.trade??null,supply:state.supply});
   function endDay(state) {
     if (state.result || state.tasks.some(job=>!job)) return false;
     const {stock,camp,fires,result,lit} = inspect(state);
     if (lit) state.nextFire=state.day+2;
     state.log.push(plan(state));
-    Object.assign(state,{stock,camp,fires,result,skill:null,tasks:[null,null,null]});
+    Object.assign(state,{stock,camp,fires,result,skill:null,trade:null,tasks:[null,null,null]});
     if (result !== 'depleted') state.survived = state.day;
     if (!result) state.day++;
     return true;
@@ -136,6 +157,7 @@
     if (!p || !Array.isArray(p.tasks) || p.tasks.length !== 3 ||
         !p.tasks.every(j=>j===null || (jobs.includes(j) && !(state.camp && j==='camp') && !(j==='signal' && state.day<state.nextFire))) ||
         !['water','food'].includes(p.supply) || (!state.camp && p.supply!=='water') ||
+        (p.trade!=null && (p.skill!==null || !canTrade(state,p.trade))) ||
         !(p.skill===null || (index(p.skill) && hand(state,p.skill)[p.skill] !== hand(state,null)[p.skill]))) return false;
     Object.assign(state,plan(p));
     return true;
@@ -161,7 +183,7 @@
     ['water', 'build', 'food']
   ];
   const api = {DAYS,TARGET,TUTORIAL,jobs,roles,lands,costs,tutorialRoute,newVoyage,assign,forecast,endDay,
-    hand,inspect,conditions,plan,save,restore,validSeed,raftLimit};
+    hand,inspect,conditions,plan,save,restore,validSeed,raftLimit,trade,canTrade};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.Island = api;
 })();

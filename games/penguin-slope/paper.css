@@ -176,7 +176,7 @@ button:enabled:active,a:active{transform:translateY(1.5px)}
  #tools button{min-height:46px}
  #row button{overflow-wrap:anywhere}
  body[data-mode=edit][data-free=true] #actions{width:58%}
- body[data-mode=edit][data-free=true] #actions button{width:25%}
+ body[data-mode=edit][data-free=true] #actions button{width:20%;min-width:0;padding:0}
  body[data-mode=edit][data-free=true] #row{width:40%}
 }
 @media(max-height:360px){
@@ -184,3 +184,6 @@ button:enabled:active,a:active{transform:translateY(1.5px)}
  body[data-mode=edit][data-free=true] #tip.warn{display:block}
 }
 :root:lang(vi) :is(h1, h2, strong) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+
+#wind{color:#685793;background:#f5f1fc}
+#wind[aria-pressed=true]{border-color:#685793;background:#e5daf5;box-shadow:inset 0 0 0 1px #685793}

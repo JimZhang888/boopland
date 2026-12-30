@@ -1,5 +1,7 @@
 BooplandI18n.register('tug-trick', {
   "zh-CN": {
+    "catchRope": "抢绳！",
+    "rescue": "被晃倒后，松开拉绳键。绿圈出现时再按住就能提前站稳，但更耗体力。每次被晃倒只有一次机会。",
     "threeStars": "以 3 比 0 获胜。",
     "statusPrimary": "获胜目标",
     "statusSecondary": "玩家",
@@ -48,6 +50,8 @@ BooplandI18n.register('tug-trick', {
     "blue": "蓝箭头 · 按住到抬脚跟"
   },
   "en": {
+    "catchRope": "Catch!",
+    "rescue": "After a feint, release your grip. Hold again in the green ring to get up early at the cost of stamina. One chance per fall.",
     "threeStars": "Win 3–0.",
     "statusPrimary": "Win target",
     "statusSecondary": "Players",
@@ -96,6 +100,8 @@ BooplandI18n.register('tug-trick', {
     "blue": "Blue · Hold until heels lift"
   },
   "ja": {
+    "catchRope": "つかめ！",
+    "rescue": "フェイントで倒れたら一度離そう。緑の輪で押し直すと体力を使って早く立てるよ。チャンスは一度。",
     "threeStars": "3対0で勝とう。",
     "statusPrimary": "勝利条件",
     "statusSecondary": "プレイヤー",
@@ -144,6 +150,8 @@ BooplandI18n.register('tug-trick', {
     "blue": "青・かかとが上がるまで"
   },
   "ko": {
+    "catchRope": "잡아!",
+    "rescue": "속아서 넘어지면 손을 떼세요. 초록 고리가 뜰 때 다시 누르면 체력을 써서 빨리 일어나요. 기회는 한 번이에요.",
     "threeStars": "3 대 0으로 이기세요.",
     "statusPrimary": "승리 목표",
     "statusSecondary": "플레이어",
@@ -192,6 +200,8 @@ BooplandI18n.register('tug-trick', {
     "blue": "파랑 · 뒤꿈치 들 때까지"
   },
   "fr": {
+    "catchRope": "Rattrape !",
+    "rescue": "Après une feinte, lâche la corde. Resserre quand le cercle est vert pour te relever plus vite en dépensant de l’énergie. Un essai par chute.",
     "threeStars": "Gagne 3 à 0.",
     "statusPrimary": "Objectif",
     "statusSecondary": "Joueurs",
@@ -240,6 +250,8 @@ BooplandI18n.register('tug-trick', {
     "blue": "Bleu · Lève les talons"
   },
   "de": {
+    "catchRope": "Greif zu!",
+    "rescue": "Nach einer Finte loslassen und beim grünen Ring erneut halten. Das kostet Kraft, bringt dich aber schneller auf die Beine. Ein Versuch pro Sturz.",
     "threeStars": "Gewinne 3:0.",
     "statusPrimary": "Siegziel",
     "statusSecondary": "Spieler",
@@ -288,6 +300,8 @@ BooplandI18n.register('tug-trick', {
     "blue": "Blau · Fersen hoch"
   },
   "es": {
+    "catchRope": "¡Agarra!",
+    "rescue": "Si caes por una finta, suelta. Vuelve a pulsar en el aro verde para levantarte antes a costa de energía. Un intento por caída.",
     "threeStars": "Gana 3–0.",
     "statusPrimary": "Objetivo",
     "statusSecondary": "Jugadores",
@@ -336,6 +350,8 @@ BooplandI18n.register('tug-trick', {
     "blue": "Azul · Levanta los talones"
   },
   "pt-BR": {
+    "catchRope": "Pegue!",
+    "rescue": "Se cair numa finta, solte. Segure de novo no anel verde para levantar antes, gastando energia. Uma chance por queda.",
     "threeStars": "Vença por 3 a 0.",
     "statusPrimary": "Meta",
     "statusSecondary": "Jogadores",
@@ -384,6 +400,8 @@ BooplandI18n.register('tug-trick', {
     "blue": "Azul · Levante os calcanhares"
   },
   "vi": {
+    "catchRope": "Bắt lấy!",
+    "rescue": "Bị lừa ngã thì thả tay. Nhấn giữ lại khi vòng xanh hiện ra để dùng sức đứng lên sớm. Mỗi lần ngã chỉ thử được một lần.",
     "threeStars": "Thắng 3–0.",
     "statusPrimary": "Mục tiêu",
     "statusSecondary": "Người chơi",
@@ -432,6 +450,8 @@ BooplandI18n.register('tug-trick', {
     "blue": "Mũi tên xanh · Giữ đến khi nhấc gót"
   },
   "tr": {
+    "catchRope": "Yakala!",
+    "rescue": "Çalımla düşünce bırak. Yeşil halka çıktığında tekrar basılı tutarak enerji karşılığı erken kalk. Her düşüşte tek şansın var.",
     "threeStars": "3–0 kazan.",
     "statusPrimary": "Hedef",
     "statusSecondary": "Oyuncu",
@@ -480,6 +500,8 @@ BooplandI18n.register('tug-trick', {
     "blue": "Mavi ok · Topukların kalkana kadar çek"
   },
   "id": {
+    "catchRope": "Tangkap!",
+    "rescue": "Jika jatuh karena tipuan, lepaskan. Tahan lagi saat cincin hijau muncul untuk bangkit lebih cepat dengan memakai tenaga. Satu peluang per jatuh.",
     "threeStars": "Menang 3–0.",
     "statusPrimary": "Target",
     "statusSecondary": "Pemain",
@@ -528,6 +550,8 @@ BooplandI18n.register('tug-trick', {
     "blue": "Panah biru · Tarik sampai tumit terangkat"
   },
   "zh-TW": {
+    "catchRope": "搶繩！",
+    "rescue": "被晃倒後，鬆開拉繩鍵。綠圈出現時再按住就能提前站穩，但更耗體力。每次被晃倒只有一次機會。",
     "threeStars": "以 3 比 0 獲勝。",
     "statusPrimary": "獲勝目標",
     "statusSecondary": "玩家",
@@ -576,6 +600,8 @@ BooplandI18n.register('tug-trick', {
     "blue": "藍箭頭 · 按住到抬腳跟"
   },
   "ru": {
+    "catchRope": "Хватай!",
+    "rescue": "Упав после обманного движения, отпусти канат. Снова зажми на зелёном кольце, чтобы потратить силы и встать раньше. Одна попытка за падение.",
     "threeStars": "Победи со счётом 3:0.",
     "statusPrimary": "Цель",
     "statusSecondary": "Игроки",
@@ -624,6 +650,8 @@ BooplandI18n.register('tug-trick', {
     "blue": "Синяя стрелка · Тяните до подъёма пяток"
   },
   "it": {
+    "catchRope": "Afferra!",
+    "rescue": "Se cadi per una finta, lascia la presa. Tieni premuto di nuovo sul cerchio verde per rialzarti prima usando energia. Un tentativo per caduta.",
     "threeStars": "Vinci 3–0.",
     "statusPrimary": "Obiettivo",
     "statusSecondary": "Giocatori",

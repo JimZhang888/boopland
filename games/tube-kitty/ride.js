@@ -11,13 +11,20 @@
   // Straight lines and diagonal shortcuts therefore matter to the ghost race.
   const speed=(track,s,turn=0)=>track.speed*multiplier(s.boost)*(1-.14*turn*turn);
   function fresh() {
-    return {z:0,a:0,tick:0,air:0,lock:0,boost:0,stars:0,taken:0,out:'',hit:-1};
+    return {z:0,a:0,tick:0,air:0,trim:0,trimAt:0,lock:0,boost:0,stars:0,taken:0,out:'',hit:-1};
   }
-  // During the flip the board travels along a diameter. Its angle of departure
-  // is frozen. The opposite angle becomes the grounded heading on contact.
+  // One fresh aerial input bends the flight by one lane. Keep takeoff
+  // and approach straight, so the paw and collision checks agree at the wall.
+  const canTrim=s=>s.air>=24&&!s.trim;
+  function offset(s){
+    if(!s.trim)return 0;
+    const start=Math.min(s.trimAt,AIR-12);
+    const u=clamp((start-s.air)/(start-12));
+    return s.trim*u*u*(3-2*u);
+  }
   function pose(s){
     const f=s.air?1-s.air/AIR:0;
-    return {a:s.a,r:1-2*f,f};
+    return {a:s.a+offset(s),r:1-2*f,f};
   }
   function blocked(e,z,a,r=1) {
     if(e.type==='box') return z>=e.z-.35 && z<=e.z+e.len+.35 &&
@@ -28,6 +35,7 @@
   }
   function step(track,s,turn=0,jump=false){
     if(s.out) return;
+    if(canTrim(s)&&turn){s.trim=Math.sign(turn);s.trimAt=s.air}
     if(jump && !s.air && !s.lock) s.air=AIR;
     if(!s.air) s.a=wrap(s.a+clamp(turn,-1,1)*STEP);
     s.z+=speed(track,s,s.air?0:clamp(turn,-1,1))/HZ;
@@ -35,11 +43,11 @@
     if(s.boost) s.boost--;
     if(s.lock) s.lock--;
     if(s.air && !--s.air){
-      s.a=wrap(s.a+6);
+      s.a=wrap(s.a+6+s.trim);s.trim=0;s.trimAt=0;
       s.lock=LOCK;
     }
-    const r=pose(s).r;
-    const a=r<0?s.a+6:s.a;
+    const position=pose(s),r=position.r;
+    const a=position.a+(r<0?6:0);
     for(const e of track.events){
       if(e.z>s.z+.36) break;
       if(e.z+e.len+.36<s.z || (s.taken & (1<<e.id))) continue;
@@ -67,8 +75,8 @@
     const sum=(hi*(hi+1)-lo*(lo+1))/160+n-(hi-lo);
     return s.z+(ticks+.38*sum)*track.speed/HZ;
   }
-  function landing(track,s){
-    const remain=s.air||AIR, z=ahead(track,s,remain), a=wrap(s.a+6);
+  function landing(track,s,trim=0){
+    const remain=s.air||AIR, z=ahead(track,s,remain), a=wrap(s.a+6+(s.trim||0)+(canTrim(s)?Math.sign(trim):0));
     const f0=s.air?1-s.air/AIR:0;
     // A box can catch the board on takeoff or approach, even if the touchdown is clear.
     const from=ahead(track,s,Math.max(0,remain-11));
@@ -125,7 +133,7 @@
     return s.out==='finish'&&s.tick===finish?path:null;
   }
   const api={HZ,AIR,LOCK,TURBO,TURN,STEP,wrap,diff,clamp,angle,speed,fresh,pose,
-    blocked,step,ahead,landing,threat,record,playback};
+    canTrim,blocked,step,ahead,landing,threat,record,playback};
   if(typeof module!=='undefined') module.exports=api;
   root.KittyRide=api;
 })(typeof window==='object'?window:{});

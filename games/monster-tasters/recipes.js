@@ -94,7 +94,22 @@
     }
     return plan;
   }
-  function table(i, variant=0) {
+  // A whole tray has to separate every pair before we see any responses.
+  // At most eight treats, so enumerate all shortest sets once per table.
+  function sampler(tray, ids, read) {
+    const pairs = ids.flatMap((a,i)=>ids.slice(i+1).map(b=>[a,b]));
+    const collision = tests => pairs.find(([a,b])=>tests.every(v=>read(a,v)===read(b,v)));
+    let size=Infinity, sets=[];
+    for(let mask=1;mask<(1<<tray.length);mask++){
+      const tests=tray.filter((_,i)=>mask & (1<<i));
+      if(tests.length>size || collision(tests)) continue;
+      if(tests.length<size){ size=tests.length;sets=[]; }
+      sets.push(tests);
+    }
+    const next = tests => sets.find(set=>tests.every(v=>set.includes(v)))?.find(v=>!tests.includes(v));
+    return {size,collision,next};
+  }
+  function table(i, variant=0, whole=false) {
     const type = types[Math.floor(i/4)];
     const [names, samples] = definitions[i];
     const bits = variants(i)[variant];
@@ -103,7 +118,8 @@
     const ids = rules.map((_,k) => k);
     const read = (k,v) => taste(type,rules[k],v);
     const plan = planner(tray,read);
-    const limit = plan(ids).depth;
+    const batch = whole ? sampler(tray,ids,read) : null;
+    const limit = batch ? batch.size : plan(ids).depth;
     const twin = type === 'twins' || type === 'split';
     const starters = [bits.length === 3 ? 7 : 15,0];
     // Free records never favor any one of the hypotheses.
@@ -113,7 +129,7 @@
       return [...plan(active).moves].sort((a,b) =>
         a.depth-b.depth || a.worst-b.worst || cost(a.food)-cost(b.food))[0];
     }
-    return {type, bits, tray, rules, ids, limit, twin, starters, read, plan, remaining, hint};
+    return {type, bits, tray, rules, ids, limit, batch, twin, starters, read, plan, remaining, hint};
   }
   const api = {count, types, table, variants};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

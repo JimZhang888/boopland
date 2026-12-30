@@ -4,6 +4,8 @@
   const codes=['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
   const dict=Object.fromEntries(codes.map(code=>[code,{}]));
   const rows = `
+double|双层瓦|Double tiles|二重瓦|두 겹 기와|Tuiles doubles|Doppelziegel|Tejas dobles|Telhas duplas|Ngói đôi|Çift kiremit|Genteng ganda|雙層瓦|Двойные|Tegole doppie
+durable|标 2 的瓦，离开两次才掉|Tiles marked 2 survive one pass.|2の瓦は1回だけ残るよ|2가 적힌 기와는 한 번 버텨요|Les tuiles 2 résistent une fois.|Die 2 hält einmal stand.|La teja 2 aguanta un paso.|A telha 2 aguenta uma saída.|Ngói 2 chịu được một lượt.|2 işaretli kiremit bir kez dayanır.|Genteng 2 tahan sekali lewat.|標 2 的瓦，離開兩次才掉|Плитка 2 выдержит один уход.|La tegola 2 resiste una volta.
 plan|试走|Plan|試す|미리보기|Essai|Testen|Probar|Testar|Đi thử|Önizle|Coba|試走|Проба|Prova
 practice|换步练习|Practice|別の手を練習|다른 수 연습|S’entraîner|Üben|Practicar|Praticar|Thử nước khác|Farklı hamle dene|Coba langkah lain|換步練習|Другой ход|Prova un’altra mossa
 risk|漏看封路|Trap risk|封鎖の危険|봉쇄 위험|Piège|Falle|Riesgo|Risco|Bỏ sót đường chặn|Gözden kaçan engel|Ancaman blokade|漏看封路|Не замечена ловушка|Blocco imprevisto

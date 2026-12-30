@@ -1,5 +1,8 @@
 BooplandI18n.register('wake-board', {
   "zh-CN": {
+    "sling": "浪外下拉，松手甩回。也可按住再松开 ↓。",
+    "slingReady": "松手甩向金菱形",
+    "carve": "甩绳切浪！",
     "threeStars": "每个环都穿过。",
     "statusPrimary": "穿环",
     "statusSecondary": "进度",
@@ -42,6 +45,9 @@ BooplandI18n.register('wake-board', {
     "pump": "弹跳"
   },
   "en": {
+    "sling": "Outside the wake, pull down and release, or hold then release ↓.",
+    "slingReady": "Release toward the gold diamond",
+    "carve": "Slingshot carve!",
     "threeStars": "Pass through every ring.",
     "statusPrimary": "Rings cleared",
     "statusSecondary": "Progress",
@@ -84,6 +90,9 @@ BooplandI18n.register('wake-board', {
     "pump": "Jump"
   },
   "ja": {
+    "sling": "波の外で下へ引いて離す。↓の長押しでも反動で戻れるよ。",
+    "slingReady": "離すと金のひし形へ",
+    "carve": "反動ジャンプ！",
     "threeStars": "すべての輪をくぐろう。",
     "statusPrimary": "輪くぐり",
     "statusSecondary": "進み具合",
@@ -126,6 +135,9 @@ BooplandI18n.register('wake-board', {
     "pump": "ジャンプ"
   },
   "ko": {
+    "sling": "물결 밖에서 아래로 당겼다 놓거나 ↓를 길게 눌렀다 놓아요.",
+    "slingReady": "놓으면 금색 마름모로",
+    "carve": "반동 점프!",
     "threeStars": "모든 고리를 통과하세요.",
     "statusPrimary": "고리 통과",
     "statusSecondary": "진행",
@@ -168,6 +180,9 @@ BooplandI18n.register('wake-board', {
     "pump": "점프"
   },
   "fr": {
+    "sling": "Hors du sillage, tire vers le bas puis relâche ou maintiens puis lâche ↓.",
+    "slingReady": "Relâche vers le losange doré",
+    "carve": "Saut à la corde !",
     "threeStars": "Traverse tous les anneaux.",
     "statusPrimary": "Anneaux",
     "statusSecondary": "Progression",
@@ -210,6 +225,9 @@ BooplandI18n.register('wake-board', {
     "pump": "Saut"
   },
   "de": {
+    "sling": "Außerhalb der Welle nach unten ziehen und loslassen oder ↓ halten und lösen.",
+    "slingReady": "Loslassen für die goldene Raute",
+    "carve": "Schwung über die Welle!",
     "threeStars": "Fliege durch alle Ringe.",
     "statusPrimary": "Ringe",
     "statusSecondary": "Fortschritt",
@@ -252,6 +270,9 @@ BooplandI18n.register('wake-board', {
     "pump": "Sprung"
   },
   "es": {
+    "sling": "Fuera de la estela, tira hacia abajo y suelta, o mantén ↓ y suelta.",
+    "slingReady": "Suelta hacia el rombo dorado",
+    "carve": "¡Salto con impulso!",
     "threeStars": "Atraviesa todos los aros.",
     "statusPrimary": "Aros",
     "statusSecondary": "Avance",
@@ -294,6 +315,9 @@ BooplandI18n.register('wake-board', {
     "pump": "Salto"
   },
   "pt-BR": {
+    "sling": "Fora da onda, puxe para baixo e solte, ou segure ↓ e solte.",
+    "slingReady": "Solte rumo ao losango dourado",
+    "carve": "Salto com impulso!",
     "threeStars": "Passe por todos os aros.",
     "statusPrimary": "Argolas",
     "statusSecondary": "Progresso",
@@ -336,6 +360,9 @@ BooplandI18n.register('wake-board', {
     "pump": "Salto"
   },
   "vi": {
+    "sling": "Ngoài sóng, kéo xuống rồi thả hoặc giữ rồi thả ↓.",
+    "slingReady": "Thả về phía hình thoi vàng",
+    "carve": "Bật qua sóng!",
     "threeStars": "Lướt qua tất cả các vòng.",
     "statusPrimary": "Qua vòng",
     "statusSecondary": "Tiến độ",
@@ -378,6 +405,9 @@ BooplandI18n.register('wake-board', {
     "pump": "Bật"
   },
   "tr": {
+    "sling": "Dalga dışında aşağı çekip bırak veya ↓ tuşunu basılı tutup bırak.",
+    "slingReady": "Altın baklavaya doğru bırak",
+    "carve": "İple sıçrayış!",
     "threeStars": "Tüm halkalardan geç.",
     "statusPrimary": "Halka",
     "statusSecondary": "İlerleme",
@@ -420,6 +450,9 @@ BooplandI18n.register('wake-board', {
     "pump": "Sıçra"
   },
   "id": {
+    "sling": "Di luar ombak, tarik ke bawah lalu lepas, atau tahan lalu lepas ↓.",
+    "slingReady": "Lepas ke arah wajik emas",
+    "carve": "Lompatan tali!",
     "threeStars": "Lewati semua cincin.",
     "statusPrimary": "Cincin",
     "statusSecondary": "Progres",
@@ -462,6 +495,9 @@ BooplandI18n.register('wake-board', {
     "pump": "Lompat"
   },
   "zh-TW": {
+    "sling": "浪外下拉，鬆手甩回。也可按住再鬆開 ↓。",
+    "slingReady": "鬆手甩向金菱形",
+    "carve": "甩繩切浪！",
     "threeStars": "每個環都穿過。",
     "statusPrimary": "穿環",
     "statusSecondary": "進度",
@@ -504,6 +540,9 @@ BooplandI18n.register('wake-board', {
     "pump": "彈跳"
   },
   "ru": {
+    "sling": "Вне волны потяни вниз и отпусти или зажми и отпусти ↓.",
+    "slingReady": "Отпусти в сторону золотого ромба",
+    "carve": "Прыжок с троса!",
     "threeStars": "Пройди через все кольца.",
     "statusPrimary": "Колец",
     "statusSecondary": "Прогресс",
@@ -546,6 +585,9 @@ BooplandI18n.register('wake-board', {
     "pump": "Прыжок"
   },
   "it": {
+    "sling": "Fuori dalla scia trascina in basso e rilascia o tieni premuto ↓ e rilascia.",
+    "slingReady": "Rilascia verso il rombo dorato",
+    "carve": "Salto con slancio!",
     "threeStars": "Passa in tutti gli anelli.",
     "statusPrimary": "Anelli",
     "statusSecondary": "Progressi",

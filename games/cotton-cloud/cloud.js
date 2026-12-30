@@ -32,6 +32,7 @@
       &&Number.isFinite(s.turn)&&s.turn>=0&&s.turn<=100&&pts(s.layers,2)&&s.layers.length<=24&&s.layers.every(m=>int(m[0],6))
       &&s.ears?.length===2&&Array.isArray(s.ears)&&pts(s.ears.filter(Boolean),2)
       &&s.parts?.length===3&&Array.isArray(s.parts)&&pts(s.parts.filter(Boolean),2)
+      &&(s.mate==null||int(s.mate,6))&&(s.lastString==null||int(s.lastString,91))
       &&pts(s.sweets,6)&&s.sweets.length<=90&&pts(s.bites,3)&&s.bites.length<500;
   }
   try{
@@ -66,6 +67,7 @@
       shown=n;
     }
     Array.from($('choices').children).forEach((el,i)=>{
+      el.classList.toggle('mate',n===3&&i===state.mate);
       el.title=catalog[i];el.setAttribute('aria-label',catalog[i]);el.setAttribute('aria-pressed',i===selected)
     });
     Array.from($('steps').children).forEach((el,i)=>{
@@ -78,9 +80,12 @@
     $('tray').hidden=n>=4;
     $('actions').hidden=n<3&&n===max;
     $('edit').hidden=n<4;
+    const threading=n===3&&state.mate!=null;
+    $('strand').hidden=n!==3;
+    $('strand').setAttribute('aria-pressed',String(threading));
     $('done').firstElementChild.textContent=t(n<3?'next':n===3?'save':'new');
-    $('flavor').textContent=catalog[selected]||'';
-    const hint=n===0?t(state.turn?'spinning':'start'):n<3?t(upcoming()===-1?'adjust':n===1?'pinch':'dots'):n===3?t('decorate'):n===4?t('bite'):t('finished');
+    $('flavor').textContent=threading?catalog[state.mate]+' · '+catalog[selected]:catalog[selected]||'';
+    const hint=n===0?t(state.turn?'spinning':'start'):n<3?t(upcoming()===-1?'adjust':n===1?'pinch':'dots'):n===3?t(threading?'stringRule':'decorate'):n===4?t('bite'):t('finished');
     $('hint').textContent=hint;
     canvas.setAttribute('aria-label',hint);
     if(album.open)albumLabels();
@@ -109,11 +114,19 @@
     el.innerHTML='<svg viewBox="0 0 32 32"><path d="'+d+'"/></svg>';
     el.onclick=()=>go(i);$('steps').append(el);
   });
+  $('strand').onclick=()=>{
+    if(drag||state.phase!==3)return;
+    state.mate=state.mate==null?state.tool:null;
+    writeUI();save();
+  };
   $('undo').onclick=()=>{
     if(drag)return;
     if(undo.length)state=undo.pop();
     else if(state.bites.length){state.bites.pop();state.phase=4}
-    else if(state.phase===3)state.sweets.pop();
+    else if(state.phase===3){
+      state.sweets.splice(-(state.lastString||1));
+      state.lastString=0;
+    }
     liftAt=-5;refresh();
   };
   function nextCandy(){
@@ -128,6 +141,7 @@
     if(state.phase===3){
       snapshot();state.phase=4;
       const card=clone(state);
+      delete card.mate;delete card.lastString;
       const id=JSON.stringify(card);
       photos=[card,...photos.filter(p=>JSON.stringify(p)!==id)];
       popAt=now();refresh();celebrate(240,203,44);
@@ -302,6 +316,26 @@
   function local(x,y){
     return [(x-(pose?.x??240))/(pose?.kx??1.07),(y-(pose?.y??234))/(pose?.ky??1.07)]
   }
+  // Sample distance along the stroke, not the number of pointer events.
+  function thread(stroke,x,y,emit){
+    x=clamp(x,-136,136);y=clamp(y,-108,92);
+    const dx=x-stroke.x,dy=y-stroke.y,d=Math.hypot(dx,dy);
+    if(!d)return;
+    for(let at=stroke.left;at<=d;at+=stroke.step){
+      emit(stroke.x+dx*at/d,stroke.y+dy*at/d);
+    }
+    stroke.left=(stroke.left-d)%stroke.step;
+    if(stroke.left<=0)stroke.left+=stroke.step;
+    stroke.x=x;stroke.y=y;
+  }
+  function bead(x,y){
+    if(state.lastString>=90)return;
+    const kind=state.lastString%2?state.tool:state.mate;
+    if(state.sweets.length===90)state.sweets.shift();
+    const edge=Math.max(1,Math.hypot(x/139,y/107));
+    state.sweets.push([kind,x/edge,y/edge,.46,(Math.random()-.5)*.38,Math.floor(Math.random()*100000)]);
+    state.lastString++;
+  }
   function adjust(x,y){
     if(drag.ear!=null){
       const i=drag.ear;
@@ -312,6 +346,8 @@
     }else if(drag.part!=null){
       const i=drag.part,[cx,cy]=P.defaults[i];
       state.parts[i]=[cx+clamp(drag.initial[0]+x-drag.u-cx,-25,25),cy+clamp(drag.initial[1]+y-drag.v-cy,-27,27)];
+    }else if(drag.strand){
+      thread(drag.strand,x,y,bead);
     }else if(drag.item){
       const s=drag.item;
       s[1]=clamp(x,-143,143);s[2]=clamp(y,-151,102);
@@ -335,6 +371,13 @@
       drag.initial=state.parts[i]||[cx+clamp((x-cx)*.12,-7,7),cy+clamp((y-cy)*.12,-6,6)];
       state.parts[i]=drag.initial;
     }else if(n===3){
+      state.lastString=0;
+      if(state.mate!=null){
+        const step=[state.mate,state.tool].includes(3)?40:29;
+        drag.strand={x:clamp(x,-136,136),y:clamp(y,-108,92),step,left:step};
+        bead(drag.strand.x,drag.strand.y);
+        redraw();celebrate(drag.x,drag.y,5);return;
+      }
       const seed=Math.floor(Math.random()*100000);
       if(state.sweets.length>=90)state.sweets.shift();
       const d=(x/145)**2+(y/111)**2;
@@ -398,7 +441,12 @@
       for(let i=3;i<data.length;i+=4)if(data[i]>75){const j=i>>2;point=[j%204*2-204,Math.floor(j/204)*2-207];break}
     }
     down({button:0,clientX:rect.left+rect.width*(240+point[0]*1.07)/480,clientY:rect.top+rect.height*(234+point[1]*1.07)/460});
-    if(drag?.mode===0)grow(12,state.turn*.15);up();
+    if(drag?.mode===0)grow(12,state.turn*.15);
+    if(drag?.strand){
+      const start=Math.atan2(drag.strand.y/75,drag.strand.x/104);
+      for(let j=1;j<=16;j++)adjust(104*Math.cos(start+j*.115),75*Math.sin(start+j*.115));
+    }
+    up();
   });
   new ResizeObserver(fit).observe($('stage'));
   window.addEventListener('resize',fit);

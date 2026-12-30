@@ -234,11 +234,12 @@
       (shot ? pebble(114, 70, 0.63) : '')
     );
   };
+  const summoned = m => m === r.RUSH || m === r.FLANK;
   function suggest(m) {
     return m >= r.SWAP ? { link: true, id: (m - r.SWAP) >> 3, m } : { m };
   }
   function targets(s, m) {
-    if (!s.queue.length || m === r.RUSH || m >= r.BELL || m == null) return [];
+    if (!s.queue.length || summoned(m) || m >= r.BELL || m == null) return [];
     if (m === r.ROCK) return [0];
     const type = r.front(s.hand[m]);
     return [
@@ -258,7 +259,7 @@
       active = available.includes(m),
       next = s.next.slice(),
       canSwap = available.some((x) => x >= r.SWAP);
-    if (active && m < r.RUSH) next.push(r.spawn(r.back(hand[m])));
+    if (active && m < r.FLANK) next.push(r.spawn(r.back(hand[m])));
     const preview = active ? r.play(s, m) : null;
     let body =
       defs +
@@ -298,7 +299,7 @@
       if (canRush)
         body += token(
           'rush',
-          q(132, 154, 68, 79, 'transparent', 11, m === r.RUSH ? J : O, 3) +
+          q(132, 154, 68, 79, 'transparent', 11, summoned(m) ? J : O, 3) +
             g(167, 155, q(-21, -11, 42, 22, '#fce3a0', 9, O, 1.2) + arr(0, 0, -90, J, 0.49)),
           tr('rush'),
         );
@@ -384,15 +385,24 @@
     if (!s.queue.length) note = tr('previewBack');
     else if (available.length === 1 && available[0] === 8) note = tr('last');
     if (s.rush) note = tr(canRush ? 'rushNow' : 'rushWait');
+    if (s.flank && s.rush && (!canRush || available.includes(r.FLANK))) note = tr('flankWait');
     if (link) {
       cue = tr('swap');
       note = tr(p.id == null ? 'pair' : 'pair2');
       actions = [['clear'], ['confirm', tr('swap'), true, !active]];
       if (active) note = tr('paired', { i: p.id + 1, j: ((m - 10) % 8) + 1 });
-    } else if (m === r.RUSH) {
-      cue = tr('rush') + ' · ' + tr('b' + r.front(s.next[0]));
-      note = tr('rushNow');
-      actions = [['clear'], ['inspect'], ['confirm', tr('rush'), true, !active]];
+    } else if (summoned(m)) {
+      const middle = m === r.FLANK;
+      const label = tr(middle ? 'flank' : 'rush');
+      cue = label + ' · ' + tr('b' + r.front(s.next[0]));
+      note = tr(middle ? 'flankNow' : 'rushNow');
+      actions = [['clear'], ['inspect']];
+      if (available.includes(r.FLANK)) actions.push(['position', middle ? tr('rush') + ' 1' : tr('flank')]);
+      actions.push(['confirm', label, true, !active]);
+      const gap = Math.min(83, 270 / s.queue.length);
+      body += g(111 + (middle ? gap : 0), 108,
+        q(-13, -3, 26, 25, '#f6c261', 7, O) + t(0, 15, middle ? 2 : 1, 16, K) + arr(0,-13,-90,J,0.55));
+
     } else if (m != null) {
       const name =
         m === r.ROCK
@@ -421,6 +431,10 @@
     if (k === 'clear') return {};
     if (k === 'confirm') return { m: p?.m };
     if (k === 'swap') return { pick: { link: true } };
+    if (k === 'position' && moves.includes(r.FLANK))
+      return { pick: suggest(p?.m === r.FLANK ? r.RUSH : r.FLANK) };
+    if (k === 'key6' && moves.includes(r.FLANK))
+      return p?.m === r.FLANK ? { m: r.FLANK } : { pick: suggest(r.FLANK) };
     if ((k === 'rush' || k === 'key7') && moves.includes(r.RUSH))
       return p?.m === r.RUSH ? { m: r.RUSH } : { pick: suggest(r.RUSH) };
     if (k === 'rock' || k === 'bell') {
@@ -448,15 +462,15 @@
       `<g><animateMotion path="M${x} ${y} Q${(x + tx) / 2 - 12} ${Math.min(y, ty) - 30} ${tx} ${ty}" dur=".22s" fill="freeze"/>${sprite}</g>`;
     let travel = '';
     if (m === 8) travel = arc(74, 68, hit(0), 76, pebble(0, 0, 0.62));
-    if (m === r.RUSH)
+    if (summoned(m))
       travel = arc(
         166,
         193,
-        111 + Math.min(83, 270 / a.queue.length) / 2,
+        111 + Math.min(83, 270 / a.queue.length) * (m === r.FLANK ? 1.5 : 0.5),
         73,
         beast(0, 0, s.next[0], 0.96),
       );
-    if (m < r.RUSH) {
+    if (m < r.FLANK) {
       const type = r.front(s.hand[m]),
         x = 192 + (m - (s.hand.length - 1) * 0.5) * Math.min(94, 372 / s.hand.length);
       travel =
@@ -612,7 +626,7 @@
   }
   function inspect(s, m, tr, art) {
     const a = r.play(s, m),
-      play = m < r.RUSH;
+      play = m < r.FLANK;
     const figure = play
       ? card(86, 82, s.hand[m], 1.18, true) +
         arr(167, 82) +
@@ -621,7 +635,7 @@
       : '';
     const subtitle = play
       ? tr('f' + r.front(s.hand[m])) + '<br>' + tr('owed') + ' · ' + tr('b' + r.back(s.hand[m]))
-      : tr(m === r.RUSH ? 'rushNow' : m === r.ROCK ? 'rockInfo' : 'previewBack');
+      : tr(m === r.FLANK ? 'flankNow' : m === r.RUSH ? 'rushNow' : m === r.ROCK ? 'rockInfo' : 'previewBack');
     return (
       (play ? art(figure, '0 0 384 166') : '') +
       '<strong>' +
@@ -638,6 +652,7 @@
       '</small>'
     );
   }
+  window.DuelBook.push(...window.FlankBook);
   openJournal(r, {
     badge,
     inspect,

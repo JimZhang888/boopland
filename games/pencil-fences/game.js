@@ -18,6 +18,7 @@
   let since=null, newBest=false, trace=null, position=0;
   const drawing=fieldDrawing($('board'),{
     t,get,write,tap,start,tool:()=>tool,locked:()=>solved || dialog.open || trace,
+    blocked(){ $('status-text').textContent=t('protected'); },
     preview(){
       const state=inspect(get().grid,get().marks);
       drawing.paint(state,suggestion);
@@ -114,6 +115,10 @@
     } else if (current===0 && marks.some(Boolean) && !grid.cells[4].edges.every(id=>marks[id]===2)) {
       note=t('first');
     }
+    if (tool===3 && !solved && !suggestion && !clearCheck) {
+      title=t('flip')+(trial?' · '+t('trial'):'');
+      note=t('perimeter');
+    }
     if (trace) {
       title=t('proof')+' · '+(position+1)+' / '+trace.length;
       note=position===0?t('suppose',{mark:t(step.value===1?'fence':'cross')}):
@@ -161,7 +166,11 @@
   }
   function tap(id, value=tool) {
     const f=get(), before=f.marks.slice();
-    f.marks[id]=before[id]===value?0:value;
+    if (value===3) {
+      const next=PencilFences.flipPlots(f.grid,before,[drawing.plot(id)]);
+      if (!next) { $('status-text').textContent=t('protected'); return; }
+      f.marks=next;
+    } else f.marks[id]=before[id]===value?0:value;
     write(before);
   }
   function history(dir) {
@@ -357,9 +366,9 @@
     const k=e.key.toLowerCase();
     if (k==='z'||k==='y') {e.preventDefault();history(k==='y'||e.shiftKey?'redo':'undo');return;}
     if (e.ctrlKey || e.metaKey) return;
-    if (['1','2','3'].includes(k)) selectTool([1,2,0][+k-1]);
+    if (['1','2','3','4'].includes(k)) selectTool([1,2,0,3][+k-1]);
     if (k==='p') open('rest');
-    if (k==='Escape') {
+    if (k==='escape') {
       if (drawing.dragging) drawing.cancel();
       else if (suggestion || get().trial) $('cancel').click();
     }

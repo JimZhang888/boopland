@@ -79,3 +79,39 @@ const InkVoyages = [
   rows[y] = rows[y].slice(0,x)+'S'+rows[y].slice(x+1);
   return [ink+extra, par, ...rows];
 });
+
+// Base reef, minimum shots, then [cell, current direction]. All optimal
+// routes need a current. The second chapter combines two landing currents.
+const InkCurrents = [
+  [5,5,[[17,1]]],
+  [7,5,[[14,2]]],
+  [8,6,[[2,3]]],
+  [9,6,[[7,0]]],
+  [10,5,[[11,2]]],
+  [11,7,[[12,2]]],
+  [12,7,[[19,3]]],
+  [13,6,[[14,1]]],
+  [14,6,[[10,1]]],
+  [15,7,[[17,3]]],
+  [17,7,[[15,1]]],
+  [23,7,[[21,0],[8,3]]],
+  [24,9,[[11,3],[17,1]]],
+  [33,8,[[25,3],[21,0]]],
+  [37,6,[[28,3],[14,3]]],
+  [40,10,[[10,1],[8,3]]],
+  [41,9,[[37,1],[11,2]]],
+  [46,11,[[8,2],[22,1]]],
+  [47,9,[[27,0],[18,1]]],
+  [48,11,[[31,0],[26,2]]],
+  [49,10,[[17,1],[10,0]]],
+  [54,11,[[39,0],[18,0]]],
+  [58,12,[[37,3],[24,1]]],
+  [59,12,[[27,3],[40,0]]]
+].map(([id,par,currents])=>{
+  const [ink,,...rows]=InkLevels[id-1], n=rows.length;
+  for(const [p,d] of currents){
+    const y=Math.floor(p/n),x=p%n;
+    rows[y]=rows[y].slice(0,x)+'^>v<'[d]+rows[y].slice(x+1);
+  }
+  return [ink,par,...rows];
+});

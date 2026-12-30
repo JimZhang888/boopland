@@ -1,5 +1,6 @@
 BooplandI18n.register("snail-hamlet", {
   "zh-CN": {
+    "plan": "点任意路段预排装卸，出发只走当前一段。",
     "cabin0": "水箱",
     "cabin1": "帆",
     "cabin2": "果园",
@@ -61,7 +62,7 @@ BooplandI18n.register("snail-hamlet", {
     "title": "蜗牛背上的城",
     "description": "在壳上添一间果园，还是卸下水箱赶过吊桥？带着小城去旅行。",
     "quick": "每站可装卸一件。水要够用，过桥别迟到。",
-    "how": "每段上方是路程，下方沙漏是累计到达期限。日行 3 格，每件减 1，最少 1。每站补两天水，水箱和下雨各多两天。有风时帆加 4 格，隧道必须带灯。果园每段多收一果，准时抵达并尽量多收。",
+    "how": "每段上方是路程，下方沙漏是累计到达期限。日行 3 格，每件减 1，最少 1。每站补两天水，水箱和下雨各多两天。有风时帆加 4 格，隧道必须带灯。果园每段多收一果，准时抵达并尽量多收。 可预排后面各站，每站只换一件。标记显示累计天数或故障。未走的计划只保留到撤销或离开。",
     "main": "主线",
     "extra": "番外",
     "review": "本局复盘",
@@ -82,6 +83,7 @@ BooplandI18n.register("snail-hamlet", {
     "newRule": "每列任选一条路。天气和里程会变，两条路共用下方的关桥期限。苹果可与果园叠加。先看下一站，再决定要不要绕远。"
   },
   "en": {
+    "plan": "Tap a leg to plan its cargo. Go travels one leg.",
     "cabin0": "Tank",
     "cabin1": "Sail",
     "cabin2": "Orchard",
@@ -143,7 +145,7 @@ BooplandI18n.register("snail-hamlet", {
     "title": "Snailtown",
     "description": "Pack a garden or shed the tank to reach the bridge in time.",
     "quick": "Change one item per stop. Carry water and beat the deadline.",
-    "how": "Distance above each leg, total deadline below. Speed 3 minus 1 per item, at least 1. Each stop gives two days of water. Tank and rain add two each. Wind gives a sail +4. Tunnels need a lamp. Carry an orchard for one fruit per leg. Maximize fruit.",
+    "how": "Distance above each leg, total deadline below. Speed 3 minus 1 per item, at least 1. Each stop gives two days of water. Tank and rain add two each. Wind gives a sail +4. Tunnels need a lamp. Carry an orchard for one fruit per leg. Maximize fruit. Plan one change per stop. Tags show total days or a problem. Undoing a trip or leaving clears future plans.",
     "main": "Main",
     "extra": "Extra",
     "review": "Replay",
@@ -164,6 +166,7 @@ BooplandI18n.register("snail-hamlet", {
     "newRule": "Each column offers two routes with different weather and length. Both share the deadline below. An apple stacks with your orchard. Look one stop ahead."
   },
   "ja": {
+    "plan": "区間を選んで積み降ろしを予約。出発は1区間ずつ。",
     "cabin0": "水タンク",
     "cabin1": "帆",
     "cabin2": "果樹園",
@@ -225,7 +228,7 @@ BooplandI18n.register("snail-hamlet", {
     "title": "カタツムリの町",
     "description": "果樹園を積む？タンクを降ろして急ぐ？町ごと出発しよう。",
     "quick": "各駅で1つ積み降ろし。水と橋の期限に注意。",
-    "how": "上は距離、下は累計期限。日速3、荷物ごとに−1、最低1。各駅で水2日、タンクと雨で各＋2。風なら帆で＋4。洞窟にはランプ。果樹園で区間ごとに実を1つ集めよう。",
+    "how": "上は距離、下は累計期限。日速3、荷物ごとに−1、最低1。各駅で水2日、タンクと雨で各＋2。風なら帆で＋4。洞窟にはランプ。果樹園で区間ごとに実を1つ集めよう。 各区間に1個ずつ積み降ろしを予約できる。印は累計日数か問題を示す。移動を戻すか終了すると予定は消える。",
     "main": "本編",
     "extra": "外伝",
     "review": "振り返る",
@@ -246,6 +249,7 @@ BooplandI18n.register("snail-hamlet", {
     "newRule": "各列で天気と距離が違う2本から選ぶ。下の期限は共通。リンゴは果樹園と重なる。次の列も見よう。"
   },
   "ko": {
+    "plan": "구간을 눌러 짐을 계획해요. 출발은 한 구간씩 해요.",
     "cabin0": "물탱크",
     "cabin1": "돛",
     "cabin2": "과수원",
@@ -307,7 +311,7 @@ BooplandI18n.register("snail-hamlet", {
     "title": "달팽이 마을",
     "description": "과수원을 싣거나 물탱크를 내려 다리까지 달려요.",
     "quick": "정거장마다 한 개를 바꿔요. 물과 마감일을 확인하세요.",
-    "how": "위는 거리, 아래는 누적 기한. 속도는 3에서 짐마다 1씩 감소하며 최소 1. 매 역 물은 이틀분, 물탱크와 비는 각각 이틀 추가. 바람에 돛 +4. 터널은 등 필수. 과수원으로 구간마다 열매 하나를 모아요.",
+    "how": "위는 거리, 아래는 누적 기한. 속도는 3에서 짐마다 1씩 감소하며 최소 1. 매 역 물은 이틀분, 물탱크와 비는 각각 이틀 추가. 바람에 돛 +4. 터널은 등 필수. 과수원으로 구간마다 열매 하나를 모아요. 각 정거장에 짐 하나씩 예약해요. 표시는 누적 일수 또는 문제예요. 이동을 되돌리거나 나가면 계획이 사라져요.",
     "main": "본편",
     "extra": "외전",
     "review": "다시 보기",
@@ -328,6 +332,7 @@ BooplandI18n.register("snail-hamlet", {
     "newRule": "열마다 날씨와 거리가 다른 두 길 중 하나를 골라요. 아래 기한은 같아요. 사과와 과수원은 중복돼요. 다음 역도 보세요."
   },
   "fr": {
+    "plan": "Touche une étape pour prévoir sa charge. Avance étape par étape.",
     "cabin0": "Citerne",
     "cabin1": "Voile",
     "cabin2": "Verger",
@@ -389,7 +394,7 @@ BooplandI18n.register("snail-hamlet", {
     "title": "La ville escargot",
     "description": "Emporte un verger ou allège ta ville pour passer le pont.",
     "quick": "Change un objet par étape. Prévois eau et temps.",
-    "how": "Distance en haut, échéance cumulée en bas. Vitesse 3 moins 1 par objet, minimum 1. Eau pour 2 jours par étape, pluie et citerne +2 chacune. Voile au vent +4. Lampe au tunnel. Le verger donne un fruit par étape. Fais la meilleure récolte.",
+    "how": "Distance en haut, échéance cumulée en bas. Vitesse 3 moins 1 par objet, minimum 1. Eau pour 2 jours par étape, pluie et citerne +2 chacune. Voile au vent +4. Lampe au tunnel. Le verger donne un fruit par étape. Fais la meilleure récolte. Prévois un changement par étape. Les repères indiquent les jours cumulés ou les problèmes. Annuler le trajet ou quitter efface le plan.",
     "main": "Base",
     "extra": "Bonus",
     "review": "Revoir",
@@ -410,6 +415,7 @@ BooplandI18n.register("snail-hamlet", {
     "newRule": "Deux routes par colonne avec météo et distance différentes. Même délai en bas. La pomme s’ajoute au verger. Regarde aussi la suite."
   },
   "de": {
+    "plan": "Tippe Etappen an, um zu planen. Los fährt nur eine Etappe.",
     "cabin0": "Tank",
     "cabin1": "Segel",
     "cabin2": "Obstgarten",
@@ -471,7 +477,7 @@ BooplandI18n.register("snail-hamlet", {
     "title": "Schneckenstadt",
     "description": "Lade Obst auf oder lass den Tank zurück, um die Brücke zu erreichen.",
     "quick": "Ändere pro Halt ein Teil. Achte auf Wasser und Frist.",
-    "how": "Oben Strecke, unten Gesamtfrist. Tempo 3 minus 1 je Teil, mindestens 1. Wasser für 2 Tage pro Halt, Tank und Regen je +2. Segel bei Wind +4. Tunnel braucht Licht. Obstgarten bringt eine Frucht pro Etappe. Sammle viele.",
+    "how": "Oben Strecke, unten Gesamtfrist. Tempo 3 minus 1 je Teil, mindestens 1. Wasser für 2 Tage pro Halt, Tank und Regen je +2. Segel bei Wind +4. Tunnel braucht Licht. Obstgarten bringt eine Frucht pro Etappe. Sammle viele. Plane einen Wechsel pro Halt. Markierungen zeigen die Gesamttage oder ein Problem. Rückgängig oder Verlassen löscht den Plan.",
     "main": "Basis",
     "extra": "Extra",
     "review": "Rückblick",
@@ -492,6 +498,7 @@ BooplandI18n.register("snail-hamlet", {
     "newRule": "Pro Spalte zwei Wege mit Wetter und Strecke. Die Frist unten gilt für beide. Apfel und Obstgarten zählen zusammen. Plane voraus."
   },
   "es": {
+    "plan": "Toca cada tramo para planear su carga. Avanza de uno en uno.",
     "cabin0": "Depósito",
     "cabin1": "Vela",
     "cabin2": "Huerto",
@@ -553,7 +560,7 @@ BooplandI18n.register("snail-hamlet", {
     "title": "Ciudad caracol",
     "description": "Carga el huerto o quita el tanque para llegar al puente.",
     "quick": "Cambia un objeto por parada. Vigila el agua y el plazo.",
-    "how": "Arriba distancia, abajo plazo total. Velocidad 3 menos 1 por objeto, mínimo 1. Agua para 2 días por parada, lluvia y tanque +2 cada uno. Vela con viento +4. Túnel con luz. El huerto da una fruta por tramo. Cosecha lo máximo.",
+    "how": "Arriba distancia, abajo plazo total. Velocidad 3 menos 1 por objeto, mínimo 1. Agua para 2 días por parada, lluvia y tanque +2 cada uno. Vela con viento +4. Túnel con luz. El huerto da una fruta por tramo. Cosecha lo máximo. Planea un cambio por parada. Las marcas indican días acumulados o problemas. Deshacer el viaje o salir borra el plan.",
     "main": "Base",
     "extra": "Extra",
     "review": "Repasar",
@@ -574,6 +581,7 @@ BooplandI18n.register("snail-hamlet", {
     "newRule": "Dos rutas por columna con clima y distancia propios. Comparten el plazo inferior. La manzana se suma al huerto. Mira la siguiente parada."
   },
   "pt-BR": {
+    "plan": "Toque nos trechos para planejar a carga. Avance um por vez.",
     "cabin0": "Tanque",
     "cabin1": "Vela",
     "cabin2": "Pomar",
@@ -635,7 +643,7 @@ BooplandI18n.register("snail-hamlet", {
     "title": "Vila caracol",
     "description": "Leve a horta ou tire o tanque para alcançar a ponte.",
     "quick": "Mude um item por parada. Confira água e prazo.",
-    "how": "Distância acima, prazo total abaixo. Velocidade 3 menos 1 por item, mínimo 1. Água para 2 dias por parada, chuva e tanque +2 cada. Vela com vento +4. Luz no túnel. Horta dá uma fruta por trecho. Colha o máximo.",
+    "how": "Distância acima, prazo total abaixo. Velocidade 3 menos 1 por item, mínimo 1. Água para 2 dias por parada, chuva e tanque +2 cada. Vela com vento +4. Luz no túnel. Horta dá uma fruta por trecho. Colha o máximo. Planeje uma mudança por parada. As marcas mostram dias acumulados ou problemas. Desfazer o trajeto ou sair apaga o plano.",
     "main": "Base",
     "extra": "Extra",
     "review": "Rever",
@@ -656,6 +664,7 @@ BooplandI18n.register("snail-hamlet", {
     "newRule": "Duas rotas por coluna com clima e distância diferentes. Mesmo prazo abaixo. A maçã soma com o pomar. Pense na parada seguinte."
   },
   "vi": {
+    "plan": "Chạm chặng để xếp đồ trước. Mỗi lần chỉ đi một chặng.",
     "cabin0": "Bồn nước",
     "cabin1": "Buồm",
     "cabin2": "Vườn cây",
@@ -717,7 +726,7 @@ BooplandI18n.register("snail-hamlet", {
     "title": "Thành phố trên ốc sên",
     "description": "Trồng vườn trên vỏ ốc hay gỡ bồn nước để kịp qua cầu treo? Cùng thành phố nhỏ lên đường!",
     "quick": "Mỗi trạm được thêm hoặc gỡ một món. Mang đủ nước và qua cầu đúng giờ.",
-    "how": "Trên mỗi chặng là quãng đường, dưới là hạn đến tính từ ngày khởi hành. Mỗi ngày đi 3 ô, mỗi món đồ trừ 1, tối thiểu 1 ô. Mỗi trạm cấp nước cho 2 ngày, bồn nước và mưa mỗi thứ thêm 2 ngày. Có gió, buồm thêm 4 ô. Qua hầm phải có đèn. Vườn cho thêm 1 quả mỗi chặng. Đến đúng hạn và thu thật nhiều quả.",
+    "how": "Trên mỗi chặng là quãng đường, dưới là hạn đến tính từ ngày khởi hành. Mỗi ngày đi 3 ô, mỗi món đồ trừ 1, tối thiểu 1 ô. Mỗi trạm cấp nước cho 2 ngày, bồn nước và mưa mỗi thứ thêm 2 ngày. Có gió, buồm thêm 4 ô. Qua hầm phải có đèn. Vườn cho thêm 1 quả mỗi chặng. Đến đúng hạn và thu thật nhiều quả. Lên kế hoạch đổi một món mỗi chặng. Nhãn báo số ngày cộng dồn hoặc lỗi. Lùi chặng hoặc thoát sẽ xóa kế hoạch.",
     "main": "Màn chính",
     "extra": "Chơi thêm",
     "review": "Xem lại ván",
@@ -738,6 +747,7 @@ BooplandI18n.register("snail-hamlet", {
     "newRule": "Chọn một đường ở mỗi cột. Hai đường có thể khác thời tiết và quãng đường nhưng chung hạn đóng cầu ghi bên dưới. Táo được cộng thêm vào phần của vườn. Xem trạm tiếp theo trước khi quyết định đi đường vòng."
   },
   "tr": {
+    "plan": "Yükü planlamak için bir etaba dokun. Her seferinde bir etap ilerle.",
     "cabin0": "Su deposu",
     "cabin1": "Yelken",
     "cabin2": "Meyve bahçesi",
@@ -799,7 +809,7 @@ BooplandI18n.register("snail-hamlet", {
     "title": "Salyangoz şehri",
     "description": "Kabuğa bir meyve bahçesi mi kursan, köprüye yetişmek için su deposunu mu indirsen? Küçük şehrinle yola çık.",
     "quick": "Her durakta bir eşya yükle ya da indir. Suyun yetsin, köprüye geç kalma.",
-    "how": "Üstte yol uzunluğu, alttaki kum saatinde başlangıçtan beri geçebilecek toplam gün sayısı var. Günde 3 kare gidersin. Her eşya hızı 1 düşürür, hız 1’in altına inmez. Her durakta 2 günlük su alırsın. Depo ve yağmur ikişer gün ekler. Rüzgârda yelken 4 kare kazandırır. Tünel için lamba gerekir. Bahçe her etapta 1 meyve verir. Zamanında varıp bol meyve topla.",
+    "how": "Üstte yol uzunluğu, alttaki kum saatinde başlangıçtan beri geçebilecek toplam gün sayısı var. Günde 3 kare gidersin. Her eşya hızı 1 düşürür, hız 1’in altına inmez. Her durakta 2 günlük su alırsın. Depo ve yağmur ikişer gün ekler. Rüzgârda yelken 4 kare kazandırır. Tünel için lamba gerekir. Bahçe her etapta 1 meyve verir. Zamanında varıp bol meyve topla. Durak başına bir değişiklik planla. İşaretler toplam günü veya sorunu gösterir. Yolculuğu geri almak veya çıkmak planı siler.",
     "main": "Ana oyun",
     "extra": "Ek oyunlar",
     "review": "Tekrar izle",
@@ -820,6 +830,7 @@ BooplandI18n.register("snail-hamlet", {
     "newRule": "Her sütunda bir yol seç. Hava ve mesafe değişse de alttaki kapanış günü iki yol için aynıdır. Elma, bahçeden aldığın meyveye eklenir. Uzun yolu seçmeden önce sonraki durağa bak."
   },
   "id": {
+    "plan": "Ketuk rute untuk mengatur muatan. Maju satu tahap tiap kali.",
     "cabin0": "Tangki air",
     "cabin1": "Layar",
     "cabin2": "Kebun",
@@ -881,7 +892,7 @@ BooplandI18n.register("snail-hamlet", {
     "title": "Kota di Atas Siput",
     "description": "Pasang kebun di cangkang atau turunkan tangki air agar sempat menyeberang? Bawa kota kecilmu berkelana.",
     "quick": "Tiap perhentian boleh pasang atau lepas satu benda. Bawa cukup air dan capai jembatan tepat waktu.",
-    "how": "Jarak tertera di atas tiap ruas. Jam pasir di bawah menunjukkan batas hari sejak berangkat. Laju awal 3 petak per hari, berkurang 1 tiap benda, minimal 1. Di tiap perhentian ada air untuk 2 hari. Tangki dan hujan masing-masing menambah 2 hari. Saat berangin, layar menambah 4 petak. Terowongan butuh lampu. Kebun memberi 1 buah tiap ruas. Tiba tepat waktu dan kumpulkan buah sebanyak mungkin.",
+    "how": "Jarak tertera di atas tiap ruas. Jam pasir di bawah menunjukkan batas hari sejak berangkat. Laju awal 3 petak per hari, berkurang 1 tiap benda, minimal 1. Di tiap perhentian ada air untuk 2 hari. Tangki dan hujan masing-masing menambah 2 hari. Saat berangin, layar menambah 4 petak. Terowongan butuh lampu. Kebun memberi 1 buah tiap ruas. Tiba tepat waktu dan kumpulkan buah sebanyak mungkin. Rencanakan satu perubahan per perhentian. Tanda menunjukkan total hari atau kendala. Membatalkan perjalanan atau keluar menghapus rencana.",
     "main": "Utama",
     "extra": "Ekstra",
     "review": "Putar ulang",
@@ -902,6 +913,7 @@ BooplandI18n.register("snail-hamlet", {
     "newRule": "Pilih satu jalur per kolom. Cuaca dan jarak bisa berbeda, tetapi batas waktu jembatan di bawah sama. Apel dihitung sebagai tambahan hasil kebun. Lihat perhentian berikutnya sebelum memutar."
   },
   "zh-TW": {
+    "plan": "點任意路段預排裝卸，出發只走當前一段。",
     "cabin0": "水箱",
     "cabin1": "帆",
     "cabin2": "果園",
@@ -963,7 +975,7 @@ BooplandI18n.register("snail-hamlet", {
     "title": "蝸牛背上的城",
     "description": "在殼上添一間果園，還是卸下水箱趕過吊橋？帶著小城去旅行。",
     "quick": "每站可裝卸一件。水要夠用，過橋別遲到。",
-    "how": "每段上方是路程，下方沙漏是累計到達期限。日行 3 格，每件減 1，最少 1。每站補兩天水，水箱和下雨各多兩天。有風時帆加 4 格，隧道必須帶燈。果園每段多收一果，準時抵達並儘量多收。",
+    "how": "每段上方是路程，下方沙漏是累計到達期限。日行 3 格，每件減 1，最少 1。每站補兩天水，水箱和下雨各多兩天。有風時帆加 4 格，隧道必須帶燈。果園每段多收一果，準時抵達並儘量多收。 可預排後面各站，每站只換一件。標記顯示累計天數或故障。未走的計畫只保留到撤銷或離開。",
     "main": "主線",
     "extra": "番外",
     "review": "本局覆盤",
@@ -984,6 +996,7 @@ BooplandI18n.register("snail-hamlet", {
     "newRule": "每列任選一條路。天氣和里程會變，兩條路共用下方的關橋期限。蘋果可與果園疊加。先看下一站，再決定要不要繞遠。"
   },
   "ru": {
+    "plan": "Выберите этап для планирования груза. За ход один этап.",
     "cabin0": "Бак",
     "cabin1": "Парус",
     "cabin2": "Сад",
@@ -1045,7 +1058,7 @@ BooplandI18n.register("snail-hamlet", {
     "title": "Город на улитке",
     "description": "Разбить сад на раковине или снять бак с водой, чтобы успеть к мосту? Отправляйся в путь вместе с городком.",
     "quick": "На остановке можно взять или снять один предмет. Запасись водой и успей к мосту.",
-    "how": "Сверху указана длина участка, под ним — крайний день прибытия с начала пути. Скорость 3 клетки в день, каждый предмет отнимает 1, минимум — 1. На каждой остановке дают воду на 2 дня. Бак и дождь добавляют ещё по 2 дня. При ветре парус даёт +4 к скорости. В тоннеле нужен фонарь. Сад приносит по плоду за участок. Успей в срок и собери побольше плодов.",
+    "how": "Сверху указана длина участка, под ним — крайний день прибытия с начала пути. Скорость 3 клетки в день, каждый предмет отнимает 1, минимум — 1. На каждой остановке дают воду на 2 дня. Бак и дождь добавляют ещё по 2 дня. При ветре парус даёт +4 к скорости. В тоннеле нужен фонарь. Сад приносит по плоду за участок. Успей в срок и собери побольше плодов. Запланируйте одну смену груза на этап. Метки показывают число дней или проблему. Отмена хода или выход стирает план.",
     "main": "Основные",
     "extra": "Бонус",
     "review": "Повтор партии",
@@ -1066,6 +1079,7 @@ BooplandI18n.register("snail-hamlet", {
     "newRule": "Выбери один путь в каждом столбце. Погода и расстояние могут отличаться, но срок закрытия моста внизу общий. Яблоко прибавляется к урожаю сада. Прежде чем делать крюк, посмотри на следующую остановку."
   },
   "it": {
+    "plan": "Tocca le tappe per pianificare il carico. Parti per una tappa alla volta.",
     "cabin0": "Serbatoio",
     "cabin1": "Vela",
     "cabin2": "Frutteto",
@@ -1127,7 +1141,7 @@ BooplandI18n.register("snail-hamlet", {
     "title": "Città sulla lumaca",
     "description": "Un frutteto sul guscio o via il serbatoio per arrivare in tempo al ponte? Parti con la tua città in miniatura.",
     "quick": "A ogni sosta puoi montare o togliere un elemento. Porta acqua a sufficienza e arriva al ponte in tempo.",
-    "how": "In alto vedi la distanza, sotto la clessidra indica il giorno limite dall’inizio del viaggio. Avanzi di 3 caselle al giorno, una in meno per ogni elemento, con un minimo di 1. Ogni sosta dà acqua per 2 giorni. Serbatoio e pioggia ne aggiungono 2 ciascuno. Col vento la vela aggiunge 4 caselle. In galleria serve la lanterna. Il frutteto dà un frutto a tratta. Arriva in tempo e raccogli più frutti che puoi.",
+    "how": "In alto vedi la distanza, sotto la clessidra indica il giorno limite dall’inizio del viaggio. Avanzi di 3 caselle al giorno, una in meno per ogni elemento, con un minimo di 1. Ogni sosta dà acqua per 2 giorni. Serbatoio e pioggia ne aggiungono 2 ciascuno. Col vento la vela aggiunge 4 caselle. In galleria serve la lanterna. Il frutteto dà un frutto a tratta. Arriva in tempo e raccogli più frutti che puoi. Pianifica un cambio a tappa. I segni indicano i giorni totali o un problema. Annullare il viaggio o uscire cancella il piano.",
     "main": "Principali",
     "extra": "Extra",
     "review": "Rivedi partita",

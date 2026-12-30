@@ -56,8 +56,15 @@ const TableTrick = (() => {
     const [u,v]=local(s,x,y);
     return !s.clear && signedDistance(u,v-23,283,254,50)<12;
   }
-  function start(s,x,y) {
-    s.gx=x-s.x; s.gy=y-s.y; s.hand=true; s.hx=x; s.hy=y;
+  function start(s,x,y,partner) {
+    // Equal parallel pulls act at their midpoint. Only the grip spacing
+    // across the pull keeps the linen taut. Pulling along it still gathers.
+    const paired=partner&&grab(s,partner.x,partner.y)&&len(partner.x-x,partner.y-y)>32;
+    s.pairX=paired?partner.x-x:0;
+    s.pairY=paired?partner.y-y:0;
+    s.span=0;
+    s.gx=x+s.pairX/2-s.x; s.gy=y+s.pairY/2-s.y;
+    s.hand=true; s.hx=x; s.hy=y;
     s.path=0; s.lever=0; s.shake=0; s.peak=0; s.rest=0;
     s.pulls++;
   }
@@ -132,6 +139,7 @@ const TableTrick = (() => {
         s.shake=clamp(s.shake*.83+j/5100);
         const cross=(s.gx*dy-s.gy*dx)/((dist||1)*270);
         s.lever+= (clamp(cross,-1,1)-s.lever)*.38;
+        if(dist)s.span=clamp(Math.abs(s.pairX*dy-s.pairY*dx)/(dist*380));
         s.w=s.lever*len(vx,vy)*.00215;
         s.hx+=dx/gain; s.hy+=dy/gain;
         s.vx=vx; s.vy=vy; s.path+=dist;
@@ -145,7 +153,7 @@ const TableTrick = (() => {
       const speed=len(s.vx,s.vy);
       const angle=Math.atan2(s.vy,s.vx)-s.a;
       const sin=Math.sin(angle),cos=Math.cos(angle);
-      const fold=.155*clamp(speed/2250)*clamp(s.path/135);
+      const fold=.155*clamp(speed/2250)*clamp(s.path/135)*(1-.8*(s.span||0));
       s.sx+=(1-fold*sin*sin-s.sx)*.19;
       s.sy+=(1-fold*cos*cos-s.sy)*.19;
       s.shear+=(fold*sin*cos-s.shear)*.19;

@@ -142,6 +142,8 @@ const Ink = (() => {
     pin:needle(),maul:hammer(),mend:shield(),block:shield()+g(star(),'translate(26 0) scale(.61)'),
     hit:mark('@red')+g(needle(),'translate(1 15) scale(.77)'),
     gain:shield()+p('M38 36H46V28H53V36H61V43H53V52H46V43H38Z',milk,ink,2.4),
+    bare:shield()+l('M33 9L26 28H38L29 48',ink,5)+l('M33 9L26 28H38L29 48',milk,2),
+    deflect:g(glove(),'translate(-4 1) scale(.86)')+l('M50 10Q71 42 26 52L37 39M26 52L42 59',ink,4),
     any:mark('@red'),focus:star()+star(51,48,10)+star(11,13,8),
     twins:g(shield(),'translate(16 1) scale(.8)')+g(shield(),'translate(0 12) scale(.8)'),
     first:p('M13 55L15 7L51 15L45 26L54 36L15 30Z','@red',ink,2.7)+star(31,21,9)+l('M13 4V57',ink,4),

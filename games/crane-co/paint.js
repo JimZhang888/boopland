@@ -509,6 +509,18 @@ const CranePaint = (() => {
           }
         }
       }
+      const plan=m.swingPlan();
+      if(plan?.near&&(!m.guide().ok||m.speed>.32)){
+        const h=m.surface(m.currentPad)+.055;
+        const end=this.project(plan.end.x,h,plan.end.z),goal=this.project(plan.receiver.x,h,plan.receiver.z);
+        const tint=plan.ok?'#196748':'#8d442e';
+        g.setLineDash([.09,.08]);
+        this.line([this.project(m.hook.x,m.bottom,m.hook.z),end],tint,.039);
+        g.setLineDash([]);
+        this.dot(goal,.092,white,ink,.028);
+        this.dot(end,.204,white,tint,.048);
+        this.dot(end,.093,tint,null);
+      }
       if(m.burst&&!reduced){
         const b=m.burst,t=(m.clock-b.at)/.72;
         const p=this.project(b.x,b.y,b.z);

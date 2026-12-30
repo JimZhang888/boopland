@@ -1,4 +1,4 @@
-/* Every input changes exactly one of the two grids. The graph includes the final
+/* On ice floors a push moves both grids. The graph includes the final
    step through a door and treats an entire slide as one push. */
 (() => {
   'use strict';
@@ -14,7 +14,7 @@
   }
   // An exit is an edge of the room. The house must stand on the near
   // side of the flag, facing it with that same edge.
-  function level([room, exits, map], picnic=false) {
+  function level([room, exits, map], picnic=false, skid=false) {
     const inside = grid(room), outside = grid(picnic ? map : map.replace('C','.'));
     const a = inside.cells, z = outside.cells, flag = z.indexOf('F');
     const doors = exits.split(' ').map(x => {
@@ -57,10 +57,19 @@
         }
         h=u;
       } while(z[h]==='~');
+      if(skid){
+        // The house gains momentum. Furniture, like a wall, can stop the mouse.
+        const back=(d+2)%4;
+        for(;;){
+          const v=inside.near[m][back];
+          if(v<0||a[v]==='#'||v===b) break;
+          m=v;
+        }
+      }
       for(const item of items) if(item.p===h) k|=item.bit;
       return {m,h,b,k};
     }
-    return {inside,outside,doors,flag,start,items,latch,plate,aligned,missing,ready,move,picnic};
+    return {inside,outside,doors,flag,start,items,latch,plate,aligned,missing,ready,move,picnic,skid};
   }
   function analyze(L) {
     // Build reverse edges once so hints remain exact after detours, changes

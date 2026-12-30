@@ -274,6 +274,14 @@
           mark(Math.max(14,Math.min(width-14,xe+(badge?29:0))),Math.max(14,Math.min(height-14,ye+(badge?27:0))),p.result);
         }
       });
+      if(run.stamp){
+        const {cell,who,tick}=run.stamp,[x,y]=point(cell);
+        const on=run.hit&&(!playing||now>=tick);
+        frame(c,x-46,y-46,92,92,16,null,colors[who],4,on?[]:[10,5]);
+        disc(c,x-27,y-25,22,on?colors[who]:'#ffefb5','#fff9e2',3);
+        label(c,x-27,y-25,tick,on?'#fff':colors[who],27);
+        if(on)line(c,[[x+15,y-27],[x+22,y-20],[x+37,y-37]],colors[who],6);
+      }
       if(hint){
         const [x,y]=point(hint[0]),[u,v]=point(hint[1]);
         frame(c,x-45,y-46,90,90,14,null,'#d6902d',4);

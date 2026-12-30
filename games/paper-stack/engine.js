@@ -92,12 +92,21 @@
   function canUse(game,tool){
     const a=game.active;
     if(!a||!game.tape||game.over)return false;
+    if(tool==='pivot')return !a.pivoted;
     return tool==='slow'?!a.slow:tool==='patch'&&(a.w<SIZE||a.d<SIZE);
   }
   function use(game,tool){
     if(!canUse(game,tool))return false;
     const a=game.active;
-    if(tool==='slow')a.slow=true;
+    if(tool==='pivot'){
+      // Reflect the phase so the marker keeps its on-screen direction and beat.
+      const top=game.blocks.at(-1), axis=a.axis==='x'?'z':'x';
+      const offset=(a[a.axis]-a.origin)/a.range;
+      a[a.axis]=a.origin;
+      Object.assign(a,track(game,axis==='x'?a.w:a.d),{axis,origin:top[axis],pivoted:true});
+      a[axis]=a.origin-offset*a.range;
+      game.phase=(game.phase+2)%4;
+    }else if(tool==='slow')a.slow=true;
     else {
       const top=game.blocks.at(-1);
       const old=aim(game);

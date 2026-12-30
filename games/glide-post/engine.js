@@ -15,6 +15,13 @@
     for(const cell of board.rays[end][dir]){if(positions.includes(cell))break;end=cell;}
     return end;
   }
+  // Only a full slide into another courier passes the satchel. Stopping
+  // alongside a courier in a parallel lane does not trigger a hand-off.
+  function recipient(board,positions,who,dir,end) {
+    if(end===positions[who])return who;
+    const next=board.rays[end][dir][0],partner=positions.indexOf(next);
+    return partner<0?who:partner;
+  }
   function move(level,positions,who,dir) {
     const p=positions.slice();p[who]=slide(prepare(level),p,who,dir);return p;
   }
@@ -27,21 +34,24 @@
   function decode(key,base,count){const p=[];for(let i=0;i<count;i++){p.push(key%base);key=Math.floor(key/base);}return p;}
   // The complete finite state space is bounded by 49^3. BFS gives an exact par,
   // and also finds a fresh shortest route from a player's current arrangement.
-  function search(level,start=level.start,target=level.goals,stamped=false) {
+  function search(level,start=level.start,target=level.goals,stamped=false,carrier=0) {
     const b=prepare(level),count=start.length,plane=b.base**count;
     // The second copy of the board is reached only by stopping A on the postmark.
-    const stamp=Number.isInteger(level.stamp)&&!stamped, size=plane*(stamp?2:1);
+    const stamp=Number.isInteger(level.stamp)&&!stamped, size=plane*(level.relay?count:stamp?2:1);
     const parent=new Int32Array(size);parent.fill(-1);
     const action=new Uint8Array(size),depth=new Int16Array(size),queue=new Int32Array(size);
-    const first=encode(start,b.base),last=target?encode(target,b.base)+(stamp?plane:0):-1;
+    const first=encode(start,b.base)+(level.relay?carrier*plane:0);
+    let last=target?encode(target,b.base)+(stamp?plane:0):-1;
     let head=0,tail=1;queue[0]=first;parent[first]=first;
     while(head<tail){
-      const key=queue[head++];if(key===last)break;
+      const key=queue[head++];
+      if((level.relay?key%plane:key)===last){last=key;break;}
       const p=decode(key%plane,b.base,count);
       for(let who=0,m=1;who<count;who++,m*=b.base)for(let dir=0;dir<4;dir++){
+        if(level.relay&&Math.floor(key/plane)!==who)continue;
         const end=slide(b,p,who,dir);if(end===p[who])continue;
         const collect=stamp&&key<plane&&who===0&&end===level.stamp;
-        const next=key+(end-p[who])*m+(collect?plane:0);if(parent[next]!==-1)continue;
+        const next=key+(end-p[who])*m+(level.relay?(recipient(b,p,who,dir,end)-who)*plane:collect?plane:0);if(parent[next]!==-1)continue;
         parent[next]=key;action[next]=who*4+dir;depth[next]=depth[key]+1;queue[tail++]=next;
       }
     }
@@ -77,10 +87,21 @@
       state.stampBefore && (!Number.isInteger(level.stamp)||state.moves<=state.history.length)))return false;
     if(!state.history.every(p=>valid(level,p)))return false;
     const trail=[...state.history,state.positions];
+    const board=prepare(level);
+    let carrier=0;
+    if(level.relay&&state.moves>state.history.length){
+      carrier=state.carrierBefore;
+      if(!Number.isInteger(carrier)||carrier<0||carrier>=state.positions.length)return false;
+    }
     for(let i=1;i<trail.length;i++){
       const a=trail[i-1],b=trail[i],changes=a.map((v,j)=>v===b[j]?-1:j).filter(j=>j!==-1);
-      if(changes.length!==1||!DIRS.some((_,d)=>equal(move(level,a,changes[0],d),b)))return false;
+      const who=changes[0];
+      if(changes.length!==1||level.relay&&who!==carrier)return false;
+      const dir=DIRS.findIndex((_,d)=>slide(board,a,who,d)===b[who]);
+      if(dir<0)return false;
+      if(level.relay)carrier=recipient(board,a,who,dir,b[who]);
     }
+    if(level.relay&&state.selected!==carrier)return false;
     if(state.moves===0&&!equal(state.positions,level.start))return false;
     if(state.history.length===state.moves&&state.moves>0&&!equal(state.history[0],level.start))return false;
     return true;
@@ -89,6 +110,6 @@
     return !Number.isInteger(level.stamp) || state.stampBefore === true ||
       state.positions[0]===level.stamp || state.history.some(p=>p[0]===level.stamp);
   }
-  const api={stamped,DIRS,prepare,slide,move,valid,equal,solved,search,generate,stars,fresh,validateState,encode,decode};
+  const api={recipient,stamped,DIRS,prepare,slide,move,valid,equal,solved,search,generate,stars,fresh,validateState,encode,decode};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.GlidePost=api;
 })(typeof window==='object'?window:globalThis);

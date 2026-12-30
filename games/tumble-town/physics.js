@@ -10,7 +10,7 @@ const ToyPhysics = (() => {
   const snap = n => Math.round(n * 1e6) / 1e6;
   const dt = 1 / 120;
 
-  function turn(level, state, chosen, record = false) {
+  function turn(level, state, chosen, record = false, cut = null) {
     const world = World(Vec2(0,-20));
     const body = (x,y,a=0,dynamic=false) => world.createBody({
       position: Vec2(x,y), angle:a, type:dynamic?"dynamic":"static",
@@ -50,6 +50,17 @@ const ToyPhysics = (() => {
     }
     let still=0, i=0;
     for(;i<1440;i++){
+      // An experimental cut happens immediately after the selected
+      // recorded frame. Reuse the running world to retain momentum,
+      // contacts, and the angular velocity of falling pieces.
+      if(cut && i===cut.frame*2+1){
+        const index=pieces.findIndex(({p})=>p.id===cut.id && p.kind==="tile");
+        if(index>=0){
+          world.destroyBody(pieces[index].b);
+          pieces.splice(index,1);
+          still=0;
+        }
+      }
       world.step(dt,12,6);
       let moving=false;
       for(let j=pieces.length-1;j>=0;j--){

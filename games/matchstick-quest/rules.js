@@ -36,7 +36,8 @@
     double: Math.floor(n / 10) === 1,
     armor: Math.floor(n / 10) === 2 ? 2 : 0,
     lock: n >= 30 && n < 60 ? Math.floor(n / 10) - 3 : -1,
-    exact: n >= 60,
+    exact: n >= 60 && n < 70,
+    mirror: n >= 70 && n < 80,
   });
   function begin(row) {
     // A relay has two attack strips. The second has no starting equipment.
@@ -59,6 +60,9 @@
     const strike = hp ? Math.max(0, sword - rule.armor) : 0,
       foe = Math.max(0, s.foe - strike);
     let result = { ...s, turn: s.turn + 1, last: atk, hp, shield, sword, foe, end: 0 };
+    // Mirror turns in custom encounters swap equipment only after
+    // damage is resolved. The new sword is the unused part of the shield.
+    if (rule.mirror && hp && foe) [result.shield, result.sword] = [sword, shield];
     if (!hp) result.error = 'hit';
     else if (rule.exact && strike > s.foe) result.error = 'over';
     else if (!foe && s.phase === 0) {

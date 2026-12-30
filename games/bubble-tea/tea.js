@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const localProgress = window.BooplandProgress({collection:{field:'recipes', limit:256, id:n=>n, valid:n=>valid(n)}});
+  const localProgress = window.BooplandProgress({levels:['duos'],collection:{field:'recipes', limit:256, id:n=>n, valid:n=>valid(n)}});
   const $=id=>document.getElementById(id);
   const cup=$('cup'), ctx=cup.getContext('2d'), stage=$('stage'), tray=$('tray');
   const book=$('gallery'), steps=[...$('steps').children];
@@ -28,46 +28,54 @@
   const encode=r=>r[0]+4*r[1]+16*r[2]+64*r[3];
   const names=r=>r.map((n,i)=>t(palettes[i][n]));
   const count=26, pageSize=6;
-  let recipes=[], page=0, s, drag, scale, raf=0, last=0, quiet=0;
+  let recipes=[],duos={}, page=0, s, drag, scale, raf=0, last=0, quiet=0;
   const grain=BobaArt.texture();
   document.documentElement.style.setProperty('--grain','url("'+grain.toDataURL()+'")');
-  function create(id) {
-    return {r:decode(id),phase:0,t:0,drop:0,dropping:false,spawned:0,seal:0,pour:0,mixed:0,drank:0,
+  const pairing=(base,other)=>Number.isInteger(other)&&other>=0&&other<4&&other!==base?other:-1;
+  const sipAt=n=>.035+n/(count-1)*.805;
+  function create(id,other=-1) {
+    const r=decode(id);
+    return {r,second:pairing(r[1],other),tip:18,aim:18,sips:[],phase:0,t:0,drop:0,dropping:false,spawned:0,seal:0,pour:0,mixed:0,drank:0,
       balls:[],sparkles:[],wave:0,vWave:0,angle:0,vAngle:0,shift:0,vShift:0,bounce:0,vBounce:0,
       pressing:false,pop:0,boost:0,rest:0,reach:0};
   }
-  function ball(i,atRest=false) {
+  function ball(i,state,atRest=false) {
     const row=i<8?0:i<15?1:i<23?2:3;
     const col=i-[0,8,15,23][row];
     const x=(col-[3.5,3,3.5,1][row])*22;
-    return {x:atRest?x:-27+Math.sin(i*11)*42, y:atRest?445-row*19.6-x*x*.0021:58-6*(i%4),
-      vx:atRest?0:36+Math.cos(i*2.9)*154,vy:atRest?0:180+45*(i%3),
+    const side=state.second>=0?(i%2?1:-1):0;
+    const kind=side>0?state.second:state.r[1];
+    return {kind,rank:-1,x:atRest?x:side?side*31+Math.sin(i*11)*26:-27+Math.sin(i*11)*42, y:atRest?445-row*19.6-x*x*.0021:58-6*(i%4),
+      vx:atRest?0:side?side*55+Math.cos(i*2.9)*80:36+Math.cos(i*2.9)*154,vy:atRest?0:180+45*(i%3),
       size:1+.064*Math.sin(i*71),spin:Math.sin(i*4)*.42};
   }
   function fillBalls(state) {
-    state.balls=Array.from({length:count},(_,i)=>ball(i,true));
+    state.balls=Array.from({length:count},(_,i)=>ball(i,state,true));
     state.spawned=count; state.drop=1;
   }
   function makeRecipe(id) {
-    const m=create(id);fillBalls(m);
+    const m=create(id,duos[id]);fillBalls(m);
     m.phase=4;m.pour=m.mixed=m.seal=1;return m;
   }
   function save() {
     try {
       const draft={id:encode(s.r),phase:s.dropping?1:s.phase,pour:s.pour,mixed:s.mixed,drank:s.drank};
-      (feed?.storage??localProgress).setItem(key,JSON.stringify({recipes,draft}));
+      if(s.second>=0)draft.second=s.second;
+      if(s.phase>=4){draft.tip=s.aim;draft.sips=s.sips}
+      (feed?.storage??localProgress).setItem(key,JSON.stringify({recipes,duos,draft}));
     } catch { /* Session play remains available. */ }
   }
   function restore() {
     let saved;
     try {saved=JSON.parse((feed?.storage??localProgress).getItem(key))}catch{}
     if(Array.isArray(saved?.recipes))recipes=Array.from(new Set(saved.recipes.filter(valid))).slice(0,256);
+    for(const id of recipes)duos[id]=pairing(decode(id)[1],saved.duos?.[id]);
     const d=saved?.draft;
     if(!d||!valid(d.id)||!Number.isInteger(d.phase)||d.phase<0||d.phase>5) {
       // Interleave flavors so the feed's first half also includes all four sticker designs.
       return create(((feed?.pick(256)??0)*149)%256);
     }
-    const m=create(d.id);
+    const m=create(d.id,d.second);
     m.phase=d.phase;
     const value=x=>Number.isFinite(x)?clamp(x):0;
     if(m.phase>0)fillBalls(m);
@@ -75,11 +83,19 @@
     if(m.phase>=2)m.mixed=m.phase>2?1:value(d.mixed);
     if(m.phase>=4)m.seal=1;
     if(m.phase===4)m.drank=value(d.drank);
-    if(m.phase===5){m.drank=1;m.balls=[]}
+    if(m.phase===5)m.drank=1;
+    if(m.phase>=4){
+      if(Number.isFinite(d.tip))m.aim=m.tip=clamp(d.tip,-72,72);
+      for(const id of Array.isArray(d.sips)?d.sips.slice(0,count):[]){
+        if(!Number.isInteger(id)||!m.balls[id]||m.balls[id].rank>=0||m.drank<=sipAt(m.sips.length))break;
+        m.balls[id].rank=m.sips.length;m.sips.push(id);
+      }
+    }
+    if(m.phase===5)m.balls=[];
     return m;
   }
-  function reset(id) {
-    stop();s=create(id);s.pop=1;sync();save();wake();
+  function reset(id,second=s.second) {
+    stop();s=create(id,second);s.pop=1;sync();save();wake();
   }
   function burst(x,y,n,kind) {
     if(reduced.matches)return;
@@ -96,6 +112,50 @@
       node.classList.toggle('now',s.phase===i);
     });
   }
+  function markTopping(button,n){
+    const active=s.r[1]===n||s.second===n;
+    button.setAttribute('aria-pressed',active);
+    button.classList.toggle('half',active&&s.second>=0);
+    button.setAttribute('aria-label',t(palettes[1][n])+(active&&s.second>=0?' · ½':''));
+  }
+  function topping(button,n,group){
+    let pressed=null,skipClick=false;
+    const combine=()=>{
+      if(s.dropping||drag||book.open||s.phase!==0)return;
+      s.second=pairing(s.r[1],n);
+      for(const el of group.children)markTopping(el,+el.dataset.id);
+      s.pop=.8;save();wake();
+    };
+    button.oncontextmenu=e=>e.preventDefault();
+    button.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      skipClick=false;
+      pressed={id:e.pointerId,t:e.timeStamp,x:e.clientX,y:e.clientY};
+    };
+    button.onpointercancel=button.onpointerleave=()=>{pressed=null};
+    button.onpointerup=e=>{
+      if(pressed?.id===e.pointerId){
+        if(Math.hypot(e.clientX-pressed.x,e.clientY-pressed.y)>16)skipClick=true;
+        else if(e.timeStamp-pressed.t>=300){skipClick=true;combine()}
+      }
+      pressed=null;
+    };
+    button.onkeydown=e=>{
+      if(e.shiftKey&&(e.key==='Enter'||e.key===' ')){
+        e.preventDefault();
+        if(!e.repeat)combine();
+      }
+    };
+    button.onclick=e=>{
+      if(skipClick&&e.detail){skipClick=false;return}
+      if(e.shiftKey){combine();return}
+      if(s.dropping||drag)return;
+      s.r[1]=n;s.second=-1;
+      for(const el of group.children)markTopping(el,+el.dataset.id);
+      s.pop=1;s.vWave+=42;save();wake();
+    };
+    markTopping(button,n);
+  }
   function line(rows,displayOnly=false) {
     const group=document.createElement('div');
     group.className='line';
@@ -108,14 +168,22 @@
       const b=document.createElement('button'), pic=document.createElement('canvas'), label=document.createElement('span');
       b.className='pick';
       pic.width=pic.height=112;
-      BobaArt.trayIcon(pic,row,n);pic.setAttribute('aria-hidden','true');
+      BobaArt.trayIcon(pic,row,n,displayOnly?s.second:-1);pic.setAttribute('aria-hidden','true');
       label.textContent=t(palettes[row][n]);
       b.append(pic,label);
-      if(displayOnly)b.disabled=true;
+      if(displayOnly){
+        b.disabled=true;
+        if(row===1&&s.second>=0){
+          b.classList.add('half');
+          b.title=label.textContent+' + '+t(palettes[1][s.second]);
+          b.setAttribute('aria-label',b.title);
+        }
+      }
       else {
         b.dataset.row=row; b.dataset.id=n;
         b.setAttribute('aria-pressed',s.r[row]===n);
-        b.onclick=()=>{
+        if(row===1)topping(b,n,group);
+        else b.onclick=()=>{
           if(s.dropping||drag)return;
           s.r[row]=n;
           for(const el of group.children)el.setAttribute('aria-pressed',el===b);
@@ -149,7 +217,7 @@
       replay.onclick=()=>reset(encode(s.r));
       surprise.onclick=()=>{
         const choices=Array.from({length:256},(_,i)=>i).filter(i=>!recipes.includes(i));
-        reset(choices.length?choices[Math.floor(Math.random()*choices.length)]:(encode(s.r)+1+Math.floor(Math.random()*255))%256);
+        reset(choices.length?choices[Math.floor(Math.random()*choices.length)]:(encode(s.r)+1+Math.floor(Math.random()*255))%256,-1);
       };
       pair.append(replay,surprise);tray.append(pair);
     }
@@ -184,10 +252,12 @@
       picture.width=picture.height=280;
       const pen=picture.getContext('2d');pen.translate(140,0);pen.scale(280/508,280/508);
       BobaArt.paint(pen,makeRecipe(id));
-      label.textContent=names(decode(id)).join(' · ');
+      const flavors=names(decode(id));
+      if(duos[id]>=0)flavors[1]+=' + '+t(palettes[1][duos[id]]);
+      label.textContent=flavors.join(' · ');
       call.textContent=t('remake');
       b.append(picture,label,call);
-      b.onclick=()=>{book.close(); reset(id)};
+      b.onclick=()=>{book.close(); reset(id,duos[id])};
       list.append(b);
     }
     list.scrollTop=0;
@@ -212,6 +282,8 @@
     if(s.phase===4){
       s.pressing=false;
       const id=encode(s.r);
+      // A blend is an option on its base recipe, never an extra collectible.
+      duos[id]=s.second;
       recipes=[id,...recipes.filter(other=>other!==id)];
     }
     if(s.phase===5){
@@ -223,7 +295,7 @@
   function act(id,x) {
     if(drag||book.open)return;
     if(s.phase===5){reset(encode(s.r));return}
-    drag={id,x,origin:x,action:s.phase,moved:0};
+    drag={id,x,origin:x,tip:s.tip,action:s.phase,moved:0};
     s.pressing=true;s.pop=.68;
     if(s.phase===0){
       if(!s.dropping){
@@ -249,7 +321,11 @@
     wake();
   }
   function move(id,x) {
-    if(drag?.id!==id||s.phase!==2)return;
+    if(drag?.id!==id)return;
+    if(s.phase===4&&drag.action===4){
+      s.aim=clamp(drag.tip+x-drag.origin,-72,72);wake();return;
+    }
+    if(s.phase!==2)return;
     const dx=x-drag.x;
     drag.moved+=Math.abs(dx);drag.x=x;
     if(Math.abs(dx)>.26)shake(Math.min(174,Math.abs(dx)),Math.sign(dx));
@@ -281,30 +357,53 @@
     node.addEventListener('keydown',e=>{
       if(e.altKey||e.ctrlKey||e.metaKey)return;
       if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)act('key',0)}
+      if(s.phase===4&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
+        e.preventDefault();s.aim=clamp(s.aim+(e.key==='ArrowLeft'?-18:18),-72,72);
+        save();wake();
+      }
       if(s.phase===2&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();shake(130,e.key==='ArrowLeft'?-1:1)}
     });
     node.addEventListener('keyup',e=>{if(drag?.id==='key'&&(e.key===' '||e.key==='Enter')){e.preventDefault();stop('key',false)}});
     node.addEventListener('blur',()=>stop('key'));
     node.addEventListener('click',e=>{if(e.detail===0&&!drag){act('click',0);stop('click',false)}});
   }
+  // Choose the closest free pearl at each gulp. The order is fixed when a
+  // pearl starts moving, so sliding the straw never swaps pearls mid-sip.
+  function drawIn(balls,tip,drank,sips) {
+    while(sips.length<count&&drank>sipAt(sips.length)){
+      let nearest=-1,best=Infinity;
+      for(let i=0;i<balls.length;i++){
+        const p=balls[i];
+        if(p.rank>=0||p.gone)continue;
+        const d=(p.x-tip.x)**2+(p.y-tip.y)**2;
+        if(d<best){best=d;nearest=i}
+      }
+      if(nearest<0)break;
+      balls[nearest].rank=sips.length;
+      sips.push(nearest);
+    }
+  }
   // Gravity, liquid drag, sloped cup walls and equal mass collisions.
   function pearls(dt) {
     const balls=s.balls;
+    const tip=BobaArt.tube(s.tip);
+    if(s.drank>0)drawIn(balls,tip,s.drank,s.sips);
     const level=441-(116+154*s.pour)*(1-s.drank);
     for(let i=0;i<balls.length;i++) {
       const b=balls[i];
       if(b.gone)continue;
-      if(s.drank>0) {
-        const p=(s.drank-(.035+i/(count-1)*.805))/.158;
+      if(b.rank>=0) {
+        const p=(s.drank-sipAt(b.rank))/.158;
         if(p>=1){b.gone=true;continue}
         if(p>0){
           if(!b.sucked){b.sucked=true;b.startX=b.x;b.startY=b.y}
           if(p<.4){
             const u=p/.4;
-            b.x=b.startX+(18-b.startX)*u;
-            b.y=b.startY+(436-b.startY)*u;
+            b.x=b.startX+(tip.x-b.startX)*u;
+            b.y=b.startY+(tip.y-b.startY)*u;
           }else{
-            b.y=436-396*(p-.4)/.6;b.x=18+(436-b.y)*.154;
+            const u=(p-.4)/.6;
+            b.x=tip.x+tip.dx*u;b.y=tip.y+tip.dy*u;
           }
           continue;
         }
@@ -363,7 +462,7 @@
     s.bounce=clamp(s.bounce+s.vBounce*dt,-8,8);
     if(s.dropping) {
       s.drop=clamp(s.drop+dt*1.02);
-      while(s.spawned<count&&s.spawned<=s.drop*49)s.balls.push(ball(s.spawned++));
+      while(s.spawned<count&&s.spawned<=s.drop*49)s.balls.push(ball(s.spawned++,s));
       if(s.drop===1)advance();
     } else if(s.phase===1){
       if(s.pressing||s.reach>0) {
@@ -373,6 +472,7 @@
       }
     } else if(s.phase===2&&s.mixed===1)advance();
     else if(s.phase===4){
+      s.tip+=(s.aim-s.tip)*(1-Math.exp(-dt*28));
       if(s.seal<1) {
         const before=s.seal;
         s.seal=clamp(s.seal+dt*1.42);

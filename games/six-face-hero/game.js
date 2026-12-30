@@ -132,8 +132,16 @@
       '<section class="tray"><div class="trayTop">'+button('rules',combo(p),'plain combo')+'<div>'+glyph(0,p.hit)+' '+glyph(1,p.block)+' '+glyph(2,p.gain)+'</div></div>'+
       '<div class="dice">'+dies+'</div><div class="hint" aria-live="polite">'+hint+'</div>'+
       '<div class="preview" aria-live="polite">'+delta('damage',p.dealt)+delta('heal','+'+p.gain)+delta('taken',p.taken?'−'+p.taken:0)+'</div>'+
-      '<div class="controls">'+button('roll','↻ '+t('roll')+' · '+s.rolls,'roll',!s.rolls||s.held.every(Boolean))+
+      '<div class="controls">'+button('flip',t('flip'),'turnover',s.flipped||!s.rolls)+button('roll','↻ '+t('roll')+' · '+s.rolls,'roll',!s.rolls||s.held.every(Boolean))+
         button('play',p.kill?'✧ '+t('kill'):!p.left?'! '+t('danger'):t('play')+' →','main'+(!p.left?' danger':''))+'</div></section>';
+  }
+  function flips(){
+    return '<div class="scroll"><p>'+t('flipRule')+'</p><div class="loot">'+s.dice.map((k,i)=>{
+      const next=Six.previewFlip(s,i),p=Six.forecast(next),id=next.deck[next.dice[i]];
+      const result=t('damage')+' '+p.dealt+' · '+t('heal')+' +'+p.gain+' · '+t('taken')+' '+(p.taken?'−'+p.taken:0);
+      return button('turnover:'+i,icon(family(id),true)+'<div>'+ (i+1)+' · '+caption(s.deck[k])+' → '+caption(id)+
+        '<small>'+result+'</small></div>','item');
+    }).join('')+'</div></div>';
   }
   function record(p){
     if(!p)return '';
@@ -213,12 +221,12 @@
       '<div class="legend">'+arrKeys.map((k,i)=>t(k)+' '+glyph(i,'')).join(' · ')+'</div>'+
       '<p>'+[1,2,3].map(c=>combo({combo:c})).join(' · ')+'</p>'+
       range(6).map(i=>'<div class="item">'+icon(i,true)+detail(i,false,true)+'</div>').join('')+
-      '<p>'+t('help3')+'</p><small>1 / 2 / 3 · '+t('hold')+'　R · '+t('roll')+'　↵ · '+t('play')+'</small></div>';
+      '<p>F · '+t('flipRule')+'</p><p>'+t('help3')+'</p><small>1 / 2 / 3 · '+t('hold')+'　R · '+t('roll')+'　↵ · '+t('play')+'</small></div>';
   }
   function popup(){
     if(!sheet){menu.close();menu.replaceChildren();return}
     const confirm=sheet==='new';
-    const contents=sheet==='book'?book():sheet==='modes'?modes():confirm?
+    const contents=sheet==='flip'?flips():sheet==='book'?book():sheet==='modes'?modes():confirm?
       '<h3>'+t('mode'+choice)+'</h3><p>'+t('warn')+'</p><div class="controls">'+button('close',t('resume'))+button('accept',t('start'),'main')+'</div>':rules();
     menu.innerHTML='<div class="heading"><h2 id="sheetTitle">'+t(sheet)+'</h2>'+labelled('close','×',t('close'),'cross')+'</div>'+contents;
     if(!menu.open)menu.showModal();
@@ -254,7 +262,8 @@
     if(!action||locked)return;
     const [a,num]=action.split(':'),i=Number(num);
     if(a==='roll'&&board.classList.contains('rolling')&&!reduce.matches)return;
-    if(['book','rules','modes','choice','filter','close'].includes(a)){
+    if(a==='flip'&&!Six.previewFlip(s,0))return;
+    if(['book','rules','modes','choice','filter','close','flip'].includes(a)){
       if(a==='filter')filter=i;
       else if(a==='choice'){
         choice=i;
@@ -269,6 +278,7 @@
     if(a==='accept')start(choice===1?today():seed(),choice);
     else if(a==='retry')start(s.seed,s.mode);
     else if(a==='hold'){if(!Six.hold(s,i))return}
+    else if(a==='turnover'){if(!Six.flip(s,i))return;sheet='';}
     else if(a==='play'){
       if(!Six.play(s))return;
       save();
@@ -314,6 +324,7 @@
     if(e.repeat||menu.open||s.phase!=='battle'||e.ctrlKey||e.altKey||e.metaKey)return;
     if(['1','2','3'].includes(e.key))act('hold:'+(Number(e.key)-1));
     if(e.key.toLowerCase()==='r')act('roll');
+    if(e.key.toLowerCase()==='f')act('flip');
     if(e.key==='Enter'&&!e.target.closest('button,a'))act('play');
   });
   menu.addEventListener('cancel',()=>{sheet=''});

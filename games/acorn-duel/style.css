@@ -233,3 +233,5 @@ h2 {font:700 24px/1.1 var(--hand)}
 @media(min-width:690px) and (max-height:465px) {
   #levels {grid-template-columns:repeat(12,1fr)}
 }
+
+.lane-jump{position:absolute;left:4%;top:4%;z-index:2;display:grid;place-items:center;color:white;background:#2c7562;border:1px solid #fff9eb;font:bold clamp(13px,calc(18cqw / var(--n)),24px)/1 "Segoe UI",sans-serif;width:1.35em;height:1.35em;border-radius:50%;pointer-events:none}

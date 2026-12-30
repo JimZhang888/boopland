@@ -10,16 +10,16 @@
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css?v=35f84f6e99a2">
+  <link rel="stylesheet" href="./style.css?v=bf027f471be1">
   <script defer src="../../i18n.js?v=e0f0a0ef4720"></script>
-  <script defer src="./words.js?v=c391de24626b"></script>
+  <script defer src="./words.js?v=43c4af774599"></script>
   <script defer src="./maps.js"></script>
   <script defer src="./surveys.js"></script>
   <script defer src="../../assets/game-progress.js?v=0e5e654076b3"></script>
   <script defer src="./logbook.js?v=ee9215f149a5"></script>
-  <script defer src="./maze.js?v=18697d41ab28"></script>
-  <script defer src="./chart.js?v=eb0ea034a015"></script>
-  <script defer src="./game.js?v=8b7c75cc2c91"></script>
+  <script defer src="./maze.js?v=8672aae1759b"></script>
+  <script defer src="./chart.js?v=30fda1125ffb"></script>
+  <script defer src="./game.js?v=76e48b4f6d88"></script>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="book" viewBox="0 0 24 24"><path d="M2 5q5-3 10 0 5-3 10 0v15q-5-3-10 0-5-3-10 0zM12 5v15M5 9q2-1 4 0m6 0q2-1 4 0"/></symbol>
     <symbol id="day" viewBox="0 0 24 24"><path d="M4 5h16l1 16H3zM7 3v5m10-5v5M4 10h16m-8 2 1 2 2 .6-2 1.4-1 2-1-2-2-1.4 2-.6z"/></symbol>
@@ -94,7 +94,7 @@
         <div class="sonar">
           <div class="row"><h3 data-i18n="echo-maze.charges">剩余回声</h3><span class="counter" id="count"></span></div>
           <div class="tickets" aria-hidden="true"><i></i><i></i><i></i></div>
-          <button id="ping" class="primary"><svg class="icon"><use href="#echo"/></svg><span data-i18n="echo-maze.ping">发出回声</span><kbd aria-hidden="true">␣</kbd></button>
+          <button id="ping" data-drag-input="pointer" class="primary"><svg class="icon"><use href="#echo"/></svg><span data-i18n="echo-maze.ping">发出回声</span><span aria-hidden="true">↗</span><kbd aria-hidden="true">␣</kbd></button>
         </div>
         <p id="notice" class="notice" role="status"></p>
       </section>

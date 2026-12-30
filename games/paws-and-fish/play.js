@@ -154,11 +154,14 @@
       write($('role'+i), t(i===g.turn?'atk':'def'));
       const pad=pads[i];
       const stuck=i!==g.turn&&missed&&!point;
-      const label=ready&&!duo&&!attack?'start':tug?(g.down[i]?'up':g.live<0?'wait':'pullBtn'):stuck?'miss':i===g.turn?'hold':'slap';
+      const option=i===g.turn?g.canReverse?'reverse':'':g.canCancel?'check':'';
+      const cooling=i!==g.turn&&g.recover>0&&g.phase==='play';
+      const label=ready&&!duo&&!attack?'start':tug?(g.down[i]?'up':g.live<0?'wait':'pullBtn'):stuck?'miss':cooling?'wait':option||(i===g.turn?'hold':'slap');
       write(pad.querySelector('b'),t(label));
       if(pad.disabled!==point)pad.disabled=point;
       pad.classList.toggle('pressed',buttons[i].size>0);
-      pad.classList.toggle('stun',stuck);
+      pad.classList.toggle('stun',stuck||cooling);
+      pad.classList.toggle('maneuver',!!option);
     }
     write(pads[0].querySelector('kbd'),duo?'A':t('space'));
     if($('controls').hidden!==over)$('controls').hidden=over;
@@ -190,6 +193,7 @@
       if(duo) {state=name(g.turn)+' · '+t('hold'); hint=name(1-g.turn)+' · '+t('guard')}
       if(exposed) cue=t(attack&&!duo?'danger':'slap');
       if(food) hint=prize;
+      if(g.trick)cue=t(g.trick.key);
     }
     write($('state'),state); write($('hint'),hint);
     if($('cue').hidden!==!cue)$('cue').hidden=!cue;
@@ -218,7 +222,7 @@
     const content=$('content'), actions=$('actions');
     content.replaceChildren(); actions.replaceChildren();
     if(which==='help') {
-      for(let n=1;n<=5;n++) {
+      for(let n=1;n<=6;n++) {
         const p=node(content,'p');
         node(p,'strong',n+' · ');
         node(p,'span',t('rules'+n));

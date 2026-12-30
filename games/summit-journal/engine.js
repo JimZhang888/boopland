@@ -245,6 +245,24 @@
     }
     return true;
   }
+  // A planted boot can move independently, without re-gripping the rock,
+  // rerolling a loose hold, or claiming its cache a second time.
+  function otherBoot(s) {
+    if (!active(s) || s.pending) return null;
+    const here = hand(s), planted = foot(s);
+    if (!here.row || planted.hand !== here.id) return null;
+    const id = 'f' + here.id + (planted.id.endsWith('L') ? 'R' : 'L');
+    if (!canStep(s, id, here.id)) return null;
+    return {id, cost: stepCost(s, id), launch: canLaunch(here, foot(s,id))};
+  }
+  function pivot(s, id) {
+    const change = otherBoot(s);
+    if (!change || id !== change.id) return false;
+    if (!spend(s, change.cost)) return true;
+    s.foot = id; s.moves++; s.weatherClock += 2;
+    s.last = change.launch ? 'jumpNow' : 'moved';
+    return true;
+  }
   function cancel(s) {
     if (!active(s) || !s.pending) return false;
     s.pending = null; s.last = 'cancelled'; return true;
@@ -434,6 +452,6 @@
   return Object.freeze({ VERSION, PITCHES, ROWS, SPACING, ROPE, PACKS, WEATHER, makePitch, newGame, map,
     LINES:Object.freeze(LINES), KITS:Object.freeze(KITS), length, terrain, indexOf,
     hand, foot, region, weight, reach, footReach, weather, isSafe, canGrip, canStep, gripCost, stepCost,
-    risk, targets, protectedByRope, recovery, retry, isLeap, par, supports, grip, step, cancel, rest, piton, consume, tick, leaveCamp, nextPitch,
+    risk, targets, protectedByRope, recovery, retry, isLeap, par, supports, grip, step, otherBoot, pivot, cancel, rest, piton, consume, tick, leaveCamp, nextPitch,
     rescue, pause, notes, serialize, load, distance, guide });
 });

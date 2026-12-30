@@ -8,6 +8,17 @@
     if (!s.split) return [s.i];
     return [0, 1].map(k => s.targets.findIndex((t, j) => t >= 0 && j >= s.split === !!k));
   }
+  // Original two low digits select the street and shop. Higher digits
+  // optionally encode the last listener, one-based, in that street.
+  function station(m) {
+    return m % 10;
+  }
+  function street(m) {
+    return Math.floor(m / 10) % 10;
+  }
+  function limit(m) {
+    return Math.floor(m / 100) - 1;
+  }
   function moves(s) {
     const opts = [
       0,
@@ -22,16 +33,33 @@
             ),
         ),
     ];
-    return lanes(s).flatMap((idx, k) => (idx < 0 ? [] : opts.map(m => 10 * k + m)));
+    const front = lanes(s);
+    const choices = front.flatMap((idx, k) => (idx < 0 ? [] : opts.map(m => 10 * k + m)));
+    if (s.budget - s.spent >= 2) {
+      front.forEach((first, lane) => {
+        if (first < 0) return;
+        const end = s.split && !lane ? s.split : s.crowd.length;
+        let channels = 0;
+        for (let i = first; i < end; i++) {
+          channels |= s.crowd[i][1] & ~(1 << s.targets[i]);
+          for (const id of opts) if (id && (channels & (1 << (id - 1)))) {
+            choices.push(100 * (i + 1) + 10 * lane + id);
+          }
+        }
+      });
+    }
+    return choices;
   }
   function redirect(s, m) {
+    const shop = station(m) - 1;
+    const last = limit(m);
+    const first = last < 0 ? (s.split ? 0 : s.i) : lanes(s)[street(m)];
     return s.targets.map((t, j) =>
-      m && (s.split || j >= s.i) && t >= 0 && s.crowd[j][1] & (1 << (m - 1)) ? m - 1 : t,
+      shop >= 0 && j >= first && (last < 0 || j <= last) && t >= 0 && s.crowd[j][1] & (1 << shop) ? shop : t,
     );
   }
   function apply(s, m) {
-    const guest = lanes(s)[Math.floor(m / 10)];
-    m %= 10;
+    const guest = lanes(s)[street(m)];
     const targets = redirect(s, m),
       left = s.left.slice(),
       who = targets[guest],
@@ -44,7 +72,7 @@
       left,
       who,
       targets,
-      spent: s.spent + Number(m > 0),
+      spent: s.spent + (limit(m) >= 0 ? 2 : Number(station(m) > 0)),
       end: left[who] < 0 ? -1 : i === s.targets.length ? 1 : 0,
     };
   }
@@ -57,7 +85,7 @@
       return a.end ? a.end === 1 : hint(a, seen) != null;
     });
   }
-  const rules = { start, moves, apply, hint, redirect, lanes };
+  const rules = { start, moves, apply, hint, redirect, lanes, station, street, limit };
 
   if (typeof module === 'object' && module.exports) {
     module.exports = rules;
@@ -102,20 +130,41 @@
     defs,
   } = Ink;
   function ripple(s, m) {
-    const guest = rules.lanes(s)[Math.floor(m / 10)],
-      targets = rules.redirect(s, m % 10);
+    const guest = rules.lanes(s)[street(m)],
+      targets = rules.redirect(s, m);
     return [...(m % 10 ? [{ targets, guest, ms: 437 }] : []), { targets, guest, walking: true, ms: 365 }];
+  }
+  function choice(s, selected) {
+    const front = lanes(s);
+    const lane = selected?.lane ?? selected ?? (front[0] < 0 ? 1 : 0);
+    const last = selected?.last;
+    return { lane, last, first: front[lane], prefix: 10 * lane + (last == null ? 0 : 100 * (last + 1)) };
+  }
+  function listener(art, i, x, y, z, aim, h) {
+    if (aim.last == null) return art;
+    const included = i >= aim.first && i <= aim.last;
+    const border = included
+      ? g(x, y, q(-40, -62, 80, 125, '#73c29317', 15, J, 3.4) +
+          (i === aim.last ? c(-27, -48, 11, J, W) + tick(-27, -48, 0.74) : ''), z)
+      : '';
+    return hit('to-' + i, art + border, h.T('zone') + ' ' + (i + 1), included);
+  }
+  function rangeButton(s, h, aim) {
+    if (s.end || h.auto || s.budget - s.spent < 2) return '';
+    return h.tool('target', (aim.last != null ? '✓ ' : '') + h.T('zone') + ' ×2',
+      aim.last != null ? 'strong' : '', !moves(s).some(m => m >= 100));
   }
   function streets(s, h) {
     const x = k => 71 + k * 129,
       front = rules.lanes(s),
-      lane = h.fx ? Number(h.fx.guest >= s.split) : (h.selected ?? (front[0] < 0 ? 1 : 0));
+      aim = choice(s, h.selected),
+      lane = h.fx ? Number(h.fx.guest >= s.split) : aim.lane;
     const targets = h.fx?.targets || s.targets,
       valid = rules.moves(s);
     let art = s.seats
       .map((v, k) => {
         const stallArt = stall(k, x(k), 55, s.left[k], v, 0.94),
-          enabled = valid.includes(10 * lane + k + 1);
+          enabled = valid.includes(aim.prefix + k + 1);
         const call = g(x(k) + 38, 89, c(0, 0, 14, Y) + li('M-7 -1h4l6 -5V6l-6 -5h-4ZM7 -4q4 4 0 8', K, 2));
         return enabled ? hit(k + 1, stallArt + call, h.T('radio') + ' ' + (k + 1)) : stallArt;
       })
@@ -139,10 +188,11 @@
         const i = front[k] + j,
           gx = 345 - 82 * j;
         if (h.fx?.walking && h.fx.guest === i) continue;
-        line += g(gx, y, guest(targets[i], s.crowd[i][1], 0, 0, i, j === 0), 0.89);
+        const card = g(gx, y, guest(targets[i], s.crowd[i][1], 0, 0, i, j === 0 && aim.last == null), 0.89);
+        line += listener(card, i, gx, y, 0.89, aim, h);
         if (h.fx && targets[i] !== s.targets[i]) line += glint(gx + 25, y - 39, 0.88);
       }
-      art += hit('lane' + k, line, k ? 'B' : 'A');
+      art += aim.last != null ? line : hit('lane' + k, line, k ? 'B' : 'A');
     }
     if (h.fx?.walking) {
       const id = h.fx.guest,
@@ -157,7 +207,8 @@
       art,
       h: 385,
       count: h.T('left') + ' ' + (s.targets.length - s.i) + ' · ' + h.T('radio') + ' ' + (s.budget - s.spent),
-      buttons: h.tool(0, (lane ? 'B' : 'A') + ' · ' + h.T('nextUp'), 'strong'),
+      note: aim.last != null ? h.T('targetTip') : '',
+      buttons: rangeButton(s, h, aim) + h.tool(0, (lane ? 'B' : 'A') + ' · ' + h.T('nextUp'), 'strong'),
     };
   }
 
@@ -202,14 +253,15 @@
   const view = {
     draw(s, h) {
       if (s.split) return streets(s, h);
-      const moves = rules.moves(s),
+      const aim = choice(s, h.selected),
+        moves = rules.moves(s),
         x = i => 200 + (i - (s.seats.length - 1) / 2) * 129,
         targets = h.fx?.targets || s.targets;
       let art =
         s.seats
           .map((v, k) => {
             let st = stall(k, x(k), 58, s.left[k], v);
-            return moves.includes(k + 1)
+            return moves.includes(aim.prefix + k + 1)
               ? hit(
                   k + 1,
                   st + g(x(k) + 41, 96, c(0, 0, 14, Y) + li('M-7 -1h4l6 -5V6l-6 -5h-4ZM7 -4q4 4 0 8', K, 2)),
@@ -227,7 +279,8 @@
           gy = (s.targets.length - s.i > 5 ? 204 : 239) + 119 * row,
           id = targets[i];
         if (h.fx?.walking && i === s.i) continue;
-        art += g(gx, gy, guest(id, s.crowd[i][1], 0, 0, i, offset === 0), 0.88);
+        const card = g(gx, gy, guest(id, s.crowd[i][1], 0, 0, i, offset === 0), 0.88);
+        art += listener(card, i, gx, gy, 0.88, aim, h);
       }
       if (h.fx?.walking) {
         let tx = x(targets[s.i]);
@@ -250,15 +303,28 @@
           (s.budget - s.spent) +
           ' / ' +
           s.budget,
-        buttons: h.tool(0, h.T('nextUp'), 'strong') + h.tool('auto', h.T(h.auto ? 'pause' : 'auto')),
+        note: aim.last != null ? h.T('targetTip') : '',
+        buttons: rangeButton(s, h, aim) + h.tool(0, h.T('nextUp'), 'strong') +
+          (aim.last != null ? '' : h.tool('auto', h.T(h.auto ? 'pause' : 'auto'))),
       };
     },
     select(s, k, j) {
-      if (!s.split) return { move: k };
+      const aim = choice(s, j);
+      if (k === 'target') {
+        if (aim.last != null) return { selected: s.split ? aim.lane : null };
+        return { selected: { lane: aim.lane, last: aim.first } };
+      }
+      if (typeof k === 'string' && k.startsWith('to-')) {
+        const last = Number(k.slice(3));
+        return { selected: { lane: Number(!!s.split && last >= s.split), last } };
+      }
       if (k === 'lane0' || k === 'lane1') return { selected: +k.slice(-1) };
-      return { move: 10 * (j ?? (rules.lanes(s)[0] < 0 ? 1 : 0)) + k };
+      return { move: k ? aim.prefix + k : aim.lane * 10 };
     },
-    guide: (m, s) => (s.split ? ['lane' + Math.floor(m / 10), m % 10] : [m]),
+    guide(m, s) {
+      if (limit(m) >= 0) return ['target', 'to-' + limit(m), station(m)];
+      return s.split ? ['lane' + street(m), station(m)] : [m];
+    },
     animate: (s, a, m) =>
       s.split
         ? ripple(s, m)

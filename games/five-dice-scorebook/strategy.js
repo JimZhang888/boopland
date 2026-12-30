@@ -196,5 +196,23 @@
     }
     return visit(255,0);
   }
-  globalThis.DiceStrategy = Object.freeze({reassign,advice,odds,tape,validSeed,solver,merge,puzzles,openLines,heldDice,table});
+  // Open practice. All three rolls are on the page, and moving one
+  // column changes three hands without creating or discarding any dice.
+  const reels = [
+    [243,0,2,3], [349,1,3,5], [516,2,3,4],
+    [1666,1,2,5], [2246,0,4,3], [2268,2,3,5],
+    [2615,0,4,5], [2959,1,5,3], [4604,2,4,5],
+    [4749,0,3,5], [4980,4,3,5], [5065,2,1,4],
+    [11823,0,5,4], [33468,6,3,4], [33614,5,4,3],
+    [36787,6,3,5], [177683,6,4,5], [178028,3,5,4]
+  ].map(([seed,...aims])=>({rows:tape('ROT-'+seed,1)[0],aims}));
+  function align({rows,aims},offsets) {
+    return aims.map((i,row)=>{
+      const dice=slots.map(c=>rows[(row+3-offsets[c])%3][c]);
+      const line=lines[i];
+      const met=points(dice)[line]>=(i<3?(i+4)*3:1);
+      return {line,dice,met};
+    });
+  }
+  globalThis.DiceStrategy = Object.freeze({reels,align,reassign,advice,odds,tape,validSeed,solver,merge,puzzles,openLines,heldDice,table});
 })();

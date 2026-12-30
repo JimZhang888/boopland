@@ -133,6 +133,7 @@
       course:c,sector,finish,x,y,angle:0,elapsed:0,next,first:next,
       end:c.gates.filter(g=>g.y<finish).length,passed:0,penalty:0,
       results:Array(next).fill(null),lines:[],splits:[],hit:new Set(),slow:0,boost:0,
+      air:0,lift:0,recover:0,clear:new Set(),
       ice:false,brake:false,velocity:c.speed,finished:false,trail:[{x,y,angle:0,time:0}],
       feedback:null,serial:0
     };
@@ -160,14 +161,25 @@
   function onIce(c,x,y){
     return c.ice.some(o=>Math.abs(y-o.y-o.h/2)<=o.h/2&&Math.abs(x-o.x)<=o.w/2);
   }
+  // A jump trades the next turn for a straight line over a snowdrift.
+  // Gates are still checked at their actual crossings, even in the air.
+  const FLIGHT=.76, RECOVER=1.84;
+  function jump(s) {
+    if (s.finished || s.recover>0 || s.slow>0) return false;
+    s.air=FLIGHT;
+    s.recover=RECOVER;
+    s.ice=s.brake=false;
+    return true;
+  }
   function step(s,steering,dt=STEP,brake=false) {
     if(s.finished)return;
     const c=s.course,from={x:s.x,y:s.y};
+    if (s.air>0) brake=false;
     s.brake=brake;
-    s.ice=onIce(c,s.x,s.y);
+    s.ice=!s.air&&onIce(c,s.x,s.y);
     const target=clamp(steering,-1,1)*.99;
     const response=brake?10:s.ice?3.45:target*s.angle<0?7.7:target===0?6.75:5.6;
-    s.angle+=(target-s.angle)*(1-Math.exp(-dt*response));
+    if (!s.air) s.angle+=(target-s.angle)*(1-Math.exp(-dt*response));
     const speed=c.speed*(1-.51*clamp(s.slow/.81,0,1))*(brake?.60:1+(s.ice?.21:0)+(s.boost>0?.29:0));
     s.velocity=speed*Math.cos(s.angle);
     const used=Math.min(dt,(s.finish-s.y)/s.velocity);
@@ -178,11 +190,22 @@
     s.slow=Math.max(0,s.slow-used);
     s.boost=Math.max(0,s.boost-used);
     checkGates(s,from,s);
+    s.recover=Math.max(0,s.recover-used);
+    if (s.air>0) {
+      s.air=Math.max(0,s.air-used);
+      const t=s.air/FLIGHT;
+      s.lift=4*t*(1-t);
+    }
     for(let i=0;i<c.drifts.length;i++){
       const drift=c.drifts[i];
       if(s.hit.has(i)||Math.abs(s.y-drift.y)>drift.radius*.65+2)continue;
       const dx=(s.x-drift.x)/(drift.radius+2),dy=(s.y-drift.y)/(drift.radius*.65+2);
       if(dx*dx+dy*dy<=1){
+        if (s.lift>.31) {
+          if (!s.clear.has(i)) s.clear.add(i);
+          continue;
+        }
+        s.clear.delete(i);
         s.hit.add(i);s.slow=1.25;notice(s,'bump');
       }
     }
@@ -193,7 +216,7 @@
       s.splits.push({cs,passed:s.passed,miss:s.next-s.first-s.passed,hits:s.hit.size});
     }
     if(s.finished||s.y-s.trail.at(-1).y>=2.7)
-      s.trail.push({x:s.x,y:s.y,angle:s.angle,time:s.elapsed});
+      s.trail.push({x:s.x,y:s.y,angle:s.angle,time:s.elapsed,...(s.lift?{lift:s.lift}:{})});
   }
   function interpolate(trail,time) {
     if(!trail?.length)return null;
@@ -206,9 +229,10 @@
     }
     const a=trail[lo],b=trail[hi],f=(time-a.time)/(b.time-a.time);
     const mix=k=>a[k]+f*(b[k]-a[k]);
-    return {x:mix('x'),y:mix('y'),angle:mix('angle'),time};
+    const lift=(a.lift||0)*(1-f)+(b.lift||0)*f;
+    return {x:mix('x'),y:mix('y'),angle:mix('angle'),time,...(lift?{lift}:{})};
   }
-  const api={STEP,PENALTY,courses,tours,order,daily,edges,createRun,checkGates,step,interpolate,par};
+  const api={STEP,PENALTY,jump,RECOVER,courses,tours,order,daily,edges,createRun,checkGates,step,interpolate,par};
   if(typeof module==='object'&&module.exports)module.exports=api;
   else window.Slalom=api;
 })();

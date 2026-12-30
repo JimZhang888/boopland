@@ -100,6 +100,13 @@ dialog{padding:6px 18px 12px;border:1px solid;width:min(460px,96vw);max-width:no
 #content .example .strip{--size:min(8vw,35px)}
 #content .feedback{gap:7px}
 .compare{background:#f2e8cf85;padding:7px;border-radius:8px}
+#content .alternate{gap:3px;--size:min(11vw,36px)}
+.alternate button{padding:1px;min-width:min(14vw,44px);min-height:44px}
+#content .risk{text-align:center;font-size:14px;color:#526541}
+.branches{width:100%;table-layout:fixed;text-align:center;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.branches td{border:1px solid #d7c9a8;padding:4px;background:linear-gradient(to right,#d9e8c4 var(--width,0%),transparent var(--width,0%))}
+.branches th:first-child{width:31%}
+.branches .feedback{font-size:14px;justify-content:center}
 .meter{height:8px;border-radius:6px;background:#edcfa1}
 .meter span{display:block;height:100%;min-width:2px;background:var(--green);border-radius:6px}
 @media(max-width:850px){

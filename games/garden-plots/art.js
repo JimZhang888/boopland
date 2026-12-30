@@ -249,7 +249,14 @@ const GardenArt = (() => {
     const outline=(r,fill,line,lw,pad=4)=>{
       box(r.x*s+pad,r.y*s+pad,r.w*s-pad*2,r.h*s-pad*2,s*.10,fill,line,lw);
     };
+    if(hover?.old){
+      c.setLineDash([9,7]);
+      outline(hover.old,null,'#76512f',3);
+      if(hover.other)outline(hover.other,null,'#76512f',3);
+      c.setLineDash([]);
+    }
     for(const r of plots){
+      if(r===hover?.old||r===hover?.other)continue;
       const [bg,edge]=colors[r.clue.kind];
       outline(r,bg,edge,3);
       outline(r,null,'#fff9da9f',1.9,8);
@@ -262,6 +269,11 @@ const GardenArt = (() => {
           if(f>0)at(50,73,f*(n>=7?.64:.57),Math.sin(i*21)*.21,()=>{c.translate(-50,-85);crop[r.clue.kind]()});
         });
       }
+    }
+    if(hover?.slide){
+      const q=hover.slide;
+      outline(q,'#c2e7f4bc','#367489',4.5);
+      for(const p of q.cells)if(p!==q.clue.p)cell(p,()=>at(23,17,.56,Math.sin(p)*.05,crop[q.clue.kind]));
     }
     if(hover?.msg==='tap')outline(hover.r,null,'#8f5438',5,5);
     else if(hover) {

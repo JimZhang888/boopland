@@ -142,6 +142,11 @@
         if(selected===v.id) ring(v.mx,v.my,11,'#ffffff14','#a44b28');
       }
     }
+    const bud=model.byId.get(tree.focus);
+    if(bud){
+      ring(bud.x,bud.y,10,'#f9c75f45','#88491f');
+      ring(bud.x,bud.y,5,'#dc8d2e');
+    }
   }
   function finishEffect(){
     cancelAnimationFrame(animation);
@@ -197,7 +202,8 @@
       html=info(plant.time%4===2?'rest':plant.nodes.length===B.maxNodes?'dense':'forecast')+
         row(['↖','↑','↗'].map((a,i)=>labeled('light'+i,a,'dir'+i,'aria-pressed="'+(data.light===i-1)+'"')).join(''));
     }else if(!selected) html=info(mode==='cut'?'chooseCut':'chooseWire');
-    else if(mode==='wire')html=info('drag')+row(labeled('ccw','↶','ccw')+labeled('cw','↷','cw'));
+    else if(mode==='wire')html=info('drag')+row(labeled('ccw','↶','ccw')+labeled('cw','↷','cw')+
+      labeled('focus',t('forceBud'),'budTip','aria-pressed="'+(plant.focus===selected)+'"'));
     else html=button('confirm',icon('cut')+t('trim',{n:B.subtree(plant,selected).size}),'class="danger"')+button('none',t('cancel'));
     $('controls').innerHTML=html;
     if(notice) $('toast').textContent=t(...notice);
@@ -226,7 +232,7 @@
     if(!B.apply(plant,cmd)){if(verb==='wire')toast('limit');draw();return;}
     data.record.steps.push(cmd);store();
     if(verb!=='wire')selected=0;
-    if(verb==='light')mode='light';
+    if(verb==='light'||verb==='focus')mode='light';
     refresh();
     if(effect)transition(old,at,verb==='cut');
     if(verb==='cut')toast('bud');
@@ -354,7 +360,7 @@
       });
     }
     if(name==='help'){
-      for(let [id,k] of [['grow','helpGrow'],['light','helpLight'],['cut','helpCut'],['wire','helpWire'],['paper','helpTask'],['book','helpBook']])
+      for(let [id,k] of [['grow','helpGrow'],['light','helpLight'],['cut','helpCut'],['wire','helpWire'],['grow','budTip'],['paper','helpTask'],['book','helpBook']])
         html+='<div class="rule">'+icon(id)+para(k)+'</div>';
       html+=para('helpTree')+pageButton('exit','close');
     }
@@ -410,6 +416,7 @@
   }
   function action(id){
     if(id==='none'){selected=0;refresh();}
+    else if(id==='focus')move(['focus',selected]);
     else if(id==='confirm')move(['cut',selected]);
     else if(id==='ccw'||id==='cw')move(['wire',selected,model.byId.get(selected).wire+(id==='ccw'?-8:8)]);
     else if(id.startsWith('light')){

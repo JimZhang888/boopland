@@ -394,3 +394,7 @@ body.asleep * {animation-play-state:paused!important}
 @media(max-width:650px) and (orientation:landscape){
   #play:is(:lang(de),:lang(es)) button{padding-inline:0;letter-spacing:-.25px}
 }
+
+.tile .print {position:absolute;right:6%;top:6%;width:27%;height:27%;color:#835321;background-color:#ffdda3;border-radius:42%;pointer-events:none;padding:2%;box-shadow:0 0 0 1px #90501b}
+.tile:not(:has(.man,.ghost)) .print {width:46%;height:46%;top:27%;right:27%;transform:rotate(-18deg)}
+.tile:has(.print)::after {display:none}

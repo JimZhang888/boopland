@@ -2,6 +2,38 @@
 'use strict';
 const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"], packs=Object.fromEntries(langs.map(l=>[l,{}]));
 function row(key,...v){langs.forEach((l,i)=>packs[l][key]=v[i]);}
+row('link',...[
+  "联舱换牌",
+  "Link",
+  "連結交換",
+  "연결 교환",
+  "Relais",
+  "Koppeln",
+  "Enlace",
+  "Conectar",
+  "Liên kết",
+  "Bağla",
+  "Tautkan",
+  "聯艙換牌",
+  "Связь",
+  "Collega",
+]);
+row('linkRule',...[
+  "每回合一次，选 ⇄ 牌点「联舱换牌」或按 L。将其移出本场战斗，换取抽牌堆里相邻模块的一张牌。打出仍需能量。",
+  "Once per turn, select a ⇄ card and tap Link or press L. Exhaust it for this battle to fetch a card from an adjacent module in the draw pile. Playing it still costs energy.",
+  "各ターン1回、⇄ のカードを選び「連結交換」か L。戦闘中そのカードを除外し、隣接モジュールのカードを山札から取る。使用にはエナジーが必要。",
+  "턴당 한 번 ⇄ 카드를 골라 연결 교환 또는 L을 누르세요. 이번 전투에서 그 카드를 소멸시키고 인접 모듈의 카드를 뽑기 더미에서 가져옵니다. 사용 비용은 그대로입니다.",
+  "Une fois par tour, choisissez une carte ⇄ puis Relais ou L. Épuisez-la pour ce combat et prenez dans la pioche une carte d’un module voisin. Son coût reste dû.",
+  "Einmal pro Zug eine ⇄-Karte auswählen, dann Koppeln oder L. Entferne sie für diesen Kampf und hole eine Karte eines benachbarten Moduls vom Nachziehstapel. Sie kostet weiterhin Energie.",
+  "Una vez por turno, elige una carta ⇄ y pulsa Enlace o L. Retírala del combate para tomar del mazo una carta de un módulo vecino. Jugarla cuesta la energía habitual.",
+  "Uma vez por turno, escolha uma carta ⇄ e toque em Conectar ou L. Retire-a do combate para buscar na pilha uma carta de um módulo vizinho. Jogá-la ainda custa energia.",
+  "Mỗi lượt một lần, chọn lá ⇄ rồi nhấn Liên kết hoặc L. Loại lá đó khỏi trận để lấy một lá của mô-đun liền kề từ chồng rút. Đánh lá đó vẫn tốn năng lượng.",
+  "Her tur bir kez ⇄ kartını seçip Bağla veya L tuşuna bas. Kartı bu savaştan çıkarıp çekme destesinden komşu modülün bir kartını al. Oynamak yine enerji gerektirir.",
+  "Sekali per giliran, pilih kartu ⇄ lalu tekan Tautkan atau L. Keluarkan kartu itu dari pertempuran ini untuk mengambil kartu modul sebelah dari tumpukan tarik. Biaya memainkannya tetap sama.",
+  "每回合一次，選 ⇄ 牌點「聯艙換牌」或按 L。將其移出本場戰鬥，換取抽牌堆裡相鄰模組的一張牌。打出仍需能量。",
+  "Раз в ход выберите карту ⇄ и нажмите «Связь» или L. Уберите её до конца боя и возьмите из колоды карту соседнего модуля. Чтобы сыграть её, нужна энергия.",
+  "Una volta per turno, scegli una carta ⇄ e premi Collega o L. Escludila per questo scontro e prendi dal mazzo una carta di un modulo adiacente. Giocarla costa ancora energia.",
+]);
 row('title','纸上远征：浮岛商旅','Skybound Caravan','紙の遠征：浮島商旅','종이 원정: 하늘 상단','La Caravane des îles','Karawane der Himmelsinseln','Caravana entre islas','Caravana das ilhas', "Đoàn buôn trên mây", "Gök kervanı", "Kafilah Awan", "紙上遠征：浮島商旅", "Небесный караван", "Carovana del cielo");
 row('tagline','把远方，装进你的船舱。','Pack a little courage. Sail beyond the clouds.','小さな船倉に、遠い夢を。','작은 선창에 먼 꿈을 싣고.','Un petit navire, un grand horizon.','Ein kleines Schiff. Ein weiter Horizont.','Un pequeño barco, un gran horizonte.','Um pequeno barco, um grande horizonte.', "Mang chân trời xa vào khoang tàu.", "Uzakları ambarına sığdır.", "Bawa cakrawala ke ruang muatmu.", "把遠方，裝進你的船艙。", "Уместите дальние края в своём трюме.", "Porta terre lontane nella tua stiva.");
 row('intro','在三片天空之间选择航路、交换货物、拼装船舱。你带上的每一件模块，都成为手中的两张牌。','Chart three skies, trade cargo and fit your ship. Every installed module adds two cards to your deck.','三つの空を巡り、交易し、船倉を組もう。装備したモジュールが二枚のカードになる。','세 하늘을 항해하며 거래하고 선창을 꾸미세요. 장착 모듈마다 카드 두 장이 추가됩니다.','Explorez trois ciels, échangez et agencez votre cale. Chaque module installé ajoute deux cartes.','Drei Himmelsregionen, Handel und ein eigener Laderaum. Jedes eingebaute Modul bringt zwei Karten.','Explora tres cielos, comercia y equipa tu nave. Cada módulo instalado añade dos cartas.','Explore três céus, negocie e equipe a nave. Cada módulo instalado adiciona duas cartas.', "Chọn lộ trình, giao thương và lắp khoang tàu qua 3 vùng trời. Mỗi mô-đun trên tàu thêm 2 lá vào bộ bài.", "Üç gökyüzü arasında rota seç, ticaret yap ve ambarını düzenle. Yüklediğin her modül destene 2 kart ekler.", "Pilih rute di 3 wilayah langit, berdagang dan susun ruang muat. Setiap modul terpasang menambah 2 kartu ke dekmu.", "在三片天空之間選擇航路、交換貨物、拼裝船艙。你帶上的每一件模組，都成為手中的兩張牌。", "Выберите путь через три небесных края, торгуйте и оборудуйте трюм. Каждый установленный модуль добавляет в колоду 2 карты.", "Scegli la rotta tra tre cieli, commercia e organizza la stiva. Ogni modulo installato aggiunge 2 carte al mazzo.");

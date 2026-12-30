@@ -1,5 +1,10 @@
 BooplandI18n.register('twin-snack', {
   "zh-CN": {
+    "ch6": "变色星糖",
+    "ch7": "双星换味",
+    "intro6": "哪头都能吃星糖。吃一颗，苹果和蓝莓互换。",
+    "intro7": "两头都能吃星糖，每吃一颗就换一次水果。",
+    "swapped": "苹果和蓝莓对调啦！",
     "title": "两头都馋",
     "help": "玩法",
     "levels": "选关",
@@ -76,6 +81,11 @@ BooplandI18n.register('twin-snack', {
     "takeTurn": "这头走不动了，换{head}拉一把。"
   },
   "en": {
+    "ch6": "Star sweets",
+    "ch7": "Double stars",
+    "intro6": "Either head can eat a star. It swaps apples and berries.",
+    "intro7": "Either head can eat stars. Each one swaps the fruit again.",
+    "swapped": "Apples and berries swapped!",
     "title": "Two Hungry Heads",
     "help": "How to play",
     "levels": "Levels",
@@ -152,6 +162,11 @@ BooplandI18n.register('twin-snack', {
     "takeTurn": "No room here. Let {head} pull."
   },
   "ja": {
+    "ch6": "星のあめ",
+    "ch7": "ふたつの星",
+    "intro6": "星はどちらの頭でも食べられるよ。リンゴとベリーが入れ替わるよ。",
+    "intro7": "どちらの頭でも、星を食べるたびに果物が入れ替わるよ。",
+    "swapped": "リンゴとベリーが入れ替わった！",
     "title": "ふたくちヘビ",
     "help": "遊び方",
     "levels": "ステージ選択",
@@ -228,6 +243,11 @@ BooplandI18n.register('twin-snack', {
     "takeTurn": "こっちは進めない。{head}に交代しよう。"
   },
   "ko": {
+    "ch6": "별사탕",
+    "ch7": "쌍별",
+    "intro6": "어느 머리든 별을 먹으면 사과와 베리가 바뀌어요.",
+    "intro7": "어느 머리든 별을 먹을 때마다 과일이 바뀌어요.",
+    "swapped": "사과와 베리가 바뀌었어요!",
     "title": "두 머리의 간식",
     "help": "게임 방법",
     "levels": "스테이지 선택",
@@ -304,6 +324,11 @@ BooplandI18n.register('twin-snack', {
     "takeTurn": "여기는 막혔어요. {head} 쪽에서 당겨 보세요."
   },
   "fr": {
+    "ch6": "Bonbon étoilé",
+    "ch7": "Deux étoiles",
+    "intro6": "Chaque tête peut manger l’étoile. Pommes et baies s’inversent.",
+    "intro7": "Les deux têtes mangent les étoiles. Chaque étoile inverse les fruits.",
+    "swapped": "Les fruits sont inversés !",
     "title": "Double faim",
     "help": "Règles",
     "levels": "Niveaux",
@@ -380,6 +405,11 @@ BooplandI18n.register('twin-snack', {
     "takeTurn": "Plus de place. À {head} de tirer."
   },
   "de": {
+    "ch6": "Sternbonbon",
+    "ch7": "Doppelstern",
+    "intro6": "Beide Köpfe fressen Sterne. Dadurch tauschen Äpfel und Beeren.",
+    "intro7": "Jeder Kopf kann Sterne fressen. Jeder Stern vertauscht die Früchte.",
+    "swapped": "Die Früchte sind vertauscht!",
     "title": "Doppelhunger",
     "help": "Spielhilfe",
     "levels": "Levelwahl",
@@ -456,6 +486,11 @@ BooplandI18n.register('twin-snack', {
     "takeTurn": "Kein Platz mehr. Zieh mit {head}."
   },
   "es": {
+    "ch6": "Dulce estelar",
+    "ch7": "Dos estrellas",
+    "intro6": "Las dos cabezas comen estrellas. Cambian manzanas y bayas.",
+    "intro7": "Ambas cabezas comen estrellas. Cada una invierte las frutas.",
+    "swapped": "¡Se invirtieron las frutas!",
     "title": "Hambre doble",
     "help": "Cómo jugar",
     "levels": "Niveles",
@@ -532,6 +567,11 @@ BooplandI18n.register('twin-snack', {
     "takeTurn": "No hay sitio. Tira con la cabeza {head}."
   },
   "pt-BR": {
+    "ch6": "Doce estrela",
+    "ch7": "Duas estrelas",
+    "intro6": "Ambas comem estrelas. Maçãs e mirtilos se trocam.",
+    "intro7": "As duas comem estrelas. Cada estrela troca as frutas de novo.",
+    "swapped": "As frutas trocaram de lugar!",
     "title": "Fome em dobro",
     "help": "Como jogar",
     "levels": "Fases",
@@ -608,6 +648,11 @@ BooplandI18n.register('twin-snack', {
     "takeTurn": "Sem espaço. Puxe com a cabeça {head}."
   },
   "vi": {
+    "ch6": "Kẹo sao",
+    "ch7": "Hai ngôi sao",
+    "intro6": "Đầu nào ăn sao cũng đổi táo và việt quất cho nhau.",
+    "intro7": "Đầu nào cũng ăn sao được. Mỗi sao lại đổi trái cây.",
+    "swapped": "Táo và việt quất đã đổi chỗ!",
     "title": "Hai đầu ham ăn",
     "help": "Cách chơi",
     "levels": "Chọn màn",
@@ -684,6 +729,11 @@ BooplandI18n.register('twin-snack', {
     "takeTurn": "Đầu này kẹt rồi. Để {head} kéo thử."
   },
   "tr": {
+    "ch6": "Yıldız şeker",
+    "ch7": "İki yıldız",
+    "intro6": "İki baş da yıldız yiyebilir. Elma ve yemişler yer değiştirir.",
+    "intro7": "İki baş da yıldız yer. Her yıldız meyveleri tekrar değiştirir.",
+    "swapped": "Meyveler değişti!",
     "title": "İki aç baş",
     "help": "Nasıl oynanır",
     "levels": "Bölümler",
@@ -760,6 +810,11 @@ BooplandI18n.register('twin-snack', {
     "takeTurn": "Bu baş sıkıştı. {head} çeksin."
   },
   "id": {
+    "ch6": "Permen bintang",
+    "ch7": "Dua bintang",
+    "intro6": "Kedua kepala bisa makan bintang. Apel dan beri bertukar.",
+    "intro7": "Kedua kepala makan bintang. Tiap bintang menukar buah lagi.",
+    "swapped": "Buah bertukar!",
     "title": "Dua Kepala Lapar",
     "help": "Cara bermain",
     "levels": "Level",
@@ -836,6 +891,11 @@ BooplandI18n.register('twin-snack', {
     "takeTurn": "Kepala ini terjebak. Coba tarik dengan {head}."
   },
   "zh-TW": {
+    "ch6": "變色星糖",
+    "ch7": "雙星換味",
+    "intro6": "哪頭都能吃星糖。吃一顆，蘋果和藍莓互換。",
+    "intro7": "兩頭都能吃星糖，每吃一顆就換一次水果。",
+    "swapped": "蘋果和藍莓對調啦！",
     "title": "兩頭都饞",
     "help": "玩法",
     "levels": "選關",
@@ -912,6 +972,11 @@ BooplandI18n.register('twin-snack', {
     "takeTurn": "這頭走不動了，換{head}拉一把。"
   },
   "ru": {
+    "ch6": "Конфета-звезда",
+    "ch7": "Две звезды",
+    "intro6": "Обе головы едят звёзды. Яблоки и ягоды поменяются местами.",
+    "intro7": "Обе головы едят звёзды. Каждая звезда снова меняет фрукты.",
+    "swapped": "Фрукты поменялись местами!",
     "title": "Две обжоры",
     "help": "Как играть",
     "levels": "Уровни",
@@ -988,6 +1053,11 @@ BooplandI18n.register('twin-snack', {
     "takeTurn": "Здесь тупик. Пусть тянет другая голова · {head}."
   },
   "it": {
+    "ch6": "Caramella stella",
+    "ch7": "Due stelle",
+    "intro6": "Entrambe le teste mangiano stelle. Mele e bacche si scambiano.",
+    "intro7": "Ogni testa può mangiare le stelle. Ciascuna scambia di nuovo i frutti.",
+    "swapped": "Frutti scambiati!",
     "title": "Due golosoni",
     "help": "Come si gioca",
     "levels": "Livelli",

@@ -216,3 +216,15 @@ body:has(dialog[open]) .current{animation-play-state:paused}
 .chart-choice[data-fork]::before{content:attr(data-fork);position:absolute;left:2px;bottom:1px;color:#875425;font:700 13px/1 sans-serif}
 .chart-choice[aria-current][data-fork]::before{color:#ffdf8d}
 :root:lang(vi) { --display:"Palatino Linotype","Times New Roman",serif; }
+
+.bearing {
+  position:absolute; pointer-events:auto; touch-action:manipulation; padding:0; border:0;
+  background:transparent; width:16.66667%;height:16.66667%; border-radius:50%;
+}
+.bearing:enabled::after {
+  content:'↶'; position:absolute; bottom:3%; left:3%; padding:0 .15em; line-height:1.15;
+  font-size:clamp(12px,3cqmin,22px); font-weight:700; border-radius:50%; color:#593875;
+  background:#fffaf1; border:1px solid #785299;
+}
+#mirror-controls .bearing[aria-pressed=true] { background:transparent; box-shadow:inset 0 0 0 2px #704b90,0 0 0 1px #fffaf1; }
+.bearing[aria-pressed=true]::after { color:white; background:#674789; }

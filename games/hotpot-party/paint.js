@@ -131,6 +131,12 @@ function ingredient(f,time){
     if(ok)disk(0,0,r,null,'#fffbdc',Math.max(2,r*.108));
     ctx.beginPath();ctx.arc(0,0,r,-Math.PI/2,TAU*p-Math.PI/2);
     ctx.strokeStyle=ok?'#79a548':'#ffe3ab';ctx.lineWidth=Math.max(1.3,r*(ok?.085:.065));ctx.stroke();
+    if(f.dipping){
+      for(let i=0;i<3;i++){
+        const q=reduced.matches?.5:(time*2+i*.34)%1;
+        disk((-1.05+.22*i)*r,(-.45-.57*q)*r,r*(.09+.07*q),'#fff4c1','#ac5733',1.3);
+      }
+    }
     if(ok)mark(r*.66,-r*.68,Math.max(7,r*.4),state);
   }
   ctx.restore();

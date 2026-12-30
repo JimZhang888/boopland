@@ -355,7 +355,7 @@
    if(type==='help') {
      html=row(art(0)+icon('next')+art(4)+icon('next')+art(7))+paragraph('tip1')+
        row(art(1)+art(1)+icon('next')+art(11)+icon('next')+art(3))+
-       paragraph('tip2')+paragraph('tip3')+paragraph('tip4')+btn('close',t('ok'),'primary');
+       paragraph('tip2')+paragraph('tip3')+paragraph('tip4')+paragraph('tuneRule')+btn('close',t('ok'),'primary');
    }
    if(type==='menu') {
      html='<div class="grid">'+B.menu.map(([items,n,,par],i)=>{
@@ -377,11 +377,20 @@
    }
    if(type==='track') {
      title=t('chef',{n:id+1});
-     const list=tracks()[id];
-     const issues=future.events.filter(e=>e.id===id+1 && errors.includes(e.key) && e.key!=='missing');
-     const me=future.team[id];
+     const list=choice.preview||tracks()[id],trial=tracks();trial[id]=list;
+     const result=choice.preview?B.simulate(recipe,trial):future;
+     const tweak=(i,op,label,description=label+' 0.2 s')=>{
+       const attr=B.tune(list,i,op)?'':'disabled';
+       return '<button data-act="tune:'+op+':'+i+'" aria-label="'+(i+1)+' · '+description+'" '+attr+'>'+label+'</button>';
+     };
+     const issues=result.events.filter(e=>e.id===id+1 && errors.includes(e.key) && e.key!=='missing');
+     const me=result.team[id];
      if(me.state==='wait' && me.notice?.key==='missing') issues.push(me.notice);
-     html='<div class="log">'+list.map(([tick,i])=>'<div><time>'+seconds(tick)+'</time>'+art(food[i])+t(B.names[i])+'</div>').join('')+'</div>'+
+     html=(list.length?paragraph('tuneRule'):'')+
+       '<div class="log">'+list.map(([tick,i],j)=>'<div><time>'+seconds(tick)+'</time>'+art(food[i])+'<span>'+t(B.names[i])+'</span>'+
+         tweak(j,'swap','↑',t('tuneSwap'))+tweak(j,'earlier','−')+tweak(j,'later','+')+'</div>').join('')+'</div>'+
+       (list.length?'<strong class="center" role="status">'+t('forecast')+' · '+t('result',{n:result.served})+' · '+seconds(result.done||B.END)+'</strong>':'')+
+       (choice.preview?row(btn('commit',t('tuneApply'),'primary')+btn('discard',t('cancel'))):'')+
        (issues.length?'<p>'+issues.map(conflict).join(' · ')+'</p>':'')+
        (me.queue.length||me.state==='work'||me.state==='walk'?paragraph('late'):'')+
        paragraph('keep')+
@@ -408,6 +417,25 @@
    if(!a) return;
    const {id,free}=choice;
    if(a==='menu'||a==='free') return show(a);
+   if(a.startsWith('tune:')){
+     const [,op,j]=a.split(':');
+     const next=B.tune(choice.preview||tracks()[id],Number(j),op);
+     if(next){
+       choice.preview=next;panel();
+       $('content').querySelector('[data-act="'+a+'"]')?.focus({preventScroll:true});
+     }
+     return;
+   }
+   if(a==='discard'){choice.preview=null;panel();return}
+   if(a==='commit'&&choice.preview){
+     const revised=choice.preview;
+     close(false);
+     if(id===s.edit)s.draft=revised;else s.tracks[id]=revised;
+     s.tick=s.draft.at(-1)?.[0]||0;
+     loadShift();
+     if(ended())finish();else play(true);
+     return;
+   }
    if(a.startsWith('food')) {
      const item=a.at(-1);
      free.items=(free.items.includes(item)?free.items.replace(item,'')||item:[...free.items,item].sort().join(''));

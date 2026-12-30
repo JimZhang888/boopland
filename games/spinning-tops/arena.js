@@ -51,8 +51,21 @@
    if(l<.01)return false;
    const amount=tops[p.type].push*1.06*(1+p.balance*.21);
    p.vx+=x/l*amount;p.vy+=y/l*amount;
-   p.ready=time+1.4;p.spin-=.85;p.tilt*=.4;
+   p.counter=false;p.ready=time+1.4;p.spin-=.85;p.tilt*=.4;
    return true;
+ }
+ // Plant the point, trading forward movement for a brief glancing deflection.
+ // The same spring powers both moves. A mistimed parry leaves a long opening.
+ function parry(g,i=0){
+   const p=i?g.b:g.a,time=g.tick*dt;
+   if(g.winner!==null||p.ready>time+1e-9||p.spin<=6)return false;
+   p.vx*=.45;p.vy*=.45;p.tilt*=.45;p.spin-=.85;
+   p.counter=true;p.ready=time+1.4;
+   return true;
+ }
+ function stance(p,time){
+   const left=p.ready-time;
+   return p.counter?(left>1.1+1e-9?'parry':''):(left>.98?'dash':'');
  }
  function move(g,p){
    const s=tops[p.type],b=bowls[g.bowl],d=incline(g.bowl,p.x,p.y);
@@ -94,7 +107,11 @@
    if(approach<=0)return;
    const impulse=1.83*approach/inv;
    const slip=-ny*dvx+nx*dvy-(a.dir*a.spin*A.r+b.dir*b.spin*B.r)*.16;
-   const lateral=clamp(-slip/(3.5*inv),-.3*impulse,.3*impulse);
+   const time=(g.tick-1)*dt;
+   const guardA=stance(a,time)==='parry',guardB=stance(b,time)==='parry';
+   const twist=(guardA?a.dir:0)-(guardB?b.dir:0);
+   const limit=twist?.45:.3;
+   const lateral=clamp(-slip/(3.5*inv)+twist*.32*impulse,-limit*impulse,limit*impulse);
    const fx=nx*impulse-ny*lateral,fy=ny*impulse+nx*lateral;
    a.vx-=fx/A.mass;a.vy-=fy/A.mass;b.vx+=fx/B.mass;b.vy+=fy/B.mass;
    if(!g.contact&&approach>.1){
@@ -103,10 +120,10 @@
      const strikeB=Math.max(0,-(b.vx*nx+b.vy*ny)+impulse/B.mass);
      const apply=(p,s,f,relative)=>{
        // For the first 0.42 seconds of a dash, the top is upright and braced.
-       const attack=(p===a?b:a).ready-(g.tick-1)*dt>.98;
-       const brace=p.ready-(g.tick-1)*dt>.98;
+       const attack=stance(p===a?b:a,time)==='dash';
+       const defence=stance(p,time);
        const hit=(.7+impulse*2.7+f*2.8+Math.abs(lateral)*1.45)/s.inertia*
-         (brace?.49:1)*(attack?1.44:1);
+         (defence==='parry'?.24:defence==='dash'?.49:1)*(attack?1.44:1);
        p.spin-=hit*(1+.35*p.tilt+clamp(relative*.004,-.18,.18));
        p.tilt=Math.min(1.45,p.tilt+hit*.035*(1+p.balance*.42));p.hits++;
      };
@@ -139,5 +156,5 @@
      g.reason=!a.spin||!b.spin?'stop':'time';
    }
  }
- return {tops,bowls,dt,start,incline,boost,step};
+ return {tops,bowls,dt,start,incline,boost,parry,stance,step};
 });

@@ -13,17 +13,21 @@
   const loopParts=i=>t(i?'loopLive':'loop',{i,n:countSlot}).split(countSlot);
   if(loopParts(0).length!==2)return;
   const storage='boopland-clockwork-book-v1';
+  const puzzles=levels.map(ClockworkBook.reorder);
   const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
     merge(next, other, before) {
       if (!Array.isArray(other.sheets)) return;
       if (before.speed === next.speed && [1,2,4].includes(other.speed)) next.speed = other.speed;
-      next.sheets.forEach((page, i) => {
-        const incoming = other.sheets[i], level = levels[i], best = incoming?.best;
-        if (good(level, best) && (!page.best || best.code.length < page.best.code.length) &&
-            run(level, best.code, best.n).ok) page.best = best;
-        if (good(level, incoming?.draft) &&
-            JSON.stringify(page.draft) === JSON.stringify(before.sheets?.[i]?.draft)) page.draft = incoming.draft;
-      });
+      for(const [name,book] of [['sheets',levels],['sorting',puzzles]]){
+        if(!Array.isArray(other[name]))continue;
+        next[name].forEach((page, i) => {
+          const incoming = other[name][i], level = book[i], best = incoming?.best;
+          if (good(level, best) && (!page.best || best.code.length < page.best.code.length) &&
+              run(level, best.code, best.n).ok) page.best = best;
+          if (good(level, incoming?.draft) &&
+              JSON.stringify(page.draft) === JSON.stringify(before[name]?.[i]?.draft)) page.draft = incoming.draft;
+        });
+      }
     }
   });
   let store;
@@ -33,11 +37,16 @@
   function good(l,s){
     return !!s&&valid(l,s.code,s.n);
   }
-  const records=levels.map((l,i)=>{
-    const save=store.sheets[i]||{}, best=save.best;
-    return {draft:good(l,save.draft)?save.draft:{code:l.seed,n:l.initial},
-      best:good(l,best)&&run(l,best.code,best.n).ok?best:null};
-  });
+  let sorting=store.reorder===true && !window.BooplandFeed;
+  function loadPages(book,pages){
+    return book.map((l,i)=>{
+      const save=pages?.[i]||{}, best=save.best;
+      return {draft:good(l,save.draft)?save.draft:{code:l.seed,n:l.initial},
+        best:good(l,best)&&run(l,best.code,best.n).ok?best:null};
+    });
+  }
+  const ordinary=loadPages(levels,store.sheets), rearranged=loadPages(puzzles,store.sorting);
+  let records=sorting?rearranged:ordinary;
   const total=()=>records.filter(r=>r.best).length;
   const chapterDone=i=>records.slice(i*chapterSize,(i+1)*chapterSize).every(r=>r.best);
   let id,level,code,n,sel,history,trial,step,done,running=false,timer,modal='',hint=0,volatile=false;
@@ -45,7 +54,7 @@
   function save(setting){
     records[id].draft={code,n};
     try{
-      tabSave.setItem(storage,JSON.stringify({id,sheets:records,speed,sound}),setting);
+      tabSave.setItem(storage,JSON.stringify({id,sheets:ordinary,sorting:rearranged,reorder:sorting,speed,sound}),setting);
       volatile=false;
     }catch{volatile=true;}
   }
@@ -83,11 +92,22 @@
     label('zoom',t('zoom'),'zoom');
     label('close',t('close'));
     $('loopIcon').innerHTML=icon('loop');
-    const keys=$('keys'), many=level.tools.length>4;
-    keys.toggleAttribute('data-many',many);
-    keys.style.setProperty('--num',level.tools.length);
-    keys.style.setProperty('--cols',many?3:level.tools.length);
-    keys.innerHTML=[...level.tools].map(k=>'<button class="'+(k==='C'?'paint':'lr'.includes(k)?'cond':'')+'" data-key="'+k+'" title="'+t(k)+'" aria-label="'+t(k)+'">'+icon(k)+'<span>'+t(k)+'</span></button>').join('');
+    $('erase').hidden=sorting;
+    if(sorting)label('clear',t('againSort'),'reset',t('againSort'));
+    const keys=$('keys');
+    keys.classList.toggle('sorting',sorting);
+    if(sorting){
+      keys.removeAttribute('data-many');
+      keys.style.setProperty('--cols',2);
+      keys.innerHTML=['shiftLeft','shiftRight'].map((k,i)=>
+        '<button type="button" data-shift="'+(i?1:-1)+'"><b aria-hidden="true">'+(i?'→':'←')+'</b>'+t(k)+'</button>').join('');
+    }else{
+      const many=level.tools.length>4;
+      keys.toggleAttribute('data-many',many);
+      keys.style.setProperty('--num',level.tools.length);
+      keys.style.setProperty('--cols',many?3:level.tools.length);
+      keys.innerHTML=[...level.tools].map(k=>'<button class="'+(k==='C'?'paint':'lr'.includes(k)?'cond':'')+'" data-key="'+k+'" title="'+t(k)+'" aria-label="'+t(k)+'">'+icon(k)+'<span>'+t(k)+'</span></button>').join('');
+    }
     const cols=level.limit<=5?level.limit:Math.ceil(level.limit/2);
     $('tape').style.setProperty('--cols',cols);
     $('tape').style.setProperty('--tape',level.limit>5?'174px':'100px');
@@ -106,7 +126,7 @@
         Array.from(stack.children).forEach((other,j)=>other.setAttribute('aria-pressed',on&&i===j));
       };
     });
-    $('keys').querySelectorAll('button').forEach(b=>b.onclick=()=>write(b.dataset.key));
+    $('keys').querySelectorAll('button').forEach(b=>b.onclick=()=>sorting?shift(Number(b.dataset.shift)):write(b.dataset.key));
   }
   const letter=i=>'ABC'[i];
   function pause(){running=false;clearTimeout(timer);}
@@ -115,7 +135,8 @@
     trial=run(level,code,n);
   }
   function openLevel(i){
-    close();id=i;level=levels[i];
+    close();id=i;level=(sorting?puzzles:levels)[i];
+    records=sorting?rearranged:ordinary;
     ({code,n}=records[i].draft);
     sel=-1;history=[];hint=0;rewind();setup();save();render();
   }
@@ -130,7 +151,7 @@
   // The first page teaches editing. The indicated slot is also the write target,
   // including when a failed attempt has filled the strip or was saved on reload.
   function firstMove(){
-    if(id!==0||running||done||(step>0&&step<trial.last))return null;
+    if(sorting||id!==0||running||done||(step>0&&step<trial.last))return null;
     if(sel>=0&&code[sel]===level.solution[sel])return null;
     const pos=sel>=0?sel:[...level.solution].findIndex((k,i)=>code[i]!==k);
     if(pos>=0){
@@ -142,7 +163,7 @@
     return {button:$('play'),text:t('firstRun')};
   }
   function write(k){
-    if(!level.tools.includes(k))return;
+    if(sorting||!level.tools.includes(k))return;
     const move=firstMove();
     const at=move?.pos??(sel<0?code.length:sel);
     if(at===level.limit){
@@ -153,7 +174,7 @@
     edit(code.slice(0,at)+k+code.slice(at+1));
   }
   function erase(){
-    if(!code)return;
+    if(sorting||!code)return;
     const chosen=firstMove()?.pos??sel;
     const at=chosen>=0&&chosen<code.length?chosen:code.length-1;
     edit(code.slice(0,at)+code.slice(at+1));
@@ -162,7 +183,18 @@
     const old=history.pop();
     if(old)edit(old.code,old.n,false);
   }
+  function shift(delta){
+    if(!sorting)return;
+    const a=sel<0?(delta>0?0:code.length-1):sel;
+    const b=(a+delta+code.length)%code.length;
+    edit(ClockworkBook.swapSlots(code,a,b));sel=b;render();
+    $('tape').children[b]?.focus({preventScroll:true});
+  }
   function choose(i){
+    if(sorting&&sel>=0&&sel!==i){
+      edit(ClockworkBook.swapSlots(code,sel,i));
+      $('tape').children[i]?.focus({preventScroll:true});return;
+    }
     if(i>=code.length)sel=-1;
     else sel=sel===i?-1:i;
     rewind();render();
@@ -233,14 +265,15 @@
     $('play').classList.toggle('next',done);
     if(done)label('step',t('again'),'again');
     else label('step',t('step'),'step',t('step'));
-    $('goal').innerHTML='<span class="gold">★ </span>'+t('par',{n:level.solution.length});
+    if(sorting)$('goal').textContent='⇄ '+t('sortMode');
+    else $('goal').innerHTML='<span class="gold">★ </span>'+t('par',{n:level.solution.length});
   }
   function drawTape(err,move){
     const pos=step>0?(step-1)%code.length:-1;
     const fix=step===trial.last?trial.repair:null;
     const fault=move?(err?move.pos:-1):fix?(fix.pos??-1):err?.frame.issue?err.frame.pos:-1;
     const tape=$('tape');
-    const chosen=move?.pos??(step?-1:sel<0?code.length:sel);
+    const chosen=move?.pos??(step?-1:sel<0?(sorting?-1:code.length):sel);
     for(let j=0;j<level.limit;j++){
       let btn=tape.children[j];
       if(!btn){
@@ -298,7 +331,7 @@
   }
   function message(err,move){
     const box=$('message');
-    let msg=guide();
+    let msg=sorting?t('sortRule'):guide();
     box.className='';
     if(done){
       const world=worldOf(id);
@@ -315,7 +348,7 @@
       box.className='bad';
     }else if(step){
       msg=liveMessage(trial.sheets.length===1?0:-1);
-    }else if(sel>=0)msg=t('replace',{n:sel+1});
+    }else if(!sorting&&sel>=0)msg=t('replace',{n:sel+1});
     box.textContent=msg;
   }
   function render(moving=false){
@@ -374,13 +407,13 @@
     if(which==='album'){
       heading.textContent=t('book')+' · '+total()+' / '+levels.length;
       albumWorld=world;
-      body=album();
+      body='<button type="button" id="book-mode" data-do="switch">⇄ '+t(sorting?'writeMode':'sortMode')+'</button>'+album();
     }else if(which==='zoom'){
       heading.textContent=(id+1)+' · '+t('n'+id);
       body=magnify();
     }else if(which==='help'){
       heading.textContent=t('help');
-      body=paragraph('basic')+paragraph('edit')+paragraph('rules')+
+      body=paragraph('basic')+paragraph(sorting?'sortRule':'edit')+paragraph('rules')+
         '<div class="examples">'+[...level.tools].map(k=>chip(k)+' '+t(k)+' ').join('')+'</div>'+
         mechanisms().map(paragraph).join('')+'<p class="note">★ '+t('par',{n:level.solution.length})+'</p>';
     }else{
@@ -391,7 +424,7 @@
         body+='<h3>'+t('sample')+' · '+t('loop',{n:level.repeats})+'</h3><div class="examples">'+[...level.solution].map((k,i)=>i<hint?chip(k):'<span class="chip">?</span>').join('')+'</div>';
       }
       body+='<div class="actions"><button data-do="close">'+t('close')+'</button>'+
-          (id===0?'<button data-do="restart">'+t('firstRestart')+'</button>':'')+
+          (!sorting&&id===0?'<button data-do="restart">'+t('firstRestart')+'</button>':'')+
           (hint<level.solution.length?'<button class="next" data-do="reveal">'+t('reveal')+'</button>':'')+'</div>';
     }
     if(volatile)body+='<p class="note">'+t('volatile')+'</p>';
@@ -407,6 +440,9 @@
       show('zoom');
       const focus=b.dataset.detail!=null?'[aria-pressed=true]':'[data-do=tick]:enabled';
       ($('content').querySelector(focus)||$('content').querySelector('[data-do=rewind]')||$('close')).focus({preventScroll:true});
+    }
+    else if(b.dataset.do==='switch'){
+      sorting=!sorting;openLevel(id);
     }
     else if(b.dataset.world!=null){
       show('album',Number(b.dataset.world));
@@ -439,7 +475,7 @@
   $('less').onclick=()=>edit(code,n-1);
   $('more').onclick=()=>edit(code,n+1);
   $('undo').onclick=undo;
-  $('clear').onclick=()=>edit('');
+  $('clear').onclick=()=>sorting?edit(level.seed,level.initial):edit('');
   $('erase').onclick=erase;
   $('reset').onclick=()=>{sel=-1;rewind();render();};
   $('speed').onclick=()=>{speed=speed===4?1:speed*2;save();controls();};
@@ -453,7 +489,8 @@
     if($('modal').open||e.altKey||e.metaKey||e.ctrlKey)return;
     const k=e.key;
     const action={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'F',c:'C',C:'C',a:'l',d:'r',s:'S',S:'S'}[k];
-    if(action&&level.tools.includes(action)){unlock();write(action);}
+    if(sorting&&(k==='ArrowLeft'||k==='ArrowRight'))shift(k==='ArrowLeft'?-1:1);
+    else if(action&&level.tools.includes(action)){unlock();write(action);}
     else if(k==='Backspace'||k==='Delete')erase();
     else if(k==='Escape')$('reset').click();
     else if(k==='+'||k==='=')$('more').click();

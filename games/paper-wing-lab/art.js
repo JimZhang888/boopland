@@ -67,8 +67,8 @@ const WingArt=(()=>{
     // The terminal sample can be a partial step. Its index is not always floor(t*40).
     const ready=phase==='ready',done=phase==='done',p=done?run.trace[run.trace.length-1]:run.trace[Math.min(run.trace.length-1,Math.floor(elapsed*40))];
     const x0=Math.min(43,w*.105),floor=h-25;
-    const X=Math.max(10,(m.mode==='distance'?m.goal*1.24:m.mode==='land'?m.goal+m.tolerance:0),...m.gates.map(g=>g.x+1),ref?.x||0,!ready?run.x:0);
-    const Y=Math.max(3.4,...m.gates.map(g=>g.y+g.r),ref?.apex||0,!ready?run.apex:0);
+    const X=Math.max(10,(m.mode==='distance'?m.goal*1.24:m.mode==='land'?m.goal+m.tolerance:0),...m.gates.map(g=>g.x+1),ref?.x||0,!ready?Math.max(run.x,run.baseline?.x||0):0);
+    const Y=Math.max(3.4,...m.gates.map(g=>g.y+g.r),ref?.apex||0,!ready?Math.max(run.apex,run.baseline?.apex||0):0);
     const sx=(w-x0*2)/X,sy=(floor-Math.min(33,h*.16))/Y;
     const x=n=>x0+n*sx,y=n=>floor-n*sy;
     let dx=[1,2,5,10,20].find(n=>n*sx>38)||20;
@@ -112,7 +112,15 @@ const WingArt=(()=>{
       c.strokeStyle=color;c.lineWidth=2.2;c.setLineDash(style);c.stroke();c.setLineDash([])
     }
     if(ref)trace(ref,Infinity,'#b78768',[5,6]);
-    if(!ready)trace(run,elapsed,teal,[]);
+    if(!ready){
+      if(run.baseline&&!ref)trace(run.baseline,Infinity,'#b78768',[5,6]);
+      trace(run,elapsed,teal,[]);
+      if(run.baseline){
+        const start=run.trace[Math.floor(run.brake*40)];
+        c.save();c.translate(x(start.x),y(start.y));
+        path(c,'M-6 -14L0 -3 6 -14Z','#d96330','#fff9ed',1.5);c.restore()
+      }
+    }
     m.gates.forEach((g,i)=>ring(c,x(g.x),y(g.y),g.r*sy,mark.hits[i]&&p.x>=g.x));
     if(ready){
       const beforeRing=m.gates.length?Math.max(44,m.gates[0].x*sx-14):Infinity;

@@ -1,5 +1,7 @@
 BooplandI18n.register('nesting-trip', {
   'zh-CN': {
+    "twin": "双踏板",
+    "twinRule": "两个橙色踏板各留一层壳。过闸踩黄楔，再取回两层。",
     help: '玩法',
     map: '选关',
     moves: '步数',
@@ -63,6 +65,8 @@ BooplandI18n.register('nesting-trip', {
     post: '信拿到了，套到 2 层送进蓝色信箱。',
   },
   en: {
+    "twin": "Twin pads",
+    "twinRule": "Leave a shell on each orange pad. Cross to the wedge, then collect both shells.",
     help: 'How to play',
     map: 'Levels',
     moves: 'Moves',
@@ -127,6 +131,8 @@ BooplandI18n.register('nesting-trip', {
     post: 'Letter collected! Reach the blue mailbox at size 2.',
   },
   ja: {
+    "twin": "ダブル床スイッチ",
+    "twinRule": "オレンジの床2つに殻を1つずつ置く。黄色のくさびを踏んでから回収。",
     help: '遊び方',
     map: 'ステージ',
     moves: '手数',
@@ -190,6 +196,8 @@ BooplandI18n.register('nesting-trip', {
     post: '手紙を持って2段で青いポストへ。',
   },
   ko: {
+    "twin": "이중 발판",
+    "twinRule": "주황색 발판마다 껍질을 하나씩 남기고 노란 쐐기를 밟은 뒤 회수해요.",
     help: '게임 방법',
     map: '단계',
     moves: '이동',
@@ -253,6 +261,8 @@ BooplandI18n.register('nesting-trip', {
     post: '편지를 들고 2단으로 파란 우체통에 가요.',
   },
   fr: {
+    "twin": "Deux dalles",
+    "twinRule": "Pose une coque sur chaque dalle orange. Marche sur la cale jaune puis récupère les deux.",
     help: 'Comment jouer',
     map: 'Niveaux',
     moves: 'Coups',
@@ -317,6 +327,8 @@ BooplandI18n.register('nesting-trip', {
     post: 'Lettre en main ! Taille 2 à la boîte bleue.',
   },
   de: {
+    "twin": "Doppelplatten",
+    "twinRule": "Lege je eine Hülle auf beide orangen Platten. Tritt auf den Keil und hol beide zurück.",
     help: 'Spielregeln',
     map: 'Level',
     moves: 'Züge',
@@ -381,6 +393,8 @@ BooplandI18n.register('nesting-trip', {
     post: 'Mit dem Brief in Größe 2 zum blauen Kasten!',
   },
   es: {
+    "twin": "Dos placas",
+    "twinRule": "Deja una capa en cada placa naranja. Pisa la cuña amarilla y recupera ambas.",
     help: 'Cómo jugar',
     map: 'Niveles',
     moves: 'Pasos',
@@ -445,6 +459,8 @@ BooplandI18n.register('nesting-trip', {
     post: 'Ve al buzón azul con la carta y talla 2.',
   },
   'pt-BR': {
+    "twin": "Duas placas",
+    "twinRule": "Deixe uma camada em cada placa laranja. Pise na cunha amarela e recupere as duas.",
     help: 'Como jogar',
     map: 'Fases',
     moves: 'Jogadas',
@@ -509,6 +525,8 @@ BooplandI18n.register('nesting-trip', {
     post: 'Leve a carta à caixa azul com tamanho 2.',
   },
   "vi": {
+    "twin": "Hai bàn đạp",
+    "twinRule": "Đặt mỗi vỏ lên một bàn đạp cam. Giẫm nêm vàng rồi lấy lại cả hai.",
     "help": "Cách chơi",
     "map": "Chọn màn",
     "moves": "Số bước",
@@ -572,6 +590,8 @@ BooplandI18n.register('nesting-trip', {
     "post": "Đã lấy thư! Lồng thành hai lớp và đến hòm thư xanh."
   },
   "tr": {
+    "twin": "Çift plaka",
+    "twinRule": "Her turuncu plakaya bir kabuk bırak. Sarı kamaya basıp ikisini geri al.",
     "help": "Nasıl oynanır",
     "map": "Bölümler",
     "moves": "Hamle",
@@ -635,6 +655,8 @@ BooplandI18n.register('nesting-trip', {
     "post": "Mektubu aldın! İki katla mavi posta kutusuna git."
   },
   "id": {
+    "twin": "Dua pelat",
+    "twinRule": "Taruh satu cangkang di tiap pelat jingga. Injak pasak kuning lalu ambil keduanya.",
     "help": "Cara bermain",
     "map": "Level",
     "moves": "Langkah",
@@ -698,6 +720,8 @@ BooplandI18n.register('nesting-trip', {
     "post": "Surat sudah diambil! Pakai dua lapisan dan tuju kotak pos biru."
   },
   "zh-TW": {
+    "twin": "雙踏板",
+    "twinRule": "兩個橙色踏板各留一層殼。過閘踩黃楔，再取回兩層。",
     "help": "玩法",
     "map": "選關",
     "moves": "步數",
@@ -761,6 +785,8 @@ BooplandI18n.register('nesting-trip', {
     "post": "信拿到了，套到 2 層送進藍色信箱。"
   },
   "ru": {
+    "twin": "Две плиты",
+    "twinRule": "Оставьте по оболочке на каждой оранжевой плите. Наступите на клин и заберите обе.",
     "help": "Как играть",
     "map": "Уровни",
     "moves": "Ходы",
@@ -824,6 +850,8 @@ BooplandI18n.register('nesting-trip', {
     "post": "Письмо у вас! С двумя слоями дойдите до синего ящика."
   },
   "it": {
+    "twin": "Due pedane",
+    "twinRule": "Lascia un guscio su ogni pedana arancione. Premi il cuneo giallo e recupera i gusci.",
     "help": "Come si gioca",
     "map": "Livelli",
     "moves": "Mosse",

@@ -50,8 +50,16 @@ const EchoMaze = (() => {
     return [];
   }
   function pickup(g,p) { return g.items.find(a=>a.v==='*' && !distance(a,p))?.bit || 0; }
-  function range(g,p) {
-    return g.items.reduce((mask,a)=>a.v==='+' && distance(a,p)<=radius ? mask|a.bit : mask,0);
+  // A quarter-circle at twice the radius surveys the same area.
+  // The crystals still need a near-field hit, so a beam never unlocks
+  // a shortcut unavailable to the full pulse used by the route solver.
+  function inBeam(p,target,dir) {
+    if(!dir) return true;
+    const [dx,dy]=directions[dir], x=target.x-p.x,y=target.y-p.y;
+    return x*dx+y*dy>=Math.abs(x*dy-y*dx);
+  }
+  function range(g,p,dir) {
+    return g.items.reduce((mask,a)=>a.v==='+' && distance(a,p)<=radius && inBeam(p,a,dir) ? mask|a.bit : mask,0);
   }
   function pending(g,v) { return g.items.filter(a=>a.v===v && !(a.bit&g.mask)); }
   function finish(g) {
@@ -75,13 +83,15 @@ const EchoMaze = (() => {
     finish(g);
     return g.won?'won':p.via?'warp':old!==g.mask?'caught':!distance(p,g.exit)?'locked':'moved';
   }
-  function emit(g,time) {
+  function emit(g,time,dir) {
+    if(dir!==undefined && !Object.hasOwn(directions,dir))return false;
     if(g.won || g.lost || (g.pulse && time-g.pulse.time<duration) || !g.charges) return false;
-    g.pulse={...g.player,time};
+    const pulse=dir?{...g.player,dir}:g.player;
+    g.pulse={...pulse,time};
     g.charges--;
-    g.log+='p';
-    g.casts.push(g.player);
-    g.mask|=range(g,g.player);
+    g.log+=dir?dir[0].toUpperCase():'p';
+    g.casts.push(pulse);
+    g.mask|=range(g,g.player,dir);
     finish(g);
     return true;
   }
@@ -100,8 +110,9 @@ const EchoMaze = (() => {
     const g=start(level);
     for(const code of log) {
       const dir=names[codes.indexOf(code)];
-      if(code==='p') {
-        if(!emit(g,0)) return null;
+      if(code==='p' || 'URDL'.includes(code)) {
+        const beam=names['URDL'.indexOf(code)];
+        if(!emit(g,0,beam)) return null;
         g.pulse=null;
       } else if(code==='m') {
         if(!mark(g)) return null;
@@ -141,10 +152,10 @@ const EchoMaze = (() => {
   }
 
   // The original square of local sight and the radial sonar are independent.
-  function sight(g,x,y,reach=radius) {
+  function sight(g,x,y,reach=g.pulse?.dir?2*radius:radius) {
     if(!g.rows[y]?.[x]) return 0;
     if(Math.max(Math.abs(x-g.player.x),Math.abs(y-g.player.y))<=1) return 2;
-    return g.pulse && distance({x,y},g.pulse)<=reach ? 1 : 0;
+    return g.pulse && distance({x,y},g.pulse)<=reach && inBeam(g.pulse,{x,y},g.pulse.dir) ? 1 : 0;
   }
   return {maps,directions,start,move,emit,duration,radius,range,pending,mark,solve,sight,replay,neighbor,distance,walkPath};
 })();

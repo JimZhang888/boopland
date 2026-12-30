@@ -37,6 +37,8 @@ globalThis.Isles = {
     "31.113/111111/131A31/313111/B11111",
     "13A311/111311/131111/111B11/113331"
   ],
+  // With leaping enabled this start keeps island 8 drawn under perfect play.
+  leapStarts:{7:"11131/31.1B/11111/1A.13/13111"},
   arenas: [
     ".11B1/11111/11111/1A11.",
     "11B1./111../11111/..111/.1A11",

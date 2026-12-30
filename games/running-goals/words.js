@@ -1,5 +1,8 @@
 BooplandI18n.register('running-goals', {
   "zh-CN": {
+    "angleHint": "向中线斜拖按住，打出弧线球",
+    "curve": "弧线回球！",
+    "curveHelp": "向中线斜拖并按住，顶球后球向拖动侧弯。撞墙后弧线结束。键盘可用 ↑ 加左右键，熊队用 S 加 A 或 D。",
     "threeStars": "3∶0 获胜，或 3∶1 且挡球至少 2 次。",
     "blocks": "挡球",
     "statusPrimary": "兔队",
@@ -45,6 +48,9 @@ BooplandI18n.register('running-goals', {
     "bounce": "反弹"
   },
   "en": {
+    "angleHint": "Hold a diagonal drag toward midfield for spin",
+    "curve": "Curve shot!",
+    "curveHelp": "Drag diagonally toward midfield and hold to curve a block sideways until it hits a wall. Hold ↑ with left or right, or S with A or D for Bear.",
     "threeStars": "Win 3–0, or win 3–1 with at least 2 blocks.",
     "blocks": "Blocks",
     "statusPrimary": "Rabbit",
@@ -90,6 +96,9 @@ BooplandI18n.register('running-goals', {
     "bounce": "Rebounds"
   },
   "ja": {
+    "angleHint": "中央へ斜めに引いたまま弾くとカーブ",
+    "curve": "カーブ返球！",
+    "curveHelp": "中央へ斜めに引き、押したまま弾くと横に曲がります。壁で効果は終了。↑と左右、クマはSとAかD。",
     "threeStars": "3対0で勝つか、2回以上ブロックして3対1で勝とう。",
     "blocks": "ブロック",
     "statusPrimary": "ウサギ",
@@ -135,6 +144,9 @@ BooplandI18n.register('running-goals', {
     "bounce": "反射"
   },
   "ko": {
+    "angleHint": "중앙을 향해 대각선으로 끌고 눌러 커브 슛",
+    "curve": "커브 슛!",
+    "curveHelp": "중앙으로 대각선으로 끌어 누르면 공이 휘어요. 벽에 닿으면 끝나요. ↑와 좌우키, 곰은 S와 A나 D를 눌러요.",
     "threeStars": "3 대 0으로 이기거나 2번 이상 막고 3 대 1로 이기세요.",
     "blocks": "막기",
     "statusPrimary": "토끼",
@@ -180,6 +192,9 @@ BooplandI18n.register('running-goals', {
     "bounce": "반사"
   },
   "fr": {
+    "angleHint": "Glissez en diagonale vers le centre et maintenez pour l’effet",
+    "curve": "Tir courbé !",
+    "curveHelp": "Glissez en diagonale vers le centre et maintenez pour courber le renvoi jusqu’au mur. ↑ et gauche ou droite, S et A ou D pour Ours.",
     "threeStars": "Gagne 3 à 0, ou 3 à 1 avec au moins 2 parades.",
     "blocks": "Parades",
     "statusPrimary": "Lapin",
@@ -225,6 +240,9 @@ BooplandI18n.register('running-goals', {
     "bounce": "Rebonds"
   },
   "de": {
+    "angleHint": "Für Effet schräg zur Mitte ziehen und halten",
+    "curve": "Effetball!",
+    "curveHelp": "Schräg zur Mitte ziehen und halten. Der Abpraller dreht bis zur Wand ab. ↑ mit links oder rechts, für Bär S mit A oder D.",
     "threeStars": "Gewinne 3:0 oder 3:1 mit mindestens 2 Blocks.",
     "blocks": "Blocks",
     "statusPrimary": "Hase",
@@ -270,6 +288,9 @@ BooplandI18n.register('running-goals', {
     "bounce": "Abpraller"
   },
   "es": {
+    "angleHint": "Arrastra en diagonal al centro y mantén para dar efecto",
+    "curve": "¡Tiro con efecto!",
+    "curveHelp": "Arrastra en diagonal hacia el centro y mantén para curvar el rebote hasta la pared. Usa ↑ y un lado, o S con A o D para Oso.",
     "threeStars": "Gana 3–0 o 3–1 con al menos 2 bloqueos.",
     "blocks": "Bloqueos",
     "statusPrimary": "Conejo",
@@ -315,6 +336,9 @@ BooplandI18n.register('running-goals', {
     "bounce": "Rebotes"
   },
   "pt-BR": {
+    "angleHint": "Arraste na diagonal para o centro e segure para dar efeito",
+    "curve": "Bola com efeito!",
+    "curveHelp": "Arraste na diagonal para o centro e segure para curvar a rebatida até a parede. Use ↑ e esquerda ou direita, ou S com A ou D para Urso.",
     "threeStars": "Vença por 3 a 0 ou 3 a 1 com pelo menos 2 bloqueios.",
     "blocks": "Bloqueios",
     "statusPrimary": "Coelho",
@@ -360,6 +384,9 @@ BooplandI18n.register('running-goals', {
     "bounce": "Rebotes"
   },
   "vi": {
+    "angleHint": "Kéo chéo về giữa sân và giữ để tạo xoáy",
+    "curve": "Bóng xoáy!",
+    "curveHelp": "Kéo chéo về giữa sân rồi giữ để bóng bật cong đến khi chạm tường. Dùng ↑ với trái hoặc phải, Gấu dùng S với A hoặc D.",
     "threeStars": "Thắng 3–0 hoặc thắng 3–1 và chặn ít nhất 2 lần.",
     "blocks": "Chặn bóng",
     "statusPrimary": "Thỏ",
@@ -405,6 +432,9 @@ BooplandI18n.register('running-goals', {
     "bounce": "Bật bóng"
   },
   "tr": {
+    "angleHint": "Falso için ortaya çapraz sürükleyip tut",
+    "curve": "Falso!",
+    "curveHelp": "Ortaya çapraz sürükleyip tut. Top duvara kadar yana kıvrılır. ↑ ile sağ veya sol, Ayı için S ile A veya D.",
     "threeStars": "3–0 kazan veya en az 2 blokla 3–1 kazan.",
     "blocks": "Blok",
     "statusPrimary": "Tavşan",
@@ -450,6 +480,9 @@ BooplandI18n.register('running-goals', {
     "bounce": "Sekme"
   },
   "id": {
+    "angleHint": "Tarik serong ke tengah dan tahan untuk efek putar",
+    "curve": "Bola melengkung!",
+    "curveHelp": "Tarik serong ke tengah dan tahan agar bola berbelok hingga dinding. Tekan ↑ dan kiri atau kanan, Beruang pakai S dan A atau D.",
     "threeStars": "Menang 3–0, atau 3–1 dengan setidaknya 2 blok.",
     "blocks": "Blok",
     "statusPrimary": "Kelinci",
@@ -495,6 +528,9 @@ BooplandI18n.register('running-goals', {
     "bounce": "Pantulan"
   },
   "zh-TW": {
+    "angleHint": "向中線斜拖按住，打出弧線球",
+    "curve": "弧線回球！",
+    "curveHelp": "向中線斜拖並按住，頂球後球向拖動側彎。撞牆後弧線結束。鍵盤可用 ↑ 加左右鍵，熊隊用 S 加 A 或 D。",
     "threeStars": "3∶0 獲勝，或 3∶1 且擋球至少 2 次。",
     "blocks": "擋球",
     "statusPrimary": "兔隊",
@@ -540,6 +576,9 @@ BooplandI18n.register('running-goals', {
     "bounce": "反彈"
   },
   "ru": {
+    "angleHint": "Для подкрутки тяните по диагонали к центру и держите",
+    "curve": "Кручёный мяч!",
+    "curveHelp": "Потяните по диагонали к центру и удерживайте. Мяч закрутится до удара о стенку. Нажмите ↑ и вбок, для медведя S и A или D.",
     "threeStars": "Выиграй 3:0 или 3:1 с двумя блоками или больше.",
     "blocks": "Блоки",
     "statusPrimary": "Кролик",
@@ -585,6 +624,9 @@ BooplandI18n.register('running-goals', {
     "bounce": "Отскоки"
   },
   "it": {
+    "angleHint": "Trascina in diagonale al centro e tieni premuto per dare effetto",
+    "curve": "Tiro a effetto!",
+    "curveHelp": "Trascina in diagonale verso il centro e tieni premuto per curvare il rimbalzo fino al muro. Usa ↑ con sinistra o destra, S con A o D per Orso.",
     "threeStars": "Vinci 3–0 o 3–1 con almeno 2 parate.",
     "blocks": "Parate",
     "statusPrimary": "Coniglio",

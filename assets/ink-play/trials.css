@@ -1,0 +1,20 @@
+#bar #challenge {
+  background: #e2f3e9;
+  color: #14604e;
+  border-color: #9cc7af;
+  min-width: 44px;
+  padding: 5px 7px;
+  line-height: 1.1;
+  white-space: normal;
+}
+#bar #challenge[aria-pressed="true"] {
+  color: white;
+  background: #186855;
+}
+#challenge span {
+  display: none;
+}
+@media (min-width: 510px) and (max-width: 779px) and (min-height: 650px),
+       (min-width: 1100px) and (min-height: 600px) {
+  #challenge span { display: inline; margin-inline-start: 4px; }
+}

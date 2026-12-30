@@ -123,17 +123,25 @@
     );
   const draw = (s, { selected, focus, fx, tool }) => {
     if (fx) s = fx.state;
-    const mask = selected?.mask || 0,
+    const mask = selected?.mask ?? s.reserved ?? 0,
+      next = selected?.next || 0,
       day = selected?.day ?? Math.min(s.day, s.days.length - 1),
       browsing = day !== s.day || (s.market.length > 0 && selected?.day != null);
     const post = s.end ? s : rules.apply(s, mask);
+    const planning = day === s.day + 1 && !post.end;
+    const after = planning ? rules.apply(post, next) : post;
     let v = browsing && day !== s.day ? post : s;
-    while (!v.end && v.day < day) v = rules.apply(v, 0);
+    while (!v.end && v.day < day) v = rules.apply(v, v.day === post.day ? next : 0);
     v = { ...v, day };
     const festival = s.market.length > 0,
       dy = festival ? 54 : 0;
     let bill = 0,
-      legal = rules.moves(s);
+      legal = rules.dispatches(planning ? post : s);
+    const bookings = s.jobs.slice();
+    for (const [date, picks] of [[s, mask], [post, next]])
+      if (!date.end)
+        for (let j = 0; j < 3; j++)
+          if ((picks >> j) & 1) bookings.push(rules.plan(date, j));
     let art =
       soft(10, 8, 380, 55, '#f1ead2', L) +
       shield(31, 34, 0.9) +
@@ -151,11 +159,7 @@
       target(328, 34, s.par);
     const gap = 380 / s.days.length;
     art += loop(s.days.length, (i) => {
-      const plans = (
-        mask && !s.end
-          ? [...s.jobs, ...[0, 1, 2].filter((j) => (mask >> j) & 1).map((j) => rules.plan(s, j))]
-          : s.jobs
-      ).filter((k) => k.due === i + 1);
+      const plans = bookings.filter((k) => k.due === i + 1);
       let due = plans.reduce((z, w) => z + w.cost + Number(w.type === 0), 0);
       let tile = g(
         10 + gap * (i + 0.5),
@@ -177,6 +181,8 @@
               ? pen(0, 18, '+' + due, 16, J)
               : dot(0, 11, 2, L)),
       );
+      if (i === s.day + 1 && next)
+        tile += Ink.tick(10 + gap * (i + 0.5) + gap * 0.31, 83, 0.65);
       const need = s.market[i];
       if (need?.length) {
         const met = rules.award(need, plans);
@@ -200,8 +206,9 @@
     });
     art += loop(3, (i) => {
       let a = rules.plan(v, i),
-        on = !browsing && (mask >> i) & 1,
-        can = legal.includes(mask ^ (1 << i)) && !browsing;
+        chosen = planning ? next : mask,
+        on = (!browsing || planning) && (chosen >> i) & 1,
+        can = legal.includes(chosen ^ (1 << i)) && (!browsing || planning);
       const [x, y] = [71 + i * 129, 247 + dy];
       bill += on ? a.cost : 0;
       const tile = g(
@@ -225,11 +232,15 @@
         i: i + 1, who: T(['bear', 'rabbit', 'cat'][a.type]),
         cost: a.cost, when: T('due', { n: a.due }), pay: a.price,
       });
-      return hit(i, tile, label, !!on);
+      // A reservation belongs to a different day. Give it a distinct focus
+      // target so leaving the forecast restores today's selected contract.
+      return planning
+        ? hit(i + 10, tile, dayLabel(day + 1) + ' · ' + label, !!on)
+        : hit(i, tile, label, !!on);
     });
     const need = s.market[day];
     if (browsing && need?.length) {
-      const jobs = day === s.day ? post.home : v.jobs.filter((job) => job.due === day + 1);
+      const jobs = day === s.day || planning ? after.home || [] : v.jobs.filter((job) => job.due === day + 1);
       const ok = rules.award(need, jobs);
       art += soft(16, 406, 368, 54, ok ? '#e2eeca' : ivory, L, 11);
       art +=
@@ -245,36 +256,52 @@
         coin(297, 433, 0.87) +
         pen(336, 440, '+6', 20, ok ? J : stone);
     } else
-      art += browsing
+      art += browsing && !planning
         ? pageNote(T('forecast', { n: day + 1 }), 200, 387 + dy)
         : shield(53, 379 + dy, 0.77) +
-          pen(116, 385 + dy, s.supply + ' → ' + post.supply) +
+          pen(116, 385 + dy, v.supply + ' → ' + after.supply) +
           coin(211, 378 + dy, 0.86) +
-          pen(299, 385 + dy, s.cash + ' → ' + post.cash);
+          pen(299, 385 + dy, v.cash + ' → ' + after.cash);
     return {
       art,
       h: 410 + dy,
       count: dayLabel(Math.min(s.day + 1, s.days.length)) + '/' + s.days.length,
-      note: browsing
-        ? T('preview')
+      note: planning ? T('plan')
+        : selected?.conflict ? T('clash')
+        : browsing ? T('forecast', { n: day + 1 })
+        : next ? T('booked')
+        : s.reserved && selected == null ? T('savedPlan')
         : mask
           ? T('return')
           : rules.transfer(s)
             ? T('relay')
             : T(festival ? 'trialTip' : 'quick'),
       buttons: browsing
-        ? tool('clear', T('resume'), 'strong')
-        : tool('clear', T('select'), '', !mask) +
+        ? (planning && next ? tool('drop', T('select')) : '') +
+          tool('clear', T(planning && next ? 'hold' : 'resume'), 'strong')
+        : tool('clear', T('select'), '', !mask && !next) +
           tool('ok', mask ? T('loan') + ' ×' + bill : T('wait'), mask ? 'strong' : ''),
     };
   };
   finish({
     draw,
     select(s, m, u) {
-      if (m === 'clear') return { selected: u?.day != null && u.mask ? { mask: u.mask } : null };
-      if (m === 'ok') return { move: u?.mask || 0 };
-      if (m >= 40) return { selected: { mask: u?.mask || 0, day: m - 40 } };
-      return { selected: { mask: (u?.mask || 0) ^ (1 << m) } };
+      const mask = u?.mask ?? s.reserved ?? 0, next = u?.next || 0;
+      if (m === 'clear') {
+        if (u?.day != null) return { selected: next || mask !== (s.reserved ?? 0) ? { mask, next } : null };
+        return { selected: s.reserved ? { mask: 0 } : null };
+      }
+      if (m === 'drop') return { selected: { ...u, next: 0 } };
+      if (m === 'ok') return { move: mask | (next << 3) };
+      if (m >= 40) {
+        if (m - 40 === s.day && !s.market.length) return { selected: { mask, next } };
+        return { selected: { mask, next, day: m - 40 } };
+      }
+      if (m >= 10 && m < 13 && u?.day === s.day + 1)
+        return { selected: { ...u, next: next ^ (1 << (m - 10)) } };
+      const changed = mask ^ (1 << m);
+      const conflict = next !== 0 && !rules.moves(s).includes(changed | (next << 3));
+      return { selected: { mask: changed, next: conflict ? 0 : next, conflict } };
     },
     guide: (m) => (m ? [0, 1, 2].filter((i) => (m >> i) & 1) : ['ok']),
     animate: (s, u) => [

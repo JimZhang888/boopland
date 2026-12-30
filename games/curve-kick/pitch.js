@@ -40,12 +40,13 @@
   const speed = (c, power) => (18.2 + c.d * .255) * (1 + power * .415);
   const wallZ = c => c.d - Math.min(9.15, c.d * .54);
   const wallX = c => c.x * wallZ(c) / c.d + c.shift;
-  const spacing = .91;
+  const spacing = .91, period = 4.8, reach = 1.85;
+  const sweepX = (c,t) => wallX(c) + (c.patrol ? reach*Math.sin(2*Math.PI*((c.startAt||0)+t)/period) : 0);
   function wall(c, t) {
     const z = wallZ(c);
     const phase = clamp((t - .155) / .465, 0, 1);
     const h = c.jump ? .69 * Math.sin(Math.PI * phase) : 0;
-    return Array.from({length:c.n}, (_,i) => v3(wallX(c) + (i - (c.n-1)*.5) * spacing, h, z));
+    return Array.from({length:c.n}, (_,i) => v3(sweepX(c,t) + (i - (c.n-1)*.5) * spacing, h, z));
   }
 
   // Saved samples of the pose are shared by rendering, replays and swept hit tests.
@@ -224,7 +225,7 @@
         if(solve && to.z<=-R)return crossing(-R);
         if(solve && !hit){p=to;break;}
         const atWall=crossing(wallZ(c));
-        if(atWall && !wallPass && Math.abs(atWall.x-wallX(c))<=c.n*spacing*.5) {
+        if(atWall && !wallPass && Math.abs(atWall.x-sweepX(c,at))<=c.n*spacing*.5) {
           wallPass = atWall.y>1.8?'over':atWall.y<.68?'under':'through';
         }
         c.gates.forEach(([x,y,z,r],ix)=>{
@@ -290,7 +291,7 @@
   function cupPoints(scores){
     return scores.reduce((total,n,i)=>total+n+(n&&scores[i-1]?1:0),0);
   }
-  const api={R,G,H,TUBE,DT,v3,len,add,sub,lerp3,mix,clamp,wallX,wallZ,spacing,wall,keeper,
+  const api={R,G,H,TUBE,DT,v3,len,add,sub,lerp3,mix,clamp,wallX,wallZ,spacing,wall,keeper,period,reach,sweepX,
     initial,courses,simulate,launch,sweep,strokeSpin,aimAt,drift,spinValue,newCup,cupCourse,cupPoints};
   if(typeof module==='object' && module.exports) module.exports=api;
   else root.CurvePitch=api;

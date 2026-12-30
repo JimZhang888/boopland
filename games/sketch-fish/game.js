@@ -361,20 +361,20 @@
       "Guarda il percorso in alto a sinistra. Ingrandisci la pinna sinistra per virare a destra.",
     ],
     shift: [
-      '拖双箭头挪动鱼鳍，越靠尾巴转弯越急。',
-      'Drag the double arrows. Fins near the tail turn faster.',
-      '上下矢印でヒレを移動。尾に近いほど急に曲がるよ。',
-      '화살표를 끌어 보세요. 꼬리 근처면 더 급하게 돌아요.',
-      'Glissez les flèches. Près de la queue, le virage se resserre.',
-      'Ziehe die Pfeile. Nahe am Schwanz wird die Kurve enger.',
-      'Arrastra las flechas. Cerca de la cola, el giro se cierra.',
-      'Arraste as setas. Perto da cauda, a curva fica mais fechada.',
-      "Kéo mũi tên hai đầu để dịch vây. Càng gần đuôi, cá càng ngoặt gấp.",
-      "Çift oku sürükleyerek yüzgeci taşı. Kuyruğa yaklaştıkça dönüş keskinleşir.",
-      "Geser sirip lewat panah ganda. Makin dekat ke ekor, makin tajam belokannya.",
-      "拖雙箭頭挪動魚鰭，越靠尾巴轉彎越急。",
-      "Потяните за двойную стрелку. Чем ближе плавник к хвосту, тем круче поворот.",
-      "Trascina la doppia freccia per spostare la pinna. Più è vicina alla coda, più stretta è la curva.",
+      "横拖箭头调鳍宽，往尾巴拖转得更急。",
+      "Drag sideways to resize fins, toward the tail for tighter turns.",
+      "矢印を横に引くとひれの幅が変わり、尾に寄せると急旋回。",
+      "화살표를 옆으로 끌어 폭을 바꾸고, 꼬리 쪽으로 당겨 급회전해요.",
+      "Tirez de côté pour élargir la nageoire ou vers la queue pour mieux virer.",
+      "Seitlich ziehen ändert die Breite, zum Schwanz hin wird die Kurve enger.",
+      "Arrastra de lado para ajustar el ancho o hacia la cola para girar más.",
+      "Arraste para os lados para ajustar a largura ou para a cauda para virar mais.",
+      "Kéo ngang chỉnh độ rộng vây. Kéo gần đuôi để rẽ gấp.",
+      "Eni ayarlamak için yana, dar dönüş için kuyruğa doğru sürükle.",
+      "Geser ke samping untuk mengatur lebar, ke ekor untuk belokan tajam.",
+      "橫拖箭頭調鰭寬，往尾巴拖轉得更急。",
+      "Тяните вбок для ширины, к хвосту для крутого поворота.",
+      "Trascina di lato per variare la larghezza, verso la coda per curve strette.",
     ],
     extra: [
       '上下拖鱼鳍上的双箭头可调整位置。收藏后，从作品册打开鱼缸就能一起游。',
@@ -1046,7 +1046,7 @@
     body.tabIndex = 0;
     body.setAttribute('role', 'region');
     body.setAttribute('aria-label', t('help'));
-    body.append(element('p', t('desc')), element('p', t('guide')));
+    body.append(element('p', t('desc')), element('p', t('guide')), element('p', t('shift')));
     if (text.extra) body.append(element('p', t('extra')));
     body.append(element('h2', t('branch')), element('p', t('rules')), element('p', t('keys'), 'keys'));
     sheet.append(body, button(t('resume'), close, 'prime'));
@@ -1268,8 +1268,20 @@
       });
       return [clamp(force / 7100, -1.4, 1.4), min(342, 157 + thrust / 66)];
     }
-    function route() {
-      const [curve, length] = model(S.fins);
+    // Stretch along the fin root so that a change in span preserves the drawn outline.
+    // Always use the original stroke, even if the handle is dragged against an edge.
+    function trimFin(fin, side, dx, dy) {
+      const root = fin[0][0], direction = side ? 1 : -1;
+      const width = max(...fin.map(([x]) => abs(x - root)));
+      const limit = side ? 464 - root : root - 16;
+      const span = clamp(width + direction * dx, min(14, width), max(width, limit));
+      const scale = width ? span / width : 1;
+      const ys = fin.map(([, y]) => y);
+      const offset = round(clamp(dy, max(137 - fin[0][1], 66 - min(...ys)), min(283 - fin[0][1], 397 - max(...ys))));
+      return fin.map(([x, y]) => [scale === 1 ? x : root + round((x - root) * scale * 100) / 100, y + offset]);
+    }
+    function route(fins = S.fins) {
+      const [curve, length] = model(fins);
       const n = level < 3 ? 1 : level < 8 ? 2 : 3,
         last = level < 3 ? 244 : level < 8 ? 284 : 318;
       const aims = free ? [] : range(n, i => arc(bends[level], last - (n - 1 - i) * 89));
@@ -1377,6 +1389,11 @@
     }
     function rings(pre, tt) {
       const { aims, pts, tol } = route();
+      if (pre && U.orig) {
+        const original = S.fins.slice();
+        original[U.drag] = U.orig;
+        line(chain(route(original).pts.map(([x, y]) => [x, y])), '#77654870', 5);
+      }
       if (pre) line(chain(pts.map(([x, y]) => [x, y])), '#3c706c', 6, [8, 9]);
       else line(chain(pts.slice(0, round(100 * tt)).map(([x, y]) => [x, y])), '#fffbdd', 3, [5, 7]);
       for (const [x, y] of aims) {
@@ -1639,8 +1656,9 @@
           for (let i = 0; i < 2; i++)
             if (S.fins[i])
               at(...grip(i), () => {
-                circle(0, 0, 14, '#fff7d9dc', green, 1.8);
-                line('M-5 -4L0 -10L5 -4M0 -9V9M-5 4L0 10L5 4', green, 2.4);
+                circle(0, 0, 17, U.drag === i ? '#ffe59c' : '#fff7d9ef', green, 1.8);
+                for (const angle of [0, pi / 2])
+                  at(0, 0, () => line('M-4 -8L0 -12L4 -8M0 -11V11M-4 8L0 12L4 8', green, 2.1), angle);
               });
       },
       busy: () => !!(U.exhibit || U.run),
@@ -1680,6 +1698,7 @@
           if (S.fins[i] && dist(x, y, ...grip(i)) < 25) {
             remember();
             U.drag = i;
+            U.x0 = x;
             U.y0 = y;
             U.orig = clone(S.fins[i]);
             S.last = i;
@@ -1700,12 +1719,7 @@
       },
       move(x, y) {
         if (U.orig) {
-          let minY = min(...U.orig.map(v => v[1])),
-            maxY = max(...U.orig.map(v => v[1]));
-          const dy = round(
-            clamp(y - U.y0, max(137 - U.orig[0][1], 66 - minY), min(283 - U.orig[0][1], 397 - maxY)),
-          );
-          S.fins[U.drag] = U.orig.map(([x, y]) => [x, y + dy]);
+          S.fins[U.drag] = trimFin(U.orig, U.drag, round(x - U.x0), y - U.y0);
           return;
         }
         if (!U.pts) return;
@@ -1773,7 +1787,7 @@
                   ? 'fin'
                   : S.fins.some(f => !f)
                     ? 'one'
-                    : free || level
+                    : U.orig || free || level || abs(model(S.fins)[0]) > 0.1
                       ? 'shift'
                       : 'two',
         ),

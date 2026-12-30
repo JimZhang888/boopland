@@ -4,6 +4,7 @@ const InkLogic = (() => {
   function board([ink, par, ...rows]) {
     const n = rows.length, tiles = rows.join(''), walls = [], bubbles = [], fruit = [];
     const dock = tiles.indexOf('S');
+    const flow=Array.from(tiles,c=>'^>v<'.indexOf(c));
     let start;
     for (let i = 0; i < tiles.length; i++) {
       const cell = tiles[i];
@@ -22,7 +23,7 @@ const InkLogic = (() => {
     }));
     const bits = list => Array.from(tiles, (_, i) => list.includes(i) ? 1 << list.indexOf(i) : 0);
     const initial = {p:start, ink, b:(1<<bubbles.length)-1, f:(1<<fruit.length)-1};
-    return {initial, n, par, dock, walls, bubbles, fruit, ray, bubbleAt:bits(bubbles), fruitAt:bits(fruit)};
+    return {initial, n, par, dock, flow, walls, bubbles, fruit, ray, bubbleAt:bits(bubbles), fruitAt:bits(fruit)};
   }
   function move(map, s, d) {
     const lines = map.ray[s.p];
@@ -37,10 +38,17 @@ const InkLogic = (() => {
       if (s.b & map.bubbleAt[recoil[k]]) break;
       p = recoil[k];
     }
-    const crossed = p === recoil[1] && (s.f & map.fruitAt[recoil[0]]) ? recoil[0] : -1;
+    // Only landing on a stream triggers it. Water carries the octopus one
+    // cell, once per shot. Refill at the final position, not along the way.
+    const landing=p, dir=map.flow[p];
+    if(p!==s.p && dir>=0){
+      const to=map.ray[p][dir][0];
+      if(to!==undefined && !(s.b & map.bubbleAt[to]))p=to;
+    }
+    const crossed = landing === recoil[1] && p !== recoil[0] && (s.f & map.fruitAt[recoil[0]]) ? recoil[0] : -1;
     const eat = s.f & map.fruitAt[p];
     const next = {p, ink:s.ink - 1 + (eat ? 2 : 0), b:s.b & ~map.bubbleAt[hit], f:s.f & ~eat};
-    return {next, hit, eat, crossed, end:hit < 0 ? (line.at(-1) ?? s.p) : hit};
+    return {next, hit, eat, crossed, landing, end:hit < 0 ? (line.at(-1) ?? s.p) : hit};
   }
   function count(mask) {
     let n = 0;

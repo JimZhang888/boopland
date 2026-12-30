@@ -48,11 +48,20 @@
       return i===b.paths.length-1;
     });
   }
-  const book={index:0, runs:{}, awards:{}, paused:false, mix:false, basket:null};
+  const book={rush:{i:0,path:'',wins:{}},index:0, runs:{}, awards:{}, paused:false, mix:false, basket:null};
   const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
     scores: { awards: 'max' },
     levels: ['runs'],
     merge(next, other, before) {
+      if(next.rush && other.rush){
+        for(const [i,path] of Object.entries(other.rush.wins||{})){
+          if(!next.rush.wins[i] && Orchard.ending(+i,path)?.result==='clear')next.rush.wins[i]=path;
+        }
+        if(before.rush?.i===next.rush.i && before.rush.path===next.rush.path &&
+           Orchard.ending(other.rush.i,other.rush.path)){
+          next.rush.i=other.rush.i;next.rush.path=other.rush.path||'';
+        }
+      }
       if (validBasket(other.basket) && JSON.stringify(next.basket) === JSON.stringify(before.basket))
         next.basket = other.basket;
     }
@@ -62,6 +71,14 @@
     const data=JSON.parse(tabSave.getItem(padKey));
     if (validIndex(data?.index)) {
       book.index=data.index;
+      if(data.rush&&Orchard.ending(data.rush.i,data.rush.path)){
+        book.rush.i=data.rush.i;book.rush.path=data.rush.path||'';
+        for(let i=0;i<Orchard.endingCount;i++){
+          const path=data.rush.wins?.[i];
+          if(Orchard.ending(i,path)?.result==='clear')book.rush.wins[i]=path;
+        }
+        book.rushOpen=data.rushOpen===true;
+      }
       book.paused=data.paused===true;
       if(validBasket(data.basket)){
         book.basket=data.basket;
@@ -339,7 +356,7 @@
 
   // Dialog contents are rebuilt from the run on every language change.
   function shut() {
-    panel.close();overlay='';book.paused=false;save();wake();
+    panel.close();overlay='';book.paused=false;book.rushOpen=false;save();wake();
     if(prevFocus?.isConnected && !prevFocus.disabled && padMode)prevFocus.focus({preventScroll:true});
   }
   function dismiss() {
@@ -352,7 +369,7 @@
   function open(type,from='') {
     if (!overlay)prevFocus=document.activeElement;
     returnPage=from;
-    overlay=type;
+    overlay=type;book.rushOpen=type==='rush';
     clearTimeout(blinkTimer);
     book.paused=type==='pause'||from==='pause';
     save();renderDialog();
@@ -374,6 +391,20 @@
     if(padMode && target)target.classList.add('padfocus');
     target?.scrollIntoView({block:'nearest'});
   }
+  function routeEnding(command){
+    const r=book.rush, turn=Orchard.ending(r.i,r.path);
+    if(command==='next' && turn.result==='clear'){
+      r.i=(r.i+1)%Orchard.endingCount;r.path='';
+    }else if(command==='undo')r.path=r.path.slice(0,-1);
+    else if(command==='retry')r.path='';
+    else if(turn.result==='play' && directions.includes(command)){
+      const next=Orchard.ending(r.i,r.path+command);
+      if(!next)return;
+      r.path=next.state.path;
+      if(next.result==='clear')r.wins[r.i]=r.path;
+    }else return;
+    save();renderDialog();
+  }
   function renderDialog() {
     const type=overlay, content=$('content'), options=$('options');
     const {stored,best}=viewStats();
@@ -383,6 +414,7 @@
     const review=win && book.mix;
     $('badge').hidden=!win || review;$('close').hidden=end;
     panel.classList.toggle('review',review);
+    panel.classList.toggle('rush',type==='rush');
     if(win && !review)artWin();
     $('heading').textContent=t(win?(medals.length===levels.length?'all':'win'):type);
     content.replaceChildren();options.replaceChildren();
@@ -395,8 +427,31 @@
       b.type='button'; b.textContent=label; b.dataset.action=name;
       b.className=main?'primary':'secondary';b.addEventListener('click',task);
       options.append(b);
+      return b;
     }
-    if (type==='help'){
+    if (type==='rush'){
+      const r=book.rush,{row:line,state,result}=Orchard.ending(r.i,r.path);
+      $('heading').textContent=t('rush')+' · '+(r.i+1)+' / '+Orchard.endingCount;
+      const fruits=text('','canvas','end-queue'),view=text('','canvas','end-face');
+      fruits.width=640;fruits.height=108;view.width=640;view.height=480;
+      Paint.queue(fruits.getContext('2d'),line.fruit,r.path.length);
+      Paint.hamster(view.getContext('2d'),{cups:state.cups,next:line.fruit[r.path.length],smile:result==='clear'});
+      const read=cup=>[...cup].reverse().map(k=>t(k)).join(', ')||t('empty');
+      view.setAttribute('role','img');
+      view.setAttribute('aria-label',t('left')+' '+read(state.cups[0])+' · '+t('right')+' '+read(state.cups[1]));
+      fruits.setAttribute('role','img');
+      fruits.setAttribute('aria-label',t('queue')+' · '+[...line.fruit.slice(r.path.length)].map(k=>t(k)).join(', '));
+      text(result==='play'?txt('goalN',line.target):result==='clear'?'✓ '+txt('best',state.best):t(result),'strong');
+      text(Array.from({length:4},(_,i)=>r.path[i]==='L'?'←':r.path[i]==='R'?'→':'·').join('  ')+'　✓ '+Object.keys(r.wins).length,'div','route');
+      if(result==='play'){
+        for(const [i,dir] of directions.entries()){
+          const button=choice(dir,()=>routeEnding(dir),false,sideName(dir)+' '+state.cups[i].length+'/4');
+          button.disabled=!put(line,state,dir);
+        }
+      }else if(result==='clear')choice('next',()=>routeEnding('next'),true);
+      else choice('retry',()=>routeEnding('retry'),true);
+      choice('undo',()=>routeEnding('undo')).disabled=!r.path;
+    } else if (type==='help'){
       for(const key of ['rule1','rule2','rule3'])text(t(key),'p','rule');
       text(t('instant'),'p','rule');
       text(t('mix')+' · C / ↑ · '+t('mixHelp'),'p','rule');
@@ -426,6 +481,7 @@
         b.addEventListener('click',()=>go(i));map.append(b);
       });
       text(t('bonus'),'small');
+      choice('rush',()=>open('rush'),false,t('rush')+' · B');
       choice('close',dismiss,true);
     } else if (review){
       const scores=rows.map((_,j)=>high(j));
@@ -478,7 +534,7 @@
     }
     if (!panel.open)panel.showModal();
     panel.scrollTop=0;$('paper').scrollTop=0;
-    focus(panel.querySelector('.current')||options.querySelector('button'));
+    focus(panel.querySelector('.current')||options.querySelector('button:enabled'));
   }
   function navigate(dx,dy) {
     const paper=$('paper');
@@ -520,9 +576,14 @@
       if(e.repeat && k!=='tab')e.preventDefault();
       return;
     }
+    if(k==='b'&&!e.repeat&&!overlay){e.preventDefault();openFromGame('rush');return}
     if(!['arrowleft','arrowright','arrowup','arrowdown','a','d','z','h','r','p','c','escape','?'].includes(k))return;
     e.preventDefault();if(e.repeat)return;
     if(overlay){
+      if(overlay==='rush'){
+        const cmd={a:'L',d:'R',arrowleft:'L',arrowright:'R',z:'undo',r:'retry'}[k];
+        if(cmd){routeEnding(cmd);return}
+      }
       if(k==='escape'||k==='p')dismiss();
       else if(k==='r' && overlay===outcome)outcome==='clear'?restart():backtrack(s.path.length-row.start.length);
       else if(k==='z' && overlay===outcome && outcome!=='clear')backtrack(1);
@@ -618,6 +679,7 @@
   window.addEventListener('pagehide',save);
   document.addEventListener('visibilitychange',visible);
   read();showState();
-  if(book.paused && !overlay)open('pause');
+  if(book.rushOpen && !overlay)open('rush');
+  else if(book.paused && !overlay)open('pause');
   visible();
 })();

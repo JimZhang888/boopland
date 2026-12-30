@@ -59,6 +59,33 @@ const Track = (() => {
     return {at,heights,links,tip,length,empty:heights.length<samples.length};
   }
 
+  // Sculpt a local hill on the original pencil stroke. Interpolate
+  // before bending so one straight segment and dense input act alike.
+  // The normal smoothing, eraser gaps and ink cutoff still apply later.
+  function bend(L,raw,center,offset,radius=110){
+    if(!raw.length||!offset||!Number.isFinite(offset)||!(radius>0))return raw;
+    const end=raw.at(-1),anchor=end[0]>=GOAL-32&&Math.abs(end[1]-L.end)<40;
+    const support=new Set(raw.map(p=>p[0]));
+    for(let x=X+STEP;x<end[0];x+=STEP)if(Math.abs(x-center)<=radius+STEP)support.add(x);
+    // Older saves may contain subpixel samples. Keep under the save cap.
+    if(support.size>520){
+      support.clear();
+      for(let x=X+1;x<end[0];x++)support.add(x);
+      support.add(end[0]);
+    }
+    const points=[[X,L.start],...raw];
+    let i=1;
+    return [...support].sort((a,b)=>a-b).map(x=>{
+      while(points[i][0]<x)i++;
+      const [a,b]=points[i-1];
+      const y=points[i][0]===x?points[i][1]:b+(x-a)*slope(points[i-1],points[i]);
+      const distance=Math.abs(x-center);
+      const taper=Math.min(1,(x-X)/42,anchor?(end[0]-x)/42:1);
+      const weight=distance>=radius?0:(1+Math.cos(Math.PI*distance/radius))*.5;
+      return [x,clamp(y+offset*weight*taper,60,464)];
+    });
+  }
+
   function near(a,b,[x,y],r) {
     const dx=b.x-a.x,dy=b.y-a.y;
     const t=clamp(((x-a.x)*dx+(y-a.y+29)*dy)/(dx*dx+dy*dy||1),0,1);
@@ -168,6 +195,6 @@ const Track = (() => {
     }
     return {reason,frames,events};
   }
-  return {X,GOAL,FLAG,DT,STEP,clamp,rail,ride,near,touchesYarn};
+  return {X,GOAL,FLAG,DT,STEP,clamp,rail,bend,ride,near,touchesYarn};
 })();
 if(typeof module!=='undefined') module.exports=Track;

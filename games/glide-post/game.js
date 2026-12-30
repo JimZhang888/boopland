@@ -2,6 +2,8 @@
 'use strict';
   const extraText = {
     classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico", "Về chế độ cổ điển", "Klasik moda dön", "Ke mode klasik", "返回經典模式", "В классический режим", "Torna alla modalità classica"],
+    relay: ["接力邮路","Mail relay","リレー便","릴레이 우편","Relais postal","Poststaffel","Relevo postal","Revezamento","Tiếp sức","Posta yarışı","Estafet pos","接力郵路","Эстафета","Staffetta"],
+    relayRule: ["只有背包的邮差能滑。A 先走，滑到同伴面前就把包交给它。","Only the bag carrier slides. Start with A. Slide into a friend to pass the bag.","かばんを持つ子だけ動けます。A から始め、仲間にぶつかると交代。","가방을 든 친구만 움직여요. A부터 출발해 동료와 부딪치면 넘겨줘요.","Seul le porteur glisse. A commence. Heurtez un ami pour lui passer le sac.","Nur wer die Tasche trägt, rutscht. A beginnt. Beim Anstoßen wird die Tasche übergeben.","Solo se mueve quien lleva la bolsa. Empieza A. Choca con un amigo para pasársela.","Só quem leva a bolsa desliza. A começa. Esbarre num amigo para passar a bolsa.","Chỉ bạn đeo túi được trượt. A đi trước. Trượt chạm bạn để chuyền túi.","Yalnız çantayı taşıyan kayar. A başlar. Arkadaşına çarpınca çantayı devredersin.","Hanya pembawa tas yang meluncur. A mulai dulu. Tabrak teman untuk mengoper tas.","只有背包的郵差能滑。A 先走，滑到同伴面前就把包交給它。","Скользит только курьер с сумкой. Начинает A. Столкнитесь с другом, чтобы передать сумку.","Scivola solo chi ha la borsa. Inizia A. Urta un amico per passargliela."],
     stamp: ["集邮路","Stamp run","スタンプ便","우표 배달","Timbres","Stempeltour","Sellos","Selos", "Sưu tầm dấu", "Damga rotası", "Jalur cap pos", "集郵路", "Путь со штемпелем", "Percorso dei timbri"],
     rule: ["先让 A 停在邮戳上，再全员到站。","Stop A on the stamp, then park everyone.","A をスタンプで止めてから全員を届けよう。","A를 도장에 멈춘 후 모두 도착하세요.","Arrêtez A sur le timbre, puis livrez tout.","Erst A auf dem Stempel anhalten, dann alle ans Ziel.","Para A en el sello y luego lleva a todos a su destino.","Pare A no selo e depois leve todos ao destino.", "Cho A dừng ở dấu bưu điện trước rồi đưa tất cả đến hòm thư.", "Önce A’yı posta damgasında durdur, sonra herkesi kutusuna ulaştır.", "Hentikan A di cap pos dulu, lalu antar semua ke kotaknya.", "先讓 A 停在郵戳上，再全員到站。", "Сначала остановите A на штемпеле, затем доставьте всех к ящикам.", "Ferma A sul timbro postale, poi porta tutti alla loro cassetta."]
   };
@@ -13,9 +15,15 @@ const E=GlidePost,A=GlidePostArt,L=GlidePostLevels,I=BooplandI18n,$=id=>document
 const arrows=['↑','→','↓','←'],directions=['up','right','down','left'],cache=new Map();
 let state,level,records={},seen=false,hintMove=null,busy=false,revision=0,dialogKind='',returnFocus=null,notice='',noticeArgs={},storageMessage='',pointer=null,swipeId=null;
 const stamps=[[6,3,3,10],[7,3,1,9],[9,1,1,11],[10,1,2,11],[14,4,1,11],[18,1,4,13],[21,1,4,16],[25,1,1,12],[30,3,1,16],[36,1,2,17],[39,3,3,19],[46,1,2,20],[47,1,3,20]];
+// Reuse street layouts, but each relay has new mailboxes and its own shortest path.
+const relays=[[3,[10,0],4],[14,[29,1],4],[5,[19,4],6],[6,[4,7],8],[7,[0,23],9],[13,[30,15],10],[10,[7,1],12],[11,[17,21],13],[42,[8,10,34],6],[24,[18,27,10],10],[26,[22,15,8],11],[29,[21,17,3],13],[35,[31,16,2],14],[33,[3,10,27],15],[36,[25,5,6],17],[38,[0,18,12],18],[39,[17,16,27],19],[47,[45,34,22],23]];
 let suspended=null;
 function delivered(){return E.solved(level,state.positions)&&E.stamped(level,state);}
 function getLevel(id){
+ if(/^p:\d{1,2}$/.test(id)){
+   const [i,goals,par]=relays[Number(id.slice(2))];
+   return {...L[i],goals,par,relay:true};
+ }
  if(/^s:\d{1,2}$/.test(id)){
    const [i,r,c,par]=stamps[Number(id.slice(2))];
    return {...L[i],stamp:r*L[i].n+c,par};
@@ -60,13 +68,13 @@ function restore(){
   const d=JSON.parse(raw);if(d.version!==1||typeof d.seen!=='boolean'||!d.state||typeof d.state.id!=='string'||!d.records||typeof d.records!=='object'||Array.isArray(d.records)||Object.keys(d.records).length>250)throw Error('Save');
   const saved=getLevel(d.state.id);if(!E.validateState(d.state,saved))throw Error('State');
   for(const [key,r] of Object.entries(d.records)){
-   if(key.startsWith('s:')&&Number(key.slice(2))>=stamps.length||!/^([cs]:\d{1,2}|[dr]:\d{1,10})$/.test(key)||key[0]==='c'&&Number(key.slice(2))>=L.length||!r||!Number.isInteger(r.stars)||r.stars<1||r.stars>3||!Number.isInteger(r.best)||r.best<1||r.best>100000)throw Error('Record');
+   if(key.startsWith('p:')&&Number(key.slice(2))>=relays.length||key.startsWith('s:')&&Number(key.slice(2))>=stamps.length||!/^([csp]:\d{1,2}|[dr]:\d{1,10})$/.test(key)||key[0]==='c'&&Number(key.slice(2))>=L.length||!r||!Number.isInteger(r.stars)||r.stars<1||r.stars>3||!Number.isInteger(r.best)||r.best<1||r.best>100000)throw Error('Record');
   }
   if(d.suspended && /^[cdr]:\d+$/.test(d.suspended.id) && E.validateState(d.suspended,getLevel(d.suspended.id)))suspended=d.suspended;
   state=d.state;level=saved;records=d.records;seen=d.seen;
  }catch(error){storageMessage=error.name==='SecurityError'?'unavailable':'corrupted';}
 }
-function title(){if(level.stamp!=null)return plus('stamp')+' '+(1+Number(state.id.slice(2)))+(E.stamped(level,state)?' ✓':'');return state.id[0]==='c'?t('level',{n:Number(state.id.slice(2))+1}):t(state.id[0]==='d'?'daily':'random');}
+function title(){if(level.relay)return plus('relay')+' '+(1+Number(state.id.slice(2)));if(level.stamp!=null)return plus('stamp')+' '+(1+Number(state.id.slice(2)))+(E.stamped(level,state)?' ✓':'');return state.id[0]==='c'?t('level',{n:Number(state.id.slice(2))+1}):t(state.id[0]==='d'?'daily':'random');}
 function chapter(){return state.id[0]==='c'?Math.floor(Number(state.id.slice(2))/12):state.id[0]==='d'?1:2;}
 function say(key,args={}){notice=key;noticeArgs=args;$('status').textContent=t(key,args);}
 function position(node,p){node.style.transform=`translate(${p%level.n*100}%, ${Math.floor(p/level.n)*100}%)`;}
@@ -94,16 +102,25 @@ function render(){
     $('stamp-pad').querySelector('text').textContent=done?'✓':'A';
     $('tip').textContent=plus('rule');$('mode-label').textContent=plus('stamp');
  }
+ if(level.relay){
+    $('collection').textContent=Object.keys(records).filter(k=>k.startsWith('p:')).length+'/'+relays.length;
+    const carrier=state.positions[state.selected];
+    $('tip').textContent='✉ '+t('courier',{name:A.marks[state.selected],row:Math.floor(carrier/level.n)+1,col:carrier%level.n+1});
+    $('mode-label').textContent=plus('relay');
+    $('chapter').textContent=plus('relay');
+ }
  $('undo').disabled=!state.history.length;$('hint').disabled=busy||delivered();
  $('storage-note').textContent=storageMessage?t(storageMessage):'';
  for(const button of $('couriers').children){
   const i=Number(button.dataset.courier),p=state.positions[i];position(button,p);
   button.classList.toggle('selected',i===state.selected);
+  button.classList.toggle('carrier',!!level.relay&&i===state.selected);
+  button.setAttribute('aria-disabled',String(!!level.relay&&i!==state.selected));
   button.classList.toggle('arrived',p===level.goals[i]);
   button.classList.toggle('on-mailbox',level.goals.includes(p));
   button.setAttribute('aria-pressed',String(i===state.selected));button.setAttribute('aria-label',t('courier',{name:A.marks[i],row:Math.floor(p/level.n)+1,col:p%level.n+1}));
  }
- for(const button of $('selectors').children){const i=Number(button.dataset.select),home=state.positions[i]===level.goals[i];button.setAttribute('aria-pressed',String(i===state.selected));button.querySelector('span').textContent=A.marks[i]+(home?' ✓':'');button.setAttribute('aria-label',A.marks[i]+' · '+t(home?'atHome':'onWay'));}
+ for(const button of $('selectors').children){const i=Number(button.dataset.select),home=state.positions[i]===level.goals[i];button.disabled=!!level.relay&&i!==state.selected;button.setAttribute('aria-pressed',String(i===state.selected));button.querySelector('span').textContent=A.marks[i]+(home?' ✓':'');button.setAttribute('aria-label',A.marks[i]+' · '+t(home?'atHome':'onWay'));}
  for(const box of $('map').querySelectorAll('[data-mailbox]')){
   const goal=level.goals[Number(box.dataset.mailbox)];
   box.classList.toggle('occupied',state.positions.includes(goal));
@@ -112,44 +129,56 @@ function render(){
  for(let d=0;d<4;d++){
   const end=E.slide(b,state.positions,state.selected,d);if(end===p||delivered())continue;
   const ex=end%level.n*80+40,ey=Math.floor(end/level.n)*80+40,highlight=hintMove&&hintMove.who===state.selected&&hintMove.dir===d;
+  const partner=level.relay?E.recipient(b,state.positions,state.selected,d,end):state.selected;
+  const pass=partner===state.selected?'':' → '+A.marks[partner];
   const line=`M${x} ${y}L${ex} ${ey}`;
   paths+=`<g class="trail${highlight?' hinted':''}"><path class="wash" d="${line}"/><path class="dashes" d="${line}"/></g>`;
-  landings+=`<button class="landing${highlight?' hinted':''}${level.goals.includes(end)?' on-mailbox':''}" data-land="${d}" style="left:${end%level.n/level.n*100}%;top:${Math.floor(end/level.n)/level.n*100}%;" aria-label="${t('landing',{name:A.marks[state.selected],direction:t(directions[d]),row:Math.floor(end/level.n)+1,col:end%level.n+1})}"><span><svg class="icon" aria-hidden="true"><use href="#arrow-ink"/></svg></span></button>`;
+  landings+=`<button class="landing${highlight?' hinted':''}${level.goals.includes(end)?' on-mailbox':''}" data-land="${d}" style="left:${end%level.n/level.n*100}%;top:${Math.floor(end/level.n)/level.n*100}%;" aria-label="${t('landing',{name:A.marks[state.selected],direction:t(directions[d]),row:Math.floor(end/level.n)+1,col:end%level.n+1})+pass}">${pass?`<b class="pass">${pass}</b>`:''}<span><svg class="icon" aria-hidden="true"><use href="#arrow-ink"/></svg></span></button>`;
  }
  $('route').innerHTML=paths;$('landings').innerHTML=landings;
- if(notice)$('status').textContent=level.stamp!=null&&!E.stamped(level,state)&&['ready','moved'].includes(notice)?plus('rule'):t(notice,noticeArgs);
+ if(level.relay&&notice==='ready')$('status').textContent=plus('relayRule');
+ else if(level.relay&&notice==='moved')$('status').textContent=t(notice,noticeArgs)+'  ·  ✉ '+A.marks[state.selected];
+ else if(notice)$('status').textContent=level.stamp!=null&&!E.stamped(level,state)&&['ready','moved'].includes(notice)?plus('rule'):t(notice,noticeArgs);
 }
-function select(i){if(i>=state.positions.length)return;state.selected=i;hintMove=null;render();save();}
+function select(i){if(level.relay||i>=state.positions.length)return;state.selected=i;hintMove=null;render();save();}
 function move(dir){
  if($('dialog').open||delivered())return;
  const next=E.move(level,state.positions,state.selected,dir);if(E.equal(next,state.positions)){say('noMove');return;}
- state.history.push(state.positions.slice());if(state.history.length>400&&state.history.shift()[0]===level.stamp)state.stampBefore=true;state.positions=next;state.moves++;hintMove=null;revision++;
- say('moved',{name:A.marks[state.selected],arrow:arrows[dir],n:state.moves});
+ const who=state.selected;
+ if(level.relay)state.selected=E.recipient(E.prepare(level),state.positions,who,dir,next[who]);
+ state.history.push(state.positions.slice());
+ if(state.history.length>400){
+   const old=state.history.shift();
+   if(old[0]===level.stamp)state.stampBefore=true;
+   if(level.relay)state.carrierBefore=state.history[0].findIndex((v,i)=>v!==state.history[1][i]);
+ }
+ state.positions=next;state.moves++;hintMove=null;revision++;
+ say('moved',{name:A.marks[who],arrow:arrows[dir],n:state.moves});
  if(delivered()){
   const stars=E.stars(state.moves,state.hints,level.par),old=records[state.id];records[state.id]={stars:Math.max(stars,old?.stars||0),best:Math.min(state.moves,old?.best||Infinity)};
   limitRecords(records);
   const r=revision;setTimeout(()=>{if(r===revision&&delivered())openDialog('win');},240);
  }
  render();save();
- const courier=$('couriers').children[state.selected];
+ const courier=$('couriers').children[who];
  courier.classList.remove('gliding');void courier.offsetWidth;courier.classList.add('gliding');
 }
-function undo(){if($('dialog').open||!state.history.length)return;state.positions=state.history.pop();state.moves--;hintMove=null;revision++;say('ready');render();save();}
+function undo(){if($('dialog').open||!state.history.length)return;if(level.relay)state.selected=state.history.at(-1).findIndex((v,i)=>v!==state.positions[i]);state.positions=state.history.pop();state.moves--;hintMove=null;revision++;say('ready');render();save();}
 function hint(){
  if(busy||$('dialog').open||delivered())return;
  busy=true;say('thinking');render();const r=revision;
  setTimeout(()=>{
   if(r!==revision){busy=false;render();return;}
-  const route=E.search(level,state.positions,level.goals,E.stamped(level,state)).route;busy=false;
+  const route=E.search(level,state.positions,level.goals,E.stamped(level,state),state.selected).route;busy=false;
   if(!route?.length){say('hintDead');render();return;}
   state.hints++;hintMove=route[0];state.selected=hintMove.who;
   say('hintStep',{name:A.marks[hintMove.who],direction:t(directions[hintMove.dir])});render();save();
  },30);
 }
 function load(id){
- if(id.startsWith('s:')&&level.stamp==null)suspended=state;
+ if(/^[sp]:/.test(id)&&level.stamp==null&&!level.relay)suspended=state;
  closeDialog();level=getLevel(id);state=suspended?.id===id?suspended:E.fresh(id,level);
- if(level.stamp==null)suspended=null;revision++;hintMove=null;busy=false;
+ if(level.stamp==null&&!level.relay)suspended=null;revision++;hintMove=null;busy=false;
  say(id==='c:0'?'readyFirst':'ready');buildBoard();render();save();
 }
 function today(){const d=new Date();return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;}
@@ -173,8 +202,11 @@ function fillDialog(){
    <p class="tiny">${t('starsRule')}</p><div class="dialog-actions">${action('begin','start',true)}</div>`;
  }else if(dialogKind==='journey'){
   $('dialog-title').textContent=t('journey');html=`<p class="tiny">${t('switchNote')}</p><div class="mode-buttons">${action('daily','daily')}${action('random','random')}</div>`;
-  html+='<h3 class="chapter-heading">'+plus('stamp')+'</h3><p class="tiny">'+plus('rule')+'</p>';
+
   if(suspended)html+='<button id="post-return">'+plus('classic')+'</button>';
+  html+='<h3 class="chapter-heading">'+plus('relay')+'</h3><p class="tiny">'+plus('relayRule')+'</p>';
+  html+='<div class="level-grid">'+relays.map((_,i)=>'<button data-relay="'+i+'" class="'+(state.id==='p:'+i?'current':'')+'">'+(i+1)+'<small>'+'★'.repeat(records['p:'+i]?.stars||0)+'</small></button>').join('')+'</div>';
+  html+='<h3 class="chapter-heading">'+plus('stamp')+'</h3><p class="tiny">'+plus('rule')+'</p>';
   html+='<div class="level-grid">'+stamps.map((_,i)=>'<button data-stamp="'+i+'" class="'+(state.id==='s:'+i?'current':'')+'">'+(i+1)+'<small>'+'★'.repeat(records['s:'+i]?.stars||0)+'</small></button>').join('')+'</div>';
   for(let ch=0;ch<4;ch++){html+=`<h3 class="chapter-heading">${t('chapter'+ch)}</h3><div class="level-grid">`;for(let i=ch*12;i<ch*12+12;i++)html+=`<button data-level="${i}" class="${state.id==='c:'+i?'current':''}" aria-label="${t('level',{n:i+1})}${records['c:'+i]?' · '+records['c:'+i].stars+' ★':''}">${String(i+1).padStart(2,'0')}<small>${records['c:'+i]?'★'.repeat(records['c:'+i].stars)+'☆'.repeat(3-records['c:'+i].stars):'· · ·'}</small></button>`;html+='</div>';}
  }else if(dialogKind==='restart'){
@@ -182,7 +214,7 @@ function fillDialog(){
  }else if(dialogKind==='win'){
   const stars=E.stars(state.moves,state.hints,level.par),all=Object.keys(records).filter(k=>k[0]==='c').length===48;
   $('dialog-title').textContent=t(all&&state.id[0]==='c'?'allDone':'win');
-  html=`<div class="result-stamp" aria-label="${stars} / 3">${'★'.repeat(stars)+'☆'.repeat(3-stars)}</div><p class="result-copy">${stars===3?t('winPerfect'):title()}<br><strong>${state.moves}</strong> / ${level.par}<br>${t('winText',{moves:state.moves,par:level.par,hints:state.hints})}</p><p class="tiny">${t('starsRule')}</p><div class="dialog-actions">${action('retry','retry')}${action('next',level.stamp!=null?'next':state.id[0]==='c'&&state.id!=='c:47'?'next':state.id[0]==='r'?'newPuzzle':'daily',true)}</div><p class="tiny">${records[state.id]?t('best',{n:records[state.id].best}):''}</p><button id="view-board">${t('viewBoard')}</button>`;
+  html=`<div class="result-stamp" aria-label="${stars} / 3">${'★'.repeat(stars)+'☆'.repeat(3-stars)}</div><p class="result-copy">${stars===3?t('winPerfect'):title()}<br><strong>${state.moves}</strong> / ${level.par}<br>${t('winText',{moves:state.moves,par:level.par,hints:state.hints})}</p><p class="tiny">${t('starsRule')}</p><div class="dialog-actions">${action('retry','retry')}${action('next',level.relay||level.stamp!=null?'next':state.id[0]==='c'&&state.id!=='c:47'?'next':state.id[0]==='r'?'newPuzzle':'daily',true)}</div><p class="tiny">${records[state.id]?t('best',{n:records[state.id].best}):''}</p><button id="view-board">${t('viewBoard')}</button>`;
  }
  if(dialogKind==='win')html=`<div class="delivered-portrait" aria-hidden="true">${state.positions.map((_,i)=>A.courier(i,false)).join('')}</div>`+html;
  $('dialog-body').innerHTML=html;I.apply($('dialog'));
@@ -190,6 +222,7 @@ function fillDialog(){
 $('dialog-body').addEventListener('click',event=>{
  const b=event.target.closest('button');if(!b)return;
  if(b.id==='post-return'&&suspended){load(suspended.id);return;}
+ if(b.dataset.relay!==undefined){load('p:'+b.dataset.relay);return;}
  if(b.dataset.stamp!==undefined){load('s:'+b.dataset.stamp);return;}
  if(b.dataset.level!==undefined){const id='c:'+Number(b.dataset.level);if(id===state.id)closeDialog();else load(id);return;}
  switch(b.id){
@@ -198,7 +231,7 @@ $('dialog-body').addEventListener('click',event=>{
  case 'confirm':case 'retry':load(state.id);break;
  case 'daily':load('d:'+today());break;
  case 'random':load(randomId());break;
- case 'next':load(level.stamp!=null?'s:'+((Number(state.id.slice(2))+1)%stamps.length):state.id[0]==='c'&&state.id!=='c:47'?'c:'+(Number(state.id.slice(2))+1):state.id[0]==='r'?randomId():'d:'+today());break;
+ case 'next':load(level.relay?'p:'+((Number(state.id.slice(2))+1)%relays.length):level.stamp!=null?'s:'+((Number(state.id.slice(2))+1)%stamps.length):state.id[0]==='c'&&state.id!=='c:47'?'c:'+(Number(state.id.slice(2))+1):state.id[0]==='r'?randomId():'d:'+today());break;
  }
 });
 function acceptHelp(){

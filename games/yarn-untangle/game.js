@@ -176,7 +176,9 @@
     if (notice) return t(notice);
     if (hint) return hint.show ? t('hintStatus') : t('hintFirst');
     if (focusIndex >= 0) return t('inspect',{n:focusIndex+1,total:result.crossings.length});
-    if (selected>=0) return t(rule(E.piece(level,selected)) || 'tap');
+    if (drag?.swap !== undefined) return t('swapReady');
+    if (selected>=0) return t(rule(E.piece(level,selected)) ||
+      (nodes.some((_,i)=>E.exchange(level,nodes,selected,i)) ? 'swapTip' : 'tap'));
     if (result.crowded.length) return t('crowded');
     if (level.pieces) {
       const c = chapter(inDaily ? level.pattern + 13 : level.id);
@@ -258,7 +260,7 @@
       hit.setAttribute('r', hitRadius); face.setAttribute('r', knotRadius); halo.setAttribute('r', knotRadius + 9 / k);
       const r = knotRadius;
       yarn.setAttribute('transform', 'scale(' + r + ')');
-      group.classList.toggle('selected',lit.includes(id)||traced.includes(id));
+      group.classList.toggle('selected',lit.includes(id)||traced.includes(id)||drag?.swap===id);
       group.classList.toggle('leader',id===lead);
       const g = E.piece(level,id);
       const badgeScale = g.fixed ? Math.min(2,Math.max(.87/k,r/18)) : Math.max(.68/k,1.3);
@@ -335,10 +337,10 @@
     frame = requestAnimationFrame(tick);
   }
   function snapshot() { return { nodes: E.clone(nodes), moves, revealed }; }
-  function finishMove(before) {
+  function finishMove(before, cost=1) {
     if (!nodes.some((p, id) => E.distance(p, before.nodes[id]) > E.MOVE_EPS)) { nodes = before.nodes; result = E.analyze(level,nodes); refresh(); render(); return; }
     history.push(before); if (history.length > 150) history.shift();
-    moves++; clearSelection(); result = E.analyze(level, nodes);
+    moves+=cost; clearSelection(); result = E.analyze(level, nodes);
     won = result.solved;
     if (won) record();
     save(); refresh();
@@ -431,7 +433,17 @@
     if (!p || (!drag.moved && E.distance(drag.start,p)*scale()<3)) return;
     drag.moved=true;
     const q = aim(drag.id,{x:p.x+drag.offset.x,y:p.y+drag.offset.y});
-    nodes = E.move(level,drag.before.nodes,drag.id,q);
+    const start=drag.before.nodes, oldSwap=drag.swap;
+    let closest=Math.min(E.GAP,13/scale()), preview;
+    drag.swap=undefined;
+    if (!hint?.show) start.forEach((p,i)=>{
+      const d=E.distance(p,q);
+      if (d>=closest) return;
+      const swapped=E.exchange(level,start,drag.id,i);
+      if (swapped) { drag.swap=i; preview=swapped; closest=d; }
+    });
+    nodes = preview || E.move(level,start,drag.id,q);
+    if (drag.swap!==oldSwap) $('status').textContent=message();
     result = E.analyze(level,nodes); updateStats();
     if (!reducedMotion.matches) $('eyes').setAttribute('transform',`translate(${(q.x-500)/160} ${(q.y-500)/180})`);
     requestRender();
@@ -444,7 +456,7 @@
     if (drag?.pointerId!==event.pointerId) return;
     shift(event);
     const active = releaseDrag();
-    if (active.moved) finishMove(active.before);
+    if (active.moved) finishMove(active.before,active.swap===undefined?1:2);
     else { refresh(); render(); }
   });
   for (const type of ['pointercancel','lostpointercapture']) board.addEventListener(type,event=>{
@@ -460,6 +472,11 @@
     if (g.fixed) { clearSelection(); notice='fixed'; refresh();render();return; }
     const before=snapshot();
     if (!dir) {
+      if (event.shiftKey && selected>=0) {
+        const next=E.exchange(level,nodes,selected,id);
+        if (next) { nodes=next; finishMove(before,2); }
+        return;
+      }
       if (hint?.show && hint.id===id) nodes=E.move(level,nodes,id,hint.point);
       else { selected=id; notice='';focusIndex=-1;hint=null;refresh();render();return; }
     } else {
@@ -542,8 +559,8 @@
       content.append(img,make('p','',t('moves')+' · '+moves),resume,back);
     } else if (mode==='help') {
       const list=make('ul','rules');
-      for (const [icon,key] of [['×','help2'],['↗','tap'],['●','fixed'],['↔','rail'],['⇉ A','pair'],['⇄ B','mirror'],['✧','hintFirst'],['★','goldRule'],['↶','help3'],['⌨','help4']]) {
-        const li=make('li','');li.append(make('b','',icon),make('span','',t(key)));list.append(li);
+      for (const [icon,key] of [['×','help2'],['↗','tap'],['⇄','swapTip'],['●','fixed'],['↔','rail'],['⇉ A','pair'],['⇄ B','mirror'],['✧','hintFirst'],['★','goldRule'],['↶','help3'],['⌨','help4']]) {
+        const li=make('li','');li.append(make('b','',icon),make('span','',t(key)+(key==='swapTip'?'   ↵ → Tab → Shift + ↵':'')));list.append(li);
       }
       content.append(list);
     } else {

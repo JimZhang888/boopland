@@ -1,5 +1,9 @@
 BooplandI18n.register('chalk-rally', {
   "zh-CN": {
+    "keyAim": "方向键移动 · A / D 转动 · 回车发球",
+    "reuse": "画新板或拖圆心移旧板",
+    "slide": "松手移板，保留另一块",
+    "moveRule": "拖旧挡板的圆心可平移它，这一回合不再画新板。键盘用 0 新画、1 或 2 选旧板、方向键移动、A / D 旋转、回车确认。",
     "threeStars": "取胜比分 {n}",
     "statusPrimary": "比分",
     "statusSecondary": "玩家",
@@ -44,6 +48,10 @@ BooplandI18n.register('chalk-rally', {
     "bonus": "金圈进球双倍，先到四分胜"
   },
   "en": {
+    "keyAim": "Arrows move · A / D rotate · Enter plays",
+    "reuse": "Draw or drag a board’s center",
+    "slide": "Release to move one board",
+    "moveRule": "Drag the center of an old paddle to move it instead of drawing. Use 0 for a new one, 1 or 2 to select, arrows to move, A / D to rotate, Enter to play.",
     "threeStars": "Winning score {n}",
     "statusPrimary": "Score",
     "statusSecondary": "Players",
@@ -88,6 +96,10 @@ BooplandI18n.register('chalk-rally', {
     "bonus": "Gold scores two. First to four"
   },
   "ja": {
+    "keyAim": "矢印で移動 · A / D 回転 · Enter で打つ",
+    "reuse": "描くか中央をドラッグ",
+    "slide": "離して移動、もう一つは残る",
+    "moveRule": "板の中心をドラッグして移動すると、その手は描けません。0 で新規、1・2 で選択、矢印で移動、A / D で回転、Enter で決定。",
     "threeStars": "勝利スコア {n}",
     "statusPrimary": "スコア",
     "statusSecondary": "プレイヤー",
@@ -132,6 +144,10 @@ BooplandI18n.register('chalk-rally', {
     "bonus": "金は2点、4点先取"
   },
   "ko": {
+    "keyAim": "방향키 이동 · A / D 회전 · Enter 발사",
+    "reuse": "그리거나 중심을 끌어요",
+    "slide": "놓아서 한 판만 옮겨요",
+    "moveRule": "기존 판의 중앙을 끌어 옮기면 그 턴은 끝나요. 0 새 판, 1 또는 2 선택, 방향키 이동, A / D 회전, Enter 확정.",
     "threeStars": "승리 점수 {n}",
     "statusPrimary": "점수",
     "statusSecondary": "플레이어",
@@ -176,6 +192,10 @@ BooplandI18n.register('chalk-rally', {
     "bonus": "금색은 두 점, 4점 먼저"
   },
   "fr": {
+    "keyAim": "Flèches déplacer · A / D tourner · Entrée jouer",
+    "reuse": "Trace ou déplace le centre",
+    "slide": "Relâche pour déplacer la barre",
+    "moveRule": "Déplace une barre par son centre au lieu de tracer. 0 pour créer, 1 ou 2 pour choisir, flèches pour déplacer, A / D pour tourner, Entrée pour jouer.",
     "threeStars": "Score gagnant {n}",
     "statusPrimary": "Score",
     "statusSecondary": "Joueurs",
@@ -220,6 +240,10 @@ BooplandI18n.register('chalk-rally', {
     "bonus": "L’or vaut deux. Premier à quatre"
   },
   "de": {
+    "keyAim": "Pfeile bewegen · A / D drehen · Enter spielt",
+    "reuse": "Zeichnen oder Mitte ziehen",
+    "slide": "Loslassen zum Verschieben",
+    "moveRule": "Ziehe eine Leiste an der Mitte, um sie zu versetzen. Das kostet einen Zug. 0 neu, 1 oder 2 wählen, Pfeile bewegen, A / D drehen, Enter bestätigt.",
     "threeStars": "Endstand {n}",
     "statusPrimary": "Spielstand",
     "statusSecondary": "Spieler",
@@ -264,6 +288,10 @@ BooplandI18n.register('chalk-rally', {
     "bonus": "Gold zählt doppelt. Vier gewinnt"
   },
   "es": {
+    "keyAim": "Flechas mover · A / D girar · Enter jugar",
+    "reuse": "Dibuja o mueve el centro",
+    "slide": "Suelta para mover la tabla",
+    "moveRule": "Arrastra el centro de una tabla para moverla en tu turno. 0 crea, 1 o 2 seleccionan, flechas mueven, A / D giran y Enter confirma.",
     "threeStars": "Resultado ganador {n}",
     "statusPrimary": "Marcador",
     "statusSecondary": "Jugadores",
@@ -308,6 +336,10 @@ BooplandI18n.register('chalk-rally', {
     "bonus": "Oro vale dos. Gana con cuatro"
   },
   "pt-BR": {
+    "keyAim": "Setas mover · A / D girar · Enter jogar",
+    "reuse": "Desenhe ou arraste o centro",
+    "slide": "Solte para mover a barra",
+    "moveRule": "Arraste o centro de uma barra para movê-la na sua vez. 0 cria, 1 ou 2 selecionam, setas movem, A / D giram e Enter confirma.",
     "threeStars": "Placar da vitória {n}",
     "statusPrimary": "Placar",
     "statusSecondary": "Jogadores",
@@ -352,6 +384,10 @@ BooplandI18n.register('chalk-rally', {
     "bonus": "Ouro vale dois. Vença com quatro"
   },
   "vi": {
+    "keyAim": "Mũi tên di chuyển · A / D xoay · Enter đánh",
+    "reuse": "Vẽ hoặc kéo tâm ván",
+    "slide": "Thả để di chuyển một tấm",
+    "moveRule": "Kéo tâm ván cũ để dời ván trong lượt. 0 tạo mới, 1 hoặc 2 chọn, phím mũi tên di chuyển, A / D xoay, Enter xác nhận.",
     "threeStars": "Tỉ số thắng {n}",
     "statusPrimary": "Tỉ số",
     "statusSecondary": "Người chơi",
@@ -396,6 +432,10 @@ BooplandI18n.register('chalk-rally', {
     "bonus": "Bóng có vòng vàng được hai điểm. Đủ bốn điểm thắng."
   },
   "tr": {
+    "keyAim": "Oklar taşı · A / D çevir · Enter oyna",
+    "reuse": "Çiz veya ortadan sürükle",
+    "slide": "Taşımak için bırak",
+    "moveRule": "Sıranda eski tahtayı ortasından sürükleyebilirsin. 0 yeni, 1 veya 2 seçer, oklar taşır, A / D döndürür, Enter onaylar.",
     "threeStars": "Galibiyet skoru {n}",
     "statusPrimary": "Skor",
     "statusSecondary": "Oyuncu",
@@ -440,6 +480,10 @@ BooplandI18n.register('chalk-rally', {
     "bonus": "Altın halkalı gol iki puan. Dört puana ulaş ve kazan."
   },
   "id": {
+    "keyAim": "Panah geser · A / D putar · Enter main",
+    "reuse": "Gambar atau seret tengah",
+    "slide": "Lepas untuk menggeser papan",
+    "moveRule": "Seret tengah papan lama untuk memindahkannya pada giliranmu. 0 buat baru, 1 atau 2 pilih, panah geser, A / D putar, Enter konfirmasi.",
     "threeStars": "Skor kemenangan {n}",
     "statusPrimary": "Skor",
     "statusSecondary": "Pemain",
@@ -484,6 +528,10 @@ BooplandI18n.register('chalk-rally', {
     "bonus": "Gol bercincin emas bernilai dua. Raih empat poin untuk menang."
   },
   "zh-TW": {
+    "keyAim": "方向鍵移動 · A / D 轉動 · Enter 發球",
+    "reuse": "畫新板或拖圓心移舊板",
+    "slide": "鬆手移板，保留另一塊",
+    "moveRule": "拖舊擋板的圓心可平移它，這一回合不再畫新板。鍵盤用 0 新畫、1 或 2 選舊板、方向鍵移動、A / D 旋轉、Enter 確認。",
     "threeStars": "獲勝比數 {n}",
     "statusPrimary": "比分",
     "statusSecondary": "玩家",
@@ -528,6 +576,10 @@ BooplandI18n.register('chalk-rally', {
     "bonus": "金圈進球雙倍，先到四分勝"
   },
   "ru": {
+    "keyAim": "Стрелки — сдвиг · A / D — поворот · Enter — удар",
+    "reuse": "Рисуй или тяни за центр",
+    "slide": "Отпусти, чтобы сдвинуть планку",
+    "moveRule": "Потрать ход, переместив планку за центр. 0 создаёт новую, 1 или 2 выбирают старую, стрелки двигают, A / D вращают, Enter подтверждает.",
     "threeStars": "Счёт победы {n}",
     "statusPrimary": "Счёт",
     "statusSecondary": "Игроки",
@@ -572,6 +624,10 @@ BooplandI18n.register('chalk-rally', {
     "bonus": "Золотое кольцо удваивает гол. Игра до четырёх очков."
   },
   "it": {
+    "keyAim": "Frecce sposta · A / D ruota · Invio gioca",
+    "reuse": "Disegna o trascina il centro",
+    "slide": "Rilascia per spostare la barra",
+    "moveRule": "Trascina il centro di una barra per spostarla nel tuo turno. 0 crea, 1 o 2 selezionano, frecce spostano, A / D ruotano e Invio conferma.",
     "threeStars": "Punteggio vincente {n}",
     "statusPrimary": "Punteggio",
     "statusSecondary": "Giocatori",

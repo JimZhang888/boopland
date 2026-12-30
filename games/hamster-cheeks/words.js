@@ -1,6 +1,7 @@
 (() => {
   if (!window.BooplandI18n)return;
   const rows = {
+    rush: ["最后四颗","Last four","最後の4個","마지막 네 알","Les quatre derniers","Letzte vier","Últimas cuatro","Últimas quatro","Bốn quả cuối","Son dört","Empat terakhir","最後四顆","Последние четыре","Ultimi quattro"],
     mode:['挑战','Mix','挑戦','도전','Défi','Mix','Reto','Desafio', "Thử thách", "Meydan oku", "Tantangan", "挑戰", "Вызов", "Sfida"],
     mix:['连消挑战','Chain challenge','連鎖チャレンジ','연쇄 도전','Défi combos','Kettenjagd','Reto de combos','Desafio de combos', "Thử thách chuỗi", "Zincir yarışı", "Tantangan rantai", "連消挑戰", "Собери цепочку", "Sfida a catena"],
     normal:['闯关','Levels','通常','단계','Niveaux','Level','Niveles','Fases', "Chọn màn", "Bölümler", "Level", "闖關", "Уровни", "Livelli"],

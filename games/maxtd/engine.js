@@ -101,6 +101,10 @@
         if (data.status === 'prep') check(!data.enemies.length && !data.queue.length && !data.shots.length);
         const game = new Game({ starter: false });
         for (const name of SAVE_FIELDS) game[name] = JSON.parse(JSON.stringify(data[name]));
+        // Focus is optional. A damaged marker must not cost the entire battle.
+        for (const b of game.buildings) {
+          if (!game.canFocus(b, b.focus)) delete b.focus;
+        }
         game.tactical=data.tactical===true;
         game.recalculate();
         check(Number.isFinite(game.field[key(ENTRY.x, ENTRY.y)]));
@@ -229,6 +233,31 @@
       this.effects.push({ type: isSlow ? 'pulse' : 'blast', x, y, radius: stats.radius, life: 0.5, maxLife: 0.5 });
       this.events.push({ type: isSlow ? 'pulse' : 'blast' });
     }
+    canFocus(b, cell) {
+      return !!(b && TYPES[b.type].damage && cell && valid(cell.x,cell.y) &&
+        (cell.x !== b.x || cell.y !== b.y) &&
+        Math.hypot(cell.x - b.x, cell.y - b.y) <= this.stats(b).range);
+    }
+    setFocus(id, cell) {
+      const b = this.buildings.find(b=>b.id===id);
+      if (this.status==='over' || !this.canFocus(b,cell)) return {ok:false};
+      if (b.focus?.x===cell.x && b.focus.y===cell.y) delete b.focus;
+      else b.focus = {x:cell.x,y:cell.y};
+      this.revision++;
+      return {ok:true};
+    }
+    target(b, range) {
+      let best=null, priority=false, distance=Infinity;
+      for (const e of this.enemies) {
+        if (e.hp<=0 || Math.hypot(e.x-b.x-.5, e.y-b.y-.5)>range) continue;
+        const marked=!!b.focus && Math.hypot(e.x-b.focus.x-.5,e.y-b.focus.y-.5)<=1;
+        const remaining=this.field[key(e.toX,e.toY)] + Math.hypot(e.toX+.5-e.x,e.toY+.5-e.y);
+        if (!best || (marked && !priority) || (marked===priority && remaining<distance)) {
+          best=e; priority=marked; distance=remaining;
+        }
+      }
+      return best;
+    }
     aim(b, target) {
       b.angle = Math.atan2(target.y - b.y - .5, target.x - b.x - .5);
       b.facing = directionIndex(b.angle);
@@ -271,12 +300,11 @@
         b.flash = Math.max(0, b.flash - dt); b.cooldown = Math.max(0, b.cooldown - dt);
         if (!TYPES[b.type].damage) continue;
         const stats = this.stats(b);
-        const candidates = this.enemies.filter(e => e.hp > 0 && Math.hypot(e.x - b.x - 0.5, e.y - b.y - 0.5) <= stats.range);
-        candidates.sort((a, c) => (this.field[key(a.toX, a.toY)] + Math.hypot(a.toX + 0.5 - a.x, a.toY + 0.5 - a.y)) - (this.field[key(c.toX, c.toY)] + Math.hypot(c.toX + 0.5 - c.x, c.toY + 0.5 - c.y)));
-        if (candidates.length) {
+        const target = this.target(b, stats.range);
+        if (target) {
           // Hold the firing pose through the flash; track the next target while reloading.
-          if (!b.flash) this.aim(b, candidates[0]);
-          if (!b.cooldown) { this.attack(b, candidates[0], stats); b.cooldown = stats.interval; }
+          if (!b.flash) this.aim(b, target);
+          if (!b.cooldown) { this.attack(b, target, stats); b.cooldown = stats.interval; }
         }
       }
       for (const shot of this.shots) { shot.time += dt; if (shot.time >= shot.duration) this.splash(shot.tx, shot.ty, shot.stats, shot.isSlow); }

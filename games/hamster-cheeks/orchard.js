@@ -190,5 +190,28 @@ const Orchard = (() => {
       throw Error('No compatible fruit string');
     });
   }
-  return { levels, put, replay, status, hint, challenge, deal, routes, decks };
+  // Four-fruit endgames. Fruit already in the cheeks carries no chain credit.
+  const endings=[
+    ["ABA","B","CCAA",2], ["B","A","AABA",2], ["CCBA","","ACBC",2], ["BA","","ACBC",2],
+    ["A","B","ACBC",2], ["","BA","ACBC",2], ["","AA","BABA",2], ["ABC","A","CBAA",2],
+    ["AB","AC","CBAA",2], ["","BA","BABB",2], ["","CA","CBBA",2], ["BAC","BBB","CBBA",2],
+    ["BCB","A","CBBA",2], ["BC","BA","CBBA",2], ["","ACAC","ACAC",2], ["BC","DB","DDCD",2],
+    ["ABA","B","CACA",3], ["","AA","CAAC",3], ["BBC","B","BCBB",3], ["B","BBC","BCBB",3],
+    ["CCAB","","BCCA",3], ["CCAB","CC","BCCA",3], ["CCA","CCB","BCCA",3], ["CAB","CAC","CBCC",3],
+    ["BACB","AA","CBBA",3], ["BAC","ABA","CBBA",3], ["BAC","DBA","DDCD",3], ["BAD","CBA","DDCD",3],
+    ["A","ACD","DDCD",3], ["A","AAB","ACCB",3], ["DD","DC","ADCA",3], ["","DCAA","ADCA",3],
+    ["BAA","B","CAAC",4], ["C","CBB","ABBA",4], ["BACD","BA","DDCD",4], ["ACBA","AC","BABB",4],
+    ["A","ACB","CDBD",4], ["AC","ACBD","BDCC",4], ["CACB","","CACB",4], ["","CACB","CACB",4]
+  ];
+  function ending(index,path=''){
+    if(!Number.isInteger(index)||!endings[index]||typeof path!=='string'||!/^[LR]{0,4}$/.test(path))return null;
+    const [left,right,fruit,target]=endings[index],row={fruit,target,start:''};
+    let state={...start(),cups:[left,right]};
+    for(const side of path){
+      state=put(row,state,side);
+      if(!state)return null;
+    }
+    return {state,row,result:status(row,state)};
+  }
+  return { levels, put, replay, status, hint, challenge, deal, routes, decks, ending, endingCount:endings.length };
 })();

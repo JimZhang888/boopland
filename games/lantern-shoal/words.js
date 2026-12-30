@@ -1,5 +1,6 @@
 BooplandI18n.register('lantern-shoal', {
   "zh-CN": {
+    "flick": "红圈过半，快速甩开再松手，关灯冲刺！",
     "threeStars": "不掉心，救回全部小鱼，至少 {n} 条滑入洞口。",
     "statusPrimary": "回家",
     "statusSecondary": "滑入 · 亮灯",
@@ -32,7 +33,7 @@ BooplandI18n.register('lantern-shoal', {
     "cleared": "已通过",
     "wrong": "目标不对",
     "retryStep": "再看一次",
-    "detail": "按住拖动灯笼鱼。红圈蓄满，或过半后松手，大鱼就扑向最后的亮点。趁它休息带鱼群进洞。救够后可收队，也可继续。",
+    "detail": "按住拖动灯笼鱼。红圈蓄满，或过半后松手，大鱼就扑向最后的亮点。趁它休息带鱼群进洞。救够后可收队，也可继续。 红圈过半，快速甩开再松手，关灯冲刺！",
     "cup": "熄灯入洞",
     "rules": "洞口只在熄灯时接收小鱼。看绿色滑行线，鱼群冲向洞口时松手。",
     "intro": "绿线到洞口时关灯",
@@ -46,6 +47,7 @@ BooplandI18n.register('lantern-shoal', {
     "all": "已达标，收队或继续救援"
   },
   "en": {
+    "flick": "Past half red, flick and release to dash in the dark!",
     "threeStars": "Save all the fish without losing a heart. Let at least {n} glide home.",
     "statusPrimary": "Home safe",
     "statusSecondary": "Glides · Lights",
@@ -78,7 +80,7 @@ BooplandI18n.register('lantern-shoal', {
     "cleared": "Cleared",
     "wrong": "Wrong target",
     "retryStep": "Replay",
-    "detail": "Hold and drag the lanternfish. A full red ring, or releasing past halfway, makes the hunter dive at the last light. Lead the shoal while it rests. Finish at the target or keep rescuing.",
+    "detail": "Hold and drag the lanternfish. A full red ring, or releasing past halfway, makes the hunter dive at the last light. Lead the shoal while it rests. Finish at the target or keep rescuing. Past half red, flick and release to dash in the dark!",
     "cup": "Dark entry",
     "rules": "The cave admits fish only in darkness. Release when the dotted glide lines reach the entrance.",
     "intro": "Lights out when green trails reach the cave",
@@ -92,6 +94,7 @@ BooplandI18n.register('lantern-shoal', {
     "all": "Target met. Finish or rescue more"
   },
   "ja": {
+    "flick": "赤が半分を越えたら、フリックして消灯ダッシュ！",
     "threeStars": "ハートを失わず全員救出。{n}匹以上は消灯して滑り込ませよう。",
     "statusPrimary": "帰宅",
     "statusSecondary": "滑走・点灯",
@@ -124,7 +127,7 @@ BooplandI18n.register('lantern-shoal', {
     "cleared": "クリア数",
     "wrong": "狙いが違うよ",
     "retryStep": "もう一度見る",
-    "detail": "長押しで灯りを動かす。赤い輪が満ちるか半分を過ぎて離すと最後の光に大魚が突進。休む間に案内しよう。目標で終了も続行も可能。",
+    "detail": "長押しで灯りを動かす。赤い輪が満ちるか半分を過ぎて離すと最後の光に大魚が突進。休む間に案内しよう。目標で終了も続行も可能。 赤が半分を越えたら、フリックして消灯ダッシュ！",
     "cup": "消灯潜入",
     "rules": "暗い時だけ洞窟に入れる。緑の点線が届いたら離そう。",
     "intro": "緑の線が届いたら消灯",
@@ -138,6 +141,7 @@ BooplandI18n.register('lantern-shoal', {
     "all": "達成！終了か続行"
   },
   "ko": {
+    "flick": "빨간 원이 절반을 넘으면 휙 밀고 놓아 불 끄고 질주!",
     "threeStars": "하트를 잃지 않고 모두 구하세요. {n}마리 이상은 불을 끄고 미끄러져 들어가야 해요.",
     "statusPrimary": "귀환",
     "statusSecondary": "활주 · 불 켜기",
@@ -170,7 +174,7 @@ BooplandI18n.register('lantern-shoal', {
     "cleared": "완료",
     "wrong": "다른 목표예요",
     "retryStep": "다시 보기",
-    "detail": "길게 눌러 움직여요. 빨간 고리가 차거나 반 이상일 때 놓으면 큰 물고기가 마지막 빛으로 돌진해요. 쉬는 동안 이끌어요. 목표 후 끝내거나 계속해요.",
+    "detail": "길게 눌러 움직여요. 빨간 고리가 차거나 반 이상일 때 놓으면 큰 물고기가 마지막 빛으로 돌진해요. 쉬는 동안 이끌어요. 목표 후 끝내거나 계속해요. 빨간 원이 절반을 넘으면 휙 밀고 놓아 불 끄고 질주!",
     "cup": "불 끄고 입장",
     "rules": "불이 꺼져야 들어가요. 초록 점선이 입구에 닿으면 놓아요.",
     "intro": "초록 선이 닿으면 불 끄기",
@@ -184,6 +188,7 @@ BooplandI18n.register('lantern-shoal', {
     "all": "달성! 종료 또는 계속"
   },
   "fr": {
+    "flick": "Au-delà du demi-cercle rouge, balayez et lâchez pour filer sans lumière !",
     "threeStars": "Sauve tous les poissons sans perdre de cœur. Fais-en glisser au moins {n} à l’abri.",
     "statusPrimary": "À l’abri",
     "statusSecondary": "Glisse · Lumière",
@@ -216,7 +221,7 @@ BooplandI18n.register('lantern-shoal', {
     "cleared": "Réussis",
     "wrong": "Mauvaise cible",
     "retryStep": "Revoir",
-    "detail": "Maintiens et glisse. Cercle rouge plein ou relâché après la moitié, le prédateur fonce vers la dernière lumière. Guide les petits pendant sa pause. Termine au seuil ou continue.",
+    "detail": "Maintiens et glisse. Cercle rouge plein ou relâché après la moitié, le prédateur fonce vers la dernière lumière. Guide les petits pendant sa pause. Termine au seuil ou continue. Au-delà du demi-cercle rouge, balayez et lâchez pour filer sans lumière !",
     "cup": "Sans lumière",
     "rules": "Entrée dans le noir seulement. Relâche quand les pointillés verts touchent la grotte.",
     "intro": "Éteins quand les traits arrivent",
@@ -230,6 +235,7 @@ BooplandI18n.register('lantern-shoal', {
     "all": "Objectif atteint. Finir ou continuer"
   },
   "de": {
+    "flick": "Bei halbem roten Kreis wischen und loslassen, um im Dunkeln zu flitzen!",
     "threeStars": "Rette alle Fische ohne Herzverlust. Mindestens {n} müssen ins Ziel gleiten.",
     "statusPrimary": "Gerettet",
     "statusSecondary": "Gleiten · Licht",
@@ -262,7 +268,7 @@ BooplandI18n.register('lantern-shoal', {
     "cleared": "Gelöst",
     "wrong": "Falsches Ziel",
     "retryStep": "Ansehen",
-    "detail": "Zieh mit gedrücktem Finger. Ist der Ring voll oder lässt du nach der Hälfte los, stürzt der Jäger zum letzten Licht. Nutze seine Pause. Am Ziel aufhören oder weitere retten.",
+    "detail": "Zieh mit gedrücktem Finger. Ist der Ring voll oder lässt du nach der Hälfte los, stürzt der Jäger zum letzten Licht. Nutze seine Pause. Am Ziel aufhören oder weitere retten. Bei halbem roten Kreis wischen und loslassen, um im Dunkeln zu flitzen!",
     "cup": "Ohne Licht",
     "rules": "Nur bei Dunkelheit. Lass los, wenn die grünen Linien die Höhle erreichen.",
     "intro": "Eingang erreicht? Licht aus",
@@ -276,6 +282,7 @@ BooplandI18n.register('lantern-shoal', {
     "all": "Ziel erreicht. Weiter oder beenden"
   },
   "es": {
+    "flick": "Al pasar la mitad en rojo, desliza rápido y suelta para huir a oscuras.",
     "threeStars": "Salva a todos los peces sin perder corazones. Al menos {n} deben entrar planeando.",
     "statusPrimary": "A salvo",
     "statusSecondary": "Desliz. · Luz",
@@ -308,7 +315,7 @@ BooplandI18n.register('lantern-shoal', {
     "cleared": "Superados",
     "wrong": "Otro objetivo",
     "retryStep": "Repetir",
-    "detail": "Mantén y arrastra. Si el aro se llena o sueltas pasada la mitad, el cazador va a la última luz. Guíalos mientras descansa. Al cumplir la meta termina o sigue.",
+    "detail": "Mantén y arrastra. Si el aro se llena o sueltas pasada la mitad, el cazador va a la última luz. Guíalos mientras descansa. Al cumplir la meta termina o sigue. Al pasar la mitad en rojo, desliza rápido y suelta para huir a oscuras.",
     "cup": "A oscuras",
     "rules": "Solo entran a oscuras. Suelta cuando las líneas verdes lleguen a la entrada.",
     "intro": "Apaga al llegar la línea verde",
@@ -322,6 +329,7 @@ BooplandI18n.register('lantern-shoal', {
     "all": "Meta lograda. Termina o sigue"
   },
   "pt-BR": {
+    "flick": "Depois de meio círculo vermelho, deslize rápido e solte para fugir no escuro!",
     "threeStars": "Salve todos os peixes sem perder corações. Pelo menos {n} devem entrar deslizando.",
     "statusPrimary": "A salvo",
     "statusSecondary": "Deslize · Luz",
@@ -354,7 +362,7 @@ BooplandI18n.register('lantern-shoal', {
     "cleared": "Concluídas",
     "wrong": "Alvo errado",
     "retryStep": "Rever",
-    "detail": "Segure e arraste. Se o anel encher ou você soltar após a metade, o caçador avança até a última luz. Guie na pausa. Termine na meta ou continue.",
+    "detail": "Segure e arraste. Se o anel encher ou você soltar após a metade, o caçador avança até a última luz. Guie na pausa. Termine na meta ou continue. Depois de meio círculo vermelho, deslize rápido e solte para fugir no escuro!",
     "cup": "No escuro",
     "rules": "Só entram no escuro. Solte quando as linhas verdes alcançarem a entrada.",
     "intro": "Apague quando a linha chegar",
@@ -368,6 +376,7 @@ BooplandI18n.register('lantern-shoal', {
     "all": "Meta atingida. Termine ou siga"
   },
   "vi": {
+    "flick": "Khi vòng đỏ quá nửa, vuốt nhanh rồi thả để tắt đèn và lướt!",
     "threeStars": "Cứu hết cá mà không mất tim. Ít nhất {n} con phải lướt vào hang khi tắt đèn.",
     "statusPrimary": "Về nhà",
     "statusSecondary": "Lướt · Bật đèn",
@@ -400,7 +409,7 @@ BooplandI18n.register('lantern-shoal', {
     "cleared": "Đã qua",
     "wrong": "Sai mục tiêu",
     "retryStep": "Xem lại",
-    "detail": "Giữ và kéo cá đèn lồng. Khi vòng đỏ đầy hoặc bạn thả sau khi vòng đầy hơn nửa, cá lớn sẽ lao vào nơi vừa sáng. Tranh thủ lúc nó nghỉ để dẫn đàn vào hang. Cứu đủ cá thì có thể dừng hoặc cứu tiếp.",
+    "detail": "Giữ và kéo cá đèn lồng. Khi vòng đỏ đầy hoặc bạn thả sau khi vòng đầy hơn nửa, cá lớn sẽ lao vào nơi vừa sáng. Tranh thủ lúc nó nghỉ để dẫn đàn vào hang. Cứu đủ cá thì có thể dừng hoặc cứu tiếp. Khi vòng đỏ quá nửa, vuốt nhanh rồi thả để tắt đèn và lướt!",
     "cup": "Tắt đèn vào hang",
     "rules": "Cá chỉ vào hang khi đèn tắt. Nhìn đường lướt màu xanh và thả tay lúc đàn cá lao về phía cửa hang.",
     "intro": "Tắt đèn khi đường xanh tới cửa hang.",
@@ -414,6 +423,7 @@ BooplandI18n.register('lantern-shoal', {
     "all": "Đủ cá rồi! Dừng lại hoặc cứu tiếp."
   },
   "tr": {
+    "flick": "Kırmızı yarıyı aşınca hızlıca kaydırıp bırak, karanlıkta fırla!",
     "threeStars": "Can kaybetmeden tüm balıkları kurtar. En az {n} balık süzülerek girsin.",
     "statusPrimary": "Kurtulan",
     "statusSecondary": "Süzülme · Işık",
@@ -446,7 +456,7 @@ BooplandI18n.register('lantern-shoal', {
     "cleared": "Geçildi",
     "wrong": "Yanlış hedef",
     "retryStep": "Tekrar izle",
-    "detail": "Fener balığını basılı tutup sürükle. Kırmızı halka dolunca veya yarıyı geçtikten sonra bırakırsan büyük balık son ışığa saldırır. Dinlenirken sürüyü mağaraya götür. Hedefe ulaşınca bitir veya kurtarmaya devam et.",
+    "detail": "Fener balığını basılı tutup sürükle. Kırmızı halka dolunca veya yarıyı geçtikten sonra bırakırsan büyük balık son ışığa saldırır. Dinlenirken sürüyü mağaraya götür. Hedefe ulaşınca bitir veya kurtarmaya devam et. Kırmızı yarıyı aşınca hızlıca kaydırıp bırak, karanlıkta fırla!",
     "cup": "Karanlık mağara",
     "rules": "Mağaraya yalnızca ışık sönükken girilir. Yeşil süzülme çizgisine bak. Sürü girişe doğru hızlanınca bırak.",
     "intro": "Yeşil çizgi girişe ulaşınca ışığı söndür.",
@@ -460,6 +470,7 @@ BooplandI18n.register('lantern-shoal', {
     "all": "Hedefe ulaştın. Bitir ya da kurtarmaya devam et."
   },
   "id": {
+    "flick": "Saat merah lewat separuh, usap cepat dan lepas untuk melesat dalam gelap!",
     "threeStars": "Selamatkan semua ikan tanpa kehilangan nyawa. Minimal {n} harus meluncur masuk.",
     "statusPrimary": "Selamat",
     "statusSecondary": "Luncur · Lampu",
@@ -492,7 +503,7 @@ BooplandI18n.register('lantern-shoal', {
     "cleared": "Selesai",
     "wrong": "Salah sasaran",
     "retryStep": "Lihat lagi",
-    "detail": "Tahan dan seret ikan lentera. Saat lingkaran merah penuh atau kamu melepas setelah lewat setengah, ikan besar menerkam titik cahaya terakhir. Tuntun kawanan ke gua saat ia beristirahat. Setelah target tercapai, akhiri atau lanjutkan penyelamatan.",
+    "detail": "Tahan dan seret ikan lentera. Saat lingkaran merah penuh atau kamu melepas setelah lewat setengah, ikan besar menerkam titik cahaya terakhir. Tuntun kawanan ke gua saat ia beristirahat. Setelah target tercapai, akhiri atau lanjutkan penyelamatan. Saat merah lewat separuh, usap cepat dan lepas untuk melesat dalam gelap!",
     "cup": "Gua gelap",
     "rules": "Ikan hanya bisa masuk saat lampu padam. Perhatikan garis luncur hijau. Lepaskan saat kawanan melaju ke mulut gua.",
     "intro": "Padamkan lampu saat garis hijau mencapai mulut gua.",
@@ -506,6 +517,7 @@ BooplandI18n.register('lantern-shoal', {
     "all": "Target tercapai. Akhiri atau lanjutkan penyelamatan."
   },
   "zh-TW": {
+    "flick": "紅圈過半，快速甩開再鬆手，關燈衝刺！",
     "threeStars": "不掉心，救回全部小魚，至少 {n} 條滑入洞口。",
     "statusPrimary": "回家",
     "statusSecondary": "滑入 · 亮燈",
@@ -538,7 +550,7 @@ BooplandI18n.register('lantern-shoal', {
     "cleared": "已透過",
     "wrong": "目標不對",
     "retryStep": "再看一次",
-    "detail": "按住拖曳燈籠魚。紅圈蓄滿，或過半後鬆手，大魚就撲向最後的亮點。趁它休息帶魚群進洞。救夠後可收隊，也可繼續。",
+    "detail": "按住拖曳燈籠魚。紅圈蓄滿，或過半後鬆手，大魚就撲向最後的亮點。趁它休息帶魚群進洞。救夠後可收隊，也可繼續。 紅圈過半，快速甩開再鬆手，關燈衝刺！",
     "cup": "熄燈入洞",
     "rules": "洞口只在熄燈時接收小魚。看綠色滑行線，魚群衝向洞口時鬆手。",
     "intro": "綠線到洞口時關燈",
@@ -552,6 +564,7 @@ BooplandI18n.register('lantern-shoal', {
     "all": "已達標，收隊或繼續救援"
   },
   "ru": {
+    "flick": "Когда красный круг заполнен наполовину, смахните и отпустите для рывка в темноте.",
     "threeStars": "Спаси всех рыбок без потерь жизней. Пусть хотя бы {n} доплывут по инерции.",
     "statusPrimary": "Спасено",
     "statusSecondary": "Дрейф · Свет",
@@ -584,7 +597,7 @@ BooplandI18n.register('lantern-shoal', {
     "cleared": "Пройдено",
     "wrong": "Не та цель",
     "retryStep": "Ещё раз",
-    "detail": "Веди рыбу-фонарик, удерживая палец. Когда красный круг заполнится или ты отпустишь после половины, хищник бросится к последнему огоньку. Пока он отдыхает, веди стайку в пещеру. Выполнив цель, можно закончить или продолжить спасение.",
+    "detail": "Веди рыбу-фонарик, удерживая палец. Когда красный круг заполнится или ты отпустишь после половины, хищник бросится к последнему огоньку. Пока он отдыхает, веди стайку в пещеру. Выполнив цель, можно закончить или продолжить спасение. Когда красный круг заполнен наполовину, смахните и отпустите для рывка в темноте.",
     "cup": "Вход без света",
     "rules": "Рыбки заплывут в пещеру только в темноте. Следи за зелёной линией и отпускай, когда стайка устремится ко входу.",
     "intro": "Погаси свет, когда зелёная линия дойдёт до входа.",
@@ -598,6 +611,7 @@ BooplandI18n.register('lantern-shoal', {
     "all": "Цель достигнута! Завершай или спасай дальше."
   },
   "it": {
+    "flick": "Passata metà del cerchio rosso, scorri veloce e rilascia per scattare al buio!",
     "threeStars": "Salva tutti i pesci senza perdere cuori. Almeno {n} devono entrare planando.",
     "statusPrimary": "In salvo",
     "statusSecondary": "Scivolate · Luci",
@@ -630,7 +644,7 @@ BooplandI18n.register('lantern-shoal', {
     "cleared": "Superato",
     "wrong": "Bersaglio sbagliato",
     "retryStep": "Rivedi",
-    "detail": "Tieni premuto e trascina il pesce lanterna. Quando il cerchio rosso si riempie, o se rilasci dopo metà, il predatore si avventa sull’ultimo punto illuminato. Mentre riposa porta il banco alla grotta. Raggiunta la quota puoi finire o continuare.",
+    "detail": "Tieni premuto e trascina il pesce lanterna. Quando il cerchio rosso si riempie, o se rilasci dopo metà, il predatore si avventa sull’ultimo punto illuminato. Mentre riposa porta il banco alla grotta. Raggiunta la quota puoi finire o continuare. Passata metà del cerchio rosso, scorri veloce e rilascia per scattare al buio!",
     "cup": "Grotta al buio",
     "rules": "I pesciolini possono entrare solo a luce spenta. Guarda la traiettoria verde e rilascia quando il banco si dirige verso l’ingresso.",
     "intro": "Spegni la luce quando la linea verde arriva all’ingresso.",

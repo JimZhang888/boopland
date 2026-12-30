@@ -114,6 +114,18 @@
     if(b.hand[slot]==null||!b.swaps||!b.draw.length)return false;
     b.draw.push(b.hand[slot]);b.hand[slot]=b.draw.shift();b.swaps--;return true;
   }
+  // Refolding uses the wave's redraw. The paper, ink and attack timers stay with the tower.
+  function refold(b,from,to){
+    if(b.swaps!==1||!['active','ready'].includes(b.status)||from===to||
+       !Number.isInteger(to)||!levels[b.id].pads[to])return false;
+    const moving=b.towers.find(t=>t.pad===from);
+    if(!moving)return false;
+    const other=b.towers.find(t=>t.pad===to);
+    if(other)other.pad=from;
+    moving.pad=to;
+    b.swaps--;
+    return true;
+  }
   function build(r,slot,pad){
     const {b,deck}=r,i=b.hand[slot];
     if(i==null||!levels[b.id].pads[pad]||b.towers.some(t=>t.pad===pad))return false;
@@ -286,6 +298,6 @@
     if(!--r.work)r.step='route';
     return true;
   }
-  root.Origami={W,H,DT,levels,routes,spot,dist,stats,bugs,enemy,run,enter,swap,build,canRecall,recall,upgrade,launch,cast,step,offers,settle,draft,canCut,modify};
+  root.Origami={W,H,DT,levels,routes,spot,dist,stats,bugs,enemy,run,enter,swap,refold,build,canRecall,recall,upgrade,launch,cast,step,offers,settle,draft,canCut,modify};
 })(typeof module==='object'?module.exports:window);
 

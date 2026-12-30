@@ -1,5 +1,7 @@
 window.BooplandI18n?.register('biscuit-isles', {
   "zh-CN": {
+    "leap": "跃身",
+    "leapRule": "双箭头能直跳过紧邻的对手，落到后面那块饼干上。",
     "title": "饼干岛争夺战",
     "puzzle": "残局",
     "solo": "人机对战",
@@ -75,6 +77,8 @@ window.BooplandI18n?.register('biscuit-isles', {
     "how3": "还在同一座岛上时，轮到谁无路可走，谁就输。长按箭头可预看断桥分数，滑出再松手可取消。"
   },
   "en": {
+    "leap": "Leapfrog",
+    "leapRule": "Use a double arrow to leap over an adjacent rival onto the next biscuit.",
     "title": "Biscuit Isles",
     "puzzle": "Puzzles",
     "solo": "Vs CPU",
@@ -150,6 +154,8 @@ window.BooplandI18n?.register('biscuit-isles', {
     "how3": "On the same island, no legal move on your turn means defeat. Hold an arrow to preview a split. Slide off to cancel."
   },
   "ja": {
+    "leap": "飛び越し",
+    "leapRule": "二重矢印で隣の相手を飛び越し、その先のビスケットへ。",
     "title": "ビスケット島争奪戦",
     "puzzle": "詰め問題",
     "solo": "対 CPU",
@@ -225,6 +231,8 @@ window.BooplandI18n?.register('biscuit-isles', {
     "how3": "同じ島なら手番で動けない方の負け。矢印を長押しして分断時の点数を確認。外にずらして離すと取り消せるよ。"
   },
   "ko": {
+    "leap": "뛰어넘기",
+    "leapRule": "겹화살표로 옆 상대를 뛰어넘어 바로 뒤 과자에 착지해요.",
     "title": "비스킷 섬 쟁탈전",
     "puzzle": "퍼즐",
     "solo": "컴퓨터전",
@@ -300,6 +308,8 @@ window.BooplandI18n?.register('biscuit-isles', {
     "how3": "한 섬에서 차례가 왔을 때 못 움직이면 져요. 화살표를 길게 눌러 분리 점수를 보고 밖에서 놓으면 취소해요."
   },
   "fr": {
+    "leap": "Saute-mouton",
+    "leapRule": "La double flèche saute par-dessus le voisin jusqu’au biscuit suivant.",
     "title": "Îles biscuits",
     "puzzle": "Défis",
     "solo": "Contre IA",
@@ -375,6 +385,8 @@ window.BooplandI18n?.register('biscuit-isles', {
     "how3": "Sur la même île, qui ne peut plus jouer perd. Maintiens une flèche pour voir le score en cas de coupure. Glisse en dehors pour annuler."
   },
   "de": {
+    "leap": "Überspringen",
+    "leapRule": "Der Doppelpfeil springt über den Gegner auf den Keks dahinter.",
     "title": "Keksinseln",
     "puzzle": "Rätsel",
     "solo": "Gegen KI",
@@ -450,6 +462,8 @@ window.BooplandI18n?.register('biscuit-isles', {
     "how3": "Auf derselben Insel verliert, wer am Zug festsitzt. Halte einen Pfeil für die Teilungsprognose. Zieh zum Abbrechen nach außen."
   },
   "es": {
+    "leap": "Salto",
+    "leapRule": "La flecha doble salta al rival contiguo y cae en la siguiente galleta.",
     "title": "Islas de galleta",
     "puzzle": "Retos",
     "solo": "Contra IA",
@@ -525,6 +539,8 @@ window.BooplandI18n?.register('biscuit-isles', {
     "how3": "En la misma isla, pierde quien no pueda mover en su turno. Mantén pulsada una flecha para ver los puntos si se divide. Desliza fuera para cancelar."
   },
   "pt-BR": {
+    "leap": "Saltar",
+    "leapRule": "A seta dupla pula o rival ao lado e pousa no biscoito seguinte.",
     "title": "Ilhas de biscoito",
     "puzzle": "Desafios",
     "solo": "Contra IA",
@@ -600,6 +616,8 @@ window.BooplandI18n?.register('biscuit-isles', {
     "how3": "Na mesma ilha, quem não puder andar na sua vez perde. Segure a seta para prever pontos de uma divisão. Deslize para fora para cancelar."
   },
   "vi": {
+    "leap": "Nhảy qua",
+    "leapRule": "Mũi tên kép nhảy qua đối thủ bên cạnh tới chiếc bánh ngay sau.",
     "title": "Tranh đảo bánh quy",
     "puzzle": "Câu đố",
     "solo": "Đấu với cáo",
@@ -675,6 +693,8 @@ window.BooplandI18n?.register('biscuit-isles', {
     "how3": "Khi vẫn ở chung đảo, bên đến lượt mà không còn đường đi sẽ thua. Giữ mũi tên để xem trước điểm nếu cầu gãy. Kéo ra ngoài rồi thả để hủy."
   },
   "tr": {
+    "leap": "Atlama",
+    "leapRule": "Çift okla yanındaki rakibin üzerinden arkasındaki bisküviye atla.",
     "title": "Kurabiye adaları",
     "puzzle": "Problem",
     "solo": "Tilkiye karşı",
@@ -750,6 +770,8 @@ window.BooplandI18n?.register('biscuit-isles', {
     "how3": "Aynı adadayken sırası gelip hamle yapamayan kaybeder. Köprü kırılırsa puanları görmek için oka basılı tut. İptal için parmağını dışarı kaydırıp bırak."
   },
   "id": {
+    "leap": "Lompatan",
+    "leapRule": "Panah ganda melompati lawan di sebelah ke biskuit berikutnya.",
     "title": "Rebut Pulau Biskuit",
     "puzzle": "Teka-teki",
     "solo": "Lawan rubah",
@@ -825,6 +847,8 @@ window.BooplandI18n?.register('biscuit-isles', {
     "how3": "Selama masih di satu pulau, yang tak punya langkah saat gilirannya tiba kalah. Tahan panah untuk melihat skor jika jembatan putus. Geser keluar lalu lepaskan untuk batal."
   },
   "zh-TW": {
+    "leap": "躍身",
+    "leapRule": "雙箭頭能直跳過緊鄰的對手，落到後面那塊餅乾上。",
     "title": "餅乾島爭奪戰",
     "puzzle": "殘局",
     "solo": "人機對戰",
@@ -900,6 +924,8 @@ window.BooplandI18n?.register('biscuit-isles', {
     "how3": "還在同一座島上時，輪到誰無路可走，誰就輸。長按箭頭可預看斷橋分數，滑出再鬆手可取消。"
   },
   "ru": {
+    "leap": "Прыжок",
+    "leapRule": "Двойная стрелка перепрыгивает соседа на печенье за ним.",
     "title": "Бисквитные острова",
     "puzzle": "Задачи",
     "solo": "Против лисы",
@@ -975,6 +1001,8 @@ window.BooplandI18n?.register('biscuit-isles', {
     "how3": "Пока звери на одном острове, тот, у кого в свой ход нет выхода, проигрывает. Удерживай стрелку для прогноза счёта при обрыве моста. Для отмены выведи палец за пределы и отпусти."
   },
   "it": {
+    "leap": "Salto",
+    "leapRule": "Con la doppia freccia salta l’avversario accanto e atterra sul biscotto dietro.",
     "title": "Isole di biscotti",
     "puzzle": "Puzzle",
     "solo": "Contro la volpe",

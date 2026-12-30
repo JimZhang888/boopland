@@ -3,7 +3,8 @@
   // An entry script may have failed. The common loader owns the retry UI.
   if (!window.DeskCurling || !window.BooplandI18n) return;
   const {rink, clamp, launchPoint, measure, distance, surfaces, travel, hz,
-    guide, shoot, books, judge, choose, settle} = window.DeskCurling;
+    guide, shoot, books:original, relay, relayProgress, judge, choose, settle} = window.DeskCurling;
+  const books={...original,relay};
   const $ = id => document.getElementById(id);
   const t = (key, args) => BooplandI18n.t('deskCurling.' + key, args);
   const name = team => t(team ? 'moon' : 'sun');
@@ -27,9 +28,9 @@
   const court=$('rink'), world=$('world'), angle=$('angle'), power=$('power');
   const dialog=$('dialog'), layer=$('stones'), flick=$('flick'), sheet=$('body');
   const key='boopland:desk-curling:v1';
-  const slots=['solo0','solo1','solo2','duo','cup','train','puzzle'];
+  const slots=['solo0','solo1','solo2','duo','cup','train','puzzle','relay'];
   const fresh = () => ({round:0, first:0, points:[0,0], id:0, shots:[]});
-  const blank = () => ({slot:'solo0', games:{}, train:{}, puzzle:{}, cups:0});
+  const blank = () => ({slot:'solo0', games:{}, train:{}, puzzle:{}, relay:{}, cups:0});
   const integer = (x,max) => Number.isInteger(x) && x>=0 && x<=max;
   const validShot = a => Array.isArray(a) && a.length===2 && Number.isFinite(a[0]) && integer(a[0]*2+70,140)
     && integer(a[1],100) && a[1]>=20;
@@ -74,6 +75,7 @@
 
   const last = () => history.at(-1);
   const tips = {
+    relay:[0,-12,-13,0,3,-5,-14,5,1,-4,-14,7,-2,10,2],
     train:[0,-11,9,19,0,0,-1,0,-7],
     puzzle:[0,3,0,5.5,-4.5,-.5,-.5,-3,-5.5,2,-1,-1]
   };
@@ -154,6 +156,15 @@
       svg('image',{href:id?'moon.webp':'sun.webp',x:-19,y:-19,width:38,height:38,transform:'rotate('+spin+')'}));
     return node;
   }
+  function numberRelay(node,i,progress) {
+    if(level?.rule!=='relay' || i>=level.length)return node;
+    const badge=svg('g',{'class':'relay-order'});
+    const number=svg('text',{x:0,y:8,'text-anchor':'middle','font-size':24,'font-weight':800,fill:'white'});
+    number.textContent=i+1;
+    badge.append(spot(0,0,15,'#fff2ca',i<progress?'#357050':'#8a451e'),number);
+    node.append(badge);
+    return node;
+  }
   function drawBoard() {
     const targets=$('goal'), marks=$('measurement');
     targets.replaceChildren();marks.replaceChildren();layer.replaceChildren();
@@ -167,19 +178,19 @@
       if (radius<103) targets.append(spot(x,y,4,'#3f653b','#fffade'));
     }
     if (motion) {
-      motion.nodes=motion.shot.stones.map(s=>cap(s.team,0,0));
+      motion.nodes=motion.shot.stones.map((s,i)=>numberRelay(cap(s.team,0,0),i,0));
       layer.append(...motion.nodes);
       drawFrame();
       return;
     }
-    const leaders=level && verdict ? (level.count ? verdict.counted : [stones[['raise','chain'].includes(level.rule)?stones.length-2:stones.length-1]]) : measure(stones).leaders;
+    const leaders=level && verdict ? (level.count ? verdict.counted : [stones[level.rule==='relay'?level.length-1:['raise','chain'].includes(level.rule)?stones.length-2:stones.length-1]]) : measure(stones).leaders;
     for (const s of stones) {
       if (s.removed) continue;
       if (leaders.includes(s) && (!level || end())) {
         const x=level?.x??657,y=level?.y??202;
         marks.append(svg('path',{d:'M'+x+' '+y+'L'+s.x+' '+s.y}),spot(s.x,s.y,24,'#3a6142','#ffffce40','5 4'));
       }
-      layer.append(cap(s.team,s.x,s.y,s.spin));
+      layer.append(numberRelay(cap(s.team,s.x,s.y,s.spin),stones.indexOf(s),level?.rule==='relay' && last()?relayProgress(level,last()):0));
     }
     if (!end()) layer.append(cap(turn(),from.x,from.y));
     if (last()) drawTracks(last(),last().frames.length-1,true);
@@ -237,7 +248,9 @@
       node.style.display=s?'':'none';
       if (!s) return;
       node.setAttribute('transform','translate('+s[0]+' '+s[1]+')');
-      node.lastChild.setAttribute('transform','rotate('+s[2]+')');
+      node.querySelector('image').setAttribute('transform','rotate('+s[2]+')');
+      if(level?.rule==='relay' && id<level.length && id<relayProgress(level,shot,index))
+        node.querySelector('.relay-order circle').setAttribute('fill','#357050');
     });
     drawTracks(shot,index);
     $('effects').replaceChildren();
@@ -304,7 +317,8 @@
       if (level) {
         $('summary').textContent=(level.count?t('score')+' '+verdict.counted.length+'/'+level.count:
           t('gap')+' '+num(verdict.miss)+' / '+level.radius)+
-          (['land','count'].includes(level.rule)?'':' · '+t(level.rule)+(verdict.extra?' ✓':' ×'));
+          (level.rule==='relay'?' · '+t('relay')+' '+relayProgress(level,prev)+'/'+level.length:
+          ['land','count'].includes(level.rule)?'':' · '+t(level.rule)+(verdict.extra?' ✓':' ×'));
         action=t(verdict.success?game.id+1===books[mode].length?'levels':'next':'retry');
       } else {
         if(result.champion) title=t('champion');
@@ -316,7 +330,7 @@
       $('readout').textContent=(level?feedback(prev):t('gap')+' '+num(Math.min(...stones.map(s=>distance(s)))));
     } else {
       title=level?objective(level):auto?t('thinking'):t(history.length===5?'lastTurn':'turn',args);
-      note=level?t('single'):prev?feedback(prev):mode==='cup'?t('cupGoal'):t('intro');
+      note=level?.rule==='relay'?t('relayEnd',{n:level.length}):level?t('single'):prev?feedback(prev):mode==='cup'?t('cupGoal'):t('intro');
       if (game.round>0 && !level) title=(game.round+1)+' · '+title;
       if (auto) action=t('thinking');
     }
@@ -509,7 +523,7 @@
     for(let i=0;i<3;i++)entry('solo'+i,t('style'+i),bird(i));
     entry('duo',t('pair'),el('i','','pair'));
     entry('cup',t('series')+' · '+(data.games.cup?.id+1||1)+'/3 · ★ '+data.cups,bird(2,true));
-    for(const id of ['train','puzzle']) option('go-'+id,t(id),Object.keys(data[id]).length+' / '+books[id].length+' · '+t(id+'Info'),()=>show(id),el('i','',id));
+    for(const id of Object.keys(books)) option('go-'+id,t(id),Object.keys(data[id]).length+' / '+books[id].length+' · '+t(id+'Info'),()=>show(id),el('i','',id));
     sheet.append(el('small',(window.BooplandFeed?.saveNote ?? t(storageOK?'saved':'volatile'))));
   }
   function levels(id) {
@@ -518,7 +532,7 @@
     books[id].forEach((l,i)=>{
       const item=el('button','',data[id][i]?'cleared':'');
       item.id='level-'+i;
-      item.append(el('b',(i+1)+(data[id][i]?' ✓':'')),el('small',objective(l)),el('small',t('surface'+l.surface)));
+      item.append(el('b',(i+1)+(data[id][i]?' ✓':'')),el('small',l.rule==='relay'?t('relayEnd',{n:l.length}):objective(l)),el('small',t('surface'+l.surface)));
       item.onclick=()=>enter(id,i);
       grid.append(item);
     });
@@ -527,7 +541,7 @@
   function help() {
     sheet.append(el('p',t('instructions')),el('h3',t('surface'+surface)+' · '+friction),
       el('p',t('physics')),el('p',t('tie')));
-    for (const id of ['train','puzzle','cup'])sheet.append(el('h3',t(id)),el('p',t(id==='cup'?'series':id+'Info')));
+    for (const id of [...Object.keys(books),'cup'])sheet.append(el('h3',t(id)),el('p',t(id==='cup'?'series':id+'Info')));
   }
   function ledger() {
     const scores=measure(stones);
@@ -568,7 +582,7 @@
   function fill() {
     sheet.replaceChildren();
     $('dialog-title').textContent=t(panel==='reset'?'restart':panel);
-    $('cancel').hidden=!['reset','train','puzzle'].includes(panel);
+    $('cancel').hidden=panel!=='reset' && !books[panel];
     $('cancel').textContent=t(panel==='reset'?'cancel':'modes');
     $('confirm').textContent=t(panel==='reset'?'restart':panel==='rules'?'ok':'cancel');
     if(panel==='modes') list();

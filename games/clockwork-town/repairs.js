@@ -185,6 +185,60 @@
     }
     return {path,trail,l,board,stage,par,side,steps:trail.length-(side===null?0:1)};
   }
-  const api={cascade,levels,get,mixedId,nextMixed,torque,solved,moves,step,route,par,fresh,apply,undo,stars,snapshot,restoreRun,restore,record,serialize};
+  // Moving a dry weight reverses the associated valves. The water stays
+  // inside its tank and contributes to torque but never to valve direction.
+  const scales=[
+    {arms:[-5,-1,1,3],weights:[1,2,3,4],water:[3,4,3,0]},
+    {arms:[-2,-1,1,2],weights:[4,1,2,3],water:[4,4,0,0]},
+    {arms:[-5,-1,1,4],weights:[3,2,1,4],water:[0,3,3,0]},
+    {arms:[-4,-1,1,4],weights:[3,2,4,1],water:[2,0,0,3]},
+    {arms:[-2,-1,1,5],weights:[4,2,1,3],water:[0,0,3,4]}
+  ];
+  function measure(arms, weights, water) {
+    const load=torque({arms}, weights.map((v,i)=>v+water[i]));
+    const valves=weights.map((v,i)=>{
+      const j=(i+1)%4;
+      const [a,b]=v>weights[j]?[i,j]:[j,i];
+      return {a,b,open:water[a]>0&&water[b]<4};
+    });
+    return {arms, weights, water, load, valves, done:load.left===load.right&&water.every(Boolean)};
+  }
+  function adjust(s,m) {
+    if(s.done)return null;
+    const {arms,weights,water,valves}=s;
+    if(Array.isArray(m)){
+      const [a,b]=m;
+      if(m.length!==2||!Number.isInteger(a)||!Number.isInteger(b)||a<0||b>=4||a>=b)return null;
+      const copy=weights.slice();
+      [copy[a],copy[b]]=[copy[b],copy[a]];
+      return measure(arms,copy,water);
+    }
+    if(!Number.isInteger(m)||!valves[m]?.open)return null;
+    const next=water.slice(),{a,b}=valves[m];
+    next[a]--;next[b]++;
+    return measure(arms,weights,next);
+  }
+  function pressure(index,trail=[]) {
+    if(!Number.isInteger(index)||!scales[index]||!Array.isArray(trail)||trail.length>1024)return null;
+    const {arms,weights,water}=scales[index];
+    let s=measure(arms.slice(),weights.slice(),water.slice());
+    for(const m of trail){s=adjust(s,m);if(!s)return null;}
+    return s;
+  }
+  function pressureHint(s) {
+    const queue=[{s,first:null}],seen=new Set();
+    for(const node of queue) {
+      if(node.s.done)return node.first;
+      const id=node.s.weights.join('')+node.s.water.join('');
+      if(seen.has(id))continue;
+      seen.add(id);
+      for(const move of [0,1,2,3,...moves({type:'balance'},node.s.weights)]){
+        const next=adjust(node.s,move);
+        if(next)queue.push({s:next,first:node.first??move});
+      }
+    }
+    return null;
+  }
+  const api={pressure,pressureHint,adjust,scaleCount:scales.length,cascade,levels,get,mixedId,nextMixed,torque,solved,moves,step,route,par,fresh,apply,undo,stars,snapshot,restoreRun,restore,record,serialize};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.ClockworkRepairs=api;
 })(typeof window!=='undefined'?window:globalThis);

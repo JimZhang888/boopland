@@ -89,8 +89,21 @@ const Islet = (() => {
     }
     return {...board,map};
   }
-  function place(board,id,t) {
-    if(t===-1)return lift(board,id);
+  // Moving an exposed top sideways is only possible onto the next lower terrace.
+  function slides(board,id) {
+    const c=board.map.get(id);
+    if(!c)return [];
+    return dirs.map((_,d)=>around(c,d)).filter(k=>board.space.has(k)&&(board.map.get(k)?.h||0)===c.h-1);
+  }
+  function place(board,id,t,to=null) {
+    if(t===-1)return to===null?lift(board,id):null;
+    if(to!==null){
+      if(!Number.isInteger(t)||!types[t]||!slides(board,id).includes(to))return null;
+      const map=new Map(board.map),src=map.get(id),dest=map.get(to)||board.space.get(to);
+      map.set(to,column(dest.q,dest.r,dest.stack+src.t));
+      map.set(id,column(src.q,src.r,src.stack.slice(0,-1)+t));
+      return {...board,map};
+    }
     const c=board.map.get(id)||board.space.get(id);
     if(!open(board,c)||!Number.isInteger(t)||!types[t]) return null;
     const map=new Map(board.map);
@@ -100,9 +113,9 @@ const Islet = (() => {
   function replay(n,moves,seed) {
     let board=init(n);
     for(let i=0;i<moves.length;i++) {
-      const [id,t]=moves[i];
+      const [id,t,to]=moves[i];
       if (n!==free && (i>=levels[n][0] || !hand(n,i,seed).includes(t))) return null;
-      board=place(board,id,t);
+      board=place(board,id,t,to);
       if(!board) return null;
     }
     return board;
@@ -146,5 +159,5 @@ const Islet = (() => {
     if(score<goal || Object.entries(wants).some(([k,v])=>!(counts[k]>=v))) return 0;
     return ratings(n).filter(x=>score>=x).length;
   }
-  return {dirs,types,recipes,levels,free,key,around,seedOf,random,hand,init,open,options,place,replay,link,assess,diff,stars,ratings};
+  return {dirs,types,recipes,levels,free,key,around,seedOf,random,hand,init,open,options,slides,place,replay,link,assess,diff,stars,ratings};
 })();

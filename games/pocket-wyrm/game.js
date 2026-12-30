@@ -2,8 +2,8 @@
   'use strict';
   // Backpack cells: . gap, * apple, + plum, # parcel, $ crown, o body.
   const dirs = [-5, 1, 5, -1];
-  function start([board, head, dir, par, gates]) {
-    return { board, head, dir, par, gates, eaten: 0 };
+  function start([board, head, dir, par, gates, tail]) {
+    return { board, head, dir, par, gates, eaten: 0, ...(tail != null ? { body: [head, tail] } : {}) };
   }
   function ahead(s, path = []) {
     let p = s.head;
@@ -45,11 +45,16 @@
     const error = target === -1 ? 'empty' : cell === 'o' ? 'self' : cell === '$' ? 'crown' : cell === '#' ? 'pack' : '';
     if (error) return { ...next, error, end: -1, target, path };
     board[target] = '.';
-    const head = cell === '+' ? s.head : path.find(v => board[v] !== '@');
+    // Keep the body in feeding order. Portals can make consecutive segments
+    // non-adjacent, so walking neighbouring grid cells cannot recover the tail.
+    const grow = cell === '*' ? path.find(v => board[v] !== '@') : null;
+    const body = s.body && (grow != null ? [grow, ...s.body] : s.body.slice().reverse());
+    const head = body ? body[0] : (grow ?? s.head);
     board[head] = 'o';
     return {
       ...next,
       head,
+      ...(body ? { body } : {}),
       path,
       board: board.join(''),
       target,
@@ -59,7 +64,7 @@
     };
   }
   function hint(s, seen = new Set()) {
-    const key = s.board + ',' + s.head + ',' + s.dir;
+    const key = s.board + ',' + s.head + ',' + s.dir + (s.body ? '/' + s.body.join() : '');
     if (seen.has(key)) return null;
     seen.add(key);
     for (const m of moves(s)) {
@@ -219,7 +224,19 @@
         const piece = g(x(i), y(i), bg + treasure(v, 0, 0) + (sel === key ? tick(23, -22, 0.85) : ''));
         return can.includes(key) ? hit(key, piece, h.T('swap') + ' ' + (i + 1)) : piece;
       });
-      if (pr && s.gates && pr.path.some(v => s.gates.includes(v))) art += pathMarks(s, pr, x, y);
+      if (pr && s.gates && pr.path.some(v => s.gates.includes(v))) {
+        art += '<g pointer-events="none">' + pathMarks(s, pr, x, y) + '</g>';
+      }
+      if (s.body) {
+        const tail = s.body.at(-1);
+        const swap = pr?.meal === '+';
+        art += g(x(tail), y(tail),
+          (swap ? c(0, 0, 31, N, '#814495', 3) : '') +
+          (swap ? animal(0, 0, 4, 0.78) : '') +
+          g(17, -17, c(0, 0, 15, '#814495', W, 2) +
+            li('M-8 -4H8L3 -9M8 4H-8L-3 9', W, 2.5)),
+          1, 0, 1, 'class="tail" data-cell="' + tail + '" pointer-events="none"');
+      }
       if (h.fx?.jump) art += jumpMeal(s, pr, h.fx, board, x, y);
       else if (h.fx && pr?.target >= 0 && !pr.error) {
         const tx = pr.target;
@@ -253,7 +270,9 @@
         art,
         h: by + 35,
         count: h.T('eat') + ' ' + s.eaten + ' / ' + s.par,
-        note: pr ? h.T(pr.error === 'crown' ? 'crownRisk' : pr.error || (pr.meal === '+' ? 'berry' : 'grow')) : '',
+        note: pr
+          ? h.T(pr.error === 'crown' ? 'crownRisk' : pr.error || (pr.meal === '+' ? (s.body ? 'flipMeal' : 'berry') : 'grow'))
+          : s.body ? h.T('tailMeal') : '',
         warning: !!pr?.error,
         buttons:
           sel == null ? '<button disabled>' + h.T('eat') + '</button>' : h.tool('ok', h.T('eat'), 'strong'),

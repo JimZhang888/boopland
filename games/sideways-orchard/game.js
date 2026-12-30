@@ -5612,7 +5612,7 @@ function statusLine(l, s) {
   if (initialPaths(s)) return t('first');
   if (view === 8) return t('localRoute');
   if (view === 9) return t('assisted');
-  if (view >= 0 && view < 8) return t('preview');
+  if (view >= 0 && view < 8) return t('steer');
   if (l.keys.length) return t('starRule');
   if (l.size < l.rows.flat().length) return t('twin');
   if (goals(l).length < l.fruit.length) return t('together');
@@ -5807,6 +5807,8 @@ function guide(l) {
     t('localRoute') +
     '</p><p>' +
     t('preview') +
+    '</p><p>' +
+    t('steer') +
     '</p>'
   );
 }
@@ -6724,8 +6726,58 @@ const start = feed?.pick(levels.length);
 enter(start == null ? saved.code : -1, start ?? saved.index);
 if (start == null && validCode(medalBook.active) && trialSlot(medalBook.active)) startRun(medalBook.active);
 
+// A player can steer a falling fruit through several rows. Only a strip
+// reached by that fruit is writable. The first encounter fixes a linked pair.
+function steerFruit(l, mask, i, choices) {
+  let column = l.fruit[i][0], used = 0;
+  const edits = [];
+  for (const [j, row] of l.rows.entries()) {
+    const pad = row.find(([x, w]) => x <= column && column < x + w);
+    if (!pad) continue;
+    const [x, w, k] = pad, bit = 1 << k;
+    const target = choices[j], mid = X(x + (w - 1) / 2);
+    if (!(used & bit) && Number.isFinite(target) && Math.abs(target - mid) > 15 &&
+        direction(pad, mask) !== (target > mid)) {
+      mask ^= bit;
+      edits.push('a' + k);
+    }
+    used |= bit;
+    column = direction(pad, mask) ? x + w : x - 1;
+  }
+  return { mask, edits };
+}
+function steerDrag(i) {
+  const choices = [];
+  return end => {
+    // Retrace upward to erase the lower rows. A skipped row keeps its arrow.
+    for (let j = 0; j < l.rows.length; j++) {
+      const dy = end.y - rowY(l, j);
+      if (dy < -28) choices.length = Math.min(j, choices.length);
+      else if (dy <= 28) choices[j] = end.x;
+    }
+    const { mask, edits } = steerFruit(l, state.mask, i, choices);
+    const type = goals(l).indexOf(l.fruit[i][1]);
+    // Keep the original touch target mounted until pointerup.
+    let preview = group(end.x, end.y - 14, fruit(type, 0, 0, 0.8) + label(23, -15, edits.length, 18, M));
+    for (const [j, row] of l.rows.entries()) for (const pad of row) {
+      const [x, w, k] = pad;
+      if ((state.mask ^ mask) & (1 << k))
+        preview += sticker(X(x + (w - 1) / 2), rowY(l, j), 58 * w - 8,
+          l.rows.length === 5 ? 31 : 37, direction(pad, mask), k + 1, coupled(l, k), true);
+    }
+    board.querySelector('[data-steer]')?.remove();
+    board.insertAdjacentHTML('beforeend', group(0, 0, preview, 1, 0,
+      'data-steer="" pointer-events="none" aria-hidden="true"'));
+    el('message').textContent = t('steer');
+    return () => {
+      if (!edits.length) return draw();
+      for (const action of edits) showMove(action);
+    };
+  };
+}
 function startDrag(p, element) {
   const padKey = element.closest('[data-a]')?.dataset.a;
+  if (!trial && !state.released && !l.second && padKey?.[0] === 'f') return steerDrag(+padKey[1]);
   if (!padKey || !['a', 'd'].includes(padKey[0])) return;
   const k = +padKey[1];
   const pad = l.rows
@@ -6768,13 +6820,13 @@ board.addEventListener('pointerdown', e => {
   const p = point(e),
     start = p && startDrag(p, e.target);
   if (!start) return;
-  gesture = { p, start, id: e.pointerId, position: state };
+  gesture = { p, start, id: e.pointerId, position: state, fruit: e.target.closest('[data-a]')?.dataset.a[0] === 'f' };
 });
 board.addEventListener('pointermove', e => {
   if (!gesture || e.pointerId !== gesture.id) return;
   const p = point(e);
   if (!p || motion || state !== gesture.position) return;
-  if (!dragged && Math.abs(p.x - gesture.p.x) < 13) return;
+  if (!dragged && Math.hypot(p.x - gesture.p.x, gesture.fruit ? p.y - gesture.p.y : 0) < 13) return;
   dragged = true;
   if (!board.hasPointerCapture(e.pointerId)) board.setPointerCapture(e.pointerId);
   gesture.finish = gesture.start(p);

@@ -1,5 +1,7 @@
 BooplandI18n.register('quill-fruit', {
   "zh-CN": {
+    "link": "快点亮圈里的果子连卸！",
+    "relay": "给相邻的刺挂果，趁篮子刚到就卸货。点亮圈里的邻果或转一格，还能赶上同一只篮子。",
     "threeStars": "把每个水果都送进篮子。",
     "statusPrimary": "装篮",
     "statusSecondary": "进度",
@@ -45,6 +47,8 @@ BooplandI18n.register('quill-fruit', {
     "rules": "果篮按图案轮换。只有相同水果才能卸下，给下一颗飞来的果子留出空刺。"
   },
   "en": {
+    "link": "Tap a ringed fruit for a follow-up!",
+    "relay": "Load adjacent quills and drop early. Tap a ringed neighbour or turn one step to drop it into the same basket.",
     "threeStars": "Get every fruit into a basket.",
     "statusPrimary": "In basket",
     "statusSecondary": "Progress",
@@ -90,6 +94,8 @@ BooplandI18n.register('quill-fruit', {
     "rules": "Baskets rotate by fruit. Only matches can drop. Keep a quill clear for the next catch."
   },
   "ja": {
+    "link": "輪の中の実をタップして連続で入れよう！",
+    "relay": "隣り合う針に実をつけ、かごが来たら早めに落とします。輪の実をタップするか一つ回すと同じかごに入ります。",
     "threeStars": "果物をすべてかごに届けよう。",
     "statusPrimary": "かごの中",
     "statusSecondary": "進み具合",
@@ -135,6 +141,8 @@ BooplandI18n.register('quill-fruit', {
     "rules": "かごは順番に来る。同じ果物だけ落とせる。空き針を残そう。"
   },
   "ko": {
+    "link": "테두리 안의 열매를 눌러 연달아 담아요!",
+    "relay": "나란한 가시에 과일을 꽂고 바구니가 오자마자 담아요. 테두리 안의 과일을 누르거나 한 칸 돌리면 같은 바구니에 들어가요.",
     "threeStars": "과일을 모두 바구니에 넣으세요.",
     "statusPrimary": "바구니에 담음",
     "statusSecondary": "진행",
@@ -180,6 +188,8 @@ BooplandI18n.register('quill-fruit', {
     "rules": "바구니가 바뀌어요. 같은 과일만 내려요. 다음 가시도 비워요."
   },
   "fr": {
+    "link": "Touchez un fruit entouré pour enchaîner !",
+    "relay": "Chargez deux piquants voisins et déposez tôt. Touchez le fruit entouré ou tournez d’un cran pour le même panier.",
     "threeStars": "Dépose tous les fruits dans les paniers.",
     "statusPrimary": "Au panier",
     "statusSecondary": "Progression",
@@ -225,6 +235,8 @@ BooplandI18n.register('quill-fruit', {
     "rules": "Seuls les fruits indiqués peuvent tomber. Garde une épine libre."
   },
   "de": {
+    "link": "Tippe für die Serie auf die markierte Frucht!",
+    "relay": "Belade benachbarte Stacheln und wirf früh ab. Tippe die umringte Frucht an oder drehe einen Schritt für denselben Korb.",
     "threeStars": "Lege jede Frucht in einen Korb.",
     "statusPrimary": "Im Korb",
     "statusSecondary": "Fortschritt",
@@ -270,6 +282,8 @@ BooplandI18n.register('quill-fruit', {
     "rules": "Nur passende Früchte abladen. Halte einen Stachel frei."
   },
   "es": {
+    "link": "¡Toca la fruta marcada para encadenar!",
+    "relay": "Carga púas vecinas y suelta pronto. Toca la fruta marcada o gira un paso para dejarla en la misma cesta.",
     "threeStars": "Mete todas las frutas en las cestas.",
     "statusPrimary": "En la cesta",
     "statusSecondary": "Avance",
@@ -315,6 +329,8 @@ BooplandI18n.register('quill-fruit', {
     "rules": "Suelta solo la fruta indicada. Deja una púa libre."
   },
   "pt-BR": {
+    "link": "Toque na fruta marcada para emendar!",
+    "relay": "Carregue espinhos vizinhos e solte cedo. Toque na fruta marcada ou gire um passo para usar a mesma cesta.",
     "threeStars": "Coloque todas as frutas nas cestas.",
     "statusPrimary": "No cesto",
     "statusSecondary": "Progresso",
@@ -360,6 +376,8 @@ BooplandI18n.register('quill-fruit', {
     "rules": "Solte só a fruta indicada. Deixe um espinho livre."
   },
   "vi": {
+    "link": "Chạm quả có vòng để thả tiếp!",
+    "relay": "Gắn quả vào hai gai kề nhau và thả sớm. Chạm quả có vòng hoặc xoay một nấc để thả vào cùng giỏ.",
     "threeStars": "Đưa hết trái cây vào giỏ.",
     "statusPrimary": "Vào giỏ",
     "statusSecondary": "Tiến độ",
@@ -405,6 +423,8 @@ BooplandI18n.register('quill-fruit', {
     "rules": "Giỏ lần lượt đổi hình. Chỉ thả được trái khớp với hình trên giỏ. Chừa một chùm gai trống để đón trái tiếp theo."
   },
   "tr": {
+    "link": "Halkalı meyveye dokun, devam et!",
+    "relay": "Yan yana dikenlere meyve takıp erken bırak. Aynı sepete atmak için halkalı meyveye dokun veya bir adım dön.",
     "threeStars": "Tüm meyveleri sepetlere koy.",
     "statusPrimary": "Sepette",
     "statusSecondary": "İlerleme",
@@ -450,6 +470,8 @@ BooplandI18n.register('quill-fruit', {
     "rules": "Sepetlerdeki resimler sırayla değişir. Yalnızca resimle eşleşen meyveyi bırakabilirsin. Sıradaki meyve için boş diken ayır."
   },
   "id": {
+    "link": "Ketuk buah yang dilingkari untuk lanjut!",
+    "relay": "Isi duri yang bersebelahan lalu jatuhkan lebih awal. Ketuk buah yang dilingkari atau putar satu langkah untuk memasukkannya ke keranjang yang sama.",
     "threeStars": "Masukkan semua buah ke keranjang.",
     "statusPrimary": "Di keranjang",
     "statusSecondary": "Progres",
@@ -495,6 +517,8 @@ BooplandI18n.register('quill-fruit', {
     "rules": "Gambar pada keranjang berganti. Hanya buah yang sesuai yang bisa dijatuhkan. Sisakan duri kosong untuk buah berikutnya."
   },
   "zh-TW": {
+    "link": "快點亮圈裡的果子連卸！",
+    "relay": "給相鄰的刺掛果，趁籃子剛到就卸貨。點亮圈裡的鄰果或轉一格，還能趕上同一隻籃子。",
     "threeStars": "把每個水果都送進籃子。",
     "statusPrimary": "裝籃",
     "statusSecondary": "進度",
@@ -540,6 +564,8 @@ BooplandI18n.register('quill-fruit', {
     "rules": "果籃按圖案輪換。只有相同水果才能卸下，給下一顆飛來的果子留出空刺。"
   },
   "ru": {
+    "link": "Нажмите на плод в кольце для серии!",
+    "relay": "Насадите плоды на соседние иглы и сбросьте первый пораньше. Нажмите на плод в кольце или поверните на шаг, чтобы попасть в ту же корзину.",
     "threeStars": "Доставь все фрукты в корзины.",
     "statusPrimary": "В корзине",
     "statusSecondary": "Прогресс",
@@ -585,6 +611,8 @@ BooplandI18n.register('quill-fruit', {
     "rules": "Корзины меняются по очереди. Сбросить можно только фрукт с картинки на корзине. Оставь свободные иголки для следующего фрукта."
   },
   "it": {
+    "link": "Tocca un frutto cerchiato per continuare!",
+    "relay": "Carica aculei vicini e scarica presto. Tocca il frutto cerchiato o gira di uno scatto per farlo cadere nello stesso cesto.",
     "threeStars": "Metti tutti i frutti nei cesti.",
     "statusPrimary": "Nel cesto",
     "statusSecondary": "Progressi",
