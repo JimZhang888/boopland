@@ -136,6 +136,61 @@ expired.series.looks.rain=expired.outfit;
 assert.equal(E.sanitize(expired).mode,'free');
 assert.equal(Object.keys(E.sanitize(expired).series.looks).length,0);
 console.log('PASS: 152 daily sets × 3 scenes × 3 distinct starter bottoms, style and color checks, tips, daily reset.');
+{
+  const model=E.freshState();
+  const legacy={...model.outfit};
+  delete legacy.eyeColor;delete legacy.expression;delete legacy.earring;
+  assert.deepEqual(E.cleanOutfit(legacy,model),model.outfit);
+  for(const [key,max] of Object.entries(E.beautyLimits)){
+    for(const invalid of [-1,.3,null,'1',max+1])assert.equal(E.cleanOutfit({[key]:invalid},model)[key],0);
+  }
+  for(const hair of clothes.filter(item=>item.slot==='hair')){
+    for(let expression=0;expression<4;expression++){
+      const look={...model.outfit,hair:hair.id,skin:expression%3,expression,earring:expression,eyeColor:4,hairColor:5};
+      const markup=A.render(look,{portrait:true}).replace(/data:image[^"]+/g,'');
+      assert.doesNotMatch(markup,/undefined|NaN/);
+      assert.equal(E.evaluate(look,rain).score,E.evaluate(model.outfit,rain).score);
+    }
+  }
+  model.outfit={...legacy,eyeColor:4,expression:3,earring:2};
+  E.saveLook(model);
+  assert.deepEqual({...E.sanitize(JSON.parse(JSON.stringify(model))).album[0].outfit},model.outfit);
+  model.outfit.expression=2;
+  assert.equal(E.saveLook(model),'saved');
+  const light=[
+    [['pinafore','rainBoots','sandCoat'],['pinafore','ankleBoots','sandCoat'],['pinafore','ankleBoots','woolCoat']],
+    [['pinafore','maryJanes','creamSocks'],['pinafore','canvasShoes'],['pinafore','canvasShoes','creamSocks','woolCoat']],
+    [['oatKnit','roseSkirt','maryJanes','woolCoat'],['oatKnit','roseSkirt','maryJanes'],['violetGown','maryJanes','woolCoat']],
+    [['sageCardigan','cocoaTrousers','canvasShoes'],['sageCardigan','denimCulottes','canvasShoes'],['sageCardigan','cocoaTrousers','rainBoots']]
+  ];
+  const book=E.tripBook(model);
+  assert.equal(new Set(E.routes.flat()).size,12);
+  for(const [i,route] of E.routes.entries()){
+    const ids=Array.from(new Set(light[i].flat().concat(book.pages[i].ids))).slice(0,8);
+    const page=E.suitcase(model,{ids,started:true},i);
+    assert(page.started);
+    assert.equal(E.tryPacked(ids,page.looks[0],'starDress',route[0]),null);
+    page.looks=light[i].map((set,j)=>E.tripLook(ids,set,route[j],model.outfit));
+    const rating=E.tripScore(page.looks,route);
+    assert(rating.light,JSON.stringify({i,rating}));
+    E.recordTrip(page,route);
+    book.pages[i]=page;
+    page.looks[0]={...page.looks[1],background:route[0].background};
+    E.recordTrip(page,route);
+    assert(E.tripScore(page.record.looks,route).light);
+    assert.equal(E.tripScore(page.looks,route).light,false);
+  }
+  const restored=E.tripBook(E.freshState(),JSON.parse(JSON.stringify(book)));
+  assert.deepEqual(JSON.parse(JSON.stringify(restored)),JSON.parse(JSON.stringify(book)));
+  const old=E.tripBook(model,{...book.pages[0],record:undefined});
+  assert.equal(old.pages[0].best,300);
+  assert.equal(old.pages[1].best,0);
+  const broken=E.tripBook(model,{active:15,pages:[{ids:['starDress','starDress','missing'],started:true,best:500}]});
+  assert.equal(broken.active,0);
+  assert.equal(broken.pages[0].started,false);
+  assert.equal(broken.pages[0].best,0);
+  console.log('PASS: 16 hairstyles × 4 expressions, 4 light packing medals, legacy and independent trip records.');
+}
 assert.equal(E.evaluate({...goodCycle,hair:'shortAsh',skin:2,background:'night',sticker:'littleCat'},cycle).score,E.evaluate(goodCycle,cycle).score,'Cosmetic choices do not affect score');
 // Many legitimate combinations pass; the system is not a single-answer puzzle.
 let passes=0;

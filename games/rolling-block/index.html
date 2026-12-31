@@ -5,30 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title>Rolling Block</title>
-  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="9"></script>
+  <script src="../../game-loader.js?v=2.1" data-random-start data-scripts="12"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css?v=083b941bf38a">
+  <link rel="stylesheet" href="style.css?v=adf86e3b7544">
   <script src="../../i18n.js?v=e0f0a0ef4720"></script>
   <script defer src="engine.js?v=f75f75fe650e"></script>
   <script defer src="storage.js"></script>
   <script defer src="levels.js"></script>
-  <script defer src="translations.js?v=908eb5a5ff28"></script>
+  <script defer src="translations.js?v=5d42f382d126"></script>
+  <script defer src="../../assets/vendor/three-r160.min.js"></script>
   <script defer src="art.js?v=fbf32768edef"></script>
+  <script defer src="workshop.js?v=24f260f2a573"></script>
+  <script defer src="scene.js?v=4d8b48a94927"></script>
   <script defer src="../../assets/game-progress.js?v=0e5e654076b3"></script>
   <script defer src="../../assets/game-book.js?v=ead58a2472f9"></script>
-  <script defer src="game.js?v=2a9d1da3cb25"></script>
+  <script defer src="game.js?v=13dcb716e35f"></script>
   <main class="game-shell">
     <header class="topbar">
       <a class="back" href="../../games.html" data-i18n="common.back">Back to the lobby</a>
       <h1 data-i18n="rolling-block.title">Rolling Block</h1>
       <nav>
       <button id="daily" data-i18n="rolling-block.daily"></button>
-      <button id="pause" class="round" data-i18n-label="rolling-block.pause">Ⅱ</button>
+      <button id="pause" class="round" data-i18n-label="rolling-block.pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></svg></button>
       <button id="help" class="round" data-i18n-label="rolling-block.help" title="?">?</button></nav>
     </header>
-    <section class="heading" aria-label="Progress" data-i18n-label="rolling-block.progress">
+    <section class="play-area">
+      <section class="heading" aria-label="Progress" data-i18n-label="rolling-block.progress">
       <div class="chapter-line"><span id="chapter"></span><button id="levels" class="level-select" data-i18n-label="rolling-block.chooseLevel"></button></div>
       <div class="stats">
         <span><small data-i18n="rolling-block.moves">Moves</small><b id="moves">0</b></span>
@@ -36,14 +40,47 @@
         <span><small data-i18n="rolling-block.best">Best</small><b id="best">—</b></span>
         <span class="completion"><small data-i18n="rolling-block.completed">Completed</small><b id="completed">0 / 48</b></span>
       </div>
-    </section>
-    <section class="play-area">
+      </section>
       <div class="board-paper" id="board-wrap">
-        <span class="paper-note" id="paper-note" aria-hidden="true"></span>
+        <div id="views" hidden>
+          <button id="perspective" data-i18n-label="rolling-block.view3d" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7 12 2 21 7 21 17 12 22 3 17Z M3 7 12 12 21 7 M12 12V22"/></svg>3D
+          </button>
+          <button id="overhead" data-i18n-label="rolling-block.viewTop" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12H21 M12 3V21"/></svg>
+            <span data-i18n="rolling-block.viewTop"></span>
+          </button>
+        </div>
         <canvas id="board" tabindex="0" role="img" data-i18n-label="rolling-block.board" data-drag-input="pointer"></canvas>
         <div id="mechanics"></div>
       </div>
       <aside class="controls">
+        <svg class="roll-guide" viewBox="0 0 224 95" aria-hidden="true" fill="none" stroke="#916835" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="111" cy="83" rx="98" ry="7" fill="#79533318" stroke="none"/>
+          <path d="M20 62 37 42H209L192 62Z" fill="#ffebbd"/>
+          <path d="M20 62H192V80H20Z" fill="#f1cd97"/>
+          <path d="M192 62 209 42V60L192 80Z" fill="#dab179"/>
+          <path d="M77 80V62L94 42 M135 80V62L152 42 M27 77l6-6m1 6 5-5m77 3 6-6m0 6 6-6" opacity=".7"/>
+          <path d="M24 65H73M81 65H131M138 65H188" stroke="#fff8e4" stroke-width="2"/>
+          <ellipse cx="171" cy="52" rx="22" ry="8.8" fill="#e5ab52"/>
+          <ellipse cx="171" cy="52" rx="18" ry="6.8" fill="#395644" stroke="#ffefc1"/>
+          <path d="m165 51 6 4 7-4" stroke="#fff8df" stroke-width="2"/>
+          <g stroke="#506035">
+            <path d="M117 61 20 61 37 42 133 42Z" fill="#c8d98b"/>
+            <path d="M20 61 V19 L36 2 37 42Z" fill="#a6b95b"/>
+            <path d="M20 19 36 2H133L117 19Z" fill="#c6d880"/>
+            <path d="M117 61V19L133 2V42Z" fill="#89a349"/>
+            <rect x="20" y="19" width="97" height="42" rx="2" fill="#abca6b"/>
+            <path d="M23 56V22H113M25 17 37 5H123" stroke="#f3f3ba" stroke-width="2"/>
+            <path d="M26 56 33 48 M31 56 38 48 M36 56 40 51 M102 28 106 24" opacity=".63"/>
+            <path d="M65 42q4 7 9-1" stroke="#344428" stroke-width="2"/>
+            <path d="M58 35v3M81 35v3" stroke="#344428" stroke-width="4"/>
+            <path d="M51 43h4M84 43h4" stroke="#dd8b68" stroke-width="4"/>
+            <path d="M143 9 Q169 7 173 34" stroke-width="2.4" stroke-dasharray="4 6"/>
+            <path d="M165 28 173 36 179 26" stroke-width="2.6"/>
+          </g>
+          <path d="M187 30 195 20M194 36 206 32" stroke="#d39833" stroke-width="3"/>
+        </svg>
         <div id="status" class="status" role="status" aria-live="polite"></div>
         <div id="result" class="result" hidden>
           <strong id="result-title"></strong><span id="result-detail"></span>
@@ -55,11 +92,11 @@
           <div><button id="prev" data-i18n-label="rolling-block.undo">‹</button><button id="play"></button><button id="forward" data-i18n-label="rolling-block.redo">›</button></div>
         </div>
         <div class="actions">
-          <button id="undo"><span aria-hidden="true">↶</span><span data-i18n="rolling-block.undo">Undo</span></button>
-          <button id="redo"><span aria-hidden="true">↷</span><span data-i18n="rolling-block.redo"></span></button>
-          <button id="restart"><span aria-hidden="true">↺</span><span data-i18n="rolling-block.restart">Restart</span></button>
-          <button id="replay"><span aria-hidden="true">▷</span><span data-i18n="rolling-block.replay"></span></button>
-          <button id="hint"><span aria-hidden="true">✧</span><span data-i18n="rolling-block.hint">Hint</span><small id="hint-cost" aria-hidden="true"></small></button>
+          <button id="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 3 11 9 17M4 11H14Q21 11 21 19"/></svg><span data-i18n="rolling-block.undo">Undo</span></button>
+          <button id="redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 21 11 15 17M20 11H10Q3 11 3 19"/></svg><span data-i18n="rolling-block.redo"></span></button>
+          <button id="restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1 7 M4 4V10H10"/></svg><span data-i18n="rolling-block.restart">Restart</span></button>
+          <button id="replay"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke-width="1"/></svg><span data-i18n="rolling-block.replay"></span></button>
+          <button id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16c0-3-4-4-3-9a6.3 6.3 0 0 1 12 0c1 5-3 6-3 9ZM9 19h6M11 22h2M12 16v-5m-2-2 2 2 2-2"/></svg><span data-i18n="rolling-block.hint">Hint</span><small id="hint-cost" aria-hidden="true"></small></button>
         </div>
       </aside>
     </section>

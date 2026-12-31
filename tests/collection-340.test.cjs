@@ -76,13 +76,13 @@ test('collection 340 • lobby scores match the published rating breakdown', () 
     const rank = ratings.indexOf(matches[0]) + 1;
     assert.equal(Number(cells[1]), rank, game.title);
     assert.equal(Number(cells[2]), Math.ceil(rank / 12), game.title);
-    const [score, base, penalty, bonus] = cells.slice(4, 8);
-    const dimensions = cells.slice(8, 12).map(Number);
+    const [score, base, penalty, bonus, recommendation] = cells.slice(4, 9);
+    const dimensions = cells.slice(9, 13).map(Number);
     assert.equal(dimensions.length, 4);
     assert(dimensions.every(n => n >= 0 && n <= 10 && Number.isInteger(n * 2)), game.title);
     const weighted = dimensions.reduce((sum, n, i) => sum + n * [3.5, 2.5, 2.5, 1.5][i], 0);
     assert.equal(base, weighted.toFixed(1), game.title);
-    assert.equal(Number(score), Math.max(0, Number(base) - Number(penalty) + Number(bonus)), game.title);
+    assert.equal(Number(score), Math.max(0, Number(base) - Number(penalty) + Number(bonus) + Number(recommendation)), game.title);
     assert.equal(game.compositeScore, Number(score), game.title);
   }
 });

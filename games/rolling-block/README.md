@@ -1,5 +1,17 @@
 # 翻滚石块 · Rolling Block
 
+## 3D 版
+
+双击 [index.html](./index.html) 即可游玩。左上角可切换立体和俯视视角，切换时保留当前步数。点落点、滑动、按方向键或 WASD 均可翻滚。按住落点看预览，滑出直角可以连滚两步。
+
+主线 48 关和 60 道日题沿用原有规则、存档及回放。渲染使用项目本地的 Three.js。浏览器无法创建 WebGL 上下文时，自动使用原有的 Canvas 画面。
+
+- `scene.js` 处理镜头、落点拾取、翻滚、机关和回放。以地面 X、Z 对应关卡的列、行，Y 表示高度。
+- `workshop.js` 生成倒角几何体和手绘纹理。桥面和底影各自批量绘制，棋盘静止时不持续刷新。
+- 在项目根目录运行 `node --test games/rolling-block/tests/engine.test.cjs` 验证关卡和存档。运行 `node games/rolling-block/tests/browser.cjs` 验证 Chrome 实机操作和布局，可通过 `ROLLING_BLOCK_BROWSER` 指定 Chrome 路径。
+
+## 早期更新记录
+
 2026-12-16 更新。现有 48 关主线与 60 张独立日题，新增传送环、潮桥、晶石、姿态预览、重做、暂停和路线回放。新版说明、测试入口与结果见 [UPGRADE.md](./UPGRADE.md)，待合并文案见 [upgrade-entry.json](./upgrade-entry.json)。
 
 ## 以下为 2026-12-01 原版交付记录

@@ -184,7 +184,7 @@ const Marble = (() => {
     a.forEach((p,i)=>{if(p?.k==='D')pads.push(i)});
     let synced=false;
     let opened=-Infinity;
-    const result=(t,why,i)=>({events,balls,t,why,i, synced});
+    const result=(t,why,i,blocked)=>({events,balls,t,why,i,synced,blocked});
     for(const k of ['R','U']){
       const i=a.findIndex(p=>p?.k===k);
       if(i!==-1)balls.push({k,at:i,start:k==='R'?0:delay,nodes:[],out:a[i].d});
@@ -205,10 +205,10 @@ const Marble = (() => {
         }
         const from=opp(o.out), isStart=!prev;
         if(!isStart){
-          if(!p||p.k==='O')return result(t-.53,'gap',i<0?prev.i:i);
-          if('RU'.includes(p.k)||port(p,from)<0)return result(t-.54,'turn',i);
-          if(port(p,from)!==prev.h)return result(t-.53,'height',i);
-          if(balls.some(q=>q!==o&&q.done&&q.at===i))return result(t-.48,'taken',i);
+          if(!p||p.k==='O')return result(t-.53,'gap',i<0?prev.i:i,o.k);
+          if('RU'.includes(p.k)||port(p,from)<0)return result(t-.54,'turn',i,o.k);
+          if(port(p,from)!==prev.h)return result(t-.53,'height',i,o.k);
+          if(balls.some(q=>q!==o&&q.done&&q.at===i))return result(t-.48,'taken',i,o.k);
         }
         const d=isStart?p.d:outlet(p,from);
         o.out=d;
@@ -222,7 +222,7 @@ const Marble = (() => {
       }
       for(const o of active){
         const i=o.at,k=a[i].k;
-        if(k==='G'&&(opened===t||t-opened>3))return result(t-.23,'closed',i);
+        if(k==='G'&&(opened===t||t-opened>3))return result(t-.23,'closed',i,o.k);
         if(['B','J','F','G','D'].includes(k))events.push({k,t,i,ball:o.k});
       }
       if(active.length===2&&active.every(o=>a[o.at].k==='D'))synced=true;
@@ -240,7 +240,7 @@ const Marble = (() => {
       for(const o of balls){
         if(o.start>t||o.done)continue;
         const next=step(b,o.at,o.out);
-        if(next<0)return result(t+.49,'gap',o.at);
+        if(next<0)return result(t+.49,'gap',o.at,o.k);
         if(balls.some(q=>q!==o&&!q.done&&q.start<=t&&q.nodes.at(-1)?.i===next&&step(b,next,q.out)===o.at&&!q.air&&!o.air&&!q.nodes.at(-1).skip&&!o.nodes.at(-1).skip))return result(t+.31,'clash',o.at);
         o.at=next;
       }
@@ -279,7 +279,10 @@ const Marble = (() => {
         if(air){
           o.nodes.push({i,skip:true,d,h});air=false;
         }else{
-          if(beat&&(!p||'RU'.includes(p.k)||port(p,from)!==h))break;
+          if(beat&&(!p||'RU'.includes(p.k)||port(p,from)!==h)){
+            if(p&&!'RU'.includes(p.k)&&port(p,from)>=0)o.mismatch={i,from,h};
+            break;
+          }
           const key=i*4+from;
           if(seen.has(key))break;
           seen.add(key);
@@ -293,6 +296,41 @@ const Marble = (() => {
       routes.push(o);
     }
     return routes;
+  }
+  // The two lanes stop at the first real fault. Unlike trace(), they never
+  // show a pad hit or a landing beyond a closed gate. Keep the fractional
+  // stop position even when the failed crossing is labelled by its beat.
+  function impact(trial){
+    return ['gap','turn','height','taken','clash','closed'].includes(trial.why);
+  }
+  function timing(b,a,delay){
+    const trial=run(b,a,delay);
+    const stop=impact(trial);
+    const last=stop?Math.ceil(trial.t):Math.floor(trial.t);
+    const beats=Array.from({length:last+1},(_,t)=>{
+      const time=Math.min(t,trial.t);
+      const lanes=trial.balls.map(ball=>ball.nodes[t-ball.start]);
+      const fault=stop&&t===last;
+      const ring=trial.events.findLast(e=>e.k==='B'&&e.t<t);
+      return {time,lanes,fault,ring};
+    });
+    let focus=last;
+    if(!stop){
+      const pad=trial.events.findLast(e=>e.k==='D');
+      const meeting=beats.findIndex(({lanes:[r,u]})=>r&&u&&r.i===u.i);
+      const gate=trial.events.find(e=>e.k==='G');
+      focus=pad?.t??(meeting>=0?meeting:gate?.t??last);
+    }
+    return {trial,beats,focus};
+  }
+  function visitBeat({beats,trial,at},i,layer){
+    if(i<0)return at;
+    for(let j=1;j<=beats.length;j++){
+      const index=(at+j)%beats.length,{lanes,fault}=beats[index];
+      if(fault&&trial.i===i)return index;
+      if(lanes.some(n=>n&&!n.skip&&n.i===i&&(layer<0||n.k==='H'||n.h===layer)))return index;
+    }
+    return at;
   }
   // The beat target uses the fastest valid launch on this level's example track.
   // The score uses the player's own run, with no real-time or retry penalties.
@@ -342,5 +380,5 @@ const Marble = (() => {
     [12,3,'01'], [23,4,'0131'], [31,4,'012'], [14,4,'01'],
     [29,4,'012'], [35,5,'014'], [38,5,'3122'], [40,5,'132']
   ].map(repair);
-  return {repairs,rotatePair,levels,dx,dz,step,tile,turns,fit,port,run,position,trace,score};
+  return {repairs,rotatePair,levels,dx,dz,step,tile,turns,fit,port,run,position,trace,impact,timing,visitBeat,score};
 })();

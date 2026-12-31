@@ -12,6 +12,8 @@
   let game = new E.Game(), storageOK = true, savedAt = 0, message = { key: 'welcome', values: {} };
   let artSignature = '', overlaySignature = '', recipeSignature = '', renderedLanguage = '', lastFrame = 0, lastRender = 0;
   try { game = E.Game.restore(JSON.parse(storage.getItem(storageKey))); } catch { storageOK = false; }
+  const studio = window.CoffeePour.connect({ $, t, getGame: () => game,
+    finish: (design, score) => perform(() => game.pour(design, score)) });
   function save(checkpoint = false) {
     try {
       if (checkpoint && storage.canCheckpoint?.(storageKey) === false) return;
@@ -73,6 +75,7 @@
     $('ingredients').append(button); return { item, button, label: button.querySelector('.ingredient-copy>span'), stock: button.querySelector('small') };
   });
   const pump=$('add-espresso');
+  const meterParts = { dial:null, fill:null };
   let valve=null, blockTap=false;
   const flow=()=>game.active && game.machineOrder && valve?.order===game.machineOrder ? valve.rate : 1;
   pump.dataset.dragInput='click';
@@ -103,11 +106,30 @@
   pump.onpointercancel=pump.onlostpointercapture=e=>{if(valve?.id===e.pointerId)valve=null;};
   window.addEventListener('keyup',e=>{if(valve?.key===e.code)valve=null;});
   function perform(action) {
-    if (!game.active || $('help-dialog').open || $('confirm-dialog').open) return;
+    if (!game.active || $('studio').open || $('help-dialog').open || $('confirm-dialog').open) return;
     const result = action();
+    if (result.earned) {
+      const receipt = $('earnings');
+      write(receipt, '+' + money(result.earned));
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        receipt.getAnimations().forEach(a => a.cancel());
+        receipt.animate([{ opacity:1, transform:'translateY(5px)' }, { opacity:1, offset:.65 },
+          { opacity:0, transform:'translateY(-22px)' }], {duration:1100,easing:'ease-out'});
+      }
+      // Keep the second sealed cup under the same serve button for the 6s pairing.
+      if (game.shift.pair) game.accept(game.shift.pair.id);
+    }
     if (result.event !== 'inactive') notify('msg_' + result.event, result, !result.ok || ['weak', 'bitter'].includes(result.event));
     save(); render();
   }
+  $('counter-art').addEventListener('click', event => {
+    const ticket = event.target.closest('[data-ticket]')?.dataset.ticket;
+    if (ticket) perform(() => game.accept(Number(ticket)));
+    else if (event.target.closest('[data-empty]') && game.shift?.orders.length) {
+      if (!game.selected) perform(() => game.accept(game.shift.orders[0].id));
+      else $('add-cup').click();
+    }
+  });
   function attribute(node, key, value) {
     if (node.getAttribute(key) !== String(value)) node.setAttribute(key, value);
   }
@@ -124,10 +146,11 @@
       disable(view.button, !game.active || !order);
       view.button.classList.toggle('empty-order', !order);
       view.button.classList.toggle('selected', !!order && order.id === s.selected);
+      view.button.classList.toggle('first-order', !!order && !s.selected && index === 0);
       view.button.classList.toggle('urgent', !!order && order.patience / order.total < .25);
       for (const el of [view.avatar, view.clock, view.label, view.fill.parentElement]) hide(el, !order);
       if (!order) {
-        view.button.classList.remove('on-machine', 'pair-clock');
+        view.button.classList.remove('on-machine', 'pair-clock', 'remake');
         write(view.title, index === s?.orders.length ? t(s.arrived >= s.target ? 'noMore' : 'waiting') : '');
         view.button.removeAttribute('aria-pressed'); view.button.removeAttribute('aria-label'); return;
       }
@@ -140,9 +163,11 @@
       write(view.title, (E.RECIPES[order.recipe].band ? '★ ' : '') + name); write(view.clock, seconds + 's');
       const held = game.cupFor(order);
       let label = t(order.id === s.selected ? 'acceptedOrder' : 'acceptOrder', { n: order.id });
-      if (held) label = '#' + order.id + ' ' + t(held.rejected ? 'cup_rejected' : held.extracting ? 'cup_extracting' : held.parts.includes('lid') ? 'cup_ready' : 'cup_making');
+      const bad = !!game.problem(order);
+      if (held) label = '#' + order.id + ' ' + t(bad ? 'discard' : held.extracting ? 'cup_extracting' : held.parts.includes('lid') ? 'cup_ready' : 'cup_making');
       if (s.pair?.id === order.id) label = t('pairClock', { n: Math.ceil((s.pair.until - s.elapsed) / 1000) });
-      write(view.label, (order.express ? '⚡ ' : '') + label);
+      write(view.label, (order.express ? '⚡ ' : '') + (held?.foam ? '✿ ' : '') + label);
+      view.button.classList.toggle('remake', bad);
       view.button.classList.toggle('on-machine', !!held?.extracting);
       view.button.classList.toggle('pair-clock', s.pair?.id === order.id);
       view.fill.style.transform = 'scaleX(' + (order.patience / order.total) + ')';
@@ -162,9 +187,13 @@
     }
     if (state === 'playing') return;
     const ready = state === 'ready', closed = state === 'closed';
+    hide($('practice'), !ready && !closed);
+    write($('album-count'), '★ ' + game.profile.album.reduce((n, score) => n + E.stars(score), 0) + '/18');
     $('day-card').dataset.state = state;
     $('route-panel').hidden = $('special-panel').hidden = !ready && !closed;
     const shift = game.shift;
+    hide($('foam-receipt'), !shift?.artCups);
+    if (shift?.artCups) write($('foam-receipt'), t('foamReceipt', { n:shift.artCups, tip:money(shift.artTips) }));
     $('route-receipt').hidden = !shift?.route;
     if (shift?.route) write($('route-receipt'), t('route_' + shift.route) + ' · ' + shift.progress + '/' + shift.goal + (closed ? ' · ' + t('grant') + ' ' + money(shift.grant) : ' · ' + t('goal_' + shift.route, { n: shift.goal })));
     if (ready || closed) renderMenu(ready);
@@ -192,11 +221,11 @@
   }
   function render() {
     const languageChanged = renderedLanguage !== BooplandI18n.language; renderedLanguage = BooplandI18n.language;
+    if (languageChanged) studio.labels();
+    studio.clock();
     const s = game.shift, cup = s?.cup, selected = game.selected;
     const recipe = selected ? E.RECIPES[selected.recipe] : null;
     const machine = game.machineOrder;
-    const meterCup = machine ? game.cupFor(machine) : cup;
-    const meterRecipe = machine ? E.RECIPES[machine.recipe] : recipe;
     write($('bench-menu'), recipe ? t('houseSpecial', { drink: t(game.profile.special) }) : t('benchNote'));
     write($('day'), t('day', { n: game.profile.day })); write($('day-progress'), t('progress', { n: s?.served || 0, total: s?.target || game.target }));
     write($('revenue'), money((s?.revenue || 0) + (s?.tips || 0))); write($('cost'), money((s?.cost || 0) + (s?.delivery || 0))); write($('wallet'), money(game.profile.cash));
@@ -206,33 +235,25 @@
     write($('pause'), 'Ⅱ');
     renderOrders();
     const parked = (s?.orders || []).filter(order => order.parked);
-    const signature = JSON.stringify([selected?.id, cup?.parts, !!machine, parked.map(o => [o.id, o.parked.parts]), game.profile.book]);
+    const signature = JSON.stringify([selected?.id, cup?.parts, cup?.foam, machine?.id, parked.map(o => [o.id, o.parked.parts, o.parked.foam]), game.profile.book]);
     if (signature !== artSignature) {
       $('counter-art').innerHTML = art.counter(cup, selected?.id, parked, !!machine);
+      meterParts.dial = $('dial-hand');
+      meterParts.fill = $('counter-art').querySelector('.filling');
       $('keepsakes').innerHTML = art.keepsakes(game.profile.book);
       artSignature = signature;
     }
     const cupStage = !cup ? 'empty' : cup.rejected ? 'rejected' : cup.parts.includes('lid') ? 'ready' : cup.extracting ? 'extracting' : 'making';
-    write($('cup-state'), !cup && !selected ? t('chooseOrder') : t(compact.matches ? 'cup_' + cupStage : cupStage + 'Cup'));
+    const problem = game.problem(selected), bad = !!problem, canPour = game.canPour;
+    hide($('pour'), !canPour);
+    hide($('cup-state'), canPour);
+    const stage = !cup && !selected ? t('chooseOrder') : t(compact.matches ? 'cup_' + cupStage : cupStage + 'Cup');
+    write($('cup-state'), bad ? '△ ' + t('discard') : (cup?.foam ? '✿ ' + cup.foam.score + '% · ' : '') + stage);
+    $('cup-state').classList.toggle('warning', !!bad);
+    $('discard').classList.toggle('remake', !!bad);
     write($('cup-parts'), cup ? cup.parts.map(item => t(item)).join(' · ') : '');
-    const [low, high] = game.zone;
-    const extraction = meterCup?.extraction || 0;
-    $('safe-zone').style.left = low + '%'; $('safe-zone').style.width = high - low + '%'; $('needle').style.left = extraction + '%';
-    attribute($('meter'), 'aria-valuenow', Math.round(extraction));
-    write($('extraction-label'), (flow()===1?t('extraction'):'×'+flow().toFixed(1)) + (machine ? ' · #' + machine.id : ''));
-    write($('extraction-value'), (meterRecipe?.band ? extraction.toFixed(1) : Math.round(extraction)) + '%');
-    const band = game.shotBand(machine || selected);
-    hide($('bonus-zone'), !band);
-    if (band) {
-      $('bonus-zone').style.left = band[0] + '%';
-      $('bonus-zone').style.width = (band[1] - band[0]) + '%';
-    }
-    const inBand = band && extraction >= band[0] && extraction <= band[1];
-    let tip = t('extractionHint', { low, high });
-    if (band) tip = t('bonusHint', { band: band.join('–'), bonus: money(game.shotBonus(meterRecipe)) });
-    if (meterCup?.quality) tip = inBand && meterCup.quality === 'good' ? t('signatureShot') : t('quality_' + meterCup.quality);
-    write($('extraction-tip'), tip);
-    const nextItem = recipe?.parts.find(item => !cup?.parts.includes(item));
+    renderMeter(machine, true);
+    const nextItem = !bad && recipe?.parts.find(item => !cup?.parts.includes(item));
     const rs = [recipe?.id, game.profile.special, cup?.parts.join(','), cup?.extracting, cup?.quality].join(':');
     if (recipeSignature !== rs || languageChanged) {
       recipeSignature = rs;
@@ -242,7 +263,7 @@
       else $('recipe-steps').replaceChildren(...recipe.parts.map(item => {
         const step = document.createElement('span');
         const brewing = item === 'espresso' && cup?.extracting;
-        const failed = item === 'espresso' && ['weak', 'bitter'].includes(cup?.quality);
+        const failed = problem?.item === item;
         step.className = brewing ? 'brewing' : failed ? 'failed' : cup?.parts.includes(item) ? 'done' : item === nextItem ? 'next' : '';
         step.textContent = t(item);
         return step;
@@ -254,11 +275,8 @@
       const running = view.item === 'espresso' && (machine || cup?.extracting);
       disable(view.button, !game.active || (!running && (!selected || (view.item === 'cup' ? !!cup || game.cupsInUse >= 2 : !cup || cup.extracting || cup.parts.includes('lid') || cup.parts.includes(view.item)) || !s.stock[view.item])));
       view.button.classList.toggle('running', !!running); view.button.classList.toggle('taken', !!cup?.parts.includes(view.item));
+      view.button.classList.toggle('wrong-part', problem?.kind === 'extra' && problem.item === view.item);
       view.button.classList.toggle('next-item', !view.button.disabled && !running && view.item === nextItem);
-      if (view.item === 'espresso') {
-        view.button.classList.toggle('in-zone', !!running && extraction >= low && extraction <= high);
-        view.button.classList.toggle('in-gold', !!running && !!inBand);
-      }
       const action = t(running ? 'stopExtraction' : view.item === 'espresso' ? 'startExtraction' : 'action_' + view.item) + (running && machine ? ' #' + machine.id : '');
       const stock = running ? t('stopHint') : t('stock', { n: s?.stock[view.item] || 0 });
       write(view.label, compact.matches && view.item !== 'espresso' ? t(view.item) : action);
@@ -271,14 +289,50 @@
     write(callLabel, t('callGuest', { seconds: E.EXPRESS.patience / 1000 + (game.profile.upgrades.seats ? 25 : 0), bonus: money(E.EXPRESS.tip) }));
     const values = { ...message.values }; if (values.item) values.item = t(values.item); if (values.earned !== undefined) values.earned = money(values.earned); if (values.tip !== undefined) values.tip = money(values.tip);
     const full = selected && !cup && parked.length === 2;
-    write($('message'), full ? t('msg_benchFull') : machine&&message.key==='msg_extracting' ? t('steer') : t(message.key, values));
-    $('message').classList.toggle('warning', !!(full || message.warning));
+    let hint = t(message.key, values);
+    if (full) hint = t('msg_benchFull');
+    else if (machine && message.key === 'msg_extracting') hint = t('steer');
+    else if (canPour && !message.warning) hint = t('pourHint');
+    else if (bad && !cup.rejected && !machine) hint = t('msg_' + problem.kind, problem.item ? {item:t(problem.item)} : {});
+    write($('message'), hint);
+    $('message').classList.toggle('warning', !!(full || bad || message.warning));
     write($('save-status'), t(storageOK ? 'saved' : 'memoryOnly')); write($('overlay-save'), t(storageOK ? 'saved' : 'memoryOnly'));
     $('overlay-save').classList.toggle('warning', !storageOK);
     renderOverlay(languageChanged);
     wake();
   }
-  function pause(value = true) { valve=null; game.pause(value); lastFrame = 0; save(true); render(); }
+  function renderMeter(machine, refresh) {
+    const order = machine || game.selected, cup = game.cupFor(order) || game.shift?.cup;
+    const value = cup?.extraction || 0, [low,high] = game.zone, band = game.shotBand(order);
+    const green = value >= low && value <= high, gold = !!band && value >= band[0] && value <= band[1];
+    // Paint the pump and pointer from the very same simulation sample as Stop.
+    $('needle').style.left = value + '%';
+    if (meterParts.dial) meterParts.dial.setAttribute('transform', 'rotate(' + (value*2.7-135) + ' 68.6 68.7)');
+    if (meterParts.fill) meterParts.fill.setAttribute('transform', 'translate(0 ' + 23*Math.max(0,1-value/low) + ')');
+    attribute($('meter'), 'aria-valuenow', Math.round(value));
+    const rate = flow();
+    write($('extraction-label'), (rate === 1 ? t('extraction') : '×' + rate.toFixed(1)) + (machine ? ' · #' + machine.id : ''));
+    write($('extraction-value'), (gold ? '★ ' : green ? '✓ ' : '') + value.toFixed(1) + '%');
+    pump.classList.toggle('in-zone', !!machine && green);
+    pump.classList.toggle('in-gold', !!machine && gold);
+    if (!refresh) return;
+    $('safe-zone').style.left = low + '%'; $('safe-zone').style.width = high-low + '%';
+    hide($('bonus-zone'), !band);
+    let tip = t('extractionHint', { low, high });
+    if (band) {
+      $('bonus-zone').style.left = band[0] + '%';
+      $('bonus-zone').style.width = (band[1]-band[0]) + '%';
+      tip = t('bonusHint', { band:band.join('–'), bonus:money(game.shotBonus(E.RECIPES[order.recipe])) });
+    }
+    if (cup?.quality) tip = gold && cup.quality === 'good' ? t('signatureShot') : t('quality_' + cup.quality);
+    write($('extraction-tip'), tip);
+    $('extraction-tip').classList.toggle('warning', !!cup?.quality && !green);
+  }
+  function pause(value = true) {
+    if (value && game.state === 'playing') studio.suspend();
+    valve=null; game.pause(value); lastFrame = 0; save(true); render();
+    if (game.active) studio.resume();
+  }
   $('start').addEventListener('click', () => {
     if (game.state === 'closed') game.nextDay();
     else if (game.state === 'ready') game.start();
@@ -291,6 +345,7 @@
     lastFrame = 0;
     save();
     render();
+    studio.resume();
   });
   $('pause').addEventListener('click', () => pause(!game.paused));
   $('call-guest').addEventListener('click', () => perform(() => game.callGuest()));
@@ -305,7 +360,7 @@
   $('confirm-ok').addEventListener('click', () => { pending?.(); pending = null; $('confirm-dialog').close(); save(); render(); });
   $('confirm-dialog').addEventListener('close', () => { pending = null; });
   window.addEventListener('keydown', event => {
-    if ($('help-dialog').open || $('confirm-dialog').open || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+    if ($('studio').open || $('help-dialog').open || $('confirm-dialog').open || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
     const key = event.key.toLowerCase();
     if (key === 'p' || key === 'escape') { event.preventDefault(); pause(!game.paused); return; }
     if (!game.active) return;
@@ -314,12 +369,14 @@
     } else if (/^[1-7]$/.test(key)) { event.preventDefault(); ingredientViews[Number(key) - 1].button.click(); }
     else if (['q', 'w', 'e'].includes(key)) { event.preventDefault(); orderViews[['q', 'w', 'e'].indexOf(key)].button.click(); }
     else if (key === 's') { event.preventDefault(); $('serve').click(); }
+    else if (key === 'f' && game.canPour) { event.preventDefault(); $('pour').click(); }
     else if (key === 'x') { event.preventDefault(); $('discard').click(); }
     else if (key === 'enter' && event.target === document.body) { event.preventDefault(); $('serve').click(); }
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   window.addEventListener('blur', () => pause()); window.addEventListener('pagehide', () => pause());
   window.addEventListener('boopland:languagechange', render);
+  compact.addEventListener('change', render);
   let framePending = false;
   function wake() {
     if (game.active && !framePending) { framePending = true; requestAnimationFrame(frame); }
@@ -327,14 +384,20 @@
   function frame(now) {
     const playing = game.active;
     if (lastFrame && playing) {
+      const pair = game.shift.pair;
       const events = game.tick(Math.min(250, now - lastFrame),flow());
       if(valve&&valve.order!==game.machineOrder)valve=null;
       // Arrival messages never replace a useful recipe/error message.
       for (const event of events) if (event.event !== 'arrived') notify('msg_' + event.event, event, !event.ok || event.event === 'bitter');
       if (game.state === 'closed' || now - savedAt > 1500) { save(true); savedAt = now; }
+      if (events.length || pair !== game.shift.pair || !game.active) render();
+      else {
+        const machine = game.machineOrder;
+        if (machine) renderMeter(machine, false);
+        if (now - lastRender >= 100) { renderOrders(); studio.clock(); lastRender = now; }
+      }
     }
     lastFrame = now;
-    if (playing && (now - lastRender > 60 || !game.active)) { render(); lastRender = now; }
     framePending = false;
     wake();
   }

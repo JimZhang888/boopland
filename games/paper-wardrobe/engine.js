@@ -154,7 +154,8 @@
   const rewards = new Set(tasks.map(task => task.reward));
   const categories = ['hair','top','bottom','dress','coat','feet','accessory','scene'];
   const slots = ['hair','top','bottom','dress','coat','shoes','socks','hat','neck','bracelet','watch','glasses','bag','prop','background','sticker'];
-  const defaultOutfit = {hair:'honeyBob',top:'oatKnit',bottom:'sagePleats',dress:null,coat:null,shoes:'rainBoots',socks:'creamSocks',hat:null,neck:null,bracelet:null,watch:null,glasses:null,bag:'bookBag',prop:'clearUmbrella',background:'bookshop',sticker:'pressedFlowers',skin:0,hairColor:0,lipColor:0};
+  const beautyLimits={hairColor:5,lipColor:5,eyeColor:5,expression:3,earring:3};
+  const defaultOutfit = {hair:'honeyBob',top:'oatKnit',bottom:'sagePleats',dress:null,coat:null,shoes:'rainBoots',socks:'creamSocks',hat:null,neck:null,bracelet:null,watch:null,glasses:null,bag:'bookBag',prop:'clearUmbrella',background:'bookshop',sticker:'pressedFlowers',skin:0,hairColor:0,lipColor:0,eyeColor:0,expression:0,earring:0};
   const unlocked = state => items.filter(item => !rewards.has(item.id) || state.unlocked.includes(item.id));
   // Convert local calendar dates to day numbers without daylight-saving offsets.
   const localDay=(date=new Date())=>Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000;
@@ -179,7 +180,7 @@
     if(result.dress){result.top=null;result.bottom=null;}
     else {if(!result.top) result.top=defaultOutfit.top;if(!result.bottom)result.bottom=defaultOutfit.bottom;}
     result.skin=[0,1,2].includes(raw.skin)?raw.skin:0;
-    for(const key of ['hairColor','lipColor'])result[key]=Number.isInteger(raw[key])&&raw[key]>=0&&raw[key]<=5?raw[key]:0;
+    for(const [key,max] of Object.entries(beautyLimits))result[key]=Number.isInteger(raw[key])&&raw[key]>=0&&raw[key]<=max?raw[key]:0;
     return result;
   }
   function sanitize(raw) {
@@ -353,14 +354,27 @@
     state.album.unshift({id, date:new Date().toISOString(), outfit:{...state.outfit}, task:state.mode==='free'?null:state.task});
     return 'saved';
   }
-  const tripTasks = ['rain','gallery','concert'].map(id=>tasks.find(task=>task.id===id));
+  const routes=[
+    ['rain','gallery','concert'],
+    ['picnic','seaside','stars'],
+    ['reader','florist','violinist'],
+    ['cyclist','curator','collector']
+  ].map(ids=>ids.map(id=>tasks.find(task=>task.id===id)));
+  const tripTasks=routes[0];
+  const starterBags=[
+    ['pinafore','rainBoots','clearUmbrella','teaDress','ankleBoots','sandCoat','nightDress','woolCoat'],
+    ['linenShirt','sagePleats','canvasShoes','creamShorts','pinafore','maryJanes','woolCoat','creamSocks'],
+    ['oatKnit','checkSkirt','roseSkirt','teaDress','maryJanes','violetGown','ankleBoots','laceSocks'],
+    ['sageCardigan','checkSkirt','denimCulottes','cocoaTrousers','blueDress','rainBoots','canvasShoes','bookBag']
+  ];
   const travelSlots = slots.filter(slot=>!['hair','sticker','background'].includes(slot));
   function travelItems(state) {
     return unlocked(state).filter(item=>travelSlots.includes(item.slot));
   }
   function canPack(ids) {
     const has=slot=>ids.some(id=>byId[id]?.slot===slot);
-    return ids.length===8 && new Set(ids).size===8 && has('shoes') && (has('dress') || (has('top') && has('bottom')));
+    return ids.length===8 && ids.every(id=>travelSlots.includes(byId[id]?.slot)) &&
+      new Set(ids).size===8 && has('shoes') && (has('dress') || (has('top') && has('bottom')));
   }
   function tripLook(ids, chosen, task, base) {
     if(!canPack(ids))return null;
@@ -374,17 +388,66 @@
     else {outfit.top ||= take('top');outfit.bottom ||= take('bottom');}
     return outfit;
   }
-  function suitcase(state,raw) {
-    const allowed=new Set(travelItems(state).map(item=>item.id));
-    const ids=Array.isArray(raw?.ids)?[...new Set(raw.ids.filter(id=>allowed.has(id)))].slice(0,8):
-      ['pinafore','rainBoots','clearUmbrella','teaDress','ankleBoots','sandCoat','nightDress','woolCoat'];
-    const started=!!raw?.started && canPack(ids);
-    const looks=tripTasks.map((task,i)=>{
-      const previous=raw?.looks?.[i];
-      return started?tripLook(ids,travelSlots.map(slot=>previous?.[slot]),task,state.outfit):null;
-    });
-    const best=Number.isInteger(raw?.best)&&raw.best>=0&&raw.best<=300?raw.best:0;
-    return {ids,started,looks,best};
+  // A click replaces a piece in the same slot. Dresses and separates are
+  // mutually exclusive. Required shoes and separates cannot be taken off.
+  function tryPacked(ids,worn,id,task){
+    const slot=byId[id]?.slot;
+    if(!ids.includes(id)||!slot)return null;
+    const chosen=ids.filter(i=>i!==id && worn[byId[i].slot]===i &&
+      !(byId[i].slot==='dress' && ['top','bottom'].includes(slot)));
+    if(worn[slot]!==id || ['shoes','top','bottom'].includes(slot))chosen.push(id);
+    const next=tripLook(ids,chosen,task,worn);
+    return next&&travelSlots.some(s=>next[s]!==worn[s])?next:null;
   }
-  window.PaperWardrobe = {mixSources,mixPiece,tripTasks,travelItems,canPack,tripLook,suitcase,items,byId,tasks,categories,slots,defaultOutfit,freshState,sanitize,cleanOutfit,equip,evaluate,complete,unlocked,inspiration,saveLook,localDay,seriesPlan,seriesResult,completeSeries,suggest,cycleChecks};
+  function tripScore(looks,route){
+    const scores=looks.map((look,i)=>evaluate(look,route[i]).score);
+    const total=scores.reduce((s,n)=>s+n,0);
+    const outfits=looks.map(look=>travelSlots.map(slot=>look[slot]).filter(Boolean));
+    const count=new Set(outfits.flat()).size;
+    const distinct=new Set(outfits.map(ids=>ids.join('/'))).size;
+    return {scores,total,count,distinct,light:total===300&&count<=5&&distinct===3};
+  }
+  // Compare complete sets. Three independent personal bests could require
+  // more than eight pieces and would make an impossible postcard.
+  function recordTrip(trip,route){
+    const current=tripScore(trip.looks,route);
+    if(current.total<trip.best)return;
+    if(current.total===trip.best&&trip.record){
+      const previous=tripScore(trip.record.looks,route);
+      if(previous.light&&!current.light)return;
+      if(previous.light===current.light&&current.count>previous.count)return;
+    }
+    trip.best=current.total;
+    trip.record={ids:[...trip.ids],looks:trip.looks.map(look=>({...look}))};
+  }
+  function suitcase(state,raw,index=0) {
+    const route=routes[index];
+    const allowed=new Set(travelItems(state).map(item=>item.id));
+    const cleanIds=ids=>[...new Set(ids.filter(id=>allowed.has(id)))].slice(0,8);
+    const ids=Array.isArray(raw?.ids)?cleanIds(raw.ids):[...starterBags[index]];
+    const started=!!raw?.started && canPack(ids);
+    const restore=(pieces,looks)=>route.map((task,i)=>{
+      const previous=looks?.[i];
+      const model=previous?cleanOutfit(previous,state):state.outfit;
+      return tripLook(pieces,travelSlots.map(slot=>previous?.[slot]),task,model);
+    });
+    const looks=started?restore(ids,raw.looks):route.map(()=>null);
+    const best=Number.isInteger(raw?.best)&&raw.best>=0&&raw.best<=300?raw.best:0;
+    const stop=[0,1,2].includes(raw?.stop)?raw.stop:0;
+    const trip={ids,started,looks,best,stop,record:null};
+    const pieces=Array.isArray(raw?.record?.ids)?cleanIds(raw.record.ids):[];
+    if(canPack(pieces)&&Array.isArray(raw.record.looks)&&raw.record.looks.length===3){
+      const saved=restore(pieces,raw.record.looks);
+      if(tripScore(saved,route).total===best)trip.record={ids:pieces,looks:saved};
+    }
+    if(started)recordTrip(trip,route);
+    return trip;
+  }
+  function tripBook(state,raw){
+    // The original single-route save lives on as the first itinerary.
+    const pages=Array.isArray(raw?.pages)?raw.pages:[raw];
+    const active=Number.isInteger(raw?.active)&&routes[raw.active]?raw.active:0;
+    return {active,pages:routes.map((_,i)=>suitcase(state,pages[i],i))};
+  }
+  window.PaperWardrobe = {beautyLimits,mixSources,mixPiece,tripTasks,routes,travelItems,canPack,tripLook,tryPacked,tripScore,recordTrip,tripBook,suitcase,items,byId,tasks,categories,slots,defaultOutfit,freshState,sanitize,cleanOutfit,equip,evaluate,complete,unlocked,inspiration,saveLook,localDay,seriesPlan,seriesResult,completeSeries,suggest,cycleChecks};
 })();

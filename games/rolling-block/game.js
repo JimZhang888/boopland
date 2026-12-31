@@ -1,13 +1,17 @@
 (function () {
   'use strict';
+  // A failed deferred script doesn't stop later scripts. Leave the loader's
+  // retry and return controls in charge until the entire game is available.
+  if(!window.RollingBlock||!window.RollingBlockStorage||!window.RollingBlockLevels||
+    !window.BooplandI18n||!window.RollingBlockMessages||!window.BooplandBook||
+    !window.BooplandProgress||!window.StoneScene||!window.StoneWorkshop||!window.StoneArt)return;
   const E=RollingBlock, S=RollingBlockStorage, levels=RollingBlockLevels, i18n=BooplandI18n;
   const t=(key,values)=>i18n.t('rolling-block.'+key,values);
   const $=id=>document.getElementById(id);
-  const canvas=$('board'),modal=$('modal'),art=StoneArt(canvas, draw);
+  const canvas=$('board'),modal=$('modal'),art=StoneScene(canvas, draw);
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   const pose=s=>t({U:'standing',X:'horizontal',Y:'vertical'}[s.o]);
   const icons={up:'↑',right:'→',down:'↓',left:'←'};
-  if (!window.BooplandBook || !window.BooplandProgress) return;
   const storage = window.BooplandBook({
     groups: [['run']],
     records: {
@@ -101,7 +105,8 @@
     $('levels').textContent=(isDaily?t('chooseLevel'):t('level',{n:level.id,total:levels.length}))+' ↗';
     $('moves').textContent=s.moves;$('par').textContent=level.par;
     $('best').textContent=best()?.moves??'—';$('completed').textContent=finished()+' / '+levels.length;
-    $('paper-note').textContent=isDaily?t('daily'):t('page',{n:String(level.id).padStart(2,'0')});
+    $('perspective').title=t('view3d');
+    $('overhead').title=t('viewTop');
     const parts=[];
     if(level.gems)parts.push('◆ '+(level.gems.length-E.gems(level,s.mask).length)+' / '+level.gems.length);
     if(level.tide)parts.push('≋ '+t('phase',{n:s.mask&4?2:1}));
@@ -124,6 +129,7 @@
     $('next').textContent=t(isDaily?'book':all||level.id===levels.length?'review':'next');
     $('tip').textContent=t(s.moves?'footer':'cornerTip');
     $('save-status').textContent=window.BooplandFeed?.saveNote ?? t(session.available?'saved':'noSave');
+    $('save-status').classList.toggle('unavailable',!!window.BooplandFeed||!session.available);
     const description=t('description',{pose:pose(s),row:s.y+1,col:s.x+1,goalRow:level.goal[1]+1,goalCol:level.goal[0]+1,bridgeState:level.switches.length?(level.rows.some(r=>r.includes('b'))?t('bridgeDescription',bridges(s)):'A '+bridges(s).a):t('noBridges'),status:t({playing:'playing',failed:'failed',won:'complete'}[s.status])});
     canvas.setAttribute('aria-label',[description,...parts].join(' · '));
     $('board-description').textContent=description;
@@ -152,10 +158,14 @@
     } else art.draw(level,current(),preview,player?null:hinted?.dir,animation,bend);
     if(modal.open&&mode==='help')art.demo();
   }
-  function animate(from,dir,reverse=false){
+  function animate(from,dir,undoFrom=null){
     bend=held=preview=pointer=null;canvas.style.cursor='';
     // Logical inputs commit immediately. Fast chains replace the tail of the previous motion.
-    animation=media.matches?null:{from,dir,reverse,start:performance.now(),duration:animation?108:reverse?150:214};
+    const reverse=!!undoFrom, to=undoFrom||current();
+    const landing=E.roll(from,dir);
+    const special=to.status!=='playing'||to.x!==landing.x||to.y!==landing.y;
+    const duration=reverse?210:special?445:animation?172:282;
+    animation=media.matches?null:{from,to,dir,reverse,start:performance.now(),duration};
   }
   function advance(d,redo=false){
     if(modal.open||player||run.state.status!=='playing')return;
@@ -174,9 +184,9 @@
   }
   function undo(){
     if(modal.open||player||!run.path.length)return;
-    const dir=run.path.at(-1);
+    const dir=run.path.at(-1),previous=run.state;
     session.redo.push(dir);run=E.undo(run);
-    animate(run.state,dir,true);
+    animate(run.state,dir,previous);
     notice=['undoMessage'];hinted=null;persist();render();
   }
   function redo(){
@@ -275,6 +285,17 @@
   for(const name of ['help','pause','levels'])$(name).onclick=e=>openModal(name,e.currentTarget);
   $('close').onclick=$('begin').onclick=closeModal;
   $('daily').onclick=changeMode;
+  if(art.view){
+    $('views').hidden=false;
+    for(const name of ['perspective','overhead'])$(name).onclick=()=>{
+      if($(name).getAttribute('aria-pressed')==='true')return;
+      pointer=held=bend=preview=null;
+      const top=name==='overhead';
+      $('perspective').setAttribute('aria-pressed',String(!top));
+      $('overhead').setAttribute('aria-pressed',String(top));
+      art.view(top);render();
+    };
+  }
   $('undo').onclick=undo;$('redo').onclick=redo;$('restart').onclick=restart;$('hint').onclick=hint;
   $('next').onclick=e=>{
     if(session!==main)changeMode();
@@ -335,9 +356,23 @@
   }
   function boardTarget(e){
     if(modal.open||player||run.state.status!=='playing')return null;
-    const r=canvas.getBoundingClientRect(),[x,y]=art.cell(e.clientX-r.left,e.clientY-r.top);
+    const r=canvas.getBoundingClientRect(),u=e.clientX-r.left,v=e.clientY-r.top;
+    const badge=art.badgeAt?.(u,v);
+    if(badge)return badge;
+    const [x,y]=art.cell(u,v);
     const hit=([a,b])=>a===x&&b===y;
-    if(E.footprint(run.state).some(hit)||art.onStone(run.state,e.clientX-r.left,e.clientY-r.top))return 'block';
+    if(E.footprint(run.state).some(hit))return 'block';
+    if(art.onStone(run.state,u,v)){
+      // Keep the centre of a landing behind the stone tappable in the tilted view.
+      if(art.project){
+        const [cx,cy]=art.project(x+.5,y+.5),[sx,sy]=art.project(x+.76,y+.5);
+        if(Math.hypot(cx-u,cy-v)<Math.hypot(cx-sx,cy-sy)&&!['.',' '].includes(E.tile(level,x,y))){
+          const d=E.DIRECTIONS.find(d=>E.footprint(E.roll(run.state,d)).some(hit));
+          if(d)return d;
+        }
+      }
+      return 'block';
+    }
     if(['.',' '].includes(E.tile(level,x,y)))return null;
     return E.DIRECTIONS.find(d=>E.footprint(E.roll(run.state,d)).some(hit))||null;
   }
@@ -347,7 +382,8 @@
     if(target===preview && bend?.second===next?.second)return;
     preview=target;bend=next;
     canvas.style.cursor=target==='block'?'grab':target?'pointer':'';
-    if(target)animation=null;
+    // Moving the mouse out of a newly occupied cell shouldn't cut a roll short.
+    if(target&&(pointer||held))animation=null;
     $('status').dataset.tone=bend&&!bend.safe?'error':'';
     $('status').textContent=bend?icons[target]+' '+icons[second]+' · '+
       (bend.safe?pose(bend.to):'× '+t(bend.to.reason)):
@@ -375,7 +411,14 @@
     }
     pointer.second=null;
     if(pointer.first){
-      const cross=(pointer.horizontal?dy:dx)-pointer.cross;
+      // A straight stroke along a projected grid line drifts across the
+      // screen. Count a corner only after the stroke changes its main axis.
+      const along=pointer.horizontal?dx:dy, across=pointer.horizontal?dy:dx;
+      if(pointer.lastAlong!=null && Math.abs(along-pointer.lastAlong)>Math.abs(across-pointer.lastAcross)){
+        pointer.cross=across;
+      }
+      pointer.lastAlong=along;pointer.lastAcross=across;
+      const cross=across-pointer.cross;
       const forward=(pointer.horizontal?dx:dy)*(['right','down'].includes(pointer.first)?1:-1);
       if(forward<16)pointer.first=null;
       else if(Math.abs(cross)>=30){

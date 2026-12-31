@@ -137,12 +137,12 @@ test('噗通 370 · 大厅四维分数、页码与评分依据一致',()=>{
     assert.equal(Number(row[1]),index+1);
     assert.equal(Number(row[2]),Math.ceil((index+1)/12));
     assert.ok(row[3].includes(game.path.slice(1)),game.title);
-    const [total,base,penalty,bonus,a,b,c,d]=row.slice(4,12).map(Number);
-    assert.deepEqual([penalty,bonus],[0,0]);
+    const [total,base,penalty,bonus,recommendation,a,b,c,d]=row.slice(4,13).map(Number);
+    assert.deepEqual([penalty,bonus,recommendation],[0,0,0]);
     for(const point of [a,b,c,d])assert(Number.isInteger(2*point)&&point>0&&point<=10);
     assert.equal(base,Math.round(a*35+b*25+c*25+d*15)/10);
     assert.equal(total,base);
     assert.equal(total,game.compositeScore);
-    assert(row[12].length>8);
+    assert(row[13].length>8);
   }
 });

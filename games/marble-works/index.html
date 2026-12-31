@@ -8,7 +8,7 @@
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="workshop.css?v=04ec419b6e1b">
+<link rel="stylesheet" href="workshop.css?v=2b66ff7eee79">
 <header>
   <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back" data-ic="back"><span data-i18n="common.back"></span></a>
   <h1><canvas width="124" height="100" id="logo" aria-hidden="true"></canvas><span data-i18n="marble.title"></span></h1>
@@ -27,6 +27,10 @@
     <div id="viewbar">
       <button id="spin" data-ic="spin"></button><button id="view" data-ic="view"></button>
       <button id="trace" data-ic="trace"><span data-i18n="marble.trace"></span></button>
+      <div id="planes" hidden>
+        <button id="low" data-ic="low">Ⅰ</button>
+        <button id="high" data-ic="high">Ⅱ</button>
+      </div>
       <div class="spacer"></div>
       <button id="par"></button>
       <div class="spacer"></div>
@@ -47,10 +51,23 @@
         <strong id="toolname" data-i18n="marble.parts"></strong>
         <button id="rise" data-ic="rise"><b></b></button>
         <button id="more" data-ic="more"><b></b></button>
+        <button id="compare" data-ic="compare" hidden><span data-i18n="marble.compare"></span></button>
         <button id="earlier" data-ic="minus"></button>
         <button id="clock" data-ic="clock"><span></span></button>
       </div>
       <div id="tray" data-drag-input="click"></div>
+    </div>
+    <div id="bench" hidden>
+      <div class="row">
+        <button id="backBeat" data-ic="previousBeat"></button>
+        <div id="reading" role="status"></div>
+        <button id="forwardBeat" data-ic="nextBeat"></button>
+      </div>
+      <div id="scoreStrip">
+        <div id="lanes" aria-hidden="true"></div>
+        <input id="scrub" type="range" min="0" step="1">
+      </div>
+      <div id="offsets" role="group"></div>
     </div>
     <div id="transport" hidden>
       <div id="beat"></div>
@@ -73,7 +90,12 @@
       <button id="reset" data-ic="reset"></button>
       <button id="hint" data-ic="hint"><span data-i18n="marble.hint"></span></button>
     </div>
-    <div class="row" id="bottom"><button id="edit" data-ic="edit" hidden></button><button id="run" class="primary"><span></span></button></div>
+    <div class="row" id="bottom">
+      <button id="inspect" data-ic="compare" hidden><span data-i18n="marble.compare"></span></button>
+      <button id="cancelBench" data-ic="back" hidden></button>
+      <button id="edit" data-ic="edit" hidden></button>
+      <button id="run" class="primary"><span></span></button>
+    </div>
   </aside>
 </main>
 <dialog id="book" aria-labelledby="bookTitle">
@@ -83,9 +105,9 @@
 <canvas id="loupe" width="240" height="240" aria-hidden="true" hidden></canvas>
 <canvas id="drag" width="200" height="184" hidden></canvas>
 <script src="../../i18n.js?v=e0f0a0ef4720"></script>
-<script src="words.js?v=c9d832aa8c3c"></script>
-<script src="mechanics.js?v=0489c98b10d5"></script>
-<script src="atelier.js?v=156b6d2ba55d"></script>
-<script src="game.js?v=3fa3db174360"></script>
+<script src="words.js?v=5074b0c05e2c"></script>
+<script src="mechanics.js?v=670fd0518c2c"></script>
+<script src="atelier.js?v=67fd0d556914"></script>
+<script src="game.js?v=6cf9805b3780"></script>
 </body>
 </html>

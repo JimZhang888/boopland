@@ -20,6 +20,12 @@
   const EXPRESS = Object.freeze({ patience: 24000, tip: 30 });
   const ROUTES = ['pairs', 'rush', 'gold'];
   const PAIR_MS = 6000, PAIR_TIP = 20;
+  // First, second and third pairs of designs earn up to ¥3, ¥4 and ¥6.
+  const FOAM = [30, 30, 40, 40, 60, 60];
+  const stars = score => Number(score >= 60) + Number(score >= 80) + Number(score >= 92);
+  const foamTip = (design, score) => Math.floor(FOAM[design] * stars(score) / 30) * 10;
+  const newAlbum = () => FOAM.map(() => 0);
+  const validFoam = flower => flower && integer(flower.design, 0, FOAM.length - 1) && integer(flower.score, 60, 100);
   const UPGRADES = Object.freeze({ grinder: 500, fridge: 800, seats: 1000 });
   const copy = value => JSON.parse(JSON.stringify(value));
   const integer = (n, min, max) => Number.isSafeInteger(n) && n >= min && n <= max;
@@ -29,12 +35,14 @@
   const validCup = cup => cup && Array.isArray(cup.parts) && cup.parts[0] === 'cup' &&
     cup.parts.length <= 7 && new Set(cup.parts).size === cup.parts.length && cup.parts.every(k => Object.hasOwn(ITEMS, k)) &&
     number(cup.extraction, 0, 100) && typeof cup.extracting === 'boolean' && typeof cup.rejected === 'boolean' &&
-    [null, 'good', 'weak', 'bitter'].includes(cup.quality);
+    [null, 'good', 'weak', 'bitter'].includes(cup.quality) &&
+    (cup.foam === undefined || (validFoam(cup.foam) && cup.parts.includes('milk') && cup.quality === 'good' && !cup.extracting));
 
   class Game {
     constructor(random = Math.random) {
       this.random = random;
       this.profile = { day: 1, cash: CONFIG.startingCash, totalServed: 0, special: SPECIALS[0].id, stamps: [], route: 'pairs', book: newBook(), upgrades: { grinder: false, fridge: false, seats: false } };
+      this.profile.album = newAlbum();
       this.state = 'ready'; this.paused = false; this.shift = null;
     }
     get active() { return this.state === 'playing' && !this.paused; }
@@ -50,6 +58,21 @@
     }
     get machineOrder() { return this.shift?.orders.find(order => this.cupFor(order)?.extracting); }
     get cupsInUse() { return Number(!!this.shift?.cup) + (this.shift?.orders.filter(o => o.parked).length || 0); }
+    // Share the verdict between the recipe, parked ticket and paired delivery.
+    problem(order) {
+      const cup = this.cupFor(order);
+      if (!cup) return null;
+      const parts = RECIPES[order.recipe].parts;
+      const extra = cup.parts.find(item => !parts.includes(item));
+      if (extra) return { kind:'extra', item:extra };
+      if (cup.quality === 'weak' || cup.quality === 'bitter') return { kind:cup.quality, item:'espresso' };
+      if (cup.parts.includes('lid')) {
+        const missing = parts.find(item => !cup.parts.includes(item));
+        if (missing) return { kind:'missing', item:missing };
+        if (cup.quality !== 'good' || cup.rejected) return { kind:'remake' };
+      }
+      return null;
+    }
     chooseRoute(route) {
       if (this.state === 'playing' || !ROUTES.includes(route)) return false;
       this.profile.route = route;
@@ -74,7 +97,7 @@
       if (this.state === 'playing') return false;
       this.state = 'playing'; this.paused = false;
       this.shift = { target: this.target, arrived: 0, elapsed: 0, nextArrival: this.interval, orders: [], selected: null, cup: null, stock: Object.fromEntries(Object.keys(ITEMS).map(key => [key, this.target + 4])), revenue: 0, tips: 0, cost: 0, delivery: 0, served: 0, missed: 0, mistakes: 0, waste: 0, perfect: 0 };
-      Object.assign(this.shift, { route: this.profile.route, goal: this.routeGoal(this.profile.route), progress: 0, grant: 0, pair: null });
+      Object.assign(this.shift, { route: this.profile.route, goal: this.routeGoal(this.profile.route), progress: 0, grant: 0, pair: null, artTips: 0, artCups: 0 });
       this.arrival(); return true;
     }
     get canCall() {
@@ -154,6 +177,18 @@
       cup.quality = cup.extraction >= low && cup.extraction <= high ? 'good' : cup.extraction < low ? 'weak' : 'bitter';
       return result(cup.quality, true);
     }
+    get canPour() {
+      const cup = this.shift?.cup;
+      if (!this.active || !this.selected || this.machineOrder || !cup || cup.foam || cup.rejected ||
+          cup.quality !== 'good' || !cup.parts.includes('milk') || cup.parts.includes('lid')) return false;
+      const recipe = RECIPES[this.selected.recipe];
+      return cup.parts.length === recipe.parts.length - 1 && cup.parts.every(k => recipe.parts.includes(k));
+    }
+    pour(design, score) {
+      if (!this.canPour || !validFoam({ design, score })) return result('inactive');
+      this.shift.cup.foam = { design, score };
+      return result('poured', true, { tip: foamTip(design, score) });
+    }
     discard() {
       if (!this.active || !this.shift.cup) return result('inactive');
       if (this.shift.pair?.id === this.shift.selected) this.shift.pair = null;
@@ -166,8 +201,7 @@
       if (!cup?.parts.includes('lid')) return result('needLid');
       if (cup.rejected) return result('remake');
       const recipe = RECIPES[order.recipe];
-      const matches = cup.parts.length === recipe.parts.length && recipe.parts.every(item => cup.parts.includes(item)) && cup.quality === 'good';
-      if (!matches) {
+      if (this.problem(order)) {
         if (s.pair?.id === order.id) s.pair = null;
         s.mistakes++; cup.rejected = true; order.patience = Math.max(0, order.patience - CONFIG.wrongPenalty);
         this.expire(); this.checkClose();
@@ -177,16 +211,24 @@
       const band = this.shotBand(order);
       const signature = band && cup.extraction >= band[0] && cup.extraction <= band[1];
       const paired = s.pair?.id === order.id && s.elapsed <= s.pair.until;
-      const waiting = s.orders.find(o => o.parked?.parts.includes('lid') && !o.parked.rejected);
+      const waiting = s.orders.find(o => o.parked?.parts.includes('lid') && !this.problem(o));
       s.pair = !paired && waiting ? { id: waiting.id, until: s.elapsed + PAIR_MS } : null;
-      const tip = speedTip + (signature ? this.shotBonus(recipe) : 0) + (order.express ? EXPRESS.tip : 0) + (paired ? PAIR_TIP : 0);
+      let artTip = 0;
+      if (cup.foam) {
+        const { design, score } = cup.foam;
+        artTip = foamTip(design, score);
+        this.profile.album[design] = Math.max(this.profile.album[design], score);
+        s.artTips += artTip;
+        s.artCups++;
+      }
+      const tip = speedTip + (signature ? this.shotBonus(recipe) : 0) + (order.express ? EXPRESS.tip : 0) + (paired ? PAIR_TIP : 0) + artTip;
       if ({ pairs: paired, rush: order.express, gold: signature }[s.route]) s.progress = Math.min(s.goal, s.progress + 1);
       if (signature && !this.profile.stamps.includes(recipe.id)) this.profile.stamps.push(recipe.id);
       s.revenue += recipe.price; s.tips += tip; s.served++; if (speedTip === 20) s.perfect++;
       s.orders = s.orders.filter(o => o.id !== order.id); s.selected = null; s.cup = null;
       if (!s.orders.length) s.nextArrival = Math.min(s.nextArrival, 1300);
       this.checkClose();
-      return result(paired ? 'paired' : signature ? 'signature' : 'served', true, { earned: recipe.price + tip, tip });
+      return result(paired ? 'paired' : signature ? 'signature' : 'served', true, { earned: recipe.price + tip, tip, artTip });
     }
     restock() {
       if (!this.active) return result('inactive');
@@ -267,6 +309,7 @@
           if (cups.length > 2 || cups.some(cup => !validCup(cup)) || cups.filter(cup => cup.extracting).length > 1) return game;
           if (s.route != null && (!ROUTES.includes(s.route) || !integer(s.goal, 1, 3) || !integer(s.progress, 0, s.goal))) return game;
           if (s.grant !== undefined && !integer(s.grant, 0, 240)) return game;
+          if (!integer(s.artCups ?? 0, 0, s.served) || !integer(s.artTips ?? 0, 0, s.tips)) return game;
           if (s.pair && (!s.orders.some(o => o.id === s.pair.id) || !number(s.pair.until, s.elapsed, s.elapsed + PAIR_MS))) return game;
           if (s.served + s.missed + s.orders.length !== (raw.state === 'closed' ? s.target : s.arrived)) return game;
           if (raw.state === 'closed' && (s.orders.length || s.cup)) return game;
@@ -276,12 +319,13 @@
         if (!specialIds.includes(special) || !Array.isArray(stamps) || stamps.length > specialIds.length || !stamps.every(id => specialIds.includes(id)) || new Set(stamps).size !== stamps.length) return game;
         const { route = 'pairs', book = newBook() } = p;
         if (!ROUTES.includes(route) || !book || !ROUTES.every(k => integer(book[k], 0, 3))) return game;
-        game.profile = { ...copy(p), special, stamps: stamps.slice(), route, book: copy(book) }; game.state = raw.state;
-        game.shift = raw.state === 'ready' ? null : { route: null, goal: 0, progress: 0, grant: 0, pair: null, ...copy(s) };
+        const album = newAlbum().map((_, i) => integer(p.album?.[i], 0, 100) ? p.album[i] : 0);
+        game.profile = { ...copy(p), special, stamps: stamps.slice(), route, book: copy(book), album }; game.state = raw.state;
+        game.shift = raw.state === 'ready' ? null : { route: null, goal: 0, progress: 0, grant: 0, pair: null, ...copy(s), artCups: s.artCups ?? 0, artTips: s.artTips ?? 0 };
         game.paused = game.state === 'playing';
       } catch { return new Game(random); }
       return game;
     }
   }
-  return { Game, CONFIG, ITEMS, RECIPES, SPECIALS, EXPRESS, UPGRADES, ROUTES };
+  return { Game, CONFIG, ITEMS, RECIPES, SPECIALS, EXPRESS, UPGRADES, ROUTES, FOAM, stars, foamTip };
 });

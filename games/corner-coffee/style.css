@@ -761,3 +761,126 @@ footer { display: flex; gap: 18px; align-items: center; font-size: 14px }
   .ledger span, .ingredient-copy small { font-size:10px; }
 }
 :root:lang(vi) { --hand:"Palatino Linotype","Times New Roman",serif; }
+
+/* Live counter */
+.meter { background-image: repeating-linear-gradient(90deg,#80613e4a 0 1px,transparent 1px 5%); background-size: 100% 30%; background-repeat: no-repeat }
+.meter span { background-image: repeating-linear-gradient(115deg,transparent 0 6px,#fff4ce33 6px 8px) }
+#extraction-value { white-space: nowrap; font-weight: bold; flex-shrink:0 }
+#extraction-tip.warning, #cup-state.warning, .remake .order-label, #studio-clock.urgent { color: #9c3d20 }
+#discard.remake { background-color:#fae5cd; border-color:var(--rust) }
+.ingredient.wrong-part { background-color:#ffead7; border-color:var(--rust) }
+.ingredient.wrong-part::after { content:"×"; background-color:var(--rust) }
+.order.first-order:not(.empty-order) { border-color: #9da184; background-color: #fff9e6 }
+.order.first-order .order-label { text-decoration: underline; text-underline-offset: 3px }
+.order.pair-clock { background: var(--grain),#ffefc7; border-color:#b87731; box-shadow: inset 0 0 0 1px #b87731 }
+#counter-art [data-ticket], #counter-art [data-empty] { cursor:pointer; pointer-events: bounding-box }
+#counter-art [data-empty] { pointer-events: all }
+#earnings {
+  position:absolute; left:55%; top:27%; background:var(--cream); color:var(--green);
+  padding:4px 12px; font: bold clamp(16px,3dvh,24px) Georgia,serif;
+  opacity:0; pointer-events:none; border-radius:30px; box-shadow: var(--lift);
+}
+#foam-receipt { font-size:13px; color:#84532c; margin-top:4px }
+#pour, #practice { display:inline-flex; align-items:center; justify-content:center; gap:5px; color:var(--green); font-weight:600 }
+#practice { border-radius:25px; background:transparent; padding:3px 12px; font-size:14px }
+#practice b { font: bold 13px Georgia,serif; color:#985b20; white-space:nowrap }
+#practice .drawing, #pour .drawing { width:31px }
+[data-screen=playing] #practice { display:none }
+#pour { padding: 2px 15px; background-color:#fff9e5; color:#774521; box-shadow:var(--lift); border:1.5px solid #b87b3d; border-radius:26px }
+#pour:hover, #practice:hover { background-color:#fdf2d7 }
+#pour span { font-size:1.1em }
+.cup-info:has(#pour:not([hidden])) #cup-parts { display:none }
+
+/* Latte art notebook */
+#studio {
+  --pad:clamp(16px,3vw,32px);
+  width:min(860px,96vw); max-width:96vw; max-height:96dvh; padding:0;
+  overflow:auto; box-shadow:0 5px 0 #ecdfc6,0 14px 50px #422e2129;
+}
+.studio-grid { display:grid; grid-template-columns: 1.35fr 1fr; grid-template-rows:auto 1fr }
+.studio-heading, .pour-heading, .pour-actions { display:flex; align-items:center; gap:8px }
+.studio-heading { grid-column:1/-1; border-bottom:1px dashed #bfab8a; padding:10px var(--pad); color:var(--green) }
+#studio-title { font-size:clamp(20px,3.4vw,28px); flex:1 }
+#studio-clock { font:bold 18px Georgia,serif; white-space:nowrap }
+#studio-close { width:44px; font-size:24px; border-radius:50%; padding:0; line-height:1 }
+.saucer {
+  display:grid; place-items:center; background: var(--grain), #faeed9;
+  border-right:1px solid var(--line); padding:10px; min-width:0;
+}
+#surface {
+  display:block; width:min(100%, 78dvh); height:auto; aspect-ratio:1;
+  border-radius:20%; touch-action:none; user-select:none; cursor:crosshair;
+  filter:drop-shadow(-3px 6px 3px #76441f26);
+}
+#surface:focus-visible { outline:1px dashed #a66a32; outline-offset:-3px }
+.studio-controls { display:grid; align-content:center; gap:16px; padding:var(--pad); min-width:0 }
+.pour-heading { justify-content:space-between; gap:5px }
+#design-name { color:var(--green); font: bold 21px/1.25 var(--hand) }
+#design-best { font-size:13px; color:#7b5030 }
+#designs { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px }
+#designs button {
+  display:grid; justify-items:center; gap:3px; padding:7px 3px; border-radius:12px;
+  background:var(--grain),#fffdf8; color:#a2631a; line-height:1.1;
+}
+#designs button:hover { background-color:#fdf2d7 }
+#designs button[aria-pressed=true] { background-color:var(--sage); border-color:var(--green); box-shadow:inset 0 0 0 1px var(--green) }
+#designs canvas { width:min(60px,100%); aspect-ratio:1; pointer-events:none }
+#designs small { letter-spacing:1px; font:14px/1 Georgia,serif }
+.accuracy { height:6px; background:#eee1ca; border-radius:6px; overflow:hidden }
+.accuracy i { display:block; background:#799565; height:100%; transform-origin:left; transform:scaleX(0) }
+#pour-score { color:#93531f; font: bold 17px Georgia, serif; text-align:center; white-space:pre-wrap }
+#pour-help { margin:0; font-size:14px; color:#65533e; line-height:1.55; min-height:4.5em }
+.pour-actions button { flex:1; padding-inline:5px; font-size:15px }
+.pour-actions .primary { flex:1.6 }
+@media (max-width:900px), (max-height:600px) {
+  #pour { font-size:12px; padding:2px 8px; gap:3px }
+  #pour .drawing { width:24px }
+  .studio-controls { gap:10px; padding:14px }
+  #design-name { font-size:17px }
+  #designs small { font-size:12px }
+}
+@media (max-width:650px) and (min-height:531px), (max-width:559px) {
+  .game-shell:not([data-screen=playing]) :is(#help, .back) span { display:none }
+  .game-shell:not([data-screen=playing]) :is(#help, .back) { padding:6px 10px }
+  #practice { font-size:13px; padding:3px 8px }
+  #studio { width:min(460px,96vw) }
+  .studio-grid { grid-template: auto auto auto / 1fr }
+  .studio-heading { padding:4px 12px }
+  .saucer { border-right:0; border-bottom:1px solid var(--line); padding:0 }
+  #surface { width:min(100%, 46dvh) }
+  #designs { grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px }
+  #designs button { border-radius:8px; padding:4px 2px }
+  #designs canvas { width:min(42px,100%) }
+  #designs small { font-size:10px }
+  #pour-help { min-height:3em; font-size:13px }
+}
+@media (max-height:700px) {
+  #pour { min-height:36px; padding:0 6px; font-size:11px }
+  #pour .drawing { width:21px }
+  .studio-controls { gap:6px; padding:8px 10px }
+  #pour-help { font-size:12px; line-height:1.35; min-height:0 }
+  .studio-heading { padding:2px 10px }
+  #design-best { font-size:11px }
+  #pour-score { font-size:15px }
+  #designs canvas { width:min(36px,100%) }
+}
+@media (min-width:560px) and (max-height:530px) {
+  #studio { width:min(96vw, 750px) }
+  .studio-grid { grid-template-columns: 45% 55% }
+  #surface { width:min(100%,74dvh) }
+  .saucer { padding:0 }
+  .studio-controls { gap:5px; padding:6px 10px }
+  #designs { grid-template-columns:repeat(6,minmax(0,1fr)); gap:3px }
+  #designs button { padding:3px 1px; gap:1px }
+  #designs small { font-size:10px }
+  #studio-title { font-size:20px }
+  #practice { min-height:38px }
+}
+@media (max-width:360px), (max-height:360px) {
+  #pour .drawing { display:none }
+  #pour { font-size:10px }
+  .pour-actions button { font-size:13px }
+}
+@media (max-width:559px) and (max-height:640px) {
+  #surface { width:min(100%, calc(95dvh - 312px)); min-width:204px }
+}

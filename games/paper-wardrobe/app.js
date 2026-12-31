@@ -8,7 +8,7 @@
     mixGuide: ["点右图或下方单品试穿，翻页可继续借衣。点左图收起配饰。","Tap the right look or a piece to try it. Browse for more. Tap accessories on the left to remove them.","右の服や下のアイテムをタップ。別のページの服も借りられます。左で小物を外します。","오른쪽 옷이나 아래 아이템을 눌러 입어 보세요. 다른 페이지에서도 골라요. 왼쪽 액세서리는 눌러 벗어요.","Touchez la tenue de droite ou une pièce pour l’essayer. Changez de page pour continuer. À gauche, touchez un accessoire pour le retirer.","Tippe rechts aufs Outfit oder unten auf ein Teil. Blättere für mehr. Tippe links auf Accessoires zum Ablegen.","Toca el look derecho o una prenda para probarla. Cambia de página para combinar más. Toca los accesorios de la izquierda para quitarlos.","Toque na roupa da direita ou numa peça para provar. Vire a página para combinar mais. Toque nos acessórios à esquerda para removê-los.","Chạm trang phục bên phải hoặc món bên dưới để thử. Lật trang để phối thêm. Chạm phụ kiện bên trái để tháo.","Sağdaki giysiye ya da aşağıdaki parçaya dokun. Başka sayfalardan da seç. Soldaki aksesuara dokunarak çıkar.","Ketuk busana kanan atau item di bawah untuk mencoba. Buka halaman lain untuk memadukan lagi. Ketuk aksesori kiri untuk melepas.","點右圖或下方單品試穿，翻頁可繼續借衣。點左圖收起配飾。","Примеряйте вещи с фото справа или из списка. Листайте, чтобы добавить другие. Нажмите на аксессуар слева, чтобы его снять.","Tocca il look a destra o un capo per provarlo. Sfoglia le pagine per altri capi. Tocca gli accessori a sinistra per toglierli."],
     wearMix: ["穿上这套","Wear this look","これを着る","이대로 입기","Porter cette tenue","Anziehen","Usar este look","Vestir este look","Mặc bộ này","Bunu giy","Pakai gaya ini","穿上這套","Надеть","Indossa"],
     trip: ["旅行衣箱","Travel trunk","旅のトランク","여행 가방","Valise de voyage","Reisekoffer","Maleta de viaje","Mala de viagem", "Vali du lịch", "Seyahat valizi", "Koper perjalanan", "旅行衣箱", "Чемодан", "Valigia da viaggio"],
-    pack: ["点单品取出，再从列表补齐 8 件。带鞋和连衣裙或上下装。出发后只能重复搭配箱内衣物。","Tap to remove, then pack 8 items including shoes and a dress or separates. Reuse only these pieces on the road.","タップで外し、靴とワンピースか上下を含む8点を選択。旅行中はこの8点を着回します。","눌러 빼고 신발과 원피스 또는 상하의를 포함해 8개를 담으세요. 여행 중에는 이 옷만 입습니다.","Retirez au toucher. Prenez 8 pièces dont chaussures et robe ou haut et bas. Réutilisez-les en voyage.","Antippen zum Entfernen. Packe 8 Teile mit Schuhen und Kleid oder Ober- und Unterteil. Nur diese sind unterwegs verfügbar.","Toca para quitar. Lleva 8 prendas con zapatos y vestido o conjunto. Reutiliza solo esas prendas.","Toque para tirar. Leve 8 peças com sapatos e vestido ou conjunto. Use apenas essas peças na viagem.", "Chạm để lấy món đồ ra, rồi chọn từ danh sách cho đủ 8 món. Nhớ mang giày và váy liền hoặc cả áo lẫn quần hay chân váy. Trên đường chỉ dùng đồ trong vali.", "Çıkarmak için dokun, sonra listeden seçerek 8 parçayı tamamla. Ayakkabı ve elbise ya da ayakkabıyla birlikte bir üst ve bir alt gerekli. Yolculukta yalnızca valizdekileri kullanabilirsin.", "Ketuk untuk mengeluarkan barang, lalu pilih dari daftar hingga ada 8 barang. Bawa sepatu serta gaun atau sepasang atasan dan bawahan. Selama perjalanan, hanya isi koper yang bisa dipakai.", "點單品取出，再從列表補齊 8 件。帶鞋和連衣裙或上下裝。出發後只能重複搭配箱內衣物。", "Нажми на вещь, чтобы убрать её, и выбери из списка ровно 8 вещей. Нужны обувь и платье либо обувь, верх и низ. В поездке можно носить только вещи из чемодана.", "Tocca un capo per toglierlo, poi scegline altri fino ad averne 8. Porta scarpe e un vestito oppure scarpe, un top e una gonna o un paio di pantaloni. Potrai usare solo questi capi."],
+
     depart: ["出发","Depart","出発","출발","Partir","Los","Salir","Partir", "Lên đường", "Yola çık", "Berangkat", "出發", "В путь", "Parti"],
     repack: ["重新装箱","Repack","詰め直す","다시 싸기","Refaire","Neu packen","Rehacer","Refazer", "Xếp lại vali", "Valizi yeniden hazırla", "Kemas ulang", "重新裝箱", "Собрать заново", "Rifai la valigia"],
     confirm: ["重新装箱会清空本次三套搭配，保留最高分。继续吗？","Clear these three looks and keep your best score?","最高点を残して3コーデを消しますか？","최고점을 남기고 세 코디를 지울까요?","Effacer les trois tenues en gardant le record ?","Drei Looks löschen und Bestwert behalten?","¿Borrar los tres conjuntos y guardar el récord?","Apagar os três looks e manter o recorde?", "Xếp lại vali sẽ xóa 3 bộ đồ vừa phối nhưng vẫn giữ điểm cao nhất. Tiếp tục?", "Valizi yeniden hazırlarsan bu üç kombin silinir. En iyi puanın korunur. Devam edilsin mi?", "Mengemas ulang akan menghapus ketiga paduan ini. Skor tertinggi tetap tersimpan. Lanjutkan?", "重新裝箱會清空本次三套搭配，保留最高分。繼續嗎？", "Если собрать чемодан заново, все три образа будут удалены. Рекорд сохранится. Продолжить?", "Rifacendo la valigia perderai i tre abbinamenti. Il record rimarrà salvato. Vuoi continuare?"],
@@ -23,7 +23,7 @@
   const storageKey='boopland-paper-wardrobe-v1';
   const scenes=E.items.filter(piece=>piece.slot==='background').map(piece=>piece.id);
   const history=[],future=[];
-  let state,storageOK=true,category='top',inspirationIndex=0;
+  let state,storageOK=true,category='top',inspirationIndex=0,closeup=false;
   let modal=null,exportURL=null,exportPending=false,statusTimer;
   const currentTask=()=>E.tasks.find(task=>task.id===state.task);
   const inSeries=()=>state.mode==='series';
@@ -126,6 +126,7 @@
     updateItemBadges();
   }
   function browse(id,itemId){
+    if(id!==category)setCloseup(id==='hair');
     category=id;
     renderCategories();
     renderItems();
@@ -159,14 +160,24 @@
     });
   }
   const loadLook=outfit=>Promise.all(Object.values(outfit).map(loadPiece));
+  function setCloseup(on){
+    if(closeup===on)return;
+    closeup=on;
+    $('closeup').setAttribute('aria-pressed',String(on));
+    const label=$('export').querySelector('span');
+    label.dataset.i18n=on?'wardrobe.avatar':'wardrobe.export';
+    label.textContent=t(on?'avatar':'export');
+    previewLook(state.outfit);
+  }
   let revision=0;
   function previewLook(outfit){
     const stage=$('stage'),ticket=++revision;
     const apply=()=>{
       if(ticket!==revision)return;
-      stage.style.backgroundImage='url("'+window.WardrobeSceneArt[outfit.background]+'")';
-      stage.innerHTML=A.render(outfit,{stage:true});
-      stage.setAttribute('aria-label',[t('preview'),...E.slots.filter(slot=>outfit[slot]).map(slot=>name(outfit[slot]))].join(' · '));
+      stage.classList.toggle('closeup',closeup);
+      stage.style.backgroundImage=closeup?'':'url("'+window.WardrobeSceneArt[outfit.background]+'")';
+      stage.innerHTML=A.render(outfit,{stage:true,closeup});
+      stage.setAttribute('aria-label',[t(closeup?'closeup':'preview'),t('expression'+outfit.expression),...E.slots.filter(slot=>outfit[slot]).map(slot=>name(outfit[slot]))].join(' · '));
       stage.removeAttribute('aria-busy');
       stage.removeAttribute('aria-invalid');
     };
@@ -228,12 +239,14 @@
     }
     const next=E.equip(state.outfit,id,state);
     if(!next){showLocked(id);return;}
+    if(closeup&&!['hair','hat','neck','glasses','coat','dress','top','bag'].includes(E.byId[id].slot))setCloseup(false);
     if(drop&&state.outfit[E.byId[id].slot]===id)return;
     changeOutfit(next);
   }
   function selectTask(id,series=false){
     const task=E.tasks.find(task=>task.id===id);
     if(!task)return;
+    setCloseup(false);
     state.task=id;
     state.mode=series?'series':task.type;
     const next=series?state.series.looks[id]||E.equip(state.outfit,plan().top,state):state.outfit;
@@ -304,58 +317,139 @@
       <small>${escape(t('seriesHelp'))}</small>`,{type:'series',day:series.day});
   }
   const tripKey=storageKey+'-trip';
-  let trip,stop=0,tripURL;
-  try{trip=E.suitcase(state,JSON.parse(pageStorage().getItem(tripKey)));}
-  catch{trip=E.suitcase(state);}
+  const tripHistory=E.routes.map(()=>[]);
+  let book,tripURL,packCategory='dress',goalOpen=false;
+  try{book=E.tripBook(state,JSON.parse(pageStorage().getItem(tripKey)));}
+  catch{book=E.tripBook(state);}
   function saveTrip(){
-    try{pageStorage().setItem(tripKey,JSON.stringify(trip));}catch{storageOK=false;}
+    try{pageStorage().setItem(tripKey,JSON.stringify(book));}
+    catch{storageOK=false;}
   }
-  function showTrip(){
-    const {ids,started,looks,best}=trip, task=E.tripTasks[stop];
-    const pieces=ids.map(id=>{
-      const worn=started && looks[stop][E.byId[id].slot]===id;
-      const separates=['top','bottom'].map(slot=>ids.some(i=>E.byId[i].slot===slot));
-      const blocked=started && ['top','bottom'].includes(E.byId[id].slot) && !separates.every(Boolean);
-      return `<button data-pack="${id}" aria-pressed="${worn}" ${blocked?'disabled':''}>${A.thumbnail(E.byId[id])}<span>${started?(worn?'✓ ':''):'− '}${escape(name(id))}</span></button>`;
+  function showPacking(category){
+    const {ids}=book.pages[book.active];
+    packCategory=category;
+    const categories=E.categories.filter(id=>id!=='hair'&&id!=='scene');
+    const tabs=categories.map(id=>`<button data-pack-category="${id}" aria-pressed="${id===category}" title="${escape(t(id))}" aria-label="${escape(t(id))}">${A.icon(id)}</button>`).join('');
+    const options=E.travelItems(state).filter(i=>i.category===category).map(i=>{
+      const packed=ids.includes(i.id);
+      return `<button class="item-card" data-add="${i.id}" ${packed?'disabled':''} aria-pressed="${packed}">
+        ${A.thumbnail(i)}<span class="item-name">${escape(name(i.id))}</span>
+        <span class="item-tags">${escape(i.tags.map(tag=>t(tag)).join(' · '))}</span><i class="mark">${A.icon('check')}</i></button>`;
     }).join('');
-    const scores=E.tripTasks.map((t,i)=>started?E.evaluate(looks[i],t).score:0);
-    const route=E.tripTasks.map((t,i)=>`<button data-stop="${i}" aria-pressed="${i===stop}">${escape(taskName(t.id))}${started?' · '+scores[i]:''}</button>`).join('');
-    const options=E.travelItems(state).filter(i=>!ids.includes(i.id)).map(i=>`<option value="${i.id}">${escape(name(i.id))}</option>`).join('');
-    const grid=`<div class="trip-grid">${pieces}</div>`;
+    openModal(t(category)+' · '+ids.length+'/8',`<div class="packing-tabs"><button data-trip aria-label="${escape(plus('trip'))}">${A.icon('back')}</button>${tabs}</div>
+      <div class="packing-grid">${options}</div>`,{type:'packing'});
+  }
+  function tripPicker(){
+    const choices=book.pages.map((page,i)=>{
+      const medal=page.record&&E.tripScore(page.record.looks,E.routes[i]).light;
+      return `<option value="${i}" ${i===book.active?'selected':''}>${medal?'★ ':''}${i+1} · ${escape(t('route'+i))} · ${page.best}/300</option>`;
+    }).join('');
+    return `<select id="itinerary" aria-label="${escape(t('routes'))}">${choices}</select>`;
+  }
+  function showTrip(focus){
+    const index=book.active,trip=book.pages[index],route=E.routes[index];
+    const {ids,started,looks,best,stop}=trip,task=route[stop],look=looks[stop];
+    const current=started?E.tripScore(looks,route):null;
+    const pieces=ids.map(id=>{
+      const item=E.byId[id],worn=started&&look[item.slot]===id;
+      const next=started&&E.tryPacked(ids,look,id,task);
+      const gain=next?E.evaluate(next,task).score-current.scores[stop]:0;
+      const blocked=started&&!next&&!worn;
+      const badge=gain>0?`<small class="gain">+${gain}</small>`:'';
+      const label=escape(name(id));
+      return `<button data-pack="${id}" aria-pressed="${worn}" title="${label}" aria-label="${label}${gain>0?' +'+gain:''}" ${blocked?'disabled':''}>${A.thumbnail(item)}<span>${started?(worn?'✓ ':''):'− '}${label}</span>${badge}</button>`;
+    }).join('');
+    const stops=route.map((task,i)=>`<button data-stop="${i}" aria-pressed="${i===stop}">${escape(taskName(task.id))}${started?' · '+current.scores[i]:''}</button>`).join('');
+    const fill=`<button class="trip-empty" data-fill aria-label="${escape(t('closet'))}">＋</button>`.repeat(8-ids.length);
+    const grid=`<div class="trip-grid">${pieces}${fill}</div>`;
+    const counter=current?escape(t('lightCount',{looks:current.distinct,pieces:current.count})):'';
+    const goal=`<details class="trip-goal${current?.light?' gold':''}" ${goalOpen?'open':''}><summary>${current?.light?'★':'☆'} ${escape(t('lightBadge'))} <b>${counter}</b></summary>${escape(t('lightGoal'))}</details>`;
     let main;
     if(!started){
-      main=`<p>${escape(plus('pack'))}</p><div class="trip-controls">
-        <select id="pack-item" aria-label="${escape(plus('trip'))}" ${ids.length===8?'disabled':''}><option value="">+ ${ids.length} / 8</option>${options}</select>
-        <button class="primary" data-depart ${E.canPack(ids)?'':'disabled'}>${escape(plus('depart'))} →</button></div>${grid}`;
-    } else {
-      const total=scores.reduce((s,n)=>s+n,0);
-      const result=E.evaluate(looks[stop],task);
-      const rows=result.rows.map(r=>`<span>${escape(t(r.key))} ${r.points}/${r.max}</span>`).join(' · ');
-      main=`<div class="trip-fitting"><div>${A.render(looks[stop])}</div><div><div class="trip-scores">${rows}</div>${grid}</div></div>
-        <div class="trip-controls"><button data-repack>${escape(plus('repack'))}</button>
-        <button class="primary" data-print-trip ${exportPending?'disabled':''}>${escape(plus('print'))} · ${total}/300</button></div>`;
+      main=`<p>${escape(t('packTip'))}</p>${grid}<div class="trip-controls">
+        <button data-trip-undo ${tripHistory[index].length?'':'disabled'}>${A.icon('undo')}${escape(t('undo'))}</button>
+        <button class="primary" data-depart ${E.canPack(ids)?'':'disabled'}>${escape(plus('depart'))} · ${ids.length}/8 →</button></div>`;
+    }else{
+      const rows=E.evaluate(look,task).rows.map(r=>`<span class="${r.points===r.max?'met':''}">${escape(t(r.key))} ${r.points}/${r.max}</span>`).join('');
+      main=`<div class="trip-fitting"><div>${A.render(look)}</div><div><div class="trip-scores">${rows}</div>${grid}</div></div>
+        <div class="trip-controls"><button data-trip-undo aria-label="${escape(t('undo'))}" title="${escape(t('undo'))}" ${tripHistory[index].length?'':'disabled'}>${A.icon('undo')}</button>
+        <button data-repack>${escape(plus('repack'))}</button>
+        <button class="primary" data-print-trip ${exportPending?'disabled':''}>${escape(plus('print'))} · ${current.total}/300</button></div>`;
     }
-    openModal(plus('trip')+' · ★ '+best,`<div class="trip-stops">${route}</div><p>${escape(t('task_'+task.id+'Desc'))}</p>${main}`,{type:'trip'});
-    const select=$('pack-item');
-    if(select)select.onchange=()=>{
-      if(select.value && ids.length<8){ids.push(select.value);saveTrip();showTrip();}
+    const review=trip.record?`<button data-best-trip ${exportPending?'disabled':''}>${A.icon('card')}${escape(t('recordCard'))}</button>`:'';
+    const body=`<div class="trip-notes"><div class="trip-controls route-bar">${tripPicker()}${review}</div>
+      <div class="trip-stops">${stops}</div><p>${escape(t('task_'+task.id+'Desc'))}</p>${goal}</div>
+      <div class="trip-outfits">${main}</div>`;
+    const content=$('dialog-content');
+    const scroll=modal?.type==='trip'?content.scrollTop:0;
+    const notesScroll=content.querySelector('.trip-notes')?.scrollTop||0;
+    openModal(plus('trip'),body,{type:'trip'});
+    $('itinerary').title=t('best',{score:best});
+    content.querySelector('details').ontoggle=event=>{goalOpen=event.target.open;};
+    $('itinerary').onchange=event=>{
+      book.active=Number(event.target.value);
+      saveTrip();showTrip('#itinerary');
     };
+    content.scrollTop=scroll;
+    content.querySelector('.trip-notes').scrollTop=notesScroll;
+    if(focus)content.querySelector(focus)?.focus({preventScroll:true});
   }
-  async function printTrip(){
+  function editTrip(b){
+    const index=book.active,trip=book.pages[index],route=E.routes[index],history=tripHistory[index];
+    const {ids,looks,stop,started}=trip;
+    if(b.hasAttribute('data-print-trip')||b.hasAttribute('data-best-trip'))return printTrip(b.hasAttribute('data-best-trip'));
+    if(b.hasAttribute('data-fill'))return showPacking(packCategory);
+    let focus;
+    if(b.dataset.stop!=null){
+      trip.stop=Number(b.dataset.stop);
+      focus=`[data-stop="${trip.stop}"]`;
+    }else if(b.hasAttribute('data-trip-undo')){
+      const previous=history.pop();
+      if(!previous)return;
+      if(started){trip.stop=previous.stop;looks[trip.stop]=previous.look;}
+      else trip.ids=previous;
+      focus='[data-trip-undo]';
+    }else if(b.dataset.pack){
+      const id=b.dataset.pack;
+      if(!started){
+        history.push([...ids]);
+        packCategory=E.byId[id].category;
+        trip.ids=ids.filter(i=>i!==id);
+        focus='[data-fill]';
+      }else{
+        const next=E.tryPacked(ids,looks[stop],id,route[stop]);
+        if(!next)return;
+        history.push({stop,look:looks[stop]});
+        looks[stop]=next;
+        E.recordTrip(trip,route);
+        focus=`[data-pack="${id}"]`;
+      }
+    }else if(b.hasAttribute('data-depart')||b.hasAttribute('data-repack')){
+      if(started&&!confirm(plus('confirm')))return;
+      history.length=0;
+      book.pages[index]=E.suitcase(state,{...trip,stop:0,started:!started},index);
+      $('dialog-content').scrollTop=0;
+      focus='[data-stop="0"]';
+    }else return;
+    if(history.length>25)history.shift();
+    saveTrip();showTrip(focus);
+  }
+  async function printTrip(best=false){
     if(exportPending)return;
     const lang=I.language;
-    const looks=trip.looks.map(o=>({...o}));
+    const index=book.active,trip=book.pages[index],view=modal;
+    const looks=(best?trip.record:trip).looks.map(o=>({...o}));
     exportPending=true;
-    $('dialog-content').querySelector('[data-print-trip]').disabled=true;
+    $('dialog-content').querySelectorAll('[data-print-trip],[data-best-trip],#itinerary').forEach(el=>el.disabled=true);
     try{
       await Promise.all(looks.map(loadLook));
       const canvas=document.createElement('canvas');canvas.width=2340;canvas.height=1080;
       const ctx=canvas.getContext('2d');
       let total=0;
-      for(const [i,task] of E.tripTasks.entries()){
+      for(const [i,task] of E.routes[index].entries()){
         const score=E.evaluate(looks[i],task).score;
         total+=score;
-        const svg=A.render(looks[i],{postcard:true,title:plus('trip'),caption:taskName(task.id),date:score+' / 100'});
+        const svg=A.render(looks[i],{postcard:true,title:t('route'+index),caption:taskName(task.id),date:score+' / 100'});
         const src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
         try{
           const img=new Image();img.src=src;await img.decode();ctx.drawImage(img,i*780,0,780,1080);
@@ -363,12 +457,15 @@
       }
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
       if(!blob)throw Error('PNG');
-      if(modal?.type!=='trip'||lang!==I.language)return;
-      trip.best=Math.max(trip.best,total);saveTrip();
+      if(modal!==view||lang!==I.language)return;
       if(tripURL)URL.revokeObjectURL(tripURL);
       tripURL=URL.createObjectURL(blob);
-      openModal(plus('print')+' · '+total+'/300',`<img class="trip-print" alt="${escape(plus('print'))}" src="${tripURL}"><div class="trip-controls"><button data-trip>← ${escape(plus('trip'))}</button><a class="primary export-link" download="paper-wardrobe-trip.png" href="${tripURL}">↓ ${escape(t('download'))}</a></div>`,{type:'tripPrint'});
-    }catch{status('exportError');}
+      const label=best?t('recordCard'):plus('print');
+      const medal=E.tripScore(looks,E.routes[index]).light?'★ ':'';
+      openModal(medal+label+' · '+total+'/300',`<img class="trip-print" alt="${escape(label)}" src="${tripURL}"><div class="trip-controls"><button data-trip>← ${escape(plus('trip'))}</button><a class="primary export-link" download="paper-wardrobe-trip.png" href="${tripURL}">↓ ${escape(t('download'))}</a></div>`,{type:'tripPrint'});
+    }catch{
+      if(modal===view)openModal(plus('print'),`<p>${escape(t('exportError'))}</p><button data-trip>← ${escape(plus('trip'))}</button>`,{type:'tripPrint'});
+    }
     finally{exportPending=false;if(modal?.type==='trip')showTrip();}
   }
   function showTasks(mode){
@@ -462,18 +559,44 @@
 
   function showHelp(){
     const list=[1,6,2,7,3,4,5].map(n=>`<li>${escape(t('help'+n))}</li>`).join('');
-    openModal(t('help'),`<div class="lesson">${A.thumbnail(E.byId.roseBlouse)}${A.icon('right')}${A.thumbnail(E.byId.sagePleats)}${A.icon('right')}${A.thumbnail(E.byId.maryJanes)}</div><ol class="help-list">${list}</ol>`,{type:'help'});
+    const extras=`<li>${escape(t('makeup'))} · ${['hair','expression','eyeColor','earring'].map(key=>escape(t(key))).join(' / ')}</li>
+      <li>${escape(plus('trip'))} · ${escape(t('packTip'))} ☆ ${escape(t('lightGoal'))}</li>`;
+    openModal(t('help'),`<div class="lesson">${A.thumbnail(E.byId.roseBlouse)}${A.icon('right')}${A.thumbnail(E.byId.sagePleats)}${A.icon('right')}${A.thumbnail(E.byId.maryJanes)}</div><ol class="help-list">${list}${extras}</ol>`,{type:'help'});
+  }
+  function detailPicker(key){
+    const value=state.outfit[key];
+    const options=[0,1,2,3].map(i=>{
+      const label=escape(t(key+i));
+      let icon;
+      if(key==='expression'){
+        const open='<circle cy="13" r="1.65" fill="#543b31" stroke="none"/>';
+        const shut='<path d="M-3 14q3-4 6 0" fill="none"/>';
+        const mouth=i===1||i===3?'<path d="M11 18Q16 19 21 18Q16 28 11 18Z" fill="#db8674"/>':'<path d="M12 19q4 4 8 0" fill="none"/>';
+        icon=`<svg viewBox="0 0 32 32" stroke="#694934" stroke-width="1.5" stroke-linecap="round"><circle cx="16" cy="16" r="13" fill="#ffe4c4"/><g transform="translate(10 0)">${i===3?shut:open}</g><g transform="translate(22 0)">${i>=2?shut:open}</g>${mouth}</svg>`;
+      }else icon=i?`<svg viewBox="-10 -4 20 20">${A.jewel(i)}</svg>`:A.icon('close');
+      return `<button data-palette="${key}" data-shade="${i}" aria-pressed="${value===i}" aria-label="${label}" title="${label}">${icon}</button>`;
+    }).join('');
+    return `<div class="palette details" role="group" aria-label="${escape(t(key))}"><b>${escape(t(key))}</b><span>${escape(t(key+value))}</span><div>${options}</div></div>`;
   }
   function showBeauty(){
     const swatches=Object.entries(A.palettes).map(([key,colors])=>{
-      const title=i=>escape(t(i?key+i:'naturalTone'));
+      const title=i=>escape(t(key==='eyeColor'?['naturalTone','hairColor1','hairColor3','green','blue','purple'][i]:i?key+i:'naturalTone'));
       return `<div class="palette" role="group" aria-label="${escape(t(key))}">
         <b>${escape(t(key))}</b><span>${title(state.outfit[key])}</span>
         <div>${colors.map((color,i)=>`<button data-palette="${key}" data-shade="${i}" style="--shade:${color||'transparent'}" aria-pressed="${state.outfit[key]===i}" aria-label="${title(i)}" title="${title(i)}"></button>`).join('')}</div>
       </div>`;
     }).join('');
     const portrait=A.render(state.outfit,{portrait:true});
-    openModal(t('makeup'),`<div class="beauty-editor">${portrait}<div>${swatches}</div></div>`,{type:'beauty'});
+    const haircuts=E.unlocked(state).filter(item=>item.slot==='hair');
+    const index=haircuts.findIndex(item=>item.id===state.outfit.hair);
+    const arrow=offset=>{
+      const id=haircuts[(index+offset+haircuts.length)%haircuts.length].id;
+      return `<button data-hair="${offset}" aria-label="${escape(name(id))}" title="${escape(name(id))}">${A.icon(offset<0?'left':'right')}</button>`;
+    };
+    const hair=`<div class="hair-choices">${arrow(-1)}<b aria-live="polite">${escape(name(state.outfit.hair))}</b>${arrow(1)}</div>`;
+    const scroll=modal?.type==='beauty'?$('dialog-content').scrollTop:0;
+    openModal(t('makeup'),`<div class="beauty-editor"><div class="mirror">${portrait}${hair}</div><div>${detailPicker('expression')}${swatches}${detailPicker('earring')}</div></div>`,{type:'beauty',haircuts,index});
+    $('dialog-content').scrollTop=scroll;
   }
   function showZoom(){openModal(t('preview'),A.render(state.outfit),{type:'zoom'});}
   function showLocked(id){
@@ -514,12 +637,13 @@
       ${note}${tips?'<p>'+escape(t('task_'+task.id+'Desc'))+'</p>':''}${rows}${reward}<div class="dialog-buttons">${tips?'':'<button data-dialog-save>'+escape(t('save'))+'</button>'}
       <button class="primary" ${next?(series?'data-series':'data-next'):'data-close'}>${escape(t(next?(series?'seriesTitle':'nextTask'):'keepStyling'))}</button></div>`,{type:'result',result,task,tips});
   }
-  async function exportPostcard(){
+  async function exportPostcard(avatar=false){
     if(exportPending)return;
-    exportPending=true;$('export').disabled=true;const language=I.language;
+    const from=modal,language=I.language;
+    exportPending=true;$('export').disabled=true;
     status('exporting');
     const date=new Date(),outfit={...state.outfit};
-    const options={postcard:true,title:t('name'),caption:state.mode==='free'?name(outfit.background):taskName(state.task),date:dateText(date)};
+    const options={postcard:!avatar,avatar,title:t('name'),caption:state.mode==='free'?name(outfit.background):taskName(state.task),date:dateText(date)};
     let sourceURL;
     try{
       await loadLook(outfit);
@@ -527,18 +651,18 @@
       sourceURL=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
       const img=new Image();
       await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=sourceURL;});
-      const canvas=document.createElement('canvas');canvas.width=1040;canvas.height=1440;
-      const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,1040,1440);
+      const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+      const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
       const blob=await new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(new Error('PNG unavailable')),'image/png'));
-      if(language!==I.language){
-        queueMicrotask(exportPostcard);
-        return;
-      }
-      if($('dialog').open)return;
+      if(from!==modal)return;
+      if(language!==I.language){queueMicrotask(()=>exportPostcard(avatar));return;}
       if(exportURL)URL.revokeObjectURL(exportURL);exportURL=URL.createObjectURL(blob);
       const fileDate=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
-      const content=`<img class="export-preview" src="${exportURL}" alt="${A.escape(t('preview'))}"><p>${A.escape(t('exportTip'))}</p><a class="primary export-link" href="${exportURL}" download="paper-wardrobe-${fileDate}.png">↓ ${A.escape(t('download'))}</a>`;
-      openModal(t('exportTitle'),content,{type:'export'});
+      const content=`<img class="export-preview" src="${exportURL}" alt="${escape(t(avatar?'closeup':'preview'))}">
+        <p>${avatar?'PNG · 1024 × 1024':escape(t('exportTip'))}</p>
+        <div class="dialog-buttons"><button data-format>${escape(t(avatar?'export':'avatar'))}</button>
+        <a class="primary export-link" href="${exportURL}" download="paper-wardrobe-${avatar?'portrait-':''}${fileDate}.png">↓ ${escape(t(avatar?'avatar':'download'))}</a></div>`;
+      openModal(t(avatar?'closeup':'exportTitle'),content,{type:'export',avatar});
     }catch{status('exportError');}
     finally{if(sourceURL)URL.revokeObjectURL(sourceURL);exportPending=false;$('export').disabled=false;}
   }
@@ -581,6 +705,7 @@
     }else showTasks(button.dataset.mode);
   }));
   function shiftScene(direction){
+    setCloseup(false);
     const index=scenes.indexOf(state.outfit.background);
     wear(scenes[(index+direction+scenes.length)%scenes.length]);
   }
@@ -588,11 +713,12 @@
   $('following').onclick=()=>shiftScene(1);
   $('outfit-caption').onclick=()=>browse('scene',state.outfit.background);
   $('beauty').onclick=showBeauty;
+  $('closeup').onclick=()=>setCloseup(!closeup);
   $('zoom').onclick=showZoom;
   $('inspire').onclick=()=>{
     const next=E.inspiration(inspirationIndex++,state.outfit.skin);
-    next.hairColor=state.outfit.hairColor;
-    next.lipColor=state.outfit.lipColor;
+    for(const key of Object.keys(E.beautyLimits))next[key]=state.outfit[key];
+    setCloseup(false);
     if(state.mode!=='free')next.background=currentTask().background;
     changeOutfit(inSeries()?E.equip(next,plan().top,state):next);
   };
@@ -614,37 +740,34 @@
   $('choose').onclick=()=>inSeries()?showSeries():showTasks(state.mode);
   $('album').onclick=()=>showAlbum();
   $('help').onclick=showHelp;
-  $('export').onclick=exportPostcard;
+  $('export').onclick=()=>exportPostcard(closeup);
   $('close-dialog').onclick=closeModal;
   $('dialog').addEventListener('close',()=>{if(!$('dialog').open)modal=null;});
   $('dialog').addEventListener('click',event=>{if(event.target===$('dialog')){const rect=$('dialog').getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeModal();}});
   $('dialog-content').addEventListener('click',event=>{
+    if(event.target.closest('[data-format]'))return exportPostcard(!modal.avatar);
     if(event.target.closest('[data-mix-start]'))return showMix();
     if(modal?.type==='mix')return mixClick(event);
     if(event.target.closest('[data-trip]'))return showTrip();
-    if(modal?.type==='trip'){
-      if(exportPending)return;
-      const b=event.target.closest('button');
-      if(!b)return;
-      if(b.hasAttribute('data-print-trip'))return printTrip();
-      if(b.dataset.stop!=null)stop=Number(b.dataset.stop);
-      else if(b.dataset.pack){
-        const id=b.dataset.pack,slot=E.byId[id].slot;
-        if(!trip.started)trip.ids=trip.ids.filter(i=>i!==id);
-        else{
-          const worn=trip.looks[stop];
-          const chosen=trip.ids.filter(i=>i!==id && worn[E.byId[i].slot]===i &&
-            !(E.byId[i].slot==='dress' && ['top','bottom'].includes(slot)));
-          if(worn[slot]!==id || ['shoes','top','bottom'].includes(slot))chosen.push(id);
-          trip.looks[stop]=E.tripLook(trip.ids,chosen,E.tripTasks[stop],worn);
-        }
-      }else if(b.hasAttribute('data-depart')){
-        stop=0;trip=E.suitcase(state,{...trip,started:true});
-      }else if(b.hasAttribute('data-repack')){
-        if(!confirm(plus('confirm')))return;
-        trip=E.suitcase(state,{...trip,started:false});
+    if(modal?.type==='packing'){
+      const button=event.target.closest('button');
+      if(!button)return;
+      if(button.dataset.packCategory){
+        showPacking(button.dataset.packCategory);
+        $('dialog-content').querySelector('[data-pack-category][aria-pressed=true]').focus({preventScroll:true});
+      }else if(button.dataset.add){
+        const id=button.dataset.add,{ids}=book.pages[book.active];
+        if(ids.length>=8||ids.includes(id))return;
+        const history=tripHistory[book.active];
+        history.push([...ids]);if(history.length>25)history.shift();
+        ids.push(id);saveTrip();showTrip(`[data-pack="${id}"]`);
       }
-      saveTrip();return showTrip();
+      return;
+    }
+    if(modal?.type==='trip'){
+      const button=event.target.closest('button');
+      if(button&&!exportPending)editTrip(button);
+      return;
     }
     if(event.target.closest('[data-series]'))return showSeries();
     const round=event.target.closest('[data-round]');
@@ -657,6 +780,14 @@
     if(event.target.closest('[data-bottom]')){closeModal();return browse('bottom');}
     const piece=event.target.closest('[data-suggest]')?.dataset.suggest;
     if(piece){closeModal();wear(piece);browse(E.byId[piece].category,piece);return;}
+    const hair=event.target.closest('[data-hair]');
+    if(hair){
+      const {haircuts,index}=modal,offset=Number(hair.dataset.hair);
+      wear(haircuts[(index+offset+haircuts.length)%haircuts.length].id);
+      showBeauty();
+      $('dialog-content').querySelector(`[data-hair="${offset}"]`).focus({preventScroll:true});
+      return;
+    }
     const swatch=event.target.closest('[data-palette]');
     if(swatch){
       const {palette,shade}=swatch.dataset;
@@ -702,12 +833,13 @@
       case 'help':showHelp();break;
       case 'album':showAlbum(modal.replacing);break;
       case 'mix':showMix(modal);break;
+      case 'packing':showPacking(packCategory);break;
       case 'trip':case 'tripPrint':showTrip();break;
       case 'tasks':showTasks(modal.mode);break;
       case 'series':showSeries();break;
       case 'locked':showLocked(modal.id);break;
       case 'result':showResult(modal.result,modal.task,modal.tips);break;
-      case 'export':closeModal();exportPostcard();break;
+      case 'export':exportPostcard(modal.avatar);break;
     }
   });
   renderCategories();renderItems();render();

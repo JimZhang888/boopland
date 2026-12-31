@@ -651,13 +651,13 @@ test('噗通380 · 四维评分、同分次序、页码和大厅版本一致', (
     assert.ok(row[3].includes('](' + '.' + g.path + ')'), g.title);
     if (!g.searchAliases?.includes('噗通380')) continue;
     assert(!g.lobbyRank && !g.lobbyPlacement);
-    const [score, base, minus, plus, a, b, c, d] = row.slice(4, 12).map(Number);
-    assert.deepEqual([minus, plus], [0, 0]);
+    const [score, base, minus, plus, recommendation, a, b, c, d] = row.slice(4, 13).map(Number);
+    assert.deepEqual([minus, plus, recommendation], [0, 0, 0]);
     assert([a, b, c, d].every((v) => Number.isInteger(v * 2) && v > 0 && v <= 10));
     assert.equal(base, Math.round(a * 35 + b * 25 + c * 25 + d * 15) / 10);
     assert.equal(score, base);
     assert.equal(score, g.compositeScore);
-    assert(row[12].length > 8);
+    assert(row[13].length > 8);
   }
   const version = read('games.html').match(/gamelist\.js\?v=([\w-]+)/)[1];
   assert(read('index.html').includes('gamelist.js?v=' + version));

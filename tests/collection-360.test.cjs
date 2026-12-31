@@ -84,12 +84,12 @@ test('慢慢做 · 四维分数、名次和页码来自当前榜单，无额外�
   assert.equal(Number(row[1]),n+1);
   assert.equal(Number(row[2]),Math.ceil((n+1)/12));
   assert(row[3].includes(g.path.slice(1)),g.title+' position '+(n+1));
-  const [score,base,penalty,bonus,a,b,c,d]=row.slice(4,12).map(Number);
-  assert.deepEqual([penalty,bonus],[0,0]);
+  const [score,base,penalty,bonus,recommendation,a,b,c,d]=row.slice(4,13).map(Number);
+  assert.deepEqual([penalty,bonus,recommendation],[0,0,0]);
   for(const point of [a,b,c,d])assert(Number.isInteger(2*point)&&point>0&&point<=10);
   assert.equal(base,Math.round(a*35+b*25+c*25+d*15)/10);
   assert.equal(score,base);
   assert.equal(score,g.compositeScore);
-  assert(row[12].length>8);
+  assert(row[13].length>8);
  }
 });

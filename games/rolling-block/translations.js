@@ -712,6 +712,15 @@
     names.split('|').forEach((name,i)=>dict['chapter'+(6+i)]=String(7+i).padStart(2,'0')+' · '+name);
     tips.split('|').forEach((tip,i)=>dict['tip'+(6+i)]=tip);
   }
+  const views = {
+    'zh-CN':['立体视角','俯视'], en:['3D view','Top view'], ja:['立体表示','真上'], ko:['3D 보기','위에서'],
+    fr:['Vue 3D','Dessus'], de:['3D-Ansicht','Von oben'], es:['Vista 3D','Desde arriba'],
+    'pt-BR':['Vista 3D','Do alto'], vi:['Góc nhìn 3D','Từ trên'], tr:['3B görünüm','Üstten'],
+    id:['Tampilan 3D','Dari atas'], 'zh-TW':['立體視角','俯視'], ru:['Вид в 3D','Сверху'], it:['Vista 3D','Dall’alto']
+  };
+  for (const [lang, pair] of Object.entries(views)) {
+    [messages[lang].view3d, messages[lang].viewTop] = pair;
+  }
   if (globalThis.BooplandFeed) {
     const ruleControls = {
       "zh-CN": "点相邻格或滑动桥面，每次翻滚一步。方向键或 WASD 也能翻滚。Z 或 Backspace 撤销，R 重开，H 提示，Esc 关闭弹层。",

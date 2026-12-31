@@ -191,7 +191,7 @@
 | [滚珠木迷宫](../games/marble-maze/index.html?lang=zh-CN&random=1) | `marble-maze` | 30 | 1–15 |
 | [弹珠派对](../games/marble-rush/index.html?lang=zh-CN&random=1) | `marble-rush` | 12 | 1–6 |
 | [弹珠变身赛](../games/marble-shift/index.html?lang=zh-CN&random=1) | `marble-shift` | 12 | 1–6 |
-| [弹珠机关工坊](../games/marble-works/index.html?lang=zh-CN&random=1) | `marble-works` | 20 | 1–10 |
+| [弹珠机关工坊](../games/marble-works/index.html?lang=zh-CN&random=1) | `marble-works` | 40 | 1–20 |
 | [借一笔打魔王](../games/matchstick-quest/index.html?lang=zh-CN&random=1) | `matchstick-quest` | 72 | 1–36 |
 | [豆豆迷宫](../games/maze-muncher/index.html?lang=zh-CN&random=1) | `maze-muncher` | 12 | 1–6 |
 | [牧羊犬出动](../games/meadow-herder/index.html?lang=zh-CN&random=1) | `meadow-herder` | 12 | 1–6 |

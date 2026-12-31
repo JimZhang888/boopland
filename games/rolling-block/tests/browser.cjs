@@ -7,7 +7,7 @@ const out=process.env.ROLLING_BLOCK_QA||path.resolve(repo,'../.qa/upgrade88/roll
 const executable=process.env.ROLLING_BLOCK_BROWSER || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 if(!fs.existsSync(executable))throw Error('Set ROLLING_BLOCK_BROWSER to a Chromium executable.');
 const profile=fs.mkdtempSync(path.join(out,'.chrome-'));
-const child=spawn(executable,['--headless=new','--disable-gpu','--disable-extensions','--disable-crash-reporter','--no-first-run','--no-default-browser-check','--remote-debugging-pipe','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:['ignore','ignore','ignore','pipe','pipe']});
+const child=spawn(executable,['--headless=new','--enable-unsafe-swiftshader','--disable-extensions','--disable-crash-reporter','--no-first-run','--no-default-browser-check','--remote-debugging-pipe','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:['ignore','ignore','ignore','pipe','pipe']});
 let sequence=0,session='',stream='';const pending=new Map(),events=[],allErrors=[];
 child.stdio[4].on('data',chunk=>{
   stream+=chunk.toString();let at;
@@ -35,9 +35,14 @@ async function clickPoint(p,touch=false){
   await delay(10);
 }
 async function firstLevelGrid(){
-  const b=await evaluate('document.getElementById("board").getBoundingClientRect().toJSON()');
-  const s=Math.min((b.width-10)/(7+.15*6+.27),(b.height-12)/(.81*6+1.55),118);
-  return (x,y)=>({x:b.x+b.width/2+(x-3-.15*(y-2.5))*s,y:b.y+b.height/2+((y-2.5)*.81+.41)*s});
+  const cells=await evaluate(()=>{
+    const b=document.getElementById('board').getBoundingClientRect();
+    return RollingBlockLevels[0].rows.map((row,y)=>Array.from(row,(_,x)=>{
+      const [u,v]=testScene.project(x+.5,y+.5);
+      return {x:b.x+u,y:b.y+v};
+    }));
+  });
+  return (x,y)=>cells[y][x];
 }
 async function key(key){const virtual={ArrowUp:38,ArrowDown:40,ArrowLeft:37,ArrowRight:39,Escape:27,Backspace:8}[key]||key.toUpperCase().charCodeAt(0);const params={key,code:key.length===1?'Key'+key.toUpperCase():key,windowsVirtualKeyCode:virtual,nativeVirtualKeyCode:virtual};await call('Input.dispatchKeyEvent',{type:'keyDown',...params});await call('Input.dispatchKeyEvent',{type:'keyUp',...params});}
 async function closeHelp(){if(await evaluate('document.getElementById("modal").open'))await click('#close');}
@@ -60,8 +65,17 @@ let server;
   const version=await call('Browser.getVersion',{},true);report.browser=version.product;
   const {targetId}=(await call('Target.getTargets',{},true)).targetInfos.find(t=>t.type==='page');({sessionId:session}=await call('Target.attachToTarget',{targetId,flatten:true},true));
   await call('Page.enable');await call('Runtime.enable');await call('Network.enable');
+  // Read projected cell centres only in this isolated test. Every action still
+  // goes through real pointer, touch or keyboard events.
+  await call('Page.addScriptToEvaluateOnNewDocument',{source:`
+    Object.defineProperty(window,'StoneScene',{set(factory){
+      Object.defineProperty(window,'StoneScene',{value:(...args)=>window.testScene=factory(...args)});
+    },configurable:true});
+  `});
   const url=pathToFileURL(path.join(root,'index.html')).href+'?lang=zh-CN';
   await size(1280,720);await navigate(url);await closeHelp();
+  assert.equal(await evaluate('document.getElementById("board").dataset.renderer'),'webgl');
+  await capture('first-level');
   assert.equal(await evaluate('document.title'),'翻滚石块');report.operationChecks.push('file:// startup and translated title');
   const first=require('../levels.js')[0];const keyMap={up:'ArrowUp',right:'ArrowRight',down:'ArrowDown',left:'ArrowLeft'};
   await key(keyMap[first.solution[0]]);assert.equal(await evaluate('document.getElementById("moves").textContent'),'1');
@@ -81,6 +95,17 @@ let server;
   await call('Input.dispatchMouseEvent',{type:'mouseReleased',...cell(2,4),button:'left',clickCount:1});
   assert.equal(await evaluate('document.getElementById("moves").textContent'),'1','mouse drag rolls once');
   await click('#undo');
+  // In 3D, a long straight stroke along the row can cross 30 screen pixels
+  // vertically. Only an actual turn should activate the two-step preview.
+  for(const turn of [false,true]){
+    await call('Input.dispatchMouseEvent',{type:'mousePressed',...cell(1,4),button:'left',clickCount:1});
+    for(const x of [2,3,4,5])await call('Input.dispatchMouseEvent',{type:'mouseMoved',...cell(x,4),buttons:1});
+    if(turn)await call('Input.dispatchMouseEvent',{type:'mouseMoved',...cell(5,5),buttons:1});
+    await call('Input.dispatchMouseEvent',{type:'mouseReleased',...cell(5,turn?5:4),button:'left',clickCount:1});
+    assert.equal(await evaluate('document.getElementById("moves").textContent'),turn?'2':'1');
+    await click('#restart');
+  }
+  report.operationChecks.push('straight swipes along a tilted row and L gestures commit one and two steps respectively');
   const landings=[[3,4],[2,5],[1,5],[1,3],[1,2],[2,2],[4,2]];
   for(const [i,coords] of landings.entries()){
     await clickPoint(cell(...coords));
@@ -92,7 +117,7 @@ let server;
   for(const d of first.solution)await key(keyMap[d]);assert.equal(await evaluate('document.getElementById("result").hidden'),false);
   assert.equal(await evaluate('document.getElementById("completed").textContent'),'1 / 48');report.operationChecks.push('first-level win, stars and next-level control');
   const viewports=[[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]];
-  const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+  const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','id','tr','ru','it','zh-TW'];
   for(const lang of languages){await evaluate(l=>BooplandI18n.setLanguage(l,false),lang);for(const [w,h]of viewports){await size(w,h);await checkLayout(lang,w,h,'win');}}
   await size(390,844);await evaluate('BooplandI18n.setLanguage("zh-CN",false)');await capture('portrait-win');
   await click('#next');assert.ok((await evaluate('document.getElementById("levels").textContent')).includes('2 / 48'));
@@ -104,6 +129,13 @@ let server;
   const mobileCell=await firstLevelGrid();
   await clickPoint(mobileCell(2,4),true);
   assert.equal(await evaluate('document.getElementById("moves").textContent'),'1','tap a landing tile after resize');
+  await click('#overhead',true);await delay(450);
+  assert.equal(await evaluate('document.querySelector("#overhead").ariaPressed'),'true');
+  const topCell=await firstLevelGrid();
+  for(const [x,y] of landings.slice(1))await clickPoint(topCell(x,y),true);
+  assert.equal(await evaluate('document.getElementById("result").hidden'),false,'change view and finish by touch');
+  await click('#perspective',true);await delay(450);
+  report.operationChecks.push('overhead projection preserves the run, all six remaining taps win');
   await click('#restart');await clickPoint(mobileCell(2,4));assert.equal(await evaluate('document.getElementById("moves").textContent'),'1');
   await click('#restart');
   const center=await evaluate(()=>{const r=document.getElementById('board').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};});
@@ -122,7 +154,27 @@ let server;
   assert.equal(await evaluate('document.getElementById("completed").textContent'),'48 / 48');report.operationChecks.push('all 48 levels won via keyboard, including final notebook completion');
   for(const lang of languages){await evaluate(l=>BooplandI18n.setLanguage(l,false),lang);for(const [w,h]of viewports){await size(w,h);await checkLayout(lang,w,h,'all-complete');}}
   await evaluate('BooplandI18n.setLanguage("zh-CN",false)');await size(1280,720);
-  await delay(250);await capture('all-complete');
+  await delay(500);await capture('all-complete');
+  await selectLevel(1);await key('ArrowRight');await key('ArrowDown');
+  await click('#daily');await click('#daily');
+  assert.equal(await evaluate('document.getElementById("moves").textContent'),'2');
+  await click('#replay');await click('#play');await click('#forward');await click('#stop');
+  assert.equal(await evaluate('document.getElementById("moves").textContent'),'2');
+  const saved=await evaluate('localStorage.getItem("boopland-rolling-block-v1")');
+  await navigate(url+'&random=1');await key('ArrowLeft');await navigate(url+'&random=1');
+  await navigate(url);
+  assert.equal(await evaluate('localStorage.getItem("boopland-rolling-block-v1")'),saved);
+  assert.equal(await evaluate('document.getElementById("moves").textContent'),'2');
+  report.operationChecks.push('daily puzzle, replay and random entries preserve the normal save');
+  const noGL=await call('Page.addScriptToEvaluateOnNewDocument',{source:`
+    const original=HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext=function(type,...args){
+      return type.startsWith('webgl')?null:original.call(this,type,...args);
+    };`});
+  await navigate(url);await call('Page.removeScriptToEvaluateOnNewDocument',{identifier:noGL.identifier});
+  assert.equal(await evaluate('document.getElementById("board").dataset.renderer'),'paper');
+  await key('z');assert.equal(await evaluate('document.getElementById("moves").textContent'),'1');
+  report.operationChecks.push('Canvas fallback plays the same save without WebGL');
   const corruptScript=await call('Page.addScriptToEvaluateOnNewDocument',{source:'localStorage.setItem("boopland-rolling-block-v1","broken-json")'});
   await navigate(url);await call('Page.removeScriptToEvaluateOnNewDocument',{identifier:corruptScript.identifier});await closeHelp();assert.equal(await evaluate('document.getElementById("moves").textContent'),'0');await key(keyMap[first.solution[0]]);assert.equal(await evaluate('document.getElementById("moves").textContent'),'1');report.operationChecks.push('corrupt storage recovers to a playable game');
   await call('Page.addScriptToEvaluateOnNewDocument',{source:'Object.defineProperty(window,"localStorage",{get(){throw new DOMException("Blocked","SecurityError")}})'});

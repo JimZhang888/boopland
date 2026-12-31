@@ -16,7 +16,14 @@ test('all fourteen dictionaries cover the UI, engine feedback and matching place
     for (const key of keys) { assert.ok(dict[key].trim(), lang + '.' + key); assert.deepEqual(placeholders(dict[key]), placeholders(translations.en[key]), lang + '.' + key); }
   }
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'), script = fs.readFileSync(path.join(__dirname, 'game.js'), 'utf8'), engine = fs.readFileSync(path.join(__dirname, 'engine.js'), 'utf8');
-  const references = [...[...html.matchAll(/data-i18n(?:-label)?="coffee\.([^"]+)"/g)].map(m => m[1]), ...[...script.matchAll(/\bt\('([a-zA-Z_]+)'/g)].map(m => m[1]), ...[...engine.matchAll(/result\('([a-zA-Z]+)'/g)].map(m => 'msg_' + m[1]).filter(k => k !== 'msg_inactive' && k !== 'msg_arrived'), ...Object.keys(E.ITEMS), ...Object.keys(E.UPGRADES).flatMap(k => [k, k + 'Description'])];
+  const latte = fs.readFileSync(path.join(__dirname, 'latte.js'), 'utf8');
+  const references = [
+    ...[...html.matchAll(/data-i18n(?:-label)?="coffee\.([^"]+)"/g)].map(m => m[1]),
+    ...[...(script + latte).matchAll(/\bt\('([a-zA-Z_]+)'/g)].map(m => m[1]),
+    ...[...engine.matchAll(/result\('([a-zA-Z]+)'/g)].map(m => 'msg_' + m[1]).filter(k => k !== 'msg_inactive' && k !== 'msg_arrived'),
+    ...Object.keys(E.ITEMS), ...Object.keys(E.UPGRADES).flatMap(k => [k, k + 'Description']),
+    'heart', 'spiral', 'tulip', 'kitten', 'swan', 'rosetta', 'pourTime', 'practiceHint', 'applyFoam', 'msg_extra', 'msg_missing'
+  ];
   for (const key of references.filter(key => !key.endsWith('_'))) assert.ok(translations.en[key], key);
   for (const route of E.ROUTES) {
     for (const prefix of ['route_', 'goal_', 'perk_']) assert.ok(translations.en[prefix + route], prefix + route);
@@ -25,6 +32,7 @@ test('all fourteen dictionaries cover the UI, engine feedback and matching place
 });
 test('all page resources are relative, exist, and language and analytics follow project conventions', () => {
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  assert.equal(Number(html.match(/data-scripts="(\d+)"/)[1]), (html.match(/<script src=/g) || []).length - 1);
   for (const [, resource] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     assert.ok(!/^https?:|^\//.test(resource));
     assert.ok(fs.existsSync(path.resolve(__dirname, resource.split(/[?#]/, 1)[0])), resource);

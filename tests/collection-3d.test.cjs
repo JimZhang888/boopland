@@ -56,14 +56,14 @@ test('3D collection • lobby scores agree with the four published ratings', () 
   for (const g of window.GAME_LIST.filter(game=>game.searchAliases?.includes('噗通3D'))) {
     const matches = rows.filter(row=>row.includes('(.'+g.path+')'));
     assert.equal(matches.length,1,g.title);
-    const [,rank,page,,score,base,penalty,bonus,...fields] = matches[0].split('|').map(s=>s.trim());
+    const [,rank,page,,score,base,penalty,bonus,recommendation,...fields] = matches[0].split('|').map(s=>s.trim());
     assert.equal(Number(page),Math.ceil(Number(rank)/12),g.title);
     const dims = fields.slice(0,4).map(Number);
     assert.equal(dims.length,4);
     assert(dims.every(n=>n>=0 && n<=10 && Number.isInteger(n*2)),g.title);
     const weighted = dims.reduce((sum,n,i)=>sum+n*[3.5,2.5,2.5,1.5][i],0);
     assert.equal(base,weighted.toFixed(1),g.title);
-    assert.equal(Number(score),Math.max(0,Number(base)-Number(penalty)+Number(bonus)),g.title);
+    assert.equal(Number(score),Math.max(0,Number(base)-Number(penalty)+Number(bonus)+Number(recommendation)),g.title);
     assert.equal(g.compositeScore,Number(score),g.title);
   }
 });

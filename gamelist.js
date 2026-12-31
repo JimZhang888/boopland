@@ -7,8 +7,8 @@
 // compositeScore：综合评分（数字）；未指定固定排位的游戏按分数降序，同分保持清单顺序。
 // lobbyRank：用户指定的正整数展示位置；先按分数排普通条目，再插入固定位置。当前无固定位置，全厅按榜单分降序。
 // lobbyPlacement: "last"：按用户要求放在全部普通条目之后（包括未评分游戏），不改变历史评分。
-// 当前排序口径：v1 历史基础分 + 已有偏好扣分 + 30 款低文字、易上手游戏偏好加 3 分；九维 v2.2 仍待完成。
-// 基础分、扣分、加分与当前榜单分见 docs/game-ratings.md；compositeScore 已含全部调整，勿重复加减。
+// 当前榜单分 = v1 基础分 − 偏好扣分 + 偏好加分 + 推荐分。九维 v2.2 仍待完成。
+// recommendationScore 为单独指定的推荐分，默认 0，与 GAME_PICKS 无关。compositeScore 已含全部调整，明细见 docs/game-ratings.md。
 // locales 按全局语言提供 title、description；缺少翻译时回退到基础字段。
 
 // 推荐页（第 0 页）：按展示顺序填写 12 个游戏目录名。原游戏仍参加完整大厅的排序和分页。
@@ -331,7 +331,8 @@ window.GAME_LIST = [
     title: "街角咖啡店",
     description: "接一张小票，亲手做一杯咖啡。照看排队的客人，打烊算账，让街角小店慢慢长大。",
     path: "./games/corner-coffee/index.html",
-    compositeScore: 93,
+    recommendationScore: 1,
+    compositeScore: 96.0,
     category: "休闲",
     genres: ["模拟经营", "美食制作"],
     color: "#feefdb",
@@ -460,7 +461,8 @@ window.GAME_LIST = [
     title: "纸间衣橱",
     description: "给手绘纸娃娃搭一身日常：自由穿搭、场景挑战与小店委托，把喜欢的造型存成明信片。",
     path: "./games/paper-wardrobe/index.html",
-    compositeScore: 93.8,
+    recommendationScore: 1,
+    compositeScore: 96.0,
     category: "休闲",
     genres: ["穿衣搭配"],
     searchAliases: ["换装", "穿搭"],
@@ -512,7 +514,8 @@ window.GAME_LIST = [
     searchAliases: ["纸上防线 · MaxTD", "Paperline TD · MaxTD", "紙の防衛線 · MaxTD", "종이 방어선 · MaxTD"],
     description: "部署小队、搭起迷宫，在手绘沙盘上守住一波又一波。",
     path: "./games/maxtd/index.html",
-    compositeScore: 94.3,
+    recommendationScore: 1,
+    compositeScore: 95.3,
     category: "策略",
     genres: ["塔防"],
     color: "#fdf1dc",
@@ -3440,7 +3443,7 @@ window.GAME_LIST = [
     compositeScore: 93.8,
     "cover": "./games/rolling-block/cover-art-v2.webp",
     "category": "解谜",
-    "genres": ["推箱滑块"],
+    "genres": ["3D休闲", "推箱滑块"],
     "color": "#fcecd3",
     "locales": {
       "en": {
@@ -10620,7 +10623,8 @@ window.GAME_LIST = [
     title: "弹珠机关工坊",
     description: "拼木轨，架弹簧，让弹珠敲响铜铃，赶在闸门落下前滚进小碗。",
     path: "./games/marble-works/index.html",
-    compositeScore: 95.0,
+    recommendationScore: 1,
+    compositeScore: 96.8,
     category: "解谜",
     genres: ["3D休闲", "物理机关", "瞄准弹射"],
     color: "#fcf1df",

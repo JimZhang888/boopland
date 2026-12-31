@@ -126,7 +126,13 @@
   "calculation": "base = sum(score_i * weight_i / 10) / 96 * 100; rankingScore = roundHalfUp(max(0, base - penalty), 1); preserve raw precision until final rounding",
   "eligibility": "All nine dimensions and strict coverage completed; no unresolved P0/P1; D1,D2,D5,D9 >= 6",
   "ties": "Preserve registry order for equal displayed ranking scores",
-  "lobbyRuleVersion": "v1+traditional-2+instant-play+3",
+  "lobbyRuleVersion": "v1+traditional-2+instant-play+3+recommendation",
+  "lobbyRecommendationScores": {
+    "corner-coffee": 1,
+    "paper-wardrobe": 1,
+    "maxtd": 1,
+    "marble-works": 1
+  },
   "lobbyPreferenceBonuses": [
     {
       "id": "low-text-instant-play",
@@ -324,7 +330,7 @@
       ]
     }
   ],
-  "lobbyCalculation": "rankingScore = roundHalfUp(max(0, recordedV1BaseScore - preferenceDeduction + preferenceBonus), 1); use explicit whitelists once; leave unrated games unrated; compositeScore already stores the result",
+  "lobbyCalculation": "rankingScore = roundHalfUp(max(0, recordedV1BaseScore - preferenceDeduction + preferenceBonus + recommendationScore), 1); use each adjustment once; recommendationScore defaults to 0 and is independent of GAME_PICKS; leave unrated games unrated; compositeScore already stores the result",
   "lobbyFixedOrder": {
     "date": "2026-12-26",
     "reason": "全厅按榜单分从高到低排列，同分保留登记顺序。原 26 个固定位置见 game-rating-reports/lobby-fixed-order-before-396.json。",

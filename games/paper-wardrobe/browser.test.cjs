@@ -1,5 +1,5 @@
 // Optional development check. Provide Playwright via NODE_PATH and a local Chrome.
-const {chromium}=require('playwright');
+const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright');
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const fs=require('node:fs');
@@ -139,6 +139,22 @@ async function check(browser){
       const el=worn(id),box=el.getBBox();
       return new DOMPoint(box.x+u*box.width,box.y+v*box.height).matrixTransform(el.getCTM());
     };
+    // Check the composed full-body view, including both sides of the waist seam.
+    const anchor=(id,x,y,px,py)=>{
+      const matrix=sample.querySelector('[data-worn="'+id+'"]').getCTM();
+      const pt=new DOMPoint(x,y).matrixTransform(matrix);
+      if(Math.hypot(pt.x-px,pt.y-py)>.1)failures.push([id,'fit',pt.x,pt.y]);
+    };
+    dress({top:'cherryTee',bottom:'slimJeans',shoes:'rainBoots'});
+    anchor('honeyBob',260,137,260,130.54);
+    anchor('honeyBob',210,137,218.15,130.54);
+    anchor('cherryTee',210,149,213.5,144.49);
+    anchor('cherryTee',260,256,260,244);
+    anchor('slimJeans',260,256,260,244);
+    anchor('slimJeans',300,320,302.8,310.22);
+    anchor('rainBoots',260,602,260,602);
+    dress({top:null,bottom:null,dress:'blueDress'});
+    anchor('blueDress',260,149,260,144.49);
     // Sample a strip under each knot or clasp so it cannot hang off the hair.
     for(const {id} of PaperWardrobe.items.filter(i=>i.slot==='hair')){
       for(const [hat,u,v] of [['roseBow',.5,.27],['leafClip',.4,.5],['starClip',.32,.33]]){
@@ -151,9 +167,9 @@ async function check(browser){
         if(strip.some((a,i)=>i%4===3&&a<180))failures.push([id,hat,'off hair']);
       }
     }
-    // Known wrist centres on the 520 × 640 mannequin. Straps must cross the arm.
-    for(const [id,x,y] of [['moonTee',176,317],['mintCrop',180,315],['oatKnit',197,330],
-      ['trackZip',178,321],['woolCoat',184,333],['lilacCoat',181,340]]){
+    // Full-length wrist centres after fitting the shoulders and raising the waist.
+    for(const [id,x,y] of [['moonTee',182,301],['mintCrop',186,299],['oatKnit',201,313],
+      ['trackZip',184,304],['woolCoat',189,316],['lilacCoat',187,322]]){
       for(const [watch,bracelet] of [['petalWatch','goldCuff'],['sportWatch','jadeBangle'],
         ['goldWatch','pearlBangle'],['leatherWatch','silkBand']]){
         dress({[PaperWardrobe.byId[id].slot]:id,watch,bracelet});
@@ -504,6 +520,119 @@ async function checkSeries(p,home,click,read){
 (async()=>{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   let browser;
-  try{browser=await chromium.launch({channel:'chrome'});await check(browser);}
+  try{
+    browser=await chromium.launch({channel:'chrome'});
+    await studioAndTrips(browser);
+    if(!process.argv.includes('--studio'))await check(browser);
+  }
   finally{await browser?.close();server.close();}
 })().catch(e=>{console.error(e,errors);process.exitCode=1;});
+
+async function studioAndTrips(browser){
+  const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,locale:'zh-CN',reducedMotion:'reduce'});
+  const faults=[];
+  p.on('pageerror',err=>faults.push(err.message));
+  p.on('response',res=>{if(res.status()>=400)faults.push(res.url());});
+  p.setDefaultTimeout(5000);
+  const tap=selector=>p.locator(selector).tap();
+  const read=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('boopland-paper-wardrobe-v1')));
+  const trips=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('boopland-paper-wardrobe-v1-trip')));
+  const screen=async(width,height)=>p.setViewportSize({width,height});
+  const openTrips=async()=>{await tap('[data-mode=challenge]');await tap('[data-trip]');};
+  const route=i=>p.selectOption('#itinerary',String(i));
+  const step=i=>tap(`[data-stop="${i}"]`);
+  const piece=id=>tap(`[data-pack="${id}"]`);
+  const waitArt=()=>p.waitForFunction(()=>!document.querySelector('image[data-layer],image[data-sprite],#stage[aria-busy]'));
+  async function checkDialog(){
+    for(const [width,height] of [[320,568],[568,320],[390,844],[1280,720]]){
+      await screen(width,height);
+      const problems=await p.evaluate(languages=>{
+        const failures=[];
+        for(const lang of languages){
+          BooplandI18n.setLanguage(lang);
+          const dialog=document.getElementById('dialog'),area=document.getElementById('dialog-content');
+          if(!dialog.open||area.scrollWidth>area.clientWidth+1||area.clientHeight<140||
+             /undefined|wardrobe\.|paper-wardrobePlus\.|\{\w+\}/.test(area.innerText))failures.push(lang);
+          for(const button of dialog.querySelectorAll('button')){
+            if(button.scrollWidth>button.clientWidth+2)failures.push(lang+' '+button.outerHTML.slice(0,90));
+          }
+        }
+        BooplandI18n.setLanguage('zh-CN');
+        return failures;
+      },langs);
+      assert.deepEqual(problems,[],width+'×'+height+' '+problems.join(' '));
+    }
+  }
+  await p.goto('http://127.0.0.1:'+server.address().port+'/preview/'+pagePath+'?lang=zh-CN');
+  await tap('[data-category=hair]');await tap('[data-item=chestnutWaves]');
+  await waitArt();
+  assert.equal(await p.getAttribute('#closeup','aria-pressed'),'true');
+  await tap('#beauty');
+  await tap('[data-hair="1"]');await tap('[data-hair="-1"]');
+  for(const [key,value] of Object.entries({earring:2,eyeColor:3,lipColor:2,expression:2})){
+    await tap(`[data-palette="${key}"][data-shade="${value}"]`);
+    assert.equal((await read()).outfit[key],value);
+  }
+  await waitArt();await capture(p,'mirror-phone');
+  await checkDialog();await waitArt();await capture(p,'mirror-desktop');
+  await tap('#close-dialog');await capture(p,'studio-closeup');
+  await tap('#export');await p.waitForSelector('.export-link');
+  const [portrait]=await Promise.all([p.waitForEvent('download'),tap('.export-link')]);
+  const square=fs.readFileSync(await portrait.path());
+  assert.equal(square.readUInt32BE(16),1024);assert.equal(square.readUInt32BE(20),1024);
+  if(process.env.WARDROBE_SHOTS)await portrait.saveAs(path.join(process.env.WARDROBE_SHOTS,'portrait.png'));
+  await tap('[data-format]');
+  await p.waitForFunction(()=>document.querySelector('.export-preview')?.naturalHeight===1440);
+  await tap('#close-dialog');
+  await tap('#undo');assert.equal((await read()).outfit.expression,0);
+  await tap('#redo');await tap('#submit');const look=(await read()).outfit;
+  await tap('#reset');await tap('#album');await tap('[data-restore]');await p.reload();await waitArt();
+  assert.deepEqual((await read()).outfit,look);
+  await tap('#inspire');assert.equal((await read()).outfit.earring,2);
+  await tap('#undo');await tap('#closeup');await tap('[data-category=bottom]');
+  assert.equal(await p.getAttribute('#closeup','aria-pressed'),'false');
+  await screen(390,844);
+  await openTrips();await tap('[data-depart]');
+  await piece('sandCoat');await step(1);await piece('ankleBoots');await piece('sandCoat');
+  await step(2);await piece('ankleBoots');await piece('woolCoat');
+  assert.equal((await trips()).pages[0].best,300);
+  await tap('.trip-goal summary');await waitArt();await capture(p,'award');
+  await piece('teaDress');assert.equal(await p.locator('.trip-goal.gold').count(),0);
+  await tap('[data-trip-undo]');assert.equal(await p.locator('.trip-goal.gold').count(),1);
+  await checkDialog();await waitArt();await capture(p,'award-desktop');
+  await route(1);await tap('[data-depart]');
+  await piece('pinafore');await piece('maryJanes');await piece('creamSocks');
+  await step(1);await piece('pinafore');
+  await step(2);await piece('pinafore');await piece('creamSocks');await piece('woolCoat');
+  await route(2);await piece('checkSkirt');await tap('[data-fill]');
+  await checkDialog();await tap('[data-pack-category=coat]');await waitArt();await capture(p,'packing');
+  await tap('[data-add=woolCoat]');await tap('[data-depart]');
+  await piece('woolCoat');await step(2);await piece('violetGown');await piece('woolCoat');
+  await route(3);await tap('[data-depart]');
+  await piece('canvasShoes');await piece('cocoaTrousers');await step(1);await piece('denimCulottes');
+  await piece('canvasShoes');await step(2);await piece('cocoaTrousers');
+  await screen(568,320);await waitArt();await capture(p,'trip-landscape');
+  const pages=(await trips()).pages;
+  assert.deepEqual(pages.map(page=>page.best),[300,300,300,300]);
+  await p.reload();await openTrips();
+  assert.deepEqual((await trips()).pages,pages);
+  assert.equal(await p.inputValue('#itinerary'),'3');
+  assert.equal(await p.getAttribute('[data-stop="2"]','aria-pressed'),'true');
+  assert.equal(await p.locator('#itinerary option').evaluateAll(list=>list.filter(el=>el.textContent.includes('★')).length),4);
+  await screen(1280,800);await route(0);await piece('teaDress');
+  await tap('[data-best-trip]');await p.waitForSelector('.trip-print');
+  assert.match(await p.textContent('#dialog-title'),/300\/300/);
+  await capture(p,'best-trip');
+  const [download]=await Promise.all([p.waitForEvent('download'),tap('.export-link')]);
+  const png=fs.readFileSync(await download.path());
+  assert.equal(png.readUInt32BE(16),2340);assert.equal(png.readUInt32BE(20),1080);
+  if(process.env.WARDROBE_SHOTS)await download.saveAs(path.join(process.env.WARDROBE_SHOTS,'trip.png'));
+  await tap('[data-trip]');await tap('[data-print-trip]');await p.waitForSelector('.trip-print');
+  assert.doesNotMatch(await p.textContent('#dialog-title'),/300\/300/);
+  await tap('[data-trip]');p.once('dialog',d=>d.accept());await tap('[data-repack]');
+  const reset=(await trips()).pages[0];
+  assert.equal(reset.started,false);assert.deepEqual(reset.record,pages[0].record);
+  assert.deepEqual((await read()).outfit,look);
+  assert.deepEqual(faults,[]);await p.close();
+  console.log('PASS: beauty, album, all 4 medals via touch, repack, restore, best and current trip prints, translated dialogs.');
+}
