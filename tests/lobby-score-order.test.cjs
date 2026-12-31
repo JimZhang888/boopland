@@ -48,7 +48,7 @@ test('大厅 · 推荐分只计一次，榜单按总分降序，同分保留登�
 });
 
 test('大厅 · 指定游戏各有 1 分推荐分', () => {
-  for (const slug of ['marble-works', 'maxtd', 'paper-wardrobe', 'corner-coffee']) {
+  for (const slug of ['marble-works', 'maxtd', 'paper-wardrobe', 'corner-coffee', 'cat-merge']) {
     const game = games.find(g => g.path === './games/' + slug + '/index.html');
     assert.equal(game.recommendationScore, 1, slug);
   }

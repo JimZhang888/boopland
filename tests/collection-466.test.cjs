@@ -17,6 +17,7 @@ const lang = ['en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh
 test('噗通466 能检索全部 30 款，入口、14 语、脚本、封面和评分与清单一致', () => {
   assert.equal(group.length, 30);
   const report = read('docs/game-rating-reports/collection-466.md');
+  const ratings = read('docs/game-ratings.md').split('## 全部评分')[1].split(/\r?\n/);
   const titles = new Set();
   for (const [i, game] of group.entries()) {
     const { title, description, locales, cover, searchAliases, compositeScore } = game;
@@ -42,13 +43,18 @@ test('噗通466 能检索全部 30 款，入口、14 语、脚本、封面和评
     }
     const row = report.split(/\r?\n/).find(line => line.startsWith('| ' + n + ' |'));
     assert(row?.includes(title));
-    const dims = row.split(' | ').slice(3, 7).map(Number);
+    // Keep the original evaluation reproducible when a game gets a new rating.
+    const initial = row.split(' | ');
+    const dims = initial.slice(3, 7).map(Number);
     assert(dims.every(v => v > 0 && v <= 10 && Number.isInteger(v * 2)));
     assert.equal(
       Math.round(dims.reduce((sum, v, i) => sum + v * [35, 25, 25, 15][i], 0)) / 10,
-      compositeScore,
+      Number(initial[7]),
       title,
     );
+    const current = ratings.find(line => line.includes('(.' + game.path + ')'));
+    assert(current, title);
+    assert.equal(Number(current.split('|')[4]), compositeScore, title);
   }
 });
 
