@@ -97,6 +97,16 @@
     accessory:['rubyHeart','jadeDrop','moonChain','daisyChain','pearlBangle','goldCuff','jadeBangle','silkBand','leatherWatch','petalWatch','sportWatch','goldWatch','crystalCrown','daisyCrown','roundSpecs','sunSpecs']
   };
   function loadCards(container){
+    for(const image of container.querySelectorAll('image[data-backdrop]')){
+      const id=image.dataset.backdrop;
+      loadBackdrop(id).then(()=>{
+        if(!image.isConnected)return;
+        image.setAttribute('href',window.WardrobeSceneArt[id]);
+        image.removeAttribute('data-backdrop');
+      }).catch(()=>{
+        if(image.isConnected)image.ownerSVGElement.replaceWith(I.t('wardrobeLayers.failed'));
+      });
+    }
     for(const image of container.querySelectorAll('image[data-sprite]')){
       const id=image.dataset.sprite;
       loadWardrobeLayer(window.WardrobeCardFiles[id]).then(()=>{
@@ -153,7 +163,13 @@
     $('criteria').innerHTML=result.rows.map(row=>`<span class="${row.points===row.max?'met':''}">${escape(t(row.key))} <b>${row.points}/${row.max}</b></span>`).join('')+
       `<strong class="${result.pass?'met':''}">${result.issue?'! ':result.pass?'✓ ':''}${result.score}/100 ${A.icon('help')}</strong>`;
   }
+  async function loadBackdrop(id){
+    if(window.WardrobeSceneArt[id])return;
+    await loadWardrobeLayer(window.WardrobeSceneFiles[id]);
+    if(!window.WardrobeSceneArt[id])throw Error('Missing backdrop '+id);
+  }
   function loadPiece(id){
+    if(window.WardrobeSceneFiles[id])return loadBackdrop(id);
     const layer=window.WardrobeWear[id];
     if(!layer||layer[2])return;
     return loadWardrobeLayer(window.WardrobeFiles[id]).then(()=>{
@@ -184,7 +200,8 @@
     };
     // Keep the last complete outfit until the current selection is ready.
     // A slow previous choice must never overwrite a later tap or undo.
-    if(!Object.values(outfit).some(id=>window.WardrobeWear[id]?.[2]===null))return apply();
+    if(window.WardrobeSceneArt[outfit.background]&&
+       !Object.values(outfit).some(id=>window.WardrobeWear[id]?.[2]===null))return apply();
     stage.setAttribute('aria-busy','true');
     const ready=loadLook(outfit).then(apply);
     window.BooplandLoader?.waitFor(ready);

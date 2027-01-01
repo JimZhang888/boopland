@@ -25,7 +25,7 @@
   function icon(n) {
     const image = node('img', 'ware');
     image.alt = '';
-    image.src = './assets/' + E.GOODS[n] + '.webp';
+    image.src = './assets/' + E.GOODS[n] + '.webp?art=3cd9ab8b1aec';
     return image;
   }
   function say(key, values = {}) { messageKey = key; messageValues = values; messageLiteral = ''; renderMessage(); }
@@ -496,7 +496,7 @@
     if (modal === 'setup') {
       $('dialog-title').textContent = t('choose');
       const plate = node('figure', 'setup-scene');
-      const cover = node('img'); cover.src = './cover-featured.webp'; cover.alt = '';
+      const cover = node('img'); cover.src = './cover-featured.webp?art=3cd9ab8b1aec'; cover.alt = '';
       plate.append(cover);
       const choices = node('div', 'setup-choices');
       body.append(plate, choices);

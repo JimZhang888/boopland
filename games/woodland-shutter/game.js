@@ -501,7 +501,7 @@
     return Promise.all(names.map(name=>{
       if(!plates.has(name)){
         const img=new Image();
-        img.src='./'+name+'.webp';
+        img.src='./'+name+'.webp?art=c209542c030f';
         plates.set(name,img.decode().catch(error=>{plates.delete(name);throw error}));
       }
       const decoded=plates.get(name);

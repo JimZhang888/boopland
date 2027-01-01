@@ -16,6 +16,12 @@ const games = registry.GAME_LIST;
 const codes = Object.keys(games[0].locales).filter(code => code !== 'zh-CN');
 const versions = {};
 const output = new Map();
+// Keep full registry paths usable as local filenames. Each cover changes
+// independently, so replacing one illustration leaves the others cached.
+const covers = games.map(({ cover }) => {
+  if (cover?.endsWith('.svg')) return hash(read(cover).replace(/\r\n/g, '\n'));
+  return cover?.endsWith('.webp') ? hash(fs.readFileSync(path.join(root, cover))) : null;
+});
 for (const code of codes) {
   const descriptions = games.map(game => {
     const words = game.locales[code];
@@ -36,6 +42,7 @@ const rows = games.map(({ locales, ...game }) => {
 });
 output.set('assets/lobby/gamelist.js', header + [
   'window.GAME_PICKS = ' + JSON.stringify(registry.GAME_PICKS) + ';',
+  'window.GAME_COVER_VERSIONS = ' + JSON.stringify(covers) + ';',
   'window.GAME_DESCRIPTION_VERSIONS = ' + JSON.stringify(versions) + ';',
   'window.GAME_DESCRIPTIONS = Object.create(null);',
   '(() => {',
@@ -52,7 +59,8 @@ for (const file of ['index.html', 'games.html']) {
   const html = read(file);
   const url = './assets/lobby/gamelist.js?v=';
   if (!html.includes(url)) throw Error('Missing lobby data URL in ' + file);
-  output.set(file, html.replace(/\.\/assets\/lobby\/gamelist\.js\?v=[\w-]+/g, url + hash(source)));
+  output.set(file, html.replace(/\.\/assets\/lobby\/gamelist\.js\?v=[\w-]+(?:&covers=[a-f0-9]+)?/g,
+    url + hash(source) + '&covers=' + hash(JSON.stringify(covers))));
 }
 const check = process.argv.includes('--check');
 for (const [file, content] of output) {

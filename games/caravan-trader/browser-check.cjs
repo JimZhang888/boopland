@@ -94,8 +94,8 @@ async function run() {
     await click('#plan-route'); assert.equal(await evaluate('document.getElementById("map").hidden'),false);
     const initialRoute=await evaluate('document.getElementById("route-line").getAttribute("d")');
     await click('[data-city="2"]');assert.notEqual(await evaluate('document.getElementById("route-line").getAttribute("d")'),initialRoute);
-    assert.equal(await evaluate('document.querySelector(".map-city.selected img").getAttribute("src")'), './assets/journal/pine.webp');
-    assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('.map-city img'), img => img.getAttribute('src'))`),
+    assert.equal(await evaluate('document.querySelector(".map-city.selected img").getAttribute("src").split("?")[0]'), './assets/journal/pine.webp');
+    assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('.map-city img'), img => img.getAttribute('src').split('?')[0])`),
       E.CITIES.map(name => './assets/journal/' + name + '.webp'));
     assert.deepEqual(await saveState(),first);await click('[data-view="market"]');
     checks.push('Specialties and separate buy/sell quotes; route shortcut and route line update without consuming a turn');
@@ -222,9 +222,9 @@ async function run() {
       assert.equal(await evaluate(`(async () => {
         const scene = document.querySelector('#town-mark img');
         await scene.decode();
-        return scene.getAttribute('src');
+        return scene.getAttribute('src').split('?')[0];
       })()`), './assets/journal/' + E.CITIES[city] + '.webp');
-      assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('.good:has(.specialty-badge) img'), img => img.getAttribute('src'))`),
+      assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('.good:has(.specialty-badge) img'), img => img.getAttribute('src').split('?')[0])`),
         E.GOODS.filter((_, g) => E.FACTORS[city][g] < .9).map(good => './assets/' + good + '.webp'));
       assert.ok((await evaluate('document.getElementById("city-name").textContent')).length>0);
       await screenshot('art-city-'+E.CITIES[city]);

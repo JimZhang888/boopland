@@ -17,7 +17,18 @@
     },
     {
       "source": "/games/:slug/(.*).webp",
+      "missing": [{ "type": "query", "key": "art" }],
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+    },
+    {
+      "source": "/games/:slug/(.*).(webp|svg|js)",
+      "has": [{ "type": "query", "key": "art", "value": "[a-f0-9]{12}" }],
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, immutable" }]
+    },
+    {
+      "source": "/games/:slug/wear/:pack.js",
+      "has": [{ "type": "query", "key": "v", "value": "[a-f0-9]{12}" }],
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, immutable" }]
     },
     {
       "source": "/assets/(welcome/paper-world-textured|lobby-afternoon-light).webp",

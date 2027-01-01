@@ -23,7 +23,9 @@
     const paper = rect(0, 0, 520, 640, sceneColors[id] || sceneColors.bookshop, 'stroke="none"');
     const plate = window.WardrobeSceneArt?.[id];
     // The postcard uses this same SVG as an image, so scenery must travel with it.
-    return plate ? paper + `<image href="${plate}" width="520" height="640" preserveAspectRatio="xMidYMid slice"/>` : paper;
+    if(!plate&&!window.WardrobeSceneFiles?.[id])return paper;
+    const source=plate?`href="${plate}"`:`data-backdrop="${id}"`;
+    return paper + `<image ${source} width="520" height="640" preserveAspectRatio="xMidYMid slice"/>`;
   }
   function sticker(id){let s='';
     if(id==='pressedFlowers')s+=group(line('M46 589q17-26 14-68m-10 56-13-21m18 9 21-12','stroke="#738558" stroke-width="2.5"')+path('M51 578q-20-1-23-14 12-1 23 14Zm6-22q2-19 16-22-2 15-16 22Z','#8da474')+flower(60,520,12)+flower(38,549,8)+flower(77,549,9)+path('M30 575l53 10-4 13-52-11Z','#e6ceafd0','stroke="none"'),'transform="rotate(-9 60 560)"');

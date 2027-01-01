@@ -13,7 +13,7 @@
     };
     atlas.onerror = () => resolve(false);
   });
-  atlas.src = new URL('assets/paper-kittens-v2.webp', document.currentScript.src).href;
+  atlas.src = new URL('assets/paper-kittens-v2.webp?art=1743c88b4c3c', document.currentScript.src).href;
 
   // Fit the printed fur to the physics disc once, retaining the small pencil
   // tufts between sample points. All drawing works for file:// images too.

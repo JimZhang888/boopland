@@ -45,8 +45,8 @@ function render(){
  I.apply();document.title=t('title');$('book').title=t('library');updateSound();
  for(const name of ['title','story','compose','result','ending','workshop'])$(name+'-view').hidden=name!==view;
  const scene=playing?n.scene:'courtyard',cast=C.onStage(n);$('stage').dataset.view=view;$('stage').dataset.mode=n.kind;$('stage').dataset.scene=scene;$('stage').dataset.actor=cast.active?.asset||'';
- const src='assets/'+scene+'.png';if($('scenery').getAttribute('src')!==src)$('scenery').src=src;
- for(const [id,person] of [['portrait',cast.active],['listener',cast.listener]]){const img=$(id);img.hidden=view!=='story'||!person;img.dataset.character=person?.id||'';if(person){const path='assets/'+person.asset+'.png';if(img.getAttribute('src')!==path)img.src=path;}}
+ const src='assets/'+scene+'.webp?art=91b2e640e35a';if($('scenery').getAttribute('src')!==src)$('scenery').src=src;
+ for(const [id,person] of [['portrait',cast.active],['listener',cast.listener]]){const img=$(id);img.hidden=view!=='story'||!person;img.dataset.character=person?.id||'';if(!img.hidden){const path='assets/'+person.asset+'.webp?art=91b2e640e35a';if(img.getAttribute('src')!==path)img.src=path;}}
  $('chapter-strip').hidden=view!=='story';$('chapter-label').textContent=t(chapter());$('reputation').textContent=t('reputation',{n:s.stats.rep});
  $('continue').hidden=!valid(store.auto);
  $('album').textContent=t('album')+' · '+Object.keys(archive).length+'/9';
@@ -197,7 +197,7 @@ function album(){
   Object.entries(E.story.finales).forEach(([id,who],i)=>{
    const s=archive[id],b=button('',()=>history(s));b.disabled=!s;b.dataset.end=id;
    if(s){
-    const img=element('img');img.src='assets/'+C.byId[who].asset+'.png';img.alt='';
+    const img=element('img');img.src='assets/'+C.byId[who].asset+'.webp?art=91b2e640e35a';img.alt='';
     const copy=element('div');copy.append(element('strong',t('end.'+id)),element('small',t('topic.'+s.path)+' · '+t('read')+' ›'));b.append(img,copy);
    }else b.append(element('span',String(i+1).padStart(2,'0')+' · '+t(['s.commons','s.quiet','s.court'][i<3?0:i<6?1:i===6?0:2])));
    grid.append(b);
@@ -228,7 +228,7 @@ function workshop(){
  const a=s?s.answer:(engine.state.proof??={});
  const task=$('task'),foot=$('work-actions');
  const person=C.byId[s?({theme:'shen',check:'xu',order:'lu'}[c?.mode]||'master'):engine.node.who];
- $('host').src='assets/'+person.asset+'.png';$('host-name').textContent=t('who.'+person.id);
+ $('host').src='assets/'+person.asset+'.webp?art=91b2e640e35a';$('host-name').textContent=t('who.'+person.id);
  task.replaceChildren();foot.replaceChildren();
  $('work-title').textContent=t(s?'salon':'paper');
  $('work-count').textContent=s?Math.min(s.index+1,s.ids.length)+' / '+s.ids.length+' · '+t('seals',{n:s.index-s.missed.length}):t('check');
@@ -329,7 +329,7 @@ function relations(){modal('relations',body=>{
  for(const group of ['companions','acquaintances']){
   const people=met.filter(p=>p.group===group);if(!people.length)continue;body.append(element('h3',t('cast.'+group),'cast-heading'));
   const list=element('div',undefined,'cast-list');
-  for(const p of people){const card=element('article',undefined,'cast-card'),art=element('div',undefined,'cast-art'),img=element('img'),copy=element('div',undefined,'cast-copy');card.dataset.character=p.id;img.src='assets/'+p.asset+'.png';img.alt='';img.loading='lazy';art.append(img);copy.append(element('h3',t('who.'+p.id)),element('p',t('role.'+p.id),'cast-role'),element('p',t(p.group==='companions'?p.id+'Bio':'bio.'+p.id)));
+  for(const p of people){const card=element('article',undefined,'cast-card'),art=element('div',undefined,'cast-art'),img=element('img'),copy=element('div',undefined,'cast-copy');card.dataset.character=p.id;img.src='assets/'+p.asset+'.webp?art=91b2e640e35a';img.alt='';img.loading='lazy';art.append(img);copy.append(element('h3',t('who.'+p.id)),element('p',t('role.'+p.id),'cast-role'),element('p',t(p.group==='companions'?p.id+'Bio':'bio.'+p.id)));
    if(p.group==='companions')copy.append(element('p',t('affinity',{n:engine.state.stats[p.id]}),'cast-affinity'));
    const last=[...engine.state.history].reverse().map(id=>E.story.byId[id]).find(n=>C.speaker(n?.who)?.id===p.id);
    if(last){const details=element('details'),summary=element('summary',t('castMemory'));details.append(summary,element('p',t(last.text)));copy.append(details);}

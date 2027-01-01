@@ -64,7 +64,23 @@
 
 # Original artwork and promotional material. Preserve runtime atlases and layers.
 /games/paper-wardrobe/fitting/
+# Original six-scene sheet. Runtime uses scene-start.js and wear/backdrop-*.js.
+/games/paper-wardrobe/scene-art.js
 /games/daqian-poet/promotion/
+# Lossless runtime copies are WebP. Keep only the matched PNG masters offline.
+/games/daqian-poet/assets/afu.png
+/games/daqian-poet/assets/banquet.png
+/games/daqian-poet/assets/courtyard.png
+/games/daqian-poet/assets/cui.png
+/games/daqian-poet/assets/empress.png
+/games/daqian-poet/assets/gui.png
+/games/daqian-poet/assets/master.png
+/games/daqian-poet/assets/palace.png
+/games/daqian-poet/assets/qinglan.png
+/games/daqian-poet/assets/teacher.png
+/games/daqian-poet/assets/wan.png
+/games/daqian-poet/assets/xu.png
+/games/daqian-poet/assets/yinxing.png
 /games/pipe-workshop/assets/workshop-watercolor.png
 /games/pipe-workshop/assets/valve-bench.webp
 /games/clockwork-town/assets/cover-paper.png

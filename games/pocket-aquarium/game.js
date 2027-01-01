@@ -13,7 +13,7 @@ try{
  }
 }catch{notice='storage';readonly=true}
 const tank=createTank(canvas,R,()=>s);
-const image=(name,cls='')=>'<img class="'+cls+'" src="assets/'+name+'.webp" alt="">';
+const image=(name,cls='')=>'<img class="'+cls+'" src="assets/'+name+'.webp?art=431e80798605" alt="">';
 const fish=f=>f>=6?'star'+(f-6):R.kinds[f].name;
 const animal=f=>(f>=6?'★ ':'')+t(R.kinds[f%6].name);
 const btn=(act,html,cls='')=>'<button data-do="'+act+'" class="'+cls+'">'+html+'</button>';
@@ -84,7 +84,9 @@ function paint(){
  $('#go').textContent=place?t('cancel'):run()?'Ⅱ  '+t('pause'):t('open')+'  ▸';
  $('#line').style.width=run()?s.time/R.duration*100+'%':'0';
 }
+let selection=0;
 function show(name,i=0,keep=false){
+ ++selection;
  const pos=keep?article.scrollTop:0;
  panel=name;selected=i;$('#note').textContent='';$('#hint').textContent='';clearTimeout(timer);
  let h='',body='',foot='',q=R.quote(s);
@@ -169,6 +171,7 @@ function show(name,i=0,keep=false){
  article.scrollTop=pos;
 }
 function hide(){
+ ++selection;
  if(end()){show('result');return}
  panel='';dialog.close();last=performance.now();wake();
  if(place)$('#hint').textContent=t('drop');
@@ -187,9 +190,21 @@ function care(k,x){
    toast((prev===s.cash?t('aidShort'):money(s.cash-prev))+' · '+t(k==='feed'?'food':'water')+' '+(k==='feed'?s.food:s.water)+'%')
  }
 }
+// Leave the previous state intact if a download fails or the player closes
+// the menu, changes their choice, or navigates away before it finishes.
 function press(raw){
  const [k,v]=raw.split(':'),i=Number(v);
  if(!ready)return;
+ const ticket=++selection;
+ function waitForArt(names){
+   const missing=names.filter(name=>!tank.has(name));
+   if(!missing.length)return false;
+   toast('…');
+   Promise.all(missing.map(tank.prepare)).then(()=>{
+     if(ticket===selection&&dialog.open)press(raw);
+   },()=>{if(ticket===selection&&dialog.open)toast(t('artRetry'))});
+   return true;
+ }
  if(drag&&!dialog.open)drag=null;
  if(k==='close'){hide();return}
  if(k==='start'){s=R.fresh();tank.reset();cancel();hide();save();return}
@@ -208,11 +223,18 @@ function press(raw){
  if(k==='priceSet'){if(change('price',i))hide();return}
  if(k==='zones'){if(change('zones'))show('temp',0,true);return}
  if(k==='tempSet'){if(change('temp',i))show('temp',0,true);return}
+ if(k==='expand'||k==='buy'){
+   // Let the model reject unavailable choices without waiting for artwork.
+   const check=R.action({...s,fish:[...s.fish],seen:[...s.seen]},k==='buy'?'buy':'build',i);
+   if(check)return toast(t(check));
+   if(waitForArt(k==='buy'?[R.kinds[i].name]:s.stage?['arch2','moon']:['arch1','hall']))return;
+ }
  if(k==='expand'){if(change('build')){hide();tank.clean();toast('✓ '+t(R.stages[s.stage])+(s.stage===2?' · '+t('moon')+' +1':''))}return}
  if(k==='place'){
    if(run())return toast(t('busy'));
    if(s.cash<R.prices[i])return toast(t('poor'));
    if(s.sites.length>=R.slots[s.stage])return toast(t('noSite'));
+   if(waitForArt([R.decor[i]]))return;
    place={type:i,x:.5,y:.5};hide();paint();return
  }
  if(k==='remove'){if(change('remove',i))show('decor',0,true);return}
@@ -286,6 +308,7 @@ function tick(now){
  }
 }
 function suspend(){
+ ++selection;
  if(!ready)return;
  if(run()&&!dialog.open)show('pause');
  last=0;save()

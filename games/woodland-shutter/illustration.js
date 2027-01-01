@@ -10,7 +10,7 @@
   const trans = (x,y) => 'translate('+f(x)+' '+f(y)+')';
   const place = (s,x,y,k=1,rot=0) => group(s,trans(x,y)+' rotate('+f(rot)+') scale('+f(k)+')');
   function rng(seed) { return () => ((seed = (Math.imul(seed,1664525) + 1013904223)>>>0) / 4294967296); }
-  const picture=(name,x,y,w,h)=>`<image x="${x}" y="${y}" width="${w}" height="${h}" href="./${name}.webp" pointer-events="none"/>`;
+  const picture=(name,x,y,w,h)=>`<image x="${x}" y="${y}" width="${w}" height="${h}" href="./${name}.webp?art=c209542c030f" pointer-events="none"/>`;
   // Breast coordinates are shared with the scoring mask. Both postures are
   // pinned separately to keep feet, crests and wing tips in the same frame.
   const rest=[

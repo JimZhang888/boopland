@@ -39,8 +39,8 @@ const GusuDrawing = (() => {
     const symbol = (name, bounds, atlas) =>
       `<symbol id="art-${name}" viewBox="${bounds.join(' ')}" preserveAspectRatio="none" overflow="hidden"><use href="#${atlas}"/></symbol>`;
     return `<defs>
-      <image id="props" href="props.webp" width="1254" height="1254"/>
-      <image id="keepsakes" href="keepsakes.webp" width="640" height="320"/>
+      <image id="props" href="props.webp?art=10fcafd5ce7e" width="1254" height="1254"/>
+      <image id="keepsakes" href="keepsakes.webp?art=10fcafd5ce7e" width="640" height="320"/>
       ${Object.entries(props).map(([name, box]) => symbol(name, box, 'props')).join('')}
       ${ids.map((id, i) => symbol(id, [i%4*160, Math.floor(i/4)*160, 160, 160], 'keepsakes')).join('')}
       <clipPath id="steps"><path d="M1323 590 1356 546 1449 551 1449 555 1425 598Z"/></clipPath>
@@ -50,9 +50,9 @@ const GusuDrawing = (() => {
   const icon = id => `<svg class="mini" viewBox="-21 -21 42 42" aria-hidden="true">${sprite(id, 0, 0, 38)}</svg>`;
   function world() {
     return `<g id="scroll" stroke-linecap="round" stroke-linejoin="round">
-      <image href="pingjiang.webp" width="${W}" height="${H}"/>
+      <image href="pingjiang.webp?art=10fcafd5ce7e" width="${W}" height="${H}"/>
       <svg x="1696" y="502" width="106" height="49" viewBox="1320 546 132 61" overflow="hidden" transform="rotate(-10 1749 526)">
-        <image href="pingjiang.webp" clip-path="url(#steps)" width="${W}" height="${H}"/>
+        <image href="pingjiang.webp?art=10fcafd5ce7e" clip-path="url(#steps)" width="${W}" height="${H}"/>
       </svg>
       <g clip-path="url(#arch)"><g id="boat-layer"></g></g>
       <g id="dusk"></g><g id="object-layer"></g>
@@ -90,7 +90,7 @@ const GusuDrawing = (() => {
     const {x, y} = spots.fronds;
     return at(x, y, `
       ${shadow(-33, 93, 54, 9)}
-      <image href="willow.webp" x="-138" y="-115" width="212" height="212"/>
+      <image href="willow.webp?art=10fcafd5ce7e" x="-138" y="-115" width="212" height="212"/>
       ${sprite('fronds', s.fronds ? -35 : 0, -3, 83, 108, s.fronds ? 32 : 3)}
       ${s.found.has('pin') ? '<path d="M15-104q7-3 11 4 2-7 11-7m6-14q5-3 9 2 3-6 9-5" fill="none" stroke="#496254" stroke-width="2"/>' : ''}
     `);

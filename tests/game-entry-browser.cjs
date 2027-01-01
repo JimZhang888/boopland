@@ -61,7 +61,7 @@ async function retry(page) {
 async function essentialArtwork(page) {
   let release;
   const hold = new Promise(resolve => { release = resolve; });
-  await page.route('**/three-second-club/play.webp', async route => {
+  await page.route(url => url.pathname.endsWith('/three-second-club/play.webp'), async route => {
     await hold;
     await route.fallback();
   });
@@ -82,7 +82,7 @@ async function routeArtwork(page) {
   let fail = true;
   const requests = new Set();
   page.on('request', req => requests.add(path.basename(new URL(req.url()).pathname)));
-  await page.route('**/woodland-shutter/owl-act.webp', route =>
+  await page.route(url => url.pathname.endsWith('/woodland-shutter/owl-act.webp'), route =>
     fail ? route.fulfill({ status: 503, body: '' }) : route.fallback());
   await openGame(page, 'woodland-shutter');
   assert.ok(requests.has('robin-act.webp') && !requests.has('owl-act.webp'));
@@ -122,6 +122,94 @@ async function restoredArtwork(page) {
   await page.waitForFunction(() => !window.BooplandLoader);
   assert.deepEqual([...variants].sort(), ['arch1.webp', 'star0.webp']);
   assert.match(await page.locator('#count').innerText(), /4\/11/);
+}
+
+async function aquariumPurchases(page) {
+  const requests = new Set();
+  page.on('request', req => requests.add(path.basename(new URL(req.url()).pathname)));
+  let fail = true;
+  await page.route(url => url.pathname.endsWith('/pocket-aquarium/assets/sun.webp'), route =>
+    fail ? route.fulfill({ status: 503, body: '' }) : route.fallback());
+  await openGame(page, 'pocket-aquarium');
+  for (const name of ['sun', 'puff', 'moon', 'ship', 'veil', 'hall']) assert.ok(!requests.has(name + '.webp'), name);
+  const tap = key => page.locator('[data-do="' + key + '"]:visible').first().tap();
+  const save = () => page.evaluate(() => JSON.parse(localStorage.getItem('boopland-pocket-aquarium-1')));
+  await tap('fish');
+  await tap('entry:2');
+  await tap('buy:2');
+  await page.getByText('图片加载失败，请重试').waitFor();
+  assert.equal((await save())?.cash ?? 140, 140);
+  fail = false;
+  // Two attempts before the same image decodes must not spend twice.
+  await page.locator('[data-do="buy:2"]').evaluate(button => {
+    button.click();
+    button.click();
+  });
+  await page.waitForFunction(() => document.querySelector('#count').textContent.includes('4/6'));
+  assert.deepEqual((await save()).fish, [0, 0, 1, 2]);
+  assert.equal((await save()).cash, 76);
+  await page.reload();
+  await page.waitForFunction(() => !window.BooplandLoader);
+  assert.match(await page.locator('#count').innerText(), /4\/6/);
+
+  // Closing a menu while the next building is in flight must cancel the purchase.
+  await page.evaluate(() => localStorage.setItem('boopland-pocket-aquarium-1',
+    JSON.stringify({ ...Reef.fresh(), cash: 1500, visits: 250, day: 8 })));
+  await page.reload();
+  await page.waitForFunction(() => !window.BooplandLoader);
+  let release;
+  const hold = new Promise(resolve => { release = resolve; });
+  await page.route(url => url.pathname.endsWith('/arch1.webp'), async route => {
+    await hold;
+    await route.fallback();
+  });
+  await tap('build');
+  const requested = page.waitForRequest(req => req.url().includes('arch1.webp'));
+  const finished = page.waitForResponse(res => res.url().includes('arch1.webp'));
+  try {
+    await tap('expand');
+    await requested;
+    await tap('close');
+  } finally { release(); }
+  await finished;
+  await tap('build');
+  assert.equal((await save()).stage, 0);
+  await tap('expand');
+  await page.locator('dialog').waitFor({state:'hidden'});
+  assert.equal((await save()).stage, 1);
+  await tap('build');
+  await tap('expand');
+  await page.locator('dialog').waitFor({state:'hidden'});
+  assert.equal((await save()).stage, 2);
+  assert.ok((await save()).fish.includes(5));
+}
+
+async function wardrobeBackdrops(page) {
+  const requested = [];
+  let fail = false;
+  await page.route(url => url.pathname.includes('/wear/backdrop-'), route => {
+    requested.push(path.basename(new URL(route.request().url()).pathname));
+    return fail ? route.fulfill({ status: 503, body: '' }) : route.fallback();
+  });
+  await openGame(page, 'paper-wardrobe');
+  assert.deepEqual(requested, []);
+  const stage = page.locator('#stage');
+  const atBookshop = () => stage.evaluate(e => e.style.backgroundImage.includes(WardrobeSceneArt.bookshop));
+  assert.ok(await atBookshop());
+  fail = true;
+  await page.locator('#following').tap();
+  await page.locator('#stage[aria-invalid]').waitFor();
+  assert.ok(await atBookshop());
+  fail = false;
+  await page.locator('#previous').tap();
+  await page.locator('#following').tap();
+  const loaded = () => page.waitForFunction(() => WardrobeSceneArt.meadow &&
+    document.querySelector('#stage').style.backgroundImage.includes(WardrobeSceneArt.meadow));
+  await loaded();
+  assert.ok(!await atBookshop());
+  await page.reload();
+  await loaded();
+  assert.ok(requested.length >= 2 && requested.every(name => name === 'backdrop-meadow.js'));
 }
 
 async function searchReturn(page) {
@@ -2336,7 +2424,7 @@ async function drawingTargets(page) {
 async function main() {
   const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome' });
   try {
-    for (const check of [retry, essentialArtwork, routeArtwork, restoredArtwork, searchReturn, quickSwipe, menuKeys, secondaryAction, interruptedTouch, oneMove, busyToolbar, boardReview, twoPlayers, challengeLink, workshop, shadowTargets, chapterNavigation, turnCheckpoint, settingsInOtherTab, confirmationState, keepTurnFocus, loanDates, printAlbum, makerDraft, helpFromStart, scoreInOtherTab, battleEditor, stickTargets, letterKeys, wetPainting, currentStages, loopCode, riverHint, sunlitTransfer, folioDrafts, streetWaypoint, auctionModes, towerProjection, bladePreview, sproutRedo, filmEdits, twoPhotos, keyBlueprint, icingTurn, postOffice, galleryPlayback, noteLines, paperControls, cupReplay, albumProjection, nestControls, fishTank, recoverStudio, recoverRewards, staleSpeed, endOfMap, rallyMedals, wideLevelLists, drawingTargets, translatedPickers, preserveNewChoice, translatedReview, scoreLabels, multilingualShortcuts, changingDay, dailyWin, unreadSave, recoverDrafts, recoverWins, restoreTurnRoutes, undoFromKeyboard, recoverPaperJournal, restoreRouteData, retainLongAttempt, switchWindow]) {
+    for (const check of [retry, essentialArtwork, routeArtwork, restoredArtwork, aquariumPurchases, wardrobeBackdrops, searchReturn, quickSwipe, menuKeys, secondaryAction, interruptedTouch, oneMove, busyToolbar, boardReview, twoPlayers, challengeLink, workshop, shadowTargets, chapterNavigation, turnCheckpoint, settingsInOtherTab, confirmationState, keepTurnFocus, loanDates, printAlbum, makerDraft, helpFromStart, scoreInOtherTab, battleEditor, stickTargets, letterKeys, wetPainting, currentStages, loopCode, riverHint, sunlitTransfer, folioDrafts, streetWaypoint, auctionModes, towerProjection, bladePreview, sproutRedo, filmEdits, twoPhotos, keyBlueprint, icingTurn, postOffice, galleryPlayback, noteLines, paperControls, cupReplay, albumProjection, nestControls, fishTank, recoverStudio, recoverRewards, staleSpeed, endOfMap, rallyMedals, wideLevelLists, drawingTargets, translatedPickers, preserveNewChoice, translatedReview, scoreLabels, multilingualShortcuts, changingDay, dailyWin, unreadSave, recoverDrafts, recoverWins, restoreTurnRoutes, undoFromKeyboard, recoverPaperJournal, restoreRouteData, retainLongAttempt, switchWindow]) {
       await fixture(browser, check);
       console.log('OK', check.name);
     }

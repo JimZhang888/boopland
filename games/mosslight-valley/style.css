@@ -15,7 +15,7 @@
 .hotspot.place{background:#233b2ce8;border-color:#eed49c99;box-shadow:0 2px 5px #233b2c40;font-weight:500}
 .hotspot.place:hover{background:#476143f5;box-shadow:0 0 0 2px #edd49d55}
 .hotspot.plot.selected{outline:1px solid #fff1b1;box-shadow:0 0 0 2px #553c2570}
-.welcome .welcome-art{height:clamp(120px,23dvh,184px);background:#fcf2df url('study.webp') center/contain no-repeat;border:1px solid #d9c7a4;border-radius:7px 11px 6px 8px}
+.welcome .welcome-art{height:clamp(120px,23dvh,184px);background:#fcf2df url('study.webp?art=2e96bd9f6236') center/contain no-repeat;border:1px solid #d9c7a4;border-radius:7px 11px 6px 8px}
 
 .item-icon{image-rendering:auto;filter:drop-shadow(0 1px 1px #70513228)}
 .energy{color:#344a34}

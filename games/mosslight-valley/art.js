@@ -19,7 +19,7 @@
         resolve(true);
       };
       img.onerror=()=>resolve(false); // Keep the playable vector fallback.
-      img.src='assets/'+info.file;
+      img.src='assets/'+info.file+'?art=2e96bd9f6236';
     });
     pending.set(id,task);
     return task;

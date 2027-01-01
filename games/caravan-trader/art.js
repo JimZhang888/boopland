@@ -9,7 +9,7 @@
   function symbol(name) {
     const image = document.createElement('img');
     image.className = 'journal-icon';
-    image.src = './assets/journal/' + name + '.webp';
+    image.src = './assets/journal/' + name + '.webp?art=3cd9ab8b1aec';
     image.alt = '';
     return image;
   }

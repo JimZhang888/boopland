@@ -36,13 +36,13 @@ button { box-shadow: 0 2px 0 #9d714c26; }
 .mini-health { height: 7px; background: #e4d8bd; }
 .mini-health i { background: #d97e5e; }
 .emblem { display: inline-block; width: 1.6em; height: 1.6em; flex: none; vertical-align: middle; background-repeat: no-repeat; }
-.stop-art { background-image: url('illustrations/stops.webp'); background-size: 300% 300%; }
-.relic-art { background-image: url('illustrations/relics.webp'); background-size: 400% 300%; }
+.stop-art { background-image: url('illustrations/stops.webp?art=96313a39fa96'); background-size: 300% 300%; }
+.relic-art { background-image: url('illustrations/relics.webp?art=96313a39fa96'); background-size: 400% 300%; }
 .energy-orb { font-size: 15px; color: #725127; }
 .eyebrow { color: #8c532e; font-weight: 600; }
-.act-0 { --landscape: url('illustrations/garden.webp'); }
-.act-1 { --landscape: url('illustrations/workshop.webp'); }
-.act-2 { --landscape: url('illustrations/sky.webp'); }
+.act-0 { --landscape: url('illustrations/garden.webp?art=96313a39fa96'); }
+.act-1 { --landscape: url('illustrations/workshop.webp?art=96313a39fa96'); }
+.act-2 { --landscape: url('illustrations/sky.webp?art=96313a39fa96'); }
 
 /* 路线 */
 .map-page, .reward-page, .place-page, .end-page {
@@ -162,7 +162,7 @@ button { box-shadow: 0 2px 0 #9d714c26; }
   height: 100%;
   max-width: 100%;
   aspect-ratio: 3 / 2;
-  background: url('illustrations/deck.webp') no-repeat;
+  background: url('illustrations/deck.webp?art=96313a39fa96') no-repeat;
   background-size: 600% 600%;
   mix-blend-mode: multiply;
 }
@@ -278,9 +278,9 @@ body:has([data-kind="welcome"]) :where(.brand, .topbar button, #stage, .statusba
 
 /* 窄画幅使用另绘的三幕景色，保持插图比例。 */
 @media (max-aspect-ratio: 6/5), (max-height: 430px) {
-  .act-0 { --landscape: url('illustrations/garden-compact.webp'); }
-  .act-1 { --landscape: url('illustrations/workshop-compact.webp'); }
-  .act-2 { --landscape: url('illustrations/sky-compact.webp'); }
+  .act-0 { --landscape: url('illustrations/garden-compact.webp?art=96313a39fa96'); }
+  .act-1 { --landscape: url('illustrations/workshop-compact.webp?art=96313a39fa96'); }
+  .act-2 { --landscape: url('illustrations/sky-compact.webp?art=96313a39fa96'); }
 }
 @media (max-aspect-ratio: 6/5) {
   .route-map { background-size: cover; }

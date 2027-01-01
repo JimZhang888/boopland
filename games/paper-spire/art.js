@@ -39,10 +39,10 @@
       : icon(type);
   }
   function actor(key) {
-    return `<img class="paper-actor" src="illustrations/${key}.webp" alt="" draggable="false">`;
+    return `<img class="paper-actor" src="illustrations/${key}.webp?art=96313a39fa96" alt="" draggable="false">`;
   }
   function scene(kind) {
-    return `<img class="place-drawing" src="illustrations/${kind}.webp" alt="">`;
+    return `<img class="place-drawing" src="illustrations/${kind}.webp?art=96313a39fa96" alt="">`;
   }
   window.PaperArt={icon,relic,card,actor,scene};
 })();

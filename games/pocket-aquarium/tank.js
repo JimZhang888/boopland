@@ -6,21 +6,36 @@ function createTank(canvas, R, read) {
   // Restore the actual tank before the first frame. Unbuilt arches and
   // unhatched variants should not hold up a new aquarium.
   const initial=read(),art={};
-  const names=[...R.kinds.map(k=>k.name),...R.decor,...R.stages,'girl','keeper','boy','feed','clean','heat','book','ticket','coin'];
-  if(initial.stage)names.push('arch'+initial.stage);
-  for(const f of new Set(initial.fish))if(f>=6)names.push('star'+(f-6));
+  // The toolbar and a reset need the starter species, plants and first two
+  // buildings. The catalogue can load the remaining species as it opens.
+  const names=new Set(['clown','tang','weed','coral','tank','tunnel','girl','keeper','boy','feed','clean','heat','book','ticket','coin']);
+  for(const f of initial.fish){
+    names.add(R.kinds[f%6].name);
+    if(f>=6)names.add('star'+(f-6));
+  }
+  for(const site of initial.sites)names.add(R.decor[site.type]);
+  if(initial.stage)names.add('arch'+initial.stage);
+  if(initial.stage||initial.phase==='won')names.add('hall');
   function sprite(name){
     if(!art[name]){
       const img=art[name]=new Image();
-      img.src='assets/'+name+'.webp';
+      img.src='assets/'+name+'.webp?art=431e80798605';
     }
     return art[name];
   }
-  const ready=Promise.all(names.map(n=>{
+  let initialized=false;
+  const ready=Promise.all([...names].map(n=>{
     const decoded=sprite(n).decode();
     window.BooplandLoader?.waitFor(decoded);
     return decoded;
-  }));
+  })).then(()=>{initialized=true});
+  // Never make a purchase visible to the renderer until its image decodes.
+  // Drop a failed image so the next tap can fetch it again.
+  async function prepare(name){
+    const img=sprite(name);
+    try{await img.decode();names.add(name)}
+    catch(error){if(art[name]===img)delete art[name];throw error}
+  }
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const sin=Math.sin,cos=Math.cos,pi=Math.PI,clamp=(a,b,x)=>Math.max(a,Math.min(b,x));
   let W=1,H=1,D=1,scale=1,clock=0,swarm=[],pellets=[],ripples=[],wash=0,cache='',can=null;
@@ -38,7 +53,7 @@ function createTank(canvas, R, read) {
     for(const ctx of [c,b])ctx.setTransform(D,0,0,D,0,0);
     cache='';
   }
-  new ResizeObserver(()=>{size();if(cache===''&&art.clown?.naturalWidth&&names.every(n=>art[n].naturalWidth))frame(0,null)}).observe(canvas);size();
+  new ResizeObserver(()=>{size();if(cache===''&&initialized)frame(0,null)}).observe(canvas);size();
   function floor(s){
     const dirty=s.water<40,stage=s.stage;
     let key=[dirty,stage].join('-');if(cache===key)return;cache=key;
@@ -237,7 +252,7 @@ function createTank(canvas, R, read) {
     const f=swarm.findLast(a=>Math.abs(a.x-x)*W<Math.max(22,a.w*.51)&&Math.abs(a.y-y)*H<Math.max(22,a.h*.51));
     return {j,fish:f?.f};
   }
-  return {ready,frame,hit,reset(){swarm=[];pellets=[];can=null;wash=0},
+  return {ready,frame,hit,prepare,has:name=>initialized&&names.has(name),reset(){swarm=[];pellets=[];can=null;wash=0},
     feed(x=.53){
       const nearest=[...swarm].sort((a,b)=>Math.hypot(a.x-x,a.y)-Math.hypot(b.x-x,b.y)).slice(0,3);
       for(const a of swarm)a.chase=nearest.includes(a);

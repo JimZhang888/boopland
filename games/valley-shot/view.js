@@ -7,7 +7,7 @@
       const image=new Image();
       image.onload=()=>resolve(image);
       image.onerror=reject;
-      image.src=name+'.webp';
+      image.src=name+'.webp?art=81ad653b84f1';
     });
   }
 

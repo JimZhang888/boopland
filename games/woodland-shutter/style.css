@@ -116,11 +116,11 @@ dialog::backdrop{background:#283b31aa}
 /* Pencil illustration */
 .notes { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
 @media (min-width: 740px) and (min-height: 560px) {
-  #dialog-title::before { content: ""; display: inline-block; flex: none; width: 32px; height: 32px; vertical-align: middle; margin-inline-end: 5px; background: url("./piece.webp") center / contain no-repeat; }
+  #dialog-title::before { content: ""; display: inline-block; flex: none; width: 32px; height: 32px; vertical-align: middle; margin-inline-end: 5px; background: url("./piece.webp?art=c209542c030f") center / contain no-repeat; }
 }
 .guide-grid svg { filter: drop-shadow(0 1.5px 0 #76593629); }
 .card { border-radius: 4px 7px 5px 8px; }
-#shoot svg { background: url("./piece.webp") center / contain no-repeat; }
+#shoot svg { background: url("./piece.webp?art=c209542c030f") center / contain no-repeat; }
 #shoot svg > * { visibility: hidden; }
 
 

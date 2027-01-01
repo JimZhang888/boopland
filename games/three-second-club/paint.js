@@ -4,7 +4,7 @@ const Paint=(()=>{
   const sheets=[];
   function loadSheet(index,name){
     const img=new Image();
-    img.src=name+'.webp';
+    img.src=name+'.webp?art=c22c30b09d87';
     return img.decode().then(()=>{sheets[index]=img});
   }
   // The home screen and help page only use the first and third sheets.
@@ -18,7 +18,7 @@ const Paint=(()=>{
       const image=new Image();
       // A stalled connection must not leave the home buttons waiting forever.
       const timer=setTimeout(()=>image.removeAttribute('src'),15000);
-      image.src='items.webp';
+      image.src='items.webp?art=c22c30b09d87';
       pending=image.decode().then(()=>{sheets[1]=image}).finally(()=>{
         clearTimeout(timer);
         pending=null;
