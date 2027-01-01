@@ -552,9 +552,9 @@
     stock[key] = image;
     image.onload = () => { floorGrid = null; schedule(); };
     image.src = key === 'floor' ? './floor.webp' : './salvage-' + key + '.webp';
+    window.BooplandLoader?.waitFor(image.decode());
   }
 
-  window.BooplandLoader?.waitFor(Promise.all(Object.values(stock).map(img=>img.decode())));
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let flash=null;
   function stamp(context, key, x, y, size, flip = false) {

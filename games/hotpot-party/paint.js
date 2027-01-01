@@ -8,7 +8,9 @@ let cooked;
 const ready=Promise.all(['pot','friends','bites'].map(name=>{
   const img=images[name]=new Image();
   img.src=name+'.webp';
-  return img.decode();
+  const decoded=img.decode();
+  window.BooplandLoader?.waitFor(decoded);
+  return decoded;
 }));
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 let width,height,R,vertical,cache;

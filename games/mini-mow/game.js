@@ -514,6 +514,8 @@
   window.addEventListener('pageshow', () => { last = 0; if (!animation && !document.hidden) animation = requestAnimationFrame(frame); });
   window.addEventListener('boopland:languagechange', () => { refreshSound(); $('toast').hidden = true; sync(true); });
   new ResizeObserver(resize).observe(stage);
-  window.BooplandLoader?.waitFor(Promise.all([leafArt,introArt,...Object.values(sprites)].map(img=>img.decode())));
+  for (const image of [leafArt,introArt,...Object.values(sprites)]) {
+    window.BooplandLoader?.waitFor(image.decode());
+  }
   refreshSound();sync(true);resize();
 })();

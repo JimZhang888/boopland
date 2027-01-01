@@ -8,7 +8,9 @@ const Paint=(()=>{
     return img.decode().then(()=>{sheets[index]=img});
   }
   // The home screen and help page only use the first and third sheets.
-  const loaded=Promise.all([loadSheet(0,'duck'),loadSheet(2,'play')]);
+  const home=[loadSheet(0,'duck'),loadSheet(2,'play')];
+  for(const sheet of home)window.BooplandLoader?.waitFor(sheet);
+  const loaded=Promise.all(home);
   let pending;
   function items(){
     if(sheets[1])return;

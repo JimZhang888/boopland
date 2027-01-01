@@ -317,6 +317,8 @@
   }
   const inspirations = [
     {top:'sageCardigan',bottom:'cocoaTrousers',shoes:'maryJanes',hair:'inkBraid',hat:'beret',bag:'canvasTote',background:'meadow'},
+    {top:'yogaTee',bottom:'lilacYoga',shoes:'canvasShoes',hair:'inkBraid',background:'meadow'},
+    {top:'roseBlouse',bottom:'tierMini',shoes:'maryJanes',hair:'chestnutWaves',prop:'daisies',background:'gallery'},
     {top:'cherryTee',bottom:'cuffJeans',shoes:'canvasShoes',hair:'twinBlack',background:'seaside'},
     {top:'moonTee',bottom:'latteMini',shoes:'ankleBoots',socks:'blackSheer',hair:'himeBlack',bag:'bluePurse',background:'gallery'},
     {top:'marinerTee',bottom:'cargoJeans',shoes:'canvasShoes',hair:'pixieBlack',watch:'sportWatch',background:'bookshop'},

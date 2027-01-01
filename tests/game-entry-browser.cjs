@@ -58,6 +58,72 @@ async function retry(page) {
   assert.equal(await page.locator('dialog[open]').count(), 0);
 }
 
+async function essentialArtwork(page) {
+  let release;
+  const hold = new Promise(resolve => { release = resolve; });
+  await page.route('**/three-second-club/play.webp', async route => {
+    await hold;
+    await route.fallback();
+  });
+  try {
+    await page.goto(origin + '/games/three-second-club/index.html?lang=zh-CN', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => {
+      const bar = document.querySelector('#boopland-loader')?.shadowRoot.querySelector('[role=progressbar]');
+      const progress = Number(bar?.getAttribute('aria-valuenow'));
+      return progress > 85 && progress < 100;
+    });
+    assert.equal(await page.locator('#start').isVisible(), false);
+  } finally { release(); }
+  await page.locator('#boopland-loader').waitFor({ state: 'detached' });
+  await page.locator('#start').waitFor();
+}
+
+async function routeArtwork(page) {
+  let fail = true;
+  const requests = new Set();
+  page.on('request', req => requests.add(path.basename(new URL(req.url()).pathname)));
+  await page.route('**/woodland-shutter/owl-act.webp', route =>
+    fail ? route.fulfill({ status: 503, body: '' }) : route.fallback());
+  await openGame(page, 'woodland-shutter');
+  assert.ok(requests.has('robin-act.webp') && !requests.has('owl-act.webp'));
+  const route = page.locator('#route');
+  const first = await route.innerText();
+  await route.tap();
+  await page.locator('[data-route="8"]').tap();
+  const travel = page.locator('#dialog-body .primary').last();
+  await travel.tap();
+  await page.getByText('加载失败，点此重试').waitFor();
+  assert.equal(await route.innerText(), first);
+  fail = false;
+  await travel.tap();
+  await page.locator('#dialog').waitFor({ state: 'hidden' });
+  assert.notEqual(await route.innerText(), first);
+  await page.reload();
+  await page.waitForFunction(() => !window.BooplandLoader);
+  assert.notEqual(await route.innerText(), first);
+}
+
+async function restoredArtwork(page) {
+  const variants = new Set();
+  page.on('request', req => {
+    const name = path.basename(new URL(req.url()).pathname);
+    if (/^(star|arch)\d+\.webp$/.test(name)) variants.add(name);
+  });
+  await openGame(page, 'pocket-aquarium');
+  assert.equal(variants.size, 0);
+  await page.evaluate(() => {
+    const save = Reef.fresh();
+    save.stage = 1;
+    save.fish.push(6);
+    save.seen.push(6);
+    localStorage.setItem('boopland-pocket-aquarium-1', JSON.stringify(save));
+  });
+  await page.reload();
+  await page.waitForFunction(() => !window.BooplandLoader);
+  assert.deepEqual([...variants].sort(), ['arch1.webp', 'star0.webp']);
+  assert.match(await page.locator('#count').innerText(), /4\/11/);
+}
+
 async function searchReturn(page) {
   let release;
   const hold = new Promise(resolve => { release = resolve; });
@@ -2270,7 +2336,7 @@ async function drawingTargets(page) {
 async function main() {
   const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome' });
   try {
-    for (const check of [retry, searchReturn, quickSwipe, menuKeys, secondaryAction, interruptedTouch, oneMove, busyToolbar, boardReview, twoPlayers, challengeLink, workshop, shadowTargets, chapterNavigation, turnCheckpoint, settingsInOtherTab, confirmationState, keepTurnFocus, loanDates, printAlbum, makerDraft, helpFromStart, scoreInOtherTab, battleEditor, stickTargets, letterKeys, wetPainting, currentStages, loopCode, riverHint, sunlitTransfer, folioDrafts, streetWaypoint, auctionModes, towerProjection, bladePreview, sproutRedo, filmEdits, twoPhotos, keyBlueprint, icingTurn, postOffice, galleryPlayback, noteLines, paperControls, cupReplay, albumProjection, nestControls, fishTank, recoverStudio, recoverRewards, staleSpeed, endOfMap, rallyMedals, wideLevelLists, drawingTargets, translatedPickers, preserveNewChoice, translatedReview, scoreLabels, multilingualShortcuts, changingDay, dailyWin, unreadSave, recoverDrafts, recoverWins, restoreTurnRoutes, undoFromKeyboard, recoverPaperJournal, restoreRouteData, retainLongAttempt, switchWindow]) {
+    for (const check of [retry, essentialArtwork, routeArtwork, restoredArtwork, searchReturn, quickSwipe, menuKeys, secondaryAction, interruptedTouch, oneMove, busyToolbar, boardReview, twoPlayers, challengeLink, workshop, shadowTargets, chapterNavigation, turnCheckpoint, settingsInOtherTab, confirmationState, keepTurnFocus, loanDates, printAlbum, makerDraft, helpFromStart, scoreInOtherTab, battleEditor, stickTargets, letterKeys, wetPainting, currentStages, loopCode, riverHint, sunlitTransfer, folioDrafts, streetWaypoint, auctionModes, towerProjection, bladePreview, sproutRedo, filmEdits, twoPhotos, keyBlueprint, icingTurn, postOffice, galleryPlayback, noteLines, paperControls, cupReplay, albumProjection, nestControls, fishTank, recoverStudio, recoverRewards, staleSpeed, endOfMap, rallyMedals, wideLevelLists, drawingTargets, translatedPickers, preserveNewChoice, translatedReview, scoreLabels, multilingualShortcuts, changingDay, dailyWin, unreadSave, recoverDrafts, recoverWins, restoreTurnRoutes, undoFromKeyboard, recoverPaperJournal, restoreRouteData, retainLongAttempt, switchWindow]) {
       await fixture(browser, check);
       console.log('OK', check.name);
     }

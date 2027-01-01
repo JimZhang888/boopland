@@ -40,7 +40,9 @@
   const scenery = load('art/town.webp');
   const props = load('art/things.webp');
   const plants=[null,null,load('art/flowers.webp'),load('art/path.webp')];
-  window.BooplandLoader?.waitFor(Promise.all([actors,scenery,props,...plants.slice(2)].map(i=>i.decode())));
+  for (const image of [actors,scenery,props,...plants.slice(2)]) {
+    window.BooplandLoader?.waitFor(image.decode());
+  }
   function plant(c,id,x,y,width,flip=false) {
     const img=plants[id];
     if(!img.naturalWidth)return;

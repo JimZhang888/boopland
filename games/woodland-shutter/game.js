@@ -321,7 +321,22 @@
       for(const i of F.routes[k])visitors.append(card(i));
       body.append(visitors,p(t('criteria')));
       if(k===r&&state.film)body.append(resume());
-      body.append(primary(t(k===r?'retry':'travel'),()=>requestTrip(k,F.brief(k,day).target)));
+      const travel=primary(t(k===r?'retry':'travel'),async()=>{
+        if(k!==r){
+          travel.disabled=true;
+          travel.textContent=t('travel')+'…';
+          try{await loadRoute(k)}
+          catch{
+            travel.disabled=false;
+            travel.textContent=t('retryLoad');
+            return;
+          }
+          // Closing or changing the panel cancels a pending departure.
+          if(!dialog.open||!travel.isConnected)return;
+        }
+        requestTrip(k,F.brief(k,day).target);
+      });
+      body.append(travel);
       if(k===today.route)body.append(link(t(day?'mission':'daily'),()=>openPanel(day?'trip':'daily',k)));
       body.append(link(t('routes'),go('routes')));
     }else if(mode==='confirm'){
@@ -468,16 +483,34 @@
     J.merge(book,J.load(read,today));
     translate();
   });
-  function preload(name){
-    const img=new Image();
-    img.src='./'+name+'.webp';
-    const decoded=img.decode();
-    window.BooplandLoader?.waitFor(decoded);
-    return decoded;
+  // Every visit on a route uses the same six birds. The field guide and
+  // contact prints request their own SVG images as those panels open.
+  const plates=new Map();
+  function loadRoute(route,loader){
+    const names=F.routes[route].flatMap(i=>Art.assets(i));
+    names.push(route%3===2?'autumn':'hazel');
+    if(route<3)names.push('oak','birch','reed','rock');
+    else if(route<6){
+      names.push('reed');
+      if(F.routes[route].includes(3))names.push('rock');
+      if(F.routes[route].includes(1))names.push('oak');
+    }else{
+      names.push('rowan');
+      if(F.routes[route].includes(2))names.push('birch');
+    }
+    return Promise.all(names.map(name=>{
+      if(!plates.has(name)){
+        const img=new Image();
+        img.src='./'+name+'.webp';
+        plates.set(name,img.decode().catch(error=>{plates.delete(name);throw error}));
+      }
+      const decoded=plates.get(name);
+      loader?.waitFor(decoded);
+      return decoded;
+    }));
   }
   resize();new ResizeObserver(resize).observe(stage);translate();
-  // A bird from any route or the album can be requested on the first tap.
-  const loading=Promise.all([...F.birds.flatMap((_,i)=>Art.assets(i)),'oak','rowan','reed','rock','piece','hazel','autumn','birch'].map(preload));
+  const loading=loadRoute(state.route,window.BooplandLoader);
   const initialized=loading.then(()=>{
     ready=true;
     if(!state.film)openPanel('results');

@@ -3,10 +3,21 @@
 function createTank(canvas, R, read) {
   'use strict';
   const c=canvas.getContext('2d'), bed=document.createElement('canvas'), b=bed.getContext('2d');
-  const art={}, names=[...R.kinds.map(k=>k.name),...R.decor,...R.stages,'girl','keeper','boy','feed','clean','heat','book','ticket','coin','arch1','arch2',...R.kinds.map((_,i)=>'star'+i)];
+  // Restore the actual tank before the first frame. Unbuilt arches and
+  // unhatched variants should not hold up a new aquarium.
+  const initial=read(),art={};
+  const names=[...R.kinds.map(k=>k.name),...R.decor,...R.stages,'girl','keeper','boy','feed','clean','heat','book','ticket','coin'];
+  if(initial.stage)names.push('arch'+initial.stage);
+  for(const f of new Set(initial.fish))if(f>=6)names.push('star'+(f-6));
+  function sprite(name){
+    if(!art[name]){
+      const img=art[name]=new Image();
+      img.src='assets/'+name+'.webp';
+    }
+    return art[name];
+  }
   const ready=Promise.all(names.map(n=>{
-    const a=art[n]=new Image();a.src='assets/'+n+'.webp';
-    const decoded=a.decode();
+    const decoded=sprite(n).decode();
     window.BooplandLoader?.waitFor(decoded);
     return decoded;
   }));
@@ -73,7 +84,9 @@ function createTank(canvas, R, read) {
     const i=a.f%6,jelly=i===5;
     const phase=a.clock+=dt*(jelly?3:pellets.length?10:5);
     const w=scale*[.95,1,.91,.85,1.2,.74][i]*(a.f>=6?.89:1)*Math.min(1,Math.sqrt(4.7/n));
-    const img=art[a.f>=6?'star'+i:R.kinds[i].name],h=w*img.height/img.width;
+    // A new hatchling can swim with the base artwork while its variant arrives.
+    const variant=a.f>=6?sprite('star'+i):null;
+    const img=variant?.naturalWidth?variant:art[R.kinds[i].name],h=w*img.height/img.width;
     const bx=w*.51/W+.015,by=h*.52/H+.065;
     let ax=0,ay=0,direction=a.dir;
     a.delay-=dt;
@@ -158,8 +171,9 @@ function createTank(canvas, R, read) {
   let bounds=[];
   function guests(s,editing){
     const open=s.phase==='run',u=scale;
-    if(s.stage){
-      const arch=art['arch'+s.stage],w=Math.min(W*.43,H*.645),h=w*arch.height/arch.width;
+    const arch=s.stage?sprite('arch'+s.stage):null;
+    if(arch?.naturalWidth){
+      const w=Math.min(W*.43,H*.645),h=w*arch.height/arch.width;
       c.save();if(editing)c.globalAlpha=.35;
       c.drawImage(arch,(W-w)/2,H-h+3,w,h);
       c.restore();

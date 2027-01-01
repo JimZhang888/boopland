@@ -71,7 +71,9 @@
       return plates[key];
     }
     const initial=plateKey();
-    const ready=Promise.all([load('meadow'),load('runner'),getPlate(initial)]).then(images=>{
+    const layers=[load('meadow'),load('runner'),getPlate(initial)];
+    for(const layer of layers)window.BooplandLoader?.waitFor(layer);
+    const ready=Promise.all(layers).then(images=>{
       [meadow,robot]=images;
     });
     const overlay=document.getElementById('optic');

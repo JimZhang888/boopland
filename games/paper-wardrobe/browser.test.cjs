@@ -135,32 +135,34 @@ async function check(browser){
       sample.innerHTML=WardrobeArt.render({...PaperWardrobe.defaultOutfit,prop:null,bag:null,...parts},{stage:true});
     };
     const worn=id=>sample.querySelector(`[data-worn="${id}"] image`);
+    // Compare in the master coordinates, independently of the photo's crop.
+    const placement=el=>sample.firstElementChild.getScreenCTM().inverse().multiply(el.getScreenCTM());
     const point=(id,u,v)=>{
       const el=worn(id),box=el.getBBox();
-      return new DOMPoint(box.x+u*box.width,box.y+v*box.height).matrixTransform(el.getCTM());
+      return new DOMPoint(box.x+u*box.width,box.y+v*box.height).matrixTransform(placement(el));
     };
     // Check the composed full-body view, including both sides of the waist seam.
     const anchor=(id,x,y,px,py)=>{
-      const matrix=sample.querySelector('[data-worn="'+id+'"]').getCTM();
+      const matrix=placement(sample.querySelector('[data-worn="'+id+'"]'));
       const pt=new DOMPoint(x,y).matrixTransform(matrix);
       if(Math.hypot(pt.x-px,pt.y-py)>.1)failures.push([id,'fit',pt.x,pt.y]);
     };
     dress({top:'cherryTee',bottom:'slimJeans',shoes:'rainBoots'});
-    anchor('honeyBob',260,137,260,130.54);
-    anchor('honeyBob',210,137,218.15,130.54);
-    anchor('cherryTee',210,149,213.5,144.49);
-    anchor('cherryTee',260,256,260,244);
-    anchor('slimJeans',260,256,260,244);
-    anchor('slimJeans',300,320,302.8,310.22);
+    anchor('honeyBob',260,137,260,130.88);
+    anchor('honeyBob',210,137,214.23,130.88);
+    anchor('cherryTee',210,149,211,145.28);
+    anchor('cherryTee',260,256,260,248);
+    anchor('slimJeans',260,256,260,248);
+    anchor('slimJeans',300,320,299.2,313.48);
     anchor('rainBoots',260,602,260,602);
     dress({top:null,bottom:null,dress:'blueDress'});
-    anchor('blueDress',260,149,260,144.49);
+    anchor('blueDress',260,149,260,145.28);
     // Sample a strip under each knot or clasp so it cannot hang off the hair.
     for(const {id} of PaperWardrobe.items.filter(i=>i.slot==='hair')){
       for(const [hat,u,v] of [['roseBow',.5,.27],['leafClip',.4,.5],['starClip',.32,.33]]){
         dress({hair:id,hat});
         const hair=worn(id),box=hair.getBBox();
-        const pin=point(hat,u,v).matrixTransform(hair.getCTM().inverse());
+        const pin=point(hat,u,v).matrixTransform(placement(hair).inverse());
         ctx.clearRect(0,0,7,1);
         ctx.drawImage(images.get(id),3.5+box.x-pin.x,.5+box.y-pin.y,box.width,box.height);
         const strip=ctx.getImageData(0,0,7,1).data;
@@ -168,8 +170,8 @@ async function check(browser){
       }
     }
     // Full-length wrist centres after fitting the shoulders and raising the waist.
-    for(const [id,x,y] of [['moonTee',182,301],['mintCrop',186,299],['oatKnit',201,313],
-      ['trackZip',184,304],['woolCoat',189,316],['lilacCoat',187,322]]){
+    for(const [id,x,y] of [['moonTee',177.5,306.6],['mintCrop',179.6,304.8],['oatKnit',198.6,319],
+      ['trackZip',180,310.4],['woolCoat',185.8,321.9],['lilacCoat',182.9,328.6]]){
       for(const [watch,bracelet] of [['petalWatch','goldCuff'],['sportWatch','jadeBangle'],
         ['goldWatch','pearlBangle'],['leatherWatch','silkBand']]){
         dress({[PaperWardrobe.byId[id].slot]:id,watch,bracelet});
@@ -179,23 +181,42 @@ async function check(browser){
         if(Math.hypot(band.x-x,band.y-y)>2)failures.push([id,bracelet,'bracelet']);
       }
     }
-    sample.remove();
-
-    // A regular shirt must reach every waistband.
-    const draw=(piece,y)=>{
-      const [w,h]=WardrobeWear[piece.id];
-      ctx.drawImage(images.get(piece.id),90-w/2,y,w,h);
+    // Rasterize the actual placed pieces, including the waist correction,
+    // at two pixels per unit. The central 50 units alone miss side notches.
+    const draw=piece=>{
+      const el=worn(piece.id),box=el.getBBox();
+      ctx.save();
+      ctx.setTransform(new DOMMatrix().translate(90,40).scale(2).translate(-260,-248).multiply(placement(el)));
+      ctx.drawImage(images.get(piece.id),box.x,box.y,box.width,box.height);
+      ctx.restore();
     };
     const bottoms=PaperWardrobe.items.filter(item=>item.slot==='bottom');
     for(const top of PaperWardrobe.items.filter(item=>item.slot==='top'&&item.kind!=='crop')){
       for(const bottom of bottoms){
         ctx.clearRect(0,0,180,132);
-        draw(top,WardrobeModel.topY(top)-WardrobeModel.pose.collar);
-        draw(bottom,WardrobeModel.bottomY(bottom)-WardrobeModel.pose.collar);
-        const waist=ctx.getImageData(65,100,50,20).data;
-        if(waist.some((v,i)=>i%4===3&&v<160))failures.push([top.id,bottom.id,'gap']);
+        dress({top:top.id,bottom:bottom.id});
+        if(top.id==='trackZip'){draw(bottom);draw(top);}
+        else{draw(top);draw(bottom);}
+        const waist=ctx.getImageData(0,26,180,30).data;
+        for(const side of [-1,1]){
+          let narrowest=90;
+          for(let row=0;row<30;row++){
+            let edge=0;
+            while(edge<89&&waist[4*(row*180+90+side*edge)+3]>160)edge++;
+            narrowest=Math.min(narrowest,edge);
+          }
+          if(narrowest<56)failures.push([top.id,bottom.id,'gap',side,narrowest]);
+        }
+        if(top.id==='yogaTee'&&bottom.id.endsWith('Yoga')){
+          for(const side of [-1,1]){
+            for(let y=31;y<50;y++){
+              if(waist[4*((y-26)*180+90+side*60)+3]<220)failures.push([bottom.id,'inset',side,y]);
+            }
+          }
+        }
       }
     }
+    sample.remove();
     return failures;
   });
   assert.deepEqual(fitting,[]);

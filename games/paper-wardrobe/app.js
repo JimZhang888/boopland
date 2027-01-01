@@ -23,7 +23,8 @@
   const storageKey='boopland-paper-wardrobe-v1';
   const scenes=E.items.filter(piece=>piece.slot==='background').map(piece=>piece.id);
   const history=[],future=[];
-  let state,storageOK=true,category='top',inspirationIndex=0,closeup=false;
+  const inspirationIndex={free:1,task:0};
+  let state,storageOK=true,category='top',closeup=false;
   let modal=null,exportURL=null,exportPending=false,statusTimer;
   const currentTask=()=>E.tasks.find(task=>task.id===state.task);
   const inSeries=()=>state.mode==='series';
@@ -88,11 +89,11 @@
     $('categories').innerHTML=E.categories.map(id=>`<button data-category="${id}" aria-pressed="${id===category}" title="${escape(t(id))}" aria-label="${escape(t(id))}">${A.icon(id)}<span>${escape(t(id))}</span></button>`).join('');
   }
   const featured={
-    top:['oatKnit','cherryTee','moonTee','marinerTee','catTee','pocketTee','sunTee','mintCrop','laceCami','roseBlouse','navyCrop','peachCrop','coralCami','daisyTank','courtPolo','yogaTee','trackZip'],
-    hair:['honeyBob','himeBlack','pixieBlack','twinBlack','straightLob','collarWaves','pearlLob','sportPony','doubleBun','braidedUpdo'],
+    top:['oatKnit','roseBlouse','yogaTee','cherryTee','sageCardigan','moonTee','marinerTee','catTee','pocketTee','sunTee','mintCrop','laceCami','navyCrop','peachCrop','coralCami','daisyTank','courtPolo','trackZip'],
+    hair:['honeyBob','inkBraid','chestnutWaves','himeBlack','pixieBlack','twinBlack','straightLob','collarWaves','pearlLob','sportPony','doubleBun','braidedUpdo'],
     feet:['blackSheer','nudeSheer','whiteSheer'],
     dress:['rubyGown','ivyGown','sailorSwim','teaDress','champagneGown','iceGown','violetGown','noirGown','dotSwim','surfSuit'],
-    bottom:['sagePleats','cuffJeans','cargoJeans','slimJeans','flareJeans','denimShorts','graphiteYoga','runShorts','denimMini','lilacYoga','courtSkirt','roseMini','trackPants','tierMini','latteMini'],
+    bottom:['sagePleats','tierMini','lilacYoga','cuffJeans','roseMini','graphiteYoga','cargoJeans','slimJeans','flareJeans','denimShorts','runShorts','denimMini','courtSkirt','trackPants','latteMini'],
     accessory:['rubyHeart','jadeDrop','moonChain','daisyChain','pearlBangle','goldCuff','jadeBangle','silkBand','leatherWatch','petalWatch','sportWatch','goldWatch','crystalCrown','daisyCrown','roundSpecs','sunSpecs']
   };
   function loadCards(container){
@@ -527,12 +528,35 @@
         '<button class="primary" data-mix-apply '+(same?'disabled':'')+'>'+escape(plus('wearMix'))+'</button>'+
       '</div></div></div>',view);
   }
+  // An SVG image receives clicks anywhere inside its rectangle, including
+  // transparent pixels between sleeves, braids or open lapels. Check only
+  // the touched pixel on demand, in the coordinates of the actual sprite.
+  let probe;
+  function pieceAt(event){
+    const svg=event.target.closest('svg');
+    if(!svg)return;
+    const point=new DOMPoint(event.clientX,event.clientY);
+    for(const node of document.elementsFromPoint(point.x,point.y)){
+      if(!svg.contains(node))continue;
+      const id=node.closest('[data-worn]')?.dataset.worn;
+      if(!id)continue;
+      if(!(node instanceof SVGImageElement))return id;
+      const at=point.matrixTransform(node.getScreenCTM().inverse()),b=node.getBBox();
+      if(!probe){
+        const canvas=document.createElement('canvas');
+        canvas.width=canvas.height=1;
+        probe=canvas.getContext('2d',{willReadFrequently:true});
+      }
+      probe.clearRect(0,0,1,1);
+      probe.drawImage(node,b.x-at.x+.5,b.y-at.y+.5,b.width,b.height);
+      if(probe.getImageData(0,0,1,1).data[3]>24)return id;
+    }
+  }
   function mixClick(event){
     const view=modal,btn=event.target.closest('button'),draft=view.stack.at(-1);
     const focus=btn?.matches(':focus-visible');
     const jump=btn?.dataset.source;
-    const layer=event.target.closest('[data-worn]')?.dataset.worn;
-    const id=btn?.dataset.borrow||layer;
+    const id=btn?.dataset.borrow||pieceAt(event);
     if(btn?.hasAttribute('data-mix-apply')){
       if(inSeries()&&state.series.day!==E.localDay())return showSeries();
       closeModal();
@@ -676,7 +700,7 @@
     if(card)wear(card.dataset.item);
   });
   $('stage').addEventListener('click',event=>{
-    const id=event.target.closest('[data-worn]')?.dataset.worn;
+    const id=pieceAt(event);
     if(id)browse(E.byId[id].category,id);
     else if(!event.target.closest('[data-doll]'))browse('scene',state.outfit.background);
   });
@@ -716,7 +740,7 @@
   $('closeup').onclick=()=>setCloseup(!closeup);
   $('zoom').onclick=showZoom;
   $('inspire').onclick=()=>{
-    const next=E.inspiration(inspirationIndex++,state.outfit.skin);
+    const next=E.inspiration(inspirationIndex[state.mode==='free'?'free':'task']++,state.outfit.skin);
     for(const key of Object.keys(E.beautyLimits))next[key]=state.outfit[key];
     setCloseup(false);
     if(state.mode!=='free')next.background=currentTask().background;

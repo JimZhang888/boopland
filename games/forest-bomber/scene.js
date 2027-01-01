@@ -14,7 +14,9 @@
   if (woodArt) woodArt.src = './wood.webp';
   const pineArt = typeof Image === 'function' ? new Image() : null;
   if (pineArt) pineArt.src = './pine.webp';
-  window.BooplandLoader?.waitFor(Promise.all([...Object.values(woods),foxArt,woodArt,pineArt].filter(Boolean).map(img=>img.decode())));
+  for (const image of [...Object.values(woods),foxArt,woodArt,pineArt]) {
+    if (image) window.BooplandLoader?.waitFor(image.decode());
+  }
   const E = window.ForestBomber, CELL = 56, W = E.WIDTH * CELL, H = E.HEIGHT * CELL;
   const ink = '#66735b';
   function path(c, points, fill, stroke = ink, width = 1.3) {

@@ -3,8 +3,9 @@
 const pageStorage = () => window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
 const sketches = Object.create(null);
 if (typeof Image === 'function') {
-  for (const key of ['xia-crouch', 'xia', 'meadow', 'autumn']) {
+  for (const key of ['xia', 'meadow', 'autumn', 'xia-crouch']) {
     const image = new Image();
+    if (key === 'xia-crouch') image.fetchPriority = 'low';
     image.src = './' + key + '.webp';
     sketches[key] = image;
   }
@@ -68,7 +69,10 @@ function cameraTarget() {
   return {x: (here.x + platforms[current+1].x) / 2, y: here.y};
 }
 const Post=window.CloudPost, art=window.postArt?.(ctx);
-for(const img of Object.values(sketches))if(img.decode)window.BooplandLoader?.waitFor(img.decode().catch(()=>{}));
+// drawXia already handles charging and landing until the extra poses arrive.
+for(const img of [xiaArt,sketches.meadow,sketches.autumn]){
+  if(img?.decode)window.BooplandLoader?.waitFor(img.decode().catch(()=>{}));
+}
 const STORE='boopland-cloud-leap-post-v1';
 let localOnly=false;
 function readBook(){

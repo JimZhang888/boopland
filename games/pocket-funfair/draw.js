@@ -2,7 +2,9 @@
 const FairArt=(()=>{
   const sheet=new Image(),animals=new Image();
   sheet.src='park.webp';animals.src='visitors.webp';
-  const ready=Promise.all([sheet.decode(),animals.decode()]);
+  const sprites=[sheet.decode(),animals.decode()];
+  for(const sprite of sprites)window.BooplandLoader?.waitFor(sprite);
+  const ready=Promise.all(sprites);
   const canvas=document.querySelector('canvas'),c=canvas.getContext('2d');
   const tiles=[[39,5,345,399],[454,6,337,401],[850,42,394,354],[28,423,354,379],
     [408,433,417,358],[842,432,403,361],[20,812,378,428],[410,850,413,360],[889,825,319,405]];

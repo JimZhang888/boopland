@@ -3,6 +3,7 @@
   if (!window.LittleKun) return; // The shared loader owns failed-script retry.
   const forms = typeof Image !== 'function' ? [] : window.LittleKun.STAGES.map((_, index) => {
     const image = new Image();
+    if (index) image.fetchPriority = 'low';
     image.src = './fish' + index + '.webp';
     return image;
   });
@@ -10,7 +11,9 @@
   if (shoal) shoal.src = './shoal.webp';
   const guests = typeof Image === 'function' ? new Image() : null;
   if (guests) guests.src = './visitors.svg';
-  if (shoal?.decode) window.BooplandLoader?.waitFor(Promise.all([shoal, guests, forms[0]].map(image=>image.decode())));
+  if (shoal?.decode) {
+    for (const image of [shoal, guests, forms[0]]) window.BooplandLoader?.waitFor(image.decode());
+  }
   // Source rectangles exclude the empty gutters between fish in the atlas.
   const species = [
     [26,22,321,120], [407,5,331,157], [32,172,308,158],
