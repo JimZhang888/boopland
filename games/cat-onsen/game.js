@@ -25,7 +25,6 @@ const paths={
 };
 const icon=k=>'<svg class="'+k+'" aria-hidden="true" viewBox="0 0 24 24">'+paths[k]+'</svg>';
 const money=n=>icon('coin')+n, heart=n=>icon('love')+n;
-const files=[...Array.from({length:9},(_,i)=>i),...Array.from({length:16},(_,i)=>'g'+i)];
 const src=k=>'assets/'+k+'.webp';
 const pic=(k,c='')=>'<img draggable="false" class="'+c+'" alt="" src="'+src(k)+'">';
 const face=(id,happy=false)=>'g'+(id*2+Number(happy));
@@ -331,7 +330,6 @@ window.addEventListener('blur',()=>{if(phase==='run'&&!modal)hidden()});
 window.addEventListener('pagehide',hidden);
 window.addEventListener('boopland:languagechange',render);
 recover();
+// The loader decodes this shift's images. Other guests load when they appear.
 render();
-const loaded=Promise.all(files.map(k=>{let im=new Image();im.src=src(k);return im.decode()}));
-window.BooplandLoader?.waitFor(loaded);
 })();

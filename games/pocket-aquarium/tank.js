@@ -5,7 +5,10 @@ function createTank(canvas, R, read) {
   const c=canvas.getContext('2d'), bed=document.createElement('canvas'), b=bed.getContext('2d');
   const art={}, names=[...R.kinds.map(k=>k.name),...R.decor,...R.stages,'girl','keeper','boy','feed','clean','heat','book','ticket','coin','arch1','arch2',...R.kinds.map((_,i)=>'star'+i)];
   const ready=Promise.all(names.map(n=>{
-    const a=art[n]=new Image();a.src='assets/'+n+'.webp';return a.decode();
+    const a=art[n]=new Image();a.src='assets/'+n+'.webp';
+    const decoded=a.decode();
+    window.BooplandLoader?.waitFor(decoded);
+    return decoded;
   }));
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const sin=Math.sin,cos=Math.cos,pi=Math.PI,clamp=(a,b,x)=>Math.max(a,Math.min(b,x));

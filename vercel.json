@@ -16,7 +16,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
     },
     {
-      "source": "/games/:slug/cover-(card|featured|art-v2|art-v3).webp",
+      "source": "/games/:slug/(.*).webp",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
     },
     {

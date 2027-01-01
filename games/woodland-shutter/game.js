@@ -471,15 +471,17 @@
   function preload(name){
     const img=new Image();
     img.src='./'+name+'.webp';
-    return img.decode();
+    const decoded=img.decode();
+    window.BooplandLoader?.waitFor(decoded);
+    return decoded;
   }
   resize();new ResizeObserver(resize).observe(stage);translate();
   // A bird from any route or the album can be requested on the first tap.
   const loading=Promise.all([...F.birds.flatMap((_,i)=>Art.assets(i)),'oak','rowan','reed','rock','piece','hazel','autumn','birch'].map(preload));
-  window.BooplandLoader?.waitFor(loading);
-  loading.then(()=>{
+  const initialized=loading.then(()=>{
     ready=true;
     if(!state.film)openPanel('results');
     else startLoop();
-  },()=>{ /* Shared loader displays its localized retry and return controls. */ });
+  });
+  window.BooplandLoader?.waitFor(initialized);
 })();

@@ -1,10 +1,13 @@
 const BakeryArt = (() => {
- const {breads,flavors,guests,tools,path}=Bakery;
- const pictures={}, files=['knead','roll','ears','fold','fox','joy',...guests,...breads,...flavors,...tools,'whisk','flour','butter','pin','coin'];
+ const {breads,flavors,tools,path}=Bakery;
+ // Only canvas sprites need to stay resident. The page supplies the current guest and instruction.
+ const pictures={}, files=[...breads,...flavors,...tools,'whisk','flour','butter','pin'];
  const ready=Promise.all(files.map(name=>{
    const el=pictures[name]=new Image();
    el.src='assets/'+name+'.webp';
-   return el.decode();
+   const decoded=el.decode();
+   window.BooplandLoader?.waitFor(decoded);
+   return decoded;
  }));
  const tau=Math.PI*2,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');

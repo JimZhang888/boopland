@@ -112,7 +112,8 @@ function render(){
  const r=B.breads[o.r],f=B.flavors[o.f];
  $('#order').innerHTML=img(r,t(r))+'<div><strong>'+t(r)+'</strong><span>'+img(f)+t(f)+'</span><small>'+t(o.heat>=75?'dark':o.heat<=51?'light':'gold')+'</small></div>';
  $('#note').dataset.step=stage;
- process();paint();wake()
+ process();
+ if(ready){paint();wake()}
 }
 function advance(){
  w.step+=w.step===3&&o.r===3?2:1;w.count=0;drag=null;
@@ -304,8 +305,10 @@ window.addEventListener('pageshow',wake);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else wake()});
 window.addEventListener('boopland:languagechange',()=>{if(ready){msg();render();if(screen)show(screen)}});
 new ResizeObserver(()=>{if(ready){drag=null;A.resize();paint()}}).observe(canvas);
+// Start the current order's images alongside the canvas sprites, including on a resumed shift.
+render();
 const load=A.ready.then(()=>{
- ready=true;A.resize();render();
+ ready=true;A.resize();paint();wake();
  if(p.closed)show(closedSheet());
  else if(p.failed)show('fail');
  else if(p.held)msg('recoverOrder');

@@ -28,7 +28,7 @@
 - `art.js`：加载本地透明彩铅图集，按十种毛色各自的边界适配为圆形轮廓并缓存。游玩时按物理尺寸绘制，图片加载中或失败时使用矢量猫咪兜底。
 - `game.js`：输入、响应式画布、界面状态、反馈、Web Audio 和本地记录。
 - `translations.js`：接入全局 `BooplandI18n` 的八国语言文案。
-- `assets/paper-kittens-v2.png`：内置 image_gen 生成的透明彩铅毛绒猫咪图集，用于游戏、下一只、成长栏、合成说明与开场肖像。
+- `assets/paper-kittens-v2.webp`：游戏、下一只、成长栏、合成说明与开场肖像共用的透明猫咪图集。原始彩铅图集保存在 `assets/paper-kittens-v2.png`，导出时保留原尺寸和透明通道。
 - `assets/paper-cover-v2.png`：相同彩铅绘本风的三只小猫纸箱封面；根目录 `gamelist.js` 使用此封面，旧 `cover.svg` 保留为图标。
 - `assets/PAPER-ART-NOTES.txt`：当前版本的生成工具、完整提示词与素材用途；旧 `fluffy-*-v1.png` 和 `ART-NOTES.txt` 为上一版留档，不再被页面引用。
 
