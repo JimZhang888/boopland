@@ -142,23 +142,41 @@
     lipColor:['','#e87761','#cf506a','#b82438','#a54261','#954c3e'],
     eyeColor:['','#493d39','#b37531','#43857b','#487fa7','#89649e']
   };
-  function jewel(i){
+  function jewel(i,p){
     const stud=ellipse(0,0,1.55,1.55,'#ffe6a1')+ellipse(-.4,-.5,.7,.7,'white','stroke="none"');
     const link=line('M0 1v6','stroke="#dbaf56" stroke-width="1.1"');
     const drop=[
       '',
-      ellipse(0,3.7,3,3.2,'#ffcfa1')+ellipse(0,3.1,2.6,2.5,'#fff5df','stroke="none"'),
-      link+path('M0 4Q7 12 0 13Q-7 12 0 4Z','#72bcaa')+line('M-1 8q-1 2 0 3','stroke="#eefff0"'),
+      ellipse(0,3.4,2.9,3,`url(#${p}stone)`),
+      link+path('M0 4Q7 12 0 13Q-7 12 0 4Z',`url(#${p}stone)`)+line('M-1.3 8.5q-.6 1.1 0 2','stroke="#e5fff7" stroke-width=".45"'),
       link+star(0,9,5.6,'#ffdf86')+ellipse(3.1,3,1.2,1.2,'#f8b5a1')
     ][i];
-    return group(stud+drop+ellipse(-.8,i===1?2.5:8,1,.85,'white','stroke="none"'),'stroke="#855632" stroke-width=".57" stroke-linejoin="round"');
+    return group(stud+drop+ellipse(-.8,i===1?2.5:8,.65,.55,'white','stroke="none"'),'stroke="#855632" stroke-width=".43" stroke-linejoin="round"');
   }
+  const ramp=(color,tones)=>color.slice(1).match(/../g).map((part,i)=>
+    `<feFunc${'RGB'[i]} type="table" tableValues="${tones(parseInt(part,16)/255).join(' ')}"/>`).join('');
   function makeup(outfit,p,y){
     const {expression:exp,eyeColor,lipColor,earring,skin}=outfit;
     const [left,right,ey,ear,earY]=portraits[outfit.hair].features;
     const closed=exp===2||exp===3;
     const iris=palettes.eyeColor[eyeColor];
     let result='';
+    if(earring===1||earring===2){
+      const pearl=earring===1;
+      result+=`<defs><radialGradient id="${p}stone" cx=".36" cy=".35" r=".67">
+        <stop stop-color="${pearl?'white':'#d4f4cf'}"/><stop offset=".6" stop-color="${pearl?'#fbe8c9':'#75c2a8'}"/>
+        <stop offset="1" stop-color="${pearl?'#bf8f6d':'#316e66'}"/></radialGradient></defs>`;
+    }
+    // Recolour the illustrated iris itself, preserving pencil texture, pupil and catchlights.
+    if(iris&&exp!==3){
+      const area=(closed?[left]:[left,right]).map(x=>ellipse(x,ey,4.85,4.1,'white')).join('');
+      result+=`<defs>
+        <clipPath id="${p}irises">${area}</clipPath>
+        <filter id="${p}iris" color-interpolation-filters="sRGB">
+          <feColorMatrix type="saturate" values="0"/>
+          <feComponentTransfer>${ramp(iris,n=>[.055,n*.55,n,n*.55+.45,1])}</feComponentTransfer>
+        </filter></defs><g clip-path="url(#${p}irises)"><use href="#${p}portrait" filter="url(#${p}iris)"/></g>`;
+    }
     if(closed){
       const lid=['#fddcc3','#e3a883','#b57050'][skin];
       result+=`<defs><radialGradient id="${p}lid"><stop stop-color="${lid}"/><stop offset=".73" stop-color="${lid}"/><stop offset="1" stop-color="${lid}" stop-opacity="0"/></radialGradient></defs>`;
@@ -171,27 +189,21 @@
           line('M-6 .6Q.6 -5.9 6.6 -.7','stroke="#be735b" stroke-width=".55" opacity=".65"')+
           path('M-7 2.3Q-1 -4.2 6.6 .3Q8 1.1 10 .2Q9 2.2 7 2.3Q.3 -1.8 -7 2.3Z','#533329')+
           line('M6 1q1.7 .6 3 2M4 .2q1.8 .4 3 2.5','stroke="#59362c" stroke-width=".65" stroke-linecap="round"');
-      }else if(iris){
-        detail=ellipse(0,.3,4.35,4.28,iris,'opacity=".68"')+
-          path('M-4 .5Q0 5 4 .5Q2 6.6 -2.6 3.8Z','#ffedc8','opacity=".37"')+
-          ellipse(0,-.5,2.22,2.54,'#2a1e23','opacity=".77"')+
-          path('M-5 -1Q-1 -7 5 -1Q2 -3.5 -5 -1Z','#452d2b','opacity=".77"')+
-          ellipse(-.85*side,-1.9,1,1.05,'#fffcf1')+ellipse(2*side,1.7,.54,.55,'white');
       }
-      if(exp)detail+=line('M4 8l-1.2 1.8M7 8l-1.2 1.8M10 7.2l-1.1 1.7','stroke="#cb6653" stroke-width=".74" opacity=".64" stroke-linecap="round"');
+      if(exp)detail+=line('M4 8l-1.2 1.8M7 8l-1.2 1.8M10 7.2l-1.1 1.7','stroke="#cb6653" stroke-width=".46" opacity=".4" stroke-linecap="round"');
       if(detail)result+=group(detail,`transform="translate(${x} ${ey}) scale(${side} 1)"`);
-      if(earring)result+=group(jewel(earring),`transform="translate(${260+ear*side} ${earY})"`);
+      if(earring)result+=group(jewel(earring,p),`transform="translate(${260+ear*side} ${earY})"`);
     }
-    if(lipColor||exp){
+    if(lipColor||exp===1||exp===3){
       const color=palettes.lipColor[lipColor]||'#ca6556';
       const smiling=exp===1||exp===3;
       const lips=smiling?
         path('M-8.2 -1.5Q0 .7 8.2 -1.5C5 7 -5 7 -8.2 -1.5Z','#803935',`stroke="${color}" stroke-width="1.25"`)+
         path('M-6.7 -.84Q0 .82 6.7 -.84Q0 3.2 -6.7 -.84Z','#fff6e7')+
         path('M-4 3Q0 .4 4 3Q0 6.5 -4 3Z','#fa9985'):
-        path('M-8 -1Q-4 0 -2 -1L0 -.4L2 -1Q4 0 8 -1Q0 8 -8 -1Z',color,'opacity=".83"')+
-        line('M-8 -1Q0 2 8 -1','stroke="#702822" stroke-width=".6" opacity=".67"')+
-        line('M-2 1.8h2','stroke="white" opacity=".62" stroke-width=".55"');
+        path('M-8 -1Q-4 0 -2 -1L0 -.4L2 -1Q4 0 8 -1Q0 8 -8 -1Z',color,'opacity=".64"')+
+        line('M-8 -1Q0 2 8 -1','stroke="#702822" stroke-width=".4" opacity=".55"')+
+        ellipse(-.7,1.9,1,.23,'white','opacity=".58"');
       result+=group(lips,`transform="translate(260 ${y}) scale(${smiling ? .88 : 1})"`);
     }
     return result;
@@ -200,42 +212,49 @@
     const {hair:id,hairColor,skin}=outfit;
     const {cx,cy,k,lipY}=portraits[id], [w,h]=sprites[id];
     const portrait=picture(id,260-cx*k,pose.chin-cy*k,w*k,h*k);
+    if(!hairColor&&!skin&&!outfit.eyeColor)return portrait+makeup(outfit,p,lipY);
     const face=`<use href="#${p}portrait"/>`;
-    let result=portrait;
+    const definition=`<defs><g id="${p}portrait">${portrait}</g></defs>`;
+    let result=face;
     if(hairColor||skin){
       // Keep the painted pencil shading. Isolate the face and its fine features
       // before mapping the remaining luminance range to the selected dye.
-      const rgb=hairColor?palettes.hairColor[hairColor].slice(1).match(/../g).map(c=>parseInt(c,16)/255):[];
       // Preserve highlights on black hair and lift its dark midtones for other dyes.
       const tones=n=>hairColor===1?[.025,n*.62,n,n+.16,n+.52]:
         E.byId[id].color==='black'?[n*.28,n,n*.7+.3,n*.45+.55,n*.2+.8]:
         [n*.12,n*.57,n,n*.67+.33,n*.25+.75];
-      const ramp=rgb.map((n,i)=>`<feFunc${'RGB'[i]} type="table" tableValues="${tones(n).join(' ')}"/>`).join('');
+      const dye=hairColor?ramp(palettes.hairColor[hairColor],tones):'';
+      const fringe=({
+        himeBlack:'M232 92H288',straightLob:'M232 93Q260 65 288 93',
+        shortAsh:'M232 98L276 68L288 98',pixieBlack:'M232 98L276 68L288 98',
+        sportPony:'M232 98Q257 95 268 71Q280 70 288 98',
+        pearlLob:'M234 98Q249 93 252 70Q260 64 272 69L288 98',
+        doubleBun:'M232 95Q260 46 288 95'
+      })[id]||'M232 99Q244 89 248 69Q260 62 272 69Q276 89 288 99';
       const [left,right,ey]=portraits[id].features;
       const eyes=[left,right].map(x=>path('M-7 1Q-6 -4 0 -4Q6 -4 7 1Q6 4 0 4Q-6 4 -7 1Z','white',`transform="translate(${x} ${ey})"`)).join('');
       const locks=hairColor?group(face,`filter="url(#${p}dye)"`):face;
       const base=skin?group(face,`filter="url(#${p}tone${skin})"`):face;
       result=`<defs>
-        <g id="${p}portrait">${portrait}</g>
         <filter id="${p}dye" color-interpolation-filters="sRGB">
-          <feColorMatrix type="saturate" values="0"/><feComponentTransfer>${ramp}</feComponentTransfer>
+          <feColorMatrix type="saturate" values="0"/><feComponentTransfer>${dye}</feComponentTransfer>
         </filter>
         <filter id="${p}blur"><feGaussianBlur stdDeviation=".84"/></filter>
         <filter id="${p}skinKey" color-interpolation-filters="sRGB">
-          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  7 2 -1 0 -5.95"/>
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 1 2 0 -6.86"/>
           <feComposite in2="SourceGraphic" operator="in"/>
           <feGaussianBlur stdDeviation=".55"/>
         </filter>
-        <clipPath id="${p}oval"><path d="M231 100Q229 84 247 66Q260 55 273 66Q291 84 289 100L296 101Q295 119 284 120Q260 157 236 120Q225 119 224 101Z"/></clipPath>
+        <clipPath id="${p}oval"><path d="${fringe}L296 101Q295 119 284 120Q260 157 236 120Q225 119 224 101Z"/></clipPath>
         <mask id="${p}locks" maskUnits="userSpaceOnUse" x="163" y="0" width="194" height="212">
           <rect x="163" width="194" height="212" fill="white"/>
-          <g clip-path="url(#${p}oval)"><g filter="url(#${p}skinKey)">${face}</g></g>
+          <g filter="url(#${p}blur)"><g clip-path="url(#${p}oval)"><g filter="url(#${p}skinKey)">${face}</g></g></g>
           <path d="M235 94Q260 95 285 94V110C283 126 266 138 260 138S237 126 235 110Z M234 108Q225 94 226 107Q227 117 236 119Z M286 108Q295 94 294 107Q293 117 284 119Z" filter="url(#${p}blur)"/>
         </mask>
         <mask id="${p}eyes"><g filter="url(#${p}blur)">${eyes}</g></mask>
       </defs>`+base+group(locks,`mask="url(#${p}locks)"`)+(skin?group(face,`mask="url(#${p}eyes)"`):'');
     }
-    return result+makeup(outfit,p,lipY);
+    return definition+result+makeup(outfit,p,lipY);
   }
   function shoulders(p){
     const skin=`url(#${p}peach)`;
@@ -368,7 +387,7 @@
       // the dangling hand, and attach the handle to the centre of the grip.
       const wrist=520-x;
       const join=`M260 130H410V${y-8}H${wrist+width/2}
-        L${wrist+4*size} ${y+5}H${wrist}L${wrist-width*.73} ${y-8}H260Z`;
+        L${wrist+4*size} ${y+5}H${wrist}L${wrist-width*.81} ${y-8}H260Z`;
       const hand=picture('grip',wrist-7.5*size,y-6,27*size,39);
       const fade=`<defs>
         <linearGradient id="${p}wrist" gradientUnits="userSpaceOnUse" x1="0" y1="${y-5}" x2="0" y2="${y+4}">
@@ -480,7 +499,7 @@
     const [w,h]=sprites[shirt];
     const umbrella=E.byId[held]?.kind==='umbrella';
     const pair=armPair(p,arms,umbrella);
-    const heldArt=held?layer(held,prop(held,arms.hand,arms.grip)):'';
+    const heldArt=held?layer(held,group(prop(held,arms.hand,arms.grip),`id="${p}prop"`)):'';
     let body=fitPart(lowerBody(outfit,p,tint,layer),'lower');
     const footwear=layer(foot,fit[foot]?registered(foot):centre(foot,pose.sole-fh,fw,fh));
     // Wide and flared legs fall over the shoe. Fitted leggings and skinny
@@ -490,6 +509,7 @@
     if(!coat)body+=fitPart(tint(pair));
     body+=fitPart(tint(torso(p,shirt,coat)));
     let fabric=fit[shirt]?registered(shirt):centre(shirt,shirtY,w,h);
+    if(shirt==='ivyGown')fabric=clip(p+'hem','M139 140H390V590H139Z',fabric);
     if(shirt==='oatKnit')fabric=group(fabric,'transform="translate(1.3 0)"');
     if(coat)fabric=clip(p+'under',model.lining(coat),fabric);
     const upper=fitPart(layer(shirt,group(fabric,`id="${p}shirt"`)),dress&&E.byId[dress].kind!=='swim'?'dress':'upper');
@@ -508,10 +528,14 @@
       front+=layer(coat,group(centre(coat,pose.coat,cw,ch),`id="${p}coat"`));
     }
     if(bag)front+=layer(bag,crossbody(bag,coat||shirt));
-    if(!umbrella)front+=heldArt;
+    // Keep the canopy behind the head, but bring the hook over the skirt
+    // and under the curled fingers, even with a long, flared hem.
+    if(umbrella){
+      front+=clip(p+'hook',`M280 ${arms.grip-32}H410V400H280Z`,`<use href="#${p}prop" pointer-events="none"/>`);
+    }else front+=heldArt;
     // Fingers and the wrist overlap the bag or prop but stay tucked in the cuff.
     const long=cuffs[coat||shirt]?.[1]>120;
-    const handTop=long?pose.wrist-10:fit[shirt]?.sleeve?pose.waist:pose.collar+cuffs[shirt][1]+29;
+    const handTop=long||shirt==='iceGown'?pose.wrist-10:fit[shirt]?.sleeve?pose.waist:pose.collar+cuffs[shirt][1]+29;
     const hands=`<use href="#${p}arms"/>`;
     front+=tint(clip(p+'hands',`M110 ${handTop}H410V400H110Z`,hands));
     for(const id of [outfit.bracelet,outfit.watch]){
@@ -559,7 +583,8 @@
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${frame}" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${defs(p)}${doll({...outfit,prop:null,bag:options.closeup?outfit.bag:null},p)}</svg>`;
     }
     const decoration=sticker(outfit.sticker);
-    const placed=options.stage?group(decoration,'transform="translate(26 0) scale(.9 1)"'):decoration;
+    const inset=({pressedFlowers:22,littleCat:-22,postage:-22})[outfit.sticker];
+    const placed=options.stage&&inset?group(decoration,`transform="translate(${inset} 0)"`):decoration;
     const content=(options.stage?'':scene(outfit.background))+doll(outfit,p,true)+group(placed,`data-worn="${outfit.sticker||''}"`);
     if(options.postcard){
       return `<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1440" viewBox="0 0 520 720">${defs(p)}${rect(0,0,520,720,'#f7f3e6','stroke="none"')}${group(content,'transform="translate(16 16) scale(.938)"')}${rect(16,16,488,601,'none','stroke="#bdc5b1"')}${path('M198 4h125l-5 23-116-4Z','#d5dcc1','opacity=".8" stroke="none"')}<g fill="#59684e" font-family="Georgia, Microsoft YaHei, sans-serif" text-anchor="middle"><text x="260" y="649" font-size="22">${esc(options.title||'')}</text><text x="260" y="676" font-size="11">${esc(text)}</text><text x="260" y="702" font-size="10" letter-spacing="2">${esc(options.date||'')}  ·  BOOPLAND</text></g>${star(42,653,8)}${star(476,653,8)}${rect(0,0,520,720,`url(#${p}grain)`,'stroke="none"')}</svg>`;

@@ -191,6 +191,21 @@ async function check(browser){
       ctx.restore();
     };
     const bottoms=PaperWardrobe.items.filter(item=>item.slot==='bottom');
+    // Short tops deliberately expose the midriff. Include the actual torso
+    // in this check, without a background, shadow or bag hiding any holes.
+    for(const top of PaperWardrobe.items.filter(item=>item.kind==='crop'||item.id==='coralCami')){
+      for(const bottom of bottoms){
+        const outfit={...PaperWardrobe.defaultOutfit,prop:null,bag:null,sticker:null,top:top.id,bottom:bottom.id};
+        const fragment=WardrobeArt.render(outfit,{stage:true})
+          .replace(/viewBox="[^"]+"/,'width="144" height="132" viewBox="224 191 72 66"')
+          .replace(/<use href="#pw\d+-figure" [^>]+\/>/,'');
+        ctx.clearRect(0,0,144,132);
+        ctx.drawImage(await image('data:image/svg+xml,'+encodeURIComponent(fragment)),0,0);
+        const strip=ctx.getImageData(18,0,108,132).data;
+        const hole=strip.findIndex((v,i)=>i%4===3&&v<200);
+        if(hole!==-1)failures.push([top.id,bottom.id,'torso',233+hole%432/8,191+Math.floor(hole/432)/2]);
+      }
+    }
     for(const top of PaperWardrobe.items.filter(item=>item.slot==='top'&&item.kind!=='crop')){
       for(const bottom of bottoms){
         ctx.clearRect(0,0,180,132);
@@ -220,6 +235,21 @@ async function check(browser){
     return failures;
   });
   assert.deepEqual(fitting,[]);
+  await click('#inspire');
+  const inspired=(await read()).outfit;
+  assert.deepEqual([inspired.top,inspired.bottom,inspired.hair,inspired.background],['yogaTee','lilacYoga','inkBraid','meadow']);
+  await p.waitForSelector('#stage:not([aria-busy]) [data-worn=lilacYoga]');
+  await capture(p,'lilac');
+  await click('[data-category=coat]');await click('[data-item=sandCoat]');
+  await p.waitForSelector('#stage:not([aria-busy]) [data-worn=sandCoat]');
+  // The open front of a coat is transparent. Hit the visible shirt beneath it.
+  const chest=await p.locator('#stage > svg').evaluate(svg=>{
+    const {x,y}=new DOMPoint(260,196).matrixTransform(svg.getScreenCTM());
+    return {x,y};
+  });
+  await p.mouse.click(chest.x,chest.y);
+  assert.equal(await p.locator('[data-category=top]').getAttribute('aria-pressed'),'true');
+  await click('#undo');await click('#undo');
   // Exercise the new pieces through the closet, including switching hosiery
   // without changing shoes, and keep a wearable look across a file reload.
   for(const [category,items] of Object.entries({

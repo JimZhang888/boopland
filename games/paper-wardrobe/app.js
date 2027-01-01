@@ -540,15 +540,19 @@
       if(!svg.contains(node))continue;
       const id=node.closest('[data-worn]')?.dataset.worn;
       if(!id)continue;
-      if(!(node instanceof SVGImageElement))return id;
-      const at=point.matrixTransform(node.getScreenCTM().inverse()),b=node.getBBox();
+      // Tinted portraits paint the same bitmap through several SVG uses.
+      // Sample the source image in the visible copy's coordinate system.
+      const source=node instanceof SVGUseElement&&node.href.baseVal.endsWith('-portrait')
+        ? node.closest('[data-worn]').querySelector('image') : node;
+      if(!(source instanceof SVGImageElement))return id;
+      const at=point.matrixTransform(node.getScreenCTM().inverse()),b=source.getBBox();
       if(!probe){
         const canvas=document.createElement('canvas');
         canvas.width=canvas.height=1;
         probe=canvas.getContext('2d',{willReadFrequently:true});
       }
       probe.clearRect(0,0,1,1);
-      probe.drawImage(node,b.x-at.x+.5,b.y-at.y+.5,b.width,b.height);
+      probe.drawImage(source,b.x-at.x+.5,b.y-at.y+.5,b.width,b.height);
       if(probe.getImageData(0,0,1,1).data[3]>24)return id;
     }
   }

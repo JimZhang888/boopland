@@ -1,6 +1,20 @@
 # 固定人台制版
 
-[master.svg](master.svg) 是 1024 × 1536 的无衣人台。肩肘、手腕和脚踝的轮廓根据 [成年插画模特](study.png) 绘制。游戏沿用原有头部、发型与肤色，短袖露出的手臂从模特图单独提取。制版文件只用于开发，游戏离线打开时读取 wear-art.js 和 wear/ 下按需加载的图层。
+[master.svg](master.svg) 是 1024 × 1536 的无衣人台。肩肘、手腕和脚踝的轮廓根据 [成年插画模特](study.png) 绘制。短袖露出的手臂从模特图单独提取。制版文件只用于开发，游戏离线打开时读取 wear-art.js 和 wear/ 下按需加载的图层。
+
+## 重建本轮试穿图
+
+[atelier.cjs](atelier.cjs) 使用 Node.js 和 sharp。原画文件夹内需有 `heads.png`、`heads2.png`、`heads3.png`、`heads4.png`、`tee.png`、`pants.png`、`sweater.png`、`grip.png`、`library.png`、`picnic.png`。[生成提示词](../art-prompts.md) 末尾记录了每张原画。原始 PNG 留在工作区的输出目录，发布游戏只需打包后的资源。
+
+从游戏目录运行以下命令，不加 `--write` 时只试算。
+
+```sh
+node fitting/atelier.cjs "../../../outputs/纸间衣橱/原画" --write
+node verify.cjs
+node browser.test.cjs
+```
+
+如果重新出图，需要根据新图更新切片边界和五官坐标。每张头像记录下巴中心、左右瞳孔横坐标、瞳孔高度、嘴唇高度、耳垂距中线的偏移以及耳垂高度。更改下装时请同步检查 model.js 中的腰头左右边界。输出后更新 index.html 中改动资源的版本号。
 
 | 试穿原画 | 独立图层 |
 | --- | --- |
