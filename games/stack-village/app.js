@@ -60,7 +60,6 @@
   function render(){
     if(started&&!state.paused&&state.status==='playing'&&!$('modal').open)schedule();
     if(stackCount!==state.stacks.length)layout();
-    document.title=T('title');
     $('day').textContent=T(state.mode==='free'?'freeDay':'day',{n:state.day});
     const threats=E.enemies(state);
     $('help').textContent=threats.length?'⚔'+threats.length:'?';

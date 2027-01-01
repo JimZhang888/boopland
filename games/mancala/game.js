@@ -302,7 +302,6 @@
     $('result-review').disabled = !match.record;
   }
   function render() {
-    document.title = t('title');
     const game = match.game, study = E.study(match);
     for (const node of document.querySelectorAll('[data-i18n="mancala.you"],[data-i18n="mancala.computer"]'))
       node.textContent = owner(Number(node.dataset.i18n==='mancala.computer'));

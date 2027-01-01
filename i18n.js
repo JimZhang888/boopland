@@ -43,6 +43,24 @@
   const saved = read();
   let language = valid(requested) ? requested : valid(saved) ? saved : systemLanguage();
 
+  // Static metadata is readable before JS. Only game entries embed this small
+  // catalogue, so direct links need no lobby request. Never translate the game
+  // controls or reset their state from this hook.
+  const metadata = document.head?.querySelector('#game-locales');
+  if (metadata) {
+    const copies = JSON.parse(metadata.textContent);
+    const description = document.head.querySelector('meta[name="description"]');
+    function updateMetadata() {
+      const [title, summary] = copies[language] || copies.en;
+      if (document.title !== title) document.title = title;
+      description.content = summary;
+    }
+    // Some games also set their tab title during setup and language changes.
+    const afterSetup = () => queueMicrotask(updateMetadata);
+    document.addEventListener('DOMContentLoaded', afterSetup);
+    window.addEventListener('boopland:languagechange', afterSetup);
+  }
+
   catalogues.common = {
     'zh-CN': { language: '选择语言', back: '返回大厅', home: '回到首页 ↗', sessionOnly: '仅本页有效' },
     en: { language: 'Choose language', back: 'Back to the lobby', home: 'Back home ↗', sessionOnly: 'This page only' },
@@ -115,6 +133,7 @@
 
   function updatePage(translate = true) {
     if (document.documentElement.lang !== language) document.documentElement.lang = language;
+    if (document.head?.lang) document.head.lang = language;
     // Explicit URL state carries the setting between local HTML files even when
     // the browser isolates file:// storage or the visitor blocks localStorage.
     try {

@@ -206,7 +206,6 @@
   }
   function render(force = false) {
     if(reducedMotion){camera=E.hand(state).y;previousPitch=state.pitch;}
-    document.title = t('title');
     setText('staminaValue', Math.ceil(state.stamina)); setText('healthValue', Math.ceil(state.health));
     $('staminaBar').setAttribute('aria-valuenow', Math.ceil(state.stamina));
     $('staminaBar').firstElementChild.style.width = state.stamina + '%'; $('staminaBar').classList.toggle('low', state.stamina < 30);

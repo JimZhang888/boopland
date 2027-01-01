@@ -125,7 +125,6 @@
     if (node.hidden !== !!value) node.hidden = !!value;
   }
   function updateUI() {
-    if (document.title !== t('pageTitle')) document.title = t('pageTitle');
     const active = game.status === 'playing', form = window.LittleKun.STAGES[game.stage];
     document.body.classList.toggle('playing', active); hide($('overlay'), active);
     write('score', game.score.toLocaleString(i18n.language)); write('eaten', game.eaten); write('best', best.toLocaleString(i18n.language));

@@ -213,7 +213,6 @@
     $('end-turn').setAttribute('aria-label',t('endTurn')+' · '+t('turnReady',{units:count}));
   }
   function render() {
-    document.title=t('pageTitle');
     const p=state.players[0],e=E.forecast(state,0);
     $('round').textContent=t('turnLabel',{turn:state.turn});
     resource('gold',p.gold,e.gold);$('gold').title=$('gold').ariaLabel=t('goldStat',{value:p.gold,rate:sign(e.gold)});

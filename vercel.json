@@ -2,9 +2,14 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "headers": [
     {
-      "source": "/assets/lobby/:bundle.js",
-      "has": [{ "type": "query", "key": "v" }],
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+      "source": "/assets/(.*).(js|css)",
+      "has": [{ "type": "query", "key": "v", "value": "[a-f0-9]{12}" }],
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+    },
+    {
+      "source": "/games/:slug/:dir(assets|vendor)?/:file.(js|css)",
+      "has": [{ "type": "query", "key": "v", "value": "[a-f0-9]{12}" }],
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
     },
     {
       "source": "/gamelist.js",
@@ -12,7 +17,12 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
     },
     {
-      "source": "/(games-i18n|i18n|game-loader).js",
+      "source": "/(games-i18n|i18n|loading-notes|new-year).js",
+      "has": [{ "type": "query", "key": "v", "value": "[a-f0-9]{12}" }],
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+    },
+    {
+      "source": "/(game-loader|analytics).js",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
     },
     {
@@ -29,6 +39,10 @@
       "source": "/games/:slug/wear/:pack.js",
       "has": [{ "type": "query", "key": "v", "value": "[a-f0-9]{12}" }],
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, immutable" }]
+    },
+    {
+      "source": "/assets/game-grain.svg",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
     },
     {
       "source": "/assets/(welcome/paper-world-textured|lobby-afternoon-light).webp",

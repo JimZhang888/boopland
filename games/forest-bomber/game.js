@@ -250,7 +250,7 @@
   let atlasStamp='';
   function sync(focus=false){
     lastStats='';if(!trail)saveBest();refreshOverlay(focus);refreshHUD();refreshFilm();refreshSound();
-    document.title=t('title')+' · Boopland';invalidate();
+    invalidate();
     if(trail){
       $('atlas').inert=!!film; $('best-play').inert=!!film;
       const stamp=[trail.id,I.language,JSON.stringify(book.best)].join();

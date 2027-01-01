@@ -44,7 +44,7 @@ window.BooplandI18n.register('lobby', {
     categoryDodge: 'Jump & Dodge', categoryAim: 'Aim & Launch', categoryReflex: 'Quick Reflexes',
     categoryGroupTable: 'Strategy & tabletop', categoryTactics: 'Turn-Based', categoryDeck: 'Deckbuilding', categoryChess: 'Board Games',
     categoryCards: 'Classic Cards',
-    title: 'Browse 500+ Free Browser Games · Boopland', description: 'Search by name or browse by category. Find a relaxing merge game, solve a parking puzzle or challenge a friend to a two-player game on one screen.', name: 'Boopland Journal',
+    title: 'Free Browser Games – Play Instantly on Boopland', description: 'Search by name or browse by category. Find a relaxing merge game, solve a parking puzzle or challenge a friend to a two-player game on one screen.', name: 'Boopland Journal',
     collection: 'A paper playground', search: 'Search games', placeholder: 'Find a little favorite…', noteLabel: 'A note in the margin', note1: 'No levels to conquer.', note2: 'Nowhere you need to be.', note3: 'Just a little time to play.', noteSmall: 'a little pause, a little joy.',
     allGames: 'See all games ↶', footnote: 'Happiness can be small enough to fit in your pocket.', footer: 'BOOPLAND · PLAY AT YOUR OWN PACE', footerSmall: 'A small place for happy little things.',
     defaultDescription: 'A little world waiting to be opened.', open: 'Open game: {title}', coverNote: 'a small world of your own', countOne: '{count} little world', countMany: '{count} little worlds', filteredCount: '{visible} / {total} little worlds',

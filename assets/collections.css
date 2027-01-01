@@ -1,0 +1,67 @@
+* { box-sizing: border-box; }
+:root {
+  --ink: #354737;
+  --green: #4e6748;
+  --line: #d6dacb;
+  --hand: "Palatino Linotype", Palatino, "Kaiti SC", KaiTi, Georgia, serif;
+  color: var(--ink);
+  background: #f8f6ee url("./game-grain.svg");
+  font-family: var(--hand);
+}
+body { width: min(1280px, 100% - 84px); margin: auto; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid #536d47; outline-offset: 4px; }
+header, .brand, h2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+header { border-bottom: 1px solid var(--line); padding: 22px 0; }
+.brand { font-size: 24px; font-weight: bold; letter-spacing: -.04em; }
+.brand img { object-fit: contain; }
+.lobby, .crumb, footer a { color: var(--green); padding: 10px 0; font-size: 16px; }
+.lobby { text-align: end; }
+.lobby::before, .crumb::before { content: "↶ "; }
+header a:hover, .crumb:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+main { margin-block: 32px 52px; }
+h1 { margin: 14px 0 8px; font-size: clamp(30px, 4vw, 46px); line-height: 1.12; font-weight: 500; letter-spacing: -.03em; }
+small, .count { color: var(--green); font-size: 16px; font-weight: normal; letter-spacing: 0; }
+.count { white-space: nowrap; flex: none; }
+small { display: inline-block; vertical-align: middle; padding: 4px 10px; border: 1px solid #a6b49d; border-radius: 51% 44% 48% 40%; transform: rotate(-4deg); }
+.intro { max-width: 68ch; font-size: 17px; line-height: 1.55; margin: .6em 0 1.8em; color: #55604e; }
+.cards { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px 16px; }
+.card {
+  overflow: hidden; border-radius: 10px;
+  background: var(--paper) url("./game-grain.svg");
+  box-shadow: -2px 4px 12px #77573915, 0 1px 3px #8966330c;
+  transition: transform .2s, box-shadow .2s;
+}
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 1.65; object-fit: cover; mask-image: linear-gradient(#000 calc(100% - 10px), transparent); }
+.card div { padding: 6px 15px 16px; }
+h2 { margin: 0; font-size: 21px; font-weight: 500; line-height: 1.24; overflow-wrap: anywhere; }
+h2 span:first-child { min-width: 0; }
+.card p { font: 14px/1.55 Georgia, "Songti SC", SimSun, serif; color: #535748; margin: 6px 0 0; overflow-wrap: anywhere; }
+.card p:empty { display: none; }
+footer { text-align: center; padding-bottom: 38px; }
+nav { border-block: 1px solid var(--line); padding: 18px 0; margin-bottom: 20px; display: flex; gap: 4px 26px; flex-wrap: wrap; justify-content: center; }
+footer a { display: inline-block; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .card:hover { transform: translateY(-3px); box-shadow: -3px 6px 16px #73533424; }
+}
+@media (max-width:1279px) { .cards { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width:1000px) { body { width: calc(100% - 52px); } .cards { gap: 18px 14px; } }
+@media (max-width:900px), (pointer:coarse) and (max-height:500px) and (max-width:1023px) {
+  .cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:767px) {
+  body { width: calc(100% - 32px); }
+  header { padding: 12px 0; }
+  .brand { font-size: 20px; gap: 5px; }
+  .brand img { width: 32px; }
+  main { margin: 22px 0 30px; }
+  .intro { font-size: 15px; margin-bottom: 22px; }
+  .cards { gap: 14px 10px; }
+  .card { border-radius: 8px; }
+  .card div { padding: 6px 10px 12px; }
+  .card img { aspect-ratio: 1.32; }
+  h2 { font-size: 17px; gap: 6px; }
+  .count { font-size: 13px; }
+  .card p { font-size: 13px; line-height: 1.45; }
+  nav { gap: 2px 15px; }
+}

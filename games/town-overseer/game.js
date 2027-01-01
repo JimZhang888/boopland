@@ -98,7 +98,6 @@ function renderEnemies(){
   }
 }
 function render(){
-  if(document.title!==t('title'))document.title=t('title');
   write($('scene-label'),t('scene'+state.scene));
   write($('objective'),t('objective',{waves:E.SCENARIOS[state.scene].waves}));
   for(const k of ['food','wood','tools','guards'])write($(k),state.resources[k]);

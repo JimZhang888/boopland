@@ -1,0 +1,11 @@
+/* Loaded only by the noscript view. Don't leave an inert game covering the links. */
+html:root, html body { display: block !important; background: #f8f6ee !important; height: auto !important; overflow: auto !important; }
+body > :not(noscript[data-catalogue]) { display: none !important; }
+noscript[data-catalogue] { display: block; width: min(90%, 42rem); margin: 3rem auto; }
+noscript[data-catalogue] :is(article, h1, h2, p, nav, a) {
+  all: revert; font: 18px/1.6 Georgia, serif; color: #374c38; overflow-wrap: anywhere;
+}
+noscript[data-catalogue] h1 { font-size: 32px; }
+noscript[data-catalogue] h2 { font-size: 22px; }
+noscript[data-catalogue] nav { margin: 1rem 0; }
+noscript[data-catalogue] a { display: inline-block; margin: .2em .7em .2em 0; text-decoration: underline; }

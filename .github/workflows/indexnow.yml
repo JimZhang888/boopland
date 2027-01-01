@@ -1,0 +1,42 @@
+name: IndexNow
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    concurrency: indexnow-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/indexnow.cjs
+            /sitemap.xml
+            /*.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/indexnow.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-v1-
+      - name: Check production and notify changed URLs
+        env:
+          INDEXNOW_STATE: ${{ runner.temp }}/indexnow.json
+        run: node scripts/indexnow.cjs --submit
+      - uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/indexnow.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
